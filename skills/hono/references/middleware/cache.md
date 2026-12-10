@@ -53,8 +53,23 @@ app.get(
 )
 ```
 
+- Returning 304 for cached responses: a cache hit returns the stored response as it is, so a request with `If-None-Match` gets a `200` with the full body even if the ETag matches. Register [ETag Middleware](./etag.md) before the Cache middleware to return `304 Not Modified`. Official example:
+
+```ts
+import { etag } from 'hono/etag'
+
+app.use(etag())
+app.get(
+  '*',
+  cache({
+    cacheName: 'my-app',
+    cacheControl: 'max-age=3600',
+  })
+)
+```
+
 - The middleware also caches responses to QUERY requests; the cache key then includes a digest of the request content and its representation metadata (RFC 10008).
-- Source: https://hono.dev/docs/middleware/builtin/cache (honojs/website@20aab4e0, retrieved 2026-11-14)
+- Source: https://hono.dev/docs/middleware/builtin/cache (honojs/website@b82c004, retrieved 2026-12-10)
 
 ## Related
 

@@ -319,7 +319,6 @@ The following are the REST operations that you can use to work with Amazon S3 In
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/configure-inventory.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/configure-inventory.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Caution: the key policy statements in the source use `"Resource": "*"` as written; they are limited by the service principal and by the `aws:SourceAccount` and `aws:SourceARN` conditions. Keep those conditions when you adapt the statements.
 - Adapted (not in the official docs): the source says "https://docs.aws.amazon.com/AmazonS3/latest/userguide/configure-inventory.html#configure-inventory-kms-key-policy"; the link points to a section of this same page, and the absolute URL is kept so that the heading-anchor lint (MD051) passes.
 - The source marks user input placeholders with `{{...}}`; they are kept verbatim.
 

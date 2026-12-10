@@ -52,11 +52,15 @@ hermes model
 hermes setup --portal    # Nous Portal: 300+ models plus Tool Gateway
 ```
 
-On a fresh install `hermes setup` offers three modes:
+On a fresh install `hermes setup` asks one question, "How do you want to power Hermes?", then gives everything else its recommended default and prints where to go next:
 
-- **Quick Setup (Nous Portal)**: OAuth login, no API keys; model plus Tool Gateway tools billed to your Nous Portal subscription.
+- **Free, start now**: no account and no API key. Runs on the free `nous/welcome` model, once per OS user, when you answer setup yourself in a terminal (never in a container, CI or a scripted run). Shown only when it is available.
+- **Sign in to Nous Portal**: OAuth login, 300+ models plus the Tool Gateway tools, billed to your Nous Portal subscription.
+- **Use my own API key or a subscription**: the `hermes model` picker, including ChatGPT/Codex and OpenCode Go subscription logins, Claude, OpenRouter, local models and every other provider.
 - **Full Setup**: walk through every provider, tool, and option yourself.
 - **Blank Slate**: everything off except provider and model, the File Operations toolset, and the Terminal toolset. Writes an explicit `platform_toolsets.cli` list plus `agent.disabled_toolsets`. Re-enable with `hermes tools`, seed skills with `hermes skills opt-in --sync`, or tune with `hermes setup agent`.
+
+After an agent import that brought a working model, the first choice keeps it. The first three choices skip the terminal backend, messaging and service screens; add them later with `hermes setup terminal`, `hermes setup gateway` and `hermes tools`.
 
 Models must have at least 64,000 tokens of context (for local models, e.g. `--ctx-size 65536` for llama.cpp, or an Ollama model created from a Modelfile containing `PARAMETER num_ctx 65536`, see Local Ollama Setup). The full provider catalog with env vars and setup steps is on the Providers page (integrations/providers). You can switch providers at any time with `hermes model` or `/model`.
 
@@ -86,7 +90,7 @@ Both interfaces share sessions, slash commands, and config. Success looks like: 
 hermes --continue    # Resume the most recent session (short: hermes -c)
 ```
 
-If it does not bring back the last session, check you are in the same profile and that the session was saved.
+If it does not bring back the last session, check you are in the same agent and that the session was saved.
 
 ## 5. Try Key Features
 
@@ -134,7 +138,7 @@ mcp_servers:
 | Empty or broken replies | Provider auth or model selection wrong | Run `hermes model` again and confirm provider, model, auth |
 | Custom endpoint returns garbage | Wrong base URL, model name, or not OpenAI-compatible | Verify the endpoint in a separate client first |
 | Gateway starts but nobody can message it | Bot token, allowlist, or platform setup incomplete | Re-run `hermes gateway setup`, check `hermes gateway status` |
-| `hermes --continue` can't find old session | Switched profiles or never saved | `hermes sessions list`, confirm profile |
+| `hermes --continue` can't find old session | Switched agents or never saved | `hermes sessions list`, confirm agent |
 | Odd fallback behavior | Routing or fallback too aggressive | Keep routing off until the base provider is stable |
 | `hermes doctor` flags config problems | Missing or stale config | Fix config, retest a plain chat first |
 
@@ -163,7 +167,7 @@ In order: `hermes doctor`, `hermes model`, `hermes setup`, `hermes sessions list
 - New in v0.23: coming from OpenClaw, Claude Code, Codex CLI or Cursor, a fresh `hermes setup` that finds one of them first offers to import your setup (it installs the `agent-importers` plugin for that).
 - The v0.23.1 provider table no longer lists GitHub Copilot / GitHub Copilot ACP rows on the quickstart page (still see the Providers page for the current catalog).
 - Adapted from the official docs: the install one-liners were split into download, inspect and run steps instead of piping the remote script into the shell.
-- Source: https://hermes-agent.nousresearch.com/docs/getting-started/quickstart (pinned to v0.23.1)
+- Source: https://hermes-agent.nousresearch.com/docs/getting-started/quickstart (pinned to v1.0.0, retrieved 2026-12-09)
 
 ## Related
 

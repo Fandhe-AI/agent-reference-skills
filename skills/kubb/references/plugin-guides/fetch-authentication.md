@@ -1,74 +1,58 @@
 # plugin-fetch: Authentication
 
-生成クライアントに `auth` resolver を設定する。operation は OpenAPI の security scheme を使い、資格情報を渡すまでリクエストは未認証のまま。
+Set an `auth` resolver on the generated client. Operations use the OpenAPI security schemes, and requests stay unauthenticated until you supply credentials.
 
 ## Signature / Usage
 
-```typescript
-import { client } from './gen/.kubb/client'
+### Authenticate requests
 
+Set `auth` to a token, or to a sync or async function that gets each [security scheme](https://spec.openapis.org/oas/v3.1.0#security-scheme-object) of the call and returns its token. Return `undefined` to skip the scheme:
+
+```typescript
 client.setConfig({
-  auth: () => localStorage.getItem('token') ?? undefined,
+  auth: (auth) => (auth.type === 'apiKey' ? apiKey : localStorage.getItem('token') ?? undefined),
 })
 ```
 
-`auth` はトークン文字列または関数。関数は async 可で、トークンまたは `undefined`（その scheme をスキップ）を返す。runtime は、含まれる全 scheme のトークンが得られた最初の security requirement を送る。API キーとセッション cookie を同時に要求する requirement は両方を送る。
+Without `auth`, the client adds no token. The scheme decides where the token goes:
 
-`.kubb/client.ts` は spec の scheme を名前付きで `securitySchemes` として export する。`mutualTLS` scheme は除外される（資格情報が TLS ハンドシェイクのクライアント証明書であり、`auth` resolver が返すトークンではないため）。生成された operation はここの scheme を参照し、必要な scope を加える:
+| Scheme in the spec | `auth` gets                              | The token goes to               |
+| ------------------ | ---------------------------------------- | ------------------------------- |
+| `http` bearer      | `{ type: 'http', scheme: 'bearer' }`     | `Authorization: Bearer <token>` |
+| `http` basic       | `{ type: 'http', scheme: 'basic' }`      | `Authorization: Basic <base64>` |
+| `apiKey` in header | `{ type: 'apiKey', name, in: 'header' }` | the header named `name`         |
+| `apiKey` in query  | `{ type: 'apiKey', name, in: 'query' }`  | the query parameter `name`      |
+| `apiKey` in cookie | `{ type: 'apiKey', name, in: 'cookie' }` | the `Cookie` header             |
+| `oauth2`           | `{ type: 'oauth2', scopes, flows }`      | `Authorization: Bearer <token>` |
+| `openIdConnect`    | `{ type: 'openIdConnect', scopes, url }` | `Authorization: Bearer <token>` |
+
+> [!NOTE]
+> For basic auth, return the raw `username:password`. The runtime base64-encodes it and adds the `Basic` prefix.
+
+For a credential that no security scheme describes, such as a request signature, add a request interceptor. See [Several security schemes](#several-security-schemes) and [Mutual TLS](#mutual-tls).
+
+### Several security schemes
+
+When an operation lists several security requirements, the runtime sends the first one whose schemes all get a token. A requirement that needs an API key and a session cookie sends both. A header or query key you set yourself wins over the token. An `oauth2` scheme also passes `metadataUrl` to `auth` when the spec has one.
+
+`.kubb/client.ts` exports the spec's schemes by name as `securitySchemes`, and each generated call points at its own, with the scopes it needs:
 
 ```typescript
 security: [{ ...securitySchemes.petstore_auth, scopes: ['write:pets'] }]
 ```
 
-resolver に渡される `Auth` オブジェクトで scheme ごとに資格情報を選べる:
+### Mutual TLS
 
-```typescript
-type Auth = {
-  type: 'http' | 'apiKey' | 'oauth2' | 'openIdConnect'
-  scheme?: 'bearer' | 'basic'
-  name?: string
-  in?: 'header' | 'query' | 'cookie'
-}
-
-client.setConfig({
-  auth: (auth) => (auth.type === 'apiKey' ? apiKey : accessToken),
-})
-```
-
-環境（テナント等）ごとに別トークンを使う場合は `createClient` で独立クライアントを作る:
-
-```typescript
-import { createClient } from './gen/.kubb/client'
-
-const tenant = createClient({
-  baseURL: 'https://tenant.example.com',
-  auth: () => tenantToken,
-})
-
-const { data } = await getPetById({ path: { petId: 1 }, client: tenant })
-```
-
-## Options / Props
-
-| Spec の scheme | `Auth` オブジェクト | トークンの送信先 |
-| --- | --- | --- |
-| `http` bearer | `{ type: 'http', scheme: 'bearer' }` | `Authorization: Bearer <token>` |
-| `http` basic | `{ type: 'http', scheme: 'basic' }` | `Authorization: Basic <token>` |
-| `apiKey` header | `{ type: 'apiKey', name, in: 'header' }` | `name` のリクエストヘッダー |
-| `apiKey` query | `{ type: 'apiKey', name, in: 'query' }` | `name` のクエリパラメーター |
-| `apiKey` cookie | `{ type: 'apiKey', name, in: 'cookie' }` | `Cookie` ヘッダー |
-| `oauth2` | `{ type: 'oauth2' }` | `Authorization: Bearer <token>` |
-| `openIdConnect` | `{ type: 'openIdConnect' }` | `Authorization: Bearer <token>` |
+`securitySchemes` leaves out a `mutualTLS` scheme, because its credential is a client certificate on the connection, not on the request. In Node.js, send through an undici `Agent` that holds the certificate, with a [custom transport](./fetch-transport.md). In the browser, the browser picks the client certificate itself.
 
 ## Notes
 
-- basic 認証では生の `username:password` 文字列を返す。runtime が base64 エンコードして `Basic` プレフィックスを付ける
-- 1 回のリクエストだけ上書きするには、その呼び出しに `auth` を渡す（トークンのリフレッシュ向き）。自分で設定したヘッダー（client レベルの `headers`、またはヘッダーパラメーターを宣言する operation の呼び出しに渡した `headers`）は解決済みトークンより常に優先される
-- OpenAPI security scheme 外の認証は、async の request interceptor で署名やカスタムヘッダーを付与する
-- 例は adapter に [`integerType: 'number'`](https://kubb.dev/extensions/kubb-labs/adapter-oas/options#integertype) を設定しており、`petId` のような `int64` の id は `number` になる。既定では `bigint` で、呼び出しには `1n` を渡す
-- `mutualTLS` scheme: クライアント証明書はリクエストではなく接続に載せる。Node.js では証明書を持つ undici `Agent` 経由で送る（custom transport を使う）。ブラウザーではブラウザー自身がクライアント証明書を選ぶ
+- The official docs merged the old `authentication` guide into `configure-requests` (kubb.dev redirects `/plugin-fetch/guides/authentication` to `configure-requests#authenticate-requests` with a 301). To keep existing links working, this skill keeps "Authenticate requests", "Several security schemes", and "Mutual TLS" on this page
+- To override for a single request only, pass `auth` on that call (suited to token refresh). Headers you set yourself (client-level `headers`, or `headers` passed to a call of an operation that declares header parameters) win over the resolved token (as stated in the 6.0.1 guide; the 6.8.4 guide says "A header or query key you set yourself wins over the token")
+- For per-client tokens, see "Where settings apply" in [fetch-base-url](./fetch-base-url.md) (`createClient({ baseURL, auth })`)
+- The example sets [`integerType: 'number'`](https://kubb.dev/extensions/kubb-labs/adapter-oas/options#integertype) on the adapter, so an `int64` id becomes `number`. The default is `bigint`, and calls then take `1n`
 - Migration (5.x → 6.0): an auth requirement that needs several schemes now sends all of them (previously the runtime tried each scheme until one returned a token; see the 6.0 "Behavior changes" in the migration guide). Each security scheme is written once as `securitySchemes` in `.kubb/client.ts` (6.0.0 CHANGELOG)
-- Source: https://kubb.dev/extensions/kubb-labs/plugin-fetch/guides/authentication （`@kubb/plugin-fetch@6.0.1`、取得日 2026-11-14）
+- Source: https://kubb.dev/extensions/kubb-labs/plugin-fetch/guides/configure-requests#authenticate-requests (text of the `@kubb/plugin-fetch@6.8.4` tag, `packages/plugin-fetch/docs/guides/configure-requests.md`; the live kubb.dev page was ahead of the tag when retrieved 2026-12-10)
 
 ## Related
 

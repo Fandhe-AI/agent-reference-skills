@@ -288,7 +288,6 @@ Previously delivered logs remain in the log group and in the S3 Tables integrati
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/sal-cw-enabling.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/sal-cw-enabling.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Caution: `aws logs delete-delivery` and `aws logs delete-delivery-source` in the "Disabling delivery" section remove the delivery or the delivery source configuration, so the bucket stops delivering server access logs to CloudWatch Logs until you create them again; use them only on the intended delivery ID or source name.
 - Corrected from the official docs: the source says "the delivery or the delivery source"; the CloudWatch Logs API reference for DeleteDeliverySource (https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_DeleteDeliverySource.html, retrieved 2026-12-10) shows "You can't delete a delivery source if any current deliveries are associated with it.", so the delivery source can be deleted only after its deliveries are deleted.
 
 ## Related

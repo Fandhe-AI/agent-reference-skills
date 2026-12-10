@@ -36,13 +36,14 @@ providers:
 ## Notes
 
 - Local Models is on by default in the desktop app on macOS, Windows, and Linux (x64 and arm64); on other platforms launch the app with `--local`.
+- `backend: auto` prefers CUDA for NVIDIA and Vulkan for AMD and Intel GPUs. The CUDA build runs RTX 30, 40 and 50 series cards on any CUDA 13 driver. An older NVIDIA GPU (RTX 20, GTX 16, T4, A100, H100) needs a driver at least as new as the build's CUDA toolkit; on an older driver `auto` uses Vulkan, and updating the driver brings CUDA back. `auto` also uses Vulkan with a driver from before CUDA 13, and with a GTX 10 series or older card, which the CUDA build does not support. `backend: cuda` is used as given.
 - Backends: Windows CUDA (supported NVIDIA targets) / Vulkan (x64) / CPU; Linux CUDA (x64 and arm64 NVIDIA, needs a CUDA 13 driver) / Vulkan / CPU; macOS Metal / CPU; HIP/ROCm is an explicit choice on supported x64 targets. Unsupported backend/target pairs fail before any download.
 - Every catalog model is priced against your machine: memory fit (green fits GPU, amber uses system RAM, red too big), context window, and download size. Hermes picks the highest-quality build that runs fully on the GPU and never offers builds below 4-bit. The recommendation is the highest-quality model that runs entirely in GPU/unified memory at a predicted 20 tokens/second or more.
 - Memory management: models start at a context window that fully fits the GPU and grow toward their native maximum; every recommended model gets at least a 64K window; idle models are unloaded after 15 minutes and reload on the next message.
 - Downloads use PM's pinned URLs and SHA-256 (`pm/lock.json`), can be paused/resumed, and partials live in PM's writable `cache/partials`. Engine versions come only from PM's lockfile (no `local_runtime.tag` override).
 - **Find more models** searches Hugging Face; **Add model file** links an existing `.gguf` without copying. A running llama-server is detected and used instead of starting a new one; a custom endpoint accepts the server root or the full `/v1` URL.
 - Models live in the machine-shared `models/` directory; `runtimes/llamacpp/` holds mutable presets and server state. A GPU with 8 GB+ runs the small catalog models; 16 GB+ runs the 27-35B models at high quality.
-- Source: https://hermes-agent.nousresearch.com/docs/user-guide/local-models (pinned to v0.23.1)
+- Source: https://hermes-agent.nousresearch.com/docs/user-guide/local-models (v1.0.0, retrieved 2026-12-09)
 
 ## Related
 

@@ -22,7 +22,7 @@ moa:
     default:
       reference_models:
         - provider: openai-codex
-          model: gpt-5.5
+          model: gpt-6.1-sol
         - provider: openrouter
           model: deepseek/deepseek-v4-pro
       aggregator:
@@ -54,8 +54,9 @@ moa:
 - Per-slot output-token caps are no longer supported (provider-owned output limits). Prior to July 2026 the default cadence was `per_iteration`; it is now `user_turn`.
 - Prompt cache of the main conversation is never broken. On OpenAI-compatible wires that reject adjacent user messages (`Conversation roles must alternate`), Hermes retries merged and remembers that destination for the session.
 - MoA is not listed under `hermes tools`; there is no `moa` toolset. A reference credential failure does not abort the turn. A preset can be a fallback entry: `fallback_providers: [{provider: moa, model: <preset>}]`.
+- The Codex advisor was `gpt-5.5` until Codex with ChatGPT sign-in retired it; a saved preset still naming `openai-codex:gpt-5.5` moves to `gpt-6.1-sol` (`gpt-6-luna` on ChatGPT Free/Go plans) on the next config migration (`hermes update` or `hermes config migrate`); other slots are left as they are.
 - Benchmark on HermesBench: opus-4.8 aggregating a gpt-5.5 reference 0.8202 vs `anthropic/claude-opus-4.8` 0.7607 vs `openai/gpt-5.5` 0.7412.
-- Source: https://hermes-agent.nousresearch.com/docs/user-guide/features/mixture-of-agents (pinned to v0.23.1)
+- Source: https://hermes-agent.nousresearch.com/docs/user-guide/features/mixture-of-agents (pinned to v1.0.0, retrieved 2026-12-09)
 
 ## Related
 

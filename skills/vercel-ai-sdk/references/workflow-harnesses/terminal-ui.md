@@ -71,10 +71,13 @@ Controls: `Enter` submit; `y` / `n` approve or deny tool calls; `Up` / `Down` sc
 ## Notes
 
 - Tool approvals: `runAgentTUI` supports `ToolLoopAgent` tool approval flows; on a manual approval request the UI prompts to approve or deny before the agent continues (example: `toolApproval: { weather: ({ location }) => location.toLowerCase().includes('san francisco') ? 'approved' : 'user-approval' }`).
+- Tool calls are decided one at a time, in the order the agent requested them. While the terminal UI waits for a decision, the tool call that the decision applies to is marked with `approve? y/n` and shown with its input, regardless of the `tools` display mode. When the input does not fit on the screen, you can only approve after you have scrolled to the end of the input.
+- Tool sections show tool input and output as they are, without markdown formatting. Invisible Unicode format characters, such as bidirectional controls and zero-width characters, are shown as escapes like `\u{202e}`.
 - Compatibility: with the `agent` option, the agent must be runnable directly from terminal input: no per-call options and no structured output. Use a `transport` for remote agents needing custom request handling, or call `agent.generate()` / `agent.stream()` directly for fixed prompts, call options, structured output, custom result inspection or stream processing.
 - The transport controls endpoint, authentication, and request body; the UI keeps its internal chat id and message history private to the transport contract.
 - Add the sandbox description to agent instructions if the model should know details such as working directory, public hostname, or exposed ports.
 - Distance: `ToolLoopAgent` here is the AI SDK agent class; model-vendor agent SDKs live in openai-agents / anthropic-agent-sdk. This TUI is unrelated to the Claude Code or Codex terminal apps (anthropic-claude-code*, openai-codex).
+- Source: https://ai-sdk.dev/docs/agents/terminal-ui (ai@7.1.4, retrieved 2026-12-10)
 
 ## Related
 

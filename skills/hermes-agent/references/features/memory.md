@@ -86,7 +86,7 @@ A timeline of saved skills and memory entries over time. `hermes journey` (alias
 
 ## External Memory Providers
 
-Hermes ships with two bundled external provider plugins, RetainDB and ByteRover (both leave core on October 15, 2026; see Notes). Honcho, Hindsight, Supermemory, Mem0, OpenViking and Holographic moved to the plugin catalog in v0.22.0: install with `hermes plugins install <name>` (existing users are migrated automatically, data intact). Providers run alongside built-in memory (never replacing it); only one external provider can be active at a time.
+External memory providers install from the plugin catalog: Honcho, Hindsight, Supermemory, Mem0, OpenViking, Holographic, plus the unsupported Hermes Labs ByteRover and RetainDB plugins (ByteRover and RetainDB moved there in v1.0.0; the others in v0.22.0): install with `hermes plugins install <name>` (existing users are migrated automatically, data intact). Providers run alongside built-in memory (never replacing it); only one external provider can be active at a time.
 
 | Plugin | Capability | Distribution |
 |--------|-----------|--------------|
@@ -95,8 +95,8 @@ Hermes ships with two bundled external provider plugins, RetainDB and ByteRover 
 | Mem0 | Fast semantic search; automatic capture | Catalog plugin |
 | Hindsight | Knowledge graph, entity resolution, multi-strategy retrieval | Catalog plugin |
 | Holographic | Local SQLite FTS5, trust scoring, HRR algebraic queries | Catalog plugin |
-| RetainDB | Cloud hybrid search (Vector + BM25 + Reranking), 7 memory types | Bundled |
-| ByteRover | Structured markdown context tree, LLM-powered curation | Bundled |
+| RetainDB | Cloud hybrid search (Vector + BM25 + Reranking), 7 memory types | Catalog plugin (Hermes Labs, unsupported) |
+| ByteRover | Structured markdown context tree, LLM-powered curation | Catalog plugin (Hermes Labs, unsupported) |
 | Supermemory | Semantic search, automatic fact extraction, cross-session modeling | Catalog plugin |
 
 ```bash
@@ -135,17 +135,19 @@ With `memory.write_approval: true`, interactive CLI foreground writes prompt inl
 
 Approval applies to exactly the entry targeted when staged; if it changed since, the write is refused and stays pending.
 
+The gate covers writes made through the `memory` tool. It is not a file-system lock: in a foreground turn the generic file tools (`write_file`, `patch`) and the terminal can still edit `MEMORY.md` / `USER.md` directly. The background review cannot by default: its tool whitelist denies those write tools, so its saves reach the gate unless you name one in `auxiliary.background_review.extra_tools`.
+
 ## Background review
 
 - `display.memory_notifications: off | on (default) | verbose` controls the `💾 Memory updated` line after the background self-improvement review.
 - `auxiliary.background_review.provider` / `.model` runs the review on a cheaper model (`auto` = main model; ~3-5x cheaper in benchmarks). A same-model review always inherits the parent's reasoning effort.
-- Skill writes use a similar gate: `skills.write_approval: true` stages all skill writes; review with `/skills pending`, `/skills diff <id>`, `/skills approve <id|all>`, `/skills reject <id|all>`, `/skills approval on|off`.
+- Skill writes use a similar gate: `skills.write_approval: true` stages all `skill_manage` writes (create / edit / patch / write_file / remove_file / delete; direct edits of skill files by the generic file tools or the terminal are not covered); review with `/skills pending`, `/skills diff <id>`, `/skills approve <id|all>`, `/skills reject <id|all>`, `/skills approval on|off`.
 
 ## Notes
 
-- Deprecation (v0.22.2): RetainDB and ByteRover leave core on October 15, 2026; their standalone repositories are unmaintained and open for a new maintainer. Provider name, settings, data directory and tools stay the same; `hermes update` installs the catalog plugin for profiles that name them. See [Memory Providers](./memory-providers.md). (Source: https://hermes-agent.nousresearch.com/docs/user-guide/features/memory-providers)
+- RetainDB and ByteRover (v1.0.0): they found no maintainer and moved to the Hermes Labs plugins repository (built by Nous Research, not supported). Provider name, settings, data directory and tools stay the same; `hermes update` or the next agent start installs the catalog plugin for an agent that names them. See [Memory Providers](./memory-providers.md). (Source: https://hermes-agent.nousresearch.com/docs/user-guide/features/memory-providers)
 - With the background refine review disabled (`enabled: false`), automatic post-turn forks do not spawn; manual `/refine` still works, with or without focus text (clarified in v0.23.1).
-- Source: https://hermes-agent.nousresearch.com/docs/user-guide/features/memory (pinned to v0.23.1)
+- Source: https://hermes-agent.nousresearch.com/docs/user-guide/features/memory (pinned to v1.0.0, retrieved 2026-12-09)
 
 ## Related
 

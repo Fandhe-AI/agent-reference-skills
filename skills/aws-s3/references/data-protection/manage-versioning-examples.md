@@ -186,7 +186,6 @@ def create_versioned_bucket(bucket_name, prefix):
 - Dropped languages: .NET, Java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - Omitted: the paragraph that introduces the SDK examples ("The following examples enable versioning on a bucket and then retrieve versioning status using the AWS SDK for Java and the AWS SDK for .NET. ..."), because it names only the two dropped SDK languages; the Python example that remains creates a bucket, enables versioning and configures a lifecycle.
 - The source marks user input placeholders with `{{...}}` (and `{{{{...}}}}` where the value sits inside another placeholder); they are kept verbatim.
-- Caution: enabling MFA delete (the `MFADelete=Enabled` examples) requires the bucket owner's root credentials and an MFA device; see [Configuring MFA delete](./multifactorauthenticationdelete.md).
 - Distance: this page is about Amazon S3 bucket versioning; for Cloudflare R2 see cloudflare-storage, for Google Cloud Storage see gcp-storage, and for Supabase Storage see supabase.
 
 ## Related

@@ -1,19 +1,19 @@
 ---
-source: https://ai-sdk.dev/docs/reference/ai-sdk-core/stream-translate
+source: https://ai-sdk.dev/docs/reference/ai-sdk-core/stream-speech-translation
 ---
 
-# experimental_streamTranslate
+# streamSpeechTranslation
 
 Streams a speech-to-speech translation from live raw audio. Models translate live source audio into target-language audio and text.
 
-`experimental_streamTranslate` is built on the speech translation model specification (`Experimental_SpeechTranslationModelV4`). Provider implementations of the specification ship separately; see your provider's documentation for available translation models.
+`streamSpeechTranslation` is built on the speech translation model specification (`Experimental_SpeechTranslationModelV4`). Provider implementations of the specification ship separately; see your provider's documentation for available translation models.
 
 ## Signature / Usage
 
 ```ts
-import { experimental_streamTranslate as streamTranslate } from 'ai';
+import { streamSpeechTranslation } from 'ai';
 
-const result = streamTranslate({
+const result = streamSpeechTranslation({
   // any provider model instance that implements the experimental
   // speech translation model specification (Experimental_SpeechTranslationModelV4):
   model: translationModel,
@@ -34,14 +34,14 @@ console.log(await result.translationText);
 Import:
 
 ```ts
-import { experimental_streamTranslate as streamTranslate } from 'ai';
+import { streamSpeechTranslation } from 'ai';
 ```
 
 ## Options / Props
 
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
-| model | `Experimental_SpeechTranslationModelV4` | — | The speech translation model to use. Translation is a streaming-only modality. Pass a provider model instance that implements the experimental speech translation model specification. String model IDs resolve through the global provider (AI Gateway by default) when it supports speech translation models. |
+| model | `Experimental_SpeechTranslationModelV4` | — | The speech translation model to use. Translation is a streaming-only modality. Pass a provider model instance that implements the experimental speech translation model specification, e.g. `openai.speechTranslation("gpt-realtime-translate")`. String model IDs resolve through the global default provider (`AI_SDK_DEFAULT_PROVIDER`) only when that provider implements `speechTranslationModel`. AI Gateway does not support speech translation models. |
 | audio | `ReadableStream<Uint8Array \| string>` | — | Raw audio chunks to translate. `Uint8Array` chunks contain raw audio bytes; `string` chunks contain base64-encoded raw audio bytes. |
 | inputAudioFormat | `{ type: string; rate?: number }` | — | The input audio format for the raw audio chunks, e.g. `{ type: "audio/pcm", rate: 24000 }`. Supported types are provider-specific (e.g. `audio/pcm`, `audio/pcmu`, `audio/pcma`). |
 | targetLanguage | `string` | — | The language to translate the audio into, as a BCP-47-style language tag (e.g. `en`, `es`, `fr-CA`). Supported values are provider-specific and validated by the provider. |
@@ -56,7 +56,7 @@ import { experimental_streamTranslate as streamTranslate } from 'ai';
 
 | Name | Type | Description |
 | --- | --- | --- |
-| fullStream | `AsyncIterableStream<TranslationStreamPart>` | A single-consumer live stream of translation parts: `audio`, `output-text-delta`, `output-text-final`, `source-transcript-delta`, `source-transcript-partial`, `source-transcript-final`, `raw`, and `error`. Access it once, before any result promise, when both stream parts and final results are needed. Accessing a result promise first consumes the stream internally and makes `fullStream` unavailable. |
+| fullStream | `AsyncIterableStream<SpeechTranslationStreamPart>` | A single-consumer live stream of translation parts: `audio`, `output-text-delta`, `output-text-final`, `source-transcript-delta`, `source-transcript-partial`, `source-transcript-final`, `raw`, and `error`. Access it once, before any result promise, when both stream parts and final results are needed. Accessing a result promise first consumes the stream internally and makes `fullStream` unavailable. |
 | sourceText | `Promise<string>` | The final source-language transcript of the input audio. |
 | translationText | `Promise<string>` | The final translated text in the target language. May resolve to an empty string for providers that produce only audio output. |
 | durationInSeconds | `Promise<number \| undefined>` | The duration of the source audio in seconds, if available. |
@@ -67,11 +67,13 @@ import { experimental_streamTranslate as streamTranslate } from 'ai';
 
 ## Notes
 
-- Experimental: `experimental_streamTranslate` may change in patch releases.
+- Experimental: `Experimental_SpeechTranslationModelV4` may change in patch releases.
+- Rename (7.1): `experimental_streamTranslate` was renamed `streamSpeechTranslation` and is no longer labeled experimental in the docs; the old name remains exported as a deprecated alias (confirmed in the ai@7.1.4 `.d.ts`, which also types `fullStream` as `SpeechTranslationStreamPart`).
+- Source: https://ai-sdk.dev/docs/reference/ai-sdk-core/stream-speech-translation (ai@7.1.4, retrieved 2026-12-10)
 - The result promises settle as the stream is consumed. If you stop consuming `fullStream` early (e.g. `break` out of the loop), the underlying provider connection is closed and pending result promises reject.
 - This is the AI SDK function via provider packages; for raw OpenAI realtime audio see openai-realtime-audio.
 
 ## Related
 
 - [Translation](./translation.md)
-- [experimental_streamTranscribe](./stream-transcribe.md)
+- [streamTranscription](./stream-transcription.md)

@@ -259,6 +259,7 @@ Message types referenced by the methods listed under `references/rest/ces/`.
 
 - The configuration to be used to generate the evaluation personas.
 - Version: v1beta
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GenerateAppResourceRequestHillClimbingFixConfig`
 
@@ -329,6 +330,7 @@ Message types referenced by the methods listed under `references/rest/ces/`.
 
 - Operation metadata for EvaluationService.GenerateEvaluation.
 - Version: v1beta
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GenerateEvaluationRequest`
 
@@ -705,11 +707,6 @@ Message types referenced by the methods listed under `references/rest/ces/`.
 - Response message for EvaluationService.ListEvaluationDatasets.
 - Version: v1beta
 
-### `ListEvaluationExpectationsResponse`
-
-- Response message for EvaluationService.ListEvaluationExpectations.
-- Version: v1beta
-
 ### Shape of `EvaluationResultGoldenExpectationOutcome`
 
 Generated from the Discovery schema (not in the official docs); values show each field type; it lists every field, including mutually exclusive ones (proto `oneof`; set at most one of each set, see the table):
@@ -730,7 +727,7 @@ Generated from the Discovery schema (not in the official docs); values show each
 
 ### Example `EvaluationResultGoldenExpectationOutcome` value
 
-Generated from the field types (not in the official docs): a JSON value that matches the table, with empty strings, `0` (`1` where the description allows only positive values), `false`, empty arrays and objects, and for an enum its first value other than `*_UNSPECIFIED` and deprecated values. int64 values are JSON strings, as in the Discovery `format`. It shows the JSON shape only; it is not a request to send as is (fill in the values the method needs, and omit output-only fields in requests). Deprecated fields are left out (`semanticSimilarityResult`; see the table and Notes). Of each set of mutually exclusive fields (proto `oneof`), only the first is shown (`observedToolResponse`, `observedAgentResponse`, `observedAgentTransfer`, `observedPayload` are left out; see the table and Notes).
+Generated from the field types (not in the official docs): a JSON value that matches the table, with empty strings, `0` (`1` where the description allows only positive values), `false`, empty arrays and objects (a nested object is left empty, so its required fields are not shown), and for an enum its first value other than `*_UNSPECIFIED` and deprecated values. int64 values are JSON strings, as in the Discovery `format`. It shows the JSON shape only; it is not a request to send as is (fill in the values the method needs, and omit output-only fields in requests). Deprecated fields are left out (`semanticSimilarityResult`; see the table and Notes). Of each set of mutually exclusive fields (proto `oneof`), only the first is shown (`observedToolResponse`, `observedAgentResponse`, `observedAgentTransfer`, `observedPayload` are left out; see the table and Notes).
 
 ```json
 {
@@ -956,12 +953,12 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `evaluationExpectations` | `array<string>` | Optional. The evaluation expectations to evaluate the conversation produced by the simulation against. Format: `projects/{project}/locations/{location}/apps/{app}/evaluationExpectations/{evaluationExpectation}` |
 | `maxTurns` | integer (int32) | Optional. The maximum number of turns to simulate. The maximum allowed value is 100. The default value is 100. |
 | `rubrics` | `array<string>` | Required. The rubrics to score the scenario against. |
-| `scenarioExecutionMode` | string enum | Optional. The execution mode for scenario evaluations. Values: `SCENARIO_EXECUTION_MODE_UNSPECIFIED`, `QUALITY_OPTIMIZED`, `SPEED_OPTIMIZED`. |
+| `scenarioExecutionMode` | string enum | Optional. The execution mode for scenario evaluations. Values: `SCENARIO_EXECUTION_MODE_UNSPECIFIED`, `QUALITY_OPTIMIZED`, `SPEED_OPTIMIZED`. `SCENARIO_EXECUTION_MODE_UNSPECIFIED` defaults to `QUALITY_OPTIMIZED`. |
 | `scenarioExpectations` | `array<EvaluationScenarioExpectation>` | Required. The ScenarioExpectations to evaluate the conversation produced by the user simulation. |
 | `task` | string | Required. The task to be targeted by the scenario. |
-| `taskCompletionBehavior` | string enum | Optional. Deprecated. Use user_goal_behavior instead. REST JSON field name of the replacement (a separate field with its own type; see its row): `userGoalBehavior` (`user_goal_behavior` in the description). Values: `TASK_COMPLETION_BEHAVIOR_UNSPECIFIED`, `TASK_SATISFIED`, `TASK_REJECTED`. |
+| `taskCompletionBehavior` | string enum | Optional. Deprecated. Use user_goal_behavior instead. REST JSON field name of the replacement (a separate field with its own type; see its row): `userGoalBehavior` (`user_goal_behavior` in the description). Values: `TASK_COMPLETION_BEHAVIOR_UNSPECIFIED`, `TASK_SATISFIED`, `TASK_REJECTED`. `TASK_COMPLETION_BEHAVIOR_UNSPECIFIED` defaults to `TASK_SATISFIED`. |
 | `userFacts` | `array<EvaluationScenarioUserFact>` | Optional. The user facts to be used by the scenario. |
-| `userGoalBehavior` | string enum | Optional. The expected behavior of the user goal. Values: `USER_GOAL_BEHAVIOR_UNSPECIFIED`, `USER_GOAL_SATISFIED`, `USER_GOAL_REJECTED`, `USER_GOAL_IGNORED`. |
+| `userGoalBehavior` | string enum | Optional. The expected behavior of the user goal. Values: `USER_GOAL_BEHAVIOR_UNSPECIFIED`, `USER_GOAL_SATISFIED`, `USER_GOAL_REJECTED`, `USER_GOAL_IGNORED`. `USER_GOAL_BEHAVIOR_UNSPECIFIED` defaults to `USER_GOAL_SATISFIED`. |
 | `variableOverrides` | `map<string, any>` | Optional. Variables / Session Parameters as context for the session, keyed by variable names. Members of this struct will override any default values set by the system. Note, these are different from user facts, which are facts known to the user. Variables are parameters known to the agent: i.e. MDN (phone number) passed by the telephony system. |
 
 ### `EvaluationScenarioExpectation` fields
@@ -993,9 +990,9 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `goldenEvaluationToolCallBehaviour` | string enum | Optional. Configures the default tool call behaviour for golden evaluations. Values: `EVALUATION_TOOL_CALL_BEHAVIOUR_UNSPECIFIED`, `REAL`, `FAKE`. |
 | `goldenRunMethod` | string enum | Optional. The default method used to run golden evaluations. This will be used if no golden_run_method is specified in the RunEvaluationRequest. Values: `GOLDEN_RUN_METHOD_UNSPECIFIED`, `STABLE`, `NAIVE`. |
 | `metricsConfig` | EvaluationMetricsConfig | Optional. Configures the default metrics for evaluations. |
-| `scenarioConversationInitiator` | string enum | Optional. Who starts the conversation in a scenario evaluation. Values: `SCENARIO_CONVERSATION_INITIATOR_UNSPECIFIED`, `USER`, `AGENT`. |
+| `scenarioConversationInitiator` | string enum | Optional. Who starts the conversation in a scenario evaluation. Values: `SCENARIO_CONVERSATION_INITIATOR_UNSPECIFIED`, `USER`, `AGENT`. `SCENARIO_CONVERSATION_INITIATOR_UNSPECIFIED` defaults to `USER`. |
 | `scenarioEvaluationToolCallBehaviour` | string enum | Optional. Configures the default tool call behaviour for scenario evaluations. Values: `EVALUATION_TOOL_CALL_BEHAVIOUR_UNSPECIFIED`, `REAL`, `FAKE`. |
-| `scenarioExecutionMode` | string enum | Optional. The execution mode for scenario evaluations. If not provided, will default to QUALITY_OPTIMIZED. Values: `SCENARIO_EXECUTION_MODE_UNSPECIFIED`, `QUALITY_OPTIMIZED`, `SPEED_OPTIMIZED`. |
+| `scenarioExecutionMode` | string enum | Optional. The execution mode for scenario evaluations. If not provided, will default to QUALITY_OPTIMIZED. Values: `SCENARIO_EXECUTION_MODE_UNSPECIFIED`, `QUALITY_OPTIMIZED`, `SPEED_OPTIMIZED`. `SCENARIO_EXECUTION_MODE_UNSPECIFIED` defaults to `QUALITY_OPTIMIZED`. |
 
 ### `EvaluationStep` fields
 
@@ -1307,7 +1304,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `evaluationType` | string enum | Optional. The type of evaluation to generate. Defaults to GOLDEN if unspecified. Values: `EVALUATION_TYPE_UNSPECIFIED`, `GOLDEN`, `SCENARIO`. |
+| `evaluationType` | string enum | Optional. The type of evaluation to generate. Defaults to GOLDEN if unspecified. Values: `EVALUATION_TYPE_UNSPECIFIED`, `GOLDEN`, `SCENARIO`. `EVALUATION_TYPE_UNSPECIFIED` defaults to `GOLDEN`. |
 | `source` | string enum | Optional. Indicate the source of the conversation. If not set, all sources will be searched. Deprecated (`deprecated: true` in the Discovery document; see Notes). Values: `SOURCE_UNSPECIFIED`, `LIVE`, `SIMULATOR`, `EVAL`, `AGENT_TOOL`. |
 
 ### `GenerateOnboardingSuggestionsRequest` fields
@@ -1430,7 +1427,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `detectionMode` | string enum | Optional. The detection mode of the supervisor. Values: `DETECTION_MODE_UNSPECIFIED`, `NON_BLOCKING`, `BLOCKING`. |
+| `detectionMode` | string enum | Optional. The detection mode of the supervisor. Values: `DETECTION_MODE_UNSPECIFIED`, `NON_BLOCKING`, `BLOCKING`. `DETECTION_MODE_UNSPECIFIED` defaults to `NON_BLOCKING`. |
 | `type` | string enum | Optional. The type of the supervisor. Values: `TYPE_UNSPECIFIED`, `INVALID_TEXT`, `LANGUAGE_SHIFT`, `SPEAKER_SHIFT`, `AUDIO_MISMATCH`, `MISSING_TOOL_CALL`, `CUSTOM`, `CHOPPY_AUDIO`, `PROFANITY`. |
 
 ### `Image` fields
@@ -1952,13 +1949,6 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `evaluationDatasets` | `array<EvaluationDataset>` | The list of evaluation datasets. |
 | `nextPageToken` | string | A token that can be sent as ListEvaluationDatasetsRequest.page_token to retrieve the next page. Absence of this field indicates there are no subsequent pages. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
 
-### `ListEvaluationExpectationsResponse` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `evaluationExpectations` | `array<EvaluationExpectation>` | The list of evaluation expectations. |
-| `nextPageToken` | string | A token that can be sent as ListEvaluationExpectationsRequest.page_token to retrieve the next page. Absence of this field indicates there are no subsequent pages. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
-
 ## Notes
 
 - Generated from the Discovery document(s) v1, v1beta of `ces` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/ces.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261016) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/ces.v1.json, v1beta (revision 20261016) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/ces.v1beta.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
@@ -1977,8 +1967,10 @@ Generated from the field types (not in the official docs): a JSON value that mat
 - Deprecated: `EvaluationScenario.taskCompletionBehavior` (v1beta) (`deprecated: true` in the Discovery document). Replacement or status stated in the description: "Use user_goal_behavior instead." REST JSON field name of the replacement (a separate field with its own type; see its row): `userGoalBehavior` (`user_goal_behavior` in the description).
 - Deprecated: `GenerateEvaluationRequest.source` (v1beta) (`deprecated: true` in the Discovery document). The Discovery document states no replacement.
 - Deprecated: `LanguageSettings.fallbackAction` (v1, v1beta) (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: This feature is no longer supported." "Use `enable_multilingual_support` instead to improve handling of multilingual input." REST JSON field name of the replacement (a separate field with its own type; see its row): `enableMultilingualSupport` (`enable_multilingual_support` in the description).
+- Deprecated: `LfA2aV1ImplicitOAuthFlow` (v1, v1beta) (the schema; its Discovery description). Replacement or status stated in the description: "Deprecated: Use Authorization Code + PKCE instead."
 - Deprecated: `LfA2aV1OAuthFlows.implicit` (v1, v1beta) (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: Use Authorization Code + PKCE instead."
 - Deprecated: `LfA2aV1OAuthFlows.password` (v1, v1beta) (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: Use Authorization Code + PKCE or Device Code."
+- Deprecated: `LfA2aV1PasswordOAuthFlow` (v1, v1beta) (the schema; its Discovery description). Replacement or status stated in the description: "Deprecated: Use Authorization Code + PKCE or Device Code."
 - Mutually exclusive fields of `EvaluationResultGoldenExpectationOutcome`: `observedToolCall`, `observedToolResponse`, `observedAgentResponse`, `observedAgentTransfer`, `observedPayload` are the members of `oneof result` in the proto (`google/cloud/ces/v1beta/evaluation.proto`, https://github.com/googleapis/googleapis/blob/2ebce051518da5fb33003def9d21c3986b989fb4/google/cloud/ces/v1beta/evaluation.proto, commit `2ebce05`), so a message contains at most one of them (for output-only fields, the response contains at most one). The Discovery document has no notation for `oneof` and lists them as independent fields.
 - Mutually exclusive fields of `EvaluationResultScenarioExpectationOutcome`: `observedToolCall`, `observedAgentResponse` are the members of `oneof result` in the proto (`google/cloud/ces/v1beta/evaluation.proto`, https://github.com/googleapis/googleapis/blob/2ebce051518da5fb33003def9d21c3986b989fb4/google/cloud/ces/v1beta/evaluation.proto, commit `2ebce05`), so a message contains at most one of them (for output-only fields, the response contains at most one). The Discovery document has no notation for `oneof` and lists them as independent fields.
 - Mutually exclusive fields of `EvaluationResultSpanLatency`: `resource`, `toolset`, `model`, `callback` are the members of `oneof identifier` in the proto (`google/cloud/ces/v1beta/evaluation.proto`, https://github.com/googleapis/googleapis/blob/2ebce051518da5fb33003def9d21c3986b989fb4/google/cloud/ces/v1beta/evaluation.proto, commit `2ebce05`), so a message contains at most one of them (for output-only fields, the response contains at most one). The Discovery document has no notation for `oneof` and lists them as independent fields.

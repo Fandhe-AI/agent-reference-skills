@@ -26,7 +26,7 @@ yarn deploy
 bun run deploy
 ```
 
-CI/CD 利用時は `CLOUDFLARE_API_TOKEN` を GitHub Actions シークレットに登録する。
+CI/CD 利用時は `CLOUDFLARE_API_TOKEN` を GitHub Actions シークレットに登録する。Cloudflare Pages は Hono v4 のみ（v5 で `hono/cloudflare-pages` アダプターは削除）。
 
 ## Vercel へのデプロイ
 

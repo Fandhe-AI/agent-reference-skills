@@ -106,7 +106,8 @@ Hermes mints a short-lived JWT from the stored refresh token on each inference c
 - A note on Hermes 4: Hermes-4-70B and Hermes-4-405B are available at heavily discounted rates but are frontier hybrid-reasoning chat models and are **not recommended inside Hermes Agent**; they are tuned for chat and reasoning, not the rapid-fire tool-calling loop. Use a frontier agentic model (`anthropic/claude-sonnet-4.6`, `openai/gpt-5.5-pro`, `google/gemini-3-pro-preview`, `deepseek/deepseek-v4-pro`) for agent work. The Portal's own model info page carries the same warning.
 - Subscription management: `portal.nousresearch.com/manage-subscription` or `hermes portal open`.
 - The Tool Gateway feature page has the full per-tool configuration matrix; the Subscription Proxy lets non-Hermes tools use your Portal subscription.
-- Source: https://hermes-agent.nousresearch.com/docs/integrations/nous-portal (pinned to v0.23.1)
+- A device-code sign-in (`hermes auth add nous --type oauth`, `/login` from chat, the Desktop sign-in) expires after 30 days without a token refresh. When the Portal reports that deadline with each token (`refresh_token_expires_in`), every refresh moves it forward, so a gateway that keeps running stays signed in; against a Portal that does not report it, Hermes assumes the older rule (30 days from the moment you approved the sign-in, however often the token refreshes). During the last three days `hermes auth status nous` prints the deadline and a running gateway posts a warning once a day to each home channel of the agent about to lose its sign-in; send `/login` to the bot in a direct message, or run `hermes auth add nous --type oauth` on the host, to start a new 30 days.
+- Source: https://hermes-agent.nousresearch.com/docs/integrations/nous-portal (pinned to v1.0.0, retrieved 2026-12-09)
 
 ### Migration (v0.22 -> v0.23)
 

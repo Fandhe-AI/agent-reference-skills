@@ -235,7 +235,7 @@ Approval requests preserve the original schema input in `inputSchemaInput` when 
 
 ### Signing approvals with `experimental_toolApprovalSecret`
 
-In the standard `useChat` pattern, the server rebuilds the conversation from the messages the client sends each turn, so message history is client-controlled input. Tool approvals reconstructed from this history are re-validated (schema check and policy re-evaluation), but without additional protection a client that crafts a valid-looking approval for a schema-conforming input can bypass the human-in-the-loop step. For sensitive tools, use `experimental_toolApprovalSecret`: the server HMAC-signs each approval request at issuance and verifies the signature when the approval is replayed. Configure it on `ToolLoopAgent` (or pass it directly to `generateText` or `streamText`).
+In the standard `useChat` pattern, the server rebuilds the conversation from the messages the client sends each turn, so message history is client-controlled input. Tool approvals reconstructed from this history are re-validated (schema check and policy re-evaluation), but without additional protection a client that crafts a valid-looking approval for a schema-conforming input can bypass the human-in-the-loop step. For sensitive tools, use `experimental_toolApprovalSecret`: the server HMAC-signs approval requests at issuance, except for automatic denials, and verifies the signature when the approval is replayed. Configure it on `ToolLoopAgent` (or pass it directly to `generateText` or `streamText`).
 
 ```ts
 const agent = new ToolLoopAgent({
@@ -252,7 +252,7 @@ The signature binds the approval to the exact tool name, tool call ID, and input
 2. Store it as an environment variable accessible to all server instances: `TOOL_APPROVAL_SECRET=your-generated-secret-here`
 3. Pass it to `ToolLoopAgent`, `generateText`, or `streamText` via `experimental_toolApprovalSecret`.
 
-Every serverless instance that might handle a request needs the same secret. When configured: approval requests without a valid signature are rejected (fail-closed); with no secret configured approvals work as before; the secret is never sent to the client or included in the stream.
+Every serverless instance that might handle a request needs the same secret. When configured: approval requests without a valid signature are rejected (fail-closed); approval requests for tool calls that the approval policy denied automatically are not signed, so a client cannot send a denied tool call back as approved; with no secret configured approvals work as before; the secret is never sent to the client or included in the stream.
 
 ## Notes
 
@@ -263,7 +263,7 @@ Every serverless instance that might handle a request needs the same secret. Whe
 - Subagent tools cannot use `toolApproval`.
 - During re-validation of approvals reconstructed from history, `toolCall.toolMetadata` and `toolCall.dynamic` come from the current server-side tool definition. The deprecated `toolCall.title` field is also restored from that definition. A server-side policy denial prevents execution even when the client supplies an approved response with a valid signature.
 - Chat SDK's `createChatTools` marks its write tools and `getUser` as needing approval. A `toolApproval` rule overrides those defaults; see the Chat Platforms page.
-- Source: https://ai-sdk.dev/docs/agents/tool-approvals (ai@7.0.173)
+- Source: https://ai-sdk.dev/docs/agents/tool-approvals (ai@7.1.4, retrieved 2026-12-10)
 
 ## Related
 

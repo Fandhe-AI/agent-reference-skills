@@ -33,6 +33,7 @@ Each option accepts `true` (enable default), `false` (suppress header), or a cus
 | `trustedTypes` | — | `Trusted-Types` policy name configuration |
 | `requireTrustedTypesFor` | — | `Require-Trusted-Types-For` enforcement scope |
 | `reportingEndpoints` | — | `Reporting-Endpoints` configuration |
+| `overwrite` | `true` | When `false`, a header that the handler set itself is kept instead of being replaced (headers the handler did not set are still added) |
 | `permissionsPolicy` | — | Object mapping feature names to arrays of origins or booleans |
 
 ## Notes
@@ -41,7 +42,20 @@ Each option accepts `true` (enable default), `false` (suppress header), or a cus
 - Import `SecureHeadersVariables` for type-safe nonce access via `c.get('secureHeadersNonce')`.
 - Be cautious about middleware ordering: later middleware overrides earlier header values for the same header name.
 - `permissionsPolicy` is the option name (the official table previously showed `permissionPolicy`). Serialization examples: `fullscreen: ['self']` gives `fullscreen=(self)`, `bluetooth: ['none']` gives `bluetooth=()`, `camera: false` gives `camera=()`, `microphone: true` gives `microphone=*`, `syncXhr: []` gives `sync-xhr=()`.
-- Source: https://hono.dev/docs/middleware/builtin/secure-headers (honojs/website@20aab4e0, retrieved 2026-11-14)
+- The middleware sets its headers after the handler runs, so a header that the handler set itself is replaced; set `overwrite: false` to keep it (Hono v4.13.19+). Example from the official page:
+
+```ts
+app.use(secureHeaders({ overwrite: false }))
+
+app.get('/uploads', (c) => {
+  // This stricter policy is kept
+  c.header('Content-Security-Policy', "default-src 'none'")
+  return c.html('<p>user content</p>')
+})
+```
+
+- Official page fix: in the default-style CSP example `styleSrcAttr` is now `["'none'"]` (it was `['none']`, which is not a valid CSP keyword source), and the custom nonce generator now uses `crypto.getRandomValues()` instead of `Math.random()`.
+- Source: https://hono.dev/docs/middleware/builtin/secure-headers (honojs/website@b82c004, retrieved 2026-12-10)
 
 ## Related
 

@@ -104,7 +104,6 @@ To set a CORS configuration on your bucket, you can use the AWS Management Conso
 - Dropped languages: .NET, Java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - Omitted: the Java and .NET examples under "Using the AWS SDKs" and the sentence that lists what they do (create a CORS configuration, modify it by adding a rule, set it on the bucket and delete it).
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/ManageCorsUsing.html (retrieved 2026-12-02): the only code on the source page is in the dropped languages, so the first CORS configuration (JSON) is borrowed from the page "Elements of a CORS configuration" of this skill; it is the configuration that the console procedure above asks you to paste.
-- Caution: the borrowed configuration is intentionally broad: its third rule allows GET requests from all origins (`"AllowedOrigins": ["*"]`); narrow it before use.
 
 ## Related
 

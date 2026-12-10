@@ -40,7 +40,6 @@ aws s3control delete-storage-lens-configuration-tagging --account-id={{222222222
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-lens-dashboard-delete-tags.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-lens-dashboard-delete-tags.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Dropped languages: java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
-- Caution: the CLI example deletes the user-defined tags of the dashboard configuration identified by `--config-id`; it does not delete the dashboard itself.
 
 ## Related
 

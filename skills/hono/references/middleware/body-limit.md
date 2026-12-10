@@ -33,5 +33,5 @@ app.post(
 - On Bun with bodies exceeding 128 MiB, configure `Bun.serve({ maxRequestBodySize })` or the `onError` handler will not be triggered.
 - The official page no longer states a default for `maxSize`; it is a required option, so the former "`100 * 1024`" default note was removed.
 - Since v4.13.18 the body is buffered in one array bounded by `maxSize` instead of one object per transfer chunk (GHSA-39q9-qp46-w8xg).
-- Source: https://hono.dev/docs/middleware/builtin/body-limit (honojs/website@20aab4e0, retrieved 2026-11-14)
+- Source: https://hono.dev/docs/middleware/builtin/body-limit (honojs/website@b82c004, retrieved 2026-12-10)
 - Source: https://github.com/honojs/hono/releases/tag/v4.13.18

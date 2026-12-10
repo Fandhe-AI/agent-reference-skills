@@ -151,6 +151,7 @@ return c.render('<h1>Hello</h1>')
 
 ## Notes
 
+- v5: `c.json(undefined)` (and a function or a symbol) throws a `TypeError`, like `Response.json()`; in v4 it returned an empty body. See guides/migrating-to-v5.md.
 - `c.res` mutations must happen before the response is sent; best done in middleware
 - `c.event` (Service Worker syntax) is discouraged; prefer `c.executionCtx`
 - `c.executionCtx.waitUntil()` defers async work beyond the response lifecycle

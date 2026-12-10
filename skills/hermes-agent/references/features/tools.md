@@ -117,14 +117,14 @@ Note that SearXNG is search-only. If you also need `web_extract`, point `web.ext
 
 ## Sudo Support
 
-Sudo prompts are handled interactively (password cached for the session) or via the `SUDO_PASSWORD` environment variable for unattended use.
+Sudo prompts are handled interactively (password cached for the session) or via the `SUDO_PASSWORD` environment variable for unattended use. `SUDO_PASSWORD` is sent to whichever terminal backend runs the command, so set it to the sudo password of that backend (the remote host for SSH, the container user for Docker); programs in a container, cloud sandbox or remote backend can read it there, so use one valid only in that environment or set up passwordless sudo in its image (Hermes logs a one-time warning). Where the backend's sudo supports `sudo -A` and its temp directory allows a helper script, the password is handed over through that helper; otherwise, and for commands that pass their own `-S` or `-A`, through stdin. A piped password is masked by its exact value in later tool results, transcripts and logs of that agent; masking needs at least 4 characters after trimming whitespace (a shorter password still works but is not masked, and a short password that is an ordinary word such as `true` also masks that word elsewhere).
 
 ## Notes
 
 - Trailing `&` auto-backgrounding: a foreground command whose only backgrounding is a trailing `&` (e.g. `python3 -m http.server 8765 &`) runs as `background=true` with the `&` removed; the result carries an `auto_backgrounded` note with the `session_id`, and the same approval checks apply. Mixed shapes (`server & curl ...`, `a; b &`, multi-line scripts), `nohup` / `disown` / `setsid` wrappers, command substitutions and commands whose approval category would change without the `&` are still refused with guidance.
 - Repeated waits on a quiet process: two `process(action="wait")` / `poll` calls in a row on a still-running process with no new output turn on `notify_on_complete` for it, and the result tells the agent to stop checking (the exit arrives later as its own message). New output, exit, or any other action resets the count. Applies where a completion can reach the agent (interactive CLI, TUI, desktop app, messaging chats); non-interactive `hermes chat -q`, `hermes -z`, cron, Kanban workers, stateless API requests, delegated subagents and `display.background_process_notifications: off` keep plain polling. To keep plain polling everywhere: `terminal.process_wait_auto_notify: false`.
 - `singularity` and `sprites` are plugin terminal backends (`terminal.backend: singularity` / `sprites`); `terminal.backend` built-ins are local, docker, ssh, modal, daytona, vercel_sandbox. The Sprites setup is described in the Configuration page ("Sprites Backend").
-- Source: https://hermes-agent.nousresearch.com/docs/user-guide/features/tools (pinned to v0.23.1)
+- Source: https://hermes-agent.nousresearch.com/docs/user-guide/features/tools (pinned to v1.0.0, retrieved 2026-12-09)
 
 ### Migration (v0.22 -> v0.23)
 

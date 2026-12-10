@@ -4,7 +4,7 @@ description: >
   Vercel AI SDK (TypeScript LLM ツールキット, ai / @ai-sdk/*, v7)。
   generateText, streamText, Output, ToolLoopAgent, createMCPClient, useChat, UIMessage,
   embed, generateImage, wrapLanguageModel, WorkflowAgent, HarnessAgent, AI Gateway, @ai-sdk/rsc、
-  experimental_extract, streamSpeech, steering, Chat SDK (chat-platforms), eve、v4 から v7 への移行。
+  experimental_extract, streamSpeech, streamTranscription, steering, stoppedBy, compaction, Durability, Chat SDK (chat-platforms), eve、v4 から v7 への移行。
 user-invocable: false
 ---
 
@@ -14,11 +14,12 @@ TypeScript 向け LLM アプリ開発ツールキット `ai`（AI SDK Core / UI 
 
 ## 対象バージョン
 
-- `ai` **7.0.173**（npm latest、2026-11-13 公開。旧 pin 7.0.142 = 2026-10-15）
-- GitHub タグ `vercel/ai` の `ai@7.0.173`（lightweight tag、commit `0e8e0543aeda7d4dd4ce6eade0d5b7d5a43644c1`）
-- 原本: `raw.githubusercontent.com/vercel/ai/ai@7.0.173/` 配下の `content/{docs,providers,cookbook}/**/*.mdx`
-- 同タグ時点の関連パッケージ: `@ai-sdk/react` 4.0.177 / `@ai-sdk/rsc` 3.0.173 / `@ai-sdk/workflow` 2.0.105 / `@ai-sdk/harness` 1.0.184 / `@ai-sdk/tui` 1.0.174 / `@ai-sdk/mcp` 2.0.99 / `@ai-sdk/devtools` 1.0.76 / `@ai-sdk/provider` 4.0.38 / `@ai-sdk/provider-utils` 5.0.81 / `@ai-sdk/gateway` 4.0.146 / `@ai-sdk/openai` 4.0.118 / `@ai-sdk/anthropic` 4.0.105 / `@ai-sdk/google` 4.0.121 / `@ai-sdk/amazon-bedrock` 5.0.142 / `@ai-sdk/openai-compatible` 3.0.92
-- サイト URL（`ai-sdk.dev`）に版指定は無い。取得日 2026-10-16（7.0.173 追従分は 2026-11-14）。各ページの `source:` は版なしの `ai-sdk.dev` パス
+- `ai` **7.1.4**（npm latest、2026-12-09 公開。旧 pin 7.0.173 = 2026-11-13）
+- GitHub タグ `vercel/ai` の `ai@7.1.4`（lightweight tag、commit `5d87b5fc94f9fb35bb86dd8889ae6727b85759d8`）
+- 原本: `raw.githubusercontent.com/vercel/ai/ai@7.1.4/` 配下の `content/{docs,providers,cookbook}/**/*.mdx`
+- 同タグ時点の関連パッケージ: `@ai-sdk/react` 4.0.199 / `@ai-sdk/rsc` 3.0.194 / `@ai-sdk/workflow` 2.0.126 / `@ai-sdk/harness` 1.0.206 / `@ai-sdk/tui` 1.0.195 / `@ai-sdk/mcp` 2.0.113 / `@ai-sdk/devtools` 1.0.98 / `@ai-sdk/provider` 4.0.40 / `@ai-sdk/provider-utils` 5.0.91 / `@ai-sdk/gateway` 4.0.166 / `@ai-sdk/openai` 4.0.133 / `@ai-sdk/anthropic` 4.0.119 / `@ai-sdk/google` 4.0.137 / `@ai-sdk/amazon-bedrock` 5.0.159 / `@ai-sdk/openai-compatible` 3.0.103
+- サイト URL（`ai-sdk.dev`）に版指定は無い。取得日 2026-10-16（7.0.173 追従分は 2026-11-14、7.1.4 追従分は 2026-12-10）。各ページの `source:` は版なしの `ai-sdk.dev` パス
+- 7.0.173 から 7.1.4 で本文が変わらなかったページの Notes の `Source: ... (ai@7.0.173)` は未更新のまま（内容は 7.1.4 と同一）。スキルが収録しないプロバイダー（xai / azure / groq 等）の 7.1 の変更は未追従
 
 ## ディレクトリ構成
 
@@ -86,13 +87,13 @@ skills/vercel-ai-sdk/
 | AI SDK の全体像・Core / UI / RSC の使い分けを知りたい | foundations | [references/foundations/README.md](references/foundations/README.md) |
 | プロバイダー選択・prompts・provider options の概念を知りたい | foundations | [references/foundations/README.md](references/foundations/README.md) |
 | generateText / streamText を呼びたい | core | [references/core/README.md](references/core/README.md) |
-| 構造化出力（Output）・ModelMessage・共通設定・reasoning を知りたい | core | [references/core/README.md](references/core/README.md) |
+| 構造化出力（Output）・ModelMessage・共通設定・reasoning・compaction（履歴圧縮）を知りたい | core | [references/core/README.md](references/core/README.md) |
 | smoothStream・ID 生成などユーティリティを知りたい | core | [references/core/README.md](references/core/README.md) |
 | ToolLoopAgent でエージェントを構築したい | agents | [references/agents/README.md](references/agents/README.md) |
 | ループ制御（stop condition・steering）・tool 承認・subagents・memory・Chat Platforms / eve を設定したい | agents | [references/agents/README.md](references/agents/README.md) |
 | Agent の出力を UI メッセージストリームとして返したい | agents | [references/agents/README.md](references/agents/README.md) |
 | tool の定義・tool calling・Zod / Valibot / JSON Schema を使いたい | tools-mcp | [references/tools-mcp/README.md](references/tools-mcp/README.md) |
-| createMCPClient で MCP サーバーに接続したい（MCP Apps / events 含む） | tools-mcp | [references/tools-mcp/README.md](references/tools-mcp/README.md) |
+| createMCPClient / createMCPTools で MCP サーバーに接続したい（MCP Apps / events 含む） | tools-mcp | [references/tools-mcp/README.md](references/tools-mcp/README.md) |
 | toolSearch・Code Mode・runtime context・first-party tools（Bash / Web Fetch）を使いたい | tools-mcp | [references/tools-mcp/README.md](references/tools-mcp/README.md) |
 | useChat でチャット UI を作りたい | ui | [references/ui/README.md](references/ui/README.md) |
 | UIMessage・stream protocol・transport・message metadata を扱いたい | ui | [references/ui/README.md](references/ui/README.md) |
@@ -107,7 +108,7 @@ skills/vercel-ai-sdk/
 | AI Gateway・provider registry・customProvider・OpenAI 互換プロバイダーを使いたい | providers | [references/providers/README.md](references/providers/README.md) |
 | wrapLanguageModel と language model middleware を使いたい | providers | [references/providers/README.md](references/providers/README.md) |
 | HarnessAgent で Claude Code / Codex を駆動したい | workflow-harnesses | [references/workflow-harnesses/README.md](references/workflow-harnesses/README.md) |
-| WorkflowAgent で durable なエージェントを作りたい | workflow-harnesses | [references/workflow-harnesses/README.md](references/workflow-harnesses/README.md) |
+| WorkflowAgent / Azure Durable Task で durable なエージェントを作りたい（Durability） | workflow-harnesses | [references/workflow-harnesses/README.md](references/workflow-harnesses/README.md) |
 | @ai-sdk/tui のターミナル UI を使いたい | workflow-harnesses | [references/workflow-harnesses/README.md](references/workflow-harnesses/README.md) |
 | エラー処理・telemetry・テスト・DevTools を設定したい | operations | [references/operations/README.md](references/operations/README.md) |
 | rate limiting・キャッシュ・ストリーム中断・Vercel デプロイを知りたい | operations | [references/operations/README.md](references/operations/README.md) |

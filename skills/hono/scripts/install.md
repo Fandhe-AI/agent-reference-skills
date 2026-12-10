@@ -43,6 +43,14 @@ deno init --npm hono@latest my-app
 cd my-app
 ```
 
+## 既存プロジェクトへの Hono CLI と AGENTS.md の追加
+
+```sh
+npx @hono/cli agent-init
+```
+
+`@hono/cli` を devDependencies に追加し、`AGENTS.md`（なければ `CLAUDE.md`）に Hono CLI の使い方を書き込む。`--no-install` で依存追加を省略できる。
+
 ## 既存プロジェクトへの hono の追加
 
 ```sh
@@ -83,7 +91,7 @@ bun add @hono/node-server
 
 ## Runtime adapter packages
 
-v4.13.10 以降、ランタイムアダプターは独立パッケージとして公開されている。`hono/<adapter>` の import パスは v4.13.10+ で deprecated、v5 で削除される。
+Hono v5 でランタイムアダプターは独立パッケージ（`@hono/*`）になり、`hono/<adapter>` の import パスは削除された（v4.13.10 で deprecated）。v5 の `hono` 本体は ESM only で Node.js 22.12 以上が必要。
 
 AWS Lambda:
 

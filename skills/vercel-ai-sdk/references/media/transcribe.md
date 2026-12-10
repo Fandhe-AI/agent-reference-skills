@@ -57,11 +57,11 @@ import { transcribe } from 'ai';
 ## Notes
 
 - Source: https://ai-sdk.dev/docs/reference/ai-sdk-core/transcribe (ai@7.0.173)
-- Stability: stable (no `experimental_` prefix). The streaming variant is experimental.
+- Stability: stable (no `experimental_` prefix). The streaming variant `streamTranscription` is also stable as of 7.1; only its lifecycle telemetry callbacks remain experimental.
 - Throws `AI_NoTranscriptGeneratedError` when no valid transcript can be generated (see Transcription).
 - This is the AI SDK function via provider packages; for raw OpenAI STT see openai-realtime-audio and openai-api-core.
 
 ## Related
 
 - [Transcription](./transcription.md)
-- [experimental_streamTranscribe](./stream-transcribe.md)
+- [streamTranscription](./stream-transcription.md)

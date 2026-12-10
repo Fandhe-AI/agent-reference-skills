@@ -19,7 +19,8 @@ voice:
   record_key: "ctrl+b"         # Push-to-talk key
   silence_threshold: 200       # RMS level for speech detection
   silence_duration: 3.0        # Seconds of silence before auto-stop
-  auto_tts: false              # Spoken replies toggle
+  auto_tts: false              # Enable automatic spoken replies in gateway chats
+  auto_tts_mode: "all"         # "all" (legacy default) | "voice_only"
 
 stt:
   provider: "groq"             # local | groq | openai | mistral | xai | elevenlabs | deepinfra
@@ -50,6 +51,7 @@ GROQ_API_KEY=gsk_...
 - Python dependencies are installed through PM (`pm.sync_venv([...], explicit=True)`), not `pip install`. After a dependency change, reactivate the checkout and restart Hermes. Extras: `voice`, `messaging`, `tts-premium`; the `all` extra does not include these.
 - Local Faster-Whisper is excluded on native Windows ARM64 and Intel macOS; use a cloud or command-based STT provider there.
 - NeuTTS: the declared `neutts` dependency requires Python below 3.14 while the Hermes runtime requires Python 3.14, so requesting this extra does not install NeuTTS there; choose a compatible provider. KittenTTS is unavailable on Intel macOS and Windows ARM64 (no `onnxruntime` / PyTorch wheels); a Python 3.14 constraint for KittenTTS is not stated in the source docs.
+- v1.0.0: `voice.auto_tts` now reads "enable automatic spoken replies in gateway chats" and `voice.auto_tts_mode` (`all` legacy default | `voice_only`) is new; `voice.beep_enabled: false` disables the record start/stop beeps; with `stt.enabled: true` the agent gets the quoted transcript followed by a `[User sent audio: <path>]` line so the recording stays reachable. When Desktop connects to a remote machine, it fetches the active agent's STT/TTS settings and calls the providers directly (`GET /api/audio/voice-config`); host-only providers (local whisper, `edge` TTS, command providers, plugins) fall back to the relay path.
 - Edge TTS supports 322 voices across 74 languages and requires no API key.
 - Discord voice channels require the Opus codec: `brew install opus` (macOS) or `sudo apt install libopus0` (Linux).
-- Source: https://hermes-agent.nousresearch.com/docs/user-guide/features/voice-mode (pinned to v0.22.2)
+- Source: https://hermes-agent.nousresearch.com/docs/user-guide/features/voice-mode (pinned to v1.0.0, retrieved 2026-12-09)

@@ -9,7 +9,7 @@ The AI SDK harness abstraction runs established agent harnesses (Claude Code, Co
 ## Signature / Usage
 
 ```ts
-const session = await agent.createSession();
+const session = await agent.createSession({ sandboxSession });
 
 try {
   const result = await agent.generate({

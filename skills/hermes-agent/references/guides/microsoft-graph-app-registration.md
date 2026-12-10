@@ -34,18 +34,14 @@ MSGRAPH_CLIENT_SECRET=<client-secret-value>
 chmod 600 ~/.hermes/.env
 ```
 
-Smoke test:
+Smoke test (the Graph auth smoke-test ships with the official `teams-pipeline` catalog plugin; install it, then force a token acquisition):
 
-```python
-python -c "
-import asyncio
-from tools.microsoft_graph_auth import MicrosoftGraphTokenProvider
-provider = MicrosoftGraphTokenProvider.from_env()
-token = asyncio.run(provider.get_access_token())
-print('Token acquired, length:', len(token))
-print(provider.inspect_token_health())
-"
+```bash
+hermes plugins install teams-pipeline --enable
+hermes teams-pipeline token-health --force-refresh
 ```
+
+A successful run prints a JSON health payload with `last_refresh_succeeded: true`, an `access_token_length`, and `expires_in_seconds` near 3600. On failure `last_refresh_succeeded` is `false` and `refresh_error` carries the Azure error code.
 
 ## Options / Props
 
@@ -74,8 +70,8 @@ Common errors:
 - The Hermes docs call the policy optional and state that without it every user's meetings are readable; however Microsoft Graph's onlineMeeting API docs state that for application permissions tenant administrators must create an application access policy and grant it to the user (https://learn.microsoft.com/en-us/graph/api/onlinemeeting-get), so treat this step as required. Propagation can take up to 30 minutes; the policy is PowerShell-only (MicrosoftTeams module, `Connect-MicrosoftTeams`).
 - Caveat: Microsoft Graph's own permission table for POST /teams/{id}/channels/{id}/messages lists ChannelMessage.Send as a delegated permission only, and application permissions (Teamwork.Migrate.All) are supported only for message import/migration — app-only (client-credentials) posting to channels or chats is not supported by Graph, so graph delivery_mode as described here may fail; verify against https://learn.microsoft.com/en-us/graph/api/channel-post-messages before relying on it.
 - Secret rotation: create a second secret, update `MSGRAPH_CLIENT_SECRET`, `hermes gateway restart`, verify, then delete the old secret.
-- Follow-up pages (webhook listener, pipeline configuration, outbound delivery) were described in the source as landing with later PRs.
-- Source: https://hermes-agent.nousresearch.com/docs/guides/microsoft-graph-app-registration (pinned to v0.23.1)
+- Next steps: webhook listener setup (Microsoft Graph Webhook Listener page), pipeline configuration (Teams Meetings page, installing the `teams-pipeline` plugin), and outbound delivery (Microsoft Teams page, Meeting Summary Delivery). This credentials setup is a standalone prerequisite and is safe to complete in advance.
+- Source: https://hermes-agent.nousresearch.com/docs/guides/microsoft-graph-app-registration (v1.0.0, retrieved 2026-12-09)
 
 ## Related
 

@@ -13,7 +13,7 @@ import { cohere } from '@ai-sdk/cohere';
 import { rerank } from 'ai';
 
 const { ranking } = await rerank({
-  model: cohere.reranking('rerank-v4.0-pro'),
+  model: cohere.reranking('rerank-v5.0-pro'),
   documents: ['sunny day at the beach', 'rainy afternoon in the city'],
   query: 'talk about rain',
 });
@@ -23,7 +23,7 @@ const { ranking } = await rerank({
 
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
-| `model` | RerankingModel | — | The reranking model to use. Example: `cohere.reranking('rerank-v4.0-pro')` |
+| `model` | RerankingModel | — | The reranking model to use. Example: `cohere.reranking('rerank-v5.0-pro')` |
 | `documents` | Array<VALUE> | — | The documents to rerank. Can be an array of strings or JSON objects. |
 | `query` | string | — | The search query to rank documents against. |
 | `topN` | number (Optional) | — | Maximum number of top documents to return. If not specified, all documents are returned. |
@@ -64,7 +64,7 @@ const { ranking } = await rerank({
 
 ```ts
 const { ranking, rerankedDocuments } = await rerank({
-  model: cohere.reranking('rerank-v4.0-pro'),
+  model: cohere.reranking('rerank-v5.0-pro'),
   documents: [
     'sunny day at the beach',
     'rainy afternoon in the city',
@@ -98,7 +98,7 @@ const documents = [
 ];
 
 const { ranking } = await rerank({
-  model: cohere.reranking('rerank-v4.0-pro'),
+  model: cohere.reranking('rerank-v5.0-pro'),
   documents,
   query: 'Which pricing did we get from Oracle?',
   topN: 1,
@@ -112,7 +112,7 @@ With provider options:
 
 ```ts
 const { ranking } = await rerank({
-  model: cohere.reranking('rerank-v4.0-pro'),
+  model: cohere.reranking('rerank-v5.0-pro'),
   documents: ['sunny day at the beach', 'rainy afternoon in the city'],
   query: 'talk about rain',
   providerOptions: {

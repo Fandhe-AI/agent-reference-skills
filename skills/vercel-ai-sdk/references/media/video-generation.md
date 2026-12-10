@@ -341,6 +341,7 @@ A small subset of the video models supported by the AI SDK providers (see the re
 
 | Provider | Model | Features |
 | --- | --- | --- |
+| Black Forest Labs | `flux-3.1-video` | Text-to-video, image-to-video, image/video/audio references, audio generation |
 | Black Forest Labs | `flux-3-video` | Text-to-video, image-to-video, keyframes, video continuation, audio generation |
 | FAL | `luma-dream-machine/ray-2` | Text-to-video, image-to-video |
 | FAL | `minimax-video` | Text-to-video |
@@ -360,6 +361,7 @@ A small subset of the video models supported by the AI SDK providers (see the re
 ### General notes
 
 - Experimental: `experimental_generateVideo` may change in patch releases.
+- Source: https://ai-sdk.dev/docs/ai-sdk-core/video-generation (ai@7.1.4, retrieved 2026-12-10)
 - This page covers `experimental_generateVideo` through AI SDK provider packages, not the raw provider video APIs. For raw OpenAI video (Sora) APIs see openai-images-video; its Videos API end-of-life is tracked in openai-api-core.
 - For running `generateVideo` as a durable workflow step, see the workflow-harnesses category (`generateVideo` in `@ai-sdk/workflow`).
 

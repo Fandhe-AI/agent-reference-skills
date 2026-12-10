@@ -30,7 +30,7 @@ docker run -d -p 3000:8080 \
 | `API_SERVER_PORT` | `8642` | HTTP port |
 | `API_SERVER_HOST` | `127.0.0.1` | Bind address |
 | `API_SERVER_KEY` | required | Bearer token; must match Open WebUI's `OPENAI_API_KEY` |
-| `API_SERVER_MODEL_NAME` | profile name | Model name shown in the picker |
+| `API_SERVER_MODEL_NAME` | agent name | Model name shown in the picker |
 | Open WebUI `OPENAI_API_BASE_URL` | — | Hermes API URL, must include `/v1` |
 | Open WebUI `OPENAI_API_KEY` | — | Must be non-empty and match `API_SERVER_KEY` |
 
@@ -40,10 +40,10 @@ docker run -d -p 3000:8080 \
 - Open WebUI talks server-to-server, so `API_SERVER_CORS_ORIGINS` is not needed.
 - Open WebUI env vars apply only on first launch; later change connections in Admin Settings -> Connections (or reset the data volume).
 - API Type: Chat Completions (default, recommended) or Responses (experimental, structured `function_call` / `function_call_output` SSE items; Open WebUI still sends full history client-side).
-- Multi-user: one profile per user with its own `.env` (`API_SERVER_ENABLED=true`, `API_SERVER_PORT=8650+`, `API_SERVER_KEY`), ports outside 8644 (webhook), 8645 (wecom-callback), 8646 (msgraph-webhook); add one connection per profile.
+- Multi-user: one agent (profile) per user with its own `.env` (`API_SERVER_ENABLED=true`, `API_SERVER_PORT=8650+`, `API_SERVER_KEY`), ports outside 8644 (webhook), 8645 (wecom-callback), 8646 (msgraph-webhook); add one connection per agent.
 - "No models": check the `/v1` suffix and Docker networking (`host.docker.internal`, `--network=host`, or `172.17.0.1` on Linux).
 - Adapted: On Linux without Docker Desktop, `host-gateway` resolves to the bridge address, so the default loopback bind (`API_SERVER_HOST=127.0.0.1`) is not reachable from the container. Use the upstream Option 2 (`docker run --network=host -e OPENAI_API_BASE_URL=http://localhost:8642/v1 ...`), or bind `API_SERVER_HOST` to an address the container can reach and restrict access (firewall), keeping `API_SERVER_KEY` set (required for every deployment).
-- Source: https://hermes-agent.nousresearch.com/docs/user-guide/messaging/open-webui (pinned to v0.23.1)
+- Source: https://hermes-agent.nousresearch.com/docs/user-guide/messaging/open-webui (pinned to v1.0.0)
 
 ## Related
 

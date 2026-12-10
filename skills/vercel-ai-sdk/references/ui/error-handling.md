@@ -70,6 +70,22 @@ type LoggerOptions =
   | Parameters<LogWarningsFunctionV6>[0];
 ```
 
+#### Per-call warning handler
+
+You can pass `onWarning` to `generateText`, `streamText`, or `ToolLoopAgent` to handle the warnings of a single call, e.g. to show them in a terminal UI instead of writing them to stderr. When `onWarning` is set, the warnings of that call are not sent to the global warning logger.
+
+```ts
+const result = streamText({
+  model: __MODEL__,
+  prompt: 'Hello, world!',
+  onWarning: ({ warnings, provider, model }) => {
+    // Show the warnings in your UI
+  },
+});
+```
+
+`onWarning` receives the warnings of each step, including prompt deprecations such as the legacy `image` content part. These are the same warnings as in `step.warnings`, `result.warnings`, and the `start-step` stream part.
+
 #### Deprecation codes
 
 | Code | Deprecated usage / replacement |
@@ -78,6 +94,8 @@ type LoggerOptions =
 | `AISDK_DEP_STREAM_OBJECT` | Use `streamText` with `output` instead of `streamObject`. |
 | `AISDK_DEP_EXPERIMENTAL_GENERATE_SPEECH` | Use `generateSpeech` instead of `experimental_generateSpeech`. |
 | `AISDK_DEP_EXPERIMENTAL_TRANSCRIBE` | Use `transcribe` instead of `experimental_transcribe`. |
+| `AISDK_DEP_EXPERIMENTAL_STREAM_TRANSCRIBE` | Use `streamTranscription` instead of `experimental_streamTranscribe`. |
+| `AISDK_DEP_EXPERIMENTAL_STREAM_TRANSLATE` | Use `streamSpeechTranslation` instead of `experimental_streamTranslate`. |
 | `AISDK_DEP_TOOL_RESULT_*` | Use `file` with tagged `data` instead of legacy tool-result content types. |
 | `AISDK_DEP_UI_MESSAGE_RAW_INPUT` | Use `input` instead of `rawInput` in UI tool parts. |
 | `AISDK_DEP_IMAGE_CONTENT_PART` | Use `file` with an image `mediaType` instead of `image` message parts. |
@@ -98,6 +116,7 @@ AI SDK-created client errors use exported error classes with marker-based `.isIn
 
 ## Notes
 
+- Source: https://ai-sdk.dev/docs/ai-sdk-ui/error-handling (ai@7.1.4, retrieved 2026-12-10)
 - Default logger emits each deprecation code once per loaded SDK instance. In Node.js these are `DeprecationWarning` with a stable `AISDK_DEP_*` code in `warning.code` (via `process.on('warning', handler)`); browser/edge console messages include the code in brackets. `--throw-deprecation`, `--no-deprecation`, `--trace-deprecation` affect all `DeprecationWarning`s and only the default Node.js logger.
 - Show a generic error message such as "Something went wrong." to avoid leaking server information.
 - For AI SDK UI requests, `APICallError.requestBodyValues` is `undefined` so prompts and messages are not copied into client-facing errors; response text remains available as `message` and `responseBody`.

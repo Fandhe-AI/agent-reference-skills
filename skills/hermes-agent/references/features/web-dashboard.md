@@ -1,6 +1,6 @@
 # Hermes Web Dashboard
 
-Browser-based administration panel (`hermes dashboard`) for configuration, API keys, MCP servers, messaging pairing and channels, webhooks, the gateway, memory, credentials, sessions, logs, analytics, cron jobs and skills.
+Deprecated (slated for removal) browser-based administration panel (`hermes dashboard`), replaced by the gateway Webapp (`hermes webapp`) and Hermes Desktop; for configuration, API keys, MCP servers, messaging pairing and channels, webhooks, the gateway, memory, credentials, sessions, logs, analytics, cron jobs and skills.
 
 ## Signature / Usage
 
@@ -10,6 +10,15 @@ hermes dashboard --port 8080
 hermes dashboard --host 0.0.0.0        # non-loopback bind engages the auth gate
 hermes dashboard --no-open
 hermes dashboard register              # register a Nous OAuth client id
+hermes gateway migrate --backends --apply --dry-run   # the plan and every blocker; changes nothing
+hermes gateway migrate --backends --apply [--yes]     # migrate (asks on a terminal without --yes)
+hermes gateway migrate --backends --restore [--yes]   # undo a finished migration
+hermes gateway migrate --backends --status [--json]   # state of the last or ongoing run
+```
+
+```yaml
+dashboard:
+  sessions: legacy   # gateway (default) | legacy (false/off/no also mean legacy); read once when serve starts
 ```
 
 ## Options / Props
@@ -20,7 +29,7 @@ hermes dashboard register              # register a Nous OAuth client id
 | `--host` | `127.0.0.1` | Bind address |
 | `--no-open` | — | Do not auto-open the browser |
 | `--insecure` | off | Deprecated no-op; no longer disables authentication |
-| `--isolated` | off | Dedicated per-profile server instead of routing to the machine dashboard |
+| `--isolated` | off | Dedicated per-agent server instead of routing to the machine dashboard; it lists only that agent and is not a security boundary (see Notes) |
 
 Auth configuration:
 
@@ -58,7 +67,7 @@ dashboard:
 
 ## Pages
 
-Status (auto-refresh 5 s, resource pressure banner), Chat (embedded TUI over `/api/pty`, session switcher, workspace picker), Config, API Keys, Sessions, Logs, Analytics (7/30/90 days), Cron, Profiles, Skills (including hub), MCP (with the `optional-mcps/` catalog), Webhooks, Pairing, Channels, System (host stats, update check, Nous Portal, curator, gateway, memory, credential pool, operations, checkpoints, shell hooks).
+Status (auto-refresh 5 s, resource pressure banner), Chat (embedded TUI over `/api/pty`, session switcher, workspace picker), Config, API Keys, Sessions, Logs, Analytics (7/30/90 days), Cron, Profiles (agents), Skills (including hub), MCP, Webhooks, Pairing, Channels, System (host stats, update check, Nous Portal, curator, gateway, memory, credential pool, operations, checkpoints, shell hooks).
 
 ## REST API
 
@@ -83,7 +92,7 @@ Management endpoint families accept `?profile=<name>` (or `"profile"` in the JSO
 - Binding to any non-loopback host engages the auth gate; with no auth provider registered the dashboard refuses to start (fail-closed). Providers: `basic` (username/password; trusted networks or VPN only), `nous` (Nous Portal OAuth, suitable for public internet), `self-hosted` OIDC (public PKCE client, no client secret; HTTPS issuer required except loopback), `session-token` (bundled `plugins/dashboard_auth/session_token`; the provisioned `HERMES_DASHBOARD_SESSION_TOKEN` as a credential), plus custom `DashboardAuthProvider` plugins (`supports_password` or `supports_token`).
 - A non-loopback `public_url` always engages the gate even on a loopback backend; the callback is `<public_url>/auth/callback`. List non-loopback TLS terminators in `dashboard.trusted_proxies` (wildcards and `0.0.0.0/0` rejected).
 - Cookies: `hermes_session_at` (15 minutes), `hermes_session_pkce` (10 minutes), `hermes_session_rt` (unused in contract v1). Audit log at `$HERMES_HOME/logs/dashboard-auth.log`; `/auth/password-login` is rate limited (default 10 per minute per IP).
-- Remote Desktop connects to a running `hermes dashboard` (Settings -> Gateways -> Remote gateway); the readiness probe hits only `GET /api/status`, while chat uses `/api/ws` (close code 4403 = request guard, 4401 = ticket failed). Verify with `curl -s http://<host>:9119/api/status | jq '.auth_required, .auth_providers'`. Use `RestartPreventExitStatus=78` in systemd units.
+- Remote Desktop connects to a running `hermes dashboard` (Settings -> Machines -> Remote machine); the readiness probe hits only `GET /api/status`, while chat uses `/api/ws` (close code 4403 = request guard, 4401 = ticket failed). Verify with `curl -s http://<host>:9119/api/status | jq '.auth_required, .auth_providers'`. Use `RestartPreventExitStatus=78` in systemd units.
 - The `/chat` tab needs a POSIX PTY (Linux, macOS, WSL2), Node.js and `ptyprocess`.
 - `/reload` in the CLI re-reads `~/.hermes/.env`.
 - CORS and browser WebSocket upgrades are granted only to the server's own origin: a loopback origin (`localhost`, `127.0.0.1`, `[::1]`) on the port the server is bound to (default `http://127.0.0.1:9119`, your `--port`, or a Desktop backend's ephemeral port). No fixed dev-server port (3000 / 5173) is trusted any more; other local pages get no CORS headers and their WebSocket upgrades are refused. A reverse proxy on another loopback port that rewrites `Host` needs its address in `dashboard.public_url` (`webapp.public_url` for the Webapp). A desktop dev build's backend also trusts that build's loopback `HERMES_DESKTOP_DEV_SERVER` renderer.
@@ -92,10 +101,21 @@ Management endpoint families accept `?profile=<name>` (or `"profile"` in the JSO
 - The dashboard frontend builds automatically on first launch (and on `hermes update`) with the Node and pnpm Hermes provisions; if it cannot provision them (e.g. lazy installs disabled) the update skips the build and `hermes dashboard` builds on first launch.
 - `DELETE /api/sessions/{id}` must carry the mutation identity (`request_id`, `expected_revision`, `expected_generation`) read from `GET /api/sessions/{id}/mutation-snapshot`; a partial identity is `409 mutation_identity_required`, none at all (Desktop 0.22.2 and older) is `409 client_upgrade_required`. The delete runs in the profile's gateway: a running or queued turn gives `409 session_busy`, a turn lost across a gateway restart `409 unknown_execution`. Deleting a session with executed turns leaves small terminal-receipt tombstones in `state_meta` (kept indefinitely) so exact retries return the same answer.
 - Bulk maintenance endpoints (`bulk-delete`, `empty`, non-dry-run `prune`, `owner-backfill`) take the exclusive `gateway.lock`; while that profile's gateway runs they return `409` (`Exclusive maintenance refused: Gateway runtime already owns profile <home>. Drain and stop the gateway, then retry.`). Run `hermes gateway stop` first; `dry_run` prune and read endpoints keep working.
-- The Channels page lists the built-in channels (Telegram, Discord, Slack, Matrix, Mattermost, WhatsApp, Signal, BlueBubbles/iMessage, Email, SMS/Twilio, DingTalk, Feishu/Lark, WeCom, WeChat, QQ Bot, API server, webhooks); platforms from installed plugins (Yuanbao, Home Assistant, ...) appear too.
+- The Channels page lists the built-in channels (Telegram, Discord, Slack, Matrix, Mattermost, WhatsApp, Signal, BlueBubbles/iMessage, Email, SMS/Twilio, Feishu/Lark, API server, webhooks); platforms from installed plugins (WeChat, QQ Bot, Yuanbao, DingTalk, WeCom, Home Assistant, ...) appear too.
 - Built-in themes: `default`, `default-large`, `nous-blue`, `midnight`, `ember`, `mono`, `cyberpunk`, `rose`; extension guide in Extending the Dashboard.
 - Development: `hermes dashboard --no-open` plus `pnpm install` + `pnpm run dev` in `web/` (Vite on 5173 proxying `/api` including WebSockets, with `Host` / `Origin` forwarded unchanged; `HERMES_DASHBOARD_URL` selects another backend; Vite's own CORS is off); build resource caps `HERMES_WEB_BUILD_MAX_OLD_SPACE_SIZE`, `HERMES_WEB_BUILD_THREADS`, `HERMES_WEB_BUILD_LIGHT=1`.
-- Source: https://hermes-agent.nousresearch.com/docs/user-guide/features/web-dashboard (pinned to v0.23.1)
+- Deprecated: the standalone web dashboard (`hermes dashboard`) is being removed. Use the gateway Webapp (`hermes webapp`) or Hermes Desktop, and configure remote sign-in with `hermes webapp register` / `hermes webapp password` (see Webapp Authentication). `hermes serve` is also deprecated for hosting chats: the gateway is the supported backend for Hermes Desktop, the Webapp and the mobile apps. For remote/non-loopback browser access on new setups use `hermes webapp --host 0.0.0.0`. Several auth details above (OAuth, basic, session-token, OIDC, `trusted_proxies`, cookies) are now documented on the Webapp Authentication page, and the gateway Webapp reads `webapp.public_url`, never `dashboard.public_url`.
+- `--isolated` is a routing and operations convenience, not tenant isolation: every agent under one OS user can read every other agent's files (routes that take an agent selector, `/api/fs/*` and the agent's own terminal and file tools can still reach sibling agents under `~/.hermes/profiles/*`), whatever auth each server uses. To keep people's data apart run each tenant's Hermes as a separate OS user or in a separate container (SECURITY.md section 2.2).
+- Dashboard chats run in the gateway (`dashboard.sessions`): by default (`gateway`, or unset) a standalone `hermes serve` / `hermes dashboard` hands each `/api/ws` chat to the gateway that owns the same agent, starting a sessions-only gateway (it serves chats only and does not connect the agent's messaging platforms) if none is running. A turn keeps going when serve restarts or stops (except with `local_runtime.enabled` when serve started the managed local model server). Cron Run now is handed to the gateway too (without one it returns `503` naming `session_relay`'s reason); a client's `/api/ws?profile=<name>` is honored (ignored with `legacy`); an unreachable gateway closes the socket with `4513` (`4514` = gateway socket ended without a close frame), also shown as `session_relay` on `GET /api/status`; Sessions-page bulk delete, Delete empty and prune are carried out by that gateway (a backup import still needs the gateway stopped); the terminal socket (`/api/console`) still runs in serve's own process. Where serve may not start a gateway (an elevated Windows service session, a NixOS / Home Manager install whose gateway is its own unit) chats stay in serve's process and `session_relay.state` reads `local`. On a Hermes Cloud agent (`HERMES_HOSTING=nous_cloud`) the default is `legacy`.
+- Moving a dashboard backend to the gateway: `hermes gateway migrate --backends` reports (`--dry-run`, `--json`), plans (`--apply --dry-run`; options `--address HOST:PORT`, `--keep-webapp-address`, `--force-interrupt`, `--json`) and carries out the move of an old `hermes dashboard` / `hermes serve` backend onto the gateway's Webapp at the same bind and port. Dry runs change nothing; `--apply [--yes]` records state in `backend_migration.json` with mode-600 backups of `config.yaml` and `.env`, copies `HERMES_DASHBOARD_*` sign-in settings into `.env`, installs the gateway as a user service, stops and disables the old unit (a drop-in with `RestartPreventExitStatus=78` keeps a manual start down), and checks every gateway address within 300 seconds; any failure rolls back what the run changed. `--restore [--yes]` undoes a finished move (refused when `config.yaml` or `.env` changed afterwards), `--status [--json]` shows the last or ongoing run, `--detach` runs in the background and `--expect TOKEN` guards against a changed backend. Exit codes: 0 done or nothing to do, 2 invalid invocation, 3 blocked (nothing changed), 4 failed and rolled back, 5 rollback incomplete (manual steps printed), 6 this kind of backend cannot be migrated automatically (Nix, s6/containers, a systemd system unit, Windows; steps printed), 7 `--detach` unconfirmed, 8 `--expect` token mismatch. A Hermes Cloud agent is never moved. After a move the address serves the Webapp (a different interface: the dashboard's pages are not there) and each browser signs in once more; a loopback address with no sign-in opens only through `hermes webapp`. `hermes dashboard` then cannot start on the gateway's port (exit 78, offering `--port <other>`). The dashboard's System page offers the same move as a "Move to a single Hermes" card (shown only when an older server serves the selected agent's home or the last run needs reporting). To keep the Web Dashboard at its address, do not move it: nothing moves by itself and `hermes update` only prints a notice. Only the exit-code and flag summary above is condensed; the official page has the full blocker list.
+- Source: https://hermes-agent.nousresearch.com/docs/user-guide/features/web-dashboard (pinned to v1.0.0, retrieved 2026-12-09)
+
+### Migration (v0.23 -> v1.0)
+
+- The web dashboard is deprecated in favor of the gateway Webapp and Hermes Desktop (see Notes); `hermes dashboard --host 0.0.0.0` examples were removed from the official page in favor of `hermes webapp --host 0.0.0.0`.
+- The MCP page no longer has an install catalog (the MCP catalog was removed; see MCP). Hub actions read "MCP add" instead of "MCP install".
+- Channels: WeChat, QQ Bot, DingTalk and WeCom now appear as plugin-provided platforms instead of built-in entries.
+- Desktop remote connections moved to Settings -> Machines -> Remote machine.
 
 ### Migration (v0.22 -> v0.23)
 

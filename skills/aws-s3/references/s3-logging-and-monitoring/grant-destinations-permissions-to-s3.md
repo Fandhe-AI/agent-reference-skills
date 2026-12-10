@@ -110,31 +110,6 @@ When `ArnLike` is used, the partition, service, account ID, resource type, and p
 
 #### AWS KMS key policy
 
-If the SQS queue or SNS topics are encrypted with an AWS Key Management Service (AWS KMS) customer managed key, you must grant the Amazon S3 service principal permission to work with the encrypted topics or queue. To grant the Amazon S3 service principal permission, add the following statement to the key policy for the customer managed key.
-
-##### JSON
-
-```json
-{
-    "Version":"2012-10-17",
-    "Id": "example-ID",
-    "Statement": [
-        {
-            "Sid": "example-statement-ID",
-            "Effect": "Allow",
-            "Principal": {
-                "Service": "s3.amazonaws.com"
-            },
-            "Action": [
-                "kms:GenerateDataKey",
-                "kms:Decrypt"
-            ],
-            "Resource": "*"
-        }
-    ]
-}
-```
-
 For more information about AWS KMS key policies, see [Using key policies in AWS KMS](https://docs.aws.amazon.com/kms/latest/developerguide/key-policies.html) in the *AWS Key Management Service Developer Guide*.
 
 For more information about using server-side encryption with AWS KMS for Amazon SQS and Amazon SNS, see the following:
@@ -145,7 +120,7 @@ For more information about using server-side encryption with AWS KMS for Amazon 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/grant-destinations-permissions-to-s3.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/grant-destinations-permissions-to-s3.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Caution: the KMS key policy example uses `"Resource": "*"` and the `s3.amazonaws.com` service principal without a condition; in a KMS key policy `"*"` refers to the key the policy is attached to. The example is intentionally broad; narrow it for real use, for example with `aws:SourceArn` and `aws:SourceAccount` condition keys.
+- Omitted: the paragraph under "AWS KMS key policy" and its key policy statement. The paragraph says that if the SQS queue or SNS topics are encrypted with an AWS KMS customer managed key, you must grant the Amazon S3 service principal permission to work with them by adding a statement to the key policy of that key. The statement is omitted because it grants `kms:GenerateDataKey` and `kms:Decrypt` to the `s3.amazonaws.com` service principal with `"Resource": "*"` and no `aws:SourceArn` or `aws:SourceAccount` condition; narrowing it would need conditions that the source does not give.
 
 ## Related
 

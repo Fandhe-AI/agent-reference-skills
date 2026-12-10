@@ -48,13 +48,13 @@ ssh -N \
 ## Notes
 
 - Auth servers validate `redirect_uri` against a loopback allowlist (`http://127.0.0.1:<exact-port>/callback`); binding `0.0.0.0` or another port would be rejected, so use the tunnel.
-- Desktop Skills -> MCP receives the callback on your computer and relays it, so no tunnel or `dashboard.public_url` is needed there.
+- Desktop Skills -> MCP receives the callback on your computer and relays it to the selected machine and agent, so no tunnel or `dashboard.public_url` is needed there. Tokens stay with the owning agent on that machine; leaving the MCP tab or changing its scope cancels pending flows.
 - Pitfall: editing `~/.hermes/config.yaml` to add an OAuth MCP server in a running session triggers a 30s MCP reload that is too short for interactive OAuth; use `hermes mcp login <server>` from a fresh terminal (waits 5 min).
 - mosh / tmux roaming does not carry `-L`; open a separate plain SSH session for the tunnel. With `ControlMaster=auto`, restart the master (`ssh -O exit user@remote-host`) if the tunnel does not come up.
 - `bind [127.0.0.1]:43827: Address already in use`: find the process with `lsof -iTCP:43827 -sTCP:LISTEN` and kill it.
 - Callback timeout: confirm the tunnel is alive and the port matches the latest `Waiting for callback on ...` line (Hermes may auto-bump).
 - Tokens are written under the Linux user that ran `hermes auth add ...`; authenticate as the user that runs the gateway / service (`sudo -u hermes -i`).
-- Source: https://hermes-agent.nousresearch.com/docs/guides/oauth-over-ssh (pinned to v0.23.1)
+- Source: https://hermes-agent.nousresearch.com/docs/guides/oauth-over-ssh (v1.0.0, retrieved 2026-12-09)
 
 ## Related
 

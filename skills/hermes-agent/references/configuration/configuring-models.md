@@ -20,7 +20,7 @@ Auxiliary override (vision on gemini-flash):
 auxiliary:
   vision:
     provider: openrouter
-    model: google/gemini-2.5-flash
+    model: google/gemini-3.5-flash-lite
     base_url: ''
     api_key: ''
     timeout: 120
@@ -49,7 +49,7 @@ Auxiliary task slots (one dashboard row per task; plugins can register more; eac
 | Task | When to override |
 |------|------------------|
 | Title Gen | Pin a fast model, or `auxiliary.title_generation.prefer_fast_model: true` |
-| Vision | Main model lacks vision (e.g. `google/gemini-2.5-flash`, `gpt-4o-mini`) |
+| Vision | Main model lacks vision (e.g. `google/gemini-3.5-flash-lite`, `gpt-4o-mini`) |
 | Compression | Avoid burning reasoning tokens on summarization |
 | Approval | `approval_mode: smart` — fast/cheap model decides auto-approval |
 | Review | The `/review` reviewer subagent; `auto` uses the main model, pin a different (often stronger) model for reviews |
@@ -145,12 +145,12 @@ curl -X POST -H "Content-Type: application/json" -H "X-Hermes-Session-Token: $TO
 - The dashboard auxiliary list no longer shows Web Extract and Skills Hub rows in v0.23.1; tasks the dashboard doesn't list remain configurable in `config.yaml` (see the Configuration page, Auxiliary Models).
 - `--once` breaks the prompt-cache prefix twice (out and back); may cost more in long cached sessions.
 - `-contributor` models (vendor may train on prompts): non-interactive startups (Kanban workers, cron) fail closed unless `hermes config set security.allow_data_training_tiers_noninteractive true`; revoke with `hermes config unset ...`.
-- Subscription speed: `agent.service_tier` is `normal`, `fast` or `ultrafast`. `GPT-6.1 Sol-900k` is a local context choice; the `-900k` suffix is removed from the model ID sent to OpenAI.
+- Subscription speed: `agent.service_tier` is `normal`, `fast` or `ultrafast`. A `-900k` choice (for example `GPT-6.2 Sol-900k`) is offered for every model whose Codex catalog publishes a larger `max_context_window` than `context_window` (no Hermes update needed; without a readable catalog it falls back to the known GPT-6.2 / GPT-6.1 / GPT-6 / GPT-5.6 list). CLI, TUI and messaging `/model` list it as its own row; Desktop shows a **900K context** switch in Options. It is a local context choice; the `-900k` suffix is removed from the model ID sent to OpenAI.
 - `hermes model` also writes `agent.reasoning_effort` (and `auxiliary.<task>.reasoning_effort` / `delegation.reasoning_effort`).
 - Legacy top-level `custom_providers:` (with `base_url`) is auto-migrated to the `providers:` dict on `hermes update` (config v12).
 - `model_aliases:` entries take precedence over `model.aliases:`; user aliases shadow built-in short names. If an alias sets neither `api_key` nor `key_env`, the key resolves from the alias host, never from the previously active provider.
 - The REST session token is injected into the dashboard HTML at startup and rotates on every server restart.
-- Source: https://hermes-agent.nousresearch.com/docs/user-guide/configuring-models (pinned to v0.23.1)
+- Source: https://hermes-agent.nousresearch.com/docs/user-guide/configuring-models (pinned to v1.0.0, retrieved 2026-12-09)
 
 ### Migration (v0.22 -> v0.23)
 

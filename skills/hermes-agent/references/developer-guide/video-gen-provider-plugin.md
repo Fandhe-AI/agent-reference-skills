@@ -95,7 +95,8 @@ Response keys: success (`success`, `video` URL or absolute path, `model`, `promp
 - Model families (FAL pattern): one catalog entry per family; pick `text_endpoint` vs `image_endpoint` inside `generate()` depending on `image_url`.
 - The agent sees the active backend's `capabilities()` in the tool description, rebuilt when the user changes backend.
 - Add a smoke test under `tests/plugins/video_gen/test_<name>_plugin.py` (xAI and FAL tests show the pattern).
-- Source: https://hermes-agent.nousresearch.com/docs/developer-guide/video-gen-provider-plugin (pinned to v0.23.1)
+- Local image paths never reach your `generate()`: the tool layer reads them through Hermes' guarded resolver and passes `data:image/...;base64,...` URLs (HTTPS URLs and existing `data:` URLs arrive unchanged). If your API caps the request body, return `"max_inline_image_chars": N` from `capabilities()` and the tool layer downscales inlined images until they fit N characters in total; without it, images are sent at full size.
+- Source: https://hermes-agent.nousresearch.com/docs/developer-guide/video-gen-provider-plugin (pinned to v1.0.0, retrieved 2026-12-09)
 
 ## Related
 

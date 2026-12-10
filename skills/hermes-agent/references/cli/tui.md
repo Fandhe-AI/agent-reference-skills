@@ -43,17 +43,17 @@ The status line also shows the working directory with git branch, per-prompt ela
 |---------|--------------|
 | `/help` | Overlay with categorized commands |
 | `/rewind` | Transcript browsing (no prime step): `←`/`→` pick an earlier prompt, `Enter` puts it in the composer to edit and resend (everything from it on is removed when you send), `f` forks a new session from just before it, `Esc` goes back. Also `Esc`, `Esc` on an empty composer |
-| `/sessions` (alias `/switch`) | Live session switcher |
+| `/resume` | Session switcher (was `/sessions` / `/switch` before v1.0); `/resume new` starts another live session |
 | `/model` | Modal model picker grouped by provider, with cost hints |
 | `/skin` | Live-preview theme |
-| `/details` | Toggle verbose tool-call details (global or per-section) |
+| `/verbose details` | Toggle verbose tool-call details (global or per-section); `/verbose density [on\|off\|toggle]` and `/verbose focus [on\|off\|status]` set density and focus view |
 | `/usage` | Rich token / cost / context panel |
 | `/agents` (alias `/tasks`) | Live subagent tree with kill/pause controls |
 | `/connectors` | Connector accounts list |
 | `/reload` | Re-read `~/.hermes/.env` into the running TUI |
 | `/mouse [on\|off\|toggle\|wheel\|buttons\|all]` | Mouse tracking preset (persists to `display.mouse_tracking`) |
 | `/terminal-setup` | Install VS Code / Cursor / Windsurf terminal bindings |
-| `/indicator` | Busy-indicator style |
+| `/statusbar indicator` | Busy-indicator style (was `/indicator` before v1.0) |
 
 ### Keybindings (differences from Classic CLI)
 
@@ -85,7 +85,7 @@ display:
   inline_images: auto        # auto | kitty | iterm | unicode | off — see the CLI guide's "Inline Images"
 ```
 
-Per-section defaults: `thinking` expanded, `tools` expanded, `subagents` follows `details_mode`, `activity` hidden. Runtime: `/details [hidden|collapsed|expanded|cycle]` and `/details <section> [hidden|collapsed|expanded|reset]` (sections: `thinking`, `tools`, `subagents`, `activity`).
+Per-section defaults: `thinking` expanded, `tools` expanded, `subagents` follows `details_mode`, `activity` hidden. Runtime: `/verbose details [hidden|collapsed|expanded|cycle]` and `/verbose details <section> [hidden|collapsed|expanded|reset]` (sections: `thinking`, `tools`, `subagents`, `activity`).
 
 ### Environment variables
 
@@ -110,7 +110,7 @@ Per-section defaults: `thinking` expanded, `tools` expanded, `subagents` follows
 - Typing while the agent is busy (`display.busy_input_mode: queue`, the TUI default) submits the message to the gateway immediately; the gateway's durable session queue orders it behind the running turn, survives a gateway crash or restart, and shows as `[queued] …` in the `queued (N)` panel of every client attached to the session (Desktop included).
 - Approval prompts offer "No, and tell Hermes what to do instead" after Deny: the typed instruction is steered into the running turn and the command is denied; if the turn already ended it is queued as the next prompt.
 - A standing `/goal` row shows e.g. `⊙ goal · 3/20 turns · 2 subgoals · …` and repaints as soon as anything changes the goal.
-- Source: https://hermes-agent.nousresearch.com/docs/user-guide/tui (pinned to v0.23.1)
+- Source: https://hermes-agent.nousresearch.com/docs/user-guide/tui (pinned to v1.0.0, retrieved 2026-12-09)
 
 ### Migration (v0.22 -> v0.23)
 

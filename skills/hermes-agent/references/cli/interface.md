@@ -111,7 +111,7 @@ Type `/` to open the autocomplete dropdown. Commands are case-insensitive.
 | `/voice tts` | Toggle spoken playback |
 | `/reasoning high` | Increase reasoning effort |
 | `/title <name>` | Name the current session |
-| `/sessions` | Open interactive session picker |
+| `/resume` | List recent sessions; type a number (or `/resume <number, title or id>`) to resume one (replaces `/sessions` in v1.0) |
 | `/compress` | Manually trigger context compression |
 | `/rollback` | Restore to a previous filesystem checkpoint |
 | `/verbose` | Cycle tool display mode (off → new → all → verbose) |
@@ -257,7 +257,8 @@ By default the CLI runs in quiet mode (suppresses verbose tool logging, kawaii-s
 - Layout styles: `display.cli_layout` picks how the classic CLI draws. The default `modern` prints plain scrollback rows (a 40-column bar opens each user message, answer and reasoning block; `❯` your message, `📖`/`💻` tool rows, `│` diffs, `☤` the answer), puts live activity on the composer's top rule and a status line under the composer; `display.cli_layout: classic` keeps the boxed panels and the status bar above the input.
 - Inline images: `display.inline_images: auto | kitty | iterm | unicode | off` draws attached images and local images produced by tools (`vision_analyze`, `image_generate`, screenshots) in the transcript. `auto` uses kitty/Ghostty graphics, and in the classic CLI iTerm2, WezTerm and Konsole protocols; everything else gets truecolor half-blocks. Only local files are drawn. The same setting drives the TUI.
 - Worktree cleanup: `hermes -w` sessions create disposable worktrees under `<repo>/.worktrees/`. A sweep runs at `hermes -w` startup and every 6 hours from the cron ticker: idle clean+merged trees are removed, and idle trees with uncommitted changes or unpushed commits are archived then removed (restorable). Commands: `hermes worktree list [--json]`, `hermes worktree prune [--dry-run] [--older-than DAYS] [--trees-only] [--branches-only]`, `hermes worktree restore <name> [--path DIR]`. Inside a session, `/worktree prune [--dry-run]`.
-- Source: https://hermes-agent.nousresearch.com/docs/user-guide/cli (pinned to v0.23.1)
+- Source: https://hermes-agent.nousresearch.com/docs/user-guide/cli (pinned to v1.0.0, retrieved 2026-12-09)
+- v1.0: a lost terminal (closed tab, dropped SSH or VS Code remote link, SIGHUP/SIGTERM) is a disconnect: the session's background subagents keep running and their results still reach the session; `/exit`, `/quit`, `/new` and Ctrl+D close the chat and stop them. The `-w` startup sweep also deletes a redundant worktree-less `hermes/hermes-*` / `pr-*` branch only once the session that created it is archived (kept while live or unknown; with no recorded session, until idle 24 hours).
 
 ### Migration (v0.22 -> v0.23)
 

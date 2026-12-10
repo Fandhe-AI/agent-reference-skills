@@ -70,4 +70,4 @@ The result promises settle as the stream is consumed. If you cancel the stream e
 
 - [Speech](./speech.md)
 - [generateSpeech](./generate-speech.md)
-- [experimental_streamTranscribe](./stream-transcribe.md)
+- [streamTranscription](./stream-transcription.md)

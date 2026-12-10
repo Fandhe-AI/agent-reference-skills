@@ -24,7 +24,7 @@ export const handler = streamHandle(app)
 
 ## Notes
 
-- Install with `npm i hono @hono/aws-lambda`; the `hono/aws-lambda` path is deprecated since v4.13.10 and will be removed in v5
+- Install with `npm i hono @hono/aws-lambda`; the `hono/aws-lambda` path was deprecated in v4.13.10 and is removed in v5
 - The `LambdaEvent` / `LambdaContext` / `ApiGatewayRequestContext` types are also imported from `@hono/aws-lambda`
 - `handle(app)` wraps the Hono app as a Lambda handler (request/response mode)
 - `streamHandle(app)` enables response streaming; requires `invokeMode: lambda.InvokeMode.RESPONSE_STREAM` in CDK
