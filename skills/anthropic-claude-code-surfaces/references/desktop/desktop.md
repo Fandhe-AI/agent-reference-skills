@@ -1,4 +1,4 @@
-<!-- source: https://code.claude.com/docs/en/desktop.md / last verified: 2026-11-14 -->
+<!-- source: https://code.claude.com/docs/en/desktop.md / last verified: 2026-12-10 -->
 
 # Desktop application
 
@@ -85,14 +85,14 @@ Feature-off keys (`browserExternalPageTools`, `disableMobileSimulatorTools`, `di
 - In `.claude/launch.json`, top-level `autoVerify: false` disables automatic post-edit verification (screenshots, error checks) per project
 - Worktrees are stored in `<project-root>/.claude/worktrees/` by default; each session gets its own isolated worktree copy of the project
 - Cloud sessions run on Anthropic-managed VMs and continue after closing the app; SSH sessions run on a remote machine you connect to; WSL sessions run inside a WSL 2 distribution (see `desktop-wsl.md`)
-- Computer use is a research preview (macOS 14+ and Windows; Pro, Max, or Ultra; not Team or Enterprise) that controls the actual desktop and is off by default (**Settings > This computer > System** or **Capabilities**; macOS also needs Accessibility and Screen Recording permissions). Claude prefers connectors, Bash, Claude in Chrome, and the iOS Simulator pane before screen control. Per-app access tiers are fixed by app category: View only (browsers, trading platforms), Click only (terminals, IDEs), Full control (everything else); approvals last for the session, or 30 minutes in Dispatch-spawned sessions
+- Computer use is a research preview (macOS 14+ and Windows; Pro, Max, or Ultra; public beta on Team and Enterprise, which needs Claude Desktop v18.33141.0 or later and an Owner turning it on at Organization settings > Capabilities; some organizations can't turn it on) that controls the actual desktop and is off by default (**Settings > This computer > System** or **Capabilities**; macOS also needs Accessibility and Screen Recording permissions). Claude prefers connectors, Bash, Claude in Chrome, and the iOS Simulator pane before screen control. Per-app access tiers are fixed by app category: View only (browsers, trading platforms), Click only (terminals, IDEs), Full control (everything else); approvals last for the session, or 30 minutes in Dispatch-spawned sessions
 - Desktop and CLI share configuration files (`CLAUDE.md`, `~/.claude/settings.json`, `~/.claude.json`, `.mcp.json`, hooks, skills) but Desktop lacks `--print`/scripting, agent teams, and full third-party provider routing by default
 - `/desktop` in the CLI moves a terminal session into Desktop (macOS and x64 Windows, subscription auth only)
 - `claude --desktop` (v2.1.285+) opens Desktop from your shell without starting a terminal session; add `--continue` for the most recent conversation in this directory, or `--resume <session-id>` (the ID from `/status`; a name doesn't work). Inside Desktop, `/resume` picks up a session started from the CLI (local sessions only, not SSH, WSL, or cloud)
 - On macOS, computer use can also run in the background while you keep working. Computer Use isn't available in the Linux desktop app
 - Panes such as the diff or terminal can pop out into their own window and dock back
 - When one body of work needs many cloud sessions, use a project: Claude starts and tracks the sessions for you from one conversation (see `claude-projects.md`)
-- Source: https://code.claude.com/docs/en/desktop.md (fetched 2026-11-14)
+- Source: https://code.claude.com/docs/en/desktop.md (fetched 2026-12-10)
 
 ### Layout and workspace
 
@@ -109,7 +109,7 @@ Feature-off keys (`browserExternalPageTools`, `disableMobileSimulatorTools`, `di
 - Suggested tasks: **Start**, **Do it here**, **Options**, **Start all** cards in local and SSH sessions on the current layout; a **Suggested task** card elsewhere
 - Continue in another surface: session menu > **Open in** > **Cloud** (conversation carried as a summary; not for SSH or WSL sessions) or an editor / file manager
 - Remote Control: a local session appears on your other devices once connected, via its **Remote Control** switch, `/remote-control`, or automatically when **Connect new sessions to Remote Control** is on (unless `remoteControlAtStartup` is `false` in managed settings; managed `false` needs Desktop v4.4212.0+). Turn off per session, in Settings, or with `disableRemoteControl: true` in `~/.claude/settings.json`
-- Dispatch (Cowork) can spawn Code sessions; requires Pro, Max, or Ultra (not Team or Enterprise); you get a push notification when it finishes or needs approval
+- Dispatch (Cowork) can spawn Code sessions, but Dispatch is being retired and isn't available to new users (see the Dispatch help article for what to do before it turns off); you get a push notification when a Dispatch-spawned session finishes or needs approval, and computer use in those sessions needs Pro, Max, or Ultra
 - Connectors are MCP servers with a graphical flow (**+** > **Add connectors**, manage under **Customize** > **Connectors**) in local and SSH sessions with a Claude account. Skills: local sessions load `~/.claude/skills/` (SSH reads the remote host's) plus skills enabled for your claude.ai account, except under `disableSideloadFlags`. Plugins: **+** > **Add plugins** in local and SSH sessions; not in cloud or WSL sessions
 
 ### Preview and Browser pane

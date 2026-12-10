@@ -1,4 +1,4 @@
-<!-- source: https://code.claude.com/docs/en/desktop-ios-simulator.md / last verified: 2026-11-14 -->
+<!-- source: https://code.claude.com/docs/en/desktop-ios-simulator.md / last verified: 2026-12-10 -->
 
 # Test iOS apps in the simulator
 
@@ -41,7 +41,9 @@ Check the selected install with `xcode-select -p`, then quit and reopen Claude D
 - Three actions still follow the session's permission mode after you allow a device: opening a URL on the device, building the app (`xcodebuild`; checking an in-progress build doesn't prompt), and installing and launching the app
 - Turn off access in the desktop app's settings, or organization-wide: `disableMobileSimulatorTools` managed setting blocks Claude's simulator tools (the pane stays usable for your own taps and the app can't override it); `requireCoworkFullVmSandbox` disables the pane and Claude's simulator tools entirely
 - Troubleshooting: if the pane doesn't open, state the goal explicitly ("run the app in the iOS Simulator and tap through the signup flow"), confirm Xcode and iOS simulators are installed, check for policy, HIPAA, or third-party provider restrictions, and update to v1.24012.0 or later. If it says no simulators were found, download the iOS simulator runtime from Xcode's settings or run `xcodebuild -downloadPlatform iOS`
-- Source: https://code.claude.com/docs/en/desktop-ios-simulator.md (fetched 2026-11-14)
+- Simulator devices: managed in Device Hub on Xcode 27, or under **Window > Devices and Simulators** on Xcode 26 and earlier
+- iPhone Duo: needs Claude Desktop v4.29.0 or later and Xcode 27.1 or later with its iOS simulator runtime (iOS 27.1). Name the device in your request, or pick it from the pane's device list (**Add simulator…** adds an iPhone Duo device type). Fold it with the three pose buttons next to the rotate button (**Closed**, **Half open**, **Open**; drag the slider above them for an angle in between), or ask Claude for a pose or a half-open hinge angle from 1 to 179 degrees. Before a layout check Claude may ask whether to export Xcode's agent skills to your personal skills folder, after which Claude Code loads them in your other projects too.
+- Source: https://code.claude.com/docs/en/desktop-ios-simulator.md (fetched 2026-12-10)
 
 ## Related
 

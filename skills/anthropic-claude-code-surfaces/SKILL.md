@@ -5,7 +5,7 @@ description: >
   Desktop app (launch.json, scheduled tasks, WSL, Linux, iOS simulator)、
   VS Code / JetBrains / Chrome 拡張 (Claude in Chrome)、
   claude.ai/code クラウドセッション (--cloud, --teleport, Projects)、mobile、
-  interactive mode, fullscreen, /tui, voice dictation, accessibility, computer use, artifacts。
+  interactive mode, fullscreen, /tui, voice dictation, accessibility, computer use, artifacts (/design-sync)。
 user-invocable: false
 ---
 
@@ -66,5 +66,5 @@ skills/anthropic-claude-code-surfaces/
 |--------|---------|------------|
 | Claude Desktop アプリの並行セッション・quickstart・Linux（beta）インストール・WSL 2 実行・iOS Simulator 連携・scheduled tasks を知りたい | desktop | [references/desktop/README.md](references/desktop/README.md) |
 | VS Code / JetBrains（IntelliJ, PyCharm, WebStorm 等）/ Chrome 拡張から Claude Code を使いたい | ide | [references/ide/README.md](references/ide/README.md) |
-| クラウドセッション（Use Claude Code in the cloud、claude.ai/code）の実行・`--cloud` / `--teleport` によるセッション移動・`claude -p --cloud <session-id>` による follow-up 送信・Projects（1 つの会話で多数の並列クラウドセッションを統括、Overview / Library タブ、自分のコンピューターでのスレッド実行）・mobile アプリからのタスク開始/監視を知りたい | web-mobile | [references/web-mobile/README.md](references/web-mobile/README.md) |
-| interactive mode のキーボードショートカット・fullscreen 描画・`/tui`（レンダラー切替・起動時のレンダラー規則）・`/focus`・screen reader（accessibility）・voice dictation・computer use（MCP 経由の画面操作）・artifacts 共有を知りたい | terminal-ux | [references/terminal-ux/README.md](references/terminal-ux/README.md) |
+| クラウドセッション（Use Claude Code in the cloud、claude.ai/code）の実行・`--cloud` / `--teleport` によるセッション移動・`claude -p --cloud <session-id>` による follow-up 送信・Projects（1 つの会話で多数の並列クラウドセッションを統括、Overview / Library タブ、自分のコンピューターでのスレッド実行、Team / Enterprise 組織での有効化）・cloud session から自分のコンピューターのフォルダーを使う設定・URL パラメーター（`claude.ai/code/new?repo=...&mode=...`）によるセッション開始・mobile アプリからのタスク開始/監視を知りたい | web-mobile | [references/web-mobile/README.md](references/web-mobile/README.md) |
+| interactive mode のキーボードショートカット・fullscreen 描画・`/tui`（レンダラー切替・起動時のレンダラー規則）・`/focus`・screen reader（accessibility）・voice dictation・computer use（MCP 経由の画面操作）・artifacts 共有・`/design-sync` による design system 同期を知りたい | terminal-ux | [references/terminal-ux/README.md](references/terminal-ux/README.md) |

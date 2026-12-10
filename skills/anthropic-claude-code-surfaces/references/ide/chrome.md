@@ -1,4 +1,4 @@
-<!-- source: https://code.claude.com/docs/en/chrome.md / last verified: 2026-11-14 -->
+<!-- source: https://code.claude.com/docs/en/chrome.md / last verified: 2026-12-10 -->
 
 # Use Claude Code with Chrome
 
@@ -49,7 +49,7 @@ Run `/chrome` at any time to check connection status, manage permissions, reconn
 - In auto mode, when the classifier approves a browser call to a site, the extension skips its own per-site check for that call (unless permission rules deny any site to Claude in Chrome)
 - With several connected browsers, run `/chrome` and select **Select browser…**
 - Fixed versions: startup no longer hangs when Chrome isn't running (v2.1.211); screenshot `save_to_disk` writes a file (v2.1.211)
-- Source: https://code.claude.com/docs/en/chrome.md (fetched 2026-11-14)
+- Source: https://code.claude.com/docs/en/chrome.md (fetched 2026-12-10)
 
 ### Session behavior and permissions
 

@@ -1,4 +1,4 @@
-<!-- source: https://code.claude.com/docs/en/web-quickstart.md / last verified: 2026-11-14 -->
+<!-- source: https://code.claude.com/docs/en/web-quickstart.md / last verified: 2026-12-10 -->
 
 # Get started with Claude Code in the cloud
 
@@ -39,7 +39,7 @@ Sessions run on an Anthropic-managed VM by default: clone and prepare (runs the 
 - Starting a task: pick repositories (several allowed) and optionally a branch, then a permission mode (Auto, Accept edits, Plan), then describe the task. Each task gets its own session and branch. `/mobile` in the CLI shows a QR code for claude.ai/mobile.
 - Review: the **Changes** card (for example `+42 -18`) opens the diff view, which compares against the base branch by default (**Compare against** to change). Hover a line and click **+** for inline comments, which are bundled with your next message. **Create PR** makes a PR with a generated title and description; right-click it and select **Create draft PR** to open drafts instead. The session stays live after the PR for further iteration or Auto-fix.
 - Troubleshooting: `/web-setup` warns when the `gh` token lacks the `workflow` scope (run `gh auth refresh -s workflow`); it is hidden when authenticated with an API key or third-party provider (run `/login`), when Quick setup is off on Team and Enterprise, when cloud sessions are disabled by an administrator, or when ZDR / HIPAA applies. `Could not create a cloud environment` means automatic creation failed and `No cloud environment available` means the CLI predates automatic creation; run `/web-setup` or add an environment at claude.ai/code. A failed setup script (non-zero exit) can be debugged with `set -x`, and the roughly five-minute environment-cache budget can be met by running installs in parallel with `&` and `wait` or moving large downloads into a SessionStart hook. Closing the tab doesn't stop a session; archive or delete it from the sidebar.
-- Source: https://code.claude.com/docs/en/web-quickstart.md (fetched 2026-11-14)
+- Source: https://code.claude.com/docs/en/web-quickstart.md (fetched 2026-12-10)
 - Troubleshooting: when an administrator has disabled cloud sessions, `/web-setup` returns `Cloud sessions are disabled by your organization's policy`; before v2.1.268 this case returned `Unknown command: /web-setup`. Run `/web-setup` inside the Claude Code CLI, not your shell.
 
 ## Related
