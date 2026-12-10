@@ -1,13 +1,12 @@
-# Profiles
+# Agents (profiles)
 
-A profile is a separate Hermes home directory with its own `config.yaml`, `.env`, `SOUL.md`, memories, sessions, skills, cron jobs, and state database. Creating a profile also creates a command alias of the same name (`coder chat`, `coder setup`, `coder gateway start`).
+An agent (formerly called a profile; the CLI still manages agents with `hermes profile`) is a separate Hermes home directory with its own `config.yaml`, `.env`, `SOUL.md`, memories, sessions, skills, cron jobs, and state database. Creating a profile also creates a command alias of the same name (`coder chat`, `coder setup`, `coder gateway start`).
 
 ## Signature / Usage
 
 ```bash
 hermes profile create coder       # creates profile + "coder" command alias
-coder setup                       # configure API keys and model
-coder chat                        # start chatting
+coder chat                        # start chatting (keys and model come from the current profile)
 ```
 
 Targeting a profile:
@@ -26,11 +25,13 @@ hermes profile use default         # switch back
 
 | Flag | Description |
 |------|-------------|
-| (none) | Blank profile with bundled skills seeded |
+| (none) | Blank agent with bundled skills seeded; it gets the current agent's API keys (bot tokens and allowlists left out) and model, and shares the default agent's logins |
 | `--description "<role>"` | Role text used by the kanban orchestrator for routing (`hermes profile describe` sets it later) |
 | `--clone` | Copy `config.yaml`, `.env`, `SOUL.md`, skills, `memories/MEMORY.md` and `memories/USER.md`, external memory-provider config, and `plugins/`; sessions, `state.db`, and cron start empty |
 | `--clone-from <source>` | Select the source profile; implies `--clone` |
 | `--clone-all` | Copy everything except per-profile history (sessions, `state.db`, `backups/`, `state-snapshots/`, `checkpoints/`) and cron jobs |
+| `--isolated-auth` | Copy the logins (`auth.json`) once instead of sharing them (an agent created from a named agent always gets a copy; single-use OAuth logins can't be copied, so for those providers the new agent reads the default agent's and `profile create` says so) |
+| `--no-credentials` | Copy no keys, logins or model; run `<name> setup` afterwards |
 | `--clone-channels` | Keep the source's messaging channels (bot tokens, allowlists, platform config); refused when a running multiplexed gateway already serves the source |
 | `--sync-imports` | Carry `import-sync.json` (written by `hermes import-agent`, the `agent-importers` plugin) so `hermes -p <name> import-agent --sync` keeps pulling from the same external Claude Code / Codex / Cursor trees (`~/.claude` / `~/.codex` / `~/.cursor`) |
 
@@ -58,7 +59,10 @@ terminal:
 ## Notes
 
 - A directory under `~/.hermes/profiles/` counts as a profile only if it holds one of `config.yaml`, `.env`, `SOUL.md`, `profile.yaml`, `auth.json`, `state.db`. Never point two agent processes at the same Hermes home; use an external memory provider for shared memory.
-- Terms: profile (persistent home), agent (running assistant), Bot Mode bot (a profile shown in the desktop roster), messaging bot (platform account), subagent (child from `delegate_task`).
+- Terms (v1.0.0): agent (persistent home; formerly "profile"), running agent (the process using it), roster agent (an agent shown in the Desktop / Webapp Agents roster; a Bot Mode bot in earlier docs), messaging bot (platform account), subagent (child from `delegate_task`).
+- When a gateway is running for the current agent, `profile create` asks it to make the agent, so the CLI, dashboard and Desktop create through the same process. With `HERMES_TUI_GATEWAY_URL` set the agent is made on that gateway's machine, and if it can't be reached the command fails and nothing is created locally. With no gateway running it is made in the terminal's own process.
+- A cloned agent with no model selection of its own inherits the current agent's model without querying the provider's catalog; provider and model stay pinned to the source selection, URL and credential references use the new agent's environment, and the source's model-level key, key pointer and context-length settings are not copied. Explicit model selections are still validated.
+- Desktop: **Cmd+K -> Export agent... / Import agent...** (chat: `/export`, `/import`).
 - Messaging channels (bot tokens, allowlists, `platforms:` sections, `gateway.multiplex_profiles` / `profile_routes`, pairing state) are never cloned unless `--clone-channels`; credentials shared with non-channel capabilities (`HASS_*`, `TWILIO_*`, `EMAIL_*`) are stripped only when the source's gateway would run that adapter.
 - OAuth logins for Anthropic, OpenAI Codex, and xAI use single-use refresh tokens and are not copied; the clone reads the root `~/.hermes/auth.json`. Give a profile its own login with `hermes -p <name> auth add <provider>`. Static API keys are copied.
 - Profiles do not sandbox the agent. `cwd: "."` on the local backend means the launch directory, not the profile directory. `SOUL.md` changes apply to new sessions.
@@ -71,7 +75,7 @@ terminal:
 - Sharing: export file (`/export`, `/import`) or git distribution (`hermes profile install` / `update`). PM state (`installs/`, `tools/`, `cache/`) is excluded from export/import/distribution.
 - Memory providers get a hook when a profile that selects them is created or renamed. Honcho (1.2.0 and later) uses it to give a cloned profile its own AI peer in the same user workspace and keeps that peer on rename; for an imported profile, run `hermes honcho sync`.
 - Inside the official Docker image, `hermes profile create <name>` registers an s6 service slot at `/run/hermes-service/gateway-<name>/` (v0.22.2 documented `/run/service/gateway-<name>/`).
-- Source: https://hermes-agent.nousresearch.com/docs/user-guide/profiles (pinned to v0.23.1)
+- Source: https://hermes-agent.nousresearch.com/docs/user-guide/profiles (v1.0.0, retrieved 2026-12-09)
 
 ### Migration (v0.22 -> v0.23)
 

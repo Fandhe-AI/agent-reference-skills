@@ -1,6 +1,6 @@
-# Profile Distributions: Share a Whole Agent
+# Agent Distributions: Share a Whole Agent
 
-A profile distribution packages a complete Hermes agent (SOUL, config, skills, cron jobs, MCP connections) as a git repository. Installers get the whole agent with one command and update it in place; their memories, sessions, and API keys stay untouched. The quick alternative is an export file (`.tar.gz`) made with `/export`.
+An agent distribution (formerly "profile distribution"; the CLI is still `hermes profile ...`) packages a complete Hermes agent (SOUL, config, skills, cron jobs, MCP connections) as a git repository. Installers get the whole agent with one command and update it in place; their memories, sessions, and API keys stay untouched. The quick alternative is an export file (`.tar.gz`) made with `/export`.
 
 ## Signature / Usage
 
@@ -50,8 +50,10 @@ Ownership on update: distribution-owned (`SOUL.md`, `config.yaml`, `mcp.json`, `
 - Install flow: clone to temp, show manifest, check `env_requires` against shell and existing `.env`, confirm, copy owned files (`.git/` stripped), write `.env.EXAMPLE` (copy to `.env` and fill in), optionally create the alias wrapper. Reserved names `hermes`, `test`, `tmp`, `root`, `sudo` are rejected.
 - Git ref pinning (`#v1.2.0`) is planned but not in the initial release; install tracks the default branch. Distributions are unsigned; shipped cron jobs install paused, while SOUL.md and skills are active immediately, so review before first run.
 - Export file: without `-o`, written to the managed `profile-exports/` directory under the default Hermes home (never into a Git checkout; refuses with "No safe automatic export destination" if none is safe). The desktop app adds `desktop.json` (skin, light/dark mode, custom themes, rail color, window layout). The default profile is exported via an allow-list; a named profile copies the whole directory minus credentials and `home/`, so it can include `memories/`, `sessions/`, `USER.md`, `state.db`, and logs. Inspect with `tar -tzf research-bot.tar.gz | less` before sharing.
+- A shipped cron job can pin its own `timezone` (for example a 09:00 `America/New_York` market update that every installer gets at the same instant) while the others follow each user's own timezone (see the Cron page, "Pinned and local-time jobs in a shipped agent").
+- Desktop export: **Cmd+K -> Export agent...**, or right-click an agent square in the agent rail -> **Export agent...**; a desktop export adds `desktop.json` (skin, light/dark mode, custom themes, rail color, window layout).
 - Pick a distribution for a versioned agent others track; pick an export for a one-off handoff or moving machines.
-- Source: https://hermes-agent.nousresearch.com/docs/user-guide/profile-distributions (pinned to v0.23.1)
+- Source: https://hermes-agent.nousresearch.com/docs/user-guide/profile-distributions (v1.0.0, retrieved 2026-12-09)
 
 ## Related
 

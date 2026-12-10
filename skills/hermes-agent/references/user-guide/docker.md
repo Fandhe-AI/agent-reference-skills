@@ -44,7 +44,17 @@ docker run -d \
   -p 9120:9120 \
   -e HERMES_DASHBOARD_BASIC_AUTH_USERNAME=admin \
   -e HERMES_DASHBOARD_BASIC_AUTH_PASSWORD="$(openssl rand -hex 16)" \
+  -e HERMES_DASHBOARD_BASIC_AUTH_SECRET="$(openssl rand -base64 32)" \
   nousresearch/hermes-agent gateway run
+```
+
+Interactive sign-in inside the running container (then restart the gateway):
+
+```sh
+# Nous Portal OAuth (recommended for tunnels and public hosts)
+docker exec hermes hermes webapp register --public-url https://hermes.example.com
+# Username and password (trusted LAN / VPN only)
+docker exec -i hermes hermes webapp password --username admin --password-stdin < /run/secrets/webapp_password
 ```
 
 Behind a tunnel or reverse proxy in another container (Cloudflare Tunnel, Caddy, Traefik, nginx):
@@ -98,7 +108,7 @@ Image tags:
 | `main` | Development image from main-branch builds |
 | `X.Y.Z` | Versioned stable image (use a digest for an exact pin) |
 
-Dashboard environment variables (`HERMES_DASHBOARD=1` brings up the supervised dashboard):
+Legacy dashboard environment variables (the standalone dashboard is deprecated and slated for removal; use the Webapp for new container deployments; `HERMES_DASHBOARD=1` brings up the supervised dashboard):
 
 | Environment variable | Description | Default |
 |---------------------|-------------|---------|
@@ -125,13 +135,18 @@ docker exec hermes hermes -p coder gateway status
 docker exec hermes hermes profile delete coder
 ```
 
+- The legacy dashboard (`HERMES_DASHBOARD=1`) is deprecated and being removed. A startup refusal (for example the auth gate refusing a non-loopback bind with no provider, exit 78) parks the s6 service instead of restarting it; the message is in `docker logs`, and a parked dashboard stays down until `docker restart` after fixing the configuration. With the dashboard session relay enabled (`dashboard.sessions: gateway`) a `HERMES_DASHBOARD=1` container with no running gateway starts one after ~12 seconds, persisting `gateway_state.json` on the volume (a later container on the same volume starts it too); `dashboard.sessions` defaults to `legacy`, set it explicitly to prevent the auto-start, and run `hermes gateway stop` for the affected agent(s) on a reused volume to clear the saved intent. Do not leave a bot or messaging token on a dashboard-only volume if another host polls that token.
 - Dashboard auth gate: engages when the bind is non-loopback and a `DashboardAuthProvider` is registered (username/password via `HERMES_DASHBOARD_BASIC_AUTH_USERNAME` + `_PASSWORD` for trusted networks; OAuth via `HERMES_DASHBOARD_OAUTH_CLIENT_ID`; self-hosted OIDC via `HERMES_DASHBOARD_OIDC_ISSUER` + `HERMES_DASHBOARD_OIDC_CLIENT_ID`). With no provider the dashboard fails closed at startup. Behind a reverse proxy set `dashboard.public_url` and `dashboard.trusted_proxies` (unbounded `*`, `0.0.0.0/0`, `::/0` are rejected).
 - Webapp in a container: keep `webapp.host: 0.0.0.0` (the default `127.0.0.1` is the container's own loopback, which neither a published port nor another container's proxy can reach; a proxy gets a 502 Bad Gateway; `hermes webapp --status` still reports `Serving at http://127.0.0.1:9120`). A non-loopback host needs one of the dashboard auth providers and refuses to start without one. Without `public_url`, links printed by `hermes webapp` use the container's own address, and behind a TLS-terminating proxy the sign-in callback would be built as `http://`. `dashboard.trusted_proxies` (shared by the Webapp listener) takes the proxy's exact IP or a bounded CIDR; `*`, `0.0.0.0/0` and `::/0` are rejected. Cloudflare Tunnel needs no published port; give its public hostname the service `http://hermes:9120`.
-- Webapp next to the dashboard (port 9119 vs 9120): `dashboard.public_url` and `webapp.public_url` are independent and the sign-in providers are shared. Nous sign-in uses one `HERMES_DASHBOARD_OAUTH_CLIENT_ID` registered with one callback, so it serves only one of the two hostnames; `hermes dashboard register --redirect-uri` updates an existing dashboard client in place (moving its callback). Native Desktop's Settings -> Web Access registers a separate Webapp client (`webapp/sign-in-registration.json`) but works only from the Desktop app on the same machine, so a headless container signs in on the other hostname with username/password.
+- Webapp next to the legacy dashboard (port 9119 vs 9120, separate hostnames): `dashboard.public_url` applies only to the dashboard and `webapp.public_url` only to the Webapp; username/password and OIDC settings are shared. For Nous sign-in on the Webapp run `docker exec hermes hermes webapp register --public-url https://<webapp-host>`: it saves a dedicated OAuth client in `/opt/data/webapp/sign-in-registration.json` without changing `HERMES_DASHBOARD_OAUTH_CLIENT_ID` in `.env`, so an existing dashboard keeps its own client (see the Webapp Authentication page, Nous Research).
+- Moving a dashboard backend to the gateway: `hermes gateway migrate --backends --apply` does not do this in a container (the slot and the Compose sidecar are declared by the image and Compose file; it exits 6). For the `dashboard` slot: `docker exec hermes hermes config set webapp.enabled true`, `webapp.host 0.0.0.0`, `webapp.port 9119` (the container's `HERMES_DASHBOARD_HOST` / `HERMES_DASHBOARD_PORT` if set), copy the dashboard's public address into `webapp.public_url` when it had one and `webapp.public_url` is unset (the dashboard takes the first set of `HERMES_DASHBOARD_PUBLIC_URL` in `/opt/data/.env`, `HERMES_DASHBOARD_PUBLIC_URL` in the container environment, then `dashboard.public_url`; `dashboard.trusted_proxies` already applies to the Webapp), recreate the container without `-e HERMES_DASHBOARD=1`, then check `docker exec hermes hermes webapp --status` and `hermes gateway migrate --backends --dry-run` (a just-started gateway may need ~5 seconds). For the Compose `dashboard` service (host network, `127.0.0.1:9119`): `docker compose exec gateway hermes config set webapp.enabled true`, `webapp.host 127.0.0.1`, `webapp.port 9119`, delete the `dashboard:` service and move its `HERMES_DASHBOARD_*` sign-in variables to the `gateway` service, then `docker compose up -d --remove-orphans` and `docker compose restart gateway`. `docker-compose.windows.yml` publishes `127.0.0.1:9119:9119` and binds `0.0.0.0` inside: set `webapp.host 0.0.0.0`, move the `ports:` entry to `gateway`, give it a sign-in provider, and pass `-f docker-compose.windows.yml`. As with upgrading, anything installed into the container's own filesystem is lost on recreate.
 - The TUI uses the same supervised s6 gateway as its local backend, even with no messaging platform configured: an interactive `--tui` launch starts the registered s6 gateway and waits for readiness. Named profiles attach to the root gateway; only profiles with `gateway.standalone: true` use their own slot. Client startup never installs a service or bypasses s6.
 - Interactive containers (`docker run -it ... --tui` or `bash`): the entrypoint defaults to `S6_LOGGING=2` and `S6_CMD_USE_TERMINAL=1` so supervised output does not overwrite the screen; console output goes to `/run/uncaught-logs/current` (runtime storage, lost on restart/removal). Headless containers still forward service output to `docker logs`; explicit `S6_LOGGING` / `S6_CMD_USE_TERMINAL` take precedence.
 - The image records Chromium's resolved executable in `/etc/hermes/chromium-executable-path` (read by Hermes when launching the browser); browser tools need shared memory (`--shm-size=1g`).
 - Never run two gateway containers against the same data directory. A dashboard in a separate container requires a shared PID and network namespace (for example `network_mode: host`).
+- NFS, CIFS/SMB and sshfs mounts are detected separately: a fresh database there starts in rollback (`DELETE`) journal mode unless `database.journal_mode` is set (`wal` forces WAL); an existing WAL database keeps WAL, logs a one-time startup warning with the `hermes sessions set-journal-mode delete` remedy, and is flagged by `hermes doctor`. Generic FUSE mounts are not classified (set `database.journal_mode: delete`).
+- Unattended gateway and cron sessions enable the tool-loop `same_tool_failure` hard stop by default (`non_interactive_hard_stop_enabled`); interactive CLI, TUI, Desktop and ACP sessions stay warning-only there. A repeated identical call is steered (not run again, the turn continues) on every platform.
+- Boot reconciler: a slot comes back only for agents whose recorded run intent is `running` (`desired_state`, written by `hermes gateway start`/`stop`; legacy `gateway_state` on older volumes); a non-standalone agent's slot stays down because its intent starts the root gateway that multiplexes it.
 - `state.db` runs in WAL mode; bind mounts across a VM boundary (virtiofs, 9p/drvfs) can corrupt it. A fresh DB there uses rollback (`DELETE`) mode; for an existing one set `database.journal_mode: delete` or use a named volume (`-v hermes-data:/opt/data`). `hermes doctor` flags the issue.
 - `/opt/hermes` is root-owned and read-only to the runtime user; mutable state belongs under `/opt/data`. The runtime user cannot apt-install; use a derived image (`FROM nousresearch/hermes-agent:latest`, `USER root`, `RUN apt-get ...`) for repeatable system dependencies.
 - Overriding `entrypoint:` drops the s6 supervision tree and the zombie reaper; add `init: true` (Compose) or `docker run --init`. Browser tools need `--shm-size=1g`.
@@ -147,7 +162,7 @@ model:
   base_url: http://vllm:8000/v1
   api_key: "none"
 ```
-- Source: https://hermes-agent.nousresearch.com/docs/user-guide/docker (pinned to v0.23.1)
+- Source: https://hermes-agent.nousresearch.com/docs/user-guide/docker (v1.0.0, retrieved 2026-12-09)
 
 ### Migration (v0.22 -> v0.23)
 

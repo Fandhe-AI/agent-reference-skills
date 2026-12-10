@@ -1,6 +1,6 @@
 # Operate the Teams Meeting Pipeline
 
-Runbook, go-live checklist, and operator worksheet for the Microsoft Teams meeting pipeline (after enabling it from the Teams Meetings user guide).
+Runbook, go-live checklist, and operator worksheet for the Microsoft Teams meeting pipeline (after installing the `teams-pipeline` catalog plugin with `hermes plugins install teams-pipeline --enable` and enabling the feature from the Teams Meetings user guide).
 
 ## Signature / Usage
 
@@ -54,9 +54,10 @@ Or a systemd timer (`hermes-teams-pipeline-maintain.service` oneshot running `/u
 - `--organizer-user-id` resolves through the organizer-scoped `/users/{id}/onlineMeetings` path, required for Teams `/meet/` short URLs; webhook-driven jobs derive the organizer from the notification `@odata.id`.
 - First setup order: `validate`, `token-health --force-refresh`, `subscriptions`; then confirm a real meeting event via `list` / `show`.
 - Triage: no jobs created (check `msgraph_webhook` enabled, URL points to `/msgraph/webhook`, `MSGRAPH_WEBHOOK_CLIENT_STATE` matches, subscriptions not expired); retries or failures before summarization (transcript / recording permissions, `ffmpeg` for recording fallback, token health); not delivered to Teams (`platforms.teams.enabled: true`, `delivery_mode`, `incoming_webhook_url`, `chat_id` or `team_id` + `channel_id`); duplicate replays (manual `run`, existing sink record).
+- `run` re-fetches the meeting artifacts and re-summarizes the stored job into the job store, with an empty pipeline config and no sinks: it does not deliver the summary anywhere. It has no automated test and has not been run against a real tenant.
 - Go-live checklist: Graph credentials, `msgraph_webhook` reachable, client state set, transcript subscription (recording subscription if STT fallback), `ffmpeg`, Teams delivery target verified, Notion / Linear sinks only if needed, `validate` OK, `token-health --force-refresh` OK, renewal scheduled, end-to-end job stored, summary delivered.
 - The source also includes blank operator and change-review worksheets (notification URL, tenant ID, client ID, client state, subscriptions, delivery mode, chat/team/channel, Notion database ID, Linear team ID, store path override, owner).
-- Source: https://hermes-agent.nousresearch.com/docs/guides/operate-teams-meeting-pipeline (pinned to v0.23.1)
+- Source: https://hermes-agent.nousresearch.com/docs/guides/operate-teams-meeting-pipeline (v1.0.0, retrieved 2026-12-09)
 
 ## Related
 

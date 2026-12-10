@@ -1,6 +1,6 @@
-# Hermes Desktop
+# Hermes Desktop & Webapp
 
-The native Hermes desktop app (Electron shell plus React chat surface) built around the same agent as the CLI and gateway: same config, API keys, sessions, skills, and memory. Runs on macOS (Apple Silicon), Windows, and Linux.
+The native Hermes desktop app (Electron shell plus React chat surface; also served to browsers as the Webapp) built around the same agent as the CLI and gateway: same config, API keys, sessions, skills, and memory. Runs on macOS (Apple Silicon), Windows, and Linux.
 
 ## Signature / Usage
 
@@ -25,20 +25,21 @@ Launch flags:
 Webapp (the Desktop workspace served to a normal browser by the gateway; not the Web Dashboard):
 
 ```bash
-hermes config set webapp.enabled true
-hermes gateway restart
 hermes webapp
 ```
 
 | Command / key | Description |
 | --- | --- |
-| `hermes webapp` | Builds the bundle if out of date, starts the gateway if not running, opens a one-use sign-in link (works once, within 60 s); served at `http://127.0.0.1:9120` by default |
+| `hermes webapp` | Turns `webapp.enabled` on if it is off, builds the bundle if out of date, starts or restarts the gateway if needed, opens a one-use sign-in link (works once, within 60 s) at `http://127.0.0.1:9120` by default |
+| `hermes webapp register [--lan \| --public-url <url>]` | Register Nous Portal sign-in for the LAN address or a public HTTPS address (also sets `webapp.public_url`) |
+| `hermes webapp password --username <name> [--password-stdin]` | Set username/password sign-in (trusted LAN / VPN); then e.g. `hermes webapp --host 0.0.0.0` |
+| `hermes webapp --host 0.0.0.0` | Serve beyond loopback; turns on the Webapp sign-in gate, which refuses to serve remotely until a sign-in provider is configured |
 | `hermes webapp --no-open` | Print the one-use link instead of opening a browser (SSH, BSDs / illumos, WSL print it automatically) |
 | `hermes webapp --status` | Whether the gateway serves the Webapp and, if not, why |
 | `hermes webapp --sign-out` | Sign out every tab at once (also every browser signed in with a dashboard account behind the sign-in gate) |
 | `hermes webapp --build-only` / `--force-build` | Build the bundle (installs its npm dependencies even with lazy installs disabled) |
-| `hermes -p <profile> webapp` | Open the Webapp on a named profile |
-| `webapp.enabled` / `webapp.host` / `webapp.port` / `webapp.public_url` | Enable, bind host (`0.0.0.0` requires the dashboard sign-in gate), port (default 9120), and HTTPS address behind a same-machine proxy or tunnel (requires sign-in) |
+| `hermes -p <profile> webapp` | Open the Webapp on a named agent (agents served by the default gateway share its Webapp) |
+| `webapp.enabled` / `webapp.host` / `webapp.port` / `webapp.public_url` | Enable, bind host (`0.0.0.0` requires the Webapp sign-in gate), port (default 9120), and HTTPS address behind a same-machine proxy or tunnel (requires sign-in) |
 | `hermes sessions adopt` | Adopt chats written before the gateway owned sessions so the browser can continue them |
 
 ## Options / Props
@@ -74,12 +75,15 @@ desktop:
 
 ## Notes
 
-- Interfaces sharing one agent: Desktop app, CLI (`hermes`) and TUI (`hermes --tui`), Web Dashboard (`hermes dashboard`). Sessions started in one resume in the others.
+- Interfaces sharing one agent: Desktop app, Webapp (`hermes webapp`, the Desktop workspace served by the gateway to a browser; the replacement for the deprecated Web Dashboard), CLI (`hermes`) and TUI (`hermes --tui`), and the deprecated Web Dashboard (`hermes dashboard`, slated for removal). Sessions started in one resume in the others.
 - Features: streaming chat with tool activity, right-hand preview rail, in-app browser **Annotate** comment mode, composer history and queue editing, conversation timeline rail, find in page (Cmd/Ctrl+F), status bar (per-session YOLO toggle, context-usage meter, optional cache hit rate and tokens/s), model picker in the composer (sticky UI state that never overwrites the profile default; default is set in Settings -> Model), file browser, Artifacts gallery, tabs / multiple windows / panes, Interface mode (Advanced default, Simple chat-first), minimize to tray, terminal pane (Ctrl+`), live Subagents frame (Steer / Stop), Git review pane (Cmd/Ctrl+G) and worktrees (Cmd/Ctrl+Shift+B), Memory Graph (`/journey`), Quick Entry (default Ctrl/Cmd+Shift+Space), voice, HUD mode (Cmd/Ctrl+Shift+H), command palette (Cmd/Ctrl+K or P), rebindable shortcuts (Cmd/Ctrl+/), UI language switcher, profile export/import.
-- Settings: Providers pane (Applies to scope for profiles, Custom Endpoints with API Mode Auto-detect / Chat Completions / Responses API / Anthropic Messages, saved as `providers.<id>.api_mode`), Keep computer awake, per-task auxiliary reasoning effort, VS Code Marketplace themes. With two or more profiles an **Applies to** chip row selects which profile edits target.
-- Bot Mode is built in and on by default (see bot-mode.md). Multi-gateway registry and `@profile-device` handles are in multi-connection-desktop.md.
+- Settings: Providers pane (Applies to scope for profiles, Custom Endpoints with API Mode Auto-detect / Chat Completions / Responses API / Anthropic Messages, saved as `providers.<id>.api_mode`), Keep computer awake, per-task auxiliary reasoning effort, VS Code Marketplace themes. With two or more profiles an **Applies to** chip row selects which agent edits target.
+- The Agents view (formerly Bot Mode) is built in and on by default in Desktop and the Webapp (see bot-mode.md). The machine registry (formerly the gateway registry, Settings -> Machines) and `@name-device` handles are in multi-connection-desktop.md.
+- Setup guide (v1.0.0): with **Redesigned interface** on, first-run setup is a guide (appearance and optional metrics, then a model-connection check; a working provider is retained, or choose the free model / connect your own). It resumes after reload; Finish opens an ordinary chat draft; **Settings -> Advanced -> Run again** revisits it unless an administrator disabled it; turning the redesign off restores the classic conversational setup. First-run progress (`onboarding.run`, `onboarding.step`) lives in the root/default agent's `config.yaml`.
+- Agent workspace (v1.0.0): the redesigned workspace is the default for new and existing installs: a global navigation rail (Chats, Agent settings, Capabilities, Library (Artifacts), Routines, plus enabled plugin pages) beside New session, Pinned chats, and chats nested under machine-grouped agents. Clicking an agent's name or avatar opens its Bot Chat; its settings action configures it. Saved skins and light/dark/system appearance apply independently. Recovery: turn off **Settings -> Appearance -> Redesigned interface**, use **Switch back to classic** / **Start in classic** on the crash / boot-failure screen, open the Webapp with `?shell=classic`, or as a last resort set `"hermes.desktop.agentShell.v1": "false"` in `~/.hermes/ui-preferences.json`. The redesigned composer places model and reasoning controls above the input; the machine status menu reports connection and inference readiness separately.
+- Webapp access (v1.0.0): binding beyond loopback (`0.0.0.0`, `::`, a LAN / Tailscale IP) or setting `webapp.public_url` turns on the Webapp sign-in gate (see Webapp Authentication). With the gate active `hermes webapp` opens, in order: `webapp.public_url`; the configured `webapp.host` IP; on a wildcard LAN bind the LAN address registered by `hermes webapp register` or Web Access -> Start while it still matches this machine's IP and `webapp.port`; else `127.0.0.1:<port>`. Behind a same-machine proxy keep `webapp.host` on `127.0.0.1` and set `webapp.public_url`. `hermes webapp --sign-out` closes all Webapp sockets (including Agent Screen viewers), invalidates one-use links, and signs out every browser that authenticated through the gate. The Webapp's **Settings -> Machines** has the same saved connections list as the native app; the browser talks only to the machine serving the page.
 - How it works: the React renderer talks to the profile's gateway. On first use of a local profile the app runs `hermes gateway ensure`, which attaches to the gateway serving that profile or starts it (an installed systemd/launchd service where one exists, otherwise a detached daemon; `ensure` never installs a service). One gateway per host serves every profile unless a profile is marked `gateway.standalone: true`; Desktop dials `/api/ws` with one-use tickets, the same process `hermes chat`, the TUI and messaging use. The gateway keeps running after you quit and has no idle shutdown (`hermes gateway stop` or the Settings gateway controls stop it). The app needs no separate `hermes serve` process and never requires the web dashboard. Bundled apps use their included backend; otherwise resolution honours `HERMES_DESKTOP_HERMES_ROOT`, the development checkout, `HERMES_DESKTOP_HERMES`, then a managed install. Runtime lives in `HERMES_HOME` (`~/.hermes`, or `%LOCALAPPDATA%\hermes` on Windows).
-- Remote backend: run `hermes serve --host 0.0.0.0 --port 9119` on the remote machine; non-loopback bind engages the auth gate. Prefer OAuth (Nous Portal) beyond a trusted network; username/password (`HERMES_DASHBOARD_BASIC_AUTH_USERNAME` / `_PASSWORD` / `_SECRET` in `~/.hermes/.env`) is for LAN/VPN only. In the app: Settings -> Gateways -> Remote gateway (URL, Sign in, Save and reconnect), or `HERMES_DESKTOP_REMOTE_URL`. Hermes Cloud sign-in is the alternative connection mode. Token storage: the v0.23.1 page says the saved-connection list and its credentials live in the Hermes home (`gateway-connections.json` and `gateway-connection-tokens.json`), owner-only (0600), secrets as plain text, shared by the native app and the Webapp, and the OS keychain option does not apply to them (v0.22.2 said tokens were stored encrypted with the OS keyring).
+- Remote backend (v1.0.0): the remote backend is the Hermes gateway running on the remote machine with the Webapp listener enabled (`hermes webapp --host 0.0.0.0 --no-open`, default port `9120`); keep it running under `systemd`, `launchd` or Docker (`hermes gateway install`). Legacy standalone `hermes serve` processes (port `9119`) are deprecated and use the same sign-in settings. Prefer OAuth (Nous Portal via `hermes webapp register`, or self-hosted OIDC) beyond a trusted network; username/password (`hermes webapp password --username admin`, or `HERMES_DASHBOARD_BASIC_AUTH_USERNAME` / `_PASSWORD_HASH` or `_PASSWORD` / `_SECRET` in `~/.hermes/.env`, mode 0600) is for LAN/VPN only. In the app: Settings -> Machines -> Primary machine -> Connection mode -> Remote machine (URL, Sign in, Save and reconnect), or `HERMES_DESKTOP_REMOTE_URL`. Connection modes are Local, Remote machine and Hermes Cloud (see Desktop Native Sign-In, Hermes Cloud). Hermes Cloud sign-in is the alternative connection mode. Token storage: the v0.23.1 page says the saved-connection list and its credentials live in the Hermes home (`gateway-connections.json` and `gateway-connection-tokens.json`), owner-only (0600), secrets as plain text, shared by the native app and the Webapp, and the OS keychain option does not apply to them (v0.22.2 said tokens were stored encrypted with the OS keyring).
 - Updating: background check uses `GITHUB_TOKEN`, then `GH_TOKEN`, then `gh auth token`, then anonymous (60 requests/hour per network address). Update affordances update the connected backend, other eligible registered gateways (Hermes Cloud skipped), and the app last. Build output streams to the profile's `logs/update.log`.
 - Uninstall (Settings -> About -> Danger zone): `hermes uninstall --gui` (GUI only), `hermes uninstall` (GUI + agent, keep data), `hermes uninstall --full`; preview with `hermes uninstall --gui --dry-run`. Hidden for Nix and other externally owned installs.
 - Plugins: a desktop plugin is one ESM file at `$HERMES_HOME/desktop-plugins/<id>/plugin.js`, hot-reloaded; managed in Capabilities -> Plugins (Desktop column and Agent column). Plugins are not sandboxed; load only reviewed files.
@@ -94,7 +98,7 @@ desktop:
 ```bash
 hermes logs gui -f
 ```
-- Source: https://hermes-agent.nousresearch.com/docs/user-guide/desktop (pinned to v0.23.1)
+- Source: https://hermes-agent.nousresearch.com/docs/user-guide/desktop (v1.0.0, retrieved 2026-12-09)
 
 ### Migration (v0.22 -> v0.23)
 
