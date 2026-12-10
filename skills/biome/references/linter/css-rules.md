@@ -70,7 +70,7 @@ Enable rules via `linter.rules.<group>.<rule>` in `biome.json`. The following is
 | noMissingScssInterpolation | — | Disallow using Sass variables and function calls in custom property values without `#{}` interpolation |
 | noPseudoElementInFunctionalPseudoClass | — | `:is()` / `:where()` / `:not()` / `:has()` Disallow pseudo-elements inside |
 | noScssDeprecatedColorFunctions | — | Disallow deprecated Sass functions that read a single color channel |
-| noScssNullComparison | — | Sass `@if` conditions |
+| noScssNullComparison | — | Disallow comparing values to `null` in Sass `@if` conditions |
 | noSelfNestedLayer | — | Disallow nesting a layer inside a cascade layer of the same name |
 | noShortTimeValues | — | Disallow animation / transition durations shorter than the configured minimum |
 | noUndeclaredCustomProperties | — | 宣言のない `var()` カスタムプロパティを検出 |

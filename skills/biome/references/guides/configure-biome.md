@@ -51,7 +51,7 @@ Biome は設定ファイルを以下の順序で探索する:
 2. 親フォルダ（再帰的に上方向へ）
 3. ホームディレクトリ（Linux: `$XDG_CONFIG_HOME` または `$HOME/.config/biome`、macOS: `/Users/$USER/Library/Application Support/biome`、Windows: `C:\Users\$USER\AppData\Roaming\biome\config`）
 
-If none is found, the default configuration is used. Nested `biome.json` files are supported (see [big-projects.md](./big-projects.md)). Paths and globs in a configuration are relative to the folder containing that configuration file. When another configuration is pulled in through `extends`, they are relative to the folder of the extended configuration file. Plugins can use paths that deviate from this rule (see "Load a plugin from a shared configuration" in [linter/plugins.md](../linter/plugins.md)).
+If none is found, the default configuration is used. Nested `biome.json` files are supported (see [big-projects.md](./big-projects.md)). Paths and globs in a configuration are relative to the folder containing that configuration file. When another configuration is pulled in through `extends`, relative paths written inside the shared (extended) file are resolved against the folder of the extending configuration (the one that lists it in `extends`), not the folder of the shared file. Plugins can use paths that deviate from this rule (see "Load a plugin from a shared configuration" in [linter/plugins.md](../linter/plugins.md)).
 
 Example file layout: when `app/backend/biome.json` exists, commands run in `app/backend/` use it, while `app/frontend/legacy/` and `app/frontend/new/` use the parent `app/frontend/biome.json`.
 
