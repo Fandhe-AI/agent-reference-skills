@@ -42,7 +42,7 @@ Report findings by severity:
 
 | Type | Location | Where it loads |
 | --- | --- | --- |
-| Project subagents | `.cursor/agents/` | Editor, legacy Cursor CLI (`cursor-agent`), and Cloud Agents, for the current project |
+| Project subagents | `.cursor/agents/` | Editor, legacy CLI (`cursor-agent`), and Cloud Agents, for the current project |
 | | `.claude/agents/` | Current project only (Claude compatibility) |
 | | `.grok/agents/` | Same as `.cursor/agents/` (Grok compatibility) |
 | User subagents | `~/.cursor/agents/` | Editor, for every project you open, and self-hosted workers |
@@ -55,7 +55,7 @@ Report findings by severity:
 - Project subagents take precedence when names conflict; `.cursor/` takes precedence over `.claude/` or `.grok/`.
 - Subagents start with a clean context; the parent includes the needed information in the prompt.
 - Grok Build subagents are separate from Claude Code subagents, OpenAI Codex subagents, and OpenCode agents, although it reads `.claude/agents/` for compatibility.
-- Source: https://docs.grok.com/build/agents-window/subagents (retrieved 2026-12-07)
+- Source: https://docs.grok.com/build/agents-window/subagents (retrieved 2026-12-07; product naming re-checked against the source 2026-12-10)
 
 ## Related
 

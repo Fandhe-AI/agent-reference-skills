@@ -120,13 +120,13 @@ curl -X POST https://api2.cursor.sh/oauth/revoke \
 
 - OAuth applications are currently available to select partners; contact your account manager for early access.
 - Register: OAuth Applications page, New application; set Name, optional Logo, Redirect URIs, and scopes; copy the Client ID and client secret into a secret manager. Redirect URIs: up to 10, absolute HTTPS (HTTP allowed for `localhost`), no credentials or fragment, exact match.
-- A user must hold every requested permission to approve; most API key permissions are available as scopes except Run Cloud Agents, Use Grok Bot, Sign in to the Cursor CLI and SDK, View model access, and Manage model access.
+- A user must hold every requested permission to approve; most API key permissions are available as scopes except Run Cloud Agents, Use Grok Bot, Sign in to the Grok Build CLI and SDK, View model access, and Manage model access.
 - Authenticate the client with HTTP Basic or with `client_id` and `client_secret` in the form body, not both. Check `state` on return; a declined consent returns `error=access_denied`. A retired refresh token fails with `invalid_grant`.
 - `sub` in the introspection response is the account subject identifier of the approving user; an expired, revoked, or unknown token returns `{"active": false}`. Revocation returns `200` with an empty object.
 - Manage: Edit, Rotate secret (the previous secret keeps working for an overlap period), Disable application (revokes granted access and tokens; Enable application restores it, users authorize again), Delete application. The dashboard has no per-user control; Authorized apps in settings doesn't list OAuth applications.
 - Use a trusted issuer instead when your backend acts only for members of your own team or organization.
 - Grok Build administration is a separate product from Claude Code administration (anthropic-claude-code-admin) and from OpenCode Console (opencode-console).
-- Source: https://docs.grok.com/build/agents-window/security/oauth-applications (retrieved 2026-12-07)
+- Source: https://docs.grok.com/build/agents-window/security/oauth-applications (retrieved 2026-12-07; product naming re-checked against the source 2026-12-10)
 
 ## Related
 

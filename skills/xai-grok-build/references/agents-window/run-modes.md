@@ -112,19 +112,19 @@ Sandbox read access in `sandbox.json`:
 
 ### Sandboxing
 
-- Grok Build Nightly reads the per-user file from `~/.cursor-nightly/sandbox.json`. The legacy Cursor CLI (`cursor-agent`) always reads `~/.cursor/sandbox.json`. The project-level file works in every build. For the Grok Build Terminal UI (`grok`), configure sandboxing under `[sandbox]` in `config.toml`. If both files exist they are merged with the project-level file taking priority; team-admin policies and hardcoded security rules layer on top.
+- Grok Build Nightly reads the per-user file from `~/.cursor-nightly/sandbox.json`. The legacy CLI (`cursor-agent`) always reads `~/.cursor/sandbox.json`. The project-level file works in every build. For the Grok Build Terminal UI (`grok`), configure sandboxing under `[sandbox]` in `config.toml`. If both files exist they are merged with the project-level file taking priority; team-admin policies and hardcoded security rules layer on top.
 - Some commands need full system access and bypass the sandbox; Grok Build indicates this and asks for approval.
 - macOS: Seatbelt through `sandbox-exec` (Grok Build v2.0 or later, no extra setup). Linux: Landlock and seccomp; requires kernel 6.2 or later with Landlock v3 support (`CONFIG_SECURITY_LANDLOCK=y`) and unprivileged user namespaces enabled. If requirements are not met, Grok Build falls back to asking for approval before running commands.
-- Read allowlist: absolute folder paths allow everything under them; globs with `*` allow matching files (sandboxed commands can't match globs, so they get read access to the pattern's parent folder); `~` expands to the home directory. A value in `sandbox.json` replaces the one in Grok Build settings, and the project file wins over the per-user file. Read access doesn't apply in Run Everything mode. In the legacy Cursor CLI, set `sandbox.readBoundary` in `cli-config.json` and add `Read(...)` entries to `permissions.allow`; `sandbox.json` overrides both.
+- Read allowlist: absolute folder paths allow everything under them; globs with `*` allow matching files (sandboxed commands can't match globs, so they get read access to the pattern's parent folder); `~` expands to the home directory. A value in `sandbox.json` replaces the one in Grok Build settings, and the project file wins over the per-user file. Read access doesn't apply in Run Everything mode. In the legacy CLI (`cursor-agent`), set `sandbox.readBoundary` in `cli-config.json` and add `Read(...)` entries to `permissions.allow`; `sandbox.json` overrides both.
 - Team read policy: Enterprise admins can set it in Team Settings > Security & automation, or for an organization group. **Read Controls** modes: System (member's choice) or Workspace (for every member). The team **Read Allowlist** adds to each member's own list; turn off **Read Control User Extensions** to apply only the team list.
 - Linux UID: the sandbox remaps the process to UID 0 inside a user namespace, so `id -u` and `$UID` return 0. Read `CURSOR_ORIG_UID` and `CURSOR_ORIG_GID` for the host IDs. The `${CURSOR_ORIG_UID:-$(id -u)}` fallback also works outside the sandbox where the variables are not set.
 - Team controls: admins can override available modes, configure sandbox networking rules, and set a team read policy in the web dashboard; team settings take precedence over individual and project configuration.
 - Cloud Agents do not use Run Modes; they run inside their own dedicated machine and never ask you to approve an action.
 - The source text still contains Cursor names, paths and URLs (`~/.cursor/`, `cursor-agent`, `CURSOR_*` variables, downloads.cursor.com).
 - Distinct from Claude Code, OpenAI Codex, and OpenCode permissions and sandbox; this page describes Grok Build only.
-- Source: https://docs.grok.com/build/agents-window/agent/security/run-modes (retrieved 2026-12-07)
+- Source: https://docs.grok.com/build/agents-window/agent/security/run-modes (retrieved 2026-12-07; product naming re-checked against the source 2026-12-10)
 
-### Linux AppArmor setup (remote environments and legacy Cursor CLI only)
+### Linux AppArmor setup (remote environments and legacy CLI only)
 
 Local desktop installations need no setup; the desktop package ships the AppArmor profile. If sandbox creation fails with a user-namespace permissions error on a distribution that restricts user namespaces through AppArmor, install the package, then restart Grok Build or your CLI session.
 

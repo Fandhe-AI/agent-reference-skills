@@ -45,7 +45,7 @@ Bugbot publishes a status for each review run.
 
 - Runs automatic reviews on every PR update, or manually when triggered. Bugbot ignores `cursor review` / `bugbot run` commands when a bot account or GitHub App posts them.
 - Uses existing PR comments as context: reads connected PR comments (top-level and inline) to avoid duplicate suggestions and build on prior feedback.
-- **Fix in Cursor** links open issues directly in Grok Build; **Fix in Web** links open issues in cursor.com/agents. Cursor names and URLs are kept as they appear in the source docs; the relationship is not stated beyond that.
+- **Fix in Grok Build** links open issues directly in Grok Build; **Fix in Web** links open issues in cursor.com/agents. Cursor names and URLs are kept as they appear in the source docs; the relationship is not stated beyond that.
 - Setup: connect repositories through the Grok Dashboard. Supported: Origin, GitHub (including GitHub Enterprise Server), GitLab (including GitLab Self-Hosted), Bitbucket (including Bitbucket Data Center), Azure DevOps (Azure DevOps Services). After connecting, manage which repositories Bugbot reviews in Bugbot in Automations (https://cursor.com/automations/from-cursor/bugbot).
 - On GitHub, connecting turns Bugbot on for the repositories you grant access to. Repositories stay off when someone who isn't a team admin connects an enterprise team, or a team that already has Bugbot on. On GitLab, Bitbucket, Azure DevOps, and Origin, turn Bugbot on per repository.
 - On a team, members who can't change an installation's settings see **Request access** instead of the switch on a repository where Bugbot is off. Requesting emails your team admins a one-click link to turn Bugbot on for that repository, and the button changes to **Requested**. The repository stays off until an admin turns it on.
@@ -54,7 +54,7 @@ Bugbot publishes a status for each review run.
 - MCP support: Bugbot is integrated with your MCP servers so your AI tools can interact with Bugbot directly. Set up an MCP server per the Grok Build MCP documentation, then add the tools to Bugbot in Automations. MCP support is available on Team and Enterprise plans only.
 - Analytics: open Bugbot in Automations to view review activity and outcomes.
 - Bugbot is a Grok Build code-review product; it is distinct from Codex Security (openai-codex) and from Claude Code's review features (anthropic-claude-code*).
-- Source: https://docs.grok.com/build/agents-window/bugbot (retrieved 2026-12-07)
+- Source: https://docs.grok.com/build/agents-window/bugbot (retrieved 2026-12-07; product naming re-checked against the source 2026-12-10)
 
 ## Related
 

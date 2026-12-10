@@ -20,3 +20,5 @@
 | Network configuration | Proxies, firewalls, and the hosts Grok Build needs to reach backend services and AI providers | [network-configuration.md](./network-configuration.md) |
 | OpenTelemetry export | Configuring the OTLP export of usage metrics and logs to a team-run collector | [opentelemetry-export.md](./opentelemetry-export.md) |
 | OpenTelemetry export wire reference | Every exported metric, log event, attribute, enum value, and presence rule | [opentelemetry-export-wire.md](./opentelemetry-export-wire.md) |
+| Per-repository controls | Where each control lives (repository, repository group, team, device, organization) and how scopes combine | [per-repository-controls.md](./per-repository-controls.md) |
+| Teams vs Enterprise | Side-by-side comparison of the Teams and Enterprise plans across usage, identity, data controls, audit, and marketplace | [teams-vs-enterprise.md](./teams-vs-enterprise.md) |

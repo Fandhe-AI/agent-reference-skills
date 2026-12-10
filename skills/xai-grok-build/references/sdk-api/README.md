@@ -23,7 +23,7 @@
 | Python SDK: Configuration Reference | Option tables and dataclasses for agent, model, MCP, and message options | [python-config-reference.md](./python-config-reference.md) |
 | Python SDK: Errors, Troubleshooting and Known Limitations | SDK errors extending `CursorAgentError`, retry logic with `is_retryable` and `retry_after` | [python-errors.md](./python-errors.md) |
 | Grok Build SDK Bridge | A local server exposing the TypeScript SDK over a Connect/protobuf protocol for other languages | [sdk-bridge.md](./sdk-bridge.md) |
-| Grok Build SDK Changelog | Release notes for `@cursor/sdk` and `cursor-sdk`, versions 1.0.20 through 1.4.1 | [sdk-changelog.md](./sdk-changelog.md) |
+| Grok Build SDK Changelog | Release notes for `@cursor/sdk` and `cursor-sdk`, versions 1.0.20 through 1.5.4 | [sdk-changelog.md](./sdk-changelog.md) |
 | Grok Build API Overview | The programmatic APIs, authentication, API keys, ETag caching, and error responses | [api-overview.md](./api-overview.md) |
 | Grok Build API Rate Limits | Rate limits for the Admin, Organization, Analytics, AI Code Tracking, Bugbot, and Cloud Agents APIs, and the 429 format | [api-rate-limits.md](./api-rate-limits.md) |
 | Extension API (vscode.cursor) | Registering MCP servers and plugin paths from VS Code extensions without editing config files | [extension-api.md](./extension-api.md) |
