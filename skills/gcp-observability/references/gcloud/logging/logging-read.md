@@ -230,8 +230,26 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud logging read` | `[LOG_FILTER]` | POSITIONAL ARGUMENTS | Filter expression that specifies the log entries to return. |
+| `gcloud logging read` | `--freshness=FRESHNESS` | FLAGS | Return entries that are not older than this value. Default: "1d". |
+| `gcloud logging read` | `--order=ORDER` | FLAGS | Ordering of returned log entries based on timestamp field. Default: "desc". |
+| `gcloud logging read` | `--billing-account=BILLING_ACCOUNT_ID` | FLAGS | Billing account of the log entries to read. |
+| `gcloud logging read` | `--folder=FOLDER_ID` | FLAGS | Folder of the log entries to read. |
+| `gcloud logging read` | `--organization=ORGANIZATION_ID` | FLAGS | Organization of the log entries to read. |
+| `gcloud logging read` | `--project=PROJECT_ID` | FLAGS | Project of the log entries to read. |
+| `gcloud logging read` | `--resource-names=[RESOURCE,...]` | FLAGS | Resource name(s) to read logs from. |
+| `gcloud logging read` | `--bucket=BUCKET` | FLAGS | Id of the log bucket. |
+| `gcloud logging read` | `--location=LOCATION` | FLAGS | Location of the log bucket. |
+| `gcloud logging read` | `--view=VIEW` | FLAGS | Id of the view. |
+| `gcloud logging read` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
 - Corrected from the official docs (runnable form only; the help text above is verbatim): angle-bracket placeholders such as `<service-name>` are shell redirections when pasted into bash; the runnable form writes them as upper-case placeholders (`SERVICE_NAME`).
 - Corrected from the official docs (runnable form only; the help text above is verbatim): the "global log bucket" example passes `--bucket` and `--location` without `--view`; the `--bucket` description says "If this argument is provided then --location and --view must also be specified" (gcloud 593.0.0: "argument --view: Must be specified"), so the runnable form adds `--view=VIEW_ID` (for example `_AllLogs` or `_Default`, as in the other bucket examples on this page).

@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud dataplex glossaries remove-iam-policy-binding
 
-Adapted (not in the official docs): in this help text, the IAM policy examples name the target project (`--project=PROJECT_ID`) and use placeholders for principals on real email domains; the other email addresses and domains on real email domains use the reserved `example.com` domain; the example starts on its own line instead of after "run:" (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the IAM policy examples name the target project (`--project=PROJECT_ID`) and use placeholders for principals on real email domains; the other email addresses and domains on real email domains use the reserved `example.com` domain; the example starts on its own line instead of after "run:", and the closing "See ..." sentence is a separate paragraph, not a continuation of the command; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -32,9 +32,10 @@ EXAMPLES
 
         $ gcloud dataplex glossaries remove-iam-policy-binding \
             test-glossary --project=PROJECT_ID --location=us-central1 \
-            --role=roles/dataplex.viewer --member=user:PRINCIPAL_EMAIL \
-            See https://cloud.google.com/dataplex/docs/iam-roles for \
-            details of policy role and member types.
+            --role=roles/dataplex.viewer --member=user:PRINCIPAL_EMAIL
+
+    See https://cloud.google.com/dataplex/docs/iam-roles for details of policy
+    role and member types.
 
 POSITIONAL ARGUMENTS
      Glossary resource - Arguments and flags that define the Dataplex Glossary
@@ -132,6 +133,7 @@ SYNOPSIS
 - Corrected from the official docs (email addresses in examples and flag descriptions): the help text uses `test-user@gmail.com`, `test123@example.domain.com`, `domain:example.domain.com` (in flag descriptions or examples), on real email domains rather than a reserved example domain; copying one into a command could change access for, or send mail to, a real account, so this page writes `test-user@example.com` for `test-user@gmail.com`, `SERVICE_ACCOUNT_NAME@PROJECT_ID.iam.gserviceaccount.com` for `test123@example.domain.com`, `domain:example.com` for `domain:example.domain.com`.
 - Corrected from the official docs (IAM policy examples): the IAM examples in `gcloud help` use `test-user@gmail.com`, an address on a real email domain rather than a reserved example domain, so running them unchanged `remove-iam-policy-binding` would remove a matching existing binding, revoking the account's access; the examples here use `PRINCIPAL_EMAIL` for `test-user@gmail.com` (replace it with the principal you have approval to change).
 - Corrected from the official docs: the help puts the `gcloud dataplex glossaries remove-iam-policy-binding` example on the same line as the sentence before it ("... run:        $ gcloud dataplex glossaries remove-iam-policy-binding ..."); this page starts the example on its own line, so that it is shown and adapted as the other examples are (Adapted).
+- Corrected from the official docs: `gcloud help` writes the example after "run:" on the same line and continues the command into the closing "See ..." sentence; this page puts the command on its own line and the "See ..." sentence in a separate paragraph.
 - Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
