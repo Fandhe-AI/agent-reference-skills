@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud access-context-manager perimeters dry-run create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`PERIMETER_ID`), and adds `--policy=POLICY`, which the SYNOPSIS requires; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud access-context-manager perimeters dry-run create - create a dry-run
@@ -53,19 +55,22 @@ EXAMPLES
     To create a dry-run configuration for an existing Service Perimeter:
 
         $ gcloud access-context-manager perimeters dry-run create \
-            my-perimeter --resources="projects/0123456789" \
+            PERIMETER_ID --resources="projects/0123456789" \
             --access-levels="accessPolicies/a_policy/accessLevels/a_level" \
-            --restricted-services="storage.googleapis.com"
+            --restricted-services="storage.googleapis.com" \
+            --project=PROJECT_ID \
+            --policy=POLICY
 
     To create a dry-run configuration for a new Service Perimeter:
 
         $ gcloud access-context-manager perimeters dry-run create \
-            my-perimeter --perimeter-title="My New Perimeter" \
+            PERIMETER_ID --perimeter-title="My New Perimeter" \
             --perimeter-description="Perimeter description" \
             --perimeter-type="regular" \
             --perimeter-resources="projects/0123456789" \
-            --perimeter-access-levels="accessPolicies/a_policy/accessLevels/\
-        a_level" --perimeter-restricted-services="storage.googleapis.com"
+            --perimeter-access-levels="accessPolicies/a_policy/accessLevels/a_level" --perimeter-restricted-services="storage.googleapis.com" \
+            --project=PROJECT_ID \
+            --policy=POLICY
 
 POSITIONAL ARGUMENTS
      Perimeter resource - The service perimeter to update. The arguments in
@@ -240,19 +245,9 @@ NOTES
         $ gcloud beta access-context-manager perimeters dry-run create
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
-
-```bash
-gcloud access-context-manager perimeters dry-run create my-perimeter \
-    --perimeter-title="My New Perimeter" \
-    --perimeter-description="Perimeter description" \
-    --perimeter-type="regular" \
-    --perimeter-resources="projects/0123456789" \
-    --perimeter-access-levels="accessPolicies/a_policy/accessLevels/a_level" \
-    --perimeter-restricted-services="storage.googleapis.com"
-```
-
 ### gcloud access-context-manager perimeters dry-run delete
+
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`PERIMETER_ID`), and adds `--policy=POLICY`, which the SYNOPSIS requires; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -272,7 +267,9 @@ EXAMPLES
     To mark the Service Perimeter as deleted in the dry-run mode:
 
         $ gcloud access-context-manager perimeters dry-run delete \
-            my-perimeter
+            PERIMETER_ID \
+            --project=PROJECT_ID \
+            --policy=POLICY
 
 POSITIONAL ARGUMENTS
      Perimeter resource - The service perimeter to delete. The arguments in
@@ -321,6 +318,8 @@ NOTES
 
 ### gcloud access-context-manager perimeters dry-run describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`PERIMETER_ID`), and adds `--policy=POLICY`, which the SYNOPSIS requires with the short ID, for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud access-context-manager perimeters dry-run describe - display the
@@ -347,7 +346,9 @@ EXAMPLES
     To display the dry-run mode configuration for a Service Perimeter:
 
         $ gcloud access-context-manager perimeters dry-run describe \
-            my-perimeter
+            PERIMETER_ID \
+            --project=PROJECT_ID \
+            --policy=POLICY
 
     Sample output:
 
@@ -411,6 +412,8 @@ NOTES
 
 ### gcloud access-context-manager perimeters dry-run drop
 
+Adapted (not in the official docs): in this help text, the `drop` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`PERIMETER_ID`), and adds `--policy=POLICY`, which the SYNOPSIS requires; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud access-context-manager perimeters dry-run drop - reset the dry-run
@@ -429,7 +432,9 @@ DESCRIPTION
 EXAMPLES
     To reset the dry-run mode configuration for a Service Perimeter:
 
-        $ gcloud access-context-manager perimeters dry-run drop my-perimeter
+        $ gcloud access-context-manager perimeters dry-run drop PERIMETER_ID \
+            --project=PROJECT_ID \
+            --policy=POLICY
 
 POSITIONAL ARGUMENTS
      Perimeter resource - The service perimeter to reset. The arguments in this
@@ -478,6 +483,8 @@ NOTES
 
 ### gcloud access-context-manager perimeters dry-run enforce
 
+Adapted (not in the official docs): in this help text, the `enforce` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`PERIMETER_ID`), and adds `--policy=POLICY`, which the SYNOPSIS requires; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud access-context-manager perimeters dry-run enforce - enforces a
@@ -501,7 +508,9 @@ EXAMPLES
     To enforce the dry-run mode configuration for a Service Perimeter:
 
         $ gcloud access-context-manager perimeters dry-run enforce \
-            my-perimeter
+            PERIMETER_ID \
+            --project=PROJECT_ID \
+            --policy=POLICY
 
 POSITIONAL ARGUMENTS
      Perimeter resource - The service perimeter to reset. The arguments in this
@@ -550,6 +559,8 @@ NOTES
 
 ### gcloud access-context-manager perimeters dry-run enforce-all
 
+Adapted (not in the official docs): in this help text, the `enforce-all` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud access-context-manager perimeters dry-run enforce-all - enforces the
@@ -575,7 +586,8 @@ EXAMPLES
     To enforce the dry-run mode configurations for all Service Perimeter in an
     Access Policy, run the following command:
 
-        $ gcloud access-context-manager perimeters dry-run enforce-all
+        $ gcloud access-context-manager perimeters dry-run enforce-all \
+            --project=PROJECT_ID
 
 FLAGS
      --etag=etag
@@ -703,6 +715,8 @@ NOTES
 
 ### gcloud access-context-manager perimeters dry-run update
 
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`PERIMETER_ID`), and adds `--policy=POLICY`, which the SYNOPSIS requires; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud access-context-manager perimeters dry-run update - update the
@@ -746,10 +760,12 @@ EXAMPLES
     To update the dry-run mode configuration for a Service Perimeter:
 
         $ gcloud access-context-manager perimeters dry-run update \
-            my-perimeter --add-resources="projects/123,projects/456" \
+            PERIMETER_ID --add-resources="projects/123,projects/456" \
             --remove-restricted-services="storage.googleapis.com" \
             --add-access-levels="accessPolicies/123/accessLevels/a_level" \
-            --enable-vpc-accessible-services --clear-vpc-allowed-services
+            --enable-vpc-accessible-services --clear-vpc-allowed-services \
+            --project=PROJECT_ID \
+            --policy=POLICY
 
 POSITIONAL ARGUMENTS
      Perimeter resource - The service perimeter to update. The arguments in
@@ -1181,11 +1197,82 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud access-context-manager perimeters dry-run create` | `PERIMETER` | POSITIONAL ARGUMENTS | ID of the perimeter or fully qualified identifier for the perimeter. |
+| `gcloud access-context-manager perimeters dry-run create` | `--policy=POLICY` | POSITIONAL ARGUMENTS | The ID of the access policy. |
+| `gcloud access-context-manager perimeters dry-run create` | `--access-levels=[access_levels,...]` | REQUIRED FLAGS | Comma-separated list of IDs for access levels (in the same policy) that an intra-perimeter request must satisfy to be allowed. |
+| `gcloud access-context-manager perimeters dry-run create` | `--egress-policies=YAML_FILE` | REQUIRED FLAGS | Path to a file containing a list of Egress Policies. |
+| `gcloud access-context-manager perimeters dry-run create` | `--ingress-policies=YAML_FILE` | REQUIRED FLAGS | Path to a file containing a list of Ingress Policies. |
+| `gcloud access-context-manager perimeters dry-run create` | `--resources=[resources,...]` | REQUIRED FLAGS | Comma-separated list of resources (currently only projects, in the form projects/\<projectnumber\>) in this perimeter. |
+| `gcloud access-context-manager perimeters dry-run create` | `--restricted-services=[restricted_services,...]` | REQUIRED FLAGS | Comma-separated list of services to which the perimeter boundary does apply (for example, storage.googleapis.com). |
+| `gcloud access-context-manager perimeters dry-run create` | `--vpc-accessible-services=VPC_ACCESSIBLE_SERVICES_YAML_FILE` | REQUIRED FLAGS | Path to a YAML file containing a VpcAccessibleServices object. |
+| `gcloud access-context-manager perimeters dry-run create` | `--enable-vpc-accessible-services` | REQUIRED FLAGS | Whether to restrict API calls within the perimeter to those in the vpc-allowed-services list. |
+| `gcloud access-context-manager perimeters dry-run create` | `--vpc-allowed-services=[vpc_allowed_services,...]` | REQUIRED FLAGS | Comma-separated list of APIs accessible from within the Service Perimeter. |
+| `gcloud access-context-manager perimeters dry-run create` | `--perimeter-title=PERIMETER_TITLE` | REQUIRED FLAGS | Short human-readable title for the Service Perimeter. |
+| `gcloud access-context-manager perimeters dry-run create` | `--perimeter-type=PERIMETER_TYPE` | REQUIRED FLAGS | Type of the perimeter. |
+| `gcloud access-context-manager perimeters dry-run create` | `--perimeter-access-levels=[access_levels,...]` | REQUIRED FLAGS | Comma-separated list of IDs for access levels (in the same policy) that an intra-perimeter request must satisfy to be allowed. |
+| `gcloud access-context-manager perimeters dry-run create` | `--perimeter-description=PERIMETER_DESCRIPTION` | REQUIRED FLAGS | Long-form description of Service Perimeter. |
+| `gcloud access-context-manager perimeters dry-run create` | `--perimeter-egress-policies=YAML_FILE` | REQUIRED FLAGS | Path to a file containing a list of Egress Policies. |
+| `gcloud access-context-manager perimeters dry-run create` | `--perimeter-ingress-policies=YAML_FILE` | REQUIRED FLAGS | Path to a file containing a list of Ingress Policies. |
+| `gcloud access-context-manager perimeters dry-run create` | `--perimeter-resources=[resources,...]` | REQUIRED FLAGS | Comma-separated list of resources (currently only projects, in the form projects/\<projectnumber\>) in this perimeter. |
+| `gcloud access-context-manager perimeters dry-run create` | `--perimeter-restricted-services=[restricted_services,...]` | REQUIRED FLAGS | Comma-separated list of services to which the perimeter boundary does apply (for example, storage.googleapis.com). |
+| `gcloud access-context-manager perimeters dry-run create` | `--perimeter-vpc-accessible-services=VPC_ACCESSIBLE_SERVICES_YAML_FILE` | REQUIRED FLAGS | Path to a YAML file containing a VpcAccessibleServices object. |
+| `gcloud access-context-manager perimeters dry-run create` | `--perimeter-enable-vpc-accessible-services` | REQUIRED FLAGS | Whether to restrict API calls within the perimeter to those in the vpc-allowed-services list. |
+| `gcloud access-context-manager perimeters dry-run create` | `--perimeter-vpc-allowed-services=[vpc_allowed_services,...]` | REQUIRED FLAGS | Comma-separated list of APIs accessible from within the Service Perimeter. |
+| `gcloud access-context-manager perimeters dry-run create` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud access-context-manager perimeters dry-run delete` | `PERIMETER` | POSITIONAL ARGUMENTS | ID of the perimeter or fully qualified identifier for the perimeter. |
+| `gcloud access-context-manager perimeters dry-run delete` | `--policy=POLICY` | POSITIONAL ARGUMENTS | The ID of the access policy. |
+| `gcloud access-context-manager perimeters dry-run delete` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud access-context-manager perimeters dry-run describe` | `PERIMETER` | POSITIONAL ARGUMENTS | ID of the perimeter or fully qualified identifier for the perimeter. |
+| `gcloud access-context-manager perimeters dry-run describe` | `--policy=POLICY` | POSITIONAL ARGUMENTS | The ID of the access policy. |
+| `gcloud access-context-manager perimeters dry-run drop` | `PERIMETER` | POSITIONAL ARGUMENTS | ID of the perimeter or fully qualified identifier for the perimeter. |
+| `gcloud access-context-manager perimeters dry-run drop` | `--policy=POLICY` | POSITIONAL ARGUMENTS | The ID of the access policy. |
+| `gcloud access-context-manager perimeters dry-run drop` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud access-context-manager perimeters dry-run enforce` | `PERIMETER` | POSITIONAL ARGUMENTS | ID of the perimeter or fully qualified identifier for the perimeter. |
+| `gcloud access-context-manager perimeters dry-run enforce` | `--policy=POLICY` | POSITIONAL ARGUMENTS | The ID of the access policy. |
+| `gcloud access-context-manager perimeters dry-run enforce` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud access-context-manager perimeters dry-run enforce-all` | `--etag=etag` | FLAGS | The etag for the version of the Access Policy that this operation is to be performed on. |
+| `gcloud access-context-manager perimeters dry-run enforce-all` | `--policy=policy` | FLAGS | The parent Access Policy which owns all Service Perimeters in scope for the commit operation. |
+| `gcloud access-context-manager perimeters dry-run list` | `--policy=policy` | FLAGS | Policy resource - The access policy you want to list the effective dry-run configuration for. |
+| `gcloud access-context-manager perimeters dry-run list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud access-context-manager perimeters dry-run list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud access-context-manager perimeters dry-run list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud access-context-manager perimeters dry-run list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud access-context-manager perimeters dry-run update` | `PERIMETER` | POSITIONAL ARGUMENTS | ID of the perimeter or fully qualified identifier for the perimeter. |
+| `gcloud access-context-manager perimeters dry-run update` | `--policy=POLICY` | POSITIONAL ARGUMENTS | The ID of the access policy. |
+| `gcloud access-context-manager perimeters dry-run update` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud access-context-manager perimeters dry-run update` | `--etag=etag` | FLAGS | The etag for the version of the Access Policy that this operation is to be performed on. |
+| `gcloud access-context-manager perimeters dry-run update` | `--add-access-levels=[ACCESS-LEVELS,...]` | FLAGS | Append the given values to the current Access Level. |
+| `gcloud access-context-manager perimeters dry-run update` | `--clear-access-levels` | FLAGS | Empty the current Access Level. |
+| `gcloud access-context-manager perimeters dry-run update` | `--remove-access-levels=[ACCESS-LEVELS,...]` | FLAGS | Remove the given values from the current Access Level. |
+| `gcloud access-context-manager perimeters dry-run update` | `--add-resources=[RESOURCES,...]` | FLAGS | Append the given values to the current Resources. |
+| `gcloud access-context-manager perimeters dry-run update` | `--clear-resources` | FLAGS | Empty the current Resources. |
+| `gcloud access-context-manager perimeters dry-run update` | `--remove-resources=[RESOURCES,...]` | FLAGS | Remove the given values from the current Resources. |
+| `gcloud access-context-manager perimeters dry-run update` | `--add-restricted-services=[RESTRICTED-SERVICES,...]` | FLAGS | Append the given values to the current Restricted Services. |
+| `gcloud access-context-manager perimeters dry-run update` | `--clear-restricted-services` | FLAGS | Empty the current Restricted Services. |
+| `gcloud access-context-manager perimeters dry-run update` | `--remove-restricted-services=[RESTRICTED-SERVICES,...]` | FLAGS | Remove the given values from the current Restricted Services. |
+| `gcloud access-context-manager perimeters dry-run update` | `--clear-egress-policies` | FLAGS | Empties existing enforced Egress Policies. |
+| `gcloud access-context-manager perimeters dry-run update` | `--set-egress-policies=YAML_FILE` | FLAGS | Path to a file containing a list of Egress Policies. |
+| `gcloud access-context-manager perimeters dry-run update` | `--clear-ingress-policies` | FLAGS | Empties existing enforced Ingress Policies. |
+| `gcloud access-context-manager perimeters dry-run update` | `--set-ingress-policies=YAML_FILE` | FLAGS | Path to a file containing a list of Ingress Policies. |
+| `gcloud access-context-manager perimeters dry-run update` | `--clear-vpc-accessible-services` | FLAGS | Empties existing enforced VpcAccessibleServices. |
+| `gcloud access-context-manager perimeters dry-run update` | `--set-vpc-accessible-services=YAML_FILE` | FLAGS | Path to a file containing a VpcAccessibleServices object. |
+| `gcloud access-context-manager perimeters dry-run update` | `--enable-vpc-accessible-services` | FLAGS | When specified restrict API calls within the Service Perimeter to the set of vpc allowed services. |
+| `gcloud access-context-manager perimeters dry-run update` | `--add-vpc-allowed-services=[VPC_SERVICE,...]` | FLAGS | Append the given values to the current vpc allowed services. |
+| `gcloud access-context-manager perimeters dry-run update` | `--clear-vpc-allowed-services` | FLAGS | Empty the current vpc allowed services. |
+| `gcloud access-context-manager perimeters dry-run update` | `--remove-vpc-allowed-services=[VPC_SERVICE,...]` | FLAGS | Remove the given values from the current vpc allowed services. |
+
 ## Notes
 
-- Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `drop` / `enforce` / `enforce-all` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`PERIMETER_ID`), also in their descriptions. Examples that omit the `--policy` of the resource that the SYNOPSIS requires (gcloud 593.0.0 otherwise fails with "Error parsing [...]") add `--policy=POLICY`.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it. Those that omit the `--policy` that the SYNOPSIS requires with the short ID (gcloud 593.0.0 otherwise fails with "Error parsing [...]") add `--policy=POLICY`.
+- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/access-context-manager/perimeters/dry-run (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
