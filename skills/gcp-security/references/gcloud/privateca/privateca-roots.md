@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud privateca roots create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`POOL_ID`); example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud privateca roots create - create a new root certificate authority
@@ -50,18 +52,18 @@ EXAMPLES
     To create a root CA that supports one layer of subordinates:
 
         $ gcloud privateca roots create prod-root --location=us-west1 \
-          --pool=my-pool \
-          --kms-key-version="projects/my-project-pki/locations/us-west1/ke\
-        yRings/kr1/cryptoKeys/k1/cryptoKeyVersions/1" \
+          --pool=POOL_ID \
+          --kms-key-version="projects/PROJECT_ID/locations/us-west1/keyRings/kr1/cryptoKeys/k1/cryptoKeyVersions/1" \
             --subject="CN=Example Production Root CA, O=Google" \
-            --max-chain-length=1
+            --max-chain-length=1 \
+            --project=PROJECT_ID
 
     To create a root CA that is based on an existing CA:
 
         $ gcloud privateca roots create prod-root --location=us-west1 \
-          --pool=my-pool \
-          --kms-key-version="projects/my-project-pki/locations/us-west1/ke\
-        yRings/kr1/cryptoKeys/k1/cryptoKeyVersions/1" --from-ca=source-root
+          --pool=POOL_ID \
+          --kms-key-version="projects/PROJECT_ID/locations/us-west1/keyRings/kr1/cryptoKeys/k1/cryptoKeyVersions/1" --from-ca=source-root \
+          --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Certificate Authority resource - The name of the root CA to create. The
@@ -364,24 +366,9 @@ GCLOUD WIDE FLAGS
     Run $ gcloud help for details.
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
-
-```bash
-gcloud privateca roots create prod-root \
-    --location=us-west1 \
-    --pool=my-pool \
-    --kms-key-version="projects/my-project-pki/locations/us-west1/keyRings/kr1/cryptoKeys/k1/cryptoKeyVersions/1" \
-    --subject="CN=Example Production Root CA, O=Google" \
-    --max-chain-length=1
-
-gcloud privateca roots create prod-root \
-    --location=us-west1 \
-    --pool=my-pool \
-    --kms-key-version="projects/my-project-pki/locations/us-west1/keyRings/kr1/cryptoKeys/k1/cryptoKeyVersions/1" \
-    --from-ca=source-root
-```
-
 ### gcloud privateca roots delete
+
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`POOL_ID`); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -417,18 +404,21 @@ DESCRIPTION
 EXAMPLES
     To delete a root CA:
 
-        $ gcloud privateca roots delete prod-root --pool=my-pool \
-            --location=us-west1
+        $ gcloud privateca roots delete prod-root --pool=POOL_ID \
+            --location=us-west1 \
+            --project=PROJECT_ID
 
     To delete a CA while skipping the confirmation input:
 
-        $ gcloud privateca roots delete prod-root --pool=my-pool \
-            --location=us-west1 --quiet
+        $ gcloud privateca roots delete prod-root --pool=POOL_ID \
+            --location=us-west1 --quiet \
+            --project=PROJECT_ID
 
     To undo the deletion for a root CA:
 
         $ gcloud privateca roots undelete prod-root --pool=my-pool \
-            --location=us-west1
+            --location=us-west1 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      CERTIFICATE AUTHORITY resource - The certificate authority to delete. The
@@ -501,6 +491,8 @@ GCLOUD WIDE FLAGS
 
 ### gcloud privateca roots describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`POOL_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud privateca roots describe - get metadata for a root Certificate
@@ -516,17 +508,19 @@ DESCRIPTION
 
 EXAMPLES
     To get metadata for the root CA 'prod-root' in location 'us-west1' and CA
-    Pool 'my-pool':
+    Pool 'POOL_ID':
 
         $ gcloud privateca roots describe server-tls-1 --location=us-west1 \
-            --pool=my-pool
+            --pool=POOL_ID \
+            --project=PROJECT_ID
 
     To download the PEM-encoded CA certificate chain for the 'prod-root' CA in
-    location 'us-west1' and CA Pool 'my-pool' to a file called 'prod-root.crt':
+    location 'us-west1' and CA Pool 'POOL_ID' to a file called 'prod-root.crt':
 
         $ gcloud privateca roots describe prod-root --location=us-west1 \
-            --pool=my-pool --format="value(pemCaCertificates)" > \
-            ./prod-root.crt
+            --pool=POOL_ID --format="value(pemCaCertificates)" > \
+            ./prod-root.crt \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      CERTIFICATE AUTHORITY resource - The certificate authority for which to
@@ -584,6 +578,8 @@ API REFERENCE
 
 ### gcloud privateca roots disable
 
+Adapted (not in the official docs): in this help text, the `disable` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud privateca roots disable - disable a root certificate authority
@@ -603,7 +599,8 @@ EXAMPLES
     To disable a root CA:
 
         $ gcloud privateca roots disable prod-root --pool=prod-root-pool \
-          --location=us-west1
+          --location=us-west1 \
+          --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      CERTIFICATE AUTHORITY resource - The certificate authority to disable. The
@@ -666,6 +663,8 @@ GCLOUD WIDE FLAGS
 
 ### gcloud privateca roots enable
 
+Adapted (not in the official docs): in this help text, the `enable` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`POOL_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud privateca roots enable - enable a root certificate authority
@@ -683,7 +682,8 @@ EXAMPLES
     To enable a root CA:
 
         $ gcloud privateca roots enable prod-root --location=us-west1 \
-          --pool=my-pool
+          --pool=POOL_ID \
+          --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      CERTIFICATE AUTHORITY resource - The certificate authority to enable. The
@@ -816,6 +816,8 @@ GCLOUD WIDE FLAGS
 
 ### gcloud privateca roots undelete
 
+Adapted (not in the official docs): in this help text, the `undelete` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`POOL_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud privateca roots undelete - undelete a root Certificate Authority
@@ -835,7 +837,8 @@ EXAMPLES
     To undelete a root CA:
 
         $ gcloud privateca roots undelete prod-root --location=us-west1 \
-          --pool=my-pool
+          --pool=POOL_ID \
+          --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      CERTIFICATE AUTHORITY resource - The certificate authority to undelete.
@@ -889,7 +892,7 @@ GCLOUD WIDE FLAGS
 
 ### gcloud privateca roots update
 
-Adapted (not in the official docs): in this help text, the `--clear-labels` examples in the flag descriptions add the arguments that the SYNOPSIS requires (`CERTIFICATE_AUTHORITY --location=LOCATION --pool=POOL`); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `--clear-labels` examples in the flag descriptions add the arguments that the SYNOPSIS requires and the target project (`CERTIFICATE_AUTHORITY_ID --location=LOCATION --pool=POOL --project=PROJECT_ID`); the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`POOL_ID`); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -906,7 +909,8 @@ EXAMPLES
     To update labels on a root CA:
 
         $ gcloud privateca roots update prod-root --location=us-west1 \
-            --pool=my-pool --update-labels=foo=bar
+            --pool=POOL_ID --update-labels=foo=bar \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      CERTIFICATE AUTHORITY resource - The certificate authority to update. The
@@ -967,11 +971,11 @@ FLAGS
 
           For example, to remove all labels:
 
-              $ gcloud privateca roots update CERTIFICATE_AUTHORITY --location=LOCATION --pool=POOL --clear-labels
+              $ gcloud privateca roots update CERTIFICATE_AUTHORITY_ID --location=LOCATION --pool=POOL --project=PROJECT_ID --clear-labels
 
           To remove all existing labels and create two new labels, foo and baz:
 
-              $ gcloud privateca roots update CERTIFICATE_AUTHORITY --location=LOCATION --pool=POOL --clear-labels \
+              $ gcloud privateca roots update CERTIFICATE_AUTHORITY_ID --location=LOCATION --pool=POOL --project=PROJECT_ID --clear-labels \
                 --update-labels foo=bar,baz=qux
 
        --remove-labels=[KEY,...]
@@ -988,11 +992,87 @@ GCLOUD WIDE FLAGS
     Run $ gcloud help for details.
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud privateca roots create` | `CERTIFICATE_AUTHORITY` | POSITIONAL ARGUMENTS | ID of the Certificate Authority or fully qualified identifier for the Certificate Authority. |
+| `gcloud privateca roots create` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location of the Certificate Authority. |
+| `gcloud privateca roots create` | `--pool=POOL` | POSITIONAL ARGUMENTS | The parent CA Pool of the Certificate Authority. |
+| `gcloud privateca roots create` | `--auto-enable` | FLAGS | If this flag is set, the Certificate Authority will be automatically enabled upon creation. |
+| `gcloud privateca roots create` | `--bucket=BUCKET` | FLAGS | The name of an existing storage bucket to use for storing the CA certificates and CRLs for CAs in this pool. |
+| `gcloud privateca roots create` | `--custom-aia-urls=[CUSTOM_AIA_URLS,...]` | FLAGS | One or more comma-separated URLs that will be added to the Authority Information Access extension in the issued certificate. |
+| `gcloud privateca roots create` | `--custom-cdp-urls=[CUSTOM_CDP_URLS,...]` | FLAGS | One or more comma-separated URLs that will be added to the CRL Distribution Points (CDP) extension in the issued certificate. |
+| `gcloud privateca roots create` | `--dns-san=[DNS_SAN,...]` | FLAGS | One or more comma-separated DNS Subject Alternative Names. |
+| `gcloud privateca roots create` | `--email-san=[EMAIL_SAN,...]` | FLAGS | One or more comma-separated email Subject Alternative Names. |
+| `gcloud privateca roots create` | `--from-ca=FROM_CA` | FLAGS | ID of the source CA or fully qualified identifier for the source CA. |
+| `gcloud privateca roots create` | `--ip-san=[IP_SAN,...]` | FLAGS | One or more comma-separated IP Subject Alternative Names. |
+| `gcloud privateca roots create` | `--labels=[KEY=VALUE,...]` | FLAGS | List of label KEY=VALUE pairs to add. |
+| `gcloud privateca roots create` | `--subject=[SUBJECT,...]` | FLAGS | X.501 name of the certificate subject. |
+| `gcloud privateca roots create` | `--subject-key-id=SUBJECT_KEY_ID` | FLAGS | Optional field to specify subject key ID for certificate. |
+| `gcloud privateca roots create` | `--uri-san=[URI_SAN,...]` | FLAGS | One or more comma-separated URI Subject Alternative Names. |
+| `gcloud privateca roots create` | `--validity=VALIDITY` | FLAGS | The validity of this CA, as an ISO8601 duration. Default: "P10Y". |
+| `gcloud privateca roots create` | `--key-algorithm=KEY_ALGORITHM` | FLAGS | The crypto algorithm to use for creating a managed KMS key for the Certificate Authority. Default: "rsa-pkcs1-4096-sha256". |
+| `gcloud privateca roots create` | `--kms-key-version=KMS_KEY_VERSION` | FLAGS | ID of the key version or fully qualified identifier for the key version. |
+| `gcloud privateca roots create` | `--kms-key=KMS_KEY` | FLAGS | The KMS key of the key version. |
+| `gcloud privateca roots create` | `--kms-keyring=KMS_KEYRING` | FLAGS | The KMS keyring of the key version. |
+| `gcloud privateca roots create` | `--kms-location=KMS_LOCATION` | FLAGS | The location of the key version. |
+| `gcloud privateca roots create` | `--kms-project=KMS_PROJECT` | FLAGS | The project containing the key version. |
+| `gcloud privateca roots create` | `--use-preset-profile=USE_PRESET_PROFILE` | FLAGS | The name of an existing preset profile used to encapsulate X.509 parameter values. |
+| `gcloud privateca roots create` | `--extended-key-usages=[EXTENDED_KEY_USAGES,...]` | FLAGS | The list of extended key usages for this CA. |
+| `gcloud privateca roots create` | `--key-usages=[KEY_USAGES,...]` | FLAGS | The list of key usages for this CA. |
+| `gcloud privateca roots create` | `--max-chain-length=MAX_CHAIN_LENGTH` | FLAGS | Maximum depth of subordinate CAs allowed under this CA for a CA certificate. |
+| `gcloud privateca roots create` | `--unconstrained-chain-length` | FLAGS | If set, allows an unbounded number of subordinate CAs under this newly issued CA certificate. |
+| `gcloud privateca roots create` | `--name-constraints-critical` | FLAGS | Indicates whether or not name constraints are marked as critical. |
+| `gcloud privateca roots create` | `--name-excluded-dns=[NAME_EXCLUDED_DNS,...]` | FLAGS | One or more comma-separated DNS names which are excluded from being issued certificates. |
+| `gcloud privateca roots create` | `--name-excluded-email=[NAME_EXCLUDED_EMAIL,...]` | FLAGS | One or more comma-separated emails which are excluded from being issued certificates. |
+| `gcloud privateca roots create` | `--name-excluded-ip=[NAME_EXCLUDED_IP,...]` | FLAGS | One or more comma-separated IP ranges which are excluded from being issued certificates. |
+| `gcloud privateca roots create` | `--name-excluded-uri=[NAME_EXCLUDED_URI,...]` | FLAGS | One or more comma-separated URIs which are excluded from being issued certificates. |
+| `gcloud privateca roots create` | `--name-permitted-dns=[NAME_PERMITTED_DNS,...]` | FLAGS | One or more comma-separated DNS names which are permitted to be issued certificates. |
+| `gcloud privateca roots create` | `--name-permitted-email=[NAME_PERMITTED_EMAIL,...]` | FLAGS | One or more comma-separated email addresses which are permitted to be issued certificates. |
+| `gcloud privateca roots create` | `--name-permitted-ip=[NAME_PERMITTED_IP,...]` | FLAGS | One or more comma-separated IP ranges which are permitted to be issued certificates. |
+| `gcloud privateca roots create` | `--name-permitted-uri=[NAME_PERMITTED_URI,...]` | FLAGS | One or more comma-separated URIs which are permitted to be issued certificates. |
+| `gcloud privateca roots delete` | `CERTIFICATE_AUTHORITY` | POSITIONAL ARGUMENTS | ID of the CERTIFICATE\_AUTHORITY or fully qualified identifier for the CERTIFICATE\_AUTHORITY. |
+| `gcloud privateca roots delete` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location of the CERTIFICATE\_AUTHORITY. |
+| `gcloud privateca roots delete` | `--pool=POOL` | POSITIONAL ARGUMENTS | The parent CA Pool of the CERTIFICATE\_AUTHORITY. |
+| `gcloud privateca roots delete` | `--ignore-active-certificates` | FLAGS | If this flag is set, the Certificate Authority will be deleted even if the Certificate Authority has un-revoked or un-expired certificates after the grace period. |
+| `gcloud privateca roots delete` | `--ignore-dependent-resources` | FLAGS | This field skips the integrity check that would normally prevent breaking a CA Pool if it is used by another cloud resource and allows the CA Pool to be in a state where it is not able to issue certificates. |
+| `gcloud privateca roots delete` | `--skip-grace-period` | FLAGS | If this flag is set, the Certificate Authority will be deleted as soon as possible without a 30-day grace period where undeletion would have been allowed. |
+| `gcloud privateca roots describe` | `CERTIFICATE_AUTHORITY` | POSITIONAL ARGUMENTS | ID of the CERTIFICATE\_AUTHORITY or fully qualified identifier for the CERTIFICATE\_AUTHORITY. |
+| `gcloud privateca roots describe` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location of the CERTIFICATE\_AUTHORITY. |
+| `gcloud privateca roots describe` | `--pool=POOL` | POSITIONAL ARGUMENTS | The ID of the CA Pool. |
+| `gcloud privateca roots disable` | `CERTIFICATE_AUTHORITY` | POSITIONAL ARGUMENTS | ID of the CERTIFICATE\_AUTHORITY or fully qualified identifier for the CERTIFICATE\_AUTHORITY. |
+| `gcloud privateca roots disable` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location of the CERTIFICATE\_AUTHORITY. |
+| `gcloud privateca roots disable` | `--pool=POOL` | POSITIONAL ARGUMENTS | The parent CA Pool of the CERTIFICATE\_AUTHORITY. |
+| `gcloud privateca roots disable` | `--ignore-dependent-resources` | FLAGS | This field skips the integrity check that would normally prevent breaking a CA Pool if it is used by another cloud resource and allows the CA Pool to be in a state where it is not able to issue certificates. |
+| `gcloud privateca roots enable` | `CERTIFICATE_AUTHORITY` | POSITIONAL ARGUMENTS | ID of the CERTIFICATE\_AUTHORITY or fully qualified identifier for the CERTIFICATE\_AUTHORITY. |
+| `gcloud privateca roots enable` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location of the CERTIFICATE\_AUTHORITY. |
+| `gcloud privateca roots enable` | `--pool=POOL` | POSITIONAL ARGUMENTS | The parent CA Pool of the CERTIFICATE\_AUTHORITY. |
+| `gcloud privateca roots list` | `--location=LOCATION` | FLAGS | Location of the certificate authorities. |
+| `gcloud privateca roots list` | `--pool=POOL` | FLAGS | ID of the CA Pool where the certificate authorities reside. |
+| `gcloud privateca roots list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud privateca roots list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud privateca roots list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. Default: 100. |
+| `gcloud privateca roots list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud privateca roots list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud privateca roots undelete` | `CERTIFICATE_AUTHORITY` | POSITIONAL ARGUMENTS | ID of the CERTIFICATE\_AUTHORITY or fully qualified identifier for the CERTIFICATE\_AUTHORITY. |
+| `gcloud privateca roots undelete` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location of the CERTIFICATE\_AUTHORITY. |
+| `gcloud privateca roots undelete` | `--pool=POOL` | POSITIONAL ARGUMENTS | The parent CA Pool of the CERTIFICATE\_AUTHORITY. |
+| `gcloud privateca roots update` | `CERTIFICATE_AUTHORITY` | POSITIONAL ARGUMENTS | ID of the CERTIFICATE\_AUTHORITY or fully qualified identifier for the CERTIFICATE\_AUTHORITY. |
+| `gcloud privateca roots update` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location of the CERTIFICATE\_AUTHORITY. |
+| `gcloud privateca roots update` | `--pool=POOL` | POSITIONAL ARGUMENTS | The parent CA Pool of the CERTIFICATE\_AUTHORITY. |
+| `gcloud privateca roots update` | `--update-labels=[KEY=VALUE,...]` | FLAGS | List of label KEY=VALUE pairs to update. |
+| `gcloud privateca roots update` | `--clear-labels` | FLAGS | Remove all labels. |
+| `gcloud privateca roots update` | `--remove-labels=[KEY,...]` | FLAGS | List of label keys to remove. |
+
 ## Notes
 
-- Corrected from the official docs (labels examples in flag descriptions): the `--clear-labels` examples in the flag descriptions of `gcloud privateca roots update` (added: `CERTIFICATE_AUTHORITY --location=LOCATION --pool=POOL`) give only the command and the labels flags, without the resource and the arguments that the SYNOPSIS requires (they are the common labels help of gcloud); the examples here add them as the SYNOPSIS placeholders. Replace them with your values.
-- Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: ga.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `disable` / `enable` / `undelete` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`POOL_ID`), also in their descriptions.
+- Corrected from the official docs (labels examples in flag descriptions): the `--clear-labels` examples in the flag descriptions of `gcloud privateca roots update` (added: `CERTIFICATE_AUTHORITY_ID --location=LOCATION --pool=POOL --project=PROJECT_ID`) give only the command and the labels flags, without the resource and the arguments that the SYNOPSIS requires (they are the common labels help of gcloud); the examples here add them as the SYNOPSIS placeholders, plus `--project=PROJECT_ID` so that the command does not act on the `core/project` property. Replace them with your values.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
+- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
+- Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/privateca/roots (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
