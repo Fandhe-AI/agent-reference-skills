@@ -120,7 +120,7 @@ For more information about using server-side encryption with AWS KMS for Amazon 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/grant-destinations-permissions-to-s3.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/grant-destinations-permissions-to-s3.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Omitted: the paragraph under "AWS KMS key policy" that introduces a key policy statement, and that statement, because it grants `kms:GenerateDataKey` and `kms:Decrypt` to the `s3.amazonaws.com` service principal with `"Resource": "*"` and no `aws:SourceArn` or `aws:SourceAccount` condition; narrowing it would need conditions that the source does not give.
+- Omitted: the paragraph under "AWS KMS key policy" and its key policy statement. The paragraph says that if the SQS queue or SNS topics are encrypted with an AWS KMS customer managed key, you must grant the Amazon S3 service principal permission to work with them by adding a statement to the key policy of that key. The statement is omitted because it grants `kms:GenerateDataKey` and `kms:Decrypt` to the `s3.amazonaws.com` service principal with `"Resource": "*"` and no `aws:SourceArn` or `aws:SourceAccount` condition; narrowing it would need conditions that the source does not give.
 
 ## Related
 

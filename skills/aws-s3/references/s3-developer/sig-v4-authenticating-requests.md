@@ -17,9 +17,6 @@ Authentication with AWS Signature Version 4 provides some or all of the followin
 - **In-transit data protection** – In order to prevent tampering with a request while it is in transit, you use some of the request elements to calculate the request signature. Upon receiving the request, Amazon S3 calculates the signature by using the same request elements. If any request component received by Amazon S3 does not match the component that was used to calculate the signature, Amazon S3 will reject the request.
 - **Protect against reuse of the signed portions of the request** – The signed portions (using AWS Signatures) of requests are valid within 15 minutes of the timestamp in the request. An unauthorized party who has access to a signed request can modify the unsigned portions of the request without affecting the request's validity in the 15 minute window. Because of this, we recommend that you maximize protection by signing request headers and body, making HTTPS requests to Amazon S3, and by using the `s3:x-amz-content-sha256` condition key (see [Amazon S3 Signature Version 4 Authentication Specific Policy Keys](https://docs.aws.amazon.com/AmazonS3/latest/developerguide/bucket-policy-s3-sigv4-conditions.html)) in AWS policies to require users to sign Amazon S3 request bodies. 
 
-> [!NOTE]
-> Amazon S3 supports Signature Version 4, a protocol for authenticating inbound API requests to AWS services, in all AWS Regions. At this time, AWS Regions created before January 30, 2014 will continue to support the previous protocol, Signature Version 2. Any new Regions after January 30, 2014 will support only Signature Version 4 and therefore all requests to those Regions must be made with Signature Version 4. For more information about AWS Signature Version 2, see [Signing and Authenticating REST Requests](https://docs.aws.amazon.com/AmazonS3/latest/userguide/RESTAuthentication.html) in the *Amazon Simple Storage Service User Guide*.
-
 ### Authentication Methods
 
 You can express authentication information by using one of the following methods:
@@ -60,6 +57,7 @@ Signature=fe5f80f77d5fa3beca038a248ff027d0445342fe2855ddc963176630326f1024
 <!-- markdownlint-disable-next-line MD037 -->
 - Adapted (not in the official docs): the source says "** Verification of the identity of the requester**"; the spaces inside the emphasis markers were removed (markdownlint MD037).
 - Omitted: the list item "HTTP Authorization header", because it says that all Amazon S3 REST operations except POST uploads require this header; https://docs.aws.amazon.com/AmazonS3/latest/developerguide/RESTCommonRequestHeaders.html (retrieved 2026-12-02) states "For anonymous requests this header is not required."
+- Omitted: the note that says AWS Regions created before January 30, 2014 continue to support Signature Version 2, because https://docs.aws.amazon.com/AmazonS3/latest/developerguide/specify-signature-version.html (retrieved 2026-12-02) states that "Signature Version 2 is being turned off (deprecated) in Amazon S3."
 
 ## Related
 
