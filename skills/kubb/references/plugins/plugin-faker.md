@@ -51,7 +51,7 @@ export default defineConfig({
 In addition to the common members (`name` / `file` / `imports`), `resolverFaker` has the following members.
 
 - `param`: `name` (`'createShowPetByIdPathPetId'`) / `path` (`'createShowPetByIdPath'`) / `query` (`'createListPetsQuery'`) / `headers` (`'createDeletePetHeaders'`) / `cookies` (`'createGetSessionCookies'`). The signature is `(node, param) => string`
-- `response`: `status(node, statusCode)`（`'createListPetsStatus200'`）/ `body(node)`（`'createCreatePetsBody'`）/ `response(node)`（`'createListPetsResponse'`）/ `responses(node)`（`'createListPetsResponses'`）
+- `response`: `status(node, statusCode)`(`'createListPetsStatus200'`)/ `body(node)`(`'createCreatePetsBody'`)/ `response(node)`(`'createListPetsResponse'`)/ `responses(node)`(`'createListPetsResponses'`)
 
 ### printer example
 

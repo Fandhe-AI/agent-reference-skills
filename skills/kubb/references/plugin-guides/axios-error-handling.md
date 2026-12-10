@@ -147,7 +147,7 @@ The default is `true`. The object form skips only the directions set to `false`:
 ## Notes
 
 - `request` is an `AxiosRequestConfig` and `response` is an `AxiosResponse` (the plugin-fetch version uses native `Request` / `Response`)
-- `message` contains the URL without the HTTP method's query string (for example `GET https://api.example.com/pets/1 failed with status 404 Not Found`). `request` and `response` keep the full URL, so redact them before logging the whole error
+- `message` contains the HTTP method and the URL without the query string (for example `GET https://api.example.com/pets/1 failed with status 404 Not Found`). `request` and `response` keep the full URL, so redact them before logging the whole error
 - Each generated package ships its own `ResponseError` class, so narrow with `ResponseError.is(error)` (which checks the error name) instead of `instanceof`
 - `client.setConfig({ throwOnError })` does not change the default (each operation passes its own value). Set it on the plugin
 - `throwOnError` applies only when the server responded. Connection drops, DNS failures and aborts always reject. `ResponseError` means a non-2xx response, `ValidationError` (formerly `ParseError`) means a body failed validation or is invalid JSON, and anything else usually means the request did not complete. All of these reach `client.interceptors.error`
