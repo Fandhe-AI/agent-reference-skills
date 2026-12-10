@@ -1,5 +1,8 @@
 ---
-source: https://discoveryengine.googleapis.com/$discovery/rest?version=v1
+source:
+  - https://discoveryengine.googleapis.com/$discovery/rest?version=v1
+  - https://discoveryengine.googleapis.com/$discovery/rest?version=v1beta
+  - https://discoveryengine.googleapis.com/$discovery/rest?version=v1alpha
 ---
 
 # Discovery Engine API message schemas (discoveryengine) (part 1/12)
@@ -64,6 +67,7 @@ Message types referenced by the methods listed under `references/rest/discoverye
 ### `A2aV1CancelTaskRequest`
 
 - Version: v1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `A2aV1ClientCredentialsOAuthFlow`
 
@@ -186,117 +190,117 @@ Message types referenced by the methods listed under `references/rest/discoverye
 ### `ApiservingMcpMcpToolVisibility`
 
 - Profile describing the visibility restriction of an MCP tool. Key: "google.com/tool.profiles/visibility.restriction"
-- Version: v1
+- Version: v1 (same fields in v1beta, v1alpha)
 
 ### `ApiservingMcpMcpToolVisibilityFieldVisibility`
 
 - Visibility rules for individual tool parameters (fields). This allows producers to hide specific fields in tools/list and tools/call.
-- Version: v1
+- Version: v1 (same fields in v1beta, v1alpha)
 
 ### `GoogleApiDistribution`
 
 - `Distribution` contains summary statistics for a population of values. It optionally contains a histogram representing the distribution of those values across a set of buckets. The summary statistics are the count, mean, sum of the squared deviation from the mean, the minimum, and the maximum of the set of population of values. The histogram is based on a sequence of buckets and gives a count of values that fall into each bucket. The boundaries of the buckets are given either explicitly or by formulas for buckets of fixed or exponentially increasing widths. Although it is not forbidden, it is generally a bad idea to include non-finite values (infinities or NaNs) in the population of values, as this will render the `mean` and `sum_of_squared_deviation` fields meaningless.
-- Version: v1
+- Version: v1 (same fields in v1beta, v1alpha)
 
 ### `GoogleApiDistributionBucketOptions`
 
 - `BucketOptions` describes the bucket boundaries used to create a histogram for the distribution. The buckets can be in a linear sequence, an exponential sequence, or each bucket can be specified explicitly. `BucketOptions` does not include the number of values in each bucket. A bucket has an inclusive lower bound and exclusive upper bound for the values that are counted for that bucket. The upper bound of a bucket must be strictly greater than the lower bound. The sequence of N buckets for a distribution consists of an underflow bucket (number 0), zero or more finite buckets (number 1 through N - 2) and an overflow bucket (number N - 1). The buckets are contiguous: the lower bound of bucket i (i > 0) is the same as the upper bound of bucket i - 1. The buckets span the whole range of finite values: lower bound of the underflow bucket is -infinity and the upper bound of the overflow bucket is +infinity. The finite buckets are so-called because both bounds are finite.
-- Version: v1
+- Version: v1 (same fields in v1beta, v1alpha)
 
 ### `GoogleApiDistributionBucketOptionsExplicit`
 
 - Specifies a set of buckets with arbitrary widths. There are `size(bounds) + 1` (= N) buckets. Bucket `i` has the following boundaries: Upper bound (0 <= i < N-1): bounds\[i\] Lower bound (1 <= i < N); bounds\[i - 1\] The `bounds` field must contain at least one element. If `bounds` has only one element, then there are no finite buckets, and that single element is the common boundary of the overflow and underflow buckets.
-- Version: v1
+- Version: v1 (same fields in v1beta, v1alpha)
 
 ### `GoogleApiDistributionBucketOptionsExponential`
 
 - Specifies an exponential sequence of buckets that have a width that is proportional to the value of the lower bound. Each bucket represents a constant relative uncertainty on a specific value in the bucket. There are `num_finite_buckets + 2` (= N) buckets. Bucket `i` has the following boundaries: Upper bound (0 <= i < N-1): scale \* (growth_factor ^ i). Lower bound (1 <= i < N): scale \* (growth_factor ^ (i - 1)).
-- Version: v1
+- Version: v1 (same fields in v1beta, v1alpha)
 
 ### `GoogleApiDistributionBucketOptionsLinear`
 
 - Specifies a linear sequence of buckets that all have the same width (except overflow and underflow). Each bucket represents a constant absolute uncertainty on the specific value in the bucket. There are `num_finite_buckets + 2` (= N) buckets. Bucket `i` has the following boundaries: Upper bound (0 <= i < N-1): offset + (width \* i). Lower bound (1 <= i < N): offset + (width \* (i - 1)).
-- Version: v1
+- Version: v1 (same fields in v1beta, v1alpha)
 
 ### `GoogleApiDistributionExemplar`
 
 - Exemplars are example points that may be used to annotate aggregated distribution values. They are metadata that gives information about a particular value added to a Distribution bucket, such as a trace ID that was active when a value was added. They may contain further information, such as a example values and timestamps, origin, etc.
-- Version: v1
+- Version: v1 (same fields in v1beta, v1alpha)
 
 ### `GoogleApiDistributionRange`
 
 - The range of the population values.
-- Version: v1
+- Version: v1 (same fields in v1beta, v1alpha)
 
 ### `GoogleApiHttpBody`
 
 - Message that represents an arbitrary HTTP body. It should only be used for payload formats that can't be represented as JSON, such as raw binary or an HTML page. This message can be used both in streaming and non-streaming API methods in the request as well as the response. It can be used as a top-level request field, which is convenient if one wants to extract parameters from either the URL or HTTP template into the request fields and also want access to the raw HTTP body. Example: message GetResourceRequest { // A unique request id. string request_id = 1; // The raw HTTP body is bound to this field. google.api.HttpBody http_body = 2; } service ResourceService { rpc GetResource(GetResourceRequest) returns (google.api.HttpBody); rpc UpdateResource(google.api.HttpBody) returns (google.protobuf.Empty); } Example with streaming methods: service CaldavService { rpc GetCalendar(stream google.api.HttpBody) returns (stream google.api.HttpBody); rpc UpdateCalendar(stream google.api.HttpBody) returns (stream google.api.HttpBody); } Use of this type only changes how the request and response bodies are handled, all other features will continue to work unchanged.
-- Version: v1
+- Version: v1 (same fields in v1beta, v1alpha)
 
 ### `GoogleApiMetric`
 
 - A specific metric, identified by specifying values for all of the labels of a `MetricDescriptor`.
-- Version: v1
+- Version: v1 (same fields in v1beta, v1alpha)
 
 ### `GoogleApiMonitoredResource`
 
 - An object representing a resource that can be used for monitoring, logging, billing, or other purposes. Examples include virtual machine instances, databases, and storage devices such as disks. The `type` field identifies a MonitoredResourceDescriptor object that describes the resource's schema. Information in the `labels` field identifies the actual resource and its attributes according to the schema. For example, a particular Compute Engine VM instance could be represented by the following object, because the MonitoredResourceDescriptor for `"gce_instance"` has labels `"project_id"`, `"instance_id"` and `"zone"`: { "type": "gce_instance", "labels": { "project_id": "my-project", "instance_id": "12345678901234", "zone": "us-central1-a" }}
-- Version: v1
+- Version: v1 (same fields in v1beta, v1alpha)
 
 ### `GoogleApiMonitoredResourceMetadata`
 
 - Auxiliary metadata for a MonitoredResource object. MonitoredResource objects contain the minimum set of information to uniquely identify a monitored resource instance. There is some other useful auxiliary metadata. Monitoring and Logging use an ingestion pipeline to extract metadata for cloud resources of all types, and store the metadata in this message.
-- Version: v1
+- Version: v1 (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineLoggingConnectorRunErrorContext`
 
 - The error payload that is populated on LRO sync APIs, including the following: \* `google.cloud.discoveryengine.v1main.DataConnectorService.SetUpDataConnector` \* `google.cloud.discoveryengine.v1main.DataConnectorService.StartConnectorRun`
-- Version: v1
+- Version: v1 (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineLoggingErrorContext`
 
 - A description of the context in which an error occurred.
-- Version: v1
+- Version: v1 (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineLoggingErrorLog`
 
 - An error log which is reported to the Error Reporting system.
-- Version: v1
+- Version: v1 (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineLoggingHttpRequestContext`
 
 - HTTP request data that is related to a reported error.
-- Version: v1
+- Version: v1 (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineLoggingImportErrorContext`
 
 - The error payload that is populated on LRO import APIs, including the following: \* `google.cloud.discoveryengine.v1alpha.DocumentService.ImportDocuments` \* `google.cloud.discoveryengine.v1alpha.UserEventService.ImportUserEvents`
-- Version: v1
+- Version: v1 (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineLoggingServiceContext`
 
 - Describes a running service that sends errors.
-- Version: v1
+- Version: v1 (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineLoggingSourceLocation`
 
 - Indicates a location in the source code of the service for which errors are reported.
-- Version: v1
+- Version: v1 (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1AclConfig`
 
 - Access Control Configuration.
-- Version: v1
+- Version: v1 (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1ActionConfig`
 
 - Informations to support actions on the connector.
-- Version: v1
+- Version: v1 (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1ActionConfigScopeList`
 
 - Stores a list of scopes.
-- Version: v1
+- Version: v1 (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1AdvancedCompleteQueryRequest`
 
@@ -346,27 +350,27 @@ Message types referenced by the methods listed under `references/rest/discoverye
 ### `GoogleCloudDiscoveryengineV1AdvancedSiteSearchConfig`
 
 - Configuration data for advance site search.
-- Version: v1
+- Version: v1 (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1AgentGatewaySetting`
 
 - Agent Gateway setting, which may be attached to Gemini Enterprise resources for egress control of Gemini Enterprise agents to agents and tools outside of Gemini Enterprise.
-- Version: v1
+- Version: v1 (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1AgentGatewaySettingAgentGatewayReference`
 
 - Reference to an Agent Gateway resource.
-- Version: v1
+- Version: v1 (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1AlertPolicyConfig`
 
 - The connector level alert config.
-- Version: v1
+- Version: v1 (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1AlertPolicyConfigAlertEnrollment`
 
 - The alert enrollment status.
-- Version: v1
+- Version: v1 (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1AlloyDbSource`
 
@@ -391,12 +395,12 @@ Message types referenced by the methods listed under `references/rest/discoverye
 ### `GoogleCloudDiscoveryengineV1AnswerGenerationSpec`
 
 - The specification for answer generation.
-- Version: v1
+- Version: v1 (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1AnswerGenerationSpecUserDefinedClassifierSpec`
 
 - The specification for user defined classifier.
-- Version: v1
+- Version: v1 (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1AnswerGroundingSupport`
 
@@ -650,7 +654,7 @@ Message types referenced by the methods listed under `references/rest/discoverye
 ### `GoogleCloudDiscoveryengineV1Assistant`
 
 - Discovery Engine Assistant resource.
-- Version: v1
+- Version: v1 (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1AssistantContent`
 
@@ -680,27 +684,27 @@ Message types referenced by the methods listed under `references/rest/discoverye
 ### `GoogleCloudDiscoveryengineV1AssistantCustomerPolicy`
 
 - Customer-defined policy for the assistant.
-- Version: v1
+- Version: v1 (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1AssistantCustomerPolicyBannedPhrase`
 
 - Definition of a customer-defined banned phrase. A banned phrase is not allowed to appear in the user query or the LLM response, or else the answer will be refused.
-- Version: v1
+- Version: v1 (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1AssistantCustomerPolicyModelArmorConfig`
 
 - Configuration for customer defined Model Armor templates to be used for sanitizing user prompts and assistant responses.
-- Version: v1
+- Version: v1 (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1AssistantGenerationConfig`
 
 - Configuration for the generation of the assistant response.
-- Version: v1
+- Version: v1 (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1AssistantGenerationConfigSystemInstruction`
 
 - System instruction, also known as the prompt preamble for LLM calls.
-- Version: v1
+- Version: v1 (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1AssistantGroundedContent`
 
@@ -736,7 +740,7 @@ Generated from the Discovery schema (not in the official docs); values show each
 
 ### Example `A2aV1APIKeySecurityScheme` value
 
-Generated from the field types (not in the official docs): a JSON value that matches the table, with empty strings, `0` (`1` where the description allows only positive values), `false`, empty arrays and objects, and for an enum its first value other than `*_UNSPECIFIED` and deprecated values. int64 values are JSON strings, as in the Discovery `format`. It shows the JSON shape only; it is not a request to send as is (fill in the values the method needs, and omit output-only fields in requests). A string field whose description lists its valid values takes the first value listed.
+Generated from the field types (not in the official docs): a JSON value that matches the table, with empty strings, `0` (`1` where the description allows only positive values), `false`, empty arrays and objects (a nested object is left empty, so its required fields are not shown), and for an enum its first value other than `*_UNSPECIFIED` and deprecated values. int64 values are JSON strings, as in the Discovery `format`. It shows the JSON shape only; it is not a request to send as is (fill in the values the method needs, and omit output-only fields in requests). A string field whose description lists its valid values takes the first value listed.
 
 ```json
 {
@@ -1136,7 +1140,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `attachments` | `array<map<string, any>>` | Contextual information about the example value. Examples are: Trace: type.googleapis.com/google.monitoring.v3.SpanContext Literal string: type.googleapis.com/google.protobuf.StringValue Labels dropped during aggregation: type.googleapis.com/google.monitoring.v3.DroppedLabels There may be only a single attachment of any given message type in a single exemplar, and this is enforced by the system. |
+| `attachments` | `array<map<string, any>>` | Contextual information about the example value. Examples are: Trace: type.googleapis.com/google.monitoring.v3.SpanContext Literal string: type.googleapis.com/google.protobuf.StringValue Labels dropped during aggregation: type.googleapis.com/google.monitoring.v3.DroppedLabels There may be only a single attachment of any given message type in a single exemplar, and this is enforced by the system. `google.protobuf.Any` in REST JSON: an object with `@type` (the type URL) and the fields of that message; see Notes. |
 | `timestamp` | string (google-datetime) | The observation (sampling) time of the above value. |
 | `value` | number (double) | Value of the exemplar point. This value determines to which bucket the exemplar belongs. |
 
@@ -1153,7 +1157,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `contentType` | string | The HTTP Content-Type header value specifying the content type of the body. |
 | `data` | string (byte) | The HTTP request/response body as raw binary. |
-| `extensions` | `array<map<string, any>>` | Application specific response metadata. Must be set in the first response for streaming APIs. |
+| `extensions` | `array<map<string, any>>` | Application specific response metadata. Must be set in the first response for streaming APIs. `google.protobuf.Any` in REST JSON: an object with `@type` (the type URL) and the fields of that message; see Notes. |
 
 ### `GoogleApiMetric` fields
 
@@ -1627,7 +1631,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `document` | string | Document resource name. |
 | `documentContexts` | `array<GoogleCloudDiscoveryengineV1AnswerQueryRequestSearchSpecSearchResultListSearchResultUnstructuredDocumentInfoDocumentContext>` | List of document contexts. The content will be used for Answer Generation. This is supposed to be the main content of the document that can be long and comprehensive. |
-| `extractiveAnswers` | `array<GoogleCloudDiscoveryengineV1AnswerQueryRequestSearchSpecSearchResultListSearchResultUnstructuredDocumentInfoExtractiveAnswer>` | Deprecated: This field is deprecated and will have no effect on the Answer generation. Please use document_contexts and extractive_segments fields. List of extractive answers. REST JSON field name: `documentContexts` (`document_contexts` in the description), `extractiveSegments` (`extractive_segments` in the description). |
+| `extractiveAnswers` | `array<GoogleCloudDiscoveryengineV1AnswerQueryRequestSearchSpecSearchResultListSearchResultUnstructuredDocumentInfoExtractiveAnswer>` | Deprecated: This field is deprecated and will have no effect on the Answer generation. Please use document_contexts and extractive_segments fields. List of extractive answers. REST JSON field name of the replacement (a separate field with its own type; see its row): `documentContexts` (`document_contexts` in the description), `extractiveSegments` (`extractive_segments` in the description). |
 | `extractiveSegments` | `array<GoogleCloudDiscoveryengineV1AnswerQueryRequestSearchSpecSearchResultListSearchResultUnstructuredDocumentInfoExtractiveSegment>` | List of extractive segments. |
 | `title` | string | Title. |
 | `uri` | string | URI for the document. |
@@ -1903,7 +1907,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `ignoreDiacritics` | boolean | Optional. If true, diacritical marks (e.g., accents, umlauts) are ignored when matching banned phrases. For example, "cafe" would match "café". |
-| `matchType` | string enum | Optional. Match type for the banned phrase. Values: `BANNED_PHRASE_MATCH_TYPE_UNSPECIFIED`, `SIMPLE_STRING_MATCH`, `WORD_BOUNDARY_STRING_MATCH`. |
+| `matchType` | string enum | Optional. Match type for the banned phrase. Values: `BANNED_PHRASE_MATCH_TYPE_UNSPECIFIED`, `SIMPLE_STRING_MATCH`, `WORD_BOUNDARY_STRING_MATCH`. `BANNED_PHRASE_MATCH_TYPE_UNSPECIFIED` defaults to `SIMPLE_STRING_MATCH`. |
 | `phrase` | string | Required. The raw string content to be banned. |
 
 ### `GoogleCloudDiscoveryengineV1AssistantCustomerPolicyModelArmorConfig` fields
@@ -1968,13 +1972,15 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 ## Notes
 
-- Generated from the Discovery document(s) v1 of `discoveryengine` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/discoveryengine.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, https://github.com/googleapis/google-api-python-client/tree/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents; revision v1 20261106); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (heading suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Generated from the Discovery document(s) v1, v1beta, v1alpha of `discoveryengine` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/discoveryengine.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/discoveryengine.v1.json, v1beta (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/discoveryengine.v1beta.json, v1alpha (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/discoveryengine.v1alpha.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
 - Replaced links: the Discovery descriptions of these fields link Cloud Retail API guides (https://cloud.google.com/retail/docs/boosting#boost and https://cloud.google.com/retail/docs/filter-and-order), which describe the Retail API (Vertex AI Search for commerce); this page points to the Agent Search guides of this skill instead. Check the boost, order and filter syntax there before you build a request.
 - Added to the Discovery description: the `asynchronousMode` description says "Streaming Answer API will be supported." in the future tense; the v1, v1beta and v1alpha Discovery documents define `discoveryengine.projects.locations.collections.engines.servingConfigs.streamAnswer`, which takes the same `AnswerQueryRequest`, so use it to stream answers instead of the deprecated asynchronous mode. The client changes: instead of receiving an answer or session name and polling `GetAnswer` / `GetSession`, it reads a stream of `AnswerQueryResponse` messages; and the streaming answer guide (`references/answers-summaries/stream-answer.md`) says "Only Gemini models can be used with the streaming answer method.".
 - Corrected from the Discovery document: the `filter` descriptions give the example `filter --> name:'ANY("king kong")'`, which puts the whole `ANY(...)` in single quotes; the filter syntax page (https://docs.cloud.google.com/generative-ai-app-builder/docs/filter-search-metadata, see `filter-search-metadata.md`) writes `ANY` as an operator whose arguments are quoted strings (`category: ANY("persona_A")`), so this page shows `name: ANY("king kong")`; inside a JSON request body the inner double quotes are escaped (`"filter": "category: ANY(\"persona_A\")"` on that page).
-- Deprecated: `GoogleCloudDiscoveryengineV1AnswerQueryRequest.asynchronousMode` (`deprecated: true` in the Discovery document and its description). The Discovery document states no replacement.
-- Deprecated: `GoogleCloudDiscoveryengineV1AnswerQueryRequestSearchSpecSearchResultListSearchResultUnstructuredDocumentInfo.extractiveAnswers` (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: This field is deprecated and will have no effect on the Answer generation." "Please use document_contexts and extractive_segments fields." REST JSON field name: `documentContexts` (`document_contexts` in the description), `extractiveSegments` (`extractive_segments` in the description).
-- Source: https://discoveryengine.googleapis.com/$discovery/rest?version=v1 (https://developers.google.com/discovery)
+- A field marked `google.protobuf.Any` is `map<string, any>` in the Discovery document, whose definition says "Contains field @type with type URL". The protobuf JSON mapping (https://protobuf.dev/programming-guides/json/) writes it as an object with `@type` and the fields of the embedded message; a message with a special JSON form (such as `Duration`) goes in a `value` field next to `@type`.
+- A field typed `string (byte)` holds binary data as a base64-encoded string in REST JSON: encode the bytes before sending them, and decode a returned value. Source inconsistency on the alphabet: the Discovery format reference (https://developers.google.com/discovery/v1/type-format, retrieved 2026-11-24) says "A padded, base64-encoded string of bytes, encoded with a URL and filename safe alphabet", while the ProtoJSON format (https://protobuf.dev/programming-guides/json/, retrieved 2026-11-24) says "standard base64 encoding with paddings" and "Either standard or URL-safe base64 encoding with/without paddings are accepted". Neither page is specific to this API, so which alphabet it returns is not confirmed; a decoder should accept both.
+- Deprecated: `GoogleCloudDiscoveryengineV1AnswerQueryRequest.asynchronousMode` (v1) (`deprecated: true` in the Discovery document and its description). The Discovery document states no replacement.
+- Deprecated: `GoogleCloudDiscoveryengineV1AnswerQueryRequestSearchSpecSearchResultListSearchResultUnstructuredDocumentInfo.extractiveAnswers` (v1) (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: This field is deprecated and will have no effect on the Answer generation." "Please use document_contexts and extractive_segments fields." REST JSON field name of the replacement (a separate field with its own type; see its row): `documentContexts` (`document_contexts` in the description), `extractiveSegments` (`extractive_segments` in the description).
+- Source: https://discoveryengine.googleapis.com/$discovery/rest?version=v1, https://discoveryengine.googleapis.com/$discovery/rest?version=v1beta, https://discoveryengine.googleapis.com/$discovery/rest?version=v1alpha (https://developers.google.com/discovery)
 
 ## Related
 

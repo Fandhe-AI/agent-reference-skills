@@ -11,6 +11,26 @@ source:
 
 Message types referenced by the methods listed under `references/rest/discoveryengine/`.
 
+### `GoogleCloudDiscoveryengineV1betaSpannerSource`
+
+- The Spanner source for importing data
+- Version: v1beta
+
+### `GoogleCloudDiscoveryengineV1betaStreamAssistRequest`
+
+- Request for the AssistantService.StreamAssist method.
+- Version: v1beta
+
+### `GoogleCloudDiscoveryengineV1betaStreamAssistRequestAgentsSpec`
+
+- Specification of agents that are used to serve the request.
+- Version: v1beta
+
+### `GoogleCloudDiscoveryengineV1betaStreamAssistRequestAgentsSpecAgentSpec`
+
+- Specification of an agent.
+- Version: v1beta
+
 ### `GoogleCloudDiscoveryengineV1betaStreamAssistRequestGenerationSpec`
 
 - Assistant generation specification for the request. This allows to override the default generation configuration at the engine level.
@@ -25,6 +45,7 @@ Message types referenced by the methods listed under `references/rest/discoverye
 
 - Specification of the image generation tool.
 - Version: v1beta
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudDiscoveryengineV1betaStreamAssistRequestToolsSpecVertexAiSearchSpec`
 
@@ -35,11 +56,13 @@ Message types referenced by the methods listed under `references/rest/discoverye
 
 - Specification of the video generation tool.
 - Version: v1beta
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudDiscoveryengineV1betaStreamAssistRequestToolsSpecWebGroundingSpec`
 
 - Specification of the web grounding tool.
 - Version: v1beta
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudDiscoveryengineV1betaStreamAssistResponse`
 
@@ -69,17 +92,17 @@ Message types referenced by the methods listed under `references/rest/discoverye
 ### `GoogleCloudDiscoveryengineV1betaTargetSite`
 
 - A target site for the SiteSearchEngine.
-- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1betaTargetSiteFailureReason`
 
 - Site search indexing failure reasons.
-- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1betaTargetSiteFailureReasonQuotaFailure`
 
 - Failed due to insufficient quota.
-- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1betaTextInput`
 
@@ -89,7 +112,7 @@ Message types referenced by the methods listed under `references/rest/discoverye
 ### `GoogleCloudDiscoveryengineV1betaTrainCustomModelMetadata`
 
 - Metadata related to the progress of the TrainCustomModel operation. This is returned by the google.longrunning.Operation.metadata field.
-- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1betaTrainCustomModelRequest`
 
@@ -104,7 +127,7 @@ Message types referenced by the methods listed under `references/rest/discoverye
 ### `GoogleCloudDiscoveryengineV1betaTrainCustomModelResponse`
 
 - Response of the TrainCustomModelRequest. This message is returned by the google.longrunning.Operations.response field.
-- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1betaTransactionInfo`
 
@@ -114,27 +137,29 @@ Message types referenced by the methods listed under `references/rest/discoverye
 ### `GoogleCloudDiscoveryengineV1betaTuneEngineMetadata`
 
 - Metadata associated with a tune operation.
-- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1betaTuneEngineRequest`
 
 - Request to manually start a tuning process now (instead of waiting for the periodically scheduled tuning to happen).
 - Version: v1beta
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudDiscoveryengineV1betaTuneEngineResponse`
 
 - Response associated with a tune operation.
-- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes) (same fields in v1beta, v1alpha)
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudDiscoveryengineV1betaUpdateSchemaMetadata`
 
 - Metadata for UpdateSchema LRO.
-- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1betaUpdateTargetSiteMetadata`
 
 - Metadata related to the progress of the SiteSearchEngineService.UpdateTargetSite operation. This will be returned by the google.longrunning.Operation.metadata field.
-- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1betaUserEvent`
 
@@ -144,27 +169,27 @@ Message types referenced by the methods listed under `references/rest/discoverye
 ### `GoogleCloudDiscoveryengineV1betaUserInfo`
 
 - Information of an end user.
-- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1betaUserInfoPreciseLocation`
 
 - Precise location info with multiple representation options.
-- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1betaUserLicense`
 
 - User License information assigned by the admin.
-- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1betaUserStore`
 
 - Configures metadata that is used for End User entities.
-- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1betaWorkspaceConfig`
 
 - Config to store data store type configuration for workspace data
-- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudNotebooklmV1alphaAccountAndRole`
 
@@ -235,16 +260,19 @@ Message types referenced by the methods listed under `references/rest/discoverye
 
 - Could not detect language of the file (it may not be speech).
 - Version: v1alpha
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudNotebooklmV1alphaFailureReasonAudioTranscriptionErrorNoAudioDetected`
 
 - No audio was detected in the input file.
 - Version: v1alpha
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudNotebooklmV1alphaFailureReasonDomainBlocked`
 
 - Error to indicate that the source was removed because the domain was blocked.
 - Version: v1alpha
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudNotebooklmV1alphaFailureReasonGoogleDriveError`
 
@@ -255,36 +283,43 @@ Message types referenced by the methods listed under `references/rest/discoverye
 
 - The user was prevented from downloading the file.
 - Version: v1alpha
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudNotebooklmV1alphaFailureReasonIngestionError`
 
 - Indicates an error occurred while ingesting the source.
 - Version: v1alpha
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudNotebooklmV1alphaFailureReasonMimeTypeBlocked`
 
 - Indicates that the source MIME type is blocked.
 - Version: v1alpha
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudNotebooklmV1alphaFailureReasonPaywallError`
 
 - Indicates that the source is paywalled and cannot be ingested.
 - Version: v1alpha
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudNotebooklmV1alphaFailureReasonPolicyCheckFailed`
 
 - Indicates that the policy check failed.
 - Version: v1alpha
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudNotebooklmV1alphaFailureReasonSourceEmpty`
 
 - Indicates that the source is empty.
 - Version: v1alpha
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudNotebooklmV1alphaFailureReasonSourceLimitExceeded`
 
 - Indicates that the user does not have space for this source.
 - Version: v1alpha
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudNotebooklmV1alphaFailureReasonSourceTooLong`
 
@@ -300,11 +335,13 @@ Message types referenced by the methods listed under `references/rest/discoverye
 
 - Indicates an unknown error occurred.
 - Version: v1alpha
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudNotebooklmV1alphaFailureReasonUploadError`
 
 - Indicates an error occurred while uploading the source.
 - Version: v1alpha
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudNotebooklmV1alphaFailureReasonYoutubeError`
 
@@ -315,6 +352,7 @@ Message types referenced by the methods listed under `references/rest/discoverye
 
 - Error to indicate that the source was removed because the video was deleted.
 - Version: v1alpha
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudNotebooklmV1alphaGoogleDocsSourceMetadata`
 
@@ -345,6 +383,7 @@ Message types referenced by the methods listed under `references/rest/discoverye
 
 - Response for NotebookService.ShareNotebook method.
 - Version: v1alpha
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudNotebooklmV1alphaSource`
 
@@ -404,12 +443,12 @@ Message types referenced by the methods listed under `references/rest/discoverye
 ### `GoogleIamV1Binding`
 
 - Associates `members`, or principals, with a `role`.
-- Version: v1
+- Version: v1 (same fields in v1beta, v1alpha)
 
 ### `GoogleIamV1Policy`
 
 - An Identity and Access Management (IAM) policy, which specifies access controls for Google Cloud resources. A `Policy` is a collection of `bindings`. A `binding` binds one or more `members`, or principals, to a single `role`. Principals can be user accounts, service accounts, Google groups, and domains (such as G Suite). A `role` is a named list of permissions; each `role` can be an IAM predefined role or a user-created custom role. For some types of Google Cloud resources, a `binding` can also specify a `condition`, which is a logical expression that allows access to a resource only if the expression evaluates to `true`. A condition can add constraints based on attributes of the request, the resource, or both. To learn which resources support conditions in their IAM policies, see the IAM documentation (https://cloud.google.com/iam/help/conditions/resource-policies). The JSON and YAML examples of this description are shown below. For a description of IAM and its features, see the IAM documentation (https://cloud.google.com/iam/docs/).
-- Version: v1
+- Version: v1 (same fields in v1beta, v1alpha)
 
 Adapted (not in the official docs): the JSON example of the Discovery `Policy` description, quoted as a JSON block; only the trailing comma after the `condition.expression` value is removed, so that the block is valid JSON, and the `domain:google.com` member is written as `domain:example.com` (see Notes).
 
@@ -466,99 +505,142 @@ version: 3
 ### `GoogleIamV1SetIamPolicyRequest`
 
 - Request message for `SetIamPolicy` method.
-- Version: v1
+- Version: v1 (same fields in v1beta, v1alpha)
 
 ### `GoogleLongrunningCancelOperationRequest`
 
 - The request message for Operations.CancelOperation.
-- Version: v1
+- Version: v1 (same fields in v1beta, v1alpha)
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleLongrunningListOperationsResponse`
 
 - The response message for Operations.ListOperations.
-- Version: v1
+- Version: v1 (same fields in v1beta, v1alpha)
 
 ### `GoogleLongrunningOperation`
 
 - This resource represents a long-running operation that is the result of a network API call.
-- Version: v1
+- Version: v1 (same fields in v1beta, v1alpha)
 
 ### `GoogleMonitoringV3Point`
 
 - A single data point in a time series.
-- Version: v1
+- Version: v1 (same fields in v1beta, v1alpha)
 
 ### `GoogleMonitoringV3TimeInterval`
 
 - A time interval extending just after a start time through an end time. If the start time is the same as the end time, then the interval represents a single point in time.
-- Version: v1
+- Version: v1 (same fields in v1beta, v1alpha)
 
 ### `GoogleMonitoringV3TimeSeries`
 
 - A collection of data points that describes the time-varying values of a metric. A time series is identified by a combination of a fully-specified monitored resource and a fully-specified metric. This type is used for both listing and creating time series.
-- Version: v1
+- Version: v1 (same fields in v1beta, v1alpha)
 
 ### `GoogleMonitoringV3TypedValue`
 
 - A single strongly-typed value.
-- Version: v1
+- Version: v1 (same fields in v1beta, v1alpha)
 
 ### `GoogleProtobufEmpty`
 
 - A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); }
-- Version: v1
+- Version: v1 (same fields in v1beta, v1alpha)
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleRpcStatus`
 
 - The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by gRPC (https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the API Design Guide (https://cloud.google.com/apis/design/errors).
-- Version: v1
+- Version: v1 (same fields in v1beta, v1alpha)
 
 ### `GoogleTypeDate`
 
 - Represents a whole or partial calendar date, such as a birthday. The time of day and time zone are either specified elsewhere or are insignificant. The date is relative to the Gregorian Calendar. This can represent one of the following: \* A full date, with non-zero year, month, and day values. \* A month and day, with a zero year (for example, an anniversary). \* A year on its own, with a zero month and a zero day. \* A year and month, with a zero day (for example, a credit card expiration date). Related types: \* google.type.TimeOfDay \* google.type.DateTime \* google.protobuf.Timestamp
-- Version: v1
+- Version: v1 (same fields in v1beta, v1alpha)
 
 ### `GoogleTypeDateTime`
 
 - Represents civil time (or occasionally physical time). This type can represent a civil time in one of a few possible ways: \* When utc_offset is set and time_zone is unset: a civil time on a calendar day with a particular offset from UTC. \* When time_zone is set and utc_offset is unset: a civil time on a calendar day in a particular time zone. \* When neither time_zone nor utc_offset is set: a civil time on a calendar day in local time. The date is relative to the Proleptic Gregorian Calendar. If year, month, or day are 0, the DateTime is considered not to have a specific year, month, or day respectively. This type may also be used to represent a physical time if all the date and time fields are set and either case of the `time_offset` oneof is set. Consider using `Timestamp` message for physical time instead. If your use case also would like to store the user's timezone, that can be done in another field. This type is more flexible than some applications may want. Make sure to document and validate your application's limitations.
-- Version: v1
+- Version: v1 (same fields in v1beta, v1alpha)
 
 ### `GoogleTypeExpr`
 
 - Represents a textual expression in the Common Expression Language (CEL) syntax. CEL is a C-like expression language. The syntax and semantics of CEL are documented at https://github.com/google/cel-spec. Example (Comparison): title: "Summary size limit" description: "Determines if a summary is less than 100 chars" expression: "document.summary.size() < 100" Example (Equality): title: "Requestor is owner" description: "Determines if requestor is the document owner" expression: "document.owner == request.auth.claims.email" Example (Logic): title: "Public documents" description: "Determine whether the document should be publicly visible" expression: "document.type != 'private' && document.type != 'internal'" Example (Data Manipulation): title: "Notification string" description: "Create a notification string with a timestamp." expression: "'New message received at ' + string(document.create_time)" The exact variables and functions that may be referenced within an expression are determined by the service that evaluates it. See the service documentation for additional information.
-- Version: v1
+- Version: v1 (same fields in v1beta, v1alpha)
 
 ### `GoogleTypeLatLng`
 
 - An object that represents a latitude/longitude pair. This is expressed as a pair of doubles to represent degrees latitude and degrees longitude. Unless specified otherwise, this object must conform to the WGS84 standard. Values must be within normalized ranges.
-- Version: v1
+- Version: v1 (same fields in v1beta, v1alpha)
 
 ### `GoogleTypeTimeZone`
 
 - Represents a time zone from the IANA Time Zone Database (https://www.iana.org/time-zones).
-- Version: v1
+- Version: v1 (same fields in v1beta, v1alpha)
 
-### Shape of `GoogleCloudDiscoveryengineV1betaStreamAssistRequestGenerationSpec`
+### Shape of `GoogleCloudDiscoveryengineV1betaSpannerSource`
 
 Generated from the Discovery schema (not in the official docs); values show each field type:
 
 ```json
 {
-  "modelId": "string"
+  "databaseId": "string",
+  "enableDataBoost": "boolean",
+  "instanceId": "string",
+  "projectId": "string",
+  "tableId": "string"
 }
 ```
 
-### Example `GoogleCloudDiscoveryengineV1betaStreamAssistRequestGenerationSpec` value
+### Example `GoogleCloudDiscoveryengineV1betaSpannerSource` value
 
-Generated from the field types (not in the official docs): a JSON value that matches the table, with empty strings, `0` (`1` where the description allows only positive values), `false`, empty arrays and objects, and for an enum its first value other than `*_UNSPECIFIED` and deprecated values. int64 values are JSON strings, as in the Discovery `format`. It shows the JSON shape only; it is not a request to send as is (fill in the values the method needs, and omit output-only fields in requests).
+Generated from the field types (not in the official docs): a JSON value that matches the table, with empty strings, `0` (`1` where the description allows only positive values), `false`, empty arrays and objects (a nested object is left empty, so its required fields are not shown), and for an enum its first value other than `*_UNSPECIFIED` and deprecated values. int64 values are JSON strings, as in the Discovery `format`. It shows the JSON shape only; it is not a request to send as is (fill in the values the method needs, and omit output-only fields in requests). A required string field (`Required.` in its description) takes a placeholder in capitals named after the field, for example `DATABASE_ID`; replace it with your value.
 
 ```json
 {
-  "modelId": ""
+  "databaseId": "DATABASE_ID",
+  "enableDataBoost": false,
+  "instanceId": "INSTANCE_ID",
+  "projectId": "",
+  "tableId": "TABLE_ID"
 }
 ```
 
 ## Options / Props
+
+### `GoogleCloudDiscoveryengineV1betaSpannerSource` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `databaseId` | string | Required. The database ID of the source Spanner table. |
+| `enableDataBoost` | boolean | Whether to apply data boost on Spanner export. Enabling this option will incur additional cost. More info can be found here (https://cloud.google.com/spanner/docs/databoost/databoost-overview#billing_and_quotas). |
+| `instanceId` | string | Required. The instance ID of the source Spanner table. |
+| `projectId` | string | The project ID that contains the Spanner source. Has a length limit of 128 characters. If not specified, inherits the project ID from the parent request. |
+| `tableId` | string | Required. The table name of the Spanner database that needs to be imported. |
+
+### `GoogleCloudDiscoveryengineV1betaStreamAssistRequest` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `agentsSpec` | GoogleCloudDiscoveryengineV1betaStreamAssistRequestAgentsSpec | Optional. Specification of agents that are used to serve the request. |
+| `generationSpec` | GoogleCloudDiscoveryengineV1betaStreamAssistRequestGenerationSpec | Optional. Specification of the generation configuration for the request. |
+| `query` | GoogleCloudDiscoveryengineV1betaQuery | Optional. Current user query. Empty query is only supported if `file_ids` are provided (no `file_ids` or `fileIds` field appears in the `StreamAssistRequest` or `Query` schemas of this Discovery document, so how to provide them is not stated; see Notes). In this case, the answer will be generated based on those context files. |
+| `session` | string | Optional. The session to use for the request. If specified, the assistant has access to the session history, and the query and the answer are stored there. If `-` is specified as the session ID, or it is left empty, then a new session is created with an automatically generated ID. Format: `projects/{project}/locations/{location}/collections/{collection}/engines/{engine}/sessions/{session}` |
+| `toolsSpec` | GoogleCloudDiscoveryengineV1betaStreamAssistRequestToolsSpec | Optional. Specification of tools that are used to serve the request. |
+| `userMetadata` | GoogleCloudDiscoveryengineV1betaAssistUserMetadata | Optional. Information about the user initiating the query. |
+
+### `GoogleCloudDiscoveryengineV1betaStreamAssistRequestAgentsSpec` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `agentSpecs` | `array<GoogleCloudDiscoveryengineV1betaStreamAssistRequestAgentsSpecAgentSpec>` | Optional. Specification of agents that are used to serve the request. |
+
+### `GoogleCloudDiscoveryengineV1betaStreamAssistRequestAgentsSpecAgentSpec` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `agentId` | string | Required. ID to identify the agent resource serving the request. This field must conform to RFC-1034 (https://tools.ietf.org/html/rfc1034) with a length limit of 63 characters. |
 
 ### `GoogleCloudDiscoveryengineV1betaStreamAssistRequestGenerationSpec` fields
 
@@ -627,7 +709,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `exactMatch` | boolean | Immutable. If set to false, a uri_pattern is generated to include all pages whose address contains the provided_uri_pattern. If set to true, an uri_pattern is generated to try to be an exact match of the provided_uri_pattern or just the specific page if the provided_uri_pattern is a specific one. provided_uri_pattern is always normalized to generate the URI pattern to be used by the search engine. |
 | `failureReason` | GoogleCloudDiscoveryengineV1betaTargetSiteFailureReason | Output only. Failure reason. |
 | `generatedUriPattern` | string | Output only. This is system-generated based on the provided_uri_pattern. |
-| `indexingStatus` | string enum | Output only. Indexing status. Values: `INDEXING_STATUS_UNSPECIFIED`, `PENDING`, `FAILED`, `SUCCEEDED`, `DELETING`, `CANCELLABLE`, `CANCELLED`. |
+| `indexingStatus` | string enum | Output only. Indexing status. Values: `INDEXING_STATUS_UNSPECIFIED`, `PENDING`, `FAILED`, `SUCCEEDED`, `DELETING`, `CANCELLABLE`, `CANCELLED`. `INDEXING_STATUS_UNSPECIFIED` defaults to `SUCCEEDED`. |
 | `name` | string | Output only. The fully qualified resource name of the target site. `projects/{project}/locations/{location}/collections/{collection}/dataStores/{data_store}/siteSearchEngine/targetSites/{target_site}` The `target_site_id` is system-generated. |
 | `providedUriPattern` | string | Required. Input only. The user provided URI pattern from which the `generated_uri_pattern` is generated. |
 | `rootDomainUri` | string | Output only. Root domain of the provided_uri_pattern. |
@@ -1087,9 +1169,9 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `done` | boolean | If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. |
 | `error` | GoogleRpcStatus | The error result of the operation in case of failure or cancellation. |
-| `metadata` | `map<string, any>` | Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. |
+| `metadata` | `map<string, any>` | Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. `google.protobuf.Any` in REST JSON: an object with `@type` (the type URL) and the fields of that message; see Notes. |
 | `name` | string | The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. |
-| `response` | `map<string, any>` | The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. |
+| `response` | `map<string, any>` | The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. `google.protobuf.Any` in REST JSON: an object with `@type` (the type URL) and the fields of that message; see Notes. |
 
 ### `GoogleMonitoringV3Point` fields
 
@@ -1133,7 +1215,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `code` | integer (int32) | The status code, which should be an enum value of google.rpc.Code. |
-| `details` | `array<map<string, any>>` | A list of messages that carry the error details. There is a common set of message types for APIs to use. |
+| `details` | `array<map<string, any>>` | A list of messages that carry the error details. There is a common set of message types for APIs to use. `google.protobuf.Any` in REST JSON: an object with `@type` (the type URL) and the fields of that message; see Notes. |
 | `message` | string | A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. |
 
 ### `GoogleTypeDate` fields
@@ -1183,13 +1265,14 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 ## Notes
 
-- Generated from the Discovery document(s) v1, v1beta, v1alpha of `discoveryengine` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/discoveryengine.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, https://github.com/googleapis/google-api-python-client/tree/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents; revision v1 20261106, v1beta 20261106, v1alpha 20261106); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (heading suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
-- Type names and versions: the `Version` line of a type names the Discovery document it was taken from. A type name carries the API version the type belongs to (for example `V1`, `V1alpha` or `V1beta`), and a Discovery document can also define types of other versions, so a `v1` document can contain a type whose name carries `V1beta`. A method uses the exact type name its request or response names in the REST reference; search this category's pages for that exact type name (README.md lists only the first and last type of each page), look it up in the official Discovery document of that version if it is not there, and do not assume that a type of another version applies to the method.
+- Generated from the Discovery document(s) v1, v1beta, v1alpha of `discoveryengine` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/discoveryengine.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/discoveryengine.v1.json, v1beta (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/discoveryengine.v1beta.json, v1alpha (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/discoveryengine.v1alpha.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Type names and versions: the `Version` line of a type names the Discovery document it was taken from. A type name carries the API version the type belongs to (for example `V1`, `V1alpha` or `V1beta`), and a Discovery document can also define types of other versions, so a `v1` document can contain a type whose name carries `V1beta`. A method uses the exact type name its request or response names in the REST reference; search this category's pages for that exact type name (README.md lists only the first and last type of each page), if it is not there, search the `schemas` of the pinned Discovery document that the referencing type came from (its `Version` line and the `Generated from` line) for the full `$ref` name, and do not assume that a type of another version applies to the method.
 - Rewritten from the Discovery document: the `content` field of `GoogleCloudNotebooklmV1alphaUserContentTextContent` reads "The name to be displayed for the source.", which repeats its sibling `sourceName` ("The display name of the text source."), while the type itself and the parent field `textContent` are "The text content uploaded as source."; this page describes `content` as the text of the source, an inference from those descriptions that the Discovery document does not state.
 - Adapted from the Discovery document: the JSON and YAML examples of the `Policy` description grant `roles/resourcemanager.organizationAdmin` to `domain:google.com`, a real domain; this page writes that member as `domain:example.com`, a domain reserved for examples (RFC 2606). The examples show the policy format only: do not apply them as they are, and grant each principal only the narrowest role it needs on the target resource.
 - Source inconsistency: the `feedback` field of the `UserEvent` schemas is described as "optional except for the `add-feedback` event types", but the `eventType` description of the same schemas, which lists the allowed values, does not include `add-feedback`; the source proto has the same two comments (google/cloud/discoveryengine/v1beta/user_event.proto, googleapis commit 56eddd2, https://github.com/googleapis/googleapis/blob/56eddd2a45213efec86ad4a36246923b0b7a1a58/google/cloud/discoveryengine/v1beta/user_event.proto). Neither says whether `add-feedback` is accepted, so check it against the current user event documentation before you send or validate it.
 - Source inconsistency: the `trainDataPath` description first lists the columns as "the doc_id and query_id and score", then gives the header and the example in the order query ID, corpus ID, score (`query-id\tcorpus-id\tscore`, `query1\tdoc1\t1`); the source proto has the same text (google/cloud/discoveryengine/v1beta/search_tuning_service.proto, googleapis commit 56eddd2). In the example, `\t` stands for the tab character that separates the columns of a TSV file, not the two characters `\` and `t`.
 - Corrected from the Discovery document: the JSON example in the `Policy` description (the `google.iam.v1` text shared by the IAM methods) has a trailing comma after the `condition.expression` value (`"expression": "request.time < timestamp('2020-10-01T00:00:00.000Z')", } }`), which is not valid JSON; the same comma is in the proto comment. This page shows the example as a JSON block without that comma. The Discovery text of the YAML example has lost its line breaks and indentation, so the YAML block is taken from the proto comment (`google/iam/v1/policy.proto`, https://github.com/googleapis/googleapis/blob/5ce024537af135bb2a0d3228072dd660047956aa/google/iam/v1/policy.proto, commit `5ce0245`, retrieved 2026-11-21).
+- Source inconsistency: the `query` description of the `StreamAssistRequest` schemas says "Empty query is only supported if `file_ids` are provided", but the `StreamAssistRequest` and `Query` schemas of the v1, v1alpha and v1beta Discovery documents have no `file_ids` / `fileIds` field; do not send an empty `query` relying on this sentence until you find where the API takes the file IDs.
 - Corrected from the Discovery document: the `doubleValue` description of `TypedValue` reads "approximately ±10±300", with the superscript markup dropped; google/monitoring/v3/common.proto (googleapis commit 56eddd2, https://github.com/googleapis/googleapis/blob/56eddd2a45213efec86ad4a36246923b0b7a1a58/google/monitoring/v3/common.proto) writes `&plusmn;10<sup>&plusmn;300</sup>`, shown here as `±10^±300`. Not in the official docs: the largest finite double (IEEE 754 binary64) is about `1.7976931348623157e308`.
 - Corrected from the Discovery document: the `int64Value` description of `TypedValue` reads "approximately ±9.2x1018", with the superscript markup dropped; google/monitoring/v3/common.proto (googleapis commit 56eddd2) writes `&plusmn;9.2x10<sup>18</sup>`, shown here as `±9.2x10^18`. Not in the official docs: a signed 64-bit integer ranges from `-9223372036854775808` to `9223372036854775807`.
 - Adapted from the Discovery document: `utcOffset` of `DateTime` is a `google.protobuf.Duration` (`format: google-duration`); the example `{ seconds: -14400 }` is the proto message form, and in REST JSON a Duration is a string of seconds ending in `s` (the protobuf JSON mapping, https://protobuf.dev/programming-guides/json/), so this page adds `"-14400s"`.
@@ -1197,6 +1280,8 @@ Generated from the field types (not in the official docs): a JSON value that mat
 - Corrected from the Discovery document: the `corpusDataPath` and `queryDataPath` descriptions (`GcsTrainingInput`) give the data path format as `gs:///`, with the placeholders dropped; in google/cloud/discoveryengine/v1beta/search_tuning_service.proto (and the v1 and v1alpha files; googleapis commit 56eddd2, https://github.com/googleapis/googleapis/blob/56eddd2a45213efec86ad4a36246923b0b7a1a58/google/cloud/discoveryengine/v1beta/search_tuning_service.proto) both comments read "The data path format is `gs://<bucket_to_data>/<jsonl_file_name>`.", which this page shows.
 - Corrected from the Discovery document: the `trainDataPath` description (`GcsTrainingInput`) gives the format as `gs:///`; in google/cloud/discoveryengine/v1beta/search_tuning_service.proto (and the v1 and v1alpha files; googleapis commit 56eddd2, https://github.com/googleapis/googleapis/blob/56eddd2a45213efec86ad4a36246923b0b7a1a58/google/cloud/discoveryengine/v1beta/search_tuning_service.proto) the comment reads "`gs://<bucket_to_data>/<tsv_file_name>`", which this page shows.
 - Corrected from the Discovery document: the `corpusDataPath` example line reads `{"_id": "doc1", title: "relevant doc", "text": "relevant text"}`, with the key `title` unquoted (the source proto comment is the same); a JSONL line must be valid JSON, where object keys are strings in double quotes, so this page quotes it.
+- A field marked `google.protobuf.Any` is `map<string, any>` in the Discovery document, whose definition says "Contains field @type with type URL". The protobuf JSON mapping (https://protobuf.dev/programming-guides/json/) writes it as an object with `@type` and the fields of the embedded message; a message with a special JSON form (such as `Duration`) goes in a `value` field next to `@type`.
+- A field typed `string (byte)` holds binary data as a base64-encoded string in REST JSON: encode the bytes before sending them, and decode a returned value. Source inconsistency on the alphabet: the Discovery format reference (https://developers.google.com/discovery/v1/type-format, retrieved 2026-11-24) says "A padded, base64-encoded string of bytes, encoded with a URL and filename safe alphabet", while the ProtoJSON format (https://protobuf.dev/programming-guides/json/, retrieved 2026-11-24) says "standard base64 encoding with paddings" and "Either standard or URL-safe base64 encoding with/without paddings are accepted". Neither page is specific to this API, so which alphabet it returns is not confirmed; a decoder should accept both.
 - Mutually exclusive fields of `GoogleMonitoringV3TypedValue`: `boolValue`, `int64Value`, `doubleValue`, `stringValue`, `distributionValue` are the members of `oneof value` in the proto (`google/monitoring/v3/common.proto`, https://github.com/googleapis/googleapis/blob/56eddd2a45213efec86ad4a36246923b0b7a1a58/google/monitoring/v3/common.proto, commit `56eddd2`), so a message contains at most one of them (for output-only fields, the response contains at most one). The Discovery document has no notation for `oneof` and lists them as independent fields.
 - Mutually exclusive fields of `GoogleTypeDateTime`: `utcOffset`, `timeZone` are the members of `oneof time_offset` in the proto (`google/type/datetime.proto`, https://github.com/googleapis/googleapis/blob/56eddd2a45213efec86ad4a36246923b0b7a1a58/google/type/datetime.proto, commit `56eddd2`), so a message contains at most one of them (for output-only fields, the response contains at most one). The Discovery document has no notation for `oneof` and lists them as independent fields.
 - Source: https://discoveryengine.googleapis.com/$discovery/rest?version=v1, https://discoveryengine.googleapis.com/$discovery/rest?version=v1beta, https://discoveryengine.googleapis.com/$discovery/rest?version=v1alpha (https://developers.google.com/discovery)

@@ -1,5 +1,8 @@
 ---
-source: https://discoveryengine.googleapis.com/$discovery/rest?version=v1
+source:
+  - https://discoveryengine.googleapis.com/$discovery/rest?version=v1
+  - https://discoveryengine.googleapis.com/$discovery/rest?version=v1beta
+  - https://discoveryengine.googleapis.com/$discovery/rest?version=v1alpha
 ---
 
 # Discovery Engine API message schemas (discoveryengine) (part 3/12)
@@ -26,7 +29,7 @@ Message types referenced by the methods listed under `references/rest/discoverye
 ### `GoogleCloudDiscoveryengineV1HealthcareFhirConfig`
 
 - Config to data store for `HEALTHCARE_FHIR` vertical.
-- Version: v1
+- Version: v1 (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1IdentityMappingEntry`
 
@@ -36,7 +39,7 @@ Message types referenced by the methods listed under `references/rest/discoverye
 ### `GoogleCloudDiscoveryengineV1IdentityMappingEntryOperationMetadata`
 
 - IdentityMappingEntry LongRunningOperation metadata for IdentityMappingStoreService.ImportIdentityMappings and IdentityMappingStoreService.PurgeIdentityMappings
-- Version: v1
+- Version: v1 (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1IdentityMappingStore`
 
@@ -46,22 +49,22 @@ Message types referenced by the methods listed under `references/rest/discoverye
 ### `GoogleCloudDiscoveryengineV1IdentityScheduleConfig`
 
 - The configuration for the identity data synchronization runs.
-- Version: v1
+- Version: v1 (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1IdpConfig`
 
 - Identity Provider Config.
-- Version: v1
+- Version: v1 (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1IdpConfigExternalIdpConfig`
 
 - Third party IDP Config.
-- Version: v1
+- Version: v1 (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1ImportCompletionSuggestionsMetadata`
 
 - Metadata related to the progress of the ImportCompletionSuggestions operation. This will be returned by the google.longrunning.Operation.metadata field.
-- Version: v1
+- Version: v1 (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1ImportCompletionSuggestionsRequest`
 
@@ -76,12 +79,12 @@ Message types referenced by the methods listed under `references/rest/discoverye
 ### `GoogleCloudDiscoveryengineV1ImportCompletionSuggestionsResponse`
 
 - Response of the CompletionService.ImportCompletionSuggestions method. If the long running operation is done, this message is returned by the google.longrunning.Operations.response field if the operation is successful.
-- Version: v1
+- Version: v1 (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1ImportDocumentsMetadata`
 
 - Metadata related to the progress of the ImportDocuments operation. This is returned by the google.longrunning.Operation.metadata field.
-- Version: v1
+- Version: v1 (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1ImportDocumentsRequest`
 
@@ -96,12 +99,12 @@ Message types referenced by the methods listed under `references/rest/discoverye
 ### `GoogleCloudDiscoveryengineV1ImportDocumentsResponse`
 
 - Response of the ImportDocumentsRequest. If the long running operation is done, then this message is returned by the google.longrunning.Operations.response field if the operation was successful.
-- Version: v1
+- Version: v1 (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1ImportErrorConfig`
 
 - Configuration of destination for Import related errors.
-- Version: v1
+- Version: v1 (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1ImportIdentityMappingsRequest`
 
@@ -116,12 +119,12 @@ Message types referenced by the methods listed under `references/rest/discoverye
 ### `GoogleCloudDiscoveryengineV1ImportIdentityMappingsResponse`
 
 - Response message for IdentityMappingStoreService.ImportIdentityMappings
-- Version: v1
+- Version: v1 (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1ImportSuggestionDenyListEntriesMetadata`
 
 - Metadata related to the progress of the ImportSuggestionDenyListEntries operation. This is returned by the google.longrunning.Operation.metadata field.
-- Version: v1
+- Version: v1 (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1ImportSuggestionDenyListEntriesRequest`
 
@@ -136,12 +139,12 @@ Message types referenced by the methods listed under `references/rest/discoverye
 ### `GoogleCloudDiscoveryengineV1ImportSuggestionDenyListEntriesResponse`
 
 - Response message for CompletionService.ImportSuggestionDenyListEntries method.
-- Version: v1
+- Version: v1 (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1ImportUserEventsMetadata`
 
 - Metadata related to the progress of the Import operation. This is returned by the google.longrunning.Operation.metadata field.
-- Version: v1
+- Version: v1 (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1ImportUserEventsRequest`
 
@@ -156,7 +159,7 @@ Message types referenced by the methods listed under `references/rest/discoverye
 ### `GoogleCloudDiscoveryengineV1ImportUserEventsResponse`
 
 - Response of the ImportUserEventsRequest. If the long running operation was successful, then this message is returned by the google.longrunning.Operations.response field if the operation was successful.
-- Version: v1
+- Version: v1 (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1Interval`
 
@@ -166,7 +169,7 @@ Message types referenced by the methods listed under `references/rest/discoverye
 ### `GoogleCloudDiscoveryengineV1LicenseConfig`
 
 - Information about users' licenses.
-- Version: v1
+- Version: v1 (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1LicenseConfigUsageStats`
 
@@ -266,12 +269,12 @@ Message types referenced by the methods listed under `references/rest/discoverye
 ### `GoogleCloudDiscoveryengineV1NaturalLanguageQueryUnderstandingConfig`
 
 - Configuration for Natural Language Query Understanding.
-- Version: v1
+- Version: v1 (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1ObservabilityConfig`
 
 - Observability config for a resource.
-- Version: v1
+- Version: v1 (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1PageInfo`
 
@@ -291,57 +294,58 @@ Message types referenced by the methods listed under `references/rest/discoverye
 ### `GoogleCloudDiscoveryengineV1Project`
 
 - Metadata and configurations for a Google Cloud project in the service.
-- Version: v1
+- Version: v1 (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1ProjectConfigurableBillingStatus`
 
 - Represents the currently effective configurable billing parameters. These values are derived from the customer's subscription history stored internally and reflect the thresholds actively being used for billing purposes at the time of the GetProject call. This includes the start_time of the subscription and may differ from the values in `customer_provided_config` due to billing rules (e.g., scale-downs taking effect only at the start of a new month). We also include the update type to indicate the type of update performed on the configurable billing configuration in the UpdateProject operation.
-- Version: v1
+- Version: v1 (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1ProjectConfigurableBillingStatusAgentSearchTokenSubscriptionStatus`
 
 - Per-model Agent Search TPM subscription status. One entry per active `core_subscription.agent_search_token_subscriptions[*]` entry in the customer-provided config; populated by UpdateProject and GetProject. The lifecycle scalars on this message (`start_time`, `terminate_time`, `update_type`, `tpm_threshold_next_update_time`) are per (project, model_version) — siblings of the whole-relationship `start_time` / `terminate_time` / `update_type` on the enclosing ConfigurableBillingStatus, but scoped to this specific Agent Search TPM subscription instead of to the overall customer-configurable- pricing relationship. This per-instance granularity is intentional: the underlying SubV3 storage is per-(project, model_version), so each model has its own activation, termination, and deferred-update clock; surfacing that on the response gives customers the granularity they need to manage per-model commitments independently. QPM / IndexingCore differ — their storage is one row per (project, location), so their lifecycle is represented only by the whole- relationship scalars on ConfigurableBillingStatus.
-- Version: v1
+- Version: v1 (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1ProjectCustomerProvidedConfig`
 
 - Customer provided configurations.
-- Version: v1
+- Version: v1 (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1ProjectCustomerProvidedConfigNotebooklmConfig`
 
 - Configuration for NotebookLM.
-- Version: v1
+- Version: v1 (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1ProjectCustomerProvidedConfigNotebooklmConfigDataProtectionPolicy`
 
 - Data protection policy config for NotebookLM.
-- Version: v1
+- Version: v1 (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1ProjectCustomerProvidedConfigNotebooklmConfigDataProtectionPolicySensitiveDataProtectionPolicy`
 
 - Specifies a Sensitive Data Protection (https://cloud.google.com/sensitive-data-protection/docs/sensitive-data-protection-overview) policy.
-- Version: v1
+- Version: v1 (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1ProjectCustomerProvidedConfigNotebooklmConfigModelArmorConfig`
 
 - Configuration for customer defined Model Armor templates to be used for sanitizing user prompts and LLM responses.
-- Version: v1
+- Version: v1 (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1ProjectCustomerProvidedConfigResourceAccessControlConfig`
 
 - Controls resource-level access control for Gemini Enterprise users.
-- Version: v1
+- Version: v1 (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1ProjectServiceTerms`
 
 - Metadata about the terms of service.
-- Version: v1
+- Version: v1 (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1ProvisionProjectMetadata`
 
 - Metadata associated with a project provision operation.
-- Version: v1
+- Version: v1 (same fields in v1beta, v1alpha)
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudDiscoveryengineV1ProvisionProjectRequest`
 
@@ -356,22 +360,23 @@ Message types referenced by the methods listed under `references/rest/discoverye
 ### `GoogleCloudDiscoveryengineV1PurgeCompletionSuggestionsMetadata`
 
 - Metadata related to the progress of the PurgeCompletionSuggestions operation. This is returned by the google.longrunning.Operation.metadata field.
-- Version: v1
+- Version: v1 (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1PurgeCompletionSuggestionsRequest`
 
 - Request message for CompletionService.PurgeCompletionSuggestions method.
 - Version: v1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudDiscoveryengineV1PurgeCompletionSuggestionsResponse`
 
 - Response message for CompletionService.PurgeCompletionSuggestions method. If the long running operation is successfully done, then this message is returned by the google.longrunning.Operations.response field.
-- Version: v1
+- Version: v1 (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1PurgeDocumentsMetadata`
 
 - Metadata related to the progress of the PurgeDocuments operation. This will be returned by the google.longrunning.Operation.metadata field.
-- Version: v1
+- Version: v1 (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1PurgeDocumentsRequest`
 
@@ -386,7 +391,7 @@ Message types referenced by the methods listed under `references/rest/discoverye
 ### `GoogleCloudDiscoveryengineV1PurgeDocumentsResponse`
 
 - Response message for DocumentService.PurgeDocuments method. If the long running operation is successfully done, then this message is returned by the google.longrunning.Operations.response field.
-- Version: v1
+- Version: v1 (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1PurgeErrorConfig`
 
@@ -406,17 +411,18 @@ Message types referenced by the methods listed under `references/rest/discoverye
 ### `GoogleCloudDiscoveryengineV1PurgeSuggestionDenyListEntriesMetadata`
 
 - Metadata related to the progress of the PurgeSuggestionDenyListEntries operation. This is returned by the google.longrunning.Operation.metadata field.
-- Version: v1
+- Version: v1 (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1PurgeSuggestionDenyListEntriesRequest`
 
 - Request message for CompletionService.PurgeSuggestionDenyListEntries method.
 - Version: v1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudDiscoveryengineV1PurgeSuggestionDenyListEntriesResponse`
 
 - Response message for CompletionService.PurgeSuggestionDenyListEntries method.
-- Version: v1
+- Version: v1 (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1PurgeUserEventsRequest`
 
@@ -486,7 +492,7 @@ Message types referenced by the methods listed under `references/rest/discoverye
 ### `GoogleCloudDiscoveryengineV1Schema`
 
 - Defines the structure and layout of a type of document data.
-- Version: v1
+- Version: v1 (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1SearchInfo`
 
@@ -496,7 +502,7 @@ Message types referenced by the methods listed under `references/rest/discoverye
 ### `GoogleCloudDiscoveryengineV1SearchLinkPromotion`
 
 - Promotion proto includes uri and other helping information to display the promotion.
-- Version: v1
+- Version: v1 (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1SearchRequest`
 
@@ -526,37 +532,37 @@ Message types referenced by the methods listed under `references/rest/discoverye
 ### `GoogleCloudDiscoveryengineV1SearchRequestContentSearchSpec`
 
 - A specification for configuring the behavior of content search.
-- Version: v1
+- Version: v1 (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1SearchRequestContentSearchSpecChunkSpec`
 
 - Specifies the chunk spec to be returned from the search response. Only available if the SearchRequest.ContentSearchSpec.search_result_mode is set to CHUNKS
-- Version: v1
+- Version: v1 (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1SearchRequestContentSearchSpecExtractiveContentSpec`
 
 - A specification for configuring the extractive content in a search response.
-- Version: v1
+- Version: v1 (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1SearchRequestContentSearchSpecSnippetSpec`
 
 - A specification for configuring snippets in a search response.
-- Version: v1
+- Version: v1 (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1SearchRequestContentSearchSpecSummarySpec`
 
 - A specification for configuring a summary returned in a search response.
-- Version: v1
+- Version: v1 (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1SearchRequestContentSearchSpecSummarySpecModelPromptSpec`
 
 - Specification of the prompt to use with the model.
-- Version: v1
+- Version: v1 (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1SearchRequestContentSearchSpecSummarySpecModelSpec`
 
 - Specification of the model.
-- Version: v1
+- Version: v1 (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1SearchRequestCrowdingSpec`
 
@@ -743,11 +749,6 @@ Message types referenced by the methods listed under `references/rest/discoverye
 - Citation metadata.
 - Version: v1
 
-### `GoogleCloudDiscoveryengineV1SearchResponseSummaryCitationSource`
-
-- Citation source.
-- Version: v1
-
 ### Shape of `GoogleCloudDiscoveryengineV1FirestoreSource`
 
 Generated from the Discovery schema (not in the official docs); values show each field type:
@@ -763,7 +764,7 @@ Generated from the Discovery schema (not in the official docs); values show each
 
 ### Example `GoogleCloudDiscoveryengineV1FirestoreSource` value
 
-Generated from the field types (not in the official docs): a JSON value that matches the table, with empty strings, `0` (`1` where the description allows only positive values), `false`, empty arrays and objects, and for an enum its first value other than `*_UNSPECIFIED` and deprecated values. int64 values are JSON strings, as in the Discovery `format`. It shows the JSON shape only; it is not a request to send as is (fill in the values the method needs, and omit output-only fields in requests). A required string field (`Required.` in its description) takes a placeholder in capitals named after the field, for example `COLLECTION_ID`; replace it with your value.
+Generated from the field types (not in the official docs): a JSON value that matches the table, with empty strings, `0` (`1` where the description allows only positive values), `false`, empty arrays and objects (a nested object is left empty, so its required fields are not shown), and for an enum its first value other than `*_UNSPECIFIED` and deprecated values. int64 values are JSON strings, as in the Discovery `format`. It shows the JSON shape only; it is not a request to send as is (fill in the values the method needs, and omit output-only fields in requests). A required string field (`Required.` in its description) takes a placeholder in capitals named after the field, for example `COLLECTION_ID`; replace it with your value.
 
 ```json
 {
@@ -909,7 +910,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `gcsSource` | GoogleCloudDiscoveryengineV1GcsSource | Cloud Storage location for the input content. |
 | `idField` | string | The field indicates the ID field or column to be used as unique IDs of the documents. For GcsSource it is the key of the JSON field. For instance, `my_id` for JSON `{"my_id": "some_uuid"}`. For others, it may be the column name of the table where the unique ids are stored. The values of the JSON field or the table column are used as the Document.ids. The JSON field or the table column must be of string type, and the values must be set as valid strings conform to RFC-1034 (https://tools.ietf.org/html/rfc1034) with 1-63 characters. Otherwise, documents without valid IDs fail to be imported. Only set this field when auto_generate_ids is unset or set as `false`. Otherwise, an INVALID_ARGUMENT error is thrown. If it is unset, a default value `_id` is used when importing from the allowed data sources. Supported data sources: \* GcsSource. GcsSource.data_schema must be `custom` or `csv`. Otherwise, an INVALID_ARGUMENT error is thrown. \* BigQuerySource. BigQuerySource.data_schema must be `custom` or `csv`. Otherwise, an INVALID_ARGUMENT error is thrown. \* SpannerSource. \* CloudSqlSource. \* BigtableSource. |
 | `inlineSource` | GoogleCloudDiscoveryengineV1ImportDocumentsRequestInlineSource | The Inline source for the input content for documents. |
-| `reconciliationMode` | string enum | The mode of reconciliation between existing documents and the documents to be imported. Defaults to ReconciliationMode.INCREMENTAL. (`INCREMENTAL` inserts new documents or updates existing ones; `FULL` replaces the entire document dataset and may delete existing documents that are not in the source location; from the enum descriptions, see Notes.) Values: `RECONCILIATION_MODE_UNSPECIFIED`, `INCREMENTAL`, `FULL`. |
+| `reconciliationMode` | string enum | The mode of reconciliation between existing documents and the documents to be imported. Defaults to ReconciliationMode.INCREMENTAL. (`INCREMENTAL` inserts new documents or updates existing ones; `FULL` replaces the entire document dataset and may delete existing documents that are not in the source location; from the enum descriptions, see Notes.) Values: `RECONCILIATION_MODE_UNSPECIFIED`, `INCREMENTAL`, `FULL`. `RECONCILIATION_MODE_UNSPECIFIED` defaults to `INCREMENTAL`. |
 | `spannerSource` | GoogleCloudDiscoveryengineV1SpannerSource | Spanner input source. |
 | `updateMask` | string (google-fieldmask) | Indicates which fields in the provided imported documents to update. If not set, the default is to update all fields. |
 
@@ -1050,7 +1051,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `assistants` | `array<GoogleCloudDiscoveryengineV1Assistant>` | All the customer's Assistants. |
-| `nextPageToken` | string | A token that can be sent as ListAssistantsRequest.page_token to retrieve the next page. If this field is omitted, there are no subsequent pages. |
+| `nextPageToken` | string | A token that can be sent as ListAssistantsRequest.page_token to retrieve the next page. If this field is omitted, there are no subsequent pages. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
 
 ### `GoogleCloudDiscoveryengineV1ListCmekConfigsResponse` fields
 
@@ -1083,14 +1084,14 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `dataStores` | `array<GoogleCloudDiscoveryengineV1DataStore>` | All the customer's DataStores. |
-| `nextPageToken` | string | A token that can be sent as ListDataStoresRequest.page_token to retrieve the next page. If this field is omitted, there are no subsequent pages. |
+| `nextPageToken` | string | A token that can be sent as ListDataStoresRequest.page_token to retrieve the next page. If this field is omitted, there are no subsequent pages. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
 
 ### `GoogleCloudDiscoveryengineV1ListDocumentsResponse` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `documents` | `array<GoogleCloudDiscoveryengineV1Document>` | The Documents. |
-| `nextPageToken` | string | A token that can be sent as ListDocumentsRequest.page_token to retrieve the next page. If this field is omitted, there are no subsequent pages. |
+| `nextPageToken` | string | A token that can be sent as ListDocumentsRequest.page_token to retrieve the next page. If this field is omitted, there are no subsequent pages. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
 
 ### `GoogleCloudDiscoveryengineV1ListEnginesResponse` fields
 
@@ -1130,7 +1131,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `nextPageToken` | string | A token that can be sent as ListSchemasRequest.page_token to retrieve the next page. If this field is omitted, there are no subsequent pages. |
+| `nextPageToken` | string | A token that can be sent as ListSchemasRequest.page_token to retrieve the next page. If this field is omitted, there are no subsequent pages. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
 | `schemas` | `array<GoogleCloudDiscoveryengineV1Schema>` | The Schemas. |
 
 ### `GoogleCloudDiscoveryengineV1ListServingConfigsResponse` fields
@@ -1631,7 +1632,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `maxSnippetCount` | integer (int32) | \[DEPRECATED\] This field is deprecated. To control snippet return, use `return_snippet` field. For backwards compatibility, we will return snippet if max_snippet_count > 0. REST JSON field name: `returnSnippet` (`return_snippet` in the description), `maxSnippetCount` (`max_snippet_count` in the description). |
+| `maxSnippetCount` | integer (int32) | \[DEPRECATED\] This field is deprecated. To control snippet return, use `return_snippet` field. For backwards compatibility, we will return snippet if max_snippet_count > 0. REST JSON field name of the replacement (a separate field with its own type; see its row): `returnSnippet` (`return_snippet` in the description). |
 | `referenceOnly` | boolean | \[DEPRECATED\] This field is deprecated and will have no affect on the snippet. |
 | `returnSnippet` | boolean | If `true`, then return snippet. If no snippet can be generated, we return "No snippet is available for this page." A `snippet_status` with `SUCCESS` or `NO_SNIPPET_AVAILABLE` will also be returned. |
 
@@ -1725,7 +1726,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `allowedFieldNames` | `array<string>` | Optional. Allowlist of fields that can be used for natural language filter extraction. By default, if this is unspecified, all indexable fields are eligible for natural language filter extraction (but are not guaranteed to be used). If any fields are specified in allowed_field_names, only the fields that are both marked as indexable in the schema and specified in the allowlist will be eligible for natural language filter extraction. Note: for multi-datastore search, this is not yet supported, and will be ignored. |
 | `extractedFilterBehavior` | string enum | Optional. Controls behavior of how extracted filters are applied to the search. The default behavior depends on the request. For single datastore structured search, the default is `HARD_FILTER`. For multi-datastore search, the default behavior is `SOFT_BOOST`. Location-based filters are always applied as hard filters, and the `SOFT_BOOST` setting will not affect them. This field is only used if SearchRequest.NaturalLanguageQueryUnderstandingSpec.FilterExtractionCondition is set to FilterExtractionCondition.ENABLED. Values: `EXTRACTED_FILTER_BEHAVIOR_UNSPECIFIED`, `HARD_FILTER`, `SOFT_BOOST`. |
-| `filterExtractionCondition` | string enum | The condition under which filter extraction should occur. Server behavior defaults to `DISABLED`. Values: `CONDITION_UNSPECIFIED`, `DISABLED`, `ENABLED`. |
+| `filterExtractionCondition` | string enum | The condition under which filter extraction should occur. Server behavior defaults to `DISABLED`. Values: `CONDITION_UNSPECIFIED`, `DISABLED`, `ENABLED`. `CONDITION_UNSPECIFIED` defaults to `DISABLED`. |
 | `geoSearchQueryDetectionFieldNames` | `array<string>` | Field names used for location-based filtering, where geolocation filters are detected in natural language search queries. Only valid when the FilterExtractionCondition is set to `ENABLED`. |
 
 ### `GoogleCloudDiscoveryengineV1SearchRequestQueryExpansionSpec` fields
@@ -1800,7 +1801,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `correctedQuery` | string | Contains the spell corrected query, if found. If the spell correction type is AUTOMATIC, then the search results are based on corrected_query. Otherwise the original query is used for search. |
 | `facets` | `array<GoogleCloudDiscoveryengineV1SearchResponseFacet>` | Results of facets requested by user. |
 | `naturalLanguageQueryUnderstandingInfo` | GoogleCloudDiscoveryengineV1SearchResponseNaturalLanguageQueryUnderstandingInfo | Output only. Natural language query understanding information for the returned results. |
-| `nextPageToken` | string | A token that can be sent as SearchRequest.page_token to retrieve the next page. If this field is omitted, there are no subsequent pages. |
+| `nextPageToken` | string | A token that can be sent as SearchRequest.page_token to retrieve the next page. If this field is omitted, there are no subsequent pages. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
 | `queryExpansionInfo` | GoogleCloudDiscoveryengineV1SearchResponseQueryExpansionInfo | Query expansion information for the returned results. |
 | `redirectUri` | string | The URI of a customer-defined redirect page. If redirect action is triggered, no search is performed, and only redirect_uri and attribution_token are set in the response. |
 | `results` | `array<GoogleCloudDiscoveryengineV1SearchResponseSearchResult>` | A list of matched documents. The order represents the ranking. |
@@ -1967,15 +1968,9 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `citations` | `array<GoogleCloudDiscoveryengineV1SearchResponseSummaryCitation>` | Citations for segments. |
 
-### `GoogleCloudDiscoveryengineV1SearchResponseSummaryCitationSource` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `referenceIndex` | string (int64) | Document reference index from SummaryWithMetadata.references. It is 0-indexed and the value will be zero if the reference_index is not set explicitly. |
-
 ## Notes
 
-- Generated from the Discovery document(s) v1 of `discoveryengine` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/discoveryengine.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, https://github.com/googleapis/google-api-python-client/tree/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents; revision v1 20261106); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (heading suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Generated from the Discovery document(s) v1, v1beta, v1alpha of `discoveryengine` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/discoveryengine.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/discoveryengine.v1.json, v1beta (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/discoveryengine.v1beta.json, v1alpha (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/discoveryengine.v1alpha.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
 - Corrected from the Discovery document: the `suggestions` field of `ImportCompletionSuggestionsRequest.InlineSource` reads "A list of all denylist entries to import.", the text of `ImportSuggestionDenyListEntriesRequest.InlineSource.entries`; its items are `CompletionSuggestion`, so this page writes completion suggestions (deny list entries are imported with `ImportSuggestionDenyListEntriesRequest`).
 - Corrected from the Discovery document: the `projectId` field of the `FirestoreSource` schemas (v1, v1alpha and v1beta) reads "The project ID that the Cloud SQL source is in", the text of `CloudSqlSource.projectId`; this page writes "the Firestore source", the source that `FirestoreSource` describes.
 - Deprecated enum values: a value marked "(deprecated)" in a Values list is marked deprecated in the Discovery document (its `enumDeprecated` entry, or an `enumDescriptions` entry that begins with "Deprecated"); where that entry reads "Deprecated: Use `X` instead.", the mark names `X`. Use the named replacement, or a value that is not deprecated, in new requests.
@@ -1996,9 +1991,9 @@ Generated from the field types (not in the official docs): a JSON value that mat
 - Corrected from the Discovery document: the second `rankingExpression` formula example, `0.2 * exp(fill_nan(semantic_similarity_score, 0)) + 0.3 * is_nan(keyword_similarity_score)`, is explained as adding "constant 0.3 adjustment to the final score if `semantic_similarity_score` is NaN"; its `is_nan` term tests `keyword_similarity_score`, so this page names that signal and does not say for which value the 0.3 is added.
 - Corrected from the Discovery document: the `filter` descriptions give the example `filter --> name:'ANY("king kong")'`, which puts the whole `ANY(...)` in single quotes; the filter syntax page (https://docs.cloud.google.com/generative-ai-app-builder/docs/filter-search-metadata, see `filter-search-metadata.md`) writes `ANY` as an operator whose arguments are quoted strings (`category: ANY("persona_A")`), so this page shows `name: ANY("king kong")`; inside a JSON request body the inner double quotes are escaped (`"filter": "category: ANY(\"persona_A\")"` on that page).
 - Corrected from the Discovery document: the `rankingExpression` descriptions spell the signal `semantic_smilarity_score` in two of the example explanations; the same descriptions list the supported signal as `semantic_similarity_score`, which this page uses.
-- Deprecated: `GoogleCloudDiscoveryengineV1SearchRequestContentSearchSpecSnippetSpec.maxSnippetCount` (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "To control snippet return, use `return_snippet` field." REST JSON field name: `returnSnippet` (`return_snippet` in the description), `maxSnippetCount` (`max_snippet_count` in the description).
-- Deprecated: `GoogleCloudDiscoveryengineV1SearchRequestContentSearchSpecSnippetSpec.referenceOnly` (`deprecated: true` in the Discovery document and its description). The Discovery document states no replacement.
-- Source: https://discoveryengine.googleapis.com/$discovery/rest?version=v1 (https://developers.google.com/discovery)
+- Deprecated: `GoogleCloudDiscoveryengineV1SearchRequestContentSearchSpecSnippetSpec.maxSnippetCount` (v1, v1beta, v1alpha) (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "To control snippet return, use `return_snippet` field." REST JSON field name of the replacement (a separate field with its own type; see its row): `returnSnippet` (`return_snippet` in the description).
+- Deprecated: `GoogleCloudDiscoveryengineV1SearchRequestContentSearchSpecSnippetSpec.referenceOnly` (v1, v1beta, v1alpha) (`deprecated: true` in the Discovery document and its description). The Discovery document states no replacement.
+- Source: https://discoveryengine.googleapis.com/$discovery/rest?version=v1, https://discoveryengine.googleapis.com/$discovery/rest?version=v1beta, https://discoveryengine.googleapis.com/$discovery/rest?version=v1alpha (https://developers.google.com/discovery)
 
 ## Related
 
