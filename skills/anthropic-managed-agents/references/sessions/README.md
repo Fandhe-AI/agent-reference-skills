@@ -9,7 +9,7 @@ Claude Managed Agents のセッション運用ガイド。Agent SDK の sessions
 | Accessing GitHub | Mount a GitHub repository into the session sandbox and connect to the GitHub MCP server for cloning, reading, and creating pull requests. | [github.md](./github.md) |
 | MCP connector | Connect Model Context Protocol (MCP) servers to a Managed Agents agent, giving it access to external tools, data sources, and services. | [mcp-connector.md](./mcp-connector.md) |
 | Using agent memory | Memory stores give agents persistent memory across sessions: a workspace-scoped collection of text documents, mounted as a directory in the sandbox, that the agent reads/writes with normal file tools. | [memory.md](./memory.md) |
-| Permission policies | Control whether server-executed tools (built-in agent toolset and MCP toolset) run automatically or wait for approval. | [permission-policies.md](./permission-policies.md) |
+| Permission policies | Control whether tool calls (built-in agent toolset, MCP toolset, and custom tools) run automatically or wait for approval. | [permission-policies.md](./permission-policies.md) |
 | Reference | Event types, self-hosted worker CLI flags, supported MCP server types, rate limits, and branding guidelines for Claude Managed Agents. | [reference.md](./reference.md) |
 | Inspect sessions and track usage | Inspect a session in the Claude Console session viewer, read its token usage and list cost, and debug unexpected agent behavior. | [session-observability.md](./session-observability.md) |
 | Session operations | Retrieve, list, update, archive, and delete Claude Managed Agents sessions once they exist. | [session-operations.md](./session-operations.md) |

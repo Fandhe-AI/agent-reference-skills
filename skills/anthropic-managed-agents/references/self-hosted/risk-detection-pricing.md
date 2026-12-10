@@ -34,6 +34,7 @@ Each review calls Claude Haiku 5.5 through your server's [inference provider](./
 
 ## Notes
 
+- Snippet taken from the troubleshooting page (fetched 2026-12-10): its server-log commands are where a check's spend-limit stop and failed calls show (the same page describes the daily spend limit reset); the pricing page itself has no code.
 - Source: https://platform.claude.com/docs/en/managed-agents/self-hosted/risk-detection/pricing.md (fetched 2026-12-10).
 
 ## Related

@@ -6,21 +6,25 @@ How to keep a risky step from running before its approval in a session with asyn
 
 ## Signature / Usage
 
-Snippet taken from https://platform.claude.com/docs/en/managed-agents/budgets (the official safety page has no code); a session budget (a bound on new work: open scripts and in-flight requests can still add cost past it) set in the same request that creates the session (a budget cannot be added later):
+Snippet taken from https://platform.claude.com/docs/en/managed-agents/permission-policies ("Agent toolset permissions"; the official safety page has no code); `always_ask` set on an agent's tools so each call waits for your approval:
 
 ```bash
-curl -sS --fail-with-body https://api.anthropic.com/v1/sessions \
+curl -fsSL https://api.anthropic.com/v1/agents \
   -H "x-api-key: $ANTHROPIC_API_KEY" \
-  -H "anthropic-version: 2023-06-01" \
+  -H "anthropic-version: 2026-10-21" \
   -H "anthropic-beta: managed-agents-2026-04-01" \
   -H "content-type: application/json" \
   -d '{
-    "agent": "'"$AGENT_ID"'",
-    "environment_id": "'"$ENVIRONMENT_ID"'",
-    "budget": {
-      "type": "limit",
-      "max_list_cost": {"amount": "125", "currency": "USD"}
-    }
+    "name": "Coding Assistant",
+    "model": "claude-opus-5-5",
+    "tools": [
+      {
+        "type": "agent_toolset_20260401",
+        "default_config": {
+          "permission_policy": {"type": "always_ask"}
+        }
+      }
+    ]
   }'
 ```
 
@@ -64,6 +68,7 @@ Outside text can also reach the agent in a `user.message` event, such as a messa
 - Concepts: a call "waits on you" when it needs a confirmation or result from your application (or your worker in a self-hosted sandbox); see [Async tools in Claude Managed Agents](./async-tools.md).
 - Distinct from the Messages API async tools (`anthropic-api-tools-mcp` skill), whose safety guidance lives in its own page; this page is for Managed Agents sessions.
 - Beta header: `managed-agents-2026-04-01`.
+- Snippet taken from https://platform.claude.com/docs/en/managed-agents/permission-policies (fetched 2026-12-10); it matches this page's topic, an approval (`always_ask`) placed on the tool that performs the action. The same page sets `permission_policy` on a custom tool's definition. `anthropic-version: 2026-10-21` is the current API version.
 - Source: https://platform.claude.com/docs/en/managed-agents/async-tools-safety.md (fetched 2026-12-10)
 
 ## Related
