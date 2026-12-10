@@ -139,7 +139,6 @@ To move to the simplified experience:
 - Source: https://docs.aws.amazon.com/singlesignon/latest/userguide/simplified-tip-prerequisites.html (Markdown twin https://docs.aws.amazon.com/singlesignon/latest/userguide/simplified-tip-prerequisites.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-13)
 - Source: https://docs.aws.amazon.com/singlesignon/latest/userguide/simplified-tip-migration.html (Markdown twin https://docs.aws.amazon.com/singlesignon/latest/userguide/simplified-tip-migration.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-13): merged as "Moving from the legacy experience to the simplified experience" (decision 2026-12-02).
 - Omitted: the Topics link list (page navigation).
-- Caution: `service:ActionOne`, `resource1Arn`, and `resource2Arn` are placeholders of the source; replace them with the real service action and resource ARNs, and avoid `"Resource": "*"` where the downstream service provides ARNs.
 
 ## Related
 

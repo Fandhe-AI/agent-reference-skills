@@ -80,7 +80,6 @@ Snippet taken from https://docs.aws.amazon.com/singlesignon/latest/userguide/sim
 
 - Source: https://docs.aws.amazon.com/singlesignon/latest/userguide/simplified-tip-enabling.html (Markdown twin https://docs.aws.amazon.com/singlesignon/latest/userguide/simplified-tip-enabling.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-13)
 - Snippet taken from https://docs.aws.amazon.com/singlesignon/latest/userguide/simplified-tip-prerequisites.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed; the borrowed policy is a prerequisite example for the simplified experience.
-- Caution: `service:ActionOne`, `resource1Arn`, and `resource2Arn` are placeholders of the source; replace them with the real service action and resource ARNs, and avoid `"Resource": "*"` where the downstream service provides ARNs.
 
 ## Related
 
