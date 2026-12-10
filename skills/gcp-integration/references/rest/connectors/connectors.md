@@ -110,7 +110,7 @@ Base URL: `https://connectors.googleapis.com`. Methods are listed by `id`; the `
 
 - Versions: v1
 - `POST https://connectors.googleapis.com/v1/{+parent}/endUserAuthentications`
-- Creates a new EndUserAuthentication in the parent `projects/{projectsId}/locations/{locationsId}/connections/{connectionsId}`,location and connection. (Corrected from the Discovery document; the original description is quoted in Notes.)
+- Creates a new EndUserAuthentication in the parent `projects/{projectsId}/locations/{locationsId}/connections/{connectionsId}`. (Corrected from the Discovery document; the original description is quoted in Notes.)
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: `EndUserAuthentication`; Response: `Operation`
 
@@ -134,7 +134,7 @@ Base URL: `https://connectors.googleapis.com`. Methods are listed by `id`; the `
 
 - Versions: v1
 - `GET https://connectors.googleapis.com/v1/{+parent}/endUserAuthentications`
-- List EndUserAuthentications in the parent `projects/{projectsId}/locations/{locationsId}/connections/{connectionsId}`,location and connection. (Corrected from the Discovery document; the original description is quoted in Notes.)
+- List EndUserAuthentications in the parent `projects/{projectsId}/locations/{locationsId}/connections/{connectionsId}`. (Corrected from the Discovery document; the original description is quoted in Notes.)
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `ListEndUserAuthenticationsResponse`
 
@@ -222,7 +222,7 @@ Base URL: `https://connectors.googleapis.com`. Methods are listed by `id`; the `
 
 - Versions: v1
 - `POST https://connectors.googleapis.com/v1/{+parent}/eventSubscriptions`
-- Creates a new EventSubscription in the parent `projects/{projectsId}/locations/{locationsId}/connections/{connectionsId}`,location and connection. (Corrected from the Discovery document; the original description is quoted in Notes.)
+- Creates a new EventSubscription in the parent `projects/{projectsId}/locations/{locationsId}/connections/{connectionsId}`. (Corrected from the Discovery document; the original description is quoted in Notes.)
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: `EventSubscription`; Response: `Operation`
 
@@ -246,7 +246,7 @@ Base URL: `https://connectors.googleapis.com`. Methods are listed by `id`; the `
 
 - Versions: v1
 - `GET https://connectors.googleapis.com/v1/{+parent}/eventSubscriptions`
-- List EventSubscriptions in the parent `projects/{projectsId}/locations/{locationsId}/connections/{connectionsId}`,location and connection. (Corrected from the Discovery document; the original description is quoted in Notes.)
+- List EventSubscriptions in the parent `projects/{projectsId}/locations/{locationsId}/connections/{connectionsId}`. (Corrected from the Discovery document; the original description is quoted in Notes.)
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `ListEventSubscriptionsResponse`
 
@@ -912,21 +912,21 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. Resource name format/connectionSchemaMetadata. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/connections/{connectionsId}/connectionSchemaMetadata`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
+| `name` | path | string | yes | Required. Resource name format: projects/{project}/locations/{location}/connections/{connection}/connectionSchemaMetadata Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/connections/{connectionsId}/connectionSchemaMetadata`. |
 | `actionId` | query | string | yes | Required. Id of the action. |
 
 ### `connectors.projects.locations.connections.connectionSchemaMetadata.getEntityType` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. Resource name format/connectionSchemaMetadata. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/connections/{connectionsId}/connectionSchemaMetadata`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
+| `name` | path | string | yes | Required. Resource name format: projects/{project}/locations/{location}/connections/{connection}/connectionSchemaMetadata Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/connections/{connectionsId}/connectionSchemaMetadata`. |
 | `entityId` | query | string | yes | Required. Id of the entity type. |
 
 ### `connectors.projects.locations.connections.connectionSchemaMetadata.listActions` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. Resource name format./connectionSchemaMetadata. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/connections/{connectionsId}/connectionSchemaMetadata`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
+| `name` | path | string | yes | Required. Resource name format. projects/{project}/locations/{location}/connections/{connection}/connectionSchemaMetadata Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/connections/{connectionsId}/connectionSchemaMetadata`. |
 | `filter` | query | string | yes | Required. Filter Wildcards are not supported in the filter currently. |
 | `pageSize` | query | integer (int32) | no | Page size. If unspecified, at most 50 actions will be returned. |
 | `pageToken` | query | string | no | Page token. In the REST JSON response the field is `nextPageToken` (`ListActionsResponse`); pass its value as `pageToken`. |
@@ -936,7 +936,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. Resource name format/connectionSchemaMetadata. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/connections/{connectionsId}/connectionSchemaMetadata`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
+| `name` | path | string | yes | Required. Resource name format: projects/{project}/locations/{location}/connections/{connection}/connectionSchemaMetadata Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/connections/{connectionsId}/connectionSchemaMetadata`. |
 | `filter` | query | string | yes | Required. Filter Wildcards are not supported in the filter currently. |
 | `pageSize` | query | integer (int32) | no | Page size. If unspecified, at most 50 entity types will be returned. |
 | `pageToken` | query | string | no | Page token. In the REST JSON response the field is `nextPageToken` (`ListEntityTypesResponse`); pass its value as `pageToken`. |
@@ -946,7 +946,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. Resource name./connectionSchemaMetadata. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/connections/{connectionsId}/connectionSchemaMetadata`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
+| `name` | path | string | yes | Required. Resource name. Format: projects/{project}/locations/{location}/connections/{connection}/connectionSchemaMetadata Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/connections/{connectionsId}/connectionSchemaMetadata`. |
 
 ### `connectors.projects.locations.connections.create` parameters
 
@@ -1163,7 +1163,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. Connection name/connectionSchemaMetadata. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/connections/{connectionsId}/connectionSchemaMetadata`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
+| `name` | path | string | yes | Required. Connection name Format: projects/{project}/locations/{location}/connections/{connection}/connectionSchemaMetadata Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/connections/{connectionsId}/connectionSchemaMetadata`. |
 
 ### `connectors.projects.locations.connections.getIamPolicy` parameters
 
@@ -1493,14 +1493,14 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required in the URL: names the resource that this method acts on. Resource name of the Managed Zone./locations/global/managedZones/{managed_zone}. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/global/managedZones/{managedZonesId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
+| `name` | path | string | yes | Required in the URL: names the resource that this method acts on. Resource name of the Managed Zone. Format: projects/{project}/locations/global/managedZones/{managed_zone} Format for this method (from its `flatPath`): `projects/{projectsId}/locations/global/managedZones/{managedZonesId}`. |
 | `updateMask` | query | string (google-fieldmask) | yes | Required. The list of fields to update. Fields are specified relative to the managedZone. A field will be overwritten if it is in the mask. You can modify only the fields listed below. To update the managedZone details: \* `description` \* `labels` \* `target_project` \* `target_network` In the REST URL, send each path in lowerCamelCase: `targetProject`, `targetNetwork` (see Notes). |
 
 ### `connectors.projects.locations.global.updateSettings` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required in the URL: names the resource that this method acts on. Resource name of the Connection./locations/global/settings}. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/global/settings`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
+| `name` | path | string | yes | Required in the URL: names the resource that this method acts on. Resource name of the Connection. Format: projects/{project}/locations/global/settings} Format for this method (from its `flatPath`): `projects/{projectsId}/locations/global/settings`. |
 | `updateMask` | query | string (google-fieldmask) | yes | Required. The list of fields to update. |
 
 ### `connectors.projects.locations.list` parameters
@@ -1630,7 +1630,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required in the URL: names the resource that this method acts on. Resource name of the Connection./regionalSettings. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/regionalSettings`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
+| `name` | path | string | yes | Required in the URL: names the resource that this method acts on. Resource name of the Connection. Format: projects/{project}/locations/{location}/regionalSettings Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/regionalSettings`. |
 | `updateMask` | query | string (google-fieldmask) | yes | Required. The list of fields to update. |
 
 ## Notes
