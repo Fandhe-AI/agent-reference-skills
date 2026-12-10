@@ -82,7 +82,6 @@ Adapted (not in the official docs): the two ARNs are written in the `arn:aws:s3e
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-one-zone-logging.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-one-zone-logging.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-directory-buckets-monitoring-logging.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed because it shows the `resources` section of a CloudTrail log entry for directory buckets.
 - Adapted (not in the official docs): the donor page writes the ARNs as `arn:aws:s3express-region:...` and `arn:aws::s3express:...`; the Service Authorization Reference for Amazon S3 Express (https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3express.html, as recorded in `references/iam-actions/s3express.md`, retrieved 2026-12-01) gives the ARN format `arn:${Partition}:s3express:${Region}:${Account}:bucket/${BucketName}`, so the example uses `arn:aws:s3express:region:...`.
-- Caution: the borrowed excerpt keeps the donor page's `"accountId": "c"` for the `AWS::S3Express::DirectoryBucket` entry; the other entries use the account ID `123456789012`.
 
 ## Related
 

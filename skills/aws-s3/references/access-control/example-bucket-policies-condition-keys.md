@@ -165,7 +165,6 @@ The following bucket policy grants the `s3:PutObject` permission for two AWS acc
 - The source marks user input placeholders with `{{...}}` (and `{{{{...}}}}` where the value sits inside another placeholder); they are kept verbatim.
 - Caution: the examples that require ACL headers (`x-amz-grant-full-control`, `x-amz-acl`) grant only `s3:PutObject` as in the source. On a bucket with ACLs enabled, a `PutObject` request that carries an ACL header also needs `s3:PutObjectAcl` for the uploading principal, granted in the principal's IAM policy or in the bucket policy; add it where your setup requires it, otherwise these policies alone may not allow the upload.
 - Caution: the last example (`AddCannedAcl`) requires the `public-read` canned ACL, so objects uploaded under it become publicly readable. It is an intentionally public example as in the source; use it only for data meant to be public and keep Block Public Access in mind (see `access-control-block-public-access`).
-- Caution: in the `AddCannedAcl` example the `Principal` lists the same ARN twice, as in the source; it is kept verbatim.
 
 ## Related
 

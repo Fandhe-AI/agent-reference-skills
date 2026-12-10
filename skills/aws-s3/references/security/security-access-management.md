@@ -45,7 +45,6 @@ aws s3api put-object --bucket {{amzn-s3-demo-bucket}} --key {{key-name}} --body 
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/security-access-management.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/security-access-management.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/about-object-ownership.html (retrieved 2026-12-02): the section "Object Ownership" says that ACLs are turned off by default, and the example uploads an object without an ACL, which succeeds for a bucket with ACLs disabled; the source page of this guide has no code.
-- Caution: the placeholders `{{...}}` are kept as in the source; replace them with your own values.
 
 ## Related
 
