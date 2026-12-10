@@ -33,8 +33,8 @@ EXAMPLES
 
 Adapted (not in the official docs): runnable form of the example above: `SCOPE` is a positional argument in the SYNOPSIS, so it is passed without `--scope=`.
 
-```text
-$ gcloud beta container fleet scopes list-app-operator-bindings SCOPE \
+```bash
+gcloud beta container fleet scopes list-app-operator-bindings SCOPE \
     --project=PROJECT_ID
 ```
 
