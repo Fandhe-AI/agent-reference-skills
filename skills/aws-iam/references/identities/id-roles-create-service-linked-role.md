@@ -208,6 +208,7 @@ For example, to create the **Lex Bots** service-linked role, use `lex.amazonaws.
 - Adapted (not in the official docs): the source says "Yes **in"; changed only the spacing next to the emphasis or list marker (markdownlint MD037 / list syntax); the wording is unchanged.
 - `"Resource": "*"` is used for `iam:ListRoles` because list actions do not support resource-level permissions (see `references/iam-actions/iam.md`); do not replace it with an ARN. The `iam:PassRole` statement is limited to a specific role ARN; keep it that narrow.
 - Adapted from the official docs: the source command in the code block contains a rendered link in place of the subcommand name; the fence uses the plain subcommand `create-service-linked-role`.
+- Caution: replace `{{SERVICE-NAME}}` with the service name before running; the command creates a role in your account.
 
 ## Related
 
