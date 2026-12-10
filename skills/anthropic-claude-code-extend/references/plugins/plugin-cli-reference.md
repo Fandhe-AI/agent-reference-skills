@@ -1,4 +1,4 @@
-<!-- source: https://code.claude.com/docs/en/plugins/cli-reference.md / last verified: 2026-11-14 -->
+<!-- source: https://code.claude.com/docs/en/plugins/cli-reference.md / last verified: 2026-12-10 -->
 
 # Plugin commands reference
 
@@ -88,10 +88,10 @@ claude --plugin-dir ./my-plugin --plugin-dir ./other.zip
 ## Notes
 
 - `plugin install` for a command-source or `headersHelper` plugin prints the command and asks `Run this command now? [y/N]`. Without a TTY and without `-y` / `--accept-command` the install is refused (exit 1); `-y` is ignored when Claude runs it through its Bash tool. `--accept-command` accepts only exactly the command, plugin, and catalog that a `--json` run reported in `shownCommand`.
-- `--json` prints one object on the last stdout line with `command`, `outcome` (`ok` / `failed`), `message`, and optional `pluginId`, `scope`, `failureCode`. `enable` / `disable` on an already-in-state plugin exit 1; with `--json` the result has `failureCode: "already_in_goal_state"`.
+- `--json` prints one object on the last stdout line with `command`, `outcome` (`ok` / `failed`), `message`, and optional `pluginId`, `scope`, `failureCode`; v2.1.330+ adds `commandPrinted` (the install succeeded and a `command` source wrote to stderr) and `commandFailed` (the source's command exited with an error, was killed or timed out). `enable` / `disable` on an already-in-state plugin exit 1; with `--json` the result has `failureCode: "already_in_goal_state"`.
 - Uninstalling from the last scope also deletes stored options, secrets, and `~/.claude/plugins/data/<id>/` unless `--keep-data`, another installed plugin uses the same folder, or install records cannot be read back (`savedKept: "install_records_unreadable"`, v2.1.282+).
 - `plugin enable` / `disable` also affect declared dependencies; `disable` fails if another enabled plugin depends on it or if an org requires it as a synced plugin. A scope that takes precedence over the declaring one writes an override.
-- `plugin list --json` fields include `id`, `version`, `scope` (`user`, `project`, `local`, `managed`, `session`, `synced`), `enabled`, `installPath`, `readFromFolder` / `folderVersion` (v2.1.289+), `installedAt`, `lastUpdated`, `projectPath`, `mcpServers`, `errors`, `notes`, `errorDetails` / `noteDetails` (v2.1.268+), `hasUserConfig`, `projectEnabled`, `dataDirSize`, `dataDirUnreadable` (v2.1.285+). With `--available`, output is an object with `installed` and `available` (`pluginId`, `name`, `marketplaceName`, `source`, `description`, `version`, `installCount`).
+- `plugin list --json` fields include `id`, `version`, `scope` (`user`, `project`, `local`, `managed`, `session`, `synced`), `enabled`, `installPath`, `readFromFolder` / `folderVersion` (v2.1.289+), `installedAt`, `lastUpdated`, `projectPath`, `mcpServers`, `errors`, `notes`, `errorDetails` / `noteDetails` (v2.1.268+), `hasUserConfig`, `requiredByOrganization` (`true` for a synced plugin your organization requires; v2.1.335+), `projectEnabled`, `dataDirSize`, `dataDirUnreadable` (v2.1.285+). With `--available`, output is an object with `installed` and `available` (`pluginId`, `name`, `marketplaceName`, `source`, `description`, `version`, `installCount`).
 - `plugin eval`: put the target before `--tag`, `--allow-tools`, `--json`. `plugin eval init` opens an interactive authoring interview in a terminal; `--bare` or no terminal writes a blank template and needs a case name.
 - `plugin tag` checks `plugin.json` and marketplace entry versions agree; exits 1 if no `version`, tag exists, or dirty tree. If the push fails the local tag remains.
 - `plugin validate` on a directory picks `.claude-plugin/marketplace.json`, else `.claude-plugin/plugin.json`, else component files under `skills`, `agents`, `commands` (v2.1.233+); with both manifests it validates both (v2.1.289+). Symlinks are not followed; a root `SKILL.md` is not checked; marketplace runs do not open listed plugins' component files. `--json` report: `success`, `strict`, `target`, `manifest`, `contents` (with `gatingHooks`, v2.1.290+), `advice` (v2.1.295+). An `Advice` block means a plugin's README has no line that installs the plugin from a marketplace; it gives the line to add (`installLine`) and never changes the verdict or exit code, with or without `--strict`. Run on a mod's directory it also type-checks the plugin's TypeScript hooks module (warnings; `--strict` fails on them, 2.1.323).
@@ -106,8 +106,9 @@ claude --plugin-dir ./my-plugin --plugin-dir ./other.zip
 - Changelog 2.1.325: marketplace and plugin downloads use a CONNECT tunnel when `ALL_PROXY` is the only proxy set; a proxy that refuses CONNECT now fails them. `claude plugin eval --output-dir ''` exits with an error instead of writing the report into the current folder.
 - Changelog 2.1.319: `claude plugin eval` no longer warns to use `max: 0` for a tool that must not be called.
 - Changelog 2.1.321: for managed `extraKnownMarketplaces` take-overs from an undeclared source, saved data is set aside for `cleanupPeriodDays`, and options and secrets until `claude plugin restore-set-aside`. The official CLI page of 2026-11-14 does not document this subcommand; check `claude plugin restore-set-aside --help`.
-- Source: https://code.claude.com/docs/en/plugins/cli-reference.md (retrieved 2026-11-14)
-- Source: https://code.claude.com/docs/en/changelog.md (2.1.319, 2.1.321, 2.1.323, 2.1.325, retrieved 2026-11-14)
+- 2.1.336 (changelog): `claude plugin validate` warns about a plugin with files in its `bin/` folder, which claude.ai refuses; `--strict` fails on such a plugin. 2.1.339 (changelog): `claude plugin configure`, `claude plugin install --config` and `/plugin install` refuse options for a plugin your organization blocks. 2.1.341 (changelog): plugin load is faster with many plugins, especially on Windows.
+- Source: https://code.claude.com/docs/en/plugins/cli-reference.md (retrieved 2026-12-10)
+- Source: https://code.claude.com/docs/en/changelog.md (2.1.319, 2.1.321, 2.1.323, 2.1.325, 2.1.336, 2.1.339, 2.1.341, retrieved 2026-11-14)
 
 ## Related
 
