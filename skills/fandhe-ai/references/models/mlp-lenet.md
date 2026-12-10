@@ -1,5 +1,5 @@
 ---
-source: https://docs.rs/fandhe-ai/0.14.0/fandhe_ai/models/struct.Mlp.html
+source: https://docs.rs/fandhe-ai/0.17.2/fandhe_ai/models/struct.Mlp.html
 ---
 
 # Mlp / LeNet
@@ -73,7 +73,7 @@ impl LeNet {
 - 保存・読み込みは `sequential()` が返す `compat::Sequential` を既存の `compat::save_model` / `compat::load_model` に渡す
 - `fandhe_ai::models` の公開型は `Mlp` / `LeNet` / `ResNet` / `ResNetBlock` / `TransformerClassifier` / `TransformerClassifierConfig` の 6 つだけ。`ReferenceModule` / `Trainable` のような共通 trait や `fit_epochs` / `accuracy` 等の学習ユーティリティは公開されない（examples に残る）
 - 実行する example は samples の `reference-models` を参照
-- Source: https://docs.rs/fandhe-ai/0.14.0/fandhe_ai/models/ （0.14.0, 取得日 2026-11-14。シグネチャは `src/models/mlp.rs` / `lenet.rs` を一次ソースとして確認）
+- Source: https://docs.rs/fandhe-ai/0.17.2/fandhe_ai/models/ （0.17.2, 取得日 2026-12-10。シグネチャは `src/models/mlp.rs` / `lenet.rs` を一次ソースとして確認）
 
 ## Related
 

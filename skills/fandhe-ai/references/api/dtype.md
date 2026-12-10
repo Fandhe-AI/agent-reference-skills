@@ -1,5 +1,5 @@
 ---
-source: https://docs.rs/fandhe-ai/0.14.0/fandhe_ai/trait.Scalar.html
+source: https://docs.rs/fandhe-ai/0.17.2/fandhe_ai/trait.Scalar.html
 ---
 
 # dtype 抽象（Scalar / CastDType / TypedOps / TapeF64）
@@ -73,7 +73,7 @@ f64 専用の独立自動微分グラフ:
 - f64 グラフの制約: `matmul` は rank 2 限定、縮約は `dim: Option<usize>` のみ。全軸 `sum` の CPU ネイティブとホストの bit 一致は 4096 要素以下。Metal は常にホスト計算、`div` / `pow` は常にホスト計算。CUDA / Metal 実機 parity は未実測
 - `typed_ops_*` が `Some` を返しても、個々の演算が `BackendError::Unsupported` を返す場合がある（例: CUDA の `TypedOps<f64>` は 8 演算すべて `Unsupported`）。`Some` / `None` は型としての対応可否のみを表す
 - f64 の高階微分系は f32 の `Tape` 版（`autodiff-transforms.md`）と同じ二段・三段のテープ構成で、数値は REQ-2 の統一複合判定の範囲で一致する（bit 同一は契約にしない）。f64 版は `max` を含むグラフを `backward_create_graph` / `jvp*` で拒否する
-- Source: https://docs.rs/fandhe-ai/0.14.0/fandhe_ai/struct.TapeF64.html（0.14.0, 取得日 2026-11-14）
+- Source: https://docs.rs/fandhe-ai/0.17.2/fandhe_ai/struct.TapeF64.html（0.17.2, 取得日 2026-12-10）
 - `Var` の低精度 forward（`add_low_precision` 等）は `var-elementwise.md` を参照
 
 ## Related

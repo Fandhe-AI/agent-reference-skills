@@ -1,5 +1,5 @@
 ---
-source: https://docs.rs/fandhe-ai/0.14.0/fandhe_ai/inference/trait.StatefulAutoregressiveModel.html
+source: https://docs.rs/fandhe-ai/0.17.2/fandhe_ai/inference/trait.StatefulAutoregressiveModel.html
 ---
 
 # inference::StatefulAutoregressiveModel / generate_speculative_stateful
@@ -136,7 +136,7 @@ where
 - 巻き戻し（`restore_state`）や再 forward が失敗したら直ちに `Err` を返す。状態はこの関数が `init_state` で作ったローカル値で `Err` と共に drop されるため呼び出し側から観測できない。ただし `State` が `Arc` などで外部と共有されている場合、失敗後の中身は利用者の責任
 - 乱数は独立した `Generator`（xorshift64*）のみで非暗号。生成 token をセキュリティ用途に使わない
 - AutoregressiveModel / StatefulAutoregressiveModel を実装したローカルモデル上の処理であり、LLM API（openai-api-core / anthropic-api-core / hermes-agent）とは無関係
-- Source: https://docs.rs/fandhe-ai/0.14.0/fandhe_ai/inference/trait.StatefulAutoregressiveModel.html（0.14.0, 取得日 2026-11-14）。契約文・例はタグ v0.14.0 の `src/inference/mod.rs` rustdoc と `fandhe-ai-autodiff` 0.14.0 の `generate/stateful.rs`
+- Source: https://docs.rs/fandhe-ai/0.17.2/fandhe_ai/inference/trait.StatefulAutoregressiveModel.html（0.17.2, 取得日 2026-12-10）。契約文・例はタグ v0.17.2 の `src/inference/mod.rs` rustdoc と `fandhe-ai-autodiff` 0.17.2 の `generate/stateful.rs`
 
 ## Related
 

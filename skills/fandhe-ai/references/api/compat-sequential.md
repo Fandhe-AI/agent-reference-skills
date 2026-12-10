@@ -1,5 +1,5 @@
 ---
-source: https://docs.rs/fandhe-ai/0.14.0/fandhe_ai/compat/struct.Sequential.html
+source: https://docs.rs/fandhe-ai/0.17.2/fandhe_ai/compat/struct.Sequential.html
 ---
 
 # compat::Sequential / SequentialVars
@@ -64,6 +64,7 @@ let param_grads = vars.trainable_grads(&grads)?;
 | 活性化（引数なし・infallible） | `add_relu` / `add_sigmoid` / `add_tanh` / `add_silu` / `add_hardswish` / `add_gelu` / `add_gelu_tanh` / `add_mish` / `add_relu6` / `add_selu` / `add_softsign` / `add_hardsigmoid` / `add_log_sigmoid` / `add_tanhshrink` / `add_identity` |
 | 活性化（引数あり・infallible） | `add_leaky_relu(negative_slope)` / `add_elu(alpha)` / `add_softmax(dim)` / `add_log_softmax(dim)` / `add_glu(dim)` / `add_softmin(dim)` / `add_threshold(threshold, value)` |
 | 活性化（引数あり・`Result`） | `add_softplus(beta, threshold)` / `add_hardtanh(min_val, max_val)` / `add_prelu(num_parameters, init)` / `add_celu(alpha)` / `add_rrelu(lower, upper)` / `add_hardshrink(lambd: f32)` / `add_softshrink(lambd: f32)`（`lambd` は有限かつ `>= 0`。違反は構築時に `InvalidArgument`。PyTorch の既定値 0.5 は設けず明示指定） |
+| 形状（軸の入れ替え・平均、0.17.2 で追加） | `add_permute(dims: Vec<usize>) -> Result<Self, AutodiffError>`（軸の順列。空・範囲外・重複・`dims[0] != 0` は即時 `InvalidArgument`、入力ランクとの不一致は forward 時の `Err`。出力は入力の view で非 contiguous になりうるため、実際に非 contiguous な出力の直後に `add_flatten` を置くと `NonContiguousReshape`。無状態層で `predict` / `predict_resident` / `fit` を通過し、`save_model` は kind `permute`〈軸数 1..=8〉で往復でき、ONNX export は `Transpose(perm)`）/ `add_transpose(dim0: usize, dim1: usize) -> Result<Self, AutodiffError>`（2 軸の入れ替え〈PyTorch `x.transpose(dim0, dim1)`〉。添字はバッチ軸込みで、どちらかが 0 なら即時 `InvalidArgument`、`dim0 == dim1` は恒等、軸範囲外は forward 時の `Err`。出力は view で `add_permute` と同じく直後の `add_flatten` に制約がある。`save_model` は kind `transpose` で往復でき、ONNX export は先行層〈`Linear` = 2・`Conv2d` = 4・`add_permute` = 順列長〉から入力ランクが確定する場合だけ `Transpose(perm)`、確定しなければ `UnsupportedLayer`）/ `add_mean(dim: usize, keepdim: bool) -> Result<Self, AutodiffError>`（系列平均。`add_mean(1, false)` が Keras `GlobalAveragePooling1D()`〈channels_last〉・PyTorch `x.mean(dim=1)` 相当。`dim == 0` は構築時に `InvalidArgument`、軸が入力ランクを超える場合・縮約軸の長さが 0 の場合は forward 時の `Err`。padding マスクは非対応。`save_model` は kind `mean` で往復でき、ONNX export は `UnsupportedLayer`） |
 | 形状 | `add_flatten(start_dim, end_dim)` / `add_unflatten` / `add_zero_pad2d(padding: [usize; 4])` / `add_pixel_shuffle(upscale_factor)` / `add_pixel_unshuffle(downscale_factor)` / `add_upsample`（出力サイズ指定）/ `add_upsample_scale_factor(scale_factor: Vec<f64>, mode: InterpolateMode)`（倍率指定。出力サイズは各空間軸で `floor(入力サイズ as f64 * s)`。`scale_factor` が空・0 以下・`-0.0`・非有限なら構築時に `InvalidArgument`）/ `add_channel_shuffle(groups: usize)`（`[N, C, *S]` rank 3 以上のチャネル軸を `groups` 個に分けて転置。`groups == 0` は即時 `Err`、C の非整除は forward 時の `Err`）/ `add_unfold(kernel_size, stride, padding, dilation: [usize; 2])` / `add_fold(output_size, kernel_size, stride, padding, dilation: [usize; 2])`（`add_unfold` の引数順は PyTorch の `dilation, padding, stride` ではなく `kernel_size, stride, padding, dilation`。入力 `[N, C, H, W]` → 出力 `[N, C·kH·kW, L]`、`add_fold` は逆演算） |
 | dropout | `add_dropout(p)` / `add_dropout2d(p)` / `add_alpha_dropout(p)`（いずれも `Result<Self, AutodiffError>`） |
 | 畳み込み | `add_conv1d` / `add_conv2d` / `add_conv3d` / `add_conv_transpose1d` / `add_conv_transpose2d` / `add_conv_transpose3d(in_channels, out_channels, kernel_size, stride, padding, output_padding, dilation: [usize; 3], groups, seed)`（bias あり固定。`output_padding >= stride` は拒否する PyTorch 非互換。常駐経路は非対応で `BackendError::Unsupported`） |
@@ -91,7 +92,8 @@ let param_grads = vars.trainable_grads(&grads)?;
 | `fit_with_prefetch<T>(&mut self, x, y, config, prefetch: PrefetchConfig, validation, callbacks, metrics) -> Result<History, AutodiffError>` | メソッド | prefetch 付き |
 | `fit_with_train_step<T>(…, metrics: &[Metrics], train_step: &mut TrainStepFn<'_, T>) -> Result<History, AutodiffError>` | メソッド | カスタム学習 step フック（Keras `Model.train_step()` 相当） |
 | `fit_with_weights<T>(&mut self, x, y, config, weights: &FitWeights<'_>, validation, callbacks, metrics) -> Result<History, AutodiffError>` | メソッド | クラス別・サンプル別の損失重み付き（Keras `fit(class_weight=, sample_weight=)` 相当） |
-| `evaluate<T: FitTarget>(&mut self, x: &Tensor<f32>, y: &Tensor<T>, batch_size: usize) -> Result<f32, AutodiffError>` | メソッド | compile 済みの loss でデータ全体を評価する |
+| `fit_on<T>(&mut self, device: Device, x, y, config) -> Result<History, AutodiffError>` / `fit_on_with_callbacks<T>(&mut self, device: Device, x, y, config, validation, callbacks, metrics) -> Result<History, AutodiffError>` | メソッド | `fit` / `fit_with_metrics` に `device` を足した GPU 学習（0.16.0 で追加）。詳細は `compat-training.md` と `guides/gpu-training.md` |
+| `evaluate<T: FitTarget>(&mut self, x: &Tensor<f32>, y: &Tensor<T>, batch_size: usize) -> Result<f32, AutodiffError>` | メソッド | compile 済みの loss でデータ全体を評価する（ホストの CPU で動き、GPU 版はない） |
 
 ### デバイス常駐パラメータ
 
@@ -147,11 +149,12 @@ impl Module for Residual {
 - `fandhe_ai::optim::Sgd` / `fandhe_ai::optim::AdamW` 等（facade 公開面）とは `trainable_parameters` / `apply_parameters` の位置対応（配列順序）の契約で連携する。`site/api/compat.md` もこの参照先を `fandhe_ai::optim` と記す
 - `Tape` 引数は `fandhe_ai::Tape`（facade の newtype）で、`fandhe_ai_autodiff::Tape` ではない
 - `Sequential` は `Default` を実装するが `Send` / `Sync` は実装しない
-- `site/api/compat.md` の表は `add_linear` / `add_relu` / `add_sigmoid` / `add_tanh` のみを挙げるが、0.14.0 の `Sequential` は上表の `add_*` と学習 API を持つ（docs.rs の method 一覧とソースを正とする）
+- 0.14.0 の `site/api/compat.md` の表は `add_linear` / `add_relu` / `add_sigmoid` / `add_tanh` のみを挙げていたが、0.17.2 のサイトは `add_*` が数十種あり全件の一覧は rustdoc `fandhe_ai::compat::Sequential` が正と改め、分類別の表と `compile` / `fit` / `fit_on` / `init_device_param_store` / `predict_resident` を載せる。本ページの `add_*` の表は docs.rs の method 一覧とソースに基づく
+- Migration (v0.14 → v0.17): `add_permute` / `add_transpose` / `add_mean`（0.17.2 の公開面で確認。導入版は未確認）と `fit_on` / `fit_on_with_callbacks`（0.16.0）を追加。既存のメソッドのシグネチャは tarball の公開アイテム比較で変更なし。`add_mean` は `fit_on` では CPU の `MultiheadAttention` / `add_transformer_encoder` 列に限り対応（`guides/gpu-training.md`）
 - `impl nn::Module for Sequential`（0.14.0 で追加された公開面。公開名の追加はない）: inherent の `forward(&Tape)` がメソッド解決で優先されるため、`TapeRef` を渡す呼び出しは UFCS（`fandhe_ai::nn::Module::forward(&seq, tape, x)`）で書くか、`fandhe_ai::nn::Sequential` で包む。`set_requires_grad` / `freeze` は既定のまま（パラメータを持てば `InvalidArgument`）で、`children` は空（葉扱い）。パラメータ付きの入れ子を外側で `fit` / `bind` すると型付き `Err`。`save_model` は `UnsupportedModel`、ONNX export は `UnsupportedLayer` のまま
 - `parametrize_weight_norm` / `parametrize_spectral_norm` の拒否条件（いずれも `InvalidArgument`）: 添字が範囲外・対象が `Linear` / Conv 系でない・二重適用・`compile` 後（optimizer のパラメータ数が固定済みのため、compile 前に適用する）。非対応（型付きエラー）: デバイス常駐経路（`init_device_param_store` 等は `BackendError::Unsupported`）・低精度（AMP）forward・ONNX export。`predict` は tape 経路で有効重みを再構成して動作する。`save_model` / `load_model` は基底 7 種 × weight_norm / spectral_norm の 14 kind で往復する（`compat-model-io.md`）
 - 新しい `add_*` の常駐経路・保存・ONNX の扱い: 3D 系（`add_conv_transpose3d` / `add_max_pool3d` / `add_avg_pool3d` / `add_adaptive_*_pool3d` / `add_fractional_max_pool*`）・`add_lp_pool*`・`add_unfold` / `add_fold`・`add_local_response_norm` の常駐経路は fail-closed（`Unsupported`。非常駐の tape 経路で動く）。保存は kind を持つ層（`conv_transpose3d` / `max_pool3d` / `avg_pool3d` / `lp_pool1d`〜`3d` / `adaptive_avg_pool3d` / `adaptive_max_pool3d` / `fractional_max_pool2d`・`3d`〈RNG 状態は保存しない〉/ `unfold` / `fold` / `local_response_norm` / `batch_norm3d` / `hardshrink` / `softshrink` / `upsample_scale_factor` / `channel_shuffle`）で往復し、ONNX export は `UnsupportedLayer`。AMP 低精度は無視して f32 で計算する層がある（`add_conv_transpose3d` / `add_unfold` / `add_fold` / `add_local_response_norm`）。`add_max_pool3d` / `add_adaptive_max_pool3d` / `add_fractional_max_pool*` の層は値だけを返す（索引が要る場合は `Var` のメソッドまたは `FunctionalBuilder::max_pool*_with_indices`）
-- Source: https://docs.rs/fandhe-ai/0.14.0/fandhe_ai/compat/struct.Sequential.html（0.14.0, 取得日 2026-11-14）
+- Source: https://docs.rs/fandhe-ai/0.17.2/fandhe_ai/compat/struct.Sequential.html（0.17.2, 取得日 2026-12-10）
 - 層の引数が複数行にわたる `add_*`（`add_conv*` / `add_batch_norm*` / `add_embedding*` / `add_transformer*` / `add_max_pool*` / `add_avg_pool*` / `add_upsample` など）の完全なシグネチャは docs.rs の `Sequential` ページを参照
 
 ## Related
@@ -163,4 +166,5 @@ impl Module for Residual {
 - [compat-callbacks](./compat-callbacks.md)
 - [compat-metrics](./compat-metrics.md)
 - [compat-model-io](./compat-model-io.md)
+- [gpu-training](../guides/gpu-training.md)
 - [compat-functional](./compat-functional.md)

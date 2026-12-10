@@ -1,5 +1,5 @@
 ---
-source: https://docs.rs/fandhe-ai-backend-cuda/0.14.0/fandhe_ai_backend_cuda/
+source: https://docs.rs/fandhe-ai-backend-cuda/0.17.2/fandhe_ai_backend_cuda/
 ---
 
 # backend-cuda
@@ -58,8 +58,9 @@ let ops: &dyn BackendOps = &CudaBackendOps;
 
 ## Notes
 
-- Source: https://docs.rs/fandhe-ai-backend-cuda/0.14.0/fandhe_ai_backend_cuda/（0.14.0, 取得日 2026-11-14）
+- Source: https://docs.rs/fandhe-ai-backend-cuda/0.17.2/fandhe_ai_backend_cuda/（0.17.2, 取得日 2026-12-10）
 - 公式が非サポートと明言する内部 crate。アプリケーションからは `fandhe-ai` 公開 API を使う
+- 0.14.0 → 0.17.2 の `lib.rs` の `pub mod`（12 件）は不変。新たに公開された型は常駐学習チェーン向けの `CudaCrossEntropy` / `CudaEmbedding` / `CudaSoftmaxVjp`（`elementwise` 配下）と、Conv2d 常駐 backward の引数型群（`im2col`）。MultiheadAttention・LayerNorm の常駐部品（`mha` / `scratch` の内部モジュール）も加わった（`fit_on` の CUDA 実装の下回り）
 - CUDA C++ / PTX / CUTLASS のプログラミングモデル自体は nvidia-cuda スキルが担当。本ページは fandhe-ai の Rust バックエンド実装（`cudarc` 経由の呼び出し構造）のみを扱う
 - `internal-diagnostics` feature でゲートされた項目（`diagnostics` モジュール・`gemm_variant_selection`・タイル／TMA／stream-K 系の診断型）は公開面に含めず記載しない
 - カーネルキャッシュは process-in-memory LRU → ディスクキャッシュ → NVRTC 再コンパイルの順で解決する

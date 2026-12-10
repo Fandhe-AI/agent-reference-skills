@@ -1,5 +1,5 @@
 ---
-source: https://docs.rs/fandhe-ai/0.14.0/fandhe_ai/enum.Device.html
+source: https://docs.rs/fandhe-ai/0.17.2/fandhe_ai/enum.Device.html
 ---
 
 # Device
@@ -49,7 +49,7 @@ CUDA / Metal のチューニングフラグ（`set_cuda_tf32_gemm_enabled` 等�
 ## Notes
 
 - `Device::Rocm` は 0.14.0 で追加された variant で、追加と同時に `Device` が `#[non_exhaustive]` になった（rustdoc の記載: 以後の variant 追加を非破壊にするため）。`available_devices()` は ROCm 非搭載環境で HIP の動的ロード試行が 1 回増え、ROCm ホストでは初回に gfx942 の GEMM カーネルのコンパイルが走る（成功はプロセス全体でキャッシュ、失敗はキャッシュしない）
-- Source: https://docs.rs/fandhe-ai/0.14.0/fandhe_ai/enum.Device.html（0.14.0, 取得日 2026-11-14）
+- Source: https://docs.rs/fandhe-ai/0.17.2/fandhe_ai/enum.Device.html（0.17.2, 取得日 2026-12-10）
 - `Device::Metal` は `cfg(target_os = "macos")` 限定のバリアントで、macOS 以外のビルドには存在しない。`available_devices()` の内部実装も同じ cfg で分岐する
 - CUDA は `cudarc` による動的ロードで、ドライバ欠如時は panic せず `BackendError` を返す fail-fast 設計
 - `Clone`, `Copy`, `Debug`, `Eq`, `Hash`, `PartialEq` を実装し、`Send`, `Sync`, `Unpin` にも対応

@@ -1,5 +1,5 @@
 ---
-source: https://docs.rs/fandhe-ai-backend-rocm/0.14.0/fandhe_ai_backend_rocm/
+source: https://docs.rs/fandhe-ai-backend-rocm/0.17.2/fandhe_ai_backend_rocm/
 ---
 
 # backend-rocm
@@ -67,8 +67,8 @@ if !available_devices().contains(&Device::Rocm(0)) {
 - ハンドル（`libloading::Library`）と解決済み関数ポインタは 1 つの所有構造に同居させ、ポインタを構造の外へ出さない設計（`docs/backend-rocm-hip-ffi-decision.md` §4）
 - 失敗は固定文言の `DeviceUnavailable`。成功した gfx 判定だけをプロセス全体でキャッシュし、失敗は固定しない（後から ROCm が使えるようになる環境で再試行できる）
 - AMD の ROCm / HIP プログラミングモデル自体は amd-rocm スキルが担当。本ページは fandhe-ai の Rust バックエンド実装（`libloading` 経由の呼び出し構造）のみを扱う
-- 版情報: ワークスペースのルート `Cargo.toml` と README（v0.14.0 タグ）は「公開準備済みで crates.io 未公開・0.14.0 で公開予定」と書いたままだが、crates.io に `fandhe-ai-backend-rocm` 0.14.0 が存在し facade 0.14.0 が通常依存に持つため、公開済みを正とする
-- Source: https://docs.rs/fandhe-ai-backend-rocm/0.14.0/fandhe_ai_backend_rocm/（0.14.0, 取得日 2026-11-14）。設計の正本は `docs/backend-rocm-hip-ffi-decision.md`（https://raw.githubusercontent.com/Fandhe-AI/fandhe-ai/v0.14.0/docs/backend-rocm-hip-ffi-decision.md）
+- 版情報: v0.14.0 タグの README とワークスペース `Cargo.toml` は「公開準備済みで crates.io 未公開・0.14.0 で公開予定」と書いたままだったが、v0.17.2 の README は「v0.14.0 で crates.io へ初回公開。ROCm 実機 parity は未実測のまま所有者判断で公開」と改められている。0.14.0 → 0.17.2 で本クレートの公開 API に差分はない（tarball の公開アイテム比較）。0.17.2 の facade では `Device::Rocm` の `fit_on`（常駐学習チェーン）は `Unsupported`（`guides/gpu-training.md`）
+- Source: https://docs.rs/fandhe-ai-backend-rocm/0.17.2/fandhe_ai_backend_rocm/（0.17.2, 取得日 2026-12-10）。設計の正本は `docs/backend-rocm-hip-ffi-decision.md`（https://raw.githubusercontent.com/Fandhe-AI/fandhe-ai/v0.17.2/docs/backend-rocm-hip-ffi-decision.md）
 
 ## Related
 

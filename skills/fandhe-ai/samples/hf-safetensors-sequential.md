@@ -1,5 +1,5 @@
 ---
-source: https://docs.rs/crate/fandhe-ai/0.14.0/source/examples/hf_safetensors_sequential/main.rs
+source: https://docs.rs/crate/fandhe-ai/0.17.2/source/examples/hf_safetensors_sequential/main.rs
 ---
 
 # HF Safetensors into Sequential

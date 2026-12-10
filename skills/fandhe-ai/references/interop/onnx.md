@@ -1,5 +1,5 @@
 ---
-source: https://docs.rs/fandhe-ai/0.14.0/fandhe_ai/interop/onnx/struct.OnnxModel.html
+source: https://docs.rs/fandhe-ai/0.17.2/fandhe_ai/interop/onnx/struct.OnnxModel.html
 ---
 
 # interop::onnx（OnnxModel / OnnxValue / OnnxExportOptions / OnnxExternalDataLimits / OnnxError / OnnxAutograd*）
@@ -25,6 +25,8 @@ impl OnnxModel {
         limits: &OnnxExternalDataLimits,
     ) -> Result<Self, OnnxError>;
     pub fn from_sequential(model: &Sequential) -> Result<Self, OnnxError>;
+    pub fn input_names(&self) -> Vec<&str>;
+    pub fn output_names(&self) -> Vec<&str>;
     pub fn run(
         &self,
         feeds: HashMap<String, OnnxValue>,
@@ -94,7 +96,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 | `from_bytes` | `.onnx` のバイト列から構築。protobuf デコード（`OnnxError::Decode`）→ グラフ構築（形状・トポロジ検証）の順。external data は非対応で fail-closed に拒否 |
 | `from_path` | ファイルから読み込む。`data_location = EXTERNAL` の initializer / `Constant` 属性テンソル（companion `.onnx.data`）を解決できる。基点ディレクトリは `path` の親（親が無ければ `.`）。既定予算は合計 64 GiB・distinct ファイル 4096 |
 | `from_path_with_limits` | `from_path` と同じ読み込みを external data の予算指定付きで行う。予算超過は確保前に `OnnxError::InvalidModel` で拒否。external data を持たないモデルでは `limits` は結果に影響しない |
-| `from_sequential` | 学習済み `compat::Sequential` から直接構築。対応層は `Linear` / `ReLU` / `Sigmoid` / `Softmax` / `LayerNorm` / `GELU`（erf 版）/ `Conv2d` の 7 種。非対応層を含むと `OnnxError::UnsupportedLayer`、空の `Sequential` は `OnnxError::InvalidModel` |
+| `from_sequential` | 学習済み `compat::Sequential` から直接構築。対応層は `Linear` / `ReLU` / `Sigmoid` / `Softmax` / `LayerNorm` / `GELU`（erf 版）/ `Conv2d` / `Permute` / `Transpose` の 9 種（0.17.2 で `Permute` / `Transpose` を追加。`Transpose` は先行層〈`Linear` = 2・`Conv2d` = 4・`add_permute` = 順列長〉から入力ランクが確定する場合だけ export できる）。非対応層を含むと `OnnxError::UnsupportedLayer`、空の `Sequential` は `OnnxError::InvalidModel` |
+| `input_names` / `output_names` | グラフ入力名・出力名を宣言順の `Vec<&str>` で返す（0.17.2 で追加）。`input_names` は feed が必須の入力だけ（initializer と同名の任意入力は含まない）で、`from_sequential` のモデルでは `["input"]`。`output_names` は `run` の戻り値のキー集合と一致し、`from_sequential` では `["output"]`。shape / dtype は返さない |
 | `run` | グラフを実行。`feeds` はグラフ入力名 → 値（pre-IR-4 セマンティクスで同名 initializer を上書き） |
 | `to_bytes` | 保持グラフを `.onnx` バイト列へ書き出す（roundtrip export 限定）。allowlist 外 op は `OnnxError::UnsupportedOp` |
 | `bind_autograd` | ONNX グラフを `tape` 上へ束縛し、学習可能な `OnnxAutogradGraph` を返す。`options` の `trainable` 既定は全 F32 initializer。存在しない名前は `OnnxError::UnknownTrainable` で拒否 |
@@ -158,20 +161,21 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 - `bind_autograd` の対応 op: 勾配経路 11 種（`Gemm` / `MatMul` / `Add` / `Mul` / `Div` / `Sqrt` / `Relu` / `Sigmoid` / `Erf` / `Softmax` / `LayerNormalization`）、非勾配経路 3 種（`Shape` / `Cast` / `Constant`）。残り 22 op（`Gather` / `Unsqueeze` / `Concat` / `Slice` / `Mod` / `Reshape` / `Squeeze` / `Transpose` / `Clip` / `Tanh` / `Gelu` / `Where` / `Expand` / `ReduceMean` / `Pad` / `Resize` / `Conv` / `MaxPool` / `AveragePool` / `BatchNormalization` / `GlobalAveragePool` / `Flatten`）に到達すると `OnnxError::UnsupportedInAutograd` で拒否する（無言 skip しない）
 - `bind_autograd` の実行先: GPU の `Tape` でも 11 op の計算はホストで実行され性能は保証しない。実行先は `Tape` の device で決まり、`set_cuda_onnx_gpu_execution_enabled` 等の opt-in は `OnnxModel::run` だけに効く（`bind_autograd` は見ない）。`Cast`（F32 から F32 以外）では勾配が切れる（意図的）
 - 書き戻し API はなく、`OnnxModel` 側の initializer は学習では更新されない（公式 rustdoc の記述: 学習ループはステップごとに新しい `Tape` へ bind し、更新後の重みを initializer と同名の feed として `OnnxModel::run` に渡す）。`run` の feed による initializer の上書きはその呼び出し内に限られ（`run` は `&self`）、次の `bind_autograd` は同じモデルの initializer から始まる。更新済みの重みは呼び出し側が保持し（`g.params()` の `Var` の値など）、更新後の推論は `run` の同名 feed で行う。次の学習ステップへ更新値を渡す専用 API は公式に無い
+- Migration (v0.14 → v0.17): `OnnxModel::input_names` / `output_names` を追加。`from_sequential`（`to_bytes` / `to_path` を含む roundtrip）の対応層に `Permute` / `Transpose` を加えて 9 種とした。`Linear` / `ReLU` / `Permute` / `Transpose` のみのモデルは条件付きで `predict` と bit 一致する（`Permute → ReLU` のように GEMM を含まない構成でも ReLU に渡る NaN は CPU では 0・ONNX では伝播するため、NaN と `±0.0` の符号が結果に影響しないことが条件）
 - Migration (v0.11 → v0.14): 0.11.0 の本ページは `OnnxModel` を「autograd 未接続」とし、`from_sequential` の対応層を 6 種（`Sigmoid` は対象外）としていた。0.14.0 は `bind_autograd` / `OnnxAutogradOptions` / `OnnxAutogradGraph` / `OnnxTapeValue` と `OnnxError` の新 variant を追加し、`from_sequential` の対応層に `Sigmoid` を加えて 7 種とした
 - ONNX Runtime や Windows ML ではなく、fandhe-ai の自作インタープリタである（`fandhe_ai_onnx_interop` 内部クレートの `decode_model` → `build_graph` → `interp::run` を束ねる）。Windows ML は windows-ai スキルを参照
 - 既定はホスト CPU 実行のみ。`set_cuda_onnx_gpu_execution_enabled` / `set_metal_onnx_gpu_execution_enabled`（Metal は macOS 限定）の opt-in（既定 OFF）が有効な場合のみ、`run` が `BackendOps` 経由の device 実行を試みる（評価順は CUDA → Metal、両方 ON なら CUDA 優先。`Unsupported` / `ShapeMismatch` はホストへフォールバック、device・driver 不在は `OnnxError::Execution` で fail-closed）。フラグ自体の説明は api/backend-tuning.md を参照
-- import 対応は 36 op（onnx-interop の interp.rs / export.rs の doc。facade の src/interop/onnx.rs 冒頭の「28 種」は 36 op へ拡大する前の古い記述）（未知の `op_type` は `OnnxError::UnsupportedOp` で拒否、無言 skip しない）
+- import 対応は 36 op（onnx-interop の interp.rs / export.rs の doc。0.14.0 の facade の src/interop/onnx.rs 冒頭の「28 種」は 36 op へ拡大する前の古い記述だったが、0.17.2 では「36 種」に改められている）（未知の `op_type` は `OnnxError::UnsupportedOp` で拒否、無言 skip しない）
 - export allowlist は 26 op（既定 domain）。`MaxPool` / `AveragePool` ほか import のみ対応の op を含むモデルは `from_bytes` で構築できても export 時に `OnnxError::UnsupportedOp` となる（import・export 非対称）
 - `value_info` は常に空。ONNX の `opset_import` / `ir_version` / `producer_name` / グラフ名は import 時に保持されないため、export 結果は `OnnxExportOptions` の値になる。元モデルの opset と合わせる責任は利用者側にある。`onnx.checker` 等による厳密な妥当性は保証しない
 - 同一モデルの `to_bytes` は決定的（initializer は名前順、tensor は常に `raw_data` リトルエンディアン）
-- `Sigmoid` を含む `Sequential` の `from_sequential` は bit 一致を主張せず、複合判定（相対誤差 1e-3 未満または絶対誤差 1e-5 未満）で一致する（0.14.0 の facade rustdoc）
-- `from_sequential` の graph input 名は `"input"`、output 名は `"output"`、initializer 名は `{i}.weight` / `{i}.bias`。`Linear` / `ReLU` のみのモデルは条件付きで `predict` と bit 一致、他の層を含む場合は相対誤差 1e-3 未満または絶対誤差 1e-5 未満の複合判定で検証される
+- `Sigmoid` を含む `Sequential` の `from_sequential` は bit 一致を主張せず、複合判定（相対誤差 1e-3 未満または絶対誤差 1e-5 未満）で一致する（0.17.2 の facade rustdoc）
+- `from_sequential` の graph input 名は `"input"`、output 名は `"output"`、initializer 名は `{i}.weight` / `{i}.bias`。`Linear` / `ReLU` / `Permute` / `Transpose` のみのモデルは条件付きで `predict` と bit 一致、他の層を含む場合は相対誤差 1e-3 未満または絶対誤差 1e-5 未満の複合判定で検証される
 - 数値契約は REQ-7 判定式（`abs_err/(|ref|+1e-6) <= 1e-3`）で、バックエンド間の REQ-2 統一複合判定とは別指標
 - ONNX は非信頼入力。dims 非負・要素数 overflow 拒否・データ長一致・名前重複 / SSA / トポロジカル順の検証は内部クレートの既存検査を通す。入力総バイト数の明示上限は導入されていない（external data の予算は `OnnxExternalDataLimits` で別管理）
 - `from_path` / `to_path` はパスをシェル展開・連結せずそのまま渡す
 - 読み込みのピークメモリは最大でおよそ「予算上限 + 最大テンソル 1 個分」。上限を上げるとピークメモリが増える。確保失敗はプロセス終了ではなく `OnnxError::Io(OutOfMemory)`（OS のページコミット時 OOM は残存リスク）
-- Source: https://docs.rs/fandhe-ai/0.14.0/fandhe_ai/interop/onnx/struct.OnnxModel.html（0.14.0, 取得日 2026-11-14）。`bind_autograd` 関連はタグ v0.14.0 の `src/interop/onnx.rs` rustdoc と `docs/onnx-autograd-decision.md` §8
+- Source: https://docs.rs/fandhe-ai/0.17.2/fandhe_ai/interop/onnx/struct.OnnxModel.html（0.17.2, 取得日 2026-12-10）。`bind_autograd` 関連はタグ v0.17.2 の `src/interop/onnx.rs` rustdoc と `docs/onnx-autograd-decision.md` §8
 
 ## Related
 

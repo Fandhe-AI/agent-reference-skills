@@ -1,5 +1,5 @@
 ---
-source: https://docs.rs/fandhe-ai/0.14.0/fandhe_ai/struct.Tape.html
+source: https://docs.rs/fandhe-ai/0.17.2/fandhe_ai/struct.Tape.html
 ---
 
 # Tape / tape() / tape_for() / TapeRef
@@ -137,14 +137,16 @@ impl<'t> TapeRef<'t> {
 - `Tape` の構築は `tape()` または `tape_for(Device)` 経由のみ。フィールドへの直接アクセスは不可
 - `Tape` は `Debug`, `Send` を実装するが `Sync` は実装しない
 - `reset` 後に、`reset` 前に得た `Gradients` を読むと `Gradients::get` が `AutodiffError::TapeMismatch` を返す（世代番号による実行時検査。`site/examples/training-loop.md`）。`reset` は `&mut self` のため、reset 前の `Var` を持ち越すとコンパイルエラーになる
-- `lib.rs` 冒頭の module doc は「`Tape` は `var` / `backward` の 2 メソッドのみを再委譲する」「デバイス列挙の集約入口はスコープ外」と書くが、0.14.0 でも古い文面のまま（0.11.0 から変わらない）。item 側の doc とシグネチャ（本ページの表）が正しく、`available_devices()` も存在する
+- `lib.rs` 冒頭の module doc は「`Tape` は `var` / `backward` の 2 メソッドのみを再委譲する」「デバイス列挙の集約入口はスコープ外」と書くが、0.17.2 でも古い文面のまま（0.11.0 から変わらない。0.17.2 のサイト `api.md` は「メソッドの全一覧は rustdoc の `fandhe_ai::Tape` を正とする」と改めた）。item 側の doc とシグネチャ（本ページの表）が正しく、`available_devices()` も存在する
+- `Tape` という名前の型は 2 つある（docs.rs 上でも同名の 2 型が並ぶ）。利用者が使うのは常に `fandhe_ai::Tape`（`fandhe-ai` の newtype。構築は `tape()` / `tape_for(Device)` だけで、`Sequential::forward` / `bind` や `DeviceParamStore` 系が受け取る）で、`fandhe_ai_autodiff::Tape`（内部クレート。`Tape::new` / `Tape::new_with_ops` で任意の `BackendOps` を注入できるためサポート対象外）ではない。後者を `use` して `Sequential` へ渡すと型が合わず `mismatched types` のコンパイルエラーになるので、`fandhe_ai::tape()` で作り直す。公開面に `BackendOps` を注入する経路を出さない方針（REQ-12）による（0.17.2 の `site/api.md`）
+- `fandhe_ai::Tape` の主なメソッドは用途別に、値の生成（`var` / `var_from` / `var_no_grad`）、逆伝播（`backward` / `backward_accumulate` / `backward_create_graph` など）、再利用（`reset` / `leaf_count` / `leaf`）、デバイス常駐（`upload_resident` / `step_device_param_store*` / `backward_device_param_store` など）、そのほか（`device` / `transfer` など）
 - 各イテレーションで新しい `Tape` を作るか、`reset` で再利用するかを選べる（`gemm_bench.rs` は前者の例）
 - `model.predict()` は内部で `tape()` を呼ぶ。明示的にグラフのライフサイクルを制御したい場合は `Tape` を作って `model.forward()` を呼ぶ
 - `Tape::backward_device_param_store` は、入力が `var_no_grad` 等で勾配不要な層の d_input の GEMM を省く。その入力の `Gradients::get` は `Err(GradientTrackingDisabled)`
 - `resident_grads_to_host` の bias slot は Metal・CUDA が resident 経由で `Some`、CPU は `None`
 - `gradcheck` の不一致は `Ok` の `GradcheckReport::passed()` が `false`（`Err` ではない）。テープ生成の失敗は `Err(AutodiffError::Backend(_))`
 
-- Source: https://docs.rs/fandhe-ai/0.14.0/fandhe_ai/struct.Tape.html（0.14.0, 取得日 2026-11-14）
+- Source: https://docs.rs/fandhe-ai/0.17.2/fandhe_ai/struct.Tape.html（0.17.2, 取得日 2026-12-10）
 
 ## Related
 

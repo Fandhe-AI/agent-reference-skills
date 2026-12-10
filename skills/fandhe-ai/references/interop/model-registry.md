@@ -1,5 +1,5 @@
 ---
-source: https://docs.rs/fandhe-ai/0.14.0/fandhe_ai/model/struct.ModelRegistry.html
+source: https://docs.rs/fandhe-ai/0.17.2/fandhe_ai/model/struct.ModelRegistry.html
 ---
 
 # model::ModelRegistry（ローカルモデルレジストリ）
@@ -175,7 +175,7 @@ let opts = DownloadOptions::default()
 - Windows: キャッシュルート解決自体は動くが、葉オープンは Linux（x86_64 / aarch64）・macOS 限定のため、Windows では `load` は常に `Err`（`ModelError::Io`）、`available_models` は常に空を返す（fail-closed 非対応。Windows 実機の動作は未検証）
 - Migration (v0.11 → v0.14): 0.11.0 の本ページは読み取り専用レジストリ（`save` / `download` なし）としていた。0.14.0 で `save` / `download` / `download_with` / `Sha256Pin` / `DownloadOptions` / `DownloadProgress` が追加され、`ModelError` に上記 variant が増えた
 - 対象外: version 記法の解釈・最新版解決、`Sequential` への直結ラッパー、非 F32 dtype、改竄検知
-- Source: https://docs.rs/fandhe-ai/0.14.0/fandhe_ai/model/struct.ModelRegistry.html（0.14.0, 取得日 2026-11-14）。`save` / `download` の手順・エラー表はタグ v0.14.0 の `src/model.rs` の rustdoc
+- Source: https://docs.rs/fandhe-ai/0.17.2/fandhe_ai/model/struct.ModelRegistry.html（0.17.2, 取得日 2026-12-10）。`save` / `download` の手順・エラー表はタグ v0.17.2 の `src/model.rs` の rustdoc
 
 ## Related
 

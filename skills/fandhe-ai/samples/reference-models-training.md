@@ -1,5 +1,5 @@
 ---
-source: https://raw.githubusercontent.com/Fandhe-AI/fandhe-ai/v0.14.0/crates/facade/examples/main.rs
+source: https://raw.githubusercontent.com/Fandhe-AI/fandhe-ai/v0.17.2/crates/facade/examples/main.rs
 ---
 
 # Reference Models Training
@@ -58,4 +58,4 @@ impl SplitMix64 {
 - 合格判定は全 epoch の loss が有限・最終 epoch の loss が初回より小さい・held-out 精度 0.50 以上。debug ビルドでは学習に数分かかる（原本ドキュメント）
 - 0.11.0 からの変更: Transformer の型名が `Transformer` / `TransformerConfig` から `TransformerClassifier` / `TransformerClassifierConfig` に変わり、`heldout_loss` による held-out loss の出力が追加された
 - `models/` 配下の参照実装（`reference_models.rs` 経由の集約）は本ページでは未収録
-- Source: https://raw.githubusercontent.com/Fandhe-AI/fandhe-ai/v0.14.0/crates/facade/examples/main.rs（0.14.0, 取得日 2026-11-14）
+- Source: https://raw.githubusercontent.com/Fandhe-AI/fandhe-ai/v0.17.2/crates/facade/examples/main.rs（0.17.2, 取得日 2026-12-10）

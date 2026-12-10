@@ -1,5 +1,5 @@
 ---
-source: https://docs.rs/fandhe-ai/0.14.0/fandhe_ai/models/struct.TransformerClassifier.html
+source: https://docs.rs/fandhe-ai/0.17.2/fandhe_ai/models/struct.TransformerClassifier.html
 ---
 
 # TransformerClassifier / TransformerClassifierConfig
@@ -93,7 +93,7 @@ impl TransformerClassifier {
 - 入力は `[N, seq_len, in_features]` のみ。`train_step` の `y` は `[N]` のクラス index。`train_step` は冒頭で train モードへ切り替え、`Adam` を使う
 - `set_training` はエンコーダ層が mode 依存の層を持たないため数値挙動を変えない。`named_parameters` の接頭辞は `embed.` / `encoder.` / `head.`
 - 保存・読み込み経路を持たず、`nn::Module` も実装しない
-- Source: https://docs.rs/fandhe-ai/0.14.0/fandhe_ai/models/struct.TransformerClassifier.html （0.14.0, 取得日 2026-11-14。シグネチャは `src/models/transformer_classifier.rs` を一次ソースとして確認）
+- Source: https://docs.rs/fandhe-ai/0.17.2/fandhe_ai/models/struct.TransformerClassifier.html （0.17.2, 取得日 2026-12-10。シグネチャは `src/models/transformer_classifier.rs` を一次ソースとして確認）
 
 ## Related
 

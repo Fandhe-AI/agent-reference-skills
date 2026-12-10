@@ -1,5 +1,5 @@
 ---
-source: https://docs.rs/fandhe-ai/0.14.0/fandhe_ai/inference/struct.BatchScheduler.html
+source: https://docs.rs/fandhe-ai/0.17.2/fandhe_ai/inference/struct.BatchScheduler.html
 ---
 
 # inference::BatchScheduler / SchedulerLimits / RequestId
@@ -131,7 +131,7 @@ for (id, out) in &finished {
 - Migration (v0.11 → v0.14): 0.11.0 の本ページは `step` のみだった。0.14.0 で `step_batched` と `step_stateful` が追加された
 - `Debug` 出力は token 列を出さず件数のみ。
 - AutoregressiveModel を実装したローカルモデル上のスケジューラであり、LLM API（openai-api-core / anthropic-api-core / hermes-agent）とは無関係。
-- Source: https://docs.rs/fandhe-ai/0.14.0/fandhe_ai/inference/struct.BatchScheduler.html（0.14.0, 取得日 2026-11-14）。`step_batched` / `step_stateful` は `fandhe-ai-autodiff` 0.14.0 の `generate/scheduler.rs` rustdoc とタグ v0.14.0 の `src/inference/mod.rs`
+- Source: https://docs.rs/fandhe-ai/0.17.2/fandhe_ai/inference/struct.BatchScheduler.html（0.17.2, 取得日 2026-12-10）。`step_batched` / `step_stateful` は `fandhe-ai-autodiff` 0.17.2 の `generate/scheduler.rs` rustdoc とタグ v0.17.2 の `src/inference/mod.rs`
 
 ## Related
 
