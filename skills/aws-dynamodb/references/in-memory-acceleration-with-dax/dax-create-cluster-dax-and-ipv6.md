@@ -69,6 +69,7 @@ Before implementing IPv6 in your DAX clusters, you must consider the following:
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.create-cluster.DAX_and_IPV6.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.create-cluster.DAX_and_IPV6.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - The untagged Java code block of "Example client configuration" was omitted (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
+- Caution: the JSON policy of the Important note is a `Deny` statement with `"Principal": "*"` and the `0.0.0.0/0` address placeholder; it is an example of the exception for the DAX role, not a policy to attach unchanged. Replace the placeholders and check which addresses and principals the statement denies before you use it.
 
 ## Related
 
