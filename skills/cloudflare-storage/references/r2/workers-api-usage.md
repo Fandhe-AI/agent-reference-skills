@@ -14,6 +14,35 @@ npx wrangler r2 bucket create <YOUR_BUCKET_NAME>
 npx wrangler r2 bucket list
 ```
 
+Cloudflare CLI (`cf`): create the project, optionally create a named bucket, and list buckets (`cf deploy` provisions R2 buckets declared with `bindings.r2()` automatically):
+
+```sh
+cf init r2-worker
+cf r2 buckets create --name <YOUR_BUCKET_NAME>
+cf r2 buckets list
+```
+
+`cloudflare.config.ts`:
+
+```ts
+import { bindings, defineConfig } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+export default defineConfig({
+  worker: {
+  	name: "r2-worker",
+  	entrypoint,
+  	// Set this to today's date
+  	compatibilityDate: "2026-12-10",
+  	env: {
+  		MY_BUCKET: bindings.r2(),
+  	},
+  },
+});
+```
+
+Wrangler configuration:
+
 ```jsonc
 {
 	"r2_buckets": [
@@ -177,8 +206,84 @@ npx wrangler deploy
 curl https://your-worker.dev/cat-pic.jpg -X PUT --header "X-Custom-Auth-Key: *********" --data-binary 'test'
 ```
 
+### Handle range requests
+
+Adapted (not in the official docs): the handler calls `authorizeRequest` (defined in the authorization block above, which applies `ALLOW_LIST` to `GET`) before `get()` / `head()`, so range reads do not bypass read authorization; add the same check if you merge this handler into another Worker.
+
+Pass `request.headers` as the `range` option to let R2 parse a single HTTP byte range. Use the returned `offset` and `length` to build the `Content-Range` header for a `206 Partial Content` response. This example returns `200 OK` whenever it sends the whole object, including for a range that covers the whole object, and ignores `Range` whenever the request includes `If-Range`. If R2 cannot satisfy the range, `get()` throws an error whose message ends with `(10039)`; call `head()` only for this error to look up the object size, then return `416 Range Not Satisfiable` with `Content-Range: bytes */<size>`.
+
+```ts
+export default {
+	async fetch(request: Request, env: Env): Promise<Response> {
+		if (request.method !== "GET") {
+			return new Response("Method Not Allowed", {
+				status: 405,
+				headers: { Allow: "GET" },
+			});
+		}
+
+		const url = new URL(request.url);
+		const key = url.pathname.slice(1);
+
+		if (!authorizeRequest(request, env, key)) {
+			return new Response("Forbidden", { status: 403 });
+		}
+
+		const rangeHeaders = request.headers.has("If-Range")
+			? undefined
+			: request.headers;
+
+		let object: R2ObjectBody | null;
+		try {
+			object = await env.MY_BUCKET.get(key, { range: rangeHeaders });
+		} catch (error) {
+			if (error instanceof Error && error.message.endsWith("(10039)")) {
+				const head = await env.MY_BUCKET.head(key);
+				if (head === null) {
+					return new Response("Object Not Found", { status: 404 });
+				}
+				return new Response("Range Not Satisfiable", {
+					status: 416,
+					headers: {
+						"Content-Range": `bytes */${head.size}`,
+					},
+				});
+			}
+			throw error;
+		}
+
+		if (object === null) {
+			return new Response("Object Not Found", { status: 404 });
+		}
+
+		const headers = new Headers();
+		object.writeHttpMetadata(headers);
+		headers.set("etag", object.httpEtag);
+		headers.set("Accept-Ranges", "bytes");
+
+		const range = object.range;
+		if (
+			range &&
+			"offset" in range &&
+			typeof range.offset === "number" &&
+			typeof range.length === "number" &&
+			range.length > 0 &&
+			range.length < object.size
+		) {
+			const end = range.offset + range.length - 1;
+			headers.set("Content-Range", `bytes ${range.offset}-${end}/${object.size}`);
+			return new Response(object.body, { status: 206, headers });
+		}
+
+		return new Response(object.body, { headers });
+	},
+} satisfies ExportedHandler<Env>;
+```
+
 ## Notes
 
+- Source: https://developers.cloudflare.com/r2/api/workers/workers-api-usage/ (cloudflare-docs production `9849621`, retrieved 2026-12-10). The official page now shows `cf` first (`cf init`, `bindings.r2()` in `cloudflare.config.ts`) and has a Handle range requests section; the official full-operations example still has no authorization check and its range handling is separate from the example above.
+- In `cloudflare.config.ts`, omitting `name` in `bindings.r2()` lets `cf deploy` provision a bucket on first deploy; pass `{ name: "<YOUR_BUCKET_NAME>" }` to bind an existing bucket. `cf dev` and `wrangler dev` run against local storage by default; set `dev: { remote: true }` on `bindings.r2()` (or `"remote": true` in Wrangler) to use a real bucket.
 - Adapted from the official docs: the official Worker example never calls `authorizeRequest`, so it serves the bucket unauthenticated. The `fetch` handler above calls it before the `switch` and returns 403 on denial (the authorization block must be included in the same Worker).
 - Corrected from the official docs: the official example returns "Put successfully" even when a conditional `put()` returned `null` (precondition failed, nothing stored); it now returns 412.
 - Corrected from the official docs: the official example returns 200 for range requests and 412 for every bodyless `get()` result. Range requests now return 206 with `Content-Range`. The 304/412 choice follows RFC 9110 evaluation order: failed `If-Match` / `If-Unmodified-Since` return 412 and take precedence; only failed `If-None-Match` / `If-Modified-Since` (GET/HEAD) return 304; any other bodyless result falls back to 412. A missing object is still 404.

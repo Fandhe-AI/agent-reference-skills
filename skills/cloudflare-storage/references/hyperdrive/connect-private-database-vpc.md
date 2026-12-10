@@ -11,6 +11,16 @@ Connect Hyperdrive to a private database through a TCP VPC Service and Cloudflar
 Create a TCP VPC Service (set `--app-protocol` to `postgresql` or `mysql`):
 
 ```sh
+cf workers-vpc services create \
+  --name my-postgres-db \
+  --type tcp \
+  --tcp-port 5432 \
+  --app-protocol postgresql \
+  --host-network-tunnel-id <YOUR_TUNNEL_ID> \
+  --host-ipv4 <YOUR_DATABASE_IP>
+```
+
+```sh
 npx wrangler vpc service create my-postgres-db \
   --type tcp \
   --tcp-port 5432 \
@@ -91,6 +101,7 @@ Binding and Worker config:
 
 ## Notes
 
+- Source: https://developers.cloudflare.com/hyperdrive/configuration/connect-to-private-database-vpc/ (cloudflare-docs production `9849621`, retrieved 2026-12-10).
 - Flow: Worker -> Hyperdrive -> VPC Service -> Cloudflare Tunnel (`cloudflared` in the private network) -> private database.
 - Prerequisites: a database configured for TLS/SSL, a Cloudflare Tunnel in a network that can reach it, and the **Connectivity Directory Admin** role.
 - Workers VPC defaults to `verify_full` (certificate chain and hostname). Corrected from the official docs: the official page says Hyperdrive "does not verify the origin server certificate by default", but the TLS pages ([tls-ssl-certificates](./tls-ssl-certificates.md), [supported-databases-and-features](./supported-databases-and-features.md)) state the Hyperdrive default `require`/`REQUIRED` validates the server certificate against WebPKI (without CA pinning or hostname checks). Workers VPC trusts only publicly trusted certificates and Cloudflare Origin CA certificates; uploading a custom CA is not supported yet. Adapted from the official docs: the official page suggests `verify_ca` for self-signed certificates, but `verify_ca` skips only the hostname check and still validates the chain, so with no custom CA trusted it cannot accept an arbitrary self-signed or private-CA certificate. Use `verify_ca` only when the chain is publicly trusted or Origin CA but the hostname does not match; for self-signed or private-CA certificates the remaining option is `disabled` (development/testing only, no certificate verification). Custom CA upload with `--ca-certificate-id` is documented in [tls-ssl-certificates](./tls-ssl-certificates.md) for Hyperdrive's own origin connection, not for Workers VPC Services. Use `wrangler vpc service update` to change an existing service.

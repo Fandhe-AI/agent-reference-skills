@@ -4,7 +4,7 @@ source: https://developers.cloudflare.com/workers/wrangler/commands/hyperdrive/
 
 # Hyperdrive
 
-Copy-paste `wrangler hyperdrive ...` commands for creating, inspecting, updating, and deleting Hyperdrive configurations, plus local development. For the full flag tables see [wrangler-commands.md](../references/hyperdrive/wrangler-commands.md). Installing Wrangler, logging in, `dev`, and `deploy` belong to the cloudflare-wrangler skill.
+Copy-paste `wrangler hyperdrive ...` commands for creating, inspecting, updating, and deleting Hyperdrive configurations, plus local development. For the full flag tables see [cli-commands.md](../references/hyperdrive/cli-commands.md). Installing Wrangler, logging in, `dev`, and `deploy` belong to the cloudflare-wrangler skill.
 
 ## Create a Hyperdrive configuration (PostgreSQL)
 

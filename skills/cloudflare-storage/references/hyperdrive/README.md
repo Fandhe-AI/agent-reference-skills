@@ -28,4 +28,4 @@
 | release-notes | Hyperdrive changelog | [release-notes.md](./release-notes.md) |
 | faq | Connectivity, caching, pricing FAQ | [faq.md](./faq.md) |
 | supported-databases-and-features | Engines, TLS modes, auth, unsupported features | [supported-databases-and-features.md](./supported-databases-and-features.md) |
-| wrangler-commands | wrangler hyperdrive commands and flags | [wrangler-commands.md](./wrangler-commands.md) |
+| cli-commands | cf hyperdrive and wrangler hyperdrive commands and flags | [cli-commands.md](./cli-commands.md) |

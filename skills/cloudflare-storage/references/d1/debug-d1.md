@@ -25,16 +25,10 @@ try {
 }
 ```
 
-Bound the wait on a D1 call (the binding has no timeout option or `AbortSignal`):
+View a stream of live logs from your Worker with the Cloudflare CLI (requires Workers Logs enabled via `observability: { enabled: true }` in `cloudflare.config.ts`, and deployed):
 
-```js
-const timeout = new Promise((_, reject) =>
-  setTimeout(() => reject(new Error('D1 call timed out')), 5000)
-);
-const result = await Promise.race([
-  db.prepare('SELECT 1').first(),
-  timeout,
-]);
+```sh
+cf observability tail --worker <WORKER_NAME>
 ```
 
 ## Options / Props
@@ -63,7 +57,7 @@ Specific `D1_ERROR` types:
 | `Replica disconnected from primary.` | Network error between the read replica and its primary. | Retry (see the retry note). |
 | `Internal error in D1 DB storage caused object to be reset.` | An error caused the database to restart. | Retry the operation. |
 | `Cannot resolve D1 DB due to transient issue on remote node.` | The query cannot reach the Durable Object containing the database. | Retry (see the retry note). |
-| `Can't read from request stream because client disconnected.` | The connection was closed before the query was fully executed. | App action: Retry and keep the connection open. |
+| `Can't read from request stream because client disconnected.` | The client disconnected while D1 read the request body. | App action: Keep the connection open when sending the request. Before retrying, check whether you can safely repeat the operation. |
 | `D1 DB storage operation exceeded timeout which caused object to be reset.` | A query is writing a large amount of data (e.g. GBs) and taking too long. | App action: Optimize queries, spread load over time, or shard. |
 | `D1 DB is overloaded. Requests queued for too long.` | Requests queued too long (too many, or slow ones). | App action: Optimize queries, spread load over time, or shard. |
 | `D1 DB is overloaded. Too many requests queued.` | The request queue is too long. | App action: Optimize queries, spread load over time, or shard. |
@@ -77,9 +71,9 @@ Specific `D1_ERROR` types:
 - Retrying is only safe if the query is idempotent (read-only queries, `CREATE TABLE IF NOT EXISTS`); consider application-level checks.
 - Automatic retries: D1 retries read-only queries (only those containing `SELECT`, `EXPLAIN`, `WITH`) up to two times on retryable errors. Any retry that causes a write is rolled back, so retries are free of side effects.
 - Before `wrangler` 3.1.1, D1 JavaScript errors used the `cause` property; on older versions log `error?.cause?.message`.
-- Binding calls (`run()`, `all()`, `first()`, `batch()`) do not accept timeouts; a call blocks until completion, an internal limit, or Worker termination. `Promise.race` only bounds the wait and does not cancel the query: a write that loses the race may still commit, so confirm the outcome before retrying.
-- When reporting issues include the database ID (`wrangler d1 list`), the query (redact PII), the Worker code with `bind()` calls, and the full error text including `error.cause.message`.
-- Source: https://developers.cloudflare.com/d1/observability/debug-d1/ (production `34d908a`, fetched 2026-11-14)
+- The D1 binding does not accept a per-query timeout or `AbortSignal`. If your application times out waiting for a write, do not assume D1 rolled it back; only retry the write if you can safely repeat it (see `retry-queries.md`, Timeouts, aborts, and idempotent writes). Earlier versions of this page showed a `Promise.race` timer; it was removed upstream.
+- When reporting issues include the database ID (`cf d1 list` or `wrangler d1 list`), the query (redact PII), the Worker code with `bind()` calls, and the full error text including `error.cause.message`.
+- Source: https://developers.cloudflare.com/d1/observability/debug-d1/ (cloudflare-docs production `9849621`, retrieved 2026-12-10; previously `34d908a`, 2026-11-14)
 
 ### API error codes
 
@@ -87,11 +81,11 @@ In addition to the `D1_ERROR` constants in the error list above, D1 returns nume
 
 | Code | Name | Common cause | Recommended action |
 | --- | --- | --- | --- |
-| 7403 | Service authorization failure | The API token or Wrangler OAuth session does not have sufficient scope for the operation. | Verify the token has the required permission for the endpoint. Run `wrangler login` to refresh the Wrangler OAuth session. |
-| 7404 | Database not found | The database UUID does not exist in the account, or the binding is misconfigured. | Confirm the `database_id` in your `wrangler.toml` matches the database UUID shown in the Cloudflare dashboard. |
+| 7403 | Service authorization failure | The API token or CLI OAuth session does not have sufficient scope for the operation. | Verify the token has the required permission for the endpoint. Run `cf auth login` or `wrangler login` to refresh your OAuth session. |
+| 7404 | Database not found | The database UUID does not exist in the account, or the binding is misconfigured. | Confirm the database ID in `cloudflare.config.ts` or your Wrangler configuration file matches the database UUID shown in the Cloudflare dashboard. |
 | 7406 | Limit exceeded | The account has reached the maximum number of D1 databases allowed on its plan. | Review your current limits (`limits.md`). Enterprise accounts with a custom database limit should contact Cloudflare support if the limit is not reflected. |
 | 7429 | DB overloaded | Too many concurrent requests are queued, or queued requests are taking too long to complete. | Retry with exponential backoff and jitter. If the error recurs while SQL execution time (`queryBatchTimeMs`) is fast and your workload is low, check the [Cloudflare System Status](https://www.cloudflarestatus.com/) page. |
-| 7500 | Internal error | A platform-side storage event made the database temporarily unavailable. | Check the [Cloudflare System Status](https://www.cloudflarestatus.com/) page. Retry with exponential backoff. If the database remains unavailable after the incident resolves, contact Cloudflare support. |
+| 7500 | D1 error | Can report a platform failure or a SQLite error, such as `SQLITE_AUTH` for a disallowed `PRAGMA`. | Inspect the full error message. Fix SQL or permission errors before retrying. For a transient platform failure, check [Cloudflare System Status](https://www.cloudflarestatus.com/) and retry with exponential backoff. Contact Cloudflare support if the database remains unavailable after the incident is resolved. |
 | 10000 | Authentication error | The API token does not have the required scope for the endpoint. | Check the required permission for the endpoint in the D1 API reference and create a token with the correct scope. Refer to "Error 10000 and token permissions" below. |
 
 #### Error 7429 and analytics

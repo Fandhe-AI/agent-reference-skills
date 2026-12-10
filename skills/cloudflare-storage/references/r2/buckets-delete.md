@@ -39,8 +39,32 @@ curl -X DELETE "https://api.cloudflare.com/client/v4/accounts/<ACCOUNT_ID>/r2/bu
   -H "cf-r2-jurisdiction: eu"
 ```
 
+Cloudflare CLI (`cf`): empty a bucket with a lifecycle rule or a background delete job, then delete it:
+
+```sh
+cf r2 buckets lifecycle get <BUCKET_NAME> > lifecycle.json
+```
+
+```sh
+cf r2 buckets lifecycle replace <BUCKET_NAME> \
+  --rules '[{"id":"expire-all","enabled":true,"conditions":{"prefix":""},"deleteObjectsTransition":{"condition":{"type":"Age","maxAge":86400}}}]'
+```
+
+```sh
+cf r2 buckets lifecycle replace <BUCKET_NAME> --rules '[]'
+```
+
+```sh
+cf r2 buckets jobs create <BUCKET_NAME> --job-type prefixDelete --prefix ""
+```
+
+```sh
+cf r2 buckets delete <BUCKET_NAME>
+```
+
 ## Notes
 
+- Source: https://developers.cloudflare.com/r2/buckets/delete-buckets/ (cloudflare-docs production `9849621`, retrieved 2026-12-10). `cf r2 buckets lifecycle replace` replaces the bucket's full lifecycle configuration: save existing rules first (restore with `--body "$(cat lifecycle.json)"`). Before a delete job, remove event notifications (the API rejects the request with HTTP `409` while they exist) and abort active multipart uploads (a job that completes synchronously does not abort them). Poll a job with `cf r2 buckets jobs get`.
 - Emptying is irreversible. Dashboard: bucket **Settings** tab, **Empty Bucket** section, **Empty**; large buckets are emptied in the background with progress shown.
 - Alternative: lifecycle rule with no prefix filter and 1-day expiration; objects are typically removed within 24 hours (large buckets may take longer). Remove the rule as soon as the bucket is empty, because objects uploaded while it is active also expire.
 - Other approaches: script that lists and deletes in batches using the S3 API or Workers API, or rclone.

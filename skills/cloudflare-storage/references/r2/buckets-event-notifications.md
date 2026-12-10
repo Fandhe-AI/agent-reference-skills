@@ -45,6 +45,23 @@ Message body:
 }
 ```
 
+Cloudflare CLI (`cf`): find the queue ID with `cf queues list`, then add rules:
+
+```sh
+cf auth login
+cf r2 buckets event-notifications create <QUEUE_ID> \
+  --bucket-name <BUCKET_NAME> \
+  --rules '[{"actions":["PutObject","CopyObject","CompleteMultipartUpload"]}]'
+```
+
+Filter by prefix and/or suffix inside each rule object:
+
+```sh
+cf r2 buckets event-notifications create <QUEUE_ID> \
+  --bucket-name <BUCKET_NAME> \
+  --rules '[{"actions":["PutObject","CopyObject","CompleteMultipartUpload"],"prefix":"<PREFIX_VALUE>","suffix":"<SUFFIX_VALUE>"}]'
+```
+
 ## Options / Props
 
 Event types:
@@ -72,6 +89,7 @@ Message properties:
 
 ## Notes
 
+- Source: https://developers.cloudflare.com/r2/buckets/event-notifications/ (cloudflare-docs production `9849621`, retrieved 2026-12-10). Official pages now show `cf` next to Wrangler (`wrangler r2 bucket notification create ... --queue <QUEUE_NAME>`); `cf` takes the queue ID and a JSON `--rules` array (or `--rules "$(cat rules.json)"`).
 - Prerequisites: an existing bucket, an existing queue, and a consumer Worker or HTTP pull enabled on the queue. Dashboard: bucket **Settings** > **Event notifications** > **Add notification**.
 - Up to 100 event notification rules per bucket. Rules without prefix/suffix apply to all objects.
 - Queues per-queue throughput is 5,000 messages per second; split rules across multiple queues beyond that.

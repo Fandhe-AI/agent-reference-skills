@@ -106,5 +106,5 @@ npx wrangler d1 delete prod-d1-tutorial
 
 - [Overview](./overview.md)
 - [Workers Binding API](./worker-binding-api.md)
-- [Wrangler commands](./wrangler-commands.md)
+- [CLI commands](./cli-commands.md)
 - [Local development](./local-development.md)

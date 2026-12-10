@@ -77,6 +77,7 @@ npx wrangler r2 bucket notification create example-upload-bucket --event-type ob
 
 ## Notes
 
+- Source: https://developers.cloudflare.com/r2/tutorials/upload-logs-event-notifications/ (cloudflare-docs production `9849621`, retrieved 2026-12-10). The tutorial now offers a Cloudflare CLI (`cf`) path next to Wrangler: `cf auth login`, `cf r2 buckets create --name example-upload-bucket`, `cf r2 buckets create --name example-log-sink-bucket`, `cf queues create --queue-name example-event-notification-queue` (save the returned `queue_id`), `cf init consumer-worker`, and `cf r2 buckets event-notifications create <QUEUE_ID> --bucket-name <BUCKET_NAME> --rules '[{"actions":["PutObject","CopyObject","CompleteMultipartUpload"]}]'`. The Wrangler commands in this sample remain valid.
 - Adapted from the official docs: the official key is the millisecond timestamp only; consumers invoked in the same millisecond would write the same key and the later `put` would overwrite the earlier batch's log. A random UUID suffix keeps keys unique.
 - Deploy the consumer Worker (`npx wrangler deploy`) before enabling notifications. Queues is covered by the cloudflare-stateful skill (https://developers.cloudflare.com/queues/).
 - The consumer Worker has only a `queue` handler (no `fetch`). Test by uploading an object to `example-upload-bucket` and checking `example-log-sink-bucket`.

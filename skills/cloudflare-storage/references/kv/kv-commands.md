@@ -2,9 +2,9 @@
 source: https://developers.cloudflare.com/kv/reference/kv-commands/
 ---
 
-# Wrangler KV commands
+# KV CLI commands
 
-Manage Workers KV namespaces, keys, and bulk operations with `wrangler kv ...`.
+Manage Workers KV namespaces, keys, and bulk operations with the Cloudflare CLI (`cf kv ...`) or Wrangler (`wrangler kv ...`).
 
 ## Signature / Usage
 
@@ -31,6 +31,30 @@ Instant namespace (private beta; `--x-mode instant` is an alias):
 
 ```sh
 npx wrangler@latest kv namespace create APP_CONFIG --experimental-mode instant
+```
+
+### Cloudflare CLI (`cf`)
+
+```sh
+cf kv namespaces create [options]
+cf kv namespaces list [options]
+cf kv namespaces get <namespace-id>
+cf kv namespaces update <namespace-id> [options]
+cf kv namespaces delete <namespace-id>
+cf kv keys put <key-name> [options]
+cf kv keys list [options]
+cf kv keys get <key-name> [options]
+cf kv keys delete <key-name> [options]
+cf kv keys bulk-get [options]
+cf kv keys bulk-put [options]
+cf kv keys bulk-delete [options]
+cf kv metadata get <key-name> [options]
+```
+
+KV Instant namespace (private beta) with `cf`:
+
+```sh
+cf kv namespaces create --title APP_CONFIG --namespace-mode instant
 ```
 
 ## Options / Props
@@ -164,8 +188,29 @@ Global flags (all commands):
 | --install-skills | boolean | Install Cloudflare skills for detected AI coding agents before running the command (default: false) |
 | --profile | string | Use a specific auth profile |
 
+### `cf` options
+
+`cf kv` commands act on remote namespaces by default and identify the namespace with `--namespace-id` (there is no `--binding` shortcut). Pass `--local` on `cf kv keys` commands to target local development state (`cf kv metadata get` targets the remote API). Every command accepts `--dry-run` (boolean, default false: validate and show what would happen without executing); commands that take a request body also accept `--body` (string, raw JSON request body that bypasses individual flags).
+
+| Command | Flags |
+|---------|-------|
+| `kv namespaces create` | `--title` (required), `--jurisdiction` (`eu` \| `fedramp` \| `us`, creation time only), `--namespace-mode` (`instant`) |
+| `kv namespaces list` | `--page`, `--per-page`, `--order` (`id` \| `title`), `--direction` (`asc` \| `desc`) |
+| `kv namespaces get <namespace-id>` | none |
+| `kv namespaces update <namespace-id>` | `--title` (required) |
+| `kv namespaces delete <namespace-id>` | `--force` (default false) |
+| `kv keys put <key-name>` | `--namespace-id` (required), `--expiration`, `--expiration-ttl` (at least 60; takes precedence over `--expiration`), `--file`, `--metadata` |
+| `kv keys list` | `--namespace-id` (required), `--limit`, `--prefix`, `--cursor` |
+| `kv keys get <key-name>` | `--namespace-id` (required), `--text` (default false) |
+| `kv keys delete <key-name>` | `--namespace-id` (required), `--force` (default false) |
+| `kv keys bulk-get` | `--namespace-id` (required), `--keys` (required), `--type` (`text` \| `json`, default `text`), `--with-metadata` (default false) |
+| `kv keys bulk-put` | `--namespace-id` (required); up to 10,000 pairs per request, 100 MB maximum, JSON array via `--body` |
+| `kv keys bulk-delete` | `--namespace-id` (required), `--force` (default false) |
+| `kv metadata get <key-name>` | `--namespace-id` (required) |
+
 ## Notes
 
+- Source: https://developers.cloudflare.com/kv/reference/kv-commands/ (cloudflare-docs production `9849621`, retrieved 2026-12-10). The page was renamed from "Wrangler KV commands" to "KV CLI commands" and now documents `cf kv` alongside Wrangler.
 - Corrected from the official docs: the official global-flags block writes the aliases as `--v`, `--c` and `--e`; the real Wrangler short aliases are single-dash `-v`, `-c` and `-e`.
 - Deprecation: since Wrangler 3.60.0 the `kv ...` syntax is supported; the older `kv:...` syntax (versions below 3.60.0) is deprecated and will be removed in a future major version.
 

@@ -13,7 +13,7 @@
 | KV namespaces | kv_namespaces config fields and dashboard binding | [kv-namespaces.md](./kv-namespaces.md) |
 | Getting started | Create a namespace, bind, read/write, deploy | [get-started.md](./get-started.md) |
 | Environments | Per-environment KV namespaces with the same binding name | [environments.md](./environments.md) |
-| Wrangler KV commands | wrangler kv namespace / key / bulk commands and flags | [kv-commands.md](./kv-commands.md) |
+| KV CLI commands | cf kv and wrangler kv namespace / key / bulk commands and flags | [kv-commands.md](./kv-commands.md) |
 | Data location | Jurisdiction-restricted namespaces (eu, fedramp, us) | [data-location.md](./data-location.md) |
 | Data security | Encryption at rest and in transit | [data-security.md](./data-security.md) |
 | Limits | Free/Paid and KV Instant account and namespace limits | [limits.md](./limits.md) |

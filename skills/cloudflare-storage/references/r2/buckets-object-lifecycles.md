@@ -114,8 +114,18 @@ await client.send(new GetBucketLifecycleConfigurationCommand({ Bucket: "bucketNa
 await client.send(new DeleteBucketLifecycleCommand({ Bucket: "bucketName" }));
 ```
 
+Cloudflare CLI (`cf`):
+
+```sh
+cf auth login
+cf r2 buckets lifecycle replace <BUCKET_NAME> --body "$(cat '<FILE_PATH>')"
+cf r2 buckets lifecycle get <BUCKET_NAME>
+cf r2 buckets lifecycle replace <BUCKET_NAME> --rules '[]'
+```
+
 ## Notes
 
+- Source: https://developers.cloudflare.com/r2/buckets/object-lifecycles/ (cloudflare-docs production `9849621`, retrieved 2026-12-10). The JSON file uses the request body format of the put object lifecycle configuration API. `cf r2 buckets lifecycle replace` replaces the whole configuration: to remove one rule, omit it from the file and re-apply; to remove all rules pass an empty rules array (`--rules '[]'`).
 - Objects are typically removed within 24 hours of the `x-amz-expiration` value. Newly uploaded objects reflect new rules immediately; existing objects may be delayed (typically within 24 hours, longer for large buckets).
 - A deleted object is no longer billable. Buckets have a default rule that expires multipart uploads seven days after initiation.
 - Transitioning from Standard to Infrequent Access incurs a Class A operation. If rules conflict within a 24-hour period, expiration takes precedence over storage class transition.

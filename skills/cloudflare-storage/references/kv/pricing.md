@@ -25,7 +25,7 @@ Workers KV is included in both the Free and Paid Workers plans.
 - Pricing for read, write, and delete is per key. Bulk read operations are billed by the number of keys read.
 - Additional namespaces: 1,050 namespaces for a full billing month cost `(1,050 - 1,000) × $0.10 = $5.00`. Operation and storage charges apply separately.
 - REST API bulk writes: each key-value pair in the `PUT` request counts as one write (5,000 keys = 5,000 `PUT` calls in a Worker).
-- Operations via the dashboard or Wrangler (writes, deletes, lists) count as billable usage.
+- Operations via the dashboard, the Cloudflare CLI (`cf`), or Wrangler (writes, deletes, lists) count as billable usage.
 - No data transfer / egress charge.
 - All operations incur charges, including fetches for non-existent keys (`null` in the Workers API, `HTTP 404` in the REST API).
 - Key expirations are not billable operations (stated in the FAQ).

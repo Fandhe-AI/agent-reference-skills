@@ -42,8 +42,18 @@ curl -X PUT "https://api.cloudflare.com/client/v4/accounts/<ACCOUNT_ID>/r2/bucke
     }'
 ```
 
+Cloudflare CLI (`cf`):
+
+```sh
+cf auth login
+cf r2 buckets locks replace <BUCKET_NAME> --body "$(cat '<FILE_PATH>')"
+cf r2 buckets locks get <BUCKET_NAME>
+cf r2 buckets locks delete <BUCKET_NAME>
+```
+
 ## Notes
 
+- Source: https://developers.cloudflare.com/r2/buckets/bucket-locks/ (cloudflare-docs production `9849621`, retrieved 2026-12-10). Official pages now show `cf` next to Wrangler. `cf r2 buckets locks replace` applies the whole bucket lock configuration from a JSON file; to remove a specific rule, omit it from the file and re-apply. For jurisdictional buckets pass `--cf-r2-jurisdiction <JURISDICTION>` (`cf`) or `--jurisdiction <JURISDICTION>` (Wrangler).
 - Up to 1,000 rules per bucket lock configuration. Each rule specifies a prefix and how long objects are locked: a specific duration (e.g. 90 days), until a certain date, or indefinitely. If multiple rules apply to the same object, the strictest (longest) retention wins.
 - The `lock set --file` JSON uses the request body format of the put bucket lock configuration API. API tokens need permissions to edit R2 bucket configuration. To remove rules via API, exclude them from the updated configuration and PUT it again.
 - Jurisdictional buckets need a `cf-r2-jurisdiction` request header (e.g. `cf-r2-jurisdiction: eu`).
