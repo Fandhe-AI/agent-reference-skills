@@ -155,14 +155,7 @@ R8 is enabled by default when you build a release APK or AAB. The `--[no-]shrink
 
 ### Enable multidex support
 
-Android's dex limit is 64k methods when targeting a minimum API of 20 or below. The Flutter tool detects multidex build errors and asks before changing your Android project; opting in makes Flutter depend on `androidx.multidex:multidex` and use a generated `FlutterMultiDexApplication`. From the command line run `flutter run --debug`, select an Android device, and enter `y` when prompted. For manual support, a multidex keep file must include:
-
-```plaintext
-io/flutter/embedding/engine/loader/FlutterLoader.class
-io/flutter/util/PathUtils.class
-```
-
-Also include any other classes used in app startup.
+Multidex support is built natively into Android API 21 and later. Because Flutter's supported deployment platforms require Android API 24 or later, Flutter apps don't need manual multidex configuration. To learn how Android handles multidex on older API levels, consult the official Android documentation (`developer.android.com/studio/build/multidex`).
 
 ### Review the app manifest
 
@@ -250,17 +243,18 @@ Three dot-separated numbers followed by an optional build number after `+`. Over
 apkanalyzer files list some-flutter-app.apk | grep flutter.so | wc -l
 ```
 
-Secondary check: `apkanalyzer manifest print some-flutter-app.apk | grep flutterEmbedding -C 2` shows `android:name="flutterEmbedding"` with value `1` or `2` (not recommended; Flutter 3.22 removed the ability of v1 embedder apps to build).
+Secondary check: `apkanalyzer manifest print some-flutter-app.apk | grep flutterEmbedding -C 2` shows `android:name="flutterEmbedding"` with `android:value="2"` (Flutter's v2 Android embedding; Flutter 3.22 removed support for building apps with the legacy v1 embedder, which previously used `1`). Not recommended as a primary check.
 
 ## Notes
 
 - The official Android deployment page states the bundle path as `app.aab`, but the actual release output (as also given in the official CD and deferred-components pages) is `build/app/outputs/bundle/release/app-release.aab`.
 - Keep the keystore file and `key.properties` private; don't check them into public source control. The Windows path to `keystore.jks` must be specified with double backslashes (`\\`).
-- `keytool` is part of Java installed with Android Studio; run `flutter doctor -v` and locate the path after 'Java binary at:'. `-storetype JKS` is only required for Java 9 or newer (the default keystore type became PKS12 as of Java 9).
+- `keytool` is part of Java installed with Android Studio; run `flutter doctor -v` and locate the path after 'Java binary at:'. the `-storetype JKS` flag specifies the `JKS` keystore format instead of the default `PKCS12` format used since Java 9 (such as JDK 17 and JDK 21).
 - You might need to run `flutter clean` after changing the Gradle file so cached builds don't affect signing.
 - The `--[no-]shrink` flag has no effect; code shrinking is always enabled in release builds. Obfuscation and minification can considerably extend compile time.
-- Multidex support is natively included when targeting Android SDK 21 or later.
+- Multidex support is natively included when targeting Android SDK 21 or later; the 2026-12 docs dropped the old manual multidex instructions (multidex keep file, `FlutterMultiDexApplication` opt-in prompt) because Flutter requires API 24 or later.
 - Migration (Flutter 3.44): to use Android Gradle Plugin 9 and later, apps that use the `kotlin-android` plugin (Kotlin Gradle Plugin) must migrate to built-in Kotlin; Flutter 3.44 added temporary legacy support with `android.builtInKotlin=false` and Flutter 3.47 added support for `android.builtInKotlin=true`. See the built-in Kotlin migration guide for app developers.
+- Source: https://docs.flutter.dev/deployment/android (flutter/website `0a81940`, fetched 2026-12-10).
 - This page is the Flutter build/release procedure; Gradle build scripts and Play Store publishing are covered by android-build-gradle and related android-* skills.
 
 ## Related

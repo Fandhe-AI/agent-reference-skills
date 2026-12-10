@@ -30,7 +30,8 @@ For the native interop option, the page says to set these in the `@ConfigurePige
 - Multiple Flutter engines with native interop: `<MyApi>.createWithNativeInteropApi()` binds to the most recently registered host instance for a given `name` rather than the calling `FlutterEngine` (Flutter issue 195877). Don't register multiple engines under the same `name` before each earlier engine initializes its Dart API client.
 - Examples named on the page: Pigeon with native interop, Pigeon with platform channels (the `pigeon` package `example/`), and the `shared_preferences` plugin. Guides: `native_interop_guide.md` and `native_interop_migration_guide.md` in `flutter/packages` `packages/pigeon`.
 - The page contains no code block; the snippet above is taken verbatim from its prose, and the options are the ones the page lists.
-- Source: https://docs.flutter.dev/interop/pigeon (flutter/website `acea420`, fetched 2026-11-14).
+- The page now also embeds a video walkthrough, "Flutter interop with Pigeon FFI" (https://www.youtube.com/watch?v=GHH5DHmg_gE), for building a plugin with Pigeon and native interop.
+- Source: https://docs.flutter.dev/interop/pigeon (flutter/website `0a81940`, fetched 2026-12-10).
 
 ## Related
 

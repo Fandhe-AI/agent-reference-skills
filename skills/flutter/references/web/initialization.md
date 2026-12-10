@@ -145,7 +145,9 @@ _flutter.loader.load({
 
 - Warning "Local variable for "serviceWorkerVersion" is deprecated. Use "{{flutter_service_worker_version}}" template token instead.": delete `var serviceWorkerVersion = null;` from `web/index.html`.
 - Warning "FlutterLoader.loadEntrypoint is deprecated. Use FlutterLoader.load instead.": occurs when an older `web/index.html` uses `_flutter.loader.loadEntrypoint()`. With default initialization, replace the legacy script block with `<script src="flutter_bootstrap.js" async></script>`; with custom logic, call `_flutter.loader.load()` instead.
+- Since the 2026-12 docs: with `--web-content-hash`, `flutter build web` fails if a custom `web/index.html` or `web/flutter_bootstrap.js` hardcodes `main.dart.js` or calls the deprecated `FlutterLoader.loadEntrypoint()`. A custom `web/index.html` must load `flutter_bootstrap.js`, or inline `{{flutter_bootstrap_js}}` or `{{flutter_build_config}}`; a custom `web/flutter_bootstrap.js` must include `{{flutter_build_config}}` and call `_flutter.loader.load()`.
 - This is the Flutter web loader (`_flutter.loader`), unrelated to Next.js / React bootstrapping (nextjs-app, react skills).
+- Source: https://docs.flutter.dev/platform-integration/web/initialization (flutter/website `0a81940`, fetched 2026-12-10).
 
 ## Related
 

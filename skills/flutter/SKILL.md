@@ -12,11 +12,11 @@ user-invocable: false
 
 ## 対象バージョン
 
-- Flutter 3.50.0 stable / Dart 3.14.0
-- ドキュメント原本: flutter/website（リリースタグなし）を commit [`acea4202cfbaa99aa520a154b34603cd420776ae`](https://github.com/flutter/website/tree/acea4202cfbaa99aa520a154b34603cd420776ae) に pin
-- API リファレンス: [api.flutter.dev](https://api.flutter.dev/)（dartdoc HTML、URL に版なし）。一部ページは 3.47 stable 時点の取得で 3.50 では未再照合（各ページ `## Notes` に記載）
+- Flutter 3.50.2 stable / Dart 3.14.2（2026-12-05、`releases_linux.json` と flutter/flutter タグ `3.50.2` で確認。3.50.0 は 2026-11-11、3.50.1 は 2026-11-20。release notes・What's new の 3.50 ページは 3.50.0 時点のまま）
+- ドキュメント原本: flutter/website（リリースタグなし）を commit [`0a81940b79fd875949ceaee2c3dce47bf7cae2d0`](https://github.com/flutter/website/tree/0a81940b79fd875949ceaee2c3dce47bf7cae2d0)（2026-12-10）に pin。変更のあった `sites/docs` のページだけ再取得し、変更のないページの `source` 注記は旧 pin `acea4202`（2026-11-14）のまま据え置く
+- API リファレンス: [api.flutter.dev](https://api.flutter.dev/)（dartdoc HTML、URL に版なし）。一部ページは 3.47 stable 時点の取得で 3.50 では未再照合（各ページ `## Notes` に記載）。`ChangeNotifier` / `Listenable` / `ValueListenable` / `ValueNotifier` は 3.50 から `package:listen` 定義（`package:flutter/foundation.dart` が再 export、API ページは `package-listen_listen`、旧 `foundation/` URL は 404）
 - `llms.txt` は版数の根拠にしない（更新が遅れる）
-- samples / scripts: 公式 cookbook 由来の samples は DartPad 互換の `package:flutter/material.dart` import を原文どおり残している（3.50 で deprecated だが動作する。`material_ui` 版の経緯は一部サンプルの Notes と `release/material-ui-and-cupertino-ui.md`）。samples は 3.50 の cookbook へ一括再同期していない（未追従）。scripts は `--web-content-hash` を追記済みで、install 手順は 3.50 向けに再確認していない
+- samples / scripts: 公式 cookbook 由来の samples は DartPad 互換の `package:flutter/material.dart` import を原文どおり残している（3.50 で deprecated だが動作する。`material_ui` 版の経緯は一部サンプルの Notes と `release/material-ui-and-cupertino-ui.md`）。samples は 3.50 の cookbook へ一括再同期していない（未追従。新規の Firestore サンプルのみ `material_ui` import）。scripts は `--web-content-hash` を追記済みで、install 手順は 3.50 向けに再確認していない
 - 「Not yet released to stable」の breaking changes は第一級に扱わない。例外は material_ui / cupertino_ui で、3.47 から opt-in 可能、3.50 で `package:flutter/material.dart` / `cupertino.dart` が正式 deprecated（移行は `dart fix --apply --code=migrate_design_widgets`）
 
 ## ディレクトリ構成
@@ -49,9 +49,9 @@ skills/flutter/
       README.md
     ai/                      # GenUI SDK・AI Toolkit・AI 開発ツール・AI best practices（14 ページ）
       README.md
-    release/                 # リリースノート・breaking changes・移行ガイド（29 ページ）
+    release/                 # リリースノート・breaking changes・移行ガイド（31 ページ）
       README.md
-  samples/                   # 動く実例（23 件）
+  samples/                   # 動く実例（24 件）
     README.md
     <use-case>.md
   scripts/                   # 実行可能コマンド集（8 件）
@@ -101,6 +101,6 @@ skills/flutter/
 | DevTools（inspector・CPU・メモリ・ネットワーク）・Widget Previewer を使いたい | tools | [references/tools/README.md](references/tools/README.md) |
 | Flutter Web のビルド・Wasm・content hashing・初期化・埋め込み・本番デプロイを行いたい | web | [references/web/README.md](references/web/README.md) |
 | GenUI SDK・AI Toolkit（LlmChatView）・AI 開発ツール・Firebase AI Logic のベストプラクティスを使いたい | ai | [references/ai/README.md](references/ai/README.md) |
-| 3.50 の breaking changes（7 件）・3.50 / 3.47 の新機能・移行ガイド（material_ui / cupertino_ui 移行含む）を確認したい | release | [references/release/README.md](references/release/README.md) |
+| 3.50 の breaking changes（9 件。Android Gradle Plugin Variant API・Android ビルドツール最低版を含む）・3.50 / 3.47 の新機能・移行ガイド（material_ui / cupertino_ui 移行含む）を確認したい | release | [references/release/README.md](references/release/README.md) |
 | 典型的な使い方を知りたい | samples | [samples/README.md](samples/README.md) |
 | インストール・CLI コマンドを知りたい | scripts | [scripts/README.md](scripts/README.md) |
