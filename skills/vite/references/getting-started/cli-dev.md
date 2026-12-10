@@ -23,11 +23,12 @@ vite [root]
 | `--strictPort` | `boolean` | Exit if specified port is already in use |
 | `--force` | `boolean` | Force the optimizer to ignore the cache and re-bundle |
 | `--experimentalBundle` | `boolean` | Use experimental full bundle mode (this is highly experimental) |
+| `--bypass-lock` | `boolean` | Allow running alongside another Vite process for this project |
 | `-c, --config <file>` | `string` | Use specified config file |
 | `--base <path>` | `string` | Public base path (default: `/`) |
 | `-l, --logLevel <level>` | `string` | info \| warn \| error \| silent |
 | `--clearScreen` | `boolean` | Allow/disable clear screen when logging |
-| `--configLoader <loader>` | `string` | Use `bundle` to bundle the config with Rolldown, or `runner` (experimental) to process it on the fly, or `native` (experimental) to load using the native runtime (default: `bundle`) |
+| `--configLoader <loader>` | `string` | Use `bundle` to bundle the config with Rolldown, or `native` to load using the native runtime (default: `bundle`) |
 | `--profile [name]` | `boolean \| string` | Start built-in Node.js inspector and write the profile to `<name>.cpuprofile` |
 | `-d, --debug [feat]` | `string \| boolean` | Show debug logs |
 | `-f, --filter <filter>` | `string` | Filter debug logs |
@@ -38,7 +39,9 @@ vite [root]
 ## Notes
 
 - `--experimentalBundle` is documented as highly experimental.
-- `--configLoader` values `runner` and `native` are experimental.
+- Process locks: `vite`, `vite build`, and `vite preview` create lock files in the `lock` subdirectory of `cacheDir`. If a lock belongs to another running process with the same command, project root, config file, and mode, Vite exits; pass `--bypass-lock` to run another instance.
+- The documented `--configLoader` values are `bundle` and `native`.
+- Source inconsistency: the Vite 8.4.2 `vite` package (`dist/node/index.d.ts`, `dist/node/chunks/node.js`) still accepts `configLoader: "runner"`, but logs a warning that the `runner` loader is deprecated and will be removed in Vite 9; the docs and `--help` no longer list it.
 
 ## Related
 

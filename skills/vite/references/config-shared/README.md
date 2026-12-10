@@ -7,7 +7,7 @@
 | Conditional / Async Config | The config can export a function to decide options by command or mode. | [conditional-async-config.md](./conditional-async-config.md) |
 | Configuring Vite (vite.config, defineConfig) | Vite automatically resolves a config file named `vite.config.js` in the project root. | [configuring-vite.md](./configuring-vite.md) |
 | css.modules | Configure CSS modules behavior. Options are passed to postcss-modules. | [css-modules-options.md](./css-modules-options.md) |
-| css.postcss / css.preprocessorOptions / css.devSourcemap | PostCSS config, pre-processor options, and dev sourcemaps. | [css-postcss-preprocessor-options.md](./css-postcss-preprocessor-options.md) |
+| css.postcss / css.preprocessorOptions / dev.sourcemap | PostCSS config, pre-processor options, and dev sourcemaps. | [css-postcss-preprocessor-options.md](./css-postcss-preprocessor-options.md) |
 | css.transformer / css.lightningcss | Select the CSS processing engine and configure Lightning CSS. | [css-transformer-lightningcss.md](./css-transformer-lightningcss.md) |
 | define | Global constant replacements. Entries are defined as globals during dev. | [define.md](./define.md) |
 | devtools | Enable Vite DevTools integration for inspecting the dev server and analyzing builds. | [devtools.md](./devtools.md) |

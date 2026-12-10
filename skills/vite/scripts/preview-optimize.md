@@ -47,11 +47,12 @@ vite preview --outDir dist
 | `--strictPort` | Exit if specified port is already in use |
 | `--open [path]` | Open browser on startup |
 | `--outDir <dir>` | Output directory (default: `dist`) |
+| `--bypass-lock` | Allow running alongside another Vite process for this project |
 | `-c, --config <file>` | Use specified config file |
 | `--base <path>` | Public base path (default: `/`) |
 | `-l, --logLevel <level>` | info \| warn \| error \| silent |
 | `--clearScreen` | Allow/disable clear screen when logging |
-| `--configLoader <loader>` | `bundle` (default) / `runner` (experimental) / `native` (experimental) |
+| `--configLoader <loader>` | `bundle` (default) / `native` |
 | `-d, --debug [feat]` | Show debug logs |
 | `-f, --filter <filter>` | Filter debug logs |
 | `-m, --mode <mode>` | Set env mode |
