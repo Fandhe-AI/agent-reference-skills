@@ -126,15 +126,17 @@ npx figma connect preview [files...] [options]
 | `-c, --config <path>` | Path to a figma config file |
 | `--output <format>` | Output format: `table` (default) or `json` |
 | `--inspect` | List the component's properties and variants, including options and defaults, without rendering |
-| `--props <pairs...>` | Render one property combination; unspecified properties use their defaults. Names and values are case-insensitive |
-| `--all` | Render every combination of boolean and variant properties; requires a specific component file |
-| `--unique` | Like `--all` but reports each distinct snippet once with a count (v1.5.3) |
+| `--props <pairs...>` | Render one property combination; unspecified properties use their defaults. Names and values are case-insensitive. Prefix a pair with a type (`BOOLEAN` / `TEXT` / `VARIANT` / `INSTANCE_SWAP`), e.g. `"BOOLEAN:textMsg=false"`, to disambiguate same-named properties; cannot be combined with `--all` |
+| `--all [names...]` | Render every combination of boolean and variant properties; optionally name only the properties to vary (others use their defaults; v2.1.1). Requires a specific component file, placed before `--all` |
+| `--unique [names...]` | Like `--all` but reports each distinct snippet once with a count (v1.5.3); also accepts property names (v2.1.1) |
 | `--max-combinations <number>` | Limit combinations rendered by `--all` or `--unique` (default and maximum: 500) |
+| `--allow-failures` | Exit with code 0 even when snippets fail to render; still exits 1 if a request to Figma fails (v2.2.0) |
 
 ```bash
 npx figma connect preview src/components/Button.figma.ts --inspect
 npx figma connect preview src/components/Button.figma.ts --props Variant=Primary "Has Icon Start=true"
 npx figma connect preview src/components/Button.figma.ts --all --max-combinations 20
+npx figma connect preview src/components/Button.figma.ts --all Size "Has Icon"
 ```
 
 ---
@@ -165,7 +167,9 @@ npx figma connect migrate [options]
 - v2.0.0 (2026-08-18) and later: framework-specific parser files can only be used by `migrate` and `unpublish`; other commands exit with guidance to migrate to template files. Use `npm install --save-dev @figma/code-connect@1` to keep the parser
 - v2.0.2 (2026-10-14): `publish` sends preflight validation failure counts to Figma (set `DO_NOT_TRACK=1` to disable); network failures show the underlying reason (timeout, connection error), and `--verbose` prints the stack trace; `create` always generates a parserless template; `preview --output json` includes each connection's source file; `migrate` leaves existing template files unchanged and reports success when nothing needs migrating
 - v2.1.0 (2026-10-26): the interactive setup wizard was removed; running `figma connect` with no command now shows the available commands. The changelog recommends the `figma-code-connect` skill (included in the Figma plugin for AI coding agents) as its replacement. Parser rejection errors now list matched files that were not recognized as templates (and explain separately when no files matched the configuration), and CLI network requests identify the package and installed version
-- Source for version notes: https://github.com/figma/code-connect/blob/v2.1.0/CHANGELOG.md (fetched 2026-11-14; v2.0.2 entries are in the same file)
+- v2.1.1 (2026-11-20): `preview --all` / `--unique` accept property names to vary (`--all Size "Has Icon"`); parser output is checked with Zod 4 (error messages for invalid parser output changed, and every prop in `templateData.props` must include `args`); the CLI respects `NO_PROXY`; `create` escapes quotes, backslashes, and line breaks in property names and variant options, and keeps `#` that is part of a property name (only the trailing ID is removed).
+- v2.2.0 (2026-12-09): `preview` exits with code 1 if any snippet fails to render (previously only when every snippet failed; use `--allow-failures` to report without failing), lists failed snippets after the successful ones (JSON output keeps its order), rejects `--output` formats other than `table` / `json`, reports an error when a template reads a property or layer the component no longer has, and `--inspect` handles nested component properties and is faster for large libraries. Preview snippets include imports and helper functions. Template types pass TypeScript checking with `skipLibCheck: false`.
+- Source for version notes: https://github.com/figma/code-connect/blob/v2.2.0/CHANGELOG.md (fetched 2026-12-10; v2.0.2 / v2.1.0 entries are in the same file). Flags verified with `figma connect preview --help` on `@figma/code-connect` 2.2.0.
 - v1.5.0: `--delete` for `migrate`, `preview --inspect` / `--props` / `--all` / `--max-combinations`
 
 ## Related

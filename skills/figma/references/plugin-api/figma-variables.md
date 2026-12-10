@@ -60,6 +60,7 @@ const imported = await figma.variables.importVariableByKeyAsync(key);
 
 - Synchronous variants (`getVariableById`, `getLocalVariables`, etc.) are **deprecated**; they throw when `documentAccess: "dynamic-page"` is set.
 - Passing `null` as the `variable` argument to binding helpers **unbinds** the field.
+- Update 143 (2026-11-18): `setBoundVariableForEffect` and `setBoundVariableForLayoutGrid` with `null` clear only the specified field's binding and keep bindings on the other fields of that effect or layout grid (previously all bindings on it were cleared). Source: https://developers.figma.com/docs/plugins/updates/ (fetched 2026-12-10)
 - `VariableResolvedDataType` values: `'BOOLEAN'`, `'COLOR'`, `'EASING'`, `'FLOAT'`, `'STRING'`, `'TIMING'`. Easing variables use `MotionEasing` values; timing variables use numbers of seconds (Update 133).
 - Composed color variables (Update 139): `VariableComposedColor` (a `color` plus a separately authored `opacity`, where the color, the opacity, or both are `VariableAlias`) can be read and set as a variable value. The `COLOR_OPACITY` `VariableScope` limits float variables to color opacity pickers (`OPACITY` is layer opacity).
 

@@ -172,6 +172,11 @@ const raw = node.getPluginData('key')
 - Source: https://developers.figma.com/docs/plugins/api/properties/nodes-transformorigin/ (fetched 2026-11-14)
 - Source: https://developers.figma.com/docs/plugins/api/Motion/ (fetched 2026-11-14)
 
+### Shader properties
+
+- Shader `properties` (Effect / Paint): animated properties are omitted when reading and are read through `manualKeyframeTracks`; on writes, omitted static properties reset to their author-defined defaults, while omitted animated properties keep their keyframe bindings for the same shader at the same array index (use `removeManualKeyframeTrack` to remove a track).
+- Source: https://www.npmjs.com/package/@figma/plugin-typings/v/1.143.0 (`plugin-api.d.ts` doc comments, fetched 2026-12-10)
+
 ## Related
 
 - [FrameNode](./node-frame.md)

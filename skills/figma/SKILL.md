@@ -9,7 +9,7 @@ description: >
 user-invocable: false
 ---
 
-対象: developers.figma.com（2026-11-14 取得。一部ページは 2026-10-17 取得のまま）/ Code Connect CLI `@figma/code-connect` v2.1.0 / Plugin API typings `@figma/plugin-typings` v1.142.0（npm latest。docs は Update 142 まで記載し、3D transform は beta で typings 1.142.0 に未収録）/ REST API OpenAPI `figma/rest-api-spec` v0.44.0（npm の `@figma/rest-api-spec` は 0.47.0 だが未照合のため pin は据え置き）
+対象: developers.figma.com（2026-12-10 再確認。plugins/updates は Update 143、REST changelog は 2026-10-22 まで。一部ページは 2026-11-14 / 2026-10-17 取得のまま）/ Code Connect CLI `@figma/code-connect` v2.2.0（2026-12-09、`figma connect preview --help` 実測）/ Plugin API typings `@figma/plugin-typings` v1.143.0（npm latest。Update 142 の 3D transform（beta）の型を収録）/ REST API OpenAPI `@figma/rest-api-spec` v0.47.0（npm latest、0.44.0 との差分は SLOT 型・`fontVariantPosition`・チーム系型で、teams ページの `org_discoverability`（hidden / discoverable）は openapi.yaml と一致を確認。他の teams / duplicate の項目は未照合）
 
 ## ディレクトリ構成
 
