@@ -6,13 +6,14 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions/bigquerycontinu
 
 ## Signature / Usage
 
-Predefined roles of `bigquerycontinuousquery` (role ID, description, included permissions) and, for each permission, the roles that contain it.
+Predefined roles of `bigquerycontinuousquery` (role ID, description, included permissions) and, for each permission of this service, the roles that contain it.
 
 ### Roles
 
 #### BigQuery Continuous Query Service Agent (`roles/bigquerycontinuousquery.serviceAgent`)
 
-- Gives BigQuery Continuous Query access to the service accounts in the user project. > \[!WARNING\] > \*\*Warning:\*\* Do not grant service agent roles to any principals except service agents (https://docs.cloud.google.com/iam/docs/service-agents).
+- Gives BigQuery Continuous Query access to the service accounts in the user project.
+- **Warning:** Do not grant service agent roles to any principals except service agents (https://docs.cloud.google.com/iam/docs/service-agents).
 - Permissions (1): `iam.serviceAccounts.getAccessToken`
 
 ### Example: inspect a role

@@ -6,13 +6,14 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions/bigquerydatatra
 
 ## Signature / Usage
 
-Predefined roles of `bigquerydatatransfer` (role ID, description, included permissions) and, for each permission, the roles that contain it.
+Predefined roles of `bigquerydatatransfer` (role ID, description, included permissions) and, for each permission of this service, the roles that contain it.
 
 ### Roles
 
 #### BigQuery Data Transfer Service Agent (`roles/bigquerydatatransfer.serviceAgent`)
 
-- Gives BigQuery Data Transfer Service access to start BigQuery jobs in consumer project. > \[!WARNING\] > \*\*Warning:\*\* Do not grant service agent roles to any principals except service agents (https://docs.cloud.google.com/iam/docs/service-agents).
+- Gives BigQuery Data Transfer Service access to start BigQuery jobs in consumer project.
+- **Warning:** Do not grant service agent roles to any principals except service agents (https://docs.cloud.google.com/iam/docs/service-agents).
 - Permissions (41): `bigquery.config.get`, `bigquery.connections.delegate`, `bigquery.jobs.create`, `cloudaicompanion.operations.get`, `cloudaicompanion.topics.create`, `compute.networkAttachments.get`, `compute.networkAttachments.update`, `compute.regionOperations.get`, `compute.subnetworks.use`, `dataform.folders.create`, `dataform.locations.get`, `dataform.locations.list`, `dataform.repositories.create`, `dataform.repositories.list`, `datalineage.locations.importLineage`, `datalineage.operations.get`, `dataplex.entryGroups.get`, `dataplex.entryGroups.useContactsAspect`, `dataplex.entryGroups.useDataProfileAspect`, `dataplex.entryGroups.useDatabaseDataPolicyAspect`, `dataplex.entryGroups.useManagedConnectorTypes`, `dataplex.entryGroups.useMySQLConnectorTypes`, `dataplex.entryGroups.useOracleConnectorTypes`, `dataplex.entryGroups.useOverviewAspect`, `dataplex.entryGroups.usePostgreSQLConnectorTypes`, `dataplex.entryGroups.useSQLAccessAspect`, `dataplex.entryGroups.useSQLServerConnectorTypes`, `dataplex.entryGroups.useSQLTriggersAspect`, `dataplex.entryGroups.useSchemaAspect`, `dataplex.entryGroups.useSecondaryIndexesAspect`, `dataplex.entryGroups.useStorageAspect`, `dataplex.metadataJobs.create`, `dataplex.metadataJobs.get`, `dataplex.metadataJobs.list`, `geminidataanalytics.locations.chat`, `iam.serviceAccounts.getAccessToken`, `logging.logEntries.create`, `logging.logEntries.route`, `resourcemanager.projects.get`, `resourcemanager.projects.list`, `serviceusage.services.use`
 
 ### Example: inspect a role
