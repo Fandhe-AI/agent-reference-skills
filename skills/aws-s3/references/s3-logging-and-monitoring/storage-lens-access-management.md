@@ -8,7 +8,7 @@ source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-lens-acces
 
 Amazon S3 Object Ownership is an S3 bucket-level setting that you can use to disable access control lists (ACLs) and control ownership of the objects in your bucket. If you set Object Ownership to bucket owner enforced, you can disable [access control lists (ACLs)](https://docs.aws.amazon.com/AmazonS3/latest/userguide/acl-overview.html) and take ownership of every object in your bucket. This approach simplifies access management for data stored in Amazon S3.
 
-By default, when another AWS account uploads an object to your S3 bucket, that account (the object writer) owns the object, has access to it, and can grant other users access to it through ACLs. You can use Object Ownership to change this default behavior.
+For buckets that use the Object writer setting, when another AWS account uploads an object to your S3 bucket, that account (the object writer) owns the object, has access to it, and can grant other users access to it through ACLs. You can use Object Ownership to change this behavior.
 
 A majority of modern use cases in Amazon S3 no longer require the use of ACLs. Therefore, we recommend that you disable ACLs, except in circumstances where you must control access for each object individually. By setting Object Ownership to bucket owner enforced, you can disable ACLs and rely on policies for access control. For more information, see [Controlling ownership of objects and disabling ACLs for your bucket](https://docs.aws.amazon.com/AmazonS3/latest/userguide/about-object-ownership.html).
 
@@ -66,6 +66,7 @@ aws s3api put-bucket-ownership-controls --bucket amzn-s3-demo-bucket --ownership
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-lens-access-management.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-lens-access-management.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-ownership-existing-bucket.html (retrieved 2026-12-02): the source page has no code, so the command that applies the bucket owner enforced Object Ownership setting (step 3 of this page) is borrowed. The placeholder `amzn-s3-demo-bucket` replaces the double-brace form used by the borrowed page.
+- Corrected from the official docs: the source describes the object-writer ownership behavior as the default; the bundled `access-control/about-object-ownership.md` states that new buckets default to Bucket owner enforced (ACLs disabled), so the behavior is limited here to buckets set to Object writer.
 
 ## Related
 

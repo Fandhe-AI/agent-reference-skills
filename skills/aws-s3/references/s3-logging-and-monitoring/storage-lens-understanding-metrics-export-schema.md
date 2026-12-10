@@ -77,7 +77,7 @@ The following is an example of an S3 Storage Lens metrics export with Storage Le
 |  aws\_region  | string | Region |
 |  storage\_class  | string | Storage Class |
 |  int\_access\_tier  | string | The S3 Intelligent-Tiering access tier that the storage metric value applies to. |
-|  record\_type  | string | Type of record, related to what is the level of aggregation of data. Values: ACCOUNT, BUCKET, PREFIX, LENS GROUP.  |
+|  record\_type  | string | Type of record, related to what is the level of aggregation of data. Values: ACCOUNT, BUCKET, PREFIX, STORAGE_LENS_GROUP_BUCKET, STORAGE_LENS_GROUP_ACCOUNT.  |
 |  record\_value  | string | Disambiguator for record types that have more than one record under them. It is used to reference the prefix |
 |  bucket\_name  | string | Bucket name |
 |  object\_count  | long | Number of objects stored for the current referenced item |
@@ -131,7 +131,7 @@ The following is an example of an S3 Storage Lens metrics export with Storage Le
 |  configuration\_id  | string | S3 Storage Lens configuration name |
 |  report\_time  | timestamptz | Date the S3 Storage Lens report refers to |
 |  aws\_account\_id  | string | Account id the entry refers to |
-|  record\_type  | string | Type of record, related to what is the level of aggregation of data. Values: ACCOUNT, BUCKET, PREFIX, LENS GROUP.  |
+|  record\_type  | string | Type of record, related to what is the level of aggregation of data. Values: ACCOUNT, BUCKET, PREFIX, STORAGE_LENS_GROUP_BUCKET, STORAGE_LENS_GROUP_ACCOUNT.  |
 |  record\_value  | string | Disambiguator for record types that have more than one record under them. It is used to reference the prefix. |
 |  aws\_region  | string | Region |
 |  storage\_class  | string | Storage Class |
@@ -245,6 +245,7 @@ The following is an example of an S3 Storage Lens metrics export with Storage Le
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage_lens_understanding_metrics_export_schema.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage_lens_understanding_metrics_export_schema.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage_lens_whatis_metrics_export_manifest.html (retrieved 2026-12-02): the source page has no code, so the manifest example from the export manifest page, which describes the same metrics export, is borrowed.
 - Corrected from the official docs: the source lists `decimal(0,0)` (7 columns in the activity metrics and data transfer sections), which is not a valid type; `decimal(38,0)` is used, as in the S3 Tables schemas page (`storage-lens-s3-tables-schemas.md`).
+- Corrected from the official docs: the source lists `LENS GROUP` as a `record_type` value (2 tables); the Storage Lens groups note on the same page and `storage-lens-s3-tables-schemas.md` use `STORAGE_LENS_GROUP_BUCKET` and `STORAGE_LENS_GROUP_ACCOUNT`, so those are used.
 - The manifest snippet is shown under the general purpose bucket schema, where the manifest applies (S3 tables exports have no manifest.json).
 - The source marks user input placeholders with `{{...}}`; they are kept verbatim.
 - The two example images of a metrics export file ("An example S3 Storage Lens metrics export file." and "An example S3 Storage Lens metrics export file with Storage Lens groups data.") are not reproduced; the sentences that introduce them are kept.
