@@ -18,8 +18,9 @@ While a chat is running, type a slash command and press `Tab` to queue it for th
 
 | Command | Purpose |
 |---------|---------|
-| `/permissions` | Set what Codex can do without asking first (e.g. Auto vs Read Only; custom permission profiles appear when active). |
+| `/permissions` | Set what Codex can do without asking first (e.g. Auto vs Read Only; custom permission profiles appear when active). `/permissions <profile-id> [--approval-policy=<policy>] [--reviewer=user\|auto_review]` selects a profile by ID for the session. |
 | `/ide` | Include open files, current selection, and IDE context in the next prompt. |
+| `/config` | Search and change terminal preferences (theme, notifications, keyboard shortcuts, text selection); changes save automatically. |
 | `/keymap` | Remap TUI shortcuts; persists to `tui.keymap` (names like `ctrl-a`, `shift-enter`, `page-down`). |
 | `/vim` | Toggle Vim mode for the composer (default via `tui.vim_mode_default = true`). |
 | `/setup-default-sandbox` | Windows only, when using the degraded restricted-token sandbox: set up the elevated sandbox. |
@@ -46,8 +47,11 @@ While a chat is running, type a slash command and press `Tab` to queue it for th
 | `/logout` | Sign out of Codex. |
 | `/mcp` | List configured MCP tools; `/mcp verbose` for diagnostics; `/mcp login <name>`. |
 | `/mention` | Attach a file to the chat (`/mention src/lib/api.ts`). |
-| `/model` | Choose the active model (and reasoning effort when available). |
-| `/fast` | Toggle a Fast service tier when the model catalog exposes one. |
+| `/model` | Choose the active model (and reasoning effort when available). `/model [model] [--reasoning=<level>] [--speed=<tier>]` sets them directly for the session. |
+| `/fast` | Toggle a Fast service tier when the model catalog exposes one; type `/fast` again to turn it off, and the selection is saved. |
+| `/presets` | Save and run prompts or slash commands: press `n` to save into a numbered slot, `s` to create a preset from the current model, permissions, terminal title, or status line, then open `/presets` and press its number to run. |
+| `/daybreak` | Toggle Daybreak when you use the OpenAI provider and your account and model have Daybreak access; applies to the current chat and is saved as the default for future chats. |
+| `/voice` | Start or stop a voice conversation when your CLI build and session support it (also F8); `/voice mute` toggles the microphone, `/voice stop` ends the conversation, `/voice settings` chooses a voice. |
 | `/plan` | Switch to plan mode, optionally with inline prompt text. Unavailable while Codex is working. |
 | `/goal` | `/goal <objective>` sets; `/goal` views; `edit`, `pause`, `resume`, `clear`. Objective non-empty, max 4,000 characters. |
 | `/ps` | Show background terminals and up to three recent output lines (when `unified_exec` is in use). |
@@ -62,8 +66,8 @@ While a chat is running, type a slash command and press `Tab` to queue it for th
 | `/status` | Show active model, approval policy, writable roots, token usage (plus remote address and server version when remote). |
 | `/usage` | Usage menu; `/usage daily`, `/usage weekly`, `/usage cumulative`. |
 | `/debug-config` | Print config layer order (lowest precedence first) and policy diagnostics. |
-| `/statusline` | Configure footer items; persists to `tui.status_line`. |
-| `/title` | Configure terminal title items; persists to `tui.terminal_title`. |
+| `/statusline` | Configure footer items; persists to `tui.status_line`; list items in display order (`/statusline model project-name`) to set the footer for this session only, `/statusline --clear` hides all items for the session. |
+| `/title` | Configure terminal title items; persists to `tui.terminal_title`; `/title project-name model` sets items for this session only, `/title --clear` clears them for the session. |
 | `/theme` | Choose a syntax theme; persists to `tui.theme`. |
 | `/pets`, `/pet` | Choose or hide a terminal pet (`/pets off`). |
 | `/tui` | Choose scrollback or fullscreen terminal mode for the next launch (`--no-alt-screen` overrides still apply). |
@@ -78,9 +82,10 @@ While a chat is running, type a slash command and press `Tab` to queue it for th
 
 - `/copy` is unavailable before the first completed output and right after a rollback; `/clear` and Ctrl+L are disabled while a task is in progress.
 - `/fast` is catalog-driven and hidden if the current model doesn't advertise a Fast tier.
+- `/ultrafast` (documented on the speed page, not in the command table) selects Ultrafast the same way; see ../agent-configuration/speed.md.
 - The `/model` picker only lists models available to your account and workspace.
 - Use `/quit` and `/exit` only after saving or committing important work.
-- Source: https://learn.chatgpt.com/docs/developer-commands?surface=cli (fetched 2026-10).
+- Source: https://learn.chatgpt.com/docs/developer-commands?surface=cli (fetched 2026-12-10).
 
 ## Related
 
