@@ -31,6 +31,8 @@ gcloud beta container fleet mesh debug bug-report \
 
 ### gcloud beta container fleet mesh debug proxy-config
 
+Adapted (not in the official docs): in the EXAMPLES, `--ouput=yaml` is corrected to `--output=yaml` (the SYNOPSIS has `--output`), `$gcloud` to `$ gcloud`, and the line continuations (trailing backslashes) the official text lacks are added (see Notes).
+
 ```text
 NAME
     gcloud beta container fleet mesh debug proxy-config - retrieve a
@@ -44,11 +46,12 @@ SYNOPSIS
 EXAMPLES
     To retrieve the type cluster config dump for Pod instance pn.default.
 
-    $gcloud beta container fleet mesh debug proxy-config pn.default        --type=cluster
-        --project=projectId
-        --membership=membershipId
-        --location=us-central1
-        --ouput=yaml
+    $ gcloud beta container fleet mesh debug proxy-config pn.default \
+        --type=cluster \
+        --project=projectId \
+        --membership=membershipId \
+        --location=us-central1 \
+        --output=yaml
 ```
 
 ### gcloud beta container fleet mesh debug proxy-status
@@ -125,6 +128,7 @@ SYNOPSIS
 
 - The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Adapted from the official docs: the help of `gcloud beta container fleet mesh debug bug-report` has no EXAMPLES in any release track on this page; this page adds a minimal example after its help text, built from the SYNOPSIS: the required positional arguments and flags only, with placeholders (`*_ID` for resource arguments, the metavar for flags, and the first value for flags that take one of a list of values), and `--project=PROJECT_ID`; optional arguments are left out. Before running `gcloud beta container fleet mesh debug bug-report`, which change resources or send a request, check the target with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
+- Corrected from the official docs: the `proxy-config` example in `gcloud beta container fleet mesh debug proxy-config --help` (retrieved 2026-12-01) reads `--ouput=yaml` (a typo; the SYNOPSIS has `--output`), `$gcloud` without a space, and omits the line continuations; the example here fixes these.
 - The EXAMPLES of alpha / beta commands that have no GA version (under the beta command when it exists, otherwise under the alpha command) are verbatim from `gcloud alpha|beta <command> --help` of Google Cloud CLI 593.0.0 (retrieved 2026-12-01).
 - Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14): the NAME and SYNOPSIS of every command and the full help text of GA commands; the EXAMPLES of alpha / beta commands that have no GA version come from their `--help` (see the EXAMPLES line). Release tracks on this page: alpha, beta.
 - Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS. The minimal examples after the help text of commands without EXAMPLES are not from `gcloud help` (see the Adapted from line above).
