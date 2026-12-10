@@ -6,7 +6,7 @@
 
 ### Upgrade steps
 
-1. Upgrade `kubb` and `@kubb/plugin-axios` together. v6 needs Kubb 5.18.4 or later:
+1. Upgrade `kubb` and `@kubb/plugin-axios` together. v6 needs Kubb 5.19.0 or later:
 
    ```bash
    npm install --save-dev kubb@latest @kubb/plugin-axios@6
@@ -290,10 +290,11 @@ These changed in 5.13 and compile without errors:
 
 ## Notes
 
-- Requires `kubb` 5.18.4 or later (stated in the official upgrade steps).
+- Requires `kubb` 5.19.0 or later (stated in the official upgrade steps; the 6.0.1 docs said 5.18.4). Later 6.x releases require Kubb `^5.27.1` (`@kubb/plugin-axios` CHANGELOG.md).
 - Migration (5.x → 6.0): `@kubb/plugin-axios` 6.0.0 runs the fetch and axios clients on one core (`@kubb/plugin-client`) with the same interceptors and client factory; `templates/axios.ts` is gone, `AxiosOptions` is now `NativeOptions`, `client.interceptors` handlers get the core objects (native handlers go on `getAxiosInstance().interceptors`), `defaultTransport` becomes a function and an axios instance is wrapped with `createAxiosTransport`, and `validateStatus`, `AxiosTransport`, `InterceptorFn`, and `InterceptorChannel` are gone (6.0.0 CHANGELOG, Major Changes)
 - Migration (5.x → 6.0): `returnType: 'plain'` is no longer accepted or offered on `@kubb/plugin-fetch` and `@kubb/plugin-axios` because it generated code that did not typecheck; it stays available on `@kubb/plugin-client` (6.0.1 CHANGELOG)
-- Source: https://kubb.dev/extensions/kubb-labs/plugin-axios/guides/migrate-to-v6 (`@kubb/plugin-axios@6.0.1`, retrieved 2026-11-14)
+- Migration (6.0.1 → 6.8.4): the official guide was reorganized into a numbered steps block and a single "What to change" table, with `Stream` and media-type sections unchanged in substance. Error-interceptor snippets in the guide use `ResponseError.is` before reading `status`. Two renamed exports appear in the table: `formMediaTypes` becomes `multipartFormData` and `urlencoded`, written to `.kubb/mediaTypes/`
+- Source: https://kubb.dev/extensions/kubb-labs/plugin-axios/guides/migrate-to-v6 (`@kubb/plugin-axios@6.8.4`, `kubb-labs/plugins` tag `@kubb/plugin-axios@6.8.4` (commit `6ad1803`), `packages/plugin-axios/docs/guides/migrate-to-v6.md`, retrieved 2026-12-10)
 
 ## Related
 

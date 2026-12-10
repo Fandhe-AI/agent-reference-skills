@@ -167,33 +167,35 @@ With `retry`, the runtime retries a failed connect and reopens a dropped `text/e
 for await (const event of await streamChat({ body, retry: { limit: 3, methods: ['POST'] } })) render(event)
 ```
 
-To resume by hand, leave `retry` off and send a new call with a `Last-Event-ID` header. `lastEventId` is the `id` of the last event the server completed. Declare `Last-Event-ID` as a header parameter, so the call accepts it in `headers`:
+To resume by hand, leave `retry` off and send a new call with a `Last-Event-ID` header. `lastEventId` is the `id` of the last event the server completed. Declare `Last-Event-ID` as a header parameter, so the call accepts it in `headers`. Adapted (not in the official docs): the example takes a `signal`, passes it to the call, and rethrows instead of retrying once the signal is aborted:
 
 ```typescript
 import { ResponseError } from './gen/.kubb/client'
 import { ValidationError } from './gen/.kubb/standardSchema'
 
-async function* resumeChat(attempts = 3) {
+async function* resumeChat(signal?: AbortSignal, attempts = 3) {
   let lastEventId = ''
 
   for (let attempt = 1; ; attempt++) {
     try {
-      const result = await streamChat({ body, headers: lastEventId ? { 'Last-Event-ID': lastEventId } : {} })
+      const result = await streamChat({ body, headers: lastEventId ? { 'Last-Event-ID': lastEventId } : {}, signal })
       for await (const event of result) {
         lastEventId = result.lastEventId
         yield event
       }
       return
     } catch (error) {
-      if (attempt === attempts || ResponseError.is(error) || error instanceof ValidationError) throw error
+      if (signal?.aborted || attempt === attempts || ResponseError.is(error) || error instanceof ValidationError) throw error
     }
   }
 }
 
-for await (const event of resumeChat()) render(event)
+const controller = new AbortController()
+
+for await (const event of resumeChat(controller.signal)) render(event)
 ```
 
-The loop rethrows the last failure, so a cut stream never looks complete. It rethrows a `ResponseError` or a `ValidationError` at once, because a retry cannot fix them and would skip the failing event. Rethrow your abort reason the same way when you pass `signal`. An error from `render` is thrown outside the generator, so it is never retried.
+The loop rethrows the last failure, so a cut stream never looks complete. It rethrows a `ResponseError` or a `ValidationError` at once, because a retry cannot fix them and would skip the failing event. It rethrows the abort reason the same way when `signal` is aborted. An error from `render` is thrown outside the generator, so it is never retried.
 
 See also [Event IDs when you resume](#event-ids-when-you-resume).
 
@@ -238,6 +240,8 @@ if (result.contentType === 'text/event-stream') {
 ### Stream with the client
 
 `client.stream(config)` sends a stream request by hand. It runs the same interceptors and transport as `client(config)`, and validates each item with `validator.response`. Type it with the responses record, `ThrowOnError`, and the item type:
+
+Adapted (not in the official docs): `StreamLogsResponses` is only generated with `pluginTs({ operations: 'export' })`; the `@kubb/plugin-ts` 6 default `'inline'` does not emit it.
 
 ```typescript
 import { client, type SuccessOf } from './gen/.kubb/client'
@@ -312,6 +316,8 @@ In a response interceptor on a stream call, `data` in the `DecodedResponse` is t
 
 ## Notes
 
+- Adapted (not in the official docs): `StreamLogsResponses` is only generated with `pluginTs({ operations: 'export' })`; the `@kubb/plugin-ts` 6 default `'inline'` does not emit it
+- Adapted (not in the official docs): the manual `resumeChat` example accepts a `signal`, passes it to `streamChat`, and rethrows when `signal.aborted` so aborts are not retried
 - JSON Lines (`application/jsonl` / `application/x-ndjson` / `application/json-seq`) was added in 6.0. Like event streams, the query plugins and `@kubb/plugin-mcp` do not generate hooks for JSON Lines operations
 - Migration (5.x → 6.0): `toEventStream(call, { shape })` is replaced by `client.stream({ ...config, eventShape })`, and `EventStreamResult` / `EventStreamCall` are gone in favor of `StreamResult` named with the responses record and the event type, such as `StreamResult<StreamPetsResponses, true, ServerSentEvent<PetEvent>>` (a stream typed with `TypedEvent<…>` stays the same); `ServerSentEvent`, `TypedEvent`, and `StreamResult` moved from `.kubb/sse.ts` to `.kubb/client.ts` (6.0.0 CHANGELOG and migrate-to-v6)
 - Migration (5.x → 6.0): an operation whose only success content type is JSON Lines now returns a `StreamResult` with one parsed item per line (it used to return the whole body as one string); a stream response that declares headers returns `StreamResultWithHeaders`, or `UnwrappedStreamResultWithHeaders` with `returnType: 'data'` (in v5 it returned a plain `StreamResult`); a stream call sends `Accept: text/event-stream` (or the JSON Lines media type); an aborted call or stream rejects with the signal's reason (migrate-to-v6)

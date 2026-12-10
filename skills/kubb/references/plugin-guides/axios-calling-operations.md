@@ -1,10 +1,10 @@
 # plugin-axios: Calling operations
 
-生成クライアントは各 operation でグループ化されたリクエストオプションを受け取り、既定で型付き `RequestResult` を返す。
+The generated client takes request options grouped per operation and returns a typed `RequestResult` by default.
 
 ## Signature / Usage
 
-parameters は OpenAPI operation に合わせ `path` / `query` / `headers` / `cookies` / `body` の下に渡す。
+Pass parameters under `path` / `query` / `headers` / `cookies` / `body`, matching the OpenAPI operation.
 
 ```typescript
 import { getPetById } from './gen/clients/getPetById'
@@ -13,110 +13,73 @@ const { data } = await getPetById({ path: { petId: 1 } })
 //      ^ the parsed pet, typed from the 200 response
 ```
 
-```typescript
-import { searchPets } from './gen/clients/searchPets'
-import { updatePet } from './gen/clients/updatePet'
-
-await searchPets({
-  query: { status: 'available', category: 'dogs', limit: 10, offset: 0 },
-})
-
-await updatePet({
-  path: { petId: '123' },
-  headers: { 'X-Request-ID': 'req-123456' },
-  body: { name: 'Updated name', status: 'sold' },
-})
-```
-
-各キーは operation が宣言したものだけ現れる。必須パラメーターのない operation は引数なしで `getStatus()` と呼べる。
+Each key appears only if the operation declares it. Path keys keep the spec's names (`{pet-id}` becomes `path: { 'pet-id': 1 }`). With [`pathParamsCasing: 'camelcase'`](https://kubb.dev/extensions/kubb-labs/adapter-oas/options#pathparamscasing) on the adapter (`@kubb/adapter-oas` 5.20.0 or later), you can pass `petId`.
 
 ### Read the result
 
-resolve された呼び出しは数値 `status` で判別される `RequestResult` を返す:
+A resolved call returns a `RequestResult` discriminated by the numeric `status`:
 
 ```typescript
 type RequestResult = {
   status: number
   data: TData // the parsed success body, undefined on an error result
   error: TError // the parsed error body, undefined on a success result
-  contentType: string | undefined // the negotiated response media type
+  contentType: string | undefined // the response media type, without parameters
   headers: Headers // the response headers
   request: AxiosRequestConfig // the native request config
   response: AxiosResponse // the native response
 }
 ```
 
-`throwOnError` が `true`（生成既定）なら resolve は常に成功なので `data` を直接読める:
-
-```typescript
-const { data, status, response } = await getPetById({ path: { petId: 1 } })
-
-console.info(status) // 200
-console.info(response.headers['x-ratelimit-remaining'])
-```
-
-複数の成功 status を持つ operation では `status` で絞り込む:
+When `throwOnError` is `true` (the generated default), the call always resolves successfully, so you can read `data` directly:
 
 ```typescript
 const result = await getPetById({ path: { petId: 1 } })
 
-if (result.status === 200) {
-  console.info(result.data)
-}
+console.info(result.headers.get('x-ratelimit-remaining')) // suggests the declared header names
+if (result.status === 200) console.info(result.data)
 ```
+
+For an operation with several success statuses, narrow by `status`.
 
 ### Unwrap the success body
 
-`.unwrap()` で成功ボディのみを返す（直接 await すると完全な result）。
+`.unwrap()` returns only the success body (awaiting directly returns the full result).
 
 ```typescript
 const pet = await getPetById({ path: { petId: 1 } }).unwrap()
-//    ^ the parsed pet, not the full RequestResult
+//    ^ the parsed pet
 ```
 
-`throwOnError: true` では非 2xx で通常の await と同じ `ResponseError` を投げる。`throwOnError: false` では `.unwrap()` はパース済みエラーボディで reject する:
-
-```typescript
-try {
-  const pet = await getPetById({ path: { petId: 1 }, throwOnError: false }).unwrap()
-} catch (error) {
-  // the parsed error body, not a ResponseError
-  console.error(error)
-}
-```
+For a non-2xx response, `.unwrap()` throws the same `ResponseError` as a plain await when `throwOnError: true` (the default), and rejects with the parsed error body when it is `false`. To get only the body for every call, set [`returnType: 'data'`](https://kubb.dev/extensions/kubb-labs/plugin-axios/options#returntype) on the plugin.
 
 ### Set the content type
 
-operation が複数メディアタイプを受け付ける／返す場合、呼び出しに `contentType` を指定する。文字列はリクエストの content type、オブジェクト形式はレスポンス用の `Accept` ヘッダーも送る:
+When an operation accepts / returns several media types, specify `contentType` on the call. A string, or `request` as `Content-Type` and `response` as `Accept`:
 
 ```typescript
-await uploadAvatar({
-  path: { petId: '123' },
-  body: avatarBlob,
-  contentType: 'image/png',
-})
-
-await getPet({
-  path: { petId: '123' },
-  contentType: { request: 'application/json', response: 'application/xml' },
-})
+await uploadAvatar({ path: { petId: 1 }, body: avatarBlob, contentType: 'image/png' })
 ```
 
-content type が 1 つだけ宣言された operation は組み込み済みで、multipart upload も `uploadFile({ path: { petId: '123' }, body: { file: pngBlob } })` のように body のみで足りる。
+```typescript
+await getPet({ path: { petId: 1 }, contentType: { request: 'application/json', response: 'application/xml' } })
+```
+
+An operation that declares only one content type is built in, and a multipart upload needs only the body, as in `uploadFile({ path: { petId: '123' }, body: { file: pngBlob } })`.
 
 ### Pass native client options
 
-native axios 設定（`timeout` / `proxy` / `maxRedirects` / `decompress` / `onUploadProgress`）は `options` で渡す:
+Pass native axios settings (`timeout` / `proxy` / `maxRedirects` / `decompress` / `onUploadProgress`) in `options`:
 
 ```typescript
 await getPetById({ path: { petId: 1 }, options: { timeout: 5_000 } })
 ```
 
-共有既定は `client.setConfig({ options })`。呼び出し単位の options が優先。serialization と HTTP エラー処理は Kubb が制御する。
+Set shared defaults with `client.setConfig({ options })`. Per-call options take precedence. Kubb controls serialization and HTTP error handling.
 
 ### Build a URL without sending
 
-`client.getUrl` はリクエストと同じ base URL・path 補間・query serialization で URL を組み立てる:
+`client.getUrl` builds the URL with the same base URL, path interpolation and query serialization as the request:
 
 ```typescript
 import { client } from './gen/.kubb/client'
@@ -131,11 +94,12 @@ const url = client.getUrl({
 
 ## Notes
 
-- 例は adapter に [`integerType: 'number'`](https://kubb.dev/extensions/kubb-labs/adapter-oas/options#integertype) を設定しており、`petId` のような `int64` の id は `number` になる。既定では `bigint` で、呼び出しには `1n` を渡す
-- `headers` はレスポンスの `Headers`（`contentType` の次のキー）。ヘッダーを宣言した operation では、`status` を絞り込んだ後 `get` がその名前を補完し、値は文字列のまま
-- `request` は `AxiosRequestConfig`、`response` は `AxiosResponse`（plugin-fetch 版は native の `Request` / `Response`）。ヘッダー参照は `response.headers['x-...']`
+- The examples set [`integerType: 'number'`](https://kubb.dev/extensions/kubb-labs/adapter-oas/options#integertype) on the adapter, so `int64` ids such as `petId` become `number`. The default is `bigint`, and calls then pass `1n`
+- `headers` is the response `Headers` (the key after `contentType`). For an operation that declares headers, `get` completes those names, and values stay strings
+- `request` is an `AxiosRequestConfig` and `response` is an `AxiosResponse` (the plugin-fetch version uses native `Request` / `Response`). Read headers with `result.headers.get('x-...')` (`response.headers['x-...']` also reads the native value)
 - Migration (5.x → 6.0): every result and thrown `ResponseError` now carries the response's `Headers` as `headers`; a `responseType` on a call is replaced by `parseAs`; a call to an operation with its own `servers` goes to that server unless `baseURL` is passed on the call (6.0.0 CHANGELOG and migrate-to-v6)
-- Source: https://kubb.dev/extensions/kubb-labs/plugin-axios/guides/calling-operations （`@kubb/plugin-axios@6.0.1`、取得日 2026-11-14）
+- Migration (6.0.1 → 6.8.4): the generated client's `.kubb/client.ts` exports `createAxios` (6.7.7 / 6.8.0). Path key casing can be changed with the adapter's `pathParamsCasing`. The result's `headers` completes declared header names (`@kubb/plugin-axios` CHANGELOG.md)
+- Source: https://kubb.dev/extensions/kubb-labs/plugin-axios/guides/calling-operations (`@kubb/plugin-axios@6.8.4`, `packages/plugin-axios/docs/guides/calling-operations.md` at tag `@kubb/plugin-axios@6.8.4` (commit `6ad1803`) of `kubb-labs/plugins`, retrieved 2026-12-10)
 
 ## Related
 
