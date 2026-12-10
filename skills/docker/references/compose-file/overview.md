@@ -37,6 +37,7 @@ Top-level elements documented in this category:
 | `secrets` | [secrets.md](./secrets.md) |
 | `models` | [models.md](./models.md) |
 | `include` | [include.md](./include.md) |
+| `jobs` (experimental) | [jobs.md](./jobs.md) |
 | `x-*` extensions | [extension.md](./extension.md) |
 
 Service sub-specifications: [build.md](./build.md), [deploy.md](./deploy.md), [develop.md](./develop.md). Cross-cutting rules: [interpolation.md](./interpolation.md), [merge.md](./merge.md), [fragments.md](./fragments.md), [profiles.md](./profiles.md).
@@ -47,8 +48,10 @@ Service sub-specifications: [build.md](./build.md), [deploy.md](./deploy.md), [d
 
 - Legacy versions 2.x and 3.x of the Compose file format were merged into the Compose Specification. It is implemented in versions 1.27.0 and above (also known as Compose v2) of the Docker Compose CLI.
 - The Compose Specification on Docker Docs is the Docker Compose implementation. To implement your own version of the Compose Specification, see the Compose Specification repository (`github.com/compose-spec/compose-spec`).
+- The official reference now splits service attributes across three pages: the Container specification (attributes shared by services, jobs, and `pre_start` init containers: for example `image`, `command`, `environment`, `networks`, `volumes`, `cpus`, `security_opt`), the Workload specification (attributes shared by services and jobs: `build`, `depends_on`, `expose`, `extends`, `healthcheck`, `ports`, `profiles`, `stdin_open`, `tty`), and the Services page (service-only attributes such as `restart`, `scale`, `post_start`, `pre_stop`). This skill's `services-*` pages cover all three.
 - The snippet above is from the `services` reference page; the overview page itself contains navigation links only.
 - Docker Compose (container orchestration), not Jetpack Compose: see android-compose-ui / android-compose-components / android-compose-graphics-animation for the Android UI toolkit.
+- Source: https://docs.docker.com/reference/compose-file/ (docker/docs @ ae91be2, retrieved 2026-12-10 JST). The official index now also links the Include and Jobs top-level elements.
 
 ## Related
 

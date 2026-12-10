@@ -32,7 +32,7 @@ Common configuration parameters:
 | Parameter | Applies to | Description |
 | --- | --- | --- |
 | `mode` (`min` / `max`) | `--cache-to`; all backends except `inline` | `min` (default) caches only layers exported into the resulting image; `max` caches all layers, including intermediate steps. |
-| `compression` | `local`, `registry` | Same options as the exporter compression options (e.g. `zstd`). |
+| `compression` | `local`, `registry`, `s3` | Same options as the exporter compression options (e.g. `zstd`). Set on `--cache-to` only; they do not apply to `--cache-from`. The `inline` cache uses the image exporter's compression settings. |
 | `oci-mediatypes` | `local`, `registry` | Same as the exporter OCI options; only meaningful with `--cache-to`. |
 | `image-manifest` | `local`, `registry` | Set to `true` to generate a single image manifest instead of an image index (needed for registries such as Amazon ECR that don't support `application/vnd.oci.image.index.v1+json`). |
 
@@ -53,7 +53,7 @@ $ docker buildx build --push -t <registry>/<image> \
 ```
 
 - Mode example: `--cache-to type=registry,ref=<registry>/<cache-image>,mode=max`. Compression example: `...,compression=zstd`. OCI example: `...,oci-mediatypes=true,image-manifest=true`.
-- Source: https://docs.docker.com/build/cache/backends/ (docker/docs @ 553482c, retrieved 2026-11-14 JST)
+- Source: https://docs.docker.com/build/cache/backends/ (docker/docs @ ae91be2, retrieved 2026-12-10 JST)
 
 ## Related
 

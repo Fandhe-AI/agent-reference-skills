@@ -20,6 +20,9 @@ Root privileges (or sudo privileges granted by an administrator) are required. F
 | Debian | https://docs.docker.com/engine/install/debian/ |
 | Fedora | https://docs.docker.com/engine/install/fedora/ |
 | RHEL | https://docs.docker.com/engine/install/rhel/ |
+| AlmaLinux | https://docs.docker.com/engine/install/almalinux/ |
+| Oracle Linux | https://docs.docker.com/engine/install/oraclelinux/ |
+| Rocky Linux | https://docs.docker.com/engine/install/rockylinux/ |
 | CentOS | https://docs.docker.com/engine/install/centos/ |
 | Raspberry Pi OS (32-bit) | https://docs.docker.com/engine/install/raspberry-pi-os/ |
 | Static binaries | https://docs.docker.com/engine/install/binaries/ |

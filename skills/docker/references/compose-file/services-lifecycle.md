@@ -1,5 +1,5 @@
 ---
-source: https://docs.docker.com/reference/compose-file/services/#depends_on
+source: https://docs.docker.com/reference/compose-file/workload-spec/#depends_on
 ---
 
 # services: depends_on / healthcheck / restart / lifecycle hooks
@@ -65,6 +65,11 @@ Long syntax fields:
 | `required` | When `false`, Compose only warns if the dependency service isn't started or available. Default `true`. Introduced in Docker Compose 2.20.0. |
 
 Compose waits for healthchecks to pass on dependencies marked `service_healthy`.
+
+`depends_on` behaves differently for services and jobs:
+
+- A service can only depend on other services. It can't depend on a job.
+- A job can depend on services and on other jobs. `docker compose run` starts the services and runs the jobs that a job depends on first. A job that another job depends on runs as a regular container and has no run record. Docker Engine doesn't evaluate `depends_on` when it starts a scheduled job.
 
 ### `healthcheck`
 
@@ -153,12 +158,22 @@ services:
 
 Defines a sequence of init containers to run before the service container is started. Each step runs to completion, in declared order, and the service container only starts once every step has exited `0`. A non-zero exit fails the bring-up of the service and its dependents.
 
-Unlike `post_start` and `pre_stop`, each `pre_start` step runs in its own ephemeral container, created after the service container is created but before it is started. Fields:
+Unlike `post_start` and `pre_stop`, each `pre_start` step runs in its own ephemeral container, created after the service container is created but before it is started.
 
-- `command`: optional when the image's entrypoint already runs the intended command.
-- `image`: image for the ephemeral container; defaults to the parent service's image.
-- `user`, `privileged`, `working_dir`, `environment`: as for `post_start` (`user` defaults to the user declared in `image`, or the main service command's user when `image` is omitted).
-- `per_replica: false`: whether the step runs once for the service as a whole before any replica starts.
+A `pre_start` step is a full container specification, so you can declare any container attribute on the step. The step inherits every attribute it doesn't declare from the service. A `pre_start` container is the service container with the image, the command, and anything else the step declares replaced. In particular:
+
+- `image`: if omitted, the parent service's image is used.
+- `command`: optional when the chosen image's entrypoint already runs the intended command.
+- `environment`: the step inherits the environment of the service's main command. Declared values are appended to the inherited ones or override them.
+- `volumes`: if omitted, the step shares the service's declared volume mounts. Re-declaring a mount overrides how the step mounts it, for example read-write where the service mounts it read-only.
+
+Re-declaring an inherited attribute follows the same rules as merging Compose files: mappings merge, scalars replace, sequences append, and the `!reset` and `!override` tags are available.
+
+Attributes that only apply to an orchestrated workload aren't part of the container specification, so you can't declare them on a step. These include `ports`, `healthcheck`, `depends_on`, and `build`. The workload specification defines them.
+
+In addition to container attributes, a step supports:
+
+- `per_replica`: whether the step runs once per service replica (`true`), or once for the service as a whole before any replica starts (`false`, the default). Set it to `true` for per-instance work, such as initializing a replica's anonymous volumes or registering a per-replica network identity.
 
 Behavior: steps run only once the service's `depends_on` conditions are satisfied; the container joins the same networks as the service and shares its declared volume mounts. With `per_replica: false` and a scaled service, only shared mounts (named volumes, bind mounts) are usable; per-instance mounts (`tmpfs`, anonymous volumes) are not accessible (not an error). A step that already succeeded for its current definition is not re-run on a subsequent `up` or on restart under the `restart` policy; it runs again when its definition changes, when the previous run did not succeed, or when the service is recreated.
 
@@ -225,6 +240,7 @@ Runs the container with a TTY (same as `-t` / `--tty`). Supported values are `tr
 ### Other notes
 
 - Docker Compose (container orchestration), not Jetpack Compose: see android-compose-ui / android-compose-components / android-compose-graphics-animation.
+- Source: https://docs.docker.com/reference/compose-file/workload-spec/ (docker/docs @ ae91be2, retrieved 2026-12-10 JST). The official `services` page was split: its attributes are now documented on the Container specification (`/reference/compose-file/container-spec/`, attributes shared by services, jobs and `pre_start` init containers), the Workload specification (`/reference/compose-file/workload-spec/`, `build` / `depends_on` / `expose` / `extends` / `healthcheck` / `ports` / `profiles` / `stdin_open` / `tty`) and `/reference/compose-file/services/` (`attach`, `container_name`, `deploy`, `develop`, `external_links`, `links`, `post_start`, `pre_start`, `pre_stop`, `provider`, `restart`, `scale`). Earlier `source:` anchors under `/services/#...` no longer resolve to these attributes.
 
 ## Related
 

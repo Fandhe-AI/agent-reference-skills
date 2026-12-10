@@ -3,7 +3,8 @@ name: docker
 description: >
   Docker (Docker Engine / Dockerfile / Compose / Buildx) の Dockerfile 命令, docker CLI,
   compose.yaml (Compose Specification), BuildKit, Bake (HCL), マルチステージ, マルチプラットフォーム,
-  ビルドキャッシュ, SBOM / provenance, dockerd, daemon.json, logging driver, rootless, seccomp。
+  ビルドキャッシュ, SBOM / provenance (SLSA v1), reproducible builds, Compose jobs (実験的), dockerd, daemon.json,
+  logging driver, rootless, seccomp。
 user-invocable: false
 ---
 
@@ -13,10 +14,10 @@ Docker Engine / Dockerfile / Docker Compose / Buildx (BuildKit) の公式ドキ�
 
 ## 対象バージョン
 
-- 出典は docs.docker.com の Markdown twin（`<path>.md`）。取得日 2026-11-14 JST
-- 原本 `docker/docs` の `main` は `553482ce632f00c6e7faabab863422b4916e7c18`（2026-11-13T17:05:54Z）。`docker/docs` には現行版のリリースタグが無いため SHA で pin
-- 同 SHA の `go.mod` / `_vendor/modules.txt` に書かれた vendoring 版を正とする: CLI v29.9.3 / Engine API v1.56.1 / BuildKit v0.35.0 / Buildx v0.39.0 / Compose v5.7.1
-- 旧 pin（31d174d、2026-10-16）からの差分のうち skill の範囲（Dockerfile / build / bake / Compose / buildx / GitHub Actions）を反映済み。公式側が旧版のままのページ（Compose インストール手順の v5.6.0 など）は原文どおり。`scripts/` のうち CLI 例由来のページ（cli-cheatsheet / cleanup-prune / buildx-bake / install-engine）は取得日 2026-10-16 のまま未再取得（該当 CLI 例に差分なし）
+- 出典は docs.docker.com の Markdown twin（`<path>.md`）。取得日 2026-12-10 JST
+- 原本 `docker/docs` の `main` は `ae91be2d2cd902a4a4abb0513c7d53b022475437`（2026-12-09T13:57:50+01:00）。`docker/docs` には現行版のリリースタグが無いため SHA で pin（取得日の `main` 先頭 28f1f9f は Ask Docker 関連のみの追加で本 skill の範囲に差分なし）
+- 同 SHA の `go.mod` / `_vendor/modules.txt` に書かれた vendoring 版を正とする: CLI v29.10.1 / Engine v29.10.1（`hugo.yaml` の `docker_ce_version`）/ Engine API v1.57.0 / BuildKit v0.35.1 / Buildx v0.39.1 / Compose v5.8.1
+- 旧 pin（553482c、2026-11-14）との差分（Compose file の `services` ページの container-spec / workload-spec / jobs への分割、SLSA provenance v1 既定化、`oci-mediatypes` 既定値、local exporter の `mode=delete`、S3 キャッシュの追加パラメータ、`TARGETSTAGE`、実験的 Jobs 等）を反映済み。さらに前の旧 pin（31d174d、2026-10-16）からの差分のうち skill の範囲（Dockerfile / build / bake / Compose / buildx / GitHub Actions）を反映済み。公式側が旧版のままのページ（Compose インストール手順の v5.6.0 など）は原文どおり。`scripts/` のうち CLI 例由来のページ（cli-cheatsheet / cleanup-prune / buildx-bake / install-engine）は取得日 2026-10-16 のまま未再取得（該当 CLI 例に差分なし）
 - `hugo.yaml` の `buildkit_version` 0.32.0 は例示用の値であり、版の根拠にしない
 
 ## ディレクトリ構成
@@ -30,7 +31,7 @@ skills/docker/
       from.md / run.md / run-mount.md / copy.md / add.md / cmd.md / entrypoint.md / env.md ...
     build/
       README.md
-      build-overview.md / build-context.md / multi-stage.md / multi-platform.md / secrets.md / drivers.md ...
+      build-overview.md / build-context.md / multi-stage.md / multi-platform.md / secrets.md / drivers.md / reproducible-builds.md ...
     build-cache-bake/
       README.md
       cache.md / cache-backends.md / cache-backend-gha.md / bake.md / bake-targets.md / bake-variables.md ...
@@ -48,7 +49,7 @@ skills/docker/
       network-create.md / volume-create.md / context-create.md ...
     compose-file/
       README.md
-      overview.md / services-image-command.md / services-lifecycle.md / networks.md / volumes.md / profiles.md ...
+      overview.md / services-image-command.md / services-lifecycle.md / jobs.md / networks.md / volumes.md / profiles.md ...
     compose-cli/
       README.md
       compose-up.md / compose-down.md / compose-build.md / compose-watch.md / envvars.md ...
@@ -57,7 +58,7 @@ skills/docker/
       networking-overview.md / driver-bridge.md / port-publishing.md / volumes.md / bind-mounts.md / storage-drivers.md ...
     engine-daemon-logging/
       README.md
-      dockerd.md / daemon-overview.md / logging-configure.md / log-driver-json-file.md / live-restore.md ...
+      dockerd.md / daemon-overview.md / daemon-jobs.md / logging-configure.md / log-driver-json-file.md / live-restore.md ...
     engine-containers-security/
       README.md
       running-containers.md / resource-constraints.md / gpu.md / rootless.md / seccomp.md / security-overview.md ...
@@ -91,6 +92,7 @@ skills/docker/
 | ビルドコンテキスト・マルチステージ・マルチプラットフォームを設定したい | build | [references/build/README.md](references/build/README.md) |
 | builder / driver / exporter / BuildKit 設定 (buildkitd.toml) を知りたい | build | [references/build/README.md](references/build/README.md) |
 | SBOM・provenance などの attestations、ビルドシークレットを扱いたい | build | [references/build/README.md](references/build/README.md) |
+| 再現可能ビルド (SOURCE_DATE_EPOCH、source policy で HTTP ダウンロードを pin) を設定したい | build | [references/build/README.md](references/build/README.md) |
 | ビルドキャッシュの最適化・キャッシュバックエンド (registry / gha / s3 / local) を選びたい | build-cache-bake | [references/build-cache-bake/README.md](references/build-cache-bake/README.md) |
 | Bake ファイル (HCL / targets / variables / matrix / inheritance) を書きたい | build-cache-bake | [references/build-cache-bake/README.md](references/build-cache-bake/README.md) |
 | docker buildx サブコマンドのオプションを知りたい | cli-buildx | [references/cli-buildx/README.md](references/cli-buildx/README.md) |
@@ -100,6 +102,7 @@ skills/docker/
 | docker network / volume / context コマンドを使いたい | cli-network-volume-context | [references/cli-network-volume-context/README.md](references/cli-network-volume-context/README.md) |
 | Compose ファイルの services / networks / volumes / secrets / profiles を書きたい | compose-file | [references/compose-file/README.md](references/compose-file/README.md) |
 | Compose の include / merge / extends / interpolation / models を使いたい | compose-file | [references/compose-file/README.md](references/compose-file/README.md) |
+| Compose の jobs (一回限り・cron 実行、実験的) と Engine の jobs extension を設定したい | compose-file / engine-daemon-logging | [references/compose-file/README.md](references/compose-file/README.md) / [references/engine-daemon-logging/README.md](references/engine-daemon-logging/README.md) |
 | docker compose up / down / run / watch などのオプションを知りたい | compose-cli | [references/compose-cli/README.md](references/compose-cli/README.md) |
 | COMPOSE_* 環境変数と優先順位を知りたい | compose-cli | [references/compose-cli/README.md](references/compose-cli/README.md) |
 | ネットワークドライバー・ポート公開・iptables / nftables・IPv6 を設定したい | engine-network-storage | [references/engine-network-storage/README.md](references/engine-network-storage/README.md) |

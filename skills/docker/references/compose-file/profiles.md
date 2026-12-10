@@ -2,9 +2,9 @@
 source: https://docs.docker.com/reference/compose-file/profiles/
 ---
 
-# Learn how to use profiles in Docker Compose
+# Profiles
 
-Profiles let you define a set of active profiles so your Compose application model is adjusted for various usages and environments. The `services` element supports a `profiles` attribute listing named profiles.
+Profiles let you run only the parts of your Compose application that you need for a given environment or task, such as development, testing, or debugging. Add a `profiles` attribute to a service or job; it takes a list of profile names.
 
 ## Signature / Usage
 
@@ -46,13 +46,16 @@ Outcomes for the example:
 
 ## Notes
 
-- Services without a `profiles` attribute are always enabled.
-- A service is ignored when none of its `profiles` match the active ones, unless explicitly targeted by a command; then its profile is added to the active set.
-- All other top-level elements are not affected by `profiles` and are always active.
-- References to other services (by `links`, `extends`, or `service:xxx`) do not automatically enable a component otherwise ignored by active profiles; Compose returns an error instead.
+- No `profiles` attribute: the service or job is always enabled. With `profiles`: it is enabled only when at least one of its profiles is active.
+- Compose ignores a service or job whose profiles are all inactive. The exception is when you name it in a command, for example `docker compose run <name>`; then its profiles are activated.
+- Profiles only affect services and jobs. All other top-level elements, such as networks, volumes, configs, and secrets, are always active.
+- A service can only reference another service in an active profile. References made with `links`, `depends_on`, or `service:<name>` don't activate the profile of the service they point to, and Compose returns an error if that profile is inactive. A `depends_on` entry with `required: false` is ignored instead. With `extends`, the extending service inherits the `profiles` of the service it extends, so it is inactive when none of them is active.
+- Jobs (experimental) support `profiles` with the same rules; see the Jobs top-level element page.
+- Source: https://docs.docker.com/reference/compose-file/profiles/ (docker/docs @ ae91be2, retrieved 2026-12-10 JST). The page title changed from "Learn how to use profiles in Docker Compose" to "Profiles".
 - Docker Compose (container orchestration), not Jetpack Compose: see android-compose-ui / android-compose-components / android-compose-graphics-animation.
 
 ## Related
 
+- [Jobs top-level element](./jobs.md)
 - [services: image / build / command / identity attributes](./services-image-command.md)
 - [services: depends_on / healthcheck / restart / lifecycle hooks](./services-lifecycle.md)
