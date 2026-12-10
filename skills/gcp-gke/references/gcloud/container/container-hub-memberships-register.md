@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud container hub memberships register
 
+Adapted (not in the official docs): in this help text, the `register` example names the target project with the `PROJECT_ID` placeholder, and adds `--location=LOCATION`, which the SYNOPSIS requires; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud container hub memberships register - register a cluster with a fleet
@@ -75,14 +77,18 @@ EXAMPLES
         $ gcloud container hub memberships register my-cluster \
             --context=my-cluster-context \
             --kubeconfig=/home/user/custom_kubeconfig \
-            --service-account-key-file=/tmp/keyfile.json
+            --service-account-key-file=/tmp/keyfile.json \
+            --project=PROJECT_ID \
+            --location=LOCATION
 
     Register a non-GKE cluster referenced from the default kubeconfig file, and
     install the Connect agent:
 
         $ gcloud container hub memberships register my-cluster \
             --context=my-cluster-context \
-            --service-account-key-file=/tmp/keyfile.json
+            --service-account-key-file=/tmp/keyfile.json \
+            --project=PROJECT_ID \
+            --location=LOCATION
 
     Register a non-GKE cluster, and install a specific version of the Connect
     agent:
@@ -90,7 +96,9 @@ EXAMPLES
         $ gcloud container hub memberships register my-cluster \
             --context=my-cluster-context \
             --version=gkeconnect_20190802_02_00 \
-            --service-account-key-file=/tmp/keyfile.json
+            --service-account-key-file=/tmp/keyfile.json \
+            --project=PROJECT_ID \
+            --location=LOCATION
 
     Register a non-GKE cluster and output a manifest that can be used to
     install the Connect agent by kubectl:
@@ -98,19 +106,25 @@ EXAMPLES
         $ gcloud container hub memberships register my-cluster \
             --context=my-cluster-context \
             --manifest-output-file=/tmp/manifest.yaml \
-            --service-account-key-file=/tmp/keyfile.json
+            --service-account-key-file=/tmp/keyfile.json \
+            --project=PROJECT_ID \
+            --location=LOCATION
 
     Register a GKE cluster referenced from a GKE URI:
 
         $ gcloud container hub memberships register my-cluster \
-            --gke-uri=my-cluster-gke-uri
+            --gke-uri=my-cluster-gke-uri \
+            --project=PROJECT_ID \
+            --location=LOCATION
 
     Register a GKE cluster referenced from a GKE URI, and install the Connect
     agent using service account key file:
 
         $ gcloud container hub memberships register my-cluster \
             --gke-uri=my-cluster-gke-uri --install-connect-agent \
-            --service-account-key-file=/tmp/keyfile.json
+            --service-account-key-file=/tmp/keyfile.json \
+            --project=PROJECT_ID \
+            --location=LOCATION
 
     Register a GKE cluster and output a manifest that can be used to install
     the Connect agent by kubectl:
@@ -118,16 +132,22 @@ EXAMPLES
         $ gcloud container hub memberships register my-cluster \
             --gke-uri=my-cluster-gke-uri --enable-workload-identity \
             --install-connect-agent \
-            --manifest-output-file=/tmp/manifest.yaml
+            --manifest-output-file=/tmp/manifest.yaml \
+            --project=PROJECT_ID \
+            --location=LOCATION
 
     Register a GKE cluster first, and install the Connect agent later.
 
         $ gcloud container hub memberships register my-cluster \
-            --gke-cluster=my-cluster-region-or-zone/my-cluster
+            --gke-cluster=my-cluster-region-or-zone/my-cluster \
+            --project=PROJECT_ID \
+            --location=LOCATION
 
         $ gcloud container hub memberships register my-cluster \
             --gke-cluster=my-cluster-region-or-zone/my-cluster \
-            --install-connect-agent --enable-workload-identity
+            --install-connect-agent --enable-workload-identity \
+            --project=PROJECT_ID \
+            --location=LOCATION
 
     Register a GKE cluster, and install a specific version of the Connect
     agent:
@@ -135,7 +155,9 @@ EXAMPLES
         $ gcloud container hub memberships register my-cluster \
             --gke-cluster=my-cluster-region-or-zone/my-cluster \
             --install-connect-agent --version=20220819-00-00 \
-            --service-account-key-file=/tmp/keyfile.json
+            --service-account-key-file=/tmp/keyfile.json \
+            --project=PROJECT_ID \
+            --location=LOCATION
 
     Register a GKE cluster and output a manifest that can be used to install
     the Connect agent:
@@ -143,7 +165,9 @@ EXAMPLES
         $ gcloud container hub memberships register my-cluster \
             --gke-uri=my-cluster-gke-uri --install-connect-agent \
             --manifest-output-file=/tmp/manifest.yaml \
-            --service-account-key-file=/tmp/keyfile.json
+            --service-account-key-file=/tmp/keyfile.json \
+            --project=PROJECT_ID \
+            --location=LOCATION
 
 POSITIONAL ARGUMENTS
      Membership resource - The group of arguments defining a membership. The
@@ -355,10 +379,32 @@ SYNOPSIS
           | --public-issuer-url=PUBLIC_ISSUER_URL]] [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud container hub memberships register` | `MEMBERSHIP_NAME` | POSITIONAL ARGUMENTS | ID of the membership or fully qualified identifier for the membership. |
+| `gcloud container hub memberships register` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location for the membership resource, e.g. us-central1. |
+| `gcloud container hub memberships register` | `--gke-cluster=LOCATION/CLUSTER_NAME` | REQUIRED FLAGS | The location/name of the GKE cluster. |
+| `gcloud container hub memberships register` | `--gke-uri=GKE_URI` | REQUIRED FLAGS | The URI of a GKE cluster that you want to register to Hub; for example, 'https://container.googleapis.com/v1/projects/my-project/locations/us-central1-a/clusters/my-cluster'. |
+| `gcloud container hub memberships register` | `--context=CONTEXT` | REQUIRED FLAGS | The cluster context as it appears in the kubeconfig file. |
+| `gcloud container hub memberships register` | `--kubeconfig=KUBECONFIG` | REQUIRED FLAGS | The kubeconfig file containing an entry for the cluster. |
+| `gcloud container hub memberships register` | `--install-connect-agent` | OPTIONAL FLAGS | If set to True for a GKE cluster, Connect agent will be installed in the cluster. |
+| `gcloud container hub memberships register` | `--internal-ip` | OPTIONAL FLAGS | Whether to use the internal IP address of the cluster endpoint. |
+| `gcloud container hub memberships register` | `--manifest-output-file=MANIFEST_OUTPUT_FILE` | OPTIONAL FLAGS | The full path of the file into which the Connect agent installation manifest should be stored. |
+| `gcloud container hub memberships register` | `--proxy=PROXY` | OPTIONAL FLAGS | The proxy address in the format of http\[s\]://{hostname}. |
+| `gcloud container hub memberships register` | `--read-only` | OPTIONAL FLAGS | Register the cluster with a READ\_ONLY membership type. |
+| `gcloud container hub memberships register` | `--service-account-key-file=SERVICE_ACCOUNT_KEY_FILE` | OPTIONAL FLAGS | The JSON file of a Google Cloud service account private key. |
+| `gcloud container hub memberships register` | `--enable-workload-identity` | OPTIONAL FLAGS | Enable Workload Identity when registering the cluster with a fleet. |
+| `gcloud container hub memberships register` | `--has-private-issuer` | OPTIONAL FLAGS | Set to true for clusters where no publicly-routable OIDC discovery endpoint for the Kubernetes service account token issuer exists. |
+| `gcloud container hub memberships register` | `--public-issuer-url=PUBLIC_ISSUER_URL` | OPTIONAL FLAGS | Skip auto-discovery and register the cluster with this issuer URL. |
+
 ## Notes
 
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `register` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Examples that omit the `--location` of the resource that the SYNOPSIS requires (gcloud 593.0.0 otherwise fails with "Error parsing [...]") add `--location=LOCATION`.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/container/hub/memberships/register (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
