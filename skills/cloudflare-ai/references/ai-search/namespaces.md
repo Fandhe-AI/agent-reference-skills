@@ -71,7 +71,8 @@ Bind individual instances of the `default` namespace with `ai_search`:
 - Source: https://developers.cloudflare.com/ai-search/concepts/namespaces/ (cloudflare-docs production e254aca, retrieved 2026-12-10)
 - Binding mechanics (`env`, `wrangler.jsonc`) are covered by the cloudflare-workers and cloudflare-wrangler skills.
 - The namespace binding requires a compatibility date of `2026-03-27` or later. With Wrangler it also needs `@cloudflare/workers-types` 4.20260304.0 and `wrangler` 4.68.1 or later; with `cf`, run `cf workers types` to generate types (or use `@cloudflare/workers-types` 4.20260304.0 or later).
-- In `cloudflare.config.ts` the namespace binding is `bindings.aiSearchNamespace({ namespace, dev: { remote: true } })` and the instance binding is `bindings.aiSearch({ name })`.
+- In `cloudflare.config.ts` the namespace binding is `bindings.aiSearchNamespace({ namespace, dev: { remote: true } })` and the instance binding is `bindings.aiSearch({ name, dev: { remote: true } })`.
+- Adapted (not in the official docs): `dev: { remote: true }` is added to the instance binding to match the namespace binding and the Workers get-started examples (bindings-configuration.md).
 
 ## Related
 

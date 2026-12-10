@@ -102,7 +102,7 @@ Legacy filter shapes (`{ type: "eq", key, value }` and `{ type: "and"|"or", filt
 - The source migration examples now filter `timestamp` in milliseconds in both the legacy form (`"1735689600000"`) and the new form (`1735689600000`), consistent with the metadata page (built-in `timestamp` is Unix milliseconds, truncated to the minute).
 - Source: https://developers.cloudflare.com/ai-search/api/migration/workers-binding/ and https://developers.cloudflare.com/ai-search/api/migration/rest-api/ (cloudflare-docs production e254aca, retrieved 2026-12-10)
 - The new REST API filters live under `ai_search_options.retrieval.filters` in the request body.
-- New bindings require a compatibility date of `2026-03-27` or later. The `cf` form of the config is `bindings.ai()` (legacy) versus `bindings.aiSearch({ name })` / `bindings.aiSearchNamespace({ namespace })`; run `cf workers types` for types.
+- New bindings require a compatibility date of `2026-03-27` or later. The `cf` form of the config is `bindings.ai()` (legacy) versus `bindings.aiSearch({ name, dev: { remote: true } })` / `bindings.aiSearchNamespace({ namespace, dev: { remote: true } })`; run `cf workers types` for types.
 
 ## Related
 
