@@ -163,3 +163,9 @@ supabase db lint --schema public
 ```sh
 supabase db lint --level error
 ```
+
+## 既知の missing-relation エラーを無視して lint（CLI 3.6.0）
+
+```sh
+supabase db lint --ignore '42P01:pg_temp.' --fail-on error
+```

@@ -117,6 +117,7 @@ supabase db lint
 | `--level <level>` | 出力レベル（`warning`, `error`。既定 `warning`） |
 | `--remote` | リモートデータベースをリント（CLI v3。ローカルが既定） |
 | `--fail-on <none\|warning\|error>` | 指定レベル以上で非ゼロ終了（既定 `none`） |
+| `--ignore <sqlstate[:text]>` | 指定の SQLSTATE の問題を無視する。`<sqlstate>:<text>` でメッセージに text を含むものだけ無視。繰り返し指定可。ルールを 1 つでも指定すると各関数を最初のエラー以降もチェックするため、報告される問題が増える場合がある（CLI v3.6.0） |
 
 ### 使用例
 
@@ -129,6 +130,9 @@ supabase db lint --schema public
 
 # エラーのみ表示
 supabase db lint --level error
+
+# 一時テーブルへの missing-relation エラーを無視し、エラーがあれば非ゼロ終了
+supabase db lint --ignore '42P01:pg_temp.' --fail-on error
 ```
 
 ### 出力例
@@ -291,6 +295,10 @@ Requires `--experimental` flag or `[experimental.pgdelta] enabled = true` in con
 | `--name <name>` | Name for the generated migration file. |
 | `--apply` | Apply the generated migration to the local database without prompting. |
 | `--no-apply` | Generate the migration file without prompting or applying it to the local database. |
+| `--no-cache` | Disable catalog cache and force fresh shadow database setup. |
+| `--strict-coverage` | Fail when bundled pg-delta finds schema objects it cannot manage instead of leaving them unmanaged. |
+| `--fail-on-destructive` | Exit non-zero without writing a migration when sync warns about destructive changes, like DROP TABLE or DROP COLUMN.（CLI v3.3.0 追加） |
+| `--exit-code` | Exit with status 2 when schema changes are found, without prompting, writing or applying a migration (errors keep exiting 1).（CLI v3.6.0 追加） |
 
 ### 使用例
 
@@ -303,6 +311,7 @@ supabase db schema declarative sync -f add_age --no-apply
 - `--apply` と `--no-apply` は排他（ソース上のコメント）。`--apply` / グローバル `--yes` はローカル DB へ適用し、非対話実行はファイルを書いて適用をスキップする
 - under pg-delta, `db diff` は `supabase/schemas/` を baseline に使わない。schema ファイルから migration を作るには `db schema declarative sync` を使う（`db diff` は live DB と migrations の差分を取る）
 - `sync` は schema ファイルと migration history を比較し、live DB は読まない
+- `--fail-on-destructive` / `--exit-code` は CI 向け。フラグ表は CLI 3.6.0 の `supabase db schema declarative sync -h` で実測（`--no-cache` / `--strict-coverage` も同出力）
 
 ## supabase db schema declarative generate
 
@@ -364,6 +373,9 @@ Exports the schema of a live database (local, linked, or custom URL) into SQL fi
 - ホストを変更する操作（`db push` / `db pull` / `db reset --remote`）は確認が必須。非対話・JSON 出力・agent 実行では `--yes`（または `SUPABASE_YES`、シェルで設定したもののみ有効）が必要
 - 削除済み: `db remote commit` / `db remote changes`、`db branch *`、`db diff --use-pg-schema`、`db pull --use-pg-delta` / `--experimental`
 - Source: https://supabase.com/llms/cli.txt（取得日 2026-11-14、CLI v3.1.0）
+- Source: https://github.com/supabase/cli/releases/tag/v3.6.0（`db lint --ignore` / `declarative sync --exit-code`、取得日 2026-12-10）。フラグは npm `supabase@3.6.0` の `-h` 出力で確認
+- Postgres 13（v3.2.0）と 14（v3.5.0）はローカル DB として非対応。`db.major_version` は 15 以降を指定する（Source: https://github.com/supabase/cli/releases/tag/v3.5.0、取得日 2026-12-10）。別メジャーで作られたローカル DB ボリュームは `supabase start` が拒否する
+- `db reset`（v3.3.0）は完了時に API を準備完了にする。`db dump`（v3.2.0）は Supabase CA を pin し、v3.5.0 で関数の権限を保持する
 
 ## Related
 

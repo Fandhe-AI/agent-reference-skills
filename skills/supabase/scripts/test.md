@@ -10,6 +10,14 @@ supabase test db
 
 `supabase/tests/` ディレクトリ内の `.sql` テストファイルを実行する。`supabase start` が起動している状態で実行する。
 
+## テストファイルを並列実行（CLI 3.6.0）
+
+```sh
+supabase test db --jobs 4
+```
+
+独立したテストファイルにのみ使う。同じ DB オブジェクトを変更するファイルは並列実行で失敗し得る。
+
 ## テストファイルの新規作成
 
 ```sh

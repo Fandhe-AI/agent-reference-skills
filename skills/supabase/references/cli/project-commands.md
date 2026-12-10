@@ -376,6 +376,7 @@ supabase test db [path] [flags]
 
 | フラグ | 説明 |
 |-------|------|
+| `-j, --jobs <n>` | 並列に実行するテストファイルの最大数（CLI v3.6.0）。独立したテストファイルにのみ使う。同じ DB オブジェクトを変更する・フィクスチャ行を共有する・先に setup ファイルが要るファイルは並列実行で失敗し得る |
 | `--remote` | リモートデータベースに対してテスト実行（CLI v3。ローカルが既定） |
 | `--db-url <string>` | 接続文字列で特定のデータベースをテスト。v3 で deprecated（v4 で削除）、`--remote=<url>` を使用 |
 | `--linked` | リンクされたプロジェクトに対してテスト実行。v3 で deprecated（v4 で削除）、`--remote` を使用 |
@@ -520,6 +521,61 @@ supabase config push [flags]
 |-------|------|
 | `--project-ref <ref>` | プロジェクト参照ID。v3 で deprecated（v4 で削除）、`--remote` を使用 |
 
+### supabase config validate
+
+設定ファイル（`config.toml` / `config.json` / `config.jsonc`）の構文エラー・未知 / 削除済みキー・不正な値を検査し、問題を行番号付きで全件報告する。ファイルは変更せず Supabase API にも接続しない。エラーがあれば exit 1。
+
+```bash
+supabase config validate [flags]
+```
+
+#### フラグ
+
+| フラグ | 説明 |
+|-------|------|
+| `--resolve-env` | シェルと `.env` を読み、`env()` 参照が供給する値も検査する。指定しなければ `env()` の値は未検査 |
+
+#### 使用例
+
+```bash
+# 別ディレクトリのプロジェクトを検査
+supabase config validate --workdir path/to/project
+
+# スクリプト・agent 向けに JSON で出力
+supabase config validate --output-format json
+```
+
+### supabase config convert
+
+`supabase/config.toml` を `supabase/config.jsonc` に変換する（コメント保持、元ファイルは `config.toml.bak` へ退避）。`--to toml` で逆変換（JSON 側は `.bak` へ退避）。プロジェクトの全員が CLI 3.1.0 以降を使う必要がある（旧 CLI は `config.jsonc` を無視して既定値で動く）。
+
+```bash
+supabase config convert [flags]
+```
+
+#### フラグ
+
+| フラグ | 説明 |
+|-------|------|
+| `--dry-run` | 変換結果を標準出力に出力し、ファイルは書かない |
+| `--to <json\|toml>` | `json` は `config.jsonc` を、`toml` は `config.toml` を書く（既定 `json`） |
+| `--reason <choice>` | TOML に戻す理由（`editor` / `third-party-tool` / `older-cli` / `ci-or-deploy` / `ai-agent` / `preference` / `other`）。利用統計にのみ使われる |
+
+#### 使用例
+
+```bash
+# 変換結果のプレビュー
+supabase config convert --dry-run
+
+# config.jsonc を config.toml に戻す
+supabase config convert --to toml
+```
+
+#### Notes
+
+- `config diff` / `config pull` も存在する（リモートとの差分表示 / 設定の取り込み。いずれも remote only）。`supabase init` は v3.4.0 から `config.toml` ではなく `config.jsonc` を生成する。既存プロジェクトは変更されず、CLI / Branching はどちらの形式も読む。`config.toml` 固定のツール・CI は `config.jsonc` / `config.json` も見るよう更新する
+- Source: https://supabase.com/llms/cli.txt（取得日 2026-12-10）。フラグは npm `supabase@3.6.0` の `config validate -h` / `config convert -h` で確認。`init` の挙動は https://github.com/supabase/cli/releases/tag/v3.4.0
+
 ## SSO
 
 ### supabase sso
@@ -532,6 +588,9 @@ supabase sso list
 
 # SSO プロバイダ追加
 supabase sso add --type saml --metadata-url <url> --domains <domain>
+
+# SAML の entity ID / metadata URL / ACS URL をこのプロバイダ専用にする（create のみ。sso update は不可）
+supabase sso add --type saml --metadata-url <url> --domains <domain> --dedicated-scope
 
 # SSO プロバイダ更新
 supabase sso update <provider-id> --domains <domain>
@@ -621,6 +680,10 @@ supabase snippets list
 # スニペット詳細表示
 supabase snippets download <snippet-id>
 ```
+
+## Notes
+
+- Source: https://github.com/supabase/cli/releases/tag/v3.6.0（`test db --jobs`）、https://github.com/supabase/cli/releases/tag/v3.3.0（`sso add --dedicated-scope`）。取得日 2026-12-10。フラグは npm `supabase@3.6.0` の `test db -h` / `sso add -h` で確認
 
 ## Related
 
