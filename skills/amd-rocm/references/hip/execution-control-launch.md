@@ -26,11 +26,14 @@ hipModuleLaunchKernel(function, gridX, gridY, gridZ, blockX, blockY, blockZ,
 | `hipFuncSetAttribute` / `hipFuncGetAttribute` / `hipFuncGetAttributes` | Set/query function-level launch attributes |
 | `hipFuncSetCacheConfig` / `hipFuncSetSharedMemConfig` | Configure per-function cache/shared-memory behavior |
 | `hipKernelSetAttribute` / `hipKernelGetFunction` | Manage kernel-specific settings and retrieve a function handle |
+| `hipKernelSetAttributeForDevice` | Sets a device-wide attribute for a kernel on a specific device (HIP 7.17.0) |
 
 ## Notes
 
 - This is the AMD HIP API (`hip*` prefix), not the CUDA runtime API (`cuda*` prefix). HIP and CUDA are source-portable but not source-identical; see `porting-cuda-to-hip.md` and `hipify.md`. CUDA equivalents are covered by the separate `nvidia-cuda` skill.
 - Prefer `hipExtModuleLaunchKernel` over the legacy `hipHccModuleLaunchKernel`.
+- `hipKernelSetAttributeForDevice` is new in HIP 7.17.0 (ROCm Core SDK 10.2.0); `hipLaunchKernel` now validates kernel handles and returns an error for invalid or unloaded handles instead of crashing.
+- Source: https://rocm.docs.amd.com/en/latest/about/release-notes.html (HIP 7.17.0 changelog, retrieved 2026-12-10)
 
 ## Related
 
