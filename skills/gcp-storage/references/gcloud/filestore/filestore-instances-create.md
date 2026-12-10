@@ -51,7 +51,7 @@ EXAMPLES
           --file-share=name=my_vol,capacity=1TB --network=name=default \
           --project=PROJECT_ID
 
-        To create an Enterprise instance named `my-ent-instance` in region `us-central1` with a 2TB volume named `my_vol` on network `my-network`, run:
+        To create an Enterprise instance named `my-ent-instance` in region `us-central1` with a 2TB volume named `my_vol` on network `NETWORK_NAME`, run:
 
         $ gcloud filestore instances create my-ent-instance \
           --zone=us-central1 --tier=ENTERPRISE \
