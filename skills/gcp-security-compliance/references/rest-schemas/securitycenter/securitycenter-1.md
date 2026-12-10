@@ -603,46 +603,6 @@ Message types referenced by the methods listed under `references/rest/securityce
 
 - Version: v1 (same fields in v1beta2, v1beta1)
 
-### Shape of `Access`
-
-Generated from the Discovery schema (not in the official docs); values show each field type:
-
-```json
-{
-  "callerIp": "string",
-  "callerIpGeo": "Geolocation",
-  "methodName": "string",
-  "principalEmail": "string",
-  "principalSubject": "string",
-  "serviceAccountDelegationInfo": "array<ServiceAccountDelegationInfo>",
-  "serviceAccountKeyName": "string",
-  "serviceName": "string",
-  "userAgent": "string",
-  "userAgentFamily": "string",
-  "userName": "string"
-}
-```
-
-### Example `Access` value
-
-Generated from the field types (not in the official docs): a JSON value that matches the table, with empty strings, `0` (`1` where the description allows only positive values), `false`, empty arrays and objects (a nested object is left empty, so its required fields are not shown), and for an enum its first value other than `*_UNSPECIFIED` and deprecated values. int64 values are JSON strings, as in the Discovery `format`. It shows the JSON shape only; it is not a request to send as is (fill in the values the method needs, and omit output-only fields in requests).
-
-```json
-{
-  "callerIp": "",
-  "callerIpGeo": {},
-  "methodName": "",
-  "principalEmail": "",
-  "principalSubject": "",
-  "serviceAccountDelegationInfo": [],
-  "serviceAccountKeyName": "",
-  "serviceName": "",
-  "userAgent": "",
-  "userAgentFamily": "",
-  "userName": ""
-}
-```
-
 ## Options / Props
 
 ### `Access` fields

@@ -460,30 +460,6 @@ Message types referenced by the methods listed under `references/rest/securityce
 
 - Version: v1 (same fields in v1beta2, v1beta1)
 
-### Shape of `GroupFindingsResponse` (v1beta1)
-
-Generated from the Discovery schema (not in the official docs); values show each field type:
-
-```json
-{
-  "groupByResults": "array<GroupResult>",
-  "nextPageToken": "string",
-  "readTime": "string (google-datetime)"
-}
-```
-
-### Example `GroupFindingsResponse` value (v1beta1)
-
-Generated from the field types (not in the official docs): a JSON value that matches the table, with empty strings, `0` (`1` where the description allows only positive values), `false`, empty arrays and objects (a nested object is left empty, so its required fields are not shown), and for an enum its first value other than `*_UNSPECIFIED` and deprecated values. int64 values are JSON strings, as in the Discovery `format`. It shows the JSON shape only; it is not a request to send as is (fill in the values the method needs, and omit output-only fields in requests).
-
-```json
-{
-  "groupByResults": [],
-  "nextPageToken": "",
-  "readTime": "2026-01-01T00:00:00Z"
-}
-```
-
 ## Options / Props
 
 ### `GroupFindingsResponse` (v1beta1) fields
