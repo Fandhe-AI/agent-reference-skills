@@ -81,7 +81,7 @@ Default is `medium`, or `small` on a Pro plan with v2.1.271+. The setting requir
 - 2.1.318: fixed workflows re-running finished agents when resumed after a usage limit.
 - 2.1.340 (changelog): Esc also cancels a workflow you asked to resume while Claude was working; fixed workflows sometimes stopping with a "bad file descriptor" error.
 - Source: https://code.claude.com/docs/en/workflows.md (retrieved 2026-12-10)
-- Source: https://code.claude.com/docs/en/changelog.md (2.1.318, 2.1.323, 2.1.340, retrieved 2026-11-14)
+- Source: https://code.claude.com/docs/en/changelog.md (2.1.318, 2.1.323, 2.1.340, retrieved 2026-12-10)
 - When `availableModels` blocks a model a script requests for an agent, that agent runs on a substituted model under the same rules as subagents.
 - Save a run's script as a reusable command via `/workflows` → select run → `s`, to `.claude/workflows/` (project, shared) or `~/.claude/workflows/` (personal). Runs as `/<name>`. Accepts input via `args` global.
 - Workflow subagents always run in `acceptEdits` mode regardless of session permission mode; file edits auto-approve. Shell/web/MCP tools outside your allowlist can still prompt mid-run.

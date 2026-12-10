@@ -67,7 +67,7 @@ Manage marketplaces:
 - Changelog 2.1.323: `claude plugin install --json` includes `unsetOptionCount` (how many `userConfig` options are not yet set); `claude plugin install` and `/plugin` show a warning instead of success when a plugin's install command writes to stderr; installs fail when a git submodule isn't on the commit its repository records. Changelog 2.1.319: in VS Code, removing a plugin marketplace first checks which of its plugins are installed at that moment.
 - Changelog 2.1.319: `claude plugin update` and `/plugin` "Update now" install dependencies added by the new plugin version, and background auto-update does the same.
 - Source: https://code.claude.com/docs/en/plugins/install.md (retrieved 2026-12-10)
-- Source: https://code.claude.com/docs/en/changelog.md (2.1.319, 2.1.323, 2.1.325, 2.1.337, 2.1.339, retrieved 2026-11-14)
+- Source: https://code.claude.com/docs/en/changelog.md (2.1.319, 2.1.323, 2.1.325, 2.1.337, 2.1.339, retrieved 2026-12-10)
 
 ## Related
 

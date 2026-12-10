@@ -69,7 +69,7 @@ in 45 minutes, check whether the integration tests passed
 - 2.1.319: `/loop` confirmations in cloud sessions note that a timer stops with its container, with an offer of a loop that survives.
 - 2.1.341 (changelog): fixed scheduled tasks running in several sessions at once, or not running in a restarted background session. 2.1.339 (changelog): fixed recurring scheduled tasks skipping a run after a resume or restart and firing extra times on `*/11` and `*/55` minute schedules. 2.1.337 (changelog): `/loop` and other session-only scheduled tasks no longer run twice after forking a still-open session.
 - Source: https://code.claude.com/docs/en/scheduled-tasks.md (retrieved 2026-12-10)
-- Source: https://code.claude.com/docs/en/changelog.md (2.1.319, 2.1.325, 2.1.337, 2.1.339, 2.1.341, retrieved 2026-11-14)
+- Source: https://code.claude.com/docs/en/changelog.md (2.1.319, 2.1.325, 2.1.337, 2.1.339, 2.1.341, retrieved 2026-12-10)
 - Dynamically chosen intervals and the built-in maintenance prompt work on every provider (Bedrock, Claude Platform on AWS, Google Cloud's Agent Platform, Microsoft Foundry included) and with feature-flag fetching turned off; on those providers, or with fetching off, both require v2.1.248+.
 
 ## Related

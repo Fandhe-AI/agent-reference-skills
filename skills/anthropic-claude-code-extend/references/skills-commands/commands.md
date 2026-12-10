@@ -80,7 +80,7 @@ Two annotations appear in the full table:
 - Bundled-skill subcommand versions: `/claude-api upgrade` v2.1.236+, `prompt-audit` v2.1.221+, `cost-optimize` v2.1.247+, `build-eval` / `hillclimb` v2.1.259+, `preserved-thinking-migration` v2.1.282+, `managed-agents-onboard <url|quickstart-name>` v2.1.290+. With a skill named `verify` or `simplify` in a user, project or added-directory location, commit instructions tell Claude to run it before each commit (v2.1.286+).
 - 2.1.323: `/security-review` is now confirmed with you before Claude runs it, and skills' inline git commands stop in bare-repository worktrees and similar folders until you allow them (outside auto mode and bypass). 2.1.325: `/security-review` and skills' inline git commands no longer fail with an error in worktrees of bare repositories, `--separate-git-dir` checkouts and Android `repo` checkouts.
 - Source: https://code.claude.com/docs/en/commands.md (retrieved 2026-12-10)
-- Source: https://code.claude.com/docs/en/changelog.md (2.1.307, 2.1.319, 2.1.323, 2.1.325, 2.1.335, 2.1.337, 2.1.339, retrieved 2026-11-14)
+- Source: https://code.claude.com/docs/en/changelog.md (2.1.307, 2.1.319, 2.1.323, 2.1.325, 2.1.335, 2.1.337, 2.1.339, retrieved 2026-12-10)
 - To add custom commands, write a skill (see `skills.md`).
 - This is a Claude Code CLI feature. For the Agent SDK equivalent, see anthropic-agent-sdk. For the Claude API (Messages API) Agent Skills / tool use, see anthropic-api-tools-mcp.
 

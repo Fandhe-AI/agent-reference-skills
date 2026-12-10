@@ -243,7 +243,7 @@ Version-gated fields: `tool.check` `e.agentId` / `e.ceiling` (v2.1.290+) and `e.
 - 2.1.305: a mod's docked pane stays within 45% of the terminal's width, including a width kept from a wider terminal.
 - 2.1.304: `tool.check` accepts `decider: "person"` and carries `e.isReadOnly`; `settings.read` hooks receive each settings layer and can rewrite the merged settings. `claude plugin validate` no longer prints notes predicting where a mod's hooks would run.
 - Source: https://code.claude.com/docs/en/plugins/mods/reference.md (retrieved 2026-12-10)
-- Source: https://code.claude.com/docs/en/changelog.md (2.1.304, 2.1.305, 2.1.318, 2.1.321, 2.1.323, 2.1.325 – 2.1.339, retrieved 2026-11-14)
+- Source: https://code.claude.com/docs/en/changelog.md (2.1.304, 2.1.305, 2.1.318, 2.1.321, 2.1.323, 2.1.325 – 2.1.339, retrieved 2026-12-10)
 
 ## Related
 

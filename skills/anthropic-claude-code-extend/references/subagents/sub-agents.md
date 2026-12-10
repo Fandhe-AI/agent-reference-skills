@@ -111,7 +111,7 @@ Supported YAML frontmatter fields (only `name` and `description` required):
 - 2.1.312: a subagent's `autoCompactWindow` now lowers the window set by `CLAUDE_CODE_AUTO_COMPACT_WINDOW`; it still never raises it.
 - 2.1.339 (changelog): Claude is less likely to pick a costlier model than your session's for a subagent launch without being asked. 2.1.340 (changelog): messages to a running subagent are no longer refused in organizations that turn on the security-guidance plugin; project and plugin agents whose frontmatter is over 64 KB don't load. 2.1.326 (changelog): `ExitWorktree` refuses to remove a worktree while a background subagent or shell command may still run in it, unless Claude passes `discard_changes`.
 - Source: https://code.claude.com/docs/en/sub-agents.md (retrieved 2026-12-10)
-- Source: https://code.claude.com/docs/en/changelog.md (2.1.312–2.1.325, 2.1.326, 2.1.339, 2.1.340, retrieved 2026-11-14)
+- Source: https://code.claude.com/docs/en/changelog.md (2.1.312–2.1.325, 2.1.326, 2.1.339, 2.1.340, retrieved 2026-12-10)
 
 ## Related
 
