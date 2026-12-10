@@ -3,7 +3,7 @@
 | Name | Description | Path |
 |---|---|---|
 | gcloud workstations clusters | 15 commands (alpha, beta, ga); workstations clusters create … | [workstations-clusters.md](./workstations-clusters.md) |
-| gcloud workstations configs (part 1) | 6 commands (alpha, beta, ga); workstations configs create … | [workstations-configs-1.md](./workstations-configs-1.md) |
+| gcloud workstations configs (part 1) | 6 commands (ga); workstations configs create … | [workstations-configs-1.md](./workstations-configs-1.md) |
 | gcloud workstations configs (part 2) | 15 commands (alpha, beta, ga); workstations configs update … | [workstations-configs-2.md](./workstations-configs-2.md) |
 | gcloud workstations create | 3 commands (alpha, beta, ga); workstations create … | [workstations-create.md](./workstations-create.md) |
 | gcloud workstations delete | 3 commands (alpha, beta, ga); workstations delete … | [workstations-delete.md](./workstations-delete.md) |
