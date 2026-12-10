@@ -566,17 +566,6 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
-Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders, and `--project=PROJECT_ID`; check the target first with the `describe` command of the same group where it exists (see Notes).
-
-```bash
-gcloud beta beyondcorp security-gateways applications add-iam-policy-binding APPLICATION_ID \
-    --location=LOCATION \
-    --security-gateway=SECURITY_GATEWAY \
-    --member=PRINCIPAL \
-    --role=ROLE \
-    --project=PROJECT_ID
-```
-
 ### gcloud beta beyondcorp security-gateways applications create
 
 ```text
@@ -595,15 +584,6 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
-Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders, and `--project=PROJECT_ID`; check the target first with the `describe` command of the same group where it exists (see Notes).
-
-```bash
-gcloud beta beyondcorp security-gateways applications create APPLICATION_ID \
-    --location=LOCATION \
-    --security-gateway=SECURITY_GATEWAY \
-    --project=PROJECT_ID
-```
-
 ### gcloud beta beyondcorp security-gateways applications delete
 
 ```text
@@ -618,15 +598,6 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
-Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders, and `--project=PROJECT_ID`; check the target first with the `describe` command of the same group where it exists (see Notes).
-
-```bash
-gcloud beta beyondcorp security-gateways applications delete APPLICATION_ID \
-    --location=LOCATION \
-    --security-gateway=SECURITY_GATEWAY \
-    --project=PROJECT_ID
-```
-
 ### gcloud beta beyondcorp security-gateways applications describe
 
 ```text
@@ -638,15 +609,6 @@ SYNOPSIS
     gcloud beta beyondcorp security-gateways applications describe
         (APPLICATION : --location=LOCATION --security-gateway=SECURITY_GATEWAY)
         [GCLOUD_WIDE_FLAG ...]
-```
-
-Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders, and `--project=PROJECT_ID`.
-
-```bash
-gcloud beta beyondcorp security-gateways applications describe APPLICATION_ID \
-    --location=LOCATION \
-    --security-gateway=SECURITY_GATEWAY \
-    --project=PROJECT_ID
 ```
 
 ### gcloud beta beyondcorp security-gateways applications get-iam-policy
@@ -663,15 +625,6 @@ SYNOPSIS
         [--sort-by=[FIELD,...]] [GCLOUD_WIDE_FLAG ...]
 ```
 
-Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders, and `--project=PROJECT_ID`.
-
-```bash
-gcloud beta beyondcorp security-gateways applications get-iam-policy APPLICATION_ID \
-    --location=LOCATION \
-    --security-gateway=SECURITY_GATEWAY \
-    --project=PROJECT_ID
-```
-
 ### gcloud beta beyondcorp security-gateways applications list
 
 ```text
@@ -684,15 +637,6 @@ SYNOPSIS
         (--security-gateway=SECURITY_GATEWAY : --location=LOCATION)
         [--filter=EXPRESSION] [--limit=LIMIT] [--page-size=PAGE_SIZE]
         [--sort-by=[FIELD,...]] [--uri] [GCLOUD_WIDE_FLAG ...]
-```
-
-Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders, and `--project=PROJECT_ID`.
-
-```bash
-gcloud beta beyondcorp security-gateways applications list \
-    --security-gateway=SECURITY_GATEWAY \
-    --location=LOCATION \
-    --project=PROJECT_ID
 ```
 
 ### gcloud beta beyondcorp security-gateways applications remove-iam-policy-binding
@@ -710,17 +654,6 @@ SYNOPSIS
         --member=PRINCIPAL --role=ROLE
         [--all | --condition=[KEY=VALUE,...]
           | --condition-from-file=PATH_TO_FILE] [GCLOUD_WIDE_FLAG ...]
-```
-
-Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders, and `--project=PROJECT_ID`; check the target first with the `describe` command of the same group where it exists (see Notes).
-
-```bash
-gcloud beta beyondcorp security-gateways applications remove-iam-policy-binding APPLICATION_ID \
-    --location=LOCATION \
-    --security-gateway=SECURITY_GATEWAY \
-    --member=PRINCIPAL \
-    --role=ROLE \
-    --project=PROJECT_ID
 ```
 
 ### gcloud beta beyondcorp security-gateways applications set-iam-policy
@@ -785,13 +718,12 @@ SYNOPSIS
 ## Notes
 
 - The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
-- Adapted from the official docs: the help of `gcloud beta beyondcorp security-gateways applications add-iam-policy-binding` / `gcloud beta beyondcorp security-gateways applications create` / `gcloud beta beyondcorp security-gateways applications delete` / `gcloud beta beyondcorp security-gateways applications describe` / `gcloud beta beyondcorp security-gateways applications get-iam-policy` / `gcloud beta beyondcorp security-gateways applications list` / `gcloud beta beyondcorp security-gateways applications remove-iam-policy-binding` have no EXAMPLES in any release track on this page; this page adds a minimal example after each help text, built from the SYNOPSIS: the required positional arguments and flags only, with placeholders (`*_ID` for resource arguments, the metavar for flags, and the first value for flags that take one of a list of values), and `--project=PROJECT_ID`; optional arguments are left out. Before running `gcloud beta beyondcorp security-gateways applications add-iam-policy-binding` / `gcloud beta beyondcorp security-gateways applications create` / `gcloud beta beyondcorp security-gateways applications delete` / `gcloud beta beyondcorp security-gateways applications remove-iam-policy-binding`, which change resources or send a request, check the target with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
 - Corrected from the official docs (examples that give only the command): the example of `gcloud beyondcorp security-gateways applications update` (added: `APPLICATION --location=LOCATION --security-gateway=SECURITY_GATEWAY --display-name=DISPLAY_NAME`) in `gcloud help` gives only the command, without the arguments that the SYNOPSIS requires; the example here adds them as the SYNOPSIS placeholders, plus `--project=PROJECT_ID` so that the command does not act on the `core/project` property. Replace them with your values.
 - Corrected from the official docs (update example): the `gcloud beyondcorp security-gateways applications update` example names no field to change; the example here adds `--display-name=DISPLAY_NAME`, the first update flag in the SYNOPSIS that takes a single value, and its description says which field it changes. Use the update flags on this page for other fields.
 - Corrected from the official docs (example description): the description of the `gcloud beyondcorp security-gateways applications update` example in `gcloud help` ("To update the application, run:") does not match the arguments that the example now passes; this page writes "To update the display name of the application, run:" (Adapted).
 - Incomplete example: the `update` example gives only the command; gcloud 593.0.0 fails with "argument (APPLICATION : --location=LOCATION --security-gateway=SECURITY_GATEWAY): Must be specified.". Add the required arguments (see SYNOPSIS and FLAGS on this page).
 - Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: beta, ga.
-- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS. The minimal examples after the help text of commands without EXAMPLES are not from `gcloud help` (see the Adapted from line above).
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/beyondcorp/security-gateways/applications (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
