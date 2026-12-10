@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2 / last verified: 2026-11-14 -->
+<!-- source: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2 / last verified: 2026-12-10 -->
 
 # Prompting Claude Fable 5.2
 
@@ -131,9 +131,10 @@ Use plain words, and write in clear, understandable full sentences. Do not use a
 
 ## Safeguard refusals
 
-- Safety classifiers can decline a request: `stop_reason: "refusal"` with `stop_details.category` naming the category: `cyber`, `bio`, `frontier_llm`, `reasoning_extraction` (the request asks the model to reproduce its internal reasoning in the response text), `general_harms`, or `null` (no named category).
+- Safety classifiers can decline a request: `stop_reason: "refusal"` with `stop_details.category` naming the category: `cyber`, `cryptanalysis` (research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, and at solving the math problems that cryptography relies on), `bio`, `frontier_llm`, `reasoning_extraction` (the request asks the model to reproduce its internal reasoning in the response text), `general_harms`, or `null` (no named category).
 - Benign cybersecurity or life sciences work can trigger `cyber` / `bio`; Anthropic's Cyber Verification Program and Life Sciences Verification Program exist for legitimate organizations. Claude Mythos 5.2 offers the same capabilities as Claude Fable 5.2 only to organizations verified through these programs.
 - Remove prompt, skill or tool-description instructions that ask the model to write out its reasoning in the response. To see how it reasoned, set `display: "summarized"` and read the thinking blocks.
+- On Claude Fable 5.2 and Claude Mythos 5.2, a narrow safeguard can return a `cryptanalysis` or a `cyber` refusal for research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes; some benign math research can get one too. It isn't meant to decline using cryptography in software, though other safeguards might still apply. The Cyber Verification Program doesn't lift it.
 - To retry a declined request on another model, see the official "Refusals, fallback, and billing" section of What's new in Claude Fable 5.2 (outside this skill; fallback mechanics are an anthropic-api-core topic).
 
 ## Where to start
@@ -145,7 +146,7 @@ Use plain words, and write in clear, understandable full sentences. Do not use a
 
 ## Notes
 
-- Source: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2 (retrieved 2026-11-14 via the `.md` twin). Code blocks are verbatim; prose is condensed.
+- Source: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2 (retrieved 2026-12-10 via the `.md` twin; `cryptanalysis` category added). Code blocks are verbatim; prose is condensed.
 - Make instruction changes in new conversations only: on Claude Fable 5.2 a request that fails the prefix check gets a 400 error. To change instructions mid-conversation, put them in the newest turn or append a mid-conversation system message where available.
 - Distinct from Claude Fable 5.1 (see prompting-claude-fable-5-1): the progress-update reminder here uses a colon, the "answer directly without deliberating" instruction no longer works, and ownership, approvals, subagent, and "caution piling up" guidance are new. The official pages differ in this wording; both are kept verbatim in their own pages.
 - Request mechanics (`effort`, `thinking.display`, beta headers, refusal fallback) belong to anthropic-api-core; this page covers prompting-level tuning only.

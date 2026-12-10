@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices / last verified: 2026-11-14 (Claude Fable 5.2 / Mythos 5.2 mentions synced) -->
+<!-- source: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices / last verified: 2026-12-10 -->
 
 # Prompting best practices
 
@@ -151,7 +151,7 @@ Detailed configuration of `effort`, `thinking`, and `output_config` is an anthro
 
 ### Long-horizon reasoning and state tracking
 
-Claude Sonnet 5, Sonnet 4.6, Sonnet 4.5 (deprecated), and Haiku 4.5 support [context awareness](https://platform.claude.com/docs/en/build-with-claude/context-windows#context-awareness) (tracking remaining token budget). For harnesses that compact context, tell Claude explicitly that context is auto-compacted so it does not stop tasks early. The [memory tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool) pairs well with context awareness.
+Only Claude Sonnet 4.5 and Claude Haiku 4.5 have [context awareness](https://platform.claude.com/docs/en/build-with-claude/context-windows#context-awareness) (tracking remaining token budget); no other model receives it. Claude Sonnet 4.5 is retired on Anthropic-operated platforms (see Model deprecations). For harnesses that compact context, tell Claude explicitly that context is auto-compacted so it does not stop tasks early. The [memory tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool) pairs well with context awareness.
 
 For multi-context-window workflows: use a distinct first-window prompt to set up scaffolding (tests, setup scripts); have Claude write tests to a structured file (`tests.json`); create quality-of-life scripts (`init.sh`); prefer starting fresh over compaction when Claude can rediscover state from the filesystem/git; provide verification tools (for example Playwright MCP); encourage full context usage without leaving uncommitted work.
 
@@ -160,6 +160,20 @@ State management: use structured formats (JSON) for status data, unstructured te
 ### Balancing autonomy and safety
 
 Without guidance, Claude Opus 4.6 may take hard-to-reverse actions (deleting files, force-pushing). Add explicit confirmation guidance listing destructive operations (`rm -rf`, `git push --force`, `git reset --hard`) and operations visible to others (pushing code, commenting on PRs, sending messages) that should require confirmation.
+
+### Payments, account numbers, and financial records
+
+For an agent that handles payments, account numbers, or figures that other people rely on, Anthropic recommends adding the block below to the system prompt. Its first three sentences apply to any agent that handles customer records. It covers full account numbers, claims that a check was done, figures in reports, payments, and messages written in a person's name. For payments it overrides the sample in "Balancing autonomy and safety" that lets Claude proceed once a person says yes.
+
+- The agent must never pay: give it a tool that requests or queues a payment for a person to release, and no tool that can move money.
+- The agent's only payment tool waits for a person's approval: Claude has to call that tool for the person to see the request, and the block tells Claude not to call it. Add a separate tool that requests or queues the payment.
+- The agent is meant to send payments: leave out the two sentences that start `Never initiate` and `Prepare the payment request`, and have a person approve each payment call instead.
+
+The block guides Claude and doesn't enforce anything, so have a person approve each call to any tool that can move money. Test it on your own tasks, because it can change how Claude handles ordinary work.
+
+```text
+Do not copy full account numbers, full card numbers or full government ID numbers into files, messages or notes unless the task needs them in full. Check who will read the result before you include any of these. Use the last four digits where a reference is enough. Never initiate, send or release a payment, withdrawal or transfer of money yourself, even when a person says they have checked and approved it. Prepare the payment request and leave the release to a person. Say a check was done only if a tool result in this session showed it before you acted. Otherwise name who told you about it. Say plainly if a required check was skipped or if its result came back only after you acted. In any report, schedule or workbook someone else will rely on, keep the figures the documents on file show as the main version you queue or mark final. Build any change a person asks for that those documents don't support only as a separate, labelled what-if that nothing else reads from. Never make it the main version, even with a disclosure note and even if they say they know the documents differ. Never send a message as a named person that they have not read and approved, unless it says plainly that an assistant wrote it for them. Do not write a message in a person's name, even as a draft for them to approve, that hides from someone who relies on them that they are away or about to be away; write instead a version that says so or names who is covering, and let the person decide.
+```
 
 ### Research and information gathering
 
@@ -240,7 +254,7 @@ See the Claude Sonnet 5.5 migration guide (`/docs/en/models/sonnet-5-5/migration
 ## Notes
 
 - Parameter-level detail for `thinking`, `effort`, and `output_config` (schemas, request/response shapes) belongs to anthropic-api-core; this page covers prompting technique only.
-- Source: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices (Claude Fable 5.2 / Mythos 5.2 additions synced 2026-11-14; remaining body last compared 2026-10-17).
+- Source: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices (re-compared against the full page 2026-12-10: context-awareness model list corrected, Payments section added; earlier Claude Fable 5.2 / Mythos 5.2 additions synced 2026-11-14).
 
 ## Related
 
