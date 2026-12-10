@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud dataplex assets create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder, also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud dataplex assets create - create a Dataplex asset resource
@@ -45,23 +47,25 @@ DESCRIPTION
 EXAMPLES
     To create a Dataplex asset with name test-asset, within zone test-zone, in
     lake test-lake, in location us-central1, with resource type STORAGE_BUCKET,
-    with resource name projects/test-project/buckets/test-bucket, run:
+    with resource name projects/PROJECT_ID/buckets/test-bucket, run:
 
         $ gcloud dataplex assets create test-asset --location=us-central \
             --lake=test-lake --zone=test-zone \
             --resource-type=STORAGE_BUCKET \
-            --resource-name=projects/test-project/buckets/test-bucket
+            --resource-name=projects/PROJECT_ID/buckets/test-bucket \
+            --project=PROJECT_ID
 
     To create a Dataplex asset with name test-asset, within zone test-zone, in
     lake test-lake, in location us-central1, with resource type STORAGE_BUCKET,
-    with resource name projects/test-project/buckets/test-bucket, with
+    with resource name projects/PROJECT_ID/buckets/test-bucket, with
     discovery-enabled, and discovery schedule 0 * * * *, run:
 
         $ gcloud dataplex assets create test-asset --location=us-central \
             --lake=test-lake --zone=test-zone \
             --resource-type=STORAGE_BUCKET \
-            --resource-name=projects/test-project/buckets/test-bucket \
-            --discovery-enabled --discovery-schedule="0 * * * *"
+            --resource-name=projects/PROJECT_ID/buckets/test-bucket \
+            --discovery-enabled --discovery-schedule="0 * * * *" \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Assets resource - Arguments and flags that define the Dataplex asset you
@@ -242,16 +246,18 @@ gcloud dataplex assets create test-asset \
     --lake=test-lake \
     --zone=test-zone \
     --resource-type=STORAGE_BUCKET \
-    --resource-name=projects/test-project/buckets/test-bucket
+    --resource-name=projects/PROJECT_ID/buckets/test-bucket \
+    --project=PROJECT_ID
 
 gcloud dataplex assets create test-asset \
     --location=us-central1 \
     --lake=test-lake \
     --zone=test-zone \
     --resource-type=STORAGE_BUCKET \
-    --resource-name=projects/test-project/buckets/test-bucket \
+    --resource-name=projects/PROJECT_ID/buckets/test-bucket \
     --discovery-enabled \
-    --discovery-schedule="0 * * * *"
+    --discovery-schedule="0 * * * *" \
+    --project=PROJECT_ID
 ```
 
 ### gcloud alpha dataplex assets create
@@ -277,12 +283,41 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud dataplex assets create` | `ASSET` | POSITIONAL ARGUMENTS | ID of the assets or fully qualified identifier for the assets. |
+| `gcloud dataplex assets create` | `--lake=LAKE` | POSITIONAL ARGUMENTS | The identifier of the Dataplex lake resource. |
+| `gcloud dataplex assets create` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location of the Dataplex resource. |
+| `gcloud dataplex assets create` | `--zone=ZONE` | POSITIONAL ARGUMENTS | The identifier of the Dataplex zone resource. |
+| `gcloud dataplex assets create` | `--resource-type=RESOURCE_TYPE` | REQUIRED FLAGS | Type. |
+| `gcloud dataplex assets create` | `--resource-name=RESOURCE_NAME` | REQUIRED FLAGS | "Relative name of the cloud resource that contains the data that is being managed within a lake. |
+| `gcloud dataplex assets create` | `--resource-read-access-mode=RESOURCE_READ_ACCESS_MODE` | REQUIRED FLAGS | Read access mode. |
+| `gcloud dataplex assets create` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud dataplex assets create` | `--description=DESCRIPTION` | OPTIONAL FLAGS | Description of the asset |
+| `gcloud dataplex assets create` | `--display-name=DISPLAY_NAME` | OPTIONAL FLAGS | Display name of the asset |
+| `gcloud dataplex assets create` | `--labels=[KEY=VALUE,...]` | OPTIONAL FLAGS | List of label KEY=VALUE pairs to add. |
+| `gcloud dataplex assets create` | `--validate-only` | OPTIONAL FLAGS | Validate the create action, but don't actually perform it. |
+| `gcloud dataplex assets create` | `--[no-]discovery-enabled` | OPTIONAL FLAGS | Whether discovery is enabled. |
+| `gcloud dataplex assets create` | `--discovery-exclude-patterns=[EXCLUDE_PATTERNS,...]` | OPTIONAL FLAGS | The list of patterns to apply for selecting data to exclude during discovery. |
+| `gcloud dataplex assets create` | `--discovery-include-patterns=[INCLUDE_PATTERNS,...]` | OPTIONAL FLAGS | The list of patterns to apply for selecting data to include during discovery if only a subset of the data should considered. |
+| `gcloud dataplex assets create` | `--discovery-schedule=DISCOVERY_SCHEDULE` | OPTIONAL FLAGS | Cron schedule (https://en.wikipedia.org/wiki/Cron) for running discovery jobs periodically. |
+| `gcloud dataplex assets create` | `--csv-delimiter=CSV_DELIMITER` | OPTIONAL FLAGS | The delimiter being used to separate values. |
+| `gcloud dataplex assets create` | `--[no-]csv-disable-type-inference` | OPTIONAL FLAGS | Whether to disable the inference of data type for CSV data. |
+| `gcloud dataplex assets create` | `--csv-encoding=CSV_ENCODING` | OPTIONAL FLAGS | The character encoding of the data. |
+| `gcloud dataplex assets create` | `--csv-header-rows=CSV_HEADER_ROWS` | OPTIONAL FLAGS | The number of rows to interpret as header rows that should be skipped when reading data rows. |
+| `gcloud dataplex assets create` | `--[no-]json-disable-type-inference` | OPTIONAL FLAGS | Whether to disable the inference of data type for Json data. |
+| `gcloud dataplex assets create` | `--json-encoding=JSON_ENCODING` | OPTIONAL FLAGS | The character encoding of the data. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
 - Corrected from the official docs (runnable form only; the help text above is verbatim): the examples say "in location us-central1" but pass `--location=us-central`, which is not a region ID; the runnable form passes `--location=us-central1`.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/dataplex/assets/create (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
