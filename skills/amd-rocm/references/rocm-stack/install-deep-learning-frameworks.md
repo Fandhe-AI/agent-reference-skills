@@ -32,7 +32,7 @@ python -m pip install --index-url https://stable.repo.amd.com/rocm/whl-next/ \
 | PyTorch | 2.15.0, 2.14.0, 2.13.0 on Linux (2.14.0 / 2.13.0 on Instinct only; 2.15.0 also on Radeon / Ryzen); 2.15.0 on Windows for Radeon / Ryzen | Docker image tag encodes ROCm version, OS, Python, and PyTorch version, e.g. `rocm/pytorch:rocm10.2.0_ubuntu24.04_py3.12_pytorch_release_2.15.0` (Ubuntu 26.04 / Python 3.14 images also exist); pip wheels carry per-architecture extras (`device-all`, `device-gfx950`, `device-gfx942`, ...) |
 | JAX | 0.11.2, 0.11.1, 0.10.2 | Instinct for all three; 0.11.2 also on RDNA3 / RDNA4 (gfx1100-gfx1103, gfx1200, gfx1201); framework-specific ROCm build |
 | TensorFlow | 2.21, 2.20 | 2.19.1 support was dropped in 10.1.0 |
-| DGL | not listed as of 10.1.0 / 10.2.0 | The 10.1.0 and 10.2.0 AI ecosystem matrices no longer lists DGL; follow the framework's own ROCm install guide |
+| DGL | not listed as of 10.1.0 / 10.2.0 | The 10.1.0 and 10.2.0 AI ecosystem matrices no longer list DGL; follow the framework's own ROCm install guide |
 
 ## Notes
 
