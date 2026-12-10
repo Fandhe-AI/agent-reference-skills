@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud beta container binauthz policy evaluate
 
-Adapted (not in the official docs): in this help text, the `evaluate` example names the target project with the `PROJECT_ID` placeholder the existing resources with placeholders (`POLICY_RESOURCE_NAME_ID`), and quotes the shell variables (`"${KUBERNETES_RESOURCE}"`, `"${IMAGE}"`); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `evaluate` example names the target project with the `PROJECT_ID` placeholder, replaces the existing resource names with placeholders (`POLICY_RESOURCE_NAME_ID`), and quotes the shell variables (`"${KUBERNETES_RESOURCE}"`, `"${IMAGE}"`); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME

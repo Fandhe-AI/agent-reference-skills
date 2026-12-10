@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud beta container binauthz policy list
 
+Adapted (not in the official docs): in this help text, the last `list` example uses the fully qualified platform name `projects/my-project-id/platforms/gke` (the help text has `projects/my-project-id/gke`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud beta container binauthz policy list - list Binary Authorization
@@ -33,7 +35,7 @@ EXAMPLES
     or
 
         $ gcloud beta container binauthz policy list \
-          projects/my-project-id/gke
+          projects/my-project-id/platforms/gke
 ```
 
 ### gcloud alpha container binauthz policy list
@@ -67,6 +69,7 @@ SYNOPSIS
 - Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14): the NAME and SYNOPSIS of every command and the full help text of GA commands; the EXAMPLES of alpha / beta commands that have no GA version come from their `--help` (see the EXAMPLES line). Release tracks on this page: alpha, beta.
 - Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
+- Corrected from the official docs: the last `list` example in `gcloud beta container binauthz policy list --help` names the platform `projects/my-project-id/gke`, which is not a fully qualified platform name; the `evaluate` example of the same group (`projects/PROJECT_ID/platforms/gke/policies/...`) shows the form `projects/<project>/platforms/<platform>`, so the example here uses `projects/my-project-id/platforms/gke`.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/beta/container/binauthz/policy/list (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
 ## Related
