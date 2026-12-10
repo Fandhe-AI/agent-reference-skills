@@ -75,7 +75,7 @@ export class MyAgent extends Think<Env> {
 | `truncationStep` | `number` | `8` | Move the read-time truncation cutoff once every this many messages. `1` cuts every turn. |
 | `getSkills()` | sources | `[]` | Agent Skills sources for on-demand activation. |
 | `getSkillScriptRunner()` | runner | `null` | Enables the experimental `run_skill_script` tool. |
-| `fetchTools` | `boolean` | `false` | Turn on the allowlisted, read-only fetch tools (think-tools.md). |
+| `fetchTools` | `false \| object` | `false` | Turn on the allowlisted, read-only fetch tools (think-tools.md). |
 | `messageConcurrency` | strategy | `"queue"` | How overlapping submits behave. |
 | `includeMcpTools` | `boolean` | `true` | Convert connected MCP tools to AI SDK tools and add them to model turns. |
 | `waitForMcpConnections` | `boolean \| { timeout }` | `false` | Wait for MCP servers before inference. |
@@ -118,6 +118,9 @@ export class MyAgent extends Think<Env> {
 - `@cloudflare/codemode` is bundled with `@cloudflare/think`. The Agent Skills parser, sources, and script runner live in `agents/skills` (the script runner pulls `just-bash` through `agents`).
 - Adapted from the official docs: `@callable()` methods are reachable by every connected client and receive untyped JSON at runtime, whatever the TypeScript parameter type says. The source persisted the client object as-is and indexed the model map with the stored `modelTier`, so a value such as `"constructor"` would select an inherited `Object` property instead of a model id. The fences validate the fields before `configure()` and choose the tier with an explicit comparison. Authenticate connections before exposing configuration (routing-authentication reference).
 - Adapted from the official docs: the source shows `@callable()` in both JS and TS variants; decorators require a TypeScript/bundler transform, so only the TS form is shown. A `getModel()` body is shown in full instead of `/* ... */` placeholders. `createAI` is imported from `agents/models/ai-sdk`.
+- Source inconsistency: the `contextOverflow` row above does not mention `classifyChatError`, while think-recovery.md (official recovery page) states that both overflow layers require `classifyChatError` because Think ships no provider-specific matching in core. `@cloudflare/think` 0.25.1 types (`ContextOverflowConfig`) say the same: the app maps the error through `classifyChatError()`, with `defaultContextOverflowClassifier` as the opt-in default. Treat `classifyChatError` as required for overflow recovery.
+- Source inconsistency: `fetchTools` is typed `false | Omit<CreateFetchToolsOptions, "workspace" | "onEvent">` in `@cloudflare/think` 0.25.1, so the row above shows `false \| object`; the official table lists only the `false` default, and think-tools.md passes `{ allowlist, bindings }`.
+- Source inconsistency: this page lists `getScheduledTasksScope()` as `"root"` by default (top-level agent only), while the official scheduled-tasks page (think-scheduled-tasks-workflows.md) says a declaring sub-agent arms its own tasks. Both are kept verbatim; a sub-agent arms its own tasks only when `getScheduledTasksScope()` returns `"all"`, per this page.
 - Source: https://developers.cloudflare.com/agents/harnesses/think/configuration/ (cloudflare-docs production 9849621, fetched 2026-12-09)
 - Distinction: `Agent` state and `@callable` are documented in the sibling agent-class category; model selection for Workers AI is in the cloudflare-ai skill (workers-ai; https://developers.cloudflare.com/workers-ai/).
 

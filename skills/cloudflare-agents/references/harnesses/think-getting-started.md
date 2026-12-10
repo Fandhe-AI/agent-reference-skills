@@ -232,6 +232,7 @@ export class MyAgent extends Think<Env> {
 - Hooks fire on every turn regardless of entry path (see think-lifecycle-hooks.md). The `.tsx` client snippet replaces the source's separate JS/TS variants (the source JS variant is the same code without type annotations).
 - The `routeAgentRequest(request, env)` entry point in the quick start has no authentication: any caller can reach the agent, its workspace tools, and billed model calls. Add `onBeforeConnect` / `onBeforeRequest` checks and bind the instance name to the authenticated user before deploying (routing-authentication reference).
 - Distinction: Workers AI as the model provider is the cloudflare-ai skill (workers-ai; https://developers.cloudflare.com/workers-ai/); `Agent` base class details are in the sibling agent-class category.
+- Source inconsistency: the statement above that context blocks replace `getSystemPrompt()` differs from think-context.md, where blocks render below an explicit `getSystemPrompt()` override and Think's default prompt text is used only when there are no blocks. Both are kept as in the official pages; with an explicit override, both the override text and the blocks are sent.
 - Source: https://developers.cloudflare.com/agents/harnesses/think/getting-started/ (cloudflare-docs production 9849621, fetched 2026-12-09)
 
 ## Related
