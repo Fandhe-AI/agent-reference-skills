@@ -205,7 +205,7 @@ remote = true
 
 If `remote: true` is not specified for Browser Run, Vectorize, mTLS, or Images, Cloudflare **will issue a warning**. If a Workers AI binding has `remote` set to `false`, Cloudflare will **produce an error**. If the property is omitted, Cloudflare connects to the remote resource and issues a warning to add the property.
 
-Updated (see Notes): Wrangler also rejects `remote: false` for Media Transformations, Vectorize, mTLS, and Images, and Browser Run now has a local Chrome simulation by default.
+Updated (see Notes): Wrangler also rejects `remote: false` for Media Transformations, Vectorize, and mTLS (in addition to Workers AI), and Browser Run now has a local Chrome simulation by default.
 
 Dispatch Namespaces (Workers for Platforms) — run the dynamic dispatch Worker locally while connecting to the remote dispatch namespace:
 
@@ -367,7 +367,7 @@ All Worker code is uploaded to a temporary preview environment on Cloudflare, an
 }
 ```
 
-- Remote-binding defaults: Workers AI and Media Transformations use remote resources by default; if you omit `remote`, Wrangler warns, and `remote: true` suppresses the warning. Vectorize and mTLS require `remote: true` to connect (omitting it warns and does not connect). Wrangler rejects `remote: false` for all four binding types because none have a local simulation. Browser Run, Vectorize, mTLS, and Images: `remote: true` is recommended.
+- Remote-binding defaults: Workers AI and Media Transformations use remote resources by default; if you omit `remote`, Wrangler warns, and `remote: true` suppresses the warning. Vectorize and mTLS require `remote: true` to connect (omitting it warns and does not connect). Wrangler rejects `remote: false` for Workers AI, Media Transformations, Vectorize, and mTLS because none have a local simulation (Images does have one). Browser Run, Vectorize, mTLS, and Images: `remote: true` is recommended.
 - Hyperdrive: set `remote: true` to use your deployed Hyperdrive configuration while your Worker runs locally; to connect directly to a database instead, configure `localConnectionString` without `remote: true`.
 - For automated tests that must run completely offline without Cloudflare credentials or remote usage charges, see "Offline and local binding support" in `../vitest-integration/vitest-overview.md`.
 - Source: https://developers.cloudflare.com/workers/local-development/ (cloudflare-docs production `e254aca`, fetched 2026-12-10)
