@@ -13,7 +13,7 @@ Prerequisites: Node.js 24+, a Cloudflare account with Workers AI access, TypeScr
 ```sh
 mkdir my-think-agent && cd my-think-agent
 npm init -y
-npm install @cloudflare/think @cloudflare/computer @cloudflare/ai-chat agents ai zod @ai-sdk/provider react react-dom
+npm install @cloudflare/think @cloudflare/computer agents ai zod @ai-sdk/provider @ai-sdk/react react react-dom
 npm install -D wrangler @cloudflare/vite-plugin @cloudflare/workers-types @vitejs/plugin-react @tailwindcss/vite tailwindcss typescript vite
 ```
 
@@ -67,7 +67,7 @@ import { routeAgentRequest } from "agents";
 export class MyAgent extends Think<Env> {
 	getModel() {
 		return createAI({ binding: this.env.AI })(
-			"@cf/moonshotai/kimi-k2.6",
+			"@cf/deepseek-ai/deepseek-v4.1-flash-1017",
 		);
 	}
 
@@ -91,7 +91,7 @@ export default {
 ```tsx
 import { createRoot } from "react-dom/client";
 import { useAgent } from "agents/react";
-import { useAgentChat } from "@cloudflare/ai-chat/react";
+import { useAgentChat } from "@cloudflare/think/react";
 
 function Chat() {
 	const agent = useAgent({ agent: "MyAgent" });
@@ -141,28 +141,30 @@ if (root) {
 
 ```ts
 import type { LanguageModel } from "ai";
-import type { Session } from "@cloudflare/think";
+import type { ContextConfig } from "agents/context";
 
 export class MyAgent extends Think<Env> {
 	getModel(): LanguageModel {
 		return createAI({ binding: this.env.AI })(
-			"@cf/moonshotai/kimi-k2.6",
+			"@cf/deepseek-ai/deepseek-v4.1-flash-1017",
 		);
 	}
 
-	configureSession(session: Session) {
-		return session
-			.withContext("soul", {
+	configureContext(): ContextConfig[] {
+		return [
+			{
+				label: "soul",
 				provider: {
 					get: async () =>
 						"You are a helpful assistant. Remember important facts about the user.",
 				},
-			})
-			.withContext("memory", {
+			},
+			{
+				label: "memory",
 				description: "Important facts about the user and conversation.",
 				maxTokens: 2000,
-			})
-			.withCachedPrompt();
+			},
+		];
 	}
 }
 ```
@@ -224,16 +226,19 @@ export class MyAgent extends Think<Env> {
 ## Notes
 
 - Out of the box Think provides: the WebSocket chat protocol (compatible with `useAgentChat`), SQLite message persistence, resumable streaming (page refresh replays buffered chunks), workspace file tools (read, ls, find, grep, write, edit, delete), abort/cancel, and error handling with partial message persistence.
-- With `configureSession` the system prompt is built from context blocks, with an overridden `getSystemPrompt()` at the top. The read-only `"soul"` block is the system identity and appears first; the writable `"memory"` block is updated by the model through `set_context`. Memory persists in SQLite and survives hibernation and restarts. Session details live in the Sessions runtime capability documentation.
-- Tools merged on every turn: workspace tools (plus `exec` when the Workspace has a backend), your `getTools()`, extension tools, session tools (`set_context`, `load_context`, `search_context`), skill tools (`activate_skill`, `read_skill_resource`, optional `run_skill_script`), MCP tools, and client tools.
+- When you declare context blocks with `configureContext`, the system prompt is built from those blocks rather than `getSystemPrompt()`. The read-only `"soul"` block is the system identity and appears first; the writable `"memory"` block is updated by the model through `set_context`. A block declared without a `provider` is stored in the agent's SQLite database, so memory survives hibernation and restarts. See think-context.md for context blocks and think-sessions.md for compaction, search, and prompt caching.
+- Tools merged on every turn: workspace tools (plus `exec` when the Workspace has a backend), your `getTools()`, extension tools, context tools (`set_context`, `search_context`, from `configureContext`), skill tools (`activate_skill`, `read_skill_resource`, optional `run_skill_script`), MCP tools, and client tools.
 - Adapted from the official docs: the weather example previously built the query string by interpolation (`?key=...&q=${city}`), which lets a model-supplied value inject extra query parameters. The `getModel()` bodies elided as `/* ... */` in the source are shown in full. The tutorial's `compatibility_date` of `2026-01-28` is the tutorial's own value; other pages use a current date.
 - Hooks fire on every turn regardless of entry path (see think-lifecycle-hooks.md). The `.tsx` client snippet replaces the source's separate JS/TS variants (the source JS variant is the same code without type annotations).
 - The `routeAgentRequest(request, env)` entry point in the quick start has no authentication: any caller can reach the agent, its workspace tools, and billed model calls. Add `onBeforeConnect` / `onBeforeRequest` checks and bind the instance name to the authenticated user before deploying (routing-authentication reference).
 - Distinction: Workers AI as the model provider is the cloudflare-ai skill (workers-ai; https://developers.cloudflare.com/workers-ai/); `Agent` base class details are in the sibling agent-class category.
+- Source: https://developers.cloudflare.com/agents/harnesses/think/getting-started/ (cloudflare-docs production 9849621, fetched 2026-12-09)
 
 ## Related
 
 - [think-overview.md](./think-overview.md)
 - [think-configuration.md](./think-configuration.md)
+- [think-context.md](./think-context.md)
+- [think-sessions.md](./think-sessions.md)
 - [think-tools.md](./think-tools.md)
 - [think-lifecycle-hooks.md](./think-lifecycle-hooks.md)

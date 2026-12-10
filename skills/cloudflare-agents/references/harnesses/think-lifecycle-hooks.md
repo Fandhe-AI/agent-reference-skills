@@ -27,15 +27,16 @@ beforeTurn(ctx: TurnContext) {
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
 | `configureSession(session)` | returns `Session` (async ok) | — | Once during `onStart`, not per turn. |
+| `configureContext()` | returns `ContextConfig[]` (async ok) | — | Once during `onStart`. |
 | `beforeTurn(ctx)` | `TurnConfig \| void` | — | Before `streamText`. |
 | `beforeStep(ctx)` | `StepConfig \| void` | — | Before each model step (forwarded as `prepareStep`). |
 | `beforeToolCall(ctx)` | `ToolCallDecision \| void` | — | Before a server-side tool executes. |
 | `afterToolCall(ctx)` | `void` | — | After a tool outcome is known (executed, blocked, substituted, thrown). |
-| `onStepFinish(ctx)` | `void` | — | After each step (`StepContext` = AI SDK step-finish event). |
+| `onStepEnd(ctx)` | `void` | — | After each step (`StepContext` = AI SDK step-finish event). Replaces `onStepFinish`, which still works but is deprecated. |
 | `onChunk(ctx)` | `void` | — | Per streaming chunk; high frequency, observational. |
 | `onChatResponse(result)` | `void` | — | After the turn completes and the message is persisted; turn lock already released. |
 | `onChatError(error, ctx?)` | error to propagate (sync) | — | On error during a turn. |
-| `classifyChatError(error, ctx?)` | `ChatErrorClassification \| void` (sync) | — | Before `onChatError`, only when `contextOverflow.reactive` is enabled. |
+| `classifyChatError(error, ctx?)` | `ChatErrorClassification \| void` (sync) | — | When a turn errors, to choose retry, compaction, or failure. |
 
 ### TurnContext
 
@@ -44,9 +45,13 @@ beforeTurn(ctx: TurnContext) {
 | `system` | `string` | — | Assembled system prompt. |
 | `messages` | `ModelMessage[]` | — | Assembled (truncated, pruned) messages. |
 | `tools` | `ToolSet` | — | Merged tool set. |
-| `model` | `LanguageModel` | — | Model from `getModel()`. |
+| `model` | `LanguageModel` | — | The resolved model (a string from `getModel()` is already resolved here). |
 | `continuation` | `boolean` | — | Auto-continue turn after a tool result. |
 | `body` | `Record<string, unknown>` | — | Custom body fields from the client request. |
+| `requestId` | `string \| undefined` | — | The request this turn runs for (see Turn identity). |
+| `trigger` | `TurnTrigger \| undefined` | — | What admitted the turn, such as `"ws-chat"`, `"rpc"`, or `"submission"`. |
+| `abortSignal` | `AbortSignal \| undefined` | — | Aborts when the turn is cancelled. Pass it to I/O the hook awaits. |
+| `messenger` | `MessengerContext \| undefined` | — | The messenger thread this turn answers, fixed when the turn was admitted (think-channels-messengers.md). |
 
 ### TurnConfig (all optional)
 
@@ -55,7 +60,7 @@ beforeTurn(ctx: TurnContext) {
 | `model` | `LanguageModel` | — | Override model for this turn. |
 | `system` | `string` | — | Override system prompt. |
 | `messages` | `ModelMessage[]` | — | Override assembled messages. |
-| `tools` | `ToolSet` | — | Extra tools (additive). |
+| `tools` | `ToolSet` | — | Extra tools to merge (additive). Not advised (see Notes and think-tools.md, "Per-turn tool overrides"). |
 | `activeTools` | `string[]` | — | Limit callable tools. |
 | `toolChoice` | `ToolChoice` | — | Force a specific tool call. |
 | `maxSteps` | `number` | — | Override `maxSteps` for this turn. |
@@ -75,7 +80,7 @@ beforeTurn(ctx: TurnContext) {
 | `{ action: "block", reason }` | — | — | Skip the tool; return `reason` as result. |
 | `{ action: "substitute", output }` | — | — | Skip the tool; return `output` as result. |
 
-`ToolCallContext`: `toolName`, `input`, `toolCallId`, `messages`, `abortSignal`. `ToolCallResultContext` adds `durationMs`, `success`, `output` (when successful), `error` (when not).
+`ToolCallContext`: `toolName`, `input`, `toolCallId`, `stepNumber` (index of the step this call belongs to), `requestId` (request ID of the turn making the call), `messages`, `abortSignal`. `ToolCallResultContext` adds `durationMs`, `success`, `output` (when successful), `error` (when not).
 
 ### ChatResponseResult and ChatErrorContext
 
@@ -93,13 +98,28 @@ beforeTurn(ctx: TurnContext) {
 ## Notes
 
 - Corrected from the official docs: the source's read-only mode blocks only `ctx.toolName === "delete"`, so `write`, `edit`, `exec`, `publish`, and any custom or MCP tool with side effects still run. A deny-list naming one mutating tool cannot make an agent read-only; the fence allows `read`, `ls`, `find`, and `grep` (the read-only workspace tools in think-tools.md) and blocks everything else. Add your own read-only tools to the set explicitly.
-- Order: `configureSession()` once at startup, then per turn `beforeTurn()`, then per step `beforeStep()`, `onChunk()`, `beforeToolCall()`, tool executes, `afterToolCall()`, `onStepFinish()`, repeating while steps remain, then `onChatResponse()`.
+- Order: `configureSession()` once at startup, then per turn `beforeTurn()`, then per step `beforeStep()`, `onChunk()`, `beforeToolCall()`, tool executes, `afterToolCall()`, `onStepEnd()`, repeating while steps remain, then `onChatResponse()`.
 - `beforeStep` is for decisions depending on step number or previous results; `output` cannot be toggled per step (the AI SDK `prepareStep` does not accept it).
 - Hooks may reference your own fields (`this.cheapModel`, `this.isReadOnlyMode`, `this.weatherCache`, `this.env.ANALYTICS`); they are illustrative and must be defined by you.
 - `ctx.body` fields come from the client request and are untrusted; for example, appending `ctx.body.selectedFile` to the system prompt is a prompt-injection surface, so validate or restrict it. Do not use `ctx.body` to make authorization decisions.
 - If a wrapped tool returns an `AsyncIterable` for preliminary results, `beforeToolCall` collapses it to its final value. Blocked and substituted calls report `success: true` in `afterToolCall` because the model receives a valid result; only thrown errors are `success: false`.
 - `onChatError`: partial assistant message is persisted before it fires; Think also emits `chat:request:failed` on the `agents:chat` observability channel. `classifyChatError` may receive an `Error`, an AI SDK `APICallError`, or the error message string (in-stream provider errors). Only `"context_overflow"` has an effect today; `"rate_limit"`, `"transient"`, `"fatal"`, `"unknown"` are reserved no-ops. `defaultContextOverflowClassifier` covers Anthropic, OpenAI, Google, Bedrock, and others.
+- Turn identity: every turn has a request ID. `beforeTurn`, `beforeToolCall`, `onChatResponse`, and `onChatError` all receive the same ID for the same turn, so state a subclass keeps for a turn can be keyed by it instead of by a shared field that a later turn could overwrite. Anywhere else inside a turn, such as a tool's `execute` or a helper called from a hook, read `this.activeTurn`: it returns `{ requestId, trigger, continuation, channel? }` for the running turn, and `undefined` outside a turn, including in work a turn schedules to run later. A continuation turn, for example the one that runs after a tool approval, has its own request ID rather than the ID of the turn that asked for the approval.
+- Returning `tools` from `beforeTurn` is supported for backward compatibility but not advised: keep the model's tools the same on every turn instead. Providers cache a prompt by its prefix, and the tool definitions are part of that prefix, so when the tool list changes between turns the next request misses the cache. To reach tools that change, give the model one fixed tool-search tool and have `beforeTurn` supply the catalog it searches, or let the model call the tools from code with `exec` on a codemode backend. Tools returned in `tools` reach the model in `@cloudflare/think` 0.25.1 and later (Agents SDK v0.35.1); in 0.25.0 they are listed in the system prompt but not offered to the model.
+- Source: https://developers.cloudflare.com/agents/harnesses/think/lifecycle-hooks/ (cloudflare-docs production 9849621, fetched 2026-12-09)
 - Distinction: AI SDK stream/step types are from the `vercel-ai-sdk` skill; `Agent` lifecycle (`onStart`, `onRequest`) is in the sibling agent-class category.
+
+### Turn identity example
+
+```ts
+override async beforeTurn(ctx: TurnContext) {
+	console.log("turn", ctx.requestId, "admitted by", ctx.trigger);
+	const profile = await loadProfile({ signal: ctx.abortSignal });
+	return { system: `${ctx.system}\n\n${profile}` };
+}
+```
+
+`loadProfile` is your own function.
 
 ### More beforeTurn / beforeStep / tool-call examples
 
@@ -159,10 +179,10 @@ afterToolCall(ctx: ToolCallResultContext) {
 
 (The `import` lines and module-level constants such as `READ_ONLY_TOOLS` belong at the top of your module; the methods belong in your `Think` subclass.)
 
-### onStepFinish, onChatResponse, onChatError
+### onStepEnd, onChatResponse, onChatError
 
 ```ts
-onStepFinish(ctx: StepContext) {
+onStepEnd(ctx: StepContext) {
 	console.log(
 		`Step ${ctx.stepNumber} (${ctx.finishReason}): ` +
 			`${ctx.usage.inputTokens}in/${ctx.usage.outputTokens}out`,

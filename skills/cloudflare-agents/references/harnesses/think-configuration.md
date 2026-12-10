@@ -14,8 +14,8 @@ Adapted (not in the official docs): the tier lookup falls back to `"fast"` for a
 type MyConfig = { modelTier: "fast" | "capable"; theme: string };
 
 const MODELS = {
-	fast: "@cf/moonshotai/kimi-k2.6",
-	capable: "@cf/meta/llama-4-scout-17b-16e-instruct",
+	fast: "@cf/qwen/qwen3.8-27b",
+	capable: "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
 } as const;
 
 export class MyAgent extends Think<Env> {
@@ -23,18 +23,6 @@ export class MyAgent extends Think<Env> {
 		const stored = this.getConfig<MyConfig>()?.modelTier;
 		const tier = stored === "capable" ? "capable" : "fast";
 		return createAI({ binding: this.env.AI })(MODELS[tier]);
-	}
-
-	configureSession(session: Session) {
-		return session
-			.withContext("soul", {
-				provider: { get: async () => "You are a helpful coding assistant." },
-			})
-			.withContext("memory", {
-				description: "Important facts learned during conversation.",
-				maxTokens: 2000,
-			})
-			.withCachedPrompt();
 	}
 }
 ```
@@ -66,23 +54,34 @@ export class MyAgent extends Think<Env> {
 
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
-| `getModel()` | `LanguageModel` | throws | Return the model to use. |
+| `getModel()` | `string \| LanguageModel` | throws | Return a model id string or a `LanguageModel`. A Workers AI id such as `@cf/...` runs on Workers AI. A `"provider/model"` slug routes through AI Gateway. Both resolve through the bundled `workers-ai-provider` and the binding from `getAIBinding()`. |
+| `getGateway(model)` | options | `undefined` | AI Gateway options (`id`, `metadata`, cache settings) for a string model. Called each time Think resolves a string model. Must return synchronously. |
+| `getAIBinding()` | binding | `this.env.AI` | Workers AI binding used to resolve string models from `getModel()`. |
 | `getSystemPrompt()` | `string` | `"You are a helpful assistant."` | Top of the system prompt, above context blocks. Default used only with no context blocks. |
 | `getTools()` | `ToolSet` | `{}` | AI SDK tool set for the agentic loop. |
 | `getScheduledTasks()` | map | `{}` | Code-declared recurring prompts or handlers. |
+| `getScheduledTasksScope()` | `"root" \| "all"` | `"root"` | Which instances arm the declared tasks: `"root"` (the top-level agent only) or `"all"` (sub-agents too). |
 | `getDefaultTimezone()` | `string` | `undefined` | Default timezone for wall-clock scheduled tasks. |
 | `getMessengers()` | map | `{}` | Messenger ingress and delivery declarations. |
+| `getActions()` | map | `{}` | Server actions with idempotency, approvals, and authorization (think-actions.md). |
+| `configureChannels()` | map | `{}` | Per-channel policy beyond the implicit `web` channel (think-channels-messengers.md). |
+| `messengerConcurrency` | strategy | Burst, 600 ms | Chat SDK concurrency strategy for every messenger on the agent. Set it as a class field. |
 | `maxSteps` | `number` | `10` | Max tool-call rounds per turn. |
 | `sendReasoning` | `boolean` | `true` | Send reasoning chunks to chat clients. |
-| `configureSession()` | `Session` | identity | Add context blocks, compaction, search, skills. |
+| `configureSession()` | `Session` | identity | Configure compaction and search on the conversation (think-sessions.md). |
+| `configureContext()` | `ContextConfig[]` | `[]` | Declare context blocks for the system prompt (think-context.md). |
+| `hydrationByteBudget` | `number` | 32 MiB | Byte budget for loading the transcript at startup. |
+| `mediaEviction` | `boolean \| object` | `true` | Move aged media out of the conversation and into a workspace file. `false` keeps it in the conversation. |
+| `truncationStep` | `number` | `8` | Move the read-time truncation cutoff once every this many messages. `1` cuts every turn. |
 | `getSkills()` | sources | `[]` | Agent Skills sources for on-demand activation. |
 | `getSkillScriptRunner()` | runner | `null` | Enables the experimental `run_skill_script` tool. |
+| `fetchTools` | `boolean` | `false` | Turn on the allowlisted, read-only fetch tools (think-tools.md). |
 | `messageConcurrency` | strategy | `"queue"` | How overlapping submits behave. |
 | `includeMcpTools` | `boolean` | `true` | Convert connected MCP tools to AI SDK tools and add them to model turns. |
 | `waitForMcpConnections` | `boolean \| { timeout }` | `false` | Wait for MCP servers before inference. |
 | `chatRecovery` | object | always on | Durable recovery configuration. |
 | `chatStreamStallTimeoutMs` | `number` | `0` (off) | Abort a turn whose model stream produces no chunk for this long (gap between chunks, including tool execution); routes into bounded recovery. |
-| `contextOverflow` | object | `undefined` | Opt-in mid-turn context-overflow handling (`reactive`, `maxRetries`, `proactive`). Needs `classifyChatError` plus a session compaction function. |
+| `contextOverflow` | object | `undefined` | Opt-in mid-turn context-overflow handling (`reactive`, `maxRetries`, `proactive`). Needs a session compaction function set in `configureSession()`. |
 | `configure<T>(config)` | method | — | Persist a typed configuration object (SQLite; survives hibernation and restarts). |
 | `getConfig<T>()` | `T \| null` | — | Read persisted configuration; `null` if never configured. |
 
@@ -91,11 +90,13 @@ export class MyAgent extends Think<Env> {
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
 | `@cloudflare/think` | module | — | `Think`, `Session`, `skills` namespace. |
+| `@cloudflare/think/react` | module | — | `useAgentChat` for Think agents. |
+| `@cloudflare/think/tools/fetch` | module | — | `createFetchTools()` (allowlisted, read-only HTTP fetches). |
 | `@cloudflare/think/messengers` | module | — | Messenger contracts, Chat SDK bridge, state agent, delivery. |
 | `@cloudflare/think/messengers/telegram` | module | — | Telegram messenger provider and delivery helpers. |
 | `@cloudflare/think/workflows` | module | — | `ThinkWorkflow`, `step.prompt()`. |
 | `@cloudflare/think/tools/execute` | module | — | `createExecuteTool()` (deprecated Code Mode execution tool). |
-| `@cloudflare/think/tools/browser` | module | — | `createBrowserTools()` (Chrome DevTools Protocol tools). |
+| `@cloudflare/think/tools/browser` | module | — | `createBrowserTools()` (deprecated browser tools). |
 | `@cloudflare/think/tools/extensions` | module | — | `createExtensionTools()` (LLM-driven extension loading). |
 | `@cloudflare/think/extensions` | module | — | `ExtensionManager`, `HostBridgeLoopback`. |
 
@@ -104,18 +105,20 @@ export class MyAgent extends Think<Env> {
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
 | `agents` | required | — | Cloudflare Agents SDK. |
-| `ai` | required | — | AI SDK (this page says v6; see think-overview.md for the v6/v7 pairing). |
+| `ai` | required | — | AI SDK v7. |
 | `zod` | required | — | Schema validation (v4). |
-| `@cloudflare/computer` | required | — | Workspace and workspace tools. |
+| `@cloudflare/computer` | required | — | Workspace and workspace tools (0.10). |
 | `@chat-adapter/telegram` | optional | — | Required for Telegram messengers. |
+| `react`, `@ai-sdk/react` | optional | — | Required for `@cloudflare/think/react`. |
 
 ## Notes
 
 - Class generics match `Agent<Env, State, Props>`; persisted configuration is typed at the `configure<T>()` and `getConfig<T>()` call sites.
-- When `configureSession` adds context blocks, the system prompt is an overridden `getSystemPrompt()` followed by those blocks; Think's `this.messages` getter reads directly from Session's tree-structured storage. Context blocks are labelled system-prompt sections the model can read and update; compaction summarizes older messages to stay within the context window. Full Session API is in the Sessions runtime capability documentation.
+- Think stores the conversation and builds the system prompt for you. `configureSession()` sets compaction and search, and `configureContext()` declares the context blocks of the system prompt, such as a `memory` block the model can write to (think-sessions.md, think-context.md). Think's `this.messages` getter reads directly from the session's tree-structured storage.
 - `@cloudflare/codemode` is bundled with `@cloudflare/think`. The Agent Skills parser, sources, and script runner live in `agents/skills` (the script runner pulls `just-bash` through `agents`).
 - Adapted from the official docs: `@callable()` methods are reachable by every connected client and receive untyped JSON at runtime, whatever the TypeScript parameter type says. The source persisted the client object as-is and indexed the model map with the stored `modelTier`, so a value such as `"constructor"` would select an inherited `Object` property instead of a model id. The fences validate the fields before `configure()` and choose the tier with an explicit comparison. Authenticate connections before exposing configuration (routing-authentication reference).
 - Adapted from the official docs: the source shows `@callable()` in both JS and TS variants; decorators require a TypeScript/bundler transform, so only the TS form is shown. A `getModel()` body is shown in full instead of `/* ... */` placeholders. `createAI` is imported from `agents/models/ai-sdk`.
+- Source: https://developers.cloudflare.com/agents/harnesses/think/configuration/ (cloudflare-docs production 9849621, fetched 2026-12-09)
 - Distinction: `Agent` state and `@callable` are documented in the sibling agent-class category; model selection for Workers AI is in the cloudflare-ai skill (workers-ai; https://developers.cloudflare.com/workers-ai/).
 
 ## Related

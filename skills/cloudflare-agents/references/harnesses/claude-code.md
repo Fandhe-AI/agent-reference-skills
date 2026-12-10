@@ -222,7 +222,7 @@ cf deploy --secrets-file .dev.vars
 
 | Option | Description |
 | --- | --- |
-| `model` | The model new sessions start with. `session.setModel()` changes it |
+| `model` | The model new sessions start with, `claude-sonnet-5-5` by default. `session.setModel()` changes it |
 | `appendSystemPrompt` | Passed to `--append-system-prompt` |
 | `allowedTools` | Passed to `--allowedTools` |
 | `disallowedTools` | Passed to `--disallowedTools` |
@@ -263,7 +263,7 @@ Changing `setup` or `version` takes effect when a container next starts. That co
 
 ## Notes
 
-- Source: https://developers.cloudflare.com/agents/harnesses/claude-code/ (cloudflare-docs production 34d908a, fetched 2026-11-14)
+- Source: https://developers.cloudflare.com/agents/harnesses/claude-code/ (cloudflare-docs production 9849621, fetched 2026-12-09)
 - Experimental: `agents/harness/container` is experimental and its API may change in any release.
 - Security: The container is the sandbox. Both CLIs run without their own permission prompts, so treat everything in the container as readable by the agent. Keep credentials out of it, and put [authentication](https://developers.cloudflare.com/agents/runtime/routing/authentication/) in front of every route that reaches the harness. Each prompt can run commands and spend model credit.
 - Use `allowedTools` and `disallowedTools` to limit what Claude Code can do.
