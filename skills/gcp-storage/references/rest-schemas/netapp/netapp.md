@@ -857,7 +857,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `backupVaults` | `array<BackupVault>` (definitions by version: [`BackupVault` (v1)](#backupvault), [`BackupVault` (v1beta1)](#backupvault-v1beta1)) | A list of backupVaults in the project for the specified location. |
+| `backupVaults` | `array<BackupVault>` (definitions by version: [`BackupVault` (v1)](#backupvault-fields), [`BackupVault` (v1beta1)](#backupvault-v1beta1-fields)) | A list of backupVaults in the project for the specified location. |
 | `nextPageToken` | string | The token you can use to retrieve the next page of results. Not returned if there are no more results in the list. |
 | `unreachable` | `array<string>` | Locations that could not be reached. |
 
@@ -929,7 +929,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `nextPageToken` | string | A token identifying a page of results the server should return. |
-| `storagePools` | `array<StoragePool>` (definitions by version: [`StoragePool` (v1)](#storagepool), [`StoragePool` (v1beta1)](#storagepool-v1beta1)) | The list of StoragePools |
+| `storagePools` | `array<StoragePool>` (definitions by version: [`StoragePool` (v1)](#storagepool-fields), [`StoragePool` (v1beta1)](#storagepool-v1beta1-fields)) | The list of StoragePools |
 | `unreachable` | `array<string>` | Locations that could not be reached. |
 
 ### `ListVolumesResponse` fields
