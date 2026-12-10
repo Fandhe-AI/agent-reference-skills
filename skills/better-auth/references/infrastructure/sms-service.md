@@ -52,12 +52,17 @@ interface SendSMSResult {
 
 Use with Better Auth (`dash()` does not send SMS for you; pass `sendSMS` into the plugin callback that already receives the OTP, such as `phoneNumber.sendOTP`, keep it `async`, and `await` the send):
 
+Adapted (not in the official docs): added `advanced.backgroundTasks.handler` (`waitUntil` from your platform) so the awaited send runs off the response path and the response time does not reveal whether the phone number exists.
+
 ```ts
 import { betterAuth } from "better-auth";
 import { phoneNumber } from "better-auth/plugins";
 import { sendSMS } from "@better-auth/infra";
 
 export const auth = betterAuth({
+  advanced: {
+    backgroundTasks: { handler: waitUntil },
+  },
   plugins: [
     phoneNumber({
       sendOTP: async ({ phoneNumber, code }) => {
@@ -109,6 +114,7 @@ Plan requirements: Transactional SMS is not available on Starter; available on P
 ## Notes
 
 - Call `sendSMS` and `createSMSSender` from server code only; they authenticate with your Infrastructure API key. SMS delivery is intended only for authentication flows. Install `@better-auth/infra` and set `BETTER_AUTH_API_KEY` as described in `getting-started.md`; if you omit `apiKey` or `apiUrl`, the client reads `BETTER_AUTH_API_KEY` and `BETTER_AUTH_API_URL`.
+- Adapted: the `Use with Better Auth` sample adds `advanced.backgroundTasks.handler`, which the official sample omits (the official page only mentions it in a callout), so Better Auth passes the `sendOTP` promise to the handler and the response does not wait for delivery. `waitUntil` is your platform's function (for example from `cloudflare:workers`). Without a handler, `sendOTP` is awaited. Do not `void` the send in the callback.
 - Phone numbers must be E.164 (`+[country code][number]`), e.g. `+14155551234` (UK `+447911123456`, Germany `+4915112345678`, Japan `+819012345678`). No missing `+`, spaces, dashes, or parentheses.
 - On serverless, set `advanced.backgroundTasks.handler` to your platform's `waitUntil`; Better Auth then passes the `sendOTP` promise to the handler, so the HTTP response does not wait for delivery (v1.7.30 docs). The v1.7.10 docs said not to await the send (timing attack on number existence); the v1.7.30 official sample awaits it, and the earlier version of this page showed a non-awaited form, which no longer matches the official guidance.
 - Treat `error` as an opaque string. The v1.7.10 docs listed the error strings `"API key not configured"` and `"Invalid phone number"`; the v1.7.30 docs no longer list error strings.
