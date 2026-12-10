@@ -79,6 +79,12 @@ Managed settings still apply (system path outside `~/.claude`). Linux/Windows pr
 | MCP server starts without expected env vars | Server's `.mcp.json` entry doesn't set them | Set per-server `env` inside the `.mcp.json` entry |
 | `Bash(rm *)` deny rule doesn't block `/bin/rm`/`find -delete` | Prefix rules match the literal command string | Add explicit patterns for each variant, or use a `PreToolUse` hook / sandbox |
 
+## Notes
+
+- An array-valued `matcher` is listed as an invalid setting at interactive startup and in `claude doctor`; under `PreToolUse`, `PermissionRequest`, or `PreSkillShellCommand`, none of that file's other hooks load either.
+- Hooks in force-enabled plugins and your organization's mods are covered by the config checks from v2.1.326 or later.
+- Source: https://code.claude.com/docs/en/debug-your-config.md (retrieved 2026-12-10)
+
 ## Related
 
 - [claude-directory.md](./claude-directory.md): every config file location and what reads it

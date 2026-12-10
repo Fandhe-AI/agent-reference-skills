@@ -1,4 +1,4 @@
-<!-- source: https://code.claude.com/docs/en/settings.md / last verified: 2026-10-16 -->
+<!-- source: https://code.claude.com/docs/en/settings.md / last verified: 2026-12-10 -->
 
 # Settings files and precedence
 
@@ -171,6 +171,9 @@ For a few keys whose values restrict a session, Claude Code honors a restrictive
 | `enableArtifact` | `false` from any scope, and `disableArtifact: true` from any scope | Honored even when a managed source sets `true`; nothing turns the Artifact tool back on. Requires v2.1.242 or later |
 | `isolatePeerMachines` | `true` from any scope | Honored even when a managed source sets `false` |
 | `permissions.blockReadsOutsideWorkingDirectories` | `true` from any scope | Honored even when a managed source sets `false`. Requires v2.1.257 or later |
+| `permissions.blockWritesOutsideWorkingDirectories` | `true` from any scope | Honored even when a managed source sets `false`. Requires Claude Code v2.1.314 or later |
+| `permissions.denyInsteadOfPrompting` | `true` from `~/.claude/settings.json` or `--settings` | Honored even when a managed source sets `false`. Requires Claude Code v2.1.319 or later |
+| `disableRemoteControl` | `true` from any scope | Honored even when a managed source sets `false`. Requires Claude Code v2.1.339 or later |
 | `autoMode.classifyAllShell` | `true` from `~/.claude/settings.json` or `--settings` | Honored even when a managed source sets `false` |
 | `remoteControlAtStartup` | `false` from `.claude/settings.json` or `.claude/settings.local.json` | Honored even when a managed source sets `true`; a project or local `true` is ignored |
 | `crossSessionInbound` | A stricter value from `.claude/settings.json` or `.claude/settings.local.json`, on the `accept` < `hold` < `refuse` ladder | Honored over managed, `--settings`, and user values; a project or local value that isn't stricter is ignored |

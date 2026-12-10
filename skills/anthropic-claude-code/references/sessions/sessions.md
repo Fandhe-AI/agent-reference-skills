@@ -41,6 +41,7 @@ claude --continue --fork-session  # branch from the CLI
 - `/clear` saves the previous conversation; resume it with `/resume` or the rewind menu's previous-session entry.
 - Transcripts are stored as JSONL at `~/.claude/projects/<project>/<session-id>.jsonl`. The entry format is internal and can change between releases — use `/export` or the script interfaces (`claude -p --output-format json`, `claude -p --resume`, hook `transcript_path`, or the Agent SDK) instead of parsing JSONL directly.
 - Agent SDK session persistence (mirroring transcripts to S3/Redis/custom backends, resuming across hosts) is a separate topic — see the `anthropic-agent-sdk` skill.
+- `/export <file>` on v2.1.327 or later refuses to overwrite: the file can't already exist. Source: https://code.claude.com/docs/en/sessions (retrieved 2026-12-10)
 
 ## Related
 
