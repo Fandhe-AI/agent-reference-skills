@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud kms ekm-connections add-iam-policy-binding
 
-Adapted (not in the official docs): in this help text, the IAM policy examples use placeholders for principals on real email domains and use the `ROLE_ID` placeholder, also in their descriptions, for role IDs that are not in the IAM roles reference (Notes); the other email addresses and domains on real email domains use the reserved `example.com` domain; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the IAM policy examples name the target project (`--project=PROJECT_ID`), use placeholders for principals on real email domains and use the `ROLE_ID` placeholder, also in their descriptions, for role IDs that are not in the IAM roles reference (Notes); the other email addresses and domains on real email domains use the reserved `example.com` domain; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -34,7 +34,8 @@ EXAMPLES
 
         $ gcloud kms ekm-connections add-iam-policy-binding laplace \
             --location='global' --member='user:PRINCIPAL_EMAIL' \
-            --role='ROLE_ID'
+            --role='ROLE_ID' \
+            --project=PROJECT_ID
 
     To add an IAM policy binding which expires at the end of the year 2022 for
     the role of 'ROLE_ID' and the user 'PRINCIPAL_EMAIL' on the
@@ -44,8 +45,8 @@ EXAMPLES
             --location='global' --member='user:PRINCIPAL_EMAIL' \
             --role='ROLE_ID' \
             --condition='expression=request.time <
-         timestamp("2023-01-01T00:00:00Z"),title=expires_end_of_2022,descrip\
-        tion=Expires at midnight on 2022-12-31'
+         timestamp("2023-01-01T00:00:00Z"),title=expires_end_of_2022,description=Expires at midnight on 2022-12-31' \
+            --project=PROJECT_ID
 
     See https://cloud.google.com/iam/docs/managing-policies for details of
     policy role and member types.
@@ -169,10 +170,13 @@ gcloud kms ekm-connections add-iam-policy-binding laplace \
     --location='global' \
     --member='user:PRINCIPAL_EMAIL' \
     --role='roles/cloudkms.ekmConnectionsAdmin' \
-    --condition='expression=request.time < timestamp("2023-01-01T00:00:00Z"),title=expires_end_of_2022,description=Expires at midnight on 2022-12-31'
+    --condition='expression=request.time < timestamp("2023-01-01T00:00:00Z"),title=expires_end_of_2022,description=Expires at midnight on 2022-12-31' \
+    --project=PROJECT_ID
 ```
 
 ### gcloud kms ekm-connections create
+
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -197,7 +201,8 @@ EXAMPLES
         $ gcloud kms ekm-connections create laplace --location=us-central1 \
             --service-directory-service="foo" \
             --endpoint-filter="foo > bar" --hostname="hostname.foo" \
-            --server-certificates-files=foo.pem,bar.pem
+            --server-certificates-files=foo.pem,bar.pem \
+            --project=PROJECT_ID
 
     The following command creates an ekm connection named laplace within the
     location us-central1 in cloud-kms key management mode with the required
@@ -207,7 +212,8 @@ EXAMPLES
             --service-directory-service="foo" \
             --endpoint-filter="foo > bar" --hostname="hostname.foo" \
             --key-management-mode=cloud-kms --crypto-space-path="foo" \
-            --server-certificates-files=foo.pem,bar.pem
+            --server-certificates-files=foo.pem,bar.pem \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Ekmconnection resource - The KMS ekm connection resource. The arguments in
@@ -291,6 +297,8 @@ NOTES
 
 ### gcloud kms ekm-connections describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder, for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud kms ekm-connections describe - get metadata for an ekmconnection
@@ -306,7 +314,8 @@ EXAMPLES
     The following command returns the metadata for the ekmconnection laplace in
     the location us-east1:
 
-        $ gcloud kms ekm-connections describe laplace --location=us-east1
+        $ gcloud kms ekm-connections describe laplace --location=us-east1 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Ekmconnection resource - The KMS ekm connection resource. The arguments in
@@ -357,6 +366,8 @@ NOTES
 
 ### gcloud kms ekm-connections get-iam-policy
 
+Adapted (not in the official docs): in this help text, the IAM policy examples name the target project (`--project=PROJECT_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud kms ekm-connections get-iam-policy - get the IAM policy for an ekm
@@ -379,7 +390,8 @@ EXAMPLES
     To print the IAM policy for a given ekm connection, run:
 
         $ gcloud kms ekm-connections get-iam-policy --location=my-location \
-            my-ekmconnection
+            my-ekmconnection \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Ekm connection resource - The ekm connection for which to get the IAM
@@ -547,7 +559,7 @@ NOTES
 
 ### gcloud kms ekm-connections remove-iam-policy-binding
 
-Adapted (not in the official docs): in this help text, the IAM policy examples use placeholders for principals on real email domains and use the `ROLE_ID` placeholder, also in their descriptions, for role IDs that are not in the IAM roles reference (Notes); the other email addresses and domains on real email domains use the reserved `example.com` domain; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the IAM policy examples name the target project (`--project=PROJECT_ID`), use placeholders for principals on real email domains and use the `ROLE_ID` placeholder, also in their descriptions, for role IDs that are not in the IAM roles reference (Notes); the other email addresses and domains on real email domains use the reserved `example.com` domain; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -571,7 +583,8 @@ EXAMPLES
 
         $ gcloud kms ekm-connections remove-iam-policy-binding laplace \
             --location='global' --member='user:PRINCIPAL_EMAIL' \
-            --role='ROLE_ID'
+            --role='ROLE_ID' \
+            --project=PROJECT_ID
 
     To remove an IAM policy binding with a condition of
     expression='request.time < timestamp("2023-01-01T00:00:00Z")',
@@ -584,8 +597,8 @@ EXAMPLES
             --location='global' --member='user:PRINCIPAL_EMAIL' \
             --role='ROLE_ID' \
             --condition='expression=request.time <
-         timestamp("2023-01-01T00:00:00Z"),title=expires_end_of_2022,descrip\
-        tion=Expires at midnight on 2022-12-31'
+         timestamp("2023-01-01T00:00:00Z"),title=expires_end_of_2022,description=Expires at midnight on 2022-12-31' \
+            --project=PROJECT_ID
 
     To remove all IAM policy bindings regardless of the condition for the role
     of 'ROLE_ID' and for the user 'PRINCIPAL_EMAIL' on the ekm
@@ -593,7 +606,8 @@ EXAMPLES
 
         $ gcloud kms ekm-connections remove-iam-policy-binding laplace \
             --location='global' --member='user:PRINCIPAL_EMAIL' \
-            --role='ROLE_ID' --all
+            --role='ROLE_ID' --all \
+            --project=PROJECT_ID
 
     See https://cloud.google.com/iam/docs/managing-policies for details of
     policy role and member types.
@@ -722,7 +736,8 @@ gcloud kms ekm-connections remove-iam-policy-binding laplace \
     --location='global' \
     --member='user:PRINCIPAL_EMAIL' \
     --role='roles/cloudkms.ekmConnectionsAdmin' \
-    --condition='expression=request.time < timestamp("2023-01-01T00:00:00Z"),title=expires_end_of_2022,description=Expires at midnight on 2022-12-31'
+    --condition='expression=request.time < timestamp("2023-01-01T00:00:00Z"),title=expires_end_of_2022,description=Expires at midnight on 2022-12-31' \
+    --project=PROJECT_ID
 ```
 
 ### gcloud kms ekm-connections set-iam-policy
@@ -809,7 +824,17 @@ NOTES
         $ gcloud beta kms ekm-connections set-iam-policy
 ```
 
+Adapted (not in the official docs): read-only example in place of the removed `set-iam-policy` example; it shows the current IAM policy of the same resource and changes nothing (see Notes).
+
+```bash
+gcloud kms ekm-connections get-iam-policy laplace \
+    --location=global \
+    --project=PROJECT_ID
+```
+
 ### gcloud kms ekm-connections update
+
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -832,7 +857,8 @@ EXAMPLES
     resolver's hostname within location us-east1:
 
         $ gcloud kms ekm-connections update laplace --location=us-east1 \
-            --hostname=newhostname.foo
+            --hostname=newhostname.foo \
+            --project=PROJECT_ID
 
     The following command updates an ekm-connection named laplace service
     resolver's service_directory_service, endpoint_filter, hostname, and
@@ -841,13 +867,15 @@ EXAMPLES
         $ gcloud kms ekm-connections update laplace --location=us-east1 \
             --service-directory-service="foo" \
             --endpoint-filter="foo > bar" --hostname="newhostname.foo" \
-            --server-certificates-files=foo.pem,bar.pem
+            --server-certificates-files=foo.pem,bar.pem \
+            --project=PROJECT_ID
 
     The following command updates an ekm-connection named laplace
     key_management_mode within location us-east1:
 
         $ gcloud kms ekm-connections update laplace --location=us-east1 \
-            --key-management-mode=manual
+            --key-management-mode=manual \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Ekmconnection resource - The KMS ekm connection resource. The arguments in
@@ -1152,16 +1180,73 @@ SYNOPSIS
           --key-management-mode=KEY_MANAGEMENT_MODE] [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud kms ekm-connections add-iam-policy-binding` | `EKM_CONNECTION` | POSITIONAL ARGUMENTS | ID of the ekm connection or fully qualified identifier for the ekm connection. |
+| `gcloud kms ekm-connections add-iam-policy-binding` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location of the resource. |
+| `gcloud kms ekm-connections add-iam-policy-binding` | `--member=PRINCIPAL` | REQUIRED FLAGS | The principal to add the binding for. |
+| `gcloud kms ekm-connections add-iam-policy-binding` | `--role=ROLE` | REQUIRED FLAGS | Role name to assign to the principal. |
+| `gcloud kms ekm-connections add-iam-policy-binding` | `--condition=[KEY=VALUE,...]` | OPTIONAL FLAGS | A condition to include in the binding. |
+| `gcloud kms ekm-connections add-iam-policy-binding` | `--condition-from-file=PATH_TO_FILE` | OPTIONAL FLAGS | Path to a local JSON or YAML file that defines the condition. |
+| `gcloud kms ekm-connections create` | `EKM_CONNECTION` | POSITIONAL ARGUMENTS | ID of the ekmconnection or fully qualified identifier for the ekmconnection. |
+| `gcloud kms ekm-connections create` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The Google Cloud location for the ekmconnection. |
+| `gcloud kms ekm-connections create` | `--hostname=HOSTNAME` | REQUIRED FLAGS | The hostname of the EKM replica used at TLS and HTTP layers. |
+| `gcloud kms ekm-connections create` | `--server-certificates-files=[SERVER_CERTIFICATES,...]` | REQUIRED FLAGS | A list of filenames of leaf server certificates used to authenticate HTTPS connections to the EKM replica in PEM format. |
+| `gcloud kms ekm-connections create` | `--service-directory-service=SERVICE_DIRECTORY_SERVICE` | REQUIRED FLAGS | The resource name of the Service Directory service pointing to an EKM replica. |
+| `gcloud kms ekm-connections create` | `--endpoint-filter=ENDPOINT_FILTER` | OPTIONAL FLAGS | The filter applied to the endpoints of the resolved service. |
+| `gcloud kms ekm-connections create` | `--crypto-space-path=CRYPTO_SPACE_PATH` | OPTIONAL FLAGS | Crypto space path for the EkmConnection. |
+| `gcloud kms ekm-connections create` | `--key-management-mode=KEY_MANAGEMENT_MODE` | OPTIONAL FLAGS | Key management mode of the ekm connection. |
+| `gcloud kms ekm-connections describe` | `EKM_CONNECTION` | POSITIONAL ARGUMENTS | ID of the ekmconnection or fully qualified identifier for the ekmconnection. |
+| `gcloud kms ekm-connections describe` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The Google Cloud location for the ekmconnection. |
+| `gcloud kms ekm-connections get-iam-policy` | `EKM_CONNECTION` | POSITIONAL ARGUMENTS | ID of the ekm connection or fully qualified identifier for the ekm connection. |
+| `gcloud kms ekm-connections get-iam-policy` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location of the resource. |
+| `gcloud kms ekm-connections get-iam-policy` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud kms ekm-connections get-iam-policy` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud kms ekm-connections get-iam-policy` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud kms ekm-connections get-iam-policy` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud kms ekm-connections list` | `--location=LOCATION` | REQUIRED FLAGS | ID of the location or fully qualified identifier for the location. |
+| `gcloud kms ekm-connections list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud kms ekm-connections list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud kms ekm-connections list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud kms ekm-connections list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud kms ekm-connections list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud kms ekm-connections remove-iam-policy-binding` | `EKM_CONNECTION` | POSITIONAL ARGUMENTS | ID of the ekm connection or fully qualified identifier for the ekm connection. |
+| `gcloud kms ekm-connections remove-iam-policy-binding` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location of the resource. |
+| `gcloud kms ekm-connections remove-iam-policy-binding` | `--member=PRINCIPAL` | REQUIRED FLAGS | The principal to remove the binding for. |
+| `gcloud kms ekm-connections remove-iam-policy-binding` | `--role=ROLE` | REQUIRED FLAGS | The role to remove the principal from. |
+| `gcloud kms ekm-connections remove-iam-policy-binding` | `--all` | OPTIONAL FLAGS | Remove all bindings with this role and principal, irrespective of any conditions. |
+| `gcloud kms ekm-connections remove-iam-policy-binding` | `--condition=[KEY=VALUE,...]` | OPTIONAL FLAGS | The condition of the binding that you want to remove. |
+| `gcloud kms ekm-connections remove-iam-policy-binding` | `--condition-from-file=PATH_TO_FILE` | OPTIONAL FLAGS | Path to a local JSON or YAML file that defines the condition. |
+| `gcloud kms ekm-connections set-iam-policy` | `EKM_CONNECTION` | POSITIONAL ARGUMENTS | ID of the ekm connection or fully qualified identifier for the ekm connection. |
+| `gcloud kms ekm-connections set-iam-policy` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location of the resource. |
+| `gcloud kms ekm-connections set-iam-policy` | `POLICY_FILE` | POSITIONAL ARGUMENTS | Path to a local JSON or YAML formatted file containing a valid policy. |
+| `gcloud kms ekm-connections update` | `EKM_CONNECTION` | POSITIONAL ARGUMENTS | ID of the ekmconnection or fully qualified identifier for the ekmconnection. |
+| `gcloud kms ekm-connections update` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The Google Cloud location for the ekmconnection. |
+| `gcloud kms ekm-connections update` | `--endpoint-filter=ENDPOINT_FILTER` | FLAGS | The filter applied to the endpoints of the resolved service. |
+| `gcloud kms ekm-connections update` | `--hostname=HOSTNAME` | FLAGS | The hostname of the EKM replica used at TLS and HTTP layers. |
+| `gcloud kms ekm-connections update` | `--server-certificates-files=[SERVER_CERTIFICATES,...]` | FLAGS | A list of filenames of leaf server certificates used to authenticate HTTPS connections to the EKM replica in PEM format. |
+| `gcloud kms ekm-connections update` | `--service-directory-service=SERVICE_DIRECTORY_SERVICE` | FLAGS | The resource name of the Service Directory service pointing to an EKM replica. |
+| `gcloud kms ekm-connections update` | `--crypto-space-path=CRYPTO_SPACE_PATH` | FLAGS | Crypto space path for the EkmConnection. |
+| `gcloud kms ekm-connections update` | `--key-management-mode=KEY_MANAGEMENT_MODE` | FLAGS | Key management mode of the ekm connection. |
+
 ## Notes
 
-- Removed from the official examples: the `set-iam-policy` example in `gcloud help` replaces the whole IAM policy of the resource with a local file, so running it with a file that lacks the existing bindings revokes them. To see the current policy, use the `get-iam-policy` command of the same group where it exists. To grant or revoke one role, use the `add-iam-policy-binding` / `remove-iam-policy-binding` commands of the same group where they exist; to replace a whole policy, follow the official IAM guide (https://cloud.google.com/iam/docs/managing-policies), which covers policy versions, conditions and the `etag`.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (IAM policy examples): the `add-iam-policy-binding` / `remove-iam-policy-binding` examples in `gcloud help` pass a short resource ID without `--project`, so gcloud takes the project from the `core/project` property and a same-named resource in another project could get the binding changed; the examples here add `--project=PROJECT_ID` (replace it with the target project, or use the fully qualified resource name).
+- Removed from the official examples: the `set-iam-policy` example in `gcloud help` replaces the whole IAM policy of the resource with a local file, so running it with a file that lacks the existing bindings revokes them. To grant or revoke one role, use the `add-iam-policy-binding` / `remove-iam-policy-binding` commands of the same group where they exist; to replace a whole policy, follow the official IAM guide (https://cloud.google.com/iam/docs/managing-policies), which covers policy versions, conditions and the `etag`. The read-only `get-iam-policy` example after the help text shows the current policy of the same resource.
 - Role ID: `gcloud help` writes `roles/editor` in the example and its description, but it is not listed in the IAM roles reference pages of the gcp-* skills (generated from the roles-permissions pages retrieved 2026-11-14), so this page uses the `ROLE_ID` placeholder in both (Adapted); replace it with the ID of the role to grant or to remove.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
+- Corrected from the official docs (IAM policy examples): the `get-iam-policy` examples in `gcloud help` pass a short resource ID without `--project`, so gcloud takes the project from the `core/project` property and could show the policy or permissions of a same-named resource in another project; the examples here add `--project=PROJECT_ID` (replace it with the target project, or use the fully qualified resource name).
 - Corrected from the official docs (email addresses in examples and flag descriptions): the help text uses `test-user@gmail.com`, `test123@example.domain.com`, `domain:example.domain.com` (in flag descriptions or examples), on real email domains rather than a reserved example domain; copying one into a command could change access for, or send mail to, a real account, so this page writes `test-user@example.com` for `test-user@gmail.com`, `SERVICE_ACCOUNT_NAME@PROJECT_ID.iam.gserviceaccount.com` for `test123@example.domain.com`, `domain:example.com` for `domain:example.domain.com`.
 - Corrected from the official docs (IAM policy examples): the IAM examples in `gcloud help` use `test-user@gmail.com`, an address on a real email domain rather than a reserved example domain, so running them unchanged `add-iam-policy-binding` would grant the role to the account if it exists and `remove-iam-policy-binding` would remove a matching existing binding, revoking the account's access; the examples here use `PRINCIPAL_EMAIL` for `test-user@gmail.com` (replace it with the principal you have approval to change).
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
+- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
 - Example error: the `add-iam-policy-binding` example with `--condition` uses `--role='roles/editor'`; gcloud 593.0.0 rejects it ("Binding with a condition and a basic role is not allowed. Basic roles are `roles/editor`, `roles/owner`, and `roles/viewer`."), and the `--condition` description says "When the condition is specified and is not None, --role cannot be a basic role". Use a role that is not a basic role.
-- Corrected from the official docs (runnable form only; the help text above is verbatim): the conditional binding examples grant `roles/editor`, but the `--condition` description on this page says that with a condition `--role cannot be a basic role` (`roles/editor`, `roles/owner`, `roles/viewer`), and gcloud 593.0.0 rejects the `add-iam-policy-binding` example ("Binding with a condition and a basic role is not allowed"); the runnable forms of `add-iam-policy-binding` and the matching `remove-iam-policy-binding` use `roles/cloudkms.ekmConnectionsAdmin` (Cloud KMS EkmConnections Admin, which includes `cloudkms.ekmConfigs.get`, `cloudkms.ekmConfigs.update` and the `cloudkms.ekmConnections.*` permissions; see `iam/cloudkms.md`).
-- Text taken verbatim (except the examples marked Adapted (see the Corrected and Removed lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the conditional binding examples grant `roles/editor`, but the `--condition` description on this page says that with a condition `--role cannot be a basic role` (`roles/editor`, `roles/owner`, `roles/viewer`), and gcloud 593.0.0 rejects the `add-iam-policy-binding` example ("Binding with a condition and a basic role is not allowed"); the runnable forms of `add-iam-policy-binding` and the matching `remove-iam-policy-binding` use `roles/cloudkms.ekmConnectionsAdmin` (Cloud KMS EkmConnections Admin, which includes `cloudkms.ekmConfigs.get`, `cloudkms.ekmConfigs.update` and the `cloudkms.ekmConnections.*` permissions; see `iam/cloudkms.md`).
+- Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected and Removed lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected and Removed lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/kms/ekm-connections (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
