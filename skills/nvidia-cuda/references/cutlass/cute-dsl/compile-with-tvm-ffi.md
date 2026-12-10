@@ -30,6 +30,11 @@ fake_a = cute.runtime.make_fake_compact_tensor(shape, dtype)  # compile-time-onl
 - Calling from C++ (v4.8.0 wording): the object returned by `cute.compile(..., options="--enable-tvm-ffi")` is itself a `tvm_ffi.Function`. Publish it in TVM FFI's process-global function registry with `tvm_ffi.register_global_func(func_name, f=None, override=False)` (e.g. `tvm_ffi.register_global_func("CuTeDSL_add", compiled, override=True)`); C++ then looks it up with `tvm::ffi::Function::GetGlobal` (or `GetGlobalRequired`, which throws if not found), bypassing the Python interpreter at call time.
 - Host cross-compilation is not supported on the TVM FFI path: `--host-target` cannot be combined with `--enable-tvm-ffi` (raises an error). Use the low-level CuTe ABI AOT path for AArch64 cross-compilation.
 
+- Positional-only fast path (4.9.0): TVM FFI's native ABI accepts positional arguments only, so CuTe DSL returns a direct `tvm_ffi.Function` for a `@cute.jit` function whose runtime arguments are all positional-only (marked with `/`) and have no defaults, avoiding the Python keyword/defaults wrapper and its GIL overhead for Python and C++ callers. The official example signature is `def add_one(a: cute.Tensor, b: cute.Tensor, /):`.
+- A signature with a positional-or-keyword parameter, a default value, a keyword-only parameter, or a top-level dataclass argument uses `TVMFFIJitCompiledFunctionWithKwargs` instead; it keeps calls such as `compiled_add_one(a=a_torch, b=b_torch)` and default handling but has wrapper overhead. A positional-only signature with a default (`def func(a, b=1, /)`) still uses the wrapper.
+- 4.9.0 docs also changed the CUDA-launch-error example to catch `DSLCudaRuntimeError` (imported from `cutlass.base_dsl`) instead of `RuntimeError`, and `cute.runtime.load_module("./add_constant.so", enable_tvm_ffi=True)` now passes `enable_tvm_ffi=True`.
+- Source: https://github.com/NVIDIA/cutlass/blob/v4.9.0/media/docs/pythonDSL/guides/tvm_ffi_compilation.rst (tag v4.9.0, retrieved 2026-12-10)
+
 ## Related
 
 - [Framework Integration](./framework-integration.md)

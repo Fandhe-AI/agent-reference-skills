@@ -52,6 +52,9 @@ row_max.fill_(float("-inf"))
 - Reductions combine onto the destination atomically, so initialize it to the op's identity (`-inf` for `max`, `0` for `sum`).
 - The epilogue function is parsed, never executed: `max` / `sum` / `min` resolve to epilogue reduction operators (the `dim=` keyword exists only in that traced form), not to the Python builtins. Passing the epilogue as a `def` function or as a source string is equivalent.
 
+- v4.9.0 adds a "Gated linear units on a single MMA" section: `from cutlass.operators.fusion.activation import geglu, reglu, swiglu`. A gated unit computes `D = up * activation(gate)` from one wider projection whose `B` columns interleave the two halves along N (even columns `gate`, odd columns `up`); the output `D` is `(M, N // 2)`, half of B's N. `swiglu` (SiLU), `geglu` (erf-form GELU) and `reglu` (ReLU) apply to `accum` directly (`swiglu(accum * alpha)` is rejected; scale the gated result instead). `gate.torch(x)` is the torch reference for the same gate: following the definition above, even columns of `x` are `gate` and odd columns are `up`, i.e. `x[..., 1::2] * activation(x[..., 0::2])` (the notebook words this as "even columns gated by odd ones", which is ambiguous on its own; the notebook compares it against the fused `D` with `assert_close`). Declaring `D` with the full N raises an error ("out's N dimension (512) must be 256, narrowed 2x by the epilogue's gated activation").
+- Source: https://github.com/NVIDIA/cutlass/blob/v4.9.0/operators/examples/001_gemm_with_fused_epilogue.ipynb (tag v4.9.0, retrieved 2026-12-10)
+
 ## Related
 
 - [Tutorial 000: GEMM](./tutorial-000-gemm.md)

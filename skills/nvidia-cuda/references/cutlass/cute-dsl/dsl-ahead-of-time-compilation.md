@@ -13,6 +13,8 @@ compiled_fn.export_to_c(
 
 # Python-side loading of a pre-compiled module (no JIT needed)
 mod = cute.runtime.load_module("./out/my_kernel.o")
+# after linking the object into a shared library:
+# mod = cute.runtime.load_module("./out/libmy_kernel.so")
 ```
 
 ```c
@@ -49,6 +51,11 @@ CUTE_DSL_CUDA_ERROR_CHECK(ret);   // macro defined in the generated header
 
 - Custom types are **not** supported for AOT compilation.
 - Object files depend on the CUDA runtime library version; embedded metadata is checked at load time to catch ABI incompatibility.
+
+- 4.9.0 docs: the export example now compiles with fake arguments, `cute.compile(print_tensor, a, make_fake_stream())` with `a = make_fake_compact_tensor(cutlass.Float32, (cute.sym_int32(), cute.sym_int32()), stride_order=(1, 0))`, creates the output directory first (`os.makedirs("./artifacts", exist_ok=True)`; the directory must exist), and imports CUDA types from `cuda.bindings.driver` (the earlier `cutlass.cute.cuda` import is gone). `from_dlpack` is imported from `cutlass.cute.runtime`.
+- 4.9.0 docs: the `.so` form of `load_module` applies after linking the object into a shared library.
+- 4.9.0 docs: the C++ executable links `libcute_dsl_runtime.so` (previously documented as `libcuda_dialect_runtime.so`) or `libcuda_dialect_runtime_static.a`, found in `<wheel_install_path>/lib`, along with the CUDA driver and runtime libraries.
+- Source: https://github.com/NVIDIA/cutlass/blob/v4.9.0/media/docs/pythonDSL/guides/ahead_of_time_compilation.rst (tag v4.9.0, retrieved 2026-12-10)
 
 ## Related
 

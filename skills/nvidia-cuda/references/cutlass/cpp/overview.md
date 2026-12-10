@@ -28,6 +28,8 @@ CUTLASS (CUDA Templates for Linear Algebra Subroutines and Solvers) is a collect
 - This page corresponds to `latest/overview.html` (outside the `media/docs/cpp/` URL prefix that the rest of this category follows).
 - 4.8.1 (CHANGELOG, Oct. 2026): patch release; the CHANGELOG lists CuTe DSL bug fixes and known issues only, and no C++ header change. `media/docs` is byte-identical between the v4.8.0 and v4.8.1 tags, so the pages of this category remain verified against v4.8.0 docs.
 - Source: https://github.com/NVIDIA/cutlass/blob/v4.8.1/CHANGELOG.md (tag v4.8.1, retrieved 2026-11-14)
+- CHANGELOG 4.9.0 (C++): all CUTLASS C++ kernels now apply the `nv_mma_throughput` pragma at the kernel entry function, enabling compiler optimizations tuned for matrix multiply-accumulate operations; the changelog states the pragma will be required with future CUDA releases to maintain peak performance. Details: https://docs.nvidia.com/cuda/cuda-programming-guide/05-appendices/cpp-language-extensions.html#mma-throughput-pragma
+- Source: https://github.com/NVIDIA/cutlass/blob/v4.9.0/CHANGELOG.md (tag v4.9.0, retrieved 2026-12-10)
 
 ## Related
 
