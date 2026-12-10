@@ -969,7 +969,7 @@ Authorization: Bearer ACCESS_TOKEN
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
 | `name` | path | string | yes | Required in the URL: names the resource that this method acts on. Identifier. The full name of the Restore resource. Format: `projects/*/locations/*/restorePlans/*/restores/*` Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/restorePlans/{restorePlansId}/restores/{restoresId}`. |
-| `updateMask` | query | string (google-fieldmask) | no | Optional. This is used to specify the fields to be overwritten in the Restore targeted for update. The values for each of these updated fields will be taken from the `restore` provided with this request. Field names are relative to the root of the resource. If no `update_mask` is provided, all fields in `restore` will be written to the target Restore resource. Note that OUTPUT_ONLY and IMMUTABLE fields in `restore` are ignored and are not used to update the target Restore. |
+| `updateMask` | query | string (google-fieldmask) | no | Optional. This is used to specify the fields to be overwritten in the Restore targeted for update. The values for each of these updated fields will be taken from the `restore` provided with this request. Field names are relative to the root of the resource. If no `update_mask` is provided, all fields in `restore` will be written to the target Restore resource. Note that OUTPUT_ONLY and IMMUTABLE fields in `restore` are ignored and are not used to update the target Restore. See Notes for the REST URL form of field masks. |
 
 ### `gkebackup.projects.locations.restorePlans.restores.setIamPolicy` parameters
 
