@@ -49,529 +49,140 @@ For information about general response elements, go to [Error responses](https:/
 
 The following table lists Amazon S3 error codes.
 
-- **`AccessControlListNotSupported`**
-  - **Description:** The bucket does not allow ACLs.
-  - **HTTP status code:** 400 Bad Request
-
-- **`AccessDenied`**
-  - **Description:** Access Denied
-  - **HTTP status code:** 403 Forbidden
-
-- **`AccessPointAlreadyOwnedByYou`**
-  - **Description:** An access point with an identical name already exists in your account.
-  - **HTTP status code:** 409 Conflict
-
-- **`AccountProblem`**
-  - **Description:** There is a problem with your AWS account that prevents the operation from completing successfully. For further assistance, see [Contact Us](https://aws.amazon.com/contact-us/).
-  - **HTTP status code:** 403 Forbidden
-
-- **`AllAccessDisabled`**
-  - **Description:** All access to this Amazon S3 resource has been disabled. For further assistance, see [Contact Us](https://aws.amazon.com/contact-us/).
-  - **HTTP status code:** 403 Forbidden
-
-- ** `AmbiguousGrantByEmailAddress` **
-  - **Description:** The email address that you provided is associated with more than one account.
-  - **HTTP status code:** 400 Bad Request
-
-- ** `AuthorizationHeaderMalformed` **
-  - **Description:** The authorization header that you provided is not valid.
-  - **HTTP status code:** 400 Bad Request
-
-- ** `AuthorizationQueryParametersError` **
-  - **Description:** The authorization query parameters that you provided are not valid.
-  - **HTTP status code:** 400 Bad Request
-
-- **`BadDigest`**
-  - **Description:** The Content-MD5 or checksum value that you specified did not match what the server received.
-  - **HTTP status code:** 400 Bad Request
-
-- **`BucketAlreadyExists`**
-  - **Description:** The requested bucket name is not available. The bucket namespace is shared by all users of the system. Specify a different name and try again.
-  - **HTTP status code:** 409 Conflict
-
-- **`BucketAlreadyOwnedByYou`**
-  - **Description:** The bucket that you tried to create already exists, and you own it. Amazon S3 returns this error in all AWS Regions except in the US East (N. Virginia) Region (us-east-1). For legacy compatibility, if you re-create an existing bucket that you already own in us-east-1, Amazon S3 returns 200 OK and resets the bucket access control lists (ACLs). For Amazon S3 on Outposts, the bucket that you tried to create already exists in your Outpost and you own it.
-  - **HTTP status code:** `409 Conflict` (in all Regions except us-east-1)
-
-- **`BucketHasAccessPointsAttached`**
-  - **Description:** The bucket you tried to delete has access points attached. Delete your access points before deleting your bucket.
-  - **HTTP status code:** 400 Bad Request
-
-- **`BucketNotEmpty`**
-  - **Description:** The bucket that you tried to delete is not empty.
-  - **HTTP status code:** 409 Conflict
-
-- **`ClientTokenConflict`**
-  - **Description:** Your Multi-Region Access Point idempotency token was already used for a different request.
-  - **HTTP status code:** 409 Conflict
-
-- **`ConnectionClosedByRequester`**
-  - **Description:** Returned to the original caller when an error is encountered while reading the WriteGetObjectResponse body.
-  - **HTTP status code:** 400 Bad Request
-
-- **`ConditionalRequestConflict`**
-  - **Description:** A conflicting operation occurred. If using PutObject you can retry the request. If using multipart upload you should initiate another CreateMultipartUpload request and re-upload each part.
-  - **HTTP status code:** 409 Conflict
-
-- **`CredentialsNotSupported`**
-  - **Description:** This request does not support credentials.
-  - **HTTP status code:** 400 Bad Request
-
-- **`CrossLocationLoggingProhibited`**
-  - **Description:** Cross-Region logging is not allowed. Buckets in one AWS Region cannot log information to a bucket in another Region.
-  - **HTTP status code:** 403 Forbidden
-
-- **`DeviceNotActiveError`**
-  - **Description:** The device is not currently active.
-  - **HTTP status code:** 400 Bad Request
-
-- **`EndpointNotFound`**
-  - **Description:** Direct requests to the correct endpoint.
-  - **HTTP status code:** 400 Bad Request
-
-- **`EntityTooSmall`**
-  - **Description:** Your proposed upload is smaller than the minimum allowed object size.
-  - **HTTP status code:** 400 Bad Request
-
-- **`EntityTooLarge`**
-  - **Description:** Your proposed upload exceeds the maximum allowed object size. For more information, see [Amazon Simple Storage Service endpoints and quotas](https://docs.aws.amazon.com/general/latest/gr/s3.html) in the AWS General Reference. / **HTTP status code:** 400 Bad Request
-  - **Description:** Your proposed download exceeds the maximum allowed size.  / **HTTP status code:** 405 Method Not Allowed
-
-- **`ExpiredToken`**
-  - **Description:** The provided token has expired.
-  - **HTTP status code:** 400 Bad Request
-
-- **`IllegalLocationConstraintException`**
-  - **Description:** This error might occur for the following reasons:+  You are trying to access a bucket from a different Region than where the bucket exists. <br />+  You attempt to create a bucket with a location constraint that corresponds to a different region than the regional endpoint the request was sent to.
-  - **HTTP status code:** 400 Bad Request
-
-- **`IllegalVersioningConfigurationException` **
-  - **Description:** The versioning configuration specified in the request is not valid.
-  - **HTTP status code:** 400 Bad Request
-
-- **`IncompleteBody`**
-  - **Description:** You did not provide the number of bytes specified by the Content-Length HTTP header.
-  - **HTTP status code:** 400 Bad Request
-
-- **`IncorrectEndpoint`**
-  - **Description:** The specified bucket exists in another Region. Direct requests to the correct endpoint.
-  - **HTTP status code:** 400 Bad Request
-
-- **`IncorrectNumberOfFilesInPostRequest`**
-  - **Description:** POST requires exactly one file upload per request.
-  - **HTTP status code:** 400 Bad Request
-
-- **`InlineDataTooLarge`**
-  - **Description:** The inline data exceeds the maximum allowed size.
-  - **HTTP status code:** 400 Bad Request
-
-- **`InternalError`**
-  - **Description:** An internal error occurred. Try again.
-  - **HTTP status code:** 500 Internal Server Error
-
-- **`InvalidAccessKeyId`**
-  - **Description:** The AWS access key ID that you provided does not exist in our records.
-  - **HTTP status code:** 403 Forbidden
-
-- **`InvalidAccessPoint`**
-  - **Description:** The specified access point name or account is not valid.
-  - **HTTP status code:** 400 Bad Request
-
-- **`InvalidAccessPointAliasError`**
-  - **Description:** The specified access point alias name is not valid.
-  - **HTTP status code:** 400 Bad Request
-
-- **`InvalidAddressingHeader`**
-  - **Description:** You must specify the Anonymous role.
-  - **HTTP status code:** N/A
-
-- **`InvalidArgument`**
-  - **Description:** This error might occur for the following reasons:+  A ListBuckets request is made to a Regional endpoint that is different from the Region specified in the `bucket-region` parameter. <br />+  The specified argument was not valid. <br />+  The request was missing a required header. <br />+  The specified argument was incomplete or in the wrong format. <br />+  The specified argument must have a length greater than or equal to 3.
-  - **HTTP status code:** 400 Bad Request
-
-- **`InvalidBucketAclWithObjectOwnership`**
-  - **Description:** Bucket cannot have ACLs set with ObjectOwnership's BucketOwnerEnforced setting.
-  - **HTTP status code:** 400 Bad Request
-
-- **`InvalidBucketName`**
-  - **Description:** The specified bucket is not valid.
-  - **HTTP status code:** 400 Bad Request
-
-- **`InvalidBucketOwnerAWSAccountID`**
-  - **Description:** The value of the expected bucket owner parameter must be an AWS account ID.
-  - **HTTP status code:** 400 Bad Request
-
-- **`InvalidBucketState`**
-  - **Description:** The request is not valid for the current state of the bucket.
-  - **HTTP status code:** 409 Conflict
-
-- **`InvalidDigest`**
-  - **Description:** The Content-MD5 or checksum value that you specified is not valid.
-  - **HTTP status code:** 400 Bad Request
-
-- **`InvalidEncryptionAlgorithmError`**
-  - **Description:** The encryption request that you specified is not valid. The valid value is AES256.
-  - **HTTP status code:** 400 Bad Request
-
-- **`InvalidHostHeader`**
-  - **Description:** The host headers provided in the request used the incorrect style addressing.
-  - **HTTP status code:** 400 Bad Request
-
-- **`InvalidHttpMethod`**
-  - **Description:** The request is made using an unexpected HTTP method.
-  - **HTTP status code:** 400 Bad Request
-
-- **`InvalidLocationConstraint`**
-  - **Description:** The specified location (Region) constraint is not valid. For more information about selecting a Region for your buckets, see [Buckets overview](https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingBucket.html#access-bucket-intro).
-  - **HTTP status code:** 400 Bad Request
-
-- **`InvalidObjectState`**
-  - **Description:** The operation is not valid for the current state of the object.
-  - **HTTP status code:** 403 Forbidden
-
-- **`InvalidPart`**
-  - **Description:** One or more of the specified parts could not be found. The part might not have been uploaded, or the specified entity tag might not have matched the part's entity tag.
-  - **HTTP status code:** 400 Bad Request
-
-- **`InvalidPartOrder`**
-  - **Description:** The list of parts was not in ascending order. The parts list must be specified in order by part number.
-  - **HTTP status code:** 400 Bad Request
-
-- **`InvalidPayer`**
-  - **Description:** All access to this object has been disabled. For further assistance, see [Contact Us](https://aws.amazon.com/contact-us/).
-  - **HTTP status code:** 403 Forbidden
-
-- **`InvalidPolicyDocument`**
-  - **Description:** The content of the form does not meet the conditions specified in the policy document.
-  - **HTTP status code:** 400 Bad Request
-
-- **InvalidRange**
-  - **Description:** The requested range cannot be satisfied.
-  - **HTTP status code:** 416 Requested Range Not Satisfiable
-
-- **InvalidRegion**
-  - **Description:** You've attempted to create a Multi-Region Access Point in a Region that you haven't opted in to.
-  - **HTTP status code:** 403 Forbidden
-
-- **`InvalidRequest`**
-  - **Description:** This error might occur for the following reasons:+  An unpaginated ListBuckets request is made from an account that has an approved general purpose bucket quota higher than 10,000. You must make paginated requests to list the buckets in an account with more than 10,000 buckets. <br />+  The request is using the wrong signature version. Use `AWS4-HMAC-SHA256` (Signature Version 4). <br />+  An access point can be created only for an existing bucket. <br />+  The access point is not in a state where it can be deleted. <br />+  An access point can be listed only for an existing bucket. <br />+  The next token is not valid. <br />+  At least one action must be specified in a lifecycle rule. <br />+  At least one lifecycle rule must be specified. <br />+  The number of lifecycle rules must not exceed the allowed limit of 1000 rules. <br />+  The range for the `MaxResults` parameter is not valid. <br />+  Amazon S3 Transfer Acceleration is not supported for buckets with non-DNS compliant names. <br />+  Amazon S3 Transfer Acceleration is not supported for buckets with periods (.) in their names. <br />+  The Amazon S3 Transfer Acceleration endpoint supports only virtual style requests. <br />+  Amazon S3 Transfer Acceleration is not configured on this bucket. <br />+  Amazon S3 Transfer Acceleration is disabled on this bucket. <br />+  Amazon S3 Transfer Acceleration is not supported on this bucket. For assistance, contact [Support](https://aws.amazon.com/contact-us/). <br />+  Amazon S3 Transfer Acceleration cannot be enabled on this bucket. For assistance, contact [Support](https://aws.amazon.com/contact-us/). <br />+   Conflicting values provided in HTTP headers and query parameters.  <br />+   Conflicting values provided in HTTP headers and POST form fields.  <br />+  CopyObject request made on objects larger than 5GB in size.
-  - **HTTP status code:** 400 Bad Request
-
-- **`InvalidSessionException`**
-  - **Description:** Returned if the session doesn't exist anymore because it timed out or expired.
-  - **HTTP status code:** 400 Bad Request
-
-- **`InvalidSignature`**
-  - **Description:** The request signature that the server calculated does not match the signature that you provided. Check your AWS secret access key and signing method. For more information, see [Signing and authenticating REST requests](https://docs.aws.amazon.com/AmazonS3/latest/userguide/RESTAuthentication.html).
-  - **HTTP status code:** 400 Bad Request
-
-- **`InvalidSecurity`**
-  - **Description:** The provided security credentials are not valid.
-  - **HTTP status code:** 403 Forbidden
-
-- **`InvalidStorageClass`**
-  - **Description:** The storage class that you specified is not valid.
-  - **HTTP status code:** 400 Bad Request
-
-- **`InvalidTargetBucketForLogging`**
-  - **Description:** The target bucket for logging either does not exist, is not owned by you, or does not have the appropriate grants for the log-delivery group.
-  - **HTTP status code:** 400 Bad Request
-
-- **`InvalidToken`**
-  - **Description:** The provided token is malformed or otherwise not valid.
-  - **HTTP status code:** 400 Bad Request
-
-- **`InvalidURI`**
-  - **Description:** The specified URI couldn't be parsed.
-  - **HTTP status code:** 400 Bad Request
-
-- **`KeyTooLongError`**
-  - **Description:** Your key is too long.
-  - **HTTP status code:** 400 Bad Request
-
-- **`KMS.DisabledException`**
-  - **Description:** The request was rejected because the specified KMS key is not enabled.
-  - **HTTP status code:** 400 Bad Request
-
-- **`KMS.InvalidKeyUsageException`**
-  - **Description:** The request was rejected for one of the following reasons: + The KeyUsage value of the KMS key is incompatible with the API operation. <br />+ The encryption algorithm or signing algorithm specified for the operation is incompatible with the type of key material in the KMS key (KeySpec). For encrypting, decrypting, re-encrypting, and generating data keys, the KeyUsage must be ENCRYPT\_DECRYPT. For signing and verifying messages, the KeyUsage must be SIGN\_VERIFY. For generating and verifying message authentication codes (MACs), the KeyUsage must be GENERATE\_VERIFY\_MAC. For deriving key agreement secrets, the KeyUsage must be KEY\_AGREEMENT. To find the KeyUsage of a KMS key, use the DescribeKey operation.  To find the encryption or signing algorithms supported for a particular KMS key, use the DescribeKey operation.
-  - **HTTP status code:** 400 Bad Request
-
-- **`KMS.KMSInvalidStateException`**
-  - **Description:** The request was rejected because the state of the specified resource is not valid for this request. This exception means one of the following: + The key state of the KMS key is not compatible with the operation.<br />To find the key state, use the DescribeKey operation. For more information about which key states are compatible with each KMS operation, see [Key states of AWS KMS keys](https://docs.aws.amazon.com/kms/latest/developerguide/key-state.html) in the *AWS Key Management Service Developer Guide*. <br />+ For cryptographic operations on KMS keys in custom key stores, this exception represents a general failure with many possible causes. To identify the cause, see the error message that accompanies the exception.
-  - **HTTP status code:** 400 Bad Request
-
-- **`KMS.NotFoundException`**
-  - **Description:** The request was rejected because the specified entity or resource could not be found.
-  - **HTTP status code:** 400 Bad Request
-
-- **`MalformedACLError`**
-  - **Description:** The ACL that you provided was not well formed or did not validate against our published schema.
-  - **HTTP status code:** 400 Bad Request
-
-- **`MalformedPOSTRequest` **
-  - **Description:** The body of your POST request is not well-formed multipart/form-data.
-  - **HTTP status code:** 400 Bad Request
-
-- **`MalformedXML`**
-  - **Description:** The XML that you provided was not well formed or did not validate against our published schema.
-  - **HTTP status code:** 400 Bad Request
-
-- **`MaxMessageLengthExceeded`**
-  - **Description:** Your request was too large.
-  - **HTTP status code:** 400 Bad Request
-
-- **`MaxPostPreDataLengthExceededError`**
-  - **Description:** Your POST request fields preceding the upload file were too large.
-  - **HTTP status code:** 400 Bad Request
-
-- **`MetadataTooLarge`**
-  - **Description:** Your metadata headers exceed the maximum allowed metadata size.
-  - **HTTP status code:** 400 Bad Request
-
-- **`MethodNotAllowed`**
-  - **Description:** The specified method is not allowed against this resource.
-  - **HTTP status code:** 405 Method Not Allowed
-
-- **`MissingAuthenticationToken`**
-  - **Description:** The request was not signed.
-  - **HTTP status code:** 403 Forbidden
-
-- **`MissingContentLength`**
-  - **Description:** You must provide the Content-Length HTTP header.
-  - **HTTP status code:** 411 Length Required
-
-- **`MissingRequestBodyError`**
-  - **Description:** You sent an empty XML document as a request.
-  - **HTTP status code:** 400 Bad Request
-
-- **`MissingSecurityHeader`**
-  - **Description:** Your request is missing a required header.
-  - **HTTP status code:** 400 Bad Request
-
-- **`NoLoggingStatusForKey`**
-  - **Description:** There is no such thing as a logging status subresource for a key.
-  - **HTTP status code:** 400 Bad Request
-
-- **`NoSuchAsyncRequest`**
-  - **Description:** The specified request was not found.
-  - **HTTP status code:** 404 Not Found
-
-- **`NoSuchBucket`**
-  - **Description:** The specified bucket does not exist.
-  - **HTTP status code:** 404 Not Found
-
-- **`NoSuchBucketPolicy`**
-  - **Description:** The specified bucket does not have a bucket policy.
-  - **HTTP status code:** 404 Not Found
-
-- **`NoSuchCORSConfiguration`**
-  - **Description:** The specified bucket does not have a CORS configuration.
-  - **HTTP status code:** 404 Not Found
-
-- **`NoSuchKey`**
-  - **Description:** The specified key does not exist.
-  - **HTTP status code:** 404 Not Found
-
-- **`NoSuchLifecycleConfiguration`**
-  - **Description:** The specified lifecycle configuration does not exist.
-  - **HTTP status code:** 404 Not Found
-
-- **`NoSuchMultiRegionAccessPoint`**
-  - **Description:** The specified Multi-Region Access Point does not exist.
-  - **HTTP status code:** 404 Not Found
-
-- **`NoSuchObjectLockConfiguration`**
-  - **Description:** The specified object does not have an ObjectLock configuration.
-  - **HTTP status code:** 404 Not Found
-
-- **`NoSuchWebsiteConfiguration`**
-  - **Description:** The specified bucket does not have a website configuration.
-  - **HTTP status code:** 404 Not Found
-
-- **`NoSuchTagSet`**
-  - **Description:** The specified tag does not exist.
-  - **HTTP status code:** 404 Not Found
-
-- **`NoSuchUpload`**
-  - **Description:** The specified multipart upload does not exist. The upload ID might not be valid, or the multipart upload might have been aborted or completed.
-  - **HTTP status code:** 404 Not Found
-
-- **`NoSuchPart`**
-  - **Description:** The specified multipart upload part does not exist. Either the part has not been uploaded, or the part number exceeds the number of parts in the completed object.
-  - **HTTP status code:** 404 Not Found
-
-- **`NoSuchVersion` **
-  - **Description:** The version ID specified in the request does not match an existing version.
-  - **HTTP status code:** 404 Not Found
-
-- **`NotDeviceOwnerError`**
-  - **Description:** The device that generated the token is not owned by the authenticated user.
-  - **HTTP status code:** 400 Bad Request
-
-- **`NotImplemented`**
-  - **Description:** A header that you provided implies functionality that is not implemented.
-  - **HTTP status code:** 501 Not Implemented
-
-- **`NotModified`**
-  - **Description:** The resource was not changed.
-  - **HTTP status code:** 304 Not Modified
-
-- **`NoTransformationDefined`**
-  - **Description:** No transformation found for this Object Lambda Access Point.
-  - **HTTP status code:** 404 Not Found
-
-- **`NotSignedUp`**
-  - **Description:** Your account is not signed up for the Amazon S3 service. You must sign up before you can use Amazon S3. You can sign up at the following URL: [https://aws.amazon.com/s3](https://aws.amazon.com/s3/)
-  - **HTTP status code:** 403 Forbidden
-
-- **`ObjectLockConfigurationNotFoundError`**
-  - **Description:** The Object Lock configuration does not exist for this bucket.
-  - **HTTP status code:** 404 Not Found
-
-- **`OwnershipControlsNotFoundError`**
-  - **Description:** The bucket ownership controls were not found.
-  - **HTTP status code:** 404 Not Found
-
-- **`OperationAborted`**
-  - **Description:** A conflicting conditional operation is currently in progress against this resource. Try again.
-  - **HTTP status code:** 409 Conflict
-
-- **`PermanentRedirect`**
-  - **Description:** The bucket that you are attempting to access must be addressed using the specified endpoint. Send all future requests to this endpoint.
-  - **HTTP status code:** 301 Moved Permanently
-
-- **`PermanentRedirectControlError`**
-  - **Description:** The API operation you are attempting to access must be addressed using the specified endpoint. Send all future requests to this endpoint.
-  - **HTTP status code:** 301 Moved Permanently
-
-- **`PreconditionFailed`**
-  - **Description:** At least one of the preconditions that you specified did not hold.
-  - **HTTP status code:** 412 Precondition Failed
-
-- **`Redirect`**
-  - **Description:** Temporary redirect. You are being redirected to the bucket while the Domain Name System (DNS) server is being updated.
-  - **HTTP status code:** 307 Temporary Redirect
-
-- **`RequestHeaderSectionTooLarge`**
-  - **Description:** The request header and query parameters used to make the request exceed the maximum allowed size.
-  - **HTTP status code:** 400 Bad Request
-
-- **`RequestIsNotMultiPartContent`**
-  - **Description:** A bucket POST request must be of the enclosure-type multipart/form-data.
-  - **HTTP status code:** 412 Precondition Failed
-
-- **`RequestTimeout`**
-  - **Description:** Your socket connection to the server was not read from or written to within the timeout period.
-  - **HTTP status code:** 400 Bad Request
-
-- **`RequestTimeTooSkewed`**
-  - **Description:** The difference between the request time and the server's time is too large.
-  - **HTTP status code:** 403 Forbidden
-
-- **`RequestTorrentOfBucketError`**
-  - **Description:** Requesting the torrent file of a bucket is not permitted.
-  - **HTTP status code:** 400 Bad Request
-
-- **`ResponseInterrupted`**
-  - **Description:** Returned to the original caller when an error is encountered while reading the WriteGetObjectResponse body.
-  - **HTTP status code:** 400 Bad Request
-
-- **`RestoreAlreadyInProgress`**
-  - **Description:** The object restore is already in progress.
-  - **HTTP status code:** 409 Conflict
-
-- **`ServerSideEncryptionConfigurationNotFoundError`**
-  - **Description:** The server-side encryption configuration was not found.
-  - **HTTP status code:** 400 Bad Request
-
-- **`ServiceUnavailable`**
-  - **Description:** Service is unable to handle request.
-  - **HTTP status code:** 503 Service Unavailable
-
-- **`SignatureDoesNotMatch`**
-  - **Description:** The request signature that the server calculated does not match the signature that you provided. Check your AWS secret access key and signing method. For more information, see [REST Authentication](https://docs.aws.amazon.com/AmazonS3/latest/userguide/RESTAuthentication.html).
-  - **HTTP status code:** 403 Forbidden
-
-- **`SlowDown`**
-  - **Description:** Please reduce your request rate.
-  - **HTTP status code:** 503 Slow Down
-
-- **`503 SlowDown`**
-  - **Description:** Slow Down
-  - **HTTP status code:** 503 Slow Down
-
-- **`TagPolicyException`**
-  - **Description:** The tag policy does not allow the specified value for the following tag key.
-  - **HTTP status code:** 400 Bad Request
-
-- **`TemporaryRedirect`**
-  - **Description:** You are being redirected to the bucket while the Domain Name System (DNS) server is being updated.
-  - **HTTP status code:** 307 Temporary Redirect
-
-- **`TokenCodeInvalidError`**
-  - **Description:** The serial number and/or token code you provided is not valid.
-  - **HTTP status code:** 400 Bad Request
-
-- **`TokenRefreshRequired`**
-  - **Description:** The provided token must be refreshed.
-  - **HTTP status code:** 400 Bad Request
-
-- **`TooManyAccessPoints`**
-  - **Description:** You have attempted to create more access points than are allowed for an account. For more information, see [Amazon Simple Storage Service endpoints and quotas](https://docs.aws.amazon.com/general/latest/gr/s3.html) in the AWS General Reference.
-  - **HTTP status code:** 400 Bad Request
-
-- **`TooManyBuckets`**
-  - **Description:** You have attempted to create more buckets than are allowed for an account. For more information, see [Amazon Simple Storage Service endpoints and quotas](https://docs.aws.amazon.com/general/latest/gr/s3.html) in the AWS General Reference.
-  - **HTTP status code:** 400 Bad Request
-
-- **`TooManyMultiRegionAccessPointregionsError`**
-  - **Description:** You have attempted to create a Multi-Region Access Point with more Regions than are allowed for an account. For more information, see [Amazon Simple Storage Service endpoints and quotas](https://docs.aws.amazon.com/general/latest/gr/s3.html) in the AWS General Reference.
-  - **HTTP status code:** 400 Bad Request
-
-- **`TooManyMultiRegionAccessPoints`**
-  - **Description:** You have attempted to create more Multi-Region Access Points than are allowed for an account. For more information, see [Amazon Simple Storage Service endpoints and quotas](https://docs.aws.amazon.com/general/latest/gr/s3.html) in the AWS General Reference.
-  - **HTTP status code:** 400 Bad Request
-
-- **`UnauthorizedAccessError`**
-  - **Description:** Applicable in China Regions only. Returned when a request is made to a bucket that doesn't have an ICP license. For more information, see [ICP Recordal](https://www.amazonaws.cn/en/support/icp/).
-  - **HTTP status code:** 403 Forbidden
-
-- **`UnexpectedContent`**
-  - **Description:** This request contains unsupported content.
-  - **HTTP status code:** 400 Bad Request
-
-- **`UnexpectedIPError`**
-  - **Description:** Applicable in China Regions only. This request was rejected because the IP was unexpected.
-  - **HTTP status code:** 403 Forbidden
-
-- **`UnsupportedArgument`**
-  - **Description:** The request contained an unsupported argument.
-  - **HTTP status code:** 400 Bad Request
-
-- **`UnsupportedSignature`**
-  - **Description:** The provided request is signed with an unsupported STS Token version or the signature version is not supported.
-  - **HTTP status code:** 400 Bad Request
-
-- **`UnresolvableGrantByEmailAddress`**
-  - **Description:** The email address that you provided does not match any account on record.
-  - **HTTP status code:** 400 Bad Request
-
-- **`UserKeyMustBeSpecified`**
-  - **Description:** The bucket POST request must contain the specified field name. If it is specified, check the order of the fields.
-  - **HTTP status code:** 400 Bad Request
-
-- **`NoSuchAccessPoint`**
-  - **Description:** The specified access point does not exist.
-  - **HTTP status code:** 404 Not Found
-
-- **`InvalidTag`**
-  - **Description:** Your request contains tag input that is not valid. For example, your request might contain duplicate keys, keys or values that are too long, or system tags.
-  - **HTTP status code:** 400 Bad Request
-
-- **`MalformedPolicy`**
-  - **Description:** Your policy contains a principal that is not valid.
-  - **HTTP status code:** 400 Bad Request
+| Error code | Description | HTTP status code |
+| --- | --- | --- |
+| `AccessControlListNotSupported` | The bucket does not allow ACLs. | 400 Bad Request |
+| `AccessDenied` | Access Denied | 403 Forbidden |
+| `AccessPointAlreadyOwnedByYou` | An access point with an identical name already exists in your account. | 409 Conflict |
+| `AccountProblem` | There is a problem with your AWS account that prevents the operation from completing successfully. For further assistance, see [Contact Us](https://aws.amazon.com/contact-us/). | 403 Forbidden |
+| `AllAccessDisabled` | All access to this Amazon S3 resource has been disabled. For further assistance, see [Contact Us](https://aws.amazon.com/contact-us/). | 403 Forbidden |
+| `AmbiguousGrantByEmailAddress` | The email address that you provided is associated with more than one account. | 400 Bad Request |
+| `AuthorizationHeaderMalformed` | The authorization header that you provided is not valid. | 400 Bad Request |
+| `AuthorizationQueryParametersError` | The authorization query parameters that you provided are not valid. | 400 Bad Request |
+| `BadDigest` | The Content-MD5 or checksum value that you specified did not match what the server received. | 400 Bad Request |
+| `BucketAlreadyExists` | The requested bucket name is not available. The bucket namespace is shared by all users of the system. Specify a different name and try again. | 409 Conflict |
+| `BucketAlreadyOwnedByYou` | The bucket that you tried to create already exists, and you own it. Amazon S3 returns this error in all AWS Regions except in the US East (N. Virginia) Region (us-east-1). For legacy compatibility, if you re-create an existing bucket that you already own in us-east-1, Amazon S3 returns 200 OK and resets the bucket access control lists (ACLs). For Amazon S3 on Outposts, the bucket that you tried to create already exists in your Outpost and you own it. | `409 Conflict` (in all Regions except us-east-1) |
+| `BucketHasAccessPointsAttached` | The bucket you tried to delete has access points attached. Delete your access points before deleting your bucket. | 400 Bad Request |
+| `BucketNotEmpty` | The bucket that you tried to delete is not empty. | 409 Conflict |
+| `ClientTokenConflict` | Your Multi-Region Access Point idempotency token was already used for a different request. | 409 Conflict |
+| `ConnectionClosedByRequester` | Returned to the original caller when an error is encountered while reading the WriteGetObjectResponse body. | 400 Bad Request |
+| `ConditionalRequestConflict` | A conflicting operation occurred. If using PutObject you can retry the request. If using multipart upload you should initiate another CreateMultipartUpload request and re-upload each part. | 409 Conflict |
+| `CredentialsNotSupported` | This request does not support credentials. | 400 Bad Request |
+| `CrossLocationLoggingProhibited` | Cross-Region logging is not allowed. Buckets in one AWS Region cannot log information to a bucket in another Region. | 403 Forbidden |
+| `DeviceNotActiveError` | The device is not currently active. | 400 Bad Request |
+| `EndpointNotFound` | Direct requests to the correct endpoint. | 400 Bad Request |
+| `EntityTooSmall` | Your proposed upload is smaller than the minimum allowed object size. | 400 Bad Request |
+| `EntityTooLarge` | Your proposed upload exceeds the maximum allowed object size. For more information, see [Amazon Simple Storage Service endpoints and quotas](https://docs.aws.amazon.com/general/latest/gr/s3.html) in the AWS General Reference. | 400 Bad Request |
+| `EntityTooLarge` | Your proposed download exceeds the maximum allowed size. | 405 Method Not Allowed |
+| `ExpiredToken` | The provided token has expired. | 400 Bad Request |
+| `IllegalLocationConstraintException` | This error might occur for the following reasons:+  You are trying to access a bucket from a different Region than where the bucket exists. <br />+  You attempt to create a bucket with a location constraint that corresponds to a different region than the regional endpoint the request was sent to. | 400 Bad Request |
+| `IllegalVersioningConfigurationException` | The versioning configuration specified in the request is not valid. | 400 Bad Request |
+| `IncompleteBody` | You did not provide the number of bytes specified by the Content-Length HTTP header. | 400 Bad Request |
+| `IncorrectEndpoint` | The specified bucket exists in another Region. Direct requests to the correct endpoint. | 400 Bad Request |
+| `IncorrectNumberOfFilesInPostRequest` | POST requires exactly one file upload per request. | 400 Bad Request |
+| `InlineDataTooLarge` | The inline data exceeds the maximum allowed size. | 400 Bad Request |
+| `InternalError` | An internal error occurred. Try again. | 500 Internal Server Error |
+| `InvalidAccessKeyId` | The AWS access key ID that you provided does not exist in our records. | 403 Forbidden |
+| `InvalidAccessPoint` | The specified access point name or account is not valid. | 400 Bad Request |
+| `InvalidAccessPointAliasError` | The specified access point alias name is not valid. | 400 Bad Request |
+| `InvalidAddressingHeader` | You must specify the Anonymous role. | N/A |
+| `InvalidArgument` | This error might occur for the following reasons:+  A ListBuckets request is made to a Regional endpoint that is different from the Region specified in the `bucket-region` parameter. <br />+  The specified argument was not valid. <br />+  The request was missing a required header. <br />+  The specified argument was incomplete or in the wrong format. <br />+  The specified argument must have a length greater than or equal to 3. | 400 Bad Request |
+| `InvalidBucketAclWithObjectOwnership` | Bucket cannot have ACLs set with ObjectOwnership's BucketOwnerEnforced setting. | 400 Bad Request |
+| `InvalidBucketName` | The specified bucket is not valid. | 400 Bad Request |
+| `InvalidBucketOwnerAWSAccountID` | The value of the expected bucket owner parameter must be an AWS account ID. | 400 Bad Request |
+| `InvalidBucketState` | The request is not valid for the current state of the bucket. | 409 Conflict |
+| `InvalidDigest` | The Content-MD5 or checksum value that you specified is not valid. | 400 Bad Request |
+| `InvalidEncryptionAlgorithmError` | The encryption request that you specified is not valid. The valid value is AES256. | 400 Bad Request |
+| `InvalidHostHeader` | The host headers provided in the request used the incorrect style addressing. | 400 Bad Request |
+| `InvalidHttpMethod` | The request is made using an unexpected HTTP method. | 400 Bad Request |
+| `InvalidLocationConstraint` | The specified location (Region) constraint is not valid. For more information about selecting a Region for your buckets, see [Buckets overview](https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingBucket.html#access-bucket-intro). | 400 Bad Request |
+| `InvalidObjectState` | The operation is not valid for the current state of the object. | 403 Forbidden |
+| `InvalidPart` | One or more of the specified parts could not be found. The part might not have been uploaded, or the specified entity tag might not have matched the part's entity tag. | 400 Bad Request |
+| `InvalidPartOrder` | The list of parts was not in ascending order. The parts list must be specified in order by part number. | 400 Bad Request |
+| `InvalidPayer` | All access to this object has been disabled. For further assistance, see [Contact Us](https://aws.amazon.com/contact-us/). | 403 Forbidden |
+| `InvalidPolicyDocument` | The content of the form does not meet the conditions specified in the policy document. | 400 Bad Request |
+| InvalidRange | The requested range cannot be satisfied. | 416 Requested Range Not Satisfiable |
+| InvalidRegion | You've attempted to create a Multi-Region Access Point in a Region that you haven't opted in to. | 403 Forbidden |
+| `InvalidRequest` | This error might occur for the following reasons:+  An unpaginated ListBuckets request is made from an account that has an approved general purpose bucket quota higher than 10,000. You must make paginated requests to list the buckets in an account with more than 10,000 buckets. <br />+  The request is using the wrong signature version. Use `AWS4-HMAC-SHA256` (Signature Version 4). <br />+  An access point can be created only for an existing bucket. <br />+  The access point is not in a state where it can be deleted. <br />+  An access point can be listed only for an existing bucket. <br />+  The next token is not valid. <br />+  At least one action must be specified in a lifecycle rule. <br />+  At least one lifecycle rule must be specified. <br />+  The number of lifecycle rules must not exceed the allowed limit of 1000 rules. <br />+  The range for the `MaxResults` parameter is not valid. <br />+  Amazon S3 Transfer Acceleration is not supported for buckets with non-DNS compliant names. <br />+  Amazon S3 Transfer Acceleration is not supported for buckets with periods (.) in their names. <br />+  The Amazon S3 Transfer Acceleration endpoint supports only virtual style requests. <br />+  Amazon S3 Transfer Acceleration is not configured on this bucket. <br />+  Amazon S3 Transfer Acceleration is disabled on this bucket. <br />+  Amazon S3 Transfer Acceleration is not supported on this bucket. For assistance, contact [Support](https://aws.amazon.com/contact-us/). <br />+  Amazon S3 Transfer Acceleration cannot be enabled on this bucket. For assistance, contact [Support](https://aws.amazon.com/contact-us/). <br />+   Conflicting values provided in HTTP headers and query parameters.  <br />+   Conflicting values provided in HTTP headers and POST form fields.  <br />+  CopyObject request made on objects larger than 5GB in size. | 400 Bad Request |
+| `InvalidSessionException` | Returned if the session doesn't exist anymore because it timed out or expired. | 400 Bad Request |
+| `InvalidSignature` | The request signature that the server calculated does not match the signature that you provided. Check your AWS secret access key and signing method. For more information, see [Signing and authenticating REST requests](https://docs.aws.amazon.com/AmazonS3/latest/userguide/RESTAuthentication.html). | 400 Bad Request |
+| `InvalidSecurity` | The provided security credentials are not valid. | 403 Forbidden |
+| `InvalidStorageClass` | The storage class that you specified is not valid. | 400 Bad Request |
+| `InvalidTargetBucketForLogging` | The target bucket for logging either does not exist, is not owned by you, or does not have the appropriate grants for the log-delivery group. | 400 Bad Request |
+| `InvalidToken` | The provided token is malformed or otherwise not valid. | 400 Bad Request |
+| `InvalidURI` | The specified URI couldn't be parsed. | 400 Bad Request |
+| `KeyTooLongError` | Your key is too long. | 400 Bad Request |
+| `KMS.DisabledException` | The request was rejected because the specified KMS key is not enabled. | 400 Bad Request |
+| `KMS.InvalidKeyUsageException` | The request was rejected for one of the following reasons: + The KeyUsage value of the KMS key is incompatible with the API operation. <br />+ The encryption algorithm or signing algorithm specified for the operation is incompatible with the type of key material in the KMS key (KeySpec). For encrypting, decrypting, re-encrypting, and generating data keys, the KeyUsage must be ENCRYPT\_DECRYPT. For signing and verifying messages, the KeyUsage must be SIGN\_VERIFY. For generating and verifying message authentication codes (MACs), the KeyUsage must be GENERATE\_VERIFY\_MAC. For deriving key agreement secrets, the KeyUsage must be KEY\_AGREEMENT. To find the KeyUsage of a KMS key, use the DescribeKey operation.  To find the encryption or signing algorithms supported for a particular KMS key, use the DescribeKey operation. | 400 Bad Request |
+| `KMS.KMSInvalidStateException` | The request was rejected because the state of the specified resource is not valid for this request. This exception means one of the following: + The key state of the KMS key is not compatible with the operation.<br />To find the key state, use the DescribeKey operation. For more information about which key states are compatible with each KMS operation, see [Key states of AWS KMS keys](https://docs.aws.amazon.com/kms/latest/developerguide/key-state.html) in the *AWS Key Management Service Developer Guide*. <br />+ For cryptographic operations on KMS keys in custom key stores, this exception represents a general failure with many possible causes. To identify the cause, see the error message that accompanies the exception. | 400 Bad Request |
+| `KMS.NotFoundException` | The request was rejected because the specified entity or resource could not be found. | 400 Bad Request |
+| `MalformedACLError` | The ACL that you provided was not well formed or did not validate against our published schema. | 400 Bad Request |
+| `MalformedPOSTRequest` | The body of your POST request is not well-formed multipart/form-data. | 400 Bad Request |
+| `MalformedXML` | The XML that you provided was not well formed or did not validate against our published schema. | 400 Bad Request |
+| `MaxMessageLengthExceeded` | Your request was too large. | 400 Bad Request |
+| `MaxPostPreDataLengthExceededError` | Your POST request fields preceding the upload file were too large. | 400 Bad Request |
+| `MetadataTooLarge` | Your metadata headers exceed the maximum allowed metadata size. | 400 Bad Request |
+| `MethodNotAllowed` | The specified method is not allowed against this resource. | 405 Method Not Allowed |
+| `MissingAuthenticationToken` | The request was not signed. | 403 Forbidden |
+| `MissingContentLength` | You must provide the Content-Length HTTP header. | 411 Length Required |
+| `MissingRequestBodyError` | You sent an empty XML document as a request. | 400 Bad Request |
+| `MissingSecurityHeader` | Your request is missing a required header. | 400 Bad Request |
+| `NoLoggingStatusForKey` | There is no such thing as a logging status subresource for a key. | 400 Bad Request |
+| `NoSuchAsyncRequest` | The specified request was not found. | 404 Not Found |
+| `NoSuchBucket` | The specified bucket does not exist. | 404 Not Found |
+| `NoSuchBucketPolicy` | The specified bucket does not have a bucket policy. | 404 Not Found |
+| `NoSuchCORSConfiguration` | The specified bucket does not have a CORS configuration. | 404 Not Found |
+| `NoSuchKey` | The specified key does not exist. | 404 Not Found |
+| `NoSuchLifecycleConfiguration` | The specified lifecycle configuration does not exist. | 404 Not Found |
+| `NoSuchMultiRegionAccessPoint` | The specified Multi-Region Access Point does not exist. | 404 Not Found |
+| `NoSuchObjectLockConfiguration` | The specified object does not have an ObjectLock configuration. | 404 Not Found |
+| `NoSuchWebsiteConfiguration` | The specified bucket does not have a website configuration. | 404 Not Found |
+| `NoSuchTagSet` | The specified tag does not exist. | 404 Not Found |
+| `NoSuchUpload` | The specified multipart upload does not exist. The upload ID might not be valid, or the multipart upload might have been aborted or completed. | 404 Not Found |
+| `NoSuchPart` | The specified multipart upload part does not exist. Either the part has not been uploaded, or the part number exceeds the number of parts in the completed object. | 404 Not Found |
+| `NoSuchVersion` | The version ID specified in the request does not match an existing version. | 404 Not Found |
+| `NotDeviceOwnerError` | The device that generated the token is not owned by the authenticated user. | 400 Bad Request |
+| `NotImplemented` | A header that you provided implies functionality that is not implemented. | 501 Not Implemented |
+| `NotModified` | The resource was not changed. | 304 Not Modified |
+| `NoTransformationDefined` | No transformation found for this Object Lambda Access Point. | 404 Not Found |
+| `NotSignedUp` | Your account is not signed up for the Amazon S3 service. You must sign up before you can use Amazon S3. You can sign up at the following URL: [https://aws.amazon.com/s3](https://aws.amazon.com/s3/) | 403 Forbidden |
+| `ObjectLockConfigurationNotFoundError` | The Object Lock configuration does not exist for this bucket. | 404 Not Found |
+| `OwnershipControlsNotFoundError` | The bucket ownership controls were not found. | 404 Not Found |
+| `OperationAborted` | A conflicting conditional operation is currently in progress against this resource. Try again. | 409 Conflict |
+| `PermanentRedirect` | The bucket that you are attempting to access must be addressed using the specified endpoint. Send all future requests to this endpoint. | 301 Moved Permanently |
+| `PermanentRedirectControlError` | The API operation you are attempting to access must be addressed using the specified endpoint. Send all future requests to this endpoint. | 301 Moved Permanently |
+| `PreconditionFailed` | At least one of the preconditions that you specified did not hold. | 412 Precondition Failed |
+| `Redirect` | Temporary redirect. You are being redirected to the bucket while the Domain Name System (DNS) server is being updated. | 307 Temporary Redirect |
+| `RequestHeaderSectionTooLarge` | The request header and query parameters used to make the request exceed the maximum allowed size. | 400 Bad Request |
+| `RequestIsNotMultiPartContent` | A bucket POST request must be of the enclosure-type multipart/form-data. | 412 Precondition Failed |
+| `RequestTimeout` | Your socket connection to the server was not read from or written to within the timeout period. | 400 Bad Request |
+| `RequestTimeTooSkewed` | The difference between the request time and the server's time is too large. | 403 Forbidden |
+| `RequestTorrentOfBucketError` | Requesting the torrent file of a bucket is not permitted. | 400 Bad Request |
+| `ResponseInterrupted` | Returned to the original caller when an error is encountered while reading the WriteGetObjectResponse body. | 400 Bad Request |
+| `RestoreAlreadyInProgress` | The object restore is already in progress. | 409 Conflict |
+| `ServerSideEncryptionConfigurationNotFoundError` | The server-side encryption configuration was not found. | 400 Bad Request |
+| `ServiceUnavailable` | Service is unable to handle request. | 503 Service Unavailable |
+| `SignatureDoesNotMatch` | The request signature that the server calculated does not match the signature that you provided. Check your AWS secret access key and signing method. For more information, see [REST Authentication](https://docs.aws.amazon.com/AmazonS3/latest/userguide/RESTAuthentication.html). | 403 Forbidden |
+| `SlowDown` | Please reduce your request rate. | 503 Slow Down |
+| `503 SlowDown` | Slow Down | 503 Slow Down |
+| `TagPolicyException` | The tag policy does not allow the specified value for the following tag key. | 400 Bad Request |
+| `TemporaryRedirect` | You are being redirected to the bucket while the Domain Name System (DNS) server is being updated. | 307 Temporary Redirect |
+| `TokenCodeInvalidError` | The serial number and/or token code you provided is not valid. | 400 Bad Request |
+| `TokenRefreshRequired` | The provided token must be refreshed. | 400 Bad Request |
+| `TooManyAccessPoints` | You have attempted to create more access points than are allowed for an account. For more information, see [Amazon Simple Storage Service endpoints and quotas](https://docs.aws.amazon.com/general/latest/gr/s3.html) in the AWS General Reference. | 400 Bad Request |
+| `TooManyBuckets` | You have attempted to create more buckets than are allowed for an account. For more information, see [Amazon Simple Storage Service endpoints and quotas](https://docs.aws.amazon.com/general/latest/gr/s3.html) in the AWS General Reference. | 400 Bad Request |
+| `TooManyMultiRegionAccessPointregionsError` | You have attempted to create a Multi-Region Access Point with more Regions than are allowed for an account. For more information, see [Amazon Simple Storage Service endpoints and quotas](https://docs.aws.amazon.com/general/latest/gr/s3.html) in the AWS General Reference. | 400 Bad Request |
+| `TooManyMultiRegionAccessPoints` | You have attempted to create more Multi-Region Access Points than are allowed for an account. For more information, see [Amazon Simple Storage Service endpoints and quotas](https://docs.aws.amazon.com/general/latest/gr/s3.html) in the AWS General Reference. | 400 Bad Request |
+| `UnauthorizedAccessError` | Applicable in China Regions only. Returned when a request is made to a bucket that doesn't have an ICP license. For more information, see [ICP Recordal](https://www.amazonaws.cn/en/support/icp/). | 403 Forbidden |
+| `UnexpectedContent` | This request contains unsupported content. | 400 Bad Request |
+| `UnexpectedIPError` | Applicable in China Regions only. This request was rejected because the IP was unexpected. | 403 Forbidden |
+| `UnsupportedArgument` | The request contained an unsupported argument. | 400 Bad Request |
+| `UnsupportedSignature` | The provided request is signed with an unsupported STS Token version or the signature version is not supported. | 400 Bad Request |
+| `UnresolvableGrantByEmailAddress` | The email address that you provided does not match any account on record. | 400 Bad Request |
+| `UserKeyMustBeSpecified` | The bucket POST request must contain the specified field name. If it is specified, check the order of the fields. | 400 Bad Request |
+| `NoSuchAccessPoint` | The specified access point does not exist. | 404 Not Found |
+| `InvalidTag` | Your request contains tag input that is not valid. For example, your request might contain duplicate keys, keys or values that are too long, or system tags. | 400 Bad Request |
+| `MalformedPolicy` | Your policy contains a principal that is not valid. | 400 Bad Request |
 
 ### List of SELECT Object Content Error Codes
 

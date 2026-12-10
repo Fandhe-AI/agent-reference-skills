@@ -56,12 +56,6 @@ The specific conditions supported in a POST policy are described in [Conditions]
 
 ### Conditions
 
-The `conditions` in a POST policy is an array of objects, each of which is used to validate the request. You can use these conditions to restrict what is allowed in the request. For example, the preceding policy conditions require the following:
-
-- Request must specify the `johnsmith` bucket name.
-- Object key name must have the `user/eric` prefix.
-- Object ACL must be set to `public-read`.
-
 Each form field that you specify in a form (except `x-amz-signature`, `file`, `policy`, and field names that have an `x-ignore-` prefix) must appear in the list of conditions.
 
 > [!NOTE]
@@ -114,6 +108,7 @@ Now that you are acquainted with forms and policies, and understand how signing 
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/developerguide/sigv4-post-example.html (retrieved 2026-12-02): the POST policy of the related page "Example: Browser-based upload using HTTP POST (using AWS Signature Version 4)" is shown in place of the omitted example.
 - Corrected from the official docs: the source says "midnight"; https://docs.aws.amazon.com/AmazonS3/latest/developerguide/sigv4-post-example.html (retrieved 2026-12-02) describes the expiration `2015-12-30T12:00:00.000Z` as "before noon UTC on December 30, 2015", so `T12:00:00.000Z` is noon.
 - Omitted: the `\$` (Dollar symbol) and `\v` (Vertical tab) rows of the character escaping table, because the POST policy is a JSON document and RFC 8259 section 7 (https://www.rfc-editor.org/rfc/rfc8259#section-7, retrieved 2026-12-10) defines no `\$` or `\v` escape in a JSON string.
+- Omitted: the opening paragraph of "Conditions" and its list ("Request must specify the `johnsmith` bucket name." and so on), because the list describes the conditions of the omitted example policy, not the policy shown on this page.
 
 ## Related
 
