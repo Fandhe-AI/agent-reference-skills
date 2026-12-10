@@ -80,7 +80,7 @@ npx kubb generate
 
 - Source: https://kubb.dev/docs/5.x/introduction (docs/5.x/introduction.md of kubb@5.40.0, retrieved 2026-12-10)
 - Migration (5.20 → 5.40): The 5.40.0 introduction lists plugins in a table with links to `/extensions/kubb-labs/<plugin>`, and has a "Start here" table (Installation / Configure generation / Build tools and CI / Studio and AI assistants / Create a plugin / Configuration, commands, Kit API / Architecture / Comparison / Migration from orval, HeyAPI, and openapi-typescript / Migration from v4). `@kubb/mcp` (`kubb mcp`) was removed in 5.32.0 (#4895). The "plugin ecosystem" table on this page keeps the 5.20.0 wording (rows such as `@kubb/plugin-client` are not in the 5.40.0 introduction and are not confirmed in the official docs).
-- Community section of the 5.40.0 introduction: MIT license, questions on [Discord](https://discord.gg/shfBFeczrm), bugs on GitHub, see also the [FAQ](/docs/5.x/community/faq)
+- Community section of the 5.40.0 introduction: MIT license, questions on [Discord](https://discord.gg/shfBFeczrm), bugs on GitHub, see also the [FAQ](https://kubb.dev/docs/5.x/community/faq)
 - Migration (5.11 → 5.20): the OpenAPI adapter reads OpenAPI 3.2 in addition to 2.0 / 3.0 / 3.1 and does not validate a 3.2 document yet; the changelog records 3.2 `query` operations (#4285), 3.2 streamed-response fields (#4541) and 3.0 / 3.1 / 3.2 fields previously skipped (#4561). The Node.js requirement is 22.22+ (5.13.0, #4426).
 - v5 で `@kubb/plugin-solid-query` と `@kubb/plugin-svelte-query` は削除され、代替は無い（最終版は 4.39.3）
 - `@kubb/plugin-oas` は `adapterOas`（`defineConfig` が既定で供給）に置き換えられた
