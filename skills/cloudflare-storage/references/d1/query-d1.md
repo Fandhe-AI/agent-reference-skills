@@ -4,7 +4,7 @@ source: https://developers.cloudflare.com/d1/best-practices/query-d1/
 
 # Query a database
 
-D1 understands SQLite semantics. Three ways to interact: the Workers Binding API (data plane), the REST API (control plane), and Wrangler commands (which use REST APIs).
+D1 understands SQLite semantics. Three ways to interact: the Workers Binding API (data plane), the REST API (control plane), and CLI commands (`cf` or Wrangler; Wrangler commands use REST APIs).
 
 ## Signature / Usage
 
@@ -33,6 +33,57 @@ export default {
 npx wrangler d1 execute prod-d1-tutorial --command="SELECT * FROM Customers"
 ```
 
+Cloudflare CLI (`cf`): query a D1 database by its UUID (returned by `cf d1 list`). `cf d1 query` targets your remote database by default; to query a local development database use `cf d1 raw` with `--local`:
+
+```sh
+cf d1 query <DATABASE_ID> --sql "SELECT * FROM Customers"
+```
+
+```sh
+cf d1 raw <DATABASE_ID> --sql "SELECT * FROM Customers" --local
+```
+
+Conditional atomic updates: check the condition and write in the same `UPDATE ... WHERE ... RETURNING ...` statement. If the `UPDATE` matches no rows, `first()` returns `null`. This example assumes `accounts.id` is unique and balances use whole credits:
+
+```ts
+export interface Env {
+	DB: D1Database;
+}
+
+interface AccountRow {
+	id: string;
+	balance: number;
+}
+
+async function debitAccount(
+	env: Env,
+	accountId: string,
+	amount: number,
+): Promise<Response> {
+	if (!Number.isSafeInteger(amount) || amount <= 0) {
+		return Response.json(
+			{ error: "Amount must be a positive safe integer" },
+			{ status: 400 },
+		);
+	}
+
+	const result = await env.DB.prepare(
+		"UPDATE accounts SET balance = balance - ? WHERE id = ? AND balance >= ? RETURNING id, balance",
+	)
+		.bind(amount, accountId, amount)
+		.first<AccountRow>();
+
+	if (result === null) {
+		return Response.json(
+			{ error: "Insufficient balance or account not found" },
+			{ status: 409 },
+		);
+	}
+
+	return Response.json({ id: result.id, balance: result.balance });
+}
+```
+
 ```sql
 -- Extract the temperature value
 SELECT json_extract(sensor_reading, '$.measurement.temp_f')-- returns "77.4" as TEXT
@@ -40,6 +91,8 @@ SELECT json_extract(sensor_reading, '$.measurement.temp_f')-- returns "77.4" as 
 
 ## Notes
 
+- Source: https://developers.cloudflare.com/d1/best-practices/query-d1/ (cloudflare-docs production `9849621`, retrieved 2026-12-10).
+- Because D1 does not support interactive `BEGIN`/`COMMIT` transactions, a `SELECT` precondition check followed by a separate `UPDATE` is a race: two concurrent requests can both pass the check before either write commits. To commit multiple writes together use `env.DB.batch([...])`. If your code needs to branch on the result of a read within the same transaction, consider a SQLite-backed Durable Object (cloudflare-stateful skill).
 - Workers Binding API requires: bind the D1 database to your Worker, prepare a statement, run the statement.
 - The REST API primarily interacts with the control plane (create/manage databases).
 - For foreign keys and JSON querying, see the Define foreign keys and Query JSON pages.
@@ -51,4 +104,4 @@ SELECT json_extract(sensor_reading, '$.measurement.temp_f')-- returns "77.4" as 
 - [SQL statements](./sql-statements.md)
 - [Define foreign keys](./foreign-keys.md)
 - [Query JSON](./query-json.md)
-- [Wrangler commands](./wrangler-commands.md)
+- [CLI commands](./cli-commands.md)

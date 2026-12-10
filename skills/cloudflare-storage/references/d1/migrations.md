@@ -4,7 +4,7 @@ source: https://developers.cloudflare.com/d1/reference/migrations/
 
 # Migrations
 
-Version your D1 schema with `.sql` migration files in a `migrations` folder, created, listed and applied with Wrangler.
+Version your D1 schema with `.sql` migration files in a `migrations` folder, created, listed and applied with the Cloudflare CLI (`cf`) or Wrangler.
 
 ## Signature / Usage
 
@@ -40,7 +40,28 @@ Nested layouts (e.g. Drizzle):
 }
 ```
 
-Commands (see Wrangler commands): `wrangler d1 migrations create`, `list`, `apply`.
+Commands (see CLI commands): `cf d1 migrations create`, `list`, `apply` or `wrangler d1 migrations create`, `list`, `apply`.
+
+`cf d1 migrations create <MESSAGE>` is entirely local and takes no database argument. `cf d1 migrations list <DATABASE_ID>` and `cf d1 migrations apply <DATABASE_ID>` require the database UUID (returned by `cf d1 list` or `cf d1 create`); database names and binding names are not accepted. They target the remote database by default; pass `--local` for local development state:
+
+```sh
+# Create a new migration file locally
+cf d1 migrations create create_users_table
+
+# Apply migrations to your local database
+cf d1 migrations apply <DATABASE_ID> --local
+
+# Apply migrations to your remote database
+cf d1 migrations apply <DATABASE_ID>
+```
+
+For ORMs that write each migration into its own subdirectory (such as Drizzle), pass `--pattern`:
+
+```sh
+cf d1 migrations apply <DATABASE_ID> --dir ./migrations --pattern "migrations/*/migration.sql"
+```
+
+`cf d1 migrations` is wire-compatible with `wrangler d1 migrations`: both use the same `d1_migrations` bookkeeping table schema, relative migration names, and numeric ordering. Each migration's name is recorded as the path relative to `--dir`; `*` matches one path segment and `**` any number of segments. `cf d1 migrations create` writes only top-level `.sql` files inside `--dir`.
 
 Defer foreign key checks until the end of the migration's transaction:
 
@@ -60,6 +81,7 @@ PRAGMA defer_foreign_keys = on;
 
 ## Notes
 
+- Source: https://developers.cloudflare.com/d1/reference/migrations/ (cloudflare-docs production `9849621`, retrieved 2026-12-10). The page now documents `cf d1 migrations` next to Wrangler.
 - Each migration file name carries a version number; files are listed sequentially. Features: create an empty migration, list unapplied, apply remaining.
 - Use the database name rather than the binding name when running migrations: binding names can change, database names cannot.
 - `migrations_pattern` rules: `migrations_dir` must also be set; the pattern must start with `migrations_dir`; each migration is recorded in the migrations table as the path relative to `migrations_dir` (e.g. `0001_init/migration.sql`).
@@ -71,7 +93,7 @@ PRAGMA defer_foreign_keys = on;
 
 ## Related
 
-- [Wrangler commands](./wrangler-commands.md)
+- [CLI commands](./cli-commands.md)
 - [Define foreign keys](./foreign-keys.md)
 - [Local development](./local-development.md)
 - [Use indexes](./use-indexes.md)

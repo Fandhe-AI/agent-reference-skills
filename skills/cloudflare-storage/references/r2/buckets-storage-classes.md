@@ -28,7 +28,7 @@ aws s3api copy-object \
 
 - All classes: compatible with Workers API, S3 API, and public buckets; 99.999999999% annual durability; no minimum object size.
 - Standard is the default for new buckets. Infrequent Access has lower storage cost but retrieval fees and a 30-day minimum duration; you are charged for the minimum duration even if the object is deleted, moved, or replaced earlier.
-- The default storage class of a bucket can be changed in the dashboard after creation.
+- The default storage class of a bucket can be changed after creation in the dashboard or with the Cloudflare CLI (`cf r2 buckets edit <BUCKET_NAME> --cf-r2-storage-class InfrequentAccess`).
 - Change an existing object's class with `CopyObject` and the `x-amz-storage-class` header (`STANDARD` or `STANDARD_IA`).
 - Lifecycle rules can transition Standard to Infrequent Access, but not back to Standard.
 

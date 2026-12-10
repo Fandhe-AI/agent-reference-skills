@@ -8,6 +8,26 @@ Create a Hyperdrive configuration with Wrangler, bind it to a Worker, and query 
 
 ## Signature / Usage
 
+Cloudflare CLI (`cf`):
+
+```sh
+cf auth login
+cf init hyperdrive-tutorial
+```
+
+```sh
+cf hyperdrive create \
+  --name <YOUR_CONFIG_NAME> \
+  --origin-scheme postgres \
+  --origin-host <HOSTNAME_OR_IP_ADDRESS> \
+  --origin-port 5432 \
+  --origin-database <DATABASE_NAME> \
+  --origin-user <USERNAME> \
+  --origin-password <PASSWORD>
+```
+
+Wrangler:
+
 ```sh
 npx wrangler login
 npm create cloudflare@latest -- hyperdrive-tutorial
@@ -159,6 +179,8 @@ npx wrangler deploy
 
 ## Notes
 
+- `cf init` creates a Worker at `src/index.ts` and a `cloudflare.config.ts`. Projects with a `compatibilityDate` of `2026-08-04` or later (including new `cf init` projects) enable `nodejs_compat` and `nodejs_compat_v2` by default; for earlier dates add the `nodejs_compat` compatibility flag. For MySQL use `--origin-scheme mysql` (port 3306).
+- Source: https://developers.cloudflare.com/hyperdrive/get-started/ (cloudflare-docs production `9849621`, retrieved 2026-12-10).
 - Adapted from the official docs: the official mysql2 example returns `Access-Control-Allow-Origin: *`, which lets any website read the database result in a browser; the header is removed (add a specific origin only if the data is meant for that site).
 - Hyperdrive removes seven round-trips before a query can be sent: TCP handshake (1x), TLS negotiation (3x), database authentication (3x).
 - Node.js compatibility is required for database drivers. For compatibility dates of `2026-08-04` or later, Workers and Pages projects enable both `nodejs_compat` and `nodejs_compat_v2` by default. For earlier dates add `"compatibility_flags": ["nodejs_compat"]`. To turn it off for `2026-08-04`+, add both `no_nodejs_compat` and `no_nodejs_compat_v2`.
@@ -176,4 +198,4 @@ npx wrangler deploy
 - [Query caching](./query-caching.md)
 - [Troubleshoot and debug](./troubleshooting.md)
 - [Local development](./local-development.md)
-- [Wrangler commands](./wrangler-commands.md)
+- [CLI commands](./cli-commands.md)

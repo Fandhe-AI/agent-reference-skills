@@ -16,6 +16,13 @@ wrangler r2 bucket create your-bucket-name
 wrangler r2 bucket list
 ```
 
+Cloudflare CLI (`cf`):
+
+```sh
+cf r2 buckets create --name your-bucket-name
+cf r2 buckets list
+```
+
 ## Options / Props
 
 | Rule | Constraint |
@@ -26,6 +33,7 @@ wrangler r2 bucket list
 
 ## Notes
 
+- Source: https://developers.cloudflare.com/r2/buckets/create-buckets/ (cloudflare-docs production `9849621`, retrieved 2026-12-10). You can create a bucket from the dashboard, the Cloudflare CLI (`cf`), or Wrangler. `cf` and Wrangler manage R2 buckets and perform basic object operations; for bulk uploads, directory syncing, or mirroring from other object stores use S3-compatible tools.
 - Wrangler R2 support manages buckets and basic object operations. For bulk uploads or mirroring from legacy object storage use rclone or an S3-compatible tool.
 - To delete a bucket you must first empty it.
 - Bucket names and buckets are not public by default.
@@ -38,4 +46,4 @@ wrangler r2 bucket list
 - [Public buckets](./buckets-public-buckets.md)
 - [Storage classes](./buckets-storage-classes.md)
 - [Data location](./reference-data-location.md)
-- [Wrangler commands](./wrangler-commands.md)
+- [CLI commands](./cli-commands.md)

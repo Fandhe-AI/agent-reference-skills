@@ -10,6 +10,20 @@ Connect Hyperdrive to a private database via Cloudflare Tunnel (public hostname,
 
 ```sh
 # wrangler v3.65 and above required
+cf hyperdrive create \
+  --name <NAME_OF_HYPERDRIVE_CONFIGURATION> \
+  --origin-scheme postgres \
+  --origin-host <HOSTNAME_FOR_THE_TUNNEL> \
+  --origin-user <USERNAME_FOR_YOUR_DATABASE> \
+  --origin-password <PASSWORD_FOR_YOUR_DATABASE> \
+  --origin-database <DATABASE_TO_CONNECT_TO> \
+  --origin-access-client-id <YOUR_ACCESS_CLIENT_ID> \
+  --origin-access-client-secret <YOUR_SERVICE_TOKEN_CLIENT_SECRET>
+```
+
+Use `--origin-scheme mysql` for a MySQL database. Wrangler:
+
+```sh
 npx wrangler hyperdrive create <NAME-OF-HYPERDRIVE-CONFIGURATION-FOR-DB-VIA-TUNNEL> --host=<HOSTNAME-FOR-THE-TUNNEL> --user=<USERNAME-FOR-YOUR-DATABASE> --password=<PASSWORD-FOR-YOUR-DATABASE> --database=<DATABASE-TO-CONNECT-TO> --access-client-id=<YOUR-ACCESS-CLIENT-ID> --access-client-secret=<YOUR-SERVICE-TOKEN-CLIENT-SECRET>
 ```
 
@@ -34,6 +48,7 @@ resource "cloudflare_hyperdrive_config"  "<TERRAFORM_VARIABLE_NAME_FOR_CONFIGURA
 
 ## Notes
 
+- Source: https://developers.cloudflare.com/hyperdrive/configuration/connect-to-private-database/ (cloudflare-docs production `9849621`, retrieved 2026-12-10).
 - The Workers VPC approach is recommended; it needs no Access applications or service tokens.
 - Setup: (1) create a tunnel in the private network (dashboard Networking > Tunnels), run `cloudflared` there, and add a published application route (public hostname) with Service Type `TCP` pointing to the database (for example `localhost:5432`); (2) create the Hyperdrive configuration. In the dashboard (Storage & Databases > Hyperdrive > Create configuration > Private database) the Access service token and application can be created automatically. Manually: create a non-expiring Service Token (Client Secret is shown once), then a self-hosted Access application on the tunnel hostname with a Service Auth policy including that token, no identity providers, session duration "No duration, expires immediately".
 - When creating the configuration, provide `access-client-id` and `access-client-secret` and omit the port; Hyperdrive sends database messages to the tunnel's public hostname.

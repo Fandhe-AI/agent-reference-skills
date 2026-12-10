@@ -112,7 +112,7 @@ while (truncated) {
 | `uploaded` | `Date` | Time the object was uploaded. |
 | `httpMetadata` | `R2HTTPMetadata` | Various HTTP headers associated with the object. |
 | `customMetadata` | `Record<string, string>` | A map of custom, user-defined metadata. |
-| `range` | `R2Range` (optional) | The returned range of the object. |
+| `range` | `R2Range` (optional) | For `get()`, `offset` and `length` describe the bytes in the returned body, even if you requested a suffix. This property can also describe the full object, so its presence does not imply a partial read. |
 | `checksums` | `R2Checksums` | The stored checksums of the object. |
 | `storageClass` | `'Standard' \| 'InfrequentAccess'` | The storage class associated with the object. |
 | `ssecKeyMd5` | `string` (optional) | Hex-encoded MD5 hash of the SSE-C key used for encryption. |
@@ -124,7 +124,7 @@ while (truncated) {
 | Name | Type | Description |
 | --- | --- | --- |
 | `onlyIf` | `R2Conditional \| Headers` | Return the object only if conditions are satisfied. |
-| `range` | `R2Range \| Headers` (optional) | Restrict returned bytes: `offset`, `length`, or `suffix`. |
+| `range` | `R2Range \| Headers` (optional) | Restrict returned bytes: `offset`, `length`, or `suffix`. Pass a `Headers` object (such as `request.headers`) to let R2 parse an incoming HTTP `Range` header (single byte range only; a missing, malformed, or multi-range header reads the full object). If R2 cannot satisfy the range, `get()` throws an error whose message ends with `(10039)`. |
 | `ssecKey` | `ArrayBuffer \| string` | SSE-C key; 32 bytes, hex-encoded string or ArrayBuffer. |
 
 `R2Range`:
@@ -186,6 +186,7 @@ while (truncated) {
 - Conditional `Headers`: all conditional headers except `If-Range` are supported. A failed `get()` condition skips the body (lower latency). HTTP metadata can be overridden on GET and is echoed in the response.
 - `resumeMultipartUpload` does no validation of `uploadId`. Uncompleted multipart uploads are aborted after 7 days; an `R2MultipartUpload` does not guarantee an active underlying upload, so add error handling. Parts must be uniform in size except the last.
 - MD5 checksum is included by default for non-multipart objects.
+- Source: https://developers.cloudflare.com/r2/api/workers/workers-api-reference/ (cloudflare-docs production `9849621`, retrieved 2026-12-10). The binding is now shown for `cloudflare.config.ts` first (`MY_BUCKET: bindings.r2()`; omit `name` to let `cf deploy` provision a bucket, or pass `{ name: "<YOUR_BUCKET_NAME>" }`) as well as the Wrangler `r2_buckets` form. `r2_list_honor_include` requires a compatibility date of `2022-08-04` or later in your Worker configuration.
 - Bindings are covered by the cloudflare-workers skill and Wrangler configuration by the cloudflare-wrangler skill. R2 is Cloudflare's S3-compatible object storage; for Supabase Storage see the supabase skill, for Vercel Blob see the vercel skill.
 - Source: https://developers.cloudflare.com/r2/api/workers/workers-api-reference/ (production `34d908a`, fetched 2026-11-14)
 

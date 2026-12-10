@@ -1,12 +1,29 @@
 ---
-source: https://developers.cloudflare.com/hyperdrive/reference/wrangler-commands/
+source: https://developers.cloudflare.com/hyperdrive/reference/cli-commands/
 ---
 
-# Wrangler commands
+# Hyperdrive CLI commands
 
-Wrangler commands for creating, updating, listing, getting, and deleting Hyperdrive configurations.
+Commands for creating, updating, listing, getting, and deleting Hyperdrive configurations with the Cloudflare CLI (`cf hyperdrive ...`) and Wrangler (`wrangler hyperdrive ...`). General Wrangler usage and configuration belong to the cloudflare-wrangler skill.
 
 ## Signature / Usage
+
+### Cloudflare CLI (`cf`)
+
+`cf hyperdrive create` and `cf hyperdrive replace` accept individual origin flags (`--origin-scheme`, `--origin-host`, `--origin-port`, `--origin-database`, `--origin-user`, `--origin-password`) instead of a single connection string flag. `cf hyperdrive create` does not accept caching flags: use `cf hyperdrive edit` after creation to update caching settings, mTLS certificates, name, or `--origin-connection-limit` without resending origin credentials. `cf hyperdrive` commands operate on remote Cloudflare resources only (`--local` is not supported); for local development configure `dev.connectionString` or `CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_<BINDING_NAME>` (see `local-development.md`).
+
+```sh
+cf hyperdrive create [options]
+cf hyperdrive delete <hyperdrive-id>
+cf hyperdrive edit <hyperdrive-id> [options]
+cf hyperdrive get <hyperdrive-id>
+cf hyperdrive list [options]
+cf hyperdrive mtls bind [options]
+cf hyperdrive replace <hyperdrive-id> [options]
+cf hyperdrive restart <hyperdrive-id>
+```
+
+### Wrangler
 
 ```sh
 npx wrangler hyperdrive create <NAME>
@@ -18,6 +35,24 @@ npx wrangler hyperdrive planetscale signature
 ```
 
 ## Options / Props
+
+### `cf` commands and flags
+
+All `cf` commands also accept `--dry-run` (validate and show what would happen without executing); commands that take a request body accept `--body` (raw JSON). Full per-flag descriptions: https://developers.cloudflare.com/hyperdrive/reference/cli-commands/
+
+| Command | Flags |
+|---------|-------|
+| `cf hyperdrive create` | `--mtls-ca-certificate-id`, `--mtls-certificate-id`, `--mtls-sslmode`, `--name` (required), `--origin-connection-limit`, `--integration-custom-database-name`, `--integration-database-branch-name`, `--integration-database-name`, `--integration-organization-name`, `--integration-provider`, `--integration-scheme`, `--origin-database`, `--origin-password`, `--origin-scheme`, `--origin-user`, `--origin-host`, `--origin-port`, `--origin-access-client-id`, `--origin-access-client-secret`, `--origin-service-id` |
+| `cf hyperdrive delete <hyperdrive-id>` | `--force` |
+| `cf hyperdrive edit <hyperdrive-id>` | `--caching-disabled`, `--caching-max-age`, `--caching-stale-while-revalidate`, `--mtls-ca-certificate-id`, `--mtls-certificate-id`, `--mtls-sslmode`, `--name`, `--origin-connection-limit` |
+| `cf hyperdrive get <hyperdrive-id>` | none |
+| `cf hyperdrive integration planetscale signature` | none |
+| `cf hyperdrive list` | `--page`, `--per-page` |
+| `cf hyperdrive mtls bind` | `--enabled` (required), `--mtls-certificate-id` (required) |
+| `cf hyperdrive replace <hyperdrive-id>` | `--caching-disabled`, `--caching-max-age`, `--caching-stale-while-revalidate`, `--mtls-ca-certificate-id`, `--mtls-certificate-id`, `--mtls-sslmode`, `--name` (required), `--origin-database` (required), `--origin-password` (required), `--origin-scheme` (required), `--origin-user` (required), `--origin-host`, `--origin-port`, `--origin-access-client-id`, `--origin-access-client-secret`, `--origin-service-id`, `--origin-connection-limit` |
+| `cf hyperdrive restart <hyperdrive-id>` | none |
+
+### Wrangler commands
 
 `hyperdrive create <NAME>` (`<NAME>` string, required) and `hyperdrive update <ID>` (`<ID>` string, required) flags:
 
@@ -50,6 +85,7 @@ Global flags: `--version` (alias `-v`), `--cwd`, `--config` (alias `-c`), `--env
 
 ## Notes
 
+- Source: https://developers.cloudflare.com/hyperdrive/reference/cli-commands/ (cloudflare-docs production `9849621`, retrieved 2026-12-10). The page was renamed from `wrangler-commands` to `cli-commands` and now documents `cf` alongside Wrangler.
 - Corrected from the official docs: the official global-flags block writes the aliases as `--v`, `--c` and `--e`; the real Wrangler short aliases are single-dash `-v`, `-c` and `-e`.
 - `hyperdrive planetscale signature` is experimental: generates a signed authorization for creating a Cloudflare-billed PlanetScale database (see [planetscale](./planetscale.md)).
 - Wrangler installation and global flags in general: see the cloudflare-wrangler skill.

@@ -1,190 +1,125 @@
 ---
-source: https://developers.cloudflare.com/d1/tutorials/import-to-d1-with-rest-api/
+source: https://developers.cloudflare.com/d1/best-practices/import-export-data/
 ---
 
 # Bulk import to D1 using REST API
 
-Import SQL into D1 through the REST API import flow: init, upload to the returned URL, ingest, then poll.
-
-Adapted (not in the official docs): SQL string literals are escaped by doubling single quotes; `pollImport` and the request steps check HTTP/API errors, throw on a failed import and stop after a maximum wait; random `id` values are not generated (SQLite assigns them); see Notes.
+Import a `.sql` file into D1 through the REST API `/import` flow: init, upload to the returned R2 URL, ingest, then poll. Bulk imports up to 5 GiB.
 
 ```js
-import crypto from "crypto";
-import { faker } from "@faker-js/faker";
+import crypto from "node:crypto";
+import { readFileSync } from "node:fs";
 
-const TARGET_TABLE = "";
-const ACCOUNT_ID = "";
-const DATABASE_ID = "";
-const D1_API_KEY = "";
-const D1_URL = `https://api.cloudflare.com/client/v4/accounts/${ACCOUNT_ID}/d1/database/${DATABASE_ID}/import`;
-const uploadSize = 500;
-const MAX_WAIT_MS = 5 * 60 * 1000;
+const ACCOUNT_ID = process.env.CLOUDFLARE_ACCOUNT_ID;
+const DATABASE_ID = process.env.D1_DATABASE_ID;
+const API_TOKEN = process.env.CLOUDFLARE_API_TOKEN;
+const SQL_FILE = process.argv[2] ?? "users_export.sql";
+
+const D1_IMPORT_URL = `https://api.cloudflare.com/client/v4/accounts/${ACCOUNT_ID}/d1/database/${DATABASE_ID}/import`;
 const headers = {
 	"Content-Type": "application/json",
-	Authorization: `Bearer ${D1_API_KEY}`,
+	Authorization: `Bearer ${API_TOKEN}`,
 };
 
-// Generate Fake data
-const data = Array.from({ length: uploadSize }, () => ({
-	text: faker.lorem.paragraph(),
-	date_added: new Date().toISOString().slice(0, 19).replace("T", " "),
-}));
+async function pollImport(initialBookmark) {
+	let bookmark = initialBookmark;
 
-// Make SQL insert statements
-function makeSqlInsert(data, tableName, skipCols = []) {
-	const columns = Object.keys(data[0]).join(",");
-	const values = data
-		.map((row) => {
-			return (
-				"(" +
-				Object.values(row)
-					.map((val) => {
-						if (skipCols.includes(val) || val === null || val === "") {
-							return "NULL";
-						}
-						return `'${String(val).replace(/'/g, "''")}'`;
-					})
-					.join(",") +
-				")"
-			);
-		})
-		.join(",");
-
-	return `INSERT INTO ${tableName} (${columns}) VALUES ${values};`;
-}
-
-const sqlInsert = makeSqlInsert(data, TARGET_TABLE);
-
-async function pollImport(bookmark) {
-	const payload = {
-		action: "poll",
-		current_bookmark: bookmark,
-	};
-
-	const deadline = Date.now() + MAX_WAIT_MS;
-
-	while (Date.now() < deadline) {
-		const pollResponse = await fetch(D1_URL, {
+	while (true) {
+		const res = await fetch(D1_IMPORT_URL, {
 			method: "POST",
 			headers,
-			body: JSON.stringify(payload),
+			body: JSON.stringify({
+				action: "poll",
+				current_bookmark: bookmark,
+			}),
 		});
-
-		if (!pollResponse.ok) {
-			throw new Error(`Poll request failed: HTTP ${pollResponse.status}`);
+		const data = await res.json();
+		if (!res.ok || !data.success) {
+			throw new Error(`Poll failed: ${JSON.stringify(data.errors)}`);
 		}
 
-		const result = await pollResponse.json();
-		console.log("Poll Response:", result.result);
+		const { result } = data;
+		console.log("Poll status:", result.status, result.messages ?? "");
 
-		if (result.success === false || !result.result) {
-			throw new Error(`Poll API error: ${JSON.stringify(result.errors ?? result)}`);
+		if (
+			result.status === "complete" ||
+			result.error === "Not currently importing anything."
+		) {
+			return result;
+		}
+		if (!result.success || result.status === "error") {
+			throw new Error(result.error ?? "D1 import failed");
 		}
 
-		const { success, error } = result.result;
-
-		if (success) {
-			return; // import finished
-		}
-		if (error === "Not currently importing anything.") {
-			return; // no import in progress: treated as finished, as in the official loop
-		}
-		if (error) {
-			throw new Error(`Import failed: ${error}`); // success:false with a real error
-		}
-
-		// success:false without an error: still in progress
+		bookmark = result.at_bookmark ?? bookmark;
 		await new Promise((resolve) => setTimeout(resolve, 1000));
 	}
-
-	throw new Error(`Import did not finish within ${MAX_WAIT_MS} ms`);
 }
 
-// Upload to D1
-async function uploadToD1() {
+async function importSqlFile() {
+	// For multi-gigabyte dumps, stream the file to hash and upload rather than buffering in memory.
+	const sql = readFileSync(SQL_FILE);
+	const etag = crypto.createHash("md5").update(sql).digest("hex");
+
 	// 1. Init upload
-	const hashStr = crypto.createHash("md5").update(sqlInsert).digest("hex");
-
-	try {
-		const initResponse = await fetch(D1_URL, {
-			method: "POST",
-			headers,
-			body: JSON.stringify({
-				action: "init",
-				etag: hashStr,
-			}),
-		});
-
-		if (!initResponse.ok) {
-			throw new Error(`Init failed: HTTP ${initResponse.status}`);
-		}
-		const uploadData = await initResponse.json();
-		if (!uploadData.success || !uploadData.result) {
-			throw new Error(`Init API error: ${JSON.stringify(uploadData.errors ?? uploadData)}`);
-		}
-		const uploadUrl = uploadData.result.upload_url;
-		const filename = uploadData.result.filename;
-
-		// 2. Upload to R2
-		const r2Response = await fetch(uploadUrl, {
-			method: "PUT",
-			body: sqlInsert,
-		});
-
-		if (!r2Response.ok) {
-			throw new Error(`Upload failed: HTTP ${r2Response.status}`);
-		}
-		const r2Etag = (r2Response.headers.get("ETag") ?? "").replace(/"/g, "");
-
-		// Verify etag
-		if (r2Etag !== hashStr) {
-			throw new Error("ETag mismatch");
-		}
-
-		// 3. Start ingestion
-		const ingestResponse = await fetch(D1_URL, {
-			method: "POST",
-			headers,
-			body: JSON.stringify({
-				action: "ingest",
-				etag: hashStr,
-				filename,
-			}),
-		});
-
-		if (!ingestResponse.ok) {
-			throw new Error(`Ingest failed: HTTP ${ingestResponse.status}`);
-		}
-		const ingestData = await ingestResponse.json();
-		console.log("Ingestion Response:", ingestData);
-		if (!ingestData.success || !ingestData.result) {
-			throw new Error(`Ingest API error: ${JSON.stringify(ingestData.errors ?? ingestData)}`);
-		}
-
-		// 4. Polling
-		await pollImport(ingestData.result.at_bookmark);
-
-		return "Import completed successfully";
-	} catch (e) {
-		console.error("Error:", e);
-		return "Import failed";
+	const initRes = await fetch(D1_IMPORT_URL, {
+		method: "POST",
+		headers,
+		body: JSON.stringify({ action: "init", etag }),
+	});
+	const initData = await initRes.json();
+	if (!initRes.ok || !initData.success) {
+		throw new Error(`Init failed: ${JSON.stringify(initData.errors)}`);
 	}
+	const { upload_url: uploadUrl, filename } = initData.result;
+
+	// 2. Upload to R2
+	const r2Res = await fetch(uploadUrl, {
+		method: "PUT",
+		body: sql,
+	});
+	if (!r2Res.ok) {
+		throw new Error(`R2 upload failed with HTTP ${r2Res.status}`);
+	}
+	const r2Etag = r2Res.headers.get("ETag")?.replace(/"/g, "");
+	if (r2Etag !== etag) {
+		throw new Error(`ETag mismatch: expected ${etag}, got ${r2Etag}`);
+	}
+
+	// 3. Start ingestion
+	const ingestRes = await fetch(D1_IMPORT_URL, {
+		method: "POST",
+		headers,
+		body: JSON.stringify({ action: "ingest", etag, filename }),
+	});
+	const ingestData = await ingestRes.json();
+	if (!ingestRes.ok || !ingestData.success) {
+		throw new Error(`Ingest failed: ${JSON.stringify(ingestData.errors)}`);
+	}
+
+	// 4. Poll until complete
+	if (ingestData.result.status !== "complete") {
+		await pollImport(ingestData.result.at_bookmark);
+	}
+	console.log("Import completed successfully.");
 }
 
-async function runImport() {
-	const result = await uploadToD1();
-	console.log(result);
-}
+await importSqlFile();
+```
 
-runImport();
+Run the script with your account ID, database UUID, and API token set as environment variables:
+
+```sh
+CLOUDFLARE_ACCOUNT_ID="<ACCOUNT_ID>" \
+D1_DATABASE_ID="<DATABASE_ID>" \
+CLOUDFLARE_API_TOKEN="<API_TOKEN>" \
+node import-rest.mjs users_export.sql
 ```
 
 ## Notes
 
-- This is the page's "final code" fence. The API token needs Account > D1 > Edit; keep it in an environment variable in production. The target table must already exist (`CREATE TABLE IF NOT EXISTS TargetD1Table (id INTEGER PRIMARY KEY, text TEXT, date_added TEXT);`).
-- Corrected from the official docs: the official `makeSqlInsert` deletes every single quote and then turns every double quote into a single quote (`.replace(/'/g, "").replace(/"/g, "'")`), which silently alters data and produces invalid SQL for values containing `"`; the SQL-standard escape `''` is used instead. Set `TARGET_TABLE`, `ACCOUNT_ID`, `DATABASE_ID` and `D1_API_KEY` (the empty strings are placeholders; the table name is interpolated unescaped, so use a trusted name).
-- Adapted from the official docs: the official `pollImport` loops forever on a failed import (`success: false` with a specific `error`) and never checks HTTP status or the API envelope. The sample throws on HTTP/API errors and on any other `error`, and gives up after `MAX_WAIT_MS`. The official page documents only the `success` flag and the `Not currently importing anything.` message as end conditions, so those two stay as "finished" and `success: false` without an `error` is treated as still in progress; confirm the exact poll response fields against the D1 REST API reference for your use.
-- Adapted from the official docs: the official generator sets `id: Math.floor(Math.random() * 1000000)`; 500 random ids from 1,000,000 values collide in about 12% of runs (and more on re-runs), which fails the whole INSERT on `id INTEGER PRIMARY KEY`. The `id` column is omitted from the INSERT so SQLite assigns the rowid.
-- Known page defects: the step-by-step snippets reference `sqlInsert` and `crypto` before they are defined, and the prose says 2500 rows while `uploadSize` is 500. The final fence above is self-consistent.
+- Source: https://developers.cloudflare.com/d1/best-practices/import-export-data/#import-using-the-rest-api (cloudflare-docs production `9849621`, retrieved 2026-12-10). The earlier tutorial `d1/tutorials/import-to-d1-with-rest-api/` was removed upstream (the URL now redirects) and its faker-based sample is replaced by this official `import-rest.mjs`, which already checks HTTP/API errors and the R2 ETag.
+- The API token needs Account > D1 > Edit. With the Cloudflare CLI (`cf`): `cf accounts tokens permission-groups list --name "D1"` to find the D1 Write permission group ID, then `cf accounts tokens create --name "D1 Import API Token" --policies '[...]'` (see `references/d1/import-export-data.md`). Keep the token in an environment variable.
+- The four steps: (1) init upload with the MD5 hash (`etag`) of the file; (2) `PUT` the file to the returned upload URL and verify the response `ETag`; (3) `ingest` with the hash and filename; (4) poll with the returned bookmark until ingestion finishes.
 - A `statement too long` error means the SQL must be split into smaller batches (see import-export-data).
 - Related: [import-export-data](../references/d1/import-export-data.md), [D1 README](../references/d1/README.md).

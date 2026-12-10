@@ -28,9 +28,12 @@ Single-part upload: 5 GiB | Multipart upload parts: 10,000 | REST API: 1,200 req
 | Maximum upload size | 5 GiB (single-part) / 4.995 TiB (multi-part); 4.995 GiB (5 MiB less than 5 GiB) per request |
 | Maximum upload parts | 10,000 |
 | Maximum concurrent writes to the same object name (key) | 1 per second |
+| Default bandwidth per account | 100 Gbps upload / 100 Gbps download |
 
 ## Notes
 
+- Bandwidth: each account has a default R2 bandwidth limit of up to 100 Gbps; upload and download are measured separately, each with its own 100 Gbps limit. If your account exceeds it, R2 throttles requests rather than rejecting them (in-progress requests are never rejected; throttled requests complete more slowly). R2 returns `429 Too Many Requests` only for new requests when so many requests are concurrent that a new one would not get enough bandwidth to make progress. View the limit and usage on the R2 **Metrics** page in the dashboard or via the `bandwidthLimitBitsPerSecond` field of the bandwidth dataset (see `platform-metrics-analytics.md`). For more, contact the Cloudflare Sales team or your account team (reserved bandwidth through dedicated network links, or a higher limit).
+- Source: https://developers.cloudflare.com/r2/platform/limits/ (cloudflare-docs production `9849621`, retrieved 2026-12-10).
 - MiB, GiB, TiB are base-2 units (1 GiB = 2^30 bytes), distinct from GB (10^9 bytes).
 - Bucket management operations (create, delete, list, configure) are limited to 50 per second per bucket; this does not apply to reading or writing objects.
 - Max upload size applies to a single upload request, an uploaded part, or a copy into a part. A Worker's inbound request size is constrained by Workers request limits, but not subrequests.

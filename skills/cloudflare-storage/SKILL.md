@@ -2,8 +2,8 @@
 name: cloudflare-storage
 description: >
   Cloudflare 開発者プラットフォームのストレージ (Workers KV / D1 SQLite / R2 S3 互換 / Hyperdrive) の
-  リファレンス。KVNamespace、D1Database prepare / batch / withSession、read replication、Time Travel、
-  R2Bucket multipart、S3 互換 API、条件付き書き込み (If-None-Match)、ローカル開発 (local S3 endpoint)、presigned URL、event notifications、
+  リファレンス。Cloudflare CLI (cf)、KVNamespace、D1Database prepare / batch / withSession、read replication、Time Travel、
+  R2Bucket multipart、S3 互換 API、条件付き書き込み (If-None-Match)、ローカル開発、presigned URL、event notifications、
   Hyperdrive 接続プール・クエリキャッシュ。
   ランタイムは cloudflare-workers、Wrangler は cloudflare-wrangler、Upstash Redis・Supabase とは別。
 user-invocable: false
@@ -15,10 +15,10 @@ Cloudflare 開発者プラットフォームのストレージ 4 製品 — Work
 
 ## 対象バージョン
 
-- 出典: developers.cloudflare.com（公式 Markdown twin）。docs にタグが無いため、`cloudflare/cloudflare-docs` の production SHA `34d908abc615fdf22eeb386b171b9657b9abcf38` と取得日 2026-11-14 で pin（2026-11-03 の `d0995b91312add6db730afec4f4944cee834abc6` からの更新。この間に KV / D1 / R2 / Hyperdrive 配下で変更のあったページのみ再取得し、未変更ページは旧 pin の内容がそのまま有効）
-- 2026-11-14 追従: D1 `PRAGMA defer_foreign_keys = off` の説明訂正・API error codes・analytics 範囲、R2 local development / Conditional operations（新規）・長さ既知ストリーム要件、Hyperdrive の advisory lock・Prisma ORM 8 例。KV は内容差なし（Wrangler / `cf` 切替表示のみ）
-- 参考: wrangler 4.156.2（`wrangler kv` / `d1` / `r2` / `hyperdrive` コマンドの確認バージョン。npm latest 4.162.0 とのコマンド差分は未確認）
-- 未追従: `local_dev.experimental_s3_credentials` を含む Wrangler 設定キー仕様（`workers/wrangler/configuration` の担当は cloudflare-wrangler）
+- 出典: developers.cloudflare.com（公式 Markdown twin、取得日 2026-12-10）。docs にタグが無いため、`cloudflare/cloudflare-docs` の production SHA `9849621b82009740ec8458ee720b6e94f949b787`（2026-12-09）で pin（2026-11-14 の `34d908abc615fdf22eeb386b171b9657b9abcf38` からの更新。この間に KV / D1 / R2 / Hyperdrive 配下で変更のあったページのみ再取得し、未変更ページは旧 pin の内容がそのまま有効。ページ内の `34d908a` 表記は旧 pin のまま）
+- 2026-12-10 追従: Cloudflare CLI `cf`（GA）が Wrangler と並んで先頭に載る構成へ変更。`cf kv` / `cf d1` / `cf r2` / `cf hyperdrive` コマンド、`cloudflare.config.ts` の `bindings.kv()` / `d1()` / `r2()` / `hyperdrive()`、`cf dev`（`dev: { remote: true }`）を各ページに追記。`wrangler-commands` ページは `cli-commands` に改名（KV は `kv-commands`）。KV `cacheTtl` の既定 60 秒・最小 30 秒、D1 `batch()` の単一トランザクション・制限値・Time Travel 保持期間（Free 7 日 / Paid 30 日）・index recommendations（新規）・冪等な書き込み、R2 Standard 料金改定（$0.0185 / GB-月、2027 年適用）・帯域 100 Gbps・range request・`cf dev` のローカル開発、Hyperdrive の接続上限（Paid 最大 1,500、設定数 100）・`cf hyperdrive restart`・remote binding を反映。D1 の community-projects / remix 連携 / REST import tutorial は上流で削除され、`d1-and-vinext` を追加
+- 参考: wrangler 4.172.1 / `cf` 1.0.0（npm latest。`wrangler kv` / `d1` / `r2` / `hyperdrive` と `cf` の各コマンドは公式 CLI リファレンスページに従う。wrangler 5.0.0 は未リリース）
+- 未追従: KV の samples（`cloudflare.config.ts` タブ）、D1 の `local-development` / `use-indexes` / `find-expensive-queries` / `metrics-analytics` の `cf` タブ、`scripts/` の `cf` 版、`local_dev.experimental_s3_credentials` を含む Wrangler 設定キー仕様（`workers/wrangler/configuration` の担当は cloudflare-wrangler。`cloudflare.config.ts` 側は R2 `local-development` に記載）
 
 ## 他スキルとの使い分け
 
@@ -83,15 +83,15 @@ skills/cloudflare-storage/
       local-development.md
       remote-development.md
       environments.md
-      wrangler-commands.md
+      cli-commands.md
       data-location.md
       data-security.md
       audit-logs.md
       debug-d1.md
       find-expensive-queries.md
       metrics-analytics.md
+      index-recommendations.md
       alpha-migration.md
-      community-projects.md
       limits.md
       pricing.md
       billing.md
@@ -148,7 +148,7 @@ skills/cloudflare-storage/
       reference-durability.md
       reference-snowflake-regions.md
       reference-unicode-interoperability.md
-      wrangler-commands.md
+      cli-commands.md
       pricing.md
     hyperdrive/
       README.md
@@ -172,7 +172,7 @@ skills/cloudflare-storage/
       tls-ssl-certificates.md
       rotate-credentials.md
       local-development.md
-      wrangler-commands.md
+      cli-commands.md
       metrics.md
       troubleshooting.md
       limits.md
@@ -188,7 +188,7 @@ skills/cloudflare-storage/
     kv-translated-responses.md
     d1-hono-worker.md
     d1-python-worker.md
-    d1-remix-loader.md
+    d1-vinext.md
     d1-sveltekit-endpoint.md
     d1-comments-api.md
     d1-http-proxy-api.md

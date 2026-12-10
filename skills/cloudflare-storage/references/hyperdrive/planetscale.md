@@ -11,6 +11,23 @@ Cloudflare partners with PlanetScale to provide PlanetScale-hosted Postgres and 
 The `wrangler hyperdrive planetscale signature` command is experimental, and its interface may change. It requires `pscale` v0.313.0 or newer.
 
 ```sh
+cf hyperdrive integration planetscale signature
+```
+
+Pipe it into `pscale` to create a Cloudflare-billed PlanetScale database:
+
+```sh
+cf hyperdrive integration planetscale signature | \
+  pscale database create <DATABASE_NAME> \
+    --org <PLANETSCALE_ORG> \
+    --engine postgresql \
+    --cloudflare-billing @- \
+    --format json
+```
+
+Wrangler:
+
+```sh
 npx wrangler hyperdrive planetscale signature
 ```
 
@@ -37,6 +54,8 @@ npx wrangler hyperdrive planetscale signature | \
 
 ## Notes
 
+- Startup Program: customers in the Cloudflare Startup Program can create PlanetScale Postgres and MySQL databases from Cloudflare, billed through their Cloudflare account. PlanetScale credit limit by tier: Tier 3 $2,500, Tier 2 $10,000, Tier 1 $50,000; usage beyond the limit is billed to your account. The **Create PlanetScale** button appears in the Hyperdrive section of the dashboard for eligible accounts.
+- Source: https://developers.cloudflare.com/hyperdrive/examples/connect-to-postgres/postgres-database-providers/planetscale-postgres/ (cloudflare-docs production `9849621`, retrieved 2026-12-10).
 - `pscale database create` defaults to Vitess, so pass `--engine postgresql` for a Postgres database; `--format json` is recommended when the output is consumed by an agent.
 - The signature is a cryptographically signed token that authorizes creating a database billed to your Cloudflare account. Treat it as a credential and do not share it. Your PlanetScale credentials stay between you and `pscale`.
 - You can also create a PlanetScale database from the Cloudflare dashboard (Hyperdrive page). Billing appears as a line item on your Cloudflare invoice at PlanetScale's standard pricing; pay-as-you-go accounts are billed daily from creation until deletion, whether or not queries run. Support is provided by PlanetScale.

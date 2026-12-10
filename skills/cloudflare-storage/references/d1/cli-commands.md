@@ -1,12 +1,48 @@
 ---
-source: https://developers.cloudflare.com/d1/wrangler-commands/
+source: https://developers.cloudflare.com/d1/cli-commands/
 ---
 
-# Wrangler commands
+# D1 CLI commands
 
-D1 Wrangler commands use REST APIs to interact with the control plane. Each command is run as `npx wrangler d1 ...` (or `yarn wrangler` / `pnpm wrangler`).
+D1 commands in the Cloudflare CLI (`cf d1 ...`) and Wrangler (`wrangler d1 ...`). General Wrangler usage and configuration belong to the cloudflare-wrangler skill.
 
 ## Signature / Usage
+
+### Cloudflare CLI (`cf`)
+
+Unlike Wrangler, `cf d1` commands identify databases by their UUID (returned by `cf d1 create` or `cf d1 list`) rather than by name or binding, and operate on your remote Cloudflare database by default. Pass `--local` where supported (such as `cf d1 raw` and `cf d1 migrations`) to target local development state instead. `cf d1` does not yet include dedicated bulk `export` or `import` commands; use Wrangler (`wrangler d1 export` / `execute --file`) or the D1 REST API import and export guide.
+
+```sh
+cf d1 create [options]
+cf d1 delete <database-id>
+cf d1 edit <database-id> [options]
+cf d1 get <database-id> [options]
+cf d1 insights databases [options]
+cf d1 insights queries [options]
+cf d1 insights recommendations [options]
+cf d1 insights settings get
+cf d1 insights settings update [options]
+cf d1 list [options]
+cf d1 migrations apply <database>
+cf d1 migrations create <message>
+cf d1 migrations list <database>
+cf d1 query <database-id> [options]
+cf d1 raw <database-id> [options]
+cf d1 time-travel get-bookmark <database-id> [options]
+cf d1 time-travel restore <database-id> [options]
+cf d1 undelete <database-id> [options]
+```
+
+Examples from the official pages:
+
+```sh
+cf d1 get <DATABASE_ID> --fields version
+cf d1 query <DATABASE_ID> --sql "SELECT * FROM Customers"
+cf d1 time-travel get-bookmark <DATABASE_ID>
+cf d1 time-travel restore <DATABASE_ID> --bookmark <BOOKMARK>
+```
+
+### Wrangler
 
 ```sh
 npx wrangler d1 create <NAME>
@@ -24,6 +60,33 @@ npx wrangler d1 insights <NAME>
 ```
 
 ## Options / Props
+
+### `cf` commands and flags
+
+All `cf` commands also accept `--dry-run` (validate and show what would happen without executing); commands that take a request body accept `--body` (raw JSON). Full per-flag descriptions: https://developers.cloudflare.com/d1/cli-commands/
+
+| Command | Flags |
+|---------|-------|
+| `cf d1 create` | `--jurisdiction`, `--name` (required), `--primary-location-hint`, `--read-replication-mode` |
+| `cf d1 delete <database-id>` | `--force` |
+| `cf d1 edit <database-id>` | `--read-replication-mode` |
+| `cf d1 get <database-id>` | `--fields` |
+| `cf d1 insights databases` | `--order-by`, `--database-name`, `--exact`, `--since`, `--until`, `--limit` |
+| `cf d1 insights queries` | `--order-by`, `--database-id`, `--since`, `--until`, `--limit` |
+| `cf d1 insights recommendations` | `--database-id`, `--limit`, `--cursor` |
+| `cf d1 insights settings get` | none |
+| `cf d1 insights settings update` | `--ai-enabled` (required) |
+| `cf d1 list` | `--name`, `--page`, `--per-page`, `--fields` |
+| `cf d1 migrations apply <database>` | `--dir`, `--pattern`, `--table` |
+| `cf d1 migrations create <message>` | `--dir`, `--pattern` |
+| `cf d1 migrations list <database>` | `--dir`, `--pattern`, `--table` |
+| `cf d1 query <database-id>` | `--params`, `--sql`, `--batch` |
+| `cf d1 raw <database-id>` | `--params`, `--sql`, `--batch` |
+| `cf d1 time-travel get-bookmark <database-id>` | `--timestamp` |
+| `cf d1 time-travel restore <database-id>` | `--bookmark`, `--timestamp`, `--force` |
+| `cf d1 undelete <database-id>` | `--new-name`, `--force` |
+
+### Wrangler commands
 
 ### `d1 create`
 
@@ -167,6 +230,7 @@ Global flags accepted by every command: `--version` (alias `-v`), `--cwd`, `--co
 
 ## Notes
 
+- Source: https://developers.cloudflare.com/d1/cli-commands/ (cloudflare-docs production `9849621`, retrieved 2026-12-10). The page was renamed from `wrangler-commands` to `cli-commands` and now documents `cf` alongside Wrangler.
 - Corrected from the official docs: the official global-flags block writes the aliases as `--v`, `--c` and `--e`; the real Wrangler short aliases are single-dash `-v`, `-c` and `-e`.
 - Per the release notes, since `wrangler@3.33.0` `d1 execute` and `d1 migrations apply` default to a local database; pass `--remote` for the deployed database.
 - Wrangler in general (installation, configuration, other commands) is covered by the cloudflare-wrangler skill.

@@ -60,6 +60,10 @@ image_data = response["Body"].read()
 ```
 
 ```sh
+cf r2 objects get image.png --bucket-name test-bucket > image.png
+```
+
+```sh
 wrangler r2 object get test-bucket/image.png
 ```
 
@@ -72,6 +76,8 @@ wrangler r2 object get test-bucket/image.png
 
 ## Notes
 
+- `cf r2 objects get` writes raw object bytes to stdout, so redirect the output to save the object to a file, or pass `--text` to decode a UTF-8 text object in your terminal. Commands operate on your remote bucket by default; pass `--local` to read from local development storage. Wrangler v4 operates on local development storage by default; pass `--remote` to download from your remote bucket.
+- Source: https://developers.cloudflare.com/r2/objects/download-objects/ (cloudflare-docs production `9849621`, retrieved 2026-12-10).
 - Wrangler downloads into the current working directory.
 - For client-side downloads, the app generates a presigned GET URL with an S3 SDK, sends it to the client, and the client downloads directly from R2.
 - Dashboard: object **...** menu, **Download**.

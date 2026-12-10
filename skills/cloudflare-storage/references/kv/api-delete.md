@@ -48,8 +48,8 @@ Response: `Promise<void>`, resolving if the delete is successful.
 
 - `await` the promise to verify successful deletion. Calling `delete()` on a non-existing key is returned as a successful delete.
 - It may take some time for the key to be deleted from various points in the Cloudflare global network.
-- Bulk delete: up to 10,000 KV pairs at once via Wrangler or the REST API. Bulk operations are not supported using the KV binding.
-- Other access methods: Wrangler (`kv key delete`) and the REST API.
+- Bulk delete: up to 10,000 KV pairs at once via the Cloudflare CLI (`cf`), Wrangler, or the REST API. Bulk operations are not supported using the KV binding.
+- Other access methods: the Cloudflare CLI (`cf kv keys delete`), Wrangler (`kv key delete`), and the REST API.
 
 ## Related
 

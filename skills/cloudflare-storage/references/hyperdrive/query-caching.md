@@ -8,7 +8,44 @@ Hyperdrive caches eligible read queries by default (`max_age` 60s, `stale_while_
 
 ## Signature / Usage
 
-Create a separate cache-disabled configuration against the same database:
+Create a separate cache-disabled configuration against the same database with the Cloudflare CLI (`cf`; create it, then disable caching on the returned ID):
+
+```sh
+cf hyperdrive create \
+  --name my-database-fresh \
+  --origin-scheme postgres \
+  --origin-host <HOSTNAME_OR_IP_ADDRESS> \
+  --origin-port 5432 \
+  --origin-database <DATABASE_NAME> \
+  --origin-user <USERNAME> \
+  --origin-password <PASSWORD>
+cf hyperdrive edit <HYPERDRIVE_CONFIG_ID> --caching-disabled
+```
+
+To turn off caching on an existing configuration: `cf hyperdrive edit <HYPERDRIVE_CONFIG_ID> --caching-disabled`. Bind both configurations in `cloudflare.config.ts`:
+
+```ts
+import { bindings, defineConfig } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+export default defineConfig({
+	worker: {
+		name: "my-worker",
+		entrypoint,
+		compatibilityDate: "$today",
+		env: {
+			HYPERDRIVE: bindings.hyperdrive({
+				id: "<YOUR_HYPERDRIVE_CACHE_ENABLED_CONFIGURATION_ID>",
+			}),
+			HYPERDRIVE_CACHE_DISABLED: bindings.hyperdrive({
+				id: "<YOUR_HYPERDRIVE_CACHE_DISABLED_CONFIGURATION_ID>",
+			}),
+		},
+	},
+});
+```
+
+With Wrangler, create a separate cache-disabled configuration against the same database:
 
 ```sh
 npx wrangler hyperdrive create my-database-fresh --connection-string="<DATABASE_CONNECTION_STRING>" --caching-disabled
@@ -103,6 +140,7 @@ Common PostgreSQL functions that are not cacheable:
 
 ## Notes
 
+- Source: https://developers.cloudflare.com/hyperdrive/concepts/query-caching/ (cloudflare-docs production `9849621`, retrieved 2026-12-10).
 - Mutating queries (`INSERT`, `UPSERT`, `CREATE TABLE`) and queries using functions designated `volatile` or `stable` by PostgreSQL are not cached. Only `IMMUTABLE` functions are compatible. Move the call into application code and pass the value as a parameter:
 
 ```sql
@@ -143,4 +181,4 @@ SELECT * FROM events WHERE created_at > NOW() - INTERVAL '1 hour';
 - [How Hyperdrive works](./how-hyperdrive-works.md)
 - [Metrics and analytics](./metrics.md)
 - [Troubleshoot and debug](./troubleshooting.md)
-- [Wrangler commands](./wrangler-commands.md)
+- [CLI commands](./cli-commands.md)
