@@ -710,7 +710,7 @@ Adapted (not in the official docs): runnable form of the example(s) above: the c
 gcloud beyondcorp security-gateways applications get-iam-policy APPLICATION_ID \
     --project=PROJECT_ID \
     --location=global \
-    --security-gateway=SECURITY_GATEWAY_ID
+    --security-gateway=SECURITY_GATEWAY
 ```
 
 ### gcloud beyondcorp security-gateways applications list
