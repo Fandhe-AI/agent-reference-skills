@@ -1,6 +1,6 @@
 # SSR 組み込みガイド
 
-既存のサーバー（fandhe-backend など、`fandhe-frontend-server` を使わないもの）のリクエストハンドラから、fandhe-frontend の描画で HTML を生成して返す方法。対象は `fandhe-frontend-app` 0.2.8 以降（`Document` は 0.2.7、CSP と `ViewTransitions` は 0.2.8、`Document::to_node` は 0.2.9 で追加）。
+既存のサーバー（fandhe-backend など、`fandhe-frontend-server` を使わないもの）のリクエストハンドラから、fandhe-frontend の描画で HTML を生成して返す方法。対象は `fandhe-frontend-app` 0.2.8 以降（`Document` は 0.2.7、CSP と `ViewTransitions` は 0.2.8、`Document::to_node` は公式ガイド表記では 0.2.9 で追加だが、crates.io に 0.2.9 は無く実利用可能なのは 0.2.10 以降）。
 
 ## Signature / Usage
 
