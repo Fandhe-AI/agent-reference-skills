@@ -37,7 +37,7 @@ vercel drains inspect drn_example --json
 
 ### Creating
 
-Create for a custom HTTP endpoint. `--name` / `--type` / `--url` are required. `--type` is `logs` / `traces` / `analytics` / `speed-insights` / `connect` / `audit-logs` (Enterprise plan; whole team, rejects `--project` / `--source` / `--environment` / `--sample-rate`); `--encoding` defaults to `json` (`json` / `ndjson` for every type, plus `proto` for `traces` sent to HTTP).
+Create for a custom HTTP endpoint. `--name` / `--type` / `--url` are required. `--type` is `logs` / `traces` / `analytics` / `speed-insights` / `connect` / `audit-logs` (Enterprise plan; whole team, rejects `--project` / `--source` / `--environment` / `--sample-rate`); `--encoding` defaults to `json` (`json` / `ndjson` for `logs` / `analytics` / `speed-insights` / `connect` / `audit-logs`; for `traces`, an HTTP endpoint accepts `json` / `proto` and an Amazon S3 bucket accepts `json` / `ndjson`).
 
 ```sh
 vercel drains create --name app-logs --type logs --url https://example.com/drain
