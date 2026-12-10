@@ -44,7 +44,6 @@ var brush = new AcrylicBrush
 - Rendering acrylic is GPU-intensive; it's automatically disabled/replaced by a solid fallback color in Battery Saver mode, when the device is low-end, when *Transparency effects* is off in Settings, in High Contrast mode, or (background acrylic only) when the window deactivates or the app runs on Xbox/tablet mode (the 2026-12-02 revision of the official page no longer lists HoloLens).
 - For the window-level material (rather than a `Brush` applied to one element), see `SystemBackdrop`/`DesktopAcrylicBackdrop`.
 - The UWP `BackgroundSource` property (which enabled a `HostBackdrop` mode for window-level acrylic) is not available in WinUI 3. In WinUI 3, background acrylic on a transient surface is done by setting `SystemBackdrop` to a `DesktopAcrylicBackdrop` on `FlyoutBase` / `Popup` / `MenuFlyoutPresenter` / `CommandBarFlyoutCommandBar`.
-- Source: https://learn.microsoft.com/en-us/windows/apps/design/style/acrylic (hub/apps/design/style/acrylic.md on windows-dev-docs `main`, ms.date 12/02/2026, fetched 2026-12-10)
 - If `TintLuminosityOpacity` is omitted, the system adjusts it automatically from `TintColor` and `TintOpacity`.
 - Define a custom brush in all three theme dictionaries (`Default`, `Light`, `HighContrast`). In `HighContrast`, use a `SolidColorBrush` with the same `x:Key`:
 
@@ -69,6 +68,7 @@ var brush = new AcrylicBrush
 
 - Preset theme resources (for example `AcrylicInAppFillColorDefaultBrush`) are defined in the `AcrylicBrush_19h1_themeresources.xaml` file under `dev/Materials/Acrylic/` in the microsoft-ui-xaml GitHub repo.
 - Windows App SDK 2.3.1: `TintLuminosityOpacity` of default-style `AcrylicBrush` objects is now initialized in markup rather than in code, avoiding forced realization (RuntimeCompatibilityChange: `AcrylicBrush_InitializePropertyInMarkup`).
+- Source: https://learn.microsoft.com/en-us/windows/apps/design/style/acrylic (hub/apps/design/style/acrylic.md on windows-dev-docs `main`, ms.date 12/02/2026, fetched 2026-12-10)
 
 ## Related
 

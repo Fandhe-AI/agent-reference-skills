@@ -68,7 +68,7 @@ DynamicBackdropHost.SystemBackdrop = backdropType switch
 - When using the manual controller APIs, always check `IsSupported()` first, dispose the controller in the window's `Closed` handler, and update `SystemBackdropConfiguration.Theme`/`IsInputActive` in response to `ActualThemeChanged`/`Activated` events.
 - Windows App SDK 2.6.5 (stable, released November 2, 2026): system backdrops for content islands and XAML windows are not supported when using the System Composition Engine. 2.6.5 reverted the 2.6.4 change that had added this support, to address wrong-thread exceptions.
 - The 2.7.0 and 2.7.2 (stable, released November 17 / December 8, 2026) release notes do not mention any change to this restriction (checked 2026-12-10).
-- Source: https://learn.microsoft.com/en-us/windows/apps/windows-app-sdk/release-notes/windows-app-sdk-2-0?pivots=stable (fetched 2026-11-14)
+- Source: https://learn.microsoft.com/en-us/windows/apps/windows-app-sdk/release-notes/windows-app-sdk-2-0?pivots=stable (fetched 2026-12-10)
 
 ## Related
 
