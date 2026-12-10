@@ -39,7 +39,7 @@ Biome は以下の3つのツールを中心に構成される:
 }
 ```
 
-3 ツールは既定で全て有効。`<tool>.enabled` で個別に無効化できる。複数言語共通のオプションはツール直下、言語固有は `<language>.<tool>` に置き、言語側で共通オプションを上書きできる（TypeScript / JSX / TSX も `javascript`）。言語側でツールを無効にすることもできる（例: `json.formatter.enabled`。例は `formatter/introduction.md`「Configure the formatter」）。
+All three tools are enabled by default. Each can be disabled individually with `<tool>.enabled`. Options shared across languages go directly under the tool, language-specific ones go under `<language>.<tool>`, and the language section can override the shared options (TypeScript / JSX / TSX also use `javascript`). A tool can also be disabled per language (e.g. `json.formatter.enabled`; for an example see "Configure the formatter" in `formatter/introduction.md`).
 
 ## ファイル探索順序
 
@@ -51,9 +51,9 @@ Biome は設定ファイルを以下の順序で探索する:
 2. 親フォルダ（再帰的に上方向へ）
 3. ホームディレクトリ（Linux: `$XDG_CONFIG_HOME` または `$HOME/.config/biome`、macOS: `/Users/$USER/Library/Application Support/biome`、Windows: `C:\Users\$USER\AppData\Roaming\biome\config`）
 
-見つからなければ既定設定を使う。ネストした `biome.json` もサポート（`big-projects.md` 参照）。設定内のパス・グロブは設定ファイルのあるフォルダ基準。別の設定が `extends` した場合は、extends した側の設定ファイルのあるフォルダ基準になる。プラグインはこの規則から外れる指定ができる（`plugins.md` の「Load a plugin from a shared configuration」）。
+If none is found, the default configuration is used. Nested `biome.json` files are supported (see [big-projects.md](./big-projects.md)). Paths and globs in a configuration are relative to the folder containing that configuration file. When another configuration is pulled in through `extends`, they are relative to the folder of the extended configuration file. Plugins can use paths that deviate from this rule (see "Load a plugin from a shared configuration" in [linter/plugins.md](../linter/plugins.md)).
 
-ファイル構成の例: `app/backend/biome.json` がある場合、`app/backend/` で実行したコマンドはそれを使い、`app/frontend/legacy/` と `app/frontend/new/` は親の `app/frontend/biome.json` を使う。
+Example file layout: when `app/backend/biome.json` exists, commands run in `app/backend/` use it, while `app/frontend/legacy/` and `app/frontend/new/` use the parent `app/frontend/biome.json`.
 
 ## ファイル処理の制御
 
@@ -63,14 +63,14 @@ Biome は設定ファイルを以下の順序で探索する:
 - `!!` プレフィックス -- ファイルを完全除外（オーバーライド不可。モジュールグラフ構築・型推論などプロジェクト関連処理からも除外され、index されない）
 - 否定グロブの前には `**` パターンが必要（例: `["**", "!**/*.generated.js", "!!**/dist"]`）
 - `files.includes` はグローバルで、これに一致しないファイルは全ツールで対象外。ツール別 `<tool>.includes` は絞り込みのみ可能
-- protected files（常に無視。診断は出ない）: `composer.lock` / `npm-shrinkwrap.json` / `package-lock.json` / `pnpm-lock.yaml` / `yarn.lock`
-- CLI に渡すファイル・フォルダは再帰的に走査される（例: `biome format file1.js src/`）。CLI のグロブは Biome ではなく shell が展開する（シェルによって `**` が使えない）。グロブでの絞り込みは設定の `files.includes` で行う
-- ファイルの除外にはグロブの `!`（lint・フォーマットから除外）と `!!`（プロジェクト関連処理からも除外）を使う。`!!` で除外していないファイルは「index」され、モジュールグラフ・型推論に使われる（`internals/architecture.md` の Scanner）
-- VCS が無視するファイルは `integrate-in-vcs.md` の `vcs.useIgnoreFile` で無視できる
+- protected files(always ignored; no diagnostics are emitted): `composer.lock` / `npm-shrinkwrap.json` / `package-lock.json` / `pnpm-lock.yaml` / `yarn.lock`
+- Files and folders passed to the CLI are scanned recursively (e.g. `biome format file1.js src/`). CLI globs are expanded by the shell, not Biome (and `**` is unavailable in some shells). Narrow by glob with `files.includes` in the configuration
+- To exclude files, use the glob `!` (exclude from lint and formatting) and `!!` (also exclude from project-related processing). Files not excluded with `!!` are "indexed" and used for the module graph and type inference (Scanner in `internals/architecture.md`)
+- Files ignored by your VCS can be ignored via `vcs.useIgnoreFile` (see `integrate-in-vcs.md`)
 
-## ファイルごとに設定を変える
+## Per-file configuration
 
-`overrides` の項目で `includes` に対象ファイルを指定し、変更したいオプションだけを書く。複数の項目が同じファイルに一致して同じオプションを設定する場合は最後の項目が優先される。
+In an `overrides` entry, specify the target files in `includes` and write only the options you want to change. When multiple entries match the same file and set the same option, the last entry wins.
 
 ```json
 {
@@ -92,6 +92,6 @@ Biome は設定ファイルを以下の順序で探索する:
 
 ## Notes
 
-- 公式の `/guides/configure-biome` は `/configuration/configure-biome` へ移動した（ページ名は「Configure your project」）
-- 2.6 の公式ページから「Well-known files」節が消えた。同じ一覧は `introduction/language-support.md`（`internals/` 配下）の「Well-known ファイル」に移動している（`pnpm-lock.yaml` を protected files に追加した点も 2.6 の記載）
-- Source: https://biomejs.dev/configuration/configure-biome/ (website commit 7e55b3de, 2.6.10, 取得 2026-12-10)
+- The official `/guides/configure-biome` moved to `/configuration/configure-biome` (the page title is "Configure your project")
+- The "Well-known files" section was removed from this official page in 2.6. The same list moved to the "Well-known files" section of [internals/language-support.md](../internals/language-support.md) (official URL `/introduction/language-support`). `pnpm-lock.yaml` was also added to the protected files in 2.6.
+- Source: https://biomejs.dev/configuration/configure-biome/ (website commit 7e55b3de, 2.6.10, retrieved 2026-12-10)

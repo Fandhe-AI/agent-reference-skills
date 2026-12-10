@@ -2,7 +2,7 @@
 
 ## Signature / Usage
 
-対象 Biome 2.6.10。独自アクション（Biome exclusive actions）は JavaScript 向けには無い（公式の独自アクションは CSS の `useSortedProperties` のみ）。アクションは `assist.actions.source` で有効化する:
+Targets Biome 2.6.10. There are no Biome exclusive actions for JavaScript (the only official exclusive action is CSS's `useSortedProperties`). Actions are enabled in `assist.actions.source`:
 
 ```json title="biome.json"
 {
@@ -18,7 +18,7 @@
 
 ## Options / Props
 
-### ESLint プラグイン対応
+### ESLint plugin mapping
 
 | ESLint プラグインルール | Biome アクション |
 |-----------------------|-----------------|
@@ -36,9 +36,9 @@
 
 ## Notes
 
-- 一部の Biome ルールは元のルールと比べてオプションを持たない場合がある
-- Source: https://biomejs.dev/assist/actions/ (biomejs/website commit 7e55b3de, Biome 2.6.10, 取得 2026-12-10。`#action-sources` の表と照合し、上の 11 行は全て一致（`(inspired)` の有無も一致）)。旧 URL（`/assist/javascript/sources/`）は新サイトでは単一ページ `/assist/actions/` に統合された
-- 公式の表にあって JavaScript 向けでない対応: `@eslint/json` `sort-keys` → `useSortedKeys`（JSON）、`@graphql-eslint` `alphabetize`（GraphQL）、Sherif / eslint-plugin-package-json / `sort-package-json`（`useSortedPackageJson`）、`@html-eslint` / Vue / Svelte / Astro のソート系（HTML の `useSortedAttributes`）。各言語のページを参照
+- Some Biome rules may have no options compared with the original rules
+- Source: https://biomejs.dev/assist/actions/ (biomejs/website commit 7e55b3de, Biome 2.6.10, retrieved 2026-12-10; checked against the `#action-sources` table, and all 11 rows above match (the presence of `(inspired)` also matches)). The old URL (`/assist/javascript/sources/`) was merged into the single page `/assist/actions/` on the new site
+- Mappings in the official table that are not for JavaScript: `@eslint/json` `sort-keys` -> `useSortedKeys` (JSON), `@graphql-eslint` `alphabetize` (GraphQL), Sherif / eslint-plugin-package-json / `sort-package-json` (`useSortedPackageJson`), sort-related rules of `@html-eslint` / Vue / Svelte / Astro (HTML's `useSortedAttributes`). See each language's page
 
 ## Related
 

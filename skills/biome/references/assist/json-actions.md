@@ -2,7 +2,7 @@
 
 ## Signature / Usage
 
-JSON のアクションは `assist.actions.source` で有効化する。公式アクションページの "How to configure" から:
+JSON actions are enabled in `assist.actions.source`. From "How to configure" on the official actions page:
 
 ```json title="biome.json"
 {
@@ -18,21 +18,21 @@ JSON のアクションは `assist.actions.source` で有効化する。公式�
 
 ## Options / Props
 
-### アクション一覧
+### Action list
 
 | アクション | 推奨 | 説明 |
 |-----------|------|------|
 | useSortedKeys | — | JSON オブジェクトのキーを自然順でソート |
 | useSortedPackageJson | — | package.json のフィールドを確立された慣習に従って整理（2.5.0 で追加） |
 
-### IDE コードアクション名
+### IDE code action names
 
 | アクション | コードアクション |
 |-----------|----------------|
 | useSortedKeys | `source.action.useSortedKeys.biome` |
 | useSortedPackageJson | `source.action.useSortedPackageJson.biome` |
 
-### ソース
+### Sources
 
 Biome 独自アクションは無し。
 
@@ -46,8 +46,8 @@ Biome 独自アクションは無し。
 
 ## Notes
 
-- Source: https://biomejs.dev/assist/actions/ (biomejs/website commit 7e55b3de, Biome 2.6.10, 取得 2026-12-10。ソース対応は `#action-sources`)。旧 URL（`/assist/json/actions/` / `/assist/json/sources/`）は新サイトでは単一ページ `/assist/actions/` に統合された
-- 2.6.10 の一覧の JSON 節は `useSortedKeys` / `useSortedPackageJson` の 2 件で、ソース表の対応も上記 5 行のまま（変更なし）。Fix は safe、既定 severity は information（`biome explain` で確認）
+- Source: https://biomejs.dev/assist/actions/ (biomejs/website commit 7e55b3de, Biome 2.6.10, retrieved 2026-12-10; source mappings at `#action-sources`). The old URLs (`/assist/json/actions/` / `/assist/json/sources/`) were merged into the single page `/assist/actions/` on the new site
+- The JSON section of the 2.6.10 list has 2 actions, `useSortedKeys` / `useSortedPackageJson`, and the source mappings remain the 5 rows above (unchanged). Fix is safe and the default severity is information (confirmed with `biome explain`)
 
 ## Related
 

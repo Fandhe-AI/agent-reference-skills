@@ -29,7 +29,7 @@ Biome Assist はコード改善アクションを提供。リンタールール�
 }
 ```
 
-保存時の import 整理と safe fix は `"source.organizeImports.biome": "explicit"` も併記する（`guides/editors.md`）。
+For organizing imports and safe fixes on save, also set `"source.organizeImports.biome": "explicit"` (`guides/editors.md`).
 
 ### Zed
 
@@ -44,13 +44,13 @@ Biome Assist はコード改善アクションを提供。リンタールール�
 ## CLI での実行
 
 ```bash
-# 有効なアクションが変更するコードを報告（あれば失敗する）
+# Report code that enabled actions would change (fails if any)
 biome check
 
-# アクションを適用
+# Apply the actions
 biome check --write
 
-# アシストのみ適用（フォーマット・lint は無効化）
+# Apply assist only (formatting and lint disabled)
 biome check --write --formatter-enabled=false --linter-enabled=false
 
 # 診断エラーを抑制
@@ -59,9 +59,9 @@ biome check --enforce-assist=false
 
 `check` は既定でアシストを enforce する。`--enforce-assist=false` では未適用アクションがあっても診断エラーを出さない。
 
-### import の整理（`organizeImports`）
+### Organizing imports (`organizeImports`)
 
-最も一般的なアクションで既定で有効。import / export を、ソースの「遠さ」（URL・パッケージから相対パスの順）でソートし、同じモジュールからの import を統合し、各 import 内の名前をソートする。import を他のコードの先へは動かさない（別の文、またはコメント + 空行で区切られた import は別々にソートされ、空行だけでは分割されない）。順序のカスタマイズは `javascript-actions.md` の `organizeImports` のオプション。
+The most common action, enabled by default. It sorts imports / exports by source "distance" (URLs, then packages, then relative paths), merges imports from the same module, and sorts the names inside each import. It does not move imports ahead of other code (imports separated by another statement, or by a comment plus a blank line, are sorted separately; a blank line alone does not split them). To customize the order, see the `organizeImports` options in `javascript-actions.md`.
 
 ```ts
 // Before
@@ -91,9 +91,9 @@ import { a, b, c } from "./utils";
 }
 ```
 
-アシストはデフォルトで有効。一部のアクション（`organizeImports` 等）は既定で有効。アクションを `"on"` / `"off"` で切り替える。オプションを持つアクションは `{ "level": "on", "options": { "sortOrder": "lexicographic" } }` の形（`useSortedKeys` の例）。
+Assist is enabled by default. Some actions (such as `organizeImports`) are enabled by default. Toggle actions with `"on"` / `"off"`. Actions with options take the form `{ "level": "on", "options": { "sortOrder": "lexicographic" } }` (example for `useSortedKeys`).
 
-ファイルごとの切り替えは `overrides`（例: `src/polyfills.ts` だけ `organizeImports` を `"off"`）、一部のファイルを対象外にするには `assist.includes`（例: `["**", "!**/generated/**"]`。フォーマッタ・linter は引き続き処理。全ツールから除外するには `files.includes`）、全体の無効化は `assist.enabled: false`（フォーマッタと linter は動作する）。
+Per-file toggling uses `overrides` (for example, `organizeImports` set to `"off"` only for `src/polyfills.ts`). To exclude some files, use `assist.includes` (for example, `["**", "!**/generated/**"]`; the formatter and linter still process them; to exclude from all tools, use `files.includes`). To disable it entirely, use `assist.enabled: false` (the formatter and linter keep working).
 
 ### preset
 
@@ -119,11 +119,11 @@ import { a, b, c } from "./utils";
 
 ## 抑制
 
-アシストアクションの抑制は `analyzer/suppressions.md` を参照。例: `// biome-ignore assist/source/useSortedKeys: keys follow the visual order`。
+For suppressing assist actions, see `analyzer/suppressions.md`. Example: `// biome-ignore assist/source/useSortedKeys: keys follow the visual order`.
 
-## 他のツールからの移行
+## Migrating from other tools
 
-アクションは他ツールのソート系ルール（ESLint の `sort-imports` / `sort-keys`、`eslint-plugin-import` / `eslint-plugin-perfectionist` の import 順序ルール）を置き換える。対応は各 `*-sources.md`。切り替え時は元のツール側のルールを off にし、2 つのツールが同じコードを別の順に並べ替えないようにする。
+Actions replace the sorting rules of other tools (ESLint's `sort-imports` / `sort-keys`, and the import-order rules of `eslint-plugin-import` / `eslint-plugin-perfectionist`). See each `*-sources.md` for the mapping. When switching, turn off the original tool's rules so the two tools do not reorder the same code differently.
 
 ## グループ
 
@@ -131,5 +131,5 @@ import { a, b, c } from "./utils";
 
 ## Notes
 
-- 公式の `/assist` は `/guides/assist` に移動した
-- Source: https://biomejs.dev/guides/assist/ (website commit 7e55b3de, 2.6.10, 取得 2026-12-10)
+- The official `/assist` moved to `/guides/assist`
+- Source: https://biomejs.dev/guides/assist/ (website commit 7e55b3de, 2.6.10, retrieved 2026-12-10)

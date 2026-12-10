@@ -6,13 +6,13 @@ Source: https://biomejs.dev/configuration/big-projects
 
 大規模プロジェクトやモノレポで Biome を効果的に設定する方法。
 
-## 複数の設定ファイル
+## Multiple configuration files
 
-Biome は最も近い `biome.json` を使う。実行したフォルダから親フォルダへ辿って最初に見つかったものが対象。プロジェクトやフォルダごとに別の設定を適用できる。例えば `app/backend/biome.json` と `app/frontend/biome.json` があり、`app/frontend/legacy-app` / `app/frontend/new-app` は設定を持たない場合、`app/backend` で実行すると前者を、`legacy-app` / `new-app` で実行すると `app/frontend/biome.json` を使う。
+Biome uses the nearest `biome.json`: starting from the folder where it is run and walking up through parent folders, the first one found applies. You can apply different configuration per project or folder. For example, given `app/backend/biome.json` and `app/frontend/biome.json`, with `app/frontend/legacy-app` / `app/frontend/new-app` having no configuration of their own, running in `app/backend` uses the former, and running in `legacy-app` / `new-app` uses `app/frontend/biome.json`.
 
 ## ルート設定
 
-プロジェクト直下に `biome.json` を配置する。全パッケージ共通の設定（例: linter の `preset: "recommended"`、formatter の `lineWidth: 120` / `indentStyle: "space"` / `indentWidth: 4`）を記述する。ネスト設定がこの設定に従うかは各ネスト設定が選ぶ。
+Place a `biome.json` at the project root. Put the settings shared by all packages in it (e.g. the linter's `preset: "recommended"` and the formatter's `lineWidth: 120` / `indentStyle: "space"` / `indentWidth: 4`). Whether nested configurations follow this configuration is up to each nested configuration.
 
 ## ネスト設定
 
@@ -25,10 +25,10 @@ Biome は最も近い `biome.json` を使う。実行したフォルダから親
 }
 ```
 
-- `"root": false` -- このファイルがルート設定ではないことを示す（ネスト設定では必須）
-- `"extends": "//"` -- ルート設定（ネスト設定の場所によらずプロジェクトのルートの biome.json）を継承する。`"//"` を使うとき `"root": false` は暗黙のため省略できる
+- `"root": false` -- indicates that this file is not the root configuration (required in nested configurations)
+- `"extends": "//"` -- inherits the root configuration (the project's root biome.json, regardless of where the nested configuration is located). When using `"//"`, `"root": false` is implied and can be omitted
 
-例: `packages/logger` は `noConsole` を off に、`packages/generate` は生成ファイルなので formatter を無効にする:
+Example: `packages/logger` turns `noConsole` off, and `packages/generate` disables the formatter because its files are generated:
 
 ```json
 {
@@ -44,16 +44,16 @@ Biome は最も近い `biome.json` を使う。実行したフォルダから親
 }
 ```
 
-ルートまたは各パッケージのどこから `biome` を実行しても、両方の設定ファイルの設定が適用される。
+Whether you run `biome` from the root or from any package, the settings of both configuration files are applied.
 
-ベンダリングしたフォルダや Git サブモジュールに `"root": false` を持たない別の Biome プロジェクトがある場合、Biome はそのネスト設定を見つけ得る。その場合は `files.includes` でネストしたプロジェクトごと無視する。
+If a vendored folder or Git submodule contains a separate Biome project without `"root": false`, Biome may discover its nested configuration. In that case, ignore the whole nested project with `files.includes`.
 ## 独立設定
 
-`extends` を省略すると、ルート設定を継承せず完全に独立した設定になる（例: 別チームが別の規約で保守する `packages/analytics` は `{ "root": false, "formatter": { "lineWidth": 100 } }`）。
+If you omit `extends`, the configuration does not inherit the root configuration and is fully independent (e.g. `packages/analytics`, maintained by another team with different conventions, is `{ "root": false, "formatter": { "lineWidth": 100 } }`).
 
 ## 共有設定
 
-`extends` は設定を複数ファイルに分割して共有する仕組み。`"extends": "//"` はネスト設定からルート設定を継承するショートカットで、それ以外は配列でほかの設定へのパスを指定する。エントリは `biome.json` のパス基準で解決され、列挙順に処理され後のファイルが前を上書きする。`extends` されたファイルがさらに `extends` してもよい。共有設定内の相対パスは、共有ファイルではなくそれを `extends` した設定のあるディレクトリ基準で解決される（プラグインのパスも既定で同様）。共有設定に同梱されたプラグインの読み込みは `linter/plugins.md`。
+`extends` is the mechanism for splitting configuration across multiple files and sharing it. `"extends": "//"` is a shortcut for a nested configuration to inherit the root configuration; otherwise, specify paths to other configurations as an array. Entries are resolved relative to the path of `biome.json` and processed in the listed order, with later files overriding earlier ones. An `extends`-ed file may itself `extends` other files. Relative paths inside a shared configuration are resolved against the directory of the configuration that `extends` it, not the shared file (the same applies to plugin paths by default). For loading plugins bundled with a shared configuration, see `linter/plugins.md`.
 
 ### 相対パスで共有
 
@@ -81,13 +81,13 @@ NPM パッケージ側の `package.json` で exports を設定する:
 }
 ```
 
-2.6 以降は `biome-manifest.json` による配布が推奨される（`publish-packages.md`）。上記の `exports` 直接指定は 2.6 より前の Biome をサポートする場合の方法。
+From 2.6, distribution via `biome-manifest.json` is recommended (`publish-packages.md`). The direct `exports` specification above is the method for supporting Biome versions earlier than 2.6.
 
-### `common.json` を `backend/` と `frontend/` で共有する例
+### Sharing `common.json` between `backend/` and `frontend/`
 
-`common.json` を repo ルートに置き、各 `biome.json` が `{ "extends": ["../common.json"] }` で継承する。`common.json` の内容（`files.includes: ["src/**/*.js", "test/**/*.js"]`、`linter.includes: ["**", "!test/**"]`）は `frontend/` から実行すると `frontend/src` と `frontend/test` を format し、`frontend/src` のみ lint する（パスは `biome.json` のあるフォルダ基準で解釈される）。この構成では両方がルート設定で、`--config-path` で一方を指さない限り repo ルートからは実行できない。
+Place `common.json` at the repo root, and have each `biome.json` inherit it with `{ "extends": ["../common.json"] }`. With the contents of `common.json` (`files.includes: ["src/**/*.js", "test/**/*.js"]`, `linter.includes: ["**", "!test/**"]`), running from `frontend/` formats `frontend/src` and `frontend/test` and lints only `frontend/src` (paths are interpreted relative to the folder containing `biome.json`). In this setup both are root configurations, so you cannot run from the repo root unless you point to one of them with `--config-path`.
 
 ## Notes
 
-- 公式の `/guides/big-projects` は `/configuration/big-projects` へ移動した（ページ名は「Use in big projects」）。2.6 で共有設定の npm 配布は `/guides/publish-packages`（`publish-packages.md`）に分離された
-- Source: https://biomejs.dev/configuration/big-projects/ (website commit 7e55b3de, 2.6.10, 取得 2026-12-10)
+- The official `/guides/big-projects` moved to `/configuration/big-projects` (the page is titled "Use in big projects"). In 2.6, npm distribution of shared configuration was split out to `/guides/publish-packages` (`publish-packages.md`)
+- Source: https://biomejs.dev/configuration/big-projects/ (website commit 7e55b3de, 2.6.10, retrieved 2026-12-10)

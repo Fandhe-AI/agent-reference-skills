@@ -2,7 +2,7 @@
 
 ## Signature / Usage
 
-ルールは `biome.json` の `linter.rules.<group>.<rule>` で有効化する。以下は公式ルールページの "How to configure" から（`useBaseline` は suspicious グループ）:
+Enable rules via `linter.rules.<group>.<rule>` in `biome.json`. The following is from "How to configure" on the official rules page (`useBaseline` is in the suspicious group):
 
 ```json title="biome.json"
 {
@@ -18,9 +18,9 @@
 
 ## Options / Props
 
-### カテゴリ別ルール数
+### Rule count by category
 
-| グループ | ルール数 |
+| Group | Rules |
 |---------|---------|
 | a11y | 1 |
 | complexity | 2 |
@@ -28,7 +28,7 @@
 | nursery | 18 |
 | style | 4 |
 | suspicious | 15 |
-| 合計 | 52 |
+| Total | 52 |
 
 ### a11y（アクセシビリティ）
 
@@ -40,7 +40,7 @@
 
 | ルール | 推奨 | 説明 |
 |-------|------|------|
-| noExcessiveSelectorClasses | — | セレクタ内のクラス数を制限 |
+| noExcessiveSelectorClasses | — | Limit the number of classes in a selector |
 | noImportantStyles | ○ | `!important` の使用禁止 |
 
 ### correctness
@@ -64,21 +64,21 @@
 
 | ルール | 推奨 | 説明 |
 |-------|------|------|
-| noExcessiveNestedBlocks | — | ブロックのネスト深さに上限を設ける |
-| noExcessiveSelectorComplexity | — | セレクタの複雑度を制限し、指定した部分を禁止 |
+| noExcessiveNestedBlocks | — | Set an upper limit on block nesting depth |
+| noExcessiveSelectorComplexity | — | Limit selector complexity and disallow specified parts |
 | noInvalidPropertyInitValue | — | `@property` の `initial-value` が `syntax` に合致するか検査 |
-| noMissingScssInterpolation | — | カスタムプロパティ値で Sass 変数・関数呼び出しを `#{}` 補間なしに使うことを禁止 |
-| noPseudoElementInFunctionalPseudoClass | — | `:is()` / `:where()` / `:not()` / `:has()` 内の擬似要素を禁止 |
-| noScssDeprecatedColorFunctions | — | 色の 1 チャンネルを読む非推奨 Sass 関数を禁止 |
-| noScssNullComparison | — | Sass `@if` 条件での `null` との比較を禁止 |
-| noSelfNestedLayer | — | 同名の cascade layer 内への同名 layer のネストを禁止 |
-| noShortTimeValues | — | 設定した最小値より短い animation / transition 時間を禁止 |
+| noMissingScssInterpolation | — | Disallow using Sass variables and function calls in custom property values without `#{}` interpolation |
+| noPseudoElementInFunctionalPseudoClass | — | `:is()` / `:where()` / `:not()` / `:has()` Disallow pseudo-elements inside |
+| noScssDeprecatedColorFunctions | — | Disallow deprecated Sass functions that read a single color channel |
+| noScssNullComparison | — | Sass `@if` conditions |
+| noSelfNestedLayer | — | Disallow nesting a layer inside a cascade layer of the same name |
+| noShortTimeValues | — | Disallow animation / transition durations shorter than the configured minimum |
 | noUndeclaredCustomProperties | — | 宣言のない `var()` カスタムプロパティを検出 |
 | noUnusedClasses | — | JSX / HTML から参照されない CSS クラスセレクタを検出 |
-| noZeroLengthUnit | — | ゼロ長さへの単位付与を禁止 |
-| useConsistentFontWeightNotation | — | font-weight の表記を統一 |
-| useConsistentLightnessNotation | — | 色の lightness の表記を統一 |
-| useConsistentUnicodeBom | — | ファイル先頭の Unicode BOM を要求または禁止 |
+| noZeroLengthUnit | — | Disallow units on zero lengths |
+| useConsistentFontWeightNotation | — | Enforce a consistent font-weight notation |
+| useConsistentLightnessNotation | — | Enforce a consistent color lightness notation |
+| useConsistentUnicodeBom | — | Require or disallow a Unicode BOM at the start of the file |
 | useLayeredStyles | — | スタイルルールを cascade layer 内に定義 |
 | useLogicalProperties | — | 物理プロパティより logical properties を推奨 |
 | useNamedLayer | — | 匿名 cascade layer を禁止 |
@@ -96,12 +96,12 @@
 
 | ルール | 推奨 | 説明 |
 |-------|------|------|
-| noDeprecatedMediaType | ○ | 非推奨メディアタイプを検出 |
+| noDeprecatedMediaType | ○ | Detect deprecated media types |
 | noDuplicateAtImportRules | ○ | 重複 @import を禁止 |
 | noDuplicateCustomProperties | ○ | 重複カスタムプロパティを禁止 |
 | noDuplicateFontNames | ○ | 重複フォント名を禁止 |
 | noDuplicateProperties | ○ | 重複プロパティを禁止 |
-| noDuplicateSelectors | — | 重複セレクタを禁止 |
+| noDuplicateSelectors | — | Disallow duplicate selectors |
 | noDuplicateSelectorsKeyframeBlock | ○ | keyframe ブロックの重複セレクタを禁止 |
 | noEmptyBlock | ○ | 空ブロックを禁止 |
 | noEmptySource | — | 空ソースを禁止 |
@@ -110,15 +110,15 @@
 | noShorthandPropertyOverrides | ○ | ショートハンドプロパティの上書きを検出 |
 | noUnknownAtRules | ○ | 不明な @ ルールを検出 |
 | noUselessEscapeInString | ○ | 無用なエスケープを検出 |
-| useBaseline | — | 設定した Baseline に含まれない CSS 機能を禁止 |
+| useBaseline | — | Disallow CSS features not included in the configured Baseline |
 
 ## Notes
 
-- Source: https://biomejs.dev/linter/rules/ (biomejs/website commit 7e55b3de, 取得 2026-12-10)。旧 URL（`/linter/css/rules/`）は新サイトで `/linter/rules/#css` にリダイレクトされる
-- 対象 Biome 2.6.10。CSS 節の行数をグループ別に数えた: a11y 1 / complexity 2 / correctness 12 / nursery 18 / style 4 / suspicious 15、合計 52（個別ページ `rules/*/css.mdx` も 52 件）。performance / security グループの CSS ルールは無い
-- 推奨フラグは公式ルール一覧に従う（`noImportantStyles` と `noUselessEscapeInString` は推奨）。nursery の 18 ルールは推奨に含まれない
-- 2.5.15 時点の一覧との差分: `noExcessiveSelectorClasses` は nursery から complexity へ、`noDuplicateSelectors` と `useBaseline` は nursery から suspicious へ移った。nursery には 12 ルールが追加された（`noExcessiveNestedBlocks` / `noExcessiveSelectorComplexity` / `noMissingScssInterpolation` / `noPseudoElementInFunctionalPseudoClass` / `noScssDeprecatedColorFunctions` / `noScssNullComparison` / `noSelfNestedLayer` / `noShortTimeValues` / `noZeroLengthUnit` / `useConsistentFontWeightNotation` / `useConsistentLightnessNotation` / `useConsistentUnicodeBom`）。`noExcessiveLinesPerFile` は style のまま、`noImportantStyles` は complexity のまま
-- `noDeprecatedMediaType` は旧ページに「nursery から昇格」と記載があった（昇格時期は公式未確認）
+- Source: https://biomejs.dev/linter/rules/ (biomejs/website commit 7e55b3de, retrieved 2026-12-10). The old URL (`/linter/css/rules/`) redirects to `/linter/rules/#css` on the new site
+- Targets Biome 2.6.10. Rows in the CSS section counted by group: a11y 1 / complexity 2 / correctness 12 / nursery 18 / style 4 / suspicious 15, total 52 (the individual `rules/*/css.mdx` pages also number 52). There are no CSS rules in the performance / security groups
+- Recommended flags follow the official rules list (`noImportantStyles` and `noUselessEscapeInString` are recommended). The 18 nursery rules are not included in recommended
+- Differences from the 2.5.15 list: `noExcessiveSelectorClasses` moved from nursery to complexity, and `noDuplicateSelectors` and `useBaseline` moved from nursery to suspicious. 12 rules were added to nursery (`noExcessiveNestedBlocks` / `noExcessiveSelectorComplexity` / `noMissingScssInterpolation` / `noPseudoElementInFunctionalPseudoClass` / `noScssDeprecatedColorFunctions` / `noScssNullComparison` / `noSelfNestedLayer` / `noShortTimeValues` / `noZeroLengthUnit` / `useConsistentFontWeightNotation` / `useConsistentLightnessNotation` / `useConsistentUnicodeBom`). `noExcessiveLinesPerFile` remains in style, and `noImportantStyles` remains in complexity
+- `noDeprecatedMediaType` was described on the old page as "promoted from nursery" (the promotion timing is not confirmed in the official docs)
 
 ## Related
 

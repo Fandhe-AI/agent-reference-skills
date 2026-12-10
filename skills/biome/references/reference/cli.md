@@ -1,6 +1,6 @@
 # CLI
 
-対象は Biome 2.6.10。コマンド: `version` / `upgrade` / `rage` / `start` / `stop` / `check` / `lint` / `format` / `ci` / `init` / `inspect`（`plugins` / `config` / `file`）/ `lsp-proxy` / `migrate`（`prettier` / `eslint` / `stylelint`）/ `search` / `explain` / `clean`。使い方は `biome --help` または `biome <command> --help` で確認する。
+Targets Biome 2.6.10. Commands: `version` / `upgrade` / `rage` / `start` / `stop` / `check` / `lint` / `format` / `ci` / `init` / `inspect` (`plugins` / `config` / `file`) / `lsp-proxy` / `migrate` (`prettier` / `eslint` / `stylelint`) / `search` / `explain` / `clean`. Check usage with `biome --help` or `biome <command> --help`.
 
 ## Signature / Usage
 
@@ -99,18 +99,18 @@ biome init --jsonc   # biome.jsonc を作成
 biome migrate --write           # v2 設定へ移行
 biome migrate eslint --write    # ESLint から移行（--include-inspired / --include-nursery）
 biome migrate prettier --write  # Prettier から移行
-biome migrate stylelint --write # Stylelint から移行（--include-inspired / --include-nursery）
+biome migrate stylelint --write # Migrate from Stylelint (--include-inspired / --include-nursery)
 ```
 
-`--include-nursery`（nursery ルールを移行に含める）は `migrate eslint` と `migrate stylelint` が受け付ける（`migrate prettier` は不可。2.6.10 の `--help` で確認）。
+`--include-nursery` (include nursery rules in the migration) is accepted by `migrate eslint` and `migrate stylelint` (not by `migrate prettier`; confirmed with `--help` of 2.6.10).
 
-### biome inspect - 状態の確認（ファイルは変更しない）
-サブコマンドが必須。
+### biome inspect - inspect state (does not modify files)
+A subcommand is required.
 
 ```bash
-biome inspect plugins --path=src/app.ts   # 設定で有効なプラグインルールをプラグイン別に表示。--path で該当ファイルに適用されるものだけ
-biome inspect config formatter.lineWidth  # extends と overrides を解決した最終設定。KEY 省略で全体、--path=PATH で overrides を評価
-biome inspect file path/to/file.ts        # 既定は CST。--ast / --ir（フォーマッター IR）/ --semantic
+biome inspect plugins --path=src/app.ts   # Show plugin rules enabled by the configuration, per plugin. --path limits to those applied to that file
+biome inspect config formatter.lineWidth  # Final configuration with extends and overrides resolved. Omit KEY for everything; --path=PATH evaluates overrides
+biome inspect file path/to/file.ts        # CST by default. --ast / --ir (formatter IR) / --semantic
 ```
 
 ### biome search - パターン検索（実験的）
@@ -184,9 +184,9 @@ biome ci --reporter=default --reporter=rdjson --reporter-file=report.json
 
 ## Notes
 
-- 2.6.x での変更: `biome inspect`（`plugins` / `config` / `file`）、`biome migrate stylelint`、`migrate eslint` / `migrate stylelint` の `--include-nursery` が公式 CLI ページに載っている。`biome 2.6.10` の `--help` で `inspect` 各サブコマンドのフラグと `migrate stylelint [--include-inspired] [--include-nursery]` を実測確認した
-- Source inconsistency: `biome migrate --help` の説明文は「`prettier` and `eslint` subcommands」とだけ書くが、`stylelint` サブコマンドは 2.6.10 で実在する（公式 CLI ページの記載と `biome migrate stylelint --help` で確認）
-- Source: https://biomejs.dev/reference/cli/ (biomejs/website commit `7e55b3de`, 取得 2026-12-10; `@biomejs/biome@2.6.10` の `--help` で照合)
+- Changes in 2.6.x: `biome inspect` (`plugins` / `config` / `file`), `biome migrate stylelint`, and `--include-nursery` of `migrate eslint` / `migrate stylelint` appear on the official CLI page. The flags of each `inspect` subcommand and `migrate stylelint [--include-inspired] [--include-nursery]` were verified by running `--help` of `biome 2.6.10`
+- Source inconsistency: the description in `biome migrate --help` mentions only "`prettier` and `eslint` subcommands", but the `stylelint` subcommand does exist in 2.6.10 (confirmed by the official CLI page and `biome migrate stylelint --help`)
+- Source: https://biomejs.dev/reference/cli/ (biomejs/website commit `7e55b3de`, retrieved 2026-12-10; cross-checked with `--help` of `@biomejs/biome@2.6.10`)
 
 ## Related
 

@@ -2,7 +2,7 @@
 
 ## Signature / Usage
 
-ルールは `biome.json` の `linter.rules.<group>.<rule>` で有効化する。以下は公式ルールページの "How to configure" から:
+Rules are enabled with `linter.rules.<group>.<rule>` in `biome.json`. The following is from "How to configure" on the official rule page:
 
 ```json title="biome.json"
 {
@@ -24,7 +24,7 @@
 |-------|------|------|
 | noDuplicateArgumentNames | ○ | フィールド・ディレクティブの引数名の重複を禁止 |
 | noDuplicateEnumValueNames | ○ | enum 値名の重複を禁止 |
-| noDuplicateFieldDefinitionNames | ○ | 型内のフィールド定義名の重複を禁止（nursery から昇格） |
+| noDuplicateFieldDefinitionNames | ○ | Disallow duplicate field definition names in a type (promoted from nursery) |
 | noDuplicateInputFieldNames | ○ | 入力オブジェクト内フィールドの重複を禁止 |
 | noDuplicateVariableNames | ○ | 変数定義の重複を禁止 |
 | useGraphqlNamedOperations | ○ | GraphQL 操作に名前を必須（nursery から昇格） |
@@ -34,7 +34,7 @@
 
 | ルール | 推奨 | 説明 |
 |-------|------|------|
-| useConsistentUnicodeBom | — | ファイル先頭の Unicode BOM を要求または禁止 |
+| useConsistentUnicodeBom | — | Require or disallow a Unicode BOM at the start of a file |
 
 ### style
 
@@ -53,18 +53,18 @@
 | ルール | 推奨 | 説明 |
 |-------|------|------|
 | noDuplicateFields | ○ (info) | 操作内の重複フィールドを禁止 |
-| noDuplicateGraphqlOperationName | — | ドキュメント内の操作名の重複を禁止 |
+| noDuplicateGraphqlOperationName | — | Disallow duplicate operation names in a document |
 | noEmptySource | — | 空ソースを禁止 |
 | useDeprecatedDate | — | @deprecated に削除日を要求 |
 
 ## Notes
 
-- Source: https://biomejs.dev/linter/rules/ (biomejs/website commit 7e55b3de, 取得 2026-12-10)。旧 URL（`/linter/graphql/rules/`）は新サイトで `/linter/rules/#graphql` にリダイレクトされる
-- 対象 Biome 2.6.10。GraphQL 節の行数: correctness 7 / nursery 1 / style 7 / suspicious 4、合計 19（個別ページ `rules/*/graphql.mdx` も 19 件）
-- `noDuplicateArgumentNames` / `noDuplicateEnumValueNames` / `noDuplicateInputFieldNames` / `noDuplicateVariableNames` / `noDuplicateGraphqlOperationName` / `useGraphqlNamedOperations` / `useLoneAnonymousOperation` は nursery から昇格した（`noDuplicateGraphqlOperationName` は suspicious）
-- 2.5.15 時点の一覧との差分: `noDuplicateFieldDefinitionNames` が nursery から correctness へ昇格し（推奨）、nursery には `useConsistentUnicodeBom` が追加された
-- 訂正: 旧ページは `noDuplicateGraphqlOperationName` を推奨としていたが、2.6.10 の一覧とルールページ（"This rule isn't recommended"）では推奨ではない
-- `(warn)` / `(info)` は推奨ルールの default severity がそれぞれ warning / information のもの（無印は error）
+- Source: https://biomejs.dev/linter/rules/ (biomejs/website commit 7e55b3de, retrieved 2026-12-10). The old URL (`/linter/graphql/rules/`) redirects to `/linter/rules/#graphql` on the new site
+- Targets Biome 2.6.10. Row counts in the GraphQL section: correctness 7 / nursery 1 / style 7 / suspicious 4, 19 in total (there are also 19 individual pages `rules/*/graphql.mdx`)
+- `noDuplicateArgumentNames` / `noDuplicateEnumValueNames` / `noDuplicateInputFieldNames` / `noDuplicateVariableNames` / `noDuplicateGraphqlOperationName` / `useGraphqlNamedOperations` / `useLoneAnonymousOperation` were promoted from nursery (`noDuplicateGraphqlOperationName` is in suspicious)
+- Differences from the list as of 2.5.15: `noDuplicateFieldDefinitionNames` was promoted from nursery to correctness (recommended), and `useConsistentUnicodeBom` was added to nursery
+- Correction: the old page listed `noDuplicateGraphqlOperationName` as recommended, but the 2.6.10 list and the rule page ("This rule isn't recommended") say it is not recommended
+- `(warn)` / `(info)` mean that the default severity of the recommended rule is warning / information respectively (no mark means error)
 
 ## Related
 

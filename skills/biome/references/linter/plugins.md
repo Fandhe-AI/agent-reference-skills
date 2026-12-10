@@ -2,20 +2,20 @@
 
 ## 概要
 
-組み込みルールで扱えない規約（特定の関数・import の禁止など）を、コミュニティのプラグインまたは自作プラグインで強制する。プラグインは 2 形式:
+Enforce conventions that built-in rules do not cover (for example, banning specific functions or imports) with community plugins or your own plugins. Plugins come in 2 forms:
 
-- **GritQL**: 探したいコードの見た目を書く。コード量が少なく、メモリ使用量が低い。ただしパターンが一致し得ないファイルでも全ファイルで実行され、semantic model やファイルパスは使えない。対象は JavaScript / TypeScript（既定）・CSS・JSON
-- **JavaScript**: JavaScript / TypeScript のモジュール。構文木・semantic model・ファイルパスを使える一方、同じルールでも GritQL よりコードが大幅に増える。メモリは制限できず、遅いプラグインは Biome 全体を遅くする。対象は JavaScript / TypeScript とその派生（JSX など）。**Developer Preview** で、パッチリリースでも破壊的変更があり得る
+- **GritQL**: write what the code you want to find looks like. Needs little code and uses little memory. However, it runs on every file even when the pattern cannot match, and it cannot use the semantic model or file paths. Targets JavaScript / TypeScript (default), CSS, and JSON
+- **JavaScript**: a JavaScript / TypeScript module. It can use the syntax tree, the semantic model, and file paths, but the same rule takes substantially more code than in GritQL. Memory cannot be limited, and a slow plugin slows down all of Biome. Targets JavaScript / TypeScript and their derivatives (JSX etc.). It is a **Developer Preview**, and breaking changes may occur even in patch releases
 
-JavaScript プラグインの API は `reference/javascript-plugins.md`、npm パッケージとしての配布は `guides/publish-packages.md`、GritQL の書き方は `reference/gritql.md`、GritQL の実例集は `recipes/gritql-plugins.md` を参照。
+For the JavaScript plugin API see `reference/javascript-plugins.md`, for distribution as an npm package see `guides/publish-packages.md`, for how to write GritQL see `reference/gritql.md`, and for GritQL examples see `recipes/gritql-plugins.md`.
 
-## コミュニティプラグイン
+## Community plugins
 
-GritQL / JavaScript のルールを含む npm パッケージ。インストールして `plugins` で有効化する（手順は `guides/publish-packages.md`）。サードパーティ製で、Biome チームは保守・内容の責任を負わない。一覧への追加は website リポジトリの `src/content/plugins.yaml` への PR。
+npm packages containing GritQL / JavaScript rules. Install one and enable it with `plugins` (see `guides/publish-packages.md` for the steps). They are third-party, and the Biome team takes no responsibility for maintaining them or their content. To add one to the list, open a PR against `src/content/plugins.yaml` in the website repository.
 
-## GritQL プラグインの作成
+## Writing a GritQL plugin
 
-`.grit` 拡張子のファイルに GritQL スニペットを書く:
+Write a GritQL snippet in a file with the `.grit` extension:
 
 ```grit
 `$fn($args)` where {
@@ -27,7 +27,7 @@ GritQL / JavaScript のルールを含む npm パッケージ。インストー�
 }
 ```
 
-バッククォート内のパターンは見た目が一致するコードにマッチし、`$fn` / `$args` はその位置の任意のコードを捕捉する。最上位の `plugins` にパスを追加:
+A pattern inside backticks matches code that looks the same, and `$fn` / `$args` capture any code at that position. Add the path to the top-level `plugins`:
 
 ```json
 {
@@ -35,22 +35,22 @@ GritQL / JavaScript のルールを含む npm パッケージ。インストー�
 }
 ```
 
-`biome lint` / `biome check` で実行され、診断は他のルールと同じ形式で出る。
+It runs with `biome lint` / `biome check`, and diagnostics appear in the same format as for other rules.
 
 ### register_diagnostic()
 
-| 引数 | 必須 | 説明 |
+| Argument | Required | Description |
 |------|------|------|
-| span | ○ | ハイライトするコード（通常はパターンで捕捉した変数） |
-| message | ○ | 表示メッセージ |
-| severity | ✕ | `"hint"` / `"info"` / `"warn"` / `"error"`。デフォルト `"error"` |
-| fix_kind | ✕ | 修正の安全性（`"safe"` / `"unsafe"`）。`=>` 併用時のみ有効。デフォルト unsafe |
+| span | ○ | Code to highlight (usually a variable captured by the pattern) |
+| message | ○ | Message to display |
+| severity | ✕ | `"hint"` / `"info"` / `"warn"` / `"error"`. Default `"error"` |
+| fix_kind | ✕ | Safety of the fix (`"safe"` / `"unsafe"`). Effective only together with `=>`. Default unsafe |
 
-GritQL の[組み込み関数](https://docs.grit.io/language/functions#built-in-functions)も使える。
+GritQL [built-in functions](https://docs.grit.io/language/functions#built-in-functions) are also available.
 
-### 書き換え（fixable code action）
+### Rewriting (fixable code action)
 
-`=>` 演算子でマッチしたコードを書き換える（2.5.0 で JS / CSS / JSON に対し fixable code action 化）:
+Rewrite matched code with the `=>` operator (as of 2.5.0 it is a fixable code action for JS / CSS / JSON):
 
 ```grit
 `console.log($msg)` as $call where {
@@ -69,9 +69,9 @@ GritQL の[組み込み関数](https://docs.grit.io/language/functions#built-in-
 - `--write --unsafe` で unsafe な書き換えも適用
 - `fix_kind` 省略時は unsafe 扱い
 
-### 対象言語の指定
+### Specifying the target language
 
-デフォルトは JavaScript / TypeScript。CSS / JSON はファイル先頭で宣言:
+The default is JavaScript / TypeScript. Declare CSS / JSON at the top of the file:
 
 ```grit
 language css;
@@ -86,9 +86,9 @@ language css;
 }
 ```
 
-## JavaScript プラグインの作成
+## Writing a JavaScript plugin
 
-`.js` / `.ts` ファイルに lint ルールを export する。TypeScript で書く場合は型を提供する `@biomejs/runtime` をインストールする。
+Export a lint rule from a `.js` / `.ts` file. When writing in TypeScript, install `@biomejs/runtime`, which provides the types.
 
 ```ts
 import { ast, defineRule, registerDiagnostic } from "@biomejs/runtime/plugin";
@@ -104,7 +104,7 @@ export const noObjectAssign = defineRule({
 });
 ```
 
-`defineRule()` は、検査する構文ノードを選ぶ `query` と、各ノードで Biome が呼ぶ `run` からルールを作る。構文ノードの名前（`JS_CALL_EXPRESSION` など）は `biome inspect file` かプレイグラウンドの syntax ビューで調べる。`plugins` にパスを追加する:
+`defineRule()` creates a rule from `query`, which selects the syntax nodes to inspect, and `run`, which Biome calls for each node. Find syntax node names (such as `JS_CALL_EXPRESSION`) with `biome inspect file` or the syntax view of the playground. Add the path to `plugins`:
 
 ```json
 {
@@ -112,18 +112,18 @@ export const noObjectAssign = defineRule({
 }
 ```
 
-### 診断の報告
+### Reporting diagnostics
 
-`registerDiagnostic()` の引数は 4 つ:
+`registerDiagnostic()` takes 4 arguments:
 
-- ハイライトするノード（トークンまたは trivia の piece を渡せばその部分のみ）
-- 重大度（`"information"` / `"warning"` / `"error"` など。GritQL の `"info"` / `"warn"` とは綴りが異なる）
-- メッセージ
-- 任意の fix
+- The node to highlight (pass a token or a trivia piece to highlight only that part)
+- Severity (`"information"` / `"warning"` / `"error"`, etc. The spelling differs from GritQL's `"info"` / `"warn"`)
+- Message
+- Optional fix
 
-### 修正の提案
+### Suggesting fixes
 
-`createMutation()` で mutation を作り編集を追加して、メッセージと `kind`（`"safe"` / `"unsafe"`）と共に `registerDiagnostic()` へ渡す:
+Create a mutation with `createMutation()`, add edits, and pass it to `registerDiagnostic()` together with the message and `kind` (`"safe"` / `"unsafe"`):
 
 ```ts
 import { ast, createMutation, defineRule, registerDiagnostic } from "@biomejs/runtime/plugin";
@@ -142,11 +142,11 @@ export const noDebugger = defineRule({
 });
 ```
 
-適用方法は GritQL プラグイン・組み込みルールと同じ（`--write` で safe、`--write --unsafe` で unsafe も）。
+Fixes are applied the same way as for GritQL plugins and built-in rules (`--write` for safe, `--write --unsafe` for unsafe as well).
 
-## 特定ファイルへの制限
+## Restricting to specific files
 
-デフォルトではプラグインは Biome が lint する全ファイルで実行される。`plugins` の要素はオブジェクト `{ path, includes }` にでき、`includes` はグロブと否定（`!`）を受け付ける（2.5.0 で追加）:
+By default, a plugin runs on every file Biome lints. An element of `plugins` can be an object `{ path, includes }`, and `includes` accepts globs and negation (`!`) (added in 2.5.0):
 
 ```json
 {
@@ -165,9 +165,9 @@ export const noDebugger = defineRule({
 
 `includes` 設定時は、1 つ以上の肯定パターンに一致し、否定パターンで除外されないファイルでのみ実行。
 
-## 共有設定からのプラグイン読み込み
+## Loading plugins from a shared configuration
 
-設定が共有設定を `extends` するとき、共有設定内のプラグインパスは extends する側の設定のディレクトリから解決される。共有設定に同梱したプラグインを読むには `resolutionKind` を `"config"` にする:
+When a configuration `extends` a shared configuration, plugin paths inside the shared configuration are resolved from the directory of the extending configuration. To load a plugin bundled with the shared configuration, set `resolutionKind` to `"config"`:
 
 ```json
 {
@@ -186,35 +186,35 @@ export const noDebugger = defineRule({
 }
 ```
 
-プラグインパスは `biome.shared.jsonc` のディレクトリから解決される。`includes` のグロブは引き続き `biome.json` のディレクトリから解決される。
+The plugin path is resolved from the directory of `biome.shared.jsonc`. Globs in `includes` are still resolved from the directory of `biome.json`.
 
-## 有効なプラグインの確認
+## Checking enabled plugins
 
-`biome inspect plugins` は設定で有効なプラグインと、各プラグインが実行されるファイルを一覧する。GritQL プラグインのルール名も出る（抑制に使う）。`--path` で 1 ファイルに適用されるプラグインだけに絞れる。自作プラグインだけを実行するには `lint --only=plugin` または `check --only=plugin`。
+`biome inspect plugins` lists the plugins enabled by the configuration and the files each plugin runs on. It also prints the rule names of GritQL plugins (used for suppression). `--path` narrows the output to the plugins that apply to a single file. To run only your own plugins, use `lint --only=plugin` or `check --only=plugin`.
 
-## 診断の抑制
+## Suppressing diagnostics
 
-組み込みルールと同様に `lint/plugin` 抑制コメントで抑制できる（`analyzer/suppressions.md` 参照）。特定のプラグインだけ抑制するには名前を足す: GritQL は拡張子 `.grit` を除いたファイル名、JavaScript は export したルール名:
+As with built-in rules, you can suppress diagnostics with a `lint/plugin` suppression comment (see `analyzer/suppressions.md`). To suppress only a specific plugin, add its name: for GritQL, the file name without the `.grit` extension; for JavaScript, the exported rule name:
 
 ```js
 // biome-ignore lint/plugin/no-object-assign: spread syntax is not available in this environment
 const options = Object.assign({}, defaults, overrides);
 ```
 
-`lint/plugin` だけを書くと全プラグインを抑制する。
+Writing only `lint/plugin` suppresses all plugins.
 
 ## Notes
 
-- Source: https://biomejs.dev/guides/plugins/ (biomejs/website commit 7e55b3de, release 2.6.10, fetched 2026-12-10)。旧 URL `/linter/plugins/`（commit 49293f2 / 2.5.15 時点）の後継で、GritQL に加え JavaScript プラグインを扱う
-- 2.6.10 で実測: GritQL プラグイン（`range()` を含む）と JavaScript プラグイン（`ast()` / `grit()` クエリ・`createMutation` + `removeNode` の `--write` 適用）が上記どおり動作し、`lint --only=plugin` で自作プラグインのみ実行できる。`biome inspect plugins` は JavaScript プラグインをファイル名のみで列挙し、ルール名は出さない（"Biome doesn't run JavaScript plugins during inspection"）
-- 公式ページの JavaScript プラグインのコード例は `@biomejs/runtime/plugin` の 2.6.10 の型定義と照合済み。型定義と食い違う公式例（存在しない kind `JS_DEBUGGER`、値として import できない `JsDebuggerStatement`）は `reference/javascript-plugins.md` の Notes に記載
-- `register_diagnostic()` の `severity` は `"info"` / `"warn"`、JavaScript の `registerDiagnostic()` は `"information"` / `"warning"`（`"fatal"` も可）
+- Source: https://biomejs.dev/guides/plugins/ (biomejs/website commit 7e55b3de, release 2.6.10, fetched 2026-12-10). Successor to the old URL `/linter/plugins/` (as of commit 49293f2 / 2.5.15); covers JavaScript plugins in addition to GritQL
+- Verified on 2.6.10: GritQL plugins (including `range()`) and JavaScript plugins (`ast()` / `grit()` queries, `--write` application of `createMutation` + `removeNode`) work as described above, and `lint --only=plugin` runs only your own plugins. `biome inspect plugins` lists JavaScript plugins by file name only and does not print rule names ("Biome doesn't run JavaScript plugins during inspection")
+- The JavaScript plugin code examples on the official page have been checked against the 2.6.10 type definitions of `@biomejs/runtime/plugin`. Official examples that disagree with the type definitions (the nonexistent kind `JS_DEBUGGER`, and `JsDebuggerStatement`, which cannot be imported as a value) are recorded in the Notes of `reference/javascript-plugins.md`
+- `severity` of `register_diagnostic()` is `"info"` / `"warn"`, and `registerDiagnostic()` in JavaScript takes `"information"` / `"warning"` (`"fatal"` is also accepted)
 
 ### 2.6.x での変更
 
-出典: [`@biomejs/biome` CHANGELOG（タグ 2.6.7 pin）](https://github.com/biomejs/biome/blob/%40biomejs/biome%402.6.7/packages/%40biomejs/biome/CHANGELOG.md)。各項目は CHANGELOG 本文と照合済み。節見出しと PR は項目ごとに記載。2.6.10 の `@biomejs/runtime` の型定義には `semantic` の export が無く、`grit` / `ast` の `{ semantic: true }` 形式のみであることを確認した。
+Source: [`@biomejs/biome` CHANGELOG (tag 2.6.7 pin)](https://github.com/biomejs/biome/blob/%40biomejs/biome%402.6.7/packages/%40biomejs/biome/CHANGELOG.md). Each item has been checked against the CHANGELOG text. Section headings and PRs are given per item. Confirmed that the 2.6.10 type definitions of `@biomejs/runtime` have no `semantic` export, only the `{ semantic: true }` form of `grit` / `ast`.
 
-- 2.6.2（Minor Changes）: オブジェクト形式のプラグインエントリに `resolutionKind` オプション（`"config"` / `"project"`、省略時 `project`）が追加された（[#10711](https://github.com/biomejs/biome/pull/10711)）。Grit `range()` パターンで構文ノードを `start_line` / `start_column` / `end_line` / `end_column` の範囲で絞り込める（[#11713](https://github.com/biomejs/biome/pull/11713)）。名前付き Grit ルール・ルールプリセット・設定をマニフェスト付きパッケージ経由で配布できる（[#11408](https://github.com/biomejs/biome/pull/11408)、`guides/publish-packages.md`）。`biome inspect plugins` で解決済みルールをプラグイン別に一覧できる（[#11634](https://github.com/biomejs/biome/pull/11634)）
+- 2.6.2 (Minor Changes): the object-form plugin entry gained a `resolutionKind` option (`"config"` / `"project"`, `project` when omitted) ([#10711](https://github.com/biomejs/biome/pull/10711)). A Grit `range()` pattern can narrow syntax nodes by the range `start_line` / `start_column` / `end_line` / `end_column` ([#11713](https://github.com/biomejs/biome/pull/11713)). Named Grit rules, rule presets, and configuration can be distributed through a package with a manifest ([#11408](https://github.com/biomejs/biome/pull/11408), `guides/publish-packages.md`). `biome inspect plugins` can list resolved rules per plugin ([#11634](https://github.com/biomejs/biome/pull/11634))
 - 2.6.2: プラグイン `includes` のグロブは、設定ファイルのあるディレクトリからの相対パスで照合される（`files.includes` / `overrides[].includes` と同じ。[#12264](https://github.com/biomejs/biome/pull/12264)）
 - 2.6.7（Patch Changes）: JavaScript プラグインに `grit()` クエリが追加された（[#12952](https://github.com/biomejs/biome/pull/12952)）。構文 kind を `ast()` で列挙する代わりに GritQL パターンで `run()` に渡すノードを選べ、Grit クエリのプラグインも semantic model を要求できる
 - 2.6.7（破壊的）: JavaScript プラグイン API の `semantic()` クエリ関数が削除された（[#13066](https://github.com/biomejs/biome/pull/13066)）。semantic model が必要なルールは `ast()` に `{ semantic: true }` を渡す（`grit()` も同じオプションを受け付ける）。`semantic()` を使う既存プラグインは書き換えが必要

@@ -2,15 +2,15 @@
 
 Source: https://biomejs.dev/guides/troubleshooting
 
-Biome が遅い・メモリを多く使う・期待どおり動かない場合の調査手順。原因は多くの場合、見るべきでないフォルダか、ほかより多くの処理を要するルール。公式ページは 2.6 で `/guides/investigate-slowness` から `/guides/troubleshooting` に改名・拡張された（ファイル名は旧名のまま維持）。
+Investigation steps for when Biome is slow, uses a lot of memory, or does not behave as expected. The cause is often a folder that should not be scanned, or a rule that needs more work than others. The official page was renamed and expanded in 2.6 from `/guides/investigate-slowness` to `/guides/troubleshooting` (the file name keeps the old name).
 
 ## Signature / Usage
 
-### Biome が遅い
+### Biome is slow
 
-Biome が必要以上に多くのファイルを処理しているか、プロジェクト全体を解析するルールが原因のことが多い。順に試し、各手順のあとに改善したか確認する。
+The cause is often that Biome processes more files than necessary, or a rule analyzes the whole project. Try the steps in order and check for improvement after each.
 
-1. ビルド出力を除外する。`dist/` / `build/` は大きな minify 済みファイルを含むことが多い。`files.includes` に force-ignore（`!!`）を使う。`!` と違い、`!!` はこれらのファイルのバックグラウンドの index も止める:
+1. Exclude build output. `dist/` / `build/` often contain large minified files. Use force-ignore (`!!`) in `files.includes`. Unlike `!`, `!!` also stops background indexing of these files:
 
 ```json
 {
@@ -20,7 +20,7 @@ Biome が必要以上に多くのファイルを処理しているか、プロ�
 }
 ```
 
-2. プロジェクトルールの有無を確認する。import の循環・未解決 import・未処理 Promise の検出などはプロジェクト全体の情報を要し、有効にすると Biome はまずプロジェクトと依存関係をスキャンするため、大規模コードベースで数倍遅くなり得る。これらは `project` / `types` ドメイン（`linter/domains.md`）のルール。無効化して原因か確認する:
+2. Check whether project rules are enabled. Detecting import cycles, unresolved imports, floating Promises, and the like requires information about the whole project; when enabled, Biome first scans the project and its dependencies, which can make large codebases several times slower. These are rules of the `project` / `types` domains (`linter/domains.md`). Disable them to see whether they are the cause:
 
 ```json
 {
@@ -33,83 +33,83 @@ Biome が必要以上に多くのファイルを処理しているか、プロ�
 }
 ```
 
-改善するがルールは残したい場合、依存関係のスキャンが原因の可能性が高い。試験的に `files.includes` に `"!!**/node_modules"` を足して `node_modules` を force-ignore する。その場合は依存関係の型情報が使えなくなるため、問題を起こしている依存だけを無視する。
+If it improves but you want to keep the rules, dependency scanning is likely the cause. As an experiment, add `"!!**/node_modules"` to `files.includes` to force-ignore `node_modules`. Type information from dependencies then becomes unavailable, so ignore only the dependencies causing the problem.
 
-3. 型推論をプロファイルする（Biome v2.6 以降）。遅さが `types` ドメイン由来なら、`lint` / `check` に `--profile-type-inference` を渡す。結果はファイル別にまとめられ、各ファイルの最も高コストな操作のみ表示される。全操作は `--verbose` を併用する。出力が長いため 1 ファイルずつプロファイルする:
+3. Profile type inference (Biome v2.6 and later). If the slowness comes from the `types` domain, pass `--profile-type-inference` to `lint` / `check`. Results are grouped per file and show only each file's most expensive operations; add `--verbose` to see all operations. The output is long, so profile one file at a time:
 
 ```bash
 biome lint --profile-type-inference
 biome lint --profile-type-inference --verbose src/slow-file.ts
 ```
 
-4. 遅いファイルを探す。トレースを記録する:
+4. Find slow files. Record a trace:
 
 ```bash
 biome lint --log-level=tracing --log-kind=json --log-file=tracing.json
 ```
 
-`tracing.json` は大きくなるため `jq` で絞る。ファイルごとの解析時間の例:
+`tracing.json` gets large, so filter it with `jq`. Example of per-file analysis time:
 
 ```bash
 jq 'select(.span.name == "pull_diagnostics") | { path: .span.path, time_busy: .["time.busy"] }' tracing.json > slowest.json
 ```
 
-`pull_diagnostics` を別のスパンに替えて調べる:
+Replace `pull_diagnostics` with another span to investigate it:
 
-| スパン | 計測対象 |
+| Span | What it measures |
 | --- | --- |
-| `pull_diagnostics` | ファイルの lint・解析 |
-| `format_file` | ファイルのフォーマット |
-| `open_file_internal` | ファイルを開いて解析する処理。`reason` フィールドに開いた理由 |
-| `update_module_graph_internal` | プロジェクトルール用のファイルの index（モジュールグラフ構築） |
+| `pull_diagnostics` | Linting and analysis of a file |
+| `format_file` | Formatting of a file |
+| `open_file_internal` | Opening and parsing a file. The `reason` field gives why it was opened |
+| `update_module_graph_internal` | Indexing files for project rules (module graph construction) |
 
-遅いファイルが分かったら除外するか、問題を報告する。
+Once you know which files are slow, exclude them or report the problem.
 
-ルール単位の計測には `biome check` / `biome lint` の `--profile-rules`（セマンティックモデル構築などの準備時間は含まない）:
+To measure per rule, use `--profile-rules` of `biome check` / `biome lint` (setup time such as building the semantic model is not included):
 
 ```bash
 biome lint --profile-rules
 ```
 
-### メモリ使用量が多い
+### High memory usage
 
-エディタの Biome プロセスのメモリが多い場合、`project` / `types` ドメインのルールが有効な可能性が高い。型を理解するため Biome は依存関係（依存の依存を含む）の型定義（`.d.ts`）を読む。対策は「Biome が遅い」と同じ手順。
+If the editor's Biome process uses a lot of memory, rules of the `project` / `types` domains are likely enabled. To understand types, Biome reads the type definitions (`.d.ts`) of dependencies, including their dependencies. The remedy is the same as in "Biome is slow".
 
-### Biome が見ているものを確認する
+### Check what Biome sees
 
-ファイルやルールが無視されるなど期待と違う場合、`rage` が Biome の実際の設定と環境を出力する:
+If something is not as expected, such as files or rules being ignored, `rage` prints Biome's actual configuration and environment:
 
 ```bash
 biome rage --linter --formatter
 ```
 
-処理を段階的に見るには、環境変数 `BIOME_LOG_FILE` / `BIOME_LOG_LEVEL` でログをファイルに書く:
+To follow the processing step by step, write logs to a file with the environment variables `BIOME_LOG_FILE` / `BIOME_LOG_LEVEL`:
 
 ```bash
 BIOME_LOG_FILE=biome-debug.log BIOME_LOG_LEVEL=debug biome check .
 ```
 
-### エディタのデバッグ
+### Debugging the editor
 
-エディタでのみ起きる場合は、エディタが使う Biome プロセスのログを見る。エディタ拡張が接続するデーモンのログは `biome-logs` フォルダに保存される:
+If it happens only in the editor, look at the logs of the Biome process the editor uses. The logs of the daemon the editor extension connects to are stored in the `biome-logs` folder:
 
 - Linux: `~/.cache/biome`
 - Windows: `C:\Users\<UserName>\AppData\Local\biomejs\biome\cache`
 - macOS: `/Users/<UserName>/Library/Caches/dev.biomejs.biome`
 
-それ以外の OS ではシステムの一時ディレクトリ配下。正確なパスは `biome explain daemon-logs`。ログファイルは 1 時間ごとにローテーションされる。バグ報告にログを含めるには `rage` に `--daemon-logs` を付ける。
+On other OSes it is under the system temporary directory. The exact path is given by `biome explain daemon-logs`. Log files rotate every hour. To include logs in a bug report, add `--daemon-logs` to `rage`.
 
-VS Code 拡張の問題を報告する際は LSP trace を求められることがある。`biome.lsp.trace.server` を `verbose` にして操作を再現すると、Output パネルの `Biome LSP trace (xxx)` に出る。
+When reporting a VS Code extension problem you may be asked for the LSP trace. Set `biome.lsp.trace.server` to `verbose` and reproduce the action; it appears in the Output panel under `Biome LSP trace (xxx)`.
 
-### 問題を報告する
+### Reporting a problem
 
-解決しない場合は Biome の GitHub で issue を起票し、次を含める: `biome rage --linter --formatter` の出力、再現できるリポジトリへのリンク（共有可能なら）、性能問題ではプロジェクトのファイル数と計測した時間。
+If it is not resolved, open an issue on Biome's GitHub and include: the output of `biome rage --linter --formatter`, a link to a reproducible repository (if shareable), and for performance problems the number of files in the project and the measured time.
 
 ## Notes
 
-- 2.6 の公式ページは旧版の「初期確認」を上記 1〜3 の手順に再構成した。`!!` パターンには `**` を前置する（`["**", "!!**/dist", "!!**/build"]`）。旧版の例は `["!!dist", "!!build", "!!node_modules"]`（否定グロブの前に `**` を置く規則は `configure-biome.md`）
-- `--profile-type-inference` は 2.6.10 の `biome lint --help` で確認済み。`biome explain daemon-logs` と `biome rage --daemon-logs` も 2.6.10 の CLI で確認済み
-- Source: https://biomejs.dev/guides/troubleshooting/ (website commit 7e55b3de, 2.6.10, 取得 2026-12-10)
+- The 2.6 official page restructured the old version's "initial checks" into steps 1-3 above. `!!` patterns are preceded by `**` (`["**", "!!**/dist", "!!**/build"]`). The old example was `["!!dist", "!!build", "!!node_modules"]` (the rule of putting `**` before negated globs is in `configure-biome.md`)
+- `--profile-type-inference` was confirmed with `biome lint --help` of 2.6.10. `biome explain daemon-logs` and `biome rage --daemon-logs` were also confirmed with the 2.6.10 CLI
+- Source: https://biomejs.dev/guides/troubleshooting/ (website commit 7e55b3de, 2.6.10, retrieved 2026-12-10)
 
 ## Related
 

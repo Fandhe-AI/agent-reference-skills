@@ -2,7 +2,7 @@
 
 ## Signature / Usage
 
-HTML のアクションは `assist.actions.source` で有効化する。公式アクションページの "How to configure" 形式:
+Enable HTML actions via `assist.actions.source`. The format follows "How to configure" on the official actions page:
 
 ```json title="biome.json"
 {
@@ -18,16 +18,16 @@ HTML のアクションは `assist.actions.source` で有効化する。公式�
 
 ## Options / Props
 
-### HTML アクション
+### HTML actions
 
 | アクション | 推奨 | 説明 |
 |-----------|------|------|
 | noDuplicateClasses | — | 重複する CSS クラスを削除 |
 | useSortedAttributes | — | HTML 要素の属性をソート（2.5.0 で追加） |
 
-推奨アクションは無し（2.6.10 の公式一覧）。
+There are no recommended actions (per the official 2.6.10 list).
 
-### ソース
+### Sources
 
 Biome 独自アクションは無し。
 
@@ -41,8 +41,8 @@ Biome 独自アクションは無し。
 
 ## Notes
 
-- Source: https://biomejs.dev/assist/actions/ (biomejs/website commit 7e55b3de, Biome 2.6.10, 取得 2026-12-10。ソース対応は `#action-sources`)。旧 URL（`/assist/html/actions/` / `/assist/html/sources/`）は新サイトでは単一ページ `/assist/actions/` に統合された
-- 2.6.10 の一覧の HTML 節は `noDuplicateClasses` / `useSortedAttributes` の 2 件で、ソース表の対応も上記 5 行のまま（変更なし）。Fix は safe、既定 severity は information（`biome explain` で確認）
+- Source: https://biomejs.dev/assist/actions/ (biomejs/website commit 7e55b3de, Biome 2.6.10, retrieved 2026-12-10; source mapping is at `#action-sources`). The old URLs (`/assist/html/actions/` / `/assist/html/sources/`) were merged into the single page `/assist/actions/` on the new site
+- The HTML section of the 2.6.10 list has two entries, `noDuplicateClasses` / `useSortedAttributes`, and the source table mapping stays at the five rows above (unchanged). The fix is safe and the default severity is information (checked with `biome explain`)
 
 ## Related
 

@@ -4,11 +4,11 @@ Source: https://biomejs.dev/guides/formatter/
 
 ## 概要
 
-Biome はコードを誰が書いても同じ見た目に整形する。サポート言語すべてに対応し、出力は Prettier と互換のため、移行で全コードが再整形されることはない。オピニオン型フォーマッターで、設定オプションは意図的に少ない（`option-philosophy.md`）。
+Biome formats code to look the same no matter who wrote it. It covers all supported languages and its output is Prettier-compatible, so migrating does not reformat all of your code. It is an opinionated formatter with intentionally few configuration options (`option-philosophy.md`).
 
 ## 対応言語
 
-JavaScript, TypeScript, JSX, TSX, JSON, JSONC, CSS, SCSS, YAML, Markdown, GraphQL, HTML, SVG, Vue / Svelte / Astro（SVG・HTML・Vue / Svelte / Astro のフォーマットは実験的。`internals/language-support.md` 参照。2.6 の公式 `language-support` 表では CSS・SCSS・YAML・Markdown・GraphQL のフォーマットがサポート扱い）
+JavaScript, TypeScript, JSX, TSX, JSON, JSONC, CSS, SCSS, YAML, Markdown, GraphQL, HTML, SVG, Vue / Svelte / Astro(formatting of SVG, HTML and Vue / Svelte / Astro is experimental; see `internals/language-support.md`. The 2.6 official `language-support` table lists CSS, SCSS, YAML, Markdown and GraphQL formatting as supported)
 
 ## CLI での使い方
 
@@ -20,7 +20,7 @@ biome format ./src
 biome format --write ./src
 ```
 
-`format` は未整形のファイルと、整形後との差分を表示する（`--write` なしでは変更しない）。ファイル・フォルダを渡して範囲を限定できる。グロブでの指定は shell が展開するため、`formatter.includes` を使う。整形・lint・import 整理を 1 回で行うには `biome check`。エディタの保存時フォーマットは `guides/editors.md`、CI は `recipes/continuous-integration.md`。
+`format` shows the diff between unformatted files and their formatted output (it changes nothing without `--write`). Pass files or folders to limit the scope. Globs are expanded by the shell, so use `formatter.includes` instead. To format, lint and organize imports in one pass, use `biome check`. For format-on-save in editors see `guides/editors.md`; for CI see `recipes/continuous-integration.md`.
 
 ## デフォルト設定（言語共通）
 
@@ -44,9 +44,9 @@ biome format --write ./src
 | bracketSameLine | false |
 | delimiterSpacing | false（2.5.0 で追加） |
 
-## 設定
+## Configuration
 
-`biome.json` の `formatter` はすべての言語に適用され、各言語のセクション（`javascript.formatter` / `json.formatter` 等）が一般オプションを上書きする:
+`formatter` in `biome.json` applies to all languages, and each language's section (`javascript.formatter` / `json.formatter`, etc.) overrides the general options:
 
 ```json
 {
@@ -67,15 +67,15 @@ biome format --write ./src
 }
 ```
 
-- `.editorconfig` の読み込み: `formatter.useEditorconfig: true`。`biome.json` の設定が常に優先される
-- 一部のファイルだけ別設定: `overrides`（例: `includes: ["legacy/**"]` で `indentStyle: "space"` / `indentWidth: 4`。`guides/configure-biome.md`）
-- 一部のファイルを整形しない（生成コード等）: `formatter.includes`（例: `["**", "!**/generated/**"]`）。linter 等は引き続き処理する。全ツールから除外するには `files.includes`
-- フォーマッタを無効化（Prettier を併用したい場合など）: `formatter.enabled: false`（CLI・エディタとも整形を止め、linter と assist は動作する）
+- Load `.editorconfig`: `formatter.useEditorconfig: true`. Settings in `biome.json` always take precedence
+- Different settings for some files only: `overrides` (e.g. `includes: ["legacy/**"]` with `indentStyle: "space"` / `indentWidth: 4`; see `guides/configure-biome.md`)
+- Skip formatting some files (generated code, etc.): `formatter.includes` (e.g. `["**", "!**/generated/**"]`). The linter and other tools still process them. To exclude from all tools, use `files.includes`
+- Disable the formatter (e.g. when you want to use Prettier alongside): `formatter.enabled: false` (stops formatting in both the CLI and editors; the linter and assist keep working)
 
 ## 抑制方法
 
 ### ファイルレベル
-ファイル先頭に置く:
+Place at the top of the file:
 ```javascript
 // biome-ignore-all format: reason
 ```
@@ -94,6 +94,6 @@ glob は shell が展開する（`biome format ./src/**/*.test.{js,ts}` は shel
 
 ## Notes
 
-- 2.6 で公式ページは `/formatter` から `/guides/formatter` に移動し、設定・抑制・「Why Biome has few options」・「Coming from Prettier」（約 97% の出力が一致。移行は `guides/migrate-eslint-prettier.md`）を統合した。デフォルト値の表は 2.6 の公式ページには無く（本文は indent はタブ・行幅 80・JavaScript の引用符は double と記載）、本ページの表は従来の記載を維持している。全オプションと既定値は `reference/configuration.md`
-- 抑制コメントの全書式は `analyzer/suppressions.md`
-- Source: https://biomejs.dev/guides/formatter/ (website commit 7e55b3de, 2.6.10, 取得 2026-12-10)
+- In 2.6 the official page moved from `/formatter` to `/guides/formatter` and merged configuration, suppression, "Why Biome has few options" and "Coming from Prettier" (about 97% of the output matches; for migration see `guides/migrate-eslint-prettier.md`). The 2.6 official page has no table of default values (the text states tab indentation, line width 80 and double quotes for JavaScript); the table on this page keeps the previous content. For all options and defaults see `reference/configuration.md`
+- For the full suppression comment syntax see `analyzer/suppressions.md`
+- Source: https://biomejs.dev/guides/formatter/ (website commit 7e55b3de, 2.6.10, retrieved 2026-12-10)

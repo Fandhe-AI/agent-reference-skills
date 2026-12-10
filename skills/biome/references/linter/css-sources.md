@@ -2,7 +2,7 @@
 
 ## Signature / Usage
 
-Biome ルールと他ツールのルールの対応表。ルールは `biome.json` の `linter.rules` で有効化する。以下は公式ルールページの "How to configure" から:
+Mapping between Biome rules and rules of other tools. Rules are enabled in `linter.rules` of `biome.json`. The following is from "How to configure" on the official rule pages:
 
 ```json title="biome.json"
 {
@@ -18,7 +18,7 @@ Biome ルールと他ツールのルールの対応表。ルールは `biome.jso
 
 ## Options / Props
 
-### Biome 独自ルール
+### Biome-exclusive rules
 
 - noExcessiveLinesPerFile
 - noInvalidPropertyInitValue
@@ -29,9 +29,9 @@ Biome ルールと他ツールのルールの対応表。ルールは `biome.jso
 - noUselessEscapeInString
 - noValueAtRule
 
-### @eslint/css 対応
+### @eslint/css equivalents
 
-| @eslint/css ルール | Biome ルール |
+| @eslint/css rule | Biome rule |
 |---|---|
 | font-family-fallbacks | useGenericFontNames (inspired) |
 | no-duplicate-imports | noDuplicateAtImportRules (inspired) |
@@ -47,19 +47,19 @@ Biome ルールと他ツールのルールの対応表。ルールは `biome.jso
 | use-baseline | useBaseline (inspired) |
 | use-layers | useLayeredStyles (inspired) |
 
-### @html-eslint/eslint-plugin 対応
+### @html-eslint/eslint-plugin equivalents
 
-| @html-eslint/eslint-plugin ルール | Biome ルール |
+| @html-eslint/eslint-plugin rule | Biome rule |
 |---|---|
 | use-baseline | useBaseline (inspired) |
 
-### ESLint 対応
+### ESLint equivalents
 
-| ESLint ルール | Biome ルール |
+| ESLint rule | Biome rule |
 |---|---|
 | unicode-bom | useConsistentUnicodeBom |
 
-### Stylelint 対応
+### Stylelint equivalents
 
 | Stylelint ルール | Biome ルール |
 |---|---|
@@ -101,9 +101,9 @@ Biome ルールと他ツールのルールの対応表。ルールは `biome.jso
 | time-min-milliseconds | noShortTimeValues |
 | unit-no-unknown | noUnknownUnit |
 
-### stylelint-scss 対応
+### stylelint-scss equivalents
 
-| stylelint-scss ルール | Biome ルール |
+| stylelint-scss rule | Biome rule |
 |---|---|
 | at-if-no-null | noScssNullComparison (inspired) |
 | dollar-variable-no-missing-interpolation | noMissingScssInterpolation (inspired) |
@@ -111,10 +111,10 @@ Biome ルールと他ツールのルールの対応表。ルールは `biome.jso
 
 ## Notes
 
-- Source: https://biomejs.dev/linter/rules/#rule-sources (biomejs/website commit 7e55b3de, 取得 2026-12-10)。旧 URL（`/linter/css/sources/`）は新サイトで `/linter/rules/#css` 系にリダイレクトされる。2.6 の公式ページは全言語共通の 1 表で、本ページは各ルールページ（`rules/<kebab>/css.mdx`）の "Sources" 行から CSS 向けのものだけを抜き出した
-- 対象 Biome 2.6.10。対応行 55 件（@eslint/css 13, @html-eslint/eslint-plugin 1, ESLint 1, Stylelint 37, stylelint-scss 3）、独自ルール 8 件
-- 一部の Biome ルールは元のルールと比べてオプションが少ない。`(inspired)` は元ルールから着想を得たもので挙動が完全一致しない（ルールページの "Inspired from"）。無印は "Same as"
-- 2.5.15 時点の旧ページとの差分（追加）: @eslint/css `selector-complexity` → `noExcessiveSelectorComplexity`; ESLint `unicode-bom` → `useConsistentUnicodeBom`; Stylelint `csstools/use-logical` → `useLogicalProperties`; Stylelint `font-weight-notation` → `useConsistentFontWeightNotation`; Stylelint `length-zero-no-unit` → `noZeroLengthUnit`; Stylelint `liberty/use-logical-spec` → `useLogicalProperties`; Stylelint `lightness-notation` → `useConsistentLightnessNotation`; Stylelint `max-nesting-depth` → `noExcessiveNestedBlocks`; Stylelint `time-min-milliseconds` → `noShortTimeValues`; stylelint-scss `at-if-no-null` → `noScssNullComparison`; stylelint-scss `dollar-variable-no-missing-interpolation` → `noMissingScssInterpolation`; stylelint-scss `function-color-channel` → `noScssDeprecatedColorFunctions`
+- Source: https://biomejs.dev/linter/rules/#rule-sources (biomejs/website commit 7e55b3de, retrieved 2026-12-10). The old URL (`/linter/css/sources/`) redirects to `/linter/rules/#css`-style URLs on the new site. The 2.6 official page is a single table shared by all languages; this page extracts only the CSS-related entries from the "Sources" lines of each rule page (`rules/<kebab>/css.mdx`)
+- Targets Biome 2.6.10. 55 mapping rows (@eslint/css 13, @html-eslint/eslint-plugin 1, ESLint 1, Stylelint 37, stylelint-scss 3) and 8 exclusive rules
+- Some Biome rules have fewer options than the original rules. `(inspired)` means the rule is inspired by the original and the behavior does not match exactly ("Inspired from" on the rule page). Entries without a mark are "Same as"
+- Differences (additions) from the old page at 2.5.15: @eslint/css `selector-complexity` → `noExcessiveSelectorComplexity`; ESLint `unicode-bom` → `useConsistentUnicodeBom`; Stylelint `csstools/use-logical` → `useLogicalProperties`; Stylelint `font-weight-notation` → `useConsistentFontWeightNotation`; Stylelint `length-zero-no-unit` → `noZeroLengthUnit`; Stylelint `liberty/use-logical-spec` → `useLogicalProperties`; Stylelint `lightness-notation` → `useConsistentLightnessNotation`; Stylelint `max-nesting-depth` → `noExcessiveNestedBlocks`; Stylelint `time-min-milliseconds` → `noShortTimeValues`; stylelint-scss `at-if-no-null` → `noScssNullComparison`; stylelint-scss `dollar-variable-no-missing-interpolation` → `noMissingScssInterpolation`; stylelint-scss `function-color-channel` → `noScssDeprecatedColorFunctions`
 
 ## Related
 

@@ -4,7 +4,7 @@ Source: https://biomejs.dev/guides/suppressions
 
 ## 概要
 
-Biome が誤っている、またはルールを破る正当な理由があるとき、抑制コメントで特定のコードを無視させ、理由を残す。ルールをどこでも無効にしたい場合は設定で無効化する（`linter/introduction.md`）。抑制は例外用。抑制エンジンは linter・assist・formatter で共有される。
+When Biome is wrong, or you have a legitimate reason to break a rule, use a suppression comment to make it ignore specific code and to record the reason. To disable a rule everywhere, disable it in the configuration (`linter/introduction.md`). Suppressions are for exceptions. The suppression engine is shared by the linter, assist, and the formatter.
 
 ## 抑制コメントの構文
 
@@ -12,13 +12,13 @@ Biome が誤っている、またはルールを破る正当な理由がある�
 // biome-ignore <category>[/<group>[/<rule>]]: <reason>
 ```
 
-3 つの要素:
+Three elements:
 
-1. `biome-ignore` — 対象範囲を決める（次の行 / ファイル全体 / 範囲）
-2. 何を無視するか（例: `lint/suspicious/noDebugger`）
-3. 理由（コロンの後。必須）
+1. `biome-ignore` — sets the scope (next line / whole file / range)
+2. What to ignore (e.g. `lint/suspicious/noDebugger`)
+3. The reason (after the colon; required)
 
-コメントは各言語の構文で書く（CSS は `/* biome-ignore ... */`、HTML は `<!-- biome-ignore ... -->`）。
+Write the comment in each language's syntax (`/* biome-ignore ... */` for CSS, `<!-- biome-ignore ... -->` for HTML).
 
 ## 3つの抑制パターン
 
@@ -32,7 +32,7 @@ debugger;  // 抑制されない
 
 ### 2. ファイルレベル抑制（`biome-ignore-all`）
 
-ファイル最上部に配置（生成コード向け）。ファイル全体に適用。
+Place at the very top of the file (for generated code). Applies to the whole file.
 
 ```javascript
 // biome-ignore-all lint/suspicious/noDebugger: this file is generated
@@ -40,7 +40,7 @@ debugger;  // 抑制される
 debugger;  // 抑制される
 ```
 
-最上部以外に配置すると「未使用」と判定される（`suppression/unused` 診断）。
+If placed anywhere other than the top, it is reported as unused (`suppression/unused` diagnostic).
 
 ### 3. 範囲抑制（`biome-ignore-start` / `biome-ignore-end`）
 
@@ -49,28 +49,28 @@ debugger;  // 抑制される
 a == b;  // 抑制される
 c == d;  // 抑制される
 // biome-ignore-end lint/suspicious/noDoubleEquals: legacy comparison logic
-e == f;  // 抑制されない
+e == f;  // not suppressed
 ```
 
-各 `start` には対応する `end` が必須。異なるルールの範囲は重ねられる。
+Each `start` requires a matching `end`. Ranges for different rules can overlap.
 
-## 何を無視するか
+## What to ignore
 
-カテゴリ（`lint` / `assist` / `syntax` / `format`）に、グループとルール名をスラッシュで区切って足すと具体的になる。なるべく具体的な形を使う。迷ったらルールのドキュメントページまたは診断に表示される diagnostic category をコピーする。
+Append a group and rule name, separated by slashes, to the category (`lint` / `assist` / `syntax` / `format`) to be more specific. Use the most specific form you can. If unsure, copy the diagnostic category shown on the rule's documentation page or in the diagnostic.
 
-| コメント | 無視する対象 |
+| Comment | What is ignored |
 | --- | --- |
-| `biome-ignore lint: <reason>` | 全 lint ルール |
-| `biome-ignore lint/suspicious: <reason>` | `suspicious` グループの全ルール |
-| `biome-ignore lint/suspicious/noDebugger: <reason>` | `noDebugger` のみ |
-| `biome-ignore assist/source/useSortedKeys: <reason>` | assist アクション `useSortedKeys` のみ |
-| `biome-ignore format: <reason>` | フォーマッタ |
-| `biome-ignore syntax: <reason>` | 構文診断 |
-| `biome-ignore lint/plugin: <reason>` | 全プラグイン |
-| `biome-ignore lint/plugin/myPlugin: <reason>` | `myPlugin.grit` の GritQL プラグインのみ（名前は `.grit` 拡張子を除いたファイル名） |
-| `biome-ignore lint/plugin/myRule: <reason>` | JavaScript プラグインがエクスポートする `myRule` ルールのみ |
+| `biome-ignore lint: <reason>` | All lint rules |
+| `biome-ignore lint/suspicious: <reason>` | All rules in the `suspicious` group |
+| `biome-ignore lint/suspicious/noDebugger: <reason>` | `noDebugger` only |
+| `biome-ignore assist/source/useSortedKeys: <reason>` | Only the assist action `useSortedKeys` |
+| `biome-ignore format: <reason>` | The formatter |
+| `biome-ignore syntax: <reason>` | Syntax diagnostics |
+| `biome-ignore lint/plugin: <reason>` | All plugins |
+| `biome-ignore lint/plugin/myPlugin: <reason>` | Only the GritQL plugin `myPlugin.grit` (the name is the file name without the `.grit` extension) |
+| `biome-ignore lint/plugin/myRule: <reason>` | Only the rule `myRule` exported by a JavaScript plugin |
 
-プラグイン診断の抑制はトップレベル（`biome-ignore-all`）と範囲（`biome-ignore-start` / `biome-ignore-end`）でも書ける。
+Plugin diagnostics can also be suppressed at top level (`biome-ignore-all`) and by range (`biome-ignore-start` / `biome-ignore-end`).
 
 ```javascript
 // biome-ignore lint/plugin/preferObjectSpread: reason
@@ -80,30 +80,30 @@ Object.assign({}, foo);
 Object.assign({}, foo);
 ```
 
-### ルール値指定
+### Rule values
 
-一部のルールは括弧内で値を指定して 1 つの値だけを無視できる（対応はルールのドキュメントページで確認）: `biome-ignore lint/style/useNamingConvention(foo): reason`、`lint/correctness/useExhaustiveDependencies(user)` は `user` 依存のみ無視。
+Some rules let you ignore a single value by specifying it in parentheses (check the rule's documentation page for support): `biome-ignore lint/style/useNamingConvention(foo): reason`; `lint/correctness/useExhaustiveDependencies(user)` ignores only the `user` dependency.
 
-## エディタからの抑制
+## Suppressing from the editor
 
-エディタで Biome の診断を表示すると、クイックフィックスに抑制コメントを挿入するアクションが含まれる（次の行 / ファイル全体）。表示させたくない場合は、次行抑制を `source.suppressRule.inline.biome`、ファイル全体の抑制を `source.suppressRule.topLevel.biome` で off にする。
+When the editor shows a Biome diagnostic, its quick fixes include actions that insert a suppression comment (next line / whole file). To hide them, turn off `source.suppressRule.inline.biome` for next-line suppression and `source.suppressRule.topLevel.biome` for whole-file suppression.
 
-## 既存の違反をすべて抑制する
+## Suppressing all existing violations
 
-既存プロジェクトへの導入や新ルールの有効化で大量の診断が出る場合、現在の違反をすべて抑制して時間をかけて直せる:
+When adopting Biome in an existing project or enabling a new rule produces a large number of diagnostics, you can suppress all current violations and fix them over time:
 
 ```bash
 biome lint --suppress --reason="TODO: fix after adopting Biome"
 ```
 
-各違反の上に理由付きの `biome-ignore` コメントが追加される。新しいコードは通常どおり検査され、理由を検索すれば残りを探せる。
+A `biome-ignore` comment with a reason is added above each violation. New code is checked as usual, and searching for the reason finds the remaining ones.
 
-## 未使用の抑制の掃除
+## Cleaning up unused suppressions
 
-抑制コメントが何も隠さなくなった（コードが直された等）場合、Biome は未使用として報告する。コメントを削除する。
+When a suppression comment no longer hides anything (for example the code was fixed), Biome reports it as unused. Remove the comment.
 
 ## Notes
 
-- 2.6 で公式の `/analyzer/suppressions` は `/guides/suppressions` に移動し、ページ構成が変わった（本ディレクトリ名 `analyzer/` は維持）。「何を無視するか」の表と、エディタ・`--suppress` の節が加わった
-- `lint --suppress --reason` は 2.6.10 の CLI に存在する（`reference/cli.md`）
-- Source: https://biomejs.dev/guides/suppressions/ (website commit 7e55b3de, 2.6.10, 取得 2026-12-10)
+- In 2.6 the official `/analyzer/suppressions` moved to `/guides/suppressions` and the page structure changed (this skill keeps the directory name `analyzer/`). The "What to ignore" table and the editor and `--suppress` sections were added
+- `lint --suppress --reason` exists in the 2.6.10 CLI (`reference/cli.md`)
+- Source: https://biomejs.dev/guides/suppressions/ (website commit 7e55b3de, 2.6.10, retrieved 2026-12-10)

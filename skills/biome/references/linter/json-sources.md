@@ -2,7 +2,7 @@
 
 ## Signature / Usage
 
-Biome ルールと他ツールのルールの対応表。ルールは `biome.json` の `linter.rules` で有効化する。以下は公式ルールページの "How to configure" から:
+Mapping between Biome rules and rules of other tools. Rules are enabled with `linter.rules` in `biome.json`. The following is from "How to configure" on the official rule page:
 
 ```json title="biome.json"
 {
@@ -18,7 +18,7 @@ Biome ルールと他ツールのルールの対応表。ルールは `biome.jso
 
 ## Options / Props
 
-### Biome 独自ルール
+### Biome's own rules
 
 - noBiomeFirstException
 - noQuickfixBiome
@@ -26,13 +26,13 @@ Biome ルールと他ツールのルールの対応表。ルールは `biome.jso
 - useBiomeIgnoreFolder
 - useRequiredScripts
 
-### @e18e/eslint-plugin 対応
+### @e18e/eslint-plugin mappings
 
 | @e18e/eslint-plugin ルール | Biome ルール |
 |---|---|
 | ban-dependencies | noRestrictedDependencies |
 
-### @eslint/json 対応
+### @eslint/json mappings
 
 | @eslint/json ルール | Biome ルール |
 |---|---|
@@ -42,15 +42,15 @@ Biome ルールと他ツールのルールの対応表。ルールは `biome.jso
 | no-unsafe-values | noJsonUnsafeValues |
 | top-level-interop | noTopLevelLiterals |
 
-### ESLint 対応
+### ESLint mappings
 
-| ESLint ルール | Biome ルール |
+| ESLint rule | Biome rule |
 |---|---|
 | unicode-bom | useConsistentUnicodeBom |
 
-### eslint-plugin-package-json 対応
+### eslint-plugin-package-json mappings
 
-| eslint-plugin-package-json ルール | Biome ルール |
+| eslint-plugin-package-json rule | Biome rule |
 |---|---|
 | require-cpu | usePackageJsonCpu |
 | require-engines | usePackageJsonEngines |
@@ -59,18 +59,18 @@ Biome ルールと他ツールのルールの対応表。ルールは `biome.jso
 | valid-engines | usePackageJsonValidEngines |
 | valid-license | usePackageJsonValidLicense |
 
-### eslint-plugin-package-json-dependencies 対応
+### eslint-plugin-package-json-dependencies mappings
 
-| eslint-plugin-package-json-dependencies ルール | Biome ルール |
+| eslint-plugin-package-json-dependencies rule | Biome rule |
 |---|---|
 | duplicate-dependencies | noDuplicateDependencies |
 
 ## Notes
 
-- Source: https://biomejs.dev/linter/rules/#rule-sources (biomejs/website commit 7e55b3de, 取得 2026-12-10)。旧 URL（`/linter/json/sources/`）は新サイトで `/linter/rules/#json` 系にリダイレクトされる。2.6 の公式ページは全言語共通の 1 表で、本ページは各ルールページ（`rules/<kebab>/json.mdx`）の "Sources" 行から JSON 向けのものだけを抜き出した
-- 対象 Biome 2.6.10。対応行 14 件（@e18e/eslint-plugin 1, @eslint/json 5, ESLint 1, eslint-plugin-package-json 6, eslint-plugin-package-json-dependencies 1）、独自ルール 5 件
-- 一部の Biome ルールは元のルールと比べてオプションが少ない。`(inspired)` は元ルールから着想を得たもので挙動が完全一致しない（ルールページの "Inspired from"）。無印は "Same as"
-- 2.5.15 時点の旧ページとの差分（追加）: ESLint `unicode-bom` → `useConsistentUnicodeBom`; eslint-plugin-package-json `require-cpu` → `usePackageJsonCpu`; eslint-plugin-package-json `require-engines` → `usePackageJsonEngines`; eslint-plugin-package-json `valid-cpu` → `usePackageJsonValidCpu`; eslint-plugin-package-json `valid-engines` → `usePackageJsonValidEngines`; eslint-plugin-package-json `valid-license` → `usePackageJsonValidLicense`
+- Source: https://biomejs.dev/linter/rules/#rule-sources (biomejs/website commit 7e55b3de, retrieved 2026-12-10). The old URL (`/linter/json/sources/`) redirects to `/linter/rules/#json` on the new site. The 2.6 official page is a single table shared by all languages; this page extracts only the JSON-related entries from the "Sources" line of each rule page (`rules/<kebab>/json.mdx`)
+- Targets Biome 2.6.10. 14 mapping rows (@e18e/eslint-plugin 1, @eslint/json 5, ESLint 1, eslint-plugin-package-json 6, eslint-plugin-package-json-dependencies 1), 5 own rules
+- Some Biome rules have fewer options than the original rules. `(inspired)` means inspired by the original rule, with behavior that does not match exactly ("Inspired from" on the rule page). No mark means "Same as"
+- Differences from the old page as of 2.5.15 (additions): ESLint `unicode-bom` → `useConsistentUnicodeBom`; eslint-plugin-package-json `require-cpu` → `usePackageJsonCpu`; eslint-plugin-package-json `require-engines` → `usePackageJsonEngines`; eslint-plugin-package-json `valid-cpu` → `usePackageJsonValidCpu`; eslint-plugin-package-json `valid-engines` → `usePackageJsonValidEngines`; eslint-plugin-package-json `valid-license` → `usePackageJsonValidLicense`
 
 ## Related
 

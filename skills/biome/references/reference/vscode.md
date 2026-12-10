@@ -1,10 +1,10 @@
 # VS Code
 
-公式 Biome VS Code 拡張機能（VS Code および派生エディタ向けにフォーマット・lint・コード修正を追加）の対応ワークスペースと全設定。インストール・保存時フォーマット・保存時の修正は `guides/editors.md`（公式は 2.6 でこれらを `/configuration/editors#vs-code` に移した）。
+Supported workspaces and all settings of the official Biome VS Code extension (adds formatting, linting, and code fixes for VS Code and its derivatives). For installation, format on save, and fixes on save, see `guides/editors.md` (the official docs moved these to `/configuration/editors#vs-code` in 2.6).
 
 ## インストール
 
-Visual Studio Marketplace から公式 Biome VS Code 拡張機能をインストール。VSCodium・Cursor などの派生は Open VSX registry から。
+Install the official Biome VS Code extension from the Visual Studio Marketplace. For derivatives such as VSCodium and Cursor, use the Open VSX registry.
 
 ## デフォルトフォーマッタ設定
 
@@ -20,19 +20,19 @@ Visual Studio Marketplace から公式 Biome VS Code 拡張機能をインスト
 |------|-----------|------|
 | `biome.enabled` | true | LSP セッション作成の制御 |
 | `biome.requireConfiguration` | false | `true` の場合、ワークスペースフォルダーに biome.json がある場合のみフォーマッター / 診断プロバイダーとして登録される（同じスコープで `biome.enabled` も true が必要） |
-| `biome.configurationPath` | null | カスタム設定ファイルパス。未指定なら既定の設定ファイルを使う |
+| `biome.configurationPath` | null | Custom configuration file path. If unspecified, the default configuration file is used |
 | `biome.inlineConfig` | — | インライン設定で上書き（ディスク上の biome.json より優先） |
-| `biome.gotoDefinition` | false | Go-to definition 機能を有効化（LSP）。有効化は `"biome.gotoDefinition": true` |
-| `biome.lsp.bin` | null | Biome バイナリパス上書き（パス文字列、またはプラットフォーム → パスのオブジェクト）。旧名 `biome.lspBin` は非推奨 |
+| `biome.gotoDefinition` | false | Enable the Go-to definition feature (LSP). To enable: `"biome.gotoDefinition": true` |
+| `biome.lsp.bin` | null | Override the Biome binary path (a path string, or an object mapping platform to path). The old name `biome.lspBin` is deprecated |
 | `biome.runFromTemporaryLocation` | OS依存 | 一時的な場所から実行 |
 | `biome.suggestInstallingGlobally` | true | グローバル導入提案 |
 | `biome.lsp.trace.server` | off | ログレベル（off/messages/verbose） |
 | `biome.lsp.watcher.kind` | null | ファイルウォッチャー動作（`recommended` / `polling` / `none`。Biome 2.4.0+ で有効） |
 | `biome.lsp.watcher.pollingInterval` | null | ポーリング間隔（ms、既定動作は 2000。`polling` 時のみ。Biome 2.4.0+ で有効） |
 
-### `biome.lsp.bin` の指定例
+### `biome.lsp.bin` examples
 
-プラットフォーム識別子は `<process.os>-<process.arch>`。`@biomejs/biome` 自体はバイナリを同梱せず（`bin` は薄いラッパー）、実体は `@biomejs/cli-*` パッケージ。`node_modules` 内を指す場合:
+The platform identifier is `<process.os>-<process.arch>`. `@biomejs/biome` itself does not bundle a binary (`bin` is a thin wrapper); the actual binary is in the `@biomejs/cli-*` packages. To point into `node_modules`:
 
 ```json
 {
@@ -40,7 +40,7 @@ Visual Studio Marketplace から公式 Biome VS Code 拡張機能をインスト
 }
 ```
 
-オブジェクト形式:
+Object form:
 
 ```json
 {
@@ -53,7 +53,7 @@ Visual Studio Marketplace から公式 Biome VS Code 拡張機能をインスト
 
 ### LSP trace
 
-問題報告時に求められる場合は `biome.lsp.trace.server` を `verbose` にして操作を再現する。trace は Output パネルの `Biome LSP trace (xxx)`（`guides/investigate-slowness.md`）。
+When asked for it in a bug report, set `biome.lsp.trace.server` to `verbose` and reproduce the operation. The trace is in the Output panel under `Biome LSP trace (xxx)` (`guides/investigate-slowness.md`).
 
 ## codeActionsOnSave
 
@@ -82,6 +82,6 @@ Visual Studio Marketplace から公式 Biome VS Code 拡張機能をインスト
 
 ## Notes
 
-- 2.6 の公式ページは「Features」（フォーマット・コード修正・import 整理）・「Troubleshooting」・「Migrating from the `2.x` extension」の節を削除し、設定 1 件ごとに Type / Default / Scopes を並べる構成にした。上記の 2.x 移行手順は旧ページの記載で、2.6 の公式ページには `biome.requireConfiguration` / `biome.lsp.bin` の説明内に「2.x の旧名を置き換える」記述のみ残る
-- `biome.configurationPath` の「Biome v2 のみ有効」の注記は 2.6 の公式ページに無い
-- Source: https://biomejs.dev/reference/vscode/ (website commit 7e55b3de, 2.6.10, 取得 2026-12-10)
+- The 2.6 official page removed the "Features" (formatting, code fixes, organize imports), "Troubleshooting", and "Migrating from the `2.x` extension" sections, and now lists Type / Default / Scopes for each setting. The 2.x migration steps above are from the old page; the 2.6 official page retains only the statements in the descriptions of `biome.requireConfiguration` / `biome.lsp.bin` that they "replace the old 2.x names"
+- The note "only effective in Biome v2" for `biome.configurationPath` is not on the 2.6 official page
+- Source: https://biomejs.dev/reference/vscode/ (website commit 7e55b3de, 2.6.10, retrieved 2026-12-10)

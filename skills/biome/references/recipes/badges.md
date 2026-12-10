@@ -1,6 +1,6 @@
 # バッジ
 
-README.md に追加する Biome バッジ（公式ページ名は Social badges）。各バッジは Biome のサイトにリンクする。Markdown のほかに画像 URL と HTML の書式も公式に載る。
+Biome badges to add to README.md (the official page is named Social badges). Each badge links to the Biome site. The official page also lists image URL and HTML formats besides Markdown.
 
 ## フォーマッタバッジ
 
@@ -30,5 +30,5 @@ https://img.shields.io/badge/Formatted_with-Biome-60a5fa?style=flat&logo=biome
 
 ## Notes
 
-- Linter / Check バッジも同じ形式で、URL は `Linted_with-Biome` / `Checked_with-Biome`、HTML は `<a href="https://biomejs.dev"><img alt="Linted with Biome" src="..."></a>`
-- Source: https://biomejs.dev/recipes/badges/ (website commit 7e55b3de, 2.6.10, 取得 2026-12-10)
+- The Linter / Check badges use the same format; the URLs are `Linted_with-Biome` / `Checked_with-Biome`, and the HTML is `<a href="https://biomejs.dev"><img alt="Linted with Biome" src="..."></a>`
+- Source: https://biomejs.dev/recipes/badges/ (website commit 7e55b3de, 2.6.10, retrieved 2026-12-10)

@@ -2,7 +2,7 @@
 
 ## Signature / Usage
 
-Biome ルールと他ツールのルールの対応表。ルールは `biome.json` の `linter.rules` で有効化する。以下は公式ルールページの "How to configure" から:
+Mapping between Biome rules and rules of other tools. Rules are enabled with `linter.rules` in `biome.json`. The following is from "How to configure" on the official rule page:
 
 ```json title="biome.json"
 {
@@ -18,18 +18,18 @@ Biome ルールと他ツールのルールの対応表。ルールは `biome.jso
 
 ## Options / Props
 
-### Biome 独自ルール
+### Biome's own rules
 
 - noEmptySource
 - noExcessiveLinesPerFile
 
-### ESLint 対応
+### ESLint mappings
 
-| ESLint ルール | Biome ルール |
+| ESLint rule | Biome rule |
 |---|---|
 | unicode-bom | useConsistentUnicodeBom |
 
-### GraphQL-ESLint 対応
+### GraphQL-ESLint mappings
 
 | GraphQL-ESLint ルール | Biome ルール |
 |---|---|
@@ -49,7 +49,7 @@ Biome ルールと他ツールのルールの対応表。ルールは `biome.jso
 | unique-operation-name | noDuplicateGraphqlOperationName (inspired) |
 | unique-variable-names | noDuplicateVariableNames |
 
-### graphql-schema-linter 対応
+### graphql-schema-linter mappings
 
 | graphql-schema-linter ルール | Biome ルール |
 |---|---|
@@ -57,10 +57,10 @@ Biome ルールと他ツールのルールの対応表。ルールは `biome.jso
 
 ## Notes
 
-- Source: https://biomejs.dev/linter/rules/#rule-sources (biomejs/website commit 7e55b3de, 取得 2026-12-10)。旧 URL（`/linter/graphql/sources/`）は新サイトで `/linter/rules/#graphql` 系にリダイレクトされる。2.6 の公式ページは全言語共通の 1 表で、本ページは各ルールページ（`rules/<kebab>/graphql.mdx`）の "Sources" 行から GraphQL 向けのものだけを抜き出した
-- 対象 Biome 2.6.10。対応行 17 件（ESLint 1, GraphQL-ESLint 15, graphql-schema-linter 1）、独自ルール 2 件
-- 一部の Biome ルールは元のルールと比べてオプションが少ない。`(inspired)` は元ルールから着想を得たもので挙動が完全一致しない（ルールページの "Inspired from"）。無印は "Same as"
-- 2.5.15 時点の旧ページとの差分（追加）: ESLint `unicode-bom` → `useConsistentUnicodeBom`
+- Source: https://biomejs.dev/linter/rules/#rule-sources (biomejs/website commit 7e55b3de, retrieved 2026-12-10). The old URL (`/linter/graphql/sources/`) redirects to `/linter/rules/#graphql` on the new site. The 2.6 official page is a single table shared by all languages; this page extracts only the GraphQL-related entries from the "Sources" line of each rule page (`rules/<kebab>/graphql.mdx`)
+- Targets Biome 2.6.10. 17 mapping rows (ESLint 1, GraphQL-ESLint 15, graphql-schema-linter 1), 2 own rules
+- Some Biome rules have fewer options than the original rules. `(inspired)` means inspired by the original rule, with behavior that does not match exactly ("Inspired from" on the rule page). No mark means "Same as"
+- Differences from the old page as of 2.5.15 (additions): ESLint `unicode-bom` → `useConsistentUnicodeBom`
 
 ## Related
 

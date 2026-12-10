@@ -2,7 +2,7 @@
 
 Source: https://biomejs.dev/introduction/comparison-with-other-tools/#formatting-differences
 
-Biome と Prettier の意図的な差異（2.6 の公式サイトでは `/introduction/comparison-with-other-tools#formatting-differences` に統合された）。
+Intentional differences between Biome and Prettier (merged into `/introduction/comparison-with-other-tools#formatting-differences` on the 2.6 official site).
 
 ## 1. オブジェクトプロパティのクォート削除
 
@@ -19,7 +19,7 @@ Prettier はオブジェクトプロパティの計算キーで `[(x = 0)]` と�
 
 ## 4. Non-null アサーション付きオプショナルチェーン
 
-TypeScript の `(a?.b)!` / `(a?.b!)` / `a?.b!` はすべて同じ意味。Prettier は括弧を保持して `!` を括弧の外に移す。Biome は括弧を外して 3 つとも同じ書き方にする。
+In TypeScript, `(a?.b)!` / `(a?.b!)` / `a?.b!` all mean the same thing. Prettier keeps the parentheses and moves the `!` outside them. Biome removes the parentheses and writes all three the same way.
 
 ```ts
 (a?.b)! // Prettier
@@ -61,6 +61,6 @@ interface の型パラメータへの不正な `const` 修飾子を Prettier は
 
 ## Notes
 
-- 旧ページの「6. TypeScript/Babel パーサー間の矛盾」（Prettier はパーサー選択で出力が異なる）は 2.6 の公式ページには無い。公式の構文エラーの例は、重複修飾子の `private public a = 1`（Prettier は `private a = 1` に整形）と、optional chain への代入 `(a?.b) = c`（Biome は逐語出力）
-- 公式は構文エラーを含むコードについて「Biome はそのまま残す。Prettier は有効なコードとして整形し、一部を黙って落とすことがある」と説明する。エラーを直せば通常どおり整形される
-- Source: https://biomejs.dev/introduction/comparison-with-other-tools/#formatting-differences (website commit 7e55b3de, 2.6.10, 取得 2026-12-10)
+- The old page's "6. Inconsistencies between TypeScript/Babel parsers" (Prettier's output differs depending on the parser chosen) is absent from the 2.6 official page. The official syntax-error examples are the duplicate modifier `private public a = 1` (Prettier formats it to `private a = 1`) and assignment to an optional chain `(a?.b) = c` (Biome outputs it verbatim)
+- For code containing syntax errors, the official page explains that Biome leaves it as is, while Prettier formats it as valid code and may silently drop parts. Once the errors are fixed, it is formatted as usual
+- Source: https://biomejs.dev/introduction/comparison-with-other-tools/#formatting-differences (website commit 7e55b3de, 2.6.10, retrieved 2026-12-10)

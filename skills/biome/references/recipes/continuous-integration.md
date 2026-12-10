@@ -1,21 +1,21 @@
 # CI/CD
 
-## biome check と biome ci の使い分け
+## biome check vs biome ci
 
-両方とも全チェックを実行するが、`biome ci` は CI 環境向け。`biome check` と比べて `ci` は:
+Both run all checks, but `biome ci` is meant for CI environments. Compared with `biome check`, `ci`:
 
-- `--write` / `--fix` オプションが無い（読み取り専用）
-- 特定のランナーとの統合が良い（GitHub では診断を GitHub annotations として出力）
-- `--threads` でスレッド数を制御できる
-- `--changed` は使えるが `--staged` は使えない（リモートリポジトリにステージ済みファイルは無い）
+- has no `--write` / `--fix` option (read-only)
+- integrates better with specific runners (on GitHub it outputs diagnostics as GitHub annotations)
+- can control the number of threads with `--threads`
+- supports `--changed` but not `--staged` (a remote repository has no staged files)
 
-全オプションは `reference/cli.md`。
+See `reference/cli.md` for all options.
 
 ## GitHub Actions
 
 ### 公式 Action
 
-Biome は first-party の GitHub Action（`biomejs/setup-biome`）を提供する。push と pull request で実行する workflow:
+Biome provides a first-party GitHub Action (`biomejs/setup-biome`). A workflow that runs on push and pull request:
 
 Adapted (not in the official docs): third-party actions are pinned to commit SHAs (tag in a trailing comment) instead of the mutable tags in the official example.
 
@@ -42,11 +42,11 @@ jobs:
         run: biome ci .
 ```
 
-Action は lockfile・`package.json`・Biome 設定の `$schema` フィールドから `@biomejs/biome` の版を探してインストールするため、CI はプロジェクトと同じ版で動く。版が見つからなければ最新版。特定の版は Action の `version` 入力で指定する。
+The Action looks for the `@biomejs/biome` version in the lockfile, `package.json`, and the `$schema` field of the Biome configuration and installs it, so CI runs with the same version as the project. If no version is found, the latest is used. Specify a particular version with the Action's `version` input.
 
-### 依存関係のインストール
+### Installing dependencies
 
-Biome 設定がパッケージに依存する場合（`node_modules/` の設定を extends するなど）は、`Run Biome` の前に Node.js のセットアップと依存インストールを行う:
+If the Biome configuration depends on packages (for example, it extends a configuration in `node_modules/`), set up Node.js and install dependencies before `Run Biome`:
 
 Adapted (not in the official docs): third-party actions are pinned to commit SHAs (tag in a trailing comment) instead of the mutable tags in the official example.
 
@@ -60,9 +60,9 @@ Adapted (not in the official docs): third-party actions are pinned to commit SHA
   run: npm ci # or yarn install --frozen-lockfile, pnpm install --frozen-lockfile
 ```
 
-### 変更ファイルのみ検査
+### Checking only changed files
 
-VCS 統合（`guides/integrate-in-vcs.md`）を有効にすると、`--changed` でデフォルトブランチとの比較でコミット済みの変更があるファイルだけを対象にできる（staged / unstaged の変更は含まない）。`actions/checkout` は既定で最新コミットだけを取得するため比較先のデフォルトブランチが無い。`fetch-depth: 0` で全履歴を取得する:
+With VCS integration enabled (`guides/integrate-in-vcs.md`), `--changed` targets only files with committed changes compared with the default branch (staged / unstaged changes are not included). `actions/checkout` fetches only the latest commit by default, so the default branch to compare against is missing. Fetch the full history with `fetch-depth: 0`:
 
 Adapted (not in the official docs): third-party actions are pinned to commit SHAs (tag in a trailing comment) instead of the mutable tags in the official example.
 
@@ -78,13 +78,13 @@ Adapted (not in the official docs): third-party actions are pinned to commit SHA
   run: biome ci --changed .
 ```
 
-### reviewdog によるレビュー
+### Review with reviewdog
 
-コミュニティ保守の `reviewdog-action-biome`（GitHub Marketplace の「Run Biome with reviewdog」）は、診断を pull request のレビューコメント（修正の commit suggestion 付き）として追加する。公式ページの例は第三者 Action を可変タグ（`mongolyy/reviewdog-action-biome@v1`）で参照するため、使う場合はコミット SHA に固定すること（本ページには workflow 例を載せない）。
+The community-maintained `reviewdog-action-biome` ("Run Biome with reviewdog" on GitHub Marketplace) adds diagnostics as pull request review comments (with commit suggestions for fixes). The official page's example references a third-party Action by a mutable tag (`mongolyy/reviewdog-action-biome@v1`), so pin it to a commit SHA if you use it (this page does not include a workflow example).
 
 ## GitLab CI
 
-公式 Docker イメージ（`guides/manual-installation.md`）で job を実行する。全ブランチと merge request で実行する例:
+Run the job with the official Docker image (`guides/manual-installation.md`). Example that runs on all branches and merge requests:
 
 ```yaml
 stages:
@@ -106,10 +106,10 @@ biome:
     - if: $CI_MERGE_REQUEST_ID
 ```
 
-プロジェクトの Biome 版に合わせるには `latest` を `2.4.0` のような版タグに置き換える。`gitlab` reporter が GitLab の Code Quality レポートを作り、merge request に診断が表示される。
+To match the project's Biome version, replace `latest` with a version tag such as `2.4.0`. The `gitlab` reporter creates a GitLab Code Quality report, and diagnostics appear on the merge request.
 
 ## Notes
 
-- 公式の `/recipes/continuous-integration` は `/configuration/continuous-integration` に移動した（ページ名は「Add to your CI pipeline」）。旧版の GitLab 例は `--reporter=gitlab --colors=off > code-quality.json` のリダイレクトだったが、2.6 の公式例は `--reporter=default --reporter=gitlab --reporter-file=code-quality.json`
+- The official `/recipes/continuous-integration` moved to `/configuration/continuous-integration` (page title "Add to your CI pipeline"). The old GitLab example redirected `--reporter=gitlab --colors=off > code-quality.json`, but the 2.6 official example uses `--reporter=default --reporter=gitlab --reporter-file=code-quality.json`
 - Adapted from the official docs: the official examples use mutable tags (`actions/checkout@v5`, `biomejs/setup-biome@v2`, `actions/setup-node@v4`); the examples here pin each action to the commit SHA the tag pointed to on 2026-12-10, with the tag in a trailing comment
-- Source: https://biomejs.dev/configuration/continuous-integration/ (website commit 7e55b3de, 2.6.10, 取得 2026-12-10)
+- Source: https://biomejs.dev/configuration/continuous-integration/ (website commit 7e55b3de, 2.6.10, retrieved 2026-12-10)
