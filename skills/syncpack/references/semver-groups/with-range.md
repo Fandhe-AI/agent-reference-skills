@@ -23,7 +23,7 @@ Enforces that all matched dependencies use a specific semantic versioning range 
 
 | Type | Example values |
 |------|----------------|
-| string | `""`, `"~"`, `"^"` |
+| string | `""`, `"^"`, `"~"`, `">="`, `">"`, `"<="`, `"<"`, `"*"` |
 
 Specifies the semver range format to enforce for all matched dependencies.
 
@@ -32,6 +32,11 @@ Specifies the semver range format to enforce for all matched dependencies.
 | `""` | Exact/pinned version (e.g. `1.2.3`) |
 | `"~"` | Patch-level updates allowed (e.g. `~1.2.3`) |
 | `"^"` | Minor-level updates allowed (e.g. `^1.2.3`) |
+| `">="` | `>=1.2.3` |
+| `">"` | `>1.2.3` |
+| `"<="` | `<=1.2.3` |
+| `"<"` | `<1.2.3` |
+| `"*"` | `*` |
 
 ### `dependencies`
 
@@ -88,6 +93,8 @@ Invalid: filesystem paths, mixed negation arrays
 
 ## Notes
 
+- Source: https://syncpack.dev/semver-groups/with-range/ (tag `15.5.0`, retrieved 2026-12-10)
+- Source inconsistency: the docs list eight `range` values; the `schema.json` shipped in `syncpack@15.5.0` also accepts `".x"`, which the docs do not describe
 - Each dependency matches only the **first** semver group whose criteria it satisfies — order matters.
 - syncpack will report and optionally fix any dependency that does not match the configured `range` format.
 - When `dependencies`, `dependencyTypes`, `packages`, and `specifierTypes` are all omitted, the group matches everything — useful as a catch-all default rule at the end of the `semverGroups` array.

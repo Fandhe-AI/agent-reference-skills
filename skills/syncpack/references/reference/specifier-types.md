@@ -19,7 +19,7 @@ Specifier types classify the different version specifier formats found in `packa
 | `minor` | A dependency specifier that includes both major and minor version numbers. | `1.2` |
 | `missing` | A local `package.json` that lacks a `version` field. | — |
 | `range` | A dependency that uses standard semver range syntax with a complete version number. | `^1.2.3`, `~1.2.3-rc.1` |
-| `range-complex` | A dependency that uses multiple ranges combined with logical operators. | `^1.2.3-alpha \|\| ~1.2.3-rc.1` |
+| `range-complex` | A dependency that uses multiple ranges combined with logical operators or a hyphen range. Pre-release versions are allowed in any part. | `^1.2.3-alpha \|\| ~1.2.3-rc.1`, `>=1.0.0-rc.1 <2.0.0`, `1.2.3 - 2.3.4` |
 | `range-major` | A dependency that uses a range operator with only a major version. | `^1` |
 | `range-minor` | A dependency that uses a range operator with major and minor versions. | `^1.2` |
 | `tag` | A dependency referencing an npm distribution tag rather than a version. | `alpha` |
@@ -42,6 +42,11 @@ syncpack lint --specifier-types '!url'
 ## Configuration Usage
 
 Specifier types can be used in Version Group configurations to apply rules based on version format. For example, you can target only `range` specifiers or exclude `workspace-protocol` entries from certain policies.
+
+## Notes
+
+- Source: https://syncpack.dev/reference/specifier-types/ (tag `15.5.0`, retrieved 2026-12-10)
+- Specifiers such as `>=1.0.0-rc.1 <2.0.0` are parsed as `range-complex` instead of `unsupported` since 15.3.4
 
 ## Related
 

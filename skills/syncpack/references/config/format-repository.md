@@ -20,5 +20,8 @@ When using the `format` command, enables formatting of the `repository` field of
 
 ## Notes
 
+- Source: https://syncpack.dev/config/format-repository/ (tag `15.5.0`; behaviour from CHANGELOG 15.3.4)
+- Since 15.3.4 a `repository.url` which starts with `github.com/`, such as `github.com/foo/bar`, is shortened to `foo/bar`, as `https://github.com/foo/bar` already was
+- Only applies when the `repository` object has no `directory`; reported by `format --check` as `RepositoryPropertyIsNotFormatted`
 - Applies only to the `format` command
 - No corresponding CLI option is available; must be set in the config file

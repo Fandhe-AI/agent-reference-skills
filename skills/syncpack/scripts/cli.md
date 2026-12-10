@@ -87,13 +87,13 @@ syncpack format --check
 syncpack format --check --source 'packages/pingu/package.json'
 ```
 
-## npm レジストリから最新バージョンへ更新
+## レジストリから最新バージョンへ更新
 
 ```sh
 syncpack update --target latest
 ```
 
-> **警告**: npm レジストリへのネットワークアクセスが必要。`package.json`（および存在する場合は `pnpm-workspace.yaml` の catalog エントリ）を直接書き換える。実行後は `npm install` / `pnpm install` 等でロックファイルを更新すること。
+> **警告**: package manager の設定が指すレジストリ（npm・プライベート・スコープ別。15.4.0 以降）へのネットワークアクセスが必要。`package.json`（および存在する場合は `pnpm-workspace.yaml` の catalog エントリ）を直接書き換える。実行後は `npm install` / `pnpm install` 等でロックファイルを更新すること。
 
 更新範囲を制限する場合:
 

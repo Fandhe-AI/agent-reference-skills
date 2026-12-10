@@ -1,11 +1,11 @@
 ---
 name: syncpack
 description: >
-  Syncpack (モノレポ依存バージョン同期ツール) リファレンス。
+  Syncpack 15 (モノレポ依存バージョン同期ツール) リファレンス。
   .syncpackrc 設定、lint / fix / update / format コマンド、
-  versionGroups, semverGroups, updateGroups, customTypes, source,
+  versionGroups, semverGroups, updateGroups, valueGroups, customTypes, source,
   catalog プロトコル, semverRangeOnly, minimumReleaseAge, severity,
-  sourceMode, package.json 整列、依存バージョン揃え、CI 連携。
+  sourceMode, update のレジストリ認証 (.npmrc)、package.json 整列、依存バージョン揃え、CI 連携。
 user-invocable: false
 ---
 
@@ -14,7 +14,7 @@ user-invocable: false
 Syncpack（syncpack.dev）の全ドキュメントを網羅したスキル。
 ユーザーのタスクに応じて適切な README.md を読み、そこから個別ファイルへ辿ること。
 
-対象: Syncpack 15.3.3 (GitHub tag `15.3.3`、docs は同タグの `site/src/content/docs`)
+対象: Syncpack 15.5.0 (GitHub tag `15.5.0`、docs は同タグの `site/src/content/docs`、取得 2026-12-10)。15.4.0 で `update` が package manager のレジストリ設定を使うようになり、15.5.0 で `valueGroups` が追加された
 
 ## ディレクトリ構成
 
@@ -77,6 +77,7 @@ skills/syncpack/
       source-mode.md
       strict.md
       update-groups.md
+      value-groups.md
     reference/
       README.md
       dependency-types.md
@@ -95,6 +96,7 @@ skills/syncpack/
     semver-range-policy.md
     snap-to-source.md
     update-dependencies.md
+    value-groups.md
     workspace-protocol.md
   scripts/
     README.md
@@ -129,12 +131,14 @@ skills/syncpack/
 | snapTo、sameRange、sameMinor、semverRangeOnly ポリシー | version-groups | [references/version-groups/README.md](references/version-groups/README.md) |
 | semver range 統一（^ ~ 固定）、range チェック除外 | semver-groups | [references/semver-groups/README.md](references/semver-groups/README.md) |
 | updateGroups、patch/minor のみ更新制限 | update-groups | [references/update-groups/README.md](references/update-groups/README.md) |
+| valueGroups、author / license / scripts など version 以外の値を全パッケージで揃える、format の値検査 | config | [references/config/README.md](references/config/README.md) |
+| update のレジストリ・認証 (.npmrc / .yarnrc.yml / bunfig.toml / GitHub Packages) | commands | [references/commands/README.md](references/commands/README.md) |
 | 特定依存のアップデート除外 | update-groups | [references/update-groups/README.md](references/update-groups/README.md) |
 | .syncpackrc 設定ファイル、設定形式 | config | [references/config/README.md](references/config/README.md) |
 | customTypes、source、sourceMode、dependencyGroups 設定 | config | [references/config/README.md](references/config/README.md) |
 | sortAz、sortFirst、sortExports、sortPackages、ソート設定 | config | [references/config/README.md](references/config/README.md) |
 | minimumReleaseAge、maxConcurrentRequests、severity、strict | config | [references/config/README.md](references/config/README.md) |
 | formatBugs、formatRepository、indent 設定 | config | [references/config/README.md](references/config/README.md) |
-| 依存関係型一覧（dev, peer, prod, pnpmCatalog, bunCatalog 等）、specifier 型、ステータスコード、グループ別 severity キー、用語集 | reference | [references/reference/README.md](references/reference/README.md) |
+| 依存関係型一覧（dev, peer, prod, pnpmCatalog, bunCatalog 等）、specifier 型、ステータスコード (format 系 8 件を含む)、グループ別 severity キー、用語集 | reference | [references/reference/README.md](references/reference/README.md) |
 | 典型的な使い方を知りたい、CI 連携、設定例 | samples | [samples/README.md](samples/README.md) |
 | インストール・CLI コマンドを知りたい | scripts | [scripts/README.md](scripts/README.md) |

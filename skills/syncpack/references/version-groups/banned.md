@@ -75,4 +75,5 @@ Negation example: `["!dev", "!prod"]`
 ## Notes
 
 - Local packages cannot be banned; syncpack will flag `RefuseToBanLocal` instead of `IsBanned`.
-- `IsBanned` is "fixable" in the sense that syncpack can report it, but the fix requires manually removing the dependency — syncpack does not auto-remove entries.
+- `fix` deletes a banned dependency from package.json files and from `pnpm-workspace.yaml` catalogs and `overrides` (15.5.0 docs; `overrides` removal since 15.3.4, which fixed `IsBanned` being reported as fixed while the pnpm override stayed in the file). This replaces the earlier text of this page that said syncpack does not auto-remove entries
+- Source: https://syncpack.dev/version-groups/banned/ (tag `15.5.0`, retrieved 2026-12-10)
