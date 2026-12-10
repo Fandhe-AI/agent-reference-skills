@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud beta monitoring metrics-scopes create
 
-Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `create` examples name the target project with the `PROJECT_ID` placeholder (and `METRICS_SCOPE_PROJECT_ID` for the metrics scope project); example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -27,7 +27,7 @@ EXAMPLES
     assuming the metrics-scope-1 is the default project:
 
         $ gcloud beta monitoring metrics-scopes create \
-            projects/monitored-project-1
+            projects/monitored-project-1 --project=PROJECT_ID
 
     The following command adds a monitored project with the ID
     monitored-project-1 to a metrics scope with project id metrics-scope-1:
@@ -35,13 +35,13 @@ EXAMPLES
         $ gcloud beta monitoring metrics-scopes create \
             projects/monitored-project-1 --project=PROJECT_ID
         $ gcloud beta monitoring metrics-scopes create \
-            locations/global/metricsScopes/metrics-scope-1/projects/monitored-project-1 \
+            locations/global/metricsScopes/METRICS_SCOPE_PROJECT_ID/projects/monitored-project-1 \
             --project=PROJECT_ID
 ```
 
 ### gcloud beta monitoring metrics-scopes delete
 
-Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder, and its descriptions say that the command removes (not adds) a monitored project; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -53,20 +53,19 @@ SYNOPSIS
         MONITORED_RESOURCE_CONTAINER_NAME [GCLOUD_WIDE_FLAG ...]
 
 EXAMPLES
-    The following command adds a monitored project with the ID
-    monitored-project-1 to a metrics scope with project id metrics-scope-1
-    assuming the metrics-scope-1 is the default project:
+    The following command removes a monitored project with the ID
+    monitored-project-1 from a metrics scope with project id metrics-scope-1:
 
         $ gcloud beta monitoring metrics-scopes delete \
-            projects/monitored-project-1
+            projects/monitored-project-1 --project=PROJECT_ID
 
-    The following command adds a monitored project with the ID
-    monitored-project-1 to a metrics scope with project id metrics-scope-1:
+    The following command removes a monitored project with the ID
+    monitored-project-1 from a metrics scope with project id metrics-scope-1:
 
         $ gcloud beta monitoring metrics-scopes delete \
             projects/monitored-project-1 --project=PROJECT_ID
         $ gcloud beta monitoring metrics-scopes delete \
-            locations/global/metricsScopes/metrics-scope-1/projects/monitored-project-1 \
+            locations/global/metricsScopes/METRICS_SCOPE_PROJECT_ID/projects/monitored-project-1 \
             --project=PROJECT_ID
 ```
 

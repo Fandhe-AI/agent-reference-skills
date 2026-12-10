@@ -56,10 +56,11 @@ NOTES
         $ gcloud beta monitoring policies migrate
 ```
 
-Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders, and `--project=PROJECT_ID`; check the target first with the `describe` command of the same group where it exists (see Notes).
+Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes the arguments that the SYNOPSIS requires, with placeholders, `--project=PROJECT_ID`, and `--policies-from-prometheus-alert-rules-yaml`, which the DESCRIPTION says must be specified; check the target first with the `describe` command of the same group where it exists (see Notes).
 
 ```bash
 gcloud monitoring policies migrate \
+    --policies-from-prometheus-alert-rules-yaml=PROMETHEUS_ALERT_RULE_FILE_PATH \
     --project=PROJECT_ID
 ```
 
