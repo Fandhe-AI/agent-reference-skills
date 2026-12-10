@@ -6,7 +6,7 @@
 | Access Analyzer (`accessanalyzer`) | Identity and Access Management Access Analyzer helps you to set, verify, and refine your IAM policies by providing a suite of capabilities. | [accessanalyzer.md](accessanalyzer.md) |
 | Account Access Runtime (`account-access-runtime`) | Use the Account Access Runtime API to list the roles that you can access and retrieve temporary Amazon Web Services credentials for those roles. | [account-access-runtime.md](account-access-runtime.md) |
 | Account Access (`account-access`) | Account access manager enables you to manage applications and entitlements that grant IAM Identity Center principals access to IAM roles across accounts. | [account-access.md](account-access.md) |
-| AWS Account (`account`) | (no description in the model) | [account.md](account.md) |
+| AWS Account (`account`) | Operations for Amazon Web Services Account Management | [account.md](account.md) |
 | AWS Certificate Manager Private Certificate Authority (`acm-pca`) | This is the Amazon Web Services Private Certificate Authority API Reference. | [acm-pca.md](acm-pca.md) |
 | AWS Certificate Manager (`acm`) | You can use Certificate Manager (ACM) to manage SSL/TLS certificates for your Amazon Web Services-based websites and applications. | [acm.md](acm.md) |
 | Agent Discovery (`agent-discovery`) | Agent Discovery lets you search public records for AI agents, tools, skills, and other resources that their publishers have made discoverable. | [agent-discovery.md](agent-discovery.md) |
@@ -15,11 +15,11 @@
 | AWS AI Ops (`aiops`) | The CloudWatch investigations feature is a generative AI-powered assistant that can help you respond to incidents in your system. | [aiops.md](aiops.md) |
 | Amazon Prometheus Service (`amp`) | Amazon Managed Service for Prometheus is a serverless, Prometheus-compatible monitoring service for container metrics that makes it easier to securely monitor container environments at scale. | [amp.md](amp.md) |
 | AWS Amplify (`amplify`) | Amplify enables developers to develop and deploy cloud-powered mobile and web apps. | [amplify.md](amplify.md) |
-| AmplifyBackend (`amplifybackend`) | (no description in the model) | [amplifybackend.md](amplifybackend.md) |
+| AmplifyBackend (`amplifybackend`) | AWS Amplify Admin API | [amplifybackend.md](amplifybackend.md) |
 | AWS Amplify UI Builder (`amplifyuibuilder`) | The Amplify UI Builder API provides a programmatic interface for creating and configuring user interface (UI) component libraries and themes for use in your Amplify applications. | [amplifyuibuilder.md](amplifyuibuilder.md) |
 | Amazon API Gateway (`api-gateway`) | Amazon API Gateway helps developers deliver robust, secure, and scalable mobile and web application back ends. | [api-gateway.md](api-gateway.md) |
 | AmazonApiGatewayManagementApi (`apigatewaymanagementapi`) | The Amazon API Gateway Management API allows you to directly manage runtime aspects of your deployed APIs. | [apigatewaymanagementapi.md](apigatewaymanagementapi.md) |
-| AmazonApiGatewayV2 (`apigatewayv2`) | (no description in the model) | [apigatewayv2.md](apigatewayv2.md) |
+| AmazonApiGatewayV2 (`apigatewayv2`) | Amazon API Gateway V2 | [apigatewayv2.md](apigatewayv2.md) |
 | APIPortal (`apiportal`) | API Portal discovers the APIs running in your AWS accounts and organization, lets you manage them as Managed APIs, and publishes their documentation to developer portals. | [apiportal.md](apiportal.md) |
 | AWS App Mesh (`app-mesh`) | App Mesh is a service mesh based on the Envoy proxy that makes it easy to monitor and control microservices. | [app-mesh.md](app-mesh.md) |
 | Amazon AppConfig (`appconfig`) | AppConfig helps you safely change application behavior in production without redeploying code. | [appconfig.md](appconfig.md) |
@@ -27,8 +27,8 @@
 | AWS AppConfig Data (`appconfigdata`) | AppConfig Data provides the data plane APIs your application uses to retrieve configuration data. | [appconfigdata.md](appconfigdata.md) |
 | AppFabric (`appfabric`) | Amazon Web Services AppFabric quickly connects software as a service (SaaS) applications across your organization. | [appfabric.md](appfabric.md) |
 | Amazon Appflow (`appflow`) | Welcome to the Amazon AppFlow API reference. | [appflow.md](appflow.md) |
-| Amazon AppIntegrations Service (`appintegrations`) | - [Amazon AppIntegrations actions](https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_AppIntegrations_Service.html) | [appintegrations.md](appintegrations.md) |
-| Application Auto Scaling (`application-auto-scaling`) | - Amazon AppStream 2.0 fleets | [application-auto-scaling.md](application-auto-scaling.md) |
+| Amazon AppIntegrations Service (`appintegrations`) | The Amazon AppIntegrations service enables you to configure and reuse connections to external applications. | [appintegrations.md](appintegrations.md) |
+| Application Auto Scaling (`application-auto-scaling`) | With Application Auto Scaling, you can configure automatic scaling for the following resources: | [application-auto-scaling.md](application-auto-scaling.md) |
 | AWS Application Discovery Service (`application-discovery-service`) | Amazon Web Services Application Discovery Service (Application Discovery Service) helps you plan application migration projects. | [application-discovery-service.md](application-discovery-service.md) |
 | Amazon CloudWatch Application Insights (`application-insights`) | Amazon CloudWatch Application Insights is a service that helps you detect common problems with your applications. | [application-insights.md](application-insights.md) |
 | Amazon CloudWatch Application Signals (`application-signals`) | Use CloudWatch Application Signals for comprehensive observability of your cloud-based applications. | [application-signals.md](application-signals.md) |
@@ -43,7 +43,7 @@
 | Amazon Athena (`athena`) | Amazon Athena is an interactive query service that lets you use standard SQL to analyze data directly in Amazon S3. | [athena.md](athena.md) |
 | AWS Audit Manager (`auditmanager`) | Welcome to the Audit Manager API reference. | [auditmanager.md](auditmanager.md) |
 | AWS Auto Scaling Plans (`auto-scaling-plans`) | Use AWS Auto Scaling to create scaling plans for your applications to automatically scale your scalable AWS resources. | [auto-scaling-plans.md](auto-scaling-plans.md) |
-| Auto Scaling (`auto-scaling`) | The [DescribeAutoScalingGroups](https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_DescribeAutoScalingGroups.html) API operation might be throttled when retrieving details for an Auto Scaling group that contains many instances. | [auto-scaling.md](auto-scaling.md) |
+| Auto Scaling (`auto-scaling`) | Amazon EC2 Auto Scaling is designed to automatically launch and terminate EC2 instances based on user-defined scaling policies, scheduled actions, and health checks. | [auto-scaling.md](auto-scaling.md) |
 | AWS B2B Data Interchange (`b2bi`) | This is the Amazon Web Services B2B Data Interchange API Reference. | [b2bi.md](b2bi.md) |
 | AWS Backup External (`backup-external`) | Provides operations to manage appliances, resource providers, and resource targets in AWS Backup External. | [backup-external.md](backup-external.md) |
 | AWS Backup Gateway (`backup-gateway`) | Backup gateway connects Backup to your hypervisor, so you can create, store, and restore backups of your virtual machines (VMs) anywhere, whether on-premises or in the VMware Cloud (VMC) on Amazon Web Services. | [backup-gateway.md](backup-gateway.md) |
@@ -58,8 +58,8 @@
 | Agents for Amazon Bedrock (`bedrock-agent`) | Describes the API operations for creating and managing Amazon Bedrock agents. | [bedrock-agent.md](bedrock-agent.md) |
 | Amazon Bedrock AgentCore Control (`bedrock-agentcore-control`) | Welcome to the Amazon Bedrock AgentCore Control plane API reference. | [bedrock-agentcore-control.md](bedrock-agentcore-control.md) |
 | Amazon Bedrock AgentCore (`bedrock-agentcore`) | Welcome to the Amazon Bedrock AgentCore Data Plane API reference. | [bedrock-agentcore.md](bedrock-agentcore.md) |
-| Runtime for Amazon Bedrock Data Automation (`bedrock-data-automation-runtime`) | (no description in the model) | [bedrock-data-automation-runtime.md](bedrock-data-automation-runtime.md) |
-| Data Automation for Amazon Bedrock (`bedrock-data-automation`) | (no description in the model) | [bedrock-data-automation.md](bedrock-data-automation.md) |
+| Runtime for Amazon Bedrock Data Automation (`bedrock-data-automation-runtime`) | Amazon Bedrock Data Automation Runtime | [bedrock-data-automation-runtime.md](bedrock-data-automation-runtime.md) |
+| Data Automation for Amazon Bedrock (`bedrock-data-automation`) | Amazon Bedrock Data Automation BuildTime | [bedrock-data-automation.md](bedrock-data-automation.md) |
 | Amazon Bedrock Runtime (`bedrock-runtime`) | Describes the API operations for running inference using Amazon Bedrock models. | [bedrock-runtime.md](bedrock-runtime.md) |
 | Amazon Bedrock (`bedrock`) | Describes the API operations for creating, managing, fine-turning, and evaluating Amazon Bedrock models. | [bedrock.md](bedrock.md) |
 | AWS Billing (`billing`) | You can use the Billing API to programatically list the billing views available to you for a given time period. | [billing.md](billing.md) |
