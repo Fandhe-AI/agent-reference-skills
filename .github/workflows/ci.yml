@@ -20,7 +20,9 @@ jobs:
   # name とディレクトリ名の一致、skills-lock.json の JSON 妥当性を bash で検証する。
   structure:
     name: Skill structure check
-    runs-on: ubuntu-latest
+    # GitHub ホステッドの同時実行の枠を空けるため、軽量ランナーの public 用（gha-light-public）で動かす
+    # （条件は Fandhe-AI/actions の docs/runner-policy.md §3）。
+    runs-on: gha-light-public
     # bash + grep のみの軽量ジョブ。hang 検知の保険として 5 分で打ち切る。
     timeout-minutes: 5
     permissions:
