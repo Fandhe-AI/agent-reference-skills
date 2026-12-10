@@ -22,7 +22,7 @@ def build_support_prompt(customer_name, issue):
     ]
 
 response = client.responses.create(
-    model="gpt-6-astra",
+    model="gpt-6.2-astra",
     input=build_support_prompt(customer_name="Acme", issue="billing question"),
 )
 ```
@@ -39,7 +39,7 @@ response = client.responses.create(
 
 ### Details
 
-- Reusable prompt objects were de-emphasized for creation beginning June 3, 2026, and `/v1/prompts` is scheduled to shut down on November 30, 2026 (see the deprecations schedule).
+- Reusable prompt objects were de-emphasized for creation beginning June 3, 2026, and `/v1/prompts` was shut down on November 30, 2026 per the official deprecations page (see the deprecations schedule).
 - Recommended structure: a small `prompts/` module with each prompt as a named builder function, plus lightweight eval fixtures so prompt changes are reviewed like product logic rather than scattered inline across the codebase.
 - The `openai-docs` skill (via the OpenAI Developers Codex plugin) can automate this migration: `$openai-docs update this project to store prompts in code instead of using a prompts object`.
 

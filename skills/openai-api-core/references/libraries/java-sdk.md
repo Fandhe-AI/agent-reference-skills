@@ -8,7 +8,7 @@ OpenAI API helper for Java, currently in beta. Distributed as the `com.openai:op
 <dependency>
   <groupId>com.openai</groupId>
   <artifactId>openai-java</artifactId>
-  <version>4.50.0</version>
+  <version>5.0.1</version>
 </dependency>
 ```
 
@@ -23,7 +23,7 @@ public class Main {
     OpenAIClient client = OpenAIOkHttpClient.fromEnv();
 
     ResponseCreateParams params =
-        ResponseCreateParams.builder().input("Say this is a test").model("gpt-6-astra").build();
+        ResponseCreateParams.builder().input("Say this is a test").model("gpt-6.2-astra").build();
 
     Response response = client.responses().create(params);
     response.output().stream()
@@ -39,7 +39,8 @@ public class Main {
 
 - `OpenAIOkHttpClient.fromEnv()` reads `OPENAI_API_KEY` from the environment; the underlying HTTP client is OkHttp.
 - Output text requires unwrapping message content items via streams (no direct `output_text` shortcut as in Python/JS).
-- Source: [github.com/openai/openai-java](https://github.com/openai/openai-java).
+- Migration (v4 -> v5, changelog 2026-12-06): v5 updates runtime dependencies, adds a standalone Responses API package (`com.openai:openai-java-responses`; align versions of several artifacts with `com.openai:openai-java-bom`), and removes the retired Assistants, Threads, Evals and Videos clients. Model property access methods such as `response.id()` now return `Optional` (use `response.idOrThrow()` when a value is required; comparing an `Optional<String>` with a string still compiles but returns false). Java 8 or later; Kotlin needs a compiler 2.3.0 or later. Source: https://developers.openai.com/api/docs/guides/java-sdk-migration (retrieved 2026-12-10).
+- Source: [github.com/openai/openai-java](https://github.com/openai/openai-java); version 5.0.1 from https://developers.openai.com/api/docs/libraries and Maven Central `maven-metadata.xml` `<release>` (retrieved 2026-12-10).
 
 ## Related
 

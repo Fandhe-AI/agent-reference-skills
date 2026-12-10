@@ -6,11 +6,11 @@ Manage multi-turn conversation state with the Responses API, either manually, vi
 
 ```python
 res1 = client.responses.create(
-    model="gpt-6-astra", input="What is the capital of France?", store=True
+    model="gpt-6.2-astra", input="What is the capital of France?", store=True
 )
 
 res2 = client.responses.create(
-    model="gpt-6-astra",
+    model="gpt-6.2-astra",
     input="And its population?",
     previous_response_id=res1.id,
     store=True,

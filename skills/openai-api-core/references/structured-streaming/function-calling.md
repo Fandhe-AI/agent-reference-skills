@@ -38,7 +38,7 @@ tools = [
 input_list = [{"role": "user", "content": "What is my horoscope? I am an Aquarius."}]
 
 response = client.responses.create(
-    model="gpt-6-astra",
+    model="gpt-6.2-astra",
     tools=tools,
     input=input_list,
 )
@@ -58,7 +58,7 @@ for tool_call in response.output:
         "output": json.dumps(result),
     })
 
-response = client.responses.create(model="gpt-6-astra", input=input_list, tools=tools)
+response = client.responses.create(model="gpt-6.2-astra", input=input_list, tools=tools)
 ```
 
 ## Options / Props

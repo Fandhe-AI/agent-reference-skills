@@ -11,8 +11,8 @@ context = [
     {"role": "user", "content": "Hello!"},
 ]
 
-completion = client.chat.completions.create(model="gpt-6-astra", messages=context)
-response = client.responses.create(model="gpt-6-astra", input=context)
+completion = client.chat.completions.create(model="gpt-6.2-astra", messages=context)
+response = client.responses.create(model="gpt-6.2-astra", input=context)
 ```
 
 ## Options / Props

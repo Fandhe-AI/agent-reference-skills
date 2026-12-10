@@ -6,7 +6,7 @@ Ensures model responses adhere to a supplied JSON Schema. Guarantees reliable ty
 
 ```javascript
 const response = await openai.responses.parse({
-  model: "gpt-6-astra",
+  model: "gpt-6.2-astra",
   input: [
     { role: "system", content: "Extract event information." },
     { role: "user", content: "Alice and Bob attend a science fair Friday." }
@@ -21,7 +21,7 @@ Raw form (without an SDK helper), as a complete Responses API request body:
 
 ```json
 {
-  "model": "gpt-6-astra",
+  "model": "gpt-6.2-astra",
   "input": [
     { "role": "system", "content": "You are a helpful math tutor. Guide the user through the solution step by step." },
     { "role": "user", "content": "how can I solve 8x + 7 = -23" }
@@ -73,6 +73,7 @@ Raw form (without an SDK helper), as a complete Responses API request body:
 - Unsupported schema features: `allOf`, `not`, `dependentRequired`, `dependentSchemas`, `if`/`then`/`else` compositions. Supplying `strict: true` with an unsupported JSON Schema returns an error.
 - Fine-tuned models additionally do not support: string `minLength` / `maxLength` / `pattern` / `format`; number `minimum` / `maximum` / `multipleOf`; object `patternProperties`; array `minItems` / `maxItems`.
 - Available starting with GPT-4o; for new projects start with the current default model. Differs from legacy JSON mode, which guarantees valid JSON but not schema adherence.
+- Change the response format mid-conversation (supported GPT-6 and later models, standard single-agent mode): append `{"type": "configuration_update", "text": {"format": <json_schema or text format>}}` to `input` before the next user message and keep the original top-level `text.format` on each request so the earlier prefix stays eligible for prompt caching. Each update replaces the whole format and stays in effect across turns (also when only `reasoning.effort` is updated); to switch back to plain text append `{"type":"configuration_update","text":{"format":{"type":"text"}}}`. Updates accept `json_schema` and `text` only. The response object's `text.format` still reports the original request-level format, so parse with the schema from the latest update. Replayed history must keep each update in its original position; after explicit compaction restate each setting you changed. Source: https://developers.openai.com/api/docs/guides/structured-outputs#change-the-response-format-mid-conversation (retrieved 2026-12-10).
 - Safety-based refusals appear as `type: "refusal"` content, making them programmatically detectable instead of silently malformed JSON.
 - Works with streaming — partial JSON arrives via `response.output_text.delta` events before the response completes.
 - This is an OpenAI API (developers.openai.com) guide; it documents the `text.format` field on the Responses API, not an Agents SDK output-type feature.

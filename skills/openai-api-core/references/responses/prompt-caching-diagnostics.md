@@ -13,14 +13,14 @@ client = OpenAI()
 policy = Path("support-policy.txt").read_text()  # At least 1,024 tokens.
 
 first = client.responses.create(
-    model="gpt-6-astra",
+    model="gpt-6.2-astra",
     instructions=policy,
     input="Reply with exactly OK.",
     tools=[{"type": "function", "name": "get_time"}],
 )
 
 second = client.responses.create(
-    model="gpt-6-astra",
+    model="gpt-6.2-astra",
     instructions=policy,
     input="Reply with exactly OK.",
     tools=[{"type": "function", "name": "get_date"}],
