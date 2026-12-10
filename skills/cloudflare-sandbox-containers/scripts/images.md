@@ -122,7 +122,7 @@ npx wrangler containers registries configure <REGION>-docker.pkg.dev --gar-email
 
 - With the Cloudflare CLI, private registries are registered with `cf containers registries create --domain <DOMAIN> --kind <DockerHub|ECR|GAR> --auth-public-credential <PUBLIC_CREDENTIAL> --auth-private-credential-store-id <STORE_ID> --auth-private-credential-secret-name <SECRET_NAME>` after storing the credential in Secrets Store with the `containers` scope (`npx wrangler secrets-store secret create <STORE_ID> --name <SECRET_NAME> --scopes containers --remote < '<SECRET_FILE>'`, with a file holding only the credential); see image-management.md. The `durable_object` policy does not use these credentials. Adapted from the official docs: the page stores the credential with `cf secrets-store secrets create ... --body "$(cat '<SECRET_FILE>.json')"`, which places it in the process arguments; `cf` 1.0.0 has no stdin or file form for `--body`, so Wrangler reads the value from standard input. Delete the file afterward.
 
-- Use read-only registry credentials and pass secrets on stdin or through the environment, never as command arguments. Exception: the `cf secrets-store secrets create ... --body` form above takes the value as an argument (the official page documents no stdin option), so apply the caution in the first Notes bullet.
+- Use read-only registry credentials and pass secrets on stdin or through the environment, never as command arguments.
 - `containers images delete` is destructive; confirm the tag first.
 
 ## Related
