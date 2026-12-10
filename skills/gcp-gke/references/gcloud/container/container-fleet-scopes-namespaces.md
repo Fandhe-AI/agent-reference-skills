@@ -338,7 +338,7 @@ NOTES
 
 ### gcloud container fleet scopes namespaces list
 
-Adapted (not in the official docs): in this help text, the `gcloud container fleet scopes namespaces list` example adds the arguments that the SYNOPSIS requires (`--scope=SCOPE`); the `gcloud container fleet scopes namespaces list` example adds the arguments that the SYNOPSIS requires (`--scope=SCOPE`) and the target project (`--project=PROJECT_ID`); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `gcloud container fleet scopes namespaces list` examples add the arguments that the SYNOPSIS requires (`--scope=SCOPE`) and the target project (`--project=PROJECT_ID`); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -440,7 +440,8 @@ Adapted (not in the official docs): runnable form of the example(s) above: the c
 
 ```bash
 gcloud container fleet scopes namespaces list \
-    --scope=SCOPE
+    --scope=SCOPE \
+    --project=PROJECT_ID
 
 gcloud container fleet scopes namespaces list \
     --scope=SCOPE \
@@ -791,7 +792,7 @@ SYNOPSIS
 - The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Examples that omit the `--scope` of the resource that the SYNOPSIS requires (gcloud 593.0.0 otherwise fails with "Error parsing [...]") add `--scope=SCOPE`.
 - Corrected from the official docs (labels examples in flag descriptions): the `--clear-labels` examples in the flag descriptions of `gcloud container fleet scopes namespaces update` (added: `NAMESPACE_ID --scope=SCOPE --project=PROJECT_ID`) give only the command and the labels flags, without the resource and the arguments that the SYNOPSIS requires (they are the common labels help of gcloud); the examples here add them as the SYNOPSIS placeholders, plus `--project=PROJECT_ID` so that the command does not act on the `core/project` property. Replace them with your values.
-- Corrected from the official docs (examples that give only the command): the examples of `gcloud container fleet scopes namespaces list` (added: `--scope=SCOPE`); `gcloud container fleet scopes namespaces list` (added: `--scope=SCOPE`) in `gcloud help` give only the command, without the arguments that the SYNOPSIS requires; the examples here add them as the SYNOPSIS placeholders, plus `--project=PROJECT_ID` so that the command does not act on the `core/project` property. Replace them with your values.
+- Corrected from the official docs (examples that give only the command): the examples of `gcloud container fleet scopes namespaces list` (added: `--scope=SCOPE`) in `gcloud help` give only the command, without the arguments that the SYNOPSIS requires; the examples here add them as the SYNOPSIS placeholders, plus `--project=PROJECT_ID` so that the command does not act on the `core/project` property. Replace them with your values.
 - Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it. Those that omit the `--scope` that the SYNOPSIS requires with the short ID (gcloud 593.0.0 otherwise fails with "Error parsing [...]") add `--scope=SCOPE`.
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
 - Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the example omits `--scope`, which the SYNOPSIS requires (gcloud 593.0.0: "Must be specified"); the runnable form adds `--scope=SCOPE`.
