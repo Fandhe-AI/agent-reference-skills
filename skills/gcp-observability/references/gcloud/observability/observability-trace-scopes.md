@@ -344,13 +344,6 @@ NOTES
         $ gcloud beta observability trace-scopes list
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: the corrections listed in Notes are applied.
-
-```bash
-gcloud observability trace-scopes list \
-    --location=LOCATION
-```
-
 ### gcloud observability trace-scopes update
 
 Adapted (not in the official docs): in this help text, the `gcloud observability trace-scopes update` example adds the arguments that the SYNOPSIS requires and a field to change (`TRACE_SCOPE --location=LOCATION --description=DESCRIPTION`) and the target project (`--project=PROJECT_ID`), and its description is changed to match those arguments; the rest of the help text is verbatim (see Notes).
@@ -587,8 +580,6 @@ SYNOPSIS
 - Corrected from the official docs (update example): the `gcloud observability trace-scopes update` example names no field to change; the example here adds `--description=DESCRIPTION`, the first update flag in the SYNOPSIS that takes a single value, and its description says which field it changes. Use the update flags on this page for other fields.
 - Corrected from the official docs (example description): the description of the `gcloud observability trace-scopes update` example in `gcloud help` ("To update the traceScope, run:") does not match the arguments that the example now passes; this page writes "To update the description of the traceScope, run:" (Adapted).
 - Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
-- Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the `list` example gives only the command, without the `--location` that the SYNOPSIS requires (`gcloud observability trace-scopes list --location=LOCATION`; gcloud 593.0.0: "Must be specified"); the runnable form adds the SYNOPSIS placeholders.
 - Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them); the examples that gave only the command add the SYNOPSIS placeholders (see the Corrected line above).
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
