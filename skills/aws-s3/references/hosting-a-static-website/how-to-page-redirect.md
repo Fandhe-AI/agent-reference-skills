@@ -218,6 +218,8 @@ Suppose that you delete the `images/` folder (that is, you delete all objects wi
 Suppose you want to redirect requests for a specific path to another domain. For example, you want to redirect requests for `/redirect/me` to `https://example.com/new/path`.
 When using both `HostName` and `ReplaceKeyWith` together, Amazon S3 constructs the redirect URL by concatenating the hostname and the replacement key with a forward slash between them. Therefore, you should not include a leading slash in the `ReplaceKeyWith` value. Amazon S3 automatically adds the forward slash between the hostname and the replacement key.
 
+Adapted (not in the official docs): `Protocol` set to `https` is added so that the redirect matches the `https://example.com/new/path` target stated in the text.
+
 ```JSON
 [
     {
@@ -226,11 +228,14 @@ When using both `HostName` and `ReplaceKeyWith` together, Amazon S3 constructs t
         },
         "Redirect": {
             "HostName": "example.com",
+            "Protocol": "https",
             "ReplaceKeyWith": "new/path"
         }
     }
 ]
 ```
+
+Adapted (not in the official docs): `Protocol` set to `https` is added so that the redirect matches the `https://example.com/new/path` target stated in the text.
 
 ```XML
   <RoutingRules>
@@ -240,12 +245,13 @@ When using both `HostName` and `ReplaceKeyWith` together, Amazon S3 constructs t
     </Condition>
     <Redirect>
       <HostName>example.com</HostName>
+      <Protocol>https</Protocol>
       <ReplaceKeyWith>new/path</ReplaceKeyWith>
     </Redirect>
     </RoutingRule>
   </RoutingRules>
 ```
-This configuration redirects a request for `https://yourbucket.s3-website-region.amazonaws.com/redirect/me` to `https://example.com/new/path`. Note that `ReplaceKeyWith` is set to `new/path` without a leading slash.
+This configuration redirects a request for `http://yourbucket.s3-website-region.amazonaws.com/redirect/me` to `https://example.com/new/path`. Note that `ReplaceKeyWith` is set to `new/path` without a leading slash.
 
 **Example 4: Redirect for an HTTP error**
 Suppose that when a requested object is not found, you want to redirect requests to an Amazon Elastic Compute Cloud (Amazon EC2) instance. Add a redirection rule so that when an HTTP status code `404 (Not Found)` is returned, the site visitor is redirected to an Amazon EC2 instance that handles the request.
@@ -336,6 +342,8 @@ When you retrieve the object using the [GET Object](https://docs.aws.amazon.com/
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/how-to-page-redirect.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/how-to-page-redirect.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Corrected from the official docs: the source says "a request for `https://yourbucket.s3-website-region.amazonaws.com/redirect/me`"; https://docs.aws.amazon.com/AmazonS3/latest/userguide/WebsiteEndpoints.html (retrieved 2026-12-02) states that a website endpoint "Does not support SSL connections", so the request URL is `http://`.
+- Adapted (not in the official docs): `"Protocol": "https"` and `<Protocol>https</Protocol>` are added to the Example 3 JSON and XML rules because, without `Protocol`, the redirect keeps the protocol of the original (HTTP) request and would not point to `https://example.com/new/path` as the text states.
 - Corrected from the official docs: the source says "Region-specific website endpoint – **Amazon"; the space inside the closing emphasis marker was moved outside it (MD037).
 - Corrected from the official docs: the source says "REST endpoint – **Amazon"; the space inside the closing emphasis marker was moved outside it (MD037).
 

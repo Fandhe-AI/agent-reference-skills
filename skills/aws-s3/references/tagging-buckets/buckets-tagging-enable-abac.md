@@ -78,7 +78,7 @@ To enable ABAC for a general purpose bucket using the Amazon S3 console:
 #### Using the REST API
 
 For information about the Amazon S3 REST API support for adding tags to a general purpose bucket, see the following section in the *Amazon Simple Storage Service API Reference*:
-- [PutBucketAbac](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_PutBucketABAC.html)
+- [PutBucketAbac](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketAbac.html)
 
 #### Using the AWS CLI
 
@@ -108,6 +108,7 @@ aws s3api get-bucket-abac --bucket amzn-s3-demo-bucket --region us-east-2
 - Dropped languages: SDK for Java 2.x (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - Omitted: the "SDK for Java 2.x" example under "Using the AWS SDKs", which is Java code.
 - Adapted (not in the official docs): the source says "arn:aws:s3:::my-s3-bucket/*" as the `Resource` of the policy for `s3:PutBucketAbac` and `s3:GetBucketAbac`; the Service Authorization Reference for Amazon S3 (https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3.html, as recorded in `references/iam-actions/s3-1.md`, retrieved 2026-12-01) lists both actions with the resource type `bucket*`, so the policy uses the bucket ARN without `/*`.
+- Corrected from the official docs: the source says "API_control_PutBucketABAC.html"; for `PutBucketAbac`, the S3 API Reference page https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketAbac.html (the `s3api` operation, as recorded in `references/api/s3/operations-3.md` and `references/iam-actions/s3-1.md`, retrieved 2026-12-01) is the page of the operation.
 
 ## Related
 
