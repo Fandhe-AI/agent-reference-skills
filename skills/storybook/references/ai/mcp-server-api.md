@@ -36,8 +36,10 @@ export default config;
 
 ## Notes
 
-- Preview feature; API may change.
-- Source: https://storybook.js.org/docs/ai/mcp/api (Storybook v10.6.2).
+- Removed from the v11 docs: there is no `ai/mcp/api` page in Storybook 11.0.3 (its `ai/reference/` section has only Manifests and MCP server). The options above are the v10.6 documentation and are kept as-is; the v11 docs neither confirm nor remove them, so verify against the installed `@storybook/addon-mcp` before relying on them.
+- The v10 toolset names (`dev` / `docs` / `test`) do not appear in the v11 MCP server page, which lists tools in one table instead. The v10 `dev` toolset listed `get-storybook-story-instructions`, which the v11 tool table no longer lists.
+- Migration (v10 → v11): the v10 page was marked preview ("API may change").
+- Source: https://storybook.js.org/docs/ai/mcp/api (Storybook v10.6.2; page absent in v11.0.3, checked 2026-12-10).
 
 ## Related
 
