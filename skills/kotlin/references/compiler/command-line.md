@@ -27,7 +27,7 @@ brew update && brew install kotlin # Homebrew (macOS)
 sudo snap install --classic kotlin # Snap (Ubuntu 16.04+)
 ```
 
-Manual install: download `kotlin-compiler-2.4.21.zip` from GitHub Releases, unzip, and optionally add `kotlinc/bin` to the system path.
+Manual install: download `kotlin-compiler-2.5.0.zip` from GitHub Releases, unzip, and optionally add `kotlinc/bin` to the system path.
 
 ## Options / Props
 

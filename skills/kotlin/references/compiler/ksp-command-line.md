@@ -14,10 +14,14 @@ java -cp <classpath> <mainclass> <options> <processor>
 
 ```bash
 java -cp \
-symbol-processing-aa-2.3.12.jar:symbol-processing-common-deps-2.3.12.jar:symbol-processing-api-2.3.12.jar:kotlin-stdlib-2.4.21.jar:kotlinx-coroutines-core-jvm-1.11.0.jar \
+symbol-processing-aa-2.3.15.jar:\
+symbol-processing-common-deps-2.3.15.jar:\
+symbol-processing-api-2.3.15.jar:\
+kotlin-stdlib-2.5.0.jar:\
+kotlinx-coroutines-core-jvm-1.11.0.jar \
 com.google.devtools.ksp.cmdline.KSPJvmMain \
--language-version=2.0 \
--api-version=2.0 \
+-language-version=2.5 \
+-api-version=2.5 \
 -jvm-target=11 \
 -module-name=main \
 -source-roots=project_dir/src/kotlin/main \
@@ -39,10 +43,10 @@ Entry points:
 | --- | --- |
 | `KSPJvmMain` | Kotlin/JVM and Android |
 | `KSPJsMain` | Kotlin/JS |
-| `KSPNativeMain` | Kotlin/Native targets, such as iOS, macOS, Linux, and Windows. |
-| `KSPCommonMain` | Common compilations in Kotlin Multiplatform projects. |
+| `KSPNativeMain` | Kotlin/Native targets, such as iOS, macOS, Linux, and Windows |
+| `KSPCommonMain` | Common compilations in Kotlin Multiplatform projects |
 
-Required options:
+Required options for the `KSPJvmMain` entry point (other entry points use a different set; run `java -cp <classpath> <mainclass> -h` for the list):
 
 | Option | Description |
 | --- | --- |
@@ -60,12 +64,22 @@ Required options:
 | `-resource-output-dir=<path>` | The directory for generated resources. |
 | `<processor>` | The processor classpath. |
 
-Other useful options: `-libraries=<path>` (classpath for dependencies referenced by sources, typically the compile classpath), `-jdk-home=<path>` (JDK home when the processor resolves Java symbols), `-friends=<path>` (classpath of friend modules).
+Other options: `-libraries=<path>` (classpath for dependencies referenced by sources, typically the compile classpath), `-jdk-home=<path>` (JDK home when the processor resolves Java symbols), `-friends=<path>` (classpath of friend modules, see the `friendPaths` property in the Kotlin Gradle plugin API reference), `-processor-options=<options>` (options passed to processors as `key=value` pairs, read from `SymbolProcessorEnvironment.options`; the command-line equivalent of `arg()` in the Gradle `ksp {}` block).
+
+`-processor-options` separator (macOS and Linux use a colon, Windows a semicolon):
+
+```none
+-processor-options=key1=value1:key2=value2
+```
+
+```none
+"-processor-options=key1=value1;key2=value2"
+```
 
 ## Notes
 
-- Unlike the Gradle plugin, `java` doesn't resolve dependencies: put the KSP runtime JARs and dependencies on the classpath. Download `artifacts.zip` from the KSP release page (tag 2.3.12); it contains `symbol-processing-aa-2.3.12.jar`, `symbol-processing-common-deps-2.3.12.jar`, `symbol-processing-api-2.3.12.jar`. Also required from Maven: `kotlin-stdlib-2.4.21.jar` and `kotlinx-coroutines-core-jvm-1.11.0.jar`.
-- Source: https://kotlinlang.org/docs/ksp-command-line.html (kotlin-web-site 2f28ab9, fetched 2026-11-14): the example command line's classpath now uses `kotlin-stdlib-%kotlinVersion%` and `kotlinx-coroutines-core-jvm-%coroutinesVersion%` (2.4.21 / 1.11.0), consistent with the dependency list.
+- Unlike the Gradle plugin, `java` doesn't resolve dependencies: put the KSP runtime JARs and dependencies on the classpath. Download `artifacts.zip` from the KSP release page (tag 2.3.15); it contains `symbol-processing-aa-2.3.15.jar`, `symbol-processing-common-deps-2.3.15.jar`, `symbol-processing-api-2.3.15.jar`. Also required from Maven: `kotlin-stdlib-2.5.0.jar` and `kotlinx-coroutines-core-jvm-1.11.0.jar`.
+- Source: https://kotlinlang.org/docs/ksp-command-line.html (`JetBrains/kotlin-web-site` commit `d37bdfc24c84752337ad01c57d18f3df7ee0e2e0`, retrieved 2026-12-10). Changed versus the previous pin 2f28ab9 / 2026-11-14: versions now render KSP 2.3.15 / Kotlin 2.5.0 (language and API version 2.5); the page documents `-processor-options` and notes that required options are those of `KSPJvmMain`.
 - `-Dksp.logging` JVM system property sets the logging level: `error`, `warn` or `warning`, `info`, `debug` (default `warn`; unsupported values are treated as `warn`).
 - Run `java -cp <classpath> <mainclass> -h` for the full option list.
 

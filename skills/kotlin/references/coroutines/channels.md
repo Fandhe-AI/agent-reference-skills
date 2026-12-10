@@ -4,7 +4,7 @@ source: https://kotlinlang.org/docs/channels.html
 
 # Channels
 
-Channels transfer a stream of values between coroutines (deferred values transfer a single value). A `Channel` is conceptually similar to `BlockingQueue`, with suspending `send` and `receive` instead of blocking `put` and `take`.
+Channels are communication primitives that pass data between coroutines: one coroutine sends information to a channel and another receives it. A `Channel` is conceptually similar to `BlockingQueue`, with suspending `send` and `receive` instead of blocking `put` and `take`.
 
 ## Signature / Usage
 
@@ -18,6 +18,39 @@ launch {
 // here we print five received integers:
 repeat(5) { println(channel.receive()) }
 println("Done!")
+```
+
+### Channel interfaces and types
+
+`Channel` is represented by three interfaces: `SendChannel`, `ReceiveChannel`, and `Channel`, which extends the first two. Give producers a `SendChannel` and consumers a `ReceiveChannel`. A producer can close a channel to indicate that no more elements are coming. When several coroutines receive from the same channel, each element is handled once by one consumer and is then removed.
+
+```kotlin
+interface SendChannel<in E> {
+    suspend fun send(element: E)
+    fun close(): Boolean
+}
+
+interface ReceiveChannel<out E> {
+    suspend fun receive(): E
+}
+
+interface Channel<E> : SendChannel<E>, ReceiveChannel<E>
+```
+
+Channel types differ in how many elements they store and whether `send()` can suspend; `receive()` suspends on an empty channel for all of them:
+
+| Type | Behavior |
+| --- | --- |
+| Unlimited | Grows indefinitely; `send()` never suspends (`OutOfMemoryError` on the JVM if memory runs out) |
+| Buffered | Bounded by the given size; `send()` suspends when full |
+| Rendezvous (default) | No buffer; `send()` and `receive()` suspend until the other is called |
+| Conflated | A new element overwrites the previous one; `send()` never suspends and the receiver always gets the latest element |
+
+```kotlin
+val rendezvousChannel = Channel<String>()
+val bufferedChannel = Channel<String>(10)
+val conflatedChannel = Channel<String>(CONFLATED)
+val unlimitedChannel = Channel<String>(UNLIMITED)
 ```
 
 ### Closing and iteration
@@ -117,6 +150,9 @@ println("Initial element is available immediately: $nextElement") // no initial 
 - Channels can look unfair because of the executor in use (see the linked issue `Kotlin/kotlinx.coroutines#111`).
 - The official page does not mark `ticker` as non-stable, but in kotlinx.coroutines 1.11.0 sources `ticker` and `TickerMode` are `@ObsoleteCoroutinesApi` (ticker channels are not integrated with structured concurrency and their API will change).
 - The official samples call `produce` without an opt-in; in kotlinx.coroutines 1.11.0 `CoroutineScope.produce` is `@ExperimentalCoroutinesApi`, so real code needs `@OptIn(ExperimentalCoroutinesApi::class)`.
+
+- Source: https://kotlinlang.org/docs/channels.html (docs text re-checked against `Kotlin/kotlinx.coroutines` commit `8de702c6c9d4767607f43e6228825c60ae1c6841`, retrieved 2026-12-10; library version unchanged at 1.11.0). The channel interfaces / types section is new on the official page; the examples below it are unchanged.
+- Corrected from the official docs: the official table writes `OutOfMemoryException`, which is not a JVM or Kotlin type; the JVM throws `java.lang.OutOfMemoryError` (see `basics/exceptions.md`).
 
 ## Related
 

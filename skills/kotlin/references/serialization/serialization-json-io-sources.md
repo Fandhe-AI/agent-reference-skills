@@ -75,7 +75,7 @@ kotlinx-io:
 ```kotlin
 // build.gradle(.kts)
 dependencies {
-    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json-io:1.11.0")
+    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json-io:1.13.0")
     implementation("org.jetbrains.kotlinx:kotlinx-io-core:0.9.1")
 }
 ```
@@ -85,12 +85,12 @@ Okio:
 ```kotlin
 // build.gradle(.kts)
 dependencies {
-    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json-okio:1.11.0")
+    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json-okio:1.13.0")
     implementation("com.squareup.okio:okio:3.16.2")
 }
 ```
 
-Maven uses the same coordinates (`org.jetbrains.kotlinx:kotlinx-serialization-json-io:1.11.0` with `kotlinx-io-core:0.9.1`; `kotlinx-serialization-json-okio:1.11.0` with `com.squareup.okio:okio:3.16.2`).
+Maven uses the same coordinates (`org.jetbrains.kotlinx:kotlinx-serialization-json-io:1.13.0` with `kotlinx-io-core:0.9.1`; `kotlinx-serialization-json-okio:1.13.0` with `com.squareup.okio:okio:3.16.2`).
 
 ## Notes
 

@@ -33,7 +33,7 @@ Gradle:
 
 ```kotlin
 plugins {
-    kotlin("plugin.sam.with.receiver") version "2.4.21"
+    kotlin("plugin.sam.with.receiver") version "2.5.0"
 }
 
 samWithReceiver {

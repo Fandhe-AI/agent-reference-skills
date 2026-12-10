@@ -42,6 +42,8 @@ Frontend (FIR) extension points:
 - Backend changes are not checked by the compiler; ensure you don't introduce invalid types, incorrect function references, or references outside the correct scope. Verify with `-Xverify-ir` (performance impact; testing only), compare IR dumps, or debug `convertToIrAndActualize()` in `convertToIr.kt`.
 - Tests: the template uses the Kotlin compiler test framework with `compiler-plugin/testData`, `testData/box` (code generation tests) and `testData/diagnostics` (diagnostic tests); FIR / IR text dumps are compared with golden files.
 - Help: `#compiler` channel in Kotlin Slack.
+- An experimental devkit for Kotlin compiler plugins (https://github.com/Kotlin/compiler-plugin-dev-kit) is in development to ease supporting multiple IDE versions; feedback goes to KT-82617.
+- Source: https://kotlinlang.org/docs/custom-compiler-plugins.html (`JetBrains/kotlin-web-site` commit `d37bdfc24c84752337ad01c57d18f3df7ee0e2e0`, retrieved 2026-12-10).
 
 ## Related
 

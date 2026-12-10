@@ -34,11 +34,11 @@ Gradle (Kotlin DSL):
 ```kotlin
 // build.gradle.kts
 plugins {
-    kotlin("plugin.serialization") version "2.4.21"
+    kotlin("plugin.serialization") version "2.5.0"
 }
 
 dependencies { 
-    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0")
+    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.13.0")
 }
 ```
 
@@ -47,11 +47,11 @@ Gradle (Groovy):
 ```groovy
 // build.gradle
 plugins {
-    id 'org.jetbrains.kotlin.plugin.serialization' version '2.4.21'  
+    id 'org.jetbrains.kotlin.plugin.serialization' version '2.5.0'  
 }
 
 dependencies {
-    implementation 'org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0'
+    implementation 'org.jetbrains.kotlinx:kotlinx-serialization-json:1.13.0'
 }
 ```
 
@@ -60,8 +60,8 @@ Maven:
 ```xml
 <!-- pom.xml -->
 <properties>
-    <kotlin.version>2.4.21</kotlin.version>
-    <serialization.version>1.11.0</serialization.version>
+    <kotlin.version>2.5.0</kotlin.version>
+    <serialization.version>1.13.0</serialization.version>
 </properties>
 
 <build>
@@ -109,7 +109,7 @@ Multiplatform projects: add the JSON library to the common source set (it includ
 ```kotlin
 commonMain {
     dependencies {
-        implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0")
+        implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.13.0")
     }
 }
 ```

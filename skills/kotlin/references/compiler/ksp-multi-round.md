@@ -8,22 +8,20 @@ KSP processes files over multiple rounds; the output of each round is used as ad
 
 ## Signature / Usage
 
-Adapted (not in the official docs): uses `forEach` for the visitor side effect and returns `result.toList()`.
-
 ```kotlin
 override fun process(resolver: Resolver): List<KSAnnotated> {
     val symbols = resolver.getSymbolsWithAnnotation("com.example.annotation.Builder")
-    val result = symbols.filter { !it.validate() }
+    val result = symbols.filter { !it.validate() }.toList()
     symbols
         .filter { it is KSClassDeclaration && it.validate() }
         .forEach { it.accept(BuilderVisitor(), Unit) }
-    return result.toList()
+    return result
 }
 ```
 
 ## Notes
 
-- The official snippet (kotlin-web-site 0b10373) returns the Sequence and uses map for side effects; getSymbolsWithAnnotation returns Sequence<KSAnnotated>, so this page converts with toList() and uses forEach.
+- Source: https://kotlinlang.org/docs/ksp-multi-round.html (`JetBrains/kotlin-web-site` commit `d37bdfc24c84752337ad01c57d18f3df7ee0e2e0`, retrieved 2026-12-10). Changed versus the previous pin 2f28ab9 / 2026-11-14: the official snippet now uses `.toList()` and `forEach` itself (the former Adapted line is gone); otherwise wording only.
 - Processing ends when a round generates no new files. If deferred symbols remain unprocessed, KSP logs an error for each processor with remaining deferred symbols.
 - Defer only when additional information is required and the symbol originates from source code. Never defer classpath symbols (KSP filters them out automatically).
 - Validation: `KSAnnotated.validate()` determines whether to defer. It can be expensive (type resolution); check only what's required. Customize with `KSValidateVisitor` and a `predicate` lambda; use `KSType.isError` (true means KSP could not resolve the type).

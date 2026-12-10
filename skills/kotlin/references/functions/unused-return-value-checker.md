@@ -9,13 +9,21 @@ Compiler check that detects ignored results: values of expressions other than `U
 ## Signature / Usage
 
 ```kotlin
-// build.gradle(.kts)
+// build.gradle.kts
+import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
+import org.jetbrains.kotlin.gradle.dsl.ReturnValueCheckerMode
+
+@OptIn(ExperimentalKotlinGradlePluginApi::class)
 kotlin {
-    compilerOptions {
-        freeCompilerArgs.add("-Xreturn-value-checker=check")
-    }
+    // Uses full mode for main source sets
+    returnValueCheckerMode = ReturnValueCheckerMode.Full
+
+    // Disables the checker for non-main source sets
+    returnValueCheckerModeForTests = ReturnValueCheckerMode.Disabled
 }
 ```
+
+For Maven projects, add the `-Xreturn-value-checker` compiler option to `pom.xml`:
 
 ```xml
 <!-- pom.xml -->
@@ -24,7 +32,7 @@ kotlin {
     ..
     <configuration>
         <args>
-            <arg>-Xreturn-value-checker=check</arg>
+            <arg>-Xreturn-value-checker=full</arg>
         </args>
     </configuration>
 </plugin>
@@ -40,7 +48,7 @@ fun formatGreeting(name: String): String {
         // "Unused return value of 'plus'."
         "Hello, " + name.replaceFirstChar(Char::titlecase) + "!"
     }
-    val (first, last) = name.split(' ')
+    val [first, last] = name.split(' ')
     return "Hello, $first! Or should I call you Dr. $last?"
 }
 ```
@@ -83,7 +91,7 @@ fun main() {
 
 ### Higher-order functions
 
-Add the Experimental `returnsResultOf()` contract to check lambda results:
+Add the `returnsResultOf()` contract to check lambda results:
 
 ```kotlin
 import kotlin.contracts.ExperimentalContracts
@@ -98,25 +106,27 @@ inline fun <T, R> T.customLet(block: (T) -> R): R {
 }
 ```
 
-Requires the compiler option `-Xallow-returns-result-of` (`freeCompilerArgs.add("-Xallow-returns-result-of")` in Gradle; `<arg>-Xallow-returns-result-of</arg>` in Maven).
-
 ## Options / Props
 
 | Name | Type | Description |
 | --- | --- | --- |
-| `-Xreturn-value-checker=disable` | compiler option | Disables the checker (default) |
-| `-Xreturn-value-checker=check` | compiler option | Enables the checker; reports ignored results from marked functions only |
+| `-Xreturn-value-checker=check` | compiler option | Enables the checker; reports ignored results from marked functions only (default) |
 | `-Xreturn-value-checker=full` | compiler option | Enables the checker and treats all functions in the project as marked |
-| `@MustUseReturnValues` | annotation | Marks a file, class or function whose results must be used |
+| `-Xreturn-value-checker=disable` | compiler option | Disables the checker |
+| `returnValueCheckerMode` | Gradle DSL property | Mode for main source sets (`ReturnValueCheckerMode`, Experimental `@OptIn(ExperimentalKotlinGradlePluginApi::class)`) |
+| `returnValueCheckerModeForTests` | Gradle DSL property | Mode for non-main source sets; defaults to `returnValueCheckerMode` |
+| `@MustUseReturnValues` | annotation | Marks a file or class whose results must be used |
 | `@IgnorableReturnValue` | annotation | Suppresses reports for a function whose result may be ignored |
 
 ## Notes
 
-- The official page notes the feature is planned to be stabilized and improved in future Kotlin releases and asks for feedback on YouTrack (KT-12719); KEEP-0412 is the related proposal.
+- Source: https://kotlinlang.org/docs/unused-return-value-checker.html (`JetBrains/kotlin-web-site` commit `d37bdfc24c84752337ad01c57d18f3df7ee0e2e0`, retrieved 2026-12-10). The feature is Stable since Kotlin 2.5.0 and the default mode is `check` (was `disable` and Experimental before); KEEP-0412 is the related proposal. The Gradle DSL properties are Experimental.
+- The `val [first, last] = ...` snippet uses position-based destructuring brackets as in the official page; see the destructuring page.
+- In `check` mode lambda calls are also reported because they use the standard library's non-ignorable `invoke()` operator. `@MustUseReturnValues` applies to a file or a class (the official page no longer lists functions).
 - Not reported: `++` / `--` increments, and boolean shortcuts whose right-hand side exits the function (e.g. `condition || return`).
 - Marked functions propagate: projects that depend on your code also report ignored results if the checker is enabled there. Most functions in the Kotlin standard library are marked.
 - Overrides inherit the reporting rules of the base declaration (including library bases such as `Any.hashCode()`). A function marked `@IgnorableReturnValue` can't be overridden by one that requires its result to be used; an override inside a `@MustUseReturnValues` class or interface may be annotated `@IgnorableReturnValue`.
-- Kotlin contracts are Experimental (`@OptIn(ExperimentalContracts::class)`). Using `returnsResultOf()` produces pre-release binaries that Kotlin compiler versions earlier than 2.4.0 can't read.
+- Kotlin contracts are Experimental (`@OptIn(ExperimentalContracts::class)`). Using `returnsResultOf()` produces pre-release binaries that Kotlin compiler versions 2.4.0 and earlier can't read. The `-Xallow-returns-result-of` opt-in described before 2.5.0 is no longer mentioned on the official page.
 - Treated as equivalent to `@MustUseReturnValues`: `CheckReturnValue` from `com.google.errorprone.annotations`, `edu.umd.cs.findbugs.annotations`, `org.jetbrains.annotations`, `org.springframework.lang`, `org.jooq`. `com.google.errorprone.annotations.CanIgnoreReturnValue` is treated as `@IgnorableReturnValue`.
 
 ## Related

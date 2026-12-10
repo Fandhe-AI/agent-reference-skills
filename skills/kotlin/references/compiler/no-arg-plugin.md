@@ -20,8 +20,8 @@ Gradle (`build.gradle.kts`):
 
 ```kotlin
 plugins {
-    kotlin("jvm") version "2.4.21"  // The version of Kotlin to use
-    kotlin("plugin.noarg") version "2.4.21" // The Kotlin no-arg plugin
+    kotlin("jvm") version "2.5.0"  // The version of Kotlin to use
+    kotlin("plugin.noarg") version "2.5.0" // The Kotlin no-arg plugin
 }
 ```
 
@@ -43,7 +43,7 @@ Maven (`pom.xml`):
 
 ```xml
 <properties>
-    <kotlin.version>2.4.21</kotlin.version>
+    <kotlin.version>2.5.0</kotlin.version>
 </properties>
 
 <plugin>

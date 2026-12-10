@@ -47,7 +47,7 @@ kotlinc '-Xcompiler-plugin-order=plugin.middle>plugin.last'
 | `-api-version version` | Controls which Kotlin APIs your code can use at runtime. Can't be higher than `-language-version`. Use an older value when developing a library for consumers on an older stdlib. |
 | `-help` (`-h`) | Display usage information and exit (standard options only). Use `-X` for advanced options. |
 | `-kotlin-home path` | Custom path to the Kotlin compiler used for discovery of runtime libraries. |
-| `-language-version version` | Controls which language features are available. One of the latest three stable versions can be configured. An older language version also requires an older API version. |
+| `-language-version version` | Controls which language features are available. The latest stable version or any of the three previous versions can be configured (Kotlin 2.5.0 supports 2.2 through 2.5; the oldest supported version usually produces a deprecation warning, see the evolution principles page). An older language version also requires an older API version. |
 | `-opt-in annotation` | Enable usages of API that requires opt-in with the given fully qualified requirement annotation. |
 | `-P plugin:pluginId:optionName=value` | Pass an option to a Kotlin compiler plugin. |
 | `-progressive` | Progressive mode: deprecations and bug fixes for unstable code take effect immediately. |
@@ -58,18 +58,21 @@ kotlinc '-Xcompiler-plugin-order=plugin.middle>plugin.last'
 | `-Xallow-contracts-on-more-functions` | Enables contracts in additional declarations (property accessors, specific operator functions, type assertions on generic types). |
 | `-Xallow-condition-implies-returns-contracts` | Allows `returnsNotNull()` in contracts to assume a non-null return value for specified conditions. |
 | `-Xallow-holdsin-contract` | Allows the `holdsIn` keyword in contracts to assume a boolean condition is `true` inside a lambda. |
-| `-Xallow-returns-result-of` | Allows the `returnsResultOf()` contract for the unused return value checker. |
+| `-Xallow-pre-17-runtime-jdk` | Experimental. Suppresses the error reported when the compiler runs on a JDK earlier than 17; temporary, removed in Kotlin 2.5.20 when JDK 17 becomes mandatory. |
 | `-Xallow-reified-type-in-catch` | Support for reified `Throwable` type parameters in `catch` clauses of `inline` functions. |
 | `-Xcollection-literals` | Support for collection literals with brackets syntax `[]`. |
 | `-Xcompiler-plugin-order={plugin.before>plugin.after}` | Running order of compiler plugins (backend only, not the frontend). Missing plugins' rules are ignored. |
+| `-Xcompanion-blocks` | Experimental (opt-in). Enables companion blocks. |
+| `-Xcompanion-blocks-and-extensions` | Experimental (opt-in). Enables companion extensions and blocks. |
 | `-Xdata-flow-based-exhaustiveness` | Data-flow-based exhaustiveness checks for `when` expressions. |
+| `-Xfull-value-classes` | Experimental. Full value classes: multiple properties, abstract value classes, value objects. |
 | `-Xexplicit-context-arguments` | Explicit context arguments for context parameters (resolves overload ambiguity at the call site). |
 | `-Xklib-ir-inliner` | Intra-module inlining for Kotlin/Native, Kotlin/JS, Kotlin/Wasm (enabled by default). Modes: `disabled`, `full` (cross-module inlining). |
-| `-Xintrinsic-const-evaluation` | Improved compile-time constants. |
-| `-Xname-based-destructuring` | Name-based destructuring modes: `only-syntax`, `name-mismatch`, `complete`. |
+| `-Xname-based-destructuring` | Whether parenthesized short-form destructuring is position-based or name-based: `only-syntax` (default), `name-mismatch`, `complete` (the last two are Experimental). |
 | `-Xphases-to-dump-before` | Set to `ExternalPackageParentPatcherLowering` to dump after the IR lowering stage; output directory via `-Xdump-directory` (Kotlin/JVM). |
 | `-Xrepl` | Activates the Kotlin REPL. |
-| `-Xreturn-value-checker` | Reporting of ignored results: `disable` (default), `check`, `full`. |
+| `-Xreturn-value-checker` | Reporting of ignored results: `check` (default), `full`, `disable`. |
+| `-Xstrict-equality-for-structural-classes` | Experimental (opt-in). Strict equality checks for data classes, data objects, final value classes and enum classes. |
 | `-nowarn` | Suppress all warnings. |
 | `-Werror` | Treat all warnings as errors. |
 | `-Wextra` | Enable additional declaration, expression, and type checks that emit warnings. |
@@ -110,9 +113,9 @@ Plugin IDs for `-Xcompiler-plugin-order`:
 | `-d path` | Place generated class files in a directory, ZIP, or JAR. |
 | `-include-runtime` | Include the Kotlin runtime into the resulting JAR. |
 | `-jdk-home path` | Custom JDK home directory if it differs from `JAVA_HOME`. |
-| `-Xjdk-release=version` | Target JVM bytecode version and limits the JDK API to it; also sets `-jvm-target`. Values `1.8`, `9`, `10`, ..., `26`. Not guaranteed to be effective for each JDK distribution. |
+| `-Xjdk-release=version` | Target JVM bytecode version and limits the JDK API to it; also sets `-jvm-target`. Values `1.8`, `9`, `10`, ..., `28`. Not guaranteed to be effective for each JDK distribution. |
 | `-jvm-default mode` | Interface default methods: `enable` (default), `no-compatibility`, `disable`. |
-| `-jvm-target version` | Target JVM bytecode version: `1.8`, `9`, `10`, ..., `26`. Default `1.8`. |
+| `-jvm-target version` | Target JVM bytecode version: `1.8`, `9`, `10`, ..., `28`. Default `1.8`. |
 | `-java-parameters` | Generate metadata for Java 1.8 reflection on method parameters. |
 | `-module-name name` | Custom name for the generated `.kotlin_module` file. |
 | `-no-jdk` | Don't include the Java runtime into the classpath. |
@@ -141,8 +144,11 @@ Plugin IDs for `-Xcompiler-plugin-order`:
 | `-source-map-names-policy {simple-names\|fully-qualified-names\|no}` | Names added to the source map (default `simple-names`). |
 | `-source-map-prefix` | Prefix for paths in the source map. |
 | `-target {es5\|es2015\|es2020}` | ECMA version of generated JS. |
+| `-Xdts-use-unknown-instead-any` | Experimental. Generate the TypeScript `unknown` type in `.d.ts` files for `dynamic`, `Any` and implicitly exported types. |
 | `-Xenable-implementing-interfaces-from-typescript` | Allow implementing `@JsExport` Kotlin interfaces from JS/TypeScript. |
 | `-Xes-long-as-bigint` | `BigInt` for Kotlin `Long` (required for `es5` and `es2015`; default for `es2020`). |
+| `-Xexport-kdoc` | Experimental. Copy KDoc comments of exported declarations into generated `.d.ts` files. |
+| `-Xinteger-division-check` | Experimental. Runtime check for integer division by zero (throws `ArithmeticException` instead of returning `0`); small runtime overhead. |
 | `-Xsuspend-lambda-exporting` | Export suspending lambdas in `@JsExport` declarations as JS `async` functions. |
 
 ### Kotlin/Native compiler options (`kotlinc-native`)
@@ -175,6 +181,7 @@ Plugin IDs for `-Xcompiler-plugin-order`:
 
 ## Notes
 
+- Source: https://kotlinlang.org/docs/compiler-reference.html (`JetBrains/kotlin-web-site` commit `d37bdfc24c84752337ad01c57d18f3df7ee0e2e0`, retrieved 2026-12-10). Compared with the 2026-11-14 pin: `-Xallow-returns-result-of` and `-Xintrinsic-const-evaluation` are no longer documented (the features are Stable in 2.5.0); `-Xallow-pre-17-runtime-jdk`, `-Xcompanion-blocks`, `-Xcompanion-blocks-and-extensions`, `-Xfull-value-classes`, `-Xstrict-equality-for-structural-classes`, `-Xdts-use-unknown-instead-any`, `-Xexport-kdoc` and `-Xinteger-division-check` are new.
 - A common schema of all compiler options is published as the JAR `org.jetbrains.kotlin:kotlin-compiler-arguments-description` (code representation and JSON, with the version in which each option was introduced or stabilized).
 - On Windows, surround arguments containing delimiters (whitespace, `=`, `;`, `,`) with double quotes.
 - `-X` options are unstable and may change without notice.

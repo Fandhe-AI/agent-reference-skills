@@ -13,8 +13,8 @@ Adapted (not in the official docs): the `compilationFilter` lambda compares the 
 ```kotlin
 // build.gradle.kts
 plugins {
-    kotlin("multiplatform") version "2.4.21"
-    kotlin("plugin.power-assert") version "2.4.21"
+    kotlin("multiplatform") version "2.5.0"
+    kotlin("plugin.power-assert") version "2.5.0"
 }
 
 powerAssert {
@@ -52,7 +52,7 @@ Maven:
     <dependency>
         <groupId>org.jetbrains.kotlin</groupId>
         <artifactId>kotlin-maven-power-assert</artifactId>
-        <version>2.4.21</version>
+        <version>2.5.0</version>
     </dependency>
 </dependencies>
 ```

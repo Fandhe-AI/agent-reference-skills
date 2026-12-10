@@ -11,7 +11,7 @@ Concise Binary Object Representation (CBOR, RFC 8949) is a compact binary format
 ```kotlin
 // build.gradle(.kts)
 dependencies {
-    implementation("org.jetbrains.kotlinx:kotlinx-serialization-cbor:1.11.0")
+    implementation("org.jetbrains.kotlinx:kotlinx-serialization-cbor:1.13.0")
 }
 ```
 
