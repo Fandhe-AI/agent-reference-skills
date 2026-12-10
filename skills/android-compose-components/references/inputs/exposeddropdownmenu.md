@@ -58,7 +58,7 @@ ExposedDropdownMenuBox(expanded = expanded, onExpandedChange = { expanded = it }
 ## Notes
 
 - Must be called inside the `content` lambda of `ExposedDropdownMenuBox` (it is a `ExposedDropdownMenuBoxScope` extension function).
-- Not experimental in material3 1.5.0: `ExposedDropdownMenuBox.ExposedDropdownMenu` carries no `@ExperimentalMaterial3Api` annotation in the 1.5.0 sources (`ExposedDropdownMenu.kt`).
+- Not experimental in material3 1.5.0: `ExposedDropdownMenuBoxScope.ExposedDropdownMenu` carries no `@ExperimentalMaterial3Api` annotation in the 1.5.0 sources (`ExposedDropdownMenu.kt`).
 - Source: https://dl.google.com/android/maven2/androidx/compose/material3/material3-android/1.5.0/material3-android-1.5.0-sources.jar (retrieved 2026-12-10)
 - Package: `androidx.compose.material3`.
 
