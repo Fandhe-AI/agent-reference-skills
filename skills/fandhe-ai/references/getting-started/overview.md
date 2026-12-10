@@ -52,8 +52,8 @@ let output = model.predict(&input)?;
 
 ## Notes
 
-- 公式サイトの `site/index.md` は ONNX export を「未提供」と書くが、0.14.0 では `OnnxModel::to_bytes` / `to_path` が存在する（`lib.rs` の interop モジュール doc）。ソースを正とする
-- Source: https://raw.githubusercontent.com/Fandhe-AI/fandhe-ai/v0.14.0/README.md、https://docs.rs/fandhe-ai/0.14.0/fandhe_ai/（0.14.0, 取得日 2026-11-14）
+- 公式サイトの `site/index.md` は ONNX export を「未提供」と書くが、0.17.2 でも `OnnxModel::to_bytes` / `to_path` が存在する（`lib.rs` の interop モジュール doc。v0.17.2 タグの `site/index.md` も同じ記述のまま）。ソースを正とする
+- Source: https://raw.githubusercontent.com/Fandhe-AI/fandhe-ai/v0.17.2/README.md、https://docs.rs/fandhe-ai/0.17.2/fandhe_ai/（0.17.2, 取得日 2026-12-10）
 
 ## Related
 

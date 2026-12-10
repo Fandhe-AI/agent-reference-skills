@@ -1,5 +1,5 @@
 ---
-source: https://docs.rs/fandhe-ai/0.14.0/fandhe_ai/distributed/enum.DistributedError.html
+source: https://docs.rs/fandhe-ai/0.17.2/fandhe_ai/distributed/enum.DistributedError.html
 ---
 
 # DistributedError
@@ -63,7 +63,7 @@ pub enum DistributedError {
 - `Display` は固定文・数値・内側エラーの `Display` だけで、ピアから受け取ったバイト列は出さない。`Io` は `ErrorKind` のみを表示する
 - `From` impl は公開されない（内部型が公開 trait impl として現れるのを避けるため）。`OnnxError` と同じ方針
 - `#[non_exhaustive]` のため `match` には `_` 腕が必要
-- Source: https://docs.rs/fandhe-ai/0.14.0/fandhe_ai/distributed/enum.DistributedError.html （0.14.0, 取得日 2026-11-14。シグネチャは `src/distributed/error.rs` を一次ソースとして確認）
+- Source: https://docs.rs/fandhe-ai/0.17.2/fandhe_ai/distributed/enum.DistributedError.html （0.17.2, 取得日 2026-12-10。シグネチャは `src/distributed/error.rs` を一次ソースとして確認）
 
 ## Related
 

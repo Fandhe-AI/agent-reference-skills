@@ -1,5 +1,5 @@
 ---
-source: https://raw.githubusercontent.com/Fandhe-AI/fandhe-ai/v0.14.0/crates/self-repair/src/cli.rs, https://raw.githubusercontent.com/Fandhe-AI/fandhe-ai/v0.14.0/docs/guardrail-self-repair-cli.md
+source: https://raw.githubusercontent.com/Fandhe-AI/fandhe-ai/v0.17.2/crates/self-repair/src/cli.rs, https://raw.githubusercontent.com/Fandhe-AI/fandhe-ai/v0.17.2/docs/guardrail-self-repair-cli.md
 ---
 
 # self-repair CLI
@@ -80,7 +80,7 @@ self-repair verify-log --log repair.jsonl
 - `--log` の値自体は UTF-8 検証されない（`std::env::args_os()` を使用し非 UTF-8 パスでもパニックしない）。UTF-8 検証はサブコマンド名・フラグ名のみに限定される
 - 引数パーサは clap ではなく自前実装（依存ポリシー上、subcommand・flag の解析に外部クレートを使わない方針）
 
-- Source: https://raw.githubusercontent.com/Fandhe-AI/fandhe-ai/v0.14.0/crates/self-repair/src/cli.rs（v0.14.0, 取得日 2026-11-14。`crates/self-repair/` と `docs/guardrail-self-repair-cli.md` は v0.11.0 から差分なし）
+- Source: https://raw.githubusercontent.com/Fandhe-AI/fandhe-ai/v0.17.2/crates/self-repair/src/cli.rs（v0.17.2, 取得日 2026-12-10。v0.14.0 → v0.17.2 で `crates/self-repair/` の `cli.rs`・`main.rs` はコメント以外の差分なし、`docs/guardrail-self-repair-cli.md` は spec 参照パスの書き換えのみ）
 
 ## Related
 

@@ -1,5 +1,5 @@
 ---
-source: https://docs.rs/fandhe-ai/0.14.0/fandhe_ai/interop/safetensors/index.html
+source: https://docs.rs/fandhe-ai/0.17.2/fandhe_ai/interop/safetensors/index.html
 ---
 
 # interop::safetensors（load / save safetensors F32 / typed）
@@ -43,6 +43,12 @@ pub fn save_safetensors_typed_to_bytes(
     tensors: &HashMap<String, SafetensorsTensor>,
     metadata: Option<HashMap<String, String>>,
 ) -> Result<Vec<u8>, SaveError>
+
+// パスを impl AsRef<Path> で受ける入口（&str / String / PathBuf / &Path。0.16.0 で追加）
+pub fn load_safetensors_f32_from_path(path: impl AsRef<Path>) -> Result<HashMap<String, Tensor<f32>>, LoadError>
+pub fn load_safetensors_typed_from_path(path: impl AsRef<Path>) -> Result<HashMap<String, SafetensorsTensor>, LoadError>
+pub fn save_safetensors_f32_to_path(path: impl AsRef<Path>, tensors: &HashMap<String, Tensor<f32>>) -> Result<(), SaveError>
+pub fn save_safetensors_typed_to_path(path: impl AsRef<Path>, tensors: &HashMap<String, SafetensorsTensor>) -> Result<(), SaveError>
 
 impl SafetensorsTensor {
     pub fn dtype(&self) -> SafetensorsDtype
@@ -127,6 +133,7 @@ match &back["b"] {
 - typed API: HF Hub の bf16 / f16 チェックポイントや f32 重み + i64 buffer の混在ファイルは既存の `*_f32` では `LoadError::UnsupportedDtype` で拒否される（不変）。`*_typed` は別名の入口で、f32 への昇格は明示 opt-in の `SafetensorsTensor::to_f32` のみ。`to_f32` は F32 恒等・F16 / BF16 は完全表現・F64 / I64 / I32 は丸め（非可逆）・BOOL は 0 / 1。`from_f32` は F16 / BF16 を最近接偶数丸め（範囲超過は ±inf）、BOOL は `v != 0.0`（NaN は true）
 - `half` は再エクスポートされない。`F16` / `BF16` variant を名指しする利用者は `half` クレートへ直接依存する。dtype 判定だけなら `SafetensorsTensor::dtype` で足りる
 - 検証順序（typed）: ヘッダ・レイアウト → dtype（要素幅の計算より前に fail-closed）→ checked な要素数積と長さ一致 → 変換（BOOL は同じループで 0 / 1 検査）→ `Tensor::new`。名前を昇順で走査するため、複数の不正があっても報告されるエラーは決定的
+- Migration (v0.14 → v0.17): `&str`・`String` のパスを渡せる `load_safetensors_f32_from_path` / `load_safetensors_typed_from_path` / `save_safetensors_f32_to_path` / `save_safetensors_typed_to_path` が追加された（crates.io では 0.16.0 から。`fandhe-ai = "0.15.0"` 以前では import できない）。既存の `&Path` 版は不変で、新しい 4 関数は `path.as_ref()` で委譲する薄い入口
 - Migration (v0.11 → v0.14): 0.11.0 の本ページは F32 専用の公開面だった。0.14.0 で上記 typed API（`SafetensorsDtype` / `SafetensorsTensor` / `load_/save_safetensors_typed(_from_bytes / _to_bytes)` / `require_keys_typed`）と `LoadError::InvalidBoolValue` が追加された。既存の `*_f32` は不変
 - クレートルート直下にも別実装の `LoadError` / `require_keys`（`onnx::interp` 用）があるが、ここで再エクスポートされるのは `st_load` / `st_save` 配下のもののみ。両者を混同しない
 - 暗黙アダプタなし: PyTorch `nn.Linear.weight`（`[out_features, in_features]`）等の転置・キーリネームは行わない。必要なら呼び出し側が `Tensor::transpose_2d` を明示的に呼ぶ
@@ -134,7 +141,7 @@ match &back["b"] {
 - 非 contiguous の（view）テンソルは `contiguous()` で論理 row-major に詰めてから書き出す
 - `save_npz` / `save_npy`（`interop::npy`）と異なり、`save_safetensors_f32` は一時ファイル + `rename` でクラッシュ時にも完全なファイルか元ファイルのいずれかのみが残る
 - 層構成のシリアライズ（`compat::save_model` / `compat::load_model`）は本モジュールの `save_safetensors_f32_to_bytes` / `load_safetensors_f32_from_bytes` を再利用する別 API。`model::ModelRegistry::save` / `load` もこのモジュールの safetensors 読み書きを使う
-- Source: https://docs.rs/fandhe-ai/0.14.0/fandhe_ai/interop/safetensors/index.html（0.14.0, 取得日 2026-11-14）。typed API の挙動はタグ v0.14.0 の `src/interop/safetensors.rs` rustdoc と `fandhe-ai-onnx-interop` 0.14.0 の `st_load.rs` / `st_save.rs`
+- Source: https://docs.rs/fandhe-ai/0.17.2/fandhe_ai/interop/safetensors/index.html（0.17.2, 取得日 2026-12-10）。typed API の挙動はタグ v0.17.2 の `src/interop/safetensors.rs` rustdoc と `fandhe-ai-onnx-interop` 0.17.2 の `st_load.rs` / `st_save.rs`
 
 ## Related
 

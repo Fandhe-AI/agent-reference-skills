@@ -1,12 +1,12 @@
 ---
-source: https://docs.rs/fandhe-ai-backend-metal/0.14.0/fandhe_ai_backend_metal/
+source: https://docs.rs/fandhe-ai-backend-metal/0.17.2/fandhe_ai_backend_metal/
 ---
 
 # backend-metal
 
 `tensor-core` の計算グラフノードを Metal カーネルとして実行する macOS 専用バックエンド。`wgpu` のような抽象層を経由せず `objc2-metal` を直接バインドする。
 
-- crate 名: `fandhe-ai-backend-metal`（docs.rs `fandhe-ai-backend-metal/0.14.0`）
+- crate 名: `fandhe-ai-backend-metal`（docs.rs `fandhe-ai-backend-metal/0.17.2`）
 - 依存: `fandhe-ai-tensor-core`, `half`, `objc2`, `objc2-foundation`, `objc2-metal`
 
 ## Signature / Usage
@@ -39,6 +39,15 @@ let ctx = MetalContext::new();
 | `linalg` / `linalg_model` / `linalg_kernel` | 0.11.0 → 0.14.0 で追加。GPU 線形代数（`solve` / `inv` / `det` / `cholesky` / `qr`）の内部 opt-in ゲート（`set_gpu_linalg_enabled` / `gpu_linalg_enabled`。既定 OFF で、OFF のときは `BackendError::Unsupported` を返し `Var` 側がホスト f64 参照実装へフォールバックする）・入力検証・ホスト後処理（`linalg`）、`shaders/linalg.metal` 4 カーネルの f32 ホスト逐語モデル（`linalg_model`）、MSL ソース保持・パイプライン構築・起動（`linalg_kernel`。`cfg(target_os = "macos")` 限定）。facade の `set_metal_gpu_linalg_enabled` / `metal_gpu_linalg_enabled`（macOS 限定）の実体 |
 | `paged_kv_model` / `relu_mask_model` | 0.11.0 → 0.14.0 で追加。デバイス常駐 KV の Metal 起動パラメータ計算・シェーダソース不変条件、`BackendOps::relu_backward_mask_device` の検証とカーネルのホストモデル。`objc2` 系 FFI に触れないため `cfg(target_os = "macos")` を付けず Linux でも単体テストが回る |
 
+0.17.2 の `lib.rs` の `pub mod` は 75（0.14.0 は 60）。0.14.0 → 0.17.2 で増えたのは、デバイス常駐の学習チェーン（`fit_on` の Metal 実装）向けの次の 15 モジュールで、`*_model` は GPU に触れない純関数モデルのため Linux でも単体テストが回る。
+
+| Module 群 | Description |
+| --- | --- |
+| `activation_chain` / `activation_device_model` / `activation_soft_model` | 常駐チェーンの活性化（Sigmoid・Tanh・GELU 誤差関数版）の起動 API と、検査・dispatch 計画、ホスト（Tape 参照）と bit 一致させる soft-f64 のホストモデル |
+| `conv_forward_model` / `conv_backward_model` / `gemm_batch_model` | Conv2d の forward / backward が積む dispatch 列の純関数モデルと、バッチ軸を grid の z に載せた 1 dispatch の GEMM（`gemm_tiled_strided_batched`）のホストモデル |
+| `embedding_device_model` / `embedding_backward_csr_model` / `layer_norm_device_model` / `max_pool_device_model` / `broadcast_elementwise_model` / `buffer_arg_model` | Embedding・LayerNorm・MaxPool2d の検査・dispatch 計画、Embedding backward の CSR 構築、二項要素演算の broadcast 起動計画、offset 付きバッファ結線の検査 |
+| `mha` / `mha_backward` / `mha_device_model` | MultiheadAttention の forward・backward の起動 API（`MetalMha` / `MetalMhaBackward`）と dispatch 計画 |
+
 GEMM は `gemm` モジュールの `SplitKFallbackReason` / `SplitKRoute` が加わっている。
 
 主要な型:
@@ -53,7 +62,7 @@ GEMM は `gemm` モジュールの `SplitKFallbackReason` / `SplitKRoute` が加
 
 ## Notes
 
-- Source: https://docs.rs/fandhe-ai-backend-metal/0.14.0/fandhe_ai_backend_metal/（0.14.0, 取得日 2026-11-14）
+- Source: https://docs.rs/fandhe-ai-backend-metal/0.17.2/fandhe_ai_backend_metal/（0.17.2, 取得日 2026-12-10）
 - 公式が非サポートと明言する内部 crate。アプリケーションからは `fandhe-ai` 公開 API を使う
 - MSL 言語仕様 / MPSGraph / MLX などの Apple Silicon GPU コンピュートスタック自体は apple-silicon スキルが担当。本ページは fandhe-ai の Rust バックエンド実装（`objc2` 経由の呼び出し構造）のみを扱う
 - `cfg(target_os = "macos")` を要求するのは `objc2` FFI バインディングを使うモジュールのみ。`pad` / `tile` は純粋関数のため macOS 以外の CI でもビルド・テスト可能

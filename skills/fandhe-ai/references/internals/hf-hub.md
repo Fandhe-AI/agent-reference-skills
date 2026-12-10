@@ -1,12 +1,12 @@
 ---
-source: https://docs.rs/fandhe-ai-hf-hub/0.14.0/fandhe_ai_hf_hub/
+source: https://docs.rs/fandhe-ai-hf-hub/0.17.2/fandhe_ai_hf_hub/
 ---
 
 # hf-hub
 
 Hugging Face Hub 連携の補助クレート。`repo_id`・revision の検証、branch / tag の commit sha への固定、指定 commit のファイル一覧取得を提供する。`fandhe-ai`（facade）の公開 API だけに依存し、facade は本クレートに依存しない（依存方向は hf-hub → facade の一方向）。
 
-- crate 名: `fandhe-ai-hf-hub`（docs.rs `fandhe-ai-hf-hub/0.14.0`）。0.14.0 で crates.io に公開。**第三者の `hf-hub` クレートとは無関係**（取り違えに注意）
+- crate 名: `fandhe-ai-hf-hub`（docs.rs `fandhe-ai-hf-hub/0.17.2`）。0.14.0 で crates.io に公開。**第三者の `hf-hub` クレートとは無関係**（取り違えに注意）
 - 版は facade と lockstep。依存は `fandhe-ai`・`serde`・`serde_json` と、`cfg(unix)` 限定の `ureq`（`native-tls` + `vendored`）
 - 本カテゴリの他クレートと異なり、`docs/compat-api-scope.md` §0 の限定例外として公開面（`tests/api_surface.rs` の `EXPECTED_LIB_PUBLIC`）に限りサポート対象。ただし facade の安定性保証の外にある
 
@@ -60,8 +60,8 @@ Ok(())
 - `RepoFile::path` はサーバ由来の文字列。絶対パス・`..`・`.`・空セグメント・`\`・制御文字・不可視の書式文字は拒否済みだが、ファイルシステムのパスへ直結する前に呼び出し側でも保存先の固定・衝突確認を行う
 - bf16 / f16 のチェックポイントも取得自体は成功しうるが、`ModelRegistry::load` は F32 限定契約のため読込時に fail-closed になる。dtype 混在の読込は facade の `interop::safetensors::load_safetensors_typed` を使う
 - 実通信テストは `src/live_tests.rs`（全件 `#[ignore]`・公開 repo のみ）。通常 CI は外部通信しない
-- README・ワークスペース `Cargo.toml`（v0.14.0 タグ）は「0.14.0 で公開予定」と書いたままだが、crates.io に 0.14.0 が存在するため公開済みを正とする
-- Source: https://docs.rs/fandhe-ai-hf-hub/0.14.0/fandhe_ai_hf_hub/（0.14.0, 取得日 2026-11-14）。設計の正本は `docs/hf-hub-integration-design.md`（https://raw.githubusercontent.com/Fandhe-AI/fandhe-ai/v0.14.0/docs/hf-hub-integration-design.md、§9・§10）
+- v0.14.0 タグの README・ワークスペース `Cargo.toml` は「0.14.0 で公開予定」と書いたままだったが、v0.17.2 の README は「v0.14.0 で crates.io へ初回公開」と改められ、crates.io にも 0.14.0 以降が存在する（公開済み）
+- Source: https://docs.rs/fandhe-ai-hf-hub/0.17.2/fandhe_ai_hf_hub/（0.17.2, 取得日 2026-12-10）。設計の正本は `docs/hf-hub-integration-design.md`（https://raw.githubusercontent.com/Fandhe-AI/fandhe-ai/v0.17.2/docs/hf-hub-integration-design.md、§9・§10）
 
 ## Related
 

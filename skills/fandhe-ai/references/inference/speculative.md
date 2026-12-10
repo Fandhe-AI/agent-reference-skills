@@ -1,5 +1,5 @@
 ---
-source: https://docs.rs/fandhe-ai/0.14.0/fandhe_ai/inference/fn.generate_speculative.html
+source: https://docs.rs/fandhe-ai/0.17.2/fandhe_ai/inference/fn.generate_speculative.html
 ---
 
 # inference::generate_speculative / SpeculativeConfig
@@ -143,7 +143,7 @@ where
 - Migration (v0.11 → v0.14): 0.11.0 の本ページは Greedy 限定（Greedy 以外は `Err`）で、facade の公開面だけでは `caches` を進めるモデルを組めず fail-closed 契約のみを示していた。0.14.0 は TopK / Temperature を受け付け、`Tape::stateful_attention_forward_with_cache` で KV 付きモデルを組める
 - 乱数は独立した `Generator`（xorshift64*）のみで非暗号。生成 token をセキュリティ用途に使わないこと。
 - AutoregressiveModel を実装したローカルモデル上の処理であり、LLM API（openai-api-core / anthropic-api-core / hermes-agent）とは無関係。
-- Source: https://docs.rs/fandhe-ai/0.14.0/fandhe_ai/inference/fn.generate_speculative.html（0.14.0, 取得日 2026-11-14）。成功例と契約文はタグ v0.14.0 の `src/inference/mod.rs` rustdoc と `fandhe-ai-autodiff` 0.14.0 の `generate/speculative.rs`
+- Source: https://docs.rs/fandhe-ai/0.17.2/fandhe_ai/inference/fn.generate_speculative.html（0.17.2, 取得日 2026-12-10）。成功例と契約文はタグ v0.17.2 の `src/inference/mod.rs` rustdoc と `fandhe-ai-autodiff` 0.17.2 の `generate/speculative.rs`
 
 ## Related
 

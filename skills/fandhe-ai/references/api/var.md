@@ -1,5 +1,5 @@
 ---
-source: https://docs.rs/fandhe-ai/0.14.0/fandhe_ai/struct.Var.html
+source: https://docs.rs/fandhe-ai/0.17.2/fandhe_ai/struct.Var.html
 ---
 
 # Var
@@ -71,7 +71,7 @@ let loss = output.mse_loss(&target_var)?;
 - elementwise 演算は materialize 境界まで計算を遅延する。fan-in の事前 materialize やチェイン長上限による自己 materialize が自動的に働く
 - `unwrap()` / `panic!()` ではなく `Result` を明示的に使うのがライブラリの規約
 - 系統別の分類は `autodiff` クレートの `*_ops.rs` ファイル単位に対応する（0.14.0 の `autodiff` クレート `var.rs` は字下げ 4 の `pub fn` を 286 個持ち、docs.rs の inherent メソッド数と一致する。0.11.0 は 273 個）
-- Source: https://docs.rs/fandhe-ai/0.14.0/fandhe_ai/struct.Var.html（0.14.0, 取得日 2026-11-14。docs.rs の inherent メソッド数 273 → 286 を確認）
+- Source: https://docs.rs/fandhe-ai/0.17.2/fandhe_ai/struct.Var.html（0.17.2, 取得日 2026-12-10。docs.rs の inherent メソッド数 273 → 286 を確認）
 
 ## Related
 

@@ -1,5 +1,5 @@
 ---
-source: https://docs.rs/fandhe-ai/0.14.0/fandhe_ai/models/struct.ResNet.html
+source: https://docs.rs/fandhe-ai/0.17.2/fandhe_ai/models/struct.ResNet.html
 ---
 
 # ResNet / ResNetBlock
@@ -66,7 +66,7 @@ impl ResNetBlock {
 - 入力は `[N, 3, H, W]` のみ。それ以外の shape は `forward` / `train_step` が `AutodiffError::InvalidArgument` を返す
 - 保存・読み込み経路を持たず（`compat::save_model` / `load_model` の対象外）、`nn::Module` も実装しない
 - `train_step` が使う損失（mean cross-entropy）などのヘルパー（`train_support`）は非公開で、公開面に出るのはここに挙げたメソッドだけ。`Reduction` は再エクスポートされていないため、損失は `Var::gather` で正解クラスの log-probability を選ぶ方式で計算される
-- Source: https://docs.rs/fandhe-ai/0.14.0/fandhe_ai/models/struct.ResNet.html （0.14.0, 取得日 2026-11-14。シグネチャは `src/models/resnet.rs` / `train_support.rs` を一次ソースとして確認）
+- Source: https://docs.rs/fandhe-ai/0.17.2/fandhe_ai/models/struct.ResNet.html （0.17.2, 取得日 2026-12-10。シグネチャは `src/models/resnet.rs` / `train_support.rs` を一次ソースとして確認）
 
 ## Related
 

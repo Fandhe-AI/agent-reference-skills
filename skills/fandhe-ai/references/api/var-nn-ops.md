@@ -1,5 +1,5 @@
 ---
-source: https://docs.rs/fandhe-ai/0.14.0/fandhe_ai/struct.Var.html
+source: https://docs.rs/fandhe-ai/0.17.2/fandhe_ai/struct.Var.html
 ---
 
 # Var: conv / pool / norm / dropout / attention
@@ -107,7 +107,7 @@ RNN セル（`GateParams` は `PyTorch` のパラメータ順 `weight_ih, weight
 - `max_pool2d` / `avg_pool2d` の `ceil_mode = true` は v1 では未対応
 - `pixel_shuffle` / `dropout2d` / `alpha_dropout` / `embedding_bag` / `conv_transpose1d` / `conv3d` などは `nn` 側の層型と共有する forward への 1 行委譲。層型は `nn` カテゴリ（Module）を参照
 - `max_pool*` / `adaptive_max_pool3d` / `fractional_max_pool*` が返す `index` は `max_unpool*` にそのまま渡せる。`compat::FunctionalBuilder` では `max_pool*_with_indices` / `max_unpool*`（`compat-functional.md`）が同じ役割を持つ
-- Source: https://docs.rs/fandhe-ai/0.14.0/fandhe_ai/struct.Var.html（0.14.0, 取得日 2026-11-14。`adaptive_avg_pool3d` / `adaptive_max_pool3d` / `fractional_max_pool2d` / `fractional_max_pool3d` / `lp_pool1d` / `lp_pool2d` / `lp_pool3d` / `channel_shuffle` / `bilinear` / `cosine_similarity` / `pairwise_distance` の追加を確認）
+- Source: https://docs.rs/fandhe-ai/0.17.2/fandhe_ai/struct.Var.html（0.17.2, 取得日 2026-12-10。`adaptive_avg_pool3d` / `adaptive_max_pool3d` / `fractional_max_pool2d` / `fractional_max_pool3d` / `lp_pool1d` / `lp_pool2d` / `lp_pool3d` / `channel_shuffle` / `bilinear` / `cosine_similarity` / `pairwise_distance` の追加を確認）
 - `scaled_dot_product_attention` の対象外: `dropout_p`、`enable_gqa`、attention weights の返却、f16 / bf16（既存カーネルの合成のみで実装され、新規 `Op` / `BackendOps` メソッドは追加されていない）
 
 ## Related

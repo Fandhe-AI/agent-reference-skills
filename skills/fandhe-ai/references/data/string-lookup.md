@@ -1,5 +1,5 @@
 ---
-source: https://docs.rs/fandhe-ai/0.14.0/fandhe_ai/text/struct.StringLookup.html
+source: https://docs.rs/fandhe-ai/0.17.2/fandhe_ai/text/struct.StringLookup.html
 ---
 
 # text::StringLookup / StringLookupConfig（分割済みトークンの語彙 lookup）
@@ -68,7 +68,7 @@ impl StringLookup {
 - `num_oov_indices`・`mask_token`・`oov_token`・語彙ファイルは対象外
 - `adapt` は語彙 1 件のバイト数を検査しないので、結果を既定の `TextLimits` の `from_vocabulary` へ渡すと読み戻せない場合がある
 - 範囲外 id で panic しない。エラーと `Debug` は入力文字列・語彙の全文を持たない（`Debug` は設定と語彙の件数のみ）
-- Source: https://docs.rs/fandhe-ai/0.14.0/fandhe_ai/text/struct.StringLookup.html（0.14.0, 取得日 2026-11-14）。契約・検査順はタグ v0.14.0 の `src/text/lookup.rs` rustdoc
+- Source: https://docs.rs/fandhe-ai/0.17.2/fandhe_ai/text/struct.StringLookup.html（0.17.2, 取得日 2026-12-10）。契約・検査順はタグ v0.17.2 の `src/text/lookup.rs` rustdoc
 
 ## Related
 
