@@ -49,7 +49,7 @@ agent-sdk update
 - 0.7.0 `New` includes `teamsChannel()` from `@grok/agent-sdk/channels/teams`, `ctx.steer(message, { deliveryId })`, `ReminderHostApi.fireNow(id)`, `ReminderHostApi.createRequest(input)`, `Extension.namespace`, and an optional `agentId` on `launchCloudAgent`.
 - Source: https://docs.grok.com/build/agents-window/agent-sdk/changelog (retrieved 2026-12-07; 0.7.3 to 0.7.7 added 2026-12-10)
 
-### Releases 0.7.3 to 0.7.7 (verbatim)
+The sections below are the verbatim releases 0.7.3 to 0.7.7.
 
 ### 0.7.7 (2026-12-03)
 
@@ -59,7 +59,7 @@ agent-sdk update
 
 #### New
 
-- `getClient()` from `@grok/agent-sdk` (`CursorClient` and `CursorClientOptions`) creates an authenticated Grok Build API client with `fetch()` and `token()`. On Grok Build hosting, `getClient()` and built-in host features use the bound Grok Build API key, or exchange the deployment OIDC token for a short-lived bearer token when no key is bound or pod tokens are enabled for the deployment. Locally, `getClient()` reads `options.apiKey`, `CURSOR_API_KEY`, `CURSOR_API_KEY_FILE` (including symlinks), `CURSOR_SERVICE_ACCOUNT_KEY`, or `agent-sdk login` credentials. See [Workload identity](/build/agents-window/agent-sdk/guides/workload-identity).
+- `getClient()` from `@grok/agent-sdk` (`CursorClient` and `CursorClientOptions`) creates an authenticated Grok Build API client with `fetch()` and `token()`. On Grok Build hosting, `getClient()` and built-in host features use the bound Grok Build API key, or exchange the deployment OIDC token for a short-lived bearer token when no key is bound or pod tokens are enabled for the deployment. Locally, `getClient()` reads `options.apiKey`, `CURSOR_API_KEY`, `CURSOR_API_KEY_FILE` (including symlinks), `CURSOR_SERVICE_ACCOUNT_KEY`, or `agent-sdk login` credentials. See [Workload identity](https://docs.grok.com/build/agents-window/agent-sdk/guides/workload-identity).
 - `@grok/agent-sdk/extensions/cursor-cloud-agents` exports `cancelCloudAgent(ctx, agentId)` to cancel a running cloud agent from tool, hook, or channel code.
 
 #### Fixes
@@ -133,7 +133,7 @@ agent-sdk update
 - In Teams, handlers receive message text without the comma or colon that follows a leading bot mention, so `@Bot, hello` and `@Bot: hello` both arrive as `hello`.
 - On Grok Build hosting, a healthy Teams agent's session run logs no longer start with a false `idle: set TEAMS_APP_ID, TEAMS_APP_PASSWORD, and TEAMS_TENANT_ID` warning. An activity that arrives without credentials still gets HTTP 503 and a warning.
 - Long conversations no longer slow down the end of each turn. The SDK lists a conversation's saved checkpoints in one call instead of 50 at a time.
-- The [Deployment](/build/agents-window/agent-sdk/deployment#how-egress-works) page now says the team egress allowlist applies to the three Microsoft Teams hosts, as the [Teams](/build/agents-window/agent-sdk/guides/teams#deploy) guide does. A team that restricts egress must add all three.
+- The [Deployment](https://docs.grok.com/build/agents-window/agent-sdk/deployment#how-egress-works) page now says the team egress allowlist applies to the three Microsoft Teams hosts, as the [Teams](https://docs.grok.com/build/agents-window/agent-sdk/guides/teams#deploy) guide does. A team that restricts egress must add all three.
 
 ### 0.7.3 (2026-11-24)
 
@@ -145,7 +145,7 @@ agent-sdk update
 #### New
 
 - Bitbucket Cloud and Data Center support landed (breaking change: Bitbucket and GitLab clients and handles now require `transport`).
-- `AGENT_SDK_OTEL_SEMCONV` adds OpenTelemetry GenAI semantic convention trace formats, with opt-in message capture via `OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT` (see [OpenTelemetry](/build/agents-window/agent-sdk/guides/opentelemetry#trace-format)).
+- `AGENT_SDK_OTEL_SEMCONV` adds OpenTelemetry GenAI semantic convention trace formats, with opt-in message capture via `OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT` (see [OpenTelemetry](https://docs.grok.com/build/agents-window/agent-sdk/guides/opentelemetry#trace-format)).
 - Direct HTTP MCP servers support URL-mode elicitation in Slack and the playground, showing a private sign-in link and retrying after sign-in.
 - `SlackMessage.actionToken` exposes Slack's `action_token` on inbound `app_mention` and `message` events.
 
