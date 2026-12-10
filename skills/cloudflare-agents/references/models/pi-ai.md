@@ -152,7 +152,7 @@ Same options as the AI SDK provider: `id`, `skipCache`, `cacheTtl`, `cacheKey`, 
 - Fallback: tried in order only before any output; the answer has a `cloudflare-fallback` diagnostic and `message.model` names the answering model. Failed requests produce a `cloudflare-error` diagnostic (`status`, `code`, `logId`); gateway failures become `CloudflareAIError`.
 - Account-id mode needs a token with **Workers AI Read** and **AI Gateway Run**; it is sent only to the AI Gateway REST API and `gateway.ai.cloudflare.com`. Keep it a secret. Third-party models use Unified Billing or a key stored on the gateway; the Worker holds no provider key. `flux-1-schnell` drops `width`, `height`, `seed`, `guidance`, `negativePrompt` (listed in `cloudflare-compat`). The FLUX.2 models (`@cf/black-forest-labs/flux-2-klein-9b`, `flux-2-klein-4b`, `flux-2-dev`) take `width`, `height`, `seed`, `guidance` (`steps` on `flux-2-dev` only) and up to four reference image input parts, as multipart form data sent straight to Workers AI (gateway options do not apply). Image sizes are in pixels; Pi AI's `aspectRatio` and `size` options have no Workers AI equivalent and are dropped (listed in `cloudflare-compat`).
 - Pi AI is the third-party `earendil-works/pi` library; Pi harness: [pi.md](../harnesses/pi.md). Workers AI / AI Gateway products are in the cloudflare-ai skill (workers-ai; https://developers.cloudflare.com/workers-ai/).
-- Source: https://developers.cloudflare.com/agents/models/models/pi-ai/ (cloudflare-docs commit 9849621, retrieved 2026-12-09)
+- Source: https://developers.cloudflare.com/agents/models/pi-ai/ (cloudflare-docs commit 9849621, retrieved 2026-12-09)
 
 ## Related
 

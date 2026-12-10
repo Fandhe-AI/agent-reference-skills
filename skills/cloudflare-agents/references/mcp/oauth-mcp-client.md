@@ -183,9 +183,9 @@ export class MyAgent extends Agent<Env> {
 }
 ```
 
-Call it from a **Reconnect** button, and open the new authorization link when the server needs one:
+Call it from a **Reconnect** button; when the server needs authorization, `onMcpUpdate` delivers its `auth_url` and the Authorize button opens it:
 
-Adapted (not in the official docs): the initial state includes `resourceTemplates`, which `MCPServersState` requires, and the agent `name` is the signed-in user's id to match the routing check above.
+Adapted (not in the official docs): the initial state includes `resourceTemplates`, which `MCPServersState` requires, the agent `name` is the signed-in user's id to match the routing check above, and the authorization link opens from an Authorize button on the `authenticating` state instead of `window.open()` after the awaited call (browsers can block a popup opened after an async call).
 
 ```tsx
 import { useAgent } from "agents/react";
@@ -209,9 +209,7 @@ function App({ userId }: { userId: string }) {
 	});
 
 	const handleReconnect = async (serverId: string) => {
-		const result = await agent.stub.reconnectServer(serverId);
-		if (result.state === "authenticating")
-			window.open(result.authUrl, "_blank");
+		await agent.stub.reconnectServer(serverId);
 	};
 
 	return (
@@ -219,6 +217,11 @@ function App({ userId }: { userId: string }) {
 			{Object.entries(mcpState.servers).map(([id, server]) => (
 				<div key={id}>
 					<strong>{server.name}</strong>: {server.state}
+					{server.state === "authenticating" && server.auth_url && (
+						<button onClick={() => window.open(server.auth_url, "_blank")}>
+							Authorize
+						</button>
+					)}
 					{server.state === "failed" && (
 						<div>
 							{server.error && <p className="error">{server.error}</p>}
@@ -241,7 +244,7 @@ function App({ userId }: { userId: string }) {
 - Authorize again during a session: a `ready` server can need authorization again (a tool call needs a scope the grant lacks, or a token refresh fails); the request throws `MCPAuthorizationRequiredError`, the server moves to `authenticating`, and `onMcpUpdate` delivers its new `auth_url`, so the Authorize button shows again (see the MCP Client API page).
 - Corrected from the official docs: the source destructures `const { id, authUrl } = await this.addMcpServer(...)`, but only the `state: "authenticating"` member of the returned union has `authUrl`, so TypeScript rejects it; the fence narrows on `result.state` as in the [MCP Client API](./client-api.md). The source's React initial state also omits `resourceTemplates`, which `MCPServersState` requires.
 - Adapted from the official docs: the source routes with `routeAgentRequest(request, env, { cors: true })` and no checks, so any caller could connect, list, or disconnect MCP servers on any instance, and `/disconnect` casts an unvalidated JSON body. The fence adds the routing-authentication hooks with a placeholder `authenticate()` that rejects every request until you implement verification, binds the instance name to the authenticated user id (the React client passes that id as `name`), and returns `400` for a malformed body.
-- Adapted from the official docs: the reconnect React sample's `name` is the signed-in user's id, and the callable `reconnectServer` is reached through the routed agent connection, so it is covered by the `onBeforeConnect` / `onBeforeRequest` checks above; do not expose `reconnectMcpServer(id)` to unauthenticated callers. (The earlier source retry sample used unauthenticated `/disconnect` and `/connect` endpoints and was removed upstream; any endpoint that adds a server from a caller-supplied URL must still authenticate and allowlist server URLs, see [Connect to an MCP server](./connect-mcp-client.md).)
+- Adapted from the official docs: the reconnect sample opens the authorization link from an Authorize button (shown for `authenticating` servers with `auth_url`) rather than calling `window.open()` after the awaited `reconnectServer()`, which popup blockers can block. The reconnect React sample's `name` is the signed-in user's id, and the callable `reconnectServer` is reached through the routed agent connection, so it is covered by the `onBeforeConnect` / `onBeforeRequest` checks above; do not expose `reconnectMcpServer(id)` to unauthenticated callers. (The earlier source retry sample used unauthenticated `/disconnect` and `/connect` endpoints and was removed upstream; any endpoint that adds a server from a caller-supplied URL must still authenticate and allowlist server URLs, see [Connect to an MCP server](./connect-mcp-client.md).)
 - Adapted from the official docs: the source's `{ cors: true }` is dropped. It sends `Access-Control-Allow-Origin: *` on every matched response, which lets any site call these endpoints from a browser and cannot carry the session cookie the OAuth callback relies on. Serve the client from the same origin, or pass explicit CORS headers for one trusted origin (routing-options reference).
 - The OAuth callback (`/agents/<agent>/<name>/callback` by default) also passes through `onBeforeRequest`. It is a top-level browser redirect that carries no `Authorization` header, so `authenticate()` must recognize the browser session there (for example a session cookie), or the connection never leaves `authenticating`.
 - Never log OAuth tokens or the callback's `code`/`state`. Tokens are stored in the Agent's SQLite storage. PKCE and `state` validation are handled by the built-in provider.

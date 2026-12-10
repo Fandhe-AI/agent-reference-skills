@@ -150,6 +150,8 @@ try {
 }
 ```
 
+Adapted (not in the official docs): the example logs only the origin and path of the navigated URL; the official example logs `params.frame.url` although its own comment says to redact it (query strings and fragments can carry OAuth codes or tokens).
+
 Run your own code on each tab the model works in with the experimental `hostObserver` option of the `Browser` constructor (not `browserRun()`):
 
 ```ts
@@ -168,9 +170,10 @@ export class BrowserAssistant extends DurableObject<Env> {
 				if (!params.canceled) failed++;
 			});
 			tab.on("Page.frameNavigated", ({ params }) => {
-				// The main frame only. The URL can carry tokens: redact it before you log it.
+				// The main frame only. The URL can carry tokens: log the origin and path only.
 				if (!params.frame.parentId) {
-					console.log(tab.scope, "navigated to", params.frame.url);
+					const { origin, pathname } = new URL(params.frame.url);
+					console.log(tab.scope, "navigated to", origin + pathname);
 				}
 			});
 			await Promise.all([tab.send("Network.enable"), tab.send("Page.enable")]);
@@ -216,6 +219,7 @@ Application-side APIs (Agents SDK v0.35.0 or later):
 
 ## Notes
 
+- Source inconsistency: the official `hostObserver` example logs `params.frame.url` while its comment says the URL can carry tokens and to redact it before logging; the fence logs only `origin + pathname` (see the Adapted line above it).
 - Corrected from the official docs: the Worker calls `ask()` on the stub over native Durable Object RPC, which bypasses `fetch()` and does not start the Lifecycle, so after a cold start or eviction the harness could be used before its `onStart()` ran; `ask()` now begins with `await this.lifecycle.start()` (see the runtime lifecycle reference).
 - Isolation: the model's code runs in a new Dynamic Worker for each call with no network access (`fetch()` and `connect()` blocked); `browser` is its only way out. The browser itself runs outside your Durable Object.
 - Results are cut to about 24,000 characters, console output to 100 lines; a screenshot is at most 1 MB (use a viewport screenshot or JPEG for long pages). `sessionId: "active"` addresses the scope's active tab; `Browser.*` and `Target.*` commands take no `sessionId`.
