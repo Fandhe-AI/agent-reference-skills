@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud deployment-manager deployments cancel-preview
 
+Adapted (not in the official docs): in this help text, the `cancel-preview` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`DEPLOYMENT_NAME_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud deployment-manager deployments cancel-preview - cancel a pending or
@@ -26,18 +28,21 @@ DESCRIPTION
 EXAMPLES
     To cancel a running operation on a deployment, run:
 
-        $ gcloud deployment-manager deployments cancel-preview my-deployment
+        $ gcloud deployment-manager deployments cancel-preview DEPLOYMENT_NAME_ID \
+            --project=PROJECT_ID
 
     To issue a cancel preview command without waiting for the operation to
     complete, run:
 
         $ gcloud deployment-manager deployments cancel-preview \
-            my-deployment --async
+            DEPLOYMENT_NAME_ID --async \
+            --project=PROJECT_ID
 
     To cancel a preview command providing a fingerprint:
 
         $ gcloud deployment-manager deployments cancel-preview \
-            my-deployment --fingerprint=deployment-fingerprint
+            DEPLOYMENT_NAME_ID --fingerprint=deployment-fingerprint \
+            --project=PROJECT_ID
 
     When a deployment preview is cancelled, the deployment itself is not
     deleted.
@@ -78,6 +83,8 @@ NOTES
 
 ### gcloud deployment-manager deployments create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud deployment-manager deployments create - create a deployment
@@ -97,24 +104,28 @@ EXAMPLES
     To create a new deployment from a top-level YAML file, run:
 
         $ gcloud deployment-manager deployments create my-deployment \
-            --config=config.yaml --description="My deployment"
+            --config=config.yaml --description="My deployment" \
+            --project=PROJECT_ID
 
     To create a new deployment from a top-level template file, run:
 
         $ gcloud deployment-manager deployments create my-deployment \
             --template=template.{jinja|py} \
-            --properties="string-key:'string-value',integer-key:12345"
+            --properties="string-key:'string-value',integer-key:12345" \
+            --project=PROJECT_ID
 
     To create a new deployment directly from a composite type, run:
 
         $ gcloud deployment-manager deployments create my-deployment \
             --composite-type=<project-id>/composite:<type-name> \
-            --properties="string-key:'string-value',integer-key:12345"
+            --properties="string-key:'string-value',integer-key:12345" \
+            --project=PROJECT_ID
 
     To preview a deployment without actually creating resources, run:
 
         $ gcloud deployment-manager deployments create my-new-deployment \
-            --config=config.yaml --preview
+            --config=config.yaml --preview \
+            --project=PROJECT_ID
 
     To instantiate a deployment that has been previewed, issue an update
     command for that deployment without specifying a config file.
@@ -193,14 +204,18 @@ Adapted (not in the official docs): runnable form of the example(s) above: the c
 ```bash
 gcloud deployment-manager deployments create my-deployment \
     --template=template.jinja \
-    --properties="string-key:'string-value',integer-key:12345"
+    --properties="string-key:'string-value',integer-key:12345" \
+    --project=PROJECT_ID
 
 gcloud deployment-manager deployments create my-deployment \
     --composite-type=PROJECT_ID/composite:TYPE_NAME \
-    --properties="string-key:'string-value',integer-key:12345"
+    --properties="string-key:'string-value',integer-key:12345" \
+    --project=PROJECT_ID
 ```
 
 ### gcloud deployment-manager deployments delete
+
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`DEPLOYMENT_NAME_ID`); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -218,21 +233,25 @@ DESCRIPTION
 EXAMPLES
     To delete a deployment, run:
 
-        $ gcloud deployment-manager deployments delete my-deployment
+        $ gcloud deployment-manager deployments delete DEPLOYMENT_NAME_ID \
+            --project=PROJECT_ID
 
     To issue a delete command without waiting for the operation to complete,
     run:
 
-        $ gcloud deployment-manager deployments delete my-deployment --async
+        $ gcloud deployment-manager deployments delete DEPLOYMENT_NAME_ID --async \
+            --project=PROJECT_ID
 
     To delete several deployments, run:
 
-        $ gcloud deployment-manager deployments delete my-deployment-one \
-            my-deployment-two my-deployment-three
+        $ gcloud deployment-manager deployments delete DEPLOYMENT_NAME_ID \
+            my-deployment-two my-deployment-three \
+            --project=PROJECT_ID
 
     To disable the confirmation prompt on delete, run:
 
-        $ gcloud deployment-manager deployments delete my-deployment -q
+        $ gcloud deployment-manager deployments delete DEPLOYMENT_NAME_ID -q \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      DEPLOYMENT_NAME [DEPLOYMENT_NAME ...]
@@ -267,6 +286,8 @@ NOTES
 
 ### gcloud deployment-manager deployments describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`DEPLOYMENT_NAME_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud deployment-manager deployments describe - provide information about
@@ -282,7 +303,8 @@ DESCRIPTION
 EXAMPLES
     To display information about a deployment, run:
 
-        $ gcloud deployment-manager deployments describe my-deployment
+        $ gcloud deployment-manager deployments describe DEPLOYMENT_NAME_ID \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      DEPLOYMENT_NAME
@@ -383,6 +405,8 @@ NOTES
 
 ### gcloud deployment-manager deployments stop
 
+Adapted (not in the official docs): in this help text, the `stop` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`DEPLOYMENT_NAME_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud deployment-manager deployments stop - stop a pending or running
@@ -399,16 +423,19 @@ DESCRIPTION
 EXAMPLES
     To stop a running operation on a deployment, run:
 
-        $ gcloud deployment-manager deployments stop my-deployment
+        $ gcloud deployment-manager deployments stop DEPLOYMENT_NAME_ID \
+            --project=PROJECT_ID
 
     To issue a stop command without waiting for the operation to complete, run:
 
-        $ gcloud deployment-manager deployments stop my-deployment --async
+        $ gcloud deployment-manager deployments stop DEPLOYMENT_NAME_ID --async \
+            --project=PROJECT_ID
 
     To stop a running operation on a deployment providing a fingerprint, run:
 
-        $ gcloud deployment-manager deployments stop my-deployment \
-            --fingerprint=deployment-fingerprint
+        $ gcloud deployment-manager deployments stop DEPLOYMENT_NAME_ID \
+            --fingerprint=deployment-fingerprint \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      DEPLOYMENT_NAME
@@ -446,6 +473,8 @@ NOTES
 
 ### gcloud deployment-manager deployments update
 
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`DEPLOYMENT_NAME_ID`); the `update` example adds a field to change (`--description=DESCRIPTION`) (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud deployment-manager deployments update - update a deployment based on
@@ -469,48 +498,56 @@ DESCRIPTION
 EXAMPLES
     To update an existing deployment with a new config YAML file, run:
 
-        $ gcloud deployment-manager deployments update my-deployment \
-            --config=new_config.yaml
+        $ gcloud deployment-manager deployments update DEPLOYMENT_NAME_ID \
+            --config=new_config.yaml \
+            --project=PROJECT_ID
 
     To update an existing deployment with a new config template file, run:
 
-        $ gcloud deployment-manager deployments update my-deployment \
-            --template=new_config.{jinja|py}
+        $ gcloud deployment-manager deployments update DEPLOYMENT_NAME_ID \
+            --template=new_config.{jinja|py} \
+            --project=PROJECT_ID
 
     To update an existing deployment with a composite type as a new config,
     run:
 
-        $ gcloud deployment-manager deployments update my-deployment \
-            --composite-type=<project-id>/composite:<new-config>
+        $ gcloud deployment-manager deployments update DEPLOYMENT_NAME_ID \
+            --composite-type=<project-id>/composite:<new-config> \
+            --project=PROJECT_ID
 
     To preview an update to an existing deployment without actually modifying
     the resources, run:
 
-        $ gcloud deployment-manager deployments update my-deployment \
-            --config=new_config.yaml --preview
+        $ gcloud deployment-manager deployments update DEPLOYMENT_NAME_ID \
+            --config=new_config.yaml --preview \
+            --project=PROJECT_ID
 
     To apply an update that has been previewed, provide the name of the
     previewed deployment, and no config file:
 
-        $ gcloud deployment-manager deployments update my-deployment
+        $ gcloud deployment-manager deployments update DEPLOYMENT_NAME_ID \
+            --project=PROJECT_ID --description=DESCRIPTION
 
     To specify different create, update, or delete policies, include any subset
     of the following flags:
 
-        $ gcloud deployment-manager deployments update my-deployment \
+        $ gcloud deployment-manager deployments update DEPLOYMENT_NAME_ID \
             --config=new_config.yaml --create-policy=acquire \
-            --delete-policy=abandon
+            --delete-policy=abandon \
+            --project=PROJECT_ID
 
     To perform an update without waiting for the operation to complete, run:
 
-        $ gcloud deployment-manager deployments update my-deployment \
-            --config=new_config.yaml --async
+        $ gcloud deployment-manager deployments update DEPLOYMENT_NAME_ID \
+            --config=new_config.yaml --async \
+            --project=PROJECT_ID
 
     To update an existing deployment with a new config file and a fingerprint,
     run:
 
-        $ gcloud deployment-manager deployments update my-deployment \
-            --config=new_config.yaml --fingerprint=deployment-fingerprint
+        $ gcloud deployment-manager deployments update DEPLOYMENT_NAME_ID \
+            --config=new_config.yaml --fingerprint=deployment-fingerprint \
+            --project=PROJECT_ID
 
     Either the --config, --template, or --composite-type flag is required
     unless launching an already-previewed update to a deployment. If you want
@@ -608,11 +645,13 @@ NOTES
 Adapted (not in the official docs): runnable form of the example(s) above: the corrections listed in Notes are applied.
 
 ```bash
-gcloud deployment-manager deployments update my-deployment \
-    --template=new_config.jinja
+gcloud deployment-manager deployments update DEPLOYMENT_NAME_ID \
+    --template=new_config.jinja \
+    --project=PROJECT_ID
 
-gcloud deployment-manager deployments update my-deployment \
-    --composite-type=PROJECT_ID/composite:NEW_CONFIG
+gcloud deployment-manager deployments update DEPLOYMENT_NAME_ID \
+    --composite-type=PROJECT_ID/composite:NEW_CONFIG \
+    --project=PROJECT_ID
 ```
 
 ### gcloud beta deployment-manager deployments cancel-preview
@@ -810,14 +849,62 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud deployment-manager deployments cancel-preview` | `DEPLOYMENT_NAME` | POSITIONAL ARGUMENTS | Deployment name. |
+| `gcloud deployment-manager deployments cancel-preview` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud deployment-manager deployments cancel-preview` | `--fingerprint=FINGERPRINT` | FLAGS | The fingerprint to use in requests to modify a deployment. |
+| `gcloud deployment-manager deployments create` | `DEPLOYMENT_NAME` | POSITIONAL ARGUMENTS | Deployment name. |
+| `gcloud deployment-manager deployments create` | `--composite-type=COMPOSITE_TYPE` | REQUIRED FLAGS | Name of a composite type to deploy. |
+| `gcloud deployment-manager deployments create` | `--config=CONFIG` | REQUIRED FLAGS | Filename of a top-level yaml config that specifies resources to deploy. |
+| `gcloud deployment-manager deployments create` | `--template=TEMPLATE` | REQUIRED FLAGS | Filename of a top-level jinja or python config template. |
+| `gcloud deployment-manager deployments create` | `--description=DESCRIPTION` | OPTIONAL FLAGS | Optional description of the deployment to insert. |
+| `gcloud deployment-manager deployments create` | `--labels=[KEY=VALUE,...]` | OPTIONAL FLAGS | List of label KEY=VALUE pairs to add. |
+| `gcloud deployment-manager deployments create` | `--preview` | OPTIONAL FLAGS | Preview the requested create without actually instantiating the underlying resources. |
+| `gcloud deployment-manager deployments create` | `--properties=[PROPERTIES,...]` | OPTIONAL FLAGS | A comma separated, key:value, map to be used when deploying a template file or composite type directly. |
+| `gcloud deployment-manager deployments create` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud deployment-manager deployments create` | `--automatic-rollback-on-error` | OPTIONAL FLAGS | If the create request results in a deployment with resource errors, delete that deployment immediately after creation. |
+| `gcloud deployment-manager deployments delete` | `DEPLOYMENT_NAME [DEPLOYMENT_NAME ...]` | POSITIONAL ARGUMENTS | Deployment name. |
+| `gcloud deployment-manager deployments delete` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud deployment-manager deployments delete` | `--delete-policy=DELETE_POLICY` | FLAGS | Delete policy for resources that will change as part of an update or delete. delete deletes the resource while abandon just removes the resource reference from the deployment. Default: "delete". |
+| `gcloud deployment-manager deployments describe` | `DEPLOYMENT_NAME` | POSITIONAL ARGUMENTS | Deployment name. |
+| `gcloud deployment-manager deployments list` | `--simple-list` | FLAGS | Changes the --format flag to print the resource IDs. |
+| `gcloud deployment-manager deployments list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud deployment-manager deployments list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud deployment-manager deployments list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud deployment-manager deployments list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud deployment-manager deployments list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud deployment-manager deployments stop` | `DEPLOYMENT_NAME` | POSITIONAL ARGUMENTS | Deployment name. |
+| `gcloud deployment-manager deployments stop` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud deployment-manager deployments stop` | `--fingerprint=FINGERPRINT` | FLAGS | The fingerprint to use in requests to modify a deployment. |
+| `gcloud deployment-manager deployments update` | `DEPLOYMENT_NAME` | POSITIONAL ARGUMENTS | Deployment name. |
+| `gcloud deployment-manager deployments update` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud deployment-manager deployments update` | `--create-policy=CREATE_POLICY` | FLAGS | Create policy for resources that have changed in the update. Default: "create-or-acquire". |
+| `gcloud deployment-manager deployments update` | `--delete-policy=DELETE_POLICY` | FLAGS | Delete policy for resources that will change as part of an update or delete. delete deletes the resource while abandon just removes the resource reference from the deployment. Default: "delete". |
+| `gcloud deployment-manager deployments update` | `--description=DESCRIPTION` | FLAGS | The new description of the deployment. |
+| `gcloud deployment-manager deployments update` | `--fingerprint=FINGERPRINT` | FLAGS | The fingerprint to use in requests to modify a deployment. |
+| `gcloud deployment-manager deployments update` | `--preview` | FLAGS | Preview the requested update without making any changes to the underlying resources. |
+| `gcloud deployment-manager deployments update` | `--properties=[PROPERTIES,...]` | FLAGS | A comma separated, key:value, map to be used when deploying a template file or composite type directly. |
+| `gcloud deployment-manager deployments update` | `--remove-labels=[KEY,...]` | FLAGS | List of label keys to remove. |
+| `gcloud deployment-manager deployments update` | `--update-labels=[KEY=VALUE,...]` | FLAGS | List of label KEY=VALUE pairs to update. |
+| `gcloud deployment-manager deployments update` | `--composite-type=COMPOSITE_TYPE` | FLAGS | Name of a composite type to deploy. |
+| `gcloud deployment-manager deployments update` | `--config=CONFIG` | FLAGS | Filename of a top-level yaml config that specifies resources to deploy. |
+| `gcloud deployment-manager deployments update` | `--template=TEMPLATE` | FLAGS | Filename of a top-level jinja or python config template. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `cancel-preview` / `create` / `delete` / `stop` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`DEPLOYMENT_NAME_ID`), also in their descriptions.
+- Corrected from the official docs (update example): the `gcloud deployment-manager deployments update` example in `gcloud help` names no field to change (it passes only the resource to change and its location); the example here adds `--description=DESCRIPTION`, the first update flag in the SYNOPSIS that takes a single value, and its description says which field it changes. Use the update flags on this page for other fields.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
 - Deprecated: the Deployment Manager documentation says "Support for Google Cloud Deployment Manager was discontinued on April 1, 2026.", "After June 30, 2027, you won't be able to use the Deployment Manager service, and it will be turned down. All related APIs and functions will no longer be supported." and "As of June 30, 2026, new users are blocked from enabling Google Cloud Deployment Manager V2 API or creating their first deployment."; it recommends Infrastructure Manager (https://docs.cloud.google.com/deployment-manager/docs/deprecations, retrieved 2026-11-19). In the `stop`, `cancel-preview` and `update` examples, `deployment-fingerprint` stands for a real fingerprint value (gcloud rejects the literal with "fingerprint cannot be decoded"); the `--fingerprint` description says "If not specified, a get deployment request will be made to fetch the latest fingerprint.".
 - Corrected from the official docs (runnable form only; the help text above is verbatim): angle-bracket placeholders such as `<service-name>` are shell redirections when pasted into bash; the runnable form writes them as upper-case placeholders (`SERVICE_NAME`).
 - Corrected from the official docs (runnable form only; the help text above is verbatim): the `template.{jinja|py}` / `new_config.{jinja|py}` values are placeholders for a file name ending in `.jinja` or `.py` (the `--template` description: "Filename of a top-level jinja or python config template."); gcloud rejects the literal value with "The --template flag should only be used when using a template as your config file.", so the runnable form uses `.jinja`.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/deployment-manager/deployments (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
