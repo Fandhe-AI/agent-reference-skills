@@ -29,6 +29,56 @@ COPY --from=docker.io/cloudflare/sandbox:<VERSION> /usr/local/bin/sandbox-shim /
 CMD ["sleep", "infinity"]
 ```
 
+`cloudflare.config.ts` (Cloudflare CLI):
+
+Adapted (not in the official docs): `worker.env` adds `bindings.durableObject(...)` for `env.MY_CONTAINER`, which the Worker handler reads; the official config declares only `worker.exports`.
+
+```ts
+import { bindings, defineConfig, defineContainer, exports } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+const myContainer = defineContainer({
+	name: "sandbox-linux-mycontainer",
+	schedulingPolicy: "durable-object",
+	images: {
+		artifacts: {
+			dockerfile: "./Dockerfile",
+		},
+	},
+});
+
+export default defineConfig({
+	worker: {
+		name: "sandbox-linux",
+		entrypoint,
+		compatibilityDate: "$today",
+		compatibilityFlags: ["nodejs_compat"],
+		observability: {
+			enabled: true,
+		},
+		env: {
+			S3_ENDPOINT: bindings.text("https://<ACCOUNT_ID>.r2.cloudflarestorage.com"),
+			S3_BUCKET: bindings.text("sandbox-artifacts"),
+			S3_ACCESS_KEY_ID: bindings.secret(),
+			S3_SECRET_ACCESS_KEY: bindings.secret(),
+			MY_CONTAINER: bindings.durableObject({
+				worker: "sandbox-linux",
+				exportName: "MyContainer",
+			}),
+		},
+		exports: {
+			MyContainer: exports.durableObject({
+				storage: "sqlite",
+				container: myContainer,
+			}),
+		},
+	},
+	containers: [myContainer],
+});
+```
+
+`wrangler.jsonc` (Wrangler):
+
 ```jsonc
 {
 	"compatibility_flags": ["nodejs_compat"],
@@ -193,6 +243,7 @@ S3_SECRET_ACCESS_KEY=minioadmin
 
 ## Notes
 
+- Adapted from the official docs: the page's `cloudflare.config.ts` declared the Durable Object classes only under `worker.exports`, but the Worker handler reads them from `env`; `worker.env` now carries matching `bindings.durableObject({ worker, exportName })` entries (same shape as `samples/bidirectional-grpc.md`).
 - Adapted from the official docs: the official `docker run` publishes `9000:9000` on all interfaces; binding to `127.0.0.1` keeps the default-credential MinIO off the network. These credentials are local-only throwaways and `.dev.vars` must not be committed.
 - `secrets.required` adds the secrets to generated types and makes `wrangler deploy` fail when missing. To use another S3-compatible service, change `S3_ENDPOINT`, `S3_BUCKET` and the credentials.
 - Any process in the sandbox can read, change, or delete every object under the mounted prefix: mount the narrowest prefix and use `access: "read-only"` for read-only jobs; scope the R2 token to that bucket. The sandbox gets placeholder credentials (`s3fs` needs a key pair); the mount works with `enableInternet: false`. For short-lived credentials see the S3Mount API page.

@@ -16,6 +16,14 @@ npx wrangler deploy
 
 Docker is required when `image` is a Dockerfile path. The Worker is activated first; the image build, push, and rollout happen afterwards (non-transactional). On the first deploy, the container path may return errors for a few minutes.
 
+### Deploy with the Cloudflare CLI
+
+```sh
+cf deploy
+```
+
+For projects configured with `cloudflare.config.ts`. `cf deploy` builds Dockerfile images before uploading the Worker; Docker must be running when the project uses a Dockerfile.
+
 ### Immediate rollout
 
 ```sh
@@ -24,13 +32,17 @@ npx wrangler deploy --containers-rollout=immediate
 
 Targets 100% of container instances in a single step. Rollouts (gradual or immediate) apply only to the `default` scheduling policy; with `"scheduling_policy": "durable_object"` (as in the samples of this skill) running containers are not replaced by a rollout, and the application must stop and restart them itself. Even an immediate rollout leaves a period where the new Worker version runs against old container instances (and `rollout_active_grace_period` still applies), so keep the Worker and image compatible across versions.
 
+```sh
+cf deploy --containers-rollout=immediate
+```
+
 ### Deploy Worker code only
 
 ```sh
 npx wrangler deploy --containers-rollout=none
 ```
 
-The image and running instances are not changed. `--containers-rollout` applies only to `wrangler deploy`, not to `wrangler versions upload`.
+The image and running instances are not changed. Wrangler also skips building Dockerfile images with this flag; `cf deploy` still builds the project and needs Docker when the project uses a Dockerfile. `--containers-rollout` applies only to `wrangler deploy` and `cf deploy`, not to `wrangler versions upload` or `cf workers versions create`.
 
 ### Deploy to a staging environment
 
@@ -53,6 +65,11 @@ npx wrangler deploy --secrets-file .secrets.json
 ```sh
 npx wrangler containers list
 npx wrangler containers images list
+```
+
+```sh
+cf containers applications list
+cf containers images list
 ```
 
 Lists the containers and their status in the account, and the images in the Cloudflare Registry.

@@ -162,8 +162,52 @@ End a session without a browser (`=` matches the exact session name):
 await container.exec(["tmux", "kill-session", "-t", `=${session}`]);
 ```
 
+`cloudflare.config.ts` (Cloudflare CLI):
+
+Adapted (not in the official docs): `worker.env` adds `bindings.durableObject(...)` for `env.MY_CONTAINER`, which the Worker handler reads; the official config declares only `worker.exports`.
+
+```ts
+import { bindings, defineConfig, defineContainer, exports } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+const myContainer = defineContainer({
+	name: "sandbox-linux-mycontainer",
+	schedulingPolicy: "durable-object",
+	images: {
+		terminal: {
+			dockerfile: "./Dockerfile",
+		},
+	},
+});
+
+export default defineConfig({
+	worker: {
+		name: "sandbox-linux",
+		entrypoint,
+		compatibilityDate: "$today",
+		observability: {
+			enabled: true,
+		},
+		exports: {
+			MyContainer: exports.durableObject({
+				storage: "sqlite",
+				container: myContainer,
+			}),
+		},
+		env: {
+			MY_CONTAINER: bindings.durableObject({
+				worker: "sandbox-linux",
+				exportName: "MyContainer",
+			}),
+		},
+	},
+	containers: [myContainer],
+});
+```
+
 ## Notes
 
+- Adapted from the official docs: the page's `cloudflare.config.ts` declared the Durable Object classes only under `worker.exports`, but the Worker handler reads them from `env`; `worker.env` now carries matching `bindings.durableObject({ worker, exportName })` entries (same shape as `samples/bidirectional-grpc.md`).
 - The HTML page (not reproduced above because the source page is about 50 lines; the Worker's `page` placeholder stands for it) loads `@xterm/xterm@6.0.0` and `@xterm/addon-fit@0.11.0` from jsDelivr, opens `new WebSocket(url)` to `<page URL>terminal?session=...&cols=...&rows=...` with `binaryType = "arraybuffer"`, sends keystrokes as binary messages and window sizes as JSON text `{cols, rows}`, and prints the close reason on disconnect. In production install the two npm packages and serve them with Workers static assets. A deployable example: https://github.com/cloudflare/sandbox-sdk/tree/main/examples/terminal-workspace.
 - Each WebSocket gets its own tmux client; `tmux new-session -A` attaches or creates the session. The handler uses `accept()`, not the Hibernation WebSocket API, because hibernation would discard the tmux client's process handle. A terminal keeps the sandbox running because an accepted WebSocket keeps the Durable Object active (see sandbox-lifetime). The 5-minute timeout lets a reloaded page re-attach.
 - The shell runs as `root`. The `exec()` `user` option (for example `"1000:1000"`) changes the Linux user but does not limit what the shell can read or change. Anyone who opens the page gets a root shell in the named sandbox: authenticate callers and derive the sandbox name from the identity (see sandbox-security).

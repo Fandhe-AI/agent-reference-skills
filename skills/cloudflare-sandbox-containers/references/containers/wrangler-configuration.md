@@ -2,11 +2,41 @@
 source: https://developers.cloudflare.com/containers/configuration/wrangler/
 ---
 
-# Wrangler configuration for Containers
+# Configure Containers
 
-A Container application needs a `containers` entry, a Durable Object binding, and a Durable Object class export. The cloudflare-wrangler skill owns the full `containers` key table; this page covers the Containers-docs view.
+Define Containers in `cloudflare.config.ts` or the Wrangler configuration file. With Wrangler, a Container application needs a `containers` entry, a Durable Object binding, and a Durable Object class export. With `cloudflare.config.ts` (`cf` CLI), it needs a `defineContainer()` definition, a Durable Object class export that references it, and the Container in the top-level `containers` array. The cloudflare-wrangler skill owns the full `containers` key table; this page covers the Containers-docs view.
 
 ## Signature / Usage
+
+In `cloudflare.config.ts`:
+
+```ts
+import { defineConfig, defineContainer, exports } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+const myContainer = defineContainer({
+	name: "my-container",
+	image: { dockerfile: "./Dockerfile" },
+	maxInstances: 10,
+});
+
+export default defineConfig({
+	worker: {
+		name: "my-container-worker",
+		entrypoint,
+		compatibilityDate: "$today",
+		exports: {
+			MyContainer: exports.durableObject({
+				storage: "sqlite",
+				container: myContainer,
+			}),
+		},
+	},
+	containers: [myContainer],
+});
+```
+
+In Wrangler configuration:
 
 ```jsonc
 {
@@ -86,10 +116,12 @@ The `containers` entry can also set instance type, maximum running instances, im
 
 ## Notes
 
+- `cloudflare.config.ts`: `defineContainer()` defines the Container application (unique `name`, image configuration); `worker.exports` declares the Durable Object class with SQLite storage and attaches the Container via `container: myContainer` (access the namespace through `ctx.exports.MyContainer` without a separate `worker.env` binding); `containers` includes the definition so `cf deploy` manages it. The key under `worker.exports` must match the exported Durable Object class. `defineContainer()` can also configure the scheduling policy (`"durable-object"`, `"default"`, or `"regional"`), named `images`, `instanceType`, `maxInstances`, `constraints`, `rollout`, `observability`, `ssh`, and `authorizedKeys`.
 - `class_name` in `containers` and in `durable_objects.bindings`, and the key in `exports`, must match the exported Durable Object class in your Worker.
 - Existing applications using the legacy `migrations` array can keep it. Do not configure `exports` and `migrations` together.
 - The cloudflare-wrangler skill (`wrangler.jsonc` keys for containers) is the authoritative key table, including defaults not repeated here (for example the `max_instances` default and the allowed values of `rollout_step_percentage`); where this page and that skill differ, defer to that skill.
 - The placement page lists jurisdictions `eu`, `us`, and `fedramp`; the Wrangler key reference lists `eu` and `fedramp`. Check the cloudflare-wrangler skill before relying on `us`.
+- Source: https://developers.cloudflare.com/containers/configuration/wrangler/ (cloudflare-docs production `9849621`, fetched 2026-12-10).
 
 ## Related
 

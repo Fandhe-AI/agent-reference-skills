@@ -8,23 +8,86 @@ Deploy a Worker that routes requests to one or more containers, each running a s
 
 ## Signature / Usage
 
-Prerequisite: Docker (or a compatible tool such as Colima) running locally during `wrangler deploy`. `docker info` succeeds when it is running.
+Prerequisite: Docker (or a compatible tool such as Colima) running locally during `cf deploy` or `wrangler deploy`. `docker info` succeeds when it is running.
 
 ```
-npm create cloudflare@latest -- --template=cloudflare/templates/containers-template
+npm create cloudflare@latest -- hello-containers --template=cloudflare/templates/containers-template --no-deploy
 ```
 
-Redeploy after code changes:
+Run the remaining commands from the `hello-containers` directory. In `wrangler.jsonc`, set `name` to `hello-containers`, then deploy with Wrangler:
 
 ```
 npx wrangler deploy
 ```
+
+The starter template uses Wrangler. To deploy it with `cf`, install `cf`, Vite, and the Cloudflare Vite plugin v2 as development dependencies, replace `wrangler.jsonc` with the `cloudflare.config.ts` below, add `vite.config.ts`, sign in, and deploy:
+
+```
+npm install --save-dev cf vite@8 @cloudflare/vite-plugin@2
+```
+
+```ts
+import { cloudflare } from "@cloudflare/vite-plugin";
+import { defineConfig } from "vite";
+
+export default defineConfig({ plugins: [cloudflare()] });
+```
+
+```
+npx cf auth login
+npx cf deploy
+```
+
+Redeploy after code changes with `npx wrangler deploy` or `npx cf deploy`.
 
 Check status and list images in the Cloudflare Registry:
 
 ```
 npx wrangler containers list
 npx wrangler containers images list
+```
+
+```
+npx cf containers applications list
+npx cf containers images list
+```
+
+`cloudflare.config.ts`:
+
+```ts
+import { bindings, defineConfig, defineContainer, exports } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+const myContainer = defineContainer({
+	name: "my-container",
+	schedulingPolicy: "durable-object",
+	images: {
+		base: {
+			dockerfile: "./Dockerfile",
+		},
+	},
+});
+
+export default defineConfig({
+	worker: {
+		name: "hello-containers",
+		entrypoint,
+		compatibilityDate: "$today",
+		env: {
+			MY_CONTAINER: bindings.durableObject({
+				worker: "hello-containers",
+				exportName: "MyContainer",
+			}),
+		},
+		exports: {
+			MyContainer: exports.durableObject({
+				storage: "sqlite",
+				container: myContainer,
+			}),
+		},
+	},
+	containers: [myContainer],
+});
 ```
 
 Wrangler configuration:
@@ -213,8 +276,8 @@ Configuration points of the Wrangler file above:
 ## Notes
 
 - Adapted from the official docs: the Durable Object snippet gains the `import { DurableObject } from "cloudflare:workers"` line.
-- Source: https://developers.cloudflare.com/containers/get-started/ (cloudflare-docs production 34d908a, fetched 2026-11-14).
-- On deploy Wrangler uploads the Worker, builds and pushes the image with Docker, and updates container instances. The first build and push take longest; later deploys reuse cached image layers. Wait several minutes after the first deploy: the Worker URL may respond while containers are still provisioning, and calls into the container can error. If container routes still error afterwards, check the Containers logs in the dashboard.
+- Source: https://developers.cloudflare.com/containers/get-started/ (cloudflare-docs production `9849621`, fetched 2026-12-10).
+- On deploy, both CLIs build the image with Docker and prepare the named image before uploading the Worker, then update container instances. In `cloudflare.config.ts`, `defineContainer()` defines the Container application (adding it to the top-level `containers` array includes it in deployment); `schedulingPolicy: "durable-object"` makes the Durable Object choose the image and instance type on each `start()`; `images.base` names an image that `cf` builds from the Dockerfile and the Durable Object passes as `ctx.container.images.base`; `exports.durableObject({ storage: "sqlite", container: myContainer })` declares the SQLite-backed class and attaches the Container. The first build and push take longest; later deploys reuse cached image layers. Wait several minutes after the first deploy: the Worker URL may respond while containers are still provisioning, and calls into the container can error. If container routes still error afterwards, check the Containers logs in the dashboard.
 - Try the deployed Worker at `https://hello-containers.<YOUR_WORKERS_SUBDOMAIN>.workers.dev`: `/container/1` and `/container/2` route to specific containers (each path after `/container/` maps to a unique container), `/lb` load-balances across three containers chosen at random, `/singleton` always routes to the same container, and `/error` makes a dedicated test container exit with an error. The code for `/singleton` and `/error` is not shown in the official guide.
 - The image must run on `linux/amd64`. The Go server answers on port 8080 and also serves `/health`, which the Durable Object uses as a readiness check.
 - `start()` returns before the container is ready; `running` means startup was requested, not that the HTTP server is ready, so the example polls `/health` through `getTcpPort()`. `setInactivityTimeout()` keeps the container running for two minutes after the Durable Object becomes inactive, and the constructor sets it again when the Durable Object restarts while its container runs. `monitor()` logs when the container exits; on `/error` the container exits with code `1` and `monitor()` rejects with the error.

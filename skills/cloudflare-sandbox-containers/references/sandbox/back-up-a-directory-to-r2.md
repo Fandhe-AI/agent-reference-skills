@@ -24,6 +24,53 @@ RUN mkdir /workspace
 CMD ["sleep", "infinity"]
 ```
 
+`cloudflare.config.ts` (Cloudflare CLI):
+
+Adapted (not in the official docs): `worker.env` adds `bindings.durableObject(...)` for `env.MY_CONTAINER`, which the Worker handler reads; the official config declares only `worker.exports`.
+
+```ts
+import { bindings, defineConfig, defineContainer, exports } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+const myContainer = defineContainer({
+	name: "sandbox-linux-mycontainer",
+	schedulingPolicy: "durable-object",
+	images: {
+		workspace: {
+			dockerfile: "./Dockerfile",
+		},
+	},
+});
+
+export default defineConfig({
+	worker: {
+		name: "sandbox-linux",
+		entrypoint,
+		compatibilityDate: "$today",
+		compatibilityFlags: ["nodejs_compat"],
+		observability: {
+			enabled: true,
+		},
+		env: {
+			BACKUPS: bindings.r2({ name: "sandbox-backups" }),
+			MY_CONTAINER: bindings.durableObject({
+				worker: "sandbox-linux",
+				exportName: "MyContainer",
+			}),
+		},
+		exports: {
+			MyContainer: exports.durableObject({
+				storage: "sqlite",
+				container: myContainer,
+			}),
+		},
+	},
+	containers: [myContainer],
+});
+```
+
+`wrangler.jsonc` (Wrangler):
+
 ```jsonc
 {
 	"compatibility_flags": ["nodejs_compat"],
@@ -199,6 +246,7 @@ const backup = await this.backups.backup({
 
 ## Notes
 
+- Adapted from the official docs: the page's `cloudflare.config.ts` declared the Durable Object classes only under `worker.exports`, but the Worker handler reads them from `env`; `worker.env` now carries matching `bindings.durableObject({ worker, exportName })` entries (same shape as `samples/bidirectional-grpc.md`).
 - The container sends the backup through `DirectoryBackupGateway`, which writes it to the bucket; the container never receives R2 credentials and reaches only the object of the operation in progress. The record (ID, size, SHA-256) is stored by the Durable Object and looked up by ID, so a request cannot point a restore at another object in the bucket. The package keeps no list of backups.
 - Stop commands that write to the directory before `backup()`; a file changed during the backup can be saved partly old, partly new.
 - `restore()` replaces the directory (files not in the backup are removed) after checking the SHA-256; on `SandboxFileError` / `SandboxBackupError` it leaves the directory as it was. `BACKUP_NOT_FOUND` when the object is gone, `BACKUP_INTEGRITY` when it does not match the record. A lifecycle rule expiring `backups/` also deletes backups but leaves records.

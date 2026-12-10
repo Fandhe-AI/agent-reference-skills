@@ -16,6 +16,14 @@ npx wrangler types
 
 Generates types for Durable Object / container bindings (for example `env.MY_CONTAINER`).
 
+### Start the local development server (Cloudflare CLI)
+
+```sh
+cf dev
+```
+
+Runs the Worker and its containers locally for `cloudflare.config.ts` projects; Docker must be running. To test raw TCP or gRPC locally, configure a TCP listener (`triggers.connect({ protocol: "tcp", port: 8788 })`, or `"connect": [{ "protocol": "tcp", "port": 8788 }]` in Wrangler configuration) and connect clients to `localhost:8788`.
+
 ### Start the local development server
 
 ```sh

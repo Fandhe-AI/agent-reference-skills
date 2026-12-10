@@ -107,7 +107,7 @@ export class MyContainer extends DurableObject<Env> {
 ## Notes
 
 - Adapted from the official docs: each `startContainer()` example shares one startup promise between concurrent callers (the official version checks `running`, awaits the intercept registrations and then calls `start()`, so overlapping calls can both pass the check and the second `start()` throws).
-- Source: https://developers.cloudflare.com/containers/configuration/outbound-traffic/ (cloudflare-docs production 34d908a, fetched 2026-11-14).
+- Source: https://developers.cloudflare.com/containers/configuration/outbound-traffic/ (cloudflare-docs production `9849621`, fetched 2026-12-10).
 - `enableInternet` takes effect when the container starts. You can register intercepts before or after `start()`, and changes to intercepts affect a running container without a restart.
 - Handler precedence: (1) `interceptOutboundHttp()` and `interceptAllOutboundHttp()` handle HTTP, `interceptOutboundHttps()` handles HTTPS. (2) A hostname intercept registered before `interceptAllOutboundHttp()` or a `*` target receives requests for that hostname; one registered after the broader rule on the same protocol and port receives no requests, so register specific hostnames first. (3) If no intercept matches, the request reaches the public Internet when the container started with `enableInternet: true`, otherwise it is denied.
 - A container has a limit of 128 intercept entries.
@@ -120,7 +120,7 @@ export class MyContainer extends DurableObject<Env> {
 - Non-HTTP traffic: outbound intercepts only handle HTTP and HTTPS; other traffic never reaches a handler and is denied with `enableInternet: false`. DNS lookups never reach a public resolver; the container network answers only for hostnames your intercepts cover, with a placeholder address routing to your Worker. With `interceptAllOutboundHttp()` or a `*` target every hostname resolves; with only hostname intercepts only those resolve; other lookups time out.
 - Runtime changes: registering a target again replaces its handler and open connections use the new handler without being dropped. You cannot remove an intercept while the container runs, so replace it with a handler that denies requests. To change per-request behavior without a new target, register the target again with new `props`.
 - Uploads: an HTTP upload forwarded through an outbound handler can fail with `413 Payload Too Large` when its body exceeds the 100 MiB default outbound limit (see limits.md); raising Maximum Upload Size on the custom domain does not help. Check the incoming and outbound legs and the destination's limits; send smaller multipart or resumable parts, or contact Cloudflare for larger single requests. `Can't read from request stream after responding with an exception.` can accompany an upload failure or follow unrelated exceptions.
-- Local development: `wrangler dev` supports outbound interception. A sidecar process is spawned inside the container's network namespace and applies `TPROXY` rules to route matching traffic to the local Workerd instance.
+- Local development: `cf dev` and `wrangler dev` support outbound interception. A sidecar process is spawned inside the container's network namespace and applies `TPROXY` rules to route matching traffic to the local Workerd instance.
 - Migration: the deprecated `Container` class from `@cloudflare/containers` is replaced by the Durable Object Container API; see api-comparison.md.
 
 ### Block outbound traffic

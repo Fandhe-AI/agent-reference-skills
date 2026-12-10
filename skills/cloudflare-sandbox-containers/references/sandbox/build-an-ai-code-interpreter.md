@@ -10,6 +10,30 @@ A Worker answers questions by running code: a Workers AI model writes JavaScript
 
 Install and bind (`npm i agents ai @ai-sdk/provider zod`, then `npx wrangler types`):
 
+`cloudflare.config.ts` (Cloudflare CLI):
+
+```ts
+import { bindings, defineConfig } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+export default defineConfig({
+	worker: {
+		name: "sandbox-code-interpreter",
+		entrypoint,
+		compatibilityDate: "$today",
+		observability: {
+			enabled: true,
+		},
+		env: {
+			AI: bindings.ai(),
+			LOADER: bindings.workerLoader(),
+		},
+	},
+});
+```
+
+`wrangler.jsonc` (Wrangler):
+
 ```jsonc
 {
 	"$schema": "node_modules/wrangler/config-schema.json",

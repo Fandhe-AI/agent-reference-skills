@@ -10,6 +10,53 @@ Each user gets a registry Durable Object (`SandboxDirectory`) that records the u
 
 Bindings and exports in `wrangler.jsonc` (with a `migrations` array instead, add a migration with a new `tag` and `"new_sqlite_classes": ["SandboxDirectory"]`):
 
+`cloudflare.config.ts` (Cloudflare CLI):
+
+Adapted (not in the official docs): `worker.env` adds `bindings.durableObject(...)` for `env.MY_CONTAINER`, `env.SANDBOX_DIRECTORY`, which the Worker handler reads; the official config declares only `worker.exports`.
+
+```ts
+import { bindings, defineConfig, defineContainer, exports } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+const myContainer = defineContainer({
+	name: "sandbox-linux-mycontainer",
+	schedulingPolicy: "durable-object",
+});
+
+export default defineConfig({
+	worker: {
+		name: "sandbox-linux",
+		entrypoint,
+		compatibilityDate: "$today",
+		observability: {
+			enabled: true,
+		},
+		exports: {
+			MyContainer: exports.durableObject({
+				storage: "sqlite",
+				container: myContainer,
+			}),
+			SandboxDirectory: exports.durableObject({
+				storage: "sqlite",
+			}),
+		},
+		env: {
+			MY_CONTAINER: bindings.durableObject({
+				worker: "sandbox-linux",
+				exportName: "MyContainer",
+			}),
+			SANDBOX_DIRECTORY: bindings.durableObject({
+				worker: "sandbox-linux",
+				exportName: "SandboxDirectory",
+			}),
+		},
+	},
+	containers: [myContainer],
+});
+```
+
+`wrangler.jsonc` (Wrangler):
+
 ```jsonc
 {
 	"durable_objects": {
@@ -157,6 +204,7 @@ curl "https://api.cloudflare.com/client/v4/accounts/<ACCOUNT_ID>/containers/appl
 
 ## Notes
 
+- Adapted from the official docs: the page's `cloudflare.config.ts` declared the Durable Object classes only under `worker.exports`, but the Worker handler reads them from `env`; `worker.env` now carries matching `bindings.durableObject({ worker, exportName })` entries (same shape as `samples/bidirectional-grpc.md`).
 - Adapted from the official docs: `${CLOUDFLARE_API_TOKEN}` replaces `<API_TOKEN>` so the secret is not typed inline in shell history. The token needs the **Containers Read** permission, which covers every Container application in the account: use it for administration and cleanup, not in routes that users call.
 - A sandbox whose container stopped stays in the list with `running: false` until the Worker removes its session. A listing request can wake a restarted Durable Object, which starts without the timeout `exec()` set; the constructor sets it again.
 - The registry lists only the sandboxes your Worker recorded. The API lists every sandbox of the Container application; the application ID is shown by `wrangler containers list` (application is named after the Worker and class, for example `sandbox-linux-mycontainer`). `name_prefix` filters by name start; `state=active` returns starting/running/stopping; stopped sandboxes stay listed; a new sandbox can take a few seconds to appear; `wrangler dev` sandboxes do not appear.

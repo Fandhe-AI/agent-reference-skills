@@ -11,8 +11,10 @@ Commands for creating Sandbox / Containers starter projects and adding dependenc
 ### Create the Containers starter template
 
 ```sh
-npm create cloudflare@latest -- --template=cloudflare/templates/containers-template
+npm create cloudflare@latest -- hello-containers --template=cloudflare/templates/containers-template --no-deploy
 ```
+
+The `--no-deploy` form creates the project without deploying; run the remaining commands from the `hello-containers` directory, set `name` to `hello-containers` in `wrangler.jsonc`, then deploy with `npx wrangler deploy`. To use the Cloudflare CLI instead: `npm install --save-dev cf vite@8 @cloudflare/vite-plugin@2`, replace `wrangler.jsonc` with `cloudflare.config.ts` (see references/containers/get-started.md), add `vite.config.ts`, then `npx cf auth login` and `npx cf deploy`.
 
 `pnpm create cloudflare@latest --template=cloudflare/templates/containers-template` and `yarn create cloudflare --template=cloudflare/templates/containers-template` also work. Docker is required at deploy time (check that it is running with `docker info`).
 

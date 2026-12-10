@@ -22,6 +22,53 @@ CMD ["sleep", "infinity"]
 
 `wrangler.jsonc` (replace `<OWNER>/<REPOSITORY>`; run `npx wrangler types`, then `npx wrangler secret put GITHUB_TOKEN`; use a token with read access to the repository contents only):
 
+`cloudflare.config.ts` (Cloudflare CLI):
+
+Adapted (not in the official docs): `worker.env` adds `bindings.durableObject(...)` for `env.MY_CONTAINER`, which the Worker handler reads; the official config declares only `worker.exports`.
+
+```ts
+import { bindings, defineConfig, defineContainer, exports } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+const myContainer = defineContainer({
+	name: "sandbox-linux-mycontainer",
+	schedulingPolicy: "durable-object",
+	images: {
+		git: {
+			dockerfile: "./Dockerfile",
+		},
+	},
+});
+
+export default defineConfig({
+	worker: {
+		name: "sandbox-linux",
+		entrypoint,
+		compatibilityDate: "$today",
+		observability: {
+			enabled: true,
+		},
+		env: {
+			REPOSITORY: bindings.text("<OWNER>/<REPOSITORY>"),
+			GITHUB_TOKEN: bindings.secret(),
+			MY_CONTAINER: bindings.durableObject({
+				worker: "sandbox-linux",
+				exportName: "MyContainer",
+			}),
+		},
+		exports: {
+			MyContainer: exports.durableObject({
+				storage: "sqlite",
+				container: myContainer,
+			}),
+		},
+	},
+	containers: [myContainer],
+});
+```
+
+`wrangler.jsonc` (Wrangler):
+
 ```jsonc
 {
 	"vars": {
@@ -140,6 +187,7 @@ if (url.pathname === "/clone" && request.method === "POST") {
 
 ## Notes
 
+- Adapted from the official docs: the page's `cloudflare.config.ts` declared the Durable Object classes only under `worker.exports`, but the Worker handler reads them from `env`; `worker.env` now carries matching `bindings.durableObject({ worker, exportName })` entries (same shape as `samples/bidirectional-grpc.md`).
 - `git-upload-pack` serves clones and fetches; the gateway allows it for one repository and rejects everything else, so sandbox code cannot push (`git-receive-pack`) or read other repositories even if the token could. `git remote get-url origin` prints the URL without a token; a `git push` fails with `403`.
 - The route uses a sandbox name of its own because a running instance keeps the image and Internet access it started with (it would otherwise have no Git). While the sandbox keeps running a second request fails (`500`) because `/workspace` already holds the clone. The clone lasts until the instance stops.
 - `interceptOutboundHttps()` is documented in the `containers` category of this skill. Test: `curl https://<YOUR_WORKER>.<YOUR_SUBDOMAIN>.workers.dev/clone --request POST` prints `Cloning into '/workspace'...`.
