@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud compliance-manager cloud-controls create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`ORGANIZATION_ID`), also in its description; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the line breaks and indentation that `gcloud help` puts inside JSON strings of single-quoted values are written as one space (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compliance-manager cloud-controls create - create a cloud control
@@ -36,32 +38,25 @@ DESCRIPTION
 
 EXAMPLES
     To create a cloud control my-cloud-control-id in organization
-    my-organization-id and location global with a specific rule, run:
+    ORGANIZATION_ID and location global with a specific rule, run:
 
         $ gcloud compliance-manager cloud-controls create \
-            my-cloud-control-id --organization=my-organization-id \
+            my-cloud-control-id --organization=ORGANIZATION_ID \
             --location=global \
             --display-name="My cloud control display name" \
             --description="My cloud control description" \
-            --rules='[{"description":"VM IP forwarding
-         check","ruleActionTypes":["rule-action-type-detective"],"celExpress\
-        ion":{"expression":"resource.canIpForward ==
-         false","resourceTypesValues":{"values":["compute.googleapis.com/Ins\
-        tance"]}}}]' \
+            --rules='[{"description":"VM IP forwarding check","ruleActionTypes":["rule-action-type-detective"],"celExpression":{"expression":"resource.canIpForward == false","resourceTypesValues":{"values":["compute.googleapis.com/Instance"]}}}]' \
+            --project=PROJECT_ID
 
-    To create a cloud control my-cloud-control-id in project my-project-number
+    To create a cloud control my-cloud-control-id in project PROJECT_ID
     and location global with a specific rule, run:
 
         $ gcloud compliance-manager cloud-controls create \
-            my-cloud-control-id --project=my-project-number \
+            my-cloud-control-id --project=PROJECT_ID \
             --location=global \
             --display-name="My cloud control display name" \
             --description="My cloud control description" \
-            --rules='[{"description":"VM IP forwarding
-         check","ruleActionTypes":["rule-action-type-detective"],"celExpress\
-        ion":{"expression":"resource.canIpForward ==
-         false","resourceTypesValues":{"values":["compute.googleapis.com/Ins\
-        tance"]}}}]' \
+            --rules='[{"description":"VM IP forwarding check","ruleActionTypes":["rule-action-type-detective"],"celExpression":{"expression":"resource.canIpForward == false","resourceTypesValues":{"values":["compute.googleapis.com/Instance"]}}}]' \
 
 POSITIONAL ARGUMENTS
      CloudControl resource - Identifier. The name of the cloud control, in
@@ -406,25 +401,9 @@ API REFERENCE
     https://cloud.google.com/security-command-center#compliance-management
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
-
-```bash
-gcloud compliance-manager cloud-controls create my-cloud-control-id \
-    --organization=my-organization-id \
-    --location=global \
-    --display-name="My cloud control display name" \
-    --description="My cloud control description" \
-    --rules='[{"description":"VM IP forwarding check","ruleActionTypes":["rule-action-type-detective"],"celExpression":{"expression":"resource.canIpForward == false","resourceTypesValues":{"values":["compute.googleapis.com/Instance"]}}}]'
-
-gcloud compliance-manager cloud-controls create my-cloud-control-id \
-    --project=my-project-number \
-    --location=global \
-    --display-name="My cloud control display name" \
-    --description="My cloud control description" \
-    --rules='[{"description":"VM IP forwarding check","ruleActionTypes":["rule-action-type-detective"],"celExpression":{"expression":"resource.canIpForward == false","resourceTypesValues":{"values":["compute.googleapis.com/Instance"]}}}]'
-```
-
 ### gcloud compliance-manager cloud-controls delete
+
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CLOUD_CONTROL_ID`, `ORGANIZATION_ID`), also in its description; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -439,18 +418,19 @@ DESCRIPTION
     Delete a specific cloud control.
 
 EXAMPLES
-    To delete cloud control my-cloud-control-id in organization
-    my-organization-id and location global, run:
+    To delete cloud control CLOUD_CONTROL_ID in organization
+    ORGANIZATION_ID and location global, run:
 
         $ gcloud compliance-manager cloud-controls delete \
-            my-cloud-control-id --organization=my-organization-id \
-            --location=global
+            CLOUD_CONTROL_ID --organization=ORGANIZATION_ID \
+            --location=global \
+            --project=PROJECT_ID
 
-    To delete cloud control my-cloud-control-id in project my-project-number
+    To delete cloud control CLOUD_CONTROL_ID in project PROJECT_ID
     and location global, run:
 
         $ gcloud compliance-manager cloud-controls delete \
-            my-cloud-control-id --project=my-project-number \
+            CLOUD_CONTROL_ID --project=PROJECT_ID \
             --location=global
 
 POSITIONAL ARGUMENTS
@@ -518,6 +498,8 @@ API REFERENCE
 
 ### gcloud compliance-manager cloud-controls describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CLOUD_CONTROL_ID`, `ORGANIZATION_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compliance-manager cloud-controls describe - get a cloud control
@@ -531,18 +513,19 @@ DESCRIPTION
     Get the details for a specific cloud control.
 
 EXAMPLES
-    To get cloud control my-cloud-control-id in organization my-organization-id
+    To get cloud control CLOUD_CONTROL_ID in organization ORGANIZATION_ID
     and location global, run:
 
         $ gcloud compliance-manager cloud-controls describe \
-            my-cloud-control-id --organization=my-organization-id \
-            --location=global
+            CLOUD_CONTROL_ID --organization=ORGANIZATION_ID \
+            --location=global \
+            --project=PROJECT_ID
 
-    To get cloud control my-cloud-control-id in project my-project-number and
+    To get cloud control CLOUD_CONTROL_ID in project PROJECT_ID and
     location global, run:
 
         $ gcloud compliance-manager cloud-controls describe \
-            my-cloud-control-id --project=my-project-number \
+            CLOUD_CONTROL_ID --project=PROJECT_ID \
             --location=global
 
 POSITIONAL ARGUMENTS
@@ -726,11 +709,47 @@ API REFERENCE
     https://cloud.google.com/security-command-center#compliance-management
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud compliance-manager cloud-controls create` | `CLOUD_CONTROL` | POSITIONAL ARGUMENTS | ID of the cloudControl or fully qualified identifier for the cloudControl. |
+| `gcloud compliance-manager cloud-controls create` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location id of the cloudControl resource. |
+| `gcloud compliance-manager cloud-controls create` | `--organization=ORGANIZATION` | POSITIONAL ARGUMENTS | The organization id of the cloudControl resource. |
+| `gcloud compliance-manager cloud-controls create` | `--categories=[CATEGORIES,...]` | FLAGS | The categories for the cloud control. |
+| `gcloud compliance-manager cloud-controls create` | `--description=DESCRIPTION` | FLAGS | A description of the cloud control. |
+| `gcloud compliance-manager cloud-controls create` | `--display-name=DISPLAY_NAME` | FLAGS | The friendly name of the cloud control. |
+| `gcloud compliance-manager cloud-controls create` | `--finding-category=FINDING_CATEGORY` | FLAGS | The finding category for the cloud control findings. |
+| `gcloud compliance-manager cloud-controls create` | `--parameter-spec=[defaultValue=DEFAULTVALUE],[description=DESCRIPTION],[displayName=DISPLAYNAME],[isRequired=ISREQUIRED],[name=NAME],[substitutionRules=SUBSTITUTIONRULES],[validation=VALIDATION],[valueType=VALUETYPE]` | FLAGS | The parameter specifications for the cloud control. |
+| `gcloud compliance-manager cloud-controls create` | `--remediation-steps=REMEDIATION_STEPS` | FLAGS | The remediation steps for the cloud control findings. |
+| `gcloud compliance-manager cloud-controls create` | `--rules=[celExpression=CELEXPRESSION],[description=DESCRIPTION],[ruleActionTypes=RULEACTIONTYPES]` | FLAGS | The rules that you can enforce to meet your security or compliance intent. |
+| `gcloud compliance-manager cloud-controls create` | `--severity=SEVERITY` | FLAGS | The severity of the findings that are generated by the cloud control. |
+| `gcloud compliance-manager cloud-controls create` | `--supported-cloud-providers=[SUPPORTED_CLOUD_PROVIDERS,...]` | FLAGS | The supported cloud providers. |
+| `gcloud compliance-manager cloud-controls create` | `--supported-target-resource-types=[SUPPORTED_TARGET_RESOURCE_TYPES,...]` | FLAGS | The target resource types that are supported by the cloud control. |
+| `gcloud compliance-manager cloud-controls delete` | `CLOUD_CONTROL` | POSITIONAL ARGUMENTS | ID of the cloudControl or fully qualified identifier for the cloudControl. |
+| `gcloud compliance-manager cloud-controls delete` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location id of the cloudControl resource. |
+| `gcloud compliance-manager cloud-controls delete` | `--organization=ORGANIZATION` | POSITIONAL ARGUMENTS | The organization id of the cloudControl resource. |
+| `gcloud compliance-manager cloud-controls describe` | `CLOUD_CONTROL` | POSITIONAL ARGUMENTS | ID of the cloudControl or fully qualified identifier for the cloudControl. |
+| `gcloud compliance-manager cloud-controls describe` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location id of the cloudControl resource. |
+| `gcloud compliance-manager cloud-controls describe` | `--organization=ORGANIZATION` | POSITIONAL ARGUMENTS | The organization id of the cloudControl resource. |
+| `gcloud compliance-manager cloud-controls describe` | `--major-revision-id=MAJOR_REVISION_ID` | FLAGS | The major version of the cloud control to retrieve. |
+| `gcloud compliance-manager cloud-controls list` | `--location=LOCATION` | REQUIRED FLAGS | ID of the location or fully qualified identifier for the location. |
+| `gcloud compliance-manager cloud-controls list` | `--organization=ORGANIZATION` | REQUIRED FLAGS | The organization id of the location resource. |
+| `gcloud compliance-manager cloud-controls list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud compliance-manager cloud-controls list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud compliance-manager cloud-controls list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud compliance-manager cloud-controls list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud compliance-manager cloud-controls list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+
 ## Notes
 
-- Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`CLOUD_CONTROL_ID`, `ORGANIZATION_ID`), also in their descriptions.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
+- Corrected from the official docs: `gcloud help` also wraps example lines inside the JSON strings of single-quoted values (such as `"title":"Batched Movie` and `1"` on the next line). Inside single quotes the shell keeps the line break and the indentation, so the JSON string would contain a raw line break, which JSON does not allow; this page writes the line break and the indentation inside those JSON strings as one space (Adapted). Line breaks between JSON values, outside the strings, are valid JSON whitespace and are kept.
+- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/compliance-manager/cloud-controls (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
