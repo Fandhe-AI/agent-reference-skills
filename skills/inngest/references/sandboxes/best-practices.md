@@ -35,6 +35,7 @@ try {
 - Protect credentials: code inside a Sandbox can read its environment. Fresh Sandbox Create can select existing workspace secrets by exact name, injected throughout the guest; select only what the task needs. Values printed to output or saved in files and snapshots are not automatically redacted. A clone restores captured values and cannot select new ones. At launch, users will upload an SSH public key to Inngest and connect using an address shaped like `ssh <workload-id>@ssh.inngest.com`; do not place private keys in the Sandbox.
 - Sandboxes are separate VMs isolated from the host and from other Sandboxes. Egress is allowed by default; review what a task can reach over the network before running generated or untrusted code.
 - Source: https://www.inngest.com/docs-markdown/sandboxes/best-practices (retrieved 2026-11-14)
+- Source inconsistency: this page says the caller owns cleanup after a permanent failure; the Run-owned page (https://www.inngest.com/docs-markdown/sandboxes/features/run-owned, retrieved 2026-12-10) says a Sandbox owned by the run is destroyed when the run ends, whatever the outcome. Treat this page's cleanup guidance as applying to `owner: "persistent"` Sandboxes and direct-client Sandboxes. See [Run-owned Sandboxes](./run-owned.md).
 
 ## Related
 
