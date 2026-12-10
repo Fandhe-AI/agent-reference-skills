@@ -1,4 +1,4 @@
-<!-- source: https://code.claude.com/docs/en/cloud-environments.md / last verified: 2026-11-14 -->
+<!-- source: https://code.claude.com/docs/en/cloud-environments.md / last verified: 2026-12-10 -->
 
 # Configure cloud environments
 
@@ -69,7 +69,8 @@ echo "https://claude.ai/code/${CLAUDE_CODE_REMOTE_SESSION_ID/#cse_/session_}"
 ## Notes
 
 - Cloud environments apply to cloud sessions on Pro, Max, Ultra, and Team plans, and for Enterprise users with premium seats or Chat + Claude Code seats. The same environments apply in Desktop, the mobile app, claude.ai/code, `claude --cloud`, cloud scheduled tasks (routines), and Claude Tag; each can also route to a self-hosted environment. Remote Control sessions use your own machine, not a cloud environment.
-- Source: https://code.claude.com/docs/en/cloud-environments.md, fetched 2026-11-14
+- Node.js versions are installed at `/opt/node20`, `/opt/node21`, and `/opt/node22`, with 22 on `PATH` by default; to use another version, prepend its `bin` directory (such as `/opt/node20/bin`) to `PATH`. User-level `~/.claude/skills/`, `agents/` and `commands/` live on your machine, not in the repo, so commit them to the repo's `.claude/` directory; cloud sessions automatically load skills you enable on claude.ai.
+- Source: https://code.claude.com/docs/en/cloud-environments.md, fetched 2026-12-10
 
 ### Default environment and selection
 

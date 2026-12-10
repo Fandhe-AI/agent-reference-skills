@@ -1,4 +1,4 @@
-<!-- source: https://code.claude.com/docs/en/claude-apps-gateway-deploy.md / last verified: 2026-11-14 -->
+<!-- source: https://code.claude.com/docs/en/claude-apps-gateway-deploy.md / last verified: 2026-12-10 -->
 
 # Claude apps gateway deployment and operations
 
@@ -69,7 +69,8 @@ JSON operational logs: set `CLAUDE_GATEWAY_LOG_FORMAT=json`; each line is then a
 - Network first: Claude Code refuses at sign-in a gateway whose hostname resolves to a public IP, even one the internet can't reach. Use a private address (RFC 1918 or CGNAT `100.64.0.0/10`) or, for public IPv4 space your organization owns, list the block in the `gatewayInternalNetworks` managed setting (gateway and user's machine must both be in that block; no single block containing both means give the gateway a private address). Otherwise contact your Anthropic account team.
 - Deploy on the private network only; a trusted gateway can push settings that run commands on developer machines.
 - Four ordered steps: IdP setup, Deployment, Operations, Security review.
-- Source: https://code.claude.com/docs/en/claude-apps-gateway-deploy.md, fetched 2026-11-14
+- Troubleshooting: a `400` that starts with a field path such as `tools.0.model:` and contains `is not in your role's availableModels allowlist`, `is blocked by your role's deniedModels denylist`, `is not in the operator's model allowlist`, or `refused by this gateway:` means the gateway refused that field's model or value. Edit the list the message names in the `managed` policy that sets the developer's list (for `deniedModels`, every policy that applies), edit the operator's `models` list, or have the developer fix the request field. A refresh that logs `invalid_token ... (at userinfo_no_id_token ...)` with `Cloud gateway session expired` every `session.ttl_hours` means the IdP returned no id_token and rejected the refreshed access token at its userinfo endpoint (the gateway answers `temporarily_unavailable`). The audit `inference` record carries `upstream_request_id` (gateway server v2.1.295+) or `upstream_cloud_request_id` (v2.1.311+) to quote to the upstream's support.
+- Source: https://code.claude.com/docs/en/claude-apps-gateway-deploy.md, fetched 2026-12-10
 
 ### Identity provider setup
 

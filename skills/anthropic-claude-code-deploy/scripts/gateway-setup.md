@@ -1,11 +1,11 @@
 <!-- source: https://code.claude.com/docs/en/claude-apps-gateway.md / last verified: 2026-11-14 -->
 <!-- source: https://code.claude.com/docs/en/claude-apps-gateway-config.md / last verified: 2026-11-14 -->
-<!-- source: https://code.claude.com/docs/en/claude-apps-gateway-deploy.md / last verified: 2026-08-07 -->
-<!-- source: https://code.claude.com/docs/en/claude-apps-gateway-on-aws.md / last verified: 2026-08-07 -->
-<!-- source: https://code.claude.com/docs/en/claude-apps-gateway-on-gcp.md / last verified: 2026-08-07 -->
+<!-- source: https://code.claude.com/docs/en/claude-apps-gateway-deploy.md / last verified: 2026-12-10 -->
+<!-- source: https://code.claude.com/docs/en/claude-apps-gateway-on-aws.md / last verified: 2026-12-10 -->
+<!-- source: https://code.claude.com/docs/en/claude-apps-gateway-on-gcp.md / last verified: 2026-12-10 -->
 <!-- source: https://code.claude.com/docs/en/claude-apps-gateway-spend-limits.md / last verified: 2026-11-14 -->
-<!-- source: https://code.claude.com/docs/en/llm-gateway-connect.md / last verified: 2026-08-07 -->
-<!-- source: https://code.claude.com/docs/en/llm-gateway-rollout.md / last verified: 2026-08-07 -->
+<!-- source: https://code.claude.com/docs/en/llm-gateway-connect.md / last verified: 2026-12-10 -->
+<!-- source: https://code.claude.com/docs/en/llm-gateway-rollout.md / last verified: 2026-12-10 -->
 
 # gateway-setup
 

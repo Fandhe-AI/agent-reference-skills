@@ -1,4 +1,4 @@
-<!-- source: https://code.claude.com/docs/en/code-review-local.md / last verified: 2026-11-14 -->
+<!-- source: https://code.claude.com/docs/en/code-review-local.md / last verified: 2026-12-10 -->
 
 # Review locally with /code-review
 
@@ -37,7 +37,9 @@ Run `/code-review` in a Claude Code session to find bugs in your branch's change
 - `/review` is an alias of `/code-review`. Before v2.1.223, `/review` was a separate command that ran a single-pass, read-only review of a GitHub pull request.
 - The review runs as a background subagent with its own context window; findings arrive in the conversation when complete. Before v2.1.218, the review ran inside your conversation.
 - Without `--fix` the review asks Claude for a report only. A background review's `--fix` edits are applied outside the session's checkpoints, so `/rewind` restores only files already edited in the conversation; use git to revert the rest.
-- The review follows your `CLAUDE.md`, including in a non-interactive `-p` run. It does not read `REVIEW.md`, which configures the managed Code Review service.
+- The review follows your `CLAUDE.md`, including in a non-interactive `-p` run.
+- Root `REVIEW.md`: the review follows the root `REVIEW.md` from your `origin` remote's default branch, as of your last fetch (Claude Code v2.1.333+).
+- Subdirectory `REVIEW.md` files: when you pass a commit range or omit the target, the review also follows the default branch's `REVIEW.md` files in most subdirectories with committed changes (v2.1.334+; same exclusions as the managed service, see `code-review-customize.md`).
 - Findings are reported as text in a terminal session and in a `-p` run. In a host application that requests the findings list (such as the desktop app), they are reported through the `ReportFindings` tool (requires v2.1.218 or later).
 - Effort level rules: typing a level changes what later runs reuse; a level passed in `-p` doesn't update the remembered level; `ultra` neither uses nor updates it. Before v2.1.223, a `/code-review` without a level always used the session's current effort.
 - GitLab: `--comment` posts through the `glab` CLI (requires v2.1.257 or later); without `glab` the findings print in the terminal. Pass the MR as a URL or `!123`; a bare number or branch name is treated as an MR only when origin is on `gitlab.com`.
@@ -57,7 +59,7 @@ To stop Claude and scheduled tasks from starting the review while keeping it ava
 }
 ```
 
-- Source: https://code.claude.com/docs/en/code-review-local.md, fetched 2026-11-14
+- Source: https://code.claude.com/docs/en/code-review-local.md, fetched 2026-12-10
 
 ## Related
 
