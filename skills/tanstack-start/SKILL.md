@@ -6,7 +6,7 @@ description: >
   createServerFn (validator / handler), createMiddleware, server routes,
   createServerOnlyFn / createIsomorphicFn、SSR / selective SSR / SPA mode /
   static prerendering / ISR、
-  TanStack Query 連携 (setupRouterSsrQueryIntegration)、hosting。
+  TanStack Query 連携 (setupRouterSsrQueryIntegration)、Vitest テスト、hosting。
   ルーティングは tanstack-router スキルを参照。
 user-invocable: false
 ---
@@ -16,7 +16,7 @@ user-invocable: false
 TanStack Start (`@tanstack/react-start`) の API ドキュメントを蒸留したスキル。
 ユーザーのタスクに応じて適切な README.md を読み、そこから個別ファイルへ辿ること。
 
-対象 `@tanstack/react-start` 1.169.5 (1.169 系は初の stable、1.169.2 が 2026-10-14)。docs は TanStack/router のタグ `release-2026-11-08-0104` (commit `7dbce08`、取得日 2026-11-14) に pin。`@tanstack/react-start@1.169.2` 比で `docs/start` の差分は 5 ページのみ (early-hints / environment-functions / hosting の Cloudflare 節 / rendering-markdown / tanstack-query)。差分の無いページは 1.169.2 時点の内容のまま。
+対象 `@tanstack/react-start` 1.170.1 (npm `latest`、2026-12-05 公開。1.169 系は初の stable)。docs は TanStack/router のタグ `release-2026-12-05-1858` (commit `b8fbe03`、取得日 2026-12-10) に pin。旧 pin `release-2026-11-08-0104` 比の `docs/start` の差分は 4 ファイル (guide/testing 新規、server-functions のカスタム ID、migrate-from-next-js の pnpm 12、config.json) のみで、差分の無いページは旧 pin 時点の内容のまま (一部ページの Source 行は旧タグ `release-2026-11-08-0104` を指すが本文は新 pin と同一)。
 ルーティングは tanstack-router スキル、`useQuery` / `QueryClient` 自体は tanstack-query スキルを参照（本スキルは Start 側の SSR 連携のみ）。
 
 ## ディレクトリ構成
@@ -34,6 +34,7 @@ skills/tanstack-start/
       start-vs-nextjs.md
       migrate-from-next-js.md
       migrate-from-release-candidate.md
+      testing.md
       tutorial-reading-writing-file.md
       tutorial-fetching-external-api.md
     server/
@@ -128,6 +129,7 @@ skills/tanstack-start/
 | プロジェクトの概要・セットアップ手段の比較・Next.js との違いを知りたい | getting-started | [references/getting-started/README.md](references/getting-started/README.md) |
 | 手動セットアップの手順・Next.js からの移行手順を知りたい | getting-started | [references/getting-started/README.md](references/getting-started/README.md) |
 | ファイルベースストレージ・外部 API 呼び出しのチュートリアルを追いたい | getting-started | [references/getting-started/README.md](references/getting-started/README.md) |
+| Vitest でのテスト（`tanstackStart()` をテスト設定に入れる、client / server テスト、サーバーファンクションのモック。experimental） | getting-started | [references/getting-started/README.md](references/getting-started/README.md) |
 | RC からの移行（removed APIs: `useSession` / `.inputValidator` / `nitro-v2-vite-plugin`、error / response の挙動変更） | getting-started | [references/getting-started/README.md](references/getting-started/README.md) |
 | `createServerFn` / `.validator` / `.handler`・static server functions・サーバーファンクションからのストリーミング | server | [references/server/README.md](references/server/README.md) |
 | `createMiddleware`・`server.handlers`（raw HTTP エンドポイント）・エラーバウンダリ | server | [references/server/README.md](references/server/README.md) |

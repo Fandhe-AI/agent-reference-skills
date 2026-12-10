@@ -31,7 +31,7 @@ The Start Vite plugin generates `src/routeTree.gen.ts`. `src/router.tsx` returns
 
 ## Steps
 
-1. Run the reference application (Node 24+, pnpm 11; `pnpm dev:next` on port 3100, `pnpm dev` on port 3101; set `SESSION_PASSWORD` and `DEMO_PASSWORD`).
+1. Run the reference application (Node 24+, pnpm 12; `pnpm dev:next` on port 3100, `pnpm dev` on port 3101; set `SESSION_PASSWORD` and `DEMO_PASSWORD`).
 2. Inventory the application before changing it: paths, dynamic paths, query parameters, redirects, trailing slashes, locale prefixes, response status, title, description, canonical, robots, sitemap membership, and Next.js-specific code (`next/*` imports, `'use server'`, metadata exports, `generateStaticParams`, `revalidatePath`, `revalidateTag`, cache directives, Proxy or middleware, image/font configuration).
 3. Set up Start alongside the existing app: keep Next.js runnable until migrated routes pass their checks. You do not need to remove Next.js first.
 4. Preserve paths while changing route files.
