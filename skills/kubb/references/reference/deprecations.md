@@ -1,6 +1,6 @@
 # Deprecations
 
-Kubb v6 で削除される v5 の API 一覧。いずれも v5 では動作する。v6 へ上げる前に置き換え先へ移行する。
+The v5 APIs that Kubb v6 removes. All of them still work in v5. Migrate to the replacements before upgrading to v6.
 
 ## Signature / Usage
 
@@ -10,11 +10,11 @@ import { casing } from 'kubb/kit'
 casing.camel('tag', { prefix: 'create' }) // 'createTag'
 ```
 
-`camelCase` / `pascalCase`（`kubb/kit`）の移行先 `casing.camel` / `casing.pascal` の例。
+An example of `casing.camel` / `casing.pascal`, the replacements for `camelCase` / `pascalCase` (`kubb/kit`).
 
 ## Options / Props
 
-表は公式ページのとおり（Deprecated 列 = 非推奨の API、Use instead 列 = 置き換え先）。
+The tables follow the official page (the Deprecated column is the deprecated API, the Use instead column is its replacement).
 
 ### @kubb/core
 
@@ -114,11 +114,11 @@ In Kubb v6, a template's `ctx.printer` is typed as possibly `undefined`, as it a
 
 ## Notes
 
-- Source: https://kubb.dev/docs/5.x/reference/deprecations （kubb@5.40.0 の docs/5.x/reference/deprecations.md、取得日 2026-12-10）
+- Source: https://kubb.dev/docs/5.x/reference/deprecations (kubb@5.40.0, docs/5.x/reference/deprecations.md, retrieved 2026-12-10)
 - Snippet taken from https://kubb.dev/docs/5.x/reference/kit (kubb@5.40.0, docs/5.x/reference/kit.md): the `casing.camel` example above
-- Migration (5.20 → 5.40): このページは 5.20.0 の docs には無く新設。項目の導入はおおむね次のとおり。`defineTemplate` / `addTemplate` と `defineGenerator` / `addGenerator` の非推奨（5.23.5, #4741）、resolver / generator / macro の `@kubb/core` → `@kubb/kit` 移動（5.23.2, #4698）、`File.Source` の非推奨と `Code` / `Raw` / `Origin` の追加（5.23.3, #4725）、`driver.inputNode` と `runHook` の非推奨（5.29.0, #4833, #4837）、`ast.ref` / `ast.graph` / `ast.schema` 等の追加（#4583）。表の他の行は docs diff 5.20 → 5.40 による
-- `@kubb/core` から移した helper を旧名で呼ぶと `KUBB_MOVED_TO_KIT` で失敗する（[diagnostics](./diagnostics.md)）。`@kubb/renderer-jsx` の `File.Source` は 5.40.0 のソースで `@deprecated ... Removed in Kubb v6.` と確認済み（`packages/renderer-jsx/src/components/File.tsx`）
-- `kubb/kit` 側の v5 の使い方は [kit-api](./kit-api.md)、JSX の置き換え先は [jsx](./jsx.md)
+- Migration (5.20 → 5.40): this page is new; it is not in the 5.20.0 docs. The items were introduced roughly as follows: `defineTemplate` / `addTemplate` and the deprecation of `defineGenerator` / `addGenerator` (5.23.5, #4741), the move of resolver / generator / macro helpers from `@kubb/core` to `@kubb/kit` (5.23.2, #4698), the deprecation of `File.Source` and the addition of `Code` / `Raw` / `Origin` (5.23.3, #4725), the deprecation of `driver.inputNode` and `runHook` (5.29.0, #4833, #4837), and the addition of `ast.ref` / `ast.graph` / `ast.schema` and others (#4583). The other rows of the tables come from the docs diff 5.20 → 5.40
+- Calling a helper that moved out of `@kubb/core` by its old name fails with `KUBB_MOVED_TO_KIT` ([diagnostics](./diagnostics.md)). `File.Source` in `@kubb/renderer-jsx` is confirmed in the 5.40.0 source as `@deprecated ... Removed in Kubb v6.` (`packages/renderer-jsx/src/components/File.tsx`)
+- For the v5 usage of `kubb/kit`, see [kit-api](./kit-api.md); for the JSX replacements, see [jsx](./jsx.md)
 
 ## Related
 

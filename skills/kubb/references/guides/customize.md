@@ -1,6 +1,6 @@
-# 生成コードのカスタマイズ
+# Customize generated code
 
-Plugin をフォークせずに生成内容を変えるオプションが 3 つある。公式の `how-to/customize` ページはこれらを 1 ページにまとめている。詳細は個別ページ（[resolver-customization](./resolver-customization.md)・[macros](./macros.md)・[printers](./printers.md)）を参照。
+Three options change what is generated without forking a plugin. The official `how-to/customize` page puts them on one page. See the individual pages for details ([resolver-customization](./resolver-customization.md), [macros](./macros.md), [printers](./printers.md)).
 
 ## Signature / Usage
 
@@ -29,7 +29,7 @@ An override gets its context as `this` and as its second argument. In an arrow f
 
 ## Notes
 
-- Source: https://kubb.dev/docs/5.x/how-to/customize (kubb@5.40.0 の docs/5.x/how-to/customize.md、取得日 2026-12-10)
+- Source: https://kubb.dev/docs/5.x/how-to/customize (kubb@5.40.0, docs/5.x/how-to/customize.md, retrieved 2026-12-10)
 - Migration (5.20 → 5.40): this page is new. It replaces the 5.20 pages `how-to/resolvers`, `how-to/macros` and `how-to/printers`, which are kept as [resolver-customization](./resolver-customization.md), [macros](./macros.md) and [printers](./printers.md); the "Resolvers" / "Macros" / "Printers" sections of the official page are the sources of those three reference pages.
 - Each plugin's options page lists its own resolver namespaces; the shared members are in the plugin options reference (`resolver`).
 

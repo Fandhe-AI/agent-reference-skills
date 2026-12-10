@@ -1,6 +1,6 @@
 # Security
 
-`kubb.config.ts` の `security` オプション。spec の `$ref` が読めるローカルファイルとホストを決める。拒否されたファイル・ホストは `KUBB_ACCESS_REFUSED` で実行を失敗させる。
+The `security` option in `kubb.config.ts`. It decides which local files and hosts a spec's `$ref` may read. A refused file or host fails the run with `KUBB_ACCESS_REFUSED`.
 
 ## Signature / Usage
 
@@ -15,79 +15,79 @@ export default defineConfig({
 })
 ```
 
-- ルールは CI や Kubb Studio runner を含め、Kubb が動く場所すべてに適用される
-- `security` なしでは `kubb generate` / `kubb validate` / `unplugin-kubb` は全ファイル・全ホストを読む
-- Kubb Studio runner は常に組み込みルール（下表）を適用する
-- ケース別の設定例は公式 how-to の「Limit what a spec may read」を参照。Studio runner が本マシンで何をできるかは [permissions](./permissions.md)
+- The rules apply everywhere Kubb runs, including CI and the Kubb Studio runner
+- Without `security`, `kubb generate` / `kubb validate` / `unplugin-kubb` read every file and every host
+- The Kubb Studio runner always applies the built-in rules (table below)
+- For per-case configuration examples, see "Limit what a spec may read" in the official how-to. For what the Studio runner may do on this machine, see [permissions](./permissions.md)
 
 ## Options / Props
 
 ### Built-in rules
 
-`security` を設定すると、Kubb は次のルールから始めて設定値を足す。
+When you set `security`, Kubb starts from these rules and adds your values.
 
 | Part | Built-in rule |
 |------|---------------|
-| Files | プロジェクト `root` の中と、ファイル `input` のフォルダー |
-| Secret files | 常に拒否（下記 Secret files） |
+| Files | Inside the project `root`, and the folder of a file `input` |
+| Secret files | Always refused (see Secret files below) |
 | File endings | `.json`, `.yaml`, `.yml`, `.md` |
-| Hosts | public ホストのみ |
+| Hosts | Public hosts only |
 
 ### read
 
-`$ref` が読めるローカルファイル。`false` は何も読まず、`true` は任意のフォルダーを読みファイル拡張子の検査を省く。
+The local files a `$ref` may read. `false` reads nothing; `true` reads any folder and skips the file-extension check.
 
 | Setting | Default | What it does |
 |---------|---------|--------------|
-| `read.allow` | `['.']` | `$ref` ファイルが入っているべきフォルダーまたは glob（`root` 基準）。エントリはプロジェクトフォルダーに追加される |
-| `read.deny` | Secret files | `allow` の内側でも拒否する glob。エントリは secret リストに追加される |
-| `read.extensions` | `.json`, `.yaml`, `.yml`, `.md` | `$ref` ファイルが持つべき拡張子。エントリはリストに追加される |
+| `read.allow` | `['.']` | The folders or globs (relative to `root`) that a `$ref` file must be in. Entries are added to the project folder |
+| `read.deny` | Secret files | Globs that are refused even inside `allow`. Entries are added to the secret list |
+| `read.extensions` | `.json`, `.yaml`, `.yml`, `.md` | The extensions a `$ref` file must have. Entries are added to the list |
 
-glob は `*` / `**` / `?` / ネストしない `{a,b}` グループを受け付ける。`[abc]` クラスと `!` 否定はなく、大文字小文字を区別する。スラッシュを含まない `deny` パターンは、どのフォルダーでもファイル名に一致する。
+A glob accepts `*` / `**` / `?` / non-nested `{a,b}` groups. There are no `[abc]` classes and no `!` negation, and matching is case-sensitive. A `deny` pattern without a slash matches the file name in any folder.
 
 ### net
 
-Kubb がリクエストしてよいホスト。`false` はどこにも届かず、`true` は任意のホストに届く。
+The hosts Kubb may request. `false` reaches nowhere; `true` reaches any host.
 
 | Setting | Default | What it does |
 |---------|---------|--------------|
-| `net.public` | `true` | アドレスがすべて public なホストを許可する。`false` で `allow` のホストのみ |
-| `net.allow` | `[]` | 常に許可するホスト（private も可）: `host` / `*.host` / `host:port` / IP アドレス |
-| `net.deny` | `[]` | 常に拒否するホスト。`allow` より優先 |
-| `net.proxy` | `false` | HTTP_PROXY / HTTPS_PROXY 経由で送る（下記 Proxy） |
-| `net.transport` | `nodeTransport` | 接続を開くコード |
+| `net.public` | `true` | Allows hosts whose addresses are all public. With `false`, only hosts in `allow` |
+| `net.allow` | `[]` | Hosts that are always allowed (private ones too): `host` / `*.host` / `host:port` / an IP address |
+| `net.deny` | `[]` | Hosts that are always refused. Takes precedence over `allow` |
+| `net.proxy` | `false` | Send through HTTP_PROXY / HTTPS_PROXY (see Proxy below) |
+| `net.transport` | `nodeTransport` | The code that opens a connection |
 
-`localhost`・private ネットワークアドレス・クラウドの metadata アドレスは public ではない。リダイレクトのたびに同じルールで検査する。
+`localhost`, private network addresses and cloud metadata addresses are not public. Every redirect is checked with the same rules.
 
 ### Secret files
 
-`read: true` でも常に拒否されるファイル:
+Files that are always refused, even with `read: true`:
 
-- `.env` と `.env.*`
-- 鍵・証明書: `*.crt`, `*.pem`, `*.key`, `*.p12`, `*.pfx`, `*.cer`, `*.der`
+- `.env` and `.env.*`
+- Keys and certificates: `*.crt`, `*.pem`, `*.key`, `*.p12`, `*.pfx`, `*.cer`, `*.der`
 - `.npmrc`, `.netrc`, `auth.json`, `token.json`, `kubeconfig*`
 - `credentials*.json`, `credentials*.yaml`, `credentials*.yml`, `service-account*.json`
-- `secret.*` と `secrets.*`
+- `secret.*` and `secrets.*`
 - `*.tfstate`, `*.tfvars`, `*.tfvars.json`
-- `.git` / `.ssh` / `.aws` / `.kube` / `.gnupg` / `.docker` / `.kubb` 配下のすべて
+- Everything under `.git` / `.ssh` / `.aws` / `.kube` / `.gnupg` / `.docker` / `.kubb`
 
 ## Notes
 
-- Source: https://kubb.dev/docs/5.x/reference/security （kubb@5.40.0 の docs/5.x/reference/security.md、取得日 2026-12-10）
+- Source: https://kubb.dev/docs/5.x/reference/security (kubb@5.40.0, docs/5.x/reference/security.md, retrieved 2026-12-10)
 - Migration (5.20 → 5.40): `security` was added in 5.29.0 (#4842). `kubb studio --allow-file-refs` was removed in the same release; use `security: { read: { allow: [...] } }` instead (changelog v5.29.0)
-- Source inconsistency: [configuration](./configuration.md) の公式ページは `security` の型を `read` / `net` それぞれ `{ allow?: string[]; deny?: string[] }` までとして書くが、本ページと `@kubb/core` 5.40.0 の型定義（`dist/index.d.ts` の `SecurityRead` / `SecurityNet`）は `read.extensions`、`net.public`、`net.proxy`、`net.transport` も持つ。本ページの表は型定義と一致する。`net.allow` について型定義のコメントは `host` / `*.host` / `host:port` のみを挙げ、本ページの「or an IP address」は型定義のコメントに無い
+- Source inconsistency: the official page for [configuration](./configuration.md) writes the type of `security` only up to `{ allow?: string[]; deny?: string[] }` for each of `read` / `net`, but this page and the `@kubb/core` 5.40.0 type definitions (`SecurityRead` / `SecurityNet` in `dist/index.d.ts`) also have `read.extensions`, `net.public`, `net.proxy` and `net.transport`. The tables on this page match the type definitions. For `net.allow`, the type comment lists only `host` / `*.host` / `host:port`; "an IP address" on this page is not in the type comment
 
 ### The input
 
-config の `input` は常に読める。
+The config's `input` can always be read.
 
-- ファイル input のフォルダーは読める
-- URL input のオリジン上の URL はすべて許可される
-- git input のホストは許可される。`net` ルールが拒否するホスト上の git リポジトリは fetch されない
+- The folder of a file input is readable
+- Every URL on the origin of a URL input is allowed
+- The host of a git input is allowed. A git repository on a host that the `net` rules refuse is not fetched
 
 ### Different rules per environment
 
-config は TypeScript なので、環境に応じてルールを変えられる:
+The config is TypeScript, so the rules can differ by environment:
 
 ```ts
 import { defineConfig } from 'kubb/config'
@@ -102,9 +102,9 @@ export default defineConfig({
 
 ### Proxy
 
-`net.proxy: true` では HTTP_PROXY / HTTPS_PROXY 経由で送る。接続は proxy が行うため、Kubb はホスト名のみ検査する。
+With `net.proxy: true`, requests go through HTTP_PROXY / HTTPS_PROXY. The proxy makes the connection, so Kubb checks only the host name.
 
-NO_PROXY に載ったホストは直接接続になり、アドレス検査が行われる。エントリは `host` / `.host` / `host:port` / `*`。`10.0.0.0/8` のようなアドレス範囲には一致しない。
+A host listed in NO_PROXY is connected to directly, and its address is checked. Entries are `host` / `.host` / `host:port` / `*`. An address range such as `10.0.0.0/8` does not match.
 
 ### Kubb Studio
 
@@ -113,8 +113,8 @@ NO_PROXY に載ったホストは直接接続になり、アドレス検査が�
 | A self-hosted Kubb Studio runner | The built-in rules | Open and close |
 | A hosted Kubb Studio runner | Only the repository of a git input | Only close |
 
-- "Only close" は deny リスト・`false`・`net.public: false` が効き、`allow` リストと `true` は効かないことを指す
-- Studio は `security` オプションをどの permission でも変更できない（[permissions](./permissions.md)）
+- "Only close" means deny lists, `false` and `net.public: false` take effect, while `allow` lists and `true` do not
+- Studio cannot change the `security` option with any permission ([permissions](./permissions.md))
 
 ## Related
 

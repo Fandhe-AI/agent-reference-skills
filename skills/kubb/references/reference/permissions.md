@@ -1,6 +1,6 @@
 # Permissions
 
-[Kubb Studio](https://kubb.studio) が `kubb studio` を動かすマシン上でできることを個別に許可する仕組み。フラグがマシン単位で 1 つずつ付与する。runner は接続時に自分の permission を報告し自身で強制するため、Studio 側から有効にすることはできない。
+The mechanism by which [Kubb Studio](https://kubb.studio) is allowed, one capability at a time, to act on the machine that runs `kubb studio`. A flag grants one permission per machine. The runner reports its own permissions when it connects and enforces them itself, so Studio cannot enable them from its side.
 
 ## Signature / Usage
 
@@ -8,10 +8,10 @@
 npx kubb studio start --allow-read --allow-write
 ```
 
-- permission は既定でオフ。フラグで渡さなかったものは CLI がプロジェクトごとに 1 回尋ねる
-- 対話端末の外では何も尋ねないため、実行に必要なフラグを渡す
-- 各 permission は、その操作自体に必要な `kubb.config.ts` の変更を含む。`--allow-config-edit` は Studio エディターからの他のすべての config 編集（plugin オプションの変更、plugin の追加など）を含む
-- どのファイル・ホストを spec が読めるかは `kubb.config.ts` の [security](./security.md) が決める
+- Permissions are off by default. For any you did not pass as a flag, the CLI asks once per project
+- Outside an interactive terminal nothing is asked, so pass the flags the run needs
+- Each permission includes the `kubb.config.ts` changes that the action itself needs. `--allow-config-edit` covers every other config edit from the Studio editor (changing plugin options, adding a plugin, and so on)
+- Which files and hosts a spec may read is decided by [security](./security.md) in `kubb.config.ts`
 
 ## Options / Props
 
@@ -19,32 +19,32 @@ npx kubb studio start --allow-read --allow-write
 
 | Flag | Lets Studio |
 |------|-------------|
-| `--allow-read` | 生成ファイルの内容を読む |
-| `--allow-read-input` | パース済みの input spec（Kubb AST）と、生成元の OpenAPI ドキュメントを読む |
-| `--allow-write` | 生成ファイルをディスクに書く |
-| `--allow-config-edit` | `kubb.config.ts` の plugin オプションを変更する |
-| `--allow-add` | `kubb add` で extension と、それが列挙する runtime ライブラリを追加する（`kubb.config.ts` にも追加される） |
-| `--allow-update` | `kubb update` で extension を更新し、それが列挙する runtime ライブラリをインストールする（config は変更しない） |
-| `--allow-remove` | `kubb remove` で extension を削除する（`kubb.config.ts` からも削除される） |
-| `--allow-input-edit` | `kubb studio push` または Studio エディターが送る input spec を保存し、`input` をそれに向ける |
-| `--allow-exec` | formatter・linter・`output.postGenerate` を実行する |
+| `--allow-read` | Read the contents of generated files |
+| `--allow-read-input` | Read the parsed input spec (the Kubb AST) and the OpenAPI document it was generated from |
+| `--allow-write` | Write generated files to disk |
+| `--allow-config-edit` | Change the plugin options in `kubb.config.ts` |
+| `--allow-add` | Add an extension, and the runtime libraries it lists, with `kubb add` (also added to `kubb.config.ts`) |
+| `--allow-update` | Update an extension, and install the runtime libraries it lists, with `kubb update` (does not change the config) |
+| `--allow-remove` | Remove an extension with `kubb remove` (also removed from `kubb.config.ts`) |
+| `--allow-input-edit` | Save an input spec sent by `kubb studio push` or the Studio editor, and point `input` at it |
+| `--allow-exec` | Run formatters, linters and `output.postGenerate` |
 
-### 各 permission が変えること
+### What each permission changes
 
-- `--allow-read` なしでも生成とファイルパスの報告は行われるが、Studio は内容を表示できない
-- `--allow-read` では、接続時に `output.path` 内の既存ファイルを読み込むため、**Generate** の前に閲覧できる
-- `--allow-config-edit` は plugin オプションを含む。Studio は `security` オプションをどの permission でも変更できない
-- `--allow-input-edit` は Studio が送る input spec を保存し `input` をそれに向ける。貼り付けたドキュメントは `openapi.yaml`（JSON なら `openapi.json`、後続の config エントリは `openapi-<entry>`）に保存される。URL や git ファイルは、ホストが `localhost` のように public でない場合を除き、そのまま `input` に入る
-- runner は直近の生成を `KUBB_RUNNER_MAX_GENERATIONS` の上限まで保持し、初回出力には別の予算を持つ。変更のない出力は再接続しても ID を保つ
+- Without `--allow-read`, generation and reporting of file paths still happen, but Studio cannot show the contents
+- With `--allow-read`, existing files in `output.path` are loaded on connect, so you can view them before **Generate**
+- `--allow-config-edit` includes plugin options. Studio cannot change the `security` option with any permission
+- `--allow-input-edit` saves the input spec Studio sends and points `input` at it. A pasted document is saved as `openapi.yaml` (`openapi.json` for JSON, and `openapi-<entry>` for later config entries). A URL or git file goes into `input` as it is, unless the host is not public, such as `localhost`
+- The runner keeps recent generations up to `KUBB_RUNNER_MAX_GENERATIONS`, and the first output has a separate budget. Output that has not changed keeps its ID across reconnects
 
 ## Notes
 
-- Source: https://kubb.dev/docs/5.x/reference/permissions （kubb@5.40.0 の docs/5.x/reference/permissions.md、取得日 2026-12-10）
-- 古いフラグ `--allow-install` / `--allow-save-input` / `--allow-read-ast` は動作し続け、CLI は新しいフラグ名を示す deprecation 警告を出す（公式記載）。`@kubb/cli` 5.40.0 の `dist/shared-*.js` の `renamedStudioPermissions` で確認: `allowInstall` → `allowAdd`、`allowSaveInput` → `allowInputEdit`、`allowReadAst` → `allowReadInput`。旧フラグは help に表示されず、旧名で保存済みの回答も有効
-- Migration (5.20 → 5.40): 5.20 のページは `--allow-install` / `--allow-save-input` / `--allow-read-ast` を使っていた。新名は `--allow-add`（旧 `--allow-install`）、`--allow-input-edit`（旧 `--allow-save-input`）、`--allow-read-input`（旧 `--allow-read-ast`）。`--allow-update` / `--allow-remove` は名前が同じ。5.35 以降の改名は docs の changelog（v5.34.0 で終わる）に記載がなく、docs diff 5.20 → 5.40 と `@kubb/cli` の dist による。`--allow-file-refs` は 5.29.0 で削除され `security` オプションに置き換わった（#4842）
-- Migration (5.20 → 5.40): Kubb Studio は agent を runner と呼ぶ。`Agent*` export は `Runner*` に、`KUBB_AGENT_MAX_GENERATIONS` は `KUBB_RUNNER_MAX_GENERATIONS` に改名された。アップグレードは環境変数を改名し、各プロジェクトで `kubb studio pair` をやり直す（#4918, 5.34.0）
-- permission を後から外す: フラグは追加するだけで、`pair` は保存済みの permission をリセットする。外すには `kubb studio permissions` を実行し、動作中の接続を再起動する（古い permission を保持したままのため）。再起動は同じ `--url` と `--config` で、その permission の `--allow-*` フラグを付けずに行う（付けると再度付与される）
-- hosted（managed）runner は、起動時に与えられた permission を保つ
+- Source: https://kubb.dev/docs/5.x/reference/permissions (kubb@5.40.0, docs/5.x/reference/permissions.md, retrieved 2026-12-10)
+- The old flags `--allow-install` / `--allow-save-input` / `--allow-read-ast` keep working, and the CLI prints a deprecation warning that names the new flag (stated in the official docs). Confirmed in `renamedStudioPermissions` in `dist/shared-*.js` of `@kubb/cli` 5.40.0: `allowInstall` → `allowAdd`, `allowSaveInput` → `allowInputEdit`, `allowReadAst` → `allowReadInput`. The old flags do not appear in help, and answers saved under the old names remain valid
+- Migration (5.20 → 5.40): the 5.20 page used `--allow-install` / `--allow-save-input` / `--allow-read-ast`. The new names are `--allow-add` (formerly `--allow-install`), `--allow-input-edit` (formerly `--allow-save-input`) and `--allow-read-input` (formerly `--allow-read-ast`). `--allow-update` / `--allow-remove` keep the same names. The renames from 5.35 on are not in the docs changelog (which ends at v5.34.0); they come from the docs diff 5.20 → 5.40 and the `@kubb/cli` dist. `--allow-file-refs` was removed in 5.29.0 and replaced by the `security` option (#4842)
+- Migration (5.20 → 5.40): Kubb Studio calls an agent a runner. The `Agent*` exports were renamed to `Runner*`, and `KUBB_AGENT_MAX_GENERATIONS` to `KUBB_RUNNER_MAX_GENERATIONS`. To upgrade, rename the environment variable and redo `kubb studio pair` in each project (#4918, 5.34.0)
+- Removing a permission later: flags only add, and `pair` resets the saved permissions. To remove one, run `kubb studio permissions` and restart the running connection (it still holds the old permissions). Restart with the same `--url` and `--config`, and without the `--allow-*` flag for that permission (passing it grants it again)
+- A hosted (managed) runner keeps the permissions it was given at start
 
 ## Related
 

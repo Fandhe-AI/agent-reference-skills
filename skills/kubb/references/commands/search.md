@@ -1,6 +1,6 @@
 # kubb search
 
-`kubb search <query>` は Kubb registry から plugin / adapter / parser を探すコマンド。クエリの各単語が id・パッケージ名・表示名・description のいずれかに含まれる必要がある（大文字小文字は区別しない）。
+`kubb search <query>` looks up plugins / adapters / parsers in the Kubb registry. Every word of the query must appear in the id, package name, display name or description (case-insensitive).
 
 ## Signature / Usage
 
@@ -13,42 +13,42 @@ ID                              VERSION  DESCRIPTION
 plugin-react-query (installed)  5.14.4   Generates typed TanStack Query helpers for React from your Open…
 ```
 
-単語を減らすと検索が広がる（例: `kubb search query`）。
+Fewer words widen the search (for example `kubb search query`).
 
 ## Arguments
 
 | Name | Required | Description |
 | --- | --- | --- |
-| `<query>` | `true` | 検索する単語。複数語はすべて一致が必要 |
+| `<query>` | `true` | The words to search for. With several words, all must match |
 
 ## Columns
 
 | Name | Description |
 | --- | --- |
-| `ID` | `kubb add` に渡す id。`(installed)` はプロジェクトの `package.json` が既に載せているパッケージ |
-| `VERSION` | registry が pin するバージョン |
-| `DESCRIPTION` | description の最初の文（64 文字で切る） |
+| `ID` | The id to pass to `kubb add`. `(installed)` means the project's `package.json` already lists the package |
+| `VERSION` | The version the registry pins |
+| `DESCRIPTION` | The first sentence of the description (cut at 64 characters) |
 
 ## Environment variables
 
 | Name | Default | Description |
 | --- | --- | --- |
-| `KUBB_REGISTRY` | `https://kubb.dev/registry` | registry のベース URL。`https://`、または `localhost` / `127.0.0.1` / `[::1]` の `http://` のみ |
+| `KUBB_REGISTRY` | `https://kubb.dev/registry` | Base URL of the registry. Only `https://`, or `http://` for `localhost` / `127.0.0.1` / `[::1]` |
 
 ## Exit codes
 
 | Code | When |
 | --- | --- |
-| `0` | 検索が実行された（一致が無くても） |
-| `1` | registry が読めない、または `KUBB_REGISTRY` が上記の形式でない |
-| `2` | クエリが無い、または未知のフラグ |
+| `0` | The search ran (even when nothing matched) |
+| `1` | The registry cannot be read, or `KUBB_REGISTRY` is not in the form above |
+| `2` | The query is missing, or an unknown flag |
 
 ## Notes
 
-- 一致は id 順で最大 20 件を表示し、超える場合は `and <n> more. Add a word to narrow the search.` を出す。一致が無いと `No extensions match "<query>". Try one word, such as zod.`
-- `(installed)` は [list](./list.md) と同じ規則（カレントフォルダーの `package.json` の dependency）。
-- Migration (5.20 → 5.40): `kubb search` は 5.34.0 で追加された（@kubb/cli, #4912）。
-- Source: https://kubb.dev/docs/5.x/reference/commands/search （kubb@5.40.0 の docs/5.x/reference/commands/search.md、取得日 2026-12-10）
+- Matches are shown in id order, at most 20; when there are more, it prints `and <n> more. Add a word to narrow the search.` With no match it prints `No extensions match "<query>". Try one word, such as zod.`
+- `(installed)` follows the same rule as [list](./list.md) (a dependency in the `package.json` of the current folder).
+- Migration (5.20 → 5.40): `kubb search` was added in 5.34.0 (@kubb/cli, #4912).
+- Source: https://kubb.dev/docs/5.x/reference/commands/search (kubb@5.40.0, docs/5.x/reference/commands/search.md, retrieved 2026-12-10)
 
 ## Related
 
