@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud topic filters
 
-Adapted (not in the official docs): in this help text, the `filters` example names the target project with the `PROJECT_ID` placeholder; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -209,62 +209,52 @@ DESCRIPTION
 EXAMPLES
     List all Google Compute Engine instance resources:
 
-        $ gcloud compute instances list \
-            --project=PROJECT_ID
+        $ gcloud compute instances list
 
     List Compute Engine instance resources that have machineType f1-micro:
 
-        $ gcloud compute instances list --filter="machineType:f1-micro" \
-            --project=PROJECT_ID
+        $ gcloud compute instances list --filter="machineType:f1-micro"
 
     List Compute Engine instance resources using a regular expression for zone
     us and not MachineType f1-micro:
 
         $ gcloud compute instances list \
-            --filter="zone ~ us AND -machineType:f1-micro" \
-            --project=PROJECT_ID
+            --filter="zone ~ us AND -machineType:f1-micro"
 
     List Compute Engine instance resources with tag my-tag:
 
-        $ gcloud compute instances list --filter="tags.items=my-tag" \
-            --project=PROJECT_ID
+        $ gcloud compute instances list --filter="tags.items=my-tag"
 
     List Compute Engine instance resources with tag my-tag or my-other-tag:
 
         $ gcloud compute instances list \
-            --filter="tags.items=(my-tag,my-other-tag)" \
-            --project=PROJECT_ID
+            --filter="tags.items=(my-tag,my-other-tag)"
 
     List Compute Engine instance resources with tag my-tag and my-other-tag:
 
         $ gcloud compute instances list \
-            --filter="tags.items=my-tag AND tags.items=my-other-tag" \
-            --project=PROJECT_ID
+            --filter="tags.items=my-tag AND tags.items=my-other-tag"
 
     List Compute Engine instance resources which either have tag my-tag but not
     my-other-tag or have tag alternative-tag:
 
         $ gcloud compute instances list \
             --filter="(tags.items=my-tag AND -tags.items=my-other-tag) OR \
-        tags.items=alternative-tag" \
-            --project=PROJECT_ID
+        tags.items=alternative-tag"
 
     List Compute Engine instance resources which contain the key fingerprint in
     the metadata object:
 
         $ gcloud compute instances list --limit=1 \
-            --filter="metadata.list(show="keys"):fingerprint" \
-            --project=PROJECT_ID
+            --filter="metadata.list(show="keys"):fingerprint"
 
     List Compute Engine instance resources with label my-label with any value:
 
-        $ gcloud compute instances list --filter="labels.my-label:*" \
-            --project=PROJECT_ID
+        $ gcloud compute instances list --filter="labels.my-label:*"
 
     List Container Registry images that have a tag with the value '30e5504145':
 
-        $ gcloud container images list-tags --filter="'tags:30e5504145'" \
-            --project=PROJECT_ID
+        $ gcloud container images list-tags --filter="'tags:30e5504145'"
 
     The last example encloses the filter expression in single quotes because
     the value '30e5504145' could be interpreted as a number in scientific
@@ -274,31 +264,27 @@ EXAMPLES
     (e.g. label.env is 'test' and label.version is alpha):
 
         $ gcloud projects list --format="json" \
-            --filter="labels.env=test AND labels.version=alpha" \
-            --project=PROJECT_ID
+            --filter="labels.env=test AND labels.version=alpha"
 
     List projects that were created on and after a specific date:
 
         $ gcloud projects list \
             --format="table(projectNumber,projectId,createTime)" \
-            --filter="createTime>=2018-01-15" \
-            --project=PROJECT_ID
+            --filter="createTime>=2018-01-15"
 
     List projects that were created on and after a specific date and time and
     sort from oldest to newest (with dates and times listed according to the
     local timezone):
 
         $ gcloud projects list \
-            --format="table(projectNumber,projectId,createTime.date(tz=LOCAL))" --filter="createTime>=2018-01-15T12:00:00" --sort-by=createTime \
-            --project=PROJECT_ID
+            --format="table(projectNumber,projectId,createTime.date(tz=LOCAL))" --filter="createTime>=2018-01-15T12:00:00" --sort-by=createTime
 
     List projects that were created within the last two weeks, using ISO8601
     durations:
 
         $ gcloud projects list \
             --format="table(projectNumber,projectId,createTime)" \
-            --filter="createTime>-P2W" \
-            --project=PROJECT_ID
+            --filter="createTime>-P2W"
 
     For more about ISO8601 durations, see:
     https://en.wikipedia.org/wiki/ISO_8601
@@ -339,14 +325,12 @@ Adapted (not in the official docs): runnable form of the example(s) above: lines
 ```bash
 gcloud compute instances list \
     --limit=1 \
-    --filter="metadata.list(show='keys'):fingerprint" \
-    --project=PROJECT_ID
+    --filter="metadata.list(show='keys'):fingerprint"
 
 gcloud projects list \
     --format="table(projectNumber,projectId,createTime.date(tz=LOCAL))" \
     --filter="createTime>=2018-01-15T12:00:00" \
-    --sort-by=createTime \
-    --project=PROJECT_ID
+    --sort-by=createTime
 ```
 
 ### gcloud beta topic filters
@@ -365,7 +349,6 @@ NAME
 
 ## Notes
 
-- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `filters` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
 - Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
 - Corrected from the official docs (runnable form only; the help text above is verbatim): a double-quoted argument inside the double-quoted `--format` / `--filter` value (for example `date("%Y-%m-%d")`) ends the shell quoting early, so the runnable form uses single quotes inside.

@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud topic formats
 
-Adapted (not in the official docs): in this help text, the `formats` example names the target project with the `PROJECT_ID` placeholder; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -282,49 +282,41 @@ EXAMPLES
 
         $ gcloud compute instances list \
             --format="table[box,title=Instances](name:sort=1, \
-        zone:label=zone, status)" \
-            --project=PROJECT_ID
+        zone:label=zone, status)"
 
     List a nested table of the quotas of a region:
 
         $ gcloud compute regions describe us-central1 \
-            --format="table(quotas:format='table(metric,limit,usage)')" \
-            --project=PROJECT_ID
+            --format="table(quotas:format='table(metric,limit,usage)')"
 
     Print a flattened list of global quotas in CSV format:
 
         $ gcloud compute project-info describe --flatten="quotas[]" \
-            --format="csv(quotas.metric,quotas.limit,quotas.usage)" \
-            --project=PROJECT_ID
+            --format="csv(quotas.metric,quotas.limit,quotas.usage)"
 
     List the disk interfaces for all compute instances as a compact comma
     separated list:
 
         $ gcloud compute instances list \
-            --format="value(disks[].interface.list())" \
-            --project=PROJECT_ID
+            --format="value(disks[].interface.list())"
 
     List the URIs for all compute instances:
 
-        $ gcloud compute instances list --format="value(uri())" \
-            --project=PROJECT_ID
+        $ gcloud compute instances list --format="value(uri())"
 
     List all compute instances with their creation timestamps displayed
     according to the local timezone:
 
         $ gcloud compute instances list \
-            --format="table(name,creationTimestamp.date(tz=LOCAL))" \
-            --project=PROJECT_ID
+            --format="table(name,creationTimestamp.date(tz=LOCAL))"
 
     List the project authenticated user email address:
 
-        $ gcloud info --format="value(config.account)" \
-            --project=PROJECT_ID
+        $ gcloud info --format="value(config.account)"
 
     Return the scope of the current instance:
 
-        $ gcloud compute zones list --format="value(selfLink.scope())" \
-            --project=PROJECT_ID
+        $ gcloud compute zones list --format="value(selfLink.scope())"
 
     selfLink is a fully qualified name. (e.g.
     'https://www.googleapis.com/compute/v1/projects/my-project/zones/us-central1-a')
@@ -334,24 +326,21 @@ EXAMPLES
     scope of the current instance:
 
         $ gcloud compute zones list \
-            --format="value(selfLink.scope(projects))" \
-            --project=PROJECT_ID
+            --format="value(selfLink.scope(projects))"
 
     List all scopes enabled for a Compute Engine instance and flatten the
     multi-valued resource:
 
         $ gcloud compute instances list \
-            --format="flattened(name,serviceAccounts[].email,serviceAccounts[].scopes[].basename())" \
-            --project=PROJECT_ID
+            --format="flattened(name,serviceAccounts[].email,serviceAccounts[].scopes[].basename())"
 
     Display a multi-valued resource's service account keys with the
     corresponding service account, extracting just the first '/' delimited part
     with segment(0):
 
         $ gcloud iam service-accounts keys list \
-            --iam-account=svc-2-123@test-minutia-123.iam.gserviceaccount.com--project=PROJECT_ID \
-            --format="table(name.scope(serviceAccounts).segment(0):label='service Account',name.scope(keys):label='keyID',validAfterTime)" \
-            --project=PROJECT_ID
+            --iam-account=svc-2-123@test-minutia-123.iam.gserviceaccount.com \
+            --format="table(name.scope(serviceAccounts).segment(0):label='service Account',name.scope(keys):label='keyID',validAfterTime)"
 
     The last example returns a table with service account names without their
     full paths, keyID and validity.
@@ -368,12 +357,10 @@ Adapted (not in the official docs): runnable form of the example(s) above: lines
 
 ```bash
 gcloud compute instances list \
-    --format="flattened(name,serviceAccounts[].email,serviceAccounts[].scopes[].basename())" \
-    --project=PROJECT_ID
+    --format="flattened(name,serviceAccounts[].email,serviceAccounts[].scopes[].basename())"
 
 gcloud iam service-accounts keys list \
     --iam-account=svc-2-123@test-minutia-123.iam.gserviceaccount.com \
-    --project=PROJECT_ID \
     --format="table(name.scope(serviceAccounts).segment(0):label='service Account',name.scope(keys):label='keyID',validAfterTime)"
 ```
 
@@ -393,7 +380,6 @@ NAME
 
 ## Notes
 
-- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `formats` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
 - Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
 - Corrected from the official docs (runnable form only; the help text above is verbatim): the help wraps a line between a flag value and the next flag with a bare backslash, which drops the space; the runnable form restores the space before the next flag.

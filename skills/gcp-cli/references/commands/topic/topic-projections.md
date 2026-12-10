@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud topic projections
 
-Adapted (not in the official docs): in this help text, the `projections` example names the target project with the `PROJECT_ID` placeholder; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -962,18 +962,15 @@ EXAMPLES
 
         $ gcloud compute instances list \
             --format="table(name:sort=2:align=center:label=INSTANCE, \
-        zone:sort=1:reverse, creationTimestamp.date("%Y-%m-%d"):label=START)" \
-            --project=PROJECT_ID
+        zone:sort=1:reverse, creationTimestamp.date("%Y-%m-%d"):label=START)"
 
     List only the name, status and zone instance resource keys in YAML format:
 
-        $ gcloud compute instances list --format="yaml(name, status, zone)" \
-            --project=PROJECT_ID
+        $ gcloud compute instances list --format="yaml(name, status, zone)"
 
     List only the config.account key value(s) in the info resource:
 
-        $ gcloud info --format="value(config.account)" \
-            --project=PROJECT_ID
+        $ gcloud info --format="value(config.account)"
 
     List the name, id, and description of an imaginary foo resource, fixing the
     name column width to 16 characters, wrapping the id column with the default
@@ -981,8 +978,7 @@ EXAMPLES
     characters:
 
         $ gcloud example foo list \
-            --format="table(name:width=16, id:wrap, description:wrap=20)" \
-            --project=PROJECT_ID
+            --format="table(name:width=16, id:wrap, description:wrap=20)"
 
 NOTES
     These variants are also available:
@@ -996,8 +992,7 @@ Adapted (not in the official docs): runnable form of the example(s) above: lines
 
 ```bash
 gcloud compute instances list \
-    --format="table(name:sort=2:align=center:label=INSTANCE, zone:sort=1:reverse, creationTimestamp.date('%Y-%m-%d'):label=START)" \
-    --project=PROJECT_ID
+    --format="table(name:sort=2:align=center:label=INSTANCE, zone:sort=1:reverse, creationTimestamp.date('%Y-%m-%d'):label=START)"
 ```
 
 ### gcloud beta topic projections
@@ -1016,7 +1011,6 @@ NAME
 
 ## Notes
 
-- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `projections` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
 - Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
 - Corrected from the official docs (runnable form only; the help text above is verbatim): a double-quoted argument inside the double-quoted `--format` / `--filter` value (for example `date("%Y-%m-%d")`) ends the shell quoting early, so the runnable form uses single quotes inside.
