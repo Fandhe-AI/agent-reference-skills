@@ -41,7 +41,7 @@ curl -X POST "https://api.anthropic.com/v1/organizations/workspaces/{workspace_i
 - `wrkspc_` prefix; maximum 1,000 workspaces per organization by default (archived workspaces and the default workspace don't count); creating one at the limit returns 400 `Workspace limit reached`
 - API keys are scoped to a single workspace and can only access resources within it (Files, Message Batches, Skills)
 - MCP tunnels are managed with a `workspace:manage_tunnels` OAuth token via Workload Identity Federation, not a workspace API key
-- Workspace limits can only be set lower than organization limits; organization-wide limits always apply even if workspace limits sum higher
+- Workspace limits can keep a workspace below the organization's limits but cannot raise them; organization-wide limits always apply. For workspace rate limits the API stores a value above the organization's limit but enforces the lower of the two (see endpoints-admin/workspaces.md)
 - Archiving a workspace immediately and irreversibly revokes all its API keys
 - Default workspace ID: it appears in the `anthropic-workspace-id` response header, is accepted by Get Workspace and Update Workspace (Update rejects a new name), and is the `scope` of a Developer API key scoped to it. The Usage and Cost Analytics API reports its usage under that ID; the legacy Usage and Cost API shows `workspace_id: null`
 - The `anthropic-workspace-id` response header carries the `wrkspc_` ID that the request's key or token resolved to (absent on Admin API requests and on failures before authentication such as 401); on Claude Platform on AWS a request names its workspace in that header and IAM policies on the workspace ARN control access

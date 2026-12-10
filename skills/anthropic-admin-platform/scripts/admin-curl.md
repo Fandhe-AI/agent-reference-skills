@@ -214,7 +214,7 @@ curl "https://api.anthropic.com/v1/organizations/spend_limits/effective?limit=20
     -H "anthropic-version: 2023-06-01"
 ```
 
-`read:spend_limits` スコープが必要。Claude Enterprise 向け（Claude Console 組織は早期アクセス preview）。金額は課金通貨の minor unit（USD ならセント）の文字列で、`amount` が `null` なら unlimited。
+`read:spend_limits` スコープが必要。Claude Enterprise 専用（Claude Console 組織は対象外）。金額は課金通貨の minor unit（USD ならセント）の文字列で、`amount` が `null` なら unlimited。
 
 ## Spend Limits: 単一 spend limit の取得
 
