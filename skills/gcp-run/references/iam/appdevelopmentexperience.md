@@ -6,13 +6,14 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions/appdevelopmente
 
 ## Signature / Usage
 
-Predefined roles of `appdevelopmentexperience` (role ID, description, included permissions) and, for each permission, the roles that contain it.
+Predefined roles of `appdevelopmentexperience` (role ID, description, included permissions) and, for each permission of this service, the roles that contain it.
 
 ### Roles
 
 #### App Development Experience Service Agent (`roles/appdevelopmentexperience.serviceAgent`)
 
-- Give the App Development Experience service agent access to Cloud Platform resources. > \[!WARNING\] > \*\*Warning:\*\* Do not grant service agent roles to any principals except service agents (https://docs.cloud.google.com/iam/docs/service-agents).
+- Give the App Development Experience service agent access to Cloud Platform resources.
+- **Warning:** Do not grant service agent roles to any principals except service agents (https://docs.cloud.google.com/iam/docs/service-agents).
 - Permissions (13): `container.clusters.get`, `container.clusters.update`, `gkehub.features.get`, `gkehub.gateway.delete`, `gkehub.gateway.generateCredentials`, `gkehub.gateway.get`, `gkehub.gateway.patch`, `gkehub.gateway.post`, `gkehub.gateway.put`, `gkehub.locations.get`, `gkehub.locations.list`, `gkehub.memberships.get`, `gkehub.memberships.list`
 
 ### Example: inspect a role

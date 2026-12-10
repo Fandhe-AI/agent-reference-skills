@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud redis instances create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud redis instances create - create a Memorystore Redis instance
@@ -47,7 +49,8 @@ EXAMPLES
     us-central-1 with memory size of 5 GiB, run:
 
         $ gcloud redis instances create my-redis-instance \
-            --region=us-central1 --size=5
+            --region=us-central1 --size=5 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Instance resource - Arguments and flags that specify the Memorystore Redis
@@ -320,10 +323,42 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud redis instances create` | `INSTANCE` | POSITIONAL ARGUMENTS | ID of the instance or fully qualified identifier for the instance. |
+| `gcloud redis instances create` | `--region=REGION` | POSITIONAL ARGUMENTS | The name of the Redis region of the instance. |
+| `gcloud redis instances create` | `--alternative-zone=ALTERNATIVE_ZONE` | FLAGS | A secondary zone for the Redis instance. |
+| `gcloud redis instances create` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud redis instances create` | `--connect-mode=CONNECT_MODE` | FLAGS | Network connection mode used by instances. |
+| `gcloud redis instances create` | `--customer-managed-key=CUSTOMER_MANAGED_KEY` | FLAGS | The KMS key reference that you want to use to encrypt the data at rest for this Redis instance. |
+| `gcloud redis instances create` | `--display-name=DISPLAY_NAME` | FLAGS | A human-readable name for the instance. |
+| `gcloud redis instances create` | `--enable-auth` | FLAGS | Enables Redis AUTH for the instance. |
+| `gcloud redis instances create` | `--labels=[KEY=VALUE,...]` | FLAGS | List of label KEY=VALUE pairs to add. |
+| `gcloud redis instances create` | `--maintenance-window-day=MAINTENANCE_WINDOW_DAY` | FLAGS | Day of week for maintenance window, in UTC time zone. |
+| `gcloud redis instances create` | `--maintenance-window-hour=MAINTENANCE_WINDOW_HOUR` | FLAGS | Hour of day (0 to 23) for maintenance window, in UTC time zone. |
+| `gcloud redis instances create` | `--network=NETWORK` | FLAGS | The name of the Google Compute Engine network to which the instance will be connected. Default: "default". |
+| `gcloud redis instances create` | `--persistence-mode=PERSISTENCE_MODE` | FLAGS | Operation mode for automated persistence. |
+| `gcloud redis instances create` | `--rdb-snapshot-period=RDB_SNAPSHOT_PERIOD` | FLAGS | Attempted period between RDB snapshots. |
+| `gcloud redis instances create` | `--rdb-snapshot-start-time=RDB_SNAPSHOT_START_TIME` | FLAGS | Date and time of the first snapshot in the ISO 1801 format, and alignment time for future snapshots. |
+| `gcloud redis instances create` | `--read-replicas-mode=READ_REPLICAS_MODE` | FLAGS | Read replicas mode used by the instance. |
+| `gcloud redis instances create` | `--redis-config=[KEY=VALUE,...]` | FLAGS | A list of Redis config KEY=VALUE pairs to set on the instance according to http://redis.io/topics/config. |
+| `gcloud redis instances create` | `--redis-version=VERSION` | FLAGS | The version of Redis software. |
+| `gcloud redis instances create` | `--replica-count=REPLICA_COUNT` | FLAGS | The replica count of the instance. |
+| `gcloud redis instances create` | `--reserved-ip-range=RESERVED_IP_RANGE` | FLAGS | For DIRECT\_PEERING mode, the CIDR range of internal addresses that are reserved for this instance. |
+| `gcloud redis instances create` | `--size=SIZE` | FLAGS | The memory size of the instance in GiB. Default: 1. |
+| `gcloud redis instances create` | `--tags=[KEY=VALUE,...]` | FLAGS | List of tag KEY=VALUE pairs to add. |
+| `gcloud redis instances create` | `--tier=TIER` | FLAGS | The service tier of the instance. Default: "basic". |
+| `gcloud redis instances create` | `--transit-encryption-mode=TRANSIT_ENCRYPTION_MODE` | FLAGS | Transit encryption mode used by the instance. |
+| `gcloud redis instances create` | `--zone=ZONE` | FLAGS | The zone of the Redis instance. |
+
 ## Notes
 
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/redis/instances/create (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
