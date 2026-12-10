@@ -50,7 +50,10 @@ There is a `motion` component for every HTML and SVG element (`motion.div`, `mot
 - Compatible with server-side rendering.
 - For drag gestures on touch devices, disable scrolling with the `touch-action` CSS rule.
 - `pinch` isn't part of the default `motion` bundle: wrap in `<LazyMotion features={pinchFeatures}>` (`import { LazyMotion, motion, pinchFeatures } from "motion/react"`). It sets `touch-action: none` (use `style={{ touchAction: "pan-y" }}` to let one finger scroll), works with `drag`, and a pinch never fires `onTap`.
-- `tap` was added in motion 14.10.0 (CHANGELOG: https://github.com/motiondivision/motion/blob/v14.14.0/CHANGELOG.md); `transition.out` (transitions used when exiting a state) was added in 14.7.0 and is listed only in the CHANGELOG, not on the docs page.
+- `tap` was added in motion 14.10.0 (CHANGELOG: https://github.com/motiondivision/motion/blob/v15.0.2/CHANGELOG.md); `transition.out` (transitions used when exiting a state) was added in 14.7.0 and is listed only in the CHANGELOG, not on the docs page.
+- 15.0 (CHANGELOG-only items, not described on the docs page): `motion` renders `opacity: 0` on mount as `0.001`; re-rendering components with unchanged props is about 90% faster and variant switching about 10% faster; adaptive acceleration adjusts how values are animated and rendered for frame rate (CHANGELOG: https://github.com/motiondivision/motion/blob/v15.0.2/CHANGELOG.md).
+- 15.0: the `motion` component loads `layout` and `drag` code on demand the first time a component uses them; see `guides/reduce-bundle-size.md` for `preloadFeatures` and `motion/react-sync` (https://motion.dev/docs/react-upgrade-guide, fetched 2026-12-10).
+- 15.0: SVG values (`cx`, `r`, `fill`, `strokeWidth`) are written as styles instead of attributes where the browser supports them as CSS properties; see `animation/svg.md`.
 - Source: https://motion.dev/docs/react-motion-component (fetched 2026-11-14).
 
 ## Related

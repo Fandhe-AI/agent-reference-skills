@@ -46,9 +46,10 @@ const remaining = useTransform(() => scrollYLength.get() - scrollY.get())
 ## Notes
 
 - Offsets accept named edges (`start`, `center`, `end`), percentages, pixels, and viewport units.
+- 15.0: container scroll polling stops when subscribers are cleared (CHANGELOG: https://github.com/motiondivision/motion/blob/v15.0.2/CHANGELOG.md).
 - Returned values are motion values, composable with `useTransform` and `useSpring`.
 - GPU-accelerated when driving `opacity`, `transform`, `clipPath`, or `filter`.
-- `scrollXLength` and `scrollYLength` always measure the `container`, even when a `target` is set. They were added in motion 14.7.0 (CHANGELOG: https://github.com/motiondivision/motion/blob/v14.14.0/CHANGELOG.md).
+- `scrollXLength` and `scrollYLength` always measure the `container`, even when a `target` is set. They were added in motion 14.7.0 (CHANGELOG: https://github.com/motiondivision/motion/blob/v15.0.2/CHANGELOG.md).
 - Source: https://motion.dev/docs/react-use-scroll (fetched 2026-11-14).
 
 ## Related

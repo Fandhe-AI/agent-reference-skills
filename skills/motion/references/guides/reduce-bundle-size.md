@@ -1,6 +1,6 @@
 # Reduce Bundle Size
 
-Replace the full `motion` component (34kb) with the slim `m` component plus `LazyMotion` to cut the initial bundle to under 4.6kb, loading animation features on demand.
+Replace the full `motion` component (about 33kb) with the slim `m` component plus `LazyMotion` to cut the initial bundle to just over 5kb, loading animation features on demand.
 
 ## Signature / Usage
 
@@ -56,15 +56,19 @@ function App() {
 
 | Name | Type | Description |
 |------|------|-------------|
-| `features` | `FeatureBundle \| LazyFeatureBundle` | `domAnimation` (+15kb) or `domMax` (+25kb); or an async loader that returns the bundle. |
+| `features` | `FeatureBundle \| LazyFeatureBundle` | `domAnimation` (+24kb), `domDrag`, `domLayout` or `domMax` (+38kb); or an async loader that returns the bundle. |
 | `strict` | `boolean` | Throws an error if the full `motion` component is used inside `LazyMotion`, enforcing `m` usage. |
 
 ## Notes
 
 - `m` works identically to `motion` but ships without preloaded features (animations, layout, drag).
-- `domAnimation` (+15kb): animations, variants, exit animations, tap/hover/focus gestures.
-- `domMax` (+25kb): everything in `domAnimation` plus pan/drag and layout animations.
+- `domAnimation` (+24kb): animations, variants, exit animations, tap/hover/focus gestures.
+- `domDrag`: `domAnimation` plus pan/drag gestures, without layout animations (about 11kb smaller than `domMax`).
+- `domLayout`: `domAnimation` plus layout animations, without drag.
+- `domMax` (+38kb): everything above. Use it when combining `drag` with `layout`, `layoutId`, `layoutScroll` or `Reorder`.
+- 15.0: the plain `motion` component loads layout and drag code asynchronously the first time a component uses `layout`, `layoutId` or `drag`. Builds that write a single file and can't load code later should import `motion` from `motion/react-sync`, which has the same exports as `motion/react` with `motion` components that include all features. In tests, `await preloadFeatures()` from `motion/react` when features are needed synchronously (CommonJS builds already include them).
 - Lazy loading defers feature code until after the initial render via a dynamic `import()`.
+- Source: https://motion.dev/docs/react-reduce-bundle-size (fetched 2026-12-10).
 
 ## Related
 

@@ -37,6 +37,7 @@ Detects removal via conditional rendering, `key` prop changes, or list item chan
 - All immediate children require unique, stable `key` props (avoid array indices).
 - `AnimatePresence` must wrap the conditional logic; do not conditionally render `AnimatePresence` itself.
 - Children can read exit state via `useIsPresent()` and `usePresence()` hooks.
+- 15.0: while a child animates out, `AnimatePresence` automatically applies the `inert` attribute to it, so users can't focus or click it and assistive technology doesn't read it. Update tests that find or click an element while it exits (https://motion.dev/docs/react-upgrade-guide, fetched 2026-12-10).
 
 ## Related
 

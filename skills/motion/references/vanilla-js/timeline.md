@@ -107,7 +107,7 @@ Timeline methods (each method that changes the timeline returns it, so calls cha
 - Each segment accepts all `animate()` options except `repeatDelay` and `repeatType`; both `type: "keyframes"` and `type: "spring"` work. Setting `duration` on the whole sequence stretches every segment, label and callback to fit.
 - A label can be an object with its own time (`{ name: "reveal", at: 2 }`), and a nested sequence is placed with `{ sequence: intro, at: "<" }` (times inside it are relative to its start).
 - Every `animate()` call returns a timeline, so segments can be added to a single animation. Timelines work with `scroll()`, and `scopeMotion()` collects the timelines created inside it (see `scope-motion.md`).
-- Mutable timelines (`add` / `move` / `remove` / `call` / `addPause` / `seek` / `playTo`) and relative label offsets were added in motion 14.7.0; 14.10.1 fixed a timeline made only of nested sequences not being recognised as a timeline (CHANGELOG: https://github.com/motiondivision/motion/blob/v14.14.0/CHANGELOG.md).
+- Mutable timelines (`add` / `move` / `remove` / `call` / `addPause` / `seek` / `playTo`) and relative label offsets were added in motion 14.7.0; 14.10.1 fixed a timeline made only of nested sequences not being recognised as a timeline (CHANGELOG: https://github.com/motiondivision/motion/blob/v15.0.2/CHANGELOG.md).
 - Source: https://motion.dev/docs/timeline-sequences (fetched 2026-11-14).
 
 ## Related
