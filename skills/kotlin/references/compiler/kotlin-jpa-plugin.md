@@ -12,8 +12,8 @@ Gradle (`build.gradle.kts`):
 
 ```kotlin
 plugins {
-    kotlin("jvm") version "2.4.21"  // The version of Kotlin to use
-    kotlin("plugin.jpa") version "2.4.21" // The Kotlin JPA plugin
+    kotlin("jvm") version "2.5.0"  // The version of Kotlin to use
+    kotlin("plugin.jpa") version "2.5.0" // The Kotlin JPA plugin
 }
 ```
 
@@ -21,7 +21,7 @@ Maven (`pom.xml`; support is provided by `kotlin-maven-noarg`):
 
 ```xml
 <properties>
-    <kotlin.version>2.4.21</kotlin.version>
+    <kotlin.version>2.5.0</kotlin.version>
 </properties>
 
 <plugin>
@@ -72,8 +72,8 @@ annotation class OpenNoArgAnnotation
 
 ```kotlin
 plugins {
-    kotlin("jvm") version "2.4.21"
-    kotlin("plugin.jpa") version "2.4.21"
+    kotlin("jvm") version "2.5.0"
+    kotlin("plugin.jpa") version "2.5.0"
 }
 
 noArg {
@@ -89,7 +89,7 @@ Maven:
 
 ```xml
 <properties>
-    <kotlin.version>2.4.21</kotlin.version>
+    <kotlin.version>2.5.0</kotlin.version>
 </properties>
 
 <plugin>

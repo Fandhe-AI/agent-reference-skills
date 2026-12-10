@@ -13,7 +13,7 @@ Version catalog:
 ```toml
 [versions]
 # ...
-kotlin = "2.4.21"
+kotlin = "2.5.0"
 
 [plugins]
 # ...

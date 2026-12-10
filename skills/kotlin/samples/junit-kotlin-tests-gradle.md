@@ -10,7 +10,7 @@ Configure Gradle for JUnit and `kotlin.test`, then write a Kotlin JUnit 5 test c
 // build.gradle.kts
 plugins {
     application
-    kotlin("jvm") version "2.4.21"
+    kotlin("jvm") version "2.5.0"
 }
 
 kotlin {
@@ -37,7 +37,7 @@ tasks.test {
 ```toml
 # gradle/libs.versions.toml
 [versions]
-kotlin = "2.4.21"
+kotlin = "2.5.0"
 junit = "6.0.3"
 
 [libraries]

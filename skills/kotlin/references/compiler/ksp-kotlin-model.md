@@ -72,7 +72,7 @@ private val resolveTypes: Boolean,
             val reference = property.type
 
             if (!resolveTypes) {
-                // Inspect the reference without explicitly resolving it.
+                // Inspects the reference without explicitly resolving it.
                 val element =
                     reference.element as? KSClassifierReference ?: continue
 
@@ -82,7 +82,7 @@ private val resolveTypes: Boolean,
                     property,
                 )
             } else {
-                // Resolve once, then reuse the resulting type.
+                // Resolves the reference once, then reuses the resulting type.
                 val type = reference.resolve()
 
                 if (type.isError) {
@@ -105,7 +105,9 @@ private val resolveTypes: Boolean,
 
 ## Notes
 
-- `KSTypeReference` is an unresolved type that preserves the syntactic form in the source; its `KSReferenceElement` can be a `KSClassifierReference` (e.g. `referencedName`) or a `KSCallableReference` (`receiverType`, `functionParameters`, `returnType`), inspectable without resolving.
+- Source: https://kotlinlang.org/docs/ksp-kotlin-model.html (`JetBrains/kotlin-web-site` commit `d37bdfc24c84752337ad01c57d18f3df7ee0e2e0`, retrieved 2026-12-10). Changed versus the previous pin 2f28ab9 / 2026-11-14: wording only plus two code-comment tweaks and `referencedName()`; the page now says `returnType` can be nullable, that `KSTypeReference.element` holds the `KSReferenceElement`, and that the listed reference-element kinds are the most common ones.
+
+- `KSTypeReference` is an unresolved type that preserves the syntactic form in the source; its `KSReferenceElement` can be a `KSClassifierReference` (e.g. `referencedName()`) or a `KSCallableReference` (`receiverType`, `functionParameters`, `returnType`), inspectable without resolving.
 - If generated code references the same types as the source, use the names from `KSTypeReference` instead of resolving; the Kotlin compiler resolves and type-checks them later.
 - Type resolution (`KSTypeReference.resolve()`) is one of the most expensive KSP operations, so KSP doesn't resolve implicitly. Inspect the `KSReferenceElement` first (e.g. `KSClassifierReference.referencedName()`) to filter irrelevant references.
 - Without resolution an imported alias `SqlDate` appears as written (`birthday: writtenName=SqlDate, arguments=0`); with resolution you get semantic information (`birthday: declaration=java.sql.Date, nullability=NULLABLE`, `names: declaration=kotlin.collections.List, nullability=NOT_NULL`).

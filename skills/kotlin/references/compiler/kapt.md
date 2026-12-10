@@ -12,7 +12,7 @@ Gradle:
 
 ```kotlin
 plugins {
-    kotlin("kapt") version "2.4.21"
+    kotlin("kapt") version "2.5.0"
 }
 
 dependencies {
@@ -101,6 +101,7 @@ Behavioral options (all default `false` unless noted):
 | `mapDiagnosticLocations` | Map stub error locations back to Kotlin sources | `mapDiagnosticLocations = true` | `-Kapt-map-diagnostic-locations=true` |
 | `strict` | Stub generation incompatibilities become errors | `strictMode = true` | `-Kapt-strict=true` |
 | `stripMetadata` | Remove `@kotlin.Metadata` from stubs | `stripMetadata = true` | `-Kapt-strip-metadata=true` |
+| `stubGenerationScheme` | Scheme for generating Java stubs: JCTree API (default) or `direct` (Experimental, writes Java sources directly) | `stubGenerationScheme = KaptStubGenerationScheme.DIRECT` | `-Kapt-stub-generation-scheme=direct` (Maven `<stubGenerationScheme>direct</stubGenerationScheme>`) |
 | `verbose` | Verbose kapt logging | `kapt.verbose=true` | not supported |
 | `infoAsWarnings` | Promote info messages to warnings | not directly available | not supported |
 | `includeCompileClasspath` | Scan the compile classpath for processors (default `true`) | `includeCompileClasspath = false` | not supported |
@@ -116,6 +117,7 @@ Diagnostics and statistics:
 
 ## Notes
 
+- Source: https://kotlinlang.org/docs/kapt.html (kapt 2.5.0 "Generate Java stubs" section, `JetBrains/kotlin-web-site` commit `d37bdfc24c84752337ad01c57d18f3df7ee0e2e0`, retrieved 2026-12-10). The `direct` stub generation scheme is Experimental; the JCTree scheme remains the default.
 - Use kapt for Maven projects, or Gradle projects whose Java annotation processor doesn't support KSP yet; use KSP when the processor supports KSP or you create your own processors. In Kotlin docs terms: see `ksp-overview`.
 - kapt is not supported in the IntelliJ build system; to re-run annotation processing in IntelliJ IDEA, launch the build from the Maven tool window.
 - Replace `annotationProcessor` configuration usages with `kapt`. Test processors use `kaptTest` / `kaptAndroidTest` (both extend `kapt`).

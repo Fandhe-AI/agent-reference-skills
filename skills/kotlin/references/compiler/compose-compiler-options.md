@@ -13,7 +13,7 @@ composeCompiler {
     includeSourceInformation = true
 
     featureFlags = setOf(
-        ComposeFeatureFlag.StrongSkipping.disabled(),
+        ComposeFeatureFlag.PausableComposition.disabled(),
         ComposeFeatureFlag.OptimizeNonSkippingGroups
     )
 }
@@ -23,7 +23,7 @@ Enable a flag that is disabled by default by adding it to the set; disable a fla
 
 ```kotlin
 featureFlags = setOf(ComposeFeatureFlag.OptimizeNonSkippingGroups)
-featureFlags = setOf(ComposeFeatureFlag.StrongSkipping.disabled())
+featureFlags = setOf(ComposeFeatureFlag.PausableComposition.disabled())
 ```
 
 Configuring the Compose compiler directly:
@@ -41,6 +41,7 @@ Configuring the Compose compiler directly:
 
 ## Notes
 
+- Source: https://kotlinlang.org/docs/compose-compiler-options.html (`JetBrains/kotlin-web-site` commit `d37bdfc24c84752337ad01c57d18f3df7ee0e2e0`, retrieved 2026-12-10): the `disabled()` examples now use `ComposeFeatureFlag.PausableComposition` (the `StrongSkipping` flag was removed in Kotlin 2.5.0). The official example still shows `ComposeFeatureFlag.OptimizeNonSkippingGroups`, which the 2.5.0 compatibility guide lists as deprecated with an error level (feature enabled by default).
 - The Gradle plugin provides defaults for several options that were only specified manually before Kotlin 2.0. If you set any of them with `freeCompilerArgs`, Gradle reports a duplicate options error.
 - This page covers compiler plugin configuration only. Compose UI APIs (Composable, Modifier, remember) are in android-compose-ui.
 

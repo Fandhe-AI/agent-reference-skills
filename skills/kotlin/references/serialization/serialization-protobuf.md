@@ -11,7 +11,7 @@ Protocol Buffers is a language-neutral binary format, more compact than CBOR bec
 ```kotlin
 // build.gradle(.kts)
 dependencies {
-    implementation("org.jetbrains.kotlinx:kotlinx-serialization-protobuf:1.11.0")
+    implementation("org.jetbrains.kotlinx:kotlinx-serialization-protobuf:1.13.0")
 }
 ```
 

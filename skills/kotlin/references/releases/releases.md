@@ -11,25 +11,25 @@ Release types and cadence, upcoming releases, how to update the Kotlin version i
 ```kotlin
 plugins {
     // Replace `<...>` with the plugin name appropriate for your target environment
-    kotlin("<...>") version "2.4.21"
+    kotlin("<...>") version "2.5.0"
     // For example, if your target environment is JVM:
-    // kotlin("jvm") version "2.4.21"
+    // kotlin("jvm") version "2.5.0"
     // If your target is Kotlin Multiplatform:
-    // kotlin("multiplatform") version "2.4.21"
+    // kotlin("multiplatform") version "2.5.0"
 }
 ```
 
 ```groovy
 plugins {
-    id 'org.jetbrains.kotlin.<...>' version '2.4.21'
+    id 'org.jetbrains.kotlin.<...>' version '2.5.0'
     // For example, if your target environment is JVM:
-    // id 'org.jetbrains.kotlin.jvm' version '2.4.21'
+    // id 'org.jetbrains.kotlin.jvm' version '2.5.0'
 }
 ```
 
 ```xml
 <properties>
-    <kotlin.version>2.4.21</kotlin.version>
+    <kotlin.version>2.5.0</kotlin.version>
 </properties>
 ```
 
@@ -47,12 +47,12 @@ Example from the page: language release 2.2.0 had one tooling release 2.2.20 and
 
 ### Upcoming releases
 
-- 2.5.0: planned for December 2026
 - 2.5.20: planned for March 2027
+- 2.6.0: planned for June 2027
 
 ### Update to a new version
 
-- Latest Kotlin version at fetch time: 2.4.21 (bug fix release; see What's new in Kotlin 2.4.20 for features).
+- Latest Kotlin version at fetch time: 2.5.0 (language release; see What's new in Kotlin 2.5.0).
 - If a project uses `kotlinx` libraries, check whether to update their versions too (Gradle: "Set a dependency on a kotlinx library"; Maven: "Dependency on a kotlinx library").
 - Kotlin has full out-of-the-box support in IntelliJ IDEA and Android Studio; for a new language release the Kotlin plugin migration tools help.
 
@@ -62,14 +62,16 @@ Starting with Kotlin 2.4.0, the Kotlin standard library for the JVM has an 18-mo
 
 | Release line | Release date | End of support | Latest release |
 | --- | --- | --- | --- |
+| 2.5 | December 2, 2026 | June 2, 2028 | 2.5.0 |
 | 2.4 | June 3, 2026 | December 3, 2027 | 2.4.21 |
 
-Example from the page: if the latest release is 2.4.20, a fix is released for 2.4.20 only, not for 2.4.0.
+Example from the page: if the latest release is 2.5.20, a fix is released for 2.5.20 only, not for 2.5.0.
 
 ### Release history (selected)
 
 | Version | Released | Type |
 | --- | --- | --- |
+| 2.5.0 | December 2, 2026 | Language release (Stable Kotlin/Wasm) |
 | 2.4.21 | October 8, 2026 | Bug fix release |
 | 2.4.20 | September 7, 2026 | Tooling release |
 | 2.4.10 | July 14, 2026 | Bug fix release for 2.4.0 |
@@ -90,11 +92,14 @@ The full table on the official page goes back to 1.3.72 (April 15, 2020); each r
 ## Notes
 
 - Dates: this page lists 2.4.0 as released June 3, 2026 and 2.4.10 as July 14, 2026, while the "What's new in Kotlin 2.4.0" page states "Released: July 14, 2026". This page's release history is treated as authoritative.
-- Report security issues through the Kotlin issue tracker (Type Security Problem) or by email to security@jetbrains.org.
-- EAP builds (such as the 2.5.0 preview) are documented on a separate page and are not covered by this skill.
+- Report security issues through the Kotlin issue tracker (Type Security Problem) or by email to security@jetbrains.com.
+- EAP builds (such as 2.5.20 previews) are documented on a separate page and are not covered by this skill.
+
+- Source: https://kotlinlang.org/docs/releases.html (`JetBrains/kotlin-web-site` commit `d37bdfc24c84752337ad01c57d18f3df7ee0e2e0`, retrieved 2026-12-10). The security contact address changed from `security@jetbrains.org` (2026-11-14 pin) to `security@jetbrains.com`.
 
 ## Related
 
+- [What's new in Kotlin 2.5.0](./whatsnew25.md)
 - [What's new in Kotlin 2.4.20](./whatsnew2420.md)
 - [What's new in Kotlin 2.4.0](./whatsnew24.md)
 - [Kotlin evolution principles](./kotlin-evolution-principles.md)

@@ -13,7 +13,7 @@ Automatic configuration. Define versions in `<properties>`:
 ```xml
 <properties>
     <maven.compiler.release>17</maven.compiler.release>
-    <kotlin.version>2.4.21</kotlin.version>
+    <kotlin.version>2.5.0</kotlin.version>
 </properties>
 ```
 

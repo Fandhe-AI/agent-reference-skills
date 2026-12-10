@@ -11,11 +11,11 @@ Overview of the kotlinx.serialization libraries: converting runtime objects to a
 ```kotlin
 // build.gradle.kts
 plugins {
-    kotlin("plugin.serialization") version "2.4.21"
+    kotlin("plugin.serialization") version "2.5.0"
 }
 
 dependencies { 
-    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0")
+    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.13.0")
 }
 ```
 

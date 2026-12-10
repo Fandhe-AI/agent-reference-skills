@@ -12,7 +12,7 @@ Add `kotlin-test-junit5`, write unit (`*Test`) and integration (`*IT`) tests, an
     <dependency>
         <groupId>org.jetbrains.kotlin</groupId>
         <artifactId>kotlin-test-junit5</artifactId>
-        <version>2.4.21</version>
+        <version>2.5.0</version>
         <scope>test</scope>
     </dependency>
 </dependencies>

@@ -28,7 +28,7 @@ getPluginArtifactForNative()  ->  getPluginArtifact()
 | Upper-bound violation errors for inferred types with typealiases, `UPPER_BOUND_VIOLATED` (KTLC-287) | source | 2.2.20 warning; 2.3.0 error |
 | Prohibit `@JvmSerializableLambda` on `inline` / `crossinline` lambdas (KTLC-9) | source | 2.1.20 warning; 2.3.0 error (progressive mode) |
 | Prohibit delegating a Kotlin interface to a Java class when generic signatures don't match (KTLC-267) | source | 2.1.20 warning; 2.3.0 error |
-| Deprecate `return` in expression-bodied functions without explicit return type (KTLC-288) | source | 2.3.0 warning; 2.4.0 error |
+| Deprecate `return` in expression-bodied functions without explicit return type (KTLC-288) | source | 2.3.0 warning; 2.5.0 error |
 | Prohibit inheritance from nullable supertypes introduced via typealias (KTLC-279) | source | 2.2.0 warning; 2.3.0 error |
 | Unify generic signature generation for top-level lambdas and call arguments (KTLC-277) | behavioral | 2.3.0 new behavior (not in progressive mode) |
 | Prohibit reified type parameters inferred as intersection types (KTLC-13) | source | 2.1.0 warning; 2.3.0 error |
@@ -51,7 +51,7 @@ getPluginArtifactForNative()  ->  getPluginArtifact()
 | Change | Type | Deprecation cycle |
 | --- | --- | --- |
 | Unsupported KGP version warning with `kotlin-dsl` + `kotlin("jvm")` (KT-79851) | behavioral | 2.3.0 diagnostic |
-| Deprecate `kotlin-android` plugin for AGP 9.0.0+ (AGP has built-in Kotlin) (KT-81199) | source | 2.3.0 warning (when `android.builtInKotlin` and `android.newDsl=false` are both `false`) |
+| Deprecate `kotlin-android` plugin (AGP 9.0+ has built-in Kotlin) (KT-81199, KT-88622) | source | 2.3.0 warning (when `android.builtInKotlin` and `android.newDsl=false` are both `false`); 2.5.0 warnings for all AGP versions, including `org.jetbrains.kotlin.multiplatform` with `com.android.library` |
 | Deprecate `testApi` configuration (KT-63285) | source | 2.3.0 warning |
 | Deprecate `createTestExecutionSpec()` in `KotlinJsTestFramework` (KT-75449) | source | 2.2.20 warning; 2.3.0 error; 2.4.0 remove |
 | Remove `closureTo()`, `createResultSet()`, `KotlinToolingVersionOrNull()` (use `KotlinToolingVersion()`) (KT-64273) | source | 1.7.20 error; 2.3.0 removed |
@@ -64,7 +64,7 @@ getPluginArtifactForNative()  ->  getPluginArtifact()
 | Deprecate `ExperimentalDceDsl` (KT-81008) | source | 2.2.0 warning; 2.3.0 error; 2.4.0 remove |
 | Deprecate JavaScript utilities (`JsIrBinary.generateTs`, `KotlinJsIrLink.mode`, `NodeJsSetupTask.Companion.NAME`, `Appendable.appendConfigsFromDir()`, `ByteArray.toHex()`, `FileHasher.calculateDirHash()`, `String.jsQuoted()`) (KT-81010) | source | 2.2.0 / 2.2.20 warnings; 2.3.0 errors; 2.4.0 remove |
 | Deprecate migrated D8 and Binaryen properties (moved to `org.jetbrains.kotlin.gradle.targets.wasm`) (KT-81006) | source | 2.2.0 warning; 2.3.0 error; 2.4.0 remove |
-| Deprecate `create()` in `NodeJsExec` DSL (use `register()`) (KT-81004) | source | 2.1.20 warning; 2.3.0 error; 2.4.0 remove |
+| Deprecate `create()` in `NodeJsExec` DSL (use `register()`) (KT-81004, KT-85179) | source, binary | 2.1.20 warning; 2.3.0 error; 2.4.0 hide; 2.5.0 remove |
 | Properties in the `kotlinOptions` DSL (use `compilerOptions`) (KT-76720) | source | 2.0.0 warning; 2.2.0 error; 2.3.0 error for all properties |
 | Deprecate `kotlinArtifacts` API (KT-77066) | source | 2.2.0 warning; 2.3.0 error; 2.4.0 remove |
 | Remove `kotlin.mpp.resourcesResolutionStrategy` Gradle property (KT-74955) | source | 2.2.0 diagnostic; 2.3.0 removed |
@@ -76,7 +76,7 @@ getPluginArtifactForNative()  ->  getPluginArtifact()
 | Deprecate `getPluginArtifactForNative()` (use `getPluginArtifact()`) (KT-78870) | source | 2.2.20 warning; 2.3.0 error; 2.4.0 remove |
 | Registering generated sources: use `generatedKotlin`; use `allKotlinSources` to access all sources (KT-45161) | source | 2.3.0 new Experimental API |
 | Deprecate `kotlin.publishJvmEnvironmentAttribute` (KT-83678) | source | 2.3.20 warning; 2.4.0 remove |
-| Deprecate `CleanableStore` and `CleanDataTask` (KT-78104) | source | 2.3.20 warning; 2.4.20 error |
+| Deprecate `CleanableStore`, `CleanDataTask` and `DownloadableFile` (KT-78104, KT-77241); the `yarnKotlinClean`, `binaryenKotlinClean`, `d8KotlinClean`, `wasmtimeKotlinClean` and `nodeKotlinClean` tasks are removed | source, binary, behavioral | 2.3.20 warning; 2.4.20 error; 2.5.0 remove |
 | Deprecate `kotlin.kmp.isolated-projects.support` (KT-79257) | source | 2.3.20 warning |
 | Deprecate `kotlin.mpp.enableKotlinToolingMetadataArtifact` (KT-79924) | source | 2.3.20 warning; 2.4.0 remove support |
 | Deprecate `LanguageSettings.enableLanguageFeature` DSL (KT-82323, KT-82847) | source | 2.3.20 warning; 2.4.0 error |
@@ -94,6 +94,7 @@ getPluginArtifactForNative()  ->  getPluginArtifact()
 
 - Entries with a 2.3.20 deprecation cycle (for example the "out of process" strategy) were added after the 2.3.0 release.
 - For the 2.4 follow-up cycle, see the 2.4.x guide; several items here reach removal or error level in 2.4.0.
+- 2.5.0 follow-up cycles (retrieved 2026-12-10 from `JetBrains/kotlin-web-site` commit `d37bdfc24c84752337ad01c57d18f3df7ee0e2e0`): see the 2.5.x guide for the full migration list.
 
 ## Related
 
