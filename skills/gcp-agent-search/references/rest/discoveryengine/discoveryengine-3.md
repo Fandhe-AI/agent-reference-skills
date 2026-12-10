@@ -1687,7 +1687,7 @@ Authorization: Bearer ACCESS_TOKEN
 | `parent` | path | string | yes | Required. The parent location resource name (corrected from the Discovery document, which says "branch"; see Notes), such as `projects/{project}/locations/{location}`. |
 | `filter` | query | string | no | Optional. The filter to apply to the list results. The supported fields are: \* `subscription_tier` \* `state` Examples: \* `subscription_tier=SUBSCRIPTION_TIER_SEARCH,state=ACTIVE` - Lists all active search license configs. \* `state=ACTIVE` - Lists all active license configs. The filter string should be a comma-separated list of field=value pairs. |
 | `pageSize` | query | integer (int32) | no | Optional. Not supported. |
-| `pageToken` | query | string | no | Optional. Not supported. In the REST JSON response the field is `nextPageToken` (`GoogleCloudDiscoveryengineV1ListLicenseConfigsResponse`); pass its value as `pageToken`. |
+| `pageToken` | query | string | no | Optional. Not supported. |
 
 ### `discoveryengine.projects.locations.licenseConfigs.patch` parameters
 

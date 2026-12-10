@@ -1051,7 +1051,7 @@ Authorization: Bearer ACCESS_TOKEN
 |---|---|---|---|---|
 | `parent` | path | string | yes | Required. Format: `billingAccounts/{billing_account}`. |
 | `pageSize` | query | integer (int32) | no | Optional. Not supported. |
-| `pageToken` | query | string | no | Optional. Not supported. In the REST JSON response the field is `nextPageToken` (`GoogleCloudDiscoveryengineV1alphaListBillingAccountLicenseConfigsResponse`); pass its value as `pageToken`. |
+| `pageToken` | query | string | no | Optional. Not supported. |
 
 ### `discoveryengine.billingAccounts.billingAccountLicenseConfigs.retractLicenseConfig` parameters
 
