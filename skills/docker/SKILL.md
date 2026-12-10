@@ -17,7 +17,7 @@ Docker Engine / Dockerfile / Docker Compose / Buildx (BuildKit) の公式ドキ�
 - 出典は docs.docker.com の Markdown twin（`<path>.md`）。取得日 2026-12-10 JST
 - 原本 `docker/docs` の `main` は `ae91be2d2cd902a4a4abb0513c7d53b022475437`（2026-12-09T13:57:50+01:00）。`docker/docs` には現行版のリリースタグが無いため SHA で pin（取得日の `main` 先頭 28f1f9f は Ask Docker 関連のみの追加で本 skill の範囲に差分なし）
 - 同 SHA の `go.mod` / `_vendor/modules.txt` に書かれた vendoring 版を正とする: CLI v29.10.1 / Engine v29.10.1（`hugo.yaml` の `docker_ce_version`）/ Engine API v1.57.0 / BuildKit v0.35.1 / Buildx v0.39.1 / Compose v5.8.1
-- 旧 pin（553482c、2026-11-14）との差分（Compose file の `services` ページの container-spec / workload-spec / jobs への分割、SLSA provenance v1 既定化、`oci-mediatypes` 既定値、local exporter の `mode=delete`、S3 キャッシュの追加パラメータ、`TARGETSTAGE`、実験的 Jobs 等）を反映済み。さらに前の旧 pin（31d174d、2026-10-16）からの差分のうち skill の範囲（Dockerfile / build / bake / Compose / buildx / GitHub Actions）を反映済み。公式側が旧版のままのページ（Compose インストール手順の v5.6.0 など）は原文どおり。`scripts/` のうち CLI 例由来のページ（cli-cheatsheet / cleanup-prune / buildx-bake / install-engine）は取得日 2026-10-16 のまま未再取得（該当 CLI 例に差分なし）
+- 旧 pin（553482c、2026-11-14）との差分（Compose file の `services` ページの container-spec / workload-spec / jobs への分割、SLSA provenance v1 既定化、`oci-mediatypes` 既定値、local exporter の `mode=delete`、S3 キャッシュの追加パラメータ、`TARGETSTAGE`、実験的 Jobs 等）を反映済み。さらに前の旧 pin（31d174d、2026-10-16）からの差分のうち skill の範囲（Dockerfile / build / bake / Compose / buildx / GitHub Actions）を反映済み。公式側が旧版のままのページ（Compose インストール手順の v5.6.0 など）は原文どおり。`scripts/` のうち CLI 例由来のページ（cli-cheatsheet / cleanup-prune / buildx-bake）は取得日 2026-10-16 のまま未再取得（該当 CLI 例に差分なし）。install-engine は対応ディストリビューション表に AlmaLinux / Oracle Linux / Rocky Linux のみ 2026-12-10 で追加（本文の手順は 2026-10-16 のまま）
 - `hugo.yaml` の `buildkit_version` 0.32.0 は例示用の値であり、版の根拠にしない
 
 ## ディレクトリ構成

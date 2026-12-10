@@ -4,7 +4,7 @@ source: https://docs.docker.com/engine/install/
 
 # Install Engine
 
-Guide to installing Docker Engine on Linux (apt / dnf repositories, docker group, systemd enablement). Source: `https://docs.docker.com/engine/install/{ubuntu,debian,fedora,rhel,centos,raspberry-pi-os,binaries,linux-postinstall}/` (retrieved 2026-10-16 JST). Installing Docker Desktop is not covered.
+Guide to installing Docker Engine on Linux (apt / dnf repositories, docker group, systemd enablement). Source: `https://docs.docker.com/engine/install/{ubuntu,debian,fedora,rhel,centos,raspberry-pi-os,binaries,linux-postinstall}/` (retrieved 2026-10-16 JST; the AlmaLinux / Oracle Linux / Rocky Linux rows were added from docker/docs @ ae91be2, 2026-12-10 JST). Installing Docker Desktop is not covered.
 
 Adapted: steps that need `sudo` (package install, repository setup, systemd, uninstall) are described in prose with links to the official pages instead of copy-paste commands.
 
