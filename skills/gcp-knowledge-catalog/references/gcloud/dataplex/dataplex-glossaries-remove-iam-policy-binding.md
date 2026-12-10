@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud dataplex glossaries remove-iam-policy-binding
 
-Adapted (not in the official docs): in this help text, the IAM policy examples use placeholders for principals on real email domains; the other email addresses and domains on real email domains use the reserved `example.com` domain; the example starts on its own line instead of after "run:" (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the IAM policy examples name the target project (`--project=PROJECT_ID`) and use placeholders for principals on real email domains; the other email addresses and domains on real email domains use the reserved `example.com` domain; the example starts on its own line instead of after "run:" (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -28,10 +28,10 @@ DESCRIPTION
 EXAMPLES
     To remove an IAM policy binding for the role roles/dataplex.viewer for the
     user PRINCIPAL_EMAIL from a glossary test-glossary within projet
-    test-project in location us-central1, run:
+    PROJECT_ID in location us-central1, run:
 
         $ gcloud dataplex glossaries remove-iam-policy-binding \
-            test-glossary --project=test-project --location=us-central1 \
+            test-glossary --project=PROJECT_ID --location=us-central1 \
             --role=roles/dataplex.viewer --member=user:PRINCIPAL_EMAIL \
             See https://cloud.google.com/dataplex/docs/iam-roles for \
             details of policy role and member types.
