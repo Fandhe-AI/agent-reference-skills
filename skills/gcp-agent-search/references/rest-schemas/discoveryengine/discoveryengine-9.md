@@ -11,6 +11,16 @@ source:
 
 Message types referenced by the methods listed under `references/rest/discoveryengine/`.
 
+### `GoogleCloudDiscoveryengineV1alphaWidgetConfigDataStoreUiConfig`
+
+- UI component configuration for data store.
+- Version: v1alpha
+
+### `GoogleCloudDiscoveryengineV1alphaWidgetConfigFacetField`
+
+- Facet fields that store the mapping of fields to end user widget appearance.
+- Version: v1alpha
+
 ### `GoogleCloudDiscoveryengineV1alphaWidgetConfigHomepageSetting`
 
 - Describes the homepage setting of the widget. It includes all homepage related settings and configurations, such as shortcuts.
@@ -84,7 +94,7 @@ Message types referenced by the methods listed under `references/rest/discoverye
 ### `GoogleCloudDiscoveryengineV1alphaWorkspaceConfig`
 
 - Config to store data store type configuration for workspace data
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaWorkspaceSettings`
 
@@ -94,7 +104,7 @@ Message types referenced by the methods listed under `references/rest/discoverye
 ### `GoogleCloudDiscoveryengineV1betaAclConfig`
 
 - Access Control Configuration.
-- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1betaAdvancedCompleteQueryRequest`
 
@@ -144,17 +154,17 @@ Message types referenced by the methods listed under `references/rest/discoverye
 ### `GoogleCloudDiscoveryengineV1betaAdvancedSiteSearchConfig`
 
 - Configuration data for advance site search.
-- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1betaAgentGatewaySetting`
 
 - Agent Gateway setting, which may be attached to Gemini Enterprise resources for egress control of Gemini Enterprise agents to agents and tools outside of Gemini Enterprise.
-- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1betaAgentGatewaySettingAgentGatewayReference`
 
 - Reference to an Agent Gateway resource.
-- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1betaAlloyDbSource`
 
@@ -548,7 +558,7 @@ Message types referenced by the methods listed under `references/rest/discoverye
 ### `GoogleCloudDiscoveryengineV1betaBatchCreateTargetSiteMetadata`
 
 - Metadata related to the progress of the SiteSearchEngineService.BatchCreateTargetSites operation. This will be returned by the google.longrunning.Operation.metadata field.
-- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1betaBatchCreateTargetSitesRequest`
 
@@ -558,7 +568,7 @@ Message types referenced by the methods listed under `references/rest/discoverye
 ### `GoogleCloudDiscoveryengineV1betaBatchCreateTargetSitesResponse`
 
 - Response message for SiteSearchEngineService.BatchCreateTargetSites method.
-- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1betaBatchGetDocumentsMetadataResponse`
 
@@ -578,7 +588,7 @@ Message types referenced by the methods listed under `references/rest/discoverye
 ### `GoogleCloudDiscoveryengineV1betaBatchUpdateUserLicensesMetadata`
 
 - Metadata related to the progress of the UserLicenseService.BatchUpdateUserLicenses operation. This will be returned by the google.longrunning.Operation.metadata field.
-- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1betaBatchUpdateUserLicensesRequest`
 
@@ -593,12 +603,13 @@ Message types referenced by the methods listed under `references/rest/discoverye
 ### `GoogleCloudDiscoveryengineV1betaBatchUpdateUserLicensesResponse`
 
 - Response message for UserLicenseService.BatchUpdateUserLicenses method.
-- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1betaBatchVerifyTargetSitesRequest`
 
 - Request message for SiteSearchEngineService.BatchVerifyTargetSites method.
 - Version: v1beta
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudDiscoveryengineV1betaBigQuerySource`
 
@@ -698,7 +709,7 @@ Message types referenced by the methods listed under `references/rest/discoverye
 ### `GoogleCloudDiscoveryengineV1betaCmekConfig`
 
 - Configurations used to enable CMEK data encryption with Cloud KMS keys.
-- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1betaCompleteQueryResponse`
 
@@ -720,37 +731,49 @@ Message types referenced by the methods listed under `references/rest/discoverye
 - Autocomplete suggestions that are imported from Customer.
 - Version: v1beta
 
-### `GoogleCloudDiscoveryengineV1betaCondition`
-
-- Defines circumstances to be checked before allowing a behavior
-- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes)
-
-### `GoogleCloudDiscoveryengineV1betaConditionQueryTerm`
-
-- Matcher for search request query
-- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes)
-
-### Shape of `GoogleCloudDiscoveryengineV1alphaWidgetConfigHomepageSetting`
+### Shape of `GoogleCloudDiscoveryengineV1alphaWidgetConfigDataStoreUiConfig`
 
 Generated from the Discovery schema (not in the official docs); values show each field type:
 
 ```json
 {
-  "shortcuts": "array<GoogleCloudDiscoveryengineV1alphaWidgetConfigHomepageSettingShortcut>"
+  "facetField": "array<GoogleCloudDiscoveryengineV1alphaWidgetConfigFacetField>",
+  "fieldsUiComponentsMap": "map<string, GoogleCloudDiscoveryengineV1alphaWidgetConfigUIComponentField>",
+  "id": "string",
+  "name": "string"
 }
 ```
 
-### Example `GoogleCloudDiscoveryengineV1alphaWidgetConfigHomepageSetting` value
+### Example `GoogleCloudDiscoveryengineV1alphaWidgetConfigDataStoreUiConfig` value
 
-Generated from the field types (not in the official docs): a JSON value that matches the table, with empty strings, `0` (`1` where the description allows only positive values), `false`, empty arrays and objects, and for an enum its first value other than `*_UNSPECIFIED` and deprecated values. int64 values are JSON strings, as in the Discovery `format`. It shows the JSON shape only; it is not a request to send as is (fill in the values the method needs, and omit output-only fields in requests).
+Generated from the field types (not in the official docs): a JSON value that matches the table, with empty strings, `0` (`1` where the description allows only positive values), `false`, empty arrays and objects (a nested object is left empty, so its required fields are not shown), and for an enum its first value other than `*_UNSPECIFIED` and deprecated values. int64 values are JSON strings, as in the Discovery `format`. It shows the JSON shape only; it is not a request to send as is (fill in the values the method needs, and omit output-only fields in requests).
 
 ```json
 {
-  "shortcuts": []
+  "facetField": [],
+  "fieldsUiComponentsMap": {},
+  "id": "",
+  "name": ""
 }
 ```
 
 ## Options / Props
+
+### `GoogleCloudDiscoveryengineV1alphaWidgetConfigDataStoreUiConfig` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `facetField` | `array<GoogleCloudDiscoveryengineV1alphaWidgetConfigFacetField>` | Facet fields that store the mapping of fields to end user widget appearance. |
+| `fieldsUiComponentsMap` | `map<string, GoogleCloudDiscoveryengineV1alphaWidgetConfigUIComponentField>` | The key is the UI component. Mock. Currently supported `title`, `thumbnail`, `url`, `custom1`, `custom2`, `custom3`. The value is the name of the field along with its device visibility. The 3 custom fields are optional and can be added or removed. `title`, `thumbnail`, `url` are required UI components that cannot be removed. |
+| `id` | string | Output only. the identifier of the data store, used for widget service. For now it refers to data_store_id, in the future we will migrate the field to encrypted data store name UUID. |
+| `name` | string | The name of the data store. It should be data store resource name Format: `projects/{project}/locations/{location}/collections/{collection_id}/dataStores/{data_store_id}`. For APIs under WidgetService, such as WidgetService.LookupWidgetConfig, the project number and location part is erased in this field. |
+
+### `GoogleCloudDiscoveryengineV1alphaWidgetConfigFacetField` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `displayName` | string | Optional. The field name that end users will see. |
+| `field` | string | Required. Registered field name. The format is `field.abc`. |
 
 ### `GoogleCloudDiscoveryengineV1alphaWidgetConfigHomepageSetting` fields
 
@@ -815,7 +838,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `features` | `map<string, string enum>` | Output only. Feature config for the engine to opt in or opt out of features. Supported keys: \* `agent-gallery` \* `no-code-agent-builder` \* `prompt-gallery` \* `model-selector` \* `notebook-lm` \* `people-search` \* `people-search-org-chart` \* `bi-directional-audio` \* `speech-to-text` \* `feedback` \* `session-sharing` \* `personalization-memory` \* `personalization-suggested-highlights` \* `mobile-app-access` \* `disable-agent-sharing` \* `disable-image-generation` \* `disable-video-generation` \* `music-generation` \* `speech-generation` \* `disable-onedrive-upload` \* `disable-talk-to-content` \* `disable-google-drive-upload` \* `disable-welcome-emails` \* `disable-canvas` \* `canvas-workspace` \* `canvas-app-builder` \* `skills` \* `skill-sharing` \* `skill-sharing-without-admin-approval` \* `skill-security-scan` \* `disable-projects` \* `sobi` \* `enable-end-user-sharing-with-groups` \* `single-agent-orchestration` \* `multi-agent-orchestration` \* `cross-product-intelligence` \* `workflow-agents` \* `in-app-notifications` \* `code-extraction` \* `remote-vm` \* `license-tier-badge` \* `canvas-app-sharing` \* `agent-marketplace` \* `agent-scheduling` \* `preview-agents` \* `plugins` |
 | `generativeAnswerConfig` | GoogleCloudDiscoveryengineV1alphaWidgetConfigUiSettingsGenerativeAnswerConfig | Describes generative answer configuration. |
 | `googleDrivePickerEnabled` | boolean | Output only. Whether the Google Drive file picker is available to end-users. Declared `optional` for the same field-presence reason as `onedrive_picker_enabled` above. |
-| `interactionType` | string enum | Describes widget (or web app) interaction type Values: `INTERACTION_TYPE_UNSPECIFIED`, `SEARCH_ONLY`, `SEARCH_WITH_ANSWER`, `SEARCH_WITH_FOLLOW_UPS`. |
+| `interactionType` | string enum | Describes widget (or web app) interaction type Values: `INTERACTION_TYPE_UNSPECIFIED`, `SEARCH_ONLY`, `SEARCH_WITH_ANSWER`, `SEARCH_WITH_FOLLOW_UPS`. `INTERACTION_TYPE_UNSPECIFIED` defaults to `SEARCH_ONLY`. |
 | `modelConfigInfo` | GoogleCloudDiscoveryengineV1alphaWidgetConfigUiSettingsModelConfigInfo | Output only. The resolved, server-side view of model selector configuration. Holds both the ordered list of models that should appear in the model selector dropdown and the model that should be selected by default. Clients should render this directly without applying their own filtering, ordering, or localization. The legacy `model_configs` map above is retained for backward compatibility with clients that have not yet migrated to consuming this field. |
 | `modelConfigs` | `map<string, string enum>` | Output only. Maps a model name to its specific configuration for this engine. This allows admin users to turn on/off individual models. This only stores models whose states are overridden by the admin. When the state is unspecified, or model_configs is empty for this model, the system will decide if this model should be available or not based on the default configuration. For example, a preview model should be disabled by default if the admin has not chosen to enable it. |
 | `onedrivePickerEnabled` | boolean | Output only. Whether the OneDrive file picker is available to end-users. Computed by the backend from admin connector enablement (Business edition) or attached OneDrive connectors (Enterprise edition), combined with the existing `disable-onedrive-upload` admin feature. Declared `optional` so an explicitly-computed `false` is serialized with field presence. A plain proto3 `bool` drops a default `false` on the wire, which prevented clients from distinguishing "picker disabled" (`false`) from "field not populated" (unset). |
@@ -1289,7 +1312,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `document` | string | Document resource name. |
 | `documentContexts` | `array<GoogleCloudDiscoveryengineV1betaAnswerQueryRequestSearchSpecSearchResultListSearchResultUnstructuredDocumentInfoDocumentContext>` | List of document contexts. The content will be used for Answer Generation. This is supposed to be the main content of the document that can be long and comprehensive. |
-| `extractiveAnswers` | `array<GoogleCloudDiscoveryengineV1betaAnswerQueryRequestSearchSpecSearchResultListSearchResultUnstructuredDocumentInfoExtractiveAnswer>` | Deprecated: This field is deprecated and will have no effect on the Answer generation. Please use document_contexts and extractive_segments fields. List of extractive answers. REST JSON field name: `documentContexts` (`document_contexts` in the description), `extractiveSegments` (`extractive_segments` in the description). |
+| `extractiveAnswers` | `array<GoogleCloudDiscoveryengineV1betaAnswerQueryRequestSearchSpecSearchResultListSearchResultUnstructuredDocumentInfoExtractiveAnswer>` | Deprecated: This field is deprecated and will have no effect on the Answer generation. Please use document_contexts and extractive_segments fields. List of extractive answers. REST JSON field name of the replacement (a separate field with its own type; see its row): `documentContexts` (`document_contexts` in the description), `extractiveSegments` (`extractive_segments` in the description). |
 | `extractiveSegments` | `array<GoogleCloudDiscoveryengineV1betaAnswerQueryRequestSearchSpecSearchResultListSearchResultUnstructuredDocumentInfoExtractiveSegment>` | List of extractive segments. |
 | `title` | string | Title. |
 | `uri` | string | URI for the document. |
@@ -1567,7 +1590,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `ignoreDiacritics` | boolean | Optional. If true, diacritical marks (e.g., accents, umlauts) are ignored when matching banned phrases. For example, "cafe" would match "café". |
-| `matchType` | string enum | Optional. Match type for the banned phrase. Values: `BANNED_PHRASE_MATCH_TYPE_UNSPECIFIED`, `SIMPLE_STRING_MATCH`, `WORD_BOUNDARY_STRING_MATCH`. |
+| `matchType` | string enum | Optional. Match type for the banned phrase. Values: `BANNED_PHRASE_MATCH_TYPE_UNSPECIFIED`, `SIMPLE_STRING_MATCH`, `WORD_BOUNDARY_STRING_MATCH`. `BANNED_PHRASE_MATCH_TYPE_UNSPECIFIED` defaults to `SIMPLE_STRING_MATCH`. |
 | `phrase` | string | Required. The raw string content to be banned. |
 
 ### `GoogleCloudDiscoveryengineV1betaAssistantCustomerPolicyModelArmorConfig` fields
@@ -1945,33 +1968,19 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `languageCode` | string | BCP-47 language code of this suggestion. |
 | `suggestion` | string | Required. The suggestion text. |
 
-### `GoogleCloudDiscoveryengineV1betaCondition` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `activeTimeRange` | `array<GoogleCloudDiscoveryengineV1betaConditionTimeRange>` | Range of time(s) specifying when condition is active. Maximum of 10 time ranges. |
-| `queryRegex` | string | Optional. Query regex to match the whole search query. Cannot be set when Condition.query_terms is set. Only supported for Basic Site Search promotion serving controls. |
-| `queryTerms` | `array<GoogleCloudDiscoveryengineV1betaConditionQueryTerm>` | Search only A list of terms to match the query on. Cannot be set when Condition.query_regex is set. Maximum of 10 query terms. |
-
-### `GoogleCloudDiscoveryengineV1betaConditionQueryTerm` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `fullMatch` | boolean | Whether the search query needs to exactly match the query term. |
-| `value` | string | The specific query value to match against Must be lowercase, must be UTF-8. Can have at most 3 space separated terms if full_match is true. Cannot be an empty string. Maximum length of 5000 characters. |
-
 ## Notes
 
-- Generated from the Discovery document(s) v1, v1beta, v1alpha of `discoveryengine` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/discoveryengine.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, https://github.com/googleapis/google-api-python-client/tree/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents; revision v1 20261106, v1beta 20261106, v1alpha 20261106); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (heading suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Generated from the Discovery document(s) v1, v1beta, v1alpha of `discoveryengine` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/discoveryengine.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/discoveryengine.v1.json, v1beta (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/discoveryengine.v1beta.json, v1alpha (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/discoveryengine.v1alpha.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
 - Replaced links: the Discovery descriptions of these fields link Cloud Retail API guides (https://cloud.google.com/retail/docs/boosting#boost and https://cloud.google.com/retail/docs/filter-and-order), which describe the Retail API (Vertex AI Search for commerce); this page points to the Agent Search guides of this skill instead. Check the boost, order and filter syntax there before you build a request.
-- Type names and versions: the `Version` line of a type names the Discovery document it was taken from. A type name carries the API version the type belongs to (for example `V1`, `V1alpha` or `V1beta`), and a Discovery document can also define types of other versions, so a `v1` document can contain a type whose name carries `V1beta`. A method uses the exact type name its request or response names in the REST reference; search this category's pages for that exact type name (README.md lists only the first and last type of each page), look it up in the official Discovery document of that version if it is not there, and do not assume that a type of another version applies to the method.
+- Type names and versions: the `Version` line of a type names the Discovery document it was taken from. A type name carries the API version the type belongs to (for example `V1`, `V1alpha` or `V1beta`), and a Discovery document can also define types of other versions, so a `v1` document can contain a type whose name carries `V1beta`. A method uses the exact type name its request or response names in the REST reference; search this category's pages for that exact type name (README.md lists only the first and last type of each page), if it is not there, search the `schemas` of the pinned Discovery document that the referencing type came from (its `Version` line and the `Generated from` line) for the full `$ref` name, and do not assume that a type of another version applies to the method.
 - Corrected from the Discovery document: the `outputSchema` description links `https://spec.openapis.org/oas/v3.0.3.html/` with a trailing slash; this page links `https://spec.openapis.org/oas/v3.0.3.html`, as the `parameterSchema` description does.
 - Added to the Discovery description: the `asynchronousMode` description says "Streaming Answer API will be supported." in the future tense; the v1, v1beta and v1alpha Discovery documents define `discoveryengine.projects.locations.collections.engines.servingConfigs.streamAnswer`, which takes the same `AnswerQueryRequest`, so use it to stream answers instead of the deprecated asynchronous mode. The client changes: instead of receiving an answer or session name and polling `GetAnswer` / `GetSession`, it reads a stream of `AnswerQueryResponse` messages; and the streaming answer guide (`references/answers-summaries/stream-answer.md`) says "Only Gemini models can be used with the streaming answer method.".
 - Corrected from the Discovery document: the Bigtable field name descriptions (`keyFieldName`, and `fieldName` of a column and of a column family) give the pattern as `a-zA-Z0-9*`, with the bracketed parts dropped; google/cloud/discoveryengine/v1/import_config.proto (googleapis commit 56eddd2, https://github.com/googleapis/googleapis/blob/56eddd2a45213efec86ad4a36246923b0b7a1a58/google/cloud/discoveryengine/v1/import_config.proto) reads `[a-zA-Z0-9][a-zA-Z0-9-_]*`: a letter or digit, then letters, digits, `-` or `_`.
 - Corrected from the Discovery document: the `Chunk.dataUrls` descriptions end with "data:,", with the bracketed parts dropped; google/cloud/discoveryengine/v1/chunk.proto (googleapis commit 56eddd2, https://github.com/googleapis/googleapis/blob/56eddd2a45213efec86ad4a36246923b0b7a1a58/google/cloud/discoveryengine/v1/chunk.proto) reads `data:[<mediatype>][;base64],<data>`, for an image for example `data:image/png;base64,` followed by the base64 data.
 - Corrected from the Discovery document: the `filter` descriptions give the example `filter --> name:'ANY("king kong")'`, which puts the whole `ANY(...)` in single quotes; the filter syntax page (https://docs.cloud.google.com/generative-ai-app-builder/docs/filter-search-metadata, see `filter-search-metadata.md`) writes `ANY` as an operator whose arguments are quoted strings (`category: ANY("persona_A")`), so this page shows `name: ANY("king kong")`; inside a JSON request body the inner double quotes are escaped (`"filter": "category: ANY(\"persona_A\")"` on that page).
+- A field typed `string (byte)` holds binary data as a base64-encoded string in REST JSON: encode the bytes before sending them, and decode a returned value. Source inconsistency on the alphabet: the Discovery format reference (https://developers.google.com/discovery/v1/type-format, retrieved 2026-11-24) says "A padded, base64-encoded string of bytes, encoded with a URL and filename safe alphabet", while the ProtoJSON format (https://protobuf.dev/programming-guides/json/, retrieved 2026-11-24) says "standard base64 encoding with paddings" and "Either standard or URL-safe base64 encoding with/without paddings are accepted". Neither page is specific to this API, so which alphabet it returns is not confirmed; a decoder should accept both.
 - Deprecated: `GoogleCloudDiscoveryengineV1betaAnswerQueryRequest.asynchronousMode` (v1beta) (`deprecated: true` in the Discovery document and its description). The Discovery document states no replacement.
-- Deprecated: `GoogleCloudDiscoveryengineV1betaAnswerQueryRequestSearchSpecSearchResultListSearchResultUnstructuredDocumentInfo.extractiveAnswers` (v1beta) (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: This field is deprecated and will have no effect on the Answer generation." "Please use document_contexts and extractive_segments fields." REST JSON field name: `documentContexts` (`document_contexts` in the description), `extractiveSegments` (`extractive_segments` in the description).
+- Deprecated: `GoogleCloudDiscoveryengineV1betaAnswerQueryRequestSearchSpecSearchResultListSearchResultUnstructuredDocumentInfo.extractiveAnswers` (v1beta) (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: This field is deprecated and will have no effect on the Answer generation." "Please use document_contexts and extractive_segments fields." REST JSON field name of the replacement (a separate field with its own type; see its row): `documentContexts` (`document_contexts` in the description), `extractiveSegments` (`extractive_segments` in the description).
 - Source: https://discoveryengine.googleapis.com/$discovery/rest?version=v1, https://discoveryengine.googleapis.com/$discovery/rest?version=v1beta, https://discoveryengine.googleapis.com/$discovery/rest?version=v1alpha (https://developers.google.com/discovery)
 
 ## Related
