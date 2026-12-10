@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud storage sign-url
 
+Adapted (not in the official docs): in this help text, the `sign-url` example names the target project with the `PROJECT_ID` placeholder; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud storage sign-url - generate a URL with embedded authentication that
@@ -45,29 +47,31 @@ EXAMPLES
     the credentials of an impersonated service account:
 
         $ gcloud storage sign-url gs://my-bucket/file.txt --duration=10m \
-            --impersonate-service-account=sa@my-project.iam.gserviceaccount.\
-        com
+            --impersonate-service-account=sa@my-project.iam.gserviceaccount.com \
+            --project=PROJECT_ID
 
     To create a signed url that will bill to my-billing-project when already
     authenticated as a service account:
 
         $ gcloud storage sign-url gs://my-bucket/file.txt \
-            --query-params=userProject=my-billing-project
+            --query-params=userProject=my-billing-project \
+            --project=PROJECT_ID
 
     To create a signed url, valid for one hour, for uploading a plain text file
     via HTTP PUT:
 
         $ gcloud storage sign-url gs://my-bucket/file.txt --http-verb=PUT \
             --duration=1h --headers=content-type=text/plain \
-            --impersonate-service-account=sa@my-project.iam.gserviceaccount.\
-        com
+            --impersonate-service-account=sa@my-project.iam.gserviceaccount.com \
+            --project=PROJECT_ID
 
     To create a signed URL that initiates a resumable upload for a plain text
     file using a private key file:
 
         $ gcloud storage sign-url gs://my-bucket/file.txt --http-verb=POST \
             --headers=x-goog-resumable=start,content-type=text/plain \
-            --private-key-file=key.json
+            --private-key-file=key.json \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      URL [URL ...]
@@ -151,20 +155,6 @@ NOTES
         $ gcloud alpha storage sign-url
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
-
-```bash
-gcloud storage sign-url gs://my-bucket/file.txt \
-    --duration=10m \
-    --impersonate-service-account=sa@my-project.iam.gserviceaccount.com
-
-gcloud storage sign-url gs://my-bucket/file.txt \
-    --http-verb=PUT \
-    --duration=1h \
-    --headers=content-type=text/plain \
-    --impersonate-service-account=sa@my-project.iam.gserviceaccount.com
-```
-
 ### gcloud alpha storage sign-url
 
 ```text
@@ -183,11 +173,27 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud storage sign-url` | `URL [URL ...]` | POSITIONAL ARGUMENTS | The URLs to be signed. |
+| `gcloud storage sign-url` | `--duration=DURATION, -d DURATION` | FLAGS | Specifies the duration that the signed url should be valid for, default duration is 1 hour. Default: 3600. |
+| `gcloud storage sign-url` | `--headers=[KEY=VALUE,...]` | FLAGS | Specifies the headers to be used in the signed request. |
+| `gcloud storage sign-url` | `--http-verb=HTTP_VERB, -m HTTP_VERB` | FLAGS | Specifies the HTTP verb to be authorized for use with the signed URL, default is GET. Default: "GET". |
+| `gcloud storage sign-url` | `--path-style-url` | FLAGS | Generate path-style signed URL. |
+| `gcloud storage sign-url` | `--private-key-file=PRIVATE_KEY_FILE` | FLAGS | The service account private key used to generate the cryptographic signature for the generated URL. |
+| `gcloud storage sign-url` | `--private-key-password=PRIVATE_KEY_PASSWORD, -p PRIVATE_KEY_PASSWORD` | FLAGS | Specifies the PRIVATE\_KEY\_FILE password instead of prompting. |
+| `gcloud storage sign-url` | `--query-params=[KEY=VALUE,...]` | FLAGS | Specifies the query parameters to be used in the signed request. |
+| `gcloud storage sign-url` | `--region=REGION, -r REGION` | FLAGS | Specifies the region in which the resources for which you are creating signed URLs are stored. |
+
 ## Notes
 
-- Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `sign-url` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
+- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/storage/sign-url (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
