@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud infra-manager previews create
 
-Adapted (not in the official docs): in this help text, ; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the example writes the preview name (`my-preview` in `gcloud help`) with a placeholder (`PREVIEW_ID`); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -409,7 +409,7 @@ API REFERENCE
 
 ### gcloud infra-manager previews export
 
-Adapted (not in the official docs): in this help text, ; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the example writes the preview name (`my-preview` in `gcloud help`) with a placeholder (`PREVIEW_ID`); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME

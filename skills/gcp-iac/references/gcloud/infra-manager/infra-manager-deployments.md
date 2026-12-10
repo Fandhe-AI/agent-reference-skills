@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud infra-manager deployments apply
 
-Adapted (not in the official docs): in this help text, ; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the example writes the deployment name (`my-deployment` in `gcloud help`) with a placeholder (`DEPLOYMENT_ID`); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -467,7 +467,7 @@ API REFERENCE
 
 ### gcloud infra-manager deployments export-lock
 
-Adapted (not in the official docs): in this help text, ; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the example writes the deployment name (`my-deployment` in `gcloud help`) with a placeholder (`DEPLOYMENT_ID`); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -483,7 +483,7 @@ DESCRIPTION
 
 EXAMPLES
     Export lock info for deployment
-    projects/p1/locations/us-central1/deployments/my-deployment:
+    projects/p1/locations/us-central1/deployments/DEPLOYMENT_ID:
 
         $ gcloud infra-manager deployments export-lock \
             projects/p1/locations/us-central1/deployments/DEPLOYMENT_ID
@@ -532,7 +532,7 @@ GCLOUD WIDE FLAGS
 
 ### gcloud infra-manager deployments export-statefile
 
-Adapted (not in the official docs): in this help text, ; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the example writes the deployment name (`my-deployment` in `gcloud help`) with a placeholder (`DEPLOYMENT_ID`); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -609,7 +609,7 @@ GCLOUD WIDE FLAGS
 
 ### gcloud infra-manager deployments import-statefile
 
-Adapted (not in the official docs): in this help text, ; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the example writes the deployment name (`my-deployment` in `gcloud help`) with a placeholder (`DEPLOYMENT_ID`) and the lock ID (`LOCK_ID`); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -768,7 +768,7 @@ API REFERENCE
 
 ### gcloud infra-manager deployments lock
 
-Adapted (not in the official docs): in this help text, ; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the example writes the deployment name (`my-deployment` in `gcloud help`) with a placeholder (`DEPLOYMENT_ID`); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -836,7 +836,7 @@ GCLOUD WIDE FLAGS
 
 ### gcloud infra-manager deployments unlock
 
-Adapted (not in the official docs): in this help text, ; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the example writes the deployment name (`my-deployment` in `gcloud help`) with a placeholder (`DEPLOYMENT_ID`) and the lock ID (`LOCK_ID`); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME

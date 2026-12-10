@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud beta runtime-config configs create
 
-Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`NAME_ID`); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -23,7 +23,7 @@ SYNOPSIS
 EXAMPLES
     To create a runtime-config resource named "my-config", run:
 
-        $ gcloud beta runtime-config configs create NAME_ID \
+        $ gcloud beta runtime-config configs create my-config \
             --project=PROJECT_ID
 
     To create a runtime-config resource named "my-config" with a description,
@@ -46,7 +46,7 @@ SYNOPSIS
     gcloud beta runtime-config configs delete NAME [GCLOUD_WIDE_FLAG ...]
 
 EXAMPLES
-    To delete a runtime-config resource named "my-config", run:
+    To delete a runtime-config resource named NAME_ID, run:
 
         $ gcloud beta runtime-config configs delete NAME_ID \
             --project=PROJECT_ID
@@ -65,7 +65,7 @@ SYNOPSIS
     gcloud beta runtime-config configs describe NAME [GCLOUD_WIDE_FLAG ...]
 
 EXAMPLES
-    To describe a runtime-config resource named "my-config", run:
+    To describe a runtime-config resource named NAME_ID, run:
 
         $ gcloud beta runtime-config configs describe NAME_ID \
             --project=PROJECT_ID
@@ -243,7 +243,8 @@ EXAMPLES
     contents of a file, run:
 
         $ cat my-file | gcloud beta runtime-config configs variables set \
-            --config-name my-config my-var
+            --config-name my-config my-var \
+            --project=PROJECT_ID
 ```
 
 ### gcloud beta runtime-config configs variables unset
@@ -327,7 +328,7 @@ EXAMPLES
 
 ### gcloud beta runtime-config configs waiters create
 
-Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`NAME_ID`); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -347,7 +348,7 @@ EXAMPLES
     To create a waiter in "my-config" with success and failure paths nested
     under "/status", run:
 
-        $ gcloud beta runtime-config configs waiters create NAME_ID \
+        $ gcloud beta runtime-config configs waiters create my-waiter \
             --config-name=my-config --timeout=15m \
             --success-cardinality-path=/status/success \
             --success-cardinality-number=5 \
@@ -361,7 +362,7 @@ EXAMPLES
 
     To create a waiter without a failure path, run:
 
-        $ gcloud beta runtime-config configs waiters create NAME_ID \
+        $ gcloud beta runtime-config configs waiters create my-waiter \
             --config-name=my-config --timeout=15m \
             --success-cardinality-path=/status/success \
             --success-cardinality-number=5 \
@@ -384,7 +385,7 @@ SYNOPSIS
         --config-name=CONFIG_NAME [GCLOUD_WIDE_FLAG ...]
 
 EXAMPLES
-    To delete a waiter named "my-waiter" within a configuration named
+    To delete a waiter named NAME_ID within a configuration named
     "my-config", run:
 
         $ gcloud beta runtime-config configs waiters delete NAME_ID \
@@ -406,7 +407,7 @@ SYNOPSIS
         --config-name=CONFIG_NAME [GCLOUD_WIDE_FLAG ...]
 
 EXAMPLES
-    To describe a waiter named "my-waiter" within a configuration named
+    To describe a waiter named NAME_ID within a configuration named
     "my-config", run:
 
         $ gcloud beta runtime-config configs waiters describe NAME_ID \
