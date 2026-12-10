@@ -87,6 +87,9 @@ qm migrate <vmid> <target-node> --online
   - Windows with BitLocker: first run `manage-bde -protectors -disable <drive>` in PowerShell for each BitLocker drive, otherwise the recovery key is requested on next boot.
   - `ms-cert=2023` / `2023w` markers may indicate partial enrollment.
 - Virtio-fs shares a host directory with a VM without the network stack: create a directory mapping, then add `virtiofs0` (e.g. `qm set <vmid> -virtiofs0 dirid=<dirid>,cache=always,direct-io=1`); `virtiofsd` runs automatically on VM start (install with `apt install virtiofsd`). Linux guests mount with `mount -t virtiofs <dirid> <mount point>`. Known limitations: a crashing virtiofsd leaves the mount hanging until the VM is fully stopped; memory hotplug does not work with virtiofs; do not expose ACLs for Windows VMs (the device would not be visible)
+- Guest agent clock sync: with `sync-time-on-resume` enabled (`qm set <vmid> --agent 1,sync-time-on-resume=1`, default off), the guest clock is set to host time via `guest-set-time` after resume, hibernation resume, rollback to a RAM snapshot, snapshot of a running VM, live migration and suspend-mode backup. Warning: the `host` CPU type can expose new CPU features to the guest when it restarts after a host upgrade.
+- Saved VM state (snapshot with RAM, hibernation) is skipped on storages that allow VM disks but not `vm-state`; saving fails if such a storage is the target or `vmstatestorage`. The read-only `meta` property (`ctime`, `creation-qemu`, `uid`, `rtime`) is described in [guest-identity.md](./guest-identity.md).
+- Source: https://pve.proxmox.com/pve-docs/chapter-qm.html (pve-docs 9.3.1, git.proxmox.com pve-docs commit fd588bc, retrieved 2026-12-10)
 
 ## Related
 

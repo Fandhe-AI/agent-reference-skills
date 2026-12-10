@@ -146,6 +146,8 @@ zpool upgrade <pool>
 - Compression applies to new blocks only; `lz4` is recommended (others: `lzjb`, `gzip-N` with N 1-9).
 - A special device stores metadata, dedup tables and optionally small file blocks; its redundancy should match the pool (it is a point of failure) and adding one cannot be undone. `special_small_blocks` is `0` or a power of two from 512B to 1M; if greater than or equal to the dataset `recordsize` (default 128K) all data goes to the special device. Setting it on a pool changes the default for all child datasets.
 - Pool features: enabling new features can make a pool unimportable by older ZFS. Do not upgrade the rpool if the system still boots with GRUB (including systems installed before 5.4 and legacy BIOS boot); older kernels and older Proxmox VE ISOs cannot import upgraded pools.
+- Add a hot spare to an existing pool: `zpool add <pool> spare <spare-device>`. Pools created via the web UI or installer have compression enabled by default. Mail to root from ZFS goes through the notification system (`system-mail` events), not directly to the root email address.
+- Source: https://pve.proxmox.com/pve-docs/chapter-sysadmin.html#sysadmin_zfs_add_hot_spare (pve-docs 9.3.1, git.proxmox.com pve-docs commit fd588bc, retrieved 2026-12-10)
 
 ## Related
 

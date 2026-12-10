@@ -18,6 +18,7 @@ pvenode help [<COMMAND>]
 | `cert info` | Display current certificate information |
 | `cert set <certificate> <key>` | Upload custom TLS certificate and key |
 | `cert delete` | Remove custom certificate |
+| `apt history` | List past APT transactions and their package changes, newest first (`--limit`, `--package`, `--since`, `--until`) |
 | `acme account register` | Register an ACME account |
 | `acme account deactivate` | Deactivate an ACME account |
 | `acme account update` | Update ACME account contact info |
@@ -75,6 +76,8 @@ General output option:
 - ACME certificate management integrates with Let's Encrypt and other ACME-compatible CAs.
 - `pvenode stopall` sends a shutdown signal and waits; use `--timeout` to set a maximum wait time.
 - Task UPIDs can be obtained from `pvenode task list` or API responses.
+- `pvenode acme cert order --force` now forces renewal even if the certificate is not yet due for renewal (previously described as "expiry more than 30 days away"). The `--api` DNS plugin list grew (for example `arubabusiness`, `baidu`, `bh`, `bhosted`, `calrissia`, `cdmon`); see `pvenode acme plugin add --help`.
+- Source: https://pve.proxmox.com/pve-docs/pvenode.1.html (pve-docs 9.3.1, git.proxmox.com pve-docs commit fd588bc, retrieved 2026-12-10)
 
 ## Related
 

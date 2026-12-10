@@ -100,6 +100,32 @@ Optional: `--username <user>`, `--password <pass>`.
 pvesm scan iscsi <portal>
 ```
 
+## Scan NVMe over Fabrics subsystems
+
+```sh
+pvesm scan nvmeof <portal>
+```
+
+Lists the NVMe/TCP subsystems offered by a discovery controller. Proxmox VE 9.3 docs; see the `nvmeof` storage type in the references.
+
+## Add an NVMe over Fabrics storage and shared LVM on it
+
+```sh
+pvesm add nvmeof <nvmeof-storage> --subsysnqn <nqn> --portals <portals> \
+    --content none
+pvesm list <nvmeof-storage>
+pvesm add lvm <storage> --vgname <vg> --base <volume-id> --shared 1
+```
+
+Use the complete volume ID from the listing (`<nvmeof-storage>:nvme-<wwid>`).
+
+## Look up SAN LUN WWIDs and read multipath state
+
+```sh
+pvesm scan san-luns --output-format json
+pvesh get /cluster/san/status
+```
+
 ## List local LVM volume groups
 
 ```sh

@@ -93,6 +93,9 @@ Key options for `qm create` / `qm set`:
 - `--skiplock` should only be used when the lock is stale; misuse can corrupt VM state.
 - `importdisk` (alias for `disk import`), `move-disk`, `resize`, `rescan`, `unlink` and `agent` are aliases of the `disk *` / `guest cmd` forms above.
 - Snapshots require storage that supports them (e.g. qcow2, ZFS, Ceph).
+- `qm resume`, `qm start` (hibernated VM) and `qm rollback` accept `--sync-time-on-resume <boolean>` to override the guest agent `sync-time-on-resume` setting for that operation; `qm remote-migrate` accepts `--allow-new-uid` and `--skip-config-check`; `qmrestore` / `qm create --archive` accept `--allow-identity-mismatch`. The guest agent `<command>` list gained `get-cpustats`, `get-disks`, `get-diskstats` and `get-load`.
+- Warning: the `host` CPU type can enable new CPU features for the guest when it restarts after a host upgrade.
+- Source: https://pve.proxmox.com/pve-docs/qm.1.html (pve-docs 9.3.1, git.proxmox.com pve-docs commit fd588bc, retrieved 2026-12-10)
 
 ## Related
 

@@ -44,6 +44,8 @@ https://<IP>:8006
 - ZFS works best with plenty of RAM: ~4 GB base + 1 GB per TB of raw storage
 - Advanced users can install on existing Debian, but this requires detailed knowledge of PVE internals
 - After installation, log in to the web interface at `https://<IP>:8006` with root credentials set during setup
+- Advanced network options (installer): pin interface names by MAC (names of the form `bond<N>`, `vlan<N>`, `vmbr<N>` are reserved), build a management bond (`bond0`; modes active-backup, 802.3ad needs LACP switch ports), and tag the management network with a VLAN (boot parameter `proxmox-vlan` for tagged-only networks; the interface is named like `vmbr0.<tag>`). The ZFS `hdsize` option applies to every disk of the pool.
+- Source: https://pve.proxmox.com/pve-docs/chapter-pve-installation.html#advanced_network_options (pve-docs 9.3.1, git.proxmox.com pve-docs commit fd588bc, retrieved 2026-12-10)
 
 ## Related
 

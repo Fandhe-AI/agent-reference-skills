@@ -1,14 +1,17 @@
 ---
 name: proxmox-ve
 description: >
-  Proxmox VE (PVE) 9.2。KVM/QEMU VM (virtiofs)、LXC (OCI イメージ)、クラスター、HA (CRS 負荷分散)、
-  SDN、Ceph、ZFS、pmxcfs、ACME 証明書、proxmox-boot-tool、Secure Boot 証明書更新 (enroll-efi-keys)、NIC 名固定。
+  Proxmox VE (PVE) 9.3。KVM/QEMU VM (virtiofs)、LXC (OCI イメージ)、ゲスト ID (uid)、クラスター、
+  Multipath SAN / NVMe over Fabrics ストレージ、HA (CRS 負荷分散)、SDN (VRF)、Ceph、ZFS、pmxcfs、API トークンポリシー、
+  ACME 証明書、proxmox-boot-tool、Secure Boot 証明書更新 (enroll-efi-keys)、NIC 名固定。
   qm, pct, pvecm, pvesm, pveceph, pvesh, pveum, vzdump, pveam, pvesr, ha-manager CLI、REST API、
   qm.conf, pct.conf, datacenter.cfg。
 user-invocable: false
 ---
 
-対象: Proxmox VE 9.2（pve-docs version 9.2.13、2026-10-16 取得）。出典: https://pve.proxmox.com/pve-docs/
+対象: Proxmox VE 9.3（pve-docs version 9.3.1、git.proxmox.com の pve-docs commit `fd588bc4d0273d6b1ea387254c6522acac433e11`、2026-12-10 取得）。出典: https://pve.proxmox.com/pve-docs/
+
+9.2.13（2026-10-16 取得）から 9.3.1 への追従で、ゲスト ID・Multipath / NVMe over Fabrics・API トークンポリシー・SDN の VRF・通知のマッチ式・`next-id` の `unique` / `enforce` 等を反映。API の新エンドポイントは `api-viewer/apidata.js` の差分で確認済み。`references/api/` の既存エンドポイント表は主要エンドポイントの抜粋で、全件の網羅ではない。
 
 ## ディレクトリ構成
 
@@ -23,6 +26,9 @@ skills/proxmox-ve/
       firmware-updates.md
       cluster.md
       storage.md
+      storage-multipath.md
+      storage-nvmeof.md
+      guest-identity.md
       zfs.md
       lvm-btrfs.md
       vm-qemu.md
@@ -101,7 +107,9 @@ skills/proxmox-ve/
 |--------|---------|------------|
 | インストール・初期設定・ZFS/LVM ルート構成を知りたい | core | [references/core/README.md](references/core/README.md) |
 | クラスター作成・ノード参加・Corosync 設定を知りたい | core | [references/core/README.md](references/core/README.md) |
-| ストレージバックエンド (NFS/ZFS/RBD/iSCSI) を設定したい | core | [references/core/README.md](references/core/README.md) |
+| ストレージバックエンド (NFS/ZFS/RBD/iSCSI/NVMe-oF)・content type (vm-vol / vm-state) を設定したい | core | [references/core/README.md](references/core/README.md) |
+| SAN LUN の Multipath (iSCSI / FC)・NVMe over Fabrics の共有 LVM を設定したい | core | [references/core/README.md](references/core/README.md) |
+| ゲスト ID (uid / rtime)・バックアップ復元・リモートマイグレーションの扱いを知りたい | core | [references/core/README.md](references/core/README.md) |
 | KVM/QEMU 仮想マシンの作成・管理・マイグレーションを知りたい | core | [references/core/README.md](references/core/README.md) |
 | LXC コンテナの作成・設定・スナップショットを知りたい | core | [references/core/README.md](references/core/README.md) |
 | ネットワーク構成・SDN ゾーン・VNet を設定したい | core | [references/core/README.md](references/core/README.md) |
