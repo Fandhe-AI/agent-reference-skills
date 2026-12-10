@@ -273,10 +273,10 @@ skills/windows-ai/
 | LearningModel / LearningModelSession でモデルをバインド・評価したい | windows-ml | [references/windows-ml/README.md](references/windows-ml/README.md) |
 | Windows ML の CLI・診断ログ・WebGPU EP を扱いたい | windows-ml | [references/windows-ml/README.md](references/windows-ml/README.md) |
 | Windows AI API の開発環境構築・初回呼び出し・Phi Silica / OCR / Imaging / Semantic Search のチュートリアルを進めたい | ai-apis | [references/ai-apis/README.md](references/ai-apis/README.md) |
-| Windows ML Runtime API (experimental, C++/Python) でパイプライン・ステージ・テンソル・GGUF (llama.cpp) を明示制御したい | windows-ml | [references/windows-ml/README.md](references/windows-ml/README.md) |
+| Windows ML Runtime API (experimental, C++/Python。C# は一時ラッパー経由) でパイプライン・ステージ・テンソルを明示制御したい (GGUF / SafeTensors は Runtime パイプライン非対応で Task APIs 経由、llama.cpp は `windowsml-llama-core`) | windows-ml | [references/windows-ml/README.md](references/windows-ml/README.md) |
 | 自前の LM / Whisper モデルで Text Generation / Speech Recognition (experimental) を使いたい | windows-ml | [references/windows-ml/README.md](references/windows-ml/README.md) |
 | モデル配布 (同梱 / 別途ダウンロード / アプリ間共有)・推論の効率化・複数 ORT 版の同居を設計したい | windows-ml | [references/windows-ml/README.md](references/windows-ml/README.md) |
-| Windows ML CLI (`winml`: sys / inspect / catalog / config / export / analyze / optimize / quantize / compile / build / perf / eval) でモデルを変換・量子化・EP 向けコンパイル・ベンチマークしたい (winml-cli-*) | windows-ml | [references/windows-ml/README.md](references/windows-ml/README.md) |
+| Windows ML CLI (`winml`: sys / inspect / catalog / cgc / config / export / analyze / optimize / quantize / compile / build / perf / eval) でモデルを変換・量子化・EP 向けコンパイル・ベンチマークしたい (winml-cli-*) | windows-ml | [references/windows-ml/README.md](references/windows-ml/README.md) |
 | Windows ML の EP による高速化の概要・サードパーティライセンスを確認したい | windows-ml | [references/windows-ml/README.md](references/windows-ml/README.md) |
 | Foundry Local を WinUI / C# アプリに組み込みたい | foundry-local | [references/foundry-local/README.md](references/foundry-local/README.md) |
 | Foundry Local で LLM をローカルホストしたい | foundry-local | [references/foundry-local/README.md](references/foundry-local/README.md) |

@@ -266,9 +266,8 @@ Grouping multiple invocations emits a warning: divisibility does not prove infer
 - **Random inputs do not represent real data distributions.** Latency numbers are accurate, but memory access patterns may differ from production because the generated tensors are uniform random values. For memory-bandwidth-sensitive models this can understate real-world latency.
 - **Cross-device comparison.** To compare performance across devices, run `winml perf` separately with different `--device` values and compare the resulting JSON reports.
 - `--runtime winml-runtime` runs ONNX or prebuilt CGC MLIR; with `--runtime auto`, `.mlir` selects `winml-runtime`, and with `--backend cgc` a local GGUF or safetensors checkpoint folder runs as GPU text generation (an explicit `winml-runtime` exports a checkpoint folder to ONNX even with `--backend cgc`; without `--backend`, GGUF uses llama.cpp and `--backend ort` is rejected for GGUF). `--device-luid` for CGC text generation pins the GPU; otherwise DXCore's high-performance GPU is selected. CGC (Windows ML CGC backend) is experimental in Windows ML 2.9 and isn't supported for production use; it needs the official CGC setup (https://learn.microsoft.com/en-us/windows/ai/new-windows-ml/command-line/getting-started/cgc-setup, not distilled in this skill).
-- Source: https://learn.microsoft.com/en-us/windows/ai/new-windows-ml/command-line/commands/perf (retrieved 2026-12-10; page updated 2026-11-20)
-
 - CGC text generation (`--backend cgc`) rejects `--evidence`, `--memory-backend dxgi`, and `--etw-tracing`; the official "CGC text generation" sample (https://learn.microsoft.com/en-us/windows/ai/new-windows-ml/command-line/samples/text-generation-gpu, not distilled in this skill) lists all option restrictions, context-capacity checks, metrics, and limitations.
+- Source: https://learn.microsoft.com/en-us/windows/ai/new-windows-ml/command-line/commands/perf (retrieved 2026-12-10; page updated 2026-11-20)
 
 ## Related
 
