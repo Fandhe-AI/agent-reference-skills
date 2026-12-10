@@ -57,6 +57,8 @@ Dynamic `icon`/`apple-icon` config exports:
 - Dynamic icons are specialized cached Route Handlers, statically optimized by default unless they use Request-time APIs or uncached data; use `generateImageMetadata` to emit multiple icons from one file.
 - Uses the same [Route Segment Config](../route-segment-config.md) options as pages/layouts.
 - `v16.0.0`: `params` became a promise. Introduced in `v13.3.0`.
+- Troubleshooting, catch-all segments: `icon` and `apple-icon` files can't be placed inside a catch-all (`[...slug]`) or optional catch-all (`[[...slug]]`) segment. A catch-all segment must be the last segment of a route, so an icon route such as `/docs/[...slug]/icon` can never be matched, and Next.js reports an error for these files. Place the icon in a parent segment outside of the catch-all segment, or serve it from a Route Handler and reference it with the `icons` field in `generateMetadata`.
+- Source: https://nextjs.org/docs/app/api-reference/file-conventions/metadata/app-icons (v16.5.1)
 
 ## Related
 

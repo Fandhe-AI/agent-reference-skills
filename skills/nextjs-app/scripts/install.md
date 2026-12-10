@@ -1,6 +1,6 @@
 # Install
 
-`create-next-app` CLI で Next.js App Router プロジェクトを作成するコマンド集。対象 Next.js v16.4.6。
+`create-next-app` CLI で Next.js App Router プロジェクトを作成するコマンド集。対象 Next.js v16.5.1。
 
 ## デフォルト設定で新規プロジェクトを作成する
 
@@ -13,7 +13,7 @@ npx create-next-app@latest
 ## プロジェクト名とオプションを指定して非対話で作成する
 
 ```sh
-npx create-next-app@latest my-app --typescript --tailwind --eslint --app --src-dir --import-alias "@/*" --turbopack --use-npm --yes
+npx create-next-app@latest my-app --typescript --tailwind --eslint --app --src-dir --import-alias "@/*" --use-npm --yes
 ```
 
 `--app` で App Router を明示的に有効化する。`--yes` で保存済み設定またはデフォルトをすべて採用し、対話プロンプトをスキップする。
@@ -116,7 +116,7 @@ npx create-next-app@latest my-app --disable-git
 | `--cache-components` | Initialize with Cache Components enabled (default for App Router) |
 | `--eslint` / `--biome` / `--no-linter` | linter 選択 |
 | `--src-dir` | `src/` ディレクトリ配下に生成 |
-| `--turbopack` / `--webpack` | bundler 指定（Turbopack が default） |
+| `--rspack` | bundler に Rspack を使う |
 | `--import-alias <alias>` | import alias（default `@/*`） |
 | `--empty` | 空プロジェクトを作成 |
 | `-e` / `--example [name] [github-url]`, `--example-path <path>` | example から作成 |

@@ -28,6 +28,7 @@ export async function getData() {
 - Idempotent — applying the same tag multiple times has no additional effect.
 - A single `cacheTag()` call accepts up to 128 tags, each up to 256 characters; excess/overlong tags are dropped with a console warning.
 - Use `updateTag` inside a Server Function for read-your-own-writes; use `revalidateTag` when stale data is acceptable while revalidation happens in the background.
+- For deployments with multiple server instances, see Distributed Tag Coordination: https://nextjs.org/docs/app/api-reference/config/next-config-js/cacheHandlers#distributed-tag-coordination
 - Tags can be derived from data returned by the cached function itself.
 
 ## Related

@@ -53,23 +53,29 @@ const nextConfig: NextConfig = {
 | `debugIds` | Generates debug IDs in JS bundles/source maps. |
 
 - Turbopack doesn't need `css-loader`/`postcss-loader`/`babel-loader` for built-ins.
-- Supported webpack loaders (partial API via `loader-runner`): `babel-loader`, `@svgr/webpack`, `svg-inline-loader`, `yaml-loader`, `string-replace-loader`, `raw-loader`, `sass-loader`, `graphql-tag/loader`. Unsupported: `importModule`/`loadModule`, `emitFile`, most of `fs` (only `fs.readFile`), `version`/`mode`/`target`, `utils`/`resolve`.
+- Supported webpack loaders (partial API via `loader-runner`): `babel-loader`, `@svgr/webpack`, `svg-inline-loader`, `yaml-loader`, `string-replace-loader`, `raw-loader`, `sass-loader`, `graphql-tag/loader`. Partial: `importModule` (the `options` argument is ignored) and `fs` (asynchronous `fs.readFile` and `fs.stat` only; other methods, including synchronous ones, are unsupported). Unsupported: `loadModule`, `emitFile`, `version`/`mode`/`target`, `resolve`. `utils` is supported since `v16.5.0`.
 - Per-import loader config via import attributes: `import x from './f.txt' with { turbopackLoader: 'raw-loader', turbopackAs: '*.js' }`.
 - Migrate from `experimental.turbo`: `npx @next/codemod@latest next-experimental-turbo-to-turbopack .`
-- `experimental.turbopackAdditionalRoots` (added `16.4.0`): lets Turbopack follow symbolic links whose targets are outside `turbopack.root` (e.g. `npm link`, pnpm global virtual store). Each key identifies one root, with `path` absolute or relative to where Next.js runs, e.g. `turbopackAdditionalRoots: { linkedPackages: { path: path.join(__dirname, '../packages') } }`. Roots can only be crossed at symlink boundaries (direct relative imports that escape a root are unsupported); the symlink and its target must exist on the build machine before `next dev` / `next build`; on Windows builds need Developer Mode or elevated permissions for symlinks.
+- `experimental.turbopackAdditionalRoots` (added `16.4.0`): lets Turbopack follow symbolic links whose targets are outside `turbopack.root` (e.g. `npm link`, pnpm global virtual store). Each key identifies one root, with `path` absolute or relative to where Next.js runs, e.g. `turbopackAdditionalRoots: { linkedPackages: { path: path.join(__dirname, '../packages') } }`. Roots can only be crossed at symlink boundaries (direct relative imports that escape a root are unsupported); the symlink and its target must exist on the build machine before `next dev` / `next build`; on Windows builds need Developer Mode or elevated permissions for symlinks. When using `output: 'standalone'`, unbundled files from these roots are copied to a subdirectory of the output directory named after the root; for roots configured in `next.config.js` it is the configured name with an `@` prefix (e.g. `next_additional_roots/@linkedPackages`).
+- `experimental.turbopackDetectGlobalVirtualStore` (added `16.5.0`, boolean): detects a package manager's global virtual store outside the project and adds it as an additional root named `gvs`. Currently only pnpm 11 or later with the global virtual store enabled is supported. Next.js reads `virtualStoreDir` in `node_modules/.modules.yaml`, searching from the project directory up to `turbopack.root`, and adds the root only when the store is outside `turbopack.root`. e.g. `experimental: { turbopackDetectGlobalVirtualStore: true }`.
+- Since `v16.5.0` the official page no longer lists "only loaders that return JavaScript are supported" as a limitation. The loader `as` option renames the loader output so it is processed by its new extension, e.g. `as: '*.js'` makes `icon.svg` be treated as `icon.svg.js`; with one leading `*` plus a suffix the file name already ends with, the name is kept as is, so `as: '*.css'` on a `'*.css'` rule leaves `styles.module.css` handled as a CSS Module.
 
 ## turbopackChunking
 
-**Experimental.** Configures Turbopack's production client JavaScript chunker (`experimental.turbopackChunking`). Defaults:
+**Experimental.** Configures Turbopack's production client and server JavaScript chunker (`experimental.turbopackChunking`). Defaults (since `v16.5.0`; sizes are bytes of minified code):
 
 ```ts filename="next.config.ts"
 const nextConfig = {
   experimental: {
     turbopackChunking: {
-      minChunkSize: 50000,
+      minChunkSize: 20000,
       maxChunkCountPerGroup: 40,
-      maxMergeChunkSize: 200000,
-      minComponentChunkSize: 20000,
+      maxMergeChunkSize: 80000,
+      maxChunkSize: 400000,
+      minServerChunkSize: 1600,
+      maxMergeServerChunkSize: 40000,
+      maxServerChunkSize: 4000000,
+      minComponentChunkSize: 8000,
       generateComponentChunks: false,
     },
   },
@@ -78,31 +84,38 @@ const nextConfig = {
 
 | Option | Default | Description |
 |------|---------|-------------|
-| `minChunkSize` | `50000` | Avoids creating more than one chunk smaller than this by merging small chunks (bytes of uncompressed, unminified code, roughly 5x the compressed minified size). |
+| `minChunkSize` | `20000` | Avoids creating more than one client chunk smaller than this by merging small chunks (bytes of uncompressed, minified code, because Turbopack minifies each module before chunking by default). |
 | `maxChunkCountPerGroup` | `40` | Max chunks per chunk group (a route or dynamic import); lower = more merging and fewer requests, higher = smaller chunks and more cache hits on navigation. |
-| `maxMergeChunkSize` | `200000` | A chunk larger than this is never merged with others. |
+| `maxMergeChunkSize` | `80000` | A client chunk larger than this is never merged with others. |
+| `maxChunkSize` | `400000` | Best-effort maximum client chunk size: chunks are never merged into bigger ones, and larger chunks are split deterministically (by module identifier, preferring splits where paths differ most). May create chunks smaller than `minChunkSize` or more than `maxChunkCountPerGroup`; a single bigger module still yields a bigger chunk. Must be at least 3x `minChunkSize` and `maxMergeChunkSize` must not be bigger, otherwise Turbopack adjusts them with a warning. `0` disables the limit. |
+| `minServerChunkSize` | `1600` | Avoids creating more than one Node.js server chunk smaller than this by merging, unless the maximum chunk size takes precedence. |
+| `maxMergeServerChunkSize` | `40000` | A Node.js server chunk larger than this is never merged with others. |
+| `maxServerChunkSize` | `4000000` | Like `maxChunkSize` for server (Node.js and edge) chunks. For Node.js it must be at least 3x `minServerChunkSize` and `maxMergeServerChunkSize` must not be bigger, otherwise Turbopack adjusts them with a warning. `0` disables the limit. |
 | `generateComponentChunks` (App Router) | `false` | Each merged production chunk also emits its constituent component chunks, so the runtime can fetch only the ones it lacks. |
-| `minComponentChunkSize` (App Router) | `20000` | Component chunks smaller than this are folded into a single component. |
+| `minComponentChunkSize` (App Router) | `8000` | Component chunks smaller than this are folded into a single component. |
 | `clusters` | — | Arrays of `RegExp` of routes commonly visited together; chunks shared within a cluster merge more eagerly. |
 | `firstPageLoadPriority` | — | Number `0`-`1`: weight of merging for a single page load (bounce rate is a good approximation). |
 | `priorityRoutes` | — | `RegExp[]` of routes often landed on first (e.g. homepage); merged more eagerly. |
 | `priorityBoost` | `1.5` | Multiplier on the single-request probability of `priorityRoutes`. |
-| `requestCost` | `200000` | Estimated cost of an additional request in bytes of uncompressed, unminified code; larger biases toward fewer, larger chunks. |
+| `requestCost` | `80000` | Estimated cost of an additional request in bytes of uncompressed, minified code; larger biases toward fewer, larger chunks. |
 
+- The defaults assume `experimental.turbopackMinifyBeforeChunking`, enabled by default since `v16.5.0`. If it is `false` (or minification is disabled), sizes measure unminified code and the default thresholds and `requestCost`, including the server thresholds, are multiplied by 2.5 (e.g. default `maxChunkSize` becomes `1000000`, `maxServerChunkSize` `10000000`). Explicitly set values (including `0`) are used as-is.
+- `minServerChunkSize` and `maxMergeServerChunkSize` don't apply to the Edge runtime: Edge uses a minimum of 8 KB (20 KB without minify-before-chunking) and the effective `maxServerChunkSize` as its merge limit; if its maximum is enabled but below 3x that minimum (24 KB or 60 KB), it is increased with a warning.
+- Example: `turbopackChunking: { minServerChunkSize: 4000, maxMergeServerChunkSize: 80000 }`.
 ## turbopackGc
 
-**Experimental** (added `v16.4.0`). Enables garbage collection of unreachable work in Turbopack's in-memory and persistent caches, for both `next dev` and `next build` on Turbopack.
+**Experimental** (added `v16.4.0`; enabled by default since `v16.5.0`). Controls garbage collection of unreachable work in Turbopack's in-memory and persistent caches, for both `next dev` and `next build` on Turbopack. Set it to `false` to disable.
 
 ```ts filename="next.config.ts"
 const nextConfig: NextConfig = {
-  experimental: { turbopackGc: { minProgressMs: 200, rootTtlMs: 24 * 60 * 60 * 1000 } },
+  experimental: { turbopackGc: { minProgressMs: 200, rootTtlMs: 24 * 60 * 60 * 1000 } }, // or turbopackGc: false
 }
 ```
 
 | Value | Description |
 |------|-------------|
-| `false` (default) | Disables garbage collection. |
-| `true` | Enables it with default timings. |
+| `false` | Disables garbage collection. |
+| `true` (default) | Enables it with default timings. |
 | `{ minProgressMs?, rootTtlMs? }` | `minProgressMs` (default `100`): minimum time a GC pass runs before honoring an interruption. `rootTtlMs` (default `259200000`, 3 days): time a GC root may stay unanchored before removal. |
 
 - Requires the Turbopack FileSystem Cache (no effect when it is disabled for the current command). In long-running read-write sessions, GC is disabled when `turbopackMemoryEviction` is `false`.
@@ -129,7 +142,7 @@ const nextConfig: NextConfig = {
 }
 ```
 
-- Default `false`; affects only the Node.js runtime with Turbopack in `next dev`. To defer client-side dynamic imports until the browser requests them, use `turbopackLazyDynamicImports`.
+- Default `false`; affects only the Node.js runtime with Turbopack in `next dev`. Also applies to `import()` calls in Server Components, Route Handlers, and Pages Router pages and API Routes; dynamic imports in Proxy and instrumentation files are compiled at startup. To defer client-side dynamic imports until the browser requests them, use `turbopackLazyDynamicImports`.
 
 ## turbopackMemoryEviction
 
@@ -217,7 +230,7 @@ Suppresses specific Turbopack errors/warnings from CLI output and the error over
 ```ts filename="next.config.ts"
 const nextConfig: NextConfig = {
   turbopack: {
-    ignoreIssue: [{ path: '**/vendor/**', title: 'Module not found' }],
+    ignoreIssue: [{ path: '**/vendor/**', title: /^Module not found/ }],
   },
 }
 ```
@@ -352,6 +365,7 @@ module.exports = {
 ```
 
 - Next.js auto-excludes a curated list of known-incompatible packages (e.g. `@prisma/client`, `sharp`, `bcrypt`, `puppeteer`, `sqlite3`, `canvas`, `pino`, `jsdom`, etc. — see official page for the full list).
+- `@next/safe-image-optimization` is on the auto-excluded list in the official page as of `v16.5.1`.
 - Renamed from `serverComponentsExternalPackages` and stabilized in `v15.0.0`.
 - Cannot list the same package in both `serverExternalPackages` and `transpilePackages` (build error).
 

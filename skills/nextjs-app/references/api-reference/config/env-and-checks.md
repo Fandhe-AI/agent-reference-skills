@@ -114,7 +114,7 @@ const nextConfig: NextConfig = {
 }
 ```
 
-- Set the condition at build time: `EXPOSE_TESTING_API=1 pnpm build`, then `pnpm start`. Setting it only for `next start` does not add the API to an existing build.
+- Set `EXPOSE_TESTING_API=1` when you both build and start the test server: `EXPOSE_TESTING_API=1 pnpm build`, then `EXPOSE_TESTING_API=1 pnpm start`. The server reloads `next.config` at startup, so keep the option enabled when you run `next start`; if you disable it at startup, `instant()` lets initial page loads render request-time content while still pausing client navigations. Setting it only for `next start` does not add the API to an existing build.
 - `false` or unset (default) excludes the API. Do not enable it for a user-facing production deployment; restrict it to local production builds, previews or other test environments.
 
 ## Related

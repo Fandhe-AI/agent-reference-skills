@@ -6,6 +6,7 @@
 | Upgrade with a coding agent | `next upgrade --agent` has a coding agent upgrade… | [agent-upgrade.md](./agent-upgrade.md) |
 | AI Coding Agents | Configure a Next.js project so AI coding agents r… | [ai-agents.md](./ai-agents.md) |
 | Analytics | Measure and report Web Vitals performance metric… | [analytics.md](./analytics.md) |
+| Background Jobs | `after` vs Workflow SDK (`'use workflow'` / `'use step'`) for durable background jobs | [background-jobs.md](./background-jobs.md) |
 | Migrating from Pages Router to App Router (migration source) | Step-by-step guide to incrementally migrate an ex… | [app-router-migration.md](./app-router-migration.md) |
 | Authentication with Cache Components | With Cache Components enabled, a session read hap… | [authentication-with-cache-components.md](./authentication-with-cache-components.md) |
 | Authentication | Implementing authentication in Next.js breaks dow… | [authentication.md](./authentication.md) |
@@ -20,10 +21,12 @@
 | Codemods | Programmatic transformations to help upgrade a N… | [codemods.md](./codemods.md) |
 | Content Security Policy | Set a Content Security Policy (CSP) to guard a Ne… | [content-security-policy.md](./content-security-policy.md) |
 | CSS-in-JS | Using CSS-in-JS libraries in Client Components … | [css-in-js.md](./css-in-js.md) |
+| Custom Webpack | Use the application's own webpack with `--webpack --custom-webpack` | [custom-webpack.md](./custom-webpack.md) |
 | Custom Server | Programmatically start a Next.js server for custo… | [custom-server.md](./custom-server.md) |
 | Testing: Cypress | Set up Cypress with Next.js for End-to-End (E2E) … | [cypress.md](./cypress.md) |
 | How to Think About Data Security | Guide to data security in Next.js given how Serve… | [data-security.md](./data-security.md) |
 | Debugging | Debug a Next.js frontend and backend with full s… | [debugging.md](./debugging.md) |
+| Next.js DevTools | Dev indicator, diagnostics panel, Navigation Inspector, preferences | [devtools.md](./devtools.md) |
 | Deploying Next.js to Different Platforms | Guide for choosing a deployment target: what pla… | [deploying-to-platforms.md](./deploying-to-platforms.md) |
 | Draft Mode | Draft Mode lets editors preview unpublished CM… | [draft-mode.md](./draft-mode.md) |
 | Environment Variables | Next.js loads environment variables from `.env*` f… | [environment-variables.md](./environment-variables.md) |
@@ -62,6 +65,7 @@
 | Progressive Web Apps (PWAs) | Build installable, native-app-like experiences wit… | [progressive-web-apps.md](./progressive-web-apps.md) |
 | Public Static Pages | Build public pages (landing pages, product lists,… | [public-static-pages.md](./public-static-pages.md) |
 | Redirecting | Next.js offers several ways to redirect: the `red… | [redirecting.md](./redirecting.md) |
+| Request Insights | Experimental: `experimental.requestInsights` records per-request timelines in `next dev` | [request-insights.md](./request-insights.md) |
 | Rendering Philosophy | Next.js treats the boundary between static and d… | [rendering-philosophy.md](./rendering-philosophy.md) |
 | Runtime Prefetching | (Removed in v16.4.2 docs; legacy) Per-link prefetching with Cache Components — see optimizing-prefetching.md | [runtime-prefetching.md](./runtime-prefetching.md) |
 | Sass | Built-in support for styling with Sass (`.scss`… | [sass.md](./sass.md) |

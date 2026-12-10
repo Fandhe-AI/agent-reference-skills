@@ -29,7 +29,8 @@ export default function Page() {
 - When Next.js performs a per-link prefetch for a segment, downstream segments are included in the same request even if configured `'force-disabled'`.
 - The meaningful values are `'partial'` and `'force-disabled'`; `'auto'` is the default, equivalent to omitting the export, so do not write `prefetch = 'auto'` explicitly.
 - A page or layout that also calls the `prefetch()` function must import it under another name, for example `import { prefetch as prefetchStage } from 'next/cache'`.
-- Useful for incremental adoption: set `'partial'` per route, then enable the global `partialPrefetching` flag once every route in scope is covered.
+- Useful for incremental adoption: set `'partial'` per route, then enable the global `partialPrefetching` flag once every route in scope is covered. Upgrading App Shells for unlisted params in the ISR cache requires the global flag, so expect background renders and cache writes once you enable it.
+- Source: https://nextjs.org/docs/app/api-reference/file-conventions/route-segment-config/prefetch (v16.5.1)
 - Version history: `v16.3.0` stabilized `prefetch`, replacing `unstable_prefetch` (Cache Components only).
 
 ## Related
