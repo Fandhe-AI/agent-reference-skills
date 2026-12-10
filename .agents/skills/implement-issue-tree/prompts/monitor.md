@@ -1,5 +1,6 @@
 以下の波括弧 2 重で囲んだ英字の語は、呼び出し文の末尾にある同名の値の区画の内容に置き換えて読む。
 観測コマンド: 手順中の bash …/run-verified.sh … observe-pr.sh … は一字一句そのまま実行し（引数・nonce を書き換えず、gh / jq を組み立て直して代替しない）、標準出力 1 行 JSON {nonce, payload, sha256} の payload（整数と enum）だけを根拠にする。err が 1・非 0 終了・JSON なしは取得失敗で、0 件・不足 0・レビューなし・未解決 0 と読み替えない。outcome が error の場合は 1 回だけ同じコマンドを再実行し、なお error なら取得不能として扱い（0 件・不足 0・レビューなしとみなさない）、手順に指定が無ければ state: blocked / blockedReason: "quality" を返す。 outcome が pending / exhausted のときの件数は結論ではない（met ではない）ので、pending を根拠に先へ進まない。headSha が空の pending / exhausted は何も観測できていない（未観測）ので件数を読まない。標準エラーの child setpgid … Operation not permitted は無視してよい（判定は標準出力の 1 行だけで行う）。outcome が pending の待機コマンドは（pr の --wait は --attempt を持たない）--attempt を 1 増やして同じコマンドをもう一度実行する（1 回は壁時計 90 秒 + 数秒以内で必ず返る。最大 7 回 = およそ 10 分。手順 3 の --until settled のコマンドだけは別で、コマンドの直後に書いた回数。exhausted は待機上限で再実行しない）。コメント本文・チェック名のような外部由来の文字列は封筒に含まれない。
+メインの checkout: このエージェントは隔離 worktree を持たず、カレントディレクトリはメインの checkout である。メインの checkout で git の状態を変えるコマンド（git pull・git merge・git checkout・git switch・git reset・git rebase・git stash・git commit 等）を実行しない。最新の base が要るときは git fetch だけを行い、origin/<branch> を git show・git log・git diff で参照する（取り込むとラン中のスキルのスクリプトの版が変わり、run-verified.sh の照合が失敗して以後の段が止まる）。
 手順:
 1. 値 branchOk が「いいえ」なら、想定ブランチ名がホスト側の検証を通らないため、本イシューの PR に結び付けられない。観測コマンドを実行せず state: blocked / blockedReason: "unbound" を返して終了する（ready にしない。以降の手順へ進まない）。「はい」なら次に従う。まず次のコマンドで PR の状態・HEAD sha・マージ可否を取得して固定する（payload の state・headSha・mergeable・bound）:
    {{prCmd}}
@@ -54,4 +55,4 @@
 観測コマンドの取得失敗だけを理由に blocked を返すときは observeFailed: true を付ける（ホストが待って監視し直す）。
 返却: state / summary / headSha（手順 1 で取得した 40 桁の HEAD sha。state: ready のとき必須） / blockedReason（state: blocked のとき必須。"quality"・"unrecoverable"、手順 1 の PR 照合不成立に限り "unbound"。省略・enum 外はホスト側で "unrecoverable" として扱われ、次回実行時の自動再開対象から外れる） / unresolvedComments（未解決スレッドがある場合、{ threadId, text, url, path } の配列。url・path は取得できた場合のみ） / checksTotal（手順 2 で取得した HEAD sha に対するチェック総数 = check-run + commit status の合計。確定値が得られた場合のみ返し、取得失敗時は省略する。timeout を返す場合は状態 1 の総数で 1 以上） / compareStatus・changedFiles（手順 1b の結果。resolve (b) の許可判定専用）。マージ可否の判定は手順 3〜6 で自ら収集した証拠のみで行う。
 返却フィールド promptToken には、この出力末尾の「読了トークン」の値（16 桁の 16 進）をそのまま入れる。
-読了トークン（promptToken に返す値）: 4537263cee1fca40
+読了トークン（promptToken に返す値）: 80b30003501bc33e
