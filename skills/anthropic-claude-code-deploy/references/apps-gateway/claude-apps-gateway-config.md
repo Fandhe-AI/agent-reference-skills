@@ -1,4 +1,4 @@
-<!-- source: https://code.claude.com/docs/en/claude-apps-gateway-config.md / last verified: 2026-11-14 -->
+<!-- source: https://code.claude.com/docs/en/claude-apps-gateway-config.md / last verified: 2026-12-10 -->
 
 # Claude apps gateway configuration
 
@@ -95,11 +95,11 @@ upstreams:
 - Provider specifics: `bedrock` needs `bedrock:InvokeModel`, `bedrock:InvokeModelWithResponseStream`, and `bedrock:CountTokens` on inference-profile and foundation-model ARNs; `anthropicAws` (v2.1.198+) needs `region` and `workspace_id` and uses first-party model IDs with `api_key` or SigV4 (service name `aws-external-anthropic`); `mantle` (v2.1.283+) requires a `models` list and never receives a Bedrock `guardrail` (boot refuses the mix); `vertex` accepts `region: global`; `foundry` derives its endpoint from `resource` and needs `models` entries mapping canonical IDs to deployment names.
 - `managed.policies[].cli` / `code` is validated against the CLI's settings schema at boot; `mcpServers` is rejected, use `managedMcpServers` (v2.1.259+, `http` and `sse` only). Settings that run commands or change endpoints (`hooks`, proxy/base-URL `env`, `apiKeyHelper`, `statusLine`, `OTEL_EXPORTER_OTLP_ENDPOINT`) trigger the client security approval dialog.
 - `availableModels` is enforced server-side at `/v1/messages` (`400` for denied models); set `enforceAvailableModels: true` so the Default model resolves inside the list. With `auto_include_builtin_models: false`, add a `claude-fable-5` entry to allow the `fable` alias.
-- `promptCacheTtl: 1h` / `subagentPromptCacheTtl: 1h` (v2.1.242+) in a policy request the 1-hour cache TTL; set only if every upstream accepts it. Terminal sessions use the 1M context window for Opus 4.7+, Sonnet 5+, and Fable models; `CLAUDE_CODE_AUTO_COMPACT_WINDOW` or `CLAUDE_CODE_DISABLE_1M_CONTEXT` in policy `env` override it.
+- `promptCacheTtl: 1h` / `subagentPromptCacheTtl: 1h` (v2.1.242+) in a policy request the 1-hour cache TTL; set only if every upstream accepts it. Terminal sessions signed in through `/login` use the 1M context window for Opus 4.7+, Sonnet 5+, and Fable models and by default compact near the model's auto-compact window (400K tokens on current models; before v2.1.334 sessions with the 1M window compacted at about 967K tokens, and before v2.1.287 Opus and Fable models were treated as 200K unless the ID ended in `[1m]`); put the `modelSettings` entries for your organization in the policy's `cli` block to keep the full window; `CLAUDE_CODE_AUTO_COMPACT_WINDOW` or `CLAUDE_CODE_DISABLE_1M_CONTEXT` in policy `env` override it.
 - Client-side managed settings (`forceLoginMethod: "gateway"`, `forceLoginGatewayUrl`, `parentSettingsBehavior: "merge"`, optional `allowedProviders: ["gateway"]`, `gatewayInternalNetworks`) must come from a managed source on the machine, not from the gateway payload. A Windows registry policy or macOS plist replaces `managed-settings.json` rather than merging, so all keys must be in that mechanism.
 - Telemetry: setting `telemetry.forward_to` with `listen.public_url` makes the gateway push `CLAUDE_CODE_ENABLE_TELEMETRY=1`, the three `OTEL_*_EXPORTER` selectors, `OTEL_EXPORTER_OTLP_ENDPOINT=<public_url>`, and `OTEL_EXPORTER_OTLP_PROTOCOL=http/protobuf`. A policy `env` that names a collector in `OTEL_EXPORTER_OTLP_ENDPOINT` skips the relay (v2.1.265+ on clients). After five consecutive failed deliveries the gateway pauses a destination in 30-second stretches; there is no buffering or retry.
 - The gateway keeps no user directory, so there is no SCIM endpoint; group changes take effect on the next silent refresh (bounded by `session.ttl_hours`).
-- Source: https://code.claude.com/docs/en/claude-apps-gateway-config.md, fetched 2026-11-14
+- Source: https://code.claude.com/docs/en/claude-apps-gateway-config.md, fetched 2026-12-10
 
 ## Related
 

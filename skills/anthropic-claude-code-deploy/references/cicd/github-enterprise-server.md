@@ -1,4 +1,4 @@
-<!-- source: https://code.claude.com/docs/en/github-enterprise-server.md / last verified: 2026-11-14 -->
+<!-- source: https://code.claude.com/docs/en/github-enterprise-server.md / last verified: 2026-12-10 -->
 
 # Claude Code with GitHub Enterprise Server
 
@@ -42,7 +42,8 @@ claude --cloud "Add retry logic to the payment webhook handler"
 - Troubleshooting: "Marketplace couldn't be added" on claude.ai usually means your own GitHub Enterprise account isn't connected (the Browse tab's "Connect to GitHub" signs in to github.com, not GHES); connect it from the repository picker on claude.ai/code or, as an Owner, from Organization settings > Git providers. If the connection test passes but a second test fails (`Connection test passed, but a second test failed.`), allow all of Anthropic's outbound IP addresses, since the first test can pass while the firewall blocks some of them; `...a second test could not run.` means retry in a few minutes. Re-test via **More options** > **Test connection**. A clone error in `claude --cloud` also means checking that the hostname registered in Claude settings matches the git remote and the app is installed on the repository.
 - GitHub Enterprise connections on claude.ai are per-user for marketplaces added from user settings — the admin org-level setup does not cover individual users' marketplace installs; marketplaces added by an Owner in organization plugin settings avoid this per-user requirement.
 - Use a full git URL (not `owner/repo` shorthand, which always resolves to github.com) for GHES marketplaces; prefer HTTPS with a credential helper over SSH.
-- Source: https://code.claude.com/docs/en/github-enterprise-server.md, fetched 2026-11-14. The Ultrareview note above comes from https://code.claude.com/docs/en/ultrareview.md.
+- The app that guided setup creates subscribes to `pull_request`, `issue_comment`, `pull_request_review_comment`, `pull_request_review`, `pull_request_review_thread`, `push`, `check_run`, `check_suite`, `status`, `merge_group`, and `release` events and needs the Merge queues permission (Read) for `merge_group`; if your GHES instance doesn't offer that permission or event, use the manual setup and omit both (cloud sessions, Code Review, Claude Security and plugin marketplaces work without them).
+- Source: https://code.claude.com/docs/en/github-enterprise-server.md, fetched 2026-12-10. The Ultrareview note above comes from https://code.claude.com/docs/en/ultrareview.md.
 
 ## Related
 

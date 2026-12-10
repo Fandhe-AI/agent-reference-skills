@@ -1,4 +1,4 @@
-<!-- source: https://code.claude.com/docs/en/headless.md / last verified: 2026-11-14 -->
+<!-- source: https://code.claude.com/docs/en/headless.md / last verified: 2026-12-10 -->
 
 # Run Claude Code programmatically
 
@@ -53,7 +53,7 @@ claude -p "Continue that review" --resume "$session_id"
 - Exit code 0 on success, non-zero on failure; an invalid flag is reported on stderr before the run starts, while a failure inside the run (such as missing authentication) is printed as the result on stdout.
 - Piped stdin capped at 10MB; write large inputs to a file and reference the path instead. If stdin can't be read, Claude Code warns on stderr and continues with the command-line prompt.
 - `--bare` is the recommended mode for scripted and SDK calls and will become the default for `-p` in a future release. Without it, a `-p` session runs the project's `.claude/settings.json` hooks and connects its `.mcp.json` servers even in an untrusted folder (no trust dialog, no per-server approval prompt).
-- Source: https://code.claude.com/docs/en/headless.md, fetched 2026-11-14
+- Source: https://code.claude.com/docs/en/headless.md, fetched 2026-12-10
 
 ### Bare mode limits
 
@@ -83,6 +83,8 @@ claude -p "Continue that review" --resume "$session_id"
 - In Manual mode, a call that needs approval is denied unless a `PermissionRequest` hook or `--permission-prompt-tool` approves it. From v2.1.302, `claude -p` starts in Manual mode when nothing sets a permission mode.
 - `dontAsk` denies every call that would prompt (locked-down CI), but read-only commands, working-directory reads, and `--allowedTools` / `permissions.allow` matches still run; `AskUserQuestion`, org-`ask` connector tools, `requiresUserInteraction` MCP tools, and network-path reads are denied even when an allow rule matches. An installed mod can still approve some calls.
 - `acceptEdits` auto-approves file writes and common filesystem commands (`mkdir`, `touch`, `mv`, `cp`); other shell commands and network requests still need an allow entry.
+- With the Bash sandbox on, commands such as `aws` or an SSH-signed `git commit` can fail in a `claude -p` run: from Claude Code v2.1.341 the sandbox hides common credential locations by default, and if retrying the command outside the sandbox needs approval and nobody is there, the retry is denied. To let sandboxed commands read a location such as `~/.aws`, add it to `sandbox.filesystem.allowRead` in `~/.claude/settings.json` on the machine that runs the script (some tools need a different entry; an organization can lock this setting).
+- `--permission-prompts none` lasts for one run; set `permissions.denyInsteadOfPrompting` to `true` in user or managed settings to deny calls that would wait on a prompt in later runs too.
 - `--permission-prompts none` removes tools that need a person (such as `AskUserQuestion`), cancels unanswered MCP elicitations, and with `stream-json` reports denials as `permission_denied` system messages and `permission_denials` in the result.
 - In `-p`, user-invoked skills and custom commands work (`/skill-name` in the prompt); terminal-only built-ins such as `/login` don't. `/model`, `/effort`, `/fast`, `/color`, `/rename` take an argument; `/config key=value` changes a setting; `/mcp` alone prints a status summary; `/output-style <style>` needs v2.1.269+.
 
@@ -93,6 +95,7 @@ claude -p "Continue that review" --resume "$session_id"
 - `system/api_retry` event fields: `type` (`"system"`), `subtype` (`"api_retry"`), `attempt`, `max_retries`, `retry_delay_ms`, `error_status` (integer or null), `no_response` (optional, `waited_ms` / `retry_wait_ms`, v2.1.261+), `error` (`authentication_failed`, `oauth_org_not_allowed`, `account_on_hold`, `billing_error`, `rate_limit`, `overloaded`, `invalid_request`, `model_not_found`, `server_error`, `max_output_tokens`, `cloud_credential_error`, `unknown`), `uuid`, `session_id`. From v2.1.246, when a `401`/`403` rejects an `apiKeyHelper` credential, the first two retries are quiet (no event) but count toward `attempt`.
 - `system/init` is first unless preceded by `plugin_install` events (with `CLAUDE_CODE_SYNC_PLUGIN_INSTALL`) or `hook_started` / `hook_progress` / `hook_response` events for `SessionStart` / `Setup` hooks. It carries an optional `capabilities` string array (e.g. `interrupt_receipt_v1`) for feature detection.
 - CI gating fields in `system/init`: `plugins` (`name`, `path`), `plugin_errors` (`plugin`, `type`, `message`, plus `path` for a failed `--plugin-dir`, v2.1.283+; key omitted when empty), `mcp_servers` (`name`, `status`), `mcp_server_errors` (`name`, `type` such as `unknown_type` / `url_missing_type` / `invalid_config` / `reserved_name`, `message`; key omitted when empty). With `--mcp-config` and `-p`, Claude Code waits for pending servers up to `MCP_TIMEOUT` (30 seconds default; v2.1.221+); a remote server with a cached tool list skips the wait and shows `pending`. Skipped config entries print a stderr warning only in an interactive terminal; otherwise they appear only in `mcp_server_errors`.
+- The `system/init` event can carry an optional `capabilities` array naming protocol behaviors this version implements (e.g. `interrupt_receipt_v1`, `interrupt_cancel_queued_v1`); feature-detect with it instead of comparing versions, and ignore unrecognized values.
 - `system/plugin_install` event (with `CLAUDE_CODE_SYNC_PLUGIN_INSTALL`): `status` is `started` / `installed` / `failed` / `completed` (`started`/`completed` bracket the overall install), plus optional `name` and `error`, `uuid`, `session_id`.
 
 ### Continuing sessions
