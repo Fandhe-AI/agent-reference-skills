@@ -55,6 +55,8 @@ Methods (all static, namespace `Microsoft.UI.Xaml.Settings`):
 - Several 2.3.1 performance optimizations are opt-in via these `XamlChangeId` values; others in the same release need no opt-in.
 - `DISABLE_XAML_GENERATED_MAIN` (2.3.1): when defined, the generated `main()` is now renamed instead of removed, so a custom `main()` can call the default implementation. C#: `XamlGeneratedProgram.XamlGeneratedMain()`; C++/WinRT: `wXamlGeneratedMain()`. A custom entry point is where `XamlOptionalChanges` is called before `Application.Start`.
 - `DISABLE_XAML_GENERATED_MAIN` (2.4.0): fixed the access modifier on the generated C# entry point helper when the constant is defined (GitHub issue microsoft-ui-xaml#11245).
+- Windows App SDK 2.7.0 (stable, released November 17, 2026) fixes for these opt-ins: `ContentDialog` entrance animations not playing and `MenuFlyout` items incorrectly showing tooltips when `XamlChangeId.OptimizeApplyStyles` is enabled (RuntimeCompatibilityChange `Xaml_OptimizeApplyStylesApplyTemplate`, GitHub issue microsoft-ui-xaml#11257); first-chance exceptions in the default `ScrollBar` templates when `DefaultStyleOptimizations` is enabled (default template change in a .xaml file, no RuntimeCompatibilityChange).
+- Source: https://learn.microsoft.com/en-us/windows/apps/windows-app-sdk/release-notes/windows-app-sdk-2-0?pivots=stable (version 2.7.0; fetched 2026-12-10)
 - Source: https://learn.microsoft.com/en-us/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.settings.xamloptionalchanges (view `windows-app-sdk-2.0`).
 
 ## Related
