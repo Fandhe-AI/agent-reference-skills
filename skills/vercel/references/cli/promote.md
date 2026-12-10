@@ -8,6 +8,8 @@ Promote an existing deployment to be the current production deployment (assign p
 vercel promote [deployment-id-or-url]
 vercel promote https://example-app.vercel.app --timeout=5m
 vercel promote status [project]
+vercel promote status
+vercel promote status my-project
 vercel promote status --timeout 30s
 ```
 
@@ -25,7 +27,8 @@ vercel promote status --timeout 30s
 - Timeout does not cancel the actual promotion; it continues on Vercel's side
 - `--timeout` has no effect when promoting a Preview deployment: the command creates the new production deployment, prints a link, and exits without waiting for the build. To wait, pass that link to `vercel inspect` with `--wait`
 - `vercel promote status` also accepts `--timeout`
-- Source: https://vercel.com/docs/cli/promote (fetched 2026-11-14)
+- Promoting a Preview deployment results in a new production deployment; bypass the confirmation prompt with `--yes`
+- Source: https://vercel.com/docs/cli/promote (fetched 2026-12-10)
 
 ## Related
 

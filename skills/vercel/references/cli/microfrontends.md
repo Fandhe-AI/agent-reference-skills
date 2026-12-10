@@ -1,18 +1,22 @@
 # vercel microfrontends
 
-Manage Vercel Microfrontends: create groups, add/remove projects, pull configuration for local development. Alias: `vercel mf`.
+Manage Vercel Microfrontends: create groups, add/remove projects, pull configuration for local development. Alias: `vercel mf` (deprecated since Vercel CLI 65.2.0).
 
 ## Signature / Usage
 
 ```bash
-vercel microfrontends create-group --name="My Group" --project=web --default-app=web --yes
-vercel mf add-to-group --group="My Group" --default-route=/docs
-vercel mf remove-from-group
-vercel mf delete-group --group="My Group"
-vercel mf inspect-group --group="My Group" --json
-vercel mf pull
-vercel mf pull --deployment dpl_123xyz
-vercel mf inspect-group --group="My Group" --config-file-name=microfrontends.jsonc --json
+vercel microfrontends create-group
+vercel microfrontends create-group --name="My Group" --project=web --project=docs --default-app=web --project-default-route=docs=/docs --yes
+vercel microfrontends add-to-group
+vercel microfrontends add-to-group --group="My Group" --default-route=/docs
+vercel microfrontends remove-from-group
+vercel microfrontends delete-group
+vercel microfrontends delete-group --group="My Group" --yes
+vercel microfrontends inspect-group
+vercel microfrontends inspect-group --group="My Group" --json
+vercel microfrontends inspect-group --group="My Group" --config-file-name=microfrontends.jsonc --json
+vercel microfrontends pull
+vercel microfrontends pull --deployment dpl_123xyz
 ```
 
 ## Options / Props
@@ -69,9 +73,11 @@ vercel mf inspect-group --group="My Group" --config-file-name=microfrontends.jso
 - To set the default application use `create-group --default-app` or the dashboard (`add-to-group` adds a child application)
 - `delete-group` deletes the group and all its settings and is not reversible
 - Renamed since the previous fetch: `--format=json` / `-F` is now `--json` (`inspect-group`), and `--dpl` is now `--deployment` (`pull`); the old names are not mentioned on the current official page (not confirmed to still work)
-- Source: https://vercel.com/docs/cli/microfrontends (fetched 2026-11-14)
+- Source: https://vercel.com/docs/cli/microfrontends (fetched 2026-12-10)
 - Default application cannot be removed from a group via CLI; use the dashboard or `delete-group`
-- `pull` requires Vercel CLI 44.2.2+
+- `pull` requires Vercel CLI 44.2.2 or newer; the `--deployment` option requires Vercel CLI 65.0.0 or newer
+- The `vercel mf` alias still works but prints a deprecation warning that names `vercel microfrontends`
+- `remove-from-group` removes the current project from its group; `inspect-group` is useful for setup automation and scripts, and in non-interactive environments `--group` must be passed
 
 ## Related
 

@@ -7,6 +7,7 @@ Browse, search, and read Vercel Knowledge Base guides from your terminal.
 ```bash
 vercel kb
 vercel kb search "rewrites"
+vercel kb "rewrites"
 vercel kb inspect ai-sdk-and-evlog
 vercel kb inspect https://vercel.com/kb/guide/ai-sdk-and-evlog
 vercel kb inspect ai-sdk-and-evlog > guide.md
@@ -53,7 +54,9 @@ Each item in `guides` has `title`, `url`, `slug`, `publishedAt`, `authors` (arra
 - Search returns up to five guides by default and can return fewer than `--limit`; search has no pages, so `--next` does not apply
 - Exit status: 0 when guides are retrieved, including a search with no matches. Exit 1 when the Knowledge Base is unreachable, rate limited, or the guide for `inspect` is not found. Exit 2 for invalid input (missing search query, invalid `--limit`, or a value that is not a guide slug or Knowledge Base guide URL)
 - With `--json`, errors are JSON objects on stderr with `reason`, `message`, and, when applicable, a `next` command to recover
-- Source: https://vercel.com/docs/cli/kb (fetched 2026-11-14)
+- Release notes (vercel@68.0.0): `vercel docs <query>` and `vercel kb <query>` now search without typing `search`. Bare `vercel kb` still lists the latest guides
+- Source: https://vercel.com/docs/cli/kb (fetched 2026-12-10)
+- Source: https://vercel.com/docs/cli/release-notes (fetched 2026-12-10)
 
 ## Related
 

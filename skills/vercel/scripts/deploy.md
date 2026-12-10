@@ -16,6 +16,8 @@ vercel
 vercel deploy
 ```
 
+> **注意**: リンク前のディレクトリで端末から引数なしの `vercel` を初めて実行すると、ログインやアップロードの前に `Upload and deploy this directory? All future vercel invocations will cause a deployment. (y/N)` と確認される（vercel@68.7.0 のリリースノート）。回答はグローバル設定の `deployWithoutCommand` に保存され、yes なら以後は確認なしでデプロイ、no なら以後は端末での `vercel` がヘルプ表示になる。CI・エージェント・非対話実行・リンク済みディレクトリでは確認なしで従来どおりデプロイされる。回答の変更は `vercel version deploy-without-command enable` / `disable`（`status` で確認）。`vercel deploy` は常にデプロイする。
+
 ## Production デプロイ
 
 ```sh

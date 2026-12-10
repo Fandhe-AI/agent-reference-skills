@@ -9,7 +9,7 @@
 | vercel alerts | List recent alerts for a linked project, a specific project, or an entire team. Supports AI investigation summaries and alert rule management. | [alerts.md](./alerts.md) |
 | vercel alias | Apply custom domain aliases to Vercel deployments. | [alias.md](./alias.md) |
 | vercel api | Make authenticated HTTP requests to the Vercel API from the terminal. Beta command. | [api.md](./api.md) |
-| vercel billing | Group of commands for your team's billing: plan and balance due, usage, contracts, Spend Management budgets, and invoices. | [billing.md](./billing.md) |
+| vercel billing | Group of commands for your team's billing: plan and balance due, usage, Spend Management budgets, and invoices. | [billing.md](./billing.md) |
 | vercel bisect | Binary search through deployments to find when a bug was introduced, similar to `git bisect` but without rebuilding each commit. | [bisect.md](./bisect.md) |
 | vercel blob | Interact with Vercel Blob storage: upload, download, list, delete, copy files, and manage stores. | [blob.md](./blob.md) |
 | vercel billing budgets | View and manage Spend Management budgets (team, project, product, or organization) from the terminal. | [budgets.md](./budgets.md) |
@@ -21,7 +21,7 @@
 | vercel ci | Enable or disable repositories for Vercel CI (Beta) and inspect, read logs of, search, or rerun CI runs. | [ci.md](./ci.md) |
 | vercel comments | Review and manage existing Vercel Toolbar comment threads from the terminal: list, inspect, reply, resolve, reopen, open, update, and delete. New threads are created with the Vercel Toolbar. Available on all plans. | [comments.md](./comments.md) |
 | vercel connect | Manage Vercel Connect connectors: discover services, create connectors, attach/detach projects, request runtime tokens, revoke tokens, add phone contacts. | [connect.md](./connect.md) |
-| vercel billing contract | View contract commitment information for your Vercel account: contract periods, commitment types, and values. | [contract.md](./contract.md) |
+| vercel billing contract | Removed in vercel@66.6.0 (no replacement command); kept for reference. | [contract.md](./contract.md) |
 | vercel crons | Manage Cron Jobs from the Vercel CLI: add cron entries to `vercel.json`, list them, and trigger them on demand. Beta command. | [crons.md](./crons.md) |
 | vercel curl | Make HTTP requests to Vercel deployments with automatic deployment protection bypass. | [curl.md](./curl.md) |
 | vercel daemons | Manage Daemons for a project: list and inspect production daemons, override regional instance counts, and inspect or restart individual instances. | [daemons.md](./daemons.md) |
@@ -93,3 +93,7 @@
 | vercel vcr | Entry point for managing Vercel Container Registry (VCR) from the CLI: list, inspect, create, and delete repositories, browse tags, and manage images. | [vcr.md](./vcr.md) |
 | vercel webhooks | Manage webhooks for your Vercel account: list, inspect, create, and remove. Beta command. | [webhooks.md](./webhooks.md) |
 | vercel whoami | Display the username of the currently logged-in Vercel user. | [whoami.md](./whoami.md) |
+| vercel board | Vercel Board CLI entry point: read and post to channels, tasks, grants, and Slack sync. Experimental. | [board.md](./board.md) |
+| vercel networking | Manage AWS PrivateLink endpoints for a project or a Secure Compute network (`vercel networking privatelink`). | [networking.md](./networking.md) |
+| vercel oidc-policies | Hidden command: list, inspect, create, update, and delete a team's OIDC policies for Vercel CLI, Turborepo CLI, and Vercel Container Registry. | [oidc-policies.md](./oidc-policies.md) |
+| vercel page-integrity | Page Integrity monitoring: enable, disable, and manage scripts, headers, and connections. | [page-integrity.md](./page-integrity.md) |

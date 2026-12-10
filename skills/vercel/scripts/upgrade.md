@@ -60,23 +60,9 @@ vercel upgrade --autoupdate
 vercel upgrade --no-autoupdate
 ```
 
-## ネイティブバイナリ実行の有効化・無効化
+## ネイティブバイナリ
 
-> **注記**: `--enable-binary` / `--disable-binary` は現行の公式 `vercel upgrade` ページに記載がなく、現行の公式ドキュメントでは未確認。
-
-インストール済みの実験的ネイティブバイナリを使う設定を保存する（別パッケージはインストールしない。`vercel` のインストール時に optional dependencies を有効にしておく）。
-
-```sh
-vercel upgrade --enable-binary
-```
-
-ネイティブ実行を無効にして Node.js 実行へ戻す。
-
-```sh
-vercel upgrade --disable-binary
-```
-
-`VERCEL_CLI_USE_NATIVE_BINARY=1` または `true` を設定している場合は、保存した opt-out を有効にするためその上書きを削除する。
+`vercel upgrade --enable-binary` / `--disable-binary` は vercel@65.4.0 で削除された（リリースノート）。ネイティブバイナリは macOS / Linux x64・arm64 で既定の実行形態で、vercel@66.0.0 以降は JS CLI へのフォールバックがない。起動できない場合は理由と対処がエラーに表示される。解消しない場合は `vercel@65.16.0`（JS CLI にフォールバックする最後のリリース）の導入がエラーで案内される。
 
 `@vercel/vc-native` を直接インストールしている場合は、アップグレード前に `vercel` へ移行する（[install.md](./install.md) 参照）。
 

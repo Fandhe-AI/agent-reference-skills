@@ -14,8 +14,6 @@ vercel upgrade 59.11.7
 vercel upgrade latest
 vercel upgrade --bypass-min-release-age
 vercel upgrade --no-bypass-min-release-age
-vercel upgrade --enable-binary
-vercel upgrade --disable-binary
 ```
 
 ## Options / Props
@@ -23,8 +21,8 @@ vercel upgrade --disable-binary
 | Name | Description |
 |------|-------------|
 | `--dry-run` | Print the upgrade command that would run without running it |
-| `--enable-binary` | Opt a package-manager installation into its installed experimental native binary (saves a runtime preference; does not install a separate package) |
-| `--disable-binary` | Disable native execution and return to Node.js execution; handled by the Node.js launcher even if the native binary can't start |
+| `--enable-binary` | Removed in vercel@65.4.0 (see Notes) |
+| `--disable-binary` | Removed in vercel@65.4.0 (see Notes) |
 | `--autoupdate` | Enable automatic CLI updates for future releases (changes the setting only; no upgrade runs) |
 | `--no-autoupdate` | Disable automatic CLI updates (changes the setting only) |
 | `--json` | Emit the upgrade plan as JSON; implies `--dry-run`, no upgrade is performed |
@@ -37,11 +35,15 @@ vercel upgrade --disable-binary
 - Detects the package manager used to install the CLI and runs the matching upgrade command
 - Package-manager upgrades update the `vercel` package (Node.js or native execution), not the legacy `@vercel/vc-native` wrapper; if you installed `@vercel/vc-native` directly, migrate to `vercel` first (see overview.md)
 - If `vercel upgrade` can't detect a supported global package-manager installation it exits with an error; update with the package manager that installed it. Use `--dry-run` to inspect the command
-- Keep optional dependencies enabled when installing `vercel` so the native package is available. If `VERCEL_CLI_USE_NATIVE_BINARY=1` or `true` is set, remove it so the saved `--disable-binary` opt-out takes effect
+- Release notes (vercel@65.4.0): `vercel` runs the one package each platform maps to: the native binary on macOS and Linux x64/arm64, and `@vercel/cli-support` on Windows and every other platform. The native binary became the default (for that release `VERCEL_CLI_USE_NATIVE_BINARY=0` or a persisted `useNativeBinary: false` still opted out). `nativeBinaryAutoOptIn` and `vercel upgrade --enable-binary` / `--disable-binary` are removed.
+- Release notes (vercel@66.0.0, MAJOR): `vercel` no longer falls back to the JS CLI on macOS, Linux and Windows x64/arm64. When the native binary cannot be installed, downloaded or started, it reports why and how to fix it instead. If none of those fixes work, the error suggests installing `vercel@65.16.0`, the last release that still falls back to the JS CLI, and then running `vercel feedback` to tell Vercel what machine it is on. `vercel` now has no dependencies: `@vercel/cli-support` is an optional dependency whose `os` field lists only the operating systems without a native binary, and the launcher bundles the config paths it used to load from `@vercel/cli-config`. CPUs without a native binary on macOS, Linux and Windows, such as linux-ia32, linux-arm and win32-ia32, are reported as unsupported. Installs without a `node_modules` folder, such as Deno's, now run the native binary too: the launcher resolves it from the install or downloads it.
+- Release notes (vercel@66.5.0): the CLI no longer prints the `Vercel CLI <version>` line on stderr when you pass `--non-interactive`, or when an AI agent runs the command with no terminal on stdin. Other runs still get the line, in a terminal and in CI. `--non-interactive=false` restores it. `vercel --version` always prints the line.
+- Release notes (vercel@66.0.0): added `vercel help search <query>`, which finds commands by task offline and without a login (prints up to 10 commands with their summaries, best match first; `--json` returns `{ "commands": [{ "path", "summary" }] }`; `--with-help` also prints the help page of the first command). `vercel search --help` still shows the help of a `vercel-search` extension.
 
 - If npm/pnpm minimum release age blocks the newest release, `vercel upgrade` does not install it and offers two options: keep the check (`vercel upgrade latest`) or skip it (`--bypass-min-release-age`).
-- Earlier docs listed `--enable-auto`, `--disable-auto`, and `--format json`; the current official page documents `--autoupdate`, `--no-autoupdate`, and `--json`. `--enable-binary` / `--disable-binary` are not mentioned on the current page (not confirmed).
-- Source: https://vercel.com/docs/cli/upgrade (fetched 2026-11-14)
+- Earlier docs listed `--enable-auto`, `--disable-auto`, and `--format json`; the current official page documents `--autoupdate`, `--no-autoupdate`, and `--json`. `--enable-binary` / `--disable-binary` are not on the current page and were removed in vercel@65.4.0.
+- Source: https://vercel.com/docs/cli/upgrade (fetched 2026-12-10)
+- Source: https://vercel.com/docs/cli/release-notes (fetched 2026-12-10)
 
 ## Related
 

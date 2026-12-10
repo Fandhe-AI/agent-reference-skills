@@ -6,6 +6,8 @@ Manage Vercel Flags (feature flags) for a project: create, list, inspect, versio
 
 ```bash
 vercel flags list
+vercel flags list --state archived
+vercel flags list --query checkout
 vercel flags create welcome-message --kind string --description "Homepage welcome copy" \
   --variant control="Welcome back" --variant treatment="Start for free"
 vercel flags inspect [flag]
@@ -73,6 +75,7 @@ vercel flags connections remove storefront --project checkout
 |------|-----------|-------------|
 | `--state` | | Filter `list` by state: `active` (default) or `archived` |
 | `--limit` | | Page size: `versions` / `versions list` default 20 (1-100); `list` returns all unless set (1-100); `labels ls` default 20 (any positive integer) |
+| `--query` | `-q` | `list`: search flags by slug or description (case-insensitive; 1-256 characters) |
 | `--next` | | Cursor for the next page of `list`, `versions`, `labels ls` (JSON: `pagination.next`) |
 | `--json` | | Machine-readable output for `list`, `datafile`, `versions`, `versions diff`, `evaluations`, `rules list`, `segments list/inspect/create/update`, `entities list/create/update`, `labels` subcommands, `sdk-keys list`, `connections list` |
 | `--project` | | Project name or ID (default: linked project); for `connections` selects the source project |
@@ -103,7 +106,7 @@ vercel flags connections remove storefront --project checkout
 | `--set` | | `VALUE=LABEL` for `labels apply` (repeatable) |
 | `--attribute` | | `KEY:TYPE` for `entities create`; types `string`, `number`, `boolean`, `stringArray`, `timestamp` |
 | `--add-attribute` / `--remove-attribute` / `--set-attribute-type` | | `entities update` (`KEY:TYPE`, `KEY`, `KEY:TYPE`; repeatable) |
-| `--role` | | `connections list`: `source` (default) or `consumer` |
+| `--role` | | `connections list`: `source` (default) or `consumer`; `connections list` / `add` / `remove` aliases: `ls` and `rm` |
 | `--sdk-key` | | `datafile`: read with an existing SDK key via stdin; cannot combine with `--project` / `--environment` |
 | `--type` | | SDK key type for `sdk-keys create`: `server` or `client` |
 | `--yes` | `-y` | Skip confirmation for `archive`, `unarchive`, `delete`, variant removal, `segments delete`, `entities delete`, `sdk-keys revoke`, `connections remove` |
@@ -127,7 +130,12 @@ vercel flags connections remove storefront --project checkout
 - `vercel flags prepare` writes a synthetic `@vercel/flags-definitions` package into `node_modules`; the build pipeline runs it automatically when an env var holds a `vf_server_*` / `vf_client_*` key, `@flags-sdk/vercel` or `@vercel/flags-core` is installed, or `VERCEL_FLAGS_EMBED_DEFINITIONS=force-on` (`force-off` skips)
 - `--final-percentage` below 100 requires `@vercel/flags-core` 1.9.0 or later; older SDKs finish at 100%
 - Command names changed vs the previous fetch: the docs now list `delete`, `sdk-keys list` / `create` / `revoke`; the earlier `rm`, `sdk-keys ls` / `add` / `rm` forms and the shorthands `-k`, `-d`, `-v`, `-l`, `-w` and `-s` on `--state` / `--stage` are not confirmed in the current official docs
-- Source: https://vercel.com/docs/cli/flags (fetched 2026-11-14)
+- Release notes (vercel@68.3.0): `vercel flags list` (`ls`) accepts `-q, --query <TEXT>` to search feature flags by slug or description (also documented on the official page)
+- Release notes (vercel@68.1.0): `--project` (`-p`) is renamed to `--source-project` on `vercel flags connections add` and `vercel flags connections remove`; `-p` / `--project` remains as a hidden deprecated alias with a deprecation warning. The official page still documents `--project` for these commands
+- Release notes (vercel@66.6.0): `vercel flags override` no longer needs a `FLAGS_SECRET`. Without one, or with `--environment` or `--project`, Vercel signs the overrides for one environment of the project (default: development, valid for 1 hour, at most 1 day). The Flags SDK accepts the signed token in the `vercel-flag-overrides` cookie, whether or not the project has a `FLAGS_SECRET`. `--decrypt` also prints the overrides of a signed token. The official page still says `FLAGS_SECRET` is required on every `override` call (the Notes line above)
+- Release notes (vercel@68.1.0): `vercel flags prepare --output <PATH>` also writes each flags datafile as a snapshot to that directory (see `global-config.md` for `vercel global-config prepare`); when `VERCEL_EMBED_GLOBAL_CONFIGS_IN_ZIP=1`, `vercel build` writes both to `.vercel/output/snapshots/{global-config,vercel-flags}`
+- Source: https://vercel.com/docs/cli/flags (fetched 2026-12-10)
+- Source: https://vercel.com/docs/cli/release-notes (fetched 2026-12-10)
 
 ## Related
 

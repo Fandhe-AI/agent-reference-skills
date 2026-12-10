@@ -143,11 +143,13 @@ vercel monitors update ar_abc123 --project my-app
 vercel monitors rm ar_abc123
 ```
 
-Delete without confirmation.
+Delete without confirmation (docs page).
 
 ```sh
 vercel monitors rm ar_abc123 --yes
 ```
+
+Release notes (vercel@68.7.0): `monitors rm` now takes an approval that names the monitor, `--confirm-name <ID>`, in place of `--yes`. `--yes` still works for people and scripts with a deprecation warning until the next major; agents can no longer remove a monitor with `--yes` (they get `confirmation_required`, exit 2, with the preview in `data.effects`). `monitors add` / `monitors update` also accept `--file <PATH>` and inline `--data <JSON>` (vercel@68.1.0); `--body` is a hidden deprecated alias.
 
 ### Managing notification destinations (Slack / webhook)
 
@@ -189,4 +191,5 @@ vercel monitors notifications unlink ar_example --webhook wh_example
 
 ## Notes
 
-- Source: https://vercel.com/docs/cli/monitors (fetched 2026-11-14)
+- Source: https://vercel.com/docs/cli/monitors (fetched 2026-12-10)
+- Source: https://vercel.com/docs/cli/release-notes (fetched 2026-12-10)
