@@ -108,7 +108,8 @@ export default {
 - Multi-tenant caution: authentication via a custom header is not part of the key, so callers can receive each other's responses; move it into `ctx.props` (or rely on automatic bypass for `Set-Cookie` / `Authorization`).
 - Deployments: a new version starts cold (default). Hit rate resets on deploy. With `cross_version_cache`, either tag responses with the version ID and purge the tag on rollback, or call `ctx.cache.purge({ purgeEverything: true })` after deploy.
 - A custom `cf.cacheKey` replaces only the path and query string; entrypoint and `ctx.props` remain. Same URL with different `cacheKey` gives separate entries; different URLs with the same `cacheKey` share one. Empty or omitted falls back to the URL. Honored only for same-account calls and ignored for eyeball requests.
-- The computed key cannot be inspected. Use `Cf-Cache-Status` and cache-hit information in Workers observability.
+- The computed key cannot be inspected. Use `Cf-Cache-Status`, cache-hit information in Workers observability, and the cache analytics on your Worker's Metrics page (see workers-cache-debugging.md).
+- Source: https://developers.cloudflare.com/workers/cache/cache-keys/ (cloudflare-docs production 9849621, fetched 2026-12-10)
 
 ## Related
 

@@ -91,7 +91,8 @@ _headers
 - The full `assets` key reference is in the cloudflare-wrangler skill.
 
 - `env.ASSETS.fetch(request)` returns a response using the configured HTML handling and missing-asset fallbacks. The binding uses the current Worker version's assets and configuration and does not search other versions' assets; see Version skew and static assets (https://developers.cloudflare.com/workers/versions-and-deployments/version-skew/).
-- Source: https://developers.cloudflare.com/workers/static-assets/binding/ (cloudflare-docs production 34d908a, fetched 2026-11-14)
+- The binding matches the URL pathname case-sensitively against deployed assets (see routing-html-handling.md, case-sensitive path matching).
+- Source: https://developers.cloudflare.com/workers/static-assets/binding/ (cloudflare-docs production 9849621, fetched 2026-12-10)
 
 ## Related
 

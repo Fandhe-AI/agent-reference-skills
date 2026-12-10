@@ -29,13 +29,19 @@ async fn main(req: Request, env: Env, ctx: Context) -> Result<Response> {
 }
 ```
 
-Release profile pre-configured by the template for binary size:
+To reduce binary size, add these settings to the release profile in your `Cargo.toml`:
 
 ```toml
 [profile.release]
 lto = true
-strip = true
 codegen-units = 1
+```
+
+For release builds targeting `wasm32-unknown-unknown`, `worker-build` runs Binaryen's `wasm-opt` to optimize the binary and by default keeps Wasm function names so CPU profiles and stack traces stay readable. With `worker-build` 0.9.0 or later, use `wasm-opt = ["-O"]` to remove function names, or specify your own `wasm-opt` arguments:
+
+```toml
+[package.metadata.wasm-pack.profile.release]
+wasm-opt = ["-O"]
 ```
 
 ## Options / Props
@@ -105,7 +111,8 @@ export * from "./mywasmlib_bg.js";
   Then import the function in the Worker entrypoint: `import { myFunction } from "path/to/mylib.js";`.
 - Unoptimized Rust Wasm binaries can exceed Worker bundle size limits or have long startup times.
 - First deploy to `*.workers.dev` may show `523` errors while DNS propagates; they resolve after about a minute.
-- Source inconsistencies: the page says "`worker-bundle` automatically invokes `wasm-opt`" (the tool described elsewhere on the page is `worker-build`), and "invokes `web-pack`" (likely webpack/bundler). Reproduced as stated in the docs; the page's examples use `wrangler.toml`.
+- Do not set `strip = true` in the release profile: the linker removes the `target_features` custom section, which `wasm-bindgen` uses to detect enabled Wasm features (for example, `wasm-bindgen` 0.2.125 could fail with `externref table required for catch wrappers` when this section was missing); the official page previously listed `strip = true` among the template's size optimizations. To skip the `wasm-opt` step, set `wasm-opt = false` in the same `[package.metadata.wasm-pack.profile.release]` section or pass `--no-opt` to `worker-build`; neither option controls the optimizer that Emscripten runs during linking.
+- Source inconsistencies: the page (as of docs commit `9849621`) still says "invokes `web-pack`" (likely webpack/bundler) in the Wasm module section; reproduced as stated. The earlier "`worker-bundle` automatically invokes `wasm-opt`" wording was corrected upstream to `worker-build`. The page's examples use `wrangler.toml`.
 - Supported crates page (`https://developers.cloudflare.com/workers/languages/rust/crates/`): not exhaustive; many crates compile to `wasm32-unknown-unknown`, sometimes requiring default features disabled or a Wasm-specific feature. New dependencies can significantly increase Worker size.
   - `time`: enable the `wasm-bindgen` feature to obtain timing from JavaScript.
   - `tracing`: use the `tracing-web` crate and the `time` feature of `tracing-subscriber`. Due to timing limitations on Workers, spans have identical start and end times unless they encompass I/O (example: `workers-rs/examples/tracing`).
@@ -113,6 +120,7 @@ export * from "./mywasmlib_bg.js";
   - `tokio-postgres`: compiles to Wasm; must be configured to use a `Socket` from `workers-rs` (example: `workers-rs/examples/tokio-postgres`).
   - `hyper`: the lower-level `conn` module works with Workers `Socket`; the higher-level `Client` needs timing dependencies that are not yet Wasm friendly (example: `workers-rs/examples/hyper`).
 - Rust language itself: see the rust skill.
+- Source: https://developers.cloudflare.com/workers/languages/rust/ (cloudflare-docs production 9849621, fetched 2026-12-10)
 
 ## Related
 

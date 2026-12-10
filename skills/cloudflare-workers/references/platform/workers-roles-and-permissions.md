@@ -67,8 +67,10 @@ Pages API token roles: Pages Metadata Read, Pages Read, Pages Write.
 - Limitations: product-level Workers roles do not grant access to other Developer Platform products; API tokens lack platform-level permissions; creating a Worker requires Workers Admin; Custom Domains do not support per-Worker roles yet; no deprecation date for legacy permissions.
 - Pages: members and User Groups use Developer Platform roles, not Workers roles.
 - Also covers https://developers.cloudflare.com/workers/authorization/durable-objects/: Durable Objects have no separate roles. Access follows the implementing Worker's role. `Metadata Read-Only` includes DO metrics, logs, and traces (not stored data); the **Total KV storage** metric is unavailable for KV-backed Durable Objects. Durable Objects Data Studio (SQLite-backed only) needs at least `Editor` on the implementing Worker.
+- Source: https://developers.cloudflare.com/workers/authorization/workers/ (cloudflare-docs production 9849621, fetched 2026-12-10)
 
 ## Related
 
 - [roles-and-permissions.md](./roles-and-permissions.md)
+- [workers-for-platforms-roles-and-permissions.md](./workers-for-platforms-roles-and-permissions.md)
 - [get-started-cli.md](./get-started-cli.md)

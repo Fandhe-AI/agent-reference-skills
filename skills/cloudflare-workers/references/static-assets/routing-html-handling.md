@@ -48,8 +48,11 @@ Responses per incoming request:
 
 ## Notes
 
+- Case-sensitive path matching: Workers matches deployed static asset paths case-sensitively. For example, `/images/logo.png` does not match `/Images/Logo.png`. With `auto-trailing-slash`, `/file` can match `file.html`, but `/File` cannot. Requests with no match follow your routing configuration (see overview.md). Static Assets has no setting to ignore case; to support alternate URLs, add explicit redirects in your `_redirects` file (see redirects.md) for requests that reach Static Assets, or, if your Worker handles those requests, return the redirects from your Worker code.
+
 - Trailing-slash consistency matters for SEO because search engines may treat URLs with and without a trailing slash as separate pages.
 - `html_handling` also applies to requests made through the assets binding (`env.ASSETS.fetch()`).
+- Source: https://developers.cloudflare.com/workers/static-assets/routing/advanced/html-handling/ (cloudflare-docs production 9849621, fetched 2026-12-10)
 
 ## Related
 

@@ -59,7 +59,7 @@ Request headers respected by `match()`:
 - The Cache API is a programmatic interface for reading from and writing to Cloudflare's cache from inside a Worker. To have Cloudflare return cached responses without executing your Worker, use Workers Caching instead (the two mechanisms are independent).
 - The Cache API is available globally but cache contents do not replicate outside the originating data center.
 - `cache.put` is not compatible with tiered caching; use the fetch API for tiered caching.
-- Workers on custom domains (and Pages functions) have functional cache operations. Cache API operations in the dashboard editor and Playground previews have no impact. For Workers fronted by Cloudflare Access, the Cache API is not currently available.
+- Workers on custom domains (and Pages functions) have functional cache operations. Cache API operations in the dashboard editor and Playground previews have no impact.
 - Unlike browsers, this implementation honors headers on the response passed to `put()`.
 - Responses with `Set-Cookie` are never cached. Delete that header or set `Cache-Control: private=Set-Cookie` on the response before `cache.put()`.
 - `stale-while-revalidate` and `stale-if-error` are not supported with `cache.put` / `cache.match`.
@@ -70,6 +70,7 @@ Request headers respected by `match()`:
 - `cache.match()` never sends a subrequest to the origin; a miss resolves `undefined`. The underlying `504` is visible in Cloudflare Logs with `RequestSource` of `edgeWorkerCacheAPI`.
 - `cache.delete` only purges the cache in the data center where the Worker was invoked.
 - The `Expires` header is described as a string in the source.
+- Source: https://developers.cloudflare.com/workers/runtime-apis/cache/ (cloudflare-docs production 9849621, fetched 2026-12-10)
 
 ## Related
 

@@ -18,6 +18,7 @@
 | Security model | Isolation, patch gap, and Spectre mitigations | [security-model.md](./security-model.md) |
 | Roles and permissions | Developer Platform roles, scopes, API tokens, Wrangler | [roles-and-permissions.md](./roles-and-permissions.md) |
 | Workers roles and permissions | Workers and Durable Objects roles, legacy mapping | [workers-roles-and-permissions.md](./workers-roles-and-permissions.md) |
+| Workers for Platforms roles and permissions | Workers Namespace roles, namespace-scoped API tokens | [workers-for-platforms-roles-and-permissions.md](./workers-for-platforms-roles-and-permissions.md) |
 | Get started: CLI | First Worker with C3 and Wrangler | [get-started-cli.md](./get-started-cli.md) |
 | Get started: Dashboard | First Worker from the dashboard, templates | [get-started-dashboard.md](./get-started-dashboard.md) |
 | Prompting | AI prompts, MCP servers, base system prompt | [prompting.md](./prompting.md) |
