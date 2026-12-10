@@ -41,7 +41,7 @@ Athena can query Amazon S3 Inventory files in [Apache optimized row columnar (OR
               is_multipart_uploaded boolean,
               replication_status string,
               encryption_status string,
-              object_lock_retain_until_date bigint,
+              object_lock_retain_until_date timestamp,
               object_lock_mode string,
               object_lock_legal_hold_status string,
               object_lock_event_hold_status string,
@@ -131,6 +131,8 @@ Athena can query Amazon S3 Inventory files in [Apache optimized row columnar (OR
 
 1. You can now run various queries on your inventory, as shown in the following examples. Replace each `{{user input placeholder}}` with your own information.
 
+   Adapted (not in the official docs): the SQL comments use `--` (Athena does not accept `#`).
+
    ```sql
    -- Get a list of the latest inventory report dates available.
    SELECT DISTINCT dt FROM {{your_table_name}} ORDER BY 1 DESC limit 10;
@@ -144,6 +146,8 @@ Athena can query Amazon S3 Inventory files in [Apache optimized row columnar (OR
    ```
 
    When you configure S3 Inventory to add the Object Access Control List (Object ACL) field to an inventory report, the report displays the value for the Object ACL field as a base64-encoded string. To get the decoded value in JSON for the Object ACL field, you can query this field by using Athena. See the following query examples. For more information about the Object ACL field, see [Working with the Object ACL field](https://docs.aws.amazon.com/AmazonS3/latest/userguide/objectacl.html).
+
+   Adapted (not in the official docs): the SQL comments use `--`, the column is `object_owner`, and the ACL queries decode the base64 value first.
 
    ```sql
    -- Get the S3 keys that have Object ACL grants with public access.
@@ -224,7 +228,7 @@ For more information about using Athena, see the [Amazon Athena User Guide](http
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-inventory-athena-query.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-inventory-athena-query.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Corrected from the official docs: Athena SQL comments use `--` rather than `#`; `objectowner` is `object_owner`; the grantee-count query applies `from_utf8(from_base64(...))` before `json_extract`.
+- Corrected from the official docs: `object_lock_retain_until_date` is `timestamp` in the ORC table (matching the `fileSchema` in storage-inventory-location.md; the Parquet query reuses this table definition); Athena SQL comments use `--` rather than `#`; `objectowner` is `object_owner`; the grantee-count query applies `from_utf8(from_base64(...))` before `json_extract`.
 - The source marks user input placeholders with `{{...}}`; they are kept verbatim.
 
 ## Related

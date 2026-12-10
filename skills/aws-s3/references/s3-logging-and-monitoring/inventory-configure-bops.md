@@ -59,7 +59,7 @@ When an S3 Batch Operations job uses an "all versions" S3 Inventory report as a 
 
    To remove the header row, you can run one of the following commands on the file. Replace {{`file.csv`}} with the name of your CSV file.
 
-   Adapted (not in the official docs): the macOS/Linux command uses a `mktemp` file and quotes the input path, and the PowerShell script writes to `<file>.tmp` instead of a fixed `temp.csv`, so an existing file is not overwritten.
+   Adapted (not in the official docs): the macOS/Linux command uses a `mktemp` file and quotes the input path, and the PowerShell script writes to a unique file created by `[System.IO.Path]::GetTempFileName()` instead of a fixed `temp.csv` or `<file>.tmp`, so an existing file is not truncated.
 
    **For macOS and Linux machines**, run the `tail` command in a Terminal window.
 
@@ -71,7 +71,8 @@ When an S3 Batch Operations job uses an "all versions" S3 Inventory report as a 
 
    ```
    $ins = New-Object System.IO.StreamReader "{{File-location}}\{{file.csv}}"
-   $outs = New-Object System.IO.StreamWriter "{{File-location}}\{{file.csv}}.tmp"
+   $tmpPath = [System.IO.Path]::GetTempFileName()
+   $outs = New-Object System.IO.StreamWriter $tmpPath
    try {
        $skip = 0
        while ( !$ins.EndOfStream ) {
@@ -86,7 +87,7 @@ When an S3 Batch Operations job uses an "all versions" S3 Inventory report as a 
        $outs.Close();
        $ins.Close();
    }
-   Move-Item "{{File-location}}\{{file.csv}}.tmp" "{{File-location}}\{{file.csv}}" -Force
+   Move-Item $tmpPath "{{File-location}}\{{file.csv}}" -Force
    ```
 
 1. After removing the header row from the CSV file, you are ready to use it as a manifest in an S3 Batch Operations job. Upload the CSV file to an S3 bucket or location of your choosing, and then create a Batch Operations job using the CSV file as the manifest.
@@ -96,7 +97,7 @@ When an S3 Batch Operations job uses an "all versions" S3 Inventory report as a 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/inventory-configure-bops.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/inventory-configure-bops.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Adapted from the official docs: the header-removal commands avoid writing to a fixed `tmp.csv` / `temp.csv` and quote the input path.
+- Adapted from the official docs: the header-removal commands avoid writing to a fixed `tmp.csv` / `temp.csv` (PowerShell uses a uniquely created temp file) and quote the input path.
 - The source marks user input placeholders with `{{...}}`; they are kept verbatim.
 
 ## Related
