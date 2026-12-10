@@ -584,7 +584,7 @@ gcloud biglake hive tables get-iam-policy TABLE_ID \
 
 ### gcloud biglake hive tables update
 
-Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CATALOG_ID`, `DATABASE_ID`), also in its description; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CATALOG_ID`, `DATABASE_ID`, `TABLE_ID`), also in its description; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -601,10 +601,10 @@ DESCRIPTION
     Update a BigLake Hive table.
 
 EXAMPLES
-    To update a table my_table in parent catalog CATALOG_ID and database
+    To update a table TABLE_ID in parent catalog CATALOG_ID and database
     DATABASE_ID with a new description and location URI, run:
 
-        $ gcloud biglake hive tables update my_table \
+        $ gcloud biglake hive tables update TABLE_ID \
             --database=DATABASE_ID --catalog=CATALOG_ID \
             --description="New description" \
             --location-uri="gs://my-bucket/my-database/my_table_new_location" \
@@ -612,7 +612,7 @@ EXAMPLES
 
     To update columns from a file, run:
 
-        $ gcloud biglake hive tables update my_table \
+        $ gcloud biglake hive tables update TABLE_ID \
             --database=DATABASE_ID --catalog=CATALOG_ID \
             --columns-from-file=columns.yaml \
             --project=PROJECT_ID
