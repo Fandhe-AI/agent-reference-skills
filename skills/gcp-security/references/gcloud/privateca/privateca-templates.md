@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud privateca templates add-iam-policy-binding
 
-Adapted (not in the official docs): in this help text, the IAM policy examples use placeholders for principals on real email domains; the other email addresses and domains on real email domains use the reserved `example.com` domain; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the IAM policy examples name the target project (`--project=PROJECT_ID`) and use placeholders for principals on real email domains; the other email addresses and domains on real email domains use the reserved `example.com` domain; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -38,7 +38,8 @@ EXAMPLES
 
         $ gcloud privateca templates add-iam-policy-binding mtls-template \
             --location='us-west1' --member='user:PRINCIPAL_EMAIL' \
-            --role='roles/privateca.templateUser'
+            --role='roles/privateca.templateUser' \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Certificate Template resource - The certificate template for which to add
@@ -148,6 +149,8 @@ API REFERENCE
 
 ### gcloud privateca templates create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud privateca templates create - create a new certificate template
@@ -184,7 +187,8 @@ EXAMPLES
 
         $ gcloud privateca templates create restricted-template \
             --location=us-west1 --copy-subject --copy-sans \
-            --predefined-values-file=x509_parameters.yaml
+            --predefined-values-file=x509_parameters.yaml \
+            --project=PROJECT_ID
 
     To create a template that allows requesters to specify only DNS names from
     requesters, use a custom CEL expression with a SAN only restriction:
@@ -193,8 +197,8 @@ EXAMPLES
             --location=us-west1 \
             --description="Restricts certificates to DNS SANs." \
             --no-copy-subject --copy-sans \
-            --identity-cel-expression="subject_alt_names.all(san, san.type \
-        == DNS)"
+            --identity-cel-expression="subject_alt_names.all(san, san.type == DNS)" \
+            --project=PROJECT_ID
 
     To create a template that permits a requestor to specify extensions by
     OIDs, and subjects (but not SANs), with default x509 exensions:
@@ -202,7 +206,8 @@ EXAMPLES
         $ gcloud privateca templates create mtls-only-extensions \
             --location=us-west1 --copy-subject --no-copy-sans \
             --predefined-values-file=mtls_cert_exts.yaml \
-            --copy-extensions-by-oid=1.3.6.1.5.5.7.3.2,1.3.6.1.5.5.7.3.1
+            --copy-extensions-by-oid=1.3.6.1.5.5.7.3.2,1.3.6.1.5.5.7.3.1 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      CERTIFICATE TEMPLATE resource - The template to create. The arguments in
@@ -320,6 +325,8 @@ GCLOUD WIDE FLAGS
 
 ### gcloud privateca templates delete
 
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CERTIFICATE_TEMPLATE_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud privateca templates delete - delete a certificate template
@@ -331,12 +338,14 @@ SYNOPSIS
 EXAMPLES
     To delete a certificate template:
 
-        $ gcloud privateca templates delete my-template --location=us-west1
+        $ gcloud privateca templates delete CERTIFICATE_TEMPLATE_ID --location=us-west1 \
+            --project=PROJECT_ID
 
     To delete a certificate template while skipping the confirmation input:
 
-        $ gcloud privateca templates delete my-template \
-            --location=us-west1 --quiet
+        $ gcloud privateca templates delete CERTIFICATE_TEMPLATE_ID \
+            --location=us-west1 --quiet \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      CERTIFICATE TEMPLATE resource - The template to delete. The arguments in
@@ -382,6 +391,8 @@ GCLOUD WIDE FLAGS
 
 ### gcloud privateca templates describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CERTIFICATE_TEMPLATE_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud privateca templates describe - show details about a certificate
@@ -397,8 +408,9 @@ DESCRIPTION
 EXAMPLES
     To show details about a certificate template, run:
 
-        $ gcloud privateca templates describe my-template \
-            --location=us-central1
+        $ gcloud privateca templates describe CERTIFICATE_TEMPLATE_ID \
+            --location=us-central1 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Certificate Template resource - The certificate template you want to
@@ -448,6 +460,8 @@ API REFERENCE
 
 ### gcloud privateca templates get-iam-policy
 
+Adapted (not in the official docs): in this help text, the IAM policy examples name the target project (`--project=PROJECT_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud privateca templates get-iam-policy - get the IAM policy for a
@@ -470,7 +484,8 @@ EXAMPLES
     location 'us-west1', run:
 
         $ gcloud privateca templates get-iam-policy mtls-template \
-            --location=us-west1
+            --location=us-west1 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Certificate Template resource - The certificate template for which to
@@ -618,7 +633,7 @@ GCLOUD WIDE FLAGS
 
 ### gcloud privateca templates remove-iam-policy-binding
 
-Adapted (not in the official docs): in this help text, the IAM policy examples use placeholders for principals on real email domains; the other email addresses and domains on real email domains use the reserved `example.com` domain; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the IAM policy examples name the target project (`--project=PROJECT_ID`), use placeholders for principals on real email domains and name the existing resources with placeholders (`CERTIFICATE_TEMPLATE_ID`), also in their descriptions; the other email addresses and domains on real email domains use the reserved `example.com` domain; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -642,11 +657,12 @@ DESCRIPTION
 EXAMPLES
     To remove an IAM policy binding for the role of
     'roles/privateca.templateUser' for the user 'PRINCIPAL_EMAIL' on the
-    certificate template 'my-template' with the location 'us-west1', run:
+    certificate template 'CERTIFICATE_TEMPLATE_ID' with the location 'us-west1', run:
 
-        $ gcloud privateca templates remove-iam-policy-binding my-template \
+        $ gcloud privateca templates remove-iam-policy-binding CERTIFICATE_TEMPLATE_ID \
             --location=us-west1 --member='user:PRINCIPAL_EMAIL' \
-            --role='roles/privateca.templateUser'
+            --role='roles/privateca.templateUser' \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Certificate Template resource - The certificate template for which to
@@ -761,6 +777,8 @@ API REFERENCE
 
 ### gcloud privateca templates replicate
 
+Adapted (not in the official docs): in this help text, the `replicate` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CERTIFICATE_TEMPLATE_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud privateca templates replicate - replicate a certificate template to
@@ -778,26 +796,30 @@ DESCRIPTION
 EXAMPLES
     To replicate a certificate templates to all supported locations, run:
 
-        $ gcloud privateca templates replicate my-template \
-            --location=us-west1 --all-locations
+        $ gcloud privateca templates replicate CERTIFICATE_TEMPLATE_ID \
+            --location=us-west1 --all-locations \
+            --project=PROJECT_ID
 
     To replicate a certificate template to 'us-west2' and 'us-east1', run:
 
-        $ gcloud privateca templates replicate my-template \
-            --location=us-west1 --target-locations=us-west2,us-east1
+        $ gcloud privateca templates replicate CERTIFICATE_TEMPLATE_ID \
+            --location=us-west1 --target-locations=us-west2,us-east1 \
+            --project=PROJECT_ID
 
     To overwrite existing templates with the same resource ID in the target
     locations, use the --overwrite flag:
 
-        $ gcloud privateca templates replicate my-template \
+        $ gcloud privateca templates replicate CERTIFICATE_TEMPLATE_ID \
             --location=us-west1 --target-locations=us-west2,us-east1 \
-            --overwrite
+            --overwrite \
+            --project=PROJECT_ID
 
     To continue replicating templates in other locations in the event of a
     failure in one or more locations, use the --continue-on-error flag:
 
-        $ gcloud privateca templates replicate my-template \
-            --location=us-west1 --all-locations --continue-on-error
+        $ gcloud privateca templates replicate CERTIFICATE_TEMPLATE_ID \
+            --location=us-west1 --all-locations --continue-on-error \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      CERTIFICATE TEMPLATE resource - The template to replicate. The arguments
@@ -935,9 +957,17 @@ API REFERENCE
     can be found at: https://cloud.google.com/
 ```
 
+Adapted (not in the official docs): read-only example in place of the removed `set-iam-policy` example; it shows the current IAM policy of the same resource and changes nothing (see Notes).
+
+```bash
+gcloud privateca templates get-iam-policy CERTIFICATE_TEMPLATE_ID \
+    --location=us-west1 \
+    --project=PROJECT_ID
+```
+
 ### gcloud privateca templates update
 
-Adapted (not in the official docs): in this help text, the `--clear-labels` examples in the flag descriptions add the arguments that the SYNOPSIS requires (`CERTIFICATE_TEMPLATE --location=LOCATION`); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `--clear-labels` examples in the flag descriptions add the arguments that the SYNOPSIS requires and the target project (`CERTIFICATE_TEMPLATE_ID --location=LOCATION --project=PROJECT_ID`); the `update` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -965,13 +995,15 @@ EXAMPLES
 
         $ gcloud privateca templates update dns-restricted \
             --location=us-west1 \
-            --predefined-values-file=x509_parameters.yaml
+            --predefined-values-file=x509_parameters.yaml \
+            --project=PROJECT_ID
 
     To update a template named "dns-restricted" to allow requestors to specify
     subject:
 
         $ gcloud privateca templates update dns-restricted \
-            --location=us-west1 --copy-subject
+            --location=us-west1 --copy-subject \
+            --project=PROJECT_ID
 
     To update a template named "dns-restricted" with allowed extension
     'base-key-usage' to allow requestors to specify additional x509 extension
@@ -979,13 +1011,15 @@ EXAMPLES
 
         $ gcloud privateca templates update dns-restricted \
             --location=us-west1 \
-            --copy-known-extensions=base-key-usage,extended-key-usage
+            --copy-known-extensions=base-key-usage,extended-key-usage \
+            --project=PROJECT_ID
 
     To update a template named "mtls-restricted" with allowed OID '1.1' to
     allow requestors to specify alternative OIDS '2.2,3.3':
 
         $ gcloud privateca templates update mtls-restricted \
-            --location=us-west1 --copy-extensions-by-oid=2.2,3.3
+            --location=us-west1 --copy-extensions-by-oid=2.2,3.3 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      CERTIFICATE TEMPLATE resource - The template to update. The arguments in
@@ -1068,11 +1102,11 @@ FLAGS
 
           For example, to remove all labels:
 
-              $ gcloud privateca templates update CERTIFICATE_TEMPLATE --location=LOCATION --clear-labels
+              $ gcloud privateca templates update CERTIFICATE_TEMPLATE_ID --location=LOCATION --project=PROJECT_ID --clear-labels
 
           To remove all existing labels and create two new labels, foo and baz:
 
-              $ gcloud privateca templates update CERTIFICATE_TEMPLATE --location=LOCATION --clear-labels \
+              $ gcloud privateca templates update CERTIFICATE_TEMPLATE_ID --location=LOCATION --project=PROJECT_ID --clear-labels \
                 --update-labels foo=bar,baz=qux
 
        --remove-labels=[KEY,...]
@@ -1130,13 +1164,89 @@ GCLOUD WIDE FLAGS
     Run $ gcloud help for details.
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud privateca templates add-iam-policy-binding` | `CERTIFICATE_TEMPLATE` | POSITIONAL ARGUMENTS | ID of the Certificate Template or fully qualified identifier for the Certificate Template. |
+| `gcloud privateca templates add-iam-policy-binding` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location of the Certificate Template. |
+| `gcloud privateca templates add-iam-policy-binding` | `--member=PRINCIPAL` | REQUIRED FLAGS | The principal to add the binding for. |
+| `gcloud privateca templates add-iam-policy-binding` | `--role=ROLE` | REQUIRED FLAGS | Role name to assign to the principal. |
+| `gcloud privateca templates add-iam-policy-binding` | `--condition=[KEY=VALUE,...]` | OPTIONAL FLAGS | A condition to include in the binding. |
+| `gcloud privateca templates add-iam-policy-binding` | `--condition-from-file=PATH_TO_FILE` | OPTIONAL FLAGS | Path to a local JSON or YAML file that defines the condition. |
+| `gcloud privateca templates create` | `CERTIFICATE_TEMPLATE` | POSITIONAL ARGUMENTS | ID of the CERTIFICATE\_TEMPLATE or fully qualified identifier for the CERTIFICATE\_TEMPLATE. |
+| `gcloud privateca templates create` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location of the CERTIFICATE\_TEMPLATE. |
+| `gcloud privateca templates create` | `--copy-sans` | REQUIRED FLAGS | If this is specified, the Subject Alternative Name extension from the certificate request will be copied into the signed certificate. |
+| `gcloud privateca templates create` | `--copy-subject` | REQUIRED FLAGS | If this is specified, the Subject from the certificate request will be copied into the signed certificate. |
+| `gcloud privateca templates create` | `--description=DESCRIPTION` | OPTIONAL FLAGS | A text description for the Certificate Template. |
+| `gcloud privateca templates create` | `--identity-cel-expression=IDENTITY_CEL_EXPRESSION` | OPTIONAL FLAGS | A CEL expression that will be evaluated against the identity in the certificate before it is issued, and returns a boolean signifying whether the request should be allowed. |
+| `gcloud privateca templates create` | `--labels=[KEY=VALUE,...]` | OPTIONAL FLAGS | List of label KEY=VALUE pairs to add. |
+| `gcloud privateca templates create` | `--maximum-lifetime=MAXIMUM_LIFETIME` | OPTIONAL FLAGS | If this is set, then issued certificate's lifetime will be truncated to the value provided. |
+| `gcloud privateca templates create` | `--predefined-values-file=PREDEFINED_VALUES_FILE` | OPTIONAL FLAGS | A YAML file describing any predefined X.509 values set by this template. |
+| `gcloud privateca templates create` | `--copy-all-requested-extensions` | OPTIONAL FLAGS | If this is set, all extensions specified in the certificate request will be copied into the signed certificate. |
+| `gcloud privateca templates create` | `--copy-extensions-by-oid=[OBJECT_ID,...]` | OPTIONAL FLAGS | If this is set, then extensions with the given OIDs will be copied from the certificate request into the signed certificate. |
+| `gcloud privateca templates create` | `--copy-known-extensions=[KNOWN_EXTENSIONS,...]` | OPTIONAL FLAGS | If this is set, then the given extensions will be copied from the certificate request into the signed certificate. |
+| `gcloud privateca templates delete` | `CERTIFICATE_TEMPLATE` | POSITIONAL ARGUMENTS | ID of the CERTIFICATE\_TEMPLATE or fully qualified identifier for the CERTIFICATE\_TEMPLATE. |
+| `gcloud privateca templates delete` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location of the CERTIFICATE\_TEMPLATE. |
+| `gcloud privateca templates describe` | `CERTIFICATE_TEMPLATE` | POSITIONAL ARGUMENTS | ID of the Certificate Template or fully qualified identifier for the Certificate Template. |
+| `gcloud privateca templates describe` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location of the Certificate Template. |
+| `gcloud privateca templates get-iam-policy` | `CERTIFICATE_TEMPLATE` | POSITIONAL ARGUMENTS | ID of the Certificate Template or fully qualified identifier for the Certificate Template. |
+| `gcloud privateca templates get-iam-policy` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location of the Certificate Template. |
+| `gcloud privateca templates get-iam-policy` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud privateca templates get-iam-policy` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud privateca templates get-iam-policy` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud privateca templates get-iam-policy` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud privateca templates list` | `--location=LOCATION` | FLAGS | The location you want to list the certificate templates for. Default: "-". |
+| `gcloud privateca templates list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud privateca templates list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud privateca templates list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. Default: 100. |
+| `gcloud privateca templates list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. Default: "name". |
+| `gcloud privateca templates list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud privateca templates remove-iam-policy-binding` | `CERTIFICATE_TEMPLATE` | POSITIONAL ARGUMENTS | ID of the Certificate Template or fully qualified identifier for the Certificate Template. |
+| `gcloud privateca templates remove-iam-policy-binding` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location of the Certificate Template. |
+| `gcloud privateca templates remove-iam-policy-binding` | `--member=PRINCIPAL` | REQUIRED FLAGS | The principal to remove the binding for. |
+| `gcloud privateca templates remove-iam-policy-binding` | `--role=ROLE` | REQUIRED FLAGS | The role to remove the principal from. |
+| `gcloud privateca templates remove-iam-policy-binding` | `--all` | OPTIONAL FLAGS | Remove all bindings with this role and principal, irrespective of any conditions. |
+| `gcloud privateca templates remove-iam-policy-binding` | `--condition=[KEY=VALUE,...]` | OPTIONAL FLAGS | The condition of the binding that you want to remove. |
+| `gcloud privateca templates remove-iam-policy-binding` | `--condition-from-file=PATH_TO_FILE` | OPTIONAL FLAGS | Path to a local JSON or YAML file that defines the condition. |
+| `gcloud privateca templates replicate` | `CERTIFICATE_TEMPLATE` | POSITIONAL ARGUMENTS | ID of the CERTIFICATE\_TEMPLATE or fully qualified identifier for the CERTIFICATE\_TEMPLATE. |
+| `gcloud privateca templates replicate` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location of the CERTIFICATE\_TEMPLATE. |
+| `gcloud privateca templates replicate` | `--all-locations` | REQUIRED FLAGS | Replicate this template to all supported locations. |
+| `gcloud privateca templates replicate` | `--target-locations=[LOCATION,...]` | REQUIRED FLAGS | Replicate this template to the given locations. |
+| `gcloud privateca templates replicate` | `--continue-on-error` | OPTIONAL FLAGS | Continue replicating the template to other locations even if an error is encountered. |
+| `gcloud privateca templates replicate` | `--overwrite` | OPTIONAL FLAGS | Overwrite any existing templates with the same name, if they exist. |
+| `gcloud privateca templates set-iam-policy` | `CERTIFICATE_TEMPLATE` | POSITIONAL ARGUMENTS | ID of the Certificate Template or fully qualified identifier for the Certificate Template. |
+| `gcloud privateca templates set-iam-policy` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location of the Certificate Template. |
+| `gcloud privateca templates set-iam-policy` | `POLICY_FILE` | POSITIONAL ARGUMENTS | Path to a local JSON or YAML formatted file containing a valid policy. |
+| `gcloud privateca templates update` | `CERTIFICATE_TEMPLATE` | POSITIONAL ARGUMENTS | ID of the CERTIFICATE\_TEMPLATE or fully qualified identifier for the CERTIFICATE\_TEMPLATE. |
+| `gcloud privateca templates update` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location of the CERTIFICATE\_TEMPLATE. |
+| `gcloud privateca templates update` | `--copy-sans` | FLAGS | If this is specified, the Subject Alternative Name extension from the certificate request will be copied into the signed certificate. |
+| `gcloud privateca templates update` | `--copy-subject` | FLAGS | If this is specified, the Subject from the certificate request will be copied into the signed certificate. |
+| `gcloud privateca templates update` | `--description=DESCRIPTION` | FLAGS | A text description for the Certificate Template. |
+| `gcloud privateca templates update` | `--identity-cel-expression=IDENTITY_CEL_EXPRESSION` | FLAGS | A CEL expression that will be evaluated against the identity in the certificate before it is issued, and returns a boolean signifying whether the request should be allowed. |
+| `gcloud privateca templates update` | `--predefined-values-file=PREDEFINED_VALUES_FILE` | FLAGS | A YAML file describing any predefined X.509 values set by this template. |
+| `gcloud privateca templates update` | `--update-labels=[KEY=VALUE,...]` | FLAGS | List of label KEY=VALUE pairs to update. |
+| `gcloud privateca templates update` | `--clear-labels` | FLAGS | Remove all labels. |
+| `gcloud privateca templates update` | `--remove-labels=[KEY,...]` | FLAGS | List of label keys to remove. |
+| `gcloud privateca templates update` | `--copy-all-requested-extensions` | FLAGS | If this is set, all extensions, whether known or specified by OID, that are specified in the certificate request will be copied into the signed certificate. |
+| `gcloud privateca templates update` | `--copy-extensions-by-oid=[OBJECT_ID,...]` | FLAGS | If this is set, then extensions with the given OIDs will be copied from the certificate request into the signed certificate. |
+| `gcloud privateca templates update` | `--drop-oid-extensions` | FLAGS | If this is set, then all existing OID extensions will be removed from the template, prohibiting any extensions specified by OIDs to be specified by the requester. |
+| `gcloud privateca templates update` | `--copy-known-extensions=[KNOWN_EXTENSIONS,...]` | FLAGS | If this is set, then the given extensions will be copied from the certificate request into the signed certificate. |
+| `gcloud privateca templates update` | `--drop-known-extensions` | FLAGS | If this is set, then all known extensions will be removed from the template, prohibiting any known x509 extensions to be specified by the requester. |
+
 ## Notes
 
-- Removed from the official examples: the `set-iam-policy` example in `gcloud help` replaces the whole IAM policy of the resource with a local file, so running it with a file that lacks the existing bindings revokes them. To see the current policy, use the `get-iam-policy` command of the same group where it exists. To grant or revoke one role, use the `add-iam-policy-binding` / `remove-iam-policy-binding` commands of the same group where they exist; to replace a whole policy, follow the official IAM guide (https://cloud.google.com/iam/docs/managing-policies), which covers policy versions, conditions and the `etag`.
-- Corrected from the official docs (labels examples in flag descriptions): the `--clear-labels` examples in the flag descriptions of `gcloud privateca templates update` (added: `CERTIFICATE_TEMPLATE --location=LOCATION`) give only the command and the labels flags, without the resource and the arguments that the SYNOPSIS requires (they are the common labels help of gcloud); the examples here add them as the SYNOPSIS placeholders. Replace them with your values.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (IAM policy examples): the `add-iam-policy-binding` / `remove-iam-policy-binding` examples in `gcloud help` pass a short resource ID without `--project`, so gcloud takes the project from the `core/project` property and a same-named resource in another project could get the binding changed; the examples here add `--project=PROJECT_ID` (replace it with the target project, or use the fully qualified resource name). Existing resources that these examples name with fixed names (such as `my-auth-provider`) are written as placeholders (`CERTIFICATE_TEMPLATE_ID`), also in their descriptions.
+- Removed from the official examples: the `set-iam-policy` example in `gcloud help` replaces the whole IAM policy of the resource with a local file, so running it with a file that lacks the existing bindings revokes them. To grant or revoke one role, use the `add-iam-policy-binding` / `remove-iam-policy-binding` commands of the same group where they exist; to replace a whole policy, follow the official IAM guide (https://cloud.google.com/iam/docs/managing-policies), which covers policy versions, conditions and the `etag`. The read-only `get-iam-policy` example after the help text shows the current policy of the same resource.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `replicate` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`CERTIFICATE_TEMPLATE_ID`), also in their descriptions.
+- Corrected from the official docs (IAM policy examples): the `get-iam-policy` examples in `gcloud help` pass a short resource ID without `--project`, so gcloud takes the project from the `core/project` property and could show the policy or permissions of a same-named resource in another project; the examples here add `--project=PROJECT_ID` (replace it with the target project, or use the fully qualified resource name).
+- Corrected from the official docs (labels examples in flag descriptions): the `--clear-labels` examples in the flag descriptions of `gcloud privateca templates update` (added: `CERTIFICATE_TEMPLATE_ID --location=LOCATION --project=PROJECT_ID`) give only the command and the labels flags, without the resource and the arguments that the SYNOPSIS requires (they are the common labels help of gcloud); the examples here add them as the SYNOPSIS placeholders, plus `--project=PROJECT_ID` so that the command does not act on the `core/project` property. Replace them with your values.
 - Corrected from the official docs (email addresses in examples and flag descriptions): the help text uses `test-user@gmail.com`, `test123@example.domain.com`, `domain:example.domain.com` (in flag descriptions or examples), on real email domains rather than a reserved example domain; copying one into a command could change access for, or send mail to, a real account, so this page writes `test-user@example.com` for `test-user@gmail.com`, `SERVICE_ACCOUNT_NAME@PROJECT_ID.iam.gserviceaccount.com` for `test123@example.domain.com`, `domain:example.com` for `domain:example.domain.com`.
 - Corrected from the official docs (IAM policy examples): the IAM examples in `gcloud help` use `test-user@gmail.com`, an address on a real email domain rather than a reserved example domain, so running them unchanged `add-iam-policy-binding` would grant the role to the account if it exists and `remove-iam-policy-binding` would remove a matching existing binding, revoking the account's access; the examples here use `PRINCIPAL_EMAIL` for `test-user@gmail.com` (replace it with the principal you have approval to change).
-- Text taken verbatim (except the examples marked Adapted (see the Corrected and Removed lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: ga.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` / `get-iam-policy` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
+- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
+- Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected and Removed lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected and Removed lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/privateca/templates (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)

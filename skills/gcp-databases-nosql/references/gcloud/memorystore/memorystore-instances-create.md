@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud memorystore instances create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder, also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud memorystore instances create - create a Memorystore instance
@@ -56,18 +58,18 @@ DESCRIPTION
 
 EXAMPLES
     To create a three shard Memorystore instance my-instance in project
-    my-project and location us-central1, run:
+    PROJECT_ID and location us-central1, run:
 
         $ gcloud memorystore instances create my-instance \
-            --project=my-project --location=us-central1 --shard-count=3 \
+            --project=PROJECT_ID --location=us-central1 --shard-count=3 \
             --psc-auto-connections="network=NETWORK,projectId=PROJECT_ID"
 
     To create a three shard Memorystore instance my-instance in project
-    my-project, location us-central1, with one replica per shard, and TLS
+    PROJECT_ID, location us-central1, with one replica per shard, and TLS
     enabled, run:
 
         $ gcloud memorystore instances create my-instance \
-            --project=my-project --location=us-central1 --shard-count=3 \
+            --project=PROJECT_ID --location=us-central1 --shard-count=3 \
             --psc-auto-connections="network=NETWORK,projectId=PROJECT_ID" \
             --transit-encryption-mode=server-authentication \
             --replica-count=1
@@ -775,11 +777,62 @@ SYNOPSIS
           ...]] [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud memorystore instances create` | `INSTANCE` | POSITIONAL ARGUMENTS | ID of the instance or fully qualified identifier for the instance. |
+| `gcloud memorystore instances create` | `--acl-policy=ACL_POLICY` | FLAGS | ID of the aclPolicy or fully qualified identifier for the aclPolicy. |
+| `gcloud memorystore instances create` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud memorystore instances create` | `--async-instance-endpoints-deletion-enabled` | FLAGS | If true, instance endpoints that are created and registered by customers can be deleted asynchronously. |
+| `gcloud memorystore instances create` | `--authorization-mode=AUTHORIZATION_MODE` | FLAGS | Authorization mode of the instance. |
+| `gcloud memorystore instances create` | `--deletion-protection-enabled` | FLAGS | If set to true deletion of the instance will fail. |
+| `gcloud memorystore instances create` | `--endpoints=[connections=CONNECTIONS]` | FLAGS | Endpoints for the instance. |
+| `gcloud memorystore instances create` | `--engine-configs=[ENGINE_CONFIGS,...]` | FLAGS | User-provided engine configurations for the instance. |
+| `gcloud memorystore instances create` | `--engine-version=ENGINE_VERSION` | FLAGS | Engine version of the instance. |
+| `gcloud memorystore instances create` | `--labels=[LABELS,...]` | FLAGS | Labels to represent user-provided metadata. |
+| `gcloud memorystore instances create` | `--location=LOCATION` | FLAGS | For resources \[instance, acl-policy, kms-key, primary-instance, server-ca-pool\], provides fallback value for resource location attribute. |
+| `gcloud memorystore instances create` | `--maintenance-policy-weekly-window=[day=DAY],[startTime=STARTTIME]` | FLAGS | Maintenance window that is applied to resources covered by this policy. |
+| `gcloud memorystore instances create` | `--mode=MODE` | FLAGS | The mode config for the instance. |
+| `gcloud memorystore instances create` | `--node-type=NODE_TYPE` | FLAGS | Machine type for individual nodes of the instance. |
+| `gcloud memorystore instances create` | `--ondemand-maintenance` | FLAGS | Ondemand maintenance for the instance. |
+| `gcloud memorystore instances create` | `--psc-auto-connections=[network=NETWORK],[port=PORT],[projectId=PROJECTID]` | FLAGS | Deprecated: Use the endpoints.connections.psc\_auto\_connection value instead. |
+| `gcloud memorystore instances create` | `--replica-count=REPLICA_COUNT` | FLAGS | Number of replica nodes per shard. |
+| `gcloud memorystore instances create` | `--request-id=REQUEST_ID` | FLAGS | An optional request ID to identify requests. |
+| `gcloud memorystore instances create` | `--rotate-server-certificate` | FLAGS | Rotate the server certificates. |
+| `gcloud memorystore instances create` | `--server-ca-mode=SERVER_CA_MODE` | FLAGS | The Server CA mode for the instance. |
+| `gcloud memorystore instances create` | `--server-ca-pool=SERVER_CA_POOL` | FLAGS | ID of the caPool or fully qualified identifier for the caPool. |
+| `gcloud memorystore instances create` | `--shard-count=SHARD_COUNT` | FLAGS | Number of shards for the instance. |
+| `gcloud memorystore instances create` | `--simulate-maintenance-event` | FLAGS | Simulate a maintenance event. |
+| `gcloud memorystore instances create` | `--transit-encryption-mode=TRANSIT_ENCRYPTION_MODE` | FLAGS | In-transit encryption mode of the instance. |
+| `gcloud memorystore instances create` | `--aof-config-append-fsync=AOF_CONFIG_APPEND_FSYNC` | FLAGS | The fsync mode. |
+| `gcloud memorystore instances create` | `--persistence-config-mode=PERSISTENCE_CONFIG_MODE` | FLAGS | Current persistence mode. |
+| `gcloud memorystore instances create` | `--rdb-config-snapshot-period=RDB_CONFIG_SNAPSHOT_PERIOD` | FLAGS | Period between RDB snapshots. |
+| `gcloud memorystore instances create` | `--rdb-config-snapshot-start-time=RDB_CONFIG_SNAPSHOT_START_TIME` | FLAGS | Time that the first snapshot was/will be attempted, and to which future snapshots will be aligned. |
+| `gcloud memorystore instances create` | `--automated-backup-config-mode=AUTOMATED_BACKUP_CONFIG_MODE` | FLAGS | The automated backup mode. |
+| `gcloud memorystore instances create` | `--automated-backup-config-retention=AUTOMATED_BACKUP_CONFIG_RETENTION` | FLAGS | How long to keep automated backups before the backups are deleted. |
+| `gcloud memorystore instances create` | `--fixed-frequency-schedule-start-time-hours=FIXED_FREQUENCY_SCHEDULE_START_TIME_HOURS` | FLAGS | Hours of a day in 24 hour format. |
+| `gcloud memorystore instances create` | `--fixed-frequency-schedule-start-time-minutes=FIXED_FREQUENCY_SCHEDULE_START_TIME_MINUTES` | FLAGS | Minutes of an hour. |
+| `gcloud memorystore instances create` | `--fixed-frequency-schedule-start-time-nanos=FIXED_FREQUENCY_SCHEDULE_START_TIME_NANOS` | FLAGS | Fractions of seconds, in nanoseconds. |
+| `gcloud memorystore instances create` | `--fixed-frequency-schedule-start-time-seconds=FIXED_FREQUENCY_SCHEDULE_START_TIME_SECONDS` | FLAGS | Seconds of a minute. |
+| `gcloud memorystore instances create` | `--cross-instance-replication-config-role=CROSS_INSTANCE_REPLICATION_CONFIG_ROLE` | FLAGS | The role of the instance in cross instance replication. |
+| `gcloud memorystore instances create` | `--cross-instance-replication-config-secondary-instances=[instance=INSTANCE]` | FLAGS | List of secondary instances that are replicating from this primary instance. |
+| `gcloud memorystore instances create` | `--primary-instance=PRIMARY_INSTANCE` | FLAGS | ID of the instance or fully qualified identifier for the instance. |
+| `gcloud memorystore instances create` | `--gcs-source-uris=[GCS_SOURCE_URIS,...]` | FLAGS | Example: gs://bucket1/object1, gs://bucket2/folder2/object2 |
+| `gcloud memorystore instances create` | `--managed-backup-source=MANAGED_BACKUP_SOURCE` | FLAGS | Example: //memorystore.googleapis.com/projects/{project}/locations/{location}/backupCollections/{collection}/backups/{backup} A shorter version (without the prefix) of the backup name is also supported, like projects/{project}/locations/{location}/backupCollections/{collection}/backups/{backup\_id} In this case, it assumes the backup is under memorystore.googleapis.com. |
+| `gcloud memorystore instances create` | `--kms-key=KMS_KEY` | FLAGS | ID of the cryptoKey or fully qualified identifier for the cryptoKey. |
+| `gcloud memorystore instances create` | `--key-ring=KEY_RING` | FLAGS | The keyRing id of the cryptoKey resource. |
+| `gcloud memorystore instances create` | `--zone-distribution-config=ZONE_DISTRIBUTION_CONFIG` | FLAGS | Defines zone where all resources will be allocated with SINGLE\_ZONE mode. |
+| `gcloud memorystore instances create` | `--zone-distribution-config-mode=ZONE_DISTRIBUTION_CONFIG_MODE` | FLAGS | Current zone distribution mode. |
+| `gcloud memorystore instances create` | `--zone-distribution-config-zones=[ZONE_DISTRIBUTION_CONFIG_ZONES,...]` | FLAGS | Specify the zones of a multi-zone instance where Memorystore instance allocates resources. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
 - Deprecated (quoted from the 593.0.0 help; the migration target is the one the help names): `gcloud memorystore instances create --mode standalone`: "Deprecated: Use CLUSTER_DISABLED instead."; `gcloud memorystore instances create --server-ca-mode server-ca-mode-customer-managed-cas-ca`: "Deprecated: Use CUSTOMER_MANAGED_CAS_CA instead."; `gcloud memorystore instances create --server-ca-mode server-ca-mode-google-managed-per-instance-ca`: "Deprecated: Use GOOGLE_MANAGED_PER_INSTANCE_CA instead."; `gcloud memorystore instances create --server-ca-mode server-ca-mode-google-managed-shared-ca`: "Deprecated: Use GOOGLE_MANAGED_SHARED_CA instead.".
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/memorystore/instances/create (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

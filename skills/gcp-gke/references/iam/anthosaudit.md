@@ -6,13 +6,14 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions/anthosaudit
 
 ## Signature / Usage
 
-Predefined roles of `anthosaudit` (role ID, description, included permissions) and, for each permission, the roles that contain it.
+Predefined roles of `anthosaudit` (role ID, description, included permissions).
 
 ### Roles
 
 #### Anthos Audit Service Agent (`roles/anthosaudit.serviceAgent`)
 
-- Gives the Anthos Audit service agent access to Cloud Platform resources. > \[!WARNING\] > \*\*Warning:\*\* Do not grant service agent roles to any principals except service agents (https://docs.cloud.google.com/iam/docs/service-agents).
+- Gives the Anthos Audit service agent access to Cloud Platform resources.
+- **Warning:** Do not grant service agent roles to any principals except service agents (https://docs.cloud.google.com/iam/docs/service-agents).
 - Permissions (5): `gkehub.features.get`, `gkehub.locations.get`, `gkehub.locations.list`, `gkehub.memberships.get`, `gkehub.memberships.list`
 
 ### Example: inspect a role

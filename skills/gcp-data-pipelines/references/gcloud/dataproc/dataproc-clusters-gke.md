@@ -67,6 +67,7 @@ EXAMPLES
             --region='us-central1' --gke-cluster='my-gke-cluster' \
             --spark-engine-version='dataproc-2.0' \
             --pools='name=dp-default,roles=default,machineType=e2-standard-4' \
+            --project=PROJECT_ID \
             --pools='name=workers,roles=spark-driver;spark-executor,machineType=n2-standard-8
 
 POSITIONAL ARGUMENTS

@@ -30,6 +30,7 @@ EXAMPLES
     template named TEMPLATE_ID in region us-central1, run:
 
         $ gcloud dataproc workflow-templates set-dag-timeout \
+            --project=PROJECT_ID \
             TEMPLATE_ID --region=us-central1 --dag-timeout=2h"
 
 POSITIONAL ARGUMENTS

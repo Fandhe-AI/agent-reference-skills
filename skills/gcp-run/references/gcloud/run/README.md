@@ -10,7 +10,7 @@
 | gcloud run instances delete | 2 commands (alpha, beta); beta run instances delete … | [run-instances-delete.md](./run-instances-delete.md) |
 | gcloud run instances deploy | 2 commands (alpha, beta); beta run instances deploy … | [run-instances-deploy.md](./run-instances-deploy.md) |
 | gcloud run instances describe | 2 commands (alpha, beta); beta run instances describe … | [run-instances-describe.md](./run-instances-describe.md) |
-| gcloud run instances dev | 2 commands (alpha, beta); beta run instances dev … | [run-instances-dev.md](./run-instances-dev.md) |
+| gcloud run instances dev | 1 command and 1 command group (alpha, beta); beta run instances dev … | [run-instances-dev.md](./run-instances-dev.md) |
 | gcloud run instances get-iam-policy | 2 commands (alpha, beta); beta run instances get-iam-policy … | [run-instances-get-iam-policy.md](./run-instances-get-iam-policy.md) |
 | gcloud run instances list | 2 commands (alpha, beta); beta run instances list … | [run-instances-list.md](./run-instances-list.md) |
 | gcloud run instances logs | 3 commands (alpha, beta); beta run instances logs read … | [run-instances-logs.md](./run-instances-logs.md) |

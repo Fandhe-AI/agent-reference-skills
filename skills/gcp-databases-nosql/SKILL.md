@@ -34,7 +34,7 @@ skills/gcp-databases-nosql/
       README.md
       <api>/                      # rest/ と同じ 5 API
         README.md
-        <api>.md                  # firestore のみ <api>-1.md・<api>-2.md の 2 分割
+        <api>.md                  # firestore / bigtableadmin のみ <api>-1.md・<api>-2.md の 2 分割
     firestore-overview/           # 公式ガイド由来（手書き）: Firestore の概要・エディション・データモデル・データ型・ロケーション・クォータ・ベストプラクティス
       README.md
       <page>.md                   # 例: overview.md / editions-overview.md / data-model.md / quotas.md / best-practices.md

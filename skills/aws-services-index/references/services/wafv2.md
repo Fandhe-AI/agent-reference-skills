@@ -1,0 +1,44 @@
+---
+source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/wafv2/service/2019-07-29/wafv2-2019-07-29.json
+---
+
+# AWS WAFV2 (`wafv2`)
+
+## Signature / Usage
+
+- If you used WAF prior to this release, you can't use this WAFV2 API to access any WAF resources that you created before.
+
+Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/wafv2/service/2019-07-29/wafv2-2019-07-29.json#L443-L449 (the `aws.api#service` trait of `AWSWAF_20190729`, lines 443-449 of the model file, verbatim):
+
+```json
+        "aws.api#service": {
+          "sdkId": "WAFV2",
+          "arnNamespace": "wafv2",
+          "cloudFormationName": "WAFv2",
+          "cloudTrailEventSource": "wafv2.amazonaws.com",
+          "endpointPrefix": "wafv2"
+        },
+```
+
+## Options / Props
+
+| Item | Value |
+|---|---|
+| Model id | `wafv2` |
+| sdkId | `WAFV2` |
+| API version | `2019-07-29` |
+| CLI namespace | `aws wafv2` |
+| IAM prefix | `wafv2` |
+| Skill | Not yet covered (planned: `aws-security`) |
+| Guides | API Reference: https://docs.aws.amazon.com/waf/latest/APIReference/ |
+
+## Notes
+
+- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/wafv2/service/2019-07-29/wafv2-2019-07-29.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). The overview is the first sentence of the service's `smithy.api#documentation` (notes, bullet items and heading-only paragraphs are skipped; a documentation with no sentence gives its first paragraph).
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_wafv2.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). The IAM prefix is the prefix of the sections that map this service's operations, plus the section named like the model's ARN namespace and the sections whose page name (`list_<name>.html`) equals the model id or its boto3 client name.
+- Source: https://docs.aws.amazon.com/cli/latest/reference/wafv2/index.html (AWS CLI v2 2.42.7, retrieved 2026-12-01).
+- Guides are the `llms.txt` lists on docs.aws.amazon.com whose product name equals the model title (retrieved 2026-12-01); other guides for the service may exist.
+
+## Related
+
+- [README](README.md)

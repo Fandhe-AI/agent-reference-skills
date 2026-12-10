@@ -473,7 +473,7 @@ Base URL: `https://dataform.googleapis.com`. Methods are listed by `id`; the `Ve
 - `POST https://dataform.googleapis.com/v1/{+parent}/workspaces`
 - Creates a new Workspace in a given Repository.
 - Scopes: `https://www.googleapis.com/auth/bigquery`, `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`Workspace` (v1)](../../rest-schemas/dataform/dataform-1.md#workspace), [`Workspace` (v1beta1)](../../rest-schemas/dataform/dataform-2.md#workspace-v1beta1); Response: [`Workspace` (v1)](../../rest-schemas/dataform/dataform-1.md#workspace), [`Workspace` (v1beta1)](../../rest-schemas/dataform/dataform-2.md#workspace-v1beta1)
+- Request: [`Workspace` (v1)](../../rest-schemas/dataform/dataform-2.md#workspace), [`Workspace` (v1beta1)](../../rest-schemas/dataform/dataform-2.md#workspace-v1beta1); Response: [`Workspace` (v1)](../../rest-schemas/dataform/dataform-2.md#workspace), [`Workspace` (v1beta1)](../../rest-schemas/dataform/dataform-2.md#workspace-v1beta1)
 
 ### `dataform.projects.locations.repositories.workspaces.createLongRunning`
 
@@ -553,7 +553,7 @@ Base URL: `https://dataform.googleapis.com`. Methods are listed by `id`; the `Ve
 - `GET https://dataform.googleapis.com/v1/{+name}`
 - Fetches a single Workspace.
 - Scopes: `https://www.googleapis.com/auth/bigquery`, `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: [`Workspace` (v1)](../../rest-schemas/dataform/dataform-1.md#workspace), [`Workspace` (v1beta1)](../../rest-schemas/dataform/dataform-2.md#workspace-v1beta1)
+- Request: —; Response: [`Workspace` (v1)](../../rest-schemas/dataform/dataform-2.md#workspace), [`Workspace` (v1beta1)](../../rest-schemas/dataform/dataform-2.md#workspace-v1beta1)
 
 ### `dataform.projects.locations.repositories.workspaces.getIamPolicy`
 

@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud container attached clusters delete
 
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CLUSTER_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud container attached clusters delete - delete a registered
@@ -24,11 +26,12 @@ DESCRIPTION
     Delete a registered AttachedCluster resource.
 
 EXAMPLES
-    To delete an AttachedCluster resource named my-cluster managed in location
+    To delete an AttachedCluster resource named CLUSTER_ID managed in location
     us-west1, run:
 
-        $ gcloud container attached clusters delete my-cluster \
-            --location=us-west1
+        $ gcloud container attached clusters delete CLUSTER_ID \
+            --location=us-west1 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Cluster resource - cluster to delete. The arguments in this group can be
@@ -94,6 +97,8 @@ NOTES
 
 ### gcloud container attached clusters describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CLUSTER_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud container attached clusters describe - describe an Attached cluster
@@ -106,10 +111,11 @@ DESCRIPTION
     Describe an Attached cluster.
 
 EXAMPLES
-    To describe a cluster named my-cluster managed in location us-west1, run:
+    To describe a cluster named CLUSTER_ID managed in location us-west1, run:
 
-        $ gcloud container attached clusters describe my-cluster \
-            --location=us-west1
+        $ gcloud container attached clusters describe CLUSTER_ID \
+            --location=us-west1 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Cluster resource - cluster to describe. The arguments in this group can be
@@ -158,6 +164,8 @@ NOTES
 
 ### gcloud container attached clusters generate-install-manifest
 
+Adapted (not in the official docs): in this help text, the `generate-install-manifest` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CLUSTER_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud container attached clusters generate-install-manifest - generate
@@ -175,18 +183,20 @@ DESCRIPTION
     Generate Install Manifest for an Attached cluster.
 
 EXAMPLES
-    To generate install manifest for cluster named my-cluster managed in
+    To generate install manifest for cluster named CLUSTER_ID managed in
     location us-west1, run:
 
         $ gcloud container attached clusters generate-install-manifest \
-            my-cluster --location=us-west1 \
-            --platform-version=PLATFORM_VERSION
+            CLUSTER_ID --location=us-west1 \
+            --platform-version=PLATFORM_VERSION \
+            --project=PROJECT_ID
 
     To store the manifest in a file named manifest.yaml, run:
 
         $ gcloud container attached clusters generate-install-manifest \
-            my-cluster --location=us-west1 \
-            --platform-version=PLATFORM_VERSION --output-file=manifest.yaml
+            CLUSTER_ID --location=us-west1 \
+            --platform-version=PLATFORM_VERSION --output-file=manifest.yaml \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Cluster resource - cluster to generate install manifest. The arguments in
@@ -361,6 +371,8 @@ NOTES
 
 ### gcloud container attached clusters import
 
+Adapted (not in the official docs): in this help text, the `import` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud container attached clusters import - import fleet membership for an
@@ -388,7 +400,8 @@ EXAMPLES
             --platform-version=PLATFORM_VERSION \
             --fleet-membership=FLEET_MEMBERSHIP \
             --distribution=DISTRIBUTION --context=CLUSTER_CONTEXT \
-            --kubeconfig=KUBECONFIG_PATH
+            --kubeconfig=KUBECONFIG_PATH \
+            --project=PROJECT_ID
 
 REQUIRED FLAGS
      --distribution=DISTRIBUTION
@@ -603,6 +616,8 @@ NOTES
 
 ### gcloud container attached clusters register
 
+Adapted (not in the official docs): in this help text, the `register` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud container attached clusters register - register an Attached cluster
@@ -637,14 +652,16 @@ EXAMPLES
         $ gcloud container attached clusters register my-cluster \
             --location=us-west1 --platform-version=PLATFORM_VERSION \
             --fleet-project=FLEET_PROJECT_NUM --distribution=DISTRIBUTION \
-            --context=CLUSTER_CONTEXT --has-private-issuer
+            --context=CLUSTER_CONTEXT --has-private-issuer \
+            --project=PROJECT_ID
 
     To register a cluster with a public OIDC issuer, run:
 
         $ gcloud container attached clusters register my-cluster \
             --location=us-west1 --platform-version=PLATFORM_VERSION \
             --fleet-project=FLEET_PROJECT_NUM --distribution=DISTRIBUTION \
-            --context=CLUSTER_CONTEXT --issuer-url=https://ISSUER_URL
+            --context=CLUSTER_CONTEXT --issuer-url=https://ISSUER_URL \
+            --project=PROJECT_ID
 
     To specify a kubeconfig file, run:
 
@@ -652,7 +669,8 @@ EXAMPLES
             --location=us-west1 --platform-version=PLATFORM_VERSION \
             --fleet-project=FLEET_PROJECT_NUM --distribution=DISTRIBUTION \
             --context=CLUSTER_CONTEXT --has-private-issuer \
-            --kubeconfig=KUBECONFIG_PATH
+            --kubeconfig=KUBECONFIG_PATH \
+            --project=PROJECT_ID
 
     To register and set cluster admin users, run:
 
@@ -660,7 +678,8 @@ EXAMPLES
             --location=us-west1 --platform-version=PLATFORM_VERSION \
             --fleet-project=FLEET_PROJECT_NUM --distribution=DISTRIBUTION \
             --context=CLUSTER_CONTEXT --issuer-url=https://ISSUER_URL \
-            --admin-users=USER1,USER2
+            --admin-users=USER1,USER2 \
+            --project=PROJECT_ID
 
     To specify custom tolerations and labels for system component pods, run:
 
@@ -669,7 +688,8 @@ EXAMPLES
             --fleet-project=FLEET_PROJECT_NUM --distribution=DISTRIBUTION \
             --context=CLUSTER_CONTEXT \
             --system-component-tolerations=TOLERATIONS \
-            --system-component-labels=LABELS
+            --system-component-labels=LABELS \
+            --project=PROJECT_ID
 
     where TOLERATIONS have the format:        key=value:Effect:NoSchedule (examples: key1=value1:Equal:NoSchedule,key2:Exists:PreferNoSchedule, :Exists:NoExecute)
     and LABELS have the format:        key=value (examples: key1=value1,key2="")
@@ -863,6 +883,8 @@ NOTES
 
 ### gcloud container attached clusters update
 
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CLUSTER_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud container attached clusters update - update an Attached cluster
@@ -886,10 +908,11 @@ DESCRIPTION
     Update an Attached cluster.
 
 EXAMPLES
-    To update a cluster named my-cluster managed in location us-west1, run:
+    To update a cluster named CLUSTER_ID managed in location us-west1, run:
 
-        $ gcloud container attached clusters update my-cluster \
-            --location=us-west1 --description=testcluster
+        $ gcloud container attached clusters update CLUSTER_ID \
+            --location=us-west1 --description=testcluster \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Cluster resource - cluster to update. The arguments in this group can be
@@ -1171,11 +1194,97 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud container attached clusters delete` | `CLUSTER` | POSITIONAL ARGUMENTS | ID of the cluster or fully qualified identifier for the cluster. |
+| `gcloud container attached clusters delete` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Google Cloud location for the cluster. |
+| `gcloud container attached clusters delete` | `--allow-missing` | FLAGS | Allow idempotent deletion of cluster. |
+| `gcloud container attached clusters delete` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud container attached clusters delete` | `--ignore-errors` | FLAGS | Force delete an Attached cluster. |
+| `gcloud container attached clusters delete` | `--validate-only` | FLAGS | Validate the cluster to delete, but don't actually perform it. |
+| `gcloud container attached clusters describe` | `CLUSTER` | POSITIONAL ARGUMENTS | ID of the cluster or fully qualified identifier for the cluster. |
+| `gcloud container attached clusters describe` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Google Cloud location for the cluster. |
+| `gcloud container attached clusters generate-install-manifest` | `CLUSTER` | POSITIONAL ARGUMENTS | ID of the cluster or fully qualified identifier for the cluster. |
+| `gcloud container attached clusters generate-install-manifest` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Google Cloud location for the cluster. |
+| `gcloud container attached clusters generate-install-manifest` | `--platform-version=PLATFORM_VERSION` | REQUIRED FLAGS | Platform version to use for the cluster. |
+| `gcloud container attached clusters generate-install-manifest` | `--output-file=OUTPUT_FILE` | OPTIONAL FLAGS | Path to the output file to store manifest. |
+| `gcloud container attached clusters generate-install-manifest` | `--proxy-secret-name=PROXY_SECRET_NAME` | OPTIONAL FLAGS | Name of the Kubernetes secret that contains the HTTP/HTTPS proxy configuration. |
+| `gcloud container attached clusters generate-install-manifest` | `--proxy-secret-namespace=PROXY_SECRET_NAMESPACE` | OPTIONAL FLAGS | Namespace of the Kubernetes secret that contains the HTTP/HTTPS proxy configuration. |
+| `gcloud container attached clusters get-credentials` | `CLUSTER` | POSITIONAL ARGUMENTS | ID of the cluster or fully qualified identifier for the cluster. |
+| `gcloud container attached clusters get-credentials` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Google Cloud location for the cluster. |
+| `gcloud container attached clusters import` | `--distribution=DISTRIBUTION` | REQUIRED FLAGS | Set the base platform type of the cluster to attach. |
+| `gcloud container attached clusters import` | `--platform-version=PLATFORM_VERSION` | REQUIRED FLAGS | Platform version to use for the cluster. |
+| `gcloud container attached clusters import` | `--context=CONTEXT` | REQUIRED FLAGS | Context to use in the kubeconfig. |
+| `gcloud container attached clusters import` | `--kubeconfig=KUBECONFIG` | REQUIRED FLAGS | Path to the kubeconfig file. |
+| `gcloud container attached clusters import` | `--fleet-membership=FLEET_MEMBERSHIP` | REQUIRED FLAGS | ID of the fleet\_membership or fully qualified identifier for the fleet\_membership. |
+| `gcloud container attached clusters import` | `--fleet-membership-location=FLEET_MEMBERSHIP_LOCATION` | REQUIRED FLAGS | Google Cloud location for the fleet\_membership. Default: "global". |
+| `gcloud container attached clusters import` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud container attached clusters import` | `--location=LOCATION` | OPTIONAL FLAGS | ID of the location or fully qualified identifier for the location. |
+| `gcloud container attached clusters import` | `--validate-only` | OPTIONAL FLAGS | Validate the cluster to import, but don't actually perform it. |
+| `gcloud container attached clusters import` | `--proxy-secret-name=PROXY_SECRET_NAME` | OPTIONAL FLAGS | Name of the Kubernetes secret that contains the HTTP/HTTPS proxy configuration. |
+| `gcloud container attached clusters import` | `--proxy-secret-namespace=PROXY_SECRET_NAMESPACE` | OPTIONAL FLAGS | Namespace of the Kubernetes secret that contains the HTTP/HTTPS proxy configuration. |
+| `gcloud container attached clusters list` | `--location=LOCATION` | FLAGS | ID of the location or fully qualified identifier for the location. |
+| `gcloud container attached clusters list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud container attached clusters list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud container attached clusters list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud container attached clusters list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud container attached clusters list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud container attached clusters register` | `CLUSTER` | POSITIONAL ARGUMENTS | ID of the cluster or fully qualified identifier for the cluster. |
+| `gcloud container attached clusters register` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Google Cloud location for the cluster. |
+| `gcloud container attached clusters register` | `--distribution=DISTRIBUTION` | REQUIRED FLAGS | Set the base platform type of the cluster to attach. |
+| `gcloud container attached clusters register` | `--fleet-project=FLEET_PROJECT` | REQUIRED FLAGS | ID or number of the Fleet host project where the cluster is registered. |
+| `gcloud container attached clusters register` | `--platform-version=PLATFORM_VERSION` | REQUIRED FLAGS | Platform version to use for the cluster. |
+| `gcloud container attached clusters register` | `--context=CONTEXT` | REQUIRED FLAGS | Context to use in the kubeconfig. |
+| `gcloud container attached clusters register` | `--kubeconfig=KUBECONFIG` | REQUIRED FLAGS | Path to the kubeconfig file. |
+| `gcloud container attached clusters register` | `--has-private-issuer` | REQUIRED FLAGS | Indicates no publicly routable OIDC discovery endpoint exists for the Kubernetes service account token issuer. |
+| `gcloud container attached clusters register` | `--issuer-url=ISSUER_URL` | REQUIRED FLAGS | Issuer url of the cluster to attach. |
+| `gcloud container attached clusters register` | `--admin-groups=[GROUP,...]` | OPTIONAL FLAGS | Groups of users that can perform operations as a cluster administrator. |
+| `gcloud container attached clusters register` | `--admin-users=[USER,...]` | OPTIONAL FLAGS | Users that can perform operations as a cluster administrator. |
+| `gcloud container attached clusters register` | `--annotations=ANNOTATION,[ANNOTATION,...]` | OPTIONAL FLAGS | Annotations for the cluster. |
+| `gcloud container attached clusters register` | `--binauthz-evaluation-mode=BINAUTHZ_EVALUATION_MODE` | OPTIONAL FLAGS | Set Binary Authorization evaluation mode for this cluster. |
+| `gcloud container attached clusters register` | `--description=DESCRIPTION` | OPTIONAL FLAGS | Description for the cluster. |
+| `gcloud container attached clusters register` | `--enable-managed-prometheus` | OPTIONAL FLAGS | Enables managed collection for Managed Service for Prometheus in the cluster. |
+| `gcloud container attached clusters register` | `--logging=COMPONENT,[COMPONENT,...]` | OPTIONAL FLAGS | Set the components that have logging enabled. |
+| `gcloud container attached clusters register` | `--system-component-labels=[LABEL,...]` | OPTIONAL FLAGS | Kubernetes labels to be applied to system component pods. |
+| `gcloud container attached clusters register` | `--system-component-tolerations=[TOLERATION,...]` | OPTIONAL FLAGS | Kubernetes tolerations to be applied to system component pods. |
+| `gcloud container attached clusters register` | `--tags=TAG,[TAG,...]` | OPTIONAL FLAGS | Tag keys/values directly bound to this resource. |
+| `gcloud container attached clusters register` | `--validate-only` | OPTIONAL FLAGS | Validate the cluster to create, but don't actually perform it. |
+| `gcloud container attached clusters register` | `--disable-cloud-monitoring` | OPTIONAL FLAGS | Disables managed collection for Cloud Monitoring in the cluster. |
+| `gcloud container attached clusters register` | `--enable-cloud-monitoring` | OPTIONAL FLAGS | Enables managed collection for Cloud Monitoring in the cluster. |
+| `gcloud container attached clusters register` | `--proxy-secret-name=PROXY_SECRET_NAME` | OPTIONAL FLAGS | Name of the Kubernetes secret that contains the HTTP/HTTPS proxy configuration. |
+| `gcloud container attached clusters register` | `--proxy-secret-namespace=PROXY_SECRET_NAMESPACE` | OPTIONAL FLAGS | Namespace of the Kubernetes secret that contains the HTTP/HTTPS proxy configuration. |
+| `gcloud container attached clusters update` | `CLUSTER` | POSITIONAL ARGUMENTS | ID of the cluster or fully qualified identifier for the cluster. |
+| `gcloud container attached clusters update` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Google Cloud location for the cluster. |
+| `gcloud container attached clusters update` | `--annotations=ANNOTATION,[ANNOTATION,...]` | FLAGS | Annotations for the cluster. |
+| `gcloud container attached clusters update` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud container attached clusters update` | `--binauthz-evaluation-mode=BINAUTHZ_EVALUATION_MODE` | FLAGS | Set Binary Authorization evaluation mode for this cluster. |
+| `gcloud container attached clusters update` | `--clear-description` | FLAGS | Clear the description for the cluster. |
+| `gcloud container attached clusters update` | `--description=DESCRIPTION` | FLAGS | Description for the cluster. |
+| `gcloud container attached clusters update` | `--logging=COMPONENT,[COMPONENT,...]` | FLAGS | Set the components that have logging enabled. |
+| `gcloud container attached clusters update` | `--platform-version=PLATFORM_VERSION` | FLAGS | Platform version to use for the cluster. |
+| `gcloud container attached clusters update` | `--validate-only` | FLAGS | Validate the update of the cluster, but don't actually perform it. |
+| `gcloud container attached clusters update` | `--admin-groups=[GROUP,...]` | FLAGS | Groups of users that can perform operations as a cluster administrator. |
+| `gcloud container attached clusters update` | `--clear-admin-groups` | FLAGS | Clear the admin groups associated with the cluster |
+| `gcloud container attached clusters update` | `--admin-users=[USER,...]` | FLAGS | Users that can perform operations as a cluster administrator. |
+| `gcloud container attached clusters update` | `--clear-admin-users` | FLAGS | Clear the admin users associated with the cluster |
+| `gcloud container attached clusters update` | `--disable-cloud-monitoring` | FLAGS | Disable managed collection for Cloud Monitoring. |
+| `gcloud container attached clusters update` | `--enable-cloud-monitoring` | FLAGS | Enable managed collection for Cloud Monitoring. |
+| `gcloud container attached clusters update` | `--disable-managed-prometheus` | FLAGS | Disable managed collection for Managed Service for Prometheus. |
+| `gcloud container attached clusters update` | `--enable-managed-prometheus` | FLAGS | Enable managed collection for Managed Service for Prometheus. |
+| `gcloud container attached clusters update` | `--proxy-secret-name=PROXY_SECRET_NAME` | FLAGS | Name of the Kubernetes secret that contains the HTTP/HTTPS proxy configuration. |
+| `gcloud container attached clusters update` | `--proxy-secret-namespace=PROXY_SECRET_NAMESPACE` | FLAGS | Namespace of the Kubernetes secret that contains the HTTP/HTTPS proxy configuration. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `delete` / `generate-install-manifest` / `import` / `register` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`CLUSTER_ID`), also in their descriptions.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
 - Deprecated (quoted from the 593.0.0 help; the migration target is the one the help names): `gcloud container attached clusters get-credentials`: "This command is deprecated. Use gcloud container fleet memberships get-credentials instead.".
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
+- Deprecated alpha / beta commands (the 593.0.0 help marks them `(DEPRECATED)` at the start of the DESCRIPTION, which this page leaves out for alpha and beta commands; quoted verbatim): `gcloud alpha container attached clusters get-credentials`: "This command is deprecated. Use gcloud container fleet memberships get-credentials instead.". Do not start new work with them; use the command that the quote names, where it names one.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/container/attached/clusters (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

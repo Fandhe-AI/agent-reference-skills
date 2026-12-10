@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud dataplex tasks create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud dataplex tasks create - create a Dataplex task resource
@@ -71,10 +73,10 @@ EXAMPLES
 
         $ gcloud dataplex tasks create test-task --location=us-central1 \
           --lake=test-lake \
-          --execution-service-account=dataplex-demo-test@test-project.iam.\
-        gserviceaccount.com \
+          --execution-service-account=dataplex-demo-test@test-project.iam.gserviceaccount.com \
             --spark-python-script-file=gs://test-bucket/test-file.py \
-            --trigger-type=ON_DEMAND
+            --trigger-type=ON_DEMAND \
+            --project=PROJECT_ID
 
     To create a Dataplex task test-task with RECURRING trigger type starting
     every hour at minute 0,
@@ -84,10 +86,10 @@ EXAMPLES
 
         $ gcloud dataplex tasks create test-task --location=us-central1 \
             --lake=test-lake \
-            --execution-service-account=dataplex-demo-test@test-project.iam.\
-        gserviceaccount.com \
+            --execution-service-account=dataplex-demo-test@test-project.iam.gserviceaccount.com \
             --spark-python-script-file=gs://test-bucket/test-file.py \
-            --trigger-type=RECURRING --trigger-schedule="0 * * * *"
+            --trigger-type=RECURRING --trigger-schedule="0 * * * *" \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Task resource - Arguments and flags that specify the Dataplex Task you
@@ -390,25 +392,6 @@ NOTES
         $ gcloud alpha dataplex tasks create
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
-
-```bash
-gcloud dataplex tasks create test-task \
-    --location=us-central1 \
-    --lake=test-lake \
-    --execution-service-account=dataplex-demo-test@test-project.iam.gserviceaccount.com \
-    --spark-python-script-file=gs://test-bucket/test-file.py \
-    --trigger-type=ON_DEMAND
-
-gcloud dataplex tasks create test-task \
-    --location=us-central1 \
-    --lake=test-lake \
-    --execution-service-account=dataplex-demo-test@test-project.iam.gserviceaccount.com \
-    --spark-python-script-file=gs://test-bucket/test-file.py \
-    --trigger-type=RECURRING \
-    --trigger-schedule="0 * * * *"
-```
-
 ### gcloud alpha dataplex tasks create
 
 ```text
@@ -454,11 +437,62 @@ SYNOPSIS
         [--labels=[KEY=VALUE,...]] [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud dataplex tasks create` | `TASK` | POSITIONAL ARGUMENTS | ID of the task or fully qualified identifier for the task. |
+| `gcloud dataplex tasks create` | `--lake=LAKE` | POSITIONAL ARGUMENTS | Identifier of the Dataplex lake resource. |
+| `gcloud dataplex tasks create` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Location of the Dataplex resource. |
+| `gcloud dataplex tasks create` | `--execution-service-account=EXECUTION_SERVICE_ACCOUNT` | REQUIRED FLAGS | Service account to use to execute a task. |
+| `gcloud dataplex tasks create` | `--execution-args=[KEY=VALUE,...]` | REQUIRED FLAGS | The arguments to pass to the task. |
+| `gcloud dataplex tasks create` | `--execution-project=EXECUTION_PROJECT` | REQUIRED FLAGS | The project in which jobs are run. |
+| `gcloud dataplex tasks create` | `--kms-key=KMS_KEY` | REQUIRED FLAGS | The Cloud KMS key to use for encryption, of the form: projects/{project\_number}/locations/{location\_id}/keyRings/{key-ring-name}/cryptoKeys/{key-name} |
+| `gcloud dataplex tasks create` | `--max-job-execution-lifetime=MAX_JOB_EXECUTION_LIFETIME` | REQUIRED FLAGS | The maximum duration before the job execution expires. |
+| `gcloud dataplex tasks create` | `--notebook=NOTEBOOK` | REQUIRED FLAGS | Path to input notebook. |
+| `gcloud dataplex tasks create` | `--notebook-archive-uris=[NOTEBOOK_ARCHIVE_URIS,...]` | REQUIRED FLAGS | Google Cloud Storage URIs of archives to be extracted into the working directory of each executor. |
+| `gcloud dataplex tasks create` | `--notebook-file-uris=[NOTEBOOK_FILE_URIS,...]` | REQUIRED FLAGS | Google Cloud Storage URIs of files to be placed in the working directory of each executor. |
+| `gcloud dataplex tasks create` | `--notebook-batch-executors-count=NOTEBOOK_BATCH_EXECUTORS_COUNT` | REQUIRED FLAGS | Total number of job executors. |
+| `gcloud dataplex tasks create` | `--notebook-batch-max-executors-count=NOTEBOOK_BATCH_MAX_EXECUTORS_COUNT` | REQUIRED FLAGS | Max configurable executors. |
+| `gcloud dataplex tasks create` | `--notebook-container-image=NOTEBOOK_CONTAINER_IMAGE` | REQUIRED FLAGS | Optional custom container image for the job. |
+| `gcloud dataplex tasks create` | `--notebook-container-image-java-jars=[NOTEBOOK_CONTAINER_IMAGE_JAVA_JARS,...]` | REQUIRED FLAGS | A list of Java JARS to add to the classpath. |
+| `gcloud dataplex tasks create` | `--notebook-container-image-properties=[KEY=VALUE,...]` | REQUIRED FLAGS | The properties to set on daemon config files. |
+| `gcloud dataplex tasks create` | `--notebook-vpc-network-tags=[NOTEBOOK_VPC_NETWORK_TAGS,...]` | REQUIRED FLAGS | List of network tags to apply to the job. |
+| `gcloud dataplex tasks create` | `--notebook-vpc-network-name=NOTEBOOK_VPC_NETWORK_NAME` | REQUIRED FLAGS | The Cloud VPC network in which the job is run. |
+| `gcloud dataplex tasks create` | `--notebook-vpc-sub-network-name=NOTEBOOK_VPC_SUB_NETWORK_NAME` | REQUIRED FLAGS | The Cloud VPC sub-network in which the job is run. |
+| `gcloud dataplex tasks create` | `--spark-archive-uris=[SPARK_ARCHIVE_URIS,...]` | REQUIRED FLAGS | Google Cloud Storage URIs of archives to be extracted into the working directory of each executor. |
+| `gcloud dataplex tasks create` | `--spark-file-uris=[SPARK_FILE_URIS,...]` | REQUIRED FLAGS | Google Cloud Storage URIs of files to be placed in the working directory of each executor. |
+| `gcloud dataplex tasks create` | `--spark-main-class=SPARK_MAIN_CLASS` | REQUIRED FLAGS | The name of the driver's main class. |
+| `gcloud dataplex tasks create` | `--spark-main-jar-file-uri=SPARK_MAIN_JAR_FILE_URI` | REQUIRED FLAGS | The Google Cloud Storage URI of the jar file that contains the main class. |
+| `gcloud dataplex tasks create` | `--spark-python-script-file=SPARK_PYTHON_SCRIPT_FILE` | REQUIRED FLAGS | The Google Cloud Storage URI of the main Python file to use as the driver. |
+| `gcloud dataplex tasks create` | `--spark-sql-script=SPARK_SQL_SCRIPT` | REQUIRED FLAGS | The SQL query text. |
+| `gcloud dataplex tasks create` | `--spark-sql-script-file=SPARK_SQL_SCRIPT_FILE` | REQUIRED FLAGS | A reference to a query file. |
+| `gcloud dataplex tasks create` | `--batch-executors-count=BATCH_EXECUTORS_COUNT` | REQUIRED FLAGS | Total number of job executors. |
+| `gcloud dataplex tasks create` | `--batch-max-executors-count=BATCH_MAX_EXECUTORS_COUNT` | REQUIRED FLAGS | Max configurable executors. |
+| `gcloud dataplex tasks create` | `--container-image=CONTAINER_IMAGE` | REQUIRED FLAGS | Optional custom container image for the job. |
+| `gcloud dataplex tasks create` | `--container-image-java-jars=[CONTAINER_IMAGE_JAVA_JARS,...]` | REQUIRED FLAGS | A list of Java JARS to add to the classpath. |
+| `gcloud dataplex tasks create` | `--container-image-properties=[KEY=VALUE,...]` | REQUIRED FLAGS | The properties to set on daemon config files. |
+| `gcloud dataplex tasks create` | `--container-image-python-packages=[CONTAINER_IMAGE_PYTHON_PACKAGES,...]` | REQUIRED FLAGS | A list of python packages to be installed. |
+| `gcloud dataplex tasks create` | `--vpc-network-tags=[VPC_NETWORK_TAGS,...]` | REQUIRED FLAGS | List of network tags to apply to the job. |
+| `gcloud dataplex tasks create` | `--vpc-network-name=VPC_NETWORK_NAME` | REQUIRED FLAGS | The Cloud VPC network in which the job is run. |
+| `gcloud dataplex tasks create` | `--vpc-sub-network-name=VPC_SUB_NETWORK_NAME` | REQUIRED FLAGS | The Cloud VPC sub-network in which the job is run. |
+| `gcloud dataplex tasks create` | `--trigger-type=TRIGGER_TYPE` | REQUIRED FLAGS | Trigger type of the user-specified Dataplex Task. |
+| `gcloud dataplex tasks create` | `--trigger-disabled` | REQUIRED FLAGS | Prevent the task from executing. |
+| `gcloud dataplex tasks create` | `--trigger-max-retires=TRIGGER_MAX_RETIRES` | REQUIRED FLAGS | Number of retry attempts before aborting. |
+| `gcloud dataplex tasks create` | `--trigger-schedule=TRIGGER_SCHEDULE` | REQUIRED FLAGS | Cron schedule (https://en.wikipedia.org/wiki/Cron) for running tasks periodically. |
+| `gcloud dataplex tasks create` | `--trigger-start-time=TRIGGER_START_TIME` | REQUIRED FLAGS | The first run of the task begins after this time. |
+| `gcloud dataplex tasks create` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud dataplex tasks create` | `--description=DESCRIPTION` | OPTIONAL FLAGS | Description of the Dataplex task. |
+| `gcloud dataplex tasks create` | `--display-name=DISPLAY_NAME` | OPTIONAL FLAGS | Display name of the Dataplex task. |
+| `gcloud dataplex tasks create` | `--labels=[KEY=VALUE,...]` | OPTIONAL FLAGS | List of label KEY=VALUE pairs to add. |
+
 ## Notes
 
-- Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
+- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/dataplex/tasks/create (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

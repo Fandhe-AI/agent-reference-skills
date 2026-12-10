@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud storage buckets notifications create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder, also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud storage buckets notifications create - create a notification
@@ -53,46 +55,54 @@ EXAMPLES
     Send notifications of all changes to the bucket example-bucket to the Cloud
     Pub/Sub topic projects/default-project/topics/example-bucket:
 
-        $ gcloud storage buckets notifications create gs://example-bucket
+        $ gcloud storage buckets notifications create gs://example-bucket \
+            --project=PROJECT_ID
 
     The same as the above but sends no notification payload:
 
         $ gcloud storage buckets notifications create \
-            --payload-format=none gs://example-bucket
+            --payload-format=none gs://example-bucket \
+            --project=PROJECT_ID
 
     Include custom metadata in notification payloads:
 
         $ gcloud storage buckets notifications create \
-            --custom-attributes=key1:value1,key2:value2 gs://example-bucket
+            --custom-attributes=key1:value1,key2:value2 gs://example-bucket \
+            --project=PROJECT_ID
 
     Create a notification configuration that only sends an event when a new
     object has been created or an object is deleted:
 
         $ gcloud storage buckets notifications create \
-            --event-types=OBJECT_FINALIZE,OBJECT_DELETE gs://example-bucket
+            --event-types=OBJECT_FINALIZE,OBJECT_DELETE gs://example-bucket \
+            --project=PROJECT_ID
 
     Create a topic and notification configuration that sends events only when
     they affect objects with the prefix photos/:
 
         $ gcloud storage buckets notifications create \
-            --object-prefix=photos/ gs://example-bucket
+            --object-prefix=photos/ gs://example-bucket \
+            --project=PROJECT_ID
 
     Specifies the destination topic ID files-to-process in the default project:
 
         $ gcloud storage buckets notifications create \
-            --topic=files-to-process gs://example-bucket
+            --topic=files-to-process gs://example-bucket \
+            --project=PROJECT_ID
 
     The same as above but specifies a Cloud Pub/Sub topic belonging to the
-    specific cloud project example-project:
+    specific cloud project PROJECT_ID:
 
         $ gcloud storage buckets notifications create \
-            --topic=projects/example-project/topics/files-to-process \
-            gs://example-bucket
+            --topic=projects/PROJECT_ID/topics/files-to-process \
+            gs://example-bucket \
+            --project=PROJECT_ID
 
     Skip creating a topic when creating the notification configuraiton:
 
         $ gcloud storage buckets notifications create \
-            --skip-topic-setup gs://example-bucket
+            --skip-topic-setup gs://example-bucket \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      URL
@@ -153,10 +163,13 @@ Adapted (not in the official docs): runnable form of the example(s) above: the c
 
 ```bash
 gcloud storage buckets notifications create \
-    --custom-attributes=key1=value1,key2=value2 gs://example-bucket
+    --custom-attributes=key1=value1,key2=value2 gs://example-bucket \
+    --project=PROJECT_ID
 ```
 
 ### gcloud storage buckets notifications delete
+
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`URLS_ID`), also in its description; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -179,15 +192,16 @@ DESCRIPTION
     with the command "gcloud pubsub topics delete".
 
 EXAMPLES
-    Delete a single notification configuration (with ID 3) in the bucket
+    Delete a single notification configuration (with ID URLS_ID) in the bucket
     example-bucket:
 
         $ gcloud storage buckets notifications delete \
-            projects/_/buckets/example-bucket/notificationConfigs/3
+            projects/_/buckets/example-bucket/notificationConfigs/URLS_ID
 
     Delete all notification configurations in the bucket example-bucket:
 
-        $ gcloud storage buckets notifications delete gs://example-bucket
+        $ gcloud storage buckets notifications delete gs://example-bucket \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      URLS [URLS ...]
@@ -209,6 +223,8 @@ NOTES
 
 ### gcloud storage buckets notifications describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the existing resource with a placeholder (`URL_ID`), for checking a resource before a change (give it the same bucket and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud storage buckets notifications describe - show metadata for a
@@ -222,11 +238,11 @@ DESCRIPTION
     a notification configuration.
 
 EXAMPLES
-    Describe a single notification configuration (with ID 3) in the bucket
+    Describe a single notification configuration (with ID URL_ID) in the bucket
     example-bucket:
 
         $ gcloud storage buckets notifications describe \
-            projects/_/buckets/example-bucket/notificationConfigs/3
+            projects/_/buckets/example-bucket/notificationConfigs/URL_ID
 
 POSITIONAL ARGUMENTS
      URL
@@ -383,12 +399,35 @@ SYNOPSIS
         [--sort-by=[FIELD,...]] [--uri] [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud storage buckets notifications create` | `URL` | POSITIONAL ARGUMENTS | URL of the bucket to create the notification configuration on. |
+| `gcloud storage buckets notifications create` | `--custom-attributes=[KEY=VALUE,...], -m [KEY=VALUE,...]` | FLAGS | Specifies key:value attributes that are appended to the set of attributes sent to Cloud Pub/Sub for all events associated with this notification configuration. |
+| `gcloud storage buckets notifications create` | `--event-types=[NOTIFICATION_EVENT_TYPE,...], -e [NOTIFICATION_EVENT_TYPE,...]` | FLAGS | Specify event type filters for this notification configuration. |
+| `gcloud storage buckets notifications create` | `--object-prefix=OBJECT_PREFIX, -p OBJECT_PREFIX` | FLAGS | Specifies a prefix path for this notification configuration. |
+| `gcloud storage buckets notifications create` | `--payload-format=PAYLOAD_FORMAT, -f PAYLOAD_FORMAT` | FLAGS | Specifies the payload format of notification messages. Default: "json". |
+| `gcloud storage buckets notifications create` | `--skip-topic-setup, -s` | FLAGS | Skips creation and permission assignment of the Cloud Pub/Sub topic. |
+| `gcloud storage buckets notifications create` | `--topic=TOPIC, -t TOPIC` | FLAGS | Specifies the Cloud Pub/Sub topic to send notifications to. |
+| `gcloud storage buckets notifications delete` | `URLS [URLS ...]` | POSITIONAL ARGUMENTS | Specifies notification configuration names or buckets. |
+| `gcloud storage buckets notifications describe` | `URL` | POSITIONAL ARGUMENTS | The url of the notification configuration |
+| `gcloud storage buckets notifications list` | `[URLS ...]` | POSITIONAL ARGUMENTS | Google Cloud Storage bucket paths. |
+| `gcloud storage buckets notifications list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud storage buckets notifications list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud storage buckets notifications list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud storage buckets notifications list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud storage buckets notifications list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a resource you did not intend; the examples here use `--project=PROJECT_ID`, which sets the project that the command runs against (quota and billing) but does not limit which existing bucket a `gs://BUCKET` URL refers to, because bucket names are global across projects. Replace it and the bucket names in the example with your values, and confirm the bucket name and the project that owns it (for example with `gcloud storage buckets describe gs://BUCKET`) before the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) are written as placeholders (`URLS_ID`), also in their descriptions.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use placeholders for resource IDs, for checking a resource before a change; they pass the notification configuration with `projects/_/buckets/BUCKET/notificationConfigs/URL_ID` and do not use `--project`, so confirm the bucket name and the notification ID. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Corrected from the official docs (runnable form only; the help text above is verbatim): the example passes `--custom-attributes=key1:value1,key2:value2`, but the flag takes `KEY=VALUE` pairs (SYNOPSIS) and gcloud 593.0.0 rejects the colon form ("Bad syntax for dict arg: [key1:value1]"); the runnable form uses `key1=value1,key2=value2`.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the example passes `--custom-attributes=key1:value1,key2:value2`, but the flag takes `KEY=VALUE` pairs (SYNOPSIS) and gcloud 593.0.0 rejects the colon form ("Bad syntax for dict arg: [key1:value1]"); the runnable form uses `key1=value1,key2=value2`.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/storage/buckets/notifications (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

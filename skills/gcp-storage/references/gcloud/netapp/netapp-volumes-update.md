@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud netapp volumes update
 
-Adapted (not in the official docs): in this help text, the `--clear-labels` examples in the flag descriptions add the arguments that the SYNOPSIS requires (`VOLUME --location=LOCATION`); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `--clear-labels` examples in the flag descriptions add the arguments that the SYNOPSIS requires and the target project (`VOLUME_ID --location=LOCATION --project=PROJECT_ID`); the `update` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -74,7 +74,8 @@ EXAMPLES
         $ gcloud netapp volumes update NAME --location=us-central1 \
           --capacity=4096 --description="new description" \
           --enable-kerberos=false --storage-pool=sp3 \
-          --unix-permissions=0777
+          --unix-permissions=0777 \
+          --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Volume resource - The Volume to update. The arguments in this group can be
@@ -319,11 +320,11 @@ FLAGS
 
           For example, to remove all labels:
 
-              $ gcloud netapp volumes update VOLUME --location=LOCATION --clear-labels
+              $ gcloud netapp volumes update VOLUME_ID --location=LOCATION --project=PROJECT_ID --clear-labels
 
           To remove all existing labels and create two new labels, foo and baz:
 
-              $ gcloud netapp volumes update VOLUME --location=LOCATION --clear-labels \
+              $ gcloud netapp volumes update VOLUME_ID --location=LOCATION --project=PROJECT_ID --clear-labels \
                 --update-labels foo=bar,baz=qux
 
        --remove-labels=[KEY,...]
@@ -486,11 +487,50 @@ SYNOPSIS
         [--clear-labels | --remove-labels=[KEY,...]] [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud netapp volumes update` | `VOLUME` | POSITIONAL ARGUMENTS | ID of the volume or fully qualified identifier for the volume. |
+| `gcloud netapp volumes update` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location of the volume. |
+| `gcloud netapp volumes update` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud netapp volumes update` | `--backup-config=[backup-policies=BACKUP-POLICIES],[backup-vault=BACKUP-VAULT],[enable-scheduled-backups=ENABLE-SCHEDULED-BACKUPS]` | FLAGS | Backup Config contains backup related config on a volume. |
+| `gcloud netapp volumes update` | `--block-devices=[host-groups=HOST-GROUPS],[name=NAME],[os-type=OS-TYPE],[size-gib=SIZE-GIB]` | FLAGS | A block device to be created with the volume. |
+| `gcloud netapp volumes update` | `--cache-parameters=[cache-config=CACHE-CONFIG],[enable-global-file-lock=ENABLE-GLOBAL-FILE-LOCK],[peer-cluster-name=PEER-CLUSTER-NAME],[peer-ip-addresses=PEER-IP-ADDRESSES],[peer-svm-name=PEER-SVM-NAME],[peer-volume-name=PEER-VOLUME-NAME]` | FLAGS | Cache Parameters contains cache parameters of a volume. |
+| `gcloud netapp volumes update` | `--cache-pre-populate=[exclude-path-list=EXCLUDE-PATH-LIST],[path-list=PATH-LIST],[recursion=RECURSION]` | FLAGS | Cache Pre-populate contains cache pre-populate parameters of a volume. |
+| `gcloud netapp volumes update` | `--capacity=CAPACITY` | FLAGS | The desired capacity of the Volume in GiB or TiB units.If no capacity unit is specified, GiB is assumed. |
+| `gcloud netapp volumes update` | `--description=DESCRIPTION` | FLAGS | A description of the Cloud NetApp Volume |
+| `gcloud netapp volumes update` | `--enable-kerberos=ENABLE_KERBEROS` | FLAGS | Boolean flag indicating whether Volume is a kerberos Volume or not |
+| `gcloud netapp volumes update` | `--export-policy=[access-type=ACCESS-TYPE],[allowed-clients=ALLOWED-CLIENTS],[anon-uid=ANON-UID],[has-root-access=HAS-ROOT-ACCESS],[kerberos-5-read-only=KERBEROS-5-READ-ONLY],[kerberos-5-read-write=KERBEROS-5-READ-WRITE],[kerberos-5i-read-only=KERBEROS-5I-READ-ONLY],[kerberos-5i-read-write=KERBEROS-5I-READ-WRITE],[kerberos-5p-read-only=KERBEROS-5P-READ-ONLY],[kerberos-5p-read-write=KERBEROS-5P-READ-WRITE],[nfsv3=NFSV3],[nfsv4=NFSV4],[squash-mode=SQUASH-MODE]` | FLAGS | Export Policy of a Cloud NetApp Files Volume. |
+| `gcloud netapp volumes update` | `--protocols=PROTOCOL,[PROTOCOL,...]` | FLAGS | Type of File System protocols for the Cloud NetApp Volume. |
+| `gcloud netapp volumes update` | `--restricted-actions=RESTRICTED_ACTION,[...]` | FLAGS | Actions to be restricted for a volume. |
+| `gcloud netapp volumes update` | `--security-style=SECURITY_STYLE` | FLAGS | The security style of the Volume. Default: "SECURITY\_STYLE\_UNSPECIFIED". |
+| `gcloud netapp volumes update` | `--share-name=SHARE_NAME` | FLAGS | Share name of the Mount path clients will use. |
+| `gcloud netapp volumes update` | `--smb-settings=SMB_SETTING,[SMB_SETTING,...]` | FLAGS | List of settings specific to SMB protocol for a Cloud NetApp Files Volume. |
+| `gcloud netapp volumes update` | `--snap-reserve=SNAP_RESERVE` | FLAGS | (DEPRECATED) The percentage of volume storage reserved for snapshot storage. |
+| `gcloud netapp volumes update` | `--snapshot-daily=[hour=HOUR],[minute=MINUTE],[snapshots-to-keep=SNAPSHOTS-TO-KEEP]` | FLAGS | Make a snapshot every day e.g. at 06:00, 05:20, 23:50 |
+| `gcloud netapp volumes update` | `--snapshot-directory=SNAPSHOT_DIRECTORY` | FLAGS | Snapshot Directory if enabled (true) makes the Volume contain a read-only .snapshot directory which provides access to each of the volume's snapshots. Default: "true". |
+| `gcloud netapp volumes update` | `--snapshot-hourly=[minute=MINUTE],[snapshots-to-keep=SNAPSHOTS-TO-KEEP]` | FLAGS | Make a snapshot every hour e.g. at 04:00, 05:20, 06:00 |
+| `gcloud netapp volumes update` | `--snapshot-monthly=[day=DAY],[hour=HOUR],[minute=MINUTE],[snapshots-to-keep=SNAPSHOTS-TO-KEEP]` | FLAGS | Make a snapshot once a month e.g. at 2nd 04:00, 7th 05:20, 24th 23:50 |
+| `gcloud netapp volumes update` | `--snapshot-weekly=[day=DAY],[hour=HOUR],[minute=MINUTE],[snapshots-to-keep=SNAPSHOTS-TO-KEEP]` | FLAGS | Make a snapshot every week e.g. at Monday 04:00, Wednesday 05:20, Sunday 23:50 |
+| `gcloud netapp volumes update` | `--source-snapshot=SOURCE_SNAPSHOT` | FLAGS | ID of the snapshot or fully qualified identifier for the snapshot. |
+| `gcloud netapp volumes update` | `--storage-pool=STORAGE_POOL` | FLAGS | ID of the storage\_pool or fully qualified identifier for the storage\_pool. |
+| `gcloud netapp volumes update` | `--throughput-mibps=THROUGHPUT_MIBPS` | FLAGS | The desired throughput of the volume in MiB/s. |
+| `gcloud netapp volumes update` | `--tiering-policy=[tier-action=ENABLED\|PAUSED,...]` | FLAGS | Tiering Policy contains auto tiering policy on a volume. |
+| `gcloud netapp volumes update` | `--unix-permissions=UNIX_PERMISSIONS` | FLAGS | Unix permissions the mount point will be created with. |
+| `gcloud netapp volumes update` | `--update-labels=[KEY=VALUE,...]` | FLAGS | List of label KEY=VALUE pairs to update. |
+| `gcloud netapp volumes update` | `--clear-labels` | FLAGS | Remove all labels. |
+| `gcloud netapp volumes update` | `--remove-labels=[KEY,...]` | FLAGS | List of label keys to remove. |
+| `gcloud netapp volumes update` | `--source-backup=SOURCE_BACKUP` | FLAGS | ID of the backup or fully qualified identifier for the backup. |
+| `gcloud netapp volumes update` | `--backup_vault=BACKUP_VAULT` | FLAGS | The Backup Vault of the backup. |
+
 ## Notes
 
-- Corrected from the official docs (labels examples in flag descriptions): the `--clear-labels` examples in the flag descriptions of `gcloud netapp volumes update` (added: `VOLUME --location=LOCATION`) give only the command and the labels flags, without the resource and the arguments that the SYNOPSIS requires (they are the common labels help of gcloud); the examples here add them as the SYNOPSIS placeholders. Replace them with your values.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
+- Corrected from the official docs (labels examples in flag descriptions): the `--clear-labels` examples in the flag descriptions of `gcloud netapp volumes update` (added: `VOLUME_ID --location=LOCATION --project=PROJECT_ID`) give only the command and the labels flags, without the resource and the arguments that the SYNOPSIS requires (they are the common labels help of gcloud); the examples here add them as the SYNOPSIS placeholders, plus `--project=PROJECT_ID` so that the command does not act on the `core/project` property. Replace them with your values.
 - Deprecated (quoted from the 593.0.0 help; the migration target is the one the help names): `gcloud netapp volumes update --snap-reserve`: "The snap-reserve option is deprecated".
-- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/netapp/volumes/update (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)

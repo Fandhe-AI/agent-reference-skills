@@ -811,8 +811,45 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud data-catalog taxonomies policy-tags add-iam-policy-binding` | `POLICY_TAG` | POSITIONAL ARGUMENTS | ID of the policy tag or fully qualified identifier for the policy tag. |
+| `gcloud data-catalog taxonomies policy-tags add-iam-policy-binding` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Location of the policy tag. |
+| `gcloud data-catalog taxonomies policy-tags add-iam-policy-binding` | `--taxonomy=TAXONOMY` | POSITIONAL ARGUMENTS | Taxonomy of the policy tag. |
+| `gcloud data-catalog taxonomies policy-tags add-iam-policy-binding` | `--member=PRINCIPAL` | REQUIRED FLAGS | The principal to add the binding for. |
+| `gcloud data-catalog taxonomies policy-tags add-iam-policy-binding` | `--role=ROLE` | REQUIRED FLAGS | Role name to assign to the principal. |
+| `gcloud data-catalog taxonomies policy-tags describe` | `POLICY_TAG` | POSITIONAL ARGUMENTS | ID of the policy tag or fully qualified identifier for the policy tag. |
+| `gcloud data-catalog taxonomies policy-tags describe` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Location of the policy tag. |
+| `gcloud data-catalog taxonomies policy-tags describe` | `--taxonomy=TAXONOMY` | POSITIONAL ARGUMENTS | Taxonomy of the policy tag. |
+| `gcloud data-catalog taxonomies policy-tags get-iam-policy` | `POLICY_TAG` | POSITIONAL ARGUMENTS | ID of the policy tag or fully qualified identifier for the policy tag. |
+| `gcloud data-catalog taxonomies policy-tags get-iam-policy` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Location of the policy tag. |
+| `gcloud data-catalog taxonomies policy-tags get-iam-policy` | `--taxonomy=TAXONOMY` | POSITIONAL ARGUMENTS | Taxonomy of the policy tag. |
+| `gcloud data-catalog taxonomies policy-tags get-iam-policy` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud data-catalog taxonomies policy-tags get-iam-policy` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud data-catalog taxonomies policy-tags get-iam-policy` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud data-catalog taxonomies policy-tags get-iam-policy` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud data-catalog taxonomies policy-tags list` | `--taxonomy=TAXONOMY` | REQUIRED FLAGS | ID of the taxonomy or fully qualified identifier for the taxonomy. |
+| `gcloud data-catalog taxonomies policy-tags list` | `--location=LOCATION` | REQUIRED FLAGS | Location of the taxonomy. |
+| `gcloud data-catalog taxonomies policy-tags list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud data-catalog taxonomies policy-tags list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud data-catalog taxonomies policy-tags list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud data-catalog taxonomies policy-tags list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud data-catalog taxonomies policy-tags list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud data-catalog taxonomies policy-tags remove-iam-policy-binding` | `POLICY_TAG` | POSITIONAL ARGUMENTS | ID of the policy tag or fully qualified identifier for the policy tag. |
+| `gcloud data-catalog taxonomies policy-tags remove-iam-policy-binding` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Location of the policy tag. |
+| `gcloud data-catalog taxonomies policy-tags remove-iam-policy-binding` | `--taxonomy=TAXONOMY` | POSITIONAL ARGUMENTS | Taxonomy of the policy tag. |
+| `gcloud data-catalog taxonomies policy-tags remove-iam-policy-binding` | `--member=PRINCIPAL` | REQUIRED FLAGS | The principal to remove the binding for. |
+| `gcloud data-catalog taxonomies policy-tags remove-iam-policy-binding` | `--role=ROLE` | REQUIRED FLAGS | The role to remove the principal from. |
+| `gcloud data-catalog taxonomies policy-tags set-iam-policy` | `POLICY_TAG` | POSITIONAL ARGUMENTS | ID of the policy tag or fully qualified identifier for the policy tag. |
+| `gcloud data-catalog taxonomies policy-tags set-iam-policy` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Location of the policy tag. |
+| `gcloud data-catalog taxonomies policy-tags set-iam-policy` | `--taxonomy=TAXONOMY` | POSITIONAL ARGUMENTS | Taxonomy of the policy tag. |
+| `gcloud data-catalog taxonomies policy-tags set-iam-policy` | `POLICY_FILE` | POSITIONAL ARGUMENTS | Path to a local JSON or YAML formatted file containing a valid policy. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Corrected from the official docs (IAM policy examples): the `add-iam-policy-binding` / `remove-iam-policy-binding` examples in `gcloud help` pass a short resource ID without `--project`, so gcloud takes the project from the `core/project` property and a same-named resource in another project could get the binding changed; the examples here add `--project=PROJECT_ID` (replace it with the target project, or use the fully qualified resource name).
 - Removed from the official examples: the `set-iam-policy` example in `gcloud help` replaces the whole IAM policy of the resource with a local file, so running it with a file that lacks the existing bindings revokes them. To grant or revoke one role, use the `add-iam-policy-binding` / `remove-iam-policy-binding` commands of the same group where they exist; to replace a whole policy, follow the official IAM guide (https://cloud.google.com/iam/docs/managing-policies), which covers policy versions, conditions and the `etag`. The read-only `get-iam-policy` example after the help text shows the current policy of the same resource.
 - Role ID: `gcloud help` writes `roles/editor` in the example and its description, but it is not listed in the IAM roles reference pages of the gcp-* skills (generated from the roles-permissions pages retrieved 2026-11-14), so this page uses the `ROLE_ID` placeholder in both (Adapted); replace it with the ID of the role to grant or to remove.

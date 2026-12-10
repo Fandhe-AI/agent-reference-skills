@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud run domain-mappings create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud run domain-mappings create - create domain mappings for Cloud Run
@@ -30,7 +32,8 @@ EXAMPLES
     To create a Cloud Run domain mapping, run:
 
         $ gcloud run domain-mappings create --service=myapp \
-          --domain=www.example.com
+          --domain=www.example.com \
+          --project=PROJECT_ID
 
 REQUIRED FLAGS
      --service=SERVICE
@@ -92,10 +95,13 @@ Adapted (not in the official docs): runnable form of the example(s) above: the c
 gcloud beta run domain-mappings create \
     --service=myapp \
     --domain=www.example.com \
-    --region=us-central1
+    --region=us-central1 \
+    --project=PROJECT_ID
 ```
 
 ### gcloud run domain-mappings delete
+
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -115,7 +121,8 @@ DESCRIPTION
 EXAMPLES
     To delete a Cloud Run domain mapping, run:
 
-        $ gcloud run domain-mappings delete --domain=www.example.com
+        $ gcloud run domain-mappings delete --domain=www.example.com \
+            --project=PROJECT_ID
 
 REQUIRED FLAGS
      DomainMapping resource - Domain name is the ID of DomainMapping resource.
@@ -175,10 +182,13 @@ Adapted (not in the official docs): runnable form of the example(s) above: the c
 ```bash
 gcloud beta run domain-mappings delete \
     --domain=www.example.com \
-    --region=us-central1
+    --region=us-central1 \
+    --project=PROJECT_ID
 ```
 
 ### gcloud run domain-mappings describe
+
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder, for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -198,7 +208,8 @@ DESCRIPTION
 EXAMPLES
     To describe a Cloud Run domain mapping, run:
 
-        $ gcloud run domain-mappings describe --domain=www.example.com
+        $ gcloud run domain-mappings describe --domain=www.example.com \
+            --project=PROJECT_ID
 
 REQUIRED FLAGS
      DomainMapping resource - Domain name is the ID of DomainMapping resource.
@@ -252,7 +263,8 @@ Adapted (not in the official docs): runnable form of the example(s) above: the c
 ```bash
 gcloud beta run domain-mappings describe \
     --domain=www.example.com \
-    --region=us-central1
+    --region=us-central1 \
+    --project=PROJECT_ID
 ```
 
 ### gcloud run domain-mappings list
@@ -429,12 +441,34 @@ SYNOPSIS
         [--sort-by=[FIELD,...]] [--uri] [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud run domain-mappings create` | `--service=SERVICE` | REQUIRED FLAGS | Create domain mapping for the given service. |
+| `gcloud run domain-mappings create` | `--domain=DOMAIN` | REQUIRED FLAGS | ID of the DomainMapping or fully qualified identifier for the DomainMapping. |
+| `gcloud run domain-mappings create` | `--namespace=NAMESPACE` | REQUIRED FLAGS | Specific to Cloud Run for Anthos: Kubernetes namespace for the DomainMapping. |
+| `gcloud run domain-mappings create` | `--force-override` | OPTIONAL FLAGS | Map this domain even if it is already mapped to another service. |
+| `gcloud run domain-mappings delete` | `--domain=DOMAIN` | REQUIRED FLAGS | ID of the DomainMapping or fully qualified identifier for the DomainMapping. |
+| `gcloud run domain-mappings delete` | `--namespace=NAMESPACE` | REQUIRED FLAGS | Specific to Cloud Run for Anthos: Kubernetes namespace for the DomainMapping. |
+| `gcloud run domain-mappings delete` | `--[no-]async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud run domain-mappings describe` | `--domain=DOMAIN` | REQUIRED FLAGS | ID of the DomainMapping or fully qualified identifier for the DomainMapping. |
+| `gcloud run domain-mappings describe` | `--namespace=NAMESPACE` | REQUIRED FLAGS | Specific to Cloud Run for Anthos: Kubernetes namespace for the DomainMapping. |
+| `gcloud run domain-mappings list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud run domain-mappings list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud run domain-mappings list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud run domain-mappings list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud run domain-mappings list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Corrected from the official docs (runnable form only; the help text above is verbatim): the GA `domain-mappings` commands are for Cloud Run for Anthos (DESCRIPTION: "For domain mapping support with fully managed Cloud Run, use gcloud beta run domain-mappings"), and gcloud 593.0.0 refuses them on fully managed Cloud Run, the default platform ("This command group is in beta for fully managed Cloud Run; use `gcloud beta run domain-mappings`"); the runnable forms use `gcloud beta run domain-mappings` with `--region=us-central1`.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the GA `domain-mappings` commands are for Cloud Run for Anthos (DESCRIPTION: "For domain mapping support with fully managed Cloud Run, use gcloud beta run domain-mappings"), and gcloud 593.0.0 refuses them on fully managed Cloud Run, the default platform ("This command group is in beta for fully managed Cloud Run; use `gcloud beta run domain-mappings`"); the runnable forms use `gcloud beta run domain-mappings` with `--region=us-central1`.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/run/domain-mappings (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

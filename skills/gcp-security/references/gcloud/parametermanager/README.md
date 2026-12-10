@@ -8,4 +8,4 @@
 | gcloud parametermanager parameters list | 2 commands (beta, ga); parametermanager parameters list … | [parametermanager-parameters-list.md](./parametermanager-parameters-list.md) |
 | gcloud parametermanager parameters update | 2 commands (beta, ga); parametermanager parameters update … | [parametermanager-parameters-update.md](./parametermanager-parameters-update.md) |
 | gcloud parametermanager parameters versions | 12 commands (beta, ga); parametermanager parameters versions create … | [parametermanager-parameters-versions.md](./parametermanager-parameters-versions.md) |
-| gcloud parametermanager templates | 12 commands (beta, ga); parametermanager templates versions … | [parametermanager-templates.md](./parametermanager-templates.md) |
+| gcloud parametermanager templates | 11 commands and 1 command group (beta, ga); parametermanager templates versions … | [parametermanager-templates.md](./parametermanager-templates.md) |

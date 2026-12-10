@@ -1,6 +1,7 @@
 ---
 source:
   - https://discoveryengine.googleapis.com/$discovery/rest?version=v1
+  - https://discoveryengine.googleapis.com/$discovery/rest?version=v1beta
   - https://discoveryengine.googleapis.com/$discovery/rest?version=v1alpha
 ---
 
@@ -18,167 +19,167 @@ Message types referenced by the methods listed under `references/rest/discoverye
 ### `GoogleCloudDiscoveryengineV1alphaSearchRequest`
 
 - Request message for SearchService.Search method.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaSearchRequestBoostSpec`
 
 - Boost specification to boost certain documents.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaSearchRequestBoostSpecConditionBoostSpec`
 
 - Boost applies to documents which match a condition.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaSearchRequestBoostSpecConditionBoostSpecBoostControlSpec`
 
 - Specification for custom ranking based on customer specified attribute value. It provides more controls for customized ranking than the simple (condition, boost) combination above.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaSearchRequestBoostSpecConditionBoostSpecBoostControlSpecControlPoint`
 
 - The control points used to define the curve. The curve defined through these control points can only be monotonically increasing or decreasing(constant values are acceptable).
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaSearchRequestContentSearchSpec`
 
 - A specification for configuring the behavior of content search.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaSearchRequestContentSearchSpecChunkSpec`
 
 - Specifies the chunk spec to be returned from the search response. Only available if the SearchRequest.ContentSearchSpec.search_result_mode is set to CHUNKS
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaSearchRequestContentSearchSpecExtractiveContentSpec`
 
 - A specification for configuring the extractive content in a search response.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaSearchRequestContentSearchSpecSnippetSpec`
 
 - A specification for configuring snippets in a search response.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaSearchRequestContentSearchSpecSummarySpec`
 
 - A specification for configuring a summary returned in a search response.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaSearchRequestContentSearchSpecSummarySpecModelPromptSpec`
 
 - Specification of the prompt to use with the model.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaSearchRequestContentSearchSpecSummarySpecModelSpec`
 
 - Specification of the model.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaSearchRequestContentSearchSpecSummarySpecMultiModalSpec`
 
 - Multimodal specification: Will return an image from specified source. If multiple sources are specified, the pick is a quality based decision.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaSearchRequestCrowdingSpec`
 
 - Specification for crowding. Crowding improves the diversity of search results by limiting the number of results that share the same field value. For example, crowding on the color field with a max_count of 3 and mode DROP_CROWDED_RESULTS will return at most 3 results with the same color across all pages.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaSearchRequestCustomRankingParams`
 
 - Configuration parameters for the Custom Ranking feature.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaSearchRequestDataStoreSpec`
 
 - A struct to define data stores to filter on in a search call and configurations for those data stores (for the conditions that return `INVALID_ARGUMENT`, see the `dataStoreSpecs` field of `SearchRequest`; see Notes).
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaSearchRequestDisplaySpec`
 
 - Specifies features for display, like match highlighting.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaSearchRequestEmbeddingSpec`
 
 - The specification that uses customized query embedding vector to do semantic document retrieval.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaSearchRequestEmbeddingSpecEmbeddingVector`
 
 - Embedding vector.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaSearchRequestFacetSpec`
 
 - A facet specification to perform faceted search.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaSearchRequestFacetSpecFacetKey`
 
 - Specifies how a facet is computed.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaSearchRequestImageQuery`
 
 - Specifies the image query input.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaSearchRequestNaturalLanguageQueryUnderstandingSpec`
 
 - Specification to enable natural language understanding capabilities for search requests.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaSearchRequestPersonalizationSpec`
 
 - The specification for personalization.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaSearchRequestQueryExpansionSpec`
 
 - Specification to determine under which conditions query expansion should occur.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaSearchRequestRelevanceFilterSpec`
 
 - Relevance filtering specification.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaSearchRequestRelevanceFilterSpecRelevanceThresholdSpec`
 
 - Specification for relevance filtering on a specific sub-search.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaSearchRequestRelevanceScoreSpec`
 
 - The specification for returning the document relevance score.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaSearchRequestSearchAddonSpec`
 
 - SearchAddonSpec is used to disable add-ons for search as per new repricing model. By default if the SearchAddonSpec is not specified, we consider that the customer wants to enable them wherever applicable.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaSearchRequestSearchAsYouTypeSpec`
 
 - Specification for search as you type in search requests.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaSearchRequestSearchAsYouTypeSpecField`
 
 - A schema field to be used for Search As You Type scoring on this request. Overrides any data-store-level Search As You Type field configuration for the duration of the request.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaSearchRequestSessionSpec`
 
 - Session specification.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaSearchRequestSpellCorrectionSpec`
 
 - The specification for query spell correction.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaSearchResponse`
 
@@ -353,27 +354,27 @@ Message types referenced by the methods listed under `references/rest/discoverye
 ### `GoogleCloudDiscoveryengineV1alphaSession`
 
 - External session proto definition.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaSessionConfig`
 
 - Configuration for the session.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaSessionConfigSessionTtl`
 
 - Defines the TTL for sessions.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaSessionTurn`
 
 - Represents a turn, including a query from the user and a answer from service.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaSetDedicatedCrawlRateMetadata`
 
 - Metadata related to the progress of the CrawlRateManagementService.SetDedicatedCrawlRate operation. This will be returned by the google.longrunning.Operation.metadata field.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaSetDedicatedCrawlRateRequest`
 
@@ -383,12 +384,13 @@ Message types referenced by the methods listed under `references/rest/discoverye
 ### `GoogleCloudDiscoveryengineV1alphaSetDedicatedCrawlRateResponse`
 
 - Response message for CrawlRateManagementService.SetDedicatedCrawlRate method. It simply returns the state of the response, and an error message if the state is FAILED.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaSetUpDataConnectorMetadata`
 
 - Metadata for DataConnectorService.SetUpDataConnector method.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudDiscoveryengineV1alphaSetUpDataConnectorRequest`
 
@@ -398,7 +400,7 @@ Message types referenced by the methods listed under `references/rest/discoverye
 ### `GoogleCloudDiscoveryengineV1alphaSetUriPatternDocumentDataMetadata`
 
 - Metadata related to the progress of the SiteSearchEngineService.SetUriPatternDocumentData operation. This will be returned by the google.longrunning.Operation.metadata field.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaSetUriPatternDocumentDataRequest`
 
@@ -408,12 +410,13 @@ Message types referenced by the methods listed under `references/rest/discoverye
 ### `GoogleCloudDiscoveryengineV1alphaSetUriPatternDocumentDataResponse`
 
 - Response message for SiteSearchEngineService.SetUriPatternDocumentData method.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudDiscoveryengineV1alphaSingleRegionKey`
 
 - Metadata for single-regional CMEKs.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaSiteSearchEngine`
 
@@ -423,12 +426,12 @@ Message types referenced by the methods listed under `references/rest/discoverye
 ### `GoogleCloudDiscoveryengineV1alphaSiteVerificationInfo`
 
 - Verification information for target sites in advanced site search.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaSitemap`
 
 - A sitemap for the SiteSearchEngine.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaSpannerSource`
 
@@ -443,12 +446,12 @@ Message types referenced by the methods listed under `references/rest/discoverye
 ### `GoogleCloudDiscoveryengineV1alphaStartExperimentMetadata`
 
 - Metadata for AlphaEvolveService.StartExperiment long running operation.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaStartExperimentRequest`
 
 - Request message for AlphaEvolveService.StartExperiment.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaStreamAssistRequest`
 
@@ -484,6 +487,7 @@ Message types referenced by the methods listed under `references/rest/discoverye
 
 - Specification of the image generation tool.
 - Version: v1alpha
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudDiscoveryengineV1alphaStreamAssistRequestToolsSpecVertexAiSearchSpec`
 
@@ -494,11 +498,13 @@ Message types referenced by the methods listed under `references/rest/discoverye
 
 - Specification of the video generation tool.
 - Version: v1alpha
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudDiscoveryengineV1alphaStreamAssistRequestToolsSpecWebGroundingSpec`
 
 - Specification of the web grounding tool.
 - Version: v1alpha
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudDiscoveryengineV1alphaStreamAssistResponse`
 
@@ -529,6 +535,7 @@ Message types referenced by the methods listed under `references/rest/discoverye
 
 - Response message for AlphaEvolveService.SubmitProgramsEvaluations.
 - Version: v1alpha
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudDiscoveryengineV1alphaSuggestionDenyListEntry`
 
@@ -538,22 +545,22 @@ Message types referenced by the methods listed under `references/rest/discoverye
 ### `GoogleCloudDiscoveryengineV1alphaTargetSite`
 
 - A target site for the SiteSearchEngine.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaTargetSiteFailureReason`
 
 - Site search indexing failure reasons.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaTargetSiteFailureReasonQuotaFailure`
 
 - Failed due to insufficient quota.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaTenant`
 
 - Tenant information for a connector source. This includes some of the same information stored in the Credential message, but is limited to only what is needed to provide a list of accessible tenants to the user.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaTextInput`
 
@@ -563,7 +570,7 @@ Message types referenced by the methods listed under `references/rest/discoverye
 ### `GoogleCloudDiscoveryengineV1alphaTrainCustomModelMetadata`
 
 - Metadata related to the progress of the TrainCustomModel operation. This is returned by the google.longrunning.Operation.metadata field.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaTrainCustomModelRequest`
 
@@ -578,7 +585,7 @@ Message types referenced by the methods listed under `references/rest/discoverye
 ### `GoogleCloudDiscoveryengineV1alphaTrainCustomModelResponse`
 
 - Response of the TrainCustomModelRequest. This message is returned by the google.longrunning.Operations.response field.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaTransactionInfo`
 
@@ -588,42 +595,44 @@ Message types referenced by the methods listed under `references/rest/discoverye
 ### `GoogleCloudDiscoveryengineV1alphaTuneEngineMetadata`
 
 - Metadata associated with a tune operation.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaTuneEngineRequest`
 
 - Request to manually start a tuning process now (instead of waiting for the periodically scheduled tuning to happen).
 - Version: v1alpha
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudDiscoveryengineV1alphaTuneEngineResponse`
 
 - Response associated with a tune operation.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudDiscoveryengineV1alphaUpdateCmekConfigMetadata`
 
 - Metadata related to the progress of the CmekConfigService.UpdateCmekConfig operation. This will be returned by the google.longrunning.Operation.metadata field.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaUpdateCollectionMetadata`
 
 - Metadata related to the progress of the CollectionService.UpdateCollection operation. This will be returned by the google.longrunning.Operation.metadata field.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaUpdateSchemaMetadata`
 
 - Metadata for UpdateSchema LRO.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaUpdateSessionRequest`
 
 - Request for UpdateSession method.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaUpdateTargetSiteMetadata`
 
 - Metadata related to the progress of the SiteSearchEngineService.UpdateTargetSite operation. This will be returned by the google.longrunning.Operation.metadata field.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaUpdateUserAvailabilityRequest`
 
@@ -643,17 +652,17 @@ Message types referenced by the methods listed under `references/rest/discoverye
 ### `GoogleCloudDiscoveryengineV1alphaUserInfo`
 
 - Information of an end user.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaUserInfoPreciseLocation`
 
 - Precise location info with multiple representation options.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaUserLicense`
 
 - User License information assigned by the admin.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaUserStore`
 
@@ -705,119 +714,33 @@ Message types referenced by the methods listed under `references/rest/discoverye
 - Read-only data store component that contains data stores fields that may be used for filtering, it's the child of `CollectionComponent`.
 - Version: v1alpha
 
-### `GoogleCloudDiscoveryengineV1alphaWidgetConfigDataStoreUiConfig`
-
-- UI component configuration for data store.
-- Version: v1alpha
-
-### `GoogleCloudDiscoveryengineV1alphaWidgetConfigFacetField`
-
-- Facet fields that store the mapping of fields to end user widget appearance.
-- Version: v1alpha
-
-### Shape of `GoogleCloudDiscoveryengineV1alphaSearchRequest`
+### Shape of `GoogleCloudDiscoveryengineV1alphaSearchLinkPromotion`
 
 Generated from the Discovery schema (not in the official docs); values show each field type:
 
 ```json
 {
-  "boostSpec": "GoogleCloudDiscoveryengineV1alphaSearchRequestBoostSpec",
-  "branch": "string",
-  "canonicalFilter": "string",
-  "contentSearchSpec": "GoogleCloudDiscoveryengineV1alphaSearchRequestContentSearchSpec",
-  "crowdingSpecs": "array<GoogleCloudDiscoveryengineV1alphaSearchRequestCrowdingSpec>",
-  "customFineTuningSpec": "GoogleCloudDiscoveryengineV1alphaCustomFineTuningSpec",
-  "customRankingParams": "GoogleCloudDiscoveryengineV1alphaSearchRequestCustomRankingParams",
-  "dataStoreSpecs": "array<GoogleCloudDiscoveryengineV1alphaSearchRequestDataStoreSpec>",
-  "displaySpec": "GoogleCloudDiscoveryengineV1alphaSearchRequestDisplaySpec",
-  "embeddingSpec": "GoogleCloudDiscoveryengineV1alphaSearchRequestEmbeddingSpec",
-  "entity": "string",
-  "facetSpecs": "array<GoogleCloudDiscoveryengineV1alphaSearchRequestFacetSpec>",
-  "filter": "string",
-  "imageQuery": "GoogleCloudDiscoveryengineV1alphaSearchRequestImageQuery",
-  "languageCode": "string",
-  "naturalLanguageQueryUnderstandingSpec": "GoogleCloudDiscoveryengineV1alphaSearchRequestNaturalLanguageQueryUnderstandingSpec",
-  "numResultsPerDataStore": "integer (int32)",
-  "offset": "integer (int32)",
-  "oneBoxPageSize": "integer (int32)",
-  "orderBy": "string",
-  "pageCategories": "array<string>",
-  "pageSize": "integer (int32)",
-  "pageToken": "string",
-  "params": "map<string, any>",
-  "personalizationSpec": "GoogleCloudDiscoveryengineV1alphaSearchRequestPersonalizationSpec",
-  "query": "string",
-  "queryExpansionSpec": "GoogleCloudDiscoveryengineV1alphaSearchRequestQueryExpansionSpec",
-  "rankingExpression": "string",
-  "rankingExpressionBackend": "string enum",
-  "regionCode": "string",
-  "relevanceFilterSpec": "GoogleCloudDiscoveryengineV1alphaSearchRequestRelevanceFilterSpec",
-  "relevanceScoreSpec": "GoogleCloudDiscoveryengineV1alphaSearchRequestRelevanceScoreSpec",
-  "relevanceThreshold": "string enum",
-  "safeSearch": "boolean",
-  "searchAddonSpec": "GoogleCloudDiscoveryengineV1alphaSearchRequestSearchAddonSpec",
-  "searchAsYouTypeSpec": "GoogleCloudDiscoveryengineV1alphaSearchRequestSearchAsYouTypeSpec",
-  "servingConfig": "string",
-  "session": "string",
-  "sessionSpec": "GoogleCloudDiscoveryengineV1alphaSearchRequestSessionSpec",
-  "spellCorrectionSpec": "GoogleCloudDiscoveryengineV1alphaSearchRequestSpellCorrectionSpec",
-  "useLatestData": "boolean",
-  "userInfo": "GoogleCloudDiscoveryengineV1alphaUserInfo",
-  "userLabels": "map<string, string>",
-  "userPseudoId": "string"
+  "description": "string",
+  "document": "string",
+  "enabled": "boolean",
+  "imageUri": "string",
+  "title": "string",
+  "uri": "string"
 }
 ```
 
-### Example `GoogleCloudDiscoveryengineV1alphaSearchRequest` value
+### Example `GoogleCloudDiscoveryengineV1alphaSearchLinkPromotion` value
 
-Generated from the field types (not in the official docs): a JSON value that matches the table, with empty strings, `0` (`1` where the description allows only positive values), `false`, empty arrays and objects, and for an enum its first value other than `*_UNSPECIFIED` and deprecated values. int64 values are JSON strings, as in the Discovery `format`. It shows the JSON shape only; it is not a request to send as is (fill in the values the method needs, and omit output-only fields in requests). A required string field (`Required.` in its description) takes a placeholder in capitals named after the field, for example `RANK_BY_EMBEDDING`; replace it with your value.
+Generated from the field types (not in the official docs): a JSON value that matches the table, with empty strings, `0` (`1` where the description allows only positive values), `false`, empty arrays and objects (a nested object is left empty, so its required fields are not shown), and for an enum its first value other than `*_UNSPECIFIED` and deprecated values. int64 values are JSON strings, as in the Discovery `format`. It shows the JSON shape only; it is not a request to send as is (fill in the values the method needs, and omit output-only fields in requests). A required string field (`Required.` in its description) takes a placeholder in capitals named after the field, for example `TITLE`; replace it with your value.
 
 ```json
 {
-  "boostSpec": {},
-  "branch": "",
-  "canonicalFilter": "",
-  "contentSearchSpec": {},
-  "crowdingSpecs": [],
-  "customFineTuningSpec": {},
-  "customRankingParams": {},
-  "dataStoreSpecs": [],
-  "displaySpec": {},
-  "embeddingSpec": {},
-  "entity": "",
-  "facetSpecs": [],
-  "filter": "",
-  "imageQuery": {},
-  "languageCode": "",
-  "naturalLanguageQueryUnderstandingSpec": {},
-  "numResultsPerDataStore": 0,
-  "offset": 0,
-  "oneBoxPageSize": 0,
-  "orderBy": "",
-  "pageCategories": [],
-  "pageSize": 0,
-  "pageToken": "",
-  "params": {},
-  "personalizationSpec": {},
-  "query": "",
-  "queryExpansionSpec": {},
-  "rankingExpression": "",
-  "rankingExpressionBackend": "RANK_BY_EMBEDDING",
-  "regionCode": "",
-  "relevanceFilterSpec": {},
-  "relevanceScoreSpec": {},
-  "relevanceThreshold": "LOWEST",
-  "safeSearch": false,
-  "searchAddonSpec": {},
-  "searchAsYouTypeSpec": {},
-  "servingConfig": "SERVING_CONFIG",
-  "session": "",
-  "sessionSpec": {},
-  "spellCorrectionSpec": {},
-  "useLatestData": false,
-  "userInfo": {},
-  "userLabels": {},
-  "userPseudoId": ""
+  "description": "",
+  "document": "",
+  "enabled": false,
+  "imageUri": "",
+  "title": "TITLE",
+  "uri": ""
 }
 ```
 
@@ -944,7 +867,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `maxSnippetCount` | integer (int32) | \[DEPRECATED\] This field is deprecated. To control snippet return, use `return_snippet` field. For backwards compatibility, we will return snippet if max_snippet_count > 0. REST JSON field name: `returnSnippet` (`return_snippet` in the description), `maxSnippetCount` (`max_snippet_count` in the description). |
+| `maxSnippetCount` | integer (int32) | \[DEPRECATED\] This field is deprecated. To control snippet return, use `return_snippet` field. For backwards compatibility, we will return snippet if max_snippet_count > 0. REST JSON field name of the replacement (a separate field with its own type; see its row): `returnSnippet` (`return_snippet` in the description). |
 | `referenceOnly` | boolean | \[DEPRECATED\] This field is deprecated and will have no affect on the snippet. |
 | `returnSnippet` | boolean | If `true`, then return snippet. If no snippet can be generated, we return "No snippet is available for this page." A `snippet_status` with `SUCCESS` or `NO_SNIPPET_AVAILABLE` will also be returned. |
 
@@ -1058,7 +981,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `allowedFieldNames` | `array<string>` | Optional. Allowlist of fields that can be used for natural language filter extraction. By default, if this is unspecified, all indexable fields are eligible for natural language filter extraction (but are not guaranteed to be used). If any fields are specified in allowed_field_names, only the fields that are both marked as indexable in the schema and specified in the allowlist will be eligible for natural language filter extraction. Note: for multi-datastore search, this is not yet supported, and will be ignored. |
 | `extractedFilterBehavior` | string enum | Optional. Controls behavior of how extracted filters are applied to the search. The default behavior depends on the request. For single datastore structured search, the default is `HARD_FILTER`. For multi-datastore search, the default behavior is `SOFT_BOOST`. Location-based filters are always applied as hard filters, and the `SOFT_BOOST` setting will not affect them. This field is only used if SearchRequest.NaturalLanguageQueryUnderstandingSpec.FilterExtractionCondition is set to FilterExtractionCondition.ENABLED. Values: `EXTRACTED_FILTER_BEHAVIOR_UNSPECIFIED`, `HARD_FILTER`, `SOFT_BOOST`. |
-| `filterExtractionCondition` | string enum | The condition under which filter extraction should occur. Server behavior defaults to `DISABLED`. Values: `CONDITION_UNSPECIFIED`, `DISABLED`, `ENABLED`. |
+| `filterExtractionCondition` | string enum | The condition under which filter extraction should occur. Server behavior defaults to `DISABLED`. Values: `CONDITION_UNSPECIFIED`, `DISABLED`, `ENABLED`. `CONDITION_UNSPECIFIED` defaults to `DISABLED`. |
 | `geoSearchQueryDetectionFieldNames` | `array<string>` | Field names used for location-based filtering, where geolocation filters are detected in natural language search queries. Only valid when the FilterExtractionCondition is set to `ENABLED`. |
 
 ### `GoogleCloudDiscoveryengineV1alphaSearchRequestPersonalizationSpec` fields
@@ -1141,7 +1064,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `geoSearchDebugInfo` | `array<GoogleCloudDiscoveryengineV1alphaSearchResponseGeoSearchDebugInfo>` | — |
 | `guidedSearchResult` | GoogleCloudDiscoveryengineV1alphaSearchResponseGuidedSearchResult | Guided search result. |
 | `naturalLanguageQueryUnderstandingInfo` | GoogleCloudDiscoveryengineV1alphaSearchResponseNaturalLanguageQueryUnderstandingInfo | Output only. Natural language query understanding information for the returned results. |
-| `nextPageToken` | string | A token that can be sent as SearchRequest.page_token to retrieve the next page. If this field is omitted, there are no subsequent pages. |
+| `nextPageToken` | string | A token that can be sent as SearchRequest.page_token to retrieve the next page. If this field is omitted, there are no subsequent pages. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
 | `oneBoxResults` | `array<GoogleCloudDiscoveryengineV1alphaSearchResponseOneBoxResult>` | A list of One Box results. There can be multiple One Box results of different types. |
 | `queryExpansionInfo` | GoogleCloudDiscoveryengineV1alphaSearchResponseQueryExpansionInfo | Query expansion information for the returned results. |
 | `redirectUri` | string | The URI of a customer-defined redirect page. If redirect action is triggered, no search is performed, and only redirect_uri and attribution_token are set in the response. |
@@ -1489,7 +1412,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `crawlRate` | integer (int32) | Optional. The crawl QPS set by the user. It is not guaranteed that Vertex crawl bot will crawl at this QPS. If the crawl rate is too high, the real QPS may be lower than the value set by the user to avoid overloading the user's website. |
 | `crawlRateScope` | string | Required. The scope of the crawl rate that the user wants to config. Currently, only domain and host name are supported. A domain name example: `example.com`. A host name example: `www.example.com`. Please do not include `/` in the domain or host name. |
 | `crawlType` | string enum | Optional. Whether it's the crawl rate of user-triggered or auto-refresh. Values: `CRAWL_TYPE_UNSPECIFIED`, `USER_TRIGGERED`, `AUTO_REFRESH`. |
-| `mode` | string enum | Optional. Whether the rate is explicitly set by users, or set by vertex AI. Values: `MODE_UNSPECIFIED`, `AUTOMATIC`, `EXPLICIT`. |
+| `mode` | string enum | Optional. Whether the rate is explicitly set by users, or set by vertex AI. Values: `MODE_UNSPECIFIED`, `AUTOMATIC`, `EXPLICIT`. `MODE_UNSPECIFIED` defaults to `AUTOMATIC`. |
 
 ### `GoogleCloudDiscoveryengineV1alphaSetDedicatedCrawlRateResponse` fields
 
@@ -1537,7 +1460,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `siteVerificationState` | string enum | Site verification state indicating the ownership and validity. Values: `SITE_VERIFICATION_STATE_UNSPECIFIED`, `VERIFIED`, `UNVERIFIED`, `EXEMPTED`. |
+| `siteVerificationState` | string enum | Site verification state indicating the ownership and validity. Values: `SITE_VERIFICATION_STATE_UNSPECIFIED`, `VERIFIED`, `UNVERIFIED`, `EXEMPTED`. `SITE_VERIFICATION_STATE_UNSPECIFIED` defaults to `VERIFIED`. |
 | `verifyTime` | string (google-datetime) | Latest site verification time. |
 
 ### `GoogleCloudDiscoveryengineV1alphaSitemap` fields
@@ -1684,7 +1607,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `exactMatch` | boolean | Immutable. If set to false, a uri_pattern is generated to include all pages whose address contains the provided_uri_pattern. If set to true, an uri_pattern is generated to try to be an exact match of the provided_uri_pattern or just the specific page if the provided_uri_pattern is a specific one. provided_uri_pattern is always normalized to generate the URI pattern to be used by the search engine. |
 | `failureReason` | GoogleCloudDiscoveryengineV1alphaTargetSiteFailureReason | Output only. Failure reason. |
 | `generatedUriPattern` | string | Output only. This is system-generated based on the provided_uri_pattern. |
-| `indexingStatus` | string enum | Output only. Indexing status. Values: `INDEXING_STATUS_UNSPECIFIED`, `PENDING`, `FAILED`, `SUCCEEDED`, `DELETING`, `CANCELLABLE`, `CANCELLED`. |
+| `indexingStatus` | string enum | Output only. Indexing status. Values: `INDEXING_STATUS_UNSPECIFIED`, `PENDING`, `FAILED`, `SUCCEEDED`, `DELETING`, `CANCELLABLE`, `CANCELLED`. `INDEXING_STATUS_UNSPECIFIED` defaults to `SUCCEEDED`. |
 | `name` | string | Output only. The fully qualified resource name of the target site. `projects/{project}/locations/{location}/collections/{collection}/dataStores/{data_store}/siteSearchEngine/targetSites/{target_site}` The `target_site_id` is system-generated. |
 | `providedUriPattern` | string | Required. Input only. The user provided URI pattern from which the `generated_uri_pattern` is generated. |
 | `rootDomainUri` | string | Output only. Root domain of the provided_uri_pattern. |
@@ -1818,7 +1741,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `observeTime` | string (google-datetime) | Optional. Deprecated: use `update_time` only. REST JSON field name: `updateTime` (`update_time` in the description). |
+| `observeTime` | string (google-datetime) | Optional. Deprecated: use `update_time` only. REST JSON field name of the replacement (a separate field with its own type; see its row): `updateTime` (`update_time` in the description). |
 | `state` | string enum | Optional. Whether the user can currently use the resource. Set by the caller on update. If unspecified, defaults to `ACTIVE`. Values: `STATE_UNSPECIFIED`, `ACTIVE`, `INACTIVE`. |
 | `updateTime` | string (google-datetime) | Output only. Timestamp when the most recent update to `state` was saved. |
 | `userPrincipal` | string | Required. Immutable. User principal (IdP subject for Workforce Identity, email for Google sign-in). |
@@ -1962,7 +1885,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `defaultWebGroundingToggleOff` | boolean | Output only. This field controls the default web grounding toggle for end users if `web_grounding_type` is set to `WEB_GROUNDING_TYPE_GOOGLE_SEARCH` or `WEB_GROUNDING_TYPE_ENTERPRISE_WEB_SEARCH`. By default, this field is set to false. If `web_grounding_type` is `WEB_GROUNDING_TYPE_GOOGLE_SEARCH` or `WEB_GROUNDING_TYPE_ENTERPRISE_WEB_SEARCH`, end users will have web grounding enabled by default on UI. If true, grounding toggle will be disabled by default on UI. End users can still enable web grounding in the UI if web grounding is enabled. |
 | `disableLocationContext` | boolean | Optional. Output only. Whether to disable user location context. |
-| `googleSearchGroundingEnabled` | boolean | Whether or not the Google search grounding toggle is shown. Deprecated. Use web_grounding_type instead. REST JSON field name: `webGroundingType` (`web_grounding_type` in the description). |
+| `googleSearchGroundingEnabled` | boolean | Whether or not the Google search grounding toggle is shown. Deprecated. Use web_grounding_type instead. REST JSON field name of the replacement (a separate field with its own type; see its row): `webGroundingType` (`web_grounding_type` in the description). |
 | `webGroundingType` | string enum | Optional. The type of web grounding to use. Values: `WEB_GROUNDING_TYPE_UNSPECIFIED`, `WEB_GROUNDING_TYPE_DISABLED`, `WEB_GROUNDING_TYPE_GOOGLE_SEARCH`, `WEB_GROUNDING_TYPE_ENTERPRISE_WEB_SEARCH`. |
 
 ### `GoogleCloudDiscoveryengineV1alphaWidgetConfigBatchAuthStatus` fields
@@ -2018,26 +1941,10 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `name` | string | The name of the data store. It should be data store resource name Format: `projects/{project}/locations/{location}/collections/{collection_id}/dataStores/{data_store_id}`. For APIs under WidgetService, such as WidgetService.LookupWidgetConfig, the project number and location part is erased in this field. |
 | `workspaceType` | string enum | Output only. Workspace Source Types for workspace data, retrieved from `DataStore.workspace_config.type`. Values: `TYPE_UNSPECIFIED`, `GOOGLE_DRIVE`, `GOOGLE_MAIL`, `GOOGLE_SITES`, `GOOGLE_CALENDAR`, `GOOGLE_CHAT`, `GOOGLE_GROUPS`, `GOOGLE_KEEP`, `GOOGLE_PEOPLE`, `GOOGLE_WORKSPACE`. |
 
-### `GoogleCloudDiscoveryengineV1alphaWidgetConfigDataStoreUiConfig` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `facetField` | `array<GoogleCloudDiscoveryengineV1alphaWidgetConfigFacetField>` | Facet fields that store the mapping of fields to end user widget appearance. |
-| `fieldsUiComponentsMap` | `map<string, GoogleCloudDiscoveryengineV1alphaWidgetConfigUIComponentField>` | The key is the UI component. Mock. Currently supported `title`, `thumbnail`, `url`, `custom1`, `custom2`, `custom3`. The value is the name of the field along with its device visibility. The 3 custom fields are optional and can be added or removed. `title`, `thumbnail`, `url` are required UI components that cannot be removed. |
-| `id` | string | Output only. the identifier of the data store, used for widget service. For now it refers to data_store_id, in the future we will migrate the field to encrypted data store name UUID. |
-| `name` | string | The name of the data store. It should be data store resource name Format: `projects/{project}/locations/{location}/collections/{collection_id}/dataStores/{data_store_id}`. For APIs under WidgetService, such as WidgetService.LookupWidgetConfig, the project number and location part is erased in this field. |
-
-### `GoogleCloudDiscoveryengineV1alphaWidgetConfigFacetField` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `displayName` | string | Optional. The field name that end users will see. |
-| `field` | string | Required. Registered field name. The format is `field.abc`. |
-
 ## Notes
 
-- Generated from the Discovery document(s) v1, v1alpha of `discoveryengine` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/discoveryengine.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, https://github.com/googleapis/google-api-python-client/tree/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents; revision v1 20261106, v1alpha 20261106); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (heading suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
-- Type names and versions: the `Version` line of a type names the Discovery document it was taken from. A type name carries the API version the type belongs to (for example `V1`, `V1alpha` or `V1beta`), and a Discovery document can also define types of other versions, so a `v1` document can contain a type whose name carries `V1beta`. A method uses the exact type name its request or response names in the REST reference; search this category's pages for that exact type name (README.md lists only the first and last type of each page), look it up in the official Discovery document of that version if it is not there, and do not assume that a type of another version applies to the method.
+- Generated from the Discovery document(s) v1, v1beta, v1alpha of `discoveryengine` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/discoveryengine.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/discoveryengine.v1.json, v1beta (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/discoveryengine.v1beta.json, v1alpha (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/discoveryengine.v1alpha.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Type names and versions: the `Version` line of a type names the Discovery document it was taken from. A type name carries the API version the type belongs to (for example `V1`, `V1alpha` or `V1beta`), and a Discovery document can also define types of other versions, so a `v1` document can contain a type whose name carries `V1beta`. A method uses the exact type name its request or response names in the REST reference; search this category's pages for that exact type name (README.md lists only the first and last type of each page), if it is not there, search the `schemas` of the pinned Discovery document that the referencing type came from (its `Version` line and the `Generated from` line) for the full `$ref` name, and do not assume that a type of another version applies to the method.
 - Deprecated enum values: a value marked "(deprecated)" in a Values list is marked deprecated in the Discovery document (its `enumDeprecated` entry, or an `enumDescriptions` entry that begins with "Deprecated"); where that entry reads "Deprecated: Use `X` instead.", the mark names `X`. Use the named replacement, or a value that is not deprecated, in new requests.
 - Source inconsistency: the `rankingExpression` descriptions say "`is_nan(signal)` -- returns 0 if signal is NaN, 1 otherwise.", while the custom ranking guide (https://docs.cloud.google.com/generative-ai-app-builder/docs/custom-ranking, see `custom-ranking.md`) says "`is_nan(expression)`: When the expression evaluates to being NaN, such as when a signal is missing for a document, `1` is returned. Otherwise, `0` is returned."; the two are opposite, and neither text says which is current, so check the return value with the API version you use before a formula relies on it (for example the `0.3 * is_nan(keyword_similarity_score)` term of the second formula example).
 - Source inconsistency: the `feedback` field of the `UserEvent` schemas is described as "optional except for the `add-feedback` event types", but the `eventType` description of the same schemas, which lists the allowed values, does not include `add-feedback`; the source proto has the same two comments (google/cloud/discoveryengine/v1beta/user_event.proto, googleapis commit 56eddd2, https://github.com/googleapis/googleapis/blob/56eddd2a45213efec86ad4a36246923b0b7a1a58/google/cloud/discoveryengine/v1beta/user_event.proto). Neither says whether `add-feedback` is accepted, so check it against the current user event documentation before you send or validate it.
@@ -2056,9 +1963,10 @@ Generated from the field types (not in the official docs): a JSON value that mat
 - Corrected from the Discovery document: the `corpusDataPath` and `queryDataPath` descriptions (`GcsTrainingInput`) give the data path format as `gs:///`, with the placeholders dropped; in google/cloud/discoveryengine/v1beta/search_tuning_service.proto (and the v1 and v1alpha files; googleapis commit 56eddd2, https://github.com/googleapis/googleapis/blob/56eddd2a45213efec86ad4a36246923b0b7a1a58/google/cloud/discoveryengine/v1beta/search_tuning_service.proto) both comments read "The data path format is `gs://<bucket_to_data>/<jsonl_file_name>`.", which this page shows.
 - Corrected from the Discovery document: the `trainDataPath` description (`GcsTrainingInput`) gives the format as `gs:///`; in google/cloud/discoveryengine/v1beta/search_tuning_service.proto (and the v1 and v1alpha files; googleapis commit 56eddd2, https://github.com/googleapis/googleapis/blob/56eddd2a45213efec86ad4a36246923b0b7a1a58/google/cloud/discoveryengine/v1beta/search_tuning_service.proto) the comment reads "`gs://<bucket_to_data>/<tsv_file_name>`", which this page shows.
 - Corrected from the Discovery document: the `corpusDataPath` example line reads `{"_id": "doc1", title: "relevant doc", "text": "relevant text"}`, with the key `title` unquoted (the source proto comment is the same); a JSONL line must be valid JSON, where object keys are strings in double quotes, so this page quotes it.
-- Deprecated: `GoogleCloudDiscoveryengineV1alphaSearchRequestContentSearchSpecSnippetSpec.maxSnippetCount` (v1, v1beta, v1alpha) (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "To control snippet return, use `return_snippet` field." REST JSON field name: `returnSnippet` (`return_snippet` in the description), `maxSnippetCount` (`max_snippet_count` in the description).
+- A field typed `string (byte)` holds binary data as a base64-encoded string in REST JSON: encode the bytes before sending them, and decode a returned value. Source inconsistency on the alphabet: the Discovery format reference (https://developers.google.com/discovery/v1/type-format, retrieved 2026-11-24) says "A padded, base64-encoded string of bytes, encoded with a URL and filename safe alphabet", while the ProtoJSON format (https://protobuf.dev/programming-guides/json/, retrieved 2026-11-24) says "standard base64 encoding with paddings" and "Either standard or URL-safe base64 encoding with/without paddings are accepted". Neither page is specific to this API, so which alphabet it returns is not confirmed; a decoder should accept both.
+- Deprecated: `GoogleCloudDiscoveryengineV1alphaSearchRequestContentSearchSpecSnippetSpec.maxSnippetCount` (v1, v1beta, v1alpha) (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "To control snippet return, use `return_snippet` field." REST JSON field name of the replacement (a separate field with its own type; see its row): `returnSnippet` (`return_snippet` in the description).
 - Deprecated: `GoogleCloudDiscoveryengineV1alphaSearchRequestContentSearchSpecSnippetSpec.referenceOnly` (v1, v1beta, v1alpha) (`deprecated: true` in the Discovery document and its description). The Discovery document states no replacement.
-- Deprecated: `GoogleCloudDiscoveryengineV1alphaUserAvailability.observeTime` (v1alpha) (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: use `update_time` only." REST JSON field name: `updateTime` (`update_time` in the description).
+- Deprecated: `GoogleCloudDiscoveryengineV1alphaUserAvailability.observeTime` (v1alpha) (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: use `update_time` only." REST JSON field name of the replacement (a separate field with its own type; see its row): `updateTime` (`update_time` in the description).
 - Deprecated: `GoogleCloudDiscoveryengineV1alphaWidgetConfig.allowPublicAccess` (v1alpha) (`deprecated: true` in the Discovery document). The Discovery document states no replacement.
 - Deprecated: `GoogleCloudDiscoveryengineV1alphaWidgetConfig.allowlistedDomains` (v1alpha) (`deprecated: true` in the Discovery document). The Discovery document states no replacement.
 - Deprecated: `GoogleCloudDiscoveryengineV1alphaWidgetConfig.contentSearchSpec` (v1alpha) (`deprecated: true` in the Discovery document). The Discovery document states no replacement.
@@ -2075,8 +1983,8 @@ Generated from the field types (not in the official docs): a JSON value that mat
 - Deprecated: `GoogleCloudDiscoveryengineV1alphaWidgetConfig.facetField` (v1alpha) (`deprecated: true` in the Discovery document). The Discovery document states no replacement.
 - Deprecated: `GoogleCloudDiscoveryengineV1alphaWidgetConfig.fieldsUiComponentsMap` (v1alpha) (`deprecated: true` in the Discovery document). The Discovery document states no replacement.
 - Deprecated: `GoogleCloudDiscoveryengineV1alphaWidgetConfig.resultDisplayType` (v1alpha) (`deprecated: true` in the Discovery document). The Discovery document states no replacement.
-- Deprecated: `GoogleCloudDiscoveryengineV1alphaWidgetConfigAssistantSettings.googleSearchGroundingEnabled` (v1alpha) (`deprecated: true` in the Discovery document). Replacement or status stated in the description: "Use web_grounding_type instead." REST JSON field name: `webGroundingType` (`web_grounding_type` in the description).
-- Source: https://discoveryengine.googleapis.com/$discovery/rest?version=v1, https://discoveryengine.googleapis.com/$discovery/rest?version=v1alpha (https://developers.google.com/discovery)
+- Deprecated: `GoogleCloudDiscoveryengineV1alphaWidgetConfigAssistantSettings.googleSearchGroundingEnabled` (v1alpha) (`deprecated: true` in the Discovery document). Replacement or status stated in the description: "Use web_grounding_type instead." REST JSON field name of the replacement (a separate field with its own type; see its row): `webGroundingType` (`web_grounding_type` in the description).
+- Source: https://discoveryengine.googleapis.com/$discovery/rest?version=v1, https://discoveryengine.googleapis.com/$discovery/rest?version=v1beta, https://discoveryengine.googleapis.com/$discovery/rest?version=v1alpha (https://developers.google.com/discovery)
 
 ## Related
 
