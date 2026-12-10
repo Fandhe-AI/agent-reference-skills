@@ -94,12 +94,12 @@ curl -s "https://api.cloudflare.com/client/v4/accounts/{account_id}/builds/worke
 
 ## Options / Props
 
-API token permissions (must be a **user-scoped** token; account-scoped tokens return "Invalid token"):
+API token permissions (the Builds API requires requests to act on behalf of a Cloudflare user: use a **user-owned API token** created from **My Profile** > **API Tokens**; select _Account_ for each permission and include the account that owns your Worker. An account-owned API token does not represent a user, so the Builds API returns `Invalid token` even if it has the required account permissions):
 
 | Permission | Access level | Why you need it |
 | --- | --- | --- |
 | Workers Builds Configuration | Edit | Manage build settings and Previews, and work with builds |
-| Workers Scripts | Read | Only needed to get your Worker tag |
+| Workers Scripts | Read | Needed to get your Worker tag and to list Worker deployments |
 
 Top-level request fields:
 
@@ -140,6 +140,39 @@ Preview fields (list Previews):
 - `environment_variables` are build-time only.
 - Start a production build without pushing: create a Deploy Hook for the production branch and POST to its URL. Builds older than 90 days are not returned; logs are retained 90 days.
 - List Previews: `GET /builds/workers/{worker_tag}/previews` (jq filter `.result[] | {preview_id, branch, auto_build, auto_delete}`); single Preview at `/previews/{preview_id}`; list a Preview's builds with GET on `/previews/{preview_id}/builds`.
+- The `GET /builds/workers/{worker_tag}` response includes plain build variable values but omits secret values. If you use these settings to connect another Worker, supply the secret values separately and meet the connection prerequisites (repository authorization and a valid build token UUID).
+- `cf` CLI: update an existing Builds configuration with `cf builds workers edit <worker>` (first look up the Worker tag with `cf workers get my-worker | jq -er '.id'` and `cf builds workers get "$worker_tag"`). The flags below are checked against the published `cf` 1.0.0 `dist/_meta/commands.json` (for example `--production-settings-build-command`, `--production-settings-environment-variables`, `--previews-base-config-*`).
+
+```sh
+cf builds workers edit "$worker_tag" \
+  --production-settings-build-command 'npm run build' \
+  --production-settings-environment-variables '{"BUILD_FLAG":{"value":"production","is_secret":false}}'
+```
+
+- Find the commit for a deployed version: the latest successful build in List builds does not always match the version serving live traffic (after a rollback or during a gradual deployment). Read the active deployment's `version_id` and `percentage` values (`GET /accounts/{account_id}/workers/scripts/{script_name}/deployments`, `.result.deployments[0].versions`), then look up builds with `GET /accounts/{account_id}/builds/builds?version_ids={version_ids}` (up to 20 comma-separated version UUIDs; `.result.builds` is keyed by `version_id`). A live version with no build record (uploaded directly with Wrangler, or built past the 90-day Builds retention limit) is recorded as `commit unknown`; a missing build record does not mean a different commit is serving traffic.
+
+```bash
+LIVE_VERSIONS=$(curl -s "https://api.cloudflare.com/client/v4/accounts/{account_id}/workers/scripts/{script_name}/deployments" \
+  --header "Authorization: Bearer <API_TOKEN>" \
+  | jq '.result.deployments[0].versions')
+
+VERSION_IDS=$(echo "$LIVE_VERSIONS" | jq -r '[.[].version_id] | join(",")')
+
+BUILDS=$(curl -s "https://api.cloudflare.com/client/v4/accounts/{account_id}/builds/builds?version_ids=$VERSION_IDS" \
+  --header "Authorization: Bearer <API_TOKEN>" \
+  | jq '.result.builds')
+
+jq -n --argjson versions "$LIVE_VERSIONS" --argjson builds "$BUILDS" '
+  $versions[] | {
+    version_id,
+    percentage,
+    build_uuid: ($builds[.version_id].build_uuid // null),
+    commit_hash: ($builds[.version_id].build_trigger_metadata.commit_hash // "commit unknown")
+  }'
+```
+
+- The same lookup with `cf`: `cf workers deployments list --worker <SCRIPT_NAME> | jq '.deployments[0].versions'` and `cf builds versions get --version-ids "$VERSION_IDS" | jq '.builds'` (`cf` unwraps the API `result` envelope on stdout; both commands and their flags exist in `cf` 1.0.0).
+- Source: https://developers.cloudflare.com/workers/ci-cd/builds/api-reference/ (cloudflare-docs production `e254aca`, fetched 2026-12-10)
 
 ## Related
 

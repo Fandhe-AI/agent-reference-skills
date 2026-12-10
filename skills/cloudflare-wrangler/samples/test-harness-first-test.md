@@ -1,5 +1,5 @@
 ---
-source: https://developers.cloudflare.com/workers/testing/test-harness/get-started/
+source: https://developers.cloudflare.com/workers/testing/test-server/get-started/
 ---
 
 # createTestHarness First Test

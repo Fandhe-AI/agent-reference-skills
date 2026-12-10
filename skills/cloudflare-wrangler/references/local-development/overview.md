@@ -48,10 +48,10 @@ remote = true
 By default, `wrangler dev` / `vite dev` (with the Vite plugin) means:
 
 - Your Worker code runs on your local machine.
-- All resources your Worker is bound to in your Wrangler configuration are simulated locally.
+- Bindings in your Wrangler configuration use local resources where supported.
 - The local `workerd` runtime runs with `TZ=UTC` so that `Date` and `Intl` APIs observe UTC, matching production regardless of your machine's timezone.
 
-Bindings use the same API calls (such as `env.MY_KV.put()`) as in a deployed environment. Local resources are initially empty (see `local-data.md`). Bindings connect to local simulations except AI bindings (AI models always run remotely). `wrangler dev --local` temporarily disables all remote bindings.
+Bindings use the same API calls (such as `env.MY_KV.put()`) as in a deployed environment. Local resources are initially empty (see `local-data.md`). Bindings connect to local simulations where supported. Bindings with no local simulation (Workers AI, Vectorize, Media Transformations, and mTLS) require a remote binding connection (see `bindings-per-env.md`). `wrangler dev --local` disables all remote binding connections: bindings without local support do not work in this mode, and the flag does not block outbound network requests from your Worker. Use it when you are offline or not logged in and your configuration would otherwise connect to a remote binding; without it, Wrangler can exit before starting the local server with `Failed to start the remote proxy session`.
 
 ### Remote bindings
 
@@ -110,7 +110,7 @@ Running `wrangler dev -e staging` (or `CLOUDFLARE_ENV=staging vite dev`) runs th
 
 These bindings are recommended to have `remote: true` (they rely on Cloudflare's network or have complex backends not fully simulated locally).
 
-Browser Run (the official text says there is no current local simulation; see Notes for the conflict with the bindings matrix):
+Browser Run (the official text says there is no current local simulation; superseded: Browser Run now runs against local Chrome by default, see Notes):
 
 ```jsonc
 {
@@ -205,6 +205,8 @@ remote = true
 
 If `remote: true` is not specified for Browser Run, Vectorize, mTLS, or Images, Cloudflare **will issue a warning**. If a Workers AI binding has `remote` set to `false`, Cloudflare will **produce an error**. If the property is omitted, Cloudflare connects to the remote resource and issues a warning to add the property.
 
+Updated (see Notes): Wrangler also rejects `remote: false` for Media Transformations, Vectorize, and mTLS (in addition to Workers AI), and Browser Run now has a local Chrome simulation by default.
+
 Dispatch Namespaces (Workers for Platforms) — run the dynamic dispatch Worker locally while connecting to the remote dispatch namespace:
 
 ```jsonc
@@ -228,7 +230,7 @@ remote = true
 
 #### Unsupported remote bindings
 
-These always use local simulations or local values. Specifying `remote: true` for them **issues an error**. See `bindings-per-env.md`.
+These always use local simulations or local values. Wrangler ignores `remote: true` on these bindings and usually warns about an unexpected field; Version Metadata ignores it without a warning, and Queues does not warn either and continues routing to the local queue. See `bindings-per-env.md`.
 
 - **Durable Objects**: always run locally for now (may be supported in the future).
 - **Workflows**: only run locally for now.
@@ -236,7 +238,8 @@ These always use local simulations or local values. Specifying `remote: true` fo
 - **Secrets**: expected to differ locally; use `.dev.vars`.
 - **Static Assets**: always served from local disk.
 - **Version Metadata**: not applicable or accurate for locally running code.
-- **Hyperdrive**: being worked on, currently unsupported.
+- **Containers**: container instances run locally through your local Docker-compatible engine and do not support remote binding connections.
+- **Queues**: producer bindings send messages to the local queue, even if you set `remote: true`.
 - **Rate Limiting**: local sessions should not share or affect deployed rate limits.
 
 For use-cases needing these remotely, open a feature request in the `workers-sdk` repository.
@@ -268,7 +271,7 @@ export CLOUDFLARE_ACCESS_CLIENT_SECRET=<CLIENT_SECRET>
 
 ### Remote bindings API
 
-Wrangler exposes programmatic utilities for tooling authors using Miniflare:
+The official local development page now only links to the Remote bindings proxy API in the Wrangler API reference (see `../commands/api.md`). Wrangler exposes programmatic utilities for tooling authors using Miniflare:
 
 - `startRemoteProxySession`: starts a proxy session for a set of bindings; accepts options including an `auth` option with your Cloudflare account ID and API token. Returns `ready` (`Promise<void>`), `dispose` (`() => Promise<void>`), `updateBindings` (`(bindings: StartDevWorkerInput['bindings']) => Promise<void>`), `remoteProxyConnectionString`.
 - `unstable_convertConfigBindingsToStartWorkerBindings`: converts the bindings in an `Unstable_Config` (from `unstable_readConfig`) into a structure passable to `startRemoteProxySession`. This conversion is temporary.
@@ -344,6 +347,30 @@ All Worker code is uploaded to a temporary preview environment on Cloudflare, an
 - Billing: remote binding operations incur standard operational costs (KV operations, R2 storage/operations, AI requests, D1 usage).
 - Network latency applies to remote bindings.
 - The doc's API heading anchors reference `experimental_maybeStartOrUpdateProxySession` / `maybeStartOrUpdateRemoteProxySession` inconsistently; the example imports `maybeStartOrUpdateRemoteProxySession` from `wrangler`.
+- Inbound TCP and gRPC (Local development page, `connect` listener): to receive raw TCP connections locally, export a `connect()` handler and configure a TCP listener in the Wrangler configuration. Exporting the handler alone does not create a listener; the port comes from this configuration. Connect TCP or gRPC clients to `localhost:8788`:
+
+```jsonc
+{
+	"connect": [{ "protocol": "tcp", "port": 8788 }],
+}
+```
+
+- Browser Run (updated): by default, local development runs Puppeteer, Playwright, Chrome DevTools Protocol (CDP), and `.quickAction()` calls against local Chrome with limited feature support (https://developers.cloudflare.com/browser-run/faq/#does-local-development-support-all-browser-run-features). Use a remote binding to access Cloudflare's managed Browser Run service. This supersedes the earlier statement in this page that Browser Run has no local simulation.
+- Media Transformations has no local simulation: use `remote: true` to transform videos while your Worker runs locally.
+
+```jsonc
+{
+	"media": {
+		"binding": "MEDIA",
+		"remote": true
+	}
+}
+```
+
+- Remote-binding defaults: Workers AI and Media Transformations use remote resources by default; if you omit `remote`, Wrangler warns, and `remote: true` suppresses the warning. Vectorize and mTLS require `remote: true` to connect (omitting it warns and does not connect). Wrangler rejects `remote: false` for Workers AI, Media Transformations, Vectorize, and mTLS because none have a local simulation (Images does have one). Browser Run, Vectorize, mTLS, and Images: `remote: true` is recommended.
+- Hyperdrive: set `remote: true` to use your deployed Hyperdrive configuration while your Worker runs locally; to connect directly to a database instead, configure `localConnectionString` without `remote: true`.
+- For automated tests that must run completely offline without Cloudflare credentials or remote usage charges, see "Offline and local binding support" in `../vitest-integration/vitest-overview.md`.
+- Source: https://developers.cloudflare.com/workers/local-development/ (cloudflare-docs production `e254aca`, fetched 2026-12-10)
 
 ## Related
 

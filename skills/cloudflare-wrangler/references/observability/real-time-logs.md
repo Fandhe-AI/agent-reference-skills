@@ -50,6 +50,13 @@ npx wrangler tail | jq .event.request.url
 - A maximum of 10 clients can view a Worker's logs at one time (dashboard sessions and `wrangler tail` calls combined).
 - With `wrangler tail` and WebSocket event handlers, `console.log` statements inside those handlers are hidden until the WebSocket client closes the connection, then all messages flush at once.
 - To send logs to a third party use Workers Logpush or Tail Workers.
+- `cf observability tail`: stream live Worker log events with the Cloudflare CLI from any directory (no Wrangler project needed). It streams events from Workers Logs, so configure `observability.enabled = true` and deploy first; in contrast, `wrangler tail` streams directly from an active session without Workers Logs. Output is newline-delimited JSON; narrow events with `--filters`. Each user can run one live tail per Worker and one account-wide live tail (`--all` or `--filters` alone). `cf` 1.0.0's `observability tail` declares `--worker`, `--all`, and `--filters` (checked in `commands.json`); the official page also mentions `--zone`, which is not in that file.
+
+```sh
+cf observability tail --worker <WORKER_NAME>
+cf observability tail --worker <WORKER_NAME> --filters '{"filterCombination":"and","filters":[{"key":"$metadata.level","type":"string","operation":"eq","value":"error"}]}'
+```
+- Source: https://developers.cloudflare.com/workers/observability/logs/real-time-logs/ (cloudflare-docs production `e254aca`, fetched 2026-12-10)
 
 ## Related
 

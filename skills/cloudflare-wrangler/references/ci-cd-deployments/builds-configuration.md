@@ -71,7 +71,7 @@ Preview command examples:
 | --- | --- |
 | `yarn exec wrangler preview` | Customize the package manager used to run Wrangler. |
 | `npx wrangler preview --env staging` | Preview for a Wrangler environment Worker. |
-| `npx cf previews deploy` | Deploy a Preview with the `cf` CLI. Use `cf` 1.0.0-beta.18 or later; earlier versions do not report Preview URLs to Workers Builds, so pull request comments show **No Preview URL**. |
+| `npx cf previews deploy` | Deploy a Preview for a project that uses `cloudflare.config.ts`. Use `cf` 1.0 or later; if a pull request comment shows **No Preview URL**, see the Workers Builds troubleshooting page. |
 
 Default variables injected (can be overridden):
 
@@ -115,7 +115,10 @@ Build cache — frameworks:
 - API token: only user tokens are supported (account-owned tokens "coming soon"). **Create new token** grants: Account: Account Settings (read), Workers Scripts (edit), Workers KV Storage (edit), Workers R2 Storage (edit); Zone: Workers Routes (edit) for all zones; User: User Details (read), Memberships (read). Use the same token across all uploads/deployments of a Worker.
 - Build cache: enable at **Settings** > **Build** > **Build cache** > **Enable**; **Clear Cache** there too. Package manager and framework are auto-detected from `package.json`. A non-default pnpm store directory is not cached. Retention: purged 7 days after last read (unread artifacts 7 days after creation). Storage: 10 GB per project; least recently read artifacts are deleted first.
 - Framework setup guides are in the Workers framework guides (automatic configuration, React + Vite, Astro, Next.js, SvelteKit, Hono, etc.); see the official docs.
-- Source: https://developers.cloudflare.com/workers/ci-cd/builds/configuration/ (cloudflare-docs production `34d908a`, fetched 2026-11-14)
+- Sources of truth: Workers Builds stores your Git connection and CI settings (repository connection, production branch and preview triggers, build watch paths, build command, deploy command, Preview command, root directory, build caching, build API token, and build-time variables and secrets); neither Wrangler configuration nor `cloudflare.config.ts` stores them. Manage them in the dashboard (**Settings** > **Build**), with `cf` (`cf builds workers get` / `edit`), or with the Builds API. Worker runtime and deployment configuration (name, entry point, compatibility date and flags, bindings, routes, custom domains, Cron Triggers, runtime variables, static assets) comes from your repository's Wrangler configuration or `cloudflare.config.ts`. Workers Builds does not use `build.command` as its CI build command; `wrangler deploy` still runs `build.command` if configured, so configuring both can build twice.
+- Build-time vs runtime variables: **Build variables and secrets** are passed to your build, deploy, and Preview commands in CI (`$MY_VAR` or `process.env.MY_VAR`, for example `NODE_OPTIONS`, `VITE_*`, `NEXT_PUBLIC_*`) and are not available to the deployed Worker; runtime variables and secrets come from `vars` / `worker.env` (or the dashboard under **Settings** > **Variables and Secrets**) and are read as `env.MY_VAR`. Setting a value in one place does not set it in the other; if both need the same value, configure both. Declaring a runtime variable does not make it available to Workers Builds commands.
+- Configure the Node.js heap: add `NODE_OPTIONS` = `--max-old-space-size=4096` under **Settings** > **Build** > **Build variables and secrets** to set a 4 GiB heap ceiling without increasing the build machine's memory (this does not change your Worker's runtime memory limit).
+- Source: https://developers.cloudflare.com/workers/ci-cd/builds/configuration/ (cloudflare-docs production `e254aca`, fetched 2026-12-10)
 
 ## Related
 

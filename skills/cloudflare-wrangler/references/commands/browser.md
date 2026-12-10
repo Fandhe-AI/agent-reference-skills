@@ -60,6 +60,8 @@ View a live browser session
 
 - Each command also accepts the global flags; see the global flags page.
 - Browser Run product behavior (Puppeteer / Playwright / binding API) is outside this skill; the Browser binding belongs to the cloudflare-workers skill.
+- `cf` CLI: the official page now has a Cloudflare CLI (`cf`) tab with `cf browser-run devtools` (remote browser sessions, targets, Live View URLs), `quick-action`, `crawl`, `script`, and `recording`. `cf browser-run` commands call the Cloudflare API directly and do not support `--local`. In `cf`, `--keep-alive` takes milliseconds (for example `300000` for five minutes), and `devtools browser create` and `devtools browser live-view create` return JSON output with URLs rather than opening a browser tab. The `cf` command tables are generated on the official site and are not transcribed here.
+- Source: https://developers.cloudflare.com/workers/wrangler/commands/browser/ (cloudflare-docs production `e254aca`, fetched 2026-12-10)
 
 ## Related
 

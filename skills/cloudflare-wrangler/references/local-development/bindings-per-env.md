@@ -8,7 +8,7 @@ Matrix of which bindings support local simulations, remote binding connections, 
 
 ## Signature / Usage
 
-Local development (`wrangler dev` and the Cloudflare Vite plugin): Worker code always executes locally; bindings use local simulations by default, with per-binding remote connections available.
+Local development (`wrangler dev` and the Cloudflare Vite plugin): Worker code always executes locally; bindings use local resources by default where supported, with per-binding remote connections available.
 
 Snippet taken from https://developers.cloudflare.com/workers/local-development/#example-configuration (the matrix page itself has no code example).
 
@@ -28,28 +28,41 @@ Snippet taken from https://developers.cloudflare.com/workers/local-development/#
 }
 ```
 
-| Binding | Local simulations | Remote binding connections |
+| Binding | Local support | Remote binding connections |
 | --- | --- | --- |
 | **AI** | ❌ | ✅ |
 | **Assets** | ✅ | ❌ |
 | **Analytics Engine** | ✅ | ✅ |
-| **Browser Run** | ✅ | ✅ |
+| **Browser Run** | ✅ <sup>2</sup> | ✅ |
 | **D1** | ✅ | ✅ |
 | **Durable Objects** | ✅ | ❌ <sup>1</sup> |
 | **Containers** | ✅ | ❌ |
-| **Email Bindings** | ✅ | ✅ |
+| **Email Bindings** | ✅ <sup>3</sup> | ✅ |
 | **Flagship** | ✅ | ✅ |
-| **Hyperdrive** | ✅ | ❌ |
-| **Images** | ✅ | ✅ |
+| **Hyperdrive** | ✅ <sup>5</sup> | ✅ |
+| **Images** | ✅ <sup>4</sup> | ✅ |
 | **KV** | ✅ | ✅ |
 | **Media Transformations** | ❌ | ✅ |
 | **mTLS** | ❌ | ✅ |
-| **Queues** | ✅ | ✅ |
+| **Queues** | ✅ | ❌ <sup>6</sup> |
 | **R2** | ✅ | ✅ |
 | **Rate Limiting** | ✅ | ❌ |
 | **Service Bindings (multiple Workers)** | ✅ | ✅ |
+| **Stream** | ✅ <sup>7</sup> | ✅ |
 | **Vectorize** | ❌ | ✅ |
-| **Workflows** | ✅ | ❌ |
+| **Workflows** | ✅ | ❌ <sup>1</sup> |
+
+Footnotes (from the official page; numbering follows the page's footnote order, where the markers in the table above are rendered as plain superscripts):
+
+1. For Durable Objects and Workflows, see "Using remote resources with Durable Objects and Workflows" in `overview.md`.
+2. Local development runs Puppeteer, Playwright, CDP, and `.quickAction()` calls against local Chrome with limited feature support. Wrangler downloads Chrome on first use if it is not already cached. Set `remote: true` to use Cloudflare's managed Browser Run service.
+3. Local simulation logs outgoing emails and saves message content and attachments to local files without delivering them.
+4. Local simulation supports image metadata and a subset of transformations. Set `remote: true` for the full Images API.
+5. Set `localConnectionString` to connect directly to a database without Hyperdrive. Set `remote: true` to use your deployed configuration.
+6. `remote: true` does not make Queue producer bindings send to deployed queues in local development. Messages stay in the local Queues environment.
+7. Local simulation stores videos without transcoding them and does not support `createDirectUpload()`.
+
+For automated tests that need to run offline without Cloudflare credentials, see "Offline and local binding support" in `../vitest-integration/vitest-overview.md`.
 
 ### Remote development
 
@@ -75,6 +88,7 @@ Supported only in `wrangler dev --remote` — there is no Vite plugin equivalent
 | **R2** | ✅ |
 | **Rate Limiting** | ✅ |
 | **Service Bindings (multiple Workers)** | ✅ |
+| **Stream** | ✅ |
 | **Vectorize** | ✅ |
 | **Workflows** | ❌ |
 
@@ -82,6 +96,8 @@ Supported only in `wrangler dev --remote` — there is no Vite plugin equivalent
 
 - Browser Run conflict inside the official docs: this matrix marks Browser Run as supporting local simulations, but the local development guide (https://developers.cloudflare.com/workers/local-development/, see [overview.md](./overview.md)) states "There is no current local simulation for Browser Run". The twins carry no dates, so which is newer cannot be determined. Practical rule: set `remote: true` on the `browser` binding for real headless-browser behavior; without it Wrangler issues a warning.
 - Footnote 1 (the source table links the marker to a page-level footnote; rendered here as a plain superscript): for Durable Objects and Workflows, see "Using remote resources with Durable Objects and Workflows" in `overview.md` for recommended workarounds.
+- Updated against the 2026-12-10 revision: the "Local simulations" column is now "Local support"; Browser Run, Email Bindings, Hyperdrive, Images, and Stream carry footnotes; Hyperdrive supports remote binding connections; Queues remote binding connections are marked unsupported (footnote 6); Stream is a new row; Workflows share footnote 1 with Durable Objects. This supersedes the earlier Browser Run conflict note above.
+- Source: https://developers.cloudflare.com/workers/local-development/bindings-per-env/ (cloudflare-docs production `e254aca`, fetched 2026-12-10)
 
 ## Related
 

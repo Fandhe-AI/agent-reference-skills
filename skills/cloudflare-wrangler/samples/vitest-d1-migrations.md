@@ -41,7 +41,7 @@ applyD1Migrations(db: D1Database, migrations: D1Migration[], migrationTableName?
 ## Notes
 
 - The docs do not show the body of `test/apply-migrations.ts`; refer to the D1 recipe in the `workers-sdk` repository (`fixtures/vitest-plugin-examples/d1`) rather than guessing it.
-- Docs inconsistency: the prose says `readD1Migrations` is exported from `@cloudflare/vitest-plugin/config`, but the example imports it from `@cloudflare/vitest-plugin`.
+- Import `readD1Migrations` from `@cloudflare/vitest-plugin` (the package root); the earlier official prose that named a `/config` subpath was corrected in the 2026-12-10 revision.
 - `applyD1Migrations` applies only un-applied migrations and records state in the `d1_migrations` table by default.
 - For `createTestHarness()` the equivalent is `worker.applyD1Migrations("DATABASE")` (see the test harness state sample).
 - See [../references/vitest-integration/README.md](../references/vitest-integration/README.md).
