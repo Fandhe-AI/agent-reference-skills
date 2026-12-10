@@ -122,6 +122,7 @@ SYNOPSIS
 | `gcloud dataplex tasks run` | `--lake=LAKE` | POSITIONAL ARGUMENTS | The identifier of the Dataplex lake resource. |
 | `gcloud dataplex tasks run` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location of the Dataplex resource. |
 | `gcloud dataplex tasks run` | `--labels=[KEY=VALUE,...]` | FLAGS | List of label KEY=VALUE pairs to add. |
+| `gcloud dataplex tasks run` | `[-- execution-spec-args ...]` | POSITIONAL ARGUMENTS | Execution spec arguments to pass to the driver. |
 
 ## Notes
 

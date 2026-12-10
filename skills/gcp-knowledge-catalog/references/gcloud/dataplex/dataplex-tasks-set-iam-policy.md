@@ -92,8 +92,9 @@ Adapted (not in the official docs): read-only example in place of the removed `s
 ```bash
 gcloud dataplex tasks get-iam-policy \
     --lake=test-lake \
-    --location=us-central1 test-task \
-    --project=PROJECT_ID
+    --location=us-central1 \
+    --project=PROJECT_ID \
+    test-task
 ```
 
 ### gcloud alpha dataplex tasks set-iam-policy
