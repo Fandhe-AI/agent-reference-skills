@@ -1,6 +1,6 @@
 # App Store Connect API Release Notes
 
-Learn about new features, deprecations, and breaking changes across App Store Connect API versions (1.0 through 4.6 as of this writing).
+Learn about new features, deprecations, and breaking changes across App Store Connect API versions (1.0 through 4.6.1 as of this writing).
 
 ## Signature / Usage
 
@@ -10,7 +10,16 @@ GET https://developer.apple.com/documentation/appstoreconnectapi/app-store-conne
 
 ## Options / Props
 
-### Latest Version Highlights (4.6)
+### Latest Version Highlights (4.6.1)
+
+| Area | Change |
+|------|--------|
+| Multiseat invitation host | `groupPurchaseInvitationMode` attribute on `PATCH /v1/apps/{id}` (`APPLE_HOSTED` or `DEVELOPER_HOSTED`) |
+| Volume pricing tiers | Up to four additional tiers on `POST /v1/subscriptionPrices`; `POST /v1/subscriptionPriceTierEqualizations`, `GET /v1/subscriptionPriceTiers`, `GET /v1/subscriptionPrices/{id}/additionalPriceTiers`, `GET /v1/subscriptionPrices/{id}/relationships/additionalPriceTiers` |
+| Price change preview | `POST /v1/subscriptionPriceChangePreviews` (see how a proposed price, including tiers, changes the price for existing subscribers in each territory) |
+| Age Rating Declarations | `sharedLocation` and `datingAndRelationships` Boolean attributes (currently affect only the age rating in Brazil), set with `PATCH /v1/ageRatingDeclarations/{id}` |
+
+### 4.6 Highlights
 
 | Area | Change |
 |------|--------|
@@ -77,12 +86,14 @@ GET https://developer.apple.com/documentation/appstoreconnectapi/app-store-conne
 
 ## Notes
 
+- 4.6.1 changes are covered per feature: multiseat invitation mode in `apps.md`, age rating declaration attributes in `app-infos.md`, and volume pricing tiers and price change previews in the ASC TestFlight & In-App Purchases category (`subscriptions.md`).
 - Retention Messaging (4.6) is covered in the ASC TestFlight & In-App Purchases category (`retention-messaging.md`).
 - To move an existing integration from the deprecated 4.5.1 media resources, see the "Migrating to the App Asset Library" article.
 - Each version's release notes page recommends updating server-side code to use new features and re-testing against API changes
 - The full OpenAPI specification for the current API version is downloadable from the release notes page
-- Individual version pages (e.g. App Store Connect API 4.4, 4.3.1, 3.0, 1.0; 4.6 / 4.5.1 / 4.5 / 4.4.1 are summarized above) are not mirrored here; consult https://developer.apple.com/documentation/appstoreconnectapi/app-store-connect-api-release-notes (per-version pages follow the `app-store-connect-api-<version>-release-notes` slug pattern, e.g. https://developer.apple.com/documentation/appstoreconnectapi/app-store-connect-api-4-6-release-notes) for a specific version's changelog
+- Individual version pages (e.g. App Store Connect API 4.4, 4.3.1, 3.0, 1.0; 4.6.1 / 4.6 / 4.5.1 / 4.5 / 4.4.1 are summarized above) are not mirrored here; consult https://developer.apple.com/documentation/appstoreconnectapi/app-store-connect-api-release-notes (per-version pages follow the `app-store-connect-api-<version>-release-notes` slug pattern, e.g. https://developer.apple.com/documentation/appstoreconnectapi/app-store-connect-api-4-6-release-notes) for a specific version's changelog
 - Source: https://developer.apple.com/documentation/appstoreconnectapi/app-store-connect-api-4-6-release-notes (fetched 2026-11-14)
+- Source: https://developer.apple.com/documentation/appstoreconnectapi/app-store-connect-api-4-6-1-release-notes (fetched 2026-12-10; released 2026-11-18 per the Apple Developer releases feed)
 
 ## Related
 

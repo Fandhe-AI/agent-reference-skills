@@ -63,6 +63,19 @@ DELETE /v1/subscriptions/{id}
 | GET | `/v1/subscriptions/{id}/prices` | List all prices for a subscription |
 | DELETE | `/v1/subscriptions/{id}/relationships/prices` | Delete prices from a subscription |
 
+### Volume Pricing Tiers (4.6.1)
+
+| Method | Path | Description |
+|--------|------|-------------|
+| POST | `/v1/subscriptionPrices` | Create a price; add up to four volume pricing tiers via the `additionalPriceTiers` relationship |
+| POST | `/v1/subscriptionPriceTierEqualizations` | Calculate equalized tiers for every territory from a base territory's tiers (saves nothing) |
+| GET | `/v1/subscriptionPriceTiers` | List a subscription's tiers (`filter[subscription]` required; `filter[territory]` optional) |
+| GET | `/v1/subscriptionPrices/{id}/additionalPriceTiers` | List a price's tiers |
+| GET | `/v1/subscriptionPrices/{id}/relationships/additionalPriceTiers` | List a price's tier IDs |
+| POST | `/v1/subscriptionPriceChangePreviews` | Preview how proposed prices, including tiers, change what existing subscribers pay |
+
+`SubscriptionPriceTier` has the attribute `minQuantity` (lowest seat count the tier applies to) and the relationship `subscriptionPricePoint`. The equalization request takes `attributes.additionalPriceTiers` (each `minQuantity` and `subscriptionPricePointId`) and the relationships `subscription` and `basePricePoint` (both required); the price change preview request takes `attributes.proposedChanges` and the `subscription` relationship.
+
 ### Offers
 
 | Method | Path | Description |
@@ -88,6 +101,7 @@ DELETE /v1/subscriptions/{id}
 - Family Sharing (4.5): turning on Family Sharing for a subscription automatically sets `multiSeatStatus` to `DISABLED`. If you turn multi-seat purchasing back on for a family-shareable subscription, Family Sharing only applies when a single seat is purchased.
 - `marketSettings` only has an effect while `multiSeatStatus` is `ENABLED`; if it is `DISABLED`, the subscription isn't available for multi-seat purchase in any market, regardless of which values you set.
 - API keys with read-only roles can read both multi-seat attributes; updating them requires specific user roles (see the official "Configuring multi-seat subscriptions for organizations" article).
+- Volume pricing (4.6.1): a price has at most five tiers (the single-seat price plus up to four additional tiers). The first additional tier has a `minQuantity` of 2 or more, tiers are listed in ascending `minQuantity`, each tier is strictly cheaper per seat than the previous one, and the price must have `planType` `UPFRONT`. Roles `ACCOUNT_HOLDER`, `ADMIN`, or `APP_MANAGER` can configure it; `MARKETING` can only view. Once a price with tiers is scheduled or in effect, App Store Connect blocks pricing changes for the subscription; delete the price before it takes effect, or schedule a single price (without `additionalPriceTiers`, `preserveCurrentPrice` `false`, `startDate` at least two days ahead) to replace it. Use `POST /v1/subscriptionPriceChangePreviews` before deciding whether to set `preserveCurrentPrice`. Source: https://developer.apple.com/documentation/appstoreconnectapi/configuring-volume-pricing-for-multi-seat-subscriptions and https://developer.apple.com/documentation/appstoreconnectapi/removing-price-preservation-after-volume-pricing-takes-effect (fetched 2026-12-10)
 - Retention messages (4.6): assign one to a subscription with `PATCH /v1/subscriptions/{id}/relationships/retentionMessage`; see [Retention Messaging](./retention-messaging.md). Source: https://developer.apple.com/documentation/appstoreconnectapi/setting-up-retention-messaging (fetched 2026-11-14)
 - Subscriptions must belong to a subscription group (`subscriptionGroup` relationship required on create).
 - `subscriptionAvailability` relationship is deprecated; use `planAvailabilities` instead. The `GET /v1/subscriptions/{id}/subscriptionAvailability` and `GET /v1/subscriptions/{id}/relationships/subscriptionAvailability` endpoints are marked deprecated.
