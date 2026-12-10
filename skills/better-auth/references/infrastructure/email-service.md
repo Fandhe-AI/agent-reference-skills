@@ -98,11 +98,16 @@ interface SendBulkEmailsResult {
 
 Use with Better Auth (`dash()` does not send these emails for you; pass `sendEmail` into Better Auth's email callbacks, keep them `async`, and `await` the send):
 
+Adapted (not in the official docs): added `advanced.backgroundTasks.handler` (`waitUntil` from your platform) so the awaited send runs off the response path and the password-reset response time does not reveal whether the email is registered.
+
 ```ts
 import { betterAuth } from "better-auth";
 import { sendEmail } from "@better-auth/infra";
 
 export const auth = betterAuth({
+  advanced: {
+    backgroundTasks: { handler: waitUntil },
+  },
   emailAndPassword: {
     enabled: true,
     async sendResetPassword({ user, url }) {
@@ -178,6 +183,7 @@ Plan requirements: Transactional Email is not available on Starter; available on
 ## Notes
 
 - Call `sendEmail`, `sendBulkEmails`, and `createEmailSender` from server code only; they authenticate with your Infrastructure API key. Install `@better-auth/infra` and set `BETTER_AUTH_API_KEY` as described in `getting-started.md`. If you omit `apiKey` or `apiUrl`, the client reads `BETTER_AUTH_API_KEY` and `BETTER_AUTH_API_URL`.
+- Adapted: the `Use with Better Auth` sample adds `advanced.backgroundTasks.handler`, which the official sample omits, to keep password-reset timing independent of whether the account exists. `waitUntil` is your platform's function (for example from `cloudflare:workers`).
 - Better Auth callbacks: on serverless, set `advanced.backgroundTasks.handler` to your platform's `waitUntil`; Better Auth then passes the callback promise to the handler on password reset, sign-up verification, and invitations, so the HTTP response does not wait for delivery. `/send-verification-email` awaits `sendVerificationEmail` and does not use `backgroundTasks`, so that request waits for delivery. Do not `void` the send in these callbacks: Better Auth can only track a promise the callback returns. (v1.7.30 docs; the v1.7.10 docs warned against awaiting the send, and the earlier version of this page showed a `void` form, which no longer matches the official guidance.)
 - `getTemplates()` lists templates available to your project and returns an empty array if the request fails. Treat `error` as an opaque string. Bulk `failures` is keyed by recipient address.
 - The `dash()` / `sentinel()` plugin option `apiUrl` is a separate setting from the email client's `apiUrl`; both document the default `https://dash.better-auth.com`. (The v1.7.10 docs showed `BETTER_AUTH_API_URL=https://api.betterauth.com` for the email service.)

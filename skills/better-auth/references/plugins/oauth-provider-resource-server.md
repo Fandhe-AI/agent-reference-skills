@@ -210,7 +210,7 @@ export const GET = async () =>
 
 | Name | Type | Description |
 | --- | --- | --- |
-| `jwksUrl` | `string` | JWKS URL. Resource client default: `jwks.remoteUrl`, else base URL + `jwks.jwksPath` (`/jwks`). |
+| `jwksUrl` | `string` | JWKS URL. Resource client default: `jwks.remoteUrl`, otherwise the keys are read in-process from the auth instance (no `/jwks` request). |
 | `verifyOptions.issuer` | `string` | Expected `iss`. Resource client default: `jwt.issuer`, else the base URL. |
 | `verifyOptions.audience` | `string` | Expected `aud`. Set it to your API's resource identifier; the default (auth server URL) is unsafe. |
 | `verifyOptions.typ` | `string` | Use `"at+jwt"` to reject non-access-token JWTs. |
