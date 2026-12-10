@@ -9,7 +9,7 @@
 | Migrate to GPT-Live | Migrate a Realtime API voice application or a text agent… | [migration.md](./migration.md) |
 | Getting started with GPT-Live | GPT-Live handles a spoken conversation while a backend… | [overview.md](./overview.md) |
 | GPT-Live partner integrations | Guides for connecting existing voice frameworks and… | [partner-integrations.md](./partner-integrations.md) |
-| Prompting GPT-Live | How to write `session.instructions` for `gpt-live-1`… | [prompting.md](./prompting.md) |
+| Prompting GPT-Live | How to write `session.instructions` for `gpt-live-1.1`… | [prompting.md](./prompting.md) |
 | GPT-Live server-side controls | Attach your application server to an existing GPT-Live… | [server-controls.md](./server-controls.md) |
 | Managing GPT-Live sessions | Configure a GPT-Live session, provide history and… | [sessions.md](./sessions.md) |
 | GPT-Live telephony and SIP | Connect phone calls to GPT-Live through direct SIP… | [sip.md](./sip.md) |

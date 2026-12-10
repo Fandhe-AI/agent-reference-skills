@@ -3,9 +3,9 @@ name: openai-realtime-audio
 description: >
   OpenAI API (developers.openai.com) の音声 API リファレンス。
   GPT-Live (gpt-live-1.1 / gpt-live-1, full-duplex, delegation, /v1/live/sessions),
-  Realtime API (WebRTC / WARP / WebSocket / SIP, client secrets,
+  Realtime API (WebRTC / WARP / WebSocket / SIP, sessions / events, client secrets,
   VAD (server_vad / semantic_vad), tools/MCP), speech-to-speech voice agents,
-  speech-to-text (gpt-transcribe / gpt-live-transcribe), text-to-speech, custom voices (prompt-to-voice), translation。
+  speech-to-text (gpt-transcribe / gpt-live-transcribe), text-to-speech, custom voices, translation。
 user-invocable: false
 ---
 
