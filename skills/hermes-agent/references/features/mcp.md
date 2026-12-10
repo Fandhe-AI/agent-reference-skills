@@ -9,20 +9,22 @@ MCP lets Hermes connect to external tool servers — GitHub, databases, file sys
 | Stdio | stdin/stdout subprocess | Locally installed servers, low-latency needs |
 | HTTP | Remote endpoint with static headers or OAuth 2.1 | Externally hosted or organisation-internal servers |
 
-## Curated Catalog
+## Adding a server from the command line
 
-Hermes ships a curated catalog of Nous-approved MCP servers (disabled by default). Install selectively:
+`hermes mcp add` connects to a server, lists its tools, lets you pick which ones the agent sees, and saves the result to `config.yaml`:
 
 ```bash
-hermes mcp                   # interactive picker (default)
-hermes mcp catalog           # plain-text list, scriptable
-hermes mcp install deepwiki  # install a catalog entry by name
-hermes mcp configure linear  # reconfigure existing
+hermes mcp add deepwiki --url https://mcp.deepwiki.com/mcp             # remote, no auth
+hermes mcp add linear --url https://mcp.linear.app/mcp --auth oauth    # remote, browser OAuth
+hermes mcp add filesystem --command npx --args -y @modelcontextprotocol/server-filesystem /home/user/projects
+hermes mcp configure linear
 ```
 
-Entries are stored in `optional-mcps/` in the hermes-agent repository; presence there means Nous approval (no community submission tier). You can also ask in chat ("add the Linear MCP"): the agent calls `manage_connections` with an `mcp: true` target and a setup card appears (desktop dialog, TUI callout, or CLI panel; no card in messaging apps). The card shows setup fields (secrets masked), then the authorization link for OAuth entries (Hermes never opens the browser itself); the server config, tokens, and setup values are saved together only after the server accepts the token and the first connection returns, and the agent can use the tools in the same turn.
+With `--auth oauth` Hermes runs the OAuth sign-in before it lists the tools. Otherwise an HTTP server asks whether it needs authentication; yes prompts for a bearer token, stored in `~/.hermes/.env` as `MCP_<NAME>_API_KEY` with only a `${VAR}` reference in `config.yaml`. `--env KEY=VALUE` passes environment variables to a stdio server, and `--args` must come last. If the server cannot be reached, Hermes offers to save it disabled so you can fix the problem and run `hermes mcp test <name>` later. Start a new session, or run `/reload mcp`, to load a newly added server into a running session.
 
-Catalog entries can require an API key (written to `~/.hermes/.env`), remote OAuth (`auth: oauth`), or third-party OAuth via `hermes auth <provider>`. The third-party n8n bridge is no longer available for catalog installation; existing installs keep working as custom entries.
+After the connection succeeds Hermes asks `Enable all N tools? [Y/n/select]`; `select` opens a checklist submitted with ENTER, and the checked tools are saved in `mcp_servers.<name>.tools.include` (answer `Y` to leave the filter unset). For servers with very large surfaces, edit `mcp_servers.<name>.tools.exclude` (a block-list of names and glob patterns) instead. In chat, the agent can enable a configured server or authorize it again via `manage_connections` with an `mcp: true` target; for an OAuth server a setup card appears (desktop dialog, TUI callout, CLI panel; no card in messaging apps) and Hermes never opens the browser by itself.
+
+The MCP catalog was removed in v1.0.0: `hermes mcp install`, `hermes mcp catalog` and `hermes mcp picker` now only print the `hermes mcp add` command to use instead. Servers installed from the catalog earlier are ordinary `mcp_servers` entries and keep working unchanged. n8n's official MCP server: `hermes mcp add n8n-official --url https://your-instance.app.n8n.cloud/mcp-server/http --auth oauth` (the URL is the full Server URL ending in `/mcp-server/http` shown under **Connect** once an owner or admin enables **Settings > Instance-level MCP**), then `hermes mcp login n8n-official` if needed and `hermes mcp configure n8n-official`.
 
 In Hermes Desktop (v0.22.0) the Connectors page replaces the MCP tab and lists hosted apps (via the Nous tool gateway) and MCP servers together; `hermes connectors` manages hosted connector accounts.
 
@@ -41,10 +43,11 @@ MCP servers are defined in `~/.hermes/config.yaml` under `mcp_servers`.
 | `enabled` | both | Toggle connectivity |
 | `timeout` / `connect_timeout` | both | Timing controls |
 | `tools` | both | Per-server filtering rules |
-| `supports_parallel_tool_calls` | both | Enable concurrent tool execution |
+| `supports_parallel_tool_calls` | both | Admit tools from this server to parallel tool-call batches; calls to the same server overlap on Streamable HTTP only when both sampling and elicitation are disabled (stdio and SSE keep serialized RPCs) |
 | `cwd` | stdio | Working directory for the server process (default: pinned session working directory, else Hermes process directory) |
 | `client_cert` / `client_key` | HTTP | mTLS client certificate: combined PEM path, or `[cert, key]` / `[cert, key, password]`; `~` expanded |
 | `identity_header` | HTTP/SSE | `{name, value_from: static\|profile, value}` sent on every request; explicit `headers` entry of the same name wins; ignored with a warning on stdio |
+| `single_instance` | stdio | `true`: this server must have exactly one live child system-wide (a single-writer datastore); a second Hermes context that finds the resource already held parks quietly and is revived by an explicit reconnect (`/reload mcp` or `hermes mcp` refresh) once the owning instance exits |
 | `lazy` | both | `true` registers tools from the on-disk schema cache and starts/connects on first tool call (default `false`; needs one prior live connect) |
 | `idle_timeout_seconds` / `max_lifetime_seconds` | stdio | Recycle a server after idle / total age (`0` = never, default); restarts transparently on next call |
 | `sampling` / `elicitation` | both | Per-server sampling and elicitation settings (see below) |
@@ -100,8 +103,26 @@ Servers can notify Hermes of runtime capability changes via `notifications/tools
 ```yaml
 mcp_servers:
   my_server:
+    url: "https://mcp.example.com/mcp"
     supports_parallel_tool_calls: true  # Enable concurrent execution
+    sampling:
+      enabled: false
+    elicitation:
+      enabled: false
 ```
+
+Calls to the same server overlap only on Streamable HTTP and only when both `sampling` and `elicitation` are disabled, since those callbacks carry server-wide state (both are enabled by default). Stdio, explicit legacy SSE (`transport: sse`) and automatic SSE fallback retain serialized RPCs even with the opt-in; discovery, resource and prompt utilities keep their locking. The opt-in belongs to the calling agent, including when agents share a connection. Tool approval and replay-safety rules are unchanged.
+
+Per-server include/exclude overrides for plugin-provided MCP servers (without copying them into `mcp_servers`):
+
+```yaml
+plugins:
+  mcp_tools:
+    meshy:
+      exclude: [delete_model]
+```
+
+`plugins.mcp_tools.<server>` applies the same `include` / `exclude` rules as `mcp_servers.<server>.tools` (`include` takes precedence, an explicit `include: []` disables every tool on that server, clearing both lists removes the override, and uninstalling the plugin clears its entries).
 
 ## Sampling
 
@@ -118,21 +139,24 @@ Sampling is enabled by default; disable it per server in config. Full per-server
 
 ## Elicitation
 
-MCP servers can ask the user for structured input mid-tool-call (`elicitation/create`, mcp Python SDK >= 1.11.0). Form-mode requests go through Hermes' approval surface (CLI/TUI prompt, or buttons on gateway platforms); each answer covers that one request (only Allow Once and Deny), and YOLO / `approvals.mode: off` do not answer them for you; URL-mode requests are declined as unsupported. Enabled by default:
+MCP servers can ask the user for structured input mid-tool-call (`elicitation/create`, mcp Python SDK >= 1.11.0). Form-mode requests are asked on the session's own clarify surface (the question panel in the CLI/TUI, a card in Desktop, the clarify prompt on messaging platforms): each field the server asks for becomes a question (choices for enums and yes/no fields, free text otherwise) and answers are checked against the server's schema; URL-mode requests are declined as unsupported. Enabled by default:
 
 ```yaml
 mcp_servers:
   my_server:
     elicitation:
       enabled: true    # default: true
-      timeout: 300     # seconds (default: 300)
+      timeout: 300     # seconds to wait for your answer, for the whole form (default: 300)
 ```
 
 ## Runtime behavior
 
 - Discovery connects at most 4 servers at a time per pass (`mcp.discovery_concurrency: 4`, `0` = unlimited); each wave keeps a 120 s budget and the whole pass is capped at 300 s.
 - Lazy start (`lazy: true`): tools appear immediately from the on-disk tool-schema cache (written on every live connect) and the server is started on first call; banners show it as `lazy`. (Added v0.20.0.)
-- `/reload-mcp` reloads MCP config; a running gateway also watches `config.yaml` and connects or tears down servers within about a minute, retrying failed first connects on a 30 s doubling cooldown up to 10 min.
+- `/reload mcp` reloads MCP config; a running gateway also watches `config.yaml` and connects or tears down servers within about a minute, retrying failed first connects on a 30 s doubling cooldown up to 10 min.
+- Parked servers: a server that keeps failing (initial connect attempts or reconnect budget used up) is parked: its tools are removed and Hermes tries one reconnect after 5 minutes, then waits twice as long after each failed try, up to one hour; a healthy session resets the wait and `/reload mcp` retries at once.
+- Rejected header credentials: a remote server authenticated by a configured header (a static `Authorization: Bearer ...` in `headers`, no `auth: oauth`) that answers 401 or 403 while connecting parks at once (`credentials rejected (HTTP 401)` in the log) and stops retrying; put the new token into `config.yaml` (or the `.env` variable the header references) and it reconnects on the next self-probe or immediately on `/reload mcp`.
+- Servers that only ask for auth at call time (anonymous `initialize` / `tools/list`, `401` on `tools/call`) connect with a bare `url:` entry and the first tool call returns a `needs_reauth` error; `hermes mcp login <server>` runs the OAuth flow for a `url`-only entry and writes `auth: oauth` once a token lands (a server with static `headers` is still refused).
 - Expired OAuth tokens in the background never open a browser; the server parks with a warning in `gateway.log` and you re-authorize with `hermes mcp login <server>`.
 
 ## Security model
@@ -171,8 +195,10 @@ It used to be built in as `hermes mcp serve`. A client configured with `"args": 
 
 - The v0.22.2 user-guide/features/mcp.md still shows the legacy single-underscore form `mcp_<server>_<tool>`, but the Tools Reference, the Toolsets Reference, and the v0.22.2 source `tools/mcp_tool_schema.py` (`MCP_TOOL_NAME_PREFIX = "mcp__"`) use the double-underscore form `mcp__<server>__<tool>`; this page follows the latter. v0.23.1 mcp.md still names the display prefix `mcp_<server>_` in the `tool_costs` paragraph; the same discrepancy stands.
 - `hermes import-agent claude-code` (migrates `mcpServers` from `~/.claude.json` to `mcp_servers`, plus skills and instructions) comes from the `agent-importers` plugin.
+- HTTP and SSE proxy settings: a `HTTPS_PROXY` / `HTTP_PROXY` / `ALL_PROXY` value without a scheme such as `proxy.corp:3128` is read as `http://proxy.corp:3128`, as `curl` reads it.
+- On a `trust: untrusted` server every tool call asks, including tools annotated `readOnlyHint: true` (untrusted annotations are not trusted), and the prompt carries the cost.
 - Server responses: Hermes accepts up to 10 MiB per HTTP response or per SSE event of a streamed response. On the legacy SSE transport (`transport: sse`) the MCP SDK caps each event at 1 MiB with no way to raise it; if the server also serves Streamable HTTP, remove `transport: sse` from its entry.
-- Source: https://hermes-agent.nousresearch.com/docs/user-guide/features/mcp (pinned to v0.23.1)
+- Source: https://hermes-agent.nousresearch.com/docs/user-guide/features/mcp (pinned to v1.0.0, retrieved 2026-12-09)
 
 ### Tool costs and spend limits
 
