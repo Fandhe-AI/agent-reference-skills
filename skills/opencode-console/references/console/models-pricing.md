@@ -4,7 +4,7 @@ source: https://opencode.ai/docs/console/models/#pricing
 
 # Model pricing, free models and privacy
 
-Console uses pay-as-you-go pricing. Below are the prices **per 1M tokens**.
+Console uses pay-as-you-go pricing. Below are the prices **per 1M tokens**, with image models priced per image and video models priced per second where noted.
 
 ## Signature / Usage
 
@@ -17,24 +17,23 @@ Snippet taken from https://opencode.ai/docs/console/models/#endpoints (selecting
 }
 ```
 
-To hide free models in OpenCode, set `OPENCODE_DISABLE_FREE_MODELS=1`. See [free models](https://opencode.ai/docs/models/#free-models).
-
 ### Free models
 
-- GLM-5.3-Flash Free is free on OpenCode for a limited time. Its provider follows a zero-retention policy and does not use your data for model training.
 - DeepSeek V4.1 Flash Free is free on OpenCode for a limited time. Its provider follows a zero-retention policy and does not use your data for model training.
-- MiniMax M3.1 Flash Free is free on OpenCode for a limited time. Its provider follows a zero-retention policy and does not use your data for model training.
-- MiMo-V2.6-Flash Free is available on OpenCode for a limited time. The team is using this time to collect feedback and improve the model.
-- Nemotron 3 Ultra Free is available on OpenCode for a limited time. The team is using this time to collect feedback and improve the model.
+- MiMo-V2.6-Flash Free is available on OpenCode for a limited time. The team is using this time to collect feedback.
 - Nemotron 3.5 Lightning Free is available on OpenCode for a limited time. The team is using this time to collect feedback and improve the model.
 - Nemotron 3.5 Super VL Free is available on OpenCode for a limited time. The team is using this time to collect feedback and improve the model.
 - Big Pickle is a stealth model that's free on OpenCode for a limited time. The team is using this time to collect feedback and improve the model.
+- Muse Ember 1.1 Free is free on OpenCode for a limited time. It's only available in certain regions and has its own daily request limit.
+- Tidepool Alpha Free is a stealth model that's free on OpenCode for a limited time. The team is using this time to collect feedback and improve the model.
+- Seaglass Alpha Free is a stealth model that's free on OpenCode for a limited time. The team is using this time to collect feedback and improve the model.
 - Iceman Free is a stealth model that's free on OpenCode for a limited time. The team is using this time to collect feedback and improve the model.
-- Inkling 2 Small Free is free on OpenCode for a limited time. Its provider retains your data and may use it for model training; see [Privacy](#privacy). It's not available in the European Union, Iceland, Liechtenstein, Norway, Cuba, Iran, North Korea, Russia, Ukraine, or Venezuela.
-- Beam Free is free on OpenCode for a limited time. Its provider does not use your data for model training and retains it for 30 days for safety reasons. It's not available in Angola, Belarus, Cambodia, China (including Hong Kong and Macau), Cuba, the Democratic Republic of the Congo, Equatorial Guinea, Iran, Iraq, Laos, Libya, Nigeria, North Korea, Russia, Syria, Turkmenistan, Uzbekistan, Venezuela, or the Crimea, Donetsk, and Luhansk regions of Ukraine.
 - Flint 40B Free is free on OpenCode for a limited time. The team is using this time to collect feedback and improve the model.
-- LongCat 2.5 Free is free on OpenCode for a limited time, with a limit of 100 requests per day. Its provider follows a zero-retention policy and does not use your data for model training. It's hosted in China.
+- Hy4 flash Free is free on OpenCode for a limited time. Its provider follows a zero-retention policy and does not use your data for model training.
+- SubQ Savant 1.4 Free is free on OpenCode for a limited time, with its own daily request limit. Its provider does not use your data for model training.
 - Jev 1.13 Free is available on OpenCode for a limited time.
+
+To hide free models in OpenCode, set `OPENCODE_DISABLE_FREE_MODELS=1`. See [free models](https://opencode.ai/docs/models/#free-models).
 
 [Contact us](mailto:help@anoma.ly) if you have any questions.
 
@@ -46,8 +45,13 @@ To hide free models in OpenCode, set `OPENCODE_DISABLE_FREE_MODELS=1`. See [free
 
 | Model | Deprecation date |
 | --- | --- |
-| Crouton Alpha Free | November 9, 2026 |
-| Pulse Alpha Free | November 6, 2026 |
+| Claude Sonnet 4.5 | December 7, 2026 |
+| Kimi K2.7 Code | December 1, 2026 |
+| LongCat-2.0 | November 22, 2026 |
+| GLM 5.2 | November 19, 2026 |
+| GLM 5.1 | November 19, 2026 |
+| Gemini 3.1 Pro | November 17, 2026 |
+| Gemini 3 Flash | November 17, 2026 |
 | DeepSeek V4 Flash | October 26, 2026 |
 | GPT 5.2 Codex | July 23, 2026 |
 | GPT 5.1 Codex | July 23, 2026 |
@@ -68,23 +72,61 @@ To hide free models in OpenCode, set `OPENCODE_DISABLE_FREE_MODELS=1`. See [free
 | Kimi K2 | March 6, 2026 |
 | Qwen3 Coder 480B | February 6, 2026 |
 
+### Image pricing
+
+| Model | Price | Notes |
+| --- | --- | --- |
+| GPT Image 2.5 Sunburst | $1.00 / image | Plus $8 / $30 per 1M input / output tokens, and $2 per 1M cached input tokens. |
+| Nano Banana 2.1 | $1.50 / $7.50 / $30.00 per 1M tokens | Input / text output / image output. About $0.034 per 1K image, $0.050 per 2K, $0.113 per 4K. |
+| Grok Imagine Image 2.0 | $0.04 / image | $0.01 per input image; quality and resolution can raise the output price to $0.05–$0.08. |
+
+### Video pricing
+
+Grok Imagine Video models charge for the seconds of video they deliver, at the per-second rate for the resolution you asked for when you created the job, plus $0.01 for each input image. A job that fails isn't charged.
+
+| Model | 480p | 720p | 1080p | Input image |
+| --- | --- | --- | --- | --- |
+| Grok Imagine Video 1.5 | $0.08 / second | $0.14 / second | $0.25 / second | $0.01 / image |
+| Grok Imagine Video 1.5 Lite | $0.02 / second | $0.03 / second | $0.14 / second | $0.01 / image |
+
+### Embedding pricing
+
+Embedding models charge for input tokens only. Prices are **per 1M tokens**.
+
+| Model | Input |
+| --- | --- |
+| text-embedding-3-small | $0.02 |
+| text-embedding-3-large | $0.13 |
+| Gemini Embedding 2 | $0.20 |
+| Gemini Embedding 001 | $0.15 |
+| Codestral Embed | $0.15 |
+| Mistral Embed | $0.10 |
+| Embed 5 Pro | $0.12 |
+| Embed 5 Fast | $0.08 |
+| voyage-4 | $0.06 |
+| voyage-code-4 | $0.12 |
+| Qwen3 Embedding 8B | $0.01 |
+| BGE M3 | $0.01 |
+
 ### Privacy
 
 All our models are hosted in the US and EU. Our providers follow a zero-retention policy and do not use your data for model training, with the following exceptions:
 
 - Big Pickle: During its free period, collected data may be used to improve the model.
+- Muse Ember 1.1 Free: Not used for model training. Data is retained for 30 days.
+- Tidepool Alpha Free: During its free period, collected data is retained and used to improve the model.
+- Seaglass Alpha Free: During its free period, collected data is retained and used to improve the model.
 - Iceman Free: During its free period, collected data is retained and used to improve the model.
-- Inkling 2 Small Free: During its free period, collected data is retained and may be used to monitor the model's real-world performance and for model training. See Thinking Machines' [Terms of Service](https://thinkingmachines.ai/legal/tml-free-research-api-tier-terms-of-service.pdf) and [Privacy Notice](https://thinkingmachines.ai/legal/tml-free-research-api-tier-privacy-notice.pdf).
 - Flint 40B Free: During its free period, collected data may be used to improve the model. Data is retained for 30 days.
-- MiMo-V2.6-Flash Free: During its free period, collected data may be used to improve the model.
-- Nemotron 3 Ultra Free (NVIDIA free endpoints): Trial use only — do not submit personal or confidential data. Your use is logged for security purposes and to improve NVIDIA products and services. The logged session data for improvement purposes is not linked to your identity or any persistent identifier. For more information about our data processing practices, see our [Privacy Policy](https://assets.ngc.nvidia.com/products/api-catalog/legal/NVIDIA%20API%20Trial%20Terms%20of%20Service.pdf). By interacting with this endpoint, you consent to our collection, recording, and use of such information and the [NVIDIA API Trial Terms of Service](https://assets.ngc.nvidia.com/products/api-catalog/legal/NVIDIA%20API%20Trial%20Terms%20of%20Service.pdf).
-- Nemotron 3.5 Lightning Free (NVIDIA free endpoints): Trial use only — do not submit personal or confidential data. Your use is logged for security purposes and to improve NVIDIA products and services. The logged session data for improvement purposes is not linked to your identity or any persistent identifier. For more information about our data processing practices, see our [Privacy Policy](https://assets.ngc.nvidia.com/products/api-catalog/legal/NVIDIA%20API%20Trial%20Terms%20of%20Service.pdf). By interacting with this endpoint, you consent to our collection, recording, and use of such information and the [NVIDIA API Trial Terms of Service](https://assets.ngc.nvidia.com/products/api-catalog/legal/NVIDIA%20API%20Trial%20Terms%20of%20Service.pdf).
-- Nemotron 3.5 Super VL Free (NVIDIA free endpoints): Trial use only — do not submit personal or confidential data. Your use is logged for security purposes and to improve NVIDIA products and services. The logged session data for improvement purposes is not linked to your identity or any persistent identifier. For more information about our data processing practices, see our [Privacy Policy](https://assets.ngc.nvidia.com/products/api-catalog/legal/NVIDIA%20API%20Trial%20Terms%20of%20Service.pdf). By interacting with this endpoint, you consent to our collection, recording, and use of such information and the [NVIDIA API Trial Terms of Service](https://assets.ngc.nvidia.com/products/api-catalog/legal/NVIDIA%20API%20Trial%20Terms%20of%20Service.pdf).
+- SubQ Savant 1.4 Free: Not used for model training, but requests are retained and may be reviewed by the provider to detect misuse.
+- Nemotron 3.5 Lightning Free (NVIDIA free endpoints): Trial use only — do not submit personal or confidential data. Your use is logged for security purposes and to improve NVIDIA products and services. The logged session data for improvement purposes is not linked to your identity or any persistent identifier. For more information about our data processing practices, see our [Privacy Policy](https://assets.ngc.nvidia.com/products/api-catalog/legal/NVIDIA%20API%20Trial%20Terms%20of%20Service.pdf). By interacting with this endpoint, you consent to our collection, recording, and use of such information and the [NVIDIA API Trial Terms of Service](https://assets.ngc.nvidia.com/products/api-catalog/legal/NVIDIA%20API%20Trial%20Terms%20of%20Service.pdf).
+- Nemotron 3.5 Super VL Free (NVIDIA free endpoints): Trial use only — do not submit personal or confidential data. Your use is logged for security purposes and to improve NVIDIA products and services. The logged session data for improvement purposes is not linked to your identity or any persistent identifier. For more information about our data processing practices, see our [Privacy Policy](https://assets.ngc.nvidia.com/products/api-catalog/legal/NVIDIA%20API%20Trial%20Terms%20of%20Service.pdf). By interacting with this endpoint, you consent to our collection, recording, and use of such information and the [NVIDIA API Trial Terms of Service](https://assets.ngc.nvidia.com/products/api-catalog/legal/NVIDIA%20API%20Trial%20Terms%20of%20Service.pdf).
 - OpenAI APIs: Requests are retained for 30 days in accordance with [OpenAI's Data Policies](https://platform.openai.com/docs/guides/your-data).
 - Anthropic APIs: Requests are retained for 30 days in accordance with [Anthropic's Data Policies](https://docs.anthropic.com/en/docs/claude-code/data-usage).
 - Mistral APIs: Prompts and other inputs are not used for training. Data is retained in accordance with [Mistral's Data Retention Policy](https://docs.mistral.ai/admin/monitor-comply/zero-data-retention).
-- Beam Free: Prompts and other inputs are not used for training. Data is retained for 30 days for safety reasons.
-- LongCat 2.5 Free: Hosted in China. Prompts and other inputs are not used for training or retained.
+- Google APIs: Requests are retained for up to 55 days for abuse monitoring in accordance with [Google's Gemini API Terms](https://ai.google.dev/gemini-api/terms).
+- xAI APIs: Requests are retained for 30 days in accordance with [xAI's Privacy Policy](https://x.ai/legal/privacy-policy).
+- Batches: The provider running a batch keeps its requests and results for up to about 30 days, even for models whose regular requests have zero retention. See [Batch API data retention](../api/batches.md).
 
 For subscription models, see [Go privacy](./go-privacy.md).
 
@@ -93,19 +135,19 @@ For subscription models, see [Go privacy](./go-privacy.md).
 | Model | Input | Output | Cached Read | Cached Write |
 | --- | --- | --- | --- | --- |
 | Big Pickle | Free | Free | Free | - |
+| Muse Ember 1.1 Free | Free | Free | Free | - |
+| Tidepool Alpha Free | Free | Free | Free | - |
+| Seaglass Alpha Free | Free | Free | Free | - |
 | Iceman Free | Free | Free | Free | - |
-| Inkling 2 Small Free | Free | Free | Free | - |
-| GLM-5.3-Flash Free | Free | Free | Free | - |
 | DeepSeek V4.1 Flash Free | Free | Free | Free | - |
-| MiniMax M3.1 Flash Free | Free | Free | Free | - |
-| Beam Free | Free | Free | Free | - |
 | Flint 40B Free | Free | Free | Free | - |
-| LongCat 2.5 Free | Free | Free | Free | - |
+| Hy4 flash Free | Free | Free | Free | - |
 | MiMo-V2.6-Flash Free | Free | Free | Free | - |
-| Nemotron 3 Ultra Free | Free | Free | Free | - |
 | Nemotron 3.5 Lightning Free | Free | Free | Free | - |
 | Nemotron 3.5 Super VL Free | Free | Free | Free | - |
+| SubQ Savant 1.4 Free | Free | Free | Free | - |
 | Jev 1.13 Free | Free | Free | - | - |
+| Jev 1.14 | $0.042 | Free | - | - |
 | Jev 1.13 | $0.042 | Free | - | - |
 | Gemini Decision 1 | $0.10 | Free | - | - |
 | GPT 6 Luna Decision (≤ 272K tokens) | $0.10 | Free | $0.01 | $0.125 |
@@ -114,20 +156,20 @@ For subscription models, see [Go privacy](./go-privacy.md).
 | MiniMax M2.7 | $0.30 | $1.20 | $0.06 | - |
 | MiniMax M2.5 | $0.30 | $1.20 | $0.06 | - |
 | GLM 5.3 Flash | $0.15 | $0.50 | $0.03 | - |
-| GLM 5.3 | $1.40 | $4.40 | $0.26 | - |
-| GLM 5.2 | $1.40 | $4.40 | $0.26 | - |
-| GLM 5.1 | $1.40 | $4.40 | $0.26 | - |
-| GLM 5 | $1.00 | $3.20 | $0.20 | - |
-| Kimi K2.7 Code | $0.95 | $4.00 | $0.19 | - |
+| GLM 5.3 (60% off) | ~~$1.40~~ $0.56 | ~~$4.40~~ $1.76 | ~~$0.26~~ $0.104 | - |
+| Kimi K3.1 Pro | $2.00 | $10.00 | $0.20 | $2.00 |
 | Kimi K3 | $3.00 | $15.00 | $0.30 | $3.00 |
 | Kimi K2.6 | $0.95 | $4.00 | $0.16 | - |
 | Kimi K2.5 | $0.60 | $3.00 | $0.10 | - |
 | Mistral Large 4 (50% off) | ~~$1.36~~ $0.68 | ~~$4.18~~ $2.09 | ~~$0.14~~ $0.07 | - |
+| Amazon Ergo 1.0 | $1.10 | $3.30 | $0.033 | $1.375 |
+| Qwen3.8 Omni Flash | $0.113 | $0.382 | $0.014 | $0.113 |
 | Qwen3.8 Max | $2.00 | $6.00 | $0.25 | $2.50 |
 | Qwen3.8 Flash | $0.15 | $0.47 | $0.016 | $0.20 |
 | Qwen3.6 Plus | $0.50 | $3.00 | $0.05 | $0.625 |
 | Qwen3.5 Plus | $0.20 | $1.20 | $0.02 | $0.25 |
-| DeepSeek V4.1 Flash | $0.30 | $1.20 | $0.006 | - |
+| DeepSeek V4.1 Flash Ultra Fast | $1.20 | $4.80 | $0.024 | - |
+| DeepSeek V4.1 Flash (60% off) | ~~$0.30~~ $0.12 | ~~$1.20~~ $0.48 | ~~$0.006~~ $0.0024 | - |
 | DeepSeek V4 Pro | $1.74 | $3.48 | $0.145 | - |
 | Claude Fable 5.2 | $8.00 | $40.00 | $0.20 | $10.00 |
 | Claude Fable 5.1 | $10.00 | $50.00 | $0.25 | $12.50 |
@@ -141,22 +183,18 @@ For subscription models, see [Go privacy](./go-privacy.md).
 | Claude Sonnet 5.5 | $2.00 | $10.00 | $0.10 | $2.50 |
 | Claude Sonnet 5 | $2.00 | $10.00 | $0.20 | $2.50 |
 | Claude Sonnet 4.6 | $3.00 | $15.00 | $0.30 | $3.75 |
-| Claude Sonnet 4.5 (≤ 200K tokens) | $3.00 | $15.00 | $0.30 | $3.75 |
-| Claude Sonnet 4.5 (> 200K tokens) | $6.00 | $22.50 | $0.60 | $7.50 |
 | Claude Haiku 5.5 (≤ 100K tokens) | $0.10 | $0.50 | $0.01 | $0.125 |
 | Claude Haiku 5.5 (> 100K tokens) | $0.50 | $2.50 | $0.05 | $0.625 |
 | Claude Haiku 4.5 | $1.00 | $5.00 | $0.10 | $1.25 |
-| Gemini 4 Carbon (50% off) | ~~$4.00~~ $2.00 | ~~$20.00~~ $10.00 | ~~$0.20~~ $0.10 | - |
-| Gemini 4 Argon (50% off) | ~~$4.00~~ $2.00 | ~~$20.00~~ $10.00 | ~~$0.20~~ $0.10 | - |
+| Gemini 4 Neon | $3.00 | $15.00 | $0.15 | - |
+| Gemini 4 Carbon | $4.00 | $20.00 | $0.20 | - |
+| Gemini 4 Argon | $4.00 | $20.00 | $0.20 | - |
 | Gemini 4 Hydrogen | $1.50 | $7.50 | $0.075 | - |
 | Gemini 3.8 Flash (50% off) | ~~$1.50~~ $0.75 | ~~$7.50~~ $3.75 | ~~$0.15~~ $0.075 | - |
 | Gemini 3.7 Flash (50% off) | ~~$1.50~~ $0.75 | ~~$7.50~~ $3.75 | ~~$0.15~~ $0.075 | - |
 | Gemini 3.6 Flash (50% off) | ~~$1.50~~ $0.75 | ~~$7.50~~ $3.75 | ~~$0.15~~ $0.075 | - |
 | Gemini 3.5 Flash | $1.50 | $9.00 | $0.15 | - |
 | Gemini 3.5 Flash Lite | $0.30 | $2.50 | $0.03 | - |
-| Gemini 3.1 Pro (≤ 200K tokens) | $2.00 | $12.00 | $0.20 | - |
-| Gemini 3.1 Pro (> 200K tokens) | $4.00 | $18.00 | $0.40 | - |
-| Gemini 3 Flash | $0.50 | $3.00 | $0.05 | - |
 | Grok 4.7 (≤ 200K tokens) | $2.00 | $6.00 | $0.50 | - |
 | Grok 4.7 (> 200K tokens) | $4.00 | $12.00 | $1.00 | - |
 | Grok 4.6 (≤ 200K tokens) | $2.00 | $6.00 | $0.50 | - |
@@ -169,6 +207,10 @@ For subscription models, see [Go privacy](./go-privacy.md).
 | Muse Wonder 1.0 | $4.00 | $20.00 | $0.20 | - |
 | Muse Spark 1.3 | $1.25 | $4.25 | $0.15 | - |
 | Muse Spark 1.2 | $1.25 | $4.25 | $0.15 | - |
+| GPT 6.2 Astra (≤ 272K tokens) | $8.00 | $40.00 | $0.40 | $10.00 |
+| GPT 6.2 Astra (> 272K tokens) | $16.00 | $60.00 | $0.80 | $20.00 |
+| GPT 6.2 Sol (≤ 272K tokens) | $2.00 | $10.00 | $0.10 | $2.50 |
+| GPT 6.2 Sol (> 272K tokens) | $4.00 | $15.00 | $0.20 | $5.00 |
 | GPT 6 Astra (≤ 272K tokens) | $10.00 | $50.00 | $1.00 | $12.50 |
 | GPT 6 Astra (> 272K tokens) | $20.00 | $75.00 | $2.00 | $25.00 |
 | GPT 6 Sol (≤ 272K tokens) | $2.00 | $10.00 | $0.20 | $2.50 |
@@ -203,9 +245,9 @@ For subscription models, see [Go privacy](./go-privacy.md).
 | GPT 5 Codex | $1.07 | $8.50 | $0.107 | - |
 | GPT 5 Nano | $0.05 | $0.40 | $0.005 | - |
 
-**Gemini 4 Carbon and Gemini 4 Argon:** The 50% discount applies through November 30, 2026.
-
 **Gemini 3.8 Flash, Gemini 3.7 Flash, and Gemini 3.6 Flash:** The 50% discount applies through December 31, 2026.
+
+**DeepSeek V4.1 Flash Ultra Fast:** This ultra-fast version is temporary and only available for a limited time.
 
 You may notice [low-cost models](https://opencode.ai/docs/models/), such as Haiku, Nano, or Flash, in your usage history. OpenCode uses these models to generate session titles.
 
@@ -213,13 +255,15 @@ A processing fee of 4.6% + $0.31 is added to each credit purchase to cover payme
 
 ## Notes
 
-- Prices are per 1M tokens; "(≤ N tokens)" / "(> N tokens)" rows are context-size tiers. Struck-through prices (`~~`) are the list price before the stated discount.
-- Source oddities kept verbatim: several models in the deprecated table with past dates (GPT 5.2 Codex, GPT 5.1 Codex, GPT 5 Codex, MiniMax M2.5, GLM 5, Kimi K2.5, ...) still appear in the pricing table; the "Privacy Policy" link in the Nemotron entries points to the NVIDIA API Trial Terms of Service PDF.
+- Source: https://opencode.ai/docs/console/models/#pricing (anomalyco/opencode tag v2.5.1, commit d98c6c1, retrieved 2026-12-10)
+- Prices are per 1M tokens unless a row says otherwise (image models per image, video models per second). "(≤ N tokens)" / "(> N tokens)" rows are context-size tiers. Struck-through prices (`~~`) are the list price before the stated discount.
+- Source oddities kept verbatim: several models in the deprecated table with past dates (GPT 5.2 Codex, GPT 5.1 Codex, GPT 5 Codex, MiniMax M2.5, Kimi K2.5, ...) still appear in the pricing table.
 - The `docs.anthropic.com` link in the Anthropic entry is as written in the source.
 
 ## Related
 
 - [Model endpoints](./models-endpoints.md)
+- [Image, video and embedding models](./models-media-embeddings.md)
 - [Go privacy](./go-privacy.md)
 - [Billing](../workspace/billing.md)
 - [Budgets](../workspace/budgets.md)

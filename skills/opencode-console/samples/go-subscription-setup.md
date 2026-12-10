@@ -33,7 +33,7 @@ x-opencode-session: ses_...
 
 ## Notes
 
-- Subscribe in the Console, copy the API key, run `/connect`, select **OpenCode Go**, and paste the key.
-- Go and Go Plus are for single-member workspaces; Go Teams covers every member of a multi-member workspace.
+- Subscribe in the Console, run `/connect`, select **OpenCode**, and sign in with your OpenCode account.
+- Go and Go Plus cover the member who subscribes and the workspace's API keys; other invited members use free models or the workspace balance. Go Teams covers every member of the workspace, starting from one member.
 - Clients should identify with their own user agent (for example `my-coding-agent/1.0`) and send a stable `x-opencode-session` per conversation.
-- Go base URL for other harnesses is `https://opencode.ai/inference/go`. Prices and limits are listed in the Go reference page and may change.
+- Go base URL for other harnesses is `https://opencode.ai/inference/go`. Per-model prices and limits are on the live Console Go page and in the models endpoint, and may change.

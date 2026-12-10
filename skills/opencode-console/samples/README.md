@@ -5,6 +5,7 @@
 | Claude Code via Console | Point Claude Code at the Console gateway with two environment variables, then persist the setup, switch to Go, and add the Console MCP server. | [claude-code-via-console.md](./claude-code-via-console.md) |
 | Codex via Console | Add Console as a Codex model provider (pay-as-you-go or Go), keep both with a profile, and add the Console MCP server. | [codex-via-console.md](./codex-via-console.md) |
 | Hermes via Console | Use the built-in OpenCode providers of Hermes Agent for pay-as-you-go (`opencode-zen`) or Go (`opencode-go`), and add the Console MCP server. | [hermes-via-console.md](./hermes-via-console.md) |
+| OpenClaw via Console | Use the `opencode` and `opencode-go` providers of OpenClaw, sign in or use an API key, set a default model, and add the Console MCP server. | [openclaw-via-console.md](./openclaw-via-console.md) |
 | Pi via Console | Use the built-in `opencode` and `opencode-go` providers of the Pi coding agent, set a default model, and add the Console MCP server. | [pi-via-console.md](./pi-via-console.md) |
 | Raycast via Console | Use Console and Go models in Raycast AI through the OpenCode extension, and add the Console MCP server. | [raycast-via-console.md](./raycast-via-console.md) |
 | Harness Base URLs and Sessions | Choose the Console base URL for your plan, append the API path your harness speaks, and send a stable session header. | [harness-base-urls-sessions.md](./harness-base-urls-sessions.md) |

@@ -15,7 +15,7 @@ curl https://opencode.ai/inference/systemone/v1/systemone \
   -H "Authorization: Bearer $OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "jev-1.13",
+    "model": "jev-1.14",
     "state": "My payments have failed for three days and I am losing sales. Please help now.",
     "questions": {
       "is_urgent": {
@@ -33,7 +33,7 @@ curl https://opencode.ai/inference/systemone/v1/systemone \
   -H "Authorization: Bearer $OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "jev-1.13",
+    "model": "jev-1.14",
     "state": "My order arrived late and the item is damaged. I want a refund.",
     "questions": {
       "department": {
@@ -54,7 +54,7 @@ curl https://opencode.ai/inference/systemone/v1/systemone \
   }'
 ```
 
-Use `jev-1.13-free` instead of `jev-1.13` to use the limited-time free model. See the [TypeSafe AI documentation](https://docs.typesafe.ai/) for details about question types and response fields.
+Use `jev-1.13-free` to use the limited-time free model, which runs Jev 1.13. See the [TypeSafe AI documentation](https://docs.typesafe.ai/) for details about question types and response fields.
 
 ### GPT 6 Luna Decision and Gemini Decision 1
 
@@ -78,6 +78,8 @@ curl https://opencode.ai/inference/systemone/v1/systemone \
 
 ## Notes
 
+- Source: https://opencode.ai/docs/console/models/#endpoints (anomalyco/opencode tag v2.5.1, commit d98c6c1, retrieved 2026-12-10)
+- [Go](./go-endpoints.md) serves the decision models it includes at `/inference/go/systemone/v1/systemone`; OpenAI's Decisions format is accepted at `/inference/openai/v1/decisions` (and `/inference/go/openai/v1/decisions`).
 - Sections "Jev" and "GPT 6 Luna Decision and Gemini Decision 1" are H3 headings under "Endpoints"; their anchors were not measured, so `source` points at `#endpoints`.
 - Prices for these models are in [Model pricing](./models-pricing.md); endpoint rows are in [Model endpoints](./models-endpoints.md).
 

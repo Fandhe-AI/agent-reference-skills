@@ -46,6 +46,7 @@ Append the provider's API path to the Console API URL. Console forwards the requ
 | Responses API | `/responses` |
 | Anthropic Compatible | `/messages` |
 | Google Generative AI | `/models/<model>:generateContent` |
+| Embeddings | `/embeddings` |
 
 Send the model ID as it appears on the provider page. When a model has a different API ID upstream, Console rewrites it. Requests for models that are not enabled on the connection are rejected.
 
@@ -107,6 +108,7 @@ Requests count toward [budgets](https://opencode.ai/docs/console/budgets/) using
 
 ## Notes
 
+- Source: https://opencode.ai/docs/console/api/providers/ (anomalyco/opencode tag v2.5.1, commit d98c6c1, retrieved 2026-12-10)
 - Distinct from the OpenCode server HTTP API covered by opencode-build.
 - `conn_...` in the examples is a placeholder for the connection ID shown as the **Console API URL** on the provider's page.
 

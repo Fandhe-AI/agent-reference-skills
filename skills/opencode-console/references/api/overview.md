@@ -4,7 +4,7 @@ source: https://opencode.ai/docs/console/api/
 
 # API Overview
 
-The Console API lets your scripts and integrations call models. Every request authenticates with an API key.
+The Console API lets your scripts and integrations call models and export usage. Every request authenticates with an API key.
 
 ## Signature / Usage
 
@@ -15,8 +15,12 @@ curl --fail-with-body "https://opencode.ai/inference/v1/models" \
 
 | API | Endpoints |
 | --- | --- |
+| [Models](./models.md) | `https://opencode.ai/console/api/v1/models` |
 | [Inference](./inference.md) | `https://opencode.ai/inference/...` |
+| [Batches](./batches.md) | `https://opencode.ai/inference/v1/batches` |
+| [AI SDK](./ai-sdk.md) | `@opencode/ai-sdk-provider` |
 | [Providers](./providers.md) | `https://opencode.ai/inference/custom/...` |
+| [Usage export](./usage-export.md) | `https://opencode.ai/console/api/v2/usage/export` |
 
 ### API keys
 
@@ -140,11 +144,16 @@ Revoked and expired keys stop working immediately and return HTTP `401`.
 
 ## Notes
 
+- Source: https://opencode.ai/docs/console/api/ (anomalyco/opencode tag v2.5.1, commit d98c6c1, retrieved 2026-12-10)
 - Distinct from the OpenCode server HTTP API covered by opencode-build.
 - Revoked or expired key: HTTP `401`. Request outside key permissions: HTTP `403`.
 
 ## Related
 
+- [Model list API](./models.md)
 - [Inference API](./inference.md)
+- [Batch API](./batches.md)
+- [AI SDK provider](./ai-sdk.md)
 - [Providers API](./providers.md)
+- [Usage export API](./usage-export.md)
 - [Harnesses](../harnesses/overview.md)

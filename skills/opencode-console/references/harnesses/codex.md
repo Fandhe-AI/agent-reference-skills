@@ -6,6 +6,8 @@ source: https://opencode.ai/docs/console/harnesses/codex/
 
 Codex speaks the OpenAI Responses API. Point it at Console and use any paid or Go model, including Claude, Gemini, and open models. Console translates the request for models that don't accept Responses.
 
+The [Console CLI](https://opencode.ai/docs/console/harnesses/#console-cli) sets up Codex with one command, including the workspace's policies, MCP servers, skills and instructions. Run `npx @opencode/console setup codex`. The steps below set it up by hand.
+
 ## Signature / Usage
 
 Add Console as a model provider in `~/.codex/config.toml` and make it the default.
@@ -91,6 +93,7 @@ codex mcp login opencode-console
 
 ## Notes
 
+- Source: https://opencode.ai/docs/console/harnesses/codex/ (anomalyco/opencode tag v2.5.1, commit d98c6c1, retrieved 2026-12-10)
 - Codex only reads model providers from `~/.codex/config.toml`. A project's `.codex/config.toml` cannot set them.
 - Codex itself (CLI, config.toml, AGENTS.md, MCP) is covered by openai-codex; this page covers only routing it through the OpenCode Console gateway.
 - Distinct from the OpenCode server HTTP API covered by opencode-build.

@@ -6,6 +6,8 @@ source: https://opencode.ai/docs/console/harnesses/pi/
 
 [Pi](https://pi.dev) includes OpenCode providers for pay-as-you-go and Go. It picks the right API for each paid or Go model. Free-tier chat models require OpenCode and return HTTP `403` from Pi.
 
+The [Console CLI](https://opencode.ai/docs/console/harnesses/#console-cli) sets up Pi with one command, including the workspace's policies, MCP servers, skills and instructions. Run `npx @opencode/console setup pi`. The steps below set it up by hand.
+
 ## Signature / Usage
 
 Both providers read the key from `OPENCODE_API_KEY`. Create a [personal API key](./overview.md).
@@ -66,6 +68,7 @@ pi mcp login opencode-console
 
 ## Notes
 
+- Source: https://opencode.ai/docs/console/harnesses/pi/ (anomalyco/opencode tag v2.5.1, commit d98c6c1, retrieved 2026-12-10)
 - Distinct from the OpenCode server HTTP API covered by opencode-build.
 - The MCP protocol spec is mcp-spec.
 

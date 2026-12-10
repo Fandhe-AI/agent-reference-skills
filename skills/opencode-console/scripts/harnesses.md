@@ -4,9 +4,49 @@ source: https://opencode.ai/docs/console/harnesses/
 
 # Harness Setup Commands
 
-Commands for pointing external harnesses (Claude Code, Codex, Hermes, Pi) at Console and adding the Console MCP server.
+Commands for pointing external harnesses (Claude Code, Codex, Hermes, OpenClaw, Pi) at Console and adding the Console MCP server.
 
 ## Signature / Usage
+
+### Console CLI
+
+Source: https://opencode.ai/docs/console/harnesses/#console-cli (needs Node.js 22 or later; opens the browser to approve the sign-in and pick the workspace)
+
+```bash
+npx @opencode/console setup claude-code
+npx @opencode/console setup codex
+npx @opencode/console setup hermes
+npx @opencode/console setup openclaw
+npx @opencode/console setup pi
+npx @opencode/console setup deepseek-harness
+```
+
+Keep the harness's own sign-in and models (Claude Code, Codex, Hermes, OpenClaw):
+
+```bash
+npx @opencode/console setup codex --keep-provider
+```
+
+### OpenClaw
+
+Source: https://opencode.ai/docs/console/harnesses/openclaw/
+
+```bash
+openclaw models auth login --provider opencode-go --method oauth
+```
+
+```bash
+openclaw onboard --opencode-go-api-key "$OPENCODE_API_KEY"
+```
+
+```bash
+openclaw models list --provider opencode-go
+```
+
+```bash
+openclaw mcp set opencode-console '{"url":"https://opencode.ai/console/mcp","transport":"streamable-http","auth":"oauth"}'
+openclaw mcp login opencode-console
+```
 
 ### Claude Code
 
@@ -21,7 +61,7 @@ claude --model claude-sonnet-5-5
 Pick a model for a single run:
 
 ```bash
-claude --model gpt-6.1-sol
+claude --model kimi-k3
 ```
 
 Add the Console MCP server:
@@ -109,6 +149,8 @@ pi update --models
 - Claude Code: use `ANTHROPIC_AUTH_TOKEN`, not `ANTHROPIC_API_KEY`; run `/logout` first if signed in to a Claude account. The harness itself is covered by anthropic-claude-code.
 - Codex: model providers are read only from `~/.codex/config.toml`. The harness itself is covered by openai-codex.
 - Hermes: the harness itself is covered by hermes-agent.
+- OpenClaw: no dedicated skill; the pay-as-you-go provider is a plugin (`openclaw plugins install @openclaw/opencode-provider`) and browser sign-in needs OpenClaw 2026.11.7 or later.
+- The Console CLI is a Node.js 22+ command (`npx @opencode/console`); run it only if you accept it editing the harness's configuration.
 - Console MCP endpoint is `https://opencode.ai/console/mcp`; the protocol spec is mcp-spec, and Claude Code / Codex MCP settings are covered by their own skills.
 - Config-file snippets (`settings.json`, `config.toml`, `config.yaml`) are in the harness pages and are not repeated here.
 

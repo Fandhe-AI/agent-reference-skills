@@ -24,7 +24,7 @@ hermes mcp add opencode-console --url https://opencode.ai/console/mcp --auth oau
 hermes mcp login opencode-console
 ```
 
-Or in the config file (then run `/reload-mcp` in a session):
+Or in the config file (then run `/reload mcp` in a session):
 
 ```yaml title="~/.hermes/config.yaml"
 mcp_servers:

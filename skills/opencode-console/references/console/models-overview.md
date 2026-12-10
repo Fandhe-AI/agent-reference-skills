@@ -4,14 +4,14 @@ source: https://opencode.ai/docs/console/models/
 
 # Models
 
-OpenCode Console provides a list of models tested and verified by the OpenCode team. Sign in, add credits, and get an API key to use them with OpenCode or another coding agent.
+OpenCode Console provides a list of models tested and verified by the OpenCode team. Sign in and add credits to use them with OpenCode, or create an API key for another coding agent.
 
 Console works like any other provider in OpenCode. It's **completely optional**, and you can use any other provider instead. For a subscription with included usage, see [OpenCode Go](./go-overview.md).
 
 ## Signature / Usage
 
-1. Sign in to the [console](https://opencode.ai/console), add your billing details and credits, and copy your API key.
-2. Run `/connect` in the TUI, choose the OpenCode pay-as-you-go provider, and paste your API key.
+1. Sign in to the [console](https://opencode.ai/console) and add your billing details and credits.
+2. Run `/connect` in the TUI, select **OpenCode**, and sign in with your OpenCode account.
 
    ```text
    /connect
@@ -54,6 +54,7 @@ We built Console to:
 
 ## Notes
 
+- Source: https://opencode.ai/docs/console/models/ (anomalyco/opencode tag v2.5.1, commit d98c6c1, retrieved 2026-12-10)
 - Console is a gateway to third-party models; the provider APIs themselves are covered by openai-api-core / anthropic-api-core / google-gemini-api.
 - Endpoint list, model IDs and AI SDK packages are in [Model endpoints](./models-endpoints.md); prices, free models and privacy are in [Model pricing](./models-pricing.md).
 

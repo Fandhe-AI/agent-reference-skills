@@ -67,7 +67,7 @@ Every payment appears under **Invoices** with its status and a link to **Downloa
 | Balance top-up | Adding credits |
 | Automatic top-up | Auto-recharge |
 | Go subscription | Subscribing to Go, Go Plus, or Go Teams |
-| Go renewal | Monthly Go renewal |
+| Go renewal | Renewing Go, Go Plus, or Go Teams |
 | Go Plus upgrade | Upgrading Go to Go Plus |
 | Go Teams upgrade | Upgrading Go or Go Plus to Go Teams |
 | Go Teams member | A member joining a workspace on Go Teams |
@@ -92,6 +92,7 @@ Workspaces with a credit agreement can be invoiced monthly instead of buying cre
 
 ## Notes
 
+- Source: https://opencode.ai/docs/console/billing/ (anomalyco/opencode tag v2.5.1, commit d98c6c1, retrieved 2026-12-10)
 - Spending caps are configured in [Budgets](./budgets.md); budget exhaustion returns HTTP `429`, credit exhaustion returns HTTP `402`.
 - The W-9 link is `/assets/anomaly-w9.pdf` in the source (site-relative); it is rendered here as `https://opencode.ai/assets/anomaly-w9.pdf` and was not fetched.
 - OpenCode Go is a Console subscription name, not the Go programming language (go-echo).
