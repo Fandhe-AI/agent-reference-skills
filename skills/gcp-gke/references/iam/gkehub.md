@@ -6,7 +6,7 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions/gkehub
 
 ## Signature / Usage
 
-Predefined roles of `gkehub` (role ID, description, included permissions) and, for each permission, the roles that contain it.
+Predefined roles of `gkehub` (role ID, description, included permissions) and, for each permission of this service, the roles that contain it. The permissions table covers only the permissions the official page lists for this service (the `gkehub.*` namespace). Roles can also include permissions of other services (for example `resourcemanager.projects.get` in `roles/gkehub.admin`); those appear only in the per-role Permissions lists, so a permission missing from the table is not evidence that no role grants it.
 
 ### Roles
 
@@ -72,23 +72,27 @@ Predefined roles of `gkehub` (role ID, description, included permissions) and, f
 
 #### GKE Hub Cross Project Service Agent (`roles/gkehub.crossProjectServiceAgent`)
 
-- Gives the GKE Hub service agent permission to manage the project for cross-project fleet registration. > \[!WARNING\] > \*\*Warning:\*\* Do not grant service agent roles to any principals except service agents (https://docs.cloud.google.com/iam/docs/service-agents).
+- Gives the GKE Hub service agent permission to manage the project for cross-project fleet registration.
+- **Warning:** Do not grant service agent roles to any principals except service agents (https://docs.cloud.google.com/iam/docs/service-agents).
 - Permissions (2): `resourcemanager.projects.getIamPolicy`, `resourcemanager.projects.setIamPolicy`
 
 #### GKE Hub Service Agent (`roles/gkehub.serviceAgent`)
 
-- Gives the GKE Hub service agent access to Cloud Platform resources. > \[!WARNING\] > \*\*Warning:\*\* Do not grant service agent roles to any principals except service agents (https://docs.cloud.google.com/iam/docs/service-agents).
+- Gives the GKE Hub service agent access to Cloud Platform resources.
+- **Warning:** Do not grant service agent roles to any principals except service agents (https://docs.cloud.google.com/iam/docs/service-agents).
 - Permissions (83): `container.clusterRoleBindings.create`, `container.clusterRoleBindings.delete`, `container.clusterRoleBindings.get`, `container.clusterRoleBindings.list`, `container.clusterRoleBindings.update`, `container.clusterRoles.bind`, `container.clusterRoles.create`, `container.clusterRoles.delete`, `container.clusterRoles.escalate`, `container.clusterRoles.get`, `container.clusterRoles.list`, `container.clusterRoles.update`, `container.clusters.connect`, `container.clusters.get`, `container.clusters.list`, `container.clusters.update`, `container.customResourceDefinitions.create`, `container.customResourceDefinitions.delete`, `container.customResourceDefinitions.get`, `container.customResourceDefinitions.list`, `container.customResourceDefinitions.update`, `container.namespaces.get`, `container.operations.get`, `container.thirdPartyObjects.create`, `container.thirdPartyObjects.delete`, `container.thirdPartyObjects.get`, `container.thirdPartyObjects.list`, `container.thirdPartyObjects.update`, `gkehub.features.create`, `gkehub.features.get`, `gkehub.features.list`, `gkehub.fleet.create`, `gkehub.fleet.get`, `gkehub.gateway.delete`, `gkehub.gateway.generateCredentials`, `gkehub.gateway.get`, `gkehub.gateway.patch`, `gkehub.gateway.post`, `gkehub.gateway.put`, `gkehub.locations.get`, `gkehub.locations.list`, `gkehub.memberships.create`, `gkehub.memberships.generateConnectManifest`, `gkehub.memberships.get`, `gkehub.memberships.list`, `gkehub.operations.get`, `gkemulticloud.awsClusters.get`, `gkemulticloud.azureClusters.get`, `gkeonprem.bareMetalClusters.get`, `gkeonprem.vmwareClusters.get`, `logging.buckets.create`, `logging.buckets.get`, `logging.buckets.list`, `logging.buckets.update`, `logging.exclusions.create`, `logging.exclusions.delete`, `logging.exclusions.get`, `logging.exclusions.list`, `logging.exclusions.update`, `logging.sinks.create`, `logging.sinks.delete`, `logging.sinks.get`, `logging.sinks.list`, `logging.sinks.update`, `logging.views.create`, `logging.views.get`, `logging.views.list`, `logging.views.update`, `monitoring.metricsScopes.link`, `resourcemanager.projects.get`, `resourcemanager.projects.list`, `serviceusage.catalogs.listMembers`, `serviceusage.consumerpolicy.analyze`, `serviceusage.consumerpolicy.get`, `serviceusage.effectivepolicy.get`, `serviceusage.groups.list`, `serviceusage.groups.listExpandedMembers`, `serviceusage.groups.listMembers`, `serviceusage.services.get`, `serviceusage.services.list`, `serviceusage.services.listApis`, `serviceusage.services.listDependentServices`, `serviceusage.values.test`
 
-### Example: grant a role
+### Example: inspect a role
 
-Generated example (not in the official docs) granting the first role on this page on a whole project (the role entry on this page does not list the lowest-level resources where it can be granted; granting it on a narrower resource, where the role supports that, limits the scope):
+Generated example (not in the official docs) describing the first role on this page; it reads the role definition and does not change any IAM policy:
 
 ```bash
-gcloud projects add-iam-policy-binding PROJECT_ID \
-  --member="user:EMAIL_ADDRESS" \
-  --role="roles/gkehub.admin"
+gcloud iam roles describe roles/gkehub.admin
 ```
+
+This page gives no grant command: choose the least-privileged role that covers the task, and grant it on the narrowest resource the role supports (this role entry does not list its lowest-level resources). To check whether a role can be granted on a specific resource narrower than the project, list the roles grantable on that resource with `gcloud iam list-grantable-roles RESOURCE`, where `RESOURCE` is the full resource name or URI (the command is covered by the gcp-foundation skill).
+
+## Options / Props
 
 ### Permissions and the roles that contain them
 
