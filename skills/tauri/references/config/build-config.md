@@ -50,7 +50,7 @@ The Build configuration object (`build` in `tauri.conf.json`), plus `RunnerConfi
 
 - The `beforeDevCommand`, `beforeBuildCommand` and `beforeBundleCommand` commands receive the environment variables `TAURI_ENV_PLATFORM`, `TAURI_ENV_ARCH`, `TAURI_ENV_FAMILY`, `TAURI_ENV_PLATFORM_VERSION` and `TAURI_ENV_TARGET_TRIPLE` so they can adapt to the target being built. `TAURI_ENV_DEBUG` is set to `true` for debug builds and is not set otherwise.
 - `removeUnusedCommands`: tauri-cli reads this and sets environment variables for the build script and macros, which try to get all the allowed commands and remove the rest. It does not account for dynamically added ACLs when using the `dynamic-acl` feature flag (currently enabled by default). Requires tauri-plugin 2.1 and tauri 2.4.
-- Source: `tauri-apps/tauri@tauri-v2.12.4` `crates/tauri-schema-generator/schemas/config.schema.json` (`definitions.BuildConfig` and referenced types).
+- Source: `tauri-apps/tauri@tauri-v2.13.0` `crates/tauri-schema-generator/schemas/config.schema.json` (`definitions.BuildConfig` and referenced types).
 
 ## Related
 

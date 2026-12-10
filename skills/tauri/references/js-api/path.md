@@ -53,6 +53,7 @@ All are `(): Promise<string>`, call `plugin:path|resolve_directory` with the mat
 | Function | Signature | Description |
 | --- | --- | --- |
 | resolveResource | `resolveResource(resourcePath: string): Promise<string>` | Full path to a resource; must follow the syntax of `tauri.conf.json > bundle > resources`, keeping subfolders and parent components (`../`) |
+| resolveExternalBin | `resolveExternalBin(name: string): Promise<string>` | Resolves the path to a sidecar binary configured in `bundle > externalBin` (2.13.0). `name` is the file name without the target triple suffix, e.g. `my-sidecar` for a sidecar configured as `binaries/my-sidecar`. Sidecars are placed next to the main executable, so this resolves to `${exe_dir}/${name}`, with the `.exe` extension appended on Windows. Permission `core:path:allow-resolve-external-bin` (part of `core:path:default`). |
 | sep | `sep(): string` | `\` on Windows, `/` on POSIX (2.0.0) |
 | delimiter | `delimiter(): string` | `;` on Windows, `:` on POSIX (2.0.0) |
 | resolve | `resolve(...paths: string[]): Promise<string>` | Resolve segments into an absolute path |
@@ -70,16 +71,21 @@ await extname('/path/to/file.html');  // 'html'
 await basename('path/to/app.conf');   // 'app.conf'
 ```
 
+```typescript
+import { resolveExternalBin } from '@tauri-apps/api/path';
+const binPath = await resolveExternalBin('my-sidecar');
+```
+
 ## Notes
 
 - All commands used by this module are part of the default-enabled `core:path:default` permission set.
 - Android: user directories are sandboxed per app; `desktopDir`, `executableDir`, `fontDir`, `runtimeDir`, `templateDir` (and matching `BaseDirectory` variants) do not exist; the rest resolve inside the app's own storage.
 - iOS: every directory resolves inside the app sandbox; paths change between installs, so resolve at runtime instead of persisting absolute paths.
-- Linux `resourceDir` wording differs between `@tauri-apps/api` 2.12.4 (below) and the Rust `PathResolver::resource_dir` rustdoc at tauri 2.12.5 (see the Path Resolver page); both are kept verbatim.
+- Linux `resourceDir` wording differs between `@tauri-apps/api` 2.12.4 (below; the Linux `resourceDir` wording was not re-read at 2.13.0) and the Rust `PathResolver::resource_dir` rustdoc at tauri 2.12.5 (see the Path Resolver page); both are kept verbatim.
 - `resourceDir` is not a contract. Windows: directory containing the main executable. Linux: in an AppImage `${APPDIR}/usr/lib/${exe_name}`, otherwise `/usr/lib/${exe_name}`, and from `src-tauri/target/(debug|release)/` it is `${exe_dir}/../lib/${exe_name}`. macOS: `${exe_dir}/../Resources` (inside .app). iOS: `${exe_dir}/assets`. Android: resources are APK assets, so a special URI prefix `asset://localhost/` is returned, usable with the file system plugin.
 - Breaking change on Android in `tauri` 2.12.0: `videoDir()` and the `$VIDEO` path variable used to resolve to external cache storage (`.../cache`) and now resolve to the app-specific Movies directory (`.../files/Movies`); files written to the old location are not found at the new one.
 - Tauri (Rust core + system WebView). Not Electron's API (`app.getPath`); see the electron skill for Electron.
-- Source: `tauri-apps/tauri@tauri-v2.12.4` `packages/api/src/path.ts`.
+- Source: `tauri-apps/tauri@tauri-v2.13.0` `packages/api/src/path.ts`.
 
 ## Related
 

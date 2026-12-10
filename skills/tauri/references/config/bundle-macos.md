@@ -58,7 +58,7 @@ Configuration for the macOS bundles (`bundle.macOS`) and Apple Disk Image (`.dmg
 ## Notes
 
 - Defaults of `bundle.macOS` as a whole: `{"dmg": {"appPosition": {"x": 180, "y": 170}, "applicationFolderPosition": {"x": 480, "y": 170}, "windowSize": {"height": 400, "width": 660}}, "files": {}, "hardenedRuntime": true, "minimumSystemVersion": "10.13"}`.
-- Source: `tauri-apps/tauri@tauri-v2.12.4` `crates/tauri-schema-generator/schemas/config.schema.json` (`definitions.MacConfig`, `DmgConfig`, `Position`, `Size`).
+- Source: `tauri-apps/tauri@tauri-v2.13.0` `crates/tauri-schema-generator/schemas/config.schema.json` (`definitions.MacConfig`, `DmgConfig`, `Position`, `Size`).
 
 ## Related
 

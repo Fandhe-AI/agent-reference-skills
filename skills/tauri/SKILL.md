@@ -1,7 +1,7 @@
 ---
 name: tauri
 description: >
-  Tauri v2 (Rust + WebView のデスクトップ / モバイルアプリフレームワーク、Electron とは別) リファレンス。
+  Tauri v2 (2.13, Rust + WebView のデスクトップ / モバイルアプリフレームワーク、Electron とは別) リファレンス。
   tauri.conf.json, tauri CLI, command / invoke / Channel, AppHandle, Tauri capabilities / permissions (ACL),
   @tauri-apps/api, 公式プラグイン (fs, dialog, updater, store, sql), sidecar, 署名・配布, WebDriver。
 user-invocable: false
@@ -13,11 +13,11 @@ user-invocable: false
 
 Tauri v2。版 pin は次のとおり。
 
-- tauri crate 2.12.5（`crates/tauri` のソース差分は 2.12.4 → 2.12.5 で `path/desktop.rs` の rustdoc のみ。config スキーマは `$id` のみの差で、config / js-api / rust-api の各ページは 2.12.4 時点の内容を維持）
-- @tauri-apps/api 2.12.4（2.12.5 のタグで `packages/api/src` に変更なし）
-- @tauri-apps/cli 2.12.4
-- 公式ドキュメント: tauri-docs の v2 ブランチ、commit ed0786e（取得日 2026-11-14）。en の変更があったページ（`learn/window-menu`・`plugin/upload`・`distribute/Sign/windows`・`distribute/windows-installer`）のみ ed0786e で再取得し、他ページの `docs @ 32f68c5` 表記は据え置き（en の差分はタイポ修正のみ）
-- 公式プラグイン: plugins-workspace の各 v2 タグ（プラグインごとに最新タグ。タグは各ページの `## Notes` の Source 行を参照）
+- tauri crate 2.13.0（2026-11-28、タグ `tauri-v2.13.0`）。config スキーマ・rust-api・js-api・permissions は 2.12.5 → 2.13.0 のソース差分と公開 `.d.ts` で更新済み。rust-api のうち `builder` / `app` / `manager` / `state` / `events` / `image` / `error` / `async-runtime` / `plugin-builder` / `ipc-channel` は pub シグネチャに差分が無いことを確認したうえで docs.rs 2.12.4 表記のまま（未追従）
+- @tauri-apps/api 2.13.0（`event` / `core` / `image` は差分なし）
+- @tauri-apps/cli 2.13.0（macOS arm64 バイナリの `--help` を 2.12.4 と実測比較し全サブコマンドで同一。Linux の `--bundles` に `pacman` が加わる）
+- 公式ドキュメント: tauri-docs の v2 ブランチ、commit e79774e（取得日 2026-12-10、i18n は使わず en のみ）。ed0786e → e79774e で en の変更があったページ（develop / learn / plugin / start / distribute / reference 配下）のうちスキルに対応するページを更新し、変更の無いページの `docs @ 32f68c5` / `ed0786e` 表記は据え置き（未追従ではなく差分なし）
+- 公式プラグイン: plugins-workspace の各 v2 タグ（プラグインごとに最新タグ。2026-12-10 時点で dialog 2.9.0 / fs 2.8.0 / http 2.10.0 / sql 2.7.0 / persisted-scope 2.5.0 / websocket 2.5.1 / window-state 2.5.1 に更新、他は据え置き。タグは各ページの `## Notes` の Source 行を参照）
 
 除外: Tauri v3 alpha と Tauri v1。
 

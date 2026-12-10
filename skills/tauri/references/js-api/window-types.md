@@ -144,7 +144,7 @@ Configuration for `new Window(label, options)`; also the window part of `Webview
 
 - `CloseRequestedEvent` and the `Window` class are documented in [window](./window.md).
 - Tauri (Rust core + system WebView). Not Electron's API (`BrowserWindow` options); see the electron skill for Electron.
-- Source: `tauri-apps/tauri@tauri-v2.12.4` `packages/api/src/window.ts`.
+- Source: `tauri-apps/tauri@tauri-v2.13.0` `packages/api/src/window.ts` (`Window.setBadgeCount` iOS note, `onScaleChanged` payload `size` as `PhysicalSize`).
 
 ## Related
 

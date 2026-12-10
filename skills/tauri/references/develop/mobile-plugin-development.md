@@ -328,7 +328,7 @@ The Rust function name format is `Java_package_class_method`:
 
 ```rust
 #[cfg(target_os = "android")]
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_com_example_HelloWorld_helloWorld(
     mut env: JNIEnv,
     _class: JClass,
@@ -384,7 +384,7 @@ static func helloWorld(name: String) -> String? {
 The Rust `extern` functions must match the `@_silgen_name` annotations:
 
 ```rust
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub unsafe extern "C" fn hello_world_ffi(c_name: *const c_char) -> *mut c_char {
     let name = match CStr::from_ptr(c_name).to_str() {
         Ok(s) => s,
@@ -405,7 +405,7 @@ pub unsafe extern "C" fn hello_world_ffi(c_name: *const c_char) -> *mut c_char {
     }
 }
 
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub unsafe extern "C" fn free_hello_result_ffi(result: *mut c_char) {
     if !result.is_null() {
         drop(CString::from_raw(result));
@@ -453,7 +453,17 @@ class ExamplePlugin: Plugin {
 }
 ```
 
-Tauri automatically implements the commands `checkPermissions` and `requestPermissions`, callable from JavaScript or Rust.
+Tauri automatically implements the commands `check_permissions` and `request_permissions` (forwarded to `checkPermissions` / `requestPermissions` of the native plugin), callable from JavaScript or Rust.
+
+Calls from JavaScript go through the permission system like any other plugin command, so the plugin has to declare them and the app has to allow them:
+
+1. Add `check_permissions` and `request_permissions` to the `COMMANDS` list in the plugin's `build.rs`. This generates the `allow-check-permissions` and `allow-request-permissions` permissions.
+2. Include those permissions in the plugin's default permission set (`permissions/default.toml`), or grant them in the app's capabilities, for example `<plugin-name>:allow-check-permissions`.
+3. Invoke the commands as `plugin:<plugin-name>|check_permissions` and `plugin:<plugin-name>|request_permissions`. When the plugin has no Rust command with that name, Tauri forwards the call to the native plugin and converts the command name to camel case (`checkPermissions` and `requestPermissions`).
+
+```rust
+const COMMANDS: &[&str] = &["ping", "check_permissions", "request_permissions"];
+```
 
 JavaScript:
 
@@ -465,7 +475,7 @@ interface Permissions {
 }
 
 // check permission state
-const permission = await invoke<Permissions>('plugin:<plugin-name>|checkPermissions')
+const permission = await invoke<Permissions>('plugin:<plugin-name>|check_permissions')
 
 if (permission.postNotification === 'prompt-with-rationale') {
   // show information to the user about why permission is needed
@@ -473,7 +483,7 @@ if (permission.postNotification === 'prompt-with-rationale') {
 
 // request permission
 if (permission.postNotification.startsWith('prompt')) {
-  const state = await invoke<Permissions>('plugin:<plugin-name>|requestPermissions', { permissions: ['postNotification'] })
+  const state = await invoke<Permissions>('plugin:<plugin-name>|request_permissions', { permissions: ['postNotification'] })
 }
 ```
 
@@ -593,6 +603,9 @@ export async function onRequest(
 - Upstream iOS permissions example declares `checkPermissions` as `@objc open func` without `override`; `public override` added because `Plugin` already defines it (matching `requestPermissions`).
 - Upstream Rust example sends `{"postNotification": true}`; it was changed to the `{"permissions": ["postNotification"]}` shape used by the JavaScript example and the built-in `requestPermissions` handler.
 - The source page has a TODO noting that the Plugin Events section may duplicate Lifecycle Events.
+- Source: https://github.com/tauri-apps/tauri-docs/blob/e79774ee328580b1e273b61879334de6f15c101c/src/content/docs/develop/Plugins/develop-mobile.mdx — tauri-apps/tauri-docs@e79774e (fetched 2026-12-10)
+- tauri 2.13.0 adds `PluginHandle::run_mobile_plugin_with_webview` / `run_mobile_plugin_with_webview_async` (run a native plugin command with the calling webview), the `ORIGIN_UNAVAILABLE` / `RESULT_PENDING` errors, and the native helpers `Invoke.presentingViewController()` (iOS) / `Plugin.presentingActivity(invoke)` (Android). Source: tauri-v2.13.0 `crates/tauri/CHANGELOG.md` (fetched 2026-12-10)
+- The JNI example uses `#[unsafe(no_mangle)]` (Rust 2024 edition), as the official page now does.
 
 ## Related
 

@@ -28,7 +28,8 @@ Inputs to the CLI which may have an equivalent CLI flag. If both an environment 
 | `TAURI_BUNDLER_TOOLS_GITHUB_MIRROR` | Specify a GitHub mirror to download files and tools used by tauri bundler. |
 | `TAURI_BUNDLER_TOOLS_GITHUB_MIRROR_TEMPLATE` | Specify a GitHub mirror template to download files and tools used by tauri bundler, for example: `https://mirror.example.com/<owner>/<repo>/releases/download/<version>/<asset>`. |
 | `TAURI_SKIP_SIDECAR_SIGNATURE_CHECK` | Skip signing sidecars. |
-| `TAURI_SIGNING_PRIVATE_KEY` | Private key used to sign your app bundles, can be either a string or a path to the file. |
+| `TAURI_SIGNING_PRIVATE_KEY` | Private key used to sign your app updates and bundles, can be either a string of the key or a path to the file. |
+| `TAURI_SIGNING_PRIVATE_KEY_PATH` | Path to your private key file, supported by `tauri signer sign`. |
 | `TAURI_SIGNING_PRIVATE_KEY_PASSWORD` | The signing private key password, see `TAURI_SIGNING_PRIVATE_KEY`. |
 | `TAURI_SIGNING_RPM_KEY` | The private GPG key used to sign the RPM bundle, exported to its ASCII-armored format. |
 | `TAURI_SIGNING_RPM_KEY_PASSPHRASE` | The GPG key passphrase for `TAURI_SIGNING_RPM_KEY`, if needed. |
@@ -36,7 +37,7 @@ Inputs to the CLI which may have an equivalent CLI flag. If both an environment 
 | `APPLE_CERTIFICATE` | Base64 encoded of the `.p12` certificate for code signing. To get this value, run `openssl base64 -A -in MyCertificate.p12 -out MyCertificate-base64.txt`. |
 | `APPLE_CERTIFICATE_PASSWORD` | The password you used to export the certificate. |
 | `APPLE_ID` | The Apple ID used to notarize the application. If provided, `APPLE_PASSWORD` and `APPLE_TEAM_ID` must also be set. Alternatively, `APPLE_API_KEY` and `APPLE_API_ISSUER` can be used to authenticate. |
-| `APPLE_PASSWORD` | The Apple password used to authenticate for application notarization. Required if `APPLE_ID` is specified. An app-specific password can be used. Alternatively to entering the password in plaintext, it may be specified using a `@keychain:` or `@env:` prefix followed by a keychain password item name or environment variable name. |
+| `APPLE_PASSWORD` | The Apple password used to authenticate for application notarization. Required if `APPLE_ID` is specified. An [app-specific password](https://support.apple.com/102654) can be used. Alternatively to entering the password in plaintext, it may be specified using a `@keychain:` or `@env:` prefix followed by a keychain password item name or environment variable name. |
 | `APPLE_TEAM_ID` | Developer team ID. Find it on the Account page of the Apple Developer website, in the membership details. |
 | `APPLE_API_KEY` | Alternative to `APPLE_ID` and `APPLE_PASSWORD` for notarization authentication using JWT. Also an option to allow automated iOS certificate and provisioning profile management. |
 | `API_PRIVATE_KEYS_DIR` | Specify the directory where your AuthKey file is located. See `APPLE_API_KEY`. |
@@ -65,6 +66,7 @@ Set for each hook command (`beforeDevCommand`, `beforeBuildCommand`, ...), usefu
 ## Notes
 
 - `TAURI_DEV_HOST` (used for mobile development with a dev server) is described on the Develop overview page.
+- Source: https://github.com/tauri-apps/tauri-docs/blob/e79774ee328580b1e273b61879334de6f15c101c/src/content/docs/reference/environment-variables.mdx — tauri-apps/tauri-docs@e79774e (fetched 2026-12-10)
 
 ## Related
 

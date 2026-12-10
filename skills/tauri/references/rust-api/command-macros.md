@@ -1,5 +1,5 @@
 ---
-source: https://docs.rs/tauri/2.12.4/tauri/attr.command.html
+source: https://docs.rs/tauri/2.13.0/tauri/attr.command.html
 ---
 
 # #[command] / generate_handler! / generate_context!
@@ -37,6 +37,23 @@ tauri::Builder::default()
 ```
 
 `generate_handler!() { /* proc-macro */ }` accepts a list of command functions and creates a handler that allows commands to be called from JS with `invoke()`. `generate_context!() { /* proc-macro */ }` reads a Tauri config file and generates a `::tauri::Context`; the context embeds the frontend assets, the application icons, the resolved ACL and the parsed configuration into the binary and is passed to `tauri::Builder::run` / `tauri::Builder::build`.
+
+`command_metadata!(path)` (2.13.0; a proc-macro re-exported as `tauri::command_metadata`) returns the `tauri::ipc::CommandMetadata` of a function annotated with `#[command]`; the path is resolved like the ones passed to `generate_handler!`.
+
+```rust
+use tauri_macros::{command, command_metadata};
+/// Says hello.
+#[command]
+fn greet(name: String) -> String {
+  format!("Hello {name}")
+}
+fn main() {
+  let metadata = command_metadata!(greet);
+  assert_eq!(metadata.name, "greet");
+  assert_eq!(metadata.docs, "Says hello.");
+  assert_eq!(metadata.arguments, &["name"]);
+}
+```
 
 ## Options / Props
 
@@ -119,6 +136,7 @@ tauri::Builder::default()
 
 ## Notes
 
+- `command_metadata!` (2.13.0): the snippet above is the rustdoc example of `tauri_macros::command_metadata` (marked `rust,ignore` there), copied from `crates/tauri-macros/src/lib.rs` @ `tauri-v2.13.0`. `CommandMetadata` fields are described on the ipc page.
 - Inline plugins: when a command belongs to a plugin that is part of your application instead of a standalone crate, annotate it in the `generate_handler!` list with the `#![plugin(your_plugin_name)]` inner attribute so `build > removeUnusedCommands` can match it against the plugin permissions.
 - `generate_context!` should not be called if you use `tauri-build` to generate the context from your build script (excess computation that is discarded); use either the `tauri-build` method or this macro, not both.
 - Stability: the output of `command` and `generate_handler` is managed internally by Tauri and should not be accessed directly; it may have breaking changes. `Context` is the output of `generate_context` and is not part of the stable API; do not create it yourself unless prepared for breaking changes.

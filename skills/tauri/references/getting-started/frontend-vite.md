@@ -90,9 +90,11 @@ export default defineConfig({
 ## Notes
 
 - File-name comments are moved out of the JSON block so it stays valid JSON.
-- The source uses `'TAURI_ENV_*'`; Vite's envPrefix is a plain prefix match, so the wildcard is dropped.
+- Earlier versions of the page used `'TAURI_ENV_*'`; Vite's envPrefix is a plain prefix match, so the wildcard was dropped (the page now uses `'TAURI_ENV_'`).
+- Static assets: Vite only emits assets it can see at build time (files referenced from `index.html` or imported from JavaScript, TypeScript or CSS). A path assembled at runtime (for example `img.src = './assets/photo.png'`) is not emitted, so it works with the dev server but is missing from `dist` and therefore from the packaged app. Tauri bundles the contents of `dist` as-is, so any file Vite emits or copies there is available to the app; see Vite's Static Asset Handling (https://vite.dev/guide/assets).
 - Tauri-side integration settings only; Vite itself is covered by the vite skill (Next.js: nextjs-app, TanStack Start: tanstack-start).
 - The page recommends Vite as the default choice for SPA frameworks.
+- Source: https://github.com/tauri-apps/tauri-docs/blob/e79774ee328580b1e273b61879334de6f15c101c/src/content/docs/start/frontend/vite.mdx — tauri-apps/tauri-docs@e79774e (fetched 2026-12-10)
 
 ## Related
 

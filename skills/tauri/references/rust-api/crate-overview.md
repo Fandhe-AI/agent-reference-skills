@@ -1,5 +1,5 @@
 ---
-source: https://docs.rs/tauri/2.12.4/tauri/index.html
+source: https://docs.rs/tauri/2.13.0/tauri/index.html
 ---
 
 # tauri crate (modules, Cargo features)
@@ -42,7 +42,7 @@ pub use scope::*;
 
 ### Cargo features
 
-Default features (`[features] default` in `crates/tauri/Cargo.toml` @ `tauri-v2.12.4`): `wry`, `compression`, `common-controls-v6`, `dynamic-acl`, `x11`, `dbus`.
+Default features (`[features] default` in `crates/tauri/Cargo.toml` @ `tauri-v2.13.0`): `wry`, `compression`, `common-controls-v6`, `dynamic-acl`, `x11`, `dbus`.
 
 | Feature | Description |
 | --- | --- |
@@ -56,7 +56,9 @@ Default features (`[features] default` in `crates/tauri/Cargo.toml` @ `tauri-v2.
 | tracing | Enables `tracing` for window startup, plugins, `Window::eval`, events, IPC, updater and custom protocol request handlers. |
 | test | Enables the `test` module exposing unit test helpers. |
 | objc-exception | This feature flag is no-op since 2.3.0. |
-| linux-libxdo | Enables linking to libxdo which enables Cut, Copy, Paste and SelectAll menu items to work on Linux. |
+| linux-libxdo | This feature flag is no-op since 2.13.0 (muda runs the Cut, Copy, Paste, SelectAll, Undo and Redo predefined menu items on Linux through GTK, and through WebKitGTK's editing commands when a web view is focused). Before 2.13.0 it enabled linking to libxdo. |
+| linux-ksni | Uses the StatusNotifierItem D-Bus protocol (via the `ksni` crate) for tray icons on Linux instead of libappindicator. This enables `TrayIconEvent::Click` for left and middle clicks, tooltips and more. Requires the `tray-icon` feature. Added in 2.13.0. |
+| url-pattern | Use the URLPattern spec instead of glob patterns for URL scopes such as `OnNewWindow` `urls`. Increases the binary size since it pulls in a regex engine. Added in 2.13.0. |
 | isolation | Enables the isolation pattern. Enabled by default if the `app > security > pattern > use` config option is set to `isolation` on the `tauri.conf.json` file. |
 | custom-protocol | Feature managed by the Tauri CLI. When enabled, Tauri assumes a production environment instead of a development one. |
 | devtools | Enables the developer tools (Web inspector) and `window::Window::open_devtools`. Enabled by default on debug builds. On macOS it uses private APIs, so you can't enable it if your app will be published to the App Store. |
@@ -72,7 +74,7 @@ Default features (`[features] default` in `crates/tauri/Cargo.toml` @ `tauri-v2.
 | image-ico | Adds support to parse `.ico` image, see `image::Image`. |
 | image-png | Adds support to parse `.png` image, see `image::Image`. |
 | macos-proxy | Adds support for `WebviewBuilder::proxy_url` on macOS. Requires macOS 14+. |
-| specta | Add support for `specta::specta` with Tauri arguments such as `State`, `Window` and `AppHandle`. |
+| specta | Add support for `specta::specta` with Tauri arguments such as `State`, `Window` and `AppHandle`. Also implements `specta::Type` for `ipc::Channel`, `ipc::Request` and `ipc::Response`. |
 | protocol-asset | Cargo allowlist feature: enables the `asset` custom protocol. Automatically enabled by the Tauri CLI based on the config. |
 
 The `unstable` feature unlocks the multiwebview APIs, where a `Window` (the native window) and a `Webview` (the web content it hosts) are separate objects instead of the single `WebviewWindow` you get by default:
@@ -127,7 +129,8 @@ The `unstable` feature unlocks the multiwebview APIs, where a `Window` (the nati
 - Not Electron: Tauri's backend is a Rust binary with system WebView; see the electron skill for Electron.
 - The docs.rs feature description still cites the v1 key `tauri > macosPrivateApi`; in the Tauri 2 config the key is `app > macOSPrivateApi` (no-op since 2.12.1).
 - docs.rs shows only the type name as link text for `RESTART_EXIT_CODE` (`AppHandle`) and `devtools` (`window::Window`); the links point to `AppHandle::restart` and `Window::open_devtools`, which are spelled out here.
-- Source: docs.rs `tauri` 2.12.4 crate index; features list cross-checked with `crates/tauri/Cargo.toml` @ `tauri-v2.12.4`.
+- 2.13.0: the minimum supported Rust version (MSRV) is 1.92; `gtk` is updated to 0.19, `webkit2gtk` to 3, `wry` to 0.58, `tao` to 0.38, `muda` to 0.22 and `tray-icon` to 0.27 (the GTK update fixes the `glib::VariantStrIter` unsoundness advisory GHSA-wrw7-89jp-8q8g). New API in 2.13.0 is noted on the individual pages (`RunEvent::ActivityRequested`, `tauri::command_metadata!`, `MenuItemBuilder::handler`, `PathResolver::resolve_external_bin`, profile identifiers, tray icon additions).
+- Source: docs.rs `tauri` crate index (body written from 2.12.4; the feature list and the 2.13.0 notes were updated from the source); features list cross-checked with `crates/tauri/src/lib.rs` and `crates/tauri/Cargo.toml` @ `tauri-v2.13.0` (https://github.com/tauri-apps/tauri/blob/tauri-v2.13.0/crates/tauri/src/lib.rs, fetched 2026-12-10).
 
 ## Related
 

@@ -1,5 +1,5 @@
 ---
-source: https://docs.rs/tauri/2.12.4/tauri/window/struct.WindowBuilder.html
+source: https://docs.rs/tauri/2.13.0/tauri/window/struct.WindowBuilder.html
 ---
 
 # WindowBuilder / Window
@@ -71,6 +71,7 @@ tauri::Builder::default()
 | from_config | `pub fn from_config(manager: &'a M, config: &WindowConfig) -> Result<Self>` | Initializes from a `WindowConfig`; two windows cannot share a `label`. |
 | on_menu_event | `pub fn on_menu_event<F: Fn(&Window<R>, MenuEvent) + Send + Sync + 'static>(self, f: F) -> Self` | `desktop` only. Menu event listener. |
 | build | `pub fn build(self) -> Result<Window<R>>` | Creates a new window. |
+| activity_id | `pub fn activity_id(self, activity_id: i32) -> Self` | Android only (2.13.0). Attaches the window to an existing activity that is not attached to a window yet, such as the one from `RunEvent::ActivityRequested`; takes precedence over `activity_name`. |
 | menu, center, prevent_overflow, prevent_overflow_with_margin, maximizable, minimizable, closable, fullscreen, maximized, decorations, always_on_bottom, always_on_top, visible_on_all_workspaces, icon, skip_taskbar, window_classname, no_redirection_bitmap, shadow, parent, transient_for, transient_for_raw, effects | same signatures as on `WebviewWindowBuilder` (`parent` / `transient_for` take `&Window<R>`) | `desktop` only. |
 | position, inner_size, min_inner_size, max_inner_size, inner_size_constraints, resizable, title, focus (deprecated), focused, focusable, visible, theme, transparent, content_protected, background_color | same signatures as on `WebviewWindowBuilder` | Window APIs. `background_color(self, color: Color)` sets the window and webview background color. |
 
@@ -101,7 +102,7 @@ The `tauri::window` module also contains `Color` (RGBA tuple struct, each value 
 - `add_child`: the webview is not resized or moved when the parent window resizes unless auto resize is enabled (`WebviewBuilder::auto_resize` or `Webview::set_auto_resize`).
 - `close` emits `WindowEvent::CloseRequested` first so it can be intercepted; `destroy` does not emit any events and force closes.
 - `set_menu` / `remove_menu` / `hide_menu` / `show_menu` on macOS are unsupported (the menu is app-wide; use `AppHandle::set_menu`).
-- Platform-specific notes of the other methods match those on the WebviewWindow and WebviewWindowBuilder pages (e.g. `set_focusable(false)` on macOS cannot unfocus an already focused window; `set_badge_count` is unsupported on Windows and Android; `set_theme` is app-wide on Linux / macOS).
+- Platform-specific notes of the other methods match those on the WebviewWindow and WebviewWindowBuilder pages (e.g. `set_focusable(false)` on macOS cannot unfocus an already focused window; `set_badge_count` is unsupported on Windows and Android (since 2.13.0 it sets the app icon badge on iOS, with the value clamped to the `i32` range, on `Window` as well as `WebviewWindow`); `set_theme` is app-wide on Linux / macOS).
 - Tauri windows (Rust core + system WebView), not Electron's `BrowserWindow`; see the electron skill. Window commands from JavaScript are gated by Tauri capabilities / permissions (ACL) (security category).
 
 ## Related

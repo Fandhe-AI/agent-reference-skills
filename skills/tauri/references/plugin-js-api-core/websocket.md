@@ -71,7 +71,7 @@ interface CloseFrame { code: number; reason: string }
 - `send` accepts a string (sent as `'Text'`), a numeric array (sent as `'Binary'`), or an explicit `Message`; anything else throws.
 - `disconnect` sends a normal closure (`1000`) close frame with reason `Disconnected by client`.
 - The constructor is used internally by `WebSocket.connect`; prefer `connect`.
-- Source: `plugins-workspace@websocket-v2.5.0` `plugins/websocket/guest-js/index.ts`
+- Source: `plugins-workspace@websocket-v2.5.1` `plugins/websocket/guest-js/index.ts`
 
 ## Related
 

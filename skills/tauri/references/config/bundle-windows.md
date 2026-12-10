@@ -91,6 +91,7 @@ Windows bundler configuration (`bundle.windows`): signing, WebView2 install mode
 | `installerIcon` | string \| null | — | Icon file used as the installer icon. |
 | `uninstallerIcon` | string \| null | — | Icon file used as the uninstaller icon. |
 | `uninstallerHeaderImage` | string \| null | — | Bitmap for the header of uninstaller pages. Defaults to `headerImage`; if this is set but `headerImage` is not, a default NSIS image is applied to `headerImage`. Recommended 150px x 57px. |
+| `installerTarget` | NsisInstallerTarget | `"x86-unicode"` | The executable target of the installer, independent of the application target. Added in 2.13.0. |
 | `installMode` | NSISInstallerMode | `"currentUser"` | Whether the installation will be for all users or just the current user. |
 | `languages` | string[] \| null | — | Installer languages; defaults to `["English"]`. By default the OS language is used; if it is not in the list, the first language is used. |
 | `customLanguageFiles` | object (string to string) \| null | — | Key is the language, value is the path to a custom `.nsh` file holding the translated text for tauri's custom messages. The key must be a valid NSIS language and must be added to `languages`. |
@@ -100,13 +101,15 @@ Windows bundler configuration (`bundle.windows`): signing, WebView2 install mode
 | `installerHooks` | string \| null | — | Path to a `.nsh` file with NSIS macros hooked into the main `installer.nsi`. |
 | `minimumWebview2Version` | string \| null | — | **Deprecated**: use `bundle > windows > minimumWebview2Version` instead. |
 
+`NsisInstallerTarget`: `x86-unicode` (a 32-bit Unicode installer, default), `x86-ansi` (a 32-bit ANSI installer; text is limited to the system's ANSI code page), `amd64-unicode` (a native 64-bit Unicode installer; requires a compatible NSIS distribution with amd64 stubs and plugins, such as negrutiu's NSIS distribution, with `NSIS_PATH` set to the directory containing that distribution's `makensis` executable; on Windows, use the installation directory containing the top-level `makensis.exe`; if unset, Tauri searches `PATH` and downloads NSIS on Windows if it is not found; when signing, Tauri locates built-in plugins beside the compiler on Windows, under `/usr/share/nsis` on Linux, or under the resolved compiler's `<prefix>/share/nsis` on macOS).
+
 `NSISInstallerMode`: `currentUser` (default; installs in a directory not requiring Administrator access, metadata under `HKCU`), `perMachine` (installs in `Program Files`, requires Administrator access, metadata under `HKLM`), `both` (lets the user choose at install time; requires Administrator access even for current-user installs; metadata under `HKLM` or `HKCU`).
 
 `NsisCompression`: `zlib` (deflate, quick and simple), `bzip2` (better ratio than ZLIB but slower and more memory), `lzma` (default; very good ratios), `none` (disable compression).
 
 ## Notes
 
-- `installerHooks` supported hooks: `NSIS_HOOK_PREINSTALL` (before copying files, setting registry key values and creating shortcuts), `NSIS_HOOK_POSTINSTALL` (after all that finished), `NSIS_HOOK_PREUNINSTALL` (before removing any files, registry keys and shortcuts), `NSIS_HOOK_POSTUNINSTALL` (after removal). Example from the schema docs:
+- `installerHooks` supported hooks: `NSIS_HOOK_PREINSTALL` (before copying files, setting registry key values and creating shortcuts), `NSIS_HOOK_POSTINSTALL` (after all that finished), `NSIS_HOOK_PREUNINSTALL` (before removing any files, registry keys and shortcuts), `NSIS_HOOK_POSTUNINSTALL` (after removal), `NSIS_HOOK_PREFINISHPAGE` (inserted right before the installer's finish page is created; use it to `!undef` or redefine the `MUI_FINISHPAGE_*` defines of that page, e.g. `!undef MUI_FINISHPAGE_RUN` removes the "Run" checkbox; added in 2.13.0). Example from the schema docs:
 
 ```nsh
 !macro NSIS_HOOK_PREINSTALL
@@ -115,9 +118,11 @@ Windows bundler configuration (`bundle.windows`): signing, WebView2 install mode
 ```
 
 - `WebviewInstallMode`: for the updater bundle `downloadBootstrapper` is used. See https://v2.tauri.app/distribute/windows-installer/#webview2-installation-options.
-- Source: `tauri-apps/tauri@tauri-v2.12.4` `crates/tauri-schema-generator/schemas/config.schema.json` (`definitions.WindowsConfig`, `WixConfig`, `NsisConfig` and referenced types).
+- Source: `tauri-apps/tauri@tauri-v2.13.0` `crates/tauri-schema-generator/schemas/config.schema.json` (`definitions.WindowsConfig`, `WixConfig`, `NsisConfig` and referenced types).
 - tauri 2.12.5: with `allowDowngrades` set to `false` the NSIS installer also blocks downgrades over an MSI installation in silent, passive and update modes. The NSIS language string `choowHowToInstall` was renamed to `chooseHowToInstall`; a `customLanguageFiles` entry that only defines the old name keeps working for now.
 - Source: https://github.com/tauri-apps/tauri/blob/tauri-v2.12.5/crates/tauri-bundler/CHANGELOG.md (fetched 2026-11-14)
+- tauri-cli 2.13.0: the `TAURIDIR` NSIS define holds the path of the directory that contains `tauri.conf.json`; it is defined before the installer hooks are included, so a hook can refer to files kept next to the config. The NSIS uninstaller accepts a `/DELETEAPPDATA` flag to delete the application data without user interaction (silent or passive mode); in interactive mode the flag pre-checks the `Delete the application data` check box. On Windows an existing NSIS installation found through `NSIS_PATH` or `PATH` is used, falling back to downloading NSIS. The built-in NSIS language strings now interpolate `$ExistingVersionKind`, `$Webview2DownloadResult` and `$Webview2InstallExitCode` instead of `$R4`, `$0` and `$1`; custom language files using the registers keep working but should be updated to the named variables.
+- Source: https://github.com/tauri-apps/tauri/blob/tauri-cli-v2.13.0/crates/tauri-cli/CHANGELOG.md (fetched 2026-12-10)
 
 ## Related
 

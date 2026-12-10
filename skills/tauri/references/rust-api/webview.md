@@ -1,5 +1,5 @@
 ---
-source: https://docs.rs/tauri/2.12.4/tauri/webview/struct.WebviewBuilder.html
+source: https://docs.rs/tauri/2.13.0/tauri/webview/struct.WebviewBuilder.html
 ---
 
 # WebviewBuilder / Webview
@@ -76,6 +76,8 @@ tauri::Builder::default()
 | on_page_load | `pub fn on_page_load<F: Fn(Webview<R>, PageLoadPayload<'_>) + Send + Sync + 'static>(self, f: F) -> Self` | Page load handler (`Started` / `Finished`). |
 | on_permission_request | `pub fn on_permission_request<F: Fn(Webview<R>, PermissionKind) -> PermissionResponse + Send + Sync + 'static>(self, f: F) -> Self` | Permission handler; called before `Builder::on_permission_request`, which is skipped unless the response is `PermissionResponse::Default`. |
 | accept_first_mouse / initialization_script / initialization_script_for_all_frames / user_agent / additional_browser_args / data_directory / disable_drag_drop_handler / enable_clipboard_access / incognito / proxy_url / transparent / focused / auto_resize / zoom_hotkeys_enabled / browser_extensions_enabled / extensions_path / data_store_identifier / use_https_scheme / devtools / background_color / background_throttling / disable_javascript / scroll_bar_style / general_autofill_enabled / limit_navigations_to_app_bound_domains / with_related_view | same signatures as the webview attributes of [WebviewWindowBuilder](./webview-window-builder.md) (here `background_color` sets the webview color only and `focused(self, focus: bool)` sets whether the webview is focused) | Webview attributes. |
+| browser_accelerator_keys | `pub fn browser_accelerator_keys(self, enabled: bool) -> Self` | Whether browser keyboard shortcuts (such as F5, Ctrl+R, Ctrl+F, Ctrl+P) are enabled; defaults to `true`. Windows: maps to WebView2 `AreBrowserAcceleratorKeysEnabled`. Other platforms: unsupported. Added in 2.13.0. |
+| profile_identifier | `pub fn profile_identifier(self, profile_identifier: [u8; 16]) -> Self` | Isolates the webview's browsing data in a profile identified by 16 bytes (usually a UUID); webviews with the same identifier share data. macOS >= 14 / iOS >= 17: a `WKWebsiteDataStore`; Windows: a WebView2 profile (Runtime 101+); Linux / Android: unsupported. Added in 2.13.0. |
 
 `Webview`:
 

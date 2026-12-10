@@ -55,7 +55,7 @@ General configuration for the Android target (`bundle.android`) and the iOS targ
 
 - `autoIncrementVersionCode`: to use this feature, remove `/tauri.properties` from `src-tauri/gen/android/app/.gitignore` so the current versionCode is committed to the repository.
 - Root `version` also feeds mobile versions: on iOS it translates to `CFBundleShortVersionString` (the `tauri ios build` command has `--build-number <number>`); on Android version 1.0 is used by default unless `versionCode` is set.
-- Source: `tauri-apps/tauri@tauri-v2.12.4` `crates/tauri-schema-generator/schemas/config.schema.json` (`definitions.AndroidConfig`, `IosConfig`, `AndroidIntentAction`).
+- Source: `tauri-apps/tauri@tauri-v2.13.0` `crates/tauri-schema-generator/schemas/config.schema.json` (`definitions.AndroidConfig`, `IosConfig`, `AndroidIntentAction`).
 
 ## Related
 

@@ -1,5 +1,5 @@
 ---
-source: https://docs.rs/tauri/2.12.4/tauri/path/struct.PathResolver.html
+source: https://docs.rs/tauri/2.13.0/tauri/path/struct.PathResolver.html
 ---
 
 # PathResolver / BaseDirectory
@@ -71,6 +71,7 @@ App-specific:
 | app_local_data_dir | `pub fn app_local_data_dir(&self) -> Result<PathBuf>` | `local_data_dir/${bundle_identifier}`, unless overridden. On Windows and Linux also the default data directory of the webviews. |
 | app_cache_dir | `pub fn app_cache_dir(&self) -> Result<PathBuf>` | `cache_dir/${bundle_identifier}`, unless overridden (a single root override resolves to `<root>/caches`). |
 | app_log_dir | `pub fn app_log_dir(&self) -> Result<PathBuf>` | Linux and Windows: `local_data_dir/${bundle_identifier}/logs`; macOS: `home_dir/Library/Logs/${bundle_identifier}`; overridable (a single root override resolves to `<root>/logs`). |
+| resolve_external_bin | `pub fn resolve_external_bin<P: AsRef<Path>>(&self, name: P) -> Result<PathBuf>` | Resolves the path to a sidecar binary bundled via `bundle > externalBin` (2.13.0). `name` is the file name without the target triple suffix, e.g. `my-sidecar` for a sidecar configured as `binaries/my-sidecar`; the bundler places sidecars next to the main executable, so this resolves to `${exe_dir}/${name}`, with the `.exe` extension appended on Windows. See `tauri_utils::platform::current_exe` for possible security implications. |
 | resolve | `pub fn resolve<P: AsRef<Path>>(&self, path: P, base_directory: BaseDirectory) -> Result<PathBuf>` | Resolves the path with the base directory. |
 | parse | `pub fn parse<P: AsRef<Path>>(&self, path: P) -> Result<PathBuf>` | Parses the path, resolving a `BaseDirectory` variable if the path starts with one. |
 
@@ -111,6 +112,19 @@ Each variant resolves to the `PathResolver` method of the same name (`Audio` to 
 - The docs.rs originals compare against the literal strings `/home/${whoami}/.config/path/to/something` and `/home/${whoami}/.bashrc`, where `${whoami}` is a placeholder (not expanded in Rust strings) and the paths assume Linux with default XDG directories.
 - docs.rs renders the non-Android definition of `PathResolver` ("Available on non-Android only"); Android has its own implementation with the same methods, as the `file_name` and `resource_dir` notes show.
 - `resource_dir`: the exact path is not a contract and may change. Windows: directory containing the main executable. Linux (as documented at tauri 2.12.5): when running from a Cargo output directory, the directory containing the executable; otherwise `${exe_dir}/../lib/${product_name}` when that directory exists, `${APPDIR}/usr/lib/${product_name}` inside an AppImage, or `/usr/lib/${product_name}` for an installed package. macOS: `${exe_dir}/../Resources` (inside .app). iOS: `${exe_dir}/assets`. Android: resources are APK assets, so a special URI prefix `asset://localhost/` is returned, usable with the file system plugin, e.g. `app.fs().read_to_string(app.path().resource_dir().unwrap().join("resource"));`.
+- `resolve_external_bin` example from the rustdoc (2.13.0):
+
+```rust
+use tauri::Manager;
+tauri::Builder::default()
+  .setup(|app| {
+    let path = app.path().resolve_external_bin("my-sidecar")?;
+    std::process::Command::new(path).spawn()?;
+    Ok(())
+  });
+```
+
+- Source: https://github.com/tauri-apps/tauri/blob/tauri-v2.13.0/crates/tauri/src/path/mod.rs (fetched 2026-12-10)
 - Migration (tauri 2.12.4 -> 2.12.5): the Linux `resource_dir` description changed in the rustdoc. At 2.12.4 it read: in an AppImage `${APPDIR}/usr/lib/${exe_name}`, otherwise `/usr/lib/${exe_name}`, and `${exe_dir}/../lib/${exe_name}` when running from `src-tauri/target/(debug|release)/`. The `@tauri-apps/api` 2.12.4 `resourceDir` doc comment (see the Path JS API page) still carries the old wording.
 - Source: https://github.com/tauri-apps/tauri/blob/tauri-v2.12.5/crates/tauri/src/path/desktop.rs (fetched 2026-11-14)
 - `home_dir` on iOS cannot be written to directly; use one of the app paths.

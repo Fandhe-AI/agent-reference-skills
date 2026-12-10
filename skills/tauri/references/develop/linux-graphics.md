@@ -14,7 +14,10 @@ Set the workaround in `main()` before the webview is created:
 fn main() {
   // Workaround for WebKitGTK on NVIDIA, see tauri-apps/tauri#9394
   #[cfg(target_os = "linux")]
-  std::env::set_var("WEBKIT_DISABLE_DMABUF_RENDERER", "1");
+  // `set_var` is `unsafe` since Rust 2024: call it before any other thread is spawned
+  unsafe {
+    std::env::set_var("WEBKIT_DISABLE_DMABUF_RENDERER", "1");
+  }
 
   tauri::Builder::default()
     // ...
@@ -52,6 +55,7 @@ This shows up as high input latency or low frame rates in WebGL-heavy views (ter
 ## Notes
 
 - Only ship an unconditional override like the one above if you have verified your app is affected; it disables a faster path for everyone, including users on working setups.
+- Source: https://github.com/tauri-apps/tauri-docs/blob/e79774ee328580b1e273b61879334de6f15c101c/src/content/docs/develop/Debug/linux-graphics.md — tauri-apps/tauri-docs@e79774e (fetched 2026-12-10)
 
 ## Related
 

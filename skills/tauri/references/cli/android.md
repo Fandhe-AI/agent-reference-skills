@@ -276,6 +276,7 @@ Options:
 
 - Usage lines normalized from `pnpm-native run build android ...`; see overview for details.
 - The `android run` help text for `[ARGS]...` says `tauri android build -- [runnerArgs]` (verbatim from the generated output).
+- 2.13.0 (`tauri-cli` changelog): `tauri android dev` now works on physical Android 17 devices (Android 17 requires the `ACCESS_LOCAL_NETWORK` permission to reach the dev server on the network address; debug builds declare it and the CLI grants it), and the `tauri android init` template updates AGP to 9.5.2 and Gradle to 9.9.2. Source: https://github.com/tauri-apps/tauri/blob/tauri-cli-v2.13.0/crates/tauri-cli/CHANGELOG.md (fetched 2026-12-10).
 - Tauri CLI only (Rust core + system WebView). Not the Electron toolchain; see the electron skill for Electron. Android Gradle / Play Store specifics belong to android-build-gradle.
 
 ## Related

@@ -124,8 +124,10 @@ appWindow.once('tauri://created', async function () {
 | javascriptDisabled | `boolean` | Disable JavaScript execution |
 | allowLinkPreview | `boolean` | Link preview on long press on macOS and iOS; enabled by default |
 | disableInputAccessoryView | `boolean` | Disable the iOS input accessory view above the keyboard |
-| dataDirectory | `string` | Data directory relative to `appDataDir()/${label}` (2.9.0). macOS / iOS: use `dataStoreIdentifier`; Android unsupported |
-| dataStoreIdentifier | `number[]` | 16 u8 numbers (2.9.0). macOS >= 14, iOS >= 17; others unsupported |
+| dataDirectory | `string` | Data directory relative to `localDataDir()/${label}` (2.9.0; the TSDoc said `appDataDir()` before 2.13.0). macOS / iOS: use `profileIdentifier`; Android unsupported |
+| dataStoreIdentifier | `number[]` | Deprecated since 2.13.0, use `profileIdentifier`. 16 u8 numbers (2.9.0). macOS >= 14, iOS >= 17; others unsupported |
+| profileIdentifier | `number[]` | Isolates the webview's browsing data (cookies, local storage, IndexedDB, cache, etc.) in a profile identified by 16 u8 numbers, usually a UUID; webviews using the same identifier share their data, different identifiers are fully isolated (2.13.0). macOS >= 14 / iOS >= 17: a `WKWebsiteDataStore`; Windows: a WebView2 profile named after the lowercase hex of the identifier, stored inside the data directory (Runtime 101+, older runtimes ignore it); Linux / Android: unsupported |
+| onNewWindow | `OnNewWindow` | Action when a new window is requested by `window.open` (2.13.0). `'allowDefault'` lets the webview open the URL using the native implementation, `'allowTauriWindow'` creates a Tauri window to load the URL, `'deny'`; or an object `{ action: 'allowDefault' \| 'allowTauriWindow'; urls?: string[] }` / `{ action: 'deny' }`. `urls` entries are glob patterns such as `https://*.tauri.app/**` (`*` does not match `/`, `**` matches any number of path segments; a pattern without a path matches any path on that origin); the URL pattern spec is used instead with the `url-pattern` Cargo feature. Android / iOS: not supported |
 | scrollBarStyle | `ScrollBarStyle` | Native scrollbar style, default `default`. Windows: `fluentOverlay` needs WebView2 Runtime 125.0.2535.41+, same value for all webviews; others unsupported |
 | generalAutofillEnabled | `boolean` | Browser-level general autofill, default `true`; does not disable password or credit card autofill (2.11.0). Windows only |
 
@@ -138,7 +140,7 @@ appWindow.once('tauri://created', async function () {
 - When the debugger panel is open, the drop position of drag-drop events may be inaccurate.
 - Local events `tauri://created` and `tauri://error` are emitted by the JS object itself.
 - Tauri (Rust core + system WebView). Not Electron's API (`WebContentsView` / `BrowserView`); see the electron skill for Electron.
-- Source: `tauri-apps/tauri@tauri-v2.12.4` `packages/api/src/webview.ts`.
+- Source: `tauri-apps/tauri@tauri-v2.13.0` `packages/api/src/webview.ts`.
 
 ## Related
 

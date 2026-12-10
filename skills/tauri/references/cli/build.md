@@ -95,6 +95,7 @@ Options:
 ## Notes
 
 - Usage line normalized from `pnpm-native run build build`; see overview for details.
+- 2.13.0 adds the `pacman` bundle type on Linux (`PackageType::Pacman` in `tauri-bundler`; `crates/tauri-bundler/src/bundle/settings.rs` @ `tauri-cli-v2.13.0`, the `--bundles` values come from `PackageType::all()`), so the Linux list reads `deb, rpm, pacman, appimage` in that source order (derived from the source, not measured on Linux; the macOS 2.13.0 binary prints `ios, app, dmg`, the same as 2.12.4). Pass `--bundles` explicitly to skip pacman, since `bundle > targets` `"all"` now includes it.
 - The `--bundles` possible-values list in the help output is `deb, rpm, appimage` (as generated on the Linux docs host); other platforms offer additional bundle types.
 - Compiling a universal macOS application requires both `aarch64-apple-darwin` and `x86_64-apple-darwin` targets installed.
 - Tauri bundler options only. Store submission and platform signing procedures are covered by apple-distribution, windows-packaging-publish and android-build-gradle.

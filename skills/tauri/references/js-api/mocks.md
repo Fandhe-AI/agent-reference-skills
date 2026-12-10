@@ -74,6 +74,7 @@ listen('test-event', eventHandler);
 emit('test-event', { foo: 'bar' });
 expect(eventHandler).toHaveBeenCalledWith({
   event: 'test-event',
+  id: expect.any(Number),
   payload: { foo: 'bar' }
 });
 ```
@@ -97,7 +98,7 @@ win.label // "main"
 - `mockConvertFileSrc("windows")` makes `convertFileSrc` return `http://<protocol>.localhost/<encoded path>`; other OS names return `<protocol>://localhost/<encoded path>`.
 - Call `clearMocks` after each test when the runner reuses the same `window` object.
 - Tauri (Rust core + system WebView). Not Electron's API; see the electron skill for Electron.
-- Source: `tauri-apps/tauri@tauri-v2.12.4` `packages/api/src/mocks.ts`.
+- Source: `tauri-apps/tauri@tauri-v2.13.0` `packages/api/src/mocks.ts`.
 
 ## Related
 

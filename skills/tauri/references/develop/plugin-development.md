@@ -340,7 +340,7 @@ Command scope (consumer defines it per command in the capability file); read wit
 use tauri::ipc::CommandScope;
 use crate::scope::Entry;
 
-async fn spawn<R: tauri::Runtime>(app: tauri::AppHandle<R>, command_scope: CommandScope<'_, Entry>) -> Result<()> {
+async fn spawn<R: tauri::Runtime>(app: tauri::AppHandle<R>, command_scope: CommandScope<Entry>) -> Result<()> {
   let allowed = command_scope.allows();
   let denied = command_scope.denies();
   todo!()
@@ -366,7 +366,7 @@ Read with `tauri::ipc::GlobalScope`:
 use tauri::ipc::GlobalScope;
 use crate::scope::Entry;
 
-async fn spawn<R: tauri::Runtime>(app: tauri::AppHandle<R>, scope: GlobalScope<'_, Entry>) -> Result<()> {
+async fn spawn<R: tauri::Runtime>(app: tauri::AppHandle<R>, scope: GlobalScope<Entry>) -> Result<()> {
   let allowed = scope.allows();
   let denied = scope.denies();
   todo!()
@@ -454,6 +454,7 @@ A plugin manages state the same way an application does (see State Management).
 - Upstream Plugins page initializes the global-shortcut plugin with `tauri_plugin_global_shortcut::init()`, but the v2 plugin exposes only `Builder`; replaced with `Builder::new().build()` (as on the global-shortcut plugin page).
 - Upstream example declares `on_progress: Channel` (default `TSend = InvokeResponseBody`), which does not accept `send(100)`; the type parameter `Channel<u32>` was added.
 - Permissions / capabilities here are Tauri's ACL; see the security category.
+- Source: https://github.com/tauri-apps/tauri-docs/blob/e79774ee328580b1e273b61879334de6f15c101c/src/content/docs/develop/Plugins/index.mdx — tauri-apps/tauri-docs@e79774e (fetched 2026-12-10); `CommandScope<T>` / `GlobalScope<T>` have no lifetime parameter (tauri-v2.13.0 `ipc/authority.rs`).
 
 ## Related
 

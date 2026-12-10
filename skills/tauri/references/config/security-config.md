@@ -47,7 +47,7 @@ Security configuration (`app.security`), plus `Csp`, `CspDirectiveSources`, `Dis
 | Csp | Either the entire CSP policy as a single string, or an object mapping a directive name to `CspDirectiveSources`. |
 | CspDirectiveSources | Either an inline string of sources (concatenated with a space separator) or a list of strings (concatenated with a space separator). |
 | DisabledCspModificationKind | `boolean` (`true` disables all CSP modification; `false` default lets Tauri control the CSP) or `string[]` (disables modification for the given directives). |
-| AssetProtocolConfig | `{ scope?: FsScope (default []), enable?: boolean (default false) }`. `enable` enables the asset protocol; `scope` is the access scope. |
+| AssetProtocolConfig | `{ scope?: FsScope (default []), enable?: boolean (default false) }`. `enable` enables the asset protocol; `scope` is the access scope. On Linux, `<audio>` and `<video>` elements load `asset://` URLs through a GStreamer plugin that reads the file directly, so media playback is not restricted by `scope`: when the asset protocol is enabled, any file the user can read can be played (2.13.0). |
 | FsScope | Either `string[]` (list of allowed paths) or an object `{ allow?: string[] (default []), deny?: string[] (default [], takes precedence over allow), requireLiteralLeadingDot?: boolean \| null }`. `requireLiteralLeadingDot`: whether paths with components starting with `.` require that `.` to appear literally in the pattern (`*`, `?`, `**`, `[...]` will not match); defaults to `true` on Unix and `false` on Windows. Patterns can start with a base directory variable: `$AUDIO`, `$CACHE`, `$CONFIG`, `$DATA`, `$LOCALDATA`, `$DESKTOP`, `$DOCUMENT`, `$DOWNLOAD`, `$EXE`, `$FONT`, `$HOME`, `$PICTURE`, `$PUBLIC`, `$RUNTIME`, `$TEMPLATE`, `$VIDEO`, `$RESOURCE`, `$TEMP`, `$APPCONFIG`, `$APPDATA`, `$APPLOCALDATA`, `$APPCACHE`, `$APPLOG`. |
 | PatternKind | `{ "use": "brownfield" }` (default: the frontend talks to the core directly) or `{ "use": "isolation", "options": { "dir": string } }` (every IPC message is routed through a secure JavaScript application hosted in a sandboxed `<iframe>`, which can validate or reject messages; `dir` must point at a directory containing the isolation application's `index.html`). |
 | CapabilityEntry | An inlined `Capability` object, or a string referencing a capability identifier. |
@@ -78,7 +78,7 @@ Required: `identifier`, `permissions`.
 - A webview or window not matching any capability has no access to the IPC layer at all.
 - `remote` capabilities: make sure you understand the security implications of providing remote sources with local system access.
 - Isolation pattern: see the isolation reference in the getting-started category.
-- Source: `tauri-apps/tauri@tauri-v2.12.4` `crates/tauri-schema-generator/schemas/config.schema.json` (`definitions.SecurityConfig` and referenced types).
+- Source: `tauri-apps/tauri@tauri-v2.13.0` `crates/tauri-schema-generator/schemas/config.schema.json` (`definitions.SecurityConfig` and referenced types).
 
 ## Related
 
