@@ -68,6 +68,7 @@ print('Response JSON:', resp.json())
 - The tutorials say a good name is lowercase/numeric ASCII, shorter than 32 characters, starts with a letter, and uses dashes; the limits page states a maximum of 64 bytes.
 - The CLI name is only used to describe the index and is referenced by the binding's `index_name`.
 - Wrangler flags: see cloudflare-wrangler (commands/vectorize.md).
+- `cf` CLI: `cf vectorize create --name <YOUR_INDEX_NAME> --index-config-dimensions <NUM_DIMENSIONS> --index-config-metric <SELECTED_METRIC>`; for `@cf/baai/bge-base-en-v1.5` use `--index-config-dimensions 768 --index-config-metric cosine`. The official page no longer carries the Vectorize V2 / Wrangler 3.71.0 version notice. Source: https://developers.cloudflare.com/vectorize/best-practices/create-indexes/ (cloudflare-docs production e254aca, retrieved 2026-12-10).
 
 ## Related
 

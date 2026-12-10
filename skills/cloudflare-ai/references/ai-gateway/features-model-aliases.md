@@ -8,7 +8,7 @@ Beta. A model alias is a pool of models that an application calls by one name, s
 
 ## Signature / Usage
 
-Call an alias on the `/ai/run` REST endpoint with `custom/<alias-name>` as the model and `cf-aig-gateway-id` to select the gateway (set `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN`; replace `my-gateway` and the alias).
+Call an alias (works with `/ai/run`, `/ai/v1/chat/completions`, `/ai/v1/responses`, and `/ai/v1/messages`) on the `/ai/run` REST endpoint with `custom/<alias-name>` as the model and `cf-aig-gateway-id` to select the gateway (set `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN`; replace `my-gateway` and the alias).
 
 ```bash
 curl "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/ai/run" \
@@ -91,7 +91,7 @@ Path prefix `/client/v4/accounts/{account_id}/ai-gateway/gateways/{gateway_id}`;
 
 ## Notes
 
-- Source: https://developers.cloudflare.com/ai-gateway/features/routing/model-aliases/ (pin 34d908a / fetched 2026-11-14); changelog https://developers.cloudflare.com/changelog/ai-gateway/2026-11-04-model-aliases/.
+- Source: https://developers.cloudflare.com/ai-gateway/features/routing/model-aliases/ (cloudflare-docs production e254aca, retrieved 2026-12-10); changelog https://developers.cloudflare.com/changelog/ai-gateway/2026-11-04-model-aliases/.
 - Dashboard: gateway > **Routing** > **Create alias**; enter a name (the dashboard adds `custom/`), pick models (drag to order; **Add model** for fallbacks), choose a routing algorithm. Renaming changes the name the application must request. Config changes can take time to reach other locations; a request may use a cached alias configuration while it refreshes.
 - Prerequisites: a gateway with authentication on, plus Unified Billing or stored provider keys for the models. Calling the REST API needs a Cloudflare API token with **Account** > **Workers AI** > **Read**, which differs from the AI Gateway permissions used to manage aliases. Not every catalog model is available as an alias target.
 - Routing options supplied with a request override the alias's saved algorithm. Only models and providers that support the request format and pass gateway checks are eligible; fallback does not bypass authentication, billing, or gateway policies.
@@ -101,6 +101,7 @@ Path prefix `/client/v4/accounts/{account_id}/ai-gateway/gateways/{gateway_id}`;
 
 ## Related
 
+- [features-multi-provider-routing.md](./features-multi-provider-routing.md)
 - [features-dynamic-routing.md](./features-dynamic-routing.md)
 - [features-auto-router.md](./features-auto-router.md)
 - [usage-rest-api.md](./usage-rest-api.md)

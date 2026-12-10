@@ -1,12 +1,55 @@
 ---
-source: https://developers.cloudflare.com/ai-search/wrangler-commands/
+source: https://developers.cloudflare.com/ai-search/cli-commands/
 ---
 
-# Wrangler commands (ai-search)
+# CLI commands (ai-search)
 
-Manage AI Search instances, namespaces, and indexing jobs from the command line.
+Manage AI Search instances, namespaces, items, indexing jobs, and tokens from the command line with the Cloudflare CLI (`cf`) or Wrangler.
 
 ## Signature / Usage
+
+Cloudflare CLI (`cf`) command list (every command also takes `--dry-run` and `--body <json>`; instance commands take `--namespace`, default `default`):
+
+```sh
+cf ai-search chat-completions <instance-id> [options]
+cf ai-search create <id> [options]
+cf ai-search delete <instance-id> [options]
+cf ai-search get <instance-id> [options]
+cf ai-search list [options]
+cf ai-search move <instance-id> [options]
+cf ai-search multi-chat-completions [options]
+cf ai-search multi-search [query] [options]
+cf ai-search purge-cache <instance-id> [options]
+cf ai-search search <instance-id> [query] [options]
+cf ai-search stats <instance-id> [options]
+cf ai-search update <instance-id> [options]
+cf ai-search items chunks <item-id> [options]
+cf ai-search items delete <item-id> [options]
+cf ai-search items download <item-id> [options]
+cf ai-search items get <item-id> [options]
+cf ai-search items list [options]
+cf ai-search items logs <item-id> [options]
+cf ai-search items sync <item-id> [options]
+cf ai-search items upload <instance-id> [options]
+cf ai-search items upsert <instance-id> [options]
+cf ai-search jobs cancel <job-id> [options]
+cf ai-search jobs create <instance-id> [options]
+cf ai-search jobs get <job-id> [options]
+cf ai-search jobs list [options]
+cf ai-search jobs logs <job-id> [options]
+cf ai-search namespace create <namespace> [options]
+cf ai-search namespace delete <namespace>
+cf ai-search namespace get <namespace>
+cf ai-search namespace list [options]
+cf ai-search namespace update <namespace> [options]
+cf ai-search tokens create <name> [options]
+cf ai-search tokens delete <token-id>
+cf ai-search tokens get <token-id>
+cf ai-search tokens list [options]
+cf ai-search tokens update <token-id> [options]
+```
+
+Wrangler commands:
 
 ```sh
 npx wrangler ai-search list
@@ -82,6 +125,8 @@ Global flags (every command): `--version`/`-v`, `--cwd`, `--config`/`-c`, `--env
 
 ## Notes
 
+- Source: https://developers.cloudflare.com/ai-search/cli-commands/ (cloudflare-docs production e254aca, retrieved 2026-12-10). The page was previously "Wrangler CLI" at `/ai-search/wrangler-commands/`. The `cf` tab is auto-generated from the API and lists one flag per request field (for example `cf ai-search create` has `--source`, `--type`, `--embedding-model`, `--ai-search-model`, `--index-method-vector`, `--index-method-keyword`, `--indexing-options-file-summary`, `--indexing-options-keyword-tokenizer`, `--indexing-options-use-ocr`, `--source-params-*`, `--public-endpoint-params-*`); run `cf ai-search <command> --help` for the full flag list. The flag tables above describe the Wrangler commands.
+- `cf ai-search create` infers `r2` when `--source` is a non-HTTP value and `web-crawler` for an HTTP(S) source; with no source and no type it creates a managed upload-only instance.
 - Source inconsistency: the official Wrangler reference lists `--embedding-model` ("Update the embedding model") for `ai-search update`, but the configuration pages state the embedding model is set at creation and cannot be changed afterwards (it fixes the vector dimensions). Treat it as a `create` option; to change models, create a new instance.
 - Corrected from the official docs: the source prints short aliases as `--v`, `--c`, `--e`, `--n`, `--y`; Wrangler short aliases are single-dash (`-v`, `-c`, `-e`, `-n`, `-y`).
 - `jobs create` triggers a sync; user-triggered syncs have a 30 second cooldown.
@@ -90,6 +135,6 @@ Global flags (every command): `--version`/`-v`, `--cwd`, `--config`/`-c`, `--env
 
 ## Related
 
-- [Get started: Wrangler](./get-started-wrangler.md)
+- [Get started: CLI](./get-started-cli.md)
 - [Syncing](./syncing.md)
 - [Namespaces](./namespaces.md)

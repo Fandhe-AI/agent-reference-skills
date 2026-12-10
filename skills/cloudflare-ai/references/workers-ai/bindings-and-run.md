@@ -94,6 +94,7 @@ export default {
 - Wrangler file keys (`ai`) and Worker runtime APIs generally are covered by cloudflare-wrangler and cloudflare-workers.
 - The dashboard "LLM Chat App" template and `npm create cloudflare@latest -- [<DIRECTORY>] --type=pre-existing` are described in the dashboard getting-started page.
 - Model IDs shown in the catalog (https://developers.cloudflare.com/workers-ai/models/) are the source of truth for inputs and outputs per model.
+- Worker configuration can also be written in `cloudflare.config.ts` for the Cloudflare CLI (`cf`): `env: { AI: bindings.ai({ dev: { remote: true } }) }` with `defineConfig` / `bindings` from `cf/config`; Workers AI has no local simulation, so `dev: { remote: true }` makes `cf dev` run inference remotely (standard usage charges apply). Local dev with `cf dev` serves http://localhost:5173 (Wrangler: 8787); sign in first with `cf auth login`. Source: https://developers.cloudflare.com/workers-ai/configuration/bindings/ (cloudflare-docs production e254aca, retrieved 2026-12-10).
 
 ## Related
 

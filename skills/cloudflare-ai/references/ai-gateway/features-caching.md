@@ -60,9 +60,11 @@ curl -X POST "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_
 - Default configuration: dashboard Settings > **Cache Responses**, or API `POST` creating a gateway with `cache_ttl` (token with `AI Gateway - Read` and `AI Gateway - Edit`).
 - `cf-cache-ttl` and `cf-skip-cache` are deprecated names (still functional) of `cf-aig-cache-ttl` / `cf-aig-skip-cache`.
 - A cache hit costs `0`.
+- To reuse prompt prefixes at the provider instead, see features-prompt-caching.md.
 
 ## Related
 
 - [header-glossary.md](./header-glossary.md)
 - [configuration-custom-costs.md](./configuration-custom-costs.md)
 - [features-rate-limiting.md](./features-rate-limiting.md)
+- [features-prompt-caching.md](./features-prompt-caching.md)

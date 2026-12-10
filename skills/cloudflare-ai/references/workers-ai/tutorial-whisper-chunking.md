@@ -253,6 +253,7 @@ curl "http://localhost:8787?url=https://raw.githubusercontent.com/your-username/
 - The compatibility date in the source config is shown as the date the docs were generated; use today's date. `nodejs_compat` needs a compatibility date of 2024-09-23 or later.
 - The file is still held in memory (up to `MAX_AUDIO_BYTES`, plus the chunk copies); adjust the cap to your Worker memory limit. Splitting at fixed sizes can still cut a word in half at a chunk boundary, so a transcript may have errors at joins. The endpoint itself is unauthenticated; add authentication if the Worker is public, since each request spends Workers AI usage.
 - Tutorial uses C3 with TypeScript and `Worker only` template; Workers config is in cloudflare-wrangler / cloudflare-workers.
+- `cf` variant: `cf init whisper-tutorial`, `cf dev` (http://localhost:5173), `cf deploy`; the chunk encoding is now `Buffer.from(chunkBuffer).toString("base64")`; with TypeScript and `node:buffer`, install `@types/node` and add `"node"` to `compilerOptions.types`. Source: https://developers.cloudflare.com/workers-ai/guides/tutorials/build-a-workers-ai-whisper-with-chunking/ (cloudflare-docs production e254aca, retrieved 2026-12-10).
 
 ## Related
 

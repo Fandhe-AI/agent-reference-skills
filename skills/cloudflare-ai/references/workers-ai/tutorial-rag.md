@@ -185,6 +185,7 @@ app.delete("/notes/:id", async (c) => {
 - D1 and the `wrangler d1` commands are covered by cloudflare-storage (`wrangler d1 execute` is local by default; `--remote` is used here). Vectorize is a sibling category of this skill. Workflows (cloudflare-stateful skill (https://developers.cloudflare.com/durable-objects/)) and AI Search, the managed RAG option ([how-ai-search-works.md](../ai-search/how-ai-search-works.md)), are separate products. Hono API: hono.
 - Source calls `AI` bindings remote; with Wrangler, AI models always run remotely in `wrangler dev` (see cloudflare-wrangler).
 - Finished code: https://github.com/kristianfreeman/cloudflare-retrieval-augmented-generation-example/
+- `cf` variant: `cf init rag-ai-tutorial`, `cf dev` (http://localhost:5173), `cf deploy`; bindings declared in `cloudflare.config.ts` (`AI: bindings.ai({ dev: { remote: true } })`, `VECTOR_INDEX: bindings.vectorize({ name: "vector-index", dev: { remote: true } })`, `DB: bindings.d1({ name: "database" })`, `RAG_WORKFLOW: bindings.workflow(...)`, `ANTHROPIC_API_KEY: bindings.secret()` with a `.dev.vars` file and `cf deploy --secrets-file .dev.vars`); D1 via `cf d1 query <DATABASE_ID> --sql "..."`. Source: https://developers.cloudflare.com/workers-ai/guides/tutorials/build-a-retrieval-augmented-generation-ai/ (cloudflare-docs production e254aca, retrieved 2026-12-10).
 
 ## Related
 

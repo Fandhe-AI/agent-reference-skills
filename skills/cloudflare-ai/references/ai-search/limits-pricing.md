@@ -48,11 +48,11 @@ const instance = await env.AI_SEARCH.create({
 
 - Billing start date: this page says AI Search billing begins on December 1, 2026; the 2026-10-01 release note says usage-based billing begins on November 1, 2026. Confirm with the official pages before relying on either.
 - Ingestion tokens are counted on final indexed chunks with the `cl100k_base` tokenizer; overlap is counted in each chunk; OCR text counts as image-processing tokens.
-- Workers AI embedding and reranking usage is included in AI Search usage; generation, query rewriting, and external providers are billed through your gateway/account.
+- Workers AI embedding and reranking usage is included in AI Search usage; generation, query rewriting, file summaries (see data-sources.md), and external providers are billed through your gateway/account.
 - The R2, Vectorize, and Browser Run usage that AI Search runs on your behalf for storage, vector indexing, and website crawling does not appear on separate R2, Vectorize, or Browser Run bills. Storage is billed as AI Search storage.
 - Website crawling is bounded by the lowest of per-crawl, files-per-instance, and per-day limits (500/day on Free).
 - Namespaces do not incur a resource charge; the instance allowance counts across namespaces. Limit increase: https://forms.gle/wnizxrEUW33Y15CT8.
-- Source: https://developers.cloudflare.com/ai-search/platform/limits-pricing/ (pin 34d908a / fetched 2026-11-14)
+- Source: https://developers.cloudflare.com/ai-search/platform/limits-pricing/ (cloudflare-docs production e254aca, retrieved 2026-12-10)
 - The dedicated R2 bucket created for earlier website crawls is no longer used and may still count toward R2 storage; see the cloudflare-storage skill.
 
 ### How storage is measured

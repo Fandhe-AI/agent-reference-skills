@@ -71,6 +71,8 @@ npx wrangler deploy
 - Calling `/setup` twice fails because instance names are unique per namespace; run it once.
 - Project scaffold: `npm create cloudflare@latest -- ai-search-tutorial` (Hello World, Worker only, TypeScript).
 - Worker project and `wrangler dev` / `deploy` mechanics: see the cloudflare-workers and cloudflare-wrangler skills.
+- Worker config can also be written in `cloudflare.config.ts` for the Cloudflare CLI (`cf`): `bindings.aiSearch({ name: "my-instance", dev: { remote: true } })` for an instance binding and `bindings.aiSearchNamespace({ namespace: "default", dev: { remote: true } })` for a namespace binding (imports `bindings`, `defineConfig` from `cf/config`; set `compatibilityDate`). Use `cf dev`, `cf deploy`, `cf auth login`, and `cf workers types` in place of the Wrangler commands. Source: https://developers.cloudflare.com/ai-search/api/instances/workers-binding/ and https://developers.cloudflare.com/ai-search/get-started/workers/ (cloudflare-docs production e254aca, retrieved 2026-12-10).
+- With `cf`: create the project with `cf init ai-search-tutorial`, run `cf dev` (local URL usually `http://localhost:5173`, versus `http://localhost:8787` for Wrangler), authenticate with `cf auth login`, and deploy with `cf deploy`.
 
 ## Related
 

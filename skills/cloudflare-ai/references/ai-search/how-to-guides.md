@@ -36,6 +36,7 @@ Snippet taken from https://developers.cloudflare.com/ai-search/how-to/nlweb/
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
 | Add search to your website | Beginner | — | Prebuilt UI snippets; see ui-snippets.md. https://developers.cloudflare.com/ai-search/how-to/add-search-to-your-website/ |
+| Search for Agents | Beginner | — | Beta. Zone-level toggle that creates a website-backed instance and a `/.well-known/search` endpoint for agents; see samples/search-for-agents.md. https://developers.cloudflare.com/ai-search/how-to/search-for-agents/ |
 | Connect to an MCP client | Beginner | — | See mcp.md. |
 | Create a simple search engine | Beginner | — | Query an instance with the binding; see get-started-workers.md. https://developers.cloudflare.com/ai-search/how-to/simple-search-engine/ |
 | Multitenancy | Intermediate | — | See multitenancy.md. |

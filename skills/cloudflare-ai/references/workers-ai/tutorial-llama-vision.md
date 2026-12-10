@@ -70,6 +70,7 @@ export default {
 - Keep API tokens in environment variables, not in command history shared with others.
 - Deploy with `wrangler deploy` (cloudflare-wrangler).
 - Corrected from the official docs: the source labelled this fence `javascript` although it contains TypeScript (`interface`, `satisfies`); it is labelled `ts` here.
+- `cf` variant: `cf auth login` then `cf ai run @cf/meta/llama-3.2-11b-vision-instruct --body '{ "prompt": "agree" }'` to accept the license; `cf init llama-vision-tutorial`. `CLOUDFLARE_AUTH_TOKEN` is needed only for the REST API. Source: https://developers.cloudflare.com/workers-ai/guides/tutorials/llama-vision-tutorial/ (cloudflare-docs production e254aca, retrieved 2026-12-10).
 
 ## Related
 

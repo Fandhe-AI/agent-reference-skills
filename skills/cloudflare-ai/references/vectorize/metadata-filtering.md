@@ -87,6 +87,7 @@ wrangler vectorize list-metadata-index <index-name>
 - The source's key restriction wording `" | .` is reproduced as listed; the `|` is verbatim from the page.
 - `wrangler vectorize ... --propertyName` is the flag name in the command reference; the guides use `--property-name`.
 - Metadata index creation and deletion are asynchronous mutations (a few seconds).
+- `cf` CLI: `cf vectorize create --name tutorial-index --index-config-dimensions 32 --index-config-metric cosine`, then `cf vectorize metadata-indexes create tutorial-index --property-name url --index-type string` (and the same for `streaming_platform`). Source: https://developers.cloudflare.com/vectorize/reference/metadata-filtering/ (cloudflare-docs production e254aca, retrieved 2026-12-10).
 
 ## Related
 
