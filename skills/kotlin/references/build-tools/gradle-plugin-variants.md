@@ -44,6 +44,7 @@ configurations.register("customConfiguration") {
 - Known Gradle issues with variant selection: `ResolutionStrategy` in `pluginManagement` does not work for multivariant plugins (gradle/gradle#20545); plugin variants are ignored when a plugin is added as the `buildSrc` common dependency (gradle/gradle#20847).
 - The official page's Kotlin tab uses the Groovy-style `Usage.class` / `Category.class`; corrected to `Usage::class.java` / `Category::class.java` for Kotlin DSL.
 - More variants will be added in future Kotlin releases.
+- The `7.0` value of `GradlePluginApiVersion` is the official example kept verbatim. It is the Gradle plugin API level (the minimum for plugin variants, see Gradle 7.0 above), not the minimum Gradle for KGP 2.5.0 (8.14). In the published `kotlin-gradle-plugin-2.5.0.module` (Maven Central, checked 2026-12-10) the `main` variants carry no `org.gradle.plugin.api-version` attribute and only the `gradle96*` variants carry `9.6`, so requesting `7.0` resolves to `main`; to select the `gradle96` variant instead, request `9.6`.
 
 ## Related
 
