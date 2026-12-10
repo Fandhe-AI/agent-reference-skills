@@ -124,6 +124,7 @@ X-Figma-Token: <token>
 - Very large files may return 400 or 500 errors; reduce `depth` or request fewer node IDs
 - `POST /v1/files/:file_key/duplicate` was added 2026-10-22.
 - Source: https://developers.figma.com/docs/rest-api/file-endpoints/ (duplicate section fetched 2026-11-14)
+- OpenAPI spec `@figma/rest-api-spec` 0.47.0 (2026-10-30, diffed against 0.44.0): `ComponentPropertyType` gains `SLOT`, with `SlotSettings` (`stretchChildOnInsert`, `displayEmptyByDefault`, `minChildren`, `maxChildren`, `allowPreferredValuesOnly`) and `SlotContentId` (`guid.sessionID` / `guid.localID`) as the `defaultValue` / `value` of a SLOT property; text style fields gain `fontVariantPosition` (`NORMAL` / `SUPER` / `SUB`). These are type-level additions in the spec; the REST changelog (https://developers.figma.com/docs/rest-api/changelog/, fetched 2026-12-10) has no entry for them. Source: https://www.npmjs.com/package/@figma/rest-api-spec/v/0.47.0 (fetched 2026-12-10)
 
 ## Related
 

@@ -180,9 +180,10 @@ npx figma connect preview src/components/Button.figma.ts --inspect
 npx figma connect preview src/components/Button.figma.ts --props Variant=Primary "Has Icon Start=true"
 npx figma connect preview src/components/Button.figma.ts --all --max-combinations 20
 npx figma connect preview src/components/Button.figma.ts --unique
+npx figma connect preview src/components/Button.figma.ts --all Size "Has Icon"
 ```
 
-`--inspect` はプロパティとバリアントを列挙、`--props` は 1 つの組み合わせを描画（未指定は既定値、名前と値は大文字小文字を区別しない）、`--all` は boolean とバリアントの全組み合わせを描画（特定のコンポーネントファイルが必要）、`--unique` は重複出力を 1 回にまとめる。`--max-combinations` の既定値かつ上限は 500。
+`--inspect` はプロパティとバリアントを列挙、`--props` は 1 つの組み合わせを描画（未指定は既定値、名前と値は大文字小文字を区別しない）、`--all` は boolean とバリアントの全組み合わせを描画（特定のコンポーネントファイルが必要）、`--unique` は重複出力を 1 回にまとめる。`--all` / `--unique` はプロパティ名を渡すとそれだけを変化させる（v2.1.1、他は既定値）。`--max-combinations` の既定値かつ上限は 500。v2.2.0 以降はスニペットが 1 つでも描画に失敗すると終了コード 1 になる（失敗を報告するだけにするには `--allow-failures`）。
 
 ## migrate（テンプレート形式への変換）
 
