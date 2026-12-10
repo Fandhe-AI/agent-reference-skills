@@ -121,7 +121,10 @@ test('renders primary', async () => {
 - Include addon `preview` exports in `setProjectAnnotations()` if stories rely on addon decorators/loaders
 - Assertions inside play functions cause the test to fail when they fail
 - Override globals per-test: `composeStory(story, meta, { globals: { locale: 'en' } })`
+- The CSF 4 `setProjectAnnotations` setup only applies if you use CSF 4 for **all** your tested stories. If you mix CSF 1, 2, or 3 with CSF 4, maintain and reference one setup file for pre-CSF 4 stories and another for CSF 4 stories
 - For Next.js, install `@storybook/nextjs-vite` for proper Vitest integration
+
+- Source: https://storybook.js.org/docs/api/portable-stories/portable-stories-vitest (Storybook v11.0.3, retrieved 2026-12-10)
 
 ## Related
 

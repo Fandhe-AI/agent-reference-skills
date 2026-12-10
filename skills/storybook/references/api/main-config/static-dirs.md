@@ -36,4 +36,5 @@ export default config;
 ## Notes
 
 - Simple string entries serve the directory at the root
-- When using Vite-based frameworks, additional directories may be copied due to Vite's own static asset handling; disable by setting Vite's `publicDir` to `false`
+- When using Vite-based frameworks, the files in Vite's `publicDir` are served and copied automatically, as if it were the first entry of `staticDirs`. Storybook's own files, such as `index.json`, and your `staticDirs` take precedence when file names conflict
+- Source: https://storybook.js.org/docs/api/main-config/main-config-static-dirs (Storybook v11.0.3, retrieved 2026-12-10)

@@ -24,6 +24,7 @@ type IndexInput = {
   subtype?: 'story' | 'test'; // default: 'story'
   rawComponentPath?: string;
   metaId?: string;
+  metaTags?: string[];     // default: the `tags` of the first entry of the file
   name?: string;
   tags?: string[];
   title?: string;
@@ -67,7 +68,12 @@ export default config;
 - Files matching your indexer's pattern must also be included in the `stories` array
 - Always use `makeTitle()` for consistent sidebar title formatting
 - Custom `importPath` values are only supported in Vite; Webpack requires direct CSF transpilation
+- `metaTags` is the tags of the meta (or default export) alone, before any story adds or removes tags. It is optional only for backward compatibility with existing indexers; set it (a future major version will require it). The docs entries of a file (the autodocs page and MDX pages attached to it) take their tags from it, so set it to the same value on every entry of a file. If your indexer changes the `tags` of the inputs it gets from `loadCsf`, change `metaTags` the same way when the change applies to the whole file
+- For a story entry, `tags` are the tags of the meta followed by the tags of the story (Storybook adds the project tags itself). Put the meta tags first, so that a story can remove a meta tag with `!`
+- If `metaId` is specified, the meta (or default export) in the CSF file must have a corresponding `id` property
+- For Svelte template syntax, see the Svelte CSF indexer built into the Svelte frameworks (Storybook 11) rather than `@storybook/addon-svelte-csf`; the `addon-svelte-csf-to-core` automigration replaces the addon with imports from your Svelte framework
 - Custom source formats typically need builder-level transpilation (Vite/Webpack plugin) to convert to CSF
+- Source: https://storybook.js.org/docs/api/main-config/main-config-indexers (Storybook v11.0.3, retrieved 2026-12-10)
 
 ## Related
 

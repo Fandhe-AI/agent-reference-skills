@@ -86,12 +86,58 @@ core: {
 }
 ```
 
+### Full bundle mode
+
+Storybook does not support Vite's experimental full bundle mode (`experimental.bundledDev`) yet. If your Vite configuration enables it, turn it off for Storybook in `viteFinal`:
+
+```ts title=".storybook/main.ts"
+import type { StorybookConfig } from '@storybook/your-framework';
+
+const config: StorybookConfig = {
+  // ...
+  viteFinal: (config) => ({
+    ...config,
+    experimental: { ...config.experimental, bundledDev: false },
+  }),
+};
+
+export default config;
+```
+
+### Legacy `react-docgen-typescript` (React)
+
+If you need the legacy `react-docgen-typescript` Vite plugin, install `@joshwooding/vite-plugin-react-docgen-typescript@^0.7.0` and `react-docgen-typescript` as devDependencies, turn off `features.docgenServer`, and update your Storybook configuration:
+
+```js
+// .storybook/main.js
+// Replace your-framework with the framework you are using (e.g., react-vite, nextjs, nextjs-vite)
+import { defineMain } from '@storybook/your-framework/node';
+
+export default defineMain({
+  framework: '@storybook/your-framework',
+  stories: ['../src/**/*.mdx', '../stories/**/*.stories.@(js|jsx|mjs|ts|tsx)'],
+  features: {
+    docgenServer: false,
+  },
+  core: {
+    builder: '@storybook/builder-vite',
+  },
+  typescript: {
+    // Enables the `react-docgen-typescript` parser.
+    // See https://storybook.js.org/docs/api/main-config/main-config-typescript for more information about this option.
+    reactDocgen: 'react-docgen-typescript',
+  },
+});
+```
+
 ## Notes
 
-- Auto ArgType inference is limited to React, Vue 3, and Svelte (JSDocs only). React defaults to `react-docgen`; revert with `typescript: { reactDocgen: 'react-docgen-typescript' }`.
+- Storybook does not inherit most of Vite's `build` options from `vite.config.js|ts`; it only carries over `build.target`. To customize the production build with options such as `build.chunkSizeWarningLimit` or `build.commonjsOptions`, set them in the `viteFinal` function in `.storybook/main.js|ts`.
+- Auto ArgType inference is available for React, Vue 3, Angular, Web Components, and Svelte (JSDocs only). React, Vue 3, Angular, and Web Components use server-side docgen (`features.docgenServer`) by default; the legacy `react-docgen-typescript` path above is for React only.
 - If interaction tests throw `window is undefined`, add `<script>window.global = window;</script>` to `.storybook/preview-head.html`.
 - When migrating from Webpack, start with minimal Vite config — most features work automatically.
 - Set `viteConfigPath` to a non-existent file to prevent automatic Vite config loading.
+- Source: https://storybook.js.org/docs/builders/vite (Storybook v11.0.3, retrieved 2026-12-10).
 
 ## Related
 

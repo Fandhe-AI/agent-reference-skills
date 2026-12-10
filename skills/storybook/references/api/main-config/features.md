@@ -8,20 +8,17 @@ Enables or disables Storybook's built-in capabilities and experimental functiona
 {
   actions?: boolean;
   angularFilterNonInputControls?: boolean; // Angular only
-  argTypeTargetsV7?: boolean;
   babelRemoveBugfixes?: boolean; // webpack only
   backgrounds?: boolean;
-  changeDetection?: boolean;
-  componentsManifest?: boolean;
+  componentsManifest?: boolean; // React / Angular / Vue / Svelte / Web Components / Solid
   controls?: boolean;
   developmentModeForBuild?: boolean;
   experimentalCodeExamples?: boolean; // React only
-  experimentalDocgenServer?: boolean; // React / Angular / Vue
-  experimentalReview?: boolean; // React only
+  docgenServer?: boolean; // React / Angular / Vue / Svelte / Web Components / Solid
+  experimentalLiveServerSnippets?: boolean; // same renderers as docgenServer
   experimentalTestSyntax?: boolean; // React only
   highlight?: boolean;
   interactions?: boolean;
-  legacyDecoratorFileOrder?: boolean;
   measure?: boolean;
   outline?: boolean;
   sidebarOnboardingChecklist?: boolean;
@@ -54,36 +51,39 @@ export default config;
 |------|------|---------|-------------|
 | `actions` | `boolean` | `true` | Enables the Actions addon |
 | `backgrounds` | `boolean` | `true` | Enables the Backgrounds feature |
-| `changeDetection` | `boolean` | `true` | Monitors git working tree and builder's module graph to show new/modified/related stories |
 | `controls` | `boolean` | `true` | Enables the Controls addon |
 | `highlight` | `boolean` | `true` | Enables element highlight inspection |
 | `interactions` | `boolean` | `true` | Enables interaction test debugging tools |
 | `measure` | `boolean` | `true` | Enables the Measure tool |
 | `outline` | `boolean` | `true` | Enables visual element outline |
 | `viewport` | `boolean` | `true` | Enables the Viewport addon |
-| `componentsManifest` | `boolean` | `false` | Generates manifests, used by the MCP server (React / Angular / Vue; see ../../ai/manifests.md) |
+| `componentsManifest` | `boolean` | `true` for React, Angular Vite, Vue 3 Vite, Svelte, Web Components Vite, and `storybook-solidjs-vite`; `false` otherwise | Generates manifests, used by the MCP server (React / Angular / Vue / Svelte / Web Components / Solid; see ../../ai/manifests.md) |
 | `sidebarOnboardingChecklist` | `boolean` | `true` | Shows the onboarding checklist in sidebar |
 | `menuOnboardingChecklist` | `boolean` | `true` | Enables a link to the onboarding guide in the menu |
 | `angularFilterNonInputControls` | `boolean` | — | (Angular only) Filters non-input controls. Deprecated on `@storybook/angular-vite` in favor of the `propsTable` framework option (`true` maps to `propsTable: 'inputs'`, `false` to `'all'`); `@storybook/angular` still reads it |
 | `babelRemoveBugfixes` | `boolean` | — | (Webpack builder only) Disables the `bugfixes` option in `@babel/preset-env`, removed in Babel 8. Set `true` with Babel 8 if Storybook fails to detect your Babel version |
-| `experimentalDocgenServer` | `boolean` | `false` | (Experimental; React / Angular / Vue) Server-side docgen via the TypeScript Language Service. On by default in `@storybook/angular-vite` |
-| `experimentalReview` | `boolean` | `false` | (Experimental; React only) Agentic review feature; builds on `changeDetection`, which must also be enabled |
-| `argTypeTargetsV7` | `boolean` | `true` | (Experimental) Filters args with "target" properties from render functions |
+| `docgenServer` | `boolean` | `true` for React and Vue 3 when the `typescript` package is installed, for Svelte with TypeScript 5.9 or 6, for `@storybook/angular-vite`, `@storybook/web-components-vite`, and community frameworks that support it; `false` for other frameworks | Server-side docgen via the TypeScript Language Service (React / Angular / Vue / Svelte / Web Components / Solid). Renamed from `experimentalDocgenServer`; set `false` to use the deprecated builder-based docgen |
+| `experimentalLiveServerSnippets` | `boolean` | `true` | (Experimental) Story snippets follow the Controls table (Code panel, Canvas **Show code**, MDX `<Source>`). Needs `docgenServer`; set `false` to keep snippets static |
 | `developmentModeForBuild` | `boolean` | — | Sets `NODE_ENV` to development in built Storybooks |
-| `experimentalCodeExamples` | `boolean` | — | (Experimental; React only) Faster, more accurate code generation for autodocs. Superseded by `experimentalDocgenServer` |
-| `experimentalTestSyntax` | `boolean` | — | (Experimental) Enables CSF Next `.test` method syntax |
-| `legacyDecoratorFileOrder` | `boolean` | — | Applies preview.js decorators before addon/framework decorators |
+| `experimentalCodeExamples` | `boolean` | — | (Experimental; React only) Faster, more accurate code generation for autodocs. Superseded by `docgenServer` |
+| `experimentalTestSyntax` | `boolean` | — | (Experimental; React only) Enables the CSF 4 `.test` method syntax |
 
 ## Notes
 
 - Most features default to `true`; set to `false` only when needed
 - Experimental features may change or be removed in future releases
-- `experimentalCodeExamples` reads source files directly; dynamic control updates are not reflected. Prefer `experimentalDocgenServer`, which supersedes it (with it enabled, `experimentalCodeExamples` is not needed)
-- Flags are renderer-specific: `componentsManifest` and `experimentalDocgenServer` apply to React / Angular / Vue; `experimentalCodeExamples`, `experimentalReview`, `experimentalTestSyntax` to React only; `angularFilterNonInputControls` to Angular only
-- `experimentalDocgenServer` snippets are static (not updated by Controls changes). With `componentsManifest` on React, manifests use a ref-based format with per-component JSON snapshots. On Vue, manifests need `@storybook/vue3-vite` plus `experimentalDocgenServer`
-- `angularFilterNonInputControls` is deprecated on `@storybook/angular-vite` and will be removed in Storybook 11 (MIGRATION.md). Setting both it and `propsTable` leaves `propsTable` in charge; `@storybook/angular` (webpack) is unaffected
+- Removed in Storybook 11 (per the Storybook 11 migration guide): `changeDetection` and `experimentalReview` (change detection and agentic review are always on in `storybook dev`; the `remove-change-detection-flag` and `remove-experimental-review` automigrations delete the flags), `argTypeTargetsV7` and `disallowImplicitActionsInRenderV8` (`remove-legacy-feature-flags`), and `legacyDecoratorFileOrder` (delete it manually, then check that preview decorators still work)
+- `experimentalDocgenServer` is renamed to `docgenServer` (the `docgen-server` automigration renames it). Server-side docgen is on by default in Storybook 11 and replaces React's `typescript.reactDocgen` and the `framework.options.docgen` option of Vue and Svelte. There is no translation for `reactDocgenTypescriptOptions` (including `propFilter`) or a custom Vue docgen `tsconfig`; set `docgenServer: false` if the project depends on them. Builder docgen is deprecated and will be removed in Storybook 12
+- React falls back to builder docgen only when `react-docgen` is installed if the `typescript` package is missing (otherwise Controls and the Docs args table show no props); Vue 3 falls back to builder docgen. On `@storybook/angular-vite`, `framework.options.compodoc: false` only stops Compodoc on the legacy path; it does not turn off `docgenServer`
+- `componentsManifest` per renderer: React manifests use a ref-based format with per-component JSON snapshots under the default `docgenServer`; Angular manifests come from `@storybook/angular-vite` only (the Webpack-based `@storybook/angular` generates none); Vue manifests come from `@storybook/vue3-vite` and need `docgenServer`; Svelte from `@storybook/svelte-vite` / `@storybook/sveltekit` (needs `docgenServer`, on with TypeScript 5.9 or 6); Web Components from `@storybook/web-components-vite` (needs `docgenServer`); Solid from `storybook-solidjs-vite`, which enables it from its preset (disable with `framework.options.docgen: false` or `features.componentsManifest: false`)
+- `experimentalLiveServerSnippets`: if a snippet cannot follow a changed arg, Storybook shows the static snippet with a warning. Manifests and the MCP server always read the static snippet
+- `experimentalCodeExamples` reads source files directly; dynamic control updates are not reflected. Prefer `docgenServer`, which supersedes it (with it enabled, `experimentalCodeExamples` is not needed)
+- Flags are renderer-specific: `experimentalCodeExamples` and `experimentalTestSyntax` apply to React only; `angularFilterNonInputControls` to Angular only
+- `angularFilterNonInputControls` is deprecated on `@storybook/angular-vite` in favor of the `propsTable` framework option; setting both leaves `propsTable` in charge. `@storybook/angular` (webpack) still reads it and is unaffected
+- Source: https://storybook.js.org/docs/api/main-config/main-config-features and https://storybook.js.org/docs/releases/migration-guide (Storybook v11.0.3, retrieved 2026-12-10)
 
 ## Related
 
 - [addons.md](./addons.md)
 - [docs.md](./docs.md)
+- [typescript.md](./typescript.md)

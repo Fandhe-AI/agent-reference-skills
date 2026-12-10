@@ -6,7 +6,7 @@ API for reusing Storybook stories in Jest tests.
 
 Import from `@storybook/your-framework`. Available since Storybook 8.2.7.
 
-> CSF Factories format eliminates the need for this API — prefer that when available.
+> CSF 4 (previously called CSF Next) eliminates the need for this API: you can import and use your stories directly. Prefer that when available.
 
 ## `setProjectAnnotations()`
 
@@ -119,6 +119,7 @@ test('renders with override', async () => {
 - For Next.js: import from `@storybook/nextjs` and use `next/jest.js` transformer
 - Assertions inside play functions cause the test to fail
 - Composed stories accept prop overrides merged with story args
+- Source: https://storybook.js.org/docs/api/portable-stories/portable-stories-jest (Storybook v11.0.3, retrieved 2026-12-10)
 
 ## Related
 

@@ -147,6 +147,7 @@ skills/storybook/
         security.md
         static-dirs.md
         stories.md
+        story-sorts.md
         swc.md
         tags.md
         typescript.md
