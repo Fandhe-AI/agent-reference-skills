@@ -259,6 +259,7 @@ A processing fee of 4.6% + $0.31 is added to each credit purchase to cover payme
 - Prices are per 1M tokens unless a row says otherwise (image models per image, video models per second). "(≤ N tokens)" / "(> N tokens)" rows are context-size tiers. Struck-through prices (`~~`) are the list price before the stated discount.
 - Source oddities kept verbatim: several models in the deprecated table with past dates (GPT 5.2 Codex, GPT 5.1 Codex, GPT 5 Codex, MiniMax M2.5, Kimi K2.5, ...) still appear in the pricing table.
 - The `docs.anthropic.com` link in the Anthropic entry is as written in the source.
+- The `Privacy Policy` link in the Nemotron entries points to the NVIDIA API Trial Terms of Service PDF, as written in the source.
 
 ## Related
 

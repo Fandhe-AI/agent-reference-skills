@@ -56,6 +56,7 @@ Vectors from different models aren't comparable, so embed your documents and you
 ## Notes
 
 - Source: https://opencode.ai/docs/console/models/#endpoints (anomalyco/opencode tag v2.5.1, commit d98c6c1, retrieved 2026-12-10). The "Image models", "Video models" and "Embedding models" sections are H3 headings under "Endpoints"; their anchors were not measured, so `source` points at `#endpoints`.
+- "the table above" in the Embedding models section is verbatim from the source page, where the model table precedes it; here the models are listed in [Model pricing](./models-pricing.md) (Embedding pricing) and [model endpoints](./models-endpoints.md).
 - Prices are in [Model pricing](./models-pricing.md) (Image pricing, Video pricing, Embedding pricing).
 - All three kinds appear in the [model endpoints](./models-endpoints.md) table with their native endpoints. Image models never appear in the models endpoint (`/inference/v1/models`), while video models are listed there with a `type` of `video`. The vendor APIs themselves are covered by openai-api-core, google-gemini-api and xai-grok-api.
 - Distinct from the OpenCode server HTTP API covered by opencode-build.
