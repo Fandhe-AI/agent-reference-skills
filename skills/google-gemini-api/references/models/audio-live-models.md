@@ -26,7 +26,7 @@ In `generateContent` the corresponding enum values are `AUDIO_L16`, `AUDIO_MULAW
 | `gemini-2.5-flash-preview-tts` | Text / Audio | 8,192 / 16,384 | Preview | December 2025 |
 | `gemini-2.5-pro-preview-tts` | Text / Audio | 8,192 / 16,384 | Preview | December 2025 |
 | `gemini-2.5-flash-native-audio-preview-12-2025` | Audio, video, text / Audio and text | 131,072 / 8,192 | Preview | September 2025 |
-| `gemini-3.1-flash-live-preview` | Text, images, audio / Text and audio | 131,072 / 65,536 | Legacy preview; update to Gemini 3.8 Live | March 2026 |
+| `gemini-3.1-flash-live-preview` | Text, images, audio / Text and audio | 131,072 / 65,536 | Legacy preview; update to Gemini 4 Live (deprecations page, fetched 2026-12-10) | March 2026 |
 | `gemini-4-live` | Text, images, audio, video / Text and audio | 131,072 / 65,536 | Current (December 2, 2026) | December 2026 |
 | `gemini-4-live-translate` | Audio (speech) / Audio (translated speech) | not re-extracted (card not fetched) | Current (December 2, 2026) | December 2026 |
 | `gemini-3.8-live` | Text, images, audio / Text and audio | 131,072 / 65,536 | Stable | September 2026 |
@@ -45,6 +45,7 @@ Capabilities:
 | `gemini-2.5-flash-preview-tts` | Not supported | Not supported | Not supported | Not supported | Not supported |
 | `gemini-2.5-flash-native-audio-preview-12-2025` | Supported | Supported | Supported | Not supported | Not supported |
 | `gemini-3.1-flash-live-preview` | Supported | Supported | Supported | Not supported | — |
+| `gemini-4-live` | Supported (`thinking_level` configurable; `MINIMAL` default) | Supported | Supported (Google Search) | Not supported | Not supported / Not supported |
 | `gemini-3.8-live` | Supported (interleaved reasoning) | Supported | Supported | Not supported | — |
 | `gemini-3.8-live-extended-thinking` | Supported | Supported (Async only) | Supported | Not supported | — |
 | `gemini-3.5-live-translate-preview` | Not supported | Not supported | Not supported | Not supported | Not supported |

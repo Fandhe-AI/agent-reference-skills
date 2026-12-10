@@ -41,10 +41,11 @@ Catalog of all models available through the Gemini API, grouped by generation an
 
 ## Options / Props
 
-Gemini 4 group on the page (card description; all three: context 1M tokens, max output 64K / 1M tokens, modalities Text, Image, Audio, Video, PDF):
+Gemini 4 group on the page (card description; all four: context 1M tokens, max output 64K / 1M tokens, modalities Text, Image, Audio, Video, PDF):
 
 | Model | Endpoint | Card description |
 | --- | --- | --- |
+| Gemini 4 Neon | `gemini-4-neon` | Frontier-level intelligence with fast end-to-end completion, positioned between Hydrogen and Carbon (see `whats-new-gemini-4-neon.md`). |
 | Gemini 4 Carbon | `gemini-4-carbon` | Our strongest reasoning model, built for complex software engineering, multimodal knowledge work, scientific reasoning, and cybersecurity defense. |
 | Gemini 4 Argon | `gemini-4-argon` | Our efficient Gemini 4 frontier reasoning model, delivering faster responses and lower token spend per turn compared to Gemini 4 Carbon across complex coding, agentic, math, and science tasks. |
 | Gemini 4 Hydrogen | `gemini-4-hydrogen` | Brings cutting-edge intelligence to everyone, with speed and efficiency for everyday coding and agentic workflows, featuring a shared 1M context window and long decodes up to 1M tokens. |
@@ -112,4 +113,5 @@ Model version name patterns:
 - [What's new in Gemini 4 Carbon](./whats-new-gemini-4-carbon.md)
 - [What's new in Gemini 4 Argon](./whats-new-gemini-4-argon.md)
 - [What's new in Gemini 4 Hydrogen](./whats-new-gemini-4-hydrogen.md)
+- [What's new in Gemini 4 Neon](./whats-new-gemini-4-neon.md)
 - [Gemini 4 / 3.x model cards](./gemini-4-3-models.md)

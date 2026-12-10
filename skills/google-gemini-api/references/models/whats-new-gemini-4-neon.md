@@ -151,6 +151,7 @@ Output token limit guidance (`max_output_tokens` caps combined thinking and outp
 - Migrate from Gemini 3 and earlier (source): one unified 1,048,576-token window across input, thinking, and output (65,536 single-request default and cap); `high` default, `xhigh` added, `minimal` rejected with an error; no explicit context caching (`cachedContents` / `caches.create`), implicit caching on by default for prompts of at least 4,096 tokens with a 95% discount on cache hits; remove `temperature`, `top_p`, `top_k` (in-range custom values ignored; out-of-range values return `400`); declare tools natively with function calling or constrain JSON with structured outputs (otherwise `MALFORMED_FUNCTION_CALL`); use `previous_interaction_id`, and in client-managed `generateContent` histories return prior model turns and thought signatures unchanged (do not copy a thought signature across parallel `functionCall` parts); use background execution or client-side continuation past 64K; set client timeouts to at least 15 minutes for hard prompts.
 - Mid-conversation system instructions (Public Preview, `v1beta`, changelog December 3, 2026) work with `gemini-4-carbon`, `gemini-4-neon`, and `gemini-4-hydrogen`; the dedicated guide page is not recorded in this skill (unverified beyond the changelog).
 - API surface: Interactions API (examples) and GenerateContent.
+- Distance: Managed Agents with Antigravity are distinct from anthropic-managed-agents, anthropic-agent-sdk, openai-agents and hermes-agent.
 
 ## Related
 

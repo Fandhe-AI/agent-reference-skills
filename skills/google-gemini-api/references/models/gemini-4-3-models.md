@@ -84,5 +84,6 @@ All cards also list Code execution, Function calling, Search grounding, Structur
 - [What's new in Gemini 4 Carbon](./whats-new-gemini-4-carbon.md)
 - [What's new in Gemini 4 Argon](./whats-new-gemini-4-argon.md)
 - [What's new in Gemini 4 Hydrogen](./whats-new-gemini-4-hydrogen.md)
+- [What's new in Gemini 4 Neon](./whats-new-gemini-4-neon.md)
 - [What's new in Gemini 3.8 Flash](./whats-new-gemini-3-8.md)
 - [Gemini 2.5 / 2.0 model cards](./gemini-2-models.md)
