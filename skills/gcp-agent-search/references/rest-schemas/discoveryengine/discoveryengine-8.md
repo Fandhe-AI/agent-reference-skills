@@ -10,6 +10,11 @@ source:
 
 Message types referenced by the methods listed under `references/rest/discoveryengine/`.
 
+### `GoogleCloudDiscoveryengineV1alphaSearchLinkPromotion`
+
+- Promotion proto includes uri and other helping information to display the promotion.
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
+
 ### `GoogleCloudDiscoveryengineV1alphaSearchRequest`
 
 - Request message for SearchService.Search method.
@@ -817,6 +822,17 @@ Generated from the field types (not in the official docs): a JSON value that mat
 ```
 
 ## Options / Props
+
+### `GoogleCloudDiscoveryengineV1alphaSearchLinkPromotion` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `description` | string | Optional. The Promotion description. Maximum length: 200 characters. |
+| `document` | string | Optional. The Document the user wants to promote. For site search, leave unset and only populate uri. Can be set along with uri. |
+| `enabled` | boolean | Optional. The enabled promotion will be returned for any serving configs associated with the parent of the control this promotion is attached to. This flag is used for basic site search only. |
+| `imageUri` | string | Optional. The promotion thumbnail image url. |
+| `title` | string | Required. The title of the promotion. Maximum length: 160 characters. |
+| `uri` | string | Optional. The URL for the page the user wants to promote. Must be set for site search. For other verticals, this is optional. |
 
 ### `GoogleCloudDiscoveryengineV1alphaSearchRequest` fields
 
