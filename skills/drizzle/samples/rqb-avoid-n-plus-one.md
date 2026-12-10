@@ -12,7 +12,10 @@ import * as schema from './schema';
 
 export const relations = defineRelations(schema, (r) => ({
   users: {
-    posts: r.many.posts(),
+    posts: r.many.posts({
+      from: r.users.id,
+      to: r.posts.authorId,
+    }),
   },
   posts: {
     author: r.one.users({
@@ -47,7 +50,9 @@ const posts = await db.query.posts.findMany({
 
 ## Notes
 
+- Adapted from the official docs (retrieved 2026-12-10, docs commit 5b71f3f): the `users.posts` relation now spells out `from: r.users.id, to: r.posts.authorId`, as the official relations examples do.
+
 - `db.query.<table>.findMany({ with: { ... } })` batches related rows in a fixed number of queries instead of one query per parent row, avoiding N+1.
-- Relations are declared via `defineRelations(schema, (r) => ({ ... }))` — this is the v2 relations API (drizzle-orm/drizzle-kit 1.0.0-rc.4 and rc.5). The older `relations(table, ({ one, many }) => ({ ... }))` helper is the v1 API.
+- Relations are declared via `defineRelations(schema, (r) => ({ ... }))` — this is the v2 relations API (drizzle-orm/drizzle-kit 1.0.0-rc.4, rc.5 and rc.6). The older `relations(table, ({ one, many }) => ({ ... }))` helper is the v1 API.
 - References to a table's own columns inside `where` / `orderBy` / `extras` callbacks must go through the callback parameter, not the imported table object.
 - `findFirst()` behaves like `findMany()` with an implicit `limit 1`.

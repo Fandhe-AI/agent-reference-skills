@@ -12,12 +12,13 @@ user-invocable: false
 # Drizzle ORM API リファレンス
 
 Drizzle ORM / Drizzle Kit — TypeScript の headless ORM（対象バージョン
-`drizzle-orm` / `drizzle-kit` **1.0.0-rc.5**（npm dist-tag `rc`、2026-11-14 実測）。npm dist-tag `latest` の
+`drizzle-orm` / `drizzle-kit` **1.0.0-rc.6**（npm dist-tag `rc`、2026-11-20 公開、2026-12-10 実測）。npm dist-tag `latest` の
 `drizzle-orm` `0.45.4` / `drizzle-kit` `0.31.11` は非対象、
 `npm i drizzle-orm@rc` / `npm i -D drizzle-kit@rc` でインストールする。`drizzle-kit` は `drizzle-orm` と
-独立バージョニングだが、本スキル対象時点では両者とも `1.0.0-rc.5`（旧 pin は `1.0.0-rc.4` / docs commit
-`6659ce0`、rc.4 → rc.5 の差分は各ページの `Migration (rc.4 → rc.5)` Notes に記載）。docs 原本は
-`drizzle-team/drizzle-orm-docs` の commit `55f7f9e`（2026-11-12 push、取得日 2026-11-14）に pin）。
+独立バージョニングだが、本スキル対象時点では両者とも `1.0.0-rc.6`（旧 pin は `1.0.0-rc.5` / docs commit
+`55f7f9e`、rc.4 → rc.5 / rc.5 → rc.6 の差分は各ページの `Migration (rc.4 → rc.5)` / `Migration (rc.5 → rc.6)` Notes に記載）。docs 原本は
+`drizzle-team/drizzle-orm-docs` の commit `5b71f3f`（2026-12-01 push、取得日 2026-12-10）に pin。
+rc.5 以前から変更のないページの `source` 行は旧 pin `55f7f9e` のまま）。
 `pgTable` / `mysqlTable` / `sqliteTable` によるスキーマ宣言、SQL-like クエリビルダーと
 RQB (Relational Queries, `db.query`) の2系統のクエリ API、`drizzle-kit` CLI によるマイグレーション
 （generate / migrate / push / pull）を中核とする API 設計・実装時に参照する。
@@ -28,10 +29,16 @@ Supabase 本体の機能は `supabase`、zod 本体の API は `zod`、Upstash R
 `upstash` を参照する。
 
 rc.5 の主な挙動変更（relational filter の `undefined` が throw・`EmptyFilter`、`withReplicas` は primary 既定で
-`db.$replica`、`DrizzleQueryError` の `paramsInErrors`、PostgreSQL の `--fix-conflicts`）は
+`db.$replica`、`DrizzleQueryError` の `paramsInErrors`、PostgreSQL の `--fix-conflicts`）と
+rc.6 の主な変更（ドライバーの出力デコード設定の廃止と codecs、**クエリキャッシュ機能の削除**（`cache` オプション・`upstashCache()`・`$withCache()`）、
+`pg` index の `.concurrently()` 削除、ESM のみ・Node.js `^20.19.0 || >=22.12.0`、`drizzle-orm/postgres`（旧 `@drizzle-team/minipg`）同梱と
+`db.pipeline` / `db.parallel` / `db.bulkInsert` / `db.bulkUpdate`）は
 `references/migration/v0-v1-changes.md` と `references/getting-started/latest-releases.md` に集約している。
 公式の `read-replicas` ページ本文は rc.5 の挙動と食い違うため verbatim のまま残し、Notes で補足している。
-`references/realtime/`（Drizzle Pulse）は公式ページが `drizzle-orm` `^1.0.0-rc.6` を要求するが npm には rc.6 が未公開（`drizzle-pulse@0.5.0` の peer は `^1.0.0-rc.5`）のため、本スキル対象の rc.5 では未検証。詳細は `realtime-overview.md` の Notes。
+公式の `cache` ページ本文も rc.6 では削除済みの API を記述したままのため同様に verbatim で残し、Notes に rc.6 での扱いを明記している。
+`references/realtime/`（Drizzle Pulse）は公式ページが `drizzle-orm` `^1.0.0-rc.6` を要求し、`drizzle-orm@1.0.0-rc.6` は公開済みだが、
+npm の `drizzle-pulse` は最新 `0.5.0`（peer は `drizzle-orm ^1.0.0-rc.5` と `@drizzle-team/minipg`）で rc.6 相当の版が未公開のため、
+公開パッケージでは未検証。詳細は `realtime-overview.md` の Notes。
 
 v0.x → v1.0 の破壊的変更は `references/migration/v0-v1-changes.md` に一覧があり、影響を受ける
 個別ページ（`drizzle-kit/` の各コマンド、`relational-queries/rqb.md` / `relations.md`、

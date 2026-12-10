@@ -60,6 +60,13 @@ drizzle-kit push --config=drizzle-prod.drizzle.config
 - Migration (rc.4 → rc.5): the bundled agent skills are one skill named `drizzle`; `drizzle-kit skills` removes the seven older skills (`drizzle-generate`, `drizzle-push`, `drizzle-pull`, `drizzle-migrations`, `drizzle-hints`, `drizzle-output-modes`, `drizzle-responses-and-errors`). `generateMigration` / `pushSchema` from `drizzle-kit/payload/*` and `drizzle-kit/api-postgres` accept `{ hints }` as the last argument and throw `code: 'missing_hints'` when a decision has no hint. PGLite custom options are supported; `drizzle-orm` is listed as a peer dependency.
 - Source: https://orm.drizzle.team/docs/latest-releases/drizzle-orm-v1rc4 and https://orm.drizzle.team/docs/latest-releases/drizzle-orm-v1rc5 (docs repo commit 55f7f9e, retrieved 2026-11-14)
 
+### rc.6 changes
+
+- Migration (rc.5 → rc.6): `drizzle-kit` is published as ESM only (the `drizzle-kit` binary, `drizzle-kit/api-*`, `drizzle-kit/cli` and `drizzle-kit/payload/*` lost their CommonJS builds and `require` export conditions) and declares `engines.node` `^20.19.0 || >=22.12.0`.
+- Migration (rc.5 → rc.6): the `postgres` snapshot format is bumped to 10 after `.concurrently()` was removed from `pg` indexes; `drizzle-kit up` drops `concurrently` from format 9 index entries.
+- Faster `pull` / `push` introspection on large schemas (PostgreSQL, CockroachDB, MySQL, SQLite, MSSQL) and faster PostgreSQL schema diffing; `pull` errors carry their underlying cause (printed after the message in text output, `error.cause` in JSON output); many generate / pull / push fixes are listed in the rc.6 release notes.
+- Source: https://orm.drizzle.team/docs/latest-releases/drizzle-orm-v1rc6 (docs repo commit 5b71f3f, retrieved 2026-12-10; `engines.node` checked with `npm view drizzle-kit@1.0.0-rc.6 engines`)
+
 ## Related
 
 - [drizzle-kit-generate](./drizzle-kit-generate.md)

@@ -191,6 +191,12 @@ await db.select({
 - Migration (rc.4 → rc.5): `db.get(sql)` in `sqlite` now includes `| undefined` in its return type for queries without returned rows.
 - Source: https://orm.drizzle.team/docs/latest-releases/drizzle-orm-v1rc5 (docs repo commit 55f7f9e, retrieved 2026-11-14)
 
+### rc.6 changes
+
+- Migration (rc.5 → rc.6): cast codecs were removed: selected columns are no longer wrapped in casts (`::text`, `cast(... as char)`, ...). On the SQLite drivers `better-sqlite3`, `node-sqlite`, `bun-sqlite`, `tursodatabase*` and the Effect SQLite drivers, integer `sql` fields without `.mapWith()` are returned as `bigint`s.
+- Migration (rc.5 → rc.6): `postgres-js` JSON parameter handling from the rc.5 note above still applies, but `drizzle()` again overrides the client's serializers for the four temporal types (see `references/connect/get-started-postgresql.md`).
+- Source: https://orm.drizzle.team/docs/latest-releases/drizzle-orm-v1rc6 (docs repo commit 5b71f3f, retrieved 2026-12-10)
+
 ## Related
 
 - [select](./select.md)

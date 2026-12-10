@@ -18,4 +18,4 @@
 | seed-with-relations | Generate deterministic fake data for a one-to-many relationship (2 users, each with 3 posts) using `drizzle-seed`'s `refine().with` option. | [seed-with-relations.md](./seed-with-relations.md) |
 | transactions | Group multiple statements into a single atomic unit, with support for savepoints, rollback, return values, and isolation-level configuration. | [transactions.md](./transactions.md) |
 | upsert | Insert a row, updating it in place if a unique/primary-key conflict occurs, using `.onConflictDoUpdate()` (Postgres/Cockroach/SQLite) or `.onDuplicateKeyUpdate()` (MySQL). | [upsert.md](./upsert.md) |
-| upstash-cache | Opt individual `SELECT` queries into an Upstash Redis-backed cache with automatic invalidation on writes to the involved tables. | [upstash-cache.md](./upstash-cache.md) |
+| upstash-cache | Opt individual `SELECT` queries into an Upstash Redis-backed cache with automatic invalidation on writes to the involved tables (rc.5 and earlier; removed in rc.6). | [upstash-cache.md](./upstash-cache.md) |
