@@ -4,7 +4,7 @@ source: https://ai-sdk.dev/docs/ai-sdk-core/lifecycle-callbacks
 
 # Lifecycle Callbacks
 
-Event callbacks run your own code at important points in an AI SDK call. Attach them directly to `generateText`, `streamText`, `embed`, `embedMany`, `rerank`, and `experimental_decide` to log, record usage, debug multi-step generations, and monitor tool execution.
+Event callbacks run your own code at important points in an AI SDK call. Attach them directly to `generateText`, `streamText`, `embed`, `embedMany`, `rerank`, `experimental_decide`, and `experimental_extract` to log, record usage, debug multi-step generations, and monitor tool execution.
 
 ## Signature / Usage
 
@@ -50,6 +50,7 @@ Callbacks can be synchronous or asynchronous. If a callback throws, the error is
 `embed` / `embedMany`: `onStart(EmbedStartEvent)` (before the embedding model is called), `onEnd(EmbedEndEvent)` (after it returns).
 `rerank`: `onStart(RerankStartEvent)`, `onEnd(RerankEndEvent)`.
 `experimental_decide`: `onStart(Experimental_DecideStartEvent)`, `onEnd(Experimental_DecideEndEvent)` (called when the decision operation completes successfully).
+`experimental_extract`: `onStart(Experimental_ExtractStartEvent)` (called when the extraction operation begins, before the extraction model is called), `onEnd(Experimental_ExtractEndEvent)` (called when the extraction operation completes successfully).
 
 ### Generation lifecycle order
 
@@ -74,9 +75,9 @@ Aborts and timeouts end the step differently in each function. In `generateText`
 | onToolExecutionStart | `callId`, `toolCall: TypedToolCall` (`toolCallId`, `toolName`, `input`), `messages` (sent to the model to initiate the response containing the tool call; excludes the system prompt and the assistant response containing the tool call), `toolContext: InferToolContext<TOOLS[toolName]>` |
 | onToolExecutionEnd | `callId`, `toolCall`, `toolExecutionMs: number`, `messages`, `toolContext`, `toolOutput: { type: 'tool-result'; output: unknown } \| { type: 'tool-error'; error: unknown }` |
 | onStepEnd | The full `StepResult`: `callId`, `stepNumber`, `model: { provider; modelId }`, `content`, `text`, `toolCalls`, `toolResults`, `finishReason`, `usage`, `performance: StepResultPerformance`, `warnings`, `request: LanguageModelRequestMetadata`, `response: LanguageModelResponseMetadata`, `runtimeContext`, `toolsContext` |
-| onEnd | `callId`, `steps: Array<StepResult>`, `finalStep` (shortcut for `steps.at(-1)`), `responseMessages: Array<ResponseMessage>`, `content`, `text` (final step), `toolCalls`, `toolResults`, `finishReason` (final step), `usage` (aggregated across all steps), `warnings` |
+| onEnd | `callId`, `steps: Array<StepResult>`, `finalStep` (shortcut for `steps.at(-1)`), `responseMessages: Array<ResponseMessage>`, `content`, `text` (final step), `toolCalls`, `toolResults`, `finishReason` (final step), `usage` (aggregated across all steps), `warnings`, `stoppedBy: 'model' \| 'stop-condition' \| 'tool-without-execute' \| 'approval' \| undefined` (why the loop stopped; unlike `finishReason` it describes the whole loop, not the last model call) |
 
-### Event data (embedding, rerank, decision)
+### Event data (embedding, rerank, decision, extraction)
 
 | Callback | Fields |
 | --- | --- |
@@ -86,6 +87,8 @@ Aborts and timeouts end the step differently in each function. In `generateText`
 | rerank onEnd | `callId`, `operationId`, `provider`, `modelId`, `documents`, `query`, `ranking: Array<{ originalIndex: number; score: number; document }>` (sorted by relevance descending), `warnings`, `providerMetadata`, `response: { id?; timestamp: Date; modelId; headers?; body? }` |
 | decide onStart | `callId`, `operationId` (`'ai.decide'`), `runtimeContext`, `provider`, `modelId`, `state: string \| object \| array`, `questions: Readonly<Record<string, Experimental_DecisionQuestion>>`, `maxRetries`, `headers`, `providerOptions` |
 | decide onEnd | every `onStart` field plus `answers: Record<string, Experimental_DecisionAnswer>` (exactly one typed answer per question ID), `usage: { inputTokens; outputTokens; totalTokens }`, `warnings`, `rounding: { probabilityDecimals?; scoreDecimals? }`, `providerMetadata`, `response` |
+| extract onStart | `callId`, `operationId` (`'ai.extract'`), `runtimeContext`, `provider`, `modelId`, `state: string \| object \| array`, `fields: Readonly<Record<string, Experimental_ExtractionField>>`, `referenceDate: string \| undefined` (YYYY-MM-DD date that anchors relative dates and dates without a year), `maxRetries`, `headers`, `providerOptions` |
+| extract onEnd | every `onStart` field plus `answers: Record<string, Experimental_ExtractionAnswer>` (exactly one typed answer per field ID), `usage: { inputTokens; outputTokens; totalTokens }` (each `number \| undefined`), `warnings`, `providerMetadata`, `response: { id?; timestamp: Date; modelId; headers?; body? }` |
 
 ### Runtime and tool context
 
@@ -132,9 +135,11 @@ const result = await generateText({
 
 ## Notes
 
-- Source: https://ai-sdk.dev/docs/ai-sdk-core/lifecycle-callbacks (ai@7.0.173)
+- Source: https://ai-sdk.dev/docs/ai-sdk-core/lifecycle-callbacks (ai@7.1.4, 取得 2026-12-10)
 - `onStepFinish` is deprecated. Use `onStepEnd` for new code.
 - Decision callbacks are experimental; exported types are `Experimental_DecideStartEvent` and `Experimental_DecideEndEvent`.
+- Extraction callbacks are experimental; exported types are `Experimental_ExtractStartEvent` and `Experimental_ExtractEndEvent`.
+- `stoppedBy` (7.1) is on the `onEnd` event; see Loop Control (`https://ai-sdk.dev/docs/agents/loop-control#why-the-loop-stopped`).
 - Telemetry integrations can filter `runtimeContext` and `toolsContext` before exporting them. Generation and step callbacks receive the full context objects; tool-execution callbacks receive scoped tool context. Do not log secrets or sensitive user data from callbacks.
 - For automatic OpenTelemetry instrumentation across the application use Telemetry; use event callbacks for custom code at a specific AI SDK call.
 - `onLanguageModelCallEnd` on `streamText` also includes streaming-specific timing (time to first output, gaps between output chunks). Use model-call events to measure provider work specifically and step events for timing that includes SDK-managed work such as local tool execution.

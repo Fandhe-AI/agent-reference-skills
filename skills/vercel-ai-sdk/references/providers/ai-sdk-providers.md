@@ -24,6 +24,8 @@ Excerpt of the official capability table (Image Input / Object Generation / Tool
 
 | Provider | Model | Image Input | Object Generation | Tool Usage | Tool Streaming |
 | --- | --- | --- | --- | --- | --- |
+| OpenAI | `gpt-6.2-astra` | yes | yes | yes | yes |
+| OpenAI | `gpt-6.2-sol` | yes | yes | yes | yes |
 | OpenAI | `gpt-6-astra` | yes | yes | yes | yes |
 | OpenAI | `gpt-6.1-terra` | yes | yes | yes | yes |
 | OpenAI | `gpt-5.5` | yes | yes | yes | yes |
@@ -32,12 +34,15 @@ Excerpt of the official capability table (Image Input / Object Generation / Tool
 | Anthropic | `claude-sonnet-5-5` | yes | yes | yes | yes |
 | Anthropic | `claude-haiku-5-5` | yes | yes | yes | yes |
 | Anthropic | `claude-fable-5-2` | yes | yes | yes | yes |
+| Google | `gemini-4-neon` | yes | yes | yes | yes |
 | Google | `gemini-4-hydrogen` | yes | yes | yes | yes |
 | Google | `gemini-3.8-flash` | yes | yes | yes | yes |
 | Google | `gemini-2.5-pro` | yes | yes | yes | yes |
+| Google Vertex | `gemini-4-neon` | yes | yes | yes | yes |
 | Google Vertex | `gemini-4-hydrogen` | yes | yes | yes | yes |
 | Google Vertex | `gemini-3.8-flash` | yes | yes | yes | yes |
 | Mistral | `mistral-large-latest` | no | yes | yes | yes |
+| Cohere | `command-a-plus-05-2026` | yes | yes | yes | yes |
 | Cohere | `command-a-03-2025` | no | yes | yes | yes |
 | DeepSeek | `deepseek-v4-pro` | no | yes | yes | yes |
 | Groq | `llama-3.3-70b-versatile` | no | yes | yes | yes |
@@ -53,7 +58,8 @@ The full page also lists xAI Grok, Moonshot AI, Alibaba, Cerebras, Hugging Face,
 - Community providers are created with the Language Model Specification (see `custom-providers` in the community section of the official site).
 - Provider packages here are AI SDK adapters; the underlying provider APIs are covered by openai-api-core, anthropic-api-core and other provider-specific skills.
 
-- Source: https://ai-sdk.dev/providers/ai-sdk-providers (ai@7.0.173)
+- Source: https://ai-sdk.dev/providers/ai-sdk-providers (ai@7.1.4, 取得 2026-12-10)
+- Capability table update (ai@7.1.4): the xAI `grok-4`, `grok-3` and `grok-3-mini` rows now show Image Input as supported; the Cohere `command-r-plus` and `command-r` rows are renamed `command-r-plus-08-2024` and `command-r-08-2024`.
 
 ## Related
 

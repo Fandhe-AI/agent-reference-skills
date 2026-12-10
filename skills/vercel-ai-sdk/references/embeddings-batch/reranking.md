@@ -19,7 +19,7 @@ const documents = [
 ];
 
 const { ranking } = await rerank({
-  model: cohere.reranking('rerank-v4.0-pro'),
+  model: cohere.reranking('rerank-v5.0-pro'),
   documents,
   query: 'talk about rain',
   topN: 2, // Return top 2 most relevant documents
@@ -52,7 +52,7 @@ const documents = [
 ];
 
 const { ranking, rerankedDocuments } = await rerank({
-  model: cohere.reranking('rerank-v4.0-pro'),
+  model: cohere.reranking('rerank-v5.0-pro'),
   documents,
   query: 'Which pricing did we get from Oracle?',
   topN: 1,
@@ -86,7 +86,7 @@ Response information (raw provider response) is available as `response`: `{ id, 
 
 ```ts
 const { ranking, response } = await rerank({
-  model: cohere.reranking('rerank-v4.0-pro'),
+  model: cohere.reranking('rerank-v5.0-pro'),
   documents: ['sunny day at the beach', 'rainy afternoon in the city'],
   query: 'talk about rain',
 });
@@ -100,6 +100,8 @@ console.log(response); // { id, timestamp, modelId, headers, body }
 
 | Provider | Model |
 | --- | --- |
+| Cohere | `rerank-v5.0-pro` |
+| Cohere | `rerank-v5.0-fast` |
 | Cohere | `rerank-v4.0-pro` |
 | Cohere | `rerank-v4.0-fast` |
 | Cohere | `rerank-v3.5` |
@@ -109,6 +111,10 @@ console.log(response); // { id, timestamp, modelId, headers, body }
 | Amazon Bedrock | `cohere.rerank-v3-5:0` |
 | Together.ai | `Salesforce/Llama-Rank-v1` |
 | Together.ai | `mixedbread-ai/Mxbai-Rerank-Large-V2` |
+
+### General notes
+
+- Source: https://ai-sdk.dev/docs/ai-sdk-core/reranking (ai@7.1.4, 取得 2026-12-10)
 
 ## Related
 

@@ -28,6 +28,7 @@ for await (const item of getBatchResults({ provider: anthropic, batch })) {
 | `provider` | Experimental_BatchProvider (Optional) | — | The provider used to access the batch. Defaults to the global provider, or the AI Gateway when no global provider is configured. |
 | `batch` | Experimental_BatchReference | — | The serializable reference returned by experimental_startBatch. |
 | `tools` | ToolSet (Optional) | — | The client-defined tools provided on requests in the batch. Used to validate and normalize returned tool calls; execute functions are never invoked. |
+| `output` | Output (Optional) | — | The output specification that was provided on requests in the batch. When set, the text of each successful item is parsed and validated. Items have either an `output` or an `outputError`; a parsing failure does not fail the item. |
 | `providerOptions` | ProviderOptions (Optional) | — | Additional provider-specific options for result retrieval. |
 | `maxRetries` | number (Optional) | 2 | Maximum number of retries for result retrieval. Set to 0 to disable retries. |
 | `abortSignal` | AbortSignal (Optional) | — | An optional abort signal to cancel result retrieval. |
@@ -45,6 +46,7 @@ The fields above describe text requests (`type: 'text'`). Successful image reque
 ## Notes
 
 - Stability: batch support is experimental and the API may change in patch releases.
+- Source: https://ai-sdk.dev/docs/reference/ai-sdk-core/get-batch-results (ai@7.1.4, 取得 2026-12-10)
 
 ## Related
 

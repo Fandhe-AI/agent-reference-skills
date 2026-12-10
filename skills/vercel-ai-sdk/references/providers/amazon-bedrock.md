@@ -69,7 +69,7 @@ Language model provider options (`providerOptions.amazonBedrock`, legacy key `pr
 | --- | --- | --- |
 | structuredOutputMode | `"outputFormat" \| "jsonTool" \| "auto"` | For Anthropic models. `"auto"` (default) uses native structured output when supported, else the JSON tool; Claude Sonnet 4.6 and Claude Haiku 4.5 use the JSON tool fallback in `"auto"`. In `"auto"` mode, supported Claude 5 models use native output for compatible schemas; recursive references, open objects, and schemas with more than ten optional properties fall back to the JSON tool, or JSON instructions for models that reject forced tool use. `providerOptions.anthropic.structuredOutputMode` is also honored; `amazonBedrock` / `bedrock` takes precedence. |
 | guardrailConfig | object | `guardrailIdentifier`, `guardrailVersion`, `trace`, `streamProcessingMode`. Trace in `providerMetadata.bedrock.trace`. |
-| reasoningConfig | object | Anthropic: `{ type: 'enabled', budgetTokens }` (min 1024, max 64000). Amazon Nova 2: `{ type: 'enabled', maxReasoningEffort: 'low' \| 'medium' \| 'high' }`. |
+| reasoningConfig | object | Anthropic: `{ type: 'enabled', budgetTokens }` (min 1024, max 64000). Amazon Nova 2: `{ type: 'enabled', maxReasoningEffort: 'low' \| 'medium' \| 'high' }`. Amazon Ergo: `maxReasoningEffort` `'low' \| 'medium' \| 'high' \| 'xhigh' \| 'max'` (also settable through the top-level `reasoning` parameter). |
 | serviceTier | `'reserved' \| 'priority' \| 'default' \| 'flex'` | Inference service tier per request. |
 | anthropicBeta | string[] | Anthropic beta features, e.g. `['context-1m-2025-08-07']` (1M-token context for Claude Sonnet 4 models). |
 | additionalModelRequestFields | object | Model-specific fields (for example `providerOptions.anthropic.additionalModelRequestFields: { top_k: 350 }`). |
@@ -115,8 +115,32 @@ const model = bedrockAnthropic(profileArn);
 - Both `reasoning: 'none'` and `reasoningConfig: { type: 'disabled' }` explicitly send `thinking: { type: 'disabled' }` for Anthropic models that support it; for Claude 3.5 and earlier the provider omits `thinking` because these models do not support the field. Models that require thinking use `between_tools` when supported, or adaptive thinking otherwise; for the adaptive fallback, portable `reasoning: 'none'` uses explicit `maxReasoningEffort`, then raw `output_config.effort`, and defaults to low effort when neither is supplied. Unsupported disabled settings produce warnings. If a model rejects disabled or `between_tools` thinking at `xhigh` or `max` effort, the provider lowers the effort to `high` with a warning.
 - The JSON-tool fallback limits which application tools are available: `toolChoice: 'none'` sends only the internal JSON response tool, and a named tool choice sends only that application tool alongside the JSON response tool; the fallback can produce a JSON response without calling the named application tool, so verify the selected call if your application requires it.
 - Use AI Gateway for models in its catalog (recommended; the AI SDK uses it by default for model strings) and the direct provider for AWS authentication, account-specific inference profiles, or Bedrock-specific APIs. Gateway and Bedrock use different model IDs, and Gateway model and feature availability can differ.
+- Amazon Ergo (`us.amazon.ergo-1.0`, `global.amazon.ergo-1.0`; inference profile IDs): always reasons, so `reasoning: 'none'` and `reasoning: 'minimal'` are sent as low effort with a warning. Bedrock returns its reasoning encrypted; to get a readable summary, request one with `additionalModelRequestFields`. It accepts text input only, rejects `temperature`, `topP` and `stopSequences` on the Converse API (the provider removes them with a warning), and reasoning uses part of the output limit: when you set `maxOutputTokens`, AWS recommends at least `8192`. Both Ergo IDs are listed in the language-model capability table (Object Generation, Tool Usage and Reasoning supported, Image Input not supported; ai@7.1.4).
+
+```ts
+import {
+  amazonBedrock,
+  type AmazonBedrockLanguageModelChatOptions,
+} from '@ai-sdk/amazon-bedrock';
+import { generateText } from 'ai';
+
+const result = await generateText({
+  model: amazonBedrock('global.amazon.ergo-1.0'),
+  prompt: 'How many people will live in the world in 2040?',
+  reasoning: 'medium',
+  providerOptions: {
+    amazonBedrock: {
+      additionalModelRequestFields: { reasoning: { summary: 'auto' } },
+    } satisfies AmazonBedrockLanguageModelChatOptions,
+  },
+});
+
+console.log(result.reasoningText); // reasoning summary
+console.log(result.text); // text response
+```
+
 - Model capability tables in the 7.0.173 official page: the language-model table now also lists `anthropic.claude-v2`, `anthropic.claude-v2:1` and `anthropic.claude-instant-v1` without feature support, and the Bedrock Anthropic table adds `us.anthropic.claude-fable-5-2` (Image Input, Object Generation, Tool Usage, Computer Use and Reasoning supported; also listed under the reasoning-capable models). Other `us.` Bedrock IDs are unchanged apart from ordering.
-- Source: https://ai-sdk.dev/providers/ai-sdk-providers/amazon-bedrock (ai@7.0.173)
+- Source: https://ai-sdk.dev/providers/ai-sdk-providers/amazon-bedrock (ai@7.1.4, 取得 2026-12-10)
 - Prompt caching on Bedrock is described as a preview release; cache points have model-specific token minimums and limits.
 - Citations: the AI SDK does not return citation data in results yet.
 - File inputs are supported in combination with specific models (for example `anthropic.claude-3-haiku-20240307-v1:0`).

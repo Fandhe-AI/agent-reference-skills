@@ -91,7 +91,7 @@ Returned `MCPClient`:
 | initializeResult | InitializeResult | Connection metadata (derived from protocol discovery for modern servers). |
 | serverInfo | Configuration | Server name, version, optional title. |
 | instructions | string | Optional. Server instructions from the initialize handshake; useful in the system prompt. |
-| tools | `async (options?: { schemas?: TOOL_SCHEMAS }) => Promise<McpToolSet<TOOL_SCHEMAS>>` | Gets server tools; `schemas` give compile-time types (`inputSchema`, optional `outputSchema` for `structuredContent`). |
+| tools | `async (options?: { schemas?: TOOL_SCHEMAS }) => Promise<McpToolSet<TOOL_SCHEMAS>>` | Gets server tools; `schemas` give compile-time types (`inputSchema`, optional `outputSchema` for `structuredContent`). Follows tool-list pagination automatically for up to 100 pages and rejects a repeated pagination cursor. For larger catalogs, paginate manually with `listTools({ params: { cursor } })` and `toolsFromDefinitions()`. |
 | listTools | `async (options?: { params?; options? }) => Promise<ListToolsResult>` | Lists tool definitions without conversion. |
 | callTool | `async (args: { name; arguments?; options? }) => Promise<CallToolResult>` | Calls a tool directly (host-mediated calls such as MCP Apps iframe requests). |
 | toolsFromDefinitions | `(definitions: ListToolsResult, options?: { schemas? }) => McpToolSet` | Converts existing definitions without listing again. |
@@ -106,7 +106,7 @@ Returned `MCPClient`:
 
 ## Notes
 
-- Source: https://ai-sdk.dev/docs/reference/ai-sdk-core/create-mcp-client (ai@7.0.173): `experimental_listPrompts` / `experimental_getPrompt` are now `listPrompts` / `getPrompt` (no longer experimental); the stdio transport is `StdioMCPTransport`.
+- Source: https://ai-sdk.dev/docs/reference/ai-sdk-core/create-mcp-client (ai@7.1.4, 取得 2026-12-10): `experimental_listPrompts` / `experimental_getPrompt` are now `listPrompts` / `getPrompt` (no longer experimental); the stdio transport is `StdioMCPTransport`.
 - The upstream example passes `command: 'node server.js'`; corrected here to `command: 'node'` + `args: ['server.js']` because `command` is the executable and arguments go in `args`.
 - Distinct from other skills: this is the MCP **client** of the AI SDK. The Claude API MCP connector is covered by anthropic-api-tools-mcp, MCP in Claude Code by anthropic-claude-code-extend, MCP consumption in the Agents SDK by openai-agents, and publishing MCP servers for ChatGPT apps by openai-apps-sdk.
 - The client does not support in-band notifications from an MCP server. Experimental webhook delivery is covered by the MCP Events pages.

@@ -89,9 +89,11 @@ Returns a `Provider` instance with:
 
 ## Notes
 
+- Source: https://ai-sdk.dev/docs/reference/ai-sdk-core/provider-registry (ai@7.1.4, 取得 2026-12-10)
 - Experimental decision models: the inferred return type also exposes `decisionModel('providerId:modelId')`, returning `Experimental_DecisionModelV4`. The provider must expose a `decisionModel` factory. Language and image middleware do not wrap decision models. `ProviderRegistryProvider` remains a stable interface; use the inferred return type or `Experimental_DecisionProviderRegistry` to retain experimental decision access.
+- Experimental extraction models: the inferred return type also exposes `extractionModel('providerId:modelId')`, returning `Experimental_ExtractionModelV4`. The provider must expose an `extractionModel` factory. Custom separators and model ID inference work as they do for decision models, and middleware does not wrap extraction models. Use the inferred return type or `Experimental_ExtractionProviderRegistry`, which also includes decision access, to retain experimental extraction access. Unavailable extraction capabilities or models throw `NoSuchModelError` with `modelType: 'extractionModel'`; unknown registry providers throw `NoSuchProviderError`. See https://ai-sdk.dev/docs/ai-sdk-core/extractions#model-aliases-and-registries. Confirmed in the `ai` 7.1.4 and `@ai-sdk/provider` 4.0.40 `.d.ts`: `Experimental_ExtractionProviderRegistry` and `modelType: 'extractionModel'`.
 - Unavailable decision capabilities or models throw `NoSuchModelError` with `modelType: 'decisionModel'`; unknown registry providers throw `NoSuchProviderError`. These are structural extensions, not added to the stable `ProviderV4` contract. Direct decision string IDs default to Gateway when no default provider is configured.
-- The official reference page still shows `EmbeddingModel<string>`; the generic was removed in AI SDK 6 (see migration guide 6.0), and in ai@7.0.173 `EmbeddingModel` is non-generic (the custom provider / registry return `EmbeddingModelV4`).
+- The official reference page still shows `EmbeddingModel<string>`; the generic was removed in AI SDK 6 (see migration guide 6.0), and in ai@7.1.4 `EmbeddingModel` is non-generic (the custom provider / registry return `EmbeddingModelV4`).
 - Video models are used with `experimental_generateVideo`.
 
 ## Related

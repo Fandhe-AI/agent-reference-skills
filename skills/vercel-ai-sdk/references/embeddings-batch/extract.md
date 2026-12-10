@@ -16,7 +16,7 @@ import { experimental_extract } from 'ai';
 
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
-| `model` | Experimental_ExtractionModel | — | Required experimental v4 extraction model instance. |
+| `model` | Experimental_ExtractionModel | — | Required experimental v4 extraction model instance, or a string ID resolved by the default provider (the AI Gateway unless one is configured). |
 | `state` | Experimental_ExtractionState | — | Required string, JSON object, or ordered array of text, file, and JSON parts. |
 | `fields` | Record<string, Experimental_ExtractionField> | — | Required nonempty field map. |
 | `referenceDate` | string | — | Optional `YYYY-MM-DD` date that anchors relative dates. |
@@ -27,8 +27,14 @@ import { experimental_extract } from 'ai';
 | `experimental_download` | Experimental_DownloadFunction | — | Required for remote file URLs in state. Use `createDownload({ fetch })` with a DNS-protected transport for untrusted URLs. |
 | `headers` | Record<string, string> | — | Additional HTTP headers. |
 | `providerOptions` | ProviderOptions | — | Provider-specific options. |
+| `telemetry` | TelemetryOptions | — | Telemetry configuration, including per-call integrations, input/output recording, and a function ID. |
+| `runtimeContext` | Record<string, unknown> | — | Context available to lifecycle callbacks and selectively included in telemetry with `telemetry.includeRuntimeContext`. |
+| `onStart` | (event: Experimental_ExtractStartEvent) => void | — | Called when the extraction operation begins. |
+| `onEnd` | (event: Experimental_ExtractEndEvent) => void | — | Called when the extraction operation completes successfully. |
 
 Remote file URLs are rejected with `DownloadError` unless `experimental_download` is supplied. The model's `fetch` option does not apply to these downloads.
+
+See the Lifecycle Callbacks documentation (`experimental_extract` section) for the complete `onStart` and `onEnd` event fields.
 
 ### Fields
 
@@ -56,8 +62,8 @@ Every field accepts optional `instructions` as a string, JSON object, or JSON ar
 
 ## Notes
 
-- Errors: unsupported field types throw `Experimental_ExtractionUnsupportedFieldTypeError` before provider I/O. Invalid inputs throw `InvalidArgumentError`; malformed answers throw `InvalidResponseDataError`. Fields the model refuses throw `Experimental_ExtractionRefusalError`. Model instances must implement v4; other versions throw `UnsupportedModelVersionError`.
-- Source: https://ai-sdk.dev/docs/reference/ai-sdk-core/extract (ai@7.0.173)
+- Errors: unsupported field types throw `Experimental_ExtractionUnsupportedFieldTypeError` before provider I/O or, for AI Gateway models, after the gateway rejects the field. Invalid inputs throw `InvalidArgumentError`; malformed answers throw `InvalidResponseDataError`. Fields the model refuses throw `Experimental_ExtractionRefusalError`. Model instances must implement v4; other versions throw `UnsupportedModelVersionError`.
+- Source: https://ai-sdk.dev/docs/reference/ai-sdk-core/extract (ai@7.1.4, 取得 2026-12-10)
 
 ## Related
 

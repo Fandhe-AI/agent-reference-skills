@@ -64,4 +64,4 @@ import { transcribe } from 'ai';
 ## Related
 
 - [Transcription](./transcription.md)
-- [experimental_streamTranscribe](./stream-transcribe.md)
+- [streamTranscription](./stream-transcription.md)

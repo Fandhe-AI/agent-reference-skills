@@ -4,7 +4,7 @@ source: https://ai-sdk.dev/docs/ai-sdk-core/transcription
 
 # Transcription
 
-The AI SDK provides the `transcribe` function to transcribe audio using a transcription model, and `experimental_streamTranscribe` for live audio.
+The AI SDK provides the `transcribe` function to transcribe audio using a transcription model, and `streamTranscription` for live audio.
 
 ## Signature / Usage
 
@@ -45,7 +45,7 @@ console.log(transcript.segments);
 console.log(transcript.warnings);
 ```
 
-The OpenAI, Azure Speech, Vertex Gemini, and xAI adapters support this option. Explicit provider settings take precedence over the shared request. These adapters warn when a requested granularity is unavailable or disabled by a provider setting. Other adapters can be updated independently; use their provider options for timing controls until they support the shared option.
+The OpenAI, Azure Speech, Vertex Gemini, xAI, and Cohere adapters support this option. Explicit provider settings take precedence over the shared request. These adapters warn when a requested granularity is unavailable or disabled by a provider setting. Other adapters can be updated independently; use their provider options for timing controls until they support the shared option.
 
 `words` is optional and contains timings only when exposed by the adapter. Timings can also be returned by default, without an explicit request. `segments` keeps its existing provider-specific behavior: Vertex Gemini and xAI return words there, and OpenAI falls back to words when no segments are returned. The SDK does not construct caption segments from word timings.
 
@@ -55,7 +55,7 @@ AI Gateway currently warns that it does not forward this shared timing option. U
 
 ### Telemetry
 
-`transcribe` and `experimental_streamTranscribe` accept the standard `telemetry` option. Registered integrations receive start, end, and error events with the provider and model, audio byte length and media type, final transcript, warnings, response metadata, provider metadata, and usage when the provider reports it. Because streaming transcription is experimental, custom integrations receive its lifecycle through `experimental_onStreamTranscriptionStart` and `experimental_onStreamTranscriptionEnd`; errors continue to use `onError`. Integrations that wrap or delegate to another telemetry integration must forward these experimental callbacks explicitly for streaming transcription to be observed.
+`transcribe` and `streamTranscription` accept the standard `telemetry` option. Registered integrations receive start, end, and error events with the provider and model, audio byte length and media type, final transcript, warnings, response metadata, provider metadata, and usage when the provider reports it. Custom integrations receive streaming transcription's lifecycle through the still experimental `experimental_onStreamTranscriptionStart` and `experimental_onStreamTranscriptionEnd` callbacks; errors continue to use `onError`. Integrations that wrap or delegate to another telemetry integration must forward these experimental callbacks explicitly for streaming transcription to be observed.
 
 ```ts
 const transcript = await transcribe({
@@ -73,15 +73,13 @@ For URL audio downloaded by the SDK, the downloaded media type is passed to the 
 
 ### Streaming Transcription
 
-Streaming transcription is an experimental feature.
-
-Use `experimental_streamTranscribe` when you have live raw audio and need transcript updates before the full audio stream is complete. The function uses transcription models with streaming support; provider options configure provider-specific behavior, but the streaming operation is selected by the function itself.
+Use `streamTranscription` when you have live raw audio and need transcript updates before the full audio stream is complete. The function uses transcription models with streaming support; provider options configure provider-specific behavior, but the streaming operation is selected by the function itself.
 
 ```ts
 import { openai } from '@ai-sdk/openai';
-import { experimental_streamTranscribe as streamTranscribe } from 'ai';
+import { streamTranscription } from 'ai';
 
-const result = streamTranscribe({
+const result = streamTranscription({
   model: openai.transcription('gpt-realtime-whisper'),
   audio: audioStream, // ReadableStream<Uint8Array | string>
   inputAudioFormat: { type: 'audio/pcm', rate: 24000 },
@@ -123,17 +121,17 @@ const durationInSeconds = await result.durationInSeconds; // duration in seconds
 
 The `audio` stream must contain raw audio chunks. `Uint8Array` chunks are raw bytes; `string` chunks are base64-encoded raw bytes. Always set `inputAudioFormat` to match the chunks you send.
 
-String model IDs resolve through the global provider (AI Gateway by default). AI Gateway supports streaming transcription for supported models (e.g. `openai/gpt-realtime-whisper`, `elevenlabs/eleven-scribe-2-realtime`, `xai/grok-stt`), so string IDs work: `experimental_streamTranscribe({ model: 'openai/gpt-realtime-whisper', ... })`. You can also pass a provider model instance (e.g. `openai.transcription('gpt-realtime-whisper')`) to stream directly against the provider.
+String model IDs resolve through the global provider (AI Gateway by default). AI Gateway supports streaming transcription for supported models (e.g. `openai/gpt-realtime-whisper`, `elevenlabs/eleven-scribe-2-realtime`, `xai/grok-stt`), so string IDs work: `experimental_streamTranscription({ model: 'openai/gpt-realtime-whisper', ... })`. You can also pass a provider model instance (e.g. `openai.transcription('gpt-realtime-whisper')`) to stream directly against the provider.
 
-Deepgram Nova models support streaming through `deepgram.transcription('nova-3')`; see the Deepgram provider page (streaming transcription section) for audio formats and provider options.
+Deepgram Nova and Flux models support streaming through `deepgram.transcription('nova-3')` and `deepgram.transcription('flux-general-en')`; see the Deepgram provider page (streaming transcription section) for audio formats and provider options.
 
-OpenAI streaming transcription uses `openai.transcription('gpt-realtime-whisper')`. Cartesia uses `cartesia.transcription('ink-2')` for streaming-only Ink 2 transcription. ElevenLabs uses `elevenLabs.transcription('scribe_v2_realtime')` for Scribe v2 Realtime. Azure uses `azure.transcription('mai-transcribe-2-streaming')` for streaming-only MAI-Transcribe-2-Streaming. xAI uses the same `xai.transcription()` model for request/response and streaming transcription; `experimental_streamTranscribe` selects the provider's WebSocket STT transport.
+OpenAI streaming transcription uses `openai.transcription('gpt-realtime-whisper')`. Cartesia uses `cartesia.transcription('ink-2')` for streaming-only Ink 2 transcription. ElevenLabs uses `elevenLabs.transcription('scribe_v2_realtime')` for Scribe v2 Realtime. Azure uses `azure.transcription('mai-transcribe-2-streaming')` for streaming-only MAI-Transcribe-2-Streaming. xAI uses the same `xai.transcription()` model for request/response and streaming transcription; `streamTranscription` selects the provider's WebSocket STT transport.
 
 ```ts
 import { xai } from '@ai-sdk/xai';
-import { experimental_streamTranscribe as streamTranscribe } from 'ai';
+import { streamTranscription } from 'ai';
 
-const result = streamTranscribe({
+const result = streamTranscription({
   model: xai.transcription(),
   audio: audioStream,
   inputAudioFormat: { type: 'audio/pcm', rate: 16000 },
@@ -295,9 +293,11 @@ A small subset of the transcription models supported by the AI SDK providers (se
 | Deepgram | `nova` (+ variants) |
 | Deepgram | `nova-2` (+ variants) |
 | Deepgram | `nova-3` (+ variants) |
+| Deepgram | `flux-general-en` |
+| Deepgram | `flux-general-multi` |
 | Gladia | `default` |
-| AssemblyAI | `universal-3-5-pro` |
-| AssemblyAI | `universal-3-pro` |
+| AssemblyAI | `assemblyai-stt-3-7` |
+| AssemblyAI | `universal-2` |
 | Fal | `whisper` |
 | Fal | `wizper` |
 | Google Vertex | `chirp_2` |
@@ -307,17 +307,20 @@ A small subset of the transcription models supported by the AI SDK providers (se
 | Cartesia | `ink-whisper` |
 | Cartesia (streaming) | `ink-2` |
 | Fish Audio | `transcribe-1` |
+| Cohere | `cohere-transcribe-2.0` |
+| Cohere | `cohere-transcribe-2.0-nano` |
 
 ### General notes
 
-- Source: https://ai-sdk.dev/docs/ai-sdk-core/transcription (ai@7.0.173)
-- Stability: `transcribe` is stable; `experimental_streamTranscribe` is experimental and may change in patch releases (versioning rule: `experimental_` prefix).
+- Stability: `transcribe` and `streamTranscription` have no `experimental_` prefix as of 7.1; the streaming telemetry callbacks (`experimental_onStreamTranscriptionStart` / `experimental_onStreamTranscriptionEnd`) are still experimental.
+- Rename (7.1): `experimental_streamTranscribe` was renamed `streamTranscription`; the old name remains exported as a deprecated alias (confirmed in the ai@7.1.4 `.d.ts`).
+- Source: https://ai-sdk.dev/docs/ai-sdk-core/transcription (ai@7.1.4, 取得 2026-12-10)
 - This page covers the AI SDK function via provider packages, not the raw provider speech APIs. For OpenAI realtime / STT / TTS raw APIs see openai-realtime-audio and openai-api-core.
 
 ## Related
 
 - [transcribe](./transcribe.md)
-- [experimental_streamTranscribe](./stream-transcribe.md)
+- [streamTranscription](./stream-transcription.md)
 - [Translation](./translation.md)
 - [Speech](./speech.md)
 - [Realtime](./realtime.md)

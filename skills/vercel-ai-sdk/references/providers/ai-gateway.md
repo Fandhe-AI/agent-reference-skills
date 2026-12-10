@@ -127,6 +127,69 @@ import { experimental_cancelBatch as cancelBatch } from 'ai';
 await cancelBatch({ provider: gateway, batch });
 ```
 
+Extraction models (experimental): `gateway.extractionModel(modelId)` creates a model for `experimental_extract` (extraction is experimental and the API may change in patch releases).
+
+```ts
+import { gateway } from '@ai-sdk/gateway';
+import { experimental_extract } from 'ai';
+
+const { answers } = await experimental_extract({
+  model: gateway.extractionModel('scaledown/extract-1'),
+  state: 'Invoice INV-2041 from Acme Corp. Contacts: Ana, Bo.',
+  fields: {
+    invoiceNumber: { type: 'text', instructions: 'The invoice number' },
+    contacts: { type: 'list', items: 'text', instructions: 'Contact names' },
+  },
+});
+
+console.log(answers.invoiceNumber.value); // 'INV-2041'
+console.log(answers.contacts.value); // ['Ana', 'Bo']
+```
+
+Live models (experimental): Live models such as `openai/gpt-live-1.1` hold one continuous conversation (`session-start` opens it, PCM16 audio streams both ways, `session-close` ends it with final usage). `gateway.experimental_realtime()` returns a Live model for known Live model IDs and connects to the Gateway Live route; pass `{ api: 'live' }` for a Live model ID the SDK does not know yet, or `{ api: 'realtime' }` to force the realtime route.
+
+```ts
+import { gateway } from '@ai-sdk/gateway';
+
+const live = gateway.experimental_realtime('openai/gpt-live-1.1');
+const newerLive = gateway.experimental_realtime('openai/gpt-live-2', {
+  api: 'live',
+});
+```
+
+`getToken()` mints a client secret bound to the Live route for Live models, so the browser can connect straight to the Gateway.
+
+```ts
+import { gateway } from '@ai-sdk/gateway';
+
+export async function POST() {
+  const token = await gateway.experimental_realtime.getToken({
+    model: 'openai/gpt-live-1.1',
+  });
+
+  return Response.json(token);
+}
+```
+
+```tsx
+'use client';
+
+import { gateway } from '@ai-sdk/gateway';
+import { experimental_useRealtime } from '@ai-sdk/react';
+
+const model = gateway.experimental_realtime('openai/gpt-live-1.1');
+
+export default function LivePage() {
+  const live = experimental_useRealtime({
+    model,
+    api: { token: '/api/live/setup' },
+    sessionConfig: { instructions: 'Keep replies brief.' },
+  });
+
+  // live.connect(), live.close(), live.session?.usage, ...
+}
+```
+
 Realtime (experimental): `gateway.experimental_realtime('openai/gpt-realtime-2')`; mint a short-lived client secret server-side with `gateway.experimental_realtime.getToken({ model, expiresAfterSeconds })` and use it in the browser through `experimental_useRealtime` from `@ai-sdk/react`. For a trusted server-owned connection, `getServerWebSocketConfig()` reuses Gateway HTTP authentication, protocol, team and custom headers; only the conversation intent is supported. The identity codec passes through normalized usage only when the Gateway route includes it in its events; credentials in connection settings remain on your server.
 
 ```ts
@@ -231,6 +294,8 @@ const { text } = await generateText({
 
 ## Notes
 
+- Extraction models: `gateway.extractionModel()` also accepts language model IDs with structured-output support (such as `'openai/gpt-6-luna'`), directly or in `providerOptions.gateway.models`; language models support all seven field types (plus image and PDF inputs when the model supports vision or file input) and return `value` only, without `pNull`, `confidence`, `guess` or `source`. Which field types are supported depends on the model; a field the model cannot extract throws `Experimental_ExtractionUnsupportedFieldTypeError` with the `fieldId` and `fieldType`, after the request reaches the gateway. Send file state inline (bytes or base64); URL files are downloaded by `experimental_extract` when you pass `experimental_download`; file references are sent unchanged and the gateway rejects them for now. Gateway provider options (`user`, `tags`, `models`) go under `providerOptions.gateway`.
+- Live models: sessions accept `instructions`, `voice`, `inputAudioFormat`, `outputAudioFormat` and `providerOptions` (`gateway`, and `openai` with `delegation`, `input`, `store` and `voice`). Audio is `audio/pcm` at 16000 or 24000 Hz, the same format in both directions. Live uses client delegation: your application submits context with `context-append` instead of the turn-based tool loop, and `sendTextMessage()` and `addToolOutput()` are not available. Live model IDs must be fully qualified (`creator/model-name`). Live through the Gateway provider uses WebSocket only (for WebRTC use `@ai-sdk/openai` directly); Responses delegation is not supported.
 - Batch support and realtime support are experimental and the API may change in patch releases.
 - Vercel access tokens with `teamIdOrSlug` are supported for model requests only; helper methods such as `getCredits`, `getSpendReport`, `getGenerationInfo` require an AI Gateway API key or OIDC authentication.
 - If an API key or Vercel access token is present (passed directly or via environment), it is always used instead of OIDC, even if invalid.
@@ -239,8 +304,8 @@ const { text } = await generateText({
 - Realtime WebSocket route sends the short-lived token via the versioned `Sec-WebSocket-Protocol` subprotocol and the model id via `?ai-model-id=`; keep that header under an 8 KiB safe budget. Routing knobs like `order` / `only` do not apply to realtime. Do not expose the Gateway API key or OIDC token to browser clients.
 - Available models: OpenAI, Anthropic, Google, Meta, xAI, Mistral, DeepSeek, Amazon Bedrock, Cohere, Perplexity, Alibaba and others; 20+ providers. Model IDs in examples are copied as written.
 - Platform configuration (AI Gateway dashboard, OIDC, BYOK, pricing, deployment) belongs to the vercel skill; this page covers the AI SDK `gateway` provider API only.
-- Package version at the pinned tag: `@ai-sdk/gateway` 4.0.146.
-- Source: https://ai-sdk.dev/providers/ai-sdk-providers/ai-gateway (ai@7.0.173)
+- Package version at the pinned tag: `@ai-sdk/gateway` 4.0.166.
+- Source: https://ai-sdk.dev/providers/ai-sdk-providers/ai-gateway (ai@7.1.4, 取得 2026-12-10)
 
 ### Gateway-executed tool changes (ai@7.0.173)
 
@@ -294,6 +359,30 @@ console.log(result.toolResults);
 for (const part of result.content) {
   if (part.type === 'tool-error') console.error('Tool error:', part.error);
 }
+```
+
+### Tako Contents (ai@7.1.4)
+
+- `gateway.tools.takoContents()` (executed by the AI Gateway) fetches the data behind one Tako result: pass a card's `webpage_url` to get its rows, or a web result's `url` to get the page's extracted text. Use it with Tako Search so the model can search first and then fetch. Options override values the model includes in a call; `premium`, `maxCostUsd` and `extraBody` are developer-only. Content is returned inline by default (a model-requested inline export is capped at 2,000 rows); set `mode: 'url'` to get a signed download link (expires after a few minutes; a `'url'` export without `maxRows` exports and bills the whole card, up to 100,000 rows).
+- Options: `mode` (`'inline' | 'url'`), `contentFormat` (`'csv' | 'json_compact' | 'json_records' | 'card_json'`; `'card_json'` is not supported by every card type and rejects `premium: true`), `maxRows` (a card with a date column keeps its newest rows; web pages ignore it), `maxChars` (web pages only), `premium` (default `false`: withheld premium cells read `[premium: withheld]` in CSV and are `null` in `'json_records'` / `'json_compact'`; `redacted_cells` on the content item maps column names to withheld positions), `maxCostUsd` (default `1`, 0 to 1,000,000; the export is quoted first and a call above the limit fails with `invalid_input` and nothing is charged; `quote_only` ignores it), `extraBody` (snake_case Tako fields, at most 16,384 serialized characters; cannot set fields the tool already models). The model can also set `offset`, `highlights` (`query`, `max_characters` default 4,000) and `quote_only` per call.
+- A card export is billed at the card's `content.export_pricing` (a baseline plus a rate per 1,000 exported rows; premium classes are charged separately). Tool results contain `request_id`, an optional `contents` array (each item has `source_url` and `delivery`: `'inline'`, `'url'` or `'quote'`) and, when Tako reports it, `usage.total_cost_usd`. Failures, including a call refused by `maxCostUsd`, appear as `tool-error` parts.
+- The download link comes from a tool result, so a server that fetches it should treat it as untrusted input (the official example uses `guardedFetch` with `httpsOnly: true`; see `https://ai-sdk.dev/docs/advanced/secure-url-fetching`).
+
+```ts
+import { gateway, generateText, isStepCount } from 'ai';
+
+const result = await generateText({
+  model: 'openai/gpt-5.4-nano',
+  prompt:
+    'Find a Tako card for Nvidia quarterly revenue, fetch its rows, and report the largest quarter-over-quarter increase.',
+  tools: {
+    tako_search: gateway.tools.takoSearch(),
+    tako_contents: gateway.tools.takoContents(),
+  },
+  stopWhen: isStepCount(5),
+});
+
+console.log(result.text);
 ```
 
 ## Related
