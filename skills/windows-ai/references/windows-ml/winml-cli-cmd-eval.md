@@ -145,7 +145,7 @@ winml eval -m encoder=encoder.onnx -m decoder=decoder.onnx --model-id microsoft/
 | `--input-specs` |  | `PATH` | — | JSON input tensor specs to merge into the Hugging Face export config. Symbolic string dimensions infer dynamic axes. **Ignored for pre-built `.onnx` inputs**. |
 | `--export-config` |  | `PATH` | — | JSON ONNX export config overrides (opset version, constant folding, etc.) to merge into the Hugging Face export config. **Ignored for pre-built `.onnx` inputs**. |
 | `--dynamic-axes` |  | `PATH` | — | JSON dynamic axes mapping for Hugging Face ONNX export, for example `{"input_ids": {"0": "batch", "1": "sequence"}}`. **Ignored for pre-built `.onnx` inputs**. |
-| `--runtime` |  | `winml-ort\|pytorch` | `winml-ort` | Evaluation runtime. `winml-ort` exports Hugging Face checkpoints to ONNX; `pytorch` evaluates the original checkpoint and supports `auto`, `cpu`, or CUDA-backed `gpu` devices. |
+| `--runtime` |  | `winml-ort\|winml-runtime\|pytorch` | `winml-ort` | Evaluation runtime. winml-ort exports Hugging Face checkpoints to ONNX; winml-runtime runs ONNX or prebuilt CGC MLIR; pytorch evaluates the original checkpoint and supports auto, cpu, or CUDA-backed gpu devices. MLIR input requires an explicit --runtime winml-runtime; omitting it leaves the winml-ort default and raises MLIR inputs require --runtime winml-runtime. |
 | `--dataset` |  | `TEXT` | task default | HuggingFace dataset path (e.g., `imagenet-1k`, `nyu-mll/glue`). If omitted, a default dataset is selected based on the task. |
 | `--dataset-name` |  | `TEXT` | — | Dataset configuration name for multi-config datasets. |
 | `--dataset-revision` |  | `TEXT` | — | Git revision (branch, tag, or commit) of the dataset to load. Use `refs/convert/parquet` for HF datasets that are only served via the parquet mirror. |
@@ -166,6 +166,7 @@ winml eval -m encoder=encoder.onnx -m decoder=decoder.onnx --model-id microsoft/
 | `--reference-device` |  | `cpu\|gpu\|npu\|auto` | `cpu` | Device used for the reference ONNX model. Only valid with `--reference`. |
 | `--reference-device-luid` |  | `TEXT` | — | Select a physical adapter for the reference ONNX model using its LUID from `winml sys`. Only valid with `--reference`. |
 | `--reference-ep` |  | `TEXT` | — | Explicit execution provider used for the reference ONNX model, for example `dml`. Only valid with `--reference`. |
+| `--backend` |  | ort\|cgc | `cgc` | winml-runtime backend for ONNX inputs. MLIR requires cgc. |
 
 ## Notes
 
@@ -199,7 +200,8 @@ The flags `--no-use-cache`, `--rebuild` and `--no-skip-build` are mentioned in p
 - **Export overrides only apply when eval builds from a HuggingFace ID.** `--shape-config`, `--input-specs`, `--export-config`, and `--dynamic-axes` shape the ONNX export that `eval` generates when `-m` is a HuggingFace model ID. When `-m` is a pre-built `.onnx` file, there is no export step, so these flags are ignored and the command prints a warning.
 - **The PyTorch runtime accepts only Hugging Face checkpoints.** `--runtime pytorch` cannot be combined with ONNX files, composite models, GenAI bundles, compare/reference/input-data modes, EP or adapter LUID selection, or ONNX build/export controls. Use `--device cpu`, `--device gpu` with CUDA, or `--device auto`.
 - **Column names vary across datasets.** If the evaluator raises a missing-column error, run `winml eval --schema --task <task>` to inspect the expected schema and use `--column` to remap dataset field names to the expected names.
-- Source: https://learn.microsoft.com/en-us/windows/ai/new-windows-ml/command-line/commands/eval (retrieved 2026-11-14)
+- `--runtime winml-runtime` runs ONNX or prebuilt CGC MLIR (MLIR input requires an explicit `--runtime winml-runtime`; omitting it leaves the `winml-ort` default and raises `MLIR inputs require --runtime winml-runtime`). `--backend` selects the winml-runtime backend for ONNX inputs (MLIR requires `cgc`). CGC (Windows ML CGC backend) is experimental in Windows ML 2.9 and isn't supported for production use; it needs the official CGC setup (https://learn.microsoft.com/en-us/windows/ai/new-windows-ml/command-line/getting-started/cgc-setup, not distilled in this skill).
+- Source: https://learn.microsoft.com/en-us/windows/ai/new-windows-ml/command-line/commands/eval (retrieved 2026-12-10; page updated 2026-11-20)
 
 ## Related
 

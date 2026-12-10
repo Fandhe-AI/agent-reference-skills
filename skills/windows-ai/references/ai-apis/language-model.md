@@ -46,9 +46,9 @@ Console.WriteLine(result.Text);
 
 ## Notes
 
-- Namespace: `Microsoft.Windows.AI.Text` (Windows App SDK, experimental channel). Requires the Phi Silica Limited Access Feature (LAF) unlock token.
+- Namespace: `Microsoft.Windows.AI.Text` (Windows App SDK, experimental channel). Starting with Windows App SDK 2.6.4, the Phi Silica APIs no longer require a LAF token and no `LimitedAccessFeatures.TryUnlockFeature` call is needed (for new apps, omit legacy token configuration). Apps on earlier Windows App SDK versions should keep their legacy unlock flow before model calls or upgrade to 2.6.4 or later. Token-free access still requires package identity, the `systemAIModels` capability, supported hardware, model availability, and the user's Windows AI settings; other APIs such as App Content Search have their own access requirements. A sample or AI Dev Gallery app can still reference an earlier SDK.
 - There is no separate `GenerateResponseWithProgressAsync` method — `GenerateResponseAsync` itself returns an `IAsyncOperationWithProgress`, exposing per-token progress while `await`-ing the final `LanguageModelResponseResult`.
-- Phi Silica is being replaced by Aion Instruct. Timeline: **November 2026** Aion Instruct begins rolling out to Windows Insider Preview devices (Phi Silica remains present; the active model is controlled by a Windows Controlled Feature Rollout (CFR); side-by-side testing is possible via a Windows registry key); **January 2027** it rolls out to retail devices and Phi Silica is removed.
+- Phi Silica is being replaced by Aion Instruct. Timeline: **December 2026** Aion Instruct begins rolling out to Windows Insider Preview devices (Phi Silica remains present; the active model is controlled by a Windows Controlled Feature Rollout (CFR); side-by-side testing is possible via a Windows registry key); **January 2027** it rolls out to retail devices and Phi Silica is removed.
 - Aion Instruct needs no LAF token. A standalone sideloadable package for testing and LoRA training is available at https://aka.ms/tryaion; re-train LoRAs using Foundry Toolkit.
 - Phi Silica on GPU requires Developer Mode, Windows Insider Experimental Channel build 26300.8553 or later, and Windows App SDK 2.2.2-experimental9 (June 2026 Experimental) or later. The GPU model is not preinstalled: the first `EnsureReadyAsync` downloads it (shown in Settings > System > AI Components as "AI LanguageModel"). Show a consent dialog before calling `EnsureReadyAsync`.
 - Phi Silica is not available in China.
@@ -58,7 +58,7 @@ Console.WriteLine(result.Text);
 - On NPU, speculative decoding and prompt compression accelerate generation; both are unavailable when running on GPU.
 - Text Intelligence Skills (`TextSummarizer`, `TextRewriter`, `TextToTableConverter`) wrap a `LanguageModel` instance for summarizing, rewriting (with `TextRewriteTone`), and formatting text-to-table.
 - Use `LanguageModelContext` to preserve conversation state across multiple `GenerateResponseAsync` calls; use `LanguageModelOptions` to tune `Temperature`, `TopK`, `TopP`, `ContentFilterOptions`, and `LowRankAdapter`.
-- Source: https://learn.microsoft.com/en-us/windows/ai/apis/phi-silica (retrieved 2026-11-14)
+- Source: https://learn.microsoft.com/en-us/windows/ai/apis/phi-silica (retrieved 2026-12-10; page updated 2026-12-07)
 
 ## Related
 

@@ -64,6 +64,7 @@ Keep the resulting ONNX files and shared context files together. Context sharing
 | `--qnn-sdk-root` |  | path | `None` | Path to the QNN SDK root directory. |
 | `--embed/--no-embed` |  | flag | `false` | Embed the EP context blob inside the ONNX file instead of writing a separate `.bin` file. |
 | `--list` |  | flag | `false` | List available compiler backends for the selected device and exit without compiling. |
+| `--device-luid` |  | string | — | Explicit CGC IR mode only: GPU adapter LUID from winml sys, in 0xHHHHHHHH_0xLLLLLLLL form. |
 | `--help` | `-h` | flag |  | Show this message and exit. |
 
 ## Notes
@@ -83,7 +84,8 @@ If a provider option names a compiler input file, list its key in `compile.provi
 - **Embedding isn't universal portability.** It moves the context into the ONNX file but doesn't remove external tensor dependencies or provider requirements.
 - **Validation requires the target hardware.** The post-compilation validation step runs an actual inference pass; on a machine without the NPU driver or the relevant EP installed, validation can't establish deployability. Skipping it doesn't guarantee that compilation itself works without that hardware.
 - **`--device auto` auto-detects the best available hardware.** Pass `--device npu`, `--device gpu`, or `--device cpu` explicitly when targeting specific hardware regardless of what is auto-detected.
-- Source: https://learn.microsoft.com/en-us/windows/ai/new-windows-ml/command-line/commands/compile (retrieved 2026-11-14)
+- Explicit CGC IR mode supports GPU only: a single GPU is selected automatically and multiple GPUs require `--device-luid`. Discovery uses DXCore, not EP discovery or provider installation. The experimental `windowsml` payload must include Runtime APIs compatible with the active CLI; if preview wheels override stable project pins, invoke the environment directly or use `uv run --no-sync` to avoid restoring stable packages. CGC (Windows ML CGC backend) is experimental in Windows ML 2.9 and isn't supported for production use; it needs the official CGC setup (https://learn.microsoft.com/en-us/windows/ai/new-windows-ml/command-line/getting-started/cgc-setup, not distilled in this skill).
+- Source: https://learn.microsoft.com/en-us/windows/ai/new-windows-ml/command-line/commands/compile (retrieved 2026-12-10; page updated 2026-11-20)
 
 ## Related
 

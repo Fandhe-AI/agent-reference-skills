@@ -44,6 +44,9 @@ SoftwareBitmap finalImage = imageObjectExtractor.GetSoftwareBitmapObjectMask(hin
 - Hint guidelines: avoid multiple rectangles (produces inaccurate masks); avoid exclude-only points without include points/rectangle; max 32 coordinates total (1 per point, 2 per rectangle) or the call errors.
 - Requires NPU hardware (Copilot+ PC). Apps must be packaged as MSIX with the `systemAIModels` capability.
 
+- Package manifest: besides MSIX packaging and the `systemAIModels` capability, set the manifest's `MaxVersionTested` attribute to a recent Windows version (for example `10.0.26226.0` or later); older values may cause "Not declared by app" errors when loading the model. The official example sets `<TargetDeviceFamily Name="Windows.Universal" MinVersion="10.0.17763.0" MaxVersionTested="10.0.26226.0" />` and the same for `Windows.Desktop`.
+- Source: https://learn.microsoft.com/en-us/windows/ai/apis/image-object-extractor (retrieved 2026-12-10; page updated 2026-12-07)
+
 ## Related
 
 - [ImageForegroundExtractor](./image-foreground-extractor.md)

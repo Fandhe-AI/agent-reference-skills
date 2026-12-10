@@ -7,7 +7,7 @@ License terms for the optional, dynamically downloaded third-party components of
 Adapted (not in the official docs): the page contains no code; the following lists the two license groups it covers.
 
 ```text
-Execution provider licenses          -> MIGraphX, NvTensorRtRtx, OpenVINO, QNN, VitisAI, WebGPU (experimental)
+Execution provider licenses          -> MIGraphX, NvTensorRtRtx, OpenVINO, QNN, VitisAI, WebGPU
 Llama.cpp and GGML component licenses -> Llama.cpp Core, GGML, CUDA GGML backend, NVIDIA CUDA runtime dependencies
 ```
 
@@ -22,7 +22,7 @@ Execution provider licenses:
 | OpenVINO | Intel | [Intel OBL Distribution Commercial Use License Agreement v2025.02.12](https://cdrdv2.intel.com/v1/dl/getContent/849090?explicitVersion=true) |
 | QNN | Qualcomm | Download the [Qualcomm Neural Processing SDK](https://www.qualcomm.com/developer/software/neural-processing-sdk-for-ai), extract the ZIP, and open the *LICENSE.pdf* file |
 | VitisAI | AMD | [Ryzen AI Licensing Information](https://ryzenai.docs.amd.com/en/latest/licenses.html) |
-| WebGPU (experimental) | Microsoft | WebGPU EP for Windows App SDK License and [ONNX Runtime License](https://github.com/microsoft/onnxruntime/blob/main/LICENSE) |
+| WebGPU | Microsoft | WebGPU EP for Windows App SDK License and [ONNX Runtime License](https://github.com/microsoft/onnxruntime/blob/main/LICENSE) |
 
 Llama.cpp and GGML component licenses:
 
@@ -38,7 +38,7 @@ Llama.cpp and GGML component licenses:
 - Each component is governed by its own license terms, separate from the license that applies to Windows ML itself. Read the corresponding license terms before your app uses any of them.
 - The NVIDIA CUDA runtime dependencies are CUDA Toolkit dependencies shipped as part of the CUDA GGML backend. This includes the dynamically loaded cuBLAS library, which your app acquires only after you set a flag indicating that you accept its license terms.
 - The official table lists MIGraphX but not AMD GPU (`AMDGPUExecutionProvider`), which `supported-execution-providers` documents with the license link Ryzen AI Licensing Information.
-- Source: https://learn.microsoft.com/en-us/windows/ai/new-windows-ml/third-party-notices (retrieved 2026-11-14; page updated 2026-10-05)
+- Source: https://learn.microsoft.com/en-us/windows/ai/new-windows-ml/third-party-notices (retrieved 2026-12-10; page updated 2026-12-08)
 
 ## Related
 

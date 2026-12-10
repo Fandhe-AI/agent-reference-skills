@@ -93,7 +93,7 @@ winml perf -m models/qwen2.5-0.5b-instruct-q4_k_m.gguf --device cpu --max-new-to
 | Flag | Short | Type | Default | Description |
 | --- | --- | --- | --- | --- |
 | `--model` | `-m` | `TEXT` | — | HuggingFace model ID or path to a local `.onnx` file. Also accepts a local `.gguf` language model with `--runtime auto` (experimental; see the official "GGUF models" sample). Required. With `--runtime ort-genai`, also accepts a prebuilt genai **bundle directory**, or a HuggingFace model ID that is auto-built into a bundle on demand. |
-| `--runtime` |  | `auto\|winml-ort\|ort-genai` | `auto` | Inference runtime. `auto` selects `ort-genai` for local folders containing `genai_config.json`, Windows ML Tasks on llama.cpp for `.gguf` files (experimental; see the official "GGUF models" sample), otherwise `winml-ort`; `winml-ort` benchmarks single-shot ONNX inference; `ort-genai` benchmarks an onnxruntime-genai bundle (LLM generation: time-to-first-token + decode tokens/sec). With `ort-genai`, a model ID that is not a bundle directory is auto-built into one before benchmarking. An explicit `--ep` or `--device` selects both the transformer build and runtime target; without an override, the auto-build defaults to QNN/NPU. Bundles are cached under `~/.cache/winml/`, separately for each explicit EP/device target. GenAI cache controls are tracked in issue #1275. |
+| `--runtime` |  | `auto\|winml-ort\|ort-genai\|winml-runtime` | `auto` | auto selects ort-genai for folders containing genai_config.json, winml-runtime for .mlir, and Windows ML Tasks for .gguf (llama.cpp unless --backend cgc); otherwise winml-ort. With --backend cgc, auto also runs a local safetensors checkpoint folder as GPU text generation. winml-runtime runs ONNX or prebuilt CGC MLIR; an explicit winml-runtime exports a checkpoint folder to ONNX even with --backend cgc. ort-genai benchmarks an onnxruntime-genai bundle and can auto-build a supported model ID; explicit EP/device values select both build and runtime targets, otherwise auto-build defaults to QNN/NPU. Bundles are cached per target under ~/.cache/winml/; cache controls are tracked in issue #1275. |
 | `--task` |  | `TEXT` | auto-detected | Explicit task override (e.g., `image-classification`). Inferred from the model if omitted. |
 | `--iterations` |  | `INTEGER` | `100` (`10` with `--op-tracing`) | Number of timed inference iterations used to compute statistics. Explicit values override the op-tracing default. |
 | `--warmup` |  | `INTEGER` | `10` | Number of warm-up iterations run before timing begins; excluded from statistics. |
@@ -101,6 +101,7 @@ winml perf -m models/qwen2.5-0.5b-instruct-q4_k_m.gguf --device cpu --max-new-to
 | `--device` | `-d` | `config\|auto\|cpu\|gpu\|npu` | `auto` | Select the target device. `config` is available only with `ort-genai` and preserves bundle routing. |
 | `--submodel` |  | `TEXT` | all components | Benchmark a named component of a composite model. |
 | `--overwrite` |  | flag | `false` | Replace an existing report at the specified output path. |
+| `--backend` |  | `ort\|cgc` | `cgc with winml-runtime` | Runtime backend for ONNX inputs. MLIR requires cgc. With --runtime auto, cgc selects GPU text generation for local GGUF or checkpoint inputs; an explicit winml-runtime also accepts GGUF, but exports checkpoint folders to ONNX. Without --backend, GGUF uses llama.cpp; --backend ort is rejected for GGUF. |
 | `--device-luid` |  | `TEXT` | — | Pin a physical adapter within the resolved EP/device pair using its LUID from `winml sys` (`0xHHHHHHHH_0xLLLLLLLL`, case-insensitive). Requires the EP to expose that adapter's LUID. Not supported with `--runtime ort-genai`. |
 | `--precision` |  | `TEXT` | `auto` | Precision mode applied during model build: `auto`, `fp32`, `fp16`, `int8`, `int16`, or compound forms such as `w8a16`. |
 | `--ep` |  | `TEXT` | — | Force a specific execution provider (e.g., `qnn`, `dml`, `vitisai`, `openvino`, `cpu`). Overrides the device-to-provider mapping. |
@@ -124,10 +125,15 @@ winml perf -m models/qwen2.5-0.5b-instruct-q4_k_m.gguf --device cpu --max-new-to
 | `--prompt-file` |  | file | none | Read a UTF-8 prompt file for GenAI or GGUF. Mutually exclusive with an explicit `--prompt`. |
 | `--apply-template/--no-apply-template` |  | flag | `true` | *(ort-genai, GGUF)* Wrap `--prompt` in the model's chat template before timing. |
 | `--max-new-tokens` |  | `INTEGER` | `128` | *(ort-genai, GGUF)* Number of new tokens to generate per iteration. |
+| `--prompt-ids-file` |  | PATH | — | (GGUF, CGC text generation) JSON array of exact prompt token IDs, without templating or tokenization. Can't combine with --prompt, --prompt-file, or explicit --apply-template. |
+| `--context-length` |  | INTEGER | `prompt + --max-new-tokens` | (GGUF, CGC text generation) Sequence capacity. llama.cpp requires multiples of 256; CGC doesn't. The run fails unless the runtime reports the requested capacity. CGC capacities above the trained context can fail at Task session creation. |
+| `--ignore-eos`/`--no-ignore-eos` |  | flag | `false` | (GGUF, CGC text generation) Request an empty end-of-sequence set to generate up to the token limit or capacity. |
+| `--evidence` |  | PATH | — | (GGUF on llama.cpp only) Write native request evidence to a new file. CGC text generation rejects this option. |
+| `--program-cache` |  | DIR | — | (CGC text generation) Directory for compiled GPU programs reused by later runs. Off by default. Reported as benchmark_info.program_cache_dir; the CLI never deletes it. |
 
 ## Notes
 
-- Flags mentioned only in prose on the official page (not in the Flags table): `--skip-build` (default for prebuilt ONNX inputs), `--memory` / `--no-memory`, `--backend` (rejected for GGUF input), `-v` / `-vv`. Confirm with `winml perf --help`.
+- Flags mentioned only in prose on the official page (not in the Flags table): `--skip-build` (default for prebuilt ONNX inputs), `--memory` / `--no-memory`, `-v` / `-vv`. Confirm with `winml perf --help`.
 - Report fields named in the page: `benchmark_info.timing_scope`, `schema_version`, `benchmark_info.runtime`, `benchmark_info.device_luid`, `hw_monitor.ep_proof`.
 
 ### How it works
@@ -259,7 +265,9 @@ Grouping multiple invocations emits a warning: divisibility does not prove infer
 - **`--shape-config` is ignored when real or module inputs own the shape.** It is ignored in `--module` mode and when `--input-data` is set. The command prints a warning in both situations.
 - **Random inputs do not represent real data distributions.** Latency numbers are accurate, but memory access patterns may differ from production because the generated tensors are uniform random values. For memory-bandwidth-sensitive models this can understate real-world latency.
 - **Cross-device comparison.** To compare performance across devices, run `winml perf` separately with different `--device` values and compare the resulting JSON reports.
-- Source: https://learn.microsoft.com/en-us/windows/ai/new-windows-ml/command-line/commands/perf (retrieved 2026-11-14)
+- `--runtime winml-runtime` runs ONNX or prebuilt CGC MLIR; with `--runtime auto`, `.mlir` selects `winml-runtime`, and with `--backend cgc` a local GGUF or safetensors checkpoint folder runs as GPU text generation (an explicit `winml-runtime` exports a checkpoint folder to ONNX even with `--backend cgc`; without `--backend`, GGUF uses llama.cpp and `--backend ort` is rejected for GGUF). `--device-luid` for CGC text generation pins the GPU; otherwise DXCore's high-performance GPU is selected. CGC (Windows ML CGC backend) is experimental in Windows ML 2.9 and isn't supported for production use; it needs the official CGC setup (https://learn.microsoft.com/en-us/windows/ai/new-windows-ml/command-line/getting-started/cgc-setup, not distilled in this skill).
+- CGC text generation (`--backend cgc`) rejects `--evidence`, `--memory-backend dxgi`, and `--etw-tracing`; the official "CGC text generation" sample (https://learn.microsoft.com/en-us/windows/ai/new-windows-ml/command-line/samples/text-generation-gpu, not distilled in this skill) lists all option restrictions, context-capacity checks, metrics, and limitations.
+- Source: https://learn.microsoft.com/en-us/windows/ai/new-windows-ml/command-line/commands/perf (retrieved 2026-12-10; page updated 2026-11-20)
 
 ## Related
 

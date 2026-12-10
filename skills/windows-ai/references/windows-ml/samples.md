@@ -22,8 +22,17 @@ Samples for using Windows ML across languages/frameworks, plus ready-to-use mode
 - Framework integration samples live in the `WindowsML` folder of the `microsoft/WindowsAppSDK-Samples` GitHub repository.
 - Model samples span scenarios: LLM text generation and multi-modal, text embedding, image generation/classification/object detection/segmentation, human pose detection, street segmentation, face detection, and audio transcription — each with CPU/GPU/NPU hardware support and model size noted per model.
 
-- Experimental Runtime, Text Generation, and Speech Recognition API samples: the sample catalog includes native C++ and Python examples for the lower-level Runtime API and the higher-level Text Generation and Speech Recognition APIs. Runtime samples show explicit model loading, tensor binding, pipeline execution, model compilation, and stateful language-model loops; the other samples build on the same Runtime objects to show text generation, Whisper automatic speech recognition, streaming results, and composing a transcript directly into a text-generation prompt. The native samples also demonstrate cancellation.
-- Which to use: Runtime samples when you need to control each model stage or tensor operation; Text Generation or Speech Recognition samples when the app provides compatible Runtime pipelines and the API coordinates a supported ML workflow.
+- Runtime and Task API samples (experimental, https://github.com/microsoft/WindowsML): native C++, C#, and Python examples for the lower-level Runtime API and the higher-level Task APIs (the C# samples use a wrapper you copy into your project).
+
+| Samples | What they show |
+|------|------|
+| Runtime | Load ONNX models, choose CPU, GPU, or NPU targets, build pipelines, and compile models, in C++ and Python. C# samples cover image classification and a language model. |
+| Tasks that take a model | Load published weights, an exported model described as a composition, or a GGUF file that llama.cpp runs, and use it for text generation, speech recognition, and typed decisions. |
+| Tasks | Text generation, chat completion, speech recognition, and task composition over application-built pipelines, including a C# chat completion sample. |
+| ONNX Runtime CG EP | Use the ONNX Runtime API directly with the Windows ML CG EP and an application-owned compilation cache; requires a physical Direct3D 12 GPU. |
+
+- Which to use: Runtime samples when you need to control each model stage or tensor operation; Task samples when you want the API to coordinate a supported ML workflow (Task APIs overview: https://learn.microsoft.com/en-us/windows/ai/new-windows-ml/tasks/overview, not distilled in this skill).
+- Source: https://learn.microsoft.com/en-us/windows/ai/new-windows-ml/samples (retrieved 2026-12-10; page updated 2026-11-18)
 
 ## Related
 

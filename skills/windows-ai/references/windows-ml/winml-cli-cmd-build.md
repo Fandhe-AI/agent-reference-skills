@@ -110,6 +110,8 @@ winml build -m Qwen/Qwen3-0.6B -o out/qwen3-bundle --ep qnn
 | `--dynamic-axes` |  | path | `None` | JSON dynamic axes mapping for Hugging Face ONNX export, for example `{"input_ids": {"0": "batch", "1": "sequence"}}`. |
 | `--trust-remote-code/--no-trust-remote-code` |  | flag | `false` | Allow executing custom code from model repositories. Use only with trusted sources. |
 | `--allow-unsupported-nodes/--no-allow-unsupported-nodes` |  | flag | `false` | Allow unsupported nodes to remain in the graph instead of failing the build. |
+| `--backend` |  | choice | `None` | Backend for auto-generated config. cgc selects CGC preparation and CGIR conversion; it can't be combined with --ep. |
+| `--cgc-options` |  | KEY=VALUE | `None` | CGIR conversion options (repeatable). Overrides config values per key. See CGC options. |
 | `--help` | `-h` | flag |  | Show this message and exit. |
 
 ## Notes
@@ -135,7 +137,8 @@ Check the config into source control to record the pipeline settings. Also pin t
 - **Existing artifacts are reused by default.** Pass `--rebuild` to force a fresh run after changing the config.
 - **Genai bundles require `--output-dir`, not `--use-cache`.** An optimized decoder-LLM bundle (`--export-type optimized`, or the `--device npu --ep qnn` shortcut) writes a directory of components and rejects `--use-cache`.
 - The official page links a "Qwen3 — Genai Bundle" sample for the full walkthrough.
-- Source: https://learn.microsoft.com/en-us/windows/ai/new-windows-ml/command-line/commands/build (retrieved 2026-11-14)
+- CGC (Windows ML CGC backend) is experimental in Windows ML 2.9 and isn't supported for production use; it needs the official CGC setup (https://learn.microsoft.com/en-us/windows/ai/new-windows-ml/command-line/getting-started/cgc-setup, not distilled in this skill). `winml build -m model.onnx --backend cgc -o output` auto-generates the CGC configuration and builds MLIR directly; `--ep winmlcg` instead prepares ONNX for the Windows ML CG EP without converting it to MLIR. The two target selectors can't be combined. `--cgc-options KEY=VALUE` (repeatable) overrides CGIR conversion options per key (see the export page's CGC options).
+- Source: https://learn.microsoft.com/en-us/windows/ai/new-windows-ml/command-line/commands/build (retrieved 2026-12-10; page updated 2026-11-20)
 
 ## Related
 
