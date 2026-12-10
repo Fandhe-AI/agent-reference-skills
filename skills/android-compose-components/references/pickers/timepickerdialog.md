@@ -54,7 +54,8 @@ TimePickerDialog(
 
 ## Notes
 
-- Experimental API (`@ExperimentalMaterial3Api`).
+- Not experimental in material3 1.5.0: `TimePickerDialog` carries no `@ExperimentalMaterial3Api` annotation in the 1.5.0 sources (`TimePickerDialog.kt`).
+- Source: https://dl.google.com/android/maven2/androidx/compose/material3/material3-android/1.5.0/material3-android-1.5.0-sources.jar (retrieved 2026-12-10)
 - Use `modeToggleButton` with a toggling `IconButton` to switch `content` between `TimePicker` and `TimeInput` while sharing one `TimePickerState`.
 - Package: `androidx.compose.material3`.
 
