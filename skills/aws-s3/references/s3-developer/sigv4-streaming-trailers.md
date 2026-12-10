@@ -126,8 +126,10 @@ signing key = HMAC-SHA256(HMAC-SHA256(HMAC-SHA256(HMAC-SHA256("AWS4" + "{{<YourS
 
 The resulting Authorization header is as follows:
 
+Adapted (not in the official docs): `SignedHeaders` was changed to match the `CanonicalRequest` above (`content-length` removed, `x-amz-trailer` added); the seed signature is unchanged because it is computed from that canonical request (the SHA-256 of the canonical request equals the StringToSign hash `44d48b8c...`).
+
 ```
-AWS4-HMAC-SHA256 Credential=AKIAIOSFODNN7EXAMPLE/20130524/us-east-1/s3/aws4_request,SignedHeaders=content-encoding;content-length;host;x-amz-content-sha256;x-amz-date;x-amz-decoded-content-length;x-amz-storage-class,Signature=106e2a8a18243abcf37539882f36619c00e2dfc72633413f02d3b74544bfeb8e
+AWS4-HMAC-SHA256 Credential=AKIAIOSFODNN7EXAMPLE/20130524/us-east-1/s3/aws4_request,SignedHeaders=content-encoding;host;x-amz-content-sha256;x-amz-date;x-amz-decoded-content-length;x-amz-storage-class;x-amz-trailer,Signature=106e2a8a18243abcf37539882f36619c00e2dfc72633413f02d3b74544bfeb8e
 ```
 
 **Chunk 1: (65536 bytes, with value 97 for letter 'a')**
@@ -253,6 +255,7 @@ AWS4-HMAC-SHA256 Credential=AKIAIOSFODNN7EXAMPLE/20130524/us-east-1/s3/aws4_requ
 - Dropped languages: none of the source's Java code remains to drop; the source tags 2 non-Java blocks with `java` (see the Adapted lines) (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - Adapted (not in the official docs): where the source indents a paragraph or code block after a bold-only line so that it renders as an indented code block, the indentation was removed, and list markers with no text (`1.`) left by the Markdown twin were removed (content unchanged).
 - Adapted (not in the official docs): the 2 code blocks tagged `java` in the source are HTTP requests, canonical requests, URLs or header lists, not Java code; only the language tag was changed (2 to `text`) and the block contents are unchanged.
+- Corrected from the official docs: the source's example `Authorization` header listed `content-length` and omitted `x-amz-trailer` in `SignedHeaders`, which disagrees with its own `CanonicalRequest`; the signed header list now matches the canonical request.
 - The access key ID, secret access key and signatures in the examples are the AWS documentation placeholders (`AKIAIOSFODNN7EXAMPLE`, `wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY`) and example values, not real credentials.
 
 ## Related

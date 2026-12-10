@@ -84,46 +84,32 @@ source: https://docs.aws.amazon.com/AmazonS3/latest/developerguide/developing-s3
   - **Supported headers:** `x-amz-checksum-sha256` / **Notes:** None
   - **Supported headers:** `x-amz-expected-bucket-owner` / **Notes:** None
 
-Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-identity-based-policies.html
+Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-putrows-setting-up.html
+
+Adapted (not in the official docs): the source policy (`AllowPutRows`) also grants `s3tables:GetTableMetadataLocation`, `s3tables:UpdateTableMetadataLocation` and `s3tables:GetChannel`, which are specific to PutRows; only the `s3tables:PutTableData` and `s3tables:GetTableData` actions that authorize the object-level operations above were kept, and the `Sid` was renamed.
 
 ```json
 {
-    "Version":"2012-10-17",
-    "Statement": [
-        {
-            "Sid": "AllowBucketActions",
-            "Effect": "Allow",
-            "Action": [
-                "s3tables:CreateTableBucket",
-                "s3tables:PutTableBucketPolicy",
-                "s3tables:GetTableBucketPolicy",
-                "s3tables:ListTableBuckets",
-                "s3tables:GetTableBucket"
-            ],
-            "Resource": "arn:aws:s3tables:{{us-east-1}}:{{111122223333}}:bucket/*"
-        }
-    ]
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "AllowTableDataAccess",
+      "Effect": "Allow",
+      "Action": [
+        "s3tables:PutTableData",
+        "s3tables:GetTableData"
+      ],
+      "Resource": "arn:aws:s3tables:{{us-east-1}}:{{111122223333}}:bucket/{{amzn-s3-demo-table-bucket}}/table/*"
+    }
+  ]
 }
 ```
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/developerguide/developing-s3-tables-APIs.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/developerguide/developing-s3-tables-APIs.md; retrieved 2026-12-02; guide Document history latest entry 2026-06-15)
-- Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-identity-based-policies.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed because the page lists the S3 object-level API operations that S3 Tables supports, and the borrowed identity-based policy grants the `s3tables:PutTableData` and `s3tables:GetTableData` actions that authorize those object-level operations on tables.
-<!-- markdownlint-disable-next-line MD037 -->
-- Adapted (not in the official docs): the source says "l) **"; the spaces inside the emphasis markers were removed (markdownlint MD037).
-<!-- markdownlint-disable-next-line MD037 -->
-- Adapted (not in the official docs): the source says "l) **"; the spaces inside the emphasis markers were removed (markdownlint MD037).
-<!-- markdownlint-disable-next-line MD037 -->
-- Adapted (not in the official docs): the source says "** [`GetObject`](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObject.html) **"; the spaces inside the emphasis markers were removed (markdownlint MD037).
-<!-- markdownlint-disable-next-line MD037 -->
-- Adapted (not in the official docs): the source says "** [`HeadObject`](https://docs.aws.amazon.com/AmazonS3/latest/API/API_HeadObject.html) **"; the spaces inside the emphasis markers were removed (markdownlint MD037).
-<!-- markdownlint-disable-next-line MD037 -->
-- Adapted (not in the official docs): the source says "** [`ListParts`](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListParts.html) **"; the spaces inside the emphasis markers were removed (markdownlint MD037).
-<!-- markdownlint-disable-next-line MD037 -->
-- Adapted (not in the official docs): the source says "** [`PutObject`](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html) **"; the spaces inside the emphasis markers were removed (markdownlint MD037).
-<!-- markdownlint-disable-next-line MD037 -->
-- Adapted (not in the official docs): the source says "** [`UploadPart`](https://docs.aws.amazon.com/AmazonS3/latest/API/API_UploadPart.html) **"; the spaces inside the emphasis markers were removed (markdownlint MD037).
+- Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-putrows-setting-up.html (retrieved 2026-12-02): the source page has no code, so the example policy of a related page of this skill is borrowed because it grants the `s3tables:PutTableData` and `s3tables:GetTableData` actions that authorize the object-level operations listed on this page. Adapted (not in the official docs): the PutRows-specific actions were removed from the policy and the `Sid` was renamed.
+- Adapted (not in the official docs): where the source puts spaces inside the emphasis markers around the operation names (for example `** [`GetObject`](...) **`), the spaces were removed (markdownlint MD037).
 
 ## Related
 

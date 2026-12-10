@@ -49,12 +49,14 @@ For authenticated requests, the HTML form must include fields for a security pol
 
 Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/developerguide/RESTObjectPOST.html
 
+Adapted (not in the official docs): `x-amz-version-id: default` was changed to `x-amz-version-id: null` (the sample response is for a bucket with versioning suspended, where the version ID is `null`).
+
 ```http
  1. HTTP/1.1 100 Continue
  2. HTTP/1.1 200 OK
  3. x-amz-id-2: LriYPLdmOdAiIfgSm/F1YsViT1LW94/xUQxMsF7xiEb1a0wiIOIxl+zbwZ163pt7
  4. x-amz-request-id: 0A49CE4060975EAC
- 5. x-amz-version-id: default
+ 5. x-amz-version-id: null
  6. Date: Wed, 12 Oct 2009 17:50:00 GMT
  7. ETag: "1b2cf535f27731c974343645a3985328"
  8. Content-Length: 0
@@ -66,6 +68,7 @@ Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/developerguide/RE
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/developerguide/sigv4-UsingHTTPPOST.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/developerguide/sigv4-UsingHTTPPOST.md; retrieved 2026-12-02; guide Document history latest entry 2026-06-15)
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/developerguide/RESTObjectPOST.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this guide is borrowed because the page introduces browser-based uploads with `POST`, and the borrowed block is a sample response to a `POST` request.
+- Adapted (not in the official docs): in the borrowed sample response, `x-amz-version-id: default` was changed to `null`, matching `restobjectpost.md`.
 - The figure referenced by "The following figure shows an Amazon S3 upload using a POST request." and the signature diagram are not reproduced.
 
 ## Related

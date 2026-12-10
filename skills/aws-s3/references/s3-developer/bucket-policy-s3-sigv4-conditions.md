@@ -81,7 +81,7 @@ The following bucket policy denies requests that use presigned URLS for request 
          "Resource":"arn:aws:s3:::amzn-s3-demo-bucket1/*",
          "Condition":{
             "StringEquals":{
-               "s3:authType":"{{REST-query-string}}"
+               "s3:authType":"REST-QUERY-STRING"
             }
          }
       }
@@ -116,6 +116,7 @@ The following bucket policy denies any uploads with unsigned payloads:
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/developerguide/bucket-policy-s3-sigv4-conditions.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/developerguide/bucket-policy-s3-sigv4-conditions.md; retrieved 2026-12-02; guide Document history latest entry 2026-06-15)
+- Corrected from the official docs: the presigned-URL example used the placeholder `{{REST-query-string}}`; the page's own valid-value list defines `REST-QUERY-STRING`.
 - The example bucket policies use `"Effect": "Deny"` with `"Principal": "*"` and `"Action": "s3:*"` plus a condition; they deny the matching requests for every principal, so review the condition before attaching one to a bucket.
 
 ## Related

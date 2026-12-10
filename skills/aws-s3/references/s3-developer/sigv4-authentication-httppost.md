@@ -54,73 +54,68 @@ To authenticate an HTTP POST request you do the following:
 
 1. Encode the signature by using hex encoding.
 
-Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/developerguide/RESTObjectPOST.html
+Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/developerguide/sigv4-post-example.html
 
-```http
- 1. POST / HTTP/1.1
- 2. Host: {{destinationBucket}}.s3.amazonaws.com
- 3. User-Agent: {{browser_data}}
- 4. Accept: {{file_types}}
- 5. Accept-Language: {{Regions}}
- 6. Accept-Encoding: {{encoding}}
- 7. Accept-Charset: {{character_set}}
- 8. Keep-Alive: 300
- 9. Connection: keep-alive
-10. Content-Type: multipart/form-data; boundary=9431149156168
-11. Content-Length: {{length}}
-12. 
-13. --9431149156168
-14. Content-Disposition: form-data; name="key"
-15. 
-16. acl
-17. --9431149156168
-18. Content-Disposition: form-data; name="tagging"
-19. 
-20. <Tagging><TagSet><Tag><Key>{{Tag Name}}</Key><Value>{{Tag Value}}</Value></Tag></TagSet></Tagging>
-21. --9431149156168
-22. Content-Disposition: form-data; name="success_action_redirect"
-23. 
-24. success_redirect
-25. --9431149156168
-26. Content-Disposition: form-data; name="Content-Type"
-27. 
-28. content_type
-29. --9431149156168
-30. Content-Disposition: form-data; name="x-amz-meta-uuid"
-31. 
-32. uuid
-33. --9431149156168
-34. Content-Disposition: form-data; name="x-amz-meta-tag"
-35. 
-36. metadata
-37. --9431149156168
-38. Content-Disposition: form-data; name="AWSAccessKeyId"
-39. 
-40. access-key-id
-41. --9431149156168
-42. Content-Disposition: form-data; name="Policy"
-43. 
-44. encoded_policy
-45. --9431149156168
-46. Content-Disposition: form-data; name="Signature"
-47. 
-48. signature=
-49. --9431149156168
-50. Content-Disposition: form-data; name="file"; filename="{{MyFilename.jpg}}"
-51. Content-Type: image/jpeg
-52. 
-53. file_content
-54. --9431149156168
-55. Content-Disposition: form-data; name="submit"
-56. 
-57. Upload to Amazon S3
-58. --9431149156168--
+A POST policy and a form that authenticate a request with AWS Signature Version 4 (the form fields `X-Amz-Credential`, `X-Amz-Algorithm`, `X-Amz-Date`, `Policy` and `X-Amz-Signature`):
+
+```json
+ 1. { "expiration": "2015-12-30T12:00:00.000Z",
+ 2.   "conditions": [
+ 3.     {"bucket": "sigv4examplebucket"},
+ 4.     ["starts-with", "$key", "user/user1/"],
+ 5.     {"acl": "public-read"},
+ 6.     {"success_action_redirect": "http://sigv4examplebucket.s3.amazonaws.com/successful_upload.html"},
+ 7.     ["starts-with", "$Content-Type", "image/"],
+ 8.     {"x-amz-meta-uuid": "14365123651274"},
+ 9.     {"x-amz-server-side-encryption": "AES256"},
+10.     ["starts-with", "$x-amz-meta-tag", ""],
+11. 
+12.     {"x-amz-credential": "AKIAIOSFODNN7EXAMPLE/20151229/us-east-1/s3/aws4_request"},
+13.     {"x-amz-algorithm": "AWS4-HMAC-SHA256"},
+14.     {"x-amz-date": "20151229T000000Z" }
+15.   ]
+16. }
+```
+
+```xml
+ 1. <html>
+ 2.   <head>
+ 3.     
+ 4.     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+ 5.     
+ 6.   </head>
+ 7.   <body>
+ 8. 
+ 9.   <form action="http://sigv4examplebucket.s3.amazonaws.com/" method="post" enctype="multipart/form-data">
+10.     Key to upload: 
+11.     <input type="input"  name="key" value="user/user1/${filename}" /><br />
+12.     <input type="hidden" name="acl" value="public-read" />
+13.     <input type="hidden" name="success_action_redirect" value="http://sigv4examplebucket.s3.amazonaws.com/successful_upload.html" />
+14.     Content-Type: 
+15.     <input type="input"  name="Content-Type" value="image/jpeg" /><br />
+16.     <input type="hidden" name="x-amz-meta-uuid" value="14365123651274" /> 
+17.     <input type="hidden" name="x-amz-server-side-encryption" value="AES256" /> 
+18.     <input type="text"   name="X-Amz-Credential" value="AKIAIOSFODNN7EXAMPLE/20151229/us-east-1/s3/aws4_request" />
+19.     <input type="text"   name="X-Amz-Algorithm" value="AWS4-HMAC-SHA256" />
+20.     <input type="text"   name="X-Amz-Date" value="20151229T000000Z" />
+21. 
+22.     Tags for File: 
+23.     <input type="input"  name="x-amz-meta-tag" value="" /><br />
+24.     <input type="hidden" name="Policy" value='{{<Base64-encoded policy string>}}' />
+25.     <input type="hidden" name="X-Amz-Signature" value="{{<signature-value>}}" />
+26.     File: 
+27.     <input type="file"   name="file" /> <br />
+28.     <!-- The elements after this will be ignored -->
+29.     <input type="submit" name="submit" value="Upload to Amazon S3" />
+30.   </form>
+31.   
+32. </html>
 ```
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/developerguide/sigv4-authentication-HTTPPOST.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/developerguide/sigv4-authentication-HTTPPOST.md; retrieved 2026-12-02; guide Document history latest entry 2026-06-15)
-- Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/developerguide/RESTObjectPOST.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this guide is borrowed because the page describes authenticating HTTP POST requests, and the borrowed block is a sample `POST` request.
+- Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/developerguide/sigv4-post-example.html (retrieved 2026-12-02): the source page has no code, so the Signature Version 4 sample POST policy and form from the related page "Example: Browser-Based Upload using HTTP POST (Using AWS Signature Version 4)" are borrowed. The earlier borrowed `RESTObjectPOST` request used the Signature Version 2 fields (`AWSAccessKeyId`, `Signature`) and was replaced.
 - The diagram referenced by "The following diagram illustrates the signature calculation process." is not reproduced.
 
 ## Related

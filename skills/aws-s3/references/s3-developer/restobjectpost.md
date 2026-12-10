@@ -12,14 +12,14 @@ The `POST` operation adds an object to a specified bucket by using HTML forms. `
 
 Amazon S3 is a distributed system. Unless you've enabled versioning for a bucket, if Amazon S3 receives multiple write requests for the same object simultaneously, only the last version of the object written is stored.
 
-To ensure that data is not corrupted while traversing the network, use the `Content-MD5` form field. When you use this form field, Amazon S3 checks the object against the provided MD5 value. If they do not match, Amazon S3 returns an error. Additionally, you can calculate the MD5 value while posting an object to Amazon S3 and compare the returned `ETag` to the calculated MD5 value. The ETag reflects only changes to the contents of an object, not its metadata.
+To ensure that data is not corrupted while traversing the network, use the `Content-MD5` form field. When you use this form field, Amazon S3 checks the object against the provided MD5 value. If they do not match, Amazon S3 returns an error. Additionally, you can calculate the MD5 value while posting an object to Amazon S3 and compare the returned `ETag` to the calculated MD5 value (this comparison is valid only when the `ETag` is an MD5 digest of the object, which is not the case for example with SSE-KMS, SSE-C or multipart uploads). The ETag reflects only changes to the contents of an object, not its metadata.
 
 > [!NOTE]
 > To configure your application to send the request headers before sending the request body, use the HTTP status code 100 (Continue). For `POST` operations, using this status code helps you avoid sending the message body if the message is rejected based on the headers (for example, because of an authentication failure or redirect). For more information about the HTTP status code 100 (Continue), go to Section 8.2.3 of [http://www.ietf.org/rfc/rfc2616.txt](http://www.ietf.org/rfc/rfc2616.txt).
 
 Amazon S3 automatically encrypts all new objects that are uploaded to an S3 bucket. The encryption setting of an uploaded object depends on the default encryption configuration of the destination bucket. By default, all buckets have a default encryption configuration that uses server-side encryption with Amazon S3 managed keys (SSE-S3). 
 
-If the destination bucket has an encryption configuration that uses server-side encryption with an AWS Key Management Service (AWS KMS) key (SSE-KMS), dual-layer server-side encryption with an AWS KMS key (DSSE-KMS), or a customer-provi ded encryption key (SSE-C), Amazon S3 uses the corresponding KMS key or customer-provided key to encrypt the uploaded object. When uploading an object, if you want to change the encryption setting of the uploaded object, you can specify the type of server-side encryption. You can configure SSE-S3, SSE-KMS, DSSE-KMS, or SSE-C. For more information, see [Protecting data using server-side encryption](https://docs.aws.amazon.com/AmazonS3/latest/userguide/serv-side-encryption.html) in the *Amazon Simple Storage Service User Guide*.
+If the destination bucket has an encryption configuration that uses server-side encryption with an AWS Key Management Service (AWS KMS) key (SSE-KMS) or dual-layer server-side encryption with an AWS KMS key (DSSE-KMS), Amazon S3 uses the corresponding KMS key to encrypt the uploaded object. When uploading an object, if you want to change the encryption setting of the uploaded object, you can specify the type of server-side encryption. You can configure SSE-S3, SSE-KMS, DSSE-KMS, or SSE-C. For more information, see [Protecting data using server-side encryption](https://docs.aws.amazon.com/AmazonS3/latest/userguide/serv-side-encryption.html) in the *Amazon Simple Storage Service User Guide*.
 
 > [!IMPORTANT]
 > When constructing your request, make sure that the `file` field is the last field in the form.
@@ -152,15 +152,17 @@ Depending on which type of server-side encryption you want to use, specify the f
   <tr><td> <code>x-amz-server-side-encryption</code> </td><td>Specifies the server-side encryption algorithm to use when Amazon S3 creates an object. To use SSE-S3, specify <code>AES256</code>. To use SSE-KMS, specify <code>aws:kms</code>. To use DSSE-KMS, specify <code>aws:kms:dsse</code>.<br />Type: String<br />Valid Value: <code>aws:kms</code>, <code>AES256</code>, <code>aws:kms:dsse</code></td><td>Yes</td></tr>
   <tr><td> <code>x-amz-server-side-encryption-aws-kms-key-id</code> </td><td>If the <code>x-amz-server-side-encryption</code> header has a valid value of <code>aws:kms</code> or <code>aws:kms:dsse</code>, this header specifies the ID of the AWS KMS key that was used to encrypt the object.<br />Type: String</td><td>Yes, if the value of <code>x-amz-server-side-encryption</code> is <code>aws:kms</code> or <code>aws:kms:dsse</code></td></tr>
   <tr><td> <code>x-amz-server-side-encryption-context</code> </td><td>If <code>x-amz-server-side-encryption</code> has a valid value of <code>aws:kms</code> or <code>aws:kms:dsse</code>, this header specifies the encryption context for the object. The value of this header is a base64-encoded UTF-8 string that contains JSON-formatted key-value pairs for the encryption context.<br />Type: String</td><td>No</td></tr>
-  <tr><td> <code>x-amz-server-side-encryption-bucket-key-enabled</code> </td><td>If <code>x-amz-server-side-encryption</code> has a valid value of <code>aws:kms</code> or <code>aws:kms:dsse</code>, this header specifies whether Amazon S3 should use an S3 Bucket Key with SSE-KMS or DSSE-KMS. Setting this header to <code>true</code> causes Amazon S3 to use an S3 Bucket Key for object encryption with SSE-KMS or DSSE-KMS.<br />Type: Boolean</td><td>No</td></tr>
+  <tr><td> <code>x-amz-server-side-encryption-bucket-key-enabled</code> </td><td>If <code>x-amz-server-side-encryption</code> has a valid value of <code>aws:kms</code>, this header specifies whether Amazon S3 should use an S3 Bucket Key with SSE-KMS. Setting this header to <code>true</code> causes Amazon S3 to use an S3 Bucket Key for object encryption with SSE-KMS. S3 Bucket Keys are not supported for DSSE-KMS.<br />Type: Boolean</td><td>No</td></tr>
 </tbody>
 </table>
 
 > [!NOTE]
 > If you specify `x-amz-server-side-encryption:aws:kms` or `x-amz-server-side-encryption:aws:kms:dsse`, but do not provide `x-amz-server-side-encryption-aws-kms-key-id`, Amazon S3 uses the AWS managed key (`aws/S3`) to protect the data.
-> - **Use SSE-C** – If you want to manage your own encryption keys, you must provide all the following form fields in the request.
-> **Note**
-> If you use SSE-C, the `ETag` value that Amazon S3 returns in the response is not the MD5 of the object.
+
+- **Use SSE-C** – If you want to manage your own encryption keys, you must provide all the following form fields in the request.
+
+  **Note**
+  If you use SSE-C, the `ETag` value that Amazon S3 returns in the response is not the MD5 of the object.
 
 <table>
 <thead>
@@ -199,7 +201,7 @@ This implementation of the operation can include the following response headers 
 |  Name  |  Description  | 
 | --- | --- | 
 |  Bucket  | The name of the bucket that the object was stored in.<br />Type: String<br />Ancestor: PostResponse | 
-|  ETag  | The entity tag (ETag) is an MD5 hash of the object that you can use to do conditional `GET` operations by using the `If-Modified` request tag with the `GET` request operation. `ETag` reflects changes only to the contents of an object, not to its metadata.<br />Type: String<br />Ancestor: PostResponse | 
+|  ETag  | The entity tag (ETag) identifies the content of the object (it is an MD5 digest of the object only for some objects, for example not for objects encrypted with SSE-KMS or SSE-C or for multipart uploads); you can use it to do conditional `GET` operations by using the `If-Match` or `If-None-Match` request headers with the `GET` request operation. `ETag` reflects changes only to the contents of an object, not to its metadata.<br />Type: String<br />Ancestor: PostResponse | 
 |  Key  | The object key name.<br />Type: String<br />Ancestor: PostResponse | 
 |  Location  | The URI of the object.<br />Type: String<br />Ancestor: PostResponse | 
 
@@ -211,16 +213,43 @@ This implementation of the operation does not return special errors. For general
 
 #### Sample Request
 
-```http
-1. POST /Neo HTTP/1.1
-2. Content-Length: 4
-3. Host: quotes.s3.amazonaws.com
-4. Date: Wed, 01 Mar  2006 12:00:00 GMT
-5. Authorization: {{authorization string}}
-6. Content-Type: text/plain
-7. Expect: the 100-continue HTTP status code
-8. 
-9. {{ObjectContent}}
+Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/developerguide/sigv4-post-example.html
+
+Adapted (not in the official docs): the source's sample request (`POST /Neo` with `Content-Type: text/plain`) is not a valid `multipart/form-data` POST form request, so the HTML form of the Signature Version 4 POST example is shown instead.
+
+```xml
+ 1. <html>
+ 2.   <head>
+ 3.     
+ 4.     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+ 5.     
+ 6.   </head>
+ 7.   <body>
+ 8. 
+ 9.   <form action="http://sigv4examplebucket.s3.amazonaws.com/" method="post" enctype="multipart/form-data">
+10.     Key to upload: 
+11.     <input type="input"  name="key" value="user/user1/${filename}" /><br />
+12.     <input type="hidden" name="acl" value="public-read" />
+13.     <input type="hidden" name="success_action_redirect" value="http://sigv4examplebucket.s3.amazonaws.com/successful_upload.html" />
+14.     Content-Type: 
+15.     <input type="input"  name="Content-Type" value="image/jpeg" /><br />
+16.     <input type="hidden" name="x-amz-meta-uuid" value="14365123651274" /> 
+17.     <input type="hidden" name="x-amz-server-side-encryption" value="AES256" /> 
+18.     <input type="text"   name="X-Amz-Credential" value="AKIAIOSFODNN7EXAMPLE/20151229/us-east-1/s3/aws4_request" />
+19.     <input type="text"   name="X-Amz-Algorithm" value="AWS4-HMAC-SHA256" />
+20.     <input type="text"   name="X-Amz-Date" value="20151229T000000Z" />
+21. 
+22.     Tags for File: 
+23.     <input type="input"  name="x-amz-meta-tag" value="" /><br />
+24.     <input type="hidden" name="Policy" value='{{<Base64-encoded policy string>}}' />
+25.     <input type="hidden" name="X-Amz-Signature" value="{{<signature-value>}}" />
+26.     File: 
+27.     <input type="file"   name="file" /> <br />
+28.     <!-- The elements after this will be ignored -->
+29.     <input type="submit" name="submit" value="Upload to Amazon S3" />
+30.   </form>
+31.   
+32. </html>
 ```
 
 #### Sample Response with Versioning Suspended
@@ -232,7 +261,7 @@ The following is a sample response when bucket versioning is suspended:
  2. HTTP/1.1 200 OK
  3. x-amz-id-2: LriYPLdmOdAiIfgSm/F1YsViT1LW94/xUQxMsF7xiEb1a0wiIOIxl+zbwZ163pt7
  4. x-amz-request-id: 0A49CE4060975EAC
- 5. x-amz-version-id: default
+ 5. x-amz-version-id: null
  6. Date: Wed, 12 Oct 2009 17:50:00 GMT
  7. ETag: "1b2cf535f27731c974343645a3985328"
  8. Content-Length: 0
@@ -275,6 +304,8 @@ Amazon S3 is a distributed system. If you enable versioning for a bucket and Ama
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/developerguide/postVersions.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/developerguide/postVersions.md; retrieved 2026-12-02; guide Document history latest entry 2026-06-15): merged as "Versioning" (decision 2026-12-02).
 - The sentence "To see sample requests that use versioning, see Sample Request." of the merged "Versioning" page was omitted; the sample requests and responses are on this page.
 - The "Related Resources" link list (CopyObject, POST Object, GetObject) of the source page was omitted as a pure link list.
+- Adapted (not in the official docs): the source's "Sample Request" (`POST /Neo HTTP/1.1` with `Content-Type: text/plain`) was replaced by the Signature Version 4 HTML form (`multipart/form-data`) from the related page "Example: Browser-Based Upload using HTTP POST (Using AWS Signature Version 4)" (retrieved 2026-12-02).
+- Corrected from the official docs: the source named SSE-C as a possible bucket default encryption (default encryption supports SSE-S3, SSE-KMS and DSSE-KMS only; SSE-C is specified per request), said S3 Bucket Keys can be used with DSSE-KMS (they are not supported for DSSE-KMS; see `security/usingdssencryption.md`), described the `ETag` as always an MD5 hash used with a nonexistent `If-Modified` header (use `If-Match` / `If-None-Match`), and showed `x-amz-version-id: default` in the versioning-suspended response while stating that the version ID is `null`; the same value in `sigv4-usinghttppost.md` was changed too.
 - The sample requests and responses use the placeholder bucket `examplebucket` and example values from the source.
 
 ## Related

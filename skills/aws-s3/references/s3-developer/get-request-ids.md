@@ -94,13 +94,15 @@ For more information, see [Logging AWS SDK for JavaScript Calls](https://docs.aw
 
 With the AWS SDK for Python (Boto3), you can log specific responses. You can use this feature to capture only the relevant headers. The following code shows how to log parts of the response to a file:
 
+Adapted (not in the official docs): the source calls `Object(object_key).put()`, which writes an empty body and overwrites an existing object; the response is taken from a read-only `head_object` call instead.
+
 ```python
 import logging
 import boto3
 logging.basicConfig(filename='logfile.txt', level=logging.INFO)
 logger = logging.getLogger(__name__)
 s3 = boto3.resource('s3')
-response = s3.Bucket(bucket_name).Object(object_key).put()
+response = s3.meta.client.head_object(Bucket=bucket_name, Key=object_key)
 logger.info("HTTPStatusCode: %s", response['ResponseMetadata']['HTTPStatusCode'])
 logger.info("RequestId: %s", response['ResponseMetadata']['RequestId'])
 logger.info("HostId: %s", response['ResponseMetadata']['HostId'])
@@ -141,6 +143,7 @@ For more information, see [Configuring and using logging in the AWS SDK for Rust
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/developerguide/get-request-ids.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/developerguide/get-request-ids.md; retrieved 2026-12-02; guide Document history latest entry 2026-06-15)
 - Dropped languages: the SDK tabs "C++", "Go", "Java", "Kotlin", ".NET", "PHP" and "Ruby" under "Using the AWS SDKs to obtain request IDs" (code and prose, including the note in the Ruby tab) (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
+- Adapted (not in the official docs): in the Boto3 logging example, `s3.Bucket(bucket_name).Object(object_key).put()` (which would overwrite an existing object with an empty body) was replaced by the read-only `s3.meta.client.head_object(Bucket=bucket_name, Key=object_key)`; the logging lines are unchanged.
 - Caution: the "JavaScript" tab turns on logging with `AWS.config.logger = console;` and links to the AWS SDK for JavaScript v2 Developer Guide (`sdk-for-javascript/v2/developer-guide`).
 - Caution: the first block of the "Rust" tab is a `Cargo.toml` dependency line that the source tags `rust`; the tag is kept as in the source.
 - The omitted "Ruby" tab notes that wire logging can include sensitive information, such as your access key ID, and that sensitive information should be sanitized before it is shared with AWS Support. The kept note says that enabling verbose logging in production systems is not recommended because large requests or responses can significantly slow down an application.
