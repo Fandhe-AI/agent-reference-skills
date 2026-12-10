@@ -118,7 +118,7 @@ EXAMPLES
 
         $ echo 'SELECT * FROM test.my_table;' | gcloud alpha bq migration \
             translate --source-dialect=SNOWFLAKE --target-dialect=BIGQUERY \
-            --location=us
+            --location=us --project=PROJECT_ID
 
     To translate a Snowflake query from a file and save the output and logs to
     files, run:
