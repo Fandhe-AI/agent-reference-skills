@@ -130,7 +130,7 @@ interface SetupContext<D> extends Context {
 
 ## Notes
 
-- Source inconsistency: the reference above types `AppIconName` as `string`, while the published `@opencode/plugin` 2.5.1 declaration (`dist/gui/icon-name.d.ts`) types it as a union of the app's icon names (for example `"folder"`, `"github"`, `"terminal"`). Any other string fails to compile either way.
+- Source inconsistency: the reference above types `AppIconName` as `string`, while the published `@opencode/plugin` 2.5.1 declaration (`dist/gui/icon-name.d.ts`) types it as a union of the app's icon names (for example `"folder"`, `"github"`, `"terminal"`). With the simplified definitions shown above, any string is accepted; it is the published package's union type that rejects names outside the app's icon set at compile time.
 - Experimental: the GUI plugin API (`@opencode/plugin/gui`) is experimental. Added after v2.3.0.
 - Source: https://opencode.ai/docs/build/plugins/gui/#icons (OpenCode v2.5.1, tag `v2.5.1`, retrieved 2026-12-10).
 

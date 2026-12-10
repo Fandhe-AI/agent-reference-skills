@@ -2,7 +2,7 @@
 
 | Name | Description | Path |
 | --- | --- | --- |
-| HTTP API Overview | OpenAPI 3.1.0 info block, 32 tags / 170 operations | [overview.md](./overview.md) |
+| HTTP API Overview | OpenAPI 3.1.0 info block, 33 tags / 212 operations | [overview.md](./overview.md) |
 | Automation API (experimental) | experimental.automation.* create / list / get / delete / pause / resume / run | [automation.md](./automation.md) |
 | Agent | agent.list / agent.get | [agent.md](./agent.md) |
 | Blob API (experimental) | experimental.blob.* list / create / get / update / remove / content | [blob.md](./blob.md) |
