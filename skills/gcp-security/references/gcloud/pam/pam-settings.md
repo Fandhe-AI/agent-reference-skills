@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud beta pam settings describe
 
-Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder, for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder, also in its description, for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -33,20 +33,18 @@ EXAMPLES
     in location global:
 
         $ gcloud beta pam settings describe --folder=FOLDER_ID \
-            --location=global \
-            --project=PROJECT_ID
+            --location=global
 
     The following command describes settings on an organization with ID
     ORGANIZATION_ID, and in location global:
 
         $ gcloud beta pam settings describe --organization=ORGANIZATION_ID \
-            --location=global \
-            --project=PROJECT_ID
+            --location=global
 ```
 
 ### gcloud beta pam settings describe-effective
 
-Adapted (not in the official docs): in this help text, the `describe-effective` example names the target project with the `PROJECT_ID` placeholder, for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `describe-effective` example names the target project with the `PROJECT_ID` placeholder, also in its description, for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -69,20 +67,18 @@ EXAMPLES
     FOLDER_ID, and in location global:
 
         $ gcloud beta pam settings describe-effective --folder=FOLDER_ID \
-            --location=global \
-            --project=PROJECT_ID
+            --location=global
 
     The following command describes effective settings on an organization with
     ID ORGANIZATION_ID, and in location global:
 
         $ gcloud beta pam settings describe-effective \
-            --organization=ORGANIZATION_ID --location=global \
-            --project=PROJECT_ID
+            --organization=ORGANIZATION_ID --location=global
 ```
 
 ### gcloud beta pam settings export
 
-Adapted (not in the official docs): in this help text, the `export` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `export` example names the target project with the `PROJECT_ID` placeholder, also in its description; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -106,21 +102,19 @@ EXAMPLES
     in location global to a local YAML file named pam-settings.yaml:
 
         $ gcloud beta pam settings export --folder=FOLDER_ID \
-            --location=global --destination=pam-settings.yaml \
-            --project=PROJECT_ID
+            --location=global --destination=pam-settings.yaml
 
     The following command exports PAM settings for the organization with ID
     ORGANIZATION_ID in location global to a local YAML file named
     pam-settings.yaml:
 
         $ gcloud beta pam settings export --organization=ORGANIZATION_ID \
-            --location=global --destination=pam-settings.yaml \
-            --project=PROJECT_ID
+            --location=global --destination=pam-settings.yaml
 ```
 
 ### gcloud beta pam settings update
 
-Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder, also in its description; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -145,16 +139,14 @@ EXAMPLES
     pam_settings.yaml:
 
         $ gcloud beta pam settings update --folder=FOLDER_ID \
-            --location=global --settings-file=pam_settings.yaml \
-            --project=PROJECT_ID
+            --location=global --settings-file=pam_settings.yaml
 
     The following command updates PAM settings for the organization with ID
     ORGANIZATION_ID in location global, using the settings defined in a file
     named pam_settings.yaml:
 
         $ gcloud beta pam settings update --organization=ORGANIZATION_ID \
-            --location=global --settings-file=pam_settings.yaml \
-            --project=PROJECT_ID
+            --location=global --settings-file=pam_settings.yaml
 ```
 
 ### gcloud alpha pam settings describe
@@ -233,7 +225,7 @@ SYNOPSIS
 ## Notes
 
 - The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
-- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `export` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `export` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the project examples here use `--project=PROJECT_ID` (the folder and organization examples do not take `--project`, since the parent is one of project, folder or organization). Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
 - Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` / `describe-effective` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
 - The EXAMPLES of alpha / beta commands that have no GA version (under the beta command when it exists, otherwise under the alpha command) are verbatim from `gcloud alpha|beta <command> --help` of Google Cloud CLI 593.0.0 (retrieved 2026-12-01), except the examples marked Adapted (see the Corrected lines above).
 - Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14): the NAME and SYNOPSIS of every command and the full help text of GA commands; the EXAMPLES of alpha / beta commands that have no GA version come from their `--help` (see the EXAMPLES line). Release tracks on this page: alpha, beta.
