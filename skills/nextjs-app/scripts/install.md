@@ -8,7 +8,7 @@
 npx create-next-app@latest
 ```
 
-対話形式のプロンプトが表示される。推奨デフォルト（TypeScript, ESLint, No React Compiler, Tailwind CSS, No src/ directory, App Router, Cache Components, AGENTS.md, Agent feedback）を選ぶとそのまま作成される。
+対話形式のプロンプトが表示される。推奨デフォルト（TypeScript, ESLint, No React Compiler, Tailwind CSS, No src/ directory, Cache Components, AGENTS.md, Agent feedback）を選ぶとそのまま作成される。
 
 ## プロジェクト名とオプションを指定して非対話で作成する
 

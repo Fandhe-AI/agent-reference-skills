@@ -35,7 +35,7 @@ export default function Layout({
 ## Notes
 
 - Slots are combined with the regular page component to form the final page for a route segment — you cannot have separate prerendered and dynamically rendered slots at the same segment level (if one is dynamic, all must be dynamic).
-- Soft (client-side) navigation performs a partial render, keeping other slots' active subpages even if they don't match the current URL; hard navigation (full reload) renders `default.js` for unmatched slots (named slots that can be unmatched must define one; the implicit `children` slot renders a `404` if it is missing) for unmatched slots.
+- Soft (client-side) navigation performs a partial render, keeping other slots' active subpages even if they don't match the current URL; hard navigation (full reload) renders `default.js` for unmatched slots (named slots that can be unmatched must define one; the implicit `children` slot renders a `404` if it is missing).
 - To return a `404` for an unmatched named slot, create a `default.js` that calls `notFound()`; to render nothing, return `null`. Requiring `default.js` for named slots helps ensure a parallel route is not accidentally rendered on a page it was not intended for. The build doesn't require `default.js` for a named slot that is inside a catch-all segment, or whose parent segment has no child routes; if such a slot is unmatched and has no `default.js`, a `404` is rendered.
 - Source: https://nextjs.org/docs/app/api-reference/file-conventions/parallel-routes (v16.5.1)
 - `useSelectedLayoutSegment`/`useSelectedLayoutSegments` accept a `parallelRouteKey` to read the active segment within a specific slot.

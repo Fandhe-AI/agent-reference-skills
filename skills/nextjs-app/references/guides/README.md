@@ -21,7 +21,7 @@
 | Codemods | Programmatic transformations to help upgrade a N… | [codemods.md](./codemods.md) |
 | Content Security Policy | Set a Content Security Policy (CSP) to guard a Ne… | [content-security-policy.md](./content-security-policy.md) |
 | CSS-in-JS | Using CSS-in-JS libraries in Client Components … | [css-in-js.md](./css-in-js.md) |
-| Custom Webpack | Use the application's own webpack with `--webpack --custom-webpack` | [custom-webpack.md](./custom-webpack.md) |
+| Custom Webpack | Use the application's own webpack with `--custom-webpack` | [custom-webpack.md](./custom-webpack.md) |
 | Custom Server | Programmatically start a Next.js server for custo… | [custom-server.md](./custom-server.md) |
 | Testing: Cypress | Set up Cypress with Next.js for End-to-End (E2E) … | [cypress.md](./cypress.md) |
 | How to Think About Data Security | Guide to data security in Next.js given how Serve… | [data-security.md](./data-security.md) |

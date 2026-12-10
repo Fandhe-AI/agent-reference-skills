@@ -21,7 +21,7 @@ hoistPattern:
 
 | Name | Type | Description |
 |------|------|-------------|
-| `--custom-webpack` | CLI flag (`next dev`, `next build`) | Resolves webpack from the application's own installation instead of the bundled copy; used together with `--webpack` |
+| `--custom-webpack` | CLI flag (`next dev`, `next build`) | Resolves webpack from the application's own installation instead of the bundled copy; the official examples pass `--custom-webpack` alone |
 
 ## Notes
 
