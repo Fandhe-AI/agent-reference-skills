@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud data-catalog tags create
 
-Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder, and adds `--location=LOCATION`, which the SYNOPSIS requires; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder, and adds `--entry-group=ENTRY_GROUP`, `--location=LOCATION`, which the SYNOPSIS requires; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -37,6 +37,7 @@ EXAMPLES
         $ gcloud data-catalog tags create --entry=ENTRY \
             --tag-template=TAG_TEMPLATE --tag-file=TAG_FILE \
             --project=PROJECT_ID \
+            --entry-group=ENTRY_GROUP \
             --location=LOCATION
 
 REQUIRED FLAGS
@@ -173,7 +174,7 @@ gcloud data-catalog tags create \
 
 ### gcloud data-catalog tags delete
 
-Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder, and adds `--location=LOCATION`, which the SYNOPSIS requires; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder, and adds `--entry-group=ENTRY_GROUP`, `--entry=ENTRY`, `--location=LOCATION`, which the SYNOPSIS requires; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -196,6 +197,8 @@ EXAMPLES
 
         $ gcloud data-catalog tags delete TAG \
             --project=PROJECT_ID \
+            --entry=ENTRY \
+            --entry-group=ENTRY_GROUP \
             --location=LOCATION
 
 POSITIONAL ARGUMENTS
@@ -278,7 +281,7 @@ gcloud data-catalog tags delete TAG \
 
 ### gcloud data-catalog tags list
 
-Adapted (not in the official docs): in this help text, the `list` example adds `--location=LOCATION`, which the SYNOPSIS requires with the short ID (the project is left as the help gives it) (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `list` example adds `--entry-group=ENTRY_GROUP`, `--location=LOCATION`, which the SYNOPSIS requires with the short ID (the project is left as the help gives it) (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -301,6 +304,7 @@ EXAMPLES
     List the tags for a Data Catalog entry:
 
         $ gcloud data-catalog tags list --entry=ENTRY \
+            --entry-group=ENTRY_GROUP \
             --location=LOCATION
 
 REQUIRED FLAGS
@@ -406,7 +410,7 @@ gcloud data-catalog tags list \
 
 ### gcloud data-catalog tags update
 
-Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder, and adds `--location=LOCATION`, which the SYNOPSIS requires; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder, and adds `--entry-group=ENTRY_GROUP`, `--entry=ENTRY`, `--location=LOCATION`, which the SYNOPSIS requires; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -434,6 +438,8 @@ EXAMPLES
         $ gcloud data-catalog tags update TAG --tag-template=TAG_TEMPLATE \
             --tag-file=TAG_FILE \
             --project=PROJECT_ID \
+            --entry=ENTRY \
+            --entry-group=ENTRY_GROUP \
             --location=LOCATION
 
 POSITIONAL ARGUMENTS
@@ -680,16 +686,51 @@ SYNOPSIS
           --tag-template-project=TAG_TEMPLATE_PROJECT) [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud data-catalog tags create` | `--tag-file=TAG_FILE` | REQUIRED FLAGS | Path to a JSON or YAML file containing the tag. |
+| `gcloud data-catalog tags create` | `--entry=ENTRY` | REQUIRED FLAGS | ID of the entry or fully qualified identifier for the entry. |
+| `gcloud data-catalog tags create` | `--entry-group=ENTRY_GROUP` | REQUIRED FLAGS | Entry group of the entry. |
+| `gcloud data-catalog tags create` | `--location=LOCATION` | REQUIRED FLAGS | Location of the entry. |
+| `gcloud data-catalog tags create` | `--tag-template=TAG_TEMPLATE` | REQUIRED FLAGS | ID of the tag template or fully qualified identifier for the tag template. |
+| `gcloud data-catalog tags create` | `--tag-template-location=TAG_TEMPLATE_LOCATION` | REQUIRED FLAGS | Location of the tag template. |
+| `gcloud data-catalog tags create` | `--tag-template-project=TAG_TEMPLATE_PROJECT` | REQUIRED FLAGS | Project of the tag template. |
+| `gcloud data-catalog tags create` | `--scope=SCOPE` | OPTIONAL FLAGS | Scope within the parent resource that the tag is attached to. |
+| `gcloud data-catalog tags delete` | `TAG` | POSITIONAL ARGUMENTS | ID of the tag or fully qualified identifier for the tag. |
+| `gcloud data-catalog tags delete` | `--entry=ENTRY` | POSITIONAL ARGUMENTS | Entry of the tag. |
+| `gcloud data-catalog tags delete` | `--entry-group=ENTRY_GROUP` | POSITIONAL ARGUMENTS | Entry group of the tag. |
+| `gcloud data-catalog tags delete` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Location of the tag. |
+| `gcloud data-catalog tags list` | `--entry=ENTRY` | REQUIRED FLAGS | ID of the entry or fully qualified identifier for the entry. |
+| `gcloud data-catalog tags list` | `--entry-group=ENTRY_GROUP` | REQUIRED FLAGS | Entry group of the entry. |
+| `gcloud data-catalog tags list` | `--location=LOCATION` | REQUIRED FLAGS | Location of the entry. |
+| `gcloud data-catalog tags list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud data-catalog tags list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud data-catalog tags list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud data-catalog tags list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud data-catalog tags list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud data-catalog tags update` | `TAG` | POSITIONAL ARGUMENTS | ID of the tag or fully qualified identifier for the tag. |
+| `gcloud data-catalog tags update` | `--entry=ENTRY` | POSITIONAL ARGUMENTS | Entry of the tag. |
+| `gcloud data-catalog tags update` | `--entry-group=ENTRY_GROUP` | POSITIONAL ARGUMENTS | Entry group of the tag. |
+| `gcloud data-catalog tags update` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Location of the tag. |
+| `gcloud data-catalog tags update` | `--tag-file=TAG_FILE` | REQUIRED FLAGS | Path to a JSON or YAML file containing the tag. |
+| `gcloud data-catalog tags update` | `--tag-template=TAG_TEMPLATE` | REQUIRED FLAGS | ID of the tag template or fully qualified identifier for the tag template. |
+| `gcloud data-catalog tags update` | `--tag-template-location=TAG_TEMPLATE_LOCATION` | REQUIRED FLAGS | Location of the tag template. |
+| `gcloud data-catalog tags update` | `--tag-template-project=TAG_TEMPLATE_PROJECT` | REQUIRED FLAGS | Project of the tag template. |
+
 ## Notes
 
-- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Examples that omit the `--location` of the resource that the SYNOPSIS requires (gcloud 593.0.0 otherwise fails with "Error parsing [...]") add `--location=LOCATION`.
-- Corrected from the official docs (read-only examples): read-only examples that name the resource by a short ID omit `--location`, which the SYNOPSIS requires with it (gcloud 593.0.0 otherwise fails with "Error parsing [...]"); the examples here add `--location=LOCATION` and leave the project as the help gives it.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Examples that omit the `--entry` / `--entry-group` / `--location` of the resource that the SYNOPSIS requires (gcloud 593.0.0 otherwise fails with "Error parsing [...]") add `--entry=ENTRY`, `--entry-group=ENTRY_GROUP`, `--location=LOCATION`.
+- Corrected from the official docs (read-only examples): read-only examples that name the resource by a short ID omit `--entry-group` / `--location`, which the SYNOPSIS requires with it (gcloud 593.0.0 otherwise fails with "Error parsing [...]"); the examples here add `--entry-group=ENTRY_GROUP`, `--location=LOCATION` and leave the project as the help gives it.
 - Deprecated (quoted from the 593.0.0 help; the migration target is the one the help names): `gcloud data-catalog tags create`: "This command is deprecated. Please use gcloud dataplex entries instead. Note that aspects - successors of tags - are part of the entry resource and are managed by gcloud dataplex entries command."; `gcloud data-catalog tags delete`: "This command is deprecated. Please use gcloud dataplex entries instead. Note that aspects - successors of tags - are part of the entry resource and are managed by gcloud dataplex entries command."; `gcloud data-catalog tags list`: "This command is deprecated. Please use gcloud dataplex entries instead. Note that aspects - successors of tags - are part of the entry resource and are managed by gcloud dataplex entries command."; `gcloud data-catalog tags update`: "This command is deprecated. Please use gcloud dataplex entries instead. Note that aspects - successors of tags - are part of the entry resource and are managed by gcloud dataplex entries command.".
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
 - Deprecated: the Data Catalog deprecations page lists Data Catalog with deprecated date "February 3, 2025" and shutdown date "June 1, 2026", and says "This deprecation applies to Data Catalog metadata search and cataloging features (such as custom entries, entry groups, and tag templates). The Policy Tag Manager service (taxonomies and policy tags), which is used for column-level access control and dynamic data masking in BigQuery, isn't deprecated and continues to be served under the `datacatalog.googleapis.com` API endpoint. The `datacatalog.googleapis.com` API must remain enabled for projects that use BigQuery policy tags."; for metadata search and cataloging it points to Knowledge Catalog (https://docs.cloud.google.com/dataplex/docs/transition-to-dataplex-catalog) (https://docs.cloud.google.com/data-catalog/docs/deprecations, retrieved 2026-11-19). The commands on this page belong to the deprecated metadata search and cataloging features; they are still in the gcloud 593.0.0 help.
-- Corrected from the official docs (runnable form only; the help text above is verbatim): the examples give only the `--entry=ENTRY` placeholder; the SYNOPSIS requires `(--entry=ENTRY : --entry-group=ENTRY_GROUP --location=LOCATION)` and gcloud 593.0.0 rejects the example with "Error parsing [entry]", so the runnable form adds `--entry-group=ENTRY_GROUP --location=us-central1`.
-- Corrected from the official docs (runnable form only; the help text above is verbatim): the examples give only the `TAG` placeholder; the SYNOPSIS requires `(TAG : --entry=ENTRY --entry-group=ENTRY_GROUP --location=LOCATION)` and gcloud 593.0.0 rejects the example with "Error parsing [tag]", so the runnable form adds `--entry=ENTRY --entry-group=ENTRY_GROUP --location=us-central1`.
+- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the examples give only the `--entry=ENTRY` placeholder; the SYNOPSIS requires `(--entry=ENTRY : --entry-group=ENTRY_GROUP --location=LOCATION)` and gcloud 593.0.0 rejects the example with "Error parsing [entry]", so the runnable form adds `--entry-group=ENTRY_GROUP --location=us-central1`.
+- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the examples give only the `TAG` placeholder; the SYNOPSIS requires `(TAG : --entry=ENTRY --entry-group=ENTRY_GROUP --location=LOCATION)` and gcloud 593.0.0 rejects the example with "Error parsing [tag]", so the runnable form adds `--entry=ENTRY --entry-group=ENTRY_GROUP --location=us-central1`.
 - Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Deprecated alpha / beta commands (the 593.0.0 help marks them `(DEPRECATED)` at the start of the DESCRIPTION, which this page leaves out for alpha and beta commands; quoted verbatim): `gcloud beta data-catalog tags create`: "This command is deprecated. Please use gcloud dataplex entries instead. Note that aspects - successors of tags - are part of the entry resource and are managed by gcloud dataplex entries command."; `gcloud beta data-catalog tags delete`: "This command is deprecated. Please use gcloud dataplex entries instead. Note that aspects - successors of tags - are part of the entry resource and are managed by gcloud dataplex entries command."; `gcloud beta data-catalog tags list`: "This command is deprecated. Please use gcloud dataplex entries instead. Note that aspects - successors of tags - are part of the entry resource and are managed by gcloud dataplex entries command."; `gcloud beta data-catalog tags update`: "This command is deprecated. Please use gcloud dataplex entries instead. Note that aspects - successors of tags - are part of the entry resource and are managed by gcloud dataplex entries command."; `gcloud alpha data-catalog tags create`: "This command is deprecated. Please use gcloud dataplex entries instead. Note that aspects - successors of tags - are part of the entry resource and are managed by gcloud dataplex entries command."; `gcloud alpha data-catalog tags delete`: "This command is deprecated. Please use gcloud dataplex entries instead. Note that aspects - successors of tags - are part of the entry resource and are managed by gcloud dataplex entries command."; `gcloud alpha data-catalog tags list`: "This command is deprecated. Please use gcloud dataplex entries instead. Note that aspects - successors of tags - are part of the entry resource and are managed by gcloud dataplex entries command."; `gcloud alpha data-catalog tags update`: "This command is deprecated. Please use gcloud dataplex entries instead. Note that aspects - successors of tags - are part of the entry resource and are managed by gcloud dataplex entries command.". Do not start new work with them; use the command that the quote names, where it names one.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/data-catalog/tags (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
