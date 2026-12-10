@@ -125,79 +125,6 @@ The following table explains the XML for archive restoration in the request body
 | GlacierJobParameters | Container for S3 Glacier storage class job parameters.<br />Do not use this element with a `SELECT` type of request.<br />Type: Container<br />Ancestors: `RestoreRequest` | No |
 | Tier | The data access tier to use when restoring the archive. `Standard` is the default.<br />Type: Enum<br />Valid values: `Expedited` \| `Standard` \| `Bulk`<br />Ancestors: `GlacierJobParameters` | No |
 
-The following XML is the request body for a select query on an archived object:
-
-Adapted (not in the official docs): `AccessControlList` contains `Grant` elements, each holding `Grantee` and `Permission`; the `\n`, `\t` delimiter notations are written as XML character references (`&#10;`, `&#9;`).
-
-```
-<RestoreRequest>
-    <Type>SELECT</Type>
-    <Tier>Expedited</Tier>
-    <Description>Job description</Description>
-    <SelectParameters>
-          <Expression>Select * from Object</Expression>
-          <ExpressionType>SQL</ExpressionType>
-          <InputSerialization>
-              <CSV>
-                  <FileHeaderInfo>IGNORE</FileHeaderInfo>
-                  <RecordDelimiter>&#10;</RecordDelimiter>
-                  <FieldDelimiter>,</FieldDelimiter>
-                  <QuoteCharacter>"</QuoteCharacter>
-                  <QuoteEscapeCharacter>"</QuoteEscapeCharacter>
-                  <Comments>#</Comments>
-              </CSV>
-           </InputSerialization>
-         <OutputSerialization>
-             <CSV>
-                 <QuoteFields>ASNEEDED</QuoteFields>
-                 <RecordDelimiter>&#10;</RecordDelimiter>
-                 <FieldDelimiter>,</FieldDelimiter>
-                 <QuoteCharacter>"</QuoteCharacter>
-                 <QuoteEscapeCharacter>"</QuoteEscapeCharacter>
-             </CSV>                                
-         </OutputSerialization>
-    </SelectParameters>
-    <OutputLocation>
-        <S3>
-	     <BucketName>Name of bucket</BucketName>
-            <Prefix>Key prefix</Prefix>
-	      <CannedACL>Canned ACL string</CannedACL>
-	      <AccessControlList>
-		    <Grant>
-		      <Grantee xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="Grantee Type">
-			 <ID>Grantee identifier</ID>
-			 <URI>Grantee URI</URI>
-                    <DisplayName>Display Name</DisplayName>
-                    <EmailAddress>email</EmailAddress>
-		      </Grantee>
-		      <Permission>Granted permission</Permission>
-		    </Grant>
-	      </AccessControlList>
-	      <Encryption>
-	            <EncryptionType>Encryption type</EncryptionType>
-		     <KMSKeyId>KMS Key ID</KMSKeyId>
-		     <KMSContext>Base64-encoded JSON</KMSContext>
-            </Encryption>
-	     <UserMetadata>
-               <MetadataEntry>
-                   <Name>Key</Name>
-                   <Value>Value</Value>
-               </MetadataEntry>
-            </UserMetadata>
-            <Tagging>
-                <TagSet>
-                    <Tag>
-                        <Key>Tag name</Key>
-                        <Value>Tag value</Value>
-                    </Tag>
-               </TagSet>
-            </Tagging>
-            <StorageClass>Storage class</StorageClass>
-	 </S3>
-    </OutputLocation>
-</RestoreRequest>
-```
-
 The following tables explain the XML for a `SELECT` type of restoration in the request body.
 
 |  Name  |  Description  |  Required  |
@@ -242,7 +169,7 @@ The following tables explain the XML for a `SELECT` type of restoration in the r
 
 |  Name  |  Description  |  Required  |
 | --- | --- | --- |
-| AccessControlList | A list of grants that control access to the staged results. <br />Type: List of Grant containers<br />Ancestors: `S3` | No |
+| AccessControlList | A list of grants that control access to the staged results. <br />Type: Container for Grant<br />Ancestors: `S3` | No |
 | BucketName | The name of the S3 bucket where the select restore results are stored. The bucket must be in the same AWS Region as the bucket that contains the input archive object.<br />Type: String<br />Ancestors: `S3` | Yes |
 | CannedACL | The canned access control list (ACL) to apply to the select restore results.<br />Type: String<br />Valid values: ` private \| public-read \| public-read-write \| aws-exec-read \| authenticated-read \| bucket-owner-read \| bucket-owner-full-control`<br />Ancestors: `S3` | No |
 | Encryption | Contains encryption information for the stored results.<br />Type: Container for Encryption<br />Ancestors: `S3` | No |
@@ -250,23 +177,6 @@ The following tables explain the XML for a `SELECT` type of restoration in the r
 | StorageClass | The class of storage used to store the select request results.<br />Type: String<br />Valid values: `STANDARD` \| `REDUCED_REDUNDANCY` \| `STANDARD_IA` \| `ONEZONE_IA` <br />Ancestors: `S3 ` | No |
 | Tagging | Container for tag information.<br />Type: Tag structure<br />Ancestors: `S3 ` | No |
 | UserMetadata | Contains a list of metadata to store with the select restore results.<br />Type: MetadataEntry structure<br />Ancestors: `S3` | No |
-
-**The Grant container element (in the `AccessControlList` element) contains the following elements.**
-
-|  Name  |  Description  |  Required  |
-| --- | --- | --- |
-| Grantee | The person being granted permissions.<br />Type: Container for Grantee<br />Ancestors: `Grant` | No |
-| Permission | Granted permission.<br />Type: String<br />Ancestors: `Grant` | No |
-
-**The Grantee container element (in the `Grant` element) contains the following elements.**
-
-|  Name  |  Description  |  Required  |
-| --- | --- | --- |
-| DisplayName | The screen name of the grantee.<br />Type: String<br />Ancestors: `Grantee` | No |
-| EmailAddress | The email address of the grantee.<br />Type: String<br />Ancestors: `Grantee` | No |
-| ID | The canonical user ID of the grantee.<br />Type: String<br />Ancestors: `Grantee` | No |
-| xsi:type | The type of the grantee, given as the `xsi:type` attribute of the `Grantee` element (with the `xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"` declaration).<br />Type: String<br />Ancestors: `Grantee` | No |
-| URI | The URI of the grantee group.<br />Type: String<br />Ancestors: `Grantee` | No |
 
 **The `Encryption` container element (in S3) contains the following elements.**
 
@@ -293,8 +203,8 @@ The following tables explain the XML for a `SELECT` type of restoration in the r
 
 |  Name  |  Description  |  Required  |
 | --- | --- | --- |
-| Name | The metadata key.<br />Type: String<br />Ancestors: `MetadataEntry` | No |
-| Value | The metadata value.<br />Type: String<br />Ancestors: `MetadataEntry` | No |
+| Name | The metadata key.<br />Type: String<br />Ancestors: `` | No |
+| Value | The metadata value.<br />Type: String<br />Ancestors: `` | No |
 
 ### Responses
 
@@ -351,86 +261,6 @@ Server: AmazonS3
 
 If a copy of the object is already restored, Amazon S3 returns a `200 OK` response, and updates only the restored copy's expiry time.
 
-#### Query an Archive with a SELECT Request
-
-The following is an example select restore request.
-
-Adapted (not in the official docs): the duplicated `Date:` prefix in the `Date` header was removed; the `\n`, `\t` and `\'` delimiter notations are written as XML character references or the literal single character.
-
-```http
- 1. POST /object-one.csv?restore HTTP/1.1
- 2. Host: examplebucket.s3.amazonaws.com
- 3. Date: Sat, 20 Oct 2012 23:54:05 GMT
- 4. Authorization: {{authorization string}}
- 5. Content-Length: {{content length}}
- 6. 
- 7. <RestoreRequest xmlns="http://s3.amazonaws.com/doc/2006-03-01/">
- 8.   <Type>SELECT</Type>
- 9.   <Tier>Expedited</Tier>
-10.   <Description>this is a description</Description>
-11.   <SelectParameters>
-12.     <InputSerialization>
-13.       <CSV>
-14.         <FileHeaderInfo>IGNORE</FileHeaderInfo>
-15.         <Comments>#</Comments>
-16.         <QuoteEscapeCharacter>"</QuoteEscapeCharacter>
-17.         <RecordDelimiter>&#10;</RecordDelimiter>
-18.         <FieldDelimiter>,</FieldDelimiter>
-19.         <QuoteCharacter>"</QuoteCharacter>
-20.       </CSV>
-21.     </InputSerialization>
-22.     <ExpressionType>SQL</ExpressionType>
-23.     <Expression>select * from object</Expression>
-24.     <OutputSerialization>
-25.       <CSV>
-26.         <QuoteFields>ALWAYS</QuoteFields>
-27.         <QuoteEscapeCharacter>"</QuoteEscapeCharacter>
-28.         <RecordDelimiter>&#10;</RecordDelimiter>
-29.         <FieldDelimiter>&#9;</FieldDelimiter>
-30.         <QuoteCharacter>'</QuoteCharacter>
-31.       </CSV>
-32.     </OutputSerialization>
-33.   </SelectParameters>
-34.   <OutputLocation>
-35.     <S3>
-36.       <BucketName>example-output-bucket</BucketName>
-37.       <Prefix>test-s3</Prefix>
-38.       <AccessControlList>
-39.         <Grant>
-40.           <Grantee xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="AmazonCustomerByEmail">
-41.             <EmailAddress>jane-doe@example.com</EmailAddress>
-42.           </Grantee>
-43.           <Permission>FULL_CONTROL</Permission>
-44.         </Grant>
-45.       </AccessControlList>
-46.       <UserMetadata>
-47.         <MetadataEntry>
-48.           <Name>test</Name>
-49.           <Value>test-value</Value>
-50.         </MetadataEntry>
-51.         <MetadataEntry>
-52.           <Name>other</Name>
-53.           <Value>something else</Value>
-54.         </MetadataEntry>
-55.       </UserMetadata>
-56.       <StorageClass>STANDARD</StorageClass>
-57.     </S3>
-58.   </OutputLocation>
-59. </RestoreRequest>
-```
-
- Amazon S3 returns the following `202 Accepted` response.
-
-```http
-1. HTTP/1.1 202 Accepted
-2. x-amz-id-2: GFihv3y6+kE7KG11GEkQhU7/2/cHR3Yb2fCb2S04nxI423Dqwg2XiQ0B/UZlzYQvPiBlZNRcovw=
-3. x-amz-request-id: 9F341CD3C4BA79E0
-4. x-amz-restore-output-path: js-test-s3/qE8nk5M0XIj-LuZE2HXNw6empQm3znLkHlMWInRYPS-Orl2W0uj6LyYm-neTvm1-btz3wbBxfMhPykd3jkl-lvZE7w42/
-5. Date: Sat, 20 Oct 2012 23:54:05 GMT
-6. Content-Length: 0
-7. Server: AmazonS3
-```
-
 ### More Info
 - [GetBucketLifecycleConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketLifecycleConfiguration.html)
 - [PutBucketLifecycleConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketLifecycleConfiguration.html)
@@ -439,9 +269,12 @@ Adapted (not in the official docs): the duplicated `Date:` prefix in the `Date` 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/developerguide/RESTObjectPOSTrestore.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/developerguide/RESTObjectPOSTrestore.md; retrieved 2026-12-02; guide Document history latest entry 2026-06-15)
-- Caution: the source does not say so, but the "List of SELECT Object Content Error Codes" section of https://docs.aws.amazon.com/AmazonS3/latest/developerguide/ErrorResponses.html (retrieved 2026-12-02) states that "Amazon S3 Select is no longer available to new customers. Existing customers of Amazon S3 Select can continue to use the feature as usual."
-- Corrected from the official docs: the source's request-body example placed `Grantee` and `Permission` directly under `AccessControlList` (the API defines `AccessControlList` as a list of `Grant`, each containing `Grantee` and `Permission`, as the SELECT example in this page also shows) and the source table named the user metadata elements `MetadataKey` / `MetadataEntry` (the API and the SELECT example use `Name` / `Value` inside `MetadataEntry`); both were corrected. The source's `Grantee` example and table used a `<Type>` child element, which the API does not define; the grantee type is the `xsi:type` attribute (as in the SELECT example of this page). The source's XML examples wrote the delimiters as `\n`, `\t` and `\'`, which XML would send as literal backslash sequences; they are written as `&#10;`, `&#9;` and `'`. The `Date: Date:` duplication in the SELECT request header was removed.
-- Corrected from the official docs: the request body example had the mismatched tag `<DisplayNmae>` (now `<DisplayName>`) and an unclosed `<KMSContext>` (now closed with `</KMSContext>`).
+- The source does not say so, but the "List of SELECT Object Content Error Codes" section of https://docs.aws.amazon.com/AmazonS3/latest/developerguide/ErrorResponses.html (retrieved 2026-12-02) states that "Amazon S3 Select is no longer available to new customers. Existing customers of Amazon S3 Select can continue to use the feature as usual."
+- Omitted: the request body for a select query and the sentence that introduces it, because the block has a mismatched tag (`<DisplayNmae>` closed by `</DisplayName>`), an unclosed `<KMSContext>`, and `Grantee` / `Permission` placed directly under `AccessControlList`, while the API reference defines `Grant` as the container of `Grantee` and `Permission` (https://docs.aws.amazon.com/AmazonS3/latest/API/API_Grant.html, retrieved 2026-12-10).
+- Omitted: the table of the `Grantee` container element, because it lists `Permission` as a child of `Grantee` and `Type` as optional, while the API reference defines `Permission` in `Grant` (https://docs.aws.amazon.com/AmazonS3/latest/API/API_Grant.html) and `Type` of `Grantee` as "Required: Yes" (https://docs.aws.amazon.com/AmazonS3/latest/API/API_Grantee.html), both retrieved 2026-12-10.
+- Corrected from the official docs: the source says "MetadataKey"; https://docs.aws.amazon.com/AmazonS3/latest/API/API_MetadataEntry.html (retrieved 2026-12-10) names the key element of `MetadataEntry` `Name`.
+- Corrected from the official docs: the source says "MetadataEntry" for the metadata value element; https://docs.aws.amazon.com/AmazonS3/latest/API/API_MetadataEntry.html (retrieved 2026-12-10) names it `Value`.
+- Omitted: "Query an Archive with a SELECT Request" (the example select restore request, its introduction and its `202 Accepted` response), because the request repeats the header name in its `Date` header (`Date: Date: Sat, 20 Oct 2012 23:54:05 GMT`) and writes the delimiters as `\n`, `\t` and `\'`; a corrected request would need values that the source does not give.
 
 ## Related
 

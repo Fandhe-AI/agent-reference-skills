@@ -13,18 +13,25 @@ This section describes the POST policy. For example signature calculations using
 > [!NOTE]
 > Although the policy document is optional, we highly recommend that you use one in order to control what is allowed in the request. If you make the bucket publicly writable, you have no control at all over which users can write to your bucket.
 
-The following is an example of a POST policy document.
-
-Adapted (not in the official docs): removed the trailing comma after the last condition so the policy is valid JSON.
+Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/developerguide/sigv4-post-example.html
 
 ```json
-1. { "expiration": "2007-12-01T12:00:00.000Z",
-2.   "conditions": [
-3.     {"acl": "public-read" },
-4.     {"bucket": "johnsmith" },
-5.     ["starts-with", "$key", "user/eric/"]
-6.   ]
-7. }
+ 1. { "expiration": "2015-12-30T12:00:00.000Z",
+ 2.   "conditions": [
+ 3.     {"bucket": "sigv4examplebucket"},
+ 4.     ["starts-with", "$key", "user/user1/"],
+ 5.     {"acl": "public-read"},
+ 6.     {"success_action_redirect": "http://sigv4examplebucket.s3.amazonaws.com/successful_upload.html"},
+ 7.     ["starts-with", "$Content-Type", "image/"],
+ 8.     {"x-amz-meta-uuid": "14365123651274"},
+ 9.     {"x-amz-server-side-encryption": "AES256"},
+10.     ["starts-with", "$x-amz-meta-tag", ""],
+11. 
+12.     {"x-amz-credential": "AKIAIOSFODNN7EXAMPLE/20151229/us-east-1/s3/aws4_request"},
+13.     {"x-amz-algorithm": "AWS4-HMAC-SHA256"},
+14.     {"x-amz-date": "20151229T000000Z" }
+15.   ]
+16. }
 ```
 
 The POST policy always contains the `expiration` and `conditions` elements. The example policy uses two condition matching types (exact matching and starts-with matching). The following sections describe these elements.
@@ -103,8 +110,10 @@ Now that you are acquainted with forms and policies, and understand how signing 
 - The "Topics" link list of the source was omitted as a pure link list.
 - The examples intentionally make the uploaded object publicly readable (`public-read` ACL), so anyone can read it; in production keep the object private and grant access with narrower permissions.
 - The access key ID in the examples is the AWS documentation placeholder `AKIAIOSFODNN7EXAMPLE` and the signature values are example values, not real credentials.
-- Corrected from the official docs: the example policy ended its last condition with a trailing comma (invalid JSON), which was removed; the expiration `T12:00:00.000Z` is noon, not midnight, so the text now says noon.
-- Corrected from the official docs: the character-escaping table listed `\$` and `\v`, which are not valid JSON escape sequences (a dollar sign needs no escaping in a JSON string, and JSON has no vertical-tab escape); both rows were removed so the table matches the JSON string escapes.
+- Omitted: the example POST policy document and the sentence that introduces it, because its last condition ends with a trailing comma (`["starts-with", "$key", "user/eric/"],` before `]`), so it is not valid JSON; the source gives no corrected form.
+- Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/developerguide/sigv4-post-example.html (retrieved 2026-12-02): the POST policy of the related page "Example: Browser-based upload using HTTP POST (using AWS Signature Version 4)" is shown in place of the omitted example.
+- Corrected from the official docs: the source says "midnight"; https://docs.aws.amazon.com/AmazonS3/latest/developerguide/sigv4-post-example.html (retrieved 2026-12-02) describes the expiration `2015-12-30T12:00:00.000Z` as "before noon UTC on December 30, 2015", so `T12:00:00.000Z` is noon.
+- Omitted: the `\$` (Dollar symbol) and `\v` (Vertical tab) rows of the character escaping table, because the POST policy is a JSON document and RFC 8259 section 7 (https://www.rfc-editor.org/rfc/rfc8259#section-7, retrieved 2026-12-10) defines no `\$` or `\v` escape in a JSON string.
 
 ## Related
 

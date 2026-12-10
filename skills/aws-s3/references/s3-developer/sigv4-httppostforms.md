@@ -43,6 +43,8 @@ The HTML form declaration has the following three attributes:
 
 This is a form declaration for the bucket `examplebucket`.
 
+Adapted (not in the official docs): the form `action` uses `https://` instead of `http://`.
+
 ```xml
 1. <form action="https://examplebucket.s3.amazonaws.com/" method="post"
 2. 
@@ -84,7 +86,7 @@ Now that you know how to create forms, next you can create a security policy tha
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/developerguide/sigv4-HTTPPOSTForms.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/developerguide/sigv4-HTTPPOSTForms.md; retrieved 2026-12-02; guide Document history latest entry 2026-06-15)
 - The "Topics" link list of the source was omitted as a pure link list.
 - The `acl` form field in the source (including the `public-read` value) makes the uploaded object publicly readable, so anyone can read it; in production keep the object private and grant access with narrower permissions.
-- Adapted for safety: the form `action` URL uses `https://` instead of the source's `http://`.
+- Adapted (not in the official docs): the source says "http://examplebucket.s3.amazonaws.com/"; changed to `https://` in the `action` description and the form declaration so that the upload and its signed form fields are not sent in clear text.
 
 ## Related
 

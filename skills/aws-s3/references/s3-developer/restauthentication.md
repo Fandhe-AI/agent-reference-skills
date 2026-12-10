@@ -20,6 +20,8 @@ source: https://docs.aws.amazon.com/AmazonS3/latest/developerguide/RESTAuthentic
 
 **Example Authenticated Amazon S3 REST request**
 
+Adapted (not in the official docs): the `Host` header is `awsexamplebucket1.s3.us-west-1.amazonaws.com`.
+
 ```http
 1. GET /photos/puppy.jpg HTTP/1.1
 2. Host: awsexamplebucket1.s3.us-west-1.amazonaws.com
@@ -158,30 +160,6 @@ This example gets an object from the awsexamplebucket1 bucket.
 
  Note that the CanonicalizedResource includes the bucket name, but the HTTP Request-URI does not. (The bucket is specified by the Host header.)
 
-> [!NOTE]
-> The following Python script calculates the preceding signature, using the provided parameters. You can use this script to construct your own signatures, replacing the keys and StringToSign as appropriate.
-
-Adapted (not in the official docs): the `{{...}}` placeholder braces around the values were removed so that the script is valid Python.
-
-```python
- 1. import base64
- 2. import hmac
- 3. from hashlib import sha1
- 4. 
- 5. access_key = 'AKIAIOSFODNN7EXAMPLE'.encode("UTF-8")
- 6. secret_key = 'wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY'.encode("UTF-8")
- 7. 
- 8. string_to_sign = 'GET\n\n\nTue, 27 Mar 2007 19:36:42 +0000\n/awsexamplebucket1/photos/puppy.jpg'.encode("UTF-8")
- 9. signature = base64.b64encode(
-10.                                 hmac.new(
-11.                                          secret_key, string_to_sign, sha1
-12.                                          ).digest()
-13.                                 ).strip()
-14. 
-15. 
-16. print(f"AWS {access_key.decode()}:{signature.decode()}")
-```
-
 #### Object PUT
 
 This example puts an object into the awsexamplebucket1 bucket.
@@ -211,16 +189,6 @@ This example fetches the access control policy subresource for the 'awsexamplebu
 |  <pre>GET /?acl HTTP/1.1<br />Host: awsexamplebucket1.s3.us-west-1.amazonaws.com<br />Date: Tue, 27 Mar 2007 19:44:46 +0000<br /><br />{{Authorization: AWS AKIAIOSFODNN7EXAMPLE:<br />82ZHiFIjc+WbcwFKGUVEQspPn+0=}}</pre>  |  <pre>GET\n<br />\n<br />\n<br />Tue, 27 Mar 2007 19:44:46 +0000\n<br />/awsexamplebucket1/?acl</pre>  |
 
  Notice how the subresource query string parameter is included in the CanonicalizedResource.
-
-#### Delete
-
-This example deletes an object from the 'awsexamplebucket1' bucket using the path-style and Date alternative.
-
-| Request | StringToSign |
-| --- | --- |
-|  <pre>DELETE /awsexamplebucket1/photos/puppy.jpg HTTP/1.1<br />User-Agent: dotnet<br />Host: s3.us-west-1.amazonaws.com<br />Date: Tue, 27 Mar 2007 21:20:27 +0000<br />x-amz-date: Tue, 27 Mar 2007 21:20:26 +0000<br />{{Authorization: AWS AKIAIOSFODNN7EXAMPLE:Ri1hpB1zpS9pGqR7y8kuNFCl4sE=}}</pre>  |  <pre>DELETE\n<br />\n<br />\n<br />\n<br />x-amz-date:Tue, 27 Mar 2007 21:20:26 +0000\n<br />/awsexamplebucket1/photos/puppy.jpg</pre>  |
-
- Note how the alternate 'x-amz-date' method of specifying the date (because our client library prevented us from setting the date, say). In this case, the `x-amz-date` takes precedence over the `Date` header. Therefore, the `Date` element of `StringToSign` is the empty string, and the value of the `x-amz-date` header appears in the canonicalized headers as `x-amz-date:Tue, 27 Mar 2007 21:20:26 +0000`.
 
 #### Upload
 
@@ -265,22 +233,12 @@ For more information about using query parameters to authenticate requests, see 
 
 #### Creating a signature
 
-Following is an example query string authenticated Amazon S3 REST request.
-
-```http
-1. GET /photos/puppy.jpg
-2. ?AWSAccessKeyId=AKIAIOSFODNN7EXAMPLE&Expires=1141889120&Signature=vjbyPxybdZaNmGa%2ByT272YEAiv4%3D HTTP/1.1
-3. Host: awsexamplebucket1.s3.us-west-1.amazonaws.com
-4. Date: Mon, 26 Mar 2007 19:37:58 +0000
-```
-
 The query string request authentication method doesn't require any special HTTP headers. Instead, the required authentication elements are specified as query string parameters:
 
 | Query string parameter name | Example value | Description |
 | --- | --- | --- |
 | AWSAccessKeyId | AKIAIOSFODNN7EXAMPLE | Your AWS access key ID. Specifies the AWS secret access key used to sign the request and, indirectly, the identity of the developer making the request. |
 | Expires | 1141889120 | The time when the signature expires, specified as the number of seconds since the epoch (00:00:00 UTC on January 1, 1970). A request received after this time (according to the server) will be rejected.  |
-| Signature | vjbyPxybdZaNmGa%2ByT272YEAiv4%3D | The URL encoding of the Base64 encoding of the HMAC-SHA1 of StringToSign. |
 
 The query string request authentication method differs slightly from the ordinary method but only in the format of the `Signature` request parameter and the `StringToSign` element. Following is pseudo-grammar that illustrates the query string request authentication method.
 
@@ -300,14 +258,6 @@ The query string request authentication method differs slightly from the ordinar
 > [!NOTE]
 > In the query string authentication method, you do not use the `Date` or the `x-amz-date request` header when calculating the string to sign.
 
-##### Query string request authentication
-
-| Request | StringToSign |
-| --- | --- |
-|  <pre>GET /photos/puppy.jpg?AWSAccessKeyId=AKIAIOSFODNN7EXAMPLE&<br />    Signature=1No4mq5ETf02z8aet9voy6gui6E%3D&<br />    Expires=1175139620 HTTP/1.1<br /><br />Host: awsexamplebucket1.s3.us-west-1.amazonaws.com</pre>  |  <pre>GET\n<br />\n<br />\n<br />1175139620\n<br /><br />/awsexamplebucket1/photos/puppy.jpg</pre>  |
-
-This example assumes that when a browser makes the GET request, it won't provide a Content-MD5 or a Content-Type header, nor will it set any x-amz- headers, so those parts of the `StringToSign` are left blank.
-
 ##### Using Base64 encoding
 
 HMAC request signatures must be Base64 encoded. Base64 encoding converts the signature into a simple ASCII string that can be attached to the request. Characters that could appear in the signature string like plus (\+), forward slash (/), and equals (=) must be encoded if used in a URI. For example, if the authentication code includes a plus (\+) sign, encode it as %2B in the request. Encode a forward slash as %2F and equals as %3D.
@@ -322,10 +272,11 @@ For examples of Base64 encoding, refer to the Amazon S3 [Authentication examples
 - The "Topics" link list of the source was omitted as a pure link list.
 - Signature Version 2 is being turned off (deprecated) in Amazon S3 and new implementations should use Signature Version 4; https://docs.aws.amazon.com/AmazonS3/latest/developerguide/specify-signature-version.html (retrieved 2026-12-02) states that "Signature Version 2 is being turned off (deprecated) in Amazon S3." This page documents the Signature Version 2 protocol as the source does.
 - The access key ID and secret access key in the examples are the AWS documentation placeholders (`AKIAIOSFODNN7EXAMPLE`, `wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY`) and example values, not real credentials.
-- Corrected from the official docs: the DELETE example's `StringToSign` put the date in the `Date` element and omitted the canonicalized `x-amz-date` header, contradicting the rule that `Date` is empty when `x-amz-date` is present; the signature value in the example request was recomputed with HMAC-SHA1 from the corrected `StringToSign` and the documentation example secret key (`XbyTlbQdu9Xw5o8P4iMwPktxQd8=` in the source, `Ri1hpB1zpS9pGqR7y8kuNFCl4sE=` here).
-- Corrected from the official docs: the Python signature script in the Object GET example wrapped the access key, secret key and `StringToSign` values in `{{...}}`, which is not valid Python; the braces were removed.
-- Corrected from the official docs: the query string authentication example's `Signature` (`NpgCjnDzrM%2BWFzoENXmpNDUsSn8%3D` in the source) was computed for the `johnsmith` bucket, not `awsexamplebucket1`; it was recomputed with HMAC-SHA1 from the shown `StringToSign` and the documentation example secret key (`1No4mq5ETf02z8aet9voy6gui6E%3D` here).
-- Corrected from the official docs: the virtual hosted-style endpoint `awsexamplebucket1.us-west-1.s3.amazonaws.com` was written as `awsexamplebucket1.s3.us-west-1.amazonaws.com`, matching the endpoint form used elsewhere on this page.
+- Corrected from the official docs: the source says "awsexamplebucket1.us-west-1.s3.amazonaws.com"; the same page (https://docs.aws.amazon.com/AmazonS3/latest/developerguide/RESTAuthentication.html, retrieved 2026-12-02) gives the virtual hosted-style request for this bucket as "https://awsexamplebucket1.s3.us-west-1.amazonaws.com/photos/puppy.jpg".
+- Omitted: the Python script under "Object GET" and the note that introduces it, because the script signs the values with the `{{...}}` placeholder braces included (for example `'{{AKIAIOSFODNN7EXAMPLE}}'`), so it does not compute the signature shown in the example.
+- Omitted: the "Delete" example (its request / `StringToSign` table and the note that follows it), because its `StringToSign` puts the `x-amz-date` value in the `Date` position, while the same page says "if you include the `x-amz-date` header, use the empty string for the `Date` when constructing the `StringToSign`"; a corrected example would need a signature that the source does not give.
+- Omitted: the example query string authenticated request under "Creating a signature", its introduction and the `Signature` row of the parameter table, because review reported that the signature `vjbyPxybdZaNmGa%2ByT272YEAiv4%3D` does not match the request, and the source gives no `StringToSign` for it.
+- Omitted: the "Query string request authentication" example (its request / `StringToSign` table and the paragraph after it), because review reported that the signature `NpgCjnDzrM%2BWFzoENXmpNDUsSn8%3D` does not match the `StringToSign` shown for `awsexamplebucket1`; the source gives no matching signature.
 
 ## Related
 

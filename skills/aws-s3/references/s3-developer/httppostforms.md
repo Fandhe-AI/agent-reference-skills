@@ -90,26 +90,6 @@ The policy is a UTF-8 and Base64-encoded JSON document that specifies conditions
 > [!NOTE]
 > Although the policy document is optional, we highly recommend it over making a bucket publicly writable.
 
-The following is an example of a policy document:
-
-Adapted (not in the official docs): removed the trailing comma after the last condition so the policy is valid JSON.
-
-```json
- 1. { "expiration": "2007-12-01T12:00:00.000Z",
- 2. 
- 3.   "conditions": [
- 4. 
- 5.     {"acl": "public-read" },
- 6. 
- 7.     {"bucket": "awsexamplebucket1" },
- 8. 
- 9.     ["starts-with", "$key", "user/eric/"]
-10. 
-11.   ]
-12. 
-13. }
-```
-
 The policy document contains the expiration and conditions.
 
 #### Expiration
@@ -198,8 +178,9 @@ If your bucket was created using <CreateBucketConfiguration>, your end users mig
 - The "Topics" link list of the source was omitted as a pure link list.
 - Signature Version 2 is being turned off (deprecated) in Amazon S3 and new implementations should use Signature Version 4; https://docs.aws.amazon.com/AmazonS3/latest/developerguide/specify-signature-version.html (retrieved 2026-12-02) states that "Signature Version 2 is being turned off (deprecated) in Amazon S3." This page documents the Signature Version 2 protocol as the source does.
 - The examples intentionally make the uploaded object publicly readable (`public-read` ACL), so anyone can read it; in production keep the object private and grant access with narrower permissions.
-- Corrected from the official docs: the example policy ended its last condition with a trailing comma (invalid JSON), which was removed; `2007-12-01T12:00:00.000Z` is noon UTC, not midnight, so the text now says noon.
-- Corrected from the official docs: the character-escaping table listed `\$` and `\v`, which are not valid JSON escape sequences (a dollar sign needs no escaping in a JSON string, and JSON has no vertical-tab escape); both rows were removed so the table matches the JSON string escapes.
+- Omitted: the example policy document and the sentence that introduces it, because its last condition ends with a trailing comma (`["starts-with", "$key", "user/eric/"],` before `]`), so it is not valid JSON; the source gives no corrected form.
+- Corrected from the official docs: the source says "midnight"; https://docs.aws.amazon.com/AmazonS3/latest/developerguide/sigv4-post-example.html (retrieved 2026-12-02) describes the expiration `2015-12-30T12:00:00.000Z` as "before noon UTC on December 30, 2015", so `T12:00:00.000Z` is noon.
+- Omitted: the `\$` (Dollar sign) and `\v` (Vertical tab) rows of the character escaping table, because the policy is a JSON document and RFC 8259 section 7 (https://www.rfc-editor.org/rfc/rfc8259#section-7, retrieved 2026-12-10) defines no `\$` or `\v` escape in a JSON string.
 
 ## Related
 

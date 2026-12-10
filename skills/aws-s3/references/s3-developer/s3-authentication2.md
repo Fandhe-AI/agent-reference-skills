@@ -38,13 +38,8 @@ For detailed information about REST authentication, see [Signing and authenticat
 
 Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/developerguide/RESTAuthentication.html
 
-```http
-1. GET /photos/puppy.jpg HTTP/1.1
-2. Host: awsexamplebucket1.s3.us-west-1.amazonaws.com
-3. Date: Tue, 27 Mar 2007 19:36:42 +0000
-4. 
-5. {{Authorization: AWS AKIAIOSFODNN7EXAMPLE:
-6. qgk2+6Sv9/oM7G3qLEjTH1a1l1g=}}
+```
+1. Authorization: AWS {{AWSAccessKeyId}}:{{Signature}}
 ```
 
 ### Appendix: Authenticating requests (AWS signature version 2)

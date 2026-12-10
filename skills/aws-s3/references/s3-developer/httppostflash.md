@@ -29,12 +29,6 @@ To override the default, you must upload a publicly readable crossdomain.xml fil
 
 ### Adobe flash considerations
 
- The FileReference API in Adobe Flash adds the `Filename` form field to the POST request. When you build Adobe Flash applications that upload to Amazon S3 by using the FileReference API action, include the following condition in your policy:
-
-```json
-1. ['starts-with', '$Filename', '']
-```
-
 Some versions of the Adobe Flash Player do not properly handle HTTP responses that have an empty body. To configure POST to return a response that does not have an empty body, set `success_action_status` to 201. Amazon S3 will then return an XML document with a 201 status code. For information about the content of the XML document, see [POST Object](https://docs.aws.amazon.com/AmazonS3/latest/API/RESTObjectPOST.html). For information about form fields, see [HTML form fields](https://docs.aws.amazon.com/AmazonS3/latest/developerguide/HTTPPOSTForms.html#HTTPPOSTFormFields).
 
 ## Notes
@@ -42,6 +36,7 @@ Some versions of the Adobe Flash Player do not properly handle HTTP responses th
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/developerguide/HTTPPOSTFlash.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/developerguide/HTTPPOSTFlash.md; retrieved 2026-12-02; guide Document history latest entry 2026-06-15)
 - Signature Version 2 is being turned off (deprecated) in Amazon S3 and new implementations should use Signature Version 4; https://docs.aws.amazon.com/AmazonS3/latest/developerguide/specify-signature-version.html (retrieved 2026-12-02) states that "Signature Version 2 is being turned off (deprecated) in Amazon S3." This page documents the Signature Version 2 protocol as the source does.
 - The sample `crossdomain.xml` intentionally allows access from any domain (`domain="*"`) with `secure="false"` and is publicly readable; in production restrict `domain` to the origins you trust and require HTTPS (`secure="true"`).
+- Omitted: the paragraph about the `Filename` form field that the Adobe Flash FileReference API adds, and the policy condition it introduces, because the source writes the condition with single quotes (`['starts-with', '$Filename', '']`), which is not valid JSON, while the POST policy is a JSON document (https://docs.aws.amazon.com/AmazonS3/latest/developerguide/HTTPPOSTForms.html, retrieved 2026-12-02); the source gives no double-quoted form of this condition.
 
 ## Related
 

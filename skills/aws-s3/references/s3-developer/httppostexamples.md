@@ -42,19 +42,9 @@ This policy requires the following:
 - The x-amz-meta-uuid tag must be set to 14365123651274.
 - The x-amz-meta-tag can contain any value.
 
-The following is a Base64-encoded version of this policy.
-
-Adapted (not in the official docs): Base64 value recomputed from the JSON policy shown above (the source value encoded bucket `johnsmith`).
-
-```
-1. eyAiZXhwaXJhdGlvbiI6ICIyMDA3LTEyLTAxVDEyOjAwOjAwLjAwMFoiLAogICJjb25kaXRpb25zIjogWwogICAgeyJidWNrZXQiOiAiYXdzZXhhbXBsZWJ1Y2tldDEifSwKICAgIFsic3RhcnRzLXdpdGgiLCAiJGtleSIsICJ1c2VyL2VyaWMvIl0sCiAgICB7ImFjbCI6ICJwdWJsaWMtcmVhZCJ9LAogICAgeyJzdWNjZXNzX2FjdGlvbl9yZWRpcmVjdCI6ICJodHRwczovL2F3c2V4YW1wbGVidWNrZXQxLnMzLnVzLXdlc3QtMS5hbWF6b25hd3MuY29tL3N1Y2Nlc3NmdWxfdXBsb2FkLmh0bWwifSwKICAgIFsic3RhcnRzLXdpdGgiLCAiJENvbnRlbnQtVHlwZSIsICJpbWFnZS8iXSwKICAgIHsieC1hbXotbWV0YS11dWlkIjogIjE0MzY1MTIzNjUxMjc0In0sCiAgICBbInN0YXJ0cy13aXRoIiwgIiR4LWFtei1tZXRhLXRhZyIsICIiXQogIF0KfQo=
-```
-
-Using your credentials create a signature, for example `mxsyKNHz0J5E726eXIB4Oc20xW0=` is the signature for the preceding policy document.
-
 The following form supports a POST request to the awsexamplebucket1 bucket that uses this policy.
 
-Adapted (not in the official docs): form `action` host changed from `amzn-s3-demo-bucket` to `awsexamplebucket1` to match the `bucket` condition of the policy.
+Adapted (not in the official docs): the form `action` host is `awsexamplebucket1`, the bucket of the policy.
 
 ```xml
  1. <html>
@@ -81,73 +71,6 @@ Adapted (not in the official docs): form `action` host changed from `amzn-s3-dem
 22.   </form>
 23.   ...
 24. </html>
-```
-
-#### Sample request
-
-This request assumes that the image uploaded is 117,108 bytes; the image data is not included.
-
-Adapted (not in the official docs): Policy and Signature values replaced with the recomputed values.
-
-```http
- 1. POST / HTTP/1.1
- 2. Host: awsexamplebucket1.s3.us-west-1.amazonaws.com
- 3. User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.10) Gecko/20071115 Firefox/2.0.0.10
- 4. Accept: text/xml,application/xml,application/xhtml+xml,text/html;q=0.9,text/plain;q=0.8,image/png,*/*;q=0.5
- 5. Accept-Language: en-us,en;q=0.5
- 6. Accept-Encoding: gzip,deflate
- 7. Accept-Charset: ISO-8859-1,utf-8;q=0.7,*;q=0.7
- 8. Keep-Alive: 300
- 9. Connection: keep-alive
-10. Content-Type: multipart/form-data; boundary=9431149156168
-11. Content-Length: 118698 
-12. 
-13. --9431149156168
-14. Content-Disposition: form-data; name="key"
-15. 
-16. user/eric/MyPicture.jpg
-17. --9431149156168
-18. Content-Disposition: form-data; name="acl"
-19. 
-20. public-read
-21. --9431149156168
-22. Content-Disposition: form-data; name="success_action_redirect"
-23. 
-24. https://awsexamplebucket1.s3.us-west-1.amazonaws.com/successful_upload.html
-25. --9431149156168
-26. Content-Disposition: form-data; name="Content-Type"
-27. 
-28. image/jpeg
-29. --9431149156168
-30. Content-Disposition: form-data; name="x-amz-meta-uuid"
-31. 
-32. 14365123651274
-33. --9431149156168
-34. Content-Disposition: form-data; name="x-amz-meta-tag"
-35. 
-36. Some,Tag,For,Picture
-37. --9431149156168
-38. Content-Disposition: form-data; name="AWSAccessKeyId"
-39. 
-40. AKIAIOSFODNN7EXAMPLE
-41. --9431149156168
-42. Content-Disposition: form-data; name="Policy"
-43. 
-44. eyAiZXhwaXJhdGlvbiI6ICIyMDA3LTEyLTAxVDEyOjAwOjAwLjAwMFoiLAogICJjb25kaXRpb25zIjogWwogICAgeyJidWNrZXQiOiAiYXdzZXhhbXBsZWJ1Y2tldDEifSwKICAgIFsic3RhcnRzLXdpdGgiLCAiJGtleSIsICJ1c2VyL2VyaWMvIl0sCiAgICB7ImFjbCI6ICJwdWJsaWMtcmVhZCJ9LAogICAgeyJzdWNjZXNzX2FjdGlvbl9yZWRpcmVjdCI6ICJodHRwczovL2F3c2V4YW1wbGVidWNrZXQxLnMzLnVzLXdlc3QtMS5hbWF6b25hd3MuY29tL3N1Y2Nlc3NmdWxfdXBsb2FkLmh0bWwifSwKICAgIFsic3RhcnRzLXdpdGgiLCAiJENvbnRlbnQtVHlwZSIsICJpbWFnZS8iXSwKICAgIHsieC1hbXotbWV0YS11dWlkIjogIjE0MzY1MTIzNjUxMjc0In0sCiAgICBbInN0YXJ0cy13aXRoIiwgIiR4LWFtei1tZXRhLXRhZyIsICIiXQogIF0KfQo=
-45. --9431149156168
-46. Content-Disposition: form-data; name="Signature"
-47. 
-48. mxsyKNHz0J5E726eXIB4Oc20xW0=
-49. --9431149156168
-50. Content-Disposition: form-data; name="file"; filename="MyFilename.jpg"
-51. Content-Type: image/jpeg
-52. 
-53. ...file content...
-54. --9431149156168
-55. Content-Disposition: form-data; name="submit"
-56. 
-57. Upload to Amazon S3
-58. --9431149156168--
 ```
 
 #### Sample response
@@ -195,19 +118,9 @@ This policy requires the following:
 - The x-amz-meta-uuid tag must be set to 14365123651274.
 - The x-amz-meta-tag can contain any value.
 
-Following is a Base64-encoded version of this policy.
-
-Adapted (not in the official docs): Base64 value recomputed from the JSON policy shown above (the source value encoded bucket `johnsmith`, redirect URL on `s3.amazonaws.com`); line wrapping removed.
-
-```
-1. eyAiZXhwaXJhdGlvbiI6ICIyMDA3LTEyLTAxVDEyOjAwOjAwLjAwMFoiLAogICJjb25kaXRpb25zIjogWwogICAgeyJidWNrZXQiOiAiYXdzZXhhbXBsZWJ1Y2tldDEifSwKICAgIFsic3RhcnRzLXdpdGgiLCAiJGtleSIsICJ1c2VyL2VyaWMvIl0sCiAgICB7ImFjbCI6ICJwdWJsaWMtcmVhZCJ9LAogICAgeyJzdWNjZXNzX2FjdGlvbl9yZWRpcmVjdCI6ICJodHRwczovL2F3c2V4YW1wbGVidWNrZXQxLnMzLnVzLXdlc3QtMS5hbWF6b25hd3MuY29tL25ld19wb3N0Lmh0bWwifSwKICAgIFsiZXEiLCAiJENvbnRlbnQtVHlwZSIsICJ0ZXh0L2h0bWwiXSwKICAgIHsieC1hbXotbWV0YS11dWlkIjogIjE0MzY1MTIzNjUxMjc0In0sCiAgICBbInN0YXJ0cy13aXRoIiwgIiR4LWFtei1tZXRhLXRhZyIsICIiXQogIF0KfQo=
-```
-
-Using your credentials, create a signature. For example, `AxM5cTWoGGchzmsRV7PfYVQH14g=` is the signature for the preceding policy document.
-
 The following form supports a POST request to the awsexamplebucket1 bucket that uses this policy.
 
-Adapted (not in the official docs): form `action` host changed from `amzn-s3-demo-bucket` to `awsexamplebucket1` to match the `bucket` condition of the policy.
+Adapted (not in the official docs): the form `action` host is `awsexamplebucket1`, the bucket of the policy.
 
 ```xml
  1. <html>
@@ -240,72 +153,6 @@ Adapted (not in the official docs): form `action` host changed from `amzn-s3-dem
 28. </html>
 ```
 
-#### Sample request
-
-This request assumes that the image uploaded is 117,108 bytes; the image data is not included.
-
-Adapted (not in the official docs): first boundary delimiter corrected from one hyphen to two, key corrected from `ser/eric/NewEntry.html` to `user/eric/NewEntry.html` (the policy requires the prefix `user/eric/`), blank line added after the `Policy` part header, Policy and Signature values replaced with the recomputed values.
-
-```http
- 1. POST / HTTP/1.1
- 2. Host: awsexamplebucket1.s3.us-west-1.amazonaws.com
- 3. User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.10) Gecko/20071115 Firefox/2.0.0.10
- 4. Accept: text/xml,application/xml,application/xhtml+xml,text/html;q=0.9,text/plain;q=0.8,image/png,*/*;q=0.5
- 5. Accept-Language: en-us,en;q=0.5
- 6. Accept-Encoding: gzip,deflate
- 7. Accept-Charset: ISO-8859-1,utf-8;q=0.7,*;q=0.7
- 8. Keep-Alive: 300
- 9. Connection: keep-alive
-10. Content-Type: multipart/form-data; boundary=178521717625888
-11. Content-Length: 118635
-12. 
-13. --178521717625888
-14. Content-Disposition: form-data; name="key"
-15. 
-16. user/eric/NewEntry.html
-17. --178521717625888
-18. Content-Disposition: form-data; name="acl"
-19. 
-20. public-read
-21. --178521717625888
-22. Content-Disposition: form-data; name="success_action_redirect"
-23. 
-24. https://awsexamplebucket1.s3.us-west-1.amazonaws.com/new_post.html
-25. --178521717625888
-26. Content-Disposition: form-data; name="Content-Type"
-27. 
-28. text/html
-29. --178521717625888
-30. Content-Disposition: form-data; name="x-amz-meta-uuid"
-31. 
-32. 14365123651274
-33. --178521717625888
-34. Content-Disposition: form-data; name="x-amz-meta-tag"
-35. 
-36. Interesting Post
-37. --178521717625888
-38. Content-Disposition: form-data; name="AWSAccessKeyId"
-39. 
-40. AKIAIOSFODNN7EXAMPLE
-41. --178521717625888
-42. Content-Disposition: form-data; name="Policy"
-43. 
-44. eyAiZXhwaXJhdGlvbiI6ICIyMDA3LTEyLTAxVDEyOjAwOjAwLjAwMFoiLAogICJjb25kaXRpb25zIjogWwogICAgeyJidWNrZXQiOiAiYXdzZXhhbXBsZWJ1Y2tldDEifSwKICAgIFsic3RhcnRzLXdpdGgiLCAiJGtleSIsICJ1c2VyL2VyaWMvIl0sCiAgICB7ImFjbCI6ICJwdWJsaWMtcmVhZCJ9LAogICAgeyJzdWNjZXNzX2FjdGlvbl9yZWRpcmVjdCI6ICJodHRwczovL2F3c2V4YW1wbGVidWNrZXQxLnMzLnVzLXdlc3QtMS5hbWF6b25hd3MuY29tL25ld19wb3N0Lmh0bWwifSwKICAgIFsiZXEiLCAiJENvbnRlbnQtVHlwZSIsICJ0ZXh0L2h0bWwiXSwKICAgIHsieC1hbXotbWV0YS11dWlkIjogIjE0MzY1MTIzNjUxMjc0In0sCiAgICBbInN0YXJ0cy13aXRoIiwgIiR4LWFtei1tZXRhLXRhZyIsICIiXQogIF0KfQo=
-46. --178521717625888
-47. Content-Disposition: form-data; name="Signature"
-48. 
-49. AxM5cTWoGGchzmsRV7PfYVQH14g=
-50. --178521717625888
-51. Content-Disposition: form-data; name="file"
-52. 
-53. ...content goes here...
-54. --178521717625888
-55. Content-Disposition: form-data; name="submit"
-56. 
-57. Upload to Amazon S3
-58. --178521717625888--
-```
-
 #### Sample response
 
 ```http
@@ -326,7 +173,9 @@ Adapted (not in the official docs): first boundary delimiter corrected from one 
 - Signature Version 2 is being turned off (deprecated) in Amazon S3 and new implementations should use Signature Version 4; https://docs.aws.amazon.com/AmazonS3/latest/developerguide/specify-signature-version.html (retrieved 2026-12-02) states that "Signature Version 2 is being turned off (deprecated) in Amazon S3." This page documents the Signature Version 2 protocol as the source does.
 - The examples intentionally make the uploaded object publicly readable (`public-read` ACL), so anyone can read it; in production keep the object private and grant access with narrower permissions.
 - The access key ID in the examples is the AWS documentation placeholder `AKIAIOSFODNN7EXAMPLE` and the signature values are example values, not real credentials.
-- Corrected from the official docs: in the source the Base64 policy decoded to bucket `johnsmith` (with a redirect URL on `s3.amazonaws.com`), the JSON policy named `awsexamplebucket1`, and the forms posted to `amzn-s3-demo-bucket`. The Base64 values, signatures and form `action` hosts were recomputed so that policy, Base64 value, form, request and signature agree. Signatures were computed with HMAC-SHA1 using the AWS documentation example secret key `uV3F3YluFJax1cknvbcGwgjvx4QpvB+leU8dUj2o` (which reproduces the source's original signature for its original Base64 policy). `Content-Length` values were not recomputed because the file content is elided. The source also had a one-hyphen first boundary, the key `ser/eric/NewEntry.html` and a missing blank line after the `Policy` part header in the text area request, which were corrected.
+- Omitted: the Base64-encoded policies of both examples and the sentences that give an example signature for them, because each Base64 value decodes to a policy for the `johnsmith` bucket, not to the JSON policy shown for `awsexamplebucket1`; the source gives no Base64 value or signature for the policies shown.
+- Omitted: the "Sample request" sections of both examples (the introduction and the request), because the requests carry the same mismatched Base64 policy and its signature; the text area request also starts with a one-hyphen boundary (`-178521717625888`) and the key `ser/eric/NewEntry.html`, which the policy's `user/eric/` prefix rejects.
+- Corrected from the official docs: the source says "amzn-s3-demo-bucket"; for the sentence before each form and each form `action`, the same page (https://docs.aws.amazon.com/AmazonS3/latest/developerguide/HTTPPOSTExamples.html, retrieved 2026-12-02) says that the policy "supports uploads to Amazon S3 for the awsexamplebucket1 bucket" and its `bucket` condition is `awsexamplebucket1`.
 
 ## Related
 

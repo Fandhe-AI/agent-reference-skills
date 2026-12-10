@@ -73,6 +73,8 @@ The following example form specifies the preceding POST policy and supports a PO
 > [!NOTE]
 > You must update the bucket name, dates, credential, policy, and signature with valid values for this to successfully upload to S3.
 
+Adapted (not in the official docs): the form `action` uses `https://` instead of `http://`.
+
 ```xml
  1. <html>
  2.   <head>
@@ -115,7 +117,7 @@ The post parameters are case insensitive. For example, you can specify `x-amz-si
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/developerguide/sigv4-post-example.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/developerguide/sigv4-post-example.md; retrieved 2026-12-02; guide Document history latest entry 2026-06-15)
 - The examples intentionally make the uploaded object publicly readable (`public-read` ACL), so anyone can read it; in production keep the object private and grant access with narrower permissions.
 - The access key ID and secret access key in the examples are the AWS documentation placeholders (`AKIAIOSFODNN7EXAMPLE`, `wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY`) and example values, not real credentials.
-- Adapted for safety: the form `action` uses `https://` instead of the source's `http://`, so uploads and signed fields are not sent in clear text. The `success_action_redirect` value stays `http://...` because it is covered by the Base64 policy and signature.
+- Adapted (not in the official docs): the form `action` is `https://sigv4examplebucket.s3.amazonaws.com/` instead of the source's `http://` URL, so that the upload and its signed form fields are not sent in clear text. The `success_action_redirect` value stays `http://` because the POST policy and its signature cover it.
 
 ## Related
 

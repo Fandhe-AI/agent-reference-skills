@@ -177,9 +177,9 @@ The following is a sample `PUT /?lifecycle` request that adds the preceding life
  1. PUT /?lifecycle HTTP/1.1
  2. Host: examplebucket.s3.amazonaws.com 
  3. x-amz-date: Wed, 14 May 2014 02:11:21 GMT
- 4. Content-MD5: Or7bcOqR6tcsifiqQpq1tw==
+ 4. Content-MD5: q6yJDlIkcBaGGfb3QLY69A==
  5. Authorization: {{authorization string}}
- 6. Content-Length: 397
+ 6. Content-Length: 415
  7. 
  8. <LifecycleConfiguration>
  9.   <Rule>
@@ -219,7 +219,7 @@ The following lifecycle configuration specifies two rules, each with one action 
 - The `NoncurrentVersionExpiration` action tells Amazon S3 to expire noncurrent versions of objects with the "logs/" prefix 100 days after the objects become noncurrent.
 - The `NoncurrentVersionTransition` action tells Amazon S3 to transition noncurrent versions of objects with the "documents/" prefix to the storage class 30 days after they become noncurrent.
 
-Adapted (not in the official docs): root element spelled `LifecycleConfiguration`, as the API defines it.
+Adapted (not in the official docs): the root element is `LifecycleConfiguration`.
 
 ```xml
  1. <LifecycleConfiguration>
@@ -243,50 +243,6 @@ Adapted (not in the official docs): root element spelled `LifecycleConfiguration
 19. </LifecycleConfiguration>
 ```
 
-The following is a sample `PUT /?lifecycle` request that adds the preceding lifecycle configuration to the `examplebucket` bucket.
-
-Adapted (not in the official docs): root element spelled `LifecycleConfiguration`; `NoncurrentDays` set to 100 and 30 to match the preceding configuration and its description.
-
-```http
- 1. PUT /?lifecycle HTTP/1.1
- 2. Host: examplebucket.s3.amazonaws.com 
- 3. x-amz-date: Wed, 14 May 2014 02:21:48 GMT
- 4. Content-MD5: ESrx4e3A8NZtZGfymjb09g==
- 5. Authorization: {{authorization string}}
- 6. Content-Length: 565
- 7. 
- 8. <LifecycleConfiguration>
- 9.   <Rule>
-10.     <ID>DeleteAfterBecomingNonCurrent</ID>
-11.     <Prefix>logs/</Prefix>
-12.     <Status>Enabled</Status>
-13.     <NoncurrentVersionExpiration>
-14.       <NoncurrentDays>100</NoncurrentDays>
-15.     </NoncurrentVersionExpiration>
-16.   </Rule>
-17.   <Rule>
-18.     <ID>TransitionSoonAfterBecomingNonCurrent</ID>
-19.     <Prefix>documents/</Prefix>
-20.     <Status>Enabled</Status>
-21.     <NoncurrentVersionTransition>
-22.       <NoncurrentDays>30</NoncurrentDays>
-23.       <StorageClass>GLACIER</StorageClass>
-24.     </NoncurrentVersionTransition>
-25.   </Rule>
-26. </LifecycleConfiguration>
-```
-
-The following is a sample response.
-
-```http
-1. HTTP/1.1 200 OK
-2. x-amz-id-2: aXQ+KbIrmMmoO//3bMdDTw/CnjArwje+J49Hf+j44yRb/VmbIkgIO5A+PT98Cp/6k07hf+LD2mY=
-3. x-amz-request-id: 02D7EC4C10381EB1
-4. Date: Wed, 14 May 2014 02:21:50 GMT
-5. Content-Length: 0
-6. Server: AmazonS3
-```
-
 #### Additional Examples
 
 For more examples of transitioning objects to storage classes such as STANDARD\_IA or ONEZONE\_IA, see [Examples of Lifecycle Configuration](https://docs.aws.amazon.com/AmazonS3/latest/userguide/intro-lifecycle-rules.html#lifecycle-configuration-examples).
@@ -302,9 +258,8 @@ For more examples of transitioning objects to storage classes such as STANDARD\_
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/developerguide/v1-rel-RESTBucketPUTlifecycle.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/developerguide/v1-rel-RESTBucketPUTlifecycle.md; retrieved 2026-12-02; guide Document history latest entry 2026-06-15)
 - Deprecated API: the source states "This version has been deprecated. Existing lifecycle configurations will work. For new lifecycle configurations, use the updated API." and points to `PutBucketLifecycleConfiguration`.
-- Caution: a lifecycle `Expiration` action makes Amazon S3 delete the matching objects, and this operation replaces an existing lifecycle configuration of the bucket; test rules on a non-production bucket first.
-- Corrected from the official docs: Example 2 spells the root element `LifeCycleConfiguration` (the API element is `LifecycleConfiguration`), and its sample request uses `NoncurrentDays` 1 and 0 although the text describes 100 and 30 days; the request now uses 100 and 30.
-- Corrected from the official docs: because the sample request bodies were corrected, the `Content-MD5` and `Content-Length` values of both sample `PUT /?lifecycle` requests were recomputed from the body exactly as shown (lines joined with LF, no trailing newline, two-space indentation); the source values (`q6yJDlIkcBaGGfb3QLY69A==` / 415 and `96rxH9mDqVNKkaZDddgnw==` / 598) did not match the corrected bodies.
+- Corrected from the official docs: Example 2 spells the root element `LifeCycleConfiguration`; Example 1 on the same page (https://docs.aws.amazon.com/AmazonS3/latest/developerguide/v1-rel-RESTBucketPUTlifecycle.html, retrieved 2026-12-02) and the request syntax use `LifecycleConfiguration`.
+- Omitted: the sample `PUT /?lifecycle` request of Example 2, its introduction and its sample response, because the request body sets `NoncurrentDays` to 1 and 0 while the configuration and its description use 100 and 30 days; a corrected request would need `Content-MD5` and `Content-Length` values that the source does not give.
 
 ## Related
 
