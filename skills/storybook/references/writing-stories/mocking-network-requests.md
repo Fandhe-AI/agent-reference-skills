@@ -107,6 +107,7 @@ export const MockedError: Story = {
 
 ## Notes
 
+- Source: https://storybook.js.org/docs/writing-stories/mocking-data-and-modules/mocking-network-requests (storybookjs/storybook tag v11.0.3, `docs/writing-stories/mocking-data-and-modules/mocking-network-requests.mdx`, retrieved 2026-12-10). With CSF 4, register the addon by adding it to `preview.ts` (the official page previously called this "CSF Next"); with CSF 3, use a project-level loader.
 - Handlers defined in `parameters.msw` follow the standard parameters merge order (story > component > global).
 - Compatible with fetch, axios, Apollo Client, URQL, and React Query.
 - Use `delay()` from `msw` to simulate latency or loading states.

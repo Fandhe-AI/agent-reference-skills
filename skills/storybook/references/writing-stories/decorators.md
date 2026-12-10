@@ -67,7 +67,7 @@ export default preview;
 
 ### Using context inside a decorator
 
-The second argument provides story context with `args`, `argTypes`, `globals`, `parameters`, `viewMode`, etc.:
+The second argument provides story context with `args`, `globals`, `hooks`, `parameters`, `viewMode`:
 
 ```typescript
 const preview: Preview = {
@@ -87,7 +87,24 @@ const preview: Preview = {
 };
 ```
 
+### JSX decorators in SolidJS
+
+SolidJS uses fine-grained reactivity. When args or globals change, Storybook re-runs decorators and story functions (similar to React). JSX decorators that re-run can leave duplicate DOM nodes in the canvas. Use `createJSXDecorator` for decorators that return JSX. The decorator runs once per story mount; `context.globals` and `context.args` are reactive stores, so bindings in JSX still update without re-running the decorator. For side effects that should run on every story update (for example, syncing `document.body` when globals change), use `createDecorator` from `storybook-solidjs-vite` instead.
+
+```tsx
+// .storybook/preview.tsx
+import { createJSXDecorator } from 'storybook-solidjs-vite';
+
+export const withLayout = createJSXDecorator((Story, context) => (
+  <main data-theme={context.globals.theme}>
+    <Story />
+  </main>
+));
+```
+
 ## Notes
+
+- Source: https://storybook.js.org/docs/writing-stories/decorators (storybookjs/storybook tag v11.0.3, `docs/writing-stories/decorators.mdx`, retrieved 2026-12-10). v11 adds the SolidJS section above and removes `argTypes` from (and lists `hooks` in) the official story context property list.
 
 - Execution order: global decorators run first (outermost), then component decorators, then story decorators (innermost).
 - Multiple decorators in an array are applied from last to first (outermost-to-innermost left-to-right).
