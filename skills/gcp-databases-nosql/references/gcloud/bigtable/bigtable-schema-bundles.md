@@ -44,8 +44,7 @@ EXAMPLES
             my-schema-bundle --instance=`my-instance` --table=`my-table` \
             --member=`user:222larabrown@gmail.com` \
             --role=`roles/bigtable.admin` \
-            --condition=`expression=request.time < \
-            timestamp("2021-01-01T00:00:00Z"),title=expires_end_of_2020,\
+            --condition=`expression=request.time < timestamp("2021-01-01T00:00:00Z"),title=expires_end_of_2020,\
         description=Expires at midnight on 2020-12-31`
 
     See https://cloud.google.com/iam/docs/managing-policies for details of
@@ -746,8 +745,7 @@ EXAMPLES
             my-schema-bundle --instance=`my-instance` --table=`my-table` \
             --member=`user:222larabrown@gmail.com` \
             --role=`roles/bigtable.admin` \
-            --condition=`expression=request.time < \
-            timestamp("2021-01-01T00:00:00Z"),title=expires_end_of_2020,\
+            --condition=`expression=request.time < timestamp("2021-01-01T00:00:00Z"),title=expires_end_of_2020,\
         description=Expires at midnight on 2020-12-31`
 
     See https://cloud.google.com/iam/docs/managing-policies for details of

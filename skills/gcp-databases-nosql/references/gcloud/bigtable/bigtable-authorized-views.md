@@ -47,8 +47,7 @@ EXAMPLES
             AUTHORIZED_VIEW_ID --instance=`my-instance` --table=`my-table` \
             --member=`user:PRINCIPAL_EMAIL` \
             --role=`roles/bigtable.admin` \
-            --condition=`expression=request.time < \
-            timestamp("2021-01-01T00:00:00Z"),title=expires_end_of_2020,description=Expires at midnight on 2020-12-31` \
+            --condition=`expression=request.time < timestamp("2021-01-01T00:00:00Z"),title=expires_end_of_2020,description=Expires at midnight on 2020-12-31` \
             --project=PROJECT_ID
 
     See https://cloud.google.com/iam/docs/managing-policies for details of
@@ -750,8 +749,7 @@ EXAMPLES
             AUTHORIZED_VIEW_ID --instance=`my-instance` --table=`my-table` \
             --member=`user:PRINCIPAL_EMAIL` \
             --role=`roles/bigtable.admin` \
-            --condition=`expression=request.time < \
-            timestamp("2021-01-01T00:00:00Z"),title=expires_end_of_2020,description=Expires at midnight on 2020-12-31` \
+            --condition=`expression=request.time < timestamp("2021-01-01T00:00:00Z"),title=expires_end_of_2020,description=Expires at midnight on 2020-12-31` \
             --project=PROJECT_ID
 
     See https://cloud.google.com/iam/docs/managing-policies for details of
