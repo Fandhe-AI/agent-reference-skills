@@ -6,7 +6,7 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions/anthosconfigman
 
 ## Signature / Usage
 
-Predefined roles of `anthosconfigmanagement` (role ID, description, included permissions) and, for each permission of this service, the roles that contain it.
+Predefined roles of `anthosconfigmanagement` (role ID, description, included permissions).
 
 ### Roles
 
