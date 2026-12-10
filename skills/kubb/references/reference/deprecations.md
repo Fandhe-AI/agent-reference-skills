@@ -1,6 +1,6 @@
 # Deprecations
 
-The v5 APIs that Kubb v6 removes. All of them still work in v5. Migrate to the replacements before upgrading to v6.
+The v5 APIs that Kubb v6 removes. Most of them still work in v5 and warn only; the helpers that moved from `@kubb/core` to `kubb/kit` (resolver, generator and macro helpers such as `addGenerator`, `setResolver`, `setMacros`, `addMacro`, `createResolver`, `defineResolver`, `defineGenerator`, `toFilePath`, `Resolver`, `assertPluginOption`) already fail with `KUBB_MOVED_TO_KIT` when called from `@kubb/core`, so migrate those now. Migrate the rest to the replacements before upgrading to v6.
 
 ## Signature / Usage
 

@@ -225,6 +225,7 @@ skills/kubb/
 | 各プラグインの kubb.config.ts 設定例、カスタムジェネレーター | examples | [references/examples/README.md](references/examples/README.md) |
 | アーキテクチャ、AST・Resolver・Renderer・Printer 概念の理解 | guides | [references/guides/README.md](references/guides/README.md) |
 | カスタムプラグインの作成・公開、Macro・Resolver のカスタマイズ、barrel files、レシピ | guides | [references/guides/README.md](references/guides/README.md) |
-| v4→v5 マイグレーション、Orval / Hey API / openapi-typescript からの移行、v6 で削除される v5 API（reference の deprecations）、権限・セキュリティ（reference の permissions / security） | guides | [references/guides/README.md](references/guides/README.md) |
+| v4→v5 マイグレーション、Orval / Hey API / openapi-typescript からの移行 | guides | [references/guides/README.md](references/guides/README.md) |
+| v6 で削除される v5 API（deprecations）、Studio runner の権限（permissions）、`security` オプション（security） | reference | [references/reference/README.md](references/reference/README.md) |
 | 典型的な使い方・ワークフローを知りたい | samples | [samples/README.md](samples/README.md) |
 | インストール・CLI コマンド・generate コマンドを実行したい | scripts | [scripts/README.md](scripts/README.md) |

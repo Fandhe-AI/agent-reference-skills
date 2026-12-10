@@ -80,10 +80,10 @@ action は `working-directory`（workspace が hoist する場合は lockfile �
 - pnpm / Yarn / Bun は `PATH` から使う。`packageManager` が pnpm / Yarn を示し `PATH` に無ければ、そのマネージャーに `corepack enable` を実行する（shim は後続 step にも残る）
 - Yarn 2 以降は `nodeLinker: node-modules` が必要（Kubb は Plug'n'Play 経由で plugin を読み込まない）
 - パッケージマネージャーは `PATH` から名前で実行されるため、[Aikido Safe Chain](https://github.com/AikidoSec/safe-chain) のような shim がインストールするパッケージを検査できる。corepack がダウンロードする pnpm / Yarn の release は検査されない
-- インストールが失敗するとコメントがエラーを示す（build 失敗と同じ）。lockfile が無ければ step は失敗し、lockfile のコミットか前の step でのインストールを促す
+- インストールが失敗するとコメントがエラーを示す（build 失敗と同じ）。lockfile が無ければ step は失敗し、lockfile のコミットか、`id-token: write` の無い別 job でのインストールを促す
 
 > [!WARNING]
-> install script は action と同じユーザーで動く。action は `INPUT_*`（`token` / `github-token` など）と `ACTIONS_*` の token / URL 変数を環境から外すが、step の残りの環境（`env:` に設定した `GITHUB_TOKEN` など）は届く。job の `env:` に secret を置かないか、install script が信頼できない場合は前の step でインストールする。
+> install script は action と同じユーザーで動く。action は `INPUT_*`（`token` / `github-token` など）と `ACTIONS_*` の token / URL 変数を環境から外すが、step の残りの環境（`env:` に設定した `GITHUB_TOKEN` など）は届く。job の `env:` に secret を置かない。依存の install script が信頼できない場合は、前の step で同じ job にインストールしても `id-token: write` は守られない（その job のすべての `run` step が ID token を求められる）。action にインストールさせるか、`id-token: write` の無い別 job でインストールする。
 
 ### Build comment
 
