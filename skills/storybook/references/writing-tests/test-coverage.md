@@ -67,6 +67,8 @@ export default defineConfig({
 - Coverage in the Storybook UI is calculated only from written stories, not the entire codebase
 - Cannot isolate coverage for individual stories or groups
 - Coverage is disabled when watch mode is active
+- 11.0: the docs install `@vitest/coverage-v8` and `@vitest/coverage-istanbul` as separate snippets (the v8 provider is the default); the test-runner coverage fallback was replaced by a note that the Vitest addon requires a Vite-based framework (Webpack projects must migrate to Vite first)
+- Source: https://storybook.js.org/docs/writing-tests/test-coverage (Storybook v11.0.3, fetched 2026-12-10).
 
 ## Related
 

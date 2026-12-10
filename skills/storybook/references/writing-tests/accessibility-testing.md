@@ -56,6 +56,9 @@ export const NonA11yStory: Story = {
 
 ## Notes
 
+- 11.0: `parameters.a11y.test` applies to the Vitest addon only (the test-runner is removed in Storybook 11); the Vitest addon requires a Vite-based framework, so Webpack projects must [migrate to Vite](./vitest-addon-migration-guide.md) first
+- Test runs via the CLI or in CI include only a subset of result types (violations and incomplete checks); passes and inapplicable results are limited to at most one node per rule. To include all results, set an `options` object with `resultTypes` in the `a11y` parameter, e.g. `['violations', 'incomplete', 'passes', 'inapplicable']`
+- The code in this page uses CSF 3 object stories; the 11.0.3 official snippets use CSF 4 (`preview.meta()` / `meta.story()`) and carry a warning that CSF 1, 2, and 3 will be removed in a future version of Storybook
 - Recommended workflow: set project-level `test: 'error'`, mark known failures with `test: 'todo'`, fix incrementally
 - For async components (Suspense, React Server Components), enable the feature flag in `.storybook/main.ts`:
   ```typescript
@@ -64,6 +67,7 @@ export const NonA11yStory: Story = {
   }
   ```
   This enables React's `act` utility for proper async rendering before a11y checks execute
+- Source: https://storybook.js.org/docs/writing-tests/accessibility-testing (Storybook v11.0.3, fetched 2026-12-10).
 
 ## Related
 
