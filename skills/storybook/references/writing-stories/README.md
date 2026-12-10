@@ -4,6 +4,9 @@
 |------|-------------|------|
 | Args | Dynamic inputs passed to components as a plain JavaScript object, enabling interactive prop modification via Controls without changing component code. | [args.md](./args.md) |
 | Build Pages with Storybook | Patterns for writing stories for full page-level components that may include connected containers, routing, and external data dependencies. | [build-pages.md](./build-pages.md) |
+| Component Story Format (CSF) | The way to write stories (CSF 4): preview file, meta, stories, story names, custom `render`, non-story exports, subpath imports. | [csf.md](./csf.md) |
+| CSF API | CSF 4 API reference: `defineMain` / `definePreview` / `preview.meta` / `meta.story`, `<Story>.extend` / `.test`, and all annotations. | [csf-api.md](./csf-api.md) |
+| Upgrade to CSF 4 | Automatic (`storybook automigrate csf-factories`) and manual upgrade from CSF 1, 2, or 3 to CSF 4. | [csf-upgrade.md](./csf-upgrade.md) |
 | Decorators | Functions that wrap stories in extra rendering functionality such as markup, context providers, or theme wrappers. | [decorators.md](./decorators.md) |
 | Loaders | Async functions that fetch external data before a story renders, injecting results into the story via the `loaded` render context field. | [loaders.md](./loaders.md) |
 | Mocking Modules | Replaces imported module dependencies (local utilities or npm packages) with controlled test doubles so components can be tested in isolation. | [mocking-modules.md](./mocking-modules.md) |

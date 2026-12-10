@@ -122,4 +122,4 @@ export const PrimarySpanish = composeStory(Primary, meta, { globals: { locale: '
 
 - [Portable Stories — Vitest](./vitest.md)
 - [Portable Stories — Jest](./jest.md)
-- [CSF](../csf.md)
+- [CSF](../../writing-stories/csf.md)
