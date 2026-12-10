@@ -1,5 +1,5 @@
 ---
-source: https://reactnative.dev/docs/0.88/textinput
+source: https://reactnative.dev/docs/0.89/textinput
 ---
 
 # TextInput
@@ -92,7 +92,6 @@ Inherits [View Props](./view.md#options--props).
 | autoComplete | enum (see below) | | | Autocomplete hints so the system can provide autofill. On Android, the system always attempts to offer autofill using heuristics; set `off` to disable. |
 | autoCorrect | bool | `true` | | If `false`, disables auto-correct. |
 | autoFocus | bool | `false` | | If `true`, focuses the input. |
-| blurOnSubmit | bool | true (single-line), false (multiline) | | Deprecated. `submitBehavior` takes its place and overrides it. If `true`, the field blurs when submitted; for multiline fields, `true` means pressing return blurs the field and triggers `onSubmitEditing` instead of inserting a newline. |
 | caretHidden | bool | `false` | | If `true`, caret is hidden. |
 | clearButtonMode | enum('never', 'while-editing', 'unless-editing', 'always') | `never` | iOS | When the clear button appears on the right side. Only for single-line TextInput. |
 | clearTextOnFocus | bool | | iOS | If `true`, clears the text field automatically when editing begins. |
@@ -149,7 +148,7 @@ Inherits [View Props](./view.md#options--props).
 | smartInsertDelete | bool | `true` | iOS | If `false`, iOS does not insert an extra space after a paste or delete one or two spaces after a cut/delete. |
 | spellCheck | bool | inherited from `autoCorrect` | iOS | If `false`, disables spell-check style (red underlines). |
 | submitBehavior | enum('submit', 'blurAndSubmit', 'newline') | | | What happens when return is pressed. Single line: `'newline'` and `undefined` default to `'blurAndSubmit'`. Multiline: `'newline'` adds a newline; `undefined` defaults to `'newline'`. Both: `'submit'` sends a submit event and does not blur; `'blurAndSubmit'` blurs and sends a submit event. |
-| textAlign | enum('left', 'center', 'right') | | | Align the input text. |
+| textAlign | enum('left', 'center', 'right', 'start', 'end') | | | Align the input text. `start` and `end` align the text to the start or end edge based on the layout direction; unlike `left` and `right`, they adapt to right-to-left layouts. |
 | textContentType | enum (see below) | | iOS | Gives the keyboard and system information about the expected semantic meaning of the content. |
 | passwordRules | string | | iOS | With `textContentType` `newPassword`, lets the OS know the minimum requirements of the password so it can generate one that satisfies them. |
 | style | Text style | | | Not all Text styles are supported; an incomplete list of unsupported ones: `borderLeftWidth`, `borderTopWidth`, `borderRightWidth`, `borderBottomWidth`, `borderTopLeftRadius`, `borderTopRightRadius`, `borderBottomRightRadius`, `borderBottomLeftRadius`. |
@@ -161,7 +160,7 @@ Inherits [View Props](./view.md#options--props).
 
 iOS only: `cc-family-name` (iOS 17+), `cc-given-name` (iOS 17+), `cc-middle-name` (iOS 17+), `cc-name` (iOS 17+), `cc-type` (iOS 17+), `nickname`, `organization`, `organization-title`, `url`.
 
-Android only: `gender`, `name-family`, `name-given`, `name-middle`, `name-middle-initial`, `name-prefix`, `name-suffix`, `password`, `password-new`, `postal-address`, `postal-address-country`, `postal-address-extended`, `postal-address-extended-postal-code`, `postal-address-locality`, `postal-address-region`, `sms-otp`, `tel-country-code`, `tel-device`, `tel-national`, `username-new`.
+Android only: `2fa-app-otp`, `email-otp`, `flight-confirmation-code`, `flight-number`, `gift-card-number`, `gift-card-pin`, `gender`, `loyalty-account-number`, `name-family`, `name-given`, `name-middle`, `name-middle-initial`, `name-prefix`, `name-suffix`, `password`, `password-new`, `postal-address`, `postal-address-country`, `postal-address-dependent-locality`, `postal-address-extended`, `postal-address-extended-postal-code`, `postal-address-locality`, `postal-address-region`, `postal-address-unit`, `promo-code`, `sms-otp`, `tel-country-code`, `tel-device`, `tel-national`, `upi-vpa`, `username-new`, `wifi-password`.
 
 `keyboardType` values: cross-platform `default`, `number-pad`, `decimal-pad`, `numeric`, `email-address`, `phone-pad`, `url`; iOS only `ascii-capable`, `numbers-and-punctuation`, `name-phone-pad`, `twitter`, `web-search`; Android only `visible-password`.
 
@@ -196,6 +195,8 @@ isFocused(): boolean;
 - Known issues: react-native#19096 (doesn't support Android's `onKeyPreIme`); react-native#19366 (calling `.focus()` after closing Android's keyboard via back button doesn't bring the keyboard up again); react-native#26799 (doesn't support Android's `secureTextEntry` when `keyboardType="email-address"` or `"phone-pad"`).
 - 0.88: `fontVariationSettings` is now supported on both `<Text>` and `<TextInput>`, on Android and iOS (see the Text Style Props page) ([0.88 release blog](https://reactnative.dev/blog/2026/10/19/react-native-0.88)).
 - This is the React Native core `TextInput` (imported from `react-native`, rendered as a native view). It is distinct from same-named parts in apple-swiftui / apple-uikit, android-compose-components / android-compose-ui, windows-winui-controls, and the web UI libraries ark-ui / chakra-ui / fandhe-frontend.
+- 0.89: `blurOnSubmit` is removed (the 0.89 release blog and docs; `TextInput.flow.d.ts` in react-native 0.89.0 declares only `submitBehavior`). Use `submitBehavior` instead: `blurOnSubmit={false}` becomes `submitBehavior="submit"` and `blurOnSubmit={true}` becomes `submitBehavior="blurAndSubmit"`, as in the 0.89 docs examples.
+- 0.89: `autoComplete` gains the Android-only values `2fa-app-otp`, `email-otp`, `flight-confirmation-code`, `flight-number`, `gift-card-number`, `gift-card-pin`, `loyalty-account-number`, `postal-address-dependent-locality`, `postal-address-unit`, `promo-code`, `upi-vpa` and `wifi-password`; `textAlign` gains `start` and `end`.
 
 ## Related
 

@@ -1,5 +1,5 @@
 ---
-source: https://reactnative.dev/docs/0.88/touchablewithoutfeedback
+source: https://reactnative.dev/docs/0.89/touchablewithoutfeedback
 ---
 
 # TouchableWithoutFeedback
@@ -43,7 +43,7 @@ function MyComponent(props: MyComponentProps) {
 | aria-live | enum(`'assertive'`, `'off'`, `'polite'`) | `'off'` | Android | Element will be updated; describes the types of updates the user can expect. off: do not announce; polite: announce changes; assertive: interrupt ongoing speech to announce. |
 | aria-modal | boolean | false | iOS | Whether VoiceOver should ignore the elements within views that are siblings of the receiver. Has precedence over `accessibilityViewIsModal`. |
 | aria-selected | boolean | | | Whether a selectable element is currently selected or not. |
-| onAccessibilityAction | function | | | Invoked when the user performs the accessibility actions. The only argument is an event containing the name of the action. |
+| onAccessibilityAction | function | | | Invoked when the user performs an accessibility action. The event includes the action name. For the Android `setProgress` action, it may also include the requested numeric value. |
 | accessibilityValue | object: `{min: number, max: number, now: number, text: string}` | | | Current value of a component (textual description, or range information). |
 | aria-valuemax | number | | | Maximum value for range-based components. Has precedence over `max` in `accessibilityValue`. |
 | aria-valuemin | number | | | Minimum value for range-based components. Has precedence over `min` in `accessibilityValue`. |
@@ -74,6 +74,7 @@ function MyComponent(props: MyComponentProps) {
 - It works by cloning its child and applying responder props to it, so any intermediary components must pass those props through to the underlying React Native component.
 - The touch area never extends past the parent view bounds and the Z-index of sibling views always takes precedence if a touch hits two overlapping views.
 - This is a React Native core component (imported from `react-native`, rendered as a native view). It is distinct from same-named UI parts in apple-swiftui / apple-uikit, android-compose-components / android-compose-ui, windows-winui-controls, and the web UI libraries ark-ui / chakra-ui / fandhe-frontend.
+- 0.89: `onAccessibilityAction` receives an event that includes the action name (`event.nativeEvent.actionName`); for the Android `setProgress` action it may also include the requested numeric value (`event.nativeEvent.value`).
 
 ## Related
 

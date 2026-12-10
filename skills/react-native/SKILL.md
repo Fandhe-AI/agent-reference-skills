@@ -1,10 +1,10 @@
 ---
 name: react-native
 description: >
-  React Native (Meta 製クロスプラットフォームネイティブアプリフレームワーク, react-native 0.88 / 0.87) の
+  React Native (Meta 製クロスプラットフォームネイティブアプリフレームワーク, react-native 0.89 / 0.88 / 0.87) の
   リファレンス。View, Text, FlatList, Pressable, TextInput, Animated, StyleSheet, Flexbox, Platform,
   New Architecture (Fabric, TurboModules, Codegen), Hermes, Metro, Fast Refresh, TypeScript,
-  React Native DevTools, Android / iOS 統合、upgrade (Upgrade Helper)・0.84〜0.88 差分。
+  React Native DevTools, Android / iOS 統合、upgrade (Upgrade Helper)・Swift Package Manager (SwiftPM)・useAppState・0.84〜0.89 差分。
 user-invocable: false
 ---
 
@@ -12,9 +12,9 @@ user-invocable: false
 
 ## 対象バージョン
 
-React Native 0.88 docs（`react/react-native-website` の `website/versioned_docs/version-0.88`、commit `a459a29833dd0cdd103ed96b3e58dc78aa94a7f1`、取得日 2026-11-14。サイトリポジトリにリリースタグは無い）。出典 URL は `https://reactnative.dev/docs/0.88/<id>` に pin している（`/docs/next` 相当の root `docs/` は使用しない）。0.87 docs（commit `1ec3a68`）との差分は 14 ファイルのみで、全ページを 0.88 に追従済み。
+React Native 0.89 docs（`react/react-native-website` の `website/versioned_docs/version-0.89`、commit `e67984480ad42b9377d9d0920216ec9e97cc7de3`、取得日 2026-12-10。サイトリポジトリにリリースタグは無い）。出典 URL は `https://reactnative.dev/docs/0.89/<id>` に pin している（`/docs/next` 相当の root `docs/` は使用しない）。0.88 docs（commit `a459a29`）との差分は 38 ファイル（改名 1 件を含む。多くはリンク先の修正）で、全ページを 0.89 に追従済み。0.89 docs の最新 commit は `bb3368ee`（2026-12-09）。
 
-npm の latest は 0.88.1（0.88.0 は 2026-10-15）。0.88 docs は 0.87 から iOS SceneDelegate 対応（`integration-with-existing-apps` 6 節・`linking`・`network`・`release-levels` 等）、`fontVariationSettings`・`backgroundSize` / `backgroundPosition` / `backgroundRepeat`（`experimental_` 接頭辞なし）、`FlatList` の `ListItemComponent`、`InputAccessoryView` 非推奨表示、`LayoutAnimation` の Legacy Architecture 限定の注記が加わった。0.88 のユーザー向け breaking change は無く、[0.88 リリースブログ](https://reactnative.dev/blog/2026/10/19/react-native-0.88)由来の内容は各ページ `## Notes` に `0.88: ...` 形式で記載する。`samples/` と `scripts/` は 0.87 前提の記述（`RN_CORE_BRANCH` 等）を 0.88 に更新済みで、SceneDelegate 前提の samples は未追加。
+npm の latest は 0.89.0（2026-12-09。0.88.2 は 2026-12-07）。0.89 docs は 0.88 から `useAppState` フック・`AppState.isAvailable`・`AccessibilityInfo.isShowBordersEnabled` / `showBordersChanged`・`Text` の `lineBreak` / `wordBreak`・`textAlign` の `start` / `end`・`textDecorationStyle` の `wavy`・`TextInput` `autoComplete` の Android 値追加・`ScrollView` の `contentContainerStyle` と `contentInsetAdjustmentBehavior` の相互作用・DevTools の WebSocket / Frames / Suspense パネルが加わり、`TextInput` `blurOnSubmit`・各 Touchable / `Button` の `hasTVPreferredFocus` が削除され、「Other Debugging Methods」が「Other Debugging Features」（`other-debugging-features`）に改名された。0.89 はユーザー向け breaking change あり（レガシーアーキテクチャ API 削除・`@react-native/assets-registry` 削除・`community-cli-plugin` の `devDependencies` 必須化等）で、[0.89 リリースブログ](https://reactnative.dev/blog/2026/12/09/react-native-0.89)由来の内容（Swift Package Manager の新規プロジェクト既定化・`StatusBar.getVerticalBarEdgeIOS()` / `useVerticalBarEdgeIOS`・`structuredClone` / `DOMException`・Shared Animation Backend の既定有効化・Metro 0.88）は各ページ `## Notes` に `0.89: ...` 形式で、0.88 由来は `0.88: ...` 形式で記載する。公式 docs と react-native 0.89.0 の型定義・ソースが食い違う箇所（`IntersectionObserver` の `scrollMargin` は docs では対応・0.89.0 ソースでは未対応で throw、`AppState.currentState` / `Settings.get` の型）は `Source inconsistency:` として Notes に残した。`samples/` の `blurOnSubmit` は `submitBehavior` に更新済みで、SceneDelegate 前提・SwiftPM 前提の samples は未追加。
 
 ## ディレクトリ構成
 
@@ -55,9 +55,9 @@ skills/react-native/
     debugging-performance/ # DevTools・デバッグ・プロファイル・パフォーマンス・テスト
       README.md
       react-native-devtools.md, debugging.md, performance.md, testing-overview.md, ...
-    versions/              # バージョニング方針・リリース別 (0.84〜0.88) 変更点
+    versions/              # バージョニング方針・リリース別 (0.84〜0.89) 変更点
       README.md
-      versioning-policy.md, react-native-0.88.md, react-native-0.87.md, ...
+      versioning-policy.md, react-native-0.89.md, react-native-0.88.md, ...
     legacy/                # 旧 Native Modules / Native Components・削除済み API
       README.md
       native-modules-intro.md, removed-apis.md, ...
@@ -96,7 +96,7 @@ skills/react-native/
 | 環境構築・既存アプリへの統合・トラブルシュートをしたい | getting-started | [references/getting-started/README.md](references/getting-started/README.md) |
 | Metro / Fast Refresh / Hermes / TypeScript 設定・アップグレードを扱いたい | workflow | [references/workflow/README.md](references/workflow/README.md) |
 | DevTools デバッグ・プロファイル・パフォーマンス改善・テスト方針を知りたい | debugging-performance | [references/debugging-performance/README.md](references/debugging-performance/README.md) |
-| 0.84〜0.88 の変更点・バージョニング方針・リリース状況を確認したい | versions | [references/versions/README.md](references/versions/README.md) |
+| 0.84〜0.89 の変更点・バージョニング方針・リリース状況を確認したい | versions | [references/versions/README.md](references/versions/README.md) |
 | 旧 Native Modules / 削除済み API / Legacy Architecture を確認したい | legacy | [references/legacy/README.md](references/legacy/README.md) |
 | 典型的な使い方を知りたい | samples | [samples/README.md](samples/README.md) |
 | インストール・CLI コマンドを知りたい | scripts | [scripts/README.md](scripts/README.md) |

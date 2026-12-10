@@ -1,5 +1,5 @@
 ---
-source: https://reactnative.dev/docs/0.88/release-levels
+source: https://reactnative.dev/docs/0.89/release-levels
 ---
 
 # Release Levels
@@ -59,7 +59,7 @@ let factory = RCTReactNativeFactory(delegate: delegate, releaseLevel: RCTRelease
 - On iOS, the system ensures that only one release level is active per app instance, and will crash if multiple factories are created with different release levels.
 - 0.88: `RCTReactNativeFactory` also gains SceneDelegate entry points `startReactNativeWithModuleName:inWindow:connectionOptions:` and `startReactNativeWithModuleName:inWindow:initialProperties:connectionOptions:` (additive; the `AppDelegate` path remains supported; single scene only). The release blog does not describe release-level changes.
 - Distinct from iOS native lifecycle details: UIKit and Swift topics belong to the apple-uikit and apple-swift skills.
-- Source: https://reactnative.dev/docs/0.88/release-levels (react-native-website commit a459a29, retrieved 2026-11-14)
+- Source: https://reactnative.dev/docs/0.89/release-levels (react-native-website commit e679844, retrieved 2026-12-10)
 
 ## Related
 

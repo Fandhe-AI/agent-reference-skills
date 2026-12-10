@@ -1,5 +1,5 @@
 ---
-source: https://reactnative.dev/docs/0.88/platformcolor
+source: https://reactnative.dev/docs/0.89/platformcolor
 ---
 
 # PlatformColor

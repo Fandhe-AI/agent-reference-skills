@@ -1,5 +1,5 @@
 ---
-source: https://reactnative.dev/docs/0.88/touchableopacity
+source: https://reactnative.dev/docs/0.89/touchableopacity
 ---
 
 # TouchableOpacity
@@ -59,7 +59,6 @@ Inherits [TouchableWithoutFeedback Props](./touchablewithoutfeedback.md#options-
 | --- | --- | --- | --- |
 | style | View.style | | Style of the view. |
 | activeOpacity | number | | Opacity of the wrapped view when touch is active. Defaults to `0.2`. |
-| hasTVPreferredFocus | bool | iOS | (Apple TV only) TV preferred focus (see documentation for the View component). |
 | nextFocusDown | number | Android | TV next focus down (see documentation for the View component). |
 | nextFocusForward | number | Android | TV next focus forward. |
 | nextFocusLeft | number | Android | TV next focus left. |
@@ -72,6 +71,7 @@ Inherits [TouchableWithoutFeedback Props](./touchablewithoutfeedback.md#options-
 - For a more extensive and future-proof way to handle touch-based input, use the Pressable API.
 - Opacity is controlled by wrapping the children in an `Animated.View`, which is added to the view hierarchy. This can affect layout.
 - This is a React Native core component (imported from `react-native`, rendered as a native view). It is distinct from same-named UI parts in apple-swiftui / apple-uikit, android-compose-components / android-compose-ui, windows-winui-controls, and the web UI libraries ark-ui / chakra-ui / fandhe-frontend.
+- 0.89: the `hasTVPreferredFocus` prop is no longer listed on this page (the 0.89 release blog states the deprecated `View` `hasTVPreferredFocus` prop is removed; react-native 0.89.0 type definitions do not declare it on this component).
 
 ## Related
 

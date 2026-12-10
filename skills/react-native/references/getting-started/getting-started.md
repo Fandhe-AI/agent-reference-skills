@@ -1,5 +1,5 @@
 ---
-source: https://reactnative.dev/docs/0.88/getting-started
+source: https://reactnative.dev/docs/0.89/getting-started
 ---
 
 # Introduction

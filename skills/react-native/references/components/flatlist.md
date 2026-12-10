@@ -1,5 +1,5 @@
 ---
-source: https://reactnative.dev/docs/0.88/flatlist
+source: https://reactnative.dev/docs/0.89/flatlist
 ---
 
 # FlatList
@@ -322,7 +322,7 @@ scrollToOffset(params: {
 - `removeClippedSubviews`: using this property may lead to bugs (missing content) in some circumstances - use at your own risk.
 - 0.88: `ListItemComponent` is documented on the FlatList page (the 0.87 docs page did not list it). TypeScript declarations are added for `FlatList`'s `strictMode` prop (the [0.88 release blog](https://reactnative.dev/blog/2026/10/19/react-native-0.88) states only that the declaration was added).
 - This is a React Native core component (imported from `react-native`, rendered as native views). It is distinct from web virtual-scroll libraries (tanstack-virtual) and Compose Lazy layouts (android-compose-ui LazyColumn), and from same-named UI parts in apple-swiftui / apple-uikit, android-compose-components, windows-winui-controls, and ark-ui / chakra-ui / fandhe-frontend.
-- Source: https://reactnative.dev/docs/0.88/flatlist (react-native-website commit a459a29, retrieved 2026-11-14)
+- Source: https://reactnative.dev/docs/0.89/flatlist (react-native-website commit e679844, retrieved 2026-12-10)
 
 ## Related
 

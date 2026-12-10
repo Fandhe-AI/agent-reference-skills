@@ -1,5 +1,5 @@
 ---
-source: https://reactnative.dev/docs/0.88/settings
+source: https://reactnative.dev/docs/0.89/settings
 ---
 
 # Settings
@@ -9,7 +9,7 @@ A wrapper for `NSUserDefaults`, a persistent key-value store available only on i
 ## Signature / Usage
 
 ```tsx
-const [data, setData] = useState(() => Settings.get('data'));
+const [data, setData] = useState(() => Settings.get<string>('data'));
 
 <Button
   onPress={() => {
@@ -39,6 +39,8 @@ static watchKeys(keys: string | array<string>, callback: () => void): number;
 ## Notes
 
 - `watchKeys()` by design ignores internal `set()` calls and fires the callback only on changes performed outside of React Native code.
+- 0.89: the docs example types the initial read as `Settings.get<string>('data')`.
+- Source inconsistency: the docs signature is `static get(key: string): any;`, but react-native 0.89.0 `types_generated/Libraries/Settings/Settings.d.ts` declares `get<T = unknown>(key: string): T | undefined;` (generic, and `undefined` when the key is unset).
 
 ## Related
 

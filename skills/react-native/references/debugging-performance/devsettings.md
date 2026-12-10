@@ -1,5 +1,5 @@
 ---
-source: https://reactnative.dev/docs/0.88/devsettings
+source: https://reactnative.dev/docs/0.89/devsettings
 ---
 
 # DevSettings

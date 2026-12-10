@@ -1,5 +1,5 @@
 ---
-source: https://reactnative.dev/docs/0.88/images
+source: https://reactnative.dev/docs/0.89/images
 ---
 
 # Images
@@ -127,7 +127,7 @@ RCTSetImageCacheLimits(4*1024*1024, 200*1024*1024);
 - 0.88: iOS SceneDelegate lifecycle support is added (Apple requires the UIScene lifecycle with the iOS 27 SDK); the 0.88 docs call `RCTSetImageCacheLimits` from `scene:willConnectToSession:options:` for UIScene apps. The `Image` JS API is unchanged. See the 0.88 release blog.
 - Deviation from official docs: the background-image snippet uses `require('./background.png')` in place of the official placeholder `source={...}`, which is not valid JSX.
 - The 0.88 release blog lists `RCTUseAssetCatalog` as a 0.88 change although the 0.87 and 0.88 docs pages already document it; confirm that your react-native version supports it before relying on it.
-- Source: https://reactnative.dev/docs/0.88/images (react-native-website commit a459a29, retrieved 2026-11-14)
+- Source: https://reactnative.dev/docs/0.89/images (react-native-website commit e679844, retrieved 2026-12-10)
 
 ## Related
 

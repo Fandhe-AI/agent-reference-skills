@@ -1,5 +1,5 @@
 ---
-source: https://reactnative.dev/docs/0.88/global-console
+source: https://reactnative.dev/docs/0.89/global-console
 ---
 
 # console

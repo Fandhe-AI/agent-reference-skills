@@ -9,7 +9,7 @@
 | DevSettings | The `DevSettings` module exposes methods for customizing settings for developers in development. | [devsettings.md](./devsettings.md) |
 | Optimizing FlatList Configuration | Props and list-item techniques that improve `FlatList` (VirtualizedList) performance. | [optimizing-flatlist-configuration.md](./optimizing-flatlist-configuration.md) |
 | Optimizing JavaScript loading | Techniques to reduce JavaScript parse / load cost: Hermes, lazy-loading, inline `require`, and RAM bundles. | [optimizing-javascript-loading.md](./optimizing-javascript-loading.md) |
-| Other Debugging Methods | Legacy JavaScript debugging methods: Safari Developer Tools (direct JSC debugging) and the removed Remote JavaScript Debugging. | [other-debugging-methods.md](./other-debugging-methods.md) |
+| Other Debugging Features | Additional debugging features plus legacy methods: Performance Monitor overlay and Safari Developer Tools (direct JSC debugging). | [other-debugging-features.md](./other-debugging-features.md) |
 | Performance Overview | Frame-rate fundamentals (JS thread vs UI thread) and common sources of performance problems with suggested fixes. | [performance.md](./performance.md) |
 | Profiling | Analyzing app performance: Android UI profiling with System Tracing in Android Studio Profiler, reading traces, and resolving JS and native UI issues. | [profiling.md](./profiling.md) |
 | React Native DevTools | The built-in debugger for React Native, based on the Chrome DevTools frontend, with Console, Sources, Network, Performance, Memory, React Components and React Profiler panels. | [react-native-devtools.md](./react-native-devtools.md) |

@@ -1,5 +1,5 @@
 ---
-source: https://reactnative.dev/docs/0.88/touchablehighlight
+source: https://reactnative.dev/docs/0.89/touchablehighlight
 ---
 
 # TouchableHighlight
@@ -37,7 +37,6 @@ Inherits [TouchableWithoutFeedback Props](./touchablewithoutfeedback.md#options-
 | ref | ref setter | | A ref setter that will be assigned an element node when mounted. |
 | style | View.style | | Style of the view. |
 | underlayColor | color | | The color of the underlay that will show through when the touch is active. |
-| hasTVPreferredFocus | bool | iOS | (Apple TV only) TV preferred focus (see documentation for the View component). |
 | nextFocusDown | number | Android | TV next focus down (see documentation for the View component). |
 | nextFocusForward | number | Android | TV next focus forward. |
 | nextFocusLeft | number | Android | TV next focus left. |
@@ -51,6 +50,7 @@ Inherits [TouchableWithoutFeedback Props](./touchablewithoutfeedback.md#options-
 - The underlay comes from wrapping the child in a new View, which can affect layout, and sometimes cause unwanted visual artifacts if the backgroundColor of the wrapped view isn't explicitly set to an opaque color.
 - `TouchableHighlight` must have one child (not zero or more than one). To have several child components, wrap them in a View.
 - This is a React Native core component (imported from `react-native`, rendered as a native view). It is distinct from same-named UI parts in apple-swiftui / apple-uikit, android-compose-components / android-compose-ui, windows-winui-controls, and the web UI libraries ark-ui / chakra-ui / fandhe-frontend.
+- 0.89: the `hasTVPreferredFocus` prop is no longer listed on this page (the 0.89 release blog states the deprecated `View` `hasTVPreferredFocus` prop is removed; react-native 0.89.0 type definitions do not declare it on this component).
 
 ## Related
 

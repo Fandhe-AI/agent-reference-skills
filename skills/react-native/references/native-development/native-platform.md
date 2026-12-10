@@ -1,5 +1,5 @@
 ---
-source: https://reactnative.dev/docs/0.88/native-platform
+source: https://reactnative.dev/docs/0.89/native-platform
 ---
 
 # Native Platform

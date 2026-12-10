@@ -1,5 +1,5 @@
 ---
-source: https://reactnative.dev/docs/0.88/view-style-props
+source: https://reactnative.dev/docs/0.89/view-style-props
 ---
 
 # View Style Props
@@ -173,7 +173,7 @@ style={{
 - `boxShadow`, `filter`, `mixBlendMode`, `outlineColor`, `outlineOffset`, `outlineStyle` and `outlineWidth` are only available on the New Architecture. `boxShadow` outset shadows are only supported on Android 9+; inset shadows only on Android 10+. `mixBlendMode` also requires Android 10+. `blur` and `dropShadow` filter functions are only supported on Android 12+.
 - Due to issues with performance and spec compliance, `brightness` and `opacity` are the only two filter functions available on iOS. There are plans to explore some potential workarounds using SwiftUI instead of UIKit for this implementation.
 - 0.88: `backgroundSize`, `backgroundPosition` and `backgroundRepeat` lose their `experimental_` prefix and are now stable (the prefixed names still work); the 0.88 docs page lists only the unprefixed names (the 0.87 page documented the `experimental_background*` names with an experimental warning). The prefixed `experimental_backgroundSize`, `experimental_backgroundPosition` and `experimental_backgroundRepeat` are deprecated in favour of their unprefixed names; the prefixed names still work as aliases.
-- Source: https://reactnative.dev/docs/0.88/view-style-props (react-native-website commit a459a29, retrieved 2026-11-14)
+- Source: https://reactnative.dev/docs/0.89/view-style-props (react-native-website commit e679844, retrieved 2026-12-10)
 
 ## Related
 

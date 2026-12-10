@@ -1,5 +1,5 @@
 ---
-source: https://reactnative.dev/docs/0.88/fabric-native-components-introduction
+source: https://reactnative.dev/docs/0.89/fabric-native-components-introduction
 ---
 
 # Fabric Native Components Introduction

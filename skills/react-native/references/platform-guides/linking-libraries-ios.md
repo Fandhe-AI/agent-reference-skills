@@ -1,5 +1,5 @@
 ---
-source: https://reactnative.dev/docs/0.88/linking-libraries-ios
+source: https://reactnative.dev/docs/0.89/linking-libraries-ios
 ---
 
 # Linking Libraries

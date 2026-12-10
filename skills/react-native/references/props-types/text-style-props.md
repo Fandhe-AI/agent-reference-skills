@@ -1,5 +1,5 @@
 ---
-source: https://reactnative.dev/docs/0.88/text-style-props
+source: https://reactnative.dev/docs/0.89/text-style-props
 ---
 
 # Text Style Props
@@ -55,11 +55,11 @@ Excerpt from the official example (the values come from `useState` hooks driven 
 | `fontVariationSettings` | string or object: `{[axis: string]: number}` | | | Configures variation axes for a variable font. Each axis is identified by a four-character OpenType tag, such as `wght` for weight, `wdth` for width, `opsz` for optical size, or a custom axis supported by the font. Settings can be provided as an object or as a CSS-compatible string. |
 | `letterSpacing` | number | | | Increase or decrease the spacing between characters. By default there is no extra letter spacing. |
 | `lineHeight` | number | | | Controls the vertical spacing between lines of text within a text element. It specifies the distance between the baselines of consecutive lines of text. |
-| `textAlign` | enum(`'auto'`, `'left'`, `'right'`, `'center'`, `'justify'`) | `'auto'` | | On Android, the value 'justify' is only supported on Oreo (8.0) or above (API level >= 26). The value will fall back to `left` on lower Android versions. |
+| `textAlign` | enum(`'auto'`, `'left'`, `'right'`, `'center'`, `'justify'`, `'start'`, `'end'`) | `'auto'` | | The `start` and `end` values align text to the start or end edge based on the layout direction. Unlike `left` and `right`, these values adapt to right-to-left layouts. On Android, the value `justify` is only supported on Oreo (8.0) or above (API level >= 26). The value will fall back to `left` on lower Android versions. |
 | `textAlignVertical` | enum(`'auto'`, `'top'`, `'bottom'`, `'center'`) | `'auto'` | Android | An alias for `verticalAlign` style prop, if you use both properties, `verticalAlign` will take precedence over `textAlignVertical`. |
 | `textDecorationColor` | color | | iOS | |
 | `textDecorationLine` | enum(`'none'`, `'underline'`, `'line-through'`, `'underline line-through'`) | `'none'` | | |
-| `textDecorationStyle` | enum(`'solid'`, `'double'`, `'dotted'`, `'dashed'`) | `'solid'` | iOS | |
+| `textDecorationStyle` | enum(`'solid'`, `'double'`, `'dotted'`, `'dashed'`, `'wavy'`) | `'solid'` | | Specifies the style of the underline or strikethrough decoration. |
 | `textShadowColor` | color | | | |
 | `textShadowOffset` | object: `{width?: number, height?: number}` | | | |
 | `textShadowRadius` | number | | | |
@@ -93,7 +93,8 @@ Further examples (from the 0.88 release blog):
 
 - Adapted from the official docs: the 0.88 docs example sets the `fontVariationSettings` key twice in one style object (object form plus a comment-introduced string form); it is split into separate snippets above because a duplicate key is rejected by TypeScript.
 - Style objects are interpreted by React Native, not by a CSS engine. `Text`'s `style` prop accepts these Text Style Props plus View Style Props (see the Text component page).
-- Source: https://reactnative.dev/docs/0.88/text-style-props (react-native-website commit a459a29, retrieved 2026-11-14)
+- Source: https://reactnative.dev/docs/0.89/text-style-props (react-native-website commit e679844, retrieved 2026-12-10)
+- 0.89: `textAlign` gains `'start'` and `'end'`, and `textDecorationStyle` is no longer iOS-only and gains `'wavy'` (0.89 docs; both unions match react-native 0.89.0 `StyleSheetTypes.d.ts`).
 
 ## Related
 

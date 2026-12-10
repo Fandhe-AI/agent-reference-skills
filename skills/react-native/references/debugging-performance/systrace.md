@@ -1,5 +1,5 @@
 ---
-source: https://reactnative.dev/docs/0.88/systrace
+source: https://reactnative.dev/docs/0.89/systrace
 ---
 
 # Systrace

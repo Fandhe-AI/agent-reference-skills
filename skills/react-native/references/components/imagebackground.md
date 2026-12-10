@@ -1,5 +1,5 @@
 ---
-source: https://reactnative.dev/docs/0.88/imagebackground
+source: https://reactnative.dev/docs/0.89/imagebackground
 ---
 
 # ImageBackground

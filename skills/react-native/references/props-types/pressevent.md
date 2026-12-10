@@ -1,5 +1,5 @@
 ---
-source: https://reactnative.dev/docs/0.88/pressevent
+source: https://reactnative.dev/docs/0.89/pressevent
 ---
 
 # PressEvent Object Type
