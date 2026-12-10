@@ -29,6 +29,7 @@ EXAMPLES
     in region us-central1, run:
 
         $ gcloud dataproc workflow-templates remove-dag-timeout \
+            --project=PROJECT_ID \
             TEMPLATE_ID --region=us-central1"
 
 POSITIONAL ARGUMENTS
