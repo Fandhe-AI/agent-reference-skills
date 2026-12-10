@@ -82,6 +82,7 @@ const nodeTypes = { myNode: MyCustomNode };
 - カスタムノードコンポーネントは `nodeTypes` オブジェクトに登録し、`ReactFlow` の `nodeTypes` プロパティに渡す
 - `nodeTypes` はコンポーネント外で定義するか `useMemo` でメモ化する（再レンダリングによる不要な更新を防ぐため）
 - ジェネリックパラメータ `NodeType` でカスタムデータ型を型安全に指定できる
+- 13.0.0: `data` is narrowed by `type` when `NodeProps` receives a union of node types. Source: https://github.com/xyflow/xyflow/blob/%40xyflow/react%4013.0.3/packages/react/CHANGELOG.md (fetched 2026-12-10)
 
 ## 関連
 

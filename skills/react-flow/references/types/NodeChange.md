@@ -6,14 +6,14 @@ A discriminated union of all possible ways a node can change. Used with the `onN
 
 ```typescript
 type NodeChange<NodeType extends Node = Node> =
-  | NodeDimensionChange
-  | NodePositionChange
-  | NodeSelectionChange
-  | NodeRemoveChange
-  | NodeAddChange<NodeType>
-  | NodeReplaceChange<NodeType>;
+  | DimensionChange
+  | PositionChange
+  | SelectionChange
+  | RemoveChange
+  | AddChange<NodeType>
+  | ReplaceChange<NodeType>;
 
-type NodeDimensionChange = {
+type DimensionChange = {
   id: string;
   type: 'dimensions';
   dimensions?: Dimensions;
@@ -21,7 +21,7 @@ type NodeDimensionChange = {
   setAttributes?: boolean | 'width' | 'height';
 };
 
-type NodePositionChange = {
+type PositionChange = {
   id: string;
   type: 'position';
   position?: XYPosition;
@@ -29,24 +29,24 @@ type NodePositionChange = {
   dragging?: boolean;
 };
 
-type NodeSelectionChange = {
+type SelectionChange = {
   id: string;
   type: 'select';
   selected: boolean;
 };
 
-type NodeRemoveChange = {
+type RemoveChange = {
   id: string;
   type: 'remove';
 };
 
-type NodeAddChange<NodeType extends Node = Node> = {
+type AddChange<NodeType extends Node = Node> = {
   item: NodeType;
   type: 'add';
   index?: number;
 };
 
-type NodeReplaceChange<NodeType extends Node = Node> = {
+type ReplaceChange<NodeType extends Node = Node> = {
   id: string;
   item: NodeType;
   type: 'replace';
@@ -55,7 +55,7 @@ type NodeReplaceChange<NodeType extends Node = Node> = {
 
 ## プロパティ
 
-### NodeDimensionChange (`type: "dimensions"`)
+### DimensionChange (`type: "dimensions"`)
 
 | Name | Type | Description |
 |------|------|-------------|
@@ -65,7 +65,7 @@ type NodeReplaceChange<NodeType extends Node = Node> = {
 | `resizing` | `boolean` | Whether the node is actively being resized |
 | `setAttributes` | `boolean \| "width" \| "height"` | Which dimension attributes to update |
 
-### NodePositionChange (`type: "position"`)
+### PositionChange (`type: "position"`)
 
 | Name | Type | Description |
 |------|------|-------------|
@@ -75,7 +75,7 @@ type NodeReplaceChange<NodeType extends Node = Node> = {
 | `positionAbsolute` | `XYPosition` | New absolute position in the viewport |
 | `dragging` | `boolean` | Whether the node is currently being dragged |
 
-### NodeSelectionChange (`type: "select"`)
+### SelectionChange (`type: "select"`)
 
 | Name | Type | Description |
 |------|------|-------------|
@@ -83,22 +83,23 @@ type NodeReplaceChange<NodeType extends Node = Node> = {
 | `type` | `"select"` | Change type discriminant |
 | `selected` | `boolean` | New selection state |
 
-### NodeRemoveChange (`type: "remove"`)
+### RemoveChange (`type: "remove"`)
 
 | Name | Type | Description |
 |------|------|-------------|
 | `id` | `string` | ID of the node to remove |
 | `type` | `"remove"` | Change type discriminant |
 
-### NodeAddChange (`type: "add"`)
+### AddChange (`type: "add"`)
 
 | Name | Type | Description |
 |------|------|-------------|
+| `id` | `string` | ID of the node being added |
 | `item` | `NodeType` | The node object being added |
 | `type` | `"add"` | Change type discriminant |
 | `index` | `number` | Position in the nodes array to insert |
 
-### NodeReplaceChange (`type: "replace"`)
+### ReplaceChange (`type: "replace"`)
 
 | Name | Type | Description |
 |------|------|-------------|
@@ -110,14 +111,13 @@ type NodeReplaceChange<NodeType extends Node = Node> = {
 
 ```tsx
 import { useCallback } from 'react';
-import { ReactFlow, applyNodeChanges, type Node, type NodeChange } from '@xyflow/react';
+import { ReactFlow, type Node, type OnNodesChange } from '@xyflow/react';
 
 export default function Flow() {
   const [nodes, setNodes] = useState<Node[]>(initialNodes);
 
-  const onNodesChange = useCallback(
-    (changes: NodeChange[]) =>
-      setNodes((nds) => applyNodeChanges(changes, nds)),
+  const onNodesChange: OnNodesChange = useCallback(
+    (changes) => setNodes((nds) => changes.applyTo(nds)),
     [],
   );
 
@@ -128,8 +128,10 @@ export default function Flow() {
 ## 注意点
 
 - `type` プロパティが各バリアントの判別子となる。`switch` 文や型ガードで安全に処理できる
-- `applyNodeChanges` ユーティリティを使用することで、変更配列をノード配列に適用できる
-- `onNodesChange` コールバックには変更の配列が渡される
+- v13: `changes.applyTo(nodes)` で変更をノード配列に適用できる（`applyNodeChanges` は削除）
+- `onNodesChange` コールバックには `NodeChangeset`（変更の iterable）が渡される
+- Migration (v12 → v13): the change types lost their `Node` / `Edge` prefix and are shared by nodes and edges: `NodeDimensionChange` → `DimensionChange`, `NodePositionChange` → `PositionChange`, `NodeSelectionChange` / `EdgeSelectionChange` → `SelectionChange`, `NodeRemoveChange` / `EdgeRemoveChange` → `RemoveChange`, `NodeAddChange` / `EdgeAddChange` → `AddChange`, `NodeReplaceChange` / `EdgeReplaceChange` → `ReplaceChange`. The `NodeChange` / `EdgeChange` unions remain. `onNodesChange` now receives a `NodeChangeset` (see NodeChangeset.md). Source: https://reactflow.dev/learn/troubleshooting/migrate-to-v13 (fetched 2026-12-10), https://reactflow.dev/api-reference/types/node-change (fetched 2026-12-10)
+- In the v13.0.3 source (`packages/system/src/changes/types.ts`) the unions additionally contain `UpdateChange` (`type: 'update'`, `item: Partial<Node>`) and `DataChange` (`type: 'data'`, merged or replaced `data`); the API page lists only the six variants above. Source: https://github.com/xyflow/xyflow/blob/%40xyflow/react%4013.0.3/packages/system/src/changes/types.ts
 
 ## 関連
 

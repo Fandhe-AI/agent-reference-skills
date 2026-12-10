@@ -43,8 +43,7 @@ useReactFlow<
 
 | Method | Signature | Description |
 |--------|-----------|-------------|
-| `getHandleConnections` | `({ type, nodeId, id? }) => HandleConnection[]` | 特定ハンドルへの接続を取得する |
-| `getNodeConnections` | `({ type?, nodeId, handleId? }) => NodeConnection[]` | ノードへの接続を取得する |
+| `getNodeConnections` | `({ type?, nodeId, handleId? }) => NodeConnection[]` | ノードへの接続を取得する（v13 で `getHandleConnections` の後継） |
 | `getNodesBounds` | `(nodes: (string \| Node \| InternalNode)[]) => Rect` | 指定ノード群のバウンディングボックスを返す |
 | `getIntersectingNodes` | `(node: Node \| Rect \| { id: string }, partially?: boolean, nodes?: Node[]) => Node[]` | 交差しているノードを返す |
 | `isNodeIntersecting` | `(node: Node \| Rect \| { id: string }, area: Rect, partially?: boolean) => boolean` | ノードが指定エリアと交差するか判定する |
@@ -60,7 +59,7 @@ useReactFlow<
 | `zoomOut` | `(options?: ViewportHelperFunctionOptions) => Promise<boolean>` | 1/1.2倍ズームアウトする |
 | `zoomTo` | `(zoomLevel: number, options?: ViewportHelperFunctionOptions) => Promise<boolean>` | 指定レベルにズームする |
 | `setCenter` | `(x: number, y: number, options?: ViewportHelperFunctionOptions & { zoom?: number }) => Promise<boolean>` | ビューポートを指定座標に中央揃えする |
-| `fitView` | `(options?: FitViewOptions) => Promise<boolean>` | ノードに合わせてビューをフィットさせる |
+| `fitView` | `(options?: FitViewOptions) => Promise<boolean>` | ノードに合わせてビューをフィットさせる（アニメーションが中断されると `false` で解決、v13） |
 | `fitBounds` | `(bounds: Rect, options?: ViewportHelperFunctionOptions & { padding?: number }) => Promise<boolean>` | 指定矩形にビューをフィットさせる |
 | `screenToFlowPosition` | `(clientPosition: XYPosition, options?: { snapToGrid?: boolean; snapGrid?: SnapGrid }) => XYPosition` | スクリーン座標をフロー座標に変換する |
 | `flowToScreenPosition` | `(flowPosition: XYPosition) => XYPosition` | フロー座標をスクリーン座標に変換する |
@@ -100,9 +99,14 @@ export function NodeCounter() {
 - カスタムノード型・エッジ型のジェネリクス引数に対応
 - `screenToFlowPosition` options: `snapToGrid?: boolean` and `snapGrid?: SnapGrid` (added in @xyflow/react 12.10.2, [xyflow/xyflow#5722](https://github.com/xyflow/xyflow/pull/5722)). Source: https://reactflow.dev/api-reference/types/react-flow-instance (fetched 2026-11-14), https://github.com/xyflow/xyflow/blob/%40xyflow/react%4012.10.2/packages/react/CHANGELOG.md
 - Since @xyflow/react 12.12.1 ([xyflow/xyflow#6090](https://github.com/xyflow/xyflow/pull/6090)): `getIntersectingNodes` and `isNodeIntersecting` respect `nodeOrigin` when a node object is passed instead of `{ id }`. Source: https://github.com/xyflow/xyflow/blob/%40xyflow/react%4012.12.1/packages/react/CHANGELOG.md (fetched 2026-11-14)
+- Migration (v12 → v13): `getHandleConnections` is removed; use `getNodeConnections({ nodeId, type, handleId })` (`id` is renamed to `handleId`, `type` is optional). Source: https://reactflow.dev/learn/troubleshooting/migrate-to-v13 (fetched 2026-12-10), https://github.com/xyflow/xyflow/blob/%40xyflow/react%4013.0.3/packages/react/CHANGELOG.md (fetched 2026-12-10)
+- v13 adds `changeParent(nodeId: string, parentId: string | null): void`, which changes the parent of a node while it keeps its position on screen (no manual coordinate update). Source: https://reactflow.dev/learn/troubleshooting/migrate-to-v13 (fetched 2026-12-10), https://reactflow.dev/api-reference/hooks/use-react-flow (fetched 2026-12-10)
+- Migration (v12 → v13): animated viewport functions (`fitView`, `setCenter`, ...) resolve with `false` when a user interaction or another viewport change interrupts the animation (before, the promise never settled); `true` means the viewport reached its target. Source: https://reactflow.dev/learn/troubleshooting/migrate-to-v13 (fetched 2026-12-10), https://github.com/xyflow/xyflow/blob/%40xyflow/react%4013.0.3/packages/react/CHANGELOG.md (fetched 2026-12-10)
 
 ## 関連
 
+- [useReactFlowStoreApi.md](./useReactFlowStoreApi.md)
+- [useNodesStore.md](./useNodesStore.md)
 - [useStore.md](./useStore.md)
 - [useStoreApi.md](./useStoreApi.md)
 - [useViewport.md](./useViewport.md)

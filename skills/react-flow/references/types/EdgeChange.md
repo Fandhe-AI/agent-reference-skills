@@ -6,29 +6,29 @@ A discriminated union of all possible ways an edge can change. Used with the `on
 
 ```typescript
 type EdgeChange<EdgeType extends Edge = Edge> =
-  | EdgeAddChange<EdgeType>
-  | EdgeRemoveChange
-  | EdgeReplaceChange<EdgeType>
-  | EdgeSelectionChange;
+  | AddChange<EdgeType>
+  | RemoveChange
+  | ReplaceChange<EdgeType>
+  | SelectionChange;
 
-type EdgeAddChange<EdgeType extends Edge = Edge> = {
+type AddChange<EdgeType extends Edge = Edge> = {
   item: EdgeType;
   type: 'add';
   index?: number;
 };
 
-type EdgeRemoveChange = {
+type RemoveChange = {
   id: string;
   type: 'remove';
 };
 
-type EdgeReplaceChange<EdgeType extends Edge = Edge> = {
+type ReplaceChange<EdgeType extends Edge = Edge> = {
   id: string;
   item: EdgeType;
   type: 'replace';
 };
 
-type EdgeSelectionChange = {
+type SelectionChange = {
   id: string;
   type: 'select';
   selected: boolean;
@@ -37,7 +37,7 @@ type EdgeSelectionChange = {
 
 ## プロパティ
 
-### EdgeAddChange (`type: "add"`)
+### AddChange (`type: "add"`)
 
 | Name | Type | Description |
 |------|------|-------------|
@@ -45,14 +45,14 @@ type EdgeSelectionChange = {
 | `type` | `"add"` | Change type discriminant |
 | `index` | `number` | Position in the edges array to insert |
 
-### EdgeRemoveChange (`type: "remove"`)
+### RemoveChange (`type: "remove"`)
 
 | Name | Type | Description |
 |------|------|-------------|
 | `id` | `string` | ID of the edge to remove |
 | `type` | `"remove"` | Change type discriminant |
 
-### EdgeReplaceChange (`type: "replace"`)
+### ReplaceChange (`type: "replace"`)
 
 | Name | Type | Description |
 |------|------|-------------|
@@ -60,7 +60,7 @@ type EdgeSelectionChange = {
 | `item` | `EdgeType` | The replacement edge object |
 | `type` | `"replace"` | Change type discriminant |
 
-### EdgeSelectionChange (`type: "select"`)
+### SelectionChange (`type: "select"`)
 
 | Name | Type | Description |
 |------|------|-------------|
@@ -72,14 +72,13 @@ type EdgeSelectionChange = {
 
 ```tsx
 import { useCallback } from 'react';
-import { ReactFlow, applyEdgeChanges, type Edge, type EdgeChange } from '@xyflow/react';
+import { ReactFlow, type Edge, type OnEdgesChange } from '@xyflow/react';
 
 export default function Flow() {
   const [edges, setEdges] = useState<Edge[]>(initialEdges);
 
-  const onEdgesChange = useCallback(
-    (changes: EdgeChange[]) =>
-      setEdges((eds) => applyEdgeChanges(changes, eds)),
+  const onEdgesChange: OnEdgesChange = useCallback(
+    (changes) => setEdges((eds) => changes.applyTo(eds)),
     [],
   );
 
@@ -90,8 +89,9 @@ export default function Flow() {
 ## 注意点
 
 - `type` プロパティが判別子となる。`switch` 文や型ガードで安全にハンドリングできる
-- `applyEdgeChanges` ユーティリティを使用することで、変更配列をエッジ配列に適用できる
+- v13: `changes.applyTo(edges)` で変更をエッジ配列に適用できる（`applyEdgeChanges` は削除）
 - `NodeChange` と異なり、`EdgeChange` には `dimensions` や `position` 変更は含まれない
+- Migration (v12 → v13): the change variants are the shared `SelectionChange`, `RemoveChange`, `AddChange` and `ReplaceChange` (formerly `Edge*Change`); see NodeChange.md. `onEdgesChange` receives an `EdgeChangeset`. In the v13.0.3 source the union also has `UpdateChange` and `DataChange`. Source: https://reactflow.dev/learn/troubleshooting/migrate-to-v13 (fetched 2026-12-10), https://reactflow.dev/api-reference/types/edge-change (fetched 2026-12-10)
 
 ## 関連
 

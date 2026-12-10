@@ -5,7 +5,7 @@ Union type controlling the color theme of the React Flow diagram.
 ## 型定義
 
 ```typescript
-type ColorMode = 'light' | 'dark' | 'system';
+type ColorMode = 'light' | 'dark';
 ```
 
 ## 値一覧
@@ -14,26 +14,18 @@ type ColorMode = 'light' | 'dark' | 'system';
 |-------|-------------|
 | `'light'` | Light theme |
 | `'dark'` | Dark theme |
-| `'system'` | Respects the user's OS/browser color scheme preference |
 
 ## 使用例
 
 ```tsx
-import { ReactFlow, ColorMode } from '@xyflow/react';
-
-const colorMode: ColorMode = 'system';
-
-<ReactFlow
-  nodes={nodes}
-  edges={edges}
-  colorMode={colorMode}
-/>
+<ReactFlow nodes={nodes} edges={edges} forceColorMode="dark" />
 ```
 
 ## 注意点
 
-- `'system'` を指定すると `prefers-color-scheme` メディアクエリを自動で参照する
+- v13: React Flow はサイトのカラーモードを `data-theme` 属性または上位 DOM の `dark` / `light` クラス名から自動検出する。固定したいときのみ `forceColorMode` を使う
 - CSS カスタムプロパティを使ってテーマをカスタマイズできる
+- Migration (v12 → v13): the `'system'` value and the `colorMode` prop are removed; use `forceColorMode` to force a mode. Source: https://reactflow.dev/learn/troubleshooting/migrate-to-v13 (fetched 2026-12-10), https://reactflow.dev/api-reference/types/color-mode (fetched 2026-12-10)
 
 ## 関連
 

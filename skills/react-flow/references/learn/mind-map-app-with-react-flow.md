@@ -7,7 +7,7 @@ A tutorial demonstrating how to build a fully functional mind map application wi
 The tutorial builds a mind map editor step by step:
 
 - Project scaffolding with **Vite**
-- A **Zustand** store (`createWithEqualityFn`) holding `nodes`, `edges`, and change handlers (`applyNodeChanges`)
+- A **Zustand** store (`createWithEqualityFn`) holding `nodes`, `edges`, and change handlers (`changes.applyTo`)
 - Custom `mindmap` node type with an editable label and a connection `Handle`
 - Custom edge rendered with `BaseEdge` and `getStraightPath()`
 - Dynamic child-node creation on drag-release using `onConnectStart` / `onConnectEnd`
@@ -26,16 +26,17 @@ const useStore = createWithEqualityFn<RFState>((set, get) => ({
   }],
   edges: [],
   onNodesChange: (changes) => {
-    set({ nodes: applyNodeChanges(changes, get().nodes) });
+    set({ nodes: changes.applyTo(get().nodes) });
   },
 }));
 ```
 
 ## 注意点
 
-- State management relies on `useStore()` / `useStoreApi()` (Zustand) rather than React Flow's built-in `useNodesState` / `useEdgesState`, to share state across custom node/edge components
+- State management relies on the app's own Zustand `useStore()` (not React Flow's removed `useStore`) rather than React Flow's built-in `useNodesState` / `useEdgesState`, to share state across custom node/edge components
 - New child nodes are created when a connection line is dropped on empty canvas (`onConnectEnd`), not when it is dropped on an existing node
 - `NodeOrigin` affects where a node is positioned relative to its `position` coordinate — important for radial/tree-like mind map layouts
+- Migration (v12 → v13): the tutorial store applies changes with `changes.applyTo(get().nodes)` / `changes.applyTo(get().edges)`. Source: https://reactflow.dev/learn/tutorials/mind-map-app-with-react-flow (fetched 2026-12-10)
 
 ## 関連
 

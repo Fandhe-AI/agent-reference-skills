@@ -57,7 +57,7 @@ const Flow = () => {
 
 ## Dark Mode
 
-組み込みの `colorMode` prop を使ってライト・ダーク・システムの3つのカラーモードを切り替える。
+`forceColorMode` prop でカラーモードを固定する（v13。既定ではサイトの `data-theme` / `dark` / `light` クラスを自動検出する）。
 
 ### コード例
 
@@ -73,7 +73,7 @@ const ColorModeFlow = () => {
     <ReactFlow
       nodes={nodes}
       edges={edges}
-      colorMode={colorMode}
+      forceColorMode={colorMode}
       fitView
     >
       <Panel position="top-right">
@@ -90,9 +90,9 @@ const ColorModeFlow = () => {
 
 ### ポイント
 
-- `colorMode` prop に `'dark'`/`'light'`/`'system'` を渡すだけで切り替えできる
+- `forceColorMode` prop に `'dark'` / `'light'` を渡すと固定できる（公式ページの例には `'system'` の選択肢もあるが、`ColorMode` 型は `'light' | 'dark'` のみ）
 - `useState<ColorMode>()` で現在のカラーモードを管理する
-- `'system'` オプションはユーザーの OS レベルのカラースキーム設定を自動的に反映する
+- 公式の例は `ColorMode` 型で状態を管理し `<option value="system">` も持つが、v13.0.3 の型では `forceColorMode` に `'system'` は渡せない（未指定ならサイト / OS に追従）
 
 ---
 

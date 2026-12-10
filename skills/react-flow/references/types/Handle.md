@@ -1,5 +1,7 @@
 # Handle
 
+> **Renamed in v13**: この型は `HandleBounds` に改名された（`<Handle />` コンポーネントとの衝突回避）。v12 までの記述としてこのページを残す。
+
 Type representing the attributes of a connection handle on a node, including its position, dimensions, and connection type.
 
 ## 型定義
@@ -33,17 +35,12 @@ type Handle = {
 ## 使用例
 
 ```tsx
-import { useReactFlow } from '@xyflow/react';
+import { useConnection } from '@xyflow/react';
 
-function NodeInfo({ nodeId }: { nodeId: string }) {
-  const { getHandleConnections } = useReactFlow();
+function ConnectionOrigin() {
+  const fromHandle = useConnection((c) => c.fromHandle);
 
-  const connections = getHandleConnections({
-    type: 'source',
-    nodeId,
-  });
-
-  return <div>Connections: {connections.length}</div>;
+  return <div>{fromHandle ? `${fromHandle.nodeId} (${fromHandle.type})` : 'no connection'}</div>;
 }
 ```
 
@@ -52,8 +49,11 @@ function NodeInfo({ nodeId }: { nodeId: string }) {
 - `x`, `y` はノード内の相対座標（ページ座標ではない）
 - `type: 'source'` は接続の始点、`type: 'target'` は終点を表す
 - このデータ型は `<Handle />` コンポーネントとは別物（コンポーネントの設定型ではなく、内部データの型）
+- Migration (v12 → v13): renamed to `HandleBounds`; it affects code that typed `fromHandle` / `toHandle` of `ConnectionState`. See HandleBounds.md. Source: https://reactflow.dev/learn/troubleshooting/migrate-to-v13 (fetched 2026-12-10), https://reactflow.dev/api-reference/types/handle-bounds (fetched 2026-12-10)
+- The previous example called `getHandleConnections`, which is removed in v13 and is unrelated to this type; it is replaced by a minimal `useConnection` example written for this skill (not from the official docs).
 
 ## 関連
 
+- [HandleBounds](./HandleBounds.md)
 - [Position](./Position.md)
 - [ReactFlowInstance](./ReactFlowInstance.md)

@@ -6,8 +6,6 @@
 import { useState, useCallback } from 'react';
 import {
   ReactFlow,
-  applyEdgeChanges,
-  applyNodeChanges,
   addEdge,
   Background,
   Controls,
@@ -26,12 +24,12 @@ export default function App() {
   const [edges, setEdges] = useState(initialEdges);
 
   const onNodesChange = useCallback(
-    (changes) => setNodes((prev) => applyNodeChanges(changes, prev)),
+    (changes) => setNodes((prev) => changes.applyTo(prev)),
     [],
   );
 
   const onEdgesChange = useCallback(
-    (changes) => setEdges((prev) => applyEdgeChanges(changes, prev)),
+    (changes) => setEdges((prev) => changes.applyTo(prev)),
     [],
   );
 
@@ -60,7 +58,7 @@ export default function App() {
 
 ## Notes
 
-- `applyNodeChanges` / `applyEdgeChanges` はドラッグ・選択・削除など各種変更を配列に適用するユーティリティ
+- `changes.applyTo()` はドラッグ・選択・削除など各種変更を配列に適用する（v13: `onNodesChange` / `onEdgesChange` が受け取る changeset のメソッド。`applyNodeChanges` / `applyEdgeChanges` は削除）
 - `addEdge` はハンドル間の接続を既存エッジ配列に追加する
 - `useCallback` の依存配列を空にすることで不要な再生成を防止する
 - `fitView` を付与すると初回レンダー時にすべてのノードが表示範囲に収まる

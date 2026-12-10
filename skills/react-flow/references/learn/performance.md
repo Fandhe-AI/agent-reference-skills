@@ -57,8 +57,10 @@ const MyDiagram = () => {
 ```tsx
 // Causes re-renders on every drag/pan/zoom
 const SelectedNodeIds = () => {
-  const nodes = useStore((state) => state.nodes);
-  const selectedNodeIds = nodes.filter((node) => node.selected).map((node) => node.id);
+  const nodeLookup = useNodesStore((state) => state.nodeLookup);
+  const selectedNodeIds = Object.values(nodeLookup)
+    .filter((node) => node.selected)
+    .map((node) => node.id);
 
   return (
     <div>
@@ -74,7 +76,7 @@ const SelectedNodeIds = () => {
 
 ```tsx
 const SelectedNodeIds = () => {
-  const selectedNodeIds = useStore((state) => state.selectedNodeIds);
+  const selectedNodeIds = useAppStore((state) => state.selectedNodeIds);
 
   return (
     <div>
@@ -108,6 +110,7 @@ const handleNodeClick = (targetNode) => {
 - Subscribing to the full `nodes` or `edges` array in a component will cause re-renders during all drag, pan, and zoom operations
 - The `hidden` property is a lightweight alternative to removing nodes from the array; use it for collapsible subtrees
 - Reduce CSS complexity (shadows, animations, gradients) when the node count is high
+- Migration (v12 → v13): `useStore` of React Flow is replaced by `useNodesStore`; the optimized example reads a derived field from your own store (`useAppStore`). The official inefficient example calls `Object.values()` on `nodeLookup`, which is a `Map`; use `nodeLookup.values()` (iterable) in real code. Source: https://reactflow.dev/learn/advanced-use/performance (fetched 2026-12-10)
 
 ## 関連
 

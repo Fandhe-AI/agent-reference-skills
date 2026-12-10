@@ -9,8 +9,8 @@ useNodeConnections(options?: {
   id?: string;
   handleType?: 'source' | 'target';
   handleId?: string;
-  onConnect?: (connections: HandleConnection[]) => void;
-  onDisconnect?: (connections: HandleConnection[]) => void;
+  onConnect?: (connections: NodeConnection[]) => void;
+  onDisconnect?: (connections: NodeConnection[]) => void;
 }): NodeConnection[]
 ```
 
@@ -21,8 +21,8 @@ useNodeConnections(options?: {
 | `id` | `string` | ノード ID（カスタムノードコンポーネント内では自動設定） |
 | `handleType` | `'source' \| 'target'` | 監視するハンドルの種類 |
 | `handleId` | `string` | 特定ハンドル ID でフィルタリング（同種ハンドルが複数ある場合に使用） |
-| `onConnect` | `(connections: HandleConnection[]) => void` | 接続確立時のコールバック |
-| `onDisconnect` | `(connections: HandleConnection[]) => void` | 接続削除時のコールバック |
+| `onConnect` | `(connections: NodeConnection[]) => void` | 接続確立時のコールバック |
+| `onDisconnect` | `(connections: NodeConnection[]) => void` | 接続削除時のコールバック |
 
 ## Returns
 
@@ -50,7 +50,8 @@ export default function MyNode() {
 - 接続が変化するたびに再レンダリングが発生する
 - カスタムノードコンポーネント内で使用する場合、`id` は `NodeIdContext` から自動設定される
 - 同種ハンドルが1つだけの場合は `handleId` の指定は不要
-- `useHandleConnections` の後継フック
+- `useHandleConnections`（v13 で削除）の後継フック。`handleId` は `handleType` を指定したときのみ使える（`UseNodeConnectionsParams`）
+- Source: https://reactflow.dev/api-reference/hooks/use-node-connections (fetched 2026-12-10); callback types verified against `UseNodeConnectionsParams` in the v13.0.3 source (`packages/system/src/types/general.ts`).
 
 ## 関連
 

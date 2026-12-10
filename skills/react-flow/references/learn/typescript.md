@@ -35,8 +35,6 @@ import { useState, useCallback } from 'react';
 import {
   ReactFlow,
   addEdge,
-  applyNodeChanges,
-  applyEdgeChanges,
   type Node,
   type Edge,
   type OnConnect,
@@ -56,12 +54,12 @@ function Flow() {
   const [edges, setEdges] = useState<Edge[]>(initialEdges);
 
   const onNodesChange: OnNodesChange = useCallback(
-    (changes) => setNodes((nds) => applyNodeChanges(changes, nds)),
+    (changes) => setNodes((nds) => changes.applyTo(nds)),
     [setNodes],
   );
 
   const onEdgesChange: OnEdgesChange = useCallback(
-    (changes) => setEdges((eds) => applyEdgeChanges(changes, eds)),
+    (changes) => setEdges((eds) => changes.applyTo(eds)),
     [setEdges],
   );
 
@@ -155,6 +153,7 @@ const numberNodes = nodes.filter(isNumberNode);
 - When defining custom node data types separately, use `type` aliases — `interface` does not work due to TypeScript's structural typing constraints
 - Pass the union `AppNode` / `AppEdge` types to `useReactFlow<AppNode, AppEdge>()` and callbacks to get correct type inference throughout
 - `BuiltInNode` and `BuiltInEdge` cover the default node/edge types; include them in union types to preserve built-in functionality
+- Migration (v12 → v13): `OnNodesChange` / `OnEdgesChange` receive a `NodeChangeset` / `EdgeChangeset`; use `changes.applyTo(...)` instead of `applyNodeChanges` / `applyEdgeChanges`. Source: https://reactflow.dev/learn/advanced-use/typescript (fetched 2026-12-10), https://reactflow.dev/learn/troubleshooting/migrate-to-v13 (fetched 2026-12-10)
 
 ## 関連
 

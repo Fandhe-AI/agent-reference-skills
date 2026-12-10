@@ -35,11 +35,13 @@ const edges = useEdges<CustomEdgeType>();
 
 ## 注意点
 
-- **パフォーマンス警告**: エッジが少しでも変化するたびに再レンダリングが発生する。エッジの数だけ知りたいなど特定のスライスのみ必要な場合は `useStore` の利用を検討する
+- **パフォーマンス警告**: エッジが少しでも変化するたびに再レンダリングが発生する。エッジの数だけ知りたいなど特定のスライスのみ必要な場合は `useEdgesStore`（v13、v12 は `useStore`）や、単一エッジなら `useEdge` の利用を検討する
 - `<ReactFlow>` または `<ReactFlowProvider>` の子コンポーネント内でのみ使用可能
 
 ## 関連
 
 - [useNodes.md](./useNodes.md)
 - [useEdgesState.md](./useEdgesState.md)
+- [useEdgesStore.md](./useEdgesStore.md)
+- [useEdge.md](./useEdge.md)
 - [useStore.md](./useStore.md)
