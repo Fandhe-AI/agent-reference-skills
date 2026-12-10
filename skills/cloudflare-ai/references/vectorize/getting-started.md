@@ -132,7 +132,7 @@ npx wrangler vectorize info tutorial-index
 - The earlier source text mentioned a `"vectorise"` key; the page now says the binding matches the `VECTORIZE` binding in your Worker configuration (config key `vectorize`).
 - Vectorize V2 requires wrangler 3.71.0 or later.
 - Wrangler flags: see cloudflare-wrangler (commands/vectorize.md).
-- `cf` CLI variant: `cf init vectorize-tutorial` (generates `cloudflare.config.ts`, installs dependencies, generates binding types), `cf auth login`, `cf vectorize create --name tutorial-index --index-config-dimensions 32 --index-config-metric euclidean`, `cf vectorize metadata-indexes create tutorial-index --property-name url --index-type string`, `cf vectorize metadata-indexes list --index-name tutorial-index`, `cf vectorize info tutorial-index`, and the binding `VECTORIZE: bindings.vectorize({ name: "tutorial-index" })` in `cloudflare.config.ts`. Source: https://developers.cloudflare.com/vectorize/get-started/intro/ (cloudflare-docs production e254aca, retrieved 2026-12-10).
+- `cf` CLI variant: `cf init vectorize-tutorial` (generates `cloudflare.config.ts`, installs dependencies, generates binding types), `cf auth login`, `cf vectorize create --name tutorial-index --index-config-dimensions 32 --index-config-metric euclidean`, `cf vectorize metadata-indexes create tutorial-index --property-name url --index-type string`, `cf vectorize metadata-indexes list --index-name tutorial-index`, `cf vectorize info tutorial-index`, and the binding `VECTORIZE: bindings.vectorize({ name: "tutorial-index", dev: { remote: true } })` in `cloudflare.config.ts`. Source: https://developers.cloudflare.com/vectorize/get-started/intro/ (cloudflare-docs production e254aca, retrieved 2026-12-10).
 
 ## Related
 
