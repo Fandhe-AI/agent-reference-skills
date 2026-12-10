@@ -52,7 +52,9 @@ r.cleanup();
 |--------|-----------|-------------|
 | `startRendering` | `() => void` | Begin the render loop (no-op if running) |
 | `stopRendering` | `() => void` | Stop scheduling frames without changing play/pause/stop state; useful when the canvas is not visible |
-| `drawFrame` | `() => void` | Advance and draw a single frame; usually not needed manually |
+| `drawFrame` | `() => void` | Advance and draw a single frame; usually not needed manually. With `enableSettling`, also resumes a settled instance |
+| `isSettled` | getter (`boolean`) | `true` while `enableSettling` has stopped advancing and drawing because every playing state machine has nothing left to animate; `pause()` and `stopRendering()` do not set it |
+| `inkbleed` | getter/setter (`boolean`) | Experimental, `@rive-app/webgl2` only. Whether inkbleed antialiasing is in effect; setting redraws the current frame. Can only be turned on if constructed with `enableInkbleed: true` (otherwise a one-time console warning and the getter stays `false`); also `false` when the renderer cannot use it, e.g. `useOffscreenRenderer: true` |
 | `resolveAnimationFrame` | `() => void` | Not on `Rive`. On the low-level `RiveCanvas` (`@rive-app/canvas-advanced` / `@rive-app/webgl2-advanced`), call after drawing when running your own `requestAnimationFrame` loop |
 
 ### Data / state accessors
@@ -141,7 +143,8 @@ Set `enablePerfMarks: true` in the constructor to emit `performance.mark` / `per
 - `on()` is not deprecated, but subscribing with `EventType.RiveEvent`, `EventType.StateChange` or `EventType.Loop` is (one-time console warning). `off()` never warns. `removeAllRiveEventListeners(type?)` removes all listeners for a type, or all types.
 - `reset()` recreates instances from scratch; any bound ViewModelInstance must be rebound afterward.
 - Always call `cleanup()` when removing a Rive component to prevent WASM memory leaks.
-- Source: https://rive.app/docs/runtimes/web/rive-parameters.md (fetched 2026-11-14)
+- `isSettled` and `inkbleed` getters verified against `@rive-app/webgl2` 2.59.0 `rive.d.ts`.
+- Source: https://rive.app/docs/runtimes/web/rive-parameters.md (fetched 2026-12-10)
 
 ## Related
 

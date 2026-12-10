@@ -10,6 +10,7 @@ Protocols are the structured categories of scripts that tell the Editor what you
 | [Layout](./protocol-layout-scripts.md) | Programmatic control over Layout component measurement/sizing |
 | [Converter](./protocol-converter-scripts.md) | Custom data-binding value converters |
 | [Path Effect](./protocol-path-effect-scripts.md) | Custom path geometry effects |
+| [Transition](./protocol-transition-scripts.md) | Custom visual change between the outgoing and incoming child of a Transition |
 | [Transition Condition](./protocol-transition-condition-scripts.md) | Custom state machine transition conditions |
 | [Listener Action](./protocol-listener-action-scripts.md) | Custom side effects when a state machine listener fires |
 | [Test](./protocol-test-scripts.md) | Unit test Util Scripts |

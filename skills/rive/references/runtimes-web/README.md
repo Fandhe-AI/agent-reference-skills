@@ -5,7 +5,7 @@
 | Artboards (Web) | Selecting which artboard to render at runtime. | [artboards.md](./artboards.md) |
 | Audio | Playing audio from Rive animations in the web runtime. | [audio.md](./audio.md) |
 | Caching a Rive File | Load a `.riv` file once and reuse it across multiple `Rive` instances instead of re-fetching per instance. | [caching-a-rive-file.md](./caching-a-rive-file.md) |
-| Canvas vs WebGL2 | Choosing between `@rive-app/webgl2` and `@rive-app/canvas` (and their `-lite` / `-single` variants), with guidance on performance and package size. | [canvas-vs-webgl.md](./canvas-vs-webgl.md) |
+| Canvas vs WebGL2 | Choosing between `@rive-app/webgl2` and `@rive-app/canvas` (and their `-lite` / `-single` variants), with guidance on performance and package size; also covers the `inkbleed`, `enableSettling` and `deferDecoding` options. | [canvas-vs-webgl.md](./canvas-vs-webgl.md) |
 | Data Binding | Connect JavaScript code to animated properties through View Models and View Model Instances (VMI). | [data-binding.md](./data-binding.md) |
 | Events | Subscribe to Rive runtime lifecycle events and Rive-defined custom events from animations and state machines. | [events.md](./events.md) |
 | Web Runtime FAQ | Common issues and answers for the web runtime. | [faq.md](./faq.md) |
