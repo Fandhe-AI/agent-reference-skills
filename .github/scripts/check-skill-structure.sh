@@ -53,8 +53,11 @@ for skill_md in skills/*/SKILL.md; do
 
   # name / description は全リポ共通の必須キー。user-invocable は util / reference が
   # 要求していたもので、統一版では全リポ必須へ引き上げる（未対応リポは fail が期待動作）。
+  # `grep -q` は一致した時点で終了するため、`printf | grep -q` だと bash の printf が
+  # 行ごとに write する残りの行で EPIPE になり、pipefail で一致を不一致と誤判定する。
+  # here-string で渡して早期終了する読み手をパイプに置かない。
   for key in name description user-invocable; do
-    if ! printf '%s\n' "${fm}" | grep -qE "^${key}:"; then
+    if ! grep -qE "^${key}:" <<< "${fm}"; then
       err "${skill_md}: frontmatter に '${key}:' が無い"
     fi
   done
@@ -67,7 +70,7 @@ for skill_md in skills/*/SKILL.md; do
   # (例: `user-invocable: true # CLI から利用可`) ため、クォートで始まらない値に限り
   # 空白 + '#' 以降を除去してから前後空白を trim して判定する (クォートで始まる値は
   # true / false と一致せずどのみち不正判定になるため、コメント除去の対象外でよい)。
-  if printf '%s\n' "${fm}" | grep -qE '^user-invocable:'; then
+  if grep -qE '^user-invocable:' <<< "${fm}"; then
     # 値の検証は `head -n 1` で最初の 1 件しか見ないため、キーが重複していると
     # 2 個目以降の不正値 (例: 1 個目 true・2 個目 yes) が素通りし、重複キーを後勝ちで
     # 解釈する消費側では不正値が有効になる。先に出現回数を数え、1 件超はエラーにする
