@@ -162,6 +162,13 @@ export default {
 | `issues` | issue 参照の入力 |
 | `issuesBody` | クローズする issue がある場合の body |
 
+issue 関連のステップは [`references-empty`](./rules.md) ルールに従う（v21.3.0）:
+
+- `never`: `issues` のみ質問され、スキップできない。`isIssueAffected` と `issuesBody` は省かれる。回答はパーサーが認識する参照（設定済みの issue prefix 付き）が必要で、`fix #123` はパス、`fix 123` はルール違反のまま
+- `always`: issue 関連のステップはすべて省かれる
+
+`body-empty` が `always` のときは `breakingBody` と `issuesBody` も省かれる。
+
 ### type の enum 設定
 
 各 type に対して以下のプロパティを設定可能:
@@ -171,3 +178,7 @@ export default {
 | `description` | type の説明文 |
 | `title` | type のタイトル |
 | `emoji` | type に対応する絵文字 |
+
+## Notes
+
+- Source: https://commitlint.js.org/reference/prompt (docs of v21.3.0, retrieved 2026-12-10). The `references-empty` / `body-empty` behaviour of the steps was added in v21.3.0 (`feat(cz-commitlint): follow references-empty in the footer prompt`, #5128).

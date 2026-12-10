@@ -12,7 +12,7 @@ user-invocable: false
 commitlint 公式ドキュメントの全 API・ガイドを網羅したスキル。
 ユーザーのタスクに応じて適切な README.md を読み、そこから個別ファイルへ辿ること。
 
-対象 commitlint v21.2.3（Node.js >= 22.12.0 / git >= 2.13.2、v21.0.0 で最小 Node v22・入力表示形式変更）。
+対象 commitlint v21.3.0（タグ v21.3.0、docs 取得 2026-12-10。Node.js >= 22.12.0 / git >= 2.13.2、v21.0.0 で最小 Node v22・入力表示形式変更）。v21.3.0 で `header-breaking-change` ルール（config-conventional で有効）・`scope-enum` の `scopesByType`・`--path`・prompt-cli `--config`・pre-commit framework 連携を追加。
 
 ## ディレクトリ構成
 

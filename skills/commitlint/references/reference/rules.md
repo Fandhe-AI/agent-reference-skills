@@ -52,7 +52,7 @@ commitlint の全ルール一覧。各ルールは `[Level, Applicable, Value]` 
 
 ### body-max-line-length
 
-- **条件**: body の各行が指定値以下の文字数であること（URL を含む行は除外）
+- **条件**: body の各行が指定値以下の文字数であること（URL を含む行、およびメールアドレス付きトレーラーの行は除外）
 - **Applicable**: `always`
 - **デフォルト値**: `Infinity`
 
@@ -65,6 +65,13 @@ commitlint の全ルール一覧。各ルールは `[Level, Applicable, Value]` 
 ---
 
 ## header ルール
+
+### header-breaking-change
+
+- **条件**: header が `BREAKING CHANGE:` または `BREAKING-CHANGE:` で始まること
+- **Applicable**: `never`
+
+> **注意**: `BREAKING CHANGE:` は footer に置くか、type の後に `!` を付ける（例: `feat!: drop node 18`）。v21.3.0 で追加され、`@commitlint/config-conventional` では `[2, "never"]` で有効。
 
 ### header-case
 
@@ -166,6 +173,7 @@ export default {
 ### scope-delimiter-style
 
 - **条件**: scope 内の全デリミタが指定値と一致すること
+- **デリミタの定義**: Unicode の文字・結合文字・数字・`_`・`-` 以外の文字で始まる区切り。デリミタ記号に続く結合文字はデリミタ側に含まれ、`❤️` のような絵文字が保持される。`1️⃣` のような keycap シーケンスは scope の内容として扱う
 - **Applicable**: `always`
 - **デフォルト値**: `["/", "\\", ","]`
 
@@ -173,6 +181,7 @@ export default {
 
 - **条件**: scope が空であること
 - **Applicable**: `never`
+- **補足**: `never` が既定。`always`（scope を空にすることを要求）では、明示的な空の括弧 `feat(): subject` / `feat()!: subject` も違反として報告される（v21.3.0。メッセージ: `scope must be empty, remove the empty "()"`）
 
 ### scope-enum
 
@@ -195,12 +204,16 @@ export default {
 // オブジェクト形式で scope とデリミタを指定
 {
   scopes: ["foo", "bar"],
-  delimiters: ["/"]
+  delimiters: ["/"],
+  scopesByType: {
+    build: ["npm", "webpack"]
+  }
 }
 ```
 
 - `scopes`: 許可する scope 値のリスト
 - `delimiters`: scope を分割するデリミタ（デフォルト: `["/", "\\", ","]`）
+- `scopesByType`: type ごとの scope 値リスト（任意、v21.3.0）。リストを持つ type のコミットは `scopes` ではなくそのリストで検査され、他の type は `scopes` を使う。空配列はその type の制限を解除する。`never` の場合もその type では `scopes` の代わりに type 別リストが使われる（`scopesByType: { build: ["npm"] }` なら `build(core)` は `core` が `scopes` にあってもパスする）
 
 > **注意**: `scope-case`, `scope-enum`, `scope-delimiter-style` を併用する場合は、同じ `delimiters` 設定を使用すること。そうしないと scope のパースが不整合になる可能性がある。
 
@@ -277,7 +290,7 @@ export default {
 
 ### footer-max-line-length
 
-- **条件**: footer の各行が指定値以下の文字数であること
+- **条件**: footer の各行が指定値以下の文字数であること（URL を含む行、およびメールアドレス付きトレーラーの行は除外）
 - **Applicable**: `always`
 - **デフォルト値**: `Infinity`
 
@@ -307,6 +320,7 @@ export default {
 - **条件**: メッセージに指定値が含まれること
 - **Applicable**: `always`
 - **デフォルト値**: `'Signed-off-by:'`
+- **補足**: sign-off はメッセージ最後の段落（トレーラーブロック）に置く必要がある。後続に `Co-authored-by:` など他のトレーラーが続いてもよい
 
 ### trailer-exists
 

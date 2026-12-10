@@ -57,6 +57,7 @@ commitlint --print-config
 | `-t, --to` | string | Upper end of the commit range to lint; applies if edit=false |
 | `-l, --last` | boolean | Just analyze the last commit; applies if edit=false |
 | `--from-last-tag` | boolean | Use the last tag as the lower end of the commit range to lint; applies if edit=false and from is not set |
+| `--path` | array | Limit commit range to commits affecting the specified path(s); applies if edit=false |
 | `--git-log-args` | string | Additional git log arguments as space separated string, example `'--first-parent --cherry-pick'` |
 
 ## Other Options
@@ -101,3 +102,22 @@ commitlint --print-config json
 # Pass additional git log arguments
 commitlint --from HEAD~5 --to HEAD --git-log-args "--first-parent"
 ```
+
+## Filter commits by path
+
+Pass `--path` to limit linting to commits that touch one or more paths. Paths are resolved relative to `--cwd`, and `--path` switches commitlint to reading from Git history even when `--from` and `--to` are omitted.
+
+```bash
+# Lint commits in a range affecting a single package
+npx commitlint --from main --to HEAD --path packages/a
+
+# Repeat --path to match multiple paths
+npx commitlint --from main --path packages/a --path packages/b
+
+# Lint commits for a package using its local config
+npx commitlint --cwd packages/a --path .
+```
+
+## Notes
+
+- Source: https://commitlint.js.org/reference/cli (docs of v21.3.0, retrieved 2026-12-10). `--path` was added in v21.3.0; confirmed in `@commitlint/cli/src/cli.ts` (option `path`, type array).
