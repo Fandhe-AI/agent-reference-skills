@@ -66,6 +66,24 @@ RUN g++ -o /binary source.cpp
 $ DOCKER_BUILDKIT=1 docker build --no-cache -f Dockerfile --target stage2 .
 ```
 
+### Use the target stage in a shared base
+
+The built-in `TARGETSTAGE` argument contains the name of the requested target stage. Declare `ARG TARGETSTAGE` in a stage to use it in `RUN` instructions:
+
+```dockerfile
+# syntax=docker/dockerfile:1
+FROM alpine AS base
+ARG TARGETSTAGE
+RUN echo "Building target: $TARGETSTAGE"
+
+FROM base AS development
+
+FROM base AS production
+```
+
+Building with `--target development` prints `Building target: development` when the base stage runs. The value identifies the final target, even inside the shared base stage. Without `--target`, it uses the last stage's name, or `default` if that stage is unnamed.
+- Source: https://docs.docker.com/build/building/multi-stage/ (docker/docs @ ae91be2, retrieved 2026-12-10 JST)
+
 ## Related
 
 - [Build variables](./build-variables.md)

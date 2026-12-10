@@ -118,7 +118,7 @@ Details per variable:
   ```
 - `BUILDKIT_PROGRESS`: `auto` (default; `tty` in interactive terminals, `plain` otherwise), `plain`, `tty`, `quiet`, `none`, `rawjson`.
 - `BUILDKIT_TTY_LOG_LINES`: visible log lines for active steps in TTY mode (default `6`).
-- `EXPERIMENTAL_BUILDKIT_SOURCE_POLICY`: path to a BuildKit source policy file for reproducible builds with pinned dependencies (rules with `action` `CONVERT` / `DENY` and a `selector.identifier`).
+- `EXPERIMENTAL_BUILDKIT_SOURCE_POLICY`: path to a BuildKit source policy file for reproducible builds with pinned dependencies (rules with `action` `CONVERT` / `DENY` and a `selector.identifier`). For a workflow that replaces an HTTP download with an immutable registry blob, see [Reproducible builds](./reproducible-builds.md#pin-an-http-download-to-a-registry-blob).
 - `BUILDX_BAKE_DISABLE_VARS_ENV_LOOKUP`: set to `1` to prevent Bake definitions from reading variable values from the process environment. For HCL input, this disables environment overrides of declared variables. It also disables the implicit environment lookup for `--set app.arg.NAME` when no value is given. For example, keep the Bake file's default `TAG` even when the shell defines a `TAG` environment variable:
   ```console
   $ BUILDX_BAKE_DISABLE_VARS_ENV_LOOKUP=1 TAG=dev docker buildx bake --print

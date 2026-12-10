@@ -87,6 +87,12 @@ COPY --from=cni-plugins /opt/cni/bin /opt/cni/bin
 ADD https://raw.githubusercontent.com/moby/buildkit/${BUILDKIT_VERSION}/hack/fixtures/cni.json /etc/buildkit/cni.json
 ```
 
+### Proxy networking
+
+You can route Linux build steps through a BuildKit-managed HTTP(S) proxy. The proxy can check requests against source policies and record downloaded dependencies in provenance attestations. `RUN --network=none` remains offline.
+
+For setup instructions, application requirements, and an example policy, see "Block URLs in build steps" in the official source policies usage page (https://docs.docker.com/build/policies/usage/#block-urls-in-build-steps; not reproduced in this skill).
+
 ### Resource limiting
 
 Max parallelism (useful for low-powered machines):
@@ -98,6 +104,7 @@ Max parallelism (useful for low-powered machines):
 ```
 
 TCP connection limit: 4 simultaneous connections per registry for pulling and pushing images, plus one additional connection dedicated to metadata requests. This prevents builds getting stuck while pulling images.
+- Source: https://docs.docker.com/build/buildkit/configure/ (docker/docs @ ae91be2, retrieved 2026-12-10 JST)
 
 ## Related
 

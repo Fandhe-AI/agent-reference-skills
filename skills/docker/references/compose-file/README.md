@@ -10,12 +10,13 @@
 | Fragments | Built-in YAML anchors and aliases let you create reusable blocks in a Compose file. | [fragments.md](./fragments.md) |
 | Use include to modularize Compose files | The `include` top-level section defines a dependency on another Compose application, or sub-domain, so Compose configurations can be reused and modularized. | [include.md](./include.md) |
 | Interpolation | Values in a Compose file can be set by variables and interpolated at runtime, using Bash-like syntax. | [interpolation.md](./interpolation.md) |
+| Jobs top-level element (experimental) | The top-level `jobs` element declares containers that run to completion, on demand or on a cron schedule. | [jobs.md](./jobs.md) |
 | Legacy versions | The legacy versions of the Compose file reference have moved to the V1 branch of the Compose repository and are no longer actively maintained. | [legacy-versions.md](./legacy-versions.md) |
 | Merge Compose files | Compose lets you define a Compose application model through multiple Compose files, following specific merge rules. | [merge.md](./merge.md) |
 | Models | The top-level `models` section declares AI models used by your Compose application. | [models.md](./models.md) |
 | Define and manage networks in Docker Compose | The top-level `networks` element configures named networks that can be reused across multiple services. | [networks.md](./networks.md) |
 | Compose file reference | The Compose Specification is the latest and recommended version of the Compose file format, used to configure an application's services, networks, volumes, and more. | [overview.md](./overview.md) |
-| Learn how to use profiles in Docker Compose | Profiles let you define a set of active profiles so your Compose application model is adjusted for various usages and environments. | [profiles.md](./profiles.md) |
+| Profiles | Profiles let you run only the parts of your Compose application that you need for a given environment or task. | [profiles.md](./profiles.md) |
 | Secrets | Secrets are a flavor of configs focusing on sensitive data, with specific constraints for this usage. | [secrets.md](./secrets.md) |
 | services: env_file / environment / logging | Environment variables passed to service containers, and the logging configuration. | [services-environment-logging.md](./services-environment-logging.md) |
 | services: image / build / command / identity attributes | A service is an abstract definition of a computing resource within an application which can be scaled or replaced independently from other components. | [services-image-command.md](./services-image-command.md) |

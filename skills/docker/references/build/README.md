@@ -17,6 +17,7 @@
 | Docker driver | Default driver using the BuildKit built into Docker Engine | [driver-docker.md](./driver-docker.md) |
 | Kubernetes driver | BuildKit builders running as Kubernetes pods | [driver-kubernetes.md](./driver-kubernetes.md) |
 | Registry authentication | Registry credentials by repository and scope | [registry-auth.md](./registry-auth.md) |
+| Reproducible builds | Pin HTTP downloads to registry blobs and normalize timestamps with `SOURCE_DATE_EPOCH` | [reproducible-builds.md](./reproducible-builds.md) |
 | Remote driver | Connect Buildx to an externally managed BuildKit daemon | [driver-remote.md](./driver-remote.md) |
 | Build drivers | How and where the BuildKit backend runs | [drivers.md](./drivers.md) |
 | Export binaries | Export build results as files instead of images | [export.md](./export.md) |
