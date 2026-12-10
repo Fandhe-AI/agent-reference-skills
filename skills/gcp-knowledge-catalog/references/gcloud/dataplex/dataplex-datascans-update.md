@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud dataplex datascans update data-discovery
 
+Adapted (not in the official docs): in this help text, the `data-discovery` example names the target project with the `PROJECT_ID` placeholder, also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud dataplex datascans update data-discovery - update a Dataplex data
@@ -38,10 +40,10 @@ DESCRIPTION
 
 EXAMPLES
     To update description of a data discovery scan data-discovery-datascan in
-    project test-project located in us-central1, run:
+    project PROJECT_ID located in us-central1, run:
 
         $ gcloud dataplex datascans update data-discovery \
-            data-discovery-datascan --project=test-project \
+            data-discovery-datascan --project=PROJECT_ID \
             --location=us-central1 --description="Description is updated."
 
 POSITIONAL ARGUMENTS
@@ -212,6 +214,8 @@ NOTES
 
 ### gcloud dataplex datascans update data-documentation
 
+Adapted (not in the official docs): in this help text, the `data-documentation` example names the target project with the `PROJECT_ID` placeholder, also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud dataplex datascans update data-documentation - update a Dataplex
@@ -234,10 +238,10 @@ DESCRIPTION
 
 EXAMPLES
     To update a data documentation scan data-documentation-datascan in project
-    test-project located in us-central1 with a new description, run:
+    PROJECT_ID located in us-central1 with a new description, run:
 
         $ gcloud dataplex datascans update data-documentation \
-            data-documentation-datascan --project=test-project \
+            data-documentation-datascan --project=PROJECT_ID \
             --location=us-central1 --description="new description"
 
 POSITIONAL ARGUMENTS
@@ -372,6 +376,8 @@ NOTES
 
 ### gcloud dataplex datascans update data-profile
 
+Adapted (not in the official docs): in this help text, the `data-profile` example names the target project with the `PROJECT_ID` placeholder, also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud dataplex datascans update data-profile - update a Dataplex data
@@ -396,10 +402,10 @@ DESCRIPTION
 
 EXAMPLES
     To update description of a data profile scan data-profile-datascan in
-    project test-project located in us-central1, run:
+    project PROJECT_ID located in us-central1, run:
 
         $ gcloud dataplex datascans update data-profile \
-            data-profile-datascan --project=test-project \
+            data-profile-datascan --project=PROJECT_ID \
             --location=us-central1 --description="Description is updated."
 
 POSITIONAL ARGUMENTS
@@ -537,6 +543,8 @@ NOTES
 
 ### gcloud dataplex datascans update data-quality
 
+Adapted (not in the official docs): in this help text, the `data-quality` example names the target project with the `PROJECT_ID` placeholder, also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud dataplex datascans update data-quality - update a Dataplex data
@@ -557,10 +565,10 @@ DESCRIPTION
 
 EXAMPLES
     To update description of a data quality scan data-quality-datascan in
-    project test-project located in us-central1, run:
+    project PROJECT_ID located in us-central1, run:
 
         $ gcloud dataplex datascans update data-quality \
-            data-quality-datascan --project=test-project \
+            data-quality-datascan --project=PROJECT_ID \
             --location=us-central1 --description="Description is updated."
 
 POSITIONAL ARGUMENTS
@@ -743,10 +751,80 @@ SYNOPSIS
         [--on-demand=ON_DEMAND | --schedule=SCHEDULE] [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud dataplex datascans update data-discovery` | `DATASCAN` | POSITIONAL ARGUMENTS | ID of the datascan or fully qualified identifier for the datascan. |
+| `gcloud dataplex datascans update data-discovery` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location of the Dataplex resource. |
+| `gcloud dataplex datascans update data-discovery` | `--description=DESCRIPTION` | FLAGS | Description of the data discovery scan |
+| `gcloud dataplex datascans update data-discovery` | `--display-name=DISPLAY_NAME` | FLAGS | Display name of the data discovery scan |
+| `gcloud dataplex datascans update data-discovery` | `--labels=[KEY=VALUE,...]` | FLAGS | List of label KEY=VALUE pairs to add. |
+| `gcloud dataplex datascans update data-discovery` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud dataplex datascans update data-discovery` | `--validate-only` | FLAGS | Validate the update action, but don't actually perform it. |
+| `gcloud dataplex datascans update data-discovery` | `--bigquery-publishing-connection=BIGQUERY_PUBLISHING_CONNECTION` | FLAGS | BigQuery connection to use for auto discovering cloud resource bucket to BigLake tables. |
+| `gcloud dataplex datascans update data-discovery` | `--bigquery-publishing-dataset-location=BIGQUERY_PUBLISHING_DATASET_LOCATION` | FLAGS | The location of the BigQuery dataset to publish BigLake external or non-BigLake external tables to. |
+| `gcloud dataplex datascans update data-discovery` | `--bigquery-publishing-dataset-project=BIGQUERY_PUBLISHING_DATASET_PROJECT` | FLAGS | The project of the BigQuery dataset to publish BigLake external or non-BigLake external tables to. |
+| `gcloud dataplex datascans update data-discovery` | `--bigquery-publishing-table-type=BIGQUERY_PUBLISHING_TABLE_TYPE` | FLAGS | BigQuery table type to discover the cloud resource bucket. |
+| `gcloud dataplex datascans update data-discovery` | `--storage-exclude-patterns=[PATTERN,...]` | FLAGS | List of patterns that identify the data to exclude during discovery. |
+| `gcloud dataplex datascans update data-discovery` | `--storage-include-patterns=[PATTERN,...]` | FLAGS | List of patterns that identify the data to include during discovery when only a subset of the data should be considered. |
+| `gcloud dataplex datascans update data-discovery` | `--csv-delimiter=CSV_DELIMITER` | FLAGS | Delimiter used to separate values in the CSV file. |
+| `gcloud dataplex datascans update data-discovery` | `--csv-disable-type-inference=CSV_DISABLE_TYPE_INFERENCE` | FLAGS | Whether to disable the inference of data types for CSV data. |
+| `gcloud dataplex datascans update data-discovery` | `--csv-encoding=CSV_ENCODING` | FLAGS | Character encoding of the CSV file. |
+| `gcloud dataplex datascans update data-discovery` | `--csv-header-row-count=CSV_HEADER_ROW_COUNT` | FLAGS | The number of rows to interpret as header rows that should be skipped when reading data rows. |
+| `gcloud dataplex datascans update data-discovery` | `--csv-quote-character=CSV_QUOTE_CHARACTER` | FLAGS | The character used to quote column values. |
+| `gcloud dataplex datascans update data-discovery` | `--json-disable-type-inference=JSON_DISABLE_TYPE_INFERENCE` | FLAGS | Whether to disable the inference of data types for JSON data. |
+| `gcloud dataplex datascans update data-discovery` | `--json-encoding=JSON_ENCODING` | FLAGS | Character encoding of the JSON file. |
+| `gcloud dataplex datascans update data-discovery` | `--on-demand=ON_DEMAND` | FLAGS | If set, the scan runs one-time shortly after data discovery scan updation. |
+| `gcloud dataplex datascans update data-discovery` | `--schedule=SCHEDULE` | FLAGS | Cron schedule (https://en.wikipedia.org/wiki/Cron) for running scans periodically. |
+| `gcloud dataplex datascans update data-documentation` | `DATASCAN` | POSITIONAL ARGUMENTS | ID of the datascan or fully qualified identifier for the datascan. |
+| `gcloud dataplex datascans update data-documentation` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location of the Dataplex resource. |
+| `gcloud dataplex datascans update data-documentation` | `--description=DESCRIPTION` | FLAGS | Description of the data documentation scan. |
+| `gcloud dataplex datascans update data-documentation` | `--display-name=DISPLAY_NAME` | FLAGS | Display name of the data documentation scan. |
+| `gcloud dataplex datascans update data-documentation` | `--labels=[KEY=VALUE,...]` | FLAGS | List of label KEY=VALUE pairs to add. |
+| `gcloud dataplex datascans update data-documentation` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud dataplex datascans update data-documentation` | `--validate-only` | FLAGS | Validate the update action, but don't actually perform it. |
+| `gcloud dataplex datascans update data-documentation` | `--enable-catalog-publishing` | FLAGS | Publish data documentation results to Knowledge Catalog. |
+| `gcloud dataplex datascans update data-documentation` | `--sql-dialect=SQL_DIALECT` | FLAGS | SQL dialect to use in the generated SQL queries. |
+| `gcloud dataplex datascans update data-documentation` | `--clear-custom-instructions` | FLAGS | Clear any existing custom instructions from the data documentation scan. |
+| `gcloud dataplex datascans update data-documentation` | `--custom-instructions=CUSTOM_INSTRUCTIONS` | FLAGS | Custom instructions to guide the data documentation generation. |
+| `gcloud dataplex datascans update data-documentation` | `--on-demand=ON_DEMAND` | FLAGS | If set, the scan runs one-time shortly after data documentation scan creation. |
+| `gcloud dataplex datascans update data-documentation` | `--schedule=SCHEDULE` | FLAGS | Cron schedule (https://en.wikipedia.org/wiki/Cron) for running scans periodically. |
+| `gcloud dataplex datascans update data-documentation` | `--one-time` | FLAGS | If set, the data documentation scan runs once, and auto deleted once the ttl\_after\_scan\_completion expires. |
+| `gcloud dataplex datascans update data-documentation` | `--ttl-after-scan-completion=TTL_AFTER_SCAN_COMPLETION` | FLAGS | The time to live for one-time scans. |
+| `gcloud dataplex datascans update data-profile` | `DATASCAN` | POSITIONAL ARGUMENTS | ID of the datascan or fully qualified identifier for the datascan. |
+| `gcloud dataplex datascans update data-profile` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location of the Dataplex resource. |
+| `gcloud dataplex datascans update data-profile` | `--description=DESCRIPTION` | FLAGS | Description of the data profile scan |
+| `gcloud dataplex datascans update data-profile` | `--display-name=DISPLAY_NAME` | FLAGS | Display name of the data profile scan |
+| `gcloud dataplex datascans update data-profile` | `--labels=[KEY=VALUE,...]` | FLAGS | List of label KEY=VALUE pairs to add. |
+| `gcloud dataplex datascans update data-profile` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud dataplex datascans update data-profile` | `--validate-only` | FLAGS | Validate the update action, but don't actually perform it. |
+| `gcloud dataplex datascans update data-profile` | `--data-profile-spec-file=DATA_PROFILE_SPEC_FILE` | FLAGS | path to the JSON/YAML file containing the spec for the data profile scan. |
+| `gcloud dataplex datascans update data-profile` | `--enable-catalog-publishing` | FLAGS | Publish data profile results to Dataplex catalog. |
+| `gcloud dataplex datascans update data-profile` | `--exclude-field-names=EXCLUDE_FIELD_NAMES` | FLAGS | Names of the fields to exclude from data profile. |
+| `gcloud dataplex datascans update data-profile` | `--include-field-names=INCLUDE_FIELD_NAMES` | FLAGS | Names of the fields to include in data profile. |
+| `gcloud dataplex datascans update data-profile` | `--mode=MODE` | FLAGS | The execution mode for the profile scan. |
+| `gcloud dataplex datascans update data-profile` | `--row-filter=ROW_FILTER` | FLAGS | A filter applied to all rows in a single data profile scan job. |
+| `gcloud dataplex datascans update data-profile` | `--sampling-percent=SAMPLING_PERCENT` | FLAGS | The percentage of the records to be selected from the dataset for data profile scan. |
+| `gcloud dataplex datascans update data-profile` | `--on-demand=ON_DEMAND` | FLAGS | If set, the scan runs one-time shortly after data profile scan updation. |
+| `gcloud dataplex datascans update data-profile` | `--schedule=SCHEDULE` | FLAGS | Cron schedule (https://en.wikipedia.org/wiki/Cron) for running scans periodically. |
+| `gcloud dataplex datascans update data-quality` | `DATASCAN` | POSITIONAL ARGUMENTS | ID of the datascan or fully qualified identifier for the datascan. |
+| `gcloud dataplex datascans update data-quality` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location of the Dataplex resource. |
+| `gcloud dataplex datascans update data-quality` | `--data-quality-spec-file=DATA_QUALITY_SPEC_FILE` | FLAGS | Path to the JSON/YAML file containing the spec for the data quality scan. |
+| `gcloud dataplex datascans update data-quality` | `--description=DESCRIPTION` | FLAGS | Description of the data quality scan |
+| `gcloud dataplex datascans update data-quality` | `--display-name=DISPLAY_NAME` | FLAGS | Display name of the data quality scan |
+| `gcloud dataplex datascans update data-quality` | `--labels=[KEY=VALUE,...]` | FLAGS | List of label KEY=VALUE pairs to add. |
+| `gcloud dataplex datascans update data-quality` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud dataplex datascans update data-quality` | `--validate-only` | FLAGS | Validate the update action, but don't actually perform it. |
+| `gcloud dataplex datascans update data-quality` | `--on-demand=ON_DEMAND` | FLAGS | If set, the scan runs one-time shortly after data quality scan updation. |
+| `gcloud dataplex datascans update data-quality` | `--schedule=SCHEDULE` | FLAGS | Cron schedule (https://en.wikipedia.org/wiki/Cron) for running scans periodically. |
+
 ## Notes
 
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `data-discovery` / `data-documentation` / `data-profile` / `data-quality` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/dataplex/datascans/update (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud dataplex dbt metadata-jobs create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder, also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud dataplex dbt metadata-jobs create - transform dbt-core artifacts and
@@ -67,11 +69,11 @@ DESCRIPTION
 
 EXAMPLES
     To transform the dbt artifacts in the current directory and import them
-    into entry group dbt-metadata-ingestion in project my-project, location
+    into entry group dbt-metadata-ingestion in project PROJECT_ID, location
     us-central1, run:
 
         $ gcloud dataplex dbt metadata-jobs create my-dbt-import \
-            --project=my-project --location=us-central1 --artifacts-path=. \
+            --project=PROJECT_ID --location=us-central1 --artifacts-path=. \
             --entry-group=dbt-metadata-ingestion \
             --storage-uri=gs://my-bucket/dbt-imports/
 
@@ -79,7 +81,7 @@ EXAMPLES
     published there by a dbt CI job:
 
         $ gcloud dataplex dbt metadata-jobs create my-dbt-import \
-            --project=my-project --location=us-central1 \
+            --project=PROJECT_ID --location=us-central1 \
             --artifacts-path=gs://my-bucket/dbt-artifacts/ \
             --entry-group=dbt-metadata-ingestion \
             --storage-uri=gs://my-bucket/dbt-imports/
@@ -219,10 +221,27 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud dataplex dbt metadata-jobs create` | `[METADATA_JOB]` | POSITIONAL ARGUMENTS | ID of the metadata job or fully qualified identifier for the metadata job. |
+| `gcloud dataplex dbt metadata-jobs create` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location of the Dataplex resource. |
+| `gcloud dataplex dbt metadata-jobs create` | `--storage-uri=STORAGE_URI` | REQUIRED FLAGS | Cloud Storage URI prefix (gs://bucket/path/) the transformed JSONL is uploaded to and the import job reads from. |
+| `gcloud dataplex dbt metadata-jobs create` | `--artifacts-path=ARTIFACTS_PATH` | OPTIONAL FLAGS | Path to the dbt-core artifacts: a local directory, or a Cloud Storage folder (gs://bucket/folder/) they were published to. Default: ".". |
+| `gcloud dataplex dbt metadata-jobs create` | `--aspects-only` | OPTIONAL FLAGS | Update only the metadata this dbt run observed, and leave the rest of the entry group untouched. |
+| `gcloud dataplex dbt metadata-jobs create` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud dataplex dbt metadata-jobs create` | `--entry-group=ENTRY_GROUP` | OPTIONAL FLAGS | Short ID of the entry group that receives the dbt entries. Default: "dbt-metadata-ingestion". |
+| `gcloud dataplex dbt metadata-jobs create` | `--include-entry-links` | OPTIONAL FLAGS | Also emit EntryLink records capturing dbt relationships: reference where one resource describes or uses another (a test, a semantic model, a metric, a macro the project defines and a node calls, or the physical BigQuery table a node writes), and schema-join for joinable columns declared by a dbt relationships test. |
+| `gcloud dataplex dbt metadata-jobs create` | `--skip-bigquery-link` | OPTIONAL FLAGS | Skip physical reference links (dbt node -\> physical BigQuery table entry). |
+| `gcloud dataplex dbt metadata-jobs create` | `--validate-only` | OPTIONAL FLAGS | Build and upload the JSONL and validate the metadata job, but don't actually ingest. |
+
 ## Notes
 
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/dataplex/dbt (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
