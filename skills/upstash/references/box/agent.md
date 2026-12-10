@@ -88,20 +88,6 @@ const box = await Box.create({
 })
 ```
 
-```python
-import os
-from upstash_box import Box, Agent, GeminiModel
-
-box = Box.create(
-    runtime="node",
-    agent={
-        "harness": Agent.ANTIGRAVITY,
-        "model": GeminiModel.GEMINI_4_NEON,
-        "api_key": os.environ["GEMINI_API_KEY"],
-    },
-)
-```
-
 Provider-specific `options` shape:
 
 - `ClaudeCode`: `maxTurns`, `maxBudgetUsd`, `effort`, `thinking`, `disallowedTools`, `agents`, `promptSuggestions`, `fallbackModel`, `systemPrompt`
@@ -127,7 +113,7 @@ Provider-specific `options` shape:
 - A box without a key still works for shell, files, and git. Agent runs fail with `agent API key is required` until a key is set on the box or saved for the account
 - Since `@upstash/box` 0.8.0, Upstash no longer provides model API keys for agents; `BoxApiKey.UpstashKey` is deprecated (treated like an omitted key) and `use_managed_key` is deprecated (always false). Use `BoxApiKey.StoredKey` or your own key (Source: https://github.com/upstash/box/releases, release notes checked 2026-11-14)
 - `@upstash/box` 0.8.2 added the Gemini harness and 0.8.3 renamed it to Antigravity: use `Agent.Antigravity` (`antigravity`) and `AntigravityAgentOptions`; `Agent.Gemini` and `GeminiAgentOptions` remain as deprecated aliases, `box-cli` takes `--agent-harness antigravity` (still accepts `gemini`) (Source: https://github.com/upstash/box/releases, release notes checked 2026-12-10). `GeminiModel` (checked against the 0.8.3 `.d.ts`) holds `Gemini_4_Carbon`, `Gemini_4_Neon`, `Gemini_4_Hydrogen`, `Gemini_3_8_Flash`, `Gemini_3_7_Flash`, `Gemini_3_6_Flash`, `Gemini_3_1_Pro`
-- Python names (`Agent.ANTIGRAVITY`, `GeminiModel.GEMINI_4_NEON`) are as written in the official docs; not verified against a Python package (PyPI `upstash-box` 0.4.1 has no such name)
+- Omitted: the Python Antigravity example (`Agent.ANTIGRAVITY`, `GeminiModel.GEMINI_4_NEON`) from the official docs. Source inconsistency: the official docs show it, but the published PyPI package `upstash-box` 0.4.1 has no such names, so it is not runnable there; use the TypeScript example above (`@upstash/box` 0.8.3 or later)
 - Claude Fable 5.2 model constants were added in 0.8.0 (`ClaudeCode.Fable_5_2`, `OpenRouterModel.Claude_Fable_5_2`, `VercelModel.Claude_Fable_5_2`, `OpenCodeModel.Claude_Fable_5_2`, `OpenCodeModel.Zen_Claude_Fable_5_2`); Sonnet 5.5 / Haiku 5.5 constants and `NeonClaudeModel` (e.g. `NeonModel.Claude_Opus_5_5`) in 0.7.10 (Source: https://github.com/upstash/box/releases, release notes checked 2026-11-14)
 
 ## Related

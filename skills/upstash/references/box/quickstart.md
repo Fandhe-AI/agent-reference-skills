@@ -64,7 +64,7 @@ box.agent.run(prompt="create an index.txt saying 'hello world'")
 | Name | Type | Description |
 |------|------|-------------|
 | `runtime` | `string` | Runtime image, e.g. `"node"`, `"python"`. Debian (glibc) by default; append `-alpine` (e.g. `"node-alpine"`) for smaller Alpine images |
-| `agent.harness` | `Agent.ClaudeCode \| Agent.Codex \| Agent.OpenCode \| Agent.Cursor` | Built-in agent harness |
+| `agent.harness` | `Agent.ClaudeCode \| Agent.Codex \| Agent.OpenCode \| Agent.Cursor \| Agent.Antigravity` | Built-in agent harness |
 | `agent.model` | `string` | Provider-prefixed model id, e.g. `"anthropic/claude-opus-4-6"` |
 | `agent.apiKey` | `string` | API key for the agent's provider. Omit it (or pass `BoxApiKey.StoredKey`) to use the key saved for that provider in the Upstash Console; the box then fails agent runs with `agent API key is required` if none is saved |
 | `keepAlive` | `boolean` | Keeps the box on between sessions and can run an `initCommand` at startup |
