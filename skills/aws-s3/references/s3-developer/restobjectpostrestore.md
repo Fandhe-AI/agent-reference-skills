@@ -164,8 +164,7 @@ Adapted (not in the official docs): `AccessControlList` contains `Grant` element
 	      <CannedACL>Canned ACL string</CannedACL>
 	      <AccessControlList>
 		    <Grant>
-		      <Grantee>
-		        <Type>Grantee Type</Type>
+		      <Grantee xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="Grantee Type">
 			 <ID>Grantee identifier</ID>
 			 <URI>Grantee URI</URI>
                     <DisplayName>Display Name</DisplayName>
@@ -266,7 +265,7 @@ The following tables explain the XML for a `SELECT` type of restoration in the r
 | DisplayName | The screen name of the grantee.<br />Type: String<br />Ancestors: `Grantee` | No |
 | EmailAddress | The email address of the grantee.<br />Type: String<br />Ancestors: `Grantee` | No |
 | ID | The canonical user ID of the grantee.<br />Type: String<br />Ancestors: `Grantee` | No |
-| Type | The type of the grantee.<br />Type: String<br />Ancestors: `Grantee` | No |
+| xsi:type | The type of the grantee, given as the `xsi:type` attribute of the `Grantee` element (with the `xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"` declaration).<br />Type: String<br />Ancestors: `Grantee` | No |
 | URI | The URI of the grantee group.<br />Type: String<br />Ancestors: `Grantee` | No |
 
 **The `Encryption` container element (in S3) contains the following elements.**
@@ -441,7 +440,7 @@ Adapted (not in the official docs): the duplicated `Date:` prefix in the `Date` 
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/developerguide/RESTObjectPOSTrestore.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/developerguide/RESTObjectPOSTrestore.md; retrieved 2026-12-02; guide Document history latest entry 2026-06-15)
 - Caution: the source does not say so, but the "List of SELECT Object Content Error Codes" section of https://docs.aws.amazon.com/AmazonS3/latest/developerguide/ErrorResponses.html (retrieved 2026-12-02) states that "Amazon S3 Select is no longer available to new customers. Existing customers of Amazon S3 Select can continue to use the feature as usual."
-- Corrected from the official docs: the source's request-body example placed `Grantee` and `Permission` directly under `AccessControlList` (the API defines `AccessControlList` as a list of `Grant`, each containing `Grantee` and `Permission`, as the SELECT example in this page also shows) and the source table named the user metadata elements `MetadataKey` / `MetadataEntry` (the API and the SELECT example use `Name` / `Value` inside `MetadataEntry`); both were corrected. The source's XML examples wrote the delimiters as `\n`, `\t` and `\'`, which XML would send as literal backslash sequences; they are written as `&#10;`, `&#9;` and `'`. The `Date: Date:` duplication in the SELECT request header was removed.
+- Corrected from the official docs: the source's request-body example placed `Grantee` and `Permission` directly under `AccessControlList` (the API defines `AccessControlList` as a list of `Grant`, each containing `Grantee` and `Permission`, as the SELECT example in this page also shows) and the source table named the user metadata elements `MetadataKey` / `MetadataEntry` (the API and the SELECT example use `Name` / `Value` inside `MetadataEntry`); both were corrected. The source's `Grantee` example and table used a `<Type>` child element, which the API does not define; the grantee type is the `xsi:type` attribute (as in the SELECT example of this page). The source's XML examples wrote the delimiters as `\n`, `\t` and `\'`, which XML would send as literal backslash sequences; they are written as `&#10;`, `&#9;` and `'`. The `Date: Date:` duplication in the SELECT request header was removed.
 - Corrected from the official docs: the request body example had the mismatched tag `<DisplayNmae>` (now `<DisplayName>`) and an unclosed `<KMSContext>` (now closed with `</KMSContext>`).
 
 ## Related

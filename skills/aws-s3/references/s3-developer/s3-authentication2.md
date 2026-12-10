@@ -40,7 +40,7 @@ Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/developerguide/RE
 
 ```http
 1. GET /photos/puppy.jpg HTTP/1.1
-2. Host: awsexamplebucket1.us-west-1.s3.amazonaws.com
+2. Host: awsexamplebucket1.s3.us-west-1.amazonaws.com
 3. Date: Tue, 27 Mar 2007 19:36:42 +0000
 4. 
 5. {{Authorization: AWS AKIAIOSFODNN7EXAMPLE:

@@ -177,9 +177,9 @@ The following is a sample `PUT /?lifecycle` request that adds the preceding life
  1. PUT /?lifecycle HTTP/1.1
  2. Host: examplebucket.s3.amazonaws.com 
  3. x-amz-date: Wed, 14 May 2014 02:11:21 GMT
- 4. Content-MD5: q6yJDlIkcBaGGfb3QLY69A==
+ 4. Content-MD5: Or7bcOqR6tcsifiqQpq1tw==
  5. Authorization: {{authorization string}}
- 6. Content-Length: 415
+ 6. Content-Length: 397
  7. 
  8. <LifecycleConfiguration>
  9.   <Rule>
@@ -251,9 +251,9 @@ Adapted (not in the official docs): root element spelled `LifecycleConfiguration
  1. PUT /?lifecycle HTTP/1.1
  2. Host: examplebucket.s3.amazonaws.com 
  3. x-amz-date: Wed, 14 May 2014 02:21:48 GMT
- 4. Content-MD5: 96rxH9mDqVNKkaZDddgnw==
+ 4. Content-MD5: ESrx4e3A8NZtZGfymjb09g==
  5. Authorization: {{authorization string}}
- 6. Content-Length: 598
+ 6. Content-Length: 565
  7. 
  8. <LifecycleConfiguration>
  9.   <Rule>
@@ -304,6 +304,7 @@ For more examples of transitioning objects to storage classes such as STANDARD\_
 - Deprecated API: the source states "This version has been deprecated. Existing lifecycle configurations will work. For new lifecycle configurations, use the updated API." and points to `PutBucketLifecycleConfiguration`.
 - Caution: a lifecycle `Expiration` action makes Amazon S3 delete the matching objects, and this operation replaces an existing lifecycle configuration of the bucket; test rules on a non-production bucket first.
 - Corrected from the official docs: Example 2 spells the root element `LifeCycleConfiguration` (the API element is `LifecycleConfiguration`), and its sample request uses `NoncurrentDays` 1 and 0 although the text describes 100 and 30 days; the request now uses 100 and 30.
+- Corrected from the official docs: because the sample request bodies were corrected, the `Content-MD5` and `Content-Length` values of both sample `PUT /?lifecycle` requests were recomputed from the body exactly as shown (lines joined with LF, no trailing newline, two-space indentation); the source values (`q6yJDlIkcBaGGfb3QLY69A==` / 415 and `96rxH9mDqVNKkaZDddgnw==` / 598) did not match the corrected bodies.
 
 ## Related
 

@@ -22,7 +22,7 @@ source: https://docs.aws.amazon.com/AmazonS3/latest/developerguide/RESTAuthentic
 
 ```http
 1. GET /photos/puppy.jpg HTTP/1.1
-2. Host: awsexamplebucket1.us-west-1.s3.amazonaws.com
+2. Host: awsexamplebucket1.s3.us-west-1.amazonaws.com
 3. Date: Tue, 27 Mar 2007 19:36:42 +0000
 4. 
 5. {{Authorization: AWS AKIAIOSFODNN7EXAMPLE:
@@ -154,7 +154,7 @@ This example gets an object from the awsexamplebucket1 bucket.
 
 | Request | StringToSign |
 | --- | --- |
-|  <pre>GET /photos/puppy.jpg HTTP/1.1<br />Host: awsexamplebucket1.us-west-1.s3.amazonaws.com<br />Date: Tue, 27 Mar 2007 19:36:42 +0000<br /><br />{{Authorization: AWS AKIAIOSFODNN7EXAMPLE:<br />qgk2+6Sv9/oM7G3qLEjTH1a1l1g=}}</pre>  |  <pre>GET\n<br />\n<br />\n<br />Tue, 27 Mar 2007 19:36:42 +0000\n<br />/awsexamplebucket1/photos/puppy.jpg</pre>  |
+|  <pre>GET /photos/puppy.jpg HTTP/1.1<br />Host: awsexamplebucket1.s3.us-west-1.amazonaws.com<br />Date: Tue, 27 Mar 2007 19:36:42 +0000<br /><br />{{Authorization: AWS AKIAIOSFODNN7EXAMPLE:<br />qgk2+6Sv9/oM7G3qLEjTH1a1l1g=}}</pre>  |  <pre>GET\n<br />\n<br />\n<br />Tue, 27 Mar 2007 19:36:42 +0000\n<br />/awsexamplebucket1/photos/puppy.jpg</pre>  |
 
  Note that the CanonicalizedResource includes the bucket name, but the HTTP Request-URI does not. (The bucket is specified by the Host header.)
 
@@ -304,7 +304,7 @@ The query string request authentication method differs slightly from the ordinar
 
 | Request | StringToSign |
 | --- | --- |
-|  <pre>GET /photos/puppy.jpg?AWSAccessKeyId=AKIAIOSFODNN7EXAMPLE&<br />    Signature=NpgCjnDzrM%2BWFzoENXmpNDUsSn8%3D&<br />    Expires=1175139620 HTTP/1.1<br /><br />Host: awsexamplebucket1.s3.us-west-1.amazonaws.com</pre>  |  <pre>GET\n<br />\n<br />\n<br />1175139620\n<br /><br />/awsexamplebucket1/photos/puppy.jpg</pre>  |
+|  <pre>GET /photos/puppy.jpg?AWSAccessKeyId=AKIAIOSFODNN7EXAMPLE&<br />    Signature=1No4mq5ETf02z8aet9voy6gui6E%3D&<br />    Expires=1175139620 HTTP/1.1<br /><br />Host: awsexamplebucket1.s3.us-west-1.amazonaws.com</pre>  |  <pre>GET\n<br />\n<br />\n<br />1175139620\n<br /><br />/awsexamplebucket1/photos/puppy.jpg</pre>  |
 
 This example assumes that when a browser makes the GET request, it won't provide a Content-MD5 or a Content-Type header, nor will it set any x-amz- headers, so those parts of the `StringToSign` are left blank.
 
@@ -324,6 +324,8 @@ For examples of Base64 encoding, refer to the Amazon S3 [Authentication examples
 - The access key ID and secret access key in the examples are the AWS documentation placeholders (`AKIAIOSFODNN7EXAMPLE`, `wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY`) and example values, not real credentials.
 - Corrected from the official docs: the DELETE example's `StringToSign` put the date in the `Date` element and omitted the canonicalized `x-amz-date` header, contradicting the rule that `Date` is empty when `x-amz-date` is present; the signature value in the example request was recomputed with HMAC-SHA1 from the corrected `StringToSign` and the documentation example secret key (`XbyTlbQdu9Xw5o8P4iMwPktxQd8=` in the source, `Ri1hpB1zpS9pGqR7y8kuNFCl4sE=` here).
 - Corrected from the official docs: the Python signature script in the Object GET example wrapped the access key, secret key and `StringToSign` values in `{{...}}`, which is not valid Python; the braces were removed.
+- Corrected from the official docs: the query string authentication example's `Signature` (`NpgCjnDzrM%2BWFzoENXmpNDUsSn8%3D` in the source) was computed for the `johnsmith` bucket, not `awsexamplebucket1`; it was recomputed with HMAC-SHA1 from the shown `StringToSign` and the documentation example secret key (`1No4mq5ETf02z8aet9voy6gui6E%3D` here).
+- Corrected from the official docs: the virtual hosted-style endpoint `awsexamplebucket1.us-west-1.s3.amazonaws.com` was written as `awsexamplebucket1.s3.us-west-1.amazonaws.com`, matching the endpoint form used elsewhere on this page.
 
 ## Related
 
