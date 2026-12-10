@@ -24,13 +24,6 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
-Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders, and `--project=PROJECT_ID`.
-
-```bash
-gcloud beta container bare-metal clusters query-version-config \
-    --project=PROJECT_ID
-```
-
 ### gcloud beta container bare-metal clusters update
 
 ```text
@@ -78,15 +71,6 @@ SYNOPSIS
         [--island-mode-service-address-cidr-blocks=SERVICE_ADDRESS,[...]
           --disable-sr-iov-config | --enable-sr-iov-config]
         [GCLOUD_WIDE_FLAG ...]
-```
-
-Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders, and `--project=PROJECT_ID`; it also passes `--admin-users=ADMIN_USERS`, the first update flag in the SYNOPSIS that takes a single value, as the field to change; check the target first with the `describe` command of the same group where it exists (see Notes).
-
-```bash
-gcloud beta container bare-metal clusters update CLUSTER_ID \
-    --location=LOCATION \
-    --admin-users=ADMIN_USERS \
-    --project=PROJECT_ID
 ```
 
 ### gcloud alpha container bare-metal clusters create
@@ -161,14 +145,6 @@ SYNOPSIS
         [--ignore-errors] [--validate-only] [GCLOUD_WIDE_FLAG ...]
 ```
 
-Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders, and `--project=PROJECT_ID`; check the target first with the `describe` command of the same group where it exists (see Notes).
-
-```bash
-gcloud alpha container bare-metal clusters delete CLUSTER_ID \
-    --location=LOCATION \
-    --project=PROJECT_ID
-```
-
 ### gcloud alpha container bare-metal clusters describe
 
 ```text
@@ -179,14 +155,6 @@ NAME
 SYNOPSIS
     gcloud alpha container bare-metal clusters describe
         (CLUSTER : --location=LOCATION) [GCLOUD_WIDE_FLAG ...]
-```
-
-Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders, and `--project=PROJECT_ID`.
-
-```bash
-gcloud alpha container bare-metal clusters describe CLUSTER_ID \
-    --location=LOCATION \
-    --project=PROJECT_ID
 ```
 
 ### gcloud alpha container bare-metal clusters enroll
@@ -202,17 +170,6 @@ SYNOPSIS
         (--admin-cluster-membership=ADMIN_CLUSTER_MEMBERSHIP
           : --admin-cluster-membership-location=ADMIN_CLUSTER_MEMBERSHIP_LOCATION --admin-cluster-membership-project=ADMIN_CLUSTER_MEMBERSHIP_PROJECT)
         [--async] [GCLOUD_WIDE_FLAG ...]
-```
-
-Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders, and `--project=PROJECT_ID`; check the target first with the `describe` command of the same group where it exists (see Notes).
-
-```bash
-gcloud alpha container bare-metal clusters enroll CLUSTER_ID \
-    --location=LOCATION \
-    --admin-cluster-membership=ADMIN_CLUSTER_MEMBERSHIP \
-    --admin-cluster-membership-location=ADMIN_CLUSTER_MEMBERSHIP_LOCATION \
-    --admin-cluster-membership-project=ADMIN_CLUSTER_MEMBERSHIP_PROJECT \
-    --project=PROJECT_ID
 ```
 
 ### gcloud alpha container bare-metal clusters list
@@ -301,11 +258,10 @@ SYNOPSIS
 
 ## Notes
 
-- Adapted from the official docs: the help of `gcloud alpha container bare-metal clusters delete` / `gcloud alpha container bare-metal clusters describe` / `gcloud alpha container bare-metal clusters enroll` / `gcloud beta container bare-metal clusters query-version-config` / `gcloud beta container bare-metal clusters update` have no EXAMPLES in any release track on this page; this page adds a minimal example after each help text, built from the SYNOPSIS: the required positional arguments and flags only, with placeholders (`*_ID` for resource arguments, the metavar for flags, and the first value for flags that take one of a list of values), and `--project=PROJECT_ID`; optional arguments are left out. Before running `gcloud alpha container bare-metal clusters delete` / `gcloud alpha container bare-metal clusters enroll` / `gcloud beta container bare-metal clusters update`, which change resources or send a request, check the target with the `describe` command of the same group where it exists, with the same project, location and ID as the change. The minimal example of `gcloud beta container bare-metal clusters update` also passes `--admin-users=ADMIN_USERS`, the first update flag in the SYNOPSIS that takes a single value, as the field to change; use the update flags on this page for other fields.
 - The alpha / beta commands on this page have GA versions; the help text and EXAMPLES of the GA commands are on [container-bare-metal-clusters-1.md](./container-bare-metal-clusters-1.md).
 - So that this split page has a code example, the EXAMPLES of `gcloud alpha container bare-metal clusters list` (a read-only command) are verbatim from `gcloud alpha container bare-metal clusters list --help` of Google Cloud CLI 593.0.0 (retrieved 2026-12-01); the other alpha / beta commands on this page show NAME and SYNOPSIS only.
 - Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14): the NAME and SYNOPSIS of every command on this page; the EXAMPLES of `gcloud alpha container bare-metal clusters list` come from its `--help` (see the line on the split page above). Release tracks on this page: alpha, beta.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS. The minimal examples after the help text of commands without EXAMPLES are not from `gcloud help` (see the Adapted from line above).
+- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/container/bare-metal/clusters (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
