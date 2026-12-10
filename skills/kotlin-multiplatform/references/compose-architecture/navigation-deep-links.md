@@ -98,7 +98,7 @@ Generated URI pattern rules for a route type: required parameters become path pa
 ## Notes
 
 - The official snippet omits the `backStackEntry ->` lambda parameter; it is added here so the example compiles.
-- The docs pin `navigation-compose` to `2.10.0-rc01` (pre-release). Setup versions in the page's catalog example (`agp = "8.9.0"`, `kotlin = "2.1.0"`, `kotlinx-serialization = "1.7.3"`) are the page's own example values.
+- The docs pin `navigation-compose` to `2.10.0` (stable; previously the pre-release `2.10.0-rc01`). Setup versions in the page's catalog example (`agp = "8.9.0"`, `kotlin = "2.1.0"`, `kotlinx-serialization = "1.7.3"`) are the page's own example values.
 - Outside input can be malicious; follow Android's [security guidelines for unsafe deep link use](https://developer.android.com/privacy-and-security/risks/unsafe-use-of-deeplinks).
 - `navController.navigate(NavUri(uri))` throws `IllegalArgumentException` when no destination matches the URI (for example an unknown path or a missing required argument). In production, validate the scheme/host against an allowlist and catch the exception with a safe fallback; this guard is not part of the official snippet. Not in official docs:
 

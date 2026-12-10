@@ -44,7 +44,7 @@ These, plus artifacts for other platforms and a reference to the original Androi
 
 ## Notes
 
-- Unlike the others, the Material 3 library is not coupled with Compose Multiplatform versions, so instead of the `material3` alias you can provide a direct dependency (for example an EAP version). The docs currently pin `org.jetbrains.compose.material3` at 1.12.0-alpha03 and `org.jetbrains.androidx.navigation` at 2.10.0-rc01; both are pre-release versions, not stable.
+- Unlike the others, the Material 3 library is not coupled with Compose Multiplatform versions, so instead of the `material3` alias you can provide a direct dependency (for example an EAP version). The docs currently pin `org.jetbrains.compose.material3` at 1.13.0 and `org.jetbrains.androidx.navigation` at 2.10.0 (both stable; previously the pre-releases 1.12.0-alpha03 and 2.10.0-rc01).
 - The `runtime` change is described in the source as covered by the What's new in Compose Multiplatform 1.9.0 page (multiplatform targets in `androidx.compose.runtime`).
 - Distance line: androidx Jetpack library APIs themselves (Navigation, Lifecycle, ViewModel) belong to android-navigation / android-architecture; this page only describes how JetBrains packages them.
 

@@ -29,9 +29,9 @@ Adapted (not in the official docs): version.ref uses the [versions] key names an
 
 ```toml
 [versions]
-ktor = "3.5.2"
+ktor = "3.6.2"
 kotlinx-coroutines = "1.11.0"
-sqlDelight = "2.3.2"
+sqlDelight = "2.4.1"
 
 [libraries]
 ktor-clientCore = { module = "io.ktor:ktor-client-core", version.ref = "ktor" }

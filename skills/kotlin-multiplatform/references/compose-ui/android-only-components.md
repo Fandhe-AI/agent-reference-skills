@@ -49,7 +49,7 @@ API with Android classes in signatures but applicable to other platforms (may be
 | Preview tool and a plugin for previewing desktop applications | previews.md |
 | Other Jetpack Compose libraries not yet ported | — |
 
-API without Android classes in signatures, not available in `commonMain` in Compose Multiplatform 1.12.2:
+API without Android classes in signatures, not available in `commonMain` in Compose Multiplatform 1.13.0:
 
 | API |
 | --- |

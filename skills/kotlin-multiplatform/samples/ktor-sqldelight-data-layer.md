@@ -16,8 +16,8 @@ material3 = "1.11.0-alpha07"
 coroutinesVersion = "1.11.0"
 dateTimeVersion = "0.8.0"
 koin = "4.2.2"
-ktor = "3.5.2"
-sqlDelight = "2.3.2"
+ktor = "3.6.2"
+sqlDelight = "2.4.1"
 ```
 
 ```toml

@@ -146,7 +146,7 @@ Main_iosKt.ComposeEntryPointWithUIViewController(createUIViewController: {
 
 The page also shows advanced variants: `AnnotatedMapView` (map region `@State` plus `MapMarker` annotations), `CameraPreview` (presents `CameraView` in a `.sheet` and shows the captured image), and `AdvancedWebView` / `WebViewContainer` (`WKNavigationDelegate` coordinator that tracks loading state and current URL via `@Binding`). See the source page for their full code.
 
-### Size Compose views to fit their content (EAP)
+### Size Compose views to fit their content (Experimental)
 
 A Compose view can measure its content using a sizing proposal from SwiftUI and report its preferred size. If that size changes, the hosting `UIView` invalidates its intrinsic content size so SwiftUI can run layout again and apply the updated size. For the `UIViewRepresentable` examples, define a Kotlin function `MainComposeView()` in `main.ios.kt`:
 
@@ -303,8 +303,8 @@ For a fixed height, swap width and height in the sizing proposal and SwiftUI fra
 - You can use the Compose view in any SwiftUI view hierarchy and control its size from within SwiftUI code.
 - To test the camera example on a real device, add the `NSCameraUsageDescription` key to the app's `Info.plist` file. Without it, the app will crash at runtime.
 - Distinct from the apple-swiftui skill, which covers SwiftUI APIs themselves; this page covers only the Compose Multiplatform side of the bridge (`ComposeUIViewController`, `UIKitViewController`). Common Compose UI APIs belong to the android-compose-ui skill.
-- Content-based sizing (`sizeThatFits()`, `PreferredSizeReportingStrategy.IntrinsicContentSize`) is labelled EAP in the docs at this pin; the official page for Compose Multiplatform 1.13.0-beta02 describes it, not the stable 1.12.2 release. The code blocks above are verbatim from the source page.
-- Source: https://github.com/JetBrains/kotlin-multiplatform-dev-docs/blob/54ca714a853f25f193b016207b89e09edfded5e6/topics/compose/ios/compose-swiftui-integration.md (pinned, fetched 2026-11-14)
+- Content-based sizing (`sizeThatFits()`, `PreferredSizeReportingStrategy.IntrinsicContentSize`) is labelled Experimental in the docs at this pin (previously EAP; Compose Multiplatform 1.13.0 is stable). The code blocks above are verbatim from the source page.
+- Source: https://github.com/JetBrains/kotlin-multiplatform-dev-docs/blob/0786b7cdaa9ce828bc12f6b630a1191ae05dd354/topics/compose/ios/compose-swiftui-integration.md (pinned, fetched 2026-12-10)
 
 ## Related
 

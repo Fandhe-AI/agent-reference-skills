@@ -92,8 +92,9 @@ actual fun determineCurrentRuntime(): CurrentRuntime {
 - HTML reports are generated in `sharedLogic/build/reports/tests`. `allTests/index.html` contains combined reports for common and iOS tests; `testDebugUnitTest` and `testReleaseUnitTest` hold the Android reports, which are currently not merged automatically into the `allTests` report.
 - The tutorial uses `expect` / `actual` for brevity; in more complex code, interfaces and factory functions are a better approach.
 - Rules: write common-code tests only with multiplatform libraries such as `kotlin.test` and add dependencies to `commonTest`; use `Asserter` only indirectly; run tests with each framework you intend to use; physics differences (for example scrolling inertia and friction) vary by platform, so test components on the target platform.
-- Kotest is mentioned as another multiplatform testing framework (data-driven and property-based testing).
+- Multiplatform testing frameworks mentioned: TestBalloon (supports all Kotlin Multiplatform targets, Kotlin Power Assert, and other assertion libraries; https://infix-de.github.io/testBalloon/latest/) and Kotest (data-driven and property-based testing).
 - This page covers `kotlin.test`-based KMP source set tests; for Compose UI tests (`runComposeUiTest`) and Jetpack Compose test APIs see the `android-testing` skill and `compose-ui/testing.md` in this skill.
+- Source: https://github.com/JetBrains/kotlin-multiplatform-dev-docs/blob/0786b7cdaa9ce828bc12f6b630a1191ae05dd354/topics/multiplatform-run-tests.md (pinned, fetched 2026-12-10)
 
 ## Related
 

@@ -115,7 +115,7 @@ Manually define the JVM JAR task:
 ```kotlin
 // Shared module's `build.gradle.kts` file
 plugins {
-    kotlin("multiplatform") version "2.4.21"
+    kotlin("multiplatform") version "2.5.0"
 }
 
 kotlin {
