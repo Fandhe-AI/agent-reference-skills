@@ -96,10 +96,10 @@ uv run winml build -c .\resnet_cpu.json -m microsoft/resnet-50 -o .\resnet_ci --
 - A saved configuration stores loader and export settings, not the source checkpoint path, so pass `-m` when running `winml build -c`. A saved configuration alone doesn't guarantee identical results across environments.
 - Only enable `--trust-remote-code` for model repositories you trust; it allows code from the model repository to execute locally.
 - Optional telemetry with consent: the first interactive run prompts (Enter accepts, `n` declines); change it via `telemetry.consent` in `%USERPROFILE%\.winml\config.json`. Telemetry is disabled in non-interactive and CI/CD contexts.
-- Preview and experimental workflows (CGIR/CGC workflows using preview runtime or EP packages; GGUF benchmarking through the Windows ML Tasks llama.cpp path) have their own status and requirements and aren't part of the standard CLI installation.
+- Preview and experimental workflows: CGIR/CGC workflows are experimental in Windows ML 2.9 and aren't supported for production use (with Windows ML CLI 0.5.0 or later you can export CGIR, benchmark ONNX through the Windows ML Runtime API or the Windows ML CG EP, and benchmark local GGUF or safetensors checkpoints through model-backed Tasks on a GPU; these need compatible runtime packages and drivers). GGUF benchmarking through the Windows ML Tasks llama.cpp path is also experimental. These workflows have their own status and requirements and aren't part of the standard CLI installation.
 - Also usable in CI/CD pipelines to validate models and prepare them for release (via a saved build configuration).
 - CLI issues and feature requests go to the `microsoft/winml-cli` GitHub repository.
-- Source: https://learn.microsoft.com/en-us/windows/ai/new-windows-ml/winml-cli (retrieved 2026-11-14)
+- Source: https://learn.microsoft.com/en-us/windows/ai/new-windows-ml/winml-cli (retrieved 2026-12-10; page updated 2026-11-20)
 
 ## Related
 

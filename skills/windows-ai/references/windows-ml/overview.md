@@ -26,7 +26,7 @@ using Microsoft.Windows.AI.MachineLearning; // ExecutionProviderCatalog
 - Performance: Windows ML works directly with dedicated GPU/NPU execution providers for to-the-metal performance on par with dedicated SDKs such as TensorRT for RTX or Qualcomm's AI Engine Direct; results vary by hardware configuration and model.
 - Integration with the Windows AI ecosystem: Windows AI APIs (built-in models), Foundry Local (ready-to-use AI models), and custom models via Windows ML APIs.
 - Feedback: search or create issues on the Windows App SDK GitHub (https://github.com/microsoft/WindowsAppSDK/issues).
-- Source: https://learn.microsoft.com/en-us/windows/ai/new-windows-ml/overview (retrieved 2026-11-14)
+- Source: https://learn.microsoft.com/en-us/windows/ai/new-windows-ml/overview (retrieved 2026-12-10; page updated 2026-11-18)
 
 ## Related
 

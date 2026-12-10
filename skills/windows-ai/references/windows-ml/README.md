@@ -33,9 +33,9 @@
 | Register Windows ML execution providers | Register installed execution providers with ONNX Runtime… | [register-execution-providers.md](./register-execution-providers.md) |
 | Run generative AI models with Windows ML (Preview) | Run LLMs and generative models with ONNX Runtime GenAI… | [run-genai-onnx-models.md](./run-genai-onnx-models.md) |
 | Windows ML Runtime API concepts | Core concepts of the experimental Windows ML Runtime API… | [runtime-concepts.md](./runtime-concepts.md) |
-| Set up a C++ project for the Windows ML Runtime API | Configure a native C++ project and create an IWinMLRuntime… | [runtime-get-started.md](./runtime-get-started.md) |
+| Set up a project for the Windows ML Runtime API | Configure a native C++, C#, or Python project and create an IWinMLRuntime… | [runtime-get-started.md](./runtime-get-started.md) |
 | Windows ML Runtime API overview (experimental) | Native C/C++ local AI inferencing framework for Windows… | [runtime-overview.md](./runtime-overview.md) |
-| Recognize speech with your own Whisper model using Windows ML (experimental) | Speech Recognition API composes a Whisper encoder and decoder… | [runtime-speech-recognition.md](./runtime-speech-recognition.md) |
+| Recognize speech with your own model using Windows ML (experimental) | Speech Recognition API over a checkpoint folder or a Whisper encoder and decoder… | [runtime-speech-recognition.md](./runtime-speech-recognition.md) |
 | Generate text with your own language model using Windows ML (experimental) | Text Generation API runs tokenization and decoding over your model… | [runtime-text-generation.md](./runtime-text-generation.md) |
 | Run a model with the Windows ML Runtime API | The standard Runtime API sequence: create runtime, load model… | [runtime-tutorial.md](./runtime-tutorial.md) |
 | Windows ML samples | Samples for using Windows ML across languages and frameworks… | [samples.md](./samples.md) |
@@ -44,7 +44,7 @@
 | Windows ML third-party notices | License terms for the optional, dynamically downloaded third-party components of Windows ML:… | [third-party-notices.md](./third-party-notices.md) |
 | Windows ML walkthrough | End-to-end walkthrough of running ResNet-50 image classification… | [tutorial.md](./tutorial.md) |
 | Update execution providers in Windows ML | Compatible EP updates are installed automatically by Windows ML… | [update-eps.md](./update-eps.md) |
-| WebGPU execution provider (experimental) | Experimental GPU execution provider using WebGPU (DirectX 12)… | [webgpu-ep-experimental.md](./webgpu-ep-experimental.md) |
+| WebGPU execution provider | GPU execution provider using WebGPU (DirectX 12); no longer experimental from Windows ML 2.5.96… | [webgpu-ep.md](./webgpu-ep.md) |
 | Use Windows ML CLI (winml-cli) with AI Agents | The `microsoft/winml-cli` repository ships three agent skills (`use-winml-cli`,… | [winml-cli-agent-skill.md](./winml-cli-agent-skill.md) |
 | winml analyze | Inspect ONNX operator and pattern support for a target execution provider before runtime… | [winml-cli-cmd-analyze.md](./winml-cli-cmd-analyze.md) |
 | winml build | Run the entire Windows ML CLI pipeline (export → optimize → quantize → compile) in one command.… | [winml-cli-cmd-build.md](./winml-cli-cmd-build.md) |

@@ -51,6 +51,7 @@ Console.WriteLine($"Transcription: {transcription}");
 - Requires Windows 11 version 24H2 (build 26100)+ and Windows App SDK 2.2.2-experimental9 (June 2026 Experimental) or later experimental release (previously documented as WinAppSDK 1.7.1+).
 - Important: the Speech Recognition API is currently experimental and **not supported** for use in production environments. Apps trying out this API should not be published to the Microsoft Store.
 - Distinct from the Windows ML Runtime Speech Recognition API (see [runtime-speech-recognition](../windows-ml/runtime-speech-recognition.md)), where the app brings its own Whisper ONNX encoder/decoder; this page's API uses the model provided by the OS.
+- Source: https://learn.microsoft.com/en-us/windows/ai/apis/speech-recognition (retrieved 2026-12-10; page updated 2026-12-07)
 
 ## Related
 

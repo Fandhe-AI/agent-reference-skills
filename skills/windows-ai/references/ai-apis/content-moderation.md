@@ -51,6 +51,8 @@ Severity level ceilings (`SeverityLevel`):
 - Pass `ContentFilterOptions` via `LanguageModelOptions.ContentFilterOptions` for `LanguageModel.GenerateResponseAsync`, or directly to `ImageDescriptionGenerator.DescribeAsync` for imaging APIs.
 - Callers of Windows AI APIs are responsible for their own abuse monitoring and related legal obligations.
 
+- Source: https://learn.microsoft.com/en-us/windows/ai/apis/content-moderation (retrieved 2026-12-10; page updated 2026-12-07)
+
 ## Related
 
 - [LanguageModelOptions and ContentFilterOptions](./language-model-options.md)
