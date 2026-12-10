@@ -2,7 +2,7 @@
 
 # Session budgets
 
-Optional hard spend ceiling set when creating a session, enforced at public list rates. The session pauses (goes `idle`) when the cap is reached rather than terminating. Beta header: `managed-agents-2026-04-01`.
+Optional spend budget set when creating a session, enforced at public list rates as a bound on new work (requests and open scripts in flight can still run past it). The session pauses (goes `idle`) when the cap is reached rather than terminating. Beta header: `managed-agents-2026-04-01`.
 
 ## Signature / Usage
 

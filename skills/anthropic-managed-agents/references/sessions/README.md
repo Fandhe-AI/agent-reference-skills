@@ -4,7 +4,7 @@ Claude Managed Agents のセッション運用ガイド。Agent SDK の sessions
 
 | Name | Description | Path |
 |------|-------------|------|
-| Session budgets | Optional hard spend ceiling set when creating a session, enforced at public list rates. | [budgets.md](./budgets.md) |
+| Session budgets | Optional spend budget set at session creation, bounding new work at public list rates. | [budgets.md](./budgets.md) |
 | Adding files | Upload files via the Files API and mount them in a session's sandbox for the agent to read and process. | [files.md](./files.md) |
 | Accessing GitHub | Mount a GitHub repository into the session sandbox and connect to the GitHub MCP server for cloning, reading, and creating pull requests. | [github.md](./github.md) |
 | MCP connector | Connect Model Context Protocol (MCP) servers to a Managed Agents agent, giving it access to external tools, data sources, and services. | [mcp-connector.md](./mcp-connector.md) |
@@ -19,9 +19,9 @@ Claude Managed Agents のセッション運用ガイド。Agent SDK の sessions
 | Tools | Built-in tools Claude uses autonomously within a session, plus custom user-defined tools your application executes and returns results for. | [tools.md](./tools.md) |
 | Errors in sessions with async tools | Errors that the API returns or reports for a session with async tools, with the fix and cause of each. | [async-tools-errors.md](./async-tools-errors.md) |
 | Async tools with other session features | How other Managed Agents features work in a session with async tools, and which rules apply. | [async-tools-features.md](./async-tools-features.md) |
-| Manage a session with async tools | Tasks that come up in a session with async tools while the agent's scripts and tool calls are open: sending a message, getting a report, ending a call or script early, interrupting | [async-tools-manage.md](./async-tools-manage.md) |
-| Script and thread rules for async tools | Rules for scripts, their calls, and threads in a session with async tools: how scripts run, shell behavior, when a thread goes idle, how the server closes calls, and what each stop | [async-tools-rules.md](./async-tools-rules.md) |
+| Manage a session with async tools | Tasks while an async-tools session has open scripts and calls: send a message, get a report, end a call or script early, interrupt. | [async-tools-manage.md](./async-tools-manage.md) |
+| Script and thread rules for async tools | Rules for scripts, their calls, and threads in an async-tools session: how scripts run, when a thread goes idle, how calls close, stop behavior. | [async-tools-rules.md](./async-tools-rules.md) |
 | Run a session with async tools | Turn on async tools when you create a session, then answer each tool call when its event arrives. | [async-tools-run.md](./async-tools-run.md) |
 | Use async tools safely | How to keep a risky step from running before its approval in a session with async tools, where a call that waits on you does not stop the agent's other work. | [async-tools-safety.md](./async-tools-safety.md) |
-| Build a client for async tools | Tutorial that builds one complete client for a session with async tools: it runs a slow custom tool (`deploy`) in the background, messages the agent while the tool runs, and detect | [async-tools-tutorial.md](./async-tools-tutorial.md) |
+| Build a client for async tools | Tutorial that builds one client for an async-tools session: run a slow custom tool in the background, message the agent meanwhile, detect completion. | [async-tools-tutorial.md](./async-tools-tutorial.md) |
 | Async tools in Claude Managed Agents | Lets the agent keep working and respond to your messages while its tool calls run. | [async-tools.md](./async-tools.md) |

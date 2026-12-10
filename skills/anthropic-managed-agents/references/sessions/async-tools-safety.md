@@ -6,7 +6,7 @@ How to keep a risky step from running before its approval in a session with asyn
 
 ## Signature / Usage
 
-Snippet taken from https://platform.claude.com/docs/en/managed-agents/budgets (the official safety page has no code); a hard spend cap set in the same request that creates the session (a budget cannot be added later):
+Snippet taken from https://platform.claude.com/docs/en/managed-agents/budgets (the official safety page has no code); a session budget (a bound on new work: open scripts and in-flight requests can still add cost past it) set in the same request that creates the session (a budget cannot be added later):
 
 ```bash
 curl -sS --fail-with-body https://api.anthropic.com/v1/sessions \

@@ -1,10 +1,10 @@
 ---
 name: anthropic-managed-agents
 description: >
-  Claude Managed Agents (platform.claude.com) リファレンス。Agents / Sessions / Environments API, async tools,
-  permission policies (auto, custom tools), workload authorization grants, Amazon Bedrock 版, SSE streaming,
-  threads / budgets, multiagent, deployments (cron), dreams, vaults, memory stores, self-hosted sandboxes,
-  self-hosted Managed Agents (Kubernetes / SSO / pause), webhooks, web 制限, MCP connector。
+  Claude Managed Agents (platform.claude.com) リファレンス。Agents/Sessions/Environments API, SSE streaming, async tools,
+  permission policies, threads/budgets, multiagent (subagents, workflows, advisor), deployments (cron), dreams, vaults,
+  memory stores, self-hosted sandboxes, self-hosted Managed Agents (Kubernetes/SSO), webhooks, web search/fetch 制限, Agent Skills,
+  MCP connector, user profiles, Bedrock。
 user-invocable: false
 ---
 

@@ -40,7 +40,7 @@ SESSION_ID=$(jq -r '.id' <<< "$session")
 
 ## Set a session budget
 
-Pass the optional `budget` object at creation to cap what a session can spend. A budget is a hard ceiling on the session's list cost: the platform prices everything the session consumes at public list rates, and the session stops issuing new model requests once the running total reaches `max_list_cost`. Set `type` to `limit` and give `max_list_cost` an `amount` and a `currency`. `amount` is a whole number of US cents written as a string (`"125"` is $1.25; a string so no floating-point rounding applies). `USD` is the only currency currently supported.
+Pass the optional `budget` object at creation to cap what a session can spend. A budget bounds new work against the session's list cost (in-flight requests and open scripts can finish past it, so the final cost can exceed `max_list_cost`): the platform prices everything the session consumes at public list rates, and the session stops issuing new model requests once the running total reaches `max_list_cost`. Set `type` to `limit` and give `max_list_cost` an `amount` and a `currency`. `amount` is a whole number of US cents written as a string (`"125"` is $1.25; a string so no floating-point rounding applies). `USD` is the only currency currently supported.
 
 ```json
 {"agent": "agent_...", "environment_id": "env_...", "budget": {"type": "limit", "max_list_cost": {"amount": "125", "currency": "USD"}}}
