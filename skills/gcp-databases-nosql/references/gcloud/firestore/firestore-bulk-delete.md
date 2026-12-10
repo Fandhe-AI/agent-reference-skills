@@ -94,12 +94,13 @@ gcloud firestore bulk-delete \
     --project=PROJECT_ID
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
+Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined and the corrections listed in Notes are applied.
 
 ```bash
 gcloud firestore bulk-delete \
     --collection-ids='specific collection group1','specific collection group2' \
-    --async
+    --async \
+    --project=PROJECT_ID
 ```
 
 ### gcloud beta firestore bulk-delete
