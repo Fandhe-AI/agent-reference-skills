@@ -44,6 +44,7 @@ Once wired up, `inngest.send()` autocompletes event names and validates payload 
 - Centralise your `new Inngest()` client and `eventType()` definitions in a single file (e.g., `inngest/client.ts`) so they can be imported anywhere events are sent or functions are defined.
 - When a runtime schema is provided via Zod/Valibot, the SDK validates event payloads at runtime in addition to compile time.
 - `step.waitForEvent()` also accepts an `eventType` variable and returns a fully-typed event payload.
+- `eventType().is(value)` (SDK 4.27.0+) narrows any value to the event type, such as JSON from another service or a `step.subscribe()` message: `if (userCreated.is(value)) { /* value.data typed */ }`. It checks the exact event name only, takes no wildcard event type, and does not validate `data` against the schema. In a multi-trigger function use `event.is(typeOrArray)`. Source: https://www.inngest.com/docs-markdown/reference/typescript/v4/functions/triggers (retrieved 2026-12-10)
 - Use `eventType().create()` to construct fully-typed event objects programmatically.
 
 ## Related

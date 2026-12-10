@@ -1,16 +1,16 @@
 ---
 name: inngest
 description: >
-  Inngest イベント駆動 Durable Execution。バックグラウンドジョブ、長時間ワークフロー。
+  Inngest イベント駆動 Durable Execution、バックグラウンドジョブ。
   createFunction, step.run, step.sleep, step.waitForEvent, step.invoke,
-  step.sendEvent, step.ai.infer, inngest.send, serve, checkpointing, Inngest CLI。
+  step.sendEvent, step.subscribe, step.ai.infer, inngest.send, serve, checkpointing, Inngest CLI。
   concurrency, throttle, debounce, rate-limit, batching, idempotency, singleton。
-  Realtime (channels, topics, useRealtime)、Sandbox (step.sandbox)、Agent Evals、MCP。
+  Realtime (channels, topics, useRealtime)、step.sandbox、Agent Evals、MCP。
   Next.js, Hono, Cloudflare Workers。
 user-invocable: false
 ---
 
-対象: TypeScript SDK `inngest` v4.26.2（npm latest）／公式ドキュメント https://www.inngest.com/docs-markdown/（取得日 2026-11-14。Sandboxes と 4.25〜4.26 の差分ページのみ 2026-11-14、その他は 2026-10-16 時点の v4.24.0 から据え置き）
+対象: TypeScript SDK `inngest` v4.27.0（npm latest、2026-11-23 リリース）／公式ドキュメント https://www.inngest.com/docs-markdown/（取得日 2026-12-10。`step.subscribe`・`is()`・Sandboxes の新規 5 ページ（exit-codes / run-code / run-owned / sandbox-functions / troubleshooting）のみ 2026-12-10 時点、Sandboxes の既存ページと 4.25〜4.26 の差分ページは 2026-11-14、その他は 2026-10-16 時点の v4.24.0 から据え置き。docs 全ページの再突き合わせは未実施）
 
 ## ディレクトリ構成
 
@@ -53,6 +53,7 @@ skills/inngest/
       step-send-event.md
       step-sleep.md
       step-sleep-until.md
+      step-subscribe.md
       step-wait-for-event.md
       step-wait-for-signal.md
       typescript-types.md
@@ -173,6 +174,7 @@ skills/inngest/
       commands.md
       custom-images.md
       durable-filesystems.md
+      exit-codes.md
       features-overview.md
       guides.md
       isolation-and-security.md
@@ -182,11 +184,15 @@ skills/inngest/
       pause-and-resume.md
       quick-start.md
       reference.md
+      run-code.md
+      run-owned.md
+      sandbox-functions.md
       secrets.md
       snapshots-and-restore.md
       ssh.md
       tools.md
       traces.md
+      troubleshooting.md
     realtime/
       README.md
       channels.md
@@ -249,6 +255,7 @@ skills/inngest/
 | step.invoke・並列ステップ・条件分岐・エラーハンドリング | steps | [references/steps/README.md](references/steps/README.md) |
 | step.fetch・step.waitForSignal による HTTP オフロード・シグナル待機 | steps | [references/steps/README.md](references/steps/README.md) |
 | step.metadata・ループ内 step の扱い | steps | [references/steps/README.md](references/steps/README.md) |
+| step.subscribe（inbox、experimental、`inboxMiddleware`）・`event.is()` による multi-trigger の型絞り込み | steps / events | [references/steps/README.md](references/steps/README.md) |
 | イベント送信・イベントペイロードスキーマ定義 | events | [references/events/README.md](references/events/README.md) |
 | ファンアウト・Webhook・イベント命名規約・TypeScript 型定義 | events | [references/events/README.md](references/events/README.md) |
 | セッションによるラン集約・CEL 式によるマッチング条件記述 | events | [references/events/README.md](references/events/README.md) |
@@ -276,7 +283,7 @@ skills/inngest/
 | useRealtime での購読・subscription token の発行 | realtime | [references/realtime/README.md](references/realtime/README.md) |
 | AI 応答のストリーミング・サーバー側購読 | realtime | [references/realtime/README.md](references/realtime/README.md) |
 | Realtime の制限・トラブルシュート | realtime | [references/realtime/README.md](references/realtime/README.md) |
-| Sandboxes（step.sandbox・microVM・snapshot / clone・secrets・tools・commands・limits）の利用 | sandboxes | [references/sandboxes/README.md](references/sandboxes/README.md) |
+| Sandboxes（step.sandbox・microVM・snapshot / clone・secrets・tools・commands・exitCodes・run-owned・runner・limits・troubleshooting）の利用 | sandboxes | [references/sandboxes/README.md](references/sandboxes/README.md) |
 | 典型的な使い方を知りたい | samples | [samples/README.md](samples/README.md) |
 | インストール・CLI コマンド・デプロイ手順を知りたい | scripts | [scripts/README.md](scripts/README.md) |
 | Inngest CLI（Cloud の run / trace 取得）・Docker で動かしたい | scripts | [scripts/README.md](scripts/README.md) |
