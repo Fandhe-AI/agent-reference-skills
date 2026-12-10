@@ -1,4 +1,4 @@
-<!-- source: https://code.claude.com/docs/en/workflows / last verified: 2026-11-14 -->
+<!-- source: https://code.claude.com/docs/en/workflows / last verified: 2026-12-10 -->
 
 # Dynamic workflows
 
@@ -79,8 +79,9 @@ Default is `medium`, or `small` on a Pro plan with v2.1.271+. The setting requir
 - `/deep-research <question>` is the only bundled workflow; it needs the WebSearch tool, and claims the verifiers can't check are listed as unverified instead of refuted. A fan-out in the Workflow tool is also described in the Agent SDK reference.
 - 2.1.323: workflows in the desktop app's Code tab pause at a usage limit and continue after it resets. After safeguards stop a workflow agent (or a forked skill), Claude is told to retry with a narrower prompt or tell you instead of doing the work itself.
 - 2.1.318: fixed workflows re-running finished agents when resumed after a usage limit.
-- Source: https://code.claude.com/docs/en/workflows.md (retrieved 2026-11-14)
-- Source: https://code.claude.com/docs/en/changelog.md (2.1.318, 2.1.323, retrieved 2026-11-14)
+- 2.1.340 (changelog): Esc also cancels a workflow you asked to resume while Claude was working; fixed workflows sometimes stopping with a "bad file descriptor" error.
+- Source: https://code.claude.com/docs/en/workflows.md (retrieved 2026-12-10)
+- Source: https://code.claude.com/docs/en/changelog.md (2.1.318, 2.1.323, 2.1.340, retrieved 2026-12-10)
 - When `availableModels` blocks a model a script requests for an agent, that agent runs on a substituted model under the same rules as subagents.
 - Save a run's script as a reusable command via `/workflows` → select run → `s`, to `.claude/workflows/` (project, shared) or `~/.claude/workflows/` (personal). Runs as `/<name>`. Accepts input via `args` global.
 - Workflow subagents always run in `acceptEdits` mode regardless of session permission mode; file edits auto-approve. Shell/web/MCP tools outside your allowlist can still prompt mid-run.

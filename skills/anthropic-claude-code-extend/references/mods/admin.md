@@ -1,4 +1,4 @@
-<!-- source: https://code.claude.com/docs/en/plugins/mods/admin / last verified: 2026-11-14 -->
+<!-- source: https://code.claude.com/docs/en/plugins/mods/admin / last verified: 2026-12-10 -->
 
 # Manage mods for your organization
 
@@ -87,7 +87,7 @@ Calls to look for in `calls:`:
 | Call | Meaning |
 |------|---------|
 | `$.fs.read`, `$.fs.write` | Reads / writes files anywhere the user can |
-| `$.process.run`, `$.process.spawn` | Starts programs as the user |
+| `$.process.run`, `$.process.spawn`, `$.process.open` | Starts programs as the user (a mod that calls `$.process.open` also lists `$.process.spawn` on its `calls:` line) |
 | `$.http.fetch` | Network requests |
 | `$.env.get`, `$.settings.read` | Reads env vars and settings (may hold API keys); `env reads:` names each variable |
 | `$.env.set` | Sets an env var for Claude Code and everything it starts; `env writes:` names each |
@@ -155,7 +155,7 @@ on('plugin.register', checkMod).catch(async ($, e, next) => {
 
 - 2.1.321: mods Claude writes in a session turn on without asking in auto and bypass modes, even with managed `allowUnsandboxedCommands: false` or `allowManagedDomainsOnly`, and don't load in `dontAsk` mode. A mod's own tool calls (`$.tool.call`, `$.mcp.call`) raise no permission prompt, even under your own ask rules or in `dontAsk` and `-p` runs; deny rules and organization policy still apply.
 - 2.1.304: mods' `settings.read` hooks receive each settings layer and can rewrite the merged settings, so a managed mod can make an organization's setting a ceiling, including the `cleanupPeriodDays` the retention sweep uses.
-- Source: https://code.claude.com/docs/en/plugins/mods/admin.md (retrieved 2026-11-14)
+- Source: https://code.claude.com/docs/en/plugins/mods/admin.md (retrieved 2026-12-10)
 - Source: https://code.claude.com/docs/en/changelog.md (2.1.304, 2.1.321, retrieved 2026-11-14)
 
 ## Related

@@ -1,4 +1,4 @@
-<!-- source: https://code.claude.com/docs/en/advisor / last verified: 2026-11-14 -->
+<!-- source: https://code.claude.com/docs/en/advisor / last verified: 2026-12-10 -->
 
 # Advisor tool
 
@@ -52,9 +52,11 @@ Fable 5.2 requires Claude Code v2.1.321+, and Fable 5.1 requires v2.1.257+. Sonn
 - Toggling `/advisor` mid-session does not invalidate the main model's prompt cache.
 - Requires a supported main model: Fable, Opus 4.6+, Sonnet 4.6+, Haiku 4.5, or Haiku 5.5.
 - Requires feature-flag fetching unless you're on Claude Platform on AWS: the advisor is turned on through a feature flag fetched from Anthropic, so it stays off when a variable that turns flag fetching off (such as `DISABLE_TELEMETRY`) is set.
-- `/advisor off` (or **No advisor** in the picker) turns the advisor off. Aliases `fable`, `opus`, `sonnet` resolve to Claude Code's built-in default version for each family, or pass a full model ID such as `claude-opus-5-5`.
+- `/advisor off` (or **No advisor** in the picker) turns the advisor off. Aliases `fable`, `opus`, `sonnet` resolve to Claude Code's built-in default version for each family, or pass a full model ID such as `claude-opus-5-5` or `claude-haiku-5-5`.
 - A saved advisor the current main model doesn't support is kept and activates after switching to a compatible main model with `/model`; if the API already refused it in the conversation, it stays off until `/clear` or `/compact`. An advisor ranking below the main model is not attached to the main model's requests (subagents whose own model satisfies the pairing may still use it); if the API refuses an attached pairing, Claude Code resends without the advisor with no error shown. Through an LLM gateway, availability depends on the gateway forwarding the advisor tool intact.
-- Source: https://code.claude.com/docs/en/advisor (retrieved 2026-11-14)
+- 2.1.337 (changelog): a conversation no longer fails on every message when the API rejects the advisor's model; the request retries without the advisor.
+- Source: https://code.claude.com/docs/en/advisor (retrieved 2026-12-10)
+- Source: https://code.claude.com/docs/en/changelog.md (2.1.337, retrieved 2026-12-10)
 - `CLAUDE_CODE_DISABLE_ADVISOR_TOOL=1` disables the tool entirely; `/advisor` becomes unavailable and `advisorModel` is ignored.
 - Compare with `opusplan` (stronger model during plan mode only), subagents with `model` set (stronger model for a whole delegated subtask), and `/model` (switches for all subsequent turns).
 

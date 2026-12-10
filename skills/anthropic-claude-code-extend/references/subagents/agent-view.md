@@ -1,4 +1,4 @@
-<!-- source: https://code.claude.com/docs/en/agent-view / last verified: 2026-11-14 -->
+<!-- source: https://code.claude.com/docs/en/agent-view / last verified: 2026-12-10 -->
 
 # Agent view
 
@@ -89,8 +89,9 @@ JSON entry fields: `cwd`, `kind` (`interactive` / `background`), `startedAt` alw
 - 2.1.325: new sessions from the agents view opened with `←` start in the session's folder instead of where the shell last ran `cd`.
 - 2.1.323: `claude rm` and the agents view say a session is removed from the list, not deleted (`claude rm` help says the conversation is kept and `claude --resume` lists it). `/logout` in a background session now signs out every session on the computer and ends the session. The move-to-background key now works in `claude attach` and `claude agents` sessions; to detach with `Ctrl+B d`, press `d` within 800 ms of `Ctrl+B`.
 - 2.1.311: `Ctrl+D` in agent view matches the prompt: on an empty input, pressing it twice exits. The "background service did not respond" error now suggests `claude daemon stop --any` (which ends background sessions) instead of the disabled `claude daemon restart`.
-- Source: https://code.claude.com/docs/en/agent-view.md (retrieved 2026-11-14)
-- Source: https://code.claude.com/docs/en/changelog.md (2.1.311, 2.1.323, 2.1.325, retrieved 2026-11-14)
+- 2.1.341 (changelog): while the agents view is open, finished agents usually stay ready for up to 4 hours instead of one; it remembers your `/model`, `/effort` and `/fast` choices for new sessions after an update; background sessions on macOS restart the next time you open `claude agents` after you log out of your Mac. 2.1.337 (changelog): read-only helper processes of the IDE extensions and the desktop app no longer appear in `/list-agents` and `claude agents`.
+- Source: https://code.claude.com/docs/en/agent-view.md (retrieved 2026-12-10)
+- Source: https://code.claude.com/docs/en/changelog.md (2.1.311, 2.1.323, 2.1.325, 2.1.337, 2.1.341, retrieved 2026-12-10)
 
 ## Related
 
