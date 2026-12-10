@@ -57,39 +57,6 @@ When an S3 Batch Operations job uses an "all versions" S3 Inventory report as a 
 
 1. The generated CSV file contains a header row. To use this CSV file as input for an S3 Batch Operations job, you must remove the header row, because Batch Operations doesn't support header rows on CSV manifests.
 
-   To remove the header row, you can run one of the following commands on the file. Replace {{`file.csv`}} with the name of your CSV file.
-
-   Adapted (not in the official docs): the macOS/Linux command uses a `mktemp` file and quotes the input path, and the PowerShell script writes to a unique file created by `[System.IO.Path]::GetTempFileName()` instead of a fixed `temp.csv` or `<file>.tmp`, so an existing file is not truncated.
-
-   **For macOS and Linux machines**, run the `tail` command in a Terminal window.
-
-   ```
-   tmp="$(mktemp)" && tail -n +2 "{{file.csv}}" > "$tmp" && mv "$tmp" "{{file.csv}}"
-   ```
-
-   **For Windows machines**, run the following script in a Windows PowerShell window. Replace `{{File-location}}` with the path to your file, and `{{file.csv}}` with the file name.
-
-   ```
-   $ins = New-Object System.IO.StreamReader "{{File-location}}\{{file.csv}}"
-   $tmpPath = [System.IO.Path]::GetTempFileName()
-   $outs = New-Object System.IO.StreamWriter $tmpPath
-   try {
-       $skip = 0
-       while ( !$ins.EndOfStream ) {
-           $line = $ins.ReadLine();
-           if ( $skip -ne 0 ) {
-               $outs.WriteLine($line);
-           } else {
-               $skip = 1
-           }
-       }
-   } finally {
-       $outs.Close();
-       $ins.Close();
-   }
-   Move-Item $tmpPath "{{File-location}}\{{file.csv}}" -Force
-   ```
-
 1. After removing the header row from the CSV file, you are ready to use it as a manifest in an S3 Batch Operations job. Upload the CSV file to an S3 bucket or location of your choosing, and then create a Batch Operations job using the CSV file as the manifest.
 
    For more information about creating a Batch Operations job, see [Creating an S3 Batch Operations job](https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-ops-create-job.html).
@@ -97,7 +64,7 @@ When an S3 Batch Operations job uses an "all versions" S3 Inventory report as a 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/inventory-configure-bops.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/inventory-configure-bops.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Adapted from the official docs: the header-removal commands avoid writing to a fixed `tmp.csv` / `temp.csv` (PowerShell uses a uniquely created temp file) and quote the input path.
+- Omitted: the source's header-row removal commands (the macOS/Linux `tail` command and the Windows PowerShell script) and the sentence that introduces them. They write to a fixed `tmp.csv` / `temp.csv` file that truncates an existing file of that name, and a safe form would need commands that are not in the source.
 - The source marks user input placeholders with `{{...}}`; they are kept verbatim.
 
 ## Related
