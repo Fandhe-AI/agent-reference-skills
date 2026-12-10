@@ -21,8 +21,10 @@ Security and privacy principles for plugin tools that access user data, third-pa
   - Verify and enforce scopes on every tool call. Return a `401` response for expired or malformed tokens.
   - For built-in identity, avoid storing long-lived secrets; use the provided auth context instead.
 - Operational readiness: run security reviews before launch (especially for regulated data), monitor for anomalous traffic patterns and set up alerts for repeated errors or failed auth attempts, and keep third-party dependencies, libraries, and build tooling patched to mitigate supply chain risks.
-- Source: https://developers.openai.com/plugins/guides/security-privacy (local .md twin copy, fetched 2026-11-14).
+- Widget origins: for remote MCP apps registered with ChatGPT, generated widget origins are derived from the exact MCP server URL. Update API CORS allowlists and embedded pages' `frame-ancestors` policies when the widget origin changes; widget CSP metadata does not update those policies, and browser storage under the old origin is not available at the new origin. See [widget-origin-migration.md](./widget-origin-migration.md) and the Widget origins section of `build/chatgpt-ui.md`.
+- Source: https://developers.openai.com/plugins/guides/security-privacy (local .md twin copy, fetched 2026-11-14; widget origins paragraph re-fetched 2026-12-10).
 
 ## Related
 
 - [Optimize Metadata](./optimize-metadata.md)
+- [Migrate to generated widget origins](./widget-origin-migration.md)
