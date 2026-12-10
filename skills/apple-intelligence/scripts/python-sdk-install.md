@@ -1,10 +1,10 @@
 ---
-source: https://raw.githubusercontent.com/apple/python-apple-fm-sdk/v0.2.2/README.md, https://raw.githubusercontent.com/apple/python-apple-fm-sdk/v0.2.2/docs/source/getting_started.rst, https://raw.githubusercontent.com/apple/python-apple-fm-sdk/v0.2.2/docs/source/index.rst
+source: https://raw.githubusercontent.com/apple/python-apple-fm-sdk/v0.2.3/README.md, https://raw.githubusercontent.com/apple/python-apple-fm-sdk/v0.2.3/docs/source/getting_started.rst, https://raw.githubusercontent.com/apple/python-apple-fm-sdk/v0.2.3/docs/source/index.rst
 ---
 
 # python-sdk-install
 
-Install commands for the Foundation Models SDK for Python (`apple-fm-sdk` 0.2.2, GitHub tag `v0.2.2`). For the API itself, see `references/python-sdk/`.
+Install commands for the Foundation Models SDK for Python (`apple-fm-sdk` 0.2.3, GitHub tag `v0.2.3`). For the API itself, see `references/python-sdk/`.
 
 ## Requirements
 
