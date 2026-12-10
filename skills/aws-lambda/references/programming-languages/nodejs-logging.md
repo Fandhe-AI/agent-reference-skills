@@ -424,7 +424,6 @@ Log groups aren't deleted automatically when you delete a function. To avoid sto
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/nodejs-logging.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/nodejs-logging.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Adapted from the official docs: the logging example emits an allowlist of environment variables instead of `process.env`, which holds `AWS_SESSION_TOKEN` and other credentials.
-- Caution: in `get-logs.sh`, `{{my-function}}` and `{{stream1}}` are placeholders of the official example (the twin's replaceable values), not literal names; replace them with the function name and an existing log stream name of the log group `/aws/lambda/<function name>` before running the script.
 - Adapted from the official docs: the function logs only the keys of the event (`Object.keys(event)`) instead of `JSON.stringify(event)`, because an event can carry credentials or personal data (for example, API Gateway headers such as `Authorization`) that would be written to CloudWatch Logs; the example log output shows `EVENT KEYS` accordingly.
 
 ## Related

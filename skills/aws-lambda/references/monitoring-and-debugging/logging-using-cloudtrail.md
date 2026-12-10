@@ -235,7 +235,6 @@ For information about CloudTrail record contents, see [CloudTrail record content
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/logging-using-cloudtrail.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/logging-using-cloudtrail.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Mechanical change (MD051): the in-page fragment links (`#cloudtrail-ESM-troubleshooting`) were made absolute URLs of this page (https://docs.aws.amazon.com/lambda/latest/dg/logging-using-cloudtrail.html#<fragment>); the wording is unchanged.
 - The `{{...}}` values in the commands, code and text are placeholders as written in the source page (the replaceable values of the Markdown twin), not literal values; replace them before running the commands or building the code.
-- Caution: the example log entries use `AKIAIOSFODNN7EXAMPLE`, `111122223333` and `A1B2C3D4E5F6G7EXAMPLE`, which are the documentation placeholders of the source, not real credentials or accounts.
 
 ## Related
 
