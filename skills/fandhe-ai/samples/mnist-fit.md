@@ -25,6 +25,22 @@ cargo run -p fandhe-ai --example mnist_mlp --release -- --save-dir '/path/to/new
 - 保存先は**まだ存在しないパス**に限る。既に何かがある場合は非 0 終了し、何も削除しない。保存先の親ディレクトリは既に存在している必要がある（example が作成するのは最終ディレクトリだけ。`check_save_dir_absent`）。省略時はカレント直下の `mnist_mlp_model` で、2 回目の実行は失敗する（保存物は残るので削除するか別の `--save-dir` を指定する）。
 - 保存先とその祖先は利用者が管理する信頼できるローカルのものにする。他ユーザーが書き込める共有ディレクトリ（`/tmp` 等）は指定しない。
 
+### 対応環境
+
+終了コード 0 になるのは、公開判定 `compat::model_save_supported()` と `compat::model_load_supported()` がともに `true` の環境で、学習・保存・読み込み・出力一致の確認がすべて成功した場合に限る。起動直後にこの判定を確かめ、`false` ならデータの読み込み・学習・保存先の作成の前に非 0 終了する。対応範囲の正は公開関数の rustdoc（現時点は Linux x86_64 / aarch64 と macOS）。
+
+### 実データ（MNIST）で試す
+
+example 自身はネットワークに出ず、取得元の URL も sha256 値も同梱しない（取得と検証は利用者の責務）。
+
+1. 信頼できる配布元から MNIST の 4 ファイル（`.gz`）を取得する。
+2. `sha256sum` 等で、配布元が示す値と照合してデータの真正性を確かめる。
+3. `gunzip` で展開する。
+4. 次の固定ファイル名で 1 つのディレクトリに置く: `train-images-idx3-ubyte` / `train-labels-idx1-ubyte` / `t10k-images-idx3-ubyte` / `t10k-labels-idx1-ubyte`
+5. そのディレクトリを位置引数で渡して実行する。
+
+IDX は magic・次元・件数・長さを先に検証し、不正な入力は型付きエラーで非 0 終了する。
+
 ### 主要部分の抜粋
 
 IDX 読み込み・引数解析・合成データ生成・テスト用モジュールは省略し、学習と保存往復に関わる関数だけを元の順序で抜粋する（各ブロックは原文の連続範囲、ブロック間の `// ...（省略）...` は編集者の省略表記）。全文は Source の example を参照。
@@ -156,21 +172,10 @@ fn run_with(args: &Args, round_trip_supported: bool) -> Result<RunOutcome, DynEr
 
 ## Options / Props
 
-### 対応環境
-
-終了コード 0 になるのは、公開判定 `compat::model_save_supported()` と `compat::model_load_supported()` がともに `true` の環境で、学習・保存・読み込み・出力一致の確認がすべて成功した場合に限る。起動直後にこの判定を確かめ、`false` ならデータの読み込み・学習・保存先の作成の前に非 0 終了する。対応範囲の正は公開関数の rustdoc（現時点は Linux x86_64 / aarch64 と macOS）。
-
-### 実データ（MNIST）で試す
-
-example 自身はネットワークに出ず、取得元の URL も sha256 値も同梱しない（取得と検証は利用者の責務）。
-
-1. 信頼できる配布元から MNIST の 4 ファイル（`.gz`）を取得する。
-2. `sha256sum` 等で、配布元が示す値と照合してデータの真正性を確かめる。
-3. `gunzip` で展開する。
-4. 次の固定ファイル名で 1 つのディレクトリに置く: `train-images-idx3-ubyte` / `train-labels-idx1-ubyte` / `t10k-images-idx3-ubyte` / `t10k-labels-idx1-ubyte`
-5. そのディレクトリを位置引数で渡して実行する。
-
-IDX は magic・次元・件数・長さを先に検証し、不正な入力は型付きエラーで非 0 終了する。
+| 引数 | 型 | 既定 | 説明 |
+| --- | --- | --- | --- |
+| 位置引数（`<mnist-idx-dir>`） | パス | なし（合成データ） | 展開済み MNIST IDX 4 ファイルを置いたディレクトリ |
+| `--save-dir <path>` | パス | `mnist_mlp_model` | `save_model` の保存先。まだ存在しないパスに限る |
 
 ## Notes
 
@@ -179,3 +184,9 @@ IDX は magic・次元・件数・長さを先に検証し、不正な入力は�
 - 0.17.2 で追加された example。`fit` の CPU 学習の例で、GPU 学習は `gpu-fit.md`。学習ループを自分で書く版は `training-loop.md`
 - `save_model` / `load_model` の契約は `references/api/compat-model-io.md`
 - Source: https://fandhe-ai.github.io/fandhe-ai/examples/mnist-fit/ と https://raw.githubusercontent.com/Fandhe-AI/fandhe-ai/v0.17.2/site/examples/mnist-fit.md（v0.17.2, 取得日 2026-12-10。コードは `crates/facade/examples/mnist_mlp.rs` の抜粋）
+
+## Related
+
+- [GPU Fit](./gpu-fit.md)
+- [Training Loop](./training-loop.md)
+- [compat: save_model / load_model](../references/api/compat-model-io.md)

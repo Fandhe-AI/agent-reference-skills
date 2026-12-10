@@ -6,6 +6,8 @@ source: https://raw.githubusercontent.com/Fandhe-AI/fandhe-ai/v0.17.2/crates/fac
 
 `Sequential::fit_on_with_callbacks` で GPU 上の学習を行う。`Linear → ReLU → Linear`・`CrossEntropy`・`Adam` の 2 クラス分類を、macOS は `Device::Metal`、それ以外は `Device::Cuda(0)` で学習する。GPU が使えない環境では理由を標準エラーに出して終了コード 0 で終わる。
 
+## Signature / Usage
+
 ```rust
 use std::process::ExitCode;
 
@@ -201,3 +203,9 @@ mod tests {
 - `device_fit_caps` や ROCm（`fit_on` 未対応）は `references/guides/gpu-training.md` と `references/internals/backend-rocm.md`
 - GPU のカーネル・プログラミングモデルは `nvidia-cuda` / `apple-silicon` / `amd-rocm` スキルの担当
 - Source: https://raw.githubusercontent.com/Fandhe-AI/fandhe-ai/v0.17.2/crates/facade/examples/gpu_fit.rs（v0.17.2, 取得日 2026-12-10。モジュール doc の `//!` は省略）
+
+## Related
+
+- [GPU での学習](../references/guides/gpu-training.md)
+- [backend-rocm](../references/internals/backend-rocm.md)
+- [MNIST Fit](./mnist-fit.md)
