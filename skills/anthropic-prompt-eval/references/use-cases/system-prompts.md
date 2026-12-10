@@ -45,6 +45,7 @@ model's knowledge cutoff.
   - Claude Sonnet 4.5 — January 18, 2026, November 19, 2025, and September 29, 2025
   - Claude Opus 3 — May 29, 2026 and July 12, 2024
   - Older cards on the overview: Claude Opus 4.1, Claude Opus 4, Claude Sonnet 4, Claude Sonnet 3.7, Claude Sonnet 3.5, Claude Haiku 3.5, Claude Haiku 3.
+- Knowledge cutoffs are not listed in the overview's entry list; the per-model pages' `<knowledge_cutoff>` blocks (re-read 2026-12-10) give the values quoted in the Source line below, including end of Jan 2026 for Claude Opus 4.7.
 - Source: https://platform.claude.com/docs/en/release-notes/system-prompts/overview and each per-model page's `## <date>` headings (retrieved 2026-12-10; entry dates re-read from the `## <date>` headings of every per-model page). The Fable 5.2 knowledge-cutoff statement is from `claude-fable-5-2`; the per-model pages' `<knowledge_cutoff>` blocks (re-read 2026-12-10) give end of Jun 2026 for Haiku 5.5 / Sonnet 5.5 / Opus 5.5 / Fable 5.1, end of May 2026 for Opus 5, and end of Jan 2026 for Sonnet 5 / Fable 5 / Opus 4.8 / Opus 4.7.
 - Full verbatim system prompt text is not reproduced in this reference (the per-model pages are long). For the exact wording of an entry, read the per-model page directly at the URL pattern above.
 

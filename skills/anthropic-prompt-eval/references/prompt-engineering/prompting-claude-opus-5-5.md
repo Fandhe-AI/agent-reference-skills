@@ -58,7 +58,7 @@ It goes on to name four unwanted stops: (1) a long summary announcing the next s
 
 ## Safeguard refusals
 
-Safety classifiers cover biology, cybersecurity, and reasoning extraction.
+Claude Opus 5.5 runs safety classifiers, including for biology, cybersecurity, and reasoning extraction.
 
 - Biology: same safeguards as Claude Fable 5.1; new if coming from Opus 5. Everyday health/educational questions unaffected; life sciences work: Life Sciences Verification Program.
 - Cybersecurity: finding vulnerabilities in source code is allowed; high-risk dual-use isn't; legitimate blocked work: Cyber Verification Program.
@@ -141,6 +141,8 @@ Output a vanilla HTML/CSS personal website with placeholder data. Do not use a c
 ## Notes
 
 - Four breaking API changes when migrating from Opus 5 are in the model migration guide (not on this page); API parameter details (`effort`, `thinking.display`, beta headers) are an anthropic-api-core topic.
+- Server-side fallback (`fallbacks: "default"`, beta) in `## Safeguard refusals` is stated as on the source page; the API request parameters and beta details belong to anthropic-api-core, which is authoritative (see the source's Refusals and fallback page).
+- The Cryptography refusal bullet is on the source page's list although the source's intro says classifiers cover biology, cybersecurity, and reasoning extraction ("including for" is not exhaustive).
 - Beta header names above are stated as on the source page.
 - Source: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5 (Safeguard refusals section re-read 2026-12-10 via the `.md` twin; `cryptanalysis` added).
 

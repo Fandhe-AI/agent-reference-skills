@@ -151,7 +151,7 @@ Detailed configuration of `effort`, `thinking`, and `output_config` is an anthro
 
 ### Long-horizon reasoning and state tracking
 
-Only Claude Sonnet 4.5 and Claude Haiku 4.5 have [context awareness](https://platform.claude.com/docs/en/build-with-claude/context-windows#context-awareness) (tracking remaining token budget); no other model receives it. Claude Sonnet 4.5 is retired on Anthropic-operated platforms (see Model deprecations). For harnesses that compact context, tell Claude explicitly that context is auto-compacted so it does not stop tasks early. The [memory tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool) pairs well with context awareness.
+Only Claude Sonnet 4.5 and Claude Haiku 4.5 have [context awareness](https://platform.claude.com/docs/en/build-with-claude/context-windows#context-awareness) (tracking remaining token budget). Claude Sonnet 4.5 is retired on Anthropic-operated platforms (see Model deprecations). For harnesses that compact context, tell Claude explicitly that context is auto-compacted so it does not stop tasks early. The [memory tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool) pairs well with context awareness.
 
 For multi-context-window workflows: use a distinct first-window prompt to set up scaffolding (tests, setup scripts); have Claude write tests to a structured file (`tests.json`); create quality-of-life scripts (`init.sh`); prefer starting fresh over compaction when Claude can rediscover state from the filesystem/git; provide verification tools (for example Playwright MCP); encourage full context usage without leaving uncommitted work.
 
@@ -255,6 +255,7 @@ See the Claude Sonnet 5.5 migration guide (`/docs/en/models/sonnet-5-5/migration
 
 - Parameter-level detail for `thinking`, `effort`, and `output_config` (schemas, request/response shapes) belongs to anthropic-api-core; this page covers prompting technique only.
 - Source: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices (re-compared against the full page 2026-12-10: context-awareness model list corrected, Payments section added; earlier Claude Fable 5.2 / Mythos 5.2 additions synced 2026-11-14).
+- Source inconsistency: the source says "Only Claude Sonnet 4.5 and Claude Haiku 4.5 have context awareness" while the model list at the top of the page does not include Claude Sonnet 4.5, and the next paragraph says Sonnet 4.5 is retired on Anthropic-operated platforms. Both statements are kept as on the source page (retrieved 2026-12-10); the page does not state whether the current models (Sonnet 5.5, Sonnet 5, Sonnet 4.6, etc.) have context awareness, so do not infer either way. Check the context-windows page of the official docs.
 
 ## Related
 
