@@ -71,7 +71,9 @@ Your own `SOUL.md` in `HERMES_HOME` is the exception: a scanner hit logs a warni
 
 ## Notes
 
+- A context file (or symlink) whose resolved target lies outside the project (the git root, else the working directory) or is on the file read deny-list is skipped. When that root is your home directory or above (a dotfiles repo at `$HOME`, or a session started in `$HOME`), the target must instead stay inside the file's own directory. Subdirectory context files follow the same rule, with the session's working directory as the root.
 - The v0.22.2 docs do not mention an `/init` command for generating `AGENTS.md` on this page; it is therefore not documented here.
+- Source: https://hermes-agent.nousresearch.com/docs/user-guide/features/context-files (pinned to v1.0.0, retrieved 2026-12-09)
 
 ## Related
 

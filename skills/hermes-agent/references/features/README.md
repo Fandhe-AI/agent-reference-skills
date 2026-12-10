@@ -2,7 +2,7 @@
 
 | Name | Description | Path |
 |------|-------------|------|
-| Bot Screen | On a headless Linux gateway host each bot gets its own Xfce desktop that its `computer_use` and headed browser act on, streamed live into Hermes Desktop. | [bot-screen.md](./bot-screen.md) |
+| Agent Screen (Bot Screen) | On a headless Linux machine each agent gets its own Xfce desktop that its `computer_use` and headed browser act on, streamed live into Hermes Desktop. | [bot-screen.md](./bot-screen.md) |
 | Browser | Browser automation toolset with multiple backends: Browser Use cloud, Browserbase, Firecrawl, Camofox, Lightpanda, local Chromium-family via CDP, and local Chromium through `agent-browser`. | [browser.md](./browser.md) |
 | Built-in Plugins | Plugins bundled in the Hermes repository under `<repo>/plugins/<name>/`. | [built-in-plugins.md](./built-in-plugins.md) |
 | Codex App-Server Runtime (optional) | Opt-in runtime that hands `openai/*`, `openai-codex/*` and named custom provider turns to the Codex CLI app-server. | [codex-app-server-runtime.md](./codex-app-server-runtime.md) |
@@ -11,9 +11,10 @@
 | Context References | Type `@` followed by a reference to inject content into a message. | [context-references.md](./context-references.md) |
 | Passwords & Logins | The agent signs into sites, pays and fills addresses without ever seeing a password. | [credential-vault.md](./credential-vault.md) |
 | Curator | Background maintenance pass for agent-created skills. | [curator.md](./curator.md) |
+| Execution on This Computer | Lets a remote or Hermes Cloud agent run commands and read, write, edit and search files on the computer where the Hermes Desktop app is open (`device="user"`). | [execution-on-this-computer.md](./execution-on-this-computer.md) |
 | Deliverable Mode (Artifacts in Chat) | In a messaging gateway (Slack, Discord, Telegram, WhatsApp, Signal, etc.), generated files are delivered as native attachments. | [deliverable-mode.md](./deliverable-mode.md) |
 | Document Extraction | The `read_file` tool automatically converts common document formats to readable Markdown text so the agent can inspect PDFs and spreadsheets like source code. | [document-extraction.md](./document-extraction.md) |
-| Extending the Dashboard | Themes, UI plugins, and backend plugins for the web dashboard (`hermes dashboard`). | [extending-the-dashboard.md](./extending-the-dashboard.md) |
+| Extending the Dashboard | Deprecated: themes, UI plugins, and backend plugins for the web dashboard (`hermes dashboard`). | [extending-the-dashboard.md](./extending-the-dashboard.md) |
 | Image Generation | Hermes generates images from text prompts via FAL.ai (eleven models) and other backends. | [image-generation.md](./image-generation.md) |
 | Language Packs | Hermes ships 17 UI languages (`display.language`). | [language-packs.md](./language-packs.md) |
 | LSP — Semantic Diagnostics | Hermes runs real language servers (pyright, gopls, rust-analyzer, typescript-language-server, clangd and more) as background subprocesses and feeds their semantic diagnostics into the post-write check used by `write_file` and `patch`. | [lsp.md](./lsp.md) |
@@ -37,6 +38,7 @@
 | Vision | Multimodal vision: attach images (clipboard paste, gateway photos) and the agent analyzes them with any vision-capable model. | [vision.md](./vision.md) |
 | Voice Mode | Hermes supports hands-free voice interaction in the CLI and through gateway platforms (Telegram, Discord). | [voice-mode.md](./voice-mode.md) |
 | Wake Word | Hands-free "Hey Hermes" trigger for the CLI, TUI and desktop app. | [wake-word.md](./wake-word.md) |
-| Hermes Web Dashboard | Browser-based administration panel (`hermes dashboard`) for configuration, API keys, MCP servers, messaging pairing and channels, webhooks, the gateway, memory, credentials, sessions, logs, analytics, cron jobs and skills. | [web-dashboard.md](./web-dashboard.md) |
+| Webapp Authentication | Remote sign-in for the gateway Webapp and remote Desktop connections: Nous Portal OAuth, username/password, deployment session tokens and self-hosted OIDC (`hermes webapp register` / `password`). | [webapp-auth.md](./webapp-auth.md) |
+| Hermes Web Dashboard | Deprecated browser-based administration panel (`hermes dashboard`) for configuration, API keys, MCP servers, messaging pairing and channels, webhooks, the gateway, memory, credentials, sessions, logs, analytics, cron jobs and skills. | [web-dashboard.md](./web-dashboard.md) |
 | Web Search & Extract | Two model-callable web tools backed by multiple providers: `web_search` (ranked results) and `web_extract` (readable content from URLs). | [web-search.md](./web-search.md) |
 | X (Twitter) Search | The `x_search` tool searches X posts, profiles and threads using xAI's built-in `x_search` Responses tool at `https://api.x.ai/v1/responses`. | [x-search.md](./x-search.md) |

@@ -6,6 +6,9 @@ Automatic failover to backup LLM providers when the primary model is unavailable
 
 ```bash
 hermes fallback          # interactive manager; subcommands: add, list (ls), remove (rm), clear
+hermes fallback check            # static: resolve each entry and its credentials, no inference
+hermes fallback check --live     # also send one minimal request per entry, in parallel
+hermes fallback check --live --json
 ```
 
 ```yaml
@@ -14,7 +17,7 @@ fallback_providers:
     model: anthropic/claude-sonnet-4
 ```
 
-Each entry requires both `provider` and `model`; entries missing either are ignored. Custom OpenAI-compatible endpoint entry:
+Each entry requires both `provider` and `model`; entries missing either (and string entries such as `custom/my-model`) are ignored: Hermes logs one warning naming each ignored entry, and `hermes fallback list` / `hermes fallback check` list them by position with the missing key. Custom OpenAI-compatible endpoint entry:
 
 ```yaml
 fallback_providers:
@@ -66,6 +69,10 @@ Auto chain with `provider: auto`: main provider + main model, then `auxiliary.<t
 
 ## Notes
 
+- `hermes fallback check` reports whether each entry would work if the switch reached it, without starting an agent session. Each entry resolves exactly as the fallback switch resolves it and the chain is never walked. `--live` sends one short, non-retried completion per statically ready entry over that provider's own API; an empty or malformed answer, a `failed`/`cancelled` status or an error on the choice counts as a failure. Exit status is 1 when any entry is not ready (usable in cron and CI). `--json` prints `profile`, `live`, `ready`, `checked_at`, `dropped_entries` and one result per entry (`provider`, `model`, `base_url`, `api_mode`, `auth_source`, `configured`, `auth_ready`, `inference_ready`, `latency_ms`, `model_returned`, `error_class`, `error`, `ready`, `status`); `status` is `ready`, `ready (static)`, `config`, `auth`, `model_mismatch`, `live_response` or `live_<reason>` (`live_auth`, `live_timeout`, `live_rate_limit`, `live_model_not_found`, ...). Credentials are never printed. `hermes -p <profile> fallback check` checks another profile's chain.
+- Every surface (CLI, TUI, Desktop, messaging platforms) shows a display-only notice when the switch happens, before the fallback model answers, e.g. `Model fallback: qwen4-max via alibaba could not respond (rate limit: HTTP 429: quota exceeded); using grok-5 via xai.` (provider error shortened, secrets masked); it is hidden when `display.suppress_warning_notifications` is on, never shown for background turns without a user message, and never enters the conversation the model reads.
+- A custom `base_url` fallback entry uses its configured `api_key`; without one it falls back to `OPENAI_API_KEY` only for OpenAI hosts (`*.openai.com`, `*.openai.azure.com`) or the exact `OPENAI_BASE_URL` it is paired with, and never reuses `OPENROUTER_API_KEY`.
+- Qwen Portal OAuth (`qwen-oauth`) is discontinued (existing `~/.qwen/oauth_creds.json` token only).
 - Triggers: HTTP 429 and 500/502/503 after exhausting retries; 401/403 and 404 immediately; repeated invalid or empty responses.
 - Fallback is turn-scoped: each new user message restores the primary; at most one activation per turn. It is reset-aware for long rate-limit resets (the primary is skipped until the reset passes).
 - Fallback resets the prompt cache: the new provider:model has no cached prefix, so the next request re-reads full history at full input price.
@@ -75,7 +82,7 @@ Auto chain with `provider: auto`: main provider + main model, then `auxiliary.<t
 - Cron: unpinned jobs inherit the chain; a job with its own provider/model/base_url never falls back to it. Subagents inherit the parent chain unless pinned.
 - A custom provider entry naming a `providers.<name>` block inherits its `transport` / `api_mode` unless the entry sets `api_mode` (alias `transport`).
 - The upstream example uses `provider: glm`, which is not in the documented auxiliary provider values above; the main-provider ID for z.ai / GLM is `zai` (integrations/providers.md). Prefer a documented value (e.g. `openrouter` with its model ID), or set an explicit `base_url` + `api_key` for GLM.
-- Source: https://hermes-agent.nousresearch.com/docs/user-guide/features/fallback-providers (pinned to v0.23.1)
+- Source: https://hermes-agent.nousresearch.com/docs/user-guide/features/fallback-providers (pinned to v1.0.0, retrieved 2026-12-09)
 
 ### Migration (v0.22 -> v0.23)
 
