@@ -33,9 +33,11 @@ POLICY_ID=$(vercel oidc-policies create --app turborepo-cli \
 ```
 
 ```bash
---claim aud=https://github.com/acme \
---claim repository=acme/web \
---claim ref=refs/heads/main --claim ref=refs/heads/release
+vercel oidc-policies create --app turborepo-cli \
+  --issuer https://token.actions.githubusercontent.com \
+  --claim aud=https://github.com/acme \
+  --claim repository=acme/web \
+  --claim ref=refs/heads/main --claim ref=refs/heads/release
 ```
 
 ## Options / Props

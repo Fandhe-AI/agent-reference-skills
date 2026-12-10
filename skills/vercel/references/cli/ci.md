@@ -79,7 +79,7 @@ vercel ci rerun your_run_id_here --wait
 - Log levels: `trace`, `debug`, `command`, `info`, `warn`, `error`, `systemError`, `fatal`.
 - Every subcommand accepts `--format json` (`-F json`) or `--json`.
 - Release notes (vercel@68.3.0): added `vercel ci env` to list, add, update, and remove the environment variables Vercel CI runs use for the current repository. Values are read from `--value`, stdin (`--value -`), or a prompt on a terminal, which masks a Secret. The commands never print a value and never prompt without a terminal. `ci env remove` asks on a terminal and is approved elsewhere with `--confirm-name <name>`; an agent can't approve it with `--yes`. The official page (2026-12-10) does not document `ci env`; the subcommand names beyond `remove` and the exact argument forms are not stated in the release notes
-- Source: https://vercel.com/docs/cli/ci (fetched 2026-11-14)
+- Source: https://vercel.com/docs/cli/ci (fetched 2026-12-10)
 
 ## Related
 

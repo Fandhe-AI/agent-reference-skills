@@ -89,4 +89,4 @@ vercel ci logs your_run_id_here --task 'web#build' --follow --json
 ## Notes
 
 - `vercel@68.3.0`: `vercel ci env` lists, adds, updates, and removes the environment variables Vercel CI runs use for the current repository (values from `--value`, stdin via `--value -`, or a masked prompt; never printed). `ci env remove` is approved without a terminal with `--confirm-name <name>`, not `--yes` (release notes https://vercel.com/docs/cli/release-notes, fetched 2026-12-10; not on the official ci page)
-- Source: https://vercel.com/docs/cli/ci (fetched 2026-11-14)
+- Source: https://vercel.com/docs/cli/ci (fetched 2026-12-10)
