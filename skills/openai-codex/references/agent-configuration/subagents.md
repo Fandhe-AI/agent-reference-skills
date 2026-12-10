@@ -78,6 +78,7 @@ Custom agent file schema (`~/.codex/agents/*.toml` or `.codex/agents/*.toml`):
 - Built-in agents: `default` (general-purpose fallback), `worker` (execution-focused implementation/fixes), `explorer` (read-heavy codebase exploration). A custom agent whose name matches a built-in (e.g. `explorer`) takes precedence.
 - Custom agents inherit the parent's permissions, provider, and MCP servers. `sandbox_mode`, `approval_policy`, `model_provider`, and `mcp_servers` placed in a custom agent file don't override the parent configuration; the service tier also follows the root session. Configure MCP servers in the parent session (e.g. `[mcp_servers.openaiDeveloperDocs]` with `url = "https://developers.openai.com/mcp"` in `.codex/config.toml`).
 - The official examples pair `pr_explorer` / `docs_researcher` / `code_mapper` / `ui_fixer` (`gpt-6-luna`, effort `high`) with `reviewer` / `browser_debugger` (`gpt-6.2-sol`, effort `medium`).
+- Source: https://learn.chatgpt.com/docs/agent-configuration/subagents (retrieved 2026-12-10)
 - This is OpenAI Codex's own agent-configuration mechanism (`~/.codex/agents/`, `.codex/agents/*.toml`, `AGENTS.md`) and is unrelated to Claude Code's `.claude/` directory structure (subagent definitions, skills, rules) — the two are not interchangeable, despite similar terminology ("subagent", "agent").
 
 ## Related
