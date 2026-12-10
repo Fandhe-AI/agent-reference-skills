@@ -6,13 +6,14 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions/anthosconfigman
 
 ## Signature / Usage
 
-Predefined roles of `anthosconfigmanagement` (role ID, description, included permissions) and, for each permission, the roles that contain it.
+Predefined roles of `anthosconfigmanagement` (role ID, description, included permissions) and, for each permission of this service, the roles that contain it.
 
 ### Roles
 
 #### Anthos Config Management Service Agent (`roles/anthosconfigmanagement.serviceAgent`)
 
-- Gives the Anthos Config Management service agent access to Google Cloud resources. > \[!WARNING\] > \*\*Warning:\*\* Do not grant service agent roles to any principals except service agents (https://docs.cloud.google.com/iam/docs/service-agents).
+- Gives the Anthos Config Management service agent access to Google Cloud resources.
+- **Warning:** Do not grant service agent roles to any principals except service agents (https://docs.cloud.google.com/iam/docs/service-agents).
 - Permissions (12): `container.clusters.get`, `gkehub.features.get`, `gkehub.gateway.delete`, `gkehub.gateway.generateCredentials`, `gkehub.gateway.get`, `gkehub.gateway.patch`, `gkehub.gateway.post`, `gkehub.gateway.put`, `gkehub.locations.get`, `gkehub.locations.list`, `gkehub.memberships.get`, `gkehub.memberships.list`
 
 ### Example: inspect a role

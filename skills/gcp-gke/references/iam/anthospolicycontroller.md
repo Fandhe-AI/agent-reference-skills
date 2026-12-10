@@ -6,13 +6,14 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions/anthospolicycon
 
 ## Signature / Usage
 
-Predefined roles of `anthospolicycontroller` (role ID, description, included permissions) and, for each permission, the roles that contain it.
+Predefined roles of `anthospolicycontroller` (role ID, description, included permissions) and, for each permission of this service, the roles that contain it.
 
 ### Roles
 
 #### Anthos Policy Controller Service Agent (`roles/anthospolicycontroller.serviceAgent`)
 
-- Gives the Anthos Policy Controller service agent access toCloud Platform resources. > \[!WARNING\] > \*\*Warning:\*\* Do not grant service agent roles to any principals except service agents (https://docs.cloud.google.com/iam/docs/service-agents).
+- Gives the Anthos Policy Controller service agent access toCloud Platform resources.
+- **Warning:** Do not grant service agent roles to any principals except service agents (https://docs.cloud.google.com/iam/docs/service-agents).
 - Permissions (11): `gkehub.features.get`, `gkehub.gateway.delete`, `gkehub.gateway.generateCredentials`, `gkehub.gateway.get`, `gkehub.gateway.patch`, `gkehub.gateway.post`, `gkehub.gateway.put`, `gkehub.locations.get`, `gkehub.locations.list`, `gkehub.memberships.get`, `gkehub.memberships.list`
 
 ### Example: inspect a role
