@@ -47,6 +47,10 @@ print(blob.size, buffer.readu8(blob.data, 0))
 | `Blob` | `size`, `name`, `data: buffer` | Raw binary asset from `context:blob(name)`; read via Luau `buffer` library |
 | `DataContext` | `parent() -> DataContext?`, `viewModel() -> ViewModel?` | Hierarchical data-context navigation, from `context:dataContext()` |
 
+## Notes
+
+- Source: https://rive.app/docs/scripting/api-reference/interfaces/transition-child.md, https://rive.app/docs/scripting/protocols/transition-scripts.md (fetched 2026-12-10)
+
 ## Related
 
 - [interface-view-model.md](./interface-view-model.md)
