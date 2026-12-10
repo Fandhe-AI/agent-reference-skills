@@ -86,7 +86,7 @@ GET https://developer.apple.com/documentation/appstoreconnectapi/app-store-conne
 
 ## Notes
 
-- Multiseat invitation mode and volume pricing (4.6.1) are covered in `apps.md`, `app-infos.md` and the ASC TestFlight & In-App Purchases category (`subscriptions.md`).
+- 4.6.1 changes are covered per feature: multiseat invitation mode in `apps.md`, age rating declaration attributes in `app-infos.md`, and volume pricing tiers and price change previews in the ASC TestFlight & In-App Purchases category (`subscriptions.md`).
 - Retention Messaging (4.6) is covered in the ASC TestFlight & In-App Purchases category (`retention-messaging.md`).
 - To move an existing integration from the deprecated 4.5.1 media resources, see the "Migrating to the App Asset Library" article.
 - Each version's release notes page recommends updating server-side code to use new features and re-testing against API changes
