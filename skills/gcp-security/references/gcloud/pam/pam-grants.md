@@ -357,7 +357,7 @@ NOTES
 
 ### gcloud pam grants describe
 
-Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder, and adds `--entitlement=ENTITLEMENT`, `--location=LOCATION`, which the SYNOPSIS requires with a short ID (omit them and `--project` when you pass a full resource name), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder, and adds `--entitlement=ENTITLEMENT`, `--location=LOCATION`, which the SYNOPSIS requires with a short ID (omit them and `--project` when you pass a full resource name), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the description says `ID` where the help says `full name`; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -467,7 +467,7 @@ NOTES
 
 ### gcloud pam grants list
 
-Adapted (not in the official docs): in this help text, the `list` example adds `--location=LOCATION`, which the SYNOPSIS requires with a short ID (omit them when you pass a full resource name) (the project is left as the help gives it) (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `list` example adds `--location=LOCATION`, which the SYNOPSIS requires with a short ID (omit them when you pass a full resource name) (the project is left as the help gives it) (Notes); the description says `ID` where the help says `full name`; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -715,7 +715,7 @@ NOTES
 
 ### gcloud pam grants search
 
-Adapted (not in the official docs): in this help text, the `search` example adds `--location=LOCATION`, which the SYNOPSIS requires with a short ID (omit them when you pass a full resource name) (the project is left as the help gives it) (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `search` example adds `--location=LOCATION`, which the SYNOPSIS requires with a short ID (omit them when you pass a full resource name) (the project is left as the help gives it) (Notes); the description says `ID` where the help says `full name`; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
