@@ -24,7 +24,6 @@ Authentication with AWS Signature Version 4 provides some or all of the followin
 
 You can express authentication information by using one of the following methods:
 
-- **HTTP Authorization header** – Using the HTTP `Authorization` header is the most common method of authenticating an Amazon S3 request. All of the Amazon S3 REST operations (except for browser-based uploads using POST requests and requests that are signed by using query parameters) require this header. For more information about the `Authorization` header value, and how to calculate signature and related options, see [Authenticating Requests: Using the Authorization Header (AWS Signature Version 4)](https://docs.aws.amazon.com/AmazonS3/latest/developerguide/sigv4-auth-using-authorization-header.html).
 - **Query string parameters** – You can use a query string to express a request entirely in a URL. In this case, you use query parameters to provide request information, including the authentication information. Because the request signature is part of the URL, this type of URL is often referred to as a presigned URL. You can use presigned URLs to embed clickable links, which can be valid for up to seven days, in HTML. For more information, see [Authenticating Requests: Using Query Parameters (AWS Signature Version 4)](https://docs.aws.amazon.com/AmazonS3/latest/developerguide/sigv4-query-string-auth.html). 
 
  Amazon S3 also supports browser-based uploads that use HTTP POST requests. With an HTTP POST request, you can upload content to Amazon S3 directly from the browser. For information about authenticating POST requests, see [Browser-Based Uploads Using POST (AWS Signature Version 4)](https://docs.aws.amazon.com/AmazonS3/latest/developerguide/sigv4-UsingHTTPPOST.html).
@@ -60,7 +59,7 @@ Signature=fe5f80f77d5fa3beca038a248ff027d0445342fe2855ddc963176630326f1024
 - The example access key ID in the borrowed snippet is the AWS documentation placeholder `AKIAIOSFODNN7EXAMPLE`.
 <!-- markdownlint-disable-next-line MD037 -->
 - Adapted (not in the official docs): the source says "** Verification of the identity of the requester**"; the spaces inside the emphasis markers were removed (markdownlint MD037).
-- Corrected from the official docs: the source says "(except for browser-based uploads using POST requests)"; https://docs.aws.amazon.com/AmazonS3/latest/developerguide/sigv4-auth-using-authorization-header.html (retrieved 2026-12-02) states "Except for POST requests and requests that are signed by using query parameters, all Amazon S3 operations use the `Authorization` request header".
+- Omitted: the list item "HTTP Authorization header", because it says that all Amazon S3 REST operations except POST uploads require this header; https://docs.aws.amazon.com/AmazonS3/latest/developerguide/RESTCommonRequestHeaders.html (retrieved 2026-12-02) states "For anonymous requests this header is not required."
 - Caution: https://docs.aws.amazon.com/AmazonS3/latest/developerguide/specify-signature-version.html (retrieved 2026-12-02) states "Signature Version 2 is being turned off (deprecated) in Amazon S3."
 
 ## Related
