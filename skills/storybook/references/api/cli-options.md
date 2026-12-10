@@ -306,7 +306,7 @@ storybook[@version] sandbox [framework-filter] [options]
 ## Notes
 
 - Per the Storybook 11 migration guide: `--preview-url` and `--force-build-preview` (`dev` and `build`) are removed with no replacement; `storybook ai setup` is replaced by `storybook skills setup`; Yarn Plug'n'Play is no longer supported
-- No longer listed in the Storybook 11 docs (removal not stated in the migration guide): `--use-pnp` and `-p, --parser` for `init` / `create storybook`, `-p, --parser` for `migrate`, and `--renderer` for `automigrate`
+- No longer listed in the Storybook 11 docs (removal not stated in the migration guide): `--use-pnp` for `init` / `create storybook`, `-p, --parser` for `migrate`, and `--renderer` for `automigrate`
 - Telemetry collects anonymous usage data; opt out with `--disable-telemetry` on any command
 - `storybook init` is also available as `create storybook[@version]`
 - The official `upgrade --yes` row says 'use `--features` to include them', but `--features` only covers experimental feature flag automigrations (see the `--features` row and releases/upgrading).
