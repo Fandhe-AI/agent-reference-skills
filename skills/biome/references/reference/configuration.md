@@ -180,7 +180,7 @@
 | オプション | 既定値 | 説明 |
 |-----------|-----------|------|
 | `tailwind.attributes` | `["class", "className"]` | Tailwind クラスを含む属性名（HTML では大文字小文字を区別しない） |
-| `tailwind.mergeFunctions` | `["clsx", "tw", "twMerge", "twJoin", "cn", "cc", "cnb", "ctl"]` | クラスを結合する関数名（プロパティ・タグ付きテンプレートも対象: `tw.div`...``） |
+| `tailwind.mergeFunctions` | `["clsx", "tw", "twMerge", "twJoin", "cn", "cc", "cnb", "ctl"]` | クラスを結合する関数名（プロパティ・タグ付きテンプレートも対象: `` tw.div`...` ``） |
 | `tailwind.variantFunctions` | `["cva", "tv"]` | オブジェクトでスタイルを記述する関数名（`base` / `class` / `className` / `variants` / `slots` / `compoundVariants` / `compoundSlots` を検査） |
 | `tailwind.stylesheet` | — | Tailwind 設定を定義する CSS ファイル。`@theme` / `@utility` / `@custom-variant` を `@import` 先のローカルファイルも含め読む。設定すると `css.parser.tailwindDirectives` が（明示指定が無ければ）有効になる |
 

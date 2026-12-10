@@ -24,11 +24,13 @@ npx @biomejs/biome check --staged --files-ignore-unknown=true --no-errors-on-unm
 
 安全な修正も適用してステージする場合（ステージ済みファイルに未ステージの変更があると `git update-index --again` が一緒にステージしてしまうため、その場合は失敗させる）:
 
+Adapted (not in the official docs): the official hook checks `'^MM'`, which misses staged-then-edited added or renamed files (`AM`, `RM`); the pattern is widened to any staged status with a worktree change.
+
 ```shell
 #!/bin/sh
 set -eu
 
-if git status --short | grep --quiet '^MM'; then
+if git status --short | grep --quiet '^[MARC][MD]'; then
   printf '%s\n' "ERROR: Some staged files have unstaged changes" >&2
   exit 1;
 fi
@@ -165,6 +167,7 @@ repos:
 
 ## Notes
 
+- Adapted from the official docs: the official hook detects unstaged changes with `grep --quiet '^MM'`, which does not match `AM` / `RM` (added or renamed, then edited). The example uses `'^[MARC][MD]'` so that `git update-index --again` never stages unrelated edits.
 - Lefthook `v2.1.6` より古い版で端末に生の ANSI エスケープが出る場合は、Lefthook のアップグレード・色設定、`NO_COLOR` の設定、または Biome に `--colors=off` を渡す
 - `rev: "v2.6.10"` の GitHub タグ（`biomejs/pre-commit`）の実在を確認済み。旧版の例にあった `additional_dependencies` は 2.6 の公式ページでは使わない
 - Source: https://biomejs.dev/configuration/integrate-with-vcs/#run-biome-in-git-hooks (website commit 7e55b3de, 2.6.10, 取得 2026-12-10)

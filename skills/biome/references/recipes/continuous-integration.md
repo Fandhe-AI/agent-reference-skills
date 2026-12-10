@@ -17,6 +17,8 @@
 
 Biome は first-party の GitHub Action（`biomejs/setup-biome`）を提供する。push と pull request で実行する workflow:
 
+Adapted (not in the official docs): third-party actions are pinned to commit SHAs (tag in a trailing comment) instead of the mutable tags in the official example.
+
 ```yaml
 name: Code quality
 
@@ -31,11 +33,11 @@ jobs:
       contents: read
     steps:
       - name: Checkout
-        uses: actions/checkout@v5
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           persist-credentials: false
       - name: Setup Biome
-        uses: biomejs/setup-biome@v2
+        uses: biomejs/setup-biome@77af1e9ce0cc32955e83b0c3e30c28ae3b81cab7 # v2
       - name: Run Biome
         run: biome ci .
 ```
@@ -46,9 +48,11 @@ Action は lockfile・`package.json`・Biome 設定の `$schema` フィールド
 
 Biome 設定がパッケージに依存する場合（`node_modules/` の設定を extends するなど）は、`Run Biome` の前に Node.js のセットアップと依存インストールを行う:
 
+Adapted (not in the official docs): third-party actions are pinned to commit SHAs (tag in a trailing comment) instead of the mutable tags in the official example.
+
 ```yaml
 - name: Setup Node.js
-  uses: actions/setup-node@v4
+  uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
   with:
     node-version: 22 # or your preferred version
     cache: "npm" # or 'yarn', 'pnpm'
@@ -60,14 +64,16 @@ Biome 設定がパッケージに依存する場合（`node_modules/` の設定�
 
 VCS 統合（`guides/integrate-in-vcs.md`）を有効にすると、`--changed` でデフォルトブランチとの比較でコミット済みの変更があるファイルだけを対象にできる（staged / unstaged の変更は含まない）。`actions/checkout` は既定で最新コミットだけを取得するため比較先のデフォルトブランチが無い。`fetch-depth: 0` で全履歴を取得する:
 
+Adapted (not in the official docs): third-party actions are pinned to commit SHAs (tag in a trailing comment) instead of the mutable tags in the official example.
+
 ```yaml
 - name: Checkout
-  uses: actions/checkout@v5
+  uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
   with:
     fetch-depth: 0
     persist-credentials: false
 - name: Setup Biome
-  uses: biomejs/setup-biome@v2
+  uses: biomejs/setup-biome@77af1e9ce0cc32955e83b0c3e30c28ae3b81cab7 # v2
 - name: Run Biome
   run: biome ci --changed .
 ```
@@ -105,5 +111,5 @@ biome:
 ## Notes
 
 - 公式の `/recipes/continuous-integration` は `/configuration/continuous-integration` に移動した（ページ名は「Add to your CI pipeline」）。旧版の GitLab 例は `--reporter=gitlab --colors=off > code-quality.json` のリダイレクトだったが、2.6 の公式例は `--reporter=default --reporter=gitlab --reporter-file=code-quality.json`
-- 公式の `uses: actions/checkout@v5` などは可変タグ。固定が必要なら各リポジトリのコミット SHA に置き換える（`.claude/rules` のレビュー基準）
+- Adapted from the official docs: the official examples use mutable tags (`actions/checkout@v5`, `biomejs/setup-biome@v2`, `actions/setup-node@v4`); the examples here pin each action to the commit SHA the tag pointed to on 2026-12-10, with the tag in a trailing comment
 - Source: https://biomejs.dev/configuration/continuous-integration/ (website commit 7e55b3de, 2.6.10, 取得 2026-12-10)

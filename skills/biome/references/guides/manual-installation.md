@@ -36,7 +36,7 @@ WSL 内では Linux 版を使う。
 
 最新の stable バイナリをダウンロードして `PATH` に追加する。インストール先は macOS / Linux が `${XDG_BIN_HOME:-$HOME/.local/bin}`、Windows が `%LOCALAPPDATA%\Biome\bin`。インストール後に `biome` を実行するにはシェルの再起動が必要な場合がある。
 
-公式のワンライナーは bash 用が `curl -fsSL https://biomejs.dev/install | bash`、PowerShell 用が `irm https://biomejs.dev/install.ps1 | iex`。ここでは download → inspect → run の 3 段に分ける。
+The official docs pipe the installer straight into the shell (bash and PowerShell); the pipe form is omitted here. Download, inspect, then run in three steps.
 
 Adapted (not in the official docs): パイプ実行を、スクリプトを保存・内容確認してから実行する 3 段に分けた。
 
@@ -54,7 +54,7 @@ Get-Content biome-install.ps1
 ./biome-install.ps1
 ```
 
-特定の版を入れる場合、bash は `bash biome-install.sh --version <version>`（公式は `curl ... | bash -s -- --version <version>`）、PowerShell は環境変数 `BIOME_VERSION` を設定してからスクリプトを実行する（公式は `$env:BIOME_VERSION = "<version>"` の後に `irm ... | iex`）。
+To install a specific version, run `bash biome-install.sh --version <version>` for bash, or set the `BIOME_VERSION` environment variable before running the downloaded script for PowerShell.
 
 | 目的 | bash | PowerShell |
 | --- | --- | --- |

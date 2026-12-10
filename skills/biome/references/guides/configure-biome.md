@@ -39,7 +39,7 @@ Biome は以下の3つのツールを中心に構成される:
 }
 ```
 
-3 ツールは既定で全て有効。`<tool>.enabled` で個別に無効化できる。複数言語共通のオプションはツール直下、言語固有は `<language>.<tool>` に置き、言語側で共通オプションを上書きできる（TypeScript / JSX / TSX も `javascript`）。言語側でツールを無効にすることもできる（例: `json.formatter.enabled`。例は `formatter.md`「Configure the formatter」）。
+3 ツールは既定で全て有効。`<tool>.enabled` で個別に無効化できる。複数言語共通のオプションはツール直下、言語固有は `<language>.<tool>` に置き、言語側で共通オプションを上書きできる（TypeScript / JSX / TSX も `javascript`）。言語側でツールを無効にすることもできる（例: `json.formatter.enabled`。例は `formatter/introduction.md`「Configure the formatter」）。
 
 ## ファイル探索順序
 

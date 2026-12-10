@@ -1,8 +1,8 @@
-# Markdown ルールのソース
+# Markdown rule sources
 
 ## Signature / Usage
 
-Biome ルールと他ツールのルールの対応表。ルールは `biome.json` の `linter.rules` で有効化する。以下は公式ルールページの "How to configure" から:
+Mapping between Biome rules and the rules of other tools. Enable a rule under `linter.rules` in `biome.json`. From "How to configure" on the official rule pages:
 
 ```json title="biome.json"
 {
@@ -18,25 +18,25 @@ Biome ルールと他ツールのルールの対応表。ルールは `biome.jso
 
 ## Options / Props
 
-### Biome 独自ルール
+### Biome-specific rules
 
 - noEmptySource
 
-### @eslint/markdown 対応
+### @eslint/markdown
 
-| @eslint/markdown ルール | Biome ルール |
+| @eslint/markdown rule | Biome rule |
 |---|---|
 | no-multiple-h1 | useSingleTopLevelHeading (inspired) |
 
-### ESLint 対応
+### ESLint
 
-| ESLint ルール | Biome ルール |
+| ESLint rule | Biome rule |
 |---|---|
 | unicode-bom | useConsistentUnicodeBom |
 
-### markdownlint 対応
+### markdownlint
 
-| markdownlint ルール | Biome ルール |
+| markdownlint rule | Biome rule |
 |---|---|
 | fenced-code-language | useFencedCodeLanguage |
 | first-line-heading | useTopLevelHeading |
@@ -45,10 +45,10 @@ Biome ルールと他ツールのルールの対応表。ルールは `biome.jso
 
 ## Notes
 
-- Source: https://biomejs.dev/linter/rules/#rule-sources (biomejs/website commit 7e55b3de, 取得 2026-12-10)。旧 URL（`/linter/markdown/sources/`）は新サイトで `/linter/rules/#markdown` 系にリダイレクトされる。2.6 の公式ページは全言語共通の 1 表で、本ページは各ルールページ（`rules/<kebab>/markdown.mdx`）の "Sources" 行から Markdown 向けのものだけを抜き出した
-- 対象 Biome 2.6.10。対応行 6 件（@eslint/markdown 1, ESLint 1, markdownlint 4）、独自ルール 1 件
-- 一部の Biome ルールは元のルールと比べてオプションが少ない。`(inspired)` は元ルールから着想を得たもので挙動が完全一致しない（ルールページの "Inspired from"）。無印は "Same as"
-- 2.5.15 時点の旧ページとの差分（追加）: @eslint/markdown `no-multiple-h1` → `useSingleTopLevelHeading`; ESLint `unicode-bom` → `useConsistentUnicodeBom`
+- Source: https://biomejs.dev/linter/rules/#rule-sources (biomejs/website commit 7e55b3de, retrieved 2026-12-10). The old URL (`/linter/markdown/sources/`) redirects to `/linter/rules/#markdown` on the new site. The official 2.6 page is one table for all languages; this page extracts only the Markdown entries from the "Sources" line of each rule page (`rules/<kebab>/markdown.mdx`).
+- Targets Biome 2.6.10: 6 mapping rows (@eslint/markdown 1, ESLint 1, markdownlint 4) and 1 Biome-specific rule.
+- Some Biome rules have fewer options than the original. `(inspired)` means the rule is inspired by the original and does not behave identically (the rule page says "Inspired from"); no suffix means "Same as".
+- Additions since the 2.5.15 page: @eslint/markdown `no-multiple-h1` to `useSingleTopLevelHeading`; ESLint `unicode-bom` to `useConsistentUnicodeBom`.
 
 ## Related
 

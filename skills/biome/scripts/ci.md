@@ -91,4 +91,4 @@ npx @biomejs/biome check --write --staged --files-ignore-unknown=true --no-error
 git update-index --again
 ```
 
-注意: ステージ済みファイルに未ステージの変更があると `git update-index --again` がそれも一緒にステージする。公式のフックは `git status --short | grep --quiet '^MM'` で検出して失敗させる（`references/recipes/git-hooks.md`）。
+注意: ステージ済みファイルに未ステージの変更があると `git update-index --again` がそれも一緒にステージする。`git status --short | grep --quiet '^[MARC][MD]'` で検出して失敗させる（公式の `'^MM'` は `AM` / `RM` を拾えないため広げた）（`references/recipes/git-hooks.md`）。

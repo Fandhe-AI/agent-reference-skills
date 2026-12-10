@@ -1,8 +1,8 @@
-# YAML ルール
+# YAML rules
 
 ## Signature / Usage
 
-ルールは `biome.json` の `linter.rules.<group>.<rule>` で有効化する。以下は公式ルールページの "How to configure" から:
+Enable a rule under `linter.rules.<group>.<rule>` in `biome.json`. From "How to configure" on the official rule pages:
 
 ```json title="biome.json"
 {
@@ -20,27 +20,27 @@
 
 ### nursery
 
-| ルール | 推奨 | 説明 |
-|-------|------|------|
-| noDuplicateMapKeys | — | YAML マップ内の同名キーを禁止 |
-| noYamlBooleanKeys | — | 真偽値をキーにすることを禁止 |
-| noYamlEmptyMapKeys | — | YAML マップの空キーを禁止 |
-| noYamlEmptyMapValues | — | 値のないキーを禁止 |
-| noYamlEmptySequenceEntries | — | YAML リストの空要素を禁止 |
+| Rule | Recommended | Description |
+|------|-------------|-------------|
+| noDuplicateMapKeys | — | Disallow two keys with the same name inside YAML maps. |
+| noYamlBooleanKeys | — | Disallow boolean values as keys in YAML. |
+| noYamlEmptyMapKeys | — | Disallow empty keys in YAML maps. |
+| noYamlEmptyMapValues | — | Disallow keys without a value in YAML maps. |
+| noYamlEmptySequenceEntries | — | Disallow empty items in YAML lists. |
 
 ### suspicious
 
-| ルール | 推奨 | 説明 |
-|-------|------|------|
-| noEmptySource | — | 空ソースを禁止 |
+| Rule | Recommended | Description |
+|------|-------------|-------------|
+| noEmptySource | — | Disallow empty sources. |
 
 ## Notes
 
-- Source: https://biomejs.dev/linter/rules/ (biomejs/website commit 7e55b3de, 取得 2026-12-10)
-- 対象 Biome 2.6.10。YAML 節の行数: nursery 5 / suspicious 1、合計 6（個別ページ `rules/*/yaml.mdx` も 6 件）。推奨ルールは無い（nursery・`noEmptySource` とも推奨に含まれない）
-- YAML のルールは 2.6 で追加された。旧サイト（2.5.15 時点）の `linter/` に YAML 用のルール一覧ページは無く、2.6.10 の一覧で初めて YAML 節が現れる（`noDuplicateMapKeys` のルールページの "available since" は `v2.6.0`）
-- 設定スキーマには `yaml.linter.enabled` がある。2.6.10 のバイナリで `linter.rules.nursery.noDuplicateMapKeys` だけを書いた最小構成の `biome lint a.yaml`（同名キー 2 つ）でも報告されることを実測した（既定値そのものは公式未確認）
-- 他ツールとの対応（`eslint-plugin-yml`）は [yaml-sources.md](./yaml-sources.md)
+- Source: https://biomejs.dev/linter/rules/ (biomejs/website commit 7e55b3de, retrieved 2026-12-10)
+- Targets Biome 2.6.10. The YAML section lists 6 rules: nursery 5 and suspicious 1 (6 per-rule pages `rules/*/yaml.mdx`). None is recommended.
+- YAML rules were added in 2.6. The old site (2.5.15) had no YAML rule list under `linter/`; the 2.6.10 list is the first to have a YAML section (`noDuplicateMapKeys` is "available since" `v2.6.0`).
+- The configuration schema has `yaml.linter.enabled`. With Biome 2.6.10, a minimal `biome.json` containing only `linter.rules.nursery.noDuplicateMapKeys` made `biome lint a.yaml` (two identical keys) report it (measured; the default value itself is not confirmed in the official docs).
+- Mapping to other tools (`eslint-plugin-yml`): [yaml-sources.md](./yaml-sources.md)
 
 ## Related
 

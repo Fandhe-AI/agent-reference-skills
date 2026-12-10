@@ -2,13 +2,13 @@
 
 Source: https://biomejs.dev/installation/upgrade-biome
 
-Biome を新しい版へ上げる手順、メジャーごとのアップグレードガイド、リリース種別（patch / minor / major）で何が変わり得るか。リリースごとの変更は `internals/changelog.md`、版固定の理由とリリース種別の詳細は `internals/versioning.md` を参照。
+This page explains how to upgrade Biome in your project, lists the upgrade guides for each major version, and describes what each kind of release can change. For every change in each release, see `internals/changelog.md`; for the release types and why to pin the version, see `internals/versioning.md`.
 
 ## Signature / Usage
 
 ### Upgrade via CLI
 
-1. インストールに使った方法と同じ方法で最新版を入れる（パッケージマネージャーでは版を固定する。standalone は `biome upgrade`）:
+1. Install the latest version of Biome with the same method you used to install it (`biome upgrade` for the standalone binary):
 
 ```bash
 npm i -D -E @biomejs/biome@latest
@@ -19,17 +19,17 @@ deno add -D npm:@biomejs/biome@latest
 biome upgrade
 ```
 
-2. `migrate` コマンドで設定を更新する:
+2. Run the `migrate` command to update the configuration:
 
 ```bash
 npx @biomejs/biome migrate --write
 ```
 
-3. 出力を確認する。`migrate` は破壊的変更を緩和する方向に設定を更新するが、手動対応が要る場合はコマンドが指摘する。
+3. Check the output of the command. The `migrate` command updates your configuration to *mitigate* possible breaking changes, but in some cases you need to perform some manual steps. If so, the command points them out to you.
 
 ### Automate upgrades
 
-Renovate を使っていれば Biome 設定ファイルの `$schema` の版も追従できる。`renovate.json` の `extends` に `customManagers:biomeVersions` プリセットを追加する:
+If you use Renovate to update your dependencies, it can also keep the `$schema` version in your Biome configuration files up to date. Add the `customManagers:biomeVersions` preset to the `extends` list of your Renovate configuration:
 
 ```json
 {
@@ -40,14 +40,14 @@ Renovate を使っていれば Biome 設定ファイルの `$schema` の版も�
 
 ### Upgrade guides
 
-メジャーごとにアップグレードガイドがある（現在は v2 のみ）: `upgrade-to-biome-v2.md`。
+Each major version comes with an upgrade guide that explains its breaking changes and how to update your project: `upgrade-to-biome-v2.md` (currently v2 only).
 
 ## Notes
 
-- `biome upgrade` は Homebrew 経由か単体バイナリかを自動検出して更新する。検出が誤る場合は環境変数 `BIOME_DISTRIBUTION`（`npm` / `homebrew` / `standalone`）を設定する（`reference/environment-variables.md`）。Winget / pacman でインストールした場合はそのツールで更新する
-- Biome は semantic versioning に従う。patch でもフォーマット・lint の結果が変わり得るため、`package.json` に exact version を固定する（範囲指定子を使わない）。patch / minor / major の分類は `internals/versioning.md`
-- 旧公式ページ `/internals/versioning` は `/installation/upgrade-biome#versioning` に統合された。`/recipes/renovate` は同ページの「Automate upgrades」に統合された（`recipes/renovate.md` は旧名のまま維持）。`/guides/manual-installation` の「Upgrade Biome」節もこのページに移った
-- Source: https://biomejs.dev/installation/upgrade-biome/ (website commit 7e55b3de, 2.6.10, 取得 2026-12-10)
+- When you run `biome upgrade`, Biome detects whether it was installed through Homebrew or as a plain binary and upgrades accordingly. If the detection is wrong, set the `BIOME_DISTRIBUTION` environment variable (`npm` / `homebrew` / `standalone`; see `reference/environment-variables.md`). If you installed Biome through Winget or pacman, update it with that tool instead.
+- Biome follows semantic versioning. Even patch releases can change formatting or linting results, so save the exact version in `package.json` (no range operator). The patch / minor / major classification is in `internals/versioning.md`.
+- The former official page `/internals/versioning` was merged into `/installation/upgrade-biome#versioning`, and `/recipes/renovate` into "Automate upgrades" on the same page (`recipes/renovate.md` keeps its old name). The "Upgrade Biome" section of `/guides/manual-installation` also moved to this page.
+- Source: https://biomejs.dev/installation/upgrade-biome/ (website commit 7e55b3de, 2.6.10, retrieved 2026-12-10)
 
 ## Related
 

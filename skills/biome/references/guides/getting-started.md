@@ -25,7 +25,7 @@ bun add -D -E @biomejs/biome
 deno add -D npm:@biomejs/biome
 ```
 
-Node.js を使わない場合は standalone インストーラー（macOS / Linux は bash、Windows は PowerShell）を使う。公式のワンライナーは `curl -fsSL https://biomejs.dev/install | bash` / `irm https://biomejs.dev/install.ps1 | iex`。手順は `manual-installation.md` の「Install script」を参照。
+Node.js を使わない場合は standalone インストーラー（macOS / Linux は bash、Windows は PowerShell）を使う。The official docs pipe the installer straight into the shell; this skill does not reproduce that. Download, inspect, then run it as described in the "Install script" section of `manual-installation.md`.
 
 ## 2. 設定ファイルの作成
 

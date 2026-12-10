@@ -116,7 +116,7 @@ JavaScript 向けのリンクを持つ対応が 938 件、49 ソース（件数�
 - (inspired) 表記のルールは元ルールから着想を得たもので、挙動が完全一致しない
 - 上の ESLint / typescript-eslint / eslint-plugin-react / eslint-plugin-jsx-a11y / eslint-plugin-unicorn の代表行と「その他のソース」表の行は、2.6.10 の Rule sources 表と照合済み（`(inspired)` の有無も一致）
 - 訂正: 旧ページは `noDelete` と `useStrictMode` を Biome 独自ルールの例としていたが、2.6.10 の表では `noDelete` は ESLint `no-delete-var`、`useStrictMode` は ESLint `strict`（inspired）に対応する
-- 2.6 で新しく表に現れたソース: `@convex-dev/eslint-plugin`（11）/ `@tanstack/eslint-plugin-query`（8）/ Oxlint（17）。Deno Lint は 1 件（`no-process-global`）から 12 件に増えた（`no-console` / `no-debugger` / `eqeqeq` など。下の表）
+- 2.6 で新しく表に現れたソース: `@convex-dev/eslint-plugin`（11）/ `@tanstack/eslint-plugin-query`（8）/ Oxlint（17）。Deno Lint は 1 件（`no-process-global`）から 12 件に増えた（`no-console` / `no-debugger` / `eqeqeq` など。上の「Deno Lint 対応」表）
 - HTML / Vue / Svelte / Astro 向けのルールページにも同じソースが付くが、`(inspired)` の有無は言語ごとに異なる（例: jsx-a11y は JavaScript では同等、HTML では inspired）。言語別の対応は [html-sources.md](./html-sources.md) など
 
 ## Related

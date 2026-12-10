@@ -2,15 +2,17 @@
 
 Source: https://biomejs.dev/guides/publish-packages
 
-Biome のプラグインと設定を npm パッケージとして複数プロジェクトで共有する方法。パッケージは、エクスポートするプラグインルール・ルールのプリセット・設定を `biome-manifest.json`（または `biome-manifest.jsonc`）に列挙し、Biome が `node_modules/` から読み込む。manifest は Biome v2.6 以降が必要。それより前のバージョンへは「Support Biome versions before v2.6」の方法で設定を共有する。
+When several projects use the same plugins or the same configuration, you can publish them once as an npm package and install it everywhere. Your package lists the plugin rules, rule presets, and configurations it exports in a manifest named `biome-manifest.json` or `biome-manifest.jsonc`, and Biome loads them from `node_modules/`.
 
-エディタの補完・検証のため manifest に `"$schema": "./node_modules/@biomejs/biome/manifest_schema.json"` を足せる（`manifest_schema.json` は 2.6.10 の npm パッケージに同梱されトップレベルは `$schema` / `configs` / `plugins` / `version`、必須は `version` のみ）。
+Manifests require Biome v2.6 or later. To share a configuration with projects that use an earlier version, see "Support Biome versions before v2.6" below.
+
+Editor support: add `"$schema": "./node_modules/@biomejs/biome/manifest_schema.json"` to your manifest to get autocompletion and validation in your editor. (`manifest_schema.json` ships in the 2.6.10 npm package; its top-level keys are `$schema` / `configs` / `plugins` / `version`, and only `version` is required.)
 
 ## Signature / Usage
 
 ### Publish plugin rules
 
-1. パッケージルートに `biome-manifest.json` を作る。必須の `version` を設定し、`plugins.rules` に各ルール名とファイルを対応づける。ルールファイルは GritQL プラグインまたは JavaScript プラグイン（`linter/plugins.md`）:
+1. Create `biome-manifest.json` at the root of your package. Set the required `version` field, and map the name of each rule to its file in `plugins.rules`. A rule file can be a GritQL plugin or a JavaScript plugin (see `linter/plugins.md`):
 
 ```json
 {
@@ -23,7 +25,7 @@ Biome のプラグインと設定を npm パッケージとして複数プロジ
 }
 ```
 
-2. `package.json` の `files` に manifest とルールファイルを追加し、`exports` の `biome` を manifest に対応づける:
+2. In `package.json`, add the manifest and the rule files to `files`, and map the `biome` entry of `exports` to the manifest:
 
 ```json
 {
@@ -39,7 +41,7 @@ Biome のプラグインと設定を npm パッケージとして複数プロジ
 }
 ```
 
-3. パッケージを公開し、利用側にインストールして、`plugins` に `<PACKAGE_NAME>/<RULE_NAME>` を追加してルールを有効化する:
+3. Publish the package, and install it in the project that uses the rules. Then enable a rule by adding `<PACKAGE_NAME>/<RULE_NAME>` to `plugins`:
 
 ```json
 {
@@ -49,7 +51,7 @@ Biome のプラグインと設定を npm パッケージとして複数プロジ
 
 ### Group rules into presets
 
-プリセットは複数のルールを一度に有効にする。`plugins.presets` に有効化するルール名を宣言する（`recommended` と `strict` の例）:
+A preset enables several rules at once. Declare presets in `plugins.presets`, each with the names of the rules it enables. This manifest defines a `recommended` and a `strict` preset:
 
 ```json
 {
@@ -67,7 +69,7 @@ Biome のプラグインと設定を npm パッケージとして複数プロジ
 }
 ```
 
-プリセットの有効化は `plugins` に `<PACKAGE_NAME>/presets/<PRESET_NAME>` を追加する:
+To enable a preset, add `<PACKAGE_NAME>/presets/<PRESET_NAME>` to `plugins`:
 
 ```json
 {
@@ -77,7 +79,9 @@ Biome のプラグインと設定を npm パッケージとして複数プロジ
 
 ### Re-export rules from another package
 
-依存パッケージのルール・プリセットを自パッケージ名で再エクスポートできる。利用側の設定と suppression コメントは、将来ルールの実体を差し替えても動き続ける。`plugins.rules` では、オブジェクトが自パッケージ内のファイルに名前を対応づけ、文字列が依存からのルールまたはプリセットを再エクスポートする（仮想パッケージ `biome-ux-plugins` の `noExternalLinks` ルールと `minimal` プリセットを再エクスポートし、`noExternalLinks` を自前の `recommended` に含める例）:
+Your package can also export rules and presets that come from one of its dependencies. Projects then enable them through your package name, so their configuration and suppression comments keep working if you replace the underlying rule later.
+
+In `plugins.rules`, an object maps a name to a file in your package, and a string re-exports a rule or a preset from a dependency. This manifest re-exports the `noExternalLinks` rule and the `minimal` preset of a hypothetical `biome-ux-plugins` package, and adds `noExternalLinks` to its own `recommended` preset:
 
 ```json
 {
@@ -100,7 +104,7 @@ Biome のプラグインと設定を npm パッケージとして複数プロジ
 }
 ```
 
-`recommended` プリセットと、再エクスポートした `minimal` プリセット内のルール `useAnimationFallback` を有効化する:
+The rules of `biome-ux-plugins` are now available under `@org/biome-plugins`. This configuration enables the `recommended` preset, and `useAnimationFallback`, a rule from the re-exported `minimal` preset:
 
 ```json
 {
@@ -113,7 +117,7 @@ Biome のプラグインと設定を npm パッケージとして複数プロジ
 
 ### Publish configurations
 
-1. パッケージルートの `biome-manifest.json` で必須の `version` を設定し、`configs` に各設定名とファイルを対応づける:
+1. Create `biome-manifest.json` at the root of your package. Set the required `version` field, and map the name of each configuration to its file in `configs`:
 
 ```json
 {
@@ -125,7 +129,7 @@ Biome のプラグインと設定を npm パッケージとして複数プロジ
 }
 ```
 
-2. `package.json` の `files` に manifest と設定ファイルを追加し、`exports` の `biome` を manifest に対応づける:
+2. In `package.json`, add the manifest and the configuration files to `files`, and map the `biome` entry of `exports` to the manifest:
 
 ```json
 {
@@ -141,7 +145,7 @@ Biome のプラグインと設定を npm パッケージとして複数プロジ
 }
 ```
 
-3. 公開してインストールし、`extends` に `<PACKAGE_NAME>/configs/<CONFIG_NAME>` を追加する:
+3. Publish the package, and install it in the project that uses the configuration. Then extend a configuration by adding `<PACKAGE_NAME>/configs/<CONFIG_NAME>` to `extends`:
 
 ```json
 {
@@ -151,7 +155,9 @@ Biome のプラグインと設定を npm パッケージとして複数プロジ
 
 ### Re-export configurations from another package
 
-設定も依存から再エクスポートできる。`configs` にパスの文字列を追加する（`biome-ux-plugins` の `nuxt` / `astro` 設定を再エクスポートする例）:
+Like rules, configurations can come from a dependency. Projects then extend them through your package name, so their configuration keeps working if you replace the underlying configuration later.
+
+To re-export a configuration, add its path as a string to `configs`. This manifest re-exports the `nuxt` and `astro` configurations of the hypothetical `biome-ux-plugins` package:
 
 ```json
 {
@@ -165,7 +171,7 @@ Biome のプラグインと設定を npm パッケージとして複数プロジ
 }
 ```
 
-`nuxt` 設定は `extends` に `@org/biome-configs/configs/nuxt` を追加して使う:
+To extend the `nuxt` configuration, add `@org/biome-configs/configs/nuxt` to `extends`:
 
 ```json
 {
@@ -175,7 +181,7 @@ Biome のプラグインと設定を npm パッケージとして複数プロジ
 
 ### Help people find your package
 
-`package.json` に `biome-plugin` キーワードを追加すると npm 検索で見つけてもらえる:
+Add the `biome-plugin` keyword to `package.json`, so that people can find your package when they search npm:
 
 ```json
 {
@@ -187,9 +193,9 @@ Biome のプラグインと設定を npm パッケージとして複数プロジ
 
 ### Support Biome versions before v2.6
 
-2.6 より前の Biome は manifest を読まないが、パッケージが直接エクスポートした設定を `extends` できる。そのバージョンのサポートが要る場合のみ使う。
+Biome versions before v2.6 do not read manifests, but they can extend a configuration that a package exports directly. Use this method only if your package must support those versions.
 
-1. `package.json` の `exports` の `./biome` エントリを設定ファイルに対応づける（`@org/shared-configs/biome` をエクスポートする例）:
+1. In `package.json`, map a `./biome` entry of `exports` to the configuration file. This example exports `@org/shared-configs/biome`:
 
 ```json
 {
@@ -201,7 +207,7 @@ Biome のプラグインと設定を npm パッケージとして複数プロジ
 }
 ```
 
-2. 利用側に `@org/shared-configs` をインストールし、`extends` に `@org/shared-configs/biome` を追加する:
+2. Install `@org/shared-configs` in the project that uses the configuration, and add `@org/shared-configs/biome` to `extends`:
 
 ```json
 {
@@ -211,11 +217,11 @@ Biome のプラグインと設定を npm パッケージとして複数プロジ
 
 ## Notes
 
-- Biome は作業ディレクトリから `@org/shared-configs` を解決する。CLI ではコマンドを実行したディレクトリ（通常は `package.json` のあるディレクトリ）、language server ではプロジェクトルート
-- `.` で始まる、または `.json` / `.jsonc` で終わるパスは相対パスとして扱われ、`node_modules/` からは探されない。Node.js のパッケージ解決は Node.js のドキュメントを参照
-- `biome-plugin` キーワードや manifest の `plugins` はプラグイン配布の文脈でも使う。プラグインの書き方は `linter/plugins.md`、共有設定は `big-projects.md`
-- 公式にこのページは 2.6 で新設された（旧 `big-projects` の npm 共有節の拡張）
-- Source: https://biomejs.dev/guides/publish-packages/ (website commit 7e55b3de, 2.6.10, 取得 2026-12-10)
+- Biome resolves `@org/shared-configs` from the working directory. For CLI commands, this is the directory where you run the command, usually the one that contains `package.json`. For the language server, it is the project root.
+- Biome treats paths that start with `.` or end with `.json` or `.jsonc` as relative paths, and does not look for them in `node_modules/`. For how Node.js resolves packages, see the Node.js documentation.
+- For writing plugins see `linter/plugins.md`; for shared configuration see `big-projects.md`.
+- This page is new in 2.6 (an expansion of the npm sharing section of the former `big-projects` page).
+- Source: https://biomejs.dev/guides/publish-packages/ (website commit 7e55b3de, 2.6.10, retrieved 2026-12-10)
 
 ## Related
 

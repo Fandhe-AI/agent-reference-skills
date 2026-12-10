@@ -1,8 +1,8 @@
-# Markdown ルール
+# Markdown rules
 
 ## Signature / Usage
 
-ルールは `biome.json` の `linter.rules.<group>.<rule>` で有効化する。以下は公式ルールページの "How to configure" から:
+Enable a rule under `linter.rules.<group>.<rule>` in `biome.json`. From "How to configure" on the official rule pages:
 
 ```json title="biome.json"
 {
@@ -20,28 +20,28 @@
 
 ### nursery
 
-| ルール | 推奨 | 説明 |
-|-------|------|------|
-| useConsistentHeadingLevel | — | 見出しレベルを一貫し順序立てて使うことを強制 |
-| useConsistentUnicodeBom | — | ファイル先頭の Unicode BOM を要求または禁止 |
-| useFencedCodeLanguage | — | フェンスコードブロックに言語タグを必須化 |
-| useSingleTopLevelHeading | — | 1 文書に最上位見出しを 1 つだけにする |
-| useTopLevelHeading | — | 文書の先頭を最上位見出しにすることを要求 |
+| Rule | Recommended | Description |
+|------|-------------|-------------|
+| useConsistentHeadingLevel | — | Enforce that all heading levels are consistent and ordered. |
+| useConsistentUnicodeBom | — | Require or disallow a Unicode byte order mark at the beginning of a file. |
+| useFencedCodeLanguage | — | Enforce that fenced code blocks specify a code tag (language). |
+| useSingleTopLevelHeading | — | Enforce that a Markdown document has a single top-level heading. |
+| useTopLevelHeading | — | Require Markdown documents to start with a top-level heading. |
 
 ### suspicious
 
-| ルール | 推奨 | 説明 |
-|-------|------|------|
-| noEmptySource | — | 空ソースを禁止 |
+| Rule | Recommended | Description |
+|------|-------------|-------------|
+| noEmptySource | — | Disallow empty sources. |
 
 ## Notes
 
-- Source: https://biomejs.dev/linter/rules/ (biomejs/website commit 7e55b3de, 取得 2026-12-10)
-- 対象 Biome 2.6.10。Markdown 節の行数: nursery 5 / suspicious 1、合計 6（個別ページ `rules/*/markdown.mdx` も 6 件）。推奨ルールは無い（nursery・`noEmptySource` とも推奨に含まれない）
-- 2.5.15 時点の旧一覧（`/linter/markdown/rules/`）の nursery は 4 ルールで、`useConsistentUnicodeBom`（nursery）と `noEmptySource`（suspicious）が 2.6 で追加された。旧 URL は新サイトで `/linter/rules/#markdown` にリダイレクトされる
-- 設定スキーマには `markdown.linter.enabled` がある。2.6.10 のバイナリで `biome.json` に `linter.rules.nursery` だけを書いた最小構成の `biome lint` でも `.md` に `useTopLevelHeading` / `useFencedCodeLanguage` が報告されることを実測した（既定値そのものは公式未確認）
-- Markdown 内のコードブロック・frontmatter 等を各言語のルールで検査する `markdown.analyzeEmbeds` がスキーマにある（説明: 既定 `false`）。詳細は公式未確認
-- 他ツールとの対応（`@eslint/markdown` / markdownlint）は [markdown-sources.md](./markdown-sources.md)
+- Source: https://biomejs.dev/linter/rules/ (biomejs/website commit 7e55b3de, retrieved 2026-12-10)
+- Targets Biome 2.6.10. The Markdown section lists 6 rules: nursery 5 and suspicious 1 (6 per-rule pages `rules/*/markdown.mdx`). None is recommended.
+- The 2.5.15 list (`/linter/markdown/rules/`) had 4 nursery rules; `useConsistentUnicodeBom` (nursery) and `noEmptySource` (suspicious) were added in 2.6. The old URL redirects to `/linter/rules/#markdown` on the new site.
+- The configuration schema has `markdown.linter.enabled`. With Biome 2.6.10, a minimal `biome.json` containing only `linter.rules.nursery` made `biome lint` report `useTopLevelHeading` / `useFencedCodeLanguage` on `.md` files (measured; the default value itself is not confirmed in the official docs).
+- The schema has `markdown.analyzeEmbeds` (default `false`) to lint code blocks and frontmatter inside Markdown with each language's rules; details are not confirmed in the official docs.
+- Mapping to other tools (`@eslint/markdown` / markdownlint): [markdown-sources.md](./markdown-sources.md)
 
 ## Related
 

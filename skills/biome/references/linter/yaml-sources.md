@@ -1,8 +1,8 @@
-# YAML ルールのソース
+# YAML rule sources
 
 ## Signature / Usage
 
-Biome ルールと他ツールのルールの対応表。ルールは `biome.json` の `linter.rules` で有効化する。以下は公式ルールページの "How to configure" から:
+Mapping between Biome rules and the rules of other tools. Enable a rule under `linter.rules` in `biome.json`. From "How to configure" on the official rule pages:
 
 ```json title="biome.json"
 {
@@ -18,13 +18,13 @@ Biome ルールと他ツールのルールの対応表。ルールは `biome.jso
 
 ## Options / Props
 
-### Biome 独自ルール
+### Biome-specific rules
 
 - noDuplicateMapKeys
 
-### eslint-plugin-yml 対応
+### eslint-plugin-yml
 
-| eslint-plugin-yml ルール | Biome ルール |
+| eslint-plugin-yml rule | Biome rule |
 |---|---|
 | no-boolean-key | noYamlBooleanKeys |
 | no-empty-document | noEmptySource |
@@ -34,10 +34,10 @@ Biome ルールと他ツールのルールの対応表。ルールは `biome.jso
 
 ## Notes
 
-- Source: https://biomejs.dev/linter/rules/#rule-sources (biomejs/website commit 7e55b3de, 取得 2026-12-10)。2.6 の公式ページは全言語共通の 1 表で、本ページは各ルールページ（`rules/<kebab>/yaml.mdx`）の "Sources" 行から YAML 向けのものだけを抜き出した
-- 対象 Biome 2.6.10。対応行 5 件（eslint-plugin-yml 5）、独自ルール 1 件
-- 一部の Biome ルールは元のルールと比べてオプションが少ない。`(inspired)` は元ルールから着想を得たもので挙動が完全一致しない（ルールページの "Inspired from"）。無印は "Same as"
-- 比較対象の旧ページは無い（YAML は 2.6 で追加された言語）
+- Source: https://biomejs.dev/linter/rules/#rule-sources (biomejs/website commit 7e55b3de, retrieved 2026-12-10). The official 2.6 page is one table for all languages; this page extracts only the YAML entries from the "Sources" line of each rule page (`rules/<kebab>/yaml.mdx`).
+- Targets Biome 2.6.10: 5 mapping rows (eslint-plugin-yml 5) and 1 Biome-specific rule.
+- Some Biome rules have fewer options than the original. `(inspired)` means the rule is inspired by the original and does not behave identically (the rule page says "Inspired from"); no suffix means "Same as".
+- There is no older page to compare against (YAML was added in 2.6).
 
 ## Related
 

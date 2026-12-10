@@ -151,7 +151,7 @@ skills/biome/
 | ドメイン（React, Next.js, Vue）設定 | linter | [references/linter/README.md](references/linter/README.md) |
 | GritQL / JavaScript プラグイン、カスタムルール | linter | [references/linter/README.md](references/linter/README.md) |
 | JavaScript プラグイン API（defineRule / ctx / ast / grit）、プラグイン・プリセットの npm 配布 | reference / guides | [references/reference/README.md](references/reference/README.md)、[references/guides/README.md](references/guides/README.md) |
-| Markdown / YAML のルール、biome inspect、アップグレード手順 | linter / reference / guides | [references/linter/README.md](references/linter/README.md) |
+| Markdown / YAML のルール、biome inspect、アップグレード手順 | linter / reference / guides | [references/linter/README.md](references/linter/README.md)、[references/reference/README.md](references/reference/README.md)、[references/guides/README.md](references/guides/README.md) |
 | ESLint / Stylelint ルールとの対応表 | linter | [references/linter/README.md](references/linter/README.md) |
 | HTML ルールのソース対応表 | linter | [references/linter/README.md](references/linter/README.md) |
 | import ソート、キーソート、organizeImports | assist | [references/assist/README.md](references/assist/README.md) |
