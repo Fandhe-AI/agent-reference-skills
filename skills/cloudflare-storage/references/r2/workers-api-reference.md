@@ -186,9 +186,8 @@ while (truncated) {
 - Conditional `Headers`: all conditional headers except `If-Range` are supported. A failed `get()` condition skips the body (lower latency). HTTP metadata can be overridden on GET and is echoed in the response.
 - `resumeMultipartUpload` does no validation of `uploadId`. Uncompleted multipart uploads are aborted after 7 days; an `R2MultipartUpload` does not guarantee an active underlying upload, so add error handling. Parts must be uniform in size except the last.
 - MD5 checksum is included by default for non-multipart objects.
-- Source: https://developers.cloudflare.com/r2/api/workers/workers-api-reference/ (cloudflare-docs production `9849621`, retrieved 2026-12-10). The binding is now shown for `cloudflare.config.ts` first (`MY_BUCKET: bindings.r2()`; omit `name` to let `cf deploy` provision a bucket, or pass `{ name: "<YOUR_BUCKET_NAME>" }`) as well as the Wrangler `r2_buckets` form. `r2_list_honor_include` requires a compatibility date of `2022-08-04` or later in your Worker configuration.
+- Source: https://developers.cloudflare.com/r2/api/workers/workers-api-reference/ (cloudflare-docs production `9849621`, retrieved 2026-12-10; previously `34d908a`, 2026-11-14). The binding is now shown for `cloudflare.config.ts` first (`MY_BUCKET: bindings.r2()`; omit `name` to let `cf deploy` provision a bucket, or pass `{ name: "<YOUR_BUCKET_NAME>" }`) as well as the Wrangler `r2_buckets` form. `r2_list_honor_include` requires a compatibility date of `2022-08-04` or later in your Worker configuration.
 - Bindings are covered by the cloudflare-workers skill and Wrangler configuration by the cloudflare-wrangler skill. R2 is Cloudflare's S3-compatible object storage; for Supabase Storage see the supabase skill, for Vercel Blob see the vercel skill.
-- Source: https://developers.cloudflare.com/r2/api/workers/workers-api-reference/ (production `34d908a`, fetched 2026-11-14)
 
 ## Related
 

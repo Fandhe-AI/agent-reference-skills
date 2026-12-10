@@ -9,7 +9,6 @@ Connect Hyperdrive to a private database via Cloudflare Tunnel (public hostname,
 ## Signature / Usage
 
 ```sh
-# wrangler v3.65 and above required
 cf hyperdrive create \
   --name <NAME_OF_HYPERDRIVE_CONFIGURATION> \
   --origin-scheme postgres \
@@ -24,6 +23,7 @@ cf hyperdrive create \
 Use `--origin-scheme mysql` for a MySQL database. Wrangler:
 
 ```sh
+# wrangler v3.65 and above required
 npx wrangler hyperdrive create <NAME-OF-HYPERDRIVE-CONFIGURATION-FOR-DB-VIA-TUNNEL> --host=<HOSTNAME-FOR-THE-TUNNEL> --user=<USERNAME-FOR-YOUR-DATABASE> --password=<PASSWORD-FOR-YOUR-DATABASE> --database=<DATABASE-TO-CONNECT-TO> --access-client-id=<YOUR-ACCESS-CLIENT-ID> --access-client-secret=<YOUR-SERVICE-TOKEN-CLIENT-SECRET>
 ```
 

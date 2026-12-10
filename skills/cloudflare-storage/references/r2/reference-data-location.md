@@ -38,7 +38,7 @@ export default defineConfig({
 	worker: {
 		name: "my-worker",
 		entrypoint,
-		compatibilityDate: "$today",
+		compatibilityDate: "2026-12-10",
 		env: {
 			MY_BUCKET: bindings.r2({
 				name: "<YOUR_BUCKET_NAME>",

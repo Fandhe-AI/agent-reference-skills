@@ -6,6 +6,8 @@ source: https://developers.cloudflare.com/d1/best-practices/import-export-data/
 
 Import a `.sql` file into D1 through the REST API `/import` flow: init, upload to the returned R2 URL, ingest, then poll. Bulk imports up to 5 GiB.
 
+Adapted (not in the official docs): the poll loop stops after a configurable deadline (`MAX_WAIT_MS`, default 15 minutes) and throws, instead of polling indefinitely; see Notes.
+
 ```js
 import crypto from "node:crypto";
 import { readFileSync } from "node:fs";
@@ -21,10 +23,13 @@ const headers = {
 	Authorization: `Bearer ${API_TOKEN}`,
 };
 
+const MAX_WAIT_MS = Number(process.env.D1_IMPORT_MAX_WAIT_MS ?? 15 * 60 * 1000);
+
 async function pollImport(initialBookmark) {
 	let bookmark = initialBookmark;
+	const deadline = Date.now() + MAX_WAIT_MS;
 
-	while (true) {
+	while (Date.now() < deadline) {
 		const res = await fetch(D1_IMPORT_URL, {
 			method: "POST",
 			headers,
@@ -54,6 +59,8 @@ async function pollImport(initialBookmark) {
 		bookmark = result.at_bookmark ?? bookmark;
 		await new Promise((resolve) => setTimeout(resolve, 1000));
 	}
+
+	throw new Error(`D1 import did not finish within ${MAX_WAIT_MS} ms`);
 }
 
 async function importSqlFile() {
@@ -121,5 +128,6 @@ node import-rest.mjs users_export.sql
 - Source: https://developers.cloudflare.com/d1/best-practices/import-export-data/#import-using-the-rest-api (cloudflare-docs production `9849621`, retrieved 2026-12-10). The earlier tutorial `d1/tutorials/import-to-d1-with-rest-api/` was removed upstream (the URL now redirects) and its faker-based sample is replaced by this official `import-rest.mjs`, which already checks HTTP/API errors and the R2 ETag.
 - The API token needs Account > D1 > Edit. With the Cloudflare CLI (`cf`): `cf accounts tokens permission-groups list --name "D1"` to find the D1 Write permission group ID, then `cf accounts tokens create --name "D1 Import API Token" --policies '[...]'` (see `references/d1/import-export-data.md`). Keep the token in an environment variable.
 - The four steps: (1) init upload with the MD5 hash (`etag`) of the file; (2) `PUT` the file to the returned upload URL and verify the response `ETag`; (3) `ingest` with the hash and filename; (4) poll with the returned bookmark until ingestion finishes.
+- Adapted from the official docs: the official `pollImport` loops with `while (true)`; this sample adds a `MAX_WAIT_MS` deadline (override with `D1_IMPORT_MAX_WAIT_MS`) so a stuck import cannot poll forever.
 - A `statement too long` error means the SQL must be split into smaller batches (see import-export-data).
 - Related: [import-export-data](../references/d1/import-export-data.md), [D1 README](../references/d1/README.md).

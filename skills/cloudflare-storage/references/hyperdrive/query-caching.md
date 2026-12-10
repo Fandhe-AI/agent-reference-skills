@@ -32,7 +32,7 @@ export default defineConfig({
 	worker: {
 		name: "my-worker",
 		entrypoint,
-		compatibilityDate: "$today",
+		compatibilityDate: "2026-12-10",
 		env: {
 			HYPERDRIVE: bindings.hyperdrive({
 				id: "<YOUR_HYPERDRIVE_CACHE_ENABLED_CONFIGURATION_ID>",

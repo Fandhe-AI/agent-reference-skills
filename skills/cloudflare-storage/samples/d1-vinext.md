@@ -69,6 +69,8 @@ export default async function UsersPage() {
 
 `app/api/users/route.ts`:
 
+Adapted (not in the official docs): `POST` requires a pre-shared `X-Custom-Auth-Key` header (compared with the `AUTH_KEY_SECRET` secret), rejects oversized bodies, and validates `name` / `email` as bounded strings before the insert; replace the header check with your own authentication.
+
 ```ts
 import { env } from "cloudflare:workers";
 import { NextResponse } from "next/server";
@@ -88,10 +90,36 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
-	const { name, email } = (await request.json()) as {
-		name: string;
-		email: string;
-	};
+	// Authorize before any write (pre-shared secret set with `cf` / `wrangler secret`).
+	if (request.headers.get("X-Custom-Auth-Key") !== env.AUTH_KEY_SECRET) {
+		return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+	}
+
+	const contentLength = Number(request.headers.get("content-length") ?? 0);
+	if (contentLength > 4096) {
+		return NextResponse.json({ error: "Payload too large" }, { status: 413 });
+	}
+
+	let body: unknown;
+	try {
+		body = await request.json();
+	} catch {
+		return NextResponse.json({ error: "Invalid JSON" }, { status: 400 });
+	}
+	const { name, email } = (body ?? {}) as Record<string, unknown>;
+	if (
+		typeof name !== "string" ||
+		typeof email !== "string" ||
+		name.length === 0 ||
+		name.length > 200 ||
+		email.length === 0 ||
+		email.length > 320
+	) {
+		return NextResponse.json(
+			{ error: "name and email must be non-empty strings" },
+			{ status: 400 },
+		);
+	}
 
 	const result = await env.DB.prepare(
 		"INSERT INTO users (name, email) VALUES (?, ?)",
@@ -112,5 +140,5 @@ export async function POST(request: Request) {
 - `@cloudflare/vite-plugin` runs the server environment inside the Workers runtime, so `env` from `cloudflare:workers` works without `getPlatformProxy()` or a custom Worker entrypoint. `npx vinext init` adds vinext to an existing Next.js project and configures `vite.config.ts` and `cloudflare.config.ts` for the Cloudflare CLI (`cf`).
 - `id` is optional in `bindings.d1()` if you prefer `cf deploy` to provision the database automatically; provide it explicitly when targeting an existing database or running `cf d1` commands against it. Binding types are generated in `.cloudflare/types`; include that directory in `tsconfig.json`.
 - Before deploying, apply your schema to the remote database with `cf d1 query <DATABASE_ID> --sql "..."` (without `--local`) or D1 migrations.
-- The Route Handler in the official example inserts without validating the request body; validate and authorize input before using it in production.
+- Adapted from the official docs: the official `POST` handler inserts without authentication or body validation; the version above adds both. Declare `AUTH_KEY_SECRET` as a secret (and in your `Env` types) before deploying.
 - Related: [D1 README](../references/d1/README.md), [prepared-statements](../references/d1/prepared-statements.md).

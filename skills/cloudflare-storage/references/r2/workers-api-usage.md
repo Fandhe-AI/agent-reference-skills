@@ -208,6 +208,8 @@ curl https://your-worker.dev/cat-pic.jpg -X PUT --header "X-Custom-Auth-Key: ***
 
 ### Handle range requests
 
+Adapted (not in the official docs): the handler calls `authorizeRequest` (defined in the authorization block above, which applies `ALLOW_LIST` to `GET`) before `get()` / `head()`, so range reads do not bypass read authorization; add the same check if you merge this handler into another Worker.
+
 Pass `request.headers` as the `range` option to let R2 parse a single HTTP byte range. Use the returned `offset` and `length` to build the `Content-Range` header for a `206 Partial Content` response. This example returns `200 OK` whenever it sends the whole object, including for a range that covers the whole object, and ignores `Range` whenever the request includes `If-Range`. If R2 cannot satisfy the range, `get()` throws an error whose message ends with `(10039)`; call `head()` only for this error to look up the object size, then return `416 Range Not Satisfiable` with `Content-Range: bytes */<size>`.
 
 ```ts
@@ -222,6 +224,11 @@ export default {
 
 		const url = new URL(request.url);
 		const key = url.pathname.slice(1);
+
+		if (!authorizeRequest(request, env, key)) {
+			return new Response("Forbidden", { status: 403 });
+		}
+
 		const rangeHeaders = request.headers.has("If-Range")
 			? undefined
 			: request.headers;
