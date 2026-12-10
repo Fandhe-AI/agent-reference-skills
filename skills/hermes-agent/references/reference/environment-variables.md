@@ -72,7 +72,7 @@ Each provider also has a `<PROVIDER>_BASE_URL` override (for example `GLM_BASE_U
 | `GROQ_API_KEY` | Groq Whisper STT |
 | `ELEVENLABS_API_KEY` | ElevenLabs TTS |
 | `GITHUB_TOKEN` | Skills Hub (higher rate limits, publish) and desktop update check (`GH_TOKEN` honoured too) |
-| `HONCHO_API_KEY`, `MEM0_API_KEY`, `HINDSIGHT_API_KEY`, `RETAINDB_API_KEY`, `SUPERMEMORY_API_KEY` | Memory provider keys |
+| `HONCHO_API_KEY`, `MEM0_API_KEY`, `HINDSIGHT_API_KEY`, `RETAINDB_API_KEY`, `SUPERMEMORY_API_KEY` | Memory provider keys (`RETAINDB_*` and `BRV_API_KEY` are read by the `retaindb` / `byterover` Hermes Labs plugins in v1.0) |
 | `DAYTONA_API_KEY`, `VERCEL_TOKEN` (+ `VERCEL_PROJECT_ID`, `VERCEL_TEAM_ID`) | Cloud sandbox backends |
 | `SPRITES_TOKEN` | Sprites cloud sandboxes, read by the `sprites` plugin |
 
@@ -88,7 +88,7 @@ Each provider also has a `<PROVIDER>_BASE_URL` override (for example `GLM_BASE_U
 | `TERMINAL_SSH_HOST` / `TERMINAL_SSH_USER` / `TERMINAL_SSH_PORT` / `TERMINAL_SSH_KEY` | SSH backend (port default 22) |
 | `TERMINAL_CONTAINER_CPU` / `_MEMORY` / `_DISK` | Container resources (defaults 1 core, 5120 MB, 51200 MB) |
 | `TERMINAL_CONTAINER_PERSISTENT` | Persist container filesystem across sessions (default `true`) |
-| `SUDO_PASSWORD` | Enable sudo without interactive prompt |
+| `SUDO_PASSWORD` | Enable sudo without interactive prompt; sent to the backend that runs the command |
 
 ### Messaging gateway
 
@@ -98,12 +98,18 @@ Each platform follows the pattern `<PLATFORM>_*` for credentials, `*_ALLOWED_USE
 |----------|-------------|
 | `TELEGRAM_BOT_TOKEN` | Telegram bot token (from @BotFather) |
 | `TELEGRAM_WEBHOOK_URL` | Public HTTPS URL for webhook mode; `TELEGRAM_WEBHOOK_SECRET` is required whenever it is set (gateway refuses to start without it) |
+| `TELEGRAM_WEBHOOK_HOST` | Local bind host for the webhook server (default unset: dual-stack on all interfaces; set on IPv6-only deployments); equals `platforms.telegram.extra.webhook_host` |
+| `TELEGRAM_ALLOW_BOTS` | Process messages from other bots: `none` (default) / `mentions` / `all`; equals `telegram.allow_bots` |
+| `TELEGRAM_GUEST_MODE` | Let non-allowlisted groups trigger the bot only by an explicit @mention (default `false`); equals `telegram.guest_mode` |
+| `TELEGRAM_OBSERVE_UNMENTIONED_GROUP_MESSAGES` | Passively observe unmentioned group messages in allowlisted chats/topics (default `false`); equals `telegram.observe_unmentioned_group_messages` |
+| `HERMES_TELEGRAM_FOLLOWUP_GRACE_SECONDS` | Seconds after a turn starts during which a plain text or voice-note follow-up joins the queue instead of interrupting the turn (default `3`; `0` disables) |
 | `TELEGRAM_ALLOWED_TOPICS` | Comma-separated forum topic/thread IDs the bot handles; messages from any other group/forum topic are ignored (DMs never filtered; General topic is ID `1`; applied before `TELEGRAM_IGNORED_THREADS`). Same as `telegram.allowed_topics` |
 | `TELEGRAM_FREE_RESPONSE_CHATS` / `TELEGRAM_FREE_RESPONSE_TOPICS` | Chat IDs / `<chat_id>:<thread_id>` pairs where `require_mention` is bypassed (same as `telegram.free_response_chats` / `telegram.free_response_topics`) |
 | `DISCORD_BOT_TOKEN` | Discord bot token |
 | `SLACK_THREAD_FOLLOWUP_SILENCE` | Let a bare silence marker stand on unaddressed Slack channel-thread replies instead of posting the unexpected-silence notice (default `false`) |
 | `SLACK_BOT_TOKEN` / `SLACK_APP_TOKEN` | Slack `xoxb-` / `xapp-` (app token required for Socket Mode) |
 | `WHATSAPP_ENABLED` / `WHATSAPP_MODE` | WhatsApp bridge; mode `bot` or `self-chat` |
+| `HERMES_WHATSAPP_BRIDGE_TOKEN` | Set by the gateway on the bridge subprocess only (never in `.env`): per-session bearer secret every bridge HTTP route requires; a bridge started without it refuses to serve |
 | `SIGNAL_HTTP_URL` / `SIGNAL_ACCOUNT` | signal-cli daemon endpoint / bot number (E.164) |
 | `EMAIL_ADDRESS`, `EMAIL_PASSWORD`, `EMAIL_IMAP_HOST`, `EMAIL_SMTP_HOST` | Email adapter |
 | `MATRIX_HOMESERVER` / `MATRIX_ACCESS_TOKEN` | Matrix homeserver / bot token |
@@ -114,16 +120,17 @@ Each platform follows the pattern `<PLATFORM>_*` for credentials, `*_ALLOWED_USE
 | `GATEWAY_ALLOW_ALL_USERS` | Allow everyone (default `false`); also `gateway.allow_all_users` |
 | `GATEWAY_PROXY_URL` / `GATEWAY_PROXY_KEY` | Forward messages to a remote Hermes API server (proxy mode) |
 
-Other platform families documented on the page: Google Chat, Twilio SMS, DingTalk, Feishu/Lark, WeCom (+ callback), Weixin, BlueBubbles, QQ, LINE, ntfy, IRC, SimpleX, Photon, Buzz, Microsoft Teams, Microsoft Graph (`MSGRAPH_*`), Raft, Home Assistant (`HASS_*`, plugin).
+Other platform families documented on the page (in v1.0 the `DINGTALK_*`, `FEISHU_*` and `QQ_*` variables belong to plugins: `dingtalk`, `feishu`, `qqbot`): Google Chat, Twilio SMS, DingTalk, Feishu/Lark, WeCom (+ callback), Weixin, BlueBubbles, QQ, LINE, ntfy, IRC, SimpleX, Photon, Buzz, Microsoft Teams, Microsoft Graph (`MSGRAPH_*`), Raft, Home Assistant (`HASS_*`, plugin).
 
 ### Agent behavior
 
 | Variable | Description |
 |----------|-------------|
-| `HERMES_MAX_ITERATIONS` | Max tool-calling iterations per conversation (default 500) |
+| `HERMES_MAX_ITERATIONS` | Max tool-calling iterations per conversation (default: unlimited) |
 | `HERMES_YOLO_MODE` | `1` bypasses dangerous-command approval prompts (equals `--yolo`) |
 | `HERMES_ACCEPT_HOOKS` | Auto-approve unseen shell hooks (equals `--accept-hooks`) |
-| `HERMES_IGNORE_USER_CONFIG` | Skip `~/.hermes/config.yaml` (equals `--ignore-user-config`) |
+| `HERMES_IGNORE_USER_CONFIG` | Skip `~/.hermes/config.yaml` (equals `--ignore-user-config`; `--safe-mode` sets it too). `hermes` runs only commands that leave settings alone and refuses its own `config.yaml` writes with an error |
+| `HERMES_INSTALL_STATE_DIR` | Set by a launcher that starts Hermes on an interpreter it prepared: absolute path of a folder standing in for `installs/<key>`; `hermes pm install --extra`, `pm repair` and other commands that would build a dependency environment are refused in such a process |
 | `HERMES_IGNORE_RULES` | Skip auto-injection of `AGENTS.md`, `SOUL.md`, `.cursorrules`, memory, preloaded skills |
 | `HERMES_SAFE_MODE` | Legacy in-process troubleshooting switch: skips plugin discovery, MCP server loading and shell-hook registration for that process. `hermes chat --safe-mode` no longer sets it (the gateway freezes the safe policy into the session and runs it in an isolated worker) |
 | `HERMES_RESTART_DRAIN_TIMEOUT` | Overrides `agent.restart_drain_timeout`: seconds in-flight chat turns may keep running once the gateway stops or restarts before they are interrupted (default `0`, interrupt at once) |
@@ -141,20 +148,20 @@ Other platform families documented on the page: Google Chat, Twilio SMS, DingTal
 | `HERMES_WRITE_SAFE_ROOT` | Directory prefix(es) that hard-block `write_file` / `patch` outside them (separated by `:` on Unix, `;` on Windows) |
 | `HERMES_ENABLE_PROJECT_PLUGINS` | Auto-discover repo-local plugins from `./.hermes/plugins/` (default disabled) |
 | `HERMES_EPHEMERAL_SYSTEM_PROMPT` | Ephemeral system prompt injected at API-call time, never persisted |
-| `DELEGATION_MAX_CONCURRENT_CHILDREN` | Max parallel subagents per `delegate_task` batch (default 3); `delegation.max_concurrent_children` takes priority |
+| `DELEGATION_MAX_CONCURRENT_CHILDREN` | Removed from the v1.0 variable list; use `delegation.max_concurrent_children` (default 10; was 3 in v0.23.1) |
 | `HERMES_TUI` | `1` launches the TUI (equals `--tui`) |
 | `HERMES_SESSION_ID` | Exported automatically into every tool subprocess; do not set manually |
 | `AI_AGENT` / `HERMES_AGENT` | Set by Hermes (`hermes-agent` / `true`) in terminal shells for child-process attribution; do not set manually |
 | `AUXILIARY_VISION_PROVIDER` / `_MODEL` / `_BASE_URL` / `_API_KEY` | Override the auxiliary vision task |
 
-### Web dashboard and Desktop
+### Webapp and Desktop (was "Web dashboard" before v1.0)
 
 | Variable | Description |
 |----------|-------------|
-| `HERMES_DASHBOARD_BASIC_AUTH_USERNAME` / `_PASSWORD` / `_PASSWORD_HASH` / `_SECRET` / `_TTL_SECONDS` | Bundled username/password dashboard-auth provider (hash preferred; trusted LAN / VPN only) |
-| `HERMES_DASHBOARD_OAUTH_CLIENT_ID` | OAuth client id for the Nous provider (provision with `hermes dashboard register`) |
+| `HERMES_DASHBOARD_BASIC_AUTH_USERNAME` / `_PASSWORD` / `_PASSWORD_HASH` / `_SECRET` / `_TTL_SECONDS` | Bundled username/password sign-in provider (hash preferred; trusted LAN / VPN only; set interactively with `hermes webapp password`) |
+| `HERMES_DASHBOARD_OAUTH_CLIENT_ID` | OAuth client id for hosted/container deploys using the Nous provider; for self-hosted Webapp installs use `hermes webapp register` (writes `<gateway_home>/webapp/sign-in-registration.json`) |
 | `HERMES_DASHBOARD_OIDC_ISSUER` / `_CLIENT_ID` / `_SCOPES` | Self-hosted OIDC provider (default scopes `openid profile email`) |
-| `HERMES_DASHBOARD_PUBLIC_URL` | Public URL behind a reverse proxy; controls OAuth callbacks and Host/Origin guard |
+| `HERMES_DASHBOARD_PUBLIC_URL` | Legacy public URL for the deprecated standalone `hermes dashboard` / `hermes serve` only; the gateway Webapp reads `webapp.public_url` and ignores this variable |
 | `HERMES_DESKTOP_REMOTE_URL` | (Desktop side) base URL of a remote backend, e.g. `http://host:9119` |
 
 ## Notes
@@ -168,7 +175,7 @@ Other platform families documented on the page: Google Chat, Twilio SMS, DingTal
 - `HERMES_LOCAL_STT_LANGUAGE` is now only a fallback STT language hint, used when both the provider's own `language` and the global `stt.language` are empty; command backends may apply their own default (`en`).
 - `HERMES_TELEGRAM_TEXT_BATCH_DELAY_SECONDS` is the grace window before flushing Telegram text over 1,024 characters (default `1.5`; shorter text keeps the adaptive 0.18/0.24-second fast paths).
 - `AUXILIARY_WEB_EXTRACT_*`: `web_extract` no longer uses an auxiliary LLM (long pages are truncated deterministically). `HERMES_DESKTOP_DEV_SERVER` / `HERMES_DESKTOP_CDP_PORT` are set by `pnpm run dev` in v0.23 (was `npm run dev`); `HERMES_TUI_DIR` skips the first-launch `pnpm install`. `NOTION_API_KEY` is now listed under the Teams meeting pipeline's Notion sink, not a `notion` skill.
-- Source: https://hermes-agent.nousresearch.com/docs/reference/environment-variables (pinned to v0.23.1)
+- Source: https://hermes-agent.nousresearch.com/docs/reference/environment-variables (pinned to v1.0.0, retrieved 2026-12-09)
 
 ### Migration (v0.22 -> v0.23)
 

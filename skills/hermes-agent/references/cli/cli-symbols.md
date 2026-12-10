@@ -37,7 +37,7 @@ Segments appear only when relevant and drop off first on narrow terminals.
 | Symbol | Meaning |
 |--------|---------|
 | `⠋⠙⠹…` | Busy spinner (thinking and tool phases use different braille sets). |
-| `☤ 🌀 🤔 ✨ 🍵 🔮` | Frames of the `emoji` busy-indicator style (`/indicator emoji`). Default style rotates kaomoji faces. |
+| `☤ 🌀 🤔 ✨ 🍵 🔮` | Frames of the `emoji` busy-indicator style (`/statusbar indicator emoji`; was `/indicator emoji` before v1.0). Default style rotates kaomoji faces. |
 | `\| / - \` | Frames of the `ascii` busy-indicator style. |
 | `⏱` | Per-prompt elapsed time, e.g. `⏱ 12s/3m 45s` (turn / session). |
 | `⏲` | Same timer, frozen after the turn completes. |
@@ -117,7 +117,7 @@ Segments appear only when relevant and drop off first on narrow terminals.
 
 ## Notes
 
-- Source: https://hermes-agent.nousresearch.com/docs/reference/cli-symbols (pinned to v0.23.1).
+- Source: https://hermes-agent.nousresearch.com/docs/reference/cli-symbols (pinned to v1.0.0, retrieved 2026-12-09).
 
 ## Related
 

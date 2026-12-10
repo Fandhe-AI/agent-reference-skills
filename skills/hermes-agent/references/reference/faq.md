@@ -159,7 +159,7 @@ Search GitHub Issues, ask on the Nous Research Discord, or file a bug report wit
 ## Notes
 
 - Adapted: official docs pipe the installer straight into the shell; this page downloads and reviews it first.
-- Source: https://hermes-agent.nousresearch.com/docs/reference/faq (pinned to v0.23.1)
+- Source: https://hermes-agent.nousresearch.com/docs/reference/faq (pinned to v1.0.0, retrieved 2026-12-09). v1.0: the "Skills Hub page won't load in the desktop app (403 / blocked)" entry was removed from the FAQ; use `/reload mcp` (was `/reload-mcp`) after changing MCP config; "One running process per agent" replaces "one agent per agent" in the shared-home warning.
 
 ## Related
 

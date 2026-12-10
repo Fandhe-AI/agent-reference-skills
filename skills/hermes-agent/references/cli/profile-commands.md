@@ -70,7 +70,8 @@ distribution_owned:   # optional
 |--------|-------------|
 | `<name>` | Valid directory name (alphanumeric, hyphens, underscores). |
 | `--clone` | Copy `config.yaml`, `.env`, `SOUL.md`, skills, `memories/MEMORY.md` / `memories/USER.md`, and the active `memory.provider`'s own config. Sessions, `state.db` and cron jobs are not copied. |
-| `--clone-all` | Copy everything (config, memories, skills, plugins) except sessions, `state.db`, backups, state-snapshots, checkpoints, and cron jobs. |
+| `--clone-all` | Copy everything (config, memories, skills, plugins) except sessions, `state.db`, backups, state-snapshots, checkpoints, and cron jobs. From the default agent it also skips the machine-scoped local-model trees (`models/`, `runtimes/`, `node/`) and the host's own `portal-recovery/` and `lost+found/` at the root of `~/.hermes`. |
+| `--isolated-auth` / `--no-credentials` | Per `hermes profile create` in the CLI commands reference (v1.0): by default a new agent gets the active agent's API keys (bot tokens left out) and model and shares the default agent's logins; `--isolated-auth` copies the logins instead, `--no-credentials` copies none of these. |
 | `--clone-from <profile>` | Clone from a specific profile; implies `--clone` unless paired with `--clone-all`. |
 | `--no-alias` | Skip wrapper script creation. |
 | `--description "<text>"` | Description used by the kanban orchestrator; persisted in `<profile_dir>/profile.yaml`. |
@@ -100,13 +101,14 @@ distribution_owned:   # optional
 
 - `hermes profile delete` permanently deletes the profile directory (config, memories, sessions, skills). The `default` profile (`~/.hermes`) cannot be deleted; use `hermes uninstall`.
 - Creating a profile does not set the terminal working directory; set `terminal.cwd` in that profile's `config.yaml`. `profile show` displays the Hermes home directory, not the terminal cwd.
-- `export` always excludes `auth.json`, `.env` and other credential stores. A desktop export also stages `desktop.json` (theme, layout). `import` refuses to overwrite an existing profile and cannot import as `default`. Also available in chat as `/export` and `/import`.
+- `export` always excludes `auth.json`, `.env` and other credential stores. A desktop export also stages `desktop.json` (theme, layout). `import` refuses to overwrite an existing profile and cannot import as `default`. Also available in chat as `/backup export` and `/backup import` (v1.0; formerly `/export` and `/import`).
 - `rename` removes a gateway service installed under the old name; reinstall with `hermes -p <new-name> gateway install`. If the live gateway cannot migrate session identity, restart it and run `migrate-identity`. Likewise `purge-identity` retries a pending purge after `delete`; both are idempotent.
 - Distributions: `auth.json` and `.env` are never part of a distribution; user data (memories, sessions, auth, `.env` edits) is preserved on install and update. `update` overwrites distribution-owned files (SOUL.md, mcp.json) and replaces shipped skills and cron jobs; `config.yaml` is preserved unless `--force-config`.
 - `hermes_requires` supports `>=`, `<=`, `==`, `!=`, `>`, `<`, or a bare version (treated as `>=`). Default `distribution_owned`: SOUL.md, config.yaml, mcp.json, skills/, cron/, distribution.yaml.
 - Private git repositories work with no extra configuration; install shells out to the normal `git` binary.
 - `hermes completion <shell>` supports `bash`, `zsh`, `fish`, with completion for profile names and subcommands.
-- Source: https://hermes-agent.nousresearch.com/docs/reference/profile-commands (pinned to v0.23.1).
+- v1.0: the official page now calls a profile an "agent" in prose ("Agent Commands Reference"); the `hermes profile` command, `-p` / `--profile` flag and `profile.yaml` names are unchanged.
+- Source: https://hermes-agent.nousresearch.com/docs/reference/profile-commands (pinned to v1.0.0, retrieved 2026-12-09); `--isolated-auth` / `--no-credentials` from https://hermes-agent.nousresearch.com/docs/reference/cli-commands.
 
 ## Related
 
