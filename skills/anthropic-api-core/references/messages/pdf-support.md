@@ -37,7 +37,7 @@ Three ways to provide a PDF: `url`, `base64`, or Files API `file_id`. On Amazon 
 
 ## Notes
 
-- Requirements: max request size 32MB (varies by platform), max 600 pages/request (100 pages if context window < 1M tokens); standard, unencrypted PDF only. Both limits apply to the whole request payload, not just the PDF.
+- Requirements: max request size 128MB on the first-party Claude API (varies by platform; 32MB on Claude Platform on AWS, Google Cloud Anthropic managed, and Foundry), max 600 pages/request (100 pages if context window < 1M tokens); standard, unencrypted PDF only. Both limits apply to the whole request payload, not just the PDF.
 - Plain text (.txt/.csv/.md) can be uploaded to the Files API as `text/plain` and referenced by `file_id` in document blocks; binary formats (.xlsx/.docx) must be converted to text or PDF first.
 - **How it works:** each page is converted to an image, and per-page extracted text is provided alongside the image, so Claude analyzes both text and visuals (charts, diagrams).
 - **Cost:** ~1,500–3,000 text tokens per page (density-dependent) plus per-page image tokens (same calculation as Vision); use token counting to estimate exact cost.

@@ -36,7 +36,7 @@ anthropic-priority-input-tokens-* / anthropic-priority-output-tokens-*   # Prior
 
 **Managed Agents limits** (separate from Messages API): create endpoints 300 RPM, read endpoints 1,200 RPM.
 
-**Fast mode** (`speed: "fast"`, Opus 5 / Opus 4.8 only) has dedicated rate limits, separate from standard Opus limits; exceeded → 429 with `retry-after`; not available on Opus 4.7 (errors) or Opus 4.6 (runs at standard speed).
+**Fast mode** (`speed: "fast"`; Fable 5.2, Mythos 5.2, Opus 5.5, Opus 5 — Opus 4.8 fast mode was removed 2026-11-30) has dedicated rate limits, separate from standard limits, plus its own ramp limits; exceeded → 429 with `retry-after`; not available on Opus 4.7 (errors) or Opus 4.6 (runs at standard speed).
 
 ## Notes
 

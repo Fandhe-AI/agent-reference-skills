@@ -12,3 +12,4 @@
 | Service tiers | Priority / Standard / Batch の 3 階層とトークンレート・利用可能性の違い | [service-tiers.md](./service-tiers.md) |
 | Supported regions | Anthropic がサポートしている国・地域の一覧 | [supported-regions.md](./supported-regions.md) |
 | Versions | anthropic-version ヘッダーの必須化と API バージョン履歴 | [versioning.md](./versioning.md) |
+| Migrating to API version 2026-10-21 | 2023-06-01 → 2026-10-21 の破壊的変更（sampling パラメータ削除・citations / document 制約・Admin API フィールド改名・SDK 新メジャー） | [migration-2026-10-21.md](./migration-2026-10-21.md) |

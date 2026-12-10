@@ -9,13 +9,13 @@ Claude is a highly performant, trustworthy, and intelligent AI platform built by
 The latest generation of Claude models (from the docs):
 
 ```text
-Claude Fable 5.1 (claude-fable-5-1) - For demanding reasoning and long-horizon agentic work
+Claude Fable 5.2 (claude-fable-5-2) - For demanding reasoning and long-horizon agentic work
 Claude Opus 5.5 (claude-opus-5-5) - For long-running agentic coding and knowledge work
 Claude Sonnet 5.5 (claude-sonnet-5-5) - The best combination of speed and intelligence
 Claude Haiku 5.5 (claude-haiku-5-5) - For high-volume, latency-sensitive tasks such as classification, extraction, and routing
 ```
 
-If unsure which model to use, start with Claude Opus 5.5 for most workloads. Use Claude Fable 5.1 for demanding reasoning and long-horizon agentic work, or when evals on Claude Opus 5.5 at higher effort still fall short. All current models support text and image input, text output, multilingual capabilities, vision, and tool use.
+If unsure which model to use, start with Claude Opus 5.5 for most workloads. Use Claude Fable 5.2 for demanding reasoning and long-horizon agentic work, or when evals on Claude Opus 5.5 at higher effort still fall short. All current models support text and image input, text output, multilingual capabilities, vision, and tool use.
 
 Anthropic offers two ways to build with Claude:
 

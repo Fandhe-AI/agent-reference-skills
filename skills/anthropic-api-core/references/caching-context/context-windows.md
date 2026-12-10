@@ -18,7 +18,7 @@ Context-awareness tags the API injects automatically (Sonnet 5, Sonnet 4.6, Sonn
 
 | Model group | Context window |
 |---|---|
-| Fable 5.1, Mythos 5.1, Fable 5, Mythos 5, Opus 5.5, Opus 5, Opus 4.8, Opus 4.7, Opus 4.6, Sonnet 5.5, Sonnet 5, Sonnet 4.6, Haiku 5.5, Mythos Preview | 1M tokens (default, no beta header, standard pricing; on Haiku 5.5 only, prompts over 100,000 tokens cost more) |
+| Fable 5.2, Mythos 5.2, Fable 5.1, Mythos 5.1, Fable 5, Mythos 5, Opus 5.5, Opus 5, Opus 4.8, Opus 4.7, Opus 4.6, Sonnet 5.5, Sonnet 5, Sonnet 4.6, Haiku 5.5, Mythos Preview | 1M tokens (default, no beta header, standard pricing; on Haiku 5.5 only, prompts over 100,000 tokens cost more) |
 | Other models (e.g. Sonnet 4.5) | 200k tokens |
 
 Max output per request on 1M-context models: 128k tokens. Max images/PDF pages per request: 600 (1M-context models) / 100 (200k-context models).
