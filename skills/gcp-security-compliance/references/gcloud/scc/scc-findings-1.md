@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud scc findings bulk-mute
 
+Adapted (not in the official docs): in this help text, the `bulk-mute` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud scc findings bulk-mute - bulk mute Security Command Center findings
@@ -29,25 +31,28 @@ EXAMPLES
     that equals XSS_SCRIPTING, run:
 
         $ gcloud scc findings bulk-mute --organization=organizations/123 \
-            --filter="category=\"XSS_SCRIPTING\""
+            --filter="category=\"XSS_SCRIPTING\"" \
+            --project=PROJECT_ID
 
     To bulk mute findings given folder 123 based on a filter on category that
     equals XSS_SCRIPTING, run:
 
         $ gcloud scc findings bulk-mute --folder=folders/123 \
-            --filter="category=\"XSS_SCRIPTING\""
+            --filter="category=\"XSS_SCRIPTING\"" \
+            --project=PROJECT_ID
 
     To bulk mute findings given project 123 based on a filter on category that
     equals XSS_SCRIPTING, run:
 
-        $ gcloud scc findings bulk-mute --project=projects/123 \
+        $ gcloud scc findings bulk-mute --project=PROJECT_ID/123 \
             --filter="category=\"XSS_SCRIPTING\""
 
     To bulk mute findings given organization 123 based on a filter on category
     that equals XSS_SCRIPTING and location=eu run:
 
         $ gcloud scc findings bulk-mute --organization=organizations/123 \
-            --filter="category=\"XSS_SCRIPTING\"" --location=locations/eu
+            --filter="category=\"XSS_SCRIPTING\"" --location=locations/eu \
+            --project=PROJECT_ID
 
 REQUIRED FLAGS
      --filter=FILTER
@@ -112,6 +117,8 @@ NOTES
 
 ### gcloud scc findings create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`ORGANIZATION_ID`, `SOURCE_ID`), and adds `--source=SOURCE`, which the SYNOPSIS requires, also in its description; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud scc findings create - create a Security Command Center finding
@@ -130,14 +137,14 @@ DESCRIPTION
 
 EXAMPLES
     Create an ACTIVE finding testFinding with category: XSS_SCRIPTING attached
-    to project with project number 9876 under organization 123456 and source
-    5678:
+    to project with project number 9876 under organization ORGANIZATION_ID and source
+    SOURCE_ID:
 
-        $ gcloud scc findings create `testFinding` --organization=123456 \
-            --source=5678 --state=ACTIVE --category='XSS_SCRIPTING' \
+        $ gcloud scc findings create `testFinding` --organization=ORGANIZATION_ID \
+            --source=SOURCE_ID --state=ACTIVE --category='XSS_SCRIPTING' \
             --event-time=2023-01-11T07:00:06.861Z \
-            --resource-name='//cloudresourcemanager.googleapis.com/projects/\
-        9876'
+            --resource-name='//cloudresourcemanager.googleapis.com/projects/9876' \
+            --project=PROJECT_ID
 
     Create an ACTIVE finding testFinding with category: XSS_SCRIPTING attached
     to project with project number 9876 under organization 123456 and source
@@ -147,18 +154,19 @@ EXAMPLES
             organizations/123456/sources/5678/findings/testFinding \
             --state=ACTIVE --category='XSS_SCRIPTING' \
             --event-time=2023-01-11T07:00:06.861Z \
-            --resource-name='//cloudresourcemanager.googleapis.com/projects/\
-        9876'
+            --resource-name='//cloudresourcemanager.googleapis.com/projects/9876' \
+            --project=PROJECT_ID \
+            --source=SOURCE
 
     Create an ACTIVE finding testFinding with category: XSS_SCRIPTING attached
-    to project with project number`9876 under organization 123456, source 5678
+    to project with project number`9876 under organization ORGANIZATION_ID, source SOURCE_ID
     and location=eu:
 
-        $ gcloud scc findings create `testFinding` --organization=123456 \
-            --source=5678 --state=ACTIVE --category='XSS_SCRIPTING' \
+        $ gcloud scc findings create `testFinding` --organization=ORGANIZATION_ID \
+            --source=SOURCE_ID --state=ACTIVE --category='XSS_SCRIPTING' \
             --event-time=2023-01-11T07:00:06.861Z \
-            --resource-name='//cloudresourcemanager.googleapis.com/projects/\
-        9876' --location=eu
+            --resource-name='//cloudresourcemanager.googleapis.com/projects/9876' --location=eu \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Finding resource - The finding to be used for the SCC (Security Command
@@ -279,30 +287,36 @@ Adapted (not in the official docs): runnable form of the example(s) above: lines
 
 ```bash
 gcloud scc findings create testFinding \
-    --organization=123456 \
-    --source=5678 \
+    --organization=ORGANIZATION_ID \
+    --source=SOURCE_ID \
     --state=ACTIVE \
     --category='XSS_SCRIPTING' \
     --event-time=2023-01-11T07:00:06.861Z \
-    --resource-name='//cloudresourcemanager.googleapis.com/projects/9876'
+    --resource-name='//cloudresourcemanager.googleapis.com/projects/9876' \
+    --project=PROJECT_ID
 
 gcloud scc findings create organizations/123456/sources/5678/findings/testFinding \
     --state=ACTIVE \
     --category='XSS_SCRIPTING' \
     --event-time=2023-01-11T07:00:06.861Z \
-    --resource-name='//cloudresourcemanager.googleapis.com/projects/9876'
+    --resource-name='//cloudresourcemanager.googleapis.com/projects/9876' \
+    --project=PROJECT_ID \
+    --source=SOURCE
 
 gcloud scc findings create testFinding \
-    --organization=123456 \
-    --source=5678 \
+    --organization=ORGANIZATION_ID \
+    --source=SOURCE_ID \
     --state=ACTIVE \
     --category='XSS_SCRIPTING' \
     --event-time=2023-01-11T07:00:06.861Z \
     --resource-name='//cloudresourcemanager.googleapis.com/projects/9876' \
-    --location=eu
+    --location=eu \
+    --project=PROJECT_ID
 ```
 
 ### gcloud scc findings export-to-bigquery
+
+Adapted (not in the official docs): in this help text, the `export-to-bigquery` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -324,7 +338,8 @@ EXAMPLES
 
         $ gcloud scc findings export-to-bigquery organizations/123 \
             --dataset=projects/project_id/datasets/dataset_id --source=456 \
-            --location=global
+            --location=global \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Parent resource - parent organization, folder, or project in the Google
@@ -388,6 +403,8 @@ NOTES
 
 ### gcloud scc findings group
 
+Adapted (not in the official docs): in this help text, the `group` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud scc findings group - filter an organization or source's findings and
@@ -407,7 +424,8 @@ EXAMPLES
     Group findings under organization 123456 across all sources by their
     category:
 
-        $ gcloud scc findings group 123456 --group-by="category"
+        $ gcloud scc findings group 123456 --group-by="category" \
+            --project=PROJECT_ID
 
     Group findings under project example-project across all sources by their
     category:
@@ -417,25 +435,29 @@ EXAMPLES
 
     Group findings under folders 456 across all sources by their category:
 
-        $ gcloud scc findings group folders/456 --group-by="category"
+        $ gcloud scc findings group folders/456 --group-by="category" \
+            --project=PROJECT_ID
 
     Group findings under organization 123456 and source 5678, by their
     category:
 
         $ gcloud scc findings group 123456 --source=5678 \
-            --group-by="category"
+            --group-by="category" \
+            --project=PROJECT_ID
 
     Group ACTIVE findings under organization 123456 and source 5678, by their
     category:
 
         $ gcloud scc findings group 123456 --source=5678 \
-            --group-by="category" --filter="state=\"ACTIVE\""
+            --group-by="category" --filter="state=\"ACTIVE\"" \
+            --project=PROJECT_ID
 
     Group findings under organization 123456 and location=eu across all sources
     by their category:
 
         $ gcloud scc findings group 123456 --group-by="category" \
-            --location=eu
+            --location=eu \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Parent resource - parent organization, folder, or project in the Google
@@ -581,6 +603,8 @@ NOTES
 
 ### gcloud scc findings list
 
+Adapted (not in the official docs): in this help text, example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud scc findings list - list an organization or source's findings
@@ -633,14 +657,12 @@ EXAMPLES
     123456:
 
         $ gcloud scc findings list 123456 \
-            --filter="resource_name=\"//container.googleapis.com/projects/\
-        pid/zones/zone-id/clusters/cluster-id\""
+            --filter="resource_name=\"//container.googleapis.com/projects/pid/zones/zone-id/clusters/cluster-id\""
 
     List all ACTIVE findings that took place on 2019-01-01T01:00:00 GMT time,
     under organization 123456:
 
-        $ gcloud scc findings list 123456 --filter="state=\"ACTIVE\" AND \
-            event_time > 1546304400000""
+        $ gcloud scc findings list 123456 --filter="state=\"ACTIVE\" AND event_time > 1546304400000""
 
     List all findings under organization 123456 across all sources and
     location=eu:
@@ -983,6 +1005,8 @@ gcloud scc findings list-marks testFinding \
 
 ### gcloud scc findings set-mute
 
+Adapted (not in the official docs): in this help text, the `set-mute` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`FINDING_ID`, `SOURCE_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud scc findings set-mute - update a Security Command Center finding's
@@ -1001,33 +1025,37 @@ EXAMPLES
     To update finding's mute state to MUTED, given finding
     organizations/123/sources/456/findings/789, run:
 
-        $ gcloud scc findings set-mute 789 \
-            --organization=organizations/123 --source=456 --mute=MUTED
+        $ gcloud scc findings set-mute FINDING_ID \
+            --organization=organizations/123 --source=SOURCE_ID --mute=MUTED \
+            --project=PROJECT_ID
 
     To update finding's mute state to UNMUTED, given finding
     organizations/123/sources/456/findings/789, run:
 
-        $ gcloud scc findings set-mute 789 \
-            --organization=organizations/123 --source=456 --mute=UNMUTED
+        $ gcloud scc findings set-mute FINDING_ID \
+            --organization=organizations/123 --source=SOURCE_ID --mute=UNMUTED \
+            --project=PROJECT_ID
 
     To update finding's mute state to MUTED, given finding
     folders/123/sources/456/findings/789, run:
 
-        $ gcloud scc findings set-mute 789 --folder=folders/123 \
-            --source=456 --mute=MUTED
+        $ gcloud scc findings set-mute FINDING_ID --folder=folders/123 \
+            --source=SOURCE_ID --mute=MUTED \
+            --project=PROJECT_ID
 
     To update finding's mute state to MUTED, given finding
     projects/123/sources/456/findings/789, run:
 
-        $ gcloud scc findings set-mute 789 --project=projects/123 \
-            --source=456 --mute=MUTED
+        $ gcloud scc findings set-mute FINDING_ID --project=PROJECT_ID/123 \
+            --source=SOURCE_ID --mute=MUTED
 
     To update finding's mute state to MUTED, given finding
     organizations/123/sources/456/findings/789 and location=eu, run:
 
-        $ gcloud scc findings set-mute 789 \
-            --organization=organizations/123 --source=456 --mute=MUTED \
-            --location=locations/eu
+        $ gcloud scc findings set-mute FINDING_ID \
+            --organization=organizations/123 --source=SOURCE_ID --mute=MUTED \
+            --location=locations/eu \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      FINDING
@@ -1096,6 +1124,8 @@ NOTES
 
 ### gcloud scc findings update
 
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`ORGANIZATION_ID`, `SOURCE_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud scc findings update - update a Security Command Center finding
@@ -1114,38 +1144,43 @@ DESCRIPTION
 EXAMPLES
     Update testFinding's state from ACTIVE to INACTIVE:
 
-        $ gcloud scc findings update `testFinding` --organization=123456 \
-            --source=5678 --state=INACTIVE
+        $ gcloud scc findings update `testFinding` --organization=ORGANIZATION_ID \
+            --source=5678 --state=INACTIVE \
+            --project=PROJECT_ID
 
     Update testFinding's state from ACTIVE to INACTIVE using project name for
     example-project:
 
         $ gcloud scc findings update \
-            projects/example-project/sources/5678/findings/testFinding \
+            projects/PROJECT_ID/sources/SOURCE_ID/findings/testFinding \
             --state=INACTIVE
 
     Update testFinding's state from ACTIVE to INACTIVE using folder name 456:
 
         $ gcloud scc findings update \
-            folders/456/sources/5678/findings/testFinding --state=INACTIVE
+            folders/456/sources/5678/findings/testFinding --state=INACTIVE \
+            --project=PROJECT_ID
 
     Override all source properties on testFinding:
 
-        $ gcloud scc findings update `testFinding` --organization=123456 \
+        $ gcloud scc findings update `testFinding` --organization=ORGANIZATION_ID \
             --source=5678 \
-            --source-properties="propKey1=propVal1,propKey2=propVal2"
+            --source-properties="propKey1=propVal1,propKey2=propVal2" \
+            --project=PROJECT_ID
 
     Selectively update a specific source property on testFinding:
 
-        $ gcloud scc findings update `testFinding` --organization=123456 \
+        $ gcloud scc findings update `testFinding` --organization=ORGANIZATION_ID \
             --source=5678 \
             --source-properties="propKey1=propVal1,propKey2=propVal2" \
-            --update-mask="source_properties.propKey1"
+            --update-mask="source_properties.propKey1" \
+            --project=PROJECT_ID
 
     Update finding testFinding with location=eu, state from ACTIVE to INACTIVE:
 
-        $ gcloud scc findings update `testFinding` --organization=123456 \
-            --source=5678 --state=INACTIVE --location=eu
+        $ gcloud scc findings update `testFinding` --organization=ORGANIZATION_ID \
+            --source=5678 --state=INACTIVE --location=eu \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      FINDING
@@ -1249,29 +1284,35 @@ Adapted (not in the official docs): runnable form of the example(s) above: the c
 
 ```bash
 gcloud scc findings update testFinding \
-    --organization=123456 \
-    --source=5678 \
-    --state=INACTIVE
-
-gcloud scc findings update testFinding \
-    --organization=123456 \
-    --source=5678 \
-    --source-properties="propKey1=propVal1,propKey2=propVal2"
-
-gcloud scc findings update testFinding \
-    --organization=123456 \
-    --source=5678 \
-    --source-properties="propKey1=propVal1,propKey2=propVal2" \
-    --update-mask="source_properties.propKey1"
-
-gcloud scc findings update testFinding \
-    --organization=123456 \
+    --organization=ORGANIZATION_ID \
     --source=5678 \
     --state=INACTIVE \
-    --location=eu
+    --project=PROJECT_ID
+
+gcloud scc findings update testFinding \
+    --organization=ORGANIZATION_ID \
+    --source=5678 \
+    --source-properties="propKey1=propVal1,propKey2=propVal2" \
+    --project=PROJECT_ID
+
+gcloud scc findings update testFinding \
+    --organization=ORGANIZATION_ID \
+    --source=5678 \
+    --source-properties="propKey1=propVal1,propKey2=propVal2" \
+    --update-mask="source_properties.propKey1" \
+    --project=PROJECT_ID
+
+gcloud scc findings update testFinding \
+    --organization=ORGANIZATION_ID \
+    --source=5678 \
+    --state=INACTIVE \
+    --location=eu \
+    --project=PROJECT_ID
 ```
 
 ### gcloud scc findings update-marks
+
+Adapted (not in the official docs): in this help text, the `update-marks` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`ORGANIZATION_ID`, `SOURCE_ID`), also in its description; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -1294,39 +1335,43 @@ EXAMPLES
     that other security marks on testFinding are untouched:
 
         $ gcloud scc findings update-marks `testFinding` \
-            --organization=123456 --source=5678 --security-marks="key1=v1" \
-            --update-mask="marks.markKey1"
+            --organization=ORGANIZATION_ID --source=5678 --security-marks="key1=v1" \
+            --update-mask="marks.markKey1" \
+            --project=PROJECT_ID
 
-    Update all security marks on testFinding, under project example-project and
-    source 5678:
+    Update all security marks on testFinding, under project PROJECT_ID and
+    source SOURCE_ID:
 
         $ gcloud scc findings update-marks \
-            projects/example-project/sources/5678/findings/testFinding \
+            projects/PROJECT_ID/sources/SOURCE_ID/findings/testFinding \
             --security-marks="key1=v1,key2=v2"
 
     Update all security marks on testFinding, under folder 456 and source 5678:
 
         $ gcloud scc findings update-marks \
             folders/456/sources/5678/findings/testFinding \
-            --security-marks="key1=v1,key2=v2"
+            --security-marks="key1=v1,key2=v2" \
+            --project=PROJECT_ID
 
-    Update all security marks on testFinding, under organization 123456 and
+    Update all security marks on testFinding, under organization ORGANIZATION_ID and
     source 5678:
 
         $ gcloud scc findings update-marks `testFinding` \
-            --organization=123456 --source=5678 \
-            --security-marks="key1=v1,key2=v2"
+            --organization=ORGANIZATION_ID --source=5678 \
+            --security-marks="key1=v1,key2=v2" \
+            --project=PROJECT_ID
 
     Delete all security marks on testFinding:
 
         $ gcloud scc findings update-marks `testFinding` \
-            --organization=123456 --source=5678 --security-marks=""
+            --organization=ORGANIZATION_ID --source=5678 --security-marks="" \
+            --project=PROJECT_ID
 
-    Update all security marks on testFinding, under project example-project,
-    source 5678 and location=eu:
+    Update all security marks on testFinding, under project PROJECT_ID,
+    source SOURCE_ID and location=eu:
 
         $ gcloud scc findings update-marks \
-            projects/example-project/sources/5678/findings/testFinding \
+            projects/PROJECT_ID/sources/SOURCE_ID/findings/testFinding \
             --security-marks="key1=v1,key2=v2" --location=eu
 
 POSITIONAL ARGUMENTS
@@ -1408,20 +1453,23 @@ Adapted (not in the official docs): runnable form of the example(s) above: the c
 
 ```bash
 gcloud scc findings update-marks testFinding \
-    --organization=123456 \
+    --organization=ORGANIZATION_ID \
     --source=5678 \
     --security-marks="key1=v1" \
-    --update-mask=marks.key1
+    --update-mask=marks.key1 \
+    --project=PROJECT_ID
 
 gcloud scc findings update-marks testFinding \
-    --organization=123456 \
+    --organization=ORGANIZATION_ID \
     --source=5678 \
-    --security-marks="key1=v1,key2=v2"
+    --security-marks="key1=v1,key2=v2" \
+    --project=PROJECT_ID
 
 gcloud scc findings update-marks testFinding \
-    --organization=123456 \
+    --organization=ORGANIZATION_ID \
     --source=5678 \
-    --security-marks=""
+    --security-marks="" \
+    --project=PROJECT_ID
 ```
 
 ### gcloud beta scc findings create
@@ -1624,15 +1672,106 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud scc findings bulk-mute` | `--filter=FILTER` | REQUIRED FLAGS | Expression that identifies findings that should be muted. |
+| `gcloud scc findings bulk-mute` | `--folder=FOLDER` | REQUIRED FLAGS | Folder where the findings reside. |
+| `gcloud scc findings bulk-mute` | `--organization=ORGANIZATION` | REQUIRED FLAGS | Organization where the findings reside. |
+| `gcloud scc findings bulk-mute` | `--project=PROJECT` | REQUIRED FLAGS | Project (id or number) where the findings reside. |
+| `gcloud scc findings bulk-mute` | `--location=LOCATION` | OPTIONAL FLAGS | When data residency controls are enabled, this attribute specifies the location in which the resource is located and applicable. Default: "global". |
+| `gcloud scc findings bulk-mute` | `--mute-state=MUTE_STATE` | OPTIONAL FLAGS | Desired mute state of the finding. Default: "muted". |
+| `gcloud scc findings create` | `FINDING` | POSITIONAL ARGUMENTS | ID of the finding or fully qualified identifier for the finding. |
+| `gcloud scc findings create` | `--organization=ORGANIZATION` | POSITIONAL ARGUMENTS | (Optional) If the full resource name isn't provided e.g. organizations/123, then provide the organization id which is the suffix of the organization. |
+| `gcloud scc findings create` | `--source=SOURCE` | POSITIONAL ARGUMENTS | (Optional) If the full resource name isn't provided e.g. organizations/123/sources/456, then provide the source id which is the suffix of the source. |
+| `gcloud scc findings create` | `--category=CATEGORY` | REQUIRED FLAGS | Taxonomy group within findings from a given source. |
+| `gcloud scc findings create` | `--event-time=EVENT_TIME` | REQUIRED FLAGS | Time at which the event took place. |
+| `gcloud scc findings create` | `--resource-name=RESOURCE_NAME` | REQUIRED FLAGS | Full resource name of the Google Cloud Platform resource this finding is for. |
+| `gcloud scc findings create` | `--external-uri=EXTERNAL_URI` | OPTIONAL FLAGS | URI that, if available, points to a web page outside of Cloud SCC (Security Command Center) where additional information about the finding can be found. |
+| `gcloud scc findings create` | `--location=LOCATION` | OPTIONAL FLAGS | When data residency controls are enabled, this attribute specifies the location in which the resource is located and applicable. Default: "global". |
+| `gcloud scc findings create` | `--source-properties=[KEY=VALUE,...]` | OPTIONAL FLAGS | Source specific properties. |
+| `gcloud scc findings create` | `--state=STATE` | OPTIONAL FLAGS | State is one of: \[ACTIVE, INACTIVE\]. |
+| `gcloud scc findings export-to-bigquery` | `[PARENT]` | POSITIONAL ARGUMENTS | ID of the parent or fully qualified identifier for the parent. |
+| `gcloud scc findings export-to-bigquery` | `--dataset=DATASET` | REQUIRED FLAGS | BigQuery dataset to export findings to. |
+| `gcloud scc findings export-to-bigquery` | `--location=LOCATION` | OPTIONAL FLAGS | When data residency controls are enabled, this attribute specifies the location in which the resource is located and applicable. Default: "global". |
+| `gcloud scc findings export-to-bigquery` | `--source=SOURCE` | OPTIONAL FLAGS | Source id. Default: "-". |
+| `gcloud scc findings group` | `[PARENT]` | POSITIONAL ARGUMENTS | ID of the parent or fully qualified identifier for the parent. |
+| `gcloud scc findings group` | `--compare-duration=COMPARE_DURATION` | FLAGS | (DEPRECATED) When compare\_duration is set, the result's "state\_change" attribute is updated to indicate whether the finding had its state changed, the finding's state remained unchanged, or if the finding was added during the compare\_duration period of time that precedes the read\_time. |
+| `gcloud scc findings group` | `--filter=FILTER` | FLAGS | Expression that defines the filter to apply across findings. |
+| `gcloud scc findings group` | `--group-by=GROUP_BY` | FLAGS | Expression that defines what findings fields to use for grouping (including 'state'). |
+| `gcloud scc findings group` | `--location=LOCATION` | FLAGS | When data residency controls are enabled, this attribute specifies the location in which the resource is located and applicable. Default: "global". |
+| `gcloud scc findings group` | `--page-size=PAGE_SIZE` | FLAGS | Maximum number of results to return in a single response. |
+| `gcloud scc findings group` | `--page-token=PAGE_TOKEN` | FLAGS | Response objects will return a non-null value for page-token to indicate that there is at least one additional page of data. |
+| `gcloud scc findings group` | `--read-time=READ_TIME` | FLAGS | (DEPRECATED) Time used as a reference point when filtering. |
+| `gcloud scc findings group` | `--source=SOURCE` | FLAGS | Source id. Default: "-". |
+| `gcloud scc findings list` | `[PARENT]` | POSITIONAL ARGUMENTS | ID of the parent or fully qualified identifier for the parent. |
+| `gcloud scc findings list` | `--compare-duration=COMPARE_DURATION` | FLAGS | (DEPRECATED) When compare\_duration is set, the result's "state\_change" attribute is updated to indicate whether the finding had its state changed, the finding's state remained unchanged, or if the finding was added during the compare\_duration period of time that precedes the read\_time. |
+| `gcloud scc findings list` | `--field-mask=FIELD_MASK` | FLAGS | Field mask to specify the finding fields listed in the response. |
+| `gcloud scc findings list` | `--location=LOCATION` | FLAGS | When data residency controls are enabled, this attribute specifies the location in which the resource is located and applicable. Default: "global". |
+| `gcloud scc findings list` | `--order-by=ORDER_BY` | FLAGS | Expression that defines what fields and order to use for sorting. |
+| `gcloud scc findings list` | `--page-token=PAGE_TOKEN` | FLAGS | Response objects will return a non-null value for page-token to indicate that there is at least one additional page of data. |
+| `gcloud scc findings list` | `--read-time=READ_TIME` | FLAGS | (DEPRECATED) Time used as a reference point when filtering. |
+| `gcloud scc findings list` | `--source=SOURCE` | FLAGS | Source id. Default: "-". |
+| `gcloud scc findings list` | `--folder=FOLDER` | FLAGS | The folder ID (e.g., 456) that contains the finding. |
+| `gcloud scc findings list` | `--organization=ORGANIZATION` | FLAGS | The organization ID (e.g., 123) that contains the finding. |
+| `gcloud scc findings list` | `--project=PROJECT` | FLAGS | The project ID (e.g., example-project) that contains the finding. |
+| `gcloud scc findings list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud scc findings list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud scc findings list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud scc findings list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud scc findings list-marks` | `FINDING` | POSITIONAL ARGUMENTS | ID of the finding or fully qualified identifier for the finding. |
+| `gcloud scc findings list-marks` | `--location=LOCATION` | FLAGS | When data residency controls are enabled, this attribute specifies the location in which the resource is located and applicable. Default: "global". |
+| `gcloud scc findings list-marks` | `--page-token=PAGE_TOKEN` | FLAGS | Response objects will return a non-null value for page-token to indicate that there is at least one additional page of data. |
+| `gcloud scc findings list-marks` | `--read-time=READ_TIME` | FLAGS | (DEPRECATED) Time used as a reference point when filtering. |
+| `gcloud scc findings list-marks` | `--source=SOURCE` | FLAGS | Source id. Default: "-". |
+| `gcloud scc findings list-marks` | `--folder=FOLDER` | FLAGS | The folder ID (e.g., 456) that contains the finding. |
+| `gcloud scc findings list-marks` | `--organization=ORGANIZATION` | FLAGS | The organization ID (e.g., 123) that contains the finding. |
+| `gcloud scc findings list-marks` | `--project=PROJECT` | FLAGS | The project ID (e.g., example-project) that contains the finding. |
+| `gcloud scc findings list-marks` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud scc findings list-marks` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud scc findings list-marks` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud scc findings list-marks` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud scc findings set-mute` | `FINDING` | POSITIONAL ARGUMENTS | ID of the finding or the full resource name of the finding. |
+| `gcloud scc findings set-mute` | `--mute=MUTE` | REQUIRED FLAGS | Desired mute state of the finding. |
+| `gcloud scc findings set-mute` | `--location=LOCATION` | OPTIONAL FLAGS | When data residency controls are enabled, this attribute specifies the location in which the resource is located and applicable. Default: "global". |
+| `gcloud scc findings set-mute` | `--source=SOURCE` | OPTIONAL FLAGS | ID of the source. |
+| `gcloud scc findings set-mute` | `--folder=FOLDER` | OPTIONAL FLAGS | Folder where the finding resides. |
+| `gcloud scc findings set-mute` | `--organization=ORGANIZATION` | OPTIONAL FLAGS | Organization where the finding resides. |
+| `gcloud scc findings set-mute` | `--project=PROJECT` | OPTIONAL FLAGS | Project (id or number) where the finding resides. |
+| `gcloud scc findings update` | `FINDING` | POSITIONAL ARGUMENTS | ID of the finding or fully qualified identifier for the finding. |
+| `gcloud scc findings update` | `--event-time=EVENT_TIME` | FLAGS | Time at which the event took place. |
+| `gcloud scc findings update` | `--external-uri=EXTERNAL_URI` | FLAGS | URI that, if available, points to a web page outside of Cloud SCC (Security Command Center) where additional information about the finding can be found. |
+| `gcloud scc findings update` | `--location=LOCATION` | FLAGS | When data residency controls are enabled, this attribute specifies the location in which the resource is located and applicable. Default: "global". |
+| `gcloud scc findings update` | `--source=SOURCE` | FLAGS | Source id. Default: "-". |
+| `gcloud scc findings update` | `--source-properties=[KEY=VALUE,...]` | FLAGS | Source specific properties. |
+| `gcloud scc findings update` | `--state=STATE` | FLAGS | State is one of: \[ACTIVE, INACTIVE\]. |
+| `gcloud scc findings update` | `--update-mask=UPDATE_MASK` | FLAGS | Optional: If left unspecified (default), an update-mask is automatically created using the flags specified in the command and only those values are updated. |
+| `gcloud scc findings update` | `--folder=FOLDER` | FLAGS | The folder ID (e.g., 456) that contains the finding. |
+| `gcloud scc findings update` | `--organization=ORGANIZATION` | FLAGS | The organization ID (e.g., 123) that contains the finding. |
+| `gcloud scc findings update` | `--project=PROJECT` | FLAGS | The project ID (e.g., example-project) that contains the finding. |
+| `gcloud scc findings update-marks` | `FINDING` | POSITIONAL ARGUMENTS | ID of the finding or fully qualified identifier for the finding. |
+| `gcloud scc findings update-marks` | `--location=LOCATION` | FLAGS | When data residency controls are enabled, this attribute specifies the location in which the resource is located and applicable. Default: "global". |
+| `gcloud scc findings update-marks` | `--security-marks=[KEY=VALUE,...]` | FLAGS | SecurityMarks resource to be passed as the request body. |
+| `gcloud scc findings update-marks` | `--source=SOURCE` | FLAGS | Source id. Default: "-". |
+| `gcloud scc findings update-marks` | `--start-time=START_TIME` | FLAGS | Time at which the updated SecurityMarks take effect. |
+| `gcloud scc findings update-marks` | `--update-mask=UPDATE_MASK` | FLAGS | Use update-mask if you want to selectively update marks represented by --security-marks flag. |
+| `gcloud scc findings update-marks` | `--folder=FOLDER` | FLAGS | The folder ID (e.g., 456) that contains the finding. |
+| `gcloud scc findings update-marks` | `--organization=ORGANIZATION` | FLAGS | The organization ID (e.g., 123) that contains the finding. |
+| `gcloud scc findings update-marks` | `--project=PROJECT` | FLAGS | The project ID (e.g., example-project) that contains the finding. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `bulk-mute` / `create` / `export-to-bigquery` / `group` / `set-mute` / `update` / `update-marks` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) are written as placeholders (`FINDING_ID`, `ORGANIZATION_ID`, `SOURCE_ID`), also in their descriptions. Examples that omit the `--source` of the resource that the SYNOPSIS requires (gcloud 593.0.0 otherwise fails with "Error parsing [...]") add `--source=SOURCE`.
+- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
 - Deprecated (quoted from the 593.0.0 help; the migration target is the one the help names): `gcloud scc findings group --compare-duration`: "The --compare-duration option is deprecated. For more information, see the deprecation notice (https://cloud.google.com/security-command-center/docs/release-notes#April_15_2024) on the SCC release notes page."; `gcloud scc findings group --read-time`: "The --read-time option is deprecated. For more information, see the deprecation notice (https://cloud.google.com/security-command-center/docs/release-notes#April_15_2024) on the SCC release notes page."; `gcloud scc findings list --compare-duration`: "The --compare-duration option is deprecated. For more information, see the deprecation notice (https://cloud.google.com/security-command-center/docs/release-notes#April_15_2024) on the SCC release notes page."; `gcloud scc findings list --read-time`: "The --read-time option is deprecated. For more information, see the deprecation notice (https://cloud.google.com/security-command-center/docs/release-notes#April_15_2024) on the SCC release notes page."; `gcloud scc findings list-marks --read-time`: "The --read-time option is deprecated. For more information, see the deprecation notice (https://cloud.google.com/security-command-center/docs/release-notes#April_15_2024) on the SCC release notes page.".
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Corrected from the official docs (runnable form only; the help text above is verbatim): the `create`, `list-marks`, `update` and `update-marks` examples wrap the finding ID in backticks (`` `testFinding` ``), which the shell runs as a command substitution; gcloud 593.0.0 then fails with "Finding must match either the full resource name or only the finding id." The runnable form passes `testFinding`.
-- Corrected from the official docs (runnable form only; the help text above is verbatim): the `list` example with `--filter` ends the value with `1546304400000""`; the second `"` opens a quotation that is never closed, so the shell keeps reading into the next example. The runnable form closes the value with a single `"`.
-- Corrected from the official docs (runnable form only; the help text above is verbatim): the first `update-marks` example sets `--security-marks="key1=v1"` but passes `--update-mask="marks.markKey1"`, a mask for a different key, so `key1` is not updated (and an existing `markKey1` mark would be cleared); the runnable form uses `--update-mask=marks.key1`, the key that the example sets.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the `create`, `list-marks`, `update` and `update-marks` examples wrap the finding ID in backticks (`` `testFinding` ``), which the shell runs as a command substitution; gcloud 593.0.0 then fails with "Finding must match either the full resource name or only the finding id." The runnable form passes `testFinding`.
+- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the `list` example with `--filter` ends the value with `1546304400000""`; the second `"` opens a quotation that is never closed, so the shell keeps reading into the next example. The runnable form closes the value with a single `"`.
+- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the first `update-marks` example sets `--security-marks="key1=v1"` but passes `--update-mask="marks.markKey1"`, a mask for a different key, so `key1` is not updated (and an existing `markKey1` mark would be cleared); the runnable form uses `--update-mask=marks.key1`, the key that the example sets.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/scc/findings (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
