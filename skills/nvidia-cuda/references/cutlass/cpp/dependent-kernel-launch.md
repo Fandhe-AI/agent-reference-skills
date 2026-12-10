@@ -30,6 +30,8 @@ gemm.run(
 
 - The primary kernel signals it is about to finish; the next kernel programmatically waits on that signal (rather than the full grid-exit synchronization CUDA normally requires) before proceeding, then still waits for the memory flush to complete before consuming the primary kernel's output.
 - Example use case: prefetching weights ahead of a memory-bandwidth-bound GEMM when one input matrix does not depend on the prior kernel's output — only the other input's memory-flush wait is required.
+- CHANGELOG 4.9.0 (C++): added Rubin back-to-back GEMMs with PDL vs Data-Driven Synchronization, with the example `examples/121_rubin_data_driven_sync_gemm/121_rubin_data_driven_sync_gemm.cu`.
+- Source: https://github.com/NVIDIA/cutlass/blob/v4.9.0/CHANGELOG.md (tag v4.9.0, retrieved 2026-12-10)
 
 ## Related
 

@@ -28,6 +28,11 @@ def device_kernel(...): ...
 - This is the Python `cutlass.cute.*` implementation; it is a separate language and implementation from the C++ `cute::*` templates documented under this skill's `cpp` category.
 - 4.8.1 (CHANGELOG, Oct. 2026): fixed `cute.extern` for functions with zero arguments (an invalid type signature was generated and a second compile failed), and fixed an unintended `sys.path` modification that could break imports where Torch is not installed (e.g. JAX). Source: https://github.com/NVIDIA/cutlass/blob/v4.8.1/CHANGELOG.md (tag v4.8.1, retrieved 2026-11-14)
 
+- 4.9.0 docs: the overview now also points to a Known Issues page (`known_issues`) next to Limitations, Deprecation and FAQs.
+- 4.9.0 (CHANGELOG): CuTe DSL supports Windows ARM64; `import cutlass.cute` is about 25% faster (NumPy is imported lazily).
+- Source: https://github.com/NVIDIA/cutlass/blob/v4.9.0/media/docs/pythonDSL/overview.rst (tag v4.9.0, retrieved 2026-12-10)
+- Source: https://github.com/NVIDIA/cutlass/blob/v4.9.0/CHANGELOG.md (tag v4.9.0, retrieved 2026-12-10)
+
 ## Related
 
 - [Functionality](./functionality.md)

@@ -28,6 +28,9 @@ operators[0].run(args_real, compiled_artifact)
 
 - Separating compilation (kernel discovery/optimization) from execution reduces memory overhead during the discovery phase, since no real GPU buffers are needed until `run()`.
 
+- v4.9.0: the notebook adds `torch.empty(1, device="cuda")` before compiling because `FakeTensorMode` never creates a CUDA context, while compiling an operator queries the device (e.g. max active clusters) through the CUDA driver API, which needs a context current on the thread. CHANGELOG 4.9.0: operators now defer compile-time GPU queries, allowing GPU-free compilation with fake tensors, and `DeviceProperties` supplies device information at launch.
+- Source: https://github.com/NVIDIA/cutlass/blob/v4.9.0/operators/examples/004_fake_tensors.ipynb (tag v4.9.0, retrieved 2026-12-10)
+
 ## Related
 
 - [Tutorial 000: GEMM](./tutorial-000-gemm.md)
