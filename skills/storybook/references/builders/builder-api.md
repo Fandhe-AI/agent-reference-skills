@@ -62,7 +62,8 @@ const config: StorybookConfig = {
 
 - Builders must handle story loading via glob patterns from the `stories` config field.
 - MDX support, `preview.js` exports conversion, source code snippet generation, and HMR are all required capabilities.
-- Reference implementations: Vite builder, Webpack 5 builder (`code/builders/builder-webpack5`), and Modern Web's `dev-server-storybook`.
+- Reference implementations: Vite builder, Webpack 5 builder (`code/builders/builder-webpack5`), and Modern Web's `@web/storybook-builder` (https://github.com/modernweb-dev/web/tree/master/packages/storybook-builder).
+- Source: https://storybook.js.org/docs/builders/builder-api (Storybook v11.0.3, retrieved 2026-12-10).
 - This API is under active development — consult the Storybook community via RFC before building a custom builder.
 
 ## Related

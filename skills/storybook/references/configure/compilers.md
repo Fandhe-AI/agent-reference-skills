@@ -10,7 +10,7 @@ Two major compilers are supported. SWC is the recommended default for Webpack-ba
 
 ## SWC (Recommended)
 
-SWC is a Rust-powered compiler that automatically becomes the default for Webpack-based projects (excluding Angular, Create React App, Ember.js, and Next.js).
+SWC is a Rust-powered compiler that automatically becomes the default for Webpack-based projects (excluding Angular, Ember.js, and Next.js; Create React App support is removed in Storybook 11).
 
 ### Configuration
 
@@ -45,6 +45,7 @@ Babel offers a modular architecture and extensive plugin system for broad compat
 ## Notes
 
 - SWC with React: if React imports are missing, configure `runtime: 'automatic'` in `.storybook/main.ts` as shown above
+- Source: https://storybook.js.org/docs/configure/integration/compilers (Storybook v11.0.3, retrieved 2026-12-10)
 - Babel debugging: use the `BABEL_SHOW_CONFIG_FOR` environment variable to inspect config without blocking the build
 
 ## Related

@@ -43,26 +43,6 @@ export const FullPage: Story = {
 | `'centered'` | Centers the story horizontally and vertically |
 | `'fullscreen'` | No padding, fills the canvas |
 
-### `options` (project-level only)
-
-Controls story ordering via `storySort`.
-
-```typescript
-// preview.ts
-export const parameters = {
-  options: {
-    storySort: {
-      method: 'alphabetical',         // 'alphabetical' | 'configure'
-      order: ['Intro', 'Components'], // explicit ordering array
-      locales: 'en-US',
-      includeNames: true,
-    },
-  },
-};
-```
-
-`storySort` also accepts a comparator function `(a, b) => number`.
-
 ### `test`
 
 Controls mock behavior between stories (useful with Vitest).
@@ -92,8 +72,11 @@ The following parameters are provided by built-in addons:
 
 - Objects deep-merge across levels; arrays and primitives are overwritten (more specific level wins)
 - `parameters` at story level always takes highest precedence
+- `parameters.options.storySort` is no longer documented on this page in Storybook 11. Sorting is configured with [`storySorts`](./main-config/story-sorts.md) in `.storybook/main`, and the `story-sort-to-main` automigration moves `parameters.options.storySort` from the preview to `storySorts` (Storybook 11 migration guide)
+- Source: https://storybook.js.org/docs/api/parameters (Storybook v11.0.3, retrieved 2026-12-10) and https://storybook.js.org/docs/releases/migration-guide
 
 ## Related
 
 - [CSF](./csf.md)
 - [ArgTypes](./arg-types.md)
+- [storySorts](./main-config/story-sorts.md)

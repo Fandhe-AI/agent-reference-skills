@@ -61,11 +61,13 @@ Control which browser opens during `storybook dev`:
 ```bash
 BROWSER="firefox" npm run storybook
 # Options: safari, firefox, chromium
-# Default: Chrome
 ```
+
+When you run `storybook dev --open` without the `BROWSER` environment variable, Storybook opens your default browser. On macOS, Storybook first tries to reuse a tab in a browser that already has Storybook open (for Chrome, Edge, Brave, Vivaldi or Chromium). `storybook dev` does not open a browser unless you pass `--open` (Storybook 11).
 
 ## Notes
 
+- Source: https://storybook.js.org/docs/configure/environment-variables (Storybook v11.0.3, retrieved 2026-12-10)
 - Do **not** store secrets (private API keys, tokens) in Storybook environment variables; they are embedded into the build
 - Only variables prefixed with `STORYBOOK_` are exposed to preview code automatically
 - Framework-specific variables (e.g., `VUE_APP_`) may require additional framework configuration to be recognized

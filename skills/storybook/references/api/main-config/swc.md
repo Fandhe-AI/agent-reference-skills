@@ -43,9 +43,10 @@ export default config;
 
 ## Notes
 
-- Only applicable when `@storybook/addon-webpack5-compiler-swc` addon is enabled
+- Only applicable when `@storybook/addon-webpack5-compiler-swc` addon is enabled (the default for Webpack-based frameworks except Angular, Ember.js and Next.js)
 - Function can return a Promise for async configuration
 - Refer to the [SWC documentation](https://swc.rs/docs/configuration/swcrc) for available options
+- Source: https://storybook.js.org/docs/api/main-config/main-config-swc (Storybook v11.0.3, retrieved 2026-12-10)
 
 ## Related
 

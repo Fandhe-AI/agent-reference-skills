@@ -68,7 +68,8 @@ staticDirs: [{ from: '../my-custom-assets/images', to: '/assets' }],
 
 - When deploying Storybook to a subpath, use relative paths for static assets; imported assets handle this automatically
 - Static directory assets require relative path syntax or the `<base>` element for subpath deployments
-- Vite users: set `publicDir: false` in `vite.config.js` if additional directory copying causes issues
+- Vite-based frameworks: the files in Vite's `publicDir` are served and copied automatically, as if it were the first entry of `staticDirs`. Storybook's own files, such as `index.json`, and your `staticDirs` take precedence when file names conflict
+- Source: https://storybook.js.org/docs/configure/integration/images-and-assets (Storybook v11.0.3, retrieved 2026-12-10)
 
 ## Related
 
