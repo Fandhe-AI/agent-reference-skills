@@ -33,6 +33,7 @@ d.tolist()    # forces evaluation, returns a nested Python list
 | `astype(dtype, stream=None)` | Cast to a different `Dtype` |
 | `reshape(*shape, stream=None)` | Reshape; shape as a tuple or separate args |
 | `transpose(*axes, stream=None)` | Permute dimensions |
+| `mT` | Property: equivalent to `self.transpose()` with the last two axes swapped (`mx.matrix_transpose`); listed since 0.32.5 |
 | `flatten(start_axis=0, end_axis=-1, stream=None)` | Collapse a dimension range |
 | `item()` | Read a scalar (1-element) array as a Python value — forces evaluation |
 | `tolist()` | Convert to a nested Python list — forces evaluation |

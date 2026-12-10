@@ -22,6 +22,7 @@ mx.synchronize()                    # block until all scheduled work completes
 
 | Function | Description |
 | --- | --- |
+| `mx.is_available(device)` | Check if a back-end is available for the given device (`Device` or `DeviceType`); listed in `devices_and_streams.rst` since 0.32.5 |
 | `mx.default_device()` / `mx.default_stream(device)` | Query the current default device / a device's default stream |
 | `mx.set_default_stream(stream)` | Change the default stream operations run on when `stream=` is omitted |
 | `mx.new_stream(device)` | Create a new stream on a device, for running work concurrently with the default stream |
@@ -37,6 +38,7 @@ mx.synchronize()                    # block until all scheduled work completes
 - Passing a `Device` (e.g. `stream=mx.gpu`) to any op is shorthand for "that device's default stream" — use `mx.new_stream` explicitly when you need multiple independent, concurrent streams on the same device.
 - `mx.new_stream(device)` creates a stream that can only be used on the thread where it was created; using it in any other thread results in errors. `new_thread_unsafe_stream` is documented since 0.32.4 (the binding already exists in 0.32.0).
 - The `mx.stream(...)` `StreamContext` can be entered more than once; the contexts are stacked (0.32.4 `stream.cpp`).
+- Source: https://ml-explore.github.io/mlx/build/html/python/devices_and_streams.html (pinned source: https://github.com/ml-explore/mlx/blob/v0.32.5/docs/src/python/devices_and_streams.rst, MLX v0.32.5, retrieved 2026-12-10)
 - This is the mechanism the unified memory model page uses to route different parts of one computation to CPU vs. GPU without any explicit data copy.
 
 ## Related
