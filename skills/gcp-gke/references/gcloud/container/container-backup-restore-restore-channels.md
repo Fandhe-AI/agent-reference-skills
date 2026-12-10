@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud beta container backup-restore restore-channels create
 
-Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder, also in its description; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the destination project with the `DESTINATION_PROJECT_ID` placeholder, also in its description; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -26,12 +26,12 @@ SYNOPSIS
 
 EXAMPLES
     To create a restore channel my-restore-channel in project PROJECT_ID in
-    location us-central1 with destination project projects/restore-project,
+    location us-central1 with destination project projects/DESTINATION_PROJECT_ID,
     run:
 
         $ gcloud beta container backup-restore restore-channels create \
             my-restore-channel --project=PROJECT_ID --location=us-central1 \
-            --destination-project=projects/restore-project
+            --destination-project=projects/DESTINATION_PROJECT_ID
 ```
 
 ### gcloud beta container backup-restore restore-channels delete
