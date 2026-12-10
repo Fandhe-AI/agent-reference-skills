@@ -101,6 +101,7 @@ Pastes over 800 characters or 2 lines collapse to a placeholder like `[Pasted te
 ## Notes
 
 - `CLAUDE_CODE_FORCE_SYNC_OUTPUT`, `CLAUDE_CODE_NO_FLICKER`, and `FORCE_HYPERLINK` are environment variables documented in `env-vars.md`.
+- Since v2.1.326, keep `preferredNotifChannel` at `"auto"` to get the desktop notification in Ghostty, Kitty, or iTerm2 over SSH outside tmux; earlier versions need `"iterm2"`, `"kitty"`, or `"ghostty"` on the machine running Claude Code. Status reporting for an attached background session also requires v2.1.326 or later (`claude respawn <id>` restarts an older one). Source: https://code.claude.com/docs/en/terminal-config.md (retrieved 2026-12-10)
 
 ## Related
 

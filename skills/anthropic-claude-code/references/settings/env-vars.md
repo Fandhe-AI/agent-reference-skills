@@ -1,4 +1,4 @@
-<!-- source: https://code.claude.com/docs/en/env-vars.md / last verified: 2026-11-14 -->
+<!-- source: https://code.claude.com/docs/en/env-vars.md / last verified: 2026-12-10 -->
 
 # Environment variables
 
@@ -79,6 +79,10 @@ Alphabetical reference of every environment variable.
 | `ANTHROPIC_FOUNDRY_AUTH_TOKEN` | Bearer token for Microsoft Foundry, e.g. Entra access token; takes precedence over `ANTHROPIC_FOUNDRY_API_KEY` and the Azure default credential chain |
 | `ANTHROPIC_FOUNDRY_BASE_URL` | Full base URL for the Microsoft Foundry resource |
 | `ANTHROPIC_FOUNDRY_RESOURCE` | Microsoft Foundry resource name (required if `ANTHROPIC_FOUNDRY_BASE_URL` unset) |
+| `ANTHROPIC_GOOGLE_CLOUD_BASE_URL` | Override the Claude Models on Google Cloud (Anthropic managed) endpoint URL, for example when routing through an LLM gateway |
+| `ANTHROPIC_GOOGLE_CLOUD_LOCATION` | Google Cloud location that Claude Code puts in the Claude Models on Google Cloud (Anthropic managed) request URL. Defaults to `global` |
+| `ANTHROPIC_GOOGLE_CLOUD_PROJECT` | Google Cloud project ID for Claude Models on Google Cloud (Anthropic managed) |
+| `ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID` | Workspace ID for Claude Models on Google Cloud (Anthropic managed). Required, unless you're on v2.1.307 or later and `ANTHROPIC_GOOGLE_CLOUD_BASE_URL` is set |
 | `ANTHROPIC_MODEL` | Model setting name (see model-config.md) |
 | `ANTHROPIC_ORGANIZATION_ID` | Organization ID for Workload Identity Federation. Set it together with `ANTHROPIC_FEDERATION_RULE_ID` |
 | `ANTHROPIC_PROFILE` | Name of the Anthropic profile to authenticate with, such as one created by `ant auth login` or by signing in to a Console account without an API key |
@@ -119,6 +123,7 @@ Alphabetical reference of every environment variable.
 | `CLAUDE_CODE_ARTIFACT_COMMENTS_AUTOREACT` | `0` stops Claude replying on its own to comments sent to it. Requires v2.1.228 or later |
 | `CLAUDE_CODE_ARTIFACT_PUBLISH_EDITS` | `0` stops Claude applying small changes to an artifact's file as part of publishing it; Claude then edits the file with its file-editing tools and publishes as a separate step. Requires v2.1.300 or later |
 | `CLAUDE_CODE_ATTRIBUTION_HEADER` | `0` omits the attribution block (client version + prompt fingerprint) from the system prompt start |
+| `CLAUDE_CODE_ATTRIBUTION_PROJECT` | Name the claude.ai Project your usage is reported under: its UUID or ID. Set it in the launch environment. Takes precedence over `attributionProject` and your organization's default, and is sent under the same conditions. Requires Claude Code v2.1.305 or later |
 | `CLAUDE_CODE_AUTOMOUNT_ROOTS` | Automount root folders for Claude Code to skip when it looks in the folders above your working directory for files such as `CLAUDE.md`, skills, and `.mcp.json`. Set it when those lookups wait on your automounter. Separate multiple paths with `:` on Unix or `;` on Windows, and give each as an absolute path with no symlink in it. Requires Claude Code v2.1.323 or later |
 | `CLAUDE_CODE_AUTO_BACKGROUND_WORKER_CHECKIN_SECONDS` | Removed in v2.1.283. Use `CLAUDE_CODE_WORKER_CHECKIN_SCHEDULE` instead |
 | `CLAUDE_CODE_AUTO_COMPACT_WINDOW` | Auto-compact window in tokens (100000-1000000), plain integer only; takes precedence over `/autocompact`, `--autocompact`, and the `autoCompactWindow` setting |
@@ -137,6 +142,7 @@ Alphabetical reference of every environment variable.
 | `CLAUDE_CODE_CLIENT_KEY_PASSPHRASE` | Passphrase for encrypted `CLAUDE_CODE_CLIENT_KEY` |
 | `CLAUDE_CODE_CONFIG_LOCK_WAIT_MS` | Milliseconds that a command adding or removing a `user` or `local` scope MCP server, such as `claude mcp add`, keeps trying for the lock on `~/.claude.json` before it fails. With it unset, the command waits about 10 to 20 seconds, and a shorter value changes nothing. Requires Claude Code v2.1.318 or later |
 | `CLAUDE_CODE_CONNECT_TIMEOUT_MS` | Removed (no-op) since v2.1.186; use `API_TIMEOUT_MS` |
+| `CLAUDE_CODE_CUSTOM_HEADERS_HELPER_TTL_MS` | Interval in milliseconds after which Claude Code refreshes the headers from `customHeadersHelper`. Defaults to `300000`, or five minutes. Requires Claude Code v2.1.341 or later |
 | `CLAUDE_CODE_DEBUG_LOGS_DIR` | Override debug log file path (a file path, not a directory). Requires `--debug`/`/debug`/`DEBUG` to actually enable logging. Default `~/.claude/debug/<session-id>.txt` |
 | `CLAUDE_CODE_DEBUG_LOG_LEVEL` | Min log level written to the debug log: `verbose`, `debug` (default), `info`, `warn`, `error` |
 | `CLAUDE_CODE_DISABLE_1M_CONTEXT` | Set to `1` to turn off 1M context window support. Claude Code removes `[1m]` model variants from the model picker and holds models that run with the 1M window by default to a 200K window. See Turn off 1M context. Useful for enterprise environments with compliance requirements. For its role in correcting the window for an unrecognized `[1m]` model ID, see Correct the window for a gateway or custom model ID |
@@ -160,6 +166,7 @@ Alphabetical reference of every environment variable.
 | `CLAUDE_CODE_DISABLE_CLAUDE_MDS` | `1` prevents loading any CLAUDE.md memory files (user, project, auto-memory) |
 | `CLAUDE_CODE_DISABLE_CRON` | `1` disables scheduled tasks; `/loop` and cron tools unavailable, already-scheduled tasks stop firing |
 | `CLAUDE_CODE_DISABLE_DANGEROUS_RM_TIMEOUT` | `1` turns off the time limit on critical-path removal prompts. In `auto` mode Claude Code then sends these removals to the classifier instead; in `bypassPermissions` mode the prompt waits for your answer. Set it in the environment that launches Claude Code (ignored in a settings `env` block). Requires v2.1.281 or later |
+| `CLAUDE_CODE_DISABLE_DEFERRED_TOOL_RESUME` | Set to `1` to skip a deferred tool call when you resume or continue with `-p`. Claude can still repeat the call. Ignored in a settings `env` block. Requires Claude Code v2.1.328 or later |
 | `CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS` | `1` strips `anthropic-beta` headers and beta tool-schema fields for gateways that reject them; also disables MCP tool search |
 | `CLAUDE_CODE_DISABLE_EXPLORE_PLAN_AGENTS` | `1` disables the built-in Explore/Plan subagents; Claude explores directly or via general-purpose subagent instead |
 | `CLAUDE_CODE_DISABLE_FAST_MODE` | `1` disables fast mode |
@@ -183,12 +190,20 @@ Alphabetical reference of every environment variable.
 | `CLAUDE_CODE_DISABLE_PERMISSION_PROMPT_NOTIFY_HOOKS` | `1` stops Claude Code running your `Notification` hooks for unanswered permission requests in sessions where it sends them to the Agent SDK's `canUseTool` callback (how Claude Desktop and the VS Code extension host Claude Code). No effect in terminal sessions. Requires v2.1.233 or later |
 | `CLAUDE_CODE_DISABLE_POLICY_SKILLS` | `1` skips loading skills from the system-wide managed skills directory |
 | `CLAUDE_CODE_DISABLE_POWERSHELL_CMD_RM_DENY` | `1` turns off the PowerShell tool check that denies the `cmd` built-ins `rd`, `rmdir`, `del`, and `erase` on a system path (a drive root or your home directory). Ignored in a settings `env` block. Requires v2.1.283 or later |
+| `CLAUDE_CODE_DISABLE_PROXY_SCHEME_REPAIR` | Set to `1` to have Claude Code stop at startup on a plain `host:port` in `HTTPS_PROXY` or `https_proxy` even when it starts with no terminal. Claude Code ignores it in project and local settings. Requires Claude Code v2.1.327 or later |
 | `CLAUDE_CODE_DISABLE_REFUSAL_FALLBACK` | `1` turns off the automatic model switch when a safety classifier flags a request (the behavior the `switchModelsOnFlag` setting controls) |
+| `CLAUDE_CODE_DISABLE_REPLAYED_THINKING_PROBE` | Except on a direct connection to the Claude API, Claude Code can retry a request twice after a `400` or `422` that it doesn't recognize. The first retry is unchanged, and the second omits the thinking blocks from earlier turns. Set to `1` to turn off both retries. Requires Claude Code v2.1.334 or later |
+| `CLAUDE_CODE_DISABLE_RESPONSE_COMPRESSION` | Set to `1` to request uncompressed model responses if your proxy leaves compressed ones unfinished. Not recommended for self-hosted runners or Remote Control. Ignored in project and local settings. Requires Claude Code v2.1.331 or later |
+| `CLAUDE_CODE_DISABLE_SHELL_HEAD_START` | Set to `1` to turn off the head start that can run your shell startup files while Claude writes the session's first Bash command, before that command's permission prompt. Requires Claude Code v2.1.327 or later |
+| `CLAUDE_CODE_DISABLE_SHIP` | Set to `1` to turn off `/ship` and `/steward`. Requires Claude Code v2.1.331 or later |
+| `CLAUDE_CODE_DISABLE_STREAM_DAMAGE_CHECK` | Set to `1` to turn off the check that fails a streamed response when a stream event's name is damaged or missing. With the check off, a tool call can run on incomplete input. Requires Claude Code v2.1.337 or later |
 | `CLAUDE_CODE_DISABLE_STRUCTURED_OUTPUTS` | `1` stops Claude Code sending the structured-output `output_config.format` field and its paired `anthropic-beta` value, for an LLM gateway whose upstream rejects them. Leaves on the other pre-release capabilities that `CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS` turns off. Requires v2.1.288 or later |
 | `CLAUDE_CODE_DISABLE_SUBSTITUTION_RM_PROMPT` | `1` turns off the critical-path check for a recursive `rm` whose target is entirely the output of a command substitution, such as `rm -rf "$(pwd)"`; other critical-path checks keep running. Set it in the environment that launches Claude Code (ignored in a settings `env` block). Requires v2.1.281 or later |
 | `CLAUDE_CODE_DISABLE_TERMINAL_TITLE` | `1` disables automatic terminal title updates; also skips the background title-generation request in Agent SDK/`claude -p`, and turns off status reports to your terminal |
 | `CLAUDE_CODE_DISABLE_THINKING` | `1` omits the `thinking` parameter entirely, for proxies/gateways that reject it. On models that think by default the model may still think; use `MAX_THINKING_TOKENS=0` to explicitly disable extended thinking on the Anthropic API. Neither variable turns thinking off on Opus 5.5, Sonnet 5.5, Haiku 5.5, or the Fable models. On third-party providers `MAX_THINKING_TOKENS=0` also omits the parameter, so the two behave the same |
 | `CLAUDE_CODE_DISABLE_ULTRAREVIEW_TRUST_CHECK` | Set to `1` so that `claude ultrareview` doesn't exit with `Error: Workspace not trusted` in a folder you haven't trusted when it can't ask you to trust it, such as in CI. Set it in the environment that launches Claude Code, not a settings `env` block, and only where every such run starts in a folder you trust. Runs that can ask still ask. Requires Claude Code v2.1.309 or later |
+| `CLAUDE_CODE_DISABLE_ULTRATHINK` | Set to `1` to turn the `ultrathink` keyword off. Requires Claude Code v2.1.316 or later |
+| `CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR` | Set to `1` to keep a `success` result's `is_error` field false when a `claude -p` or Agent SDK run finishes after auto mode couldn't check an action. With text or JSON output, `claude -p` can still exit with code 1 if auto mode's safety check doesn't run for the session. Claude Code reads the variable from the launch environment only. Requires Claude Code v2.1.337 or later |
 | `CLAUDE_CODE_DISABLE_UNKNOWN_MODEL_WINDOW_ENFORCEMENT` | `1` skips proactive auto-compaction when Claude Code doesn't recognize the model ID (such as an LLM gateway alias). `CLAUDE_CODE_MAX_CONTEXT_TOKENS` can correct the assumed window instead. Requires v2.1.223 or later |
 | `CLAUDE_CODE_DISABLE_VIRTUAL_SCROLL` | `1` disables virtual scrolling in fullscreen rendering, rendering every message |
 | `CLAUDE_CODE_DISABLE_WEB_FETCH` | `1` turns off the WebFetch tool; WebSearch stays available. Requires v2.1.285 or later |
@@ -222,6 +237,7 @@ Alphabetical reference of every environment variable.
 | `CLAUDE_CODE_FORCE_TERMINAL_IMAGES` | `1` draws mod `Image` elements as pictures when your terminal draws kitty graphics protocol images with Unicode placeholders but is not auto-detected; doesn't help inside tmux or screen |
 | `CLAUDE_CODE_FORK_SUBAGENT` | `1`/`0` lets Claude spawn forked subagents (inherit full conversation context), overriding server-side rollout |
 | `CLAUDE_CODE_FORWARD_SUBAGENT_TEXT` | `1` emits subagent text/thinking blocks in `claude -p --output-format stream-json` output, same as `--forward-subagent-text` |
+| `CLAUDE_CODE_FULL_SIGN_IN_LINK` | Set to `1` to print the full login URL. Use it when a short login URL shows an error or your script reads values from the URL. Set it in your shell or user settings. Requires Claude Code v2.1.330 or later |
 | `CLAUDE_CODE_GATEWAY_HINT_HEADERS` | `1` sends the gateway hint headers (such as `x-claude-code-request-class` and `x-claude-code-compaction`) on a custom proxy or a third-party provider such as Amazon Bedrock or Claude Platform on AWS. `0` stops sending them on every connection, including a direct Anthropic API connection where they're sent by default. Requires v2.1.273 or later |
 | `CLAUDE_CODE_GATEWAY_MODEL_DISCOVERY_TIMEOUT_MS` | Timeout in ms for the gateway model discovery request that `CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY` turns on (default `3000`). Plain digits only; `0`, negative values, and other spellings keep the default. Requires v2.1.269 or later |
 | `CLAUDE_CODE_GIT_BASH_PATH` | Windows only: path to the Git Bash `bash.exe` when not on PATH |
@@ -306,6 +322,7 @@ Alphabetical reference of every environment variable.
 | `CLAUDE_CODE_SIMPLE` | `1` runs with a minimal system prompt and only Bash/file-read/file-edit tools. Same as `--bare` |
 | `CLAUDE_CODE_SIMPLE_SYSTEM_PROMPT` | `1` uses a shorter system prompt and abbreviated tool descriptions on any model; `0`/`false`/`no`/`off` opts out |
 | `CLAUDE_CODE_SKIP_ANTHROPIC_AWS_AUTH` | Skip client-side auth for Claude Platform on AWS (gateways that sign requests themselves) |
+| `CLAUDE_CODE_SKIP_ANTHROPIC_GOOGLE_CLOUD_AUTH` | Skip Google Cloud authentication for Claude Models on Google Cloud (Anthropic managed), for gateways that attach the credentials themselves |
 | `CLAUDE_CODE_SKIP_AWS_CRED_CACHE` | `1` turns off the in-process AWS credential cache; resolves the chain on every API request |
 | `CLAUDE_CODE_SKIP_BEDROCK_AUTH` | Skip AWS authentication for Amazon Bedrock (e.g. via an LLM gateway) |
 | `CLAUDE_CODE_SKIP_FAST_MODE_NETWORK_ERRORS` | `1` treats a failed fast mode availability check as available; still honors an org-disabled response |
@@ -317,6 +334,9 @@ Alphabetical reference of every environment variable.
 | `CLAUDE_CODE_SKIP_VERTEX_AUTH` | Skip Google authentication for Google Cloud's Agent Platform |
 | `CLAUDE_CODE_STARTUP_FAILURE_RESULTS` | `1` makes a session started with `--output-format stream-json` write a result message naming why Claude Code refused to start, for startup failures that otherwise end with stderr alone. Requires v2.1.274 or later |
 | `CLAUDE_CODE_STOP_HOOK_BLOCK_CAP` | Max consecutive times a `Stop`/`SubagentStop` hook may block the turn before Claude Code overrides it (default 8); `0` disables |
+| `CLAUDE_CODE_STRICT_INLINE_SHELL_RM_PROMPT` | Set to `1` to flag more of the `-c` scripts that Claude Code can't check, including ones that name neither `rm` nor `rmdir`. Set it in the environment that launches Claude Code, not a settings `env` block. Has no effect when `CLAUDE_CODE_DISABLE_INLINE_SHELL_RM_PROMPT` is `1`. Requires Claude Code v2.1.299 or later |
+| `CLAUDE_CODE_SUBAGENT_EFFORT` | The default effort level for subagents and workflow agents: `low`, `medium`, `high`, `xhigh`, or `max`. It doesn't apply to forks, forked skills, or teammates. Requires Claude Code v2.1.315 or later |
+| `CLAUDE_CODE_SUBAGENT_HISTORY` | Set to `0` to hide the **Earlier in this session** row in `/tasks`. That row lists subagents that have ended |
 | `CLAUDE_CODE_SUBAGENT_MODEL` | Default model for subagents, agent team teammates, and workflow agents not assigned a model another way; a model passed at spawn time and a definition's `model` field (including `inherit`) take precedence, and `CLAUDE_CODE_SUBAGENT_MODEL_FORCE` changes that. Setting it to `inherit` is the same as leaving it unset. Before v2.1.251, this variable overrode both the per-invocation model and the definition's `model` field |
 | `CLAUDE_CODE_SUBAGENT_MODEL_FORCE` | `1` forces one model onto subagents, teammates, and workflow agents. Requires v2.1.257 or later |
 | `CLAUDE_CODE_SUBAGENT_PROMPT_CACHE_TTL` | `5m` or `1h` (the only accepted values): prompt cache TTL for requests outside the main conversation (subagents, workflows, background work). Takes precedence over the `subagentPromptCacheTtl` setting and over `ENABLE_PROMPT_CACHING_1H`; `FORCE_PROMPT_CACHING_5M` overrides it. 1-hour cache writes are billed at a higher rate. Requires v2.1.242 or later |
@@ -336,6 +356,7 @@ Alphabetical reference of every environment variable.
 | `CLAUDE_CODE_TRANSCRIPT_LOCAL_GC` | `1` limits how large the transcript file of a long `-p` or Agent SDK session grows: after each compaction, once the file is larger than 5 MB, history from before that compaction is removed. Resuming restores the same conversation. Set it in the environment you start Claude Code from (a settings `env` block can't turn it on). Requires v2.1.287 or later |
 | `CLAUDE_CODE_USER_DIALOG_TIMEOUT_MS` | Deadline in ms before Claude Code cancels a dialog it forwards to a remote client such as a Remote Control or SDK host, or the approval dialog for a held cross-session message (permission prompts and `AskUserQuestion` use their own flows). On v2.1.236 or later it also bounds the mid-session Fable usage-credits consent prompt. Overrides the `dialogExpiry` setting; `0` or a negative value disables the deadline. Ignored in project and local settings |
 | `CLAUDE_CODE_USE_ANTHROPIC_AWS` | Use Claude Platform on AWS |
+| `CLAUDE_CODE_USE_ANTHROPIC_GOOGLE_CLOUD` | Use Claude Models on Google Cloud (Anthropic managed) |
 | `CLAUDE_CODE_USE_BEDROCK` | Use Amazon Bedrock |
 | `CLAUDE_CODE_USE_FOUNDRY` | Use Microsoft Foundry |
 | `CLAUDE_CODE_USE_MANTLE` | Use the Amazon Bedrock Mantle endpoint |
@@ -346,6 +367,7 @@ Alphabetical reference of every environment variable.
 | `CLAUDE_CODE_WARN_MEMORY_FREE_GIB` | On Linux and WSL, set to a whole number of GiB such as `4` to have Claude Code warn Claude when available memory falls below that amount. The warning is a system reminder saying how much is available. The reminder is off when the variable is unset, `0`, or not plain digits. Set it in the environment that launches Claude Code, since Claude Code ignores a copy delivered through a settings `env` block. Requires Claude Code v2.1.304 or later |
 | `CLAUDE_CODE_WEBFETCH_CACHE_TTL_MS` | Milliseconds WebFetch keeps each fetched URL's response cached (default `900000`, 15 minutes). Plain digits only; `0`, a decimal, or any other spelling keeps the default. Read once per launch. Requires v2.1.233 or later |
 | `CLAUDE_CODE_WEBFETCH_DEADLINE_MS` | Upper bound in ms on how long WebFetch waits for a page to download, including redirects; a download not complete by then fails with a deadline error. Default `300000` (five minutes); `0` removes the limit. Plain digits only. Requires v2.1.268 or later |
+| `CLAUDE_CODE_WEBFETCH_SILENCE_MS` | Upper bound in milliseconds on how long WebFetch waits with no data arriving before the fetch fails with a message such as `No data for 30s`. The default is `30000` on v2.1.336 or later. Set to `0` to turn this limit off. With `0` or a value above `60000`, a fetch can still time out after 60 seconds with no data. Requires Claude Code v2.1.333 or later |
 | `CLAUDE_CODE_WEB_SEARCH_REFILLS_PER_HOUR` | Rate at which a session's WebSearch limit refills, in calls per hour. Default `100` in an interactive terminal session; `0` (refill off) in a non-interactive session. Plain digits only; any other spelling reads as unset. Requires v2.1.290 or later |
 | `CLAUDE_CODE_WORKER_CHECKIN_SCHEDULE` | When `CLAUDE_AUTO_BACKGROUND_TASKS` is `1`, how long Claude Code waits before each reminder to Claude to check on still-running background subagents. One or more comma-separated waits in whole seconds from `1` to `86400` (e.g. `600` or `600,1800,3600`); the last value repeats. Plain digits only; unset = no reminders. Requires v2.1.283 or later |
 | `CLAUDE_CODE_WORKFLOW_MAX_CONCURRENT_AGENTS` | How many agents a single workflow run executes at once, from `1` to `256`. Default up to 16 (fewer with fewer CPUs); queued `agent()` calls wait for a free slot. Higher values raise memory use. Plain digits only. Requires v2.1.269 or later |
@@ -431,6 +453,7 @@ Alphabetical reference of every environment variable.
 | `OTEL_METRICS_INCLUDE_RESOURCE_ATTRIBUTES` | `false` excludes `OTEL_RESOURCE_ATTRIBUTES` keys from metric datapoint labels (included by default) |
 | `OTEL_METRICS_INCLUDE_SESSION_ID` | `false` excludes session ID from metrics attributes (included by default) |
 | `OTEL_METRICS_INCLUDE_VERSION` | `true` includes Claude Code version in metrics attributes (excluded by default) |
+| `OTEL_RESOURCE_INCLUDE_HOST` | Set to `1` to add the machine's name and ID to OpenTelemetry resource attributes as `host.name` and `host.id` (default: excluded). Set it in your shell, user settings, or managed settings. Ignored in project and local settings. Requires Claude Code v2.1.326 or later. See Identify the machine a session ran on |
 | `SLASH_COMMAND_TOOL_CHAR_BUDGET` | Character budget for skill metadata shown to the Skill tool (default 1% of context window, fallback 8000) |
 | `TASK_MAX_OUTPUT_LENGTH` | Max characters in subagent output before truncation (default 32000, max 160000) |
 | `USE_BUILTIN_RIPGREP` | `0` uses system-installed `rg` instead of the bundled one |
@@ -475,6 +498,7 @@ In your first session after you install Claude Code or upgrade to a version that
 - Not found in the official variable table or the changelog on 2026-11-14 (kept from earlier retrievals, unverified): `CLAUDE_AFK_COUNTDOWN_MS`, `CLAUDE_AFK_TIMEOUT_MS`, `CLAUDE_CODE_DISABLE_ADMIN_ENV_UNION`, `CLAUDE_CODE_MAX_TOOL_USE_CONCURRENCY`, `CLAUDE_CODE_TEAM_TEARDOWN_PARK_TIMEOUT_MS`, `CLAUDE_CODE_USE_NATIVE_FILE_SEARCH`, `CLAUDE_DISABLE_ADOPT`, `FALLBACK_FOR_ALL_PRIMARY_MODELS`.
 - `DISABLE_GROWTHBOOK` is the older name of `CLAUDE_CODE_DISABLE_FEATURE_FLAGS` (v2.1.319+); it still works and is the only one v2.1.124 through v2.1.318 read.
 - Source: https://code.claude.com/docs/en/env-vars.md and https://code.claude.com/docs/en/changelog.md (retrieved 2026-11-14)
+- Added 2026-12-10 from https://code.claude.com/docs/en/env-vars.md: 23 variables introduced in v2.1.299-v2.1.341 (Claude Models on Google Cloud `ANTHROPIC_GOOGLE_CLOUD_*` / `CLAUDE_CODE_USE_ANTHROPIC_GOOGLE_CLOUD`, `CLAUDE_CODE_CUSTOM_HEADERS_HELPER_TTL_MS`, `CLAUDE_CODE_SUBAGENT_EFFORT`, and others). Changelog 2.1.339 adds `CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1` (turns off the "This session belongs to another account" dialog); it is not listed on the env-vars page. The per-model `VERTEX_REGION_CLAUDE_*` variables and `ANTHROPIC_DEFAULT_*_MODEL_NAME` / `_DESCRIPTION` / `_SUPPORTED_CAPABILITIES` remain summarized in the aggregated rows above.
 
 ## Related
 

@@ -1,4 +1,4 @@
-<!-- source: https://code.claude.com/docs/en/cli-reference.md / last verified: 2026-11-14 -->
+<!-- source: https://code.claude.com/docs/en/cli-reference.md / last verified: 2026-12-10 -->
 
 # CLI reference
 
@@ -44,6 +44,7 @@ claude --resume auth-refactor
 | `claude mcp` | Configure MCP servers |
 | `claude mcp login <name>` | Run an MCP server's OAuth flow (`--no-browser` for SSH; v2.1.186+) |
 | `claude mcp logout <name>` | Clear stored OAuth credentials for an MCP server (v2.1.186+) |
+| `claude mcp add --web <name> <url>` | Add a remote MCP server to your claude.ai account as a connector. Sends you to claude.ai to finish adding it. Requires Claude Code v2.1.330 or later, and v2.1.332 or later on Team and Enterprise plans |
 | `claude plugin` (alias `claude plugins`) | Manage plugins |
 | `claude purge [path]` | Delete all local state for a project: transcripts, task lists, debug logs, file-edit history, prompt history lines, and the project's entry in `~/.claude.json`. Omit `[path]` to pick from a list (`--dry-run`, `-y`/`--yes`, `-i`/`--interactive`, `--all`) |
 | `claude remote-control` | Start a Remote Control server (server mode, no local interactive session) |
@@ -79,6 +80,7 @@ If you mistype a subcommand, Claude Code suggests the closest match and exits wi
 | `--chrome` / `--no-chrome` | Enable/disable Chrome browser integration |
 | `--cloud` | Create a new web session on claude.ai |
 | `--continue`, `-c` | Load the most recent conversation in the current directory, including a background session that has finished (v2.1.257+) |
+| `--correlation-id <id>` | With `--environment`, pass an ID to the `spawn-runner` hook as `CLAUDE_RUNNER_CORRELATION_ID`. Requires Claude Code v2.1.328 or later |
 | `--dangerously-load-development-channels` | Enable non-allowlisted channels for local development |
 | `--dangerously-skip-permissions` | Skip permission prompts; equivalent to `--permission-mode bypassPermissions` |
 | `--debug` | Debug mode with optional category filter, e.g. `--debug='mcp,startup'` or `--debug='!1p'` |
@@ -105,6 +107,7 @@ If you mistype a subcommand, Claude Code suggests the closest match and exits wi
 | `--max-budget-usd` | Max USD spend on API calls before stopping (print mode only; subagent spend counts) |
 | `--max-turns` | Limit agentic turns (print mode only); errors when reached |
 | `--mcp-config` | Load MCP servers from JSON files/strings (space-separated) |
+| `--metadata <key=value>` | With `--environment`, label the new session for the orchestrator's `--hook-label`. Repeatable. Don't put secrets in labels. Requires Claude Code v2.1.328 or later |
 | `--model` | Model alias (`sonnet`/`opus`/`haiku`/`fable`) or full name for this session |
 | `--name`, `-n` | Set a display name for the session (shown in `/resume`, terminal title) |
 | `--no-session-persistence` | Disable session persistence (print mode only) |
@@ -152,7 +155,9 @@ By default Claude Code builds the system prompt once, on a conversation's first 
 - Session-scoped flags (`--model`, `--effort`, `--fallback-model`) apply only to the session launched with them and don't persist as a saved default; use `/model`, `/effort`, or the corresponding settings key to persist.
 - Changelog 2.1.325 (2026-11-13): read-only git commands ask first in a repository that isn't the project's or one you trusted; name that repository with `--add-dir`, not the `additionalDirectories` setting, to run them without prompts.
 - `--permission-mode auto` (or `auto` from a settings file or the built-in default) starts the session in Manual when auto mode isn't available to the session. Source: https://code.claude.com/docs/en/permission-modes.md (retrieved 2026-11-14).
-- Source: https://code.claude.com/docs/en/cli-reference.md and https://code.claude.com/docs/en/changelog.md (retrieved 2026-11-14)
+- Source: https://code.claude.com/docs/en/cli-reference.md and https://code.claude.com/docs/en/changelog.md (retrieved 2026-12-10; 2.1.326-2.1.341 changelog entries below, changelog-only items are not on the cli-reference page)
+- Changelog 2.1.341 (2026-12-09): `claude -p` stops before continuing another account's or API key's session (rolling out); `--allow-account-switch` or `CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1` lets it continue (the variable is from changelog 2.1.339; it is not in the env-vars page). MCP sign-in picks its local port differently; if your provider accepts only one port, set it with `--callback-port` (changelog only).
+- Changelog 2.1.340: accept edits mode asks before every `mv`; headless, background, and scheduled runs in that mode need an allow rule such as `Bash(mv *)`.
 
 ## Related
 

@@ -30,6 +30,7 @@ Or press `Esc` twice with an empty prompt input to open the rewind menu. Select 
 - **Not tracked**: files modified by Bash commands (`rm`, `mv`, `cp`, etc.), most subagent edits (rewinding restores only the files Claude had already edited in your conversation, and the subagent's edits to other files stay, so use git to revert them; this includes a forked skill that runs in the background, the default, and a background `/code-review --fix` run; a foreground-forked skill via `context: fork` with `background: false` edits your working tree during your own turn, so rewinding restores its edits as usual), external/manual edits outside the session, and symlinked or hard-linked paths (restore skips these with a `Restored the code, but skipped N files` warning).
 - Summarize keeps you in the same session and compresses context, like a targeted `/compact`. To branch off and try a different approach while preserving the original session intact, use `/branch` or `claude --continue --fork-session` instead.
 - Checkpointing is session-level recovery, not a replacement for version control — use git for permanent history and collaboration.
+- VS Code: **Rewind session to here** replaces the session with a copy that ends before the message while keeping code changes; the original stays under Archived sessions. Requires v2.1.339 or later with the New Look setting on. Source: https://code.claude.com/docs/en/checkpointing (retrieved 2026-12-10)
 
 ## Related
 

@@ -84,6 +84,8 @@ Unbinding every chord sharing a prefix frees that prefix as a single-key binding
 - Terminal-multiplexer conflicts: Ctrl+B (tmux prefix, press twice), Ctrl+A (GNU screen prefix), Ctrl+Z (Unix SIGTSTP).
 - Vim mode (`/config` → Editor mode) and keybindings operate independently: vim mode handles text-input-level motions; keybindings handle component-level actions. Vim keys aren't remappable through this file — use `vimInsertModeRemaps` for INSERT-mode sequences like `jj`→Escape.
 - Claude Code validates the file at load and logs warnings (parse errors, invalid contexts, reserved/multiplexer conflicts, duplicate bindings) to the debug log; start with `--debug` to see them.
+- `permissionPrompt:reportUnwanted` (Ctrl+X R, and Ctrl+X Ctrl+R from v2.1.337): reports a permission prompt as unwanted when the `report unwanted prompt` hint shows; the prompt still waits for your answer. To rebind it, use the `PermissionPrompt` context with letter keys only, Ctrl or Alt on the first key. Requires v2.1.335 or later.
+- Source: https://code.claude.com/docs/en/keybindings.md (retrieved 2026-12-10, only the `permissionPrompt:reportUnwanted` row re-checked)
 
 ## Related
 
