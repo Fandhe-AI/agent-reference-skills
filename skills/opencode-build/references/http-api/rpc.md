@@ -1,5 +1,5 @@
 ---
-source: https://opencode.ai/docs/api/#tag-rpc
+source: https://opencode.ai/docs/build/api/#tag-rpc
 ---
 
 # RPC
@@ -12,7 +12,7 @@ Dispatch a method to a plugin-registered RPC at a location.
 |--------|------|-------------|---------|
 | POST | `/api/rpc/{rpcID}/{method}` | `rpc.call` | Call a plugin RPC |
 
-Excerpt from openapi.json (v2.3.0)
+Excerpt from openapi.json (v2.5.1)
 
 ```json
 {
@@ -53,14 +53,16 @@ Excerpt from openapi.json (v2.3.0)
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "Absolute path of the directory."
           }
         },
         "additionalProperties": false
       },
       "required": false,
       "style": "deepObject",
-      "explode": true
+      "explode": true,
+      "description": "Location to run the request in, sent as location[directory]. Omit to use the server's default location."
     }
   ],
   "security": [],
@@ -148,7 +150,7 @@ Dispatch a method to the currently registered RPC at the requested location.
 |-----------|----|------|----------|-------------|
 | rpcID | path | string | yes | — |
 | method | path | string | yes | — |
-| location | query | object `{ directory: string \| null }` (deepObject, explode) | no | — |
+| location | query | object `{ directory: string \| null }` (deepObject, explode) | no | Location to run the request in, sent as location[directory]. Omit to use the server's default location. |
 
 Request body (required, application/json): `Rpc.Input`.
 

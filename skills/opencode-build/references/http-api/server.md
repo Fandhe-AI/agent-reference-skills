@@ -1,5 +1,5 @@
 ---
-source: https://opencode.ai/docs/api/#tag-server
+source: https://opencode.ai/docs/build/api/#tag-server
 ---
 
 # Server
@@ -14,7 +14,7 @@ Server identity and pairing endpoints: server info, pairing-code creation, and p
 | POST | `/api/pair` | `server.pair` | Create pairing code |
 | GET | `/auth/connect/{code}` | `server.connect` | Redeem pairing code |
 
-Excerpt from openapi.json (v2.3.0)
+Excerpt from openapi.json (v2.5.1)
 
 ```json
 {
@@ -88,6 +88,7 @@ Parameters: none.
 | 200 | PairingCode | `PairingCode` |
 | 400 | InvalidRequestError | `InvalidRequestErrorEncoded` |
 | 401 | UnauthorizedError | `UnauthorizedErrorEncoded` |
+| 403 | ForbiddenError | `ForbiddenErrorEncoded` |
 
 ### server.connect
 
@@ -102,6 +103,7 @@ Redeem a pairing code. Browsers receive a session cookie and a redirect to the w
 | 200 | PairingSession | `PairingSession` |
 | 400 | InvalidRequestError | `InvalidRequestErrorEncoded` |
 | 401 | UnauthorizedError | `UnauthorizedErrorEncoded` |
+| 403 | ForbiddenError | `ForbiddenErrorEncoded` |
 
 ## Notes
 

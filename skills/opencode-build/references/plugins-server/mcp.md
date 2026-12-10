@@ -36,7 +36,7 @@ await ctx.mcp.reload()
 
 ### Reference
 
-Schemas: [`Mcp.Server`](https://opencode.ai/docs/api/#schema-Mcp.Server), [`Mcp.LocalConfigEncoded`](https://opencode.ai/docs/api/#schema-Mcp.LocalConfigEncoded), [`Mcp.RemoteConfigEncoded`](https://opencode.ai/docs/api/#schema-Mcp.RemoteConfigEncoded)
+Schemas: [`Mcp.Server`](https://opencode.ai/docs/build/api/#schema-Mcp.Server), [`Mcp.LocalConfigEncoded`](https://opencode.ai/docs/build/api/#schema-Mcp.LocalConfigEncoded), [`Mcp.RemoteConfigEncoded`](https://opencode.ai/docs/build/api/#schema-Mcp.RemoteConfigEncoded)
 
 ```ts
 interface MCPContext {

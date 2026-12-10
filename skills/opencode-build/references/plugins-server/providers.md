@@ -53,7 +53,7 @@ await ctx.provider.transform((editor) => {
 
 ### Reference
 
-Schemas: [`Provider.Info`](https://opencode.ai/docs/api/#schema-Provider.Info), [`Model.Info`](https://opencode.ai/docs/api/#schema-Model.Info)
+Schemas: [`Provider.Info`](https://opencode.ai/docs/build/api/#schema-Provider.Info), [`Model.Info`](https://opencode.ai/docs/build/api/#schema-Model.Info)
 
 ```ts
 interface ProviderDomain extends ProviderApi {

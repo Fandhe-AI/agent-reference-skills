@@ -31,6 +31,7 @@
 | Session Hooks: WebSocket | Experimental ws handshake/send/receive | [session-hooks-websocket.md](./session-hooks-websocket.md) |
 | Session Hooks: Retry | `retry` policy hook | [session-hooks-retry.md](./session-hooks-retry.md) |
 | Permission Hooks | `evaluate` hook | [permission-hooks.md](./permission-hooks.md) |
+| Push Hooks (experimental) | `ctx.experimental.push` send / clear and the `send` hook | [push-hooks.md](./push-hooks.md) |
 | Shell Hooks | `create.before` hook | [shell-hooks.md](./shell-hooks.md) |
 | Tool Hooks | `execute.before` / `execute.after` | [tool-hooks.md](./tool-hooks.md) |
 | Support V1 | One package exporting V1 `server()` and V2 `setup()` | [support-v1.md](./support-v1.md) |

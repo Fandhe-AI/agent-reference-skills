@@ -68,10 +68,10 @@ await context.ui.dialog.select({
 
 ### Custom dialogs and toasts
 
-Custom JSX dialogs can set their size and close themselves.
+Custom JSX dialogs can set their size and close themselves. Call `set` after `show`: showing a dialog resets it
+to `medium` and not centered. `medium`, `large` and `xlarge` are 60, 88 and 116 columns wide.
 
 ```tsx
-context.ui.dialog.set({ size: "large", centered: true })
 context.ui.dialog.show(
   () => (
     <box>
@@ -80,6 +80,7 @@ context.ui.dialog.show(
   ),
   () => console.log("closed"),
 )
+context.ui.dialog.set({ size: "large", centered: true })
 context.ui.dialog.clear()
 ```
 

@@ -174,5 +174,5 @@ Omit these options to use the standard registration path and `opencode serve --s
 - [overview.md](./overview.md)
 - [sdk.md](./sdk.md) — embedded host with the same Promise API
 - Plugin RPC: https://opencode.ai/docs/build/plugins/rpc/
-- API reference: https://opencode.ai/docs/api/
+- API reference: https://opencode.ai/docs/build/api/
 - Effect client: https://opencode.ai/docs/build/client/effect/

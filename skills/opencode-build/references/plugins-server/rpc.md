@@ -69,7 +69,16 @@ An RPC definition describes the shapes of input and output of methods, events an
 
 #### Input and output
 
-Each method can define an `input` schema for its argument and an `output` schema for its return value. Leave either one out if the method does not accept or return a value.
+Each method needs an `input` schema for its argument and an `output` schema for its return value. When a method takes or returns nothing, use an empty object schema, call it with `{}` and return `{}`:
+
+```ts
+refresh: {
+  input: { type: "object", additionalProperties: false },
+  output: { type: "object", additionalProperties: false },
+}
+```
+
+A method that returns `undefined` fails with `rpc.invalid_output`.
 
 ```ts
 search: {
@@ -107,7 +116,7 @@ Error names beginning with `rpc.` are reserved by OpenCode.
 
 #### Events
 
-Add events to the top-level `events` map. Each event has a schema for the data sent to subscribers.
+Add events to the top-level `events` map. Each event has a schema for the data sent to subscribers. The map is required; use `events: {}` when the RPC has no events.
 
 Event data must be an object. Use an empty object schema when there is no data:
 

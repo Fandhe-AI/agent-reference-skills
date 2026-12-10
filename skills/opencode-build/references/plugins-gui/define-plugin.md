@@ -4,12 +4,12 @@ source: https://opencode.ai/docs/build/plugins/gui/#define-the-gui-plugin
 
 # Define the GUI plugin
 
-`Plugin.define` declares the systems the plugin runs on, its stored window state, and its copy.
+`Plugin.define` declares the systems the plugin runs on, its stored window state, its icons, and its copy.
 
 ## Signature / Usage
 
-`Plugin.define` declares the systems the plugin runs on, its stored window state, and its copy. The host reads these
-declarations before either setup runs.
+`Plugin.define` declares the systems the plugin runs on, its stored window state, its icons, and its copy. The host
+reads these declarations before either setup runs.
 
 ```ts title="src/gui/definition.ts"
 import { Schema } from "effect"
@@ -33,6 +33,8 @@ export const definition = Plugin.define({
 - `os` limits the plugin to some operating systems. Omit it to run on every OS. A plugin whose `os` leaves out this
   system does not run, and **Settings > Extensions > Plugins** keeps its row with "Not available on this system."
 - `stores` declares [stored state](./stored-state.md) for windows. Read it as `ctx.stores.<key>`.
+- `icons` declares the plugin's [own icons](./icons.md), each an SVG file's text. Read an icon's name as
+  `ctx.icons.<name>`.
 - `i18n` holds copy by locale. Write every locale inline; English fills every key a locale lacks. Read it with
   `ctx.t(key, params)` and `ctx.plural(key, count)`. In a window, `ctx.t` also reads the app's shared keys, such as `common.*`. In `main`, a missing key returns the key.
 - Define `setup`, `main`, or both. A GUI without either fails to load.
@@ -47,6 +49,7 @@ export const definition = Plugin.define({
 interface Declarations {
   os?: ("macos" | "windows" | "linux")[]
   stores?: Record<string, StoreDeclaration>
+  icons?: Record<string, string>
   i18n?: { en: Messages; [locale: string]: Messages }
 }
 
@@ -71,11 +74,12 @@ src/
 ├── rpc.ts              RPC contract between the server part and its clients
 ├── gui.tsx             ./gui-experimental entry: export default Plugin.define({ ...definition, setup, main })
 └── gui/
-    ├── definition.ts   Plugin.define: os, stores, i18n
+    ├── definition.ts   Plugin.define: os, stores, icons, i18n
     ├── contract.ts     Tokens other code may import: Ipc, Contract, Registry
     ├── window.tsx      Window setup: Plugin.Setup<typeof definition>
     ├── main.ts         Main setup: Plugin.MainSetup (desktop only)
     ├── page.tsx        Components that panels and pages render
+    ├── icons/logo.svg  The plugin's own icons
     └── i18n/en.ts      English copy
 ```
 
@@ -120,7 +124,8 @@ import { setup } from "./gui/window"
 export default Plugin.define({ ...definition, setup, main })
 ```
 
-- `Plugin.Setup<typeof definition>` is the type of a window setup. It types `ctx.stores` from the declared stores.
+- `Plugin.Setup<typeof definition>` is the type of a window setup. It types `ctx.stores` from the declared stores and
+  `ctx.icons` from the declared icons.
 - `Plugin.MainSetup` is the type of a main setup, and `Plugin.Cleanup` the type of the cleanup function either setup
   may return.
 - Import registries, tokens, and helpers such as `Command`, `SettingsPage`, `Panel`, `Slot`, `Contract`, `Ipc`,
@@ -133,6 +138,7 @@ export default Plugin.define({ ...definition, setup, main })
 | --- | --- | --- | --- |
 | os | ("macos" \| "windows" \| "linux")[] | all OSes | Limits the plugin to some operating systems. |
 | stores | Record<string, StoreDeclaration> | — | Declares stored state for windows; read as `ctx.stores.<key>`. |
+| icons | Record<string, string> | — | Declares the plugin's own icons, each an SVG file's text; read names as `ctx.icons.<name>`. |
 | i18n | { en: Messages; [locale: string]: Messages } | — | Copy by locale; English fills missing keys. |
 | setup | (ctx: SetupContext) => Cleanup \| void | — | Window setup; synchronous. |
 | main | (ctx: MainContext) => Cleanup \| void \| Promise | — | Main-process setup. |

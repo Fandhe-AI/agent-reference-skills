@@ -1,5 +1,5 @@
 ---
-source: https://opencode.ai/docs/api/#tag-voice
+source: https://opencode.ai/docs/build/api/#tag-voice
 ---
 
 # Voice
@@ -13,7 +13,7 @@ Experimental voice endpoints: list voice models and create a server-brokered voi
 | GET | `/api/experimental/voice/models` | `experimental.voice.models` | List voice models |
 | POST | `/api/experimental/voice/session` | `experimental.voice.session` | Create voice session |
 
-Excerpt from openapi.json (v2.3.0)
+Excerpt from openapi.json (v2.5.1)
 
 ```json
 {

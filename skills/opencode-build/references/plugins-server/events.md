@@ -22,7 +22,7 @@ return () => controller.abort()
 
 ### Reference
 
-Schema: [`V2EventEncoded`](https://opencode.ai/docs/api/#schema-V2EventEncoded)
+Schema: [`V2EventEncoded`](https://opencode.ai/docs/build/api/#schema-V2EventEncoded)
 
 ```ts
 type EventType = Exclude<OpenCodeEvent["type"], "server.connected">

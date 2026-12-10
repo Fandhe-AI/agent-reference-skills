@@ -26,14 +26,15 @@ ctx.add(Command, () => ({
 
 The sections below cover each API. `ctx.options`, `ctx.client`, and `ctx.app` are the
 [shared context](./shared-context.md), `ctx.provide`, `ctx.use`, and `ctx.main` work with
-[contracts and tokens](./contracts-and-tokens.md), and `ctx.stores` holds the stores the plugin
-[declares](./define-plugin.md).
+[contracts and tokens](./contracts-and-tokens.md), `ctx.stores` holds the stores the plugin
+[declares](./define-plugin.md), and `ctx.icons` holds the names of the [icons](./icons.md) it declares.
 
 #### Reference
 
 ```ts
 interface SetupContext<D> extends Context {
   stores: Record<string, Persisted<unknown> | ((session: SessionRef) => Persisted<unknown>)>
+  icons: Record<string, PluginIconName>
 }
 
 interface Context {

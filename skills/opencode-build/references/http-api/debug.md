@@ -1,5 +1,5 @@
 ---
-source: https://opencode.ai/docs/api/#tag-debug
+source: https://opencode.ai/docs/build/api/#tag-debug
 ---
 
 # Debug
@@ -14,7 +14,7 @@ Heap snapshot and loaded-location management endpoints.
 | GET | `/api/debug/location` | `debug.location.list` | List loaded locations |
 | DELETE | `/api/debug/location` | `debug.location.evict` | Evict a loaded location |
 
-Excerpt from openapi.json (v2.3.0)
+Excerpt from openapi.json (v2.5.1)
 
 ```json
 {
@@ -111,7 +111,7 @@ Dispose the requested location's cached services so its next use boots them fres
 
 | Parameter | In | Type | Required | Description |
 |-----------|----|------|----------|-------------|
-| location | query | object `{ directory: string \| null }` (deepObject, explode) | no | — |
+| location | query | object `{ directory: string \| null }` (deepObject, explode) | no | Location to run the request in, sent as location[directory]. Omit to use the server's default location. |
 
 | Status | Description | Schema |
 |--------|-------------|--------|

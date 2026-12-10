@@ -1,22 +1,16 @@
 ---
-source: https://opencode.ai/docs/api/#tag-experimental
+source: https://opencode.ai/docs/build/api/#tag-experimental
 ---
 
 # Experimental API
 
-HTTP API operations of the `experimental` tag: media blobs, schedules, artifacts and background jobs. All of them are unstable and may change without notice.
+HTTP API operations of the `experimental` tag: media, artifacts, background jobs, environment secrets, skill files, the browser tunnel and the feature-flag read (the `flag` tag). Automations, blobs, machines, push and spaces have their own pages. All of them are unstable and may change without notice.
 
 ## Signature / Usage
 
 | Method | Path | operationId | Summary |
 |--------|------|-------------|---------|
 | GET | `/api/experimental/media/{hash}` | `experimental.media.get` | Read media blob |
-| POST | `/api/experimental/schedule` | `experimental.schedule.create` | Create schedule |
-| GET | `/api/experimental/schedule` | `experimental.schedule.list` | List schedules |
-| GET | `/api/experimental/schedule/{scheduleID}` | `experimental.schedule.get` | Get schedule |
-| DELETE | `/api/experimental/schedule/{scheduleID}` | `experimental.schedule.delete` | Delete schedule |
-| POST | `/api/experimental/schedule/{scheduleID}/pause` | `experimental.schedule.pause` | Pause schedule |
-| POST | `/api/experimental/schedule/{scheduleID}/resume` | `experimental.schedule.resume` | Resume schedule |
 | GET | `/api/experimental/artifacts/providers` | `experimental.artifacts.providers` | List artifact providers |
 | GET | `/api/experimental/artifacts` | `experimental.artifacts.list` | List artifacts |
 | POST | `/api/experimental/artifacts` | `experimental.artifacts.create` | Create artifact |
@@ -25,23 +19,30 @@ HTTP API operations of the `experimental` tag: media blobs, schedules, artifacts
 | DELETE | `/api/experimental/artifacts/{artifactID}` | `experimental.artifacts.delete` | Delete artifact |
 | GET | `/api/experimental/artifacts/{artifactID}/view/*` | `experimental.artifacts.view` | View local artifact |
 | GET | `/api/experimental/job` | `experimental.job.list` | List background jobs |
+| GET | `/api/experimental/skill/{skillID}/file/*` | `experimental.skill.file` | Read skill file |
+| POST | `/api/experimental/job/{id}/cancel` | `experimental.job.cancel` | Cancel background job |
+| GET | `/api/experimental/secret` | `experimental.secret.list` | List environment secrets |
+| PUT | `/api/experimental/secret` | `experimental.secret.set` | Set environment secret |
+| DELETE | `/api/experimental/secret` | `experimental.secret.remove` | Remove environment secret |
+| GET | `/api/experimental/browser/tunnel` | `experimental.browser.tunnel` | Open a browser attachment binary stream tunnel |
+| GET | `/api/experimental/flag` | `experimental.flag.get` | Get feature flags |
 
-Excerpt from openapi.json (v2.3.0), operation `experimental.schedule.delete`:
+Excerpt from openapi.json (v2.5.1), operation `experimental.job.cancel`:
 
 ```json
   {
-    "method": "DELETE",
-    "path": "/api/experimental/schedule/{scheduleID}",
+    "method": "POST",
+    "path": "/api/experimental/job/{id}/cancel",
     "tags": [
       "experimental"
     ],
-    "operationId": "experimental.schedule.delete",
+    "operationId": "experimental.job.cancel",
     "parameters": [
       {
-        "name": "scheduleID",
+        "name": "id",
         "in": "path",
         "schema": {
-          "$ref": "#/components/schemas/Schedule.ID"
+          "type": "string"
         },
         "required": true
       }
@@ -70,30 +71,10 @@ Excerpt from openapi.json (v2.3.0), operation `experimental.schedule.delete`:
             }
           }
         }
-      },
-      "403": {
-        "description": "ForbiddenError",
-        "content": {
-          "application/json": {
-            "schema": {
-              "$ref": "#/components/schemas/ForbiddenErrorEncoded"
-            }
-          }
-        }
-      },
-      "404": {
-        "description": "ScheduleNotFoundError",
-        "content": {
-          "application/json": {
-            "schema": {
-              "$ref": "#/components/schemas/ScheduleNotFoundErrorEncoded"
-            }
-          }
-        }
       }
     },
-    "description": "Delete a schedule. Experimental: needs experimental.schedules in the Session's config and may change without notice.",
-    "summary": "Delete schedule"
+    "description": "Cancel a running background job, interrupting the work it started. Cancelling a job that already finished does nothing. Experimental: may change without compatibility guarantees.",
+    "summary": "Cancel background job"
   }
 ```
 
@@ -116,123 +97,17 @@ Artifact operations take an optional `location` query parameter (object `{ direc
 | 401 | UnauthorizedError | UnauthorizedErrorEncoded |
 | 404 | FileNotFoundError | FileNotFoundErrorEncoded |
 
-### experimental.schedule.create
-
-`POST /api/experimental/schedule` — Schedule a prompt that wakes the Session once after a delay, at a time, every interval, or on a cron. Experimental: needs experimental.schedules in the Session's config and may change without notice.
-
-Request body (`application/json`, required): Schedule.CreatePayload
-
-| Name | Type | Required | Description |
-|------|------|----------|-------------|
-| sessionID | Session.ID | yes | — |
-| name | string | no | — |
-| when | Schedule.WhenInput | no | — |
-| if | Schedule.ConditionInput | no | — |
-| until | Schedule.ConditionInput | no | — |
-| ends | Schedule.Ends (`after`: Schedule.Duration, `at`: string, `times`: integer > 0; all optional) | no | — |
-| prompt | string (minLength 1) | yes | The message the Session receives when the schedule wakes. |
-
-Schedule.Duration is a string; its description reads: A duration such as "90 seconds", "5 minutes" or "2 hours".
-
-| Status | Description | Schema |
-|--------|-------------|--------|
-| 200 | Success | `{ data: Schedule.Info }` |
-| 400 | InvalidRequestError | InvalidRequestErrorEncoded |
-| 401 | UnauthorizedError | UnauthorizedErrorEncoded |
-| 403 | ForbiddenError | ForbiddenErrorEncoded |
-| 404 | SessionNotFoundError | SessionNotFoundErrorEncoded |
-
-### experimental.schedule.list
-
-`GET /api/experimental/schedule` — List a Session's schedules, oldest first. Experimental: needs experimental.schedules in the Session's config and may change without notice.
-
-| Parameter | In | Type | Required | Description |
-|-----------|----|------|----------|-------------|
-| sessionID | query | Session.ID | yes | — |
-
-| Status | Description | Schema |
-|--------|-------------|--------|
-| 200 | Success | `{ data: Schedule.Info[] }` |
-| 400 | InvalidRequestError | InvalidRequestErrorEncoded |
-| 401 | UnauthorizedError | UnauthorizedErrorEncoded |
-| 403 | ForbiddenError | ForbiddenErrorEncoded |
-| 404 | SessionNotFoundError | SessionNotFoundErrorEncoded |
-
-### experimental.schedule.get
-
-`GET /api/experimental/schedule/{scheduleID}` — Read one schedule. Experimental: needs experimental.schedules in the Session's config and may change without notice.
-
-| Parameter | In | Type | Required | Description |
-|-----------|----|------|----------|-------------|
-| scheduleID | path | Schedule.ID (pattern `^sch_`) | yes | — |
-
-| Status | Description | Schema |
-|--------|-------------|--------|
-| 200 | Success | `{ data: Schedule.Info }` |
-| 400 | InvalidRequestError | InvalidRequestErrorEncoded |
-| 401 | UnauthorizedError | UnauthorizedErrorEncoded |
-| 403 | ForbiddenError | ForbiddenErrorEncoded |
-| 404 | ScheduleNotFoundError | ScheduleNotFoundErrorEncoded |
-
-### experimental.schedule.delete
-
-`DELETE /api/experimental/schedule/{scheduleID}` — Delete a schedule. Experimental: needs experimental.schedules in the Session's config and may change without notice.
-
-| Parameter | In | Type | Required | Description |
-|-----------|----|------|----------|-------------|
-| scheduleID | path | Schedule.ID | yes | — |
-
-| Status | Description | Schema |
-|--------|-------------|--------|
-| 204 | `<No Content>` | — |
-| 400 | InvalidRequestError | InvalidRequestErrorEncoded |
-| 401 | UnauthorizedError | UnauthorizedErrorEncoded |
-| 403 | ForbiddenError | ForbiddenErrorEncoded |
-| 404 | ScheduleNotFoundError | ScheduleNotFoundErrorEncoded |
-
-### experimental.schedule.pause
-
-`POST /api/experimental/schedule/{scheduleID}/pause` — Stop a schedule from firing until it is resumed. Experimental: needs experimental.schedules in the Session's config and may change without notice.
-
-| Parameter | In | Type | Required | Description |
-|-----------|----|------|----------|-------------|
-| scheduleID | path | Schedule.ID | yes | — |
-
-| Status | Description | Schema |
-|--------|-------------|--------|
-| 200 | Success | `{ data: Schedule.Info }` |
-| 400 | InvalidRequestError | InvalidRequestErrorEncoded |
-| 401 | UnauthorizedError | UnauthorizedErrorEncoded |
-| 403 | ForbiddenError | ForbiddenErrorEncoded |
-| 404 | ScheduleNotFoundError | ScheduleNotFoundErrorEncoded |
-
-### experimental.schedule.resume
-
-`POST /api/experimental/schedule/{scheduleID}/resume` — Resume a paused schedule. A one-shot that fell due while paused fires once; a repeating schedule resumes at its next slot. Experimental: needs experimental.schedules in the Session's config and may change without notice.
-
-| Parameter | In | Type | Required | Description |
-|-----------|----|------|----------|-------------|
-| scheduleID | path | Schedule.ID | yes | — |
-
-| Status | Description | Schema |
-|--------|-------------|--------|
-| 200 | Success | `{ data: Schedule.Info }` |
-| 400 | InvalidRequestError | InvalidRequestErrorEncoded |
-| 401 | UnauthorizedError | UnauthorizedErrorEncoded |
-| 403 | ForbiddenError | ForbiddenErrorEncoded |
-| 404 | ScheduleNotFoundError | ScheduleNotFoundErrorEncoded |
-
 ### experimental.artifacts.providers
 
 `GET /api/experimental/artifacts/providers` — Return active artifact providers and default. Experimental: needs experimental.artifacts in the Location's config and may change without notice.
 
 | Parameter | In | Type | Required | Description |
 |-----------|----|------|----------|-------------|
-| location | query | object `{ directory }` | no | — |
+| location | query | object `{ directory }` | no | Location to run the request in, sent as location[directory]. Omit to use the server's default location. |
 
 | Status | Description | Schema |
 |--------|-------------|--------|
-| 200 | Success | `{ location, data: Artifact.Provider[] }` (Artifact.Provider: `id`, `name`, `capabilities`: Artifact.Capability[], `default`: boolean) |
+| 200 | Success | `{ location, data: Artifact.Provider[] }` (Artifact.Provider: `id`, `name`, `capabilities`: Artifact.Capability[], `audiences`: Artifact.Visibility[], `defaultAudience`: Artifact.Visibility, `default`: boolean) |
 | 400 | InvalidRequestError | InvalidRequestErrorEncoded |
 | 401 | UnauthorizedError | UnauthorizedErrorEncoded |
 | 403 | ForbiddenError | ForbiddenErrorEncoded |
@@ -245,7 +120,7 @@ Schedule.Duration is a string; its description reads: A duration such as "90 sec
 
 | Parameter | In | Type | Required | Description |
 |-----------|----|------|----------|-------------|
-| location | query | object `{ directory }` | no | — |
+| location | query | object `{ directory }` | no | Location to run the request in, sent as location[directory]. Omit to use the server's default location. |
 | sessionID | query | Session.ID | no | — |
 | provider | query | string | no | — |
 
@@ -264,7 +139,7 @@ Schedule.Duration is a string; its description reads: A duration such as "90 sec
 
 | Parameter | In | Type | Required | Description |
 |-----------|----|------|----------|-------------|
-| location | query | object `{ directory }` | no | — |
+| location | query | object `{ directory }` | no | Location to run the request in, sent as location[directory]. Omit to use the server's default location. |
 
 Request body (`application/json`, required): Artifact.CreateInput
 
@@ -275,10 +150,11 @@ Request body (`application/json`, required): Artifact.CreateInput
 | entry | string | no | — |
 | provider | string | no | — |
 | sessionID | Session.ID | no | — |
+| visibility | Artifact.Visibility | no | — |
 
 | Status | Description | Schema |
 |--------|-------------|--------|
-| 200 | Success | `{ location, data: Artifact.Info }` (`id`, `provider`, `sessionID`, `title`, `entry`, `url`, `time: { created, updated }`) |
+| 200 | Success | `{ location, data: Artifact.Info }` (`id`, `provider`, `sessionID`, `title`, `entry`, `url`, `visibility`, `time: { created, updated }`) |
 | 400 | InvalidRequestError | InvalidRequestErrorEncoded |
 | 401 | UnauthorizedError | UnauthorizedErrorEncoded |
 | 403 | ForbiddenError | ForbiddenErrorEncoded |
@@ -292,7 +168,7 @@ Request body (`application/json`, required): Artifact.CreateInput
 | Parameter | In | Type | Required | Description |
 |-----------|----|------|----------|-------------|
 | artifactID | path | Artifact.ID (pattern `^art_`) | yes | — |
-| location | query | object `{ directory }` | no | — |
+| location | query | object `{ directory }` | no | Location to run the request in, sent as location[directory]. Omit to use the server's default location. |
 
 | Status | Description | Schema |
 |--------|-------------|--------|
@@ -300,7 +176,7 @@ Request body (`application/json`, required): Artifact.CreateInput
 | 400 | InvalidRequestError | InvalidRequestErrorEncoded |
 | 401 | UnauthorizedError | UnauthorizedErrorEncoded |
 | 403 | ForbiddenError | ForbiddenErrorEncoded |
-| 404 | ArtifactNotFoundError \| LocationNotFoundError | ArtifactNotFoundErrorEncoded \| LocationNotFoundErrorEncoded |
+| 404 | ProviderNotFoundError \| ArtifactNotFoundError \| LocationNotFoundError | ProviderNotFoundErrorEncoded \| ArtifactNotFoundErrorEncoded \| LocationNotFoundErrorEncoded |
 | 503 | ServiceUnavailableError | ServiceUnavailableErrorEncoded |
 
 ### experimental.artifacts.update
@@ -310,7 +186,7 @@ Request body (`application/json`, required): Artifact.CreateInput
 | Parameter | In | Type | Required | Description |
 |-----------|----|------|----------|-------------|
 | artifactID | path | Artifact.ID | yes | — |
-| location | query | object `{ directory }` | no | — |
+| location | query | object `{ directory }` | no | Location to run the request in, sent as location[directory]. Omit to use the server's default location. |
 
 Request body (`application/json`, required): Artifact.UpdateInput
 
@@ -327,7 +203,7 @@ Request body (`application/json`, required): Artifact.UpdateInput
 | 400 | InvalidRequestError | InvalidRequestErrorEncoded |
 | 401 | UnauthorizedError | UnauthorizedErrorEncoded |
 | 403 | ForbiddenError | ForbiddenErrorEncoded |
-| 404 | SessionNotFoundError \| ArtifactNotFoundError \| LocationNotFoundError | SessionNotFoundErrorEncoded \| ArtifactNotFoundErrorEncoded \| LocationNotFoundErrorEncoded |
+| 404 | ProviderNotFoundError \| SessionNotFoundError \| ArtifactNotFoundError \| LocationNotFoundError | ProviderNotFoundErrorEncoded \| SessionNotFoundErrorEncoded \| ArtifactNotFoundErrorEncoded \| LocationNotFoundErrorEncoded |
 | 503 | ServiceUnavailableError | ServiceUnavailableErrorEncoded |
 
 ### experimental.artifacts.delete
@@ -337,7 +213,7 @@ Request body (`application/json`, required): Artifact.UpdateInput
 | Parameter | In | Type | Required | Description |
 |-----------|----|------|----------|-------------|
 | artifactID | path | Artifact.ID | yes | — |
-| location | query | object `{ directory }` | no | — |
+| location | query | object `{ directory }` | no | Location to run the request in, sent as location[directory]. Omit to use the server's default location. |
 
 | Status | Description | Schema |
 |--------|-------------|--------|
@@ -345,7 +221,7 @@ Request body (`application/json`, required): Artifact.UpdateInput
 | 400 | InvalidRequestError | InvalidRequestErrorEncoded |
 | 401 | UnauthorizedError | UnauthorizedErrorEncoded |
 | 403 | ForbiddenError | ForbiddenErrorEncoded |
-| 404 | ArtifactNotFoundError \| LocationNotFoundError | ArtifactNotFoundErrorEncoded \| LocationNotFoundErrorEncoded |
+| 404 | ProviderNotFoundError \| ArtifactNotFoundError \| LocationNotFoundError | ProviderNotFoundErrorEncoded \| ArtifactNotFoundErrorEncoded \| LocationNotFoundErrorEncoded |
 | 503 | ServiceUnavailableError | ServiceUnavailableErrorEncoded |
 
 ### experimental.artifacts.view
@@ -355,7 +231,7 @@ Request body (`application/json`, required): Artifact.UpdateInput
 | Parameter | In | Type | Required | Description |
 |-----------|----|------|----------|-------------|
 | artifactID | path | Artifact.ID | yes | — |
-| location | query | object `{ directory }` | no | — |
+| location | query | object `{ directory }` | no | Location to run the request in, sent as location[directory]. Omit to use the server's default location. |
 
 | Status | Description | Schema |
 |--------|-------------|--------|
@@ -373,7 +249,7 @@ Request body (`application/json`, required): Artifact.UpdateInput
 | Parameter | In | Type | Required | Description |
 |-----------|----|------|----------|-------------|
 | sessionID | query | Session.ID | no | Filter to background jobs owned by this session. |
-| kind | query | Job.Kind | no | Filter by background job kind (shell, subagent, or image). |
+| kind | query | Job.Kind | no | Filter by background job kind. |
 | status | query | Job.Status | no | Filter by job status (running, completed, error, or cancelled). |
 | descendants | query | `true` \| `false` | no | When sessionID is set, also include background jobs owned by child and nested subagent sessions. |
 
@@ -384,14 +260,130 @@ Request body (`application/json`, required): Artifact.UpdateInput
 | 401 | UnauthorizedError | UnauthorizedErrorEncoded |
 | 404 | SessionNotFoundError | SessionNotFoundErrorEncoded |
 
+### experimental.skill.file
+
+`GET /api/experimental/skill/{skillID}/file/*` — Read one file of a skill, loading it when the skill serves it on demand. SKILL.md returns the body without frontmatter. Experimental: may change without compatibility guarantees.
+
+| Parameter | In | Type | Required | Description |
+|-----------|----|------|----------|-------------|
+| skillID | path | Skill.ID | yes | — |
+| location | query | object `{ directory }` | no | Location to run the request in, sent as location[directory]. Omit to use the server's default location. |
+
+| Status | Description | Schema |
+|--------|-------------|--------|
+| 200 | Success | `application/octet-stream` (binary) |
+| 400 | InvalidRequestError | InvalidRequestErrorEncoded |
+| 401 | UnauthorizedError | UnauthorizedErrorEncoded |
+| 404 | SkillNotFoundError \| FileNotFoundError \| LocationNotFoundError | SkillNotFoundErrorEncoded \| FileNotFoundErrorEncoded \| LocationNotFoundErrorEncoded |
+| 502 | SkillLoadError | SkillLoadErrorEncoded |
+
+### experimental.job.cancel
+
+`POST /api/experimental/job/{id}/cancel` — Cancel a running background job, interrupting the work it started. Cancelling a job that already finished does nothing. Experimental: may change without compatibility guarantees.
+
+| Parameter | In | Type | Required | Description |
+|-----------|----|------|----------|-------------|
+| id | path | string | yes | — |
+
+| Status | Description | Schema |
+|--------|-------------|--------|
+| 204 | <No Content> | — |
+| 400 | InvalidRequestError | InvalidRequestErrorEncoded |
+| 401 | UnauthorizedError | UnauthorizedErrorEncoded |
+
+### experimental.secret.list
+
+`GET /api/experimental/secret` — List stored environment secret metadata (names, scopes, timestamps). Secret values are never returned. Experimental: may change without compatibility guarantees.
+
+| Parameter | In | Type | Required | Description |
+|-----------|----|------|----------|-------------|
+| projectID | query | Project.ID | no | Optional project ID to include project-scoped secrets alongside global secrets. |
+| scope | query | EnvSecret.Scope | no | Optional scope filter: global or project. |
+
+| Status | Description | Schema |
+|--------|-------------|--------|
+| 200 | Success | object `{ data: EnvSecret.Summary[] }` |
+| 400 | InvalidRequestError | InvalidRequestErrorEncoded |
+| 401 | UnauthorizedError | UnauthorizedErrorEncoded |
+| 403 | ForbiddenError | ForbiddenErrorEncoded |
+
+### experimental.secret.set
+
+`PUT /api/experimental/secret` — Create or rotate a write-only environment secret in global or project scope. Experimental: may change without compatibility guarantees.
+
+Request body (`application/json`, required): EnvSecret.SetInput
+
+| Name | Type | Required | Description |
+|------|------|----------|-------------|
+| name | EnvSecret.Name | yes | — |
+| value | string (minLength 1) | yes | — |
+| scope | EnvSecret.Scope | yes | — |
+| projectID | Project.ID | no | — |
+
+| Status | Description | Schema |
+|--------|-------------|--------|
+| 200 | Success | object `{ data: EnvSecret.Summary }` |
+| 400 | InvalidRequestError | InvalidRequestErrorEncoded |
+| 401 | UnauthorizedError | UnauthorizedErrorEncoded |
+| 403 | ForbiddenError | ForbiddenErrorEncoded |
+
+### experimental.secret.remove
+
+`DELETE /api/experimental/secret` — Delete a stored environment secret by name and scope. Experimental: may change without compatibility guarantees.
+
+| Parameter | In | Type | Required | Description |
+|-----------|----|------|----------|-------------|
+| name | query | EnvSecret.Name | yes | — |
+| scope | query | EnvSecret.Scope | yes | — |
+| projectID | query | Project.ID | no | — |
+
+| Status | Description | Schema |
+|--------|-------------|--------|
+| 204 | <No Content> | — |
+| 400 | InvalidRequestError | InvalidRequestErrorEncoded |
+| 401 | UnauthorizedError | UnauthorizedErrorEncoded |
+| 403 | ForbiddenError | ForbiddenErrorEncoded |
+
+### experimental.browser.tunnel
+
+`GET /api/experimental/browser/tunnel` — Upgrade to a binary WebSocket carrying multiplexed TCP streams for one live desktop browser attachment. Requires a short-lived, single-use attachment-bound ticket in the x-opencode-browser-ticket header minted through authenticated browser RPC. Never accepts a session ID or browser cookie alone. Experimental: may change without compatibility guarantees.
+
+| Status | Description | Schema |
+|--------|-------------|--------|
+| 200 | Success | boolean |
+| 400 | InvalidRequestError | InvalidRequestErrorEncoded |
+| 401 | UnauthorizedError | UnauthorizedErrorEncoded |
+| 403 | ForbiddenError | ForbiddenErrorEncoded |
+
+### experimental.flag.get
+
+`GET /api/experimental/flag` — Experimental. Return the resolved feature flags the location's clients may act on, keyed by flag name. Flags not listed are off.
+
+| Parameter | In | Type | Required | Description |
+|-----------|----|------|----------|-------------|
+| location | query | object `{ directory }` | no | Location to run the request in, sent as location[directory]. Omit to use the server's default location. |
+
+| Status | Description | Schema |
+|--------|-------------|--------|
+| 200 | Success | object `{ location: Location.PublicRef, data: object (boolean values) }` |
+| 400 | InvalidRequestError | InvalidRequestErrorEncoded |
+| 401 | UnauthorizedError | UnauthorizedErrorEncoded |
+| 404 | LocationNotFoundError | LocationNotFoundErrorEncoded |
+
 ## Notes
 
-- Unstable API: every operation here is under `/api/experimental/`. The spec states "may change without notice" or "may change without compatibility guarantees" on each; schedules require `experimental.schedules` in the Session's config and artifacts require `experimental.artifacts` in the Location's config.
+- Unstable API: every operation here is under `/api/experimental/`. The spec states "may change without notice" or "may change without compatibility guarantees" on each; artifacts require `experimental.artifacts` in the Location's config.
 - `$ref` schema names are defined under `components.schemas` of the OpenAPI document and are not expanded here.
-- Schedules here are OpenCode session schedules, distinct from Claude Code routines (anthropic-claude-code-extend).
+- `experimental.flag.get` is tagged `flag` (anchor `#tag-flag`), not `experimental`.
+- Source: https://opencode.ai/docs/build/api/ (OpenCode v2.5.1, tag `v2.5.1`, retrieved 2026-12-10). The session schedule operations (`experimental.schedule.*`) of v2.3.0 are absent from v2.5.1; automations are in [automation.md](./automation.md).
 
 ## Related
 
+- [automation.md](./automation.md)
+- [blob.md](./blob.md)
+- [machine.md](./machine.md)
+- [push.md](./push.md)
+- [space.md](./space.md)
 - [session.md](./session.md)
 - [persistent-pty.md](./persistent-pty.md)
 - [pty.md](./pty.md)
