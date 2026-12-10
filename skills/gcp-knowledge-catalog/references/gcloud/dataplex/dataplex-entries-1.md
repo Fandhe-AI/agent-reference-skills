@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud dataplex entries create
 
-Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`ENTRY_GROUP_ID`, `ENTRY_ID`, `ENTRY_TYPE_ID`), and adds `--entry-group=ENTRY_GROUP`, which the SYNOPSIS requires, also in its description; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`ENTRY_GROUP_ID`, `ENTRY_ID`, `ENTRY_TYPE_ID`), and uses `--entry-group` (the flag in the SYNOPSIS) in place of the `--entry_group` that `gcloud help` writes in its examples; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -42,29 +42,27 @@ EXAMPLES
     projects/PROJECT_ID/locations/us-central1/entryTypes/ENTRY_TYPE_ID, run:
 
         $ gcloud dataplex entries create my-dataplex-entry \
-            --location=us-central1 --entry_group=my-entry-group \
+            --location=us-central1 --entry-group=my-entry-group \
             --entry-type \
             projects/PROJECT_ID/locations/us-central1/entryTypes/ENTRY_TYPE_ID \
-            --project=PROJECT_ID \
-            --entry-group=ENTRY_GROUP
+            --project=PROJECT_ID
 
     To create a Dataplex Entry with name my-child-entry and set its parent to
     an existing entry ENTRY_ID, run:
 
         $ gcloud dataplex entries create my-child-entry \
-            --location=us-central1 --entry_group=my-entry-group \
+            --location=us-central1 --entry-group=my-entry-group \
             --entry-type \
             projects/PROJECT_ID/locations/us-central1/entryTypes/ENTRY_TYPE_ID \
             --parent-entry \
             projects/PROJECT_ID/locations/us-central1/entryGroups/ENTRY_GROUP_ID/entries/ENTRY_ID \
-            --project=PROJECT_ID \
-            --entry-group=ENTRY_GROUP
+            --project=PROJECT_ID
 
     To create a Dataplex Entry with its description, display name, ancestors,
     labels and timestamps populated in its EntrySource, run:
 
         $ gcloud dataplex entries create my-entry --location=us-central1 \
-            --entry_group=my-entry-group \
+            --entry-group=my-entry-group \
             --entry-type \
             projects/PROJECT_ID/locations/us-central1/entryTypes/ENTRY_TYPE_ID \
             --entry-source-description \
@@ -78,18 +76,16 @@ EXAMPLES
             --entry-source-labels key1=value1,key2=value2 \
             --entry-source-create-time 2024-01-01T09:39:25.160173Z \
             --entry-source-update-time 2024-01-01T09:39:25.160173Z \
-            --project=PROJECT_ID \
-            --entry-group=ENTRY_GROUP
+            --project=PROJECT_ID
 
     To create a Dataplex Entry reading its aspects from a YAML file, run:
 
         $ gcloud dataplex entries create my-entry --location=us-central1 \
-            --entry_group=my-entry-group \
+            --entry-group=my-entry-group \
             --entry-type \
             projects/PROJECT_ID/locations/us-central1/entryTypes/ENTRY_TYPE_ID \
             --aspects aspects.yaml \
-            --project=PROJECT_ID \
-            --entry-group=ENTRY_GROUP
+            --project=PROJECT_ID
 
     The file containing the aspects has the following format:
 
@@ -1663,7 +1659,7 @@ NOTES
 - Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
 - Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Corrected from the official docs (runnable form only; the help text above is verbatim): the `create` examples use `--entry_group=my-entry-group`; the flag is `--entry-group` (SYNOPSIS: `(ENTRY : --entry-group=ENTRY_GROUP --location=LOCATION)`) and gcloud 593.0.0 rejects the underscore form with "unrecognized arguments: --entry_group=my-entry-group (did you mean '--entry-group'?)".
+- Corrected from the official docs: the `create` examples in `gcloud help` use `--entry_group=my-entry-group`; the flag is `--entry-group` (SYNOPSIS: `(ENTRY : --entry-group=ENTRY_GROUP --location=LOCATION)`) and gcloud 593.0.0 rejects the underscore form with "unrecognized arguments: --entry_group=my-entry-group (did you mean '--entry-group'?)". Both the help text above and the runnable form below use `--entry-group`. The attribute description ("provide the argument --entry_group") is left as `gcloud help` gives it.
 - Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.

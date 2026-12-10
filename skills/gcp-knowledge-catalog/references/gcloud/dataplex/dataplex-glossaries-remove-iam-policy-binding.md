@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud dataplex glossaries remove-iam-policy-binding
 
+Adapted (not in the official docs): in this help text, the example starts on its own line instead of after "run:", and the closing "See ..." sentence is a separate paragraph, not a continuation of the command; the rest of the help text is verbatim (see Notes).
+
 Adapted (not in the official docs): in this help text, the email addresses and domains on real email domains use the reserved `example.com` domain; the rest of the help text is verbatim (see Notes).
 
 ```text
@@ -28,11 +30,14 @@ DESCRIPTION
 EXAMPLES
     To remove an IAM policy binding for the role roles/dataplex.viewer for the
     user test-user@example.com from a glossary test-glossary within projet
-    test-project in location us-central1, run:        $ gcloud dataplex glossaries remove-iam-policy-binding \
+    test-project in location us-central1, run:
+
+        $ gcloud dataplex glossaries remove-iam-policy-binding \
             test-glossary --project=test-project --location=us-central1 \
-            --role=roles/dataplex.viewer --member=user:test-user@example.com \
-            See https://cloud.google.com/dataplex/docs/iam-roles for \
-            details of policy role and member types.
+            --role=roles/dataplex.viewer --member=user:test-user@example.com
+
+    See https://cloud.google.com/dataplex/docs/iam-roles for details of policy
+    role and member types.
 
 POSITIONAL ARGUMENTS
      Glossary resource - Arguments and flags that define the Dataplex Glossary

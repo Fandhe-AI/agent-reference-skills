@@ -325,11 +325,10 @@ SYNOPSIS
         [--scope=SCOPE] [--semantic-search] [GCLOUD_WIDE_FLAG ...]
 ```
 
-Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders, and `--project=PROJECT_ID`.
+Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders (`QUERY` is the search query string, not a resource ID; the required `--project` is given once, as `--project=PROJECT_ID`).
 
 ```bash
-gcloud alpha dataplex entries search QUERY_ID \
-    --project=PROJECT \
+gcloud alpha dataplex entries search QUERY \
     --project=PROJECT_ID
 ```
 

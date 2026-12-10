@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud alpha dataplex entry-links create
 
-Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`ENTRY_GROUP_ID`); example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`ENTRY_GROUP_ID`), also in the entry_references.yaml example, which starts on its own line after its heading; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -39,16 +39,18 @@ EXAMPLES
         --entry-link-type=projects/655216118709/locations/global/entryLinkTypes/synonym \
             --entry-references=path/to/entry_references.yaml
 
-    Example of entry_references.yaml file:          - name: projects/test-project/locations/us-central1/entryGroups/my-entry-group/entries/my-entry-1
+    Example of entry_references.yaml file:
+
+          - name: projects/PROJECT_ID/locations/us-central1/entryGroups/ENTRY_GROUP_ID/entries/my-entry-1
             type: SOURCE
             path: my_path
-          - name: projects/test-project/locations/us-central1/entryGroups/my-entry-group/entries/my-entry-2
+          - name: projects/PROJECT_ID/locations/us-central1/entryGroups/ENTRY_GROUP_ID/entries/my-entry-2
             type: TARGET
 ```
 
 ### gcloud alpha dataplex entry-links delete
 
-Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder, and adds `--entry-group=ENTRY_GROUP`, which the SYNOPSIS requires, also in its description; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder, and uses `--entry-group` (the flag in the SYNOPSIS) in place of the `--entry_group` that `gcloud help` writes in its example; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -64,14 +66,13 @@ EXAMPLES
     the project 'PROJECT_ID' in the location 'us-central1', run:
 
         $ gcloud alpha dataplex entry-links delete entryLink1 \
-            --entry_group=entry-group1 --location=us-central1 \
-            --project=PROJECT_ID \
-            --entry-group=ENTRY_GROUP
+            --entry-group=entry-group1 --location=us-central1 \
+            --project=PROJECT_ID
 ```
 
 ### gcloud alpha dataplex entry-links describe
 
-Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder, for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder, for checking a resource before a change (give it the same project, location and ID as the change; Notes), and uses `--entry-group` in the example in place of the `--entry_group` that `gcloud help` writes (the SYNOPSIS below is as `gcloud alpha` prints it); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -87,7 +88,7 @@ EXAMPLES
     location us-central1, run:
 
         $ gcloud alpha dataplex entry-links describe entry-link1 \
-            --entry_group=entry-group1 --location=us-central1 \
+            --entry-group=entry-group1 --location=us-central1 \
             --project=PROJECT_ID
 ```
 

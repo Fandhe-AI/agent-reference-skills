@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud dataplex glossaries add-iam-policy-binding
 
-Adapted (not in the official docs): in this help text, the IAM policy examples use placeholders for principals on real email domains; the other email addresses and domains on real email domains use the reserved `example.com` domain; the example starts on its own line instead of after "run:" (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the IAM policy examples use placeholders for principals on real email domains; the other email addresses and domains on real email domains use the reserved `example.com` domain; the example starts on its own line instead of after "run:", and the closing "See ..." sentence is a separate paragraph, not a continuation of the command (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -32,9 +32,10 @@ EXAMPLES
 
         $ gcloud dataplex glossaries add-iam-policy-binding test-glossary \
             --project=test-project --location=us-central1 \
-            --role=roles/dataplex.viewer --member=user:PRINCIPAL_EMAIL \
-            See https://cloud.google.com/dataplex/docs/iam-roles for \
-            details of policy role and member types.
+            --role=roles/dataplex.viewer --member=user:PRINCIPAL_EMAIL
+
+    See https://cloud.google.com/dataplex/docs/iam-roles for details of policy
+    role and member types.
 
 POSITIONAL ARGUMENTS
      Glossary resource - Arguments and flags that define the Dataplex Glossary
