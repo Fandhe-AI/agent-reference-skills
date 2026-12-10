@@ -641,7 +641,7 @@ EXAMPLES
     To undo the deletion for a subordinate CA:
 
         $ gcloud privateca subordinates undelete server-tls-1 \
-            --pool=my-pool --location=us-west1 \
+            --pool=POOL_ID --location=us-west1 \
             --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
@@ -743,8 +743,8 @@ EXAMPLES
 
         $ gcloud privateca subordinates describe server-tls-1 \
             --location=us-west1 --pool=POOL_ID \
-            --format="value(pemCaCertificates)" > ./server-tls-1.crt \
-            --project=PROJECT_ID
+            --project=PROJECT_ID \
+            --format="value(pemCaCertificates)" > ./server-tls-1.crt
 
 POSITIONAL ARGUMENTS
      CERTIFICATE AUTHORITY resource - The certificate authority for which to
