@@ -255,30 +255,32 @@ With `retry` set, the runtime retries a failed connection and reopens a dropped 
 for await (const event of await streamChat({ body, retry: { limit: 3, methods: ['POST'] } })) render(event)
 ```
 
-To resume manually, remove `retry` and send a new call with a `Last-Event-ID` header. `lastEventId` is the `id` of the last event the server completed. Declare `Last-Event-ID` as a header parameter of the operation so the call accepts it in `headers`:
+To resume manually, remove `retry` and send a new call with a `Last-Event-ID` header. `lastEventId` is the `id` of the last event the server completed. Declare `Last-Event-ID` as a header parameter of the operation so the call accepts it in `headers`. Adapted (not in the official docs): the example takes a `signal`, passes it to the call, and rethrows instead of retrying once the signal is aborted:
 
 ```typescript
 import { ResponseError } from './gen/.kubb/client'
 import { ValidationError } from './gen/.kubb/standardSchema'
 
-async function* resumeChat(attempts = 3) {
+async function* resumeChat(signal?: AbortSignal, attempts = 3) {
   let lastEventId = ''
 
   for (let attempt = 1; ; attempt++) {
     try {
-      const result = await streamChat({ body, headers: lastEventId ? { 'Last-Event-ID': lastEventId } : {} })
+      const result = await streamChat({ body, headers: lastEventId ? { 'Last-Event-ID': lastEventId } : {}, signal })
       for await (const event of result) {
         lastEventId = result.lastEventId
         yield event
       }
       return
     } catch (error) {
-      if (attempt === attempts || ResponseError.is(error) || error instanceof ValidationError) throw error
+      if (signal?.aborted || attempt === attempts || ResponseError.is(error) || error instanceof ValidationError) throw error
     }
   }
 }
 
-for await (const event of resumeChat()) render(event)
+const controller = new AbortController()
+
+for await (const event of resumeChat(controller.signal)) render(event)
 ```
 
 The loop rethrows the last failure, so a stream cut off midway never looks complete. `ResponseError` and `ValidationError` are rethrown immediately, because retrying does not fix them and would skip the failed event. If you pass `signal`, the abort reason is likewise rethrown. An error in `render` is thrown outside the generator and is not retried. `lastEventId` stays empty until the server sends an `id`, and an empty `id:` field clears it. An `id` containing a NULL character is ignored. Each event carries the server's `retry` hint as `retry`.
@@ -348,6 +350,8 @@ for await (const event of result) render(event.data)
 ### Stream with the client
 
 `client.stream(config)` goes through the same interceptors and transport as `client(config)`. For a 2xx, it reads the body item by item and validates each item with `validator.response`. A non-2xx body is decoded whole, so `error` stays a value. Type it with the responses record, `ThrowOnError`, and the item type (the default is `ServerSentEvent` wrapping the success body):
+
+Adapted (not in the official docs): `StreamLogsResponses` is only generated with `pluginTs({ operations: 'export' })`; the `@kubb/plugin-ts` 6 default `'inline'` does not emit it.
 
 ```typescript
 import { client, type SuccessOf } from './gen/.kubb/client'
@@ -432,6 +436,8 @@ import type { ServerSentEvent } from './gen/.kubb/client'
 
 ## Notes
 
+- Adapted (not in the official docs): `StreamLogsResponses` is only generated with `pluginTs({ operations: 'export' })`; the `@kubb/plugin-ts` 6 default `'inline'` does not emit it
+- Adapted (not in the official docs): the manual `resumeChat` example accepts a `signal`, passes it to `streamChat`, and rethrows when `signal.aborted` so aborts are not retried
 - The examples set [`integerType: 'number'`](https://kubb.dev/extensions/kubb-labs/adapter-oas/options#integertype) on the adapter, so `int64` ids such as `petId` become `number`. The default is `bigint`, and calls then pass `1n`
 - JSON Lines (`application/jsonl` / `application/x-ndjson` / `application/json-seq`) was added in 6.0. The query plugins and `@kubb/plugin-mcp` generate no hooks for JSON Lines operations, just as for event streams
 - Migration (5.x → 6.0): `toEventStream(call, { shape })` is replaced by `client.stream({ ...config, eventShape })`, and `EventStreamResult` / `EventStreamCall` are gone in favor of `StreamResult` named with the responses record and the event type, such as `StreamResult<StreamPetsResponses, true, ServerSentEvent<PetEvent>>` (a stream typed with `TypedEvent<…>` stays the same); `ServerSentEvent`, `TypedEvent`, and `StreamResult` moved from `.kubb/sse.ts` to `.kubb/client.ts` (6.0.0 CHANGELOG and migrate-to-v6)

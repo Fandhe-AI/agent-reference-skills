@@ -34,7 +34,7 @@ The shape of `security`:
 | `type: 'oauth2'` with `flows` / `metadataUrl` | Flow URLs for obtaining a token |
 | `type: 'openIdConnect'` with `url` | The discovery URL |
 
-Await the token before the request. It can come from a secrets store or a refresh call. Adapted (not in the official docs): the `send()` in client-write-your-client passes a plain object to `fetch`, so the example builds a `Headers` object first and passes it (with the cookie) to `fetch`:
+Await the token before the request. It can come from a secrets store or a refresh call:
 
 ```typescript
 // src/client.ts
@@ -46,18 +46,10 @@ export function setAuth(resolve: GetToken) {
   getToken = resolve
 }
 
-const headers = new Headers(config.headers as Record<string, string>)
-if (cookie) headers.set('Cookie', cookie)
+// inside send(), after `headers` and before fetch(). This sends bearer tokens only, not API keys or basic credentials.
 const bearer = config.security?.flat().some((auth) => auth.type !== 'apiKey' && auth.scheme !== 'basic')
 const token = bearer ? await getToken?.() : undefined
 if (token && !headers.has('Authorization')) headers.set('Authorization', `Bearer ${token}`)
-
-const response = await fetch(url, {
-  method: config.method,
-  headers,
-  body: config.body === undefined ? undefined : JSON.stringify(config.body),
-  signal: config.signal,
-})
 ```
 
 ```typescript
@@ -81,7 +73,7 @@ await getPetById({ path: { petId: 1 }, client: createSignedClient() })
 - A client passed to a call replaces the default for that call only
 - This is separate from the built-in `auth` resolver of plugin-fetch / plugin-axios (here you implement it in your own client)
 - The official `authentication` page was merged into the Authenticate section of `write-your-client` in 6.0.4 (`@kubb/plugin-client` CHANGELOG.md). The `createSignedClient` import is also absent from the official example (undefined, as in the source)
-- Adapted (not in the official docs): the bearer-token snippet defines `headers` as a `Headers` object and passes it to `fetch`, because the `send()` in client-write-your-client builds the headers as a plain object literal and defines no `headers` variable
+- The bearer-token snippet is a fragment of `send()` in [client-write-your-client](./client-write-your-client.md): it runs after `headers` is initialised there (JSON `Content-Type` and the joined `Cookie` are kept) and before `fetch()`. It matches the official example verbatim
 - Source: https://kubb.dev/extensions/kubb-labs/plugin-client/guides/write-your-client#authenticate (`@kubb/plugin-client@6.7.11`, `packages/plugin-client/docs/guides/write-your-client.md` at tag `@kubb/plugin-client@6.7.11` (commit `6ad1803`) of `kubb-labs/plugins`, retrieved 2026-12-10)
 
 ## Related

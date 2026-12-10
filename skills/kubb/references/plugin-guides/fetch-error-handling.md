@@ -55,6 +55,8 @@ The `message` leaves out the query string: `GET https://api.example.com/pets/1 f
 
 `isResponseError<Responses>(error)` narrows a caught error to one operation's `ResponseError`, and a check on `status` then narrows `data`. For range keys such as `4xx`, see [Status ranges](#status-ranges):
 
+Adapted (not in the official docs): `GetPetByIdResponses` is only generated with `pluginTs({ operations: 'export' })`; the `@kubb/plugin-ts` 6 default `'inline'` does not emit it.
+
 ```typescript
 import { isResponseError } from './gen/.kubb/client'
 import type { GetPetByIdResponses } from './gen/types/GetPetById'
@@ -167,6 +169,7 @@ When the plugin sets [`returnType: 'data'`](https://kubb.dev/extensions/kubb-lab
 
 ## Notes
 
+- Adapted (not in the official docs): `GetPetByIdResponses` is only generated with `pluginTs({ operations: 'export' })`; the `@kubb/plugin-ts` 6 default `'inline'` does not emit it
 - Each generated package ships its own `ResponseError` class, so narrow with `ResponseError.is(error)` (which checks the error name) instead of `instanceof`
 - `ParseError` was renamed to `ValidationError` in 6.3.0 (verified that `templates/standardSchema.ts` in `@kubb/plugin-client@6.7.11` keeps `ParseError` as a deprecated alias). A check on `error.name === 'ParseError'` needs updating
 - Calling `.unwrap()` on a `throwOnError: false` call rejects with the same `error`, so it can be handled with `try`/`catch`
