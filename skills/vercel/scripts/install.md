@@ -26,28 +26,18 @@ yarn global add vercel
 bun add -g vercel
 ```
 
-## ネイティブバイナリの有効化（実験的）
+## ネイティブバイナリ
 
-> **注記**: `--enable-binary` / `--disable-binary` は現行の公式 `vercel upgrade` ページに記載がなく、現行の公式ドキュメントでは未確認。
+> **注意（Major）**: vercel@66.0.0 のリリースノートによると、`vercel` は macOS・Linux・Windows の x64 / arm64 で JS CLI へフォールバックしなくなった。ネイティブバイナリのインストール・ダウンロード・起動に失敗すると、理由と対処を表示する。どれでも直らなければ、最後にフォールバックする `vercel@65.16.0` のインストールを案内し、その後 `vercel feedback` でマシンの情報を知らせるよう求める。`vercel` パッケージは依存関係を持たず、ネイティブバイナリの無い OS だけ optional dependency の `@vercel/cli-support` が入る。linux-ia32・linux-arm・win32-ia32 など、ネイティブバイナリの無い CPU は未対応と報告される。`node_modules` の無いインストール（Deno など）でもネイティブバイナリが動く。
 
-標準の `vercel` パッケージは、対応プラットフォーム向けのネイティブバイナリを optional dependencies として同梱する。optional dependencies を有効にしたままパッケージマネージャーで `vercel` をインストールしたうえで、ネイティブ実行を opt-in する。
-
-```sh
-vercel upgrade --enable-binary
-```
-
-ランチャーの実行に Node.js は引き続き必要。optional dependencies を省略してネイティブパッケージが無い場合は、optional dependencies を有効にして再インストールする（npm の例）。
+> **注記**: `vercel upgrade --enable-binary` / `--disable-binary` は vercel@65.4.0 で削除された。現在は `vercel` をインストールするだけで、macOS / Linux の x64・arm64 ではネイティブバイナリが既定で使われる（opt-in の手順は無い）。optional dependencies を省略してネイティブパッケージが入らない場合は、optional dependencies を有効にして再インストールする（npm の例）。
 
 ```sh
 npm install --global vercel@latest --include=optional
-vercel upgrade --enable-binary
 ```
 
-Node.js 実行へ戻す場合。
-
-```sh
-vercel upgrade --disable-binary
-```
+- Source: https://vercel.com/docs/cli/upgrade (fetched 2026-12-10)
+- Source: https://github.com/vercel/vercel/releases/tag/vercel%4065.4.0 (fetched 2026-12-10)
 
 ## 旧ネイティブパッケージからの移行
 
@@ -58,7 +48,6 @@ vercel upgrade --disable-binary
 ```sh
 pnpm remove -g @vercel/vc-native
 pnpm add -g vercel@latest
-vercel upgrade --enable-binary
 ```
 
 ## バージョン確認

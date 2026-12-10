@@ -41,7 +41,9 @@ Each `docs` item has: `title`, `url`, `path` (path after `/docs/`, accepted by `
 - `inspect` accepts the path after `/docs/`, a `/docs/...` path, or a full URL; a section anchor or `.md` suffix is ignored. Use `/docs` or `https://vercel.com/docs` for the docs home. Output includes the page's frontmatter and body on stdout
 - Exit codes: 0 on a completed search (including no matches); 1 when the docs cannot be reached, rate limiting, or an `inspect` page is not found; 2 for invalid input (missing query, query over 200 characters, invalid `--limit`, value that is not a docs path or Vercel docs URL). With `--json`, errors are JSON on stderr with `reason`, `message`, and optionally a `next` command
 - Global options accepted: `--cwd`, `--debug`, `--global-config`, `--help`, `--local-config`, `--no-color`, `--non-interactive`, `--scope`, `--version`
-- Source: https://vercel.com/docs/cli/docs (fetched 2026-11-14)
+- Release notes (vercel@68.0.0): `vercel docs <query>` now searches without typing `search`; bare `vercel docs` still shows help (the official page documents only `vercel docs search`)
+- Source: https://vercel.com/docs/cli/docs (fetched 2026-12-10)
+- Source: https://vercel.com/docs/cli/release-notes (fetched 2026-12-10)
 
 ## Related
 

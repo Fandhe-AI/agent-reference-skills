@@ -41,7 +41,8 @@ vercel billing budgets set --organization my-org --amount 10000
 
 | Option | Description |
 |--------|-------------|
-| `--yes` | Skip the confirmation prompt (required in scripts and automation) |
+| `--yes` | Skip the confirmation prompt (required in scripts and automation, per the official page); deprecated in favor of `--confirm-name`, see Notes |
+| `--confirm-name <NAME>` | Approval that names what the budget is on: the team, organization, project, or product (release notes, see Notes) |
 
 ### alerts
 
@@ -64,7 +65,8 @@ vercel billing budgets set --organization my-org --amount 10000
 - Vercel checks spend every few minutes, so actions can trigger several minutes after spend crosses the budget.
 - `inspect` with no budget set reports current spend and shows the `set` command. The CLI doesn't show spend for the organization budget yet.
 - A removed budget's alerts stay in `alerts`. The `actions configured` column reports what a threshold was set to do, not whether each action ran. Budget alerts are distinct from observability alerts (see `vercel alerts`).
-- Source: https://vercel.com/docs/cli/budgets (fetched 2026-11-14)
+- Release notes (vercel@68.1.0): `vercel billing budgets remove` takes an approval, `--confirm-name <NAME>`, in place of `--yes`. A budget has no name of its own, so the approval names what it is on: the team, organization, project, or product. Before it asks, it shows the budget's amount and where it applies. Agents can no longer remove a budget with `--yes`; without `--confirm-name` they get `confirmation_required` (exit 2), with the preview in `data.effects` and the command to run once the user approves. People and scripts keep today's exit codes, and `--yes` still works for them with a deprecation warning until the next major (with `--json` the warning goes in the result's `warnings`). The official page (2026-12-10) still documents `--yes`
+- Source: https://vercel.com/docs/cli/budgets (fetched 2026-12-10)
 
 ## Related
 

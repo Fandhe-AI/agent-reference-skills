@@ -21,6 +21,20 @@ vercel schedules delete daily-cleanup --yes
 vercel schedules list --environment staging
 vercel schedules enable cleanup --git-branch feature-x --for 2h
 vercel schedules list --local
+vercel schedules executions list cleanup --git-branch feature-x
+vercel schedules list --user user_123
+vercel schedules list --user user_123 --git-branch feature-x
+vercel schedules inspect daily-cleanup --local
+vercel schedules list
+vercel schedules list --next <cursor>
+vercel schedules executions list daily-cleanup
+vercel schedules executions list daily-cleanup --execution schx_abc123
+vercel schedules update daily-cleanup --jitter none
+vercel schedules update daily-cleanup --payload null
+vercel schedules enable daily-cleanup
+vercel schedules enable daily-cleanup --until 2027-10-15T17:00:00Z
+vercel schedules disable daily-cleanup
+vercel schedules delete daily-cleanup
 ```
 
 ## Options / Props
@@ -89,8 +103,11 @@ vercel schedules list --local
 - An expression can change only within its type (cron to cron); delete and recreate to switch to a one-time expression.
 - `executions list` defaults to the last 24 hours, descending, with a range up to 30 days. `--from` / `--to` (Unix ms) and `--execution-id` are deprecated; use `--since`, `--until`, `--execution`. An outcome is `unavailable` when no function request was recorded.
 - `enable` with `--for`/`--until` sets `activeUntil`, after which the schedule becomes inactive. Without either, it stays active indefinitely and clears the end time. If already active indefinitely, disable it before enabling with an end time. `invoke` runs immediately without changing state or cadence.
-- `delete` asks for confirmation unless `--yes`; `--yes` is required in non-interactive shells such as CI.
-- Source: https://vercel.com/docs/cli/schedules (fetched 2026-11-14)
+- `delete` asks for confirmation unless `--yes`; `--yes` is required in non-interactive shells such as CI (as of the docs page fetched 2026-12-10; see the vercel@68.1.0 release-notes entry below for `--confirm-name`).
+- Release notes (vercel@68.1.0): `vercel schedules delete` now takes an approval that names the schedule, `--confirm-name <NAME>`, in place of `--yes`. Before it asks, it shows the schedule with its namespace and says that it stops running. Agents can no longer delete a schedule with `--yes`. Without `--confirm-name` they get `confirmation_required` (exit 2), with the preview in `data.effects` and the command to run once the user approves. People and scripts keep today's exit codes, JSON, and piped answers, and `--yes` still works for them with a deprecation warning until the next major. With `--json`, the deprecation goes in the result's `warnings`.
+- Release notes (vercel@68.7.0): command schedules in `vercel.json` support a prebuilt Vercel Container Registry image, deriving an image with `schedules-command-dispatcher` on top of the prebuilt image. 68.3.0 added the `publishContainerImages` option in `vercel.json` (also under `schedules.<name>`) to push Dockerfile images to Vercel Container Registry when OCI layout output is enabled.
+- Source: https://vercel.com/docs/cli/schedules (fetched 2026-12-10)
+- Source: https://vercel.com/docs/cli/release-notes (fetched 2026-12-10)
 
 ## Related
 

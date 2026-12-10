@@ -9,9 +9,10 @@
 | vercel alerts | List recent alerts for a linked project, a specific project, or an entire team. Supports AI investigation summaries and alert rule management. | [alerts.md](./alerts.md) |
 | vercel alias | Apply custom domain aliases to Vercel deployments. | [alias.md](./alias.md) |
 | vercel api | Make authenticated HTTP requests to the Vercel API from the terminal. Beta command. | [api.md](./api.md) |
-| vercel billing | Group of commands for your team's billing: plan and balance due, usage, contracts, Spend Management budgets, and invoices. | [billing.md](./billing.md) |
+| vercel billing | Group of commands for your team's billing: plan and balance due, usage, Spend Management budgets, and invoices. | [billing.md](./billing.md) |
 | vercel bisect | Binary search through deployments to find when a bug was introduced, similar to `git bisect` but without rebuilding each commit. | [bisect.md](./bisect.md) |
 | vercel blob | Interact with Vercel Blob storage: upload, download, list, delete, copy files, and manage stores. | [blob.md](./blob.md) |
+| vercel board | Vercel Board CLI entry point: read and post to channels, tasks, grants, and Slack sync. Experimental. | [board.md](./board.md) |
 | vercel billing budgets | View and manage Spend Management budgets (team, project, product, or organization) from the terminal. | [budgets.md](./budgets.md) |
 | vercel build | Build a Vercel Project locally or in a CI environment. Output is placed in `.vercel/output` (Build Output API v3 format). | [build.md](./build.md) |
 | vercel buy | Purchase Vercel products (credits, addons, subscriptions, domains) from the CLI. | [buy.md](./buy.md) |
@@ -21,7 +22,7 @@
 | vercel ci | Enable or disable repositories for Vercel CI (Beta) and inspect, read logs of, search, or rerun CI runs. | [ci.md](./ci.md) |
 | vercel comments | Review and manage existing Vercel Toolbar comment threads from the terminal: list, inspect, reply, resolve, reopen, open, update, and delete. New threads are created with the Vercel Toolbar. Available on all plans. | [comments.md](./comments.md) |
 | vercel connect | Manage Vercel Connect connectors: discover services, create connectors, attach/detach projects, request runtime tokens, revoke tokens, add phone contacts. | [connect.md](./connect.md) |
-| vercel billing contract | View contract commitment information for your Vercel account: contract periods, commitment types, and values. | [contract.md](./contract.md) |
+| vercel billing contract | Removed in vercel@66.6.0 (no replacement command); kept for reference. | [contract.md](./contract.md) |
 | vercel crons | Manage Cron Jobs from the Vercel CLI: add cron entries to `vercel.json`, list them, and trigger them on demand. Beta command. | [crons.md](./crons.md) |
 | vercel curl | Make HTTP requests to Vercel deployments with automatic deployment protection bypass. | [curl.md](./curl.md) |
 | vercel daemons | Manage Daemons for a project: list and inspect production daemons, override regional instance counts, and inspect or restart individual instances. | [daemons.md](./daemons.md) |
@@ -32,10 +33,10 @@
 | vercel docs | Search the Vercel docs and print docs pages as Markdown from the terminal. No login or linked project needed. | [docs.md](./docs.md) |
 | vercel doctor | Check your Vercel CLI setup: version, install, login, team, project link, `vercel.json`, and Vercel status. | [doctor.md](./doctor.md) |
 | vercel domains | List, inspect, verify, add, remove, purchase, renew, move, transfer in, search, price, check availability of, and manage automatic renewal for domains under the current scope. | [domains.md](./domains.md) |
-| vercel drains | Manage drains that send logs, traces, Web Analytics events, and Speed Insights metrics to a custom HTTP endpoint. | [drains.md](./drains.md) |
+| vercel drains | Manage drains that send logs, traces, Web Analytics events, Speed Insights metrics, Vercel Connect events, and audit logs to HTTP endpoints or Amazon S3 buckets. | [drains.md](./drains.md) |
 | vercel env | Manage environment variables in Vercel Projects: list, add, update, remove, pull to file, and run commands with env vars. | [env.md](./env.md) |
 | vercel feedback | Send feedback about Vercel from the terminal. No login or linked project needed. | [feedback.md](./feedback.md) |
-| vercel firewall | Manage Vercel Firewall: custom rules, IP blocks, system bypass, attack mode, and system mitigations. Custom rule and IP block changes are staged until published. | [firewall.md](./firewall.md) |
+| vercel firewall | Manage Vercel Firewall: custom rules, IP blocks, system bypass, attack mode, system mitigations, managed rulesets, and read-only traffic / alert reporting. Custom rule and IP block changes are staged until published. | [firewall.md](./firewall.md) |
 | vercel flags | Manage Vercel Flags (feature flags) for a project: create, list, inspect, version history, evaluation metrics, update variants, set/split/rollout, targeting, rules, targets, segments, entities, labels, project connections, datafile, SDK keys, overrides, and archive/delete. | [flags.md](./flags.md) |
 | vercel git | Manage Git provider repository connections for a Vercel Project. | [git.md](./git.md) |
 | vercel global-config | Manage Global Config stores from the CLI: list, create, inspect, update, delete, and manage items, read tokens, and backups. Renamed from Edge Config (the `vercel edge-config` alias is not confirmed in the current official page). | [global-config.md](./global-config.md) |
@@ -59,9 +60,12 @@
 | vercel metrics | Query observability metrics and inspect available metrics, dimensions, and aggregations. Most metrics require Observability Plus. | [metrics.md](./metrics.md) |
 | vercel microfrontends | Manage Vercel Microfrontends: create groups, add/remove projects, pull configuration for local development. Alias: `vercel mf`. | [microfrontends.md](./microfrontends.md) |
 | vercel monitors | Manage monitors (the rules that decide when Vercel alerts your team) from the terminal. Replaces the deprecated `vercel alerts rules` command tree. | [monitors.md](./monitors.md) |
+| vercel networking | Manage AWS PrivateLink endpoints for a project or a Secure Compute network (`vercel networking privatelink`). | [networking.md](./networking.md) |
 | vercel oauth-apps | Register Vercel Apps (OAuth) and manage team installations: register new apps, review installation requests, install with permissions, uninstall. | [oauth-apps.md](./oauth-apps.md) |
+| vercel oidc-policies | Hidden command: list, inspect, create, update, and delete a team's OIDC policies for Vercel CLI, Turborepo CLI, and Vercel Container Registry. | [oidc-policies.md](./oidc-policies.md) |
 | vercel open | Open the current linked project in the Vercel Dashboard in the default browser. | [open.md](./open.md) |
 | vercel organizations | Create and manage organizations (several Vercel teams under one billing team) and their child teams. | [organizations.md](./organizations.md) |
+| vercel page-integrity | Page Integrity monitoring: enable, disable, and manage scripts, headers, and connections. | [page-integrity.md](./page-integrity.md) |
 | Vercel CLI Overview | Command-line interface for managing Vercel Projects, deployments, domains, environment variables, and more from a terminal. | [overview.md](./overview.md) |
 | vercel pricing | Read the public Vercel pricing table and list features grouped by the lowest plan that includes them (Hobby, Pro, Enterprise). | [pricing.md](./pricing.md) |
 | vercel project | Manage Vercel Projects: list, create, inspect, update, rename, delete, pause/resume production traffic, and configure checks, protection, members, access groups, analytics, Speed Insights, Observability Plus, and OIDC tokens. Alias: `vercel projects`. | [project.md](./project.md) |

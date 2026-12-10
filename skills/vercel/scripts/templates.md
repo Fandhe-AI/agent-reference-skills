@@ -63,6 +63,22 @@ Pass a JSON file with `--config` to specify project names, resource selections, 
 }
 ```
 
+For unattended deployment, select authorized connectors in the config. This `eve-inputs.json` names the Eve project `my-eve-agent` and reuses a private Blob store and an authorized connector (take requirement keys from `vercel templates inspect <template-slug> --json`).
+
+```json
+{
+  "projects": {
+    "eve-memory-agent": { "name": "my-eve-agent" }
+  },
+  "blobs": {
+    "stores-0": { "existingId": "store_your_private_blob" }
+  },
+  "connectors": {
+    "connect-0": { "id": "scl_your_authorized_connector" }
+  }
+}
+```
+
 Do not write secrets in command arguments; read them from environment variables or files.
 
 ### Non-interactive execution
@@ -100,7 +116,19 @@ If a request times out without an acknowledgment, check the pending operation, t
 }
 ```
 
+If you have checked that no connector was created for an unconfirmed connector creation, retry it with `nothingCreated` and the `startedAt` value from the error:
+
+```json
+{
+  "reconcile": {
+    "operation": "connect-create:connect-0",
+    "nothingCreated": true,
+    "startedAt": 1794200000000
+  }
+}
+```
+
 ## Notes
 
-- Source: https://vercel.com/docs/cli/templates (fetched 2026-11-14)
+- Source: https://vercel.com/docs/cli/templates (fetched 2026-12-10)
 - Do not retry an uncertain create operation as a new run. Resume uses the same run ID.

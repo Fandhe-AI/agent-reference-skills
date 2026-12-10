@@ -10,6 +10,7 @@ vercel pull --environment=preview
 vercel pull --environment=preview --git-branch=feature-branch
 vercel pull --environment=production
 vercel pull --environment=staging
+vercel pull --yes
 ```
 
 ## Options / Props
@@ -26,7 +27,7 @@ vercel pull --environment=staging
 - To export env vars to a file (e.g. `.env`), use `vercel env pull` instead
 - Cache location: `.vercel/.env.$target.local`
 - Re-run after updating env vars on Vercel to refresh the local cache
-- Source: https://vercel.com/docs/cli/pull (fetched 2026-11-14)
+- Source: https://vercel.com/docs/cli/pull (fetched 2026-12-10)
 
 ## Related
 

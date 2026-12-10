@@ -50,6 +50,8 @@ vercel global-config update flags --patch '{"items":[{"operation":"upsert","key"
 vercel global-config delete flags --yes
 ```
 
+vercel@68.7.0 のリリースノート: `delete` は `--yes` に代えて承認 `--confirm-name`（ストアの slug、slug が 1 語でなければストア ID）を取る。端末では y/N でなく slug の入力が必要。エージェントは `--yes` では削除できず、承認なしでは `confirmation_required`（exit 2）になり、`--effects-digest` も渡す。人とスクリプトでは `--yes` が次のメジャーまで警告付きで動く。公式ページは `--yes` のまま。
+
 ## アイテムの参照
 
 全アイテムを一覧表示。
@@ -86,6 +88,8 @@ vercel global-config tokens flags --add "Production read"
 vercel global-config tokens flags --remove tok_abc123 --yes
 ```
 
+vercel@68.7.0 のリリースノート: `tokens --remove` も `--yes` に代えて `--confirm-name`（失効させる各トークン ID）を取る。`--yes` は次のメジャーまで警告付きで動く。公式ページは `--yes` のまま。
+
 ## バックアップの管理
 
 バックアップ一覧の表示。
@@ -106,4 +110,12 @@ vercel global-config backups flags --backup-version backup_version_abc123
 
 ```sh
 vercel global-config backups flags --restore backup_version_abc123 --yes
+```
+
+## スナップショットの書き出し
+
+環境変数で接続した Global Config のスナップショットを `.vercel/output/snapshots/global-config`（または `--output`）に書き出す（vercel@68.1.0 のリリースノート。公式ページ未掲載）。`VERCEL_EMBED_GLOBAL_CONFIGS_IN_ZIP=1` のとき `vercel build` が同じ場所へ書き出す。
+
+```sh
+vercel global-config prepare
 ```

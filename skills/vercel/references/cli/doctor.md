@@ -32,9 +32,10 @@ Checks:
 ## Notes
 
 - Each check reports OK, Warning, Failed, or Skipped. A check that needs a login is skipped and says why. When the directory is not linked, Project reports Warning and suggests `vercel link`. Next steps list the exact command for each problem that has one
+- It doesn't need a login or a linked project, and it never prompts, logs in, or links a project; you and your coding agents can run it before debugging an error
 - The command exits with code `0` when the checks run, even if some of them fail
 - Global options accepted: `--cwd`, `--debug`, `--global-config`, `--help`, `--local-config`, `--no-color`, `--non-interactive`, `--scope`, `--token`, `--version`
-- Source: https://vercel.com/docs/cli/doctor (fetched 2026-11-14)
+- Source: https://vercel.com/docs/cli/doctor (fetched 2026-12-10)
 
 ## Related
 

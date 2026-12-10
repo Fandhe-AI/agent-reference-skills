@@ -1,6 +1,6 @@
 # Billing
 
-View a team's billing (billing overview / invoices / budgets / contract / usage) and manage Spend Management budgets
+View a team's billing (billing overview / invoices / budgets / usage) and manage Spend Management budgets
 
 Running `vercel billing` without a subcommand lists the subcommands. Options can go before or after the subcommand (e.g. `vercel billing --json budgets alerts`).
 
@@ -14,7 +14,7 @@ Shows the plan, billing status, billing cycle, balance due, and overdue invoices
 vercel billing overview
 ```
 
-Output as JSON (`billing.balance` is `null` without invoice access).
+Output as JSON (`billing.balance` is `null` without invoice access). The overview also shows the invoice email, company name, billing address, tax ID, purchase order, and invoice language when your role can read them (`vercel@65.17.0` or later).
 
 ```sh
 vercel billing overview --json
@@ -28,13 +28,19 @@ Lists newest first (`vercel billing invoices` without a subcommand is equivalent
 vercel billing invoices list --limit 3
 ```
 
+Void invoices are hidden by default; `--all` (`-a`, `vercel@68.0.0` or later) includes them (cannot be combined with `--status` or `--next`).
+
+```sh
+vercel billing invoices list --all
+```
+
 Filter by status (repeatable: `draft` / `open` / `paid` / `uncollectible` / `void`).
 
 ```sh
 vercel billing invoices list --status open --status uncollectible
 ```
 
-Fetch the next page (replace `<NEXT_CURSOR>` with the cursor from the previous page's output; cannot be combined with `--status`).
+Fetch the next page (replace `<NEXT_CURSOR>` with the cursor from the previous page's output; cannot be combined with `--status` or `--all`).
 
 ```sh
 vercel billing invoices list --limit 3 --next <NEXT_CURSOR>
@@ -90,20 +96,6 @@ Output as JSON (the old `--format json` is deprecated).
 vercel billing usage --json
 ```
 
-### Viewing contract commitments (contract)
-
-Shows Enterprise contract commitments in a table per contract ID (other plans have no commitments to show).
-
-```sh
-vercel billing contract
-```
-
-Output as JSON (`context` / `commitments` / `totalCommitments`).
-
-```sh
-vercel billing contract --json
-```
-
 ### Spend Management budgets (budgets)
 
 See [the budgets page](https://vercel.com/docs/cli/budgets) for details. Changing budgets requires the Owner or Billing role. The target is the team by default, `--project <name or ID>` (`-p`) for a project, `--product <name or ID>` for a product, or `--organization <slug or ID>` for an organization.
@@ -152,4 +144,8 @@ vercel billing budgets alerts --since 7d --limit 20
 
 ## Notes
 
-- Source: https://vercel.com/docs/cli/billing , https://vercel.com/docs/cli/usage , https://vercel.com/docs/cli/contract , https://vercel.com/docs/cli/budgets (fetched 2026-11-14)
+- `vercel billing contract` (and `vercel contract`) was removed in `vercel@66.6.0`; there is no replacement command (release notes https://vercel.com/docs/cli/release-notes, fetched 2026-12-10)
+- `vercel@68.0.0` [MAJOR]: `vercel billing invoices list --json` returns one summary per invoice; use `vercel billing invoices inspect <INVOICE_ID> --json` for line items, discounts, and groups
+- `vercel@68.1.0`: `vercel billing budgets remove` takes `--confirm-name <NAME>` in place of `--yes` (`--yes` still works with a deprecation warning until the next major); the `--yes` example above follows the official page
+- `vercel@68.1.0`: `vercel billing usage` shows Hobby teams their usage against the included amounts. `vercel@67.0.0`: `--organization <slug|id>` and `--group-by team` for organizations
+- Source: https://vercel.com/docs/cli/billing , https://vercel.com/docs/cli/usage , https://vercel.com/docs/cli/budgets (fetched 2026-12-10)

@@ -15,6 +15,8 @@ vercel alerts rules create --project my-app --body ./rule.json
 vercel alerts rules inspect ar_abc123
 vercel alerts rules update ar_abc123 --body ./patch.json
 vercel alerts rules rm ar_abc123 --yes
+vercel alerts --view acknowledged
+vercel alerts --view muted
 ```
 
 ## Options / Props
@@ -28,6 +30,7 @@ vercel alerts rules rm ar_abc123 --yes
 | `--since` | `-s` | Start of time range: ISO 8601 or relative duration (`1h`, `7d`, counted back from now). Default: last 24 hours |
 | `--until` | `-u` | End of time range (same formats as `--since`); `--since` must be earlier |
 | `--limit` | | Max alert groups to return (1–100) |
+| `--view` | | `acknowledged` or `muted` lists acknowledged or muted alert groups (release notes, see Notes) |
 | `--json` | | Print JSON for scripting (returns a `groups` array) |
 
 `inspect <groupId>`: `--json`, `-p, --project`, `-a, --all` (team-wide scope).
@@ -55,7 +58,10 @@ vercel alerts rules rm ar_abc123 --yes
 - `rules ls --type built-in` lists built-in rules; legacy trigger types such as `usage_anomaly` and `error_anomaly` are still accepted for compatibility
 
 - The official page now documents `--json` (list and `inspect`); the `--format` flag in the older text below applies to the previous docs revision and `rules` subcommands
-- Source: https://vercel.com/docs/cli/alerts (fetched 2026-11-14)
+- Release notes (vercel@68.2.0): `vercel alerts --view acknowledged` and `vercel alerts --view muted` list acknowledged and muted alert groups, and `vercel alerts acknowledge`, `unacknowledge`, `mute`, and `unmute` change them. Pagination time bounds stay stable across pages, linked-project list defaults are preserved, and remote terminal text is sanitized. Partial mute failures are reported without claiming completion. `inspect` JSON preserves the legacy group fields and adds current actions separately. Mute-rule changes preview their project-wide effects and require approval before any writes; timed mutes start after approval so time spent at the prompt does not invalidate short durations; mute approvals are bound to the affected patterns and rules, not to repeated detections, ordering, or display-only updates (an actual mutation change requires reapproval). Extending an existing mute preserves the approved group revision before creating group-wide mutes, so newly arriving patterns still require approval. Help examples use the API's `ag_` group ID prefix. Arguments of the new subcommands are not stated in the release notes; the official page (2026-12-10) does not document them
+- Release notes (vercel@68.7.0): `vercel monitors remove` takes `--confirm-name <ID>` in place of `--yes`, and the deprecated `vercel alerts rules remove` gets the same approval. Agents can no longer remove a monitor with `--yes`; without `--confirm-name` they get `confirmation_required` (exit 2) with the preview in `data.effects`. People and scripts keep today's exit codes, and `--yes` still works for them with a deprecation warning until the next major (with `--json` the warning goes in the result's `warnings`). The `rules rm ... --yes` form above reflects the official page, which has not been updated
+- Release notes (vercel@68.1.0): `vercel monitors add` and `vercel monitors update` accept `--file <PATH>` and inline JSON `--data <JSON>` (with `-` for stdin), keeping `--body <PATH>` as a hidden deprecated alias. The release note names only the monitors commands; it does not say whether the deprecated `alerts rules create` / `update` gained the same options
+- Source: https://vercel.com/docs/cli/alerts (fetched 2026-12-10)
 
 ## Related
 

@@ -8,6 +8,8 @@ Roll back production deployments to a previous deployment.
 vercel rollback
 vercel rollback [deployment-id-or-url]
 vercel rollback status [project]
+vercel rollback status
+vercel rollback status my-project
 vercel rollback status --timeout 30s
 vercel rollback https://example-app-6vd6bhoqt.vercel.app --timeout 5m
 ```
@@ -24,7 +26,7 @@ vercel rollback https://example-app-6vd6bhoqt.vercel.app --timeout 5m
 - To undo a rollback, use `vercel promote [deployment-id-or-url]`; this promotes the deployment to production and re-enables auto-assignment of production domains
 - `vercel rollback status [project]` shows status of pending rollbacks
 - Timeout does not cancel the actual rollback
-- Source: https://vercel.com/docs/cli/rollback (fetched 2026-11-14)
+- Source: https://vercel.com/docs/cli/rollback (fetched 2026-12-10)
 
 ## Related
 

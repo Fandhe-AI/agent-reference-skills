@@ -37,7 +37,10 @@ Options available across all Vercel CLI commands.
 - Set both `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID` in CI to skip linking; setting only one without `--project` makes commands that need a project (e.g. `vercel deploy`) exit with an error
 - `--scope` runs a command against a team without switching the current team (`vercel login` is the exception: it saves that team as current)
 - When running under an agent, non-interactive mode is the default
-- Source: https://vercel.com/docs/cli/global-options (fetched 2026-11-14)
+- Release notes (vercel@66.5.0): the CLI no longer prints the `Vercel CLI <version>` line on stderr when you pass `--non-interactive`, or when an AI agent runs the command with no terminal on stdin (the beta notice at the end of that line goes with it). Other runs still get the line, in a terminal and in CI. `--non-interactive=false` restores it. `vercel --version` always prints the line
+- Release notes (vercel@67.0.0 to 68.9.0): `--confirm-name <ID>` (with `--effects-digest <DIGEST>` for some commands) is the approval option that replaces `--yes` for destructive commands run by agents; see each command's page for the commands that changed
+- Source: https://vercel.com/docs/cli/global-options (fetched 2026-12-10)
+- Source: https://vercel.com/docs/cli/release-notes (fetched 2026-12-10)
 
 ## Related
 

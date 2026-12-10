@@ -23,6 +23,42 @@ vercel routes move "API Proxy" --position 3
 vercel routes export --output ts
 vercel routes list --type rewrite --query "api"
 vercel routes discard-staging
+vercel routes list --query "api"
+vercel routes list --production
+vercel routes list --expand
+vercel routes inspect "API Proxy"
+vercel routes inspect abc123
+vercel routes add
+vercel routes add "Old Blog" \
+  --src "/blog" --src-syntax equals \
+  --action redirect --dest "/articles" --status 301 --yes
+vercel routes add "CORS" \
+  --src "^/api/.*$" \
+  --set-response-header "Access-Control-Allow-Origin=*" \
+  --set-response-header "Access-Control-Allow-Methods=GET,POST,PUT,DELETE" --yes
+vercel routes add "Block Admin" \
+  --src "^/admin/.*$" \
+  --action set-status --status 403 --yes
+vercel routes add "Auth Required" \
+  --src "/protected/:path*" --src-syntax path-to-regexp \
+  --action redirect --dest "/login" --status 307 \
+  --missing "cookie:session" --yes
+vercel routes update "API Proxy"
+vercel routes update "API Proxy" --ai "Add a Cache-Control header set to no-store"
+vercel routes update "Old Route" --action redirect --dest "/new" --status 301
+vercel routes update "My Route" \
+  --set-response-header "Cache-Control=public, max-age=3600"
+vercel routes update "My Route" --clear-conditions --has "header:Authorization"
+vercel routes remove "Route A" "Route B"
+vercel routes move "Catch All" --first
+vercel routes move "API Proxy" --position after:route-id-123
+vercel routes move "API Proxy"
+vercel routes export
+vercel routes export "API Proxy"
+vercel routes export > routes.json
+vercel routes publish
+vercel routes restore version-id
+vercel routes discard-staging --yes
 ```
 
 ## Options / Props
@@ -105,7 +141,10 @@ vercel routes discard-staging
 - The earlier subcommand and flag names `edit`, `delete`, `reorder`, `diff`, `-s/--search`, `-f/--filter`, `--version-id`, `--count`, `--format`, `--disabled` are not in the current official page; it documents `update`, `remove`, `move`, `list --diff`, `-q/--query`, `--type`, `--routes-version`, `--limit`, `--output`, `--no-enable`
 - Condition types for `--has` / `--missing`: `header`, `cookie`, `query`, `host`
 - Can also define routes in source control via `vercel.json` or `vercel.ts`; `vercel routes export` outputs routes in those formats
-- Source: https://vercel.com/docs/cli/routes (fetched 2026-11-14)
+- Release notes (vercel@68.0.0): `vercel routes remove` and `vercel routes move` now take an approval that names each route by its ID, `--confirm-name <ID>`, in place of `--yes` (`remove` takes it once for each route). Agents can no longer stage these changes with `--yes`. Without `--confirm-name` they get `confirmation_required` (exit 2), with what would be staged in `data.effects` and the command to run once the user approves. People and scripts keep today's prompt, exit codes, JSON and piped answers, and `--yes` still works for them with a deprecation warning until the next major. The offer to promote a staged change to production is now only made in a terminal; without one, `vercel routes enable` and `vercel routes disable` stage the change and no longer exit 1 on the prompt they could not show.
+- Release notes (vercel@68.7.0): `vercel routes discard-staging` and `vercel routes restore` now take an approval that names the project, `--confirm-name <PROJECT>`, in place of `--yes`. Before they ask, they show how many staged changes are discarded, or which version replaces the live routing rules and how many changes that makes. Agents can no longer discard or restore with `--yes`. Without `--confirm-name` they get `confirmation_required` (exit 2), with the preview in `data.effects`, a digest in `data.effectsDigest`, and the command to run once the user approves, which also passes the new `--effects-digest`. If the staged changes, or the changes a restore makes or the live version it replaces, differ from the preview by then, the run fails with `effects_changed` (exit 1) and changes nothing. People and scripts keep today's exit codes and piped answers (without an approval in non-interactive mode it is still `confirmation_required` with exit 1, now naming `--confirm-name` instead of `--yes`; answering no still exits 0), and `--yes` still works for them with a deprecation warning on stderr until the next major. The prompts now read "Discard staged routing changes for project my-app?" and "Restore routing version <ID> for project my-app?". After a failed request the suggested retry is `routes discard-staging` or `routes restore <ID>` with the full version ID, without `--yes`; `routes restore` refuses a version whose ID is not safe to put in a command (exit 1). After a person answers yes, both commands read the routing rules again and, if someone staged or published in the meantime, change nothing and exit 1.
+- Source: https://vercel.com/docs/cli/routes (fetched 2026-12-10)
+- Source: https://vercel.com/docs/cli/release-notes (fetched 2026-12-10)
 
 ## Related
 

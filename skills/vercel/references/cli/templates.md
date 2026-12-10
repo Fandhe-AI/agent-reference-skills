@@ -24,6 +24,34 @@ vercel templates deploy eve-memory-agent \
   --scope your-team --config eve-inputs.json --yes
 ```
 
+The `eve-inputs.json` config used above (names the Eve project `my-eve-agent` and reuses a private Blob store and an authorized connector):
+
+```json
+{
+  "projects": {
+    "eve-memory-agent": { "name": "my-eve-agent" }
+  },
+  "blobs": {
+    "stores-0": { "existingId": "store_your_private_blob" }
+  },
+  "connectors": {
+    "connect-0": { "id": "scl_your_authorized_connector" }
+  }
+}
+```
+
+Reconcile an unconfirmed connector creation, only after verifying that nothing was created (`startedAt` comes from the error):
+
+```json
+{
+  "reconcile": {
+    "operation": "connect-create:connect-0",
+    "nothingCreated": true,
+    "startedAt": 1794200000000
+  }
+}
+```
+
 ## Options / Props
 
 ### deploy
@@ -66,8 +94,9 @@ vercel templates deploy eve-memory-agent \
 - Install required Marketplace integrations and accept their terms before deploying; `--yes` doesn't accept legal terms or authorize provider access.
 - Unattended runs need an existing authorized connector. `--json` results: search returns `templates` and `pagination`, inspect returns `template`, deploy returns `outcome`, `runId`, `repository`, `target`, `deployments`; failures return a JSON error on stderr.
 - Resume: progress is saved in the global configuration directory without secrets; completed steps are skipped and created resources preserved. Keep repository, resource, and plan choices unchanged. For timed-out requests, add a `reconcile` entry (`operation` plus `receipt` with `id`, or `sha` for a repository copy) to the original config; for an unconfirmed connector creation use `nothingCreated` with `startedAt` only after verifying nothing was created. Don't retry an uncertain creation as a new run.
+- With `--public` the repository is public. Deployment URLs are labeled Production for a new run, or Preview when resuming an earlier run that deploys to Preview. Blob stores for templates that need them are created before building; the default Blob region is `iad1`. Templates such as Eve use Connect triggers, which the CLI configures for the new project's production deployment; for a service that needs browser authorization, finish setup in the browser window the CLI opens. Unattended runs cannot retry connector setup: resume interactively or supply the connector ID in `receipt`.
 - Monorepo templates create a project per root directory. Microfrontend project names must match application keys in `microfrontends.json` / `microfrontends.jsonc`. Search can return non-deployable template kinds (firewall or routing rules).
-- Source: https://vercel.com/docs/cli/templates (fetched 2026-11-14)
+- Source: https://vercel.com/docs/cli/templates (fetched 2026-12-10)
 
 ## Related
 

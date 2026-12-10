@@ -32,6 +32,10 @@ vercel tokens create "Preview deploy bot" --project prj_abc123
 
 CI/CD 環境では発行したトークンを `VERCEL_TOKEN` に設定して使用する（`auth.md` 参照）。
 
+## 発行先チームの選択
+
+`vercel tokens create` は実行が選ぶチーム向けのトークンを発行する（Full Account トークンではない。リリースノート vercel@67.0.0）。チームは `--scope`（または `vercel.json` の `scope`）、`VERCEL_ORG_ID`、リンク済みプロジェクト、保存済みログインのチームの順で決まる。チームが決まらない実行は従来どおり Full Account トークンを発行する。AI エージェントなどプロンプトできない実行で `--project` なしの場合、チームを決められないと `--scope` を求めて停止する。
+
 ## トークンの失効
 
 > **警告**: 失効させたトークンは即座に使用不能になり元に戻せない。事前に `vercel tokens list` で ID を確認する。
