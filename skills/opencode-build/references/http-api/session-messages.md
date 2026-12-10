@@ -402,7 +402,7 @@ Request body (`application/json`, required):
 
 ## Notes
 
-- `experimental.session.skill`, `experimental.session.wait` and `experimental.session.log` live under `/api/experimental/` and are described as experimental; see `experimental.md`.
+- `experimental.session.skill`, `experimental.session.wait`, `experimental.session.log`, `experimental.session.contextUsage` and `experimental.session.contextRaw` live under `/api/experimental/` and are described as experimental; see `experimental.md`.
 - `$ref` schema names are defined under `components.schemas` of the OpenAPI document and are not expanded here.
 - OpenCode skills (`experimental.session.skill`) are distinct from Claude Code Agent Skills (anthropic-claude-code-extend) and Codex skills (openai-codex). Slash commands here are OpenCode commands, distinct from Claude Code commands (anthropic-claude-code-extend).
 
