@@ -431,7 +431,7 @@ Authorization: Bearer ACCESS_TOKEN
 | `all` | query | boolean | no | Whether to list all datasets, including hidden ones |
 | `filter` | query | string | no | An expression for filtering the results of the request by label. The syntax is `labels.<name>[:<value>]`. Multiple filters can be AND-ed together by connecting with a space. Example: `labels.department:receiving labels.active`. See Filtering datasets using labels (https://cloud.google.com/bigquery/docs/filtering-labels#filtering_datasets_using_labels) for details. |
 | `maxResults` | query | integer (uint32) | no | The maximum number of results to return in a single response page. Leverage the page tokens to iterate through the entire collection. |
-| `pageToken` | query | string | no | Page token, returned by a previous call, to request the next page of results In the REST JSON response the field is `nextPageToken` (`DatasetList`); pass its value as `pageToken`. |
+| `pageToken` | query | string | no | Page token, returned by a previous call, to request the next page of results. In the REST JSON response the field is `nextPageToken` (`DatasetList`); pass its value as `pageToken`. |
 
 ### `bigquery.datasets.patch` parameters
 
@@ -545,7 +545,7 @@ Authorization: Bearer ACCESS_TOKEN
 | `projectId` | path | string | yes | Required. Project ID of the models to list. |
 | `datasetId` | path | string | yes | Required. Dataset ID of the models to list. |
 | `maxResults` | query | integer (uint32) | no | The maximum number of results to return in a single response page. Leverage the page tokens to iterate through the entire collection. |
-| `pageToken` | query | string | no | Page token, returned by a previous call to request the next page of results In the REST JSON response the field is `nextPageToken` (`ListModelsResponse`); pass its value as `pageToken`. |
+| `pageToken` | query | string | no | Page token, returned by a previous call to request the next page of results. In the REST JSON response the field is `nextPageToken` (`ListModelsResponse`); pass its value as `pageToken`. |
 
 ### `bigquery.models.patch` parameters
 
@@ -606,7 +606,7 @@ Authorization: Bearer ACCESS_TOKEN
 | `datasetId` | path | string | yes | Required. Dataset ID of the routines to list |
 | `filter` | query | string | no | If set, then only the Routines matching this filter are returned. The supported format is `routineType:{RoutineType}`, where `{RoutineType}` is a RoutineType enum. For example: `routineType:SCALAR_FUNCTION`. |
 | `maxResults` | query | integer (uint32) | no | The maximum number of results to return in a single response page. Leverage the page tokens to iterate through the entire collection. |
-| `pageToken` | query | string | no | Page token, returned by a previous call, to request the next page of results In the REST JSON response the field is `nextPageToken` (`ListRoutinesResponse`); pass its value as `pageToken`. |
+| `pageToken` | query | string | no | Page token, returned by a previous call, to request the next page of results. In the REST JSON response the field is `nextPageToken` (`ListRoutinesResponse`); pass its value as `pageToken`. |
 | `readMask` | query | string (google-fieldmask) | no | If set, then only the Routine fields in the field mask, as well as project_id, dataset_id and routine_id, are returned in the response. If unset, then the following Routine fields are returned: etag, project_id, dataset_id, routine_id, routine_type, creation_time, last_modified_time, and language. |
 
 ### `bigquery.routines.setIamPolicy` parameters
@@ -755,7 +755,7 @@ Authorization: Bearer ACCESS_TOKEN
 | `projectId` | path | string | yes | Required. Project ID of the tables to list |
 | `datasetId` | path | string | yes | Required. Dataset ID of the tables to list |
 | `maxResults` | query | integer (uint32) | no | The maximum number of results to return in a single response page. Leverage the page tokens to iterate through the entire collection. |
-| `pageToken` | query | string | no | Page token, returned by a previous call, to request the next page of results In the REST JSON response the field is `nextPageToken` (`TableList`); pass its value as `pageToken`. |
+| `pageToken` | query | string | no | Page token, returned by a previous call, to request the next page of results. In the REST JSON response the field is `nextPageToken` (`TableList`); pass its value as `pageToken`. |
 
 ### `bigquery.tables.patch` parameters
 
