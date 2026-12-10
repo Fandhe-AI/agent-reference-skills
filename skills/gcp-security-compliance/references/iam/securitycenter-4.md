@@ -6,7 +6,7 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions/securitycenter
 
 ## Signature / Usage
 
-Predefined roles of `securitycenter` (role ID, description, included permissions) and, for each permission, the roles that contain it.
+For each permission of `securitycenter`, the roles that contain it (continued index). Role IDs, descriptions and included permissions are on [securitycenter-1.md](./securitycenter-1.md).
 
 ### Example: inspect a role that contains these permissions
 

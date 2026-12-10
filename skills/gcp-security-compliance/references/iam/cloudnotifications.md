@@ -6,7 +6,7 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions/cloudnotificati
 
 ## Signature / Usage
 
-Predefined roles of `cloudnotifications` (role ID, description, included permissions) and, for each permission of this service, the roles that contain it. The permissions table covers only the permissions the official page lists for this service (the `cloudnotifications.*` namespace).
+For each permission of `cloudnotifications`, the roles that contain it. This page has no per-role definitions; the official page lists only the permissions. The permissions table covers only the permissions the official page lists for this service (the `cloudnotifications.*` namespace).
 
 ### Example: inspect a role that contains these permissions
 
