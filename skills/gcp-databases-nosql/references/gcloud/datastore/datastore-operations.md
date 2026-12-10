@@ -353,9 +353,9 @@ SYNOPSIS
 
 | Command | Argument | Help section | Description |
 | --- | --- | --- | --- |
-| `gcloud datastore operations cancel` | `NAME` | POSITIONAL ARGUMENTS | The unique name of the Operation to cancel, formatted as either the full or relative resource path: |
-| `gcloud datastore operations delete` | `NAME` | POSITIONAL ARGUMENTS | The unique name of the Operation to delete, formatted as either the full or relative resource path: |
-| `gcloud datastore operations describe` | `NAME` | POSITIONAL ARGUMENTS | The unique name of the Operation to retrieve, formatted as either the full or relative resource path: |
+| `gcloud datastore operations cancel` | `NAME` | POSITIONAL ARGUMENTS | The unique name of the Operation to cancel, formatted as either the full or relative resource path. |
+| `gcloud datastore operations delete` | `NAME` | POSITIONAL ARGUMENTS | The unique name of the Operation to delete, formatted as either the full or relative resource path. |
+| `gcloud datastore operations describe` | `NAME` | POSITIONAL ARGUMENTS | The unique name of the Operation to retrieve, formatted as either the full or relative resource path. |
 | `gcloud datastore operations list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
 | `gcloud datastore operations list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. Default: 100. |
 | `gcloud datastore operations list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. Default: 100. |
