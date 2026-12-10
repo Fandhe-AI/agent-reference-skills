@@ -74,12 +74,15 @@ All data in S3 tables including S3 Storage Lens metrics are encrypted with SSE-S
 
 ### Service-linked role for S3 Storage Lens
 
-S3 Storage Lens uses a service-linked role to write metrics to S3 Tables. This role is automatically created when you enable S3 Tables export for the first time in your account. The service-linked role has the following permissions:
-- `s3tables:CreateTable` - To create tables in the `aws-s3` table bucket
-- `s3tables:PutTableData` - To write metrics data to tables
-- `s3tables:GetTable` - To retrieve table metadata
+Corrected from the official docs: the S3 Storage Lens service-linked role AWSServiceRoleForS3StorageLens is used for AWS Organizations access only, not for writing to S3 Tables.
 
-You don't need to manually create or manage this service-linked role. For more information about service-linked roles, see [Using service-linked roles](https://docs.aws.amazon.com/IAM/latest/UserGuide/using-service-linked-roles.html) in the *IAM User Guide*.
+The S3 Storage Lens service-linked role AWSServiceRoleForS3StorageLens is created when you create a dashboard configuration and grants S3 Storage Lens access to AWS Organizations resources on your behalf. Its permissions are the following `organizations:*` actions only (see "Enabling trusted access for S3 Storage Lens" below):
+- `organizations:DescribeOrganization`
+- `organizations:ListAccounts`
+- `organizations:ListAWSServiceAccessForOrganization`
+- `organizations:ListDelegatedAdministrators`
+
+The service-linked role does not grant `s3tables:*` permissions. Writing metrics to the `aws-s3` table bucket is permitted separately, by the table bucket resource policy that allows the `systemtables.s3.amazonaws.com` service principal (see the policy above and `s3tables:PutTableBucketPolicy`). For more information about service-linked roles, see [Using service-linked roles](https://docs.aws.amazon.com/IAM/latest/UserGuide/using-service-linked-roles.html) in the *IAM User Guide*.
 
 ### Best practices for permissions
 
@@ -174,6 +177,7 @@ When an account is deregistered as a delegated administrator, the account loses 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage_lens_with_organizations_deregistering_delegated_admins.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage_lens_with_organizations_deregistering_delegated_admins.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29): merged as "Deregistering a delegated administrator for S3 Storage Lens" (decision 2026-12-02).
 - The source marks user input placeholders with `{{...}}`; they are kept verbatim.
 - The source's "Next steps" link list is omitted.
+- Corrected from the official docs: the source's "Service-linked role for S3 Storage Lens" section says the role writes metrics to S3 Tables with `s3tables:CreateTable` / `s3tables:PutTableData` / `s3tables:GetTable`. The service-linked role page (https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-service-linked-roles.html, retrieved 2026-12-02) states that AWSServiceRoleForS3StorageLens only allows AWS Organizations access (`organizations:DescribeOrganization`, `ListAccounts`, `ListAWSServiceAccessForOrganization`, `ListDelegatedAdministrators`), so the section was rewritten to match.
 
 ## Related
 
