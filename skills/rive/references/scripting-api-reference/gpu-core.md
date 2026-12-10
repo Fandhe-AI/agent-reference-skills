@@ -44,6 +44,7 @@ end
 
 - MSAA workflows require manually creating `GPUTexture` objects with a matching sample count and using the `GPUCanvas`'s `colorView()` as the resolve target.
 - This scripting-internal GPU surface is unrelated to platform GPU APIs in `apple-graphics` / `nvidia-cuda` / `windows-graphics-media`.
+- Source: https://rive.app/docs/scripting/api-reference/gpu/gpu-pipeline.md, https://rive.app/docs/scripting/api-reference/gpu/gpu-features.md, https://rive.app/docs/scripting/api-reference/gpu/gpu-canvas.md, https://rive.app/docs/scripting/api-reference/gpu/canvas.md, https://rive.app/docs/scripting/api-reference/gpu/shader.md, https://rive.app/docs/scripting/api-reference/gpu/gpu-render-pass.md (fetched 2026-12-10; the `GPUPipeline` and `GPUFeatures` rows were re-checked on that date, other rows not re-fetched)
 
 ## Related
 
