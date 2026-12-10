@@ -55,9 +55,11 @@ Exported modules: `@storybook/nextjs/export-mocks` (`getPackageAliases({ useESM?
 
 ## Notes
 
-- Requirements: Next.js ≥ 14.1, Webpack 5.
+- Deprecated: `@storybook/nextjs` will be removed in Storybook 12. Migrate to `@storybook/nextjs-vite` (`storybook upgrade` offers the automigration, or `npx storybook automigrate nextjs-to-nextjs-vite`).
+- Requirements: Next.js ≥ 15, Webpack ≥ 5.101. In Storybook 11, importing a Node.js built-in (`path`, `url`) from a story or component makes `storybook build` fail with `Module not found`: remove the import or add a polyfill in `webpackFinal`.
+- Component documentation (Storybook 11): server-side docgen is the default (`react-component-meta`; no docgen configuration or extra packages needed). Builder-side `react-docgen` and `react-docgen-typescript` are deprecated and will be removed in Storybook 12; to use them set `features.docgenServer: false`, set `typescript.reactDocgen` (default `'react-docgen'`), and install the packages for that mode: `react-docgen`, or `@storybook/react-docgen-typescript-plugin@1.0.6--canary.9.0c3f3b7.0` (this exact version; its `latest` tag is older) and `react-docgen-typescript`. A missing package stops Storybook with the install command; `typescript.reactDocgen: false` runs without docgen. TypeScript 7.0 projects cannot use server-side docgen (7.1+ can).
 - The docs recommend `@storybook/nextjs-vite` for most projects. Use this framework only for incompatible custom Webpack/Babel configuration or Webpack-only features. The `create` command prompts you to choose between the two.
-- For local fonts (`next/font/local`) you must map the fonts directory via `staticDirs` (`from` relative to `.storybook`, `to` relative to Storybook's execution context). `next/font/google` works out of the box. `fallback` / `adjustFontFallback` are unsupported; `preload` / `display` are ignored.
+- For local fonts (`next/font/local`) you must map the fonts directory via `staticDirs` (`from` relative to `.storybook`, `to` relative to Storybook's execution context). `next/font/google` works out of the box. `fallback` / `adjustFontFallback` are unsupported; `preload` is ignored; `display` is respected (defaulting to `swap`) and `optional` is loaded as `block`.
 - Custom Webpack modifications go in `webpackFinal` in `.storybook/main.js|ts` (docs show SVGR as an example).
 - Router and navigation are stubbed; interactions log to the Actions panel. Use `next/router` in `pages` only and `next/navigation` in `app` only.
 - RSC support is experimental via `features: { experimentalRSC: true }`.
@@ -65,7 +67,7 @@ Exported modules: `@storybook/nextjs/export-mocks` (`getPackageAliases({ useESM?
 - Manual install: install the framework, change `framework` in `.storybook/main.js|ts`, and remove Next.js integration plugins that are no longer necessary.
 - Pages fetching data in server components can break the Webpack build; extract the pure component, or polyfill in `webpackFinal`.
 - Migrating to Vite: see the `nextjs-vite` page (`npx storybook automigrate nextjs-to-nextjs-vite`).
-- Source: https://storybook.js.org/docs/get-started/frameworks/nextjs (Storybook v10.6.2 docs)
+- Source: https://storybook.js.org/docs/get-started/frameworks/nextjs (Storybook v11.0.3 docs)
 
 ## Related
 

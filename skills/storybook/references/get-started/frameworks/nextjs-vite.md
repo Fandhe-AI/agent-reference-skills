@@ -60,9 +60,10 @@ Exported mock modules: `@storybook/nextjs-vite/cache.mock`, `@storybook/nextjs-v
 
 ## Notes
 
-- Requirements: Next.js ≥ 14.1, Vite ≥ 5.
+- Requirements: Next.js ≥ 15, Vite ≥ 5.
+- Component documentation (Storybook 11): server-side docgen is the default (`react-component-meta`; no docgen configuration or extra packages needed). Builder-side `react-docgen` and `react-docgen-typescript` are deprecated and will be removed in Storybook 12; to use them set `features.docgenServer: false`, set `typescript.reactDocgen` (default `'react-docgen'`), and install the packages for that mode: `react-docgen`, or `@joshwooding/vite-plugin-react-docgen-typescript@^0.7.0` and `react-docgen-typescript`. A missing package stops Storybook with the install command; `typescript.reactDocgen: false` runs without docgen. TypeScript 7.0 projects cannot use server-side docgen (7.1+ can).
 - Storybook auto-selects `nextjs-vite` unless the project has custom Webpack or Babel configuration, in which case it asks which framework to install. Choose `@storybook/nextjs` (Webpack 5) to keep existing Webpack/Babel setup.
-- Supported: `next/image` (local and remote), `next/font/google` and `next/font/local` (no `staticDirs` mapping needed with this framework; `fallback` / `adjustFontFallback` unsupported, `preload` / `display` ignored), stubbed `next/router` and `next/navigation` (interactions logged to the Actions panel), `next/head`, Sass/CSS Modules/styled-jsx/Tailwind/PostCSS, absolute imports, module aliases, subpath imports, runtime config (`publicRuntimeConfig` only), TypeScript `baseUrl`/`paths`.
+- Supported: `next/image` (local and remote), `next/font/google` and `next/font/local` (no `staticDirs` mapping needed with this framework; `fallback` / `adjustFontFallback` unsupported, `preload` ignored; `display` is respected, defaulting to `swap`, and `optional` is loaded as `block`), stubbed `next/router` and `next/navigation` (interactions logged to the Actions panel), `next/head`, Sass/CSS Modules/styled-jsx/Tailwind/PostCSS, absolute imports, module aliases, subpath imports, runtime config (`publicRuntimeConfig` only), TypeScript `baseUrl`/`paths`.
 - Use `next/router` only in the `pages` directory and `next/navigation` only in the `app` directory.
 - Absolute imports cannot be mocked in stories/tests.
 - React Server Components are experimental; enable with `features: { experimentalRSC: true }` in `.storybook/main.js|ts`. The story is wrapped in Suspense; opt out per level with the `react.rsc` parameter. Server Actions are not yet supported.
@@ -70,7 +71,7 @@ Exported mock modules: `@storybook/nextjs-vite/cache.mock`, `@storybook/nextjs-v
 - Migrating from `@storybook/nextjs`: `npx storybook automigrate nextjs-to-nextjs-vite` (updates `package.json`, `.storybook/main.js|ts`, and import statements).
 - Pages that fetch data in server components can crash the Vite build; extract the pure component into a separate file and import that in stories.
 - Static image imports return an object (`src`, `height`, `width`, `blurDataURL`), as in Next.js. If you see the avif / `sharp` error, install `sharp`.
-- Source: https://storybook.js.org/docs/get-started/frameworks/nextjs-vite (Storybook v10.6.2 docs)
+- Source: https://storybook.js.org/docs/get-started/frameworks/nextjs-vite (Storybook v11.0.3 docs)
 
 ## Related
 

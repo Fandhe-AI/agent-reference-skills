@@ -60,12 +60,12 @@ Components from `storybook/internal/components` and UI primitives (source paths 
 | Scroll Area | `core/src/components/components/ScrollArea/ScrollArea.tsx` | Component |
 | Space (`Spaced`) | `core/src/components/components/spaced/Spaced.tsx` | Component |
 | Syntax Highlighter | `core/src/components/components/syntaxhighlighter/syntaxhighlighter.tsx` | Component |
-| Tabs | `core/src/components/components/tabs/tabs.tsx` | Component |
+| TabsView | `core/src/components/components/Tabs/TabsView.tsx` | Component |
 | ToolBar | `core/src/components/components/bar/bar.tsx` | Component |
 | ToolTip | `core/src/components/components/tooltip/Tooltip.tsx` | Component |
 | Zoom | `core/src/components/components/Zoom/Zoom.tsx` | Component |
 | Color Palette | `addons/docs/src/blocks/components/ColorPalette.tsx` | UI primitive (see Notes) |
-| Icon | `core/src/components/components/icon/icon.tsx` | UI primitive |
+| Icon | `@storybook/icons` package (https://github.com/storybookjs/icons; stories at https://storybook.js.org/icons/) | UI primitive |
 | Typography | `core/src/components/components/typography` | UI primitive |
 
 ## Notes
@@ -75,7 +75,7 @@ Components from `storybook/internal/components` and UI primitives (source paths 
 - The Color Palette from `@storybook/addon-docs/blocks` is a high-level abstraction of the `storybook/theming` module.
 - `npm link` does not work for packaged addons; list the addon as a local dependency, for example `"@storybook/addon-controls": "file:///home/username/myrepo"`, then run `yarn` or `npm install`.
 - HMR: standalone addons use the `start` watch script shown under Signature / Usage; local addons built on an existing Storybook installation get HMR out of the box.
-- Source: https://storybook.js.org/docs/addons/addon-knowledge-base (Storybook v10.6.2).
+- Source: https://storybook.js.org/docs/addons/addon-knowledge-base (Storybook v11.0.3).
 
 ## Related
 

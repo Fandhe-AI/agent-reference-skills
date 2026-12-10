@@ -4,7 +4,7 @@ Provides an interactive panel to adjust component args in real time without modi
 
 ## Overview
 
-Controls auto-generates UI inputs from component prop types (via `react-docgen` or similar). Each control can be customized through `argTypes`. Changes in the panel update the story immediately.
+Controls auto-generates UI inputs from component prop types (in Storybook 11, by server-side docgen, which reads TypeScript types: `react-component-meta` for React, `vue-component-meta` for Vue 3, `angular-component-meta` for Angular, `svelte2tsx` for Svelte, and Custom Elements Manifest data for Web Components; Solid uses `solid-component-meta`; the former builder docgen is deprecated). Each control can be customized through `argTypes`. Changes in the panel update the story immediately.
 
 ## Configuration
 
@@ -107,6 +107,8 @@ argTypes: {
 - Non-primitive values lose URL serialization; use `mapping` or a `render` function to convert them.
 - The `date` control converts values to UNIX timestamps; manual conversion to a `Date` object is required in the story.
 - With `inline: false` on docs stories, controls do not update the documentation preview.
+- Storybook 11 docs: the "save as new story" ➕ sidebar button text was removed from this page; `argTypes` no longer document a `defaultValue` (`argTypes.<name>.defaultValue` was removed; the `argtypes-default-value` automigration deletes it). For Solid, docgen is enabled by default and can be disabled with `framework.options.docgen: false`.
+- Source: https://storybook.js.org/docs/essentials/controls (Storybook v11.0.3).
 
 ## Related
 

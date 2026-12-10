@@ -33,7 +33,7 @@ npx storybook@latest add @chromatic-com/storybook
 ## パッケージマネージャーを指定してアドオンをインストール
 
 ```sh
-storybook add @storybook/addon-essentials --package-manager pnpm
+storybook add @storybook/addon-a11y --package-manager pnpm
 ```
 
 ## ポストインストール設定をスキップ

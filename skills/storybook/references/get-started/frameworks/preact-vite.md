@@ -29,9 +29,9 @@ export default config;
 
 ## Notes
 
-- Requirements: Preact 8.x or 10.x, Vite ≥ 5.
+- Requirements: Preact ^10.9.0 or ≥ 11.0.0-0 (Preact 8 is no longer supported), Vite ≥ 5.
 - Install into an existing project with `npm create storybook@latest`.
-- Source: https://storybook.js.org/docs/get-started/frameworks/preact-vite (Storybook v10.6.2 docs)
+- Source: https://storybook.js.org/docs/get-started/frameworks/preact-vite (Storybook v11.0.3 docs)
 
 ## Related
 

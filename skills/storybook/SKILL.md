@@ -1,10 +1,11 @@
 ---
 name: storybook
 description: >
-  Storybook (UI カタログ) リファレンス。story, CSF (Component Story Format), CSF Next (CSF Factories),
-  args, argTypes, decorators, play function, interaction tests, autodocs, main.ts / preview.ts,
-  アドオン (a11y, controls, viewport, themes), Vitest addon, test-runner,
-  Storybook MCP server, components manifest, アドオン作成, upgrade / migration。
+  Storybook 11 (UI カタログ) リファレンス。story, CSF 4 (旧 CSF Next / CSF Factories), args, argTypes,
+  decorators, play function, interaction tests, autodocs, main.ts / preview.ts, docgenServer,
+  アドオン (a11y, controls, viewport, themes), Vitest addon, test-runner (10.x のみ),
+  agent skills, storybook skills / tools CLI, MCP server, components manifest,
+  アドオン作成, upgrade / migration (10 → 11)。
 user-invocable: false
 ---
 
@@ -13,7 +14,9 @@ user-invocable: false
 Storybook 公式ドキュメントを網羅した API リファレンススキル。
 ユーザーのタスクに応じて適切な README.md を読み、そこから個別ファイルへ辿ること。
 
-対象: Storybook 10.6.7 (出典: storybookjs/storybook タグ v10.6.7 の docs/、取得日 2026-11-14)。10.6.2 → 10.6.7 の docs/ 差分は 3 ファイルのみ（security・vitest-addon の FAQ・contribute/framework）で、他ページは 10.6.2 から変更なしを確認済みのため各ページの Source は v10.6.2 のまま。
+対象: Storybook 11.0.3 (出典: storybookjs/storybook タグ v11.0.3 の docs/、取得日 2026-12-10)。10.6.7 → 11.0.3 の docs/ 差分があるページは v11.0.3 に更新済み。差分が無いページ（addons の introduction / install-addons / configure-addons / writing-presets / integration-catalog、sharing/*（スニペットの pnpm フラグ等のみ変更）、essentials の controls 以外、get-started/browse-stories 等）は 11.0.3 でも docs 本文が同一であることを `diff -rq` で確認済みのため、各ページの Source は v10.6.2 のまま。
+
+版差の読み方: Storybook 11 の docs は CSF 4 (`preview.meta()` / `meta.story()` / `definePreview` / `defineMain`) を主表記とし、CSF 3 は将来削除予定。references の一部のコード例は CSF 3 / `Preview` 型の形のままで、動作はするが主表記ではない。`@storybook/test-runner` は 11 で削除（`references/writing-tests/test-runner.md` は 10.x 参考）。`features.experimentalDocgenServer` は `docgenServer`（既定で有効）に改名、`features.changeDetection` / `experimentalReview` は削除（常時有効）。`storybook ai setup` は `storybook skills setup` に改名。移行は `references/releases/migration-guide.md`（10 → 11）と `migration-guide-from-older-version.md`（9 → 10.6、8 → 9.1 を保持）。
 
 ## ディレクトリ構成
 
@@ -48,6 +51,9 @@ skills/storybook/
       README.md
       args.md
       build-pages.md
+      csf.md
+      csf-api.md
+      csf-upgrade.md
       decorators.md
       loaders.md
       mocking-modules.md
@@ -68,7 +74,7 @@ skills/storybook/
       snapshot-testing.md
       stories-in-end-to-end-tests.md
       test-coverage.md
-      test-runner.md
+      test-runner.md   # 11 で削除 (10.x 参考ページ)
       vitest-addon.md
       vitest-addon-migration-guide.md
       visual-testing.md
@@ -122,8 +128,6 @@ skills/storybook/
       README.md
       arg-types.md
       cli-options.md
-      csf.md
-      csf-next.md
       new-frameworks.md
       parameters.md
       main-config/
@@ -147,6 +151,7 @@ skills/storybook/
         security.md
         static-dirs.md
         stories.md
+        story-sorts.md
         swc.md
         tags.md
         typescript.md
@@ -179,14 +184,19 @@ skills/storybook/
         vitest.md
     ai/
       README.md
-      agentic-review.md
-      agentic-setup.md
+      agents-md.md
       best-practices.md
+      connect.md
       manifests.md
       mcp-server.md
-      mcp-server-api.md
-      mcp-sharing.md
+      mcp-server-api.md   # 10.x のみ
       overview.md
+      published-storybook.md
+      skill-component-docs.md
+      skill-setup.md
+      skill-test-stories.md
+      skill-ui-review.md
+      skill-write-stories.md
     addons/
       README.md
       addon-knowledge-base.md
@@ -240,20 +250,20 @@ skills/storybook/
 | タスク | カテゴリ | 参照 README |
 |--------|---------|------------|
 | インストール、セットアップ、フレームワーク選択、ストーリーとは何か | get-started | [references/get-started/README.md](references/get-started/README.md) |
-| Args、Decorators、Play function、Loaders、Tags、Mocking、TypeScript | writing-stories | [references/writing-stories/README.md](references/writing-stories/README.md) |
-| Interaction テスト、A11y テスト、Visual テスト、Vitest addon (移行含む)、test-runner、E2E でのストーリー利用、CI、テストカバレッジ | writing-tests | [references/writing-tests/README.md](references/writing-tests/README.md) |
+| CSF 4 (Component Story Format)、CSF 3 → 4 アップグレード、Args、Decorators、Play function、Loaders、Tags、Mocking、TypeScript | writing-stories | [references/writing-stories/README.md](references/writing-stories/README.md) |
+| Interaction テスト、A11y テスト、Visual テスト、Vitest addon (移行含む)、test-runner (11 で削除、10.x 参考)、E2E でのストーリー利用、CI、テストカバレッジ | writing-tests | [references/writing-tests/README.md](references/writing-tests/README.md) |
 | Autodocs、MDX、Doc Blocks、ドキュメントビルド、Code Panel | writing-docs | [references/writing-docs/README.md](references/writing-docs/README.md) |
 | Actions、Controls、Viewport、Backgrounds、Toolbars、Highlight | essentials | [references/essentials/README.md](references/essentials/README.md) |
 | CSS、TypeScript、Theming、Telemetry、環境変数、サイドバー、アドオン登録、コンパイラー、変更検出 (change detection)、ESLint plugin、フレームワーク別機能対応表 | configure | [references/configure/README.md](references/configure/README.md) |
 | Vite、Webpack、Builder API | builders | [references/builders/README.md](references/builders/README.md) |
 | Storybook の公開・共有、デザインツール連携、Composition、埋め込み | sharing | [references/sharing/README.md](references/sharing/README.md) |
-| CSF、CSF Next (CSF Factories)、ArgTypes、Parameters、CLI オプション、新フレームワーク追加 | api | [references/api/README.md](references/api/README.md) |
-| main.js / main.ts の framework、stories、addons、features、babel、security 等の設定 | api/main-config | [references/api/main-config/README.md](references/api/main-config/README.md) |
+| ArgTypes、Parameters、CLI オプション (`skills` / `tools` を含む)、新フレームワーク追加 (CSF 本体は writing-stories) | api | [references/api/README.md](references/api/README.md) |
+| main.js / main.ts の framework、stories、storySorts (story-sorts)、addons、features (docgenServer 等)、babel、security 等の設定 | api/main-config | [references/api/main-config/README.md](references/api/main-config/README.md) |
 | Canvas、Source、Meta、Controls 等の Doc Block コンポーネント | api/doc-blocks | [references/api/doc-blocks/README.md](references/api/doc-blocks/README.md) |
 | Vitest・Jest での Portable Stories (Playwright 版は 10.6.0 で削除済み) | api/portable-stories | [references/api/portable-stories/README.md](references/api/portable-stories/README.md) |
-| Storybook MCP server (@storybook/addon-mcp)、components manifest、agentic setup / review | ai | [references/ai/README.md](references/ai/README.md) |
+| エージェント連携 (skills: setup / component-docs / write-stories / test-stories / ui-review)、AGENTS.md、Storybook MCP server (@storybook/addon-mcp)、components manifest、公開 Storybook の MCP | ai | [references/ai/README.md](references/ai/README.md) |
 | アドオンのインストール・設定・自作、presets、Addon API | addons | [references/addons/README.md](references/addons/README.md) |
-| アップグレード、移行ガイド (8→9、9→10、10.x)、feature lifecycle | releases | [references/releases/README.md](references/releases/README.md) |
+| アップグレード、移行ガイド (10→11、9→10、8→9)、feature lifecycle | releases | [references/releases/README.md](references/releases/README.md) |
 | フレームワーク別セットアップ (Next.js / TanStack React / Angular Vite / Vue / SvelteKit 等) | get-started/frameworks | [references/get-started/frameworks/README.md](references/get-started/frameworks/README.md) |
 | 典型的な使い方・実装例を知りたい | samples | [samples/README.md](samples/README.md) |
 | インストール・CLI コマンド・ビルド・テスト実行・アップグレードを知りたい | scripts | [scripts/README.md](scripts/README.md) |
