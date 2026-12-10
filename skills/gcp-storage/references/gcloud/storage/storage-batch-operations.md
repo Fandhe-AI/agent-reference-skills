@@ -247,6 +247,13 @@ NOTES
         $ gcloud alpha storage batch-operations jobs cancel
 ```
 
+Adapted (not in the official docs): runnable form of the example(s) above: the examples pass `BATCH_JOB_ID --location=us-central1`, but this command has no `--location` flag, so the fully specified name is used (see Notes).
+
+```bash
+gcloud storage batch-operations jobs cancel \
+    projects/PROJECT_ID/locations/us-central1/jobs/BATCH_JOB_ID
+```
+
 ### gcloud storage batch-operations jobs create
 
 Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`BATCH_JOB_ID`, `DATASET_CONFIG_ID`), also in its description; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
@@ -285,7 +292,7 @@ DESCRIPTION
     deletion, updating metadata, and more on objects in a serverless manner.
 
 EXAMPLES
-    The following example command creates a batch job, named my-dry-run, that
+    The following example command creates a batch job, named BATCH_JOB_ID, that
     performs a dry run of object deletion on bucket my-bucket for objects
     specified in the manifest file gs://my-bucket/manifest.csv:
 
@@ -672,35 +679,39 @@ grants:
 remove_entities:
 - allUsers
 EOF
-gcloud storage batch-operations jobs create my-job \
+gcloud storage batch-operations jobs create BATCH_JOB_ID \
     --bucket=my-bucket \
     --included-object-prefixes=prefix1 \
-    --set-object-acls-from-file=acl-updates.yaml
+    --set-object-acls-from-file=acl-updates.yaml \
+    --project=PROJECT_ID
 ```
 
 Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined and the corrections listed in Notes are applied.
 
 ```bash
-gcloud storage batch-operations jobs create my-job \
+gcloud storage batch-operations jobs create BATCH_JOB_ID \
     --bucket=my-bucket \
     --included-object-prefixes=prefix1,prefix2 \
-    --put-metadata=Content-Disposition=inline,Content-Language=en,Retain-Until=2025-01-01T00:00:00Z,Retention-Mode=locked
+    --put-metadata=Content-Disposition=inline,Content-Language=en,Retain-Until=2025-01-01T00:00:00Z,Retention-Mode=locked \
+    --project=PROJECT_ID
 
-gcloud storage batch-operations jobs create my-job \
+gcloud storage batch-operations jobs create BATCH_JOB_ID \
     --bucket=my-bucket \
     --included-object-prefixes=prefix1 \
     --put-object-event-based-hold \
     --log-actions=transform \
-    --log-action-states=succeeded,failed
+    --log-action-states=succeeded,failed \
+    --project=PROJECT_ID
 
-gcloud storage batch-operations jobs create my-job \
+gcloud storage batch-operations jobs create BATCH_JOB_ID \
     --target-project=my-project \
     --insights-dataset-config=projects/my-project/locations/us-central1/datasetConfigs/my-config \
     --bucket-filters="name == 'my-bucket'" \
     --object-filters="size > 100" \
-    --put-metadata=Retain-Until=2025-01-01T00:00:00Z,Retention-Mode=locked
+    --put-metadata=Retain-Until=2025-01-01T00:00:00Z,Retention-Mode=locked \
+    --project=PROJECT_ID
 
-gcloud storage batch-operations jobs create my-job \
+gcloud storage batch-operations jobs create BATCH_JOB_ID \
     --target-project=my-project \
     --insights-dataset-config=projects/my-project/locations/us-central1/datasetConfigs/my-config \
     --target-locations=us-central1,us-east1 \
@@ -771,6 +782,13 @@ NOTES
     This variant is also available:
 
         $ gcloud alpha storage batch-operations jobs delete
+```
+
+Adapted (not in the official docs): runnable form of the example(s) above: the examples pass `BATCH_JOB_ID --location=us-central1`, but this command has no `--location` flag, so the fully specified name is used (see Notes).
+
+```bash
+gcloud storage batch-operations jobs delete \
+    projects/PROJECT_ID/locations/us-central1/jobs/BATCH_JOB_ID
 ```
 
 ### gcloud storage batch-operations jobs describe
@@ -1069,12 +1087,12 @@ SYNOPSIS
 ## Notes
 
 - The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
-- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `cancel` / `create` / `delete` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`BATCH_JOB_ID`, `DATASET_CONFIG_ID`), also in their descriptions.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `cancel` / `create` / `delete` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a resource you did not intend; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`BATCH_JOB_ID`, `DATASET_CONFIG_ID`), also in their descriptions.
 - Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
 - Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
 - Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the `--set-object-acls-from-file` format and example are flattened by `gcloud help` into lines such as `+ entity: ENTITY role: ROLE remove_entities:`, which is not valid YAML; the gcloud 593.0.0 source lists `grants` as a sequence of `entity` / `role` mappings and `remove_entities` as a sequence of entities. The runnable form writes that structure to a file and passes it to `jobs create`; it grants `READER` to an example group (`group-storage-readers@example.com`) instead of `allAuthenticatedUsers`, which would let every signed-in Google account read the objects.
-- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the `cancel` and `delete` examples pass `my-job --location=us-central1`, but these commands have no `--location` flag (gcloud 593.0.0 rejects it as an unrecognized argument; the location is taken from a fully specified name and defaults to `global`); the runnable form uses the fully specified name `projects/my-project/locations/us-central1/jobs/my-job`.
+- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the `cancel` and `delete` examples pass `BATCH_JOB_ID --location=us-central1`, but these commands have no `--location` flag (gcloud 593.0.0 rejects it as an unrecognized argument; the location is taken from a fully specified name and defaults to `global`); the runnable form uses the fully specified name `projects/PROJECT_ID/locations/us-central1/jobs/BATCH_JOB_ID`.
 - Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the event-based-hold example passes neither `--included-object-prefixes` nor `--manifest-location`, one of which the SYNOPSIS requires with `--bucket` (gcloud 593.0.0: "argument (--included-object-prefixes | --manifest-location): Must be specified"), and combines `--put-object-event-based-hold` with `--put-metadata`, which the SYNOPSIS lists as alternative transformations (gcloud 593.0.0: "Exactly one of (--put-metadata | ... ) must be specified"); the runnable form adds `--included-object-prefixes=prefix1` (the prefix of the other examples; `--included-object-prefixes=''` selects every object) and drops `--put-metadata`.
 - Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.

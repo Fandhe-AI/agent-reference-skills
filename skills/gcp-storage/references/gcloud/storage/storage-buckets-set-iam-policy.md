@@ -67,9 +67,6 @@ Adapted (not in the official docs): read-only examples in place of the removed `
 ```bash
 gcloud storage buckets get-iam-policy gs://BUCKET \
     --project=PROJECT_ID
-
-gcloud storage buckets get-iam-policy gs://b* \
-    --project=PROJECT_ID
 ```
 
 ### gcloud alpha storage buckets set-iam-policy
