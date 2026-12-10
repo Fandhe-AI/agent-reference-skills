@@ -13,7 +13,7 @@ Message types referenced by the methods listed under `references/rest/bigqueryco
 ### `AuditConfig`
 
 - Specifies the audit configuration for a service. The configuration determines which permission types are logged, and what identities, if any, are exempted from logging. An AuditConfig must have one or more AuditLogConfigs. If there are AuditConfigs for both `allServices` and a specific service, the union of the two AuditConfigs is used for that service: the log_types specified in each AuditConfig are enabled, and the exempted_members in each AuditLogConfig are exempted. The `Policy` example of this description is shown below with the REST JSON field names. For sampleservice, this policy enables DATA_READ, DATA_WRITE and ADMIN_READ logging. It also exempts `jose@example.com` from DATA_READ logging, and `aliya@example.com` from DATA_WRITE logging.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 Adapted (not in the official docs): the `Policy` example of the Discovery `AuditConfig` description, with the proto field names `audit_configs`, `audit_log_configs`, `log_type` and `exempted_members` written as the REST JSON names `auditConfigs`, `auditLogConfigs`, `logType` and `exemptedMembers` (see Notes).
 
@@ -58,7 +58,7 @@ Adapted (not in the official docs): the `Policy` example of the Discovery `Audit
 ### `AuditLogConfig`
 
 - Provides the configuration for logging a type of permissions. Example (two `AuditLogConfig` values, the elements of `auditLogConfigs` in an `AuditConfig`, with REST JSON field names; example corrected, see Notes): `{ "logType": "DATA_READ", "exemptedMembers": [ "user:jose@example.com" ] }` and `{ "logType": "DATA_WRITE" }`. This enables 'DATA_READ' and 'DATA_WRITE' logging, while exempting jose@example.com from DATA_READ logging.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `AwsAccessRole`
 
@@ -78,7 +78,7 @@ Adapted (not in the official docs): the `Policy` example of the Discovery `Audit
 ### `Binding`
 
 - Associates `members`, or principals, with a `role`.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `CloudResourceProperties`
 
@@ -93,12 +93,12 @@ Adapted (not in the official docs): the `Policy` example of the Discovery `Audit
 ### `CloudSqlCredential`
 
 - Credential info for the Cloud SQL.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `CloudSqlProperties`
 
 - Connection properties specific to the Cloud SQL.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `Connection`
 
@@ -169,6 +169,7 @@ Adapted (not in the official docs): the `Policy` example of the Discovery `Audit
 
 - Web PKI.
 - Version: v1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `ConnectorConfigurationUsernamePassword`
 
@@ -183,27 +184,28 @@ Adapted (not in the official docs): the `Policy` example of the Discovery `Audit
 ### `Empty`
 
 - A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); }
-- Version: v1
+- Version: v1 (same fields in v1beta1)
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `Expr`
 
 - Represents a textual expression in the Common Expression Language (CEL) syntax. CEL is a C-like expression language. The syntax and semantics of CEL are documented at https://github.com/google/cel-spec. Example (Comparison): title: "Summary size limit" description: "Determines if a summary is less than 100 chars" expression: "document.summary.size() < 100" Example (Equality): title: "Requestor is owner" description: "Determines if requestor is the document owner" expression: "document.owner == request.auth.claims.email" Example (Logic): title: "Public documents" description: "Determine whether the document should be publicly visible" expression: "document.type != 'private' && document.type != 'internal'" Example (Data Manipulation): title: "Notification string" description: "Create a notification string with a timestamp." expression: "'New message received at ' + string(document.create_time)" The exact variables and functions that may be referenced within an expression are determined by the service that evaluates it. See the service documentation for additional information.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `GetIamPolicyRequest`
 
 - Request message for `GetIamPolicy` method.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `GetPolicyOptions`
 
 - Encapsulates settings provided to GetIamPolicy.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `ListConnectionsResponse`
 
 - The response for ConnectionService.ListConnections.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `MetastoreServiceConfig`
 
@@ -213,9 +215,9 @@ Adapted (not in the official docs): the `Policy` example of the Discovery `Audit
 ### `Policy`
 
 - An Identity and Access Management (IAM) policy, which specifies access controls for Google Cloud resources. A `Policy` is a collection of `bindings`. A `binding` binds one or more `members`, or principals, to a single `role`. Principals can be user accounts, service accounts, Google groups, and domains (such as G Suite). A `role` is a named list of permissions; each `role` can be an IAM predefined role or a user-created custom role. For some types of Google Cloud resources, a `binding` can also specify a `condition`, which is a logical expression that allows access to a resource only if the expression evaluates to `true`. A condition can add constraints based on attributes of the request, the resource, or both. To learn which resources support conditions in their IAM policies, see the IAM documentation (https://cloud.google.com/iam/help/conditions/resource-policies). The JSON and YAML examples of this description are shown below. For a description of IAM and its features, see the IAM documentation (https://cloud.google.com/iam/docs/).
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
-Adapted (not in the official docs): the JSON example of the Discovery `Policy` description, quoted as a JSON block; only the trailing comma after the `condition.expression` value is removed, so that the block is valid JSON (see Notes).
+Adapted (not in the official docs): the JSON example of the Discovery `Policy` description, quoted as a JSON block; only the trailing comma after the `condition.expression` value is removed, so that the block is valid JSON, and the `domain:google.com` member is written as `domain:example.com` (see Notes).
 
 ```json
 {
@@ -225,7 +227,7 @@ Adapted (not in the official docs): the JSON example of the Discovery `Policy` d
       "members": [
         "user:mike@example.com",
         "group:admins@example.com",
-        "domain:google.com",
+        "domain:example.com",
         "serviceAccount:my-project-id@appspot.gserviceaccount.com"
       ]
     },
@@ -246,14 +248,14 @@ Adapted (not in the official docs): the JSON example of the Discovery `Policy` d
 }
 ```
 
-YAML example from the description (line breaks and indentation restored from the source proto; see Notes):
+Adapted (not in the official docs): the YAML example of the description, with line breaks and indentation restored from the source proto and the `domain:google.com` member written as `domain:example.com` (see Notes).
 
 ```yaml
 bindings:
 - members:
   - user:mike@example.com
   - group:admins@example.com
-  - domain:google.com
+  - domain:example.com
   - serviceAccount:my-project-id@appspot.gserviceaccount.com
   role: roles/resourcemanager.organizationAdmin
 - members:
@@ -275,7 +277,7 @@ version: 3
 ### `SetIamPolicyRequest`
 
 - Request message for `SetIamPolicy` method.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `SparkHistoryServerConfig`
 
@@ -290,12 +292,12 @@ version: 3
 ### `TestIamPermissionsRequest`
 
 - Request message for `TestIamPermissions` method.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `TestIamPermissionsResponse`
 
 - Response message for `TestIamPermissions` method.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### Shape of `AuditConfig`
 
@@ -395,7 +397,7 @@ A JSON value that matches the table (not a request to send as is). The values ar
 | `maxParallelism` | integer (int32) | Allows setting max parallelism per query when executing on Spanner independent compute resources. If unspecified, default values of parallelism are chosen that are dependent on the Cloud Spanner instance configuration. REQUIRES: `use_parallelism` must be set. REQUIRES: `use_data_boost` must be set. |
 | `useDataBoost` | boolean | If set, the request will be executed via Spanner independent compute resources. REQUIRES: `use_parallelism` must be set. |
 | `useParallelism` | boolean | If parallelism should be used when reading from Cloud Spanner |
-| `useServerlessAnalytics` | boolean | Deprecated: prefer use_data_boost instead. If the serverless analytics service should be used to read data from Cloud Spanner. Note: `use_parallelism` must be set when using serverless analytics. REST JSON field name: `useDataBoost` (`use_data_boost` in the description), `useParallelism` (`use_parallelism` in the description). |
+| `useServerlessAnalytics` | boolean | Deprecated: prefer use_data_boost instead. If the serverless analytics service should be used to read data from Cloud Spanner. Note: `use_parallelism` must be set when using serverless analytics. REST JSON field name of the replacement (a separate field with its own type; see its row): `useDataBoost` (`use_data_boost` in the description). |
 
 ### `CloudSqlCredential` fields
 
@@ -628,16 +630,18 @@ A JSON value that matches the table (not a request to send as is). The values ar
 
 ## Notes
 
-- Generated from the Discovery document(s) v1, v1beta1 of `bigqueryconnection` (retrieved 2026-11-14); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (heading suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Generated from the Discovery document(s) v1, v1beta1 of `bigqueryconnection` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/bigqueryconnection.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20260922) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/bigqueryconnection.v1.json, v1beta1 (revision 20240623) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/bigqueryconnection.v1beta1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Adapted from the Discovery document: the JSON and YAML examples of the `Policy` description grant `roles/resourcemanager.organizationAdmin` to `domain:google.com`, a real domain; this page writes that member as `domain:example.com`, a domain reserved for examples (RFC 2606). The examples show the policy format only: do not apply them as they are, and grant each principal only the narrowest role it needs on the target resource.
 - Adapted from the Discovery document: the `parameters` description of `ConnectorConfiguration` says "To update a single parameter value, call ConnectionService.UpdateConnection with `update_mask` set to `configuration.parameters.parameter_id`."; `ConnectionService.UpdateConnection` is the RPC name and `update_mask` the proto field name. In REST, the method is `bigqueryconnection.projects.locations.connections.patch` (PATCH `v1/{+name}`, see `references/rest/bigqueryconnection/`), whose required query parameter is `updateMask`. The field-mask value `configuration.parameters.parameter_id` and the backtick-escaping example are kept as in the Discovery text (`parameter_id` stands for the map key).
 - Shortened from the Discovery document: the `parameters` description of `ConnectorConfigurationAuthentication` repeats the text of `ConnectorConfiguration.parameters`, including "To update a single parameter value, call ConnectionService.UpdateConnection with `update_mask` set to `configuration.parameters.parameter_id`." and the backtick-escaping example `` configuration.parameters.`parameter id` ``. That path names the `parameters` map directly under `configuration` (`ConnectorConfiguration.parameters`), not the map under `configuration.authentication`. Neither the Discovery document nor the googleapis protos (`google/cloud/bigquery/connection/v1/connection.proto` at commit `5ce0245` has no `ConnectorConfiguration` message) state whether a single key of the authentication map can be updated with an update mask, so the table gives only the field description; the instructions are kept on `ConnectorConfiguration.parameters`.
 - Adapted from the Discovery document: the `AuditConfig` description embeds an "Example Policy with multiple AuditConfigs" in one line with the proto field names (`audit_configs`, `audit_log_configs`, `log_type`, `exempted_members`); this page shows it as a JSON block of a `Policy` with the REST JSON (camelCase) field names; the values are unchanged.
 - Corrected from the Discovery document: the JSON example in the `Policy` description (the `google.iam.v1` text shared by the IAM methods) has a trailing comma after the `condition.expression` value (`"expression": "request.time < timestamp('2020-10-01T00:00:00.000Z')", } }`), which is not valid JSON; the same comma is in the proto comment. This page shows the example as a JSON block without that comma. The Discovery text of the YAML example has lost its line breaks and indentation, so the YAML block is taken from the proto comment (`google/iam/v1/policy.proto`, https://github.com/googleapis/googleapis/blob/5ce024537af135bb2a0d3228072dd660047956aa/google/iam/v1/policy.proto, commit `5ce0245`, retrieved 2026-11-21).
 - Corrected from the source proto: the service account formats in the `serviceAccountId` descriptions of `CloudResourceProperties` (`@gcp-sa-bigquery-cloudresource.iam.gserviceaccount.com`) and `SparkProperties` (`bqcx--@gcp-sa-bigquery-consp.iam.gserviceaccount.com`) lost their placeholders in the Discovery document; the proto comments read "The account ID is in the form of: `<service-1234>@gcp-sa-bigquery-cloudresource.iam.gserviceaccount.com`" and "The account ID is in the form of: `bqcx-<projectnumber>-<uniqueid>@gcp-sa-bigquery-consp.iam.gserviceaccount.com`" (backticks added) (`google/cloud/bigquery/connection/v1/connection.proto`, https://github.com/googleapis/googleapis/blob/5ce024537af135bb2a0d3228072dd660047956aa/google/cloud/bigquery/connection/v1/connection.proto, commit `5ce0245`, retrieved 2026-11-19).
 - Corrected from the Discovery document: the `kmsKeyName` example of `Connection` is `projects/[kms_project_id]/locations/[region]/keyRings/[key_region]/cryptoKeys/[key]`; the segment after `keyRings/` is the key ring ID (a Cloud KMS key name is `projects/PROJECT_ID/locations/LOCATION/keyRings/KEY_RING/cryptoKeys/KEY_NAME`), so the example shows `[key_ring_id]` in place of `[key_region]`.
-- Corrected from the Discovery document: the `AuditLogConfig` description gives the example `{ "audit_log_configs": [ { "log_type": "DATA_READ", "exempted_members": [ "user:jose@example.com" ] }, { "log_type": "DATA_WRITE" } ] }`, which is the `auditLogConfigs` array of the parent `AuditConfig` written with proto field names, not an `AuditLogConfig` value; the table shows the two array elements as `AuditLogConfig` values with the REST JSON (camelCase) field names `logType` and `exemptedMembers` (a whole `AuditConfig` with the same values in REST JSON: `{ "service": "allServices", "auditLogConfigs": [ { "logType": "DATA_READ", "exemptedMembers": [ "user:jose@example.com" ] }, { "logType": "DATA_WRITE" } ] }`).
+- Corrected from the Discovery document: the `AuditLogConfig` description gives the example `{ "audit_log_configs": [ { "log_type": "DATA_READ", "exempted_members": [ "user:jose@example.com" ] }, { "log_type": "DATA_WRITE" } ] }`, which is the `auditLogConfigs` array of the parent `AuditConfig` written with proto field names, not an `AuditLogConfig` value; the `AuditLogConfig` example above shows the two array elements as `AuditLogConfig` values with the REST JSON (camelCase) field names `logType` and `exemptedMembers` (a whole `AuditConfig` with the same values in REST JSON: `{ "service": "allServices", "auditLogConfigs": [ { "logType": "DATA_READ", "exemptedMembers": [ "user:jose@example.com" ] }, { "logType": "DATA_WRITE" } ] }`).
 - Corrected from the Discovery document: the `TestIamPermissionsResponse.permissions` description reads "A subset of `TestPermissionsRequest.permissions` that the caller is allowed."; the same text is in the `google.iam.v1` proto, where the request message of `TestIamPermissions` is `TestIamPermissionsRequest` (`google/iam/v1/iam_policy.proto`, https://github.com/googleapis/googleapis/blob/5ce024537af135bb2a0d3228072dd660047956aa/google/iam/v1/iam_policy.proto, commit `5ce0245`, retrieved 2026-11-21).
-- Deprecated: `CloudSpannerProperties.useServerlessAnalytics` (v1) (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: prefer use_data_boost instead." REST JSON field name: `useDataBoost` (`use_data_boost` in the description), `useParallelism` (`use_parallelism` in the description).
+- A field typed `string (byte)` holds binary data as a base64-encoded string in REST JSON: encode the bytes before sending them, and decode a returned value. Source inconsistency on the alphabet: the Discovery format reference (https://developers.google.com/discovery/v1/type-format, retrieved 2026-11-24) says "A padded, base64-encoded string of bytes, encoded with a URL and filename safe alphabet", while the ProtoJSON format (https://protobuf.dev/programming-guides/json/, retrieved 2026-11-24) says "standard base64 encoding with paddings" and "Either standard or URL-safe base64 encoding with/without paddings are accepted". Neither page is specific to this API, so which alphabet it returns is not confirmed; a decoder should accept both.
+- Deprecated: `CloudSpannerProperties.useServerlessAnalytics` (v1) (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: prefer use_data_boost instead." REST JSON field name of the replacement (a separate field with its own type; see its row): `useDataBoost` (`use_data_boost` in the description).
 - Mutually exclusive fields of `Connection`: `cloudSql`, `aws`, `azure`, `cloudSpanner`, `cloudResource`, `spark`, `salesforceDataCloud` are the members of `oneof properties` in the proto (`google/cloud/bigquery/connection/v1/connection.proto`, https://github.com/googleapis/googleapis/blob/5ce024537af135bb2a0d3228072dd660047956aa/google/cloud/bigquery/connection/v1/connection.proto, commit `5ce0245`), so a message contains at most one of them (for output-only fields, the response contains at most one). The Discovery document has no notation for `oneof` and lists them as independent fields.
 - Source: https://bigqueryconnection.googleapis.com/$discovery/rest?version=v1, https://bigqueryconnection.googleapis.com/$discovery/rest?version=v1beta1 (https://developers.google.com/discovery)
 
