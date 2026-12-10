@@ -25,17 +25,15 @@ SYNOPSIS
 EXAMPLES
     The following command retrieves the KajPolicyConfig of organizations/123:
 
-        $ gcloud beta kms kaj-config describe --organization=123 \
-            --project=PROJECT_ID
+        $ gcloud beta kms kaj-config describe --organization=123
 
     The following command retrieves the KajPolicyConfig of folders/456:
 
-        $ gcloud beta kms kaj-config describe --folder=456 \
-            --project=PROJECT_ID
+        $ gcloud beta kms kaj-config describe --folder=456
 
     The following command retrieves the KajPolicyConfig of projects/789:
 
-        $ gcloud beta kms kaj-config describe --project=789
+        $ gcloud beta kms kaj-config describe --project=PROJECT_ID
 ```
 
 ### gcloud beta kms kaj-config show-effective-config
@@ -78,21 +76,19 @@ EXAMPLES
     folders/123 with CUSTOMER_INITIATED_ACCESS:
 
         $ gcloud beta kms kaj-config update --folder=123 \
-            --allowed-access-reasons=customer-initiated-access \
-            --project=PROJECT_ID
+            --allowed-access-reasons=customer-initiated-access
 
     To update the policy for project 'abc' with CUSTOMER_INITIATED_ACCESS and
     display the updated configuration as YAML, run:
 
-        $ gcloud beta kms kaj-config update --project=abc \
+        $ gcloud beta kms kaj-config update --project=PROJECT_ID \
             --allowed-access-reasons=customer-initiated-access --format=yaml
 
     The following command resets the KeyAccessJustificationsPolicyConfig in
     organizations/123 to a default value (allow-all access reasons).
 
-        $ gcloud beta kms kaj-config update --organizations=123 \
-            --reset-kaj-policy-config \
-            --project=PROJECT_ID
+        $ gcloud beta kms kaj-config update --organization=123 \
+            --reset-kaj-policy-config
 ```
 
 ### gcloud alpha kms kaj-config describe
@@ -150,6 +146,7 @@ SYNOPSIS
 
 - The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
+- Corrected from the official docs: the `update` reset example in `gcloud help` uses `--organizations=123`, but the flag is `--organization` (see the SYNOPSIS and Options); the example here uses `--organization=123`. `--folder`, `--organization` and `--project` are mutually exclusive, so the organization and folder examples do not combine them with `--project`.
 - Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
 - The EXAMPLES of alpha / beta commands that have no GA version (under the beta command when it exists, otherwise under the alpha command) are verbatim from `gcloud alpha|beta <command> --help` of Google Cloud CLI 593.0.0 (retrieved 2026-12-01), except the examples marked Adapted (see the Corrected lines above).
 - Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14): the NAME and SYNOPSIS of every command and the full help text of GA commands; the EXAMPLES of alpha / beta commands that have no GA version come from their `--help` (see the EXAMPLES line). Release tracks on this page: alpha, beta.
