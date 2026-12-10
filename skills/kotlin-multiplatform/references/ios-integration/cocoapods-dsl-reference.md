@@ -10,8 +10,8 @@ The Kotlin CocoaPods Gradle plugin creates Podspec files so a Kotlin project int
 
 ```kotlin
 plugins {
-   kotlin("multiplatform") version "2.4.21"
-   kotlin("native.cocoapods") version "2.4.21"
+   kotlin("multiplatform") version "2.5.0"
+   kotlin("native.cocoapods") version "2.5.0"
 }
 ```
 
@@ -103,7 +103,6 @@ Targets (use `deploymentTarget` per target for the minimum version of the Pod li
 |-----|-------|------|---------|
 | `iosArm64` | `macosArm64` | `tvosArm64` | `watchosArm64` |
 | `iosSimulatorArm64` | | `tvosSimulatorArm64` | `watchosSimulatorArm64` |
-| | | | `watchosArm32` |
 | | | | `watchosDeviceArm64` |
 
 `framework {}` block (`baseName` is required):
@@ -129,7 +128,7 @@ Targets (use `deploymentTarget` per target for the minimum version of the Pod li
 ## Notes
 
 - The source writes `'CustomFramework.xcframework'` with single quotes, which is not a valid Kotlin string literal; double quotes are used here.
-- Plugin versions match the Kotlin release versions; the latest stable in the pinned docs is 2.4.21.
+- Plugin versions match the Kotlin release versions; the latest stable in the pinned docs is 2.5.0.
 - When applied, CocoaPods adds both `debug` and `release` frameworks as output binaries for all targets.
 - The source points to `CocoapodsExtension.kt` in the Kotlin Gradle plugin repository for the full DSL syntax.
 - Distinct from apple-swift / apple-distribution: this is the Kotlin plugin's DSL, not CocoaPods' own Podspec syntax.

@@ -13,7 +13,7 @@ Share Ktor networking and kotlinx.serialization in `sharedLogic` and consume it 
 # ...
 kotlinx-coroutines = "1.11.0"
 kotlinx-datetime = "0.8.0"
-ktor = "3.5.2"
+ktor = "3.6.2"
 
 [libraries]
 # ...

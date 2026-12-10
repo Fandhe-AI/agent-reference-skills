@@ -12,7 +12,7 @@ The fully qualified name of the plugin is `org.jetbrains.kotlin.multiplatform`. 
 
 ```kotlin
 plugins {
-    kotlin("multiplatform") version "2.4.21"
+    kotlin("multiplatform") version "2.5.0"
 }
 ```
 
@@ -20,7 +20,7 @@ plugins {
 
 ```groovy
 plugins {
-    id 'org.jetbrains.kotlin.multiplatform' version '2.4.21'
+    id 'org.jetbrains.kotlin.multiplatform' version '2.5.0'
 }
 ```
 
@@ -38,7 +38,7 @@ Blocks available inside `kotlin {}`:
 
 ## Notes
 
-- The plugin versions match the Kotlin release versions. The most recent version is 2.4.21 (docs pinned at commit 3ad4b02, fetched 2026-10-16).
+- The plugin versions match the Kotlin release versions. The most recent version is 2.5.0 (docs pinned at commit 0786b7c, fetched 2026-12-10).
 - The top-level `dependencies {}` block is Experimental; see dsl-dependencies.
 - This page covers the multiplatform plugin DSL only; the Kotlin language, stdlib and compiler details belong to the kotlin skill.
 

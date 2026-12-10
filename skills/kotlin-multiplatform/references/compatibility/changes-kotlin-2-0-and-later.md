@@ -4,7 +4,7 @@ source: https://kotlinlang.org/docs/multiplatform/multiplatform-compatibility-gu
 
 # Compatibility guide for Kotlin Multiplatform — Kotlin 2.0.0 and later
 
-Incompatible changes that end their deprecation cycle and come into effect in Kotlin 2.0.0−2.4.21.
+Incompatible changes that end their deprecation cycle and come into effect in Kotlin 2.0.0−2.5.0.
 
 ## Signature / Usage
 
@@ -18,7 +18,7 @@ kotlin {
 }
 ```
 
-From Kotlin 2.1.20 remove `withJava()` from the build script (the Java source sets `src/jvmMain/java` and `src/jvmTest/java` are created by default).
+From Kotlin 2.1.20 (and required from Kotlin 2.5.0) remove `withJava()` from the build script (the Java source sets `src/jvmMain/java` and `src/jvmTest/java` are created by default).
 
 Target presets replaced by target DSL functions:
 
@@ -44,9 +44,9 @@ kotlin {
 
 - Before Kotlin 2.3.0, Android was supported through `com.android.application` and `com.android.library`. The `android` block was replaced by `androidTarget` so the name `android` could be reserved for Google's new plugin.
 - Now the `com.android.kotlin.multiplatform.library` plugin is available from the Android team and works with the original `android` blocks.
-- Kotlin 2.3.0 introduces a deprecation warning when `androidTarget` is used. If you need more time, use Kotlin 2.3.10 with AGP 8.x, where the warning doesn't appear.
+- Kotlin 2.3.0 introduced a deprecation warning when `androidTarget` is used, and Kotlin 2.3.10 temporarily suppressed it for AGP 8.x. Starting with Kotlin 2.5.0, direct integration with the `com.android.application` and `com.android.library` plugins through the `androidTarget` block is unconditionally deprecated, and the warning is reported regardless of the AGP version.
 - Best practice: migrate to `com.android.kotlin.multiplatform.library` and rename all `androidTarget` occurrences to `android` (see Google's migration guide at developer.android.com/kotlin/multiplatform/plugin#migrate).
-- Deprecation cycle: 1.9.0 warning when `android` name is used; 2.1.0 warning raised to error; 2.2.0 `android` target DSL removed; 2.3.0 new Android plugin available, warning when `androidTarget` is used; 2.3.10 that warning reverted.
+- Deprecation cycle: 1.9.0 warning when `android` name is used; 2.1.0 warning raised to error; 2.2.0 `android` target DSL removed; 2.3.0 new Android plugin available, warning when `androidTarget` is used; 2.3.10 that warning reverted; 2.5.0 unconditionally reports the deprecation warning for direct integration with AGP through `androidTarget`, regardless of the AGP version.
 
 #### Deprecated bitcode embedding
 
@@ -56,12 +56,12 @@ kotlin {
 
 #### Java source sets created by default
 
-- `withJava()` is being phased out to align with upcoming Gradle changes. From Kotlin 2.1.20 the Java source sets are created by default; you can remove `withJava()`.
+- `withJava()` on the `jvm` target is being phased out to align with changes in Gradle. From Kotlin 2.1.20 the Java source sets are created by default, and starting with Kotlin 2.5.0 calling `withJava()` produces a compilation error (the API only remained functional on Gradle 8.14 before being disallowed in Gradle 9.0). Remove `withJava()` and move existing Java sources to the default JVM source set directories: `src/main/java` to `src/jvmMain/java`, and `src/test/java` to `src/jvmTest/java`.
 - Gradle now runs Java compile tasks only if Java sources are present, triggering a JVM validation diagnostic that fails if you explicitly configure an incompatible JVM target for `KotlinJvmCompile` tasks or inside `compilerOptions`.
 - If your project uses Gradle higher than 8.7 and doesn't rely on Gradle Java plugins (Java, Java Library, Application) or a third-party plugin depending on one, you can remove `withJava()`.
 - If it uses the Application plugin, migrate to the new Experimental DSL (see Kotlin 2.1.20 what's new). Starting with Gradle 8.7 the Application plugin no longer works with the Kotlin Multiplatform Gradle plugin.
 - The Java test fixtures plugin does not work with Kotlin 2.1.20 and Gradle higher than 8.7; upgrade to Kotlin 2.1.21.
-- Cycle: Gradle >8.6 deprecation warning for any previous Kotlin version using `withJava()`; Gradle 9.0 raised to error; 2.1.20 warning when using `withJava()` with any Gradle version.
+- Cycle: Gradle >8.6 deprecation warning for any previous Kotlin version using `withJava()`; Gradle 9.0 raised to error; 2.1.20 warning when using `withJava()` with any Gradle version; 2.5.0 the warning raised to an error.
 
 #### Declaring several similar targets
 
@@ -201,6 +201,7 @@ Deprecated in the public API of the Kotlin Gradle plugin: the `presets` property
 - Migration (Kotlin 1.9 → 2.0): the removed APIs here are target presets, Apple target shortcuts (`ios()` / `watchos()` / `tvos()`), legacy hierarchical-structure Gradle properties, and `embedBitcode`; see also dsl-targets, android-source-set-layout and agp-9-migration.
 - Android target DSL naming: for the `com.android.kotlin.multiplatform.library` plugin, the official Kotlin Multiplatform docs use two block names: the compatibility guide (Kotlin 2.3.0 deprecation of `androidTarget`) says to rename it to `android {}`, while the AGP 9 migration, library publishing and integrate-in-existing-app pages use `androidLibrary {}`. The JetBrains docs do not state which plugin/AGP version uses which name, so check Google's migration guide (https://developer.android.com/kotlin/multiplatform/plugin#migrate) for the AGP version in use before renaming.
 - Android Gradle plugin, `com.android.kotlin.multiplatform.library` and Gradle Java plugin handling belong to android-build-gradle for the Android-side details; this page covers only the Kotlin Multiplatform plugin's behavior.
+- Source: https://github.com/JetBrains/kotlin-multiplatform-dev-docs/blob/0786b7cdaa9ce828bc12f6b630a1191ae05dd354/topics/development/multiplatform-compatibility-guide.md (pinned, fetched 2026-12-10)
 
 ## Related
 

@@ -16,7 +16,7 @@ maven("https://redirector.kotlinlang.org/maven/compose-dev")
 
 ## Options / Props
 
-Supported platforms for Compose Multiplatform 1.12.2 (64-bit platforms only):
+Supported platforms for Compose Multiplatform 1.13.0 (64-bit platforms only):
 
 | Platform | Minimum version |
 |----------|-----------------|
@@ -31,6 +31,7 @@ Jetpack Compose artifact versions used by each Compose Multiplatform version (la
 
 | Compose Multiplatform version | Jetpack Compose version |
 |-------------------------------|-------------------------|
+| 1.13.0 | 1.13.0 |
 | 1.12.2 | 1.12.1 |
 | 1.11.1 | 1.11.2 |
 | 1.10.3 | 1.10.5 |
@@ -71,13 +72,15 @@ Jetpack Compose artifact versions used by each Compose Multiplatform version (la
 - Release cycle: Compose Multiplatform shares code with Jetpack Compose and aligns its release cycle. After a Jetpack Compose release, JetBrains uses the release commit as a base for the next Compose Multiplatform version, adds support for new platform features, stabilizes all platforms and releases. The gap is usually 1–3 months.
 - Development versions of the compiler plugin (for example `1.8.2+dev2544`) are built without a set schedule.
 - When building for Android, Compose Multiplatform uses artifacts published by Google.
-- Product versions per the docs pin: Kotlin 2.4.21 and Compose Multiplatform 1.12.2 (stable); material3 1.12.0-alpha03 and navigation 2.10.0-rc01 are pre-release artifacts pinned by the docs (see whats-new-compose-1-12); do not treat those as stable.
+- Product versions per the docs pin: Kotlin 2.5.0 and Compose Multiplatform 1.13.0 (stable); material3 1.13.0 and navigation 2.10.0 are stable at this pin, while material3 adaptive 1.4.0-alpha01 is a pre-release pinned by the docs (see whats-new-compose-1-13).
 - Distance line: the common androidx.compose API and Jetpack release notes belong to android-compose-ui / android-compose-components; this page covers org.jetbrains.compose artifact versions and platform support.
 - Kotlin Multiplatform Gradle plugin, Gradle, AGP and Xcode compatibility is on version-compatibility.
+- Source: https://github.com/JetBrains/kotlin-multiplatform-dev-docs/blob/0786b7cdaa9ce828bc12f6b630a1191ae05dd354/topics/compose/compose-compatibility-and-versioning.md (pinned, fetched 2026-12-10)
 
 ## Related
 
 - [Compatibility guide for Kotlin Multiplatform — Version compatibility](./version-compatibility.md)
+- [What's new in Compose Multiplatform 1.13.0](./whats-new-compose-1-13.md)
 - [What's new in Compose Multiplatform 1.12.2](./whats-new-compose-1-12.md)
 - [Updating Compose compiler](../gradle-dsl/compose-compiler.md)
 - [How multiplatform Jetpack libraries are packaged](../getting-started/jetpack-libraries.md)

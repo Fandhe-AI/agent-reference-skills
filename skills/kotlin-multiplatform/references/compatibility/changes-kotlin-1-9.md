@@ -105,7 +105,7 @@ The `kotlin-js` plugin is deprecated since Kotlin 1.9.0; use `kotlin-multiplatfo
 
 4. Low-level Gradle entities referenced by name (tasks, configurations) usually need a `js` prefix, for example `browserTest` becomes `jsBrowserTest`.
 
-- Cycle: 1.9.0 deprecation warning for `kotlin-js`; 2.4.0 warning raised to error (KT-59305).
+- Cycle: 1.9.0 deprecation warning for `kotlin-js`; 2.4.0 warning raised to error (KT-59305); 2.5.0 the `kotlin-js` Gradle plugin removed (KT-85440).
 
 #### Deprecated `jvmWithJava` preset
 
@@ -144,6 +144,7 @@ The `kotlin-js` plugin is deprecated since Kotlin 1.9.0; use `kotlin-multiplatfo
 
 - Migration (Kotlin 1.9 → 2.0): continue with changes-kotlin-2-0-and-later when upgrading past 1.9.25.
 - Kotlin/Native C and Objective-C interop and the `cnames` / `objcnames` packages belong to the kotlin skill for language-level detail; this page lists only the Multiplatform compatibility change.
+- Source: https://github.com/JetBrains/kotlin-multiplatform-dev-docs/blob/0786b7cdaa9ce828bc12f6b630a1191ae05dd354/topics/development/multiplatform-compatibility-guide.md (pinned, fetched 2026-12-10)
 
 ## Related
 

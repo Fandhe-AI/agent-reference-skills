@@ -2,6 +2,7 @@
 
 | Name | Description | Path |
 |------|-------------|------|
+| Schedule and manage background tasks in Compose Multiplatform | Platform options for background work (WorkManager, Background Tasks, JVM, Web Workers) and the community KMP WorkManager library for scheduling on Android and iOS. | [background-tasks.md](./background-tasks.md) |
 | Lifecycle | Component lifecycle in Compose Multiplatform, adopted from Jetpack Compose; a common `LifecycleOwner` lets common code observe lifecycle states. | [lifecycle.md](./lifecycle.md) |
 | Navigation 3 in Compose Multiplatform | Adopting Navigation 3 in multiplatform projects for Android, iOS, desktop, and web, supported starting with Compose Multiplatform 1.10. | [navigation-3.md](./navigation-3.md) |
 | Deep links | Deep linking lets the operating system open a specific destination: register schemes, assign deep links to destinations, and handle received links. | [navigation-deep-links.md](./navigation-deep-links.md) |

@@ -15,3 +15,4 @@
 | Sharing content | Share text, URLs, and files via community libraries (KMP Sharing, FileKit) or native Android, iOS, desktop, and web APIs; `UriHandler` for links. | [sharing-content.md](./sharing-content.md) |
 | Testing Compose Multiplatform UI | UI testing with the Jetpack Compose testing API, using `runComposeUiTest` and the `ComposeUiTest` receiver instead of JUnit's `TestRule`. | [testing.md](./testing.md) |
 | Setting up the viewport | Web setup: `ComposeViewport` renders to an HTML canvas, and the host container needs explicit CSS so the canvas sizes correctly. | [web-css-styles.md](./web-css-styles.md) |
+| WebGL interoperability | Experimental WebGLRenderTarget API for drawing WebGL graphics into a texture and integrating JavaScript renderers such as three.js in web apps. | [webgl-interop.md](./webgl-interop.md) |

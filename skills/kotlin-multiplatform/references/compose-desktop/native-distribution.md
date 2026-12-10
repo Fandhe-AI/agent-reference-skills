@@ -46,6 +46,39 @@ compose.desktop {
 }
 ```
 
+Improve desktop startup time with AppCDS or AOT (`aot {}` block for a build type inside `application {}`):
+
+```kotlin
+import org.jetbrains.compose.desktop.application.dsl.AotMode
+
+compose.desktop {
+    application {
+        buildTypes.release.aot {
+            mode = AotMode.AotPrebuild
+            // Enables AOT logging
+            logging = true
+        }
+    }
+}
+```
+
+With `AppCdsPrebuild` and `AotPrebuild` the plugin launches the application during packaging (a training run) and sets the `compose.aot.training-run` system property to `true`; the application can exit automatically during that run:
+
+```kotlin
+fun main() = application {
+    Window(onCloseRequest = ::exitApplication) {
+        App()
+
+        if (System.getProperty("compose.aot.training-run") == "true") {
+            LaunchedEffect(Unit) {
+                delay(10.seconds)
+                exitApplication()
+            }
+        }
+    }
+}
+```
+
 Package version template (priority from highest to lowest within a platform block):
 
 ```kotlin
@@ -276,6 +309,15 @@ The source shows each of these options in its own block; they are combined here 
 
 ## Options / Props
 
+AppCDS / AOT modes (`AotMode`, see the Notes for the training run):
+
+| Mode | Minimum JDK | Description | Archiving and packaging |
+|------|-------------|-------------|-------------------------|
+| `None` | — | Default behavior, without AppCDS or AOT optimization | — |
+| `AppCdsAuto` | 19 | First launch may be slower; later launches are faster | Creates an archive during a longer first shutdown; no training run |
+| `AppCdsPrebuild` | 21 | Faster startup from the first launch | Requires a training run and includes the application archive in the package |
+| `AotPrebuild` | 25 | Faster startup from the first launch, with improved linking and JIT warmup | Requires a training run and includes the application cache in the package |
+
 Target formats (`TargetFormat`):
 
 | OS | Formats |
@@ -384,6 +426,9 @@ ProGuard options (`buildTypes.release.proguard`):
 
 ## Notes
 
+- Startup optimization with AppCDS or AOT (Compose Multiplatform 1.13.0): all modes except `None` increase the distributable size by including additional data. If you package the application in CI/CD, the build environment must provide a graphical environment for the training run. During a training run, wait until the application shows its initial window (and optionally use specific features to optimize their first use), then close it; the archive includes the classes used. For an automated build, wait for a signal that the initial window is displayed and any additional actions are complete before calling `exitApplication()`; the ten-second delay in the example only allows time to load. Benchmark results are in the Compose Multiplatform 1.13.0 release notes (see ../compatibility/whats-new-compose-1-13.md); the same notes recommend JetBrains Runtime (JBR) 25 for AOT.
+- Source inconsistency check: the 1.13.0 release notes write `application { aot { mode = AotMode.AotPrebuild } }` while this page uses `buildTypes.release.aot { ... }`. In the Compose Gradle plugin at tag v1.13.0, `aot` exists on the application distributions (`JvmApplicationDistributions.kt`: `val aot` and `fun aot(Action)`) and the plugin's own test project uses `buildTypes.release { aot { mode = ...; logging = true; exitAppOnAotFailure = true } }`; `AotConfiguration` has `mode`, `logging`, and `exitAppOnAotFailure` (checked 2026-12-10).
+- Source: https://github.com/JetBrains/kotlin-multiplatform-dev-docs/blob/0786b7cdaa9ce828bc12f6b630a1191ae05dd354/topics/compose/compose-native-distribution.md (pinned, fetched 2026-12-10)
 - The official example uses `0.1-SNAPSHOT`, which is not valid for dmg/pkg/msi/exe/rpm packaging; `1.0.0` is used here.
 - Output binaries are generated in `${project.buildDir}/compose/binaries`.
 - The `application` DSL here is unrelated to the deprecated Gradle `application` plugin.

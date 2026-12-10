@@ -12,7 +12,7 @@ Add the `material3.adaptive` dependency to the common source set in `build.gradl
 
 ```kotlin
 commonMain.dependencies {
-    implementation("org.jetbrains.compose.material3.adaptive:adaptive:1.3.0")
+    implementation("org.jetbrains.compose.material3.adaptive:adaptive:1.4.0-alpha01")
 }
 ```
 
@@ -42,7 +42,7 @@ fun MyApp(
 
 - Design guidelines from the page: prefer canonical layout patterns (list-detail, feed, supporting pane); reuse shared styles and keep navigation patterns consistent while following platform guidelines; break complex layouts into reusable composables; adjust for screen density and orientation.
 - Test layout behavior across all window sizes, especially at the breakpoint thresholds.
-- The version `1.3.0` is the `org.jetbrains.compose.material3.adaptive` value in the docs' version list (`v.list` at the pinned docs commit).
+- The version `1.4.0-alpha01` (a pre-release; previously `1.3.0`) is the `org.jetbrains.compose.material3.adaptive` value in the docs' version list (`v.list` at the pinned docs commit).
 - android-only-components.md lists the Jetpack `material3-adaptive` and `material3-window-size-class` libraries as not available in `commonMain`; this page uses the `org.jetbrains.compose.material3.adaptive` artifact.
 - Distance line: the common Jetpack adaptive API is documented by android-compose-components / android-compose-ui; this page covers the `org.jetbrains.compose` artifact coordinates.
 
