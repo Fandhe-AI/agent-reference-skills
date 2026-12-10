@@ -75,6 +75,8 @@ curl https://api.stripe.com/v1/charges \
 - `capture=false` authorizes the card but does not move funds; call `/capture` later (typically within 7 days).
 - Webhook events: `charge.succeeded`, `charge.failed`, `charge.captured`, `charge.refunded`, `charge.updated`.
 - Breaking (`2026-09-30.endive`): for India recurring card payments, `payment_method_details.card.mandate` returns the mandate ID even when registration failed and the mandate is `inactive` (previously `null`); the same applies to `mandate` on SetupIntents. Check the mandate's status before relying on it, because an off-session payment with an `inactive` mandate fails. (Source: https://docs.stripe.com/changelog/endive/2026-09-30/surface-india-card-mandate-even-when-inactive)
+- Link funding sources (`2026-11-18.endive`, non-breaking): optional `funding_sources` array at `payment_method_details.link.funding_sources` (or `payment_method_details.card.wallet.link.funding_sources` for card payments with a Link wallet). Only card-funded Link payments return it (the `card` hash mirrors `payment_method_details.card`), and it is available to eligible businesses with access enabled. (Source: https://docs.stripe.com/changelog/endive/2026-11-18/adds-card-details-for-link-payments-to-the-charge-object, retrieved 2026-12-10)
+- PayPay fingerprint (`2026-11-18.endive`, non-breaking): read-only `payment_method_details.paypay.fingerprint` on Charges, Payment Attempt Records and Payment Records identifies a PayPay account (string or null). (Source: https://docs.stripe.com/changelog/endive/2026-11-18/fingerprint-property-paypay-payments, retrieved 2026-12-10)
 
 ## Related
 

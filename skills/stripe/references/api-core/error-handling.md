@@ -61,6 +61,7 @@ Stripe uses standard HTTP status codes for success and failure. Failed requests 
 - For `429` errors, implement exponential backoff before retrying.
 - The `message` field for `card_error` is designed to be shown directly to end users.
 - Use `request_log_url` to debug requests in the Stripe Dashboard.
+- New error code (`2026-11-18.endive`, non-breaking): `inactive_api_operation_confirmation_required` (with `doc_url`) is returned for `POST /v1/accounts` requests blocked because the API operation has been inactive; HTTP status `400` and type `invalid_request_error` are unchanged. (Source: https://docs.stripe.com/changelog/endive/2026-11-18/error-code-for-blocked-account-creation-requests, retrieved 2026-12-10)
 
 ## Related
 
