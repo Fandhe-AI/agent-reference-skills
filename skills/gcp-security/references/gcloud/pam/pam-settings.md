@@ -58,7 +58,7 @@ SYNOPSIS
 
 EXAMPLES
     The following command describes effective settings on a project named
-    sample-project, and in location global:
+    PROJECT_ID, and in location global:
 
         $ gcloud beta pam settings describe-effective \
             --project=PROJECT_ID --location=global
@@ -92,7 +92,7 @@ SYNOPSIS
 
 EXAMPLES
     The following command exports PAM settings for the project named
-    sample-project in location global to a local YAML file named
+    PROJECT_ID in location global to a local YAML file named
     pam-settings.yaml:
 
         $ gcloud beta pam settings export --project=PROJECT_ID \
@@ -128,7 +128,7 @@ SYNOPSIS
 
 EXAMPLES
     The following command updates PAM settings for the project named
-    sample-project in location global, using the settings defined in a file
+    PROJECT_ID in location global, using the settings defined in a file
     named pam_settings.yaml:
 
         $ gcloud beta pam settings update --project=PROJECT_ID \

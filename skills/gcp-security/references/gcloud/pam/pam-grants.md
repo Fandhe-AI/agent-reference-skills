@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud pam grants approve
 
-Adapted (not in the official docs): in this help text, the `approve` example names the target project with the `PROJECT_ID` placeholder, and adds `--entitlement=ENTITLEMENT`, `--location=LOCATION`, which the SYNOPSIS requires when the argument is a short ID (with a full resource name, as the description says, they are not needed: omit them and `--project`); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `approve` example names the target project with the `PROJECT_ID` placeholder, and adds `--entitlement=ENTITLEMENT`, `--location=LOCATION`, which the SYNOPSIS requires when the argument is a short ID (with a full resource name they are not needed: omit them and `--project`; the description says `ID` where the help says `full name`); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -26,7 +26,7 @@ DESCRIPTION
     Approve a Privileged Access Manager (PAM) grant with a reason.
 
 EXAMPLES
-    The following command approves a grant with the full name GRANT_NAME and a
+    The following command approves a grant with the ID GRANT_NAME and a
     reason of approval reason:
 
         $ gcloud pam grants approve GRANT_NAME --reason="approval reason" \
@@ -124,7 +124,7 @@ NOTES
 
 ### gcloud pam grants create
 
-Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder, and adds `--location=LOCATION`, which the SYNOPSIS requires when the argument is a short ID (with a full resource name, as the description says, they are not needed: omit them and `--project`); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder, and adds `--location=LOCATION`, which the SYNOPSIS requires when the argument is a short ID (with a full resource name they are not needed: omit them and `--project`; the description says `ID` where the help says `full name`); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -142,7 +142,7 @@ DESCRIPTION
 
 EXAMPLES
     The following command creates a new grant against the entitlement with the
-    full name ENTITLEMENT_NAME, a requested duration of 1 hour 30 minutes, a
+    ID ENTITLEMENT_NAME, a requested duration of 1 hour 30 minutes, a
     justification of some justification and two additional email recipients
     abc@example.com and xyz@example.com:
 
@@ -243,7 +243,7 @@ NOTES
 
 ### gcloud pam grants deny
 
-Adapted (not in the official docs): in this help text, the `deny` example names the target project with the `PROJECT_ID` placeholder, and adds `--entitlement=ENTITLEMENT`, `--location=LOCATION`, which the SYNOPSIS requires when the argument is a short ID (with a full resource name, as the description says, they are not needed: omit them and `--project`); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `deny` example names the target project with the `PROJECT_ID` placeholder, and adds `--entitlement=ENTITLEMENT`, `--location=LOCATION`, which the SYNOPSIS requires when the argument is a short ID (with a full resource name they are not needed: omit them and `--project`; the description says `ID` where the help says `full name`); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -259,7 +259,7 @@ DESCRIPTION
     Deny a Privileged Access Manager (PAM) grant with a reason.
 
 EXAMPLES
-    The following command denies a grant with the full name GRANT_NAME and a
+    The following command denies a grant with the ID GRANT_NAME and a
     reason of denial reason:
 
         $ gcloud pam grants deny GRANT_NAME --reason="denial reason" \
@@ -374,7 +374,7 @@ DESCRIPTION
     Show details of a Privileged Access Manager (PAM) grant.
 
 EXAMPLES
-    The following command describes a grant with the full name GRANT_NAME:
+    The following command describes a grant with the ID GRANT_NAME:
 
         $ gcloud pam grants describe GRANT_NAME \
             --project=PROJECT_ID \
@@ -487,7 +487,7 @@ DESCRIPTION
 
 EXAMPLES
     The following command lists all grants associated with an entitlement with
-    the full name ENTITLEMENT_NAME:
+    the ID ENTITLEMENT_NAME:
 
         $ gcloud pam grants list --entitlement=ENTITLEMENT_NAME \
             --location=LOCATION
@@ -597,7 +597,7 @@ NOTES
 
 ### gcloud pam grants revoke
 
-Adapted (not in the official docs): in this help text, the `revoke` example names the target project with the `PROJECT_ID` placeholder, and adds `--entitlement=ENTITLEMENT`, `--location=LOCATION`, which the SYNOPSIS requires when the argument is a short ID (with a full resource name, as the description says, they are not needed: omit them and `--project`); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `revoke` example names the target project with the `PROJECT_ID` placeholder, and adds `--entitlement=ENTITLEMENT`, `--location=LOCATION`, which the SYNOPSIS requires when the argument is a short ID (with a full resource name they are not needed: omit them and `--project`; the description says `ID` where the help says `full name`); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -613,7 +613,7 @@ DESCRIPTION
     Revoke a Privileged Access Manager (PAM) grant with a reason.
 
 EXAMPLES
-    The following command revokes a grant with the full name GRANT_NAME and a
+    The following command revokes a grant with the ID GRANT_NAME and a
     reason of revoke reason:
 
         $ gcloud pam grants revoke GRANT_NAME --reason="revoke reason" \
@@ -735,7 +735,7 @@ DESCRIPTION
 
 EXAMPLES
     The following command searches for and lists all grants you have created
-    which are associated with an entitlement with the full name
+    which are associated with an entitlement with the ID
     ENTITLEMENT_NAME:
 
         $ gcloud pam grants search --entitlement=ENTITLEMENT_NAME \
@@ -743,7 +743,7 @@ EXAMPLES
             --location=LOCATION
 
     The following command searches for and lists all grants you have approved
-    or denied which are associated with an entitlement with the full name
+    or denied which are associated with an entitlement with the ID
     ENTITLEMENT_NAME:
 
         $ gcloud pam grants search --entitlement=ENTITLEMENT_NAME \
@@ -751,7 +751,7 @@ EXAMPLES
             --location=LOCATION
 
     The following command searches for and lists all grants you can approve
-    which are associated with an entitlement with the full name
+    which are associated with an entitlement with the ID
     ENTITLEMENT_NAME:
 
         $ gcloud pam grants search --entitlement=ENTITLEMENT_NAME \
@@ -970,7 +970,7 @@ SYNOPSIS
 
 ### gcloud beta pam grants withdraw
 
-Adapted (not in the official docs): in this help text, the `withdraw` example names the target project with the `PROJECT_ID` placeholder, and adds `--entitlement=ENTITLEMENT`, `--location=LOCATION`, which the SYNOPSIS requires when the argument is a short ID (with a full resource name, as the description says, they are not needed: omit them and `--project`); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `withdraw` example names the target project with the `PROJECT_ID` placeholder, and adds `--entitlement=ENTITLEMENT`, `--location=LOCATION`, which the SYNOPSIS requires when the argument is a short ID (with a full resource name they are not needed: omit them and `--project`; the description says `ID` where the help says `full name`); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -984,7 +984,7 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 
 EXAMPLES
-    The following command withdraws a grant with the full name GRANT_NAME:
+    The following command withdraws a grant with the ID GRANT_NAME:
 
         $ gcloud beta pam grants withdraw GRANT_NAME \
             --project=PROJECT_ID \

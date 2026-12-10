@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud pam operations delete
 
-Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder, and adds `--location=LOCATION`, which the SYNOPSIS requires when the argument is a short ID (with a full resource name, as the description says, they are not needed: omit them and `--project`); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder, and adds `--location=LOCATION`, which the SYNOPSIS requires when the argument is a short ID (with a full resource name they are not needed: omit them and `--project`; the description says `ID` where the help says `full name`); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -27,7 +27,7 @@ DESCRIPTION
     Delete a Privileged Access Manager (PAM) long running operation.
 
 EXAMPLES
-    The following command deletes an operation with the full name
+    The following command deletes an operation with the ID
     OPERATION_NAME:
 
         $ gcloud pam operations delete OPERATION_NAME \
@@ -129,7 +129,7 @@ DESCRIPTION
     Show details of a Privileged Access Manager (PAM) long running operation.
 
 EXAMPLES
-    The following command describes an operation with the full name
+    The following command describes an operation with the ID
     OPERATION_NAME:
 
         $ gcloud pam operations describe OPERATION_NAME \
@@ -360,7 +360,7 @@ DESCRIPTION
     completes and then display its result.
 
 EXAMPLES
-    The following command polls an operation with the full name OPERATION_NAME:
+    The following command polls an operation with the ID OPERATION_NAME:
 
         $ gcloud pam operations wait OPERATION_NAME \
             --location=LOCATION
