@@ -151,7 +151,6 @@ skills/storybook/
         security.md
         static-dirs.md
         stories.md
-        story-sorts.md
         swc.md
         tags.md
         typescript.md
@@ -184,19 +183,14 @@ skills/storybook/
         vitest.md
     ai/
       README.md
-      agents-md.md
+      agentic-review.md
+      agentic-setup.md
       best-practices.md
-      connect.md
       manifests.md
       mcp-server.md
-      mcp-server-api.md   # 10.x のみ
+      mcp-server-api.md
+      mcp-sharing.md
       overview.md
-      published-storybook.md
-      skill-component-docs.md
-      skill-setup.md
-      skill-test-stories.md
-      skill-ui-review.md
-      skill-write-stories.md
     addons/
       README.md
       addon-knowledge-base.md
