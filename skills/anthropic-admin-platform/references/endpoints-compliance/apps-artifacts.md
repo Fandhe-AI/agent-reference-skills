@@ -11,11 +11,13 @@ Read-only access to claude.ai chat Artifact versions (documents/code generated i
 | GET | `/v1/compliance/apps/artifacts/{artifact_version_id}` | Get artifact version metadata (no content body) |
 | GET | `/v1/compliance/apps/artifacts/{artifact_version_id}/content` | Download the full text content of an artifact version |
 
+Adapted (not in the official docs): the URL is double-quoted and variables use `${VAR}` form so an ID containing whitespace cannot add URLs or options.
+
 ```bash
-curl https://api.anthropic.com/v1/compliance/apps/artifacts/$ARTIFACT_VERSION_ID \
+curl "https://api.anthropic.com/v1/compliance/apps/artifacts/${ARTIFACT_VERSION_ID}" \
     -H "Authorization: Bearer $ANTHROPIC_COMPLIANCE_API_KEY"
 
-curl https://api.anthropic.com/v1/compliance/apps/artifacts/$ARTIFACT_VERSION_ID/content \
+curl "https://api.anthropic.com/v1/compliance/apps/artifacts/${ARTIFACT_VERSION_ID}/content" \
     -H "Authorization: Bearer $ANTHROPIC_COMPLIANCE_API_KEY"
 ```
 

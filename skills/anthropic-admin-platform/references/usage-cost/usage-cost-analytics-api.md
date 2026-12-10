@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api / last verified: 2026-11-14 -->
+<!-- source: https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api / last verified: 2026-12-10 -->
 
 # Usage and Cost Analytics API
 
@@ -225,12 +225,25 @@ Neither counts toward the five-dimension limit, and `limit` doesn't apply to the
 - Amounts are decimal strings in cents with six decimal places: `"41280.000000"` is $412.80 USD.
 - Priority Tier: requests served under a commitment show `service_tier: "priority"` on usage but contribute zero token cost to `amount` and `list_amount`; the commitment fee is billed separately and isn't in this data; web search on those requests is billed at the standard rate; requests beyond committed capacity are priced at the standard tier.
 - Date ranges: both ends are rounded down to a UTC bucket boundary (to the hour when `time_bucket_width` isn't set), so with `1h` a `starting_at` of `2026-09-01T10:43:00Z` is treated as `2026-09-01T10:00:00Z`. A request spans at most 31 days.
-- Data freshness: `data_refreshed_at` is on every response (`null` with empty `data` when no data is available yet). Typically refreshes within 4 hours, up to 24 hours; values can be revised until about 7 days after the end of the calendar month (October 1 values can change until about November 7). For stable repeated calls set `ending_at` at or before a seen `data_refreshed_at`; for final totals query only months that ended at least 7 days ago. All pages of a query read the same snapshot.
+- Data freshness: `data_refreshed_at` is on every response (`null` with empty `data` when no data is available yet). Typically refreshes within 4 hours, up to 24 hours; values can change later, and there is no fixed date after which a month's values are final. For stable repeated calls set `ending_at` at or before a seen `data_refreshed_at`. All pages of a query read the same snapshot.
 - Default workspace: it has its own `wrkspc_` ID like every other workspace; List Workspaces leaves it out unless `include_default=true`; Get Workspace returns `"name": "Default"` for it.
 - Per-user Claude Code cost: call the cost endpoint with `products[]=claude_code&group_by[]=actor`. Console organizations can also use the Claude Code Analytics API.
 - Integrations should set a User-Agent header such as `User-Agent: YourApp/1.0.0 (https://yourapp.com)`.
 - The migration sections' before / after SDK snippets are omitted here; see the source page.
-- Source: https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api (retrieved 2026-11-14)
+- Parent organization: with a `read:analytics` key created at the parent organization level (see https://platform.claude.com/docs/en/manage-claude/admin-api-keys#create-a-key-for-a-parent-organization), both endpoints report across the child organizations; rows sum across them by default. `group_by[]=organization_id` gives each child its own rows and `organization_ids[]` limits the report to the listed child IDs (an ID that is not a child matches nothing). `organization_id` and `organization_ids[]` return an error for any caller except a parent organization's key. Example (rows carry `row.group.organization_id`):
+
+```bash
+curl --globoff "https://api.anthropic.com/v1/organizations/analytics/cost?\
+starting_at=2026-10-01T00:00:00Z&\
+ending_at=2026-11-01T00:00:00Z&\
+group_by[]=organization_id&\
+limit=100" \
+  -H "anthropic-version: 2026-10-21" \
+  -H "anthropic-beta: analytics-usage-cost-2026-08-24" \
+  -H "x-api-key: $ANTHROPIC_API_KEY"
+```
+
+- Source: https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api (retrieved 2026-12-10)
 
 ## Related
 

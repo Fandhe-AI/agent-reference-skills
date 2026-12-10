@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/manage-claude/wif-providers/gcp / last verified: 2026-08-07 -->
+<!-- source: https://platform.claude.com/docs/en/manage-claude/wif-providers/gcp / last verified: 2026-12-10 -->
 
 # Use WIF with Google Cloud
 
@@ -32,6 +32,8 @@ RESPONSE=$(curl -sS https://api.anthropic.com/v1/oauth/token \
 - Match on both `sub` (stable, never reused) and `email` (readable) in the federation rule; find the unique ID with `gcloud iam service-accounts describe SA_EMAIL --format='value(uniqueId)'`.
 - Google identity tokens expire after roughly one hour; SDKs re-invoke the token provider and re-exchange automatically.
 - Scoping warning: the `sub` claim has no stable prefix — never use `subject_prefix` with a trailing `*` for Google tokens; match `sub` exactly via `claims`.
+- GKE pods need not bind Kubernetes service accounts to Google service accounts; they can use the cluster's own OIDC issuer (`https://container.googleapis.com/v1/projects/PROJECT/locations/REGION/clusters/CLUSTER`) with a projected `serviceAccountToken` volume (see wif-kubernetes)
+- Source: https://platform.claude.com/docs/en/manage-claude/wif-providers/gcp (retrieved 2026-12-10)
 
 ## Related
 

@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/manage-claude/compliance-errors / last verified: 2026-10-16 -->
+<!-- source: https://platform.claude.com/docs/en/manage-claude/compliance-errors / last verified: 2026-12-10 -->
 
 # Handle Compliance API errors
 
@@ -41,6 +41,20 @@ Every Compliance API error response, organized by HTTP status code, with cause a
 - 429 (sessions): on a very large session the local session messages endpoint can return "Server busy reading large transcripts" (not a rate limit; retry after the `retry-after` seconds).
 - 500: check `x-should-retry` header before retrying; a value of `false` means the failure is deterministic.
 - 503 (local sessions, `overloaded_error`): three bodies are told apart by message text. `The local-sessions index is temporarily unavailable. Try again shortly.` (transient); `Captured content is temporarily unavailable. Try again shortly.` (usually transient; with a customer-managed encryption key that cannot decrypt, it recurs on the messages endpoint for as long as the key is unusable); `The local-sessions index cannot currently evaluate retention overrides for this page. Try again later.` (non-transient, depends on the organization's data and settings; "for this session" on retrieve/messages). Retry the two "Try again shortly" bodies with backoff without advancing `page`; for "Try again later" do not hold a walk open: restart the list without `page` later, narrow the `created_at` window, or skip that session ID and retry on a later run. Messages page cursors expire 24 hours after the walk's first page.
+
+### Additional errors (2026-12)
+
+- 400 Compliance API not enabled (`invalid_request_error`, `Compliance API is not enabled for this organization`): every endpoint returns it until the API is enabled, and again if an admin turns it off.
+- 400 Missing or invalid version header: `anthropic-version: header is required` (only some endpoints, such as the Security posture endpoint) or `anthropic-version: "2026-10" is not a valid version` (every endpoint). Send a version listed in API versions on every request.
+- 400 Unknown query parameter (for example `Unknown query parameter: 'created_at[gte]'. Did you mean 'created_at.gte'?`): unrecognized parameters are rejected. Range filters use dot notation (`created_at.gte`), arrays take `[]` (`activity_types[]`); the Safety Cases API is the exception (`updated_at[gte]`).
+- 400 Invalid project filter on `GET /v1/compliance/apps/sessions/remote` with `project_ids[]`: not a valid project ID; the ID is a classic project (the filter takes only new-experience `chan_` projects); combined with `user_ids[]`; not exactly one `organization_ids[]` value; or the projects hold more than 5,000 sessions (list without the filter and match each session's `claude_project_id`).
+- 400 Invalid remote session order or filter: `order_by=updated_at` requires `updated_at.gte` or `updated_at.gt` within the last 30 days, allows no other filter except `organization_ids[]`, and `updated_at` filters require `order_by=updated_at`. Upper bounds (`updated_at.lt` / `.lte`) are not available; list in the default order for older sessions.
+- 400 Invalid file ID (`Invalid claude_gen_file_id format: ...` / `Invalid claude_file_id format: ...`): generated-file endpoints accept only `claude_gen_file_...` IDs; file endpoints accept `claude_file_...` and new-experience `claude_proj_file_...` IDs. Pick the endpoint by ID prefix, not by the array it came from (`generated_files` can hold both).
+- 401 covers deactivated or expired keys as well as invalid ones. A request with no key, or a key of another type (for example `sk-ant-api03-...`), returns 404 `not_found_error` with the bare message `Not found` on every endpoint except organization settings and Security posture; check the `x-api-key` header and prefix (`sk-ant-api01-` / `sk-ant-admin01-`). On Google Cloud (Anthropic managed) and Claude Platform on AWS, use the platform's credentials.
+- 404 Project not found: `No project is found with the provided id.` (detail, attachments, collaborators) or `No project found with provided id, or it has already been deleted.` (DELETE). Reconcile against `claude_project_created` / `claude_project_deleted` activities (retention-policy deletions record none).
+- Delete not run (`overloaded_error`, `error.details.error_code` = `deletion_not_run`, `The delete was not run, and nothing was deleted.`): `DELETE .../projects/{project_id}` on a new-experience project, or `DELETE .../chats/files/{claude_file_id}` on one of its files. Do not retry (`x-should-retry: false`); contact your Anthropic representative.
+- Transcript page too large carries `error.details.error_code` = `transcript_page_read_limit_exceeded`.
+- Source: https://platform.claude.com/docs/en/manage-claude/compliance-errors (retrieved 2026-12-10)
 
 ## Related
 

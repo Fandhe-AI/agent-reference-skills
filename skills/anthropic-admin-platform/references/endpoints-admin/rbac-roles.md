@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/api/beta/organization/rbac_roles, https://platform.claude.com/docs/en/api/beta/organization/rbac_roles/list, https://platform.claude.com/docs/en/api/beta/organization/rbac_roles/retrieve, https://platform.claude.com/docs/en/api/beta/organization/rbac_roles/permissions/list / last verified: 2026-10-16 -->
+<!-- source: https://platform.claude.com/docs/en/api/beta/organization/rbac_roles, https://platform.claude.com/docs/en/api/beta/organization/rbac_roles/list, https://platform.claude.com/docs/en/api/beta/organization/rbac_roles/retrieve, https://platform.claude.com/docs/en/api/beta/organization/rbac_roles/permissions/list / last verified: 2026-12-10 -->
 
 # RBAC Roles Admin API
 
@@ -15,17 +15,16 @@ Read-only listing of RBAC Roles and the permissions each grants. Beta, Claude En
 ```http
 curl https://api.anthropic.com/v1/organizations/rbac_roles \
     -H 'anthropic-version: 2023-06-01' \
-    -H 'anthropic-beta: ce-user-management-2026-07-13' \
     -H "Authorization: Bearer $ANTHROPIC_OAUTH_TOKEN"
 ```
 
 ## Options / Props
 
-### Header (required)
+### Header
 
 | Name | Type | Description |
 |------|------|-------------|
-| anthropic-beta | `ce-user-management-2026-07-13` | Required for all RBAC Roles endpoints |
+| anthropic-beta | optional | `ce-user-management-2026-07-13` is deprecated and no longer needed; omit it |
 
 ### Query Parameters (List / List Permissions)
 
@@ -54,10 +53,12 @@ curl https://api.anthropic.com/v1/organizations/rbac_roles \
 
 ## Notes
 
-- Requires the `ce-user-management-2026-07-13` beta header; available only to Claude Enterprise organizations.
+- Beta header: the `ce-user-management-2026-07-13` value is marked deprecated ("no longer needed. Remove it from your requests") in the official `anthropic-beta` value list and the current examples send none, so it is not required (retrieved 2026-12-10); only the sign-out endpoint needs a beta header. Available only to Claude Enterprise organizations.
 - The role `name` field is deprecated and always equals `display_name`; read the role name from `display_name`.
 - A blanket `capability_access_all` / `capability_access_all_ga` action row grants every covered product-feature entitlement; consumers must expand it rather than treat it as a single entitlement, or under-report effective access. Neither blanket mode grants model-access entitlements.
 - `tool_name` and `scope` values containing characters outside `[a-zA-Z0-9_-]` are server-encoded into a stable `{prefix}_{32-hex}` form; the original value is not recoverable from it.
+- Errors (`error.details.error_code`): `organization_type_not_supported` (400; each endpoint's description says which organization types it supports), `parent_organization_required` (400; the endpoint serves only organizations that belong to a parent organization), `rbac_role_not_found` (404).
+- Source: https://platform.claude.com/docs/en/api/beta/organization/rbac/roles (and sibling pages) (retrieved 2026-12-10)
 
 ## Related
 

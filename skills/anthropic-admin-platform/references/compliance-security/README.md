@@ -33,6 +33,13 @@
 | Detect changes in Security posture | Activity Feed の attestation イベントに対する SIEM 検知ルール例 | [security-posture-detect-changes.md](./security-posture-detect-changes.md) |
 | Security posture events reference | Security posture の Activity Feed イベント（attestation 更新）リファレンス | [security-posture-events-reference.md](./security-posture-events-reference.md) |
 | Map Security posture events to OCSF | Security posture イベントの OCSF 1.6.0 マッピング | [security-posture-ocsf-mapping.md](./security-posture-ocsf-mapping.md) |
+| Refused saves on the Security posture page | Security posture ページが attestation の comment を理由に保存を拒否する場合の原因と対処 | [security-posture-refused-saves.md](./security-posture-refused-saves.md) |
+| Roles for the Security posture page | Security posture ページの閲覧・attest・clear・オン/オフを許す role と comment 権限 | [security-posture-roles.md](./security-posture-roles.md) |
 | Security posture results reference | Compliance API security_posture エンドポイントの結果リファレンス | [security-posture-results-reference.md](./security-posture-results-reference.md) |
 | Send Security posture events to your SIEM | Security posture イベントの Activity Feed 取得と SIEM 送信 | [security-posture-send-events.md](./security-posture-send-events.md) |
 | Security posture in the Compliance API | Compliance API の Security posture（Security Center）概要 | [security-posture.md](./security-posture.md) |
+| Enterprise Frontier Safeguards (EFS) | ZDR 相当（beta）: Sealed Safety Data を顧客 bucket に保存、Safety Case を自社で審査 | [efs-overview.md](./efs-overview.md) |
+| Customer-owned storage (EFS) | EFS の顧客所有 bucket: Sealed Safety Data / Transcript / Safety Case の保存先と保持期間 | [efs-customer-owned-storage.md](./efs-customer-owned-storage.md) |
+| Customer-managed keys with EFS | EFS / Enterprise Data Controls での CMEK 取り付け・失効・bucket キーとの関係 | [efs-customer-managed-keys.md](./efs-customer-managed-keys.md) |
+| Anthropic Human Review and Access Transparency (EFS) | Anthropic Human Review の無効化と Access Transparency イベント取得 | [efs-human-review-access-transparency.md](./efs-human-review-access-transparency.md) |
+| Safety Cases API (EFS, beta) | Safety Case / Safety Notice の取得・メッセージ読み取り・respond エンドポイント | [efs-safety-cases-api.md](./efs-safety-cases-api.md) |

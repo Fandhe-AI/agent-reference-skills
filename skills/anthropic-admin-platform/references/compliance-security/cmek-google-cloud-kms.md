@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/manage-claude/cmek-google-cloud-kms / last verified: 2026-11-14 -->
+<!-- source: https://platform.claude.com/docs/en/manage-claude/cmek-google-cloud-kms / last verified: 2026-12-10 -->
 
 # Set up CMEK with Google Cloud KMS
 
@@ -45,8 +45,9 @@ gcloud kms keys add-iam-policy-binding <your-key-name> \
 - Existing key: verification fails unless the key has the label set to `true`. Add it with `gcloud kms keys update <your-key-name> --project=<your-project-id> --location=<region> --keyring=<your-keyring-name> --update-labels=anthropic-org-<ORGANIZATION_UUID>=true`; existing labels are kept. Then do the access grant steps.
 - In Claude on Claude Platform: Encryption keys on the Data retention page > Add key, Display name, select Google Cloud KMS, Continue; check the key has the Organization label; paste the full resource name into Key resource name; Add; Verify (Connected or Connection failed); select the workspace, under Encryption key select the key, Save, confirm and Confirm. In a ZDR organization select Standard data retention first and Accept the terms after Save.
 - In Claude on Claude Enterprise: one key for the whole organization; claude.ai > Organization settings > Data and privacy > Encryption keys > Add key, select Google Cloud KMS, tick the checkbox, Continue, paste the resource name, Add; the check can take up to 30 seconds (Encryption key configured. then Done). Adding turns off or changes some features for every user.
+- Claude Models on Google Cloud (Anthropic managed): the Claude Platform items apply, plus the items that name no product; you need the `roles/claude.admin` IAM role instead of Organization Admin and you open the Claude Console from Google Cloud.
 - Adding or attaching can't be undone. To script this on Claude Platform use the Admin API.
-- Source: https://platform.claude.com/docs/en/manage-claude/cmek-google-cloud-kms (retrieved 2026-11-14)
+- Source: https://platform.claude.com/docs/en/manage-claude/cmek-google-cloud-kms (retrieved 2026-12-10)
 
 ## Related
 
