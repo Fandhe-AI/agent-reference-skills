@@ -46,7 +46,8 @@ EXAMPLES
         $ gcloud logging scopes create LOG_SCOPE_ID \
             --resource-names=projects/my-project,projects/my-project2, \
             projects/PROJECT_ID/locations/global/buckets/BUCKET_ID/views/VIEW_ID_1, \
-            projects/PROJECT_ID/locations/global/buckets/BUCKET_ID/views/VIEW_ID_2,
+            projects/PROJECT_ID/locations/global/buckets/BUCKET_ID/views/VIEW_ID_2, \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      LOG_SCOPE_ID
@@ -392,7 +393,7 @@ GCLOUD WIDE FLAGS
 - Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
 - Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Corrected from the official docs (runnable form only; the help text above is verbatim): the multi-resource example writes `--resource-names` as a comma list with spaces after the commas and a trailing comma; the shell splits it at the spaces (gcloud 593.0.0: "unrecognized arguments"), so the runnable form writes the list without spaces or the trailing comma.
+- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the multi-resource example writes `--resource-names` as a comma list with spaces after the commas and a trailing comma; the shell splits it at the spaces (gcloud 593.0.0: "unrecognized arguments"), so the runnable form writes the list without spaces or the trailing comma.
 - Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
