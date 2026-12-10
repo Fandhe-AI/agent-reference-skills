@@ -67,6 +67,7 @@ import { Meta } from '@storybook/addon-docs/blocks';
 - JSDoc comments on components and props enrich the manifest. In a Vue `<script setup>` SFC, attach the component docblock to a `defineOptions()` call; a docblock on its own at the top of the block is not picked up.
 - If a story file declares `subcomponents`, the manifest includes a `subcomponents` object for that component.
 - With `docgenServer` enabled, the dev server returns 404 for both JSON routes (manifest assembled on demand); read it from a built Storybook or use the debugger. In v11 this affects every React framework, `@storybook/angular-vite`, `@storybook/vue3-vite`, and `storybook-solidjs-vite` by default.
+  - Source inconsistency: the official sentence above lists only React, Angular, Vue, and SolidJS, while the same page (and the `docgenServer` option page) say `docgenServer` is also on by default for Svelte and Web Components when TypeScript is installed. The sentence is kept verbatim; per the `docgenServer` default, the 404 behavior should be expected for those frameworks too (not verified against a running Svelte / Web Components dev server).
 - The debugger shows both manifests plus errors/warnings (filterable). It reads prop tables from React docgen data only, so Angular and Vue components are listed without prop types (the MCP tool `docs-show` still returns their inputs/outputs or API).
 - By default all stories and independent docs pages carry the `manifest` tag; curate by removing it.
 - Docs manifest entries include `id`, `name`, `path`, `title`, and `content` (raw MDX source).
