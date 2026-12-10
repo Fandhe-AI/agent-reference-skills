@@ -10,10 +10,14 @@ Highlights of the 1.13.0 release: content-based sizing for Compose views in Swif
 
 Enable the desktop startup optimization with the `aot {}` block:
 
+Adapted (not in the official docs): `aot` is declared on the build type (`JvmApplicationBuildType`), not directly under `application {}`, so the official `application { aot { ... } }` is replaced with `buildTypes.release.aot { ... }`.
+
 ```kotlin
+import org.jetbrains.compose.desktop.application.dsl.AotMode
+
 compose.desktop {
     application {
-        aot {
+        buildTypes.release.aot {
             mode = AotMode.AotPrebuild
         }
     }
@@ -62,7 +66,7 @@ Dependencies for this release:
 - Desktop, smoother window resizing: set `skiko.rendering.macos.metalSynchronousLiveResize` (macOS with Metal) or `skiko.rendering.windows.direct3DSynchronousLiveResize` (Windows with DirectX) to `true` before showing any windows, with `System.setProperty()` or a JVM `-D` flag. Compose content must fill the entire window.
 - Source inconsistency: the page links its full list of changes to the GitHub release `v1.13.0-beta01`; the stable release is https://github.com/JetBrains/compose-multiplatform/releases/tag/v1.13.0 (released 2026-12-01).
 - Distance line: the underlying androidx.compose API belongs to android-compose-ui / android-compose-components and `androidx.window` to android-platform-core; this page covers org.jetbrains.compose / org.jetbrains.androidx artifacts for Compose Multiplatform.
-- Source inconsistency: the release notes write `application { aot { mode = AotMode.AotPrebuild } }`; in the Compose Gradle plugin at tag v1.13.0, `aot` is declared on the application distributions (`JvmApplicationDistributions.kt`) and the plugin's own test project uses `buildTypes.release { aot { ... } }`. See `compose-desktop/native-distribution.md` for the `buildTypes.release.aot { ... }` form; verify the placement before copying.
+- Source inconsistency: the release notes write `application { aot { mode = AotMode.AotPrebuild } }`; in the Compose Gradle plugin at tag v1.13.0, `aot` (`val aot: AotConfiguration` and `fun aot(Action)`) is declared on `JvmApplicationBuildType` (`JvmApplicationBuildTypes.kt`, reached through `application.buildTypes.release`), and `JvmApplication` / `JvmApplicationDistributions` declare no `aot` (checked 2026-12-10). Adapted: the example above uses `buildTypes.release.aot { ... }`. See `compose-desktop/native-distribution.md`.
 - Source: https://github.com/JetBrains/kotlin-multiplatform-dev-docs/blob/0786b7cdaa9ce828bc12f6b630a1191ae05dd354/topics/whats-new/whats-new-compose-113.md (pinned, fetched 2026-12-10)
 
 ## Related
