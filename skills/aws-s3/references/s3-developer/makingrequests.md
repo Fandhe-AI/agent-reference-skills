@@ -42,7 +42,7 @@ An IAM user can request these temporary security credentials for their own use o
 
 You can use these temporary security credentials in making requests to Amazon S3. The API libraries compute the necessary signature value using those credentials to authenticate your request. If you send requests using expired credentials, Amazon S3 denies the request.
 
-For information on signing requests using temporary security credentials in your REST API requests, see [Signing and authenticating REST requests (AWS signature version 2)](https://docs.aws.amazon.com/AmazonS3/latest/developerguide/RESTAuthentication.html). For information about sending requests using AWS SDKs, see [Making requests using the AWS SDKs](https://docs.aws.amazon.com/AmazonS3/latest/developerguide/MakingAuthenticatedRequests.html). 
+For information about sending requests using AWS SDKs, see [Making requests using the AWS SDKs](https://docs.aws.amazon.com/AmazonS3/latest/developerguide/MakingAuthenticatedRequests.html). 
 
 For more information about IAM support for temporary security credentials, see [Temporary Security Credentials](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp.html) in the *IAM User Guide*.
 
@@ -63,6 +63,7 @@ s3.{{Region}}.amazonaws.com
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/developerguide/MakingRequests.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/developerguide/MakingRequests.md; retrieved 2026-12-02; guide Document history latest entry 2026-06-15)
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/developerguide/RESTAPI.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this guide is borrowed because the page has a "Request endpoints" section and the borrowed block shows the structure of an Amazon S3 endpoint.
 - The access key ID and secret access key quoted in the page are the AWS documentation placeholders (`AKIAIOSFODNN7EXAMPLE` and `wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY`), not real credentials.
+- Omitted: the sentence "For information on signing requests using temporary security credentials in your REST API requests, see Signing and authenticating REST requests (AWS signature version 2)." because https://docs.aws.amazon.com/AmazonS3/latest/developerguide/specify-signature-version.html (retrieved 2026-12-02) states that "Signature Version 2 is being turned off (deprecated) in Amazon S3."
 
 ## Related
 
