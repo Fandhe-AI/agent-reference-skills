@@ -762,9 +762,6 @@ gcloud iap web get-iam-policy \
     --project=PROJECT_ID
 
 gcloud iap web get-iam-policy \
-    --project=PROJECT_ID
-
-gcloud iap web get-iam-policy \
     --resource-type=app-engine \
     --project=PROJECT_ID
 
