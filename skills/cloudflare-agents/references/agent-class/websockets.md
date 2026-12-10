@@ -119,6 +119,8 @@ Protocol frames sent on connect (and again on change for state and MCP): `cf_age
 
 ## Notes
 
+- `onError()` observes errors. If `onConnect()` or startup throws during an upgrade, the client gets a socket that closes with code `1011`, without the error's details; to choose the response instead, override `onFetchError()` (see [internals.md](./internals.md)).
+- To reject a client, check it in your Worker with `onBeforeConnect`, before `routeAgentRequest()` forwards the upgrade; a client rejected there never reaches the Agent and does not wake it (see [routing-authentication.md](../runtime/routing-authentication.md)). You can also reject from `onConnect()` by calling `connection.close()`: the Agent runs no message, callable or state update the client sends after that close, including frames sent as soon as it connects, before it receives the Close frame. `onConnect()` runs inside the Agent, so every client rejected there still wakes it.
 - Hibernation: an idle Agent hibernates while WebSocket connections stay open; a message wakes it and `onMessage()` runs as usual. Keep data in `this.state`, `connection.state` or SQLite, not class fields. Set `static options = { hibernate: false }` to stay in memory.
 - Readonly is enforced inside `setState()`: it blocks client `setState()` and any `@callable()` that calls `this.setState()`. Other work in a callable still runs for a readonly caller, so write state first or check `isConnectionReadonly()` before side effects. On the client a refused write calls `onStateUpdateError`.
 - Adapted from the official docs: the official `promote()` callable let any caller, including a readonly one, call `setConnectionReadonly(connection, false)` on itself, which defeats readonly. Readonly clients can still invoke callables, so any callable that changes permissions must verify authorization server-side (here a placeholder `verifyGrant()` that denies by default) or be removed.
@@ -126,6 +128,7 @@ Protocol frames sent on connect (and again on change for state and MCP): `cf_age
 - The protocol decision is made once when the connection is accepted and survives hibernation. A connection without protocol frames still sends/receives your own messages, `broadcast()`, and `@callable()` calls.
 - Connection state, tags and transports: [websockets.md](../runtime/websockets.md). WebSocket Hibernation API details are in the cloudflare-stateful skill (https://developers.cloudflare.com/durable-objects/).
 - Decorator `@callable()` needs the setup in [callable-methods.md](./callable-methods.md).
+- Source: https://developers.cloudflare.com/agents/agent-class/websockets/ (cloudflare-docs production 9849621, fetched 2026-12-09)
 
 ## Related
 

@@ -220,9 +220,9 @@ Behaviour of Agent features inside a sub-agent:
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
 | `schedule()`/`scheduleEvery()`/`cancelSchedule()`/`getScheduleById()`/`listSchedules()` | method | — | Work, scoped to the sub-agent |
-| `keepAlive()`/`keepAliveWhile()` | method | — | Delegate the heartbeat to the top-level parent |
-| `runFiber()`, `setState()`, `this.sql`, `subAgent()` | method | — | Work against the child's own storage |
-| `getSchedule()`/`getSchedules()` | method | — | Throw inside sub-agents |
+| `keepAlive()`/`keepAliveWhile()` | method | — | Work. The heartbeat is stored in the sub-agent and the top-level parent's alarm wakes it, which keeps the whole tree awake |
+| `runFiber()`, `queue()`, `setState()`, `this.sql`, `subAgent()` | method | — | Work against the child's own storage (queued items are stored and run in the child) |
+| `getSchedule()`/`getSchedules()` | method | — | Work inside sub-agents but are deprecated; prefer `getScheduleById()` and `listSchedules()` |
 
 ## Notes
 
@@ -230,11 +230,13 @@ Behaviour of Agent features inside a sub-agent:
 - `SubAgentStub<T>` exposes only user-defined methods, not inherited ones (lifecycle hooks, `setState`, `broadcast`, `sql`...). Sync return types are wrapped in `Promise`.
 - Child classes are discovered through `ctx.exports`; the child class name cannot be `Sub` (`/sub/` is the URL separator). A facet-only child need not be in `new_sqlite_classes`.
 - Tests with `@cloudflare/vitest-plugin` may need facet classes as test-only DO bindings (keep them out of `new_sqlite_classes`, test wrangler config only).
-- Abort and delete are transitive; abort preserves storage, delete wipes it. `this.destroy()` in a sub-agent delegates to the parent: treat as fire-and-forget.
+- Abort and delete are transitive; abort preserves storage, delete wipes it. `this.destroy()` in a sub-agent delegates to the parent: treat as fire-and-forget. The parent drops its wakes for the sub-agent and its descendants, removes the registry entry, and asks the runtime to wipe the child's storage (which holds its schedules).
+- Each child keeps its schedules, queued items, fibers and keep-alive heartbeat in its own SQLite storage. The top-level parent owns the physical Durable Object alarm (facets have no independent alarm slots), keeps one wake per child that has work due, and calls into that child when the alarm fires; the callback runs with the sub-agent as `this`.
 - Different classes may share a name; the internal key is class name plus facet name. `this.name` in a child is the facet name.
 - Workflows started from a sub-agent are tracked in the child's SQLite; add child wrapper methods to control them (see [run-workflows.md](./run-workflows.md)).
 - Do not authenticate sub-agent access by name alone: use `onBeforeSubAgent`. If you return a modified `Request`, preserve WebSocket upgrade headers.
 - Sub-agents use Durable Object facets; see the cloudflare-stateful skill (https://developers.cloudflare.com/durable-objects/) for DO-level behaviour.
+- Source: https://developers.cloudflare.com/agents/agent-class/sub-agents/ (cloudflare-docs production 9849621, fetched 2026-12-09)
 
 ## Related
 

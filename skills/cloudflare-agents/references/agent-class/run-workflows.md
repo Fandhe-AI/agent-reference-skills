@@ -159,7 +159,7 @@ Properties: `agent` (stub for Agent RPC; RPC-only for sub-agent origins), `insta
 |------|------|---------|-------------|
 | `reportProgress(progress)` | non-durable | — | Triggers `onWorkflowProgress`; may repeat on retry |
 | `broadcastToClients(message)` | non-durable | — | Broadcast to WebSocket clients of the Agent |
-| `waitForApproval(step, options?)` | non-durable | — | Waits for approval; throws `WorkflowRejectedError` if rejected |
+| `waitForApproval(step, options?)` | non-durable | — | Waits for approval; returns the metadata passed to `approveWorkflow()` (or `undefined`); throws `WorkflowRejectedError` if rejected. If no decision arrives before `timeout`, the error from `step.waitForEvent()` propagates; the timeout defaults to 24 hours and accepts up to 365 days |
 | `step.reportComplete(result?)` | durable | — | Report successful completion |
 | `step.reportError(error)` | durable | — | Report an error |
 | `step.sendEvent(event)` | durable | — | Send a custom event to the Agent |
@@ -211,12 +211,14 @@ Limits:
 
 ## Notes
 
+- Cloudflare Workflows is a separate product; a Workflow instance runs on the Workflows service, not inside the Agent. The Agent's workflow methods start instances, send them events, pause, resume, terminate and restart them, and keep a record of each instance the Agent started; they do not run the steps. See the cloudflare-stateful skill.
 - `terminate()`, `pause()`, `resume()` and `restart()` are not yet supported in local `wrangler dev`; they work when deployed.
 - Workflows cannot open WebSocket connections; use `broadcastToClients()`.
 - Sub-agents may call `runWorkflow()`; tracking lives in the child's `cf_agents_workflows` table and `getWorkflows()` only sees the calling agent's rows. Parents cannot call inherited methods on `SubAgentStub`, so add wrapper methods on the child. For sub-agent origins, `this.agent` is RPC-only; use `routeSubAgentRequest()` for HTTP/WebSocket.
 - Routing constraints: the originating Agent is re-resolved by name via `getAgentByName`, so start workflows from name-addressed Agents (not raw DO IDs); preserve class names when bundling (esbuild `keepNames: true`); `agentBinding` from a sub-agent is the root binding.
 - Use `metadata` for queryable info and a retention policy for the tracking table; rename bindings with `migrateWorkflowBinding()`.
 - Workflows product docs: cloudflare-stateful skill (workflows; https://developers.cloudflare.com/workflows/). `processData` and `userId` in the snippets are placeholders.
+- Source: https://developers.cloudflare.com/agents/agent-class/run-workflows/ (cloudflare-docs production 9849621, fetched 2026-12-09)
 
 ## Related
 

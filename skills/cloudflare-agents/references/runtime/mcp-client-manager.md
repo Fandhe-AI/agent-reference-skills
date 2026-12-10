@@ -157,7 +157,7 @@ Constructor `new MCPClientManager(name, version, options?)` third argument:
 | `transport` | — | — | `type` is `"auto"`, `"streamable-http"`, or `"sse"`; also takes `authProvider` and MCP transport options such as `requestInit` for headers. |
 | `client` | — | — | MCP client options, such as `capabilities` to advertise. |
 | `clientId` | — | — | A pre-registered OAuth client ID. |
-| `retry` | — | 3 attempts, 500 ms base, 5 s max | Retry policy for connecting and reconnecting. |
+| `retry` | — | 3 attempts, 500 ms base, 5 s max | How many quick attempts each connection makes before the server counts as failed. |
 
 `connectToServer()` states:
 
@@ -191,13 +191,17 @@ A `filter` limits results by `serverId`, `serverName`, or connection `state` (on
 
 ## Notes
 
-- Adding a server is three calls: `registerServer()` (stores without connecting), `connectToServer()`, `discoverIfConnected()`. Servers stay registered after the object leaves memory; on next start the manager reconnects to every stored server in the background.
+- Adding a server is three calls: `registerServer()` (stores without connecting), `connectToServer()`, `discoverIfConnected()`. Servers stay registered after the object leaves memory; on next start the manager reconnects to every stored server in the background, so startup never waits on an MCP server.
+- A connection that fails after its quick attempts, or whose authorization was refused, is recorded as `failed`. Nothing retries it on a timer, and later starts do not contact the server again. `connectToServer(id)` is the explicit retry: it clears the recorded failure and the step-up budget before it connects. For which failures count as refused, see the Failures and reconnecting section of https://developers.cloudflare.com/agents/model-context-protocol/apis/client-api/.
+- Connection work for one server runs one operation at a time (`connectToServer()`, `discoverIfConnected()`, OAuth callback handling and restore for the same server wait for each other); work for different servers runs in parallel.
+- When a request needs the user to authorize again (such as a tool call that needs a scope the grant lacks), `callTool()`, `readResource()` and `getPrompt()` throw `MCPAuthorizationRequiredError` with the link in `authUrl`, and the server moves to `authenticating`. A call for a `serverId` with no connection throws `MCPConnectionNotFoundError`.
 - OAuth: the manager is a selective capability. It matches the callback by its `state` parameter, completes the token exchange, connects, and responds before `onRequest()`. By default it redirects to the callback URL's origin. On failure it adds an `error` query parameter to `errorRedirect`; `customHandler: (result) => Response` returns your own page. The error text can come from the OAuth provider, so escape it before rendering. For custom OAuth storage use `createAuthProvider` or `transport.authProvider`.
 - Elicitation: configure handlers in `onStart()` so they exist after every wake; advertised modes are stored with each server. Handlers and in-flight calls are in memory only, so retry a call that was waiting for input if the object was evicted.
 - RPC calls do not start the Lifecycle: call `await this.lifecycle.start()` first. When the object is destroyed the manager closes every connection.
 - Servers are stored in the `cf_agents_mcp_servers` table; the default OAuth provider stores client registrations and tokens in the object's key-value storage.
 - Adapted from the official docs: both `onRequest()` examples originally served any caller that reaches the object (listing tools, registering a server, running model-driven tool calls); they now call a fail-closed `isAuthorizedCaller()` placeholder. Also authenticate in the Worker first.
-- On the `Agent` class, `this.mcp` is this manager, `addMcpServer()` runs register, connect, and discover in one call, and `removeMcpServer()`, `getMcpServers()`, and `useAgent({ onMcpUpdate })` wrap it. This consumes MCP servers; publishing an MCP server is a different topic (MCP spec: mcp-spec skill).
+- On the `Agent` class, `this.mcp` is this manager, `addMcpServer()` runs register, connect, and discover in one call, and `reconnectMcpServer()`, `removeMcpServer()`, `getMcpServers()`, and `useAgent({ onMcpUpdate })` wrap it. This consumes MCP servers; publishing an MCP server is a different topic (MCP spec: mcp-spec skill).
+- Source: https://developers.cloudflare.com/agents/runtime/capabilities/mcp-client-manager/ (cloudflare-docs production 9849621, fetched 2026-12-09)
 
 ## Related
 

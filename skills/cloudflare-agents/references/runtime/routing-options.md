@@ -33,8 +33,8 @@ export default {
 | `locationHint` | `DurableObjectLocationHint` | — | Hints where to create objects, such as `"enam"`. |
 | `props` | `object` | — | JSON-serializable values passed to `onStart(props)` when the request starts the object. |
 | `routingRetry` | `false \| RoutingRetryOptions` | enabled | Retries transient Durable Object errors. |
-| `onBeforeConnect` | `(request, route) => Response \| Request \| void` | — | Runs in the Worker before a WebSocket upgrade is forwarded. |
-| `onBeforeRequest` | `(request, route) => Response \| Request \| void` | — | Runs in the Worker before an HTTP request is forwarded. |
+| `onBeforeConnect` | `(request, route) => Response \| Request \| void` | — | Runs in the Worker before a WebSocket upgrade is forwarded. `route` is the matched `{ className, name }`. |
+| `onBeforeRequest` | `(request, route) => Response \| Request \| void` | — | Runs in the Worker before an HTTP request is forwarded. `route` is the matched `{ className, name }`. |
 
 `RoutingRetryOptions`:
 
@@ -106,12 +106,13 @@ export default {
 ## Notes
 
 - Adapted from the official docs: the props example in the page derived `userId` from a client-supplied `x-user-id` header and passed it as props; identities must come from a verified session, so only the server-decided `plan` is passed here.
-- `cors: true` adds `Access-Control-Allow-Origin: *`, `Access-Control-Allow-Methods: GET, POST, HEAD, OPTIONS`, `Access-Control-Allow-Headers: *`, and `Access-Control-Max-Age: 86400` to every matched HTTP response. Matched `OPTIONS` requests get the headers without reaching the object; responses returned by `onBeforeRequest` also get them. WebSocket upgrade responses never do. For credentialed requests pass your own headers with a specific origin (not `*`).
+- `cors: true` adds `Access-Control-Allow-Origin: *`, `Access-Control-Allow-Methods: GET, POST, HEAD, OPTIONS`, `Access-Control-Allow-Headers: *`, and `Access-Control-Max-Age: 86400` to every matched HTTP response. Matched `OPTIONS` requests get the headers without running the hooks or reaching the object; responses returned by `onBeforeRequest` also get them. WebSocket upgrade responses never do. For credentialed requests pass your own headers with a specific origin (not `*`).
 - `useAgent` and `AgentClient` build `/agents/...` paths. With another prefix, pass the full path as their `basePath` option, such as `basePath: "api/v1/my-agent/alice"`.
 - An object in a jurisdiction has a different ID from an object with the same name outside it; use the same `jurisdiction` every time. The location hint applies only when the object is first created.
 - Props only reach a cold object; a warm object has already run startup and ignores them. Do not rely on props for values needed on every request. The same props go to whichever object the URL matches. To start an object over RPC with props, call `lifecycle.start(props)`.
 - `routingRetry` retries errors the platform marks retryable and not caused by overload, with exponential backoff and jitter. Pass `routingRetry: false` to turn it off.
 - Placement values: see Durable Objects data location docs (cloudflare-stateful).
+- Source: https://developers.cloudflare.com/agents/runtime/routing/options/ (cloudflare-docs production 9849621, fetched 2026-12-09)
 
 ## Related
 

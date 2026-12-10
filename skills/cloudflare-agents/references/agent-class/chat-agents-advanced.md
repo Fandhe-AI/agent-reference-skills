@@ -10,24 +10,19 @@ Continuation of the chat-agents page for `AIChatAgent`: custom request data, typ
 
 Custom request data:
 
-Adapted (not in the official docs): a comment is added that `options.body` is client-controlled (see Notes).
-
 ```ts
 const { messages, sendMessage } = useAgentChat({
 	agent,
 	body: {
 		timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
-		userId: currentUser.id,
+		locale: navigator.language,
 	},
 });
 
 // Server
 export class ChatAgent extends AIChatAgent {
 	async onChatMessage(_onFinish, options) {
-		// options.body is client-controlled: use it for preferences such as
-		// timezone, never as an identity. Derive the user from the authenticated
-		// connection/route (the Agent name), not from body.userId.
-		const { timezone, userId } = options?.body ?? {};
+		const { timezone, locale } = options?.body ?? {};
 		// ...
 	}
 }
@@ -428,7 +423,7 @@ Streaming and storage controls:
 | `cancelOnClientAbort` | `boolean` | `false` | Browser abort/cleanup also cancels the server turn; explicit `stop()` always cancels |
 | `maxPersistedMessages` | `number` | — | How many messages SQLite stores |
 | `pruneMessages()` | AI SDK function | — | What the model sees (LLM context) |
-| Row-size compaction | automatic | starts at roughly 1.8 MB | Workers SQLite rows have a hard 2 MB maximum |
+| Large messages | automatic | split across rows above 7.9 MB of serialized JSON | `AIChatAgent` stores messages through Sessions; a message larger than one SQLite row value is split across rows and read back byte for byte |
 | `onData(part)` | `useAgentChat` callback | — | Receives data parts including transient ones |
 | `body` | `object \| () => object` | — | Custom data on every request; read as `options.body` on the server |
 
@@ -438,18 +433,20 @@ Streaming and storage controls:
 
 - Adapted from the official docs: the language model middleware example reads `result.content` (an array of parts) instead of a top-level `text`, sets `specificationVersion: "v3"`, and adds a `wrapStream` so streamed output is masked. The stream part shapes (`text-delta` with `id` / `delta`, `text-end` with `id`) follow the AI SDK skill; its documented middleware page targets `LanguageModelV4Middleware` / `specificationVersion: "v4"`, so use the matching V-number for your installed `ai` major.
 - Masking each `text-delta` independently can miss values split across deltas, so the example buffers each text block until `text-end` (output for that block is delayed and held in memory). Reasoning parts and tool input are not masked.
-- Adapted from the official docs: the custom-data example sends `userId` in `body` and reads it on the server; `body` is supplied by the client, so a comment now warns not to treat it as an identity.
+- `body` is supplied by the client: the current official example sends preferences (`timezone`, `locale`) rather than a `userId`. Treat `options.body` as untrusted input, not as proof of identity; derive the user from the authenticated connection/route (see [routing-authentication.md](../runtime/routing-authentication.md)).
 - Streams resume automatically after reconnect with no configuration: chunks are buffered in SQLite, the server keeps streaming while the client is away, and a reconnecting client receives all buffered chunks and then live data. Generic client stream abort stays local to the browser, so the server turn keeps running.
 - `onData` fires on new messages, stream resumption and cross-tab broadcasts.
-- Row-size protection: tool output compaction first (large outputs replaced with a summary telling the model to re-run the tool), then text truncation. Compacted messages carry `metadata.compactedToolOutputs`.
-- `maxPersistedMessages`, `pruneMessages()` and automatic compaction are independent controls for storage, LLM context and per-row size.
+- Large messages: a message larger than one SQLite row value (7.9 MB of serialized JSON) is split across rows and read back byte for byte, so a large tool output is kept whole; nothing is compacted or truncated and there is no `metadata.compactedToolOutputs`. A single streamed chunk larger than 1.9 MB of serialized JSON still reaches connected clients live but is left out of stream replay, so a client that reconnects mid-stream gets the finished message instead of that chunk. Earlier versions compacted rows at roughly 1.8 MB (tool output summary, then text truncation).
+- `maxPersistedMessages` and `pruneMessages()` are independent controls for storage and LLM context; large messages are split across rows automatically.
+- Reconcile tool calls across transcript updates: when a client resubmits a transcript, `AIChatAgent` reconciles assistant messages against server state before storing them, which keeps tool results attached to the right turn when a provider reuses a `toolCallId`. Custom chat hosts can use `reconcileMessages()` from `agents/chat`, which matches messages against server rows one-to-one and checks the tool name and input as well as the call ID. It replaces `resolveToolMergeId()`, which is removed because its conversation-wide lookup could match the wrong turn when call IDs repeat. `agents/chat` exports are not kept between releases (see [chat-agents.md](./chat-agents.md)).
 - Providers: the server decides the model, the client need not change. Keys come from `this.env` secrets (`wrangler secret put OPENAI_API_KEY`), never from code. Model IDs (`gpt-4o`, `claude-sonnet-4-20250514`, `@cf/zai-org/glm-4.7-flash`) are verbatim from the source.
 - Multiple middlewares compose in order: `[first, second]` applies as `first(second(model))`. The guardrail example's `wrapGenerate` only intercepts non-streaming generation (e.g. `generateObject`/`generateText`); `streamText` uses `wrapStream`, so that middleware as written would not redact streamed output. This is a caveat on the source example, not a change to it.
 - `ToolLoopAgent` is for in-process subagents, not a replacement for `streamText` in `onChatMessage` (which needs `this.env`, `this.messages`, `options.body`). The research agent has its own token budget; only the summary returns to the parent. Durable Object sub-agents are in [sub-agents.md](./sub-agents.md) and retained streaming tools in [agent-tools.md](./agent-tools.md).
 - Each `yield` from an async-generator `execute` updates the client tool part with `preliminary: true`; the last yielded value is the final output.
 - AI SDK concepts (`prepareStep`, `wrapLanguageModel`, `generateObject`, `ToolLoopAgent`, preliminary tool results) belong to the vercel-ai-sdk skill.
-- Placeholders (defined elsewhere in an application): `pruneMessages` (exported by `ai`), `agent`, `currentUser`, `getToken`, `ai`, `cheapModel`, `expensiveModel`, `searchTool`, `analyzeTool`, `summarizeTool`, `baseModel`, `myModel`, `researchModel`, `orchestratorModel`, `webSearchTool`.
+- Placeholders (defined elsewhere in an application): `pruneMessages` (exported by `ai`), `agent`, `getToken`, `ai`, `cheapModel`, `expensiveModel`, `searchTool`, `analyzeTool`, `summarizeTool`, `baseModel`, `myModel`, `researchModel`, `orchestratorModel`, `webSearchTool`.
 - The snippets are consecutive excerpts, not one file; JS variants from the source are omitted.
+- Source: https://developers.cloudflare.com/agents/agent-class/communication-channels/chat/chat-agents/ (cloudflare-docs production 9849621, fetched 2026-12-09)
 
 ## Related
 
