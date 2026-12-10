@@ -12,7 +12,7 @@ type EdgesStore<EdgeType extends Edge = Edge> = {
 };
 ```
 
-### 使用例
+### Example
 
 ```tsx
 import { useEdgesStore, type EdgesStore } from '@xyflow/react';

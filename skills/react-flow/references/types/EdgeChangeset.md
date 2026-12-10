@@ -20,7 +20,7 @@ class EdgeChangeset<EdgeType extends EdgeBase = EdgeBase> {
 }
 ```
 
-### 使用例
+### Example
 
 Adapted (not in the official docs): the official page shows these snippets separately; they are combined here into one block.
 

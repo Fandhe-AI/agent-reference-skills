@@ -9,7 +9,7 @@ function useViewportStore(): ViewportStore;
 function useViewportStore<StateSlice>(selector: (state: ViewportStore) => StateSlice): StateSlice;
 ```
 
-### 使用例
+### Example
 
 ```tsx
 import { useViewportStore } from '@xyflow/react';

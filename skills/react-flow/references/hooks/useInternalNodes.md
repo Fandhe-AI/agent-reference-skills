@@ -8,7 +8,7 @@ Returns the internal node objects for the given node IDs. The component re-rende
 useInternalNodes<NodeType extends Node = Node>(ids: readonly string[]): InternalNode<NodeType>[]
 ```
 
-### 使用例
+### Example
 
 ```tsx
 import { useInternalNodes } from '@xyflow/react';

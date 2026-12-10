@@ -1,35 +1,35 @@
 # Migrate to v13
 
-`@xyflow/react` v12 から v13 へのマイグレーションガイド。v13 はパフォーマンス改善が中心で、ほとんどのアプリは小さな変更で移行できる。React 18 と Zustand 5 が必須で、UMD ビルドは廃止された。
+Migration guide from `@xyflow/react` v12 to v13. v13 focuses on performance, and most apps migrate with small changes. React 18 and Zustand 5 are required, and the UMD build is discontinued.
 
 ## Signature / Usage
 
-### インストール
+### Installation
 
 ```bash
 npm install @xyflow/react@latest
 ```
 
-### Breaking Changes 一覧
+### Breaking changes
 
-| カテゴリ | 変更内容 |
+| Category | Change |
 |----------|----------|
-| 要件 | React 18 以上、Zustand 5 (Zustand を使う場合) が必須。UMD ビルド廃止 |
-| 変更ハンドリング | `onNodesChange` / `onEdgesChange` は `NodeChangeset` / `EdgeChangeset` を受け取る。`applyNodeChanges` / `applyEdgeChanges` は削除。変更の型名を改名 |
-| ストア | `useStore` は `useNodesStore` / `useEdgesStore` / `useViewportStore` / `useOptionsStore` / `useConnectionStore` / `useSelectionStore` に分割。`useStoreApi` は `useReactFlowStoreApi` に改名 |
-| スタイル | `colorMode` prop は削除 (自動検出 + `forceColorMode`)。CSS は `@layer xyflow` 内。pane の cursor は `::before` に移動 |
-| クリック / ドラッグ閾値 | `nodeClickDistance` 削除。`paneClickDistance` → `paneDragThreshold` |
-| ビューポート | 中断されたアニメーションは `false` で解決。`fitViewOptions.padding` の数値は px |
-| 接続とハンドル | `onConnectEnd` / `onReconnectEnd` の `to` はフロー座標。`useHandleConnections` / `getHandleConnections` / `HandleConnection` 削除。`Handle` 型 → `HandleBounds`。`elevateEdgesOnSelect` 既定 `true` |
+| Requirements | React 18 or later and Zustand 5 (if you use Zustand) are required. UMD build discontinued |
+| Change handling | `onNodesChange` / `onEdgesChange` receive a `NodeChangeset` / `EdgeChangeset`. `applyNodeChanges` / `applyEdgeChanges` are removed. Change types are renamed |
+| Store | `useStore` is split into `useNodesStore` / `useEdgesStore` / `useViewportStore` / `useOptionsStore` / `useConnectionStore` / `useSelectionStore`. `useStoreApi` is renamed to `useReactFlowStoreApi` |
+| Styles | The `colorMode` prop is removed (auto-detection + `forceColorMode`). CSS lives in `@layer xyflow`. The pane cursor moves to `::before` |
+| Click / drag thresholds | `nodeClickDistance` removed. `paneClickDistance` → `paneDragThreshold` |
+| Viewport | Interrupted animations resolve with `false`. A numeric `fitViewOptions.padding` is in px |
+| Connections and handles | `to` in `onConnectEnd` / `onReconnectEnd` is in flow coordinates. `useHandleConnections` / `getHandleConnections` / `HandleConnection` removed. `Handle` type → `HandleBounds`. `elevateEdgesOnSelect` defaults to `true` |
 
-### 1. 要件
+### 1. Requirements
 
-- Zustand 5 (プロジェクトで Zustand を使っている場合のみ): `npm update zustand@latest`。変更点は Zustand 公式の移行ガイドを参照
-- React 18 以上: `npm install react@latest react-dom@latest`
+- Zustand 5 (only if your project uses Zustand): `npm update zustand@latest`. See the official Zustand migration guide for its changes
+- React 18 or later: `npm install react@latest react-dom@latest`
 
-### 2. 変更ハンドリング
+### 2. Change handling
 
-`onNodesChange` / `onEdgesChange` は変更の配列ではなく `NodeChangeset` / `EdgeChangeset` を受け取る。changeset は iterable で `applyTo()` メソッドを持つ。`applyNodeChanges` / `applyEdgeChanges` は export されなくなった。
+`onNodesChange` / `onEdgesChange` receive a `NodeChangeset` / `EdgeChangeset` instead of an array of changes. A changeset is iterable and has an `applyTo()` method. `applyNodeChanges` / `applyEdgeChanges` are no longer exported.
 
 **Before:**
 
@@ -57,7 +57,7 @@ const onEdgesChange = (changes) => {
 };
 ```
 
-変更の型名からは `Node` / `Edge` 接頭辞が外れ、ノードとエッジで共有される (`NodeChange` / `EdgeChange` の union は残る):
+The change types lose their `Node` / `Edge` prefix and are shared by nodes and edges (the `NodeChange` / `EdgeChange` unions remain):
 
 - `NodeDimensionChange` → `DimensionChange`
 - `NodePositionChange` → `PositionChange`
@@ -66,9 +66,9 @@ const onEdgesChange = (changes) => {
 - `NodeAddChange`, `EdgeAddChange` → `AddChange`
 - `NodeReplaceChange`, `EdgeReplaceChange` → `ReplaceChange`
 
-### 3. ストアアクセス
+### 3. Store access
 
-`useStore` はなくなり、状態ごとのフックに置き換わった: `useNodesStore` (`NodesStore`)、`useEdgesStore` (`EdgesStore`)、`useViewportStore` (`ViewportStore`)、`useOptionsStore` (`ReactFlowState`)、`useConnectionStore` (`ConnectionStore`)、`useSelectionStore` (`SelectionStore`)。これらは等価関数を引数に取らない。`useShallow` (`@xyflow/react` から export) か新しい `useEqualSelector` を使う。
+`useStore` is gone and replaced by one hook per slice: `useNodesStore` (`NodesStore`), `useEdgesStore` (`EdgesStore`), `useViewportStore` (`ViewportStore`), `useOptionsStore` (`ReactFlowState`), `useConnectionStore` (`ConnectionStore`), `useSelectionStore` (`SelectionStore`). These hooks do not take an equality function. Use `useShallow` (exported from `@xyflow/react`) or the new `useEqualSelector`.
 
 **Before:**
 
@@ -108,24 +108,24 @@ const { minZoom, maxZoom } = useOptionsStore(
 );
 ```
 
-`useStoreApi` は `useReactFlowStoreApi` に改名され (Zustand 本体のフックとの混同を避けるため)、ストアが分割されたためどのストアかを指定して読む:
+`useStoreApi` is renamed to `useReactFlowStoreApi` (to avoid confusion with Zustand's own hooks), and because the store is split you pick the store to read from:
 
 ```js
 const store = useReactFlowStoreApi();
 const nodesStoreState = store.nodesStore.getState();
 ```
 
-返り値 `ReactFlowStoreApi` から `store.nodesStore` / `edgesStore` / `viewportStore` / `optionsStore` / `connectionStore` / `selectionStore` の各 `getState()` を呼べる。
+From the returned `ReactFlowStoreApi` you can call `getState()` on each of `store.nodesStore` / `edgesStore` / `viewportStore` / `optionsStore` / `connectionStore` / `selectionStore`.
 
-### 4. スタイルと colorMode
+### 4. Styles and colorMode
 
-**`colorMode` prop の削除**: カラーモードは `data-theme` 属性、または DOM ツリー上位の `dark` / `light` クラス名から自動検出される。固定する場合は `forceColorMode` prop (`ColorMode`) を使う。
+**`colorMode` prop removed**: the color mode is auto-detected from the `data-theme` attribute or a `dark` / `light` class name higher up the DOM tree. To force a mode, use the `forceColorMode` prop (`ColorMode`).
 
 ```jsx
 <ReactFlow nodes={nodes} edges={edges} forceColorMode="dark" />
 ```
 
-**CSS レイヤー**: 同梱スタイル (`style.css`、`base.css`、新しい `xy-theme.css`) はすべて `xyflow` という CSS layer に入る。自前のスタイルもレイヤーを使う場合 (Tailwind CSS など) は、`xyflow` レイヤーを Tailwind の base の後・utilities の前に置く。レイヤー順は先頭で 1 回宣言する:
+**CSS layers**: the bundled styles (`style.css`, `base.css`, and the new `xy-theme.css`) all live in a CSS layer named `xyflow`. If your own styles also use layers (for example with Tailwind CSS), place the `xyflow` layer after Tailwind's base and before utilities. Declare the layer order once at the top:
 
 ```css
 @layer theme, base, xyflow, components, utilities;
@@ -134,7 +134,7 @@ const nodesStoreState = store.nodesStore.getState();
 @import '@xyflow/react/style.css';
 ```
 
-**pane の cursor は擬似要素へ移動**: grab / grabbing の cursor は pane 自身ではなく `::before` に設定される。カスタマイズしている場合は擬似要素を対象にする。
+**Pane cursor moved to a pseudo-element**: the grab / grabbing cursors are set on `::before` instead of the pane itself. If you customize them, target the pseudo-element.
 
 Before:
 
@@ -150,14 +150,14 @@ After:
 .react-flow__pane.dragging::before { cursor: move; }
 ```
 
-### 5. クリックとドラッグの閾値
+### 5. Click and drag thresholds
 
-- `nodeClickDistance` は削除。ノードのクリックは「ドラッグでノードが動いた」か「ポインターがノード外で離された」場合を除いて発火する。`nodeDragThreshold` と同じ値を設定していた場合は削除でよい。`nodeClickDistance` だけを設定していた場合は、その値を `nodeDragThreshold` に使う
-- `paneClickDistance` は `paneDragThreshold` に置き換わり、`nodeDragThreshold` と同様に動く。以前は押下した時点でパンが始まっていたが、今はポインターが `paneDragThreshold` px を超えて動くまでパンも選択も始まらず、それ未満は `onPaneClick` を発火するクリックとして扱われる
+- `nodeClickDistance` is removed. A node click fires unless the drag moved the node or the pointer was released outside the node. If you set the same value as `nodeDragThreshold`, just delete it. If you only set `nodeClickDistance`, use that value for `nodeDragThreshold`
+- `paneClickDistance` is replaced by `paneDragThreshold`, which works like `nodeDragThreshold`. Panning used to start on pointer down; now neither panning nor selection starts until the pointer moves more than `paneDragThreshold` px, and anything less counts as a click that fires `onPaneClick`
 
-### 6. ビューポート
+### 6. Viewport
 
-`fitView` / `setCenter` などのアニメーション付きビューポート関数は、完了前にユーザー操作や別のビューポート変更で中断されると `false` で解決する (以前は promise が決着しなかった)。`duration` を渡さない、または結果を await しないなら変更は不要。
+Animated viewport functions such as `fitView` / `setCenter` resolve with `false` when a user interaction or another viewport change interrupts them before they finish (the promise used to never settle). No change is needed if you do not pass `duration` or do not await the result.
 
 ```js
 const reached = await fitView({ duration: 800 });
@@ -167,25 +167,25 @@ if (!reached) {
 }
 ```
 
-`FitViewOptions` の `padding` は、単位なしの数値を px として解釈する (旧: 相対単位。0.1 ≈ 4.5%、0.5 ≈ 16.7%、1 ≈ 25%、2 ≈ 33%。パーセント文字列を使う)。`fitView` / `fitBounds` の既定 padding は 5%。
+In `FitViewOptions`, a unitless numeric `padding` is interpreted as px (previously a relative unit: 0.1 ≈ 4.5%, 0.5 ≈ 16.7%, 1 ≈ 25%, 2 ≈ 33%; use a percentage string instead). The default padding of `fitView` / `fitBounds` is 5%.
 
-### 7. 接続とハンドル
+### 7. Connections and handles
 
-- `onConnectEnd` / `onReconnectEnd` は `to` をスクリーン座標ではなくフロー座標で受け取る (最後の引数 `FinalConnectionState` にある)
-- `useHandleConnections` と `getHandleConnections` は削除。`useNodeConnections` と `useReactFlow` の `getNodeConnections({ nodeId, type, handleId })` を使う (`id` → `handleId`、`type` は任意)。どちらも `NodeConnection[]` を返す。`HandleConnection` 型も削除
-- `Handle` 型は `HandleBounds` に改名 (`<Handle />` コンポーネントとの衝突回避)。`ConnectionState` の `fromHandle` / `toHandle` に型を付けていた場合が対象
-- `elevateEdgesOnSelect` の既定は `true` (選択した、または接続ノードが選択されたエッジが前面に出る)
+- `onConnectEnd` / `onReconnectEnd` receive `to` in flow coordinates rather than screen coordinates (it is in the last argument, `FinalConnectionState`)
+- `useHandleConnections` and `getHandleConnections` are removed. Use `useNodeConnections` and `getNodeConnections({ nodeId, type, handleId })` from `useReactFlow` (`id` → `handleId`, `type` is optional). Both return `NodeConnection[]`. The `HandleConnection` type is also removed
+- The `Handle` type is renamed to `HandleBounds` (to avoid a clash with the `<Handle />` component). This affects you if you typed `fromHandle` / `toHandle` of `ConnectionState`
+- `elevateEdgesOnSelect` defaults to `true` (selected edges, or edges whose connected node is selected, are raised to the front)
 
-### 8. 新機能 (抜粋)
+### 8. New features (excerpt)
 
-- パフォーマンス: 内部ストアの分割、単一ノード / エッジの購読 (`useNode` / `useEdge`)、React Compiler でのビルド
-- `NodeChangeset` / `EdgeChangeset` のユーティリティ (`changes.getForNode('node-1')`、`changes.getByType('remove')`)
-- スタイル: `@xyflow/react/style.css` の短い import (`dist/style.css` も引き続き有効)、`@xyflow/react/xy-theme.css`
-- 新しいフック: `useNode`、`useEdge`、`useInternalNodes`、`useEqualSelector`
-- `useReactFlow().changeParent(nodeId, parentId)`: 画面上の位置を保ったまま親ノードを変更する
-- 親ノードを子ノードより前に並べる必要がなくなった
+- Performance: split internal stores, single node / edge subscriptions (`useNode` / `useEdge`), built with React Compiler
+- `NodeChangeset` / `EdgeChangeset` utilities (`changes.getForNode('node-1')`、`changes.getByType('remove')`)
+- Styles: the shorter `@xyflow/react/style.css` import (`dist/style.css` still works), `@xyflow/react/xy-theme.css`
+- New hooks: `useNode`、`useEdge`、`useInternalNodes`、`useEqualSelector`
+- `useReactFlow().changeParent(nodeId, parentId)`: changes a node's parent while keeping its position on screen
+- Parent nodes no longer have to come before their children in the array
 
-### 変更ハンドラーの移行 (v12 → v13)
+### Migrating the change handlers (v12 → v13)
 
 ```tsx
 import { useState, useCallback } from 'react';
@@ -218,10 +218,10 @@ export default function Flow() {
 ## Notes
 
 - Source: https://reactflow.dev/learn/troubleshooting/migrate-to-v13 (fetched 2026-12-10), https://github.com/xyflow/xyflow/blob/%40xyflow/react%4013.0.3/packages/react/CHANGELOG.md (13.0.0 – 13.0.3)
-- `@xyflow/react` 13.0.3 (`@xyflow/system` 1.0.1) の `package.json` は `react >=18` を peer dependency、`zustand ^5.0.15` を dependency に持つ
-- `applyNodeChanges` / `applyEdgeChanges` が export されないことは 13.0.3 の `packages/react/src/index.ts` で確認した。API reference サイトには削除済みである旨のページが残っている (`utils/apply-node-changes`)
-- ガイドに載っていない 13.0.0 の変更 (CHANGELOG): 内部ストアの `lib` ("react") エントリの削除。13.0.1〜13.0.3 はパッチ (npm の README、矢印キー移動時にアナウンスする座標を移動後に変更、`EdgeToolbar` の `zIndex`、MiniMap `zoomStep` の既定値の記載修正)
-- v12 以前のページ (`useStore` / `useStoreApi` / `useHandleConnections` / `HandleConnection` / `Handle` / `applyNodeChanges` / `applyEdgeChanges`) は v12 までの記述として残してあり、各ページ冒頭と Notes に v13 での扱いを明記している
+- The `package.json` of `@xyflow/react` 13.0.3 (`@xyflow/system` 1.0.1) has `react >=18` as a peer dependency and `zustand ^5.0.15` as a dependency
+- That `applyNodeChanges` / `applyEdgeChanges` are not exported was checked in `packages/react/src/index.ts` of 13.0.3. The API reference site still has a page noting their removal (`utils/apply-node-changes`)
+- 13.0.0 changes not in the guide (CHANGELOG): removal of the `lib` ("react") entry of the internal store. 13.0.1 to 13.0.3 are patches (npm README, the coordinates announced on arrow-key moves now use the position after the move, `EdgeToolbar` `zIndex`, a corrected MiniMap `zoomStep` default in the docs)
+- The pages for v12 and earlier (`useStore` / `useStoreApi` / `useHandleConnections` / `HandleConnection` / `Handle` / `applyNodeChanges` / `applyEdgeChanges`) are kept as v12 descriptions, and each page states its v13 status at the top and in Notes
 
 ## Related
 

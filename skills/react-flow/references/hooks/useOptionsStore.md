@@ -9,7 +9,7 @@ function useOptionsStore(): ReactFlowState;
 function useOptionsStore<StateSlice>(selector: (state: ReactFlowState) => StateSlice): StateSlice;
 ```
 
-### 使用例
+### Example
 
 ```tsx
 import { useOptionsStore } from '@xyflow/react';

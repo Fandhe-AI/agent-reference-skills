@@ -11,7 +11,7 @@ type ConnectionStore<NodeType extends Node = Node> = {
 };
 ```
 
-### 使用例
+### Example
 
 Adapted (not in the official docs): compares node ids (`fromNode.id` / `toNode?.id`) instead of the position objects `from` / `to`.
 

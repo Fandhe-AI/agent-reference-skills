@@ -10,7 +10,7 @@ type SelectionStore = {
 };
 ```
 
-### 使用例
+### Example
 
 Adapted (not in the official docs): adds a `null` check for `userSelectionRect` and uses the CSS function `translate(...)` instead of `transform(...)`.
 

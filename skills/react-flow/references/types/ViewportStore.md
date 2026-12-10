@@ -13,7 +13,7 @@ type ViewportStore = {
 };
 ```
 
-### 使用例
+### Example
 
 ```tsx
 import { useViewportStore, type ViewportStore } from '@xyflow/react';

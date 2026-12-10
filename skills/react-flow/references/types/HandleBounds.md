@@ -17,7 +17,7 @@ type HandleBounds = {
 };
 ```
 
-### 使用例
+### Example
 
 Adapted (not in the official docs): minimal example written for this skill; the official page has no code example.
 

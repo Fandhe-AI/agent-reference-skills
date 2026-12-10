@@ -13,7 +13,7 @@ type NodesStore<NodeType extends Node = Node> = {
 };
 ```
 
-### 使用例
+### Example
 
 ```tsx
 import { useNodesStore, type NodesStore } from '@xyflow/react';

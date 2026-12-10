@@ -9,7 +9,7 @@ function useNodesStore(): NodesStore;
 function useNodesStore<StateSlice>(selector: (state: NodesStore) => StateSlice): StateSlice;
 ```
 
-### 使用例
+### Example
 
 Adapted (not in the official docs): `nodeLookup` / `edgeLookup` are `Map`s, so the count uses `.size` (the official example calls `Object.keys()` on the map and, for edges, reads a nonexistent `edgesLookup`).
 

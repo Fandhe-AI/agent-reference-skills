@@ -8,7 +8,7 @@ Returns the edge with the given ID. The component re-renders whenever that edge 
 useEdge<EdgeType extends Edge = Edge>(id: string): EdgeType | undefined
 ```
 
-### 使用例
+### Example
 
 ```tsx
 import { useEdge } from '@xyflow/react';

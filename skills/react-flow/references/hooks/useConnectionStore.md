@@ -9,7 +9,7 @@ function useConnectionStore(): ConnectionStore;
 function useConnectionStore<StateSlice>(selector: (state: ConnectionStore) => StateSlice): StateSlice;
 ```
 
-### 使用例
+### Example
 
 ```tsx
 import { useConnectionStore } from '@xyflow/react';

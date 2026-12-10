@@ -9,7 +9,7 @@ function useSelectionStore(): SelectionStore;
 function useSelectionStore<StateSlice>(selector: (state: SelectionStore) => StateSlice): StateSlice;
 ```
 
-### 使用例
+### Example
 
 ```tsx
 import { useSelectionStore } from '@xyflow/react';

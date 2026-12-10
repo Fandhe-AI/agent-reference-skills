@@ -11,7 +11,7 @@ useEqualSelector<S, U>(
 ): (state: S) => U
 ```
 
-### 使用例
+### Example
 
 ```tsx
 import { useEqualSelector, useNodesStore } from '@xyflow/react';

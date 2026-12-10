@@ -8,7 +8,7 @@ Returns the Zustand store APIs of React Flow's individual stores so state can be
 useReactFlowStoreApi<NodeType extends Node = Node, EdgeType extends Edge = Edge>(): ReactFlowStoreApi<NodeType, EdgeType>
 ```
 
-### 使用例
+### Example
 
 ```tsx
 import { useState, useCallback } from 'react';

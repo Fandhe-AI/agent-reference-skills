@@ -15,7 +15,7 @@ export type ReactFlowStoreApi<NodeType extends Node = Node, EdgeType extends Edg
 };
 ```
 
-### 使用例
+### Example
 
 ```tsx
 import { useReactFlowStoreApi } from '@xyflow/react';

@@ -8,7 +8,7 @@ Returns the node with the given ID. The component re-renders whenever that node 
 useNode<NodeType extends Node = Node>(id: string): NodeType | undefined
 ```
 
-### 使用例
+### Example
 
 ```tsx
 import { useNode } from '@xyflow/react';
