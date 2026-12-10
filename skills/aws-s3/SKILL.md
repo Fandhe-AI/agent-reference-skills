@@ -13,8 +13,8 @@ AWS (Amazon Web Services) の Amazon S3 系スキル。API モデル `s3-control
 - 収録済み: `s3files`・`s3vectors` 各 22、`s3tables` 64 operation
 - 収録済み（IAM）: `s3:` の IAM アクション 180 件、`s3-object-lambda:`・`s3express:`・`s3files:`・`s3tables:`・`s3vectors:` のアクション・リソース型・condition key
 - 収録済み（ガイド）: Amazon S3 User Guide の 21 カテゴリ
-- 収録済み（ガイド）: Amazon S3 Developer Guide の 1 カテゴリ（s3-developer、一部）
-- 未収録: `s3-outposts:` の IAM、S3 Developer Guide の残り
+- 収録済み（ガイド）: Amazon S3 Developer Guide の 1 カテゴリ（s3-developer）
+- 未収録: `s3-outposts:` の IAM
 
 参照本文は英語。
 
@@ -46,7 +46,7 @@ skills/aws-s3/
     security/                # データ保護・暗号化（SSE-S3 / SSE-KMS / Bucket Key / DSSE-KMS / SSE-C）・転送中の暗号化（TLS / PQ-TLS）・PrivateLink・コンプライアンス・レジリエンス・アクセス管理・データインベントリ（README + 30）
     data-protection/         # S3 Replication（CRR / SRR・RTC・Batch Replication・メトリクス）、Multi-Region Access Points、S3 Versioning の詳細・Object Lock・AWS Backup（README + 62）
     cost-optimization/       # 課金・使用状況レポート・ストレージクラス・Storage Class Analysis・S3 Intelligent-Tiering・Glacier アーカイブと復元・S3 Lifecycle・Lifecycle 設定要素 / フィルター / 競合 / 設定例（README + 29）
-    s3-developer/            # Developer Guide: REST API・IPv6 / dual-stack・SDK 認証・redirect / routing・SigV4・POST Object・request ID（README + 26）
+    s3-developer/            # Developer Guide: REST API・IPv6 / dual-stack・SDK 認証・redirect / routing・SigV4・POST Object・request ID・エラー応答・SigV2・POST フォーム / ポリシー・Select 応答・OPTIONS・lifecycle v1（README + 43）
     api/                     # 機械生成: Smithy モデル
       README.md
       s3-control/
@@ -97,7 +97,7 @@ skills/aws-s3/
 | S3 のセキュリティベストプラクティス、データ保護、デフォルト暗号化（設定・FAQ・CloudTrail 監視）、保存時の暗号化の更新（UpdateObjectEncryption）、SSE-S3、SSE-KMS（暗号化コンテキスト・クロスアカウント）、S3 Bucket Key（設定・確認・レプリケーション）、DSSE-KMS、SSE-C（ヘッダー・ブロック / 解除・既定の無効化 FAQ）、転送中の暗号化（TLS 1.2 / 1.3・`aws:SecureTransport`・`s3:TlsVersion`）、ハイブリッド post-quantum TLS（PQ-TLS）、インターネットワーク通信の保護、PrivateLink（インターフェイス VPC エンドポイント・private DNS・エンドポイントポリシー）、インフラストラクチャセキュリティ、コンプライアンス検証、レジリエンス、アクセス管理ツール一覧、データインベントリ | security | [security](references/security/README.md) |
 | S3 Replication（汎用バケット）の live replication・CRR / SRR・双方向レプリケーション、複製対象・非対象、要件、レプリケーション設定 XML、IAM ロール・権限、同一 / 別アカウントの walkthrough、replica owner の変更、S3 RTC、SSE-KMS / DSSE-KMS / SSE-C オブジェクトの複製、メタデータ・delete marker の複製、一時停止・無効化、S3 Batch Replication（IAM・ジョブ作成）、トラブルシューティング、replication メトリクス・Storage Lens、replication 失敗イベント・失敗理由、replication status、Multi-Region Access Points（作成・命名・バケット選択・Block Public Access・詳細・削除・opt-in Region・PrivateLink・ARN とリクエスト・権限・制限・ルーティング・failover controls・レプリケーション・対応 API・監視とログ）、S3 Versioning（有効化・MFA delete・バージョンの追加 / 一覧 / 取得 / メタデータ / 復元 / 削除・delete marker・バージョン単位の ACL・versioning-suspended・トラブルシューティング）、S3 Object Lock（retention mode・legal hold・variable retention / event hold・考慮事項・設定）、AWS Backup | data-protection | [data-protection](references/data-protection/README.md) |
 | コスト配分タグ、AWS Billing reports・usage report の読み方、エラー応答の課金、ストレージクラス（オブジェクト・バケット既定の設定）、Storage Class Analysis、S3 Intelligent-Tiering（アーカイブ階層・管理・復元）、Glacier ストレージクラスとアーカイブオブジェクトの復元（RestoreObject）、S3 Lifecycle（transition・expiration・設定・設定要素・フィルター・競合・設定例・トラブルシューティング・他のバケット設定との関係・イベント通知） | cost-optimization | [cost-optimization](references/cost-optimization/README.md) |
-| REST API のリクエスト・common headers、IPv6 / dual-stack endpoint、SDK・IAM 認証情報での認証、redirect / routing、署名バージョン（SigV4 の Authorization header / chunked / trailer / query string / POST）、POST Object、request ID の取得、S3 Tables の object-level API | s3-developer | [s3-developer](references/s3-developer/README.md) |
+| REST API のリクエスト・common headers、IPv6 / dual-stack endpoint、SDK・IAM 認証情報での認証、redirect / routing、署名バージョン（SigV4 の Authorization header / chunked / trailer / query string / POST）、POST Object、request ID の取得、S3 Tables の object-level API、エラー応答とエラー処理のベストプラクティス、SigV2 の REST 認証 / POST（非推奨）、POST フォーム / POST policy（SigV4）・Amplify、POST Object restore、SelectObjectContent 応答、OPTIONS object、PUT / GET Bucket lifecycle（v1、非推奨） | s3-developer | [s3-developer](references/s3-developer/README.md) |
 | S3 系 API の収録モデルの索引 | api | [api](references/api/README.md) |
 | CreateJob / ListJobs（S3 Batch Operations）、PutPublicAccessBlock / PutBucketPolicy、Storage Lens・Object Lambda Access Point・S3 Access Grants・CreateAccessPoint / CreateMultiRegionAccessPoint、Outposts バケットの CreateBucket / GetBucket、データ型 | api (s3-control) | [s3-control](references/api/s3-control/README.md) |
 | CreateMultipartUpload / UploadPart / CopyObject / DeleteObjects / RestoreObject、CreateBucket / CreateSession、GetObject / PutObject / ListObjectsV2 の入出力・エラー、データ型（`StorageClass` 等） | api (s3) | [s3](references/api/s3/README.md) |
