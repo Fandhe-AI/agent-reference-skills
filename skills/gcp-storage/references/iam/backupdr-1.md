@@ -6,7 +6,7 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions/backupdr
 
 ## Signature / Usage
 
-Predefined roles of `backupdr` (role ID, description, included permissions) and, for each permission, the roles that contain it.
+Predefined roles of `backupdr` (role ID, description, included permissions) and, for each permission of this service, the roles that contain it. The permissions table covers only the permissions the official page lists for this service (the `backupdr.*` namespace). Roles can also include permissions of other services (for example `cloudkms.keyHandles.create` in `roles/backupdr.admin`); those appear only in the per-role Permissions lists, so a permission missing from the table is not evidence that no role grants it.
 
 ### Roles
 
@@ -113,18 +113,21 @@ Predefined roles of `backupdr` (role ID, description, included permissions) and,
 
 #### Backup and DR Service Agent (`roles/backupdr.serviceAgent`)
 
-- Grants the Backup and DR Service access to protect Compute Engine instances. > \[!WARNING\] > \*\*Warning:\*\* Do not grant service agent roles to any principals except service agents (https://docs.cloud.google.com/iam/docs/service-agents).
+- Grants the Backup and DR Service access to protect Compute Engine instances.
+- **Warning:** Do not grant service agent roles to any principals except service agents (https://docs.cloud.google.com/iam/docs/service-agents).
 - Permissions (88): `alloydb.operations.get`, `backupdr.backupPlanAssociations.createForComputeDisk`, `backupdr.backupPlanAssociations.createForComputeInstance`, `backupdr.backupPlanAssociations.deleteForComputeDisk`, `backupdr.backupPlanAssociations.deleteForComputeInstance`, `backupdr.backupPlanAssociations.updateForComputeDisk`, `backupdr.backupPlanAssociations.updateForComputeInstance`, `backupdr.bvbackups.get`, `backupdr.bvbackups.list`, `backupdr.bvbackups.useReadOnlyForCloudSqlInstance`, `backupdr.bvdataSources.get`, `backupdr.operations.get`, `cloudsql.instances.createBackupDrBackup`, `cloudsql.instances.get`, `compute.addresses.list`, `compute.addresses.use`, `compute.addresses.useInternal`, `compute.diskTypes.get`, `compute.diskTypes.list`, `compute.disks.create`, `compute.disks.createSnapshot`, `compute.disks.createTagBinding`, `compute.disks.delete`, `compute.disks.get`, `compute.disks.list`, `compute.disks.setLabels`, `compute.disks.use`, `compute.disks.useReadOnly`, `compute.firewalls.list`, `compute.globalOperations.get`, `compute.images.create`, `compute.images.delete`, `compute.images.get`, `compute.images.useReadOnly`, `compute.instances.attachDisk`, `compute.instances.create`, `compute.instances.createTagBinding`, `compute.instances.delete`, `compute.instances.detachDisk`, `compute.instances.get`, `compute.instances.list`, `compute.instances.listEffectiveTags`, `compute.instances.pscInterfaceCreate`, `compute.instances.setDeletionProtection`, `compute.instances.setLabels`, `compute.instances.setMetadata`, `compute.instances.setServiceAccount`, `compute.instances.setTags`, `compute.instances.start`, `compute.instances.stop`, `compute.instances.updateDisplayDevice`, `compute.instances.useReadOnly`, `compute.machineTypes.get`, `compute.machineTypes.list`, `compute.networks.list`, `compute.nodeGroups.get`, `compute.nodeGroups.list`, `compute.nodeTemplates.get`, `compute.projects.get`, `compute.regionOperations.get`, `compute.regions.get`, `compute.regions.list`, `compute.resourcePolicies.use`, `compute.snapshots.create`, `compute.snapshots.delete`, `compute.snapshots.get`, `compute.snapshots.setLabels`, `compute.snapshots.useReadOnly`, `compute.storagePools.use`, `compute.subnetworks.list`, `compute.subnetworks.use`, `compute.subnetworks.useExternalIp`, `compute.zoneOperations.get`, `compute.zones.list`, `file.backups.create`, `file.instances.createCrossProjectBackup`, `file.instances.get`, `file.operations.get`, `iam.serviceAccounts.actAs`, `iam.serviceAccounts.get`, `iam.serviceAccounts.list`, `netapp.ontap.get`, `netapp.operations.get`, `netapp.storagePools.get`, `netapp.volumes.createCrossProjectBackup`, `netapp.volumes.get`, `resourcemanager.projects.get`, `resourcemanager.projects.list`
 
-### Example: grant a role
+### Example: inspect a role
 
-Generated example (not in the official docs) granting the first role on this page on a whole project (the role entry on this page does not list the lowest-level resources where it can be granted; granting it on a narrower resource, where the role supports that, limits the scope):
+Generated example (not in the official docs) describing the first role on this page; it reads the role definition and does not change any IAM policy:
 
 ```bash
-gcloud projects add-iam-policy-binding PROJECT_ID \
-  --member="user:EMAIL_ADDRESS" \
-  --role="roles/backupdr.admin"
+gcloud iam roles describe roles/backupdr.admin
 ```
+
+This page gives no grant command: choose the least-privileged role that covers the task, and grant it on the narrowest resource the role supports (this role entry does not list its lowest-level resources). To check whether a role can be granted on a specific resource narrower than the project, list the roles grantable on that resource with `gcloud iam list-grantable-roles RESOURCE`, where `RESOURCE` is the full resource name or URI (the command is covered by the gcp-foundation skill).
+
+## Options / Props
 
 ### Permissions and the roles that contain them
 
