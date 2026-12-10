@@ -4,7 +4,7 @@ source: https://developers.cloudflare.com/pages/functions/examples/cors-headers/
 
 # Example: Adding CORS headers
 
-Append CORS headers to responses and answer `OPTIONS` preflights. Snippet from the Cloudflare Pages template repo.
+Append CORS headers to responses and answer `OPTIONS` preflights. Save as `functions/api/_middleware.ts` to cover all `/api/*` routes.
 
 ## Signature / Usage
 
@@ -36,6 +36,7 @@ export const onRequest: PagesFunction = async (context) => {
 
 ## Notes
 
+- Source: https://developers.cloudflare.com/pages/functions/examples/cors-headers/ (fetched 2026-12-10, cloudflare-docs 9849621)
 - Cloudflare recommends Workers (with static assets) for new projects — see the cloudflare-workers skill (static-assets, including migrate-from-pages).
 - Adapted from the official docs: the official code calls `response.headers.set` directly on the result of `context.next()`; copying the response avoids a failure if those headers are immutable.
 - `Access-Control-Allow-Origin: *` allows any origin; use it only for public endpoints that do not rely on cookies or credentials.

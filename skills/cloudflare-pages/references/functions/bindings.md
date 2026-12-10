@@ -4,7 +4,7 @@ source: https://developers.cloudflare.com/pages/functions/bindings/
 
 # Bindings overview and local-development flags
 
-A binding lets Pages Functions interact with Cloudflare developer platform resources. Bindings are set for both production and preview environments and are read from `context.env`. Pages Functions support only a subset of all Workers bindings.
+A binding lets Pages Functions interact with Cloudflare developer platform resources. Bindings are set for both production and preview environments and are read from `context.env`. Pages Functions support only a subset of all Workers bindings; to use the full set (such as defining Durable Objects, Queue consumers or Workflows), deploy on Cloudflare Workers.
 
 ## Signature / Usage
 

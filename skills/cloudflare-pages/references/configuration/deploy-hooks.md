@@ -8,7 +8,7 @@ Unique URLs that trigger a Pages build when they receive an HTTP POST, for CMS w
 
 ## Signature / Usage
 
-Create: **Workers & Pages** > Pages project > **Settings** > **Builds** > **Add deploy hook**, then POST to the generated URL. The page shows the POST snippet only in a screenshot, so no command is reproduced here.
+Create: **Workers & Pages** > Pages project > **Settings** > **Build** > **Add deploy hook**, then POST to the generated URL. The page shows the POST snippet only in a screenshot, so no command is reproduced here.
 
 Snippet taken from https://developers.cloudflare.com/pages/configuration/api/ (scheduled rebuild through the REST API instead of a hook):
 
@@ -22,7 +22,8 @@ export default {
 			method: "POST",
 			headers: {
 				"Content-Type": "application/json;charset=UTF-8",
-				// We recommend you store the API token as a secret using the Workers dashboard or using Wrangler as documented here: https://developers.cloudflare.com/workers/wrangler/commands/general/#secret
+				// Store the API token as a secret using the Workers dashboard or Wrangler:
+				// /workers/wrangler/commands/workers/#secret
 				Authorization: `Bearer ${env.API_TOKEN}`,
 			},
 		};
@@ -41,11 +42,13 @@ export default {
 
 ## Notes
 
-- Cloudflare's Pages landing page says "Start new projects with Workers" (Workers + static assets supports most Pages use cases); see the cloudflare-workers skill (static-assets/migrate-from-pages).
+- Cloudflare's Pages landing page says "For new static sites and full-stack applications, start with Cloudflare Workers" (Workers supports static assets, framework guides and Git-connected builds); see the cloudflare-workers skill (static-assets/migrate-from-pages).
 - Deploy Hook URLs need no further authentication: treat them like application secrets. If misuse is suspected, delete the hook and create a new one.
 - Deployments triggered by a hook show it in the **Source** column of the deployment log.
-- CMS setup in the source: Contentful (Webhooks, filter events), Ghost (Custom Integration webhook, event **Site changed (rebuild)**), Sanity (Webhooks, optional Dataset filter), WordPress (WP Webhooks plugin triggers), Strapi (Settings > Webhooks, add to the production Strapi app), Storyblok (Settings > Webhooks, **Story published & unpublished**).
+- CMS setup in the source: Contentful (Webhooks, filter events), Ghost (Custom Integration webhook, event **Site changed (rebuild)**), Sanity (Webhooks, optional Dataset filter), WordPress (WP Webhooks plugin triggers), Strapi (Settings > Webhooks, add to the production Strapi application), Storyblok (Settings > Webhooks, **Story published & unpublished**).
 - Dashboard paths for each CMS are described in prose only.
+- Scheduled rebuilds: use a Cron Trigger (see the cloudflare-workers skill). For Deploy Hooks on Cloudflare Workers, see Workers Builds Deploy Hooks (https://developers.cloudflare.com/workers/ci-cd/builds/deploy-hooks/).
+- Source: https://developers.cloudflare.com/pages/configuration/deploy-hooks/ (fetched 2026-12-10, cloudflare-docs 9849621)
 
 ## Related
 

@@ -30,6 +30,7 @@ Workers runtime features are configurable on Pages Functions, including a subset
 ## Notes
 
 - Cloudflare recommends Workers (with static assets) for new projects — see the cloudflare-workers skill (static-assets, including migrate-from-pages). Wrangler `pages` command flags are in the cloudflare-wrangler skill (commands/pages.md).
+- Source: https://developers.cloudflare.com/pages/functions/get-started/ (fetched 2026-12-10, cloudflare-docs 9849621)
 - Direct Upload from the Cloudflare dashboard is currently not supported with Functions.
 - If file-based routing and middleware are not desirable for an existing application, use Advanced mode (`_worker.js`) instead of the `/functions` directory.
 - D1, R2 and other products are used from a Pages project by configuring bindings.

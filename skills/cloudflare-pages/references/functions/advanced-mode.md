@@ -44,13 +44,31 @@ export default {
 } satisfies ExportedHandler<Env>;
 ```
 
+Wrangler configuration for a Worker that serves static assets with an `ASSETS` binding (Workers, not Pages):
+
+```jsonc
+{
+	"$schema": "./node_modules/wrangler/config-schema.json",
+	"name": "my-worker",
+	"main": "./src/index.js",
+	"compatibility_date": "$today",
+	"assets": {
+		"directory": "./public/",
+		"binding": "ASSETS",
+	},
+}
+```
+
 ## Notes
 
+- Source: https://developers.cloudflare.com/pages/functions/advanced-mode/ (fetched 2026-12-10, cloudflare-docs 9849621)
 - Cloudflare recommends Workers (with static assets) for new projects — see the cloudflare-workers skill (static-assets, including migrate-from-pages).
 - When `_worker.js` exists, the entire `/functions` directory is ignored, including its routing and middleware. The file must use Module Worker syntax.
 - The Function takes full control of all incoming HTTP requests to the domain and must make or forward requests to static assets, otherwise behavior is broken.
 - `env` holds environment variables and bindings; `ASSETS` is a default binding to Pages' asset-serving resource; `env.ASSETS.fetch()` serves the requested asset.
-- Migrating a Worker: copy its code into `_worker.js` and handle static assets with `return env.ASSETS.fetch(request);`.
+- Existing Worker with static assets: instead of moving it to Pages, add Workers Static Assets directly to the Worker (see the cloudflare-workers skill, static-assets). Unlike Pages, Workers have no default `ASSETS` binding; without the `assets.binding` setting below, `env.ASSETS` is `undefined` and requests that reach the Worker return `500`.
+- A Pages `_worker.js` runs on every request. In a Worker, a matching static asset is served without running Worker code by default; to run code first (middleware, authentication), set `run_worker_first` to `true` or to an array of route patterns such as `["/admin/*"]`.
+- To run a `_worker.js` script inside an existing Pages project, place the Module Worker script in `_worker.js` in the output directory and forward asset requests with `return env.ASSETS.fetch(request);`.
 - `passThroughOnException()` does not work in an advanced mode project.
 - Place `_worker.js` in the project's output directory and deploy via Git integration for advanced mode to take effect.
 

@@ -152,7 +152,7 @@ export const onRequest = [
 
 - Cloudflare recommends Workers (with static assets) for new projects — see the cloudflare-workers skill (static-assets, including migrate-from-pages).
 - Plugin file layout: `functions/index.ts` for a single route, `functions/[[path]].ts` to serve everything beyond a path, `functions/_middleware.ts` to intercept and fall back to other Functions or assets. Do not include the mounted path in the plugin's file structure. Handlers receive an extra `pluginArgs` property.
-- Add `dist/` to `.gitignore`; publish `dist/`, `index.d.ts` and a `README.md`. Plugin testing tooling is still in progress; test via an example project with `wrangler pages dev` and the bindings the plugin expects.
+- Add `dist/` to `.gitignore`; publish `dist/`, `index.d.ts` and a `README.md`. To test a Plugin locally, create an example Pages project, mount your Plugin, and run it with `wrangler pages dev`, with the bindings the plugin expects.
 - Plugins can be chained in an array; middleware higher in the filesystem runs first.
 - Corrected from the official docs: the plugin stored data under `name` (the form name) with `kv.put(name, …)` although the comment and computed `key` say entries are stored per timestamped key; each submission would overwrite the last. It now uses `key`.
 - Corrected from the official docs: the chain example called bare `next()` (undefined) and read `context.data.cloudflareAccessJWT`; the Cloudflare Access plugin exposes `data.cloudflareAccess.JWT`, and the call is `context.next()`.

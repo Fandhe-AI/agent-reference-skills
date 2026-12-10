@@ -20,6 +20,16 @@ export PROJECT_NAME="<PROJECT_NAME>"
 read -rs CLOUDFLARE_API_TOKEN && export CLOUDFLARE_API_TOKEN  # paste the token, then press Enter
 ```
 
+### List projects
+
+`page` must be at least `1` and `per_page` accepts integers from `1` to `10`; a `per_page` greater than `10` returns HTTP `400` (error `8000024`). Adapted (not in the official docs): the official page shows this request as an `APIRequest` component only, so the shell form below is composed from its path, method and parameters.
+
+```bash
+curl "https://api.cloudflare.com/client/v4/accounts/${ACCOUNT_ID}/pages/projects?page=2&per_page=10" \
+	--request GET \
+	--header "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}"
+```
+
 ### List deployments of a project
 
 ```bash
@@ -42,14 +52,17 @@ Adapted from the official docs: placeholders replaced by quoted environment vari
 
 ### Trigger a build with a deploy hook
 
-Deploy hooks are created in the dashboard under the Pages project **Settings** > **Builds** > **Add deploy hook**; the dashboard shows the unique URL and a ready-made POST snippet to copy. The source does not give a command line for it, so copy that snippet from the dashboard.
+Deploy hooks are created in the dashboard under the Pages project **Settings** > **Build** > **Add deploy hook**; the dashboard shows the unique URL and a ready-made POST snippet to copy. The source does not give a command line for it, so copy that snippet from the dashboard.
 
 > **Warning**: A deploy hook URL needs no further authentication. Treat it like an application secret, do not commit it, and delete and regenerate it if you suspect unauthorized use.
 
 ## Notes
 
-- The API token needs the Cloudflare Pages permission (`Pages Read` for reads, `Pages Write` for changes). Create it under Account API tokens, either from the Edit Cloudflare Workers template or as a custom token with Cloudflare Pages Edit.
+- The API token needs the Cloudflare Pages permission (`Pages Read` for reads, `Pages Write` for changes). Create it under Account API tokens as a custom token (**Create Custom Token** > **Get started**) with the Cloudflare Pages permission set to Edit (or Read for read-only requests); the page no longer mentions the Edit Cloudflare Workers template.
 - Export credentials once in the shell and never commit them.
+
+- Pages automatically deletes deployments older than 30 days (except the 100 most recent and the current production deployment), per the Limits page; the official cron examples that delete old preview deployments call the delete endpoint with `?force=true` and skip production deployments.
+- Source: https://developers.cloudflare.com/pages/configuration/api/ (fetched 2026-12-10, cloudflare-docs 9849621)
 
 ## Related
 

@@ -8,14 +8,12 @@ Languages, tools, build environment, version overrides and deprecation policy of
 
 ## Signature / Usage
 
-Pin a version with an environment variable (**Settings** > **Environment variables**) or a file in the project root. To pin a framework, put it in the package manager config. The source shows this fragment (shown here as valid JSON):
-
-Adapted (not in the official docs): the source fragment `"dependencies": { "gatsby": "^5.13.7", }` has a trailing comma and no enclosing braces; see Notes.
+Pin a version with an environment variable (**Settings** > **Variables and Secrets**, for example `NODE_VERSION`) or a file in the project root. To pin a framework, put it in the package manager config, for example:
 
 ```json
 {
 	"dependencies": {
-		"gatsby": "^5.13.7"
+		"vite": "^6.0.0"
 	}
 }
 ```
@@ -64,15 +62,17 @@ Other settings:
 
 ## Notes
 
-- Cloudflare's Pages landing page says "Start new projects with Workers" (Workers + static assets supports most Pages use cases); see the cloudflare-workers skill (static-assets/migrate-from-pages).
-- The source twin renders the v3, v2 and v1 tab contents one after another without labels. The mapping used here follows the page text: v3 updates tools to LTS versions as of May 2025, and v1 is the Node.js 12.18.0 era. Confirm in the dashboard.
-- Corrected from the official docs: the Gatsby `package.json` fragment is not valid JSON as printed (trailing comma, no braces); the snippet above is the valid form.
+- Cloudflare's Pages landing page says "For new static sites and full-stack applications, start with Cloudflare Workers" (Workers supports static assets, framework guides and Git-connected builds); see the cloudflare-workers skill (static-assets/migrate-from-pages).
+- The source twin renders the v3, v2 and v1 tab contents one after another without labels. The mapping used here follows the docs site's build environment data files (`src/content/pages-build-environment/v3.yaml`, `v2.yaml`, `v1.yaml`; v3 has `enable_date` 2025-05-30), unchanged between the previous and current pin. The v3 default versions (for example Node.js 22.23.4) are updated in these data files over time, so confirm in the dashboard.
 - Build environment: gVisor container, x86_64; Ubuntu 22.04.2 for the first two tabs (v3, v2) and Ubuntu 20.04.5 for the third (v1).
 - v3 does not support: Node.js version codenames (`hydrogen`, `lts/hydrogen`), Yarn version detection from `yarn.lock`, pnpm version detection from `pnpm-lock.yaml`, Node.js and package manager detection from `package.json` `engines`, and `pipenv` / `Pipfile`.
-- Migrating v2 to v3: Pages project > **Deployments** > **All deployments** > select the latest version. If you relied on default tool versions, builds may fail; pin the versions you need.
-- Deprecation policy as written in the source: v1 projects move to v3 on September 15, 2026 and v2 projects on February 23, 2027, with 6 months' notice. The fetch date of this reference is 2026-11-03, so the v1 date has already passed; verify in the dashboard.
+- Migrating v2 to v3: Pages project > **Settings** > **Build** > **Build system version** > select **Version 3 (latest)**. If you relied on default tool versions, builds may fail; pin the versions you need.
+- Deprecation policy as written in the source: projects on the v1 build image were automatically moved to v3 on 2026-09-15; projects on the v2 build image will be automatically moved to v3 on 2027-02-23. Cloudflare gives six months' notice via the Cloudflare Changelog (https://developers.cloudflare.com/changelog/product/pages/), dashboard notifications, and email. The v3 image receives rolling updates with no further major build image version changes.
 - Preinstalled software updates (apply only when the default version is not overridden): minor versions may update without notice (tools not following semantic versioning, for example Bun or Hugo, get 3 months' notice for breaking changes); major versions move to the next LTS with 3 months' notice. Pin versions to avoid surprises.
-- Installing from Git: the framework version in the config is installed with `npm install` unless already cached.
+- When the build starts, the framework version declared in the package manager config is installed using your package manager unless already cached.
+- Example pin: set `NODE_VERSION` to `20.19.0` or add `.node-version` / `.nvmrc` containing `20.19.0`.
+- For the build image used by Cloudflare Workers, see Workers Builds build image (https://developers.cloudflare.com/workers/ci-cd/builds/build-image/).
+- Source: https://developers.cloudflare.com/pages/configuration/build-image/ (fetched 2026-12-10, cloudflare-docs 9849621)
 
 ## Related
 

@@ -33,14 +33,14 @@ export const onRequest: PagesFunction<unknown, any, PluginData> = async ({
 };
 ```
 
-`getIdentity` and login URL helpers. Adapted (not in the official docs): the long sample JWT is replaced by a placeholder; see Notes.
+`getIdentity` and login URL helpers:
 
 ```typescript
 import { getIdentity } from "@cloudflare/pages-plugin-cloudflare-access/api";
 
-export const onRequest: PagesFunction = async ({ data }) => {
+export const onRequest: PagesFunction = async () => {
 	const identity = await getIdentity({
-		jwt: "<ACCESS_JWT>",
+		jwt: "<YOUR_JWT_TOKEN>",
 		domain: "https://test.cloudflareaccess.com",
 	});
 
@@ -79,16 +79,18 @@ export const onRequest = () =>
 	});
 ```
 
-Stytch. Adapted (not in the official docs): credentials come from `env` instead of string literals.
+Stytch:
 
 ```typescript
 import stytchPlugin from "@cloudflare/pages-plugin-stytch";
 import { envs } from "@cloudflare/pages-plugin-stytch/api";
 
-export const onRequest: PagesFunction<{
+interface Env {
 	STYTCH_PROJECT_ID: string;
 	STYTCH_SECRET: string;
-}> = (context) => {
+}
+
+export const onRequest: PagesFunction<Env> = (context) => {
 	return stytchPlugin({
 		project_id: context.env.STYTCH_PROJECT_ID,
 		secret: context.env.STYTCH_SECRET,
@@ -97,16 +99,24 @@ export const onRequest: PagesFunction<{
 };
 ```
 
-hCaptcha (the keys shown are hCaptcha's public test values):
+hCaptcha:
 
 ```typescript
 import hCaptchaPlugin from "@cloudflare/pages-plugin-hcaptcha";
 
-export const onRequestPost: PagesFunction[] = [
-	hCaptchaPlugin({
-		secret: "0x0000000000000000000000000000000000000000",
-		sitekey: "10000000-ffff-ffff-ffff-000000000001",
-	}),
+interface Env {
+	HCAPTCHA_SECRET: string;
+	HCAPTCHA_SITEKEY: string;
+}
+
+export const onRequestPost: PagesFunction<Env>[] = [
+	(context) =>
+		hCaptchaPlugin({
+			// Store your production secret key as an encrypted Pages secret
+			// and your matching sitekey as an environment variable.
+			secret: context.env.HCAPTCHA_SECRET,
+			sitekey: context.env.HCAPTCHA_SITEKEY,
+		})(context),
 	async (context) => {
 		// Request has been validated as coming from a human
 
@@ -119,21 +129,30 @@ export const onRequestPost: PagesFunction[] = [
 ];
 ```
 
-Turnstile. Adapted (not in the official docs): the secret is read from `env` (the official primary example embeds a demo secret and keeps the env form commented out); see Notes.
+Turnstile:
 
 ```typescript
 import turnstilePlugin from "@cloudflare/pages-plugin-turnstile";
 
-/**
- * POST /api/submit-with-plugin
- */
+interface Env {
+	TURNSTILE_SECRET_KEY: string;
+}
 
-export const onRequestPost: PagesFunction<{ SECRET_KEY: string }>[] = [
-	(context) => turnstilePlugin({ secret: context.env.SECRET_KEY })(context),
+/**
+ * POST /register (when mounted in functions/register.ts)
+ */
+export const onRequestPost: PagesFunction<Env>[] = [
+	(context) =>
+		turnstilePlugin({
+			// Store your production secret key as an encrypted Pages secret.
+			// For local testing, use a Turnstile dummy test secret key such as
+			// "1x0000000000000000000000000000000AA".
+			secret: context.env.TURNSTILE_SECRET_KEY,
+		})(context),
 	async (context) => {
 		// Request has been validated as coming from a human
 		const formData = await context.request.formData();
-		// Additional solve metadata data is available at context.data.turnstile
+		// Additional solve metadata is available at context.data.turnstile
 		return new Response(
 			`Successfully verified! ${JSON.stringify(context.data.turnstile)}`,
 		);
@@ -167,8 +186,9 @@ export const onRequestPost: PagesFunction<{ SECRET_KEY: string }>[] = [
 - Cloudflare recommends Workers (with static assets) for new projects — see the cloudflare-workers skill (static-assets, including migrate-from-pages).
 - Plugin results are placed on `data`: `data.cloudflareAccess.JWT.payload` (fields differ between identity authorizations such as a browser user and non-identity ones such as a service token), `data.stytch.session`, `data.hCaptcha` (hCaptcha response object), `context.data.turnstile` (Turnstile Siteverify response). They are available in subsequent Functions, including `onError`.
 - The hCaptcha and Turnstile plugins expose a single route wherever mounted (for example `functions/register.ts` validates `/register`). Turnstile verifies the `cf-turnstile-response` POST parameter.
-- Adapted from the official docs: the Access `getIdentity` example contained a full sample JWT literal; use the request's real JWT (for example the `CF-Access-Jwt-Assertion` header) instead. Stytch and Turnstile secrets are read from `env` rather than embedded; the official Stytch text recommends KV for the secret. The Turnstile demo secret in the official code is a public demo key; never ship a real secret in source.
-- The hCaptcha secret and sitekey in the snippet above are hCaptcha's public test values; use real keys from the hCaptcha dashboard, stored as secrets.
+- The official Stytch, hCaptcha and Turnstile examples now read secrets from `context.env` and tell you to store them as encrypted Pages secrets (earlier revisions embedded demo secrets and recommended KV). For local testing see Turnstile dummy secret keys (https://developers.cloudflare.com/turnstile/troubleshooting/testing/).
+- The Access `getIdentity` example uses the placeholder `jwt: "<YOUR_JWT_TOKEN>"`; use the request's real JWT (for example the `CF-Access-Jwt-Assertion` header).
+- Source: plugin pages under https://developers.cloudflare.com/pages/functions/plugins/ (cloudflare-access, hcaptcha, stytch, turnstile re-fetched fetched 2026-12-10, cloudflare-docs 9849621)
 
 ## Related
 

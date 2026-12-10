@@ -48,10 +48,12 @@ export const onRequest = [errorHandling, authentication];
 
 ## Notes
 
+- Source: https://developers.cloudflare.com/pages/functions/middleware/ (fetched 2026-12-10, cloudflare-docs 9849621)
 - Cloudflare recommends Workers (with static assets) for new projects — see the cloudflare-workers skill (static-assets, including migrate-from-pages).
 - A `_middleware.js` runs for requests matching any Function in the same directory, including subdirectories. `functions/users/_middleware.js` covers `/users`, `/users/nevi`, `/users/nevi/123`. To run in front of the entire application including static files, create `functions/_middleware.js`.
 - In the chain, `errorHandling` runs first and captures errors from `authentication` and every later Function.
 - Adapted from the official docs: the official chained example authenticates by comparing the client-supplied `x-email` header to `admin@example.com`, which any client can forge, and its error handlers (including the first, single-function example) return `err.message` and `err.stack` to the caller. The examples above log the error server-side and return a generic 500; the chained example uses a secret `AUTH_TOKEN` binding (set as a secret; rejects when unset) and a generic 500. The exact-match comparison is not constant-time; for production use a vetted auth scheme.
+- The official page now defines middleware in `_middleware.js` (or `_middleware.ts`), running on requests matching the route prefix of its directory under `/functions`, and itself notes that in production you should validate signed credentials or use Cloudflare Access (see plugins-security.md) rather than trusting a plain request header.
 - Middleware can also export method-specific handlers such as `onRequestGet`.
 
 ## Related

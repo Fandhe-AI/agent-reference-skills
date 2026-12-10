@@ -4,7 +4,7 @@ source: https://developers.cloudflare.com/pages/platform/changelog/
 
 # Changelog
 
-History of notable Cloudflare Pages changes from 2022-06 to 2025-04.
+History of notable Cloudflare Pages changes from 2022-06 to 2025-04. The official page is now an archive of historical release notes.
 
 ## Signature / Usage
 
@@ -48,6 +48,7 @@ npx wrangler pages deployment delete <DEPLOYMENT_ID> --project-name <PROJECT_NAM
 ## Notes
 
 - Cloudflare's Pages landing page says "Start new projects with Workers" (Workers + static assets supports most Pages use cases); see the cloudflare-workers skill (static-assets/migrate-from-pages).
+- The official page now states it archives historical Cloudflare Pages release notes and points to the Cloudflare Pages changelog (https://developers.cloudflare.com/changelog/product/pages/) for recent announcements; entries here were not re-fetched.
 - The changelog ends at 2025-04-18 in the fetched page. Later changes, such as the v3 build system and deprecation dates, are on the build image page.
 - Entries are historical: Wrangler version numbers and the V2/V1 build image statements refer to their time; see the build image page for current defaults.
 

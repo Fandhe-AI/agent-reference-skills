@@ -34,7 +34,7 @@ Lists deployments for the project, including their unique preview URLs. Deployme
 npx wrangler pages deployment delete <DEPLOYMENT_ID> --project-name <PROJECT_NAME>
 ```
 
-> **Warning**: Deleting is irreversible and removes the preview URL. `--force` (`-f`) skips the confirmation prompt and forces deletion of aliased deployments. The latest deployment for a branch cannot be deleted.
+> **Warning**: Deleting is irreversible and removes the preview URL. `--force` (`-f`) forces deletion of deployments that have an active alias (measured with wrangler 4.172.1: "Delete even if the deployment has an active alias"). The latest deployment for a branch cannot be deleted.
 
 Also the documented workaround when a project cannot be deleted because it still has deployments: delete the deployments individually, then delete the project.
 
@@ -57,7 +57,9 @@ Look for `x-robots-tag: noindex` in the response headers.
 ## Notes
 
 - Full flag tables are in the cloudflare-wrangler skill (`commands/pages.md`).
-- A project that still has deployments cannot be deleted; delete the deployments individually, then the project.
+- A project with over 100 deployments may not be deletable; delete deployments individually until 100 or fewer remain, then delete the project. The Known issues page now uses the separate Cloudflare CLI (`cf pages deployments delete <DEPLOYMENT_ID> --project-name <PROJECT_NAME>`, with `--force` and `--allow-aliased`) for this workaround and its bulk-delete scripts; Wrangler has no `--allow-aliased` flag (`--force` covers aliased deployments there).
+- Pages deletes deployments older than 30 days automatically, except the 100 most recent and the current production deployment (see Limits).
+- Source inconsistency: `wrangler pages deployment list` has `--project-name`, `--environment` and `--json` options (wrangler 4.172.1) but no pagination flags; `cf pages deployments list --page --per-page` belongs to the Cloudflare CLI.
 
 ## Related
 
