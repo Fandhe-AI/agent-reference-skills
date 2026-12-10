@@ -6,9 +6,11 @@ source: https://docs.cloud.google.com/sdk/gcloud/reference/pam/grants
 
 ## Signature / Usage
 
-GA commands show the full `gcloud help` text; alpha and beta commands show NAME and SYNOPSIS (use `gcloud alpha|beta <command> --help` for the rest).
+GA commands show the full `gcloud help` text; alpha and beta commands show NAME and SYNOPSIS, plus EXAMPLES for commands that have no GA version, shown under one track only (the beta command when it exists, otherwise the alpha command; use `gcloud alpha|beta <command> --help` for the rest).
 
 ### gcloud pam grants approve
+
+Adapted (not in the official docs): in this help text, the `approve` example names the target project with the `PROJECT_ID` placeholder, and adds `--entitlement=ENTITLEMENT`, `--location=LOCATION`, which the SYNOPSIS requires; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -27,7 +29,10 @@ EXAMPLES
     The following command approves a grant with the full name GRANT_NAME and a
     reason of approval reason:
 
-        $ gcloud pam grants approve GRANT_NAME --reason="approval reason"
+        $ gcloud pam grants approve GRANT_NAME --reason="approval reason" \
+            --project=PROJECT_ID \
+            --entitlement=ENTITLEMENT \
+            --location=LOCATION
 
 POSITIONAL ARGUMENTS
      Grant resource - Name of the grant to approve. The arguments in this group
@@ -119,6 +124,8 @@ NOTES
 
 ### gcloud pam grants create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder, and adds `--location=LOCATION`, which the SYNOPSIS requires; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud pam grants create - create a new Privileged Access Manager grant
@@ -142,7 +149,9 @@ EXAMPLES
         $ gcloud pam grants create --entitlement=ENTITLEMENT_NAME \
             --requested-duration=5400s \
             --justification="some justification" \
-            --additional-email-recipients=abc@example.com,xyz@example.com
+            --additional-email-recipients=abc@example.com,xyz@example.com \
+            --project=PROJECT_ID \
+            --location=LOCATION
 
 REQUIRED FLAGS
      --requested-duration=REQUESTED_DURATION
@@ -234,6 +243,8 @@ NOTES
 
 ### gcloud pam grants deny
 
+Adapted (not in the official docs): in this help text, the `deny` example names the target project with the `PROJECT_ID` placeholder, and adds `--entitlement=ENTITLEMENT`, `--location=LOCATION`, which the SYNOPSIS requires; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud pam grants deny - deny a Privileged Access Manager grant
@@ -251,7 +262,10 @@ EXAMPLES
     The following command denies a grant with the full name GRANT_NAME and a
     reason of denial reason:
 
-        $ gcloud pam grants deny GRANT_NAME --reason="denial reason"
+        $ gcloud pam grants deny GRANT_NAME --reason="denial reason" \
+            --project=PROJECT_ID \
+            --entitlement=ENTITLEMENT \
+            --location=LOCATION
 
 POSITIONAL ARGUMENTS
      Grant resource - Name of the grant to deny. The arguments in this group
@@ -343,6 +357,8 @@ NOTES
 
 ### gcloud pam grants describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder, and adds `--entitlement=ENTITLEMENT`, `--location=LOCATION`, which the SYNOPSIS requires with the short ID, for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud pam grants describe - show details of a Privileged Access Manager
@@ -360,7 +376,10 @@ DESCRIPTION
 EXAMPLES
     The following command describes a grant with the full name GRANT_NAME:
 
-        $ gcloud pam grants describe GRANT_NAME
+        $ gcloud pam grants describe GRANT_NAME \
+            --project=PROJECT_ID \
+            --entitlement=ENTITLEMENT \
+            --location=LOCATION
 
 POSITIONAL ARGUMENTS
      Grant resource - Name of the grant to describe. The arguments in this
@@ -448,6 +467,8 @@ NOTES
 
 ### gcloud pam grants list
 
+Adapted (not in the official docs): in this help text, the `list` example adds `--location=LOCATION`, which the SYNOPSIS requires with the short ID (the project is left as the help gives it) (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud pam grants list - list all Privileged Access Manager grants
@@ -468,7 +489,8 @@ EXAMPLES
     The following command lists all grants associated with an entitlement with
     the full name ENTITLEMENT_NAME:
 
-        $ gcloud pam grants list --entitlement=ENTITLEMENT_NAME
+        $ gcloud pam grants list --entitlement=ENTITLEMENT_NAME \
+            --location=LOCATION
 
 REQUIRED FLAGS
      Entitlement resource - Entitlement the grants are associated with. The
@@ -575,6 +597,8 @@ NOTES
 
 ### gcloud pam grants revoke
 
+Adapted (not in the official docs): in this help text, the `revoke` example names the target project with the `PROJECT_ID` placeholder, and adds `--entitlement=ENTITLEMENT`, `--location=LOCATION`, which the SYNOPSIS requires; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud pam grants revoke - revoke a Privileged Access Manager grant
@@ -592,7 +616,10 @@ EXAMPLES
     The following command revokes a grant with the full name GRANT_NAME and a
     reason of revoke reason:
 
-        $ gcloud pam grants revoke GRANT_NAME --reason="revoke reason"
+        $ gcloud pam grants revoke GRANT_NAME --reason="revoke reason" \
+            --project=PROJECT_ID \
+            --entitlement=ENTITLEMENT \
+            --location=LOCATION
 
 POSITIONAL ARGUMENTS
      Grant resource - Name of the grant to revoke. The arguments in this group
@@ -688,6 +715,8 @@ NOTES
 
 ### gcloud pam grants search
 
+Adapted (not in the official docs): in this help text, the `search` example adds `--location=LOCATION`, which the SYNOPSIS requires with the short ID (the project is left as the help gives it) (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud pam grants search - search for and list all Privileged Access
@@ -710,21 +739,24 @@ EXAMPLES
     ENTITLEMENT_NAME:
 
         $ gcloud pam grants search --entitlement=ENTITLEMENT_NAME \
-            --caller-relationship=had-created
+            --caller-relationship=had-created \
+            --location=LOCATION
 
     The following command searches for and lists all grants you have approved
     or denied which are associated with an entitlement with the full name
     ENTITLEMENT_NAME:
 
         $ gcloud pam grants search --entitlement=ENTITLEMENT_NAME \
-            --caller-relationship=had-approved
+            --caller-relationship=had-approved \
+            --location=LOCATION
 
     The following command searches for and lists all grants you can approve
     which are associated with an entitlement with the full name
     ENTITLEMENT_NAME:
 
         $ gcloud pam grants search --entitlement=ENTITLEMENT_NAME \
-            --caller-relationship=can-approve
+            --caller-relationship=can-approve \
+            --location=LOCATION
 
 REQUIRED FLAGS
      --caller-relationship=CALLER_RELATIONSHIP
@@ -938,6 +970,8 @@ SYNOPSIS
 
 ### gcloud beta pam grants withdraw
 
+Adapted (not in the official docs): in this help text, the `withdraw` example names the target project with the `PROJECT_ID` placeholder, and adds `--entitlement=ENTITLEMENT`, `--location=LOCATION`, which the SYNOPSIS requires; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud beta pam grants withdraw - withdraw a Privileged Access Manager
@@ -948,6 +982,14 @@ SYNOPSIS
         (GRANT : --entitlement=ENTITLEMENT
           --folder=FOLDER --location=LOCATION --organization=ORGANIZATION)
         [GCLOUD_WIDE_FLAG ...]
+
+EXAMPLES
+    The following command withdraws a grant with the full name GRANT_NAME:
+
+        $ gcloud beta pam grants withdraw GRANT_NAME \
+            --project=PROJECT_ID \
+            --entitlement=ENTITLEMENT \
+            --location=LOCATION
 ```
 
 ### gcloud alpha pam grants approve
@@ -1066,10 +1108,73 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud pam grants approve` | `GRANT` | POSITIONAL ARGUMENTS | ID of the grant or fully qualified identifier for the grant. |
+| `gcloud pam grants approve` | `--entitlement=ENTITLEMENT` | POSITIONAL ARGUMENTS | The entitlement id |
+| `gcloud pam grants approve` | `--folder=FOLDER` | POSITIONAL ARGUMENTS | The name of the folder |
+| `gcloud pam grants approve` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The resource location |
+| `gcloud pam grants approve` | `--organization=ORGANIZATION` | POSITIONAL ARGUMENTS | The name of the organization |
+| `gcloud pam grants approve` | `--reason=REASON` | FLAGS | Reason for approving the grant. |
+| `gcloud pam grants create` | `--requested-duration=REQUESTED_DURATION` | REQUIRED FLAGS | Duration of the grant being created. |
+| `gcloud pam grants create` | `--entitlement=ENTITLEMENT` | REQUIRED FLAGS | ID of the entitlement or fully qualified identifier for the entitlement. |
+| `gcloud pam grants create` | `--folder=FOLDER` | REQUIRED FLAGS | The name of the folder |
+| `gcloud pam grants create` | `--location=LOCATION` | REQUIRED FLAGS | The resource location |
+| `gcloud pam grants create` | `--organization=ORGANIZATION` | REQUIRED FLAGS | The name of the organization |
+| `gcloud pam grants create` | `--additional-email-recipients=[ADDITIONAL_EMAIL_RECIPIENTS,...]` | OPTIONAL FLAGS | Additional email addresses that are notified for all actions performed on the grant. |
+| `gcloud pam grants create` | `--justification=JUSTIFICATION` | OPTIONAL FLAGS | Justification for the grant. |
+| `gcloud pam grants deny` | `GRANT` | POSITIONAL ARGUMENTS | ID of the grant or fully qualified identifier for the grant. |
+| `gcloud pam grants deny` | `--entitlement=ENTITLEMENT` | POSITIONAL ARGUMENTS | The entitlement id |
+| `gcloud pam grants deny` | `--folder=FOLDER` | POSITIONAL ARGUMENTS | The name of the folder |
+| `gcloud pam grants deny` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The resource location |
+| `gcloud pam grants deny` | `--organization=ORGANIZATION` | POSITIONAL ARGUMENTS | The name of the organization |
+| `gcloud pam grants deny` | `--reason=REASON` | FLAGS | Reason for denying the grant. |
+| `gcloud pam grants describe` | `GRANT` | POSITIONAL ARGUMENTS | ID of the grant or fully qualified identifier for the grant. |
+| `gcloud pam grants describe` | `--entitlement=ENTITLEMENT` | POSITIONAL ARGUMENTS | The entitlement id |
+| `gcloud pam grants describe` | `--folder=FOLDER` | POSITIONAL ARGUMENTS | The name of the folder |
+| `gcloud pam grants describe` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The resource location |
+| `gcloud pam grants describe` | `--organization=ORGANIZATION` | POSITIONAL ARGUMENTS | The name of the organization |
+| `gcloud pam grants list` | `--entitlement=ENTITLEMENT` | REQUIRED FLAGS | ID of the entitlement or fully qualified identifier for the entitlement. |
+| `gcloud pam grants list` | `--folder=FOLDER` | REQUIRED FLAGS | The name of the folder |
+| `gcloud pam grants list` | `--location=LOCATION` | REQUIRED FLAGS | The resource location |
+| `gcloud pam grants list` | `--organization=ORGANIZATION` | REQUIRED FLAGS | The name of the organization |
+| `gcloud pam grants list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud pam grants list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud pam grants list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud pam grants list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud pam grants revoke` | `GRANT` | POSITIONAL ARGUMENTS | ID of the grant or fully qualified identifier for the grant. |
+| `gcloud pam grants revoke` | `--entitlement=ENTITLEMENT` | POSITIONAL ARGUMENTS | The entitlement id |
+| `gcloud pam grants revoke` | `--folder=FOLDER` | POSITIONAL ARGUMENTS | The name of the folder |
+| `gcloud pam grants revoke` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The resource location |
+| `gcloud pam grants revoke` | `--organization=ORGANIZATION` | POSITIONAL ARGUMENTS | The name of the organization |
+| `gcloud pam grants revoke` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud pam grants revoke` | `--reason=REASON` | FLAGS | Reason for revoking the grant. |
+| `gcloud pam grants search` | `--caller-relationship=CALLER_RELATIONSHIP` | REQUIRED FLAGS | Whether to return grants you have created, have approved, or can approve. |
+| `gcloud pam grants search` | `--entitlement=ENTITLEMENT` | REQUIRED FLAGS | ID of the entitlement or fully qualified identifier for the entitlement. |
+| `gcloud pam grants search` | `--folder=FOLDER` | REQUIRED FLAGS | The name of the folder |
+| `gcloud pam grants search` | `--location=LOCATION` | REQUIRED FLAGS | The resource location |
+| `gcloud pam grants search` | `--organization=ORGANIZATION` | REQUIRED FLAGS | The name of the organization |
+| `gcloud pam grants search` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud pam grants search` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud pam grants search` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud pam grants search` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud beta pam grants withdraw` | `GRANT` | POSITIONAL ARGUMENTS | ID of the grant or fully qualified identifier for the grant. |
+| `gcloud beta pam grants withdraw` | `--entitlement=ENTITLEMENT` | POSITIONAL ARGUMENTS | The entitlement id |
+| `gcloud beta pam grants withdraw` | `--folder=FOLDER` | POSITIONAL ARGUMENTS | The name of the folder |
+| `gcloud beta pam grants withdraw` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The resource location |
+| `gcloud beta pam grants withdraw` | `--organization=ORGANIZATION` | POSITIONAL ARGUMENTS | The name of the organization |
+
 ## Notes
 
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `approve` / `create` / `deny` / `revoke` / `withdraw` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Examples that omit the `--entitlement` / `--location` of the resource that the SYNOPSIS requires (gcloud 593.0.0 otherwise fails with "Error parsing [...]") add `--entitlement=ENTITLEMENT`, `--location=LOCATION`.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it. Those that omit the `--entitlement` / `--location` that the SYNOPSIS requires with the short ID (gcloud 593.0.0 otherwise fails with "Error parsing [...]") add `--entitlement=ENTITLEMENT`, `--location=LOCATION`.
+- Corrected from the official docs (read-only examples): read-only examples that name the resource by a short ID omit `--location`, which the SYNOPSIS requires with it (gcloud 593.0.0 otherwise fails with "Error parsing [...]"); the examples here add `--location=LOCATION` and leave the project as the help gives it.
+- The EXAMPLES of alpha / beta commands that have no GA version (under the beta command when it exists, otherwise under the alpha command) are verbatim from `gcloud alpha|beta <command> --help` of Google Cloud CLI 593.0.0 (retrieved 2026-12-01), except the examples marked Adapted (see the Corrected lines above).
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14): the NAME and SYNOPSIS of every command and the full help text of GA commands; the EXAMPLES of alpha / beta commands that have no GA version come from their `--help` (see the EXAMPLES line). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/pam/grants (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
