@@ -16,7 +16,7 @@ Meta Muse Code — Muse Spark モデルを使うターミナル / CI 向けコ�
 
 ## 対象バージョン
 
-- 出典: https://dev.meta.ai/docs/muse-code の Markdown twin（`.md`）。公式リポジトリは無く、タグも無いため取得日 2026-12-07 で pin する
+- 出典: https://dev.meta.ai/docs/muse-code の Markdown twin（`.md`）。公式リポジトリは無く、タグも無いため取得日 2026-12-07 で pin する（changelog のみ 1.4.28 追加のため 2026-12-10 取得）
 - changelog の最新版は 1.4.28（1.4.26 / 1.4.27 は公式 changelog に節なし）。各ページの挙動は取得日時点の公式ドキュメントに従い、版ごとの追加・変更は `references/changelog/` で引く
 - バージョン固有のフラグ・設定キーは changelog の該当ページと突き合わせて確認する
 

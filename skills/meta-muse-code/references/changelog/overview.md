@@ -66,7 +66,7 @@ muse mcp login <server>
 
 ## Related
 
-- [Changelog 1.4.26 to 1.4.28](./v1-4-26-to-1-4-28.md)
+- [Changelog 1.4.28](./v1-4-26-to-1-4-28.md)
 - [Changelog 1.4.21 to 1.4.25](./v1-4-21-to-1-4-25.md)
 - [Changelog 0.1.0 to 1.2.1](./v0-1-to-1-2.md)
 - [Muse Code Overview](../getting-started/overview.md)
