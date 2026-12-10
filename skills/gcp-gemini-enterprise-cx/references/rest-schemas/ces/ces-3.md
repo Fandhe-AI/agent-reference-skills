@@ -10,6 +10,11 @@ source:
 
 Message types referenced by the methods listed under `references/rest/ces/`.
 
+### `ListEvaluationExpectationsResponse`
+
+- Response message for EvaluationService.ListEvaluationExpectations.
+- Version: v1beta
+
 ### `ListEvaluationResultsResponse`
 
 - Response message for EvaluationService.ListEvaluationResults.
@@ -553,29 +558,36 @@ Message types referenced by the methods listed under `references/rest/ces/`.
 - Configuration for the text response returned with the widget.
 - Version: v1 (same fields in v1beta)
 
-### Shape of `ListEvaluationResultsResponse`
+### Shape of `ListEvaluationExpectationsResponse`
 
 Generated from the Discovery schema (not in the official docs); values show each field type:
 
 ```json
 {
-  "evaluationResults": "array<EvaluationResult>",
+  "evaluationExpectations": "array<EvaluationExpectation>",
   "nextPageToken": "string"
 }
 ```
 
-### Example `ListEvaluationResultsResponse` value
+### Example `ListEvaluationExpectationsResponse` value
 
-Generated from the field types (not in the official docs): a JSON value that matches the table, with empty strings, `0` (`1` where the description allows only positive values), `false`, empty arrays and objects, and for an enum its first value other than `*_UNSPECIFIED` and deprecated values. int64 values are JSON strings, as in the Discovery `format`. It shows the JSON shape only; it is not a request to send as is (fill in the values the method needs, and omit output-only fields in requests).
+Generated from the field types (not in the official docs): a JSON value that matches the table, with empty strings, `0` (`1` where the description allows only positive values), `false`, empty arrays and objects (a nested object is left empty, so its required fields are not shown), and for an enum its first value other than `*_UNSPECIFIED` and deprecated values. int64 values are JSON strings, as in the Discovery `format`. It shows the JSON shape only; it is not a request to send as is (fill in the values the method needs, and omit output-only fields in requests).
 
 ```json
 {
-  "evaluationResults": [],
+  "evaluationExpectations": [],
   "nextPageToken": ""
 }
 ```
 
 ## Options / Props
+
+### `ListEvaluationExpectationsResponse` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `evaluationExpectations` | `array<EvaluationExpectation>` | The list of evaluation expectations. |
+| `nextPageToken` | string | A token that can be sent as ListEvaluationExpectationsRequest.page_token to retrieve the next page. Absence of this field indicates there are no subsequent pages. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
 
 ### `ListEvaluationResultsResponse` fields
 
@@ -655,7 +667,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `displayName` | string | The friendly name for this location, typically a nearby city name. For example, "Tokyo". |
 | `labels` | `map<string, string>` | Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} |
 | `locationId` | string | The canonical id for this location. For example: `"us-east1"`. |
-| `metadata` | `map<string, any>` | Service-specific metadata. For example the available capacity at the given location. |
+| `metadata` | `map<string, any>` | Service-specific metadata. For example the available capacity at the given location. `google.protobuf.Any` in REST JSON: an object with `@type` (the type URL) and the fields of that message; see Notes. |
 | `name` | string | Resource name for the location, which may vary between implementations. For example: `"projects/example-project/locations/us-east1"` |
 
 ### `LoggingSettings` fields
@@ -762,7 +774,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `clientId` | string | Required. The client ID from the OAuth provider. |
 | `clientSecretVersion` | string | Required. The name of the SecretManager secret version resource storing the client secret. Format: `projects/{project}/secrets/{secret}/versions/{version}` Note: You should grant `roles/secretmanager.secretAccessor` role to the CES service agent `service-<PROJECT-NUMBER>@gcp-sa-ces.iam.gserviceaccount.com`. Grant it on the secret that holds this version, not on the project; see Notes. |
-| `oauthGrantType` | string enum | Required. OAuth grant types. Values: `OAUTH_GRANT_TYPE_UNSPECIFIED`, `CLIENT_CREDENTIAL`. |
+| `oauthGrantType` | string enum | Required. OAuth grant types. Values: `OAUTH_GRANT_TYPE_UNSPECIFIED`, `CLIENT_CREDENTIAL`. `OAUTH_GRANT_TYPE_UNSPECIFIED` defaults to `CLIENT_CREDENTIAL`. |
 | `scopes` | `array<string>` | Optional. The OAuth scopes to grant. |
 | `tokenEndpoint` | string | Required. The token endpoint in the OAuth provider to exchange for an access token. |
 
@@ -796,9 +808,9 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `done` | boolean | If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. |
 | `error` | Status | The error result of the operation in case of failure or cancellation. |
-| `metadata` | `map<string, any>` | Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. |
+| `metadata` | `map<string, any>` | Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. `google.protobuf.Any` in REST JSON: an object with `@type` (the type URL) and the fields of that message; see Notes. |
 | `name` | string | The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. |
-| `response` | `map<string, any>` | The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. |
+| `response` | `map<string, any>` | The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. `google.protobuf.Any` in REST JSON: an object with `@type` (the type URL) and the fields of that message; see Notes. |
 
 ### `OperationCompletedEvent` fields
 
@@ -1179,7 +1191,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `code` | integer (int32) | The status code, which should be an enum value of google.rpc.Code. |
-| `details` | `array<map<string, any>>` | A list of messages that carry the error details. There is a common set of message types for APIs to use. |
+| `details` | `array<map<string, any>>` | A list of messages that carry the error details. There is a common set of message types for APIs to use. `google.protobuf.Any` in REST JSON: an object with `@type` (the type URL) and the fields of that message; see Notes. |
 | `message` | string | A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. |
 
 ### `StreamChatAiAssistantRequest` fields
@@ -1277,7 +1289,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `dataStoreTool` | DataStoreTool | Optional. The data store tool. Mutually exclusive with `clientFunction`, `openApiTool`, `googleSearchTool`, `connectorTool`, `pythonFunction`, `mcpTool`, `fileSearchTool`, `systemTool`, `agentTool`, `widgetTool`, `remoteAgentTool` (proto `oneof tool_type`; set at most one; see Notes). |
 | `displayName` | string | Output only. The display name of the tool, derived based on the tool's type. For example, display name of a ClientFunction is derived from its `name` property. |
 | `etag` | string | Etag used to ensure the object hasn't changed during a read-modify-write operation. If the etag is empty, the update will overwrite any concurrent changes. (See the `etag` line in Notes.) |
-| `executionType` | string enum | Optional. The execution type of the tool. Values: `EXECUTION_TYPE_UNSPECIFIED`, `SYNCHRONOUS`, `ASYNCHRONOUS`. |
+| `executionType` | string enum | Optional. The execution type of the tool. Values: `EXECUTION_TYPE_UNSPECIFIED`, `SYNCHRONOUS`, `ASYNCHRONOUS`. `EXECUTION_TYPE_UNSPECIFIED` defaults to `SYNCHRONOUS`. |
 | `fileSearchTool` | FileSearchTool | Optional. The file search tool. Mutually exclusive with `clientFunction`, `openApiTool`, `googleSearchTool`, `connectorTool`, `dataStoreTool`, `pythonFunction`, `mcpTool`, `systemTool`, `agentTool`, `widgetTool`, `remoteAgentTool` (proto `oneof tool_type`; set at most one; see Notes). |
 | `generatedSummary` | string | Output only. If the tool is generated by the LLM assistant, this field contains a descriptive summary of the generation. |
 | `googleSearchTool` | GoogleSearchTool | Optional. The google search tool. Mutually exclusive with `clientFunction`, `openApiTool`, `connectorTool`, `dataStoreTool`, `pythonFunction`, `mcpTool`, `fileSearchTool`, `systemTool`, `agentTool`, `widgetTool`, `remoteAgentTool` (proto `oneof tool_type`; set at most one; see Notes). |
@@ -1345,7 +1357,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `description` | string | Optional. The description of the toolset. |
 | `displayName` | string | Optional. The display name of the toolset. Must be unique within the same app. |
 | `etag` | string | ETag used to ensure the object hasn't changed during a read-modify-write operation. If the etag is empty, the update will overwrite any concurrent changes. (See the `etag` line in Notes.) |
-| `executionType` | string enum | Optional. The execution type of the tools in the toolset. Values: `EXECUTION_TYPE_UNSPECIFIED`, `SYNCHRONOUS`, `ASYNCHRONOUS`. |
+| `executionType` | string enum | Optional. The execution type of the tools in the toolset. Values: `EXECUTION_TYPE_UNSPECIFIED`, `SYNCHRONOUS`, `ASYNCHRONOUS`. `EXECUTION_TYPE_UNSPECIFIED` defaults to `SYNCHRONOUS`. |
 | `mcpToolset` | McpToolset | Optional. A toolset that contains a list of tools that are offered by the MCP server. Mutually exclusive with `openApiToolset`, `connectorToolset` (proto `oneof toolset_type`; set at most one; see Notes). |
 | `name` | string | Identifier. The unique identifier of the toolset. Format: `projects/{project}/locations/{location}/apps/{app}/toolsets/{toolset}` |
 | `openApiToolset` | OpenApiToolset | Optional. A toolset that contains a list of tools that are defined by an OpenAPI schema. Mutually exclusive with `mcpToolset`, `connectorToolset` (proto `oneof toolset_type`; set at most one; see Notes). |
@@ -1563,6 +1575,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 - Added from the official Secret Manager authentication steps (https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio/tool/open-api#secret-manager-auth): the service agent gets `roles/secretmanager.secretAccessor` "on the new secret". A grant on the project would also let it read the other secrets in that project.
 - Source inconsistency: `Schema.type` is `Required` in the Discovery documents and the proto (`schema.proto` at commit `2ebce05`), but the `Schema.ref` example in the same proto gives the `pet` node only `ref`. No source says whether `type` may be omitted on a node that only has `ref`, so a client validator should not assume either.
 - Added, not in the Discovery document: the official variables page (https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio/variable#dynamic) says of dynamic variables that "when they are updated, their new values are appended as `state update` events to the conversation history", and does not exclude a variable that holds a credential. So a token in a `customHeaders` variable can stay in that history.
+- A field marked `google.protobuf.Any` is `map<string, any>` in the Discovery document, whose definition says "Contains field @type with type URL". The protobuf JSON mapping (https://protobuf.dev/programming-guides/json/) writes it as an object with `@type` and the fields of the embedded message; a message with a special JSON form (such as `Duration`) goes in a `value` field next to `@type`.
 - A field typed `string (byte)` holds binary data as a base64-encoded string in REST JSON: encode the bytes before sending them, and decode a returned value. Source inconsistency on the alphabet: the Discovery format reference (https://developers.google.com/discovery/v1/type-format, retrieved 2026-11-24) says "A padded, base64-encoded string of bytes, encoded with a URL and filename safe alphabet", while the ProtoJSON format (https://protobuf.dev/programming-guides/json/, retrieved 2026-11-24) says "standard base64 encoding with paddings" and "Either standard or URL-safe base64 encoding with/without paddings are accepted". Neither page is specific to this API, so which alphabet it returns is not confirmed; a decoder should accept both.
 - Deprecated: `MockedToolCall.tool` (v1, v1beta) (`deprecated: true` in the Discovery document). Replacement or status stated in the description: "Use tool_identifier instead."
 - Deprecated: `WidgetToolDataMapping.pythonScript` (v1, v1beta) (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: Use `python_function` instead." REST JSON field name of the replacement (a separate field with its own type; see its row): `pythonFunction` (`python_function` in the description).
