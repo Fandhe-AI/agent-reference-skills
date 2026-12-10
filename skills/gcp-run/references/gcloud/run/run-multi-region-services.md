@@ -6,9 +6,11 @@ source: https://docs.cloud.google.com/sdk/gcloud/reference/run/multi-region-serv
 
 ## Signature / Usage
 
-GA commands show the full `gcloud help` text; alpha and beta commands show NAME and SYNOPSIS (use `gcloud alpha|beta <command> --help` for the rest).
+GA commands show the full `gcloud help` text; alpha and beta commands show NAME and SYNOPSIS, plus EXAMPLES for commands that have no GA version, shown under one track only (the beta command when it exists, otherwise the alpha command; use `gcloud alpha|beta <command> --help` for the rest).
 
 ### gcloud run multi-region-services delete
+
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -24,7 +26,8 @@ DESCRIPTION
 EXAMPLES
     To delete a service:
 
-        $ gcloud run multi-region-services delete <service-name>
+        $ gcloud run multi-region-services delete <service-name> \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Service resource - Service to delete. The arguments in this group can be
@@ -84,10 +87,13 @@ NOTES
 Adapted (not in the official docs): runnable form of the example(s) above: the corrections listed in Notes are applied.
 
 ```bash
-gcloud run multi-region-services delete my-service
+gcloud run multi-region-services delete SERVICE_ID \
+    --project=PROJECT_ID
 ```
 
 ### gcloud run multi-region-services describe
+
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder, for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -104,18 +110,21 @@ DESCRIPTION
 EXAMPLES
     To obtain details about a given service:
 
-        $ gcloud run multi-region-services describe <service-name>
+        $ gcloud run multi-region-services describe <service-name> \
+            --project=PROJECT_ID
 
     To get those details in the YAML format:
 
         $ gcloud run multi-region-services describe <service-name> \
-          --format=yaml
+          --format=yaml \
+          --project=PROJECT_ID
 
     To get them in YAML format suited to export (omitting metadata specific to
     this deployment and status info):
 
         $ gcloud run multi-region-services describe <service-name> \
-          --format=export
+          --format=export \
+          --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Service resource - Service to describe. The arguments in this group can be
@@ -170,13 +179,16 @@ NOTES
 Adapted (not in the official docs): runnable form of the example(s) above: the corrections listed in Notes are applied.
 
 ```bash
-gcloud run multi-region-services describe my-service
+gcloud run multi-region-services describe SERVICE_ID \
+    --project=PROJECT_ID
 
-gcloud run multi-region-services describe my-service \
-    --format=yaml
+gcloud run multi-region-services describe SERVICE_ID \
+    --format=yaml \
+    --project=PROJECT_ID
 
-gcloud run multi-region-services describe my-service \
-    --format=export
+gcloud run multi-region-services describe SERVICE_ID \
+    --format=export \
+    --project=PROJECT_ID
 ```
 
 ### gcloud run multi-region-services list
@@ -254,6 +266,8 @@ NOTES
 
 ### gcloud run multi-region-services replace
 
+Adapted (not in the official docs): in this help text, the `replace` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud run multi-region-services replace - create or Update multi-region
@@ -269,7 +283,8 @@ DESCRIPTION
 EXAMPLES
     To replace the specification for a service defined in myservice.yaml
 
-        $ gcloud run multi-region-services replace myservice.yaml
+        $ gcloud run multi-region-services replace myservice.yaml \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      [FILE]
@@ -311,6 +326,8 @@ NOTES
 ```
 
 ### gcloud run multi-region-services update
+
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -380,7 +397,8 @@ EXAMPLES
     To update one or more env vars:
 
         $ gcloud run multi-region-services update myservice \
-          --update-env-vars=KEY1=VALUE1,KEY2=VALUE2
+          --update-env-vars=KEY1=VALUE1,KEY2=VALUE2 \
+          --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Service resource - Service to update the configuration of. The arguments
@@ -1262,6 +1280,8 @@ SYNOPSIS
 
 ### gcloud alpha run multi-region-services update-traffic
 
+Adapted (not in the official docs): in this help text, the `update-traffic` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud alpha run multi-region-services update-traffic - adjust the traffic
@@ -1274,15 +1294,175 @@ SYNOPSIS
           | --remove-tags=[TAG,...] --update-tags=[TAG=REVISION,...]]
         [--to-latest | --to-revisions=[REVISION-NAME=PERCENTAGE,...]
           | --to-tags=[TAG=PERCENTAGE,...]] [GCLOUD_WIDE_FLAG ...]
+
+EXAMPLES
+    To assign 10% of traffic to revision myservice-s5sxn and 90% of traffic to
+    revision myservice-cp9kw run:
+
+        $ gcloud alpha run multi-region-services update-traffic myservice \
+          --to-revisions=myservice-s5sxn=10,myservice-cp9kw=90 \
+          --project=PROJECT_ID
+
+    To increase the traffic to revision myservice-s5sxn to 20% and by reducing
+    the traffic to revision myservice-cp9kw to 80% run:
+
+        $ gcloud alpha run multi-region-services update-traffic myservice \
+          --to-revisions=myservice-s5sxn=20 \
+          --project=PROJECT_ID
+
+    To rollback to revision myservice-cp9kw run:
+
+        $ gcloud alpha run multi-region-services update-traffic myservice \
+          --to-revisions=myservice-cp9kw=100 \
+          --project=PROJECT_ID
+
+    To assign 100% of traffic to the current or future LATEST revision run:
+
+        $ gcloud alpha run multi-region-services update-traffic myservice \
+          --to-latest \
+          --project=PROJECT_ID
+
+    You can also refer to the current or future LATEST revision in
+    --to-revisions by the string "LATEST". For example, to set 10% of traffic
+    to always float to the latest revision:
+
+        $ gcloud alpha run multi-region-services update-traffic myservice \
+          --to-revisions=LATEST=10 \
+          --project=PROJECT_ID
 ```
+
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud run multi-region-services delete` | `SERVICE` | POSITIONAL ARGUMENTS | ID of the service or fully qualified identifier for the service. |
+| `gcloud run multi-region-services delete` | `--namespace=NAMESPACE` | POSITIONAL ARGUMENTS | Specific to Cloud Run for Anthos: Kubernetes namespace for the service. |
+| `gcloud run multi-region-services delete` | `--[no-]async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud run multi-region-services delete` | `--region=REGION` | FLAGS | Region in which the resource can be found. |
+| `gcloud run multi-region-services describe` | `SERVICE` | POSITIONAL ARGUMENTS | ID of the service or fully qualified identifier for the service. |
+| `gcloud run multi-region-services describe` | `--namespace=NAMESPACE` | POSITIONAL ARGUMENTS | Specific to Cloud Run for Anthos: Kubernetes namespace for the service. |
+| `gcloud run multi-region-services describe` | `--region=REGION` | FLAGS | Region in which the resource can be found. |
+| `gcloud run multi-region-services list` | `--region=REGION` | FLAGS | Region in which the resource can be found. |
+| `gcloud run multi-region-services list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud run multi-region-services list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud run multi-region-services list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud run multi-region-services list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud run multi-region-services list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud run multi-region-services replace` | `[FILE]` | POSITIONAL ARGUMENTS | The absolute path to the YAML file with a Knative service definition for the service to update or deploy. |
+| `gcloud run multi-region-services replace` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud run multi-region-services replace` | `--dry-run` | FLAGS | If set to true, only validates the configuration. |
+| `gcloud run multi-region-services replace` | `--region=REGION` | FLAGS | Region in which the resource can be found. |
+| `gcloud run multi-region-services replace` | `--regions=REGIONS` | FLAGS | Comma-separated list of regions in which the multi-region Service can be found. |
+| `gcloud run multi-region-services update` | `[SERVICE]` | POSITIONAL ARGUMENTS | ID of the service or fully qualified identifier for the service. |
+| `gcloud run multi-region-services update` | `--namespace=NAMESPACE` | POSITIONAL ARGUMENTS | Specific to Cloud Run for Anthos: Kubernetes namespace for the service. |
+| `gcloud run multi-region-services update` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud run multi-region-services update` | `--breakglass=JUSTIFICATION` | FLAGS | Justification to bypass Binary Authorization policy constraints and allow the operation. |
+| `gcloud run multi-region-services update` | `--clear-vpc-connector` | FLAGS | Remove the VPC connector for this resource. |
+| `gcloud run multi-region-services update` | `--concurrency=CONCURRENCY` | FLAGS | Set the maximum number of concurrent requests allowed per container instance. |
+| `gcloud run multi-region-services update` | `--container=CONTAINER` | FLAGS | Specifies a container by name. |
+| `gcloud run multi-region-services update` | `--[no-]cpu-boost` | FLAGS | Whether to allocate extra CPU to containers on startup to reduce the perceived latency of a cold start request. |
+| `gcloud run multi-region-services update` | `--[no-]cpu-throttling` | FLAGS | Whether to throttle the CPU when the container is not actively serving requests. |
+| `gcloud run multi-region-services update` | `--[no-]default-url` | FLAGS | Toggles the default url for a run service. |
+| `gcloud run multi-region-services update` | `--[no-]deploy-health-check` | FLAGS | Schedules a single instance of the Revision and waits for it to pass its startup probe for the deployment to succeed. |
+| `gcloud run multi-region-services update` | `--execution-environment=EXECUTION_ENVIRONMENT` | FLAGS | Selects the execution environment where the application will run. |
+| `gcloud run multi-region-services update` | `--gpu-type=GPU_TYPE` | FLAGS | The GPU type to use. |
+| `gcloud run multi-region-services update` | `--[no-]gpu-zonal-redundancy` | FLAGS | Set GPU zonal redundancy. |
+| `gcloud run multi-region-services update` | `--[no-]iap` | FLAGS | Whether to enable IAP for the Service. |
+| `gcloud run multi-region-services update` | `--ingress=INGRESS` | FLAGS | Set the ingress traffic sources allowed to call the service. Default: "all". |
+| `gcloud run multi-region-services update` | `--[no-]invoker-iam-check` | FLAGS | Optionally disable invoker IAM checks. |
+| `gcloud run multi-region-services update` | `--max=MAX` | FLAGS | The maximum number of container instances to run for this Service. |
+| `gcloud run multi-region-services update` | `--max-instances=MAX_INSTANCES` | FLAGS | The maximum number of container instances for this Revision to run or 'default' to remove. |
+| `gcloud run multi-region-services update` | `--min=MIN` | FLAGS | The minimum number of container instances to run for this Service or 'default' to remove. |
+| `gcloud run multi-region-services update` | `--min-instances=MIN_INSTANCES` | FLAGS | The minimum number of container instances to run for this Revision or 'default' to remove. |
+| `gcloud run multi-region-services update` | `--region=REGION` | FLAGS | Region in which the resource can be found. |
+| `gcloud run multi-region-services update` | `--remove-containers=[CONTAINER,...]` | FLAGS | List of containers to remove. |
+| `gcloud run multi-region-services update` | `--revision-suffix=REVISION_SUFFIX` | FLAGS | Specify the suffix of the revision name. |
+| `gcloud run multi-region-services update` | `--scaling=SCALING` | FLAGS | The scaling mode to use for this service. |
+| `gcloud run multi-region-services update` | `--scaling-concurrency-target=SCALING_CONCURRENCY_TARGET` | FLAGS | This represents the concurrency utilization target threshold for scaling up new instances. |
+| `gcloud run multi-region-services update` | `--scaling-cpu-target=SCALING_CPU_TARGET` | FLAGS | This represents the CPU utilization target threshold for scaling up new instances. |
+| `gcloud run multi-region-services update` | `--service-account=SERVICE_ACCOUNT` | FLAGS | the email address of an IAM service account associated with the revision of the service. |
+| `gcloud run multi-region-services update` | `--[no-]session-affinity` | FLAGS | Whether to enable session affinity for connections to the service. |
+| `gcloud run multi-region-services update` | `--tag=TAG` | FLAGS | Traffic tag to assign to the newly created revision. |
+| `gcloud run multi-region-services update` | `--timeout=TIMEOUT` | FLAGS | Set the maximum request execution time (timeout). |
+| `gcloud run multi-region-services update` | `--no-traffic` | FLAGS | True to avoid sending traffic to the revision being deployed. |
+| `gcloud run multi-region-services update` | `--vpc-connector=VPC_CONNECTOR` | FLAGS | Set a VPC connector for this resource. |
+| `gcloud run multi-region-services update` | `--vpc-egress=VPC_EGRESS` | FLAGS | Specify which of the outbound traffic to send through Direct VPC egress or the VPC connector for this resource. |
+| `gcloud run multi-region-services update` | `--add-cloudsql-instances=[CLOUDSQL-INSTANCES,...]` | FLAGS | Append the given values to the current Cloud SQL instances. |
+| `gcloud run multi-region-services update` | `--clear-cloudsql-instances` | FLAGS | Empty the current Cloud SQL instances. |
+| `gcloud run multi-region-services update` | `--remove-cloudsql-instances=[CLOUDSQL-INSTANCES,...]` | FLAGS | Remove the given values from the current Cloud SQL instances. |
+| `gcloud run multi-region-services update` | `--set-cloudsql-instances=[CLOUDSQL-INSTANCES,...]` | FLAGS | Completely replace the current Cloud SQL instances with the given values. |
+| `gcloud run multi-region-services update` | `--add-custom-audiences=[CUSTOM-AUDIENCES,...]` | FLAGS | Append the given values to the current custom audiences. |
+| `gcloud run multi-region-services update` | `--clear-custom-audiences` | FLAGS | Empty the current custom audiences. |
+| `gcloud run multi-region-services update` | `--remove-custom-audiences=[CUSTOM-AUDIENCES,...]` | FLAGS | Remove the given values from the current custom audiences. |
+| `gcloud run multi-region-services update` | `--set-custom-audiences=[CUSTOM-AUDIENCES,...]` | FLAGS | Completely replace the current custom audiences with the given values. |
+| `gcloud run multi-region-services update` | `--add-volume=[KEY=VALUE,...]` | FLAGS | Adds a volume to the Cloud Run resource. |
+| `gcloud run multi-region-services update` | `--clear-volumes` | FLAGS | Remove all existing volumes from the Cloud Run resource, including volumes mounted as secrets |
+| `gcloud run multi-region-services update` | `--remove-volume=[VOLUME,...]` | FLAGS | Removes volumes from the Cloud Run resource. |
+| `gcloud run multi-region-services update` | `--add-volume-mount=[volume=NAME,mount-path=MOUNT_PATH,...]` | FLAGS | Adds a mount to the current container. |
+| `gcloud run multi-region-services update` | `--args=[ARG,...]` | FLAGS | Comma-separated arguments passed to the command run by the container image. |
+| `gcloud run multi-region-services update` | `--clear-volume-mounts` | FLAGS | Remove all existing mounts from the current container. |
+| `gcloud run multi-region-services update` | `--command=[COMMAND,...]` | FLAGS | Entrypoint for the container image. |
+| `gcloud run multi-region-services update` | `--cpu=CPU` | FLAGS | Set a CPU limit in Kubernetes cpu units. |
+| `gcloud run multi-region-services update` | `--depends-on=[CONTAINER,...]` | FLAGS | List of container dependencies to add to the current container. |
+| `gcloud run multi-region-services update` | `--gpu=GPU` | FLAGS | Cloud Run supports values 0 or 1. 1 gpu also requires a minimum 4 --cpu value and a minimum 16Gi --memory value. |
+| `gcloud run multi-region-services update` | `--image=IMAGE` | FLAGS | Name of the container image to deploy (e.g. us-docker.pkg.dev/cloudrun/container/hello:latest). |
+| `gcloud run multi-region-services update` | `--liveness-probe=[KEY=VALUE,...]` | FLAGS | Comma separated settings for liveness probe in the form KEY=VALUE. |
+| `gcloud run multi-region-services update` | `--memory=MEMORY` | FLAGS | Set a memory limit. |
+| `gcloud run multi-region-services update` | `--port=PORT` | FLAGS | Container port to receive requests at. |
+| `gcloud run multi-region-services update` | `--readiness-probe=[KEY=VALUE,...]` | FLAGS | Comma separated settings for readiness probe in the form KEY=VALUE. |
+| `gcloud run multi-region-services update` | `--remove-volume-mount=[MOUNT_PATH,...]` | FLAGS | Removes the volume mounted at the specified path from the current container. |
+| `gcloud run multi-region-services update` | `--startup-probe=[KEY=VALUE,...]` | FLAGS | Comma separated settings for startup probe in the form KEY=VALUE. |
+| `gcloud run multi-region-services update` | `--[no-]use-http2` | FLAGS | Whether to use HTTP/2 for connections to the service. |
+| `gcloud run multi-region-services update` | `--workdir=WORKDIR` | FLAGS | Working directory of the container process. |
+| `gcloud run multi-region-services update` | `--clear-env-vars` | FLAGS | Remove all environment variables. |
+| `gcloud run multi-region-services update` | `--env-vars-file=FILE_PATH` | FLAGS | Path to a local YAML or ENV file with definitions for all environment variables. |
+| `gcloud run multi-region-services update` | `--set-env-vars=[KEY=VALUE,...]` | FLAGS | List of key-value pairs to set as environment variables. |
+| `gcloud run multi-region-services update` | `--remove-env-vars=[KEY,...]` | FLAGS | List of environment variables to be removed. |
+| `gcloud run multi-region-services update` | `--update-env-vars=[KEY=VALUE,...]` | FLAGS | List of key-value pairs to set as environment variables. |
+| `gcloud run multi-region-services update` | `--clear-secrets` | FLAGS | Remove all secrets. |
+| `gcloud run multi-region-services update` | `--set-secrets=[KEY=VALUE,...]` | FLAGS | List of key-value pairs to set as secrets. |
+| `gcloud run multi-region-services update` | `--remove-secrets=[KEY,...]` | FLAGS | List of secrets to be removed. |
+| `gcloud run multi-region-services update` | `--update-secrets=[KEY=VALUE,...]` | FLAGS | List of key-value pairs to set as secrets. |
+| `gcloud run multi-region-services update` | `--binary-authorization=POLICY` | FLAGS | Binary Authorization policy to check against. |
+| `gcloud run multi-region-services update` | `--clear-binary-authorization` | FLAGS | Remove any previously set Binary Authorization policy. |
+| `gcloud run multi-region-services update` | `--clear-encryption-key-shutdown-hours` | FLAGS | Remove any previously set CMEK key shutdown hours setting. |
+| `gcloud run multi-region-services update` | `--encryption-key-shutdown-hours=ENCRYPTION_KEY_SHUTDOWN_HOURS` | FLAGS | The number of hours to wait before an automatic shutdown server after CMEK key revocation is detected. |
+| `gcloud run multi-region-services update` | `--clear-key` | FLAGS | Remove any previously set CMEK key reference. |
+| `gcloud run multi-region-services update` | `--key=KEY` | FLAGS | CMEK key reference to encrypt the container with. |
+| `gcloud run multi-region-services update` | `--clear-labels` | FLAGS | Remove all labels. |
+| `gcloud run multi-region-services update` | `--remove-labels=[KEY,...]` | FLAGS | List of label keys to remove. |
+| `gcloud run multi-region-services update` | `--labels=[KEY=VALUE,...]` | FLAGS | List of label KEY=VALUE pairs to add. |
+| `gcloud run multi-region-services update` | `--update-labels=[KEY=VALUE,...]` | FLAGS | List of label KEY=VALUE pairs to update. |
+| `gcloud run multi-region-services update` | `--clear-network` | FLAGS | Disconnect this Cloud Run service from the VPC network it is connected to. |
+| `gcloud run multi-region-services update` | `--network=NETWORK` | FLAGS | The VPC network that the Cloud Run service will be able to send traffic to. |
+| `gcloud run multi-region-services update` | `--subnet=SUBNET` | FLAGS | The VPC subnetwork that the Cloud Run service will get IPs from. |
+| `gcloud run multi-region-services update` | `--clear-network-tags` | FLAGS | Clears all existing network tags from the Cloud Run service. |
+| `gcloud run multi-region-services update` | `--network-tags=[TAG,...]` | FLAGS | Applies the given network tags (comma separated) to the Cloud Run service. |
+| `gcloud run multi-region-services update` | `--clear-post-key-revocation-action-type` | FLAGS | Remove any previously set post CMEK key revocation action type. |
+| `gcloud run multi-region-services update` | `--post-key-revocation-action-type=POST_KEY_REVOCATION_ACTION_TYPE` | FLAGS | Action type after CMEK key revocation. |
+| `gcloud alpha run multi-region-services update-traffic` | `[SERVICE]` | POSITIONAL ARGUMENTS | ID of the service or fully qualified identifier for the service. |
+| `gcloud alpha run multi-region-services update-traffic` | `--namespace=NAMESPACE` | POSITIONAL ARGUMENTS | Specific to Cloud Run for Anthos: Kubernetes namespace for the service. |
+| `gcloud alpha run multi-region-services update-traffic` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud alpha run multi-region-services update-traffic` | `--region=REGION` | FLAGS | Region in which the resource can be found. |
+| `gcloud alpha run multi-region-services update-traffic` | `--clear-tags` | FLAGS | Remove all tags. |
+| `gcloud alpha run multi-region-services update-traffic` | `--set-tags=[TAG=REVISION,...]` | FLAGS | List of key-value pairs to set as tags. |
+| `gcloud alpha run multi-region-services update-traffic` | `--remove-tags=[TAG,...]` | FLAGS | List of tags to be removed. |
+| `gcloud alpha run multi-region-services update-traffic` | `--update-tags=[TAG=REVISION,...]` | FLAGS | List of key-value pairs to set as tags. |
+| `gcloud alpha run multi-region-services update-traffic` | `--to-latest` | FLAGS | True to assign 100 percent of traffic to the 'latest' revision of this service. |
+| `gcloud alpha run multi-region-services update-traffic` | `--to-revisions=[REVISION-NAME=PERCENTAGE,...]` | FLAGS | Comma separated list of traffic assignments in the form REVISION-NAME=PERCENTAGE. |
+| `gcloud alpha run multi-region-services update-traffic` | `--to-tags=[TAG=PERCENTAGE,...]` | FLAGS | Comma separated list of traffic assignments in the form TAG=PERCENTAGE. |
 
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `delete` / `replace` / `update` / `update-traffic` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`SERVICE_ID`), also in their descriptions.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
 - Deprecated (quoted from the 593.0.0 help; the migration target is the one the help names): `gcloud run multi-region-services update --vpc-egress all`: "(DEPRECATED) Sends all outbound traffic through Direct VPC egress or the VPC connector. Provides the same functionality as 'all-traffic'. Prefer to use 'all-traffic' instead.".
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Corrected from the official docs (runnable form only; the help text above is verbatim): the `<service-name>` placeholder is a shell redirection when pasted into bash, and gcloud validates Cloud Run resource names and rejects upper-case ones such as `SERVICE_NAME` ("Invalid resource name [SERVICE_NAME]. The name must use only lowercase alphanumeric characters and dashes"); the runnable form uses the sample name `my-service`.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the `<service-name>` placeholder is a shell redirection when pasted into bash, and gcloud validates Cloud Run resource names and rejects upper-case ones such as `SERVICE_NAME` ("Invalid resource name [SERVICE_NAME]. The name must use only lowercase alphanumeric characters and dashes"); the runnable form uses the sample name `my-service`.
+- The EXAMPLES of alpha / beta commands that have no GA version (under the beta command when it exists, otherwise under the alpha command) are verbatim from `gcloud alpha|beta <command> --help` of Google Cloud CLI 593.0.0 (retrieved 2026-12-01), except the examples marked Adapted (see the Corrected lines above).
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14): the NAME and SYNOPSIS of every command and the full help text of GA commands; the EXAMPLES of alpha / beta commands that have no GA version come from their `--help` (see the EXAMPLES line). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/run/multi-region-services (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

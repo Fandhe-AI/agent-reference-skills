@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud run services update-traffic
 
+Adapted (not in the official docs): in this help text, the `update-traffic` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud run services update-traffic - adjust the traffic assignments for a
@@ -31,29 +33,34 @@ EXAMPLES
     revision myservice-cp9kw run:
 
         $ gcloud run services update-traffic myservice \
-          --to-revisions=myservice-s5sxn=10,myservice-cp9kw=90
+          --to-revisions=myservice-s5sxn=10,myservice-cp9kw=90 \
+          --project=PROJECT_ID
 
     To increase the traffic to revision myservice-s5sxn to 20% and by reducing
     the traffic to revision myservice-cp9kw to 80% run:
 
         $ gcloud run services update-traffic myservice \
-          --to-revisions=myservice-s5sxn=20
+          --to-revisions=myservice-s5sxn=20 \
+          --project=PROJECT_ID
 
     To rollback to revision myservice-cp9kw run:
 
         $ gcloud run services update-traffic myservice \
-          --to-revisions=myservice-cp9kw=100
+          --to-revisions=myservice-cp9kw=100 \
+          --project=PROJECT_ID
 
     To assign 100% of traffic to the current or future LATEST revision run:
 
-        $ gcloud run services update-traffic myservice --to-latest
+        $ gcloud run services update-traffic myservice --to-latest \
+            --project=PROJECT_ID
 
     You can also refer to the current or future LATEST revision in
     --to-revisions by the string "LATEST". For example, to set 10% of traffic
     to always float to the latest revision:
 
         $ gcloud run services update-traffic myservice \
-          --to-revisions=LATEST=10
+          --to-revisions=LATEST=10 \
+          --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Service resource - Service to update the configuration of. The arguments
@@ -216,10 +223,28 @@ SYNOPSIS
           | --to-tags=[TAG=PERCENTAGE,...]] [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud run services update-traffic` | `[SERVICE]` | POSITIONAL ARGUMENTS | ID of the service or fully qualified identifier for the service. |
+| `gcloud run services update-traffic` | `--namespace=NAMESPACE` | POSITIONAL ARGUMENTS | Specific to Cloud Run for Anthos: Kubernetes namespace for the service. |
+| `gcloud run services update-traffic` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud run services update-traffic` | `--region=REGION` | FLAGS | Region in which the resource can be found. |
+| `gcloud run services update-traffic` | `--clear-tags` | FLAGS | Remove all tags. |
+| `gcloud run services update-traffic` | `--set-tags=[TAG=REVISION,...]` | FLAGS | List of key-value pairs to set as tags. |
+| `gcloud run services update-traffic` | `--remove-tags=[TAG,...]` | FLAGS | List of tags to be removed. |
+| `gcloud run services update-traffic` | `--update-tags=[TAG=REVISION,...]` | FLAGS | List of key-value pairs to set as tags. |
+| `gcloud run services update-traffic` | `--to-latest` | FLAGS | True to assign 100 percent of traffic to the 'latest' revision of this service. |
+| `gcloud run services update-traffic` | `--to-revisions=[REVISION-NAME=PERCENTAGE,...]` | FLAGS | Comma separated list of traffic assignments in the form REVISION-NAME=PERCENTAGE. |
+| `gcloud run services update-traffic` | `--to-tags=[TAG=PERCENTAGE,...]` | FLAGS | Comma separated list of traffic assignments in the form TAG=PERCENTAGE. |
+
 ## Notes
 
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `update-traffic` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/run/services/update-traffic (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
