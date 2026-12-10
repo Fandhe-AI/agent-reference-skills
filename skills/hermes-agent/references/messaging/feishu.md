@@ -8,7 +8,7 @@ The Feishu / Lark gateway platform and its document-comment tools (`feishu_doc_r
 hermes plugins install feishu
 ```
 
-Plugins are installed per agent: use `hermes -p <profile> plugins install feishu` for another agent. Install only to reinstall (for example after `hermes plugins remove`) or, for the Hermes Labs plugins, to answer yes to the enable prompt (or add `--enable`). The rest of this page (variables, config, behaviour) is the pre-plugin core documentation from v0.23.1; the plugin repository now carries the current setup guide. Names stay the same.
+Plugins are installed per agent: use `hermes -p <profile> plugins install feishu` for another agent. This official plugin is installed automatically on every Hermes home; run the install command only to reinstall it (for example after `hermes plugins remove`). The rest of this page (variables, config, behaviour) is the pre-plugin core documentation from v0.23.1; the plugin repository now carries the current setup guide. Names stay the same.
 
 ```bash
 # ~/.hermes/.env

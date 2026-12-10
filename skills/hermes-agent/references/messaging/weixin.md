@@ -8,7 +8,7 @@ The Weixin gateway platform is no longer part of Hermes core (v1.0.0). It ships 
 hermes plugins install weixin
 ```
 
-Plugins are installed per agent: use `hermes -p <profile> plugins install weixin` for another agent. Install only to reinstall (for example after `hermes plugins remove`) or, for the Hermes Labs plugins, to answer yes to the enable prompt (or add `--enable`). The rest of this page (variables, config, behaviour) is the pre-plugin core documentation from v0.23.1; the plugin repository now carries the current setup guide. Names stay the same.
+Plugins are installed per agent: use `hermes -p <profile> plugins install weixin` for another agent. This official plugin is installed automatically on every Hermes home; run the install command only to reinstall it (for example after `hermes plugins remove`). The rest of this page (variables, config, behaviour) is the pre-plugin core documentation from v0.23.1; the plugin repository now carries the current setup guide. Names stay the same.
 
 ```bash
 cd ~/.hermes/hermes-agent && python -c "import pm; pm.sync_venv(['messaging'], explicit=True)"

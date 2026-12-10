@@ -8,7 +8,7 @@ The DingTalk gateway platform (Stream Mode bot, AI Cards, QR-code setup) is no l
 hermes plugins install dingtalk
 ```
 
-Plugins are installed per agent: use `hermes -p <profile> plugins install dingtalk` for another agent. Install only to reinstall (for example after `hermes plugins remove`) or, for the Hermes Labs plugins, to answer yes to the enable prompt (or add `--enable`). The rest of this page (variables, config, behaviour) is the pre-plugin core documentation from v0.23.1; the plugin repository now carries the current setup guide. Names stay the same.
+Plugins are installed per agent: use `hermes -p <profile> plugins install dingtalk` for another agent. This Hermes Labs plugin is not installed automatically: run the install command before first use and answer yes to the enable prompt (or add `--enable`); run it again to reinstall (for example after `hermes plugins remove`). The rest of this page (variables, config, behaviour) is the pre-plugin core documentation from v0.23.1; the plugin repository now carries the current setup guide. Names stay the same.
 
 ```bash
 cd ~/.hermes/hermes-agent && python -c "import pm; pm.sync_venv(['dingtalk'], explicit=True)"

@@ -147,7 +147,6 @@ sudo loginctl enable-linger "$USER"
 | `/sethome` | Set the primary notification channel |
 | `/compress` | Compress conversation context |
 | `/title [name]` | Set a session title |
-| `/resume [name]` | Restore a previous session |
 | `/usage` | Display token consumption |
 | `/insights [days]` | Show usage analytics |
 | `/reasoning [level\|show\|hide]` | Configure reasoning display |
