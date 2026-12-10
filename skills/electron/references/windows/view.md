@@ -122,11 +122,9 @@ Returns `boolean` - Whether the view should be drawn. Note that this is differen
 
 A `View[]` property representing the child views of this view.
 
-## Notes
+## Options / Props
 
-* Source: https://raw.githubusercontent.com/electron/electron/v45.7.0/docs/api/view.md and `docs/api/structures/{calculated-layout-config,flex-layout-config,proposed-layout}.md` (tag v45.7.0, retrieved 2026-12-10). `view.setLayout` is new since v45.3.2. Signature matches `electron.d.ts` of electron@45.7.0: `setLayout(layoutConfig: (CalculatedLayoutConfig) | (FlexLayoutConfig)): void`.
-
-* Distinct from UI-toolkit views: Electron's `View` is a native view laid out in the main process inside a `BaseWindow`. For SwiftUI / UIKit views see apple-swiftui / apple-uikit, for WinUI elements see windows-winui-ui.
+Structures used by `view.setLayout(layoutConfig)`.
 
 ### CalculatedLayoutConfig Object
 
@@ -179,6 +177,12 @@ Describes the proposed layout of a `View` and any child Views.
   * `view` View - The child view whose layout is being proposed.
   * `bounds` Rectangle - The bounds of this child view, within the parent view.
   * `visible` boolean - Whether this child view should be visible.
+
+## Notes
+
+* Source: https://raw.githubusercontent.com/electron/electron/v45.7.0/docs/api/view.md and `docs/api/structures/{calculated-layout-config,flex-layout-config,proposed-layout}.md` (tag v45.7.0, retrieved 2026-12-10). `view.setLayout` is new since v45.3.2. Signature matches `electron.d.ts` of electron@45.7.0: `setLayout(layoutConfig: (CalculatedLayoutConfig) | (FlexLayoutConfig)): void`.
+
+* Distinct from UI-toolkit views: Electron's `View` is a native view laid out in the main process inside a `BaseWindow`. For SwiftUI / UIKit views see apple-swiftui / apple-uikit, for WinUI elements see windows-winui-ui.
 
 ## Related
 
