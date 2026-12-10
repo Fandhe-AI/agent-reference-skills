@@ -749,6 +749,7 @@ Adapted (not in the official docs): runnable form of the example(s) above: lines
 
 ```bash
 gcloud vmware network-policies external-access-rules list \
+    --network-policy=my-network-policy --location=us-west2 \
     --format="table( name.segment(-1):label=NAME,, priority, ipProtocol, sourceIpRanges.flatten(show='values'), sourcePorts.list(), destinationIpRanges.flatten(show='values'), destinationPorts.list(), action )"
 ```
 
