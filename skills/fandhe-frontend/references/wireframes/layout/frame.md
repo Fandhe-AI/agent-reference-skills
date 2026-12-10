@@ -5,7 +5,7 @@
 ## Signature / Usage
 
 ```rust
-// fandhe-frontend-wireframe-ui 0.52.0 / src/frame.rs
+// fandhe-frontend-wireframe-ui 0.52.3 / src/frame.rs
 #[must_use]
 pub fn frame(children: Vec<Node>, padding: Size, bordered: bool) -> Node
 

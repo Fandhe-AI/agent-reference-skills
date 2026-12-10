@@ -5,7 +5,7 @@
 ## Signature / Usage
 
 ```rust
-// fandhe-frontend-wireframe-ui 0.52.0 / src/toast.rs
+// fandhe-frontend-wireframe-ui 0.52.3 / src/toast.rs
 #[must_use]
 pub fn toast(message: &str, icon: Option<Node>, dismissible: bool, size: Size) -> Node
 

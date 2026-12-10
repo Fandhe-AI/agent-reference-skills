@@ -17,7 +17,7 @@ pub fn mount_csr(root_id: &str) -> Result<(), JsValue>
 // fandhe-frontend-core
 pub fn find_attr_values(node: &Node, attr_name: &str) -> Vec<String>
 // 指定属性名を持つ子孫要素（自身を含む）の属性値を出現順に列挙する DOM 非依存の純粋関数。
-// Text / RawHtml は無視し、同一要素の同名属性が重複していても出現順にすべて列挙する（core 0.4.3 で確認）
+// Text / RawHtml は無視し、同一要素の同名属性が重複していても出現順にすべて列挙する（core 0.4.6 で確認）
 
 pub fn find_nav_targets(node: &Node) -> Vec<String>
 // data-nav 属性専用のショートカット

@@ -16,7 +16,7 @@ cargo install fandhe-frontend-cli
 fw
 ```
 
-`fw` バイナリが `cargo install` 先（既定 `~/.cargo/bin`）に導入される。引数なしで `fw` を実行するとサブコマンド一覧が表示され、導入確認になる。最新の公開版は `fandhe-frontend-cli` 0.5.2。
+`fw` バイナリが `cargo install` 先（既定 `~/.cargo/bin`）に導入される。引数なしで `fw` を実行するとサブコマンド一覧が表示され、導入確認になる。最新の公開版は `fandhe-frontend-cli` 0.5.8。
 
 ## 開発版 fw の導入（ソースから）
 
@@ -52,7 +52,7 @@ cargo install wasm-bindgen-cli --version <確認したバージョン> --locked
 
 ```toml
 [dependencies.fandhe-frontend-wasm-full]
-version = "0.48.1"
+version = "0.48.5"
 default-features = false
 features = [
   "wasm-bindgen-exports",
@@ -122,10 +122,10 @@ features = [
 
 ```toml
 [dependencies]
-fandhe-frontend-pre-styled-ui = { version = "0.245.0", features = ["motion"] }
+fandhe-frontend-pre-styled-ui = { version = "0.245.3", features = ["motion"] }
 ```
 
-`motion` は既定 off。有効化すると `fandhe-animation` が依存グラフに加わる。無効のままなら crate サイズ・ビルド時間・`Theme::to_css` の処理量・CSS 出力は変わらない（ゼロコスト契約）。版数は crates.io 最新版（0.245.0）に更新した表記で、公式ガイド原文の例は motion ガイドが `0.192`、animation ガイドが `0.204`。presence（enter/exit）は `motion` feature 不要で既定出力に含まれる。
+`motion` は既定 off。有効化すると `fandhe-animation` が依存グラフに加わる。無効のままなら crate サイズ・ビルド時間・`Theme::to_css` の処理量・CSS 出力は変わらない（ゼロコスト契約）。版数は crates.io 最新版（0.245.3）に更新した表記で、公式ガイド原文の例は motion ガイドが `0.192`、animation ガイドが `0.204`。presence（enter/exit）は `motion` feature 不要で既定出力に含まれる。
 
 ## Vercel CLI の導入（デプロイ用）
 

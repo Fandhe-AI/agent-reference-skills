@@ -5,7 +5,7 @@
 ## Signature / Usage
 
 ```rust
-// fandhe-frontend-wireframe-ui 0.52.0 / src/modal.rs
+// fandhe-frontend-wireframe-ui 0.52.3 / src/modal.rs
 #[must_use]
 pub fn modal(title: &str, body: Node, actions: Vec<Node>, size: Size) -> Node
 

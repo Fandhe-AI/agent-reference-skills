@@ -5,7 +5,7 @@
 ## Signature / Usage
 
 ```rust
-// fandhe-frontend-wireframe-ui 0.52.0 / src/tooltip.rs
+// fandhe-frontend-wireframe-ui 0.52.3 / src/tooltip.rs
 #[must_use]
 pub fn tooltip(label: &str, side: TooltipSide, size: Size) -> Node
 
