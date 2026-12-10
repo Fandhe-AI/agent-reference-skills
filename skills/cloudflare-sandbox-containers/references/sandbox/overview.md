@@ -43,7 +43,7 @@ const result = await entrypoint.evaluate();
 - This category documents the current Sandbox SDK line (`@cloudflare/sandbox` 1.x, a helper library used with a container started from a Durable Object). For the old `@cloudflare/sandbox` 0.x line and the migration to 1.x, see the Sandbox SDK 0.x migration pages at https://developers.cloudflare.com/sandbox/sdk/migrate/ (not covered by this category).
 - Containers platform details (images, `start()`/`exec()`/snapshot API, pricing, limits, outbound handlers) belong to the `containers` category of this skill. The Durable Objects API itself belongs to the cloudflare-stateful skill (https://developers.cloudflare.com/durable-objects/).
 - Guides in this category: concepts (choose / lifetime / security), commands, files, previews, credentials and network, manage, and coding agents.
-- With `cloudflare.config.ts` (Cloudflare CLI, created with `cf init`), the guides in this category use `ctx.exports.MyContainer.getByName(...)` (with the Worker's `ctx: ExecutionContext` argument) in place of `env.MY_CONTAINER.getByName(...)`, and each page shows the `cloudflare.config.ts` equivalent of its Wrangler configuration.
+- With `cloudflare.config.ts` (Cloudflare CLI, created with `cf init`), each page shows the equivalent of its Wrangler configuration. The official docs reach the container with `ctx.exports.MyContainer.getByName(...)` (the Worker's `ctx: ExecutionContext` argument); the guides here keep `env.MY_CONTAINER.getByName(...)`, so their `cloudflare.config.ts` adds a `bindings.durableObject({ worker, exportName })` entry under `worker.env` (and `bindings.secret()` entries for the secrets the handler reads) that the official config omits.
 
 ## Related
 

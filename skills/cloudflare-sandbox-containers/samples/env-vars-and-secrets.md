@@ -258,9 +258,9 @@ npx wrangler dev
 
 Non-secret Docker build arguments use `build_vars` on the named image (declare `ARG APP_VERSION` in the Dockerfile):
 
-`cloudflare.config.ts` (Cloudflare CLI; `buildVars` on the named image):
+`cloudflare.config.ts` (Cloudflare CLI; the configuration above with `buildVars` added to the named image):
 
-Adapted (not in the official docs): `worker.env` adds `bindings.durableObject(...)` for `env.MY_CONTAINER`, which the Worker handler reads; the official config declares only `worker.exports`. `entrypoint` imports `./src/index.js`, the file this page creates (the official config says `src/index.ts`).
+Adapted (not in the official docs): `worker.env` keeps every binding the Worker handler reads (`ENV_VAR`, `WORKER_SECRET`, `DEMO_KV`, `SECRET_STORE`, `MY_CONTAINER`); the official config declares only `worker.exports`. `entrypoint` imports `./src/index.js`, the file this page creates (the official config says `src/index.ts`).
 
 ```ts
 import { bindings, defineConfig, defineContainer, exports } from "cf/config";
@@ -282,16 +282,24 @@ export default defineConfig({
 		name: "container-environment",
 		entrypoint,
 		compatibilityDate: "$today",
+		observability: { enabled: true },
+		env: {
+			ENV_VAR: bindings.text("demo"),
+			WORKER_SECRET: bindings.secret(),
+			DEMO_KV: bindings.kv({ id: "<KV_NAMESPACE_ID>" }),
+			SECRET_STORE: bindings.secretsStoreSecret({
+				storeId: "<STORE_ID>",
+				secretName: "SECRET_STORE_SECRET",
+			}),
+			MY_CONTAINER: bindings.durableObject({
+				worker: "container-environment",
+				exportName: "MyContainer",
+			}),
+		},
 		exports: {
 			MyContainer: exports.durableObject({
 				storage: "sqlite",
 				container: myContainer,
-			}),
-		},
-		env: {
-			MY_CONTAINER: bindings.durableObject({
-				worker: "container-environment",
-				exportName: "MyContainer",
 			}),
 		},
 	},

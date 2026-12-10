@@ -12,7 +12,7 @@ Create the project (`npm create cloudflare@latest -- sandbox-linux --category=he
 
 `cloudflare.config.ts` (Cloudflare CLI):
 
-Adapted (not in the official docs): `worker.env` adds `bindings.durableObject(...)` for `env.MY_CONTAINER`, which the Worker handler reads; the official config declares only `worker.exports`.
+Adapted (not in the official docs): `worker.env` adds `bindings.durableObject(...)` for `env.MY_CONTAINER` and `bindings.secret()` for `env.API_TOKEN`, which the Worker handler reads; the official config declares only `worker.exports`.
 
 ```ts
 import { bindings, defineConfig, defineContainer, exports } from "cf/config";
@@ -42,6 +42,7 @@ export default defineConfig({
 				worker: "sandbox-linux",
 				exportName: "MyContainer",
 			}),
+			API_TOKEN: bindings.secret(),
 		},
 	},
 	containers: [myContainer],
@@ -49,6 +50,8 @@ export default defineConfig({
 ```
 
 `wrangler.jsonc` (Wrangler):
+
+Adapted (not in the official docs): `secrets.required` lists `API_TOKEN`, which the Worker handler reads; see Notes.
 
 ```jsonc
 {
@@ -61,6 +64,9 @@ export default defineConfig({
 		"enabled": true,
 	},
 	"upload_source_maps": true,
+	"secrets": {
+		"required": ["API_TOKEN"],
+	},
 	"containers": [
 		{
 			"class_name": "MyContainer",
@@ -145,7 +151,7 @@ curl http://localhost:8787 --request POST --json '{"argv":["uname","-a"]}'
 ## Notes
 
 - Adapted from the official docs: the page's `cloudflare.config.ts` declared the Durable Object classes only under `worker.exports`, but the Worker handler reads them from `env`; `worker.env` now carries matching `bindings.durableObject({ worker, exportName })` entries (same shape as `samples/bidirectional-grpc.md`).
-- Adapted from the official docs: the official `fetch()` runs the caller's `argv` without authentication. The added `API_TOKEN` check is not in the source; set it as a secret (for local runs, a gitignored `.dev.vars` file) and send `Authorization: Bearer <token>` with the `curl`.
+- Adapted from the official docs: the official `fetch()` runs the caller's `argv` without authentication. The added `API_TOKEN` check is not in the source; declare it as `API_TOKEN: bindings.secret()` in `cloudflare.config.ts` (and in `secrets.required` of `wrangler.jsonc`), store it with `npx wrangler secret put API_TOKEN` (prompts on stdin; for local runs, a gitignored `.dev.vars` file) and send `Authorization: Bearer <token>` with the `curl`.
 - The TOML form of the config is equivalent (`[[containers]]`, `[[durable_objects.bindings]]`, `[exports.MyContainer]`); the `src/index.js` variant drops the type annotations.
 - `wrangler dev` runs the instance in Docker on your machine, so Docker must be running; running `cloudflare/debian-trixie` locally requires a recent Wrangler (see the Wrangler install docs). On deploy each instance runs in its own virtual machine.
 - `enableInternet: false` blocks the sandbox from the Internet. A deploy does not replace a running instance.
