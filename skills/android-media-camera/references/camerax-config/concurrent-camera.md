@@ -51,6 +51,8 @@ val cameras = concurrentCamera.cameras
 - Check `ProcessCameraProvider.getAvailableConcurrentCameraInfos()` first to discover which camera combinations support concurrent streaming (commonly one front + one back camera).
 - Since CameraX 1.5.0-alpha01, passing `CompositionSettings` to `SingleCameraConfig` lets CameraX handle composing the streams automatically instead of the app compositing manually.
 - Artifact: `androidx.camera:camera-core`.
+- CameraX 1.7.0: `ConcurrentCamera.setCompositionSettings(List<CompositionSettings>)` updates the Picture-in-Picture / split-screen layout after binding; `CompositionSettings.Builder` gained `setZOrder(int)`, `setRoundedCornerRatio(float)`, `setBorderWidthRatio(float)` and `setBorderColor(int)` (checked in camera-core-1.7.0-sources.jar).
+- Source: https://developer.android.com/jetpack/androidx/releases/camera (CameraX 1.7.0 release notes, 2026-11-18; retrieved 2026-12-10)
 
 ## Related
 

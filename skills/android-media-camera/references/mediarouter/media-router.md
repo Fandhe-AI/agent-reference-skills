@@ -63,6 +63,8 @@ public void unselect(int reason);
 - Register the `Callback` in `onStart()`/attach and remove it in `onStop()`/detach — an unremoved callback keeps active route discovery running and drains battery.
 - Requires `androidx.appcompat:appcompat` (the host `Activity` must extend `AppCompatActivity`) and the `androidx.mediarouter:mediarouter` dependency.
 - For Google Cast receivers specifically, Media3's `CastPlayer` (package `androidx.media3.cast`) wraps the Google Cast SDK directly and is generally preferred over building on `MediaRouter`/`RemotePlaybackClient` by hand; `MediaRouter` remains the framework for non-Cast route types (Bluetooth, Wi-Fi Display, custom `MediaRouteProvider` receivers) and for the shared route-selection UI (`MediaRouteButton`) that the Output Switcher builds on.
+- MediaRouter 1.9.0 (stable, 2026-11-18): the default minimum SDK is 24; `MediaRouter.setDeviceSuggestions(List<RouteInfo>)` (main thread; system routes and platform-inaccessible routes are dropped) and `clearDeviceSuggestions()` provide device suggestions; the static `MediaRouter.isMediaTransferEnabled()` reports whether media transfer is enabled (necessary but not sufficient for transfer through SystemUI); enabling media transfer no longer requires a dedicated manifest tag, per the release notes.
+- Source: https://developer.android.com/jetpack/androidx/releases/mediarouter (MediaRouter 1.9.0 release notes, 2026-11-18; retrieved 2026-12-10); signatures checked against mediarouter-1.9.0-sources.jar (Google Maven)
 
 ## Related
 
