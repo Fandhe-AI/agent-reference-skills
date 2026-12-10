@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud storage insights dataset-configs create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud storage insights dataset-configs create - create a new dataset
@@ -45,14 +47,16 @@ EXAMPLES
 
         $ gcloud storage insights dataset-configs create my_config \
            --location=us-central1 --source-projects=123456,456789 \
-           --organization=54321 --retention-period-days=1
+           --organization=54321 --retention-period-days=1 \
+           --project=PROJECT_ID
 
     To create a dataset config that automatically adds new buckets into config:
 
         $ gcloud storage insights dataset-configs create my_config \
            --location=us-central1 --source-projects=123456,456789 \
            --organization=54321 --auto-add-new-buckets \
-           --retention-period-days=1
+           --retention-period-days=1 \
+           --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      DATASET_CONFIG_NAME
@@ -171,6 +175,8 @@ NOTES
 
 ### gcloud storage insights dataset-configs create-link
 
+Adapted (not in the official docs): in this help text, the `create-link` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud storage insights dataset-configs create-link - create a link to a
@@ -188,7 +194,8 @@ EXAMPLES
     "my_config" in location "us-central1":
 
         $ gcloud storage insights dataset-configs create-link my_config \
-          --location=us-central1
+          --location=us-central1 \
+          --project=PROJECT_ID
 
     To create a link for the same dataset config with fully specified name:
 
@@ -243,6 +250,8 @@ NOTES
 
 ### gcloud storage insights dataset-configs delete
 
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud storage insights dataset-configs delete - delete dataset config for
@@ -261,7 +270,8 @@ EXAMPLES
     "us-central1":
 
         $ gcloud storage insights dataset-configs delete my_config \
-          --location=us-central1
+          --location=us-central1 \
+          --project=PROJECT_ID
 
     To delete the same dataset config with fully specified name:
 
@@ -270,12 +280,14 @@ EXAMPLES
     To delete the same dataset config and unlink it from the BigQuery instance:
 
         $ gcloud storage insights dataset-configs delete my_config \
-          --location=us-central1 --auto-delete-link
+          --location=us-central1 --auto-delete-link \
+          --project=PROJECT_ID
 
     To delete the same dataset config without taking user consent:
 
         $ gcloud storage insights dataset-configs delete my_config \
-          --location=us-central1 --auto-delete-link --force
+          --location=us-central1 --auto-delete-link --force \
+          --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Dataset config resource - The Dataset config to delete. The arguments in
@@ -339,6 +351,8 @@ gcloud storage insights dataset-configs delete projects/foo/locations/us-central
 
 ### gcloud storage insights dataset-configs delete-link
 
+Adapted (not in the official docs): in this help text, the `delete-link` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud storage insights dataset-configs delete-link - delete a link to a
@@ -356,7 +370,8 @@ EXAMPLES
     "us-central1":
 
         $ gcloud storage insights dataset-configs delete-link my_config \
-          --location=us-central1
+          --location=us-central1 \
+          --project=PROJECT_ID
 
     To delete a link for the same dataset config with fully specified name:
 
@@ -411,6 +426,8 @@ NOTES
 
 ### gcloud storage insights dataset-configs describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder, for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud storage insights dataset-configs describe - describe dataset config
@@ -428,7 +445,8 @@ EXAMPLES
     "us-central1":
 
         $ gcloud storage insights dataset-configs describe my_config \
-          --location=us-central1
+          --location=us-central1 \
+          --project=PROJECT_ID
 
     To describe the same dataset config with fully specified name:
 
@@ -567,6 +585,8 @@ NOTES
 
 ### gcloud storage insights dataset-configs update
 
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud storage insights dataset-configs update - updates a dataset config
@@ -600,7 +620,8 @@ EXAMPLES
 
         $ gcloud storage insights dataset-configs update my_config \
           --location=us-central1 \
-          --description="a user provided description"
+          --description="a user provided description" \
+          --project=PROJECT_ID
 
     To update the same dataset config with fully specified name:
 
@@ -611,7 +632,8 @@ EXAMPLES
     location "us-central1":
 
         $ gcloud storage insights dataset-configs update my_config \
-          --location=us-central1 --retention-period-days=20
+          --location=us-central1 --retention-period-days=20 \
+          --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Dataset config resource - The Dataset config to update. The arguments in
@@ -863,12 +885,72 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud storage insights dataset-configs create` | `DATASET_CONFIG_NAME` | POSITIONAL ARGUMENTS | Provide human readable config name. |
+| `gcloud storage insights dataset-configs create` | `--location=LOCATION` | REQUIRED FLAGS | Provide location of the dataset config. |
+| `gcloud storage insights dataset-configs create` | `--organization=SOURCE_ORG_NUMBER` | REQUIRED FLAGS | Provide the source organization number. |
+| `gcloud storage insights dataset-configs create` | `--retention-period-days=RETENTION_DAYS` | REQUIRED FLAGS | Provide retention period for the config. |
+| `gcloud storage insights dataset-configs create` | `--enable-organization-scope` | REQUIRED FLAGS | If passed, the dataset config will be enabled on the organization. |
+| `gcloud storage insights dataset-configs create` | `--source-folders=[SOURCE_FOLDER_NUMBERS,...]` | REQUIRED FLAGS | List of source folder IDs. |
+| `gcloud storage insights dataset-configs create` | `--source-folders-file=SOURCE_FOLDER_NUMBERS_IN_FILE` | REQUIRED FLAGS | CSV formatted file containing source folder IDs, one per line. |
+| `gcloud storage insights dataset-configs create` | `--source-projects=[SOURCE_PROJECT_NUMBERS,...]` | REQUIRED FLAGS | List of source project numbers. |
+| `gcloud storage insights dataset-configs create` | `--source-projects-file=SOURCE_PROJECT_NUMBERS_IN_FILE` | REQUIRED FLAGS | CSV formatted file containing source project numbers, one per line. |
+| `gcloud storage insights dataset-configs create` | `--activity-data-retention-period-days=ACTIVITY_DATA_RETENTION_DAYS` | OPTIONAL FLAGS | Provide retention period for the activity data in the config. |
+| `gcloud storage insights dataset-configs create` | `--auto-add-new-buckets` | OPTIONAL FLAGS | Automatically include any new buckets created if they satisfy criteria defined in config settings. |
+| `gcloud storage insights dataset-configs create` | `--description=DESCRIPTION` | OPTIONAL FLAGS | Description for dataset config. |
+| `gcloud storage insights dataset-configs create` | `--identity=IDENTITY_TYPE` | OPTIONAL FLAGS | The type of service account used in the dataset config. Default: "IDENTITY\_TYPE\_PER\_CONFIG". |
+| `gcloud storage insights dataset-configs create` | `--exclude-bucket-names=[BUCKETS_NAMES,...]` | OPTIONAL FLAGS | List of bucket names to be excluded. |
+| `gcloud storage insights dataset-configs create` | `--exclude-bucket-prefix-regexes=[BUCKETS_REGEXES,...]` | OPTIONAL FLAGS | List of bucket prefix regexes to be excluded. |
+| `gcloud storage insights dataset-configs create` | `--include-bucket-names=[BUCKETS_NAMES,...]` | OPTIONAL FLAGS | List of bucket names be included. |
+| `gcloud storage insights dataset-configs create` | `--include-bucket-prefix-regexes=[BUCKETS_REGEXES,...]` | OPTIONAL FLAGS | List of bucket prefix regexes to be included. |
+| `gcloud storage insights dataset-configs create` | `--exclude-source-locations=[LIST_OF_SOURCE_LOCATIONS,...]` | OPTIONAL FLAGS | List of locations for projects to be excluded. |
+| `gcloud storage insights dataset-configs create` | `--include-source-locations=[LIST_OF_SOURCE_LOCATIONS,...]` | OPTIONAL FLAGS | List of locations for projects to be included. |
+| `gcloud storage insights dataset-configs create-link` | `DATASET_CONFIG` | POSITIONAL ARGUMENTS | ID of the dataset-config or fully qualified identifier for the dataset-config. |
+| `gcloud storage insights dataset-configs create-link` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Insights supported Google Cloud location for the dataset-config. |
+| `gcloud storage insights dataset-configs delete` | `DATASET_CONFIG` | POSITIONAL ARGUMENTS | ID of the dataset-config or fully qualified identifier for the dataset-config. |
+| `gcloud storage insights dataset-configs delete` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Insights supported Google Cloud location for the dataset-config. |
+| `gcloud storage insights dataset-configs delete` | `--auto-delete-link` | FLAGS | Delete the BigQuery instance links before the config gets deleted explicitly. |
+| `gcloud storage insights dataset-configs delete` | `--force` | FLAGS | Force delete the config by skipping the consent. |
+| `gcloud storage insights dataset-configs delete-link` | `DATASET_CONFIG` | POSITIONAL ARGUMENTS | ID of the dataset-config or fully qualified identifier for the dataset-config. |
+| `gcloud storage insights dataset-configs delete-link` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Insights supported Google Cloud location for the dataset-config. |
+| `gcloud storage insights dataset-configs describe` | `DATASET_CONFIG` | POSITIONAL ARGUMENTS | ID of the dataset-config or fully qualified identifier for the dataset-config. |
+| `gcloud storage insights dataset-configs describe` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Insights supported Google Cloud location for the dataset-config. |
+| `gcloud storage insights dataset-configs list` | `--location=LOCATION` | FLAGS | Provide location of the dataset config. |
+| `gcloud storage insights dataset-configs list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud storage insights dataset-configs list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud storage insights dataset-configs list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud storage insights dataset-configs list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud storage insights dataset-configs list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud storage insights dataset-configs update` | `DATASET_CONFIG` | POSITIONAL ARGUMENTS | ID of the dataset-config or fully qualified identifier for the dataset-config. |
+| `gcloud storage insights dataset-configs update` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Insights supported Google Cloud location for the dataset-config. |
+| `gcloud storage insights dataset-configs update` | `--activity-data-retention-period-days=ACTIVITY_DATA_RETENTION_DAYS` | FLAGS | Provide retention period for the activity data in the config. |
+| `gcloud storage insights dataset-configs update` | `--auto-add-new-buckets=AUTO_ADD_NEW_BUCKETS` | FLAGS | Automatically include any new buckets created if they satisfy criteria defined in config settings. |
+| `gcloud storage insights dataset-configs update` | `--description=DESCRIPTION` | FLAGS | Description for dataset config. |
+| `gcloud storage insights dataset-configs update` | `--retention-period-days=RETENTION_DAYS` | FLAGS | Provide retention period for the config. |
+| `gcloud storage insights dataset-configs update` | `--enable-organization-scope` | FLAGS | If passed, the dataset config will be enabled on the organization. |
+| `gcloud storage insights dataset-configs update` | `--source-folders=[SOURCE_FOLDER_NUMBERS,...]` | FLAGS | List of source folder IDs. |
+| `gcloud storage insights dataset-configs update` | `--source-folders-file=SOURCE_FOLDER_NUMBERS_IN_FILE` | FLAGS | CSV formatted file containing source folder IDs, one per line. |
+| `gcloud storage insights dataset-configs update` | `--source-projects=[SOURCE_PROJECT_NUMBERS,...]` | FLAGS | List of source project numbers. |
+| `gcloud storage insights dataset-configs update` | `--source-projects-file=SOURCE_PROJECT_NUMBERS_IN_FILE` | FLAGS | CSV formatted file containing source project numbers, one per line. |
+| `gcloud storage insights dataset-configs update` | `--exclude-bucket-names=[BUCKETS_NAMES,...]` | FLAGS | List of bucket names to be excluded. |
+| `gcloud storage insights dataset-configs update` | `--exclude-bucket-prefix-regexes=[BUCKETS_REGEXES,...]` | FLAGS | List of bucket prefix regexes to be excluded. |
+| `gcloud storage insights dataset-configs update` | `--include-bucket-names=[BUCKETS_NAMES,...]` | FLAGS | List of bucket names be included. |
+| `gcloud storage insights dataset-configs update` | `--include-bucket-prefix-regexes=[BUCKETS_REGEXES,...]` | FLAGS | List of bucket prefix regexes to be included. |
+| `gcloud storage insights dataset-configs update` | `--exclude-source-locations=[LIST_OF_SOURCE_LOCATIONS,...]` | FLAGS | List of locations for projects to be excluded. |
+| `gcloud storage insights dataset-configs update` | `--include-source-locations=[LIST_OF_SOURCE_LOCATIONS,...]` | FLAGS | List of locations for projects to be included. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `create-link` / `delete` / `delete-link` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Corrected from the official docs (runnable form only; the help text above is verbatim): the `delete` example by full resource name starts with `$gcloud` (no space after the prompt), which a shell expands as the empty variable `gcloud`; the runnable form drops the prompt.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the `delete` example by full resource name starts with `$gcloud` (no space after the prompt), which a shell expands as the empty variable `gcloud`; the runnable form drops the prompt.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/storage/insights/dataset-configs (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

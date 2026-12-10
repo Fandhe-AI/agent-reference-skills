@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud container bare-metal admin-clusters create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud container bare-metal admin-clusters create - create an Anthos on
@@ -43,7 +45,8 @@ EXAMPLES
     To create a cluster named my-cluster managed in location us-west1, run:
 
         $ gcloud container bare-metal admin-clusters create my-cluster \
-            --location=us-west1
+            --location=us-west1 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Admin cluster resource - admin cluster to create The arguments in this
@@ -276,6 +279,8 @@ NOTES
 
 ### gcloud container bare-metal admin-clusters describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`ADMIN_CLUSTER_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud container bare-metal admin-clusters describe - describe an Anthos on
@@ -289,11 +294,12 @@ DESCRIPTION
     Describe an Anthos on bare metal admin cluster.
 
 EXAMPLES
-    To describe an admin cluster named my-cluster managed in location us-west1,
+    To describe an admin cluster named ADMIN_CLUSTER_ID managed in location us-west1,
     run:
 
-        $ gcloud container bare-metal admin-clusters describe my-cluster \
-            --location=us-west1
+        $ gcloud container bare-metal admin-clusters describe ADMIN_CLUSTER_ID \
+            --location=us-west1 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Admin cluster resource - admin cluster to describe The arguments in this
@@ -346,6 +352,8 @@ NOTES
 
 ### gcloud container bare-metal admin-clusters enroll
 
+Adapted (not in the official docs): in this help text, the `enroll` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`ADMIN_CLUSTER_ID`, `MEMBERSHIP_ID`), also in its description; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud container bare-metal admin-clusters enroll - enroll an Anthos on
@@ -362,15 +370,15 @@ DESCRIPTION
     Enroll an Anthos on bare metal admin cluster.
 
 EXAMPLES
-    To enroll a cluster named my-cluster managed in location us-west1 with
+    To enroll a cluster named ADMIN_CLUSTER_ID managed in location us-west1 with
     admin cluster membership of
-    projects/my-project/locations/us-west1/memberships/my-admin-cluster-membership,
+    projects/PROJECT_ID/locations/us-west1/memberships/MEMBERSHIP_ID,
     run:
 
-        $ gcloud container bare-metal admin-clusters enroll my-cluster \
+        $ gcloud container bare-metal admin-clusters enroll ADMIN_CLUSTER_ID \
             --location=us-west1 \
-            --admin-cluster-membership=projects/my-project/locations/\
-        us-west1/memberships/my-admin-cluster-membership
+            --admin-cluster-membership=projects/PROJECT_ID/locations/us-west1/memberships/MEMBERSHIP_ID \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Admin cluster resource - admin cluster to enroll The arguments in this
@@ -459,14 +467,6 @@ NOTES
         $ gcloud alpha container bare-metal admin-clusters enroll
 
         $ gcloud beta container bare-metal admin-clusters enroll
-```
-
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
-
-```bash
-gcloud container bare-metal admin-clusters enroll my-cluster \
-    --location=us-west1 \
-    --admin-cluster-membership=projects/my-project/locations/us-west1/memberships/my-admin-cluster-membership
 ```
 
 ### gcloud container bare-metal admin-clusters list
@@ -653,6 +653,8 @@ NOTES
 
 ### gcloud container bare-metal admin-clusters unenroll
 
+Adapted (not in the official docs): in this help text, the `unenroll` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`ADMIN_CLUSTER_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud container bare-metal admin-clusters unenroll - unenroll an Anthos on
@@ -669,11 +671,12 @@ DESCRIPTION
     managed by the Anthos On-Prem API.
 
 EXAMPLES
-    To unenroll an admin cluster named my-cluster managed in location us-west1,
+    To unenroll an admin cluster named ADMIN_CLUSTER_ID managed in location us-west1,
     run:
 
-        $ gcloud container bare-metal admin-clusters unenroll my-cluster \
-            --location=us-west1
+        $ gcloud container bare-metal admin-clusters unenroll ADMIN_CLUSTER_ID \
+            --location=us-west1 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Admin cluster resource - admin cluster to unenroll The arguments in this
@@ -743,6 +746,8 @@ NOTES
 
 ### gcloud container bare-metal admin-clusters update
 
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`ADMIN_CLUSTER_ID`), also in its description; the `update` example adds a field to change (`--description=DESCRIPTION`) and says in its description that it sets the description (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud container bare-metal admin-clusters update - update an Anthos on
@@ -768,10 +773,12 @@ DESCRIPTION
     Update an Anthos on bare metal admin cluster.
 
 EXAMPLES
-    To update a cluster named my-cluster managed in location us-west1, run:
+    To update the description of a cluster named ADMIN_CLUSTER_ID managed in
+    location us-west1, run:
 
-        $ gcloud container bare-metal admin-clusters update my-cluster \
-            --location=us-west1
+        $ gcloud container bare-metal admin-clusters update ADMIN_CLUSTER_ID \
+            --location=us-west1 \
+            --project=PROJECT_ID --description=DESCRIPTION
 
 POSITIONAL ARGUMENTS
      Admin cluster resource - admin cluster to update The arguments in this
@@ -1144,12 +1151,89 @@ SYNOPSIS
         [--no-proxy=[NO_PROXY,...] --uri=URI] [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud container bare-metal admin-clusters create` | `ADMIN_CLUSTER` | POSITIONAL ARGUMENTS | ID of the admin\_cluster or fully qualified identifier for the admin\_cluster. |
+| `gcloud container bare-metal admin-clusters create` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Google Cloud location for the admin\_cluster. |
+| `gcloud container bare-metal admin-clusters create` | `--version=VERSION` | REQUIRED FLAGS | Anthos cluster on bare metal version for the admin cluster resource. |
+| `gcloud container bare-metal admin-clusters create` | `--control-plane-load-balancer-port=CONTROL_PLANE_LOAD_BALANCER_PORT` | REQUIRED FLAGS | Control plane load balancer port configuration. |
+| `gcloud container bare-metal admin-clusters create` | `--control-plane-vip=CONTROL_PLANE_VIP` | REQUIRED FLAGS | VIP for the Kubernetes API of this cluster. |
+| `gcloud container bare-metal admin-clusters create` | `--enable-manual-lb` | REQUIRED FLAGS | ManualLB typed load balancers configuration. |
+| `gcloud container bare-metal admin-clusters create` | `--api-server-args=[KEY=VALUE,...]` | REQUIRED FLAGS | API Server argument configuration. |
+| `gcloud container bare-metal admin-clusters create` | `--control-plane-node-configs=[labels=LABELS],[node-ip=NODE-IP]` | REQUIRED FLAGS | Control plane node configuration. |
+| `gcloud container bare-metal admin-clusters create` | `--control-plane-node-labels=[KEY=VALUE,...]` | REQUIRED FLAGS | Labels assigned to nodes of a node pool. |
+| `gcloud container bare-metal admin-clusters create` | `--control-plane-node-taints=[KEY=VALUE:EFFECT,...]` | REQUIRED FLAGS | Node taint applied to every Kubernetes node in a node pool. |
+| `gcloud container bare-metal admin-clusters create` | `--island-mode-pod-address-cidr-blocks=POD_ADDRESS,[POD_ADDRESS,...]` | REQUIRED FLAGS | IPv4 address range for all pods in the cluster. |
+| `gcloud container bare-metal admin-clusters create` | `--island-mode-service-address-cidr-blocks=SERVICE_ADDRESS,[...]` | REQUIRED FLAGS | IPv4 address range for all services in the cluster. |
+| `gcloud container bare-metal admin-clusters create` | `--lvp-node-mounts-config-path=LVP_NODE_MOUNTS_CONFIG_PATH` | REQUIRED FLAGS | Path for the LVP node mounts class. |
+| `gcloud container bare-metal admin-clusters create` | `--lvp-node-mounts-config-storage-class=LVP_NODE_MOUNTS_CONFIG_STORAGE_CLASS` | REQUIRED FLAGS | Storage class for LVP node mounts. |
+| `gcloud container bare-metal admin-clusters create` | `--shared-path-pv-count=SHARED_PATH_PV_COUNT` | REQUIRED FLAGS | Number of subdirectories to create under path. |
+| `gcloud container bare-metal admin-clusters create` | `--lvp-share-path=LVP_SHARE_PATH` | REQUIRED FLAGS | Path for the LVP share class. |
+| `gcloud container bare-metal admin-clusters create` | `--lvp-share-storage-class=LVP_SHARE_STORAGE_CLASS` | REQUIRED FLAGS | Storage class for LVP share. |
+| `gcloud container bare-metal admin-clusters create` | `--admin-users=ADMIN_USERS` | OPTIONAL FLAGS | Users that will be granted the view role on the admin cluster, providing view only access to the cluster. |
+| `gcloud container bare-metal admin-clusters create` | `--annotations=[KEY=VALUE,...]` | OPTIONAL FLAGS | Annotations on the Anthos on bare metal resource. |
+| `gcloud container bare-metal admin-clusters create` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud container bare-metal admin-clusters create` | `--binauthz-evaluation-mode=BINAUTHZ_EVALUATION_MODE` | OPTIONAL FLAGS | Set Binary Authorization evaluation mode for this cluster. |
+| `gcloud container bare-metal admin-clusters create` | `--description=DESCRIPTION` | OPTIONAL FLAGS | Description for the resource. |
+| `gcloud container bare-metal admin-clusters create` | `--enable-application-logs` | OPTIONAL FLAGS | Whether collection of application logs/metrics should be enabled (in addition to system logs/metrics). |
+| `gcloud container bare-metal admin-clusters create` | `--login-user=LOGIN_USER` | OPTIONAL FLAGS | User name used to access node machines. |
+| `gcloud container bare-metal admin-clusters create` | `--maintenance-address-cidr-blocks=[MAINTENANCE_ADDRESS_CIDR_BLOCKS,...]` | OPTIONAL FLAGS | IPv4 addresses to be placed into maintenance mode. |
+| `gcloud container bare-metal admin-clusters create` | `--max-pods-per-node=MAX_PODS_PER_NODE` | OPTIONAL FLAGS | Maximum number of pods a node can run. |
+| `gcloud container bare-metal admin-clusters create` | `--validate-only` | OPTIONAL FLAGS | If set, only validate the request, but do not actually perform the operation. |
+| `gcloud container bare-metal admin-clusters create` | `--uri=URI` | OPTIONAL FLAGS | Address of the proxy server. |
+| `gcloud container bare-metal admin-clusters create` | `--no-proxy=[NO_PROXY,...]` | OPTIONAL FLAGS | List of IPs, hostnames, and domains that should skip the proxy. |
+| `gcloud container bare-metal admin-clusters describe` | `ADMIN_CLUSTER` | POSITIONAL ARGUMENTS | ID of the admin\_cluster or fully qualified identifier for the admin\_cluster. |
+| `gcloud container bare-metal admin-clusters describe` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Google Cloud location for the admin\_cluster. |
+| `gcloud container bare-metal admin-clusters enroll` | `ADMIN_CLUSTER` | POSITIONAL ARGUMENTS | ID of the admin\_cluster or fully qualified identifier for the admin\_cluster. |
+| `gcloud container bare-metal admin-clusters enroll` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Google Cloud location for the admin\_cluster. |
+| `gcloud container bare-metal admin-clusters enroll` | `--admin-cluster-membership=ADMIN_CLUSTER_MEMBERSHIP` | REQUIRED FLAGS | ID of the admin\_cluster\_membership or fully qualified identifier for the admin\_cluster\_membership. |
+| `gcloud container bare-metal admin-clusters enroll` | `--admin-cluster-membership-location=ADMIN_CLUSTER_MEMBERSHIP_LOCATION` | REQUIRED FLAGS | Google Cloud location for the admin\_cluster\_membership. Default: "global". |
+| `gcloud container bare-metal admin-clusters enroll` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud container bare-metal admin-clusters list` | `--location=LOCATION` | FLAGS | ID of the location or fully qualified identifier for the location. |
+| `gcloud container bare-metal admin-clusters list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud container bare-metal admin-clusters list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud container bare-metal admin-clusters list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud container bare-metal admin-clusters list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud container bare-metal admin-clusters list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud container bare-metal admin-clusters query-version-config` | `--admin-cluster=ADMIN_CLUSTER` | FLAGS | ID of the admin\_cluster or fully qualified identifier for the admin\_cluster. |
+| `gcloud container bare-metal admin-clusters query-version-config` | `--location=LOCATION` | FLAGS | ID of the location or fully qualified identifier for the location. |
+| `gcloud container bare-metal admin-clusters unenroll` | `ADMIN_CLUSTER` | POSITIONAL ARGUMENTS | ID of the admin\_cluster or fully qualified identifier for the admin\_cluster. |
+| `gcloud container bare-metal admin-clusters unenroll` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Google Cloud location for the admin\_cluster. |
+| `gcloud container bare-metal admin-clusters unenroll` | `--allow-missing` | FLAGS | If set, and the Bare Metal cluster is not found, the request will succeed but no action will be taken. |
+| `gcloud container bare-metal admin-clusters unenroll` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud container bare-metal admin-clusters unenroll` | `--ignore-errors` | FLAGS | If set, the unenrollment of a bare metal admin cluster resource will succeed even if errors occur during unenrollment. |
+| `gcloud container bare-metal admin-clusters unenroll` | `--validate-only` | FLAGS | If set, only validate the request, but do not actually perform the operation. |
+| `gcloud container bare-metal admin-clusters update` | `ADMIN_CLUSTER` | POSITIONAL ARGUMENTS | ID of the admin\_cluster or fully qualified identifier for the admin\_cluster. |
+| `gcloud container bare-metal admin-clusters update` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Google Cloud location for the admin\_cluster. |
+| `gcloud container bare-metal admin-clusters update` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud container bare-metal admin-clusters update` | `--binauthz-evaluation-mode=BINAUTHZ_EVALUATION_MODE` | FLAGS | Set Binary Authorization evaluation mode for this cluster. |
+| `gcloud container bare-metal admin-clusters update` | `--description=DESCRIPTION` | FLAGS | Description for the resource. |
+| `gcloud container bare-metal admin-clusters update` | `--enable-application-logs` | FLAGS | Whether collection of application logs/metrics should be enabled (in addition to system logs/metrics). |
+| `gcloud container bare-metal admin-clusters update` | `--island-mode-service-address-cidr-blocks=SERVICE_ADDRESS,[...]` | FLAGS | IPv4 address range for all services in the cluster. |
+| `gcloud container bare-metal admin-clusters update` | `--login-user=LOGIN_USER` | FLAGS | User name used to access node machines. |
+| `gcloud container bare-metal admin-clusters update` | `--maintenance-address-cidr-blocks=[MAINTENANCE_ADDRESS_CIDR_BLOCKS,...]` | FLAGS | IPv4 addresses to be placed into maintenance mode. |
+| `gcloud container bare-metal admin-clusters update` | `--max-pods-per-node=MAX_PODS_PER_NODE` | FLAGS | Maximum number of pods a node can run. |
+| `gcloud container bare-metal admin-clusters update` | `--validate-only` | FLAGS | If set, only validate the request, but do not actually perform the operation. |
+| `gcloud container bare-metal admin-clusters update` | `--version=VERSION` | FLAGS | Anthos cluster on bare metal version for the admin cluster resource. |
+| `gcloud container bare-metal admin-clusters update` | `--api-server-args=[KEY=VALUE,...]` | FLAGS | API Server argument configuration. |
+| `gcloud container bare-metal admin-clusters update` | `--control-plane-node-configs=[labels=LABELS],[node-ip=NODE-IP]` | FLAGS | Control plane node configuration. |
+| `gcloud container bare-metal admin-clusters update` | `--control-plane-node-labels=[KEY=VALUE,...]` | FLAGS | Labels assigned to nodes of a node pool. |
+| `gcloud container bare-metal admin-clusters update` | `--control-plane-node-taints=[KEY=VALUE:EFFECT,...]` | FLAGS | Node taint applied to every Kubernetes node in a node pool. |
+| `gcloud container bare-metal admin-clusters update` | `--no-proxy=[NO_PROXY,...]` | FLAGS | List of IPs, hostnames, and domains that should skip the proxy. |
+| `gcloud container bare-metal admin-clusters update` | `--uri=URI` | FLAGS | Address of the proxy server. |
+
 ## Notes
 
-- Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `enroll` / `unenroll` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`ADMIN_CLUSTER_ID`, `MEMBERSHIP_ID`), also in their descriptions.
+- Corrected from the official docs (update example): the `gcloud container bare-metal admin-clusters update` example in `gcloud help` names no field to change (it passes only the resource to change and its location); the example here adds `--description=DESCRIPTION`, the first update flag in the SYNOPSIS that takes a single value, and its description says it updates the description. Use the update flags on this page for other fields.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
+- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
 - Incomplete example: the `create` example gives only the cluster name and `--location`; gcloud 593.0.0 rejects it ("Exactly one of --control-plane-node-configs must be specified"), because the SYNOPSIS requires `--version`, the control plane node configuration (`--control-plane-node-configs`), the control plane load balancer flags and the network flags. Use the SYNOPSIS and flags on this page to complete the command.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/container/bare-metal/admin-clusters (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

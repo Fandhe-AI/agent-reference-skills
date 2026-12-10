@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud transfer agents delete
 
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud transfer agents delete - delete Transfer Service transfer agents
@@ -30,7 +32,8 @@ EXAMPLES
 
     Then run:
 
-        $ gcloud transfer agents delete --ids=id1,id2,...
+        $ gcloud transfer agents delete --ids=id1,id2,... \
+            --project=PROJECT_ID
 
 FLAGS
      At most one of these can be specified:
@@ -64,6 +67,8 @@ NOTES
 
 ### gcloud transfer agents install
 
+Adapted (not in the official docs): in this help text, the `install` example names the target project with the `PROJECT_ID` placeholder; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud transfer agents install - install Transfer Service agents
@@ -95,7 +100,8 @@ EXAMPLES
     To install an agent that authenticates with your user account credentials
     and has default agent parameters, run:
 
-        $ gcloud transfer agents install --pool=AGENT_POOL
+        $ gcloud transfer agents install --pool=AGENT_POOL \
+            --project=PROJECT_ID
 
     You will be prompted to run a command to generate a credentials file if one
     does not already exist.
@@ -104,14 +110,15 @@ EXAMPLES
     credentials stored at '/example/path.json', run:
 
         $ gcloud transfer agents install --creds-file=/example/path.json \
-            --pool=AGENT_POOL
+            --pool=AGENT_POOL \
+            --project=PROJECT_ID
 
     To install an agent using service account impersonation, run:
 
         $ gcloud transfer agents install --creds-file=/example/path.json \
             --pool=CUSTOM_AGENT_POOL \
-            --impersonate-service-account=impersonated-account@project-id.ia\
-        m.gserviceaccount.com
+            --impersonate-service-account=impersonated-account@project-id.iam.gserviceaccount.com \
+            --project=PROJECT_ID
 
     Note : The --impersonate-service-account flag only applies to the API calls
     made by gcloud during the agent installation and authorization process. The
@@ -246,15 +253,6 @@ NOTES
         $ gcloud alpha transfer agents install
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
-
-```bash
-gcloud transfer agents install \
-    --creds-file=/example/path.json \
-    --pool=CUSTOM_AGENT_POOL \
-    --impersonate-service-account=impersonated-account@project-id.iam.gserviceaccount.com
-```
-
 ### gcloud alpha transfer agents delete
 
 ```text
@@ -293,11 +291,38 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud transfer agents delete` | `--ids=[IDS,...]` | FLAGS | The IDs of the agents you want to delete. |
+| `gcloud transfer agents delete` | `--all` | FLAGS | Delete all agents running on your machine. |
+| `gcloud transfer agents delete` | `--uninstall` | FLAGS | Fully uninstall the agent container image in addition to deleting the agents. |
+| `gcloud transfer agents install` | `--pool=POOL` | REQUIRED FLAGS | The agent pool to associate with the newly installed agent. |
+| `gcloud transfer agents install` | `--count=COUNT` | FLAGS | Specify the number of agents to install on your current machine. |
+| `gcloud transfer agents install` | `--creds-file=CREDS_FILE` | FLAGS | Specify the path to the service account's credentials file. |
+| `gcloud transfer agents install` | `--docker-network=NETWORK` | FLAGS | Specify the network to connect the container to. |
+| `gcloud transfer agents install` | `--[no-]enable-multipart` | FLAGS | Split up files and transfer the resulting chunks in parallel before merging them at the destination. |
+| `gcloud transfer agents install` | `--id-prefix=ID_PREFIX` | FLAGS | An optional prefix to add to the agent ID to help identify the agent. |
+| `gcloud transfer agents install` | `--logs-directory=LOGS_DIRECTORY` | FLAGS | Specify the absolute path to the directory you want to store transfer logs in. Default: "/tmp". |
+| `gcloud transfer agents install` | `--memlock-limit=MEMLOCK_LIMIT` | FLAGS | Set the agent container's memlock limit. Default: 64000000. |
+| `gcloud transfer agents install` | `--mount-directories=[MOUNT-DIRECTORIES,...]` | FLAGS | If you want to grant agents access to specific parts of your filesystem instead of the entire filesystem, specify which directory paths to mount to the agent container. |
+| `gcloud transfer agents install` | `--proxy=PROXY` | FLAGS | Specify the HTTP URL and port of a proxy server if you want to use a forward proxy. |
+| `gcloud transfer agents install` | `--hdfs-namenode-uri=HDFS_NAMENODE_URI` | HDFS FLAGS | A URI representing an HDFS cluster including a schema, namenode, and port. |
+| `gcloud transfer agents install` | `--hdfs-username=HDFS_USERNAME` | HDFS FLAGS | Username for connecting to an HDFS cluster with simple auth. |
+| `gcloud transfer agents install` | `--hdfs-data-transfer-protection=HDFS_DATA_TRANSFER_PROTECTION` | HDFS FLAGS | Client-side quality of protection setting for Kerberized clusters. |
+| `gcloud transfer agents install` | `--kerberos-config-file=KERBEROS_CONFIG_FILE` | HDFS FLAGS | Path to Kerberos config file. |
+| `gcloud transfer agents install` | `--kerberos-keytab-file=KERBEROS_KEYTAB_FILE` | HDFS FLAGS | Path to a Keytab file containing the user principal specified with the --kerberos-user-principal flag. |
+| `gcloud transfer agents install` | `--kerberos-user-principal=KERBEROS_USER_PRINCIPAL` | HDFS FLAGS | Kerberos user principal to use when connecting to an HDFS cluster via Kerberos auth. |
+| `gcloud transfer agents install` | `--kerberos-service-principal=KERBEROS_SERVICE_PRINCIPAL` | HDFS FLAGS | Kerberos service principal to use, of the form "\<primary\>/\<instance\>". |
+
 ## Notes
 
-- Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `delete` / `install` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
+- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/transfer/agents (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

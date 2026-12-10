@@ -8,7 +8,7 @@ source:
 
 ## Signature / Usage
 
-Base URL: `https://bigquerydatapolicy.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v2). The URL and parameters shown for a method come from the first version on its `Versions` line; a request or response type marked with a version, such as `Type` (v1), applies to that version and links to the definition of that version, a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and parameters of another version, see the Discovery document of that version under Source in Notes.
+Base URL: `https://bigquerydatapolicy.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v2). The URL and parameters shown for a method come from the first version on its `Versions` line; a request or response type marked with a version, such as `Type` (v1), applies to that version and links to the definition of that version, a type marked with several versions, such as `Type` (v1, v1beta1), has one definition for those versions, a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and parameters of another version, see the pinned Discovery document of that version linked on the `Generated from` line in Notes.
 
 ### `bigquerydatapolicy.projects.locations.dataPolicies.addGrantees`
 
@@ -25,6 +25,7 @@ Base URL: `https://bigquerydatapolicy.googleapis.com`. Methods are listed by `id
 - Creates a new data policy in the parent `projects/{projectsId}/locations/{locationsId}` with the given `data_policy_id` (used as the display name), and data policy type. (Corrected from the Discovery document; the original description is quoted in Notes.)
 - Scopes: `https://www.googleapis.com/auth/bigquery`, `https://www.googleapis.com/auth/cloud-platform`
 - Request: [`CreateDataPolicyRequest` (v2)](../../rest-schemas/bigquerydatapolicy/bigquerydatapolicy.md#createdatapolicyrequest), [`DataPolicy` (v1)](../../rest-schemas/bigquerydatapolicy/bigquerydatapolicy.md#datapolicy-v1); Response: [`DataPolicy` (v2)](../../rest-schemas/bigquerydatapolicy/bigquerydatapolicy.md#datapolicy), [`DataPolicy` (v1)](../../rest-schemas/bigquerydatapolicy/bigquerydatapolicy.md#datapolicy-v1)
+- Request body fields that not every version has (Discovery documents): `dataMaskingPolicy`, `dataPolicyType`, `name`, `policyTag` (v1 only); `dataPolicy` (v2 only). Send only the fields of the version you call.
 
 ### `bigquerydatapolicy.projects.locations.dataPolicies.delete`
 
@@ -56,7 +57,7 @@ Base URL: `https://bigquerydatapolicy.googleapis.com`. Methods are listed by `id
 - `GET https://bigquerydatapolicy.googleapis.com/v2/{+parent}/dataPolicies`
 - List all of the data policies in the parent `projects/{projectsId}/locations/{locationsId}`. (Corrected from the Discovery document; the original description is quoted in Notes.)
 - Scopes: `https://www.googleapis.com/auth/bigquery`, `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: [`ListDataPoliciesResponse`](../../rest-schemas/bigquerydatapolicy/bigquerydatapolicy.md#listdatapoliciesresponse) (same fields in v2, v1; types it references differ by version, so follow the definition of the version you call in its field table)
+- Request: —; Response: [`ListDataPoliciesResponse`](../../rest-schemas/bigquerydatapolicy/bigquerydatapolicy.md#listdatapoliciesresponse) (same fields in v2, v1; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes))
 
 ### `bigquerydatapolicy.projects.locations.dataPolicies.patch`
 
@@ -65,6 +66,7 @@ Base URL: `https://bigquerydatapolicy.googleapis.com`. Methods are listed by `id
 - Updates the metadata for an existing data policy. The target data policy can be specified by the resource name.
 - Scopes: `https://www.googleapis.com/auth/bigquery`, `https://www.googleapis.com/auth/cloud-platform`
 - Request: [`DataPolicy` (v2)](../../rest-schemas/bigquerydatapolicy/bigquerydatapolicy.md#datapolicy), [`DataPolicy` (v1)](../../rest-schemas/bigquerydatapolicy/bigquerydatapolicy.md#datapolicy-v1); Response: [`DataPolicy` (v2)](../../rest-schemas/bigquerydatapolicy/bigquerydatapolicy.md#datapolicy), [`DataPolicy` (v1)](../../rest-schemas/bigquerydatapolicy/bigquerydatapolicy.md#datapolicy-v1)
+- Request body fields that not every version has (Discovery documents): `dataGovernanceTag`, `etag`, `grantees`, `matchingCondition`, `version` (v2 only). Send only the fields of the version you call.
 
 ### `bigquerydatapolicy.projects.locations.dataPolicies.removeGrantees`
 
@@ -183,9 +185,9 @@ Authorization: Bearer ACCESS_TOKEN
 
 ## Notes
 
-- Generated from the Discovery document(s) v2, v1 of `bigquerydatapolicy` (retrieved 2026-11-14). Resources on this page: projects.
+- Generated from the Discovery document(s) v2, v1 of `bigquerydatapolicy` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/bigquerydatapolicy.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v2 (revision 20261021) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/bigquerydatapolicy.v2.json, v1 (revision 20260114) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/bigquerydatapolicy.v1.json). Resources on this page: projects.
 - The Required column is `yes` for path variables and required parameters, and `conditional` when the description says "Required if ..." (mutually exclusive alternatives), when a `parent.child` parameter is required only inside an optional parent message or one branch of a oneof, or when the description says that some requests must specify it (for example, `options.requestedPolicyVersion` must be 3 to get a policy with conditional role bindings). Path variables are `yes` unless a note below names an alternative route without them.
-- Message schemas (the request and response types named above) are listed under `references/rest-schemas/bigquerydatapolicy/`; they are the `schemas` section of the Discovery documents in Source.
+- Message schemas (the request and response types named above) are listed under `references/rest-schemas/bigquerydatapolicy/`; they are the `schemas` section of the pinned Discovery documents linked on the `Generated from` line.
 - Corrected from the Discovery document: the description of `bigquerydatapolicy.projects.locations.dataPolicies.create` is "Creates a new data policy under a project with the given `data_policy_id` (used as the display name), and data policy type.", but the path pattern of `parent` is `^projects/[^/]+/locations/[^/]+$`, so a call covers only that parent; the summary of this method on this page names that parent.
 - Corrected from the Discovery document: the description of `bigquerydatapolicy.projects.locations.dataPolicies.list` is "List all of the data policies in the specified parent project.", but the path pattern of `parent` is `^projects/[^/]+/locations/[^/]+$`, so a call covers only that parent; the summary of this method on this page names that parent.
 - Source: https://bigquerydatapolicy.googleapis.com/$discovery/rest?version=v2, https://bigquerydatapolicy.googleapis.com/$discovery/rest?version=v1 (https://developers.google.com/discovery)

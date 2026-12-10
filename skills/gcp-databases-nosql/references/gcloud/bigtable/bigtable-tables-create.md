@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud bigtable tables create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`INSTANCE_ID`), also in its description; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud bigtable tables create - create a new Cloud Bigtable table
@@ -32,68 +34,76 @@ DESCRIPTION
     Create a new Cloud Bigtable table.
 
 EXAMPLES
-    To create a table my-table in instance my-instance with a column family
+    To create a table my-table in instance INSTANCE_ID with a column family
     my-family, run:
 
-        $ gcloud bigtable tables create my-table --instance=my-instance \
-            --column-families="my-family"
+        $ gcloud bigtable tables create my-table --instance=INSTANCE_ID \
+            --column-families="my-family" \
+            --project=PROJECT_ID
 
-    To create a table that has a column family named my-instance, a garbage
+    To create a table that has a column family named my-family, a garbage
     collection policy that lets data expire after 864,000 seconds, and initial
     table splits on row keys car and key, run:
 
-        $ gcloud bigtable tables create my-table --instance=my-instance \
-            --column-families="my-family:maxage=864000s" --splits=car,key
+        $ gcloud bigtable tables create my-table --instance=INSTANCE_ID \
+            --column-families="my-family:maxage=864000s" --splits=car,key \
+            --project=PROJECT_ID
 
-    To create a table my-table in instance my-instance that lets data in column
+    To create a table my-table in instance INSTANCE_ID that lets data in column
     family my-family1 expire after 10 days and keeps a maximum of 5 cells per
     column in column family my-family-2 if the data is less than 5 days old,
     run:
 
-        $ gcloud bigtable tables create my-table --instance=my-instance \
-            --column-families="my-family-1:maxage=10d,my-family-2:maxversion\
-        s=5||maxage=5d"
+        $ gcloud bigtable tables create my-table --instance=INSTANCE_ID \
+            --column-families="my-family-1:maxage=10d,my-family-2:maxversions=5||maxage=5d" \
+            --project=PROJECT_ID
 
     To create a table my-table that has one column family my-family that lets
     data expire after 10 days, and to enable a change stream for the table to
     be kept for 7 days, run:
 
-        $ gcloud bigtable tables create my-table --instance=my-instance \
+        $ gcloud bigtable tables create my-table --instance=INSTANCE_ID \
             --column-families="my-family:maxage=10d" \
-            --change-stream-retention-period=7d
+            --change-stream-retention-period=7d \
+            --project=PROJECT_ID
 
-    To create a deletion-protected table my-table in instance my-instance with
+    To create a deletion-protected table my-table in instance INSTANCE_ID with
     a column family my-family, run:
 
-        $ gcloud bigtable tables create my-table --instance=my-instance \
-            --column-families="my-family" --deletion-protection
+        $ gcloud bigtable tables create my-table --instance=INSTANCE_ID \
+            --column-families="my-family" --deletion-protection \
+            --project=PROJECT_ID
 
     To create a table my-table without deletion protection in instance
-    my-instance with a column family my-family, run:
+    INSTANCE_ID with a column family my-family, run:
 
-        $ gcloud bigtable tables create my-table --instance=my-instance \
-            --column-families="my-family" --no-deletion-protection
+        $ gcloud bigtable tables create my-table --instance=INSTANCE_ID \
+            --column-families="my-family" --no-deletion-protection \
+            --project=PROJECT_ID
 
     To create a table my-table with the default automated backup policy
-    (retention_period=7d, frequency=1d) enabled in instance my-instance with a
+    (retention_period=7d, frequency=1d) enabled in instance INSTANCE_ID with a
     column family my-family, run:
 
-        $ gcloud bigtable tables create my-table --instance=my-instance \
-            --column-families="my-family" --enable-automated-backup
+        $ gcloud bigtable tables create my-table --instance=INSTANCE_ID \
+            --column-families="my-family" --enable-automated-backup \
+            --project=PROJECT_ID
 
     To create a table my-table with a custom automated backup policy configured
-    to retain backups for 30 days in instance my-instance with a column family
+    to retain backups for 30 days in instance INSTANCE_ID with a column family
     my-family, run:
 
-        $ gcloud bigtable tables create my-table --instance=my-instance \
+        $ gcloud bigtable tables create my-table --instance=INSTANCE_ID \
             --column-families="my-family" \
-            --automated-backup-retention_period=30d
+            --automated-backup-retention_period=30d \
+            --project=PROJECT_ID
 
     To create a table my-table with a custom automated backup policy configured
     to take backups in only us-central1-b and us-east1-c, run:
 
-        $ gcloud bigtable tables create my-table --instance=my-instance \
-            --automated-backup-locations=us-central1-b,us-east1-c
+        $ gcloud bigtable tables create my-table --instance=INSTANCE_ID \
+            --automated-backup-locations=us-central1-b,us-east1-c \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Table resource - Cloud Bigtable table to create. The arguments in this
@@ -246,18 +256,21 @@ Adapted (not in the official docs): runnable form of the example(s) above: lines
 
 ```bash
 gcloud bigtable tables create my-table \
-    --instance=my-instance \
-    --column-families="my-family-1:maxage=10d,my-family-2:maxversions=5||maxage=5d"
+    --instance=INSTANCE_ID \
+    --column-families="my-family-1:maxage=10d,my-family-2:maxversions=5||maxage=5d" \
+    --project=PROJECT_ID
 
 gcloud bigtable tables create my-table \
-    --instance=my-instance \
+    --instance=INSTANCE_ID \
     --column-families="my-family" \
-    --automated-backup-retention-period=30d
+    --automated-backup-retention-period=30d \
+    --project=PROJECT_ID
 
 gcloud bigtable tables create my-table \
-    --instance=my-instance \
+    --instance=INSTANCE_ID \
     --column-families="my-family" \
-    --automated-backup-locations=projects/my-project/locations/us-central1-b,projects/my-project/locations/us-east1-c
+    --automated-backup-locations=projects/PROJECT_ID/locations/us-central1-b,projects/PROJECT_ID/locations/us-east1-c \
+    --project=PROJECT_ID
 ```
 
 ### gcloud beta bigtable tables create
@@ -304,13 +317,34 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud bigtable tables create` | `TABLE` | POSITIONAL ARGUMENTS | ID of the table or fully qualified identifier for the table. |
+| `gcloud bigtable tables create` | `--instance=INSTANCE` | POSITIONAL ARGUMENTS | Name of the Bigtable instance. |
+| `gcloud bigtable tables create` | `--column-families=[COLUMN_FAMILIES,...]` | REQUIRED FLAGS | A double-quote (") wrapped list of family name and corresponding garbage collection rules concatenated by :, where the rules are optional. |
+| `gcloud bigtable tables create` | `--change-stream-retention-period=CHANGE_STREAM_RETENTION_PERIOD` | OPTIONAL FLAGS | The length of time to retain change stream data for the table, in the range of \[1 day, 7 days\]. |
+| `gcloud bigtable tables create` | `--deletion-protection` | OPTIONAL FLAGS | Once specified, the table is deletion protected. |
+| `gcloud bigtable tables create` | `--row-key-schema-definition-file=ROW_KEY_SCHEMA_DEFINITION_FILE` | OPTIONAL FLAGS | The row key schema for the table. |
+| `gcloud bigtable tables create` | `--row-key-schema-pre-encoded-bytes` | OPTIONAL FLAGS | By default, Base64 encoding is applied to all binary fields in the YAML/JSON file (for example, encoding.delimitedBytes.delimiter). |
+| `gcloud bigtable tables create` | `--splits=[SPLITS,...]` | OPTIONAL FLAGS | Row keys where the table should initially be split. |
+| `gcloud bigtable tables create` | `--timestamp-granularity=TIMESTAMP_GRANULARITY` | OPTIONAL FLAGS | The granularity at which timestamps are stored in this table. |
+| `gcloud bigtable tables create` | `--enable-automated-backup` | OPTIONAL FLAGS | Once set, enables the default automated backup policy (retention\_period=7d, frequency=1d) for the table. |
+| `gcloud bigtable tables create` | `--automated-backup-keep-hot-duration=AUTOMATED_BACKUP_KEEP_HOT_DURATION` | OPTIONAL FLAGS | The amount of time that automated backups remain hot, in the format of 24h for 24 hours. |
+| `gcloud bigtable tables create` | `--automated-backup-locations=[LOCATION,...]` | OPTIONAL FLAGS | List of Cloud Bigtable zones where you can create automated backups. |
+| `gcloud bigtable tables create` | `--automated-backup-retention-period=AUTOMATED_BACKUP_RETENTION_PERIOD` | OPTIONAL FLAGS | The retention period of automated backup in the format of 30d for 30 days. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`INSTANCE_ID`), also in their descriptions.
+- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Corrected from the official docs (runnable form only; the help text above is verbatim): `--automated-backup-retention_period` in the example is corrected to `--automated-backup-retention-period`, the flag defined in the SYNOPSIS (gcloud 593.0.0 rejects the underscore spelling as an unrecognized argument).
-- Corrected from the official docs (runnable form only; the help text above is verbatim): the `--automated-backup-locations` example has no `--column-families`, which the SYNOPSIS requires (gcloud 593.0.0: "argument --column-families: Must be specified"); the runnable form adds `--column-families="my-family"`, as in the retention-period example before it. Also, the flag description says "Locations are in the format projects/{project}/locations/{zone}" and gcloud 593.0.0 passes the values to the API unchanged (`api_lib/bigtable/tables.py`), but the example passes bare zone IDs (`us-central1-b,us-east1-c`); the runnable form uses full location names with the placeholder project `my-project`.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): `--automated-backup-retention_period` in the example is corrected to `--automated-backup-retention-period`, the flag defined in the SYNOPSIS (gcloud 593.0.0 rejects the underscore spelling as an unrecognized argument).
+- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the `--automated-backup-locations` example has no `--column-families`, which the SYNOPSIS requires (gcloud 593.0.0: "argument --column-families: Must be specified"); the runnable form adds `--column-families="my-family"`, as in the retention-period example before it. Also, the flag description says "Locations are in the format projects/{project}/locations/{zone}" and gcloud 593.0.0 passes the values to the API unchanged (`api_lib/bigtable/tables.py`), but the example passes bare zone IDs (`us-central1-b,us-east1-c`); the runnable form uses full location names with the placeholder project `PROJECT_ID`.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/bigtable/tables/create (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

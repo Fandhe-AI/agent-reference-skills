@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud kms inventory get-protected-resources-summary
 
+Adapted (not in the official docs): in this help text, example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud kms inventory get-protected-resources-summary - gets the protected
@@ -33,8 +35,7 @@ EXAMPLES
     projects/test-prj/locations/us/keyRings/us-keyring/cryptoKeys/us-key, run:
 
         $ gcloud kms inventory get-protected-resources-summary \
-            --keyname=projects/test-prj/locations/us/keyRings/us-keyring/\
-        cryptoKeys/us-key
+            --keyname=projects/test-prj/locations/us/keyRings/us-keyring/cryptoKeys/us-key
 
 REQUIRED FLAGS
      Key resource - The KMS key resource. The arguments in this group can be
@@ -93,13 +94,6 @@ NOTES
         $ gcloud alpha kms inventory get-protected-resources-summary
 
         $ gcloud beta kms inventory get-protected-resources-summary
-```
-
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
-
-```bash
-gcloud kms inventory get-protected-resources-summary \
-    --keyname=projects/test-prj/locations/us/keyRings/us-keyring/cryptoKeys/us-key
 ```
 
 ### gcloud kms inventory list-keys
@@ -175,6 +169,8 @@ NOTES
 
 ### gcloud kms inventory search-protected-resources
 
+Adapted (not in the official docs): in this help text, example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud kms inventory search-protected-resources - searches the resources
@@ -197,16 +193,14 @@ EXAMPLES
     organization number 1234 run:
 
         $ gcloud kms inventory search-protected-resources \
-            --keyname=projects/test-prj/locations/us/keyRings/us-keyring/\
-        cryptoKeys/us-key --scope=organizations/1234
+            --keyname=projects/test-prj/locations/us/keyRings/us-keyring/cryptoKeys/us-key --scope=organizations/1234
 
     To view the protected resources for the key
     projects/test-prj/locations/us/keyRings/us-keyring/cryptoKeys/us-key within
     project number 2345 run:
 
         $ gcloud kms inventory search-protected-resources \
-            --keyname=projects/test-prj/locations/us/keyRings/us-keyring/\
-        cryptoKeys/us-key --scope=projects/2345
+            --keyname=projects/test-prj/locations/us/keyRings/us-keyring/cryptoKeys/us-key --scope=projects/2345
 
 REQUIRED FLAGS
      --scope=SEARCH_SCOPE
@@ -314,18 +308,6 @@ NOTES
         $ gcloud beta kms inventory search-protected-resources
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
-
-```bash
-gcloud kms inventory search-protected-resources \
-    --keyname=projects/test-prj/locations/us/keyRings/us-keyring/cryptoKeys/us-key \
-    --scope=organizations/1234
-
-gcloud kms inventory search-protected-resources \
-    --keyname=projects/test-prj/locations/us/keyRings/us-keyring/cryptoKeys/us-key \
-    --scope=projects/2345
-```
-
 ### gcloud beta kms inventory get-protected-resources-summary
 
 ```text
@@ -406,11 +388,36 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud kms inventory get-protected-resources-summary` | `--keyname=KEYNAME` | REQUIRED FLAGS | ID of the key or fully qualified identifier for the key. |
+| `gcloud kms inventory get-protected-resources-summary` | `--keyring=KEYRING` | REQUIRED FLAGS | The KMS keyring of the key. |
+| `gcloud kms inventory get-protected-resources-summary` | `--location=LOCATION` | REQUIRED FLAGS | The Google Cloud location for the key. |
+| `gcloud kms inventory get-protected-resources-summary` | `--fallback-scope=FALLBACK_SCOPE` | OPTIONAL FLAGS | If permission is denied at the organization level, fall back to the project level scope. |
+| `gcloud kms inventory list-keys` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud kms inventory list-keys` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud kms inventory list-keys` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud kms inventory list-keys` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud kms inventory list-keys` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud kms inventory search-protected-resources` | `--scope=SEARCH_SCOPE` | REQUIRED FLAGS | The scope of the search, which can be an organization ID or a project ID or a project number. |
+| `gcloud kms inventory search-protected-resources` | `--keyname=KEYNAME` | REQUIRED FLAGS | ID of the key or fully qualified identifier for the key. |
+| `gcloud kms inventory search-protected-resources` | `--keyring=KEYRING` | REQUIRED FLAGS | The KMS keyring of the key. |
+| `gcloud kms inventory search-protected-resources` | `--location=LOCATION` | REQUIRED FLAGS | The Google Cloud location for the key. |
+| `gcloud kms inventory search-protected-resources` | `--resource-types=[RESOURCE_TYPES,...]` | FLAGS | A list of resource types that this request searches for. |
+| `gcloud kms inventory search-protected-resources` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud kms inventory search-protected-resources` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud kms inventory search-protected-resources` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud kms inventory search-protected-resources` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud kms inventory search-protected-resources` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+
 ## Notes
 
-- Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/kms/inventory (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

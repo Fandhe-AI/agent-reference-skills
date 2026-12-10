@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud kms key-handles create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud kms key-handles create - create a new KeyHandle
@@ -30,7 +32,8 @@ EXAMPLES
     location global for the resource type compute.googleapis.com/Disk:
 
         $ gcloud kms key-handles create --key-handle-id=my-key-handle \
-            --location=global --resource-type=compute.googleapis.com/Disk
+            --location=global --resource-type=compute.googleapis.com/Disk \
+            --project=PROJECT_ID
 
     To generate a random KeyHandle id, the --generate-key-handle-id flag can be
     used instead of --key-handle-id.
@@ -83,6 +86,8 @@ NOTES
 
 ### gcloud kms key-handles describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`KEY_HANDLE_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud kms key-handles describe - get metadata for a KeyHandle
@@ -95,11 +100,12 @@ DESCRIPTION
     Get metadata for a KeyHandle.
 
 EXAMPLES
-    The following command gets metadata for a KeyHandle named my-key-handle in
+    The following command gets metadata for a KeyHandle named KEY_HANDLE_ID in
     the locations us-central1.
 
-        $ gcloud kms key-handles describe my-key-handle \
-             --location=us-central1
+        $ gcloud kms key-handles describe KEY_HANDLE_ID \
+             --location=us-central1 \
+             --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Key handle resource - The KeyHandle to get metadata for. The arguments in
@@ -328,11 +334,32 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud kms key-handles create` | `--location=LOCATION` | REQUIRED FLAGS | ID of the location or fully qualified identifier for the location. |
+| `gcloud kms key-handles create` | `--resource-type=RESOURCE_TYPE` | REQUIRED FLAGS | The resource type selector for KeyHandle resources of the form {SERVICE}.{UNIVERSE\_DOMAIN}/{TYPE}. |
+| `gcloud kms key-handles create` | `--generate-key-handle-id` | REQUIRED FLAGS | Generate a KeyHandle id for the new KeyHandle resource. |
+| `gcloud kms key-handles create` | `--key-handle-id=KEY_HANDLE_ID` | REQUIRED FLAGS | The KeyHandle id for the new KeyHandle resource. |
+| `gcloud kms key-handles describe` | `KEY_HANDLE` | POSITIONAL ARGUMENTS | ID of the key handle or fully qualified identifier for the key handle. |
+| `gcloud kms key-handles describe` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location of the resource. |
+| `gcloud kms key-handles list` | `--location=LOCATION` | REQUIRED FLAGS | ID of the location or fully qualified identifier for the location. |
+| `gcloud kms key-handles list` | `--resource-type=RESOURCE_TYPE` | REQUIRED FLAGS | The resource type selector for KeyHandle resources of the form {SERVICE}.{UNIVERSE\_DOMAIN}/{TYPE}. |
+| `gcloud kms key-handles list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud kms key-handles list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud kms key-handles list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud kms key-handles list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud kms key-handles list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
 - Incomplete example: the first `gcloud kms key-handles list` example omits `--resource-type`, which the SYNOPSIS requires (gcloud 593.0.0: "argument --resource-type: Must be specified."). Add the required flag, as in the second example.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/kms/key-handles (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

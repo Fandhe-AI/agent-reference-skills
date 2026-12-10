@@ -5,7 +5,7 @@
 | gcloud beyondcorp | alpha beyondcorp | [beyondcorp.md](./beyondcorp.md) |
 | gcloud beyondcorp operations | 2 commands (ga); beyondcorp operations describe … | [beyondcorp-operations.md](./beyondcorp-operations.md) |
 | gcloud beyondcorp security-gateways add-iam-policy-binding | 2 commands (beta, ga); beyondcorp security-gateways add-iam-policy-binding … | [beyondcorp-security-gateways-add-iam-policy-binding.md](./beyondcorp-security-gateways-add-iam-policy-binding.md) |
-| gcloud beyondcorp security-gateways applications (part 1) | 8 commands (beta, ga); beyondcorp security-gateways applications add-iam-policy-binding … | [beyondcorp-security-gateways-applications-1.md](./beyondcorp-security-gateways-applications-1.md) |
+| gcloud beyondcorp security-gateways applications (part 1) | 8 commands (ga); beyondcorp security-gateways applications add-iam-policy-binding … | [beyondcorp-security-gateways-applications-1.md](./beyondcorp-security-gateways-applications-1.md) |
 | gcloud beyondcorp security-gateways applications (part 2) | 10 commands (beta, ga); beyondcorp security-gateways applications update … | [beyondcorp-security-gateways-applications-2.md](./beyondcorp-security-gateways-applications-2.md) |
 | gcloud beyondcorp security-gateways create | 2 commands (beta, ga); beyondcorp security-gateways create … | [beyondcorp-security-gateways-create.md](./beyondcorp-security-gateways-create.md) |
 | gcloud beyondcorp security-gateways delete | 2 commands (beta, ga); beyondcorp security-gateways delete … | [beyondcorp-security-gateways-delete.md](./beyondcorp-security-gateways-delete.md) |

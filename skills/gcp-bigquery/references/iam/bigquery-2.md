@@ -6,13 +6,14 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery
 
 ## Signature / Usage
 
-Predefined roles of `bigquery` (role ID, description, included permissions) and, for each permission, the roles that contain it.
+Predefined roles of `bigquery` (role ID, description, included permissions) and, for each permission of this service, the roles that contain it. The permissions table covers only the permissions the official page lists for this service (the `bigquery.*` namespace). Roles can also include permissions of other services (for example `bigquerymigration.translation.translate` in `roles/bigquery.admin`); those appear only in the per-role Permissions lists, so a permission missing from the table is not evidence that no role grants it.
 
 ### Roles
 
 #### Connected Sheets Service Agent (`roles/bigquery.connectedSheetsServiceAgent`)
 
-- Grants Connected Sheets Service Account access to create and manage BigQuery jobs on the customers resources. > \[!WARNING\] > \*\*Warning:\*\* Do not grant service agent roles to any principals except service agents (https://docs.cloud.google.com/iam/docs/service-agents).
+- Grants Connected Sheets Service Account access to create and manage BigQuery jobs on the customers resources.
+- **Warning:** Do not grant service agent roles to any principals except service agents (https://docs.cloud.google.com/iam/docs/service-agents).
 - Permissions (5): `bigquery.datasets.get`, `bigquery.jobs.create`, `bigquery.tables.create`, `bigquery.tables.update`, `bigquery.tables.updateData`
 
 ### Example: inspect a role
@@ -22,6 +23,8 @@ Generated example (not in the official docs) describing the first role on this p
 ```bash
 gcloud iam roles describe roles/bigquery.connectedSheetsServiceAgent
 ```
+
+## Options / Props
 
 ### Permissions and the roles that contain them
 

@@ -6,7 +6,7 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions/run
 
 ## Signature / Usage
 
-Predefined roles of `run` (role ID, description, included permissions) and, for each permission, the roles that contain it.
+Predefined roles of `run` (role ID, description, included permissions) and, for each permission of this service, the roles that contain it. The permissions table covers only the permissions the official page lists for this service (the `run.*` namespace). Roles can also include permissions of other services (for example `recommender.locations.get` in `roles/run.admin`); those appear only in the per-role Permissions lists, so a permission missing from the table is not evidence that no role grants it.
 
 ### Roles
 
@@ -79,18 +79,21 @@ Predefined roles of `run` (role ID, description, included permissions) and, for 
 
 #### Cloud Run Service Agent (`roles/run.serviceAgent`)
 
-- Gives Cloud Run service account access to managed resources. > \[!WARNING\] > \*\*Warning:\*\* Do not grant service agent roles to any principals except service agents (https://docs.cloud.google.com/iam/docs/service-agents).
+- Gives Cloud Run service account access to managed resources.
+- **Warning:** Do not grant service agent roles to any principals except service agents (https://docs.cloud.google.com/iam/docs/service-agents).
 - Permissions (91): `artifactregistry.attachments.get`, `artifactregistry.attachments.list`, `artifactregistry.dockerimages.get`, `artifactregistry.dockerimages.list`, `artifactregistry.files.download`, `artifactregistry.files.get`, `artifactregistry.files.list`, `artifactregistry.locations.get`, `artifactregistry.locations.list`, `artifactregistry.mavenartifacts.get`, `artifactregistry.mavenartifacts.list`, `artifactregistry.npmpackages.get`, `artifactregistry.npmpackages.list`, `artifactregistry.packages.delete`, `artifactregistry.packages.get`, `artifactregistry.packages.list`, `artifactregistry.projectconfigs.get`, `artifactregistry.projectsettings.get`, `artifactregistry.pythonpackages.get`, `artifactregistry.pythonpackages.list`, `artifactregistry.repositories.create`, `artifactregistry.repositories.downloadArtifacts`, `artifactregistry.repositories.exportArtifacts`, `artifactregistry.repositories.get`, `artifactregistry.repositories.list`, `artifactregistry.repositories.listEffectiveTags`, `artifactregistry.repositories.listTagBindings`, `artifactregistry.repositories.readViaVirtualRepository`, `artifactregistry.repositories.update`, `artifactregistry.repositories.uploadArtifacts`, `artifactregistry.rules.get`, `artifactregistry.rules.list`, `artifactregistry.tags.delete`, `artifactregistry.tags.get`, `artifactregistry.tags.list`, `artifactregistry.versions.delete`, `artifactregistry.versions.get`, `artifactregistry.versions.list`, `binaryauthorization.platformPolicies.evaluatePolicy`, `binaryauthorization.policy.evaluatePolicy`, `clientauthconfig.clients.list`, `cloudbuild.builds.create`, `cloudbuild.builds.get`, `cloudbuild.workerpools.use`, `compute.addresses.create`, `compute.addresses.createInternal`, `compute.addresses.delete`, `compute.addresses.deleteInternal`, `compute.addresses.get`, `compute.addresses.list`, `compute.globalOperations.get`, `compute.networks.access`, `compute.networks.get`, `compute.regionOperations.get`, `compute.subnetworks.get`, `compute.subnetworks.use`, `compute.zoneOperations.get`, `iam.serviceAccounts.actAs`, `iam.serviceAccounts.getAccessToken`, `iam.serviceAccounts.getOpenIdToken`, `iam.serviceAccounts.signBlob`, `networkservices.meshes.get`, `resourcemanager.projects.get`, `resourcemanager.projects.getIamPolicy`, `resourcemanager.projects.list`, `run.routes.invoke`, `serviceusage.catalogs.listMembers`, `serviceusage.consumerpolicy.analyze`, `serviceusage.consumerpolicy.get`, `serviceusage.effectivepolicy.get`, `serviceusage.groups.list`, `serviceusage.groups.listExpandedMembers`, `serviceusage.groups.listMembers`, `serviceusage.services.get`, `serviceusage.services.listApis`, `serviceusage.services.listDependentServices`, `serviceusage.services.use`, `serviceusage.values.test`, `storage.buckets.create`, `storage.buckets.get`, `storage.buckets.update`, `storage.folders.get`, `storage.folders.list`, `storage.managedFolders.get`, `storage.managedFolders.list`, `storage.objects.create`, `storage.objects.delete`, `storage.objects.get`, `storage.objects.list`, `storage.objects.update`, `vpcaccess.connectors.get`
 
-### Example: grant a role
+### Example: inspect a role
 
-Generated example (not in the official docs) granting the first role on this page at one of its lowest-level resources (Cloud Run service; the role page lists Cloud Run service, Cloud Run job, Cloud Run instance, Cloud Run worker pool):
+Generated example (not in the official docs) describing the first role on this page; it reads the role definition and does not change any IAM policy:
 
 ```bash
-gcloud run services add-iam-policy-binding SERVICE_NAME --region=REGION \
-  --member="user:EMAIL_ADDRESS" \
-  --role="roles/run.admin"
+gcloud iam roles describe roles/run.admin
 ```
+
+This page gives no grant command: choose the least-privileged role that covers the task, and grant it at one of its lowest-level resources (Cloud Run service; the role page lists Cloud Run service, Cloud Run job, Cloud Run instance, Cloud Run worker pool) with `gcloud run services add-iam-policy-binding`. To check whether a role can be granted on a specific resource narrower than the project, list the roles grantable on that resource with `gcloud iam list-grantable-roles RESOURCE`, where `RESOURCE` is the full resource name or URI (the command is covered by the gcp-foundation skill).
+
+## Options / Props
 
 ### Permissions and the roles that contain them
 

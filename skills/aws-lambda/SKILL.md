@@ -28,7 +28,8 @@ AWS (Amazon Web Services) の AWS Lambda スキル。**現時点で収録して�
   - ガイド第 18 部: `permissions`（実行ロール・マネージドポリシー・source function ARN・identity-based / resource-based ポリシー・サービス / Organizations / クロスアカウントへのアクセス許可・ABAC・リソースと条件キー）
   - ガイド第 19 部: `web-functions`（仕組み・revision・endpoint・作成・S3 のコード・デプロイ・マルチリージョン・HTTP・ネットワーク・スケーリング・実行環境・ランタイム（Node.js / Python）・設定・権限・アクセス制御・暗号化・監視（メトリクス・ログ・システムログスキーマ・EMF）・CloudTrail・サンプル・ベストプラクティス・テスト・トラブルシューティング）
   - ガイド第 20〜22 部: `microvms`（仕組み・状態遷移・image・snapshot・base image・起動・接続・lifecycle hooks・ネットワーク（connector）・セキュリティ・KMS 暗号化・監視・トラブルシューティング・ベストプラクティス・連携（Claude Managed Agents / Cursor / OpenAI Agents API / GitHub））、`security-governance-and-compliance`（データ保護・保存時の暗号化（KMS の CloudTrail 監視）・service-linked role・IAM（identity-based ポリシー例・マネージドポリシー・トラブルシューティング）・ガバナンス（CloudFormation Guard・AWS Config の proactive / detective control・Amazon Inspector・可観測性）・コード署名（AWS Signer・code signing configuration・IAM・タグ）・公開エンドポイント・コンプライアンス・レジリエンス・インフラセキュリティ）、`lambda-edge`（Amazon CloudFront Developer Guide の Lambda@Edge 章: CloudFront Functions との違い・trigger イベント・IAM 権限と service-linked role・関数の作成 / 編集 / 削除・テストとデバッグ・event structure・HTTP 応答の生成・例・制限）
-- 未収録（今後追加）: 第 6 部のレスポンスストリーミングのチュートリアル、第 10 部の残り（API Gateway のチュートリアル）。`aws-services-index`（AWS サービス名 → 担当スキルの逆引き）を別スキルとして追加予定
+- 未収録（今後追加）: 第 6 部のレスポンスストリーミングのチュートリアル、第 10 部の残り（API Gateway のチュートリアル）
+- `aws-services-index`（AWS サービス名 → 担当スキルの逆引き）は別スキル
 
 参照本文は英語（Smithy モデルおよび Service Authorization Reference からの生成物と、Developer Guide の Markdown twin の転記）。
 

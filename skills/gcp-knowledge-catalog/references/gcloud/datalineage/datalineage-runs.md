@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud datalineage runs create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`PROCESS_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud datalineage runs create - create a data lineage run
@@ -25,11 +27,12 @@ DESCRIPTION
     Create a data lineage run.
 
 EXAMPLES
-    To create a run with ID my-run under process my-process, run:
+    To create a run with ID my-run under process PROCESS_ID, run:
 
-        $ gcloud datalineage runs create my-run --process=my-process \
+        $ gcloud datalineage runs create my-run --process=PROCESS_ID \
             --location=us-central1 --state=started \
-            --start-time="2026-06-19T10:00:00Z"
+            --start-time="2026-06-19T10:00:00Z" \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Run resource - The run to create. The arguments in this group can be used
@@ -109,6 +112,8 @@ NOTES
 
 ### gcloud datalineage runs delete
 
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`PROCESS_ID`, `RUN_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud datalineage runs delete - delete a Data Lineage run
@@ -123,11 +128,12 @@ DESCRIPTION
     deleted.
 
 EXAMPLES
-    To delete a run with ID 'my-run' under process 'my-process' in location
+    To delete a run with ID 'RUN_ID' under process 'PROCESS_ID' in location
     'us-central1', run:
 
-        $ gcloud datalineage runs delete my-run --process=my-process \
-          --location=us-central1
+        $ gcloud datalineage runs delete RUN_ID --process=PROCESS_ID \
+          --location=us-central1 \
+          --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Run resource - The run to delete. The arguments in this group can be used
@@ -194,6 +200,8 @@ NOTES
 
 ### gcloud datalineage runs describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`PROCESS_ID`, `RUN_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud datalineage runs describe - describe a Data Lineage run
@@ -206,11 +214,12 @@ DESCRIPTION
     Display all metadata associated with a Data Lineage run.
 
 EXAMPLES
-    To describe a run with ID 'my-run' under process 'my-process' in location
+    To describe a run with ID 'RUN_ID' under process 'PROCESS_ID' in location
     'us-central1', run:
 
-        $ gcloud datalineage runs describe my-run --process=my-process \
-          --location=us-central1
+        $ gcloud datalineage runs describe RUN_ID --process=PROCESS_ID \
+          --location=us-central1 \
+          --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Run resource - The name of the run to describe. The arguments in this
@@ -376,6 +385,8 @@ NOTES
 
 ### gcloud datalineage runs update
 
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`PROCESS_ID`, `RUN_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud datalineage runs update - update a data lineage run
@@ -392,9 +403,10 @@ DESCRIPTION
 EXAMPLES
     To update the display name and state of a run:
 
-        $ gcloud datalineage runs update my-run --process=my-process \
+        $ gcloud datalineage runs update RUN_ID --process=PROCESS_ID \
             --location=us-central1 --display-name="New Name" \
-            --state=completed
+            --state=completed \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Run resource - The run to update. The arguments in this group can be used
@@ -594,10 +606,47 @@ SYNOPSIS
         [--end-time=END_TIME] [--state=STATE] [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud datalineage runs create` | `RUN` | POSITIONAL ARGUMENTS | ID of the run or fully qualified identifier for the run. |
+| `gcloud datalineage runs create` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location of the run. |
+| `gcloud datalineage runs create` | `--process=PROCESS` | POSITIONAL ARGUMENTS | The name of the process. |
+| `gcloud datalineage runs create` | `--start-time=START_TIME` | REQUIRED FLAGS | The start time of the run. |
+| `gcloud datalineage runs create` | `--state=STATE` | REQUIRED FLAGS | The state of the run. |
+| `gcloud datalineage runs create` | `--attributes=[ATTRIBUTES,...]` | OPTIONAL FLAGS | Additional attributes for the run. |
+| `gcloud datalineage runs create` | `--display-name=DISPLAY_NAME` | OPTIONAL FLAGS | The display name of the run. |
+| `gcloud datalineage runs create` | `--end-time=END_TIME` | OPTIONAL FLAGS | The end time of the run. |
+| `gcloud datalineage runs delete` | `RUN` | POSITIONAL ARGUMENTS | ID of the run or fully qualified identifier for the run. |
+| `gcloud datalineage runs delete` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location of the run. |
+| `gcloud datalineage runs delete` | `--process=PROCESS` | POSITIONAL ARGUMENTS | The name of the process. |
+| `gcloud datalineage runs delete` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud datalineage runs describe` | `RUN` | POSITIONAL ARGUMENTS | ID of the run or fully qualified identifier for the run. |
+| `gcloud datalineage runs describe` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location of the run. |
+| `gcloud datalineage runs describe` | `--process=PROCESS` | POSITIONAL ARGUMENTS | The name of the process. |
+| `gcloud datalineage runs list` | `--process=PROCESS` | REQUIRED FLAGS | ID of the process or fully qualified identifier for the process. |
+| `gcloud datalineage runs list` | `--location=LOCATION` | REQUIRED FLAGS | The location of the process. |
+| `gcloud datalineage runs list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud datalineage runs list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud datalineage runs list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud datalineage runs list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud datalineage runs list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud datalineage runs update` | `RUN` | POSITIONAL ARGUMENTS | ID of the run or fully qualified identifier for the run. |
+| `gcloud datalineage runs update` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location of the run. |
+| `gcloud datalineage runs update` | `--process=PROCESS` | POSITIONAL ARGUMENTS | The name of the process. |
+| `gcloud datalineage runs update` | `--attributes=[ATTRIBUTES,...]` | FLAGS | The new attributes of the run. |
+| `gcloud datalineage runs update` | `--display-name=DISPLAY_NAME` | FLAGS | The new display name of the run. |
+| `gcloud datalineage runs update` | `--end-time=END_TIME` | FLAGS | The end time of the run. |
+| `gcloud datalineage runs update` | `--state=STATE` | FLAGS | The new state of the run. |
+
 ## Notes
 
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`PROCESS_ID`, `RUN_ID`), also in their descriptions.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/datalineage/runs (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
