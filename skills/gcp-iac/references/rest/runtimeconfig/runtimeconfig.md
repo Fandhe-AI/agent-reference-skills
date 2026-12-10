@@ -238,7 +238,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | The name of the operation's parent resource. |
+| `name` | path | string | yes | The name of the operation's parent resource. Format for this method (from its `flatPath`): `operations`. |
 | `filter` | query | string | no | The standard list filter. |
 | `pageSize` | query | integer (int32) | no | The standard list page size. |
 | `pageToken` | query | string | no | The standard list page token. In the REST JSON response the field is `nextPageToken` (`ListOperationsResponse`); pass its value as `pageToken`. |

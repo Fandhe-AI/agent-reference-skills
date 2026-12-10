@@ -568,7 +568,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The name of the Resource in the format: ''. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/deployments/{deploymentsId}/revisions/{revisionsId}/resources/{resourcesId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
+| `name` | path | string | yes | Required. The name of the Resource. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/deployments/{deploymentsId}/revisions/{revisionsId}/resources/{resourcesId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
 
 ### `config.projects.locations.deployments.revisions.resources.list` parameters
 
@@ -608,7 +608,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The name of the AutoMigrationConfig. Format: '/AutoMigrationConfig'. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/autoMigrationConfig`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
+| `name` | path | string | yes | Required. The name of the AutoMigrationConfig. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/autoMigrationConfig`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
 
 ### `config.projects.locations.list` parameters
 
@@ -737,7 +737,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Identifier. The name of the AutoMigrationConfig. Format: '/AutoMigrationConfig'. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/autoMigrationConfig`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
+| `name` | path | string | yes | Identifier. The name of the AutoMigrationConfig. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/autoMigrationConfig`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
 | `updateMask` | query | string (google-fieldmask) | no | Optional. The update mask applies to the resource. See google.protobuf.FieldMask. |
 
 ## Notes
