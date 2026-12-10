@@ -37,6 +37,7 @@ kotlin {
 - Use `languageSettings {}` only to configure settings that apply specifically to a shared source set. For all other cases, use `compilerOptions {}` at the extension or target level.
 - In the docs, `'2.6'` is marked EXPERIMENTAL as a possible value (the possible-values list no longer includes 2.0 and 2.1).
 - Groovy form: `languageSettings { languageVersion = '2.5' ... }`.
+- Source: https://github.com/JetBrains/kotlin-multiplatform-dev-docs/blob/0786b7cdaa9ce828bc12f6b630a1191ae05dd354/topics/tools/multiplatform-dsl-reference.md (pinned, fetched 2026-12-10)
 
 ## Related
 

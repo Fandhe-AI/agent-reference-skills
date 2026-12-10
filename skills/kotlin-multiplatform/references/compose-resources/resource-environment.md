@@ -65,6 +65,8 @@ so Compose recomposes the content with the new locale.
 In the Android source set, add the `actual` implementation that provides `LocalConfiguration` and `LocalContext`
 with the selected locale:
 
+Adapted (not in the official docs): `Configuration.locales` requires Android API 24, so `ConfigurationCompat.getLocales()` from `androidx.core` is used to keep API 21 or later working.
+
 ```kotlin
 import android.content.ContextWrapper
 import android.content.res.Configuration
@@ -74,11 +76,12 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.core.os.ConfigurationCompat
 import java.util.Locale
 
 actual object LocalAppLocale {
     actual val current: String
-        @Composable get() = LocalConfiguration.current.locales[0].toLanguageTag()
+        @Composable get() = ConfigurationCompat.getLocales(LocalConfiguration.current)[0]!!.toLanguageTag()
 
     @Composable
     actual fun Provider(value: String?, content: @Composable () -> Unit) {
@@ -86,7 +89,7 @@ actual object LocalAppLocale {
         val configuration = LocalConfiguration.current
 
         val new = when (value) {
-            null -> configuration.locales[0]
+            null -> ConfigurationCompat.getLocales(configuration)[0]!!
             else -> Locale.forLanguageTag(value.replace('_', '-'))
         }
         // Updates the locale for code that reads `Locale.getDefault()`
@@ -417,6 +420,7 @@ fun App() {
 - Web: starting with Compose Multiplatform 1.13.0, setting `window.__customLocale` without dispatching the `languagechange` event no longer changes the locale; update an earlier version of the workaround as shown.
 - Expected and actual classes are in Beta, so the compiler reports a warning; the source points to the `-Xexpect-actual-classes` compiler option to suppress it. The `expect` / `actual` mechanism itself is the Kotlin language feature covered by the kotlin skill and in this skill's project-structure expect-actual page.
 - The theme `actual` for iOS, desktop, and web relies on the internal `LocalSystemTheme` property (`InternalComposeUiApi`); the docs note that these platforms provide no public API for overriding the theme.
+- Adapted: the official Android `actual` reads `Configuration.locales` (API 24+); the example here uses `ConfigurationCompat.getLocales()` (`androidx.core`) because the compatibility page supports Android API 21 or later.
 - Source: https://github.com/JetBrains/kotlin-multiplatform-dev-docs/blob/0786b7cdaa9ce828bc12f6b630a1191ae05dd354/topics/compose/compose-resource-environment.md (pinned, fetched 2026-12-10)
 
 ## Related

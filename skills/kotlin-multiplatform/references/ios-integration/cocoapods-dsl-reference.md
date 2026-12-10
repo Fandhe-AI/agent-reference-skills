@@ -132,6 +132,7 @@ Targets (use `deploymentTarget` per target for the minimum version of the Pod li
 - When applied, CocoaPods adds both `debug` and `release` frameworks as output binaries for all targets.
 - The source points to `CocoapodsExtension.kt` in the Kotlin Gradle plugin repository for the full DSL syntax.
 - Distinct from apple-swift / apple-distribution: this is the Kotlin plugin's DSL, not CocoaPods' own Podspec syntax.
+- Source: https://github.com/JetBrains/kotlin-multiplatform-dev-docs/blob/0786b7cdaa9ce828bc12f6b630a1191ae05dd354/topics/development/multiplatform-cocoapods-dsl-reference.md (pinned, fetched 2026-12-10)
 
 ## Related
 

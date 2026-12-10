@@ -75,6 +75,8 @@ kotlin {
 }
 ```
 
+Adapted (not in the official docs): `reconfigureDependencies()` does not exist in Kotlin Gradle plugin 2.5.0, so the call is replaced with the no-argument `xcodeIntegration()`.
+
 Swift export (Beta):
 
 ```kotlin
@@ -92,9 +94,7 @@ kotlin {
             // Name of the module imported in Swift code
             moduleName = "Shared"
 
-            xcodeIntegration {
-                reconfigureDependencies()
-            }
+            xcodeIntegration()
         }
     }
 
@@ -153,7 +153,7 @@ Where the umbrella module can be located:
 - Versioning: use semantic versioning and treat Swift-visible API changes as part of the contract; binary compatibility validation checks the Kotlin ABI but not the generated Objective-C / Swift API. Objective-C has no packages, so same-named classes from different libraries are renamed by an algorithm that can change between Kotlin releases; agree on naming rules (for example a prefix per library) or use `@ObjCName`. Swift export (Beta) avoids the flattening by exposing each Kotlin module as a separate Swift module. Update one library per change; the umbrella module resolves a single version of shared dependencies and must be built with a Kotlin version that can read all libraries.
 - Multiple iOS apps: each app repository has its own umbrella module. Do not add several umbrella frameworks to one app; for several Swift modules or packages that use Kotlin code, connect a single umbrella framework and share it (see [spm-local-integration](./spm-local-integration.md)).
 - Develop against unpublished changes: `publishToMavenLocal` plus `mavenLocal()` and a local version in the catalog, or a composite build with `includeBuild()` in `settings.gradle.kts` (if the included project has the same group and name as the published library, Gradle builds it from source; the machine needs everything that build requires, for example the Android SDK for Android targets). Put these adjustments in a Gradle init script and pass it with `--init-script` only for the Debug configuration. CI: library repositories build, test, and publish; the iOS app repository builds the app as usual with no separate framework step.
-- Source inconsistency: the Swift export (Beta) block uses `xcodeIntegration { reconfigureDependencies() }`; in the Kotlin Gradle plugin at tag v2.5.0 (`ExportExtension.kt`), `export { swift { ... } }` and `xcodeIntegration { ... }` exist (annotated `@ExperimentalSwiftExportDsl`), but `SwiftExportXcodeIntegration` declares only `settings` and `configure(dependency, ...)` and no `reconfigureDependencies()` (checked 2026-12-10). The block is kept verbatim; verify it compiles before relying on it (`xcodeIntegration()` without arguments exists).
+- Source inconsistency: the official Swift export (Beta) block uses `xcodeIntegration { reconfigureDependencies() }`; in the Kotlin Gradle plugin at tag v2.5.0 (`ExportExtension.kt`), `SwiftExportXcodeIntegration` declares only `settings` and `configure(dependency, ...)` and no `reconfigureDependencies()`, while `xcodeIntegration()` without arguments exists (checked 2026-12-10). Adapted: the example above uses `xcodeIntegration()`.
 - Distinct from apple-swift / apple-distribution (Swift packages, App Store delivery): this page covers where the Kotlin framework is built, not Swift or Xcode distribution.
 - Source: https://github.com/JetBrains/kotlin-multiplatform-dev-docs/blob/0786b7cdaa9ce828bc12f6b630a1191ae05dd354/topics/development/multiplatform-ios-umbrella-module-placement.md (pinned, fetched 2026-12-10)
 
