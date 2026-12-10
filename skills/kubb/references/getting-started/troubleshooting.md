@@ -41,7 +41,7 @@ bun pm cache rm && bun install
 
 **症状:** `kubb generate` 実行時に設定ファイルが見つからないエラー
 
-**解決策:** Kubbが受け付ける設定ファイル名は以下のいずれか:
+**解決策:** Kubb は `--config` のファイル、無ければ作業フォルダーまたは親フォルダーの最初の `kubb.config.ts` またはその派生（`.kubbrc.ts` など）を読み込む（`.config/` と `configs/` も探索対象。公式 configuration の Config loading 節）。受け付ける拡張子の例:
 
 - `kubb.config.ts`
 - `kubb.config.js`
@@ -52,7 +52,7 @@ bun pm cache rm && bun install
 
 **症状:** OpenAPIファイルのパースエラー
 
-**解決策:** [Swagger Editor](https://editor.swagger.io/) でOpenAPI仕様を事前にバリデーションする。
+**解決策:** `kubb validate <input>` で検証する。問題の行・列（`at: openapi.yaml:8:9`）・原因・修正案・docs リンクが出る（[validate](../commands/validate.md)）。[Swagger Editor](https://editor.swagger.io/) も使える。
 
 ### モジュールエラー（ESM）
 
@@ -136,13 +136,13 @@ NODE_OPTIONS="--max-old-space-size=4096" npx kubb generate
 
 ## デバッグモード
 
-詳細なログを `.kubb` ディレクトリに出力する:
+詳細なログを `.kubb/kubb[-<name>]-<timestamp>.log` に出力する（`--debug` は v5 で削除され `--reporter file` に置き換わった）:
 
 ```bash
-kubb generate --debug
+kubb generate --reporter file
 ```
 
-このログファイルを使って問題を特定できる。
+このログファイルを使って問題を特定できる。`--reporter html` は閲覧用レポートを `.kubb/` に出す。AI エージェントや CI での失敗は、プレーン出力が問題ごとに `at:` / `why:` / `fix:` / `docs:` を表示する（[generate](../commands/generate.md)）。終了コード 1 は失敗、2 は未知のフラグ・引数の誤り。
 
 ## サポート
 
@@ -155,7 +155,9 @@ kubb generate --debug
 
 - The official troubleshooting page was removed in the 5.x docs. Diagnostics now carry `KUBB_*` codes with fixes; see [diagnostics.md](../reference/diagnostics.md)
 - Node.js requirement updated to 22.22+ (docs 5.x how-to/installation; 5.13.0 changelog #4426)
-- Source: https://kubb.dev/docs/5.x/how-to/installation （kubb@5.20.0 の docs/5.x/how-to/installation.md、取得日 2026-11-14）
+- Source: https://kubb.dev/docs/5.x/introduction/installation （kubb@5.40.0 の docs/5.x/introduction/installation.md、取得日 2026-12-10）
+- Migration (5.20 → 5.40): 5.40.0 の docs にも専用のトラブルシューティングページは無い。`kubb generate --debug` の節を `--reporter file` に直し、設定ファイル探索は公式 configuration の記述（`.kubbrc.ts` などの派生と `.config/` / `configs/`）に合わせた。`kubb validate` は問題の行・列を出す（5.32.0, #4896）。不正なフラグ・引数は終了コード 2（5.33.0, #4905）。
+- 公式未確認: 上の「プラグインが見つからない」節の `@kubb/plugin-oas` は 5.x に存在しない（上記 v5 の変更）ため、該当の `npm install --save-dev @kubb/plugin-oas` は 5.x では使わない。「パフォーマンス問題」節（`include` による絞り込み、`NODE_OPTIONS`）は旧版ページ由来で 5.40.0 の公式ページには記載が無い。
 - v5 changes that affect items above: `@kubb/plugin-oas` no longer exists (`defineConfig` supplies `adapterOas()`); `output.barrelType` is replaced by `barrel: { type, nested }`; `--debug` is replaced by `--reporter file` (see [migration-guide.md](../guides/migration-guide.md)). The `.kubb` debug-log guidance below is kept from the previous version
 
 ## Related

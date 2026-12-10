@@ -50,7 +50,9 @@ parserTsx({ extension: { '.tsx': '.js' } }) // parserTsx は独自の extension 
 - プラグイン依存を持たないスタンドアロンパーサー。`defineConfig` が既定で登録する
 - `extension` は import 文中の相対モジュール指定子の文字列だけを変更する。実際のディスク上のファイル名には影響しない
 - 同じ `extension` マップがプラグインが出力にコピーするランタイムテンプレート（`@kubb/plugin-fetch` の `.kubb/` ファイルなど）にも適用される。それらの最上位 `import` / `export … from` 文も同じ規則で書き換えられ、出力全体が 1 つの規約に従う
-- Source: https://kubb.dev/extensions/kubb-labs/parser-ts (packages/parser-ts/docs/{overview,options}.md of kubb@5.20.0, retrieved 2026-11-14)
+- Source: https://kubb.dev/extensions/kubb-labs/parser-ts (kubb@5.40.0 の packages/parser-ts/docs/{overview,options}.md、取得日 2026-12-10)
+- Migration (5.20 → 5.40): 公式 docs の `extension` の説明は 5.40 で整理されたが、オプション自体（`extension` のみ）と既定値 `{ '.ts': '' }` は変更なし。値ごとの出力は `{ '.ts': '' }` → `import './api'`（バンドラーまたは `moduleResolution: 'bundler'` で解決する場合）、`{ '.ts': '.js' }` → `import './api.js'`（ESM JavaScript にコンパイルする場合）、`{ '.ts': '.ts' }` → `import './api.ts'`（Node.js で `.ts` を直接実行、または `rewriteRelativeImportExtensions` でコンパイルする場合）。key が無い拡張子のファイルの指定子も拡張子が落ちる。拡張子の無い相対指定子はそのまま。`parserTsx` は自分の `extension` マップだけを読む
+- Migration (5.20 → 5.40): `Parser.inline` は関数 `(files) => InlineResult` 形式になり（`parserTs` が提供、`InlineLanguage` オブジェクト形式は deprecated で v6 で削除）、`Parser.find` が追加された（Kubb Studio が生成コードと spec を結ぶ。`parserTs` が提供）。5.20 以降の parser-ts の変更: 生成ファイルのインライン化が大きな spec で高速化（関数本体の解析が 5 回から 1 回、v5.29.5、#4870）、複数回使う型を 1 回だけ宣言し、自己参照する型もインライン化（v5.28.0、#4810）、インライン import が名前と衝突するときは別名（`Options as Options2`）を付与（`@kubb/ast`、v5.27.1、#4807）。`TsNode`（`print` に渡すコンパイラノードの型）は deprecated で、代わりに print 済みの文字列を渡す（`reference/deprecations.md`）
 - Migration (5.11 → 5.20): the 5.20 docs no longer say that `print` uses the official TypeScript printer, and bundler integrations now register `parserMd` as well (docs diff 5.11 → 5.20). Kubb dropped the TypeScript compiler dependency in 5.13.0: printing compiler nodes is deprecated and needs `typescript` installed (changelog v5.13.0)
 
 ## Related

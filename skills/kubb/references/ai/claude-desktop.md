@@ -30,9 +30,10 @@ Claude Desktop を完全に終了して再起動する。`Manage connectors` を
 ## Notes
 
 - 例のパスは自分のプロジェクトのパスに置き換える。Windows の JSON パスではバックスラッシュを `\\` とエスケープする
-- 本ページは**生成した** MCP サーバー（plugin-mcp の出力）の接続手順。Kubb 自体の組み込み MCP サーバー（`kubb mcp`）の設定は [mcp.md](./mcp.md) の Client configuration を参照
+- 本ページは**生成した** MCP サーバー（plugin-mcp の出力）の接続手順。Kubb 自体の組み込み MCP サーバー（`kubb mcp`）は 5.32.0 で削除済み（[mcp.md](./mcp.md)）。Claude から Kubb を操作するには [studio.md](./studio.md) の Studio コネクタを使う
+- Moved upstream (5.40.0): 5.40.0 の docs 5.x に `ai/claude-desktop.md` は無い。`ai.md` の表は「Claude Desktop with your API」の手順を拡張ドキュメントの `/extensions/kubb-labs/plugin-mcp/guides/server#claude-desktop`（本リポジトリの docs 5.x 外）に案内しており、本ページの内容が同じ手順かは未確認
 - Migration (5.11 → 5.20): the entry point is the generated `start.ts` under `src/gen/mcp/` (the 5.11.0 docs had a hand-written `server.ts` calling `startServer`). The changelog excerpt checked here does not record when plugin-mcp began generating `start.ts`.
-- Source: https://kubb.dev/docs/5.x/ai/claude-desktop （kubb@5.20.0 の docs/5.x/ai/claude-desktop.md、取得日 2026-11-14）
+- Source: https://kubb.dev/docs/5.x/ai/claude-desktop （kubb@5.20.0 の docs/5.x/ai/claude-desktop.md、取得日 2026-11-14。5.40.0 の docs には存在しない）
 
 ## Related
 

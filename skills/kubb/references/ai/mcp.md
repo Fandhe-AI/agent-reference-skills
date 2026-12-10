@@ -1,5 +1,7 @@
 # MCP サーバーのセットアップ
 
+> 削除済み: `kubb mcp` は Kubb 5.32.0 で削除された。以下は 5.20 時点の記録。現行の AI 連携は [studio.md](./studio.md) と [docs.md](./docs.md)。
+
 Kubb が同梱する MCP（Model Context Protocol）サーバー。任意の MCP 対応クライアントにコード生成ツール（`generate` / `validate` / `init`）を公開する。接続後はエディタや Agent がチャットから Kubb の生成・スキーマ検証・設定のスキャフォールドを実行できる（Kubb 5.20.0 / docs 5.x ai/mcp に準拠）。
 
 ## Signature / Usage
@@ -69,7 +71,8 @@ VS Code は `servers` キーを使う。ワークスペースの `.vscode/mcp.js
 
 ## Notes
 
-- Source: https://kubb.dev/docs/5.x/ai/mcp （kubb@5.20.0 の docs/5.x/ai/mcp.md、取得日 2026-11-14）
+- Removed upstream (5.32.0): the changelog v5.32.0 entry says "The `kubb mcp` command, the `@kubb/mcp` package, and the Kubb Claude Code plugin are removed. An agent with a shell runs the `kubb` CLI directly, and a client without one uses the Kubb Studio connector. To migrate, run `/plugin uninstall kubb`, remove the `kubb` entry from your MCP client config, and uninstall `@kubb/mcp`." (#4895). kubb@5.40.0 has no `docs/5.x/ai/mcp.md`. The npm package `@kubb/mcp` stops at 5.31.0 (per the requester's npm check; not verified against the registry here).
+- Source: https://kubb.dev/docs/5.x/ai/mcp （kubb@5.20.0 の docs/5.x/ai/mcp.md、取得日 2026-11-14。5.40.0 の docs には存在しない）
 - 組み込み MCP サーバーには Kubb v5 以降が必要
 - 本ページはエディタ / Agent から Kubb ツールを MCP 経由で利用する手順。OpenAPI 仕様から MCP サーバーを**生成する**場合は `@kubb/plugin-mcp` を使う（[plugin-mcp.md](../plugins/plugin-mcp.md)）
 - 既存の `helpers/mcp.md`（`@kubb/mcp` パッケージ）とは別物ではなく、同じ `kubb mcp` サーバーの単体パッケージ版。ここは docs 5.x のクライアント設定手順

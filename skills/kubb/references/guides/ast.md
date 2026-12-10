@@ -28,6 +28,8 @@ Plugin は OpenAPI を直接見ることはない。Adapter が生成したツ�
 
 ## Notes
 
+- Source: https://kubb.dev/docs/5.x/introduction/architecture#ast (kubb@5.40.0 の docs/5.x/introduction/architecture.md、取得日 2026-12-10)
+- Migration (5.20 → 5.40): the helper names listed in the Notes line below are the 5.20 names. Most of `ast.http` / `ast.auth` / `ast.server` were removed (v5.23.0, #4687; only `ast.http.isOperation` remains), the macro engine is `ast.macro.apply`, and the schema guards live under `ast.schema` (`ast.schema.narrow`, `ast.schema.is`). See [kit/ast](../kit/ast.md) for the 5.40 helper list and its Migration note.
 - The concept page was removed in the 5.x docs reorganization. AST content now lives in the Kit reference (`reference/kit/ast`; see [ast.md](../kit/ast.md)), which covers the schema node types (structural / scalar / special), `ast.factory` builders, the `transform` / `collect` (`collectSync`) visitors, guards (`narrowSchema`, `isHttpOperationNode`), ref and schema-graph helpers, macros (`defineMacro` / `composeMacros` / `applyMacros`), and `createPrinter`
 - The architecture overview of the AST moved to the `#ast` section of explanation/architecture ([architecture.md](./architecture.md))
 - `ast` namespace とその `factory` ノードビルダーは `kubb/kit` から import する。guard・macro・printer・visitor もすべて同じ namespace に属する。詳細は Kit API リファレンス（[kit-api.md](../reference/kit-api.md)）を参照

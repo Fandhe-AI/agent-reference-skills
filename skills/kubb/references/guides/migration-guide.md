@@ -2,13 +2,20 @@
 
 ## Upgrade from v4 to v5
 
-docs 5.x how-to/migration（"Upgrade from v4 to v5"）に準拠。Update packages, migrate the config, regenerate, and fix generated-code imports. Kubb v5 separates specification parsing, code generation, source printing, and storage.
+docs 5.x migrate/from-v4（"Upgrade from v4 to v5"）に準拠。Update packages, migrate the config, regenerate, and fix generated-code imports. Kubb v5 separates specification parsing, code generation, source printing, and storage.
 
 ### Before you start
 
 Use Node.js 22.22 or higher in development, CI, and Docker. Update `kubb` and the plugins you use to v5. Plugin package names remain unchanged, although their source now lives in kubb-labs/plugins.
 
 > Remove `@kubb/plugin-solid-query` and `@kubb/plugin-svelte-query`. They have no v5 replacement (last release 4.39.3). Replace `@kubb/plugin-oas` with the adapter and `pluginClient({ client })` with Axios or Fetch, as described below. Keep `@kubb/plugin-client` only when you use your own client module.
+
+| v4 package | v5 |
+| --- | --- |
+| `@kubb/plugin-oas` | Remove it. `kubb` includes the OpenAPI adapter. |
+| `@kubb/plugin-client` with `client: 'axios'` or `'fetch'` | `@kubb/plugin-axios` or `@kubb/plugin-fetch`. |
+| `@kubb/plugin-client` with your own client module | Keep it. |
+| `@kubb/plugin-solid-query`, `@kubb/plugin-svelte-query` | Remove them, with no replacement. |
 
 ### Defaults that changed
 
@@ -23,7 +30,7 @@ Use Node.js 22.22 or higher in development, CI, and Docker. Update `kubb` and th
 | OpenAPI `int64` mapping | `number` | `bigint` |
 | SWR mutation arguments | Trigger shape opt-in | Passed through `trigger()` |
 
-Set these options explicitly where your application relies on the old behavior.
+Set these options explicitly where your application relies on the old behavior. To keep the v4 behavior: `format: 'prettier'`, `lint: 'auto'`, `output.barrel: { type: 'named' }`, `group.name` (tag folder), `hooks: true`, `throwOnErrorDefault: false`, and `integerType: 'number'` on the adapter. SWR mutation arguments have no option.
 
 ### Migrate the config
 
@@ -35,7 +42,7 @@ Set these options explicitly where your application relies on the old behavior.
 | `hooks.done` | Use an `output.postGenerate` array of strings or `{ name, command }` objects. |
 | `output.override` | Remove it. Use a storage driver to control writes. |
 | `--debug` | `--reporter file`. |
-| `--log-level debug` | Use the supported log levels and reporters. |
+| `--log-level debug` | `--log-level verbose`, or a reporter. |
 
 The old input wrapper fails with `KUBB_LEGACY_INPUT`. The old hook failure code `KUBB_HOOK_FAILED` becomes `KUBB_POST_GENERATE_FAILED`. Remove `kubb:debug` hooks and `createDebugger`.
 
@@ -58,7 +65,7 @@ Move `dateType`, `integerType`, `unknownType`, `emptySchemaType`, `enumSuffix`, 
 
 - `serverIndex` and `serverVariables` become `server: { index, variables }`.
 - `discriminator: 'strict'` becomes `'preserve'` (the default). `'inherit'` becomes `'propagate'`.
-- `validate` still defaults to `true`.
+- `validate` is now `false` by default.
 - Set `integerType: 'number'` to retain the v4 `int64` mapping.
 
 #### Output layout
@@ -85,7 +92,7 @@ Tag folders no longer add `Controller` (or `Requests` for Cypress/MCP). To retai
 | `transformers.name` | `resolver.name`. Call the exported preset to keep default casing. |
 | `transformers.schema` | `macros`. |
 | `mapper` | Schema macros or a `printer.nodes` override. |
-| `generators` | A custom plugin. |
+| `generators` | A custom plugin with templates. |
 | `paramsType`, `pathParamsType`, `paramsCasing` | One grouped `{ body, path, query, headers }` object, with names from the spec. For camelCase path params, set `pathParamsCasing: 'camelcase'` on the adapter (adapter-oas options). |
 
 Required parameters make their group required. Unused groups are typed `never`. Update positional call sites:
@@ -135,11 +142,11 @@ Upgrade `zod` to v4 and remove `version`.
 
 ### React Query (`@kubb/plugin-react-query`)
 
-Register a client plugin: Axios, Fetch, or `@kubb/plugin-client`. `client` is now `'axios' | 'fetch' | 'client'`, auto-detected when exactly one client plugin is registered. Move `baseURL` and validation to that client. Remove the query plugin's `parser`.
+Register a client plugin: Axios, Fetch, or `@kubb/plugin-client`. `client` is now `'axios' \| 'fetch' \| 'ky' \| 'client'`, auto-detected when exactly one client plugin is registered. Move `baseURL` and validation to that client. Remove the query plugin's `parser`.
 
 Set `hooks: true` to keep `use*` hooks. The default `false` still emits keys and option factories.
 
-Queries and mutations use grouped `*Options`. The trailing client config excludes `path`, `query`, `body`, `headers`, and `url`. `TData` now contains only 2xx responses. Errors use `TError`. Remove imports of `*MutationKey` type aliases and use the runtime key helper.
+Queries and mutations use grouped `*Options`. The trailing client config excludes `path`, `query`, `body`, `headers`, `cookies`, `url`, and `throwOnError`. `TData` now contains only 2xx responses. Errors use `TError`. Remove imports of `*MutationKey` type aliases and use the runtime key helper.
 
 The generated auto `enabled` guard is removed. Set TanStack Query's `enabled` or `skipToken` when deferring a request. Suspense hooks always run.
 
@@ -253,5 +260,7 @@ v3 の最小要件は Node.js 20（v18 サポート廃止）。
 
 ## Notes
 
-- Source: https://kubb.dev/docs/5.x/how-to/migration (docs/5.x/how-to/migration.md of kubb@5.20.0, retrieved 2026-11-14)
+- Source: https://kubb.dev/docs/5.x/migrate/from-v4 (kubb@5.40.0 の docs/5.x/migrate/from-v4.md、取得日 2026-12-10)
+- Migration (5.20 → 5.40): the page moved from `how-to/migration` to `migrate/from-v4`. It adds the v4 → v5 package table, a "Keep v4 behavior with" column in "Defaults that changed", a side-by-side v4 / v5 config example, a v4 / v5 pair for the client call (`getPet(1)` → `getPet({ path: { petId: 1 } })`), and a "Less common changes" table. `adapterOas` `validate` is now `false` by default (v5.29.3, #4856) where 5.20 said it "still defaults to `true`"; `--log-level debug` maps to `--log-level verbose`; the React Query `client` union adds `'ky'`; the trailing client config excludes `cookies` and `throwOnError`; `generators` is replaced by a custom plugin with templates. The 5.40 verify step names `SchemaType` for renamed Zod type imports, while the Zod table above shows `PetSchema` → `PetSchemaType`.
+- 公式の migrate/ 配下の他ページは [migrate-from-hey-api.md](./migrate-from-hey-api.md)・[migrate-from-openapi-typescript.md](./migrate-from-openapi-typescript.md)・[migrate-from-orval.md](./migrate-from-orval.md) を参照
 - Migration (5.11 → 5.20): the v4 → v5 guide now requires Node.js 22.22 or higher (changelog v5.13.0 "Require Node.js 22.22+"), uses `throwOnErrorDefault: true` for the client error-handling default, and maps `dataReturnType` to `returnType`; `@kubb/plugin-client` stays for projects that use their own client module (`pluginClient({ importPath })`) and the query plugins accept `client: 'client'` (docs diff 5.11 → 5.20)

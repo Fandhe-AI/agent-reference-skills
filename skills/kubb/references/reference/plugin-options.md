@@ -24,10 +24,10 @@ pluginTs({
 | `output.path` | `string` | plugin ごと | 出力フォルダ（global の `output.path` 基準）。`output` 設定時は必須。単一ファイルは拡張子付き名（`'types.ts'`） |
 | `output.mode` | `'directory' \| 'file'` | `output.path` に拡張子があれば `'file'`、なければ `'directory'` | ファイルへの集約方法 |
 | `output.barrel` | `{ type: 'all' \| 'named', nested?: boolean, namespace?: boolean } \| false` | plugin 既定の `{ type: 'named' }`、`barrel` なしで独自 `output` を渡すと `false` | `index.ts` の re-export 方式 |
-| `output.banner` | `string \| ((meta: BannerMeta) => string)` | — | 各生成ファイルの先頭テキスト |
+| `output.banner` | `string \| ((meta: BannerMeta) => string)` | root の `output.defaultBanner` | 各生成ファイルの先頭テキスト（ライセンスヘッダーや `'use server'` など）。文字列は barrel を含む全ファイルに付く。関数はファイルごとに実行し、バナーなしなら `''` を返す |
 | `output.footer` | `string \| ((meta: BannerMeta) => string)` | — | 各生成ファイルの末尾テキスト |
 | `group` | `{ type: 'tag' \| 'path', name?: (context: { group: string }) => string }` | グルーピングなし | `{output.path}/{groupName}/` のサブフォルダに分割 |
-| `group.type` | `'tag' \| 'path'` | — (`group` 設定時は必須) | `'tag'` は operation の最初のタグ、`'path'` は URL の最初のセグメント。タグなしは `default` グループ |
+| `group.type` | `'tag' \| 'path'` | — (`group` 設定時は必須) | `'tag'` は operation の最初のタグ、`'path'` は URL の最初のセグメント（`/pet/{petId}` なら `pet`）。タグなしは `default` グループ。OpenAPI 3.2 の `parent` タグは下記 Group folders |
 | `group.name` | `(context: { group: string }) => string` | `'tag'` は camelCase 化（`pet store` → `petStore`）、`'path'` は生のセグメント | グループキーをサブフォルダ名（と集約ファイルの接尾辞）に変換。指定すれば常に優先 |
 | `include` | `Array<Include>` | 全て生成 | 少なくとも 1 件に一致する operation / schema のみ生成 |
 | `exclude` | `Array<Exclude>` | `[]` | 一致するものをスキップ。`include` と両方一致なら `exclude` 優先 |
@@ -88,7 +88,18 @@ pluginTs({
 
 ### include / exclude
 
-各エントリは `tag` / `operationId` / `path` / `method` / `contentType` / `schemaName` を `pattern`（string または `RegExp`）で絞る。string は `new RegExp(pattern)` でコンパイルされ完全一致ではない（`'pet'` は `'petType'` / `'superpet'` にも一致。完全一致は `'^pet$'`）。`type: 'method'` は大文字・小文字どちらでも書け、Kubb は両形に対して照合する（`'GET'` / `'get'` / `/GET/` / `/get/` はいずれも GET operation に一致）。`extension` エントリは source operation の vendor extension（`x-*` キー、任意の `value` は厳密等価）で operation を選ぶ。schema には適用されない。
+各エントリは `tag` / `operationId` / `path` / `method` / `contentType` / `schemaName` を `pattern`（string または `RegExp`）で絞る。string は `new RegExp(pattern)` でコンパイルされ完全一致ではない（`'pet'` は `'petType'` / `'superpet'` にも一致。完全一致は `'^pet$'`）。`type: 'method'` は大文字・小文字どちらでも書け、Kubb は両形に対して照合する（`'GET'` / `'get'` / `/GET/` / `/get/` はいずれも GET operation に一致）。`extension` エントリは source operation の vendor extension（`x-*` キー、任意の `value` は厳密等価）で operation を選ぶ。schema には適用されない。不正な正規表現（`'('` など）は生成前に `KUBB_INVALID_PLUGIN_OPTIONS` で失敗する。`include` / `exclude` / `override` のエントリは同じ形（`type` と通常は `pattern`）で、`schemaName` 以外の type はすべて operation に一致する。`path` は `/pet/{petId}` のような完全な URL path、`contentType` は各 request body の content type、`schemaName` は `#/components/schemas` の名前に対して照合する。
+
+優先順位: operation / schema がまず `exclude` に一致すればスキップ、次に `include` が設定されていて一致しなければスキップ、次に `override` が一致すれば plugin オプションに最初の一致をマージ、いずれでもなければ plugin オプションのまま。
+
+`schemaName` と operation のエントリを混ぜた場合、schema は次の規則に従う:
+
+- `schemaName` エントリのみが schema を名前で絞る
+- `include` の `schemaName` エントリは、一致した schema が直接・間接に参照する schema も残す（生成する import を解決するため）。外したい schema は `exclude` に追加する
+- `exclude` の `schemaName` エントリは、除外した schema からのみ参照される schema も落とす。残る schema や operation が使う schema は残る
+- `override` の `schemaName` エントリは、一致した schema が参照する schema にも適用される（それ自身が `override` エントリに一致する場合を除く）
+- operation エントリのみで `schemaName` エントリがない `include` は、それらの operation が直接・間接に使う schema のみ残す
+- `schemaName` エントリのみの `include` は operation を生成しない
 
 ```typescript
 export type Include =
@@ -157,12 +168,12 @@ pluginTs({
 
 ```typescript
 type ResolverPatch = {
-  name?(name: string): string
+  name?(name: string): string // the identifier for a name
   file?: {
-    baseName?(params: { name: string; extname: string }): string
-    path?(params: { baseName: string; output: Output }): string
+    baseName?(params: { name: string; extname: string }): string // the file name, extension included
+    path?(params: { baseName: string; output: Output }): string // the full path, which skips output.path and group
   }
-  imports?(options: ResolveImportsOptions): Array<ImportNode>
+  imports?(options: ResolveImportsOptions): Array<ImportNode> // the imports for the $ref schemas a node uses
 }
 ```
 
@@ -170,8 +181,7 @@ type ResolverPatch = {
 pluginTs({
   resolver: {
     name(name) {
-      // the default camelCases, so `Pet` becomes `petModel`
-      return `${this.default.name(name)}Model`
+      return `${this.default.name(name)}Model` // Pet becomes petModel
     },
   },
 })
@@ -180,6 +190,8 @@ pluginTs({
 ### macros
 
 各 macro のコールバック（`schema` / `operation` 等）はノードとコンテキストを受け取り、置換ノードか、そのままにする `undefined` を返す。macro は順に実行され後続は先行の出力を見る。client plugin（`@kubb/plugin-fetch` / `@kubb/plugin-axios` / `@kubb/plugin-client`）は組み込み macro を先に、ユーザー macro を後に実行する。組み込み `macroDedupeUnion` / `macroDiscriminatorEnum` / `macroEnumName` は `kubb/kit` から export される。
+
+macro は `include` / `exclude` / `override` の照合より前に実行されるため、フィルターは書き換え後のノードを見る。下の例の `include` は、タグなしだった operation とそれらが使う schema を残す。
 
 ```typescript
 import { defineMacro } from 'kubb/kit'
@@ -192,7 +204,7 @@ const macroUntagged = defineMacro({
   },
 })
 
-pluginTs({ macros: [macroUntagged] })
+pluginTs({ macros: [macroUntagged], include: [{ type: 'tag', pattern: '^untagged$' }] })
 ```
 
 ## Notes
@@ -201,11 +213,23 @@ pluginTs({ macros: [macroUntagged] })
 - `output` を自前で渡すときは `barrel` も再指定する。省略すると `config.output.barrel` にフォールバックする
 - `group` はディレクトリ出力が前提。`output.mode: 'file'` との併用は `KUBB_INVALID_PLUGIN_OPTIONS` でビルド停止
 - client plugin（`@kubb/plugin-fetch` / `@kubb/plugin-axios` / `@kubb/plugin-client`）が operation を `exclude` すると、それを土台とする plugin（`@kubb/plugin-react-query` / `@kubb/plugin-vue-query` / `@kubb/plugin-swr` / `@kubb/plugin-mcp`）も同じ operation をスキップする。`returnType` / `output` / `group` の `override` も同様に追従する
-- Source: https://kubb.dev/docs/5.x/reference/plugin-options (docs/5.x/reference/plugin-options.md of kubb@5.20.0, retrieved 2026-11-14)
+- Source: https://kubb.dev/docs/5.x/reference/plugin-options （kubb@5.40.0 の docs/5.x/reference/plugin-options.md、取得日 2026-12-10）
+- Migration (5.20 → 5.40): 操作ベースの `include` は macro の後に実行され、macro でタグを付け替えた operation の schema が残る（5.29.0, #4833）。不正な `include` / `exclude` / `override` のフィルターは `KUBB_INVALID_PLUGIN_OPTIONS` で失敗（5.29.0, #4832）。sticky な `RegExp`（`/pets/y` など）が毎回一致する（5.32.0, #4867）。`schemaName` を含むフィルターの規則・Group folders・`output.banner` の既定値の記述は docs diff 5.20 → 5.40 による（changelog に個別記録なし）。`resolver` / `defineMacro` などは `kubb/kit` から import する（`@kubb/core` の旧 export は非推奨、[deprecations](./deprecations.md)）
 - Migration (5.11 → 5.20): `macroSimplifyUnion` was renamed to `macroDedupeUnion` in 5.16.0 and the old name stays as a deprecated alias until the next major (changelog v5.16.0 / v5.16.1); `macroRenameSchema` was removed from `kubb/kit` in 5.15.2 (copy its source from the macros guide); `ast.defineMacro` is deprecated in 5.18.6 in favor of `defineMacro` from `kubb/kit` (changelog v5.18.6); `output.barrel.namespace` was added in 5.15.0 (changelog v5.15.0)
+
+### Group folders
+
+`group` 指定時は resolver の `groupDir(group, value)` が各ファイルのフォルダーを決める（built-in members は公式 `reference/kit/resolvers`）。
+
+| Group | Folder |
+|-------|--------|
+| カスタム `group.name` | `group.name` の戻り値。`type` より優先 |
+| `type: 'tag'` | camelCase 化したタグ。OpenAPI 3.2 の `parent` タグのフォルダーの中（例 `animals/cats/`） |
+| `type: 'path'` | 最初の path セグメント |
 
 ## Related
 
 - [configuration](./configuration.md)
 - [diagnostics](./diagnostics.md)
 - [kit-api](./kit-api.md)
+- [deprecations](./deprecations.md)

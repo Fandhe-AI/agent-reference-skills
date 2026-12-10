@@ -6,7 +6,17 @@
 import { type Pet, petStatusEnum } from './petStore.openapi.yaml'
 ```
 
-`openapi-import` is a [TypeScript content mapper](https://github.com/microsoft/typescript-go/pull/4712), so `tsc` and your editor type-check the plugin output in place of the spec. Go to definition, hover, and rename jump between the generated types and the keys in the spec.
+As a [TypeScript content mapper](https://github.com/microsoft/typescript-go/pull/4712), it lets `tsc` and your editor type-check the plugin output in place of the spec. Go to definition, hover, and rename jump between the types and the spec keys. Your bundler supplies the values at run time:
+
+```mermaid
+flowchart LR
+  spec[petStore.openapi.yaml] --> mapper[openapi-import]
+  spec --> plugin[unplugin-kubb]
+  config[kubb.config.ts]:::core --> mapper
+  config --> plugin
+  mapper --> types[Types in tsc and editor]
+  plugin --> values[Values at run time]
+```
 
 > [!WARNING]
 > `openapi-import` is experimental. It needs TypeScript 7.1.0-beta or later with `--runExternalCode`.
@@ -62,15 +72,15 @@ node node_modules/typescript/bin/tsc --noEmit --runExternalCode
 
 :::
 
-With npm, a bare `tsc` runs TypeScript 6, so call the binary from `typescript`.
-
-VS Code only passes `--runExternalCode` in trusted workspaces.
+With npm, a bare `tsc` runs TypeScript 6, so call the binary from `typescript`. VS Code passes `--runExternalCode` only in trusted workspaces.
 
 ::
 
+The [`openapi-import` README](https://github.com/kubb-labs/openapi-import#what-you-can-import) lists which type each schema and operation becomes.
+
 ### Choose the plugins
 
-Add a `kubb.config.ts` to set plugin options or to run other plugins, and install each plugin it imports:
+Without a `kubb.config.ts`, only `@kubb/plugin-ts` runs. To set plugin options or run other plugins, add a config and install each plugin it imports:
 
 ```shell [Terminal]
 pnpm add -D @kubb/plugin-ts
@@ -86,11 +96,12 @@ export default defineConfig({
 })
 ```
 
-Add `./kubb.config.ts` to `include` in `tsconfig.json`. The mapper finds the config like the CLI does and reloads it when it changes. With several configs, a spec uses the one whose `input` matches it.
+- Put the config next to `tsconfig.json` or in a parent folder, and add its relative path to `include`, such as `./kubb.config.ts` or `../kubb.config.ts`. The mapper reloads the config when it changes.
+- With several configs, a spec uses the one whose `input` is that spec, or else the first config without an `input`.
 
 ### Load the spec at run time
 
-TypeScript does not emit the spec to JavaScript, so values such as `petStatusEnum` need a bundler. Add `kubb()` from any [build tool integration](./overview.md) without a `config` option, so it reads the same `kubb.config.ts` as `tsc`:
+TypeScript does not emit the spec as JavaScript, so values such as `petStatusEnum` need a bundler. Add `kubb()` from any [build tool](./overview.md) without a `config` option, so it reads the same `kubb.config.ts` as `tsc`:
 
 ```ts [vite.config.ts]
 import kubb from 'kubb/vite'
@@ -101,7 +112,7 @@ export default defineConfig({
 })
 ```
 
-The types and the values then come from the same import:
+The types and values then come from one import:
 
 ```ts [src/pets.ts]
 import { type GetPetByIdPath, type GetPetByIdResponse, petStatusEnum } from '../petStore.openapi.yaml'
@@ -114,7 +125,8 @@ export async function getAvailablePet({ petId }: GetPetByIdPath): Promise<GetPet
 }
 ```
 
-A config with an `input` also writes the generated files at build time. Leave `input` out to import specs only. The bundler reads `kubb.config.ts` once, so restart it after you change the config.
+- A config with an `input` also writes the generated files at build time. Leave `input` out to import specs only.
+- The bundler reads `kubb.config.ts` once, so restart it after a config change.
 
 ### Limits
 
@@ -122,10 +134,11 @@ A config with an `input` also writes the generated files at build time. Leave `i
 - Files that `kubb.config.ts` imports are not watched. Restart the TypeScript server after you change them.
 - A changed spec runs a full Kubb build: about 0.4 s for a 10 KB spec and 2.6 s for a 1.4 MB spec.
 
+The [README](https://github.com/kubb-labs/openapi-import#limits) lists the editor and `$ref` limits, and [`examples/pet-store`](https://github.com/kubb-labs/openapi-import/tree/main/examples/pet-store) is a working setup.
+
 ### See also
 
 - [Build tool integrations](./overview.md)
-- [Vite integration](https://kubb.dev/docs/5.x/integrations/vite)
 - [Configuration reference](../reference/configuration.md)
 - [`openapi-import` on GitHub](https://github.com/kubb-labs/openapi-import), with a working pet-store example
 
@@ -133,7 +146,8 @@ A config with an `input` also writes the generated files at build time. Leave `i
 
 - Relation: this is the TypeScript-side type-check integration. For `*.openapi.yaml` imports through bundler integrations (`unplugin-kubb`, `kubb/vite`, ...) see the "Import a spec" section of [overview](./overview.md) and `helpers/unplugin.md`. The bundler covers runtime values; `openapi-import` covers types for `tsc` and the editor
 - Migration (5.11 → 5.20): the `*.openapi.yaml` import via `kubb()` without a `config` option was added in 5.12.6 (unplugin-kubb, #4402), and `root` defaults to the folder of `kubb.config.ts` with a `*.openapi.yaml` import using only a config whose `input` is that spec in 5.12.7 (#4409). The `openapi-import` page itself is new in the 5.20.0 docs
-- Source: https://kubb.dev/docs/5.x/integrations/openapi-import (kubb@5.20.0, docs/5.x/integrations/openapi-import.md, retrieved 2026-11-14)
+- Source: https://kubb.dev/docs/5.x/integrations/openapi-import (kubb@5.40.0, docs/5.x/integrations/openapi-import.md, retrieved 2026-12-10)
+- Migration (5.20 → 5.40): the official page adds the flow diagram, the sentence that only `@kubb/plugin-ts` runs without a `kubb.config.ts`, the config placement rule (next to `tsconfig.json` or in a parent folder), and the selection rule for several configs (the config whose `input` is that spec, or else the first config without an `input`); the page's steps and examples are otherwise unchanged (docs diff 5.20 → 5.40, changelog 未記載). The 5.20 text said a spec uses "the one whose `input` matches it" and that the mapper "finds the config like the CLI does"; both were replaced by the 5.40.0 wording. The 5.40.0 page links "Build tools" to `/docs/5.x/integrations/build-tools` (not in this category) instead of the Vite page
 
 ## Related
 

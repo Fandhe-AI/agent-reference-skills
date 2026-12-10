@@ -36,8 +36,9 @@ kubb-labs/plugin-zod  @kubb/plugin-zod           5.4.4      5.4.4     no
 - 対象は、カレントディレクトリの `package.json` の `dependencies` / `devDependencies` にあるパッケージのうち、有効な `kubb-extension.json` を同梱するか registry に載っているもの。
 - `kubb` に同梱される extension（`@kubb/adapter-oas`、`@kubb/plugin-barrel` 等）は `package.json` に直接記載されている場合のみ表示される。
 - registry が読めない場合は `Showing installed extensions only: <reason>` を表示し、manifest を同梱するパッケージのみ一覧する。何も見つからなければ `No installed extensions found.`
-- 終了コード 1: `KUBB_REGISTRY` が `http://` / `https://` URL でない場合。registry に到達できなくてもコマンドは失敗しない。
-- Source: https://kubb.dev/docs/5.x/reference/commands/list （kubb@5.20.0 の docs/5.x/reference/commands/list.md、取得日 2026-11-14）
+- 終了コード 1: `KUBB_REGISTRY` が `https://` URL、または `localhost` / `127.0.0.1` / `[::1]` の `http://` URL でない場合。終了コード 2: 未知のフラグ。registry に到達できなくてもコマンドは失敗しない（終了コード 0）。
+- Migration (5.20 → 5.40): 5.20.0 から本ページの動作に変更は確認できなかった（changelog に `kubb list` の項目なし）。`KUBB_REGISTRY` の `http://` が loopback のみに限られる点と終了コード 2 は 5.40.0 の docs の記述。
+- Source: https://kubb.dev/docs/5.x/reference/commands/list （kubb@5.40.0 の docs/5.x/reference/commands/list.md、取得日 2026-12-10）
 
 ## Related
 

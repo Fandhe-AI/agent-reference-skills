@@ -1,5 +1,7 @@
 # @kubb/mcp
 
+> 削除済み: `@kubb/mcp` パッケージと `kubb mcp` コマンドは Kubb 5.32.0 で削除された。以下は 5.20 時点の記録。
+
 Kubb のコード生成機能を AI アシスタント（Claude、Cursor 等）に公開する MCP（Model Context Protocol）サーバー（Kubb 5.20.0 の `packages/mcp/README.md` と docs 5.x reference/commands/mcp に準拠）。
 
 サーバーは 3 つのツールを持つ。`generate` は `kubb.config.ts` から完全なビルドを実行し、成功時にビルドイベントを、失敗時に診断を返す。`validate` は OpenAPI 仕様を検証し、`init` は `kubb.config.ts` を作成する。
@@ -102,7 +104,9 @@ export default defineConfig({
 
 - パッケージは `kubb`（旧 `@kubb/cli` ではない）。README の例は `import { defineConfig } from 'kubb'` と `adapter: adapterOas()` を使うが、docs 5.x では `kubb/config` から import し adapter は既定で供給される
 - 旧版ページにあった `@kubb/plugin-mcp` の `startServer` API の記述は、5.20.0 の `@kubb/mcp` README に記載がない（`@kubb/plugin-mcp` が生成する `server.ts` が `startServer()` を export する。plugin-mcp.md 参照）
-- Source: https://kubb.dev/docs/5.x/reference/commands/mcp （kubb@5.20.0 の docs/5.x/reference/commands/mcp.md と `packages/mcp/README.md`、取得日 2026-11-14）
+- Removed upstream (5.32.0): changelog v5.32.0（Dec 5, 2026）の @kubb/cli Features に "The `kubb mcp` command, the `@kubb/mcp` package, and the Kubb Claude Code plugin are removed. An agent with a shell runs the `kubb` CLI directly, and a client without one uses the [Kubb Studio connector](/docs/5.x/ai/studio). To migrate, run `/plugin uninstall kubb`, remove the `kubb` entry from your MCP client config, and uninstall `@kubb/mcp`." とある（#4895）。5.40.0 の docs 5.x に `reference/commands/mcp.md` は無い。移行先は [ai/studio](../ai/studio.md) の Studio コネクタ、またはシェルでの `kubb` CLI 直接実行。
+- npm の `@kubb/mcp` は 5.31.0 で止まっており、5.40.0 に追従していない（依頼元の npm 調査による。npm レジストリは直接確認していない）。5.28.0 で全ツールが `kubb_` 接頭辞付き（`kubb_generate` など）に変わった（#4808、Breaking）が、本ページのツール名は 5.20 時点の旧名のまま。5.31.0 までの `@kubb/mcp` の変更は changelog の `### @kubb/mcp` 節を参照。
+- Source: https://kubb.dev/docs/5.x/reference/commands/mcp （kubb@5.20.0 の docs/5.x/reference/commands/mcp.md と `packages/mcp/README.md`、取得日 2026-11-14。5.40.0 の docs には存在しない）
 - 旧版の `logLevel` 値 `error` / `warn` / `debug` は 5.20.0 の README・docs に記載がない
 
 ## Related

@@ -35,7 +35,19 @@ npx kubb init
 | `--plugins` | | 追加するプラグインの registry id のカンマ区切り（`kubb add` と同じ id、例: `plugin-ts,plugin-zod`。`ts,zod` のような短縮名も可）。プラグイン選択プロンプトをバイパス。registry に無い id は `kubb init` を停止させる |
 | `--dry-run` | `false` | パッケージのインストール・ファイル書き込み・最初の生成を行わずウィザードをプレビュー |
 
-各フラグは自分のプロンプトだけをスキップし、`--yes` と組み合わせられる。3 つの値フラグ（`--input` / `--output` / `--plugins`）をすべて渡せば選択プロンプトと確認表示をスキップする。`kubb.config.ts` が既にある場合、`--yes` を渡さない限り上書き前に確認する。
+各フラグは自分のプロンプトだけをスキップし、`--yes` と組み合わせられる。3 つの値フラグ（`--input` / `--output` / `--plugins`）をすべて渡せば選択プロンプトと確認表示もスキップする。`--yes` は既存の `kubb.config.ts` を上書きする。`--yes` なしでは上書き前に確認する。
+
+### Runtime libraries
+
+確認表示には `kubb.config.ts`・インストールするパッケージに加え、plugin が `runtimeDependencies` に宣言しプロジェクトに無いランタイムライブラリ（`plugin-zod` の `zod` など）も出る。`kubb` と各 plugin のインストール後、それらを通常の dependency としてインストールする。詳細は [add](./add.md) の Runtime libraries を参照。
+
+### Exit codes
+
+| Code | When |
+| --- | --- |
+| `0` | セットアップ完了、またはプロンプトのキャンセル |
+| `1` | 最初の生成またはランタイムライブラリのインストールが失敗（セットアップは残る）。または plugin の依存不足（`--yes` / 3 つの値フラグ時）、`--plugins` の id が registry に無い、registry が読めない、インストール失敗 |
+| `2` | 未知のフラグまたは不正な値 |
 
 ## Examples
 
@@ -49,6 +61,7 @@ npx kubb init --yes --input ./openapi.yaml --plugins ts,zod --output src/api
 
 ```text
 ✓ Installed kubb @kubb/plugin-ts @kubb/plugin-zod with npm
+✓ Installed zod with npm
 ✓ Wrote kubb.config.ts
 ✓ Generated 84 files in src/api
 Kubb is set up. Run npm run generate after changing the spec.
@@ -56,8 +69,8 @@ Kubb is set up. Run npm run generate after changing the spec.
 
 ## Notes
 
-- Source: https://kubb.dev/docs/5.x/reference/commands/init （kubb@5.20.0 の docs/5.x/reference/commands/init.md、取得日 2026-11-14）
-- `--dry-run` は旧 `helpers/cli.md` のオプション表には無い。
+- Source: https://kubb.dev/docs/5.x/reference/commands/init （kubb@5.40.0 の docs/5.x/reference/commands/init.md、取得日 2026-12-10）
+- Migration (5.20 → 5.40): `kubb init` が plugin の `runtimeDependencies` をインストールする（5.33.0, #4902）。`kubb.config.ts` に書くパスをエスケープし、`'` や Windows パスで壊れないようにした（5.26.0, #4762）。
 - Migration (5.11 → 5.20): terminal output was reworked with previews for `kubb init` (5.11.5 changelog, @kubb/cli, #4355). The spec detection, config review, `generate` script and first generation described above are from the 5.20.0 docs; the changelog excerpt checked here does not record when they were introduced. `kubb init` edits `kubb.config.ts` without `@kubb/studio` (5.13.1, #4433).
 
 ## Related

@@ -124,7 +124,10 @@ KUBB_REGISTRY=https://registry.example.com kubb add acme/plugin-graphql
 - `KUBB_REGISTRY` は `http://` または `https://` で始まる必要があり、末尾スラッシュは除去される。独自 index は `version: 1` を設定し、未知 id の detail ドキュメントに 404 を返す。kubb.dev と Studio は常に kubb.dev の registry を読むため、private registry は CLI の install 先のみ変え、kubb.dev や Studio の掲載は変えない
 - index は CLI が読む唯一のドキュメントで、Kubb Studio もプラグイン一覧のために読む。detail ドキュメントは kubb.dev が extension ページの生成に使い、CLI は読まない
 - タイムスタンプは UTC・秒単位（例 `2026-10-12T20:00:00Z`）
-- Source: https://kubb.dev/docs/5.x/reference/registry (docs/5.x/reference/registry.md of kubb@5.20.0, retrieved 2026-11-14)
+- Source: https://kubb.dev/docs/5.x/reference/registry (docs/5.x/reference/registry.md of kubb@5.20.0, retrieved 2026-11-14)。本ページは再取得していない（5.40.0 の docs に対応ファイルが無い）
+- Removed upstream (5.20 → 5.40): `docs/5.x/reference/registry.md` は kubb@5.40.0 の docs に存在しない。changelog（v5.34.0 まで）に削除や移動の記録は無く、移動先も公式未確認。上のプロトコル記述は 5.20.0 時点のまま残している。型 `RegistryEntry` / `RegistryIndex` / `RegistryDetail` / `RegistryGuide` と `isRegistryEntry` は `@kubb/core` 5.40.0 の型定義に今も export されている
+- Source inconsistency: 上の `KUBB_REGISTRY` の記述（`http://` または `https://`）に対し、5.40.0 の `reference/commands/index.md`（https://kubb.dev/docs/5.x/reference/commands/ 、取得日 2026-12-10）は `https://` を使い、`http://` は `localhost` / `127.0.0.1` / `[::1]` のみとし、既定は `https://kubb.dev/registry` と述べる。違反は `KUBB_INSECURE_URL`、registry の取得失敗は `KUBB_REGISTRY_FAILED`（[diagnostics](./diagnostics.md)）。5.40.0 の規則が優先と考えられるが、registry ページ自体の更新は未確認
+- Migration (5.20 → 5.40): `kubb search`（registry を検索するコマンド）が 5.34.0 で追加された（#4912）
 - Migration (5.11 → 5.20): the CLI now reads only `index.json` and no longer requires a detail document's `id` to match; `kubb add` reports `No extension named <id>` instead of `"<id>" is not in the registry at <registry>.` (docs diff 5.11 → 5.20)
 
 ## Related
@@ -134,3 +137,4 @@ KUBB_REGISTRY=https://registry.example.com kubb add acme/plugin-graphql
 - [add](../commands/add.md)
 - [update](../commands/update.md)
 - [list](../commands/list.md)
+- [diagnostics](./diagnostics.md)
