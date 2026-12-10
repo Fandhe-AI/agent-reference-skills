@@ -1347,9 +1347,9 @@ SYNOPSIS
 | `gcloud monitoring uptime update` | `--service-agent-auth=SERVICE_AGENT_AUTH` | FLAGS | The type of authentication to use for the HTTP request. |
 | `gcloud monitoring uptime update` | `--username=USERNAME` | FLAGS | The username to use when authenticating with the HTTP server. |
 | `gcloud monitoring uptime update` | `--validate-ssl=VALIDATE_SSL` | FLAGS | Whether to include SSL certificate validation as a part of the uptime check, defaults to false. |
-| `gcloud monitoring uptime update` | `--add-status-classes=[status-class,...]` | FLAGS | The list of HTTP status classes to add to the uptime check. status-class must be one of: |
+| `gcloud monitoring uptime update` | `--add-status-classes=[status-class,...]` | FLAGS | The list of HTTP status classes to add to the uptime check. |
 | `gcloud monitoring uptime update` | `--clear-status-classes=CLEAR_STATUS_CLASSES` | FLAGS | Clear all HTTP status classes on the uptime check. |
-| `gcloud monitoring uptime update` | `--remove-status-classes=[status-class,...]` | FLAGS | The list of HTTP status classes to remove from the uptime check. status-class must be one of: |
+| `gcloud monitoring uptime update` | `--remove-status-classes=[status-class,...]` | FLAGS | The list of HTTP status classes to remove from the uptime check. |
 | `gcloud monitoring uptime update` | `--set-status-classes=[status-class,...]` | FLAGS | List of HTTP status classes. |
 | `gcloud monitoring uptime update` | `--add-status-codes=[status-code,...]` | FLAGS | The list of HTTP status codes to add to the uptime check. |
 | `gcloud monitoring uptime update` | `--clear-status-codes=CLEAR_STATUS_CODES` | FLAGS | Clear all HTTP status codes on the uptime check. |
@@ -1361,9 +1361,9 @@ SYNOPSIS
 | `gcloud monitoring uptime update` | `--display-name=DISPLAY_NAME` | FLAGS | The display name for the uptime check or synthetic monitor. |
 | `gcloud monitoring uptime update` | `--period=PERIOD` | FLAGS | The time between uptime check or synthetic monitor executions in minutes, defaults to 1. |
 | `gcloud monitoring uptime update` | `--timeout=TIMEOUT` | FLAGS | The maximum amount of time in seconds to wait for the request to complete, defaults to 60. |
-| `gcloud monitoring uptime update` | `--add-regions=[region,...]` | FLAGS | The list of regions to add to the uptime check. region must be one of: |
+| `gcloud monitoring uptime update` | `--add-regions=[region,...]` | FLAGS | The list of regions to add to the uptime check. |
 | `gcloud monitoring uptime update` | `--clear-regions=CLEAR_REGIONS` | FLAGS | Clear all regions on the uptime check. |
-| `gcloud monitoring uptime update` | `--remove-regions=[region,...]` | FLAGS | The list of regions to remove from the uptime check. region must be one of: |
+| `gcloud monitoring uptime update` | `--remove-regions=[region,...]` | FLAGS | The list of regions to remove from the uptime check. |
 | `gcloud monitoring uptime update` | `--set-regions=[region,...]` | FLAGS | The list of regions from which the check is run. |
 | `gcloud monitoring uptime update` | `--update-user-labels=[KEY=VALUE,...]` | FLAGS | List of label KEY=VALUE pairs to update. |
 | `gcloud monitoring uptime update` | `--clear-user-labels` | FLAGS | Remove all labels. |
