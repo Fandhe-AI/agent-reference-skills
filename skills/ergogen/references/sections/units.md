@@ -11,7 +11,9 @@ units:
   b: a * 1.5  # 15
 ```
 
-## Built-in Units
+## Options / Props
+
+### Built-in Units
 
 | Name | Value (mm) | Description |
 |------|-----------|-------------|
@@ -20,7 +22,7 @@ units:
 | `cx` | 18 | Choc X spacing |
 | `cy` | 17 | Choc Y spacing |
 
-## Internal Default Variables
+### Internal Default Variables
 
 These variables set default values for key-level attributes and can be overridden in `units`:
 
@@ -33,32 +35,6 @@ These variables set default values for key-level attributes and can be overridde
 | `$default_width` | `u-1` | Default key width |
 | `$default_padding` | `u` | Default row padding |
 | `$default_autobind` | 10 | Default autobind reach |
-
-## Notes
-
-- Every value in `units` is evaluated as a math formula (see preprocessing), e.g. `double: 2 u`.
-- The alias `variables` works the same way; if the same name appears in both, the value in `variables` wins.
-- Ergogen works through units top to bottom: predefined ones first, then yours in the order written. A formula can only use names that come before it. Overriding a predefined unit keeps it in its original place, so everything computed from it picks up the new value.
-- `U` (uppercase) and `u` (lowercase) are distinct: 19.05 vs 19.
-- To see resolved values, run with `-d` and open `points/units.yaml` in the output folder.
-- Four internal variables are built on `u`, so `u: 20` alone also turns `$default_spread` and `$default_padding` into `20`, and `$default_height` and `$default_width` into `19`. They are worked out before your own units, so a default cannot use one of yours: to space columns by your own `kx`, set `points.key.spread: kx` instead.
-- Example: Choc spacing for the whole board by overriding the defaults; the resolved units then show `$default_spread: 18`, `$default_height: 16`, `$default_width: 17`, `$default_padding: 17`:
-
-```yaml
-units:
-  $default_spread: cx
-  $default_padding: cy
-  $default_width: cx - 1
-  $default_height: cy - 1
-points.zones.matrix:
-  columns:
-    pinky:
-    ring:
-    middle:
-  rows:
-    bottom:
-    home:
-```
 
 ### Functions
 
@@ -93,6 +69,32 @@ points:
 ```
 
 Both functions take exactly three positive, finite numbers; otherwise (or if they cannot form a triangle) Ergogen stops with an error. Inside a YAML flow array (`[...]`), quote formulas that contain commas: `shift: ["triangle_asa(75, 30, 75)", 0]`.
+
+## Notes
+
+- Every value in `units` is evaluated as a math formula (see preprocessing), e.g. `double: 2 u`.
+- The alias `variables` works the same way; if the same name appears in both, the value in `variables` wins.
+- Ergogen works through units top to bottom: predefined ones first, then yours in the order written. A formula can only use names that come before it. Overriding a predefined unit keeps it in its original place, so everything computed from it picks up the new value.
+- `U` (uppercase) and `u` (lowercase) are distinct: 19.05 vs 19.
+- To see resolved values, run with `-d` and open `points/units.yaml` in the output folder.
+- Four internal variables are built on `u`, so `u: 20` alone also turns `$default_spread` and `$default_padding` into `20`, and `$default_height` and `$default_width` into `19`. They are worked out before your own units, so a default cannot use one of yours: to space columns by your own `kx`, set `points.key.spread: kx` instead.
+- Example: Choc spacing for the whole board by overriding the defaults; the resolved units then show `$default_spread: 18`, `$default_height: 16`, `$default_width: 17`, `$default_padding: 17`:
+
+```yaml
+units:
+  $default_spread: cx
+  $default_padding: cy
+  $default_width: cx - 1
+  $default_height: cy - 1
+points.zones.matrix:
+  columns:
+    pinky:
+    ring:
+    middle:
+  rows:
+    bottom:
+    home:
+```
 
 - Source: https://docs.ergogen.xyz/units (ergogen-docs commit `00c7367`, fetched 2026-12-10)
 
