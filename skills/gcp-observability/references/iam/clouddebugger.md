@@ -6,7 +6,7 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions/clouddebugger
 
 ## Signature / Usage
 
-Predefined roles of `clouddebugger` (role ID, description, included permissions) and, for each permission, the roles that contain it.
+Predefined roles of `clouddebugger` (role ID, description, included permissions) and, for each permission of this service, the roles that contain it. The permissions table covers only the permissions the official page lists for this service (the `clouddebugger.*` namespace).
 
 ### Roles
 
@@ -22,15 +22,17 @@ Predefined roles of `clouddebugger` (role ID, description, included permissions)
 - Provides permissions to create, view, list, and delete breakpoints (snapshots \& logpoints) as well as list debug targets (debuggees). Lowest-level resources where you can grant this role: - Project
 - Permissions (5): `clouddebugger.breakpoints.create`, `clouddebugger.breakpoints.delete`, `clouddebugger.breakpoints.get`, `clouddebugger.breakpoints.list`, `clouddebugger.debuggees.list`
 
-### Example: grant a role
+### Example: inspect a role
 
-Generated example (not in the official docs) granting the first role on this page at its lowest-level resource (Service Account):
+Generated example (not in the official docs) describing the first role on this page; it reads the role definition and does not change any IAM policy:
 
 ```bash
-gcloud iam service-accounts add-iam-policy-binding SERVICE_ACCOUNT_EMAIL \
-  --member="user:EMAIL_ADDRESS" \
-  --role="roles/clouddebugger.agent"
+gcloud iam roles describe roles/clouddebugger.agent
 ```
+
+This page gives no grant command: choose the least-privileged role that covers the task, and grant it at its lowest-level resource (Service Account) with `gcloud iam service-accounts add-iam-policy-binding`. To check whether a role can be granted on a specific resource narrower than the project, list the roles grantable on that resource with `gcloud iam list-grantable-roles RESOURCE`, where `RESOURCE` is the full resource name or URI (the command is covered by the gcp-foundation skill).
+
+## Options / Props
 
 ### Permissions and the roles that contain them
 
