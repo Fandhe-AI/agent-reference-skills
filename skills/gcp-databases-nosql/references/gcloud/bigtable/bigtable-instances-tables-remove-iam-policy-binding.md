@@ -41,7 +41,8 @@ EXAMPLES
             my-table --instance=`my-instance` \
             --member=`user:test-user@gmail.com` \
             --role=`roles/bigtable.admin` \
-            --condition=`expression=request.time < timestamp("2020-01-01T00:00:00Z"),title=expires_end_of_2019,\
+            --condition=`expression=request.time < \
+            timestamp("2020-01-01T00:00:00Z"),title=expires_end_of_2019,\
         description=Expires at midnight on 2019-12-31`
 
     See https://cloud.google.com/iam/docs/managing-policies for details of
