@@ -19,11 +19,11 @@ Run `/connect`, choose a provider, and enter its credentials. Then run `/models`
 
 ### Go
 
-[OpenCode Go](https://opencode.ai/docs/console/go/) is an optional subscription for coding models tested by the OpenCode team. Subscribe in the [console](https://opencode.ai/console), copy your API key, then connect it as **OpenCode Go**.
+[OpenCode Go](https://opencode.ai/docs/console/go/) is an optional subscription for coding models tested by the OpenCode team. Subscribe in the [console](https://opencode.ai/console), then connect your **OpenCode** account.
 
 ```text
 /connect
-# Select OpenCode Go, then paste your API key.
+# Select OpenCode, then sign in with your OpenCode account.
 /models
 ```
 
@@ -55,6 +55,26 @@ To opt out, disable the cap plugin in your config. The `-` prefix turns off a bu
   "plugins": ["-opencode.provider.openai-context-caps"],
 }
 ```
+
+### Claude Agent
+
+Use your Claude plan or another Claude Code login. Claude Agent runs Claude Code on your machine, so install Claude Code
+2.1.248 or later and sign in first.
+
+```bash
+claude auth login
+```
+
+Then connect **Claude Agent** and choose a model. The model list comes from Claude Code. Effort levels are variants, such
+as `claude-agent/opus#high`.
+
+```text
+/connect
+# Select Claude Agent.
+/models
+```
+
+See [Claude Agent](../getting-started/claude-agent.md) for details.
 
 ### Custom
 
@@ -100,6 +120,7 @@ The `providers` object is keyed by the provider ID used in model references, suc
 
 ## Notes
 
+- Source: https://opencode.ai/docs/providers/ (tag v2.5.1, commit d98c6c1, retrieved 2026-12-10)
 - Provider account management from the CLI is documented at https://opencode.ai/docs/cli/providers/ and belongs to the CLI category, not this one.
 - Do not commit credentials; use `env` or `{env:NAME}` substitutions.
 

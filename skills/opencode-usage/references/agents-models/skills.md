@@ -51,7 +51,7 @@ OpenCode automatically searches these locations:
 | Project | `.opencode/skills` |
 | Project compatibility | `.claude/skills`, `.agents/skills` |
 
-For project sources, OpenCode searches from the current directory up to the project root and includes matching directories at every level.
+For project sources, OpenCode searches from the current directory to the filesystem root and includes matching directories at every level.
 
 Each source can contain either form:
 
@@ -174,7 +174,7 @@ Sources are registered from lower to higher precedence:
 2. `.claude/skills`, global first and then from the farthest ancestor toward the current directory
 3. `.agents/skills`, global first and then from the farthest ancestor toward the current directory
 4. `~/.config/opencode/skills`
-5. Project `.opencode/skills`, from the project root toward the current directory
+5. Project `.opencode/skills`, from the farthest ancestor toward the current directory
 6. Explicit `skills` config entries, in config priority and array order
 
 Avoid duplicate IDs unless you intend to override an earlier skill.
@@ -258,6 +258,7 @@ Catalog rules are in the Catalogs subsection above. Permission effects:
 
 ## Notes
 
+- Source: https://opencode.ai/docs/skills/ (tag v2.5.1, commit d98c6c1, retrieved 2026-12-10)
 - OpenCode skills are distinct from Claude Code Agent Skills (anthropic-claude-code-extend) and Codex skills (openai-codex).
 - OpenCode also discovers `.claude/skills` and `.agents/skills` for compatibility; those directories are read by OpenCode, but their authoring conventions belong to the originating tools.
 - HTTP catalog files must be same-origin; only load catalogs from sources you trust.

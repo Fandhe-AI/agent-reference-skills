@@ -26,7 +26,7 @@ Each model is served through one API, and a field only takes effect when that AP
 }
 ```
 
-Provider `compatibility` applies to every model of that provider. A model's own `compatibility` overrides it field by field: OpenCode starts from the values [models.dev](https://models.dev) publishes for the model's API (`reasoningField`, `maxTokensField`, and `mediaInput`), then applies the model's configuration. Unset fields keep the provider package's built-in default or detection. `supportsThinkingBlockBinding` and `supportsEffortUpdates` are model-only.
+Provider `compatibility` applies to every model of that provider. A model's own `compatibility` overrides it field by field: OpenCode starts from the values [models.dev](https://models.dev) publishes for the model's API (`reasoningField`, `maxTokensField`, and `mediaInput`, and `supportsEffortUpdates` and `supportsSystemUpdates` when models.dev marks the API as supporting them), then applies the model's configuration. Unset fields keep the provider package's built-in default or detection. `supportsThinkingBlockBinding`, `supportsEffortUpdates` and `supportsSystemUpdates` are model-only.
 
 ## Options / Props
 
@@ -42,7 +42,13 @@ Provider `compatibility` applies to every model of that provider. A model's own 
 | `cacheFormat` | Prompt-cache marker syntax the endpoint accepts. Overrides the provider's automatic breakpoint placement. `alibaba` skips tool definitions. | Every API with prompt-cache markers, including OpenAI Chat, Anthropic Messages, and Bedrock Converse | `anthropic` or `alibaba`. Unset uses the provider default. See [Reasoning field and prompt caching](./model-reasoning-caching.md). |
 | `supportsThinkingBlockBinding` | Asks the API to drop thinking blocks whose earlier context changed instead of rejecting the request. | Anthropic Messages, Bedrock Converse | `true` or `false`. Unset detects Claude 5.1 and later. |
 | `supportsEffortUpdates` | Sends reasoning effort changes as per-message updates, which keep the prompt cache. Otherwise the effort changes for the whole request. | Anthropic Messages, OpenAI Responses | `true` or `false`. Unset detects Claude Opus 5, Claude 5.1 and later, and GPT-6 and later. |
+| `requireSignature` | Drops prior thinking blocks that have no signature. `false` sends them back with an empty signature, for compatible endpoints that accept unsigned thinking. Empty thinking is dropped either way. | Anthropic Messages | `true` or `false`. Unset defaults to `false` for the Moonshot, MiniMax, Alibaba, and Z.AI Coding Plan provider packages, Vercel AI Gateway models outside `anthropic/`, Kimi and Xiaomi MiMo providers, endpoints, and model IDs, and model IDs starting with `qwen` or `minimax-`, otherwise `true`. |
+| `supportsSystemUpdates` | Sends system messages added mid-conversation as native system messages. Otherwise they're wrapped as text in the next user turn. | Anthropic Messages | `true` or `false`. Unset detects Claude Opus 4.8 and Claude 5 and later. |
 | `mediaInput` | Where images and other media go in a decision request. | System One | `assets` (images referenced from the state), `state` (inline in the state), or `root` (top-level `images`, `audio`, and `videos` lists). Unset uses the provider default. |
+
+## Notes
+
+- Source: https://opencode.ai/docs/models/#compatibility (tag v2.5.1, commit d98c6c1, retrieved 2026-12-10)
 
 ## Related
 

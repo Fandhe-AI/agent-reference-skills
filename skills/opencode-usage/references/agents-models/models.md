@@ -74,6 +74,8 @@ opencode service set env OPENCODE_DISABLE_FREE_MODELS 1
 
 Free means an `opencode` or `opencode-go` model with no input price. These models disappear from the catalog and defaults; explicitly selecting one fails with `Model unavailable`. Signed out, the `opencode` provider is absent until you connect an OpenCode Console account or set `OPENCODE_API_KEY`, which restores its paid models.
 
+To block free models for everyone in an organization, use a policy instead. See [Enterprise](https://opencode.ai/docs/enterprise/#block-free-models).
+
 ### References
 
 Model selectors use `provider/model` with an optional `#variant`:
@@ -123,6 +125,10 @@ Selector parts:
 | Model | May contain additional `/` characters; cannot contain `#`. |
 | Variant | Follows `#` when present. |
 | Casing | Provider and model IDs are case-sensitive. |
+
+## Notes
+
+- Source: https://opencode.ai/docs/models/ (tag v2.5.1, commit d98c6c1, retrieved 2026-12-10)
 
 ## Related
 

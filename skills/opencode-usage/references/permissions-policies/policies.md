@@ -174,7 +174,7 @@ bare integration ID: the signed-out free tier is `opencode`, an `ANTHROPIC_API_K
 environment variable is `anthropic`, and a provider from `opencode.json` is its
 provider ID.
 
-This MDM policy requires one Console workspace and nothing else:
+This MDM policy requires one Console workspace and nothing else. See [Enterprise](https://opencode.ai/docs/enterprise/) for more examples:
 
 ```jsonc
 {
@@ -202,6 +202,13 @@ delivers; its own policies keep applying either way.
 | `mcp.use`    | An [MCP server](https://opencode.ai/docs/mcp-servers/) by its configured name              |
 | `skill.use`  | A [skill](https://opencode.ai/docs/skills/) by its ID                                      |
 | `plugin.use` | A [plugin](https://opencode.ai/docs/plugins/) by unversioned package name or absolute path |
+
+A Git or URL plugin is allowed by its exact source as npm records it: a plugin listed as
+`https://github.com/acme/plugin` is recorded as `git+https://github.com/acme/plugin.git`,
+and `acme/plugin` as `github:acme/plugin`. Wildcards don't allow these, since a wildcard
+over a URL is not a safe boundary; only a bare `*` does. A `file:` or other local plugin
+is matched by its absolute path, and an npm alias by the package it installs. A deny also
+matches the plugin as written in config.
 
 ```jsonc
 {
@@ -270,6 +277,25 @@ Denied providers are removed even when they work without an API key, such as Exa
 TinyFish. When every provider is denied, the `websearch` tool is no longer offered.
 Clients older than 2.2.6 ignore `websearch.use`.
 
+### Remote access
+
+`experimental.server.pair` with resource `*` and `deny` turns off remote access to the
+background service. OpenCode refuses pairing links, devices that already paired, and
+connections from other machines, and doesn't start the `opencode pair --remote` tunnel.
+The CLI, desktop app and editors on the same machine keep working.
+
+```jsonc
+{
+  "policies": [{ "action": "experimental.server.pair", "resource": "*", "effect": "deny" }],
+}
+```
+
+Put it in managed configuration to enforce it from the moment the service starts and keep
+the tunnel from starting. A Console workspace policy loads asynchronously after startup,
+so once loaded it refuses pairing, paired sessions, and non-loopback connections without
+preventing the tunnel from starting. Run `opencode service restart` after changing managed
+configuration to stop a running tunnel and close open connections.
+
 ### Precedence
 
 Ordinary settings let the nearest configuration win. Policies reverse that: statements
@@ -320,7 +346,7 @@ Statements follow the connected account.
 
 | Event                       | Result                                             |
 | --------------------------- | -------------------------------------------------- |
-| Console policy changes      | Applied on the next fetch, about once a minute     |
+| Console policy changes      | Applied on the next fetch, about every five minutes |
 | Switch to another workspace | Statements replaced with that workspace's          |
 | Disconnect                  | Statements cleared                                 |
 | Console unreachable         | Last statements for that connection stay in effect |
@@ -337,15 +363,18 @@ Fields of each policy statement:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| `action` | `provider.use` \| `tool.use` \| `integration.connect` \| `integration.use` \| `mcp.use` \| `skill.use` \| `plugin.use` \| `websearch.use` | The operation being controlled |
+| `action` | `provider.use` \| `tool.use` \| `integration.connect` \| `integration.use` \| `mcp.use` \| `skill.use` \| `plugin.use` \| `websearch.use` \| `experimental.server.pair` | The operation being controlled |
 | `resource` | string or wildcard pattern | What the statement applies to; depends on the action |
 | `effect` | `allow` \| `deny` | The decision when this statement matches |
 
 ## Notes
 
+- Source: https://opencode.ai/docs/policies/ (tag v2.5.1, commit d98c6c1, retrieved 2026-12-10)
 - Adapted from the official docs: the `company-ai` example adds `env` and a `models` map, because a custom provider has no catalog models and denying every other provider would otherwise leave no usable model.
+- Deployment recipes (free-model blocking, approved providers, well-known endpoint, hardening template) are in [Enterprise](./enterprise.md).
 - Policies never prompt and never grant access; they only tighten permissions and providers.
 - Admin-enforced restrictions belong in `policies`, not ordinary settings such as `permissions`.
+- `experimental.server.pair` is listed as requiring the "Next release" at v2.5.1 (see [Enterprise](./enterprise.md)); it is experimental.
 - Clients older than 2.2.3 (`integration.*`, `mcp.use`, `skill.use`, `plugin.use`) and 2.2.6 (`websearch.use`) ignore the newer actions.
 - OpenCode policies and permissions are distinct from Claude Code managed settings and permissions (anthropic-claude-code-admin / anthropic-claude-code).
 - OpenCode skills are distinct from Claude Code Agent Skills (anthropic-claude-code-extend) and Codex skills (openai-codex).

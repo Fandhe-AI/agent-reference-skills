@@ -22,6 +22,23 @@ Connect an account from the TUI with `/connect`, or set the provider's environme
 $ TAVILY_API_KEY=your-key opencode
 ```
 
+### Claude Agent
+
+When [Claude Agent](https://opencode.ai/docs/claude-agent/) is connected, it also offers a search provider with the ID `claude-agent`. It runs Claude Code's WebSearch, so searches count toward your Claude plan and need no search API key. Every model can use it, not just Claude.
+
+Claude Agent is never picked automatically. Select it in `opencode.jsonc`:
+
+```jsonc title="opencode.jsonc"
+{
+  "$schema": "https://opencode.ai/config.json",
+  "websearch": {
+    "provider": "claude-agent",
+  },
+}
+```
+
+WebSearch returns page contents encrypted, so a Claude model has to run each search. Haiku runs it, and its short summary of the results comes first, followed by the links. Searches use the Claude Agent provider's connection settings and the account your chats used last.
+
 ### Selection
 
 Set a provider in `opencode.jsonc` to skip the selection prompt.
@@ -35,7 +52,7 @@ Set a provider in `opencode.jsonc` to skip the selection prompt.
 }
 ```
 
-Use `"random"` to choose an available provider automatically. Each session keeps using its selected provider until that provider is rate limited.
+Use `"random"` to choose an available provider automatically. Each session keeps using its selected provider until that provider fails over.
 
 ```jsonc title="opencode.jsonc"
 {
@@ -48,11 +65,11 @@ Use `"random"` to choose an available provider automatically. Each session keeps
 
 ### Limits
 
-When a provider returns HTTP 429, random selection retries the search with another available provider. The rate-limited provider waits for its `Retry-After` period, or 60 seconds when the response does not include a valid period.
+With random selection, a search that hits a rate limit, a used-up quota or plan limit, or an error reported by the provider's search service is retried with another available provider. A rate-limited provider waits for its `Retry-After` period, or 60 seconds when the response does not include one. A provider with a used-up quota or a reported error waits 15 minutes. The session keeps using the new provider. If every provider fails, the search reports the last provider's error. A provider you chose directly never fails over.
 
 ```text
-Exa returns HTTP 429
-→ Exa enters cooldown
+A provider returns HTTP 429
+→ that provider enters cooldown
 → OpenCode retries with another provider
 ```
 
@@ -102,6 +119,7 @@ OpenCode includes five search providers:
 
 ## Notes
 
+- Source: https://opencode.ai/docs/websearch/ (tag v2.5.1, commit d98c6c1, retrieved 2026-12-10)
 - This is the OpenCode `websearch` tool and `websearch` config key. It is separate from any web search feature of OpenCode Console (see the opencode-console skill).
 - OpenCode permissions are distinct from Claude Code (anthropic-claude-code-admin).
 

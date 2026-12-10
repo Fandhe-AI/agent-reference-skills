@@ -36,28 +36,28 @@ Timeouts are positive integer milliseconds. Set defaults under `mcp.timeout`; a 
 
 ### Protocol version
 
-OpenCode opens every server with the classic MCP `initialize` handshake by default. Set a server's `protocol` to talk to one built on the 2026-07-28 revision:
+OpenCode probes every server for the 2026-07-28 revision by default and falls back to the classic MCP `initialize` handshake when the server does not support it. Set a server's `protocol` to `legacy` to skip the probe:
 
 ```jsonc title="opencode.jsonc"
 {
   "$schema": "https://opencode.ai/config.json",
   "mcp": {
     "servers": {
-      "modern": {
+      "older": {
         "type": "remote",
         "url": "https://mcp.example.com/mcp",
-        "protocol": "auto",
+        "protocol": "legacy",
       },
     },
   },
 }
 ```
 
-Probing a local `legacy` server adds a short-lived extra process and can wait up to the startup timeout when the server ignores unknown requests, so keep `auto` scoped to servers that need it.
+Probing an older local server adds a short-lived extra process and can wait up to the startup timeout when the server ignores unknown requests, so set `legacy` on servers you know predate the 2026-07-28 revision.
 
 ### Shared connections
 
-One OpenCode server can have many directories open, and each one connects to every MCP server on its own. Set `pool` to `true` to let directories with the same server settings share one connection and one tool list:
+One OpenCode server can have many directories open. Directories with the same settings for a remote server share one connection and one tool list. Set `pool` to `false` to give each directory its own:
 
 ```jsonc title="opencode.jsonc"
 {
@@ -67,14 +67,16 @@ One OpenCode server can have many directories open, and each one connects to eve
       "cloudflare": {
         "type": "remote",
         "url": "https://mcp.cloudflare.com/mcp",
-        "pool": true,
+        "pool": false,
       },
     },
   },
 }
 ```
 
-- Only connections on the 2026-07-28 revision are shared. With `pool` set, an unset `protocol` means `auto`. A server that answers with an older revision, or one set to `legacy`, keeps one connection per directory.
+Local servers run once per directory unless you set `pool` to `true`.
+
+- Only connections on the 2026-07-28 revision are shared. A server that answers with an older revision, or one set to `legacy`, keeps one connection per directory.
 - Directories share a connection only when everything that changes it matches: the URL, headers, OAuth settings and signed-in account for a remote server, and the command, working directory and environment for a local one. Timeouts and `protocol` must match too. The server's name doesn't need to, but sign-ins are stored per name, so an OAuth server is shared only under the same name.
 - A local server is shared only between directories on this machine, not ones in a workspace. Sharing it across projects needs a fixed `cwd`, such as `"~"`. Without one it runs in each project's folder, so each project gets its own and OpenCode logs a warning.
 - A shared connection has no roots. When a tool asks for input, the request appears in the directory that called it.
@@ -90,12 +92,13 @@ One OpenCode server can have many directories open, and each one connects to eve
 
 | `protocol` value | Behavior |
 | --- | --- |
-| `legacy` | Default. Sends `initialize` and speaks protocol revisions up to 2025-11-25. |
-| `auto` | Probes with `server/discover` for the 2026-07-28 revision and falls back to `legacy` when the server does not support it. |
+| `auto` | Default. Probes with `server/discover` for the 2026-07-28 revision and falls back to `legacy` when the server does not support it, including when a remote server answers the probe with an HTTP 5xx error. |
+| `legacy` | Sends `initialize` and speaks protocol revisions up to 2025-11-25. |
 | `2026-07-28` | Requires the 2026-07-28 revision. The connection fails against older servers. |
 
 ## Notes
 
+- Source: https://opencode.ai/docs/mcp-servers/#timeouts (tag v2.5.1, commit d98c6c1, retrieved 2026-12-10)
 - Protocol revisions themselves are specified by `mcp-spec`.
 
 ## Related

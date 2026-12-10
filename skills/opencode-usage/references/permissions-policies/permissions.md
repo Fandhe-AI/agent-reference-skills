@@ -114,9 +114,9 @@ currently use these actions and resources:
 | `question`           | `*`                                                                         |
 | `webfetch`           | Requested URL                                                               |
 | `websearch`          | Search query                                                                |
-| `experimental_image_generate` | Selected image model as `providerID/modelID`, plus `#variant` when set |
+| `generate_image` | Selected image model as `providerID/modelID`, plus `#variant` when set |
 | `external_directory` | Canonical external directory boundary, normally ending in `/*`              |
-| `<server>_<tool>`    | `*` for an MCP tool; unsupported characters in both names become `_`        |
+| `<server>_<tool>`    | `*` for an MCP tool; both names keep letters, digits, `_` and `-`, and any other character becomes `_` |
 | `opencode_list_mcp_resources` | MCP server name                                                    |
 | `opencode_read_mcp_resource`  | `<server>:<uri>`                                                   |
 | `execute`            | `*`; a deny removes Code Mode and lists its tools directly, while nested tools enforce their rules |
@@ -131,6 +131,9 @@ For example, allow one skill and deny all other skills:
   ],
 }
 ```
+
+MCP actions keep hyphens, so tools from a server named `mcp-atlassian` match `mcp-atlassian_*`, not
+`mcp_atlassian_*`.
 
 `doom_loop` and `lsp` are not current V2 Core permission actions.
 
@@ -185,7 +188,7 @@ so authorize only trusted directory boundaries.
 
 ### Scanner
 
-Shell permission checks use OpenCode's built-in shell scanner across Bash, Zsh, POSIX `sh`, and PowerShell. A command with malformed syntax or dynamic evaluation that the scanner cannot safely analyze returns a scanner error rather than executing unverified subcommands.
+Shell permission checks use OpenCode's built-in shell scanner across Bash, Zsh, POSIX `sh`, and PowerShell. Some commands can't be safely analyzed, such as malformed syntax or dynamic evaluation like `eval`. If any `shell` deny rule applies, such a command fails with a scanner error, because its subcommands can't be checked against the deny rule. Otherwise it needs approval for the whole command as one `shell` resource and for `external_directory` `*`. Only a rule allowing every directory, or the user, can grant the second approval, and neither approval is saved as a pattern.
 
 Adapted (not in the official docs): the official example nests `permissions` inside a `policies` entry, which is not a valid policy statement; the rules are moved to the top-level `permissions` array here.
 
@@ -285,7 +288,8 @@ shell: git status * → allow
 
 Saved approvals are durable, project-scoped `allow` rules. They never override
 a configured `deny`. Tools choose the proposed saved pattern: some propose `*`,
-shell proposes command prefixes, and skills and subagents propose their IDs.
+shell proposes command prefixes, web fetches propose the URL's site (such as
+`https://opencode.ai/*`), and skills and subagents propose their IDs.
 Review broad approvals and remove those no longer needed.
 
 Clients may attach feedback when rejecting. Non-interactive clients must decide
@@ -317,6 +321,7 @@ Fields of each permission rule:
 
 ## Notes
 
+- Source: https://opencode.ai/docs/permissions/ (tag v2.5.1, commit d98c6c1, retrieved 2026-12-10)
 - Corrected from the official docs: the Configure intro says the rules "always block pushes"; `git push *` matches only commands that start with `git push`, so variants such as `git -C . push` fall through to the `shell` `ask` rule.
 - Adapted from the official docs: the Agents example's `reviewer` uses a deny-all rule followed by `read` and `glob` allows, because denying only `edit` leaves `subagent` and MCP tools allowed by the base policy.
 - The last matching rule wins; with no match the effect is `ask`.
