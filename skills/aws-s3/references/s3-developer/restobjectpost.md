@@ -256,6 +256,8 @@ Adapted (not in the official docs): the source's sample request (`POST /Neo` wit
 
 The following is a sample response when bucket versioning is suspended:
 
+Adapted (not in the official docs): `x-amz-version-id: default` was changed to `x-amz-version-id: null`, the version ID of an object written while versioning is suspended, to match the surrounding text; the block is otherwise unchanged.
+
 ```http
  1. HTTP/1.1 100 Continue
  2. HTTP/1.1 200 OK
@@ -307,6 +309,11 @@ Amazon S3 is a distributed system. If you enable versioning for a bucket and Ama
 - Adapted (not in the official docs): the source's "Sample Request" (`POST /Neo HTTP/1.1` with `Content-Type: text/plain`) was replaced by the Signature Version 4 HTML form (`multipart/form-data`) from the related page "Example: Browser-Based Upload using HTTP POST (Using AWS Signature Version 4)" (retrieved 2026-12-02).
 - Corrected from the official docs: the source named SSE-C as a possible bucket default encryption (default encryption supports SSE-S3, SSE-KMS and DSSE-KMS only; SSE-C is specified per request), said S3 Bucket Keys can be used with DSSE-KMS (they are not supported for DSSE-KMS; see `security/usingdssencryption.md`), described the `ETag` as always an MD5 hash used with a nonexistent `If-Modified` header (use `If-Match` / `If-None-Match`), and showed `x-amz-version-id: default` in the versioning-suspended response while stating that the version ID is `null`; the same value in `sigv4-usinghttppost.md` was changed too.
 - The sample requests and responses use the placeholder bucket `examplebucket` and example values from the source.
+- Caution: the Syntax block and the form-field table above use the form fields of the original POST policy (`AWSAccessKeyId`, `Policy`, `Signature`, i.e. Signature Version 2 style); for Signature Version 4 use `x-amz-algorithm`, `x-amz-credential`, `x-amz-date` and `x-amz-signature` as in the "Example" form on this page and in `sigv4-usinghttppost.md`.
+- Corrected from the official docs: the source says "compare the returned `ETag` to the calculated MD5 value."; https://docs.aws.amazon.com/AmazonS3/latest/userguide/specifying-s3-c-encryption.html (retrieved 2026-12-02) shows that the `ETag` is an MD5 digest of the object only for objects that are not encrypted with SSE-KMS / SSE-C and not uploaded as multipart uploads, so the parenthetical limit was added.
+- Corrected from the official docs: the source says "(SSE-KMS), dual-layer server-side encryption with an AWS KMS key (DSSE-KMS), or a customer-provi ded encryption key (SSE-C), Amazon S3 uses the corresponding KMS key or customer-provided key to encrypt"; https://docs.aws.amazon.com/AmazonS3/latest/userguide/default-bucket-encryption.html (retrieved 2026-12-02) shows that default bucket encryption supports SSE-S3, SSE-KMS and DSSE-KMS only, so SSE-C was removed.
+- Corrected from the official docs: the source says "valid value of <code>aws:kms</code> or <code>aws:kms:dsse</code>, this header specifies whether Amazon S3 should use an S3 Bucket Key with SSE-KMS or DSSE-KMS. Setting this header to <code>true</code> causes Amazon S3 to use an S3 Bucket Key for object encryption with SSE-KMS or DSSE-KMS."; https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-key.html (retrieved 2026-12-02) shows that S3 Bucket Keys are not supported for DSSE-KMS.
+- Corrected from the official docs: the source says "is an MD5 hash of the object that you can use to do conditional `GET` operations by using the `If-Modified` request tag"; https://docs.aws.amazon.com/AmazonS3/latest/userguide/specifying-s3-c-encryption.html (retrieved 2026-12-02) shows that the `ETag` is not the MD5 of the object for SSE-C objects, and conditional `GET` operations use the `If-Match` / `If-None-Match` request headers.
 
 ## Related
 

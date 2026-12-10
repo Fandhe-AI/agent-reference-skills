@@ -29,22 +29,26 @@ When making requests by using the REST API, you can use virtual hosted–style o
 **Example Virtual hosted–Style request**  
 Following is an example of a virtual hosted–style request to delete the `puppy.jpg` file from the bucket named `examplebucket` in the US West (Oregon) Region. For more information about virtual hosted-style requests, see [Path-style requests](https://docs.aws.amazon.com/AmazonS3/latest/userguide/VirtualHosting.html#virtual-hosted-style-access).   
 
+Adapted (not in the official docs): `x-amz-date` was changed from an HTTP-date to ISO 8601 basic format (`20160411T120000Z`), as `x-amz-date` requires; the block is otherwise unchanged.
+
 ```http
 1. DELETE /puppy.jpg HTTP/1.1
 2. Host: examplebucket.s3.us-west-2.amazonaws.com
 3. Date: Mon, 11 Apr 2016 12:00:00 GMT
-4. x-amz-date: Mon, 11 Apr 2016 12:00:00 GMT
+4. x-amz-date: 20160411T120000Z
 5. Authorization: {{authorization string}}
 ```
 
 **Example Path-style request**  
 Following is an example of a path-style version of the same request.  
 
+Adapted (not in the official docs): `x-amz-date` was changed from an HTTP-date to ISO 8601 basic format (`20160411T120000Z`), as `x-amz-date` requires; the block is otherwise unchanged.
+
 ```http
 1. DELETE /examplebucket/puppy.jpg HTTP/1.1
 2. Host: s3.us-west-2.amazonaws.com
 3. Date: Mon, 11 Apr 2016 12:00:00 GMT
-4. x-amz-date: Mon, 11 Apr 2016 12:00:00 GMT
+4. x-amz-date: 20160411T120000Z
 5. Authorization: {{authorization string}}
 ```
 Currently, Amazon S3 supports both virtual-hosted-style and path-style URL access in all AWS Regions.  
@@ -58,22 +62,26 @@ When using the REST API, you can directly access a dual-stack endpoint by using 
 **Example Virtual hosted–Style dual-stack endpoint request**  
 You can use a virtual hosted–style endpoint in your REST request as shown in the following example that retrieves the `puppy.jpg` object from the bucket named `examplebucket` in the US West (Oregon) Region.   
 
+Adapted (not in the official docs): `x-amz-date` was changed from an HTTP-date to ISO 8601 basic format (`20160411T120000Z`), as `x-amz-date` requires; the block is otherwise unchanged.
+
 ```http
 1. GET /puppy.jpg HTTP/1.1
 2. Host: examplebucket.s3.dualstack.us-west-2.amazonaws.com
 3. Date: Mon, 11 Apr 2016 12:00:00 GMT
-4. x-amz-date: Mon, 11 Apr 2016 12:00:00 GMT
+4. x-amz-date: 20160411T120000Z
 5. Authorization: {{authorization string}}
 ```
 
 **Example Path-style dual-stack endpoint request**  
 Or you can use a path-style endpoint in your request as shown in the following example.   
 
+Adapted (not in the official docs): `x-amz-date` was changed from an HTTP-date to ISO 8601 basic format (`20160411T120000Z`), as `x-amz-date` requires; the block is otherwise unchanged.
+
 ```http
 1. GET /examplebucket/puppy.jpg HTTP/1.1
 2. Host: s3.dualstack.us-west-2.amazonaws.com
 3. Date: Mon, 11 Apr 2016 12:00:00 GMT
-4. x-amz-date: Mon, 11 Apr 2016 12:00:00 GMT
+4. x-amz-date: 20160411T120000Z
 5. Authorization: {{authorization string}}
 ```
 
@@ -93,6 +101,7 @@ For more information about making requests using the REST API, see the following
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/developerguide/RESTAPI.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/developerguide/RESTAPI.md; retrieved 2026-12-02; guide Document history latest entry 2026-06-15)
 - The requests use the placeholder `{{authorization string}}` for the `Authorization` header value; no real signature is shown.
 - Dual-stack endpoints are described in more detail on the dual-stack endpoints page of this category.
+- Adapted (not in the official docs): the `x-amz-date` header value in the examples was changed from `Mon, 11 Apr 2016 12:00:00 GMT` to `20160411T120000Z`; `x-amz-date` must be in ISO 8601 basic format (see `restcommonresponseheaders.md`).
 
 ## Related
 

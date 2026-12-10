@@ -109,7 +109,12 @@ Adapted (not in the official docs): the source policy (`AllowPutRows`) also gran
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/developerguide/developing-s3-tables-APIs.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/developerguide/developing-s3-tables-APIs.md; retrieved 2026-12-02; guide Document history latest entry 2026-06-15)
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-putrows-setting-up.html (retrieved 2026-12-02): the source page has no code, so the example policy of a related page of this skill is borrowed because it grants the `s3tables:PutTableData` and `s3tables:GetTableData` actions that authorize the object-level operations listed on this page. Adapted (not in the official docs): the PutRows-specific actions were removed from the policy and the `Sid` was renamed.
-- Adapted (not in the official docs): where the source puts spaces inside the emphasis markers around the operation names (for example `** [`GetObject`](...) **`), the spaces were removed (markdownlint MD037).
+<!-- markdownlint-disable MD037 -->
+- Adapted (not in the official docs): the source says ") **"; changed to ")**" after the operation names (the space inside the emphasis marker was removed, markdownlint MD037).
+- Adapted (not in the official docs): the source says "** [`GetObject`](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObject.html) **"; the spaces inside the emphasis markers were removed (markdownlint MD037).
+- Adapted (not in the official docs): the source says "** [`HeadObject`](https://docs.aws.amazon.com/AmazonS3/latest/API/API_HeadObject.html) **"; the spaces inside the emphasis markers were removed (markdownlint MD037).
+- Adapted (not in the official docs): the source says "** [`ListParts`](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListParts.html) **"; the spaces inside the emphasis markers were removed (markdownlint MD037).
+<!-- markdownlint-enable MD037 -->
 
 ## Related
 

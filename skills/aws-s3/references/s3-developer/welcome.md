@@ -61,11 +61,13 @@ If you use the root user credentials of your AWS account, you have all the permi
 
 Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/developerguide/RESTAPI.html
 
+Adapted (not in the official docs): `x-amz-date` was changed from an HTTP-date to ISO 8601 basic format (`20160411T120000Z`), as `x-amz-date` requires; the block is otherwise unchanged.
+
 ```http
 1. DELETE /puppy.jpg HTTP/1.1
 2. Host: examplebucket.s3.us-west-2.amazonaws.com
 3. Date: Mon, 11 Apr 2016 12:00:00 GMT
-4. x-amz-date: Mon, 11 Apr 2016 12:00:00 GMT
+4. x-amz-date: 20160411T120000Z
 5. Authorization: {{authorization string}}
 ```
 
@@ -98,6 +100,7 @@ Following is a table that lists related resources that you'll find useful as you
 - Adapted (not in the official docs): the source says "/service-authorization/latest/reference/list_amazons3.html"; changed to an absolute `https://docs.aws.amazon.com` URL because a root-relative link does not resolve outside docs.aws.amazon.com.
 - Caution: the second row of the Amazon S3 Resources table says "The developer guide describes how to accomplish tasks using Amazon S3 operations." but links to the Amazon Simple Storage Service User Guide; the text is kept as in the source.
 - Distance line: Cloudflare R2 is covered by cloudflare-storage, Google Cloud Storage by gcp-storage, and Supabase Storage by supabase; this page covers the Amazon S3 REST API only.
+- Adapted (not in the official docs): the `x-amz-date` header value in the examples was changed from `Mon, 11 Apr 2016 12:00:00 GMT` to `20160411T120000Z`; `x-amz-date` must be in ISO 8601 basic format (see `restcommonresponseheaders.md`).
 
 ## Related
 

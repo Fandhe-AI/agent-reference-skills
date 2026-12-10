@@ -59,7 +59,7 @@ Signature=fe5f80f77d5fa3beca038a248ff027d0445342fe2855ddc963176630326f1024
 - The diagram referenced by "The following diagram illustrates the general process of computing a signature." is not reproduced.
 - The example access key ID in the borrowed snippet is the AWS documentation placeholder `AKIAIOSFODNN7EXAMPLE`.
 <!-- markdownlint-disable-next-line MD037 -->
-- Adapted (not in the official docs): the source says "** Ve"; the spaces inside the emphasis markers were removed (markdownlint MD037).
+- Adapted (not in the official docs): the source says "** Verification of the identity of the requester**"; the spaces inside the emphasis markers were removed (markdownlint MD037).
 
 ## Related
 

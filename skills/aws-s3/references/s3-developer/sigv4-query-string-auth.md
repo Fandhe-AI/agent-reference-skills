@@ -44,7 +44,7 @@ The following table describes the query parameters in the URL that provide authe
 | X-Amz-Expires | Provides the time period, in seconds, for which the generated presigned URL is valid. For example, `86400` (24 hours). This value is an integer. The minimum value you can set is 1, and the maximum is 604800 (seven days).<br />A presigned URL can be valid for a maximum of seven days because the signing key you use in signature calculation is valid for up to seven days.  | 
 | X-Amz-SignedHeaders | Lists the headers that you used to calculate the signature. The following headers are required in the signature calculations:<br /> +  The HTTP `host` header. <br />+  Any `x-amz-*` headers that you plan to add to the request. <br />   For added security, you should sign all the request headers that you plan to include in your request.  | 
 | X-Amz-Signature | Provides the signature to authenticate your request. This signature must match the signature Amazon S3 calculates; otherwise, Amazon S3 denies the request. For example, ` 733255ef022bec3f2a8701cd61d4b371f3f28c9f193a1f02279211d48d5193d7`<br />Signature calculations are described in the following section. | 
-| X-Amz-Security-Token | Optional credential parameter if using credentials sourced from the STS service. | 
+| X-Amz-Security-Token | Required credential parameter if using credentials sourced from the STS service. | 
 
 ### Calculating a Signature
 
@@ -96,14 +96,14 @@ You can use this example as a test case to verify the signature that your code c
 
 **CanonicalRequest**
 
-Adapted (not in the official docs): the language tag was changed from java to text; the block is not Java code and its content is otherwise unchanged.
+Adapted (not in the official docs): the language tag was changed from java to text; the block is not Java code and its content is otherwise unchanged. Blank lines that held only spaces were emptied so that the canonical request can reproduce the published hash; the block is otherwise unchanged.
 
 ```text
 GET
 /test.txt
 X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAIOSFODNN7EXAMPLE%2F20130524%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20130524T000000Z&X-Amz-Expires=86400&X-Amz-SignedHeaders=host
 host:examplebucket.s3.amazonaws.com
-      
+
 host
 UNSIGNED-PAYLOAD
 ```
@@ -141,11 +141,13 @@ https://examplebucket.s3.amazonaws.com/test.txt?X-Amz-Algorithm=AWS4-HMAC-SHA256
 
 The following is an example (unrelated to the previous example) showing a presigned URL with the `X-Amz-Security-Token` parameter.
 
+Adapted (not in the official docs): `X-Amz-Date` was changed from `20200524T000000Z` to `20130524T000000Z` so that it matches the date of `X-Amz-Credential` (`20130524`); the block is otherwise unchanged.
+
 ```xml
 https://examplebucket.s3.us-east-1.amazonaws.com/test.txt
 ?X-Amz-Algorithm=AWS4-HMAC-SHA256
 &X-Amz-Credential=AKIAIOSFODNN7EXAMPLE%2F20130524%2Fus-east-1%2Fs3%2Faws4_request
-&X-Amz-Date=20200524T000000Z&X-Amz-Expires=86400&X-Amz-SignedHeaders=host
+&X-Amz-Date=20130524T000000Z&X-Amz-Expires=86400&X-Amz-SignedHeaders=host
 &X-Amz-Security-Token=IQoJb3JpZ2luX2VjEMv%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCXVzLWVhc3QtMSJGMEQCIBSUbVdj9YGs2g0HkHsOHFdkwOozjARSKHL987NhhOC8AiBPepRU1obMvIbGU0T%2BWphFPgK%2Fqpxaf5Snvm5M57XFkCqlAgjz%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F8BEAAaDDQ3MjM4NTU0NDY2MCIM83pULBe5%2F%2BNm1GZBKvkBVslSaJVgwSef7SsoZCJlfJ56weYl3QCwEGr2F4BmCZZyFpmWEYzWnhNK1AnHMj5nkfKlKBx30XAT5PZGVrmq4Vkn9ewlXQy1Iu3QJRi9Tdod8Ef9%2FyajTaUGh76%2BF5u5a4O115jwultOQiKomVwO318CO4l8lv%2F3HhMOkpdanMXn%2B4PY8lvM8RgnzSu90jOUpGXEOAo%2F6G8OqlMim3%2BZmaQmasn4VYRvESEd7O72QGZ3%2BvDnDVnss0lSYjlv8PP7IujnvhZRnj0WoeOyMe1lL0wTG%2Fa9usH5hE52w%2FYUJccOn0OaZuyROuVsRV4Q70sbWQhUvYUt%2B0tUMKzm8vsFOp4BaNZFqobbjtb36Y92v%2Bx5kY6i0s8QE886jJtUWMP5ldMziClGx3p0mN5dzsYlM3GyiJ%2FO1mWkPQDwg3mtSpOA9oeeuAMPTA7qMqy9RNuTKBDSx9EW27wvPzBum3SJhEfxv48euadKgrIX3Z79ruQFSQOc9LUrDjR%2B4SoWAJqK%2BGX8Q3vPSjsLxhqhEMWd6U4TXcM7ku3gxMbzqfT8NDg%3D
 &X-Amz-Signature={{<signature-value>}}
 ```
@@ -157,6 +159,9 @@ https://examplebucket.s3.us-east-1.amazonaws.com/test.txt
 - Adapted (not in the official docs): where the source indents a paragraph or code block after a bold-only line so that it renders as an indented code block, the indentation was removed, and list markers with no text (`1.`) left by the Markdown twin were removed (content unchanged).
 - Adapted (not in the official docs): the 2 code blocks tagged `java` in the source are HTTP requests, canonical requests, URLs or header lists, not Java code; only the language tag was changed (2 to `text`) and the block contents are unchanged.
 - The access key ID, secret access key and signatures in the examples are the AWS documentation placeholders (`AKIAIOSFODNN7EXAMPLE`, `wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY`) and example values, not real credentials.
+- Adapted (not in the official docs): blank lines inside code blocks that held only 6 spaces in the source were emptied so that the quoted canonical requests can reproduce the published hashes (content otherwise unchanged).
+- Adapted (not in the official docs): `X-Amz-Date=20200524T000000Z` was changed to `X-Amz-Date=20130524T000000Z` in the example so that it matches the date in `X-Amz-Credential` (`20130524`), as the credential scope must use the date of the request.
+- Corrected from the official docs: the source says "Optional credential parameter if using"; https://docs.aws.amazon.com/AmazonS3/latest/developerguide/sigv4-query-string-auth.html (same page, retrieved 2026-12-02) states that "you must include the `X-Amz-Security-Token` query parameter in the URL if using credentials sourced from the STS service", so the parameter is required with temporary credentials.
 
 ## Related
 

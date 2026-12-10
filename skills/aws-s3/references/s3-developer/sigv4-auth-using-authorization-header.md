@@ -67,7 +67,7 @@ If the signatures match, Amazon S3 processes your request; otherwise, your reque
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/developerguide/sigv4-auth-using-authorization-header.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/developerguide/sigv4-auth-using-authorization-header.md; retrieved 2026-12-02; guide Document history latest entry 2026-06-15)
-- Corrected from the official docs: the source says the second chunk contains the signature for the first chunk (and so on); each chunk's `chunk-signature` is calculated over its own data plus the previous chunk's signature and is sent in the chunk header before the data (see `sigv4-streaming.md`).
+- Corrected from the official docs: the source says "The second chunk contains the signature for the first chunk, and each subsequent chunk contains the signature for the chunk that precedes it. At the end of the upload, you send a final chunk with 0 bytes of data that contains the signature of the last chunk of the payload."; https://docs.aws.amazon.com/AmazonS3/latest/developerguide/sigv4-streaming.html (retrieved 2026-12-02) shows that each chunk's `chunk-signature` is calculated over its own data plus the previous chunk's signature and is sent in the chunk header before the data, including the final 0-byte chunk.
 - The `Authorization` header example uses the AWS documentation placeholder access key ID `AKIAIOSFODNN7EXAMPLE` and an example signature value.
 
 ## Related

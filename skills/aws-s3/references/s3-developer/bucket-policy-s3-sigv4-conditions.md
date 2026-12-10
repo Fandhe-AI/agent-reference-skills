@@ -69,6 +69,8 @@ The following bucket policy denies requests that use presigned URLS for request 
 
 #### JSON
 
+Adapted (not in the official docs): the presigned-URL example uses the placeholder `REST-QUERY-STRING` defined by the page's own valid-value list instead of `{{REST-query-string}}`; the block is otherwise unchanged.
+
 ```json
 {
    "Version":"2012-10-17",

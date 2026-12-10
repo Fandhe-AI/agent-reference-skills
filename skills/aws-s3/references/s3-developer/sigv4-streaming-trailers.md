@@ -78,12 +78,12 @@ The following steps show signature calculations.
 
 **CanonicalRequest**
 
-Adapted (not in the official docs): the language tag was changed from java to text; the block is not Java code and its content is otherwise unchanged.
+Adapted (not in the official docs): the language tag was changed from java to text; the block is not Java code and its content is otherwise unchanged. Blank lines that held only spaces were emptied so that the canonical request can reproduce the published hash; the block is otherwise unchanged.
 
 ```text
 PUT
 /examplebucket/chunkObject.txt
-      
+
 content-encoding:aws-chunked
 host:s3.amazonaws.com
 x-amz-content-sha256:STREAMING-AWS4-HMAC-SHA256-PAYLOAD-TRAILER
@@ -91,7 +91,7 @@ x-amz-date:20130524T000000Z
 x-amz-decoded-content-length:66560
 x-amz-storage-class:REDUCED_REDUNDANCY
 x-amz-trailer:x-amz-checksum-crc32c
-      
+
 content-encoding;host;x-amz-content-sha256;x-amz-date;x-amz-decoded-content-length;x-amz-storage-class;x-amz-trailer
 STREAMING-AWS4-HMAC-SHA256-PAYLOAD-TRAILER
 ```
@@ -257,6 +257,7 @@ AWS4-HMAC-SHA256 Credential=AKIAIOSFODNN7EXAMPLE/20130524/us-east-1/s3/aws4_requ
 - Adapted (not in the official docs): the 2 code blocks tagged `java` in the source are HTTP requests, canonical requests, URLs or header lists, not Java code; only the language tag was changed (2 to `text`) and the block contents are unchanged.
 - Corrected from the official docs: the source's example `Authorization` header listed `content-length` and omitted `x-amz-trailer` in `SignedHeaders`, which disagrees with its own `CanonicalRequest`; the signed header list now matches the canonical request.
 - The access key ID, secret access key and signatures in the examples are the AWS documentation placeholders (`AKIAIOSFODNN7EXAMPLE`, `wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY`) and example values, not real credentials.
+- Adapted (not in the official docs): blank lines inside code blocks that held only 6 spaces in the source were emptied so that the quoted canonical requests can reproduce the published hashes (content otherwise unchanged).
 
 ## Related
 

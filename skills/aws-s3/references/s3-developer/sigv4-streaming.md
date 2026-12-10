@@ -23,7 +23,7 @@ To perform a chunked upload, do the following:
 
    The chunk size must be at least 8 KB. We recommend a chunk size of a least 64 KB for better performance. This chunk size applies to all chunks except the last one. The last chunk you send can be smaller than 8 KB. If your payload is small and can fit into one chunk, then it can be smaller than the 8 KB.
 
-1. Create the seed signature for inclusion in the first chunk. For more information, see [Calculating the Seed Signature](https://docs.aws.amazon.com/AmazonS3/latest/developerguide/sigv4-streaming.html#sigv4-chunked-upload-sig-calculation-chunk0).
+1. Create the seed signature for the `Authorization` header of the request. For more information, see [Calculating the Seed Signature](https://docs.aws.amazon.com/AmazonS3/latest/developerguide/sigv4-streaming.html#sigv4-chunked-upload-sig-calculation-chunk0).
 
 1. Create the first chunk and stream it. For more information, see [Defining the Chunk Body](https://docs.aws.amazon.com/AmazonS3/latest/developerguide/sigv4-streaming.html#sigv4-chunked-body-definition).
 
@@ -54,14 +54,14 @@ For information about the signing process, see [Signature Calculations for the A
   <tr><th>Header</th><th>Description</th></tr>
 </thead>
 <tbody>
-  <tr><td><code>x-amz-content-sha256</code></td><td>This header is required for all AWS Signature Version 4 requests. Set the value to <code>STREAMING-AWS4-HMAC-SHA256-PAYLOAD</code> to indicate that the signature covers only headers and that there is no payload.</td></tr>
+  <tr><td><code>x-amz-content-sha256</code></td><td>This header is required for all AWS Signature Version 4 requests. Set the value to <code>STREAMING-AWS4-HMAC-SHA256-PAYLOAD</code> to indicate that the seed signature in the `Authorization` header covers only the headers and that the payload is sent in chunks, each with its own chunk signature.</td></tr>
   <tr><td><code>Content-Encoding</code></td><td>Set the value to <code>aws-chunked</code>. <br />Amazon S3 supports multiple content encoding values. You can specify your custom content-encoding when using the Signature Version 4 streaming API.<br />For example:<pre>Content-Encoding : aws-chunked,gzip</pre><br />Amazon S3 stores the resulting object without the <code>aws-chunked</code> value in the <code>content-encoding</code> header. If <code>aws-chunked</code> is the only value that you pass in the <code>content-encoding</code> header, S3 considers the <code>content-encoding</code> header empty and does not return this header when your retrieve the object. </td></tr>
   <tr><td><code>x-amz-decoded-content-length</code></td><td> Set the value to the length, in bytes, of the data to be chunked, without counting any metadata. For example, if you are uploading a 4 GB file, set the value to 4294967296. This is the raw size of the object to be uploaded (data you want to store in Amazon S3).</td></tr>
-  <tr><td><code>Content-Length</code></td><td>Set the value to the actual size of the transmitted HTTP body, which includes the length of your data (value set for <code>x-amz-decoded-content-length</code>), plus chunk metadata. Each chunk has metadata, such as the signature of the previous chunk. Chunk calculations are discussed in the following section. If you include the <code>Transfer-Encoding</code> header and specify any value other than <code>identity</code>, you must not include the <code>Content-Length</code> header.</td></tr>
+  <tr><td><code>Content-Length</code></td><td>Set the value to the actual size of the transmitted HTTP body, which includes the length of your data (value set for <code>x-amz-decoded-content-length</code>), plus chunk metadata. Each chunk has metadata, such as its own chunk signature. Chunk calculations are discussed in the following section. If you include the <code>Transfer-Encoding</code> header and specify any value other than <code>identity</code>, you must not include the <code>Content-Length</code> header.</td></tr>
 </tbody>
 </table>
 
-You send the first chunk with the seed signature. You must construct the chunk as described in the following section.
+You send the first chunk with its own chunk signature, which is calculated by using the seed signature as the previous signature. You must construct the chunk as described in the following section.
 
 ### Defining the Chunk Body
 
@@ -77,7 +77,7 @@ Where:
 - {{chunk-size}} is the size, in bytes, of the chunk-data, without metadata. For example, if you are uploading a 65 KB object and using a chunk size of 64 KB, you upload the data in three chunks: the first would be 64 KB, the second 1 KB, and the final chunk with 0 bytes.
 - {{signature}} For each chunk, you calculate the signature using the following string to sign. For the first chunk, you use the seed-signature as the previous signature. 
 
- The size of the final chunk data that you send is 0, although the chunk body still contains metadata, including the signature of the previous chunk.
+ The size of the final chunk data that you send is 0, although the chunk body still contains metadata, including its own chunk signature, which is calculated by using the signature of the previous chunk.
 
 ### Example: PUT Object
 
@@ -136,12 +136,12 @@ The following steps show signature calculations.
 
 **CanonicalRequest**
 
-Adapted (not in the official docs): the language tag was changed from java to text; the block is not Java code and its content is otherwise unchanged.
+Adapted (not in the official docs): the language tag was changed from java to text; the block is not Java code and its content is otherwise unchanged. Blank lines that held only spaces were emptied so that the canonical request can reproduce the published hash; the block is otherwise unchanged.
 
 ```text
 PUT
 /examplebucket/chunkObject.txt
-      
+
 content-encoding:aws-chunked
 content-length:66824
 host:s3.amazonaws.com
@@ -149,7 +149,7 @@ x-amz-content-sha256:STREAMING-AWS4-HMAC-SHA256-PAYLOAD
 x-amz-date:20130524T000000Z
 x-amz-decoded-content-length:66560
 x-amz-storage-class:REDUCED_REDUNDANCY
-      
+
 content-encoding;content-length;host;x-amz-content-sha256;x-amz-date;x-amz-decoded-content-length;x-amz-storage-class
 STREAMING-AWS4-HMAC-SHA256-PAYLOAD
 ```
@@ -271,11 +271,18 @@ AWS4-HMAC-SHA256 Credential=AKIAIOSFODNN7EXAMPLE/20130524/us-east-1/s3/aws4_requ
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/developerguide/sigv4-streaming.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/developerguide/sigv4-streaming.md; retrieved 2026-12-02; guide Document history latest entry 2026-06-15)
-- Corrected from the official docs: the source says the signature is sent in the subsequent chunk ("delayed signing"); each chunk's `chunk-signature` is calculated from its own data and the previous signature and is sent in its chunk header before the data, as the chunk body format on this page shows.
+- Corrected from the official docs: the source says "how the delayed signing works where you first upload the chunk, and send its signature in the subsequent chunk."; https://docs.aws.amazon.com/AmazonS3/latest/developerguide/sigv4-streaming.html (same page, retrieved 2026-12-02; "Defining the Chunk Body") shows that each chunk's `chunk-signature` is calculated from its own data and the previous signature and is sent in its chunk header before the data.
+- Adapted (not in the official docs): the source says "(#example-signature-calculations-streaming)"; changed to the absolute URL of the same section so that the link resolves outside the page.
 - Dropped languages: the Java `UriEncode()` example function in the `UriEncode()` table row (the sentence introducing it was dropped too); the source tags 2 non-Java blocks with `java` (see the Adapted lines) (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - Adapted (not in the official docs): where the source indents a paragraph or code block after a bold-only line so that it renders as an indented code block, the indentation was removed, and list markers with no text (`1.`) left by the Markdown twin were removed (content unchanged).
 - Adapted (not in the official docs): the 2 code blocks tagged `java` in the source are HTTP requests, canonical requests, URLs or header lists, not Java code; only the language tag was changed (2 to `text`) and the block contents are unchanged.
 - The access key ID, secret access key and signatures in the examples are the AWS documentation placeholders (`AKIAIOSFODNN7EXAMPLE`, `wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY`) and example values, not real credentials.
+- Adapted (not in the official docs): blank lines inside code blocks that held only 6 spaces in the source were emptied so that the quoted canonical requests can reproduce the published hashes (content otherwise unchanged).
+- Corrected from the official docs: the source says "Create the seed signature for inclusion in the first chunk."; https://docs.aws.amazon.com/AmazonS3/latest/developerguide/sigv4-streaming.html (same page, retrieved 2026-12-02) shows that the seed signature is calculated from the headers only and is sent in the `Authorization` header (`Authorization: {{SignatureToBeCalculated}}` in the request example), not in a chunk.
+- Corrected from the official docs: the source says "to indicate that the signature covers only headers and that there is no payload."; https://docs.aws.amazon.com/AmazonS3/latest/developerguide/sigv4-streaming.html (same page, retrieved 2026-12-02) shows that every chunk carries a `chunk-signature` calculated from its own data (the "Defining the Chunk Body" structure).
+- Corrected from the official docs: the source says "Each chunk has metadata, such as the signature of the previous chunk."; https://docs.aws.amazon.com/AmazonS3/latest/developerguide/sigv4-streaming.html (same page, retrieved 2026-12-02) shows that each chunk header carries `;chunk-signature=` with the signature of that chunk.
+- Corrected from the official docs: the source says "You send the first chunk with the seed signature."; https://docs.aws.amazon.com/AmazonS3/latest/developerguide/sigv4-streaming.html (same page, retrieved 2026-12-02) shows that the seed signature is only the previous signature in the string to sign of the first chunk.
+- Corrected from the official docs: the source says "including the signature of the previous chunk."; https://docs.aws.amazon.com/AmazonS3/latest/developerguide/sigv4-streaming.html (same page, retrieved 2026-12-02) shows that the final 0-byte chunk has its own `chunk-signature`.
 
 ## Related
 

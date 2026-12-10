@@ -61,7 +61,8 @@ Where:
 
 > [!NOTE]
 > You do not normalize URI paths for requests to Amazon S3. For example, you may have a bucket with an object named "my-object//example//photo.user". Normalizing the path changes the object name in the request to "my-object/example/photo.user". This is an incorrect path for that object.
-> - {{CanonicalQueryString}} specifies the URI-encoded query string parameters. You URI-encode name and values individually. You must also sort the parameters in the canonical query string alphabetically by key name. The sorting occurs after encoding. The query string in the following URI example is `prefix=somePrefix&marker=someMarker&max-keys=20`:
+
+- {{CanonicalQueryString}} specifies the URI-encoded query string parameters. You URI-encode name and values individually. You must also sort the parameters in the canonical query string alphabetically by key name. The sorting occurs after encoding. The query string in the following URI example is `prefix=somePrefix&marker=someMarker&max-keys=20`:
 
   Adapted (not in the official docs): the language tag was changed from java to text; the block is not Java code and its content is otherwise unchanged.
 
@@ -144,7 +145,8 @@ Where:
 > [!NOTE]
 > For the purpose of calculating an authorization signature, the host header and all `x-amz-*` headers, excluding `x-amz-content-sha256`, are required. However, in order to prevent data tampering, you should consider including all the headers in the signature calculation.
 > Signing the `x-amz-content-sha256` header is optional because S3 will use its value when calculating the received request payload hash.
-> - {{SignedHeaders}} is an alphabetically sorted, semicolon-separated list of lowercase request header names. The request headers in the list are the same headers that you included in the `CanonicalHeaders` string. In the previous examples, the value of {{SignedHeaders}} would be as follows:
+
+- {{SignedHeaders}} is an alphabetically sorted, semicolon-separated list of lowercase request header names. The request headers in the list are the same headers that you included in the `CanonicalHeaders` string. In the previous examples, the value of {{SignedHeaders}} would be as follows:
 
 **Examples 1 and 2**  
 
@@ -282,17 +284,17 @@ Because this GET request does not provide any body content, the `x-amz-content-s
 
 **CanonicalRequest**
 
-Adapted (not in the official docs): the language tag was changed from java to text; the block is not Java code and its content is otherwise unchanged.
+Adapted (not in the official docs): the language tag was changed from java to text; the block is not Java code and its content is otherwise unchanged. Blank lines that held only spaces were emptied so that the canonical request can reproduce the published hash; the block is otherwise unchanged.
 
 ```text
 GET
 /test.txt
-      
+
 host:examplebucket.s3.amazonaws.com
 range:bytes=0-9
 x-amz-content-sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 x-amz-date:20130524T000000Z
-      
+
 host;range;x-amz-content-sha256;x-amz-date
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 ```
@@ -337,8 +339,10 @@ This example PUT request creates an object (`test$file.text`) in `examplebucket`
 
 For information about the API action, see [PutObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html). 
 
+Adapted (not in the official docs): the request line was given the leading `/` of the request path (`/test$file.text`, `/?lifecycle`, `/?max-keys=2&prefix=J`), as the canonical request of the same example uses.
+
 ```xml
-PUT test$file.text HTTP/1.1
+PUT /test$file.text HTTP/1.1
 Host: examplebucket.s3.amazonaws.com
 Date: Fri, 24 May 2013 00:00:00 GMT
 Authorization: {{SignatureToBeCalculated}}
@@ -355,18 +359,18 @@ The following steps show signature calculations.
 
 **CanonicalRequest**
 
-Adapted (not in the official docs): the language tag was changed from java to text; the block is not Java code and its content is otherwise unchanged.
+Adapted (not in the official docs): the language tag was changed from java to text; the block is not Java code and its content is otherwise unchanged. Blank lines that held only spaces were emptied so that the canonical request can reproduce the published hash; the block is otherwise unchanged.
 
 ```text
 PUT
 /test%24file.text
-      
+
 date:Fri, 24 May 2013 00:00:00 GMT
 host:examplebucket.s3.amazonaws.com
 x-amz-content-sha256:44ce7dd67c959e0d3524ffac1771dfbba87d2b6b4b4e99e42034a8b803f8b072
 x-amz-date:20130524T000000Z
 x-amz-storage-class:REDUCED_REDUNDANCY
-      
+
 date;host;x-amz-content-sha256;x-amz-date;x-amz-storage-class
 44ce7dd67c959e0d3524ffac1771dfbba87d2b6b4b4e99e42034a8b803f8b072
 ```
@@ -406,10 +410,10 @@ AWS4-HMAC-SHA256 Credential=AKIAIOSFODNN7EXAMPLE/20130524/us-east-1/s3/aws4_requ
 
 The following GET request retrieves the lifecycle configuration of `examplebucket`. For information about the API action, see [GetBucketLifecycleConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketLifecycleConfiguration.html). 
 
-Adapted (not in the official docs): the language tag was changed from java to http; the block is not Java code and its content is otherwise unchanged.
+Adapted (not in the official docs): the language tag was changed from java to http; the block is not Java code and its content is otherwise unchanged. the request line was given the leading `/` of the request path (`/test$file.text`, `/?lifecycle`, `/?max-keys=2&prefix=J`), as the canonical request of the same example uses.
 
 ```http
-GET ?lifecycle HTTP/1.1
+GET /?lifecycle HTTP/1.1
 Host: examplebucket.s3.amazonaws.com
 Authorization: {{SignatureToBeCalculated}}
 x-amz-date: 20130524T000000Z 
@@ -422,7 +426,7 @@ Because the request does not provide any body content, the `x-amz-content-sha256
 
 **CanonicalRequest**
 
-Adapted (not in the official docs): the language tag was changed from java to text; the block is not Java code and its content is otherwise unchanged.
+Adapted (not in the official docs): the language tag was changed from java to text; the block is not Java code and its content is otherwise unchanged. Blank lines that held only spaces were emptied so that the canonical request can reproduce the published hash; the block is otherwise unchanged.
 
 ```text
 GET
@@ -431,7 +435,7 @@ lifecycle=
 host:examplebucket.s3.amazonaws.com
 x-amz-content-sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 x-amz-date:20130524T000000Z
-      
+
 host;x-amz-content-sha256;x-amz-date
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 ```
@@ -471,10 +475,10 @@ AWS4-HMAC-SHA256 Credential=AKIAIOSFODNN7EXAMPLE/20130524/us-east-1/s3/aws4_requ
 
 The following example retrieves a list of objects from `examplebucket` bucket. For information about the API action, see [ListObjects](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListObjects.html). 
 
-Adapted (not in the official docs): the language tag was changed from java to http; the block is not Java code and its content is otherwise unchanged.
+Adapted (not in the official docs): the language tag was changed from java to http; the block is not Java code and its content is otherwise unchanged. the request line was given the leading `/` of the request path (`/test$file.text`, `/?lifecycle`, `/?max-keys=2&prefix=J`), as the canonical request of the same example uses.
 
 ```http
-GET ?max-keys=2&prefix=J HTTP/1.1
+GET /?max-keys=2&prefix=J HTTP/1.1
 Host: examplebucket.s3.amazonaws.com
 Authorization: {{SignatureToBeCalculated}}
 x-amz-date: 20130524T000000Z 
@@ -487,7 +491,7 @@ Because the request does not provide a body, the value of `x-amz-content-sha256`
 
 **CanonicalRequest**
 
-Adapted (not in the official docs): the language tag was changed from java to text; the block is not Java code and its content is otherwise unchanged.
+Adapted (not in the official docs): the language tag was changed from java to text; the block is not Java code and its content is otherwise unchanged. Blank lines that held only spaces were emptied so that the canonical request can reproduce the published hash; the block is otherwise unchanged.
 
 ```text
 GET
@@ -496,7 +500,7 @@ max-keys=2&prefix=J
 host:examplebucket.s3.amazonaws.com
 x-amz-content-sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 x-amz-date:20130524T000000Z
-      
+
 host;x-amz-content-sha256;x-amz-date
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 ```
@@ -540,6 +544,9 @@ AWS4-HMAC-SHA256 Credential=AKIAIOSFODNN7EXAMPLE/20130524/us-east-1/s3/aws4_requ
 - Adapted (not in the official docs): the 13 code blocks tagged `java` in the source are HTTP requests, canonical requests, URLs or header lists, not Java code; only the language tag was changed (2 to `http`, 11 to `text`) and the block contents are unchanged.
 - The access key ID, secret access key and signatures in the examples are the AWS documentation placeholders (`AKIAIOSFODNN7EXAMPLE`, `wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY`) and example values, not real credentials.
 - The diagram referenced by "The following diagram illustrates the process, including the various components of the string to sign" is not reproduced.
+- Adapted (not in the official docs): blank lines inside code blocks that held only 6 spaces in the source were emptied so that the quoted canonical requests can reproduce the published hashes (content otherwise unchanged).
+- Adapted (not in the official docs): the request lines `PUT test$file.text`, `GET ?lifecycle` and `GET ?max-keys=2&prefix=J` in the examples were given the leading `/` of the request path (the canonical request of each example already starts with `/`).
+- Source inconsistency: the source says "Some use cases can process signature keys for up to 7 days."; https://docs.aws.amazon.com/AmazonS3/latest/developerguide/sig-v4-authenticating-requests.html (retrieved 2026-12-02) states that "The signed portions (using AWS Signatures) of requests are valid within 15 minutes of the timestamp in the request." The 7-day limit applies to presigned URLs (see sigv4-query-string-auth.md), not to a signature sent in the `Authorization` header.
 
 ## Related
 

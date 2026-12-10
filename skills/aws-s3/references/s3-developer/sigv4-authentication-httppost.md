@@ -56,8 +56,6 @@ To authenticate an HTTP POST request you do the following:
 
 Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/developerguide/sigv4-post-example.html
 
-A POST policy and a form that authenticate a request with AWS Signature Version 4 (the form fields `X-Amz-Credential`, `X-Amz-Algorithm`, `X-Amz-Date`, `Policy` and `X-Amz-Signature`):
-
 ```json
  1. { "expiration": "2015-12-30T12:00:00.000Z",
  2.   "conditions": [
@@ -76,6 +74,8 @@ A POST policy and a form that authenticate a request with AWS Signature Version 
 15.   ]
 16. }
 ```
+
+Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/developerguide/sigv4-post-example.html
 
 ```xml
  1. <html>
