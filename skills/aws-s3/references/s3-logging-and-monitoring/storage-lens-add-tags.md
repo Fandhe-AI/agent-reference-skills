@@ -31,10 +31,12 @@ The following examples demonstrate how to add AWS resource tags to an S3 Storage
 1. (Optional) If you want to remove a newly added entry, choose **Remove** next to the tag that you want to remove.
 
 1. Choose **Save changes**.
-Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage_lens_viewing.html
+Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-lens-get-tags.html
+
+Adapted (not in the official docs): removed `--tags`; `get-storage-lens-configuration-tagging` has no such option (tags are returned in the response).
 
 ```
-aws s3control get-storage-lens-configuration --account-id={{222222222222}} --config-id={{your-configuration-id}} --region={{us-east-1}}
+aws s3control get-storage-lens-configuration-tagging --account-id={{222222222222}} --region={{us-east-1}} --config-id={{your-configuration-id}}
 ```
 
 ## Notes
@@ -42,7 +44,8 @@ aws s3control get-storage-lens-configuration --account-id={{222222222222}} --con
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-lens-add-tags.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-lens-add-tags.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Dropped languages: java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - Omitted: the "Using the AWS CLI" section (the `put-storage-lens-configuration-tagging` example and its introductory text), because it writes the tags of the dashboard configuration with `PutStorageLensConfigurationTagging`, which the S3 Control API model (https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/s3-control/service/2018-08-20/s3-control-2018-08-20.json) describes as "Put or replace tags on an existing Amazon S3 Storage Lens configuration.", and the source gives no step that keeps the existing tags.
-- Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage_lens_viewing.html (retrieved 2026-12-02): the AWS CLI example of the source is omitted, so the read-only command that retrieves an S3 Storage Lens configuration is borrowed from the page "View an Amazon S3 Storage Lens dashboard configuration details" of this skill.
+- Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-lens-get-tags.html (retrieved 2026-12-02): the AWS CLI example of the source is omitted, so the read-only command that retrieves the tags of an S3 Storage Lens dashboard configuration is borrowed from the page "Retrieve AWS resource tags for a Storage Lens dashboard" of this skill.
+- Adapted from the official docs: the source example of the borrowed command passes `--tags` to `get-storage-lens-configuration-tagging`, which has no such parameter (`Tags` is a response field); the option was removed, as on the page it is borrowed from.
 
 ## Related
 
