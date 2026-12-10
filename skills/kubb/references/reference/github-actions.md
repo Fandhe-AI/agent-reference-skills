@@ -1,12 +1,12 @@
 # GitHub Action (inputs / outputs)
 
-`kubb-labs/action@v0` は `kubb studio build` で Studio build を公開し、結果を pull request に書く action。inputs / outputs / 実行フロー / ランタイム選択 / 依存インストール / build コメントの仕様。
+`kubb-labs/action@v0` is an action that publishes a Studio build with `kubb studio build` and writes the result to a pull request. Covers the inputs / outputs / execution flow / runtime selection / dependency install / build comment specification.
 
 ## Signature / Usage
 
-ワークフロー全体と権限は integrations の GitHub Actions ページを参照（公式: Publish Kubb builds with GitHub Actions）。入力の最小イメージ:
+For the whole workflow and permissions, see the GitHub Actions page in integrations (official: Publish Kubb builds with GitHub Actions). Minimal input sketch:
 
-Adapted (not in the official docs): 公式の `token` は任意（省略時は `id-token: write` の OIDC）。下は CI API key を渡す最小形で、公式ページに同じ断片はない。
+Adapted (not in the official docs): the official `token` is optional (when omitted, OIDC with `id-token: write` is used). The snippet below is the minimal form that passes a CI API key; the same snippet is not on the official page.
 
 Adapted (not in the official docs): third-party Actions are pinned to the commit SHA of the tag shown in the trailing comment (resolved 2026-12-10) instead of a mutable tag.
 
@@ -22,26 +22,26 @@ Adapted (not in the official docs): third-party Actions are pinned to the commit
 
 | Name | Default | Description |
 |------|---------|-------------|
-| `token` | — | 任意。organization の CI API key。省略時は job に `id-token: write` が必要で、action は GitHub ID token を Studio で 1 時間有効の key に交換する。どちらの key もログでマスクし、CLI へ `KUBB_TOKEN` として渡す |
-| `github-token` | `${{ github.token }}` | init pull request を開き、コメントを書くトークン |
-| `working-directory` | `.` | Kubb config と `package.json` があるフォルダー |
-| `config` | `kubb.config.ts` | `working-directory` 相対の config ファイルパス |
-| `install` | `true` | `package.json` が Kubb を列挙し `node_modules` が無いとき、lockfile から依存をインストールする。`false` で無効 |
-| `package-version` | `package.json` の `version` | build の正確な版。新しく、最後の release より高い必要がある。pull request の build は代わりに `1.0.29-pr.42.186` のような prerelease になる |
-| `bump` | — | `package-version` 未設定のとき `patch` / `minor` / `major`。日付版のプロジェクトでは拒否される |
+| `token` | — | Optional. The organization's CI API key. When omitted, the job needs `id-token: write`, and the action exchanges the GitHub ID token for a key valid for 1 hour in Studio. Either key is masked in logs and passed to the CLI as `KUBB_TOKEN` |
+| `github-token` | `${{ github.token }}` | Token used to open the init pull request and write the comment |
+| `working-directory` | `.` | Folder containing the Kubb config and `package.json` |
+| `config` | `kubb.config.ts` | Config file path relative to `working-directory` |
+| `install` | `true` | When `package.json` lists Kubb and `node_modules` is missing, installs dependencies from the lockfile. `false` disables it |
+| `package-version` | `version` of `package.json` | The exact version of the build. Must be new and higher than the last release. A pull request build becomes a prerelease such as `1.0.29-pr.42.186` instead |
+| `bump` | — | `patch` / `minor` / `major` when `package-version` is not set. Rejected for projects with date versions |
 
 ### Outputs
 
 | Name | Description |
 |------|-------------|
-| `build-id` | Studio が build を保存した ID |
-| `package-name` | package 名（Studio がプロジェクトから取る） |
-| `package-version` | package のバージョン |
-| `tarball-url` | package tarball の URL |
+| `build-id` | The ID under which Studio stored the build |
+| `package-name` | The package name (taken by Studio from the project) |
+| `package-version` | The package version |
+| `tarball-url` | URL of the package tarball |
 | `integrity` | tarball の SHA-512 integrity |
-| `runner-url` | build を保持する CI runner の Studio URL |
-| `editor-url` | 出力の読み取り専用 Studio エディター |
-| `files-added`, `files-changed`, `files-removed` | pull request 上の直前 build からの追加・変更・削除ファイル数。無ければ `0` |
+| `runner-url` | Studio URL of the CI runner that holds the build |
+| `editor-url` | Read-only Studio editor for the output |
+| `files-added`, `files-changed`, `files-removed` | Number of files added, changed, and removed since the previous build on the pull request. `0` if there is none |
 
 ### Environment variables
 
@@ -51,57 +51,57 @@ Adapted (not in the official docs): third-party Actions are pinned to the commit
 
 ### Run flow
 
-- fork からの pull request はスキップ（GitHub が secrets を隠すため）。pull request のクローズ時はその CI runner を削除する。config ファイルが無ければ `kubb/init-*` pull request を開いて停止する
-- `install` が `true`、`package.json` が Kubb を列挙、`node_modules` 無しなら lockfile からインストールし、その後 `kubb studio build` を実行して outputs を設定し、pull request コメントを書く
-- 各 pull request は 1 つの CI runner と 1 つのコメントを再利用する。各ブランチの push は 1 つの CI runner を再利用しコメントは書かない
-- build が失敗するとコメントがエラーと workflow run へのリンクを示し、step も失敗する
+- Pull requests from forks are skipped (GitHub hides secrets). When a pull request is closed, its CI runner is deleted. If the config file is missing, it opens a `kubb/init-*` pull request and stops
+- If `install` is `true`, `package.json` lists Kubb, and there is no `node_modules`, it installs from the lockfile, then runs `kubb studio build`, sets the outputs, and writes the pull request comment
+- Each pull request reuses one CI runner and one comment. Each branch push reuses one CI runner and writes no comment
+- If the build fails, the comment shows the error and a link to the workflow run, and the step also fails
 
 ### Kubb version
 
-action は `working-directory`（workspace が hoist する場合は lockfile のフォルダー）の `node_modules/.bin/kubb` を実行する。build はプロジェクトの Kubb 版を使い、5.6.2 以降が必要。ローカルインストールが無ければ `npx` で `@kubb/cli@^5.38.0`、`@kubb/studio@^5.38.0`、`@kubb/build@^5.38.0` を実行する。プロジェクトの Kubb が 5.40.0 以降で `@kubb/build` が無い場合は、Kubb の版に合う `@kubb/build` を一時フォルダーにインストールして `KUBB_BUILD_PATH` として渡す。
+The action runs `node_modules/.bin/kubb` in `working-directory` (or in the lockfile folder if the workspace hoists). The build uses the project's Kubb version, which must be 5.6.2 or later. Without a local install, it runs `@kubb/cli@^5.38.0`, `@kubb/studio@^5.38.0`, and `@kubb/build@^5.38.0` through `npx`. If the project's Kubb is 5.40.0 or later and `@kubb/build` is missing, it installs the `@kubb/build` matching the Kubb version into a temporary folder and passes it as `KUBB_BUILD_PATH`.
 
 ### Dependency install
 
-`install` が `true` のとき、リポジトリルートまでで最も近い lockfile から依存をインストールする。次の両方を満たす場合のみ実行する:
+When `install` is `true`, it installs dependencies from the nearest lockfile up to the repository root. It runs only when both of the following hold:
 
-- `working-directory` または lockfile 隣の `package.json` の `dependencies` / `devDependencies` が `kubb` か `@kubb/*` を列挙
-- `node_modules` が無い
+- `dependencies` / `devDependencies` of the `package.json` in `working-directory` or next to the lockfile list `kubb` or `@kubb/*`
+- `node_modules` is missing
 
 | Lockfile | Command |
 |----------|---------|
 | `package-lock.json`, `npm-shrinkwrap.json` | `npm ci --no-audit --no-fund` |
 | `pnpm-lock.yaml` | `pnpm install --frozen-lockfile` |
-| `__metadata` 付きの `yarn.lock` | `yarn install --immutable`（Yarn 2 以降） |
-| `__metadata` 無しの `yarn.lock` | `yarn install --frozen-lockfile`（Yarn 1） |
+| `yarn.lock` with `__metadata` | `yarn install --immutable` (Yarn 2 and later) |
+| `yarn.lock` without `__metadata` | `yarn install --frozen-lockfile` (Yarn 1) |
 | `bun.lock`, `bun.lockb` | `bun install --frozen-lockfile` |
 
-- 1 フォルダーに複数の lockfile があれば `packageManager` が示すマネージャーのものを選ぶ
-- インストール後は lockfile が pin する `kubb`（workspace が root へ hoist したものを含む）を実行する
-- pnpm / Yarn / Bun は `PATH` から使う。`packageManager` が pnpm / Yarn を示し `PATH` に無ければ、そのマネージャーに `corepack enable` を実行する（shim は後続 step にも残る）
-- Yarn 2 以降は `nodeLinker: node-modules` が必要（Kubb は Plug'n'Play 経由で plugin を読み込まない）
-- パッケージマネージャーは `PATH` から名前で実行されるため、[Aikido Safe Chain](https://github.com/AikidoSec/safe-chain) のような shim がインストールするパッケージを検査できる。corepack がダウンロードする pnpm / Yarn の release は検査されない
-- インストールが失敗するとコメントがエラーを示す（build 失敗と同じ）。lockfile が無ければ step は失敗し、lockfile のコミットか、`id-token: write` の無い別 job でのインストールを促す
+- If one folder has multiple lockfiles, it picks the one for the manager indicated by `packageManager`
+- After install, it runs the `kubb` pinned by the lockfile (including one the workspace hoisted to the root)
+- pnpm / Yarn / Bun are used from `PATH`. If `packageManager` indicates pnpm / Yarn and it is not on `PATH`, it runs `corepack enable` for that manager (the shim persists into later steps)
+- Yarn 2 and later need `nodeLinker: node-modules` (Kubb does not load plugins through Plug'n'Play)
+- The package manager is run by name from `PATH`, so a shim such as [Aikido Safe Chain](https://github.com/AikidoSec/safe-chain) can inspect the packages being installed. The pnpm / Yarn releases that corepack downloads are not inspected
+- If the install fails, the comment shows the error (same as a build failure). If there is no lockfile, the step fails and asks you to commit a lockfile or to install in a separate job without `id-token: write`
 
 > [!WARNING]
-> install script は action と同じユーザーで動く。action は `INPUT_*`（`token` / `github-token` など）と `ACTIONS_*` の token / URL 変数を環境から外すが、step の残りの環境（`env:` に設定した `GITHUB_TOKEN` など）は届く。job の `env:` に secret を置かない。依存の install script が信頼できない場合は、前の step で同じ job にインストールしても `id-token: write` は守られない（その job のすべての `run` step が ID token を求められる）。action にインストールさせるか、`id-token: write` の無い別 job でインストールする。
+> Install scripts run as the same user as the action. The action removes `INPUT_*` (`token` / `github-token`, etc.) and the `ACTIONS_*` token / URL variables from the environment, but the rest of the step's environment (such as `GITHUB_TOKEN` set in `env:`) reaches them. Do not put secrets in the job's `env:`. If the dependencies' install scripts are not trusted, installing in an earlier step of the same job does not protect `id-token: write` (every `run` step in that job can request an ID token). Let the action do the install, or install in a separate job without `id-token: write`.
 
 ### Build comment
 
-コメントは package 名と版、`npm i <tarball-url>` コマンド、base ブランチおよび直前 build に対する生成ファイルの変更を示す。各セクションは最大 50 ファイルの折りたたみ一覧:
+The comment shows the package name and version, the `npm i <tarball-url>` command, and the generated-file changes against the base branch and the previous build. Each section is a collapsed list of up to 50 files:
 
 | Section | Compared with | Without a base |
 |---------|---------------|----------------|
-| Changes against the base branch | `push` トリガーによる base ブランチの最新 build。見出しはそのコミットへリンク | base ブランチへの push でワークフローを実行するよう促す |
-| Changes since the previous build | 同じ pull request 上の直前 build。見出しはそのコミットへリンク、または日付を表示 | 最初の build としてファイル数を報告 |
+| Changes against the base branch | The latest base branch build from a `push` trigger. The heading links to that commit | Prompts you to run the workflow on pushes to the base branch |
+| Changes since the previous build | The previous build on the same pull request. The heading links to that commit or shows a date | Reports the file counts as the first build |
 
-コメントの末尾に package のダウンロードとエディターへのリンク、有効期限、元のコミットが付く。base ブランチとの比較には base ブランチの build が必要。そのブランチへの push でもワークフローを実行する。
+At the end of the comment are links to the package download and the editor, the expiry, and the source commit. Comparing with the base branch needs a build of the base branch, so run the workflow on pushes to that branch too.
 
 ## Notes
 
-- Source: https://kubb.dev/docs/5.x/reference/github-actions （kubb@5.40.0 の docs/5.x/reference/github-actions.md、取得日 2026-12-10）。`secrets.KUBB_STUDIO_TOKEN` は説明用のシークレット名で、原文の値ではない
-- Migration (5.20 → 5.40): `snapshot` は `build` に改名（`kubb studio build`、output `snapshot-id` → `build-id`、`agent-url` → `runner-url`、コメントの `Changes since the previous snapshot` → `Changes since the previous build`、5.34.0 の Studio 用語変更）。`token` は任意になり OIDC（`id-token: write`）で 1 時間 key に交換できる。`install` と `bump` の input、`package-version` が「新しく最後の release より高い」正確な版であること、Dependency install の表、`INPUT_*` / `ACTIONS_*` の除去、`KUBB_BUILD_PATH` の自動設定は docs diff 5.20 → 5.40 による（changelog に個別記録なし）。`package-name` input は 5.40.0 の inputs 表に無い（削除か否かは公式未確認）
-- 公式ページは可変タグ `kubb-labs/action@v0` を使う。本ページの例は `v0` が指すコミット SHA に pin した（2026-12-10 解決、上記 Adapted 行）
-- 公式ページの「Without a base」「A pull request build gets a prerelease」の挙動は原文どおりで、実機では未検証
+- Source: https://kubb.dev/docs/5.x/reference/github-actions (docs/5.x/reference/github-actions.md of kubb@5.40.0, retrieved 2026-12-10). `secrets.KUBB_STUDIO_TOKEN` is an illustrative secret name, not a value from the original
+- Migration (5.20 → 5.40): `snapshot` was renamed to `build` (`kubb studio build`, output `snapshot-id` → `build-id`, `agent-url` → `runner-url`, comment `Changes since the previous snapshot` → `Changes since the previous build`, the Studio terminology change in 5.34.0). `token` became optional and can be exchanged for a 1-hour key by OIDC (`id-token: write`). The `install` and `bump` inputs, `package-version` being an exact version that is "new and higher than the last release", the Dependency install table, the removal of `INPUT_*` / `ACTIONS_*`, and the automatic setting of `KUBB_BUILD_PATH` come from the docs diff 5.20 → 5.40 (no individual changelog entry). The `package-name` input is not in the 5.40.0 inputs table (whether it was removed is unconfirmed in the official docs)
+- The official page uses the mutable tag `kubb-labs/action@v0`. This page's example is pinned to the commit SHA that `v0` points to (resolved 2026-12-10, see the Adapted line above)
+- The behaviors described on the official page for "Without a base" and "A pull request build gets a prerelease" are as in the original and have not been verified in practice
 
 ## Related
 

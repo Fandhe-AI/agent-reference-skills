@@ -134,7 +134,7 @@ throw new Diagnostics.Error({
 
 ## Notes
 
-- Source: https://kubb.dev/docs/5.x/reference/kit/engine (kubb@5.40.0 の docs/5.x/reference/kit/engine.md、取得日 2026-12-10)
+- Source: https://kubb.dev/docs/5.x/reference/kit/engine (kubb@5.40.0, docs/5.x/reference/kit/engine.md, retrieved 2026-12-10)
 - Migration (5.20 → 5.40): the `fileRefs` option of `createKubb` (the folders a `$ref` may read from, v5.19.1) is replaced by `harness`, built with `createHarness`, which wins over the config's new `security` option (v5.29.0, #4842). `BuildOutput.driver` is deprecated: use `files`, `input`, `storage` on the same result and `kubb.config` for the plugins (`reference/deprecations.md`). `BuildOutput.sources` is new. `Kubb.generate` compares configs that share a `shared` path (v5.22.0, #4352). Renamed types: `CreateKubbOptions` → `KubbOptions`, `KubbDriver` → `Driver` (v5.27.0, #4801; old names removed in v6). `Diagnostics.code` and `Diagnostics.docsUrl` are listed on the 5.40 page. A plugin that throws fails only itself with `KUBB_PLUGIN_FAILED` (v5.29.0, #4834).
 - `createKubb` applies the same defaults as `defineConfig`, so a shared config generates the same files from the CLI and from a script. Import it from `@kubb/core` for a bare engine without package defaults.
 

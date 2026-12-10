@@ -1,6 +1,6 @@
 # Claude Code プラグイン
 
-> 削除済み: Kubb の Claude Code プラグインは Kubb 5.32.0 で削除された。以下は 5.20 時点の記録。
+> Removed: Kubb's Claude Code plugin was removed in Kubb 5.32.0. The rest of this page is a record as of 5.20.
 
 Kubb 公式の Claude Code プラグイン。スラッシュコマンドと Agent を追加し、OpenAPI 仕様からコード生成を行う。コマンドは `kubb` CLI を実行するため、チャットでのビルドとターミナルでのビルドが一致する（Kubb 5.20.0 の docs 5.x ai/claude と `tools/claude/` に準拠）。
 

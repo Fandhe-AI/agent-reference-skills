@@ -217,7 +217,7 @@ When `setup` awaits something before it calls a composable, the composable still
 
 ## Notes
 
-- Source: https://kubb.dev/docs/5.x/reference/kit/plugins (kubb@5.40.0 の docs/5.x/reference/kit/plugins.md、取得日 2026-12-10)
+- Source: https://kubb.dev/docs/5.x/reference/kit/plugins (docs/5.x/reference/kit/plugins.md of kubb@5.40.0, retrieved 2026-12-10)
 - Migration (5.20 → 5.40): `addGenerator` and `defineGenerator` are deprecated in favor of `defineTemplate` and `addTemplate` (v5.23.5, #4741; removed in Kubb v6 per `reference/deprecations.md`). `setMacros` is deprecated and `addMacro(...macros)` takes several macros (v5.23.5, #4742). `setPrinter` was added in v5.23.2 (#4701), `provide` / `from` / `code` in v5.23.2 (#4719), and `PluginOptions` / `ResolvedPluginOptions` are exported from v5.23.0 (#4679). The `kubb` argument of `setup` is documented as `KitSetupContext` (the `@kubb/kit` type definitions extend core's `KubbPluginSetupContext` with the kit composables as methods); the 5.20 docs named `KubbPluginSetupContext`. The kit type definitions still list the deprecated `addGenerator` method on that context.
 - `definePlugin` is deprecated. Use `defineExtension` with `kind: 'plugin'`: rename the call and add `kind: 'plugin'`.
 - The `Plugin` the factory returns keeps the user's raw options in `plugin.options` and takes its `name` from `meta.name`.

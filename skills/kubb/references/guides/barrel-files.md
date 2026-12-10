@@ -19,7 +19,7 @@ export default defineConfig({
 
 ## Plugin 単位で調整する
 
-Plugin の `output` 内に `barrel` を設定すると、その Plugin の barrel を変更または無効化できる。`nested: true` は 1 つの flat な barrel の代わりに各サブディレクトリへ `index.ts` を書き出す。`false` はその Plugin の barrel を生成せず、ルート barrel からもそのファイルを除外する。`namespace` は nested barrel を有効にし、サブフォルダごとに名前付き namespace（`PetService` など）を足す（Plugin のみ）。
+Setting `barrel` inside a plugin's `output` changes or disables that plugin's barrel. `nested: true` writes an `index.ts` into each subdirectory instead of one flat barrel. `false` generates no barrel for that plugin and also excludes its files from the root barrel. `namespace` enables nested barrels and adds a named namespace per subfolder (such as `PetService`) (plugins only).
 
 ```typescript
 import { defineConfig } from 'kubb/config'
@@ -40,7 +40,7 @@ export default defineConfig({
 
 - Plugin が barrel を持つのは `output.mode: 'directory'` のときのみ（ファイル拡張子のない `output.path` が暗黙にこのモードを意味する）。
 - `type` の違いの詳細は `@kubb/plugin-barrel` の options（`type`）を参照。
-- Source: https://kubb.dev/docs/5.x/how-to/recipes#barrel-files (kubb@5.40.0 の docs/5.x/how-to/recipes.md、取得日 2026-12-10). The plugin-level settings are in https://kubb.dev/extensions/kubb-labs/plugin-barrel (packages/plugin-barrel/docs/{overview,options}.md and guides/barrel-rules.md of kubb@5.40.0)
+- Source: https://kubb.dev/docs/5.x/how-to/recipes#barrel-files (kubb@5.40.0 docs/5.x/how-to/recipes.md, retrieved 2026-12-10). The plugin-level settings are in https://kubb.dev/extensions/kubb-labs/plugin-barrel (packages/plugin-barrel/docs/{overview,options}.md and guides/barrel-rules.md of kubb@5.40.0)
 - Removed upstream (5.40): the standalone `docs/5.x/how-to/barrel-files` page is gone; its content moved into the "Add barrel files" section of [recipes.md](./recipes.md) (`how-to/recipes#barrel-files`) and the `@kubb/plugin-barrel` docs. The 5.40 recipe keeps the defaults table (root barrel off; plugin folder `{ type: 'named' }` from the plugin's default `output`) and the example above, and states that your own `output` on a plugin replaces its default, barrel included, so set `barrel` in it or the plugin falls back to the root `output.barrel`.
 - Migration (5.20 → 5.40): the plugin-barrel overview adds `namespace` (plugin only; turns on nested barrels and adds a named namespace per subfolder, such as `PetService`) next to `type` and `nested`, and `shared: { path }` (v5.22.0, #4352) makes barrels re-export the shared schemas a config defines, with no barrel in the shared directory. `pluginBarrel()` takes no arguments and reads the plugin's resolver from the running `kubb:plugins:end` hook (v5.23.2, #4711). A barrel written outside the output root fails with `KUBB_PATH_TRAVERSAL` and types go in a separate `export type` statement (v5.20.2, #4634).
 - Migration (5.11 → 5.20): the root `output.barrel` is no longer described as "the default every plugin inherits"; a plugin inherits it only when its own `output` sets no `barrel` (docs diff 5.11 → 5.20, see also `reference/configuration`)

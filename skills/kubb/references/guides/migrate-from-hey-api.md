@@ -119,7 +119,7 @@ pluginFetch({ validator: { request: 'zod', params: 'zod', response: 'zod' } }),
 
 ## Notes
 
-- Source: https://kubb.dev/docs/5.x/migrate/from-hey-api (kubb@5.40.0 の docs/5.x/migrate/from-hey-api.md、取得日 2026-12-10)
+- Source: https://kubb.dev/docs/5.x/migrate/from-hey-api (docs/5.x/migrate/from-hey-api.md of kubb@5.40.0, retrieved 2026-12-10)
 - Differences from HeyAPI (official text): the result also has `status`, and a check on it narrows `data` and `error`. With `throwOnError: true` on a call, HeyAPI throws the error body, while Kubb throws a `ResponseError` with the body in `error.data`. When an operation lists several security schemes, HeyAPI sends the token to each; Kubb sends the first one that `auth` returns a token for, so return the right credential per scheme: `client.setConfig({ auth: (scheme) => (scheme.type === 'apiKey' ? apiKey : token) })`.
 - Condensed from the official page: the package-manager tabs (pnpm / npm / yarn / bun) and the HeyAPI "before" snippets are not reproduced; the Kubb-side snippets are verbatim.
 - Migration (5.20 → 5.40): this page is new in the 5.40 docs (`docs/5.x/migrate/`). Version-to-version Kubb migration is in [migration-guide.md](./migration-guide.md).

@@ -22,9 +22,9 @@ npm install -D unplugin-kubb @kubb/core
 
 ### `config`
 
-- **型**: `UserConfig`（`{ config?: UserConfig }`）
-- **必須**: `false`
-- **説明**: Kubb の生成設定（input, output, plugins 等）。共有の `kubb.config.ts` を import して渡す。`config` は単一のオブジェクトで、`defineConfig` が受け付ける配列形式・関数形式は不可。省略時はプラグインが CLI と同様に `kubb.config.*` を探し、`input` を持つ config をすべてビルドする
+- **Type**: `UserConfig` (`{ config?: UserConfig }`)
+- **Required**: `false`
+- **Description**: Kubb generation config (input, output, plugins, etc.). Import a shared `kubb.config.ts` and pass it. `config` is a single object; the array and function forms that `defineConfig` accepts are not allowed. If omitted, the plugin looks for `kubb.config.*` as the CLI does and builds every config that has an `input`
 
 ## import パス
 
@@ -92,7 +92,7 @@ export default {
 }
 ```
 
-Rspack は `import kubb from 'kubb/rspack'`（`rspack.config.ts`）で同じ形。
+Rspack has the same shape with `import kubb from 'kubb/rspack'` (`rspack.config.ts`).
 
 ### esbuild
 
@@ -163,18 +163,18 @@ module.exports = {
 
 ## Notes
 
-- Vite / Nuxt / Astro の統合は**ビルド時のみ**生成する。開発サーバーを起動する前に `kubb generate` を実行する（spec のモジュール import は Vite の dev server でも動く）。watch の再ビルドは最初の出力を再利用するため、spec や `kubb.config.ts` を変えたらビルドを再起動する。Kubb が失敗するとビルドも失敗する
+- The Vite / Nuxt / Astro integrations generate **at build time only**. Run `kubb generate` before starting the dev server (importing a spec as a module also works in the Vite dev server). Watch rebuilds reuse the first output, so restart the build when you change the spec or `kubb.config.ts`. If Kubb fails, the build fails
 - バンドラー連携は `defineConfig` と同じ既定値を適用し、ビルド中に `output.format` / `output.lint` / `output.postGenerate` を実行する。サマリーは表示するが `json` / `file` / `html` reporter は実行しない（それらのレポートが必要なら CLI を使う）。`config` を省略すると連携は CLI と同様に `kubb.config.ts` を読み込み、`*.openapi.yaml` の import も使える（overview の "Import a spec" と integrations の openapi-import ページを参照）
 - Migration (5.11 → 5.20): the 5.11.0 docs said bundler integrations apply fewer defaults than the CLI and run no `output.postGenerate`; the 5.20.0 docs state the opposite as above. The changelog records `unplugin-kubb` honoring `output.format`, `output.lint` and `output.postGenerate` (#4196) and applying the `defineConfig` defaults with a printed summary (5.9.4, #4293); it also records `kubb()` without a `config` option loading `kubb.config.ts` (5.12.6, #4402). Official bundler pages now import the config as `./kubb.config.ts` for Vite / Rollup / Rolldown / esbuild; the webpack / Rspack / Farm / Nuxt / Astro pages still say `./kubb.config` (kept verbatim)
-- Source: https://kubb.dev/docs/5.x/integrations/build-tools （kubb@5.40.0 の docs/5.x/integrations/build-tools.md と integrations/build-tools/*.md、取得日 2026-12-10）
-- Migration (5.20 → 5.40): 公式ページは `integrations/<tool>` から `integrations/build-tools/<tool>` に移動し、`integrations/overview` は Studio / CI / Build tools / openapi-import / AI assistants の入口になった。webpack / Rspack の例は `./kubb.config.ts` を import する（5.20.0 は `./kubb.config`）。Rollup の例は `@rollup/plugin-typescript` を併用する。esbuild の設定ファイルは `build.ts`。`config` を省略すると `input` を持つ全 config をビルドする（`UnpluginKubbOptions.config` は `config?: UserConfig`、`packages/unplugin-kubb/src/unpluginFactory.ts`、5.12.6 #4402）。変更履歴: `unplugin-kubb` は 5.34.0 で symlink 経由のパス（macOS の `/var` など）でも config の `input` を spec として読み込むよう修正（#4916）、5.30.0 で関数内の `enum` がオブジェクトにコンパイルされるよう修正（#4880）。
-- Import a spec as a module: config の `input` ファイル、または `*.openapi.yaml` / `*.openapi.yml` を import すると全プラグインの出力が 1 つのモジュールとして得られる（ファイルは書かれず、Vite の dev server でも動く）。
+- Source: https://kubb.dev/docs/5.x/integrations/build-tools (docs/5.x/integrations/build-tools.md and integrations/build-tools/*.md of kubb@5.40.0, retrieved 2026-12-10)
+- Migration (5.20 → 5.40): The official pages moved from `integrations/<tool>` to `integrations/build-tools/<tool>`, and `integrations/overview` became the entry point for Studio / CI / Build tools / openapi-import / AI assistants. The webpack / Rspack examples import `./kubb.config.ts` (5.20.0 had `./kubb.config`). The Rollup example is used together with `@rollup/plugin-typescript`. The esbuild config file is `build.ts`. If `config` is omitted, every config with an `input` is built (`UnpluginKubbOptions.config` is `config?: UserConfig`, `packages/unplugin-kubb/src/unpluginFactory.ts`, 5.12.6 #4402). Change history: `unplugin-kubb` was fixed in 5.34.0 to load the config `input` as a spec also through symlinked paths (such as `/var` on macOS) (#4916), and in 5.30.0 so that an `enum` inside a function compiles to an object (#4880).
+- Import a spec as a module: importing the config's `input` file, or a `*.openapi.yaml` / `*.openapi.yml`, gives the output of all plugins as one module (no files are written, and it works in the Vite dev server).
 
   ```ts [src/pets.ts]
   import { type Pet, petStatusEnum } from './petStore.openapi.yaml'
   ```
 
-  `input` が一致する config（無ければ最初の `input` を持たない config）を使う。プラグインが別ファイルに書くコード（クライアントランタイムなど）はモジュールに含まれない。`tsc` やエディタの型には公式の openapi-import（`/docs/5.x/integrations/openapi-import`）を追加する。`.json` の import には openapi-import は型を与えない。
+  The config whose `input` matches is used (otherwise the first config without an `input`). Code that plugins write to other files, such as the client runtime, is not included in the module. For `tsc` and editor types, add the official openapi-import (`/docs/5.x/integrations/openapi-import`). openapi-import provides no types for `.json` imports.
 - Vue CLI の節は 5.20.0 の README と docs 5.x のどちらにも記載がない（旧版ページ由来で残している）。Vue CLI は webpack ベースのため `webpack` 統合と同じ書き方になる想定
 - Rolldown と Farm は v5 で追加された統合
 - v5 では config は `kubb/config` の `defineConfig`、`input` は直接指定（`input: { path }` は `KUBB_LEGACY_INPUT`）

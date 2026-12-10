@@ -77,7 +77,7 @@ Without `base`, the result depends on the backend.
 
 ## Notes
 
-- Source: https://kubb.dev/docs/5.x/reference/kit/storage (kubb@5.40.0 の docs/5.x/reference/kit/storage.md、取得日 2026-12-10)
+- Source: https://kubb.dev/docs/5.x/reference/kit/storage (docs/5.x/reference/kit/storage.md of kubb@5.40.0, retrieved 2026-12-10)
 - Migration (5.20 → 5.40): the `readKeys(base)` / `empty(base)` contract now matches on a folder boundary (`${base}/`) and returns keys relative to `base` on every backend; the 5.20 example filtered with `k.startsWith(base)`, which also matched a sibling such as `${base}2/`. `fsStorage().readKeys()` lists hidden files, such as those in `src/gen/.kubb`, and `output.clean` deletes them (v5.32.0, #4893). Earlier: `Storage` gained a required `name` member and `writeItem` an optional third argument `{ stored }` (5.11 → 5.20); `kubbStorage` was reduced to `getItem`, `setItem` and `removeItem` in v5.13.0 (#4418).
 
 ## Related

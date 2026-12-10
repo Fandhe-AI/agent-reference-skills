@@ -115,7 +115,7 @@ export const pluginExample = defineExtension({
 
 ## Notes
 
-- Source: https://kubb.dev/docs/5.x/reference/kit/manifest (kubb@5.40.0 の docs/5.x/reference/kit/manifest.md、取得日 2026-12-10)
+- Source: https://kubb.dev/docs/5.x/reference/kit/manifest (docs/5.x/reference/kit/manifest.md of kubb@5.40.0, retrieved 2026-12-10)
 - Migration (5.20 → 5.40): `runtimeDependencies` was added in v5.33.0 (#4902); `beta` in v5.21.2 (#4671); `kubb search` (v5.34.0, #4912) also reads the manifest, and the Studio agent is now called the Studio runner (v5.34.0, #4918). `isExtensionManifest` and `manifestProblems` are exported from `kubb/kit`.
 - Readers ignore unknown top-level keys.
 - Generation does not read the manifest; at runtime Kubb reads the extension's `meta`. Import only `compatibility` so a bundler leaves the rest (including `options`) out of your build.

@@ -75,7 +75,7 @@ When the input is invalid, throw from `parse()` with a clear message.
 
 ## Notes
 
-- Source: https://kubb.dev/docs/5.x/reference/kit/adapters (kubb@5.40.0 の docs/5.x/reference/kit/adapters.md、取得日 2026-12-10)
+- Source: https://kubb.dev/docs/5.x/reference/kit/adapters (kubb@5.40.0, docs/5.x/reference/kit/adapters.md, retrieved 2026-12-10)
 - For OpenAPI 2.0, 3.0, 3.1, and 3.2 use the official `@kubb/adapter-oas`; `defineConfig` from `kubb/config` sets it when the config has no `adapter`. Write a custom adapter only for other specs (AsyncAPI, GraphQL, JSON Schema, gRPC).
 - `createAdapter` is deprecated (removed in Kubb v6). Use `defineExtension` with `kind: 'adapter'`: rename the call and add `kind: 'adapter'`.
 - Cross-references need no adapter hook: every plugin resolves `$ref` imports through `resolver.imports`, which defaults each ref to its pointer's last segment. An adapter that renames a schema stamps `targetName` on every ref node pointing at it.

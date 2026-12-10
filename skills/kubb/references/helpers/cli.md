@@ -1,6 +1,6 @@
 # kubb（CLI）
 
-OpenAPI 仕様からコードを生成する Kubb の CLI ツール（Kubb 5.40.0 / docs 5.x reference/commands）。CLI のパッケージ名は `kubb`（v4 の `@kubb/cli` は不要）。`kubb` パッケージに CLI・コアランタイム・OpenAPI adapter・TypeScript/TSX/Markdown パーサーが同梱される。
+The Kubb CLI tool that generates code from an OpenAPI spec (Kubb 5.40.0 / docs 5.x reference/commands). The CLI package is named `kubb` (the v4 `@kubb/cli` is not needed). The `kubb` package bundles the CLI, the core runtime, the OpenAPI adapter, and the TypeScript/TSX/Markdown parsers.
 
 ## インストール
 
@@ -11,7 +11,7 @@ bun add -d kubb
 yarn add -D kubb
 ```
 
-`npx kubb init` で直接ウィザードを起動することもできる。各コマンドの詳細は commands カテゴリ（[init](../commands/init.md) / [generate](../commands/generate.md) / [validate](../commands/validate.md) / [studio](../commands/studio.md) / [add](../commands/add.md) / [update](../commands/update.md) / [list](../commands/list.md) / [search](../commands/search.md) / [remove](../commands/remove.md) / [self-update](../commands/self-update.md)）を参照。
+You can also start the wizard directly with `npx kubb init`. For details on each command, see the commands category ([init](../commands/init.md) / [generate](../commands/generate.md) / [validate](../commands/validate.md) / [studio](../commands/studio.md) / [add](../commands/add.md) / [update](../commands/update.md) / [list](../commands/list.md) / [search](../commands/search.md) / [remove](../commands/remove.md) / [self-update](../commands/self-update.md)).
 
 ## コマンド一覧（v5）
 
@@ -20,28 +20,28 @@ USAGE:
   kubb <command> [options]
 ```
 
-引数なしの `kubb` は `kubb generate` を実行する。`kubb --help` が全コマンドと `generate` のオプションを表示する。
+`kubb` with no arguments runs `kubb generate`. `kubb --help` shows all commands and the `generate` options.
 
 | コマンド | 説明 |
 |---------|------|
 | `kubb init` | 設定の作成・プラグインのインストール・最初の生成まで行う対話ウィザード。`--input` / `--output` / `--plugins` でプロンプトをスキップ |
-| `kubb generate [input]`（または `kubb`） | `kubb.config.ts` に基づきコード生成パイプラインを実行。デフォルトコマンド |
-| `kubb validate <input>` | 生成せず、設定済みアダプターで spec を検証 |
-| `kubb add [ids...]` | Kubb レジストリから plugin / adapter / parser をレビュー済みバージョンでインストール。plugin / parser は `kubb.config.ts` に追加、adapter は追加すべきコードを表示 |
-| `kubb update [ids...]` | インストール済み拡張をレジストリが pin するバージョンへ更新 |
-| `kubb list` | インストール済み拡張と更新の有無を一覧 |
-| `kubb search <query>` | plugin / adapter / parser をレジストリから単語で検索 |
-| `kubb remove [ids...]` | plugin / parser を `kubb.config.ts` から削除し、そのパッケージをアンインストール |
-| `kubb studio [action]` | プロジェクトを Kubb Studio に接続 |
-| `kubb self-update` | Kubb CLI を最新版へ更新 |
+| `kubb generate [input]` (or `kubb`) | Runs the code generation pipeline based on `kubb.config.ts`. Default command |
+| `kubb validate <input>` | Validates the spec with the configured adapter, without generating |
+| `kubb add [ids...]` | Installs plugins / adapters / parsers from the Kubb registry at reviewed versions. Plugins / parsers are added to `kubb.config.ts`; for an adapter, the code to add is printed |
+| `kubb update [ids...]` | Updates installed extensions to the versions pinned by the registry |
+| `kubb list` | Lists installed extensions and whether updates are available |
+| `kubb search <query>` | Searches the registry for plugins / adapters / parsers by keyword |
+| `kubb remove [ids...]` | Removes plugins / parsers from `kubb.config.ts` and uninstalls their packages |
+| `kubb studio [action]` | Connects the project to Kubb Studio |
+| `kubb self-update` | Updates the Kubb CLI to the latest version |
 
 各コマンドは `--help` で詳細を表示する（`kubb --help`、`kubb add --help` など）。
 
-### 拡張コマンド（add / update / list / search / remove）の共通規則
+### Common rules for the extension commands (add / update / list / search / remove)
 
-- registry id は `<owner>/<slug>`（例: `acme/plugin-graphql`）。bare な `<slug>`（`plugin-zod`）は `kubb-labs/<slug>`。両部とも小文字と数字を単一ハイフンで連結し、他の形はエラー。未知の id では `add` / `remove` が `No extension named <id>` と近い id を最大 3 件表示する。
-- バージョンは npm のバージョンなら `<package>@<version>`、GitHub release なら `github:<owner>/<repo>#<commit>` でインストールされる。`add` / `update` は、インストール済みの Kubb または Node.js に対応しない extension を拒否する。
-- インストール済み extension は、カレントフォルダーの `package.json` の `dependencies` / `devDependencies` から探す。config は `--config`、無ければ探索規則（configuration の How Kubb loads a config）。複数 config エントリでは `add` / `remove` が最初のエントリを編集する。パッケージマネージャーは `package.json` の `packageManager`、次にロックファイル、無ければ `npm`（`npm` / `pnpm` / `yarn` / `bun`）。`add` / `init` / `update` は extension を dev dependency に、plugin のランタイムライブラリ（`runtimeDependencies`）を dependency にインストールする。
+- A registry id is `<owner>/<slug>` (for example `acme/plugin-graphql`). A bare `<slug>` (`plugin-zod`) means `kubb-labs/<slug>`. Both parts join lowercase letters and digits with single hyphens; any other form is an error. For an unknown id, `add` / `remove` print `No extension named <id>` and up to 3 similar ids.
+- A version is installed as `<package>@<version>` for an npm version, or `github:<owner>/<repo>#<commit>` for a GitHub release. `add` / `update` reject an extension that does not support the installed Kubb or Node.js.
+- Installed extensions are looked up in `dependencies` / `devDependencies` of the `package.json` in the current folder. The config is `--config`, or else the discovery rules (How Kubb loads a config in configuration). With multiple config entries, `add` / `remove` edit the first entry. The package manager is the `packageManager` field of `package.json`, then the lockfile, otherwise `npm` (`npm` / `pnpm` / `yarn` / `bun`). `add` / `init` / `update` install the extension as a dev dependency and the plugin's runtime libraries (`runtimeDependencies`) as dependencies.
 
 ### `kubb init`
 
@@ -51,11 +51,11 @@ npx kubb init
 
 | オプション | デフォルト | 説明 |
 |-----------|----------|------|
-| `-y, --yes` | `false` | 全プロンプトと確認表示をスキップしデフォルト値を使用。既存の `kubb.config.ts` を上書き |
-| `-i, --input <path>` | `./openapi.yaml`（最初に見つかった spec） | OpenAPI 仕様のパス |
+| `-y, --yes` | `false` | Skips all prompts and confirmation displays and uses the defaults. Overwrites an existing `kubb.config.ts` |
+| `-i, --input <path>` | `./openapi.yaml` (first spec found) | Path to the OpenAPI spec |
 | `-o, --output <path>` | `./src/gen` | 生成先ディレクトリ |
-| `--plugins <ids>` | `plugin-ts` | インストールするプラグインの registry id またはショートネーム（`ts,zod` など）のカンマ区切り。registry に無い id は `kubb init` を停止させる |
-| `--dry-run` | `false` | パッケージのインストール・ファイル書き込み・生成を行わずウィザードをプレビュー |
+| `--plugins <ids>` | `plugin-ts` | Comma-separated registry ids or short names of the plugins to install (such as `ts,zod`). An id not in the registry stops `kubb init` |
+| `--dry-run` | `false` | Previews the wizard without installing packages, writing files, or generating |
 
 ### `kubb generate`
 
@@ -70,15 +70,15 @@ npx kubb generate ./openapi.yaml
 | `-c, --config <path>` | — | 設定ファイルのパス |
 | `-l, --log-level <level>` | `info` | `silent` / `info` / `verbose` |
 | `-w, --watch` | `false` | ローカルの入力ファイル変更時に再生成（URL / git 入力は 1 回のみ） |
-| `--verbose` | `false` | ログレベルを `verbose` に上書き |
+| `--verbose` | `false` | Overrides the log level to `verbose` |
 | `-s, --silent` | `false` | ログレベルを `silent` に上書き |
-| `--reporter <names>` | `cli` | レポーターをカンマ区切りで指定（`cli` / `json` / `file` / `html`）。`config.reporters` を上書き |
-| `--dry-run` | `false` | ファイルを書かずにプレビュー |
-| `--check` | `false` | 何も書かず、ディスク上の生成ファイルが古ければ終了コード 1 |
-| `--force` | `false` | up to date でも生成・フォーマット・lint を行う |
-| `--no-lockfile` | `false` | `kubb-lock.json` を読み書きしない |
+| `--reporter <names>` | `cli` | Comma-separated reporters (`cli` / `json` / `file` / `html`). Overrides `config.reporters` |
+| `--dry-run` | `false` | Previews without writing files |
+| `--check` | `false` | Writes nothing; exits with code 1 if the generated files on disk are out of date |
+| `--force` | `false` | Generates, formats, and lints even when up to date |
+| `--no-lockfile` | `false` | Does not read or write `kubb-lock.json` |
 
-詳細は [generate](../commands/generate.md)。
+See [generate](../commands/generate.md) for details.
 
 ### `kubb validate`
 
@@ -86,54 +86,54 @@ npx kubb generate ./openapi.yaml
 kubb validate <input>
 ```
 
-`<input>`（必須）は検証対象 spec のパス・URL・git 入力。config のアダプターで検証し（config が無ければ `@kubb/adapter-oas`）、`--config` / `-c` で config を、`--reporter cli|json` でレポートを指定できる。spec が無効なら終了コード 1。
+`<input>` (required) is the path, URL, or git input of the spec to validate. It is validated with the config's adapter (`@kubb/adapter-oas` when there is no config); `--config` / `-c` selects the config and `--reporter cli|json` selects the report. Exits with code 1 if the spec is invalid.
 
 ### `kubb studio`
 
-プロジェクトを Kubb Studio に接続してブラウザーから生成する。`[action]` は `start`（バックグラウンド）/ `run`（端末、アクション無しの既定）/ `stop` / `pair` / `unpair` / `list` / `permissions` / `build` / `push`。権限は `--allow-*` フラグ（`--allow-read` / `--allow-read-input` / `--allow-write` / `--allow-config-edit` / `--allow-add` / `--allow-update` / `--allow-remove` / `--allow-input-edit` / `--allow-exec`）で省略でき、`--url` で Studio の URL、`--no-open` で承認ページを開かない。詳細は [studio](../commands/studio.md)。
+Connects the project to Kubb Studio so you can generate from the browser. `[action]` is `start` (background) / `run` (terminal, the default when no action is given) / `stop` / `pair` / `unpair` / `list` / `permissions` / `build` / `push`. Permissions can be omitted with the `--allow-*` flags (`--allow-read` / `--allow-read-input` / `--allow-write` / `--allow-config-edit` / `--allow-add` / `--allow-update` / `--allow-remove` / `--allow-input-edit` / `--allow-exec`); `--url` sets the Studio URL and `--no-open` does not open the approval page. See [studio](../commands/studio.md) for details.
 
-## グローバルフラグ
+## Global flags
 
-| フラグ | エイリアス | デフォルト | 説明 |
+| Flag | Alias | Default | Description |
 |--------|-----------|-----------|------|
-| `--help` | `-h` | `false` | コマンドのヘルプ（`kubb add --help` など） |
-| `--version` | `-v` | `false` | CLI のバージョン |
+| `--help` | `-h` | `false` | Command help (such as `kubb add --help`) |
+| `--version` | `-v` | `false` | CLI version |
 
 ## 環境変数
 
-| 変数 | 使用コマンド | 説明 |
+| Variable | Used by | Description |
 |------|-------------|------|
-| `KUBB_DISABLE_TELEMETRY` | 全コマンド | 匿名使用テレメトリと通知を無効化（`1` または `true`） |
-| `DO_NOT_TRACK` | 全コマンド | `KUBB_DISABLE_TELEMETRY` と同じ |
-| `KUBB_DEBUG` | 全コマンド | ソースマップを有効にしスタックトレースを元のソースに対応させる（`1` または `true`）。起動が遅くなる |
-| `CI` | 全コマンド | `false` / `0` 以外の値で CI 実行とみなす: プレーン出力・更新チェック無し・Studio のブラウザーペアリング無し（`KUBB_STUDIO_PAIRING_CODE` は有効）。`GITHUB_ACTIONS` / `GITLAB_CI` など各プロバイダーの変数も該当 |
-| `KUBB_HOME` | 全コマンド | 更新チェックと Studio の認証情報・ワーカー状態・ログのフォルダー。既定 `~/.kubb` |
-| `KUBB_REGISTRY` | `init` / `add` / `update` / `list` / `search` / `remove` | レジストリのベース URL。`https://`、または `localhost` / `127.0.0.1` / `[::1]` の `http://`。既定 `https://kubb.dev/registry` |
-| `KUBB_TOKEN` | `studio build` | 組織の CI API キー |
-| `KUBB_BUILD_PATH` | `studio build` / `studio` | プロジェクトに `@kubb/build` が無いとき読み込むフォルダー |
-| `KUBB_STUDIO_PAIRING_CODE` | `studio start` / `studio pair` | 1 回限りのペアリングコード。ブラウザー無しでペアリング |
-| `KUBB_STUDIO_CONTROL_PORT` | `studio start` | バックグラウンドワーカーの loopback ポート（1024〜65535） |
-| `KUBB_RUNNER_MAX_GENERATIONS` | `studio` | Studio 用に runner が保持する直近の生成数。既定 `8` |
-| `KUBB_RUNNER_MAX_GENERATIONS_MB` | `studio` | 保持する生成のサイズ上限（MB）。既定 `100` |
+| `KUBB_DISABLE_TELEMETRY` | All commands | Disables anonymous usage telemetry and notices (`1` or `true`) |
+| `DO_NOT_TRACK` | All commands | Same as `KUBB_DISABLE_TELEMETRY` |
+| `KUBB_DEBUG` | All commands | Enables source maps so stack traces map to the original sources (`1` or `true`). Slows startup |
+| `CI` | All commands | Any value other than `false` / `0` is treated as a CI run: plain output, no update check, no browser pairing for Studio (`KUBB_STUDIO_PAIRING_CODE` still works). Provider variables such as `GITHUB_ACTIONS` / `GITLAB_CI` also apply |
+| `KUBB_HOME` | All commands | Folder for the update check and Studio credentials, worker state, and logs. Default `~/.kubb` |
+| `KUBB_REGISTRY` | `init` / `add` / `update` / `list` / `search` / `remove` | Registry base URL. `https://`, or `http://` for `localhost` / `127.0.0.1` / `[::1]`. Default `https://kubb.dev/registry` |
+| `KUBB_TOKEN` | `studio build` | The organization's CI API key |
+| `KUBB_BUILD_PATH` | `studio build` / `studio` | Folder to load `@kubb/build` from when the project does not have it |
+| `KUBB_STUDIO_PAIRING_CODE` | `studio start` / `studio pair` | One-time pairing code. Pairs without a browser |
+| `KUBB_STUDIO_CONTROL_PORT` | `studio start` | Loopback port of the background worker (1024 to 65535) |
+| `KUBB_RUNNER_MAX_GENERATIONS` | `studio` | Number of recent generations the runner keeps for Studio. Default `8` |
+| `KUBB_RUNNER_MAX_GENERATIONS_MB` | `studio` | Size cap for the kept generations (MB). Default `100` |
 
-## 終了コード
+## Exit codes
 
-| コード | 条件 |
+| Code | Condition |
 |-------|------|
-| `0` | コマンドが成功 |
-| `1` | コマンドが失敗 |
-| `2` | フラグ・引数・環境変数が不足または不正（未知のフラグなど）。`kubb generate --check` が `1` を「古い」に使えるよう分けている |
-| `130` | Ctrl+C または `SIGINT` |
+| `0` | The command succeeded |
+| `1` | The command failed |
+| `2` | A flag, argument, or environment variable is missing or invalid (such as an unknown flag). Kept separate so `kubb generate --check` can use `1` for "out of date" |
+| `130` | Ctrl+C or `SIGINT` |
 | `143` | `SIGTERM` |
 
 ## Notes
 
-- v5 でコマンドは 10 個（init / generate / validate / studio / add / update / list / search / remove / self-update）。旧 `kubb start`（SSE ストリーミングサーバー）と `kubb agent` は現行のコマンド一覧に無い。`kubb mcp` は 5.32.0 で削除された（[mcp.md](./mcp.md)）
+- v5 has 10 commands (init / generate / validate / studio / add / update / list / search / remove / self-update). The old `kubb start` (SSE streaming server) and `kubb agent` are not in the current command list. `kubb mcp` was removed in 5.32.0 ([mcp.md](./mcp.md))
 - `kubb generate --debug` は v5 で削除され `--reporter file` に置き換わった（migration-guide.md）
-- テレメトリは各コマンド実行後に送信される。AI コーディングエージェントが実行したときは通知を出さない（5.32.0, #4896）。`KUBB_DISABLE_TELEMETRY=1` で無効化（詳細は [telemetry.md](../getting-started/telemetry.md)）
-- Migration (5.20 → 5.40): `kubb studio login` / `logout` は `pair` / `unpair`、`connect` は `run` / `start` に（5.34.0, #4912）。camelCase フラグは削除され kebab-case のみ（`--log-level`、`kubb update --dry-run`）、`kubb studio snapshot` の `--token` も削除され `KUBB_TOKEN` を使う（5.34.0, #4921）。`kubb search` を追加（5.34.0, #4912）。`kubb add` / `kubb remove` が複数 id と検索可能な選択一覧に対応（5.33.1, #4909）。`kubb add` / `init` / `update` が `runtimeDependencies` をインストール（5.33.0, #4902）。不正な引数は終了コード 2、`kubb studio` は Ctrl+C で 130 / `SIGTERM` で 143（5.33.0, #4905）。`kubb generate` が `kubb-lock.json`・`--check` / `--force` / `--no-lockfile` を追加（5.26.0〜5.27.0, #4787 / #4791 / #4802）。`kubb mcp` / `@kubb/mcp` / Claude Code プラグインの削除（5.32.0, #4895）。
-- Source: https://kubb.dev/docs/5.x/reference/commands/ （kubb@5.40.0 の docs/5.x/reference/commands/index.md、取得日 2026-12-10）
-- `packages/cli/README.md` のパッケージ見出しは `@kubb/cli` だが、docs 5.x のインストール手順は `kubb` を使う（`packages/cli/package.json` は 5.40.0、`kubb` パッケージの `bin` は `kubb: bin/kubb.js`）
+- Telemetry is sent after each command run. No notice is shown when an AI coding agent runs it (5.32.0, #4896). Disable it with `KUBB_DISABLE_TELEMETRY=1` (see [telemetry.md](../getting-started/telemetry.md))
+- Migration (5.20 → 5.40): `kubb studio login` / `logout` became `pair` / `unpair`, and `connect` became `run` / `start` (5.34.0, #4912). camelCase flags were removed and only kebab-case remains (`--log-level`, `kubb update --dry-run`); the `--token` flag of `kubb studio snapshot` was also removed, so use `KUBB_TOKEN` (5.34.0, #4921). `kubb search` was added (5.34.0, #4912). `kubb add` / `kubb remove` support multiple ids and a searchable selection list (5.33.1, #4909). `kubb add` / `init` / `update` install `runtimeDependencies` (5.33.0, #4902). Invalid arguments exit with code 2, and `kubb studio` exits with 130 on Ctrl+C and 143 on `SIGTERM` (5.33.0, #4905). `kubb generate` gained `kubb-lock.json` and `--check` / `--force` / `--no-lockfile` (5.26.0 to 5.27.0, #4787 / #4791 / #4802). `kubb mcp` / `@kubb/mcp` / the Claude Code plugin were removed (5.32.0, #4895).
+- Source: https://kubb.dev/docs/5.x/reference/commands/ (docs/5.x/reference/commands/index.md of kubb@5.40.0, retrieved 2026-12-10)
+- The package heading in `packages/cli/README.md` is `@kubb/cli`, but the docs 5.x install steps use `kubb` (`packages/cli/package.json` is 5.40.0, and the `bin` of the `kubb` package is `kubb: bin/kubb.js`)
 
 ## Related
 

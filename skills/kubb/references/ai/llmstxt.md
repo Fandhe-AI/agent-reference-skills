@@ -25,8 +25,8 @@ Use https://kubb.dev/llms.txt to find relevant pages, then read them.
 
 ## Notes
 
-- Moved upstream (5.40.0): `ai/llmstxt.md` は `ai/docs.md` に統合された（[docs.md](./docs.md) 参照）。2 つのファイルの表とプロンプトは同じ
-- Source: https://kubb.dev/docs/5.x/ai/docs#llms-txt （kubb@5.40.0 の docs/5.x/ai/docs.md、取得日 2026-12-10。旧パス ai/llmstxt は kubb@5.20.0）
+- Moved upstream (5.40.0): `ai/llmstxt.md` was merged into `ai/docs.md` (see [docs.md](./docs.md)). The tables and prompts of the two files are the same
+- Source: https://kubb.dev/docs/5.x/ai/docs#llms-txt (docs/5.x/ai/docs.md of kubb@5.40.0, retrieved 2026-12-10; the old path ai/llmstxt is from kubb@5.20.0)
 
 ## Related
 

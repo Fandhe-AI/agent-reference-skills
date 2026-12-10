@@ -1,24 +1,24 @@
 # Telemetry
 
-Kubb CLI が収集する匿名使用データについての説明（Kubb 5.40.0 / docs 5.x reference/telemetry）。CLI は各実行について、どのコマンドか・どの plugin とそのオプションの形・所要時間・成功したかを匿名で送る。
+A description of the anonymous usage data the Kubb CLI collects (Kubb 5.40.0 / docs 5.x reference/telemetry). For each run, the CLI anonymously sends which command it was, which plugins and the shape of their options, how long it took, and whether it succeeded.
 
 Telemetry is on by default. Set `DO_NOT_TRACK` or `KUBB_DISABLE_TELEMETRY` to `1` or `true` to turn it off.
 
-## 送信のタイミング
+## When requests are sent
 
-デタッチしたプロセスがリクエストを送るため、CLI は待たずに終了する。リクエストは 5 秒で黙って失敗し、オフラインでも実行は中断されない。
+A detached process sends the request, so the CLI exits without waiting. The request fails silently after 5 seconds, and being offline does not interrupt the run.
 
 | Command | Sends one event |
 |------|------|
-| `kubb generate` | 実行ごとに、全 config の終了後に各 config の plugin 付きで 1 回。`--watch` は最初のビルドのみ |
-| `kubb validate` | 検証の完了または失敗時 |
-| `kubb studio` | Studio コマンドの完了または失敗時 |
+| `kubb generate` | Once per run, after all configs finish, with each config's plugins. With `--watch`, only the first build |
+| `kubb validate` | When validation finishes or fails |
+| `kubb studio` | When the Studio command finishes or fails |
 
-各コマンドは開始時に stderr へテレメトリー通知を出す。`--json` と、Claude Code / Cursor / Codex などの AI コーディングエージェントによる実行は通知を出さないが、テレメトリーは有効のまま。`--help` / `-h` / `--version` / `-v` は通知も送信もしない。
+Each command prints a telemetry notice to stderr at startup. `--json` and runs by AI coding agents such as Claude Code / Cursor / Codex print no notice, but telemetry stays enabled. `--help` / `-h` / `--version` / `-v` neither print the notice nor send anything.
 
 ## 収集される情報
 
-各イベントは 1 つの span を持つ OpenTelemetry OTLP トレースで、JSON として `https://otlp.kubb.dev/v1/traces` に送られる。span はコマンドを名前とし、開始・終了時刻、OK / エラー状態、ランダムな trace / span id を持つ。
+Each event is an OpenTelemetry OTLP trace with one span, sent as JSON to `https://otlp.kubb.dev/v1/traces`. The span is named after the command and has start and end times, an OK / error status, and random trace / span ids.
 
 | Span attribute | Value | Example |
 |------|------|------|
@@ -37,34 +37,34 @@ Telemetry is on by default. Set `DO_NOT_TRACK` or `KUBB_DISABLE_TELEMETRY` to `1
 | `kubb.plugin.<name>` | `true` for each plugin, such as `kubb.plugin.plugin-ts` | `true` |
 | `kubb.plugin_options` | Each plugin's `name` and the shape of its options as a JSON string | `{ "name": "plugin-ts", "options": "{\"output\":{\"path\":\"string\",\"clean\":true},\"enumType\":\"asConst\"}" }` |
 
-resource attributes は `service.name: "kubb"`、`service.version`（Kubb のバージョン）、`telemetry.sdk.language: "nodejs"`。リクエストのヘッダーは `Kubb-Telemetry-Version: 1` と `Kubb-Telemetry-Source: kubb-cli`。
+The resource attributes are `service.name: "kubb"`, `service.version` (the Kubb version), and `telemetry.sdk.language: "nodejs"`. The request headers are `Kubb-Telemetry-Version: 1` and `Kubb-Telemetry-Source: kubb-cli`.
 
-`kubb.plugin_options` はオプションの値ではなく形を持つ。真偽値・数値・enum 風の文字列（英数字 1 語で 32 文字以内、`asConst` / `camelcase` など）は値を保つ。それ以外は型名になる: `output.path` / `baseURL` / `banner` などの文字列は `"string"`、配列は `"array"`、関数は `"function"`。`token` / `password` / `apiKey` など秘密を示すキー配下の文字列は常に `"string"`。オブジェクトのキーは書かれたまま送られるため、ファイルパスをキーにしたオプションオブジェクトはそのキーを送る。
+`kubb.plugin_options` carries the shape of the options, not their values. Booleans, numbers, and enum-like strings (one alphanumeric word of at most 32 characters, such as `asConst` / `camelcase`) keep their values. Everything else becomes a type name: strings such as `output.path` / `baseURL` / `banner` become `"string"`, arrays `"array"`, and functions `"function"`. Strings under keys that suggest secrets, such as `token` / `password` / `apiKey`, are always `"string"`. Object keys are sent as written, so an options object keyed by file paths sends those keys.
 
 ## 収集されない情報
 
-- spec の内容
-- input パス、プロジェクトルート、生成ファイル名
-- ソースコード・生成コード
-- ユーザー・マシン・プロジェクトの識別子
+- The contents of the spec
+- The input path, the project root, and generated file names
+- Source code and generated code
+- Identifiers of the user, machine, or project
 
-唯一の例外は `kubb.plugin_options` のオブジェクトキー。Kubb はテレメトリーのために環境変数や認証情報ファイルを読まない。
+The only exception is the object keys in `kubb.plugin_options`. Kubb does not read environment variables or credential files for telemetry.
 
 ## テレメトリーの無効化
 
-`DO_NOT_TRACK` または `KUBB_DISABLE_TELEMETRY` を `1` または `true` に設定する。何も送らず通知も出さない。`DO_NOT_TRACK` は [Console Do Not Track](https://consoledonottrack.com/) に従う。
+Set `DO_NOT_TRACK` or `KUBB_DISABLE_TELEMETRY` to `1` or `true`. Nothing is sent and no notice is printed. `DO_NOT_TRACK` follows [Console Do Not Track](https://consoledonottrack.com/).
 
 ```bash
 DO_NOT_TRACK=1 kubb generate
 ```
 
-無効化変数を設定すると、CLI の security rules（`/docs/5.x/reference/security`）がテレメトリーのホストを拒否する。別プロセスがリクエストを送るため `net.proxy` と `net.transport` は適用されない。
+When a disabling variable is set, the CLI's security rules (`/docs/5.x/reference/security`) reject the telemetry host. `net.proxy` and `net.transport` do not apply because a separate process sends the request.
 
 ## Notes
 
-- Source: https://kubb.dev/docs/5.x/reference/telemetry （kubb@5.40.0 の docs/5.x/reference/telemetry.md、取得日 2026-12-10）
-- Migration (5.20 → 5.40): ペイロードが span 属性 `kubb.*` の OTLP 形式として詳述された（`packages/cli/src/telemetry.ts` で `kubb.agent` / `kubb.plugin_options` / ヘッダー / `AbortSignal.timeout(5000)` を確認）。リクエストのタイムアウトは 1 秒ではなく 5 秒。送信は CLI の終了を待たない別プロセスで、CLI は待たずに終了する（5.21.0, #4632）。送るのはオプションの値ではなく形のみ（5.26.0, #4764）。AI コーディングエージェントによる実行で通知を出さなくなった（5.32.0, #4896）。`kubb mcp` の送信行と `mcpClient` は `kubb mcp` の削除（5.32.0）に伴い無くなった。
-- 5.20.0 のページにあった `command` / `kubbVersion` 等のフィールド名は 5.40.0 の `kubb.*` 属性名に置き換わっている。
+- Source: https://kubb.dev/docs/5.x/reference/telemetry (kubb@5.40.0, docs/5.x/reference/telemetry.md, retrieved 2026-12-10)
+- Migration (5.20 → 5.40): The payload was described in detail as OTLP with `kubb.*` span attributes (`kubb.agent` / `kubb.plugin_options` / the headers / `AbortSignal.timeout(5000)` were confirmed in `packages/cli/src/telemetry.ts`). The request timeout is 5 seconds, not 1 second. Sending happens in a separate process that does not wait for the CLI to exit, and the CLI exits without waiting (5.21.0, #4632). Only the shape of the options is sent, not their values (5.26.0, #4764). The notice is no longer printed for runs by AI coding agents (5.32.0, #4896). The `kubb mcp` send row and `mcpClient` are gone with the removal of `kubb mcp` (5.32.0).
+- Field names such as `command` / `kubbVersion` on the 5.20.0 page were replaced by the `kubb.*` attribute names in 5.40.0.
 
 ## Related
 

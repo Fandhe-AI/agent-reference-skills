@@ -248,7 +248,7 @@ The value stays in memory until the build ends. Store derived data, such as name
 
 ## Notes
 
-- Source: https://kubb.dev/docs/5.x/reference/kit/templates (kubb@5.40.0 の docs/5.x/reference/kit/templates.md、取得日 2026-12-10)
+- Source: https://kubb.dev/docs/5.x/reference/kit/templates (docs/5.x/reference/kit/templates.md of kubb@5.40.0, retrieved 2026-12-10)
 - Migration (5.20 → 5.40): this page is new in the 5.40 docs. `defineTemplate` and `addTemplate` were added in v5.23.5 (#4741) and replace `defineGenerator` / `addGenerator` (deprecated, removed in Kubb v6). Mapping from the old page: `schema()` / `operation()` / `operations()` methods become `kind: 'Schema' | 'Operation' | 'Operations'`; `match(node, ctx)` becomes an early `return null` in `render`; the `GeneratorContext` type becomes `TemplateContext`. `OperationsNode` was added in v5.24.0 (#4748): `node.map(…)` becomes `node.operations.map(…)`. `from`, `provide`, and `code` were added in v5.23.2 (#4719); `file()` and `ctx.file(node)` in v5.23.2 (#4698, #4718); `ctx.getFile()` in v5.23.3 (#4725).
 - `defineTemplate` is declared in `@kubb/kit` as three overloads (`'Schema'`, `'Operation'`, `'Operations'`); `addTemplate(template, options?)` takes an options object as its second argument.
 - In Kubb v6 a template's `ctx.printer` is typed as possibly `undefined`, as it already is at runtime when the plugin registers no printer. Check it first, for example with `if (!ctx.printer) return null` (`reference/deprecations.md`).

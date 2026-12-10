@@ -2,7 +2,7 @@
 
 ## Upgrade from v4 to v5
 
-docs 5.x migrate/from-v4（"Upgrade from v4 to v5"）に準拠。Update packages, migrate the config, regenerate, and fix generated-code imports. Kubb v5 separates specification parsing, code generation, source printing, and storage.
+Follows docs 5.x migrate/from-v4 ("Upgrade from v4 to v5"). Update packages, migrate the config, regenerate, and fix generated-code imports. Kubb v5 separates specification parsing, code generation, source printing, and storage.
 
 ### Before you start
 
@@ -260,7 +260,7 @@ v3 の最小要件は Node.js 20（v18 サポート廃止）。
 
 ## Notes
 
-- Source: https://kubb.dev/docs/5.x/migrate/from-v4 (kubb@5.40.0 の docs/5.x/migrate/from-v4.md、取得日 2026-12-10)
+- Source: https://kubb.dev/docs/5.x/migrate/from-v4 (docs/5.x/migrate/from-v4.md of kubb@5.40.0, retrieved 2026-12-10)
 - Migration (5.20 → 5.40): the page moved from `how-to/migration` to `migrate/from-v4`. It adds the v4 → v5 package table, a "Keep v4 behavior with" column in "Defaults that changed", a side-by-side v4 / v5 config example, a v4 / v5 pair for the client call (`getPet(1)` → `getPet({ path: { petId: 1 } })`), and a "Less common changes" table. `adapterOas` `validate` is now `false` by default (v5.29.3, #4856) where 5.20 said it "still defaults to `true`"; `--log-level debug` maps to `--log-level verbose`; the React Query `client` union adds `'ky'`; the trailing client config excludes `cookies` and `throwOnError`; `generators` is replaced by a custom plugin with templates. The 5.40 verify step names `SchemaType` for renamed Zod type imports, while the Zod table above shows `PetSchema` → `PetSchemaType`.
-- 公式の migrate/ 配下の他ページは [migrate-from-hey-api.md](./migrate-from-hey-api.md)・[migrate-from-openapi-typescript.md](./migrate-from-openapi-typescript.md)・[migrate-from-orval.md](./migrate-from-orval.md) を参照
+- For the other pages under the official migrate/, see [migrate-from-hey-api.md](./migrate-from-hey-api.md), [migrate-from-openapi-typescript.md](./migrate-from-openapi-typescript.md), and [migrate-from-orval.md](./migrate-from-orval.md)
 - Migration (5.11 → 5.20): the v4 → v5 guide now requires Node.js 22.22 or higher (changelog v5.13.0 "Require Node.js 22.22+"), uses `throwOnErrorDefault: true` for the client error-handling default, and maps `dataReturnType` to `returnType`; `@kubb/plugin-client` stays for projects that use their own client module (`pluginClient({ importPath })`) and the query plugins accept `client: 'client'` (docs diff 5.11 → 5.20)

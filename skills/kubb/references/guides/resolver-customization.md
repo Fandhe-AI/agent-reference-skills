@@ -21,7 +21,7 @@ type ResolverPatch = {
 }
 ```
 
-次の表は、`resolver` オプションで置き換えられる主なメソッド。各 Plugin の options ページが固有の namespace を列挙する。
+The following table lists the main methods that the `resolver` option can replace. Each plugin's options page lists its own namespace.
 
 | Method | Builds | Plugin |
 | --- | --- | --- |
@@ -121,7 +121,7 @@ pluginTs({
 
 ## Notes
 
-- Source: https://kubb.dev/docs/5.x/how-to/customize#resolvers (kubb@5.40.0 の docs/5.x/how-to/customize.md、取得日 2026-12-10). The `this` rules and signatures for overrides are in the Kit reference ([resolvers.md](../kit/resolvers.md), "Resolver overrides")
+- Source: https://kubb.dev/docs/5.x/how-to/customize#resolvers (kubb@5.40.0 docs/5.x/how-to/customize.md, retrieved 2026-12-10). The `this` rules and signatures for overrides are in the Kit reference ([resolvers.md](../kit/resolvers.md), "Resolver overrides")
 - The returned `file.path` is resolved against the root `output.path` directory and may not escape it (`KUBB_PATH_TRAVERSAL`)
 - Migration (5.11 → 5.20): the 5.11 docs said a returned `file.path` may not escape the project root and showed `path({ baseName, output })` returning `${output.path}/mocks/${baseName}`; the 5.20 docs resolve it against the root `output.path` directory, which it must stay inside (docs diff 5.11 → 5.20; the `KUBB_PATH_TRAVERSAL` catalog entry changed the same way)
 - Removed upstream (5.40): the standalone `docs/5.x/how-to/resolvers` page is gone; its content is now the "Resolvers" section of the single [Customize generated code](./customize.md) page (`how-to/customize`). The 5.40 section lists the overridable methods in a table (reproduced above), keeps the five examples (prefix names, rename files, move files, query keys, response types), and drops the long intro and the `ResolverPatch` walkthrough kept here from the 5.20 page; the signatures now live in the Kit reference ("Resolver overrides"). The 5.40 `file.path` warning: it replaces the plugin's `output.path` and `group` layout, the returned path resolves against the root `output.path` and must stay inside it, and moved files get no `index.ts` barrel.

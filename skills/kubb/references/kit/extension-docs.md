@@ -21,7 +21,7 @@ List `docs` in `files` in `package.json` so npm ships it.
 
 ## Notes
 
-- Source: https://kubb.dev/docs/5.x/reference/kit/extension-docs (kubb@5.40.0 の docs/5.x/reference/kit/extension-docs.md、取得日 2026-12-10)
+- Source: https://kubb.dev/docs/5.x/reference/kit/extension-docs (kubb@5.40.0 docs/5.x/reference/kit/extension-docs.md, retrieved 2026-12-10)
 - Migration (5.20 → 5.40): the 5.40 page states that the first paragraph is the description only when nothing else precedes it: a heading, list, table, quote, code fence, component, horizontal rule, or a line that starts with `<` before that paragraph leaves the file without a description. The overview page uses the `description` from `kubb-extension.json` instead of its first paragraph; kubb.dev uses a guide's description as its meta description. The 5.40 callout list also includes `> [!CAUTION]`, and "not rendered" now reads raw HTML outside code, except an autolink such as `<https://kubb.dev>`. Validation fails for an overview that contains an install command anywhere, code blocks included. A version that ships more than 50 guides lists the first 50 by file name, and validation reports it.
 - The registry ignores other files in `docs/`. It skips a file larger than 256 KiB and reports it.
 - Start each file with a `#` title on its first line. The first paragraph after the title is the description. For a guide, kubb.dev shows it on the guide's card, in the guide filter, and as the meta description. Files have no frontmatter.

@@ -159,7 +159,7 @@ const pet = createPet({ name: 'Rex' })
 
 ## Notes
 
-- Source: https://kubb.dev/docs/5.x/migrate/from-orval (kubb@5.40.0 の docs/5.x/migrate/from-orval.md、取得日 2026-12-10)
+- Source: https://kubb.dev/docs/5.x/migrate/from-orval (docs/5.x/migrate/from-orval.md of kubb@5.40.0, retrieved 2026-12-10)
 - Condensed from the official page: the package-manager tabs (pnpm / npm / yarn / bun) and the orval "before" snippets are not reproduced; the Kubb-side snippets are verbatim.
 - Migration (5.20 → 5.40): this page is new in the 5.40 docs (`docs/5.x/migrate/`). Version-to-version Kubb migration is in [migration-guide.md](./migration-guide.md).
 

@@ -24,8 +24,8 @@ from ./petStore.yaml. Use Context7 library /kubb-labs/kubb.
 ## Notes
 
 - アシスタントの指示にルールを書けば、Kubb に関する質問すべてで Context7 を使わせられる
-- Moved upstream (5.40.0): `ai/context7.md` と `ai/llmstxt.md` は 1 ページ `ai/docs.md`（"Give an assistant the Kubb docs"）に統合された。内容は同じで、Context7 は `#context7` 節（[docs.md](./docs.md) 参照）
-- Source: https://kubb.dev/docs/5.x/ai/docs#context7 （kubb@5.40.0 の docs/5.x/ai/docs.md、取得日 2026-12-10。旧パス ai/context7 は kubb@5.20.0）
+- Moved upstream (5.40.0): `ai/context7.md` and `ai/llmstxt.md` were merged into a single page, `ai/docs.md` ("Give an assistant the Kubb docs"). The content is the same, and Context7 is in the `#context7` section (see [docs.md](./docs.md))
+- Source: https://kubb.dev/docs/5.x/ai/docs#context7 (kubb@5.40.0, docs/5.x/ai/docs.md, retrieved 2026-12-10; the old path ai/context7 is from kubb@5.20.0)
 
 ## Related
 

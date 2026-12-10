@@ -21,7 +21,7 @@ npm install -D kubb typescript @kubb/plugin-ts @kubb/plugin-axios
 npm install axios
 ```
 
-生成されたクライアントは実行時に `axios` を呼ぶため、`axios` は通常の dependency。
+The generated client calls `axios` at run time, so `axios` is a regular dependency.
 
 ### 2. Add the specification
 
@@ -143,7 +143,7 @@ const { files, diagnostics } = await kubb.safeBuild()
 
 ## Notes
 
-- Source: https://kubb.dev/docs/5.x/tutorials/quickstart （kubb@5.40.0 の docs/5.x/tutorials/quickstart.md、取得日 2026-12-10）
+- Source: https://kubb.dev/docs/5.x/tutorials/quickstart (docs/5.x/tutorials/quickstart.md of kubb@5.40.0, retrieved 2026-12-10)
 - Migration (5.11 → 5.20): the Node.js requirement is 22.22+ (was 22.12+; 5.13.0 changelog, #4426). The tutorial title is now "Your first TypeScript client from an API spec".
 - Migration (5.20 → 5.40): the 5.40.0 tutorial spells out the full `petStore.yaml` and the `tag` change, and links its Node.js version to the installation page's Prerequisites. The changelog (5.21.0 to 5.34.0) records no behavior change in this tutorial's steps.
 - `input` takes the path, URL, spec string, or parsed object directly. The v4 wrapper `input: { path }` fails with `KUBB_LEGACY_INPUT`

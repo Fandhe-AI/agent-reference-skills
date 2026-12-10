@@ -87,7 +87,7 @@ const files = await withContext(ctx, (ctx) => typeSchema.render.call(ctx, node, 
 
 ## Notes
 
-- Source: https://kubb.dev/docs/5.x/reference/kit/context (kubb@5.40.0 の docs/5.x/reference/kit/context.md、取得日 2026-12-10)
+- Source: https://kubb.dev/docs/5.x/reference/kit/context (docs/5.x/reference/kit/context.md of kubb@5.40.0, retrieved 2026-12-10)
 - Migration (5.20 → 5.40): this page is new in the 5.40 docs. `withContext(ctx, fn)` was added in v5.23.2 (#4705, #4706, #4707); generators and the printer factory run with the generator context so `this`, `ctx` and `useKubb()` are the same object (#4709); `memo.get` / `memo.set` / `memo.has` (#4696) and the plugin visit hooks `kubb:plugin:visit:start` / `:schema` / `:operation` / `:end` (#4697) were added in the same release.
 - The earlier docs said composables throw `KUBB_NO_CONTEXT` outside `setup` and `kubb:plugin:setup`; per 5.40, only the setup-only composables do, and `useKubb()`, `useConfig()`, `memo()` and `getResolver()` work in every hook.
 

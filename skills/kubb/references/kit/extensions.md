@@ -76,7 +76,7 @@ A function form `dependencies: (options, { config }) => ({ ... })` receives the 
 
 ## Notes
 
-- Source: https://kubb.dev/docs/5.x/reference/kit/extensions (kubb@5.40.0 の docs/5.x/reference/kit/extensions.md、取得日 2026-12-10)
+- Source: https://kubb.dev/docs/5.x/reference/kit/extensions (docs/5.x/reference/kit/extensions.md of kubb@5.40.0, retrieved 2026-12-10)
 - Migration (5.20 → 5.40): the 5.40 page adds a table of the three kinds (config field `plugins` / `adapter` / `parsers`, definition fields, when each runs: adapter first, plugins once per build after the adapter, parsers last as Kubb writes each file) and a `meta.name` description without the earlier "plugin's own `name` is deprecated" wording. `kubb add` checks the compatibility ranges before it installs, and a canary build (`0.0.0-canary-*`) skips the `kubb` range. `dependencies` that form a cycle fail with `KUBB_INVALID_PLUGIN_OPTIONS`. A plugin object with neither `meta` nor `name` also fails with `KUBB_INVALID_PLUGIN_OPTIONS`; with only `name`, Kubb uses `{ name }` as its `meta`.
 - `definePlugin`, `defineParser`, and `createAdapter` are deprecated (removed in Kubb v6, `reference/deprecations.md`). Each takes the same definition object as `defineExtension`, without `kind`; pass it to `defineExtension` and add `kind: 'plugin'`, `'parser'`, or `'adapter'`.
 - Read `version` from `package.json` (`import { version } from '../package.json'`). A named import from JSON needs a bundler, such as tsdown, that inlines it; with plain `tsc` and `"module": "NodeNext"`, write the version in `meta` instead. A package shipping `kubb-extension.json` imports `compatibility` from it.

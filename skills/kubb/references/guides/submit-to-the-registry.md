@@ -115,7 +115,7 @@ kubb add acme/kubb-plugin-example
 
 ## Notes
 
-- Source: https://kubb.dev/docs/5.x/how-to/publish-a-plugin#submit-to-the-registry (kubb@5.40.0 の docs/5.x/how-to/publish-a-plugin.md、取得日 2026-12-10)
+- Source: https://kubb.dev/docs/5.x/how-to/publish-a-plugin#submit-to-the-registry (docs/5.x/how-to/publish-a-plugin.md of kubb@5.40.0, retrieved 2026-12-10)
 - Removed upstream (5.40): the standalone `docs/5.x/how-to/submit-to-the-registry` page is gone (no file in 5.40 docs); its submission, review, and weekly-bump content is merged into [publish-a-plugin.md](./publish-a-plugin.md) (`how-to/publish-a-plugin`, sections "Submit to the registry", "Wait for the review", "Release a new version"). The 5.20 text above is kept as a more detailed record.
 - Migration (5.20 → 5.40): in 5.40 a `preinstall` / `install` / `postinstall` script is allowed when the overview explains it; for a GitHub release the forbidden scripts are `preinstall`, `install`, `postinstall`, `prepare`, `prepack`, `prepublish`, `publish`, `build`, plus `workspaces`; the tag may be written with or without a leading `v`. The 5.40 `package.json` example also has `exports` entries for `kubb-extension.json` and `package.json`.
 - The 5.20 page is restructured into steps (manifest, overview, `package.json`, publish, issue, review). The 5.11 sentence "When the package ships no `docs/overview.md`, the reviewer writes an overview in the registry" no longer appears, and the overview is listed as a required step (docs diff 5.11 → 5.20)

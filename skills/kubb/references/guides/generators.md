@@ -24,7 +24,7 @@ Generator は最大 3 つのメソッドを実装する。それぞれ仕様の�
 
 ## Notes
 
-- Source: https://kubb.dev/docs/5.x/introduction/architecture#templates (kubb@5.40.0 の docs/5.x/introduction/architecture.md、取得日 2026-12-10)
+- Source: https://kubb.dev/docs/5.x/introduction/architecture#templates (kubb@5.40.0, docs/5.x/introduction/architecture.md, retrieved 2026-12-10)
 - Removed upstream (5.40): generators are now templates. `defineGenerator`, `addGenerator`, and the `Generator` type are deprecated (removed in Kubb v6) in favor of `defineTemplate` and `addTemplate` (v5.23.5, #4741); the 5.40 architecture page documents templates (`kind` `Schema` / `Operation` / `Operations`, `render` returns JSX for a renderer or `FileNode`s), and the reference page `reference/kit/generators` is a stub pointing to `reference/kit/templates`. The body above documents the deprecated generator API for plugins that still use it; see [kit/templates](../kit/templates.md) for the replacement. The 5.40 mapping: `schema()` / `operation()` / `operations()` become templates of `kind` `'Schema'` / `'Operation'` / `'Operations'`, and the `match` predicate becomes an early `return null` in `render`.
 - The concept page was removed in the 5.x docs and moved to the Kit reference (`reference/kit/generators`; see [generators.md](../kit/generators.md))
 - v5: the plugin-level `generators` option is removed. Write a custom plugin instead (migration guide, "Shared plugin options")

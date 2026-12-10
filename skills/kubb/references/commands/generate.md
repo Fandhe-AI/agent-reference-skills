@@ -19,18 +19,18 @@ kubb generate ./petStore.yaml  # this spec instead
 
 | Name | Default | Description |
 | --- | --- | --- |
-| `--config <path>`, `-c` | | 設定ファイルのパス（例: `./kubb.staging.ts`） |
-| `--log-level <level>`, `-l` | `info` | `silent` / `info` / `verbose`。`verbose` でプラグインのタイミングを表示 |
-| `--silent`, `-s` | `false` | `--log-level silent` と同じ |
-| `--verbose` | `false` | `--log-level verbose` と同じ |
-| `--reporter <names>` | `cli` | レポーターをカンマ区切りで指定（`cli` / `json` / `file` / `html`）。`config.reporters` を上書き |
-| `--watch`, `-w` | `false` | ローカルの `input` ファイルが変わるたびに再生成 |
-| `--dry-run` | `false` | 実行をプレビュー。ファイルを書かず、フォーマット・lint・`output.postGenerate` を行わない |
-| `--check` | `false` | 何も書かず、ディスク上の生成ファイルが古ければ終了コード `1`。CI で spec / config の変更に再生成が伴っているかを検査 |
-| `--force` | `false` | 実行が up to date でも生成・フォーマット・lint を行う |
-| `--no-lockfile` | `false` | `kubb-lock.json` を読み書きせずに生成 |
+| `--config <path>`, `-c` | | Path to the config file (e.g. `./kubb.staging.ts`) |
+| `--log-level <level>`, `-l` | `info` | `silent` / `info` / `verbose`. `verbose` shows plugin timings |
+| `--silent`, `-s` | `false` | Same as `--log-level silent` |
+| `--verbose` | `false` | Same as `--log-level verbose` |
+| `--reporter <names>` | `cli` | Comma-separated reporters (`cli` / `json` / `file` / `html`). Overrides `config.reporters` |
+| `--watch`, `-w` | `false` | Regenerate whenever a local `input` file changes |
+| `--dry-run` | `false` | Preview the run. Writes no files and does not run format, lint, or `output.postGenerate` |
+| `--check` | `false` | Writes nothing; exits with code `1` if the generated files on disk are stale. Use in CI to verify that spec / config changes came with regeneration |
+| `--force` | `false` | Generate, format, and lint even if the run is up to date |
+| `--no-lockfile` | `false` | Generate without reading or writing `kubb-lock.json` |
 
-`--watch` はローカルの `input` ファイルのみ監視する。URL や git 入力は 1 回だけ生成される。対話ターミナルでは `r` で再ビルド、`q` で終了。`$ref` で参照されるファイル（`schemas/Pet.yaml` など）は監視されないため、編集後は `r` を押すか再実行する。再ビルドが終わると対話ターミナルでは所要時間と増減した schema / operation 数の 1 行、続いて変更ファイルを表示する。`SIGINT` / `SIGTERM` では監視を止めてレポートを書き、終了コード 130 / 143 で終わる。レポーターは監視終了時に 1 回だけ書くため、`--watch --reporter json` は全ビルドをまとめた 1 つの JSON を出す。
+`--watch` watches only local `input` files. URL or git inputs are generated just once. In an interactive terminal, press `r` to rebuild and `q` to quit. Files referenced by `$ref` (such as `schemas/Pet.yaml`) are not watched, so press `r` or rerun after editing them. When a rebuild finishes, an interactive terminal shows one line with the duration and the change in the number of schemas / operations, followed by the changed files. `SIGINT` / `SIGTERM` stop watching, write the reports, and exit with code 130 / 143. Reporters write once when watching ends, so `--watch --reporter json` emits a single JSON covering all builds.
 
 ### Check mode
 
@@ -38,13 +38,13 @@ kubb generate ./petStore.yaml  # this spec instead
 kubb generate --check   # exit 1 when a file is out of date
 ```
 
-メモリ上で生成してディスクのファイルと比較し、フォーマッターや linter は実行しない。次のどちらかなら up to date: ディスクのファイルが生成テキストと一致する、または `kubb-lock.json` がそのファイルを載せていてハッシュが生成テキストとディスクのファイルの両方に一致する。`output.format` / `output.lint` / `output.postGenerate` が無ければ `kubb-lock.json` は不要。`--check` は `--watch` と併用できず、config は既定の `fs` ストレージが必要。フォーマッターのバージョン変更や設定変更では失敗しないため、変更後は `kubb generate --force` を実行する。`--dry-run` との違いは、ファイルが変わるときの終了コード（`--dry-run` は `0`、`--check` は `1`）と、古いファイルをパス付きで列挙するか（`--dry-run` は列挙しない）。`--reporter json` のレポートには `check.changed` / `check.files` / `check.lockfile` が入る。
+It generates in memory and compares with the files on disk, and does not run formatters or linters. A file is up to date if either: the file on disk matches the generated text, or `kubb-lock.json` lists the file and its hash matches both the generated text and the file on disk. `kubb-lock.json` is not needed when there is no `output.format` / `output.lint` / `output.postGenerate`. `--check` cannot be combined with `--watch`, and the config needs the default `fs` storage. It does not fail on a formatter version change or settings change, so run `kubb generate --force` after such changes. It differs from `--dry-run` in the exit code when files would change (`--dry-run` exits `0`, `--check` exits `1`) and in whether stale files are listed with paths (`--dry-run` does not list them). The `--reporter json` report includes `check.changed` / `check.files` / `check.lockfile`.
 
-### Up-to-date runs と `kubb-lock.json`
+### Up-to-date runs and `kubb-lock.json`
 
-前回実行以降に読み込むものが何も変わっていなければビルドをスキップし、`kubb-lock.json is up to date, generation is skipped`（プレーン出力では `✓ kubb generate · up to date`）を表示して `0` で終了する。次がすべて `kubb-lock.json` と一致すると up to date: config（関数のソース含む）、spec と `$ref` で参照するローカルファイル、`root` からワークスペースルートまでの各 `package.json` の `dependencies` / `devDependencies` と Kubb のバージョン、ディスク上の全生成ファイル。入力が URL / git の場合、`--watch` / `--check` / `--dry-run` / `cli` 以外のレポーター指定時、`output.postGenerate` や `fs` 以外のストレージ使用時は常に生成する。config が import するヘルパーモジュールやフォーマッター / linter の設定ファイルの変更は検知されないため、編集後は `--force` を使う。
+If nothing it reads has changed since the previous run, the build is skipped, `kubb-lock.json is up to date, generation is skipped` is printed (`✓ kubb generate · up to date` in plain output), and it exits with `0`. The run is up to date when all of the following match `kubb-lock.json`: the config (including function sources), the spec and the local files referenced by `$ref`, the `dependencies` / `devDependencies` of each `package.json` from `root` up to the workspace root together with the Kubb version, and all generated files on disk. It always generates when the input is a URL / git, when `--watch` / `--check` / `--dry-run` or a reporter other than `cli` is specified, or when `output.postGenerate` or a storage other than `fs` is used. Changes to helper modules that the config imports or to formatter / linter config files are not detected, so use `--force` after editing them.
 
-`kubb generate` はファイルを書く実行のたびに `root` へ `kubb-lock.json` を書く（生成ファイルごとに 1 エントリ）。生成ファイルと一緒にコミットする。手で編集せず、マージ衝突後は `kubb generate` を実行してコミットし直す。`--check` / `--dry-run` もこれを読む。
+Every run that writes files makes `kubb generate` write `kubb-lock.json` to `root` (one entry per generated file). Commit it together with the generated files. Do not edit it by hand; after a merge conflict, run `kubb generate` and commit again. `--check` / `--dry-run` read it too.
 
 ```json
 {
@@ -64,18 +64,18 @@ kubb generate --check   # exit 1 when a file is out of date
 }
 ```
 
-`--no-lockfile` では `kubb-lock.json` を読み書きせず、毎回生成・フォーマット・lint を行う。フォーマット済みファイルは毎回書き直され、`output.format` などがある場合の `--check --no-lockfile` は通常 `1` で終わる。
+With `--no-lockfile`, `kubb-lock.json` is neither read nor written, and it generates, formats, and lints every time. Formatted files are rewritten every time, and `--check --no-lockfile` usually exits with `1` when `output.format` or similar is set.
 
 ## Reporters
 
-レポーターは実行結果の出力方法を決める。config の `reporters` で 4 つが既定登録されており、`--reporter` が名前で選ぶ（`--reporter cli,file`）。
+Reporters decide how the results of a run are output. Four are registered by default in the config `reporters`, and `--reporter` selects them by name (`--reporter cli,file`).
 
 | Reporter | Output |
 | --- | --- |
-| `cli` | 対話ターミナルでは実行終了時のサマリー、CI・パイプ・AI エージェント実行時はプレーン出力 |
-| `json` | 機械可読レポートを stdout に出力し、実行ログは stderr。JSON 形状は Diagnostics の Machine-readable output を参照 |
-| `file` | サマリー・plugin タイミング・問題を `.kubb/kubb[-<name>]-<timestamp>.log` に書き出す。`<name>` は config の `name`（設定時のみ） |
-| `html` | 生成ファイルと diagnostics の閲覧用レポートを `.kubb/kubb[-<name>]-<timestamp>/index.html` に書き出す |
+| `cli` | A summary at the end of the run in an interactive terminal; plain output in CI, pipes, or when run by an AI agent |
+| `json` | Writes a machine-readable report to stdout, with run logs on stderr. For the JSON shape, see Machine-readable output in Diagnostics |
+| `file` | Writes the summary, plugin timings, and problems to `.kubb/kubb[-<name>]-<timestamp>.log`. `<name>` is the config `name` (only when set) |
+| `html` | Writes a report for browsing the generated files and diagnostics to `.kubb/kubb[-<name>]-<timestamp>/index.html` |
 
 ```shell
 kubb generate --reporter file       # write a log file
@@ -85,7 +85,7 @@ kubb generate --reporter cli,html   # run two reporters
 
 ### Plain output
 
-`cli` レポーターは、CI・パイプ・Claude Code / Cursor / Codex などの AI コーディングエージェントによる実行時にプレーンテキストを出す（バナー・スピナー・色・ステップ行・更新通知なし）。変更ファイルは最大 50 件、問題は最大 20 件（エラー優先）で、残りは件数のみ。失敗時の出力:
+The `cli` reporter prints plain text (no banner, spinner, colors, step lines, or update notice) in CI, pipes, and runs by AI coding agents such as Claude Code / Cursor / Codex. It shows up to 50 changed files and up to 20 problems (errors first), and only counts for the rest. Output on failure:
 
 ```text
 ✗ kubb generate failed · 1 error · 19ms
@@ -101,9 +101,9 @@ error KUBB_REF_NOT_FOUND: Could not find a definition for #/components/schemas/P
 next: fix the errors above, then run `kubb generate` again
 ```
 
-成功時は `✓ kubb generate · 3 files changed · +11 -7 · 412ms` の行と、`modified  src/gen/types/Pet.ts  +8 -5` のようなファイルごとの行が続く。AI エージェントは `AI_AGENT` / `CLAUDECODE` / `CURSOR_AGENT` / `CODEX_SANDBOX` などの環境変数で検出され、ターミナルでもプレーン出力になる（ライブ表示は `env -u CLAUDECODE kubb generate`）。JSON レポートは `--reporter json`。
+On success, a `✓ kubb generate · 3 files changed · +11 -7 · 412ms` line follows, with per-file lines such as `modified  src/gen/types/Pet.ts  +8 -5`. AI agents are detected through environment variables such as `AI_AGENT` / `CLAUDECODE` / `CURSOR_AGENT` / `CODEX_SANDBOX`, and the output is plain even in a terminal (for live output, use `env -u CLAUDECODE kubb generate`). Use `--reporter json` for the JSON report.
 
-対話ターミナルのサマリーは `Finished in` 行（所要時間・出力パス・plugin 数）で終わる。
+The summary in an interactive terminal ends with a `Finished in` line (duration, output path, number of plugins).
 
 ```text
 ✓ Generated 18 files · 54 unchanged (12 via kubb-lock.json)
@@ -111,25 +111,25 @@ next: fix the errors above, then run `kubb generate` again
   Finished in 466ms · ./src/gen · 4 plugins
 ```
 
-`--dry-run` ではサマリーの verdict が `◇ Dry run:` で始まり、末尾に “Nothing was written.” が付く。
+With `--dry-run`, the summary verdict starts with `◇ Dry run:` and ends with “Nothing was written.”.
 
 ### Exit codes
 
-| Code | `--check` なし | `--check` あり |
+| Code | Without `--check` | With `--check` |
 | --- | --- | --- |
-| `0` | 成功 | ディスクのファイルが up to date |
-| `1` | config の読み込み失敗、またはいずれかの config の生成失敗 | ファイルが追加・変更・削除される |
-| `2` | フラグ・引数が不正（未知のフラグなど） | config 読み込み失敗・生成失敗・フラグ / 引数不正 |
+| `0` | Success | Files on disk are up to date |
+| `1` | Failed to load a config, or generation failed for any config | Files would be added, changed, or deleted |
+| `2` | Invalid flag or argument (unknown flag, etc.) | Config load failure, generation failure, or invalid flag / argument |
 
-1 つの config が失敗しても他は止まらない。Ctrl+C は `130`、`SIGTERM` は `143`（watch mode でも同じ）。
+One config failing does not stop the others. Ctrl+C exits with `130` and `SIGTERM` with `143` (the same in watch mode).
 
 ## Notes
 
-- Source: https://kubb.dev/docs/5.x/reference/commands/generate （kubb@5.40.0 の docs/5.x/reference/commands/generate.md、取得日 2026-12-10）
-- Migration (5.20 → 5.40): `--check`（5.26.0, #4787）、`kubb-lock.json`・up-to-date スキップ・`--force`（5.27.0, #4791）、`--no-lockfile`（5.27.0, #4802）が追加された。ターミナル出力は「詳細 → サマリー 1 行 → `Finished in`」に変更（5.28.0, #4811）。AI エージェント実行時のプレーン出力と JSON レポートの `files` / `versions`（5.32.0, #4895）、CI / パイプでのプレーン出力（5.33.0, #4904）。不正なフラグ・引数・環境変数は終了コード 2（5.33.0, #4905）。`adapterOas` は `validate: true` のときだけ spec を検査する（5.29.3, #4856）。
-- Migration (5.20 → 5.40): camelCase フラグ（`--logLevel` / `--dryRun`）は 5.34.0 で削除された（#4921）。kebab-case（`--log-level` / `--dry-run`）を使う。
-- 公式未確認 / 実測: 5.26.0 の changelog (#4787) には `--check` と並んで `--diff` が載るが、5.40.0 の docs の `generate` ページに `--diff` は無く、`packages/cli/src/commands/generate.ts` の `args` にも `diff` は無い（`--diff` を使う記述は書かない）。
-- `kubb-lock.json` の `lockfileVersion` が異なるファイルは無視される。
+- Source: https://kubb.dev/docs/5.x/reference/commands/generate (kubb@5.40.0, docs/5.x/reference/commands/generate.md, retrieved 2026-12-10)
+- Migration (5.20 → 5.40): `--check` (5.26.0, #4787), `kubb-lock.json`, up-to-date skipping, and `--force` (5.27.0, #4791), and `--no-lockfile` (5.27.0, #4802) were added. Terminal output changed to "details → one-line summary → `Finished in`" (5.28.0, #4811). Plain output and the `files` / `versions` of the JSON report for AI agent runs (5.32.0, #4895), and plain output in CI / pipes (5.33.0, #4904). Invalid flags, arguments, and environment variables exit with code 2 (5.33.0, #4905). `adapterOas` validates the spec only when `validate: true` (5.29.3, #4856).
+- Migration (5.20 → 5.40): The camelCase flags (`--logLevel` / `--dryRun`) were removed in 5.34.0 (#4921). Use the kebab-case forms (`--log-level` / `--dry-run`).
+- Not confirmed officially / measured: the 5.26.0 changelog (#4787) lists `--diff` alongside `--check`, but the 5.40.0 docs `generate` page has no `--diff`, and `args` in `packages/cli/src/commands/generate.ts` has no `diff` either (do not write anything that uses `--diff`).
+- A `kubb-lock.json` with a different `lockfileVersion` is ignored.
 
 ## Related
 

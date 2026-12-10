@@ -1,10 +1,10 @@
 # GitHub Actions
 
-[kubb-labs/action](https://github.com/kubb-labs/action) が pull request ごとに Studio build を公開する。コメントはベースブランチと前回実行に対して変更された生成ファイルを一覧する。Kubb 5.6.2 以降が必要で、リポジトリを Kubb Studio に追加すれば `KUBB_TOKEN` secret は不要。
+[kubb-labs/action](https://github.com/kubb-labs/action) publishes a Studio build for each pull request. The comment lists the generated files that changed relative to the base branch and the previous run. Requires Kubb 5.6.2 or later; if you add the repository to Kubb Studio, the `KUBB_TOKEN` secret is not needed.
 
 ## Signature / Usage
 
-自分でワークフローを書く場合も、先に Studio にリポジトリを追加する（Projects › Edit でプロジェクトを紐付ける）。そのうえで次のワークフローを置く:
+If you write the workflow yourself, add the repository to Studio first (link the project under Projects › Edit). Then place the following workflow:
 
 Adapted (not in the official docs): third-party Actions are pinned to the commit SHA of the tag shown in the trailing comment (resolved 2026-12-10) instead of a mutable tag.
 
@@ -34,34 +34,34 @@ jobs:
       - uses: kubb-labs/action@40d1558c0f8ad1cfe42af0842146f7867bbaa0e0 # v0
 ```
 
-fork の pull request の workflow には secrets も ID token も渡されないため、action はその build をスキップし理由をログに出す。
+Workflows for pull requests from forks receive neither secrets nor an ID token, so the action skips that build and logs the reason.
 
 ## Options / Props
 
 | Permission | Lets the action |
 |------------|-----------------|
-| `pull-requests: write` | build コメントの投稿・更新 |
-| `id-token: write` | GitHub の ID token を取得し、Studio が 1 時間有効の key に交換する。`token` を渡す場合は不要 |
-| `contents: write` | リポジトリに Kubb 設定がないとき初期化用 pull request を開く。Settings › Actions › General の **Allow GitHub Actions to create and approve pull requests** も有効にする |
+| `pull-requests: write` | Post and update the build comment |
+| `id-token: write` | Obtain a GitHub ID token, which Studio exchanges for a key valid for 1 hour. Not needed when you pass `token` |
+| `contents: write` | Open an initialization pull request when the repository has no Kubb config. Also enable **Allow GitHub Actions to create and approve pull requests** under Settings › Actions › General |
 
-### Studio にリポジトリを追加する
+### Add the repository to Studio
 
-Studio にワークフローを追加する pull request を開かせる:
+Have Studio open a pull request that adds the workflow:
 
-1. Kubb Studio の **Settings › Organization › Integrations › GitHub** でリポジトリを所有する GitHub アカウントを接続
-2. **Add repository** でリポジトリを選び **Open pull request** を選ぶ
-3. その pull request をマージ（`.github/workflows/kubb.yml` が追加される）
-4. リポジトリに `kubb.config.ts` が無ければ、最初の実行が 2 つ目の pull request `chore: initialize Kubb` を開く。これもマージする
+1. Connect the GitHub account that owns the repository under **Settings › Organization › Integrations › GitHub** in Kubb Studio
+2. Choose the repository with **Add repository** and select **Open pull request**
+3. Merge that pull request (it adds `.github/workflows/kubb.yml`)
+4. If the repository has no `kubb.config.ts`, the first run opens a second pull request, `chore: initialize Kubb`. Merge that too
 
-token は作成も保存もしない。各 run が GitHub に ID token を求め、Studio でそのリポジトリだけに 1 時間有効な key に交換する。
+No token is created or stored. Each run asks GitHub for an ID token and exchanges it in Studio for a key valid for 1 hour and only for that repository.
 
 ### Trusted workflow
 
-Studio はリポジトリごとに 1 つの workflow ファイルを信頼する。Studio からの pull request が `.github/workflows/kubb.yml` を pin する。別の workflow ファイルからの run は、信頼するファイル名を示すメッセージで拒否される。workflow ファイルを改名する、または別ファイルから action を動かす場合は、Studio の GitHub ページの **Repositories** タブで該当行の **Change workflow** を選んで pin を変える。
+Studio trusts one workflow file per repository. The pull request from Studio pins `.github/workflows/kubb.yml`. A run from a different workflow file is rejected with a message that shows the trusted file name. If you rename the workflow file or run the action from a different file, change the pin by selecting **Change workflow** on the row in the **Repositories** tab of Studio's GitHub page.
 
-### CI key を使う
+### Use a CI key
 
-リポジトリが Studio に追加されていない場合や、GitHub App の無い self-hosted Studio のように Studio が GitHub に届かない場合は保存した key を使う。[ci.md](./ci.md) の Prerequisites のとおり CI key を作成し、Actions の secret `KUBB_TOKEN` として保存し、`token` として渡す。job に `id-token: write` は不要:
+Use a stored key when the repository is not added to Studio, or when Studio cannot reach GitHub, as with a self-hosted Studio without a GitHub App. Create a CI key as described in Prerequisites of [ci.md](./ci.md), store it as the Actions secret `KUBB_TOKEN`, and pass it as `token`. The job does not need `id-token: write`:
 
 Adapted (not in the official docs): third-party Actions are pinned to the commit SHA of the tag shown in the trailing comment (resolved 2026-12-10) instead of a mutable tag.
 
@@ -71,26 +71,26 @@ Adapted (not in the official docs): third-party Actions are pinned to the commit
     token: ${{ secrets.KUBB_TOKEN }}
 ```
 
-### token を外す
+### Remove the token
 
-`KUBB_TOKEN` で公開しているリポジトリは外せる:
+A repository published with `KUBB_TOKEN` can be moved off it:
 
-1. Studio にリポジトリを追加する（Projects › Edit でプロジェクトを紐付ける）。GitHub ページの該当行が **Uses KUBB_TOKEN** と表示する
-2. workflow の `permissions` に `id-token: write` を足し、`kubb-labs/action` の `token` input を削除する
-3. マージする。次の build の後、行は **Connected** になる
-4. 行の **Pin workflow** を選び workflow ファイルのパスを入力する
-5. GitHub の `KUBB_TOKEN` secret を削除し、Studio の **Settings › Organization › Integrations › CI** で key を失効させる
+1. Add the repository to Studio (link the project under Projects › Edit). The row on the GitHub page shows **Uses KUBB_TOKEN**
+2. Add `id-token: write` to the workflow's `permissions` and remove the `token` input of `kubb-labs/action`
+3. Merge. After the next build, the row becomes **Connected**
+4. Select **Pin workflow** on the row and enter the workflow file path
+5. Delete the `KUBB_TOKEN` secret in GitHub and revoke the key under **Settings › Organization › Integrations › CI** in Studio
 
 ### Dependencies
 
-`kubb.config.ts` は plugin を import するため、action は build 前にプロジェクトの依存をインストールする。`package.json` の `dependencies` / `devDependencies` が Kubb を列挙し `node_modules` が無ければインストールする。lockfile ごとのコマンドは [reference/github-actions](../reference/github-actions.md) の Dependency install を参照。action の前の step が依存をインストールしていれば action は自前のインストールをスキップする。`install: false` でインストールを無効にできる。
+`kubb.config.ts` imports plugins, so the action installs the project's dependencies before the build. If `dependencies` / `devDependencies` in `package.json` list Kubb and there is no `node_modules`, it installs them. For the command for each lockfile, see Dependency install in [reference/github-actions](../reference/github-actions.md). If a step before the action has already installed dependencies, the action skips its own install. Set `install: false` to disable installing.
 
 > [!WARNING]
-> install script は action と同じユーザーで動く。action は `token` などの input と runtime token を環境から外すが、残り（`env:` に設定した `GITHUB_TOKEN` など）は届く。job の `env:` に secret を置かない。
+> Install scripts run as the same user as the action. The action removes inputs such as `token` and the runtime token from the environment, but the rest (such as a `GITHUB_TOKEN` set in `env:`) is passed through. Do not put secrets in the job's `env:`.
 >
-> 先行するインストール step は ID token を守らない。job に `id-token: write` があると、すべての `run` step が GitHub に ID token を求め、リポジトリの key に交換できる。依存の install script を信頼できない場合は action にインストールさせるか、`id-token: write` の無い別 job でインストールする。
+> An earlier install step does not protect the ID token. If the job has `id-token: write`, every `run` step can ask GitHub for an ID token and exchange it for the repository's key. If you cannot trust the dependencies' install scripts, let the action do the install, or install in a separate job without `id-token: write`.
 
-キャッシュ付きでインストールして run を速くするには、action の前に step を足す。例は npm。pnpm / Yarn / Bun ではそのマネージャーの setup step とインストールコマンドを使う:
+To install with caching and speed up runs, add a step before the action. The example is for npm. For pnpm / Yarn / Bun, use that manager's setup step and install command:
 
 Adapted (not in the official docs): third-party Actions are pinned to the commit SHA of the tag shown in the trailing comment (resolved 2026-12-10) instead of a mutable tag.
 
@@ -106,9 +106,9 @@ Adapted (not in the official docs): third-party Actions are pinned to the commit
 
 ### Supply-chain protection
 
-action は `npm` / `npx` / `pnpm` / `yarn` / `bun` を `PATH` から名前で実行するため、[Aikido Safe Chain](https://github.com/AikidoSec/safe-chain) のようにそれらを shim するスキャナーはインストールされるパッケージを検査する。corepack がダウンロードする pnpm / Yarn の release は検査されない。それも検査するには、pnpm / Yarn を setup step でインストールする。
+The action runs `npm` / `npx` / `pnpm` / `yarn` / `bun` by name from `PATH`, so scanners that shim them, such as [Aikido Safe Chain](https://github.com/AikidoSec/safe-chain), inspect the packages that get installed. The pnpm / Yarn releases that corepack downloads are not inspected. To inspect those too, install pnpm / Yarn in a setup step.
 
-Safe Chain は action の前の step でインストールし、action が実行する各パッケージマネージャー（npm、ローカルに `kubb` が無いときのフォールバックの npx、lockfile が使うもの）の shim を検証する。Safe Chain はマネージャーごとに shim するので、npm の shim が動いても pnpm の shim が動くとは限らない。pnpm / Yarn では、この検証の前に setup step でインストールする。
+Install Safe Chain in a step before the action, and verify the shim for each package manager the action runs (npm, npx as the fallback when there is no local `kubb`, and the one your lockfile uses). Safe Chain shims per manager, so a working npm shim does not guarantee a working pnpm shim. For pnpm / Yarn, install them in a setup step before this verification.
 
 Adapted (not in the official docs): third-party Actions are pinned to the commit SHA of the tag shown in the trailing comment (resolved 2026-12-10) instead of a mutable tag.
 
@@ -134,11 +134,11 @@ Adapted (not in the official docs): third-party Actions are pinned to the commit
 
 ## Notes
 
-- Source: https://kubb.dev/docs/5.x/integrations/github-actions （kubb@5.40.0 の docs/5.x/integrations/github-actions.md、取得日 2026-12-10）
-- Migration (5.20 → 5.40): `snapshot` は `build` に（workflow 名 `Kubb build`、step id・output は `build-id` など、`runner` への改名、5.34.0, #4918）。`token` / `KUBB_TOKEN` が不要になり `id-token: write` による OIDC 交換が標準になった。Trusted workflow・token を外す手順・Dependencies・Supply-chain protection 節は docs diff 5.20 → 5.40 による（changelog に個別記録なし）
-- 5.40.0 の公式例は可変タグ（`@v5` / `@v0` / `setup-node@v5` / `pnpm/action-setup@v4`）。本ページの例は各タグが指すコミット SHA に pin した（2026-12-10 解決、上記 Adapted 行）。Safe Chain の install script の sha256 `0ad25efe…` は公式ページの値で、ここでは再計算していない
-- tarball URL を別 step に渡すには action に `id` を付けて `steps.<id>.outputs.tarball-url` を読む。入力・出力・実行時挙動は [reference/github-actions](../reference/github-actions.md)
-- build は 7 日で失効する。デフォルトブランチ実行のスケジュールを検討する（[ci.md](./ci.md)）
+- Source: https://kubb.dev/docs/5.x/integrations/github-actions (docs/5.x/integrations/github-actions.md of kubb@5.40.0, retrieved 2026-12-10)
+- Migration (5.20 → 5.40): `snapshot` became `build` (workflow name `Kubb build`, step id and outputs such as `build-id`, rename to `runner`, 5.34.0, #4918). `token` / `KUBB_TOKEN` is no longer required, and OIDC exchange via `id-token: write` is now the standard. The Trusted workflow, Remove the token, Dependencies, and Supply-chain protection sections come from the docs diff 5.20 → 5.40 (not recorded individually in the changelog)
+- The official 5.40.0 examples use mutable tags (`@v5` / `@v0` / `setup-node@v5` / `pnpm/action-setup@v4`). The examples on this page are pinned to the commit SHA each tag points to (resolved 2026-12-10, see the Adapted line above). The sha256 `0ad25efe…` of the Safe Chain install script is the value from the official page and was not recomputed here
+- To pass the tarball URL to another step, give the action an `id` and read `steps.<id>.outputs.tarball-url`. For inputs, outputs, and runtime behavior, see [reference/github-actions](../reference/github-actions.md)
+- A build expires after 7 days. Consider a scheduled run on the default branch ([ci.md](./ci.md))
 
 ## Related
 

@@ -134,7 +134,7 @@ A plugin's `hooks` map can also hold four visit hooks. Kubb calls them for that 
 
 ## Notes
 
-- Source: https://kubb.dev/docs/5.x/reference/kit/hooks (kubb@5.40.0 の docs/5.x/reference/kit/hooks.md、取得日 2026-12-10)
+- Source: https://kubb.dev/docs/5.x/reference/kit/hooks (kubb@5.40.0 docs/5.x/reference/kit/hooks.md, retrieved 2026-12-10)
 - Migration (5.20 → 5.40): the plugin visit hooks `kubb:plugin:visit:start` / `:schema` / `:operation` / `:end` were added in v5.23.2 (#4697). The `postGenerate` hooks `kubb:hooks:start`, `kubb:hook:start`, `kubb:hook:line`, `kubb:hook:end`, `kubb:hooks:end` are renamed `kubb:commands:start`, `kubb:command:start`, `kubb:command:line`, `kubb:command:end`, `kubb:commands:end` (the old names still fire and are removed in v6; `runHook` becomes `runCommand`, v5.29.0, #4837). The `kubb:generate:*` hooks fire after the plugin's `Schema` / `Operation` / `Operations` templates. A plugin that throws now fails only itself with `KUBB_PLUGIN_FAILED` (v5.29.0, #4834).
 - Earlier migration (5.11 → 5.20): the `kubb:file:processed` hook was added in v5.15.3 (#4517); `kubb:files:processing:update` records no longer carry `source`, and `kubb:files:processing:end` carries `unchanged`.
 

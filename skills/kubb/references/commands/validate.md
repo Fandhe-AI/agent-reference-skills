@@ -38,14 +38,14 @@ kubb validate ./schema.graphql --config ./kubb.config.ts
 
 | Name | Default | Description |
 | --- | --- | --- |
-| `--config <path>`, `-c` | | Kubb config のパス。省略時は `kubb generate` と同様に探す |
-| `--reporter <name>` | `cli` | `cli` または `json` |
+| `--config <path>`, `-c` | | Path to the Kubb config. If omitted, it is searched for the same way as in `kubb generate` |
+| `--reporter <name>` | `cli` | `cli` or `json` |
 
 ```shell
 kubb validate ./openapi.yaml --reporter json
 ```
 
-`--reporter json` は stdout に 1 つの JSON を出す。各 diagnostic は `kubb generate` のレポートと同じフィールドを持つ。対話ターミナル以外（CI・パイプ・AI エージェント実行）では `cli` レポーターが `✓ kubb validate` / `✗ kubb validate failed` の行と、問題ごとの `at:` / `why:` / `fix:` / `docs:` 行を出す。
+`--reporter json` prints one JSON document to stdout. Each diagnostic has the same fields as the `kubb generate` report. In non-interactive terminals (CI, pipes, AI agent runs), the `cli` reporter prints a `✓ kubb validate` / `✗ kubb validate failed` line and `at:` / `why:` / `fix:` / `docs:` lines for each problem.
 
 ```json
 {
@@ -70,16 +70,16 @@ kubb validate ./openapi.yaml --reporter json
 
 | Code | When |
 | --- | --- |
-| `0` | spec が有効 |
-| `1` | spec が無効、config エントリにアダプターが無い、またはアダプターが未インストール |
-| `2` | input 引数が無い、または未知のフラグ・不正な値 |
+| `0` | The spec is valid |
+| `1` | The spec is invalid, the config entry has no adapter, or the adapter is not installed |
+| `2` | The input argument is missing, or an unknown flag or invalid value was given |
 
 ## Notes
 
 - spec が無効な場合は非ゼロの終了ステータスを返す。pre-commit フックや CI ステップとしてビルドを失敗させる用途に使える。
 - Migration (5.11 → 5.20): `kubb validate` accepts git inputs (5.12.0 changelog, @kubb/cli, #4375). The config-adapter behaviour and `--config` option above are from the 5.20.0 docs; the changelog does not record when they were introduced.
-- Migration (5.20 → 5.40): `kubb validate` は問題の行・列を `at: openapi.yaml:8:9` の形で出し JSON pointer で名指しする。JSON レポートに `position` が付く（5.32.0, #4896）。OpenAPI 3.2 を検査（5.29.0, #4833）。CI・パイプ・AI エージェントでのプレーン出力（5.32.0 #4895 / 5.33.0 #4904）。`adapterOas` が spec を検査するのは `validate: true` のときだけになり、単体の検査は `kubb validate` を使う（5.29.3, #4856）。
-- Source: https://kubb.dev/docs/5.x/reference/commands/validate （kubb@5.40.0 の docs/5.x/reference/commands/validate.md、取得日 2026-12-10）
+- Migration (5.20 → 5.40): `kubb validate` prints the line and column of a problem in the form `at: openapi.yaml:8:9` and names it with a JSON pointer. The JSON report gets `position` (5.32.0, #4896). OpenAPI 3.2 is validated (5.29.0, #4833). Plain output in CI, pipes, and AI agents (5.32.0 #4895 / 5.33.0 #4904). `adapterOas` validates the spec only when `validate: true`, so use `kubb validate` for standalone validation (5.29.3, #4856).
+- Source: https://kubb.dev/docs/5.x/reference/commands/validate (docs/5.x/reference/commands/validate.md of kubb@5.40.0, retrieved 2026-12-10)
 
 ## Related
 

@@ -99,7 +99,7 @@ npx kubb generate
 - The official tutorial is now named "quickstart" (docs 5.x tutorials/quickstart, "Your first TypeScript client from an API spec"; titled "Generate your first client" in 5.11). The same content is summarized in [quick-start.md](../getting-started/quick-start.md)
 - v5: `input` takes the path directly (`input: { path }` fails with `KUBB_LEGACY_INPUT`), `defineConfig` is imported from `kubb/config`, and `pluginOas()` is no longer used. The tutorial generates an Axios client with `@kubb/plugin-axios` rather than types only
 - 旧版チュートリアルの `@kubb/cli` / `@kubb/core` / `@kubb/plugin-oas` を使う設定は v5 では不要
-- Source: https://kubb.dev/docs/5.x/tutorials/quickstart （kubb@5.40.0 の docs/5.x/tutorials/quickstart.md、取得日 2026-12-10）
+- Source: https://kubb.dev/docs/5.x/tutorials/quickstart (docs/5.x/tutorials/quickstart.md of kubb@5.40.0, retrieved 2026-12-10)
 - Migration (5.20 → 5.40): the steps and code are unchanged. The Node.js requirement is no longer written in the tutorial; it links to `introduction/installation#prerequisites`, which still says 22.22 or later. The "Continue" links now go to `plugin-axios` "Call generated operations" and "Set the base URL", [recipes.md](./recipes.md) (`how-to/recipes`), and the configuration reference.
 - Migration (5.11 → 5.20): the Node.js requirement is 22.22+ (was 22.12+; 5.13.0 changelog, #4426)
 
