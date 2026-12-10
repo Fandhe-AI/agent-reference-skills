@@ -437,7 +437,6 @@ To learn more about CDK Toolkit plugins, see the [AWS CDK Toolkit Plugin Contrac
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cdk/v2/guide/plugins.html (Markdown twin https://docs.aws.amazon.com/cdk/v2/guide/plugins.md; retrieved 2026-12-02; guide Document history latest entry 2026-10-10)
-- Caution: `AKIAIOSFODNN7EXAMPLE` and the other credential values in the examples are AWS documentation placeholders; real plugins must not hard-code credentials. See the page's Important callout on caching and refreshing credentials.
 <!-- markdownlint-disable MD037 -->
 - Corrected from the official docs: the source says "the * AWS SDK for JavaScript v3 documentation*"; the spaces just inside the emphasis markers were removed (MD037).
 <!-- markdownlint-enable MD037 -->
