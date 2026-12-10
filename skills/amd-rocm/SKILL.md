@@ -15,7 +15,9 @@ AMD ROCm — Instinct/Radeon GPU 上で汎用並列計算を行うためのソ�
 HIP プログラミングモデル・ランタイム API によるカーネル記述、rocBLAS/MIOpen/RCCL 等のライブラリ、
 CDNA/RDNA アーキテクチャ向けチューニングをカバーする。
 
-対象: ROCm Core SDK 10.1.0（TheRock, 2026-10-05）/ HIP 7.16.0（baseline 7.14.0 からの更新）。
+対象: ROCm Core SDK 10.2.0（TheRock, 2026-11-18）/ HIP 7.17.0（10.1.0 = HIP 7.16.0 からの更新）。
+
+未追従: 10.2.0 の release notes・install / compatibility matrix / AI ecosystem / PyTorch install / HIP 環境変数・deprecated API の各ページは再照合済み。`references/hip/` の他ページ、`references/gpu-arch/`、libhipcxx / hipThreads の個別ページは 10.1.0（HIP 7.16.0）時点の記述のままで、7.17.0 の release notes 差分のみを該当ページの `## Notes` に追記している。
 
 ## ディレクトリ構成
 

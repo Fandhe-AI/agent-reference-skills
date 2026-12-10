@@ -28,6 +28,8 @@ hipModuleGetFunction(&fn, module, "myKernel");
 | `hipLibraryGetKernel(...)` | Retrieves a kernel object by name from a library |
 | `hipLibraryGetGlobal(...)` / `hipLibraryGetManaged(...)` | Accesses device globals / host-accessible managed variables in a library |
 | `hipLibraryEnumerateKernels(...)` | Lists all kernels contained in a library |
+| `hipModuleEnumerateFunctions(...)` | Returns the function handles defined in a loaded module (HIP 7.17.0) |
+| `hipLibraryGetModule(...)` | Returns the module handle associated with a library (HIP 7.17.0) |
 | `hipKernelGetAttribute(...)` | Returns kernel attributes (thread limits, memory usage, register counts) |
 | `hipKernelGetName(...)` | Retrieves a kernel's name |
 | `hipKernelGetParamInfo(...)` | Returns parameter offsets and sizes for a kernel |
@@ -36,6 +38,9 @@ hipModuleGetFunction(&fn, module, "myKernel");
 ## Notes
 
 - The Library API (`hipLibrary*`) is the newer alternative to the raw Module API (`hipModule*`) and is preferred for new code.
+- HIP 7.17.0 (ROCm Core SDK 10.2.0) added `hipModuleEnumerateFunctions` and `hipLibraryGetModule`; the release notes state they match the corresponding CUDA APIs. Argument lists are not reproduced here because the release notes give none; read them from `hip_runtime_api.h` of the installed HIP.
+- A registered `__device__` global that is absent from the loaded code object no longer aborts the process in 7.17.0: `hipGetSymbolAddress` and `hipLibraryGetGlobal` return `hipErrorInvalidSymbol`, while `hipModuleGetGlobal` still reports `hipErrorNotFound` for a missing name.
+- Source: https://rocm.docs.amd.com/en/latest/about/release-notes.html (HIP 7.17.0 changelog, retrieved 2026-12-10)
 
 ## Related
 
