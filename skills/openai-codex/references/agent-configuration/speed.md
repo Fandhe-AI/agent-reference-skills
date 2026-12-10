@@ -1,13 +1,12 @@
 # Speed
 
-You can increase model speed in Codex in exchange for higher usage: Fast mode and Ultrafast mode.
+In ChatGPT Work and Codex, Fast and Ultrafast generate tokens faster than Standard on the same model, in exchange for more of your plan's allowance or credits.
 
 ## Signature / Usage
 
 ```text
-/fast on
-/fast off
-/fast status
+/fast
+/ultrafast
 /statusline
 ```
 
@@ -16,33 +15,33 @@ You can increase model speed in Codex in exchange for higher usage: Fast mode an
 service_tier = "fast"
 [features]
 fast_mode = true
+ultrafast_mode = true
 ```
+
+In ChatGPT Work on the web or the Codex desktop app, open the model or effort picker at the bottom of the composer. If Ultrafast is available, select the lightning bolt to open the speed menu; if your only options are Standard and Fast, the lightning bolt switches between them. In the advanced picker, select **Speed**. In the CLI, type `/` to see the commands available for your model.
 
 ## Options / Props
 
 | Name | Type | Description |
 |------|------|-------------|
-| `/fast on` \| `/fast off` \| `/fast status` | CLI command | Change or inspect the current Fast mode setting. |
+| `/fast` \| `/ultrafast` | CLI command | Choose a speed; repeat the active command to return to Standard. The CLI saves the selection. |
 | `/statusline` | CLI command | Show Fast mode in the footer. |
-| `service_tier = "fast"` | config.toml | Persists Fast mode as the default. |
-| `[features].fast_mode` | boolean (config.toml) | Enables Fast mode alongside `service_tier`. |
+| `service_tier = "fast"` | config.toml | Persists Fast mode as the default (the `service_tier` value is "fast" or another supported service tier id). |
+| `[features].fast_mode` | boolean (config.toml) | Fast mode controls advertised by the active model (stable, on by default); independent of `ultrafast_mode`. |
+| `[features].ultrafast_mode` | boolean (config.toml) | Ultrafast mode controls (stable, on by default); independent of `fast_mode`. |
 
 ## Notes
 
-- **Fast mode:** Fast mode speeds up supported models, including GPT-6.1 Sol, GPT-6 Astra, GPT-6 Sol, and GPT-6 Luna, where available. For GPT-5.6, the speed increase is 1.5x.
-- Available in the ChatGPT desktop app, Codex CLI, and IDE extension when you sign in with ChatGPT.
-- Billing: Fast mode uses included subscription limits at 2.5x the Standard rate. Purchased credits and Enterprise pay-as-you-go usage are billed at 2x the Standard rate.
-- **Ultrafast mode:** Ultrafast supports GPT-6 Astra and GPT-6.1 Sol. GPT-6 Astra Ultrafast generates tokens up to 8x faster than GPT-6 Astra in Standard mode in Codex.
-- Available in Codex and ChatGPT Work on Pro $500 and eligible Enterprise and Edu plans. On Pro $500, Ultrafast uses your included usage first, then your available credits.
-- Billing: included subscription limits at 8x the Standard rate; purchased credits and Enterprise pay-as-you-go usage at 6x.
-- Enterprise workspaces: off by default. Workspace owners can enable access for selected users or the workspace through workspace permissions. Existing per-user spend controls apply to eligible Ultrafast usage.
-- Eligible Enterprise workspaces use credit-based or USD usage-based agreements. Eligible Edu plans use credits. Legacy Enterprise plans that rely on rate limits instead of usage-based billing aren't supported. Other self-serve plans don't have access at launch, even with purchased credits.
-- Inference residency: GPT-6.1 Sol Ultrafast supports the United States and Europe (EEA + Switzerland); GPT-6 Astra Ultrafast supports the United States only.
-- **Billing and API:** ChatGPT Work and Codex share the same pricing, credits, and usage limits.
-- With an API key, Codex uses API token pricing instead, and ChatGPT credit multipliers don't apply. For API availability, request configuration, and pricing, see "Ultrafast mode in the API" in the OpenAI API docs (https://developers.openai.com/api/docs/guides/ultrafast-mode).
-- **Retirement and migration:** `gpt-5.3-codex-spark` (Codex-Spark) retired on 2026-09-14 (see models.md).
-- GPT-5.5 retires from Codex with ChatGPT sign-in on October 14, 2026, at noon PDT (19:00 UTC). The OpenAI API and Codex sessions authenticated with an API key aren't affected.
-- Source: https://learn.chatgpt.com/docs/agent-configuration/speed (retrieved 2026-10). Codex-Spark retirement: https://learn.chatgpt.com/docs/changelog#codex-2026-09-14-codex-spark-deprecation
+- **Fast mode:** supports GPT-6.2 Astra and GPT-6.2 Sol, and can also be used with GPT-6.1 Sol, GPT-6.1 Terra, GPT-6 Astra, GPT-6 Sol, and GPT-6 Luna. On GPT-6.2 Astra and GPT-5.6, Fast generates tokens at about 1.5 times the speed of Standard. With ChatGPT sign-in, Fast also works in the Codex CLI and IDE extension.
+- **Ultrafast mode:** on GPT-6.2 Astra and GPT-6.2 Sol, Ultrafast generates tokens at up to 4.5 times the speed of Standard on the same model. GPT-6 Astra and GPT-6.1 Sol also support Ultrafast on Pro $500 and eligible Enterprise and Edu plans; in Codex, GPT-6 Astra generates tokens at up to eight times its Standard speed with Ultrafast.
+- Plans: on Pro $200, Ultrafast is available only with GPT-6.2 Sol in Codex; on Pro $500, both GPT-6.2 models are available. Ultrafast uses your included allowance first, then any available credits. Enterprise and Edu: both models support Ultrafast in eligible workspaces.
+- Enterprise workspaces need a credit-based or USD usage-based agreement; Edu workspaces need a credit-based plan. Workspace owners must enable the GPT-6.2 models they want members to use; Ultrafast is a separate permission, off by default, enabled for selected users or the whole workspace in workspace permissions. Per-user spend controls apply. For the app-server `fast_mode` / `ultrafast_mode` requirements, see ../security-automation/app-server.md.
+- Inference residency: for GPT-6.2 Astra, GPT-6.2 Sol, and GPT-6 Astra, Ultrafast supports the United States only; for GPT-6.1 Sol it also supports Europe (EEA and Switzerland).
+- Usage multipliers relative to Standard (from the pricing page): Fast is 2x included usage and 2x credits / pay-as-you-go for GPT-6.2 Astra / Sol, and 2.5x included usage and 2x credits / pay-as-you-go for GPT-6.1 Sol / Terra and GPT-6 Astra / Sol / Luna. Ultrafast is 6x included usage and 3x credits / pay-as-you-go (6x from 2027-03-01 Pacific time) for GPT-6.2 Astra / Sol, and 8x included usage and 6x credits / pay-as-you-go for GPT-6 Astra and GPT-6.1 Sol.
+- ChatGPT Work and Codex share pricing, credits, and usage limits. With an API key, Codex uses API token pricing and ChatGPT credit multipliers don't apply; see "Ultrafast mode in the API" (https://developers.openai.com/api/docs/guides/ultrafast-mode).
+- Retirement and migration: `gpt-5.3-codex-spark` (Codex-Spark) retired on 2026-09-14 (see ../getting-started/models.md). GPT-5.5 retired from Codex with ChatGPT sign-in on October 14, 2026, at noon PDT (19:00 UTC); API-key sessions aren't affected.
+- Superseded: earlier versions of this page documented `/fast on` / `/fast off` / `/fast status`; the current page says `/fast` and `/ultrafast` toggle the speed (repeat to return to Standard).
+- Source: https://learn.chatgpt.com/docs/agent-configuration/speed (retrieved 2026-12-10). Multipliers: https://learn.chatgpt.com/docs/pricing#speed-multipliers (retrieved 2026-12-10). Config keys: https://learn.chatgpt.com/docs/config-file/config-reference (retrieved 2026-12-10). Codex-Spark retirement: https://learn.chatgpt.com/docs/changelog#codex-2026-09-14-codex-spark-deprecation
 
 ## Related
 

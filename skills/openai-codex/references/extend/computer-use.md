@@ -39,12 +39,12 @@ Enable in **Settings > Computer Use**. Installs an Apple authorization plug-in s
 - If an app has a dedicated plugin or MCP server, prefer that structured integration; for local web apps being built, use the built-in browser first.
 - It cannot automate terminal apps or ChatGPT itself, cannot authenticate as administrator, and cannot approve security and privacy permission prompts.
 - Changes made through desktop apps may not appear in the review pane until saved to disk and tracked by the project.
-- For visual-judgment tasks the source recommends GPT-6 Astra when available in the model selector.
+- For visual-judgment tasks the source recommends GPT-6.2 Astra when available in the model selector.
 - On macOS, a scoped task can run in the background while you keep working elsewhere. Good fits: testing a desktop app or iOS simulator flow, tasks that need your web browser, reproducing GUI-only bugs, changing app settings, reading data not available via a plugin, multi-app workflows.
 - `Always allow` entries can be removed in the **Computer Use** section of the app settings. Admins can restrict which apps Computer Use may access and whether approvals can be saved (managed browser and Computer Use controls).
 - If macOS can't see or control an app, check **System Settings > Privacy & Security** > **Screen Recording** and **Accessibility** for **Codex Computer Use**.
 - If ChatGPT uses your browser it can act in pages where you're signed in; to keep using your browser meanwhile, ask it to use a different browser. Screenshots taken by Computer Use fall under your ChatGPT data controls.
-- Source: https://learn.chatgpt.com/docs/computer-use (retrieved 2026-11-14).
+- Source: https://learn.chatgpt.com/docs/computer-use (retrieved 2026-12-10).
 
 ## Related
 

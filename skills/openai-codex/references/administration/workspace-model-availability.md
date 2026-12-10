@@ -23,6 +23,10 @@ Configure Models settings for your workspace before granting access. Workspace o
 
 Where separate Preview and Launch access settings are visible and editable, select **Save changes**. If **Sync preview and launch access** is available and editable, turning it on copies Preview choices to Launch when you save (it doesn't continuously update Launch access). With Sync off, saving keeps the latest saved Launch choices unless you also edit them; Launch choices can be edited and saved separately. After a successful save, reopen the access settings to verify; if the page reports it couldn't save all changes, some may already be saved, so follow the on-screen guidance for the remainder.
 
+## GPT-6.2 Astra and GPT-6.2 Sol in Enterprise and Edu
+
+Both models are off by default at launch. To give members access, enable the models in your workspace model settings. Members also need access to ChatGPT Work or Codex to select a model there. Eligible workspaces can separately enable Ultrafast (see ../agent-configuration/speed.md).
+
 ## GPT-6 Sol and Luna in Enterprise
 
 GPT-6 Sol and GPT-6 Luna are off by default in Enterprise workspaces at launch. An administrator must enable each model before members can select it; confirm access on each client. Choosing a model in local configuration doesn't override workspace controls.
@@ -46,7 +50,7 @@ GPT-5.4 and GPT-5.4 mini retired from Codex for users signed in with ChatGPT on 
 ## Notes
 
 - A permission profile can't grant model access; model access also can't weaken sandbox, approval policy, network controls, or source-system permissions.
-- Source: https://learn.chatgpt.com/docs/enterprise/workspace-model-availability (retrieved 2026-10).
+- Source: https://learn.chatgpt.com/docs/enterprise/workspace-model-availability (retrieved 2026-10; GPT-6.2 section retrieved 2026-12-10).
 - To troubleshoot missing models: confirm product surface + sign-in method, confirm workspace/org/project, review current access controls for that boundary, and check client/Codex cloud support for the model.
 
 ## Related
