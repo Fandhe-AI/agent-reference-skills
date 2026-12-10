@@ -6,13 +6,14 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions/compliancescann
 
 ## Signature / Usage
 
-Predefined roles of `compliancescanning` (role ID, description, included permissions) and, for each permission, the roles that contain it.
+Predefined roles of `compliancescanning` (role ID, description, included permissions) and, for each permission of this service, the roles that contain it.
 
 ### Roles
 
 #### Compliance Scanning Service Agent (`roles/compliancescanning.serviceAgent`)
 
-- Gives Compliance Scanning the access it needs to analyze containers and VMs for compliance and create occurrences using the Container Analysis API > \[!WARNING\] > \*\*Warning:\*\* Do not grant service agent roles to any principals except service agents (https://docs.cloud.google.com/iam/docs/service-agents).
+- Gives Compliance Scanning the access it needs to analyze containers and VMs for compliance and create occurrences using the Container Analysis API
+- **Warning:** Do not grant service agent roles to any principals except service agents (https://docs.cloud.google.com/iam/docs/service-agents).
 - Permissions (52): `artifactregistry.dockerimages.get`, `artifactregistry.dockerimages.list`, `artifactregistry.files.download`, `artifactregistry.files.get`, `artifactregistry.files.list`, `artifactregistry.locations.get`, `artifactregistry.locations.list`, `artifactregistry.mavenartifacts.get`, `artifactregistry.mavenartifacts.list`, `artifactregistry.npmpackages.get`, `artifactregistry.npmpackages.list`, `artifactregistry.packages.get`, `artifactregistry.packages.list`, `artifactregistry.projectsettings.get`, `artifactregistry.pythonpackages.get`, `artifactregistry.pythonpackages.list`, `artifactregistry.repositories.downloadArtifacts`, `artifactregistry.repositories.get`, `artifactregistry.repositories.list`, `artifactregistry.repositories.listEffectiveTags`, `artifactregistry.repositories.listTagBindings`, `artifactregistry.repositories.readViaVirtualRepository`, `artifactregistry.tags.get`, `artifactregistry.tags.list`, `artifactregistry.versions.get`, `artifactregistry.versions.list`, `compute.globalOperations.get`, `compute.images.get`, `compute.images.list`, `compute.images.useReadOnly`, `compute.instances.get`, `compute.instances.getGuestAttributes`, `compute.instances.list`, `compute.regionOperations.get`, `compute.zoneOperations.get`, `compute.zones.get`, `compute.zones.list`, `containeranalysis.notes.attachOccurrence`, `containeranalysis.notes.create`, `containeranalysis.notes.delete`, `containeranalysis.notes.get`, `containeranalysis.notes.list`, `containeranalysis.notes.update`, `containeranalysis.occurrences.create`, `containeranalysis.occurrences.delete`, `containeranalysis.occurrences.get`, `containeranalysis.occurrences.list`, `containeranalysis.occurrences.update`, `resourcemanager.projects.get`, `resourcemanager.projects.list`, `storage.objects.get`, `storage.objects.list`
 
 ### Example: inspect a role

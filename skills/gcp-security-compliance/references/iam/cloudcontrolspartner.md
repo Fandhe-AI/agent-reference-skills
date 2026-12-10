@@ -6,7 +6,7 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions/cloudcontrolspa
 
 ## Signature / Usage
 
-Predefined roles of `cloudcontrolspartner` (role ID, description, included permissions) and, for each permission, the roles that contain it.
+Predefined roles of `cloudcontrolspartner` (role ID, description, included permissions) and, for each permission of this service, the roles that contain it. The permissions table covers only the permissions the official page lists for this service (the `cloudcontrolspartner.*` namespace). Roles can also include permissions of other services (for example `resourcemanager.projects.get` in `roles/cloudcontrolspartner.viewer`); those appear only in the per-role Permissions lists, so a permission missing from the table is not evidence that no role grants it.
 
 ### Roles
 
@@ -42,33 +42,39 @@ Predefined roles of `cloudcontrolspartner` (role ID, description, included permi
 
 #### Cloud Controls Partner Access Approval Service Agent (`roles/cloudcontrolspartner.accessApprovalServiceAgent`)
 
-- Gives the Partner Console service account access to read Access Approval Requests for workloads associated with a partner. > \[!WARNING\] > \*\*Warning:\*\* Do not grant service agent roles to any principals except service agents (https://docs.cloud.google.com/iam/docs/service-agents).
+- Gives the Partner Console service account access to read Access Approval Requests for workloads associated with a partner.
+- **Warning:** Do not grant service agent roles to any principals except service agents (https://docs.cloud.google.com/iam/docs/service-agents).
 - Permissions (2): `accessapproval.requests.get`, `accessapproval.requests.list`
 
 #### Cloud Controls Partner EKM Service Agent (`roles/cloudcontrolspartner.ekmServiceAgent`)
 
-- Gives Cloud Controls Partner service agent permission to list EKM connections, get EKM connection status, and provide EKM diagnostic information. > \[!WARNING\] > \*\*Warning:\*\* Do not grant service agent roles to any principals except service agents (https://docs.cloud.google.com/iam/docs/service-agents).
+- Gives Cloud Controls Partner service agent permission to list EKM connections, get EKM connection status, and provide EKM diagnostic information.
+- **Warning:** Do not grant service agent roles to any principals except service agents (https://docs.cloud.google.com/iam/docs/service-agents).
 - Permissions (4): `cloudkms.ekmConnections.get`, `cloudkms.ekmConnections.getIamPolicy`, `cloudkms.ekmConnections.list`, `cloudkms.ekmConnections.verifyConnectivity`
 
 #### Cloud Controls Partner Monitoring Service Agent (`roles/cloudcontrolspartner.monitoringServiceAgent`)
 
-- Gives Cloud Controls Partner monitoring service agent permission to view and list Assured Workload violations. The role is assigned to enable partner monitoring capability. > \[!WARNING\] > \*\*Warning:\*\* Do not grant service agent roles to any principals except service agents (https://docs.cloud.google.com/iam/docs/service-agents).
+- Gives Cloud Controls Partner monitoring service agent permission to view and list Assured Workload violations. The role is assigned to enable partner monitoring capability.
+- **Warning:** Do not grant service agent roles to any principals except service agents (https://docs.cloud.google.com/iam/docs/service-agents).
 - Permissions (2): `assuredworkloads.violations.get`, `assuredworkloads.violations.list`
 
 #### Cloud Controls Partner Support Case Service Agent (`roles/cloudcontrolspartner.supportCaseServiceAgent`)
 
-- Gives the Partner Console service account access to support cases for workloads associated with a partner. > \[!WARNING\] > \*\*Warning:\*\* Do not grant service agent roles to any principals except service agents (https://docs.cloud.google.com/iam/docs/service-agents).
+- Gives the Partner Console service account access to support cases for workloads associated with a partner.
+- **Warning:** Do not grant service agent roles to any principals except service agents (https://docs.cloud.google.com/iam/docs/service-agents).
 - Permissions (1): `cloudsupport.techCases.get`
 
-### Example: grant a role
+### Example: inspect a role
 
-Generated example (not in the official docs) granting the first role on this page on the organization (every Cloud Controls Partner API resource is under `organizations/ORGANIZATION_ID/locations/LOCATION` (cloudcontrolspartner v1 Discovery document), so the roles are granted on the organization):
+Generated example (not in the official docs) describing the first role on this page; it reads the role definition and does not change any IAM policy:
 
 ```bash
-gcloud organizations add-iam-policy-binding ORGANIZATION_ID \
-  --member="user:EMAIL_ADDRESS" \
-  --role="roles/cloudcontrolspartner.admin"
+gcloud iam roles describe roles/cloudcontrolspartner.admin
 ```
+
+This page gives no grant command: choose the least-privileged role that covers the task, and grant it on the organization (every Cloud Controls Partner API resource is under `organizations/ORGANIZATION_ID/locations/LOCATION` (cloudcontrolspartner v1 Discovery document), so the roles are granted on the organization) with `gcloud organizations add-iam-policy-binding`. To check whether a role can be granted on a specific resource narrower than the project, list the roles grantable on that resource with `gcloud iam list-grantable-roles RESOURCE`, where `RESOURCE` is the full resource name or URI (the command is covered by the gcp-foundation skill).
+
+## Options / Props
 
 ### Permissions and the roles that contain them
 
