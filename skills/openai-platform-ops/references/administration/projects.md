@@ -46,5 +46,6 @@ print(data_retention.type)
 ## Related
 
 - [Spend Limits and Alerts](./spend-limits-and-alerts.md)
+- [Organization Settings](./organization-settings.md)
 - [Terraform: Project Controls](./terraform-project-controls.md)
 - [RBAC](./rbac.md)

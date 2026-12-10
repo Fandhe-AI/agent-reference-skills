@@ -6,7 +6,7 @@ With an Admin API key you can read and update the organization's profile, choose
 
 Update which optional service tiers requests in the organization can use (requires `organization.read` and `organization.write`):
 
-```http
+```bash
 curl https://api.openai.com/v1/organization/service_tier_settings \
     -H 'Content-Type: application/json' \
     -H "Authorization: Bearer $OPENAI_ADMIN_KEY" \
@@ -17,7 +17,7 @@ curl https://api.openai.com/v1/organization/service_tier_settings \
 
 Update which project-attached key types can be created (omitted key types retain their current policy):
 
-```http
+```bash
 curl https://api.openai.com/v1/organization/api_key_settings \
     -H 'Content-Type: application/json' \
     -H "Authorization: Bearer $OPENAI_ADMIN_KEY" \
