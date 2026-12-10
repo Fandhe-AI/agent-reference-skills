@@ -22,9 +22,7 @@ This Lambda function uses Amazon Comprehend, a natural language processing (NLP)
 
 To get started, deploy the following Lambda function in your account and add the Amazon Resource Name (ARN) for the function to your Object Lambda Access Point configuration.
 
-Adapted (not in the official docs): the ARN below identifies the AWS Serverless Application Repository application to deploy, not the Lambda function. After deployment, use the ARN of the deployed Lambda function (`arn:aws:lambda:<region>:<account-id>:function:<function-name>`) in the Object Lambda Access Point configuration.
-
-The following is an example application ARN for this function:
+The following is an example ARN for this function:
 
 ```
 arn:aws:serverlessrepo:{{us-east-1}}:{{111122223333}}:applications/ComprehendPiiAccessControlS3ObjectLambda
@@ -42,9 +40,9 @@ If you have documents in your bucket that include information such as credit car
 
 To get started, deploy the following Lambda function in your account and add the ARN for the function to your Object Lambda Access Point configuration.
 
-Adapted (not in the official docs): the ARN below identifies the AWS Serverless Application Repository application to deploy, not the Lambda function. After deployment, use the ARN of the deployed Lambda function (`arn:aws:lambda:<region>:<account-id>:function:<function-name>`) in the Object Lambda Access Point configuration.
+The following is an example ARN for this function:
 
-The following is an example application ARN for this function:
+Adapted (not in the official docs): `::applications` is written as `:applications`, as in the application ARN of Example 1 and the console link for this function on the same page.
 
 ```
 arn:aws:serverlessrepo:{{us-east-1}}:{{111122223333}}:applications/ComprehendPiiRedactionS3ObjectLambda
@@ -62,9 +60,9 @@ The Lambda function `S3ObjectLambdaDecompression` can decompress objects that ar
 
 To get started, deploy the following Lambda function in your account and add the ARN for the function to your Object Lambda Access Point configuration.
 
-Adapted (not in the official docs): the ARN below identifies the AWS Serverless Application Repository application to deploy, not the Lambda function. After deployment, use the ARN of the deployed Lambda function (`arn:aws:lambda:<region>:<account-id>:function:<function-name>`) in the Object Lambda Access Point configuration.
+The following is an example ARN for this function:
 
-The following is an example application ARN for this function:
+Adapted (not in the official docs): `::applications` is written as `:applications`, as in the application ARN of Example 1 and the console link for this function on the same page.
 
 ```
 arn:aws:serverlessrepo:{{us-east-1}}:{{111122223333}}:applications/S3ObjectLambdaDecompression
@@ -76,8 +74,8 @@ To view this function on GitHub, see [S3 Object Lambda Decompression](https://gi
 
 ## Notes
 
-- Corrected from the official docs: the example ARNs are Serverless Application Repository application ARNs (used to deploy), while the Object Lambda Access Point configuration needs the Lambda function ARN of the deployed function.
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/olap-examples.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/olap-examples.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Adapted (not in the official docs): the source writes the example ARNs of Example 2 and Example 3 as `arn:aws:serverlessrepo:us-east-1:111122223333::applications/...` (two colons before `applications`); they are written with one colon because the same page shows the ARN of Example 1 as `arn:aws:serverlessrepo:us-east-1:111122223333:applications/ComprehendPiiAccessControlS3ObjectLambda` and the console links of Example 2 and Example 3 as `arn:aws:serverlessrepo:us-east-1:839782855223:applications/ComprehendPiiRedactionS3ObjectLambda` and `arn:aws:serverlessrepo:eu-west-1:123065155563:applications/S3ObjectLambdaDecompression`.
 
 ## Related
 

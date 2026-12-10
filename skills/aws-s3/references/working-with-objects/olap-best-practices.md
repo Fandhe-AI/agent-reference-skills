@@ -48,7 +48,7 @@ AWS Command Line Interface (AWS CLI) S3 subcommands (`cp`, `mv`, and `sync`) and
 
 Requests to Amazon S3 Object Lambda access points might result in a new error response when something goes wrong with the Lambda function invocation or execution. These errors follow the same format as standard Amazon S3 errors. For information about S3 Object Lambda errors, see [S3 Object Lambda Error Code List](https://docs.aws.amazon.com/AmazonS3/latest/API/ErrorResponses.html#S3ObjectLambdaErrorCodeList) in the *Amazon Simple Storage Service API Reference*.
 
-For more information about general Lambda function debugging, see [Monitoring and troubleshooting Lambda applications](https://docs.aws.amazon.com/lambda/latest/dg/lambda-monitoring.html) in the *AWS Lambda Developer Guide*.
+For more information about general Lambda function debugging, see [Monitoring and troubleshooting Lambda applications](https://docs.aws.amazon.com/lambda/latest/dg/lambda-monitoring.html ) in the *AWS Lambda Developer Guide*.
 
 For information about standard Amazon S3 errors, see [Error Responses](https://docs.aws.amazon.com/AmazonS3/latest/API/ErrorResponses.html) in the *Amazon Simple Storage Service API Reference*.
 
@@ -60,18 +60,17 @@ Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/olap-cr
 
 ```json
 {
-    "SupportingAccessPoint":"{{AccessPointArn}}",
-    "CloudWatchMetricsEnabled": {{false}},
-    "AllowedFeatures": ["GetObject-Range", "GetObject-PartNumber", "HeadObject-Range", "HeadObject-PartNumber"],
-    "TransformationConfigurations": [{
-        "Actions": ["GetObject", "HeadObject", "ListObjects", "ListObjectsV2"],
-        "ContentTransformation": {
-            "AwsLambda": {
-                "FunctionArn":"{{FunctionArn}}",
-                "FunctionPayload": "{\"compression-amount\": \"5\"}"
-            }
-        }
-    }]
+	"SupportingAccessPoint": "{{AccessPointArn}}",
+	"CloudWatchMetricsEnabled": {{false}},
+	"TransformationConfigurations": [{
+		"Actions": ["GetObject", "HeadObject", "ListObjects", "ListObjectsV2"],
+		"ContentTransformation": {
+			"AwsLambda": {
+				"FunctionArn": "{{FunctionArn}}",
+				"FunctionPayload": "{\"res-x\": \"100\",\"res-y\": \"100\"}"
+			}
+		}
+	}]
 }
 ```
 
@@ -79,8 +78,7 @@ Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/olap-cr
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/olap-best-practices.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/olap-best-practices.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/olap-debugging-lambda.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/olap-debugging-lambda.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29): merged as "Debugging and troubleshooting S3 Object Lambda" (decision 2026-12-02).
-- Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/olap-create.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed because it shows the `AllowedFeatures` setting that enables the `Range` and `partNumber` headers this page refers to.
-- Corrected from the official docs: the borrowed configuration spelled the key `"Action"` in `TransformationConfigurations`; it is changed to `"Actions"` (see olap-create).
+- Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/olap-create.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed because it shows the `CloudWatchMetricsEnabled` setting of the request metrics in CloudWatch that this page refers to.
 
 ## Related
 
