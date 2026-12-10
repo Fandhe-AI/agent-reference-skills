@@ -117,7 +117,6 @@ Lambda chooses a [bootstrap broker](https://docs.aws.amazon.com/msk/latest/devel
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/msk-cluster-auth.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/msk-cluster-auth.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Corrected from the official docs: the source says the client certificate is for "Lambda to verify your MSK cluster"; the client certificate is what the MSK cluster uses to verify Lambda, and the server certificate is what Lambda uses to verify the cluster (consistent with the mTLS description in the same section and in kafka-cluster-auth.md).
 - Omitted: the **Topics** link list (page navigation).
-- Caution: the secret contents in the examples (`testpassword`, truncated PEM blocks) are documentation placeholders from the source, not real credentials; store real certificates, private keys and passwords only in AWS Secrets Manager.
 
 ## Related
 
