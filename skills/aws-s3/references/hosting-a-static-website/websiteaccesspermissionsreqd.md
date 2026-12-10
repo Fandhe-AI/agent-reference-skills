@@ -108,7 +108,6 @@ To make an object publicly readable using an ACL, grant READ permission to the `
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/WebsiteAccessPermissionsReqd.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/WebsiteAccessPermissionsReqd.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Caution: the example makes the bucket content publicly readable. It requires clearing Block Public Access, the bucket policy uses `"Principal": "*"` to allow `s3:GetObject` on every object in the bucket (`/*`), and the ACL grant gives `READ` to the `AllUsers` group.
 - Omitted: the paragraph that points readers who want to keep Block Public Access on to the CloudFront walkthroughs, because the S3 walkthrough uses the website endpoint as the origin and https://docs.aws.amazon.com/AmazonS3/latest/userguide/WebsiteEndpoints.html (retrieved 2026-12-02) states that a website endpoint "Supports only publicly readable content".
 - The numbers `1.` to `7.` at the start of the lines of the `xml` block are line numbers in the source, not part of the grant element; remove them before use.
 - The policy and the ACL are intentionally public examples; use them only for content that anyone on the internet may read.
