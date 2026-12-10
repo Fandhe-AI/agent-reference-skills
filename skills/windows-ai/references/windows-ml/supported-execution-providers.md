@@ -92,6 +92,7 @@ OrtEnv.Instance().RegisterExecutionProviderLibrary(
 ```
 
 - Included providers: CPU and DirectML (legacy). All other providers are not included with Windows ML and are downloaded on demand.
+- Source inconsistency: the sentence above says every provider other than CPU and DirectML is downloaded on demand, but the same official page states for the CG EP that "you don't download this provider through the `ExecutionProviderCatalog` APIs"; the `Microsoft.Windows.AI.MachineLearning` package deploys `WinMLCGEp.dll` beside your app. Treat the CG EP as the exception: it is not downloaded on demand (Source: https://learn.microsoft.com/en-us/windows/ai/new-windows-ml/supported-execution-providers, retrieved 2026-12-10).
 - Dynamic download via `ExecutionProviderCatalog` is available on Windows 11 version 24H2 (build 26100) or greater, depending on device and driver compatibility.
 - `MIGraphXExecutionProvider` is deprecated in Windows ML 2.x. AMD recommends transitioning to `AMDGPUExecutionProvider` for all AMD GPU devices. `MIGraphXExecutionProvider` will be retired from the Windows ML API interface with a new Windows ML major release.
 - Starting with Windows ML 2.5.96, WebGPU EP is no longer experimental and is included when you call `EnsureAndRegisterCertifiedAsync()`; it is not available in Windows ML 1.8.x. See [WebGPU EP](./webgpu-ep.md).
