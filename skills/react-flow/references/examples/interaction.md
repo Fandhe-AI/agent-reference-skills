@@ -238,7 +238,7 @@ function ZoomNode({ data }) {
 
 ### ポイント
 
-- `useViewportStore` フックとセレクターでズーム状態を監視する（`s.transform[2]` がズームレベル、v13。v12 は `useStore`）
+- Watch the zoom state with the `useViewportStore` hook and a selector (`s.transform[2]` is the zoom level; v13. v12 uses `useStore`)
 - ズームアウト時にスケルトン UI（グレーのバー）でビジュアル階層を維持
 - 手動イベントハンドラなしにビューポート状態に応じてレスポンシブな UI を実現
 

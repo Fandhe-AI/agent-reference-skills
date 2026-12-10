@@ -106,7 +106,7 @@ function CustomNode({ data }) {
 - 内部クラス（`.react-flow__*`）の一部は機能に必要なため、上書きすると予期しないバグが発生する場合がある
 - Tailwind CSS を使う場合は `@xyflow/react/dist/base.css` を先にインポートし、Tailwind を後にインポートすること
 - カスタムノードにはデフォルトスタイルが適用されない。CSS Modules・Tailwind・インラインスタイルなど任意の手法を使用できる
-- v13: `colorMode` prop は削除され、`forceColorMode` で固定する。指定しなければ `data-theme` / `dark` / `light` クラス、なければ OS 設定に追従する
+- v13: the `colorMode` prop was removed; pin the mode with `forceColorMode`. When unset, it follows the `data-theme` / `dark` / `light` class, otherwise the OS setting
 - Migration (v12 → v13): all shipped CSS (`style.css`, `base.css`, `xy-theme.css`) lives in `@layer xyflow`; declare the layer order once, e.g. `@layer theme, base, xyflow, components, utilities;` with Tailwind CSS. `@xyflow/react/style.css` is the new short import (`dist/style.css` still works) and `@xyflow/react/xy-theme.css` ships the default theme. Source: https://reactflow.dev/learn/customization/theming (fetched 2026-12-10), https://reactflow.dev/learn/troubleshooting/migrate-to-v13 (fetched 2026-12-10)
 
 ## 関連

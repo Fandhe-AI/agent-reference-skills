@@ -65,7 +65,7 @@ type ReactFlowInstance<NodeType extends Node = Node, EdgeType extends Edge = Edg
 | `updateEdgeData` | `(id, update, options?) => void` | エッジの `data` プロパティを更新 |
 | `getNodesBounds` | `(nodes) => Rect` | 指定ノード群の境界矩形を計算 |
 | `getNodeConnections` | `(params) => NodeConnection[]` | ノードの全接続を取得（フィルタ可能） |
-| `changeParent` | `(nodeId, parentId) => void` | ノードの親を変更する（画面上の位置は維持される、v13） |
+| `changeParent` | `(nodeId, parentId) => void` | Changes a node's parent (its on-screen position is preserved; v13) |
 
 ## 交差判定メソッド
 

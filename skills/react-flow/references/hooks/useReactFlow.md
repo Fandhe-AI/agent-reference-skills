@@ -36,7 +36,7 @@ useReactFlow<
 | `getEdge` | `(id: string) => Edge \| undefined` | ID でエッジを取得する |
 | `updateEdge` | `(id: string, update: Partial<Edge> \| ((edge: Edge) => Partial<Edge>), options?: { replace: boolean }) => void` | エッジのプロパティを更新する |
 | `updateEdgeData` | `(id: string, dataUpdate: Partial<...> \| ((edge: Edge) => Partial<...>), options?: { replace: boolean }) => void` | エッジの `data` を更新する |
-| `changeParent` | `(nodeId: string, parentId: string \| null) => void` | ノードの親を変更する（画面上の位置は維持される、v13） |
+| `changeParent` | `(nodeId: string, parentId: string \| null) => void` | Changes a node's parent (its on-screen position is preserved; v13) |
 | `deleteElements` | `(params: DeleteElementsOptions) => Promise<{ deletedNodes: Node[]; deletedEdges: Edge[] }>` | ノード・エッジを削除する |
 | `toObject` | `() => ReactFlowJsonObject<Node, Edge>` | ノード・エッジ・ビューポートを JSON オブジェクトとして返す |
 
@@ -44,7 +44,7 @@ useReactFlow<
 
 | Method | Signature | Description |
 |--------|-----------|-------------|
-| `getNodeConnections` | `({ type?, nodeId, handleId? }) => NodeConnection[]` | ノードへの接続を取得する（v13 で `getHandleConnections` の後継） |
+| `getNodeConnections` | `({ type?, nodeId, handleId? }) => NodeConnection[]` | Gets the connections of a node (v13; successor to `getHandleConnections`) |
 | `getNodesBounds` | `(nodes: (string \| Node \| InternalNode)[]) => Rect` | 指定ノード群のバウンディングボックスを返す |
 | `getIntersectingNodes` | `(node: Node \| Rect \| { id: string }, partially?: boolean, nodes?: Node[]) => Node[]` | 交差しているノードを返す |
 | `isNodeIntersecting` | `(node: Node \| Rect \| { id: string }, area: Rect, partially?: boolean) => boolean` | ノードが指定エリアと交差するか判定する |
@@ -60,7 +60,7 @@ useReactFlow<
 | `zoomOut` | `(options?: ViewportHelperFunctionOptions) => Promise<boolean>` | 1/1.2倍ズームアウトする |
 | `zoomTo` | `(zoomLevel: number, options?: ViewportHelperFunctionOptions) => Promise<boolean>` | 指定レベルにズームする |
 | `setCenter` | `(x: number, y: number, options?: ViewportHelperFunctionOptions & { zoom?: number }) => Promise<boolean>` | ビューポートを指定座標に中央揃えする |
-| `fitView` | `(options?: FitViewOptions) => Promise<boolean>` | ノードに合わせてビューをフィットさせる（アニメーションが中断されると `false` で解決、v13） |
+| `fitView` | `(options?: FitViewOptions) => Promise<boolean>` | Fits the view to the nodes (resolves with `false` if the animation is interrupted; v13) |
 | `fitBounds` | `(bounds: Rect, options?: ViewportHelperFunctionOptions & { padding?: number }) => Promise<boolean>` | 指定矩形にビューをフィットさせる |
 | `screenToFlowPosition` | `(clientPosition: XYPosition, options?: { snapToGrid?: boolean; snapGrid?: SnapGrid }) => XYPosition` | スクリーン座標をフロー座標に変換する |
 | `flowToScreenPosition` | `(flowPosition: XYPosition) => XYPosition` | フロー座標をスクリーン座標に変換する |

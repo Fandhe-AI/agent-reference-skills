@@ -1,6 +1,6 @@
 # applyEdgeChanges
 
-> **Removed in v13**: `applyEdgeChanges` は 13 で削除された（`@xyflow/react` から export されない）。`onEdgesChange` が受け取る `EdgeChangeset` の `changes.applyTo(edges)` を使うこと。
+> **Removed in v13**: `applyEdgeChanges` was removed in 13 (it is no longer exported from `@xyflow/react`). Use `changes.applyTo(edges)` on the `EdgeChangeset` received by `onEdgesChange`.
 
 ## Signature
 

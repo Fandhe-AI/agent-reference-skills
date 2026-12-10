@@ -1,6 +1,6 @@
 # useStore
 
-> **Removed in v13**: `useStore` は公開 API から外れた。`useNodesStore` / `useEdgesStore` / `useViewportStore` / `useOptionsStore` / `useConnectionStore` / `useSelectionStore` を使うこと（v12 までの記述としてこのページを残す）。
+> **Removed in v13**: `useStore` is no longer part of the public API. Use `useNodesStore` / `useEdgesStore` / `useViewportStore` / `useOptionsStore` / `useConnectionStore` / `useSelectionStore` (this page is kept as the v12 and earlier documentation).
 
 Zustand のセレクターパターンを使用して React Flow の内部状態の変化を購読する低レベルフック。
 

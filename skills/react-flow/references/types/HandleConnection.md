@@ -1,6 +1,6 @@
 # HandleConnection
 
-> **Removed in v13**: `HandleConnection` は 13 で削除された。`NodeConnection` を使うこと（v12 までの記述としてこのページを残す）。
+> **Removed in v13**: `HandleConnection` was removed in 13. Use `NodeConnection` (this page is kept as the v12 and earlier documentation).
 
 Extends the base `Connection` type with an `edgeId` field. Represents a connection that is associated with a specific edge.
 

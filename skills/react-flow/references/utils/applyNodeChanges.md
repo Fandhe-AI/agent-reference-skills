@@ -1,6 +1,6 @@
 # applyNodeChanges
 
-> **Removed in v13**: `applyNodeChanges` は 13 で削除された（`@xyflow/react` から export されない）。`onNodesChange` が受け取る `NodeChangeset` の `changes.applyTo(nodes)` を使うこと。
+> **Removed in v13**: `applyNodeChanges` was removed in 13 (it is no longer exported from `@xyflow/react`). Use `changes.applyTo(nodes)` on the `NodeChangeset` received by `onNodesChange`.
 
 ## Signature
 

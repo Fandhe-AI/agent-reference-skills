@@ -120,7 +120,7 @@ export default function Flow() {
 ## 注意点
 
 - `type` プロパティが判別子となる。`switch` 文や型ガードで安全にハンドリングできる
-- v13: `changes.applyTo(edges)` で変更をエッジ配列に適用できる（`applyEdgeChanges` は削除）
+- v13: apply changes to the edge array with `changes.applyTo(edges)` (`applyEdgeChanges` was removed)
 - `NodeChange` と異なり、`EdgeChange` には `dimensions` や `position` 変更は含まれない
 - Migration (v12 → v13): the change variants are the shared `SelectionChange`, `RemoveChange`, `AddChange` and `ReplaceChange` (formerly `Edge*Change`); see NodeChange.md. `onEdgesChange` receives an `EdgeChangeset`. `UpdateChange` and `DataChange` come from the v13.0.3 source (`packages/system/src/changes/types.ts`), as does the `id` of `AddChange`; the API page lists only four variants. Source: https://reactflow.dev/learn/troubleshooting/migrate-to-v13 (fetched 2026-12-10), https://reactflow.dev/api-reference/types/edge-change (fetched 2026-12-10)
 

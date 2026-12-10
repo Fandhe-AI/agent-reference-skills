@@ -9,7 +9,7 @@
 | useEdgesState | Controlled フローのプロトタイプ作成を容易にするフック。エッジの状態を… | [useEdgesState.md](./useEdgesState.md) |
 | useEdgesStore | Subscribes to the edges store (edges, edgeLookup, connectionLookup) (v13). | [useEdgesStore.md](./useEdgesStore.md) |
 | useEqualSelector | Wraps a selector with a custom equality check for the store hooks (v13). | [useEqualSelector.md](./useEqualSelector.md) |
-| useHandleConnections | Removed in v13: useNodeConnections() を使うこと（v12 までの記述）。 | [useHandleConnections.md](./useHandleConnections.md) |
+| useHandleConnections | Removed in v13: use useNodeConnections() (page documents v12 and earlier). | [useHandleConnections.md](./useHandleConnections.md) |
 | useInternalNode | 指定した ID のノードの内部表現を返す。ノードに変化があるたびに再… | [useInternalNode.md](./useInternalNode.md) |
 | useInternalNodes | Returns the internal node objects for the given node IDs (v13). | [useInternalNodes.md](./useInternalNodes.md) |
 | useKeyPress | 指定したキーコードが現在押下されているかどうかを返すフック。 | [useKeyPress.md](./useKeyPress.md) |
@@ -27,8 +27,8 @@
 | useReactFlow | ノード・エッジの操作やビューポート制御、フロー状態の照会が可能な… | [useReactFlow.md](./useReactFlow.md) |
 | useReactFlowStoreApi | Returns the store APIs of the six stores for on-demand reads (v13, replaces useStoreApi). | [useReactFlowStoreApi.md](./useReactFlowStoreApi.md) |
 | useSelectionStore | Subscribes to the selection store (userSelectionRect) (v13). | [useSelectionStore.md](./useSelectionStore.md) |
-| useStore | Removed in v13: useNodesStore 等の use...Store に置き換え（v12 までの記述）。 | [useStore.md](./useStore.md) |
-| useStoreApi | Renamed in v13: useReactFlowStoreApi に改名（v12 までの記述）。 | [useStoreApi.md](./useStoreApi.md) |
+| useStore | Removed in v13: replaced by use...Store hooks such as useNodesStore (page documents v12 and earlier). | [useStore.md](./useStore.md) |
+| useStoreApi | Renamed in v13: now useReactFlowStoreApi (page documents v12 and earlier). | [useStoreApi.md](./useStoreApi.md) |
 | useUpdateNodeInternals | ノードのハンドルをプログラムで変更した際に React Flow の内部… | [useUpdateNodeInternals.md](./useUpdateNodeInternals.md) |
 | useViewport | コンポーネント内でビューポートの現在状態を読み取るための便利なフック。 | [useViewport.md](./useViewport.md) |
 | useViewportStore | Subscribes to the viewport store (transform, width, height) (v13). | [useViewportStore.md](./useViewportStore.md) |

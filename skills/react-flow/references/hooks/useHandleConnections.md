@@ -1,6 +1,6 @@
 # useHandleConnections
 
-> **Removed in v13**: `useHandleConnections` は `@xyflow/react` 13 で削除された。`useNodeConnections()` を使うこと（v12 までの記述としてこのページを残す）。
+> **Removed in v13**: `useHandleConnections` was removed in `@xyflow/react` 13. Use `useNodeConnections()` (this page is kept as the v12 and earlier documentation).
 
 特定のハンドルまたはハンドルタイプへの接続の配列を返す。
 

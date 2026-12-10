@@ -57,7 +57,7 @@ const Flow = () => {
 
 ## Dark Mode
 
-`forceColorMode` prop でカラーモードを固定する（v13。既定ではサイトの `data-theme` / `dark` / `light` クラスを自動検出する）。
+Pin the color mode with the `forceColorMode` prop (v13; by default the site's `data-theme` / `dark` / `light` class is detected automatically).
 
 ### コード例
 
@@ -89,9 +89,9 @@ const ColorModeFlow = () => {
 
 ### ポイント
 
-- `forceColorMode` prop に `'dark'` / `'light'` を渡すと固定できる（公式ページの例には `'system'` の選択肢もあるが、`ColorMode` 型は `'light' | 'dark'` のみ）
+- Pass `'dark'` / `'light'` to the `forceColorMode` prop to pin it (the official page's example also offers `'system'`, but the `ColorMode` type is only `'light' | 'dark'`)
 - `useState<ColorMode>()` で現在のカラーモードを管理する
-- 公式の例は `ColorMode` 型で状態を管理し `<option value="system">` も持つが、v13.0.3 の型では `forceColorMode` に `'system'` は渡せない（未指定ならサイト / OS に追従）
+- The official example manages state with the `ColorMode` type and also has `<option value="system">`, but in the v13.0.3 types `'system'` cannot be passed to `forceColorMode` (when unset it follows the site / OS)
 
 ---
 

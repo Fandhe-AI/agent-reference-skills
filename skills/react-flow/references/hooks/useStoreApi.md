@@ -1,6 +1,6 @@
 # useStoreApi
 
-> **Renamed in v13**: `useStoreApi` は `useReactFlowStoreApi` に改名され、ストアが 6 つに分割された（v12 までの記述としてこのページを残す）。
+> **Renamed in v13**: `useStoreApi` was renamed to `useReactFlowStoreApi` and the store was split into six stores (this page is kept as the v12 and earlier documentation).
 
 React Flow ストアへの直接アクセスを提供し、オンデマンドの状態取得とアクションのディスパッチを可能にする低レベルフック。
 

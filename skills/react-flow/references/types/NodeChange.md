@@ -158,8 +158,8 @@ export default function Flow() {
 ## 注意点
 
 - `type` プロパティが各バリアントの判別子となる。`switch` 文や型ガードで安全に処理できる
-- v13: `changes.applyTo(nodes)` で変更をノード配列に適用できる（`applyNodeChanges` は削除）
-- `onNodesChange` コールバックには `NodeChangeset`（変更の iterable）が渡される
+- v13: apply changes to the node array with `changes.applyTo(nodes)` (`applyNodeChanges` was removed)
+- The `onNodesChange` callback receives a `NodeChangeset` (an iterable of changes)
 - Migration (v12 → v13): the change types lost their `Node` / `Edge` prefix and are shared by nodes and edges: `NodeDimensionChange` → `DimensionChange`, `NodePositionChange` → `PositionChange`, `NodeSelectionChange` / `EdgeSelectionChange` → `SelectionChange`, `NodeRemoveChange` / `EdgeRemoveChange` → `RemoveChange`, `NodeAddChange` / `EdgeAddChange` → `AddChange`, `NodeReplaceChange` / `EdgeReplaceChange` → `ReplaceChange`. The `NodeChange` / `EdgeChange` unions remain. `onNodesChange` now receives a `NodeChangeset` (see NodeChangeset.md). Source: https://reactflow.dev/learn/troubleshooting/migrate-to-v13 (fetched 2026-12-10), https://reactflow.dev/api-reference/types/node-change (fetched 2026-12-10)
 - `UpdateChange` and `DataChange` are in the v13.0.3 source (`packages/system/src/changes/types.ts`) union and are listed above, but the API page lists only the first six variants; `AddChange` has an `id` in the source (the API page omits it). Source: https://github.com/xyflow/xyflow/blob/%40xyflow/react%4013.0.3/packages/system/src/changes/types.ts
 

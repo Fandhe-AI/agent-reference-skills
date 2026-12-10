@@ -14,7 +14,7 @@ type OnNodesChange<NodeType extends Node = Node> = (
 
 | Name | Type | Description |
 |------|------|-------------|
-| `changes` | `NodeChangeset<NodeType>` | ノードへの変更を保持する `NodeChangeset`（iterable。`applyTo()` で適用） |
+| `changes` | `NodeChangeset<NodeType>` | `NodeChangeset` holding the node changes (iterable; apply with `applyTo()`) |
 
 ## 使用例
 
@@ -36,7 +36,7 @@ export default function Flow() {
 
 ## 注意点
 
-- v13: `changes` は `NodeChangeset`。`changes.applyTo(nodes)` で適用する（`applyNodeChanges` は削除）
+- v13: `changes` is a `NodeChangeset`. Apply it with `changes.applyTo(nodes)` (`applyNodeChanges` was removed)
 - カスタムノード型を使う場合はジェネリクスで指定する: `OnNodesChange<CustomNodeType>`
 - `useNodesState` フックを使うと `onNodesChange` ハンドラが自動的にセットアップされる
 - ノード位置の変更（ドラッグ）も `NodeChange` として通知される

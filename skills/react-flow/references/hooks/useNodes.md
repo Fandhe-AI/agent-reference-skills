@@ -35,7 +35,7 @@ const nodes = useNodes<CustomNodeType>();
 
 ## 注意点
 
-- **パフォーマンス警告**: 選択・移動を含む**あらゆるノード変化**で再レンダリングが発生する。ノード数の変化だけ追いたい場合など特定スライスのみ必要な場合は `useNodesStore`（v13、v12 は `useStore`）や、単一ノードなら `useNode` の利用を検討する
+- **Performance warning**: the component re-renders on **every node change**, including selection and movement. If you need only a specific slice (e.g. just the node count), consider `useNodesStore` (v13; v12 uses `useStore`), or `useNode` for a single node
 - `<ReactFlow>` または `<ReactFlowProvider>` の子コンポーネント内でのみ使用可能
 
 ## 関連

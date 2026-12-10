@@ -14,7 +14,7 @@ type OnEdgesChange<EdgeType extends Edge = Edge> = (
 
 | Name | Type | Description |
 |------|------|-------------|
-| `changes` | `EdgeChangeset<EdgeType>` | エッジへの変更を保持する `EdgeChangeset`（iterable。`applyTo()` で適用） |
+| `changes` | `EdgeChangeset<EdgeType>` | `EdgeChangeset` holding the edge changes (iterable; apply with `applyTo()`) |
 
 ## 使用例
 
@@ -36,7 +36,7 @@ export default function Flow() {
 
 ## 注意点
 
-- `changes.applyTo(edges)` で変更をエッジ配列に適用するのが標準パターン（`applyEdgeChanges` は v13 で削除）
+- The standard pattern is to apply changes to the edge array with `changes.applyTo(edges)` (`applyEdgeChanges` was removed in v13)
 - カスタムエッジ型を使う場合はジェネリクスで指定する: `OnEdgesChange<CustomEdgeType>`
 - `useEdgesState` フックを使うと `onEdgesChange` ハンドラが自動的にセットアップされる
 - Migration (v12 → v13): the handler receives an `EdgeChangeset` instead of an `EdgeChange[]` array; apply it with `changes.applyTo(edges)` (`applyEdgeChanges` is removed). Source: https://reactflow.dev/learn/troubleshooting/migrate-to-v13 (fetched 2026-12-10), https://reactflow.dev/api-reference/types/on-edges-change (fetched 2026-12-10)

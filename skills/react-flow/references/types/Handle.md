@@ -1,6 +1,6 @@
 # Handle
 
-> **Renamed in v13**: この型は `HandleBounds` に改名された（`<Handle />` コンポーネントとの衝突回避）。v12 までの記述としてこのページを残す。
+> **Renamed in v13**: this type was renamed to `HandleBounds` (to avoid a clash with the `<Handle />` component). This page is kept as the v12 and earlier documentation.
 
 Type representing the attributes of a connection handle on a node, including its position, dimensions, and connection type.
 
