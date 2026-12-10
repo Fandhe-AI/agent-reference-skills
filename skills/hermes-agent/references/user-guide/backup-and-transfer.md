@@ -14,10 +14,12 @@ hermes cloud undo --agent my-agent --archive <undo point>
 
 By hand:
 
+Adapted (not in the official docs): `--messaging-off --routines-paused` added to the restore, matching the flags the automatic transfer uses, so copied bot tokens and scheduled jobs do not run twice.
+
 ```bash
 hermes backup -o my-agent.zip                 # on this computer
 # copy my-agent.zip to the cloud agent, then on it:
-hermes import my-agent.zip --keep-host        # prints the undo point
+hermes import my-agent.zip --keep-host --messaging-off --routines-paused   # prints the undo point
 hermes import <undo point> --force --keep-host   # undo
 ```
 
@@ -42,6 +44,7 @@ hermes import <undo point> --force --keep-host   # undo
 - **Undo** on the done screen restores the cloud agent from its undo point and removes what the transfer added; after a part-way failure the error screen offers **Undo** (always the first undo point) as well as **Retry**. **Start again** returns to the agent list.
 - Webapp sign-in uses this install's own Nous Portal sign-in (Settings -> Providers). If the browser is on another computer, the sign-in ends on an address that computer cannot open; paste it into the field the section shows. **New cloud agent** opens Nous Portal; Desktop cannot create agents yet (`hermes cloud transfer --new` can).
 - On a headless machine (VPS) `hermes cloud` uses this install's Nous Portal sign-in; if you signed in before the command existed, run `hermes auth add nous` again and keep **Open, create and start your Hermes Cloud machines** ticked. A stopped or sleeping cloud agent is started first; the command prints the undo point and the exact `hermes cloud undo` line when it finishes or when a restore fails part-way.
+- Adapted from the official docs: the manual `hermes import` example omits `--messaging-off --routines-paused`, which the automatic transfer uses; the flags are added so a manual restore also leaves bots off and routines paused (resume them individually on the new agent).
 - Source: https://hermes-agent.nousresearch.com/docs/user-guide/backup-and-transfer (v1.0.0, retrieved 2026-12-09)
 
 ## Related
