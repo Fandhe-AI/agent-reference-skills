@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud audit-manager audit-schedules create
 
+Adapted (not in the official docs): in this help text, example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud audit-manager audit-schedules create - create Audit Schedule
@@ -37,8 +39,7 @@ EXAMPLES
 
         $ gcloud audit-manager audit-schedules create --project=123 \
             --location=us-central1 --audit-schedule-id=my-schedule \
-            --compliance-framework=organizations/456/locations/global/\
-        frameworks/builtin-nist-800-53-revision5 --report-format=odf \
+            --compliance-framework=organizations/456/locations/global/frameworks/builtin-nist-800-53-revision5 --report-format=odf \
             --gcs-uri=gs://testbucketauditmanager \
             --start-time="2026-03-01T00:00:00Z" --frequency=DAILY
 
@@ -48,8 +49,7 @@ EXAMPLES
 
         $ gcloud audit-manager audit-schedules create --project=123 \
             --location=us-central1 --audit-schedule-id=my-schedule \
-            --compliance-framework=organizations/456/locations/global/\
-        frameworks/builtin-nist-800-53-revision5 --report-format=odf \
+            --compliance-framework=organizations/456/locations/global/frameworks/builtin-nist-800-53-revision5 --report-format=odf \
             --gcs-uri=gs://testbucketauditmanager \
             --start-time="2026-03-01T00:00:00Z" --frequency=DAILY \
             --parameter-overrides=overrides.json
@@ -194,32 +194,9 @@ NOTES
         $ gcloud alpha audit-manager audit-schedules create
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
-
-```bash
-gcloud audit-manager audit-schedules create \
-    --project=123 \
-    --location=us-central1 \
-    --audit-schedule-id=my-schedule \
-    --compliance-framework=organizations/456/locations/global/frameworks/builtin-nist-800-53-revision5 \
-    --report-format=odf \
-    --gcs-uri=gs://testbucketauditmanager \
-    --start-time="2026-03-01T00:00:00Z" \
-    --frequency=DAILY
-
-gcloud audit-manager audit-schedules create \
-    --project=123 \
-    --location=us-central1 \
-    --audit-schedule-id=my-schedule \
-    --compliance-framework=organizations/456/locations/global/frameworks/builtin-nist-800-53-revision5 \
-    --report-format=odf \
-    --gcs-uri=gs://testbucketauditmanager \
-    --start-time="2026-03-01T00:00:00Z" \
-    --frequency=DAILY \
-    --parameter-overrides=overrides.json
-```
-
 ### gcloud audit-manager audit-schedules describe
+
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`AUDIT_SCHEDULE_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -236,7 +213,7 @@ EXAMPLES
     To describe an Audit Schedule, run:
 
         $ gcloud audit-manager audit-schedules describe \
-             projects/123/locations/us-central1/auditSchedules/my-schedule
+             projects/123/locations/us-central1/auditSchedules/AUDIT_SCHEDULE_ID
 
 POSITIONAL ARGUMENTS
      AUDIT_SCHEDULE
@@ -365,6 +342,8 @@ NOTES
 
 ### gcloud audit-manager audit-schedules update
 
+Adapted (not in the official docs): in this help text, the `update` example names the existing resources with placeholders (`AUDIT_SCHEDULE_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud audit-manager audit-schedules update - update Audit Schedule
@@ -380,7 +359,7 @@ EXAMPLES
     To pause an Audit Schedule, run:
 
         $ gcloud audit-manager audit-schedules update \
-             projects/123/locations/us-central1/auditSchedules/my-schedule \
+             projects/123/locations/us-central1/auditSchedules/AUDIT_SCHEDULE_ID \
              --state=paused
 
 POSITIONAL ARGUMENTS
@@ -460,11 +439,45 @@ SYNOPSIS
         --state=STATE [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud audit-manager audit-schedules create` | `--audit-schedule-id=AUDIT_SCHEDULE_ID` | REQUIRED FLAGS | ID to use for the audit schedule. |
+| `gcloud audit-manager audit-schedules create` | `--compliance-framework=COMPLIANCE_FRAMEWORK` | REQUIRED FLAGS | Compliance Framework against which the Report must be generated. |
+| `gcloud audit-manager audit-schedules create` | `--frequency=FREQUENCY` | REQUIRED FLAGS | Frequency of audit runs. |
+| `gcloud audit-manager audit-schedules create` | `--gcs-uri=GCS_URI` | REQUIRED FLAGS | Destination Cloud storage bucket where report and evidence must be uploaded. |
+| `gcloud audit-manager audit-schedules create` | `--location=LOCATION` | REQUIRED FLAGS | The location where the audit schedule should be created. |
+| `gcloud audit-manager audit-schedules create` | `--report-format=REPORT_FORMAT` | REQUIRED FLAGS | The format in which the audit report should be created. |
+| `gcloud audit-manager audit-schedules create` | `--start-time=START_TIME` | REQUIRED FLAGS | Date and time when the first audit run is triggered in RFC 3339 format. |
+| `gcloud audit-manager audit-schedules create` | `--folder=FOLDER` | REQUIRED FLAGS | Folder Id for which to create audit schedule |
+| `gcloud audit-manager audit-schedules create` | `--organization=ORGANIZATION` | REQUIRED FLAGS | Organization Id for which to create audit schedule |
+| `gcloud audit-manager audit-schedules create` | `--project=PROJECT` | REQUIRED FLAGS | Project Id for which to create audit schedule |
+| `gcloud audit-manager audit-schedules create` | `--display-name=DISPLAY_NAME` | OPTIONAL FLAGS | Display name for the audit schedule. |
+| `gcloud audit-manager audit-schedules create` | `--end-time=END_TIME` | OPTIONAL FLAGS | Date and time that the schedule stops in RFC 3339 format. |
+| `gcloud audit-manager audit-schedules create` | `--parameter-overrides=[PARAMETER_OVERRIDES,...]` | OPTIONAL FLAGS | Overrides for the parameters of parameterized cloud controls, applied when the audit runs. |
+| `gcloud audit-manager audit-schedules create` | `--time-zone=TIME_ZONE` | OPTIONAL FLAGS | Time zone for the audit schedule in IANA format (e.g. America/New\_York). |
+| `gcloud audit-manager audit-schedules describe` | `AUDIT_SCHEDULE` | POSITIONAL ARGUMENTS | Full resource name of the audit schedule. |
+| `gcloud audit-manager audit-schedules describe` | `--endpoint-mode=ENDPOINT_MODE` | FLAGS | Specifies endpoint mode for a given command. |
+| `gcloud audit-manager audit-schedules list` | `--location=LOCATION` | REQUIRED FLAGS | The location where audit schedules should be listed. |
+| `gcloud audit-manager audit-schedules list` | `--folder=FOLDER` | REQUIRED FLAGS | Folder Id for which to list audit schedules |
+| `gcloud audit-manager audit-schedules list` | `--organization=ORGANIZATION` | REQUIRED FLAGS | Organization Id for which to list audit schedules |
+| `gcloud audit-manager audit-schedules list` | `--project=PROJECT` | REQUIRED FLAGS | Project Id for which to list audit schedules |
+| `gcloud audit-manager audit-schedules list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud audit-manager audit-schedules list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud audit-manager audit-schedules list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud audit-manager audit-schedules list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud audit-manager audit-schedules list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud audit-manager audit-schedules update` | `AUDIT_SCHEDULE` | POSITIONAL ARGUMENTS | Full resource name of the audit schedule. |
+| `gcloud audit-manager audit-schedules update` | `--state=STATE` | REQUIRED FLAGS | State to update the audit schedule to. |
+
 ## Notes
 
-- Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
+- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/audit-manager/audit-schedules (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

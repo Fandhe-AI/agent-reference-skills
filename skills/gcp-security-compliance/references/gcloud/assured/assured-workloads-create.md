@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud assured workloads create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CONSUMER_PROJECT_ID`), also in its description; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud assured workloads create - create a new Assured Workloads
@@ -57,7 +59,7 @@ EXAMPLES
       o with the label: key = LabelKey1, value = LabelValue1
       o with the label: key = LabelKey2, value = LabelValue2
       o provisioned resources parent folders/789
-      o with custom project ID my-custom-id for consumer project
+      o with custom project ID CONSUMER_PROJECT_ID for consumer project
       o with external identifier for the workload of external-id
 
         $ gcloud assured workloads create --organization=123 \
@@ -68,8 +70,9 @@ EXAMPLES
             --rotation-period=172800s \
             --labels=LabelKey1=LabelValue1,LabelKey2=LabelValue2 \
             --provisioned-resources-parent=folders/789 \
-            --resource-settings=consumer-project-id=my-custom-id \
-            --external-identifier=external-id
+            --resource-settings=consumer-project-id=CONSUMER_PROJECT_ID \
+            --external-identifier=external-id \
+            --project=PROJECT_ID
 
     The following example command creates a new Partner Assured Workloads, with
     the following properties:
@@ -86,22 +89,22 @@ EXAMPLES
       o with the label: key = LabelKey1, value = LabelValue1
       o with the label: key = LabelKey2, value = LabelValue2
       o provisioned resources parent folders/789
-      o with custom project ID my-custom-id for consumer project
+      o with custom project ID CONSUMER_PROJECT_ID for consumer project
       o with external identifier for the workload of external-id
 
         $ gcloud assured workloads create --organization=123 \
             --location=me-central2 --display-name=Test-Workload \
             --compliance-regime=ASSURED_WORKLOADS_FOR_PARTNERS \
             --partner=SOVEREIGN_CONTROLS_BY_CNTXT \
-            --partner-services-billing-account=billingAccounts/\
-        01BF3F-2C6DE5-30C607 --partner-permissions=data-logs-viewer=true \
+            --partner-services-billing-account=billingAccounts/01BF3F-2C6DE5-30C607 --partner-permissions=data-logs-viewer=true \
             --billing-account=billingAccounts/456 \
             --next-rotation-time=2020-12-30T10:15:00.00Z \
             --rotation-period=172800s \
             --labels=LabelKey1=LabelValue1,LabelKey2=LabelValue2 \
             --provisioned-resources-parent=folders/789 \
-            --resource-settings=consumer-project-id=my-custom-id \
-            --external-identifier=external-id
+            --resource-settings=consumer-project-id=CONSUMER_PROJECT_ID \
+            --external-identifier=external-id \
+            --project=PROJECT_ID
 
     The following example command creates a new Assured Workloads environment
     onboarding an existing project (V2):
@@ -116,7 +119,8 @@ EXAMPLES
         $ gcloud assured workloads create my-workload --organization=123 \
             --location=us-central1 --description="My Workload" \
             --target-project=projects/456 --framework=fedramp-moderate \
-            --cloud-control-configs-from-file=controls.yaml --version=v2
+            --cloud-control-configs-from-file=controls.yaml --version=v2 \
+            --project=PROJECT_ID
 
     The following example command creates a new Assured Workloads environment
     provisioning a new project with CMEK (V2):
@@ -132,10 +136,9 @@ EXAMPLES
 
         $ gcloud assured workloads create --organization=123 \
             --location=us-central1 --description="CMEK Workload" \
-            --new-project-config=project_id=custom-id,\
-        billing_account=billingAccounts/456 --framework=il4 \
-            --cmek-key-ring=projects/kms-p/locations/us-central1/keyRings/\
-        r1 --cloud-control-configs-from-file=controls.yaml --version=v2
+            --new-project-config=project_id=custom-id,billing_account=billingAccounts/456 --framework=il4 \
+            --cmek-key-ring=projects/kms-p/locations/us-central1/keyRings/r1 --cloud-control-configs-from-file=controls.yaml --version=v2 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      At most one of these can be specified:
@@ -306,36 +309,6 @@ NOTES
         $ gcloud beta assured workloads create
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
-
-```bash
-gcloud assured workloads create \
-    --organization=123 \
-    --location=me-central2 \
-    --display-name=Test-Workload \
-    --compliance-regime=ASSURED_WORKLOADS_FOR_PARTNERS \
-    --partner=SOVEREIGN_CONTROLS_BY_CNTXT \
-    --partner-services-billing-account=billingAccounts/01BF3F-2C6DE5-30C607 \
-    --partner-permissions=data-logs-viewer=true \
-    --billing-account=billingAccounts/456 \
-    --next-rotation-time=2020-12-30T10:15:00.00Z \
-    --rotation-period=172800s \
-    --labels=LabelKey1=LabelValue1,LabelKey2=LabelValue2 \
-    --provisioned-resources-parent=folders/789 \
-    --resource-settings=consumer-project-id=my-custom-id \
-    --external-identifier=external-id
-
-gcloud assured workloads create \
-    --organization=123 \
-    --location=us-central1 \
-    --description="CMEK Workload" \
-    --new-project-config=project_id=custom-id,billing_account=billingAccounts/456 \
-    --framework=il4 \
-    --cmek-key-ring=projects/kms-p/locations/us-central1/keyRings/r1 \
-    --cloud-control-configs-from-file=controls.yaml \
-    --version=v2
-```
-
 ### gcloud beta assured workloads create
 
 ```text
@@ -402,12 +375,49 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud assured workloads create` | `[WORKLOAD_ID]` | POSITIONAL ARGUMENTS | User-assigned unique identifier for the workload. (When it is omitted, the help says: "If omitted, generated by the server.") |
+| `gcloud assured workloads create` | `--external-identifier=EXTERNAL_IDENTIFIER` | POSITIONAL ARGUMENTS | The external identifier of the Assured Workloads environment. |
+| `gcloud assured workloads create` | `--workload-id=FLAG_WORKLOAD_ID` | POSITIONAL ARGUMENTS | User-assigned unique identifier for the workload. |
+| `gcloud assured workloads create` | `--location=LOCATION` | REQUIRED FLAGS | The location of the Assured Workloads environment. |
+| `gcloud assured workloads create` | `--organization=ORGANIZATION` | REQUIRED FLAGS | The parent organization of the Assured Workloads environment, provided as an organization ID. |
+| `gcloud assured workloads create` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud assured workloads create` | `--version=VERSION` | FLAGS | Assured Workloads API version to use. Default: "v1". |
+| `gcloud assured workloads create` | `--billing-account=BILLING_ACCOUNT` | FLAGS | The billing account of the new Assured Workloads environment, for example, billingAccounts/0000AA-AAA00A-A0A0A0 (V1). |
+| `gcloud assured workloads create` | `--compliance-regime=COMPLIANCE_REGIME` | FLAGS | The compliance regime of the new Assured Workloads environment (V1). |
+| `gcloud assured workloads create` | `--display-name=DISPLAY_NAME` | FLAGS | The display name of the new Assured Workloads environment (V1). |
+| `gcloud assured workloads create` | `--enable-sovereign-controls=ENABLE_SOVEREIGN_CONTROLS` | FLAGS | If true, enable sovereign controls for the new Assured Workloads environment, currently only supported by EU\_REGIONS\_AND\_SUPPORT |
+| `gcloud assured workloads create` | `--labels=[KEY=VALUE,...]` | FLAGS | The labels of the new Assured Workloads environment, for example, LabelKey1=LabelValue1,LabelKey2=LabelValue2 |
+| `gcloud assured workloads create` | `--next-rotation-time=NEXT_ROTATION_TIME` | FLAGS | The next rotation time of the KMS settings of new Assured Workloads environment, for example, 2020-12-30T10:15:30.00Z |
+| `gcloud assured workloads create` | `--partner=PARTNER` | FLAGS | The partner choice when creating a workload managed by local trusted partners. |
+| `gcloud assured workloads create` | `--partner-permissions=[KEY=VALUE,...]` | FLAGS | The partner permissions for the partner regime, for example, data-logs-viewer=true/false |
+| `gcloud assured workloads create` | `--partner-services-billing-account=PARTNER_SERVICES_BILLING_ACCOUNT` | FLAGS | Billing account necessary for purchasing services from Sovereign Partners. |
+| `gcloud assured workloads create` | `--provisioned-resources-parent=PROVISIONED_RESOURCES_PARENT` | FLAGS | The parent of the provisioned projects, for example, folders/{FOLDER\_ID} |
+| `gcloud assured workloads create` | `--resource-settings=[KEY=VALUE,...]` | FLAGS | A comma-separated, key=value map of custom resource settings such as custom project ids, for example: consumer-project-id={CONSUMER\_PROJECT\_ID} Note: Currently only consumer-project-id, consumer-project-name, encryption-keys-project-id, encryption-keys-project-name and keyring-id are supported. |
+| `gcloud assured workloads create` | `--rotation-period=ROTATION_PERIOD` | FLAGS | The rotation period of the KMS settings of the new Assured Workloads environment, for example, 172800s |
+| `gcloud assured workloads create` | `--cmek-dedicated-project-config=[PROPERTY=VALUE,...]` | FLAGS | Dedicated KMS project configuration (valid only with folder targets). |
+| `gcloud assured workloads create` | `--cmek-key-ring=CMEK_KEY_RING` | FLAGS | KMS Key Ring resource path for Customer-Managed Encryption Keys (V2). |
+| `gcloud assured workloads create` | `--description=DESCRIPTION` | FLAGS | User-friendly description for the workload (V2). |
+| `gcloud assured workloads create` | `--framework=FRAMEWORK` | FLAGS | Compliance framework resource name or ID, for example, fedramp-moderate (V2). |
+| `gcloud assured workloads create` | `--framework-major-revision=FRAMEWORK_MAJOR_REVISION` | FLAGS | Major revision ID of the compliance framework (V2). |
+| `gcloud assured workloads create` | `--cloud-control-config=[PROPERTY=VALUE,...]` | FLAGS | Repeated inline control configuration (V2). |
+| `gcloud assured workloads create` | `--cloud-control-configs-from-file=CLOUD_CONTROL_CONFIGS_FROM_FILE` | FLAGS | Path to JSON/YAML file specifying multiple control configurations (V2). |
+| `gcloud assured workloads create` | `--new-folder-config=[PROPERTY=VALUE,...]` | FLAGS | JSON/YAML specification for provisioning a new folder (V2). |
+| `gcloud assured workloads create` | `--new-project-config=[PROPERTY=VALUE,...]` | FLAGS | JSON/YAML specification for provisioning a new project (V2). |
+| `gcloud assured workloads create` | `--target-folder=TARGET_FOLDER` | FLAGS | Existing Folder ID to onboard into Assured Workloads (V2). |
+| `gcloud assured workloads create` | `--target-project=TARGET_PROJECT` | FLAGS | Existing Project ID or project number to onboard into Assured Workloads (V2). |
+
 ## Notes
 
-- Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is), including the values of keys such as `name` and `network` in `--resource-settings=key=value,...` are written as placeholders (`CONSUMER_PROJECT_ID`), also in their descriptions.
+- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
 - Example error: the `--new-project-config` example passes `project_id=custom-id` ("provisioning a new project with ID custom-id"), but gcloud 593.0.0 rejects the key ("argument --new-project-config: valid keys are [billing_account, display_name, parent]; received: project_id"); the flag description ("JSON/YAML specification for provisioning a new project (V2).") does not list the keys.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/assured/workloads/create (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
