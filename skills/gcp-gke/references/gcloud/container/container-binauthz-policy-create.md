@@ -19,7 +19,7 @@ NAME
 
 SYNOPSIS
     gcloud beta container binauthz policy create
-        (POLICY_RESOURCE_NAME : --platform=gke) --policy-file=POLICY_FILE
+        (POLICY_RESOURCE_NAME : --platform=PLATFORM) --policy-file=POLICY_FILE
         [GCLOUD_WIDE_FLAG ...]
 
 EXAMPLES
@@ -53,7 +53,7 @@ NAME
 
 SYNOPSIS
     gcloud alpha container binauthz policy create
-        (POLICY_RESOURCE_NAME : --platform=gke) --policy-file=POLICY_FILE
+        (POLICY_RESOURCE_NAME : --platform=PLATFORM) --policy-file=POLICY_FILE
         [GCLOUD_WIDE_FLAG ...]
 ```
 
@@ -62,7 +62,7 @@ SYNOPSIS
 | Command | Argument | Help section | Description |
 | --- | --- | --- | --- |
 | `gcloud beta container binauthz policy create` | `POLICY_RESOURCE_NAME` | POSITIONAL ARGUMENTS | ID of the policy or fully qualified identifier for the policy. |
-| `gcloud beta container binauthz policy create` | `--platform=gke` | POSITIONAL ARGUMENTS | The platform that the policy belongs to. |
+| `gcloud beta container binauthz policy create` | `--platform=PLATFORM` | POSITIONAL ARGUMENTS | The platform that the policy belongs to. |
 | `gcloud beta container binauthz policy create` | `--policy-file=POLICY_FILE` | REQUIRED FLAGS | The JSON or YAML file containing the new policy. |
 
 ## Notes
