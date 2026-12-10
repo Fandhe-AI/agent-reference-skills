@@ -4,16 +4,31 @@
 
 ## Signature / Usage
 
+transport は、解決済みリクエストを受け取りボディ未読の web `Response` を返す関数:
+
 ```typescript
-type ClientConfig = {
-  // ...
-  transport?: Transport
+type Transport = (request: ResolvedRequest) => Promise<Response | TransportResult>
+
+type ResolvedRequest = {
+  url: string // built, with the query
+  method: string
+  headers: Record<string, string> // auth headers included
+  body?: RequestBody // already encoded
+  signal?: AbortSignal
+  credentials?: RequestCredentials
+  options?: NativeOptions // AxiosRequestConfig
+  stream?: boolean // the call streams the response, so do not buffer the body
+  retry?: boolean // the client retries this call, so turn off the library's own retry
 }
+
+type TransportResult = { webResponse: Response; request: AxiosRequestConfig; response: AxiosResponse }
 ```
+
+`TransportResult` を返すと、結果とエラーが持つ native の `request` / `response` を設定できる。plain な `Response` を返した場合、結果とエラーはそれを `response` として持ち、`request` はボディを除く解決済みリクエストから作った `Request`（Node.js の相対 URL など `Request` が URL を解釈できないときは解決済みリクエスト自体）になる。
 
 ### Send through a pre-configured instance
 
-timeout・既定ヘッダー・ログ interceptor を持つインスタンスをラップする:
+`createAxiosTransport(instance)` は任意の axios インスタンスを、その既定値・adapter・interceptor ごと transport にする。timeout・既定ヘッダー・ログ interceptor を持つインスタンスをラップする:
 
 ```typescript
 import axios from 'axios'
@@ -34,33 +49,35 @@ client.setConfig({ transport: createAxiosTransport(instance) })
 
 以降、生成された全関数がこのインスタンス経由で送信し、timeout・headers・axios interceptor が各呼び出しに適用される。`client.interceptors` 経由で登録したハンドラーは transport によらず動き続ける。
 
-### Configure the default instance
+### Wrap the default transport
 
-生成クライアントは `getAxiosInstance()`（`defaultTransport` が送信に使うインスタンスを返す）を export する。transport を置き換えずにトレースやヘッダーを足すには、これを直接設定する:
+`defaultTransport` は `getAxiosInstance()` が返すインスタンスで送信する。そのインスタンスを設定するか、transport をラップしてトレースや計測を足す:
 
 ```typescript
-import { getAxiosInstance } from './gen/.kubb/client'
+import { client, defaultTransport, getAxiosInstance } from './gen/.kubb/client'
 
 getAxiosInstance().defaults.timeout = 10_000
-getAxiosInstance().interceptors.request.use((config) => {
-  config.headers.set('traceparent', currentTraceparent())
-  return config
-})
-```
-
-`createClient()` のインスタンスは、独自の `transport` を渡さない限り作成時に `client` の `transport` をコピーする。後からの `client.setConfig({ transport })` は届かない。どちらにも `transport` が無ければ `getAxiosInstance()` 経由で送る。
-
-### Write a transport function
-
-独自関数は `defaultTransport` や任意のインスタンスの transport をラップできる:
-
-```typescript
-import { client, defaultTransport } from './gen/.kubb/client'
 
 client.setConfig({
   transport: (request) => withSpan(request, () => defaultTransport(request)),
 })
 ```
+
+### Mock the network in tests
+
+別の client から固定の `Response` を返し、呼び出しまたは query プラグインに渡す:
+
+```typescript
+import { createClient } from './gen/.kubb/client'
+import { getPetById } from './gen/clients/getPetById'
+
+const testClient = createClient({ transport: async () => Response.json({ id: 1, name: 'Fluffy' }) })
+
+const { data } = await getPetById({ path: { petId: 1 }, client: testClient })
+//      ^ { id: 1, name: 'Fluffy' }
+```
+
+`createClient()` のインスタンスは、独自の `transport` を渡さない限り作成時に `client` の `transport` をコピーする。後からの `client.setConfig({ transport })` は届かない。どちらにも `transport` が無ければ `getAxiosInstance()` 経由で送る。
 
 ## Notes
 
@@ -68,7 +85,7 @@ client.setConfig({
 - 設定場所: 共有は `client.setConfig({ transport })`、独立インスタンスは `createClient({ transport })`、1 呼び出しだけの上書きは operation に `transport` を渡す
 - plugin-fetch では transport は `(request: ResolvedRequest) => Promise<Response | TransportResult>` 関数（別ページ参照）
 - Migration (5.x → 6.0): `transport` no longer takes an `AxiosInstance` directly — wrap it with `createAxiosTransport(instance)`, and set defaults on `getAxiosInstance()` in place of `defaultTransport.defaults` (`defaultTransport` is now a function that sends through `getAxiosInstance()`); `validateStatus`, `AxiosTransport`, `InterceptorFn`, and `InterceptorChannel` are removed; a child from `createClient()` now inherits the `transport` of `client` (it used to get its own `axios.create()`); native interceptors for a custom transport go on the instance passed to `createAxiosTransport` (6.0.0 CHANGELOG and migrate-to-v6)
-- Source: https://kubb.dev/extensions/kubb-labs/plugin-axios/guides/transport （`@kubb/plugin-axios@6.0.1`、取得日 2026-11-14）
+- Source: https://kubb.dev/extensions/kubb-labs/plugin-axios/guides/transport （`@kubb/plugin-axios@6.8.4`、`kubb-labs/plugins` タグ `@kubb/plugin-axios@6.8.4`（commit `6ad1803`）の `packages/plugin-axios/docs/guides/transport.md`、取得日 2026-12-10）。`ResolvedRequest` の `stream` / `retry` は 6.x で追加。`createAxios()`（共有 `client` を引き継がない client）は 6.8.0
 
 ## Related
 

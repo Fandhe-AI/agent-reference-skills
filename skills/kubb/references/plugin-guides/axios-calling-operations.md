@@ -13,22 +13,7 @@ const { data } = await getPetById({ path: { petId: 1 } })
 //      ^ the parsed pet, typed from the 200 response
 ```
 
-```typescript
-import { searchPets } from './gen/clients/searchPets'
-import { updatePet } from './gen/clients/updatePet'
-
-await searchPets({
-  query: { status: 'available', category: 'dogs', limit: 10, offset: 0 },
-})
-
-await updatePet({
-  path: { petId: '123' },
-  headers: { 'X-Request-ID': 'req-123456' },
-  body: { name: 'Updated name', status: 'sold' },
-})
-```
-
-各キーは operation が宣言したものだけ現れる。必須パラメーターのない operation は引数なしで `getStatus()` と呼べる。
+各キーは operation が宣言したものだけ現れる。path のキーは spec の名前のまま（`{pet-id}` は `path: { 'pet-id': 1 }`）。adapter に [`pathParamsCasing: 'camelcase'`](https://kubb.dev/extensions/kubb-labs/adapter-oas/options#pathparamscasing)（`@kubb/adapter-oas` 5.20.0 以降）を設定すると `petId` で渡せる。
 
 ### Read the result
 
@@ -39,7 +24,7 @@ type RequestResult = {
   status: number
   data: TData // the parsed success body, undefined on an error result
   error: TError // the parsed error body, undefined on a success result
-  contentType: string | undefined // the negotiated response media type
+  contentType: string | undefined // the response media type, without parameters
   headers: Headers // the response headers
   request: AxiosRequestConfig // the native request config
   response: AxiosResponse // the native response
@@ -49,21 +34,13 @@ type RequestResult = {
 `throwOnError` が `true`（生成既定）なら resolve は常に成功なので `data` を直接読める:
 
 ```typescript
-const { data, status, response } = await getPetById({ path: { petId: 1 } })
-
-console.info(status) // 200
-console.info(response.headers['x-ratelimit-remaining'])
-```
-
-複数の成功 status を持つ operation では `status` で絞り込む:
-
-```typescript
 const result = await getPetById({ path: { petId: 1 } })
 
-if (result.status === 200) {
-  console.info(result.data)
-}
+console.info(result.headers.get('x-ratelimit-remaining')) // suggests the declared header names
+if (result.status === 200) console.info(result.data)
 ```
+
+複数の成功 status を持つ operation では `status` で絞り込む。
 
 ### Unwrap the success body
 
@@ -71,35 +48,21 @@ if (result.status === 200) {
 
 ```typescript
 const pet = await getPetById({ path: { petId: 1 } }).unwrap()
-//    ^ the parsed pet, not the full RequestResult
+//    ^ the parsed pet
 ```
 
-`throwOnError: true` では非 2xx で通常の await と同じ `ResponseError` を投げる。`throwOnError: false` では `.unwrap()` はパース済みエラーボディで reject する:
-
-```typescript
-try {
-  const pet = await getPetById({ path: { petId: 1 }, throwOnError: false }).unwrap()
-} catch (error) {
-  // the parsed error body, not a ResponseError
-  console.error(error)
-}
-```
+非 2xx のとき `.unwrap()` は、`throwOnError: true`（既定）なら通常の await と同じ `ResponseError` を投げ、`false` ならパース済みエラーボディで reject する。全呼び出しでボディだけ欲しければプラグインに [`returnType: 'data'`](https://kubb.dev/extensions/kubb-labs/plugin-axios/options#returntype) を設定する。
 
 ### Set the content type
 
-operation が複数メディアタイプを受け付ける／返す場合、呼び出しに `contentType` を指定する。文字列はリクエストの content type、オブジェクト形式はレスポンス用の `Accept` ヘッダーも送る:
+operation が複数メディアタイプを受け付ける／返す場合、呼び出しに `contentType` を指定する。文字列または `request` が `Content-Type`、`response` が `Accept` になる:
 
 ```typescript
-await uploadAvatar({
-  path: { petId: '123' },
-  body: avatarBlob,
-  contentType: 'image/png',
-})
+await uploadAvatar({ path: { petId: 1 }, body: avatarBlob, contentType: 'image/png' })
+```
 
-await getPet({
-  path: { petId: '123' },
-  contentType: { request: 'application/json', response: 'application/xml' },
-})
+```typescript
+await getPet({ path: { petId: 1 }, contentType: { request: 'application/json', response: 'application/xml' } })
 ```
 
 content type が 1 つだけ宣言された operation は組み込み済みで、multipart upload も `uploadFile({ path: { petId: '123' }, body: { file: pngBlob } })` のように body のみで足りる。
@@ -132,10 +95,11 @@ const url = client.getUrl({
 ## Notes
 
 - 例は adapter に [`integerType: 'number'`](https://kubb.dev/extensions/kubb-labs/adapter-oas/options#integertype) を設定しており、`petId` のような `int64` の id は `number` になる。既定では `bigint` で、呼び出しには `1n` を渡す
-- `headers` はレスポンスの `Headers`（`contentType` の次のキー）。ヘッダーを宣言した operation では、`status` を絞り込んだ後 `get` がその名前を補完し、値は文字列のまま
-- `request` は `AxiosRequestConfig`、`response` は `AxiosResponse`（plugin-fetch 版は native の `Request` / `Response`）。ヘッダー参照は `response.headers['x-...']`
+- `headers` はレスポンスの `Headers`（`contentType` の次のキー）。ヘッダーを宣言した operation では `get` がその名前を補完し、値は文字列のまま
+- `request` は `AxiosRequestConfig`、`response` は `AxiosResponse`（plugin-fetch 版は native の `Request` / `Response`）。ヘッダー参照は `result.headers.get('x-...')`（`response.headers['x-...']` でも native 値を読める）
 - Migration (5.x → 6.0): every result and thrown `ResponseError` now carries the response's `Headers` as `headers`; a `responseType` on a call is replaced by `parseAs`; a call to an operation with its own `servers` goes to that server unless `baseURL` is passed on the call (6.0.0 CHANGELOG and migrate-to-v6)
-- Source: https://kubb.dev/extensions/kubb-labs/plugin-axios/guides/calling-operations （`@kubb/plugin-axios@6.0.1`、取得日 2026-11-14）
+- Migration (6.0.1 → 6.8.4): 生成クライアントの `.kubb/client.ts` は `createAxios` を export（6.7.7 / 6.8.0）。path キーの casing は adapter の `pathParamsCasing` で変えられる。結果の `headers` は宣言済みヘッダー名を補完する（`@kubb/plugin-axios` CHANGELOG.md）
+- Source: https://kubb.dev/extensions/kubb-labs/plugin-axios/guides/calling-operations （`@kubb/plugin-axios@6.8.4`、`kubb-labs/plugins` タグ `@kubb/plugin-axios@6.8.4`（commit `6ad1803`）の `packages/plugin-axios/docs/guides/calling-operations.md`、取得日 2026-12-10）
 
 ## Related
 

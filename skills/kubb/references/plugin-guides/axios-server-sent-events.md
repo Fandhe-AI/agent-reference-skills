@@ -245,24 +245,43 @@ console.info(result.headers.get('X-Request-ID'))
 
 ### Resume after a drop
 
-切断されるとループは transport のエラーで終わる。result の `lastEventId` はサーバーが完了させた最後の event の `id` なので、`Last-Event-ID` ヘッダー付きの新しい呼び出しで停止位置から続けられる。呼び出しが `headers` で受け付けるよう、`Last-Event-ID` を operation のヘッダーパラメーターとして宣言する。チャット補完のように意図的に終わるストリームが多く、再試行ポリシーはアプリ側の責務なので、runtime は自動再接続しない:
+- `break` でループを抜けて停止する。runtime は reader をキャンセルして接続を解放する
+- `signal` を渡すと外部から停止でき、呼び出しまたはループは signal の reason で reject する
+- 接続が切れるとループは transport のエラーで終わる。[`retry`](https://kubb.dev/extensions/kubb-labs/plugin-axios/guides/configure-requests#retry-a-failed-call) を設定していれば別
+
+`retry` を設定すると、runtime は失敗した接続を再試行し、切断された `text/event-stream` を `Last-Event-ID` ヘッダー付きで再オープンする。上限は連続した失敗の数で、ストリームが event を届けるとやり直しになる。再オープンの失敗は（`throwOnError: false` でも）ループから throw される。終了したストリームや JSON Lines ストリームは再オープンしない。`streamChat` は `POST` なので `retry.methods` に含める必要がある:
 
 ```typescript
-let lastEventId = ''
-
-for (let attempt = 0; attempt < 3; attempt++) {
-  const result = await streamChat({ body, headers: lastEventId ? { 'Last-Event-ID': lastEventId } : {} })
-  try {
-    for await (const event of result.stream) render(event)
-    break
-  } catch (error) {
-    if (ResponseError.is(error)) throw error
-    lastEventId = result.lastEventId || lastEventId
-  }
-}
+for await (const event of await streamChat({ body, retry: { limit: 3, methods: ['POST'] } })) render(event)
 ```
 
-`lastEventId` はサーバーが `id` を送るまで空で、空の `id:` フィールドはそれをクリアする。NULL 文字を含む `id` は無視される。各 event はサーバーの `retry` ヒントを `retry` として持つ。
+手動で再開するには `retry` を外し、`Last-Event-ID` ヘッダー付きの新しい呼び出しを送る。`lastEventId` はサーバーが完了させた最後の event の `id`。呼び出しが `headers` で受け付けるよう、`Last-Event-ID` を operation のヘッダーパラメーターとして宣言する:
+
+```typescript
+import { ResponseError } from './gen/.kubb/client'
+import { ValidationError } from './gen/.kubb/standardSchema'
+
+async function* resumeChat(attempts = 3) {
+  let lastEventId = ''
+
+  for (let attempt = 1; ; attempt++) {
+    try {
+      const result = await streamChat({ body, headers: lastEventId ? { 'Last-Event-ID': lastEventId } : {} })
+      for await (const event of result) {
+        lastEventId = result.lastEventId
+        yield event
+      }
+      return
+    } catch (error) {
+      if (attempt === attempts || ResponseError.is(error) || error instanceof ValidationError) throw error
+    }
+  }
+}
+
+for await (const event of resumeChat()) render(event)
+```
+
+ループは最後の失敗を再 throw するので、途中で切れたストリームが完了に見えることはない。`ResponseError` と `ValidationError` は再試行しても直らず失敗した event を飛ばしてしまうため即座に再 throw する。`signal` を渡す場合は abort の reason も同じく再 throw する。`render` の error はジェネレーターの外で throw されるので再試行されない。`lastEventId` はサーバーが `id` を送るまで空で、空の `id:` フィールドはそれをクリアする。NULL 文字を含む `id` は無視される。各 event はサーバーの `retry` ヒントを `retry` として持つ。
 
 ### Handle errors
 
@@ -418,7 +437,8 @@ import type { ServerSentEvent } from './gen/.kubb/client'
 - Migration (5.x → 6.0): `toEventStream(call, { shape })` is replaced by `client.stream({ ...config, eventShape })`, and `EventStreamResult` / `EventStreamCall` are gone in favor of `StreamResult` named with the responses record and the event type, such as `StreamResult<StreamPetsResponses, true, ServerSentEvent<PetEvent>>` (a stream typed with `TypedEvent<…>` stays the same); `ServerSentEvent`, `TypedEvent`, and `StreamResult` moved from `.kubb/sse.ts` to `.kubb/client.ts` (6.0.0 CHANGELOG and migrate-to-v6)
 - Migration (5.x → 6.0): an operation whose only success content type is JSON Lines now returns a `StreamResult` with one parsed item per line (it used to return the whole body as one string); a stream response that declares headers returns `StreamResultWithHeaders`, or `UnwrappedStreamResultWithHeaders` with `returnType: 'data'`; a stream call sends `Accept: text/event-stream` (or the JSON Lines media type); an aborted call or stream rejects with the signal's reason (migrate-to-v6)
 - Migration (5.12 → 5.13): a successful stream call with a body that is not a stream, such as a JSON body, throws a `TypeError` with the body as its `cause`, and an event the server ends without a blank line is dropped, as browser `EventSource` does, so end every event with a blank line (migrate-to-v6, "From 5.12 or earlier")
-- Source: https://kubb.dev/extensions/kubb-labs/plugin-axios/guides/server-sent-events （`@kubb/plugin-axios@6.0.1`、取得日 2026-11-14）
+- Migration (6.0.1 → 6.8.4): 公式ガイドは構成を組み替え（How Kubb detects a stream / Stop, abort, and resume / Handle errors / JSON or an event stream / Stream with the client）、再開例は失敗した再接続を再試行して最後の失敗を再 throw し、検証 / render エラー後に event を飛ばさない形になった（6.7 系）。`retry` オプションで切断した `text/event-stream` を `Last-Event-ID` 付きで再オープンできる（6.3.0）。2xx でボディが stream でない場合は `cause` にボディを持つ `TypeError`、`maxEventSize` を超える event は `RangeError`、不正な JSON line は `SyntaxError`、schema に合わない item は `ValidationError`（`onValidationError` が `{ value }` を返せば除く）。ループ内のエラーは `client.interceptors.error` をスキップするが、失敗した `retry` 再オープンがエラー status か stream でないボディを得た場合は除く
+- Source: https://kubb.dev/extensions/kubb-labs/plugin-axios/guides/server-sent-events （`@kubb/plugin-axios@6.8.4`、`kubb-labs/plugins` タグ `@kubb/plugin-axios@6.8.4`（commit `6ad1803`）の `packages/plugin-axios/docs/guides/server-sent-events.md`、取得日 2026-12-10）
 - The official reconnect example assigns `lastEventId = result.lastEventId || lastEventId` while the same page says an empty `id:` field clears the last event ID; the example is kept verbatim, so assign `result.lastEventId` directly if you need an empty `id:` to reset the resume position (upstream inconsistency)
 
 ## Related

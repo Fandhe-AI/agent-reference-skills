@@ -81,7 +81,9 @@ client.setConfig({ baseURL: servers.staging })
 - `${...}` 補間を含む値は動的のまま、生成クライアント設定に template literal として出力される。`baseURL: '${process.env.API_URL}'` はビルド時の値を焼き込まず実行時に環境変数を読む
 - 優先順位（先に見つかったものを使う）: 1. 呼び出し時の `baseURL`、2. operation 自身の `servers`、3. path の `servers`、4. `client` として渡した `createClient({ baseURL })` のクライアント、5. `client.setConfig({ baseURL })`、6. `pluginAxios` の `baseURL` オプション
 - Migration (5.x → 6.0): a `servers` entry on a path or operation is now that operation's default `baseURL`; a `baseURL` on the call still wins (6.0.0 CHANGELOG)
-- Source: https://kubb.dev/extensions/kubb-labs/plugin-axios/guides/base-url （`@kubb/plugin-axios@6.0.1`、取得日 2026-11-14）
+- 独立クライアントには `createAxios({ ... })`（`.kubb/config.ts` から始まり共有 `client` / `getAxiosInstance()` を引き継がない、6.8.0）と `client.extend({ ... })`（共有 config をコピーし親の interceptor を先に実行）もある。`createClient()` は共有 config を interceptor なしでコピーする
+- operation の `servers` が選ばれるとき、`adapterOas` の `server.index` が無ければ先頭を使う。`baseURL` オプションは `.kubb/config.ts` に書かれ、`.kubb/client.ts` が `setConfig` に渡す
+- Source: https://kubb.dev/extensions/kubb-labs/plugin-axios/guides/configure-requests#set-the-base-url （`@kubb/plugin-axios@6.8.4`、`kubb-labs/plugins` タグ `@kubb/plugin-axios@6.8.4`（commit `6ad1803`）の `packages/plugin-axios/docs/guides/configure-requests.md`、取得日 2026-12-10）。公式ページ `authentication` / `base-url` / `interceptors` は 6.0.4 で `configure-requests` に統合され（`@kubb/plugin-axios` CHANGELOG.md）、このページは該当節（Where settings apply / Set the base URL / Which server a call picks / Named servers）に対応する
 
 ## Related
 

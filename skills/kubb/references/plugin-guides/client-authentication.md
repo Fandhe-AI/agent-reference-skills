@@ -23,7 +23,18 @@ apiClient<GetPetByIdResponses, ThrowOnError>({
 security: [{ type: 'oauth2', flows: { deviceAuthorization: { deviceAuthorizationUrl: 'https://auth.example.com/device', tokenUrl: 'https://auth.example.com/token' } }, scopes: ['read'] }]
 ```
 
-client は送信前に任意の処理を `await` できる。次の例は `setAuth` で登録したトークン関数を await し、トークンを secrets store やリフレッシュ呼び出しから取得できる:
+`security` の形:
+
+| 形 | 意味 |
+| --- | --- |
+| `security` フィールドなし | operation は公開。認証をスキップする |
+| requirement ごとに 1 エントリー | どれか 1 つの requirement を満たせばよい |
+| リスト内の配列 | 1 つの requirement が全 scheme を要求する（API キーとセッション cookie など）。全て送る |
+| `type: 'http'` と `scheme` | `'bearer'` または `'basic'`。他の HTTP scheme は `'bearer'` として届く |
+| `type: 'oauth2'` と `flows` / `metadataUrl` | トークン取得用のフロー URL |
+| `type: 'openIdConnect'` と `url` | discovery URL |
+
+トークンはリクエスト前に await する。secrets store やリフレッシュ呼び出しから取得できる:
 
 ```typescript
 // src/client.ts
@@ -35,16 +46,10 @@ export function setAuth(resolve: GetToken) {
   getToken = resolve
 }
 
-export async function client(config: RequestConfig) {
-  const token = config.security?.length ? await getToken?.() : undefined
-
-  const response = await fetch(url, {
-    method: config.method,
-    headers: { ...(token ? { Authorization: `Bearer ${token}` } : {}), ...(config.headers as Record<string, string>) },
-    // ...
-  })
-  // ...
-}
+// inside send(), after `headers` and before fetch(). This sends bearer tokens only, not API keys or basic credentials.
+const bearer = config.security?.flat().some((auth) => auth.type !== 'apiKey' && auth.scheme !== 'basic')
+const token = bearer ? await getToken?.() : undefined
+if (token && !headers.has('Authorization')) headers.set('Authorization', `Bearer ${token}`)
 ```
 
 ```typescript
@@ -54,11 +59,9 @@ import { setAuth } from './client'
 setAuth(async () => readTokenFromSecretsStore())
 ```
 
-署名（AWS SigV4 等）や複数の認証方式は `config.security` を読んで operation ごとに選ぶか、呼び出しごとに別の `client` を渡す。どちらの方法も使える:
+署名（AWS SigV4 など）には、呼び出しに別の `client` を渡す:
 
 ```typescript
-import { createSignedClient } from './clients/iam'
-
 await getPetById({ path: { petId: 1 }, client: createSignedClient() })
 ```
 
@@ -69,7 +72,8 @@ await getPetById({ path: { petId: 1 }, client: createSignedClient() })
 - Migration (5.x → 6.0): generated functions now call `apiClient<TResponses, ThrowOnError>(...)`; a `security` entry is one scheme, or an array of schemes to send together, and `oauth2` / `openIdConnect` entries carry `flows` / `metadataUrl` / `url` (migrate-to-v6 and the 6.0 authentication guide)
 - 呼び出しに渡した client はその呼び出しに限り既定を置き換える
 - plugin-fetch / plugin-axios の組み込み `auth` resolver とは別物（こちらは自前 client で実装する）
-- Source: https://kubb.dev/extensions/kubb-labs/plugin-client/guides/authentication （`@kubb/plugin-client@6.0.1`、取得日 2026-11-14）
+- 公式の `authentication` ページは 6.0.4 で `write-your-client` の Authenticate 節に統合された（`@kubb/plugin-client` CHANGELOG.md）。`createSignedClient` の import は公式例にも無い（原文どおり未定義）
+- Source: https://kubb.dev/extensions/kubb-labs/plugin-client/guides/write-your-client#authenticate （`@kubb/plugin-client@6.7.11`、`kubb-labs/plugins` タグ `@kubb/plugin-client@6.7.11`（commit `6ad1803`）の `packages/plugin-client/docs/guides/write-your-client.md`、取得日 2026-12-10）
 
 ## Related
 

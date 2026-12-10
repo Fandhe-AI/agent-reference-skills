@@ -32,15 +32,13 @@ client.interceptors.response.use((result) => {
 
 ### React to an error
 
-error ハンドラーは全ての失敗を受け取る: 非 2xx status の `ResponseError`、ネットワークエラー、abort、`ParseError`。`ResponseError.is` で絞り込む:
+error ハンドラーは全ての失敗を受け取る: 非 2xx status の `ResponseError`、ネットワークエラー、abort、`ValidationError`。`ResponseError.is` で絞り込む:
 
 ```typescript
 import { client, ResponseError } from './gen/.kubb/client'
 
 client.interceptors.error.use((error) => {
   if (ResponseError.is(error) && error.status === 401) scheduleTokenRefresh()
-  if (error.name === 'AbortError') console.info('canceled')
-  return error
 })
 ```
 
@@ -49,7 +47,9 @@ client.interceptors.error.use((error) => {
 ```typescript
 class NotFoundError extends Error {}
 
-client.interceptors.error.use((error) => (ResponseError.is(error) && error.status === 404 ? new NotFoundError(error.message) : error))
+client.interceptors.error.use((error) => {
+  if (ResponseError.is(error) && error.status === 404) return new NotFoundError(error.message)
+})
 ```
 
 ### Add, replace, and remove handlers
@@ -95,11 +95,13 @@ getAxiosInstance().interceptors.request.use((config) => {
 ## Notes
 
 - `throwOnError: false` では文書化された非 2xx は resolve され error ハンドラーは動かないため、返された result の `error` を確認する。stream ループ内のエラーはループから throw され、error ハンドラーはスキップされる
+- reason が `Error` でない abort（`abort('canceled')` など）は error ハンドラーに届かない
 - ハンドラーは登録順に実行される（v5 の axios の request ハンドラーは逆順だった）
 - 例は adapter に [`integerType: 'number'`](https://kubb.dev/extensions/kubb-labs/adapter-oas/options#integertype) を設定しており、`int64` の id は `number` になる。既定では `bigint` で、呼び出しには `1n` を渡す
 - native axios interceptor は `client.interceptors` の request ハンドラーの後に登録の逆順で実行され、response interceptor は生のバイト列を見る。`createAxiosTransport` でラップしたインスタンスは自身の interceptor を保持する（custom transport は axios-transport ページ参照）
 - Migration (5.x → 6.0): `client.interceptors` handlers now receive the core objects (`ResolvedRequest`, `DecodedResponse`, and the error a call ends with) instead of native axios objects; move native handlers to `getAxiosInstance().interceptors` or rewrite them for the resolved request; request handlers now run in registration order (axios ran them in reverse); a network error arrives as the native `AxiosError` (migrate-to-v6). Also: response handlers now receive a `DecodedResponse` (the shape `TransportResult` had) after the body is decoded, and `ResolvedRequest` carries `stream` in place of `responseType`; `client.interceptors.error` handlers now also get network errors, aborts, and validation errors, so narrow with `ResponseError.is` before reading `status`, and each handler gets the error the previous one returned (6.0.0 CHANGELOG and migrate-to-v6)
-- Source: https://kubb.dev/extensions/kubb-labs/plugin-axios/guides/interceptors （`@kubb/plugin-axios@6.0.1`、取得日 2026-11-14）
+- Retry: `retry` は既定でオフ。client または 1 呼び出しに設定し、数値は再送回数。オブジェクトは `limit`（既定 2）/ `methods`（`GET` / `HEAD` / `OPTIONS` / `PUT` / `DELETE` / `TRACE`）/ `statusCodes`（408 / 429 / 500 / 502 / 503 / 504）/ `delay`（300 ms からの指数 + jitter、上限 30 秒）/ `shouldRetry` / `onRetry`。`POST` / `PATCH` は `methods` に含めた場合のみ、stream ボディは再送しない、`Retry-After` が 1 分を超えると再送しない、request interceptor と `auth` resolver は 1 回のみ実行。`false` でその呼び出しは 1 回送信（6.3.0 で追加。詳細は公式 configure-requests の Retry a failed call）
+- Source: https://kubb.dev/extensions/kubb-labs/plugin-axios/guides/configure-requests#add-interceptors （`@kubb/plugin-axios@6.8.4`、`kubb-labs/plugins` タグ `@kubb/plugin-axios@6.8.4`（commit `6ad1803`）の `packages/plugin-axios/docs/guides/configure-requests.md`、取得日 2026-12-10）。公式ページ `authentication` / `base-url` / `interceptors` は 6.0.4 で `configure-requests` に統合され（`@kubb/plugin-axios` CHANGELOG.md）、このページは該当節（Add interceptors / Native axios interceptors / Interceptor order）に対応する
 
 ## Related
 
