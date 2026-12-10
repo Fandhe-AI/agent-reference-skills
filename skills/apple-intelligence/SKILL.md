@@ -20,8 +20,8 @@ Apple Intelligence の開発者向け API を扱うリファレンススキル�
 - Evaluations: 27.0+（Xcode 27.0+）
 - `Data*Representable`: Beta（iOS 27.2+）
 - `ImageCreator`: 27.0 で deprecated
-- Foundation Models SDK for Python: https://github.com/apple/python-apple-fm-sdk のタグ v0.2.2（https://github.com/apple/python-apple-fm-sdk/releases/tag/v0.2.2 、2026-11-11 リリース、commit 618da8f）。PyPI 最新 `apple-fm-sdk` 0.2.2（https://pypi.org/project/apple-fm-sdk/ ）と一致
-- `foundation-models-utilities` は beta タグのみのため未収録
+- Foundation Models SDK for Python: https://github.com/apple/python-apple-fm-sdk のタグ v0.2.3（https://github.com/apple/python-apple-fm-sdk/releases/tag/v0.2.3 、2026-12-08 リリース、commit 715d7e1、取得 2026-12-10）。PyPI 最新 `apple-fm-sdk` 0.2.3（https://pypi.org/project/apple-fm-sdk/ ）と一致
+- `foundation-models-utilities`（https://github.com/apple/foundation-models-utilities ）は非 beta タグ 1.1.0（commit 6c5a04c、2026-11-02）が存在するが、本スキルでは未収録（README の導入例は 1.0.0-beta6 のまま）
 
 ## ディレクトリ構成
 
