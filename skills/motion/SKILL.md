@@ -1,7 +1,7 @@
 ---
 name: motion
 description: >
-  Motion (旧 Framer Motion) アニメーションライブラリ リファレンス。motion/react, vanilla JS, Vue 版 motion-v。
+  Motion v15 (旧 Framer Motion) アニメーションライブラリ。motion/react, vanilla JS, Vue 版 motion-v。
   AnimatePresence, LayoutGroup, LazyMotion, MotionConfig, Reorder, useAnimate, useScopeMotion,
   useScroll, useSpring, useTransform, useMotionValue, useInView, animate, scroll, inView, stagger, spring,
   layout animation, drag, pinch, gestures, SVG, Motion+ Carousel / Cursor / Ticker / AnimateSuspense, Lenis 連携。
@@ -10,9 +10,9 @@ user-invocable: false
 
 # motion
 
-対象バージョン: motion 14.14.0 / motion-v 2.12.0（docs は 2026-11-14 に motion.dev の `.md` twin から取得。変更履歴は `motiondivision/motion` タグ `v14.14.0` の CHANGELOG と `motiondivision/motion-vue` のリリースノート）。
+対象バージョン: motion 15.0.2 / motion-v 2.14.0（docs は motion.dev の `.md` twin から取得。v15 追従分は 2026-12-10、それ以外のページは 2026-11-14 のまま。変更履歴は `motiondivision/motion` タグ `v15.0.2` の CHANGELOG と `motiondivision/motion-vue` のリリースノート）。v15 の破壊的変更（SVG 値の style 書き込み・`pathSpacing` 既定・exit 要素の `inert`・layout / drag の遅延読込）は `references/guides/upgrade-guide.md` に集約し、該当ページの Notes に記載。
 
-未追従: Vue 版 `useScopeMotion`（motion-v 2.9.0 で追加、motion.dev に専用ページ無し）と、docs ページに記載の無い CHANGELOG のみの項目（`transition.out` / `mixer` / `processFrame` / `stepFrames` 等）は該当ページの Notes に出典付きで記載のみ。GSAP vs Motion 比較・WAAPI 改善ガイド・AI Kit / Studio 系ページは未収録。
+未追従: v15 追加の docs ページ（`fx` / `react-fx`・`html-in-canvas`・`performance-doctor`・`performance-guard`・`react-use-split-text` 等）は未収録。 Vue 版 `useScopeMotion`（motion-v 2.9.0 で追加、motion.dev に専用ページ無し）と、docs ページに記載の無い CHANGELOG のみの項目（`transition.out` / `mixer` / `processFrame` / `stepFrames` 等）は該当ページの Notes に出典付きで記載のみ。GSAP vs Motion 比較・WAAPI 改善ガイド・AI Kit / Studio 系ページは未収録。
 
 Motion (旧 Framer Motion) のリファレンススキル。React 向け (`motion/react`) と vanilla JS (`motion`) の両 API、アニメーション概念、ガイドを収録する。
 

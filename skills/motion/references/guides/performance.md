@@ -40,6 +40,7 @@ animate(element, { clipPath: "inset(0 round 50%)" })
 - Animating a CSS variable isn't hardware accelerated, even when the variable is applied to `transform`; animate the transform itself instead.
 - Browsers differ in acceleration rules: until recently, Chrome did not hardware accelerate a `%`-based transform such as `transform: "translateX(100%)"`.
 - Motion uses the Web Animations API to hardware-accelerate animations when the browser supports it; treat it as progressive enhancement, not a requirement.
+- 15.0: Motion adapts how it runs animations to the device and to what else is animating on the page. Hardware acceleration alongside repainting elements can cost more than repainting everything, so Motion detects these cases and deactivates acceleration when that improves performance (https://motion.dev/docs/performance, fetched 2026-12-10).
 - Test on low-powered devices. The value you choose to animate is what you have the most control over.
 
 ## Related

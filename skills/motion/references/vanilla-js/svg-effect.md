@@ -64,7 +64,7 @@ Draw values, each a `0`-`1` progress value:
 
 - By default valid styles are applied via `.style`; use the `attr` prefix (e.g. `attrWidth`) to set the attribute of the same name.
 - Draw animations are supported on `<circle>`, `<ellipse>`, `<line>`, `<path>`, `<polygon>`, `<polyline>` and `<rect>`.
-- Unset `pathSpacing` is calculated dynamically to allow infinite looping.
+- Unset `pathSpacing` is calculated dynamically to allow infinite looping. Motion 15 makes `animate` and the `motion` component's default match this (`1 - pathLength`; previously `1`).
 - When a `transform` is detected, `transform-box: fill-box` is applied so the transform origin is relative to the element, as in CSS. Override with `svgEffect("path", { transformBox: motionValue("view-box") })`.
 - Re-renders once per frame during the render step of the frameloop; returns a cleanup function.
 - Source: https://motion.dev/docs/svg-effect (fetched 2026-10).

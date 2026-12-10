@@ -48,6 +48,8 @@ import { motion } from "motion-v"
 - SVG `transform` attributes require DOM measurements for calculation.
 - For pan gestures on touch input, disable scrolling via the `touch-action` CSS rule.
 - Calling `motion.create()` inside templates creates new components every render, breaking animations — define it outside the render scope.
+- motion-v 2.13.0 added a Boolean `fx` prop for marking elements with an `fx` attribute (release notes: https://github.com/motiondivision/motion-vue/releases/tag/v2.13.0; not described on the motion.dev Vue page).
+- motion-v 2.14.0 (depends on `framer-motion` / `motion-dom` ~15.0.2): animated SVG values are written to `style` instead of SVG attributes, `pathLength` / `pathOffset` defaults match CSS, `drag` relative `dragConstraints` resolve correctly after `onMeasureDragConstraints`, and transform animations with different durations compose into fewer WAAPI animations (https://github.com/motiondivision/motion-vue/releases/tag/v2.14.0). See `guides/upgrade-guide.md` for the Motion 15 SVG changes.
 - Auto-import via `unplugin-vue-components` does not currently support the `<motion />` component; import it manually.
 
 ## Related

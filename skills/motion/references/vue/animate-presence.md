@@ -30,6 +30,7 @@ import { AnimatePresence, motion } from "motion-v"
 - All direct children require unique `key` props that persist across renders (avoid array indices).
 - Detects removal from mounting/remounting, `v-show` toggling, key changes, or list item removal.
 - `AnimatePresence` must remain in the tree; conditionally wrapping it breaks functionality.
+- motion-v 2.13.0 fixed premature removal during duplicate exits and calls `onExitComplete` once per exit batch (https://github.com/motiondivision/motion-vue/releases/tag/v2.13.0). The `inert` attribute on exiting elements is documented only for React (Motion 15); the Vue docs page and motion-v release notes do not mention it.
 - With `mode="popLayout"`, parent elements need a `position` other than `"static"`.
 
 ## Related

@@ -114,7 +114,7 @@ import { LazyMotion, motion, pinchFeatures } from "motion/react"
 ## Notes
 
 - Tap is keyboard-accessible automatically: `Enter` triggers `onTapStart`/`whileTap`, release triggers `onTap`, losing focus before release triggers `onTapCancel`.
-- `tap` was added in motion 14.10.0 (CHANGELOG: https://github.com/motiondivision/motion/blob/v14.14.0/CHANGELOG.md). Source: https://motion.dev/docs/react-gestures (fetched 2026-11-14).
+- `tap` was added in motion 14.10.0 (CHANGELOG: https://github.com/motiondivision/motion/blob/v15.0.2/CHANGELOG.md). Source: https://motion.dev/docs/react-gestures (fetched 2026-11-14).
 - Tap auto-cancels if the pointer moves more than 3px inside a draggable parent.
 - Pan requires disabling touch scrolling on the relevant axis via the `touch-action` CSS rule for touch input.
 - Pan has no associated `while*` animation prop.

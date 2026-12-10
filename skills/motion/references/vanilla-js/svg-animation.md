@@ -78,6 +78,7 @@ Manual line drawing with `pathLength="1"`:
 - `d: path(...)` can be transitioned in CSS but Safari does not support `d` as a style. Motion interpolates `d` in all browsers; the two paths must have the same points in the same order. For different shapes, pair with a path mixer like Flubber.
 - Motion draw values: `pathLength`, `pathSpacing`, `pathOffset`, on `circle`, `ellipse`, `line`, `path`, `polygon`, `polyline`, `rect`. `<motion.svg>` can animate `viewBox`.
 - Cost: animating SVG is generally paint (grade C by MotionScore); `transform` and `opacity` via CSS, WAAPI or Motion are GPU-accelerated. Prefer animating `transform` over `x`, `cx`, `r`; `viewBox` is a paint.
+- Motion 15: `animate` and `motion` components write SVG values such as `cx`, `r`, `fill`, `strokeWidth` to `style` where supported as CSS properties (up to 20% faster; `viewBox` and `d` stay attributes), and an unset `pathSpacing` is `1 - pathLength` (14: `1`). See `guides/upgrade-guide.md` for effects on stylesheets and attribute reads (https://motion.dev/docs/upgrade-guide, fetched 2026-12-10).
 - Source: https://motion.dev/docs/svg-animation (fetched 2026-10).
 
 ## Related
