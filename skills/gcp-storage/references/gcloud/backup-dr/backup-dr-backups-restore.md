@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud backup-dr backups restore compute
 
+Adapted (not in the official docs): in this help text, the `compute` example names the target project with the `PROJECT_ID` placeholder, also in its description; the example in the `--machine-type` description names the project and the existing resources with placeholders (`PROJECT_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud backup-dr backups restore compute - restores a Compute Engine VM
@@ -49,12 +51,12 @@ DESCRIPTION
     Restores a Compute Engine VM Backup.
 
 EXAMPLES
-    To restore a backup sample-backup in project sample-project and location
+    To restore a backup sample-backup in project PROJECT_ID and location
     us-central1, with sample-data-store and sample-backup-vault, and additional
     target properties, run:
 
         $ gcloud backup-dr backups restore compute sample-backup \
-            --project=sample-project --location=us-central1 \
+            --project=PROJECT_ID --location=us-central1 \
             --backup-vault=sample-backup-vault \
             --data-source=sample-data-source --<target-properties>
 
@@ -242,7 +244,7 @@ OPTIONAL FLAGS
         instance.
 
         This can either be the fully qualified path or the name. For example:
-        * --machine-type=projects/my-project/zones/us-central1-a/machineTypes/n1-standard-1
+        * --machine-type=projects/PROJECT_ID/zones/us-central1-a/machineTypes/n1-standard-1
         * --machine-type=n1-standard-1
 
      --maintenance-policy=MAINTENANCE_POLICY
@@ -455,7 +457,7 @@ Adapted (not in the official docs): runnable form of the example(s) above: the c
 
 ```bash
 gcloud backup-dr backups restore compute sample-backup \
-    --project=sample-project \
+    --project=PROJECT_ID \
     --location=us-central1 \
     --backup-vault=sample-backup-vault \
     --data-source=sample-data-source \
@@ -465,6 +467,8 @@ gcloud backup-dr backups restore compute sample-backup \
 ```
 
 ### gcloud backup-dr backups restore disk
+
+Adapted (not in the official docs): in this help text, the `disk` example names the target project with the `PROJECT_ID` placeholder, also in its description; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -493,12 +497,12 @@ DESCRIPTION
     Restores a Compute Disk Backup.
 
 EXAMPLES
-    To restore a backup sample-backup in project sample-project and location
+    To restore a backup sample-backup in project PROJECT_ID and location
     us-central1, with sample-data-store and sample-backup-vault, and additional
     target properties, run:
 
         $ gcloud backup-dr backups restore disk sample-backup \
-            --project=sample-project --location=us-central1 \
+            --project=PROJECT_ID --location=us-central1 \
             --backup-vault=sample-backup-vault \
             --data-source=sample-data-source --<target-properties>
 
@@ -710,7 +714,7 @@ Adapted (not in the official docs): runnable form of the example(s) above: the c
 
 ```bash
 gcloud backup-dr backups restore disk sample-backup \
-    --project=sample-project \
+    --project=PROJECT_ID \
     --location=us-central1 \
     --backup-vault=sample-backup-vault \
     --data-source=sample-data-source \
@@ -848,13 +852,94 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud backup-dr backups restore compute` | `BACKUP` | POSITIONAL ARGUMENTS | ID of the Backup or fully qualified identifier for the Backup. |
+| `gcloud backup-dr backups restore compute` | `--backup-vault=BACKUP_VAULT` | POSITIONAL ARGUMENTS | The ID of the Backup Vault. |
+| `gcloud backup-dr backups restore compute` | `--data-source=DATA_SOURCE` | POSITIONAL ARGUMENTS | The ID of the Data Source. |
+| `gcloud backup-dr backups restore compute` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location of the Backup. |
+| `gcloud backup-dr backups restore compute` | `--name=NAME` | REQUIRED FLAGS | Name of the restored Compute Instance. |
+| `gcloud backup-dr backups restore compute` | `--target-project=TARGET_PROJECT` | REQUIRED FLAGS | Project where the restore should happen. |
+| `gcloud backup-dr backups restore compute` | `--target-zone=TARGET_ZONE` | REQUIRED FLAGS | Zone where the target instance is restored. |
+| `gcloud backup-dr backups restore compute` | `--accelerator=[count=COUNT],[type=TYPE]` | OPTIONAL FLAGS | Attaches accelerators (e.g. GPUs) to the instances. |
+| `gcloud backup-dr backups restore compute` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud backup-dr backups restore compute` | `--[no-]can-ip-forward` | OPTIONAL FLAGS | If provided, allows the restored instances to send and receive packets with non-matching destination or source IP addresses. |
+| `gcloud backup-dr backups restore compute` | `--clear-encryption-key` | OPTIONAL FLAGS | Clears the CMEK encryption of the restored disks and defaults to GMEK unless the kms-key is specified in the --create-disk flag. |
+| `gcloud backup-dr backups restore compute` | `--confidential-compute` | OPTIONAL FLAGS | The restored instance boots with Confidential Computing enabled. |
+| `gcloud backup-dr backups restore compute` | `--create-disk=[PROPERTY=VALUE,...]` | OPTIONAL FLAGS | Creates and attaches persistent disks to the instances. |
+| `gcloud backup-dr backups restore compute` | `--[no-]deletion-protection` | OPTIONAL FLAGS | Enables deletion protection for the restored instance. |
+| `gcloud backup-dr backups restore compute` | `--description=DESCRIPTION` | OPTIONAL FLAGS | Specifies a textual description of the restored instance. |
+| `gcloud backup-dr backups restore compute` | `--[no-]enable-display-device` | OPTIONAL FLAGS | Enable a display device on the restored VM instances. |
+| `gcloud backup-dr backups restore compute` | `--[no-]enable-uefi-networking` | OPTIONAL FLAGS | If set to true, enables UEFI networking for the instance creation. |
+| `gcloud backup-dr backups restore compute` | `--hostname=HOSTNAME` | OPTIONAL FLAGS | Specify the hostname of the restore instance to be created. |
+| `gcloud backup-dr backups restore compute` | `--instance-kms-key=INSTANCE_KMS_KEY` | OPTIONAL FLAGS | The Cloud KMS (Key Management Service) cryptokey that will be used to protect the restored instance. |
+| `gcloud backup-dr backups restore compute` | `--instance-termination-action=INSTANCE_TERMINATION_ACTION` | OPTIONAL FLAGS | Specifies the termination action that will be taken upon VM preemption (--provisioning-model=SPOT) or automatic instance termination (--max-run-duration or --termination-time). |
+| `gcloud backup-dr backups restore compute` | `--key-revocation-action-type=POLICY` | OPTIONAL FLAGS | Specifies the behavior of the instance when the KMS key of one of its attached disks is revoked. |
+| `gcloud backup-dr backups restore compute` | `--labels=[KEY=VALUE,...]` | OPTIONAL FLAGS | List of label KEY=VALUE pairs to add. |
+| `gcloud backup-dr backups restore compute` | `--local-ssd-recovery-timeout=LOCAL_SSD_RECOVERY_TIMEOUT` | OPTIONAL FLAGS | Specifies the maximum amount of time a Local SSD VM should wait while recovery of the Local SSD state is attempted. |
+| `gcloud backup-dr backups restore compute` | `--machine-type=MACHINE_TYPE` | OPTIONAL FLAGS | Specifies the machine type used for the restored instance. |
+| `gcloud backup-dr backups restore compute` | `--maintenance-policy=MAINTENANCE_POLICY` | OPTIONAL FLAGS | Specifies the behavior of the VMs when their host machines undergo maintenance. |
+| `gcloud backup-dr backups restore compute` | `--metadata=KEY=VALUE,[KEY=VALUE,...]` | OPTIONAL FLAGS | Metadata to be made available to the guest operating system running on the instances. |
+| `gcloud backup-dr backups restore compute` | `--min-cpu-platform=PLATFORM` | OPTIONAL FLAGS | When specified, the VM will be scheduled on host with specified CPU architecture or a newer one. |
+| `gcloud backup-dr backups restore compute` | `--min-node-cpu=MIN_NODE_CPU` | OPTIONAL FLAGS | Minimum number of virtual CPUs this instance will consume when running on a sole-tenant node. |
+| `gcloud backup-dr backups restore compute` | `--network-interface=[PROPERTY=VALUE,...]` | OPTIONAL FLAGS | Adds a network interface to the instance. |
+| `gcloud backup-dr backups restore compute` | `--network-performance-configs=[PROPERTY=VALUE,...]` | OPTIONAL FLAGS | Configures network performance settings for the restored instance. |
+| `gcloud backup-dr backups restore compute` | `--[no-]preemptible` | OPTIONAL FLAGS | If provided, instances will be preemptible and time-limited. |
+| `gcloud backup-dr backups restore compute` | `--private-ipv6-google-access-type=PRIVATE_IPV6_GOOGLE_ACCESS_TYPE` | OPTIONAL FLAGS | The private IPv6 Google access type for the restored VM. |
+| `gcloud backup-dr backups restore compute` | `--provisioning-model=PROVISIONING_MODEL` | OPTIONAL FLAGS | Specifies provisioning model, which determines price, obtainability, and runtime for the restored VM instance. |
+| `gcloud backup-dr backups restore compute` | `--resource-manager-tags=[KEY=VALUE,...]` | OPTIONAL FLAGS | Specifies a list of resource manager tags to apply to the instance. |
+| `gcloud backup-dr backups restore compute` | `--resource-policies=RESOURCE_POLICY,[...]` | OPTIONAL FLAGS | A list of resource policy names to be added to the instance. |
+| `gcloud backup-dr backups restore compute` | `--[no-]restart-on-failure` | OPTIONAL FLAGS | The instances will be restarted if they are terminated by Compute Engine. |
+| `gcloud backup-dr backups restore compute` | `--service-account=SERVICE_ACCOUNT` | OPTIONAL FLAGS | A service account is an identity attached to the instance. |
+| `gcloud backup-dr backups restore compute` | `--tags=TAG,[TAG,...]` | OPTIONAL FLAGS | Specifies a list of tags to apply to the instance. |
+| `gcloud backup-dr backups restore compute` | `--threads-per-core=THREADS_PER_CORE` | OPTIONAL FLAGS | The number of visible threads per physical core. |
+| `gcloud backup-dr backups restore compute` | `--use-project-service-account` | OPTIONAL FLAGS | If set, the BackupDR Project Service Agent (P4SA) credentials will be used for the restore operation instead of the Backup Vault Service Account. |
+| `gcloud backup-dr backups restore compute` | `--visible-core-count=VISIBLE_CORE_COUNT` | OPTIONAL FLAGS | The number of physical cores to expose to the instance's guest operating system. |
+| `gcloud backup-dr backups restore compute` | `--reservation=RESERVATION` | OPTIONAL FLAGS | The name of the reservation, required when --reservation-affinity=specific. |
+| `gcloud backup-dr backups restore compute` | `--reservation-affinity=RESERVATION_AFFINITY` | OPTIONAL FLAGS | Specifies the reservation affinity of the instance. |
+| `gcloud backup-dr backups restore compute` | `--scopes=[SCOPE,...]` | OPTIONAL FLAGS | If not provided, the instance will be assigned the default scopes, described below. |
+| `gcloud backup-dr backups restore compute` | `--no-scopes` | OPTIONAL FLAGS | Create the instance with no scopes. |
+| `gcloud backup-dr backups restore disk` | `BACKUP` | POSITIONAL ARGUMENTS | ID of the Backup or fully qualified identifier for the Backup. |
+| `gcloud backup-dr backups restore disk` | `--backup-vault=BACKUP_VAULT` | POSITIONAL ARGUMENTS | The ID of the Backup Vault. |
+| `gcloud backup-dr backups restore disk` | `--data-source=DATA_SOURCE` | POSITIONAL ARGUMENTS | The ID of the Data Source. |
+| `gcloud backup-dr backups restore disk` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location of the Backup. |
+| `gcloud backup-dr backups restore disk` | `--name=NAME` | REQUIRED FLAGS | Name of the restored Disk. |
+| `gcloud backup-dr backups restore disk` | `--target-project=TARGET_PROJECT` | REQUIRED FLAGS | Project where the restore should happen. |
+| `gcloud backup-dr backups restore disk` | `--access-mode=ACCESS_MODE` | OPTIONAL FLAGS | Specifies how VMs attached to the disk can access the data on the disk. |
+| `gcloud backup-dr backups restore disk` | `--architecture=ARCHITECTURE` | OPTIONAL FLAGS | Specifies the architecture or processor type that this disk can support. |
+| `gcloud backup-dr backups restore disk` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud backup-dr backups restore disk` | `--clear-encryption-key` | OPTIONAL FLAGS | The restored disk reverts to GMEK (CMEK is disabled). |
+| `gcloud backup-dr backups restore disk` | `--confidential-compute` | OPTIONAL FLAGS | Creates the disk with confidential compute mode enabled. |
+| `gcloud backup-dr backups restore disk` | `--description=DESCRIPTION` | OPTIONAL FLAGS | Specifies a textual description of the restored disk. |
+| `gcloud backup-dr backups restore disk` | `--guest-os-features=[GUEST_OS_FEATURES,...]` | OPTIONAL FLAGS | Enables one or more features for VM instances that use the image for their boot disks. |
+| `gcloud backup-dr backups restore disk` | `--kms-key=KMS_KEY` | OPTIONAL FLAGS | The Cloud KMS (Key Management Service) cryptokey that will be used to protect the disk Provide the full resource name of the cryptokey in the format: projects/\<project\>/locations/\<location\>/keyRings/\<key-ring\>/cryptoKeys/\<key\> |
+| `gcloud backup-dr backups restore disk` | `--labels=[KEY=VALUE,...]` | OPTIONAL FLAGS | List of label KEY=VALUE pairs to add. |
+| `gcloud backup-dr backups restore disk` | `--licenses=LICENSE,[LICENSE,...]` | OPTIONAL FLAGS | A list of URIs to license resources. |
+| `gcloud backup-dr backups restore disk` | `--provisioned-iops=PROVISIONED_IOPS` | OPTIONAL FLAGS | Provisioned IOPS of disk to create. |
+| `gcloud backup-dr backups restore disk` | `--provisioned-throughput=PROVISIONED_THROUGHPUT` | OPTIONAL FLAGS | Provisioned throughput of disk to create. |
+| `gcloud backup-dr backups restore disk` | `--replica-zones=ZONE,ZONE` | OPTIONAL FLAGS | A comma-separated list of exactly 2 URLs of the zones where the disk should be replicated to. |
+| `gcloud backup-dr backups restore disk` | `--resource-policies=RESOURCE_POLICY,[...]` | OPTIONAL FLAGS | A list of resource policy names to be added to the disk. |
+| `gcloud backup-dr backups restore disk` | `--size=SIZE` | OPTIONAL FLAGS | Size of the disk in GB. |
+| `gcloud backup-dr backups restore disk` | `--storage-pool=STORAGE_POOL` | OPTIONAL FLAGS | Specifies the URI of the storage pool in which the disk is created. |
+| `gcloud backup-dr backups restore disk` | `--target-region=TARGET_REGION` | OPTIONAL FLAGS | Region where the target disk is restored. |
+| `gcloud backup-dr backups restore disk` | `--target-zone=TARGET_ZONE` | OPTIONAL FLAGS | Zone where the target disk is restored. |
+| `gcloud backup-dr backups restore disk` | `--type=TYPE` | OPTIONAL FLAGS | URL of the disk type describing which disk type to use to restore the disk. |
+| `gcloud backup-dr backups restore disk` | `--use-project-service-account` | OPTIONAL FLAGS | If set, the BackupDR Project Service Agent (P4SA) credentials will be used for the restore operation instead of the Backup Vault Service Account. |
+| `gcloud backup-dr backups restore disk` | `--source-instance-boot-disk` | OPTIONAL FLAGS | Whether to restore the boot disk of the instance. |
+| `gcloud backup-dr backups restore disk` | `--source-instance-disk-device-name=SOURCE_INSTANCE_DISK_DEVICE_NAME` | OPTIONAL FLAGS | The device name of the disk to be restored. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `compute` / `disk` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
+- Corrected from the official docs: the value examples in the `--machine-type` flag descriptions name a fixed project (such as `fake-project`) and fixed numeric IDs in full resource names; this page writes the placeholders `PROJECT_ID` there (Adapted). Replace them with your values.
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
 - Corrected from the official docs (the help text above is verbatim): the `restore disk` help describes `READ_ONLY_MANY` as "attached to multiple instances in RW mode" and `READ_WRITE_MANY` as "attached to multiple instances in RO mode", which is reversed: as the flag description just above says, `READ_ONLY_MANY` grants read-only access to multiple VMs and `READ_WRITE_MANY` grants read-write access to multiple VMs.
-- Corrected from the official docs (runnable form only; the help text above is verbatim): the restore examples end with `--<target-properties>`, which is not a flag, and omit flags the SYNOPSIS and REQUIRED FLAGS mark as required; the runnable forms pass `--name`, `--target-project` and `--target-zone` (compute) or `--target-zone` (disk; `--target-region` is the mutually exclusive alternative) with example values.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the restore examples end with `--<target-properties>`, which is not a flag, and omit flags the SYNOPSIS and REQUIRED FLAGS mark as required; the runnable forms pass `--name`, `--target-project` and `--target-zone` (compute) or `--target-zone` (disk; `--target-region` is the mutually exclusive alternative) with example values.
+- Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/backup-dr/backups/restore (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
