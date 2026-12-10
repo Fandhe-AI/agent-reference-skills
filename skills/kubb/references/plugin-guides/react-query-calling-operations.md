@@ -1,52 +1,47 @@
 # plugin-react-query: Calling operations
 
-`@kubb/plugin-react-query` は operation ごとに型付き TanStack Query フックを生成できる。`GET` は `useGetPetById` のような query フック、`POST` / `PUT` / `PATCH` / `DELETE` は `useDeletePet` のような mutation フック。各フックは `@kubb/plugin-fetch` / `@kubb/plugin-axios` / `@kubb/plugin-client` のクライアント関数を呼ぶ。
+`@kubb/plugin-react-query` が生成する TanStack Query の factory とフックを React で使う。query・mutation・infinite・suspense。各フックは `@kubb/plugin-fetch` / `@kubb/plugin-axios` / `@kubb/plugin-ky` / `@kubb/plugin-client` のクライアント関数を呼ぶ。
 
 ## Signature / Usage
 
-### Queries
+### What each plugin generates
 
-query フックは operation のグループ化リクエスト設定（`path` / `query` / `headers` のうち宣言されたもの）を第 1 引数に取り、TanStack の `UseQueryResult` を返す:
+Each hook and its helpers live in a file named after the hook, such as `src/gen/hooks/useGetPetById.ts`.
+
+| Operation                                   | Exports                                                                                             |
+| ------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| Query (`GET`, `QUERY`)                      | `getPetByIdQueryKey`, `getPetByIdQueryOptions`, plus `useGetPetById` with `hooks`                   |
+| Mutation (`POST`, `PUT`, `PATCH`, `DELETE`) | `updatePetMutationKey`, `updatePetMutationOptions`, plus `useUpdatePet` with `hooks`                |
+| Infinite, with `infinite` and `hooks`       | `findPetsByTagsInfiniteQueryKey`, `findPetsByTagsInfiniteQueryOptions`, `useFindPetsByTagsInfinite` |
+| Suspense, with `suspense` and `hooks`       | `useGetPetByIdSuspense`, plus `useFindPetsByTagsSuspenseInfinite` with `infinite`                   |
+| Server-Sent Events or JSON Lines            | Nothing. Call the client function directly.                                                         |
+
+### Call a hook
+
+The examples set `hooks: true`, and [`integerType: 'number'`](https://kubb.dev/extensions/kubb-labs/adapter-oas/options#integertype) on the adapter so `petId` is a `number`. Path keys keep their spec names unless you set [`pathParamsCasing`](https://kubb.dev/extensions/kubb-labs/adapter-oas/options#pathparamscasing).
+
+**Query**
+
+The first argument takes the request groups: `path`, `query`, `headers`. The second takes TanStack Query options in `query`, with `query.client` for the `QueryClient`, and request config such as `baseURL` or `signal` in `client`.
 
 ```typescript
 import { useGetPetById } from './gen/hooks/useGetPetById'
 
-const { data, error, isLoading } = useGetPetById({ path: { petId: 1 } })
-```
-
-第 2 引数は 2 つの任意グループ。`query` は任意の TanStack Query オプション、`query.client` は使う `QueryClient`。トップレベルの `client` はこの呼び出し用のリクエスト設定（`baseURL` / `signal` 等）:
-
-```typescript
-useGetPetById(
+const { data, error, isLoading } = useGetPetById(
   { path: { petId: 1 } },
-  {
-    query: { staleTime: 60_000 },
-    client: { baseURL: 'https://api.example.com/v1' },
-  },
+  { query: { staleTime: 60_000 }, client: { baseURL: 'https://api.example.com/v1' } },
 )
 ```
 
-### Factories
+**Mutation**
 
-query operation は `queryOptions` ファクトリと `queryKey` ヘルパーも export する。フック外での prefetch / invalidate に使う。キーは operation URL と path パラメーターに、あれば query / body の値が続く:
+A mutation hook takes only the options object, with `mutation` and `client`. Pass the request groups to `mutate` or `mutateAsync`.
 
 ```typescript
 import { useQueryClient } from '@tanstack/react-query'
-import { getPetByIdQueryKey, getPetByIdQueryOptions } from './gen/hooks/useGetPetById'
-
-const queryClient = useQueryClient()
-
-await queryClient.prefetchQuery(getPetByIdQueryOptions({ path: { petId: 1 } }))
-queryClient.invalidateQueries({ queryKey: getPetByIdQueryKey({ path: { petId: 1 } }) })
-```
-
-### Mutations
-
-mutation フックはオプションオブジェクトのみを取る。グループ化リクエスト設定が mutation variable なので `mutate` / `mutateAsync` に渡す。各 mutation は `mutationOptions` ファクトリと `mutationKey` ヘルパーも export する:
-
-```typescript
 import { useDeletePet } from './gen/hooks/useDeletePet'
 
+const queryClient = useQueryClient()
 const { mutate } = useDeletePet({
   mutation: { onSuccess: () => queryClient.invalidateQueries() },
 })
@@ -54,49 +49,26 @@ const { mutate } = useDeletePet({
 mutate({ path: { petId: 1 } })
 ```
 
-### Customize cache keys
+**Infinite**
 
-プラグインの `queryKey` で生成キーを変える。文字列エントリはソースコードとして出力されるため、文字列リテラルには `JSON.stringify` を使う:
-
-```typescript
-import { pluginReactQuery } from '@kubb/plugin-react-query'
-
-pluginReactQuery({
-  queryKey: ({ node }) => [JSON.stringify(node.operationId)],
-})
-```
-
-### Load more pages
-
-operation が宣言する query parameter・初期値・次カーソルの response path で `infinite` を設定する。`hooks: true` が必要で、`queryParam` を宣言する operation にのみ適用される:
+Only operations that declare `infinite.queryParam` get an infinite hook. [Infinite queries](https://kubb.dev/extensions/kubb-labs/plugin-react-query/guides/infinite-queries) covers `nextParam` and `initialPageParam`.
 
 ```typescript
 pluginReactQuery({
   hooks: true,
-  infinite: {
-    queryParam: 'page',
-    initialPageParam: 0,
-    nextParam: 'pagination.next.cursor',
-  },
+  infinite: { queryParam: 'page', initialPageParam: 0, nextParam: 'pagination.next.cursor' },
 })
 ```
 
 ```typescript
-import { useInfiniteQuery } from '@tanstack/react-query'
-import { findPetsByTagsInfiniteQueryOptions } from './gen/hooks/useFindPetsByTagsInfinite'
+import { useFindPetsByTagsInfinite } from './gen/hooks/useFindPetsByTagsInfinite'
 
-const { data, fetchNextPage, hasNextPage } = useInfiniteQuery(
-  findPetsByTagsInfiniteQueryOptions({ query: { tags: ['dog'] } }),
-)
+const { data, fetchNextPage, hasNextPage } = useFindPetsByTagsInfinite({ query: { tags: ['dog'] } })
 ```
 
-### Use suspense
+**Suspense**
 
-`suspense: {}` と `hooks: true` で、通常フックと並んで suspense フックを生成する:
-
-```typescript
-pluginReactQuery({ hooks: true, suspense: {} })
-```
+Set `suspense: {}` next to `hooks: true`. A suspense hook takes the query hook's arguments.
 
 ```typescript
 import { useGetPetByIdSuspense } from './gen/hooks/useGetPetByIdSuspense'
@@ -104,59 +76,39 @@ import { useGetPetByIdSuspense } from './gen/hooks/useGetPetByIdSuspense'
 const { data } = useGetPetByIdSuspense({ path: { petId: 1 } })
 ```
 
-### Share hook options
+### Prefetch and invalidate
 
-[`customOptions`](https://kubb.dev/extensions/kubb-labs/plugin-react-query/options#customoptions) で、全生成フックから 1 つの options 関数を呼ぶ:
-
-```typescript
-pluginReactQuery({
-  hooks: true,
-  customOptions: {
-    importPath: './useCustomHookOptions',
-    name: 'useCustomHookOptions',
-  },
-})
-```
-
-関数は `importPath`（生成フックフォルダー基準。ここでは `src/gen/hooks/useCustomHookOptions.ts`）に作る。各フックは `{ hookName, operationId }` を渡す。生成 barrel は `HookOptions` を re-export する:
+The factories work without `hooks`, so you can prefetch or invalidate outside a component:
 
 ```typescript
-import type { HookOptions } from './HookOptions'
+import { getPetByIdQueryKey, getPetByIdQueryOptions } from './gen/hooks/useGetPetById'
+import { queryClient } from './queryClient' // the QueryClient you pass to QueryClientProvider
 
-export function useCustomHookOptions(
-  { hookName }: { hookName: keyof HookOptions; operationId: string },
-) {
-  if (hookName === 'useGetPetById') {
-    return { staleTime: 60_000 } satisfies HookOptions['useGetPetById']
-  }
-  return {}
-}
+await queryClient.prefetchQuery(getPetByIdQueryOptions({ path: { petId: 1 } }))
+queryClient.invalidateQueries({ queryKey: getPetByIdQueryKey({ path: { petId: 1 } }) })
 ```
 
-## Options / Props
+[TanStack Query keys](https://kubb.dev/extensions/kubb-labs/plugin-react-query/guides/query-keys) shows the default keys, which [`queryKey`](https://kubb.dev/extensions/kubb-labs/plugin-react-query/options#querykey) and [`mutationKey`](https://kubb.dev/extensions/kubb-labs/plugin-react-query/options#mutationkey) change. To share options across hooks, set [`customOptions`](https://kubb.dev/extensions/kubb-labs/plugin-react-query/options#customoptions).
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `hooks` | `boolean` | `true` で `use*` フックを生成（既定は factory ヘルパー `queryOptions` / `mutationOptions` / `queryKey` / `mutationKey` のみ） |
-| `queryKey` | `({ node }) => Array` | 生成 query key のカスタマイズ |
-| `infinite` | `{ queryParam, initialPageParam, nextParam }` | infinite query の設定（`hooks: true` 必須） |
-| `suspense` | `{}` | suspense フック生成（`hooks: true` 必須、TanStack Query v5 以上） |
-| `customOptions` | `{ importPath, name }` | 全フック共通の options 関数 |
+### Handle errors
+
+Each hook calls the client with `throwOnError: true`, so a failed request sets TanStack Query's `error`, typed from the spec's error responses.
+
+Next, set the base URL, auth, and interceptors on your client plugin: [plugin-fetch](https://kubb.dev/extensions/kubb-labs/plugin-fetch), [plugin-axios](https://kubb.dev/extensions/kubb-labs/plugin-axios), [plugin-ky](https://kubb.dev/extensions/kubb-labs/plugin-ky), or your own module with [plugin-client](https://kubb.dev/extensions/kubb-labs/plugin-client/guides/write-your-client).
 
 ## Notes
 
-- 既定ではフックは生成されず factory ヘルパーのみ。`use*` フックが必要なら `hooks: true`（原文 IMPORTANT）
-- 各生成フックは client 関数を `throwOnError: true` で呼ぶ。失敗は TanStack Query の `error` に入り、型は spec のエラーレスポンスから付く。base URL・認証・interceptor・serialization・検証は client プラグイン側で設定する（plugin-client の場合は自前 client モジュール）
-- `queryKey` の例は全呼び出しに同一キー（例 `['getUserByName']`）を与える。path / query の値で取得データが変わる場合はキーに加える（原文 WARNING）
-- `nextParam` はドット記法またはキー配列。API のレスポンスに合わせて変え、`initialPageParam` は query パラメーターと同じ型にする。`getNextPageParam` / `nextParam` / `cursorParam` がなければ、空配列を返すまでページ番号を増やす
-- フック単位の query オプションは共有 options を上書きする
-- 例は adapter に `integerType: 'number'` を設定しているため `int64` の `petId` は `number`（既定では `bigint` で `1n` を渡す）
-- Migration (5.5 → 5.10): 例の `petId` が `1n` から `1` に変わったのは docs 側の前提変更（`integerType: 'number'`）で、API の変更ではない
-- Source: https://kubb.dev/extensions/kubb-labs/plugin-react-query/guides/calling-operations （`@kubb/plugin-react-query@5.10.1`、取得日 2026-11-14）
+- `hooks: true` を付けないと `use*` フックは生成されず、factory（`QueryKey` / `QueryOptions` / `MutationKey` / `MutationOptions`）のみ。上の exports 表のとおり
+- Migration (5.5 → 5.10): the `petId` examples changed from `1n` to `1` because the docs set `integerType: 'number'` on the adapter, not because of an API change
+- Migration (5.10 → 5.14): generated query hooks no longer write `queryKey` onto the TanStack Query result themselves (5.13.4 CHANGELOG, a `Maximum update depth exceeded` loop on `@tanstack/react-query` 5.107 and later); the 5.14.10 package source returns the key through a `withQueryKey(queryResult, queryKey)` helper. The types of `query`, `mutation` and `infinite` are named `QueryConfig`, `MutationConfig` and `InfiniteConfig` (5.14.7 CHANGELOG); the deprecated `Transformer` type is now `KeyTransformer` (5.14.0 / 5.12.0 CHANGELOG)
+- Distinction: this page covers the React hooks of `@kubb/plugin-react-query`; TanStack Query itself is the `tanstack-query` skill
+- Source: https://kubb.dev/extensions/kubb-labs/plugin-react-query/guides/calling-operations （`@kubb/plugin-react-query@5.14.10`、kubb-labs/plugins タグ `@kubb/plugin-react-query@5.14.10`、取得日 2026-12-10）
 
 ## Related
 
 - [plugin-react-query](../plugins/plugin-react-query.md)
+- [react-query-infinite-queries](./react-query-infinite-queries.md)
+- [react-query-query-keys](./react-query-query-keys.md)
 - [vue-query-calling-operations](./vue-query-calling-operations.md)
 - [swr-calling-operations](./swr-calling-operations.md)
 - [fetch-calling-operations](./fetch-calling-operations.md)

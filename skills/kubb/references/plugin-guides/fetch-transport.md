@@ -1,74 +1,49 @@
 # plugin-fetch: Transport
 
-実行時に transport を設定して、ネットワーク送信を置き換える。クライアントは引き続き URL 構築・パラメーター serialize・認証解決・結果処理を行う。transport は関数。リクエストヘッダーやレスポンスログには interceptor を使う。
+生成された Fetch クライアントのネットワーク送信を、別の HTTP ライブラリまたは自前の関数に置き換える。クライアントは引き続き URL 構築・パラメーター serialize・認証解決・`client.interceptors` の実行・結果のデコードを行う。
 
 ## Signature / Usage
 
-`@kubb/plugin-fetch` は transport を、解決済みリクエストを受け取り web `Response` を返す関数として型付けする:
+### Write a transport function
+
+A transport gets the resolved request and returns a web `Response` with its body unread:
 
 ```typescript
 type Transport = (request: ResolvedRequest) => Promise<Response | TransportResult>
 
 type ResolvedRequest = {
-  url: string
+  url: string // built, with the query
   method: string
-  headers: Record<string, string>
-  body?: RequestBody
+  headers: Record<string, string> // auth headers included
+  body?: RequestBody // already encoded
   signal?: AbortSignal
   credentials?: RequestCredentials
-  options?: NativeOptions
-  // Set when the call streams the response. Do not buffer the body.
-  stream?: boolean
+  options?: NativeOptions // RequestInit plus Next.js's `next`
+  stream?: boolean // the call streams the response, so do not buffer the body
+  retry?: boolean // the client retries this call, so turn off the library's own retry
 }
 
-type TransportResult = {
-  webResponse: Response
-  request: Request
-  response: Response
-}
+type TransportResult = { webResponse: Response; request: Request; response: Response }
 ```
 
-`ResolvedRequest` は URL 構築済み・query と body エンコード済み・auth ヘッダー設定済み。ボディを未読のまま `Response` を返す。results と errors に native の `request` / `response` を設定するには `TransportResult` を返す。
+Return a `TransportResult` to set the native `request` and `response` that results and errors carry. See [Results from a plain `Response`](#results-from-a-plain-response).
 
 ### Send with another library
 
-[ky](https://github.com/sindresorhus/ky) のように `Response` を返すライブラリは送信だけを担えばよい。`toRequestInit(request)` が `fetch` と ky の受け取る `RequestInit` を返す:
+For Ky with its retries and hooks, use [`@kubb/plugin-ky`](https://kubb.dev/extensions/kubb-labs/plugin-ky) instead. A library that returns a `Response`, such as [ky](https://github.com/sindresorhus/ky), needs only the send. `toRequestInit(request)` gives the `RequestInit` that `fetch` and ky take:
 
 ```typescript
 import ky from 'ky'
 import { client, toRequestInit } from './gen/.kubb/client'
 
 client.setConfig({
-  // The client splits success from error itself, so ky must not throw or retry on an error status. ky's `timeout`
-  // (10 seconds by default) only waits for the response headers and never ends a started body or stream. Turn it
-  // off and bound the whole call with `signal: AbortSignal.timeout(ms)`.
   transport: (request) => ky(request.url, { ...toRequestInit(request), throwHttpErrors: false, retry: 0, timeout: false }),
 })
 ```
 
-ライブラリはボディを未読で返す必要がある。このとき `result.request` は解決済みリクエストから組み立てた、ボディなしの `Request`（ライブラリが独自にボディを保持するため）。相対 URL の場合は解決済みリクエストそのもの。
-
-### Mock the network in tests
-
-テストでは独立クライアントから固定結果を返す:
-
-```typescript
-import { createClient } from './gen/.kubb/client'
-import { getPetById } from './gen/clients/getPetById'
-
-const testClient = createClient({
-  transport: async () => Response.json({ id: 1, name: 'Fluffy' }),
-})
-
-const { data } = await getPetById({ path: { petId: 1 }, client: testClient })
-//      ^ { id: 1, name: 'Fluffy' }
-```
-
-独立クライアントは operation 単位、またはクエリ系プラグインに渡せる。
-
 ### Wrap the default transport
 
-生成クライアントは `defaultTransport`（transport 未設定時に使う `fetch` ベースの送信）を export する。これをラップすれば、組み込みのリクエスト / レスポンス処理を保ったままトレース・計測・ヘッダー付与ができる:
+`defaultTransport` is the `fetch` send the client uses when no transport is set. Wrap it to add tracing, timing, or headers:
 
 ```typescript
 import { client, defaultTransport } from './gen/.kubb/client'
@@ -78,14 +53,53 @@ client.setConfig({
 })
 ```
 
+### Mock the network in tests
+
+Return a fixed `Response` from a separate client, and pass it to the call or to a query plugin:
+
+```typescript
+import { createClient } from './gen/.kubb/client'
+import { getPetById } from './gen/clients/getPetById'
+
+const testClient = createClient({ transport: async () => Response.json({ id: 1, name: 'Fluffy' }) })
+
+const { data } = await getPetById({ path: { petId: 1 }, client: testClient })
+//      ^ { id: 1, name: 'Fluffy' }
+```
+
+### Where to set it
+
+| Scope             | How                               |
+| ----------------- | --------------------------------- |
+| Every call        | `client.setConfig({ transport })` |
+| A separate client | `createClient({ transport })`     |
+| One call          | `transport` on the call           |
+
+A client from `createClient()` copies the shared `transport` at creation, so a later `client.setConfig({ transport })` does not reach it. Without a `transport`, it sends with the global `fetch`.
+
+### Less common cases
+
+#### Results from a plain `Response`
+
+When a transport returns a plain `Response`, results and errors carry it as `response`. Their `request` is a `Request` built from the resolved request without its body. When `Request` cannot parse the URL, such as a relative URL in Node.js, `request` is the resolved request itself. Return a `TransportResult` to set both.
+
+#### Why ky needs these settings
+
+When you [send with ky](#send-with-another-library), or another library that returns a `Response`:
+
+- The client splits success from error itself, so the library must leave an error status alone.
+- ky's `timeout` only waits for the response headers and never ends a started body or stream, so only a `signal` bounds the whole call.
+
 ## Notes
 
-- core は URL 構築・query / body の serialize・auth ヘッダー設定済みの `ResolvedRequest` を渡す。transport が web `Response` を返し、core がボディをデコードする。response interceptor は `DecodedResponse` を受け取る
-- 設定場所: 共有は `client.setConfig({ transport })`、独立インスタンスは `createClient({ transport })`、1 呼び出しだけの上書きは operation に `transport` を渡す
-- plugin-axios では transport は axios instance を `createAxiosTransport` でラップしたもの（別ページ参照）
-- 例は adapter に [`integerType: 'number'`](https://kubb.dev/extensions/kubb-labs/adapter-oas/options#integertype) を設定しており、`petId` のような `int64` の id は `number` になる。既定では `bigint` で、呼び出しには `1n` を渡す
+- plugin-axios では transport は axios instance を `createAxiosTransport` でラップしたもの（axios-transport を参照）
+- Ky は [`@kubb/plugin-ky`](https://kubb.dev/extensions/kubb-labs/plugin-ky)（retry と hook 付き）を使う。このスキルの `plugins/` に plugin-ky のページは無い（公式が追加した新しいプラグインで、本スキルは未収録）
 - Migration (5.x → 6.0): a transport now returns a web `Response`, or `{ webResponse, request, response }` to also set the native objects (built with `toRequestInit(request)`), instead of the former `TransportResult` with `data` / `status` / `statusText` / `headers`; `ResolvedRequest.responseType` is replaced by `stream`; the former `Transport` mock that returned `{ data, status, ... }` becomes `async () => Response.json({ id: 1 })` (6.0.0 CHANGELOG and migrate-to-v6)
-- Source: https://kubb.dev/extensions/kubb-labs/plugin-fetch/guides/transport （`@kubb/plugin-fetch@6.0.1`、取得日 2026-11-14）
+- Docs change (6.0.1 → 6.8.4): `ResolvedRequest` gained `retry?: boolean` (the client retries the call, so turn off the library's own retry); the page now has a Where to set it table, a note that a client from `createClient()` copies the shared `transport` at creation, and a Less common cases section; the example mock no longer states that `int64` ids are `bigint` by default (the `integerType: 'number'` sentence was dropped upstream)
+- `ResolvedRequest`, `TransportResult` and `Transport` match `@kubb/plugin-client@6.7.11` `templates/types.ts` (the real `TransportResult` is generic over `TRequest` / `TResponse`, defaulting to the native request and response; the page's `Request` / `Response` are the fetch client's defaults)
+- 6.8.0 added `createFetch`, `createAxios` and `createKy` to the generated `.kubb/client.ts`: each returns a client that starts from `.kubb/config.ts` and takes nothing from the shared `client`, while `createClient` copies the shared config (6.8.0 CHANGELOG)
+- 原文 NOTE: The library must not throw or retry on an error status, and must return the body unread. Turn off ky's `timeout` and bound the call with `signal: AbortSignal.timeout(ms)`. See [Why ky needs these settings](#why-ky-needs-these-settings).
+- Source: https://kubb.dev/extensions/kubb-labs/plugin-fetch/guides/transport （`@kubb/plugin-fetch@6.8.4`、kubb-labs/plugins タグ `@kubb/plugin-fetch@6.8.4`、取得日 2026-12-10）
 
 ## Related
 

@@ -1,14 +1,12 @@
 # plugin-zod: Customization
 
-生成される schema をカスタマイズする。inferred 型に prefix を付ける、Zod validator を変える、カスタムのリクエスト型をエンコードする。
+生成される schema をカスタマイズする。inferred 型に prefix を付ける、Zod validator を変える、メタデータを削除する、カスタムのリクエスト型をエンコードする。
 
 ## Signature / Usage
 
-[Zod plugin の設定例](https://kubb.dev/extensions/kubb-labs/plugin-zod#example)から始め、その `pluginZod()` に以下を適用する。
-
 ### Prefix inferred types
 
-`inferred` を有効にし `resolver.schema.typeName` を上書きする:
+Turn on `inferred` and override `resolver.schema.typeName`. The callback receives the schema name, such as `Pet`, and returns the type name.
 
 ```typescript
 import { pluginZod } from '@kubb/plugin-zod'
@@ -25,13 +23,27 @@ pluginZod({
 })
 ```
 
-型は `ApiPet` になり、schema 定数は `petSchema` のまま。コールバックは casing 済みの型名を受け取るため追加の casing ヘルパーは不要。
+Before:
+
+```typescript
+export type PetSchemaType = z.infer<typeof petSchema>
+```
+
+After:
+
+```typescript
+export type ApiPet = z.infer<typeof petSchema>
+```
+
+The schema constant stays `petSchema`.
 
 ### Use numbers for int64 fields
 
-`bigint` printer handler を置き換えて `int64` を `z.int()` で検証する:
+Replace the `bigint` printer handler to validate `int64` fields with `z.int()`.
 
 ```typescript
+import { pluginZod } from '@kubb/plugin-zod'
+
 pluginZod({
   printer: {
     nodes: {
@@ -43,12 +55,46 @@ pluginZod({
 })
 ```
 
+Before:
+
+```typescript
+id: z.coerce.bigint().pipe(z.int64()),
+```
+
+After:
+
+```typescript
+id: z.int(),
+```
+
+To change `int64` fields for every plugin, set the adapter's [`integerType`](https://kubb.dev/extensions/kubb-labs/adapter-oas/options#integertype) instead.
+
+### Remove descriptions
+
+A schema's `title`, `description`, `deprecated` and `examples` print as JSDoc by default, which editors show on hover and which adds nothing at runtime. Set the [`meta`](https://kubb.dev/extensions/kubb-labs/plugin-zod/options#meta) option to also add them as Zod metadata, which `schema.description` and `z.toJSONSchema()` read, or to drop them:
+
+```typescript
+pluginZod({
+  // JSDoc for editors and Zod metadata at runtime.
+  meta: ['jsdoc', 'schema'],
+  // Or only the description at runtime: meta: { description: ['jsdoc', 'schema'] }
+  // Or drop all metadata: meta: false
+})
+```
+
+A `$ref` adds only the metadata set beside it at runtime, such as `owner: ownerSchema.describe('The pet owner')`. The referenced schema's own title and description stay on that schema and are not copied to every place that uses it. Its JSDoc still describes the referenced schema, so editors show it on hover.
+
 ### Encode custom types
 
-方向を認識する printer が、レスポンス値をデコードしリクエスト値をエンコードする。ISO 時刻文字列を `Temporal.PlainTime` に変換する例:
+A printer handler that reads `this.options.direction` decodes response values and encodes request values. This example converts ISO time strings to `Temporal.PlainTime`.
+
+#### Write a direction-aware handler
+
+Return one expression for `'encode'` (request bodies and parameters) and another for `'decode'` (responses). Set `inferred: 'codec'` so the client types follow the conversion, and set the client `validator` so the client runs it. Without request validation, the client sends the `Temporal.PlainTime` unencoded.
 
 ```typescript
 import { pluginZod, type PrinterZodNodes } from '@kubb/plugin-zod'
+import { pluginFetch } from '@kubb/plugin-fetch'
 
 const nodes: PrinterZodNodes = {
   time() {
@@ -59,12 +105,20 @@ const nodes: PrinterZodNodes = {
 }
 
 pluginZod({ inferred: 'codec', printer: { nodes } })
+pluginFetch({ validator: { request: 'zod', params: 'zod', response: 'zod' } })
 ```
 
-generator は `$ref` を介する場合も含め、レスポンス用と入力用の別 schema を出力する:
+The formats `time`, `date`, and `date-time` use the `time`, `date`, and `datetime` handlers.
+
+Type the handlers as `PrinterZodNodes`, because the inline `printer.nodes` type also covers Zod Mini, which has no `direction`.
+
+#### Check the generated schemas
+
+Kubb writes a response schema and an input schema, `$ref` targets included:
+
+`src/gen/zod/slotSchema.ts`:
 
 ```typescript
-// src/gen/zod/slotSchema.ts
 export const slotSchema = z.object({
   startsAt: z.iso.time().transform((value) => Temporal.PlainTime.from(value)),
 })
@@ -74,9 +128,15 @@ export const slotInputSchema = z.object({
 })
 ```
 
+#### Provide Temporal
+
+Use a runtime that provides `Temporal`, or add its polyfill through a generated import or banner.
+
+For built-in `Date` conversion, set `dateType: 'date'` on the adapter instead.
+
 ### Import a custom codec
 
-printer node を上書きし、`this.import` でパッケージ import を登録する。例: `int64` に自パッケージの `myCodec.uint64()` を使う:
+Override a printer handler and register its import with `this.import`. This example uses `myCodec.uint64()` from your package for `int64` fields:
 
 ```typescript
 import { ast } from 'kubb/kit'
@@ -97,58 +157,32 @@ pluginZod({
 })
 ```
 
-## Options / Props
+`src/gen/zod/petSchema.ts`:
 
-`@kubb/plugin-zod` は OpenAPI の型 / format を Zod v4 に次のとおり対応付ける:
+```typescript
+// excerpt
+import { myCodec } from 'my-codec/zod'
 
-| OpenAPI type and format | Zod | Zod Mini | Notes |
-| --- | --- | --- | --- |
-| `integer` | `z.int()` | `z.int()` | `coercion.numbers` 有効時は `z.coerce.number().int()` |
-| `integer`, `format: int32` | `z.int32()` | `z.int32()` | 32-bit signed integer |
-| `integer`, `format: uint32` | `z.uint32()` | `z.uint32()` | 32-bit unsigned integer |
-| `integer`, `format: int64` | `z.coerce.bigint()` | `z.coerce.bigint()` | 64-bit integer。JSON は number を持つため常に coerce |
-| `string`, `format: base64` | `z.base64()` | `z.base64()` | Base64 string validation |
-| `string`, `format: byte` / `binary` | `z.instanceof(Blob)` | `z.instanceof(Blob)` | Binary payload |
-| `string`, `format: base64url` | `z.base64url()` | `z.base64url()` | URL-safe base64 string validation |
-| `string`, `contentEncoding: base64` / `base64url` | `z.base64()` / `z.base64url()` | `z.base64()` / `z.base64url()` | format と同じチェック。他のエンコーディングは `z.string()` のまま |
-| `string`, JSON `contentMediaType` with `contentSchema` | `z.string().refine(...)` | `z.string().check(z.refine(...))` | 文字列は content schema を満たす JSON としてパースできる必要がある。型は string のまま |
-| `string`, `format: jwt` | `z.jwt()` | `z.jwt()` | JSON Web Token format |
-| `string`, `format: ulid` | `z.ulid()` | `z.ulid()` | ULID format |
-| `string`, `format: iban` | `z.iban()` | `z.iban()` | International Bank Account Number |
-| `string`, `format: duration` | `z.iso.duration()` | `z.iso.duration()` | ISO 8601 duration format |
-| `string`, `format: uuid` | `z.uuid()` (or `z.guid()`) | `z.uuid()` (or `z.guid()`) | `guidType` で設定 |
-| `string`, `format: email` | `z.email()` | `z.email()` | Email format |
-| `string`, `format: uri` / `url` | `z.url()` | `z.url()` | URL format |
-| `string`, `format: ipv4` / `ipv6` | `z.ipv4()` / `z.ipv6()` | `z.ipv4()` / `z.ipv6()` | IP address format |
-| `string`, `format: date` | `z.iso.date()` | `z.iso.date()` | ISO 8601 date |
-| `string`, `format: date-time` | `z.iso.datetime()` | `z.string()` | ISO 8601 date-time |
-| `string`, `format: time` | `z.iso.time()` | `z.iso.time()` | ISO 8601 time |
-| `object`, `additionalProperties: <schema>` | `z.record(z.string(), schema)` | `z.record(z.string(), schema)` | 固定プロパティなしの辞書 |
-| `object`, `additionalProperties: true` | `z.looseObject(shape)` | `z.looseObject(shape)` | 余分なキーを許す open / passthrough object |
-| `object`, `propertyNames: <schema>` | `z.record(keySchema, schema)` | `z.record(keySchema, schema)` | キー schema（pattern / format 等）を検証する動的 map |
-| `object`, `propertyNames: <enum>` | `z.partialRecord(enumSchema, schema)` | `z.partialRecord(enumSchema, schema)` | enum キーは欠落可 |
+export const petSchema = z.object({
+  id: myCodec.uint64(),
+})
+```
 
-次のキーワードは、どちらの API でも `z.refine` チェックとして出力される:
+Leave `root` unset on `createImport` to keep the package specifier. With `root` set, Kubb rewrites it as a relative file path.
 
-- `if` / `then` / `else`、`dependentRequired`、`dependentSchemas` は、パース前の入力を `z.pipe(z.unknown().check(...), schema)` で検証する
-- `contains` と `minContains` / `maxContains` は、配列の一致要素数を数える
-- `properties` も宣言する object 上の `propertyNames` は、入力の全キーを検証する（辞書は `z.record(keySchema, schema)` のまま）
+For the handler context and how overrides compose with macros, see the [printer guide](https://kubb.dev/docs/5.x/how-to/customize#printers).
 
 ## Notes
 
-- `integer` handler は `int32` フィールドを別に制御する。全プラグイン横断で整数表現を変えるには adapter の [`integerType`](https://kubb.dev/extensions/kubb-labs/adapter-oas/options#integertype) を使う
-- description の削除は plugin-ts ページの description 削除 macro を `pluginZod({ macros: [dropDescriptions] })` で使う。schema 自身の `.describe()` 呼び出しが消える。described なコンポーネントへの `$ref` は `addPetBodySchema = petSchema.describe('A pet')` やプロパティ `owner: ownerSchema.describe('An owner')` のように `.describe()` が残る（macro は `$ref` の指す schema を visit しないため）
-- `Temporal` を提供する runtime を使うか、生成 import や banner で polyfill を追加する。OpenAPI の format に合わせる（`time` / `date` / `date-time` は `time` / `date` / `datetime` handler）
-- 原文 IMPORTANT: client 型がこれらの変換に従うよう `inferred: 'codec'` を使う。`inferred: true` では request 型は `Temporal.PlainTime` ではなくエンコード後の文字列になる。`pluginTs` の型は wire format を表す
-- 組み込みの日付変換は adapter に `dateType: 'date'` を設定する。生成レスポンス schema は ISO datetime を `Date` に変換し、リクエスト schema は `toISOString()` で戻す。`mini: true` では両方とも変換なしの素の `z.date()` を出力する
-- カスタム codec の import では `root` を未設定のままにするとパッケージ specifier が保たれる。`root` を設定すると相対ファイルパスに書き換わる。生成ファイルは `my-codec/zod` から `myCodec` を import する
-- OpenAPI 3.1 の `propertyNames` は辞書キーを検証する。open なキー schema は `z.record(keySchema, valueSchema)`（regex / UUID / 長さ制約を含む）、enum・literal・enum の union のような closed なキーは `z.partialRecord` を使い、存在するキーだけ検証する。推論型は `Partial<Record<Keys, Value>>`
-- `patternProperties` はキーの regex パターンを alternation にまとめ `z.record(z.string().regex(...), valueSchema)` を出力する。Zod Mini はキー schema に `z.string().check(z.regex(...))` を使う
-- 固定プロパティなしの `additionalProperties` schema は辞書を、固定プロパティがあれば宣言形を保つため `.catchall(valueSchema)` を生成する。`additionalProperties: true` は `z.looseObject(shape)`
-- Source: https://kubb.dev/extensions/kubb-labs/plugin-zod/guides/customization （`@kubb/plugin-zod@5.9.1`、取得日 2026-11-14）
-- Migration (5.11 → 5.20): `integer` / `format: int64` prints `z.coerce.bigint()` (was `z.bigint()`); `format: byte` prints `z.instanceof(Blob)` (was `z.base64()`); the Encode custom types example uses `inferred: 'codec'` (was `inferred: true`)
+- Migration (5.11 → 5.20): `integer` / `format: int64` printed `z.coerce.bigint()` (was `z.bigint()`); the Encode custom types example uses `inferred: 'codec'` (was `inferred: true`)
+- Migration (5.9 → 5.14): the new `meta` option chooses where a schema's `title`, `description`, `deprecated` and `examples` print (`'jsdoc'` by default, `'schema'` for Zod metadata, both, or `false`). The default prints them once as JSDoc, so generated schemas no longer carry a description at runtime: `schema.description`, `z.toJSONSchema()` and the tool input schemas of `@kubb/plugin-mcp` no longer see it. Set `meta: { description: ['jsdoc', 'schema'] }` or `meta: ['jsdoc', 'schema']` to keep them (5.14.0 CHANGELOG)
+- Removed upstream (5.14.0): earlier docs also listed OpenAPI 3.1 `propertyNames` → `z.record` / `z.partialRecord`, `patternProperties` → `z.record(z.string().regex(...), valueSchema)`, and `additionalProperties` with fixed properties → `.catchall(valueSchema)`. the 5.14.0 docs mention only `propertyNames` on an object that also declares `properties` (zod-format-mappings); the other details are not re-verified against 5.14.0
+- 原文 IMPORTANT: With `inferred: true` instead of `'codec'`, a request type is the encoded string, not `Temporal.PlainTime`. Types from `pluginTs` describe the wire format.
+- Source: https://kubb.dev/extensions/kubb-labs/plugin-zod/guides/customization （`@kubb/plugin-zod@5.14.0`、kubb-labs/plugins タグ `@kubb/plugin-zod@5.14.0`、取得日 2026-12-10）
 
 ## Related
 
 - [plugin-zod](../plugins/plugin-zod.md)
+- [zod-format-mappings](./zod-format-mappings.md)
+- [zod-inferred-types](./zod-inferred-types.md)
 - [ts-customization](./ts-customization.md)

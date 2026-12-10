@@ -23,12 +23,22 @@
 | plugin-fetch: Interceptors | `client.interceptors.request` / `.response` / `.error` にハンドラーを登録し、呼び出し全体に… | [fetch-interceptors.md](./fetch-interceptors.md) |
 | plugin-fetch: Migrate to v6 | `@kubb/plugin-fetch` 6 の共有クライアント core への移行。再生成・`tsc --noEmit`・template import / media type / stream /… | [fetch-migrate-to-v6.md](./fetch-migrate-to-v6.md) |
 | plugin-fetch: Serialization | 生成クライアントは OpenAPI の `style` / `explode` でパラメーターをエンコードし、content type… | [fetch-serialization.md](./fetch-serialization.md) |
-| plugin-fetch: Server-sent events | `text/event-stream` を返す operation は `RequestResult` ではなく型付きストリームを返す。 | [fetch-server-sent-events.md](./fetch-server-sent-events.md) |
-| plugin-fetch: Transport | 実行時に transport を設定して、ネットワーク送信を置き換える。クライアントは引き続き URL 構築… | [fetch-transport.md](./fetch-transport.md) |
-| plugin-mcp: Server | 型付き tool と HTTP クライアントを備えた MCP サーバーを生成して起動する。 | [mcp-server.md](./mcp-server.md) |
-| plugin-msw: Mock API | 生成された MSW ハンドラーを設定し、テストまたはブラウザー worker に登録する。 | [msw-mock-api.md](./msw-mock-api.md) |
-| plugin-react-query: Calling operations | `@kubb/plugin-react-query` は operation ごとに型付き TanStack Query フックを生成できる。 | [react-query-calling-operations.md](./react-query-calling-operations.md) |
-| plugin-swr: Calling operations | `@kubb/plugin-swr` は operation ごとに型付き SWR フックを生成する。 | [swr-calling-operations.md](./swr-calling-operations.md) |
-| plugin-ts: Customization | 生成される型をカスタマイズする。TypeScript の名前に prefix を付ける、schema 型の出力を変える… | [ts-customization.md](./ts-customization.md) |
-| plugin-vue-query: Calling operations | `@kubb/plugin-vue-query` は operation ごとに型付き TanStack Query composable を生成できる。 | [vue-query-calling-operations.md](./vue-query-calling-operations.md) |
-| plugin-zod: Customization | 生成される schema をカスタマイズする。inferred 型に prefix を付ける、Zod validator を変える… | [zod-customization.md](./zod-customization.md) |
+| plugin-fetch: Server-sent events | 生成された Fetch クライアントで型付き server-sent events と JSON Lines… | [fetch-server-sent-events.md](./fetch-server-sent-events.md) |
+| plugin-fetch: Transport | 生成された Fetch クライアントのネットワーク送信を、別の HTTP ライブラリまたは自前の関数に置き換え… | [fetch-transport.md](./fetch-transport.md) |
+| plugin-mcp: Server | OpenAPI spec から MCP サーバーを生成して起動し、Claude Code や Claude D… | [mcp-server.md](./mcp-server.md) |
+| plugin-msw: Mock API | 型付き MSW ハンドラーを生成し、テストまたはブラウザー worker に登録する。 | [msw-mock-api.md](./msw-mock-api.md) |
+| plugin-react-query: Calling operations | `@kubb/plugin-react-query` が生成する TanStack Query の facto… | [react-query-calling-operations.md](./react-query-calling-operations.md) |
+| plugin-react-query: Infinite queries | ページネーション付きエンドポイントに `useInfiniteQuery` フックを生成し… | [react-query-infinite-queries.md](./react-query-infinite-queries.md) |
+| plugin-react-query: Query keys | 生成された React Query フックが使う query key を示す。 | [react-query-query-keys.md](./react-query-query-keys.md) |
+| plugin-swr: Calling operations | `@kubb/plugin-swr` が生成する `useSWR` / `useSWRMutation` フッ… | [swr-calling-operations.md](./swr-calling-operations.md) |
+| plugin-swr: Keys | 生成された `useSWR` / `useSWRMutation` フックが渡す key を示す。 | [swr-query-keys.md](./swr-query-keys.md) |
+| plugin-ts: Customization | 生成される型をカスタマイズする。 | [ts-customization.md](./ts-customization.md) |
+| plugin-ts: Migrate to v6 | `@kubb/plugin-ts` を v5 から v6 へ上げる。 | [ts-migrate-to-v6.md](./ts-migrate-to-v6.md) |
+| plugin-vue-query: Calling operations | `@kubb/plugin-vue-query` が生成する TanStack Query の factory… | [vue-query-calling-operations.md](./vue-query-calling-operations.md) |
+| plugin-vue-query: Infinite queries | ページネーション付きエンドポイントに `useInfiniteQuery` composable を生成し… | [vue-query-infinite-queries.md](./vue-query-infinite-queries.md) |
+| plugin-vue-query: Query keys | 生成された Vue Query composable が使う query key を示す。 | [vue-query-query-keys.md](./vue-query-query-keys.md) |
+| plugin-zod: Coercion | `coercion` を設定すると、フォームデータやクエリ文字列を Zod が検証する前に… | [zod-coercion.md](./zod-coercion.md) |
+| plugin-zod: Compiled schemas | `compile` を設定すると生成 schema を `z.compile(...)` で包み… | [zod-compiled-schemas.md](./zod-compiled-schemas.md) |
+| plugin-zod: Customization | 生成される schema をカスタマイズする。 | [zod-customization.md](./zod-customization.md) |
+| plugin-zod: Format mappings | OpenAPI の type / format ごとに Kubb が書く Zod v4 の呼び出し（例:… | [zod-format-mappings.md](./zod-format-mappings.md) |
+| plugin-zod: Inferred types | `inferred` を設定すると各 Zod schema の隣に `z.infer` 型（codec では… | [zod-inferred-types.md](./zod-inferred-types.md) |
