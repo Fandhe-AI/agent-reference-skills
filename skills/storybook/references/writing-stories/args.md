@@ -130,6 +130,7 @@ Interactive components often need to be controlled by their containing component
 
 - Args merge across levels: story args override meta args, which override global args.
 - URL query parameters can set initial arg values; values are limited to alphanumeric characters, spaces, underscores, and dashes. Values set this way are not stored in the URL, so they are lost when the page is reloaded and are not included when you share the story's URL.
+  - Source inconsistency: the official page says this, but an `args` query parameter you type into the URL stays in that URL, so reloading or sharing that URL reapplies it. Read the sentence as: arg changes made later (for example in Controls) are not written back to the URL.
 - Svelte CSF: only the `args` of the `Story` component follow state. Storybook reads the `args` of `defineMeta` and `preview.meta` once, so a later change to state passed there does not update the stories. To use state in every story of a file, read it directly in a `template` snippet instead of passing it as an arg.
 - Source: https://storybook.js.org/docs/writing-stories/args (storybookjs/storybook tag v11.0.3, `docs/writing-stories/args.mdx`, retrieved 2026-12-10)
 - Do not mix `useArgs` with React hooks (`useState`, `useEffect`) inside render functions — side effects will bypass Storybook's context.

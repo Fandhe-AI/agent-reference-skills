@@ -236,9 +236,11 @@ export const ExtendedExample = Example.extend({
 
 A more ergonomic way to define tests for your stories. Still experimental (documented in the RFC to gather feedback, https://github.com/storybookjs/storybook/discussions/30119); must be enabled via the `experimentalTestSyntax` feature flag in main config `features`. Svelte CSF stories have no `.test` method; it can still be used in `.stories.ts` files.
 
+Adapted (not in the official docs): the import is `storybook/test` (the `@storybook/test` package was merged into `storybook/test` in Storybook 9).
+
 ```ts filename="Button.stories.js|ts" renderer="common" language="ts"
 // ...from above
-import { expect } from '@storybook/test';
+import { expect } from 'storybook/test';
 
 export const PrimaryDisabled = Primary.extend({ args: { disabled: true } });
 
@@ -273,7 +275,7 @@ Annotations are metadata that configure and control stories. Unless noted, they 
 | `globalTypes` | `{ [globalName: string]: ToolbarType }` | Preview | Defines globals and their toolbar menus |
 | `id` | `string` | Meta | ID used in story URLs; must be statically analyzable. Generally not used; set it to keep URLs the same after renaming a `title` |
 | `includeStories` | `string[] \| RegExp` | Meta | Only matching exports are treated as stories |
-| `initialGlobals` | `{ [globalName: string]: { [key: string]: string } }` | Preview | Starting values for globals such as theme or locale |
+| `initialGlobals` | `{ [globalName: string]: Value }` | Preview | Starting values for globals such as theme or locale |
 | `loaders` | `(context: StoryContext) => { [key: string]: any } \| void` | Preview, Meta, Story | Functions that load data before the story renders. Can be async; results are merged into `context.loaded` |
 | `mount` | renderer-dependent (e.g. `(context: StoryContext) => (ui?: JSX.Element) => Promise<Canvas>`) | Preview, Meta, Story | Replaces the function that the play function gets as `mount`; the `Canvas` it resolves to has Testing Library queries for the story's root element. Most projects do not need it |
 | `name` | `string` | Story | The story's name in the sidebar; made from the export name if not set |
@@ -603,6 +605,8 @@ export const Basic = meta.story({
 
 - Source: https://storybook.js.org/docs/writing-stories/csf/api (storybookjs/storybook tag v11.0.3, `docs/writing-stories/csf/api.mdx`, retrieved 2026-12-10). Replaces the v10 `api/csf-next` page (CSF Next, preview), now stable as CSF 4. This API reference documents CSF 4 only; earlier versions are in the Storybook 10 docs (tag v10.6.7, `docs/api/csf/index.mdx`).
 - Examples above are the React CSF 4 variants of the official snippets (`docs/_snippets/`); the official page shows the same code for Angular, Vue, Web Components, Svelte, and SolidJS where applicable.
+- Corrected from the official docs: the official page types `initialGlobals` as `{ [globalName: string]: { [key: string]: string } }`, which does not accept the page's own `initialGlobals: { theme: 'light' }` example. The type above uses `Value` as for `globals` (depends on the `globalTypes` definition).
+- Adapted from the official docs: the `<Story>.test` snippet imports `expect` from `storybook/test` instead of `@storybook/test`, which was merged into `storybook/test` in Storybook 9 (see `csf-upgrade.md`).
 - `<Story>.test` is experimental and requires the `experimentalTestSyntax` feature flag (see [main config features](../api/main-config/features.md)).
 - The `.storybook/main` config is covered in [main-config](../api/main-config/README.md); `ArgTypes` in [ArgTypes](../api/arg-types.md).
 
