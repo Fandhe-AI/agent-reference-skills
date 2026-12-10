@@ -72,7 +72,7 @@ export class MyVoiceAgent extends VoiceAgent<Env> {
 		const ai = createAI({ binding: this.env.AI });
 
 		const result = streamText({
-			model: ai("@cf/moonshotai/kimi-k2.6"),
+			model: ai("@cf/deepseek-ai/deepseek-v4.1-flash-1017"),
 			system:
 				"You are a helpful voice assistant. Keep responses concise — you are being spoken aloud.",
 			messages: [
@@ -225,6 +225,7 @@ export class MyVoiceAgent extends VoiceAgent<Env> {
 - Third-party providers (`@cloudflare/voice-deepgram`, `@cloudflare/voice-elevenlabs`) are drop-in replacements for `transcriber` / `tts`; keep their API keys as Wrangler secrets read from `this.env`.
 - The `get_current_time` tool is read-only. A tool that changes data should be approval-gated (see the chat-agent sample) rather than run from a voice transcript alone.
 - This is the Cloudflare Agents SDK voice mixin, not the OpenAI Realtime API or the Claude Agent SDK.
+- Model ID: the `streamText` model follows the current official voice page (cloudflare-docs production 9849621, fetched 2026-12-09; previously `@cf/moonshotai/kimi-k2.6`). Check the Workers AI model catalog (cloudflare-ai skill) for availability.
 
 ## Related
 

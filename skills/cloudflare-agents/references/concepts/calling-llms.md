@@ -171,7 +171,8 @@ export class TriageAgent extends Agent<Env> {
 
 ## Related
 
-- [Conversation state and memory](./conversation-state-and-memory.md)
+- [Sessions](./sessions.md)
+- [Context](./context.md)
 - [Long-running agents](./long-running-agents.md)
 - [Scheduler](../runtime/scheduler.md)
 - [Agentic patterns](./agentic-patterns.md)
