@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud scc assets describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`ASSET_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud scc assets describe - describe an asset given its resource name or
@@ -34,21 +36,24 @@ EXAMPLES
     e.g. //storage.googleapis.com/my-bucket:
 
         $ gcloud scc assets describe 123456 \
-            --resource-name="//storage.googleapis.com/my-bucket"
+            --resource-name="//storage.googleapis.com/my-bucket" \
+            --project=PROJECT_ID
 
     Describe an asset under organization 123456, given its Cloud SCC asset id
     5678
 
-        $ gcloud scc assets describe 123456 --asset=5678
+        $ gcloud scc assets describe 123456 --asset=5678 \
+            --project=PROJECT_ID
 
-    Describe an asset under project example-project, given its Cloud SCC asset
-    id 5678
+    Describe an asset under project PROJECT_ID, given its Cloud SCC asset
+    id ASSET_ID
 
-        $ gcloud scc assets describe projects/example-project/assets/5678
+        $ gcloud scc assets describe projects/PROJECT_ID/assets/ASSET_ID
 
     Describe an asset under folder 456, given its Cloud SCC asset id 5678
 
-        $ gcloud scc assets describe folders/456/assets/5678
+        $ gcloud scc assets describe folders/456/assets/5678 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Parent resource - parent organization, folder, or project in the Google
@@ -110,7 +115,8 @@ gcloud scc assets describe projects/example-project \
     --asset=5678
 
 gcloud scc assets describe folders/456 \
-    --asset=5678
+    --asset=5678 \
+    --project=PROJECT_ID
 ```
 
 ### gcloud scc assets get-parent
@@ -287,6 +293,8 @@ NOTES
 
 ### gcloud scc assets group
 
+Adapted (not in the official docs): in this help text, the `group` example names the target project with the `PROJECT_ID` placeholder; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud scc assets group - filter an organization's assets and groups them
@@ -313,7 +321,8 @@ EXAMPLES
     compute instance, service etc):
 
         $ gcloud scc assets group 123456 \
-            --group-by="security_center_properties.resource_type"
+            --group-by="security_center_properties.resource_type" \
+            --project=PROJECT_ID
 
     Group assets under project example-project by their type (e.g. project,
     disk, compute instance, service etc):
@@ -325,28 +334,31 @@ EXAMPLES
     instance, service etc):
 
         $ gcloud scc assets group folders/456 \
-            --group-by="security_center_properties.resource_type"
+            --group-by="security_center_properties.resource_type" \
+            --project=PROJECT_ID
 
     Group compute instances (assets) under organization 123456 by their
     respective projects:
 
         $ gcloud scc assets group 123456 \
-            --filter="security_center_properties.resource_type=\"google.comp\
-        ute.Instance\"" \
-        --group-by="security_center_properties.resource_project"
+            --filter="security_center_properties.resource_type=\"google.compute.Instance\"" \
+        --group-by="security_center_properties.resource_project" \
+        --project=PROJECT_ID
 
     Group assets that were updated on or after 2019-01-01T01:00:00 GMT by their
     types.
 
         $ gcloud scc assets group 123456 \
             --filter="update_time >= 1546304400000" \
-            --group-by="security_center_properties.resource_type"
+            --group-by="security_center_properties.resource_type" \
+            --project=PROJECT_ID
 
     Group assets into following 3 state_changes (ADDED/DELETED/ACTIVE) based on
     the activity during past 24 hours:
 
         $ gcloud scc assets group 123456 --compare-duration=86400s \
-            --group-by="state_change"
+            --group-by="state_change" \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Parent resource - parent organization, folder, or project in the Google
@@ -420,17 +432,9 @@ NOTES
         $ gcloud beta scc assets group
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
-
-```bash
-gcloud scc assets group 123456 \
-    --filter="security_center_properties.resource_type=\"google.compute.Instance\"" \
-    --group-by="security_center_properties.resource_project"
-```
-
 ### gcloud scc assets list
 
-Adapted (not in the official docs): in this help text, the email addresses and domains on real email domains use the reserved `example.com` domain; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the email addresses and domains on real email domains use the reserved `example.com` domain; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -478,32 +482,24 @@ EXAMPLES
     List all compute instances under organization (123456):
 
         $ gcloud scc assets list 123456 \
-            --filter="security_center_properties.resource_type=\"google.comp\
-        ute.Instance\""
+            --filter="security_center_properties.resource_type=\"google.compute.Instance\""
 
     List all firewall rules that have open HTTP Ports:
 
         $ gcloud scc assets list 123456 \
-            --filter="security_center_properties.resource_type = \
-        \"google.compute.Firewall\" AND resource_properties.name \
-            =\"default-allow-http\""
+            --filter="security_center_properties.resource_type = \"google.compute.Firewall\" AND resource_properties.name =\"default-allow-http\""
 
     List all assets that belong to either projects: 5678 OR 78910 (project's
     numeric identifier).
 
         $ gcloud scc assets list 123456 \
-            --filter="security_center_properties.resource_parent = \
-        \"//cloudresourcemanager.googleapis.com/projects/5678\" OR \
-            security_center_properties.resource_parent = "\78910\""
+            --filter="security_center_properties.resource_parent = \"//cloudresourcemanager.googleapis.com/projects/5678\" OR security_center_properties.resource_parent = "\78910\""
 
     List all projects that are owned by a user:someone@example.com. Notice the
     usage of : which enforces partial matching.
 
         $ gcloud scc assets list 123456 \
-            --filter="security_center_properties.resource_type = \
-        \"google.cloud.resourcemanager.Project\" AND \
-            security_center_properties.resource_owners : \
-            \"user:someone@example.com\""
+            --filter="security_center_properties.resource_type = \"google.cloud.resourcemanager.Project\" AND security_center_properties.resource_owners : \"user:someone@example.com\""
 
     List assets and add a state_change property that indicates if the asset was
     added, removed, or remained present during the past 24 hours period:
@@ -740,6 +736,8 @@ gcloud scc assets list-marks folders/456/assets/8910
 
 ### gcloud scc assets run-discovery
 
+Adapted (not in the official docs): in this help text, the `run-discovery` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud scc assets run-discovery - scan an organization for
@@ -762,7 +760,8 @@ DESCRIPTION
 EXAMPLES
     Run new scan for organization (123456):
 
-        $ gcloud scc assets run-discovery 123456
+        $ gcloud scc assets run-discovery 123456 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Organization resource - The organization for which scan should be run.
@@ -799,6 +798,8 @@ NOTES
 
 ### gcloud scc assets update-marks
 
+Adapted (not in the official docs): in this help text, the `update-marks` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`ASSET_ID`, `ORGANIZATION_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud scc assets update-marks - update Cloud Security Command Center
@@ -814,35 +815,39 @@ DESCRIPTION
 
 EXAMPLES
     Selectively update value of security mark (key1) with 'val1.1' on asset
-    5678 under organization 123456. Note that other security marks on the same
+    ASSET_ID under organization ORGANIZATION_ID. Note that other security marks on the same
     asset will not change.
 
-        $ gcloud scc assets update-marks 5678 --organization=123456 \
-            --security-marks="key1=val1.1" --update-mask="marks.key1"
+        $ gcloud scc assets update-marks ASSET_ID --organization=ORGANIZATION_ID \
+            --security-marks="key1=val1.1" --update-mask="marks.key1" \
+            --project=PROJECT_ID
 
-    Update value of security mark (key1) and delete other marks on asset 5678
-    under organization 123456:
+    Update value of security mark (key1) and delete other marks on asset ASSET_ID
+    under organization ORGANIZATION_ID:
 
-        $ gcloud scc assets update-marks 5678 --organization=123456 \
-            --security-marks="key1=updatedVal"
+        $ gcloud scc assets update-marks ASSET_ID --organization=ORGANIZATION_ID \
+            --security-marks="key1=updatedVal" \
+            --project=PROJECT_ID
 
-    Update value of security mark (key1) and delete other marks on asset 5678
-    under project example-project:
+    Update value of security mark (key1) and delete other marks on asset ASSET_ID
+    under project PROJECT_ID:
 
         $ gcloud scc assets update-marks \
-            projects/example-project/assets/5678 \
+            projects/PROJECT_ID/assets/ASSET_ID \
             --security-marks="key1=updatedVal"
 
     Update value of security mark (key1) and delete other marks on asset 5678
     under folder 456:
 
         $ gcloud scc assets update-marks folders/456/assets/5678 \
-            --security-marks="key1=updatedVal"
+            --security-marks="key1=updatedVal" \
+            --project=PROJECT_ID
 
-    Delete all security marks on asset 5678 under organization 123456:
+    Delete all security marks on asset ASSET_ID under organization ORGANIZATION_ID:
 
-        $ gcloud scc assets update-marks 5678 --organization=123456 \
-            --security-marks=""
+        $ gcloud scc assets update-marks ASSET_ID --organization=ORGANIZATION_ID \
+            --security-marks="" \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Asset resource - The asset to be used for the SCC (Security Command
@@ -1113,15 +1118,65 @@ SYNOPSIS
         [--update-mask=UPDATE_MASK] [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud scc assets describe` | `[PARENT]` | POSITIONAL ARGUMENTS | ID of the parent or fully qualified identifier for the parent. |
+| `gcloud scc assets describe` | `--asset=ASSET` | REQUIRED FLAGS | Cloud SCC specific asset. |
+| `gcloud scc assets describe` | `--resource-name=RESOURCE_NAME` | REQUIRED FLAGS | Asset's resource name. |
+| `gcloud scc assets get-parent` | `[ORGANIZATION]` | POSITIONAL ARGUMENTS | ID of the organization or fully qualified identifier for the organization. |
+| `gcloud scc assets get-parent` | `--asset=ASSET` | REQUIRED FLAGS | Cloud SCC specific asset. |
+| `gcloud scc assets get-parent` | `--resource-name=RESOURCE_NAME` | REQUIRED FLAGS | Asset's resource name. |
+| `gcloud scc assets get-project` | `[ORGANIZATION]` | POSITIONAL ARGUMENTS | ID of the organization or fully qualified identifier for the organization. |
+| `gcloud scc assets get-project` | `--asset=ASSET` | REQUIRED FLAGS | Cloud SCC specific asset. |
+| `gcloud scc assets get-project` | `--resource-name=RESOURCE_NAME` | REQUIRED FLAGS | Asset's resource name. |
+| `gcloud scc assets group` | `[PARENT]` | POSITIONAL ARGUMENTS | ID of the parent or fully qualified identifier for the parent. |
+| `gcloud scc assets group` | `--compare-duration=COMPARE_DURATION` | FLAGS | The result's "state\_change" attribute is updated to indicate whether the asset was added, removed, or remained present during the compare\_duration period of time that precedes the read\_time. |
+| `gcloud scc assets group` | `--filter=FILTER` | FLAGS | Expression is a list of one or more restrictions combined via logical operators 'AND' and 'OR'. |
+| `gcloud scc assets group` | `--group-by=GROUP_BY` | FLAGS | Expression that defines what asset fields to use for grouping (including 'state'). |
+| `gcloud scc assets group` | `--page-size=PAGE_SIZE` | FLAGS | The maximum number of results to return in a single response. |
+| `gcloud scc assets group` | `--page-token=PAGE_TOKEN` | FLAGS | Value returned by the last 'GroupAssetsResponse'; indicates that this is a continuation of a prior 'GroupAssets' call, and that the system should return the next page of data. |
+| `gcloud scc assets group` | `--read-time=READ_TIME` | FLAGS | Time used as a reference point when filtering. |
+| `gcloud scc assets list` | `[PARENT]` | POSITIONAL ARGUMENTS | ID of the parent or fully qualified identifier for the parent. |
+| `gcloud scc assets list` | `--compare-duration=COMPARE_DURATION` | FLAGS | The result's "state\_change" attribute is updated to indicate whether the asset was added, removed, or remained present during the compare\_duration period of time that precedes the read\_time. |
+| `gcloud scc assets list` | `--field-mask=FIELD_MASK` | FLAGS | Field mask to specify the Asset fields to be listed in the response. |
+| `gcloud scc assets list` | `--order-by=ORDER_BY` | FLAGS | Expression that defines what fields and order to use for sorting. |
+| `gcloud scc assets list` | `--page-token=PAGE_TOKEN` | FLAGS | The value returned by the last 'ListAssetsResponse'; indicates that this is a continuation of a prior 'ListAssets' call, and that the system should return the next page of data. |
+| `gcloud scc assets list` | `--read-time=READ_TIME` | FLAGS | Time used as a reference point when filtering. |
+| `gcloud scc assets list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud scc assets list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud scc assets list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud scc assets list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud scc assets list-marks` | `ASSET` | POSITIONAL ARGUMENTS | ID of the asset or fully qualified identifier for the asset. |
+| `gcloud scc assets list-marks` | `--organization=ORGANIZATION` | POSITIONAL ARGUMENTS | (Optional) If the full resource name isn't provided e.g. organizations/123, then provide the organization id which is the suffix of the organization. |
+| `gcloud scc assets list-marks` | `--page-token=PAGE_TOKEN` | FLAGS | Response objects will return a non-null value for page-token to indicate that there is at least one additional page of data. |
+| `gcloud scc assets list-marks` | `--read-time=READ_TIME` | FLAGS | Time used as a reference point when filtering. |
+| `gcloud scc assets list-marks` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud scc assets list-marks` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud scc assets list-marks` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud scc assets list-marks` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud scc assets run-discovery` | `[ORGANIZATION]` | POSITIONAL ARGUMENTS | ID of the organization or fully qualified identifier for the organization. |
+| `gcloud scc assets update-marks` | `ASSET` | POSITIONAL ARGUMENTS | ID of the asset or fully qualified identifier for the asset. |
+| `gcloud scc assets update-marks` | `--organization=ORGANIZATION` | POSITIONAL ARGUMENTS | (Optional) If the full resource name isn't provided e.g. organizations/123, then provide the organization id which is the suffix of the organization. |
+| `gcloud scc assets update-marks` | `--security-marks=[KEY=VALUE,...]` | FLAGS | SecurityMarks resource to be passed as the request body. |
+| `gcloud scc assets update-marks` | `--start-time=START_TIME` | FLAGS | Time at which the updated SecurityMarks take effect. |
+| `gcloud scc assets update-marks` | `--update-mask=UPDATE_MASK` | FLAGS | Use update-mask if you want to selectively update marks represented by --security-marks flag. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `group` / `run-discovery` / `update-marks` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) are written as placeholders (`ASSET_ID`, `ORGANIZATION_ID`), also in their descriptions.
 - Corrected from the official docs (email addresses in examples and flag descriptions): the help text uses `someone@domain.com` (in flag descriptions or examples), on real email domains rather than a reserved example domain; copying one into a command could change access for, or send mail to, a real account, so this page writes `someone@example.com` for `someone@domain.com`.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
+- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
 - Deprecated (quoted from the 593.0.0 help; the migration target is the one the help names): `gcloud scc assets describe`: "Security Command Center Asset APIs are deprecated and will be removed on or after June 26, 2024. Use Cloud Asset Inventory instead (gcloud asset) (https://cloud.google.com/sdk/gcloud/reference/asset). For more information, see the deprecation notice at Assets Page (https://cloud.google.com/security-command-center/docs/how-to-use-security-command-center#assets_page)."; `gcloud scc assets get-parent`: "Security Command Center Asset APIs are deprecated and will be removed on or after June 26, 2024. Use Cloud Asset Inventory instead (gcloud asset) (https://cloud.google.com/sdk/gcloud/reference/asset). For more information, see the deprecation notice at Assets Page (https://cloud.google.com/security-command-center/docs/how-to-use-security-command-center#assets_page)."; `gcloud scc assets get-project`: "Security Command Center Asset APIs are deprecated and will be removed on or after June 26, 2024. Use Cloud Asset Inventory instead (gcloud asset) (https://cloud.google.com/sdk/gcloud/reference/asset). For more information, see the deprecation notice at Assets Page (https://cloud.google.com/security-command-center/docs/how-to-use-security-command-center#assets_page)."; `gcloud scc assets group`: "Security Command Center Asset APIs are deprecated and will be removed on or after June 26, 2024. Use Cloud Asset Inventory instead (gcloud asset) (https://cloud.google.com/sdk/gcloud/reference/asset). For more information, see the deprecation notice at Assets Page (https://cloud.google.com/security-command-center/docs/how-to-use-security-command-center#assets_page)."; `gcloud scc assets list`: "Security Command Center Asset APIs are deprecated and will be removed on or after June 26, 2024. Use Cloud Asset Inventory instead (gcloud asset) (https://cloud.google.com/sdk/gcloud/reference/asset). For more information, see the deprecation notice at Assets Page (https://cloud.google.com/security-command-center/docs/how-to-use-security-command-center#assets_page)."; `gcloud scc assets list-marks`: "Security Command Center Asset APIs are deprecated and will be removed on or after June 26, 2024. Use Cloud Asset Inventory instead (gcloud asset) (https://cloud.google.com/sdk/gcloud/reference/asset). For more information, see the deprecation notice at Assets Page (https://cloud.google.com/security-command-center/docs/how-to-use-security-command-center#assets_page)."; `gcloud scc assets run-discovery`: "Security Command Center Asset APIs are deprecated and will be removed on or after June 26, 2024. Use Cloud Asset Inventory instead (gcloud asset) (https://cloud.google.com/sdk/gcloud/reference/asset). For more information, see the deprecation notice at Assets Page (https://cloud.google.com/security-command-center/docs/how-to-use-security-command-center#assets_page).".
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Corrected from the official docs (runnable form only; the help text above is verbatim): the `list` example for "projects: 5678 OR 78910" writes the second value as `"\78910\""`, which leaves a quotation open, so the shell keeps reading; the runnable form writes it like the first value of the same filter: `\"//cloudresourcemanager.googleapis.com/projects/78910\"`.
-- Corrected from the official docs (runnable form only; the help text above is verbatim): the project and folder `describe` examples pass `projects/example-project/assets/5678` and `folders/456/assets/5678` without `--asset` or `--resource-name`; gcloud 593.0.0 fails with "Exactly one of (--asset | --resource-name) must be specified." (SYNOPSIS: `[PARENT] (--asset=ASSET | --resource-name=RESOURCE_NAME)`), so the runnable form passes the parent and the asset ID 5678 as `--asset=5678`.
-- Corrected from the official docs (runnable form only; the help text above is verbatim): the project and folder `list-marks` examples pass both a full asset name and `--organization=123456`; gcloud 593.0.0 rejects the combination ("Only provide a full resouce name (organizations/123/assets/456) or an --organization flag, not both."), so the runnable form drops `--organization`.
-- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the `list` example for "projects: 5678 OR 78910" writes the second value as `"\78910\""`, which leaves a quotation open, so the shell keeps reading; the runnable form writes it like the first value of the same filter: `\"//cloudresourcemanager.googleapis.com/projects/78910\"`.
+- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the project and folder `describe` examples pass `projects/example-project/assets/5678` and `folders/456/assets/5678` without `--asset` or `--resource-name`; gcloud 593.0.0 fails with "Exactly one of (--asset | --resource-name) must be specified." (SYNOPSIS: `[PARENT] (--asset=ASSET | --resource-name=RESOURCE_NAME)`), so the runnable form passes the parent and the asset ID 5678 as `--asset=5678`.
+- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the project and folder `list-marks` examples pass both a full asset name and `--organization=123456`; gcloud 593.0.0 rejects the combination ("Only provide a full resouce name (organizations/123/assets/456) or an --organization flag, not both."), so the runnable form drops `--organization`.
+- Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Deprecated alpha / beta commands (the 593.0.0 help marks them `(DEPRECATED)` at the start of the DESCRIPTION, which this page leaves out for alpha and beta commands; quoted verbatim): `gcloud beta scc assets describe`: "Security Command Center Asset APIs are deprecated and will be removed on or after June 26, 2024. Use Cloud Asset Inventory instead (gcloud asset) (https://cloud.google.com/sdk/gcloud/reference/asset). For more information, see the deprecation notice at Assets Page (https://cloud.google.com/security-command-center/docs/how-to-use-security-command-center#assets\_page)."; `gcloud beta scc assets get-parent`: "Security Command Center Asset APIs are deprecated and will be removed on or after June 26, 2024. Use Cloud Asset Inventory instead (gcloud asset) (https://cloud.google.com/sdk/gcloud/reference/asset). For more information, see the deprecation notice at Assets Page (https://cloud.google.com/security-command-center/docs/how-to-use-security-command-center#assets\_page)."; `gcloud beta scc assets get-project`: "Security Command Center Asset APIs are deprecated and will be removed on or after June 26, 2024. Use Cloud Asset Inventory instead (gcloud asset) (https://cloud.google.com/sdk/gcloud/reference/asset). For more information, see the deprecation notice at Assets Page (https://cloud.google.com/security-command-center/docs/how-to-use-security-command-center#assets\_page)."; `gcloud beta scc assets group`: "Security Command Center Asset APIs are deprecated and will be removed on or after June 26, 2024. Use Cloud Asset Inventory instead (gcloud asset) (https://cloud.google.com/sdk/gcloud/reference/asset). For more information, see the deprecation notice at Assets Page (https://cloud.google.com/security-command-center/docs/how-to-use-security-command-center#assets\_page)."; `gcloud beta scc assets list`: "Security Command Center Asset APIs are deprecated and will be removed on or after June 26, 2024. Use Cloud Asset Inventory instead (gcloud asset) (https://cloud.google.com/sdk/gcloud/reference/asset). For more information, see the deprecation notice at Assets Page (https://cloud.google.com/security-command-center/docs/how-to-use-security-command-center#assets\_page)."; `gcloud beta scc assets list-marks`: "Security Command Center Asset APIs are deprecated and will be removed on or after June 26, 2024. Use Cloud Asset Inventory instead (gcloud asset) (https://cloud.google.com/sdk/gcloud/reference/asset). For more information, see the deprecation notice at Assets Page (https://cloud.google.com/security-command-center/docs/how-to-use-security-command-center#assets\_page)."; `gcloud beta scc assets run-discovery`: "Security Command Center Asset APIs are deprecated and will be removed on or after June 26, 2024. Use Cloud Asset Inventory instead (gcloud asset) (https://cloud.google.com/sdk/gcloud/reference/asset). For more information, see the deprecation notice at Assets Page (https://cloud.google.com/security-command-center/docs/how-to-use-security-command-center#assets\_page)."; `gcloud alpha scc assets describe`: "Security Command Center Asset APIs are deprecated and will be removed on or after June 26, 2024. Use Cloud Asset Inventory instead (gcloud asset) (https://cloud.google.com/sdk/gcloud/reference/asset). For more information, see the deprecation notice at Assets Page (https://cloud.google.com/security-command-center/docs/how-to-use-security-command-center#assets\_page)."; `gcloud alpha scc assets get-parent`: "Security Command Center Asset APIs are deprecated and will be removed on or after June 26, 2024. Use Cloud Asset Inventory instead (gcloud asset) (https://cloud.google.com/sdk/gcloud/reference/asset). For more information, see the deprecation notice at Assets Page (https://cloud.google.com/security-command-center/docs/how-to-use-security-command-center#assets\_page)."; `gcloud alpha scc assets get-project`: "Security Command Center Asset APIs are deprecated and will be removed on or after June 26, 2024. Use Cloud Asset Inventory instead (gcloud asset) (https://cloud.google.com/sdk/gcloud/reference/asset). For more information, see the deprecation notice at Assets Page (https://cloud.google.com/security-command-center/docs/how-to-use-security-command-center#assets\_page)."; `gcloud alpha scc assets group`: "Security Command Center Asset APIs are deprecated and will be removed on or after June 26, 2024. Use Cloud Asset Inventory instead (gcloud asset) (https://cloud.google.com/sdk/gcloud/reference/asset). For more information, see the deprecation notice at Assets Page (https://cloud.google.com/security-command-center/docs/how-to-use-security-command-center#assets\_page)."; `gcloud alpha scc assets list`: "Security Command Center Asset APIs are deprecated and will be removed on or after June 26, 2024. Use Cloud Asset Inventory instead (gcloud asset) (https://cloud.google.com/sdk/gcloud/reference/asset). For more information, see the deprecation notice at Assets Page (https://cloud.google.com/security-command-center/docs/how-to-use-security-command-center#assets\_page)."; `gcloud alpha scc assets list-marks`: "Security Command Center Asset APIs are deprecated and will be removed on or after June 26, 2024. Use Cloud Asset Inventory instead (gcloud asset) (https://cloud.google.com/sdk/gcloud/reference/asset). For more information, see the deprecation notice at Assets Page (https://cloud.google.com/security-command-center/docs/how-to-use-security-command-center#assets\_page)."; `gcloud alpha scc assets run-discovery`: "Security Command Center Asset APIs are deprecated and will be removed on or after June 26, 2024. Use Cloud Asset Inventory instead (gcloud asset) (https://cloud.google.com/sdk/gcloud/reference/asset). For more information, see the deprecation notice at Assets Page (https://cloud.google.com/security-command-center/docs/how-to-use-security-command-center#assets\_page).". Do not start new work with them; use the command that the quote names, where it names one.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/scc/assets (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
