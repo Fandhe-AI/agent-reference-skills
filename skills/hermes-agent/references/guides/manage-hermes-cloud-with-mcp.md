@@ -14,7 +14,7 @@ hermes chat
 ```
 
 ```text
-/reload-mcp
+/reload mcp
 List my Hermes Cloud agents and their current status.
 ```
 
@@ -47,11 +47,11 @@ mcp_servers:
 - On first connect Hermes discovers OAuth endpoints (RFC 9728 / 8414), registers as a client (RFC 7591 Dynamic Client Registration), opens the Portal, and stores the token under `~/.hermes/mcp-tokens/` with automatic refresh. No credentials in `config.yaml`.
 - Multi-org accounts choose the org in the browser during authorization; to change it, `hermes mcp remove hermes-cloud` and re-add.
 - Calls run against your org with your Portal identity; membership is re-checked on each call.
-- Restricting to `include: [agents]` makes the connection read-only (the `agent` tool is mutating). Run `/reload-mcp` after config changes.
+- Restricting to `include: [agents]` makes the connection read-only (the `agent` tool is mutating). Run `/reload mcp` after config changes.
 - "invalid_client" / "unknown client": `hermes mcp remove hermes-cloud`, `rm -f ~/.hermes/mcp-tokens/hermes-cloud.*`, re-add.
-- Tools missing: `/reload-mcp`, then `hermes mcp test hermes-cloud`. Asked to log in again: re-run the `hermes mcp add` command.
+- Tools missing: `/reload mcp`, then `hermes mcp test hermes-cloud`. Asked to log in again: re-run the `hermes mcp add` command.
 - Remote / SSH hosts: forward the loopback OAuth callback port.
-- Source: https://hermes-agent.nousresearch.com/docs/guides/manage-hermes-cloud-with-mcp (pinned to v0.23.1)
+- Source: https://hermes-agent.nousresearch.com/docs/guides/manage-hermes-cloud-with-mcp (v1.0.0, retrieved 2026-12-09)
 
 ## Related
 

@@ -60,6 +60,7 @@ To post directly to GitHub, add to the prompt: `gh pr review NUMBER --repo REPO 
 
 ## Notes
 
+- Run a dedicated reviewer agent with its own memory and config (see the Agents page, `user-guide/profiles`).
 - Teach conventions via memory ("Remember: In our backend repo...") so the reviewer enforces them persistently.
 - `deliver: "local"` saves reviews to `~/.hermes/cron/output/`.
 - `gh` needs a token with `repo` scope when posting reviews; reviews appear as the authenticated user.
@@ -70,7 +71,7 @@ To post directly to GitHub, add to the prompt: `gh pr review NUMBER --repo REPO 
 - The upstream table (v0.22.2) lists `30m` as Every 30 minutes, matching the user-guide Cron page (bare durations are recurring); the table above uses the explicit `every 30m`.
 - The upstream guide (v0.22.2) lists bare `30m`/`1d` as one-shot elsewhere (and says natural language is unsupported); the user-guide Cron page states bare durations are recurring and one-shots need the `in` prefix — this page follows the user guide.
 - Adapted: the upstream prompt (v0.22.2) fetches only createdAt; updatedAt and sort:updated-desc were added so PRs updated in the window are not missed.
-- Source: https://hermes-agent.nousresearch.com/docs/guides/github-pr-review-agent (pinned to v0.23.1)
+- Source: https://hermes-agent.nousresearch.com/docs/guides/github-pr-review-agent (v1.0.0, retrieved 2026-12-09)
 
 ## Related
 

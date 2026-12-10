@@ -11,9 +11,9 @@
 | Cron Troubleshooting | Diagnose Hermes cron issues in four categories: timing, delivery, permissions, and skill loading. | [cron-troubleshooting.md](./cron-troubleshooting.md) |
 | Daily Briefing Bot | Tutorial: build a cron-scheduled bot that researches topics each morning, summarizes them, and delivers the briefing to Telegram or Discord. | [daily-briefing-bot.md](./daily-briefing-bot.md) |
 | Delegation Patterns | When and how to use subagent delegation (`delegate_task`) for parallel research, code review, and multi-file work. | [delegation-patterns.md](./delegation-patterns.md) |
-| Desktop Native Sign-In (RFC 8252) | How the Hermes Desktop app signs in to a gated gateway using the system browser and PKCE, with no embedded webview and no session cookies. | [desktop-native-signin.md](./desktop-native-signin.md) |
+| Desktop Native Sign-In (RFC 8252) | How the Hermes Desktop app signs in to a gated machine using the system browser and PKCE, with no embedded webview and no session cookies, plus Hermes Cloud accounts and machines. | [desktop-native-signin.md](./desktop-native-signin.md) |
 | GitHub PR Review Agent | Tutorial: poll repos on a cron schedule, review new PRs with `gh` and a review skill, and deliver feedback (no public endpoint needed). | [github-pr-review-agent.md](./github-pr-review-agent.md) |
-| Google Gemini | Use Hermes Agent with Google Gemini through the native AI Studio / Gemini API (`generateContent`), not the OpenAI-compatible endpoint. | [google-gemini.md](./google-gemini.md) |
+| Hermes Agent with Gemini | Run Gemini models in Hermes Agent with a Google AI Ultra plan (system-browser sign-in) or a Gemini API key (native AI Studio / Gemini API). | [google-gemini.md](./google-gemini.md) |
 | Google Vertex AI | Use Gemini on Google Cloud Vertex AI through its OpenAI-compatible endpoint, with OAuth2 (service account or ADC) and GCP billing; no static API key. | [google-vertex.md](./google-vertex.md) |
 | Local LLMs on Mac | Run a local OpenAI-compatible LLM server on macOS (Apple Silicon) with llama.cpp or MLX (omlx), then point Hermes at it. | [local-llm-on-mac.md](./local-llm-on-mac.md) |
 | Run Hermes Locally with Ollama — Zero API Cost | Run Hermes Agent entirely on your own machine with Ollama and open-weight models, with no cloud API keys. | [local-ollama-setup.md](./local-ollama-setup.md) |
