@@ -57,6 +57,18 @@ class MyAgent extends Agent {
 }
 ```
 
+`this.onFetchError` (overrides the default `500 Internal Server Error` or, for an upgrade, a socket that closes with code `1011`; return nothing to keep the default):
+
+```ts
+class MyAgent extends Agent<Env> {
+	onFetchError(request: Request, error: unknown) {
+		if (this.env.ENVIRONMENT !== "development") return;
+		const detail = error instanceof Error ? error.stack : String(error);
+		return new Response(detail, { status: 500 });
+	}
+}
+```
+
 `this.destroy()`:
 
 ```ts
@@ -112,9 +124,12 @@ Built-in tables / frames:
 - `this.name` is available through partyserver but is not a perfect solution (workerd issue 2240).
 - `destroy()` calls `this.ctx.abort()` asynchronously via `setTimeout`, so an uncatchable error appears in logs after the event loop yields. It is safe inside scheduled callbacks (an internal flag skips remaining DB updates). In a sub-agent it delegates cleanup to the parent and should be treated as fire-and-forget.
 - `agents` wraps your methods with `AsyncLocalStorage`; use `getCurrentAgent()` to get `{ agent, connection, request, email }` anywhere.
-- Methods named `onError(connectionOrError, error?)` receive either a `Connection` plus error (WebSocket) or just an error (server).
+- Methods named `onError(connectionOrError, error?)` receive either a `Connection` plus error (WebSocket) or just an error (server). Throw from `onError` to replace the error; if it returns, the original error continues, and for a request reaches `onFetchError`.
+- `onFetchError(request, error)`: when an HTTP request or WebSocket upgrade fails, including a failed `onStart`, the Agent logs the error and sends a response that does not include it. Errors from `onStart`, `onRequest` and `onConnect` pass through `onError` first; if `onError` throws, `onFetchError` receives what it threw, otherwise the original error. See the runtime lifecycle page (lifecycle.md, "Failed requests").
+- Sub-agents and `onFetchError`: the object that accepts the request or socket answers it. A failed HTTP request reaches the child's `onFetchError`; a failed WebSocket upgrade reaches the parent's, because the parent accepts the socket and passes the connection to the child, even when the child's `onConnect` threw. If `onBeforeSubAgent` throws, no `onFetchError` runs and the error reaches the caller of `fetch`. When the parent answers a child's failed upgrade, `error` is a copy that crossed from the child to the parent: same `name` and `message`, but `error instanceof MyError` is `false`; check `error.name` instead.
 - Because Agents are Durable Objects, DO storage, alarm and namespace API details live in the cloudflare-stateful skill (https://developers.cloudflare.com/durable-objects/). The snippets on the source page are illustrative, not best practice.
 - Class-field state does not survive eviction; keep durable data in `this.state`, `connection.state` or SQLite.
+- Source: https://developers.cloudflare.com/agents/agent-class/internals/ (cloudflare-docs production 9849621, fetched 2026-12-09)
 
 ## Related
 

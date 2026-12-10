@@ -16,6 +16,9 @@ Enable tracing in your Wrangler configuration:
   "observability": {
     "traces": {
       "enabled": true
+    },
+    "agents": {
+      "enabled": true
     }
   }
 }
@@ -130,6 +133,7 @@ Custom harness span attributes (both `invoke_agent` and `chat` spans):
 
 ## Notes
 
+- The Agents tab and the agent traces API list a Worker's agent traces only when the Worker opts in with `observability.agents.enabled`. Wrangler may warn about the key (`Unexpected fields found in observability field: "agents"`) and still deploys it.
 - Adapted from the official docs: added `declare const model: LanguageModel` (and its type import) because the page's `model` is not defined in the snippet; supply your own model.
 
 - Think and Flue v2+ instrument turns automatically. The Lifecycle does not create agent spans by itself: on a Durable Object that installs it directly, use `wrapAISDK()` (supports AI SDK v6 and v7; instruments `generateText`, `streamText`, `generateObject`, `streamObject`) or the Workers custom spans API with `invoke_agent`, `chat`, `execute_tool`, and `tool_approval` spans.
@@ -140,6 +144,7 @@ Custom harness span attributes (both `invoke_agent` and `chat` spans):
 - Export: attributes follow the OpenTelemetry Generative AI semantic conventions; configure OpenTelemetry export in Workers Observability.
 - Pricing: follows Workers Observability pricing. Beginning December 1, 2026, agent traces count toward account-level ingestion and storage under Cloudflare Observability pricing; retention is seven days.
 - Workers traces and observability configuration themselves: cloudflare-workers / cloudflare-wrangler.
+- Source: https://developers.cloudflare.com/agents/runtime/observability/tracing/ (cloudflare-docs production 9849621, fetched 2026-12-09)
 
 ## Related
 

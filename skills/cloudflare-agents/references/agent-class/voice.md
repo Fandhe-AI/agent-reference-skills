@@ -43,7 +43,7 @@ export class MyAgent extends VoiceAgent<Env> {
 		const ai = createAI({ binding: this.env.AI });
 
 		const result = streamText({
-			model: ai("@cf/moonshotai/kimi-k2.6"),
+			model: ai("@cf/deepseek-ai/deepseek-v4.1-flash-1017"),
 			system: "You are a helpful voice assistant. Keep responses concise.",
 			messages: [
 				...context.messages.map((m) => ({
@@ -215,6 +215,7 @@ Built-in providers (Workers AI, no API key): `WorkersAIFluxSTT` (`@cf/deepgram/f
 - Text messages (`sendText`) bypass STT and go to `onTurn()`. Non-voice JSON messages reach your `onMessage` and emit `custommessage`.
 - Single-speaker enforcement via `beforeCallStart` with an in-memory `#speakerId` field is illustrative only: class fields are lost on eviction. Voice agents use `keepAlive` during active calls.
 - Do not put third-party API keys in code; use `wrangler secret put`.
+- Source: https://developers.cloudflare.com/agents/agent-class/communication-channels/voice/ (cloudflare-docs production 9849621, fetched 2026-12-09)
 
 ## Related
 

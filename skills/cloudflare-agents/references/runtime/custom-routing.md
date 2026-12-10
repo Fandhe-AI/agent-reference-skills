@@ -38,11 +38,9 @@ const response = await stub.fetch(request);
 
 Choose the object on the server:
 
-Adapted (not in the official docs): the official `getUserId()` trusted a client-supplied `x-user-id` header, so any caller could pick any user's object; this placeholder fails closed until you add real verification, and the `routeAgentRequest()` fallback now authenticates and requires the object name to equal the user ID via `onBeforeConnect` / `onBeforeRequest`; see Notes.
+Adapted (not in the official docs): the official `getUserId()` returns a fixed user ID for any non-empty `Authorization` header (fail-open); this placeholder fails closed until you add real verification. Like the official example, this Worker does not call `routeAgentRequest()`; see Notes.
 
 ```ts
-import { routeAgentRequest } from "agents/routing";
-
 async function getUserId(request: Request): Promise<string | null> {
 	// Verify a session cookie or token here and return the user ID it proves.
 	// Never trust a client-supplied header. This placeholder rejects everyone.
@@ -59,22 +57,7 @@ export default {
 			return env.UserAgent.getByName(userId).fetch(request);
 		}
 
-		// Fail closed: every other request must be authenticated, and the
-		// object name in the URL must equal the authenticated user ID.
-		const check = async (req: Request, route: { name: string }) => {
-			const userId = await getUserId(req);
-			if (!userId) return new Response("Unauthorized", { status: 401 });
-			if (route.name !== userId) {
-				return new Response("Forbidden", { status: 403 });
-			}
-		};
-
-		return (
-			(await routeAgentRequest(request, env, {
-				onBeforeConnect: check,
-				onBeforeRequest: check,
-			})) ?? new Response("Not found", { status: 404 })
-		);
+		return new Response("Not found", { status: 404 });
 	},
 } satisfies ExportedHandler<Env>;
 ```
@@ -129,12 +112,14 @@ export default {
 
 ## Notes
 
-- Adapted from the official docs: the page read the user from `request.headers.get("x-user-id")`; replaced with a fail-closed verification placeholder. The fallback `routeAgentRequest(request, env)` also let any caller address `/agents/user-agent/<other-user>`; it now runs `getUserId()` in `onBeforeConnect` / `onBeforeRequest` and returns 401 (unauthenticated) or 403 (object name differs from the user ID). See Routing authentication for the hook contract.
+- Adapted from the official docs: the official `getUserId()` returns a fixed user ID for any non-empty `Authorization` header (earlier versions read a client-supplied `x-user-id` header); replaced with a fail-closed verification placeholder.
+- This Worker does not call `routeAgentRequest()`. If your Worker does (for example to serve other agents), use its `onBeforeConnect` / `onBeforeRequest` hooks to reject requests for `UserAgent`; otherwise a client can skip `/me` and reach any user's object by name at `/agents/user-agent/{name}`. See Routing authentication for the hook contract, including the `route.className` check.
 - A forwarded request starts a cold object, then reaches its capabilities and `onRequest()`. WebSocket upgrades work the same way, so the `WebSockets` capability accepts them.
 - The `props` routing option only works through `routeAgentRequest()`; for a forwarded request, send values with the request or call over RPC.
 - The `WebSockets` capability sends an identity frame on connect, so `agent.name` / `onIdentity` report the server-chosen name; `onIdentityChange` runs if the identity changes on reconnect. The frame includes the object's name; if the name is private, set `protocol: false` on `WebSockets` and send your own frames from `onConnect`.
 - Public methods on a Durable Object are RPC methods; RPC does not go through `fetch()` and does not start the Lifecycle, so call `await this.lifecycle.start()` first. Props passed to `start()` only apply if that call starts the object.
 - `getAgentByName()` from `agents` starts the object for you but only works with the `Agent` class; on a plain Durable Object use `getByName()` and `lifecycle.start()`. Stub and namespace APIs: cloudflare-stateful.
+- Source: https://developers.cloudflare.com/agents/runtime/routing/custom-routing/ (cloudflare-docs production 9849621, fetched 2026-12-09)
 
 ## Related
 

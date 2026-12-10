@@ -149,6 +149,22 @@ async function find(session: Session, query: string) {
 }
 ```
 
+Second `Sessions` instance with its own tables (experimental `name`):
+
+```ts
+import { DurableObject } from "cloudflare:workers";
+import { Lifecycle } from "agents/lifecycle";
+import { Sessions } from "agents/sessions";
+
+export class ConversationAgent extends DurableObject<Env> {
+	readonly sessions = new Sessions();
+	readonly drafts = new Sessions({ name: "drafts" });
+	readonly lifecycle = Lifecycle.install(this)
+		.use(this.sessions)
+		.use(this.drafts);
+}
+```
+
 Compaction:
 
 ```ts
@@ -168,7 +184,7 @@ export class ConversationAgent extends DurableObject<Env> {
 			createCompactFunction({
 				summarize: async (prompt) => {
 					const { text } = await generateText({
-						model: this.ai("@cf/zai-org/glm-5.3-flash"),
+						model: this.ai("@cf/deepseek-ai/deepseek-v4.1-flash-1017"),
 						prompt,
 					});
 					return text;
@@ -236,18 +252,21 @@ Compaction and observation:
 | `compact(leafId?)`, `addCompaction(summary, fromId, toId)`, `getCompactions()` | method | — | Compact now; store your own summary; list summaries. |
 | `sessions.subscribe(listener)` | method | — | Events (`append`, `update`, `delete`, `clear`, `compact`, `compaction`, `import`), each with `type` and `sessionId`; returns an unsubscribe function. |
 | `session.mirror({ get, set, transform?, intercept? })` | method | — | Keeps an in-memory array in step with storage; returns a stop function. |
-| `new Sessions({ reservedMetadataKeys })` | constructor | — | Metadata keys removed from `source: "client"` messages. |
+| `new Sessions({ reservedMetadataKeys, name })` | constructor | — | Metadata keys removed from `source: "client"` messages; experimental `name` installs a second, separate instance. |
 
 ## Notes
 
 - `sessions.session()` without an ID returns the default session (ID is an empty string). Handles are cached. There is no list of sessions; keep your own directory.
 - Adapted from the official docs: the first example now validates the body (byte-capped body read that aborts over 64 KB with 413 before `JSON.parse`, JSON parse, shape, each part checked as an object with `type: "text"` plus string `text` or `type: "file"` plus string `url` and `mediaType`, `user` role only; invalid input gets 400). The allowed client part types are a choice made here; widen them for your own client. `countToolCalls()` skips messages without a `parts` array and parts without a string `type` before `appendMessage()`; the `user`-only restriction and the 64 KB cap are choices made here, not from the page. It also needs a caller check (authenticate in the Worker). Validate the message shape before appending. Pass `source: "client"` for client-originated messages so reserved metadata keys are stripped. `Sessions` does not limit message size; oversized messages are split across rows and can use a lot of storage, so check sizes first. Inline media is stored outside the message row; keep real files in R2 and put a reference in the message.
+- `getHistory()`, `history()` (without `newestFirst`) and `getHistoryRowStats()` start at the root, so they hold one entry per message before reading content. Past 200,000 visible messages they throw an error named `SessionPathTooLongError` (recognize it by `error.name`) and never return a shorter history; read newest-first, use `getRecentHistory()`, or compact the session.
 - Avoid `getHistory()` for an unbounded conversation (loads everything). Breaking out of `history()` early leaves older messages unread; `newestFirst: true` is the cheapest way to find something recent.
 - Branches: an append attaches to the latest message by default. Append `a2` with `parentId: "u1"` for an alternative reply; every read method accepts `leafId`.
-- Compaction stores a summary applied at read time; originals are not deleted. The first three messages and at least the last two are always kept, and a tool call is never separated from its result. If automatic compaction fails it logs and leaves the conversation unchanged.
-- The first `search()` builds a full-text index; later writes keep it updated.
+- Compaction stores a summary applied at read time; originals are not deleted. The first three messages and at least the last two are always kept, and a tool call is never separated from its result. If automatic compaction fails it logs and leaves the conversation unchanged. A compaction function is handed at most the oldest 4 MiB of the visible history (each message counted as 1 KiB more than its stored size; a single oldest message larger than that is handed over alone), so a long session that never compacted compacts in rounds, each starting from the previous summary. `addCompaction()` throws when `fromId` is not `toId` or one of its ancestors, or when either is not a message of the session. Deleting messages keeps overlays applying: an overlay whose first, last or preceding message is deleted moves to the nearest message that remains, and one whose whole range is deleted is removed. Each `compact()` extends the previous summary, so the kept head stays where the first compaction left it.
+- The first `search()` builds a full-text index; later writes keep it updated. The index holds the first 1.9 MB of each message's text; a search returns hits in rank order up to `limit` and stops early once their text passes 16 MiB.
+- A second `Sessions` can be installed in the same object with an experimental `name` option (`new Sessions({ name: "drafts" })`), with its own tables, transcripts, compactions, search and attachments. A name must start with a lowercase letter followed by up to 31 lowercase letters, digits or hyphens; two instances with the same name in one object throw at install. The unnamed `Sessions` keeps its tables.
 - The change feed is local to the isolate, not an event log across objects.
 - For user-facing chat, prefer one Durable Object per conversation. Tables start with `cf_agents_session_`. A message that cannot be JSON-serialized throws the `TypeError` from `JSON.stringify`; there is no error for oversize messages.
+- Source: https://developers.cloudflare.com/agents/runtime/capabilities/sessions/ (cloudflare-docs production 9849621, fetched 2026-12-09)
 
 ## Related
 
