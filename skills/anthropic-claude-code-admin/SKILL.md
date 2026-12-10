@@ -23,9 +23,10 @@ plugins / mods の組織ポリシー系ページは `anthropic-claude-code-exten
 
 ## 対象バージョン
 
-Claude Code 2.1.325（2026-11-13）の changelog まで反映（取得日 2026-11-14）。
-2.1.319〜2.1.325 の権限・sandbox・managed settings・OTel の変更は各ページの `## Notes` に版付きで記載。
-本文を再取得した版差分の範囲外（2026-10-16 時点のまま）のページは `last verified` を据え置いている。
+Claude Code 2.1.341（2026-12-09）の changelog まで反映（取得日 2026-12-10）。
+2.1.326〜2.1.341 の権限・sandbox（保存済みログイン情報の既定非表示 `sandbox.credentials.preset`）・auto mode・managed settings・
+Enterprise Admin Console 組織・OTel の変更は各ページの `## Notes` に版付きで記載。
+changelog で追加分を反映していないページ（2026-10-16 / 2026-11-14 取得のまま）は、公式ページ本文との全文突き合わせを行っていない（未追従の可能性あり）。
 
 ## ディレクトリ構成
 

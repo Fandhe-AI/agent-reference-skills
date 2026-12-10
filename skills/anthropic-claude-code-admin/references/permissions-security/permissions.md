@@ -1,4 +1,4 @@
-<!-- source: https://code.claude.com/docs/en/permissions.md / last verified: 2026-11-14 -->
+<!-- source: https://code.claude.com/docs/en/permissions.md / last verified: 2026-12-10 -->
 
 # Configure permissions
 
@@ -74,7 +74,10 @@ Read/Edit path patterns use gitignore syntax with four anchor types: `//path` (f
 - `permissions.blockReadsOutsideWorkingDirectories` / `permissions.blockWritesOutsideWorkingDirectories`: when `true`, the file tools refuse reads / writes outside the working directories in every permission mode, including `bypassPermissions`, apart from files Claude Code itself needs (e.g. plan files). They don't limit shell commands, MCP tools or hook programs; use sandboxing for those. `blockWritesOutsideWorkingDirectories` requires v2.1.314+. To keep one outside directory reachable, add it as a working directory.
 - `permissions.denyInsteadOfPrompting` (v2.1.319): a tool call that would wait on a permission prompt is denied and the turn continues, in terminal sessions, subagents and teammates. Not described on the live permissions page as of 2026-11-14; source is the changelog.
 - v2.1.325: scheduled tasks and `/loop` ask before running a skill that declares `allowed-tools` or hooks; add `Skill(name)` to `permissions.allow` to run it unattended.
-- Source: https://code.claude.com/docs/en/permissions.md (fetched 2026-11-14); https://code.claude.com/docs/en/changelog.md (2.1.319 / 2.1.325, fetched 2026-11-14)
+- v2.1.326 / v2.1.327: file tools refuse writes to Claude Code's sign-in files such as `.credentials.json`; the Bash permission check asks about (or, where a deny rule may apply or no one can answer, refuses) commands with very long values it can't finish checking. `permissions.blockReadsOutsideWorkingDirectories` asks about more Bash commands in bypass and auto modes, denies some in auto mode, and refuses more Bash commands that name a path under a Read or Edit deny rule (v2.1.327).
+- v2.1.331: in VS Code, permission cards show only Yes and No when `allowManagedPermissionRulesOnly` is set and the card would offer an allow rule. v2.1.334: `Cd(...)` deny rules no longer raise a false "matches no known tool" warning. v2.1.341: Claude Code no longer undoes another program's edit to `settings.json` or deletes mistyped permission rules before warning.
+- v2.1.339: on Windows, temp paths use long names where `%TEMP%` has a short (8.3) name; hooks and permission rules that name the short path should name the long one.
+- Source: https://code.claude.com/docs/en/permissions.md (fetched 2026-12-10); https://code.claude.com/docs/en/changelog.md (2.1.326-2.1.341, fetched 2026-12-10)
 
 ## Related
 
