@@ -6,7 +6,7 @@
 
 ワークフロー全体と権限は integrations の GitHub Actions ページを参照（公式: Publish Kubb builds with GitHub Actions）。入力の最小イメージ:
 
-Adapted (not in the official docs): 公式の `token` は任意（省略時は `id-token: write` の OIDC）。下は CI API key を渡す最小形で、公式ページに同じ断片はない。タグ `v0` は可変のため、本スキルの旧版にあったコミット SHA は 5.40.0 で再確認できていない（Notes 参照）。
+Adapted (not in the official docs): 公式の `token` は任意（省略時は `id-token: write` の OIDC）。下は CI API key を渡す最小形で、公式ページに同じ断片はない。
 
 Adapted (not in the official docs): third-party Actions are pinned to the commit SHA of the tag shown in the trailing comment (resolved 2026-12-10) instead of a mutable tag.
 
@@ -100,7 +100,7 @@ action は `working-directory`（workspace が hoist する場合は lockfile �
 
 - Source: https://kubb.dev/docs/5.x/reference/github-actions （kubb@5.40.0 の docs/5.x/reference/github-actions.md、取得日 2026-12-10）。`secrets.KUBB_STUDIO_TOKEN` は説明用のシークレット名で、原文の値ではない
 - Migration (5.20 → 5.40): `snapshot` は `build` に改名（`kubb studio build`、output `snapshot-id` → `build-id`、`agent-url` → `runner-url`、コメントの `Changes since the previous snapshot` → `Changes since the previous build`、5.34.0 の Studio 用語変更）。`token` は任意になり OIDC（`id-token: write`）で 1 時間 key に交換できる。`install` と `bump` の input、`package-version` が「新しく最後の release より高い」正確な版であること、Dependency install の表、`INPUT_*` / `ACTIONS_*` の除去、`KUBB_BUILD_PATH` の自動設定は docs diff 5.20 → 5.40 による（changelog に個別記録なし）。`package-name` input は 5.40.0 の inputs 表に無い（削除か否かは公式未確認）
-- 本スキルの旧版はコミット SHA `kubb-labs/action@aabd7219…` を pin していたが、5.40.0 の公式ページと本ページは可変タグ `kubb-labs/action@v0` を使う。新しい SHA はここでは解決していない（要 `gh` での確認）
+- 公式ページは可変タグ `kubb-labs/action@v0` を使う。本ページの例は `v0` が指すコミット SHA に pin した（2026-12-10 解決、上記 Adapted 行）
 - 公式ページの「Without a base」「A pull request build gets a prerelease」の挙動は原文どおりで、実機では未検証
 
 ## Related

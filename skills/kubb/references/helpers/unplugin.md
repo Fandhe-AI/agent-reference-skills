@@ -174,7 +174,8 @@ module.exports = {
   import { type Pet, petStatusEnum } from './petStore.openapi.yaml'
   ```
 
-  `input` が一致する config（無ければ最初の `input` を持たない config）を使う。プラグインが別ファイルに書くコード（クライアントランタイムなど）はモジュールに含まれない。`tsc` やエディタの型には公式の openapi-import（`/docs/5.x/integrations/openapi-import`）を追加する。`.json` の import には openapi-import は型を与えない。- Vue CLI の節は 5.20.0 の README と docs 5.x のどちらにも記載がない（旧版ページ由来で残している）。Vue CLI は webpack ベースのため `webpack` 統合と同じ書き方になる想定
+  `input` が一致する config（無ければ最初の `input` を持たない config）を使う。プラグインが別ファイルに書くコード（クライアントランタイムなど）はモジュールに含まれない。`tsc` やエディタの型には公式の openapi-import（`/docs/5.x/integrations/openapi-import`）を追加する。`.json` の import には openapi-import は型を与えない。
+- Vue CLI の節は 5.20.0 の README と docs 5.x のどちらにも記載がない（旧版ページ由来で残している）。Vue CLI は webpack ベースのため `webpack` 統合と同じ書き方になる想定
 - Rolldown と Farm は v5 で追加された統合
 - v5 では config は `kubb/config` の `defineConfig`、`input` は直接指定（`input: { path }` は `KUBB_LEGACY_INPUT`）
 

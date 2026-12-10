@@ -122,6 +122,8 @@ export default defineConfig({
 
 生成ファイルをコミットする場合、`kubb generate --check` は仕様と config に合わなくなった生成ファイルがあるとパイプラインを失敗させる。何も書き込まず、変更される各ファイルを行数付きで列挙する。ジョブが exit code 1 で終了したら `npx kubb generate` を実行して結果をコミットする。exit code 2 は config か生成の失敗、またはジョブのフラグの誤り。`kubb-lock.json` を生成ファイルと一緒にコミットする。check がこれを読んでフォーマット済み出力を認識するため、ジョブにフォーマッターや linter は要らない。
 
+Adapted (not in the official docs): third-party Actions are pinned to the commit SHA of the tag shown in the trailing comment (resolved 2026-12-10) instead of a mutable tag.
+
 ```yaml
 name: Kubb check
 
@@ -132,8 +134,8 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         with:
           node-version: 22
           cache: npm

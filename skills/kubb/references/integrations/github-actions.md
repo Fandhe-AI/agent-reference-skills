@@ -6,8 +6,6 @@
 
 自分でワークフローを書く場合も、先に Studio にリポジトリを追加する（Projects › Edit でプロジェクトを紐付ける）。そのうえで次のワークフローを置く:
 
-Adapted (not in the official docs): 公式の例は可変タグ `actions/checkout@v5` / `kubb-labs/action@v0` を使う。本スキルは 5.40.0 の公式例をそのまま載せ、コミット SHA への pin は再解決していない（Notes 参照）。
-
 Adapted (not in the official docs): third-party Actions are pinned to the commit SHA of the tag shown in the trailing comment (resolved 2026-12-10) instead of a mutable tag.
 
 ```yaml
@@ -138,7 +136,7 @@ Adapted (not in the official docs): third-party Actions are pinned to the commit
 
 - Source: https://kubb.dev/docs/5.x/integrations/github-actions （kubb@5.40.0 の docs/5.x/integrations/github-actions.md、取得日 2026-12-10）
 - Migration (5.20 → 5.40): `snapshot` は `build` に（workflow 名 `Kubb build`、step id・output は `build-id` など、`runner` への改名、5.34.0, #4918）。`token` / `KUBB_TOKEN` が不要になり `id-token: write` による OIDC 交換が標準になった。Trusted workflow・token を外す手順・Dependencies・Supply-chain protection 節は docs diff 5.20 → 5.40 による（changelog に個別記録なし）
-- 5.20 の本スキルは `actions/checkout` と `kubb-labs/action` をコミット SHA に pin していたが、5.40.0 の公式例は可変タグ（`@v5` / `@v0` / `setup-node@v5` / `pnpm/action-setup@v4`）。新しい SHA はここでは解決していない（SHA の確認には `gh` が必要）。本番ワークフローに使う前にコミット SHA へ pin し直すこと。Safe Chain の install script の sha256 `0ad25efe…` は公式ページの値で、ここでは再計算していない
+- 5.40.0 の公式例は可変タグ（`@v5` / `@v0` / `setup-node@v5` / `pnpm/action-setup@v4`）。本ページの例は各タグが指すコミット SHA に pin した（2026-12-10 解決、上記 Adapted 行）。Safe Chain の install script の sha256 `0ad25efe…` は公式ページの値で、ここでは再計算していない
 - tarball URL を別 step に渡すには action に `id` を付けて `steps.<id>.outputs.tarball-url` を読む。入力・出力・実行時挙動は [reference/github-actions](../reference/github-actions.md)
 - build は 7 日で失効する。デフォルトブランチ実行のスケジュールを検討する（[ci.md](./ci.md)）
 

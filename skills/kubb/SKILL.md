@@ -66,7 +66,7 @@ skills/kubb/
       README.md
       parser-md.md
       parser-ts.md
-    kit/                      # 12 ページ（kubb/kit API 概念別）
+    kit/                      # 14 ページ（kubb/kit API 概念別）
       README.md
       adapters.md
       ast.md
@@ -215,10 +215,10 @@ skills/kubb/
 | プラグイン別 how-to（認証・baseURL・interceptors・SSE・transport・エラー処理・シリアライズ・バリデーション） | plugin-guides | [references/plugin-guides/README.md](references/plugin-guides/README.md) |
 | OpenAPI 仕様のパース・アダプター（@kubb/adapter-oas） | adapters | [references/adapters/README.md](references/adapters/README.md) |
 | Kubb の AST から TypeScript / Markdown ソースへの変換（parser-ts / parser-md） | parsers | [references/parsers/README.md](references/parsers/README.md) |
-| Kit API（`kubb/kit`）の概念別リファレンス（plugins / generators / resolvers / hooks / storage） | kit | [references/kit/README.md](references/kit/README.md) |
+| Kit API（`kubb/kit`）の概念別リファレンス（plugins / generators / templates / context / resolvers / hooks / storage） | kit | [references/kit/README.md](references/kit/README.md) |
 | ビルド失敗時の診断メッセージ、JSX 仕様（シリアライズ契約は plugin-guides の fetch- / axios-serialization） | reference | [references/reference/README.md](references/reference/README.md) |
 | CLI 各コマンド（init / generate / validate / studio / add / update / list / remove / search / self-update。mcp は 5.32.0 で削除） | commands | [references/commands/README.md](references/commands/README.md) |
-| Kubb Studio、CI スナップショット、GitHub Actions / GitLab 連携、`*.openapi.yaml` の import（openapi-import） | integrations | [references/integrations/README.md](references/integrations/README.md) |
+| Kubb Studio、CI build、GitHub Actions / GitLab 連携、`*.openapi.yaml` の import（openapi-import） | integrations | [references/integrations/README.md](references/integrations/README.md) |
 | 拡張レジストリ（`kubb add`）の利用・拡張の登録申請 | reference / guides | [references/reference/README.md](references/reference/README.md)（registry）、[references/guides/README.md](references/guides/README.md)（submit-to-the-registry） |
 | CLI ヘルパー概要、MCP サーバー統合、Vite / webpack / Rollup / esbuild / Rolldown / Rspack / Farm / Nuxt / Astro 統合 | helpers | [references/helpers/README.md](references/helpers/README.md) |
 | Claude Code / Claude Desktop 連携、Context7、llms.txt、AI アシスタントからの MCP サーバー利用 | ai | [references/ai/README.md](references/ai/README.md) |

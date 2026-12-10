@@ -17,7 +17,7 @@ import { ast, defineExtension, defineTemplate, createResolver, createRenderer, c
 | コンポーネント | エントリポイント | 役割 | 詳細ページ |
 |-----------|------------|------|-----------|
 | Plugins | `defineExtension` (`kind: 'plugin'`), `addTemplate`, `setResolver` | 主要な拡張ポイント。ファイル命名、出力フォルダ、ライフサイクルフックを所有する | [plugins.md](../kit/plugins.md) |
-| Templates | `defineTemplate` | ノード種別（`'Schema'` / `'Operation'` / `'Operations'`）ごとにファイルを出力する。プラグインの `setup` で `addTemplate` する。旧 `defineGenerator` は非推奨 | 公式 `reference/kit/templates`（本スキルの `kit/` では [generators.md](../kit/generators.md) が旧 API） |
+| Templates | `defineTemplate` | ノード種別（`'Schema'` / `'Operation'` / `'Operations'`）ごとにファイルを出力する。プラグインの `setup` で `addTemplate` する。旧 `defineGenerator` は非推奨 | [templates.md](../kit/templates.md)（旧 API は [generators.md](../kit/generators.md)） |
 | Resolvers | `createResolver`, `Resolver` | ファイル名と出力パスを決定する。他のプラグインが名前で参照する | [resolvers.md](../kit/resolvers.md) |
 | Renderers | `createRenderer`, `jsxRenderer` | テンプレートが返す要素を `FileNode` に変換する。kit は既定で `jsxRenderer` で JSX を描画する | [jsx.md](./jsx.md) |
 | Adapters | `defineExtension` (`kind: 'adapter'`) | 入力仕様を、全プラグインが読み取る universal AST に変換する | [adapters.md](../kit/adapters.md) |
@@ -34,7 +34,7 @@ import { ast, defineExtension, defineTemplate, createResolver, createRenderer, c
 | Engine | `createKubb`, `Diagnostics` | プラグインを実行する `kubb` パッケージの表面と、収集されるエラー | [engine.md](../kit/engine.md) |
 | Unique names | `createRenamer` | 衝突しない名前を払い出す（取られた名前に 2, 3 … を足す、例 `Options2`）。1 ファイル・スコープが複数ソースから名前を宣言するときに使う | 下記 Notes |
 | Lifecycle hooks | `KubbHooks`, `Hookable` | ビルドが発火する全 `kubb:*` フックとペイロード・発火タイミング | [hooks.md](../kit/hooks.md) |
-| Context | `withContext`, `useKubb`, composables | フック内で使う composable | 公式 `reference/kit/context`（本スキルの `kit/` に対応ページなし） |
+| Context | `withContext`, `useKubb`, composables | フック内で使う composable | [context.md](../kit/context.md) |
 | Extension manifest | `kubb-extension.json` | レジストリ・`kubb add`・Studio 向けに拡張パッケージが同梱するファイル | [manifest.md](../kit/manifest.md) |
 | Extension docs | `docs/` | 拡張が kubb.dev 向けに同梱する Markdown ページ | [extension-docs.md](../kit/extension-docs.md) |
 
