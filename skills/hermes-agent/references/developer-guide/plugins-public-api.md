@@ -27,16 +27,16 @@ Single-name entries (module: names):
 | Module | Names |
 |---|---|
 | `hermes_cli.auth_model_picker` | `prompt_model_selection` |
-| `hermes_cli.auth` | `resolve_external_process_provider_credentials` |
+| `hermes_cli.auth` | `resolve_external_process_provider_credentials`, `default_httpx_verify`, `get_provider_auth_state`, `nous_portal_base_url`, `resolve_nous_access_token` |
 | `hermes_cli.plugins` / `plugins_ledger` / `plugins_state` | `PluginContext` / `PluginRegistration` / `PluginState` |
 | `agent.runtime_cwd`, `agent.usage_pricing`, `hermes_cli.auth_constants` | `resolve_agent_cwd`, `CostResult`, `AuthError` |
 | `tools.environments`, `tools.environments.base` | `BaseEnvironment` |
 | `utils` | `atomic_json_write`, `read_json_or_empty` |
 | `gateway.platforms.access_policy_mixin` | `OwnAccessPolicyMixin` |
 | `tools.approval` | `resolve_gateway_approval`, `resolve_gateway_approval_card` |
-| `gateway.approval_actor` | `approval_refusal`, `refusal_text` |
+| `gateway.approval_actor` | `approval_refusal`, `refusal_text`, `approval_is_list_only`, `slash_confirm_refusal`, `clarify_refusal`, `picker_refusal`, `update_prompt_refusal` |
 | `tools.clarify_gateway` | `get_pending`, `resolve_gateway_clarify`, `mark_awaiting_text`, `SKIPPED` |
-| `tools.url_safety` | `is_safe_url`, `create_ssrf_safe_async_client` |
+| `tools.url_safety` | `is_safe_url`, `create_ssrf_safe_async_client`, `create_ssrf_safe_client` |
 | `gateway.platforms._http_client_limits` | `platform_httpx_limits` |
 | `hermes_cli.gateway_setup_wizard` | `print_setup_header`, `confirm_reconfigure`, `offer_home_channel`, `save_env_values`, `prompt_csv` |
 | `hermes_cli.setup` | `prompt`, `prompt_choice`, `prompt_yes_no` |
@@ -44,7 +44,7 @@ Single-name entries (module: names):
 | `tools.skills_sync` / `tools.skill_usage` | `dir_hash` / `read_skill_name` |
 | `gateway.session_context` | `get_session_env` |
 | `agent.redact` | `redact_sensitive_text` |
-| `hermes_cli.plugin_session` | `session_client` |
+| `hermes_cli.plugin_session` | `session_client`, `turn_client`, `turn_origin`, `session_viewers`, `webhook_delivery_platforms`, `session_source`, `in_delegated_child`, `fork_origin` |
 | `agent.browser_page_backend` | `BrowserPageBackend` |
 | `agent.credential_pool_plugin` | `external_process_pool_key` |
 | `hermes_cli.auth_zai_kimi` | `detect_cached_zai_base_url` |
@@ -60,12 +60,9 @@ Single-name entries (module: names):
 | `storage_limits` | `resolved_max_export_messages`, `resolved_max_resume_messages` |
 | `process_identity` | `holder_pid_checkable` |
 | `hermes_dir_acl` | `make_user_dir` |
-| `gateway.approval_actor` | `approval_is_list_only`, `slash_confirm_refusal`, `clarify_refusal`, `picker_refusal`, `update_prompt_refusal` |
 | `approval.slash_confirm` | `resolve` |
-| `tools.url_safety` | `create_ssrf_safe_client` |
 | `gateway.response_filters` | `is_autonomous_silence_response`, `is_intentional_silence_response`, `strip_trailing_silence_marker` |
 | `gateway.platforms.session_model` | `SessionModelPickerProvider`, `SessionModelSettings` |
-| `hermes_cli.plugin_session` | `turn_client`, `turn_origin`, `session_viewers`, `webhook_delivery_platforms`, `session_source`, `in_delegated_child`, `fork_origin` |
 | `agent.file_safety` | `get_read_block_error`, `raise_if_read_blocked`, `is_write_denied`, `get_write_denied_error` |
 | `hermes_yaml` | `safe_load`, `safe_dump` |
 | `hermes_cli.urllib_security` | `open_credentialed_url` |
@@ -82,7 +79,6 @@ Single-name entries (module: names):
 | `agent.process_bootstrap` | `build_keepalive_http_client` |
 | `agent.reasoning_effort` | `bare_gemini_model_id`, `clamp_effort`, `gemini_thinking_config`, `gemini_top_thinking_level` |
 | `agent.ssl_verify` | `resolve_httpx_verify` |
-| `hermes_cli.auth` | `default_httpx_verify`, `get_provider_auth_state`, `nous_portal_base_url`, `resolve_nous_access_token` |
 | `hermes_cli.config_providers` | `get_custom_provider_tls_settings` |
 | `tools.schema_sanitizer` | `normalize_type_array` |
 | `hermes_cli.config_effective` | `load_root_config`, `RootConfigUnavailable` |
