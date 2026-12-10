@@ -14,8 +14,8 @@ Assigning structured scores/labels to an agent's trace (the end-to-end log of mo
 - Unlike black-box evaluations, trace evals expose more data to understand *why* an agent succeeds or fails.
 - Use together with `agent-evals.md`'s decision guide (traces while debugging, datasets/evals once repeatable).
 
-- Agent Builder was deprecated on 2026-06-03 and is scheduled to shut down on 2026-11-30 (ChatKit remains available). To continue, migrate to the Agents SDK or ChatGPT Workspace Agents (Migrate from Agent Builder).
-- The trace evaluation path (Grade all, then the evaluation dashboard) falls under the Evals platform deprecation: existing evals read-only on 2026-10-31, dashboard and API shutdown scheduled for 2026-11-30.
+- Agent Builder was deprecated on 2026-06-03 and shut down on 2026-11-30 (date passed; listed under Past deprecations as of 2026-12-10) (ChatKit remains available). To continue, migrate to the Agents SDK or ChatGPT Workspace Agents (Migrate from Agent Builder).
+- The trace evaluation path (Grade all, then the evaluation dashboard) falls under the Evals platform deprecation: existing evals read-only on 2026-10-31, dashboard and API shutdown on 2026-11-30 (date passed; listed under Past deprecations as of 2026-12-10).
 
 ## Related
 

@@ -17,7 +17,7 @@ Decision guide for choosing between trace grading and dataset/eval runs when eva
 - Trace grading questions to ask: Did the agent pick the right tool? Did a handoff happen when it should have? Did the workflow violate an instruction/safety policy? Did a prompt/routing change improve end-to-end behavior?
 - For code-first SDK workflows, set up tracing/observability first (Integrations and observability guide) before formalizing graders.
 
-- Agent Builder is scheduled to shut down on 2026-11-30 (deprecated 2026-06-03). The Evals platform is also being deprecated: existing evals read-only on 2026-10-31, dashboard and API shutdown scheduled for 2026-11-30.
+- Agent Builder shut down on 2026-11-30 (date passed; listed under Past deprecations as of 2026-12-10) (deprecated 2026-06-03). The Evals platform is also being deprecated: existing evals read-only on 2026-10-31, dashboard and API shutdown on 2026-11-30 (date passed; listed under Past deprecations as of 2026-12-10).
 
 ## Related
 
