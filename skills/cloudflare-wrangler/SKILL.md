@@ -1,8 +1,8 @@
 ---
 name: cloudflare-wrangler
 description: >
-  Cloudflare Workers 開発ツール (Wrangler CLI v4 / @cloudflare/vite-plugin / Vitest 統合 / Miniflare) の
-  リファレンス。wrangler dev / deploy / versions / rollback / tail / secret / types の全フラグ、
+  Cloudflare Workers 開発ツール (Wrangler CLI v4 / @cloudflare/vite-plugin v2 / Vitest 統合 / Miniflare / test server) の
+  リファレンス。wrangler dev / deploy / versions / rollback / tail の全フラグ、
   wrangler.jsonc、.dev.vars、remote bindings、
   @cloudflare/vitest-plugin (旧 vitest-pool-workers)、gradual deployments / version skew、
   Workers Builds、source maps。
@@ -16,11 +16,12 @@ Wrangler CLI・設定ファイル (wrangler.jsonc / wrangler.toml)・ローカ�
 
 ## 対象バージョン
 
-- 出典: developers.cloudflare.com（公式 Markdown twin）。docs にタグが無いため `cloudflare/cloudflare-docs` production SHA `34d908abc615fdf22eeb386b171b9657b9abcf38` と取得日 2026-11-14 で pin（旧 pin `d0995b9` / 2026-11-03 から更新。例中の `compatibility_date: 2026-11-03` は公式例の値のまま）
-- wrangler 4.162.0（依存 workerd 1.20261113.1 / miniflare 5.20261113.0-beta。npm latest の miniflare は 4.20260730.0）。旧 pin 4.156.2 からの差分のうち公式 docs に載っていないもの（`CLOUDFLARE_AUTH_PROFILE` / `d1 export --compatibility` / `wrangler types --include-main-module` 等）はリリースノートのみを根拠に該当ページの Notes に記載
-- @cloudflare/vite-plugin 1.69.1（2.0.0-beta.v.17 は対象外。公式の v2 beta ページは未収録）
-- @cloudflare/vitest-plugin 1.8.2（公式移行ガイドに「`@cloudflare/vitest-plugin` replaces `@cloudflare/vitest-pool-workers`」と明記。旧パッケージ 0.23.0）
-- 新 `cf` CLI（beta）は対象外
+- 出典: developers.cloudflare.com（公式 Markdown twin）。docs にタグが無いため `cloudflare/cloudflare-docs` production SHA `e254aca919db605088bd70e31ec03d57115a13cc` と取得日 2026-12-10 で pin（旧 pin `34d908a` / 2026-11-14 から更新。今回再取得していないページの Source は旧 pin のまま＝未追従。例中の `compatibility_date: 2026-11-03` は公式例の値のまま）
+- wrangler 4.172.1（npm latest、旧 pin 4.162.0。miniflare 依存 5.20261207.1、miniflare の npm latest は 5.20261208.0）。公式 docs に載っていないリリースノートのみ根拠の差分（`CLOUDFLARE_AUTH_PROFILE` / `d1 export --compatibility` / `wrangler types --include-main-module` 等）は該当ページの Notes に記載
+- @cloudflare/vite-plugin 2.0.1（v2 GA。v1 から v2 への移行は `vite-plugin/v2-migration.md`、既存 Worker への導入は `existing-worker.md`。他の vite-plugin ページは v1 記述のまま＝一部未追従。peer の vite は ^7 または ^8）
+- @cloudflare/vitest-plugin 1.11.1（Vitest 4.1 以降と 5 に対応。公式移行ガイドに「`@cloudflare/vitest-plugin` replaces `@cloudflare/vitest-pool-workers`」と明記。旧パッケージ 0.23.0。`/config` サブパスは無く、ヘルパーはパッケージルートから import）
+- 統合テストは公式で test harness から test server に改称（`/workers/testing/test-server/`）。`createTestHarness()`（wrangler）は 4.172.1 でも提供され `test-harness-*` ページが対応、`createTestServer()`（`@cloudflare/test-server` 0.1.6、experimental）は `miniflare/test-server-cf.md` と `miniflare/test-server-migrate-from-create-test-harness.md`
+- 新 `cf` CLI（1.0.0 で npm latest）は本スキルの対象外。コマンド表は公式サイトで生成されるため、Builds / observability tail / Previews 等の周辺で触れる箇所だけ該当ページの Notes に記載
 
 ## 他スキルとの使い分け
 
@@ -116,6 +117,8 @@ skills/cloudflare-wrangler/
       vite-plus.md
       tutorial.md
       api.md
+      v2-migration.md
+      existing-worker.md
       programmatic-configuration.md
       cloudflare-environments.md
       vite-environments.md
@@ -169,6 +172,8 @@ skills/cloudflare-wrangler/
       test-harness-prepare-test-state.md
       test-harness-interact-with-workers.md
       test-harness-integrations.md
+      test-server-cf.md
+      test-server-migrate-from-create-test-harness.md
     ci-cd-deployments/
       README.md
       builds-overview.md
@@ -275,12 +280,13 @@ skills/cloudflare-wrangler/
 | wrangler dev と Vite 開発サーバーのどちらを使うか決めたい | local-development | [references/local-development/README.md](references/local-development/README.md) |
 | `@cloudflare/vite-plugin` / Vite+ (`vp`) を導入・設定したい | vite-plugin | [references/vite-plugin/README.md](references/vite-plugin/README.md) |
 | Vite の Cloudflare environments・静的アセット・secrets を扱いたい | vite-plugin | [references/vite-plugin/README.md](references/vite-plugin/README.md) |
+| `@cloudflare/vite-plugin` v1 から v2 へ移行・既存 Worker に導入したい | vite-plugin | [references/vite-plugin/README.md](references/vite-plugin/README.md) |
 | `wrangler dev` から Vite プラグインへ移行したい | vite-plugin | [references/vite-plugin/README.md](references/vite-plugin/README.md) |
 | `@cloudflare/vitest-plugin` で Workers のテストを書きたい | vitest-integration | [references/vitest-integration/README.md](references/vitest-integration/README.md) |
 | テスト API（`cloudflare:test`）・分離と並行実行・外部リクエストのモックを知りたい | vitest-integration | [references/vitest-integration/README.md](references/vitest-integration/README.md) |
 | `vitest-pool-workers` や `unstable_dev` からの移行手順を知りたい | vitest-integration | [references/vitest-integration/README.md](references/vitest-integration/README.md) |
 | Miniflare を Node.js から起動して Worker をテストしたい | miniflare | [references/miniflare/README.md](references/miniflare/README.md) |
-| test harness / `unstable_startWorker` の使い方を知りたい | miniflare | [references/miniflare/README.md](references/miniflare/README.md) |
+| test harness / test server (`createTestHarness` / `createTestServer`) / `unstable_startWorker` の使い方を知りたい | miniflare | [references/miniflare/README.md](references/miniflare/README.md) |
 | Miniflare の KV / D1 / R2 / DO / Queues シミュレーションを調べたい | miniflare | [references/miniflare/README.md](references/miniflare/README.md) |
 | Workers Builds（Git 連携ビルド）を設定・トラブルシュートしたい | ci-cd-deployments | [references/ci-cd-deployments/README.md](references/ci-cd-deployments/README.md) |
 | GitHub Actions / GitLab CI/CD から Worker をデプロイしたい | ci-cd-deployments | [references/ci-cd-deployments/README.md](references/ci-cd-deployments/README.md) |

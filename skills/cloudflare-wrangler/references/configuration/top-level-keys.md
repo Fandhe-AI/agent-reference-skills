@@ -36,7 +36,7 @@ Apply to the Worker as a whole (and therefore all environments). Cannot be defin
 | `addresses` | `string[]` optional | A list of inbound email addresses that Email Routing routes to this Worker. Each entry is either a literal recipient address (for example, `support@example.com`) or a `*@domain` catch-all (for example, `*@example.com`). Catch-all entries support apex domains only. When you deploy the Worker or its triggers, Wrangler reconciles the Worker's managed Email Routing rules with this list. |
 | `send_metrics` | `boolean` optional | Whether Wrangler should send usage data to Cloudflare for this project. Defaults to `true`. |
 | `dependencies_instrumentation` | `object` optional | Configures npm package dependency instrumentation when deploying or uploading a Worker version. Defaults to enabled. Sub-key `enabled` (`boolean`, default `true`): whether Wrangler should collect and send npm package dependency metadata (package names and versions). |
-| `site` | `object` optional deprecated | See Workers Sites ([workers-sites.md](./workers-sites.md)). Cloudflare Pages and Workers Assets is preferred. Not supported by the Cloudflare Vite plugin. |
+| `site` | `object` optional deprecated | See Workers Sites ([workers-sites.md](./workers-sites.md)). Use Workers Static Assets instead. Not supported by the Cloudflare Vite plugin. |
 
 ### Inheritable keys
 
@@ -55,9 +55,9 @@ Configurable at the top-level, and can be inherited (or overridden) by environme
 | `routes` | `Route[]` optional | An array of routes that your Worker should be deployed to. Only one of `routes` or `route` is required. |
 | `tsconfig` | `string` optional | Path to a custom `tsconfig`. Not applicable with the Cloudflare Vite plugin. |
 | `triggers` | `object` optional | Cron definitions to trigger a Worker's `scheduled` function. See [triggers.md](./triggers.md). |
-| `rules` | `Rule` optional | An ordered list of rules that define which modules to import, and what type to import them as. Needed for `Text`, `Data` and `CompiledWasm` modules, or to treat a `.js` file as an `ESModule` instead of `CommonJS`. Not applicable with the Vite plugin. See [bundling-rules.md](./bundling-rules.md). |
+| `rules` | `Rule` optional | An ordered list of rules that define which modules to import, and what type to import them as. Wrangler appends built-in default rules for `Text` (`**/*.txt`, `**/*.html`, `**/*.sql`), `Data` (`**/*.bin`), and `CompiledWasm` (`**/*.wasm`, `**/*.wasm?module`), so standard text, binary, and Wasm imports do not require custom rules. Add `rules` for non-default file extensions (such as `**/*.md`) or to override how a module is treated (for example, treating a `.js` file as an `ESModule` instead of `CommonJS`). Not applicable with the Vite plugin. See [bundling-rules.md](./bundling-rules.md). |
 | `build` | `Build` optional | Configures a custom build step to be run by Wrangler. See [custom-builds.md](./custom-builds.md). Not applicable with the Vite plugin. |
-| `no_bundle` | `boolean` optional | Skip internal build steps and directly deploy your Worker script. You must have a plain JavaScript Worker with no dependencies. Not applicable with the Vite plugin. |
+| `no_bundle` | `boolean` optional | Skip Wrangler's internal bundling and transpilation steps and deploy your Worker script directly. Your entry point must be ready to run in the Workers runtime without Wrangler transpiling TypeScript or bundling npm dependencies. Relative imports can still target supported modules uploaded alongside the entry point (matched by `rules`, with `find_additional_modules` defaulting to `true`). See [bundling-rules.md](./bundling-rules.md). Not applicable with the Vite plugin. |
 | `find_additional_modules` | `boolean` optional | If true then Wrangler will traverse the file tree below `base_dir`. Any files that match `rules` will be included in the deployed Worker. Defaults to true if `no_bundle` is true, otherwise false. Can only be used with Module format Workers (not Service Worker format). Not applicable with the Vite plugin. |
 | `base_dir` | `string` optional | The directory in which module "rules" should be evaluated when including additional files (via `find_additional_modules`). Defaults to the directory containing the `main` entry point. Not applicable with the Vite plugin. |
 | `preserve_file_names` | `boolean` optional | Whether Wrangler preserves the file names of additional modules bundled with the Worker. The default is to prepend filenames with a content hash, for example `34de60b44167af5c5a709e62a4e20c4f18c9e3b6-favicon.ico`. Not applicable with the Vite plugin. |
@@ -100,6 +100,7 @@ Configurable at the top-level, but cannot be inherited by environments and must 
 - Several keys are "Not applicable if you're using the Cloudflare Vite plugin"; the Vite plugin replaces them with Vite equivalents (`build.minify`, `define`, `resolve.alias`, server options).
 - Docs inconsistency: keys such as `dev`, `alias`, `containers`, `python_modules`, `upload_source_maps`, `browser`, `d1_databases`, `hyperdrive`, `images`, `ai`, `mtls_certificates`, `send_email`, `analytics_engine_datasets` and `dispatch_namespaces` are documented in other sections of the configuration page but do not appear in any of the three key lists above; their inheritance is not stated there.
 - The cloudflare-workers skill covers the runtime behavior of compatibility dates/flags, placement, routes and logpush.
+- Source: https://developers.cloudflare.com/workers/wrangler/configuration/ (cloudflare-docs production `e254aca`, fetched 2026-12-10)
 
 ## Related
 

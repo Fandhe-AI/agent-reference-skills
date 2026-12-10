@@ -1,5 +1,5 @@
 ---
-source: https://developers.cloudflare.com/workers/testing/test-harness/prepare-test-state/
+source: https://developers.cloudflare.com/workers/testing/test-server/prepare-test-state/
 ---
 
 # createTestHarness Prepare Test State

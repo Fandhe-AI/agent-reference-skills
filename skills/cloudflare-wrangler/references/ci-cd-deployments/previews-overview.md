@@ -78,6 +78,8 @@ Limits:
 - You do not need a production deployment before creating a first Preview. Settings added in the dashboard must be copied into the Wrangler file.
 - Workers Builds posts Preview URLs to pull/merge requests; existing Builds Workers need the one-time switch (see `builds-branches-and-paths.md`).
 - Preview commands (`preview`, `preview delete`, `preview secret`, `preview base-config secret`) are documented in [workers.md](../commands/workers.md).
+- Service bindings from a Preview always call a deployed Worker and cannot target another Worker's Preview (updated wording; see `previews-resources.md` for workarounds). Cron Triggers do not invoke a Preview's `scheduled()` handler, and Preview URLs are public by default; configure Cloudflare Access before sharing a Preview that contains private content.
+- Source: https://developers.cloudflare.com/workers/previews/ (cloudflare-docs production `e254aca`, fetched 2026-12-10)
 
 ## Related
 

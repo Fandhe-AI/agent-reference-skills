@@ -83,6 +83,8 @@ Migrating from aliased Version URLs:
 - Version URLs run one uploaded version with production resources and no isolated branch resources; do not use them for branch/PR testing.
 - Wrangler environments create separately named Workers (e.g. `my-worker-staging`) for persistent environments. In the example `dev` has no `previews` block (persistent Worker only); `staging` has one for branch Previews.
 - Use the same `--env` value for every Preview command (create, update, manage, delete); omitting it targets the top-level Worker.
+- Aliased Version URLs created with `wrangler versions upload --preview-alias` do not create branch-isolated resources, and they stop working when their version is deleted under version retention (see `versions-overview.md`).
+- Source: https://developers.cloudflare.com/workers/previews/compare-workflows/ (cloudflare-docs production `e254aca`, fetched 2026-12-10)
 
 ## Related
 

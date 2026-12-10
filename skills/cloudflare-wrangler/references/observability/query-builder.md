@@ -74,6 +74,22 @@ Filter operators:
 - Result views: Visualizations (graphs plus a summary table of raw results), Invocations (logs grouped by invocation, ordered by timestamp), Events (all logs ordered by timestamp, customizable fields).
 - Saved queries (name, description, custom tags) are account-level, shared with all users via unique URL; delete from the **Queries** tab (deleted for all users). Stars are per user.
 - Example: to debug 5xx paths, visualize Count, filter `$workers.event.response.status` greater than or equal to 500, group by `$workers.event.request.path` and `$workers.event.response.status`, then inspect the Invocations tab.
+### Limits
+
+| Description | Limit |
+|-------------|-------|
+| Maximum time range | 7 days |
+| Maximum events returned per request | 2,000 |
+| API requests | 1,200 per 5 minutes (REST API queries also count toward the global Cloudflare API rate limit) |
+| Data read per account | 500 GB per 60 seconds (see `result.statistics.bytes_read`; covers dashboard and API queries) |
+
+Requests over the API or data-read limit return HTTP `429` with a `Retry-After` header.
+
+### Query performance
+
+- Use a shorter time range (largest effect), select a single dataset, filter on `$metadata.service` (the Worker name, or bucket name for R2), prefer Equals over Includes / Regex / Search (which compare text in every event in the range), and use a visualization with Group By to count or summarize instead of retrieving events.
+- If you query the API on a schedule to copy events elsewhere, check whether you can export the data instead (not available for every dataset).
+- Source: https://developers.cloudflare.com/workers/observability/query-builder/ (cloudflare-docs production `e254aca`, fetched 2026-12-10)
 
 ## Related
 

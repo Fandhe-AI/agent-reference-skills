@@ -87,6 +87,8 @@ export default {
 - A request to the Worker returns "Running in Cloudflare-Workers!".
 - Scripts: `npm run dev`, `npm run build`, `npm run preview`, `npm run deploy`.
 - Vite itself (config, Environment API, build): see the vite skill. This plugin only adds the Cloudflare Workers runtime integration.
+- Vite+ (added in the 2026-12-10 revision): to use Vite with formatting, linting, type checking, and testing in one toolchain, see `vite-plus.md`.
+- Source: https://developers.cloudflare.com/workers/vite-plugin/get-started/ (cloudflare-docs production `e254aca`, fetched 2026-12-10)
 
 ## Related
 

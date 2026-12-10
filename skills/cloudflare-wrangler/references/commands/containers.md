@@ -13,7 +13,7 @@ Interact with Containers using Wrangler.
 Build a Container image from a Dockerfile.
 
 ```txt
-wrangler containers build [PATH] [OPTIONS]
+wrangler containers build <PATH> --tag <TAG> [OPTIONS]
 ```
 
 ### `delete`
@@ -150,12 +150,12 @@ wrangler containers list [OPTIONS]
 Push a tagged image to a Cloudflare managed registry, which is automatically integrated with your account.
 
 ```txt
-wrangler containers push [TAG] [OPTIONS]
+wrangler containers push <TAG> [OPTIONS]
 ```
 
 ### `ssh`
 
-Connect to a running Container instance using SSH. Refer to the Containers SSH guide (https://developers.cloudflare.com/containers/guides/ssh/) for configuration details.
+Open a shell in a running Container instance. Refer to the Containers SSH guide (https://developers.cloudflare.com/containers/guides/ssh/) for configuration details.
 
 ```txt
 wrangler containers ssh <INSTANCE_ID> [OPTIONS]
@@ -167,11 +167,7 @@ You can also specify a command to run, instead of the default shell. For example
 wrangler containers ssh <INSTANCE_ID> -- ls -al
 ```
 
-Only the default shell gets a terminal automatically. To run an interactive command, such as `top`, pass `--tty`:
-
-```txt
-wrangler containers ssh <INSTANCE_ID> --tty -- top
-```
+Wrangler runs the command directly, not through a shell. To use shell syntax, run `sh -c`. Wrangler exits with the exit code of the remote command.
 
 ## Options / Props
 
@@ -179,7 +175,7 @@ wrangler containers ssh <INSTANCE_ID> --tty -- top
 
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
-| `PATH` | `string` | — | (optional) Path for the directory containing the Dockerfile to build. |
+| `PATH` | `string` | — | (required) Path for the directory containing the Dockerfile to build. |
 | `-t, --tag` | `string` | — | (required) Name and optionally a tag (format: "name:tag"). |
 | `--path-to-docker` | `string` | "docker" | (optional) Path to your docker binary if it's not on `$PATH`. |
 | `-p, --push` | `boolean` | false | (optional) Push the built image to Cloudflare's managed registry. |
@@ -259,14 +255,18 @@ wrangler containers ssh <INSTANCE_ID> --tty -- top
 
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
-| `INSTANCE_ID` | `string` | — | (required) The ID of the Container instance to SSH into. |
-| `-t, --tty` | `boolean` | — | (optional) Force pseudo-terminal (PTY) allocation. Use this when running an interactive command. |
+| `INSTANCE_ID` | `string` | — | (required) The ID of the Container instance to connect to. |
+| `-t, --tty` | `boolean` | — | (optional) Allocate a pseudo-terminal (PTY). By default, Wrangler allocates one when standard input and standard output are terminals. Pass `--no-tty` to never allocate one. |
+| `--stdio` | `boolean` | — | (optional) Proxy SSH traffic over standard input and standard output. Use this to run Wrangler as an OpenSSH `ProxyCommand`. |
 
 ## Notes
 
 - `list` has no command-specific arguments or flags in the official page.
 - The "required" / "optional" markers in the Description column come from the official page, which has no separate column for them.
 - The Containers product (the `Container` class, images, limits, pricing) is covered by the cloudflare-sandbox-containers skill (https://developers.cloudflare.com/containers/); this page lists only the `wrangler containers` command flags.
+- Signature changes in the official Wrangler tab (verified against the official page, not against a Wrangler `--help` run): `containers build` takes a required `<PATH>`; `containers images delete <IMAGE>`, `containers registries configure <DOMAIN>`, `containers registries delete <DOMAIN>`, and `containers push <TAG>` use required-argument notation in the usage lines.
+- `cf` CLI: the official page now has a Cloudflare CLI (`cf`) tab. In `cf`, application management commands live under `cf containers applications` (for example `cf containers applications list` and `cf containers applications instances list --application-id <APPLICATION_ID>`). Pass `--tag <IMAGE:TAG>` to `cf containers push`, and store private registry credentials in Secrets Store with the `containers` scope before running `cf containers registries create`. The `cf` command tables are generated on the official site and are not transcribed here.
+- Source: https://developers.cloudflare.com/workers/wrangler/commands/containers/ (cloudflare-docs production `e254aca`, fetched 2026-12-10)
 
 ## Related
 

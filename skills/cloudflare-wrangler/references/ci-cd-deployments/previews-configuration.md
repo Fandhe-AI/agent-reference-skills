@@ -114,6 +114,8 @@ Where each setting belongs:
 - If `npx wrangler preview` warns that bindings are missing, the URL is live but runtime configuration is incomplete; copy the missing bindings into `previews` with Preview-safe values.
 - Do not add Queue consumers, Cron Triggers, or production routes to `previews`. Service bindings from a Preview call the bound Worker's production deployment.
 - Dashboard: **Settings** has **Production** / **Previews Base** toggles for Variables and secrets, Bindings, Observability, and Runtime. You can import names/values from production (secrets must be re-entered). Copy the generated `previews` configuration into your Wrangler file to keep deployments in sync.
+- Service bindings from a Preview always call a deployed Worker and cannot target another Worker's Preview: add `previews.services` pointed at a dedicated non-production Worker such as `api-staging` (see `previews-resources.md`). Use test resources for bindings that can affect production: Previews bound to the same D1 `database_id` share data and schema changes.
+- Source: https://developers.cloudflare.com/workers/previews/configuration/ (cloudflare-docs production `e254aca`, fetched 2026-12-10)
 
 ## Related
 

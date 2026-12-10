@@ -137,10 +137,10 @@ Configuration for SSH access to a Container instance through Wrangler. Applies t
 
 | Name | Type | Description |
 |------|------|-------------|
-| `enabled` | `boolean` optional | Whether SSH through Wrangler is enabled. Defaults to `true`. Set `false` to disable SSH access. |
-| `port` | `number` optional | Port for the SSH service. Defaults to `22`. |
+| `enabled` | `boolean` optional | Whether `wrangler containers ssh` can connect. Defaults to `true`. Set `false` to turn off shell and SSH access. |
+| `port` | `number` optional | Port for the SSH service. Defaults to `22`. Only OpenSSH connections use it. |
 
-`authorized_keys` entries (public keys that can be used to SSH into a Container):
+`authorized_keys` entries (public keys that can be used to connect to a Container with OpenSSH; a shell opened with `wrangler containers ssh` does not need one):
 
 | Name | Type | Description |
 |------|------|-------------|
@@ -154,7 +154,7 @@ Configuration for SSH access to a Container instance through Wrangler. Applies t
 - Docs quirk: the `observability` option is listed twice in the source option list (once as "Overrides the root Worker observability configuration", once with the sub-keys); merged here.
 - Container runtime behavior and the Durable Object Container API are documented by the Containers docs.
 - Container runtime variables: the 2026-11-14 official page says to pass them to `ctx.container.start()`; the previous revision pointed to secret bindings or `envVars` on the Container class.
-- Source: https://developers.cloudflare.com/workers/wrangler/configuration/ (cloudflare-docs production `34d908a`, fetched 2026-11-14)
+- Source: https://developers.cloudflare.com/workers/wrangler/configuration/ (cloudflare-docs production `e254aca`, fetched 2026-12-10)
 
 ## Related
 

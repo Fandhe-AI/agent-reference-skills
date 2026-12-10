@@ -30,7 +30,6 @@ All under https://github.com/cloudflare/workers-sdk/tree/main/fixtures/vitest-pl
 | Recipe | Directory |
 |--------|-----------|
 | Basic unit and integration tests for Workers using `exports.default` | `basics-unit-integration-self` |
-| Basic unit and integration tests for Pages Functions using `exports.default` | `pages-functions-unit-integration-self` |
 | Basic integration tests using an auxiliary Worker | `basics-integration-auxiliary` |
 | Tests using KV, R2 and the Cache API | `kv-r2-caches` |
 | Tests using D1 with migrations | `d1` |
@@ -48,6 +47,11 @@ All under https://github.com/cloudflare/workers-sdk/tree/main/fixtures/vitest-pl
 | Mock Workers AI and Vectorize bindings in unit tests | `ai-vectorize` |
 | Tests using the Images binding | `images` |
 | Tests mocking Workers Assets | `workers-assets` |
+
+## Notes
+
+- The official recipes list no longer includes the Pages Functions `exports.default` recipe (`pages-functions-unit-integration-self`); it was removed from the table above.
+- Source: https://developers.cloudflare.com/workers/testing/vitest-integration/recipes/ (cloudflare-docs production `e254aca`, fetched 2026-12-10)
 
 ## Related
 

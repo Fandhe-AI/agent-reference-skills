@@ -193,7 +193,7 @@ it("increments count", async () => {
 });
 ```
 
-- `reset()`: `Promise<void>` - deletes all data from all attached bindings; useful for resetting state between test blocks.
+- `reset()`: `Promise<void>` - clears simulated KV, R2, D1, and Cache API storage, as well as storage in evictable Durable Object namespaces. It does not clear remote bindings or restore seeded state. For D1, it deletes tables and migration history as well as rows. For resetting storage between sequential tests and reapplying D1 migrations, see `isolation-and-concurrency.md`.
 
 ```ts
 import { reset } from "cloudflare:test";
@@ -228,7 +228,7 @@ afterEach(async () => {
 
 ### `cloudflare:test` exports: D1
 
-- `applyD1Migrations(db:D1Database, migrations:D1Migration[], migrationTableName?:string)`: `Promise<void>` - applies all un-applied D1 migrations in `migrations` to `db`, recording state in the `migrationsTableName` table (default `d1_migrations`). Get the `migrations` array from `readD1Migrations()` of `@cloudflare/vitest-plugin/config` inside Node.js. Recipe: https://github.com/cloudflare/workers-sdk/tree/main/fixtures/vitest-plugin-examples/d1
+- `applyD1Migrations(db:D1Database, migrations:D1Migration[], migrationTableName?:string)`: `Promise<void>` - applies all un-applied D1 migrations in `migrations` to `db`, recording state in the `migrationsTableName` table (default `d1_migrations`). Get the `migrations` array from `readD1Migrations()` of `@cloudflare/vitest-plugin` inside Node.js. Recipe: https://github.com/cloudflare/workers-sdk/tree/main/fixtures/vitest-plugin-examples/d1
 
 ### `cloudflare:test` exports: Secrets Store
 
@@ -474,10 +474,10 @@ it("introspects instances created through ctx.exports", async () => {
 - The official page describes both modules as plugin-provided and test-file-only; only `cloudflare:test` has that restriction. `cloudflare:workers` is a runtime module also used from Worker source.
 - `SELF` and `env` from `cloudflare:test` are deprecated in favor of `cloudflare:workers` (see [migrate-from-vitest-3-to-vitest-4.md](./migrate-from-vitest-3-to-vitest-4.md)).
 - As of cloudflare-docs production `34d908a` (fetched 2026-11-14) the official `introspectWorkflow` example uses `await introspector.get()` and the explicit-disposal example disposes in `finally`; earlier revisions called `get()` without `await` and disposed in `catch`, which this page had corrected. The queue `createMessageBatch` example now includes `attempts: 1`.
-- Source: https://developers.cloudflare.com/workers/testing/vitest-integration/test-apis/ (cloudflare-docs production `34d908a`, fetched 2026-11-14)
-- The D1 bullet above and `configuration.md` reference `@cloudflare/vitest-plugin/config` for `readD1Migrations`, while the configuration examples import it from `@cloudflare/vitest-plugin`; both subpaths are covered by the rename in migrate-to-vitest-plugin.md.
+- The 2026-12-10 revision of the official page now refers to `readD1Migrations` as exported from `@cloudflare/vitest-plugin` (not a `/config` subpath), matching the examples; see migrate-to-vitest-plugin.md.
 - Docs inconsistency: the D1 text says "`migrationsTableName`" while the signature parameter is `migrationTableName`.
 - Vitest itself (test API, config, mocking): see the vitest skill. This package only provides the Workers runtime pool/plugin. Durable Objects, Queues and Workflows are covered by the cloudflare-stateful skill (https://developers.cloudflare.com/durable-objects/ , https://developers.cloudflare.com/queues/ , https://developers.cloudflare.com/workflows/ ); for Secrets Store see https://developers.cloudflare.com/secrets-store/ .
+- Source: https://developers.cloudflare.com/workers/testing/vitest-integration/test-apis/ (cloudflare-docs production `e254aca`, fetched 2026-12-10)
 
 ## Related
 

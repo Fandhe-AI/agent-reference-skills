@@ -185,6 +185,12 @@ No command-specific flags.
 - Workers KV Instant (`--experimental-mode instant`) is in private beta; enroll via your Cloudflare account team.
 - KV binding API (`env.KV.get/put`) belongs to the cloudflare-storage skill.
 - Each command also accepts the global flags; see the global flags page.
+- `cf` CLI: the official page now has a Cloudflare CLI (`cf`) tab with `cf kv namespaces` (create, list, get, update, delete), `cf kv keys` (put, list, get, delete, bulk-get, bulk-put, bulk-delete), and `cf kv metadata get`. `cf kv` commands act on remote KV namespaces by default and identify namespaces by `--namespace-id` (there is no `--binding` shortcut); pass `--local` on `cf kv keys` commands to target local development state (`cf kv metadata get` targets the remote API). For bulk operations use `--body` to pass JSON (for example `--body "$(cat keys.json)"`). To create a KV Instant namespace pass `--namespace-mode instant` (the Wrangler flag above is `--experimental-mode instant`):
+
+```sh
+cf kv namespaces create --title APP_CONFIG --namespace-mode instant
+```
+- Source: https://developers.cloudflare.com/workers/wrangler/commands/kv/ (cloudflare-docs production `e254aca`, fetched 2026-12-10)
 
 ## Related
 

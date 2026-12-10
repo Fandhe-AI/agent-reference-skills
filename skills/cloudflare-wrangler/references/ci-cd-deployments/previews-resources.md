@@ -276,7 +276,49 @@ D1 per-branch override:
 - D1: set `migrations_dir` in `wrangler.preview-migrations.jsonc` (default `migrations`); both files must point to the same physical database; run the migration command once per shared `database_id`; apply migrations before `wrangler preview`.
 - Limitations: service bindings from a Preview reach only the production bound Worker (use `ctx.exports` to stay within the Preview). Workflow bindings do not create Workflows (a new name fails with `workflow.not_found`; Previews bound to one Workflow share instances; automatic per-Preview provisioning is planned). Previews can produce to Queues but cannot consume (one consumer per queue); messages to a production queue can be consumed by production. Cron Triggers target production (test via a function callable from `scheduled()` and a test route). Production routes, custom domains, and Queue consumers are not taken over by Previews; use Preview URLs.
 - The `env` container binding example now uses `env.MY_CONTAINER.getByName("tenant-a")` instead of `getContainer()` from `@cloudflare/containers` (cloudflare-docs change "Replace @cloudflare/containers with ctx.container").
-- Source: https://developers.cloudflare.com/workers/previews/resources/ (cloudflare-docs production `34d908a`, fetched 2026-11-14)
+- Service bindings (updated): a service binding in a Preview always calls a deployed Worker and cannot target another Worker's Preview, even if both Workers have a Preview for the same branch. If you copy a production service binding (such as `"service": "api"`) into `previews.services`, requests from your Preview read and write production data even when the target Worker's own Preview uses isolated resources. To avoid touching production data, point `previews.services` at a dedicated non-production Worker (for example `api-staging`), or send HTTP requests to the target Worker's Preview URL (for example by configuring the URL in `previews.vars` and protecting it with Cloudflare Access). For a same-account `fetch()` to another Worker's `workers.dev` URL, enable `global_fetch_strictly_public` on the calling Worker to avoid error 1042; if Access protects the target Preview, configure a Service Auth policy and send the Access service token with each request. For calls within the same Worker use `ctx.exports`.
+
+```jsonc
+{
+	"name": "web",
+	"services": [
+		{
+			"binding": "API",
+			"service": "api"
+		}
+	],
+	"previews": {
+		"services": [
+			{
+				"binding": "API",
+				"service": "api-staging"
+			}
+		]
+	}
+}
+```
+
+- `cloudflare.config.ts` (`cf`): use `isPreview` to select account-level resources, and declare Durable Objects in `worker.exports` with `exports.durableObject({ storage: "sqlite" })` and call `ctx.exports.Counter` for automatic per-Preview namespace isolation. `bindings.durableObject({ worker: "my-worker", exportName: "Counter" })` targets the named Worker's deployed namespace, so it does not provide that isolation.
+
+```ts
+import { bindings, defineConfig } from "cf/config";
+
+export default defineConfig(({ isPreview }) => ({
+	worker: {
+		name: "my-worker",
+		entrypoint: "./src/index.ts",
+		compatibilityDate: "$today",
+		env: {
+			DB: bindings.d1({
+				id: isPreview
+					? "<PREVIEW_DATABASE_ID>"
+					: "<PRODUCTION_DATABASE_ID>",
+			}),
+		},
+	},
+}));
+```
+- Source: https://developers.cloudflare.com/workers/previews/resources/ (cloudflare-docs production `e254aca`, fetched 2026-12-10)
 
 ## Related
 
