@@ -11,6 +11,8 @@ By default, a command that exits with a code other than `0` fails its step. Some
 - **Read why it failed.** Get the command, the exit code, and the end of its output. See [Read the failure](#read-the-failure).
 - **The same rule in Inngest CI.** `$` throws, and `$({ exitCodes: "any" })` returns. See [Inngest CI](https://www.inngest.com/docs-markdown/labs/ci/commands).
 
+Adapted (not in the official docs): the `find` command uses the `$` tag so `needle` is passed as an argument instead of being interpreted by the shell, with `--` to stop grep option injection.
+
 ```typescript
 import { getCommandError } from "inngest/experimental";
 
@@ -18,9 +20,7 @@ await using sb = await step.sandbox.create("review");
 
 await sb.sh("install", "npm ci");
 
-const hit = await sb.sh("find", `grep -q ${needle} /work/log`, {
-  exitCodes: [0, 1],
-});
+const hit = await sb.$({ exitCodes: [0, 1] })`grep -q -- ${needle} /work/log`;
 
 const probe = await sb.sh("probe", "./flaky-tool", { exitCodes: "any" });
 
@@ -82,6 +82,7 @@ For timeouts and capacity errors, `getSandboxError(err)` returns `code`, `retrya
 
 - Sandboxes are experimental (imported from `inngest/experimental`; TypeScript SDK 4.25.0+); the API can change.
 - `getCommandError` and `getSandboxError` are exported from `inngest/experimental`.
+- Adapted from the official docs: the first example's `sb.sh("find", `grep -q ${needle} /work/log`, ...)` interpolated `needle` into a raw shell string; it now uses the `$` tag (auto-quoted arguments) with `--`.
 - Source: https://www.inngest.com/docs-markdown/sandboxes/features/exit-codes (retrieved 2026-12-10)
 
 ## Related

@@ -30,14 +30,20 @@ It's useful when:
 
 #### Watch a pull request
 
+Adapted (not in the official docs): the client is created with `middleware: [inboxMiddleware()]`, which `step.subscribe` needs in inngest@4.27.0 (see Notes).
+
 This function merges a pull request once it is approved and its checks pass.
 
 ```typescript
 import { eventType, Inngest } from "inngest";
+import { inboxMiddleware } from "inngest/experimental";
 import { z } from "zod";
 import { mergePr } from "./github";
 
-const inngest = new Inngest({ id: "github-bot" });
+const inngest = new Inngest({
+  id: "github-bot",
+  middleware: [inboxMiddleware()],
+});
 
 const prOpened = eventType("github/pr.opened", {
   schema: z.object({ pr: z.number() }),
@@ -235,7 +241,7 @@ Use `step.subscribe()` to open an inbox inside a run: every matching event that 
 
 - `id` (string): The ID of the step. Opening the inbox is one step.
 
-- `sources` (InboxSources): One source or an array of them. A source is an event name, an eventType(), or an object:The event to receive.An expression the event must match. The arriving event is async and the event that started the run is event, as in step.waitForEvent(). See writing expressions.
+- `sources` (InboxSources): One source or an array of them. A source is an event name, an eventType(), or an object with `event` (the event to receive) and `if` (an expression the event must match). The arriving event is async and the event that started the run is event, as in step.waitForEvent(). See writing expressions.
 
 ```ts
 // One source
@@ -258,7 +264,7 @@ A message is the event as it was sent, with `name`, `data`, `id`, `ts` and `v`. 
 
 With several sources, narrow a message with `message.is(type)`, which takes one event type or an array. [`eventType.is(message)`](https://www.inngest.com/docs-markdown/reference/typescript/v4/functions/triggers#narrowing-with-is) works too.
 
-Import the types with `import type { Inbox, InboxMessage } from "inngest"`. `InboxMessage<typeof inbox>` is the type of an inbox's messages, for code that handles them outside the loop:
+Import the types with `import type { Inbox, InboxMessage } from "inngest/experimental"` (the official page says `"inngest"`; see Notes). `InboxMessage<typeof inbox>` is the type of an inbox's messages, for code that handles them outside the loop:
 
 ```ts
 const kindOf = (message: InboxMessage<typeof activity>) => {

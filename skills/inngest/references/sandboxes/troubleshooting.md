@@ -8,6 +8,23 @@ When a Sandbox operation fails, find its step in the run trace or inspect the di
 
 > **Open beta.** Sandboxes are available on Pro plans and above. The guidance below describes the `inngest@4.21.1+` beta; selecting an image and Sandbox tools need `inngest@4.25.0+`. The API and limits can change.
 
+Snippet taken from https://www.inngest.com/docs-markdown/sandboxes/best-practices, applied to the readiness failure described under "Create returns an ID but the Sandbox is not ready": keep the ID with `runningTimeout: false`, wait separately, and destroy in `finally`.
+
+```typescript
+const sandbox = await inngest.sandboxes.create({
+  name: `job-${jobId}`,
+  vcpu: 1,
+  memoryMb: 1024,
+  runningTimeout: false, // get the ID before the readiness wait
+});
+
+try {
+  await sandbox.waitUntilRunning();
+} finally {
+  await sandbox.destroy();
+}
+```
+
 ### Before you retry
 
 1. **Find the operation.** Record whether the call used `step.sandbox`, `inngest.sandboxes`, or REST. For an SDK error, read `SandboxError.action`, `code`, `ambiguous`, `retryable`, `requestId`, and any Sandbox, process, or snapshot ID. Branch on the code, not the message. A `SandboxValidationError` has no `code`: the SDK rejected the options before sending the request, or could not read the response. Fix the call rather than retrying it.
