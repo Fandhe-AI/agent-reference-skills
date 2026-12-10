@@ -2,7 +2,7 @@
 
 # Apps Sessions Compliance API
 
-Compliance Access Key endpoints for session transcripts of Claude apps: local sessions (run on the user's machine, e.g. Cowork in Claude Desktop, Claude Code) and remote sessions (Cowork sessions in Anthropic-managed cloud environments). 5 endpoints.
+Compliance Access Key endpoints for session transcripts of Claude apps: local sessions (run on the user's machine, e.g. Cowork in Claude Desktop, Claude Code) and remote sessions (Cowork, Claude Tag, and new-experience project sessions in Anthropic-managed cloud environments). 5 endpoints.
 
 ## Signature / Usage
 
