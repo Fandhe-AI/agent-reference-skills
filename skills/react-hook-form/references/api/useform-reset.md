@@ -113,6 +113,14 @@ From the v7.92.0 release notes:
 - "Fix repeated `reset()` calls and error focusing with `keepFieldsRef` and memoized inputs (#14023)"
 - "Fix `handleSubmit` incorrectly updating form state after `reset()` during asynchronous callbacks (#13991)"
 
+From the v7.93.0 release notes:
+
+- "Fix pending asynchronous validation overwriting reset state (#14042)"
+- "Fix `reset` failing when a form control is named `reset` (#14037)"
+- "Fix `reset` and `resetField` retaining native validation messages (#14067)"
+- "Fix `reset` not preserving mounted form state with `keepValues` (#14087)"
+- "Fix `reset` not applying values with `keepDefaultValues` and `shouldUnregister` (#14086)"
+
 ## Related
 
 - [useForm — resetField](./useform-resetfield.md)

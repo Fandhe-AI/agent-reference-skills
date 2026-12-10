@@ -211,6 +211,13 @@ From the v7.92.0 release notes:
 
 - "Fix default values not being applied correctly to selects with disabled optgroups (#13953)"
 
+From the v7.93.0 release notes:
+
+- "Fix `useForm` not preserving options from an existing `formControl` (#14046)"
+- "Fix `isValid` not stopping at the first invalid nested field (#14043)"
+- "Fix stale validation results after nested value changes (#14053)"
+- "Fix resolver-based `isValid` checks triggering native validation messages (#14064)"
+
 ## Related
 
 - [useForm — register](./useform-register.md)

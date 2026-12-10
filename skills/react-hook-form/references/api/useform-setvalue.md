@@ -129,6 +129,11 @@ From the v7.92.0 release notes:
 
 - "Fix `setValue` not selecting checkbox options with empty string values (#13950)"
 
+From the v7.93.0 release notes:
+
+- "Fix `setValue` not preserving registered object fields when setting parent values (#14068)"
+- "Fix `setValue` not clearing multiple select options for nullish values (#14075)"
+
 ## Related
 
 - [useForm — setValues](./useform-setvalues.md)
