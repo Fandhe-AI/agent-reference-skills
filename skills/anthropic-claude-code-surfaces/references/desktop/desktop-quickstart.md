@@ -1,4 +1,4 @@
-<!-- source: https://code.claude.com/docs/en/desktop-quickstart.md / last verified: 2026-11-14 -->
+<!-- source: https://code.claude.com/docs/en/desktop-quickstart.md / last verified: 2026-12-10 -->
 
 # Get started with the desktop app
 
@@ -33,7 +33,7 @@ Create a CLAUDE.md with instructions for this codebase
 - Check the permission mode in the row under the prompt box: in Auto or Accept edits, Claude applies file changes and a `+12 -1` indicator appears for the diff view; in Manual, Claude proposes each change and waits for approval
 - Session isolation in its own worktree requires Git (most Macs include it; on Windows install Git for Windows). Claude Desktop before 1.49585.0 asked for Git before any local session
 - Next steps the page points to: interrupt and steer (stop button, or type a correction and press **Enter**), `@filename` context, `/` skills and plugins, `/code-review`, permission modes (Auto, Manual, Accept edits, Plan), pane layout and terminal (**Ctrl+\`**), app preview in the Browser pane, PR monitoring, scheduled tasks, parallel sessions, tasks pane, side chat, cloud sessions, and connectors
-- Source: https://code.claude.com/docs/en/desktop-quickstart.md (fetched 2026-11-14)
+- Source: https://code.claude.com/docs/en/desktop-quickstart.md (fetched 2026-12-10)
 
 ## Related
 

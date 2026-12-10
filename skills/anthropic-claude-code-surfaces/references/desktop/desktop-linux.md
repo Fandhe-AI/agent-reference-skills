@@ -1,4 +1,4 @@
-<!-- source: https://code.claude.com/docs/en/desktop-linux.md / last verified: 2026-11-14 -->
+<!-- source: https://code.claude.com/docs/en/desktop-linux.md / last verified: 2026-12-10 -->
 
 # Claude Desktop on Linux (beta)
 
@@ -64,7 +64,7 @@ The app checks these requirements once at launch: restart it after installing pa
 - The desktop app doesn't update itself on Linux; updates arrive through `apt update && apt upgrade` or the graphical software updater. Uninstalling the package also removes the repository entry and signing key it registered; if you added the repository entry yourself, also `sudo rm /etc/apt/sources.list.d/claude-desktop.list`. The `.deb` bundles the signing key at `/usr/share/keyrings/claude-desktop-archive-keyring.asc` and, unless `CLAUDE_DESKTOP_ADD_REPO` is turned off, registers the repository
 - "Your sign-in won't be saved on this device": the sign-in is kept in the desktop keyring (GNOME Keyring or KDE Wallet). With no keyring installed on a non-KDE desktop (for example after `--no-install-recommends`), `sudo apt install gnome-keyring`. On KDE Plasma with GNOME Keyring also installed, the two conflict: `sudo apt remove gnome-keyring`, then restart the computer. If the keyring is locked, unlock it. Then restart the app, sign in, quit, and relaunch to confirm the sign-in persists
 - If the repository lookup in the `.deb` download fails with `Remote file name has no length`, the repository index couldn't be fetched (for example `downloads.claude.ai` is blocked) or no package exists for the architecture
-- Source: https://code.claude.com/docs/en/desktop-linux.md (fetched 2026-11-14)
+- Source: https://code.claude.com/docs/en/desktop-linux.md (fetched 2026-12-10)
 
 ## Related
 
