@@ -1,7 +1,7 @@
 # Azure スキル群（azure-*）の引き継ぎ資料（保留中）
 
 Microsoft Azure のリファレンススキル群 `azure-*` の作成計画・決定・前処理の結果をまとめた引き継ぎ資料。
-計画・決定・生成器・取得データ・unit 一式（合計約 4.8 GB）は、すべて gitignore 済みの `_/` 配下にあり、リポジトリには入っていない。
+計画・決定・生成器・取得データ・unit 一式（合計約 4.8 GB）の作業場所は gitignore 済みの `_/` 配下。生成器・検査ツールと小さな決定表は、別の PR でリポジトリ直下の `tools/azure/` に保管する（2026-12-11 時点。4 章）。取得データと生成した unit は保管しない。
 ローカルのデータが失われても、本書だけで作業を最初から再開できることを目的とする。追跡 issue は #2280。
 
 本書の数値は、2026-12-11 時点のローカル成果物（`_/tools/azure/` の Markdown・TSV・実行ログ）から転記した。
@@ -199,7 +199,7 @@ tier はページの frontmatter `original_content_git_url` が指す原本リ�
 
 ## 4. 生成器と検査
 
-**生成器・検査ツールはすべて `_/tools/azure/tools/`（gitignore 済み、約 1 MB・Python / シェル 70 ファイル）にあり、リポジトリには入っていない。** ローカルが失われた場合は、本章の仕様（と `layout.md` の書式。4.1 節に要点を写した）から作り直す必要がある。ツールをリポジトリに入れるかは未決（10 章）。
+**生成器・検査ツールの作業場所は `_/tools/azure/tools/`（gitignore 済み、約 1 MB・Python / シェル 70 ファイル）。2026-12-11 時点で、これらと小さな決定表はリポジトリ直下の `tools/azure/` に保管する（別の PR。`_/tools/azure/` と同じ構成で、復元方法は `tools/azure/README.md`）。** 復元するには `tools/azure/` を `_/tools/azure/` へ写す。取得データ（整形済みの Learn ページ・pin した spec の写し・`toc.json` 等）と生成物・unit（`out/gen*`・`out/units-*`・`out/guides-units-*`）は保管しないため、3 章と本章の手順で取得・生成し直す。
 多くは AWS（`_/tools/aws/tools/`）・GCP（`_/tools/gcp/`）の同名ツールを複製して Azure 用に変えたもの。
 
 ### 4.1 生成ページの書式（`layout.md` v1.8 の要点）
@@ -543,7 +543,7 @@ AWS で確定した運用の補足（作業記録から）:
 
 ### 8.1 準備（起票の前）
 
-1. ローカル成果物が残っているか確かめる（11 章の一覧）。失われていれば、本書の 3・4 章に従って取得・生成をやり直す（取得日が新しくなるので pin も更新する）。
+1. ローカル成果物が残っているか確かめる（11 章の一覧）。失われていれば、リポジトリの `tools/azure/` を `_/tools/azure/` へ写してツールと決定表を戻し、本書の 3・4 章に従って取得・生成をやり直す（取得日が新しくなるので pin も更新する）。
 2. 残っていても、取得日（2026-12-02）からの差分を確かめる: REST spec の `main`、az CLI の版、azurerm のタグ、Learn の本文（`git_commit_id` の変化）。進んでいれば再生成・再取得するか、2026-12-02 の pin のまま進めるかを決める。
 3. `$S` の clone（4.2 節の表）を取り直す。手書きガイドの再整形をするなら生の Markdown も再取得する。
 4. 依頼書 `brief-guides.md`・`brief-gen.md` と、2 つの issue テンプレート（`out/guides-units-v8/ISSUE_TEMPLATE.md`、`out/units-v7/ISSUE_TEMPLATE.md`）に 7 章の訂正の規則を足す。ガイド用テンプレートの規則 10（編集者の注意書き）を書き換える。
@@ -614,7 +614,7 @@ AWS 波 1 では `autoMerge: true` でも、ほとんどの PR がランの外�
 | --- | --- |
 | 規模の再承認 | 承認は約 1,370 PR（2026-12-02）。現在の計画は 1,445 unit。再承認の記録は無い |
 | PR を 300 KB 未満にするか | 機械生成の 37 unit がファイルだけで 300,000 B 超。unit を作り直すか、local-llm なしのマージで進めるか未決 |
-| ツールのリポジトリへの取り込み | `_/tools/azure/tools/`（約 1 MB）はリポジトリに無い。コミットするか未決 |
+| ツールのリポジトリへの保管 | 2026-12-11 に、ツールと小さな決定表を `tools/azure/` に保管する別の PR を作る方針。取得データと生成物・unit は保管しない |
 | `FILING.tsv` の生成方法 | 作ったスクリプトが `tools/` に見当たらない（未確認） |
 | `$S` の clone の取り方 | `specs` 以外の clone 方法（sparse の設定等）と `cliext/sha.txt` の作り方は未確認 |
 | 保留 36 unit の解除手順 | 5.3 節の案。確認済み値の許可リストへの移し方と `FILING.tsv` の再生成は未実施 |
@@ -646,7 +646,7 @@ AWS 波 1 では `autoMerge: true` でも、ほとんどの PR がランの外�
 | `$Z/brief-gen.md` | 機械生成の依頼書（layout・REST / az / RBAC / 索引の生成器・LICENSE・全件生成・unit 計画） |
 | `$Z/brief-guides.md` | 手書きガイドの依頼書（棚卸し・取得と整形・unit・issue テンプレートと試行） |
 | `$Z/estimate*.txt`、`estimate2_pr1500.txt` | 見積もり（第 1 版・第 2 版、1,500 行で数えた版） |
-| `$Z/tools/` | 生成器・検査ツール（4.5 節） |
+| `$Z/tools/` | 生成器・検査ツール（4.5 節）。リポジトリの `tools/azure/` に保管（別の PR） |
 | `$Z/data/` | 棚卸しと割り当ての表（`services.tsv`・`assign*.tsv`・`old_names.tsv`・`retirements.tsv`・`rest_providers.tsv`・`rest_ops.tsv`・`az_groups.tsv`・`az_commands.tsv`・`sdk_packages.tsv`・`rbac_*.tsv` 等）、`toc/`（toc.json 314 件）、`specs-pinned/`（spec の写し）、`guides/pages-v8/`（整形済みガイド）、`check_allow.tsv`、`secret_allow.tsv`・`secret_held.tsv`（値の sha256 のみ） |
 | `$Z/lic/` | ライセンス文の写し（取得 2026-12-02） |
 | `$Z/evidence-A/` | 整形の前後の実物、節索引、導入確認のログ |
