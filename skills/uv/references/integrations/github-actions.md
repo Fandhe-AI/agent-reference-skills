@@ -20,10 +20,20 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Install uv
-        uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9 # v9.0.0
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
-          # Install a specific version of uv.
-          version: "0.13.8"
+          version: latest-known
+          require-checksums: true
+```
+
+By default `astral-sh/setup-uv` installs the newest uv release. `version: latest-known` installs the newest release for which the pinned action has a bundled checksum; with `require-checksums: true`, installation fails if the action has no checksum for the runner's platform. To pin uv to a specific release:
+
+```yaml
+      - name: Install uv
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version: "0.13.9"
+          require-checksums: true
 ```
 
 ## Setting up Python
@@ -64,8 +74,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Install uv and set the Python version
-        uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9 # v9.0.0
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
+          version: latest-known
+          require-checksums: true
           python-version: ${{ matrix.python-version }}
 ```
 
@@ -91,8 +103,10 @@ jobs:
 
 ```yaml
 - name: Enable caching
-  uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9 # v9.0.0
+  uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
   with:
+    version: latest-known
+    require-checksums: true
     enable-cache: true
 ```
 
@@ -185,8 +199,10 @@ jobs:
           persist-credentials: false
 
       - name: Install uv
-        uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9 # v9.0.0
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
+          version: latest-known
+          require-checksums: true
           enable-cache: false
 
       - name: Build
@@ -214,8 +230,10 @@ jobs:
       id-token: write
     steps:
       - name: Install uv
-        uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9 # v9.0.0
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
+          version: latest-known
+          require-checksums: true
           enable-cache: false
 
       - name: Download distributions artifact
@@ -242,6 +260,7 @@ $ git push --tags
 
 - This page covers `setup-uv` and uv-side configuration only; for GitHub Actions syntax in general, see the github-docs skill.
 - The `UV_PROJECT_ENVIRONMENT` setting can install to the system Python environment instead of creating a virtual environment.
+- Source: https://docs.astral.sh/uv/guides/integration/github/ (uv 0.13.13, tag `0.13.13`; fetched 2026-12-10). The 0.13.13 guide uses `astral-sh/setup-uv` v10.4.0 (commit `1db35dd8eee11c5894872e0b383ae6c406cf738d`, tag ref confirmed via the GitHub API) with `version: latest-known` and `require-checksums: true`; its pinned-version example uses `0.13.9`.
 - Standalone publishing example: `astral-sh/trusted-publishing-examples`.
 
 ## Related

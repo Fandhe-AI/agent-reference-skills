@@ -41,6 +41,7 @@ no-proxy = ["localhost", "127.0.0.1"]
 | `no-index` | `bool` | `false` | Ignore all registry indexes (e.g., PyPI), relying on direct URL dependencies and those from `--find-links`. |
 | `no-proxy` | `list[str]` | `None` | A list of hosts to exclude from proxying. |
 | `offline` | `bool` | `false` | Disable network access, relying only on locally cached data and locally available files. |
+| `proxy-index` | `dict` | `[]` | The proxy indexes to use when resolving and downloading packages (preview feature `proxy-index`). `proxy-for` selects the upstream index by name or Simple API URL. uv looks up packages at the proxy's `url` and downloads files under the proxy's `artifact-base-url`. In lockfiles, uv records the upstream index URL; for package file URLs, uv replaces the proxy's `artifact-base-url` with the upstream index's `artifact-base-url`. Use `[[tool.uv.proxy-index]]` in `pyproject.toml` and `[[proxy-index]]` in `uv.toml`. |
 | `publish-url` | `str` | `"https://upload.pypi.org/legacy/"` | The URL for publishing packages to the Python package index. |
 | `system-certs` | `bool` | `false` | Load TLS certificates from the platform's native certificate store instead of the bundled Mozilla root certificates. |
 | `trusted-publishing` | `str` | `automatic` | Configure trusted publishing. By default uv checks for trusted publishing in a supported environment (GitHub Actions and GitLab CI/CD) but ignores it if it is not configured. |
@@ -48,6 +49,19 @@ no-proxy = ["localhost", "127.0.0.1"]
 Examples from the reference:
 
 Each snippet is an independent example; do not combine conflicting options (e.g., `index-url` with `no-index` / `offline`).
+
+```toml
+[[tool.uv.index]]
+name = "pypi"
+url = "https://pypi.org/simple/"
+default = true
+
+[[tool.uv.proxy-index]]
+name = "socket"
+url = "https://proxy.example.com/simple/"
+artifact-base-url = "https://proxy.example.com/files/"
+proxy-for = "pypi"
+```
 
 ```toml
 [tool.uv]
