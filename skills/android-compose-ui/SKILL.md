@@ -13,7 +13,7 @@ user-invocable: false
 Jetpack Compose (androidx.compose) の UI 基盤に関する公式ドキュメントを蒸留したスキル。
 ユーザーのタスクに応じて適切な README.md を読み、そこから個別ファイルへ辿ること。
 
-対象バージョン: Compose BOM 2026.09.00（compose foundation / foundation-layout / ui / ui-text / runtime 1.12.1、material3.adaptive 1.3.0）。Compose 1.12 は compileSdk 37、AGP 9.2.0 以降が必要。1.13 系（最新 1.13.0-rc01、2026-11-04 公開、安定版は未リリース）はプレリリースのため各ページ Notes の 1 行記載のみ（出典: https://developer.android.com/develop/ui/compose/bom/bom-mapping 、https://developer.android.com/jetpack/androidx/releases/compose-foundation 、取得 2026-11-14。BOM 2026.09.00 が表の最新）。
+対象バージョン: Compose BOM 2026.12.00（compose foundation / foundation-layout / ui / ui-text / runtime 1.13.1、material3.adaptive 1.3.0。BOM pom で実測、取得 2026-12-10）。Compose 1.13 の安定版は 2026-11-18 公開（1.13.1 は 2026-12-02）で、リリースノートは compileSdk 37.1 を要求（AGP の最低版は公式未確認）。1.13 の変更（FlexBox / Grid 安定化、`LazyLayoutCacheWindow` の安定化と `cacheWindow` 引数、`computedStateOf`、`WindowPosture`、`BasicTextField(value, onValueChange)` / `VisualTransformation` の非推奨化など）は 1.12.1 → 1.13.1 のソース jar 差分で確認した範囲を各ページの Notes に `Migration (1.12 → 1.13)` として記載。確認していない 1.13 の変更（Slider 系・blur・PolygonShape 等の周辺 API）は未収録。1.14 系は alpha のため対象外（出典: https://developer.android.com/develop/ui/compose/bom/bom-mapping 、https://developer.android.com/jetpack/androidx/releases/compose-foundation 、https://dl.google.com/android/maven2/androidx/compose/compose-bom/2026.12.00/compose-bom-2026.12.00.pom）。1.12.1 を基準に書いたシグネチャ（`styles.md` 等）は 1.13.1 で差分なしと確認できたものを除き未再照合。
 
 ## ディレクトリ構成
 

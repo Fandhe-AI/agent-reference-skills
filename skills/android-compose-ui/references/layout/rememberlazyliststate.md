@@ -11,8 +11,9 @@ public fun rememberLazyListState(
     initialFirstVisibleItemScrollOffset: Int = 0,
 ): LazyListState
 
-// Experimental overloads (1.12.1, @ExperimentalFoundationApi)
+// Experimental overloads (@ExperimentalFoundationApi; both @Deprecated in 1.13.1)
 @ExperimentalFoundationApi
+@Deprecated("Providing `LazyLayoutCacheWindow` via `LazyColumn` or `LazyRow` composables should be preferred over using `LazyListPrefetchStrategy` here.")
 @Composable
 public fun rememberLazyListState(
     initialFirstVisibleItemIndex: Int = 0,
@@ -21,6 +22,7 @@ public fun rememberLazyListState(
 ): LazyListState
 
 @ExperimentalFoundationApi
+@Deprecated("`CacheWindow` is now specified via lazy list composable arguments as `CacheWindow`.")
 @Composable
 public fun rememberLazyListState(
     cacheWindow: LazyLayoutCacheWindow,
@@ -66,8 +68,9 @@ Button(onClick = { coroutineScope.launch { listState.animateScrollToItem(0) } })
 - Changing `initialFirstVisibleItemIndex`/`Offset` after first composition has no effect since the state is remembered.
 - Avoid reading `layoutInfo` directly during composition to prevent infinite recomposition loops; prefer `derivedStateOf` for derived booleans (e.g. "show scroll-to-top button").
 - Package: `androidx.compose.foundation.lazy`.
-- `rememberLazyGridState` (`androidx.compose.foundation.lazy.grid`) has the equivalent experimental `cacheWindow: LazyLayoutCacheWindow` overload in 1.12.1.
-- Migration (pre-release): Compose Foundation 1.13.0-alpha01 deprecates providing `LazyLayoutCacheWindow` / `LazyGridPrefetchStrategy` via `LazyGridState`, and 1.13.0-alpha03 deprecates the same for `LazyListState`, in favor of providing a `LazyLayoutCacheWindow` to the composable function (`LazyColumn` / `LazyRow`). 1.13.0-alpha03 also deprecates `LazyListPrefetchStrategy`, `LazyListPrefetchScope` and `LazyListPrefetchResultScope`. 1.13.0-alpha01 makes `LazyLayoutCacheWindow` stable. None of this applies to stable 1.12.1.
+- `rememberLazyGridState` (`androidx.compose.foundation.lazy.grid`) has the equivalent experimental `cacheWindow: LazyLayoutCacheWindow` overload (1.12.1: not deprecated; 1.13.1: `@Deprecated`).
+- Migration (1.12 → 1.13): `LazyLayoutCacheWindow` is stable (1.13.0-alpha01). Providing a `LazyLayoutCacheWindow` / `LazyGridPrefetchStrategy` via `LazyGridState` is deprecated (1.13.0-alpha01), as is the same via `LazyListState` (1.13.0-alpha03); pass a `LazyLayoutCacheWindow` to the composable (`LazyColumn` / `LazyRow`) instead. 1.13.0-alpha03 also deprecates `LazyListPrefetchStrategy`, `LazyListPrefetchScope` and `LazyListPrefetchResultScope`. Verified: the two overloads above carry `@Deprecated` in the 1.13.1 sources jar.
+- Source: https://developer.android.com/jetpack/androidx/releases/compose-foundation (retrieved 2026-12-10); https://dl.google.com/android/maven2/androidx/compose/foundation/foundation-android/1.13.1/foundation-android-1.13.1-sources.jar
 
 ## Related
 
