@@ -157,7 +157,6 @@ The following JSON example shows the corresponding `AssumeRoleWithWebIdentity` e
 ## Notes
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_outbound_cross_partition_auditing.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_outbound_cross_partition_auditing.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
-- Caution: the CloudTrail events are sample records; the account IDs, access key IDs and request IDs are AWS documentation placeholders.
 - Distance: external-service OIDC federation from GitHub Actions is covered by the github-docs skill, and Claude Console / OpenAI organization administration by anthropic-admin-platform / openai-platform-ops; this page covers only the AWS IAM / AWS STS side.
 
 ## Related

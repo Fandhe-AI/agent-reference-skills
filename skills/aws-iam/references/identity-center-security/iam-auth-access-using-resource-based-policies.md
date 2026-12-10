@@ -71,7 +71,6 @@ Adapted (not in the official docs): the display line numbers (` 1. ` etc.) in th
 - Source: https://docs.aws.amazon.com/singlesignon/latest/userguide/iam-auth-access-using-resource-based-policies.html (Markdown twin https://docs.aws.amazon.com/singlesignon/latest/userguide/iam-auth-access-using-resource-based-policies.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-13)
 - Adapted: the source snippet carries display line numbers (` 1. {` ...); they were removed here so the policy parses as JSON.
 - Corrected from the official docs: the source lists the permission as `RevokeTokenWithIAM ` (no `sso-oauth:` prefix); the Service Authorization Reference (https://docs.aws.amazon.com/service-authorization/latest/reference/list_sso-oidc.html, retrieved 2026-12-01) names it `sso-oauth:RevokeTokenWithIAM`, so the prefix was added.
-- Caution: the example policy sets `"Principal"` to one IAM role and `"Resource"` to `"*"` (this application); use your own role ARN before real use.
 
 ## Related
 

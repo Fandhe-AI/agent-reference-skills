@@ -112,7 +112,6 @@ Authorization: Bearer <bearer_token>
 
 - Source: https://docs.aws.amazon.com/singlesignon/latest/userguide/manage-your-identity-source-attribute-use.html (Markdown twin https://docs.aws.amazon.com/singlesignon/latest/userguide/manage-your-identity-source-attribute-use.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-13)
 - Snippet taken from https://docs.aws.amazon.com/singlesignon/latest/developerguide/createuser.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed; the page lists the SCIM user attributes that IAM Identity Center supports, and the borrowed snippet shows a SCIM create-user request that carries those attributes.
-- Caution: in the borrowed snippet, {tenant_id} and <bearer_token> are placeholders; use the SCIM endpoint and access token shown by IAM Identity Center, and keep the access token secret.
 
 ## Related
 
