@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud backup-dr restore-verification-plan-associations create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder, also in its description; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud backup-dr restore-verification-plan-associations create - create a
@@ -28,18 +30,17 @@ DESCRIPTION
 
 EXAMPLES
     To create a new restore verification plan association sample-association
-    under restore verification plan sample-plan in project sample-project and
+    under restore verification plan sample-plan in project PROJECT_ID and
     location us-central1 for resource type compute.googleapis.com/Instance with
     restore template
-    projects/sample-project/locations/us-central1/restoreTemplates/sample-template,
+    projects/PROJECT_ID/locations/us-central1/restoreTemplates/sample-template,
     run:
 
         $ gcloud backup-dr restore-verification-plan-associations create \
             sample-association --restore-verification-plan=sample-plan \
-            --project=sample-project --location=us-central1 \
+            --project=PROJECT_ID --location=us-central1 \
             --resource-type=compute.googleapis.com/Instance \
-            --restore-template=projects/sample-project/locations/\
-        us-central1/restoreTemplates/sample-template
+            --restore-template=projects/PROJECT_ID/locations/us-central1/restoreTemplates/sample-template
 
 POSITIONAL ARGUMENTS
      Restore Verification Plan Association resource - Name of the restore
@@ -148,18 +149,9 @@ NOTES
         $ gcloud beta backup-dr restore-verification-plan-associations create
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
-
-```bash
-gcloud backup-dr restore-verification-plan-associations create sample-association \
-    --restore-verification-plan=sample-plan \
-    --project=sample-project \
-    --location=us-central1 \
-    --resource-type=compute.googleapis.com/Instance \
-    --restore-template=projects/sample-project/locations/us-central1/restoreTemplates/sample-template
-```
-
 ### gcloud backup-dr restore-verification-plan-associations delete
+
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder, also in its description; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -177,12 +169,12 @@ DESCRIPTION
 
 EXAMPLES
     To delete a restore verification plan association sample-association under
-    restore verification plan sample-plan in project sample-project and
+    restore verification plan sample-plan in project PROJECT_ID and
     location us-central1, run:
 
         $ gcloud backup-dr restore-verification-plan-associations delete \
             sample-association --restore-verification-plan=sample-plan \
-            --project=sample-project --location=us-central1
+            --project=PROJECT_ID --location=us-central1
 
 POSITIONAL ARGUMENTS
      Restore Verification Plan Association resource - Name of the restore
@@ -254,6 +246,8 @@ NOTES
 
 ### gcloud backup-dr restore-verification-plan-associations describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`RESTORE_VERIFICATION_PLAN_ASSOCIATION_ID`, `RESTORE_VERIFICATION_PLAN_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud backup-dr restore-verification-plan-associations describe - show
@@ -270,12 +264,13 @@ DESCRIPTION
     verification plan association.
 
 EXAMPLES
-    To view details for restore verification plan association my-association
-    under restore verification plan my-plan in location us-central1, run:
+    To view details for restore verification plan association RESTORE_VERIFICATION_PLAN_ASSOCIATION_ID
+    under restore verification plan RESTORE_VERIFICATION_PLAN_ID in location us-central1, run:
 
         $ gcloud backup-dr restore-verification-plan-associations describe \
-            my-association --restore-verification-plan=my-plan \
-            --location=us-central1
+            RESTORE_VERIFICATION_PLAN_ASSOCIATION_ID --restore-verification-plan=RESTORE_VERIFICATION_PLAN_ID \
+            --location=us-central1 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Restore verification plan association resource - Name of the restore
@@ -454,6 +449,8 @@ NOTES
 
 ### gcloud backup-dr restore-verification-plan-associations trigger-restore-verification
 
+Adapted (not in the official docs): in this help text, the `trigger-restore-verification` example names the target project with the `PROJECT_ID` placeholder, also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud backup-dr restore-verification-plan-associations
@@ -473,13 +470,13 @@ DESCRIPTION
 
 EXAMPLES
     To trigger a restore verification for association sample-association under
-    restore verification plan sample-plan in project sample-project and
+    restore verification plan sample-plan in project PROJECT_ID and
     location us-central1, run:
 
         $ gcloud backup-dr restore-verification-plan-associations \
             trigger-restore-verification sample-association \
             --restore-verification-plan=sample-plan \
-            --project=sample-project --location=us-central1
+            --project=PROJECT_ID --location=us-central1
 
 POSITIONAL ARGUMENTS
      Restore Verification Plan Association resource - Name of the restore
@@ -700,11 +697,45 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud backup-dr restore-verification-plan-associations create` | `RESTORE_VERIFICATION_PLAN_ASSOCIATION` | POSITIONAL ARGUMENTS | ID of the Restore Verification Plan Association or fully qualified identifier for the Restore Verification Plan Association. |
+| `gcloud backup-dr restore-verification-plan-associations create` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location of the Restore Verification Plan Association. |
+| `gcloud backup-dr restore-verification-plan-associations create` | `--restore-verification-plan=RESTORE_VERIFICATION_PLAN` | POSITIONAL ARGUMENTS | The ID of the Restore Verification Plan. |
+| `gcloud backup-dr restore-verification-plan-associations create` | `--resource-type=RESOURCE_TYPE` | REQUIRED FLAGS | Type of the Google Cloud resource to associate. |
+| `gcloud backup-dr restore-verification-plan-associations create` | `--restore-template=RESTORE_TEMPLATE` | REQUIRED FLAGS | ID of the Restore Template or fully qualified identifier for the Restore Template. |
+| `gcloud backup-dr restore-verification-plan-associations create` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud backup-dr restore-verification-plan-associations create` | `--description=DESCRIPTION` | OPTIONAL FLAGS | The description of the restore verification plan association. |
+| `gcloud backup-dr restore-verification-plan-associations create` | `--labels=[KEY=VALUE,...]` | OPTIONAL FLAGS | Optional resource labels to represent metadata provided by the user. |
+| `gcloud backup-dr restore-verification-plan-associations delete` | `RESTORE_VERIFICATION_PLAN_ASSOCIATION` | POSITIONAL ARGUMENTS | ID of the Restore Verification Plan Association or fully qualified identifier for the Restore Verification Plan Association. |
+| `gcloud backup-dr restore-verification-plan-associations delete` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location of the Restore Verification Plan Association. |
+| `gcloud backup-dr restore-verification-plan-associations delete` | `--restore-verification-plan=RESTORE_VERIFICATION_PLAN` | POSITIONAL ARGUMENTS | The ID of the Restore Verification Plan. |
+| `gcloud backup-dr restore-verification-plan-associations delete` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud backup-dr restore-verification-plan-associations describe` | `RESTORE_VERIFICATION_PLAN_ASSOCIATION` | POSITIONAL ARGUMENTS | ID of the restore\_verification\_plan\_association or fully qualified identifier for the restore\_verification\_plan\_association. |
+| `gcloud backup-dr restore-verification-plan-associations describe` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Location ID of the resource. |
+| `gcloud backup-dr restore-verification-plan-associations describe` | `--restore-verification-plan=RESTORE_VERIFICATION_PLAN` | POSITIONAL ARGUMENTS | The ID of the Restore Verification Plan. |
+| `gcloud backup-dr restore-verification-plan-associations list` | `--location=LOCATION` | FLAGS | Location ID of the resource. |
+| `gcloud backup-dr restore-verification-plan-associations list` | `--restore-verification-plan=RESTORE_VERIFICATION_PLAN` | FLAGS | ID of the restore\_verification\_plan or fully qualified identifier for the restore\_verification\_plan. |
+| `gcloud backup-dr restore-verification-plan-associations list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud backup-dr restore-verification-plan-associations list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud backup-dr restore-verification-plan-associations list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud backup-dr restore-verification-plan-associations list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud backup-dr restore-verification-plan-associations list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud backup-dr restore-verification-plan-associations trigger-restore-verification` | `RESTORE_VERIFICATION_PLAN_ASSOCIATION` | POSITIONAL ARGUMENTS | ID of the Restore Verification Plan Association or fully qualified identifier for the Restore Verification Plan Association. |
+| `gcloud backup-dr restore-verification-plan-associations trigger-restore-verification` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location of the Restore Verification Plan Association. |
+| `gcloud backup-dr restore-verification-plan-associations trigger-restore-verification` | `--restore-verification-plan=RESTORE_VERIFICATION_PLAN` | POSITIONAL ARGUMENTS | The ID of the Restore Verification Plan. |
+| `gcloud backup-dr restore-verification-plan-associations trigger-restore-verification` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+
 ## Notes
 
-- Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `trigger-restore-verification` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
+- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/backup-dr/restore-verification-plan-associations (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
