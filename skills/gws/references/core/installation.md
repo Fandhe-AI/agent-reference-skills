@@ -47,6 +47,9 @@ gws auth login
 - Source: https://github.com/googleworkspace/cli/blob/v0.22.5/CHANGELOG.md#0225
 - A Google Cloud project with OAuth credentials is required for interactive use. Service accounts do not require `gws auth login`.
 - This project is not an officially supported Google product. Breaking changes are expected before v1.0.
+- Official successor (README on `main`, commit 8e945ee, retrieved 2026-12-10; not in the v0.22.5 tag): Google now provides an officially supported Google Workspace CLI, `gwscli`, built for AI agents. `gws` remains a community project and "keeps working", but the README states that future development will be concentrated on `gwscli`. `gwscli` is a separate tool with a curated command set (not one command per API method), so `gws` commands in this skill do not apply to it.
+- Source: https://github.com/googleworkspace/cli/blob/8e945eed/README.md#moving-to-the-official-google-workspace-cli
+- Source: https://developers.google.com/workspace/guides/workspace-cli
 
 ## Related
 
