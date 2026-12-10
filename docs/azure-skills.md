@@ -37,7 +37,7 @@ Microsoft Azure のリファレンススキル群 `azure-*` の作成計画・�
 | --- | --- | --- |
 | Phase 0（取得方式・混入物・長いページ・サービス棚卸しと割り当て・退役・命名衝突・三ツール導入確認・ライセンス・REST / az / SDK / RBAC の棚卸し・見積もり・検査スクリプト） | 完了（2026-12-02） | `$Z/phase0-summary.md`、`$Z/phase0-A.md`、`$Z/phase0-B.md`、`$Z/decisions.md` |
 | 機械生成器（REST・az CLI・RBAC・索引・Terraform azurerm・LICENSE.md・SKILL.md 部品） | 完了。最終の全件生成は `out/gen7` | `$Z/tools/gen_*.py`、`$Z/tools/gen_all.sh`、`$Z/layout.md`（v1.8） |
-| 機械生成の全件生成と検査 | 完了（`run_checks.sh` の結果は 3.4 節） | `$Z/out/gen7/`、`$Z/out/gen7-checks/` |
+| 機械生成の全件生成と検査 | 完了（`run_checks.sh` の結果は 4.2 節） | `$Z/out/gen7/`、`$Z/out/gen7-checks/` |
 | 手書きガイドの棚卸し・取得・整形 | 完了（unit v8） | `$Z/data/guides/pages-v8/`、`$Z/phase1-guides.md` |
 | 全 unit の計画（PR 単位） | 完了: 手書きガイド 942 unit、機械生成 503 unit | `$Z/out/guides-units-v8/`、`$Z/out/units-v7/` |
 | issue テンプレート | 手書きガイド用（テンプレート v3）と機械生成用（テンプレート m2）がある | `$Z/out/guides-units-v8/ISSUE_TEMPLATE.md`、`$Z/out/units-v7/ISSUE_TEMPLATE.md` |
@@ -278,7 +278,7 @@ python3 -I "$Z/tools/simulate_units.py" <gen root> <repo skills dir> <units dir>
 - `plan_units.py`: 機械生成ページを PR 単位（`<skill>-m<n>.txt`、1 行 1 ファイル）に分ける。上限 4,350 行 / 328,000 バイト（4,500 / 340,000 から部分版 SKILL.md の予約 150 行 / 12,000 バイトを引いた値）。LICENSE.md は機械生成の最初の unit に数える。
 - `mark_held_units.py`: 保留中の値（`data/secret_held.tsv`、値の sha256 のみ）を含むページのある unit に `held_for_secret_review` を、保留の unit のページへ相対リンクする unit（推移的）に `blocked_by_held` を付ける。
 - `simulate_units.py`: main の現状 + 各 PR を順に足したとき、各時点でページ内の相対リンクがすべて解決するかを確かめる（ファイルは書かない）。units-v7 で `unresolved links total 0`。
-- `unit_tree.py build <unit> <worktree>` / `unit_tree.py check <unit> <worktree> [--base <rev>]`: 1 unit を worktree に組み立て・検査する（issue テンプレート m2 が使う。5.3 節）。
+- `unit_tree.py build <unit> <worktree>` / `unit_tree.py check <unit> <worktree> [--base <rev>]`: 1 unit を worktree に組み立て・検査する（issue テンプレート m2 が使う。検査の内容は 4.4 節、保留 unit の拒否は 5.3 節）。
 - 起票用の索引 `out/units-v7/FILING.tsv`（列: unit・skill・part・files・lines・bytes・depends_on・status）を作ったスクリプトは `tools/` に見当たらない（生成方法は未確認）。
 
 ### 4.3 手書きガイドのパイプライン
