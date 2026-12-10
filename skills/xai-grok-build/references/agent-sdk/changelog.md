@@ -34,7 +34,7 @@ agent-sdk update
 
 ## Notes
 
-- This page is a version/date/sections table, not a full copy: the individual bullets of releases 0.7.2 and earlier are not reproduced, except the short Breaking changes and Minimum versions entries below. Releases 0.7.3 to 0.7.7 are reproduced in full under "Releases 0.7.3 to 0.7.7 (verbatim)". Read the source page for the complete per-release bullets of older releases.
+- This page is a version/date/sections table, not a full copy: the individual bullets of releases 0.7.2 and earlier are not reproduced, except the short Breaking changes and Minimum versions entries below. Releases 0.7.3 to 0.7.7 are reproduced in full in the release sections below. Read the source page for the complete per-release bullets of older releases.
 - 0.5.0 Breaking changes (verbatim):
   - No change to which file tools an `fs` agent has or what they do. Their results now use Grok Build's native tool-call shape instead of Agent SDK's earlier MCP-style text, in `tool_call` events, transcripts, and direct tool calls. The same holds without `fs`. Update code that parses these results. For example, a direct `read` call returns `{ status: "success", value: { content } }` instead of numbered lines.
   - With `fs`, a `tools` list gets only the file tools it names. Add `"read"`, `"ls"`, `"glob"`, `"grep"`, `"edit"`, and `"delete"` to keep them.
