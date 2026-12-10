@@ -121,6 +121,7 @@ Return:
 - v7.91.0: "Fix `useWatch` not updating default values when the watched name changes (#13859)"
 - v7.92.0: "Fix `useWatch` missing `reset()` updates on mount in React Native (#13974)"
 - v7.92.0: "Fix `useWatch` compute cache not synchronizing when `compute` is removed (#13987)"
+- v7.93.0: "Fix `useWatch` unnecessarily recomputing values during cleanup (#14045)"
 
 ## Related
 

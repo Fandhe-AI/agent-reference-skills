@@ -46,9 +46,9 @@ export default function App() {
 
 ## Notes
 
-- Supported libraries include Yup, Zod, Superstruct, Joi, Vest, Class Validator, io-ts, Nope, computed-types, typanion, Ajv, TypeBox, ArkType, Valibot, TypeSchema, effect-ts, VineJS, fluentvalidation-ts, ata-validator, and any library that implements Standard Schema. See the up-to-date list in the `@hookform/resolvers` repo.
+- Supported libraries include Yup, Zod, Superstruct, Joi, Vest, Class Validator, io-ts, Nope, computed-types, typanion, Ajv, TypeBox, ArkType, Valibot, TypeSchema (https://github.com/decs/typeschema), effect-ts, VineJS, fluentvalidation-ts, ata-validator, and any library that implements Standard Schema. See the up-to-date list in the `@hookform/resolvers` repo.
 - For complete TypeScript examples with Zod and Yup, see the React Hook Form integration guides (https://react-hook-form.com/integrations).
-- Source: https://react-hook-form.com/get-started#SchemaValidation (documentation master c0511c9, fetched 2026-11-14)
+- Source: https://react-hook-form.com/get-started#SchemaValidation (documentation master 522f555, fetched 2026-12-10)
 
 ## Related
 

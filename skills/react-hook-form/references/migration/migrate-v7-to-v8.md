@@ -195,7 +195,7 @@ replace(newItems)
 
 ## Notes
 
-- v8 is a beta: the latest v8 release is `v8.0.0-beta.5` (2026-10-23, GitHub prerelease). This skill documents the stable v7 line (v7.92.0); the other pages describe v7 APIs and behavior. Install v7 with `npm install react-hook-form` (the default `latest` tag), and v8 only with `npm install react-hook-form@beta`.
+- v8 is a beta: the latest v8 release is `v8.0.0-beta.5` (2026-10-23, GitHub prerelease). This skill documents the stable v7 line (v7.93.0); the other pages describe v7 APIs and behavior. Install v7 with `npm install react-hook-form` (the default `latest` tag), and v8 only with `npm install react-hook-form@beta`.
 - The official page title is "Migrate V7 to V8 (BETA)". The `setValue` section states that, as of the beta, the planned `setValue` / `useFieldArray` change has not shipped yet.
 - Existing v7 pages in this skill (for example `useFieldArray` with `id` / `keyName`, `watch(callback)`, `<Watch names>`) stay valid for v7; the sections above list what v8 changes.
 - Source: https://react-hook-form.com/migrate-v7-to-v8 (documentation master c0511c9, fetched 2026-11-14)

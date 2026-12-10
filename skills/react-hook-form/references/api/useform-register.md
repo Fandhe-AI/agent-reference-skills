@@ -208,6 +208,14 @@ From the v7.92.0 release notes:
 
 - "Fix `register` overwriting untouched range and color input defaults (#14007)"
 
+From the v7.93.0 release notes:
+
+- "Fix `register` not recording disabled state on first registration (#14029)"
+- "Fix `handleSubmit` not stopping at the first invalid nested field with native validation (#14026)"
+- "Fix native validation reporting on disabled group inputs (#14031)"
+- "Fix `register` retaining removed validation dependencies (#14062)"
+- "Fix resolver-based `isValid` checks triggering native validation messages (#14064)"
+
 ## Related
 
 - [useForm — unregister](./useform-unregister.md)

@@ -134,6 +134,8 @@ useForm({ defaultValues: { firstName: "" } })
 - v7.92.0: "Fix `useController` reading stale `shouldUnregister` options (#13956, #13996)"
 - v7.92.0: "Fix `useController` dirty tracking with controller-level `defaultValue` (#14001)"
 - v7.92.0: "Fix `useFormState` and `Controller` unnecessarily cloning form state during mount and unmount (#13945)"
+- v7.93.0: "Fix `Controller` required validation passing for empty file inputs (#14061)"
+- v7.93.0: "Fix `useController` dirty state becoming inconsistent when a `shouldUnregister` field remounts (#14081)"
 
 ## Related
 
