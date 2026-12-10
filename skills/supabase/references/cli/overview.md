@@ -236,7 +236,7 @@ v3 公式 CLI リファレンスには未掲載（ガイドは experimental と�
 
 ## 設定ファイル
 
-`supabase init` で生成される `supabase/config.toml` がプロジェクトの設定ファイル。
+`supabase init` で生成される `supabase/config.jsonc`（v3.4.0 以降。それ以前、および `supabase config convert --to toml` で変換した場合は `supabase/config.toml`）がプロジェクトの設定ファイル。以下の例は TOML 表記。
 
 ```toml
 [project]

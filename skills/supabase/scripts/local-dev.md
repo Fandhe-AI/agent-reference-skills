@@ -8,7 +8,7 @@
 supabase init
 ```
 
-`supabase/` ディレクトリと `config.toml` を生成する。
+`supabase/` ディレクトリと `config.jsonc` を生成する（v3.4.0 以降。それ以前、および `--to toml` で変換した場合は `config.toml`）。
 
 ## IDE 設定を対話的に構成して初期化（CLI 3.6.0）
 
