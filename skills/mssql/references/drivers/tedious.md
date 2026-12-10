@@ -24,7 +24,7 @@ require('mssql').connect({...config, beforeConnect: conn => {
 | `beforeConnect(conn)` | Function | Invoked before opening the connection. The parameter `conn` is the configured tedious `Connection`. Can be used for attaching event handlers. |
 | `options.instanceName` | string | The instance name to connect to. The SQL Server Browser service must be running on the database server, and UDP port 1434 on the database server must be reachable. |
 | `options.useUTC` | boolean | Whether or not use UTC time for values without time zone offset (default: `true`). |
-| `options.encrypt` | boolean | Whether or not the connection will be encrypted (default: `true`). |
+| `options.encrypt` | boolean \| `'strict'` | Whether or not the connection will be encrypted, or `'strict'` to use TDS 8.0 strict encryption (default: `true`). In a connection string, `Encrypt=strict` sets `'strict'`. |
 | `options.tdsVersion` | string | The version of TDS to use (default: `7_4`, available: `7_1`, `7_2`, `7_3_A`, `7_3_B`, `7_4`). |
 | `options.appName` | string | Application name used for SQL server logging. |
 | `options.abortTransactionOnError` | boolean | Whether to rollback a transaction automatically if any error is encountered during the given transaction's execution. This sets the value for `XACT_ABORT` during the initial SQL phase of a connection. |
@@ -46,6 +46,7 @@ On top of the extra options, an `authentication` property can be added to the po
 - Migration (v11 → v12): upgraded bundled `tedious` to version 19. (v10 → v11: version 18; v9 → v10: version 16; v8 → v9: version 15; v7 → v8: version 14; v6 → v7: version 11; v5 → v6: version 6.)
 - Migration (v6 → v7): tedious config option `trustServerCertificate` now defaults to `false` if not supplied.
 - Migration (v5 → v6): `options.encrypt` now defaults to `true`.
+- Source: https://raw.githubusercontent.com/tediousjs/node-mssql/v12.8.4/README.md (tag v12.8.4, fetched 2026-12-10)
 
 ## Related
 
