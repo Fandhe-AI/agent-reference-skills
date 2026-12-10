@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud transfer jobs create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`SOURCE_AGENT_POOL_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud transfer jobs create - create a Transfer Service transfer job
@@ -61,7 +63,8 @@ EXAMPLES
     Storage bucket "foo" into the "baz" folder in Cloud Storage bucket "bar",
     run:
 
-        $ gcloud transfer jobs create gs://foo gs://bar/baz/
+        $ gcloud transfer jobs create gs://foo gs://bar/baz/ \
+            --project=PROJECT_ID
 
     To create a transfer job to move data from an Amazon S3 bucket called "foo"
     to a Google Cloud Storage bucket named "bar" that runs every day with
@@ -69,7 +72,8 @@ EXAMPLES
 
         $ gcloud transfer jobs create s3://foo gs://bar --name=my-test-job \
             --source-creds-file=/examplefolder/creds.txt \
-            --schedule-repeats-every=1d
+            --schedule-repeats-every=1d \
+            --project=PROJECT_ID
 
     To create a one-time, immediate transfer job to move data between Google
     Cloud Storage buckets "foo" and "bar" with filters to include objects that
@@ -77,14 +81,16 @@ EXAMPLES
     before the transfer started, run:
 
         $ gcloud transfer jobs create gs://foo gs://bar/ \
-            --include-prefixes=baz,qux --include-modified-after-relative=1d
+            --include-prefixes=baz,qux --include-modified-after-relative=1d \
+            --project=PROJECT_ID
 
     To create a one-time, immediate transfer job to move data from a directory
     with absolute path "/foo/bar/" in the filesystem associated with agent pool
-    "my-pool" into Google Cloud Storage bucket "example-bucket", run:
+    SOURCE_AGENT_POOL_ID into Google Cloud Storage bucket "example-bucket", run:
 
         $ gcloud transfer jobs create posix:///foo/bar/ \
-            gs://example-bucket --source-agent-pool=my-pool
+            gs://example-bucket --source-agent-pool=SOURCE_AGENT_POOL_ID \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      SOURCE
@@ -531,10 +537,60 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud transfer jobs create` | `SOURCE` | POSITIONAL ARGUMENTS | The source of your data. |
+| `gcloud transfer jobs create` | `DESTINATION` | POSITIONAL ARGUMENTS | The destination of your transferred data. |
+| `gcloud transfer jobs create` | `--name=NAME` | FLAGS | A unique identifier for the job. |
+| `gcloud transfer jobs create` | `--description=DESCRIPTION` | FLAGS | An optional description to help identify the job using details that don't fit in its name. |
+| `gcloud transfer jobs create` | `--source-creds-file=SOURCE_CREDS_FILE` | FLAGS | Path to a local file on your machine that includes credentials for an Amazon S3 or Azure Blob Storage source (not required for Google Cloud Storage sources). |
+| `gcloud transfer jobs create` | `--source-agent-pool=SOURCE_AGENT_POOL` | FLAGS | If using a POSIX filesystem source, specify the ID of the agent pool associated with source filesystem. |
+| `gcloud transfer jobs create` | `--destination-agent-pool=DESTINATION_AGENT_POOL` | FLAGS | If using a POSIX filesystem destination, specify the ID of the agent pool associated with destination filesystem. |
+| `gcloud transfer jobs create` | `--intermediate-storage-path=INTERMEDIATE_STORAGE_PATH` | FLAGS | If transferring between filesystems, specify the path to a folder in a Google Cloud Storage bucket (gs://example-bucket/example-folder) to use as intermediary storage. |
+| `gcloud transfer jobs create` | `--manifest-file=MANIFEST_FILE` | FLAGS | Path to a .csv file containing a list of files to transfer from your source. |
+| `gcloud transfer jobs create` | `--replication` | FLAGS | Enable replication to automatically copy all new and existing objects from one Cloud Storage bucket to another. |
+| `gcloud transfer jobs create` | `--event-stream-name=EVENT_STREAM_NAME` | FLAGS | Specify the event stream used to listen for object creations and updates. |
+| `gcloud transfer jobs create` | `--event-stream-starts=EVENT_STREAM_STARTS` | FLAGS | When to start listening for events, in UTC using the %Y-%m-%dT%H:%M:%S%z datetime format (e.g., 2020-04-12T06:42:12+04:00). |
+| `gcloud transfer jobs create` | `--event-stream-expires=EVENT_STREAM_EXPIRES` | FLAGS | When to stop listening for events, in UTC using the %Y-%m-%dT%H:%M:%S%z datetime format (e.g., 2020-04-12T06:42:12+04:00). |
+| `gcloud transfer jobs create` | `--do-not-run` | FLAGS | Disable default Transfer Service behavior of running job upon creation if no schedule is set. |
+| `gcloud transfer jobs create` | `--schedule-starts=SCHEDULE_STARTS` | FLAGS | Set when the job will start using the %Y-%m-%dT%H:%M:%S%z datetime format (e.g., 2020-04-12T06:42:12+04:00). |
+| `gcloud transfer jobs create` | `--schedule-repeats-every=SCHEDULE_REPEATS_EVERY` | FLAGS | Set the frequency of the job using the absolute duration format (e.g., 1 month is p1m; 1 hour 30 minutes is 1h30m). |
+| `gcloud transfer jobs create` | `--schedule-repeats-until=SCHEDULE_REPEATS_UNTIL` | FLAGS | Set when the job will stop recurring using the %Y-%m-%dT%H:%M:%S%z datetime format (e.g., 2020-04-12T06:42:12+04:00). |
+| `gcloud transfer jobs create` | `--include-prefixes=[INCLUDED_PREFIXES,...]` | FLAGS | Include only objects that start with the specified prefix(es). |
+| `gcloud transfer jobs create` | `--exclude-prefixes=[EXCLUDED_PREFIXES,...]` | FLAGS | Exclude any objects that start with the prefix(es) entered. |
+| `gcloud transfer jobs create` | `--match-glob=MATCH_GLOB` | FLAGS | Include only objects that match the specified glob pattern. |
+| `gcloud transfer jobs create` | `--include-modified-before-absolute=INCLUDE_MODIFIED_BEFORE_ABSOLUTE` | FLAGS | Include objects last modified before an absolute date/time. |
+| `gcloud transfer jobs create` | `--include-modified-after-absolute=INCLUDE_MODIFIED_AFTER_ABSOLUTE` | FLAGS | Include objects last modified after an absolute date/time. |
+| `gcloud transfer jobs create` | `--include-modified-before-relative=INCLUDE_MODIFIED_BEFORE_RELATIVE` | FLAGS | Include objects that were modified before a relative date/time in the past. |
+| `gcloud transfer jobs create` | `--include-modified-after-relative=INCLUDE_MODIFIED_AFTER_RELATIVE` | FLAGS | Include objects that were modified after a relative date/time in the past. |
+| `gcloud transfer jobs create` | `--include-storage-classes=[INCLUDED_STORAGE_CLASSES,...]` | FLAGS | Include only objects belonging to the specified Amazon S3 Storage classes. |
+| `gcloud transfer jobs create` | `--overwrite-when=OVERWRITE_WHEN` | FLAGS | Determine when destination objects are overwritten by source objects. |
+| `gcloud transfer jobs create` | `--delete-from=DELETE_FROM` | FLAGS | By default, transfer jobs won't delete any data from your source or destination. |
+| `gcloud transfer jobs create` | `--preserve-metadata=[METADATA_FIELDS,...]` | FLAGS | Specify object metadata values that can optionally be preserved. |
+| `gcloud transfer jobs create` | `--custom-storage-class=CUSTOM_STORAGE_CLASS` | FLAGS | Specifies the storage class to set on objects being transferred to Cloud Storage buckets. |
+| `gcloud transfer jobs create` | `--notification-pubsub-topic=NOTIFICATION_PUBSUB_TOPIC` | FLAGS | Pub/Sub topic used for notifications. |
+| `gcloud transfer jobs create` | `--notification-event-types=[EVENT_TYPES,...]` | FLAGS | Define which change of transfer operation status will trigger Pub/Sub notifications. |
+| `gcloud transfer jobs create` | `--notification-payload-format=NOTIFICATION_PAYLOAD_FORMAT` | FLAGS | If 'none', no transfer operation details are included with notifications. |
+| `gcloud transfer jobs create` | `--[no-]enable-posix-transfer-logs` | FLAGS | Sets whether to generate logs for transfers with a POSIX filesystem source. |
+| `gcloud transfer jobs create` | `--log-actions=[LOG_ACTIONS,...]` | FLAGS | Define the transfer operation actions to report in logs. |
+| `gcloud transfer jobs create` | `--log-action-states=[LOG_ACTION_STATES,...]` | FLAGS | The states in which the actions specified in --log-actions are logged. |
+| `gcloud transfer jobs create` | `--source-endpoint=SOURCE_ENDPOINT` | FLAGS | For transfers from S3-compatible sources, specify your storage system's endpoint. |
+| `gcloud transfer jobs create` | `--source-signing-region=SOURCE_SIGNING_REGION` | FLAGS | For transfers from S3-compatible sources, specify a region for signing requests. |
+| `gcloud transfer jobs create` | `--source-auth-method=SOURCE_AUTH_METHOD` | FLAGS | For transfers from S3-compatible sources, choose a process for adding authentication information to S3 API requests. |
+| `gcloud transfer jobs create` | `--source-list-api=SOURCE_LIST_API` | FLAGS | For transfers from S3-compatible sources, choose the version of the S3 listing API for returning objects from the bucket. |
+| `gcloud transfer jobs create` | `--source-network-protocol=SOURCE_NETWORK_PROTOCOL` | FLAGS | For transfers from S3-compatible sources, choose the network protocol agents should use for this job. |
+| `gcloud transfer jobs create` | `--source-request-model=SOURCE_REQUEST_MODEL` | FLAGS | For transfers from S3-compatible sources, choose which addressing style to use. |
+| `gcloud transfer jobs create` | `--s3-cloudfront-domain=S3_CLOUDFRONT_DOMAIN` | FLAGS | For transfers from S3, optionally route egress traffic through a CloudFront instance. |
+| `gcloud transfer jobs create` | `--no-async` | FLAGS | For jobs set to run upon creation, this flag blocks other tasks in your terminal until the job's initial, immediate transfer operation has completed. |
+
 ## Notes
 
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`SOURCE_AGENT_POOL_ID`), also in their descriptions.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/transfer/jobs/create (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
