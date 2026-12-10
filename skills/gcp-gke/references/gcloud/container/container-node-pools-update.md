@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud container node-pools update
 
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud container node-pools update - updates a node pool in a running
@@ -72,7 +74,8 @@ EXAMPLES
     "sample-cluster", run:
 
         $ gcloud container node-pools update node-pool-1 \
-            --cluster=sample-cluster --enable-autoupgrade
+            --cluster=sample-cluster --enable-autoupgrade \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      NAME
@@ -1348,11 +1351,78 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud container node-pools update` | `NAME` | POSITIONAL ARGUMENTS | The name of the node pool. |
+| `gcloud container node-pools update` | `--accelerator=[type=TYPE,[count=COUNT,gpu-driver-version=GPU_DRIVER_VERSION,gpu-partition-size=GPU_PARTITION_SIZE,gpu-sharing-strategy=GPU_SHARING_STRATEGY,max-shared-clients-per-gpu=MAX_SHARED_CLIENTS_PER_GPU],...]` | REQUIRED FLAGS | Attaches accelerators (e.g. GPUs) to all nodes. |
+| `gcloud container node-pools update` | `--confidential-node-type=CONFIDENTIAL_NODE_TYPE` | REQUIRED FLAGS | Recreate all the nodes in the node pool to be confidential VM https://docs.cloud.google.com/compute/docs/about-confidential-vm. |
+| `gcloud container node-pools update` | `--consolidation-delay=CONSOLIDATION_DELAY` | REQUIRED FLAGS | Set the duration after which the Cluster Autoscaler can scale down underutilized nodes. |
+| `gcloud container node-pools update` | `--containerd-config-from-file=PATH_TO_FILE` | REQUIRED FLAGS | Path of the YAML file that contains containerd configuration entries like configuring access to private image registries. |
+| `gcloud container node-pools update` | `--datapath-provider=DATAPATH_PROVIDER` | REQUIRED FLAGS | Specifies the datapath provider for the node pool. |
+| `gcloud container node-pools update` | `--enable-confidential-nodes` | REQUIRED FLAGS | Recreate all the nodes in the node pool to be confidential VM https://docs.cloud.google.com/compute/docs/about-confidential-vm. |
+| `gcloud container node-pools update` | `--enable-gvnic` | REQUIRED FLAGS | Enable the use of GVNIC for this cluster. |
+| `gcloud container node-pools update` | `--enable-image-streaming` | REQUIRED FLAGS | Enable Image Streaming for the node pool, allowing nodes to stream container image data from Artifact Registry on demand to reduce container start times. |
+| `gcloud container node-pools update` | `--enable-insecure-kubelet-readonly-port` | REQUIRED FLAGS | Enables the Kubelet's insecure read only port. |
+| `gcloud container node-pools update` | `--enable-kernel-module-signature-enforcement` | REQUIRED FLAGS | Enforces that kernel modules are signed on all nodes in the node pool. |
+| `gcloud container node-pools update` | `--enable-private-nodes` | REQUIRED FLAGS | Enables provisioning nodes with private IP addresses only. |
+| `gcloud container node-pools update` | `--enable-queued-provisioning` | REQUIRED FLAGS | Mark the nodepool as Queued only. |
+| `gcloud container node-pools update` | `--flex-start` | REQUIRED FLAGS | Start the node pool with Flex Start provisioning model. |
+| `gcloud container node-pools update` | `--labels=[KEY=VALUE,...]` | REQUIRED FLAGS | Labels to apply to the Google Cloud resources of node pools in the Kubernetes Engine cluster. |
+| `gcloud container node-pools update` | `--logging-variant=LOGGING_VARIANT` | REQUIRED FLAGS | Specifies the logging variant that will be deployed on all the nodes in the node pool. |
+| `gcloud container node-pools update` | `--max-run-duration=MAX_RUN_DURATION` | REQUIRED FLAGS | Limit the runtime of each node in the node pool to the specified duration. |
+| `gcloud container node-pools update` | `--network-performance-configs=[PROPERTY=VALUE,...]` | REQUIRED FLAGS | Configures network performance settings for the node pool. |
+| `gcloud container node-pools update` | `--node-architecture-taint-behavior=NODE_ARCHITECTURE_TAINT_BEHAVIOR` | REQUIRED FLAGS | Control how architecture taint should be applied to nodes in an existing node pool. |
+| `gcloud container node-pools update` | `--node-labels=[NODE_LABEL,...]` | REQUIRED FLAGS | Replaces all the user specified Kubernetes labels on all nodes in an existing node pool with the given labels. |
+| `gcloud container node-pools update` | `--node-locations=ZONE,[ZONE,...]` | REQUIRED FLAGS | Set of zones in which the node pool's nodes should be located. |
+| `gcloud container node-pools update` | `--node-taints=[NODE_TAINT,...]` | REQUIRED FLAGS | Replaces all the user specified Kubernetes taints on all nodes in an existing node pool, which can be used with tolerations for pod scheduling. |
+| `gcloud container node-pools update` | `--resource-manager-tags=[KEY=VALUE,...]` | REQUIRED FLAGS | Replaces all the user specified resource manager tags on all nodes in an existing node pool in a Standard cluster with the given comma-separated resource manager tags that has the GCE\_FIREWALL purpose. |
+| `gcloud container node-pools update` | `--storage-pools=STORAGE_POOL,[...]` | REQUIRED FLAGS | A list of storage pools where the node pool's boot disks will be provisioned. |
+| `gcloud container node-pools update` | `--system-config-from-file=PATH_TO_FILE` | REQUIRED FLAGS | Path of the YAML/JSON file that contains the node configuration, including Linux kernel parameters (sysctls) and kubelet configs. |
+| `gcloud container node-pools update` | `--tags=[TAG,...]` | REQUIRED FLAGS | Replaces all the user specified Compute Engine tags on all nodes in an existing node pool with the given tags (comma separated). |
+| `gcloud container node-pools update` | `--windows-os-version=WINDOWS_OS_VERSION` | REQUIRED FLAGS | Specifies the Windows Server Image to use when creating a Windows node pool. |
+| `gcloud container node-pools update` | `--workload-metadata=WORKLOAD_METADATA` | REQUIRED FLAGS | Type of metadata server available to pods running in the node pool. |
+| `gcloud container node-pools update` | `--add-maintenance-exclusion-until-end-of-support` | REQUIRED FLAGS | Add node pool maintenance exclusion until the end of support. |
+| `gcloud container node-pools update` | `--remove-maintenance-exclusion-until-end-of-support` | REQUIRED FLAGS | Remove node pool maintenance exclusion until the end of support. |
+| `gcloud container node-pools update` | `--autoscaled-rollout-policy=[wait-for-drain-duration=WAIT-FOR-DRAIN-DURATION]` | REQUIRED FLAGS | Autoscaled rollout policy options for blue-green upgrade. |
+| `gcloud container node-pools update` | `--enable-blue-green-upgrade` | REQUIRED FLAGS | Changes node pool upgrade strategy to blue-green upgrade. |
+| `gcloud container node-pools update` | `--enable-surge-upgrade` | REQUIRED FLAGS | Changes node pool upgrade strategy to surge upgrade. |
+| `gcloud container node-pools update` | `--max-surge-upgrade=MAX_SURGE_UPGRADE` | REQUIRED FLAGS | Number of extra (surge) nodes to be created on each upgrade of the node pool. |
+| `gcloud container node-pools update` | `--max-unavailable-upgrade=MAX_UNAVAILABLE_UPGRADE` | REQUIRED FLAGS | Number of nodes that can be unavailable at the same time on each upgrade of the node pool. |
+| `gcloud container node-pools update` | `--node-pool-soak-duration=NODE_POOL_SOAK_DURATION` | REQUIRED FLAGS | Time in seconds to be spent waiting during blue-green upgrade before deleting the blue pool and completing the upgrade. |
+| `gcloud container node-pools update` | `--standard-rollout-policy=[batch-node-count=BATCH_NODE_COUNT,batch-percent=BATCH_NODE_PERCENTAGE,batch-soak-duration=BATCH_SOAK_DURATION,...]` | REQUIRED FLAGS | Standard rollout policy options for blue-green upgrade. |
+| `gcloud container node-pools update` | `--boot-disk-provisioned-iops=BOOT_DISK_PROVISIONED_IOPS` | REQUIRED FLAGS | Configure the Provisioned IOPS for the node pool boot disks. |
+| `gcloud container node-pools update` | `--boot-disk-provisioned-throughput=BOOT_DISK_PROVISIONED_THROUGHPUT` | REQUIRED FLAGS | Configure the Provisioned Throughput for the node pool boot disks. |
+| `gcloud container node-pools update` | `--disk-size=DISK_SIZE` | REQUIRED FLAGS | Size for node VM boot disks in GB. |
+| `gcloud container node-pools update` | `--disk-type=DISK_TYPE` | REQUIRED FLAGS | Type of the node VM boot disk. |
+| `gcloud container node-pools update` | `--machine-type=MACHINE_TYPE` | REQUIRED FLAGS | The type of machine to use for nodes. |
+| `gcloud container node-pools update` | `--enable-autoprovisioning` | REQUIRED FLAGS | Enables Cluster Autoscaler to treat the node pool as if it was autoprovisioned. |
+| `gcloud container node-pools update` | `--enable-autoscaling` | REQUIRED FLAGS | Enables autoscaling for a node pool. |
+| `gcloud container node-pools update` | `--location-policy=LOCATION_POLICY` | REQUIRED FLAGS | Location policy specifies the algorithm used when scaling-up the node pool. |
+| `gcloud container node-pools update` | `--max-nodes=MAX_NODES` | REQUIRED FLAGS | Maximum number of nodes per zone in the node pool. |
+| `gcloud container node-pools update` | `--min-nodes=MIN_NODES` | REQUIRED FLAGS | Minimum number of nodes per zone in the node pool. |
+| `gcloud container node-pools update` | `--total-max-nodes=TOTAL_MAX_NODES` | REQUIRED FLAGS | Maximum number of all nodes in the node pool. |
+| `gcloud container node-pools update` | `--total-min-nodes=TOTAL_MIN_NODES` | REQUIRED FLAGS | Minimum number of all nodes in the node pool. |
+| `gcloud container node-pools update` | `--enable-autorepair` | REQUIRED FLAGS | Enable node autorepair feature for a node pool. |
+| `gcloud container node-pools update` | `--enable-autoupgrade` | REQUIRED FLAGS | Sets autoupgrade feature for a node pool. |
+| `gcloud container node-pools update` | `--node-drain-grace-period-seconds=NODE_DRAIN_GRACE_PERIOD_SECONDS` | REQUIRED FLAGS | The grace period in seconds for nodes to drain before being forcefully removed. |
+| `gcloud container node-pools update` | `--node-drain-pdb-timeout-seconds=NODE_DRAIN_PDB_TIMEOUT_SECONDS` | REQUIRED FLAGS | The timeout in seconds for the node pool to be drained. |
+| `gcloud container node-pools update` | `--respect-pdb-during-node-pool-deletion` | REQUIRED FLAGS | Whether to respect PDBs when deleting nodes in the node pool. |
+| `gcloud container node-pools update` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud container node-pools update` | `--cluster=CLUSTER` | OPTIONAL FLAGS | The name of the cluster. |
+| `gcloud container node-pools update` | `--node-config-update-mode=NODE_CONFIG_UPDATE_MODE` | OPTIONAL FLAGS | Specifies the rollout strategy to apply node pool configuration updates in-place. |
+| `gcloud container node-pools update` | `--location=LOCATION` | OPTIONAL FLAGS | Compute zone or region (e.g. us-central1-a or us-central1) for the cluster. |
+| `gcloud container node-pools update` | `--region=REGION` | OPTIONAL FLAGS | Compute region (e.g. us-central1) for a regional cluster. |
+| `gcloud container node-pools update` | `--zone=ZONE, -z ZONE` | OPTIONAL FLAGS | Compute zone (e.g. us-central1-a) for a zonal cluster. |
+
 ## Notes
 
-- Corrected from the official docs (the help text above is verbatim): the `--system-config-from-file` YAML example sets `topologyManager` `policy: BestEffort`, while the list of supported values on the same page is `none`, `best-effort`, `single-numa-node` or `restricted`; use `policy: best-effort`; the autoscaling flag descriptions (`--enable-autoscaling`, `--max-nodes`, `--min-nodes`, `--total-max-nodes`, `--total-min-nodes`) say they apply to "the node pool specified by --node-pool (or default node pool if unspecified)"; this command has no `--node-pool` flag in its SYNOPSIS, and the node pool is the one named by the required positional `NAME`.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
+- Corrected from the official docs (the help text above is verbatim except the examples marked Adapted): the `--system-config-from-file` YAML example sets `topologyManager` `policy: BestEffort`, while the list of supported values on the same page is `none`, `best-effort`, `single-numa-node` or `restricted`; use `policy: best-effort`; the autoscaling flag descriptions (`--enable-autoscaling`, `--max-nodes`, `--min-nodes`, `--total-max-nodes`, `--total-min-nodes`) say they apply to "the node pool specified by --node-pool (or default node pool if unspecified)"; this command has no `--node-pool` flag in its SYNOPSIS, and the node pool is the one named by the required positional `NAME`.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/container/node-pools/update (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
