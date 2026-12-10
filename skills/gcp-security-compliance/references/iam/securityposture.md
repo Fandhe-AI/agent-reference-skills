@@ -53,7 +53,7 @@ Generated example (not in the official docs) describing the first role on this p
 gcloud iam roles describe roles/securityposture.admin
 ```
 
-This page gives no grant command: choose the least-privileged role that covers the task, and grant it at its lowest-level resource (Organization) with `gcloud organizations add-iam-policy-binding`. To check whether a role can be granted on a specific resource narrower than the project, list the roles grantable on that resource with `gcloud iam list-grantable-roles RESOURCE`, where `RESOURCE` is the full resource name or URI (the command is covered by the gcp-foundation skill).
+This page gives no grant command: choose the least-privileged role that covers the task, and grant it at its lowest-level resource (Organization) with `gcloud organizations add-iam-policy-binding`. To check whether a role can be granted on a specific resource, list the roles grantable on that resource with `gcloud iam list-grantable-roles RESOURCE`, where `RESOURCE` is the full resource name or URI (the command is covered by the gcp-foundation skill).
 
 ## Options / Props
 
