@@ -145,5 +145,5 @@ Integration catalog metadata:
 - [Addon types](./addon-types.md)
 - [Addon API](./addons-api.md)
 - [Write a preset addon](./writing-presets.md)
-- [Addon migration guide for Storybook 10.0](./addon-migration-guide.md)
+- [Addon migration guide for Storybook 11.0](./addon-migration-guide.md)
 - [Add to the integration catalog](./integration-catalog.md)
