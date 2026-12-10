@@ -56,44 +56,16 @@ With S3 Storage Lens access-management metrics, you can identify buckets that do
 
 After you've identified buckets that use the object writer and bucket owner preferred setting for Object Ownership, you can migrate your ACL permissions to bucket policies. When you've finished migrating your ACL permissions, you can then update your Object Ownership settings to bucket owner enforced in order to disable ACLs. For more information, see [Prerequisites for disabling ACLs](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-ownership-migrating-acls-prerequisites.html).
 
-Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-lens-s3-tables-querying.html
+Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-ownership-existing-bucket.html
 
-```
-WITH recent_activity AS (
-    SELECT DISTINCT
-        bucket_name,
-        record_value AS prefix_path
-    FROM "s3tablescatalog/aws-s3"."lens_my-config_exp"."expanded_prefixes_activity_metrics"
-    WHERE report_time >= current_date - interval '100' day
-        AND record_type = 'PREFIX'
-        AND all_request_count > 0
-)
-SELECT
-    s.bucket_name,
-    s.record_value AS prefix_path,
-    s.storage_class,
-    SUM(s.storage_bytes) / POWER(1024, 3) AS storage_gb
-FROM "s3tablescatalog/aws-s3"."lens_my-config_exp"."expanded_prefixes_storage_metrics" s
-LEFT JOIN recent_activity r
-    ON s.bucket_name = r.bucket_name
-    AND s.record_value = r.prefix_path
-WHERE s.report_time = (
-    SELECT MAX(report_time)
-    FROM "s3tablescatalog/aws-s3"."lens_my-config_exp"."expanded_prefixes_storage_metrics"
-)
-    AND s.record_type = 'PREFIX'
-    AND s.storage_class IN ('STANDARD', 'REDUCED_REDUNDANCY')
-    AND s.storage_bytes > 1073741824  -- > 1GB
-    AND r.prefix_path IS NULL  -- No recent activity
-GROUP BY s.bucket_name, s.record_value, s.storage_class
-ORDER BY storage_gb DESC
-LIMIT 20;
+```bash
+aws s3api put-bucket-ownership-controls --bucket amzn-s3-demo-bucket --ownership-controls="Rules=[{ObjectOwnership=BucketOwnerEnforced}]"
 ```
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-lens-access-management.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-lens-access-management.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-lens-s3-tables-querying.html (retrieved 2026-12-02): the source page has no code, so a query on S3 Storage Lens metrics from the page on querying them is borrowed.
+- Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-ownership-existing-bucket.html (retrieved 2026-12-02): the source page has no code, so the command that applies the bucket owner enforced Object Ownership setting (step 3 of this page) is borrowed. The placeholder `amzn-s3-demo-bucket` replaces the double-brace form used by the borrowed page.
 
 ## Related
 

@@ -73,6 +73,7 @@ To see which dimensions are available for your S3 Storage Lens configuration, se
 
 ## Notes
 
+- Source inconsistency: in the `record_type` row of the source table, the listed values (ORGANIZATION, ACCOUNT, BUCKET) do not line up with the per-column entries that follow (BUCKET, ACCOUNT, BUCKET, ACCOUNT, ORGANIZATION); the row is kept verbatim and the column mapping should be checked against the CloudWatch metrics your dashboard publishes.
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-lens-cloudwatch-metrics-dimensions.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-lens-cloudwatch-metrics-dimensions.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-lens-cloudwatch-monitoring-cloudwatch.html (retrieved 2026-12-02): the source page has no code, so the CloudWatch search expression from the page on working with S3 Storage Lens metrics in CloudWatch is borrowed.
 - The Dimensions table keeps the source's `icon-yes.png` / `icon-no.png` image cells without alt text; MD045 is disabled for this file for that reason. <!-- markdownlint-disable-file MD045 -->

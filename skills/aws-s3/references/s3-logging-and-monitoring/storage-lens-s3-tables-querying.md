@@ -166,7 +166,7 @@ spark = SparkSession.builder \
 # Read S3 Storage Lens data
 df = spark.read \
     .format("iceberg") \
-    .load("s3tablescatalog/aws-s3.lens_my-config_exp.default_storage_metrics")
+    .load("s3tablescatalog.lens_my-config_exp.default_storage_metrics")
 
 # Analyze data
 df.filter("record_type = 'BUCKET'") \
@@ -236,7 +236,7 @@ LIMIT 100;                                             -- Result limit
   SELECT MAX(report_time) AS latest_data
   FROM "s3tablescatalog/aws-s3"."lens_my-config_exp"."default_storage_metrics";
   ```
-- Ensure that you're using the correct namespace name. Use `SHOW TABLES IN `lens_my-config_exp`;` to list available tables.
+- Ensure that you're using the correct namespace name. Use ``SHOW TABLES IN `lens_my-config_exp`;`` to list available tables.
 - Wait 24-48 hours after enabling S3 Tables export for the first data to be available.
 
 #### Access denied errors
@@ -248,6 +248,7 @@ LIMIT 100;                                             -- Result limit
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-lens-s3-tables-querying.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-lens-s3-tables-querying.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Corrected from the official docs: the Spark example in the source registers the catalog as `s3tablescatalog` but loads `s3tablescatalog/aws-s3.lens_my-config_exp.default_storage_metrics`; a Spark table identifier must start with the registered catalog name, so the identifier is changed to `s3tablescatalog.lens_my-config_exp.default_storage_metrics`. The source does not show how this catalog is pointed at the `aws-s3` table bucket (for example the Glue catalog ID); follow the S3 Tables integration guide linked above.
 - The source's "Next steps" link list is omitted.
 
 ## Related

@@ -52,11 +52,12 @@ aws s3control get-storage-lens-group --account-id {{111122223333}} \
 
 The following AWS CLI example updates a Storage Lens group. To use this example command, replace the `{{user input placeholders}}` with your own information.
 
-Adapted (not in the official docs): removed the trailing spaces after the line-continuation backslashes.
+Adapted (not in the official docs): removed the trailing spaces after the line-continuation backslashes, and added the required `--name` option.
 
 ```bash
 aws s3control update-storage-lens-group --account-id {{111122223333}} \
---region {{us-east-1}} --storage-lens-group=file://./{{marketing-department}}.json
+--region {{us-east-1}} --name {{marketing-department}} \
+--storage-lens-group=file://./{{marketing-department}}.json
 ```
 
 For example JSON configurations, see [Storage Lens groups configuration](https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-lens-groups.html#storage-lens-groups-configuration).
@@ -66,6 +67,7 @@ For example JSON configurations, see [Storage Lens groups configuration](https:/
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-lens-groups-update.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-lens-groups-update.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Dropped languages: Java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - Adapted from the official docs: removed the trailing spaces after the line-continuation backslashes in the `aws s3control` examples; a backslash followed by a space does not continue the line in a shell.
+- Corrected from the official docs: the `update-storage-lens-group` example in the source omits `--name`, which the AWS CLI reference lists as a required option; it is added to the command.
 - The source marks user input placeholders with `{{...}}`; they are kept verbatim.
 
 ## Related

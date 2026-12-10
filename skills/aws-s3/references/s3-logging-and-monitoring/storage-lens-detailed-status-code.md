@@ -61,30 +61,18 @@ To see **Detailed status code metrics** in your S3 Storage Lens dashboard, you m
 - [How do I troubleshoot 403 Forbidden errors from my Amazon S3 bucket where all the resources are from the same AWS account?](https://aws.amazon.com/premiumsupport/knowledge-center/s3-troubleshoot-403-resource-same-account/)
 - [How do I troubleshoot an HTTP 500 or 503 error from Amazon S3?](https://aws.amazon.com/premiumsupport/knowledge-center/http-5xx-errors-s3/)
 
-Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-lens-s3-tables-querying.html
+Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/sal-cw-querying-insights.html
 
 ```
-SELECT
-    bucket_name,
-    SUM(all_request_count) AS total_requests,
-    SUM(get_request_count) AS get_requests,
-    SUM(put_request_count) AS put_requests,
-    ROUND(100.0 * SUM(get_request_count) / NULLIF(SUM(all_request_count), 0), 2) AS get_percentage,
-    SUM(downloaded_bytes) / POWER(1024, 3) AS downloaded_gb
-FROM "s3tablescatalog/aws-s3"."lens_my-config_exp"."default_activity_metrics"
-WHERE report_time >= current_date - interval '7' day
-    AND record_type = 'BUCKET'
-    AND bucket_name != ''
-GROUP BY bucket_name
-HAVING SUM(all_request_count) > 0
-ORDER BY total_requests DESC
-LIMIT 10;
+filter http_status = 503
+| stats count(*) as throttle_count by key_name, remote_ip
+| sort throttle_count desc
 ```
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-lens-detailed-status-code.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-lens-detailed-status-code.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-lens-s3-tables-querying.html (retrieved 2026-12-02): the source page has no code, so the request-pattern query from the page on querying S3 Storage Lens metrics is borrowed.
+- Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/sal-cw-querying-insights.html (retrieved 2026-12-02): the source page has no code, so the CloudWatch Logs Insights query for 503 SlowDown events in server access logs is borrowed; it is not a Storage Lens query but relates to the HTTP status codes this page covers.
 
 ## Related
 

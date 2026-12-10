@@ -15,27 +15,6 @@ When exporting S3 Storage Lens metrics to S3 tables, the data is organized into 
 > [!NOTE]
 > With the launch of the Intelligent-Tiering access tier metrics (`IntAccessTiers`) feature, the storage metrics table schema `version_number` changes from `V_1` to `V_1.1`, adding an `int_access_tier` column after `storage_class`.
 
-Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage_lens_whatis_metrics_export_manifest.html
-
-```json
-{
-   "sourceAccountId": "111122223333",
-   "configId": "example-dashboard-configuration-id",
-   "destinationBucket": "arn:aws:s3:::{{amzn-s3-demo-destination-bucket}}",
-   "reportVersion": "V_1",
-   "reportDate": "2025-07-15",
-   "reportFormat": "CSV",
-   "reportSchema": "version_number,configuration_id,report_date,aws_account_number,aws_region,storage_class,record_type,record_value,bucket_name,metric_name,metric_value,int_access_tier",
-   "reportFiles": [
-        {
-            "key": "DestinationPrefix/StorageLens/111122223333/example-dashboard-configuration-id/V_1/reports/dt=2025-07-15/12345678-1234-1234-1234-123456789012.csv",
-            "size": 1603959,
-            "md5Checksum": "2177e775870def72b8d84febe1ad3574"
-        }
-   ]
-}
-```
-
 ## Options / Props
 
 ### Export schema for S3 general purpose buckets
@@ -56,6 +35,27 @@ The following table contains the schema of your S3 Storage Lens metrics export w
 |  MetricName  |  String  |  metric\_name  | The name of the metric that is being reported. |
 |  MetricValue  |  Long  |  metric\_value  | The value of the metric that is being reported. |
 |  IntAccessTier  |  String  |  int\_access\_tier  | The S3 Intelligent-Tiering access tier that the core storage metric value applies to. |
+
+Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage_lens_whatis_metrics_export_manifest.html
+
+```json
+{
+   "sourceAccountId": "111122223333",
+   "configId": "example-dashboard-configuration-id",
+   "destinationBucket": "arn:aws:s3:::{{amzn-s3-demo-destination-bucket}}",
+   "reportVersion": "V_1",
+   "reportDate": "2025-07-15",
+   "reportFormat": "CSV",
+   "reportSchema": "version_number,configuration_id,report_date,aws_account_number,aws_region,storage_class,record_type,record_value,bucket_name,metric_name,metric_value,int_access_tier",
+   "reportFiles": [
+        {
+            "key": "DestinationPrefix/StorageLens/111122223333/example-dashboard-configuration-id/V_1/reports/dt=2025-07-15/12345678-1234-1234-1234-123456789012.csv",
+            "size": 1603959,
+            "md5Checksum": "2177e775870def72b8d84febe1ad3574"
+        }
+   ]
+}
+```
 
 #### Example of an S3 Storage Lens metrics export
 
@@ -175,7 +175,7 @@ The following is an example of an S3 Storage Lens metrics export with Storage Le
 |  all\_unsupported\_tls\_request\_count  | long | Number of unsupported TLS requests for the current referenced item |
 |  bad\_request\_error\_400\_count  | long | Number of 400 bad request errors for the current referenced item |
 |  delete\_request\_count  | long | Number of delete requests for the current referenced item |
-|  downloaded\_bytes  | decimal(0,0) | Number of downloaded bytes for the current referenced item |
+|  downloaded\_bytes  | decimal(38,0) | Number of downloaded bytes for the current referenced item |
 |  error\_4xx\_count  | long | Number of 4xx errors for the current referenced item |
 |  error\_5xx\_count  | long | Number of 5xx errors for the current referenced item |
 |  forbidden\_error\_403\_count  | long | Number of 403 forbidden errors for the current referenced item |
@@ -189,10 +189,10 @@ The following is an example of an S3 Storage Lens metrics export with Storage Le
 |  post\_request\_count  | long | Number of post requests for the current referenced item |
 |  put\_request\_count  | long | Number of put requests for the current referenced item |
 |  select\_request\_count  | long | Number of select requests for the current referenced item |
-|  select\_returned\_bytes  | decimal(0,0) | Number of bytes returned by select requests for the current referenced item |
-|  select\_scanned\_bytes  | decimal(0,0) | Number of bytes scanned by select requests for the current referenced item |
+|  select\_returned\_bytes  | decimal(38,0) | Number of bytes returned by select requests for the current referenced item |
+|  select\_scanned\_bytes  | decimal(38,0) | Number of bytes scanned by select requests for the current referenced item |
 |  service\_unavailable\_error\_503\_count  | long | Number of 503 service unavailable errors for the current referenced item |
-|  uploaded\_bytes  | decimal(0,0) | Number of uploaded bytes for the current referenced item |
+|  uploaded\_bytes  | decimal(38,0) | Number of uploaded bytes for the current referenced item |
 |  average\_first\_byte\_latency  | long | Average per-request time between when an S3 bucket receives a complete request and when it starts returning the response, measured over the past 24 hours |
 |  average\_total\_request\_latency  | long | Average elapsed per-request time between the first byte received and the last byte sent to an S3 bucket, measured over the past 24 hours |
 |  read\_0kb\_request\_count  | long | Number of GetObject requests with data sizes of 0KB, including both range-based requests and whole object requests |
@@ -233,17 +233,19 @@ The following is an example of an S3 Storage Lens metrics export with Storage Le
 |  write\_larger\_than\_4gb\_request\_count  | long | Number of PutObject, UploadPart, and CreateMultipartUpload requests with data sizes greater than 4GB |
 |  concurrent\_put\_503\_error\_count  | long | Number of 503 errors that are generated due to concurrent writes to the same object |
 |  cross\_region\_request\_count  | long | Number of requests that originate from a client in different Region than bucket's home Region |
-|  cross\_region\_transferred\_bytes  | decimal(0,0) | Number of bytes that are transferred from calls in different Region than bucket's home Region |
+|  cross\_region\_transferred\_bytes  | decimal(38,0) | Number of bytes that are transferred from calls in different Region than bucket's home Region |
 |  cross\_region\_without\_replication\_request\_count  | long | Number of requests that originate from a client in different Region than bucket's home Region, excluding cross-region replication requests |
-|  cross\_region\_without\_replication\_transferred\_bytes  | decimal(0,0) | Number of bytes that are transferred from calls in different Region than bucket's home Region, excluding cross-region replication bytes |
+|  cross\_region\_without\_replication\_transferred\_bytes  | decimal(38,0) | Number of bytes that are transferred from calls in different Region than bucket's home Region, excluding cross-region replication bytes |
 |  inregion\_request\_count  | long | Number of requests that originate from a client in same Region as bucket's home Region |
-|  inregion\_transferred\_bytes  | decimal(0,0) | Number of bytes that are transferred from calls from same Region as bucket's home Region |
+|  inregion\_transferred\_bytes  | decimal(38,0) | Number of bytes that are transferred from calls from same Region as bucket's home Region |
 |  unique\_objects\_accessed\_daily\_count  | long | Number of objects that were accessed at least once in last 24 hrs |
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage_lens_understanding_metrics_export_schema.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage_lens_understanding_metrics_export_schema.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage_lens_whatis_metrics_export_manifest.html (retrieved 2026-12-02): the source page has no code, so the manifest example from the export manifest page, which describes the same metrics export, is borrowed.
+- Corrected from the official docs: the source lists `decimal(0,0)` (7 columns in the activity metrics and data transfer sections), which is not a valid type; `decimal(38,0)` is used, as in the S3 Tables schemas page (`storage-lens-s3-tables-schemas.md`).
+- The manifest snippet is shown under the general purpose bucket schema, where the manifest applies (S3 tables exports have no manifest.json).
 - The source marks user input placeholders with `{{...}}`; they are kept verbatim.
 - The two example images of a metrics export file ("An example S3 Storage Lens metrics export file." and "An example S3 Storage Lens metrics export file with Storage Lens groups data.") are not reproduced; the sentences that introduce them are kept.
 

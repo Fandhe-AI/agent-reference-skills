@@ -181,6 +181,8 @@ To create and manage S3 Storage Lens groups, you must have the following IAM per
 
 Here's an example of how to configure your IAM policy in the account that creates the Storage Lens group. To use this policy, replace `{{us-east-1}}` with the home Region that your Storage Lens group is located in. Replace `{{111122223333}}` with your AWS account ID, and replace `{{example-storage-lens-group}}` with the name of your Storage Lens group. To apply these permissions to all Storage Lens groups, replace `{{example-storage-lens-group}}` with an `{{*}}`.
 
+Adapted (not in the official docs): `s3:CreateStorageLensGroup` and `s3:ListStorageLensGroups` are moved into a separate statement with `"Resource": "*"` (they do not support resource-level permissions, so a group ARN in `Resource` would not allow them).
+
 ```json
 {
     "Version": "2012-10-17",
@@ -189,16 +191,23 @@ Here's an example of how to configure your IAM policy in the account that create
             "Sid": "EXAMPLE-Statement-ID",
             "Effect": "Allow",
             "Action": [
-                "s3:CreateStorageLensGroup",
                 "s3:UpdateStorageLensGroup",
                 "s3:GetStorageLensGroup",
-                "s3:ListStorageLensGroups",
                 "s3:DeleteStorageLensGroup",
                 "s3:TagResource",
                 "s3:UntagResource",
                 "s3:ListTagsForResource"
                 ],
             "Resource": "arn:aws:s3:{{us-east-1}}:{{111122223333}}:storage-lens-group/{{example-storage-lens-group}}"
+        },
+        {
+            "Sid": "EXAMPLE-Statement-ID-2",
+            "Effect": "Allow",
+            "Action": [
+                "s3:CreateStorageLensGroup",
+                "s3:ListStorageLensGroups"
+                ],
+            "Resource": "*"
         }
     ]
 }
@@ -210,6 +219,7 @@ For more information about S3 Storage Lens permissions, see [Setting Amazon S3 S
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-lens-groups.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-lens-groups.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-lens-groups-overview.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-lens-groups-overview.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29): merged as "Working with S3 Storage Lens groups to filter and aggregate metrics" (decision 2026-12-02).
+- Adapted from the official docs: the source example lists `s3:CreateStorageLensGroup` and `s3:ListStorageLensGroups` under the group ARN; these two actions do not support resource-level permissions, so they are placed in a separate statement with `Resource` `*`.
 - The source marks user input placeholders with `{{...}}`; they are kept verbatim.
 
 ## Related
