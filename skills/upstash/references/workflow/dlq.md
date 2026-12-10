@@ -34,7 +34,7 @@ await client.dlq.delete({ all: true });
 | Re-run Failure Function | Retry the failure function that runs when a run enters the DLQ (cleanup, logging, alerting) |
 | Delete | Remove entries individually, in bulk by IDs, or by filters such as label, URL, or date range |
 
-Actions can be applied in bulk to multiple DLQ entries.
+Actions can be applied in bulk to multiple DLQ entries. For all matching runs in a bulk action use the dedicated Delete Async Bulk, Resume Async Bulk or Restart Async Bulk REST endpoint (each returns an action ID to check progress with Get a Bulk Action); for specific entries use Delete / Resume / Restart Multiple IDs (see api-reference-dlq).
 
 ### Retention
 
@@ -52,7 +52,7 @@ After the retention duration expires, DLQ items are automatically removed and ca
 - Rerunning the failure function is only available if the failure function itself failed; if it already succeeded it cannot be rerun. Status is shown in the DLQ and Logs dashboards
 - Resume: workflow code may be modified only **after** the failed steps. Changes to steps before the failure are not allowed and may break the workflow (see update-workflow)
 - The `features/dlq/*` pages show `restart` / `resume` / `delete` with object forms such as `{ dlqId, retries }` and `{ label }`; the call forms above follow the API reference (`basics/client/dlq/*`, see client-dlq), which takes an ID / array of IDs / `{ filter }` / `{ all }` first and options second
-- Source: fetched 2026-10 from https://upstash.com/docs/workflow/features/dlq
+- Source: fetched 2026-10 from https://upstash.com/docs/workflow/features/dlq (re-fetched 2026-12-10 from upstash/docs `cf874bcd` for the bulk action wording)
 
 ## Related
 

@@ -26,6 +26,7 @@ const info = await client.flowControl.get("USER_GIVEN_KEY");
 
 - `@upstash/qstash` 2.12.1: `runNow`, `Client.fromEnv`, dev-mode hints, dev mode respected in h3 / svelte / solid `verifySignature`, `batchJSON` / `publishJSON` no longer mutate the caller's input
 - `@upstash/qstash` 2.12.2: fetch `duplex` set for stream request bodies; bundles docs
+- `@upstash/qstash` 2.13.0: the receiver rejects an empty request url and a missing body claim; `verifySignatureH3` passes the full raw request body to `receiver.verify`; request path construction tidied (GitHub release notes, checked 2026-12-10)
 
 ## Notes
 

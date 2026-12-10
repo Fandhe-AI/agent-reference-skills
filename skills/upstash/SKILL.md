@@ -12,7 +12,7 @@ description: >
 user-invocable: false
 ---
 
-Docs retrieved 2026-11-14 (Markdown twins; pages not re-fetched keep their earlier 2026-10-17 date in Notes). Covers @upstash/workflow 1.5.1 (1.0.0 breaking changes reflected; 1.5.0 step-level flow control / retries), @upstash/qstash 2.12.2, @upstash/redis 1.41.0 (1.40.0 `responseEncoding` default `false`; 1.41.0 hybrid search), @upstash/vector 1.2.4, @upstash/search 0.1.8, @upstash/ratelimit 2.2.1, @upstash/box 0.8.0 (box-cli 0.4.0), upstash CLI 1.7.0. Not caught up: `redis/commands-vector.md` / `commands-array.md` and the Python SDK pages were not re-checked; the `workflow-webhook` / `workflow-human-in-the-loop` samples still cite example projects at `@upstash/workflow` v1.4.0.
+Docs retrieved 2026-11-14 (Markdown twins), with the pages listed below re-fetched on 2026-12-10 from `upstash/docs` commit `cf874bcd` (2026-12-10; the 2026-11-14 baseline corresponds to commit `7693d55` of 2026-11-12); pages not re-fetched keep their earlier 2026-10-17 / 2026-11-14 date in Notes. Covers @upstash/workflow 1.6.0 (1.0.0 breaking changes reflected; 1.5.0 step-level flow control / retries; legacy 0.2.24), @upstash/qstash 2.13.0, @upstash/redis 1.41.1 (1.40.0 `responseEncoding` default `false`; 1.41.0 hybrid search), @upstash/vector 1.2.6, @upstash/search 0.1.9, @upstash/ratelimit 2.2.4, @upstash/box 0.8.3 (box-cli 0.4.3; 0.8.3 renames the Gemini harness to Antigravity), upstash CLI 1.8.0 (versions from npm `latest`, checked 2026-12-10). Updated in 2026-12: Box Antigravity harness / Console Terminal / GitHub connection / storage billing / rewritten T3 Code guide / new TRL GRPO guide; QStash and Workflow async DLQ bulk actions and multiple-ID endpoints (REST; the SDKs still call the deprecated sync endpoints), URL Group default headers, zero-downtime token reset (new `workflow/reset-token.md`); Redis Lua strict key locking, ACL / VPC Peering / PrivateLink plan wording, `DOT` vector indexes accept only unit vectors; Search now points new projects to Redis Search. CLI 1.8.0 removed `start-redis`, which the docs still describe (see `scripts/cli.md` Notes). Not caught up: the Python SDK command pages were not re-diffed against upstash/docs `cf874bcd` (their commit history shows only example fixes); the `qstash/changelog.md` / `vector/changelog.md` docs-page tables have no new entries. The `workflow-webhook` / `workflow-human-in-the-loop` samples cite example projects at `@upstash/workflow` v1.4.0 (unchanged up to v1.6.0).
 
 ## ディレクトリ構成
 
@@ -200,6 +200,7 @@ skills/upstash/
       quickstart-tanstack-start.md
       realtime.md
       redact-fields.md
+      reset-token.md
       retries.md
       retry-now.md
       schedule.md
@@ -276,6 +277,7 @@ skills/upstash/
       guides-remote-development.md
       guides-t3-code-setup.md
       guides-tanstack-ai-file-editor.md
+      guides-trl-grpo-training.md
       guides-web-scraping-playwright.md
       how-it-works.md
       keep-alive.md

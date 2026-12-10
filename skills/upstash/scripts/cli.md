@@ -29,7 +29,7 @@ upstash setup --dry-run              # 変更内容のプレビュー
 
 setup は API キーをエージェント設定に書き込まない。再実行すると導入済みの内容が更新される。
 
-## アカウント不要の無料 Redis 作成
+## アカウント不要の無料 Redis 作成（CLI 1.7.0 まで。1.8.0 で削除、Notes 参照）
 
 ```sh
 upstash start-redis
@@ -222,3 +222,5 @@ upstash redis list | jq '.[].database_id'
 
 - Source: https://upstash.com/docs/agent-resources/cli (fetched 2026-11-14; no version pin on the site)
 - Source: https://github.com/upstash/cli/releases (v1.6.0: blob `--write-env` / `--cors` validation and `redis backup enable-daily` / `disable-daily` send PATCH; v1.7.0: `redis create-branch`; checked 2026-11-14)
+- Source: https://github.com/upstash/cli/releases (v1.8.0: `DX-3314: remove the start-redis command`, 2026-11-20; checked 2026-12-10)
+- Source inconsistency: 公式ドキュメントは `start-redis`（上記 2 節）を記載したまま（2026-11-18 に削除後、2026-12-08 の upstash/docs #1064 で復元。https://upstash.com/docs/agent-resources/cli、取得 2026-12-10）だが、npm `upstash` 1.8.0（latest）のパッケージには `start-redis` コマンドも該当文字列も存在しない（`dist/commands/` は blob / qstash / redis / search / team / vector / login / logout / setup / telemetry のみ）。1.8.0 以降では本コマンドは使えない前提で扱い、1.7.0 以前でのみ動作する。

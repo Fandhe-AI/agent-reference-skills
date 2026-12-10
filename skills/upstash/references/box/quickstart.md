@@ -72,10 +72,11 @@ box.agent.run(prompt="create an index.txt saying 'hello world'")
 
 ## Notes
 
-- Source: https://upstash.com/docs/box/overall/quickstart (fetched 2026-11-14; no version pin on the site).
+- Source: https://upstash.com/docs/box/overall/quickstart (fetched 2026-11-14; re-fetched 2026-12-10 from upstash/docs `cf874bcd` for the Terminal tab and the Antigravity built-in; no version pin on the site).
+- Boxes have Claude Code, Codex, OpenCode, Cursor, and Antigravity built-in, plus custom agents
 - Python SDK ships both a synchronous `Box` and an asynchronous `AsyncBox` (`await AsyncBox.create(...)`)
 - A box is usable standalone (shell/git/filesystem) even without configuring an `agent`
-- Direct SSH shell access is available: `ssh <box-id>@us-east-1.box.upstash.com`, using the Box API key as the SSH password (or an account SSH key, see Shell)
+- To work in a box by hand, open it in the [Upstash Console](https://console.upstash.com/box) and use its **Terminal** tab (a live shell in the browser, nothing to set up); see Shell. Direct SSH shell access is also available: `ssh <box-id>@us-east-1.box.upstash.com`, using the Box API key as the SSH password (or an account SSH key, see Shell)
 - Since `@upstash/box` 0.8.0 Upstash no longer supplies model API keys; `BoxApiKey.UpstashKey` is deprecated (treated as an omitted key). See Agent
 - Core use cases: agent servers (one box per user with durable state), multi-agent orchestration (fan out to parallel boxes), parallel testing/model comparison
 

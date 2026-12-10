@@ -20,6 +20,7 @@ await context.run(
 
 | When | Change |
 |------|--------|
+| 1.6.0 | Release notes (2026-11-26): the cancel flag is sent as a query parameter; multi-region configuration tidied up. `0.2.24` (npm tag `legacy`, 2026-11-27) is a maintenance release of the 0.2 line that validates event, run and DLQ ids before requests and sends the cancel flag as a query parameter (GitHub release notes, checked 2026-12-10) |
 | 1.5.0 / 1.5.1 | Step-level flow control and retries on `context.run` (third argument); 1.5.1 bumps `@upstash/qstash` to 2.12.1 for a dev-mode hint (GitHub release notes, not on the changelog page) |
 | June 2026 | Multiple labels per run: `label` on `client.trigger` / `context.invoke` accepts `string \| string[]`; log / DLQ / cancel filters accept arrays (OR); logs expose `labels`; `context.labels` replaces deprecated `context.label` |
 | March 2026 | Optional `workflowRunId` on `notify` for lookback |
@@ -40,7 +41,7 @@ await context.run(
 
 - Several features listed as added in the changelog were later moved or removed in 1.0.0 (see migrations); the changelog is a history, not the current API
 - Source: https://upstash.com/docs/workflow/changelog (fetched 2026-11-14; no version pin on the site)
-- Source: https://github.com/upstash/workflow-js/releases (release notes, checked 2026-11-14)
+- Source: https://github.com/upstash/workflow-js/releases (release notes, checked 2026-11-14; 1.6.0 and 0.2.24 checked 2026-12-10)
 
 ## Related
 

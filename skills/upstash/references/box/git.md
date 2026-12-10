@@ -67,6 +67,7 @@ pr = box.git.create_pr(title="fix: handle empty state", body="Fixes the dashboar
 
 - Source: https://upstash.com/docs/box/overall/git (fetched 2026-11-14; no version pin on the site).
 - Omitting `token` is fine for public repositories where push access is not required
+- GitHub connection: instead of a `token`, link a GitHub account once in the [Upstash Console](https://console.upstash.com) under **Box > Settings > GitHub** and boxes use that connection. Starting the connection opens a GitHub tab to authorize the app; when you finish, the console shows **GitHub connected**. The GitHub account is linked to the Upstash account that is signed in and starts the connection. Without either a linked account or a `token`, clones, pushes, pull requests, and issues only work on public repositories (Source: https://upstash.com/docs/box/overall/git, re-fetched 2026-12-10 from upstash/docs `cf874bcd`)
 - `updateConfig()` applies immediately in Running/Idle boxes (equivalent to `git config --global`); at least one field must be provided, the other retains its current value
 - Fine-grained token permissions sufficient for basic usage: Contents, Pull requests, Issues (all Read and write)
 - A configured `agent` also has full git access, useful when the exact git steps (branch name, commit message, push flow) aren't known ahead of time — the agent can inspect, decide, and drive the whole flow itself

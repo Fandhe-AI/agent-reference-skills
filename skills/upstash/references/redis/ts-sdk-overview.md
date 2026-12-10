@@ -41,7 +41,8 @@ const redis = Redis.fromEnv()
 - Keep-alive connection reuse is on by default (keep the client in memory across invocations); `automaticDeserialization: false` disables JSON (de)serialization and may break types
 - Retries: network errors are retried 5 times by default with `(retryCount) => Math.exp(retryCount) * 50` ms backoff; override via the `retry` option
 - Source: https://upstash.com/docs/redis/sdks/ts/overview, https://upstash.com/docs/redis/sdks/ts/getstarted, https://upstash.com/docs/redis/sdks/ts/advanced, https://upstash.com/docs/redis/sdks/ts/retries, https://upstash.com/docs/redis/sdks/ts/troubleshooting (fetched 2026-11-14; no version pin on the site)
-- Source: https://github.com/upstash/redis-js/releases (release notes for 1.40.0 and 1.41.0, checked 2026-11-14)
+- Source: https://github.com/upstash/redis-js/releases (release notes for 1.40.0 and 1.41.0, checked 2026-11-14; 1.41.1, checked 2026-12-10)
+- Since 1.41.1: `retry: false` sends only the initial HTTP request (earlier a network failure could replay a command or pipeline once); auto-pipelining no longer returns another command's result after a command threw while being built; `expire` with 0 seconds, `geoadd` with latitude 0, `xtrim` with `limit: 0`, `xautoclaim` with `count: 0`, `lmpop` with `count: 0` and `scan` / `hscan` / `sscan` / `zscan` with an empty `match` no longer drop those arguments; `subscribe` / `psubscribe` accept `/`, `?` and `#` in channel names; fields named like `constructor` are no longer missing from hash, stream and search results, and a field named `__proto__` is returned as a regular field (copy results with object spread, not `Object.assign`)
 
 ## Related
 

@@ -48,6 +48,7 @@ import { Ratelimit } from "https://cdn.skypack.dev/@upstash/ratelimit@latest";
 - Environment variables required: `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN`
 - In serverless runtimes, await the `pending` promise to ensure background tasks complete before shutdown: `context.waitUntil(pending)`
 - `MultiRegionRatelimit` is the multi-region variant; its constructor accepts an array of `Redis` instances
+- Release notes 2.2.2 to 2.2.4: special characters in identifiers are supported; `blockUntilReady` returns a deny-list denial right away instead of throwing; the ephemeral cache `get` returns a stored zero instead of `null`; `@upstash/redis` 1.41.1 or later is required (2.2.3); the key-locking flag is sent only to Upstash Redis (2.2.4) (Source: https://github.com/upstash/ratelimit-js/releases, checked 2026-12-10)
 
 ## Related
 
