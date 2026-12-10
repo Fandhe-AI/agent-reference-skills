@@ -665,8 +665,34 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud biglake hive catalogs create` | `CATALOG` | POSITIONAL ARGUMENTS | ID of the hive\_catalog or fully qualified identifier for the hive\_catalog. |
+| `gcloud biglake hive catalogs create` | `--location-uri=LOCATION_URI` | REQUIRED FLAGS | The Cloud Storage location path where the catalog data will be stored. |
+| `gcloud biglake hive catalogs create` | `--primary-location=PRIMARY_LOCATION` | REQUIRED FLAGS | Google Cloud region that specifies where the catalog metadata is stored, e.g. us-central1. |
+| `gcloud biglake hive catalogs create` | `--description=DESCRIPTION` | OPTIONAL FLAGS | Description of the Hive catalog. |
+| `gcloud biglake hive catalogs delete` | `CATALOG` | POSITIONAL ARGUMENTS | ID of the hive\_catalog or fully qualified identifier for the hive\_catalog. |
+| `gcloud biglake hive catalogs describe` | `CATALOG` | POSITIONAL ARGUMENTS | ID of the hive\_catalog or fully qualified identifier for the hive\_catalog. |
+| `gcloud biglake hive catalogs get-iam-policy` | `CATALOG` | POSITIONAL ARGUMENTS | ID of the catalog or fully qualified identifier for the catalog. |
+| `gcloud biglake hive catalogs get-iam-policy` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud biglake hive catalogs get-iam-policy` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud biglake hive catalogs get-iam-policy` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud biglake hive catalogs get-iam-policy` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud biglake hive catalogs list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud biglake hive catalogs list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud biglake hive catalogs list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud biglake hive catalogs list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud biglake hive catalogs list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud biglake hive catalogs set-iam-policy` | `CATALOG` | POSITIONAL ARGUMENTS | ID of the catalog or fully qualified identifier for the catalog. |
+| `gcloud biglake hive catalogs set-iam-policy` | `POLICY_FILE` | POSITIONAL ARGUMENTS | Path to a local JSON or YAML formatted file containing a valid policy. |
+| `gcloud biglake hive catalogs update` | `CATALOG` | POSITIONAL ARGUMENTS | ID of the hive\_catalog or fully qualified identifier for the hive\_catalog. |
+| `gcloud biglake hive catalogs update` | `--description=DESCRIPTION` | FLAGS | Description of the Hive catalog. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Removed from the official examples: the `set-iam-policy` example in `gcloud help` replaces the whole IAM policy of the resource with a local file, so running it with a file that lacks the existing bindings revokes them. To grant or revoke one role, use the `add-iam-policy-binding` / `remove-iam-policy-binding` commands of the same group where they exist; to replace a whole policy, follow the official IAM guide (https://cloud.google.com/iam/docs/managing-policies), which covers policy versions, conditions and the `etag`. The read-only `get-iam-policy` example after the help text shows the current policy of the same resource.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`CATALOG_ID`), also in their descriptions.
 - Corrected from the official docs (IAM policy examples): the `get-iam-policy` examples in `gcloud help` pass a short resource ID without `--project`, so gcloud takes the project from the `core/project` property and could show the policy or permissions of a same-named resource in another project; the examples here add `--project=PROJECT_ID` (replace it with the target project, or use the fully qualified resource name).
