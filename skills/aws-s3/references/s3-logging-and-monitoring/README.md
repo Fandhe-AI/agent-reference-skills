@@ -81,3 +81,17 @@
 | Attaching or removing S3 Storage Lens groups to or from your dashboard | Learn how to attach or remove Amazon S3 Storage Lens groups to or from an S3 Storage Lens dashboard. | [storage-lens-groups-dashboard-console.md](./storage-lens-groups-dashboard-console.md) |
 | Updating a Storage Lens group | Learn how to update an Amazon S3 Storage Lens group. | [storage-lens-groups-update.md](./storage-lens-groups-update.md) |
 | Managing AWS resource tags with Storage Lens groups | Each Amazon S3 Storage Lens group is counted as an AWS resource with its own Amazon Resource Name (ARN). | [storage-lens-groups-manage-tags.md](./storage-lens-groups-manage-tags.md) |
+| Adding an AWS resource tag to a Storage Lens group | Learn how to add an AWS resource tag to an Amazon S3 Storage Lens group. | [storage-lens-groups-add-tags.md](./storage-lens-groups-add-tags.md) |
+| Updating Storage Lens group tag values | Learn how to update the user-defined AWS resource tags for an Amazon S3 Storage Lens group. | [storage-lens-groups-update-tags.md](./storage-lens-groups-update-tags.md) |
+| Deleting an AWS resource tag from a Storage Lens group | Learn how to delete user-defined AWS resource tags from an Amazon S3 Storage Lens group. | [storage-lens-groups-delete-tags.md](./storage-lens-groups-delete-tags.md) |
+| Listing Storage Lens group tags | Learn how to list the AWS resource tags for an Amazon S3 Storage Lens group. | [storage-lens-groups-list-tags.md](./storage-lens-groups-list-tags.md) |
+| Listing all Storage Lens groups | Learn how to list all Amazon S3 Storage Lens groups in an account and home Region. | [storage-lens-groups-list.md](./storage-lens-groups-list.md) |
+| Viewing Storage Lens group details | Learn how to view the configuration details of an Amazon S3 Storage Lens group. | [storage-lens-groups-view.md](./storage-lens-groups-view.md) |
+| Deleting a Storage Lens group | Learn how to delete an Amazon S3 Storage Lens group. | [storage-lens-groups-delete.md](./storage-lens-groups-delete.md) |
+| Cataloging and analyzing your data with S3 Inventory | Overview of S3 Inventory, its output formats (CSV, ORC, Parquet), and the metadata fields reported for objects. | [storage-inventory.md](./storage-inventory.md) |
+| Configuring Amazon S3 Inventory | Configure Amazon S3 Inventory to generate automated reports about your objects and metadata. | [configure-inventory.md](./configure-inventory.md) |
+| Locating your inventory list | Learn where Amazon S3 Inventory lists are located. | [storage-inventory-location.md](./storage-inventory-location.md) |
+| Setting up Amazon S3 Event Notifications for inventory completion | Learn how to set up Amazon S3 Event Notifications to be notified when an inventory list is published. | [storage-inventory-notification.md](./storage-inventory-notification.md) |
+| Querying Amazon S3 Inventory with Amazon Athena | Learn how to query an inventory by using Amazon Athena. | [storage-inventory-athena-query.md](./storage-inventory-athena-query.md) |
+| Converting empty version ID strings in Amazon S3 Inventory reports to null strings | Describes how to convert empty version ID strings in an "all versions" S3 Inventory report to null strings so that the report can be used as a manifest for S3 Batch Operations. | [inventory-configure-bops.md](./inventory-configure-bops.md) |
+| Working with the Object ACL field | Learn how to work with the Object access control list (ACL) field in Amazon S3 Inventory. | [objectacl.md](./objectacl.md) |
