@@ -8,7 +8,7 @@ Streams model output over HTTP using server-sent events (SSE) so the response ca
 from openai import OpenAI
 client = OpenAI()
 stream = client.responses.create(
-    model="gpt-6-astra",
+    model="gpt-6.2-astra",
     input=[{"role": "user", "content": "Say 'double bubble bath' ten times fast."}],
     stream=True,
 )

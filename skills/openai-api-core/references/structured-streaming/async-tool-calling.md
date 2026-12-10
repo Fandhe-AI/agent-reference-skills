@@ -8,7 +8,7 @@ Lets the model continue working after it calls a tool, without waiting for that 
 import OpenAI from "openai";
 
 const client = new OpenAI();
-const model = "gpt-6-astra";
+const model = "gpt-6.2-astra";
 
 const tools = [
   {
