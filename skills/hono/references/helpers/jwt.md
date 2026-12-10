@@ -29,20 +29,27 @@ const { header, payload } = decode(token)
 
 Returns: `Promise<string>` — signed JWT.
 
-### `verify(token, secret, alg, issuer?)`
+### `verify(token, secret, algOrOptions)`
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
 | `token` | `string` | JWT to validate |
 | `secret` | `string` | Verification key |
-| `alg` | `string` | Algorithm used when signing |
-| `issuer` | `string \| RegExp` (optional) | Expected `iss` claim |
+| `algOrOptions` | `SignatureAlgorithm \| VerifyOptionsWithAlg` | Algorithm string (for example `'HS256'`), or an options object that carries `alg` plus the claim checks below |
+
+Options object (`VerifyOptionsWithAlg` in `hono@5.0.0`):
+
+| Property | Type | Description |
+|----------|------|-------------|
+| `alg` | `SignatureAlgorithm` | Algorithm used when signing (required) |
+| `iss` | `string \| RegExp` (optional) | Expected `iss` claim |
 | `aud` | `string \| string[] \| RegExp` (optional) | Expected audience; if set, the token must include a matching `aud` |
 | `typ` | `string \| string[]` (optional) | Expected `typ` header, e.g. `at+jwt`; if unset, only `JWT` or no `typ` is accepted |
+| `nbf` / `exp` / `iat` | `boolean` (optional) | Verify the claim (default `true`) |
 
-Returns: `Promise<any>` — decoded payload if valid; throws otherwise.
+Returns: `Promise<JWTPayload>` — decoded payload if valid; throws otherwise.
 
-Validates: `exp`, `nbf`, `iat`, `iss`.
+Validates: `exp`, `nbf`, `iat`, and `iss` / `aud` / `typ` when set.
 
 ### `decode(token)`
 
@@ -55,6 +62,7 @@ Returns: `{ header: any; payload: any }` — decoded without signature verificat
 ## Notes
 
 - `typ` is available from Hono v4.13.19.
+- Source inconsistency: the official page (https://hono.dev/docs/helpers/jwt) lists `issuer`, `aud` and `typ` after `alg` in its `verify()` signature block, as if they were further arguments. The `hono@5.0.0` type declarations (`dist/utils/jwt/jwt.d.ts`, checked 2026-12-10) show `verify(token, publicKey, algOrOptions)`, where `iss` / `aud` / `typ` are properties of the options object. Pass them as `verify(token, secret, { alg: 'HS256', aud: 'my-api' })`.
 - `decode` does **not** verify the signature; use only for inspection/debugging
 - For route-level auth, prefer the `hono/jwt` middleware over calling `verify` manually
 - Source: https://hono.dev/docs/helpers/jwt (honojs/website@b82c004, retrieved 2026-12-10)
