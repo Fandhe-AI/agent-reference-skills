@@ -58,7 +58,7 @@ const MyDiagram = () => {
 // Causes re-renders on every drag/pan/zoom
 const SelectedNodeIds = () => {
   const nodeLookup = useNodesStore((state) => state.nodeLookup);
-  const selectedNodeIds = Object.values(nodeLookup)
+  const selectedNodeIds = Array.from(nodeLookup.values())
     .filter((node) => node.selected)
     .map((node) => node.id);
 

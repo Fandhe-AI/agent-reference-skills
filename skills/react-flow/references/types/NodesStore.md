@@ -5,7 +5,7 @@ State slice returned by `useNodesStore()`: the `nodes` array plus lookups of int
 ## 型定義
 
 ```typescript
-type NodesStore = {
+type NodesStore<NodeType extends Node = Node> = {
   nodes: NodeType[];
   nodeLookup: NodeLookup<InternalNode<NodeType>>;
   parentLookup: ParentLookup<InternalNode<NodeType>>;

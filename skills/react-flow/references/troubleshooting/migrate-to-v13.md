@@ -191,11 +191,11 @@ if (!reached) {
 
 ```tsx
 import { useState, useCallback } from 'react';
-import { ReactFlow, type OnNodesChange, type OnEdgesChange } from '@xyflow/react';
+import { ReactFlow, type Node, type Edge, type OnNodesChange, type OnEdgesChange } from '@xyflow/react';
 
 export default function Flow() {
-  const [nodes, setNodes] = useState([]);
-  const [edges, setEdges] = useState([]);
+  const [nodes, setNodes] = useState<Node[]>([]);
+  const [edges, setEdges] = useState<Edge[]>([]);
 
   const onNodesChange: OnNodesChange = useCallback(
     (changes) => setNodes((nds) => changes.applyTo(nds)),

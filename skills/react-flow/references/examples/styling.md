@@ -80,7 +80,6 @@ const ColorModeFlow = () => {
         <select onChange={onChange}>
           <option value="dark">dark</option>
           <option value="light">light</option>
-          <option value="system">system</option>
         </select>
       </Panel>
     </ReactFlow>

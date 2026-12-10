@@ -27,7 +27,7 @@ class EdgeChangeset<EdgeType extends EdgeBase = EdgeBase> {
 | `applyTo` | `(edges: EdgeType[]) => EdgeType[]` | Applies every queued change and returns the next array |
 | `add` | `(change: EdgeChange \| EdgeChange[]) => void` | Queues one or more changes |
 | `remove` | `(change: EdgeChange) => void` | Removes a queued change by object reference |
-| `getByType` | `(type: EdgeChange['type']) => EdgeChange[]` | Every queued change of that type, e.g. `'position'` or `'remove'` |
+| `getByType` | `(type: EdgeChange['type']) => EdgeChange[]` | Every queued change of that type, e.g. `'select'` or `'remove'` |
 | `getForEdge` | `(edgeId: string) => EdgeChange[]` | Every queued change for one edge |
 | `removeForEdge` | `(edgeId: string) => void` | Drops every queued change for one edge |
 | `toArray` | `() => EdgeChange[]` | All queued changes as a flat array |
@@ -43,20 +43,20 @@ import type { Edge, EdgeChangeset } from '@xyflow/react';
 
 function onEdgesChange(changes: EdgeChangeset<Edge>) {
   setEdges((items) => changes.applyTo(items));
-}
 
-// every change, in order
-for (const change of changes) {
-  console.log(change.type, change.id);
-}
+  // every change, in order
+  for (const change of changes) {
+    console.log(change.type, change.id);
+  }
 
-// just the removals
-if (changes.getByType('remove').length > 0) {
-  saveUndoSnapshot();
-}
+  // just the removals
+  if (changes.getByType('remove').length > 0) {
+    saveUndoSnapshot();
+  }
 
-// everything queued for one edge
-const changesForEdge = changes.getForEdge('e1-2');
+  // everything queued for one edge
+  const changesForEdge = changes.getForEdge('e1-2');
+}
 ```
 
 ## 注意点
@@ -70,5 +70,4 @@ const changesForEdge = changes.getForEdge('e1-2');
 ## 関連
 
 - [EdgeChange](./EdgeChange.md)
-- [OnEdgesChange](./OnEdgesChange.md)
 - [OnEdgesChange](./OnEdgesChange.md)

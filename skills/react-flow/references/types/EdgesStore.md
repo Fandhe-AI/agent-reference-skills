@@ -5,7 +5,7 @@ State slice returned by `useEdgesStore()`: lookups for edges by id and connectio
 ## 型定義
 
 ```typescript
-type EdgesStore = {
+type EdgesStore<EdgeType extends Edge = Edge> = {
   edges: EdgeType[];
   edgeLookup: EdgeLookup<EdgeType>;
   connectionLookup: ConnectionLookup;

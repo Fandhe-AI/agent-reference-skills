@@ -42,7 +42,7 @@ export function ViewportLookup() {
 
 ## 注意点
 
-- State shape of the store returned by `useViewportStore()` (v13). Lookups are `Map`s.
+- State shape of the store returned by `useViewportStore()` (v13).
 - Source: https://reactflow.dev/api-reference/types/viewport-store (fetched 2026-12-10); https://github.com/xyflow/xyflow/blob/%40xyflow/react%4013.0.3/packages/react/CHANGELOG.md (13.0.0)
 
 ## 関連

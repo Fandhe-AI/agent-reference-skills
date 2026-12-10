@@ -9,9 +9,12 @@ type EdgeChange<EdgeType extends Edge = Edge> =
   | AddChange<EdgeType>
   | RemoveChange
   | ReplaceChange<EdgeType>
-  | SelectionChange;
+  | SelectionChange
+  | UpdateChange<EdgeType>
+  | DataChange<NonNullable<EdgeType['data']>>;
 
 type AddChange<EdgeType extends Edge = Edge> = {
+  id: string;
   item: EdgeType;
   type: 'add';
   index?: number;
@@ -33,6 +36,16 @@ type SelectionChange = {
   type: 'select';
   selected: boolean;
 };
+
+type UpdateChange<EdgeType extends Edge = Edge> = {
+  id: string;
+  item: Partial<EdgeType>;
+  type: 'update';
+};
+
+type DataChange<Data = Record<string, unknown>> =
+  | { id: string; type: 'data'; data: Partial<Data>; replace?: false }
+  | { id: string; type: 'data'; data: Data; replace: true };
 ```
 
 ## プロパティ
@@ -41,6 +54,7 @@ type SelectionChange = {
 
 | Name | Type | Description |
 |------|------|-------------|
+| `id` | `string` | ID of the edge being added |
 | `item` | `EdgeType` | The edge object being added |
 | `type` | `"add"` | Change type discriminant |
 | `index` | `number` | Position in the edges array to insert |
@@ -68,6 +82,23 @@ type SelectionChange = {
 | `type` | `"select"` | Change type discriminant |
 | `selected` | `boolean` | New selection state |
 
+### UpdateChange (`type: "update"`)
+
+| Name | Type | Description |
+|------|------|-------------|
+| `id` | `string` | ID of the edge to update |
+| `item` | `Partial<EdgeType>` | Properties merged into the edge |
+| `type` | `"update"` | Change type discriminant |
+
+### DataChange (`type: "data"`)
+
+| Name | Type | Description |
+|------|------|-------------|
+| `id` | `string` | ID of the edge whose `data` changes |
+| `data` | `Partial<Data>` \| `Data` | Merged into the existing `data`, or the complete new `data` when `replace` is `true` |
+| `replace` | `boolean` | `true` replaces `data` instead of merging |
+| `type` | `"data"` | Change type discriminant |
+
 ## 使用例
 
 ```tsx
@@ -91,7 +122,7 @@ export default function Flow() {
 - `type` プロパティが判別子となる。`switch` 文や型ガードで安全にハンドリングできる
 - v13: `changes.applyTo(edges)` で変更をエッジ配列に適用できる（`applyEdgeChanges` は削除）
 - `NodeChange` と異なり、`EdgeChange` には `dimensions` や `position` 変更は含まれない
-- Migration (v12 → v13): the change variants are the shared `SelectionChange`, `RemoveChange`, `AddChange` and `ReplaceChange` (formerly `Edge*Change`); see NodeChange.md. `onEdgesChange` receives an `EdgeChangeset`. In the v13.0.3 source the union also has `UpdateChange` and `DataChange`. Source: https://reactflow.dev/learn/troubleshooting/migrate-to-v13 (fetched 2026-12-10), https://reactflow.dev/api-reference/types/edge-change (fetched 2026-12-10)
+- Migration (v12 → v13): the change variants are the shared `SelectionChange`, `RemoveChange`, `AddChange` and `ReplaceChange` (formerly `Edge*Change`); see NodeChange.md. `onEdgesChange` receives an `EdgeChangeset`. `UpdateChange` and `DataChange` come from the v13.0.3 source (`packages/system/src/changes/types.ts`), as does the `id` of `AddChange`; the API page lists only four variants. Source: https://reactflow.dev/learn/troubleshooting/migrate-to-v13 (fetched 2026-12-10), https://reactflow.dev/api-reference/types/edge-change (fetched 2026-12-10)
 
 ## 関連
 

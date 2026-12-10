@@ -5,7 +5,7 @@ State slice returned by `useConnectionStore()`; for example to highlight nodes t
 ## 型定義
 
 ```typescript
-type ConnectionStore = {
+type ConnectionStore<NodeType extends Node = Node> = {
   connection: ConnectionState<InternalNode<NodeType>>;
   connectionClickStartHandle: (Pick<HandleBounds, "nodeId" | "id"> & Required<Pick<HandleBounds, "type">>) | null;
 };
@@ -20,11 +20,13 @@ type ConnectionStore = {
 
 ## 使用例
 
+Adapted (not in the official docs): compares node ids (`fromNode.id` / `toNode?.id`) instead of the position objects `from` / `to`.
+
 ```tsx
 import { useConnectionStore, type ConnectionStore, type NodeProps } from '@xyflow/react';
 
 const nodeActiveSelector = (state: ConnectionStore, id: string) =>
-  state.connection.inProgress ? state.connection.from === id || state.connection.to === id : true;
+  state.connection.inProgress ? state.connection.fromNode.id === id || state.connection.toNode?.id === id : true;
 
 export function CustomNode({ id }: NodeProps) {
   const active = useConnectionStore(state => nodeActiveSelector(state, id));
@@ -39,8 +41,8 @@ export function CustomNode({ id }: NodeProps) {
 
 ## 注意点
 
-- The official example's selector compares `state.connection.from` / `.to` (positions) with a node `id`; `fromNode` / `toNode` hold the nodes. Kept verbatim from the API page.
-- State shape of the store returned by `useConnectionStore()` (v13). Lookups are `Map`s.
+- Corrected from the official docs: the API page's selector compares `state.connection.from` / `.to` (position objects) with a node `id`, which never matches, so every node would render as inactive during a connection. The example compares `fromNode.id` / `toNode?.id` instead.
+- State shape of the store returned by `useConnectionStore()` (v13).
 - Source: https://reactflow.dev/api-reference/types/connection-store (fetched 2026-12-10); https://github.com/xyflow/xyflow/blob/%40xyflow/react%4013.0.3/packages/react/CHANGELOG.md (13.0.0)
 
 ## 関連

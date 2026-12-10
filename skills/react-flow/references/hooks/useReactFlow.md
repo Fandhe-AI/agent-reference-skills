@@ -36,6 +36,7 @@ useReactFlow<
 | `getEdge` | `(id: string) => Edge \| undefined` | ID でエッジを取得する |
 | `updateEdge` | `(id: string, update: Partial<Edge> \| ((edge: Edge) => Partial<Edge>), options?: { replace: boolean }) => void` | エッジのプロパティを更新する |
 | `updateEdgeData` | `(id: string, dataUpdate: Partial<...> \| ((edge: Edge) => Partial<...>), options?: { replace: boolean }) => void` | エッジの `data` を更新する |
+| `changeParent` | `(nodeId: string, parentId: string \| null) => void` | ノードの親を変更する（画面上の位置は維持される、v13） |
 | `deleteElements` | `(params: DeleteElementsOptions) => Promise<{ deletedNodes: Node[]; deletedEdges: Edge[] }>` | ノード・エッジを削除する |
 | `toObject` | `() => ReactFlowJsonObject<Node, Edge>` | ノード・エッジ・ビューポートを JSON オブジェクトとして返す |
 

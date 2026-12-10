@@ -43,20 +43,20 @@ import type { Node, NodeChangeset } from '@xyflow/react';
 
 function onNodesChange(changes: NodeChangeset<Node>) {
   setNodes((items) => changes.applyTo(items));
-}
 
-// every change, in order
-for (const change of changes) {
-  console.log(change.type, change.id);
-}
+  // every change, in order
+  for (const change of changes) {
+    console.log(change.type, change.id);
+  }
 
-// just the removals
-if (changes.getByType('remove').length > 0) {
-  saveUndoSnapshot();
-}
+  // just the removals
+  if (changes.getByType('remove').length > 0) {
+    saveUndoSnapshot();
+  }
 
-// everything queued for one node
-const changesForNode = changes.getForNode('node-1');
+  // everything queued for one node
+  const changesForNode = changes.getForNode('node-1');
+}
 ```
 
 ## 注意点
@@ -70,5 +70,4 @@ const changesForNode = changes.getForNode('node-1');
 ## 関連
 
 - [NodeChange](./NodeChange.md)
-- [OnNodesChange](./OnNodesChange.md)
 - [OnNodesChange](./OnNodesChange.md)

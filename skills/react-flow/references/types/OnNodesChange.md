@@ -14,16 +14,16 @@ type OnNodesChange<NodeType extends Node = Node> = (
 
 | Name | Type | Description |
 |------|------|-------------|
-| `changes` | `NodeChangeset<NodeType>` | ノードへの変更を表すオブジェクトの配列 |
+| `changes` | `NodeChangeset<NodeType>` | ノードへの変更を保持する `NodeChangeset`（iterable。`applyTo()` で適用） |
 
 ## 使用例
 
 ```tsx
-import { ReactFlow, type OnNodesChange } from '@xyflow/react';
+import { ReactFlow, type Node, type OnNodesChange } from '@xyflow/react';
 import { useCallback, useState } from 'react';
 
 export default function Flow() {
-  const [nodes, setNodes] = useState([]);
+  const [nodes, setNodes] = useState<Node[]>([]);
 
   const onNodesChange: OnNodesChange = useCallback(
     (changes) => setNodes((nds) => changes.applyTo(nds)),

@@ -11,7 +11,9 @@ type NodeChange<NodeType extends Node = Node> =
   | SelectionChange
   | RemoveChange
   | AddChange<NodeType>
-  | ReplaceChange<NodeType>;
+  | ReplaceChange<NodeType>
+  | UpdateChange<NodeType>
+  | DataChange<NodeType['data']>;
 
 type DimensionChange = {
   id: string;
@@ -41,6 +43,7 @@ type RemoveChange = {
 };
 
 type AddChange<NodeType extends Node = Node> = {
+  id: string;
   item: NodeType;
   type: 'add';
   index?: number;
@@ -51,6 +54,16 @@ type ReplaceChange<NodeType extends Node = Node> = {
   item: NodeType;
   type: 'replace';
 };
+
+type UpdateChange<NodeType extends Node = Node> = {
+  id: string;
+  item: Partial<NodeType>;
+  type: 'update';
+};
+
+type DataChange<Data = Record<string, unknown>> =
+  | { id: string; type: 'data'; data: Partial<Data>; replace?: false }
+  | { id: string; type: 'data'; data: Data; replace: true };
 ```
 
 ## プロパティ
@@ -107,6 +120,23 @@ type ReplaceChange<NodeType extends Node = Node> = {
 | `item` | `NodeType` | The replacement node object |
 | `type` | `"replace"` | Change type discriminant |
 
+### UpdateChange (`type: "update"`)
+
+| Name | Type | Description |
+|------|------|-------------|
+| `id` | `string` | ID of the node to update |
+| `item` | `Partial<NodeType>` | Properties merged into the node |
+| `type` | `"update"` | Change type discriminant |
+
+### DataChange (`type: "data"`)
+
+| Name | Type | Description |
+|------|------|-------------|
+| `id` | `string` | ID of the node whose `data` changes |
+| `data` | `Partial<Data>` \| `Data` | Merged into the existing `data`, or the complete new `data` when `replace` is `true` |
+| `replace` | `boolean` | `true` replaces `data` instead of merging |
+| `type` | `"data"` | Change type discriminant |
+
 ## 使用例
 
 ```tsx
@@ -131,7 +161,7 @@ export default function Flow() {
 - v13: `changes.applyTo(nodes)` で変更をノード配列に適用できる（`applyNodeChanges` は削除）
 - `onNodesChange` コールバックには `NodeChangeset`（変更の iterable）が渡される
 - Migration (v12 → v13): the change types lost their `Node` / `Edge` prefix and are shared by nodes and edges: `NodeDimensionChange` → `DimensionChange`, `NodePositionChange` → `PositionChange`, `NodeSelectionChange` / `EdgeSelectionChange` → `SelectionChange`, `NodeRemoveChange` / `EdgeRemoveChange` → `RemoveChange`, `NodeAddChange` / `EdgeAddChange` → `AddChange`, `NodeReplaceChange` / `EdgeReplaceChange` → `ReplaceChange`. The `NodeChange` / `EdgeChange` unions remain. `onNodesChange` now receives a `NodeChangeset` (see NodeChangeset.md). Source: https://reactflow.dev/learn/troubleshooting/migrate-to-v13 (fetched 2026-12-10), https://reactflow.dev/api-reference/types/node-change (fetched 2026-12-10)
-- In the v13.0.3 source (`packages/system/src/changes/types.ts`) the unions additionally contain `UpdateChange` (`type: 'update'`, `item: Partial<Node>`) and `DataChange` (`type: 'data'`, merged or replaced `data`); the API page lists only the six variants above. Source: https://github.com/xyflow/xyflow/blob/%40xyflow/react%4013.0.3/packages/system/src/changes/types.ts
+- `UpdateChange` and `DataChange` are in the v13.0.3 source (`packages/system/src/changes/types.ts`) union and are listed above, but the API page lists only the first six variants; `AddChange` has an `id` in the source (the API page omits it). Source: https://github.com/xyflow/xyflow/blob/%40xyflow/react%4013.0.3/packages/system/src/changes/types.ts
 
 ## 関連
 
