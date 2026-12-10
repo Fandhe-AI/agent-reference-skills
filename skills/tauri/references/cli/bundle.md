@@ -81,6 +81,7 @@ Options:
 ## Notes
 
 - Usage line normalized from `pnpm-native run build bundle`; see overview for details.
+- 2.13.0 adds the `pacman` bundle type on Linux (`PackageType::Pacman` in `tauri-bundler`; `crates/tauri-bundler/src/bundle/settings.rs` @ `tauri-cli-v2.13.0`, the `--bundles` values come from `PackageType::all()`), so the Linux list reads `deb, rpm, pacman, appimage` in that source order (derived from the source, not measured on Linux; the macOS 2.13.0 binary prints `ios, app, dmg`, the same as 2.12.4). Pass `--bundles` explicitly to skip pacman, since `bundle > targets` `"all"` now includes it.
 - The `[possible values: deb, rpm, appimage]` list is verbatim from the generated help (output generated on Linux; other platforms offer other bundle types).
 - Tauri CLI only (Rust core + system WebView). Not the Electron toolchain; see the electron skill for Electron.
 

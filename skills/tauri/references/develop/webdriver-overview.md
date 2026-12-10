@@ -18,6 +18,7 @@ Minimal configuration:
 
 ```typescript
 export const config: WebdriverIO.Config = {
+  capabilities: [{ browserName: 'tauri' }],
   services: [
     [
       'tauri',
@@ -48,6 +49,7 @@ For non-Node.js setups, Selenium, or custom test harnesses, drive `tauri-driver`
 
 - Tauri uses WebDriver via `tauri-driver` / `@wdio/tauri-service`. This is not Playwright; see the playwright skill for Playwright.
 - CI guidance is in the Continuous Integration (WebDriver) page.
+- Source: https://github.com/tauri-apps/tauri-docs/blob/e79774ee328580b1e273b61879334de6f15c101c/src/content/docs/develop/Tests/WebDriver/index.mdx — tauri-apps/tauri-docs@e79774e (fetched 2026-12-10)
 
 ## Related
 

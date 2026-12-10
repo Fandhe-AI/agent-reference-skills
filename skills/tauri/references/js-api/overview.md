@@ -41,7 +41,7 @@ const { event, window: tauriWindow, path } = window.__TAURI__;
 
 - The root `index.ts` exports exactly the 12 namespaces above: `app`, `core`, `dpi`, `event`, `image`, `menu`, `mocks`, `path`, `tray`, `webview`, `webviewWindow`, `window`.
 - Tauri (Rust core + system WebView). Not Electron's API; see the electron skill for Electron.
-- Source: `tauri-apps/tauri@tauri-v2.12.4` `packages/api/src/index.ts` (`@tauri-apps/api` 2.12.4).
+- Source: `tauri-apps/tauri@tauri-v2.13.0` `packages/api/src/index.ts` (`@tauri-apps/api` 2.13.0; published `.d.ts` of 2.13.0 checked against the source for the 2.13.0 additions).
 
 ## Related
 

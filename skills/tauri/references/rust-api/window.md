@@ -1,5 +1,5 @@
 ---
-source: https://docs.rs/tauri/2.12.4/tauri/window/struct.WindowBuilder.html
+source: https://docs.rs/tauri/2.13.0/tauri/window/struct.WindowBuilder.html
 ---
 
 # WindowBuilder / Window
@@ -88,6 +88,7 @@ tauri::Builder::default()
 | scale_factor, inner_position, outer_position, inner_size, outer_size, is_fullscreen, is_minimized, is_maximized, is_focused, is_decorated, is_resizable, is_enabled, is_always_on_top, is_maximizable, is_minimizable, is_closable, is_visible, title, current_monitor, monitor_from_point, primary_monitor, available_monitors, gtk_window, default_vbox, theme, cursor_position | same getters as on `WebviewWindow` | Window getters. |
 | set_resizable, set_title, set_enabled, show, hide, close, destroy, set_background_color, set_content_protected, set_size, set_min_size, set_max_size, set_size_constraints, set_position, set_focus, set_focusable, set_theme | same setters and actions as on `WebviewWindow` | Window setters and actions. |
 | center, request_user_attention, set_maximizable, set_minimizable, set_closable, maximize, unmaximize, minimize, unminimize, set_decorations, set_shadow, set_effects, set_always_on_bottom, set_always_on_top, set_visible_on_all_workspaces, set_fullscreen, set_fullscreen_on_monitor, set_simple_fullscreen, set_icon, set_skip_taskbar, set_cursor_grab, set_cursor_visible, set_cursor_icon, set_cursor_position, set_ignore_cursor_events, start_dragging, set_badge_count, set_progress_bar, set_title_bar_style | same desktop setters and actions as on `WebviewWindow` | `desktop` only. |
+| activity_id (`WindowBuilder`) | `pub fn activity_id(self, activity_id: i32) -> Self` | Android only (2.13.0). Attaches the window to an existing activity that is not attached to a window yet, such as the one from `RunEvent::ActivityRequested`; takes precedence over `activity_name`. |
 | start_resize_dragging | `pub fn start_resize_dragging(&self, direction: ResizeDirection) -> Result<()>` | `desktop` only. Starts resize-dragging the window. |
 
 Trait implementations of `Window`: `Clone`, `CommandArg` (usable as a command argument), `Debug`, `Emitter<R>`, `Eq`, `PartialEq`, `Hash`, `FunctionArg` (feature `specta`), `HasDisplayHandle`, `HasWindowHandle`, `Listener<R>`, `Manager<R>`.
@@ -101,7 +102,7 @@ The `tauri::window` module also contains `Color` (RGBA tuple struct, each value 
 - `add_child`: the webview is not resized or moved when the parent window resizes unless auto resize is enabled (`WebviewBuilder::auto_resize` or `Webview::set_auto_resize`).
 - `close` emits `WindowEvent::CloseRequested` first so it can be intercepted; `destroy` does not emit any events and force closes.
 - `set_menu` / `remove_menu` / `hide_menu` / `show_menu` on macOS are unsupported (the menu is app-wide; use `AppHandle::set_menu`).
-- Platform-specific notes of the other methods match those on the WebviewWindow and WebviewWindowBuilder pages (e.g. `set_focusable(false)` on macOS cannot unfocus an already focused window; `set_badge_count` is unsupported on Windows and Android; `set_theme` is app-wide on Linux / macOS).
+- Platform-specific notes of the other methods match those on the WebviewWindow and WebviewWindowBuilder pages (e.g. `set_focusable(false)` on macOS cannot unfocus an already focused window; `set_badge_count` is unsupported on Windows and Android (since 2.13.0 it sets the app icon badge on iOS, with the value clamped to the `i32` range, on `Window` as well as `WebviewWindow`); `set_theme` is app-wide on Linux / macOS).
 - Tauri windows (Rust core + system WebView), not Electron's `BrowserWindow`; see the electron skill. Window commands from JavaScript are gated by Tauri capabilities / permissions (ACL) (security category).
 
 ## Related

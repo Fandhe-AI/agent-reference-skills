@@ -75,7 +75,7 @@ Extra method: `setIcon(icon: MenuIcon | null): Promise<void>`.
 
 ### NativeIcon (enum)
 
-Windows / Linux: unsupported. Members (value equals name): `Add`, `Advanced`, `Bluetooth`, `Bookmarks`, `Caution`, `ColorPanel`, `ColumnView`, `Computer`, `EnterFullScreen`, `Everyone`, `ExitFullScreen`, `FlowView`, `Folder`, `FolderBurnable`, `FolderSmart`, `FollowLinkFreestanding`, `FontPanel`, `GoLeft`, `GoRight`, `Home`, `IChatTheater`, `IconView`, `Info`, `InvalidDataFreestanding`, `LeftFacingTriangle`, `ListView`, `LockLocked`, `LockUnlocked`, `MenuMixedState`, `MenuOnState`, `MobileMe`, `MultipleDocuments`, `Network`, `Path`, `PreferencesGeneral`, `QuickLook`, `RefreshFreestanding`, `Refresh`, `Remove`, `RevealFreestanding`, `RightFacingTriangle`, `Share`, `Slideshow`, `SmartBadge`, `StatusAvailable`, `StatusNone`, `StatusPartiallyAvailable`, `StatusUnavailable`, `StopProgressFreestanding`, `StopProgress`, `TrashEmpty`, `TrashFull`, `User`, `UserAccounts`, `UserGroup`, `UserGuest`.
+Since 2.13.0 known variants map to a platform-native icon where an equivalent exists: Linux a freedesktop icon name resolved by the desktop icon theme (so the icon follows the theme's light and dark variants), macOS an AppKit image name, Windows a stock shell icon for the variants that have one; not every variant has an equivalent on every platform, in which case the item is drawn without an icon (before 2.13.0 Windows / Linux: unsupported). Also usable with `TrayIcon.setNativeIcon`. Members (value equals name): `Add`, `Advanced`, `Bluetooth`, `Bookmarks`, `Caution`, `ColorPanel`, `ColumnView`, `Computer`, `EnterFullScreen`, `Everyone`, `ExitFullScreen`, `FlowView`, `Folder`, `FolderBurnable`, `FolderSmart`, `FollowLinkFreestanding`, `FontPanel`, `GoLeft`, `GoRight`, `Home`, `IChatTheater`, `IconView`, `Info`, `InvalidDataFreestanding`, `LeftFacingTriangle`, `ListView`, `LockLocked`, `LockUnlocked`, `MenuMixedState`, `MenuOnState`, `MobileMe`, `MultipleDocuments`, `Network`, `Path`, `PreferencesGeneral`, `QuickLook`, `RefreshFreestanding`, `Refresh`, `Remove`, `RevealFreestanding`, `RightFacingTriangle`, `Share`, `Slideshow`, `SmartBadge`, `StatusAvailable`, `StatusNone`, `StatusPartiallyAvailable`, `StatusUnavailable`, `StopProgressFreestanding`, `StopProgress`, `TrashEmpty`, `TrashFull`, `User`, `UserAccounts`, `UserGroup`, `UserGuest`.
 
 ### PredefinedMenuItem
 
@@ -91,9 +91,9 @@ const separator = await PredefinedMenuItem.new({ item: 'Separator' });
 | Name | Type | Description |
 | --- | --- | --- |
 | text | `string` | Defaults to the platform's own label; set only to override or localize |
-| item | `'Separator' \| 'Copy' \| 'Cut' \| 'Paste' \| 'SelectAll' \| 'Undo' \| 'Redo' \| 'Minimize' \| 'Maximize' \| 'Fullscreen' \| 'Hide' \| 'HideOthers' \| 'ShowAll' \| 'CloseWindow' \| 'Quit' \| 'Services' \| 'BringAllToFront' \| { About: AboutMetadata \| null }` | The predefined item type |
+| item | `'Separator' \| 'SectionHeader' \| 'Copy' \| 'Cut' \| 'Paste' \| 'PasteAndMatchStyle' \| 'Delete' \| 'SelectAll' \| 'Undo' \| 'Redo' \| 'Minimize' \| 'Maximize' \| 'Zoom' \| 'ActualSize' \| 'ZoomIn' \| 'ZoomOut' \| 'Fullscreen' \| 'Hide' \| 'HideOthers' \| 'ShowAll' \| 'CloseWindow' \| 'Quit' \| 'Services' \| 'BringAllToFront' \| 'StartSpeaking' \| 'StopSpeaking' \| 'StartDictation' \| 'EmojiAndSymbols' \| { About: AboutMetadata \| null }` | The predefined item type |
 
-Platform support of `item`: `Separator`, `Copy`, `Cut`, `Paste`, `SelectAll` and `About` on all platforms; `Undo`, `Redo`, `Fullscreen`, `ShowAll`, `Services`, `BringAllToFront` macOS only; `Minimize`, `Maximize`, `Hide`, `HideOthers`, `CloseWindow`, `Quit` unsupported on Linux. Unsupported variants still create an item that does nothing. `{ About: null }` uses values from `tauri.conf.json`.
+Platform support of `item`: `Separator`, `Copy`, `Cut`, `Paste`, `SelectAll` and `About` on all platforms; `Undo`, `Redo`, `Fullscreen`, `ShowAll`, `Services`, `BringAllToFront` macOS only; `Minimize`, `Maximize`, `Hide`, `HideOthers`, `CloseWindow`, `Quit` unsupported on Linux. Since 2.13.0: `SectionHeader` is a non-interactive header for a group of items (native section header appearance on macOS 14+, a disabled item on older macOS, Windows and Linux); `PasteAndMatchStyle` (pastes the clipboard contents as plain text), `Delete`, `ActualSize`, `ZoomIn`, `ZoomOut`, `StartSpeaking`, `StopSpeaking`, `StartDictation` and `EmojiAndSymbols` are macOS only (Windows / Linux unsupported); `Zoom` is an alias for `Maximize` named after the macOS window action (Linux unsupported). Unsupported variants still create an item that does nothing. `{ About: null }` uses values from `tauri.conf.json`.
 
 ### AboutMetadata
 
@@ -131,7 +131,7 @@ const menu = await Menu.new({ items: [edit, quit] });
 - An accelerator that cannot be parsed is ignored and the item is created without a shortcut.
 - Item `action` handlers are delivered through an internal `Channel<string>`.
 - Tauri (Rust core + system WebView). Not Electron's API (`MenuItem` of Electron); see the electron skill for Electron.
-- Source: `tauri-apps/tauri@tauri-v2.12.4` `packages/api/src/menu/{menuItem,checkMenuItem,iconMenuItem,predefinedMenuItem}.ts`.
+- Source: `tauri-apps/tauri@tauri-v2.13.0` `packages/api/src/menu/{menuItem,checkMenuItem,iconMenuItem,predefinedMenuItem}.ts`.
 
 ## Related
 

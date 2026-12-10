@@ -1,5 +1,5 @@
 ---
-source: https://docs.rs/tauri/2.12.4/tauri/ipc/index.html
+source: https://docs.rs/tauri/2.13.0/tauri/ipc/index.html
 ---
 
 # ipc::Request / Response / InvokeError
@@ -16,6 +16,19 @@ pub struct Request<'a> { /* private fields */ }
 pub struct Response { /* private fields */ }
 // pub fn new(body: impl Into<InvokeResponseBody>) -> Self   -- defines a response with the given body
 
+pub struct CommandMetadata {
+    pub name: &'static str,
+    pub docs: &'static str,
+    pub deprecated: Option<CommandMetadataDeprecated>,
+    pub arguments: &'static [&'static str],
+}
+// #[non_exhaustive]; obtain it with `tauri::command_metadata!(command_fn)`
+
+pub struct CommandMetadataDeprecated {
+    pub note: Option<&'static str>,
+    pub since: Option<&'static str>,
+}
+
 pub struct InvokeError(pub Value);
 // pub fn from_error<E: Error>(error: E) -> Self       -- string of the std::error::Error message
 // pub fn from_anyhow(error: Error) -> Self            -- string of the anyhow::Error message
@@ -31,6 +44,8 @@ Module items:
 | Struct | CapabilityBuilder (`dynamic-acl`) | A builder for a `Capability`. |
 | Struct | Channel | An IPC channel, used to stream values from Rust to the frontend. |
 | Struct | CommandItem | Represents a custom command. |
+| Struct | CommandMetadata | Metadata about a command defined with `#[tauri::command]` (2.13.0), obtained with `tauri::command_metadata!`. |
+| Struct | CommandMetadataDeprecated | Represents the Rust `#[deprecated]` attribute on a command (2.13.0). |
 | Struct | CommandScope | Access scope for a command that can be retrieved directly in the command function. |
 | Struct | GlobalScope | Global access scope that can be retrieved directly in the command function. |
 | Struct | Invoke (`wry`) | The message and resolver given to a custom command. |
@@ -58,6 +73,9 @@ Module items:
 
 ## Notes
 
+- `CommandMetadata` (2.13.0, `#[non_exhaustive]`, intended for frameworks built on Tauri to introspect registered commands): `name` is the command name after `#[tauri::command(rename = "...")]` (commands registered in a plugin are invoked as `plugin:<plugin-name>|<name>`, but the plugin is not included here); `docs` the Rust doc comments; `deprecated` the `#[deprecated]` attribute; `arguments` the keys used to deserialize each argument in declaration order after `rename_all`, including injected arguments such as `State`, `AppHandle`, `Window` or `Request` (filter them by type to get the keys the frontend must pass; wildcard `_` arguments have an empty key).
+- With the `specta` feature, `specta::Type` is implemented for `ipc::Request` and `ipc::Response` (2.13.0), exported as a reference to a stand-in named type like `ipc::Channel`, so Specta-based tooling such as tauri-specta can describe commands that take a raw IPC request or return a raw response.
+- Source: https://github.com/tauri-apps/tauri/blob/tauri-v2.13.0/crates/tauri/src/ipc/mod.rs (fetched 2026-12-10)
 - `Request` includes the `body` and `headers` of a Tauri command invocation, which allows commands to accept raw bytes on all platforms except Android.
 - `Request`, `Channel`, `AppHandle` and `State` implement `CommandArg<'a, R>`; for `Request`, `from_command` returns the invoke `Request`.
 - `InvokeError` implements `From<anyhow::Error>`, `From<InvokeError> for InvokeResponse`, and `From<T: Serialize>`.

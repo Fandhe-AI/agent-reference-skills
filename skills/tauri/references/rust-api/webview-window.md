@@ -1,5 +1,5 @@
 ---
-source: https://docs.rs/tauri/2.12.4/tauri/webview/struct.WebviewWindow.html
+source: https://docs.rs/tauri/2.13.0/tauri/webview/struct.WebviewWindow.html
 ---
 
 # WebviewWindow
@@ -170,7 +170,7 @@ Trait implementations: `AsRef<Webview<R>>`, `Clone`, `CommandArg` (usable as a c
 - `open_devtools` / `close_devtools` / `is_devtools_open` on macOS: 10.15+ and a private API, so not usable if the app is published on the App Store; Windows: `close_devtools` and `is_devtools_open` unsupported.
 - `set_zoom`: Android unsupported; macOS 11+; iOS 14+.
 - `set_progress_bar`: Linux / macOS progress bar is app-wide; Linux only on desktop environments with `libunity` (e.g. GNOME).
-- `set_badge_count`: Windows unsupported (use `set_overlay_icon`); Android unsupported; iOS value clamped to i32.
+- `set_badge_count`: Windows unsupported (use `set_overlay_icon`); Android unsupported; iOS sets the app icon badge (supported since 2.13.0) with the value clamped to the `i32` range.
 - `set_overlay_icon` is Windows-only and is not rendered on docs.rs (Linux build); the JS counterpart is `setOverlayIcon` (requires `core:window:allow-set-overlay-icon`).
 - iOS / Android remarks on desktop-only methods (e.g. `set_badge_count`, `set_maximizable`) are copied verbatim from the rustdoc platform notes.
 - `set_theme`: Linux / macOS theme is app-wide.

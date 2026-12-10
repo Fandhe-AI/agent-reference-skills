@@ -1,5 +1,5 @@
 ---
-source: https://docs.rs/tauri/2.12.4/tauri/webview/struct.WebviewWindowBuilder.html
+source: https://docs.rs/tauri/2.13.0/tauri/webview/struct.WebviewWindowBuilder.html
 ---
 
 # WebviewWindowBuilder
@@ -145,7 +145,10 @@ Webview attributes:
 | zoom_hotkeys_enabled | `pub fn zoom_hotkeys_enabled(self, enabled: bool) -> Self` | Page zoom by hotkeys / mousewheel. |
 | browser_extensions_enabled | `pub fn browser_extensions_enabled(self, enabled: bool) -> Self` | Browser extensions in the webview process. Windows only. |
 | extensions_path | `pub fn extensions_path(self, path: impl AsRef<Path>) -> Self` | Path to load extensions from. |
-| data_store_identifier | `pub fn data_store_identifier(self, data_store_identifier: [u8; 16]) -> Self` | Custom data store identifier. macOS >= 14 / iOS >= 17. |
+| data_store_identifier | `pub fn data_store_identifier(self, data_store_identifier: [u8; 16]) -> Self` | Deprecated since 2.13.0; use `profile_identifier`, which is also supported on Windows. Custom data store identifier. macOS >= 14 / iOS >= 17. |
+| profile_identifier | `pub fn profile_identifier(self, profile_identifier: [u8; 16]) -> Self` | Isolates the webview's browsing data (cookies, local storage, IndexedDB, cache, etc.) in a profile identified by 16 bytes (usually a UUID). macOS >= 14 / iOS >= 17; Windows: WebView2 Runtime 101+; Linux / Android: unsupported. Added in 2.13.0. |
+| browser_accelerator_keys | `pub fn browser_accelerator_keys(self, enabled: bool) -> Self` | Whether browser keyboard shortcuts (F5, Ctrl+R, Ctrl+F, Ctrl+P) are enabled; defaults to `true`. Windows only. Added in 2.13.0. |
+| activity_id | `pub fn activity_id(self, activity_id: i32) -> Self` | Android only. Attaches the window to an existing activity that is not attached to a window yet, such as the one from `RunEvent::ActivityRequested`. By default the window is attached to the first such activity, or a new activity is created if `activity_name` is set; this takes precedence over `activity_name`. Added in 2.13.0. |
 | use_https_scheme | `pub fn use_https_scheme(self, enabled: bool) -> Self` | Custom protocols use `https://<scheme>.localhost` on Windows and Android. Defaults to `false`. |
 | devtools | `pub fn devtools(self, enabled: bool) -> Self` | Web inspector. Enabled by default in debug builds; release builds require the `devtools` Cargo feature. |
 | background_color | `pub fn background_color(self, color: Color) -> Self` | Window and webview background color. |
@@ -172,6 +175,7 @@ Webview attributes:
 - `scroll_bar_style`: Windows `ScrollBarStyle::FluentOverlay` requires WebView2 Runtime 125.0.2535.41 or higher and must be the same for all webviews targeting the same data directory; other platforms support only `Default`.
 - `zoom_hotkeys_enabled`: Windows controls WebView2 `IsZoomControlEnabled`; macOS / Linux inject a polyfill (20% steps from 20% to 1000%) requiring the `core:webview:allow-set-webview-zoom` permission; Android / iOS unsupported.
 - `limit_navigations_to_app_bound_domains` with `true`: add `localhost` and any registrable domains to `src-tauri/Info.ios.plist` under `WKAppBoundDomains` (the rustdoc says `tauri-src/`, a typo; the config schema uses `src-tauri/`). iOS 14.0+ only.
+- 2.13.0: on macOS, iOS and Linux the app is loaded at `tauri://localhost/` (with a trailing slash) instead of `tauri://localhost`, matching the `http://tauri.localhost/` URL used on Windows and Android. With `app > androidTauriProtocolHostname` set, Android serves the app from `https://<androidTauriProtocolHostname>`.
 - Custom protocol Origin: macOS, iOS and Linux use `<scheme>://localhost/<path>`; Windows and Android use `http://<scheme>.localhost/<path>` by default.
 - Tauri `WebviewWindow` builder (Rust core), not Electron's `BrowserWindow`; see the electron skill. Tauri capabilities / permissions (ACL) for window APIs are documented in the security category.
 

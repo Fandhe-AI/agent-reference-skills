@@ -43,7 +43,7 @@ function filename(): Promise<string>                                            
 - When `flags` is omitted, the flags passed to the plugin `Builder` are used (all flags if none were set).
 - `filename` resolves to the name of the file used to store window state.
 - Tauri plugin (Rust core + system WebView). Not Electron's API; see the electron skill for Electron.
-- Source: `tauri-apps/plugins-workspace@window-state-v2.5.0` `plugins/window-state/guest-js/index.ts`.
+- Source: `tauri-apps/plugins-workspace@window-state-v2.5.1` `plugins/window-state/guest-js/index.ts`.
 
 ```typescript
 import { restoreStateCurrent, StateFlags } from '@tauri-apps/plugin-window-state';

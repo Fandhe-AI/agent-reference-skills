@@ -141,7 +141,7 @@ await db.execute('SELECT *');
 - `Resource.close` uses `core:resources:allow-close` (part of `core:resources:default`).
 - For old browsers, `Symbol.asyncDispose ??= Symbol("Symbol.asyncDispose");` and tsconfig `"target": "es2022"`, `"lib": ["es2022", "esnext.disposable", "dom"]`.
 - Tauri (Rust core + system WebView). Not Electron's IPC (`ipcRenderer` / `ipcMain`); see the electron skill for Electron.
-- Source: `tauri-apps/tauri@tauri-v2.12.4` `packages/api/src/core.ts`.
+- Source: `tauri-apps/tauri@tauri-v2.13.0` `packages/api/src/core.ts` (unchanged since 2.12.4).
 
 ## Related
 
