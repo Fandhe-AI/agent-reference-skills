@@ -30,6 +30,11 @@ useMatch(opts: UseMatchOptions): RouteMatch | Partial<RouteMatch> | undefined
 | `select` | `(match) => TSelected` | — | Transforms the returned match |
 | `structuralSharing` | `boolean` | — | Enables structural sharing for the selected value |
 
+## Notes
+
+- In React, configures whether structural sharing (`replaceEqualDeep`) is enabled for the value returned by `useMatch`, both when `select` is provided and when it is omitted.
+- Source: https://tanstack.com/router/latest/docs/api/router/useMatchHook (pinned release-2026-12-05-1858, retrieved 2026-12-10)
+
 ## Related
 
 - [RouteMatch](./route-match.md)

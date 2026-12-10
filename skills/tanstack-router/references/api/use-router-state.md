@@ -34,6 +34,8 @@ useRouterState(options?: { select?: (state: RouterState) => TSelected; structura
 ## Notes
 
 - `useLocation` and `useMatches` are recommended first for common cases, as they can be more performant and ergonomic than reading raw router state.
+- In React, configures whether structural sharing (`replaceEqualDeep`) is enabled for the value returned by `useRouterState`, both when `select` is provided and when it is omitted.
+- Source: https://tanstack.com/router/latest/docs/api/router/useRouterStateHook (pinned release-2026-12-05-1858, retrieved 2026-12-10)
 
 ## Related
 

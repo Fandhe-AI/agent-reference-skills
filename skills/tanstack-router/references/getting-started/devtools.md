@@ -27,7 +27,8 @@ function App() {
 | Name | Type | Description |
 | --- | --- | --- |
 | position | `'top-left' \| 'top-right' \| 'bottom-left' \| 'bottom-right'` | Corner placement in floating mode |
-| shadowDOMTarget | Element | Target for Shadow DOM rendering in fixed mode |
+| shadowDOMTarget | `ShadowRoot` | Shadow root to add the devtools styles to; by default the styles go to the shadow root the devtools render in, or to the document when they do not render in a shadow root |
+| trustedTypesPolicy | `{ createHTML: (html: string) => unknown }` | Trusted Types policy the devtools use to create their HTML templates; pass one when the page enforces `require-trusted-types-for 'script'` |
 | containerElement | Element | Custom container for embedded mode |
 
 ## Notes
@@ -36,6 +37,15 @@ function App() {
 - **Fixed Mode**: use `TanStackRouterDevtoolsPanel` with a Shadow DOM target for precise positioning
 - **Embedded Mode**: integrate the panel as a regular component with standard `style`/`className` props
 - `TanStackRouterDevtools` hides by default in production; use `TanStackRouterDevtoolsInProd` (same config options) to show in `NODE_ENV === 'production'`
+- `trustedTypesPolicy`: the devtools only pass the policy their own markup, so it can return the HTML unchanged:
+
+```tsx
+const policy = window.trustedTypes?.createPolicy('devtools', {
+  createHTML: (html) => html,
+})
+```
+
+- Source: https://github.com/TanStack/router/blob/release-2026-12-05-1858/docs/router/devtools.md (pinned release-2026-12-05-1858, retrieved 2026-12-10)
 
 ## Related
 
