@@ -2063,7 +2063,7 @@ NOTES
 | `gcloud container clusters update` | `--network-performance-configs=[PROPERTY1=VALUE1,...]` | REQUIRED FLAGS | Configures network performance settings for the cluster. |
 | `gcloud container clusters update` | `--node-creation-mode=NODE_CREATION_MODE` | REQUIRED FLAGS | Configures node creation mode for the cluster, either via kubelet or via control plane. |
 | `gcloud container clusters update` | `--node-locations=ZONE,[ZONE,...]` | REQUIRED FLAGS | The set of zones in which the specified node footprint should be replicated. |
-| `gcloud container clusters update` | `--notification-config=[pubsub=ENABLED|DISABLED,pubsub-topic=TOPIC,...]` | REQUIRED FLAGS | The notification configuration of the cluster. |
+| `gcloud container clusters update` | `--notification-config=[pubsub=ENABLED\|DISABLED,pubsub-topic=TOPIC,...]` | REQUIRED FLAGS | The notification configuration of the cluster. |
 | `gcloud container clusters update` | `--patch-update=[PATCH_UPDATE]` | REQUIRED FLAGS | The patch update to use for the cluster. |
 | `gcloud container clusters update` | `--private-ipv6-google-access-type=PRIVATE_IPV6_GOOGLE_ACCESS_TYPE` | REQUIRED FLAGS | Sets the type of private access to Google services over IPv6. |
 | `gcloud container clusters update` | `--release-channel=CHANNEL` | REQUIRED FLAGS | Subscribe or unsubscribe this cluster to a release channel. |
@@ -2077,7 +2077,7 @@ NOTES
 | `gcloud container clusters update` | `--start-credential-rotation` | REQUIRED FLAGS | Start the rotation of IP and credentials for this cluster. |
 | `gcloud container clusters update` | `--start-ip-rotation` | REQUIRED FLAGS | Start the rotation of this cluster to a new IP. |
 | `gcloud container clusters update` | `--tier=TIER` | REQUIRED FLAGS | (DEPRECATED) Set the desired tier for the cluster. |
-| `gcloud container clusters update` | `--update-addons=[ADDON=ENABLED|DISABLED,...]` | REQUIRED FLAGS | Cluster addons to enable or disable. |
+| `gcloud container clusters update` | `--update-addons=[ADDON=ENABLED\|DISABLED,...]` | REQUIRED FLAGS | Cluster addons to enable or disable. |
 | `gcloud container clusters update` | `--update-labels=[KEY=VALUE,...]` | REQUIRED FLAGS | Labels to apply to the Google Cloud resources in use by the Kubernetes Engine cluster. |
 | `gcloud container clusters update` | `--workload-policies=WORKLOAD_POLICIES` | REQUIRED FLAGS | Add Autopilot workload policies to the cluster. |
 | `gcloud container clusters update` | `--workload-pool=WORKLOAD_POOL` | REQUIRED FLAGS | Enable Workload Identity on the cluster. |
