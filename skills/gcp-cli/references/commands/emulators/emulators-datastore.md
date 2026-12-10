@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud beta emulators datastore env-init
 
-Adapted (not in the official docs): in this help text, the `env-init` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `env-init` example names the target project with the `PROJECT_ID` placeholder (in the `eval` example as well, whose command substitution is also double-quoted); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -30,7 +30,8 @@ EXAMPLES
     You can use this command to set env vars in a bash script by adding the
     below line in the script.
 
-        eval $(gcloud beta emulators datastore env-init --data-dir=DATA-DIR)
+        eval "$(gcloud beta emulators datastore env-init --data-dir=DATA-DIR \
+            --project=PROJECT_ID)"
 ```
 
 ### gcloud beta emulators datastore env-unset
