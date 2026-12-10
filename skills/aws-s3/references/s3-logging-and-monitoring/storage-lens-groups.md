@@ -188,7 +188,7 @@ Adapted (not in the official docs): `s3:CreateStorageLensGroup` and `s3:ListStor
     "Version": "2012-10-17",
     "Statement": [
         {
-            "Sid": "EXAMPLE-Statement-ID",
+            "Sid": "EXAMPLEStatementID",
             "Effect": "Allow",
             "Action": [
                 "s3:UpdateStorageLensGroup",
@@ -201,7 +201,7 @@ Adapted (not in the official docs): `s3:CreateStorageLensGroup` and `s3:ListStor
             "Resource": "arn:aws:s3:{{us-east-1}}:{{111122223333}}:storage-lens-group/{{example-storage-lens-group}}"
         },
         {
-            "Sid": "EXAMPLE-Statement-ID-2",
+            "Sid": "EXAMPLEStatementID2",
             "Effect": "Allow",
             "Action": [
                 "s3:CreateStorageLensGroup",
@@ -220,6 +220,7 @@ For more information about S3 Storage Lens permissions, see [Setting Amazon S3 S
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-lens-groups.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-lens-groups.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-lens-groups-overview.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-lens-groups-overview.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29): merged as "Working with S3 Storage Lens groups to filter and aggregate metrics" (decision 2026-12-02).
 - Adapted from the official docs: the source example lists `s3:CreateStorageLensGroup` and `s3:ListStorageLensGroups` under the group ARN; these two actions do not support resource-level permissions, so they are placed in a separate statement with `Resource` `*`.
+- Corrected from the official docs: the source says "EXAMPLE-Statement-ID"; https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_sid.html (retrieved 2026-12-10) shows "The `Sid` element supports ASCII uppercase letters (A-Z), lowercase letters (a-z), and numbers (0-9).", so the Sid is `EXAMPLEStatementID`, and the Sid of the second statement added by the Adaptation above is `EXAMPLEStatementID2`.
 - The source marks user input placeholders with `{{...}}`; they are kept verbatim.
 
 ## Related
