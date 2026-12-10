@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud infra-manager previews create
 
+Adapted (not in the official docs): in this help text, the example writes the preview name (`my-preview` in `gcloud help`) with a placeholder (`PREVIEW_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud infra-manager previews create - create a preview
@@ -33,19 +35,19 @@ DESCRIPTION
     This command creates a preview.
 
 EXAMPLES
-    Create a preview named my-preview from a storage my-bucket:
+    Create a preview named PREVIEW_ID from a storage my-bucket:
 
         $ gcloud infra-manager previews create \
-            projects/p1/locations/us-central1/previews/my-preview \
+            projects/p1/locations/us-central1/previews/PREVIEW_ID \
             --gcs-source="gs://my-bucket" \
             --input-values="project=p1,region=us-central1"
 
-    Create a preview named my-preview from git repo
+    Create a preview named PREVIEW_ID from git repo
     "https://github.com/examples/repository.git", "staging/compute" folder,
     "mainline" branch:
 
         $ gcloud infra-manager previews create \
-            projects/p1/locations/us-central1/previews/my-preview \
+            projects/p1/locations/us-central1/previews/PREVIEW_ID \
             --git-source-repo="https://github.com/examples/repository.git" \
             --git-source-directory="staging/compute" \
             --git-source-ref="mainline"
@@ -248,34 +250,32 @@ GCLOUD WIDE FLAGS
     Run $ gcloud help for details.
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: the commands are rewritten so that they run as described (see Notes).
+Adapted (not in the official docs): runnable form of the example(s) above: the commands are rewritten so that they run as described (see Notes) and the corrections listed in Notes are applied.
 
 ```bash
-gcloud infra-manager previews create \
-    projects/p1/locations/us-central1/previews/my-preview \
+gcloud infra-manager previews create projects/p1/locations/us-central1/previews/PREVIEW_ID \
     --gcs-source="gs://my-bucket"
 
-gcloud infra-manager previews create \
-    projects/p1/locations/us-central1/previews/my-preview \
+gcloud infra-manager previews create projects/p1/locations/us-central1/previews/PREVIEW_ID \
     --git-source-repo="https://github.com/examples/repository.git" \
-    --git-source-directory="staging/compute" --git-source-ref="mainline"
+    --git-source-directory="staging/compute" \
+    --git-source-ref="mainline"
 
-gcloud infra-manager previews create \
-    projects/p1/locations/us-central1/previews/my-preview \
+gcloud infra-manager previews create projects/p1/locations/us-central1/previews/PREVIEW_ID \
     --local-source="./path/to/blueprint"
 
-gcloud infra-manager previews create \
-    projects/p1/locations/us-central1/previews/my-preview \
+gcloud infra-manager previews create projects/p1/locations/us-central1/previews/PREVIEW_ID \
     --gcs-source="gs://my-bucket" \
     --input-values=projects=p1,region=r
 
-gcloud infra-manager previews create \
-    projects/p1/locations/us-central1/previews/my-preview \
+gcloud infra-manager previews create projects/p1/locations/us-central1/previews/PREVIEW_ID \
     --gcs-source="gs://my-bucket" \
     --inputs-file=path-to-tfvar-file.tfvar
 ```
 
 ### gcloud infra-manager previews delete
+
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -292,8 +292,7 @@ EXAMPLES
     To delete the preview example-preview at location us-central1, run:
 
         $ gcloud infra-manager previews delete \
-            projects/example-project/locations/us-central1/previews/\
-        example-preview
+            projects/PROJECT_ID/locations/us-central1/previews/example-preview
 
 POSITIONAL ARGUMENTS
      Preview resource - previews TBD The arguments in this group can be used to
@@ -342,12 +341,6 @@ GCLOUD WIDE FLAGS
 API REFERENCE
     This command uses the config/v1 API. The full documentation for this API
     can be found at: https://cloud.google.com/infrastructure-manager/docs
-```
-
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
-
-```bash
-gcloud infra-manager previews delete projects/example-project/locations/us-central1/previews/example-preview
 ```
 
 ### gcloud infra-manager previews describe
@@ -416,6 +409,8 @@ API REFERENCE
 
 ### gcloud infra-manager previews export
 
+Adapted (not in the official docs): in this help text, the example writes the preview name (`my-preview` in `gcloud help`) with a placeholder (`PREVIEW_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud infra-manager previews export - export preview results
@@ -428,10 +423,10 @@ DESCRIPTION
     This command generates a signed url to download a preview results.
 
 EXAMPLES
-    Export preview results for my-preview:
+    Export preview results for PREVIEW_ID:
 
         $ gcloud infra-manager previews export \
-            projects/p1/locations/us-central1/previews/my-preview
+            projects/p1/locations/us-central1/previews/PREVIEW_ID
 
 POSITIONAL ARGUMENTS
      Preview resource - the preview to be used as parent. The arguments in this
@@ -565,12 +560,53 @@ API REFERENCE
     can be found at: https://cloud.google.com/infrastructure-manager/docs
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud infra-manager previews create` | `PREVIEW` | POSITIONAL ARGUMENTS | ID of the preview or fully qualified identifier for the preview. |
+| `gcloud infra-manager previews create` | `--annotations=[KEY=VALUE,...]` | FLAGS | Preview annotations cannot be updated after creation. |
+| `gcloud infra-manager previews create` | `--artifacts-gcs-bucket=ARTIFACTS_GCS_BUCKET` | FLAGS | user-defined location of Cloud Build logs, artifacts, and Terraform state files in Google Cloud Storage. |
+| `gcloud infra-manager previews create` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud infra-manager previews create` | `--deployment=DEPLOYMENT` | FLAGS | Deployment reference for preview. |
+| `gcloud infra-manager previews create` | `--labels=[KEY=VALUE,...]` | FLAGS | Preview labels cannot be updated after creation. |
+| `gcloud infra-manager previews create` | `--location=LOCATION` | FLAGS | ID of the location or fully qualified identifier for the location. |
+| `gcloud infra-manager previews create` | `--preview-mode=PREVIEW_MODE` | FLAGS | Preview mode to set it to either default or delete. |
+| `gcloud infra-manager previews create` | `--service-account=SERVICE_ACCOUNT` | FLAGS | User-specified Service Account (SA) to be used as credential to manage resources. |
+| `gcloud infra-manager previews create` | `--tf-version-constraint=TF_VERSION_CONSTRAINT` | FLAGS | User-specified Terraform version constraint, for example "=1.3.10". |
+| `gcloud infra-manager previews create` | `--worker-pool=WORKER_POOL` | FLAGS | User-specified Worker Pool resource in which the Cloud Build job will execute. |
+| `gcloud infra-manager previews create` | `--gcs-source=GCS_SOURCE` | FLAGS | URI of an object in Google Cloud Storage. e.g. gs://{bucket}/{object} |
+| `gcloud infra-manager previews create` | `--git-source-directory=GIT_SOURCE_DIRECTORY` | FLAGS | Subdirectory inside the repository. |
+| `gcloud infra-manager previews create` | `--git-source-ref=GIT_SOURCE_REF` | FLAGS | Subdirectory inside the repository. |
+| `gcloud infra-manager previews create` | `--git-source-repo=GIT_SOURCE_REPO` | FLAGS | Repository URL. |
+| `gcloud infra-manager previews create` | `--ignore-file=IGNORE_FILE` | FLAGS | Override the .gcloudignore file and use the specified file instead. |
+| `gcloud infra-manager previews create` | `--local-source=LOCAL_SOURCE` | FLAGS | Local storage path where config files are stored. |
+| `gcloud infra-manager previews create` | `--input-values=[KEY=VALUE,...]` | FLAGS | Input variable values for the Terraform blueprint. |
+| `gcloud infra-manager previews create` | `--inputs-file=INPUTS_FILE` | FLAGS | A .tfvars file containing terraform variable values. --inputs-file flag is supported for python version 3.6 and above. |
+| `gcloud infra-manager previews delete` | `PREVIEW` | POSITIONAL ARGUMENTS | ID of the preview or fully qualified identifier for the preview. |
+| `gcloud infra-manager previews delete` | `--location=LOCATION` | POSITIONAL ARGUMENTS | locations TBD |
+| `gcloud infra-manager previews delete` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud infra-manager previews describe` | `PREVIEW` | POSITIONAL ARGUMENTS | ID of the preview or fully qualified identifier for the preview. |
+| `gcloud infra-manager previews describe` | `--location=LOCATION` | POSITIONAL ARGUMENTS | locations TBD |
+| `gcloud infra-manager previews export` | `PREVIEW` | POSITIONAL ARGUMENTS | ID of the preview or fully qualified identifier for the preview. |
+| `gcloud infra-manager previews export` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The Cloud location for the preview. |
+| `gcloud infra-manager previews export` | `--file=FILE` | FLAGS | File name for preview export artifacts. |
+| `gcloud infra-manager previews list` | `--location=LOCATION` | FLAGS | ID of the location or fully qualified identifier for the location. |
+| `gcloud infra-manager previews list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud infra-manager previews list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud infra-manager previews list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud infra-manager previews list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud infra-manager previews list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `delete` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID` (the `delete` example names the project only inside the full resource names of its arguments, so `PROJECT_ID` replaces the project in each of those names, `projects/PROJECT_ID/...`, instead). Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`PREVIEW_ID`), also in their descriptions.
+- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
 - Corrected from the official docs (runnable form only; the help text above is verbatim): the examples in the `--gcs-source`, `--git-source-directory`, `--git-source-ref`, `--git-source-repo`, `--local-source`, `--input-values` and `--inputs-file` descriptions write the resource name as `projects/p1/location/us-central1/deployments/my-deployment`; the collection is `locations` (as in the EXAMPLES section: `projects/p1/locations/us-central1/previews/my-preview`), and a preview is named `previews/PREVIEW_ID`, not `deployments/...`. The three git examples also have no `\` after `--git-source-repo=...`, so the shell ends the command there and runs `--git-source-directory=... --git-source-ref=...` as a separate command; the runnable forms use the corrected names and add the `\`.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/infra-manager/previews (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
