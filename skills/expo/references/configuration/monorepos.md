@@ -30,7 +30,7 @@ packages:
 Create an app in the monorepo:
 
 ```sh
-npx create-expo-app@latest  apps/cool-app
+npx create-expo-app@latest apps/cool-app
 ```
 
 Depend on a workspace package (`"*"`; the official guide also lists `"workspace:*"` for Bun, npm, and pnpm):

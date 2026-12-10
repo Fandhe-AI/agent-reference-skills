@@ -75,7 +75,7 @@ Supported platforms:
 - Server rendering cannot be deployed to static hosts such as GitHub Pages. Static and server rendering cannot be mixed in one project. Response caching is handled at the server or CDN level. API routes run on the server independently of the page rendering mode, but require `web.output: "server"` (enabled by default in SDK 58+) or `web.output: "static"` with `apiRoutes: true` in the `expo-router` plugin; they are not available with `single` output. Data loaders run per request.
 - The official FAQ says API routes work independently of the rendering mode; the output-mode requirement was added from the API Routes page (static or server output required).
 - Expo Hosting deploy: `npx expo export --platform web` then `npx eas-cli@latest deploy --export-dir dist`. The official page now shows `npx eas-cli@latest deploy` (it formerly showed `hosting:deploy dist`, which does not exist in eas-cli). Measured with eas-cli 28.2.0 `eas deploy --help`: `--export-dir=dir` defaults to `dist`, so `--export-dir dist` is optional.
-- Pinned: documentation fetched 2026-10-17, Expo SDK 58.
+- Pinned: documentation retrieved 2026-12-10, Expo SDK 58.
 - Source: https://docs.expo.dev/router/web/server-rendering/ (docs/pages/router/web/server-rendering.mdx at main commit baaa7e6 (retrieved 2026-12-10)).
 
 ## Related

@@ -197,7 +197,7 @@ permissions:
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `group` | `string` | yes | Group key: literal text and `${{ }}` expressions (contexts `github`, `app_store_connect`, `inputs`, `workflow`, `app`, `account`; no job-level contexts, `success()`, `failure()`, `hashFiles()`). Template at most 250 characters; rendered key at most 2048 bytes; an empty or non-scalar key fails the run |
+| `group` | `string` | yes | Group key: literal text and `${{ }}` expressions (contexts `github`, `app_store_connect`, `sentry`, `observe`, `inputs`, `workflow`, `app`, `account`; no job-level contexts, `success()`, `failure()`, `hashFiles()`). Template at most 250 characters; rendered key at most 2048 bytes; an empty or non-scalar key fails the run |
 | `cancel_in_progress` | `boolean` or expression | no | Whether a new run cancels the active and waiting runs of its group instead of waiting. Default `false`. One `${{ }}` block of at most 250 characters, evaluated once at run creation |
 | `queue` | `single` or `max` | no | How many runs can wait. `single` (default): only the newest waits and replaces the waiting one. `max`: up to 100 wait and start in creation order; a run beyond 100 is canceled. `queue: max` cannot be combined with `cancel_in_progress: true` |
 

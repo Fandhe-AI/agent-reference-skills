@@ -10,7 +10,7 @@ Overview of the development process of building an Expo app: key concepts and th
 
 ```sh
 # Three commands that result in more or less the same project
-npx create-expo-app@latest  MyApp && cd MyApp && npx expo prebuild
+npx create-expo-app@latest MyApp && cd MyApp && npx expo prebuild
 
 npx create-expo-app --template bare-minimum
 
