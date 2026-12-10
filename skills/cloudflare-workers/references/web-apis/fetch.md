@@ -45,7 +45,6 @@ export default {
   - For another Worker in the same account, use an HTTP service binding and call `env.BACKEND.fetch(request)`; the binding selects the target Worker, so no DNS record or `global_fetch_strictly_public` flag is needed.
   - To keep using global `fetch()`, add a matching DNS record in Cloudflare with proxy status **DNS only**, and leave the authoritative record unchanged (update the Cloudflare record if the authoritative target changes).
   - If you cannot add the record and the hostname resolves publicly, enable `global_fetch_strictly_public` on the Worker that makes the request (for Workers for Platforms, on the user Worker, or on the Outbound Worker if it forwards the request using its own global `fetch()`). This flag applies to all global `fetch()` calls in the Worker, not just the affected hostname, and does not change requests made through bindings; requests to proxied hostnames in the same zone can be subject to Cloudflare rules or loop back to the same Worker. Test other same-zone requests on a deployed Worker before enabling it in production. The flag has no effect in local `workerd`.
-- Source: https://developers.cloudflare.com/workers/runtime-apis/fetch/ (cloudflare-docs production 9849621, fetched 2026-12-10)
 - Service Workers are deprecated, but still supported. Module Workers are recommended. New features may not be supported for Service Workers.
 - Workers supports both the gzip and brotli compression algorithms. Usually it is not necessary to specify `Accept-Encoding` or `Content-Encoding` headers in production; brotli or gzip compression is automatically requested when fetching from an origin and applied to the response when returning data to the client, depending on the capabilities of the client and origin server.
 - To support requesting brotli from the origin, you must enable the `brotli_content_encoding` compatibility flag. Soon, this flag will be enabled by default for all Workers past an upcoming compatibility date.
@@ -75,6 +74,8 @@ export default {
 	},
 };
 ```
+
+- Source: https://developers.cloudflare.com/workers/runtime-apis/fetch/ (cloudflare-docs production 9849621, fetched 2026-12-10)
 
 ## Related
 
