@@ -58,7 +58,7 @@ addons.setConfig({
 | `ui` | object | UI options (see below), e.g. `{ enableShortcuts: true }` |
 | `theme` | object | Storybook theme |
 | `selectedPanel` | string | Id to select an addon panel, e.g. `'storybook/actions/panel'` |
-| `layoutCustomisations` | object | Layout customisation functions (`showSidebar`, `showToolbar`) |
+| `layoutCustomisations` | object | Layout customisation functions (`showSidebar`, `showPanel`, `showToolbar`) |
 | `sidebar` | object | Sidebar options (see below) |
 | `toolbar` | object | Modify the tools in the toolbar using the addon id, e.g. `{ fullscreen: { hidden: false } }` |
 
@@ -94,8 +94,10 @@ Storybook calls `sidebar.renderLabel` and `sidebar.renderAriaLabel` for every tr
 
 ## Dynamic Layout via Functions
 
+Adapted (not in the official docs): the path comment reads `.storybook/manager.js` (the official snippet writes `./storybook/manager.js`).
+
 ```js
-// ./storybook/manager.js
+// .storybook/manager.js
 import { addons } from 'storybook/manager-api';
 
 addons.setConfig({
@@ -112,8 +114,10 @@ addons.setConfig({
 });
 ```
 
+Adapted (not in the official docs): the path comment reads `.storybook/manager.js` (the official snippet writes `./storybook/manager.js`).
+
 ```js
-// ./storybook/manager.js
+// .storybook/manager.js
 import { addons } from 'storybook/manager-api';
 
 addons.setConfig({
@@ -149,6 +153,7 @@ addons.setConfig({
 - Storybook 11: the top-level `layout` and `ui` options (e.g. `navSize`, `enableShortcuts` directly in `setConfig`) are removed; they must be nested under `layout` and `ui`. Run `npx storybook automigrate set-config-layout` to move them
 - The `showTabs` / `tabs` URL parameter is no longer listed in the Storybook 11 docs
 - Visibility functions (`showSidebar`, `showPanel`, `showToolbar`) go under `layoutCustomisations`, not at the top level of `setConfig`
+- Adapted from the official docs: the path comments of the two `Dynamic Layout via Functions` examples are `.storybook/manager.js` (the official snippets write `./storybook/manager.js`)
 - Change detection status icons in the sidebar are described in [change-detection.md](./change-detection.md)
 - Source: https://storybook.js.org/docs/configure/user-interface/features-and-behavior (Storybook v11.0.3, retrieved 2026-12-10)
 - If hiding the sidebar via `showSidebar`, ensure the displayed page provides an alternative means of navigation

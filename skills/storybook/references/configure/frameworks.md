@@ -52,15 +52,19 @@ storybook init --type html --builder vite
 
 A story renders a Remix component by creating a DOM node, mounting into it with `createRoot` from `remix/component`, and returning that node:
 
-```tsx title="Counter.stories.ts"
+Adapted (not in the official docs): the file name uses `.tsx` because the story contains JSX, the import path is `@storybook/html-vite`, and `export default meta;` is added so the file loads as a CSF module.
+
+```tsx title="Counter.stories.tsx"
 import { createRoot } from 'remix/component';
-import type { Meta, StoryObj } from 'storybook/html-vite';
+import type { Meta, StoryObj } from '@storybook/html-vite';
 
 import { Counter } from './Counter';
 
 const meta = {
   component: Counter,
 } satisfies Meta<typeof Counter>;
+
+export default meta;
 
 type Story = StoryObj<typeof meta>;
 
@@ -82,6 +86,7 @@ Vite picks up `jsxImportSource` from `tsconfig.json`. When that option is alread
 - The Storybook 11 docs no longer carry the 10.x deprecation notice for legacy frameworks (Aurelia, Marionette, Mithril, Rax, Riot)
 - The React framework option `legacyRootApi` is removed in Storybook 11: React 18 or newer is required, and the upgrade stops until you delete `framework.options.legacyRootApi` (migration guide). Create React App (`@storybook/preset-create-react-app`) is no longer supported; use `@storybook/react-vite`
 - Remix 3 example: per the official page, it was tried with Storybook 11.0.0-alpha.6, `@storybook/html-vite`, Vite 7, and `remix@3.0.0`; `storybook build` completed, while Controls, play functions, and the Vitest addon were not part of that run
+- Adapted from the official docs: the Remix 3 example is saved as `Counter.stories.tsx` (the official snippet title says `.ts` but contains JSX), imports from `@storybook/html-vite` (the official snippet writes `storybook/html-vite`, which is not a package), and adds the missing `export default meta;`
 - Source: https://storybook.js.org/docs/configure/integration/frameworks (Storybook v11.0.3, retrieved 2026-12-10)
 - Projects using custom configurations like CRACO may require additional addon or integration setup
 
