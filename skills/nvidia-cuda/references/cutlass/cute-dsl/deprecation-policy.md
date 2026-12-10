@@ -135,9 +135,9 @@ Inventory uses the 4.9 announcement baseline. "Introduced" is the release that i
 | `cutlass.cute.experimental.memory.tma_load_multicast` | 4.6.0 | 4.14 | warn once per call site | `cutlass.cute.experimental.memory.tma_load( src, dst, tma_operation_type=..., vmnk_layout=..., multicast_mode=...)` |
 | `cutlass.experimental.task_scheduling.memory.SmemAllocator.get_typed_ptr` | 4.7.0 | 4.14 | warn once per call site | `alloc.get_as_type(a, Float32, 4)` |
 | `cutlass.cute.experimental.pipeline.UMMAtoAsyncPipeline.create(cluster_layout_vmnk=)` | 4.9.0 | 4.14 | warn once per call site | `cutlass.cute.experimental.pipeline.UMMAtoAsyncPipeline.create(...)` |
-| `Default semantics change for signed-integer ``%`` and floating-point ``%`` and ``//` | 4.9.0 | 4.14 | warn once per call site | `a % b # 2 # Float64 operands: a = -7.0, b = 3.0 Before: a % b # -1.0 After: a % b # 2.0 # Float64 operands: a = 1.0, b = 0.1 Before: a // b # 10.0 After: a // b # 9.0` |
+| Default semantics change for signed-integer `%` and floating-point `%` and `//` | 4.9.0 | 4.14 | warn once per call site | `a % b # 2 # Float64 operands: a = -7.0, b = 3.0 Before: a % b # -1.0 After: a % b # 2.0 # Float64 operands: a = 1.0, b = 0.1 Before: a // b # 10.0 After: a // b # 9.0` |
 | `cutlass.cute.arch.vote_sync_op` | 4.9.0 | 4.14 | warn once per call site | `cute.arch.vote_ballot_sync(pred)` |
-| `cutlass.cute.experimental`` helpers re-exported from ``utils``:` | 4.10.0 | 4.12 | warn once per call site | `cute.experimental.utils.mainloop_mma(...)` |
+| `cutlass.cute.experimental` helpers re-exported from `utils` (`mainloop_mma`, `mainloop_mma_sm120`, `epilogue_tma_store`, `make_tmem_layout_acc`, `make_tmem_layout_a`, `make_t2r_rmem_layout`, `get_cta_v_map_ab`, `get_cta_v_map_c`, `get_cluster_shape`, `is_preferred_cluster`, `resolve_fallback_cluster_shape`) | 4.10.0 | 4.12 | warn once per call site | `cute.experimental.utils.mainloop_mma(...)` |
 
 ### Scheduled removals: no earlier than 4.15
 
@@ -176,6 +176,7 @@ Migration warnings, not removals: the old spelling still works in the context it
 - No features are listed as removed yet ("Removed Features": none yet; entries move there as they are removed). All deprecations are announced on this page and via the in-code warning message.
 - Changed in 4.9: the removal window is now four minor releases (the previous page said removal in the next minor release); deprecation warnings are shown by default; the page now carries a full inventory (previously only `warpgroup_reg_alloc` / `warpgroup_reg_dealloc`, the `alignment` argument of `CooperativeGroup` and `cute.AddressSpace` were listed; all three remain in the inventory above).
 - The official "Reason for removal" and "Deprecation message" columns and multi-line "Before and after" snippets are not reproduced; "After" is flattened to one line. See the official page for full text.
+- Source inconsistency: the official table lists the `cutlass.cute.experimental` helpers re-export row (introduced 4.10.0) with Earliest removal 4.12 under the heading "Removal No Earlier Than 4.14", which also conflicts with the four-minor-release rule (4.10 + 4 = 4.14). The row is kept verbatim; treat 4.14 as the safe earliest removal.
 - Source: https://github.com/NVIDIA/cutlass/blob/v4.9.0/media/docs/pythonDSL/deprecation.rst (tag v4.9.0, retrieved 2026-12-10)
 
 ## Related

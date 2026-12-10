@@ -23,7 +23,7 @@ CUDA 対応 GPU の有無、ディストリビューション、ホストコン�
 | CUDA 13.1 | R590 |
 | CUDA 13.0 | R580 |
 
-Update releases (for example CUDA 13.5 Update 1, release notes as of 2026-12-09) use the driver branch of the same minor version (R620 for 13.5). The install guide itself was updated 2026-12-05; no difference from the steps and version table in this file was found (retrieved 2026-12-10).
+Update リリース (例: CUDA 13.5 Update 1、リリースノートは 2026-12-09 時点) は同じ minor バージョンのドライバーブランチ (13.5 は R620) を使う。インストールガイド自体は 2026-12-05 に更新されたが、本ファイルの手順とバージョン表との差異は見つからなかった (取得日 2026-12-10)。
 
 CUDA 13.4 から Linux でも NVIDIA ドライバーは toolkit に同梱されない（Windows は 13.1 から）。toolkit とドライバーは独立してインストール・バージョン管理される。既存の CUDA 13.x アプリケーションは minor version compatibility によりドライバー >=580 で動作する。CUDA 13.5 の新機能・新規対応プラットフォームには R620 以降のドライバーが必要（CUDA 13.4 は R615 以降）。
 
