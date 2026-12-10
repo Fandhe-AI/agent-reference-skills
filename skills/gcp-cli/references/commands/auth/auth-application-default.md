@@ -10,8 +10,6 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud auth application-default login
 
-Adapted (not in the official docs): in this help text, the `login` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
-
 ```text
 NAME
     gcloud auth application-default login - acquire new user credentials to use
@@ -50,15 +48,13 @@ EXAMPLES
     If you want your local application to temporarily use your own user
     credentials for API access, run:
 
-        $ gcloud auth application-default login \
-            --project=PROJECT_ID
+        $ gcloud auth application-default login
 
     If you'd like to login by passing in a file containing your own client id,
     run:
 
         $ gcloud auth application-default login \
-            --client-id-file=clientid.json \
-            --project=PROJECT_ID
+            --client-id-file=clientid.json
 
 POSITIONAL ARGUMENTS
      [ACCOUNT]
@@ -277,11 +273,10 @@ NOTES
         $ gcloud beta auth application-default print-access-token
 ```
 
-Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders, and `--project=PROJECT_ID`.
+Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders.
 
 ```bash
-gcloud auth application-default print-access-token \
-    --project=PROJECT_ID
+gcloud auth application-default print-access-token
 ```
 
 ### gcloud auth application-default revoke
@@ -320,7 +315,7 @@ NOTES
         $ gcloud beta auth application-default revoke
 ```
 
-Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); the SYNOPSIS has no required arguments, and `--project` does not select what the command revokes (the Application Default Credentials stored on this machine), so the example has no flags (see Notes).
+Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); the SYNOPSIS has no required arguments, so the example has no flags (see Notes).
 
 ```bash
 gcloud auth application-default revoke
@@ -328,7 +323,7 @@ gcloud auth application-default revoke
 
 ### gcloud auth application-default set-quota-project
 
-Adapted (not in the official docs): in this help text, the `set-quota-project` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`QUOTA_PROJECT_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `set-quota-project` example names the existing resources with placeholders (`QUOTA_PROJECT_ID`), also in its description; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -353,8 +348,7 @@ EXAMPLES
     To update the quota project in application default credentials to
     QUOTA_PROJECT_ID, run:
 
-        $ gcloud auth application-default set-quota-project QUOTA_PROJECT_ID \
-            --project=PROJECT_ID
+        $ gcloud auth application-default set-quota-project QUOTA_PROJECT_ID
 
 POSITIONAL ARGUMENTS
      QUOTA_PROJECT_ID
@@ -495,8 +489,9 @@ SYNOPSIS
 ## Notes
 
 - The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
-- Adapted from the official docs: the help of `gcloud auth application-default print-access-token` / `gcloud auth application-default revoke` have no EXAMPLES in any release track on this page; this page adds a minimal example after each help text, built from the SYNOPSIS: the required positional arguments and flags only, with placeholders (`*_ID` for resource arguments, the metavar for flags, and the first value for flags that take one of a list of values), and `--project=PROJECT_ID` for `print-access-token`; optional arguments are left out. `gcloud auth application-default revoke` takes no arguments and revokes the Application Default Credentials stored on this machine; `--project` does not select them, so its example has no flags. Check which credentials are in use before running it (for example with `gcloud auth application-default print-access-token`).
-- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `login` / `set-quota-project` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`QUOTA_PROJECT_ID`), also in their descriptions.
+- Adapted from the official docs: the help of `gcloud auth application-default print-access-token` / `gcloud auth application-default revoke` have no EXAMPLES in any release track on this page; this page adds a minimal example after each help text, built from the SYNOPSIS: the required positional arguments and flags only, with placeholders (`*_ID` for resource arguments, the metavar for flags, and the first value for flags that take one of a list of values). Optional arguments are left out. `gcloud auth application-default revoke` takes no arguments and revokes the Application Default Credentials stored on this machine; `--project` does not select them, so its example has no flags. Check which credentials are in use before running it (for example with `gcloud auth application-default print-access-token`).
+- Corrected from the official docs: the `set-quota-project` example in `gcloud help` names an existing quota project with a fixed numeric-looking ID; the example here writes it as the placeholder `QUOTA_PROJECT_ID`, also in its description. The `--project` flag is not used in these examples: `login` writes the Application Default Credentials (ADC) file on this machine, and `set-quota-project` updates the quota project in that file; the target of the latter is the positional `QUOTA_PROJECT_ID`, not `--project`.
+- Before running `login` or `set-quota-project`, check where the ADC file is stored, which account it holds, and which project it bills (for example with `gcloud auth application-default print-access-token` and the `quota_project_id` field of the ADC file), because `login` overwrites the existing local ADC.
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
 - Corrected from the official docs (runnable form only; the help text above is verbatim except for the examples marked Adapted (see the Corrected lines above)): the `curl` example that sends `Authorization: Bearer` with an access token passes the host `foo.googleapis.com` without a scheme, so curl uses plain HTTP and would send the token unencrypted; the runnable form uses `https://foo.googleapis.com` (replace `foo` with the API host).
 - Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
