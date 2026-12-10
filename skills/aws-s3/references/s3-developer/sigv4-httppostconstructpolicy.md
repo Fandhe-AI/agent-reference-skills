@@ -88,13 +88,11 @@ Characters that must be escaped within a POST policy document are described in t
 |  Escape Sequence  |  Description  |
 | --- | --- |
 | \\\\ | Backslash |
-| \\$ | Dollar symbol |
 | \\b | Backspace |
 | \\f | Form feed |
 | \\n | New line |
 | \\r | Carriage return |
 | \\t | Horizontal tab |
-| \\v | Vertical tab |
 | \\u{{xxxx}} | All Unicode characters |
 
 Now that you are acquainted with forms and policies, and understand how signing works, you can try a POST upload example. You need to write the code to calculate the signature. The example provides a sample form, and a POST policy that you can use to test your signature calculations. For more information, see [Example: Browser-Based Upload using HTTP POST (Using AWS Signature Version 4)](https://docs.aws.amazon.com/AmazonS3/latest/developerguide/sigv4-post-example.html).
@@ -106,6 +104,7 @@ Now that you are acquainted with forms and policies, and understand how signing 
 - The examples intentionally make the uploaded object publicly readable (`public-read` ACL), so anyone can read it; in production keep the object private and grant access with narrower permissions.
 - The access key ID in the examples is the AWS documentation placeholder `AKIAIOSFODNN7EXAMPLE` and the signature values are example values, not real credentials.
 - Corrected from the official docs: the example policy ended its last condition with a trailing comma (invalid JSON), which was removed; the expiration `T12:00:00.000Z` is noon, not midnight, so the text now says noon.
+- Corrected from the official docs: the character-escaping table listed `\$` and `\v`, which are not valid JSON escape sequences (a dollar sign needs no escaping in a JSON string, and JSON has no vertical-tab escape); both rows were removed so the table matches the JSON string escapes.
 
 ## Related
 

@@ -158,13 +158,11 @@ The following table describes characters that must be escaped within a policy do
 |  Escape sequence  |  Description  |
 | --- | --- |
 | \\\\ | Backslash |
-| \\$ | Dollar sign |
 | \\b | Backspace |
 | \\f | Form feed |
 | \\n | New line |
 | \\r | Carriage return |
 | \\t | Horizontal tab |
-| \\v | Vertical tab |
 | \\u{{xxxx}} | All Unicode characters |
 
 ### Constructing a signature
@@ -201,6 +199,7 @@ If your bucket was created using <CreateBucketConfiguration>, your end users mig
 - Signature Version 2 is being turned off (deprecated) in Amazon S3 and new implementations should use Signature Version 4; https://docs.aws.amazon.com/AmazonS3/latest/developerguide/specify-signature-version.html (retrieved 2026-12-02) states that "Signature Version 2 is being turned off (deprecated) in Amazon S3." This page documents the Signature Version 2 protocol as the source does.
 - The examples intentionally make the uploaded object publicly readable (`public-read` ACL), so anyone can read it; in production keep the object private and grant access with narrower permissions.
 - Corrected from the official docs: the example policy ended its last condition with a trailing comma (invalid JSON), which was removed; `2007-12-01T12:00:00.000Z` is noon UTC, not midnight, so the text now says noon.
+- Corrected from the official docs: the character-escaping table listed `\$` and `\v`, which are not valid JSON escape sequences (a dollar sign needs no escaping in a JSON string, and JSON has no vertical-tab escape); both rows were removed so the table matches the JSON string escapes.
 
 ## Related
 

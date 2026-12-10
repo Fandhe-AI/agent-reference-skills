@@ -161,15 +161,17 @@ This example gets an object from the awsexamplebucket1 bucket.
 > [!NOTE]
 > The following Python script calculates the preceding signature, using the provided parameters. You can use this script to construct your own signatures, replacing the keys and StringToSign as appropriate.
 
+Adapted (not in the official docs): the `{{...}}` placeholder braces around the values were removed so that the script is valid Python.
+
 ```python
  1. import base64
  2. import hmac
  3. from hashlib import sha1
  4. 
- 5. access_key = '{{AKIAIOSFODNN7EXAMPLE}}'.encode("UTF-8")
- 6. secret_key = '{{wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY}}'.encode("UTF-8")
+ 5. access_key = 'AKIAIOSFODNN7EXAMPLE'.encode("UTF-8")
+ 6. secret_key = 'wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY'.encode("UTF-8")
  7. 
- 8. string_to_sign = '{{GET\n\n\nTue, 27 Mar 2007 19:36:42 +0000\n/awsexamplebucket1/photos/puppy.jpg}}'.encode("UTF-8")
+ 8. string_to_sign = 'GET\n\n\nTue, 27 Mar 2007 19:36:42 +0000\n/awsexamplebucket1/photos/puppy.jpg'.encode("UTF-8")
  9. signature = base64.b64encode(
 10.                                 hmac.new(
 11.                                          secret_key, string_to_sign, sha1
@@ -216,7 +218,7 @@ This example deletes an object from the 'awsexamplebucket1' bucket using the pat
 
 | Request | StringToSign |
 | --- | --- |
-|  <pre>DELETE /awsexamplebucket1/photos/puppy.jpg HTTP/1.1<br />User-Agent: dotnet<br />Host: s3.us-west-1.amazonaws.com<br />Date: Tue, 27 Mar 2007 21:20:27 +0000<br />x-amz-date: Tue, 27 Mar 2007 21:20:26 +0000<br />{{Authorization: AWS AKIAIOSFODNN7EXAMPLE:XbyTlbQdu9Xw5o8P4iMwPktxQd8=}}</pre>  |  <pre>DELETE\n<br />\n<br />\n<br />\n<br />x-amz-date:Tue, 27 Mar 2007 21:20:26 +0000\n<br />/awsexamplebucket1/photos/puppy.jpg</pre>  |
+|  <pre>DELETE /awsexamplebucket1/photos/puppy.jpg HTTP/1.1<br />User-Agent: dotnet<br />Host: s3.us-west-1.amazonaws.com<br />Date: Tue, 27 Mar 2007 21:20:27 +0000<br />x-amz-date: Tue, 27 Mar 2007 21:20:26 +0000<br />{{Authorization: AWS AKIAIOSFODNN7EXAMPLE:Ri1hpB1zpS9pGqR7y8kuNFCl4sE=}}</pre>  |  <pre>DELETE\n<br />\n<br />\n<br />\n<br />x-amz-date:Tue, 27 Mar 2007 21:20:26 +0000\n<br />/awsexamplebucket1/photos/puppy.jpg</pre>  |
 
  Note how the alternate 'x-amz-date' method of specifying the date (because our client library prevented us from setting the date, say). In this case, the `x-amz-date` takes precedence over the `Date` header. Therefore, the `Date` element of `StringToSign` is the empty string, and the value of the `x-amz-date` header appears in the canonicalized headers as `x-amz-date:Tue, 27 Mar 2007 21:20:26 +0000`.
 
@@ -320,7 +322,8 @@ For examples of Base64 encoding, refer to the Amazon S3 [Authentication examples
 - The "Topics" link list of the source was omitted as a pure link list.
 - Signature Version 2 is being turned off (deprecated) in Amazon S3 and new implementations should use Signature Version 4; https://docs.aws.amazon.com/AmazonS3/latest/developerguide/specify-signature-version.html (retrieved 2026-12-02) states that "Signature Version 2 is being turned off (deprecated) in Amazon S3." This page documents the Signature Version 2 protocol as the source does.
 - The access key ID and secret access key in the examples are the AWS documentation placeholders (`AKIAIOSFODNN7EXAMPLE`, `wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY`) and example values, not real credentials.
-- Corrected from the official docs: the DELETE example's `StringToSign` put the date in the `Date` element and omitted the canonicalized `x-amz-date` header, contradicting the rule that `Date` is empty when `x-amz-date` is present; the signature value in the example request is the source's and was not recomputed.
+- Corrected from the official docs: the DELETE example's `StringToSign` put the date in the `Date` element and omitted the canonicalized `x-amz-date` header, contradicting the rule that `Date` is empty when `x-amz-date` is present; the signature value in the example request was recomputed with HMAC-SHA1 from the corrected `StringToSign` and the documentation example secret key (`XbyTlbQdu9Xw5o8P4iMwPktxQd8=` in the source, `Ri1hpB1zpS9pGqR7y8kuNFCl4sE=` here).
+- Corrected from the official docs: the Python signature script in the Object GET example wrapped the access key, secret key and `StringToSign` values in `{{...}}`, which is not valid Python; the braces were removed.
 
 ## Related
 

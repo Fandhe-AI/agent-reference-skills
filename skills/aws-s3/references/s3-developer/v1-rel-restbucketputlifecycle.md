@@ -149,8 +149,6 @@ The following lifecycle configuration specifies two rules, each with one action.
 - The Transition action tells Amazon S3 to transition objects with the "documents/" prefix to the storage class 30 days after creation.
 - The Expiration action tells Amazon S3 to delete objects with the "logs/" prefix 365 days after creation.
 
-Adapted (not in the official docs): root element spelled `LifecycleConfiguration`, as the API defines it.
-
 ```xml
  1. <LifecycleConfiguration>
  2.   <Rule>
@@ -174,8 +172,6 @@ Adapted (not in the official docs): root element spelled `LifecycleConfiguration
 ```
 
 The following is a sample `PUT /?lifecycle` request that adds the preceding lifecycle configuration to the `examplebucket` bucket.
-
-Adapted (not in the official docs): root element spelled `LifecycleConfiguration`; `NoncurrentDays` set to 100 and 30 to match the preceding configuration and its description.
 
 ```http
  1. PUT /?lifecycle HTTP/1.1
@@ -223,6 +219,8 @@ The following lifecycle configuration specifies two rules, each with one action 
 - The `NoncurrentVersionExpiration` action tells Amazon S3 to expire noncurrent versions of objects with the "logs/" prefix 100 days after the objects become noncurrent.
 - The `NoncurrentVersionTransition` action tells Amazon S3 to transition noncurrent versions of objects with the "documents/" prefix to the storage class 30 days after they become noncurrent.
 
+Adapted (not in the official docs): root element spelled `LifecycleConfiguration`, as the API defines it.
+
 ```xml
  1. <LifecycleConfiguration>
  2.   <Rule>
@@ -246,6 +244,8 @@ The following lifecycle configuration specifies two rules, each with one action 
 ```
 
 The following is a sample `PUT /?lifecycle` request that adds the preceding lifecycle configuration to the `examplebucket` bucket.
+
+Adapted (not in the official docs): root element spelled `LifecycleConfiguration`; `NoncurrentDays` set to 100 and 30 to match the preceding configuration and its description.
 
 ```http
  1. PUT /?lifecycle HTTP/1.1

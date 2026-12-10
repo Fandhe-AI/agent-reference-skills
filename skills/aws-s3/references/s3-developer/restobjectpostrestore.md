@@ -127,6 +127,8 @@ The following table explains the XML for archive restoration in the request body
 
 The following XML is the request body for a select query on an archived object:
 
+Adapted (not in the official docs): `AccessControlList` contains `Grant` elements, each holding `Grantee` and `Permission`; the `\n`, `\t` delimiter notations are written as XML character references (`&#10;`, `&#9;`).
+
 ```
 <RestoreRequest>
     <Type>SELECT</Type>
@@ -138,7 +140,7 @@ The following XML is the request body for a select query on an archived object:
           <InputSerialization>
               <CSV>
                   <FileHeaderInfo>IGNORE</FileHeaderInfo>
-                  <RecordDelimiter>\n</RecordDelimiter>
+                  <RecordDelimiter>&#10;</RecordDelimiter>
                   <FieldDelimiter>,</FieldDelimiter>
                   <QuoteCharacter>"</QuoteCharacter>
                   <QuoteEscapeCharacter>"</QuoteEscapeCharacter>
@@ -148,7 +150,7 @@ The following XML is the request body for a select query on an archived object:
          <OutputSerialization>
              <CSV>
                  <QuoteFields>ASNEEDED</QuoteFields>
-                 <RecordDelimiter>\n</RecordDelimiter>
+                 <RecordDelimiter>&#10;</RecordDelimiter>
                  <FieldDelimiter>,</FieldDelimiter>
                  <QuoteCharacter>"</QuoteCharacter>
                  <QuoteEscapeCharacter>"</QuoteEscapeCharacter>
@@ -161,14 +163,16 @@ The following XML is the request body for a select query on an archived object:
             <Prefix>Key prefix</Prefix>
 	      <CannedACL>Canned ACL string</CannedACL>
 	      <AccessControlList>
-		    <Grantee>
+		    <Grant>
+		      <Grantee>
 		        <Type>Grantee Type</Type>
 			 <ID>Grantee identifier</ID>
 			 <URI>Grantee URI</URI>
-		       <Permission>Granted permission</Permission>
                     <DisplayName>Display Name</DisplayName>
                     <EmailAddress>email</EmailAddress>
-		    </Grantee>
+		      </Grantee>
+		      <Permission>Granted permission</Permission>
+		    </Grant>
 	      </AccessControlList>
 	      <Encryption>
 	            <EncryptionType>Encryption type</EncryptionType>
@@ -239,7 +243,7 @@ The following tables explain the XML for a `SELECT` type of restoration in the r
 
 |  Name  |  Description  |  Required  |
 | --- | --- | --- |
-| AccessControlList | A list of grants that control access to the staged results. <br />Type: Container for Grant<br />Ancestors: `S3` | No |
+| AccessControlList | A list of grants that control access to the staged results. <br />Type: List of Grant containers<br />Ancestors: `S3` | No |
 | BucketName | The name of the S3 bucket where the select restore results are stored. The bucket must be in the same AWS Region as the bucket that contains the input archive object.<br />Type: String<br />Ancestors: `S3` | Yes |
 | CannedACL | The canned access control list (ACL) to apply to the select restore results.<br />Type: String<br />Valid values: ` private \| public-read \| public-read-write \| aws-exec-read \| authenticated-read \| bucket-owner-read \| bucket-owner-full-control`<br />Ancestors: `S3` | No |
 | Encryption | Contains encryption information for the stored results.<br />Type: Container for Encryption<br />Ancestors: `S3` | No |
@@ -248,7 +252,14 @@ The following tables explain the XML for a `SELECT` type of restoration in the r
 | Tagging | Container for tag information.<br />Type: Tag structure<br />Ancestors: `S3 ` | No |
 | UserMetadata | Contains a list of metadata to store with the select restore results.<br />Type: MetadataEntry structure<br />Ancestors: `S3` | No |
 
-**The Grantee container element (in the `AccessControlList` element) contains the following elements.**
+**The Grant container element (in the `AccessControlList` element) contains the following elements.**
+
+|  Name  |  Description  |  Required  |
+| --- | --- | --- |
+| Grantee | The person being granted permissions.<br />Type: Container for Grantee<br />Ancestors: `Grant` | No |
+| Permission | Granted permission.<br />Type: String<br />Ancestors: `Grant` | No |
+
+**The Grantee container element (in the `Grant` element) contains the following elements.**
 
 |  Name  |  Description  |  Required  |
 | --- | --- | --- |
@@ -257,7 +268,6 @@ The following tables explain the XML for a `SELECT` type of restoration in the r
 | ID | The canonical user ID of the grantee.<br />Type: String<br />Ancestors: `Grantee` | No |
 | Type | The type of the grantee.<br />Type: String<br />Ancestors: `Grantee` | No |
 | URI | The URI of the grantee group.<br />Type: String<br />Ancestors: `Grantee` | No |
-| Permission | Granted permission.<br />Type: String<br />Ancestors: `Grantee` | No |
 
 **The `Encryption` container element (in S3) contains the following elements.**
 
@@ -284,8 +294,8 @@ The following tables explain the XML for a `SELECT` type of restoration in the r
 
 |  Name  |  Description  |  Required  |
 | --- | --- | --- |
-| MetadataKey | The metadata key.<br />Type: String<br />Ancestors: `` | No |
-| MetadataEntry | The metadata value.<br />Type: String<br />Ancestors: `` | No |
+| Name | The metadata key.<br />Type: String<br />Ancestors: `MetadataEntry` | No |
+| Value | The metadata value.<br />Type: String<br />Ancestors: `MetadataEntry` | No |
 
 ### Responses
 
@@ -346,10 +356,12 @@ If a copy of the object is already restored, Amazon S3 returns a `200 OK` respon
 
 The following is an example select restore request.
 
+Adapted (not in the official docs): the duplicated `Date:` prefix in the `Date` header was removed; the `\n`, `\t` and `\'` delimiter notations are written as XML character references or the literal single character.
+
 ```http
  1. POST /object-one.csv?restore HTTP/1.1
  2. Host: examplebucket.s3.amazonaws.com
- 3. Date: Date: Sat, 20 Oct 2012 23:54:05 GMT
+ 3. Date: Sat, 20 Oct 2012 23:54:05 GMT
  4. Authorization: {{authorization string}}
  5. Content-Length: {{content length}}
  6. 
@@ -363,7 +375,7 @@ The following is an example select restore request.
 14.         <FileHeaderInfo>IGNORE</FileHeaderInfo>
 15.         <Comments>#</Comments>
 16.         <QuoteEscapeCharacter>"</QuoteEscapeCharacter>
-17.         <RecordDelimiter>\n</RecordDelimiter>
+17.         <RecordDelimiter>&#10;</RecordDelimiter>
 18.         <FieldDelimiter>,</FieldDelimiter>
 19.         <QuoteCharacter>"</QuoteCharacter>
 20.       </CSV>
@@ -374,9 +386,9 @@ The following is an example select restore request.
 25.       <CSV>
 26.         <QuoteFields>ALWAYS</QuoteFields>
 27.         <QuoteEscapeCharacter>"</QuoteEscapeCharacter>
-28.         <RecordDelimiter>\n</RecordDelimiter>
-29.         <FieldDelimiter>\t</FieldDelimiter>
-30.         <QuoteCharacter>\'</QuoteCharacter>
+28.         <RecordDelimiter>&#10;</RecordDelimiter>
+29.         <FieldDelimiter>&#9;</FieldDelimiter>
+30.         <QuoteCharacter>'</QuoteCharacter>
 31.       </CSV>
 32.     </OutputSerialization>
 33.   </SelectParameters>
@@ -429,6 +441,7 @@ The following is an example select restore request.
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/developerguide/RESTObjectPOSTrestore.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/developerguide/RESTObjectPOSTrestore.md; retrieved 2026-12-02; guide Document history latest entry 2026-06-15)
 - Caution: the source does not say so, but the "List of SELECT Object Content Error Codes" section of https://docs.aws.amazon.com/AmazonS3/latest/developerguide/ErrorResponses.html (retrieved 2026-12-02) states that "Amazon S3 Select is no longer available to new customers. Existing customers of Amazon S3 Select can continue to use the feature as usual."
+- Corrected from the official docs: the source's request-body example placed `Grantee` and `Permission` directly under `AccessControlList` (the API defines `AccessControlList` as a list of `Grant`, each containing `Grantee` and `Permission`, as the SELECT example in this page also shows) and the source table named the user metadata elements `MetadataKey` / `MetadataEntry` (the API and the SELECT example use `Name` / `Value` inside `MetadataEntry`); both were corrected. The source's XML examples wrote the delimiters as `\n`, `\t` and `\'`, which XML would send as literal backslash sequences; they are written as `&#10;`, `&#9;` and `'`. The `Date: Date:` duplication in the SELECT request header was removed.
 - Corrected from the official docs: the request body example had the mismatched tag `<DisplayNmae>` (now `<DisplayName>`) and an unclosed `<KMSContext>` (now closed with `</KMSContext>`).
 
 ## Related
