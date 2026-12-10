@@ -42,60 +42,57 @@ Without these permissions, requests to invoke Lambda or delegate to S3 will fail
 
 The `describe-managed-prefix-lists` subnets support gateway virtual private cloud (VPC) endpoints and are related to the routing table of VPC endpoints. Since Object Lambda Access Point does not support gateway VPC its IP ranges are missing. The missing ranges belong to Amazon S3, but are not supported by gateway VPC endpoints. For more information about `describe-managed-prefix-lists`, see [DescribeManagedPrefixLists](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeManagedPrefixLists.html) in the *Amazon EC2 API Reference* and [AWS IP address ranges](https://docs.aws.amazon.com/general/latest/gr/aws-ip-ranges.html) in the *AWS General Reference*.
 
-Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/olap-policies.html
+Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/olap-event-context.html
 
 ```json
 {
-  "Version":"2012-10-17",
-  "Statement": [
-    {
-      "Sid": "AllowLambdaInvocation",
-      "Action": [
-        "lambda:InvokeFunction"
-      ],
-      "Effect": "Allow",
-      "Resource": "arn:aws:lambda:{{us-east-1}}:{{111122223333}}:function:{{MyObjectLambdaFunction}}:{{1}}",
-      "Condition": {
-        "ForAnyValue:StringEquals": {
-          "aws:CalledVia": [
-            "s3-object-lambda.amazonaws.com"
-          ]
-        }
-      }
+    "xAmzRequestId": "{{requestId}}",
+    "getObjectContext": {
+        "inputS3Url": "https://{{my-s3-ap-111122223333}}.s3-accesspoint.{{us-east-1}}.amazonaws.com/example?X-Amz-Security-Token=<snip>",
+        "outputRoute": "io-use1-001",
+        "outputToken": "{{OutputToken}}"
     },
-    {
-      "Sid": "AllowStandardAccessPointAccess",
-      "Action": [
-        "s3:Get*",
-        "s3:List*"
-      ],
-      "Effect": "Allow",
-      "Resource": "arn:aws:s3:{{us-east-1}}:{{111122223333}}:accesspoint/{{my-access-point}}/*",
-      "Condition": {
-        "ForAnyValue:StringEquals": {
-          "aws:CalledVia": [
-            "s3-object-lambda.amazonaws.com"
-          ]
-        }
-      }
+    "configuration": {
+        "accessPointArn": "arn:aws:s3-object-lambda:{{us-east-1}}:{{111122223333}}:accesspoint/{{example-object-lambda-ap}}",
+        "supportingAccessPointArn": "arn:aws:s3:{{us-east-1}}:{{111122223333}}:accesspoint/{{example-ap}}",
+        "payload": "{}"
     },
-    {
-      "Sid": "AllowObjectLambdaAccess",
-      "Action": [
-        "s3-object-lambda:Get*",
-        "s3-object-lambda:List*"
-      ],
-      "Effect": "Allow",
-      "Resource": "arn:aws:s3-object-lambda:{{us-east-1}}:{{111122223333}}:accesspoint/{{my-object-lambda-ap}}"
-    }
-  ]
+    "userRequest": {
+        "url": "https://{{object-lambda-111122223333}}.s3-object-lambda.{{us-east-1}}.amazonaws.com/{{example}}",
+        "headers": {
+            "Host": "{{object-lambda-111122223333}}.s3-object-lambda.{{us-east-1}}.amazonaws.com",
+            "Accept-Encoding": "identity",
+            "X-Amz-Content-SHA256": "{{e3b0c44298fc1example}}"
+        }
+    },
+    "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "{{principalId}}",
+        "arn": "arn:aws:sts::{{111122223333}}:assumed-role/Admin/{{example}}",
+        "accountId": "{{111122223333}}",
+        "accessKeyId": "{{accessKeyId}}",
+        "sessionContext": {
+            "attributes": {
+                "mfaAuthenticated": "false",
+                "creationDate": "Wed Mar 10 23:41:52 UTC 2021"
+            },
+            "sessionIssuer": {
+                "type": "Role",
+                "principalId": "{{principalId}}",
+                "arn": "arn:aws:iam::{{111122223333}}:role/Admin",
+                "accountId": "{{111122223333}}",
+                "userName": "Admin"
+            }
+        }
+    },
+    "protocolVersion": "1.00"
 }
 ```
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/olap-security.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/olap-security.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/olap-policies.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed because it grants the `lambda:InvokeFunction` permission (limited with `aws:CalledVia`) that this page says is required.
+- Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/olap-event-context.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed because it shows the presigned `inputS3Url` that this page recommends the Lambda function use to access Amazon S3.
 - Omitted: the "Object Lambda Access Point CORS support" section, because it says that S3 Object Lambda adds an `"AllowedOrigins":"*"` header field, while `AllowedOrigins` is an element of an S3 CORS configuration (https://docs.aws.amazon.com/AmazonS3/latest/userguide/ManageCorsUsing.html, retrieved 2026-12-10), not a response header, and no official page states which header S3 Object Lambda adds.
 
 ## Related

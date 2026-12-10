@@ -365,13 +365,13 @@ For the request syntax URI parameters, see [`ListObjects`](https://docs.aws.amaz
 
 The following example shows the Lambda JSON input payload for `ListObjects`.
 
-Adapted (not in the official docs): the `**` characters around the key names are removed; the handler examples on this page read the keys as `listObjectsContext` and `inputS3Url`.
+Adapted (not in the official docs): the `**` characters around the key names are removed; the handler examples on this page read the keys as `listObjectsContext` and `inputS3Url`. The comma after the `inputS3Url` value is removed, as in the `HeadObject` payload example.
 
 ```json
 {
     "xAmzRequestId": "{{requestId}}",
      "listObjectsContext": {
-     "inputS3Url": "https://{{my-s3-ap-111122223333}}.s3-accesspoint.{{us-east-1}}.amazonaws.com/?X-Amz-Security-Token=<snip>",
+     "inputS3Url": "https://{{my-s3-ap-111122223333}}.s3-accesspoint.{{us-east-1}}.amazonaws.com/?X-Amz-Security-Token=<snip>"
      },
     "configuration": {
         "accessPointArn": "arn:aws:s3-object-lambda:{{us-east-1}}:{{111122223333}}:accesspoint/{{example-object-lambda-ap}}",
@@ -536,13 +536,13 @@ For the request syntax URI parameters, see [`ListObjectsV2`](https://docs.aws.am
 
 The following example shows the Lambda JSON input payload for `ListObjectsV2`.
 
-Adapted (not in the official docs): the `**` characters around the key names are removed; the handler examples on this page read the keys as `listObjectsV2Context` and `inputS3Url`.
+Adapted (not in the official docs): the `**` characters around the key names are removed; the handler examples on this page read the keys as `listObjectsV2Context` and `inputS3Url`. The comma after the `inputS3Url` value is removed, as in the `HeadObject` payload example.
 
 ```json
 {
     "xAmzRequestId": "{{requestId}}",
      "listObjectsV2Context": {
-     "inputS3Url": "https://{{my-s3-ap-111122223333}}.s3-accesspoint.{{us-east-1}}.amazonaws.com/?list-type=2&X-Amz-Security-Token=<snip>",
+     "inputS3Url": "https://{{my-s3-ap-111122223333}}.s3-accesspoint.{{us-east-1}}.amazonaws.com/?list-type=2&X-Amz-Security-Token=<snip>"
      },
     "configuration": {
         "accessPointArn": "arn:aws:s3-object-lambda:{{us-east-1}}:{{111122223333}}:accesspoint/{{example-object-lambda-ap}}",
@@ -701,7 +701,7 @@ The following example shows the structure of the Lambda response JSON for `ListO
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/olap-writing-lambda.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/olap-writing-lambda.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Caution: the `SuperSecretToken` request-header check in Example 1 only demonstrates how to return a 403 with `WriteGetObjectResponse`. The presence of a caller-supplied header is not authentication, so do not use it for access control; use IAM and access point policies for that.
 - Adapted (not in the official docs): the `HeadObject` Python example drops the `print(event)` line so that the presigned `inputS3Url` in the event is not written to the function logs.
-- Adapted (not in the official docs): in the `HeadObject`, `ListObjects`, and `ListObjectsV2` input payload examples, the source writes the keys as `"**headObjectContext**"`, `"**listObjectsContext**"`, `"**listObjectsV2Context**"`, and `"**inputS3Url**"`; the `**` characters are removed because the handler examples on the same page read `event["headObjectContext"]["inputS3Url"]`, `event["listObjectsContext"]["inputS3Url"]`, and `event["listObjectsV2Context"]["inputS3Url"]`.
+- Adapted (not in the official docs): in the `HeadObject`, `ListObjects`, and `ListObjectsV2` input payload examples, the source writes the keys as `"**headObjectContext**"`, `"**listObjectsContext**"`, `"**listObjectsV2Context**"`, and `"**inputS3Url**"`; the `**` characters are removed because the handler examples on the same page read `event["headObjectContext"]["inputS3Url"]`, `event["listObjectsContext"]["inputS3Url"]`, and `event["listObjectsV2Context"]["inputS3Url"]`. In the `ListObjects` and `ListObjectsV2` payload examples, the source also puts a comma after the `inputS3Url` value, directly before the closing `}`; it is removed so that the payload is valid JSON, as in the `HeadObject` payload example on the same page.
 - Omitted: the Python examples of Example 2 and Example 3. Example 2 calls `Image.ANTIALIAS`, which Pillow 10.0.0 removed (https://pillow.readthedocs.io/en/stable/releasenotes/10.0.0.html, retrieved 2026-12-10); Example 3 has `for data in self.__iter__()` without the closing colon, which is a Python syntax error.
 - Dropped languages: Java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 
