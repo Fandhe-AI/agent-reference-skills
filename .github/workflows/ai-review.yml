@@ -50,7 +50,9 @@ jobs:
       # 判定はブランチ名の接頭辞のみで行うため、push できる主体は該当接頭辞の
       # ブランチで gate を回避できる（受容済み残留リスク。Fandhe-AI/actions の
       # ai-review/README.md 参照。第三者の write コラボレーターを迎える場合は外す）。
-      skip-branch-prefixes: chore/skills-update-,chore/submodule-update-
+      # chore/archive- は手元の生成ツールをそのまま保管する PR（tools/ 配下のスナップショット）。
+      # 保管物は無加工が前提で、動くツールとしての指摘はこの PR では直さないため対象外にする（2026-12-11）。
+      skip-branch-prefixes: chore/skills-update-,chore/submodule-update-,chore/archive-
       # preflight・post_feedback（post-feedback-runner）と ai-review-gate（gate-runner）は org のセルフホストの軽量ランナー
       # （public 用。ラベル gha-light-public）で動かす
       # （GitHub ホステッドの同時実行の枠を空けるため。2026-12-09）。このランナーのグループは public repo 専用で、ワークフロー制限により
