@@ -74,6 +74,10 @@ pin の一覧は `tools/gen_all.sh` の `test "$(git -C ... rev-parse HEAD)" = .
 | `out/`（約 1 GB） | 生成物（`gen1`〜`gen7`）・検査結果・unit の試作 | `gen_all.sh <OUT>` → `run_checks.sh <OUT>`、`plan_units.py` / `unit_tree.py` |
 | `__pycache__/`、`tools/backup/`、`tools/bak/`、`data/backup/`、`*.bak*` | キャッシュ・作業中の退避 | 不要 |
 
+## 既知の制約
+
+- `tools/run_checks.sh` は、生成物に `references/rest/`・`references/cli/`・`references/rbac/` があるときだけ `check_coverage.py` で網羅を照合する。担当が割り当てられたディレクトリが丸ごと無いと照合そのものが飛ばされ、`check_coverage.py assign` も生成ページの有無は見ないため、欠落を見逃す。再開時は割り当て表（`data/assign_kind.tsv`）の担当ごとに `check_coverage.py rest|az|rbac <data> <assign_kind.tsv> <OUT> <skill>` を手で実行し、ディレクトリの欠落も含めて確かめる
+
 ## 秘密情報ゲートについて
 
 `tools/secret_gate.py` は AWS 版を元にした秘密情報ゲートで、許可リストとして AWS の公開ドキュメントの例示キー（`EXAMPLE` を含む値）だけを持つ。このファイル自身をゲートに通すと、`NOT_SECRET_TOKEN = {...` の行が鍵名の規則に 1 件当たる（誤検出）。この 1 件は利用者の判断で許容しており、それ以外の保管ファイルのヒットは 0 件。
