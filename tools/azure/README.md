@@ -18,6 +18,8 @@ cp -Rp tools/azure/. _/tools/azure/
 rm _/tools/azure/README.md
 ```
 
+このアーカイブは分割 PR（`chore/archive-azure-tools-1`〜`-10`）で投入しており、生成器（`gen_rest.py` ほか）・`a_assign_providers.py` 等と `data/` の判断表は 2/10 以降に入る。全パートがそろうまで復元はできない。なお `tools/secret_gate.py` と `data/secret_allow.tsv` は下記の理由で収録していない。
+
 その後、下記「除外したもの」の再取得・再生成を行い、各スクリプト冒頭の絶対パスを自分の環境に合わせて読み替える。
 
 ## 絶対パスについて
@@ -57,7 +59,7 @@ pin の一覧は `tools/gen_all.sh` の `test "$(git -C ... rev-parse HEAD)" = .
 | --- | --- | --- |
 | `data/specs-pinned/`（約 3.0 GB） | 上記 pin の azure-rest-api-specs の sparse checkout のコピー | 上記 SHA で sparse checkout（`specification/` のみ）し直す |
 | `data/guides/`（約 830 MB） | Learn から取得したガイド本文とその整形結果 | `guide_inventory.py <Z/data> <out_dir>` → `guide_fetch.py md` / `html` / `clean`（docstring 参照。4 req/s 以下、429 は待って再試行） |
-| `data/toc/`（約 30 MB、`toc.json` 314 件） | Learn から取得した目次 `toc.json` の URL 一覧を `a_fetch.py <urls.txt> <out_dir> 8 0.125 <log.tsv>` で取得（`phase0-A.md` の実行記録。URL 一覧は `a_landing_meta.py` が出す） |
+| `data/toc/`（約 30 MB、`toc.json` 314 件） | Learn から取得した目次 | `toc.json` の URL 一覧を `a_fetch.py <urls.txt> <out_dir> 8 0.125 <log.tsv>` で取得（`phase0-A.md` の実行記録。URL 一覧は `a_landing_meta.py` が出す） |
 | `data/hub/`（約 0.5 MB） | Learn の製品ハブ・breadcrumb の取得物とその集計 | ハブの Markdown 本文を `a_fetch.py` で、`articles/index.yml` を `MicrosoftDocs/azure-docs` から取り直し、`a_hub_products.py <index.yml> <hub.md> <out.tsv>` |
 | `data/rest_ops.tsv`（約 7.7 MB） | specs から作る大きな派生表 | `rest_inventory.py <specs>/specification data/rest_providers.tsv data/rest_ops.tsv` |
 | `data/az_commands.tsv`（約 1.0 MB） | docs-cli の YAML から作る大きな派生表 | `az_inventory.py <docscli YAML root> data/az_groups.tsv data/az_commands.tsv [data/az_core_commands.tsv]` |
