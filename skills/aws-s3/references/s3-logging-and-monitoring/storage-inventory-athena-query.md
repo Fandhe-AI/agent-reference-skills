@@ -16,12 +16,10 @@ Athena can query Amazon S3 Inventory files in [Apache optimized row columnar (OR
 
 For more information about using Athena, see the [Amazon Athena User Guide](https://docs.aws.amazon.com/athena/latest/ug/).
 
-Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-s3-access-logs-to-identify-requests.html
+Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/inventory-configure-bops.html
 
-```sql
-SELECT requestdatetime, remoteip, requester, key 
-FROM {{s3_access_logs_db.mybucket_logs}} 
-WHERE key = '{{images/picture.jpg}}' AND operation like '%DELETE%';
+```
+CREATE EXTERNAL TABLE {{table_name}}(bucket string, key string, version_id string) PARTITIONED BY (dt string)ROW FORMAT SERDE 'org.apache.hadoop.hive.serde2.OpenCSVSerde'STORED AS INPUTFORMAT 'org.apache.hadoop.hive.ql.io.SymlinkTextInputFormat' OUTPUTFORMAT 'org.apache.hadoop.hive.ql.io.IgnoreKeyTextOutputFormat' LOCATION '{{Copied S3 URI}}';
 ```
 
 ## Notes
@@ -29,7 +27,7 @@ WHERE key = '{{images/picture.jpg}}' AND operation like '%DELETE%';
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-inventory-athena-query.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-inventory-athena-query.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Omitted: the sample `CREATE EXTERNAL TABLE` templates for ORC-formatted, Parquet-formatted, and CSV-formatted inventory reports, with the step that introduces them. They are described as including all the optional fields but have no `intelligent_tiering_reference_date` column, and its column position is not stated in the source (CSV columns, and ORC columns by default in Athena, are read by position).
 - Omitted: the example queries for report dates and encryption status, and the Object ACL query examples, with the step and paragraph that introduce them. They use `#` comments, which no Athena documentation lists as SQL comment syntax; the query for grantees in addition to the object owner also selects an undefined column (`objectowner`) and skips Group grants, which have no `canonicalId`.
-- Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-s3-access-logs-to-identify-requests.html (retrieved 2026-12-02): with the sample queries omitted, the page has no code, so a verbatim Athena `SELECT` on S3 data (server access logs) from that page is borrowed.
+- Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/inventory-configure-bops.html (retrieved 2026-12-02): with the sample queries omitted, the page has no code, so the verbatim Athena `CREATE EXTERNAL TABLE` for an S3 Inventory report from that page is borrowed.
 - The source marks user input placeholders with `{{...}}`; they are kept verbatim.
 
 ## Related
