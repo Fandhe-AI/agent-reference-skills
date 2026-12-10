@@ -158,9 +158,9 @@ DESCRIPTION
     the notification emails without modifying the enrolled services).
 
 EXAMPLES
-    Update notification emails associated with project p1, run:
+    Update notification emails associated with project PROJECT_ID, run:
 
-        $ gcloud access-approval settings update --project=p1 \
+        $ gcloud access-approval settings update --project=PROJECT_ID \
           --notification_emails='foo@example.com, bar@example.com'
 
     Enable Access Approval enforcement for folder f1:
@@ -175,34 +175,34 @@ EXAMPLES
         $ gcloud access-approval settings update --organization=org1 \
           --enrolled_services='storage.googleapis.com,compute.googleapis.com' --notification_emails='security_team@example.com'
 
-    Update active key version for project p1:
+    Update active key version for project PROJECT_ID:
 
-        $ gcloud access-approval settings update --project=p1 \
-          --active_key_version='projects/p1/locations/global/keyRings/signing-keys/cryptoKeys/signing-key/cryptoKeyVersions/1'
+        $ gcloud access-approval settings update --project=PROJECT_ID \
+          --active_key_version='projects/PROJECT_ID/locations/global/keyRings/signing-keys/cryptoKeys/signing-key/cryptoKeyVersions/1'
 
-    Update preferred request expiration days for project p1:
+    Update preferred request expiration days for project PROJECT_ID:
 
-        $ gcloud access-approval settings update --project=p1 \
+        $ gcloud access-approval settings update --project=PROJECT_ID \
           --preferred_request_expiration_days=5
 
-    Enable prefer no broad approval requests for project p1:
+    Enable prefer no broad approval requests for project PROJECT_ID:
 
-        $ gcloud access-approval settings update --project=p1 \
+        $ gcloud access-approval settings update --project=PROJECT_ID \
           --prefer_no_broad_approval_requests=true
 
-    Update notification pubsub topic for project p1:
+    Update notification pubsub topic for project PROJECT_ID:
 
-        $ gcloud access-approval settings update --project=p1 \
+        $ gcloud access-approval settings update --project=PROJECT_ID \
           --notification_pubsub_topic='exampleTopic'
 
-    Update request scope max width preference for project p1:
+    Update request scope max width preference for project PROJECT_ID:
 
-        $ gcloud access-approval settings update --project=p1 \
+        $ gcloud access-approval settings update --project=PROJECT_ID \
           --request_scope_max_width_preference=PROJECT
 
-    Update approval policy for project p1:
+    Update approval policy for project PROJECT_ID:
 
-        $ gcloud access-approval settings update --project=p1 \
+        $ gcloud access-approval settings update --project=PROJECT_ID \
           --approval_policy=transparency
 
 FLAGS
