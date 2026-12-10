@@ -26,3 +26,4 @@ BIOME_WATCHER_KIND=polling BIOME_WATCHER_POLLING_INTERVAL=1000 biome start
 
 - `BIOME_LOG_DIR` は 2.0.0 で削除された。代わりに `BIOME_LOG_PATH` を使う
 - `BIOME_WATCHER_KIND=polling` はネットワークドライブ等で有効。`none` ではデーモンとエディタ連携がファイル変更を検出しない
+- Source: https://biomejs.dev/reference/environment-variables/ (website commit 7e55b3de, 2.6.10, retrieved 2026-12-10). No content change in 2.6 (blank lines only)

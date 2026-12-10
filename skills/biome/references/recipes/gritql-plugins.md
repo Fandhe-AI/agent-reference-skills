@@ -2,7 +2,7 @@
 
 ## Signature / Usage
 
-Practical GritQL plugin examples. Save each example in a `.grit` file and register it in the `plugins` field of `biome.json`. For an introduction to the syntax, see Linter Plugins and the GritQL reference.
+Practical GritQL plugin examples. Save each example in a `.grit` file and register it in the `plugins` field of `biome.json`. For an introduction to the syntax and the plugin system, see the Plugins guide (`linter/plugins.md`) and the GritQL reference (`reference/gritql.md`).
 
 ```json
 {
@@ -310,6 +310,30 @@ JsonMemberName() as $name where {
 
 ### Advanced Patterns
 
+#### Ban logging in specific lines
+
+To apply a rule to only part of a file, filter matches by position with `range()`. This rule bans `console.log()` calls that lie entirely within lines 2 and 3 and skips the others.
+
+```grit
+`console.log($...)` as $call where {
+    $call <: range(start_line=2, end_line=3),
+    register_diagnostic(
+        span = $call,
+        message = "Remove logging from this region.",
+        severity = "warn"
+    )
+}
+```
+
+```js
+console.log("before");
+console.log("selected");
+console.log("also selected");
+console.log("after");
+```
+
+Lines 2 and 3 are matched. Lines 1 and 4 are outside the range.
+
 #### Combine multiple rules in one file
 
 Give each arm of the top-level `or` its own `where`, severity, and message.
@@ -392,8 +416,13 @@ language js(typescript, jsx)
 - "Limit the number of function parameters" counts commas in the text of the parameter list, so commas inside default values or type annotations (e.g. `function f(value = [1, 2, 3, 4]) {}`) and trailing commas are also counted; it can report functions that actually have three or fewer parameters (a simple example as in the official recipe).
 - "Ban nested ternary expressions" is the official recipe corrected. The official example (`JsConditionalExpression() as $outer where { $outer <: contains JsConditionalExpression() as $inner, ... }`) also flags a single, non-nested ternary such as `a ? b : c`, contrary to the official description, because `contains` also matches the node itself (the GritQL engine starts its subtree walk at the node itself: https://github.com/getgrit/gritql/blob/main/crates/grit-pattern-matcher/src/pattern/contains.rs). Checked with `npx @biomejs/biome@2.5.15 lint` on the three lines of the official example: the official form reports line 1 as well, while the version above (child fields bound, search only inside them) reports lines 2 and 3 but not line 1.
 
+- `range()` ("Ban logging in specific lines") is available since Biome 2.6.2. Checked with Biome 2.6.10 on the four-line example: lines 2 and 3 are reported, lines 1 and 4 are not.
+- Source: https://biomejs.dev/recipes/gritql-plugins/ (biomejs/website commit 7e55b3de, release 2.6.10, fetched 2026-12-10). Compared with the 2.5.15 version (commit 49293f2): the examples are unchanged apart from the added `range()` recipe; the rest is rewording, retitled headings (for example "Ban specific packages", "Require `const` instead of `let`"), and the "Find node names" section, which the official recipes page no longer has: it links to the GritQL reference (https://biomejs.dev/reference/gritql#find-node-names) instead. The "Finding CST node names" section above is kept as a convenience.
+- The official page is intentionally not in the website sidebar; the Plugins guide links to it from "Learn more about GritQL".
 - For the Playground link of each example, see the source page: https://biomejs.dev/recipes/gritql-plugins/
 
 ## Related
 
 - [renovate.md](./renovate.md)
+- [Plugins](../linter/plugins.md)
+- [GritQL reference](../reference/gritql.md)

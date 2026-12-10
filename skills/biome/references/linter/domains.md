@@ -25,14 +25,15 @@
 | ドメイン | 対象 | 説明 |
 |---------|------|------|
 | react | react >= 16.0.0 | React 固有の問題検出（フック、コンポーネント構造） |
-| reactNative | react-native >= 0.60.0 | React Native 向け（`<Text>` の外に描画されたテキストなどの実行時問題を検出）。公式の設定例ではキー `reactnative` を使用 |
+| reactNative | react-native >= 0.60.0 | For React Native (detects runtime problems such as text rendered outside `<Text>`). Configuration key is `reactNative` |
 | next | next >= 14.0.0 | Next.js 向け（非同期クライアントコンポーネント、スクリプト最適化） |
 | vue | vue >= 3.0.0 | Vue 3 テンプレート構文・コンポーネント検証 |
 | svelte | svelte >= 3.0.0 | Svelte フレームワーク固有ルール |
 | solid | solid >= 1.0.0 | Solid フレームワーク固有ルール（React ドメインと競合あり） |
 | qwik | @builder.io/qwik >= 1.0.0 / @qwik.dev/core >= 2.0.0 | Qwik 最適化パターン |
 | astro | astro >= 1.0.0 | Astro 固有ルール（全て nursery） |
-| tailwind | tailwindcss >= 3.0.0 | Tailwind CSS 固有ルール（全て nursery） |
+| tailwind | tailwindcss >= 4.0.0 | Tailwind CSS-specific rules (all nursery) |
+| tanstackQuery | @tanstack/react-query >= 4.0.0 / @tanstack/preact-query >= 5.0.0 / @tanstack/solid-query >= 4.0.0 / @tanstack/svelte-query >= 4.0.0 / @tanstack/vue-query >= 4.0.0 | TanStack Query-specific rules (all nursery) |
 
 ### テスト・品質保証
 
@@ -48,7 +49,9 @@
 | project | — | モジュールグラフ分析（未宣言依存・循環参照検出） |
 | types | — | 型推論エンジン（浮遊 Promise 検出・条件式冗長性） |
 | turborepo | turbo >= 1.0.0 | モノレポ環境変数管理 |
-| drizzle | drizzle-orm >= 0.9.0 | DB ORM 安全操作（WHERE 句検証） |
+| drizzle | drizzle-orm >= 0.9.0 | Safe DB ORM operations (WHERE clause validation, misuse of the outer db object inside a transaction, etc.) |
+| convex | convex >= 1.0.0 | Convex-specific rules (`collect` and `process.env` in queries, access control, argument validators, etc.; all nursery) |
+| biomePlugin | — | For authoring Biome JS plugins (encourages efficient use of the plugin API). Not auto-enabled, so enable it explicitly in the configuration (all nursery) |
 
 ## 特徴
 
@@ -58,6 +61,8 @@
 
 ## Notes
 
-- 全 15 ドメイン（astro / drizzle / next / playwright / project / qwik / react / reactNative / solid / svelte / tailwind / test / turborepo / types / vue）。公式ページは 2.5.15 時点
-- astro / drizzle / playwright / reactNative / svelte / tailwind はルールが全て nursery のため、`"recommended"` を指定しても有効化されるルールはない。個別ルールを明示的に有効化する
+- All 18 domains (astro / biomePlugin / convex / drizzle / next / playwright / project / qwik / react / reactNative / solid / svelte / tailwind / tanstackQuery / test / turborepo / types / vue). 2.6 added biomePlugin / convex / tanstackQuery, and the tailwind auto-detection condition changed from tailwindcss >= 3.0.0 to >= 4.0.0. Configuration keys are lowerCamelCase (`reactNative` / `biomePlugin` / `tanstackQuery`); `reactnative` in the 2.5 official example was corrected to `reactNative` in the 2.6 official example (confirmed with configuration_schema.json of 2.6.10)
+- The official page states at the top of each domain that Biome automatically enables the recommended rules when the dependency is present. biomePlugin is not auto-enabled
+- astro / biomePlugin / convex / svelte / tailwind / tanstackQuery have only nursery rules (the official page notes "No recommended rules"; drizzle / playwright / reactNative have recommended rules on the 2.6.10 official page, so the earlier "all nursery" description is corrected), so specifying `"recommended"` enables no rules. Enable individual rules explicitly
 - types ドメインは project 同様にプロジェクト全体をスキャンし、型推論エンジンを有効化する
+- Source: https://biomejs.dev/linter/domains/ (website commit 7e55b3de, 2.6.10, retrieved 2026-12-10)

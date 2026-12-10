@@ -65,3 +65,8 @@ Biome 内部の予期しないエラー。遭遇したら GitHub issue で報告
 - グループ化メッセージ
 - コード差分表示
 - コードフレーム表示
+
+## Notes
+
+- The 2.6 official page now says verbose diagnostics (hidden by default) are shown with the `--verbose` option, with a link to the CLI reference. The only other changes are typo fixes
+- Source: https://biomejs.dev/reference/diagnostics/ (website commit 7e55b3de, 2.6.10, retrieved 2026-12-10)

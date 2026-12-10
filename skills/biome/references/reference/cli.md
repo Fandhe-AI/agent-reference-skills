@@ -1,6 +1,6 @@
 # CLI
 
-対象は Biome 2.5.15。コマンド: `version` / `upgrade` / `rage` / `start` / `stop` / `check` / `lint` / `format` / `ci` / `init` / `lsp-proxy` / `migrate`（`prettier` / `eslint`）/ `search` / `explain` / `clean`。使い方は `biome --help` または `biome <command> --help` で確認する。
+Targets Biome 2.6.10. Commands: `version` / `upgrade` / `rage` / `start` / `stop` / `check` / `lint` / `format` / `ci` / `init` / `inspect` (`plugins` / `config` / `file`) / `lsp-proxy` / `migrate` (`prettier` / `eslint` / `stylelint`) / `search` / `explain` / `clean`. Check usage with `biome --help` or `biome <command> --help`.
 
 ## Signature / Usage
 
@@ -99,6 +99,18 @@ biome init --jsonc   # biome.jsonc を作成
 biome migrate --write           # v2 設定へ移行
 biome migrate eslint --write    # ESLint から移行（--include-inspired / --include-nursery）
 biome migrate prettier --write  # Prettier から移行
+biome migrate stylelint --write # Migrate from Stylelint (--include-inspired / --include-nursery)
+```
+
+`--include-nursery` (include nursery rules in the migration) is accepted by `migrate eslint` and `migrate stylelint` (not by `migrate prettier`; confirmed with `--help` of 2.6.10).
+
+### biome inspect - inspect state (does not modify files)
+A subcommand is required.
+
+```bash
+biome inspect plugins --path=src/app.ts   # Show plugin rules enabled by the configuration, per plugin. --path limits to those applied to that file
+biome inspect config formatter.lineWidth  # Final configuration with extends and overrides resolved. Omit KEY for everything; --path=PATH evaluates overrides
+biome inspect file path/to/file.ts        # CST by default. --ast / --ir (formatter IR) / --semantic
 ```
 
 ### biome search - パターン検索（実験的）
@@ -169,6 +181,12 @@ biome ci --reporter=default --reporter=rdjson --reporter-file=report.json
 - **フォーマッター設定**: `--indent-style` / `--indent-width` / `--line-ending` / `--line-width` / `--attribute-position` / `--bracket-same-line` / `--bracket-spacing` / `--delimiter-spacing`（既定 false）/ `--expand=<auto|always|never>` / `--trailing-newline` / `--use-editorconfig`
 - **言語別**: `--javascript-formatter-*` / `--javascript-linter-enabled` / `--javascript-assist-enabled`、および同系統の `--json-*` / `--css-*` / `--graphql-*` / `--grit-*` / `--html-*`（例: `--html-formatter-whitespace-sensitivity=<css|strict|ignore>`、`--css-parse-tailwind-directives`）
 - **ログ**: `--log-file`（`BIOME_LOG_FILE`）、`--log-prefix-name`（`BIOME_LOG_PREFIX_NAME`、既定 `server.log`）、`--log-path`（`BIOME_LOG_PATH`）、`--log-level=<none|tracing|debug|info|warn|error>`（`BIOME_LOG_LEVEL`、既定 none）、`--log-kind=<pretty|compact|json>`（`BIOME_LOG_KIND`、既定 pretty）
+
+## Notes
+
+- Changes in 2.6.x: `biome inspect` (`plugins` / `config` / `file`), `biome migrate stylelint`, and `--include-nursery` of `migrate eslint` / `migrate stylelint` appear on the official CLI page. The flags of each `inspect` subcommand and `migrate stylelint [--include-inspired] [--include-nursery]` were verified by running `--help` of `biome 2.6.10`
+- Source inconsistency: the description in `biome migrate --help` mentions only "`prettier` and `eslint` subcommands", but the `stylelint` subcommand does exist in 2.6.10 (confirmed by the official CLI page and `biome migrate stylelint --help`)
+- Source: https://biomejs.dev/reference/cli/ (biomejs/website commit `7e55b3de`, retrieved 2026-12-10; cross-checked with `--help` of `@biomejs/biome@2.6.10`)
 
 ## Related
 

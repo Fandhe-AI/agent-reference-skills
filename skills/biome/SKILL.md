@@ -1,10 +1,10 @@
 ---
 name: biome
 description: >
-  Biome (Rust 製フォーマッター・リンター) リファレンス。
-  JavaScript / TypeScript / JSX / CSS / JSON / GraphQL / HTML (Vue, Svelte, Astro) 対応。
-  biome.json, biome check / lint / format / ci / migrate / upgrade, linter ルール・preset・domains,
-  GritQL プラグイン, assist (organizeImports), suppressions (biome-ignore), LSP / VS Code / Zed,
+  Biome 2.6 (Rust 製フォーマッター・リンター) リファレンス。
+  JavaScript / TypeScript / JSX / CSS / JSON / GraphQL / HTML (Vue, Svelte, Astro) / Markdown / YAML 対応。
+  biome.json, biome check / lint / format / ci / migrate / inspect / upgrade, linter ルール・preset・domains,
+  GritQL / JavaScript プラグイン, assist (organizeImports), suppressions (biome-ignore), LSP / VS Code / Zed,
   ESLint / Prettier 移行, monorepo, CI。
 user-invocable: false
 ---
@@ -14,7 +14,7 @@ user-invocable: false
 Biome（biomejs.dev）の全ドキュメントを網羅したスキル。
 ユーザーのタスクに応じて適切な README.md を読み、そこから個別ファイルへ辿ること。
 
-対象 Biome 2.5.15 基準（`@biomejs/biome@2.5.15`、2026-09-30）。2.6.2〜2.6.7 の変更は `references/linter/plugins.md`・`references/linter/javascript-rules.md`・`references/internals/changelog.md` の Notes に反映済み。2.6.0 / 2.6.1 の変更は未反映で、本文・設定例・スキーマ URL の「2.5.15」表記は references / samples / scripts に残る（全面的に 2.6.7 追従ではない）。ドキュメントは biomejs/website commit `c5cb3eb4`（2.5.15 release sync、ルール / アクション / ドメイン表）と `49293f2`（2026-10-16、本文ページ、取得日 2026-10-17）。
+対象 Biome 2.6.10（`@biomejs/biome@2.6.10`、npm 公開日 2026-12-03、2026-12-10 時点の latest）。ドキュメントは biomejs/website commit `7e55b3de`（2.6.10 release sync 後、取得日 2026-12-10）に pin。2.6 でサイトが再編され、言語別の linter / assist ページが全ルール一覧（`/linter/rules/`）・全アクション一覧（`/assist/actions/`）に統合された。ディレクトリ名は旧構成のまま維持し、各ページの Notes に新 URL を記す。changelog の 2.6.0 / 2.6.1 の個別差分は未切り分け（`references/internals/changelog.md` 参照）。
 
 ## ディレクトリ構成
 
@@ -37,6 +37,8 @@ skills/biome/
       manual-installation.md
       investigate-slowness.md
       upgrade-to-biome-v2.md
+      upgrade-biome.md
+      publish-packages.md
     formatter/
       README.md
       introduction.md
@@ -50,6 +52,10 @@ skills/biome/
       introduction.md
       domains.md
       plugins.md
+      markdown-rules.md
+      markdown-sources.md
+      yaml-rules.md
+      yaml-sources.md
       javascript-rules.md
       javascript-sources.md
       css-rules.md
@@ -81,6 +87,7 @@ skills/biome/
       language-server.md
       daemon.md
       environment-variables.md
+      javascript-plugins.md
     recipes/
       README.md
       continuous-integration.md
@@ -142,7 +149,9 @@ skills/biome/
 | biome-ignore、抑制コメント、suppress | analyzer | [references/analyzer/README.md](references/analyzer/README.md) |
 | リンタールール、lint エラー、ルール設定 | linter | [references/linter/README.md](references/linter/README.md) |
 | ドメイン（React, Next.js, Vue）設定 | linter | [references/linter/README.md](references/linter/README.md) |
-| GritQL プラグイン、カスタムルール | linter | [references/linter/README.md](references/linter/README.md) |
+| GritQL / JavaScript プラグイン、カスタムルール | linter | [references/linter/README.md](references/linter/README.md) |
+| JavaScript プラグイン API（defineRule / ctx / ast / grit）、プラグイン・プリセットの npm 配布 | reference / guides | [references/reference/README.md](references/reference/README.md)、[references/guides/README.md](references/guides/README.md) |
+| Markdown / YAML のルール、biome inspect、アップグレード手順 | linter / reference / guides | [references/linter/README.md](references/linter/README.md)、[references/reference/README.md](references/reference/README.md)、[references/guides/README.md](references/guides/README.md) |
 | ESLint / Stylelint ルールとの対応表 | linter | [references/linter/README.md](references/linter/README.md) |
 | HTML ルールのソース対応表 | linter | [references/linter/README.md](references/linter/README.md) |
 | import ソート、キーソート、organizeImports | assist | [references/assist/README.md](references/assist/README.md) |

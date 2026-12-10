@@ -10,6 +10,14 @@ npx @biomejs/biome init
 
 `biome.json` を生成する。
 
+## 設定ファイルの初期化（Git VCS 統合付き）
+
+```sh
+npx @biomejs/biome init --git
+```
+
+Git VCS 統合を有効にし、`vcs.useIgnoreFile` を `true` にした設定を生成する（Git リポジトリ外でも有効。2.6.2 の CHANGELOG #11479、2.6.10 の `biome init --help` で確認）。Git リポジトリ内で `biome init` を実行した場合は自動で Git VCS 統合が有効になる（CHANGELOG #11477）。
+
 ## 設定ファイルの初期化（JSONC 形式）
 
 ```sh

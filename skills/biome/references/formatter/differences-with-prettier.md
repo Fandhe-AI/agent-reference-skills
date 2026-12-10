@@ -1,8 +1,8 @@
 # Prettier との違い
 
-Source: https://biomejs.dev/formatter/differences-with-prettier
+Source: https://biomejs.dev/introduction/comparison-with-other-tools/#formatting-differences
 
-Biome と Prettier の意図的な差異。
+Intentional differences between Biome and Prettier (merged into `/introduction/comparison-with-other-tools#formatting-differences` on the 2.6 official site).
 
 ## 1. オブジェクトプロパティのクォート削除
 
@@ -19,7 +19,12 @@ Prettier はオブジェクトプロパティの計算キーで `[(x = 0)]` と�
 
 ## 4. Non-null アサーション付きオプショナルチェーン
 
-TypeScript の `(a.?.b)!` と `a.?.b!` — Prettier は括弧の有無を保持。Biome は統一。
+In TypeScript, `(a?.b)!` / `(a?.b!)` / `a?.b!` all mean the same thing. Prettier keeps the parentheses and moves the `!` outside them. Biome removes the parentheses and writes all three the same way.
+
+```ts
+(a?.b)! // Prettier
+a?.b! // Biome
+```
 
 ## 5. 無効な構文の扱い
 
@@ -54,6 +59,8 @@ interface の型パラメータへの不正な `const` 修飾子を Prettier は
 ### トップレベル return
 トップレベルの `return` を Prettier は整形し、Biome は構文エラー。
 
-## 6. TypeScript/Babel パーサー間の矛盾
+## Notes
 
-Prettier はパーサー選択で出力が異なることがある。Biome は独自パーサーで統一出力。
+- The old page's "6. Inconsistencies between TypeScript/Babel parsers" (Prettier's output differs depending on the parser chosen) is absent from the 2.6 official page. The official syntax-error examples are the duplicate modifier `private public a = 1` (Prettier formats it to `private a = 1`) and assignment to an optional chain `(a?.b) = c` (Biome outputs it verbatim)
+- For code containing syntax errors, the official page explains that Biome leaves it as is, while Prettier formats it as valid code and may silently drop parts. Once the errors are fixed, it is formatted as usual
+- Source: https://biomejs.dev/introduction/comparison-with-other-tools/#formatting-differences (website commit 7e55b3de, 2.6.10, retrieved 2026-12-10)
