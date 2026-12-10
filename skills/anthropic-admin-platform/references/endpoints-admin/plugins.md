@@ -101,7 +101,7 @@ curl https://api.anthropic.com/v1/organizations/plugins \
 | owner | `{ type: "organization" }` or `{ type: "user", user_id }` | Owner |
 | components | array or null | `{ type: "agent" / "cli" / "command" / "hook" / "mcp_server" / "skill", name, description }` of the served version |
 | content_scan | object or null | `{ status: "completed" / "errored" / "processing", assessment: "pass" / "warn" / "fail" / "unknown" / null, reason }` |
-| reach | `"contained"` / `"privileged"` / `"remote"` / null | `remote`: declares an MCP server or CLI; `privileged`: a hook, monitor, language server or settings but nothing remote; `contained` otherwise |
+| reach | `"contained"` / `"privileged"` / `"remote"` / null | `remote`: declares an MCP server or CLI; `privileged`: not `remote`, but declares a hook, monitor, language server, workflow (any file in a root `workflows/` folder), settings, or `allowed-tools` frontmatter that pre-approves tools; `contained` otherwise; null means unclassified |
 | latest_version_id | string | Newest version |
 | served_version_id | string | Version claude.ai serves to members |
 | served_version_pinned | boolean | False while the served version follows each new version |
@@ -122,6 +122,7 @@ Delete returns `{ type: "plugin_deleted", id }`.
 
 - Beta, available to Claude Enterprise organizations only. Not available to Claude Platform (Claude Console) organizations or to organizations with HIPAA readiness enabled.
 - `name`: lowercase letters (any alphabet), digits and hyphens, up to 64 characters. A taken name returns 409 `plugin_name_taken` (with `details.plugin_id` when a Plugin holds it). In the organization's library marketplace, a skill named like an organization skill returns 409 `skill_name_taken` (`details.skill_name`).
+- `reach` is normally worked out when a version is stored, under the rules of that time, so an older version can be `null` or `contained` where the same files stored today would be `privileged` or `remote`. A skill, command, or Markdown file whose frontmatter could not be read, or was past a size limit, makes the version `null` or `privileged` (or `remote`), not `contained`. `allowed-tools` counts for `privileged` unless it is empty or names only `AskUserQuestion`, `TodoWrite`, and `ToolSearch` (Source: https://platform.claude.com/docs/en/api/admin/plugins/create, retrieved 2026-12-10).
 - 503 `registration_pending` on create: the Plugin and version were stored (IDs in `details`) but are not yet usable. Do not retry the create (it would return `plugin_name_taken`); create a version on the stored Plugin instead, which completes it.
 - Create Version: the uploaded manifest `name` must equal the Plugin's `name`. Only Plugins in a `manual` marketplace take uploads; a Plugin synchronized from a repository gets versions from the repository. It becomes the served version unless the served version has been pinned.
 - Update Plugin pins the served version; pinning cannot currently be undone, here or in claude.ai. With content scanning enabled, a version whose scan is running returns 409 `scan_pending`; one whose scan failed, errored or has no verdict returns 400 `scan_failed` (a `warn` is accepted). Member-owned Plugins cannot be updated here (403). Installation settings are not written by this endpoint.
