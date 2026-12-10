@@ -4,7 +4,7 @@ source: https://developers.cloudflare.com/agents/harnesses/think/
 
 # Think overview and turn APIs (Experimental)
 
-`@cloudflare/think` is an opinionated chat-agent base class: provide a model with `getModel()` and Think wires the agentic loop, message persistence, streaming, client tools, stream resumption, and extensions, all backed by Durable Object SQLite. It works as a top-level agent (WebSocket chat via `useAgentChat`) and as a sub-agent driven over RPC via `chat()`.
+`@cloudflare/think` is an opinionated chat-agent base class: provide a model with `getModel()` and Think wires the agentic loop, message persistence, streaming, client tools, stream resumption, and extensions, all backed by Durable Object SQLite. Think is a harness that comes as a class: your agent extends `Think`, which extends the `Agent` class (a Durable Object with the Lifecycle and a set of capabilities already installed), so it brings scheduling, callable methods, and sub-agents with it, unlike the Pi harness, which is a capability you install on a plain Durable Object. `@cloudflare/think` is experimental, and its API may change before it is stable. It works as a top-level agent (WebSocket chat via `useAgentChat`) and as a sub-agent driven over RPC via `chat()`.
 
 ## Signature / Usage
 
@@ -15,7 +15,9 @@ import { routeAgentRequest } from "agents";
 
 export class MyAgent extends Think<Env> {
 	getModel() {
-		return createAI({ binding: this.env.AI })("@cf/moonshotai/kimi-k2.6");
+		return createAI({ binding: this.env.AI })(
+			"@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+		);
 	}
 }
 
@@ -30,7 +32,7 @@ export default {
 ```
 
 ```sh
-npm i @cloudflare/think @cloudflare/computer @cloudflare/ai-chat agents ai zod @ai-sdk/provider
+npm i @cloudflare/think @cloudflare/computer agents ai zod @ai-sdk/provider react @ai-sdk/react
 ```
 
 ```jsonc
@@ -111,7 +113,7 @@ Tracing: Think uses `wrapAISDK()` internally; to send `invoke_agent`, `chat`, `e
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
 | Minimal subclass | — | — | AIChatAgent ~15 lines; Think 3 lines (`getModel()` only). |
-| Storage | — | — | AIChatAgent flat SQL table; Think Session (tree-structured messages, context blocks, compaction, FTS5). |
+| Storage | — | — | AIChatAgent flat SQL table; Think tree-structured messages, context blocks, compaction, FTS5 (see think-sessions.md). |
 | Regeneration | — | — | AIChatAgent destructive; Think non-destructive branching. |
 | Context management | — | — | AIChatAgent manual; Think context blocks with LLM-writable persistent memory. |
 | Sub-agent RPC | — | — | AIChatAgent not built in; Think `chat()` with `StreamCallback`. |
@@ -120,7 +122,9 @@ Tracing: Think uses `wrapAISDK()` internally; to send `invoke_agent`, `chat`, `e
 
 ## Notes
 
-- Think supports AI SDK v6 and v7: use `ai@^6` with `@ai-sdk/react@^3`, or `ai@^7` with `@ai-sdk/react@^4`; keep AI SDK packages on matching majors. (The Configuration page lists `ai` as "AI SDK v6" under peer dependencies; use the version pairing above.)
+- Think requires AI SDK v7: `ai@^7`, and `@ai-sdk/react@^4` if you use the React hooks; keep AI SDK packages on matching majors.
+- The React hook comes from `@cloudflare/think/react` (`useAgentChat`); it is tuned for Think. Think owns the transcript, so `setMessages` only changes what the client shows: edits are not saved and do not survive a reload. To clear the conversation, call `clearHistory()`.
+- Think runs the complete agentic loop itself; there is no `onChatMessage` to override. You override individual pieces (`getModel()`, `getSystemPrompt()` or `configureContext()`, `getTools()`) and lifecycle hooks, not the whole pipeline.
 - `runTurn()` is stable in shape but experimental. Blocking modes (`wait`/`stream`/continuation) cannot be called from inside an active turn (for example from a tool's `execute`); doing so throws because it would deadlock the turn queue. From inside a turn use `runTurn({ mode: "submit" })` or `addMessages()`.
 - `submit` is idempotent: re-submitting a known `submissionId`/`idempotencyKey` returns the existing record with `accepted: false`. The `wait`, `stream`, and drained `submit` paths run inside a recovery fiber so an interrupted turn resumes after eviction. Exported types: `RunTurnOptions`, `RunTurnWait`, `RunTurnSubmit`, `RunTurnStream`, `TurnInputMessages`, `TurnResult`.
 - `addMessages()` appends/upserts into the Session tree without inference and without entering the turn queue (safe inside a tool's `execute`). Entries append linearly; the first attaches to the latest committed leaf unless `parentId` (or `null` for root) is passed. Appends are idempotent by message id; `{ mode: "upsert" }` updates in place. Supported pattern: add context, then `runTurn()`.
@@ -129,6 +133,7 @@ Tracing: Think uses `wrapAISDK()` internally; to send `invoke_agent`, `chat`, `e
 - Think's design is inspired by Pi. Example: https://github.com/cloudflare/agents/tree/main/examples/assistant.
 - The `routeAgentRequest(request, env)` example is unauthenticated; add `onBeforeConnect` / `onBeforeRequest` checks before exposing a Think agent (routing-authentication reference).
 - Distinction: `Agent`, `AIChatAgent`, Sessions, `subAgent()`, fibers (`startFiber`/`runFiber`) are documented in the sibling agent-class and runtime categories of this skill. Workers AI models come from the cloudflare-ai skill (workers-ai; https://developers.cloudflare.com/workers-ai/); AI SDK provider packages and their native APIs belong to the provider skills (e.g. `vercel-ai-sdk`, `openai-api-core`, `anthropic-api-core`).
+- Source: https://developers.cloudflare.com/agents/harnesses/think/ (cloudflare-docs production 9849621, fetched 2026-12-09)
 
 ### runTurn examples
 
@@ -186,6 +191,8 @@ export class Assistant extends Think<Env> {
 ## Related
 
 - [think-getting-started.md](./think-getting-started.md)
+- [think-context.md](./think-context.md)
+- [think-sessions.md](./think-sessions.md)
 - [think-configuration.md](./think-configuration.md)
 - [think-tools.md](./think-tools.md)
 - [think-lifecycle-hooks.md](./think-lifecycle-hooks.md)

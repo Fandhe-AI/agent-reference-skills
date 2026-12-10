@@ -178,11 +178,13 @@ skills/cloudflare-agents/
       think-channels-messengers.md
       think-client-tools.md
       think-configuration.md
+      think-context.md
       think-getting-started.md
       think-lifecycle-hooks.md
       think-overview.md
       think-recovery.md
       think-scheduled-tasks-workflows.md
+      think-sessions.md
       think-sub-agents-submissions.md
       think-tools.md
   samples/

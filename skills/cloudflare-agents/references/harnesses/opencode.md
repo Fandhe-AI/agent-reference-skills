@@ -4,7 +4,7 @@ source: https://developers.cloudflare.com/agents/harnesses/opencode/
 
 # OpenCode harness (OpenCodeHarness)
 
-`OpenCodeHarness` runs OpenCode 2.0's Workerd SDK inside a plain Durable Object. OpenCode owns the agent loop, transcript, tools, and session recovery; the harness supplies SQLite storage (tables and indexes prefixed `opencode_`) and wakes the object after an interrupted run. The `agents/models/opencode` provider connects OpenCode to Workers AI, AI Gateway catalog models, and dynamic routes through the `AI` binding.
+`OpenCodeHarness` runs OpenCode 2's Workerd SDK inside a plain Durable Object. OpenCode owns the agent loop, transcript, tools, and session recovery; the harness supplies SQLite storage (tables and indexes prefixed `opencode_`) and wakes the object after an interrupted run. The `agents/models/opencode` provider connects OpenCode to Workers AI, AI Gateway catalog models, and dynamic routes through the `AI` binding.
 
 ## Signature / Usage
 
@@ -24,12 +24,12 @@ export class Assistant extends DurableObject<Env> {
 		opencode: ({ storage }) =>
 			OpenCodeWorkerd.create({
 				storage,
-				config: { default_agent: "build" },
-				models: { fetch: false },
+				config: { default_agent: "build", automations: false },
+				models: { fetch: false, snapshot: false },
 				plugins: [this.ai.plugin, workerTools],
 			}),
 		defaults: {
-			model: this.ai("@cf/moonshotai/kimi-k2.7-code", {
+			model: this.ai("@cf/deepseek-ai/deepseek-v4.1-flash-1017", {
 				reasoningEffort: "low",
 			}),
 			agent: "build",
@@ -89,7 +89,7 @@ npm i agents@latest @opencode/sdk@2 @opencode/plugin@2
 
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
-| `@cf/...` | Workers AI | — | e.g. `this.ai("@cf/moonshotai/kimi-k2.7-code")`. |
+| `@cf/...` | Workers AI | — | e.g. `this.ai("@cf/deepseek-ai/deepseek-v4.1-flash-1017")`. |
 | `<vendor>/<model>` | AI Gateway catalog | — | e.g. `this.ai("anthropic/claude-opus-5.5")`, spelled as in the model catalog. |
 | `dynamic/<route>` | AI Gateway dynamic route | — | e.g. `this.ai("dynamic/support")`; a route belongs to one gateway, so pass that gateway's `id` to `createAI`. |
 
@@ -114,8 +114,8 @@ Any other id throws a `TypeError` on the line that names it. Model options inclu
 
 - Corrected from the official docs: the Worker calls `ask()` on the stub over native Durable Object RPC, which bypasses `fetch()` and does not start the Lifecycle, so after a cold start or eviction the harness could be used before its `onStart()` ran; `ask()` now begins with `await this.lifecycle.start()` (see the runtime lifecycle reference).
 - Wake-up: each active session has a Lifecycle job with a heartbeat; after a crash/eviction an alarm restarts the object and OpenCode resumes interrupted work. Idle close: the harness closes an unused host after 30 seconds when no work or event subscriptions remain and reopens it on the next call, retaining durable state.
-- OpenCode packages are optional peer dependencies with a supported range of `^2.0.24`. Use the latest `agents` release.
-- `this.ai.plugin` adds a provider named "Cloudflare" (id `cloudflare`). `models: { fetch: false }` skips OpenCode's external model catalog refresh.
+- OpenCode packages are optional peer dependencies with a supported range of `^2.2.3`. Use the latest `agents` release. Agents SDK 0.35.1 is tested with OpenCode 2.4.3. When you upgrade `agents`, update `@opencode/sdk` and `@opencode/plugin` to 2.2.3 or a later 2.x release at the same time. OpenCode changes its stored tables the first time it starts on the new version, and that change cannot be undone, so do not roll back to an earlier OpenCode version.
+- `this.ai.plugin` adds a provider named "Cloudflare" (id `cloudflare`). On OpenCode 2.4.0 or later, set `config: { automations: false }`: OpenCode 2.4 offers the model an automation toolset (reminders, timers, and cron jobs) that does not run in a Durable Object yet, so without it the model can promise a reminder that never comes. Earlier 2.x releases do not have this option, so leave it out there. Set `models: { fetch: false, snapshot: false }` so that OpenCode neither fetches the models.dev catalog nor decodes its bundled copy: the decoded catalog alone takes about 26 MB of the object's 128 MB of memory. Use this setting when your models come from `this.ai.plugin`.
 - Root session id is `"ses_root"`; `harness.session(id)` addresses others; `sessions.create()`, `sessions.fork(id)`, `sessions.list()` (includes sessions spawned by OpenCode's subagent tools).
 - An `operationId` deduplicates submissions within a session (reuse returns `accepted: false`); use only letters, digits, `.`, `_`, `~`, `-`. Inputs submitted while a session runs queue as follow-ups unless `whenBusy: "steer"`. `harness.pending()` lists queued and running operations.
 - Events use the same kinds as the Pi harness: `run_start`/`run_end`, `operation_start`/`operation_end`, `message_start`/`message_end`, `text_delta`, `reasoning_delta`, `tool_start`/`tool_end`, plus permission and compaction events. An event can repeat what the snapshot shows, so key messages by id. The durable log does not replay uncommitted live text deltas. `events()` and `log()` hold the host open; call `stream.stop()` and stop `log()` with an `AbortSignal`, and reopen after an object restart.
@@ -123,6 +123,7 @@ Any other id throws a `TypeError` on the line that names it. Model options inclu
 - The `"demo"` object name is for illustration; choose an object name from an authenticated user or conversation. The example removes OpenCode's local tools (read, write, edit, patch, glob, grep, shell) because they are unsupported in a Worker; the harness does not run a shell on a host.
 - Remote MCP servers are registered through a plugin (`ctx.mcp.transform`). Only register MCP servers you trust: their tools become available to the model.
 - Distinction: this is a harness over a plain Durable Object, not the `Agent` base class (sibling agent-class category). Workers AI models come from the cloudflare-ai skill (workers-ai; https://developers.cloudflare.com/workers-ai/); for a sandboxed execution environment use the cloudflare-sandbox-containers skill (sandbox; https://developers.cloudflare.com/sandbox/).
+- Source: https://developers.cloudflare.com/agents/harnesses/opencode/ (cloudflare-docs production 9849621, fetched 2026-12-09)
 - OpenCode itself (CLI, configuration, plugins, `@opencode/sdk/workerd`, HTTP API) is covered by the opencode and opencode-build skills; this page only covers the Cloudflare Agents harness integration.
 
 ### Worker-safe tool plugin (src/worker-tools.ts)
