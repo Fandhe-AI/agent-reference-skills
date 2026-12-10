@@ -27,7 +27,7 @@ function Component() {
 |------|------|----------|-------------|
 | `from` | `string` | Yes | RouteID or path to get loader dependencies from |
 | `select` | `(deps: TLoaderDeps) => TSelected` | No | Transforms the returned dependencies object |
-| `structuralSharing` | `boolean` | No | Enables structural sharing for the selected value |
+| `structuralSharing` | `boolean` | No | Enables structural sharing (`replaceEqualDeep`) for the returned value, with or without `select` |
 
 ## Notes
 

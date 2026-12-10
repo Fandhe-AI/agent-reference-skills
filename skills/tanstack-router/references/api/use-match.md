@@ -28,7 +28,7 @@ useMatch(opts: UseMatchOptions): RouteMatch | Partial<RouteMatch> | undefined
 | `strict` | `boolean` | `true` | When `false`, `from` must not be set |
 | `shouldThrow` | `boolean` | `true` | When `false`, returns `undefined` if no match |
 | `select` | `(match) => TSelected` | — | Transforms the returned match |
-| `structuralSharing` | `boolean` | — | Enables structural sharing for the selected value |
+| `structuralSharing` | `boolean` | — | Enables structural sharing (`replaceEqualDeep`) for the returned value, with or without `select` |
 
 ## Notes
 

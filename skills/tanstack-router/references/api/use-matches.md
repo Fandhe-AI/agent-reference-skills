@@ -26,7 +26,7 @@ useMatches(options?: { select?: (matches: RouteMatch[]) => TSelected; structural
 | Name | Type | Description |
 |------|------|-------------|
 | `select` | `(matches: RouteMatch[]) => TSelected` | Transforms the returned matches array; in React the result is compared with `===` (after `replaceEqualDeep` when structural sharing is enabled) |
-| `structuralSharing` | `boolean` | Enables structural sharing for the selected value |
+| `structuralSharing` | `boolean` | Enables structural sharing (`replaceEqualDeep`) for the returned value, with or without `select` |
 
 ## Notes
 

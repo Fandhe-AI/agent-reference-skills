@@ -33,7 +33,7 @@ useLoaderData(options?: {
 | `from` | `string` | — | Route identifier of the closest parent match (recommended for type safety) |
 | `strict` | `boolean` | `true` | When `false`, loosens types and ignores `from` |
 | `select` | `(loaderData) => TSelected` | — | Filters loader data; in React the result is compared with `===` (after `replaceEqualDeep` when structural sharing is enabled) to trigger re-render |
-| `structuralSharing` | `boolean` | — | Enables structural sharing for the selected value |
+| `structuralSharing` | `boolean` | — | Enables structural sharing (`replaceEqualDeep`) for the returned value, with or without `select` |
 
 ## Notes
 

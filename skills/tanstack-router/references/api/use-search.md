@@ -33,7 +33,7 @@ useSearch(options: UseSearchOptions): SearchObject | TSelected | undefined
 | `strict` | `boolean` | `true` | When `false`, loosens types to `Partial<FullSearchSchema>` |
 | `shouldThrow` | `boolean` | `true` | When `false`, returns `undefined` if no match |
 | `select` | `(search) => TSelected` | — | Transforms the returned search object |
-| `structuralSharing` | `boolean` | — | Enables structural sharing for the selected value |
+| `structuralSharing` | `boolean` | — | Enables structural sharing (`replaceEqualDeep`) for the returned value, with or without `select` |
 
 ## Notes
 

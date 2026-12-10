@@ -29,7 +29,7 @@ useRouterState(options?: { select?: (state: RouterState) => TSelected; structura
 | Name | Type | Description |
 |------|------|-------------|
 | `select` | `(state: RouterState) => TSelected` | Transforms the returned state |
-| `structuralSharing` | `boolean` | Enables structural sharing for the selected value |
+| `structuralSharing` | `boolean` | Enables structural sharing (`replaceEqualDeep`) for the returned value, with or without `select` |
 
 ## Notes
 
