@@ -27,6 +27,15 @@ EXAMPLES
         --git-config-path=./git-config.yaml
 ```
 
+Adapted (not in the official docs): runnable form of the example(s) above: `{command}` is read as `gcloud alpha` and the lines wrapped by `gcloud help` are put on separate lines (Notes).
+
+```bash
+gcloud alpha scc remediation-intents auto-remediate \
+    --org-id=1234567890 \
+    --root-dir-path=./terraform-repo \
+    --git-config-path=./git-config.yaml
+```
+
 ### gcloud alpha scc remediation-intents create
 
 Adapted (not in the official docs): in this help text, example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
@@ -51,6 +60,19 @@ EXAMPLES
         --workflow-type=semi-autonomous
 ```
 
+Adapted (not in the official docs): runnable form of the example(s) above: `{command}` is read as `gcloud alpha` and the lines wrapped by `gcloud help` are put on separate lines (Notes).
+
+```bash
+gcloud alpha scc remediation-intents create \
+    --parent=organizations/123456789/locations/global \
+    --finding-name=projects/123456789/sources/123456789/locations/global/findings/123456789 \
+    --workflow-type=manual
+
+gcloud alpha scc remediation-intents create \
+    --parent=organizations/123456789/locations/global \
+    --workflow-type=semi-autonomous
+```
+
 ### gcloud alpha scc remediation-intents delete
 
 ```text
@@ -67,6 +89,13 @@ EXAMPLES
     Sample usage: Delete a remediation intent resource of name
     organizations/123456789/locations/global/remediationIntents/123: $
     {command} scc remediation-intents delete \        organizations/123456789/locations/global/remediationIntents/123
+```
+
+Adapted (not in the official docs): runnable form of the example(s) above: `{command}` is read as `gcloud alpha` and the lines wrapped by `gcloud help` are put on separate lines (Notes).
+
+```bash
+gcloud alpha scc remediation-intents delete \
+    organizations/123456789/locations/global/remediationIntents/123
 ```
 
 ### gcloud alpha scc remediation-intents describe
@@ -87,6 +116,13 @@ EXAMPLES
     describe \        organizations/12345/locations/global/remediationIntents/1234
 ```
 
+Adapted (not in the official docs): runnable form of the example(s) above: `{command}` is read as `gcloud alpha` and the lines wrapped by `gcloud help` are put on separate lines (Notes).
+
+```bash
+gcloud alpha scc remediation-intents describe \
+    organizations/12345/locations/global/remediationIntents/1234
+```
+
 ### gcloud alpha scc remediation-intents list
 
 ```text
@@ -103,6 +139,13 @@ EXAMPLES
     Sample usage: List all remediation intent resource under parent
     organizations/123456789/locations/global: $ {command} scc
     remediation-intents list \        organizations/123456789/locations/global
+```
+
+Adapted (not in the official docs): runnable form of the example(s) above: `{command}` is read as `gcloud alpha` and the lines wrapped by `gcloud help` are put on separate lines (Notes).
+
+```bash
+gcloud alpha scc remediation-intents list \
+    organizations/123456789/locations/global
 ```
 
 ### gcloud alpha scc remediation-intents update
@@ -135,6 +178,29 @@ EXAMPLES
     Update the remediation intent resource's state from REMEDIATION_SUCCESS to
     PR_GENERATION_FAILED: $ {command} scc remediation-intents update \        organizations/123456789/locations/global/remediationIntents/123456789 --ri-from-file=/path/to/resource.yaml \
             --update-mask=state,error_details
+```
+
+Adapted (not in the official docs): runnable form of the example(s) above: `{command}` is read as `gcloud alpha` and the lines wrapped by `gcloud help` are put on separate lines (Notes).
+
+```bash
+gcloud alpha scc remediation-intents update \
+    organizations/123456789/locations/global/remediationIntents/123456789 \
+    --ri-from-file=/path/to/resource.yaml \
+    --update-mask=state,remediation_input
+
+gcloud alpha scc remediation-intents update \
+    organizations/123456789/locations/global/remediationIntents/123456789 \
+    --ri-from-file=/path/to/resource.yaml
+
+gcloud alpha scc remediation-intents update \
+    organizations/123456789/locations/global/remediationIntents/123456789 \
+    --ri-from-file=/path/to/resource.yaml \
+    --update-mask=state,remediation_artifacts
+
+gcloud alpha scc remediation-intents update \
+    organizations/123456789/locations/global/remediationIntents/123456789 \
+    --ri-from-file=/path/to/resource.yaml \
+    --update-mask=state,error_details
 ```
 
 ## Options / Props
@@ -172,6 +238,7 @@ EXAMPLES
 ## Notes
 
 - The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (runnable forms): the examples in `gcloud help` leave `{command}` (the placeholder for the command name, read here as `gcloud alpha`) unexpanded and put a backslash after the command text on the same line as the first argument, so a copied example does not run; the runnable forms after each help text give the command name and one argument per line.
 - Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
 - The EXAMPLES of alpha / beta commands that have no GA version (under the beta command when it exists, otherwise under the alpha command) are verbatim from `gcloud alpha|beta <command> --help` of Google Cloud CLI 593.0.0 (retrieved 2026-12-01), except the examples marked Adapted (see the Corrected lines above).
 - Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14): the NAME and SYNOPSIS of every command and the full help text of GA commands; the EXAMPLES of alpha / beta commands that have no GA version come from their `--help` (see the EXAMPLES line). Release tracks on this page: alpha.

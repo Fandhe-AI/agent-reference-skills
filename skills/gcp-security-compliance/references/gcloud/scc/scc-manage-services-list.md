@@ -10,8 +10,6 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud scc manage services list
 
-Adapted (not in the official docs): in this help text, the `gcloud scc manage services list` example adds the arguments that the SYNOPSIS requires (`--folder=FOLDER_ID`), using the first alternative of each required choice (`--folder=FOLDER_ID`); the rest of the help text is verbatim (see Notes).
-
 ```text
 NAME
     gcloud scc manage services list - list the details of Security Command
@@ -40,7 +38,7 @@ EXAMPLES
 
     To list Security Center services for project 789, run:
 
-        $ gcloud scc manage services list --folder=FOLDER_ID --project=projects/789
+        $ gcloud scc manage services list --project=projects/789
 
     You can also specify the parent more generally:
 
@@ -133,10 +131,8 @@ SYNOPSIS
 ## Notes
 
 - The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
-- Corrected from the official docs (examples that give only the command): the example of `gcloud scc manage services list` (added: `--folder=FOLDER_ID`) in `gcloud help` gives only the command, without the arguments that the SYNOPSIS requires; the example here adds them as the SYNOPSIS placeholders. Replace them with your values.
-- Adapted from the official docs (required choice): the SYNOPSIS of `gcloud scc manage services list` requires one of 4 alternatives; the example uses the first one listed (`--folder=FOLDER_ID`). The other alternatives and their flags are in the SYNOPSIS and the flags on this page.
-- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
-- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them); the examples that gave only the command add the SYNOPSIS placeholders (see the Corrected line above).
+- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
+- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them).
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/scc/manage/services/list (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
