@@ -357,7 +357,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `nextPageToken` | string | Output only. The next-pagination token. For multiple-page list results, this token can be used as the `pageToken` query parameter of the same `transferLogs.list` method (`ListTransferLogsRequest.page_token`; request type name corrected, see Notes) to request the next page of list results. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
+| `nextPageToken` | string | Output only. The next-pagination token. For multiple-page list results, this token can be used as the `pageToken` query parameter of the same `transferLogs.list` method (`ListTransferLogsRequest.page_token`; request type name corrected, see Notes) to request the next page of list results. |
 | `transferMessages` | `array<TransferMessage>` | Output only. The stored pipeline transfer messages. |
 
 ### `ListTransferResourcesResponse` fields
