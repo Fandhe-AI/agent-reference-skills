@@ -1090,7 +1090,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `billingAccountLicenseConfigs` | `array<GoogleCloudDiscoveryengineV1alphaBillingAccountLicenseConfig>` | All BillingAccountLicenseConfigs for the given billing account. |
-| `nextPageToken` | string | A token that can be sent as ListBillingAccountLicenseConfigsRequest.page_token to retrieve the next page. If this field is omitted, there are no subsequent pages. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
+| `nextPageToken` | string | A token that can be sent as ListBillingAccountLicenseConfigsRequest.page_token to retrieve the next page. If this field is omitted, there are no subsequent pages. |
 
 ### `GoogleCloudDiscoveryengineV1alphaListBranchesResponse` fields
 
