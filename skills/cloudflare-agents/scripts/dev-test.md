@@ -59,7 +59,7 @@ This works only if the Agent has the `WebSockets` capability installed.
 npm install vitest@^4.1.0 @cloudflare/vitest-plugin --save-dev
 ```
 
-New Workers projects already include `vitest` and `@cloudflare/vitest-plugin`. `vitest.config.js` needs the `cloudflareTest` plugin configured.
+New Workers projects already include `vitest` and `@cloudflare/vitest-plugin`. Use `@cloudflare/vitest-plugin` 1.9.1 or later (older local runtimes fail rows larger than about 2.2 MB with `SQLITE_TOOBIG`, while Agents write rows up to 8 MB). `vitest.config.js` needs the `cloudflareTest` plugin configured.
 
 ### Run tests
 
