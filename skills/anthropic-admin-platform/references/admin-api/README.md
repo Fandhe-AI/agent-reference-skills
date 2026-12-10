@@ -2,7 +2,7 @@
 
 | Name | Description | Path |
 | --- | --- | --- |
-| Create an Admin API key | Claude Console / Enterprise 組織の Admin API キー作成 | [admin-api-keys.md](./admin-api-keys.md) |
+| Admin API keys and tokens | Admin API キー・`org:admin` トークンの取得（Console / Enterprise / Centralized Management）、`ant` CLI の導入 | [admin-api-keys.md](./admin-api-keys.md) |
 | Admin API | 組織メンバー・ワークスペース・招待・API キーのプログラムによる管理 | [admin-api.md](./admin-api.md) |
 | Enterprise Admin API key scopes | Enterprise Admin API キーのスコープ・選択可能な role・到達範囲 | [enterprise-admin-api-key-scopes.md](./enterprise-admin-api-key-scopes.md) |
 | Analytics APIs | Claude Code / Claude Enterprise 分析 API の選択・プロビジョニング | [analytics-api.md](./analytics-api.md) |

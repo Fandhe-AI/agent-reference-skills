@@ -142,8 +142,10 @@ By default only overridden groups/limiters are listed (see `rate-limits.md`).
 | limits | array of `{ type, value }` (1 to 16) | Integer `value` (0 or greater) sets the override; `null` clears it; types not named keep their value |
 | limits[].type | `"requests_per_minute"` \| `"input_tokens_per_minute"` \| `"input_tokens_per_minute_cache_aware"` \| `"output_tokens_per_minute"` \| `"tokens_per_minute"` \| `"tokens_per_day"` \| `"tool_uses_per_second"` \| `"fast_itpmca"` \| `"fast_otpm"` | Accepted types depend on `group.type`: `model_group` all except `tool_uses_per_second`; `web_search` only `tool_uses_per_second`; `batch` only `requests_per_minute` |
 
+Adapted (not in the official docs): the URL is double-quoted and variables use `${VAR}` form so an ID containing whitespace cannot add URLs or options.
+
 ```bash
-curl https://api.anthropic.com/v1/organizations/workspaces/$WORKSPACE_ID/rate_limits/$RATE_LIMIT_ID \
+curl "https://api.anthropic.com/v1/organizations/workspaces/${WORKSPACE_ID}/rate_limits/${RATE_LIMIT_ID}" \
     -H 'Content-Type: application/json' \
     -H 'anthropic-version: 2026-10-21' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY" \

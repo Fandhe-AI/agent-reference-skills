@@ -23,7 +23,7 @@ Get access (Claude Platform):
 | Models | Claude's most capable models | Claude's most capable models | Limited model and capability access |
 | Checked by | Automated safety monitoring run by Anthropic | Automated safety monitoring run by Anthropic | No automated safety monitoring |
 | Sealed Safety Data stored in | Your bucket in your cloud account | Anthropic-managed storage | Not retained |
-| Who reviews Safety Cases | Your team (Anthropic Human Review always off) | Enterprise Data Controls | A small, specialized team at Anthropic or your team |
+| Who reviews Safety Cases | Your team (Anthropic Human Review always off) | A small, specialized team at Anthropic while Anthropic Human Review is on (default); Enterprise Data Controls can turn it off | No Safety Cases are produced (no automated safety monitoring); see Notes |
 | Encrypted using | Your key (recommended) or Anthropic-managed key | Anthropic-managed key or your key | n/a |
 
 | Term | Meaning |
@@ -35,6 +35,7 @@ Get access (Claude Platform):
 
 ## Notes
 
+- Source inconsistency: the overview page's comparison cards list "Enterprise Data Controls" for the Anthropic-managed card and "A small, specialized team at Anthropic or your team" for the Legacy ZDR card under "Who reviews Safety Cases". The Human Review and Access Transparency page (https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency, retrieved 2026-12-10) states that Anthropic Human Review is on by default on Anthropic-managed storage and that Legacy ZDR workspaces are not covered by automated safety monitoring; the table above follows that page (see efs-human-review-access-transparency.md).
 - EFS applies to a whole workspace on Claude Platform: every request to every model in that workspace, including models that don't require retention. Use separate workspaces for other traffic (the API key or workspace ID decides). Access to EFS does not turn it on for any workspace.
 - Covers Messages API requests in an EFS workspace regardless of model. Does not cover data stored by features for their own use (code execution containers, Files API uploads, Batch API results, Claude Managed Agents sessions). The Batch API refuses new batches, and Anthropic's Claude Managed Agents service doesn't run sessions or dreams, in a workspace with Anthropic Human Review off.
 - EFS applies from the time the setup takes effect; earlier data stays where it was written. A new workspace starts using customer-owned storage usually within 10 minutes (then wait 10 more after the first object), Access Transparency starts recording within 2 hours, a Human Review change applies within 2 hours, and a customer-managed key can take up to a day on a workspace already serving traffic.

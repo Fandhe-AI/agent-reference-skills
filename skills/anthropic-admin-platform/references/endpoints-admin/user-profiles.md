@@ -80,8 +80,10 @@ Response (200):
 
 Create Action URL:
 
+Adapted (not in the official docs): the URL is double-quoted and variables use `${VAR}` form so an ID containing whitespace cannot add URLs or options.
+
 ```bash
-curl https://api.anthropic.com/v1/user_profiles/$USER_PROFILE_ID/action_urls \
+curl "https://api.anthropic.com/v1/user_profiles/${USER_PROFILE_ID}/action_urls" \
     -H 'Content-Type: application/json' \
     -H 'anthropic-version: 2026-10-21' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY" \

@@ -28,15 +28,21 @@ https://admin.claude.com/api-keys
 
 Install the `ant` CLI (latest version required) on Linux/WSL:
 
+Adapted (not in the official docs): the official one-line `curl ... | sudo tar -xz -C /usr/local/bin` is split into download, inspect, and run, installs to the user directory without `sudo`, and stops on an unsupported architecture.
+
 ```bash
 VERSION=2.18.0
 OS=$(uname -s | tr '[:upper:]' '[:lower:]')
 case $(uname -m) in
   x86_64) ARCH=amd64 ;;
   aarch64) ARCH=arm64 ;;
+  *) echo "unsupported architecture: $(uname -m)" >&2; exit 1 ;;
 esac
-curl -fsSL "https://github.com/anthropics/anthropic-cli/releases/download/v${VERSION}/ant_${VERSION}_${OS}_${ARCH}.tar.gz" \
-  | sudo tar -xz -C /usr/local/bin ant
+TMP=$(mktemp -d)
+curl -fsSL -o "${TMP}/ant.tar.gz" "https://github.com/anthropics/anthropic-cli/releases/download/v${VERSION}/ant_${VERSION}_${OS}_${ARCH}.tar.gz"
+tar -tzf "${TMP}/ant.tar.gz"
+mkdir -p "${HOME}/.local/bin"
+tar -xzf "${TMP}/ant.tar.gz" -C "${HOME}/.local/bin" ant
 ```
 
 macOS: `brew install anthropics/tap/ant`. From source: `go install github.com/anthropics/anthropic-cli/v2/cmd/ant@latest` (Go 1.26.10 or later).
