@@ -23,7 +23,7 @@ export default {
 			headers: {
 				"Content-Type": "application/json;charset=UTF-8",
 				// Store the API token as a secret using the Workers dashboard or Wrangler:
-				// /workers/wrangler/commands/workers/#secret
+				// https://developers.cloudflare.com/workers/wrangler/commands/workers/#secret
 				Authorization: `Bearer ${env.API_TOKEN}`,
 			},
 		};

@@ -249,7 +249,7 @@ export const onRequest: PagesFunction = async () => {
 - Sentry provides official support for Cloudflare Workers and Pages; see https://docs.sentry.io/platforms/javascript/guides/cloudflare/. The Sentry plugin captures exceptions that occur below it in the execution chain.
 - Honeycomb: in the dataset settings enable **Automatically unpack nested JSON** and set **Maximum unpacking depth** to 5. The hard-coded API key variant shown on earlier revisions of the official page was removed; read the key from a secret.
 - The Honeycomb and Sentry "additional context" snippets reference `getEmailFromRequest`, which is a placeholder you must implement (the official Sentry snippet now destructures `request`).
-- Source: plugin pages under https://developers.cloudflare.com/pages/functions/plugins/ (honeycomb, sentry, google-chat, vercel-og re-fetched fetched 2026-12-10, cloudflare-docs 9849621)
+- Source: plugin pages under https://developers.cloudflare.com/pages/functions/plugins/ (honeycomb, sentry, google-chat, vercel-og re-fetched 2026-12-10, cloudflare-docs 9849621)
 - Google Chat: store the service account credentials as encrypted secrets in your Pages project rather than hardcoding them in source or storing them in KV (official recommendation).
 - The Static Forms plugin overrides `method` and `action` on forms with `data-static-form-name`.
 - Official Sentry also shows reading the DSN from KV via `context.env.KV.get("SENTRY_DSN")`.

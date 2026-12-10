@@ -188,7 +188,7 @@ export const onRequestPost: PagesFunction<Env>[] = [
 - The hCaptcha and Turnstile plugins expose a single route wherever mounted (for example `functions/register.ts` validates `/register`). Turnstile verifies the `cf-turnstile-response` POST parameter.
 - The official Stytch, hCaptcha and Turnstile examples now read secrets from `context.env` and tell you to store them as encrypted Pages secrets (earlier revisions embedded demo secrets and recommended KV). For local testing see Turnstile dummy secret keys (https://developers.cloudflare.com/turnstile/troubleshooting/testing/).
 - The Access `getIdentity` example uses the placeholder `jwt: "<YOUR_JWT_TOKEN>"`; use the request's real JWT (for example the `CF-Access-Jwt-Assertion` header).
-- Source: plugin pages under https://developers.cloudflare.com/pages/functions/plugins/ (cloudflare-access, hcaptcha, stytch, turnstile re-fetched fetched 2026-12-10, cloudflare-docs 9849621)
+- Source: plugin pages under https://developers.cloudflare.com/pages/functions/plugins/ (cloudflare-access, hcaptcha, stytch, turnstile re-fetched 2026-12-10, cloudflare-docs 9849621)
 
 ## Related
 
