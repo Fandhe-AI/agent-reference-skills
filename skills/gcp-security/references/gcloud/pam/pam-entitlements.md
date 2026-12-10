@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud pam entitlements create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder, also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud pam entitlements create - create a new Privileged Access Manager
@@ -27,12 +29,12 @@ DESCRIPTION
 
 EXAMPLES
     The following command creates a new entitlement with a name of
-    sample-entitlement, in a project named sample-project, in location global,
+    sample-entitlement, in a project named PROJECT_ID, in location global,
     and the entitlement configuration stored in a file named
     sample-entitlement.yaml:
 
         $ gcloud pam entitlements create sample-entitlement \
-            --project=sample-project --location=global \
+            --project=PROJECT_ID --location=global \
             --entitlement-file=sample-entitlement.yaml
 
     The following command creates a new entitlement with a name of
@@ -143,6 +145,8 @@ NOTES
 
 ### gcloud pam entitlements delete
 
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder, also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud pam entitlements delete - delete a Privileged Access Manager
@@ -163,11 +167,11 @@ DESCRIPTION
 
 EXAMPLES
     The following command deletes an entitlement with a name of
-    sample-entitlement, in a project named sample-project, and in location
+    sample-entitlement, in a project named PROJECT_ID, and in location
     global:
 
         $ gcloud pam entitlements delete sample-entitlement \
-            --project=sample-project --location=global
+            --project=PROJECT_ID --location=global
 
     The following command deletes an entitlement with a name of
     sample-entitlement, in a folder with ID FOLDER_ID, and in location global:
@@ -266,6 +270,8 @@ NOTES
 
 ### gcloud pam entitlements describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder, also in its description, for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud pam entitlements describe - show details of a Privileged Access
@@ -282,11 +288,11 @@ DESCRIPTION
 
 EXAMPLES
     The following command describes an entitlement with a name of
-    sample-entitlement, in a project named sample-project, and in location
+    sample-entitlement, in a project named PROJECT_ID, and in location
     global:
 
         $ gcloud pam entitlements describe sample-entitlement \
-            --project=sample-project --location=global
+            --project=PROJECT_ID --location=global
 
     The following command describes an entitlement with a name of
     sample-entitlement, in a folder with ID FOLDER_ID, and in location global:
@@ -380,6 +386,8 @@ NOTES
 
 ### gcloud pam entitlements export
 
+Adapted (not in the official docs): in this help text, the `export` example names the target project with the `PROJECT_ID` placeholder, also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud pam entitlements export - export a Privileged Access Manager
@@ -397,11 +405,11 @@ DESCRIPTION
 
 EXAMPLES
     The following command exports an entitlement with a name of
-    sample-entitlement, in a project named sample-project, and in location
+    sample-entitlement, in a project named PROJECT_ID, and in location
     global to a local YAML file named sample-entitlement.yaml:
 
         $ gcloud pam entitlements export sample-entitlement \
-            --project=sample-project --location=global \
+            --project=PROJECT_ID --location=global \
             --destination=sample-entitlement.yaml
 
     The following command exports an entitlement with a name of
@@ -790,6 +798,8 @@ NOTES
 
 ### gcloud pam entitlements update
 
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder, also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud pam entitlements update - update an existing Privileged Access
@@ -806,12 +816,12 @@ DESCRIPTION
 
 EXAMPLES
     The following command updates an entitlement with a name of
-    sample-entitlement, in a project named sample-project, in location global,
+    sample-entitlement, in a project named PROJECT_ID, in location global,
     and the new entitlement configuration stored in a file named
     sample-entitlement.yaml:
 
         $ gcloud pam entitlements update sample-entitlement \
-            --project=sample-project --location=global \
+            --project=PROJECT_ID --location=global \
             --entitlement-file=sample-entitlement.yaml
 
     The following command updates an entitlement with a name of
@@ -1118,10 +1128,59 @@ SYNOPSIS
         --entitlement-file=PATH_TO_FILE [--async] [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud pam entitlements create` | `ENTITLEMENT` | POSITIONAL ARGUMENTS | ID of the entitlement or fully qualified identifier for the entitlement. |
+| `gcloud pam entitlements create` | `--folder=FOLDER` | POSITIONAL ARGUMENTS | The name of the folder |
+| `gcloud pam entitlements create` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The resource location |
+| `gcloud pam entitlements create` | `--organization=ORGANIZATION` | POSITIONAL ARGUMENTS | The name of the organization |
+| `gcloud pam entitlements create` | `--entitlement-file=PATH_TO_FILE` | REQUIRED FLAGS | YAML file containing the configuration of the entitlement. |
+| `gcloud pam entitlements create` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud pam entitlements delete` | `ENTITLEMENT` | POSITIONAL ARGUMENTS | ID of the entitlement or fully qualified identifier for the entitlement. |
+| `gcloud pam entitlements delete` | `--folder=FOLDER` | POSITIONAL ARGUMENTS | The name of the folder |
+| `gcloud pam entitlements delete` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The resource location |
+| `gcloud pam entitlements delete` | `--organization=ORGANIZATION` | POSITIONAL ARGUMENTS | The name of the organization |
+| `gcloud pam entitlements delete` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud pam entitlements describe` | `ENTITLEMENT` | POSITIONAL ARGUMENTS | ID of the entitlement or fully qualified identifier for the entitlement. |
+| `gcloud pam entitlements describe` | `--folder=FOLDER` | POSITIONAL ARGUMENTS | The name of the folder |
+| `gcloud pam entitlements describe` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The resource location |
+| `gcloud pam entitlements describe` | `--organization=ORGANIZATION` | POSITIONAL ARGUMENTS | The name of the organization |
+| `gcloud pam entitlements export` | `ENTITLEMENT` | POSITIONAL ARGUMENTS | ID of the entitlement or fully qualified identifier for the entitlement. |
+| `gcloud pam entitlements export` | `--folder=FOLDER` | POSITIONAL ARGUMENTS | The name of the folder |
+| `gcloud pam entitlements export` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The resource location |
+| `gcloud pam entitlements export` | `--organization=ORGANIZATION` | POSITIONAL ARGUMENTS | The name of the organization |
+| `gcloud pam entitlements export` | `--destination=DESTINATION` | FLAGS | Path to a YAML file where the configuration will be exported. |
+| `gcloud pam entitlements list` | `--location=LOCATION` | REQUIRED FLAGS | ID of the location or fully qualified identifier for the location. |
+| `gcloud pam entitlements list` | `--folder=FOLDER` | REQUIRED FLAGS | The name of the folder |
+| `gcloud pam entitlements list` | `--organization=ORGANIZATION` | REQUIRED FLAGS | The name of the organization |
+| `gcloud pam entitlements list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud pam entitlements list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud pam entitlements list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud pam entitlements list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud pam entitlements search` | `--caller-access-type=CALLER_ACCESS_TYPE` | REQUIRED FLAGS | Search for entitlements based on whether you are a requester or approver. |
+| `gcloud pam entitlements search` | `--location=LOCATION` | REQUIRED FLAGS | ID of the location or fully qualified identifier for the location. |
+| `gcloud pam entitlements search` | `--folder=FOLDER` | REQUIRED FLAGS | The name of the folder |
+| `gcloud pam entitlements search` | `--organization=ORGANIZATION` | REQUIRED FLAGS | The name of the organization |
+| `gcloud pam entitlements search` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud pam entitlements search` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud pam entitlements search` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud pam entitlements search` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud pam entitlements update` | `ENTITLEMENT` | POSITIONAL ARGUMENTS | ID of the entitlement or fully qualified identifier for the entitlement. |
+| `gcloud pam entitlements update` | `--folder=FOLDER` | POSITIONAL ARGUMENTS | The name of the folder |
+| `gcloud pam entitlements update` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The resource location |
+| `gcloud pam entitlements update` | `--organization=ORGANIZATION` | POSITIONAL ARGUMENTS | The name of the organization |
+| `gcloud pam entitlements update` | `--entitlement-file=PATH_TO_FILE` | REQUIRED FLAGS | YAML file containing the new configuration of the entitlement. |
+| `gcloud pam entitlements update` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+
 ## Notes
 
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `export` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the project examples here use `--project=PROJECT_ID` (the folder and organization examples do not take `--project`, since the parent is one of project, folder or organization). Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/pam/entitlements (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
