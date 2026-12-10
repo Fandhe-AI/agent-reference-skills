@@ -65,3 +65,8 @@ Biome 内部の予期しないエラー。遭遇したら GitHub issue で報告
 - グループ化メッセージ
 - コード差分表示
 - コードフレーム表示
+
+## Notes
+
+- 2.6 の公式ページで、verbose 診断（既定では非表示）の表示は `--verbose` オプションで行う旨に CLI リファレンスへのリンクが付いた。そのほかの変更は誤字修正のみ
+- Source: https://biomejs.dev/reference/diagnostics/ (website commit 7e55b3de, 2.6.10, 取得 2026-12-10)

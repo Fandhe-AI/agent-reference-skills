@@ -1,6 +1,6 @@
 # Language server
 
-Biome provides first-class support for the Language Server Protocol (LSP).
+Biome provides first-class support for the Language Server Protocol (LSP). This page lists the methods and settings of the Biome language server and the three ways to integrate Biome in an editor extension (LSP proxy, standard input, CLI connected to a daemon).
 
 ## Signature / Usage
 
@@ -85,7 +85,7 @@ It's the editor's responsibility to locate and resolve the path of the binary. T
 - `@biomejs/cli-win32-arm64`
 - `@biomejs/cli-win32-x64`
 
-The binary name is `biome` or `biome.exe`, found in the root directory of the package.
+The binary name is `biome` or `biome.exe`, found in the root directory of the package, for example `@biomejs/cli-darwin-arm64/biome` or `@biomejs/cli-win32-x64/biome.exe`. (The 2.6.2 CHANGELOG adds `@biomejs/cli-android-arm64` / `@biomejs/cli-android-x64` for Termux; the official page's list does not include them.)
 
 ### Use the daemon with the binary
 
@@ -93,7 +93,7 @@ Start a daemon with `biome start`, then add `--use-server` to every command (see
 
 ## Language Server logs
 
-The daemon saves logs in a folder called `biome-logs`:
+(The official page moved this section to the Troubleshooting guide, "Find the daemon logs": `guides/investigate-slowness.md`.) The daemon saves logs in a folder called `biome-logs`:
 
 - Linux: `~/.cache/biome`
 - Windows: `C:\Users\<UserName>\AppData\Local\biomejs\biome\cache`
@@ -108,7 +108,7 @@ biome explain daemon-logs
 ## Notes
 
 - If you use the daemon, you're responsible for restarting/killing the process with `biome stop`, to avoid ghost processes.
-- Source: https://biomejs.dev/reference/language-server/ (biomejs/website commit 49293f2)
+- Source: https://biomejs.dev/reference/language-server/ (website commit 7e55b3de, 2.6.10, fetched 2026-12-10). 2.6 only reworded the page (the daemon-logs section moved to the Troubleshooting guide); methods and settings are unchanged
 
 ## Related
 

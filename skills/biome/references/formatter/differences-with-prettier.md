@@ -1,8 +1,8 @@
 # Prettier との違い
 
-Source: https://biomejs.dev/formatter/differences-with-prettier
+Source: https://biomejs.dev/introduction/comparison-with-other-tools/#formatting-differences
 
-Biome と Prettier の意図的な差異。
+Biome と Prettier の意図的な差異（2.6 の公式サイトでは `/introduction/comparison-with-other-tools#formatting-differences` に統合された）。
 
 ## 1. オブジェクトプロパティのクォート削除
 
@@ -19,7 +19,12 @@ Prettier はオブジェクトプロパティの計算キーで `[(x = 0)]` と�
 
 ## 4. Non-null アサーション付きオプショナルチェーン
 
-TypeScript の `(a.?.b)!` と `a.?.b!` — Prettier は括弧の有無を保持。Biome は統一。
+TypeScript の `(a?.b)!` / `(a?.b!)` / `a?.b!` はすべて同じ意味。Prettier は括弧を保持して `!` を括弧の外に移す。Biome は括弧を外して 3 つとも同じ書き方にする。
+
+```ts
+(a?.b)! // Prettier
+a?.b! // Biome
+```
 
 ## 5. 無効な構文の扱い
 
@@ -54,6 +59,8 @@ interface の型パラメータへの不正な `const` 修飾子を Prettier は
 ### トップレベル return
 トップレベルの `return` を Prettier は整形し、Biome は構文エラー。
 
-## 6. TypeScript/Babel パーサー間の矛盾
+## Notes
 
-Prettier はパーサー選択で出力が異なることがある。Biome は独自パーサーで統一出力。
+- 旧ページの「6. TypeScript/Babel パーサー間の矛盾」（Prettier はパーサー選択で出力が異なる）は 2.6 の公式ページには無い。公式の構文エラーの例は、重複修飾子の `private public a = 1`（Prettier は `private a = 1` に整形）と、optional chain への代入 `(a?.b) = c`（Biome は逐語出力）
+- 公式は構文エラーを含むコードについて「Biome はそのまま残す。Prettier は有効なコードとして整形し、一部を黙って落とすことがある」と説明する。エラーを直せば通常どおり整形される
+- Source: https://biomejs.dev/introduction/comparison-with-other-tools/#formatting-differences (website commit 7e55b3de, 2.6.10, 取得 2026-12-10)

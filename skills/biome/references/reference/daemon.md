@@ -84,7 +84,7 @@ interface ScanProjectParams {
 	scanKind: ScanKind;
 	verbose?: boolean;
 	/**
-	 * Whether the watcher should watch this path. Does nothing if the watcher is already watching this path.
+	 * Whether the scan should watch every folder it traverses. Referenced-files scans watch only folders containing indexed dependencies.
 	 */
 	watch: boolean;
 }
@@ -157,7 +157,8 @@ interface RenameParams {
 - Most methods require the `projectKey` returned by `biome/open_project`.
 - `ScanProjectResult` returns `configurationFiles: string[]`, `diagnostics: Diagnostic[]`, and `duration: Duration`. `CheckFileSizeResult` returns `fileSize` and `limit`.
 - See the official page for the full params/returns interfaces (`update_settings`, `pull_actions`, `process_file`, `search_pattern`, etc. are omitted here).
-- Source: https://biomejs.dev/reference/daemon/ (biomejs/website commit c5cb3eb4, release 2.5.15)
+- 2.6 changes to the official interfaces: `SupportsFeatureParams.ignoreKind` and `PathIsIgnoredParams.ignoreKind` (`IgnoreKind`, "whether the ignore checks also cover the directories that contain the file / path") are now required fields (previously `PathIsIgnoredParams.ignoreKind` was optional and `SupportsFeatureParams` had no such field); `ScanProjectParams.watch` is redefined as shown above. Neither interface is expanded in the key types above (see the official page)
+- Source: https://biomejs.dev/reference/daemon/ (website commit 7e55b3de, 2.6.10, fetched 2026-12-10)
 
 ## Related
 

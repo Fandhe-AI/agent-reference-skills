@@ -4,8 +4,7 @@ Source: https://biomejs.dev/guides/upgrade-to-biome-v2
 
 ## アップグレード手順
 
-1. パッケージを更新する
-2. `biome migrate --write` を実行して設定を自動移行する
+手順は `upgrade-biome.md` の「Upgrade via CLI」に従う（パッケージを更新し、`biome migrate --write` で設定を移行し、出力を確認する）。`migrate` は下記の破壊的変更の大半を緩和するが、手動対応が要るものもある。
 
 ## 破壊的変更
 
@@ -52,5 +51,6 @@ package.json は常に複数行でフォーマットされるようになった�
 
 ## Notes
 
-- 公式の `/guides/upgrade-to-biome-v2` ページは `/installation/upgrade-to-biome-v2` へ移動した（内容は同一）
-- 原文では `--config-path` の削除は `biome lsp-proxy` と `biome start` コマンドに対するもの。2.5.15 の CLI リファレンスでは `--config-path=<PATH>`（`BIOME_CONFIG_PATH`）が引き続きグローバルフラグとして記載されている
+- 公式の `/guides/upgrade-to-biome-v2` ページは `/installation/upgrade-to-biome-v2` へ移動した。2.6 では冒頭の手順（`2.0.6` を入れる手順）を削除して `/installation/upgrade-biome#upgrade-via-cli` への案内に置き換えた。破壊的変更の一覧は変わらない
+- 原文では `--config-path` の削除は `biome lsp-proxy` と `biome start` コマンドに対するもの。2.6.10 の CLI リファレンスでは `--config-path=<PATH>`（`BIOME_CONFIG_PATH`）が引き続きグローバルフラグとして記載されている
+- Source: https://biomejs.dev/installation/upgrade-to-biome-v2/ (website commit 7e55b3de, 2.6.10, 取得 2026-12-10)

@@ -11,6 +11,9 @@ biome migrate eslint --write --include-inspired
 
 # Migrate Prettier config (.prettierrc, prettier.config.js, etc.)
 biome migrate prettier --write
+
+# Migrate Stylelint config (JSON or JavaScript only)
+biome migrate stylelint --write
 ```
 
 Enable VCS integration first so Biome respects `.gitignore` during migration:
@@ -33,6 +36,7 @@ npm uninstall eslint prettier eslint-config-* @typescript-eslint/*
 
 ## Notes
 
+- Prettier skips `.gitignore` files by default, but Biome does so only with VCS integration; ESLint and Stylelint use their own ignore files (`.eslintignore` / `.stylelintignore`), which the migrate commands port
 - Both legacy (`.eslintrc.*`) and flat (`eslint.config.*`) ESLint formats are supported
 - Biome defaults differ from Prettier: tab indent vs. space, double quotes vs. configurable
 - JSON5, TOML, and YAML Prettier config formats are not supported — convert to JSON first

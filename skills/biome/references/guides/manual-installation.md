@@ -2,7 +2,7 @@
 
 Source: https://biomejs.dev/installation/install-biome
 
-Biome は npm パッケージと standalone 実行ファイルで配布される。プロジェクトに package manager があるならそれでインストールし、Node.js を使わない場合（または Biome のためだけに `package.json` が必要になる場合）は standalone を使う。
+Biome は npm パッケージと standalone 実行ファイルで配布される。プロジェクトに package manager があるならそれでインストールし、Node.js を使わない場合（または Biome のためだけに `package.json` が必要になる場合）は standalone（インストールスクリプトを含む）を使う。パッケージマネージャーでインストールした場合は package manager 経由で実行し、インストールスクリプトの場合は `biome` を直接実行する。
 
 ## Package manager
 
@@ -28,8 +28,39 @@ Node.js 不要。インストール後は `biome` として直接実行する。
 | macOS        | `darwin-arm64` (Apple silicon) | `darwin-x64`     |
 | Linux        | `linux-arm64`                  | `linux-x64`      |
 | Linux (musl) | `linux-arm64-musl`             | `linux-x64-musl` |
+| Android (Termux) | `android-arm64`            | `android-x64`    |
 
 WSL 内では Linux 版を使う。
+
+### Install script
+
+最新の stable バイナリをダウンロードして `PATH` に追加する。インストール先は macOS / Linux が `${XDG_BIN_HOME:-$HOME/.local/bin}`、Windows が `%LOCALAPPDATA%\Biome\bin`。インストール後に `biome` を実行するにはシェルの再起動が必要な場合がある。
+
+公式のワンライナーは bash 用が `curl -fsSL https://biomejs.dev/install | bash`、PowerShell 用が `irm https://biomejs.dev/install.ps1 | iex`。ここでは download → inspect → run の 3 段に分ける。
+
+Adapted (not in the official docs): パイプ実行を、スクリプトを保存・内容確認してから実行する 3 段に分けた。
+
+```bash
+curl -fsSL https://biomejs.dev/install -o biome-install.sh
+less biome-install.sh
+bash biome-install.sh
+```
+
+Adapted (not in the official docs): PowerShell 版も同様に保存・内容確認してから実行する 3 段に分けた。
+
+```powershell
+irm https://biomejs.dev/install.ps1 -OutFile biome-install.ps1
+Get-Content biome-install.ps1
+./biome-install.ps1
+```
+
+特定の版を入れる場合、bash は `bash biome-install.sh --version <version>`（公式は `curl ... | bash -s -- --version <version>`）、PowerShell は環境変数 `BIOME_VERSION` を設定してからスクリプトを実行する（公式は `$env:BIOME_VERSION = "<version>"` の後に `irm ... | iex`）。
+
+| 目的 | bash | PowerShell |
+| --- | --- | --- |
+| インストール先の変更 | 環境変数 `BIOME_INSTALL_DIR` | 環境変数 `BIOME_INSTALL_DIR` |
+| シェル設定・`PATH` を変更しない | `--no-modify-path` | `-NoModifyPath` |
+| インストール済みの版を再インストール | `--force` | `-Force` |
 
 ### Homebrew（macOS / Linux）
 
@@ -53,7 +84,7 @@ pacman -S biome
 
 ### Docker
 
-公式イメージは `amd64` / `arm64`。タグはメジャー・マイナー・パッチごとに存在: `ghcr.io/biomejs/biome:{major}` / `:{major}.{minor}` / `:{major}.{minor}.{patch}`。作業ディレクトリは `/code`。
+公式イメージは `amd64`（`x64`）/ `arm64`。タグはメジャー・マイナー・パッチごとに存在: `ghcr.io/biomejs/biome:{major}` / `:{major}.{minor}` / `:{major}.{minor}.{patch}`。作業ディレクトリは `/code`。
 
 ```bash
 docker run -v "$(pwd)":/code ghcr.io/biomejs/biome check
@@ -66,7 +97,7 @@ GitHub の [latest release](https://github.com/biomejs/biome/releases) からプ
 
 ```bash
 # macOS (Apple silicon)
-curl -L https://github.com/biomejs/biome/releases/download/@biomejs/biome@2.5.15/biome-darwin-arm64 -o biome
+curl -L https://github.com/biomejs/biome/releases/download/@biomejs/biome@2.6.10/biome-darwin-arm64 -o biome
 chmod +x biome
 ```
 
@@ -74,17 +105,11 @@ chmod +x biome
 
 ## Upgrade Biome
 
-- package manager でインストールした場合: 同じ package manager で最新版を、版を固定して入れる
-
-```bash
-npm i -D -E @biomejs/biome@latest
-```
-
-- standalone の場合: `biome upgrade`（Homebrew か単体バイナリかを自動検出）。検出が誤る場合は環境変数 `BIOME_DISTRIBUTION`（`npm` / `homebrew` / `standalone`）を設定
-- Winget / pacman でインストールした場合は、そのツールで更新する
-- メジャーアップグレード後は `biome migrate` で必要な設定変更を確認し、`biome migrate --write` で適用
+アップグレード手順（package manager / `biome upgrade` / `biome migrate --write`）、`BIOME_DISTRIBUTION`、メジャーごとのガイド、バージョニング方針は `upgrade-biome.md` を参照（公式は 2.6 で独立ページ `/installation/upgrade-biome` に分離した）。
 
 ## Notes
 
 - 公式の `/guides/manual-installation` は `/installation/install-biome` へリダイレクトされる
+- Source: https://biomejs.dev/installation/install-biome/ (website commit 7e55b3de, 2.6.10, 取得 2026-12-10)
+- 2.6.10 の release URL `https://github.com/biomejs/biome/releases/download/@biomejs/biome@2.6.10/biome-darwin-arm64` は HTTP 200 を確認済み。公式ページのコード例は版を実行時に埋め込む
 - パスに空白を含む場合に備えて `$(pwd)` をクォートする（`"$(pwd)"`）

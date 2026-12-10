@@ -1,12 +1,12 @@
 # Configuration
 
-`biome.json` / `biome.jsonc` の全オプション（Biome 2.5.15 のスキーマに準拠）。
+`biome.json` / `biome.jsonc` の全オプション（Biome 2.6.10 のスキーマに準拠）。
 
 ## Signature / Usage
 
 ```json
 {
-  "$schema": "https://biomejs.dev/schemas/2.5.15/schema.json",
+  "$schema": "https://biomejs.dev/schemas/2.6.10/schema.json",
   "files": { "includes": ["src/**"] },
   "formatter": { "enabled": true },
   "linter": { "enabled": true, "rules": { "preset": "recommended" } }
@@ -17,7 +17,7 @@
 
 | プロパティ | 説明 |
 |-----------|------|
-| `$schema` | JSON スキーマのパス。ローカル: `./node_modules/@biomejs/biome/configuration_schema.json`（インストール済みバージョンと常に一致）。オンライン: `https://biomejs.dev/schemas/2.5.15/schema.json`（使用中のバージョンに合わせる。不一致の場合 Biome が警告する） |
+| `$schema` | JSON スキーマのパス。ローカル: `./node_modules/@biomejs/biome/configuration_schema.json`（インストール済みバージョンと常に一致）。オンライン: `https://biomejs.dev/schemas/2.6.10/schema.json`（使用中のバージョンに合わせる。不一致の場合 Biome が警告する） |
 | `extends` | 他の設定ファイルへのパスの配列。モノレポでは `"//"` がルート設定を指す |
 | `root` | ルート設定かどうか（既定: true）。ネストした設定では false にする |
 | `files` | 処理対象ファイルの範囲 |
@@ -32,13 +32,17 @@
 | `html` | HTML の設定 |
 | `overrides` | ファイルパターンごとの上書き |
 | `grit` | GritQL（.grit）ファイルのフォーマッター / リンター / アシスト設定 |
-| `plugins` | GritQL プラグインの配列。各要素は文字列パスまたは `{ "path": string, "includes"?: string[] }` |
+| `plugins` | GritQL / JavaScript プラグインの配列。各要素は文字列パスまたは `{ "path": string, "includes"?: string[], "resolutionKind"?: "project" \| "config" }` |
+| `markdown` | Markdown の設定（`parser` / `formatter` / `linter` / `analyzeEmbeds`） |
+| `yaml` | YAML の設定（`formatter` / `linter`） |
+| `tailwind` | Tailwind ルールがクラスを探す場所と CSS 設定ファイル（`attributes` / `mergeFunctions` / `variantFunctions` / `stylesheet`） |
 
 ### plugins の要素
 
 | オプション | 説明 |
 |-----------|------|
-| `plugins.<ITEM>.path` | プラグインの `.grit` ファイル、または `biome-manifest.jsonc` を含むディレクトリ |
+| `plugins.<ITEM>.path` | GritQL プラグイン（`.grit`）、JavaScript プラグイン（`.js` / `.ts`）、`biome-manifest.json(c)` を含むディレクトリ、またはインストール済みパッケージ名（`<PACKAGE_NAME>/<RULE_NAME>`、`<PACKAGE_NAME>/presets/<PRESET_NAME>`） |
+| `plugins.<ITEM>.resolutionKind` | `"project"`（既定）: 相対 `path` を、設定ファイルのあるディレクトリ（共有設定では extends 元の設定のディレクトリ）から解決。`"config"`: プラグインを宣言した設定ファイルのディレクトリから解決。`includes` の解決は変わらない |
 | `plugins.<ITEM>.includes` | プラグインを実行するファイルの glob（`!` で除外）。省略時はリント対象の全ファイル。`[]` はファイルなし |
 
 ## files セクション
@@ -101,7 +105,6 @@
 | オプション | 既定値 | 説明 |
 |-----------|-----------|------|
 | `unsafeParameterDecoratorsEnabled` | false | パラメータデコレーター |
-| `gritMetavariables` | false | JS/TS 構文内の Grit メタ変数をパースする |
 | `jsxEverywhere` | true | .js ファイルでの JSX を許可 |
 
 ### フォーマッター
@@ -146,6 +149,43 @@
 - `html.formatter.indentScriptAndStyle`（既定 false）: `<script>` / `<style>` の内容を 1 段インデントする
 - `html.formatter.selfCloseVoidElements`（`"never"`（既定）/ `"always"`）: void 要素に `/` を付けるか
 
+## markdown セクション
+
+| オプション | 既定値 | 説明 |
+|-----------|-----------|------|
+| `markdown.parser.frontmatter` | false | 先頭 `---` の frontmatter をパース（YAML としてフォーマット / リント） |
+| `markdown.parser.gfm` | true | GitHub Flavored Markdown（タスクリスト・取り消し線・表） |
+| `markdown.parser.cjkFriendlyEmphasis` | false | CJK 文字に隣接する強調記号を CommonMark CJK-friendly 修正に従って認識。レンダラーが非対応なら有効にしない |
+| `markdown.formatter.enabled` | true | フォーマッターの有効化 |
+| `markdown.formatter.formatEmbeds` | true | フェンスコード・frontmatter・HTML ブロックを各言語のフォーマッターで整形 |
+| `markdown.formatter.indentStyle` / `indentWidth` / `lineEnding` / `lineWidth` | tab / 2 / lf / 80 | 共通フォーマッター設定（indentWidth は 0〜24、lineWidth は 1〜320） |
+| `markdown.formatter.proseWrap` | preserve | `"preserve"` / `"always"` / `"never"`（段落の折り返し） |
+| `markdown.formatter.trailingNewline` | true | ファイル末尾の改行 |
+| `markdown.linter.enabled` | true | リンターの有効化 |
+| `markdown.analyzeEmbeds` | false | フェンスコード等の中身にその言語のリンター・アシストを実行 |
+
+## yaml セクション
+
+| オプション | 既定値 | 説明 |
+|-----------|-----------|------|
+| `yaml.formatter.enabled` | true | フォーマッターの有効化 |
+| `yaml.formatter.indentWidth` / `lineEnding` / `lineWidth` | 2 / lf / 80 | 共通フォーマッター設定 |
+| `yaml.formatter.quoteStyle` | double | `"single"` / `"double"`（エスケープを減らせる場合は逆の引用符も使う） |
+| `yaml.formatter.bracketSpacing` | true | 単一行構造の波括弧内スペース |
+| `yaml.formatter.trailingNewline` | true | ファイル末尾の改行 |
+| `yaml.linter.enabled` | true | リンターの有効化 |
+
+## tailwind セクション
+
+| オプション | 既定値 | 説明 |
+|-----------|-----------|------|
+| `tailwind.attributes` | `["class", "className"]` | Tailwind クラスを含む属性名（HTML では大文字小文字を区別しない） |
+| `tailwind.mergeFunctions` | `["clsx", "tw", "twMerge", "twJoin", "cn", "cc", "cnb", "ctl"]` | クラスを結合する関数名（プロパティ・タグ付きテンプレートも対象: `tw.div`...``） |
+| `tailwind.variantFunctions` | `["cva", "tv"]` | オブジェクトでスタイルを記述する関数名（`base` / `class` / `className` / `variants` / `slots` / `compoundVariants` / `compoundSlots` を検査） |
+| `tailwind.stylesheet` | — | Tailwind 設定を定義する CSS ファイル。`@theme` / `@utility` / `@custom-variant` を `@import` 先のローカルファイルも含め読む。設定すると `css.parser.tailwindDirectives` が（明示指定が無ければ）有効になる |
+
+3 つのリスト型オプションは既定値を置き換える（既定の名前を残すなら併記する）。
+
 ## grit セクション
 
 GritQL（.grit）ファイルの設定:
@@ -179,7 +219,7 @@ GritQL（.grit）ファイルの設定:
 }
 ```
 
-パターンの順序が重要。最初にマッチしたパターンが適用される。
+パターンの順序が重要。複数の override が同じ単一値の設定を指す場合は、最後に一致した override が優先される（2.6.10 時点の公式ページ。旧記述の「最初にマッチ」は誤り）。
 
 ## glob パターン
 
@@ -187,15 +227,20 @@ GritQL（.grit）ファイルの設定:
 |---------|------|
 | `*` | 1 つのフォルダー内の全ファイル |
 | `**` | 再帰的に全ファイル |
-| `[...]` | 文字クラス |
 | `!pattern` | 除外 |
-| `!!pattern` | 強制無視（スキャナーにも無視される） |
+| `!!pattern` | 強制無視（スキャナーにも無視される。`files.includes` のみ。他の `includes` では通常の `!` 扱い） |
+| `{a,b}` | いずれかに一致 |
+
+文字クラス `[abc]` / `[0-9]`、`?` ワイルドカード、入れ子の `{{a,b},c}`、連続する `**/**` は非対応（`**` はパスセグメント全体を占める）。パターンは順に評価され、最後に一致したものが勝つ。CLI 引数は Biome がグロブとして解釈せず、シェル展開に依存する。
 
 ## Notes
 
 - 公式ページは 2026-10 に手書きのリファレンスへ再構成された（website #4508）。`<ITEM>` は配列の要素、`[group]` / `[rule]` / `[action]` は名前のプレースホルダー
-- `grit.formatter.quoteStyle` は 2.5.15 のスキーマに存在しないため、ここから削除した
-- ドキュメント HEAD で異なる設定は、2.5.15 のスキーマとリリース版ページに従って記録している
+- `grit.formatter.quoteStyle` は `@biomejs/biome@2.6.10` のスキーマに存在しない
+- 2.6.10 のスキーマ（`configuration_schema.json`）と照合済み: トップレベルに `markdown` / `yaml` / `tailwind`、`plugins[].resolutionKind`、`overrides[]` に `markdown` / `yaml` がある
+- `javascript.parser.gritMetavariables`: 旧版の本ページにあったが、2.6.10 のスキーマの `javascript.parser` は `jsxEverywhere` / `unsafeParameterDecoratorsEnabled` のみで、公式ページからも削除された
+- 公式ページの `### formatter.bracketSpacing` 見出しが YAML 節（`yaml.formatter.quoteStyle` と `trailingNewline` の間）に混入している。スキーマの `yaml.formatter.bracketSpacing` を指すものとして扱った
+- Source: https://biomejs.dev/reference/configuration/ (biomejs/website commit `7e55b3de`, 取得 2026-12-10)
 
 ## Related
 

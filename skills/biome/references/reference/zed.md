@@ -1,5 +1,7 @@
 # Zed
 
+公式 Zed 拡張（`biomejs/biome-zed`）がどのように Biome を見つけるかと全設定。インストール・フォーマッタ設定・保存時の修正は `guides/editors.md`（公式は 2.6 でこれらを `/configuration/editors#zed` に移した）。
+
 ## インストール
 
 Zed >= v0.131.0 が必要。
@@ -15,9 +17,9 @@ Zed >= v0.131.0 が必要。
 
 | 設定 | デフォルト | 説明 |
 |------|-----------|------|
-| `config_path` | — | 設定ファイルのパス（旧記載の `configuration_path` は誤り） |
+| `config_path` | null | カスタム設定ファイルのパス。未指定なら既定の設定ファイルを使う（旧記載の `configuration_path` は誤り） |
 | `require_config_file` | false | プロジェクトに設定ファイルがある場合のみ Biome を有効化 |
-| `inline_config` | — | インライン設定。ディスク上の biome.json より優先 |
+| `inline_config` | null | インライン設定。ディスク上の biome.json より優先（例: `{ "linter": { "rules": { "suspicious": { "noConsole": "off" } } } }` でローカル開発中だけ `noConsole` を off） |
 | `goto_definition` | false | Go-to definition 機能を有効化 |
 
 ```json
@@ -71,3 +73,5 @@ unsafe fix を保存時に適用したい場合は、そのルールの code fix
 ## Notes
 
 - トップレベルの `language_servers` / `formatter` / `code_actions_on_format` に biome をグローバル指定するのは非推奨（Biome 非対応の Rust・Python 等が壊れる）。以前のドキュメントはグローバル設定を推奨していたが、言語別の明示設定へ切り替えること
+- 公式は `lsp.biome.settings` をプロジェクト設定（`.zed/settings.json`）またはユーザー設定（`~/.config/zed/settings.json`、全プロジェクトに既定で適用）に書けるとする。`require_config_file: true` は `biome.json` がプロジェクトにある場合のみ Biome を有効化する
+- Source: https://biomejs.dev/reference/zed/ (website commit 7e55b3de, 2.6.10, 取得 2026-12-10)

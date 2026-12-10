@@ -2,11 +2,11 @@
 
 Source: https://biomejs.dev/installation/quick-start
 
-`package.json` と、npm / pnpm / Yarn / Bun / Deno 等のパッケージマネージャーを持つプロジェクトで、3 ステップで最初の `biome check` まで進む。Node.js を使わない場合や全インストール方法は `manual-installation.md` を参照。
+npm / pnpm / Yarn / Bun / Deno 等のパッケージマネージャー、または Node.js 不要の standalone インストーラーで Biome を入れ、3 ステップで最初の `biome check` まで進む。全インストール方法は `manual-installation.md` を参照。
 
 ## 1. インストール
 
-Biome はプロジェクトの開発依存としてインストールする。`-E` フラグでバージョンを固定することを推奨（全コントリビューターと CI が同じ版を使うため）。
+Biome はプロジェクトの開発依存としてインストールする。パッケージマネージャー使用時は `-E` フラグでバージョンを固定することを推奨（全コントリビューターと CI が同じ版を使うため）。
 
 ```bash
 # npm
@@ -25,6 +25,8 @@ bun add -D -E @biomejs/biome
 deno add -D npm:@biomejs/biome
 ```
 
+Node.js を使わない場合は standalone インストーラー（macOS / Linux は bash、Windows は PowerShell）を使う。公式のワンライナーは `curl -fsSL https://biomejs.dev/install | bash` / `irm https://biomejs.dev/install.ps1 | iex`。手順は `manual-installation.md` の「Install script」を参照。
+
 ## 2. 設定ファイルの作成
 
 設定ファイルなしでも動作するが、`biome.json` でチームとエディタに設定を共有できる:
@@ -37,7 +39,7 @@ npx @biomejs/biome init
 
 ```json
 {
-  "$schema": "https://biomejs.dev/schemas/2.5.15/schema.json",
+  "$schema": "https://biomejs.dev/schemas/2.6.10/schema.json",
   "vcs": { "enabled": false, "clientKind": "git", "useIgnoreFile": false },
   "files": { "ignoreUnknown": false },
   "formatter": { "enabled": true, "indentStyle": "tab" },
@@ -74,11 +76,14 @@ biome ci
 
 ## Next steps
 
+- README にバッジを付けて Biome 利用を示す → `recipes/badges.md`
 - エディタ設定 → `reference/vscode.md` / `reference/zed.md`
 - 設定の変更 → `configure-biome.md`
-- VCS 連携 → `integrate-in-vcs.md`
+- VCS 連携（`.gitignore` の再利用、変更ファイルのみのチェック、コミット前の実行）→ `integrate-in-vcs.md`
 - CI → `recipes/continuous-integration.md`
 
 ## Notes
 
 - 公式の `/guides/getting-started` は `/installation/quick-start` へリダイレクトされる
+- `biome init` の出力（`$schema` は 2.6.10）は 2.6.10 の CLI を実行して確認済み。実行後の案内文は 2.6.10 でも旧 URL `https://biomejs.dev/guides/getting-started/` を表示する
+- Source: https://biomejs.dev/installation/quick-start/ (website commit 7e55b3de, 2.6.10, 取得 2026-12-10)

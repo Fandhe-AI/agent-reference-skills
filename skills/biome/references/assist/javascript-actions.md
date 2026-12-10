@@ -1,6 +1,24 @@
 # JavaScript/TypeScript アクション
 
-## source カテゴリ
+## Signature / Usage
+
+`assist.actions.source` で有効化する。公式アクションページの "How to configure" から:
+
+```json title="biome.json"
+{
+	"assist": {
+		"actions": {
+			"source": {
+				"useSortedKeys": "on"
+			}
+		}
+	}
+}
+```
+
+## Options / Props
+
+### source カテゴリ
 
 | アクション | 推奨 | 説明 |
 |-----------|------|------|
@@ -11,7 +29,7 @@
 | useSortedKeys | — | JS オブジェクトのプロパティを自然順でソート |
 | noDuplicateClasses | — | 重複する CSS クラスを削除 |
 
-## IDE コードアクション名
+### IDE コードアクション名
 
 | アクション | コードアクション |
 |-----------|----------------|
@@ -43,3 +61,15 @@
   }
 }
 ```
+
+### 2.6.10 での確認
+
+- Source: https://biomejs.dev/assist/actions/ (biomejs/website commit 7e55b3de, Biome 2.6.10, 取得 2026-12-10)。旧 URL（`/assist/javascript/actions/`）は新サイトでは単一ページ `/assist/actions/` に統合された
+- 2.6.10 の一覧の JavaScript 節は `noDuplicateClasses` / `organizeImports` / `useSortedAttributes` / `useSortedEnumMembers` / `useSortedInterfaceMembers` / `useSortedKeys` の 6 件で、上の表と一致（推奨は `organizeImports` のみ）。`biome explain` で Fix は全て safe、既定 severity は information、`organizeImports` は available since 1.0.0 を確認
+- `useSortedProperties` は CSS 向けのアクションで JavaScript 節には無い（[css-actions.md](./css-actions.md)）
+
+## Related
+
+- [javascript-sources.md](./javascript-sources.md)
+- [css-actions.md](./css-actions.md)
+- [graphql-actions.md](./graphql-actions.md)
