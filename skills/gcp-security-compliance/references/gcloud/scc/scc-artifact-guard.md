@@ -35,7 +35,7 @@ EXAMPLES
     To create a connector named my-connector in projects/123/locations/global:
 
         $ gcloud alpha scc artifact-guard connectors create my-connector \
-            --location=global --project=123 \
+            --location=global --project=PROJECT_ID \
             --pipeline-type=google-cloud-build
 ```
 
