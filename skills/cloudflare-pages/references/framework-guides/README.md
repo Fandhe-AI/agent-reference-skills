@@ -4,19 +4,19 @@
 |------|-------------|------|
 | Overview | Build command, output directory and C3 flags for every Pages framework guide | [overview.md](./overview.md) |
 | Next.js | Static export on Pages; full-stack Next.js goes to Workers | [nextjs.md](./nextjs.md) |
-| Nuxt | C3, `nitro-cloudflare-dev`, bindings via `context.cloudflare.env` | [nuxt.md](./nuxt.md) |
-| SvelteKit | `adapter-cloudflare`, `.svelte-kit/cloudflare`, `platform.env` | [sveltekit.md](./sveltekit.md) |
-| Astro | `@astrojs/cloudflare`, `platformProxy`, `locals.runtime.env` | [astro.md](./astro.md) |
-| React, Preact, Remix | SPA builds and the Remix to React Router redirect | [react-preact-remix.md](./react-preact-remix.md) |
-| Qwik | Qwik City on Pages, `routeLoader$` bindings | [qwik.md](./qwik.md) |
-| SolidStart | `cloudflare-pages` preset | [solid-start.md](./solid-start.md) |
-| Angular and Analog | `dist/cloudflare` output, Analog Workers redirect | [angular.md](./angular.md) |
-| Vue and Gridsome | Vue SPA and Gridsome settings | [vue.md](./vue.md) |
-| Hono | C3 Hono project for Pages | [hono.md](./hono.md) |
+| Nuxt | Pointer to the Nuxt Workers guide | [nuxt.md](./nuxt.md) |
+| SvelteKit | Pointer to the SvelteKit Workers guide | [sveltekit.md](./sveltekit.md) |
+| Astro | Pointer to the Astro Workers guide | [astro.md](./astro.md) |
+| React, Preact, Remix | Preact SPA build; React and Remix pointers to Workers guides | [react-preact-remix.md](./react-preact-remix.md) |
+| Qwik | Pointer to the Qwik Workers guide | [qwik.md](./qwik.md) |
+| SolidStart | Pointer to the SolidStart Workers guide | [solid-start.md](./solid-start.md) |
+| Angular and Analog | Pointers to the Angular and Analog Workers guides | [angular.md](./angular.md) |
+| Vue | Pointer to the Vue Workers guide | [vue.md](./vue.md) |
+| Hono | Pointer to the Hono Workers guides | [hono.md](./hono.md) |
 | Hugo and Zola | Binary generators, `HUGO_VERSION`, `ZOLA_VERSION`, base URL | [hugo-zola.md](./hugo-zola.md) |
-| Jekyll | `RUBY_VERSION`, Gemfile, `_site` | [jekyll.md](./jekyll.md) |
-| Sphinx, MkDocs, Pelican | Python generators with `PYTHON_VERSION` | [python-generators.md](./python-generators.md) |
-| Hexo, Eleventy, Gatsby, Elder.js, Brunch, Ember | Node-based generators | [node-static-generators.md](./node-static-generators.md) |
-| Docusaurus and VitePress | Documentation-site generators | [docs-site-generators.md](./docs-site-generators.md) |
+| Jekyll | `RUBY_VERSION` override, Gemfile, `_site` | [jekyll.md](./jekyll.md) |
+| Sphinx, MkDocs, Pelican | Python generators with `requirements.txt` | [python-generators.md](./python-generators.md) |
+| Hexo, Eleventy, Gatsby, Ember | Node-based generators; Gatsby pointer to Workers | [node-static-generators.md](./node-static-generators.md) |
+| Docusaurus and VitePress | VitePress setup; Docusaurus pointer to Workers | [docs-site-generators.md](./docs-site-generators.md) |
 | Blazor WebAssembly | `build.sh` with .NET, 25 MiB asset limit | [blazor.md](./blazor.md) |
 | Static HTML | Deploy anything with `exit 0` | [static-html.md](./static-html.md) |

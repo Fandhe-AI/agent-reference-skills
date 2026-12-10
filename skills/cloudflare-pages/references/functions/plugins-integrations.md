@@ -8,7 +8,7 @@ Official Pages Plugins: `@cloudflare/pages-plugin-honeycomb`, `-sentry`, `-googl
 
 ## Signature / Usage
 
-Honeycomb (keys from environment variables set in project settings):
+Honeycomb (API key and dataset from secrets and environment variables configured in the project settings):
 
 ```typescript
 import honeycombPlugin from "@cloudflare/pages-plugin-honeycomb";
@@ -57,7 +57,7 @@ export const onRequest: PagesFunction<{
 };
 ```
 
-Sentry additional context. Adapted (not in the official docs): destructures `request` and declares the helper.
+Sentry additional context. Adapted (not in the official docs): declares the undefined `getEmailFromRequest` helper; you must supply its implementation.
 
 ```typescript
 import type { PluginData } from "@cloudflare/pages-plugin-sentry";
@@ -92,29 +92,28 @@ export const onRequest: PagesFunction = googleChatPlugin(async (message) => {
 });
 ```
 
-Adapted (not in the official docs): the `GoogleChatAPI` handler is `async` (the official code used `await` in a non-async function); see Notes.
-
 ```typescript
 import { GoogleChatAPI } from "@cloudflare/pages-plugin-google-chat/api";
 
-export const onRequest: PagesFunction = async () => {
-	// Initialize a GoogleChatAPI with your service account's credentials
+interface Env {
+	GOOGLE_CHAT_CLIENT_EMAIL: string;
+	GOOGLE_CHAT_PRIVATE_KEY: string;
+}
+
+export const onRequest: PagesFunction<Env> = async (context) => {
+	// Initialize a GoogleChatAPI with your service account's credentials stored as secrets
 	const googleChat = new GoogleChatAPI({
 		credentials: {
-			client_email: "SERVICE_ACCOUNT_EMAIL_ADDRESS",
-			private_key: "SERVICE_ACCOUNT_PRIVATE_KEY",
+			client_email: context.env.GOOGLE_CHAT_CLIENT_EMAIL,
+			private_key: context.env.GOOGLE_CHAT_PRIVATE_KEY,
 		},
 	});
 
 	// Post a message
 	// https://developers.google.com/chat/api/reference/rest/v1/spaces.messages/create
-	const message = await googleChat.createMessage(
-		{ parent: "spaces/AAAAAAAAAAA" },
-		undefined,
-		{
-			text: "I'm an alert!",
-		},
-	);
+	await googleChat.createMessage({ parent: "spaces/AAAAAAAAAAA" }, undefined, {
+		text: "I'm an alert!",
+	});
 
 	return new Response("Alert sent.");
 };
@@ -177,9 +176,9 @@ export const onRequest: PagesFunction = staticFormsPlugin({
 </body>
 ```
 
-vercel/og (the file must be `.tsx` because it uses JSX):
+vercel/og (save as `.tsx`, for example `functions/blog/_middleware.tsx`, because it uses JSX):
 
-```typescript
+```tsx
 import React from "react";
 import vercelOGPagesPlugin from "@cloudflare/pages-plugin-vercel-og";
 
@@ -207,20 +206,20 @@ export const onRequest = vercelOGPagesPlugin<Props>({
 });
 ```
 
-Generate an arbitrary image at `/greet`:
+Generate an arbitrary image at `/greet` (save as `functions/greet.tsx`):
 
-```typescript
+```tsx
 import React from "react";
 import { ImageResponse } from "@cloudflare/pages-plugin-vercel-og/api";
 
 export const onRequest: PagesFunction = async () => {
-  return new ImageResponse(
-    <div style={{ display: "flex" }}>Hello, world!</div>,
-    {
-      width: 1200,
-      height: 630,
-    }
-  );
+	return new ImageResponse(
+		<div style={{ display: "flex" }}>Hello, world!</div>,
+		{
+			width: 1200,
+			height: 630,
+		},
+	);
 };
 ```
 
@@ -237,7 +236,7 @@ export const onRequest: PagesFunction = async () => {
 | `GoogleChatAPI` methods | functions | — | `downloadMedia`, `getSpace`, `listSpaces`, `getMember`, `listMembers`, `createMessage`, `deleteMessage`, `getMessage`, `updateMessage`, `getAttachment`; each takes up to three arguments (path params, query params, request body). |
 | GraphQL `schema`, `graphql` | object, function | — | Server answers `application/json` and `application/graphql` POSTs; GET returns the GraphQL Playground. |
 | Static Forms `respondWith` | function | — | Takes `{ formData, name }`, returns a Response or Promise of a Response. |
-| vercel/og `imagePathSuffix` | string | — | Path suffix where the image is served (mounted at `functions/blog/_middleware.ts` with `/social-image.png`, `/blog/hello-world/social-image.png`). |
+| vercel/og `imagePathSuffix` | string | — | Path suffix where the image is served (mounted at `functions/blog/_middleware.tsx` with `/social-image.png`, `/blog/hello-world/social-image.png`). |
 | vercel/og `component` | React component | — | Renders the image; receives `pathname` plus extracted props. |
 | vercel/og `extractors` | object | — | Optional `on` and `onDocument` HTMLRewriter element/document handler factories that mutate props. |
 | vercel/og `options` | object | — | Optional; passed to `@vercel/og`. |
@@ -247,10 +246,11 @@ export const onRequest: PagesFunction = async () => {
 ## Notes
 
 - Cloudflare recommends Workers (with static assets) for new projects — see the cloudflare-workers skill (static-assets, including migrate-from-pages).
-- Sentry now provides official support for Cloudflare Workers and Pages; see https://docs.sentry.io/platforms/javascript/guides/cloudflare/. The Sentry plugin captures exceptions that occur below it in the execution chain.
-- Honeycomb: in the dataset settings enable **Automatically unpack nested JSON** and set **Maximum unpacking depth** to 5. The official page also shows a hard-coded API key variant, which it calls not advisable; it is omitted here.
-- Corrected from the official docs: the Sentry "additional context" snippet used `request` without destructuring it; the Google Chat API example awaited inside a non-async function. Both helper-based snippets reference `getEmailFromRequest`, which is a placeholder you must implement.
-- Google Chat: store the service account credentials in KV rather than plain text as the placeholders suggest (official recommendation).
+- Sentry provides official support for Cloudflare Workers and Pages; see https://docs.sentry.io/platforms/javascript/guides/cloudflare/. The Sentry plugin captures exceptions that occur below it in the execution chain.
+- Honeycomb: in the dataset settings enable **Automatically unpack nested JSON** and set **Maximum unpacking depth** to 5. The hard-coded API key variant shown on earlier revisions of the official page was removed; read the key from a secret.
+- The Honeycomb and Sentry "additional context" snippets reference `getEmailFromRequest`, which is a placeholder you must implement (the official Sentry snippet now destructures `request`).
+- Source: plugin pages under https://developers.cloudflare.com/pages/functions/plugins/ (honeycomb, sentry, google-chat, vercel-og re-fetched 2026-12-10, cloudflare-docs 9849621)
+- Google Chat: store the service account credentials as encrypted secrets in your Pages project rather than hardcoding them in source or storing them in KV (official recommendation).
 - The Static Forms plugin overrides `method` and `action` on forms with `data-static-form-name`.
 - Official Sentry also shows reading the DSN from KV via `context.env.KV.get("SENTRY_DSN")`.
 

@@ -9,7 +9,7 @@ Author Functions as `.ts` files in `/functions`; generate runtime and `Env` type
 ## Signature / Usage
 
 ```sh
-npx wrangler types --path='./functions/types.d.ts'
+npx wrangler types ./functions/types.d.ts
 ```
 
 `functions/tsconfig.json`:
@@ -40,6 +40,7 @@ export const onRequest: PagesFunction<Env> = async (context) => {
 
 ## Notes
 
+- Source: https://developers.cloudflare.com/pages/functions/typescript/ (fetched 2026-12-10, cloudflare-docs 9849621)
 - Cloudflare recommends Workers (with static assets) for new projects — see the cloudflare-workers skill (static-assets, including migrate-from-pages).
 - The `Env` type should come from `wrangler types` (top of `types.d.ts`), or be defined manually.
 - If a root `tsconfig.json` exists, exclude `/functions` to avoid conflicts:
@@ -65,6 +66,7 @@ export const onRequest: PagesFunction<Env> = async (context) => {
 }
 ```
 
+- Source inconsistency: wrangler <= 4.156 documented `--path='./functions/types.d.ts'`; the official page now passes the path positionally, and `wrangler types --help` (wrangler 4.172.1) shows `wrangler types [path]` with no `--path` option.
 - Migrating from `@cloudflare/workers-types`: https://developers.cloudflare.com/workers/languages/typescript/#migrating
 
 ## Related

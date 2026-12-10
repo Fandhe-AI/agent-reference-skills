@@ -4,7 +4,7 @@ source: https://developers.cloudflare.com/pages/platform/limits/
 
 # Limits
 
-Build, domain, file, header, redirect and project limits for Cloudflare Pages.
+Build, domain, deployment retention, file, header, redirect and project limits for Cloudflare Pages.
 
 ## Signature / Usage
 
@@ -22,7 +22,7 @@ Builds:
 |------|------|---------|-------------|
 | Concurrent builds | limit | Free 1, Pro 5, Business 20 | Counted per account. |
 | Builds per month | limit | Free 500, Pro 5,000, Business 20,000 | — |
-| Build timeout | limit | 20 minutes | Builds time out after this. |
+| Build timeout | limit | 20 minutes | Builds time out after this. Contact your account team for Enterprise build limits. |
 
 Other limits:
 
@@ -32,17 +32,22 @@ Other limits:
 | Files per site | limit | Free 20,000; paid 100,000 | The higher paid limit needs `PAGES_WRANGLER_MAJOR_VERSION=4`. |
 | File size | limit | 25 MiB | Per asset; serve larger files from an R2 public bucket (optionally on a custom domain). |
 | `_headers` rules | limit | 100 | Each header line up to 2,000 characters; use Pages Functions for larger headers. |
-| `_redirects` | limit | 2,000 static + 100 dynamic = 2,100 | Use Bulk Redirects for more. |
-| Preview deployments | limit | unlimited | Active at one time. |
+| `_redirects` | limit | 2,000 static + 100 dynamic = 2,100 | 1,000-character limit per rule. Use Bulk Redirects for more. |
+| Deployment retention | limit | 30 days | A deployment is deleted after 30 days unless it is one of the project's 100 most recent deployments (production and preview both count) or the current production deployment. |
+| Deployments always kept | limit | 100 most recent + current production | Example: a project with 250 deployments always keeps its 100 most recent; of the other 150, those created in the last 30 days are kept and older ones are deleted unless one is the current production deployment. |
+| Preview deployments | limit | count toward retention | Preview deployments older than 30 days are deleted unless they are among the 100 most recent deployments. |
 | Users | limit | unlimited | Managed through the dashboard. |
 | Projects per account | limit | 100 | Not routinely increased. |
 
 ## Notes
 
 - Cloudflare's Pages landing page says "Start new projects with Workers" (Workers + static assets supports most Pages use cases); see the cloudflare-workers skill (static-assets/migrate-from-pages). For more than 100 sites the source recommends Workers for Platforms (no project limit, supports static assets) or Workers Static Assets (paid plans: up to 500 Workers per account, each up to 100,000 static asset files). The Workers project limit (100 Free, 500 paid) is separate from the Pages limit.
-- The page lists the Free plan limits as the baseline; request increases through the Limit Increase Request Form where allowed.
-- Pages Functions requests count toward Workers plan quotas, including requests from the Function to KV or Durable Object bindings; Pages supports the Standard usage model.
+- The page now says the limits apply by plan type (previously Free plan as the baseline); request increases through the Limit Increase Request Form where allowed.
+- Pages Functions requests count toward your Workers plan request quota and CPU limits. Subrequests from a Function to bindings such as KV or Durable Objects do not count as additional Workers requests, though each bound service has its own usage quotas and pricing. Pages supports the Workers Standard usage model.
 - New Pages projects are rate-limited during your first 48 hours of use to prevent abuse; the block lifts automatically afterwards.
+
+- When a deployment is deleted it disappears from the dashboard and API deployment list, its unique preview URL (`<hash>.<project>.pages.dev`) stops working, and you cannot roll back to it.
+- Source: https://developers.cloudflare.com/pages/platform/limits/ (fetched 2026-12-10, cloudflare-docs 9849621)
 
 ## Related
 

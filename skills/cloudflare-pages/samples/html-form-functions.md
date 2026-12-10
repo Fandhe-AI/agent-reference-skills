@@ -2,7 +2,7 @@
 source: https://developers.cloudflare.com/pages/tutorials/forms/
 ---
 
-# Create a HTML form
+# Create an HTML form
 
 Post a plain HTML form to a Pages Function that parses `FormData` and echoes it as JSON, keeping repeated keys.
 
@@ -114,7 +114,7 @@ export async function onRequestPost(context) {
 			},
 		});
 	} catch (err) {
-		return new Response("Error parsing JSON content", { status: 400 });
+		return new Response("Error parsing form data", { status: 400 });
 	}
 }
 ```
@@ -134,6 +134,8 @@ npx wrangler pages deploy public
 - `Object.fromEntries` applied directly to the `FormData` would drop all but one `movies` checkbox value, hence the manual loop.
 - The handler echoes the submission and has no authentication or CSRF protection; treat it as a demo and add validation before storing data.
 - File inputs yield `File` objects, which `JSON.stringify` renders as `{}`.
+- The official handler's 400 message was changed from "Error parsing JSON content" to "Error parsing form data" (the page title is now "Create an HTML form").
+- Source: https://developers.cloudflare.com/pages/tutorials/forms/ (fetched 2026-12-10, cloudflare-docs 9849621)
 - `wrangler pages dev` / `deploy` commands are shown for convenience; the tutorial itself deploys through Git integration with Framework preset None and output directory `public`.
 
 ## Related

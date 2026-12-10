@@ -22,7 +22,7 @@
 | Metrics | Requests, invocation statuses, CPU time | [metrics.md](./metrics.md) |
 | Pricing | Billing as Workers requests | [pricing.md](./pricing.md) |
 | Module support | ES, Wasm, text and binary modules | [module-support.md](./module-support.md) |
-| Smart Placement | Run Functions near the back end (beta) | [smart-placement.md](./smart-placement.md) |
+| Smart Placement | Run Functions near the back end | [smart-placement.md](./smart-placement.md) |
 | Example: A/B testing | Cookie-based A/B test middleware | [example-ab-testing.md](./example-ab-testing.md) |
 | Example: CORS headers | Append CORS headers and handle OPTIONS | [example-cors-headers.md](./example-cors-headers.md) |
 | Pages Plugins | Using, authoring and community plugins | [plugins.md](./plugins.md) |

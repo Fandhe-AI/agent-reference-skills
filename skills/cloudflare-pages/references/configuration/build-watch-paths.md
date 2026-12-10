@@ -12,7 +12,7 @@ Configure under Pages project > **Settings** > **Build** > **Build watch paths**
 
 ```txt
 Include paths: project-a/*, packages/*
-Exclude paths:
+Exclude paths: (leave empty)
 ```
 
 ## Options / Props
@@ -25,11 +25,13 @@ Exclude paths:
 
 ## Notes
 
-- Cloudflare's Pages landing page says "Start new projects with Workers" (Workers + static assets supports most Pages use cases); see the cloudflare-workers skill (static-assets/migrate-from-pages).
+- Cloudflare's Pages landing page says "For new static sites and full-stack applications, start with Cloudflare Workers" (Workers supports static assets, framework guides and Git-connected builds); see the cloudflare-workers skill (static-assets/migrate-from-pages).
 - Evaluation per path in a push event: excludes are applied first, remaining paths are checked against includes, a match triggers the build, otherwise it is skipped.
 - Because `*` crosses `/`: `docs/*` matches `docs/guides/advanced/config.md`; `*.md` matches `README.md`, `docs/README.md` and `src/content/guide.md`; `*` alone matches everything.
 - Path matching is bypassed and the project is built when a push has 0 file changes (empty push) or 3000+ file changes or 20+ commits.
+- For build watch paths on Cloudflare Workers, see Workers Builds build watch paths (https://developers.cloudflare.com/workers/ci-cd/builds/build-watch-paths/).
 - Source examples: exclude all docs with include `*` and exclude `docs/*`; trigger on all Markdown with include `*.md`; build `src/` but ignore tests with include `src/*` and exclude `src/tests/*`.
+- Source: https://developers.cloudflare.com/pages/configuration/build-watch-paths/ (fetched 2026-12-10, cloudflare-docs 9849621)
 
 ## Related
 

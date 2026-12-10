@@ -24,16 +24,17 @@ https://gitlab.com/-/profile/applications
 
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
-| Production branch | setting | first branch pushed | Change under **Settings** > **Builds** > **Branch control** > **Production branch**. |
+| Production branch | setting | first branch pushed | Change under **Settings** > **Build** > **Branch control** > **Production branch**. |
 | Preview branch | setting | — | Choose which preview branches deploy. |
 | Commit status | feature | — | Shown next to a commit or under **Build** > **Pipelines**; select it to see the preview URL. Absent when a build is skipped. |
 
 ## Notes
 
-- Cloudflare's Pages landing page says "Start new projects with Workers" (Workers + static assets supports most Pages use cases); see the cloudflare-workers skill (static-assets/migrate-from-pages).
+- Cloudflare's Pages landing page says "For new static sites and full-stack applications, start with Cloudflare Workers" (Workers supports static assets, framework guides and Git-connected builds); see the cloudflare-workers skill (static-assets/migrate-from-pages).
 - Authorizing gives Pages access to the organizations, groups and namespaces your GitLab account can reach; access to those is managed in GitLab. Signing in grants access to all repositories on the account and, for a multi-user Cloudflare account, other members can deploy them. The **Maintainer** role or higher is required.
-- Revoke by selecting **Revoke** on the application in Authorized Applications. The application is shared between Workers and Pages; revoking disables new builds for both, previous deployments keep being served.
-- Reinstall: **Revoke** the installation, then **Create application** > **Pages** > **Connect to Git** > **GitLab** tab > **+ Add account** > **Authorize**; retry the deployment.
+- Revoke by selecting **Revoke** on the application (**Cloudflare Pages**, or **Cloudflare Workers**) in Authorized Applications. The application is shared between Workers and Pages; revoking disables new builds for both, previous deployments keep being served.
+- Reinstall: **Revoke** the installation if it exists, then in **Workers & Pages** select **Create application** (if prompted), the link at the bottom of the page to continue to Cloudflare Pages (**Get started** or **Continue to Pages**), and **Import an existing Git repository** > **GitLab** tab > **+ Add account** > **Authorize**; retry the deployment.
+- Source: https://developers.cloudflare.com/pages/configuration/git-integration/gitlab-integration/ (fetched 2026-12-10, cloudflare-docs 9849621)
 
 ## Related
 

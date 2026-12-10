@@ -18,6 +18,16 @@ Invoke Functions on all routes except `/build/*` (excluded routes incur no Funct
 }
 ```
 
+Wildcard before a file extension (static `.json` files under `/api/` skip the Function):
+
+```json
+{
+	"version": 1,
+	"include": ["/api/*"],
+	"exclude": ["/api/*.json"]
+}
+```
+
 ## Options / Props
 
 | Name | Type | Default | Description |
@@ -40,6 +50,8 @@ Limits:
 - The file is placed in the project's build directory (for example `dist` for Vite/Vue/Astro, `public` for Hugo/Gatsby, `out` for Next.js static export, `build/client` for Remix, `.svelte-kit/cloudflare` for SvelteKit, `_site` for Jekyll/Eleventy).
 - It is generated automatically when a `functions` directory is detected at publish with Pages CI or Wrangler. Some frameworks (Remix, SvelteKit) also generate it.
 - Wildcards match any number of path segments (slashes): `/users/*` matches everything after `/users/`.
+- A wildcard can also appear before a file extension and matches at any depth, for example `"exclude": ["/api/*.json"]` with `"include": ["/api/*"]`: `/api/users/1.json` and `/api/users/1/posts.json` are served as static assets without invoking the Function, while `/api/users/1` and `/api/search` still invoke it. The rule excludes every `.json` path under `/api/`, including any `.json` response a Function would generate dynamically (for example `/api/export.json` never reaches the Function).
+- Source: https://developers.cloudflare.com/pages/functions/routing/ (fetched 2026-12-10, cloudflare-docs 9849621)
 - Example that invokes Functions on all routes: `{"version": 1, "include": ["/*"], "exclude": []}`.
 - Fail open / closed (Workers Free plan only): when the daily free allowance of Pages Functions requests is exhausted, choose via **Workers & Pages** > project > **Settings** > **Runtime** > **Fail open / closed**. "Fail open" keeps serving static assets; "Fail closed" returns an error page instead. The daily limit can be removed by upgrading to Workers Standard. Use fail closed if authentication or other critical logic lives in Functions.
 

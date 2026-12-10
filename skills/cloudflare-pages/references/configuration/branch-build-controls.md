@@ -38,7 +38,7 @@ Exclude Preview branches: (empty)
 
 ## Notes
 
-- Cloudflare's Pages landing page says "Start new projects with Workers" (Workers + static assets supports most Pages use cases); see the cloudflare-workers skill (static-assets/migrate-from-pages). Branch Deploy Controls are listed there as Pages-only.
+- Cloudflare's Pages landing page says "For new static sites and full-stack applications, start with Cloudflare Workers" (Workers supports static assets, framework guides and Git-connected builds); see the cloudflare-workers skill (static-assets/migrate-from-pages). Branch Deploy Controls are listed there as Pages-only.
 - Evaluation order for custom branches: (1) Excludes, (2) Includes, (3) Skip. A branch matching neither is skipped.
 - Source examples: include `fix/*`, `feat/*`, `chore/*` with an empty exclude list; include `*` and exclude `dependabot/*` to avoid dependabot deployments.
 - The PATCH example uses placeholders in the URL and header; supply a real token through your shell or secret store rather than committing it.

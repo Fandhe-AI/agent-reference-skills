@@ -14,7 +14,7 @@ Snippet taken from https://developers.cloudflare.com/pages/configuration/git-int
 [CI Skip], [CI-Skip], [Skip CI], [Skip-CI], [CF-Pages-Skip]
 ```
 
-Disable automatic deployments (keep the Git project but deploy with Wrangler): Pages project > **Build** > edit **Branch control** > turn off **Enable automatic production branch deployments**; set the Preview branch to **None (Disable automatic branch deployments)**.
+Disable automatic deployments (keep the Git project but deploy with Wrangler): Pages project > **Settings** > **Build** > **Branch control** > turn off **Enable automatic production branch deployments**; set the Preview branch to **None (Disable automatic branch deployments)**.
 
 ## Options / Props
 
@@ -27,11 +27,13 @@ Disable automatic deployments (keep the Git project but deploy with Wrangler): P
 
 ## Notes
 
-- Cloudflare's Pages landing page says "Start new projects with Workers" (Workers + static assets supports most Pages use cases); see the cloudflare-workers skill (static-assets/migrate-from-pages). Workers also supports Git integrations through Workers Builds (https://developers.cloudflare.com/workers/ci-cd/builds/).
+- Cloudflare's Pages landing page says "For new static sites and full-stack applications, start with Cloudflare Workers" (Workers supports static assets, framework guides and Git-connected builds); see the cloudflare-workers skill (static-assets/migrate-from-pages). Workers also supports Git integrations through Workers Builds (https://developers.cloudflare.com/workers/ci-cd/builds/).
 - A Git-integrated project cannot be switched to Direct Upload later.
 - With a Git connection Cloudflare also provides preview deployments for custom branches, preview URLs in pull requests, build and deployment status checks, and skipping builds through a commit message.
-- Manage the installation under the Pages project > **Settings** > **Builds** > **Manage** (Git Repository). Reinstall steps are on the GitHub and GitLab pages.
+- Manage the installation under the Pages project > **Settings** > **Build** > **Manage** (Git Repository). Reinstall steps are on the GitHub and GitLab pages.
 - Check installations at https://github.com/settings/installations or https://gitlab.com/-/profile/applications.
+- Pages does not support self-hosted GitHub or GitLab instances.
+- Source: https://developers.cloudflare.com/pages/configuration/git-integration/ (fetched 2026-12-10, cloudflare-docs 9849621)
 
 ## Related
 

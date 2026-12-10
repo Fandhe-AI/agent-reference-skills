@@ -33,6 +33,8 @@ success | clientDisconnected | scriptThrewException | exceededResources | intern
 - Graphs under six hours may drop off in the last minutes because of aggregation delay.
 - Invocation statuses differ from HTTP status codes.
 - CPU time and Duration charts use quantiles (reservoir sampling); higher quantiles can appear to exceed CPU limits without errors due to rollover CPU time.
+- The Duration chart is useful when a Function performs significant computation or waits on network-bound operations such as `fetch`; low CPU time can still have a high wall-clock duration (the former Bundled/Unbound usage model wording was removed from the official page). See Workers Limits and Pricing.
+- Source: https://developers.cloudflare.com/pages/functions/metrics/ (fetched 2026-12-10, cloudflare-docs 9849621)
 - Retention: up to three months in the past, in maximum increments of one week.
 
 ## Related
