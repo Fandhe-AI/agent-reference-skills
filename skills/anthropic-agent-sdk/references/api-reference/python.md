@@ -1,4 +1,4 @@
-<!-- source: https://code.claude.com/docs/en/agent-sdk/python / last verified: 2026-11-14 -->
+<!-- source: https://code.claude.com/docs/en/agent-sdk/python / last verified: 2026-12-10 -->
 
 # Agent SDK reference - Python
 
@@ -1014,7 +1014,7 @@ class SandboxSettings(TypedDict, total=False):
     enableWeakerNestedSandbox: bool
 ```
 
-Defaults: `enabled` `False`, `autoAllowBashIfSandboxed` `True`, `excludedCommands` `[]` (commands that bypass the sandbox and run unsandboxed automatically without model involvement, e.g. `["docker *"]`), `allowUnsandboxedCommands` `True` (the model can set `dangerouslyDisableSandbox` in tool input, which falls back to the permissions system and your `can_use_tool`), `enableWeakerNestedSandbox` `False` (weaker nested sandbox for compatibility).
+Defaults: `enabled` `False`, `autoAllowBashIfSandboxed` `False` (Python SDK v0.2.182 or later; earlier versions defaulted to `True`), `excludedCommands` `[]` (commands that bypass the sandbox and run unsandboxed automatically without model involvement, e.g. `["docker *"]`), `allowUnsandboxedCommands` `True` (the model can set `dangerouslyDisableSandbox` in tool input, which falls back to the permissions system and your `can_use_tool`), `enableWeakerNestedSandbox` `False` (weaker nested sandbox for compatibility).
 
 By default, when `enabled` is `True` but the sandbox can't start (it depends on platform support and, on Linux, tools like `bubblewrap` and `socat`), commands run unsandboxed with a warning on stderr. This differs from the TypeScript SDK, where `failIfUnavailable` defaults to `true`. Set `"failIfUnavailable": True` to stop instead: `query()` then reports a `ResultMessage` with `subtype="error_during_execution"` and the reason in `errors`, and (single-shot) raises after yielding it, so wrap the loop in try. The SDK forwards undeclared keys such as `failIfUnavailable` and `filesystem` to Claude Code; e.g. `"filesystem": {"denyWrite": ["/home/user/project/.env"]}` blocks sandboxed writes to those absolute paths. With `permission_mode="bypassPermissions"` and `allowUnsandboxedCommands` enabled, the model can run commands outside the sandbox without approval prompts (apart from actions no mode auto-approves).
 
@@ -1138,6 +1138,8 @@ class TaskNotificationMessage(SystemMessage):
     tool_use_id: str | None = None
     usage: TaskUsage | None = None
 ```
+
+To show how long a shell command ran, read the milliseconds from the notification's `data` dict: `message.data.get("duration_ms")`. The CLI omits the key for a command it couldn't time, such as one that failed to start. Requires Claude Code v2.1.334 or later.
 
 When the CLI moves a long MCP tool call to the background, the call's real result arrives in this message. On a `"completed"` notification the CLI adds a `resource_links` key (requires Python Agent SDK 0.2.150 or later and Claude Code v2.1.257 or later). The dataclass has no field for it; read `message.data.get("resource_links")` and match the notification to the call with `tool_use_id`.
 
@@ -1307,6 +1309,7 @@ See `../operations/troubleshooting.md` for the specific `CLINotFoundError` and `
 - `ContextUsageResponse` (returned by `get_context_usage()`) is a `TypedDict` with `categories`, `totalTokens`, `maxTokens`, `rawMaxTokens`, `percentage`, `model`, `isAutoCompactEnabled`, `memoryFiles`, `mcpTools`, `agents`, `gridRows` plus optional `autoCompactThreshold`, `deferredBuiltinTools`, `systemTools`, `systemPromptSections`, `slashCommands`, `skills`, `messageBreakdown`, `apiUsage`. Each `ContextUsageCategory` carries `name`, `tokens`, `color`, and an optional `isDeferred`. `apiUsage` is the latest API response's usage, not a running total.
 - The WebFetch tool input has an `offset` field (characters to skip from the start of the page; requires Python Agent SDK 0.2.164 or later). Tool input/output types are not otherwise covered on this page.
 - Two-way field-name mismatch: `AgentDefinition` uses camelCase; `ClaudeAgentOptions` uses snake_case. This is intentional (wire-format vs. Python convention) — see the `AgentDefinition` section above.
+- Re-checked 2026-12-10 against https://code.claude.com/docs/en/agent-sdk/python and PyPI `claude-agent-sdk` 0.2.190 (GitHub releases v0.2.179-v0.2.190; the repository's `CHANGELOG.md` stops at 0.2.178). Changed since the 2026-11-14 pass: the `autoAllowBashIfSandboxed` default is `False` (v0.2.182+) and `TaskNotificationMessage` carries `duration_ms` in `data` (Claude Code v2.1.334+).
 
 ## Related
 
