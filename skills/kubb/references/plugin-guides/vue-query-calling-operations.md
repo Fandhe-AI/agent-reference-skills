@@ -104,7 +104,7 @@ Next, set the base URL, auth, and interceptors on your client plugin: [plugin-fe
 - `hooks: true` を付けないと `use*` composable は生成されず、factory のみ。上の exports 表のとおり
 - 上の mutation 例の `useQueryClient` は `@tanstack/vue-query` から import する（react-query 版は `@tanstack/react-query`）
 - Migration (5.5 → 5.10): the infinite example now calls the generated `useFindPetsByTagsInfinite` composable instead of `useInfiniteQuery(findPetsByTagsInfiniteQueryOptions(...))`; the resolver's infinite composable name is `useGetPetsInfinite` (no `Query` suffix) per the 5.10.1 options docs
-- Migration (5.10 → 5.14): the type arguments of `UseInfiniteQueryOptions` follow the order `@tanstack/vue-query` declares (5.13.3 CHANGELOG); the types of `query`, `mutation` and `infinite` are named `QueryConfig`, `MutationConfig` and `InfiniteConfig` (5.14.7 CHANGELOG); the deprecated `Transformer` type is now `KeyTransformer` (5.14.0 / 5.12.0 CHANGELOG)
+- Migration (5.10 → 5.14): the type arguments of `UseInfiniteQueryOptions` follow the order `@tanstack/vue-query` declares (5.13.3 CHANGELOG); the plugin options `query`, `mutation` and `infinite` are typed `Partial<QueryConfig> | false`, `Partial<MutationConfig> | false` and `Partial<InfiniteConfig> | false` (5.14.7 CHANGELOG; `dist/index.d.ts`), which are `pluginVueQuery` options, not the composable arguments; the deprecated `Transformer` type is now `KeyTransformer` (5.14.0 / 5.12.0 CHANGELOG)
 - Source: https://kubb.dev/extensions/kubb-labs/plugin-vue-query/guides/calling-operations （`@kubb/plugin-vue-query@5.14.10`、kubb-labs/plugins タグ `@kubb/plugin-vue-query@5.14.10`、取得日 2026-12-10）
 
 ## Related

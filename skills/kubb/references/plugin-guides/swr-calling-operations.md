@@ -80,8 +80,8 @@ Next, set the base URL, auth, and interceptors on your client plugin: [plugin-fe
 
 | Name | Type | Description |
 | --- | --- | --- |
-| `query` | `QueryConfig` (SWR `SWRConfiguration`) | SWR オプション。`immutable` の再検証既定より優先される |
-| `mutation` | `MutationConfig` | mutation フックのオプション |
+| `query` | `SWRConfiguration` | SWR オプション。`immutable` の再検証既定より優先される |
+| `mutation` | — | mutation フックのオプション |
 | `client` | request config | この呼び出し用のリクエスト設定（`baseURL` 等） |
 | `shouldFetch` | `boolean` | `false` で `null` キーを与えてリクエストをスキップ。mutation フックでは `trigger` が missing-key エラーを投げる |
 | `immutable` | `boolean` | query フックで `true` にすると `revalidateIfStale` / `revalidateOnFocus` / `revalidateOnReconnect` を `false` にする |
@@ -90,7 +90,7 @@ Next, set the base URL, auth, and interceptors on your client plugin: [plugin-fe
 
 - Infinite と suspense のフックは生成されない（上の exports 表のとおり）
 - Migration (5.4 → 5.9): with `shouldFetch: false` (`null` key), calling a mutation's `trigger` now throws a missing-key error (the earlier docs said a `null` key only stops `trigger` from firing); the page's `petId` examples changed from `bigint` to `number` because the docs now set `integerType: 'number'`
-- Migration (5.9 → 5.12): the types of `query` and `mutation` are named `QueryConfig` and `MutationConfig` (5.12.7 CHANGELOG); the deprecated `Transformer` type is now `KeyTransformer` (5.14.0 / 5.12.0 CHANGELOG)
+- Migration (5.9 → 5.12): the plugin options `query` and `mutation` are typed `Partial<QueryConfig> | false` and `Partial<MutationConfig> | false` (5.12.7 CHANGELOG; `dist/index.d.ts`), which are `pluginSwr` options, not the hook arguments; the deprecated `Transformer` type is now `KeyTransformer` (5.14.0 / 5.12.0 CHANGELOG)
 - Source: https://kubb.dev/extensions/kubb-labs/plugin-swr/guides/calling-operations （`@kubb/plugin-swr@5.12.10`、kubb-labs/plugins タグ `@kubb/plugin-swr@5.12.10`、取得日 2026-12-10）
 
 ## Related
