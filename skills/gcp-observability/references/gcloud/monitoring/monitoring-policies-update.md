@@ -242,8 +242,32 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud monitoring policies update` | `ALERT_POLICY` | POSITIONAL ARGUMENTS | ID of the Alert Policy or fully qualified identifier for the Alert Policy. |
+| `gcloud monitoring policies update` | `--fields=[field,...]` | FLAGS | The list of fields to update. |
+| `gcloud monitoring policies update` | `--combiner=COMBINER` | FLAGS | The combiner for the Alert Policy. |
+| `gcloud monitoring policies update` | `--display-name=DISPLAY_NAME` | FLAGS | The display name for the Alert Policy. |
+| `gcloud monitoring policies update` | `--[no-]enabled` | FLAGS | If the policy is enabled. |
+| `gcloud monitoring policies update` | `--add-notification-channels=[NOTIFICATION-CHANNELS,...]` | FLAGS | Append the given values to the current Notification Channels. |
+| `gcloud monitoring policies update` | `--clear-notification-channels` | FLAGS | Empty the current Notification Channels. |
+| `gcloud monitoring policies update` | `--remove-notification-channels=[NOTIFICATION-CHANNELS,...]` | FLAGS | Remove the given values from the current Notification Channels. |
+| `gcloud monitoring policies update` | `--set-notification-channels=[NOTIFICATION-CHANNELS,...]` | FLAGS | Completely replace the current Notification Channels with the given values. |
+| `gcloud monitoring policies update` | `--documentation-format=DOCUMENTATION_FORMAT` | FLAGS | The MIME type that should be used with --documentation or --documentation-from-file. |
+| `gcloud monitoring policies update` | `--documentation=DOCUMENTATION` | FLAGS | The documentation to be included with the policy. |
+| `gcloud monitoring policies update` | `--documentation-from-file=PATH_TO_FILE` | FLAGS | The path to a file containing the documentation to be included with the policy. |
+| `gcloud monitoring policies update` | `--update-user-labels=[KEY=VALUE,...]` | FLAGS | List of label KEY=VALUE pairs to update. |
+| `gcloud monitoring policies update` | `--clear-user-labels` | FLAGS | Remove all labels. |
+| `gcloud monitoring policies update` | `--remove-user-labels=[KEY,...]` | FLAGS | List of label keys to remove. |
+| `gcloud monitoring policies update` | `--policy=POLICY` | FLAGS | The policy as a string. |
+| `gcloud monitoring policies update` | `--policy-from-file=PATH_TO_FILE` | FLAGS | The path to a JSON or YAML file containing the policy. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- No example (not in the official docs): the help of `gcloud monitoring policies update` has no EXAMPLES in any release track on this page, and every flag in its SYNOPSIS is optional and sits in a group with alternatives (for example `--display-name=DISPLAY_NAME` and `--combiner=COMBINER` are optional flags of the `--fields` alternative), so no combination is required and this page adds no minimal example for it; see the SYNOPSIS and the flag descriptions above.
 - Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
