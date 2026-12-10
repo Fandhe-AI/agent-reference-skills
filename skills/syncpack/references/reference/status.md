@@ -2,7 +2,7 @@
 
 Source: https://syncpack.dev/status/
 
-Syncpack assigns one status code to every dependency instance during monorepo analysis. Codes are organized into five categories, grouped by the `status:` frontmatter field of each `status/*.mdx` page. Applies to syncpack 15.3.3.
+Syncpack assigns one status code to every dependency instance during monorepo analysis. Codes are organized into six categories, grouped by the `status:` frontmatter field of each `status/*.mdx` page. Applies to syncpack 15.5.0.
 
 ## Valid (15 codes)
 
@@ -36,7 +36,7 @@ Issues that can be automatically corrected by `syncpack fix`, except the 3 codes
 | `DiffersToHighestOrLowestSemver` | Dependency version differs from the highest or lowest semver version in its group |
 | `DiffersToHighestOrLowestSemverMinor` | Same-minor dependency version differs from preferred highest or lowest minor version in its group |
 | `DiffersToLocal` | Dependency version differs from the version defined in a local workspace package |
-| `DiffersToNpmRegistry` | Dependency version differs from the latest version available in the npm registry |
+| `DiffersToNpmRegistry` | Dependency version differs from the latest version available on its registry |
 | `DiffersToPin` | Dependency version differs from the pinned version specified in its version group |
 | `DiffersToSnapTarget` | Dependency version differs from the version defined in its snap target source package |
 | `IsBanned` | Dependency is banned and should not be used according to version group rules |
@@ -90,6 +90,25 @@ Competing or contradictory configuration requirements that produce conflicts.
 | `MismatchConflictsWithLocal` | Dependency mismatches semver group rules and conflicts with local workspace package version policy |
 | `MismatchConflictsWithSnapTarget` | Dependency mismatches semver group rules and conflicts with snap target source package version policy |
 
+## Format (8 codes)
+
+Reported by `syncpack format --check` and corrected by `syncpack format` (not by `fix`). Added to the official status index in 15.5.0. Of these only `PropertyIsNotInValueGroup` is configurable, via `severity` on a value group.
+
+| Status Code | Description |
+|-------------|-------------|
+| `BugsPropertyIsNotFormatted` | `formatBugs` is enabled and `bugs` is an object whose only property is `url` |
+| `ExportsPropertyIsNotSorted` | `sortExports` names at least one condition and the conditions in `exports`, at any depth, are not in that order |
+| `PackagePropertiesAreNotSorted` | `sortPackages` is enabled or `sortFirst` names a property, and the top-level properties are not in that order |
+| `PropertyDiffersFromValueGroup` | A property a value group gives a value to is missing or has a different value |
+| `PropertyIsBannedByValueGroup` | The property exists but a value group gives it the value `null` |
+| `PropertyIsNotInValueGroup` | The property is within an object a `"replace"` value group gives, but the group does not list it |
+| `PropertyIsNotSortedAz` | The property is named in `sortAz` and its keys or items are not in alphabetical order |
+| `RepositoryPropertyIsNotFormatted` | `formatRepository` is enabled, `repository` has no `directory` and is an object with a `url` |
+
+```txt
+✘ PropertyIsBannedByValueGroup at .scripts.prepublish "tsc" → (removed)
+```
+
 ## Summary
 
 | Category | Count | Description |
@@ -99,12 +118,16 @@ Competing or contradictory configuration requirements that produce conflicts.
 | Unfixable | 5 | Requires manual resolution |
 | Suspect | 7 | Potentially problematic — review recommended |
 | Conflict | 6 | Contradictory configuration |
-| **Total** | **51** | |
+| Format | 8 | Corrected by `syncpack format` |
+| **Total** | **59** | |
 
 ## Notes
 
 - `NonSemverMismatch`, `SameMinorMismatch` and `SameRangeMismatch` are grouped under Fixable here because each status page has `status: fixable` in its frontmatter, but the page bodies embed `<SeverityUnfixable />`; upstream is inconsistent, and `syncpack fix` does not auto-correct these 3 codes.
 - The same-minor and same-range version group pages describe `SameMinorMismatch`, `SameMinorHasMajorMismatch`, `NonSemverMismatch` and `SameRangeMismatch` as not auto-fixable: "always reported as errors and cannot be tuned via `severity`".
+- Source: https://syncpack.dev/status/ (tag `15.5.0`, retrieved 2026-12-10)
+- `IsBanned` is fixed by deleting the dependency from package.json files and from `pnpm-workspace.yaml` catalogs and `overrides` (overrides since 15.3.4)
+- `SemverRangeMismatch` is also listed as fixable for Highest/Lowest Semver and Snapped To version groups
 
 ## Related
 

@@ -8,13 +8,15 @@ When syncpack writes to package.json files, determines which characters to inden
 
 | Name | Type | Default |
 |------|------|---------|
-| `indent` | `string` | `"  "` (two spaces) |
+| `indent` | `string` | unset (detected per file) |
+
+Unset by default: syncpack detects the indentation each file already uses and preserves it, falling back to two spaces only when a file has none to detect. Set `indent` to force one style everywhere.
 
 ## Configuration
 
 ```json
 {
-  "indent": "  "
+  "indent": "    "
 }
 ```
 
@@ -22,11 +24,12 @@ When syncpack writes to package.json files, determines which characters to inden
 
 | Value | Description |
 |-------|-------------|
-| `"  "` | Two spaces (default) |
+| `"  "` | Two spaces (fallback when a file has no indentation to detect) |
 | `"    "` | Four spaces |
 | `"\t"` | Tab character |
 
 ## Notes
 
+- Source: https://syncpack.dev/config/indent/ (tag `15.5.0`)
 - Controls whitespace applied during all syncpack write operations
 - Set this to match your project's existing formatting preferences

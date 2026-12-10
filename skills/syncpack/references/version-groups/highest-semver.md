@@ -73,3 +73,15 @@ Excludes wildcard and file-path specifiers.
 | `DiffersToHighestOrLowestSemver` | Fixable | Version differs from the highest; can be auto-corrected |
 | `MatchConflictsWithHighestOrLowestSemver` | Conflict | Incompatible match — requires manual intervention |
 | `MismatchConflictsWithHighestOrLowestSemver` | Conflict | Incompatible mismatch — requires manual intervention |
+
+The 15.5.0 page additionally lists the codes any version group can produce for local, catalog and non-semver instances:
+
+| Code | Category |
+|------|----------|
+| `IsIdenticalToLocal`, `SatisfiesLocal`, `IsLocalAndValid`, `IsNonSemverButIdentical`, `IsCatalog`, `IsCatalogDefinition`, `IsIgnored` | Valid |
+| `DiffersToLocal`, `DiffersToCatalog`, `DiffersToNpmRegistry`, `SemverRangeMismatch` | Fixable |
+| `DependsOnInvalidLocalPackage`, `NonSemverMismatch` | Unfixable |
+| `InvalidLocalVersion` | Suspect |
+| `MatchConflictsWithLocal`, `MismatchConflictsWithLocal` | Conflict |
+
+- Source: https://syncpack.dev/version-groups/highest-semver/ (tag `15.5.0`, retrieved 2026-12-10)

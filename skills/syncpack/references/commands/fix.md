@@ -54,6 +54,8 @@ syncpack fix --reporter json
 - Use `--dry-run` to preview what would change before committing
 - Quote special characters (`!`, `{`, `}`, `*`) to prevent shell interpretation
 - Config file discovery order: `--config` flag → config file `source` setting → workspace definitions (npm/Yarn/pnpm/Lerna) → defaults (`package.json` and `packages/*/package.json`)
+- Since 15.3.4: `fix` deletes a dependency matched by a Banned version group from `overrides` in `pnpm-workspace.yaml` as well as from package.json files and catalogs; files syncpack rewrites keep their line endings (a file mixing them is rewritten with the most common ending, LF on a tie); if a file cannot be written the others are still written, every failed path is listed and the exit code is `1`
+- Source: https://syncpack.dev/command/fix/ and https://syncpack.dev/guide/whats-new/ (tag `15.5.0`, retrieved 2026-12-10)
 
 ## Related
 

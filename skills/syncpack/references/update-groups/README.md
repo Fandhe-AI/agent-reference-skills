@@ -1,6 +1,6 @@
 # Update Groups
 
-Control how and whether dependencies receive updates from the npm registry via the `update` command. Groups are evaluated sequentially; the first matching group applies. The stricter of the CLI `--target` and group `target` wins.
+Control how and whether dependencies receive updates from the registry via the `update` command. Groups are evaluated sequentially; the first matching group applies. The stricter of the CLI `--target` and group `target` wins.
 
 | Name | Activation Property | Description | Path |
 |------|---------------------|-------------|------|
