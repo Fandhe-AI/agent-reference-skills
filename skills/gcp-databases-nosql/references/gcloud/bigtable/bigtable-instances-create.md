@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud bigtable instances create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud bigtable instances create - create a new Bigtable instance
@@ -38,27 +40,31 @@ EXAMPLES
 
         $ gcloud bigtable instances create my-instance-id \
             --display-name="My Instance" \
-            --cluster-config=id=my-cluster-id,zone=us-east1-c
+            --cluster-config=id=ID,zone=us-east1-c \
+            --project=PROJECT_ID
 
     To create an instance with multiple clusters, run:
 
         $ gcloud bigtable instances create my-instance-id \
             --display-name="My Instance" \
-            --cluster-config=id=my-cluster-id-1,zone=us-east1-c \
-            --cluster-config=id=my-cluster-id-2,zone=us-west1-c,nodes=3
+            --cluster-config=id=ID,zone=us-east1-c \
+            --cluster-config=id=ID,zone=us-west1-c,nodes=3 \
+            --project=PROJECT_ID
 
     To create an instance with HDD storage and 10 nodes, run:
 
         $ gcloud bigtable instances create my-hdd-instance \
             --display-name="HDD Instance" --cluster-storage-type=HDD \
-            --cluster-config=id=my-cluster-id,zone=us-east1-c,nodes=10
+            --cluster-config=id=ID,zone=us-east1-c,nodes=10 \
+            --project=PROJECT_ID
 
     To create an instance with edition ENTERPRISE_PLUS, run:
 
         $ gcloud bigtable instances create my-enterprise-plus-instance \
             --display-name="Enterprise Plus Instance" \
             --edition=ENTERPRISE_PLUS \
-            --cluster-config=id=my-cluster-id,zone=us-east1-c,nodes=1
+            --cluster-config=id=ID,zone=us-east1-c,nodes=1 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Instance resource - The instance to create. This represents a Cloud
@@ -228,11 +234,29 @@ SYNOPSIS
         [--tags=[KEY=VALUE,...]] [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud bigtable instances create` | `INSTANCE` | POSITIONAL ARGUMENTS | ID of the instance or fully qualified identifier for the instance. |
+| `gcloud bigtable instances create` | `--display-name=DISPLAY_NAME` | REQUIRED FLAGS | Friendly name of the instance. |
+| `gcloud bigtable instances create` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud bigtable instances create` | `--cluster=CLUSTER` | OPTIONAL FLAGS | (DEPRECATED) ID of the cluster |
+| `gcloud bigtable instances create` | `--cluster-config=[id=ID,zone=ZONE,[nodes=NODES],[node-scaling-factor=NODE_SCALING_FACTOR],[kms-key=KMS_KEY],[autoscaling-min-nodes=AUTOSCALING_MIN_NODES,autoscaling-max-nodes=AUTOSCALING_MAX_NODES,autoscaling-cpu-target=AUTOSCALING_CPU_TARGET,autoscaling-storage-target=AUTOSCALING_STORAGE_TARGET],...]` | OPTIONAL FLAGS | Repeatable. |
+| `gcloud bigtable instances create` | `--cluster-num-nodes=CLUSTER_NUM_NODES` | OPTIONAL FLAGS | (DEPRECATED) Number of nodes to serve. |
+| `gcloud bigtable instances create` | `--cluster-storage-type=CLUSTER_STORAGE_TYPE` | OPTIONAL FLAGS | Storage class for the cluster. Default: "ssd". |
+| `gcloud bigtable instances create` | `--cluster-zone=CLUSTER_ZONE` | OPTIONAL FLAGS | (DEPRECATED) ID of the zone where the cluster is located. |
+| `gcloud bigtable instances create` | `--edition=EDITION` | OPTIONAL FLAGS | The edition of the instance. |
+| `gcloud bigtable instances create` | `--instance-type=INSTANCE_TYPE` | OPTIONAL FLAGS | (DEPRECATED) The type of instance to create. Default: "PRODUCTION". |
+| `gcloud bigtable instances create` | `--tags=[KEY=VALUE,...]` | OPTIONAL FLAGS | List of tags KEY=VALUE pairs to bind. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is), including the values of keys such as `name` and `network` in `--cluster-config=key=value,...` are written as placeholders (`ID`), also in their descriptions.
 - Deprecated (quoted from the 593.0.0 help; the migration target is the one the help names): `gcloud bigtable instances create --cluster`: "The --cluster argument is deprecated; use --cluster-config instead."; `gcloud bigtable instances create --cluster-num-nodes`: "The --cluster-num-nodes argument is deprecated; use --cluster-config instead."; `gcloud bigtable instances create --cluster-zone`: "The --cluster-zone argument is deprecated; use --cluster-config instead."; `gcloud bigtable instances create --instance-type`: "The --instance-type argument is deprecated. DEVELOPMENT instances are no longer offered. All instances are of type PRODUCTION.".
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/bigtable/instances/create (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
