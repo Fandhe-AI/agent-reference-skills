@@ -76,7 +76,7 @@ module.exports = {
 - The Storybook 11 migration guide lists "Test runner" under unsupported setups: "`@storybook/test-runner` is incompatible with Storybook 11", with a pointer to the Vitest addon migration guide and, for Webpack-based frameworks, to the MIGRATION.md section "test-runner support removed" (https://github.com/storybookjs/storybook/blob/next/MIGRATION.md#test-runner-support-removed; that section itself was not fetched).
 - The Vitest addon migration guide (11.0.3) says: if you cannot switch to Vite, keep using Storybook 10.x, or follow those notes to set up Playwright to run your stories as tests. No replacement test-runner page or relocation was found in the 11.0.3 docs.
 - Source: https://storybook.js.org/docs/releases/migration-guide (Storybook v11.0.3, fetched 2026-12-10).
-- The notes below describe the 10.x test-runner (v10.6.2 docs) and are not updated for 11.
+### 10.x notes
 
 - 10.x only: superseded by the Vitest addon (Vitest browser mode); the 10.x docs said to keep the test runner for Webpack / RsPack builders or Angular (`@storybook/angular`). In 11 the test-runner is incompatible and Webpack projects must move to a Vite-based framework (see the Vitest addon migration guide).
 - `test-storybook --eject` generates `test-runner-jest.config.js`; `testEnvironmentOptions` can be extended because it uses jest-playwright.

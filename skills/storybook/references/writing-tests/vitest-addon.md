@@ -130,12 +130,13 @@ storybookTest({
 
 ## Notes
 
-- Vitest 5 browser tests are supported (10.6.1, CHANGELOG: "Addon Vitest: Support Vitest 5 browser tests - #36270"). The requirements list above is unchanged between the 10.6.2 and 10.6.7 docs
+- Vitest 5 browser tests are supported (10.6.1, CHANGELOG: "Addon Vitest: Support Vitest 5 browser tests - #36270"). The requirements list above (Vitest >= 3.0) is unchanged between the 10.6.2 and 10.6.7 docs; the 11.0.3 docs add SolidJS (see the 11.0 note below)
 - Does **not** require a running Storybook instance to execute tests
 - For projects with existing Vitest tests, use a separate test project to define separate configurations for Storybook tests and other tests
 - Playwright browser binaries must be installed: `playwright install`
 - 11.0: SolidJS is added to the supported renderers (the Vite framework linked in the docs is `storybook-solidjs-vite`, https://github.com/solidjs-community/storybook). The Webpack builder is not supported; migrate to Vite (see the migration guide).
-- 11.0: the docs' Vitest config examples no longer set `setupFiles: ['./.storybook/vitest.setup.ts']` and use `storybookScript: 'yarn storybook'` (without `--no-open`); the Vitest 3 workspace-file example and the "Comparison to the test runner" section were removed (the comparison table moved to the migration guide), as was the `m.createRoot is not a function` React FAQ.
+- 11.0: the docs' Vitest config examples no longer set `setupFiles: ['./.storybook/vitest.setup.ts']` and use `storybookScript: 'yarn storybook'` (without `--no-open`). The docs do not state why `setupFiles` was dropped or whether preview decorators / globalTypes / parameters are applied automatically in 11; if migrating from 10.x, check the migration guide before removing an existing `setupFiles` entry.
+- 11.0: the Vitest 3 workspace-file example and the "Comparison to the test runner" section were removed (the comparison table moved to the migration guide), as was the `m.createRoot is not a function` React FAQ. The 11.0.3 docs show `test.projects` only, while the Requirements line still says Vitest >= 3.0; the docs do not say how Vitest 3.0-3.1 users should configure it.
 - Source: https://storybook.js.org/docs/writing-tests/integrations/vitest-addon (Storybook v11.0.3, fetched 2026-12-10).
 
 ### Isolating Storybook tests from other tests
