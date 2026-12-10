@@ -521,6 +521,7 @@ where the `build-output` would be a directory that contains an `index.js` file w
 - Distance: Lambda functions are the aws-lambda skill; running code on Cloudflare Workers, Vercel or Google Cloud Run functions is the cloudflare-workers, vercel and gcp-run skills. Docker bundling here means the CDK bundling option; Dockerfile and image build usage itself is the docker skill. CDK is the AWS tool that synthesizes CloudFormation templates; Google Cloud IaC (Terraform / Infrastructure Manager) is the gcp-iac skill and CloudFormation template syntax is the aws-cloudformation skill.
 - Adapted from the official docs: in the `commandHooks` example the paths `inputDir` and `outputDir` are escaped with a `shellQuote` helper (single quotes, with each embedded `'` written as `'\''`), because the returned commands are run through a POSIX shell and the paths may contain spaces or shell metacharacters; double quotes alone would still let `$()`, backticks and `"` in a path be interpreted by the shell.
 - Corrected from the official docs: the source writes `NODEJ_16_X` in the sentence about the default runtime when `@aws-cdk/aws-lambda-nodejs:useLatestRuntimeVersion` is disabled; the identifier is `NODEJS_16_X` (a typo in the source), and the body is corrected accordingly.
+- Deprecated: https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_lambda_nodejs-readme.html (retrieved 2026-12-02) states "The NodeJS runtime of Node 16 will be deprecated by Lambda on June 12, 2024."
 
 ## Related
 
