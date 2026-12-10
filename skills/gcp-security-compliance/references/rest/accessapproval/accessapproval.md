@@ -6,7 +6,7 @@ source: https://accessapproval.googleapis.com/$discovery/rest?version=v1
 
 ## Signature / Usage
 
-Base URL: `https://accessapproval.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v1).
+Base URL: `https://accessapproval.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v1). The URL and parameters shown for a method come from the first version on its `Versions` line; a request or response type marked with a version, such as `Type` (v1), applies to that version and links to the definition of that version, a type marked with several versions, such as `Type` (v1, v1beta1), has one definition for those versions, a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and parameters of another version, see the pinned Discovery document of that version linked on the `Generated from` line in Notes.
 
 ### `accessapproval.folders.approvalRequests.approve`
 
@@ -16,10 +16,6 @@ Base URL: `https://accessapproval.googleapis.com`. Methods are listed by `id`; t
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: `ApproveApprovalRequestMessage`; Response: `ApprovalRequest`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | Name of the approval request to approve. |
-
 ### `accessapproval.folders.approvalRequests.dismiss`
 
 - Versions: v1
@@ -27,10 +23,6 @@ Base URL: `https://accessapproval.googleapis.com`. Methods are listed by `id`; t
 - Dismisses a request. Returns the updated ApprovalRequest. NOTE: When a request is dismissed, it is considered ignored. Dismissing a request does not prevent access granted by other Access Approval requests. Returns NOT_FOUND if the request does not exist. Returns FAILED_PRECONDITION if the request exists but is not in a pending state.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: `DismissApprovalRequestMessage`; Response: `ApprovalRequest`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | Name of the ApprovalRequest to dismiss. |
 
 ### `accessapproval.folders.approvalRequests.get`
 
@@ -40,10 +32,6 @@ Base URL: `https://accessapproval.googleapis.com`. Methods are listed by `id`; t
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `ApprovalRequest`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | The name of the approval request to retrieve. Format: "{projects\|folders\|organizations}/{id}/approvalRequests/{approval_request}" |
-
 ### `accessapproval.folders.approvalRequests.invalidate`
 
 - Versions: v1
@@ -51,10 +39,6 @@ Base URL: `https://accessapproval.googleapis.com`. Methods are listed by `id`; t
 - Invalidates an existing ApprovalRequest. Returns the updated ApprovalRequest. NOTE: This action revokes Google access based on this approval request. If the resource has other active approvals, access will remain granted. Returns FAILED_PRECONDITION if the request exists but is not in an approved state.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: `InvalidateApprovalRequestMessage`; Response: `ApprovalRequest`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | Name of the ApprovalRequest to invalidate. |
 
 ### `accessapproval.folders.approvalRequests.list`
 
@@ -64,13 +48,6 @@ Base URL: `https://accessapproval.googleapis.com`. Methods are listed by `id`; t
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `ListApprovalRequestsResponse`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `parent` | path | string | yes | The parent resource. This may be "projects/{project}", "folders/{folder}", or "organizations/{organization}". |
-| `filter` | query | string | no | A filter on the type of approval requests to retrieve. Must be one of the following values: \* \[not set\]: Requests that are pending or have active approvals. \* ALL: All requests. \* PENDING: Only pending requests. \* ACTIVE: Only active (i.e. currently approved) requests. \* DISMISSED: Only requests that have been dismissed, or requests that are not approved and past expiration. \* EXPIRED: Only requests that have been approved, and the approval has expired. \* HISTORY: Active, dismissed and expired requests. |
-| `pageSize` | query | integer (int32) | no | Requested page size. |
-| `pageToken` | query | string | no | A token identifying the page of results to return. |
-
 ### `accessapproval.folders.deleteAccessApprovalSettings`
 
 - Versions: v1
@@ -78,10 +55,6 @@ Base URL: `https://accessapproval.googleapis.com`. Methods are listed by `id`; t
 - Deletes the settings associated with a project, folder, or organization. This will have the effect of disabling Access Approval for the resource. Access Approval may remain active based on parent resource settings. To confirm the effective settings, call GetAccessApprovalSettings and verify effective setting is disabled.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `Empty`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | Name of the AccessApprovalSettings to delete. |
 
 ### `accessapproval.folders.getAccessApprovalSettings`
 
@@ -91,10 +64,6 @@ Base URL: `https://accessapproval.googleapis.com`. Methods are listed by `id`; t
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `AccessApprovalSettings`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | The name of the AccessApprovalSettings to retrieve. Format: "{projects\|folders\|organizations}/{id}/accessApprovalSettings" |
-
 ### `accessapproval.folders.getServiceAccount`
 
 - Versions: v1
@@ -102,10 +71,6 @@ Base URL: `https://accessapproval.googleapis.com`. Methods are listed by `id`; t
 - Retrieves the service account that is used by Access Approval to access KMS keys for signing approved approval requests.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `AccessApprovalServiceAccount`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | Name of the AccessApprovalServiceAccount to retrieve. |
 
 ### `accessapproval.folders.updateAccessApprovalSettings`
 
@@ -115,11 +80,6 @@ Base URL: `https://accessapproval.googleapis.com`. Methods are listed by `id`; t
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: `AccessApprovalSettings`; Response: `AccessApprovalSettings`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | The resource name of the settings. Format is one of: \* "projects/{project}/accessApprovalSettings" \* "folders/{folder}/accessApprovalSettings" \* "organizations/{organization}/accessApprovalSettings" |
-| `updateMask` | query | string (google-fieldmask) | no | The update mask applies to the settings. Only the top level fields of AccessApprovalSettings (notification_emails & enrolled_services) are supported. For each field, if it is included, the currently stored value will be entirely overwritten with the value of the field passed in this request. For the `FieldMask` definition, see https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#fieldmask If this field is left unset, only the notification_emails field will be updated. |
-
 ### `accessapproval.organizations.approvalRequests.approve`
 
 - Versions: v1
@@ -127,10 +87,6 @@ Base URL: `https://accessapproval.googleapis.com`. Methods are listed by `id`; t
 - Approves a request and returns the updated ApprovalRequest. Returns NOT_FOUND if the request does not exist. Returns FAILED_PRECONDITION if the request exists but is not in a pending state.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: `ApproveApprovalRequestMessage`; Response: `ApprovalRequest`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | Name of the approval request to approve. |
 
 ### `accessapproval.organizations.approvalRequests.dismiss`
 
@@ -140,10 +96,6 @@ Base URL: `https://accessapproval.googleapis.com`. Methods are listed by `id`; t
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: `DismissApprovalRequestMessage`; Response: `ApprovalRequest`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | Name of the ApprovalRequest to dismiss. |
-
 ### `accessapproval.organizations.approvalRequests.get`
 
 - Versions: v1
@@ -151,10 +103,6 @@ Base URL: `https://accessapproval.googleapis.com`. Methods are listed by `id`; t
 - Gets an approval request. Returns NOT_FOUND if the request does not exist.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `ApprovalRequest`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | The name of the approval request to retrieve. Format: "{projects\|folders\|organizations}/{id}/approvalRequests/{approval_request}" |
 
 ### `accessapproval.organizations.approvalRequests.invalidate`
 
@@ -164,10 +112,6 @@ Base URL: `https://accessapproval.googleapis.com`. Methods are listed by `id`; t
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: `InvalidateApprovalRequestMessage`; Response: `ApprovalRequest`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | Name of the ApprovalRequest to invalidate. |
-
 ### `accessapproval.organizations.approvalRequests.list`
 
 - Versions: v1
@@ -175,13 +119,6 @@ Base URL: `https://accessapproval.googleapis.com`. Methods are listed by `id`; t
 - Lists approval requests associated with a project, folder, or organization. Approval requests can be filtered by state (pending, active, dismissed). The order is reverse chronological.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `ListApprovalRequestsResponse`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `parent` | path | string | yes | The parent resource. This may be "projects/{project}", "folders/{folder}", or "organizations/{organization}". |
-| `filter` | query | string | no | A filter on the type of approval requests to retrieve. Must be one of the following values: \* \[not set\]: Requests that are pending or have active approvals. \* ALL: All requests. \* PENDING: Only pending requests. \* ACTIVE: Only active (i.e. currently approved) requests. \* DISMISSED: Only requests that have been dismissed, or requests that are not approved and past expiration. \* EXPIRED: Only requests that have been approved, and the approval has expired. \* HISTORY: Active, dismissed and expired requests. |
-| `pageSize` | query | integer (int32) | no | Requested page size. |
-| `pageToken` | query | string | no | A token identifying the page of results to return. |
 
 ### `accessapproval.organizations.deleteAccessApprovalSettings`
 
@@ -191,10 +128,6 @@ Base URL: `https://accessapproval.googleapis.com`. Methods are listed by `id`; t
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `Empty`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | Name of the AccessApprovalSettings to delete. |
-
 ### `accessapproval.organizations.getAccessApprovalSettings`
 
 - Versions: v1
@@ -202,10 +135,6 @@ Base URL: `https://accessapproval.googleapis.com`. Methods are listed by `id`; t
 - Gets the Access Approval settings associated with a project, folder, or organization.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `AccessApprovalSettings`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | The name of the AccessApprovalSettings to retrieve. Format: "{projects\|folders\|organizations}/{id}/accessApprovalSettings" |
 
 ### `accessapproval.organizations.getServiceAccount`
 
@@ -215,10 +144,6 @@ Base URL: `https://accessapproval.googleapis.com`. Methods are listed by `id`; t
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `AccessApprovalServiceAccount`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | Name of the AccessApprovalServiceAccount to retrieve. |
-
 ### `accessapproval.organizations.updateAccessApprovalSettings`
 
 - Versions: v1
@@ -226,11 +151,6 @@ Base URL: `https://accessapproval.googleapis.com`. Methods are listed by `id`; t
 - Updates the settings associated with a project, folder, or organization. Settings to update are determined by the value of field_mask.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: `AccessApprovalSettings`; Response: `AccessApprovalSettings`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | The resource name of the settings. Format is one of: \* "projects/{project}/accessApprovalSettings" \* "folders/{folder}/accessApprovalSettings" \* "organizations/{organization}/accessApprovalSettings" |
-| `updateMask` | query | string (google-fieldmask) | no | The update mask applies to the settings. Only the top level fields of AccessApprovalSettings (notification_emails & enrolled_services) are supported. For each field, if it is included, the currently stored value will be entirely overwritten with the value of the field passed in this request. For the `FieldMask` definition, see https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#fieldmask If this field is left unset, only the notification_emails field will be updated. |
 
 ### `accessapproval.projects.approvalRequests.approve`
 
@@ -240,10 +160,6 @@ Base URL: `https://accessapproval.googleapis.com`. Methods are listed by `id`; t
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: `ApproveApprovalRequestMessage`; Response: `ApprovalRequest`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | Name of the approval request to approve. |
-
 ### `accessapproval.projects.approvalRequests.dismiss`
 
 - Versions: v1
@@ -251,10 +167,6 @@ Base URL: `https://accessapproval.googleapis.com`. Methods are listed by `id`; t
 - Dismisses a request. Returns the updated ApprovalRequest. NOTE: When a request is dismissed, it is considered ignored. Dismissing a request does not prevent access granted by other Access Approval requests. Returns NOT_FOUND if the request does not exist. Returns FAILED_PRECONDITION if the request exists but is not in a pending state.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: `DismissApprovalRequestMessage`; Response: `ApprovalRequest`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | Name of the ApprovalRequest to dismiss. |
 
 ### `accessapproval.projects.approvalRequests.get`
 
@@ -264,10 +176,6 @@ Base URL: `https://accessapproval.googleapis.com`. Methods are listed by `id`; t
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `ApprovalRequest`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | The name of the approval request to retrieve. Format: "{projects\|folders\|organizations}/{id}/approvalRequests/{approval_request}" |
-
 ### `accessapproval.projects.approvalRequests.invalidate`
 
 - Versions: v1
@@ -275,10 +183,6 @@ Base URL: `https://accessapproval.googleapis.com`. Methods are listed by `id`; t
 - Invalidates an existing ApprovalRequest. Returns the updated ApprovalRequest. NOTE: This action revokes Google access based on this approval request. If the resource has other active approvals, access will remain granted. Returns FAILED_PRECONDITION if the request exists but is not in an approved state.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: `InvalidateApprovalRequestMessage`; Response: `ApprovalRequest`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | Name of the ApprovalRequest to invalidate. |
 
 ### `accessapproval.projects.approvalRequests.list`
 
@@ -288,13 +192,6 @@ Base URL: `https://accessapproval.googleapis.com`. Methods are listed by `id`; t
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `ListApprovalRequestsResponse`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `parent` | path | string | yes | The parent resource. This may be "projects/{project}", "folders/{folder}", or "organizations/{organization}". |
-| `filter` | query | string | no | A filter on the type of approval requests to retrieve. Must be one of the following values: \* \[not set\]: Requests that are pending or have active approvals. \* ALL: All requests. \* PENDING: Only pending requests. \* ACTIVE: Only active (i.e. currently approved) requests. \* DISMISSED: Only requests that have been dismissed, or requests that are not approved and past expiration. \* EXPIRED: Only requests that have been approved, and the approval has expired. \* HISTORY: Active, dismissed and expired requests. |
-| `pageSize` | query | integer (int32) | no | Requested page size. |
-| `pageToken` | query | string | no | A token identifying the page of results to return. |
-
 ### `accessapproval.projects.deleteAccessApprovalSettings`
 
 - Versions: v1
@@ -302,10 +199,6 @@ Base URL: `https://accessapproval.googleapis.com`. Methods are listed by `id`; t
 - Deletes the settings associated with a project, folder, or organization. This will have the effect of disabling Access Approval for the resource. Access Approval may remain active based on parent resource settings. To confirm the effective settings, call GetAccessApprovalSettings and verify effective setting is disabled.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `Empty`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | Name of the AccessApprovalSettings to delete. |
 
 ### `accessapproval.projects.getAccessApprovalSettings`
 
@@ -315,10 +208,6 @@ Base URL: `https://accessapproval.googleapis.com`. Methods are listed by `id`; t
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `AccessApprovalSettings`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | The name of the AccessApprovalSettings to retrieve. Format: "{projects\|folders\|organizations}/{id}/accessApprovalSettings" |
-
 ### `accessapproval.projects.getServiceAccount`
 
 - Versions: v1
@@ -326,10 +215,6 @@ Base URL: `https://accessapproval.googleapis.com`. Methods are listed by `id`; t
 - Retrieves the service account that is used by Access Approval to access KMS keys for signing approved approval requests.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `AccessApprovalServiceAccount`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | Name of the AccessApprovalServiceAccount to retrieve. |
 
 ### `accessapproval.projects.updateAccessApprovalSettings`
 
@@ -339,26 +224,198 @@ Base URL: `https://accessapproval.googleapis.com`. Methods are listed by `id`; t
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: `AccessApprovalSettings`; Response: `AccessApprovalSettings`
 
+### Example request
+
+Generated from the Discovery entry of `accessapproval.folders.approvalRequests.get` (not in the official docs); replace the upper-case placeholders (path variables from the method's `flatPath`; URL-encode query values) and `ACCESS_TOKEN`. `ACCESS_TOKEN` is an OAuth 2.0 access token for a principal allowed to call the method; the Google Cloud client libraries (the gcp-client-libraries skill) obtain and send it:
+
+```http
+GET /v1/folders/FOLDER/approvalRequests/APPROVAL_REQUEST HTTP/1.1
+Host: accessapproval.googleapis.com
+Authorization: Bearer ACCESS_TOKEN
+```
+
+## Options / Props
+
+### `accessapproval.folders.approvalRequests.approve` parameters
+
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | The resource name of the settings. Format is one of: \* "projects/{project}/accessApprovalSettings" \* "folders/{folder}/accessApprovalSettings" \* "organizations/{organization}/accessApprovalSettings" |
+| `name` | path | string | yes | Name of the approval request to approve. Format for this method (from its `flatPath`): `folders/{foldersId}/approvalRequests/{approvalRequestsId}`. |
+
+### `accessapproval.folders.approvalRequests.dismiss` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Name of the ApprovalRequest to dismiss. Format for this method (from its `flatPath`): `folders/{foldersId}/approvalRequests/{approvalRequestsId}`. |
+
+### `accessapproval.folders.approvalRequests.get` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | The name of the approval request to retrieve. Format: "{projects\|folders\|organizations}/{id}/approvalRequests/{approval_request}" Format for this method (from its `flatPath`): `folders/{foldersId}/approvalRequests/{approvalRequestsId}`. |
+
+### `accessapproval.folders.approvalRequests.invalidate` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Name of the ApprovalRequest to invalidate. Format for this method (from its `flatPath`): `folders/{foldersId}/approvalRequests/{approvalRequestsId}`. |
+
+### `accessapproval.folders.approvalRequests.list` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `parent` | path | string | yes | The parent resource. This may be, "folders/{folder}", or "organizations/{organization}". Format for this method (from its `flatPath`): `folders/{foldersId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
+| `filter` | query | string | no | A filter on the type of approval requests to retrieve. Must be one of the following values: \* \[not set\]: Requests that are pending or have active approvals. \* ALL: All requests. \* PENDING: Only pending requests. \* ACTIVE: Only active (i.e. currently approved) requests. \* DISMISSED: Only requests that have been dismissed, or requests that are not approved and past expiration. \* EXPIRED: Only requests that have been approved, and the approval has expired. \* HISTORY: Active, dismissed and expired requests. |
+| `pageSize` | query | integer (int32) | no | Requested page size. |
+| `pageToken` | query | string | no | A token identifying the page of results to return. In the REST JSON response the field is `nextPageToken` (`ListApprovalRequestsResponse`); pass its value as `pageToken`. |
+
+### `accessapproval.folders.deleteAccessApprovalSettings` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Name of the AccessApprovalSettings to delete. Format for this method (from its `flatPath`): `folders/{foldersId}/accessApprovalSettings`. |
+
+### `accessapproval.folders.getAccessApprovalSettings` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | The name of the AccessApprovalSettings to retrieve. Format: "{projects\|folders\|organizations}/{id}/accessApprovalSettings" Format for this method (from its `flatPath`): `folders/{foldersId}/accessApprovalSettings`. |
+
+### `accessapproval.folders.getServiceAccount` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Name of the AccessApprovalServiceAccount to retrieve. Format for this method (from its `flatPath`): `folders/{foldersId}/serviceAccount`. |
+
+### `accessapproval.folders.updateAccessApprovalSettings` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | The resource name of the settings. Format is one of: \* \* "folders/{folder}/accessApprovalSettings" \* "organizations/{organization}/accessApprovalSettings". Format for this method (from its `flatPath`): `folders/{foldersId}/accessApprovalSettings`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
 | `updateMask` | query | string (google-fieldmask) | no | The update mask applies to the settings. Only the top level fields of AccessApprovalSettings (notification_emails & enrolled_services) are supported. For each field, if it is included, the currently stored value will be entirely overwritten with the value of the field passed in this request. For the `FieldMask` definition, see https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#fieldmask If this field is left unset, only the notification_emails field will be updated. |
 
-### Example request skeleton
+### `accessapproval.organizations.approvalRequests.approve` parameters
 
-Generated from the Discovery entry of `accessapproval.folders.approvalRequests.get` (not in the official docs); replace the `{...}` path variables (URL-encode query values):
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Name of the approval request to approve. Format for this method (from its `flatPath`): `organizations/{organizationsId}/approvalRequests/{approvalRequestsId}`. |
 
-```bash
-curl -X GET \
-  -H "Authorization: Bearer $(gcloud auth print-access-token)" \
-  "https://accessapproval.googleapis.com/v1/{+name}"
-```
+### `accessapproval.organizations.approvalRequests.dismiss` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Name of the ApprovalRequest to dismiss. Format for this method (from its `flatPath`): `organizations/{organizationsId}/approvalRequests/{approvalRequestsId}`. |
+
+### `accessapproval.organizations.approvalRequests.get` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | The name of the approval request to retrieve. Format: "{projects\|folders\|organizations}/{id}/approvalRequests/{approval_request}" Format for this method (from its `flatPath`): `organizations/{organizationsId}/approvalRequests/{approvalRequestsId}`. |
+
+### `accessapproval.organizations.approvalRequests.invalidate` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Name of the ApprovalRequest to invalidate. Format for this method (from its `flatPath`): `organizations/{organizationsId}/approvalRequests/{approvalRequestsId}`. |
+
+### `accessapproval.organizations.approvalRequests.list` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `parent` | path | string | yes | The parent resource. This may be, "folders/{folder}", or "organizations/{organization}". Format for this method (from its `flatPath`): `organizations/{organizationsId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
+| `filter` | query | string | no | A filter on the type of approval requests to retrieve. Must be one of the following values: \* \[not set\]: Requests that are pending or have active approvals. \* ALL: All requests. \* PENDING: Only pending requests. \* ACTIVE: Only active (i.e. currently approved) requests. \* DISMISSED: Only requests that have been dismissed, or requests that are not approved and past expiration. \* EXPIRED: Only requests that have been approved, and the approval has expired. \* HISTORY: Active, dismissed and expired requests. |
+| `pageSize` | query | integer (int32) | no | Requested page size. |
+| `pageToken` | query | string | no | A token identifying the page of results to return. In the REST JSON response the field is `nextPageToken` (`ListApprovalRequestsResponse`); pass its value as `pageToken`. |
+
+### `accessapproval.organizations.deleteAccessApprovalSettings` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Name of the AccessApprovalSettings to delete. Format for this method (from its `flatPath`): `organizations/{organizationsId}/accessApprovalSettings`. |
+
+### `accessapproval.organizations.getAccessApprovalSettings` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | The name of the AccessApprovalSettings to retrieve. Format: "{projects\|folders\|organizations}/{id}/accessApprovalSettings" Format for this method (from its `flatPath`): `organizations/{organizationsId}/accessApprovalSettings`. |
+
+### `accessapproval.organizations.getServiceAccount` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Name of the AccessApprovalServiceAccount to retrieve. Format for this method (from its `flatPath`): `organizations/{organizationsId}/serviceAccount`. |
+
+### `accessapproval.organizations.updateAccessApprovalSettings` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | The resource name of the settings. Format is one of: \* \* "folders/{folder}/accessApprovalSettings" \* "organizations/{organization}/accessApprovalSettings". Format for this method (from its `flatPath`): `organizations/{organizationsId}/accessApprovalSettings`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
+| `updateMask` | query | string (google-fieldmask) | no | The update mask applies to the settings. Only the top level fields of AccessApprovalSettings (notification_emails & enrolled_services) are supported. For each field, if it is included, the currently stored value will be entirely overwritten with the value of the field passed in this request. For the `FieldMask` definition, see https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#fieldmask If this field is left unset, only the notification_emails field will be updated. |
+
+### `accessapproval.projects.approvalRequests.approve` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Name of the approval request to approve. Format for this method (from its `flatPath`): `projects/{projectsId}/approvalRequests/{approvalRequestsId}`. |
+
+### `accessapproval.projects.approvalRequests.dismiss` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Name of the ApprovalRequest to dismiss. Format for this method (from its `flatPath`): `projects/{projectsId}/approvalRequests/{approvalRequestsId}`. |
+
+### `accessapproval.projects.approvalRequests.get` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | The name of the approval request to retrieve. Format: "{projects\|folders\|organizations}/{id}/approvalRequests/{approval_request}" Format for this method (from its `flatPath`): `projects/{projectsId}/approvalRequests/{approvalRequestsId}`. |
+
+### `accessapproval.projects.approvalRequests.invalidate` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Name of the ApprovalRequest to invalidate. Format for this method (from its `flatPath`): `projects/{projectsId}/approvalRequests/{approvalRequestsId}`. |
+
+### `accessapproval.projects.approvalRequests.list` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `parent` | path | string | yes | The parent resource. This may be "projects/{project}", "folders/{folder}", or "organizations/{organization}". Format for this method (from its `flatPath`): `projects/{projectsId}`. |
+| `filter` | query | string | no | A filter on the type of approval requests to retrieve. Must be one of the following values: \* \[not set\]: Requests that are pending or have active approvals. \* ALL: All requests. \* PENDING: Only pending requests. \* ACTIVE: Only active (i.e. currently approved) requests. \* DISMISSED: Only requests that have been dismissed, or requests that are not approved and past expiration. \* EXPIRED: Only requests that have been approved, and the approval has expired. \* HISTORY: Active, dismissed and expired requests. |
+| `pageSize` | query | integer (int32) | no | Requested page size. |
+| `pageToken` | query | string | no | A token identifying the page of results to return. In the REST JSON response the field is `nextPageToken` (`ListApprovalRequestsResponse`); pass its value as `pageToken`. |
+
+### `accessapproval.projects.deleteAccessApprovalSettings` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Name of the AccessApprovalSettings to delete. Format for this method (from its `flatPath`): `projects/{projectsId}/accessApprovalSettings`. |
+
+### `accessapproval.projects.getAccessApprovalSettings` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | The name of the AccessApprovalSettings to retrieve. Format: "{projects\|folders\|organizations}/{id}/accessApprovalSettings" Format for this method (from its `flatPath`): `projects/{projectsId}/accessApprovalSettings`. |
+
+### `accessapproval.projects.getServiceAccount` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Name of the AccessApprovalServiceAccount to retrieve. Format for this method (from its `flatPath`): `projects/{projectsId}/serviceAccount`. |
+
+### `accessapproval.projects.updateAccessApprovalSettings` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | The resource name of the settings. Format is one of: \* "projects/{project}/accessApprovalSettings" \* "folders/{folder}/accessApprovalSettings" \* "organizations/{organization}/accessApprovalSettings" Format for this method (from its `flatPath`): `projects/{projectsId}/accessApprovalSettings`. |
+| `updateMask` | query | string (google-fieldmask) | no | The update mask applies to the settings. Only the top level fields of AccessApprovalSettings (notification_emails & enrolled_services) are supported. For each field, if it is included, the currently stored value will be entirely overwritten with the value of the field passed in this request. For the `FieldMask` definition, see https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#fieldmask If this field is left unset, only the notification_emails field will be updated. |
 
 ## Notes
 
-- Generated from the Discovery document(s) v1 of `accessapproval` (retrieved 2026-11-14). Resources on this page: folders, organizations, projects.
-- The Required column is `yes` for path variables and required parameters, and `conditional` when the description says "Required if ..." (mutually exclusive alternatives), when a `parent.child` parameter is required only inside an optional parent message or one branch of a oneof. Path variables are `yes` unless a note below names an alternative route without them.
-- Message schemas (the request and response types named above) are listed under `references/rest-schemas/accessapproval/`; they are the `schemas` section of the Discovery documents in Source.
+- Generated from the Discovery document(s) v1 of `accessapproval` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/accessapproval.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20260807) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/accessapproval.v1.json). Resources on this page: folders, organizations, projects.
+- The Required column is `yes` for path variables and required parameters, and `conditional` when the description says "Required if ..." (mutually exclusive alternatives), when a `parent.child` parameter is required only inside an optional parent message or one branch of a oneof, or when the description says that some requests must specify it (for example, `options.requestedPolicyVersion` must be 3 to get a policy with conditional role bindings). Path variables are `yes` unless a note below names an alternative route without them.
+- Message schemas (the request and response types named above) are listed under `references/rest-schemas/accessapproval/`; they are the `schemas` section of the pinned Discovery documents linked on the `Generated from` line.
+- Shortened from the Discovery document: the path variables marked "Shortened from the Discovery description, which gives the resource-name format of another route" have a description whose resource-name format is that of another route of the API; the table omits that format and shows the format from the method's `flatPath`, which is the route that the method's URL takes. The original descriptions are in the Discovery documents under Source.
 - Source: https://accessapproval.googleapis.com/$discovery/rest?version=v1 (https://developers.google.com/discovery)
 
 ## Related
