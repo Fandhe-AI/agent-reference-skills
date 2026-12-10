@@ -6,7 +6,7 @@ source: https://docs.rs/fandhe-ai-backend-cpu/0.17.2/fandhe_ai_backend_cpu/
 
 `tensor-core` の計算グラフノードを CPU カーネルへ変換して実行するバックエンド。Rayon による並列化を利用する。
 
-- crate 名: `fandhe-ai-backend-cpu`（docs.rs `fandhe-ai-backend-cpu/0.14.0`）
+- crate 名: `fandhe-ai-backend-cpu`（docs.rs `fandhe-ai-backend-cpu/0.17.2`）
 
 ## Signature / Usage
 

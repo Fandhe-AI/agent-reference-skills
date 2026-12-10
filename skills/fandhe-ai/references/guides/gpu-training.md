@@ -199,6 +199,7 @@ ROCm は `Unsupported` です。
 
 - `fit_on` 系は crates.io では 0.16.0 から提供しています（2026-12-01 公開）。 `fandhe-ai = "0.15.0"` 以前には含まれません。インストール手順は [Getting Started](../getting-started/installation.md) を参照してください。
 - `fit_on` 系の導入版 0.16.0 はサイト原稿の記述で、`fandhe-ai` 0.17.2 の tarball には 0.14.0 に無い `fit_on` / `fit_on_with_callbacks` / `Verbosity` が存在する
+- Source inconsistency: 本文の「引数は `fit_with_callbacks` に `device` を足した形です」は原文のまま。`metrics` 引数を取る `fit_on_with_callbacks` は `fit_with_metrics` に `device` を足した形（`../api/compat-sequential.md` の表と `fandhe-ai` 0.17.2 の `src/compat/` で確認）
 - `fit_on` 系は暗黙の CPU フォールバックをしない。デバイスが使えないときの切替は呼び出し側で `Err` を見て書く（`backends.md` の fail-fast と同じ）
 - ROCm（`Device::Rocm`）は `fit_on` 未対応（`Unsupported`）。ROCm の `Device` 切替自体は `backends.md`、バックエンド実装は `../internals/backend-rocm.md`
 - GPU のカーネル・プログラミングモデル自体は `nvidia-cuda`・`apple-silicon`・`amd-rocm` スキルの担当。本ページは `compat::Sequential` の学習入口と対応範囲だけを扱う

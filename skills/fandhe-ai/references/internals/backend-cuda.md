@@ -6,7 +6,7 @@ source: https://docs.rs/fandhe-ai-backend-cuda/0.17.2/fandhe_ai_backend_cuda/
 
 `tensor-core` の計算グラフノードを NVRTC 経由でコンパイルした CUDA カーネルとして実行するバックエンド。
 
-- crate 名: `fandhe-ai-backend-cuda`（docs.rs `fandhe-ai-backend-cuda/0.14.0`）
+- crate 名: `fandhe-ai-backend-cuda`（docs.rs `fandhe-ai-backend-cuda/0.17.2`）
 - `cudarc` を dynamic-loading 方式の無条件依存として使用し、CUDA toolkit 未インストール環境でもビルドが通る（実行時のみ toolkit を要求）
 
 ## Signature / Usage

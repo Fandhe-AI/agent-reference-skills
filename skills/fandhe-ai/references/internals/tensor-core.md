@@ -6,7 +6,7 @@ source: https://docs.rs/fandhe-ai-tensor-core/0.17.2/fandhe_ai_tensor_core/
 
 `fandhe-ai` の全バックエンド共通のテンソル表現・デバイス抽象・メモリ管理を提供する基盤クレート。
 
-- crate 名: `fandhe-ai-tensor-core`（docs.rs `fandhe-ai-tensor-core/0.14.0`）
+- crate 名: `fandhe-ai-tensor-core`（docs.rs `fandhe-ai-tensor-core/0.17.2`）
 - `Tensor` 型（ストライドレイアウト・共有ストレージ）と、CPU/CUDA/Metal 各バックエンドが実装する `BackendOps` トレイトの定義元
 
 ## Signature / Usage

@@ -37,23 +37,14 @@ Adapted (not in the official docs): 必要コマンドの存在確認用の 1 �
 command -v perl make cc
 ```
 
-### Git 依存（開発版を追従）
-
-```toml
-[dependencies]
-fandhe-ai = { git = "https://github.com/Fandhe-AI/fandhe-ai" }
-```
-
-crates.io 版より新しい未リリース変更を試す場合に使う。リポジトリ名は `Fandhe-AI/fandhe-ai`。
-
-### Path 依存（ローカルクローン時）
+### Path 依存（ローカルクローン時・開発版の追従）
 
 ```toml
 [dependencies]
 fandhe-ai = { path = "../fandhe-ai/crates/facade" }
 ```
 
-リポジトリのディレクトリ名は `crates/facade` だが公開 crate 名は `fandhe-ai`。
+リポジトリのディレクトリ名は `crates/facade` だが公開 crate 名は `fandhe-ai`。crates.io 版より新しい未リリース変更を試す場合は、`--recurse-submodules` を付けずに `git clone https://github.com/Fandhe-AI/fandhe-ai.git` した先を参照する（Git 依存は使えない。`## Notes` 参照）。
 
 ### workspace 構成の確認
 

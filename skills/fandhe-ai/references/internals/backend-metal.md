@@ -6,7 +6,7 @@ source: https://docs.rs/fandhe-ai-backend-metal/0.17.2/fandhe_ai_backend_metal/
 
 `tensor-core` の計算グラフノードを Metal カーネルとして実行する macOS 専用バックエンド。`wgpu` のような抽象層を経由せず `objc2-metal` を直接バインドする。
 
-- crate 名: `fandhe-ai-backend-metal`（docs.rs `fandhe-ai-backend-metal/0.14.0`）
+- crate 名: `fandhe-ai-backend-metal`（docs.rs `fandhe-ai-backend-metal/0.17.2`）
 - 依存: `fandhe-ai-tensor-core`, `half`, `objc2`, `objc2-foundation`, `objc2-metal`
 
 ## Signature / Usage

@@ -6,7 +6,7 @@ source: https://docs.rs/fandhe-ai-tensor-core/0.17.2/fandhe_ai_tensor_core/
 
 `tensor-core` 内の kernel fusion（複数演算を 1 カーネルに融合する）ためのグラフ表現。`BackendOps` を非破壊拡張する `run_fused` に渡すオペークハンドル。
 
-- crate 名: `fandhe-ai-tensor-core`（docs.rs `fandhe-ai-tensor-core/0.14.0`、`FusionPlan` は `struct.FusionPlan.html`）
+- crate 名: `fandhe-ai-tensor-core`（docs.rs `fandhe-ai-tensor-core/0.17.2`、`FusionPlan` は `struct.FusionPlan.html`）
 
 ## Signature / Usage
 

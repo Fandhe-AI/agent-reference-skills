@@ -6,7 +6,7 @@ source: https://docs.rs/fandhe-ai-backend-rocm/0.17.2/fandhe_ai_backend_rocm/
 
 AMD GPU（ROCm）向けの条件付き・実験的バックエンドクレート。HIP / HIPRTC を `libloading` で実行時にロードし、HIPRTC でコンパイルしたカーネルを `tensor-core` の `BackendOps` 骨格として実行する。
 
-- crate 名: `fandhe-ai-backend-rocm`（docs.rs `fandhe-ai-backend-rocm/0.14.0`）。0.14.0 で crates.io に公開され、facade `fandhe-ai` の通常依存
+- crate 名: `fandhe-ai-backend-rocm`（docs.rs `fandhe-ai-backend-rocm/0.17.2`）。0.14.0 で crates.io に公開され、facade `fandhe-ai` の通常依存
 - `#[link]` を使わず `libamdhip64` / `libhiprtc` を実行時に dlopen するため、ROCm 非搭載環境でもビルド・テストが通る（`libloading` は許容依存の第 12 区分。`cudarc` の dynamic-loading と同じ cfg ベース方針）
 - 対応する gfx target は allowlist の `GfxTarget::Gfx942`（CDNA3 / MI300X、wave64）のみ
 

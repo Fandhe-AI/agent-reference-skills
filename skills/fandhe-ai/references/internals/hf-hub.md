@@ -6,7 +6,7 @@ source: https://docs.rs/fandhe-ai-hf-hub/0.17.2/fandhe_ai_hf_hub/
 
 Hugging Face Hub 連携の補助クレート。`repo_id`・revision の検証、branch / tag の commit sha への固定、指定 commit のファイル一覧取得を提供する。`fandhe-ai`（facade）の公開 API だけに依存し、facade は本クレートに依存しない（依存方向は hf-hub → facade の一方向）。
 
-- crate 名: `fandhe-ai-hf-hub`（docs.rs `fandhe-ai-hf-hub/0.14.0`）。0.14.0 で crates.io に公開。**第三者の `hf-hub` クレートとは無関係**（取り違えに注意）
+- crate 名: `fandhe-ai-hf-hub`（docs.rs `fandhe-ai-hf-hub/0.17.2`）。0.14.0 で crates.io に公開。**第三者の `hf-hub` クレートとは無関係**（取り違えに注意）
 - 版は facade と lockstep。依存は `fandhe-ai`・`serde`・`serde_json` と、`cfg(unix)` 限定の `ureq`（`native-tls` + `vendored`）
 - 本カテゴリの他クレートと異なり、`docs/compat-api-scope.md` §0 の限定例外として公開面（`tests/api_surface.rs` の `EXPECTED_LIB_PUBLIC`）に限りサポート対象。ただし facade の安定性保証の外にある
 
