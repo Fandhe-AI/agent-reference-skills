@@ -47,7 +47,7 @@ export default function ButtonEdge({
 - `edgeTypes` オブジェクトでカスタムエッジを登録して `ReactFlow` に渡す
 - `BaseEdge` でパスとマーカーを簡単にレンダリングできる
 - `EdgeLabelRenderer` でインタラクティブなコントロールをエッジ上に配置できる
-- 双方向エッジは `useStore` で対向エッジを検出してパスの曲率を調整
+- Bidirectional edges detect the opposite edge and adjust the path curvature (v13: `useStore` was removed; subscribe with `useEdgesStore` / `useNodesStore`)
 - セルフ接続エッジはカスタムの二次ベジェパスを使用
 
 ---

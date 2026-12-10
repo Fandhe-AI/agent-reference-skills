@@ -8,7 +8,7 @@ A tutorial building a node-based audio playground by combining React Flow with t
 - A Zustand store manages `nodes` / `edges` plus audio-node lifecycle actions (`createNode()`, etc.)
 - Graph changes are propagated to the Web Audio graph via an `updateAudioNode()` function so that connecting/disconnecting React Flow edges connects/disconnects the underlying audio nodes
 - Custom node components (e.g. `Osc`) expose sliders/selects for frequency, waveform, and gain, using the `nodrag` class so controls remain interactive while the canvas is pannable
-- `applyNodeChanges()` / `applyEdgeChanges()` keep the Zustand store in sync with React Flow's change events
+- `changes.applyTo()` (the `NodeChangeset` / `EdgeChangeset` passed to the handlers) keeps the Zustand store in sync with React Flow's change events
 
 ## コード例
 
@@ -27,6 +27,7 @@ osc.start();
 - Audio nodes must be created/started only after a user gesture (browser `AudioContext` autoplay policy)
 - React Flow edge connect/disconnect events are the source of truth for wiring the actual `AudioNode` graph — the two graphs (React Flow's and the Web Audio API's) are kept in sync manually via `updateAudioNode()`
 - Controls inside custom nodes (sliders, selects) need the `nodrag` class to avoid triggering canvas panning
+- Migration (v12 → v13): the tutorial store applies changes with `changes.applyTo(get().nodes)` / `changes.applyTo(get().edges)`. Source: https://reactflow.dev/learn/tutorials/react-flow-and-the-web-audio-api (fetched 2026-12-10)
 
 ## 関連
 

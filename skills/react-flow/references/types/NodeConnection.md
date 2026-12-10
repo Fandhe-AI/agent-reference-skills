@@ -33,5 +33,4 @@ interface NodeConnection {
 ## 関連
 
 - [./Connection.md](./Connection.md)
-- [./HandleConnection.md](./HandleConnection.md)
 - [./Node.md](./Node.md)

@@ -9,12 +9,12 @@ React Flow's internal state can be revealed through three composable devtools co
 | Component | Hook used | What it shows |
 |-----------|-----------|--------------|
 | `NodeInspector` | `useNodes`, `useReactFlow` | Node ID, type, selection status, position, absolute position, measured dimensions, data payload |
-| `ChangeLogger` | `useStore`, `useStoreApi` | `onNodesChange` events as they dispatch |
-| `ViewportLogger` | `useStore` | Viewport x, y, and zoom values in real time |
+| `ChangeLogger` | `useOptionsStore`, `useReactFlowStoreApi` | `onNodesChange` events as they dispatch |
+| `ViewportLogger` | `useViewportStore` | Viewport x, y, and zoom values in real time |
 
 `NodeInspector` uses `<ViewportPortal />` to render inside the React Flow viewport so it transforms with panning and zooming.
 
-`ChangeLogger` intercepts `onNodesChange` by wrapping the user-provided handler with a logging layer using `useStoreApi` to update internal state.
+`ChangeLogger` intercepts `onNodesChange` by wrapping the user-provided handler with a logging layer: `useOptionsStore` reads the handler and `useReactFlowStoreApi` replaces it via `optionsStore.setState()`. The handler receives a `NodeChangeset` (v13).
 
 `ViewportLogger` renders in a `<Panel />` component.
 
@@ -111,29 +111,71 @@ export default function NodeInspector() {
 
 ### ChangeLogger
 
+Code from the example repository (tag `@xyflow/react@13.0.3`); the guide page itself no longer shows the component source.
+
 ```tsx
 import { useEffect, useRef, useState } from 'react';
-import { useStore, useStoreApi, type OnNodesChange, type NodeChange } from '@xyflow/react';
+import { NodeChange, OnNodesChange, useOptionsStore, useReactFlowStoreApi } from '@xyflow/react';
 
-export default function ChangeLogger({ limit = 20 }: { limit?: number }) {
+type ChangeLoggerProps = {
+  color?: string;
+  limit?: number;
+};
+
+type ChangeInfoProps = {
+  change: NodeChange;
+};
+
+function ChangeInfo({ change }: ChangeInfoProps) {
+  const id = 'id' in change ? change.id : '-';
+  const { type } = change;
+
+  return (
+    <div style={{ marginBottom: 4 }}>
+      <div>node id: {id}</div>
+      <div>
+        {type === 'add' ? JSON.stringify(change.item, null, 2) : null}
+        {type === 'dimensions' ? `${change.dimensions?.width} × ${change.dimensions?.height}` : null}
+        {type === 'position' ? `position: ${change.position?.x.toFixed(1)}, ${change.position?.y.toFixed(1)}` : null}
+        {type === 'remove' ? 'remove' : null}
+        {type === 'replace' ? JSON.stringify(change.item, null, 2) : null}
+        {type === 'select' ? (change.selected ? 'select' : 'unselect') : null}
+      </div>
+    </div>
+  );
+}
+
+export default function ChangeLogger({ limit = 20 }: ChangeLoggerProps) {
   const [changes, setChanges] = useState<NodeChange[]>([]);
   const onNodesChangeIntercepted = useRef(false);
-  const onNodesChange = useStore((s) => s.onNodesChange);
-  const store = useStoreApi();
+  const onNodesChange = useOptionsStore((s) => s.onNodesChange);
+  const { optionsStore } = useReactFlowStoreApi();
 
   useEffect(() => {
-    if (!onNodesChange || onNodesChangeIntercepted.current) return;
+    if (!onNodesChange || onNodesChangeIntercepted.current) {
+      return;
+    }
 
     onNodesChangeIntercepted.current = true;
     const userOnNodesChange = onNodesChange;
 
     const onNodesChangeLogger: OnNodesChange = (changes) => {
       userOnNodesChange(changes);
-      setChanges((oldChanges) => [...changes, ...oldChanges].slice(0, limit));
+
+      setChanges((c) => {
+        changes.forEach((change) => {
+          if (c.length >= limit) {
+            c.pop();
+          }
+
+          c = [change, ...c];
+        });
+        return c;
+      });
     };
 
-    store.setState({ onNodesChange: onNodesChangeLogger });
-  }, [onNodesChange, limit]);
+    optionsStore.setState({ onNodesChange: onNodesChangeLogger });
+  }, [onNodesChange]);
 
   return (
     <div className="react-flow__devtools-changelogger">
@@ -141,9 +183,7 @@ export default function ChangeLogger({ limit = 20 }: { limit?: number }) {
       {changes.length === 0 ? (
         <>no changes triggered</>
       ) : (
-        changes.map((change, index) => (
-          <div key={index}>{JSON.stringify(change)}</div>
-        ))
+        changes.map((change, index) => <ChangeInfo key={index} change={change} />)
       )}
     </div>
   );
@@ -184,9 +224,11 @@ function Flow() {
 
 - Each of the three devtools components works independently and can be copied into a project separately
 - `useNodes` re-renders on every node change — this is intentional for debugging but would be a performance issue in production components
-- `ChangeLogger` intercepts the internal `onNodesChange` via `useStoreApi` — use carefully and remove from production builds
+- `ChangeLogger` intercepts the internal `onNodesChange` via `useReactFlowStoreApi` — use carefully and remove from production builds
 - `ViewportPortal` renders content inside the viewport coordinate space; content will pan and zoom with the canvas
 - This implementation is experimental; the React Flow team invites feedback for improvements
+- Migration (v12 → v13): `useStore` / `useStoreApi` are replaced by `useOptionsStore` / `useViewportStore` / `useReactFlowStoreApi`. Source: https://reactflow.dev/learn/advanced-use/devtools-and-debugging (fetched 2026-12-10), https://github.com/xyflow/xyflow/blob/%40xyflow/react%4013.0.3/examples/react/src/examples/DevTools/DevTools/ChangeLogger.tsx
+- The ChangeLogger source above is the example from the tag; its handler iterates over the `NodeChangeset` (`changes.forEach`) and forwards the changeset to the user handler.
 
 ## 関連
 

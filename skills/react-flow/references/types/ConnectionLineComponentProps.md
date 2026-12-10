@@ -9,7 +9,7 @@ type ConnectionLineComponentProps = {
   connectionLineStyle?: CSSProperties;
   connectionLineType: ConnectionLineType;
   fromNode: InternalNode;
-  fromHandle: Handle;
+  fromHandle: HandleBounds;
   fromX: number;
   fromY: number;
   toX: number;
@@ -18,7 +18,7 @@ type ConnectionLineComponentProps = {
   toPosition: Position;
   connectionStatus: 'valid' | 'invalid' | null;
   toNode: InternalNode | null;
-  toHandle: Handle | null;
+  toHandle: HandleBounds | null;
   pointer: XYPosition;
 };
 ```
@@ -30,7 +30,7 @@ type ConnectionLineComponentProps = {
 | `connectionLineStyle` | `CSSProperties` | Styles passed from the `connectionLineStyle` prop on `<ReactFlow />` |
 | `connectionLineType` | `ConnectionLineType` | The line type (bezier, straight, step, etc.) |
 | `fromNode` | `InternalNode` | The source node where the connection originates |
-| `fromHandle` | `Handle` | The source handle where the connection begins |
+| `fromHandle` | `HandleBounds` | The source handle where the connection begins |
 | `fromX` | `number` | X coordinate of the connection origin |
 | `fromY` | `number` | Y coordinate of the connection origin |
 | `toX` | `number` | X coordinate of the current cursor position |
@@ -39,7 +39,7 @@ type ConnectionLineComponentProps = {
 | `toPosition` | `Position` | Position side of the target handle |
 | `connectionStatus` | `"valid" \| "invalid" \| null` | Validation state when hovering over a handle. `"valid"` or `"invalid"` when `isValidConnection` is set; otherwise `null` |
 | `toNode` | `InternalNode \| null` | The target node being hovered (`null` if not over any node) |
-| `toHandle` | `Handle \| null` | The target handle being hovered (`null` if not over a handle) |
+| `toHandle` | `HandleBounds \| null` | The target handle being hovered (`null` if not over a handle) |
 | `pointer` | `XYPosition` | Current pointer/cursor position in canvas coordinates |
 
 ## 使用例
@@ -73,6 +73,7 @@ export function CustomConnectionLine({
 
 - このプロパティ型は `ConnectionLineComponent` と組み合わせて使用する
 - `connectionStatus` は `isValidConnection` コールバックが設定されている場合のみ `"valid"` / `"invalid"` になる
+- Migration (v12 → v13): the type of `fromHandle` / `toHandle` is `HandleBounds` (formerly `Handle`). Source: https://reactflow.dev/learn/troubleshooting/migrate-to-v13 (fetched 2026-12-10)
 
 ## 関連
 

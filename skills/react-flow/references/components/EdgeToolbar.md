@@ -42,6 +42,7 @@ export default memo(CustomEdge);
 - By default the toolbar is hidden unless the edge is selected; use `isVisible={true}` to override this.
 - When multiple edges are selected simultaneously, toolbars may overlap — consider hiding them via `isVisible` in that case.
 - Use `getBezierPath` (or similar) to compute the `centerX` / `centerY` position for the toolbar.
+- 13.0.2: the toolbar uses the elevated `zIndex` so it stacks with its edge. Source: https://github.com/xyflow/xyflow/blob/%40xyflow/react%4013.0.3/packages/react/CHANGELOG.md (fetched 2026-12-10)
 
 ## 関連
 

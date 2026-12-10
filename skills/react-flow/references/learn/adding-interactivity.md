@@ -14,8 +14,8 @@ React Flow はデフォルトではビューポートの処理以外の内部状
 
 ### ヘルパー関数
 
-- `applyNodeChanges(changes, nodes)`: ノードの変更を現在の状態に適用
-- `applyEdgeChanges(changes, edges)`: エッジの変更を現在の状態に適用
+- `changes.applyTo(nodes)`: applies the changes of the `NodeChangeset` received by `onNodesChange` to the current state (v13; `applyNodeChanges` was removed)
+- `changes.applyTo(edges)`: applies the changes of the `EdgeChangeset` received by `onEdgesChange` to the current state (v13; `applyEdgeChanges` was removed)
 - `addEdge(params, edges)`: 新しい接続を edges 配列に追加
 
 ### 有効になる操作
@@ -38,8 +38,6 @@ import {
   Background,
   Controls,
   addEdge,
-  applyEdgeChanges,
-  applyNodeChanges,
   type Node,
   type Edge,
   type OnNodesChange,
@@ -75,12 +73,12 @@ export default function App() {
   const [edges, setEdges] = useState<Edge[]>(initialEdges);
 
   const onNodesChange: OnNodesChange = useCallback(
-    (changes) => setNodes((nodesSnapshot) => applyNodeChanges(changes, nodesSnapshot)),
+    (changes) => setNodes((nodesSnapshot) => changes.applyTo(nodesSnapshot)),
     [],
   );
 
   const onEdgesChange: OnEdgesChange = useCallback(
-    (changes) => setEdges((edgesSnapshot) => applyEdgeChanges(changes, edgesSnapshot)),
+    (changes) => setEdges((edgesSnapshot) => changes.applyTo(edgesSnapshot)),
     [],
   );
 
@@ -148,9 +146,10 @@ export default function App() {
 ## 注意点
 
 - `onNodesChange` と `onEdgesChange` を省略した場合、ノード・エッジの変更が状態に反映されずUIが更新されない
-- `useNodesState` / `useEdgesState` は `useState` + `applyNodeChanges` / `applyEdgeChanges` のショートハンド
+- `useNodesState` / `useEdgesState` are shorthand for `useState` + `changes.applyTo()`
 - `useCallback` の依存配列に注意。`setNodes`/`setEdges` は安定した参照のため依存配列に含めても問題ない
 - `fitView` prop を使うと初期表示時にノード全体が収まるよう自動的にズームが調整される
+- Migration (v12 → v13): `onNodesChange` / `onEdgesChange` receive a `NodeChangeset` / `EdgeChangeset` and apply themselves via `applyTo()`; `applyNodeChanges` / `applyEdgeChanges` are no longer exported. Source: https://reactflow.dev/learn/concepts/adding-interactivity (fetched 2026-12-10), https://reactflow.dev/learn/troubleshooting/migrate-to-v13 (fetched 2026-12-10)
 
 ## 関連
 
