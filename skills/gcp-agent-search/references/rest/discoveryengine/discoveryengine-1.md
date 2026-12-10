@@ -266,7 +266,7 @@ Base URL: `https://discoveryengine.googleapis.com`. Methods are listed by `id`; 
 - `POST https://discoveryengine.googleapis.com/v1/{+parent}/documents:import`
 - Bulk import of multiple Documents. Request processing may be synchronous. Non-existing items are created. Note: It is possible for a subset of the Documents to be successfully updated.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
-- Request: [`GoogleCloudDiscoveryengineV1ImportDocumentsRequest` (v1)](../../rest-schemas/discoveryengine/discoveryengine-3.md#googleclouddiscoveryenginev1importdocumentsrequest), [`GoogleCloudDiscoveryengineV1betaImportDocumentsRequest` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-10.md#googleclouddiscoveryenginev1betaimportdocumentsrequest), [`GoogleCloudDiscoveryengineV1alphaImportDocumentsRequest` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-7.md#googleclouddiscoveryenginev1alphaimportdocumentsrequest); Response: `GoogleLongrunningOperation`
+- Request: [`GoogleCloudDiscoveryengineV1ImportDocumentsRequest` (v1)](../../rest-schemas/discoveryengine/discoveryengine-3.md#googleclouddiscoveryenginev1importdocumentsrequest), [`GoogleCloudDiscoveryengineV1betaImportDocumentsRequest` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-10.md#googleclouddiscoveryenginev1betaimportdocumentsrequest), [`GoogleCloudDiscoveryengineV1alphaImportDocumentsRequest` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-6.md#googleclouddiscoveryenginev1alphaimportdocumentsrequest); Response: `GoogleLongrunningOperation`
 
 ### `discoveryengine.projects.locations.collections.dataStores.branches.documents.list`
 
@@ -687,7 +687,7 @@ Base URL: `https://discoveryengine.googleapis.com`. Methods are listed by `id`; 
 - `GET https://discoveryengine.googleapis.com/v1/{+parent}/servingConfigs`
 - Lists all ServingConfigs linked to this dataStore.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
-- Request: —; Response: [`GoogleCloudDiscoveryengineV1ListServingConfigsResponse` (v1)](../../rest-schemas/discoveryengine/discoveryengine-3.md#googleclouddiscoveryenginev1listservingconfigsresponse), [`GoogleCloudDiscoveryengineV1betaListServingConfigsResponse` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-11.md#googleclouddiscoveryenginev1betalistservingconfigsresponse), [`GoogleCloudDiscoveryengineV1alphaListServingConfigsResponse` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-7.md#googleclouddiscoveryenginev1alphalistservingconfigsresponse)
+- Request: —; Response: [`GoogleCloudDiscoveryengineV1ListServingConfigsResponse` (v1)](../../rest-schemas/discoveryengine/discoveryengine-3.md#googleclouddiscoveryenginev1listservingconfigsresponse), [`GoogleCloudDiscoveryengineV1betaListServingConfigsResponse` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-10.md#googleclouddiscoveryenginev1betalistservingconfigsresponse), [`GoogleCloudDiscoveryengineV1alphaListServingConfigsResponse` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-7.md#googleclouddiscoveryenginev1alphalistservingconfigsresponse)
 
 ### `discoveryengine.projects.locations.collections.dataStores.servingConfigs.patch`
 
@@ -770,7 +770,7 @@ Base URL: `https://discoveryengine.googleapis.com`. Methods are listed by `id`; 
 - `GET https://discoveryengine.googleapis.com/v1/{+parent}/sessions`
 - Lists all Sessions by their parent DataStore.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
-- Request: —; Response: [`GoogleCloudDiscoveryengineV1ListSessionsResponse` (v1)](../../rest-schemas/discoveryengine/discoveryengine-3.md#googleclouddiscoveryenginev1listsessionsresponse), [`GoogleCloudDiscoveryengineV1betaListSessionsResponse` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-11.md#googleclouddiscoveryenginev1betalistsessionsresponse), [`GoogleCloudDiscoveryengineV1alphaListSessionsResponse` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-7.md#googleclouddiscoveryenginev1alphalistsessionsresponse)
+- Request: —; Response: [`GoogleCloudDiscoveryengineV1ListSessionsResponse` (v1)](../../rest-schemas/discoveryengine/discoveryengine-3.md#googleclouddiscoveryenginev1listsessionsresponse), [`GoogleCloudDiscoveryengineV1betaListSessionsResponse` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-10.md#googleclouddiscoveryenginev1betalistsessionsresponse), [`GoogleCloudDiscoveryengineV1alphaListSessionsResponse` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-7.md#googleclouddiscoveryenginev1alphalistsessionsresponse)
 
 ### `discoveryengine.projects.locations.collections.dataStores.sessions.patch`
 
@@ -923,7 +923,7 @@ Base URL: `https://discoveryengine.googleapis.com`. Methods are listed by `id`; 
 - `GET https://discoveryengine.googleapis.com/v1/{+parent}/targetSites`
 - Gets a list of TargetSites.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
-- Request: —; Response: [`GoogleCloudDiscoveryengineV1ListTargetSitesResponse` (v1)](../../rest-schemas/discoveryengine/discoveryengine-3.md#googleclouddiscoveryenginev1listtargetsitesresponse), [`GoogleCloudDiscoveryengineV1betaListTargetSitesResponse` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-11.md#googleclouddiscoveryenginev1betalisttargetsitesresponse), [`GoogleCloudDiscoveryengineV1alphaListTargetSitesResponse` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-7.md#googleclouddiscoveryenginev1alphalisttargetsitesresponse)
+- Request: —; Response: [`GoogleCloudDiscoveryengineV1ListTargetSitesResponse` (v1)](../../rest-schemas/discoveryengine/discoveryengine-3.md#googleclouddiscoveryenginev1listtargetsitesresponse), [`GoogleCloudDiscoveryengineV1betaListTargetSitesResponse` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-10.md#googleclouddiscoveryenginev1betalisttargetsitesresponse), [`GoogleCloudDiscoveryengineV1alphaListTargetSitesResponse` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-7.md#googleclouddiscoveryenginev1alphalisttargetsitesresponse)
 
 ### `discoveryengine.projects.locations.collections.dataStores.siteSearchEngine.targetSites.operations.get`
 
@@ -1051,7 +1051,7 @@ Authorization: Bearer ACCESS_TOKEN
 |---|---|---|---|---|
 | `parent` | path | string | yes | Required. Format: `billingAccounts/{billing_account}`. |
 | `pageSize` | query | integer (int32) | no | Optional. Not supported. |
-| `pageToken` | query | string | no | Optional. Not supported. In the REST JSON response the field is `nextPageToken` (`GoogleCloudDiscoveryengineV1alphaListBillingAccountLicenseConfigsResponse`); pass its value as `pageToken`. |
+| `pageToken` | query | string | no | Optional. Not supported. |
 
 ### `discoveryengine.billingAccounts.billingAccountLicenseConfigs.retractLicenseConfig` parameters
 
