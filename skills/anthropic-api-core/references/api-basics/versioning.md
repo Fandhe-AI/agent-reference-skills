@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/api/versioning / last verified: 2026-11-14 -->
+<!-- source: https://platform.claude.com/docs/en/api/versioning / last verified: 2026-12-10 -->
 
 # Versions
 
@@ -32,4 +32,5 @@ anthropic-version: 2026-10-21
 ## Related
 
 - [overview](./overview.md)
+- [migration-2026-10-21.md](./migration-2026-10-21.md)
 - [errors](./errors.md)

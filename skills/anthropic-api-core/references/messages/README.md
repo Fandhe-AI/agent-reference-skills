@@ -24,3 +24,5 @@ Tool use・Agent Skills (SKILL.md)・MCP connector の詳細は anthropic-api-to
 | Coordinates and bounding boxes | 画像リサイズ・ピクセル座標。抽出座標と元画像の対応 | [vision-coordinates.md](./vision-coordinates.md) |
 | Vision | 画像分析。base64 / URL / Files API file_id 形式でのソース指定 | [vision.md](./vision.md) |
 | Using the Messages API | Messages API の実用パターン。基本リクエスト・マルチターン・prefill・vision | [working-with-messages.md](./working-with-messages.md) |
+| Message threads (beta) | サーバー側に会話を短時間保持し、続きのターンは新規メッセージと前回 `id` だけ送信。`message-threads-2026-08-12` | [message-threads.md](./message-threads.md) |
+| Text watermark | Claude 生成テキストの透かし。透かしが必要な旧モデルでは temperature / top_p / top_k を省略 | [text-watermark.md](./text-watermark.md) |

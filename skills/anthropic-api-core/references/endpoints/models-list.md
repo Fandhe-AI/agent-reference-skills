@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/api/models/list.md / last verified: 2026-11-14 -->
+<!-- source: https://platform.claude.com/docs/en/api/models/list.md / last verified: 2026-12-10 -->
 
 # List Models
 
@@ -39,10 +39,15 @@ curl https://api.anthropic.com/v1/models \
 | Name | Type | Description |
 |------|------|-------------|
 | `data` | array of `ModelInfo` | `id`, `display_name`, `created_at`, `max_input_tokens`, `max_tokens`, `type: "model"`, `capabilities`, `lifecycle` (`"active"` \| `"deprecated"` \| `"retired"`), `deprecated_at` (RFC 3339 or null), `retires_at` (RFC 3339 or null; scheduled retirement, `lifecycle` is the retirement signal), `line` (`"haiku"` \| `"sonnet"` \| `"opus"` \| `"fable"` \| `"mythos"` or null; don't infer from `id`) |
-| `data[].capabilities` | `ModelCapabilities` | Each entry has `supported: boolean` plus sub-fields where relevant: `batch`, `citations`, `code_execution`, `image_input`, `pdf_input`, `structured_outputs` (all `{ supported }`); `context_management` (`{ supported, clear_thinking_20251015, clear_tool_uses_20250919, compact_20260112 }`); `effort` (`{ supported, low, medium, high, xhigh, max }`); `server_tools` (`{ supported, code_execution, web_search }`); `thinking` (`{ supported, types: { adaptive, between_tools, disabled, enabled } }`) |
+| `data[].capabilities` | `ModelCapabilities` | Each entry has `supported: boolean` plus sub-fields where relevant: `async_tools` (`{ supported }`; the model accepts the `wait_20261101` tool and a `tool_result` with `status: "running"`, added 2026-12-09), `batch`, `citations`, `code_execution`, `image_input`, `pdf_input`, `structured_outputs` (all `{ supported }`); `context_management` (`{ supported, clear_thinking_20251015, clear_tool_uses_20250919, compact_20260112 }`); `effort` (`{ supported, low, medium, high, xhigh, max }`); `server_tools` (`{ supported, code_execution, web_search }`); `thinking` (`{ supported, types: { adaptive, between_tools, disabled, enabled } }`) |
 | `first_id` | string | First ID in `data` |
 | `has_more` | boolean | More results in requested direction |
 | `last_id` | string | Last ID in `data` |
+
+## Notes
+
+- Model retirements (release notes): Claude Sonnet 4.5 (`claude-sonnet-4-5-20250929`, `claude-sonnet-4-5`) retired on the Claude API on 2026-11-30 and now returns an error; Claude Opus 4.5 (`claude-opus-4-5-20251101`, `claude-opus-4-5`) deprecated 2026-11-23 with retirement on the Claude API scheduled for 2027-01-22; fast mode for Claude Opus 4.8 removed 2026-11-30. Use `lifecycle` / `deprecated_at` / `retires_at` above to check programmatically.
+- Source: https://platform.claude.com/docs/en/api/models/list.md, https://platform.claude.com/docs/en/release-notes/overview (retrieved 2026-12-10)
 
 ## Related
 

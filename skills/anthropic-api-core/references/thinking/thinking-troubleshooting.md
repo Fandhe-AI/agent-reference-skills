@@ -10,6 +10,8 @@ Per-model supported thinking types (values not listed as rejected are accepted):
 
 | Model | Thinking types | Default | Rejected with 400 |
 |---|---|---|---|
+| Claude Fable 5.2 | Adaptive only | Always on | `"enabled"`, `"disabled"` |
+| Claude Mythos 5.2 | Adaptive only | Always on | `"enabled"`, `"disabled"` |
 | Claude Fable 5.1 | Adaptive only | Always on | `"enabled"`, `"disabled"` |
 | Claude Mythos 5.1 | Adaptive only | Always on | `"enabled"`, `"disabled"` |
 | Claude Fable 5 | Adaptive only | Always on | `"enabled"`, `"disabled"` |

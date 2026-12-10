@@ -1,7 +1,8 @@
 <!-- source: https://platform.claude.com/docs/en/get-started / last verified: 2026-08-07 -->
 <!-- source: https://platform.claude.com/docs/en/get-api-key / last verified: 2026-08-07 -->
-<!-- source: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart.md / last verified: 2026-10-17 -->
-<!-- source: https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/java.md / last verified: 2026-10-17 -->
+<!-- source: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart.md / last verified: 2026-12-10 -->
+<!-- source: https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/go.md / last verified: 2026-12-10 -->
+<!-- source: https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/java.md / last verified: 2026-12-10 -->
 
 # setup
 
@@ -42,7 +43,7 @@ dotnet add package Anthropic
 ## Go SDK のインストール
 
 ```bash
-go get github.com/anthropics/anthropic-sdk-go
+go get github.com/anthropics/anthropic-sdk-go/v2
 ```
 
 ## Java SDK の依存追加（Gradle）
@@ -50,7 +51,7 @@ go get github.com/anthropics/anthropic-sdk-go
 JDK 8 以上が必要（コード例は JDK 25 の compact source files 形式で記載）。
 
 ```kotlin
-implementation("com.anthropic:anthropic-java:2.73.0")
+implementation("com.anthropic:anthropic-java:3.19.0")
 ```
 
 ## Java SDK の依存追加（Maven）
@@ -59,7 +60,7 @@ implementation("com.anthropic:anthropic-java:2.73.0")
 <dependency>
     <groupId>com.anthropic</groupId>
     <artifactId>anthropic-java</artifactId>
-    <version>2.73.0</version>
+    <version>3.19.0</version>
 </dependency>
 ```
 
@@ -84,7 +85,7 @@ brew install anthropics/tap/ant
 ## ant CLI のインストール（curl / Linux・WSL）
 
 ```bash
-VERSION=1.42.0
+VERSION=2.18.0
 OS=$(uname -s | tr '[:upper:]' '[:lower:]')
 case $(uname -m) in
   x86_64) ARCH=amd64 ;;
@@ -96,10 +97,10 @@ curl -fsSL "https://github.com/anthropics/anthropic-cli/releases/download/v${VER
 
 ## ant CLI のインストール（Go / ソースから）
 
-Go 1.22 以上が必要。
+Go 1.26.10 以上が必要。
 
 ```bash
-go install github.com/anthropics/anthropic-cli/cmd/ant@latest
+go install github.com/anthropics/anthropic-cli/v2/cmd/ant@latest
 export PATH="$PATH:$(go env GOPATH)/bin"
 ```
 
