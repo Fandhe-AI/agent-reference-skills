@@ -129,7 +129,7 @@ Generated example (not in the official docs) describing the first role on this p
 gcloud iam roles describe roles/storage.admin
 ```
 
-This page gives no grant command: choose the least-privileged role that covers the task, and grant it at its lowest-level resource (Bucket) with `gcloud storage buckets add-iam-policy-binding`. To check whether a role can be granted on a specific resource narrower than the project, list the roles grantable on that resource with `gcloud iam list-grantable-roles RESOURCE`, where `RESOURCE` is the full resource name or URI (the command is covered by the gcp-foundation skill).
+This page gives no grant command: choose the least-privileged role that covers the task, and grant it at the resource listed in that role's "Lowest-level resources where you can grant this role" field (Managed folder, Bucket, or Project). The binding command depends on that resource: for example `gcloud storage buckets add-iam-policy-binding` for a Bucket, while a role grantable only on the Project (such as `roles/storage.hmacKeyAdmin` or `roles/storage.expressModeUserAccess`) cannot be granted with it. To check whether a role can be granted on a specific resource narrower than the project, list the roles grantable on that resource with `gcloud iam list-grantable-roles RESOURCE`, where `RESOURCE` is the full resource name or URI (the command is covered by the gcp-foundation skill).
 
 ## Options / Props
 
