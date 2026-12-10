@@ -18,6 +18,7 @@ public fun LazyHorizontalGrid(
     flingBehavior: FlingBehavior = ScrollableDefaults.flingBehavior(),
     userScrollEnabled: Boolean = true,
     overscrollEffect: OverscrollEffect? = rememberOverscrollEffect(),
+    cacheWindow: LazyLayoutCacheWindow = LazyGridDefaults.cacheWindow(state),
     content: LazyGridScope.() -> Unit,
 )
 ```
@@ -42,12 +43,14 @@ LazyHorizontalGrid(rows = GridCells.Fixed(2), modifier = Modifier.height(200.dp)
 | `flingBehavior` | `FlingBehavior` | `ScrollableDefaults.flingBehavior()` | Fling behavior logic. |
 | `userScrollEnabled` | `Boolean` | `true` | Whether user gestures can scroll. |
 | `overscrollEffect` | `OverscrollEffect?` | `rememberOverscrollEffect()` | Overscroll effect. |
+| `cacheWindow` | `LazyLayoutCacheWindow` | `LazyGridDefaults.cacheWindow(state)` | Area ahead of / behind the viewport where items are prefetched and retained (stable since Compose Foundation 1.13; not in 1.12.x). The default does not cache items while the user is not scrolling. |
 | `content` | `LazyGridScope.() -> Unit` | — | DSL block (same shape as `LazyListScope`). |
 
 ## Notes
 
 - Row-based counterpart of `LazyVerticalGrid`; needs an explicit bounded height (e.g. `Modifier.height(...)`) since it scrolls horizontally.
 - Package: `androidx.compose.foundation.lazy.grid`.
+- Since 1.13 the cache window is passed through the `cacheWindow` parameter; see [LazyLayoutCacheWindow](./lazy-layout-cache-window.md). Verified in the Compose Foundation 1.13.1 sources jar (https://dl.google.com/android/maven2/androidx/compose/foundation/foundation-android/1.13.1/foundation-android-1.13.1-sources.jar, retrieved 2026-12-10).
 
 ## Related
 
