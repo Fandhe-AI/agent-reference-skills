@@ -54,6 +54,10 @@ Includes all `useQuery` return properties, plus:
 
 - Imperative fetch calls may interfere with default refetch behaviour, resulting in outdated data. Use these functions only for user-triggered actions or guard with conditions like `hasNextPage && !isFetching`
 
+- `status` (same semantics as `useQuery`): is `error` if the query has an error from a fetch that failed after its retries or if `select` threw; `success` if the query has cached data (even if `select` returns `undefined`) or data from `placeholderData`; otherwise `pending`. `isPending` is `true` when there is no cached data, no `placeholderData` data and no error; `isLoadingError` when the query has an error and no data to display; `isRefetchError` when it has an error and still has data to display
+- `notifyOnChangeProps` accepts `'all'` or an array of result keys
+- Source: https://raw.githubusercontent.com/TanStack/query/release-2026-12-08-0832/docs/framework/react/reference/functions/useInfiniteQuery.md (tag `release-2026-12-08-0832`, fetched 2026-12-10)
+
 ## Related
 
 - [useSuspenseInfiniteQuery](./use-suspense-infinite-query.md)

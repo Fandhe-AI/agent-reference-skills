@@ -60,7 +60,10 @@ function Posts(props) {
 - `initialData` never overwrites existing cache data even if fresher — prefer the full hydration flow for repeated navigation.
 - `dehydrate(...)` only includes **successful** queries by default; use `shouldDehydrateQuery` to include failed ones.
 - Custom SSR setups must escape serialized state to avoid XSS (`JSON.stringify` alone is unsafe) — use `serialize-javascript` or `devalue`.
-- Server `gcTime` defaults to `Infinity` (disables manual GC; memory clears when the request ends). Avoid `gcTime: 0` — it can cause hydration errors; use `2 * 1000` minimum if you need a short value.
+- Server `gcTime` defaults to `Infinity`: no garbage collection timer is scheduled, and the cache is freed together with the `QueryClient` once the request finishes. A `gcTime` set in `defaultOptions` also applies on the server and replaces `Infinity`; to keep it browser-only, use `gcTime: environmentManager.isServer() ? Infinity : 1000 * 60` (`environmentManager` is exported from `@tanstack/react-query`).
+- A finite server `gcTime` schedules a timer per query that keeps the query in memory until it fires (in Node.js the timer also keeps alive the `AsyncLocalStorage` context it was created in). If you set one, call `queryClient.clear()` once you no longer need the client, for example after dehydrating or rendering with it; it removes every query from the cache and can cancel in-flight fetches.
+- Avoid `gcTime: 0` — it can cause hydration errors; use `2 * 1000` minimum if you need a short value.
+- Source: https://raw.githubusercontent.com/TanStack/query/release-2026-12-08-0832/docs/framework/react/guides/ssr.md (tag `release-2026-12-08-0832`, fetched 2026-12-10)
 - For TanStack Start, upstream points to the Start + TanStack Query guide (https://tanstack.com/start/latest/docs/framework/react/guide/tanstack-query) for SSR integration, request-scoped QueryClient setup, and a mutation invalidation example. See the tanstack-start skill.
 - For advanced patterns (streaming, Server Components, Next.js app router), see [advanced-ssr.md](./advanced-ssr.md).
 
