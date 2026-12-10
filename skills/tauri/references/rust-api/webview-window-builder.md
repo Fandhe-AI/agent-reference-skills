@@ -4,7 +4,7 @@ source: https://docs.rs/tauri/2.13.0/tauri/webview/struct.WebviewWindowBuilder.h
 
 # WebviewWindowBuilder
 
-A builder for `WebviewWindow`, a window that hosts a single webview. The `tauri::webview` module (https://docs.rs/tauri/2.12.4/tauri/webview/index.html) also contains `Color`, `Cookie`, `InvokeRequest`, `NewWindowFeatures`, `PageLoadPayload`, `PlatformWebview` (`wry`), `ResolvedScope`, `Url`, `Webview` (`wry`), `WebviewBuilder` (`unstable`), `WebviewWindow`, and enums `DownloadEvent`, `NewWindowResponse`, `PageLoadEvent`, `PermissionKind`, `PermissionResponse`, `ScrollBarStyle`.
+A builder for `WebviewWindow`, a window that hosts a single webview. The `tauri::webview` module (https://docs.rs/tauri/2.13.0/tauri/webview/index.html) also contains `Color`, `Cookie`, `InvokeRequest`, `NewWindowFeatures`, `PageLoadPayload`, `PlatformWebview` (`wry`), `ResolvedScope`, `Url`, `Webview` (`wry`), `WebviewBuilder` (`unstable`), `WebviewWindow`, and enums `DownloadEvent`, `NewWindowResponse`, `PageLoadEvent`, `PermissionKind`, `PermissionResponse`, `ScrollBarStyle`.
 
 ## Signature / Usage
 

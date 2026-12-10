@@ -97,8 +97,9 @@ interface DangerousSettings {   // @since 2.3.0
 - Tauri plugin (Rust-backed `fetch`), not an HTTP client library or server framework (see the fastify / hono skills for server frameworks).
 - Tauri plugin guest-js binding (Rust core + system WebView). Not Electron's API; see the electron skill for Electron.
 - Source: `plugins-workspace@http-v2.10.0` `plugins/http/guest-js/index.ts`
-- At http-v2.10.0 the public `fetch` signature and `ClientOptions` are unchanged; only the request transport changed (the body is sent as a raw IPC payload and the client config travels in the `client-config` header).
-- Source: https://github.com/tauri-apps/plugins-workspace/blob/http-v2.10.0/plugins/http/CHANGELOG.md (fetched 2026-11-14)
+- At http-v2.9.0 the public `fetch` signature and `ClientOptions` are unchanged; only the request transport changed (the body is sent as a raw IPC payload and the client config travels in the `client-config` header).
+- http-v2.10.0 (JS API unchanged): fixes request cancellation (including signals supplied through `Request` objects), resource leaks on cancellation / errors / navigation / window close, and loss of response URL and headers when cloning a cloned response; response statuses outside 200-599 are rejected.
+- Source: https://github.com/tauri-apps/plugins-workspace/blob/http-v2.10.0/plugins/http/CHANGELOG.md (fetched 2026-12-10)
 
 ## Related
 
