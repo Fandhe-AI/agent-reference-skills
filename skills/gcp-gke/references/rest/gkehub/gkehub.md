@@ -1083,7 +1083,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Identifier. Name of the rollout sequence. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/rolloutSequences/{rolloutSequencesId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
+| `name` | path | string | yes | Identifier. Name of the rollout sequence in the format of: projects/{PROJECT_ID}/locations/global/rolloutSequences/{NAME}. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/rolloutSequences/{rolloutSequencesId}`; `{locationsId}` is `global`. |
 | `updateMask` | query | string (google-fieldmask) | no | Optional. The list of fields to update. |
 
 ### `gkehub.projects.locations.rolloutSequences.upgrade` parameters
