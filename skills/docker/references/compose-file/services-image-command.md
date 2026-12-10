@@ -322,6 +322,8 @@ image: busybox
 
 The same works for jobs (`extends` of a job references another job):
 
+Adapted (not in the official docs): `triggers: !override` is added to `nightly-report` so it doesn't inherit `manual: true` from `base-task` (the Jobs reference rejects `manual: true` together with `schedule`).
+
 ```yaml
 jobs:
   base-task:
@@ -335,7 +337,7 @@ jobs:
     extends:
       service: base-task
     command: ./generate-report.sh
-    triggers:
+    triggers: !override
       schedule:
         - "0 3 * * *"
 ```
@@ -352,7 +354,7 @@ Specifies the development configuration for maintaining a container in sync with
 
 - Each service may include a `build` section; if not used, it is ignored and the Compose file is still valid. Build support is an optional aspect of the Compose Specification.
 - The `deploy` section is also optional; if not implemented it is ignored and the Compose file is still valid.
-- Source inconsistency: the job `extends` example above is verbatim from the Workload specification, but the Jobs reference (https://docs.docker.com/reference/compose-file/jobs/, docker/docs @ ae91be2) says Compose rejects `manual: true` together with `schedule`. Because `extends` merges mappings, `nightly-report` may inherit `manual: true` from `base-task`; the official page doesn't say how this resolves. To be safe, don't set `manual: true` on a base job that scheduled jobs extend (omit `manual`, which allows manual runs by default), or replace `triggers` with the `!override` tag. Not verified against Compose 5.8.
+- Adapted from the official docs: the job `extends` example is verbatim from the Workload specification except for `triggers: !override` on `nightly-report`. The Jobs reference (https://docs.docker.com/reference/compose-file/jobs/, docker/docs @ ae91be2) says Compose rejects `manual: true` together with `schedule`, and `extends` merges mappings, so without `!override` the job would inherit `manual: true` from `base-task`. `!override` replacing a mapping under `extends` was confirmed with Docker Compose v5.1.2 for services; the jobs form was not run (jobs need a newer Compose) and isn't verified against Compose 5.8.
 - Docker Compose (container orchestration), not Jetpack Compose: see android-compose-ui / android-compose-components / android-compose-graphics-animation.
 - Source: https://docs.docker.com/reference/compose-file/container-spec/ (docker/docs @ ae91be2, retrieved 2026-12-10 JST). The official `services` page was split: its attributes are now documented on the Container specification (`/reference/compose-file/container-spec/`, attributes shared by services, jobs and `pre_start` init containers), the Workload specification (`/reference/compose-file/workload-spec/`, `build` / `depends_on` / `expose` / `extends` / `healthcheck` / `ports` / `profiles` / `stdin_open` / `tty`) and `/reference/compose-file/services/` (`attach`, `container_name`, `deploy`, `develop`, `external_links`, `links`, `post_start`, `pre_start`, `pre_stop`, `provider`, `restart`, `scale`). Earlier `source:` anchors under `/services/#...` no longer resolve to these attributes.
 
