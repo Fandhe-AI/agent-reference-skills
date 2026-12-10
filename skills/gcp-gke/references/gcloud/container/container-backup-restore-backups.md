@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud beta container backup-restore backups create
 
-Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder, also in its description; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing parent resource with a placeholder (`BACKUP_PLAN_ID`), also in its description; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -25,26 +25,26 @@ SYNOPSIS
 
 EXAMPLES
     To create a backup my-backup in project PROJECT_ID in location us-central1
-    under backup plan my-backup-plan, run:
+    under backup plan BACKUP_PLAN_ID, run:
 
         $ gcloud beta container backup-restore backups create my-backup \
             --project=PROJECT_ID --location=us-central1 \
-            --backup-plan=my-backup-plan
+            --backup-plan=BACKUP_PLAN_ID
 
     To create a backup my-backup in project PROJECT_ID in location us-central1
-    under backup plan my-backup-plan and not wait for the resulting operation
+    under backup plan BACKUP_PLAN_ID and not wait for the resulting operation
     to finish, run:
 
         $ gcloud beta container backup-restore backups create my-backup \
             --project=PROJECT_ID --location=us-central1 \
-            --backup-plan=my-backup-plan --async
+            --backup-plan=BACKUP_PLAN_ID --async
 
     To create a backup my-backup in project PROJECT_ID in location us-central1
-    under backup plan my-backup-plan and wait for the Backup        to complete, run:
+    under backup plan BACKUP_PLAN_ID and wait for the Backup        to complete, run:
 
         $ gcloud beta container backup-restore backups create my-backup \
             --project=PROJECT_ID --location=us-central1 \
-            --backup-plan=my-backup-plan --wait-for-completion
+            --backup-plan=BACKUP_PLAN_ID --wait-for-completion
 ```
 
 ### gcloud beta container backup-restore backups delete
@@ -62,7 +62,7 @@ SYNOPSIS
 
 EXAMPLES
     To delete a backup BACKUP_ID in project PROJECT_ID in location us-central1
-    under backup plan BACKUP_ID-plan, run:
+    under backup plan BACKUP_PLAN_ID, run:
 
         $ gcloud beta container backup-restore backups delete BACKUP_ID \
             --backup-plan=BACKUP_PLAN_ID --project=PROJECT_ID \
@@ -84,7 +84,7 @@ SYNOPSIS
 
 EXAMPLES
     To describe a backup BACKUP_ID in project PROJECT_ID in location
-    us-central1 under backup plan BACKUP_ID-plan, run:
+    us-central1 under backup plan BACKUP_PLAN_ID, run:
 
         $ gcloud beta container backup-restore backups describe BACKUP_ID \
             --backup-plan=BACKUP_PLAN_ID --project=PROJECT_ID \
@@ -129,7 +129,7 @@ SYNOPSIS
 
 EXAMPLES
     To display the IAM policy associated with a backup BACKUP_ID in backup plan
-    BACKUP_ID-plan in project PROJECT_ID in location us-central1, run:
+    BACKUP_PLAN_ID in project PROJECT_ID in location us-central1, run:
 
         $ gcloud beta container backup-restore backups get-iam-policy \
             BACKUP_ID --project=PROJECT_ID --location=us-central1 \
@@ -189,7 +189,7 @@ gcloud beta container backup-restore backups get-iam-policy BACKUP_ID \
 
 ### gcloud beta container backup-restore backups update
 
-Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`BACKUP_PLAN_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`BACKUP_ID`, `BACKUP_PLAN_ID`), also in its description; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -204,10 +204,10 @@ SYNOPSIS
         [--clear-labels | --remove-labels=[KEY,...]] [GCLOUD_WIDE_FLAG ...]
 
 EXAMPLES
-    To update a backup my-backup in project PROJECT_ID in location us-central1
+    To update a backup BACKUP_ID in project PROJECT_ID in location us-central1
     under backup plan BACKUP_PLAN_ID to add new description, run:
 
-        $ gcloud beta container backup-restore backups update 'my-backup' \
+        $ gcloud beta container backup-restore backups update 'BACKUP_ID' \
             --backup-plan=BACKUP_PLAN_ID --project=PROJECT_ID \
             --location=us-central1 --description="New description"
 ```

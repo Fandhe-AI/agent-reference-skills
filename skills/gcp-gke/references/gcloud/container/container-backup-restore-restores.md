@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud beta container backup-restore restores create
 
-Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`BACKUP_ID`, `BACKUP_PLAN_ID`); example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`BACKUP_ID`, `BACKUP_PLAN_ID`, `RESTORE_PLAN_ID`), also in its description; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -26,11 +26,11 @@ SYNOPSIS
 
 EXAMPLES
     To create a restore my-restore in location us-central1 under restore plan
-    my-restore-plan, run:
+    RESTORE_PLAN_ID, run:
 
         $ gcloud beta container backup-restore restores create my-restore \
             --project=PROJECT_ID --location=us-central1 \
-            --restore-plan=my-restore-plan \
+            --restore-plan=RESTORE_PLAN_ID \
             --backup=projects/PROJECT_ID/locations/us-east1/backupPlans/BACKUP_PLAN_ID/backups/BACKUP_ID
 ```
 
@@ -49,7 +49,7 @@ SYNOPSIS
 
 EXAMPLES
     To delete a restore 'RESTORE_ID' in project 'PROJECT_ID' in location
-    'us-central1' under restore plan RESTORE_ID-plan, run:
+    'us-central1' under restore plan RESTORE_PLAN_ID, run:
 
         $ gcloud beta container backup-restore restores delete RESTORE_ID \
             --project=PROJECT_ID --location=us-central1 \
@@ -71,7 +71,7 @@ SYNOPSIS
 
 EXAMPLES
     To describe a restore 'RESTORE_ID' in project 'PROJECT_ID' in location
-    'us-central1' under restore plan RESTORE_ID-plan, run:
+    'us-central1' under restore plan RESTORE_PLAN_ID, run:
 
         $ gcloud beta container backup-restore restores describe \
             RESTORE_ID --project=PROJECT_ID --location=us-central1 \
@@ -95,7 +95,7 @@ SYNOPSIS
 
 EXAMPLES
     To display the IAM policy associated with a restore RESTORE_ID in project
-    PROJECT_ID in location us-central1 under restore plan RESTORE_ID-plan, run:
+    PROJECT_ID in location us-central1 under restore plan RESTORE_PLAN_ID, run:
 
         $ gcloud beta container backup-restore restores get-iam-policy \
             RESTORE_ID --project=PROJECT_ID --location=us-central1 \
@@ -168,7 +168,7 @@ SYNOPSIS
 
 EXAMPLES
     To update a restore RESTORE_ID in project PROJECT_ID in location
-    us-central1 under restore plan RESTORE_ID-plan to add new description, run:
+    us-central1 under restore plan RESTORE_PLAN_ID to add new description, run:
 
         $ gcloud beta container backup-restore restores update RESTORE_ID \
             --project=PROJECT_ID --location=us-central1 \
