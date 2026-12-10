@@ -719,7 +719,7 @@ SYNOPSIS
 
 ### gcloud alpha bigtable app-profiles config export
 
-Adapted (not in the official docs): in this help text, the `export` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `export` examples name the target project with the `PROJECT_ID` placeholder, and those that name a single app profile add `--instance=INSTANCE_ID`; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
