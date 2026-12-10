@@ -10,12 +10,12 @@ Adapt a Vite React project to the Cloudflare Vite plugin: SPA served as static a
 
 Scaffold and install (run the following commands from the new project directory):
 
-Adapted (not in the official docs): `cd cloudflare-vite-tutorial` added so `npm i -D` runs inside the scaffolded project; see Notes.
+Adapted (not in the official docs): `cd cloudflare-vite-tutorial` added so `npm i -D` runs inside the scaffolded project, and the plugin is pinned to `@1` because this tutorial's Wrangler-config flow is v1 only; see Notes.
 
 ```
 npm create vite@latest -- cloudflare-vite-tutorial --template react-ts
 cd cloudflare-vite-tutorial
-npm i -D @cloudflare/vite-plugin wrangler
+npm i -D @cloudflare/vite-plugin@1 wrangler
 ```
 
 `vite.config.ts` (add the plugin after the framework plugin):
@@ -164,6 +164,7 @@ npx wrangler deploy
 
 ## Notes
 
+- v1 only: this tutorial describes `@cloudflare/vite-plugin@1` (Wrangler configuration file, `wrangler deploy`). Source inconsistency: the official page's unpinned install now resolves to v2, which reads `cloudflare.config.ts` and deploys with `cf deploy`; for v2 see `v2-migration.md`.
 - Adapted from the official docs: the official page only says to open the `cloudflare-vite-tutorial` directory in your editor before `npm i -D ...`; an explicit `cd cloudflare-vite-tutorial` was added so the install and all later commands (`npm run build`, `npx wrangler deploy`) run in the project directory. `npm i -D` also installs the template's existing dependencies, so no separate `npm install` is needed.
 - Corrected from the official docs: the official page uses `"name": "my-app"` in the first two configs but `"name": "cloudflare-vite-tutorial"` in the `run_worker_first` config; deploying would then create a different Worker. `my-app` is used throughout (the project directory is still `cloudflare-vite-tutorial`).
 - Equivalent `wrangler.toml` forms exist for each config shown (e.g. `[assets]` with `not_found_handling = "single-page-application"` and `run_worker_first = ["/api/*"]`).
