@@ -39,7 +39,6 @@ For source code and the issue tracker, see [ExtendDB on the GitHub website](http
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ExtendDB.Endpoint.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ExtendDB.Endpoint.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ExtendDB.Differences.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ExtendDB.Differences.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20): merged as "ExtendDB behavior differences from DynamoDB" (decision 2026-12-02).
-- Caution: `AKIAIOSFODNN7EXAMPLE` and `wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY` are the AWS documentation example credential seeded by `extenddb-dev`; they are not real AWS credentials, and the merged Behavior differences section says that `extenddb-dev` is for local development and continuous integration only.
 
 ## Related
 

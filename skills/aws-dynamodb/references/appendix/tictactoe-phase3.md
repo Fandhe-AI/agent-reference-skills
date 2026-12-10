@@ -212,7 +212,6 @@ If you are done testing, you can remove the resources you created to test the Ti
 - Step 4 page (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/TicTacToe.AppClosure.html, Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/TicTacToe.AppClosure.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20): merged as "Step 4: Clean up resources" (decision 2026-12-02).
 - Adapted (not in the official docs): the source policy uses a 12-digit account ID in the two `Games` table ARNs; it is replaced with the placeholder `111122223333`. Use your own account ID.
 - Caution: the example policy is intentionally broad (`dynamodb:ListTables` on `"*"` and `dynamodb:*` on the `Games` table and its indexes). In a real deployment, grant only the actions that the application needs.
-- Caution: `beanstalk.config` shows `secret_key= 284e784d-1a25-4a19-92bf-8eeb7a9example`, a placeholder from the source. Generate your own random value and do not commit it to source control.
 - Caution: Step 4 deletes the `Games` table, terminates the Elastic Beanstalk environment, deletes the IAM role and removes the S3 object. Run it only against the resources that you created for this tutorial.
 - The source says that the application has no user authentication (the login on the home page only adds a player name when creating a game); it is a sample, not a production design.
 
