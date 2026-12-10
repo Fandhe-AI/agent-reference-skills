@@ -8,7 +8,8 @@
 | Cookie Helper | Read, write, and delete HTTP cookies with optional cookie prefixes. | [cookie.md](./cookie.md) |
 | CSS Helper | Write CSS-in-JS using tagged template literals inside JSX. Requires `<Style />` in the document head. | [css.md](./css.md) |
 | Dev Helper | Utilities for inspecting registered routes and the active router during development. | [dev.md](./dev.md) |
-| Factory Helper | Create typed middleware and handlers outside of route definitions, sharing a common `Env` type. | [factory.md](./factory.md) |
+| Factory Helper | `createFactory()` creates an app, handlers and middleware sharing one `Env` type; `createMiddleware()` / `createHandlers()` are deprecated. | [factory.md](./factory.md) |
+| Handler Helper | `defineHandler()` / `defineMiddleware()` / `composeHandlers()` (v5): typed handlers with Standard Schema validation and automatic Response conversion. | [handler.md](./handler.md) |
 | HTML Helper | Tagged template literal for writing HTML safely in JavaScript, plus `raw()` for unescaped output. | [html.md](./html.md) |
 | JWT Helper | Sign, verify, and decode JSON Web Tokens (HS256 by default). | [jwt.md](./jwt.md) |
 | Proxy Helper | Forward incoming requests to an upstream origin with automatic header sanitization. | [proxy.md](./proxy.md) |

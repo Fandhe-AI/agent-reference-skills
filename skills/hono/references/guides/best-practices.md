@@ -1,92 +1,343 @@
 # Best Practices
 
-Recommended patterns for building maintainable, type-safe Hono applications.
+Hono is very flexible. You can write your app as you like.
+However, there are best practices that are better to follow.
 
-## Don't Separate Handlers into Controller Files
+## Signature / Usage
 
-Avoid Rails-style controllers that separate handlers from route definitions. Path parameter types cannot be inferred without complex generics.
+### Use `defineHandler()`
+
+Write handlers with [`defineHandler()`](https://hono.dev/docs/helpers/handler#definehandler) from `hono/handler`. A value from the request should be validated, so validate it there: pass a [Standard Schema](https://standardschema.dev/), such as a Zod or Valibot schema, for each target of the request, like `param`, `query`, or `json`. The validated values come as the second argument with the types, and the request is rejected with `400 Bad Request` before the handler runs. The returned value is converted to a Response, so you can return a plain object.
 
 ```ts
-// Not recommended
-const bookListHandler = (c: Context) => {
-  return c.json('list books')
-}
-app.get('/books', bookListHandler)
+import { defineHandler } from 'hono/handler'
+import * as z from 'zod'
+
+app.post(
+  '/books',
+  defineHandler({
+    json: z.object({ title: z.string(), author: z.string() }),
+  })(async (c, { json }) => {
+    // `json` is `{ title: string; author: string }`
+    const book = await db.books.create(json)
+    c.status(201)
+    return book
+  })
+)
 ```
 
-## Inline Handler (Recommended)
-
-Define handlers inline with route definitions to preserve TypeScript type inference.
+With nothing to validate, `defineHandler()` alone is enough.
 
 ```ts
-app.get('/books/:id', (c) => {
-  const id = c.req.param('id') // correctly typed
-  return c.json(`get ${id}`)
-})
+app.get(
+  '/books',
+  defineHandler(async () => await db.books.list())
+)
 ```
 
-## Factory Pattern for Controller-Style Organization
-
-Use `createFactory()` from `hono/factory` when you want to separate handlers while retaining type safety and middleware composition.
+Add `response` when the shape of the response matters, for example when it is a public API. The returned value is validated, and extra fields are stripped by the schema.
 
 ```ts
-import { createFactory } from 'hono/factory'
+const BookSchema = z.object({ id: z.string(), title: z.string() })
 
-const factory = createFactory()
-
-const middleware = factory.createMiddleware(async (c, next) => {
-  c.set('foo', 'bar')
-  await next()
-})
-
-const handlers = factory.createHandlers(logger(), middleware, (c) => {
-  return c.json(c.var.foo)
-})
-
-app.get('/api', ...handlers)
+app.get(
+  '/books/:id',
+  defineHandler({
+    param: z.object({ id: z.string() }),
+    response: BookSchema,
+  })(async (c, { param }) => {
+    // Only `id` and `title` are sent
+    return await db.books.find(param.id)
+  })
+)
 ```
 
-## Modular Applications with app.route()
+### Put middleware next to the handler
 
-Split large apps into sub-applications mounted at specific paths.
+Middleware that belongs to one handler, such as authentication, goes before the handler in `defineHandler()`. The `Env` of the middleware flows into the handler, so `c.get()` is typed. Middleware for many routes still goes in `app.use()`.
 
 ```ts
-// books.ts
+import { defineHandler, defineMiddleware } from 'hono/handler'
+
+const auth = defineMiddleware<{ Variables: { user: User } }>(
+  async (c, next) => {
+    c.set('user', await getUser(c))
+    await next()
+  }
+)
+
+app.post(
+  '/books',
+  defineHandler({
+    json: z.object({ title: z.string() }),
+  })(auth, async (c, { json }) => {
+    return await db.books.create({ ...json, owner: c.get('user').id })
+  })
+)
+```
+
+### Building a larger application
+
+Use `app.route()` to build a larger application. Each resource gets its own file with a Hono instance and its handlers.
+
+If your application has `/authors` and `/books` endpoints and you wish to separate files from `index.ts`, create `authors.ts` and `books.ts`.
+
+```ts
+// authors.ts
+import { Hono } from 'hono'
+import { defineHandler } from 'hono/handler'
+import * as z from 'zod'
+
 const app = new Hono()
-app.get('/', (c) => c.json('list books'))
-app.post('/', (c) => c.json('created', 201))
+
+app.get(
+  '/',
+  defineHandler(async () => await db.authors.list())
+)
+app.post(
+  '/',
+  defineHandler({ json: z.object({ name: z.string() }) })(
+    async (c, { json }) => {
+      c.status(201)
+      return await db.authors.create(json)
+    }
+  )
+)
+app.get(
+  '/:id',
+  defineHandler({ param: z.object({ id: z.string() }) })(
+    async (c, { param }) => await db.authors.find(param.id)
+  )
+)
+
 export default app
 ```
 
 ```ts
-// index.ts
-import books from './books'
-import authors from './authors'
+// books.ts
+import { Hono } from 'hono'
+import { defineHandler } from 'hono/handler'
+import * as z from 'zod'
 
-app.route('/books', books)
-app.route('/authors', authors)
+const app = new Hono()
+
+app.get(
+  '/',
+  defineHandler(async () => await db.books.list())
+)
+app.post(
+  '/',
+  defineHandler({ json: z.object({ title: z.string() }) })(
+    async (c, { json }) => {
+      c.status(201)
+      return await db.books.create(json)
+    }
+  )
+)
+app.get(
+  '/:id',
+  defineHandler({ param: z.object({ id: z.string() }) })(
+    async (c, { param }) => await db.books.find(param.id)
+  )
+)
+
+export default app
 ```
 
-## RPC-Compatible Route Chaining
-
-Chain route definitions and export the app type for full end-to-end type inference with the RPC client.
+Then, import them and mount on the paths `/authors` and `/books` with `app.route()`.
 
 ```ts
-const app = new Hono()
-  .get('/', (c) => c.json('list'))
-  .post('/', (c) => c.json('created', 201))
-  .get('/:id', (c) => c.json(`get ${c.req.param('id')}`))
+// index.ts
+import { Hono } from 'hono'
+import authors from './authors'
+import books from './books'
 
+const app = new Hono()
+
+// 😃
+app.route('/authors', authors)
+app.route('/books', books)
+
+export default app
+```
+
+When the handlers grow, move them out of the route file. A handler defined with `defineHandler()` keeps its types in any file, so do not type the argument as `Context`. Outside `app.get()`, the handler does not know the `Env` of the app. Pass it as a type argument, `defineHandler<Env>()`, or create the handlers from a factory to write the `Env` once.
+
+```ts
+// books/handlers.ts
+import { createFactory } from 'hono/factory'
+
+const factory = createFactory<Env>()
+
+export const listBooks = factory.defineHandler(
+  async () => await db.books.list()
+)
+
+export const createBook = factory.defineHandler({
+  json: z.object({ title: z.string() }),
+})(async (c, { json }) => {
+  c.status(201)
+  return await db.books.create({ ...json, owner: c.get('user').id })
+})
+```
+
+```ts
+// books/index.ts
+import { createBook, listBooks } from './handlers'
+
+const app = new Hono()
+
+app.get('/', listBooks)
+app.post('/', createBook)
+
+export default app
+```
+
+#### If you want to use RPC features
+
+The code above works well for normal use cases.
+However, if you want to use the `RPC` feature, you can get the correct type by chaining as follows. `defineHandler()` gives the client the validated input and the returned value.
+
+```ts
+// authors.ts
+import { Hono } from 'hono'
+import { defineHandler } from 'hono/handler'
+import * as z from 'zod'
+
+const app = new Hono()
+  .get(
+    '/',
+    defineHandler(async () => await db.authors.list())
+  )
+  .post(
+    '/',
+    defineHandler({ json: z.object({ name: z.string() }) })(
+      async (c, { json }) => {
+        c.status(201)
+        return await db.authors.create(json)
+      }
+    )
+  )
+  .get(
+    '/:id',
+    defineHandler({ param: z.object({ id: z.string() }) })(
+      async (c, { param }) => await db.authors.find(param.id)
+    )
+  )
+
+export default app
 export type AppType = typeof app
 ```
 
+If you pass the type of the `app` to `hc`, it will get the correct type.
+
+```ts
+import type { AppType } from './authors'
+import { hc } from 'hono/client'
+
+// 😃
+const client = hc<AppType>('http://localhost') // Typed correctly
+
+const res = await client.index.$post({ json: { name: 'Yusuke' } })
+const author = await res.json() // The type of `db.authors.create()`
+```
+
+For more detailed information, please see [the RPC page](https://hono.dev/docs/guides/rpc#using-rpc-with-larger-applications).
+
+### HEAD Request Best Practices
+
+#### Understanding Hono's HEAD Handling
+
+Hono automatically handles HEAD requests by converting them to GET requests and stripping the response body. This behavior is built into the framework's dispatch layer and happens before route matching occurs.
+
+#### ✅ Do: Use GET Routes for HEAD Requests
+
+```typescript
+// GOOD: This GET route automatically handles HEAD requests
+app.get(
+  '/api/users',
+  defineHandler(async (c) => {
+    const users = await getUsers()
+    c.header('X-Total-Count', users.length.toString())
+    return users
+  })
+)
+
+// HEAD /api/users will return:
+// - Same headers as GET (including X-Total-Count)
+// - Status 200
+// - No body (null)
+```
+
+#### ✅ Do: Use Middleware for HEAD-Specific Logic
+
+```typescript
+// GOOD: Use middleware when HEAD needs different behavior
+app.use('/api/resource', async (c, next) => {
+  await next()
+
+  // Add HEAD-specific headers after the handler
+  if (c.req.method === 'HEAD') {
+    c.header('X-HEAD-Processed', 'true')
+    // Don't compute expensive body content for HEAD
+    c.res = new Response(null, c.res)
+  }
+})
+```
+
+#### ❌ Don't: Try to Create Dedicated HEAD Handlers
+
+```typescript
+// BAD: This won't work as expected
+app.head('/api/users', (c) => {
+  // This handler will NEVER be called
+  c.header('X-Custom', 'value')
+  return c.text('ignored')
+})
+
+// BAD: Using on() also won't work
+app.on('HEAD', '/api/users', (c) => {
+  // Still converted to GET before route matching
+})
+```
+
+#### Performance Considerations
+
+- **Avoid expensive operations in GET handlers if you expect many HEAD requests**: Use middleware to detect HEAD and skip body generation
+- **Cache headers work identically**: HEAD responses respect the same caching rules as GET
+- **Middleware compatibility**: Most middleware works with HEAD, but body-processing middleware (like compression) automatically skips HEAD requests
+
+#### Testing HEAD Requests
+
+```typescript
+// Always test both GET and HEAD responses
+it('handles HEAD requests correctly', async () => {
+  const getRes = await app.request('/api/users')
+  const headRes = await app.request('/api/users', { method: 'HEAD' })
+
+  expect(headRes.status).toBe(getRes.status)
+  expect(headRes.headers.get('X-Total-Count')).toBe(
+    getRes.headers.get('X-Total-Count')
+  )
+  expect(headRes.body).toBe(null)
+})
+```
+
+#### Notes
+
+- The automatic HEAD conversion ensures consistent headers between GET and HEAD responses
+- This behavior is consistent across all Hono runtimes (Cloudflare Workers, Deno, Bun, Node.js)
+- If you need completely different logic for HEAD vs GET, consider using different endpoints rather than trying to override the framework's HEAD handling
+
 ## Notes
 
-- Inline handlers are the simplest path to correct type inference for path parameters.
-- `createFactory()` is the escape hatch when file organization requires separation.
-- Chaining + `export type AppType` is required for RPC type sharing.
+- Hono v5 (docs at honojs/website@b82c004): the page now recommends `defineHandler()` from `hono/handler` (see [Handler Helper](../helpers/handler.md)). The v4 page recommended writing inline handlers right after the path definition (not RoR-like controllers, because the path parameter type cannot be inferred in a separate `Context`-typed function) and `factory.createHandlers()` for separated handlers; `factory.createHandlers()` and `createMiddleware()` are deprecated in v5.
+- In v4.13.x (no `hono/handler`), keep using inline handlers and `createFactory()`.
+- Source: https://hono.dev/docs/guides/best-practices (honojs/website@b82c004, retrieved 2026-12-10)
 
 ## Related
 
 - [rpc.md](./rpc.md)
 - [middleware.md](./middleware.md)
+- [Handler Helper](../helpers/handler.md)
+- [Factory Helper](../helpers/factory.md)

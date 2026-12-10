@@ -4,9 +4,25 @@ Hono CLI (`hono`) is a command-line tool for Hono, made for coding agents. It lo
 
 ## Signature / Usage
 
+### Quick Start
+
+Run this in your Hono project:
+
+```sh
+npx @hono/cli agent-init
+```
+
+It adds `@hono/cli` to the project, and writes how to use it into `AGENTS.md`. From then on, your coding agent checks its work with Hono CLI, without starting a server. See [agent-init](#agent-init).
+
+Try it yourself:
+
+```sh
+npx hono request /
+```
+
 ### Installation
 
-Install it in your project. Coding agents find it in `package.json`.
+If you only want the command, install it in your project. Coding agents find it in `package.json`.
 
 ```sh
 npm install -D @hono/cli
@@ -36,11 +52,13 @@ On failure, `error.suggestions` says what to try next, and `error.docs` points t
 | `hono routes [file]`         | Show routes of your Hono app                           |
 | `hono request [path] [file]` | Send a request to your app using `app.request()`       |
 | `hono batch <source> [file]` | Run multiple requests from JSONL using `app.request()` |
+| `hono browse <path> [file]`  | Load a page, run its JavaScript, fill and click        |
 | `hono snapshot [file]`       | Print the current behavior as batch JSONL lines        |
 | `hono diff`                  | Show what your uncommitted changes change              |
 | `hono benchmark [file]`      | Measure the performance of your Hono app               |
 | `hono ssg [file]`            | Generate static files from your Hono app               |
 | `hono init`                  | Add a Hono app to the current directory                |
+| `hono agent-init`            | Tell coding agents in this project to use Hono CLI     |
 
 `file` is the path to your app file. When omitted, the app is found in `src/index.ts`, `src/index.tsx`, `src/index.js`, or `src/index.jsx`. TypeScript and JSX are supported.
 
@@ -291,11 +309,38 @@ A file that already exists is never overwritten. It is listed in `skipped`. `pac
 }
 ```
 
+#### agent-init
+
+Tell coding agents in the current project to check their changes with Hono CLI. Use it in a project that was not made with `npm create hono`.
+
+```sh
+npx @hono/cli agent-init
+```
+
+- `--no-install` - do not add `@hono/cli` to `devDependencies`
+
+It writes a "Hono CLI" block to `AGENTS.md`, or to `CLAUDE.md` when only that exists, and adds `@hono/cli` to `devDependencies` with the package manager of the lockfile. Running it again replaces the block in place.
+
+The block has extra lines for the project: a [Void](https://void.cloud) app, a Cloudflare Workers app, or a plain Hono app. The commands in the block use your package manager, such as `pnpm exec hono` in a pnpm project.
+
+```json
+{
+  "ok": true,
+  "data": {
+    "framework": "hono",
+    "file": "AGENTS.md",
+    "action": "created",
+    "added": "@hono/cli@1.0.0"
+  }
+}
+```
+
 ## Notes
 
 - The CLI package is `@hono/cli` and the binary is `hono`. It is a development tool for coding agents and humans; it is not imported by application code.
 - `hono request` / `hono batch` go through `app.request()`, so middleware runs but no real HTTP server, TLS, or network stack is involved. Use `--runtime workerd` or `--runtime vite` when the app depends on Cloudflare Workers behavior or a Vite plugin.
-- Source: https://hono.dev/docs/agents/cli (honojs/website@20aab4e0, retrieved 2026-11-14)
+- `hono browse` appears only in the command table of the official page at honojs/website@b82c004 (no section of its own, no options listed). Run `hono browse --help` for its options.
+- Source: https://hono.dev/docs/agents/cli (honojs/website@b82c004, retrieved 2026-12-10)
 
 ## Related
 

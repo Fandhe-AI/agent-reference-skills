@@ -181,10 +181,14 @@ declare module 'hono/jsx' {
 
 ## Notes
 
+- URL attributes: attribute values are escaped, but URLs are not validated; a value like `javascript:alert(1)` in `href`, `src`, `action`, or `formAction` is rendered as is. If a URL comes from user input, check its scheme before you pass it to an attribute.
+- v5: attributes of intrinsic elements accept a signal of `hono/jsx/signal`, so an attribute type in `JSX.IntrinsicElements` is `T | SignalLike<T>`; narrow it before reading it from props (e.g. `typeof props.href === 'string'`). See guides/migrating-to-v5.md and [jsx-signal.md](./jsx-signal.md).
 - Use `.tsx` file extension (not `.ts`) or JSX will fail at runtime.
 - `Suspense` and `ErrorBoundary` are experimental features.
 - For CSP nonce support with streaming, use `StreamingContext` from `hono/jsx/streaming`.
+- Source: https://hono.dev/docs/guides/jsx (honojs/website@b82c004, retrieved 2026-12-10)
 
 ## Related
 
 - [jsx-dom.md](./jsx-dom.md)
+- [jsx-signal.md](./jsx-signal.md)

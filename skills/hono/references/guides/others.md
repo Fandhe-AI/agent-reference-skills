@@ -29,5 +29,5 @@ Ways to contribute:
 ## Notes
 
 - The official page no longer lists "Pull Request" as a contribution route; Hono v4.13.14 changed CONTRIBUTING to ask for issues instead of PRs (honojs/hono#5526).
-- Source: https://hono.dev/docs/guides/others (honojs/website@20aab4e0, retrieved 2026-11-14)
+- Source: https://hono.dev/docs/guides/others (honojs/website@b82c004, retrieved 2026-12-10)
 - Source: https://github.com/honojs/hono/releases/tag/v4.13.14
