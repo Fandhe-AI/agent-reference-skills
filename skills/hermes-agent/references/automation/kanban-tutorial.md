@@ -42,7 +42,7 @@ Inspect with `hermes kanban show <id>` and `hermes kanban runs <id>`.
 
 ## Story 2: fleet farming
 
-Create many independent tasks per assignee (translator, transcriber, copywriter) and run `hermes gateway start`; the embedded dispatcher picks up all profiles' tasks from the same `kanban.db`.
+Create many independent tasks per assignee (translator, transcriber, copywriter) and run `hermes gateway start`; the embedded dispatcher picks up all agents' tasks from the same `kanban.db`.
 
 ## Story 3: role pipeline with retry
 
@@ -89,8 +89,8 @@ Because the parent is `done`, the child is created straight into `ready` and inh
 
 ## Notes
 
-- Source: https://hermes-agent.nousresearch.com/docs/user-guide/features/kanban-tutorial (pinned to v0.23.1)
-- Board columns: Triage, Todo, Ready, In progress, Blocked, Done. Triage tasks are auto-decomposed by default (`auxiliary.kanban_decomposer`, roster-aware; parent task kept alive so `kanban.orchestrator_profile` or the default profile judges completion). Orchestration Auto/Manual pill; in Manual mode use Decompose (`hermes kanban decompose <id>` / `/kanban decompose <id>`). Specify (`auxiliary.triage_specifier`) rewrites a single task into a spec and promotes it to `todo`. Dashboard has filters, a `Lanes by profile` toggle and a `Nudge dispatcher` button (one dispatch tick now; default tick 60s).
+- Source: https://hermes-agent.nousresearch.com/docs/user-guide/features/kanban-tutorial (pinned to v1.0.0, retrieved 2026-12-09)
+- Board columns: Triage, Todo, Ready, In progress, Blocked, Done. Triage tasks are auto-decomposed by default (`auxiliary.kanban_decomposer`, roster-aware; parent task kept alive so `kanban.orchestrator_profile` or the default agent judges completion). Orchestration Auto/Manual pill; in Manual mode use Decompose (`hermes kanban decompose <id>` / `/kanban decompose <id>`). Specify (`auxiliary.triage_specifier`) rewrites a single task into a spec and promotes it to `todo`. Dashboard has filters, a `Lanes by agent` toggle and a `Nudge dispatcher` button (one dispatch tick now; default tick 60s).
 - Structured handoff: `kanban_show()` returns `worker_context` with prior attempts (outcome, summary, error, metadata) and each parent's most recent completed run summary and metadata. `hermes kanban complete a b c --summary X` (bulk with a shared summary) is refused; `kanban_complete` is single-task only.
 - Worker tool-call blocks are what the worker's model emits, not commands for you to run.
 - Useful follow-ups: `hermes kanban watch --kinds completed,gave_up,timed_out`, `hermes kanban notify-subscribe <task> --platform telegram --chat-id <id>`, `hermes kanban --help`.
