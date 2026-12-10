@@ -88,6 +88,7 @@ return result.stdout;
 - Clone vs pause: clone gives a separate sandbox with a new ID; pause/resume continues the same sandbox. User snapshots do not restore in place.
 - Persistent mounts: with an S3-backed persistent filesystem mount on the source, each clone attaches the **same backing path**; use separate paths when jobs need independent files.
 - Source: https://www.inngest.com/docs-markdown/sandboxes/features/cloning (retrieved 2026-11-14)
+- Source inconsistency: this page says the caller owns cleanup after a permanent failure; the Run-owned page (https://www.inngest.com/docs-markdown/sandboxes/features/run-owned, retrieved 2026-12-10) says a Sandbox owned by the run is destroyed when the run ends, whatever the outcome. Treat this page's cleanup guidance as applying to `owner: "persistent"` Sandboxes and direct-client Sandboxes. See [Run-owned Sandboxes](./run-owned.md).
 
 ## Related
 

@@ -109,6 +109,7 @@ await group.sandbox("build", async (sb) => {
 - Durations such as `runningTimeout` and `timeout` accept compound strings like `"4m30s"`.
 - Deployment preview environments are called branch deploys, not Sandboxes.
 - Source: https://www.inngest.com/docs-markdown/sandboxes/features/managed-lifecycle (retrieved 2026-11-14)
+- Source inconsistency: this page says the caller owns cleanup after a permanent failure; the Run-owned page (https://www.inngest.com/docs-markdown/sandboxes/features/run-owned, retrieved 2026-12-10) says a Sandbox owned by the run is destroyed when the run ends, whatever the outcome. Treat this page's cleanup guidance as applying to `owner: "persistent"` Sandboxes and direct-client Sandboxes. See [Run-owned Sandboxes](./run-owned.md).
 
 ## Related
 

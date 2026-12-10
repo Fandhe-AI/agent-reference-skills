@@ -87,13 +87,13 @@ export const autoMerge = inngest.createFunction(
 );
 ```
 
-- **Open an inbox** (line 22): Events that match from here on are kept. `await using` (TypeScript 5.2 or later) closes the inbox when the function returns. [Close an inbox](#close-an-inbox)
+- **Open an inbox** (line 26): Events that match from here on are kept. `await using` (TypeScript 5.2 or later) closes the inbox when the function returns. [Close an inbox](#close-an-inbox)
 
-- **Sources** (lines 23-24): An event type plus an optional `if`. In `if`, `async` is the arriving event and `event` is the one that started this run. [Writing expressions](https://www.inngest.com/docs-markdown/durable-execution/guides-and-advanced/writing-expressions)
+- **Sources** (lines 27-28): An event type plus an optional `if`. In `if`, `async` is the arriving event and `event` is the one that started this run. [Writing expressions](https://www.inngest.com/docs-markdown/durable-execution/guides-and-advanced/writing-expressions)
 
-- **Read in order** (line 30): Takes one message at a time. When nothing is unread, the run sleeps until a message arrives. [Read in batches](#read-in-batches)
+- **Read in order** (line 34): Takes one message at a time. When nothing is unread, the run sleeps until a message arrives. [Read in batches](#read-in-batches)
 
-- **`is()`** (lines 31, 35): A message is the event as it was sent. With several sources, `message.is()` checks which one it is and types its `data`. [Narrow an event](https://www.inngest.com/docs-markdown/durable-execution/guides-and-advanced/events-and-triggers/event-payloads-and-schemas#narrow-an-event-with-is)
+- **`is()`** (lines 35, 39): A message is the event as it was sent. With several sources, `message.is()` checks which one it is and types its `data`. [Narrow an event](https://www.inngest.com/docs-markdown/durable-execution/guides-and-advanced/events-and-triggers/event-payloads-and-schemas#narrow-an-event-with-is)
 
 #### Read in batches
 

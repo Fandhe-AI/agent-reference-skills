@@ -83,6 +83,7 @@ return result.stdout;
 - Pause vs snapshot: pause/resume continues one Sandbox under its original ID; a user snapshot is a reusable artifact for cloning or restoring to a point in time.
 - Pause does not coordinate your application's shutdown. The paused Sandbox remains a lifecycle resource; destroy it when done. No permanent storage guarantee for pause checkpoints; store lasting artifacts outside the Sandbox.
 - Source: https://www.inngest.com/docs-markdown/sandboxes/features/pause-and-resume (retrieved 2026-11-14)
+- Source inconsistency: this page says the caller owns cleanup after a permanent failure; the Run-owned page (https://www.inngest.com/docs-markdown/sandboxes/features/run-owned, retrieved 2026-12-10) says a Sandbox owned by the run is destroyed when the run ends, whatever the outcome. Treat this page's cleanup guidance as applying to `owner: "persistent"` Sandboxes and direct-client Sandboxes. See [Run-owned Sandboxes](./run-owned.md).
 
 ## Related
 

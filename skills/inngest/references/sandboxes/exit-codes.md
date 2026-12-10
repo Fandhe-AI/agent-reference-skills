@@ -35,11 +35,11 @@ try {
 
 - **Throws by default** (line 5): Only exit `0` succeeds. [How it works](#how-it-works)
 
-- **Allow specific codes** (lines 7-9): For `grep`, `1` means no match. `hit.ok` is `false` when it exits `1`. [Allow exit codes](#allow-exit-codes)
+- **Allow specific codes** (line 7): For `grep`, `1` means no match. `hit.ok` is `false` when it exits `1`. [Allow exit codes](#allow-exit-codes)
 
-- **Inspect it yourself** (line 11): Never throws because of an exit code. [Allow exit codes](#allow-exit-codes)
+- **Inspect it yourself** (line 9): Never throws because of an exit code. [Allow exit codes](#allow-exit-codes)
 
-- **Read what failed** (line 16): The command, its exit code, and the end of its output. [Read the failure](#read-the-failure)
+- **Read what failed** (line 14): The command, its exit code, and the end of its output. [Read the failure](#read-the-failure)
 
 ### Allow exit codes
 
