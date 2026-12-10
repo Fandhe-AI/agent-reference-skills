@@ -23,7 +23,7 @@ SYNOPSIS
 Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders, and `--project=PROJECT_ID`; check the target first with the `describe` command of the same group where it exists (see Notes).
 
 ```bash
-gcloud beta app migrate-config cron-xml-to-yaml XML_FILE_ID \
+gcloud beta app migrate-config cron-xml-to-yaml XML_FILE \
     --project=PROJECT_ID
 ```
 
@@ -43,7 +43,7 @@ SYNOPSIS
 Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders, and `--project=PROJECT_ID`; check the target first with the `describe` command of the same group where it exists (see Notes).
 
 ```bash
-gcloud beta app migrate-config datastore-indexes-xml-to-yaml XML_FILE_ID \
+gcloud beta app migrate-config datastore-indexes-xml-to-yaml XML_FILE \
     --project=PROJECT_ID
 ```
 
@@ -62,7 +62,7 @@ SYNOPSIS
 Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders, and `--project=PROJECT_ID`; check the target first with the `describe` command of the same group where it exists (see Notes).
 
 ```bash
-gcloud beta app migrate-config dispatch-xml-to-yaml XML_FILE_ID \
+gcloud beta app migrate-config dispatch-xml-to-yaml XML_FILE \
     --project=PROJECT_ID
 ```
 
@@ -81,7 +81,7 @@ SYNOPSIS
 Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders, and `--project=PROJECT_ID`; check the target first with the `describe` command of the same group where it exists (see Notes).
 
 ```bash
-gcloud beta app migrate-config queue-xml-to-yaml XML_FILE_ID \
+gcloud beta app migrate-config queue-xml-to-yaml XML_FILE \
     --project=PROJECT_ID
 ```
 

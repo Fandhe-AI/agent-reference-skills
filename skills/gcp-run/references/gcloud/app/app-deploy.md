@@ -184,7 +184,7 @@ SYNOPSIS
 
 | Command | Argument | Help section | Description |
 | --- | --- | --- | --- |
-| `gcloud app deploy` | `[DEPLOYABLES ...]` | POSITIONAL ARGUMENTS | The yaml files for the services or configurations you want to deploy. (When it is omitted, the help says: "If not given, defaults to app.") |
+| `gcloud app deploy` | `[DEPLOYABLES ...]` | POSITIONAL ARGUMENTS | The yaml files for the services or configurations you want to deploy. (When it is omitted, the help says: "If not given, defaults to app.yaml in the current directory.") |
 | `gcloud app deploy` | `--appyaml=APPYAML` | FLAGS | Deploy with a specific app.yaml that will replace the one defined in the DEPLOYABLE. |
 | `gcloud app deploy` | `--bucket=BUCKET` | FLAGS | The Google Cloud Storage bucket used to stage files associated with the deployment. |
 | `gcloud app deploy` | `--cache` | FLAGS | Enable caching mechanisms involved in the deployment process, particularly in the build step. |
