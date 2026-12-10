@@ -84,7 +84,7 @@ AllowedTeamId
 - Source: https://docs.grok.com/build/agents-window/enterprise/teams-vs-enterprise (retrieved 2026-12-10)
 - Each row links to its own page in the source; here the matching pages are in this skill (identity-and-access-management.md, privacy-and-data-governance.md, model-and-integration-management.md, llm-safety-and-controls.md, compliance-and-monitoring.md, organizations.md, organization-groups.md). Seat tiers, usage pools, and top-ups are on the Team pricing page (`../account/pricing.md`); pooled usage is described in organizations.md.
 - The check marks in the source are rendered as Yes and the em dash as `-`. Prices and support times are transcribed as in the source. To move to Enterprise, contact sales (the source link points at cursor.com).
-- The snippet is a borrowed identity-related setting from a sibling page; this page itself is a comparison table.
+- The snippet is borrowed from a sibling page because this page is a comparison table with no code. No row names the setting directly; it corresponds to the "Identity and access" table above: `cursorAuth.allowedTeamId` (setting) and `AllowedTeamId` (MDM policy) restrict which team IDs may log into Grok Build, as described in `identity-and-access-management.md` (see its options table). The "Hooks for logging, auditing, and more" row ("MDM distribution") is covered in `../agents-window/hooks.md`.
 - Distinct from Claude Code, OpenAI Codex, and OpenCode plans; this page describes Grok Build only.
 
 ## Related
