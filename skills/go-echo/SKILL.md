@@ -9,7 +9,7 @@ description: >
 user-invocable: false
 ---
 
-対象: Echo v5.4.5 (公式ドキュメント labstack/echox @a77b1e8, 2026-11-09 時点を 2026-11-14 に取得。v5.4.1〜v5.4.5 の変更はリリースノートと v5.4.5 ソースで追記。v5.4.0 以前の基準ページは echox @94b5f80)
+対象: Echo v5.4.7 (公式ドキュメント labstack/echox @a77b1e8, 2026-11-09 時点を 2026-11-14 に取得。echox は pin 後 dd871fa で Echo Pro バナー削除のみ、docs 本文の変更なしを 2026-12-10 に確認。v5.4.1〜v5.4.7 の変更はリリースノートとソース (v5.4.5 / v5.4.7 の該当ファイル) で追記。v5.4.6 / v5.4.7 のセキュリティ修正 (Proxy・Static・Rewrite・Group#Use + Static の GHSA) は Proxy / Rewrite / Static / Gzip / Group / Default Binder の各ページ Notes に反映済み。v5.4.0 以前の基準ページは echox @94b5f80)
 
 ## ディレクトリ構成
 
