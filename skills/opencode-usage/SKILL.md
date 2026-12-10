@@ -1,11 +1,11 @@
 ---
 name: opencode-usage
 description: >
-  OpenCode (opencode.ai のオープンソース AI コーディングエージェント, v2) の利用リファレンス。
-  opencode.jsonc 設定, agents (build / plan), models, providers (Claude Agent / LiteLLM),
-  Ollama ローカルモデル, OpenCode skills, commands, plugins, MCP servers, tools, websearch,
+  OpenCode (opencode.ai のオープンソース AI コーディングエージェント, v2)の利用リファレンス。
+  opencode.jsonc 設定, agents (build/plan), models, providers (Claude Agent/LiteLLM),
+  Ollama ローカルモデル, OpenCode skills, commands, plugins, MCP, tools, websearch,
   network, permissions, policies, enterprise, snapshots, compaction, warming, TUI, keybinds,
-  opencode run / serve, ACP, AGENTS.md / CLAUDE.md, formatters, themes, troubleshooting, V1 移行。
+  opencode run/serve, ACP, AGENTS.md/CLAUDE.md, formatters, themes, troubleshooting, V1 移行。
 user-invocable: false
 ---
 
