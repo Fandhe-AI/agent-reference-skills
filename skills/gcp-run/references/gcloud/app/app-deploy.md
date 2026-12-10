@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud app deploy
 
+Adapted (not in the official docs): in this help text, the `deploy` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud app deploy - deploy the local code and/or configuration of your app
@@ -44,24 +46,29 @@ DESCRIPTION
 EXAMPLES
     To deploy a single service, run:
 
-        $ gcloud app deploy ~/my_app/app.yaml
+        $ gcloud app deploy ~/my_app/app.yaml \
+            --project=PROJECT_ID
 
     To deploy an App Engine Standard Java8 service or a Java11 service using
     bundled services, run:
 
-        $ gcloud app deploy ~/my_app/WEB-INF/appengine-web.xml
+        $ gcloud app deploy ~/my_app/WEB-INF/appengine-web.xml \
+            --project=PROJECT_ID
 
     To deploy an App Engine Standard Java11 single jar, run:
 
-        $ gcloud app deploy ~/my_app/my_jar.jar
+        $ gcloud app deploy ~/my_app/my_jar.jar \
+            --project=PROJECT_ID
 
     To deploy an App Engine Standard Java11 Maven source project, run:
 
-        $ gcloud app deploy ~/my_app/pom.xml
+        $ gcloud app deploy ~/my_app/pom.xml \
+            --project=PROJECT_ID
 
     To deploy an App Engine Standard Java11 Gradle source project, run:
 
-        $ gcloud app deploy ~/my_app/build.gradle
+        $ gcloud app deploy ~/my_app/build.gradle \
+            --project=PROJECT_ID
 
     By default, the service is deployed to the current project configured via:
 
@@ -73,7 +80,8 @@ EXAMPLES
 
     To deploy multiple services, run:
 
-        $ gcloud app deploy ~/my_app/app.yaml ~/my_app/another_service.yaml
+        $ gcloud app deploy ~/my_app/app.yaml ~/my_app/another_service.yaml \
+            --project=PROJECT_ID
 
     To change the default --promote behavior for your current environment, run:
 
@@ -82,7 +90,8 @@ EXAMPLES
     To deploy a service that will run as a service account, run:
 
         $ gcloud app deploy ~/my_app/app.yaml \
-            --service-account=SERVICE_ACCOUNT
+            --service-account=SERVICE_ACCOUNT \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      [DEPLOYABLES ...]
@@ -171,10 +180,27 @@ SYNOPSIS
         [--version=VERSION, -v VERSION] [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud app deploy` | `[DEPLOYABLES ...]` | POSITIONAL ARGUMENTS | The yaml files for the services or configurations you want to deploy. (When it is omitted, the help says: "If not given, defaults to app.") |
+| `gcloud app deploy` | `--appyaml=APPYAML` | FLAGS | Deploy with a specific app.yaml that will replace the one defined in the DEPLOYABLE. |
+| `gcloud app deploy` | `--bucket=BUCKET` | FLAGS | The Google Cloud Storage bucket used to stage files associated with the deployment. |
+| `gcloud app deploy` | `--cache` | FLAGS | Enable caching mechanisms involved in the deployment process, particularly in the build step. |
+| `gcloud app deploy` | `--ignore-file=IGNORE_FILE` | FLAGS | Override the .gcloudignore file and use the specified file instead. |
+| `gcloud app deploy` | `--image-url=IMAGE_URL` | FLAGS | (App Engine flexible environment only.) Deploy with a specific Docker image. |
+| `gcloud app deploy` | `--promote` | FLAGS | Promote the deployed version to receive all traffic. |
+| `gcloud app deploy` | `--service-account=SERVICE_ACCOUNT` | FLAGS | The service account that this deployed version will run as. |
+| `gcloud app deploy` | `--stop-previous-version` | FLAGS | Stop the previously running version when deploying a new version that receives all traffic. |
+| `gcloud app deploy` | `--version=VERSION, -v VERSION` | FLAGS | The version of the app that will be created or replaced by this deployment. |
+
 ## Notes
 
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `deploy` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/app/deploy (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
