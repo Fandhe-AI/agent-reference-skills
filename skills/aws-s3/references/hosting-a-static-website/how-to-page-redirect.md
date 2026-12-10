@@ -342,8 +342,8 @@ When you retrieve the object using the [GET Object](https://docs.aws.amazon.com/
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/how-to-page-redirect.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/how-to-page-redirect.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Corrected from the official docs: the source says "a request for `https://yourbucket.s3-website-region.amazonaws.com/redirect/me`"; https://docs.aws.amazon.com/AmazonS3/latest/userguide/WebsiteEndpoints.html (retrieved 2026-12-02) states that a website endpoint "Does not support SSL connections", so the request URL is `http://`.
-- Adapted (not in the official docs): `"Protocol": "https"` and `<Protocol>https</Protocol>` are added to the Example 3 JSON and XML rules because, without `Protocol`, the redirect keeps the protocol of the original (HTTP) request and would not point to `https://example.com/new/path` as the text states.
+- Corrected from the official docs: the source says "`https://yourbucket.s3-website-region.amazonaws.com/redirect/me`"; https://docs.aws.amazon.com/AmazonS3/latest/userguide/WebsiteEndpoints.html (retrieved 2026-12-02) shows that a website endpoint "Does not support SSL connections" (`http://yourbucket.s3-website-region.amazonaws.com/redirect/me`).
+- Adapted (not in the official docs): `"Protocol": "https"` and `<Protocol>https</Protocol>` are added to the Example 3 JSON and XML rules, because https://docs.aws.amazon.com/AmazonS3/latest/API/API_Redirect.html (retrieved 2026-12-10) states for `Protocol` that "The default is the protocol that is used in the original request", and the text says the redirect goes to `https://example.com/new/path`.
 - Corrected from the official docs: the source says "Region-specific website endpoint – **Amazon"; the space inside the closing emphasis marker was moved outside it (MD037).
 - Corrected from the official docs: the source says "REST endpoint – **Amazon"; the space inside the closing emphasis marker was moved outside it (MD037).
 

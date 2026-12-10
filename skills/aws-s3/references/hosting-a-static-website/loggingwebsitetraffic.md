@@ -40,7 +40,7 @@ You can optionally enable Amazon S3 server access logging for a bucket that is c
 
 1. Choose **Save changes**.
 
-   In your log bucket, you can now access your logs. Amazon S3 delivers website access logs to your log bucket on a best-effort basis.
+   In your log bucket, you can now access your logs. Amazon S3 writes website access logs to your log bucket on a best-effort basis.
 
 Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/enable-server-access-logging.html
 
@@ -75,7 +75,7 @@ Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/enable-
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/LoggingWebsiteTraffic.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/LoggingWebsiteTraffic.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/enable-server-access-logging.html (retrieved 2026-12-02): the source page has no code, so the destination bucket policy for server access logs is borrowed from the page "Enabling Amazon S3 server access logging" of this skill, which is the feature that the steps enable.
-- Corrected from the official docs: the source says "writes website access logs to your log bucket every 2 hours"; https://docs.aws.amazon.com/AmazonS3/latest/userguide/ServerLogs.html (the page "Logging requests with server access logging" of this skill, `s3-logging-and-monitoring/serverlogs.md`, retrieved 2026-12-10) states that "Server access log records are delivered on a best-effort basis", so no 2-hour interval is guaranteed.
+- Corrected from the official docs: the source says "every 2 hours"; https://docs.aws.amazon.com/AmazonS3/latest/userguide/ServerLogs.html (retrieved 2026-12-02) shows that "Server access log records are delivered on a best-effort basis" ("on a best-effort basis").
 - Caution: the borrowed policy lets the S3 logging service principal write objects to the destination bucket and is restricted by `aws:SourceArn` and `aws:SourceAccount`; replace the placeholders with your own source bucket and account before use.
 
 ## Related

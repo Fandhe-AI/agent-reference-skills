@@ -52,10 +52,9 @@ Adapted (not in the official docs): the `-H "Access-Control-Expose-Headers: x-am
      "http://bucket_name.s3.amazonaws.com/object_prefix_name"
 ```
 
-In the above example, the `curl -v -x OPTIONS` command is used to send a preflight request to S3 to inquire if it is allowed by S3 to send a `PUT` request on an object from the cross origin `http://www.example1.com`. The header `Access-Control-Request-Headers` is optional.
+In the above example, the `curl -v -X OPTIONS` command is used to send a preflight request to S3 to inquire if it is allowed by S3 to send a `PUT` request on an object from the cross origin `http://www.example1.com`. The header `Access-Control-Request-Headers` is optional.
 - In response to the `Access-Control-Request-Method` header in the preflight `OPTIONS` request, Amazon S3 returns the list of allowed methods if the requested methods match.
 - In response to the `Access-Control-Request-Headers` header in the preflight `OPTIONS` request, Amazon S3 returns the list of allowed headers if the requested headers match.
-- Amazon S3 returns the `Access-Control-Expose-Headers` response header, which lists the response headers from the `ExposeHeaders` element of your CORS configuration that scripts running in the browser can access.
 
 > [!NOTE]
 > When sending a preflight request, if any of the CORS request headers are not allowed, none of the response CORS headers are returned.
@@ -78,9 +77,9 @@ In response to this preflight `OPTIONS` request, you will receive a `200 OK` res
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/testing-cors.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/testing-cors.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Adapted (not in the official docs): the curl request header `Access-Control-Expose-Headers: x-amz-meta-custom-header` is removed from the command because it is a response header, not a request header.
-- Corrected from the official docs: the source says "The headers `Access-Control-Request-Headers` and `Access-Control-Expose-Headers` are optional."; https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/s3/service/2006-03-01/s3-2006-03-01.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30, `CORSRule.ExposeHeaders`; retrieved 2026-12-10) shows that `ExposeHeaders` configures response headers that applications can access.
-- Corrected from the official docs: the source says "In response to the `Access-Control-Expose-Headers` header in the preflight `OPTIONS` request, Amazon S3 returns a list of allowed headers if the requested headers match the allowed headers that can be accessed by scripts running in the browser."; the same definition (retrieved 2026-12-10) shows that the response header comes from the configuration, not from a request header.
+- Adapted (not in the official docs): the line `-H "Access-Control-Expose-Headers: x-amz-meta-custom-header"\` is removed from the curl command, because https://docs.aws.amazon.com/AmazonS3/latest/API/RESTOPTIONSobject.html (retrieved 2026-12-02) lists `Origin`, `Access-Control-Request-Method`, and `Access-Control-Request-Headers` as the request headers of a preflight `OPTIONS` request and lists `Access-Control-Expose-Headers` only as a response header.
+- Corrected from the official docs: the source says "`curl -v -x OPTIONS` command is used to send a preflight request to S3 to inquire if it is allowed by S3 to send a `PUT` request on an object from the cross origin `http://www.example1.com`. The headers `Access-Control-Request-Headers` and `Access-Control-Expose-Headers` are optional."; the curl command in the same page shows `curl -v -X OPTIONS`, and https://docs.aws.amazon.com/AmazonS3/latest/API/RESTOPTIONSobject.html (retrieved 2026-12-02) shows `Access-Control-Request-Headers` as a request header that is not required and `Access-Control-Expose-Headers` as a response header ("The header `Access-Control-Request-Headers` is optional.").
+- Omitted: the list item "In response to the `Access-Control-Expose-Headers` header in the preflight `OPTIONS` request, ...", because https://docs.aws.amazon.com/AmazonS3/latest/API/RESTOPTIONSobject.html (retrieved 2026-12-02) lists `Access-Control-Expose-Headers` only as a response header, not as a request header of the preflight request.
 - Note: the `curl` command is a documentation example that sends a preflight `OPTIONS` request; replace `bucket_name` and `object_prefix_name` with your own values.
 
 ## Related

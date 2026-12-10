@@ -36,16 +36,11 @@ When Amazon S3 receives a preflight request from a browser, it evaluates the COR
 > [!NOTE]
 > The ACLs and policies continue to apply when you enable CORS on your bucket.
 
-### How Object Lambda Access Point supports CORS
-
-When S3 Object Lambda receives a request from a browser or the request includes an `Origin` header, S3 Object Lambda always adds an `"AllowedOrigins":"*"` header field.
-
-For more information about using CORS, see the following topics.
-
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/cors.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/cors.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Omitted: the list of links to the child topics.
+- Omitted: the section "How Object Lambda Access Point supports CORS" and the sentence that introduces the child topics, because the section names `"AllowedOrigins":"*"` (an element of a CORS configuration) as the header field that S3 Object Lambda adds, and no AWS page states which response header it adds.
 
 ## Related
 

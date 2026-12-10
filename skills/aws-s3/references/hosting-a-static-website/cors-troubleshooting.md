@@ -56,8 +56,6 @@ Adapted (not in the official docs): a comma is added between the two array eleme
 
 #### Methods are not allowed
 
- The HTTP methods that are specified in the `Access-Control-Request-Method` in a CORS request to your bucket must match the method or methods listed in the `AllowedMethods` element in your CORS configuration. The `AllowedMethods` element does not accept a wildcard character; list each method that you allow. For more information on how to update the `AllowedOrigins` element, see [Configuring cross-origin resource sharing (CORS)](https://docs.aws.amazon.com/AmazonS3/latest/userguide/enabling-cors-examples.html).
-
 In a CORS configuration, you can specify the following methods in the `AllowedMethods` element:
 - `GET`
 - `PUT`
@@ -113,20 +111,11 @@ Adapted (not in the official docs): a comma is added between the two array eleme
 
 If your objects stored in your S3 bucket have user-defined metadata (for example, `x-amz-meta-custom-header`) along with the response data, this custom header could contain additional metadata or information that you want to access from your client-side JavaScript code. However, by default, browsers block access to custom headers for security reasons. To allow your client-side JavaScript to access custom headers, you need to include the header in your CORS configuration.
 
- In the example below, the `x-amz-meta-custom-header1` header is included in the `ExposeHeaders` element. The `x-amz-meta-custom-header2` isn't included in the `ExposeHeaders` element and is missing from the CORS configuration. Scripts running in the browser can read only the response headers that are included in the `ExposeHeaders` element, such as `x-amz-meta-custom-header1`; the request still returns a `200 OK`.
+ In the example below, the `x-amz-meta-custom-header1` header is included in the `ExposeHeaders` element. The `x-amz-meta-custom-header2` isn't included in the `ExposeHeaders` element and is missing from the CORS configuration.
 
 ```
 "ExposeHeaders":  [
     "x-amz-meta-custom-header1"
-]
-```
-
- To ensure scripts running in the browser can read all headers, add all permitted headers to the `ExposeHeaders` element in your CORS configuration as shown below.
-
-```
-"ExposeHeaders":  [
-    "x-amz-meta-custom-header1",
-    "x-amz-meta-custom-header2"
 ]
 ```
 
@@ -157,10 +146,9 @@ For more information, see [Control origin requests with a policy](https://docs.a
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/cors-troubleshooting.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/cors-troubleshooting.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Corrected from the official docs: the source says "element would match all HTTP methods"; in the `AllowedOrigins` paragraph, https://docs.aws.amazon.com/AmazonS3/latest/userguide/ManageCorsUsing.html (`*` as the origin enables all the origins; retrieved 2026-12-10) shows that the wildcard matches all origins.
-- Corrected from the official docs: the source says "A wildcard character (`"*"`) in `AllowedMethods` would match all HTTP methods."; https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/s3/service/2006-03-01/s3-2006-03-01.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30, `CORSRule.AllowedMethods`; retrieved 2026-12-10) shows that valid values are `GET`, `PUT`, `HEAD`, `POST`, and `DELETE` only.
-- Corrected from the official docs: the source says "In the response, only the values included in the `ExposeHeaders` element would be returned. If the request included the `x-amz-meta-custom-header2` header in the `Access-Control-Expose-Headers` header, the response would still return a `200 OK`. However, only the permitted header, For example `x-amz-meta-custom-header` would be returned and show in the response."; https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/s3/service/2006-03-01/s3-2006-03-01.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30, `CORSRule.ExposeHeaders`; retrieved 2026-12-10) shows that `ExposeHeaders` lists the response headers that applications can access; `Access-Control-Expose-Headers` is a response header, not a request header.
-- Corrected from the official docs: the source says "To ensure all headers appear in the response"; the same `CORSRule.ExposeHeaders` definition (retrieved 2026-12-10) shows that the element controls which response headers applications can access.
+- Corrected from the official docs: the source says "A wildcard character (`"*"`) in the `AllowedOrigins` element would match all HTTP methods."; https://docs.aws.amazon.com/AmazonS3/latest/userguide/ManageCorsUsing.html (retrieved 2026-12-02) shows that `*` as the origin enables all the origins ("would match all origins").
+- Omitted: the first paragraph under "Methods are not allowed", because it says that a wildcard character (`"*"`) in `AllowedMethods` would match all HTTP methods, while https://docs.aws.amazon.com/AmazonS3/latest/userguide/ManageCorsUsing.html (retrieved 2026-12-02) lists only `GET`, `PUT`, `POST`, `DELETE`, and `HEAD` as values of the `AllowedMethods` element.
+- Omitted: the last three sentences of the paragraph before the first `ExposeHeaders` example, and the sentence "To ensure all headers appear in the response, ..." with the example after it, because they say that headers not in `ExposeHeaders` are not returned in the response and that the request sends an `Access-Control-Expose-Headers` header, while the first paragraph of this section and https://docs.aws.amazon.com/AmazonS3/latest/userguide/ManageCorsUsing.html (retrieved 2026-12-02) state that `ExposeHeaders` identifies the response headers that applications can access.
 - Adapted (not in the official docs): the source writes the two-element `AllowedOrigins`, `AllowedMethods` and `AllowedHeaders` arrays in the "after" examples without a comma between the elements, which is not valid JSON; a comma is added in each.
 
 ## Related
