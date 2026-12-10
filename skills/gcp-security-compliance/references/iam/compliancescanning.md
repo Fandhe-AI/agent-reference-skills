@@ -6,7 +6,7 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions/compliancescann
 
 ## Signature / Usage
 
-Predefined roles of `compliancescanning` (role ID, description, included permissions) and, for each permission of this service, the roles that contain it.
+Predefined roles of `compliancescanning` (role ID, description, included permissions).
 
 ### Roles
 
