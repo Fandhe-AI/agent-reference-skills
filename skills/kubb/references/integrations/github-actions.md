@@ -8,6 +8,8 @@
 
 Adapted (not in the official docs): 公式の例は可変タグ `actions/checkout@v5` / `kubb-labs/action@v0` を使う。本スキルは 5.40.0 の公式例をそのまま載せ、コミット SHA への pin は再解決していない（Notes 参照）。
 
+Adapted (not in the official docs): third-party Actions are pinned to the commit SHA of the tag shown in the trailing comment (resolved 2026-12-10) instead of a mutable tag.
+
 ```yaml
 # .github/workflows/kubb.yml
 name: Kubb build
@@ -30,8 +32,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
-      - uses: kubb-labs/action@v0
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: kubb-labs/action@40d1558c0f8ad1cfe42af0842146f7867bbaa0e0 # v0
 ```
 
 fork の pull request の workflow には secrets も ID token も渡されないため、action はその build をスキップし理由をログに出す。
@@ -63,8 +65,10 @@ Studio はリポジトリごとに 1 つの workflow ファイルを信頼する
 
 リポジトリが Studio に追加されていない場合や、GitHub App の無い self-hosted Studio のように Studio が GitHub に届かない場合は保存した key を使う。[ci.md](./ci.md) の Prerequisites のとおり CI key を作成し、Actions の secret `KUBB_TOKEN` として保存し、`token` として渡す。job に `id-token: write` は不要:
 
+Adapted (not in the official docs): third-party Actions are pinned to the commit SHA of the tag shown in the trailing comment (resolved 2026-12-10) instead of a mutable tag.
+
 ```yaml
-- uses: kubb-labs/action@v0
+- uses: kubb-labs/action@40d1558c0f8ad1cfe42af0842146f7867bbaa0e0 # v0
   with:
     token: ${{ secrets.KUBB_TOKEN }}
 ```
@@ -90,14 +94,16 @@ Studio はリポジトリごとに 1 つの workflow ファイルを信頼する
 
 キャッシュ付きでインストールして run を速くするには、action の前に step を足す。例は npm。pnpm / Yarn / Bun ではそのマネージャーの setup step とインストールコマンドを使う:
 
+Adapted (not in the official docs): third-party Actions are pinned to the commit SHA of the tag shown in the trailing comment (resolved 2026-12-10) instead of a mutable tag.
+
 ```yaml
-- uses: actions/checkout@v5
-- uses: actions/setup-node@v5
+- uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+- uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
   with:
     node-version: 24
     cache: npm
 - run: npm ci
-- uses: kubb-labs/action@v0
+- uses: kubb-labs/action@40d1558c0f8ad1cfe42af0842146f7867bbaa0e0 # v0
 ```
 
 ### Supply-chain protection
@@ -106,9 +112,11 @@ action は `npm` / `npx` / `pnpm` / `yarn` / `bun` を `PATH` から名前で実
 
 Safe Chain は action の前の step でインストールし、action が実行する各パッケージマネージャー（npm、ローカルに `kubb` が無いときのフォールバックの npx、lockfile が使うもの）の shim を検証する。Safe Chain はマネージャーごとに shim するので、npm の shim が動いても pnpm の shim が動くとは限らない。pnpm / Yarn では、この検証の前に setup step でインストールする。
 
+Adapted (not in the official docs): third-party Actions are pinned to the commit SHA of the tag shown in the trailing comment (resolved 2026-12-10) instead of a mutable tag.
+
 ```yaml
-- uses: actions/checkout@v5
-- uses: pnpm/action-setup@v4
+- uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+- uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
 - name: Install Safe Chain
   run: |
     curl -fsSL https://github.com/AikidoSec/safe-chain/releases/download/1.5.20/install-safe-chain.sh -o /tmp/install-safe-chain.sh
@@ -123,7 +131,7 @@ Safe Chain は action の前の step でインストールし、action が実行
     test "$(command -v npx)" = "$(dirname "$(command -v npm)")/npx"
     npx safe-chain-verify | grep -F 'OK: Safe-chain works!'
     pnpm safe-chain-verify | grep -F 'OK: Safe-chain works!'
-- uses: kubb-labs/action@v0
+- uses: kubb-labs/action@40d1558c0f8ad1cfe42af0842146f7867bbaa0e0 # v0
 ```
 
 ## Notes

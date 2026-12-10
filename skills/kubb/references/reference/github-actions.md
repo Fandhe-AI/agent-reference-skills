@@ -8,8 +8,10 @@
 
 Adapted (not in the official docs): 公式の `token` は任意（省略時は `id-token: write` の OIDC）。下は CI API key を渡す最小形で、公式ページに同じ断片はない。タグ `v0` は可変のため、本スキルの旧版にあったコミット SHA は 5.40.0 で再確認できていない（Notes 参照）。
 
+Adapted (not in the official docs): third-party Actions are pinned to the commit SHA of the tag shown in the trailing comment (resolved 2026-12-10) instead of a mutable tag.
+
 ```yaml
-- uses: kubb-labs/action@v0
+- uses: kubb-labs/action@40d1558c0f8ad1cfe42af0842146f7867bbaa0e0 # v0
   with:
     token: ${{ secrets.KUBB_STUDIO_TOKEN }}
 ```
