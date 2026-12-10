@@ -705,7 +705,7 @@ gcloud storage batch-operations jobs create BATCH_JOB_ID \
 
 gcloud storage batch-operations jobs create BATCH_JOB_ID \
     --target-project=my-project \
-    --insights-dataset-config=projects/my-project/locations/us-central1/datasetConfigs/my-config \
+    --insights-dataset-config=projects/PROJECT_ID/locations/us-central1/datasetConfigs/DATASET_CONFIG_ID \
     --bucket-filters="name == 'my-bucket'" \
     --object-filters="size > 100" \
     --put-metadata=Retain-Until=2025-01-01T00:00:00Z,Retention-Mode=locked \
@@ -713,10 +713,11 @@ gcloud storage batch-operations jobs create BATCH_JOB_ID \
 
 gcloud storage batch-operations jobs create BATCH_JOB_ID \
     --target-project=my-project \
-    --insights-dataset-config=projects/my-project/locations/us-central1/datasetConfigs/my-config \
+    --insights-dataset-config=projects/PROJECT_ID/locations/us-central1/datasetConfigs/DATASET_CONFIG_ID \
     --target-locations=us-central1,us-east1 \
     --target-snapshot-time=2024-01-02T03:04:05Z \
-    --put-metadata=Retention-Mode=locked
+    --put-metadata=Retention-Mode=locked \
+    --project=PROJECT_ID
 ```
 
 ### gcloud storage batch-operations jobs delete
