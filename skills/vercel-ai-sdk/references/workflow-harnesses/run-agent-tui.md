@@ -54,6 +54,7 @@ type ResponseStatisticsMode = 'outputTokenCount' | 'outputTokensPerSecond';
 ```
 
 - `full`: header and full content. `collapsed`: header only. `auto-collapsed`: latest section expanded until another visible section appears. `hidden`: omitted.
+- A tool call that is waiting for an approval decision is always shown with its input until the decision is made, regardless of the display mode.
 - `outputTokenCount`: number of output tokens. `outputTokensPerSecond`: output throughput.
 
 ## Notes
@@ -62,6 +63,7 @@ type ResponseStatisticsMode = 'outputTokenCount' | 'outputTokensPerSecond';
 - The sandbox is forwarded to every `agent.stream()` call as `experimental_sandbox`; include the sandbox description in the agent instructions when the model should know the working directory or exposed ports.
 - Use `agent` for agents runnable from free-form input; `transport` for remote agents; call `agent.generate()` / `agent.stream()` directly for fixed prompts, per-call options, structured output, custom result inspection, or custom stream processing.
 - Distance: terminal UI for AI SDK agents only; not the Claude Code or Codex CLIs (anthropic-claude-code*, openai-codex).
+- Source: https://ai-sdk.dev/docs/reference/ai-sdk-tui/run-agent-tui (ai@7.1.4, retrieved 2026-12-10)
 
 ## Related
 

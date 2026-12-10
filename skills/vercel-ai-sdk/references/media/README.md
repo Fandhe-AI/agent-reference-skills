@@ -10,9 +10,9 @@
 | Realtime | Realtime is an experimental feature. | [realtime.md](./realtime.md) |
 | Speech | The AI SDK provides the `generateSpeech` function to generate speech from text using a speech model. | [speech.md](./speech.md) |
 | experimental_streamSpeech | Streams speech audio from text, or from an array or stream of text deltas and text parts, using a speech model with streaming support. | [stream-speech.md](./stream-speech.md) |
-| experimental_streamTranscribe | Streams a transcript from live raw audio using a transcription model with streaming support. | [stream-transcribe.md](./stream-transcribe.md) |
-| experimental_streamTranslate | Streams a speech-to-speech translation from live raw audio. Models translate live source audio into target-language audio and text. | [stream-translate.md](./stream-translate.md) |
+| streamTranscription | Streams a transcript from live raw audio using a transcription model with streaming support. | [stream-transcription.md](./stream-transcription.md) |
+| streamSpeechTranslation | Streams a speech-to-speech translation from live raw audio. Models translate live source audio into target-language audio and text. | [stream-speech-translation.md](./stream-speech-translation.md) |
 | transcribe | Generates a transcript from an audio file. | [transcribe.md](./transcribe.md) |
-| Transcription | The AI SDK provides the `transcribe` function to transcribe audio using a transcription model, and `experimental_streamTranscribe` for live audio. | [transcription.md](./transcription.md) |
-| Translation | Speech translation is an experimental feature. The AI SDK provides `experimental_streamTranslate` to translate live speech into another language. Translation is a streaming-only modality: models translate live source audio into target-language audio and text. | [translation.md](./translation.md) |
+| Transcription | The AI SDK provides the `transcribe` function to transcribe audio using a transcription model, and `streamTranscription` for live audio. | [transcription.md](./transcription.md) |
+| Translation | The AI SDK provides `streamSpeechTranslation` to translate live speech into another language. Translation is a streaming-only modality: models translate live source audio into target-language audio and text. | [translation.md](./translation.md) |
 | Video Generation | Video generation is an experimental feature. The API may change in future versions. | [video-generation.md](./video-generation.md) |
