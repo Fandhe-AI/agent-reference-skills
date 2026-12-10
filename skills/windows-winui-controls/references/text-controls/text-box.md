@@ -44,6 +44,7 @@ Multi-line, wrapping TextBox:
 ## Notes
 
 - Package: `Microsoft.UI.Xaml.Controls` (WinUI 3). Distinct from `System.Windows.Controls.TextBox` (WPF), the JS `@ark-ui/react` / `@chakra-ui/react` APIs, and Jetpack Compose `TextField`.
+- Windows App SDK 2.7.0 fixed the Text Cursor Indicator not appearing immediately when an empty `TextBox` or `RichEditBox` receives focus (RuntimeCompatibilityChange `WinUI_TextCursorIndicatorForEmptyTextControl`). Source: https://learn.microsoft.com/en-us/windows/apps/windows-app-sdk/release-notes/windows-app-sdk-2-0 (fetched 2026-12-10).
 - Key methods: `Select(start, length)`, `SelectAll()`, `CopySelectionToClipboard()`, `CutSelectionToClipboard()`, `PasteFromClipboard()`, `ClearUndoRedoHistory()`.
 - Key events: `TextChanged`, `TextChanging`, `SelectionChanged`, `Paste`.
 - Use `InputScope="Number"` combined with `MaxLength` for constrained numeric-style entry such as PIN input.

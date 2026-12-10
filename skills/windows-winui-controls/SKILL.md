@@ -1,12 +1,12 @@
 ---
 name: windows-winui-controls
 description: >
-  Windows アプリ開発 (WinUI 3 / Windows App SDK) のコントロール API リファレンス。
+  Windows アプリ開発 (WinUI 3 / Windows App SDK) のコントロール API。
   Microsoft.UI.Xaml.Controls。Button, CheckBox, RadioButtons, ToggleSwitch, Slider,
   TextBox, AutoSuggestBox, NumberBox, ListView, GridView,
   ItemsRepeater, TreeView, ComboBox, NavigationView, TabView, SplitView,
   ContentDialog, Flyout, CommandBar, TeachingTip, InfoBar,
-  WebView2, CalendarView, DatePicker, TitleBar, TableView (experimental)。
+  WebView2, CalendarView, DatePicker, TitleBar, TableView・Chart (experimental)。
 user-invocable: false
 ---
 
@@ -108,6 +108,7 @@ skills/windows-winui-controls/
       media-player-element.md
       webview2.md
       inkcanvas-inktoolbar.md
+      chart.md
       calendar-view.md
       calendar-date-picker.md
       date-picker.md
@@ -160,11 +161,12 @@ skills/windows-winui-controls/
 | FontIcon / SymbolIcon / PathIcon / BitmapIcon / ImageIcon でコントロールにアイコンを割り当てたい | media-misc-controls | [references/media-misc-controls/README.md](references/media-misc-controls/README.md) |
 | Expander / AnimatedIcon / SwipeControl / RefreshContainer / TitleBar でその他の UI 挙動を実装したい | media-misc-controls | [references/media-misc-controls/README.md](references/media-misc-controls/README.md) |
 | TitleBar のドラッグ領域 (TitleBar.IsDragRegion / RecomputeDragRegions) を調整したい | media-misc-controls | [references/media-misc-controls/README.md](references/media-misc-controls/README.md) |
+| Chart (experimental) で折れ線・面・棒グラフを表示したい (XamlChartsResources のマージが必須) | media-misc-controls | [references/media-misc-controls/README.md](references/media-misc-controls/README.md) |
 | InkCanvas / InkToolbar でペン入力を実装したい (experimental チャネル限定) | media-misc-controls | [references/media-misc-controls/README.md](references/media-misc-controls/README.md) |
 
 ## 対象バージョン
 
-- 公式 index (learn.microsoft.com en-us, 取得日 2026-11-14) に追従。Windows App SDK Stable は 2.6.5。
-- Experimental 限定コントロールは `InkCanvas` / `InkToolbar` と `TableView` (2.5.4-experimental 以降) のみ収録。公式 index に載る `Chart` (`Microsoft.UI.Xaml.Controls.Charts`) は API リファレンスのみでガイドページが無い (404) ため未収録。
+- 公式 index (learn.microsoft.com en-us, 取得日 2026-11-14) に追従し、2026-12-10 に windows-dev-docs `main` の差分と Windows App SDK 2.0 系リリースノートで更新。Windows App SDK Stable は 2.7.2 (2026-12-08。2.7.2 は Windows ML のみの更新で、コントロール関連の修正は 2.7.0 に含まれる)。
+- Experimental 限定コントロールは `InkCanvas` / `InkToolbar`・`TableView`・`Chart` (いずれも 2.5.4-experimental 以降) のみ収録。`Chart` (`Microsoft.UI.Xaml.Controls.Charts`) のガイドページは 2026-11-16 に公式へ追加された (旧取得時は 404)。TableView の 2.6.6 / 2.7.1-experimental の追加 API はリリースノートからのみ `table-view.md` の Notes に記載 (公式ガイド本文は 2.5.4 時点のまま)。
 
 このスキルは WinUI 3 / Windows App SDK 固有のコントロール API のみを扱う。同名の Button / TextBox / NavigationView 等は apple-swiftui, ark-ui, chakra-ui, fandhe-frontend, android-compose-components とは無関係の別 API であり、Windows レイアウト・ウィンドウ管理・データバインディングなど他の windows-* スキルが存在する場合はそちらが担当する。
