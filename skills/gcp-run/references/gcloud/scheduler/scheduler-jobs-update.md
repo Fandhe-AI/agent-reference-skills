@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud scheduler jobs update app-engine
 
+Adapted (not in the official docs): in this help text, the `app-engine` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`JOB_ID`), and adds `--location=LOCATION`, which the SYNOPSIS requires, also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud scheduler jobs update app-engine - update a Cloud Scheduler job with
@@ -38,10 +40,12 @@ DESCRIPTION
     Update a Cloud Scheduler job with an App Engine target.
 
 EXAMPLES
-    Update my-job's retry attempt limit:
+    Update JOB_ID's retry attempt limit:
 
-        $ gcloud scheduler jobs update app-engine my-job \
-            --max-retry-attempts=2
+        $ gcloud scheduler jobs update app-engine JOB_ID \
+            --max-retry-attempts=2 \
+            --project=PROJECT_ID \
+            --location=LOCATION
 
 POSITIONAL ARGUMENTS
      Job resource - Job to update. The arguments in this group can be used to
@@ -246,6 +250,8 @@ NOTES
 
 ### gcloud scheduler jobs update http
 
+Adapted (not in the official docs): in this help text, the `http` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`JOB_ID`), and adds `--location=LOCATION`, which the SYNOPSIS requires, also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud scheduler jobs update http - update a Cloud Scheduler job that
@@ -277,9 +283,11 @@ DESCRIPTION
     Update a Cloud Scheduler job that triggers an action via HTTP.
 
 EXAMPLES
-    Update my-job's retry attempt limit:
+    Update JOB_ID's retry attempt limit:
 
-        $ gcloud scheduler jobs update http my-job --max-retry-attempts=2
+        $ gcloud scheduler jobs update http JOB_ID --max-retry-attempts=2 \
+            --project=PROJECT_ID \
+            --location=LOCATION
 
 POSITIONAL ARGUMENTS
      Job resource - Job to update. The arguments in this group can be used to
@@ -524,6 +532,8 @@ NOTES
 
 ### gcloud scheduler jobs update pubsub
 
+Adapted (not in the official docs): in this help text, the `pubsub` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`JOB_ID`), and adds `--location=LOCATION`, which the SYNOPSIS requires, also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud scheduler jobs update pubsub - update a Cloud Scheduler job with a
@@ -547,9 +557,11 @@ DESCRIPTION
     Update a Cloud Scheduler job with a Pub/Sub target.
 
 EXAMPLES
-    Update my-job's retry attempt limit:
+    Update JOB_ID's retry attempt limit:
 
-        $ gcloud scheduler jobs update pubsub my-job --max-retry-attempts=2
+        $ gcloud scheduler jobs update pubsub JOB_ID --max-retry-attempts=2 \
+            --project=PROJECT_ID \
+            --location=LOCATION
 
 POSITIONAL ARGUMENTS
      Job resource - Job to update. The arguments in this group can be used to
@@ -881,10 +893,98 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud scheduler jobs update app-engine` | `JOB` | POSITIONAL ARGUMENTS | ID of the job or fully qualified identifier for the job. |
+| `gcloud scheduler jobs update app-engine` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location of the job. |
+| `gcloud scheduler jobs update app-engine` | `--attempt-deadline=ATTEMPT_DEADLINE` | FLAGS | The deadline for job attempts. |
+| `gcloud scheduler jobs update app-engine` | `--description=DESCRIPTION` | FLAGS | Human-readable description of the job. |
+| `gcloud scheduler jobs update app-engine` | `--http-method=HTTP_METHOD` | FLAGS | HTTP method to use for the request. Default: "post". |
+| `gcloud scheduler jobs update app-engine` | `--schedule=SCHEDULE` | FLAGS | Schedule on which the job will be executed. |
+| `gcloud scheduler jobs update app-engine` | `--version=VERSION` | FLAGS | Version of the App Engine service to send the request to. |
+| `gcloud scheduler jobs update app-engine` | `--clear-headers` | FLAGS | Clear the list of HTTP headers. |
+| `gcloud scheduler jobs update app-engine` | `--remove-headers=[REMOVE_HEADERS,...]` | FLAGS | KEY1,KEY2 list of HTTP headers to remove from the request. --remove-headers Accept-Language,Accept |
+| `gcloud scheduler jobs update app-engine` | `--update-headers=[KEY=VALUE,...]` | FLAGS | KEY=VALUE pairs of HTTP headers to include in the request. |
+| `gcloud scheduler jobs update app-engine` | `--clear-max-backoff` | FLAGS | Clear the field corresponding to --max-backoff. |
+| `gcloud scheduler jobs update app-engine` | `--max-backoff=MAX_BACKOFF` | FLAGS | Maximum amount of time to wait before retrying a job after it fails. Default: "3600s". |
+| `gcloud scheduler jobs update app-engine` | `--clear-max-doublings` | FLAGS | Clear the field corresponding to --max-doublings. |
+| `gcloud scheduler jobs update app-engine` | `--max-doublings=MAX_DOUBLINGS` | FLAGS | Maximum number of times that the interval between failed job retries will be doubled before the increase becomes constant. Default: 5. |
+| `gcloud scheduler jobs update app-engine` | `--clear-max-retry-attempts` | FLAGS | Clear the field corresponding to --max-retry-attempts. |
+| `gcloud scheduler jobs update app-engine` | `--max-retry-attempts=MAX_RETRY_ATTEMPTS` | FLAGS | Number of times to retry the request if it fails or times out. |
+| `gcloud scheduler jobs update app-engine` | `--clear-max-retry-duration` | FLAGS | Clear the field corresponding to --max-retry-duration. |
+| `gcloud scheduler jobs update app-engine` | `--max-retry-duration=MAX_RETRY_DURATION` | FLAGS | Time limit for retrying a failed job, measured from when the job was first run. |
+| `gcloud scheduler jobs update app-engine` | `--clear-message-body` | FLAGS | Clear the field corresponding to --message-body or --message-body-from-file. |
+| `gcloud scheduler jobs update app-engine` | `--message-body=MESSAGE_BODY` | FLAGS | Data payload to be included as the body of the HTTP request. |
+| `gcloud scheduler jobs update app-engine` | `--message-body-from-file=PATH_TO_FILE` | FLAGS | Path to file containing the data payload to be included as the body of the HTTP request. |
+| `gcloud scheduler jobs update app-engine` | `--clear-min-backoff` | FLAGS | Clear the field corresponding to --min-backoff. |
+| `gcloud scheduler jobs update app-engine` | `--min-backoff=MIN_BACKOFF` | FLAGS | Minimum amount of time to wait before retrying a job after it fails. Default: "5s". |
+| `gcloud scheduler jobs update app-engine` | `--clear-relative-url` | FLAGS | Clear the field corresponding to --relative-url. |
+| `gcloud scheduler jobs update app-engine` | `--relative-url=RELATIVE_URL` | FLAGS | Relative URL to use for the request (beginning with "/"). Default: "/". |
+| `gcloud scheduler jobs update app-engine` | `--clear-service` | FLAGS | Clear the field corresponding to --service. |
+| `gcloud scheduler jobs update app-engine` | `--service=SERVICE` | FLAGS | ID of the App Engine service to send the request to. Default: "default". |
+| `gcloud scheduler jobs update app-engine` | `--clear-time-zone` | FLAGS | Clear the field corresponding to --time-zone. |
+| `gcloud scheduler jobs update app-engine` | `--time-zone=TIME_ZONE` | FLAGS | Specifies the time zone to be used in interpreting --schedule. Default: "Etc/UTC". |
+| `gcloud scheduler jobs update http` | `JOB` | POSITIONAL ARGUMENTS | ID of the job or fully qualified identifier for the job. |
+| `gcloud scheduler jobs update http` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location of the job. |
+| `gcloud scheduler jobs update http` | `--attempt-deadline=ATTEMPT_DEADLINE` | FLAGS | The deadline for job attempts. |
+| `gcloud scheduler jobs update http` | `--description=DESCRIPTION` | FLAGS | Human-readable description of the job. |
+| `gcloud scheduler jobs update http` | `--http-method=HTTP_METHOD` | FLAGS | HTTP method to use for the request. Default: "post". |
+| `gcloud scheduler jobs update http` | `--schedule=SCHEDULE` | FLAGS | Schedule on which the job will be executed. |
+| `gcloud scheduler jobs update http` | `--uri=URI` | FLAGS | The full URI path that the request will be sent to. |
+| `gcloud scheduler jobs update http` | `--clear-auth-token` | FLAGS | Clear the auth token fields: --oidc-service-account-email, --oidc-token-audience, --oauth-service-account-email, and --oauth-token-scope. |
+| `gcloud scheduler jobs update http` | `--oauth-service-account-email=OAUTH_SERVICE_ACCOUNT_EMAIL` | FLAGS | The service account email to be used for generating an OAuth2 access token to be included in the request sent to the target when executing the job. |
+| `gcloud scheduler jobs update http` | `--oauth-token-scope=OAUTH_TOKEN_SCOPE` | FLAGS | The scope to be used when generating an OAuth2 access token to be included in the request sent to the target when executing the job. |
+| `gcloud scheduler jobs update http` | `--oidc-service-account-email=OIDC_SERVICE_ACCOUNT_EMAIL` | FLAGS | The service account email to be used for generating an OpenId Connect token to be included in the request sent to the target when executing the job. |
+| `gcloud scheduler jobs update http` | `--oidc-token-audience=OIDC_TOKEN_AUDIENCE` | FLAGS | The audience to be used when generating an OpenId Connect token to be included in the request sent to the target when executing the job. |
+| `gcloud scheduler jobs update http` | `--clear-headers` | FLAGS | Clear the list of HTTP headers. |
+| `gcloud scheduler jobs update http` | `--remove-headers=[REMOVE_HEADERS,...]` | FLAGS | KEY1,KEY2 list of HTTP headers to remove from the request. --remove-headers Accept-Language,Accept |
+| `gcloud scheduler jobs update http` | `--update-headers=[KEY=VALUE,...]` | FLAGS | KEY=VALUE pairs of HTTP headers to include in the request. |
+| `gcloud scheduler jobs update http` | `--clear-max-backoff` | FLAGS | Clear the field corresponding to --max-backoff. |
+| `gcloud scheduler jobs update http` | `--max-backoff=MAX_BACKOFF` | FLAGS | Maximum amount of time to wait before retrying a job after it fails. Default: "3600s". |
+| `gcloud scheduler jobs update http` | `--clear-max-doublings` | FLAGS | Clear the field corresponding to --max-doublings. |
+| `gcloud scheduler jobs update http` | `--max-doublings=MAX_DOUBLINGS` | FLAGS | Maximum number of times that the interval between failed job retries will be doubled before the increase becomes constant. Default: 5. |
+| `gcloud scheduler jobs update http` | `--clear-max-retry-attempts` | FLAGS | Clear the field corresponding to --max-retry-attempts. |
+| `gcloud scheduler jobs update http` | `--max-retry-attempts=MAX_RETRY_ATTEMPTS` | FLAGS | Number of times to retry the request if it fails or times out. |
+| `gcloud scheduler jobs update http` | `--clear-max-retry-duration` | FLAGS | Clear the field corresponding to --max-retry-duration. |
+| `gcloud scheduler jobs update http` | `--max-retry-duration=MAX_RETRY_DURATION` | FLAGS | Time limit for retrying a failed job, measured from when the job was first run. |
+| `gcloud scheduler jobs update http` | `--clear-message-body` | FLAGS | Clear the field corresponding to --message-body or --message-body-from-file. |
+| `gcloud scheduler jobs update http` | `--message-body=MESSAGE_BODY` | FLAGS | Data payload to be included as the body of the HTTP request. |
+| `gcloud scheduler jobs update http` | `--message-body-from-file=PATH_TO_FILE` | FLAGS | Path to file containing the data payload to be included as the body of the HTTP request. |
+| `gcloud scheduler jobs update http` | `--clear-min-backoff` | FLAGS | Clear the field corresponding to --min-backoff. |
+| `gcloud scheduler jobs update http` | `--min-backoff=MIN_BACKOFF` | FLAGS | Minimum amount of time to wait before retrying a job after it fails. Default: "5s". |
+| `gcloud scheduler jobs update http` | `--clear-time-zone` | FLAGS | Clear the field corresponding to --time-zone. |
+| `gcloud scheduler jobs update http` | `--time-zone=TIME_ZONE` | FLAGS | Specifies the time zone to be used in interpreting --schedule. Default: "Etc/UTC". |
+| `gcloud scheduler jobs update pubsub` | `JOB` | POSITIONAL ARGUMENTS | ID of the job or fully qualified identifier for the job. |
+| `gcloud scheduler jobs update pubsub` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location of the job. |
+| `gcloud scheduler jobs update pubsub` | `--description=DESCRIPTION` | FLAGS | Human-readable description of the job. |
+| `gcloud scheduler jobs update pubsub` | `--schedule=SCHEDULE` | FLAGS | Schedule on which the job will be executed. |
+| `gcloud scheduler jobs update pubsub` | `--topic=TOPIC` | FLAGS | Name of the Google Cloud Pub/Sub topic to publish to when the job runs. |
+| `gcloud scheduler jobs update pubsub` | `--clear-attributes` | FLAGS | Clear the field corresponding to --attributes. |
+| `gcloud scheduler jobs update pubsub` | `--remove-attributes=[REMOVE_ATTRIBUTES,...]` | FLAGS | Comma-separated list of attribute keys to remove with the form "KEY1,KEY2". |
+| `gcloud scheduler jobs update pubsub` | `--update-attributes=[KEY=VALUE,...]` | FLAGS | Comma-separated list of attributes. |
+| `gcloud scheduler jobs update pubsub` | `--clear-max-backoff` | FLAGS | Clear the field corresponding to --max-backoff. |
+| `gcloud scheduler jobs update pubsub` | `--max-backoff=MAX_BACKOFF` | FLAGS | Maximum amount of time to wait before retrying a job after it fails. Default: "3600s". |
+| `gcloud scheduler jobs update pubsub` | `--clear-max-doublings` | FLAGS | Clear the field corresponding to --max-doublings. |
+| `gcloud scheduler jobs update pubsub` | `--max-doublings=MAX_DOUBLINGS` | FLAGS | Maximum number of times that the interval between failed job retries will be doubled before the increase becomes constant. Default: 5. |
+| `gcloud scheduler jobs update pubsub` | `--clear-max-retry-attempts` | FLAGS | Clear the field corresponding to --max-retry-attempts. |
+| `gcloud scheduler jobs update pubsub` | `--max-retry-attempts=MAX_RETRY_ATTEMPTS` | FLAGS | Number of times to retry the request if it fails or times out. |
+| `gcloud scheduler jobs update pubsub` | `--clear-max-retry-duration` | FLAGS | Clear the field corresponding to --max-retry-duration. |
+| `gcloud scheduler jobs update pubsub` | `--max-retry-duration=MAX_RETRY_DURATION` | FLAGS | Time limit for retrying a failed job, measured from when the job was first run. |
+| `gcloud scheduler jobs update pubsub` | `--clear-min-backoff` | FLAGS | Clear the field corresponding to --min-backoff. |
+| `gcloud scheduler jobs update pubsub` | `--min-backoff=MIN_BACKOFF` | FLAGS | Minimum amount of time to wait before retrying a job after it fails. Default: "5s". |
+| `gcloud scheduler jobs update pubsub` | `--clear-time-zone` | FLAGS | Clear the field corresponding to --time-zone. |
+| `gcloud scheduler jobs update pubsub` | `--time-zone=TIME_ZONE` | FLAGS | Specifies the time zone to be used in interpreting --schedule. Default: "Etc/UTC". |
+| `gcloud scheduler jobs update pubsub` | `--message-body=MESSAGE_BODY` | FLAGS | Body of the message. |
+| `gcloud scheduler jobs update pubsub` | `--message-body-from-file=PATH_TO_FILE` | FLAGS | Path to a file containing the body of the message. |
+
 ## Notes
 
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `app-engine` / `http` / `pubsub` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`JOB_ID`), also in their descriptions. Examples that omit the `--location` of the resource that the SYNOPSIS requires (gcloud 593.0.0 otherwise fails with "Error parsing [...]") add `--location=LOCATION`.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/scheduler/jobs/update (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud scheduler jobs create app-engine
 
+Adapted (not in the official docs): in this help text, the `app-engine` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`JOB_ID`), and adds `--location=LOCATION`, which the SYNOPSIS requires; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud scheduler jobs create app-engine - create a Cloud Scheduler job with
@@ -37,8 +39,10 @@ EXAMPLES
     The following command creates a job that sends a request to the
     '/cron-handler' path in you App Engine app every 3 hours:
 
-        $ gcloud scheduler jobs create app-engine my-job \
-            --schedule="0 */3 * * *" --relative-url="/cron-handler"
+        $ gcloud scheduler jobs create app-engine JOB_ID \
+            --schedule="0 */3 * * *" --relative-url="/cron-handler" \
+            --project=PROJECT_ID \
+            --location=LOCATION
 
 POSITIONAL ARGUMENTS
      Job resource - Job to create. The arguments in this group can be used to
@@ -189,6 +193,8 @@ NOTES
 
 ### gcloud scheduler jobs create http
 
+Adapted (not in the official docs): in this help text, the `http` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`JOB_ID`), and adds `--location=LOCATION`, which the SYNOPSIS requires; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud scheduler jobs create http - create a Cloud Scheduler job that
@@ -218,9 +224,11 @@ EXAMPLES
     The following command creates a job that sends a HTTP GET request to
     'http://example.com/path' every 3 hours:
 
-        $ gcloud scheduler jobs create http my-job \
+        $ gcloud scheduler jobs create http JOB_ID \
             --schedule="0 */3 * * *" --uri="http://example.com/path" \
-            --http-method=GET
+            --http-method=GET \
+            --project=PROJECT_ID \
+            --location=LOCATION
 
 POSITIONAL ARGUMENTS
      Job resource - Job to create. The arguments in this group can be used to
@@ -412,6 +420,8 @@ NOTES
 
 ### gcloud scheduler jobs create pubsub
 
+Adapted (not in the official docs): in this help text, the `pubsub` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`JOB_ID`), and adds `--location=LOCATION`, which the SYNOPSIS requires; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud scheduler jobs create pubsub - create a Cloud Scheduler job with a
@@ -436,9 +446,11 @@ EXAMPLES
     The following command creates a job that publishes a message with the body
     'Hello' to the Pub/Sub topic 'cron-topic' every 3 hours:
 
-        $ gcloud scheduler jobs create pubsub my-job \
+        $ gcloud scheduler jobs create pubsub JOB_ID \
             --schedule="0 */3 * * *" --topic=cron-topic \
-            --message-body="Hello"
+            --message-body="Hello" \
+            --project=PROJECT_ID \
+            --location=LOCATION
 
 POSITIONAL ARGUMENTS
      Job resource - Job to create. The arguments in this group can be used to
@@ -710,10 +722,69 @@ SYNOPSIS
         [--time-zone=TIME_ZONE; default="Etc/UTC"] [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud scheduler jobs create app-engine` | `JOB` | POSITIONAL ARGUMENTS | ID of the job or fully qualified identifier for the job. |
+| `gcloud scheduler jobs create app-engine` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location of the job. |
+| `gcloud scheduler jobs create app-engine` | `--schedule=SCHEDULE` | REQUIRED FLAGS | Schedule on which the job will be executed. |
+| `gcloud scheduler jobs create app-engine` | `--attempt-deadline=ATTEMPT_DEADLINE` | OPTIONAL FLAGS | The deadline for job attempts. |
+| `gcloud scheduler jobs create app-engine` | `--description=DESCRIPTION` | OPTIONAL FLAGS | Human-readable description of the job. |
+| `gcloud scheduler jobs create app-engine` | `--headers=[KEY=VALUE,...]` | OPTIONAL FLAGS | KEY=VALUE pairs of HTTP headers to include in the request. |
+| `gcloud scheduler jobs create app-engine` | `--http-method=HTTP_METHOD` | OPTIONAL FLAGS | HTTP method to use for the request. Default: "post". |
+| `gcloud scheduler jobs create app-engine` | `--max-backoff=MAX_BACKOFF` | OPTIONAL FLAGS | Maximum amount of time to wait before retrying a job after it fails. Default: "3600s". |
+| `gcloud scheduler jobs create app-engine` | `--max-doublings=MAX_DOUBLINGS` | OPTIONAL FLAGS | Maximum number of times that the interval between failed job retries will be doubled before the increase becomes constant. Default: 5. |
+| `gcloud scheduler jobs create app-engine` | `--max-retry-attempts=MAX_RETRY_ATTEMPTS` | OPTIONAL FLAGS | Number of times to retry the request if it fails or times out. |
+| `gcloud scheduler jobs create app-engine` | `--max-retry-duration=MAX_RETRY_DURATION` | OPTIONAL FLAGS | Time limit for retrying a failed job, measured from when the job was first run. |
+| `gcloud scheduler jobs create app-engine` | `--min-backoff=MIN_BACKOFF` | OPTIONAL FLAGS | Minimum amount of time to wait before retrying a job after it fails. Default: "5s". |
+| `gcloud scheduler jobs create app-engine` | `--relative-url=RELATIVE_URL` | OPTIONAL FLAGS | Relative URL to use for the request (beginning with "/"). Default: "/". |
+| `gcloud scheduler jobs create app-engine` | `--service=SERVICE` | OPTIONAL FLAGS | ID of the App Engine service to send the request to. |
+| `gcloud scheduler jobs create app-engine` | `--time-zone=TIME_ZONE` | OPTIONAL FLAGS | Specifies the time zone to be used in interpreting --schedule. Default: "Etc/UTC". |
+| `gcloud scheduler jobs create app-engine` | `--version=VERSION` | OPTIONAL FLAGS | Version of the App Engine service to send the request to. |
+| `gcloud scheduler jobs create app-engine` | `--message-body=MESSAGE_BODY` | OPTIONAL FLAGS | Data payload to be included as the body of the HTTP request. |
+| `gcloud scheduler jobs create app-engine` | `--message-body-from-file=PATH_TO_FILE` | OPTIONAL FLAGS | Path to file containing the data payload to be included as the body of the HTTP request. |
+| `gcloud scheduler jobs create http` | `JOB` | POSITIONAL ARGUMENTS | ID of the job or fully qualified identifier for the job. |
+| `gcloud scheduler jobs create http` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location of the job. |
+| `gcloud scheduler jobs create http` | `--schedule=SCHEDULE` | REQUIRED FLAGS | Schedule on which the job will be executed. |
+| `gcloud scheduler jobs create http` | `--uri=URI` | REQUIRED FLAGS | The full URI path that the request will be sent to. |
+| `gcloud scheduler jobs create http` | `--attempt-deadline=ATTEMPT_DEADLINE` | OPTIONAL FLAGS | The deadline for job attempts. |
+| `gcloud scheduler jobs create http` | `--description=DESCRIPTION` | OPTIONAL FLAGS | Human-readable description of the job. |
+| `gcloud scheduler jobs create http` | `--headers=[KEY=VALUE,...]` | OPTIONAL FLAGS | KEY=VALUE pairs of HTTP headers to include in the request. |
+| `gcloud scheduler jobs create http` | `--http-method=HTTP_METHOD` | OPTIONAL FLAGS | HTTP method to use for the request. Default: "post". |
+| `gcloud scheduler jobs create http` | `--max-backoff=MAX_BACKOFF` | OPTIONAL FLAGS | Maximum amount of time to wait before retrying a job after it fails. Default: "3600s". |
+| `gcloud scheduler jobs create http` | `--max-doublings=MAX_DOUBLINGS` | OPTIONAL FLAGS | Maximum number of times that the interval between failed job retries will be doubled before the increase becomes constant. Default: 5. |
+| `gcloud scheduler jobs create http` | `--max-retry-attempts=MAX_RETRY_ATTEMPTS` | OPTIONAL FLAGS | Number of times to retry the request if it fails or times out. |
+| `gcloud scheduler jobs create http` | `--max-retry-duration=MAX_RETRY_DURATION` | OPTIONAL FLAGS | Time limit for retrying a failed job, measured from when the job was first run. |
+| `gcloud scheduler jobs create http` | `--min-backoff=MIN_BACKOFF` | OPTIONAL FLAGS | Minimum amount of time to wait before retrying a job after it fails. Default: "5s". |
+| `gcloud scheduler jobs create http` | `--time-zone=TIME_ZONE` | OPTIONAL FLAGS | Specifies the time zone to be used in interpreting --schedule. Default: "Etc/UTC". |
+| `gcloud scheduler jobs create http` | `--message-body=MESSAGE_BODY` | OPTIONAL FLAGS | Data payload to be included as the body of the HTTP request. |
+| `gcloud scheduler jobs create http` | `--message-body-from-file=PATH_TO_FILE` | OPTIONAL FLAGS | Path to file containing the data payload to be included as the body of the HTTP request. |
+| `gcloud scheduler jobs create http` | `--oauth-service-account-email=OAUTH_SERVICE_ACCOUNT_EMAIL` | OPTIONAL FLAGS | The service account email to be used for generating an OAuth2 access token to be included in the request sent to the target when executing the job. |
+| `gcloud scheduler jobs create http` | `--oauth-token-scope=OAUTH_TOKEN_SCOPE` | OPTIONAL FLAGS | The scope to be used when generating an OAuth2 access token to be included in the request sent to the target when executing the job. |
+| `gcloud scheduler jobs create http` | `--oidc-service-account-email=OIDC_SERVICE_ACCOUNT_EMAIL` | OPTIONAL FLAGS | The service account email to be used for generating an OpenId Connect token to be included in the request sent to the target when executing the job. |
+| `gcloud scheduler jobs create http` | `--oidc-token-audience=OIDC_TOKEN_AUDIENCE` | OPTIONAL FLAGS | The audience to be used when generating an OpenId Connect token to be included in the request sent to the target when executing the job. |
+| `gcloud scheduler jobs create pubsub` | `JOB` | POSITIONAL ARGUMENTS | ID of the job or fully qualified identifier for the job. |
+| `gcloud scheduler jobs create pubsub` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location of the job. |
+| `gcloud scheduler jobs create pubsub` | `--schedule=SCHEDULE` | REQUIRED FLAGS | Schedule on which the job will be executed. |
+| `gcloud scheduler jobs create pubsub` | `--topic=TOPIC` | REQUIRED FLAGS | Name of the Google Cloud Pub/Sub topic to publish to when the job runs. |
+| `gcloud scheduler jobs create pubsub` | `--attributes=ATTRIBUTES` | REQUIRED FLAGS | Comma-separated list of attributes. |
+| `gcloud scheduler jobs create pubsub` | `--message-body=MESSAGE_BODY` | REQUIRED FLAGS | Body of the message. |
+| `gcloud scheduler jobs create pubsub` | `--message-body-from-file=PATH_TO_FILE` | REQUIRED FLAGS | Path to a file containing the body of the message. |
+| `gcloud scheduler jobs create pubsub` | `--description=DESCRIPTION` | OPTIONAL FLAGS | Human-readable description of the job. |
+| `gcloud scheduler jobs create pubsub` | `--max-backoff=MAX_BACKOFF` | OPTIONAL FLAGS | Maximum amount of time to wait before retrying a job after it fails. Default: "3600s". |
+| `gcloud scheduler jobs create pubsub` | `--max-doublings=MAX_DOUBLINGS` | OPTIONAL FLAGS | Maximum number of times that the interval between failed job retries will be doubled before the increase becomes constant. Default: 5. |
+| `gcloud scheduler jobs create pubsub` | `--max-retry-attempts=MAX_RETRY_ATTEMPTS` | OPTIONAL FLAGS | Number of times to retry the request if it fails or times out. |
+| `gcloud scheduler jobs create pubsub` | `--max-retry-duration=MAX_RETRY_DURATION` | OPTIONAL FLAGS | Time limit for retrying a failed job, measured from when the job was first run. |
+| `gcloud scheduler jobs create pubsub` | `--min-backoff=MIN_BACKOFF` | OPTIONAL FLAGS | Minimum amount of time to wait before retrying a job after it fails. Default: "5s". |
+| `gcloud scheduler jobs create pubsub` | `--time-zone=TIME_ZONE` | OPTIONAL FLAGS | Specifies the time zone to be used in interpreting --schedule. Default: "Etc/UTC". |
+
 ## Notes
 
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `app-engine` / `http` / `pubsub` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`JOB_ID`), also in their descriptions. Examples that omit the `--location` of the resource that the SYNOPSIS requires (gcloud 593.0.0 otherwise fails with "Error parsing [...]") add `--location=LOCATION`.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/scheduler/jobs/create (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
