@@ -244,6 +244,37 @@ socialProviders: {
 
 Configure `user.additionalFields` to set additional user fields.
 
+### getAccountFields
+
+Use `getAccountFields` to store your own values on the provider account, such as the email address the provider reports or the tenant a user signed in from. Add a column for each value to `account.additionalFields`, then return the values from the hook. Run `npx auth@latest migrate` after you add a field.
+
+```ts
+import { betterAuth } from "better-auth";
+
+export const auth = betterAuth({
+  // Other configurations...
+  account: {
+    additionalFields: {
+      providerEmail: {
+        type: "string",
+        required: false,
+      },
+    },
+  },
+  socialProviders: {
+    google: {
+      clientId: "YOUR_GOOGLE_CLIENT_ID",
+      clientSecret: "YOUR_GOOGLE_CLIENT_SECRET",
+      getAccountFields: async (tokens, userInfo) => {
+        return {
+          providerEmail: userInfo.email,
+        };
+      },
+    },
+  },
+});
+```
+
 ## Options / Props
 
 | Option | Type | Description |
@@ -255,6 +286,7 @@ Configure `user.additionalFields` to set additional user fields.
 | `verifyIdToken` | `function` | Custom ID token verification function |
 | `overrideUserInfoOnSignIn` | `boolean` | Update user data on every sign-in (default: false) |
 | `mapProfileToUser` | `function` | Map the provider profile to the database user object |
+| `getAccountFields` | `function` | `(tokens, userInfo) => Record<string, unknown> \| null \| undefined`: values for the fields declared in `account.additionalFields`, stored on the provider account |
 | `refreshAccessToken` | `function` | Custom token refresh implementation |
 | `clientKey` | `string` | Alternative to `clientId` for TikTok |
 | `getUserInfo` | `function` | Override the default user info fetching |
@@ -284,8 +316,10 @@ Configure `user.additionalFields` to set additional user fields.
 - User info mapping requires configuring `user.additionalFields` for custom database fields
 - All OAuth state data comes from the client and should be validated before use in critical operations
 - TikTok uses `clientKey` instead of `clientId`
+- `getAccountFields` (v1.7.30 docs): the hook receives the provider's tokens and the normalized user info, and runs only when you set it, after Better Auth verifies the provider response. Better Auth writes the returned values when it creates the account (a new user signs in, an existing user signs in with a provider for the first time, or a signed-in user links the provider) and when a user who is already linked signs in or links again; on sign-in it updates them only while `account.updateAccountOnSignIn` is not `false`. This covers the redirect flow and ID token sign-in and linking; for an ID token, `tokens` holds only what the client sent (the `idToken`, plus `accessToken` and `refreshToken` when included). Sign-in through One Tap and the OAuth Proxy plugin does not call the hook.
+- `getAccountFields` ignores keys not declared in `account.additionalFields` or by a plugin, fields marked `input: false`, `undefined` values (a stored value stays as it is), and Better Auth's own account columns (`id`, `userId`, `providerId`, `accountId`, `accessToken`, `refreshToken`, `idToken`, `accessTokenExpiresAt`, `refreshTokenExpiresAt`, `scope`, `password`, `createdAt`, `updatedAt`), so a returned value can never rebind an account or replace its tokens. Returning `null` for the whole result stores nothing; a `null` value for a key is stored as `null`. Values pass through the field's `validator.input` and `transform.input`; a failing value stops the sign-in or link with a validation error (the redirect flow lands on your error URL with `error=VALIDATION_ERROR`), even when `updateAccountOnSignIn` is `false`. Treat returned values as provider input like `mapProfileToUser`: keep security-sensitive fields at `input: false` and do not copy unverified provider claims into a field your application trusts for authorization.
 - Per-provider `requireEmailVerification`: when the provider reports the email as unverified, Better Auth still creates or links the user and account but issues no session. The OAuth callback redirects with `?error=email_not_verified`; ID token sign-in returns `403` `EMAIL_NOT_VERIFIED`. A verification email is sent per `emailVerification` (`sendOnSignUp` for new users, `sendOnSignIn` for returning users). The gate checks the local user's verification state, not the provider's claim per request; it is independent of `emailAndPassword.requireEmailVerification`. Enable only for providers with a trustworthy `email_verified` signal.
-- Providers without email: placeholder emails use the reserved `.invalid` domain (for example `${profile.id}@discord.placeholder.invalid`; the older `.placeholder.local` form is gone). The section "Synthesize a placeholder email" is now "Create a placeholder email with `mapProfileToUser`". Roblox falls back to a non-routable placeholder from `profile.sub`; Microsoft Entra ID's stable fallback ID is `profile.oid` (stable within `profile.tid`). The linked Better Auth user still requires an email address (issue #9124 tracks emailless users).
+- Providers without email: placeholder emails use the reserved `.invalid` domain (for example `${profile.id}@discord.placeholder.invalid`; the older `.placeholder.local` form is gone). The section "Synthesize a placeholder email" is now "Create a placeholder email with `mapProfileToUser`". Kakao may lack an email when `account_email` is not requested, not enabled for the app, or not granted by the user (identity is the numeric `profile.id`); Roblox falls back to a non-routable placeholder from `profile.sub`; Microsoft Entra ID's stable fallback ID is `profile.oid` (stable within `profile.tid`). The linked Better Auth user still requires an email address (issue #9124 tracks emailless users).
 - `verifyIdToken` replaces the provider's built-in verification (signature, issuer, audience, and the `exp` / `nbf` / `iat` time checks, which allow 30 seconds of clock skew); your callback must perform those checks including any clock tolerance (e.g. `clockTolerance: 30`).
 - Profile mapping cannot redefine the provider account identity; built-in providers derive identity from their documented immutable profile field, and Generic OAuth uses `accountSubject`.
 - Changed in 1.7 (login client): account identity keeps the provider key. 1.7.0 through 1.7.2 added a required `issuer` column on `account`; 1.7.3 removes that requirement, so accounts are recognized by `providerId` and `accountId` as in 1.6 and the account schema is unchanged. Only databases that ran 1.7.0-1.7.2 need to relax the `issuer` constraint (drop the index `account_issuer_accountId_uidx` before the column). Check for duplicate `(providerId, accountId)` pairs before upgrading.
@@ -295,7 +329,7 @@ Configure `user.additionalFields` to set additional user fields.
 - Changed in 1.7: signed-assertion (`private_key_jwt`) login is validated at startup (unsupported algorithm, key with no material, algorithm/key mismatch fail immediately); `createAuthorizationCodeRequest`, `createRefreshAccessTokenRequest`, `createClientCredentialsTokenRequest` are replaced by async `authorizationCodeRequest`, `refreshAccessTokenRequest`, `clientCredentialsTokenRequest`. Identity tokens go through one verifier: custom provider implementations replace their `verifyIdToken` method with an `idToken` config (keys, issuer, audience), while the per-provider `verifyIdToken` option documented above remains; `generateState(c, options)` takes an options object.
 - Changed in 1.7: Microsoft account identifiers use the stable `oid` claim instead of `sub` (data migration required; see social-microsoft.md).
 - This page covers signing users in with another provider. To connect each organization to its own OIDC or SAML identity provider, use the SSO plugin; to let other apps sign in with your app, use the OAuth Provider plugin.
-- Source: https://www.better-auth.com/docs/concepts/oauth (better-auth v1.7.23 docs)
+- Source: https://www.better-auth.com/docs/concepts/oauth (better-auth v1.7.30 docs)
 
 ### Security
 

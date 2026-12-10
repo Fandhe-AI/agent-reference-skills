@@ -227,7 +227,7 @@ For `private_key_jwt`, supply `getClientAssertion` or use `createPrivateKeyJwtCl
 - Changed in 1.7: a discovery-URL provider verifies its identity token; a token that fails verification is rejected. Confirm the provider's published keys, issuer, and audience.
 - Changed in 1.7: signed-assertion (`private_key_jwt`) setups are validated at creation (unsupported algorithm, key with no material, algorithm/key mismatch fail immediately). `createAuthorizationCodeRequest`, `createRefreshAccessTokenRequest`, and `createClientCredentialsTokenRequest` are replaced by the async `authorizationCodeRequest`, `refreshAccessTokenRequest`, and `clientCredentialsTokenRequest`.
 - Use the SSO plugin instead when each organization brings its own identity provider or needs SAML; to let other apps sign in with your app, use the OAuth Provider plugin
-- Source: https://www.better-auth.com/docs/plugins/generic-oauth (better-auth v1.7.23 docs)
+- Source: https://www.better-auth.com/docs/plugins/generic-oauth (better-auth v1.7.30 docs)
 - The Microsoft Entra ID helper requires a concrete tenant GUID (`common` / `organizations` / `consumers` should use the built-in Microsoft social provider) and its account identifier moves to the `oid` claim (see social-microsoft.md).
 
 ## Related

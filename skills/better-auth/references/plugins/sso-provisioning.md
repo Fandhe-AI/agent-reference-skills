@@ -188,7 +188,7 @@ sso({
 
 ## Notes
 
-- Source: https://www.better-auth.com/docs/plugins/sso/provisioning (better-auth v1.7.23 docs)
+- Source: https://www.better-auth.com/docs/plugins/sso/provisioning (better-auth v1.7.30 docs)
 - Changed in 1.7: the account subject is protocol-defined (OIDC `sub`, SAML signed `NameID`); `mapping.id` is removed from both `oidcConfig.mapping` and `samlConfig.mapping`.
 - Domain verification is required for automatic organization assignment from another sign-in method (verified stored user email, exactly one matching organization). Providers explicitly linked to an organization still provision normally.
 

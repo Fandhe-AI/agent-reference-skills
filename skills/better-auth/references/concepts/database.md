@@ -199,11 +199,12 @@ Joins perform multiple queries in a single request (50+ endpoints). When disable
 - PostgreSQL automatically detects the schema path
 - Throwing `APIError` in a database hook can abort the operation
 - An account is one authentication method linked to a user: the provider-side identity is the pair `providerId` + `accountId`, while `id` identifies the local account row (use `id` when an account API asks for an `accountId`). Indexes on `session.userId`, `account.userId`, and `verification.identifier` were added to the docs schema.
+- Database hooks can be defined for the **user**, **session**, **account**, and **verification** models (v1.7.30 docs added **verification**). When a before hook aborts a `verification` write that stores a code, link, or token (such as the create on a first send, or the update that replaces a code on a repeated send), endpoints that would hand it out fail with `FAILED_TO_CREATE_VERIFICATION`. Endpoints whose reply hides whether an account exists (password reset, email OTP and phone number reset requests) send nothing and return their usual reply; the OAuth authorization endpoint redirects to the client with `error=server_error`; optional records (a trusted device, the `set-ott` header on sign-in) are skipped and sign-in still succeeds.
 - Before hooks can run more than once on MongoDB with transactions (the adapter retries when MongoDB aborts for a concurrent write); send emails and call other services from an after hook. After hooks in a transaction run after commit and are skipped on rollback; without adapter transactions they also run when a later step of the same request fails.
 - Additional configuration is required for client-side type inference of custom fields
 - The additional-field `role` example sets `input: false` so users cannot set their own role at sign-up (security) (Adapted from the official docs)
 - Schema Validation (condensed in v1.7.23 docs): the check runs when the auth instance is first used and requests fail with a fix-it error on mismatch; the longer v1.7.10 text on caching, logger output, and warnings for adapters without validation was dropped from the official page
-- Source: https://www.better-auth.com/docs/concepts/database (better-auth v1.7.23 docs)
+- Source: https://www.better-auth.com/docs/concepts/database (better-auth v1.7.30 docs)
 
 ## Related
 

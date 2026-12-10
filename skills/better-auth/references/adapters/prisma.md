@@ -66,4 +66,4 @@ export const auth = betterAuth({
 
 - マイグレーションは Prisma 自身のツールで行う（Better Auth CLI のマイグレーションは Kysely のみ対応）。
 - 公式 Prisma + Better Auth 統合ガイド: https://www.prisma.io/docs/guides/betterauth-nextjs
-- Source: https://www.better-auth.com/docs/adapters/prisma (better-auth v1.7.23 docs)
+- Source: https://www.better-auth.com/docs/adapters/prisma (better-auth v1.7.30 docs)

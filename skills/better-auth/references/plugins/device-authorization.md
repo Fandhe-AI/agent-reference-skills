@@ -187,13 +187,15 @@ const { data, error } = await authClient.device.deny({
 ### Custom code generation example
 
 ```typescript
+import crypto from "node:crypto";
+
 deviceAuthorization({
     generateDeviceCode: async () => crypto.randomBytes(32).toString("hex"),
     generateUserCode: async () => {
         const charset = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
         let code = ""
         for (let i = 0; i < 8; i++) {
-            code += charset[Math.floor(Math.random() * charset.length)]
+            code += charset[crypto.randomInt(charset.length)]
         }
         return code
     },
@@ -327,7 +329,7 @@ export default function DeviceApprovalPage() {
 - Verifying the OAuth access token at the API: verify its signature, issuer, audience, expiry, and required scopes (see the "Protect your API" section of the oauth-provider resource-server docs). Client IDs not registered with OAuth Provider can use the first-party flow without OAuth client credentials only when `validateClient` explicitly accepts them.
 - Approval page: the `client_id` the approval UI receives is the identifier the device sent, not a verified name. Show a name from your own client registry, accept only registered IDs in `validateClient`, keep Approve disabled until `GET /device` returns the client and scopes, and enable Approve only when that `client_id` is also in your own list of known clients.
 - `validateClient` runs on both `/device/code` and `/device/token` in the standalone session flow. Return `true` to accept the client ID or `false` to reject with `invalid_client`. If omitted, the standalone flow skips this custom validation.
-- Source: https://www.better-auth.com/docs/plugins/device-authorization (better-auth v1.7.23 docs)
+- Source: https://www.better-auth.com/docs/plugins/device-authorization (better-auth v1.7.30 docs)
 
 ### Error codes
 

@@ -278,7 +278,7 @@ export const getConfig = async () => {
 - A client-side navigation requests `/RSC/R/dashboard.txt` instead of `/dashboard`, so the middleware matches the route with Waku's router helpers. In production, pages rendered as `static` are served before middleware runs, so protected pages must use `render: "dynamic"`
 - `getSessionCookie` only checks that a cookie exists; it does not validate it and does not read your auth config, so pass the same `cookieName` / `cookiePrefix` if customized. Always re-validate the session per page/route
 - Changed in the 1.7.23 docs: the page was restructured (the earlier `unstable_getContextData` / `unstable_getHeaders` approach and the sign-up / sign-in examples were replaced by the `hono/context-storage` based plugin, middleware, interceptor, and `getSession()` helper above)
-- Source: https://www.better-auth.com/docs/integrations/waku (better-auth v1.7.23 docs)
+- Source: https://www.better-auth.com/docs/integrations/waku (better-auth v1.7.30 docs)
 
 ## Related
 
