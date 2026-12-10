@@ -69,7 +69,7 @@ export default async function UsersPage() {
 
 `app/api/users/route.ts`:
 
-Adapted (not in the official docs): `POST` requires a pre-shared `X-Custom-Auth-Key` header (compared with the `AUTH_KEY_SECRET` secret), rejects oversized bodies, and validates `name` / `email` as bounded strings before the insert; replace the header check with your own authentication.
+Adapted (not in the official docs): `POST` requires a pre-shared `X-Custom-Auth-Key` header (compared with the `AUTH_KEY_SECRET` secret), rejects bodies over 4096 bytes (counted from the received stream, not only `Content-Length`), and validates `name` / `email` as bounded strings before the insert; replace the header check with your own authentication.
 
 ```ts
 import { env } from "cloudflare:workers";
@@ -95,14 +95,39 @@ export async function POST(request: Request) {
 		return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 	}
 
-	const contentLength = Number(request.headers.get("content-length") ?? 0);
-	if (contentLength > 4096) {
+	const MAX_BODY_BYTES = 4096;
+	const declared = request.headers.get("content-length");
+	if (declared !== null && Number(declared) > MAX_BODY_BYTES) {
 		return NextResponse.json({ error: "Payload too large" }, { status: 413 });
+	}
+
+	// Count the bytes actually received; Content-Length may be absent (chunked) or wrong.
+	const reader = request.body?.getReader();
+	if (!reader) {
+		return NextResponse.json({ error: "Invalid JSON" }, { status: 400 });
+	}
+	const chunks: Uint8Array[] = [];
+	let received = 0;
+	for (;;) {
+		const { done, value } = await reader.read();
+		if (done) break;
+		received += value.byteLength;
+		if (received > MAX_BODY_BYTES) {
+			await reader.cancel();
+			return NextResponse.json({ error: "Payload too large" }, { status: 413 });
+		}
+		chunks.push(value);
+	}
+	const bytes = new Uint8Array(received);
+	let offset = 0;
+	for (const chunk of chunks) {
+		bytes.set(chunk, offset);
+		offset += chunk.byteLength;
 	}
 
 	let body: unknown;
 	try {
-		body = await request.json();
+		body = JSON.parse(new TextDecoder().decode(bytes));
 	} catch {
 		return NextResponse.json({ error: "Invalid JSON" }, { status: 400 });
 	}
@@ -140,5 +165,5 @@ export async function POST(request: Request) {
 - `@cloudflare/vite-plugin` runs the server environment inside the Workers runtime, so `env` from `cloudflare:workers` works without `getPlatformProxy()` or a custom Worker entrypoint. `npx vinext init` adds vinext to an existing Next.js project and configures `vite.config.ts` and `cloudflare.config.ts` for the Cloudflare CLI (`cf`).
 - `id` is optional in `bindings.d1()` if you prefer `cf deploy` to provision the database automatically; provide it explicitly when targeting an existing database or running `cf d1` commands against it. Binding types are generated in `.cloudflare/types`; include that directory in `tsconfig.json`.
 - Before deploying, apply your schema to the remote database with `cf d1 query <DATABASE_ID> --sql "..."` (without `--local`) or D1 migrations.
-- Adapted from the official docs: the official `POST` handler inserts without authentication or body validation; the version above adds both. Declare `AUTH_KEY_SECRET` as a secret (and in your `Env` types) before deploying.
+- Adapted from the official docs: the official `POST` handler inserts without authentication or body validation; the version above adds both (the body limit counts streamed bytes and cancels the read past 4096 bytes, since `Content-Length` can be absent or invalid). Declare `AUTH_KEY_SECRET` as a secret (and in your `Env` types) before deploying.
 - Related: [D1 README](../references/d1/README.md), [prepared-statements](../references/d1/prepared-statements.md).
