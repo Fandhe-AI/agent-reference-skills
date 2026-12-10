@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud beta monitoring metrics-scopes create
 
-Adapted (not in the official docs): in this help text, the `create` examples name the target project with the `PROJECT_ID` placeholder (and `METRICS_SCOPE_PROJECT_ID` for the metrics scope project); example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `create` examples name the target project with the `PROJECT_ID` placeholder (and `METRICS_SCOPE_PROJECT_ID` for the metrics scope project), and the "assuming ... is the default project" clause is dropped because `--project` is given; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -23,8 +23,7 @@ SYNOPSIS
 
 EXAMPLES
     The following command adds a monitored project with the ID
-    monitored-project-1 to a metrics scope with project id metrics-scope-1
-    assuming the metrics-scope-1 is the default project:
+    monitored-project-1 to a metrics scope with project id metrics-scope-1:
 
         $ gcloud beta monitoring metrics-scopes create \
             projects/monitored-project-1 --project=PROJECT_ID
@@ -33,15 +32,13 @@ EXAMPLES
     monitored-project-1 to a metrics scope with project id metrics-scope-1:
 
         $ gcloud beta monitoring metrics-scopes create \
-            projects/monitored-project-1 --project=PROJECT_ID
-        $ gcloud beta monitoring metrics-scopes create \
             locations/global/metricsScopes/METRICS_SCOPE_PROJECT_ID/projects/monitored-project-1 \
             --project=PROJECT_ID
 ```
 
 ### gcloud beta monitoring metrics-scopes delete
 
-Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder, and its descriptions say that the command removes (not adds) a monitored project; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder (and `METRICS_SCOPE_PROJECT_ID` for the metrics scope project), its descriptions say that the command removes (not adds) a monitored project, and the "default project" assumption is dropped because `--project` is given; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -62,8 +59,6 @@ EXAMPLES
     The following command removes a monitored project with the ID
     monitored-project-1 from a metrics scope with project id metrics-scope-1:
 
-        $ gcloud beta monitoring metrics-scopes delete \
-            projects/monitored-project-1 --project=PROJECT_ID
         $ gcloud beta monitoring metrics-scopes delete \
             locations/global/metricsScopes/METRICS_SCOPE_PROJECT_ID/projects/monitored-project-1 \
             --project=PROJECT_ID
@@ -191,6 +186,7 @@ SYNOPSIS
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
 - Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
 - Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
+- Corrected from the official docs: the `delete` examples in `gcloud help` say that the command "adds" a monitored project "to" a metrics scope, and repeat the `create` example text; this page says "removes ... from" and shows each example once.
 - The EXAMPLES of alpha / beta commands that have no GA version (under the beta command when it exists, otherwise under the alpha command) are verbatim from `gcloud alpha|beta <command> --help` of Google Cloud CLI 593.0.0 (retrieved 2026-12-01), except the examples marked Adapted (see the Corrected lines above).
 - Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14): the NAME and SYNOPSIS of every command and the full help text of GA commands; the EXAMPLES of alpha / beta commands that have no GA version come from their `--help` (see the EXAMPLES line). Release tracks on this page: alpha, beta.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
