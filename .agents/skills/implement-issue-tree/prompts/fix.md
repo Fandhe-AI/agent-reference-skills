@@ -52,5 +52,6 @@
 5. pwd の結果を worktreePath として返す（worktree の絶対パスを記録するため）。
 共通:
 返却: pushed / summary（作業内容の要約。対象外コメントのマーカーは埋め込まない） / outOfScopeComments（対象外コメントがある場合のみ、{ threadId, reason } の配列） / worktreePath（pwd の結果） / routingError（手順 0 で worktree 誤配置を検出した場合のみ true。その際 pushed は false。誤配置でなければ省略可） / commitFailed（修正コミットを作成できなかった場合のみ true — base fetch 失敗・base merge の解消不能 / hook 拒否・commitlint の type / scope 決定不能を含む。その際 pushed は false。コミットできれば省略可）{{returnExtra}}。
+返却の直前（StructuredOutput を呼ぶ直前）に、このプロンプトを読んだときの取得コマンド（呼び出し文の先頭にある run-verified.sh --prompt …）を、もう一度 Bash で一字一句そのまま実行し、出力末尾の「読了トークン」の値を写して promptToken に入れる。長い作業では会話の圧縮で冒頭に読んだ値が失われ、返し忘れるため。直前に取り直した値だけを使い、記憶や過去の出力から写さない。この再取得は値を得るためだけで、手順をやり直さない。再取得に失敗した（非 0 終了・出力が空）ときは、値を推測せず、会話に冒頭の値が残っていればそれを使う。
 返却フィールド promptToken には、この出力末尾の「読了トークン」の値（16 桁の 16 進）をそのまま入れる。
-読了トークン（promptToken に返す値）: 4746a4590c2dbb18
+読了トークン（promptToken に返す値）: 6f430b9fc3cc0fe6
