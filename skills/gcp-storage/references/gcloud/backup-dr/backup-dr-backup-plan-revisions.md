@@ -265,8 +265,24 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud backup-dr backup-plan-revisions describe` | `BACKUP_PLAN_REVISION` | POSITIONAL ARGUMENTS | ID of the backup\_plan\_revision or fully qualified identifier for the backup\_plan\_revision. |
+| `gcloud backup-dr backup-plan-revisions describe` | `--backup_plan=BACKUP_PLAN` | POSITIONAL ARGUMENTS | The ID of the Backup Plan |
+| `gcloud backup-dr backup-plan-revisions describe` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Location ID of the resource. |
+| `gcloud backup-dr backup-plan-revisions list` | `--backup-plan=BACKUP_PLAN` | FLAGS | ID of the backup\_plan or fully qualified identifier for the backup\_plan. |
+| `gcloud backup-dr backup-plan-revisions list` | `--location=LOCATION` | FLAGS | Location ID of the resource. |
+| `gcloud backup-dr backup-plan-revisions list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud backup-dr backup-plan-revisions list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud backup-dr backup-plan-revisions list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud backup-dr backup-plan-revisions list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud backup-dr backup-plan-revisions list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
 - Corrected from the official docs (runnable form only; the help text above is verbatim): the `describe` example passes only `BACKUP_PLAN_REVISION`; the SYNOPSIS also requires `--backup_plan` and `--location` for the resource (no property sets them), and gcloud 593.0.0 fails with "Error parsing [backup_plan_revision]" without them, so the runnable form adds `--backup_plan=my-backup-plan --location=us-central1`.
 - Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
