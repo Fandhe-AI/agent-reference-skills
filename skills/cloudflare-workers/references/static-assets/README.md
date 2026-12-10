@@ -17,6 +17,8 @@
 | Routing: Serving a subdirectory | Mount assets on a path with `base_path` | [routing-serving-a-subdirectory.md](./routing-serving-a-subdirectory.md) |
 | Migrate from Pages | Pages to Workers guide and compatibility matrix | [migrate-from-pages.md](./migrate-from-pages.md) |
 | Migrate from Netlify | Netlify to Workers guide | [migrate-from-netlify.md](./migrate-from-netlify.md) |
+| Migrate from Firebase Hosting | Firebase Hosting to Workers guide | [migrate-from-firebase.md](./migrate-from-firebase.md) |
+| Migrate from GitHub Pages | GitHub Pages / Jekyll to Workers guide | [migrate-from-github-pages.md](./migrate-from-github-pages.md) |
 | Migrate from Vercel | Vercel to Workers guide: shared steps, feature map, framework index | [migrate-from-vercel.md](./migrate-from-vercel.md) |
 | Migrate from Vercel: Astro | `@astrojs/vercel` to `@astrojs/cloudflare`, route caching | [migrate-from-vercel-astro.md](./migrate-from-vercel-astro.md) |
 | Migrate from Vercel: Next.js | Move a Next.js app to Workers with vinext | [migrate-from-vercel-nextjs.md](./migrate-from-vercel-nextjs.md) |

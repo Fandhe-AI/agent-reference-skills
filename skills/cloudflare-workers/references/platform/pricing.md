@@ -21,7 +21,7 @@ Estimating Queues monthly operation charges (3 operations per delivered message)
 | Plan | Requests | Duration | CPU time |
 | --- | --- | --- | --- |
 | Free | 100,000 per day | No charge for duration | 10 milliseconds of CPU time per invocation |
-| Standard (Paid) | 10 million included per month; +$0.30 per additional million | No charge or limit for duration | 30 million CPU milliseconds included per month; +$0.02 per additional million CPU ms; max 5 minutes CPU per invocation (default 30 seconds); max 15 minutes CPU per Cron Trigger or Queue Consumer invocation |
+| Standard (Paid) | 10 million included per month; +$0.30 per additional million | No charge or limit for duration | 30 million CPU milliseconds included per month; +$0.02 per additional million CPU ms; max 5 minutes CPU per invocation (default 30 seconds); max 15 minutes CPU per Cron Trigger invocation for intervals of 1 hour or more |
 
 - Subrequests are not billed. WebSocket connections count as one request (the initial `Upgrade`); messages do not. Static asset requests are free and unlimited.
 - With Workers Caching enabled, cache-served requests are billed at the same per-request rate; CPU is billed only on cache miss or bypass.
@@ -39,12 +39,7 @@ Examples (formulas verbatim):
 
 ### Workers Logs and Logpush
 
-| Plan | Log Events Written | Retention |
-| --- | --- | --- |
-| Workers Free | 200,000 per day | 3 Days |
-| Workers Paid | 20 million included per month; +$0.60 per additional million | 7 Days |
-
-Beginning December 1, 2026, Workers Logs will use Cloudflare Observability pricing (https://developers.cloudflare.com/observability/pricing/). Workers Trace Events Logpush (Paid only): 10 million / month, +$0.05/million.
+Workers Logs follows Cloudflare Observability pricing (https://developers.cloudflare.com/observability/pricing/); ingestion and storage allowances are shared across included products at the account level. This pricing applies starting December 1, 2026; existing Enterprise customers retain their contract terms until renewal (https://developers.cloudflare.com/observability/pricing/#existing-customers). The previous per-plan Workers Logs table (Free 200,000 events per day / 3 days retention, Paid 20 million per month then $0.60 per additional million / 7 days retention) is no longer on the official page. See also the Observability pricing example (https://developers.cloudflare.com/observability/pricing/#pricing-example). Workers Trace Events Logpush (Paid only): 10 million / month, +$0.05/million.
 
 ### Workers KV
 
@@ -123,9 +118,11 @@ await durableObjectStub.cat(); // billed as a request
 | Stored vector dimensions | 5 million | First 10 million + $0.05 per 100 million |
 | Indexes | 100 | Unlimited, default 50,000; first 50,000 included + $0.10 per additional |
 
+R2 Standard storage pricing is increasing to $0.0185 / GB-month on January 1, 2027. Existing pay-as-you-go subscriptions move to the new rate on March 15, 2027 (https://developers.cloudflare.com/changelog/post/2026-12-08-r2-pricing-update/). The table shows the new rate.
+
 | R2 | Free | Standard | Infrequent Access |
 | --- | --- | --- | --- |
-| Storage | 10 GB-month / month | $0.015 / GB-month | $0.01 / GB-month |
+| Storage | 10 GB-month / month | $0.0185 / GB-month | $0.01 / GB-month |
 | Class A Operations | 1 million / month | $4.50 / million | $9.00 / million |
 | Class B Operations | 10 million / month | $0.36 / million | $0.90 / million |
 | Data Retrieval | None | None | $0.01 / GB |
@@ -143,7 +140,7 @@ Containers (Paid, billed per 10 ms active): memory 25 GiB-hours/month + $0.00000
 - Details for KV, D1, R2, Hyperdrive: see the cloudflare-storage skill. Queues, Workflows, Durable Objects: the cloudflare-stateful skill (https://developers.cloudflare.com/queues/platform/pricing/, https://developers.cloudflare.com/workflows/reference/pricing/, https://developers.cloudflare.com/durable-objects/platform/pricing/). Vectorize: the cloudflare-ai skill. Containers: the cloudflare-sandbox-containers skill (https://developers.cloudflare.com/containers/platform/pricing/).
 - Only requests that hit a Worker count; Workers run before the cache, so cached requests still incur costs.
 
-- Control usage costs: set a Workers spending limit to block new invocations at a spending threshold ([spend-management.md](./spend-management.md)). The limit counts request and CPU charges after included usage, excludes the subscription fee, and can interrupt every Worker on your account. For email without blocking usage, configure an email alert (https://developers.cloudflare.com/billing/manage/spend-management/cli/#create-an-email-alert). Durable Objects and other products have separate charges. Source: https://developers.cloudflare.com/workers/platform/pricing/ (cloudflare-docs production 34d908a, fetched 2026-11-14)
+- Control usage costs: set a Workers spending limit to block new invocations at a spending threshold ([spend-management.md](./spend-management.md)). The limit counts request and CPU charges after included usage, excludes the subscription fee, and can interrupt every Worker on your account. For email without blocking usage, configure an email alert (https://developers.cloudflare.com/billing/manage/spend-management/cli/#create-an-email-alert). Durable Objects and other products have separate charges. Source: https://developers.cloudflare.com/workers/platform/pricing/ (cloudflare-docs production 9849621, fetched 2026-12-10)
 
 ## Related
 

@@ -33,7 +33,7 @@ export default {
 				await updateAPI2();
 				break;
 			case "*/45 * * * *":
-				// Every forty-five minutes
+				// At minutes 0 and 45 of every hour
 				await updateAPI3();
 				break;
 		}

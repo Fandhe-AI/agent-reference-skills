@@ -47,16 +47,16 @@ Table-only details:
 - Waku: `main` `dist/worker.js`, assets `dist/public`; `.js`, `.css`, `.html`, `.txt` files in `./public/` are copied to the assets output.
 - Docusaurus: `wrangler.jsonc` only sets `assets.directory` to `./build`; build with `npx docusaurus build` then `npx wrangler@latest deploy`.
 - Gatsby: C3 scaffold then `npm run dev` / `npm run deploy`.
-- Foldkit: the guide adds a Deploy with Alchemy section (third-party infrastructure-as-code tool; `Cloudflare.Website.Foldkit` supports SPA, SSG, and SSR, SSG and SSR need `@foldkit/vite-plugin` 0.27.0 or newer and Foldkit 0.167.0 or newer, and no `wrangler.jsonc` is needed). Foldkit: SPA assets `./dist` with `single-page-application`; SSG assets `./dist/client`; SSR `main` `./dist/server/fetch.js` with assets `./dist/client`. Needs Node.js 22.22.2 or newer.
+- Foldkit: the guide applies to Foldkit 0.x; its frontend successor, Effect UI (https://ui.effect.website/), is in public preview (the launch site deploys to Workers: https://github.com/Effect-TS/ui/blob/main/examples/launch). The guide adds a Deploy with Alchemy section (third-party infrastructure-as-code tool; `Cloudflare.Website.Foldkit` supports SPA, SSG, and SSR, SSG and SSR need `@foldkit/vite-plugin` 0.27.0 or newer and Foldkit 0.167.0 or newer, and no `wrangler.jsonc` is needed). Foldkit: SPA assets `./dist` with `single-page-application`; SSG assets `./dist/client`; SSR `main` `./dist/server/fetch.js` with assets `./dist/client`. Needs Node.js 22.22.2 or newer.
 - fate: needs Node.js 24+ and Vite+; deploy with `vp exec void deploy --platform cloudflare`.
 
 ## Notes
 
 - Not covered by a dedicated page here: Microfrontends is in [microfrontends.md](./microfrontends.md); automatic detection is in [automatic-configuration.md](./automatic-configuration.md).
-- Mobile app (Expo), API (FastAPI, Flask), and AI / agents framework guides exist under `workers/framework-guides/` in the pinned docs snapshot but have no page in this skill.
+- Mobile app (Expo), API (FastAPI, Flask), and AI / agents framework guides exist under `workers/framework-guides/` in the pinned docs snapshot but have no page in this skill. The former "AI & agents" section is now "Agent Harnesses" (`workers/framework-guides/agent-harnesses/`); its entries are navigation links without Workers-side content: Pi, OpenCode, Claude Code, Codex, Think, Nanocode, and Exo point to https://developers.cloudflare.com/agents/harnesses/<name>/ (cloudflare-agents skill), and LangChain points to the Python Workers page (../languages/python-langchain.md). The former Agents SDK entry was removed from this section.
 - Framework APIs: see the relevant framework skill (react, react-router, tanstack-start, nextjs-app, hono, vite) where one exists.
 - Vercel migration: framework-specific Vercel to Workers guides are in [../static-assets/migrate-from-vercel.md](../static-assets/migrate-from-vercel.md).
-- Source: https://developers.cloudflare.com/workers/framework-guides/ (cloudflare-docs production 34d908a, fetched 2026-11-14)
+- Source: https://developers.cloudflare.com/workers/framework-guides/ (cloudflare-docs production 9849621, fetched 2026-12-10)
 
 ## Related
 

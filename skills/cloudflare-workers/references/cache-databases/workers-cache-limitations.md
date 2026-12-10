@@ -40,7 +40,9 @@ Per-property support of `cf` options on outgoing `fetch()` versus `ctx.exports.<
 - Zone features that do not apply: Cache Rules / Cache Response Rules, cache key customization, cache level settings, default cached extensions, custom tiered cache topologies, and Rulesets that modify requests/responses before cache. Express the same intent with `Cache-Control`, `ctx.props`, and Worker code.
 - Cache API (`caches.default`) is separate: it does not read through, does not collapse concurrent requests, and does not use tiered caching. `ctx.cache.purge()` / `invalidate()` do not affect it. Prefer Workers Cache for new Workers.
 - Workers Cache is a cache in front of the Worker, separate from the cache for outgoing `fetch()` subrequests.
-- Coming soon: dashboard UI to enable caching and Cache Analytics in Workers Observability.
+- Coming soon: dashboard UI to enable caching without Wrangler. Cache analytics are available on your Worker's Metrics page in the dashboard (see workers-cache-debugging.md).
+- Local tests: local Vitest tests do not exercise Workers Caching. Test cache behavior on a Preview with its own cache or a deployed test Worker with caching enabled, and check for `Cf-Cache-Status: HIT` using the two-request debugging example in workers-cache-debugging.md.
+- Source: https://developers.cloudflare.com/workers/cache/limitations/ (cloudflare-docs production 9849621, fetched 2026-12-10)
 
 ## Related
 

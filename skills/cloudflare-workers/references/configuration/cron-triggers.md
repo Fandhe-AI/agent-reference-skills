@@ -77,6 +77,7 @@ Common intervals:
 | --- | --- |
 | `* * * * *` | At every minute |
 | `*/30 * * * *` | At every 30th minute |
+| `*/45 * * * *` | At minutes 0 and 45 of every hour (not every 45 minutes) |
 | `45 * * * *` | On the 45th minute of every hour |
 | `0 17 * * sun` or `0 17 * * 1` | 17:00 (UTC) on Sunday |
 | `10 7 * * mon-fri` or `10 7 * * 2-6` | 07:10 (UTC) on weekdays |
@@ -119,7 +120,7 @@ curl -X POST \
 - The maximum number of Cron Triggers per account is in the Workers limits (account plan limits).
 
 - Scheduled invocations can be missed until a Cron Trigger change finishes propagating; the trigger starts running at the next scheduled time after propagation.
-- Source: https://developers.cloudflare.com/workers/configuration/cron-triggers/ (cloudflare-docs production 34d908a, fetched 2026-11-14)
+- Source: https://developers.cloudflare.com/workers/configuration/cron-triggers/ (cloudflare-docs production 9849621, fetched 2026-12-10)
 
 ## Related
 

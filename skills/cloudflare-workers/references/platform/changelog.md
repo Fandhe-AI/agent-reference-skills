@@ -21,15 +21,18 @@ Changelog items are not opt-in. Opt-in runtime behavior is controlled by compati
 }
 ```
 
-Snippet taken from https://developers.cloudflare.com/workers/best-practices/workers-best-practices/#keep-your-compatibility-date-current.
+Snippet taken from https://developers.cloudflare.com/workers/best-practices/#keep-your-compatibility-date-current.
 
 ## Options / Props
 
-### Recent changes (2025-06 to 2026-10, summarized)
+### Recent changes (2025-06 to 2026-11, summarized)
 
 | Date | Change |
 | --- | --- |
+| 2026-11-05 | V8 updated to 15.8. |
+| 2026-11-02 | The Temporal API is available with the `temporal` compatibility flag, or a compatibility date of 2026-12-01 or later. |
 | 2026-10-22 | Hyperdrive bindings expose `ip`, and `node:dns` resolves a binding's host to it. Workers traces include spans for `queue.metrics()` calls. |
+| 2026-10-17 / 10-14 | V8 updated to 15.7 / 15.6. |
 | 2026-09-28 / 09-14 / 08-28 / 08-18 / 07-16 / 06-04 | V8 updated to 15.5 / 15.4 / 15.3 / 15.2 / 15.1 / 15.0. |
 | 2026-08-20 | Durable Object Dynamic Worker concurrency limit increased from 4 to 10. |
 | 2026-05-13 | Fixed regression where an array for to/cc/bcc on the SendEmail builder produced "Invalid email address". |
@@ -92,19 +95,22 @@ Weekly runtime notes from 2019-09 to 2022-12. Highlights:
 
 ### Betas
 
-| Product | Private Beta | Public Beta |
+| Product | Status | More info |
 | --- | --- | --- |
-| Email Workers | | Yes (https://developers.cloudflare.com/email-service/api/route-emails/email-handler/) |
-| Green Compute | | Yes |
-| TCP Sockets | | Yes (https://developers.cloudflare.com/workers/runtime-apis/tcp-sockets/) |
+| Email Workers | Public beta | https://developers.cloudflare.com/email-service/api/route-emails/email-handler/ |
+| Green Compute | Public beta | https://blog.cloudflare.com/earth-day-2022-green-compute-open-beta/ |
+| Outbound TCP sockets | Public beta | https://developers.cloudflare.com/workers/runtime-apis/tcp-sockets/ |
+| Inbound TCP connections | Public beta | https://developers.cloudflare.com/spectrum/how-to/route-tcp-traffic-to-a-worker/ (handler: https://developers.cloudflare.com/workers/runtime-apis/handlers/connect/) |
 
 ## Notes
 
 - Summarized from https://developers.cloudflare.com/workers/platform/changelog/ and https://developers.cloudflare.com/workers/platform/changelog/historical-changelog/ (pre-2023 entries are selected, not exhaustive; consult the official pages for every entry and RSS feed).
-- Also covers the Betas page https://developers.cloudflare.com/workers/platform/betas/ (public betas are openly available; private betas require access).
+- Also covers the Betas page https://developers.cloudflare.com/workers/platform/betas/ (as of docs commit `9849621` it lists only public betas, which are openly available but may have limitations due to their early stage of development; the Private Beta column was removed). The Green Compute row links to the 2022 blog post.
+- Recent platform announcements (Workers changelog, 2026-11 to 2026-12): inbound TCP and gRPC for Workers and Containers in public beta (2026-11-19); Workers and Pages keep versions for 30 days, except the 100 most recent and what is deployed (2026-11-19, see ./limits.md); CPU and heap profiling for Worker Previews (2026-11-23); `redirect: "error"` support in `fetch()` and `Request` via the `fetch_redirect_error` compatibility flag (2026-11-28, enabled by default for compatibility dates on or after `2026-12-22`); experimental multi-machine clustering for `workerd` to self-host Workers and Durable Objects against a shared object storage bucket (2026-12-03, requires `--experimental`; docs at https://workerd.dev/docs/).
 - Changelog entries are not configurable; compatibility dates and flags are the opt-in mechanism (see the cloudflare-wrangler skill for configuration).
 - Source ordering quirk: in the historical changelog the 2019-09-19 entry appears between 2020-12-10 and 2020-12-04.
 - The source changelog has no code; the snippet above is borrowed from Workers Best Practices.
+- Source: https://developers.cloudflare.com/workers/platform/changelog/ (cloudflare-docs production 9849621, fetched 2026-12-10)
 
 ## Related
 
