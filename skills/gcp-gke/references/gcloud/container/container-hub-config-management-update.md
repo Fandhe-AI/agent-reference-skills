@@ -41,8 +41,8 @@ EXAMPLES
     configuration, run:
 
         $ gcloud container hub config-management describe --view=config \
-            --memberships=example-membership-1 > config.yaml \
-            --project=PROJECT_ID
+            --memberships=example-membership-1 \
+            --project=PROJECT_ID > config.yaml
 
         $ sed -i "s/policyDir: foo/policyDir: bar/g" config.yaml
 

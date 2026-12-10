@@ -45,7 +45,7 @@ EXAMPLES
             --project=PROJECT_ID \
             --location=LOCATION
 
-    To create an RBAC RoleBinding with a custom role custom-role in scope SCOPE
+    To create an RBAC RoleBinding with a custom role CUSTOM_ROLE in scope SCOPE
     for user person@example.com, run:
 
         $ gcloud container fleet scopes rbacrolebindings create RBRB \
@@ -423,7 +423,7 @@ EXAMPLES
             --location=LOCATION
 
     To update the RBAC RoleBinding RBRB in scope SCOPE in the active project to
-    the custom role custom-role:
+    the custom role CUSTOM_ROLE:
 
         $ gcloud container fleet scopes rbacrolebindings update RBRB \
             --scope=SCOPE --custom-role=CUSTOM_ROLE \

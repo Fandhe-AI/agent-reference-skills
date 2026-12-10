@@ -167,10 +167,10 @@ SYNOPSIS
 | `gcloud container fleet update` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
 | `gcloud container fleet update` | `--display-name=DISPLAY_NAME` | FLAGS | Display name of the fleet to be created (optional). 4-30 characters, alphanumeric and \[ '"!-\] only. |
 | `gcloud container fleet update` | `--update-labels=[KEY=VALUE,...]` | FLAGS | List of label KEY=VALUE pairs to update. |
-| `gcloud container fleet update` | `--binauthz-evaluation-mode=BINAUTHZ_EVALUATION_MODE` | FLAGS | Configure binary authorization mode for clusters to onboard the fleet, |
+| `gcloud container fleet update` | `--binauthz-evaluation-mode=BINAUTHZ_EVALUATION_MODE` | FLAGS | Configure binary authorization mode for clusters to onboard the fleet (example and allowed values in the help text above). |
 | `gcloud container fleet update` | `--binauthz-policy-bindings=[name=BINAUTHZ_POLICY]` | FLAGS | The relative resource name of the Binary Authorization policy to audit and/or enforce. |
-| `gcloud container fleet update` | `--security-posture=SECURITY_POSTURE` | FLAGS | To apply standard security posture to clusters in the fleet, |
-| `gcloud container fleet update` | `--workload-vulnerability-scanning=WORKLOAD_VULNERABILITY_SCANNING` | FLAGS | To apply standard vulnerability scanning to clusters in the fleet, |
+| `gcloud container fleet update` | `--security-posture=SECURITY_POSTURE` | FLAGS | To apply standard security posture to clusters in the fleet (example and allowed values in the help text above). |
+| `gcloud container fleet update` | `--workload-vulnerability-scanning=WORKLOAD_VULNERABILITY_SCANNING` | FLAGS | To apply standard vulnerability scanning to clusters in the fleet (example and allowed values in the help text above). |
 | `gcloud container fleet update` | `--clear-labels` | FLAGS | Remove all labels. |
 | `gcloud container fleet update` | `--remove-labels=[KEY,...]` | FLAGS | List of label keys to remove. |
 
