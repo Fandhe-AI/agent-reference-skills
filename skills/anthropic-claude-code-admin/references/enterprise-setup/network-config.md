@@ -1,4 +1,4 @@
-<!-- source: https://code.claude.com/docs/en/network-config.md / last verified: 2026-10-16 -->
+<!-- source: https://code.claude.com/docs/en/network-config.md / last verified: 2026-12-10 -->
 
 # Enterprise network configuration
 
@@ -49,6 +49,9 @@ claude --debug   # verify config loaded, log at ~/.claude/debug/<session-id>.txt
 - Sessions with `CLAUDE_CODE_PROVIDER_MANAGED_BY_HOST` ignore CA-bundle, tool-proxy, git TLS and git config variables such as `SSL_CERT_FILE` in settings (under Claude Desktop, only in project settings) (v2.1.300, changelog).
 - mTLS files are re-read when settings apply and on a connection-level API failure (v2.1.232+); OTLP exporters keep the certificate loaded at first use (restart to rotate). `CLAUDE_CODE_DISABLE_MTLS_RELOAD_ON_STALE_CONNECTION=1` turns the re-read off. The system certificate store needs a runtime with `tls.getCACertificates` (native installer always; npm installs need Node 22.15+).
 - Background agents (agent view supervisor) don't inherit shell exports; deliver proxy/mTLS/`processWrapper` variables via `settings.json`/managed settings, not shell `export`.
+- Enterprise Admin Console: developers who sign in to an organization whose provider or gateway is set in the console also need the Anthropic hosts listed under Before you start in https://claude.com/docs/third-party/claude-desktop/admin-console-claude-code.
+- v2.1.334 / v2.1.333: mTLS client certificates no longer switch to expired or unusable files on disk after a single temporary HTTP 400 certificate error, and renewed certificates reach model requests; certificate errors say what to check. v2.1.327: a bare `host:port` in `https_proxy` / `HTTPS_PROXY` no longer prevents startup in non-terminal hosts. v2.1.326: plugin and marketplace requests fail after 25 seconds when `ALL_PROXY` is the only proxy and never answers; Remote Control uses a CONNECT tunnel through a proxy. v2.1.331: `CLAUDE_CODE_DISABLE_RESPONSE_COMPRESSION` asks for uncompressed model responses behind a proxy that cuts compressed ones off (changelog only).
+- Source: https://code.claude.com/docs/en/network-config.md (fetched 2026-12-10); https://code.claude.com/docs/en/changelog.md (2.1.326 / 2.1.327 / 2.1.331 / 2.1.333 / 2.1.334, fetched 2026-12-10)
 
 ## Related
 

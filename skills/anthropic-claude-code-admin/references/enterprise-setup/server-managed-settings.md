@@ -1,4 +1,4 @@
-<!-- source: https://code.claude.com/docs/en/server-managed-settings.md / last verified: 2026-11-14 -->
+<!-- source: https://code.claude.com/docs/en/server-managed-settings.md / last verified: 2026-12-10 -->
 
 # Configure server-managed settings
 
@@ -48,7 +48,9 @@ Configured at **Admin Settings > Claude Code > Managed settings** (`https://clau
 - A configured `policyHelper` preempts every other managed source including server-managed settings; `policyHelper` and `wslInheritsWindowsSettings` are OS-level-only and not honored when delivered here.
 - A `managed-mcp.json` file can't be distributed through server-managed settings; deliver `allowedMcpServers` / `deniedMcpServers` instead. On v2.1.259+ you can also provide remote servers with `managedMcpServers` (`http` and `sse` only; doesn't take exclusive control like the file). A `managed-mcp.json` deployed at its system path still applies.
 - Proxy for the settings fetch: if it needs a proxy, set `HTTPS_PROXY` (endpoint-managed `env` block, shell environment, or user settings) even if `ALL_PROXY` already names the proxy. Since v2.1.323 organization settings and policy requests no longer use a proxy set only by `ALL_PROXY`.
-- Source: https://code.claude.com/docs/en/server-managed-settings.md (fetched 2026-11-14); https://code.claude.com/docs/en/changelog.md (2.1.323, fetched 2026-11-14)
+- Enterprise Admin Console (v2.1.330+ / v2.1.336): organizations that set their provider or gateway at claude.ai under Organization settings > Desktop 3P are covered by the Enterprise Admin Console guide (https://claude.com/docs/third-party/claude-desktop/admin-console-claude-code) rather than server-managed settings; Claude Code applies that organization's settings, hooks and status line after `claude auth login`. Managed hooks, managed MCP servers and credential helpers no longer receive an `ANTHROPIC_BASE_URL` that the console sets (v2.1.336). v2.1.337: signing in to such an organization keeps the computer's managed allow rules and default mode, and its status line and MCP server list unless the console has its own.
+- `customHeadersHelper`, `enforceAnthropicSignIn` and `allowedAdminConsoleOrgUUIDs`: each key's Scope note in the settings reference says which sources supply it (live page, fetched 2026-12-10). Gateway (v2.1.340): `managed.require_loaded_settings` refuses requests from people whose Claude Code hasn't loaded the organization's settings; v2.1.327: `x-claude-code-managed-settings-checksum` gateway hint header (where managed settings set `CLAUDE_CODE_GATEWAY_HINT_HEADERS=1`).
+- Source: https://code.claude.com/docs/en/server-managed-settings.md (fetched 2026-12-10); https://code.claude.com/docs/en/changelog.md (2.1.326-2.1.341, fetched 2026-12-10)
 
 ## Related
 

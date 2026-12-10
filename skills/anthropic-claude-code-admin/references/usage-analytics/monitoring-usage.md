@@ -1,4 +1,4 @@
-<!-- source: https://code.claude.com/docs/en/monitoring-usage.md / last verified: 2026-11-14 -->
+<!-- source: https://code.claude.com/docs/en/monitoring-usage.md / last verified: 2026-12-10 -->
 
 # Monitoring
 
@@ -98,7 +98,9 @@ Repository attributes (v2.1.269+): `OTEL_METRICS_INCLUDE_REPOSITORY=true` tags m
 - `claude_code.safety_event`: v2.1.312 and later don't send it and no setting turns it on; query `tool_decision` events to see refused tool calls. Sessions on v2.1.307 through v2.1.311 may still send it.
 - v2.1.323 fixes: an `otlp` exporter with an endpoint but no `OTEL_EXPORTER_OTLP_PROTOCOL` defaults to `http/protobuf`; export to the default `localhost:4318` endpoint no longer goes through a configured proxy; exports through a proxy have 25 seconds to reach the collector, also the maximum `OTEL_EXPORTER_OTLP_TIMEOUT` allows (previously 30 seconds with a 10-second proxy wait); `mcp_server.name` follows the current connector directory.
 - v2.1.321: in non-interactive sessions, hook events leave two built-in hooks out of `num_hooks` and `num_success` after Bash and PowerShell calls.
-- Source: https://code.claude.com/docs/en/monitoring-usage.md (fetched 2026-11-14); https://code.claude.com/docs/en/changelog.md (2.1.321 / 2.1.323, fetched 2026-11-14)
+- v2.1.332: the default `service.name` of desktop Code tab sessions is `claude-code-desktop` (set `OTEL_SERVICE_NAME` to keep the old name; add it to collector filters keyed on `claude-code`); `tool_input` shows only the text length for SendUserMessage / Cowork's message tool unless response logging is on (`OTEL_LOG_ASSISTANT_RESPONSES=1`), which also emits the `assistant_response` event. v2.1.326: `OTEL_RESOURCE_INCLUDE_HOST` adds `host.name` and `host.id` (off by default); Cowork cloud sessions hold export until the first turn, so `claude_code.session.count` can fall.
+- v2.1.328: `/status` and `claude doctor` warn when an OpenTelemetry exporter has no endpoint; one malformed `OTEL_RESOURCE_ATTRIBUTES` entry no longer drops the other labels. v2.1.333: any mod can send its own records as `claude_code.plugin_event` and Code Mode works with OpenTelemetry tracing on, with spans per tool call (changelog only; `plugin_event` is not on the live monitoring page as of 2026-12-10). v2.1.336: managed settings' metric temporality and managed `OTEL_RESOURCE_INCLUDE_HOST=0` are honored in more cases (console-set collector, desktop-started sessions). v2.1.326: managed PreToolUse hooks that refuse a direct tool call now leave a `tool_decision` event.
+- Source: https://code.claude.com/docs/en/monitoring-usage.md (fetched 2026-12-10); https://code.claude.com/docs/en/changelog.md (2.1.326 / 2.1.328 / 2.1.332 / 2.1.333 / 2.1.336, fetched 2026-12-10)
 
 ## Related
 

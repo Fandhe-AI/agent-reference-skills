@@ -1,4 +1,4 @@
-<!-- source: https://code.claude.com/docs/en/authentication.md / last verified: 2026-10-16 -->
+<!-- source: https://code.claude.com/docs/en/authentication.md / last verified: 2026-12-10 -->
 
 # Authentication
 
@@ -42,6 +42,9 @@ Account types: Claude Pro/Max subscription, Claude for Teams/Enterprise, Claude 
 - Credentials are stored in the macOS Keychain; when the Keychain rejects the write (e.g. locked in an SSH session) Claude Code falls back to `~/.claude/.credentials.json` (mode `0600`), and a Console login that creates an API key fails until the Keychain is writable. Linux: `~/.claude/.credentials.json` (mode `0600`). Windows: `%USERPROFILE%\.claude\.credentials.json` (inherits user-profile access controls). With `CLAUDE_CONFIG_DIR` set the file lives under that directory and the Keychain entry is keyed to it.
 - `claude setup-token`-generated tokens can only make model requests; they can't establish Remote Control sessions or fetch claude.ai connectors.
 - `/login` renewal warning appears within 3 days of expiry (v2.1.203+); `/status` shows an `Expired` row (v2.1.210+).
+- Enterprise Admin Console (v2.1.330+): if an Owner turned on this sign-in for the organization's provider or gateway, run `claude auth login` and select the organization in the browser; the terminal shows `Signed in to the organization`. See https://claude.com/docs/third-party/claude-desktop/admin-console-claude-code. v2.1.336: `/status` rows show the AWS profile chosen and how the sign-in relates to your own `ANTHROPIC_BASE_URL`; identity provider sign-in for an Amazon Bedrock proxy via `/login` once an admin registered the `/gateway-sign-in/callback` address; base URL support for Bedrock, Mantle, Agent Platform and Foundry connections. v2.1.340: Google sign-in in `/login` for organizations that use Vertex AI (Agent Platform) and are managed in the console; `/logout` is available on Bedrock, Vertex and Foundry in those organizations.
+- v2.1.340: Claude Code usually stops when a Team or Enterprise login expires, instead of continuing on a saved Console sign-in. v2.1.326: fixed `claude auth logout` leaving credentials behind when only a Console profile's credentials are on a drive that rejects folder timestamps.
+- Source: https://code.claude.com/docs/en/authentication.md (fetched 2026-12-10); https://code.claude.com/docs/en/changelog.md (2.1.326 / 2.1.330 / 2.1.336 / 2.1.340, fetched 2026-12-10)
 
 ## Related
 
