@@ -6,7 +6,7 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions/securitycenter
 
 ## Signature / Usage
 
-For each permission of `securitycenter`, the roles that contain it (continued index). Role IDs, descriptions and included permissions are on [securitycenter-1.md](./securitycenter-1.md).
+For each permission of `securitycenter`, the roles that contain it (continued index). Role IDs, descriptions and included permissions are on [securitycenter-1.md](./securitycenter-1.md), [securitycenter-2.md](./securitycenter-2.md), [securitycenter-3.md](./securitycenter-3.md). The permissions table covers only the permissions the official page lists for this service (the `securitycenter.*` namespace). Roles can also include permissions of other services (for example `aiplatform.artifacts.get` in `roles/securitycenter.admin`); those appear only in the per-role Permissions lists, so a permission missing from the table is not evidence that no role grants it.
 
 ### Example: inspect a role that contains these permissions
 
