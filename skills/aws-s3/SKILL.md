@@ -12,7 +12,7 @@ AWS (Amazon Web Services) の Amazon S3 系スキル。API モデル `s3-control
 - 収録済み: `s3-control` と `s3`（全 115 operation）の operation・データ型・エラー型
 - 収録済み: `s3files`・`s3vectors` 各 22、`s3tables` 64 operation
 - 収録済み（IAM）: `s3:` の IAM アクション 180 件、`s3-object-lambda:`・`s3express:`・`s3files:`・`s3tables:`・`s3vectors:` のアクション・リソース型・condition key
-- 収録済み（ガイド）: Amazon S3 User Guide の 18 カテゴリ
+- 収録済み（ガイド）: Amazon S3 User Guide の 19 カテゴリ
 - 未収録: `s3-outposts:` の IAM、S3 User Guide の残り
 
 参照本文は英語。
@@ -35,9 +35,10 @@ skills/aws-s3/
     directly-ingest-data-into-s3-tables/  # Iceberg V3・replication・PutRows（README + 16）
     security-for-s3-tables/  # S3 Tables の暗号化・アクセス管理（README + 10）
     logging-and-monitoring/  # S3 Tables の CloudTrail・server access logging・CloudWatch・Storage Lens（README + 39）
-    s3-logging-and-monitoring/  # 汎用バケットの CloudTrail・server access logging・CloudWatch メトリクス・Event Notifications・EventBridge・Storage Lens（README + 79）
+    s3-logging-and-monitoring/  # 汎用バケットの CloudTrail・server access logging・CloudWatch メトリクス・Event Notifications・EventBridge・Storage Lens・S3 Inventory（README + 93）
     working-with-s3-vectors-and-vector/  # S3 Vectors（README + 45）
     working-with-amazon-s3-files/  # S3 Files（README + 36）
+    optimizing-performance/  # 性能ガイドライン・設計パターン（README + 1）
     access-control/          # IAM・認可・バケットポリシー（README + 87）
     security/                # データ保護・暗号化（SSE-S3 / SSE-KMS / Bucket Key / DSSE-KMS / SSE-C）・転送中の暗号化（TLS / PQ-TLS）・PrivateLink・コンプライアンス・レジリエンス・アクセス管理・データインベントリ（README + 30）
     data-protection/         # S3 Replication（CRR / SRR・RTC・Batch Replication・メトリクス）、Multi-Region Access Points、S3 Versioning の詳細・Object Lock・AWS Backup（README + 62）
@@ -82,7 +83,8 @@ skills/aws-s3/
 | Iceberg V3、S3 Tables のレプリケーション、PutRows（設定・書き込み・JSON / Avro・監視）、Regions・quota、IPv6 | directly-ingest-data-into-s3-tables | [directly-ingest-data-into-s3-tables](references/directly-ingest-data-into-s3-tables/README.md) |
 | S3 Tables の SSE-KMS、アクセス管理（ポリシー・AWS 管理ポリシー・SQL semantics・Lake Formation）、VPC エンドポイント、制限事項 | security-for-s3-tables | [security-for-s3-tables](references/security-for-s3-tables/README.md) |
 | S3 Tables の CloudTrail・server access logging（Athena 集計）・CloudWatch メトリクス・Storage Lens for Tables（dashboard・権限・タグ・export） | logging-and-monitoring | [logging-and-monitoring](references/logging-and-monitoring/README.md) |
-| 汎用バケットのログ・監視: CloudTrail（イベント・ログ例・有効化・リクエスト識別）、server access logging（有効化・ログ形式・保持・CloudWatch Logs 配信とクエリ・トラブルシューティング）、CloudWatch メトリクス（dimensions・metrics configuration・フィルター）、Event Notifications（種類・送信先、SQS / SNS / Lambda の設定・宛先権限・walkthrough・key name filtering・message structure）、EventBridge（有効化・event structure・mapping）、汎用バケットの S3 Storage Lens（metrics・glossary・権限・dashboard の作成 / 更新 / 無効化 / 削除 / 一覧 / 表示・タグ・helper files・metrics 閲覧・export 暗号化・export manifest / schema・CloudWatch publishing・Billing and Cost Management publishing・use cases（コスト / data protection / Object Ownership / パフォーマンス）・S3 Tables への export（naming / schema / permissions / query / AI assistants）・Organizations（trusted access・delegated admin）・Storage Lens groups） | s3-logging-and-monitoring | [s3-logging-and-monitoring](references/s3-logging-and-monitoring/README.md) |
+| 汎用バケットのログ・監視: CloudTrail（イベント・ログ例・有効化・リクエスト識別）、server access logging（有効化・ログ形式・保持・CloudWatch Logs 配信とクエリ・トラブルシューティング）、CloudWatch メトリクス（dimensions・metrics configuration・フィルター）、Event Notifications（種類・送信先、SQS / SNS / Lambda の設定・宛先権限・walkthrough・key name filtering・message structure）、EventBridge（有効化・event structure・mapping）、汎用バケットの S3 Storage Lens（metrics・glossary・権限・dashboard の作成 / 更新 / 無効化 / 削除 / 一覧 / 表示・タグ・helper files・metrics 閲覧・export 暗号化・export manifest / schema・CloudWatch publishing・Billing and Cost Management publishing・use cases（コスト / data protection / Object Ownership / パフォーマンス）・S3 Tables への export（naming / schema / permissions / query / AI assistants）・Organizations（trusted access・delegated admin）・Storage Lens groups（タグの追加 / 更新 / 削除 / 一覧・一覧 / 詳細表示 / 削除））、S3 Inventory（概要・設定・destination bucket policy・KMS・保存先と manifest・完了通知・Athena クエリ・Batch Operations 用の version ID の null 変換・Object ACL フィールド） | s3-logging-and-monitoring | [s3-logging-and-monitoring](references/s3-logging-and-monitoring/README.md) |
+| 性能ガイドライン（503 監視・接続の水平スケール・byte-range fetch・retry・同一 Region・Transfer Acceleration・SDK）、設計パターン（キャッシュ・timeout / retry・並列化・高リクエストレートの prefix 分散） | optimizing-performance | [optimizing-performance](references/optimizing-performance/README.md) |
 | S3 Vectors のベクトルバケット・インデックス（作成・削除・ポリシー・タグ・index mode）、ベクトルの挿入・クエリ・削除、metadata filtering、全文 / hybrid 検索、quota、暗号化・PrivateLink・IAM ポリシー例・CloudTrail、OpenSearch / Bedrock KB / Glue 連携 | working-with-s3-vectors-and-vector | [working-with-s3-vectors-and-vector](references/working-with-s3-vectors-and-vector/README.md) |
 | S3 Files の前提・入門、EC2 / Lambda / EKS / ECS へのマウント、クロスアカウント、file system・mount target・access point・ポリシー・タグ、同期、CloudWatch・CloudTrail、性能、暗号化・IAM・POSIX 権限、S3 Files Endpoints・ネットワーク経路、課金、ベストプラクティス、クォータ、トラブルシューティング | working-with-amazon-s3-files | [working-with-amazon-s3-files](references/working-with-amazon-s3-files/README.md) |
 | IAM と S3、リクエスト認可の評価、API 操作の必要権限、バケットポリシー（追加・例・VPC endpoint・condition key）、identity-based policy、user policy の walkthrough、policy walkthrough（Example 1〜4）、AWS managed policies、Storage Lens の service-linked role、403 / IAM のトラブルシューティング、アクセスポイント（命名・alias・互換性・ポリシー・VPC・BPA・作成 / 一覧 / 詳細 / 削除・アクセスポイント経由のオブジェクト操作・タグ）、S3 Access Grants（インスタンス・ロケーション・grant・認証情報の発行・クロスアカウント・ディレクトリ ID・制限）、ACL（概要・設定・ポリシー例）、Block Public Access（アカウント / バケット設定）・public access の付与、IAM Access Analyzer for S3、bucket owner condition（expected bucket owner）、Object Ownership（ACL 無効化の前提・作成時 / 既存バケットへの設定・確認・新規バケットでの強制・トラブルシューティング） | access-control | [access-control](references/access-control/README.md) |
@@ -114,8 +116,8 @@ skills/aws-s3/
 
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
 
-- AWS ドキュメントの本文由来の内容（`references/iam-actions/`、`references/api/` ページの「IAM actions」行、手書きガイドの 18 カテゴリ）は CC BY-SA 4.0。本スキル中の改変後の本文も CC BY-SA 4.0 で提供する
-- AWS ドキュメントのコード（ポリシー例、ガイドのコード例）は MIT-0（`iam-actions/` の `s3-1.md`・`s3-2.md`・`s3express.md` と手書きガイドの 18 カテゴリ）
+- AWS ドキュメントの本文由来の内容（`references/iam-actions/`、`references/api/` ページの「IAM actions」行、手書きガイドの 19 カテゴリ）は CC BY-SA 4.0。本スキル中の改変後の本文も CC BY-SA 4.0 で提供する
+- AWS ドキュメントのコード（ポリシー例、ガイドのコード例）は MIT-0（`iam-actions/` の `s3-1.md`・`s3-2.md`・`s3express.md` と手書きガイドの 19 カテゴリ）
 - Smithy モデル由来の `references/api/` と botocore 由来の boto3 メソッド名は Apache-2.0（NOTICE とライセンス本文は `LICENSE.md` に収録）
 - Service Authorization Reference の JSON ファイルはライセンスが明記されていないため、内容を収録していない
 
