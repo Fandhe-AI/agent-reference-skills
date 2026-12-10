@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud container binauthz policy export
 
-Adapted (not in the official docs): in this help text, the `export` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `export` example names the target project with the `PROJECT_ID` placeholder, with the redirection after the flags; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -29,8 +29,7 @@ DESCRIPTION
 EXAMPLES
     To export the current project's policy:
 
-        $ gcloud container binauthz policy export > my_policy.yaml \
-            --project=PROJECT_ID
+        $ gcloud container binauthz policy export --project=PROJECT_ID > my_policy.yaml
 
 GCLOUD WIDE FLAGS
     These flags are available to all commands: --access-token-file, --account,
