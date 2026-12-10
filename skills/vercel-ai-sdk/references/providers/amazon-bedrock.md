@@ -145,7 +145,7 @@ console.log(result.text); // text response
 - Citations: the AI SDK does not return citation data in results yet.
 - File inputs are supported in combination with specific models (for example `anthropic.claude-3-haiku-20240307-v1:0`).
 - Migration (2.x): the provider was rewritten to remove the `@aws-sdk/client-bedrock-runtime` dependency; the `bedrockOptions` setting was removed, use `region`, `accessKeyId`, `secretAccessKey`, `sessionToken` directly.
-- Model IDs and capability tables are copied as written in the source (not exhaustive; any provider model ID string is accepted). Package version at the pinned tag: `@ai-sdk/amazon-bedrock` 5.0.142.
+- Model IDs and capability tables are copied as written in the source (not exhaustive; any provider model ID string is accepted). Package version at the pinned tag: `@ai-sdk/amazon-bedrock` 5.0.159.
 - This is the AI SDK provider package; the raw Claude API is covered by anthropic-api-core and anthropic-api-tools-mcp, and the raw OpenAI APIs by openai-api-core. No dedicated AWS Bedrock API skill exists in this repository.
 
 ## Related
