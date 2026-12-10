@@ -179,14 +179,19 @@ skills/storybook/
         vitest.md
     ai/
       README.md
-      agentic-review.md
-      agentic-setup.md
+      agents-md.md
       best-practices.md
+      connect.md
       manifests.md
       mcp-server.md
       mcp-server-api.md
-      mcp-sharing.md
       overview.md
+      published-storybook.md
+      skill-component-docs.md
+      skill-setup.md
+      skill-test-stories.md
+      skill-ui-review.md
+      skill-write-stories.md
     addons/
       README.md
       addon-knowledge-base.md

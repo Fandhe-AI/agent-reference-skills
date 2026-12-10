@@ -4,7 +4,7 @@ Manifests are JSON objects describing your Storybook's contents in a form AI age
 
 ## Signature / Usage
 
-Turn the components manifest on (or off) in `.storybook/main.ts` (most frameworks that generate one turn it on by default; see Framework support):
+Turn the components manifest on (or off) in `.storybook/main.ts` (most frameworks that generate one turn it on by default; see the Framework support note under Notes):
 
 ```ts
 import type { StorybookConfig } from '@storybook/your-framework';
@@ -19,8 +19,6 @@ const config: StorybookConfig = {
 
 export default config;
 ```
-
-With the default `docgenServer`, Vue (`@storybook/vue3-vite`) needs `componentsManifest: true` as well.
 
 Raw JSON endpoints (dev server or built Storybook):
 
@@ -53,7 +51,7 @@ import { Meta } from '@storybook/addon-docs/blocks';
   | `@storybook/angular-vite` | On by default |
   | `@storybook/vue3-vite` | On by default |
   | `@storybook/svelte-vite`, `@storybook/sveltekit` | On by default |
-  | `@storybook/web-components-vite` | On by default |
+  | `@storybook/web-components-vite` | Enable `componentsManifest` |
   | `storybook-solidjs-vite` | On by default |
   | `@storybook/angular` (Webpack) | Not supported |
   | Every other framework | Not supported |
@@ -64,7 +62,7 @@ import { Meta } from '@storybook/addon-docs/blocks';
   - Prop extraction runs server-side by default (React Component Meta for React; `vue-component-meta` for Vue; `svelte2tsx` plus the TypeScript compiler for Svelte, which needs TypeScript installed; `solid-component-meta` for SolidJS). Manifests use a ref-based format with per-component JSON snapshots when combined with `componentsManifest`.
   - If you turn `docgenServer` off, React uses the builder-based parser selected by the `reactDocgen` option (`react-docgen` by default); install that parser yourself, Storybook does not install it.
   - Angular (`@storybook/angular-vite`): the API is read from your TypeScript sources and delivered as a Markdown API description (inputs and outputs listed separately with types, defaults, JSDoc). The Webpack-based `@storybook/angular` generates no components manifest.
-  - Web Components (`@storybook/web-components-vite`): elements are read from your Custom Elements Manifest if the project has one, otherwise from source with the TypeScript compiler, including Lit elements; requires `componentsManifest` (enabled by the framework preset) and `docgenServer`.
+  - Web Components (`@storybook/web-components-vite`): elements are read from your Custom Elements Manifest if the project has one, otherwise from source with the TypeScript compiler, including Lit elements; requires `componentsManifest` (set it yourself; see the Framework support table) and `docgenServer`.
   - SolidJS (`storybook-solidjs-vite`): requires `componentsManifest` (enabled by the preset); prop types come from `solid-component-meta` on the default `docgenServer`, aligned with Storybook's `react-component-meta` format. Without the docgen server, no components manifest.
 - JSDoc comments on components and props enrich the manifest. In a Vue `<script setup>` SFC, attach the component docblock to a `defineOptions()` call; a docblock on its own at the top of the block is not picked up.
 - If a story file declares `subcomponents`, the manifest includes a `subcomponents` object for that component.

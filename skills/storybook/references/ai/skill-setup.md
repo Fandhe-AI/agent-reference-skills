@@ -6,7 +6,7 @@ The setup skill lets an agent add Storybook to a project, configure it to render
 
 Copy this prompt into your agent's chat:
 
-```shell
+```text
 Set up Storybook for me with npm create storybook@latest (or pnpm --allow-build=esbuild create storybook@latest if this project uses pnpm, or yarn create storybook@latest if it uses yarn) and follow its instructions precisely
 ```
 
