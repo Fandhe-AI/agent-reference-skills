@@ -7,7 +7,7 @@
 | Cron Jobs | Schedule tasks to run automatically with natural language or cron expressions. | [cron.md](./cron.md) |
 | Delegation | The `delegate_task` tool spawns child AIAgent instances with isolated context, inherited tool access and their own terminal sessions. | [delegation.md](./delegation.md) |
 | Persistent Goals | `/goal` gives Hermes a standing objective that survives across turns. | [goals.md](./goals.md) |
-| Session Heartbeats | `/heartbeat` gives the current session one recurring instruction. | [heartbeat.md](./heartbeat.md) |
+| Session Heartbeats | `/heartbeat` (alias `/hb`) retired into `/loop … --later --forever`; the page maps old subcommands to `/loop`. | [heartbeat.md](./heartbeat.md) |
 | Hooks | Hermes has four hook systems that run custom code at lifecycle points: gateway hooks, plugin hooks, shell hooks and outbound webhooks. | [hooks.md](./hooks.md) |
 | Kanban Multi-Gateway Deployment | Hermes supports several gateway processes running concurrently, one per profile (default, writer, admin, coder, researcher). | [kanban-multi-gateway.md](./kanban-multi-gateway.md) |
 | Kanban Tutorial | A walkthrough of the four use-cases the Hermes Kanban system was designed for, with the dashboard open. | [kanban-tutorial.md](./kanban-tutorial.md) |
