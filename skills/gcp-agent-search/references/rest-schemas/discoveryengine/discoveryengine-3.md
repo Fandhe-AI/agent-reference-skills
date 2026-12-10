@@ -749,6 +749,11 @@ Message types referenced by the methods listed under `references/rest/discoverye
 - Citation metadata.
 - Version: v1
 
+### `GoogleCloudDiscoveryengineV1SearchResponseSummaryCitationSource`
+
+- Citation source.
+- Version: v1
+
 ### Shape of `GoogleCloudDiscoveryengineV1FirestoreSource`
 
 Generated from the Discovery schema (not in the official docs); values show each field type:
@@ -1967,6 +1972,12 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `citations` | `array<GoogleCloudDiscoveryengineV1SearchResponseSummaryCitation>` | Citations for segments. |
+
+### `GoogleCloudDiscoveryengineV1SearchResponseSummaryCitationSource` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `referenceIndex` | string (int64) | Document reference index from SummaryWithMetadata.references. It is 0-indexed and the value will be zero if the reference_index is not set explicitly. |
 
 ## Notes
 
