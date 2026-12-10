@@ -179,9 +179,9 @@ In `FitViewOptions`, a unitless numeric `padding` is interpreted as px (previous
 ### 8. New features (excerpt)
 
 - Performance: split internal stores, single node / edge subscriptions (`useNode` / `useEdge`), built with React Compiler
-- `NodeChangeset` / `EdgeChangeset` utilities (`changes.getForNode('node-1')`、`changes.getByType('remove')`)
+- `NodeChangeset` / `EdgeChangeset` utilities (`changes.getForNode('node-1')`, `changes.getByType('remove')`)
 - Styles: the shorter `@xyflow/react/style.css` import (`dist/style.css` still works), `@xyflow/react/xy-theme.css`
-- New hooks: `useNode`、`useEdge`、`useInternalNodes`、`useEqualSelector`
+- New hooks: `useNode`, `useEdge`, `useInternalNodes`, `useEqualSelector`
 - `useReactFlow().changeParent(nodeId, parentId)`: changes a node's parent while keeping its position on screen
 - Parent nodes no longer have to come before their children in the array
 
