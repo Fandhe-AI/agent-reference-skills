@@ -19,6 +19,8 @@ Athena can query Amazon S3 Inventory files in [Apache optimized row columnar (OR
 
      The following sample query includes all the optional fields in an ORC-formatted inventory report.
 
+     Adapted (not in the official docs): `object_lock_retain_until_date` is `timestamp` and `intelligent_tiering_reference_date` (`timestamp`) is added after `object_owner`, matching the `fileSchema` in storage-inventory-location.md.
+
      To use this sample query, do the following:
      - Replace `{{your_table_name}}` with the name of the Athena table that you created.
      - Remove any optional fields that you did not choose for your inventory so that the query corresponds to the fields chosen for your inventory.
@@ -52,6 +54,7 @@ Athena can query Amazon S3 Inventory files in [Apache optimized row columnar (OR
               checksum_algorithm string,
               object_access_control_list string,
               object_owner string,
+              intelligent_tiering_reference_date timestamp,
               lifecycle_expiration_date timestamp
      ) PARTITIONED BY (
              dt string
@@ -77,6 +80,8 @@ Athena can query Amazon S3 Inventory files in [Apache optimized row columnar (OR
    - When you're using Athena to query a CSV-formatted inventory report, use the following sample query as a template.
 
      The following sample query includes all the optional fields in an CSV-formatted inventory report.
+
+     Adapted (not in the official docs): `intelligent_tiering_reference_date` (`string`) is added after `object_owner` (CSV columns are positional, so a missing column shifts the later ones).
 
      To use this sample query, do the following:
      - Replace `{{your_table_name}}` with the name of the Athena table that you created.
@@ -111,6 +116,7 @@ Athena can query Amazon S3 Inventory files in [Apache optimized row columnar (OR
               checksum_algorithm string,
               object_access_control_list string,
               object_owner string,
+              intelligent_tiering_reference_date string,
               lifecycle_expiration_date string
      ) PARTITIONED BY (
              dt string
@@ -147,7 +153,7 @@ Athena can query Amazon S3 Inventory files in [Apache optimized row columnar (OR
 
    When you configure S3 Inventory to add the Object Access Control List (Object ACL) field to an inventory report, the report displays the value for the Object ACL field as a base64-encoded string. To get the decoded value in JSON for the Object ACL field, you can query this field by using Athena. See the following query examples. For more information about the Object ACL field, see [Working with the Object ACL field](https://docs.aws.amazon.com/AmazonS3/latest/userguide/objectacl.html).
 
-   Adapted (not in the official docs): the SQL comments use `--`, the column is `object_owner`, and the ACL queries decode the base64 value first.
+   Adapted (not in the official docs): the SQL comments use `--` and the ACL queries decode the base64 value first (`from_utf8(from_base64(...))`).
 
    ```sql
    -- Get the S3 keys that have Object ACL grants with public access.
@@ -165,7 +171,7 @@ Athena can query Amazon S3 Inventory files in [Apache optimized row columnar (OR
    WHERE element_at(grant, 'uri') = 'http://acs.amazonaws.com/groups/global/AllUsers'
    ```
 
-   Adapted (not in the official docs): the SQL comments use `--` (Athena does not accept `#`), the column is `object_owner`, and the ACL count query decodes the base64 value first.
+   Adapted (not in the official docs): the column is `object_owner`, and the non-owner check also matches Group grants, which have no `canonicalId`.
 
    ```sql
    -- Get the S3 keys that have Object ACL grantees in addition to the object owner.
@@ -180,7 +186,8 @@ Athena can query Amazon S3 Inventory files in [Apache optimized row columnar (OR
           grant,
           object_owner
    FROM grants, UNNEST(grants_array) AS t(grant)
-   WHERE cardinality(grants_array) > 1 AND element_at(grant, 'canonicalId') != object_owner;
+   WHERE cardinality(grants_array) > 1
+     AND (element_at(grant, 'canonicalId') IS NULL OR element_at(grant, 'canonicalId') != object_owner);
    ```
 
    ```sql
@@ -228,7 +235,7 @@ For more information about using Athena, see the [Amazon Athena User Guide](http
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-inventory-athena-query.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-inventory-athena-query.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Corrected from the official docs: `object_lock_retain_until_date` is `timestamp` in the ORC table (matching the `fileSchema` in storage-inventory-location.md; the Parquet query reuses this table definition); Athena SQL comments use `--` rather than `#`; `objectowner` is `object_owner`; the grantee-count query applies `from_utf8(from_base64(...))` before `json_extract`.
+- Corrected from the official docs: `object_lock_retain_until_date` is `timestamp` in the ORC table (matching the `fileSchema` in storage-inventory-location.md; the Parquet query reuses this table definition); Athena SQL comments use `--` rather than `#`; `objectowner` is `object_owner`; the non-owner ACL query also matches grants with no `canonicalId` (Group grantees such as AllUsers); `intelligent_tiering_reference_date` is added to the all-optional-fields tables after `object_owner` (position inferred from the manifest `fileSchema`; remove it if not selected); the grantee-count query applies `from_utf8(from_base64(...))` before `json_extract`.
 - The source marks user input placeholders with `{{...}}`; they are kept verbatim.
 
 ## Related
