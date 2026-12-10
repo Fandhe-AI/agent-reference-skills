@@ -18,8 +18,8 @@ Signatures (from `python/src/array.cpp` and `python/src/ops.cpp`):
 
 ```python
 def issubdtype(arg1: Dtype | DtypeCategory, arg2: Dtype | DtypeCategory) -> bool
-mx.finfo(dtype: Dtype)    # attrs: bits, min, max, eps, smallest_normal, dtype
-mx.iinfo(dtype: Dtype)    # attrs: min, max, dtype
+mx.finfo(dtype: Dtype)    # (0.32.5: also accepts an array) attrs: bits, min, max, eps, smallest_normal, dtype
+mx.iinfo(dtype: Dtype)    # (0.32.5: also accepts an array) attrs: bits, min, max, dtype
 ```
 
 ## Options / Props
@@ -51,14 +51,14 @@ Objects documented on this page:
 | `DtypeCategory` | Enum of categories: `generic`, `number`, `integer`, `unsignedinteger`, `signedinteger`, `inexact`, `floating`, `complexfloating` |
 | `issubdtype` | Checks whether a `Dtype` or `DtypeCategory` is a subtype of another |
 | `finfo` | Information on floating-point types: `bits`, `min`, `max`, `eps` (difference between 1.0 and the next larger representable number), `smallest_normal`, `dtype` |
-| `iinfo` | Information on integer types: `min`, `max`, `dtype` |
+| `iinfo` | Information on integer types: `bits`, `min`, `max`, `dtype` |
 
 ## Notes
 
 - Arrays with type `float64` only work with CPU operations. Using `float64` arrays on the GPU results in an exception.
 - Data types are arranged in a hierarchy; see `DtypeCategory`. Use `issubdtype` to test whether one dtype (or category) is a subtype of another category.
-- `iinfo` is listed in the data types page of MLX 0.32.4 (source pinned at tag `v0.32.4`).
-- Source: https://ml-explore.github.io/mlx/build/html/python/data_types.html (pinned source: https://github.com/ml-explore/mlx/blob/v0.32.4/docs/src/python/data_types.rst)
+- `iinfo` is listed in the data types page of MLX 0.32.5 (source pinned at tag `v0.32.5`).
+- Source: https://ml-explore.github.io/mlx/build/html/python/data_types.html (pinned source: https://github.com/ml-explore/mlx/blob/v0.32.5/docs/src/python/data_types.rst)
 
 ## Related
 

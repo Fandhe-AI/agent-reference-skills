@@ -1,6 +1,6 @@
 # Operations
 
-`mlx.core` operations index (`docs/src/python/ops.rst`, MLX 0.32.4). The official page is an autosummary list of function names; the family grouping below is for readability and is not part of the source.
+`mlx.core` operations index (`docs/src/python/ops.rst`, MLX 0.32.5). The official page is an autosummary list of function names; the family grouping below is for readability and is not part of the source.
 
 ## Signature / Usage
 
@@ -24,7 +24,7 @@ Op families (names as listed in `ops.rst`):
 | Comparison / logical / bitwise | `equal`, `not_equal`, `greater`, `greater_equal`, `less`, `less_equal`, `allclose`, `isclose`, `array_equal`, `isfinite`, `isinf`, `isnan`, `isneginf`, `isposinf`, `logical_and`, `logical_or`, `logical_not`, `logical_xor`, `bitwise_and`, `bitwise_or`, `bitwise_xor`, `bitwise_invert`, `left_shift`, `right_shift`, `where` |
 | Reductions / scans | `all`, `any`, `sum`, `prod`, `mean`, `median`, `var`, `std`, `max`, `min`, `minmax`, `argmax`, `argmin`, `logsumexp`, `count_nonzero`, `cumsum`, `cumprod`, `cummax`, `cummin`, `logcumsumexp` |
 | Sorting / searching | `sort`, `argsort`, `partition`, `argpartition`, `topk`, `searchsorted`, `unique` |
-| Shape / indexing | `reshape`, `flatten`, `unflatten`, `squeeze`, `expand_dims`, `transpose`, `permute_dims`, `swapaxes`, `moveaxis`, `broadcast_to`, `broadcast_arrays`, `broadcast_shapes`, `concatenate`, `concat`, `stack`, `unstack`, `split`, `repeat`, `tile`, `pad`, `roll`, `flip`, `take`, `take_along_axis`, `put_along_axis`, `slice`, `slice_update`, `as_strided`, `contiguous`, `atleast_1d`, `atleast_2d`, `atleast_3d` |
+| Shape / indexing | `reshape`, `flatten`, `unflatten`, `squeeze`, `expand_dims`, `transpose`, `matrix_transpose`, `permute_dims`, `swapaxes`, `moveaxis`, `broadcast_to`, `broadcast_arrays`, `broadcast_shapes`, `concatenate`, `concat`, `stack`, `unstack`, `split`, `repeat`, `tile`, `pad`, `roll`, `flip`, `take`, `take_along_axis`, `put_along_axis`, `slice`, `slice_update`, `as_strided`, `contiguous`, `atleast_1d`, `atleast_2d`, `atleast_3d` |
 | Creation | `arange`, `linspace`, `zeros`, `zeros_like`, `ones`, `ones_like`, `full`, `full_like`, `eye`, `identity`, `tri`, `tril`, `triu`, `diag`, `diagonal`, `meshgrid`, `asarray`, `from_dlpack` |
 | Linear algebra / contraction | `matmul`, `addmm`, `inner`, `outer`, `kron`, `tensordot`, `einsum`, `einsum_path`, `vecdot`, `trace`, `block_masked_mm`, `gather_mm`, `segmented_mm`, `hadamard_transform` |
 | Convolution | `convolve`, `conv1d`, `conv2d`, `conv3d`, `conv_transpose1d`, `conv_transpose2d`, `conv_transpose3d`, `conv_general` |
@@ -63,7 +63,7 @@ Newer per-op signatures (from `python/src/ops.cpp`, 0.32.4):
   ```
 
 - `minmax`, `searchsorted` and `unique` are new relative to earlier pages of this skill; other ops are only indexed here, see the official per-op pages under `python/_autosummary/` for details.
-- Source: https://ml-explore.github.io/mlx/build/html/python/ops.html (pinned source: https://github.com/ml-explore/mlx/blob/v0.32.4/docs/src/python/ops.rst)
+- Source: https://ml-explore.github.io/mlx/build/html/python/ops.html (pinned source: https://github.com/ml-explore/mlx/blob/v0.32.5/docs/src/python/ops.rst)
 
 ## Related
 
