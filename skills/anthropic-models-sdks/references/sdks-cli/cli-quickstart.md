@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart / last verified: 2026-11-14 -->
+<!-- source: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart / last verified: 2026-12-10 -->
 
 # CLI quickstart
 
@@ -15,7 +15,7 @@ Installation:
 brew install anthropics/tap/ant
 
 # curl (Linux/WSL)
-VERSION=2.9.0
+VERSION=2.18.0
 OS=$(uname -s | tr '[:upper:]' '[:lower:]')
 case $(uname -m) in
   x86_64) ARCH=amd64 ;;

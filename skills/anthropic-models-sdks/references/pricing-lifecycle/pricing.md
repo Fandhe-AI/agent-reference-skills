@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/about-claude/pricing / last verified: 2026-11-14 -->
+<!-- source: https://platform.claude.com/docs/en/about-claude/pricing / last verified: 2026-12-10 -->
 
 # Pricing
 
@@ -27,8 +27,8 @@ Anthropic's pricing structure for models and features. All prices are in USD. Fo
 | Claude Sonnet 5.5 | $2 / MTok | $2.50 / MTok | $4 / MTok | $0.10 / MTok (2) | $10 / MTok |
 | Claude Sonnet 5 | $2 / MTok (3) | $2.50 / MTok | $4 / MTok | $0.20 / MTok | $10 / MTok (3) |
 | Claude Sonnet 4.6 | $3 / MTok | $3.75 / MTok | $6 / MTok | $0.30 / MTok | $15 / MTok |
-| Claude Sonnet 4.5 | $3 / MTok | $3.75 / MTok | $6 / MTok | $0.30 / MTok | $15 / MTok |
-| Claude Sonnet 4 (retired, except on Bedrock and Google Cloud) | $3 / MTok | $3.75 / MTok | $6 / MTok | $0.30 / MTok | $15 / MTok |
+| Claude Sonnet 4.5 (retired, except on Amazon Bedrock `bedrock-runtime`) | $3 / MTok | $3.75 / MTok | $6 / MTok | $0.30 / MTok | $15 / MTok |
+| Claude Sonnet 4 (retired, except on Claude Models on Google Cloud (Google managed)) | $3 / MTok | $3.75 / MTok | $6 / MTok | $0.30 / MTok | $15 / MTok |
 | Claude Haiku 5.5 (for prompts up to 100,000 tokens) | $0.10 / MTok | $0.125 / MTok | $0.20 / MTok | $0.01 / MTok | $0.50 / MTok |
 | Claude Haiku 5.5 (for prompts over 100,000 tokens) | $0.50 / MTok | $0.625 / MTok | $1 / MTok | $0.05 / MTok | $2.50 / MTok |
 | Claude Haiku 4.5 | $1 / MTok | $1.25 / MTok | $2 / MTok | $0.10 / MTok | $5 / MTok |
@@ -63,8 +63,8 @@ MTok = Million tokens. Claude 4.7 and later models and Claude Mythos Preview use
 | Claude Sonnet 5.5 | $1 / MTok | $5 / MTok |
 | Claude Sonnet 5 | $1 / MTok | $5 / MTok |
 | Claude Sonnet 4.6 | $1.50 / MTok | $7.50 / MTok |
-| Claude Sonnet 4.5 | $1.50 / MTok | $7.50 / MTok |
-| Claude Sonnet 4 (retired, except on Bedrock and Google Cloud) | $1.50 / MTok | $7.50 / MTok |
+| Claude Sonnet 4.5 (retired, except on Amazon Bedrock `bedrock-runtime`) | $1.50 / MTok | $7.50 / MTok |
+| Claude Sonnet 4 (retired, except on Claude Models on Google Cloud (Google managed)) | $1.50 / MTok | $7.50 / MTok |
 | Claude Haiku 5.5 (for prompts up to 100,000 tokens) | $0.05 / MTok | $0.25 / MTok |
 | Claude Haiku 5.5 (for prompts over 100,000 tokens) | $0.25 / MTok | $1.25 / MTok |
 | Claude Haiku 4.5 | $0.50 / MTok | $2.50 / MTok |
@@ -110,8 +110,8 @@ Stacks with prompt caching and data residency multipliers.
 | Claude Sonnet 5.5 | 286 tokens | Not published |
 | Claude Sonnet 5 | 354 tokens | 474 tokens |
 | Claude Sonnet 4.6 | 497 tokens | 589 tokens |
-| Claude Sonnet 4.5 | 496 tokens | 588 tokens |
-| Claude Sonnet 4 (retired, except on Bedrock and Google Cloud) | 313 tokens | 315 tokens |
+| Claude Sonnet 4.5 (retired, except on Amazon Bedrock `bedrock-runtime`) | 496 tokens | 588 tokens |
+| Claude Sonnet 4 (retired, except on Claude Models on Google Cloud (Google managed)) | 313 tokens | 315 tokens |
 | Claude Haiku 5.5 | 286 tokens | 406 tokens |
 | Claude Haiku 4.5 | 496 tokens | 588 tokens |
 | Claude Haiku 3.5 (retired, except on Google Cloud) | 264 tokens | 355 tokens |
@@ -164,6 +164,7 @@ With prompt caching active and 40,000 of the input tokens as cache reads: uncach
 - **Data residency pricing:** for Claude 4.6+ models, `inference_geo` US-only inference incurs a 1.1x multiplier on all token pricing categories (input, output, cache writes, cache reads) on the Claude API (first-party) and Claude Platform on AWS. On Claude Haiku 5.5, the multiplier also applies to the higher prices for prompts over 100,000 tokens. Earlier models do not support `inference_geo`; requests including it return a 400 error.
 - **Long context pricing:** Claude 4.6+ models (except Claude Haiku 5.5) and Claude Mythos Preview include the full 1M token context window at standard pricing; caching/batch discounts apply at standard rates across the full window. Claude Haiku 5.5 is priced by prompt length: a request whose prompt is over 100,000 tokens pays higher prices. Prompt length counts all input tokens, including cache reads and cache writes. Each request is priced on its own; a request over the threshold pays the higher prices even when part of its prompt is a cache hit.
 - Rate limits vary by usage tier (Start, Build, Scale). Volume/enterprise discounts negotiated case-by-case.
+- Source: https://platform.claude.com/docs/en/about-claude/pricing (retrieved 2026-12-10).
 
 ## Related
 
