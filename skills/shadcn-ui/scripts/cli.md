@@ -4,7 +4,7 @@ source: https://ui.shadcn.com/docs/cli
 
 # CLI
 
-Main subcommands of the `shadcn` CLI (4.23.0). Source: the official cli page (retrieved 2026-10-16). Run commands that modify files in a disposable environment or a clean Git-tracked working tree.
+Main subcommands of the `shadcn` CLI (4.24.1). Source: the official cli page (retrieved 2026-10-16). Run commands that modify files in a disposable environment or a clean Git-tracked working tree.
 
 ## Initialize a project (init)
 
@@ -24,7 +24,7 @@ npx shadcn@latest create
 npx shadcn@latest init --help
 ```
 
-Main options: `-t, --template <template>` (next / vite / start / react-router / laravel / astro), `-b, --base <base>` (base / radix / aria), `-p, --preset [name]`, `-d, --defaults` (`--template=next --preset=nova`), `-n, --name <name>`, `--monorepo` / `--no-monorepo`, `--rtl` / `--no-rtl`, `--css-variables` / `--no-css-variables`, `--pointer` / `--no-pointer`, `--reinstall` / `--no-reinstall`, `-c, --cwd <cwd>`.
+Main options: `-t, --template <template>` (next / vite / start / react-router / laravel / astro), `-b, --base <base>` (base / radix / aria; the 4.24.x CLI also accepts `ui-sdk`, see references/cli-config/cli.md Notes), `-p, --preset [name]`, `-d, --defaults` (`--template=next --preset=nova`), `-n, --name <name>`, `--monorepo` / `--no-monorepo`, `--rtl` / `--no-rtl`, `--css-variables` / `--no-css-variables`, `--pointer` / `--no-pointer`, `--reinstall` / `--no-reinstall`, `-c, --cwd <cwd>`.
 
 ## Initialize with a specific base
 

@@ -13,11 +13,12 @@ user-invocable: false
 
 ## 対象バージョン
 
-- shadcn CLI 4.23.0（GitHub release tag `shadcn@4.23.0`、commit `96da9cc7f1aa10580a3741664e2a77c721206c00`、2026-10-27）
-- 4.22.0 からの差分は MCP サーバーの MCP 2026-07-28 対応（`shadcn/mcp` export が `McpServer`、`createServer()` 追加）、サイドバーのテーマ変数（`--sidebar` + oklch）、Registry FAQ の GitHub 非公開リポジトリ回答。`references/registry/faq.md` を追加
+- shadcn CLI 4.24.1（GitHub release tag `shadcn@4.24.1`、commit `a3ba5d44947e53034ac124f728e20b3b5b20e53f`、2026-12-04）
+- 4.23.0 → 4.24.1: `apps/v4/content`（docs 原本）の変更は 0 件（`gh api compare` で確認）。CLI の変更は 4.24.0 で `--base` に `ui-sdk` を追加（`init` / `add` / presets）、4.24.1 で alias root が `src/` でないプロジェクト（`@/*` → `resources/js/*`）の import 書き換え修正。公式 docs は `ui-sdk` を未記載のため、`references/cli-config/cli.md` の Notes に `Source inconsistency` として記録（ページ本文は 4.23.0 時点の docs のまま）
+- 4.22.0 → 4.23.0 の差分は MCP サーバーの MCP 2026-07-28 対応（`shadcn/mcp` export が `McpServer`、`createServer()` 追加）、サイドバーのテーマ変数（`--sidebar` + oklch）、Registry FAQ の GitHub 非公開リポジトリ回答。`references/registry/faq.md` を追加
 - Markdown twin（`https://ui.shadcn.com/<path>.md`）を 2026-10-16 に取得し、差分のあった sidebar / registry faq は 2026-11-14 に再取得。registry faq の twin はタグ 4.23.0 時点の `.mdx` とバイト一致、sidebar は Theming 節がタグ時点の `.mdx` と一致（twin は ComponentPreview を展開済み）を確認（それ以外のページは 4.22.0 → 4.23.0 で `.mdx` の変更なしを `diff -r` で確認）
-- 同梱パッケージ: `@shadcn/react` 0.3.1 / `@shadcn/helpers` 0.3.0 / `@shadcn/registry` 0.2.1
-- ドキュメントサイトの依存（タグ時点）: `@base-ui/react` 1.6.0 / `radix-ui` ^1.4.3 / `react-aria-components` 1.20.0 / `tailwindcss` ^4.3.0 / `react` 19.2.3
+- 同梱パッケージ: `@shadcn/react` 0.3.1 / `@shadcn/helpers` 0.3.0 / `@shadcn/registry` 0.3.1（4.24.1 タグの各 `package.json` で確認）
+- ドキュメントサイトの依存（タグ `shadcn@4.24.1` 時点、4.23.0 と同一）: `@base-ui/react` 1.6.0 / `radix-ui` ^1.4.3 / `react-aria-components` 1.20.0 / `tailwindcss` ^4.3.0 / `react` 19.2.3
 - canary / beta / rc は対象外
 
 ## ディレクトリ構成
