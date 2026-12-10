@@ -139,7 +139,7 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 - `POST https://securitycenter.googleapis.com/v1/{+parent}/findings:group`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
-- Request: [`GroupFindingsRequest` (v1)](../../rest-schemas/securitycenter/securitycenter-2.md#groupfindingsrequest), [`GroupFindingsRequest` (v1beta1)](../../rest-schemas/securitycenter/securitycenter-2.md#groupfindingsrequest-v1beta1); Response: [`GroupFindingsResponse` (v1)](../../rest-schemas/securitycenter/securitycenter-2.md#groupfindingsresponse), [`GroupFindingsResponse` (v1beta1)](../../rest-schemas/securitycenter/securitycenter-3.md#groupfindingsresponse-v1beta1)
+- Request: [`GroupFindingsRequest` (v1)](../../rest-schemas/securitycenter/securitycenter-3.md#groupfindingsrequest), [`GroupFindingsRequest` (v1beta1)](../../rest-schemas/securitycenter/securitycenter-3.md#groupfindingsrequest-v1beta1); Response: [`GroupFindingsResponse` (v1)](../../rest-schemas/securitycenter/securitycenter-3.md#groupfindingsresponse), [`GroupFindingsResponse` (v1beta1)](../../rest-schemas/securitycenter/securitycenter-3.md#groupfindingsresponse-v1beta1)
 - Request body fields that not every version has (Discovery documents): `compareDuration` (v1 only). Send only the fields of the version you call.
 
 ### `securitycenter.organizations.sources.findings.list`
