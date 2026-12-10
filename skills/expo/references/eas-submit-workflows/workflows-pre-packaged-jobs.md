@@ -52,6 +52,10 @@ jobs:
       alias: string # optional
       prod: boolean # optional
       source_maps: boolean # optional
+      client_source_maps: boolean # optional
+    hooks:
+      before_deploy: step[] # optional
+      after_deploy: step[] # optional
 
   publish_update:
     type: update
@@ -94,9 +98,36 @@ Outputs: `build_id`, `app_build_version`, `app_identifier`, `app_version`, `chan
 | --- | --- | --- |
 | alias | string | Alias to deploy to |
 | prod | boolean | Deploy to production |
-| source_maps | boolean | Upload source maps with the deployment |
+| source_maps | boolean | Optional. Whether to upload server source maps with the deployment. Defaults to `true`. Does not affect client source maps |
+| client_source_maps | boolean | Optional. Whether to export client source maps. Defaults to `false` |
 
-Outputs: `deploy_json` (output of `npx eas-cli deploy --json`), `deploy_url`, `deploy_alias_url`, `deploy_deployment_url`, `deploy_identifier`, `deploy_dashboard_url`. Hooks: `after_checkout`, `before_install_node_modules`, `after_install_node_modules`.
+Outputs: `deploy_json` (output of `npx eas-cli deploy --json`), `deploy_url`, `deploy_alias_url`, `deploy_deployment_url`, `deploy_identifier`, `deploy_dashboard_url`. Hooks: `after_checkout`, `before_install_node_modules`, `after_install_node_modules`, `before_deploy`, `after_deploy`.
+
+To upload client source maps to an error monitoring service such as Sentry, set `client_source_maps: true`; the job then exports your project with client source maps and a `before_deploy` hook can upload them. `before_deploy` steps can access the exported project in the **dist** directory; if one of them fails, the job does not deploy your project. Client source maps contain the source code of your app and are deployed with the rest of the exported project, which makes them public; to keep them private, remove them in a `before_deploy` hook after the upload.
+
+```yaml .eas/workflows/upload-source-maps-and-deploy.yml
+name: Upload source maps and deploy
+
+on:
+  push:
+    branches: ['main']
+
+jobs:
+  deploy:
+    name: Deploy to production
+    type: deploy
+    params:
+      prod: true
+      client_source_maps: true
+    hooks:
+      before_deploy:
+        - name: Upload source maps to Sentry
+          run: npx sentry-expo-upload-sourcemaps dist
+        - name: Remove client source maps
+          run: find dist -type f -name '*.map' -not -path 'dist/server/*' -delete
+```
+
+The upload command needs `SENTRY_AUTH_TOKEN`; hook steps inherit the job's environment variables, so add the token to the `production` environment with sensitive visibility.
 
 ### Fingerprint (`type: fingerprint`)
 
@@ -283,6 +314,80 @@ Pauses the run (`action-required`) until an iOS device enrolls for an Apple team
 
 Outputs after approval: `apple_device_id`, `identifier` (UDID), `name`, `model`, `device_class` (`iphone`, `ipad`, `mac`), `software_version`. A rejection fails the job without outputs.
 
+### AppDrop (`type: appdrop`)
+
+Publishes an Android or iOS build to AppDrop (https://appdrop.app/) and outputs a share link. Unless you set `environment` on the job, the job runs in the build's environment, or in `production` if the build has none. iOS builds must be device builds: AppDrop cannot install iOS Simulator builds, so the job fails for them.
+
+```yaml
+jobs:
+  appdrop:
+    type: appdrop
+    params:
+      build_id: string # required
+      update_link: string # optional
+```
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| build_id | string | Required. The ID of the build to publish |
+| update_link | string | Optional. The update link of an existing share link; the job publishes the build as a new version of that share link. Store it in a secret environment variable |
+
+Output: `share_url` (the share link of the published build).
+
+Each share link has an update link, and anyone who has it can publish new versions to the share link, so the job never prints or outputs it. If you do not set `update_link`, each run creates a new share link and later runs cannot publish to it. To keep one share link for all builds: run `npx appdrop` with a build of your app (for example `npx appdrop app.apk`), run `npx appdrop links` to print the update link, create a secret environment variable named `APPDROP_UPDATE_LINK` with that value in the environment of the builds the job publishes, and pass it as `update_link`. AppDrop rejects a new version with the same build number as the current version, so set `autoIncrement` in the build profile.
+
+```yaml .eas/workflows/appdrop-update-link.yml
+name: Share Android Build on Main
+
+on:
+  push:
+    branches: ['main']
+
+jobs:
+  build_android:
+    name: Build Android
+    type: build
+    params:
+      platform: android
+      profile: preview
+
+  appdrop:
+    name: Publish to AppDrop
+    needs: [build_android]
+    type: appdrop
+    params:
+      build_id: ${{ needs.build_android.outputs.build_id }}
+      update_link: ${{ env.APPDROP_UPDATE_LINK }}
+```
+
+### GitHub pull request (`type: github-pull-request`)
+
+Opens a pull request in the GitHub repository linked to your project. Requires a connected GitHub repository, and the person or robot that starts the run must have the Developer role or higher on the project's account.
+
+```yaml
+jobs:
+  open_pull_request:
+    type: github-pull-request
+    params:
+      head: string # required - the branch that contains the changes
+      title: string # required - the title of the pull request
+      base: string # optional - defaults to the default branch of the repository
+      body: string # optional - the description of the pull request
+      draft: boolean # optional - defaults to false
+```
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| head | string | Required. The branch that contains the changes. It must already exist in the linked GitHub repository |
+| title | string | Required. The title of the pull request |
+| base | string | Optional. The branch to merge the changes into. Defaults to the default branch of the repository |
+| body | string | Optional. The description of the pull request |
+| draft | boolean | Optional. Whether to open the pull request as a draft. Defaults to `false` |
+
+Outputs: `pull_request_url`, `pull_request_number` (a string), `pull_request_operation` (`created`, `updated`, or `reused`).
+
+On a later run the job first looks for an open pull request with the same `head` and `base`. If none exists, it opens one (`created`). If the same job of the same workflow opened it, the job updates it (`updated`): it replaces the title, replaces the description (including manual edits) if you set `body`, and does not change the draft state. If another person, job, or workflow opened it, the job does not edit it (`reused`). The job identifies its own pull request by a marker it adds to the description; if you remove the marker, the job reuses the pull request and does not update it.
+
 ### Require Approval (`type: require-approval`)
 
 No parameters. A user approves (success) or rejects (failure). Approve within 30 days after the workflow run was created; later approval makes the run fail before its next job starts (a called run uses the same window as the run that calls it). Jobs after approval use the access of the user or robot that started the run, not the approver's; if that access is lost, the run fails. To continue after such a failure, re-run the workflow from its failed jobs (the new run reuses the approval); see Manage workflow runs.
@@ -318,7 +423,7 @@ Hooks: `after_checkout`, `before_install_node_modules`, `after_install_node_modu
 - General hook syntax (`jobs.<job_id>.hooks`) is in the syntax page. Custom builds are described in the official Custom builds docs.
 - The Email example is a verbatim fragment from the official page: `needs.build_ios_simulator` refers to a `build_ios_simulator` job defined elsewhere in the same workflow, so `send_email` must list it under `needs` (and use `after` with a failure condition if the email is only a failure notification) when assembled into a full workflow.
 - Only the syntax, parameters, outputs, and hooks sections are reproduced; the official page also has example workflows for each job (build with environment variables, deploy on merges, get-build lookups, Slack Block Kit, GitHub comment modes, approval flows, fingerprint with repack).
-- Source: https://docs.expo.dev/eas/workflows/pre-packaged-jobs/ (docs/pages/eas/workflows/pre-packaged-jobs.mdx at tag expo@58.0.25). The Email job, Maestro `maestro_version` defaults, update `branch` default, and the require-approval 30-day window come from this page.
+- Source: https://docs.expo.dev/eas/workflows/pre-packaged-jobs/ (docs/pages/eas/workflows/pre-packaged-jobs.mdx at main commit baaa7e6 (retrieved 2026-12-10)). The Email job, Maestro `maestro_version` defaults, update `branch` default, and the require-approval 30-day window come from this page.
 
 ## Related
 

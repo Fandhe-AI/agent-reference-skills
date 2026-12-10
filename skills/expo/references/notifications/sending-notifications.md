@@ -69,7 +69,7 @@ Message request format (only `to` is required):
 | `categoryId` | Android and iOS | `string` | ID of the notification category (interactive notifications). |
 | `collapseId` | Android and iOS | `string` | Identifier for collapsing notifications. On Android it only coalesces messages in transit (FCM `collapse_key`); use `tag` to replace displayed notifications. On iOS it coalesces in transit and replaces displayed notifications (`apns-collapse-id`). |
 | `tag` | Android only | `string` | Replaces an already-displayed notification with the same `tag`. Maps to FCM `notification.tag`. |
-| `threadId` | iOS only | `string` | Groups notifications visually; nothing is replaced or removed. Maps to `aps.thread-id`. |
+| `threadId` | Android and iOS | `string` | Groups notifications visually; nothing is replaced or removed. On iOS, maps to `aps.thread-id`. On Android, the Expo Push Service sends the value as `threadIdentifier` in the Firebase Cloud Messaging (FCM) data payload; grouping applies when sending Data notifications and using `expo-notifications` 58.1.1 or later to present the notification, and does not apply when FCM automatically displays the notification while the app is in the background. |
 | `mutableContent` | iOS only | `boolean` | Whether the notification can be intercepted by the client app. Defaults to `false`. |
 
 Push ticket format:
@@ -143,7 +143,7 @@ Error values:
 - `sound` and `badge` on iOS apply only if the user allows them; `getPermissionsAsync()` reports `ios.allowsSound` and `ios.allowsBadge`, and top-level `status` stays `granted` when either is off.
 - Delivery guarantees: best effort with at least one delivery attempt to Google / Apple; duplicate delivery to Google or Apple is more likely than none, though both are uncommon.
 - Troubleshooting: the server needs connectivity to Google Cloud Platform services in the United States region (where the service is hosted). Diagnostics from the guide: `dig exp.host`, `traceroute exp.host`, `ping exp.host`, `curl --verbose https://exp.host/` (expect HTTP 200 headers), `openssl s_client -connect exp.host:443 -servername exp.host`. Check firewall rules on outbound 443, corporate proxies, network ACLs / security groups, and MTU fragmentation.
-- Source: https://docs.expo.dev/push-notifications/sending-notifications/ (docs/pages/push-notifications/sending-notifications.mdx at tag expo@58.0.25); the official docs now say Expo Services / Expo Build / Expo dashboard where they previously said EAS / EAS Build / EAS Dashboard.
+- Source: https://docs.expo.dev/push-notifications/sending-notifications/ (docs/pages/push-notifications/sending-notifications.mdx at main commit baaa7e6 (retrieved 2026-12-10)); the official docs now say Expo Services / Expo Build / Expo dashboard where they previously said EAS / EAS Build / EAS Dashboard.
 - Page modificationDate: October 13, 2026 (unversioned guide, fetched 2026-10-17).
 - Distance line: APNs and FCM protocols themselves are covered by `apple-app-services` and `android-platform-core`. Server-side retry/queue patterns for your own backend are not Expo-specific.
 

@@ -31,7 +31,7 @@ This command publishes your JavaScript bundle and assets so users receive the ne
 ### Key features
 
 - **JS API for update management**: the `expo-updates` JavaScript API includes a React hook `useUpdates()` that provides information about the currently running update and any available or downloaded updates, including errors. Methods such as `checkForUpdateAsync()` and `fetchUpdateAsync()` control when the app checks for and downloads updates.
-- **Insight tracking**: a deployments dashboard visualizes which updates are sent to builds. Updates work with Expo Insights to provide adoption data.
+- **Insight tracking**: a channels dashboard (Expo dashboard **Channels** page) visualizes which updates are sent to builds. Updates work with Expo Insights to provide adoption data.
 - **Republish for reverting mistakes**: republish a previous, stable version on top of the problematic one, much like a new "commit" in version control systems.
 
 ### When to use Expo Update
@@ -75,7 +75,7 @@ jobs:
 ## Notes
 
 - The official guide examples omit `--environment`; it is required for SDK 55+ (EAS CLI reference).
-- Source: https://docs.expo.dev/eas-update/introduction/ (docs/pages/eas-update/introduction.mdx at tag expo@58.0.25).
+- Source: https://docs.expo.dev/eas-update/introduction/ (docs/pages/eas-update/introduction.mdx at main commit baaa7e6 (retrieved 2026-12-10)).
 - The `eas-update-insights` agent-skill promotion on the official page is not reproduced.
 
 ## Related

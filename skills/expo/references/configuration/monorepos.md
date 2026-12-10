@@ -30,7 +30,7 @@ packages:
 Create an app in the monorepo:
 
 ```sh
-npx create-expo-app@latest --template default@sdk-58 apps/cool-app
+npx create-expo-app@latest  apps/cool-app
 ```
 
 Depend on a workspace package (`"*"`; the official guide also lists `"workspace:*"` for Bun, npm, and pnpm):
@@ -62,7 +62,8 @@ Depend on a workspace package (`"*"`; the official guide also lists `"workspace:
 - Native modules must never be duplicated. From SDK 54 set `experiments.autolinkingModuleResolution` to `true`; from SDK 55 it is enabled automatically for apps in monorepos.
 - TV projects in monorepos have special `react-native` dependency requirements (see the Building for TV guide).
 - "Script '...' does not exist": avoid hard-coded `node_modules` paths in native build files; resolve with Node (`require.resolve('react-native/package.json')`) in Gradle and Podfile. Expo SDK modules and templates already do; patch third-party hardcoded paths with `patch-package`.
-- Source modificationDate not recorded here (unversioned guide, fetched 2026-10-17).
+- Source modificationDate not recorded here (unversioned guide, fetched 2026-12-10).
+- Source: https://docs.expo.dev/guides/monorepos/ (docs/pages/guides/monorepos.mdx at main commit baaa7e6 (retrieved 2026-12-10)).
 
 ## Related
 

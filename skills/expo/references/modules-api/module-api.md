@@ -377,9 +377,10 @@ export default function MainView() {
 - `Formatter` and `ValueOrUndefined` are marked experimental in the source page.
 - On Android, for `Promise` import the class from `expo.modules.kotlin` instead of `expo.modules.core`.
 - On Android the view-callback payload type can be specified; for types that do not convert into objects the payload is wrapped as `{ payload: <provided value> }`. The payload is available under the `nativeEvent` key in JavaScript.
-- Real-world modules using this API (Swift and/or Kotlin sources in the expo repo): expo-battery, expo-cellular, expo-clipboard, expo-crypto, expo-device, expo-haptics, expo-image-manipulator, expo-image-picker, expo-linear-gradient, expo-localization, expo-store-review, expo-system-ui, expo-video-thumbnails, expo-web-browser.
+- Real-world modules using this API (Swift and/or Kotlin sources in the expo repo): expo-battery, expo-cellular, expo-clipboard, expo-crypto, expo-device, expo-haptics, expo-image-manipulator, expo-image-picker, expo-linear-gradient, expo-localization, expo-store-review, expo-system-ui, expo-web-browser (the official list no longer includes expo-video-thumbnails).
 - Distinct from the apple-swift skill (Swift language and Apple SDKs) and the android-architecture skill (Android app architecture); this page only covers the Expo Modules DSL built on them.
-- Source modificationDate: September 25, 2026 (unversioned guide page, fetched 2026-10-17).
+- Source modificationDate: November 23, 2026 (fetched 2026-12-10).
+- Source: https://docs.expo.dev/modules/module-api/ (docs/pages/modules/module-api.mdx at main commit baaa7e6 (retrieved 2026-12-10)).
 
 ## Related
 

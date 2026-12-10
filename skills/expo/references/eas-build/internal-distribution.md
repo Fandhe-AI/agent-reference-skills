@@ -34,7 +34,7 @@ Run internal distribution builds non-interactively with `--non-interactive`. For
 eas build --platform ios --profile preview --non-interactive --refresh-ad-hoc-provisioning-profile
 ```
 
-The profile must set `"distribution": "internal"` and use credentials managed by Expo Services. You need at least one device from `eas device:create` and an App Store Connect API key in CI through environment variables (`EXPO_ASC_API_KEY_PATH`, `EXPO_ASC_KEY_ID`, `EXPO_ASC_ISSUER_ID`) or a key stored in Expo Services for submissions on the project. For Expo Workflows, set `refresh_ad_hoc_provisioning_profile: true` in the build job's `params`.
+The profile must set `"distribution": "internal"` and use credentials managed by Expo Services. You need at least one device from `eas device:create`. You also need a team App Store Connect API key, provided in CI through environment variables (`EXPO_ASC_API_KEY_PATH`, `EXPO_ASC_KEY_ID`, `EXPO_ASC_ISSUER_ID`) or as a key stored in Expo Services for submissions on the project. An individual key cannot update provisioning profiles. For Expo Workflows, set `refresh_ad_hoc_provisioning_profile: true` in the build job's `params`.
 
 ### Managing devices
 
@@ -55,7 +55,7 @@ eas device:rename
 - Devices registered with Expo appear on the Apple Developer Portal only after they are used to generate a provisioning profile for a new internal build, or to re-sign with `eas build:resign`. On new or recently renewed Apple Developer Program memberships, Apple can take up to 24-72 hours to process a newly registered device, so the first build or re-sign including it may fail; wait and build again.
 - Disabled devices still count against Apple's limit of 100 devices for ad hoc distribution per app.
 - Devices added via the website URL/QR code display their UDID by default; rename them with `eas device:rename`.
-- Source: https://docs.expo.dev/build/internal-distribution/ (docs/pages/build/internal-distribution.mdx at tag expo@58.0.25).
+- Source: https://docs.expo.dev/build/internal-distribution/ (docs/pages/build/internal-distribution.mdx at main commit baaa7e6 (retrieved 2026-12-10)).
 
 ## Related
 

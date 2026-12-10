@@ -69,11 +69,11 @@ jobs:
 - Apple processing usually takes 5 to 10 minutes with no guaranteed time. You must create an internal group before App Store Connect lets you create an external group.
 - `--groups` accepts internal group names only; use the `testflight` workflow job for external groups. `submit_beta_review` defaults to `true` when `external_groups` is provided. Complete the TestFlight test information in App Store Connect before running the job with external groups.
 - Moving from internal to external testing needs no new build; add the existing build to an external group and submit for Beta App Review.
-- Managing external testing requires the Account Holder, Admin, or App Manager role (Developer / Marketing can manage internal testing only). Only an Account Holder or Admin can create the App Store Connect API key Expo Submit uses.
+- Managing external testing requires the Account Holder, Admin, or App Manager role (Developer / Marketing can manage internal testing only). Only an Account Holder or Admin can create a team App Store Connect API key; a user with the **Generate Individual API Keys** permission can create an individual key (see `submit-ios.md`, "Choose an API key type"). See the Apple Developer Program roles and permissions guide for the roles that can create app signing credentials.
 - A build stuck on "Missing Compliance" can be fixed once in app config with `ios.config.usesNonExemptEncryption: false`, only when the app uses no encryption beyond what Apple exempts. The declaration covers third-party libraries and applies to TestFlight builds.
 - A TestFlight build is not released on the App Store; release is a separate manual submission. To stop testers, use TestFlight > select the build > Expire Build.
-- Source modificationDate: July 21, 2026 (fetched 2026-10-17).
-- Source: https://docs.expo.dev/submit/testflight/ (docs/pages/submit/testflight.mdx at tag expo@58.0.25).
+- Source modificationDate: November 30, 2026 (fetched 2026-12-10).
+- Source: https://docs.expo.dev/submit/testflight/ (docs/pages/submit/testflight.mdx at main commit baaa7e6 (retrieved 2026-12-10)).
 
 ## Related
 

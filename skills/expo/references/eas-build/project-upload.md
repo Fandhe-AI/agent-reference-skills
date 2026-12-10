@@ -64,9 +64,10 @@ What the project archive includes:
 ## Notes
 
 - EAS CLI shows a warning when the project archive is larger than 150 MiB. It stops with an error when the project archive is larger than 2 GiB ("Project archive is too big. Maximum allowed size is 2.0 GB."). To make the archive smaller, exclude files with **.easignore**.
+- Expo Build uses the project archive only to run your build and deletes it afterwards. You cannot download or recover it, and Expo does not keep another copy of your source code, so keep your own backup (for example a Git repository with a remote). The **Project archive content** section on the build details page lists the files in the archive; it is build metadata and does not contain the files.
 - To see the files that EAS CLI uploads, run `eas build:inspect` with the `archive` stage (see easignore.md).
 - For submodules in the full Git workflow and on CI, see the official Using Git submodules page (https://docs.expo.dev/build-reference/git-submodules/); it is not covered by this skill.
-- Source: https://docs.expo.dev/build-reference/project-upload/ (docs/pages/build-reference/project-upload.mdx at tag expo@58.0.25).
+- Source: https://docs.expo.dev/build-reference/project-upload/ (docs/pages/build-reference/project-upload.mdx at main commit baaa7e6 (retrieved 2026-12-10)).
 
 ## Related
 

@@ -7,7 +7,7 @@ source: https://docs.expo.dev/tutorial/screenshot/
 Request media library write permission, capture a `View` with `react-native-view-shot`, save the result with `expo-media-library` on Android and iOS, and download it as a JPEG on web.
 
 ```sh
-npx expo install react-native-view-shot expo-media-library
+npx expo install react-native-view-shot html2canvas-pro expo-media-library
 ```
 
 ```tsx src/app/(tabs)/index.tsx
@@ -15,7 +15,7 @@ import { useEffect, useRef, useState, type ComponentRef } from 'react';
 import { Platform, View, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import * as ImagePicker from 'expo-image-picker';
-import * as MediaLibrary from 'expo-media-library';
+import { Asset, usePermissions } from 'expo-media-library';
 import { captureRef } from 'react-native-view-shot';
 import type { ImageSource } from 'expo-image';
 
@@ -34,7 +34,7 @@ export default function Index() {
   const [showAppOptions, setShowAppOptions] = useState<boolean>(false);
   const [isModalVisible, setIsModalVisible] = useState<boolean>(false);
   const [pickedEmoji, setPickedEmoji] = useState<ImageSource | undefined>(undefined);
-  const [permissionResponse, requestPermission] = MediaLibrary.usePermissions({ writeOnly: true });
+  const [permissionResponse, requestPermission] = usePermissions({ writeOnly: true });
   const imageRef = useRef<ComponentRef<typeof View>>(null);
 
   useEffect(() => {
@@ -78,7 +78,7 @@ export default function Index() {
           quality: 1,
         });
 
-        await MediaLibrary.Asset.create(localUri);
+        await Asset.create(localUri);
         alert('Saved!');
       } catch (e) {
         console.log(e);
@@ -169,10 +169,11 @@ const styles = StyleSheet.create({
 
 ## Notes
 
-- `MediaLibrary.usePermissions({ writeOnly: true })` returns `[permissionResponse, requestPermission]`; the app only saves images, so it asks for write access without read access. `permissionResponse` is `null` until the user has answered.
-- `captureRef()` returns a promise resolving to the captured file URI, which is passed to `MediaLibrary.Asset.create()` on Android and iOS. On web, `result: 'data-uri'` returns a data URL that is downloaded through a link element, because `expo-media-library` works only on Android and iOS.
+- `usePermissions({ writeOnly: true })` (imported from `expo-media-library`) returns `[permissionResponse, requestPermission]`; the app only saves images, so it asks for write access without read access. `permissionResponse` is `null` until the user has answered.
+- `captureRef()` returns a promise resolving to the captured file URI, which is passed to `Asset.create()` (imported from `expo-media-library`) on Android and iOS. On web, `result: 'data-uri'` returns a data URL that is downloaded through a link element, because `expo-media-library` works only on Android and iOS.
 - `collapsable={false}` on the captured `View` keeps it from being flattened so only the background image and sticker are captured.
-- Error handling: the official tutorial at this tag logs failures with `console.log(e)` in both `catch` blocks and has no failure alert; production apps should surface a save failure to the user (for example with `alert`).
-- `MediaLibrary.usePermissions()` and its `useEffect` run on web in the official tutorial at this tag, which is kept verbatim; if the permission hook is unsupported on web in your SDK build, guard the hook-driven request with `Platform.OS !== 'web'`.
-- Migration: the previous version of this sample used `MediaLibrary.saveToLibraryAsync()` imported from `expo-media-library/legacy` and `ImagePicker.useMediaLibraryPermissions()`; the tutorial at tag `expo@58.0.25` uses `MediaLibrary.Asset.create()` and `MediaLibrary.usePermissions({ writeOnly: true })` from `expo-media-library`.
-- Source: https://docs.expo.dev/tutorial/screenshot/ (docs/pages/tutorial/screenshot.mdx at tag expo@58.0.25).
+- Error handling: the official tutorial at the pinned commit logs failures with `console.log(e)` in both `catch` blocks and has no failure alert; production apps should surface a save failure to the user (for example with `alert`).
+- `usePermissions()` and its `useEffect` run on web in the official tutorial at the pinned commit, which is kept verbatim; if the permission hook is unsupported on web in your SDK build, guard the hook-driven request with `Platform.OS !== 'web'`.
+- Migration: the previous version of this sample used `MediaLibrary.saveToLibraryAsync()` imported from `expo-media-library/legacy` and `ImagePicker.useMediaLibraryPermissions()`; the tutorial uses `Asset.create()` and `usePermissions({ writeOnly: true })` as named imports from `expo-media-library` (named exports confirmed in the published `expo-media-library` 58.0.15 type definitions, `build/next/index.d.ts`); at tag `expo@58.0.25` they were called through `import * as MediaLibrary`.
+- On web, `react-native-view-shot` uses `html2canvas-pro` to capture a screenshot, so the install command now also installs `html2canvas-pro` (listed as a peer dependency of `react-native-view-shot`).
+- Source: https://docs.expo.dev/tutorial/screenshot/ (docs/pages/tutorial/screenshot.mdx at main commit baaa7e6 (retrieved 2026-12-10)).

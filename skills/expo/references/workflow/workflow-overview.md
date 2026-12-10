@@ -10,7 +10,7 @@ Overview of the development process of building an Expo app: key concepts and th
 
 ```sh
 # Three commands that result in more or less the same project
-npx create-expo-app@latest --template default@sdk-58 MyApp && cd MyApp && npx expo prebuild
+npx create-expo-app@latest  MyApp && cd MyApp && npx expo prebuild
 
 npx create-expo-app --template bare-minimum
 
@@ -28,8 +28,8 @@ npx @react-native-community/cli@latest init MyApp && cd MyApp && npx install-exp
 - Development variants (development, preview, production) can be installed on the same device.
 - Lifecycle steps covered: share with testers (Expo Build internal distribution; local production builds), release to stores (Expo Submit), monitor (Sentry, BugSnag, analytics), update (`expo-updates`, Expo Update).
 - Distinct from React itself and from React Native core components (View, Text, FlatList); see the react / react-native skills for those.
-- Source pinned by fetch date 2026-10-17 (modificationDate: October 16, 2026).
-- Source: https://docs.expo.dev/workflow/overview/ (docs/pages/workflow/overview.mdx at tag expo@58.0.25); the docs now say "Expo Services" / "Expo Build" / "Expo Submit" / "Expo Update" / "Expo Insights" (formerly "Expo Application Services (EAS)" / "EAS Build" / "EAS Submit" / "EAS Update" / "EAS Insights"); the `eas` CLI commands are unchanged.
+- Source pinned by fetch date 2026-12-10 (modificationDate: December 04, 2026).
+- Source: https://docs.expo.dev/workflow/overview/ (docs/pages/workflow/overview.mdx at main commit baaa7e6 (retrieved 2026-12-10)); the docs now say "Expo Services" / "Expo Build" / "Expo Submit" / "Expo Update" / "Expo Insights" (formerly "Expo Application Services (EAS)" / "EAS Build" / "EAS Submit" / "EAS Update" / "EAS Insights"); the `eas` CLI commands are unchanged.
 
 ## Related
 

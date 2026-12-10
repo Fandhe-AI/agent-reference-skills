@@ -9,7 +9,7 @@ Expo supports TypeScript out of the box. New projects from the default template 
 ## Signature / Usage
 
 ```sh
-npx create-expo-app@latest --template default@sdk-58
+npx create-expo-app@latest
 npx expo install typescript @types/react --dev
 npx expo customize tsconfig.json
 ```
@@ -84,8 +84,8 @@ export default config;
 - **app.config.ts** is supported by default but not external TypeScript modules or **tsconfig.json** customization; use `tsx` for that. The official guide no longer shows a `tsx`-based **metro.config.js** wrapper (see the **metro.config.ts** snippet above). Install with `npx expo install tsx --dev` (Windows: `npx expo install tsx "--" --dev`).
 - Deprecated: **webpack.config.ts** with `@expo/webpack-config`.
 - Some language features (for example decorators) require extra options such as `experimentalDecorators`.
-- Source modificationDate not recorded here (unversioned guide, fetched 2026-10-17).
-- Source: https://docs.expo.dev/guides/typescript/ (docs/pages/guides/typescript.mdx at tag expo@58.0.25). Anchors: `#metro-config`, `#app-config`, `#webpack-config`.
+- Source modificationDate not recorded here (unversioned guide, fetched 2026-12-10).
+- Source: https://docs.expo.dev/guides/typescript/ (docs/pages/guides/typescript.mdx at main commit baaa7e6 (retrieved 2026-12-10)). Anchors: `#metro-config`, `#app-config`, `#webpack-config`.
 
 ## Related
 
