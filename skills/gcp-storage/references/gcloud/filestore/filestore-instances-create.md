@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud filestore instances create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`NETWORK_NAME`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud filestore instances create - create a Filestore instance
@@ -46,13 +48,15 @@ EXAMPLES
 
         $ gcloud filestore instances create my-instance \
           --zone=us-central1-c --tier=BASIC_HDD \
-          --file-share=name=my_vol,capacity=1TB --network=name=default
+          --file-share=name=my_vol,capacity=1TB --network=name=default \
+          --project=PROJECT_ID
 
         To create an Enterprise instance named `my-ent-instance` in region `us-central1` with a 2TB volume named `my_vol` on network `my-network`, run:
 
         $ gcloud filestore instances create my-ent-instance \
           --zone=us-central1 --tier=ENTERPRISE \
-          --file-share=name=my_vol,capacity=2TB --network=name=my-network
+          --file-share=name=my_vol,capacity=2TB --network=name=NETWORK_NAME \
+          --project=PROJECT_ID
 
         To create an instance with specific NFS export options, you can use a JSON configuration file with `--flags-file`. For example, create a file named `config.json` with the following content:
     { "--file-share": {        "capacity": "1024",
@@ -80,7 +84,8 @@ EXAMPLES
         To create a Basic SSD instance named `my-nfs-instance` using the above configuration file, run:
           $ gcloud filestore instances create my-nfs-instance \
             --zone=us-central1-c --tier=BASIC_SSD --network=name=default \
-            --flags-file=config.json
+            --flags-file=config.json \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Instance resource - The instance to create. The arguments in this group
@@ -467,10 +472,37 @@ SYNOPSIS
         [--tier=TIER; default="BASIC_HDD"] [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud filestore instances create` | `INSTANCE` | POSITIONAL ARGUMENTS | ID of the instance or fully qualified identifier for the instance. |
+| `gcloud filestore instances create` | `--zone=ZONE` | POSITIONAL ARGUMENTS | The zone of the instance. |
+| `gcloud filestore instances create` | `--file-share=[capacity=CAPACITY],[name=NAME],[nfs-export-options=NFS-EXPORT-OPTIONS],[source-backup=SOURCE-BACKUP],[source-backup-project=SOURCE-BACKUP-PROJECT],[source-backup-region=SOURCE-BACKUP-REGION],[source-backupdr-backup=SOURCE-BACKUPDR-BACKUP]` | REQUIRED FLAGS | File share configuration for an instance. |
+| `gcloud filestore instances create` | `--network=[address-mode=ADDRESS-MODE],[connect-mode=CONNECT-MODE],[name=NAME],[psc-endpoint-project=PSC-ENDPOINT-PROJECT],[psc-requested-ip-address=PSC-REQUESTED-IP-ADDRESS],[reserved-ip-range=RESERVED-IP-RANGE]` | REQUIRED FLAGS | Network configuration for a Cloud Filestore instance. |
+| `gcloud filestore instances create` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud filestore instances create` | `--description=DESCRIPTION` | OPTIONAL FLAGS | A description of the Cloud Filestore instance. |
+| `gcloud filestore instances create` | `--labels=[KEY=VALUE,...]` | OPTIONAL FLAGS | List of label KEY=VALUE pairs to add. |
+| `gcloud filestore instances create` | `--location=LOCATION` | OPTIONAL FLAGS | Location of the Cloud Filestore instance/operation. |
+| `gcloud filestore instances create` | `--performance=[max-iops=MAX-IOPS],[max-iops-per-tb=MAX-IOPS-PER-TB]` | OPTIONAL FLAGS | Performance configuration for the instance. |
+| `gcloud filestore instances create` | `--protocol=PROTOCOL` | OPTIONAL FLAGS | The service protocol for the Cloud Filestore instance. Default: "NFS\_V3". |
+| `gcloud filestore instances create` | `--region=REGION` | OPTIONAL FLAGS | Region of the Cloud Filestore instance. |
+| `gcloud filestore instances create` | `--source-instance=SOURCE_INSTANCE` | OPTIONAL FLAGS | The replication source instance of the Cloud Filestore instance. |
+| `gcloud filestore instances create` | `--tags=[KEY=VALUE,...]` | OPTIONAL FLAGS | List of tags KEY=VALUE pairs to bind. |
+| `gcloud filestore instances create` | `--tier=TIER` | OPTIONAL FLAGS | The service tier for the Cloud Filestore instance. Default: "BASIC\_HDD". |
+| `gcloud filestore instances create` | `--deletion-protection` | OPTIONAL FLAGS | Enables deletion protection for the instance. |
+| `gcloud filestore instances create` | `--deletion-protection-reason=DELETION_PROTECTION_REASON` | OPTIONAL FLAGS | The reason for enabling deletion protection for the instance. |
+| `gcloud filestore instances create` | `--kms-key=KMS_KEY` | OPTIONAL FLAGS | ID of the key or fully qualified identifier for the key. |
+| `gcloud filestore instances create` | `--kms-keyring=KMS_KEYRING` | OPTIONAL FLAGS | The KMS keyring of the key. |
+| `gcloud filestore instances create` | `--kms-location=KMS_LOCATION` | OPTIONAL FLAGS | The Google Cloud location for the key. |
+| `gcloud filestore instances create` | `--kms-project=KMS_PROJECT` | OPTIONAL FLAGS | The Google Cloud project for the key. |
+
 ## Notes
 
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is), including the values of keys such as `name` and `network` in `--network=key=value,...` are written as placeholders (`NETWORK_NAME`), also in their descriptions.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/filestore/instances/create (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
