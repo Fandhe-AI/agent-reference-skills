@@ -561,7 +561,6 @@ For more information about groups, see the [CloudWatch Synthetics Groups documen
 - L1 constructs: the Cfn* classes of this module are generated one-to-one from CloudFormation resource types: CfnCanary ↔ AWS::Synthetics::Canary, CfnGroup ↔ AWS::Synthetics::Group
 - Corrected from the official docs: the SSE-KMS paragraph names the property `artifactS3KmsKey` (as used in the example that follows) instead of `kmsKey`.
 - Caution: setting `provisionedResourceCleanup` to `true` (or the deprecated `cleanup: Cleanup.LAMBDA`) makes the canary's underlying Lambda function be deleted when the canary is deleted; the source says the S3 buckets and CloudWatch logs still have to be deleted manually. Review the change set before deploying.
-- Caution: the Lambda function and role ARNs, bucket names and KMS key identifiers in the examples are placeholders; the canary script samples (for example `Code.fromInline('/* Synthetics handler code')`) are not complete handlers.
 - Distance: the Lambda function that runs a canary is the aws-lambda skill; uptime checks on Google Cloud (Cloud Monitoring) are the gcp-observability skill. CDK is the AWS tool that synthesizes CloudFormation templates; Google Cloud IaC (Terraform / Infrastructure Manager) is the gcp-iac skill and CloudFormation template syntax is the aws-cloudformation skill.
 
 ## Related

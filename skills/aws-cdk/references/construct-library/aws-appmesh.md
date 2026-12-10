@@ -963,7 +963,6 @@ new appmesh.VirtualNode(this, 'test-node', {
 - Adapted (not in the official docs): in the HTTP2 route example `HeaderMatch.valueIsNot('Content-Type', 'application/json')` was changed to `valueIsNot('Accept', 'text/html')`; all headers must match, so matching and not matching the same value could never match any request.
 - Adapted (not in the official docs): in the 50/50 traffic-split example the second weighted target was changed from `node` to a second virtual node `otherNode`; two targets of one route need two different virtual nodes.
 - Corrected from the official docs: the source says "`IPv4_ONLY`", "`IPv4_PREFERRED`", "`IPv6_ONLY`" and "`IPv6_PREFERRED`" in the IpPreference list; the code examples of the same README (`appmesh.IpPreference.IPV4_ONLY`, aws-cdk tag v2.278.0, retrieved 2026-12-02) show `IPV4_ONLY`, `IPV4_PREFERRED`, `IPV6_ONLY` and `IPV6_PREFERRED`.
-- Caution: the ARNs and the account ID `123456789012` in the examples are placeholders from the source.
 - Distance: AWS App Mesh is a service mesh for ECS, EKS and EC2 workloads built on the Envoy proxy. CDK is the AWS tool that synthesizes CloudFormation templates; Google Cloud IaC (Terraform / Infrastructure Manager) is the gcp-iac skill and CloudFormation template syntax is the aws-cloudformation skill.
 
 ## Related

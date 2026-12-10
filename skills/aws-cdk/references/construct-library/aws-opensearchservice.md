@@ -634,7 +634,6 @@ const domain = new Domain(this, 'Domain', {
 - L1 constructs: the Cfn* classes of this module are generated one-to-one from CloudFormation resource types: CfnApplication ↔ AWS::OpenSearchService::Application, CfnDomain ↔ AWS::OpenSearchService::Domain
 - Caution: `removalPolicy: RemovalPolicy.DESTROY` in the examples deletes the domain when the stack is deleted or the resource is replaced; keep the default retain policy for data you need.
 - Caution: the `useUnsignedBasicAuth: true` example and the access policy examples with `resources: ['*']` and `actions: ['es:*ESHttpPost', 'es:ESHttpPut*']` are deliberately permissive samples; restrict the authentication and scope the resources to the domain ARN and the principals to what you need for real use.
-- Caution: the account IDs, ARNs and secret names in the examples (for example `123456789012`) are placeholders.
 - Distance: this module (`aws-opensearchservice`, the `Domain` construct) is the current OpenSearch Service module; the older Elasticsearch module is described in the aws-elasticsearch page of this skill. OpenSearch / Elasticsearch on Google Cloud or on other platforms is not covered here. CDK is the AWS tool that synthesizes CloudFormation templates; Google Cloud IaC (Terraform / Infrastructure Manager) is the gcp-iac skill and CloudFormation template syntax is the aws-cloudformation skill.
 
 ## Related
