@@ -156,7 +156,7 @@ Environment variables named in this page:
 - Headless mode uses an existing cached credential; otherwise configure authentication with environment variables (Gemini API key or Vertex AI).
 - The Gemini API key here is used by Gemini CLI; for the Gemini Developer API and SDKs themselves see the google-gemini-api skill. Authentication here is separate from Claude Code, OpenAI Codex and OpenCode login.
 - Account status: the repository README at v0.72.1 states that free individual access and Google AI Pro / Ultra (Google One) moved to Antigravity CLI (`agy`) on June 18, 2026, and that Gemini CLI is designed for Gemini Code Assist Standard / Enterprise licenses and Code Assist for GitHub on Google Cloud. The guidance for individual Google accounts on this page is reproduced from the v0.72.1 docs as written; for Antigravity CLI see the google-antigravity skill.
-- Source: https://geminicli.com/docs/get-started/authentication (v0.72.1)
+- Source: https://geminicli.com/docs/get-started/authentication (v0.73.0, retrieved 2026-12-10)
 - Source: https://github.com/google-gemini/gemini-cli/blob/v0.72.1/README.md (v0.72.1)
 
 ## Related
