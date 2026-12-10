@@ -1,12 +1,12 @@
 ---
 name: anthropic-admin-platform
 description: >
-  Claude API (platform.claude.com) の組織管理・Admin API (sk-ant-admin)。
-  users, invites, workspaces, API keys, service accounts, RBAC, Workload Identity
-  Federation (WIF), Usage & Cost, rate/spend limits, Analytics API,
-  Compliance API, CMEK, ZDR, Enterprise Frontier Safeguards (EFS),
-  data residency, inference hooks, Plugins API, Claude Tag, webhooks, IP allowlist,
-  User profiles, OpenTelemetry。
+  Claude API(platform.claude.com)の組織管理・Admin API(sk-ant-admin)。 users,
+  invites,workspaces,API keys,service accounts,RBAC,Workload Identity Federation(WIF),
+  Usage & Cost API,rate/spend limits,Analytics API,Compliance API,
+  Security posture,CMEK,ZDR,Enterprise Frontier Safeguards(EFS),
+  data residency,inference hooks,Plugins API,Claude Tag API,organization webhooks,
+  IP allowlist,User profiles,OpenTelemetry
 user-invocable: false
 ---
 

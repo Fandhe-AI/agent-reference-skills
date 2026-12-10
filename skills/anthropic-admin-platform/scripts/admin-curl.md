@@ -10,7 +10,7 @@ export ANTHROPIC_ADMIN_KEY="sk-ant-admin01-..."
 
 Admin API keys are created in Claude Console → Settings → Admin keys, by an organization admin/owner. New API keys (regular `sk-ant-api03-...` keys) cannot be created through the Admin API — only through Console.
 
-Spend Limits API は主に Claude Enterprise 向け。List Spend Limits（beta ヘッダー `spend-limit-reads-2026-09-26`）と Set Spend Limit は、Claude Console 組織でも早期アクセス preview として使える（Anthropic のアカウントチームへ申請）。Plugins API は Claude Enterprise 専用。いずれもスコープ付き Admin API key（`read:spend_limits` / `write:spend_limits` / `read:plugins` / `write:plugins`）が必要。公式ガイドの例は環境変数名に `ANTHROPIC_API_KEY` を使うが、本ファイルでは `ANTHROPIC_ADMIN_KEY` に統一している。2026-12 追記分の Webhooks / Claude Tag / Analytics connectors も、公式 API リファレンスの `Authorization: Bearer $ANTHROPIC_API_KEY` を `x-api-key: $ANTHROPIC_ADMIN_KEY` に置き換えている（`anthropic-version: 2026-10-21` と beta ヘッダーは公式例のまま）。IP allowlist と User profiles は公式例の認証ヘッダーをそのまま使う。
+Spend Limits API は主に Claude Enterprise 向け。List Spend Limits（beta ヘッダー `spend-limit-reads-2026-09-26`）と Set Spend Limit は、Claude Console 組織でも早期アクセス preview として使える（Anthropic のアカウントチームへ申請）。Plugins API は Claude Enterprise 専用。いずれもスコープ付き Admin API key（`read:spend_limits` / `write:spend_limits` / `read:plugins` / `write:plugins`）が必要。公式ガイドの例は環境変数名に `ANTHROPIC_API_KEY` を使うが、本ファイルでは `ANTHROPIC_ADMIN_KEY` に統一している。2026-12 追記分の Webhooks / Claude Tag も、公式 API リファレンスの `Authorization: Bearer $ANTHROPIC_API_KEY` を `x-api-key: $ANTHROPIC_ADMIN_KEY` に置き換えている（Claude Tag は Enterprise Admin API key が必要で Console のキーは使えない。Analytics connectors は Enterprise の Analytics API key 専用で `ANTHROPIC_ANALYTICS_KEY` を使う）（`anthropic-version: 2026-10-21` と beta ヘッダーは公式例のまま）。IP allowlist と User profiles は公式例の認証ヘッダーをそのまま使う。
 
 ## 組織情報の取得
 
@@ -863,8 +863,12 @@ curl "https://api.anthropic.com/v1/user_profiles/${USER_PROFILE_ID}" \
 
 ## Analytics: connectors 一覧の取得
 
+Claude Enterprise Analytics API のエンドポイントで、`read:analytics` スコープを持つ Analytics API key（claude.ai の Organization settings > API でプライマリオーナーが作成）が必要。Console の Admin API key（`sk-ant-admin01...`、`ANTHROPIC_ADMIN_KEY`）とは交換できない（`references/admin-api/analytics-api.md` 参照）。専用の環境変数 `ANTHROPIC_ANALYTICS_KEY` に設定する。
+
+Adapted (not in the official docs): 公式例の `$ANTHROPIC_API_KEY` を、Console の Admin API key と取り違えないよう専用変数 `ANTHROPIC_ANALYTICS_KEY` にし、`Authorization: Bearer` を `x-api-key` に置き換えた。
+
 ```bash
 curl https://api.anthropic.com/v1/organizations/analytics/connectors \
     -H 'anthropic-version: 2026-10-21' \
-    -H "x-api-key: $ANTHROPIC_ADMIN_KEY"
+    -H "x-api-key: $ANTHROPIC_ANALYTICS_KEY"
 ```

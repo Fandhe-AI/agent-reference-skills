@@ -133,7 +133,7 @@ Event payload (`BetaWebhookEvent`): `type` (`"event"`), `id` (unique event ident
 - The `enabled_events` enum on these endpoints lists seven values. The organization-webhooks guide (https://platform.claude.com/docs/en/manage-claude/organization-webhooks, retrieved 2026-12-10) documents user profile events (`user_profile.enforcement_action_opened` / `user_profile.enforcement_action_resolved`), encryption key events (`external_key.failed` when the KMS keeps refusing a customer-managed key, `external_key.recovered` when it works again; either can be missed, and `failed` can arrive twice), and customer-owned storage events (`external_storage.failed` when a bucket fails the daily check, `external_storage.recovered`); it refers to the API reference for other types such as `user_profile.program_status_updated`.
 - The full `data.type` list above comes from the shared webhook event domain types page, which also covers workspace-level events such as sessions, vaults, and agents; only the `user_profile.*`, `external_key.*`, and `external_storage.*` types are documented for organization endpoints.
 - The signing secret is returned only on create and regenerate; after regenerate, deliveries are signed with the new secret from then on.
-- Source: https://platform.claude.com/docs/en/api/beta/organization/webhooks/create (and sibling list / retrieve / update / delete / regenerate_signing_secret pages), https://platform.claude.com/docs/en/api/beta/webhooks (retrieved 2026-11-14)
+- Source: https://platform.claude.com/docs/en/api/beta/organization/webhooks/create (and sibling list / retrieve / update / delete / regenerate_signing_secret pages), https://platform.claude.com/docs/en/api/beta/webhooks (retrieved 2026-12-10)
 
 ## Related
 
