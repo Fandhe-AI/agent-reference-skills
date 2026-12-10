@@ -71,6 +71,7 @@ export default Plugin.define({
 
 - Effect here is the `effect` npm package (v4), unrelated to React's `useEffect` or similar hooks.
 - OpenCode plugins are distinct from Claude Code plugins (anthropic-claude-code-extend).
+- Source inconsistency: the docs at v2.5.1 still say `effect@4.0.1`, while the published `@opencode/plugin` 2.5.1 declares `effect` 4.1.0 as a dependency (`npm view @opencode/plugin dependencies`, 2026-12-10). The docs value is kept in the commands and examples.
 
 ## Related
 

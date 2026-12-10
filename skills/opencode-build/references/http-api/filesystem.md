@@ -1,5 +1,5 @@
 ---
-source: https://opencode.ai/docs/api/#tag-filesystem
+source: https://opencode.ai/docs/build/api/#tag-filesystem
 ---
 
 # Filesystem
@@ -17,7 +17,7 @@ Read, list, find, write, and watch files relative to a location.
 | POST | `/api/experimental/fs/watch` | `experimental.fs.watch` | Watch file |
 | DELETE | `/api/experimental/fs/watch` | `experimental.fs.unwatch` | Unwatch file |
 
-Excerpt from openapi.json (v2.3.0)
+Excerpt from openapi.json (v2.5.1)
 
 ```json
 {
@@ -42,14 +42,16 @@ Excerpt from openapi.json (v2.3.0)
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "Absolute path of the directory."
           }
         },
         "additionalProperties": false
       },
       "required": false,
       "style": "deepObject",
-      "explode": true
+      "explode": true,
+      "description": "Location to run the request in, sent as location[directory]. Omit to use the server's default location."
     }
   ],
   "security": [],
@@ -125,6 +127,7 @@ Stream one file relative to the requested location with ETag, Last-Modified, and
 |--------|-------------|--------|
 | 200 | Success | `application/octet-stream`: string (binary) |
 | 404 | FileNotFoundError \| LocationNotFoundError | `FileNotFoundErrorEncoded` \| `LocationNotFoundErrorEncoded` |
+| 503 | ServiceUnavailableError | `ServiceUnavailableErrorEncoded` |
 
 ### fs.list
 
@@ -138,6 +141,7 @@ List direct children using an absolute path or a path relative to the requested 
 |--------|-------------|--------|
 | 200 | Success | object `{ location: Location.PublicRef, data: FileSystem.Entry[] }` |
 | 404 | FileNotFoundError \| LocationNotFoundError | `FileNotFoundErrorEncoded` \| `LocationNotFoundErrorEncoded` |
+| 503 | ServiceUnavailableError | `ServiceUnavailableErrorEncoded` |
 
 ### fs.find
 
@@ -153,6 +157,7 @@ Find recursively ranked filesystem entries relative to the requested location.
 |--------|-------------|--------|
 | 200 | Success | object `{ location: Location.PublicRef, data: FileSystem.Entry[] }` |
 | 404 | LocationNotFoundError | `LocationNotFoundErrorEncoded` |
+| 503 | ServiceUnavailableError | `ServiceUnavailableErrorEncoded` |
 
 ### experimental.fs.write
 
@@ -168,6 +173,7 @@ Request body (required): `application/octet-stream`, string (binary).
 |--------|-------------|--------|
 | 200 | Success | object `{ location: Location.PublicRef, data: FileSystem.Write }` |
 | 404 | LocationNotFoundError | `LocationNotFoundErrorEncoded` |
+| 503 | ServiceUnavailableError | `ServiceUnavailableErrorEncoded` |
 
 ### experimental.fs.watch
 

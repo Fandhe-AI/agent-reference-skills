@@ -1,5 +1,5 @@
 ---
-source: https://opencode.ai/docs/api/#tag-session
+source: https://opencode.ai/docs/build/api/#tag-session
 ---
 
 # Session API: forms
@@ -16,7 +16,7 @@ HTTP API operations of the `session` tag for listing, creating, reading, cancell
 | DELETE | `/api/session/{sessionID}/form/{formID}` | `session.form.cancel` | Cancel form |
 | POST | `/api/session/{sessionID}/form/{formID}/reply` | `session.form.reply` | Reply to form |
 
-Excerpt from openapi.json (v2.3.0), operation `session.form.cancel`:
+Excerpt from openapi.json (v2.5.1), operation `session.form.cancel`:
 
 ```json
   {
@@ -49,7 +49,8 @@ Excerpt from openapi.json (v2.3.0), operation `session.form.cancel`:
         "schema": {
           "type": "string"
         },
-        "required": false
+        "required": false,
+        "description": "Why the form was not answered, passed on to the asker."
       }
     ],
     "security": [],
@@ -166,7 +167,7 @@ Request body (`application/json`, required): Form.CreatePayload
 |-----------|----|------|----------|-------------|
 | sessionID | path | string | yes | — |
 | formID | path | Form.ID | yes | — |
-| message | query | string | no | — |
+| message | query | string | no | Why the form was not answered, passed on to the asker. |
 
 | Status | Description | Schema |
 |--------|-------------|--------|

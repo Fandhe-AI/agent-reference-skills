@@ -1,14 +1,14 @@
 ---
-source: https://opencode.ai/docs/api/
+source: https://opencode.ai/docs/build/api/
 ---
 
 # HTTP API Overview
 
-OpenCode server HTTP API (OpenAPI 3.1.0) with 32 tags and 170 operations. The document's own `info` block is shown below.
+OpenCode server HTTP API (OpenAPI 3.1.0) with 33 tags and 212 operations. The document's own `info` block is shown below.
 
 ## Signature / Usage
 
-Excerpt from openapi.json (v2.3.0), `info` block (`_info.json`)
+Excerpt from openapi.json (v2.5.1), `info` block (`_info.json`)
 
 ```json
 {
@@ -33,13 +33,14 @@ Excerpt from openapi.json (v2.3.0), `info` block (`_info.json`)
 | credential | 5 | [credential.md](./credential.md) |
 | debug | 3 | [debug.md](./debug.md) |
 | event | 1 | [event.md](./event.md) |
-| experimental | 15 | [experimental.md](./experimental.md) |
+| experimental | 50 | [experimental.md](./experimental.md), [automation.md](./automation.md), [blob.md](./blob.md), [machine.md](./machine.md), [push.md](./push.md), [space.md](./space.md) |
 | filesystem | 6 | [filesystem.md](./filesystem.md) |
+| flag | 1 | [experimental.md](./experimental.md) |
 | form | 1 | [generate-form.md](./generate-form.md) |
-| generate | 4 | [generate-form.md](./generate-form.md) |
+| generate | 6 | [generate-form.md](./generate-form.md) |
 | integration | 12 | [integration.md](./integration.md) |
 | location | 2 | [location-project-worktree.md](./location-project-worktree.md) |
-| mcp | 8 | [mcp.md](./mcp.md) |
+| mcp | 10 | [mcp.md](./mcp.md) |
 | migration | 1 | [migration.md](./migration.md) |
 | model | 2 | [model.md](./model.md) |
 | permission | 8 | [permission.md](./permission.md) |
@@ -51,7 +52,7 @@ Excerpt from openapi.json (v2.3.0), `info` block (`_info.json`)
 | reference | 1 | [reference-skill-usage.md](./reference-skill-usage.md) |
 | rpc | 1 | [rpc.md](./rpc.md) |
 | server | 3 | [server.md](./server.md) |
-| session | 44 | [session.md](./session.md), [session-messages.md](./session-messages.md), [session-forms.md](./session-forms.md), [session-inbox-revert.md](./session-inbox-revert.md) |
+| session | 46 | [session.md](./session.md), [session-messages.md](./session-messages.md), [session-forms.md](./session-forms.md), [session-inbox-revert.md](./session-inbox-revert.md) |
 | shell | 5 | [shell.md](./shell.md) |
 | skill | 1 | [reference-skill-usage.md](./reference-skill-usage.md) |
 | usage | 1 | [reference-skill-usage.md](./reference-skill-usage.md) |
@@ -62,7 +63,7 @@ Excerpt from openapi.json (v2.3.0), `info` block (`_info.json`)
 
 ## Notes
 
-- The `info.version` in the document is `0.0.1`; "v2.3.0" in excerpts refers to the OpenCode release tag the `openapi.json` was taken from.
+- The `info.version` in the document is `0.0.1`; "v2.5.1" in excerpts refers to the OpenCode release tag the `openapi.json` was taken from.
 - All operations declare `"security": []`; authentication is not expressed through OpenAPI security schemes, and operations can still return `401` `UnauthorizedError`.
 - The `session.permission.*` operations are tagged `permission` although their paths start with `/api/session/`.
 - Most location-scoped operations accept an optional `location` query parameter (deepObject `{ directory: string | null }`).

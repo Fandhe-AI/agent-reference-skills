@@ -37,7 +37,7 @@ Providers can optionally implement `init(scope, { signal })` to create a reposit
 
 ### Reference
 
-Schemas: [`Vcs.Info`](https://opencode.ai/docs/api/#schema-Vcs.Info), [`Vcs.FileStatus`](https://opencode.ai/docs/api/#schema-Vcs.FileStatus), [`FileDiff.Info`](https://opencode.ai/docs/api/#schema-FileDiff.Info)
+Schemas: [`Vcs.Info`](https://opencode.ai/docs/build/api/#schema-Vcs.Info), [`Vcs.FileStatus`](https://opencode.ai/docs/build/api/#schema-Vcs.FileStatus), [`FileDiff.Info`](https://opencode.ai/docs/build/api/#schema-FileDiff.Info)
 
 ```ts
 interface VcsContext {

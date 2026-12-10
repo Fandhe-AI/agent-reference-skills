@@ -1,5 +1,5 @@
 ---
-source: https://opencode.ai/docs/api/#tag-reference
+source: https://opencode.ai/docs/build/api/#tag-reference
 ---
 
 # Reference, Skill, Usage
@@ -14,7 +14,7 @@ List references and skills registered for a location, and read usage limits of t
 | GET | `/api/skill` | `skill.list` | List skills |
 | GET | `/api/experimental/usage/limits` | `experimental.usage.limits` | Get usage limits |
 
-Excerpt from openapi.json (v2.3.0)
+Excerpt from openapi.json (v2.5.1)
 
 ```json
 {
@@ -39,14 +39,16 @@ Excerpt from openapi.json (v2.3.0)
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "Absolute path of the directory."
           }
         },
         "additionalProperties": false
       },
       "required": false,
       "style": "deepObject",
-      "explode": true
+      "explode": true,
+      "description": "Location to run the request in, sent as location[directory]. Omit to use the server's default location."
     }
   ],
   "security": [],

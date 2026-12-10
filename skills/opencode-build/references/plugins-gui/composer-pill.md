@@ -63,6 +63,8 @@ ctx.add(ComposerPill, {
 
 - `label` is the pill's text and truncates when long. `icon` is optional.
 - `tone` colors the icon: `"success"`, `"warning"` or `"danger"`.
+- For a glyph the app does not have, such as a status mark that moves, [declare your own icon](./icons.md) and pass
+  `ctx.icons.<name>`. It takes the `tone` like any icon, and its animation goes on while `show` runs again.
 - `rows` make the pill open a menu under the heading `title`, or `label` without one. Each row has its own `icon`,
   `tone` and muted `detail`, and runs `run` when picked; a row without `run` only shows.
 - Without `rows`, the pill runs `run` on click.

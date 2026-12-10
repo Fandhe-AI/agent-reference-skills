@@ -4,7 +4,7 @@ source: https://opencode.ai/docs/build/plugins/server/#agent
 
 # Agent
 
-Read all agents or fetch one by ID, and register a transform to inspect, update, remove, or select the default agent.
+Read all agents or fetch one by ID, and register a transform to inspect, create, update, remove, or select the default agent.
 
 ## Signature / Usage
 
@@ -13,7 +13,7 @@ const agents = await ctx.agent.list()
 const build = await ctx.agent.get({ agentID: "build" })
 ```
 
-Register a transform to inspect, update, remove, or select the default agent.
+Register a transform to inspect, create, update, remove, or select the default agent.
 
 ```ts
 await ctx.agent.transform((editor) => {
@@ -28,6 +28,18 @@ await ctx.agent.transform((editor) => {
 })
 ```
 
+Register a new agent with `editor.update`. If the ID already exists, it edits that agent. Otherwise, it creates one with `Agent.Info.default(id)` before running the callback.
+
+```ts
+await ctx.agent.transform((editor) => {
+  editor.update("reviewer", (agent) => {
+    agent.description = "Reviews code for correctness and maintainability"
+    agent.mode = "subagent"
+    agent.system = "Review the proposed changes and report actionable findings."
+  })
+})
+```
+
 Reload agents after external state used by a transform changes.
 
 ```ts
@@ -36,7 +48,7 @@ await ctx.agent.reload()
 
 ### Reference
 
-Schema: [`Agent.Info`](https://opencode.ai/docs/api/#schema-Agent.Info)
+Schema: [`Agent.Info`](https://opencode.ai/docs/build/api/#schema-Agent.Info)
 
 ```ts
 interface AgentContext {

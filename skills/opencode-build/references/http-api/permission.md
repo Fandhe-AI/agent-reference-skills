@@ -1,5 +1,5 @@
 ---
-source: https://opencode.ai/docs/api/#tag-permission
+source: https://opencode.ai/docs/build/api/#tag-permission
 ---
 
 # Permission
@@ -19,7 +19,7 @@ Pending permission requests, saved permissions, and per-session permission reque
 | GET | `/api/session/{sessionID}/permission/{requestID}` | `session.permission.get` | Get permission request |
 | POST | `/api/session/{sessionID}/permission/{requestID}/reply` | `session.permission.reply` | Reply to pending permission request |
 
-Excerpt from openapi.json (v2.3.0)
+Excerpt from openapi.json (v2.5.1)
 
 ```json
 {
@@ -80,7 +80,7 @@ Retrieve pending permission requests for a location.
 
 | Parameter | In | Type | Required | Description |
 |-----------|----|------|----------|-------------|
-| location | query | object `{ directory: string \| null }` (deepObject, explode) | no | — |
+| location | query | object `{ directory: string \| null }` (deepObject, explode) | no | Location to run the request in, sent as location[directory]. Omit to use the server's default location. |
 
 | Status | Description | Schema |
 |--------|-------------|--------|
@@ -93,7 +93,7 @@ Retrieve saved permissions, optionally filtered by project.
 
 | Parameter | In | Type | Required | Description |
 |-----------|----|------|----------|-------------|
-| projectID | query | `Project.ID` | no | — |
+| projectID | query | `Project.ID` | no | Project whose saved permissions to list. Defaults to the project of the requested location. |
 
 | Status | Description | Schema |
 |--------|-------------|--------|
@@ -157,6 +157,7 @@ Request body (required, application/json), `additionalProperties: false`:
 |--------|-------------|--------|
 | 200 | Success | object `{ data: { id: Permission.ID, effect: Permission.Effect } }` |
 | 404 | SessionNotFoundError \| LocationNotFoundError | `SessionNotFoundErrorEncoded` \| `LocationNotFoundErrorEncoded` |
+| 409 | ConflictError | `ConflictErrorEncoded` |
 
 ### session.permission.list
 

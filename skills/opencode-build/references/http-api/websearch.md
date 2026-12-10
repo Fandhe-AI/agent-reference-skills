@@ -1,5 +1,5 @@
 ---
-source: https://opencode.ai/docs/api/#tag-websearch
+source: https://opencode.ai/docs/build/api/#tag-websearch
 ---
 
 # Web Search
@@ -13,7 +13,7 @@ List registered web search providers and run a web search through a selected pro
 | GET | `/api/websearch/provider` | `websearch.providers` | List web search providers |
 | POST | `/api/websearch` | `websearch.query` | Search the web |
 
-Excerpt from openapi.json (v2.3.0)
+Excerpt from openapi.json (v2.5.1)
 
 ```json
 {
@@ -38,14 +38,16 @@ Excerpt from openapi.json (v2.3.0)
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "Absolute path of the directory."
           }
         },
         "additionalProperties": false
       },
       "required": false,
       "style": "deepObject",
-      "explode": true
+      "explode": true,
+      "description": "Location to run the request in, sent as location[directory]. Omit to use the server's default location."
     }
   ],
   "security": [],

@@ -1,5 +1,5 @@
 ---
-source: https://opencode.ai/docs/api/#tag-integration
+source: https://opencode.ai/docs/build/api/#tag-integration
 ---
 
 # Integration
@@ -23,7 +23,7 @@ Integrations and their authentication methods: listing, key / external / OAuth /
 | GET | `/api/integration/{integrationID}/connect/command/{attemptID}` | `integration.command.status` | Get command attempt status |
 | DELETE | `/api/integration/{integrationID}/connect/command/{attemptID}` | `integration.command.cancel` | Cancel command connection |
 
-Excerpt from openapi.json (v2.3.0)
+Excerpt from openapi.json (v2.5.1)
 
 ```json
 {
@@ -64,14 +64,16 @@ Excerpt from openapi.json (v2.3.0)
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "Absolute path of the directory."
           }
         },
         "additionalProperties": false
       },
       "required": false,
       "style": "deepObject",
-      "explode": true
+      "explode": true,
+      "description": "Location to run the request in, sent as location[directory]. Omit to use the server's default location."
     }
   ],
   "security": [],

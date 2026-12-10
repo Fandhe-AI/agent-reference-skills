@@ -1,5 +1,5 @@
 ---
-source: https://opencode.ai/docs/api/#tag-migration
+source: https://opencode.ai/docs/build/api/#tag-migration
 ---
 
 # Migration
@@ -12,7 +12,7 @@ Progress of the V1 to V2 session history migration.
 |--------|------|-------------|---------|
 | GET | `/api/experimental/migration/v1` | `experimental.migration.v1.status` | Get V1 migration status |
 
-Excerpt from openapi.json (v2.3.0), `security` through the 200 response (contiguous range)
+Excerpt from openapi.json (v2.5.1), `security` through the 200 response (contiguous range)
 
 ```json
     "security": [],

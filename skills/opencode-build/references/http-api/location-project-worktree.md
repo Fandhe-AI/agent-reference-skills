@@ -1,5 +1,5 @@
 ---
-source: https://opencode.ai/docs/api/#tag-location
+source: https://opencode.ai/docs/build/api/#tag-location
 ---
 
 # Location, Project, Worktree
@@ -19,7 +19,7 @@ Location resolution and reload, project listing and update, and worktree invento
 | DELETE | `/api/worktree` | `worktree.remove` | Remove worktree |
 | POST | `/api/worktree/refresh` | `worktree.refresh` | Refresh worktrees |
 
-Excerpt from openapi.json (v2.3.0)
+Excerpt from openapi.json (v2.5.1)
 
 ```json
 {
@@ -79,7 +79,7 @@ Resolve the requested location or the server default location.
 
 | Parameter | In | Type | Required | Description |
 |-----------|----|------|----------|-------------|
-| location | query | object `{ directory: string \| null }` (deepObject, explode) | no | — |
+| location | query | object `{ directory: string \| null }` (deepObject, explode) | no | Location to run the request in, sent as location[directory]. Omit to use the server's default location. |
 
 | Status | Description | Schema |
 |--------|-------------|--------|
@@ -107,7 +107,7 @@ List known projects. Archived projects are excluded unless archived=true.
 
 | Parameter | In | Type | Required | Description |
 |-----------|----|------|----------|-------------|
-| archived | query | string enum `"true"` \| `"false"` | no | — |
+| archived | query | string enum `"true"` \| `"false"` | no | Set to true to include archived projects. |
 
 | Status | Description | Schema |
 |--------|-------------|--------|

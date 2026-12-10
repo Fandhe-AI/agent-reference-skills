@@ -71,7 +71,7 @@ await ctx.integration.reload()
 
 ### Reference
 
-Schemas: [`Integration.Info`](https://opencode.ai/docs/api/#schema-Integration.Info), [`Integration.Method`](https://opencode.ai/docs/api/#schema-Integration.Method), [`Connection.Info`](https://opencode.ai/docs/api/#schema-Connection.Info), [`Form.Answer`](https://opencode.ai/docs/api/#schema-Form.Answer)
+Schemas: [`Integration.Info`](https://opencode.ai/docs/build/api/#schema-Integration.Info), [`Integration.Method`](https://opencode.ai/docs/build/api/#schema-Integration.Method), [`Connection.Info`](https://opencode.ai/docs/build/api/#schema-Connection.Info), [`Form.Answer`](https://opencode.ai/docs/build/api/#schema-Form.Answer)
 
 ```ts
 interface IntegrationContext {

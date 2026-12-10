@@ -40,8 +40,9 @@ ctx.add(Panel, {
 })
 ```
 
-- `Icon`, `Button`, and `IconButton` take any `IconName`, as every `icon` field of the SDK does. An `IconButton`'s
-  `label` is its accessible name; wrap it in `Tooltip` to show it on hover.
+- `Icon`, `Button`, and `IconButton` take any `IconName`, as every `icon` field of the SDK does: one of the app's
+  icons, or one of [your own](./icons.md) from `ctx.icons`. An `IconButton`'s `label` is its accessible name; wrap it
+  in `Tooltip` to show it on hover.
 - `busy` on a button replaces its icon with the loading indicator and disables it until it is `false` again.
 - Use `Loader` for every loading state that is not the AI working, such as a pane, a search, or a connection that
   loads.
