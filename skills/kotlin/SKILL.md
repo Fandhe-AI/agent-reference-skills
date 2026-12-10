@@ -27,7 +27,7 @@ user-invocable: false
   - kotlinx.coroutines: `Kotlin/kotlinx.coroutines` commit [`7e0d1b3e9ca83652427ae00dda7d1673f058a743`](https://github.com/Kotlin/kotlinx.coroutines/tree/7e0d1b3e9ca83652427ae00dda7d1673f058a743)（サイトは master から生成され、タグ 1.11.0 の docs は古い構成のため。2026-12-10 時点の master は `8de702c`（docs のみ 5 commit、版は 1.11.0 のまま）で、`channels.md` の差分のみ反映し他の 13 件は 7e0d1b3 のまま）
   - kotlinx.serialization: Writerside ソースが公開されていないため twin のみ。補助として GitHub ガイドをタグ [`v1.11.0`](https://github.com/Kotlin/kotlinx.serialization/tree/v1.11.0/docs) で保存していた（本文の元はこの v1.11.0 のまま。1.12.0 / 1.13.0 のリリースノートに記載された API の安定化・Protobuf の unknown fields・CBOR / Json の改善は本文に未反映）
 - 除外した版: kotlinx.serialization 1.12.0（例外ラップの破壊的挙動変更あり、1.13.0 で巻き戻し）
-- 未追従: `scripts/`（`install.md` 以外は Kotlin 2.4.21 / 2026-10-16 時点の記述）、`references/` の KSP 以外の「kotlin-web-site 0b10373」等の旧 pin を引用する Notes（ページ本文の再確認はしていない）、`references/releases/whatsnew24.md` `whatsnew2320.md` の Maven 例（当時の版のまま）
+- 未追従: `scripts/`（`install.md`・`ksp.md` 以外は Kotlin 2.4.21 / 2026-10-16 時点の記述）、`references/` の KSP 以外の「kotlin-web-site 0b10373」等の旧 pin を引用する Notes（ページ本文の再確認はしていない）、`references/releases/whatsnew24.md` `whatsnew2320.md` の Maven 例（当時の版のまま）
 
 ## ディレクトリ構成
 

@@ -76,7 +76,7 @@ Adapted (not in the official docs): `<scope>provided</scope>` moved from the plu
 The plugin JAR is in the binary distribution of the Kotlin compiler:
 
 ```bash
--Xplugin=$KOTLIN_HOME/lib/lombok-compiler-plugin.jar
+-Xplugin="${KOTLIN_HOME}/lib/lombok-compiler-plugin.jar"
 ```
 
 To use a `lombok.config`, replace `<PATH_TO_CONFIG_FILE>`:
