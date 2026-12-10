@@ -31,7 +31,7 @@ The last two lines also fix clipboard and notification passthrough; reload with 
 ### Keyboard chords do not work
 
 - WezTerm: add `config.enable_kitty_keyboard = true` to `wezterm.lua`, then restart; this fixes `Ctrl+Enter` (send now) and `Shift+Enter` (newline).
-- VS Code, Cursor, Windsurf, and Zed terminals cannot distinguish `Shift+Enter` from `Enter`; use `Alt+Enter` for newlines. The same applies to VS Code over SSH.
+- Terminals in VS Code, the Grok Build editor, Windsurf, and Zed cannot distinguish `Shift+Enter` from `Enter`; use `Alt+Enter` for newlines. The same applies to VS Code over SSH.
 - Zellij intercepts many Ctrl chords. On Zellij 0.41+, switch to the "Unlock-First (non-colliding)" preset (`Ctrl+O` → `c` → Change Mode Behavior), then `Ctrl+G` temporarily unlocks Zellij when you need it.
 - Apple Terminal lacks the Kitty keyboard protocol, so it cannot send `Ctrl+Enter` or `Ctrl+I` as distinct keys. For its send-now chord, see the Terminal differences section of the keyboard shortcuts page.
 
@@ -40,7 +40,7 @@ The last two lines also fix clipboard and notification passthrough; reload with 
 - Grok intentionally runs inline under Zellij and tmux control mode (`tmux -CC`); force fullscreen with `alt_screen = "always"` under `[terminal]` in `~/.grok/pager.toml`, or disable it anywhere with `--no-alt-screen`.
 - If your terminal's native scrollbar takes over, mouse reporting is off: Apple Terminal re-enables it under View → Allow Mouse Reporting (`Cmd+R`); iTerm2 under Settings → Profiles → Terminal → "Enable mouse reporting".
 - Still stuck? Run `/feedback`.
-- Source: https://docs.grok.com/build/cli/terminal-support (retrieved 2026-12-07)
+- Source: https://docs.grok.com/build/cli/terminal-support (retrieved 2026-12-07; product naming re-checked against the source 2026-12-10)
 
 ## Related
 

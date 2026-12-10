@@ -52,13 +52,13 @@ Project-scoped and user-scoped. Evaluation order: **deny > ask > allow**.
 | `paths` | `[skills]` / `[plugins]` | path lists | Extra skill or plugin directories. |
 | `disabled` | `[skills]` / `[plugins]` | name lists | Discover but do not activate. |
 | `enabled` | `[plugins]` | name lists | Explicitly enable plugins (project plugins may default off). |
-| `skills` / `rules` / `agents` / `mcps` / `hooks` | `[compat.cursor]` / `[compat.claude]` | `true` / `false` (default `true`) | Scan Cursor or Claude harness directories. |
+| `skills` / `rules` / `agents` / `mcps` / `hooks` | `[compat.cursor]` / `[compat.claude]` | `true` / `false` (default `true`) | Scan `.cursor/` or Claude harness directories. |
 
 ## Notes
 
 - The Signature example is the headless permission example from the Enterprise page; the `[permission]` rule syntax above is the config counterpart of `--allow` / `--deny`.
 - Grok Build's permission rules, skills, plugins and subagents are its own; they are distinct from Claude Code's permissions and Agent Skills (SKILL.md), OpenAI Codex rules and OpenCode skills (see anthropic-claude-code-admin, anthropic-claude-code-extend, openai-codex, opencode-usage).
-- Source: https://docs.grok.com/build/settings/reference (retrieved 2026-12-07)
+- Source: https://docs.grok.com/build/settings/reference (retrieved 2026-12-07; product naming re-checked against the source 2026-12-10)
 
 ## Related
 

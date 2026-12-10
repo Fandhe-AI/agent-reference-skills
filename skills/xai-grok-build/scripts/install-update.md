@@ -36,7 +36,7 @@ grok --version
 grok update
 ```
 
-If you used the legacy Grok CLI, move to the new one with `grok update --channel unified`. If you used the legacy Cursor CLI (`agent`), run `cursor-agent update --channel grok`.
+If you used the legacy Grok CLI, move to the new one with `grok update --channel unified`. If you used the legacy `agent` CLI, run `cursor-agent update --channel grok`.
 
 ### Go back to the legacy CLI
 
@@ -59,7 +59,7 @@ bash install.sh
 grok update --legacy-stable
 ```
 
-If you updated the legacy Cursor CLI (`agent`), run `cursor-agent update --channel cursor`. If `grok update --legacy-stable` fails with `unexpected argument`, run `grok update --stable`.
+If you updated the legacy `agent` CLI, run `cursor-agent update --channel cursor`. If `grok update --legacy-stable` fails with `unexpected argument`, run `grok update --stable`.
 
 ### Install cursor-agent (self-hosted worker CLI)
 
@@ -150,10 +150,10 @@ agent-sdk --version
 
 ## Notes
 
-- Source: https://docs.grok.com/build/overview (retrieved 2026-12-07)
-- Source: https://docs.grok.com/build/whats-new (retrieved 2026-12-07)
-- Source: https://docs.grok.com/build/agents-window/cloud-agent/self-hosted/worker-reference (retrieved 2026-12-07)
-- Source: https://docs.grok.com/build/agents-window/origin/cli (retrieved 2026-12-07)
+- Source: https://docs.grok.com/build/overview (retrieved 2026-12-07; product naming re-checked against the source 2026-12-10)
+- Source: https://docs.grok.com/build/whats-new (retrieved 2026-12-07; product naming re-checked against the source 2026-12-10)
+- Source: https://docs.grok.com/build/agents-window/cloud-agent/self-hosted/worker-reference (retrieved 2026-12-07; product naming re-checked against the source 2026-12-10)
+- Source: https://docs.grok.com/build/agents-window/origin/cli (retrieved 2026-12-07; product naming re-checked against the source 2026-12-10)
 - Source: https://docs.grok.com/build/agents-window/agent-sdk/quickstart and https://docs.grok.com/build/agents-window/agent-sdk/reference/cli (retrieved 2026-12-07)
 - The Grok Build TUI installer does not install `cursor-agent`; they are separate installs. The Origin CLI (`origin`) is separate from `grok`.
 - Organization-managed teams: an admin has to unify plans before the legacy CLIs can move to the new CLI.

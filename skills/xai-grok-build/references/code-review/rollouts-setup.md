@@ -51,7 +51,7 @@ curl -sf -X POST https://api.cursor.com/factory.v1.DeploymentsService/AppendDepl
 
 ## Notes
 
-- Enable: in Automations (https://cursor.com/automations), open the **Team** tab and select **Enable** on the Rollouts card under **From Cursor**. Setup has four steps.
+- Enable: in Automations (https://cursor.com/automations), open the **Team** tab and select **Enable** on the Rollouts card under **From Grok Build**. Setup has four steps.
 - Step 1, access to monitored repositories: choose the repositories to watch. Every pull request that ships from these repositories gets its own watch, tied to its author. Pull requests already open when Rollouts is turned on aren't monitored, and connecting deployments doesn't pick them up; to monitor one, reopen it or ask Rollouts to watch it in a pull request comment. Rollouts watches repositories on Origin, GitHub, GitLab.com, and Bitbucket Cloud.
 - Step 2, send deployment events: tell Rollouts when each production deploy starts and finishes. Create an API key and store it as the `CURSOR_API_KEY` CI secret. Use a user API key, a service account API key, or a team Admin API key with the `admin:*` scope. You can do this manually or with an agent; with an agent, a setup agent opens a pull request that adds the calls, then you merge it to finish setup. If you deploy with Vercel, select **Send deployments through Vercel** instead: Vercel's GitHub integration already sends deployment events. Rollouts records Production and Staging deploys with the Vercel project as the service, and ignores preview deploys.
 - Step 3, telemetry: connect your observability tools, such as Datadog, so each change is verified against what production is doing. Rollouts needs at least one connected tool; without one, changes stay pending and Rollouts can't detect issues.
@@ -59,7 +59,7 @@ curl -sf -X POST https://api.cursor.com/factory.v1.DeploymentsService/AppendDepl
 - Manual steps: at the top of the deploy job, exchange the `CURSOR_API_KEY` secret for a token (every call sends it). Run the environment/service creation by hand or as a bootstrap step before the deploy job; it creates the rows the later calls name, so run it before the first report. Create the deployment right before you ship; `deployVersion` is the commit SHA being shipped. Append the finished event right after the outcome is known. A failed report must never fail the deploy.
 - Adapted from the official docs: the source says "A failed report must never fail the deploy", but its token exchange, CreateDeployment and AppendDeploymentEvent commands use `curl -s` with no failure handling, so in a CI shell that stops on errors (for example `set -eo pipefail`) a network or HTTP error from the report would stop the deploy job; the examples use `curl -sf`, `set -o pipefail` with `jq -er` for the values they capture (so a failed call or a missing field is not taken as success), and `|| echo "warning: ..." >&2` so the deploy continues.
 - `{env}`, `{service}`, `{owner}`, `{repo}` in the commands are placeholders as in the source.
-- Source: https://docs.grok.com/build/agents-window/rollouts (retrieved 2026-12-07)
+- Source: https://docs.grok.com/build/agents-window/rollouts (retrieved 2026-12-07; product naming re-checked against the source 2026-12-10)
 
 ## Related
 

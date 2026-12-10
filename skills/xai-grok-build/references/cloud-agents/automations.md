@@ -39,10 +39,10 @@ Repository setting: **No repository** (no clone; cannot edit code or open PRs), 
 
 ## Notes
 
-- Source: https://docs.grok.com/build/agents-window/cloud-agent/automations (retrieved 2026-12-07)
+- Source: https://docs.grok.com/build/agents-window/cloud-agent/automations (retrieved 2026-12-07; product naming re-checked against the source 2026-12-10)
 - Automations here are Grok Build features; they differ from Claude Code routines / hooks (skill `anthropic-claude-code-extend`), Codex automations (`openai-codex`), and OpenCode commands (`opencode-usage`). The `/automate` skill is a Grok Build skill, and its MCP / memories behavior is specific to Grok Build.
 - Triggers are described in [automations-triggers.md](./automations-triggers.md).
-- The Automations page also includes three managed agents under **From Cursor** (they don't appear in **Mine** or **Team**): Bugbot (reviews pull requests for bugs and code quality), Security Review / Vulnerability Remediation, and PR Routing & Approval.
+- The Automations page also includes three managed agents under **From Grok Build** (they don't appear in **Mine** or **Team**): Bugbot (reviews pull requests for bugs and code quality), Security Review / Vulnerability Remediation, and PR Routing & Approval.
 - Billing: automations create cloud agents and are billed on cloud agent usage. They use each model's maximum supported context window (no context-window toggle). Personal accounts always bill to you.
 
 ### Tools

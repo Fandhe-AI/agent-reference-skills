@@ -4,7 +4,7 @@ source: https://docs.grok.com/build/agents-window/integrations/jira
 
 # Jira
 
-Steer multiplayer Cloud Agents from Jira work items by assigning them to Grok Build or mentioning `@Cursor`. The app is still listed as Cursor in Jira; the handle becomes `@Build` on Dec 7.
+Steer multiplayer Cloud Agents from Jira work items by assigning them to Grok Build or mentioning `@Cursor`. The app is still listed as **Cursor** in Jira, so that is the name you assign work items to; the mention handle is `@Cursor`.
 
 ## Signature / Usage
 
@@ -60,7 +60,7 @@ Example routing rules:
 - Each Jira site connects to one Grok Build team; a team can connect multiple sites. Privacy Mode is supported; Privacy Mode (Legacy) is not supported.
 - Usage-based billing: with Require individual authentication off, runs use the team service account (on a Teams plan usage-based billing must be on; on Enterprise with pooled usage runs draw from the pool first).
 - Cursor names appear verbatim; the relationship to Grok Build is not stated.
-- Source: https://docs.grok.com/build/agents-window/integrations/jira (retrieved 2026-12-07)
+- Source: https://docs.grok.com/build/agents-window/integrations/jira (retrieved 2026-12-07; product naming re-checked against the source 2026-12-10)
 
 ## Related
 

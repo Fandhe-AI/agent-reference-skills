@@ -106,7 +106,7 @@ Resuming:
 
 | Type | Location | Where it loads |
 | :-- | :-- | :-- |
-| Project subagents | `.cursor/agents/` | Editor, legacy Cursor CLI (`cursor-agent`), and Cloud Agents, for the current project |
+| Project subagents | `.cursor/agents/` | Editor, legacy CLI (`cursor-agent`), and Cloud Agents, for the current project |
 | | `.claude/agents/` | Current project only (Claude compatibility) |
 | | `.grok/agents/` | Same as `.cursor/agents/` (Grok compatibility) |
 | User subagents | `~/.cursor/agents/` | Editor, for every project you open, and self-hosted workers |
@@ -145,7 +145,7 @@ Resuming:
 - Cost: subagents consume tokens independently (five in parallel is roughly five times the tokens), add startup overhead, and may be slower than the main agent for simple tasks.
 - The source text still contains Cursor names and paths (`.cursor/agents/`, `cursor-agent`, cursor.com/agents).
 - Distinct from Claude Code subagents, OpenAI Codex subagents, and OpenCode agents; this page describes Grok Build only (it also reads `.claude/agents/` for compatibility).
-- Source: https://docs.grok.com/build/agents-window/subagents (retrieved 2026-12-07)
+- Source: https://docs.grok.com/build/agents-window/subagents (retrieved 2026-12-07; product naming re-checked against the source 2026-12-10)
 
 ## Related
 

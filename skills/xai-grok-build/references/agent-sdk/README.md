@@ -9,7 +9,7 @@
 | Evals | Sending fixed inputs to the real agent and checking which tools ran and what the answer looks like | [evals.md](./evals.md) |
 | Hillclimbing | Improving an agent one measured change at a time against fixed inputs | [hillclimbing.md](./hillclimbing.md) |
 | Fix common agent problems | Symptom-to-fix tables for serve, turns, HTTP errors, hosted deployments, and channels | [troubleshooting.md](./troubleshooting.md) |
-| Agent SDK changelog | Release history of `@grok/agent-sdk` from 0.2.29 through 0.7.2 | [changelog.md](./changelog.md) |
+| Agent SDK changelog | Release history of `@grok/agent-sdk` from 0.2.29 through 0.7.7 | [changelog.md](./changelog.md) |
 | Access | Viewer, Editor, and Owner access levels for deployed agents | [reference-access.md](./reference-access.md) |
 | Agent config | `defineAgent(config)` in `bot/agent.ts`: the model and local-run defaults for the root agent | [reference-agent-config.md](./reference-agent-config.md) |
 | Artifacts | Durable outputs such as reviewed pull requests or reports that persist across sessions | [reference-artifacts.md](./reference-artifacts.md) |
