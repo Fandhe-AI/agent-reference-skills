@@ -229,9 +229,11 @@ curl --fail-with-body -sS \
 
 最新バージョンの内容をストリームで返す。Claude Doc（`claude_docs`）と Claude Sheet（`claude_sheets`）は `multi_file_format=zip` が必須（Doc は text tab ごとの Word ファイルの ZIP、Sheet は .xlsx 1 つの ZIP）。
 
+Adapted (not in the official docs): `?multi_file_format=zip` を付け、ZIP を `--output` で保存する（Doc / Sheet は必須、それ以外の複数ファイルの Artifact でも ZIP で返る）。
+
 ```bash
-curl --fail-with-body -sS \
-  "https://api.anthropic.com/v1/compliance/apps/code/artifacts/$ARTIFACT_ID/content" \
+curl --fail-with-body -sS --output artifact.zip \
+  "https://api.anthropic.com/v1/compliance/apps/code/artifacts/${ARTIFACT_ID}/content?multi_file_format=zip" \
   --header "anthropic-version: 2026-10-21" \
   --header "x-api-key: $ANTHROPIC_COMPLIANCE_ACCESS_KEY"
 ```
