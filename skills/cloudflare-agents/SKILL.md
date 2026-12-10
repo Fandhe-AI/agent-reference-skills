@@ -1,11 +1,11 @@
 ---
 name: cloudflare-agents
 description: >
-  Cloudflare Agents SDK (agents パッケージ、Durable Objects 上のエージェント) の
-  リファレンス。Agent class、harness (Pi / Think / OpenCode / Claude Code / Codex)、state / setState、this.sql、schedule、@callable RPC、routeAgentRequest、
-  useAgent / AgentClient、AIChatAgent、human-in-the-loop、McpAgent (リモート MCP サーバー公開)、
+  Cloudflare Agents SDK (agents パッケージ、Durable Objects 上) の
+  参照。Agent class、harness (Pi / Think / OpenCode / Claude Code / Codex)、Sessions / Context、state / setState、this.sql、schedule、@callable RPC、routeAgentRequest、
+  useAgent / AgentClient、AIChatAgent、human-in-the-loop、McpAgent (リモート MCP サーバー)、
   MCPClientManager、browser / code execution tools。
-  openai-agents・anthropic-agent-sdk とは別、MCP 仕様は mcp-spec。
+  openai-agents・anthropic-agent-sdk とは別。MCP 仕様は mcp-spec。
 user-invocable: false
 ---
 
@@ -15,8 +15,9 @@ Cloudflare Agents SDK（npm `agents`）を扱う。Durable Objects 上で動く�
 
 ## 対象バージョン
 
-- agents 0.33.0（Pi 1.5 対応）、@cloudflare/ai-chat 0.12.2
-- 出典: developers.cloudflare.com（公式 Markdown twin）。docs にタグが無いため、`cloudflare/cloudflare-docs` の production SHA `34d908abc615fdf22eeb386b171b9657b9abcf38` と取得日 2026-11-14 で pin（0.32.0 時点は `d0995b9` / 2026-11-03）
+- agents 0.35.1、@cloudflare/ai-chat 0.12.5、@cloudflare/think 0.25.1
+- 出典: developers.cloudflare.com（公式 Markdown twin）。docs にタグが無いため、`cloudflare/cloudflare-docs` の production SHA `9849621`、取得日 2026-12-09 で pin（旧 pin は `34d908a` / 2026-11-14、初回 `d0995b9` / 2026-11-03）
+- 未追従: `references/harnesses/{build-your-own,codex,exo,nanocode,self-modifying}.md` と `references/concepts/harness.md` は旧 pin `34d908a`（2026-11-14）のまま。`references/harnesses/overview.md` の `@cf/zai-org/glm-5.3-flash` は公式の現行ページに該当コードが無く未確認（`nanocode.md` の `glm-5.3` は現行の公式と一致）。`references/runtime/sessions.md`、`references/harnesses/pi.md` 等は 0.35.1 時点の再照合を行っていない（旧版 0.31.0 / 0.32.0 への言及は履歴として原文どおり）
 
 ## 他スキルとの使い分け
 
@@ -91,12 +92,13 @@ skills/cloudflare-agents/
       agent-skills.md
       agentic-patterns.md
       calling-llms.md
-      conversation-state-and-memory.md
+      context.md
       getting-started.md
       harness.md
       human-in-the-loop.md
       limits.md
       long-running-agents.md
+      sessions.md
       tools.md
       what-are-agents.md
       workflows.md
@@ -231,7 +233,7 @@ skills/cloudflare-agents/
 | エージェントの定義・4 要素・クイックスタートを知りたい | concepts | [references/concepts/README.md](references/concepts/README.md) |
 | agentic patterns・long-running agents・human-in-the-loop・Workflows の考え方を知りたい | concepts | [references/concepts/README.md](references/concepts/README.md) |
 | 同時実行・ストレージ・計算時間の制限を確認したい | concepts | [references/concepts/README.md](references/concepts/README.md) |
-| 会話メモリ（Session memory API・compaction）を理解したい | concepts | [references/concepts/README.md](references/concepts/README.md) |
+| 会話 transcript（Sessions・branches・compaction）と model context（system prompt / tools / skills / memory・prompt caching）を理解したい | concepts | [references/concepts/README.md](references/concepts/README.md) |
 | browser ツール・Browser Run・Live View を使いたい | tools | [references/tools/README.md](references/tools/README.md) |
 | Code Mode（codemode・connectors・durable runtime）を使いたい | tools | [references/tools/README.md](references/tools/README.md) |
 | web fetch / web search / sandbox / filesystem / AI Search ツールを使いたい | tools | [references/tools/README.md](references/tools/README.md) |
