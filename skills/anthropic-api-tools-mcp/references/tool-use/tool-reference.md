@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-reference / last verified: 2026-11-14 -->
+<!-- source: https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-reference / last verified: 2026-12-10 -->
 
 # Tool reference
 
@@ -25,6 +25,7 @@ Directory of Anthropic-provided tools (`type` strings, execution location, statu
 | Text editor tool | `text_editor_20250728` / `text_editor_20250124` | Client | GA |
 | Computer use tool | `computer_toolset_20260801` / `computer_20251124` / `computer_20250124` | Client | None (toolset) / `computer-use-2025-11-24` / `computer-use-2025-01-24` |
 | Browser use tool | `browser_toolset_20260801` | Client | None |
+| Wait tool (async tools) | `wait_20261101` | Client | None |
 
 | Property | Purpose | Available on |
 | --- | --- | --- |
@@ -48,7 +49,8 @@ Directory of Anthropic-provided tools (`type` strings, execution location, statu
 - Model support varies per tool and tool version; see each tool's page. To check programmatically whether a model accepts web search or code execution, use the Models API (https://platform.claude.com/docs/en/models/overview#using-the-models-api).
 - `allowed_callers` omitting `"direct"` guides Claude to call the tool only from code execution; `"code_execution_20260120"` and `"code_execution_20260521"` are interchangeable in this field, and response `caller` fields always tag `code_execution_20260120` regardless.
 - `defer_loading: true` tools are stripped before the cache key is computed, so adding deferred tools never invalidates an existing prompt cache; discovered tools expand inline as `tool_reference` blocks in the conversation body, not in the prefix.
-- Source: https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-reference (fetched 2026-11-14)
+- The wait tool is part of async tools (see async-tools.md and make-tool-calls-async.md): `{"type": "wait_20261101", "name": "wait", "max_wait_seconds": 600}`; its page lists the supported models.
+- Source: https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-reference (fetched 2026-11-14; wait tool row added 2026-12-10)
 
 ## Related
 
@@ -56,3 +58,4 @@ Directory of Anthropic-provided tools (`type` strings, execution location, statu
 - [strict-tool-use](./strict-tool-use.md)
 - [tool-search-tool](./tool-search-tool.md)
 - [programmatic-tool-calling](./programmatic-tool-calling.md)
+- [make-tool-calls-async](./make-tool-calls-async.md)

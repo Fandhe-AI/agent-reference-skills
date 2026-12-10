@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/api/skills/versions/retrieve / last verified: 2026-11-14 -->
+<!-- source: https://platform.claude.com/docs/en/api/skills/versions/retrieve / last verified: 2026-12-10 -->
 
 # Get Skill Version
 
@@ -36,7 +36,10 @@ SkillVersion object: `type` (`"skill_version"`), `id` (addresses the version in 
 - `GET /v1/skills/{skill_id}/versions/latest` resolves the newest version in one call.
 - IDs captured under the beta with the `skill_version_` prefix are accepted as input. Requests carrying the `skills-2025-10-02` beta header address versions by their Unix epoch timestamp instead (e.g. `"1759178010641129"`).
 - Adapted from the official docs: the example authenticates with `X-Api-Key: $ANTHROPIC_API_KEY` instead of the official `Authorization: Bearer $ANTHROPIC_API_KEY` header.
-- Source: https://platform.claude.com/docs/en/api/skills/versions/retrieve (fetched 2026-11-14)
+- Errors: any method can also return the general HTTP errors. Each code below is the value of `error.details.error_code` in the response body:
+  - `claude_code_key_creator_not_member` (HTTP 400): The API key belongs to the Claude Code workspace, and the user who created it is no longer a member of the organization or of that workspace.
+  - `organization_on_hold` (HTTP 400): Anthropic has disabled the organization for trust and safety reasons. An organization disabled for any other reason, such as billing, does not get this code. `appeal_url`, when present, is where the organization can appeal.
+- Source: https://platform.claude.com/docs/en/api/skills/versions/retrieve (fetched 2026-11-14; Errors section added 2026-12-10)
 - This is the Claude API Skills API (management of SKILL.md packages), distinct from this repository's own skills concept and from Claude Code Skills.
 
 ## Related

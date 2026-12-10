@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/api/skills/versions/create / last verified: 2026-11-14 -->
+<!-- source: https://platform.claude.com/docs/en/api/skills/versions/create / last verified: 2026-12-10 -->
 
 # Create Skill Version
 
@@ -47,7 +47,13 @@ SkillVersion object (no `directory` field):
 - A new version is a complete snapshot, not a delta: upload the Skill's full file set each time. Files you omit are not carried over, and the `name` in the new version's `SKILL.md` must match the Skill's existing name.
 - Under the beta header `skills-2025-10-02` the version object also has `directory` and `version` (a Unix epoch string such as `"1759178010641129"`), and files must sit inside a top-level directory matching the Skill `name`. In GA the version identifier is the `id` (`skver_...`).
 - Adapted from the official docs: the example authenticates with `X-Api-Key: $ANTHROPIC_API_KEY` instead of the official `Authorization: Bearer $ANTHROPIC_API_KEY` header.
-- Source: https://platform.claude.com/docs/en/api/skills/versions/create (fetched 2026-11-14)
+- Errors: any method can also return the general HTTP errors. Each code below is the value of `error.details.error_code` in the response body:
+  - `claude_code_key_creator_not_member` (HTTP 400): The API key belongs to the Claude Code workspace, and the user who created it is no longer a member of the organization or of that workspace.
+  - `cmek_key_disabled` (HTTP 400): The workspace's customer-managed encryption key is disabled or revoked. Re-enable the key, then retry.
+  - `cmek_key_network_blocked` (HTTP 400): The key management service's network access controls blocked the request to the workspace's customer-managed encryption key. The key itself may be healthy.
+  - `organization_on_hold` (HTTP 400): Anthropic has disabled the organization for trust and safety reasons. An organization disabled for any other reason, such as billing, does not get this code. `appeal_url`, when present, is where the organization can appeal.
+  - `cmek_context_unavailable` (HTTP 503): The workspace's encryption settings could not be read, so the request was refused. Retry in a few minutes.
+- Source: https://platform.claude.com/docs/en/api/skills/versions/create (fetched 2026-11-14; Errors section added 2026-12-10)
 - This is the Claude API Skills API (management of SKILL.md packages), distinct from this repository's own skills concept and from Claude Code Skills.
 
 ## Related
