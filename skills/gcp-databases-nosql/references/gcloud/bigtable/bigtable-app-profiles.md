@@ -6,9 +6,11 @@ source: https://docs.cloud.google.com/sdk/gcloud/reference/bigtable/app-profiles
 
 ## Signature / Usage
 
-GA commands show the full `gcloud help` text; alpha and beta commands show NAME and SYNOPSIS (use `gcloud alpha|beta <command> --help` for the rest).
+GA commands show the full `gcloud help` text; alpha and beta commands show NAME and SYNOPSIS, plus EXAMPLES for commands that have no GA version, shown under one track only (the beta command when it exists, otherwise the alpha command; use `gcloud alpha|beta <command> --help` for the rest).
 
 ### gcloud bigtable app-profiles create
+
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`INSTANCE_ID`, `ROUTE_TO_ID`), also in its description; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -30,37 +32,43 @@ EXAMPLES
     To create an app profile with a multi-cluster routing policy, run:
 
         $ gcloud bigtable app-profiles create my-app-profile-id \
-            --instance=my-instance-id --route-any
+            --instance=INSTANCE_ID --route-any \
+            --project=PROJECT_ID
 
     To create an app profile with a single-cluster routing policy which routes
-    all requests to my-cluster-id, run:
+    all requests to ROUTE_TO_ID, run:
 
         $ gcloud bigtable app-profiles create \
-            my-single-cluster-app-profile --instance=my-instance-id \
-            --route-to=my-cluster-id
+            my-single-cluster-app-profile --instance=INSTANCE_ID \
+            --route-to=ROUTE_TO_ID \
+            --project=PROJECT_ID
 
     To create an app profile with a friendly description, run:
 
         $ gcloud bigtable app-profiles create my-app-profile-id \
-            --instance=my-instance-id --route-any \
-            --description="Routes requests for my use case"
+            --instance=INSTANCE_ID --route-any \
+            --description="Routes requests for my use case" \
+            --project=PROJECT_ID
 
     To create an app profile with a request priority of PRIORITY_MEDIUM, run:
 
         $ gcloud bigtable app-profiles create my-app-profile-id \
-            --instance=my-instance-id --route-any --priority=PRIORITY_MEDIUM
+            --instance=INSTANCE_ID --route-any --priority=PRIORITY_MEDIUM \
+            --project=PROJECT_ID
 
     To create an app profile with row-affinity routing enabled, run:
 
         $ gcloud bigtable app-profiles create my-app-profile-id \
-            --instance=my-instance-id --route-any --row-affinity
+            --instance=INSTANCE_ID --route-any --row-affinity \
+            --project=PROJECT_ID
 
     To create an app profile with Data Boost enabled which bills usage to the
     host project, run:
 
         $ gcloud bigtable app-profiles create my-app-profile-id \
-            --instance=my-instance-id --data-boost \
-            --data-boost-compute-billing-owner=HOST_PAYS
+            --instance=INSTANCE_ID --data-boost \
+            --data-boost-compute-billing-owner=HOST_PAYS \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      App profile resource - The app profile to create. The arguments in this
@@ -200,13 +208,16 @@ Adapted (not in the official docs): runnable form of the example(s) above: the c
 
 ```bash
 gcloud bigtable app-profiles create my-app-profile-id \
-    --instance=my-instance-id \
-    --route-to=my-cluster-id \
+    --instance=INSTANCE_ID \
+    --route-to=ROUTE_TO_ID \
     --data-boost \
-    --data-boost-compute-billing-owner=HOST_PAYS
+    --data-boost-compute-billing-owner=HOST_PAYS \
+    --project=PROJECT_ID
 ```
 
 ### gcloud bigtable app-profiles delete
+
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`APP_PROFILE_ID`, `INSTANCE_ID`); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -222,8 +233,9 @@ DESCRIPTION
 EXAMPLES
     To delete an app profile, run:
 
-        $ gcloud bigtable app-profiles delete my-app-profile-id \
-            --instance=my-instance-id
+        $ gcloud bigtable app-profiles delete APP_PROFILE_ID \
+            --instance=INSTANCE_ID \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      App profile resource - The app profile to delete. The arguments in this
@@ -279,6 +291,8 @@ NOTES
 
 ### gcloud bigtable app-profiles describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`APP_PROFILE_ID`, `INSTANCE_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud bigtable app-profiles describe - describe an existing Bigtable app
@@ -294,8 +308,9 @@ DESCRIPTION
 EXAMPLES
     To view an app profile's description, run:
 
-        $ gcloud bigtable app-profiles describe my-app-profile-id \
-            --instance=my-instance-id
+        $ gcloud bigtable app-profiles describe APP_PROFILE_ID \
+            --instance=INSTANCE_ID \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      App profile resource - The app profile to describe. The arguments in this
@@ -433,6 +448,8 @@ NOTES
 
 ### gcloud bigtable app-profiles update
 
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`APP_PROFILE_ID`, `INSTANCE_ID`, `ROUTE_TO_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud bigtable app-profiles update - update a Bigtable app profile
@@ -453,37 +470,43 @@ DESCRIPTION
 EXAMPLES
     To update an app profile to use a multi-cluster routing policy, run:
 
-        $ gcloud bigtable app-profiles update my-app-profile-id \
-            --instance=my-instance-id --route-any
+        $ gcloud bigtable app-profiles update APP_PROFILE_ID \
+            --instance=INSTANCE_ID --route-any \
+            --project=PROJECT_ID
 
     To update an app profile to use a single-cluster routing policy that routes
-    all requests to my-cluster-id and allows transactional writes, run:
+    all requests to ROUTE_TO_ID and allows transactional writes, run:
 
-        $ gcloud bigtable app-profiles update my-app-profile-id \
-            --instance=my-instance-id --route-to=my-cluster-id \
-            --transactional-writes
+        $ gcloud bigtable app-profiles update APP_PROFILE_ID \
+            --instance=INSTANCE_ID --route-to=ROUTE_TO_ID \
+            --transactional-writes \
+            --project=PROJECT_ID
 
     To update the description for an app profile, run:
 
-        $ gcloud bigtable app-profiles update my-app-profile-id \
-            --instance=my-instance-id --description="New description"
+        $ gcloud bigtable app-profiles update APP_PROFILE_ID \
+            --instance=INSTANCE_ID --description="New description" \
+            --project=PROJECT_ID
 
     To update the request priority for an app profile to PRIORITY_LOW, run:
 
-        $ gcloud bigtable app-profiles update my-app-profile-id \
-            --instance=my-instance-id --priority=PRIORITY_LOW
+        $ gcloud bigtable app-profiles update APP_PROFILE_ID \
+            --instance=INSTANCE_ID --priority=PRIORITY_LOW \
+            --project=PROJECT_ID
 
     To update an app profile to enable row-affinity routing, run:
 
-        $ gcloud bigtable app-profiles update my-app-profile-id \
-            --instance=my-instance-id --route-any --row-affinity
+        $ gcloud bigtable app-profiles update APP_PROFILE_ID \
+            --instance=INSTANCE_ID --route-any --row-affinity \
+            --project=PROJECT_ID
 
     To update an app profile to enable Data Boost which bills usage to the host
     project, run:
 
-        $ gcloud bigtable app-profiles update my-app-profile-id \
-            --instance=my-instance-id --data-boost \
-            --data-boost-compute-billing-owner=HOST_PAYS
+        $ gcloud bigtable app-profiles update APP_PROFILE_ID \
+            --instance=INSTANCE_ID --data-boost \
+            --data-boost-compute-billing-owner=HOST_PAYS \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      App profile resource - The app profile to update. The arguments in this
@@ -696,6 +719,8 @@ SYNOPSIS
 
 ### gcloud alpha bigtable app-profiles config export
 
+Adapted (not in the official docs): in this help text, the `export` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud alpha bigtable app-profiles config export - export the configuration
@@ -705,6 +730,30 @@ SYNOPSIS
     gcloud alpha bigtable app-profiles config export
         ([APP_PROFILE : --instance=INSTANCE] --all) [--path=PATH; default="-"]
         [--resource-format=RESOURCE_FORMAT] [GCLOUD_WIDE_FLAG ...]
+
+EXAMPLES
+    To export the configuration for an app profile, run:
+
+        $ gcloud alpha bigtable app-profiles config export my-app-profile \
+            --project=PROJECT_ID
+
+    To export the configuration for an app profile to a file, run:
+
+        $ gcloud alpha bigtable app-profiles config export my-app-profile \
+            --path=/path/to/dir/ \
+            --project=PROJECT_ID
+
+    To export the configuration for an app profile in Terraform HCL format,
+    run:
+
+        $ gcloud alpha bigtable app-profiles config export my-app-profile \
+            --resource-format=terraform \
+            --project=PROJECT_ID
+
+    To export the configurations for all app profiles within a project, run:
+
+        $ gcloud alpha bigtable app-profiles config export --all \
+            --project=PROJECT_ID
 ```
 
 ### gcloud alpha bigtable app-profiles create
@@ -779,12 +828,64 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud bigtable app-profiles create` | `APP_PROFILE` | POSITIONAL ARGUMENTS | ID of the app profile or fully qualified identifier for the app profile. |
+| `gcloud bigtable app-profiles create` | `--instance=INSTANCE` | POSITIONAL ARGUMENTS | Bigtable instance for the app profile. |
+| `gcloud bigtable app-profiles create` | `--route-any` | REQUIRED FLAGS | Use Multi Cluster Routing policy. |
+| `gcloud bigtable app-profiles create` | `--restrict-to=[RESTRICT_TO,...]` | REQUIRED FLAGS | Cluster IDs to route to using the Multi Cluster Routing Policy. |
+| `gcloud bigtable app-profiles create` | `--row-affinity` | REQUIRED FLAGS | Use row-affinity routing for this app profile. |
+| `gcloud bigtable app-profiles create` | `--route-to=ROUTE_TO` | REQUIRED FLAGS | Cluster ID to route to using Single Cluster Routing policy. |
+| `gcloud bigtable app-profiles create` | `--transactional-writes` | REQUIRED FLAGS | Allow transactional writes with a Single Cluster Routing policy. |
+| `gcloud bigtable app-profiles create` | `--description=DESCRIPTION` | OPTIONAL FLAGS | Friendly name of the app profile. |
+| `gcloud bigtable app-profiles create` | `--force` | OPTIONAL FLAGS | Ignore warnings and force create. |
+| `gcloud bigtable app-profiles create` | `--data-boost` | OPTIONAL FLAGS | Use Data Boost serverless compute option, rather than standard provisioned node compute. |
+| `gcloud bigtable app-profiles create` | `--data-boost-compute-billing-owner=DATA_BOOST_COMPUTE_BILLING_OWNER` | OPTIONAL FLAGS | Specify the Data Boost compute billing owner, required if --data-boost is passed. |
+| `gcloud bigtable app-profiles create` | `--priority=PRIORITY` | OPTIONAL FLAGS | Specify the request priority under standard provisioned node compute capabilities. |
+| `gcloud bigtable app-profiles create` | `--standard` | OPTIONAL FLAGS | Use standard provisioned node compute option, rather than Data Boost compute option. |
+| `gcloud bigtable app-profiles delete` | `APP_PROFILE` | POSITIONAL ARGUMENTS | ID of the app profile or fully qualified identifier for the app profile. |
+| `gcloud bigtable app-profiles delete` | `--instance=INSTANCE` | POSITIONAL ARGUMENTS | Bigtable instance for the app profile. |
+| `gcloud bigtable app-profiles delete` | `--force` | FLAGS | Ignore warnings and force delete. |
+| `gcloud bigtable app-profiles describe` | `APP_PROFILE` | POSITIONAL ARGUMENTS | ID of the app profile or fully qualified identifier for the app profile. |
+| `gcloud bigtable app-profiles describe` | `--instance=INSTANCE` | POSITIONAL ARGUMENTS | Bigtable instance for the app profile. |
+| `gcloud bigtable app-profiles list` | `--instance=INSTANCE` | REQUIRED FLAGS | ID of the instance or fully qualified identifier for the instance. |
+| `gcloud bigtable app-profiles list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud bigtable app-profiles list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud bigtable app-profiles list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud bigtable app-profiles list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud bigtable app-profiles list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud bigtable app-profiles update` | `APP_PROFILE` | POSITIONAL ARGUMENTS | ID of the app profile or fully qualified identifier for the app profile. |
+| `gcloud bigtable app-profiles update` | `--instance=INSTANCE` | POSITIONAL ARGUMENTS | Bigtable instance for the app profile. |
+| `gcloud bigtable app-profiles update` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud bigtable app-profiles update` | `--description=DESCRIPTION` | FLAGS | Friendly name of the app profile. |
+| `gcloud bigtable app-profiles update` | `--force` | FLAGS | Ignore warnings and force update. |
+| `gcloud bigtable app-profiles update` | `--data-boost` | FLAGS | Use Data Boost serverless compute option, rather than standard provisioned node compute. |
+| `gcloud bigtable app-profiles update` | `--data-boost-compute-billing-owner=DATA_BOOST_COMPUTE_BILLING_OWNER` | FLAGS | Specify the Data Boost compute billing owner, required if --data-boost is passed. |
+| `gcloud bigtable app-profiles update` | `--priority=PRIORITY` | FLAGS | Specify the request priority under standard provisioned node compute capabilities. |
+| `gcloud bigtable app-profiles update` | `--standard` | FLAGS | Use standard provisioned node compute option, rather than Data Boost compute option. |
+| `gcloud bigtable app-profiles update` | `--route-any` | FLAGS | Use Multi Cluster Routing policy. |
+| `gcloud bigtable app-profiles update` | `--restrict-to=[RESTRICT_TO,...]` | FLAGS | Cluster IDs to route to using the Multi Cluster Routing Policy. |
+| `gcloud bigtable app-profiles update` | `--row-affinity` | FLAGS | Use row-affinity routing for this app profile. |
+| `gcloud bigtable app-profiles update` | `--route-to=ROUTE_TO` | FLAGS | Cluster ID to route to using Single Cluster Routing policy. |
+| `gcloud bigtable app-profiles update` | `--transactional-writes` | FLAGS | Allow transactional writes with a Single Cluster Routing policy. |
+| `gcloud alpha bigtable app-profiles config export` | `APP_PROFILE` | POSITIONAL ARGUMENTS | ID of the app-profile or fully qualified identifier for the app-profile. |
+| `gcloud alpha bigtable app-profiles config export` | `--instance=INSTANCE` | POSITIONAL ARGUMENTS | Name of the Bigtable instance. |
+| `gcloud alpha bigtable app-profiles config export` | `--all` | POSITIONAL ARGUMENTS | Retrieve all resources within the project. |
+| `gcloud alpha bigtable app-profiles config export` | `--path=PATH` | FLAGS | Path of the directory or file to output configuration(s). Default: "-". |
+| `gcloud alpha bigtable app-profiles config export` | `--resource-format=RESOURCE_FORMAT` | FLAGS | Format of the configuration to export. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `export` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`APP_PROFILE_ID`, `INSTANCE_ID`, `ROUTE_TO_ID`), also in their descriptions.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Corrected from the official docs (runnable form only; the help text above is verbatim): the Data Boost example has no routing flag, but the SYNOPSIS requires exactly one of `--route-any` and `--route-to` (gcloud 593.0.0: "Exactly one of ... must be specified"); a Data Boost app profile uses a single-cluster routing policy (https://docs.cloud.google.com/bigtable/docs/data-boost-overview), so the runnable form adds `--route-to=my-cluster-id`.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the Data Boost example has no routing flag, but the SYNOPSIS requires exactly one of `--route-any` and `--route-to` (gcloud 593.0.0: "Exactly one of ... must be specified"); a Data Boost app profile uses a single-cluster routing policy (https://docs.cloud.google.com/bigtable/docs/data-boost-overview), so the runnable form adds `--route-to=my-cluster-id`.
+- The EXAMPLES of alpha / beta commands that have no GA version (under the beta command when it exists, otherwise under the alpha command) are verbatim from `gcloud alpha|beta <command> --help` of Google Cloud CLI 593.0.0 (retrieved 2026-12-01), except the examples marked Adapted (see the Corrected lines above).
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14): the NAME and SYNOPSIS of every command and the full help text of GA commands; the EXAMPLES of alpha / beta commands that have no GA version come from their `--help` (see the EXAMPLES line). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/bigtable/app-profiles (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
