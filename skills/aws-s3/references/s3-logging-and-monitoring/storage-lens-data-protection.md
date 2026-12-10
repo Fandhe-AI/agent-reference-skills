@@ -167,7 +167,7 @@ After you have a per-bucket replication rule count, you can optionally create ad
 
 ### Identify percentage of Object Lock bytes
 
-With S3 Object Lock, you can store objects by using a *write-once-read-many (WORM)* model. You can use Object Lock to help prevent objects from being deleted or overwritten for a fixed amount of time or indefinitely. You can enable Object Lock when you create a bucket or on an existing bucket, and S3 Versioning must also be enabled. However, you can edit the retention period for individual object versions or apply legal holds for buckets that have Object Lock enabled. For more information, see [Locking objects with Object Lock](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html).
+With S3 Object Lock, you can store objects by using a *write-once-read-many (WORM)* model. You can use Object Lock to help prevent objects from being deleted or overwritten for a fixed amount of time or indefinitely. You can enable Object Lock when you create a bucket or for an existing S3 bucket and also enable S3 Versioning. However, you can edit the retention period for individual object versions or apply legal holds for buckets that have Object Lock enabled. For more information, see [Locking objects with Object Lock](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html).
 
 You can use Object Lock metrics in S3 Storage Lens to see the **% Object Lock bytes** metric for your account or organization. You can use this information to identify buckets in your account or organization that aren't following your data-protection best practices.
 
@@ -199,14 +199,15 @@ You can use Object Lock metrics in S3 Storage Lens to see the **% Object Lock by
 Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock-configure.html
 
 ```bash
-aws s3api put-object-lock-configuration --bucket amzn-s3-demo-bucket1 --object-lock-configuration='{ "ObjectLockEnabled": "Enabled", "Rule": { "DefaultRetention": { "Mode": "COMPLIANCE", "Days": 50 }}}'
+aws s3api put-object-lock-configuration --bucket {{{{amzn-s3-demo-bucket1}}}} --object-lock-configuration={{'{ "ObjectLockEnabled": "Enabled", "Rule": { "DefaultRetention": { "Mode": "COMPLIANCE", "Days": 50 }}}'}}
 ```
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-lens-data-protection.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-lens-data-protection.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock-configure.html (retrieved 2026-12-02): the source page has no code, so the Object Lock default-retention command is borrowed.
-- Corrected from the official docs: the source says you can enable Object Lock only when you create a bucket. The Object Lock guide (https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock-configure.html, section on enabling Object Lock on an existing S3 bucket) states that you can enable it on an existing bucket too, so the body text is changed accordingly (S3 Versioning is still required).
+- Corrected from the official docs: the source says "only when you create a bucket"; https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock-configure.html (retrieved 2026-12-02) shows that "You can enable Object Lock for an existing S3 bucket" (section "Enable Object Lock on an existing S3 bucket").
+- The borrowed command keeps the donor page's user input placeholders (`{{...}}`, and `{{{{...}}}}` where the value sits inside another placeholder) verbatim.
 
 ## Related
 

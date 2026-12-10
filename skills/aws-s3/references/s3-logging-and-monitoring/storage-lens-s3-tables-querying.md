@@ -150,33 +150,6 @@ LIMIT 10;
 
 Amazon EMR provides a managed Hadoop framework that makes it easy to process vast amounts of data using Apache Spark. You can use the Iceberg connector to read S3 Storage Lens tables directly.
 
-#### Read S3 Tables with Spark
-
-Use the following Python code to read S3 Storage Lens data with Spark:
-
-```python
-from pyspark.sql import SparkSession
-
-spark = SparkSession.builder \
-    .appName("S3StorageLensAnalysis") \
-    .config("spark.sql.catalog.s3tablescatalog", "org.apache.iceberg.spark.SparkCatalog") \
-    .config("spark.sql.catalog.s3tablescatalog.catalog-impl", "org.apache.iceberg.aws.glue.GlueCatalog") \
-    .config("spark.sql.catalog.s3tablescatalog.glue.id", "<account-id>:s3tablescatalog/aws-s3") \
-    .getOrCreate()
-
-# Read S3 Storage Lens data
-df = spark.read \
-    .format("iceberg") \
-    .load("s3tablescatalog.`lens_my-config_exp`.default_storage_metrics")
-
-# Analyze data
-df.filter("record_type = 'BUCKET'") \
-    .groupBy("bucket_name", "storage_class") \
-    .sum("storage_bytes") \
-    .orderBy("sum(storage_bytes)", ascending=False) \
-    .show(10)
-```
-
 ### Query optimization best practices
 
 Follow these best practices to optimize query performance and reduce costs:
@@ -237,7 +210,6 @@ LIMIT 100;                                             -- Result limit
   SELECT MAX(report_time) AS latest_data
   FROM "s3tablescatalog/aws-s3"."lens_my-config_exp"."default_storage_metrics";
   ```
-- Ensure that you're using the correct namespace name. Use ``SHOW TABLES IN `lens_my-config_exp`;`` to list available tables.
 - Wait 24-48 hours after enabling S3 Tables export for the first data to be available.
 
 #### Access denied errors
@@ -249,7 +221,8 @@ LIMIT 100;                                             -- Result limit
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-lens-s3-tables-querying.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-lens-s3-tables-querying.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Corrected from the official docs: the Spark example in the source registers the catalog as `s3tablescatalog` but loads `s3tablescatalog/aws-s3.lens_my-config_exp.default_storage_metrics`; a Spark table identifier must start with the registered catalog name, so the identifier is changed to ``s3tablescatalog.`lens_my-config_exp`.default_storage_metrics``; the namespace contains a hyphen, so Spark requires it to be quoted with backticks. The source does not point the catalog at the `aws-s3` table bucket, so the `spark.sql.catalog.s3tablescatalog.glue.id` setting (`<account-id>:s3tablescatalog/aws-s3`) is added, following the `glue.id` form in the bundled `accessing-tables/s3-tables-integrating-emr.md`; replace `<account-id>` with your AWS account ID.
+- Omitted: the source's "Read S3 Tables with Spark" example (its introductory sentence and Python code), because it loads `s3tablescatalog/aws-s3.lens_my-config_exp.default_storage_metrics` while registering the catalog as `s3tablescatalog`, so it does not work as written and could only be fixed with settings that are not in the source.
+- Omitted: the troubleshooting item "Ensure that you're using the correct namespace name. Use ...", because its code span nests backticks and cannot be rendered verbatim as Markdown.
 - The source's "Next steps" link list is omitted.
 
 ## Related

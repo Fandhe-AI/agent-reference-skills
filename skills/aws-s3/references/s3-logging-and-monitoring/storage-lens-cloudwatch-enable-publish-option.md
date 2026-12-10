@@ -106,6 +106,8 @@ When you update an S3 Storage Lens dashboard, you can't change the dashboard nam
 
 The following AWS CLI example enables the CloudWatch publishing option by using a S3 Storage Lens organization-level advanced metrics and recommendations configuration. To use this example, replace the `{{user input placeholders}}` with your own information.
 
+Adapted (not in the official docs): removed the `Buckets` entry of `Exclude` from this organization-level (`AwsOrg`) example.
+
 ```JSON
 aws s3control put-storage-lens-configuration --account-id={{555555555555}} --config-id={{your-configuration-id}} --region={{us-east-1}} --storage-lens-configuration=file://./config.json
 
@@ -187,7 +189,7 @@ To enable the CloudWatch publishing option by using the Amazon S3 REST API, you 
 - Dropped languages: Java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - The source marks user input placeholders with `{{...}}` (and `{{{{...}}}}` where the value sits inside another placeholder); they are kept verbatim.
 - Adapted (not in the official docs): the source says "Home Region **"; changed to "Home Region**" to remove the space inside the emphasis markers.
-- Corrected from the official docs: the source's organization-level (`AwsOrg`) example also sets `Exclude.Buckets`. The same guide (https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage_lens_creating_dashboard.html, retrieved 2026-12-02; see `storage-lens-creating-dashboard.md` in this skill) states that an organization-level configuration can be filtered by Region only, so the `Buckets` entry is removed from the example.
+- Adapted (not in the official docs): the source's organization-level (`AwsOrg`) example also sets `Exclude.Buckets`; the same page states "When you create an organization-level configuration that includes all accounts, you can include or exclude only Regions, not buckets.", so the `Buckets` entry is removed from the example.
 - The source's closing "Next steps" paragraph and its link list are omitted.
 - Caution: `put-storage-lens-configuration` submits the whole configuration for the given `--config-id`. The S3 Tables variant page of this skill (https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens-disabling.html, retrieved 2026-12-02) states that the operation "replaces the entire configuration" and says to include the dashboard's existing settings, such as its scope, advanced tier categories, CloudWatch publishing, and export destination. Do the same before you run the example against an existing dashboard.
 
