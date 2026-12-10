@@ -1,12 +1,11 @@
 ---
 name: kubb
 description: >
-  Kubb (OpenAPI / Swagger コードジェネレーター) リファレンス。
-  kubb.config.ts、TypeScript 型・TanStack Query フック・Zod・Faker・MSW モック生成プラグイン、
-  Fetch / Axios / SWR / React Query クライアント、plugin-client (自前クライアント)。
-  CLI 9 コマンド (kubb remove 含む)、拡張レジストリ (kubb add)、openapi-import (*.openapi.yaml)、Kubb Studio、Kit (kubb/kit)、
-  parser-ts / parser-md、adapter-oas、diagnostics、プラグインベース、モノレポ対応。
-  TanStack Query 本体の API は tanstack-query スキル。
+  Kubb v5 (OpenAPI / Swagger コードジェネレーター, kubb 5.40) リファレンス。
+  kubb.config.ts、TypeScript 型・TanStack Query フック・Zod・Faker・MSW 生成プラグイン、
+  Fetch / Axios / SWR / React Query クライアント、plugin-client。CLI (search / self-update / remove 含む)、
+  kubb add レジストリ、openapi-import、Kubb Studio、Kit (kubb/kit)、parser-ts / parser-md、
+  adapter-oas、diagnostics、モノレポ対応。TanStack Query 本体は tanstack-query スキル。
 user-invocable: false
 ---
 
@@ -15,7 +14,7 @@ user-invocable: false
 Kubb（kubb.dev）の `/docs/5.x` と `/extensions/kubb-labs/*` のドキュメントを網羅したスキル。
 ユーザーのタスクに応じて適切な README.md を読み、そこから個別ファイルへ辿ること。
 
-対象 Kubb v5 stable — kubb / @kubb/core / adapter-oas / parser-ts / parser-md / plugin-barrel / unplugin-kubb / @kubb/mcp 5.20.0（kubb-labs/kubb タグ `kubb@5.20.0`、commit `b11fbf7`）。プラグインは kubb-labs/plugins からパッケージ単位で pin（plugin-ts 5.5.1、client 6.0.1、fetch 6.0.1、axios 6.0.1、zod 5.9.1、faker 5.4.1、msw 6.2.1、react-query 5.10.1、vue-query 5.10.1、swr 5.9.1、mcp 5.5.1、cypress 5.3.1、redoc 5.2.2）。取得日 2026-11-14。examples はタグ `@kubb/plugin-client@6.0.1`（commit `8e70d90`）。plugin-solid-query / plugin-svelte-query / plugin-oas は v4 系（4.39.3）のままで v5 リリースなし。
+対象 Kubb v5 stable — kubb / @kubb/core / adapter-oas / parser-ts / parser-md / plugin-barrel / unplugin-kubb 5.40.0（kubb-labs/kubb タグ `kubb@5.40.0`、commit `4b5d881`、npm 公開 2026-12-09、取得日 2026-12-10）。`@kubb/mcp` は 5.31.0 で止まり、`kubb mcp` コマンドと @kubb/mcp パッケージは 5.32.0 で削除（changelog #4895）。`references/` のうち commands / helpers / ai / getting-started / reference / integrations / kit / adapters / parsers / guides は 5.40.0 に追従済み。**未追従**: `plugins/`（`core.md` / `plugin-barrel.md` を含む）・`plugin-guides/`・`examples/`・`samples/`・`scripts/` は旧 pin（5.20.0 / 下記プラグイン版）のまま（Generator → Template 改名、`kubb mcp` 削除、プラグインの新版は未反映）。プラグインは kubb-labs/plugins からパッケージ単位で pin（plugin-ts 5.5.1、client 6.0.1、fetch 6.0.1、axios 6.0.1、zod 5.9.1、faker 5.4.1、msw 6.2.1、react-query 5.10.1、vue-query 5.10.1、swr 5.9.1、mcp 5.5.1、cypress 5.3.1、redoc 5.2.2）。取得日 2026-11-14。examples はタグ `@kubb/plugin-client@6.0.1`（commit `8e70d90`）。plugin-solid-query / plugin-svelte-query / plugin-oas は v4 系（4.39.3）のままで v5 リリースなし。
 
 ## ディレクトリ構成
 
@@ -67,10 +66,11 @@ skills/kubb/
       README.md
       parser-md.md
       parser-ts.md
-    kit/                      # 12 ページ（kubb/kit API 概念別）
+    kit/                      # 14 ページ（kubb/kit API 概念別）
       README.md
       adapters.md
       ast.md
+      context.md
       engine.md
       extension-docs.md
       extensions.md
@@ -81,7 +81,8 @@ skills/kubb/
       plugins.md
       resolvers.md
       storage.md
-    commands/                 # CLI 9 コマンド
+      templates.md
+    commands/                 # CLI 10 コマンド (mcp は削除済みページ)
       README.md
       init.md
       generate.md
@@ -92,6 +93,8 @@ skills/kubb/
       update.md
       list.md
       remove.md
+      search.md
+      self-update.md
     integrations/
       README.md
       overview.md
@@ -107,8 +110,11 @@ skills/kubb/
       diagnostics.md
       kit-api.md
       jsx.md
-      registry.md
+      registry.md       # 5.40 docs では削除
       github-actions.md
+      deprecations.md
+      permissions.md
+      security.md
     helpers/
       README.md
       cli.md
@@ -121,6 +127,9 @@ skills/kubb/
       context7.md
       llmstxt.md
       mcp.md
+      docs.md
+      overview.md
+      studio.md
     examples/
       README.md
       simple.md
@@ -146,6 +155,10 @@ skills/kubb/
       README.md
       architecture.md
       ast.md
+      customize.md
+      migrate-from-hey-api.md
+      migrate-from-openapi-typescript.md
+      migrate-from-orval.md
       barrel-files.md
       concepts-plugins.md
       creating-plugins.md
@@ -193,7 +206,7 @@ skills/kubb/
 |--------|---------|------------|
 | インストール、初期設定、クイックスタート | getting-started | [references/getting-started/README.md](references/getting-started/README.md) |
 | トラブルシューティング、テレメトリー設定 | getting-started | [references/getting-started/README.md](references/getting-started/README.md) |
-| kubb.config.ts のトップレベルオプション・デフォルト値 | reference | [references/reference/README.md](references/reference/README.md)（configuration） |
+| kubb.config.ts のトップレベルオプション・デフォルト値（`security` を含む） | reference | [references/reference/README.md](references/reference/README.md)（configuration） |
 | 複数プラグイン共通のオプション | reference | [references/reference/README.md](references/reference/README.md)（plugin-options） |
 | TypeScript 型・API クライアント（plugin-client 自前クライアント / Fetch / Axios）生成 | plugins | [references/plugins/README.md](references/plugins/README.md) |
 | Zod スキーマ・Faker モック・MSW ハンドラー生成 | plugins | [references/plugins/README.md](references/plugins/README.md) |
@@ -202,16 +215,17 @@ skills/kubb/
 | プラグイン別 how-to（認証・baseURL・interceptors・SSE・transport・エラー処理・シリアライズ・バリデーション） | plugin-guides | [references/plugin-guides/README.md](references/plugin-guides/README.md) |
 | OpenAPI 仕様のパース・アダプター（@kubb/adapter-oas） | adapters | [references/adapters/README.md](references/adapters/README.md) |
 | Kubb の AST から TypeScript / Markdown ソースへの変換（parser-ts / parser-md） | parsers | [references/parsers/README.md](references/parsers/README.md) |
-| Kit API（`kubb/kit`）の概念別リファレンス（plugins / generators / resolvers / hooks / storage） | kit | [references/kit/README.md](references/kit/README.md) |
+| Kit API（`kubb/kit`）の概念別リファレンス（plugins / generators / templates / context / resolvers / hooks / storage） | kit | [references/kit/README.md](references/kit/README.md) |
 | ビルド失敗時の診断メッセージ、JSX 仕様（シリアライズ契約は plugin-guides の fetch- / axios-serialization） | reference | [references/reference/README.md](references/reference/README.md) |
-| CLI 各コマンド（init / generate / validate / mcp / studio / add / update / list / remove） | commands | [references/commands/README.md](references/commands/README.md) |
-| Kubb Studio、CI スナップショット、GitHub Actions / GitLab 連携、`*.openapi.yaml` の import（openapi-import） | integrations | [references/integrations/README.md](references/integrations/README.md) |
+| CLI 各コマンド（init / generate / validate / studio / add / update / list / remove / search / self-update。mcp は 5.32.0 で削除） | commands | [references/commands/README.md](references/commands/README.md) |
+| Kubb Studio、CI build、GitHub Actions / GitLab 連携、`*.openapi.yaml` の import（openapi-import） | integrations | [references/integrations/README.md](references/integrations/README.md) |
 | 拡張レジストリ（`kubb add`）の利用・拡張の登録申請 | reference / guides | [references/reference/README.md](references/reference/README.md)（registry）、[references/guides/README.md](references/guides/README.md)（submit-to-the-registry） |
 | CLI ヘルパー概要、MCP サーバー統合、Vite / webpack / Rollup / esbuild / Rolldown / Rspack / Farm / Nuxt / Astro 統合 | helpers | [references/helpers/README.md](references/helpers/README.md) |
 | Claude Code / Claude Desktop 連携、Context7、llms.txt、AI アシスタントからの MCP サーバー利用 | ai | [references/ai/README.md](references/ai/README.md) |
 | 各プラグインの kubb.config.ts 設定例、カスタムジェネレーター | examples | [references/examples/README.md](references/examples/README.md) |
 | アーキテクチャ、AST・Resolver・Renderer・Printer 概念の理解 | guides | [references/guides/README.md](references/guides/README.md) |
 | カスタムプラグインの作成・公開、Macro・Resolver のカスタマイズ、barrel files、レシピ | guides | [references/guides/README.md](references/guides/README.md) |
-| v4→v5 マイグレーション、ステップバイステップチュートリアル | guides | [references/guides/README.md](references/guides/README.md) |
+| v4→v5 マイグレーション、Orval / Hey API / openapi-typescript からの移行 | guides | [references/guides/README.md](references/guides/README.md) |
+| v6 で削除される v5 API（deprecations）、Studio runner の権限（permissions）、`security` オプション（security） | reference | [references/reference/README.md](references/reference/README.md) |
 | 典型的な使い方・ワークフローを知りたい | samples | [samples/README.md](samples/README.md) |
 | インストール・CLI コマンド・generate コマンドを実行したい | scripts | [scripts/README.md](scripts/README.md) |

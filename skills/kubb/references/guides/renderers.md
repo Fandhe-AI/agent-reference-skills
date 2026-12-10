@@ -14,6 +14,8 @@ Kubb は JSX 経路として `kubb/jsx` を標準搭載する。Generator ごと
 
 ## Notes
 
+- Source: https://kubb.dev/docs/5.x/introduction/architecture#renderers (docs/5.x/introduction/architecture.md of kubb@5.40.0, retrieved 2026-12-10)
+- Migration (5.20 → 5.40): the 5.40 architecture page says a renderer turns the elements a template returns into `FileNode`s, and Kit uses `jsxRenderer` from `kubb/jsx` (JSX without React) unless you pass another with `addTemplate(template, { renderer })`; read "Generator" above as "template" (generators are deprecated, see [generators.md](./generators.md) and [kit/templates](../kit/templates.md)). The renderer reference is `reference/jsx#renderers`.
 - The concept page was removed in the 5.x docs. Renderer content is now in `reference/jsx` (the `#renderers` section; see `kubb/jsx` and the `@kubb/renderer-jsx` package) and in the Kit reference ([generators.md](../kit/generators.md)); `kubb/jsx` provides the JSX renderer without React
 - `createRenderer` の正確なシグネチャは Kit API リファレンス（[kit-api.md](../reference/kit-api.md)）を参照
 

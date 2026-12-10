@@ -1,10 +1,10 @@
 # JSX renderer
 
-`kubb/jsx` は `@kubb/renderer-jsx` を背景とする JSX ベースの renderer。`kubb/kit` の `ast.factory` ノードビルダーの代替として、JSX ランタイムと組み込みコンポーネントでファイルと markdown を出力する。
+`kubb/jsx` is a JSX-based renderer backed by `@kubb/renderer-jsx`. Instead of the `ast.factory` node builders from `kubb/kit`, you write the template's files in JSX.
 
 ## Signature / Usage
 
-tsconfig で `kubb/jsx` ランタイムを指定する:
+Set the `kubb/jsx` runtime in tsconfig (not React):
 
 ```json
 {
@@ -16,19 +16,18 @@ tsconfig で `kubb/jsx` ランタイムを指定する:
 ```
 
 ```tsx
-import { jsxRenderer } from 'kubb/jsx'
-import { File, Function, Type } from 'kubb/jsx'
+import { File, Function, Type, jsxRenderer } from 'kubb/jsx'
 
 const renderer = jsxRenderer()
 
 await renderer.render(
   <File baseName="petStore.ts" path="src/gen/petStore.ts">
-    <File.Source>
-      <Type name="Pet">{'{ id: number; name: string }'}</Type>
-      <Function name="getPet" async>
-        {"return fetch('/pets')"}
-      </Function>
-    </File.Source>
+    <Type export name="Pet">
+      {'{ id: number; name: string }'}
+    </Type>
+    <Function export name="getPet" async>
+      {"return fetch('/pets')"}
+    </Function>
   </File>,
 )
 
@@ -37,117 +36,206 @@ const files = renderer.files
 
 ## Renderers
 
-- renderer は generator が返す要素を `FileNode` に変換する。generator の `renderer` フィールドに `renderer: jsxRenderer` で設定する。`ast.factory` で直接 `FileNode` を作る場合は未設定か `renderer: null`
-- `jsxRenderer()` は `render`（JSX 要素を渡す）と `files`（生成ファイルを読み戻す）を持つインスタンスを作る
-- `createRenderer`（`kubb/kit`）はビルダー関数を取り `Renderer` を作るファクトリを返す。別のテンプレート形式が必要なときのみ使う
+- The renderer converts what a template returns into a `FileNode`. The kit renders JSX with `jsxRenderer` by default, so `addTemplate(template)` is enough for JSX templates and for templates that return a `FileNode` built with `ast.factory`. Use `addTemplate(template, { renderer })` for a different renderer, or `renderer: null` to skip rendering
+- `jsxRenderer()` returns a renderer with `render` (takes a JSX element) and `files` (reads the generated files back)
+- `createRenderer` (from `kubb/kit`) takes a factory that returns `{ render, files, [Symbol.dispose] }` and creates a renderer for another template format
+- `jsxRenderer` does not use React. Components run once as plain functions, so hooks, suspense, and class components do not work. `async` components and elements from another JSX runtime (such as React) fail to render with `KUBB_RENDER_FAILED`
 
 ## Built-in components
 
-| Component | Category | Emits |
-|-----------|----------|-------|
-| `File` | Core | File entry |
-| `File.Source` | Core | Source block |
-| `File.Import` | Core | Import statement |
-| `File.Export` | Core | Export statement |
-| `Const` | JavaScript | TypeScript |
-| `Function` | JavaScript | TypeScript |
-| `Function.Arrow` | JavaScript | TypeScript |
-| `Type` | JavaScript | TypeScript |
-| `Callout` | Markdown | Markdown |
-| `Frontmatter` | Markdown | Markdown |
-| `Heading` | Markdown | Markdown |
-| `List` | Markdown | Markdown |
-| `Paragraph` | Markdown | Markdown |
-| `Jsx` | JSX | Raw JSX |
+| Group | Components |
+|-------|------------|
+| Core | `File`, `Code`, `Raw`, `Origin`, `File.Import`, `File.Export`, `Schema` |
+| JavaScript | `Const`, `Function`, `Function.Arrow`, `Type` |
+| Markdown | `Callout`, `Frontmatter`, `Heading`, `List`, `Paragraph` |
+| JSX | `Jsx` |
+
+Inside `Code` / `Raw`, `<br />` becomes a line break.
+
+### Choose a component
+
+The contents of a `File` are import, export, or source blocks. Choose the source block by content:
+
+| The content is | Use | Barrels list it |
+|----------------|-----|-----------------|
+| Declaration written in JSX | `Const` / `Type` / `Function` (with `export`) | Yes, when exported |
+| Declaration already emitted by a printer or template | `Code` (with `export`) | Yes, when exported |
+| Text without a declaration (statements, JSON, etc.) | `Raw` | No |
+| Markdown | Markdown components | No |
 
 ### File
 
-出力ファイルを宣言する。`baseName` と `path` の両方を渡すとファイルエントリを登録。両方省略するとファイルを作らず children をインライン描画する。
+Passing `baseName` and `path` declares a generated file. Omitting both renders the children inline. Text directly under `File` outside `Code` / `Raw` throws.
 
 | Prop | Type | Description |
 |------|------|-------------|
 | `baseName` | `` `${string}.${string}` `` | 拡張子付きファイル名（例 `petStore.ts`） |
-| `path` | `string` | 生成ファイルの完全パス |
+| `path` | `string` | Full output path |
 | `meta?` | `object \| null` | plugin が読むメタデータ |
-| `banner?` | `string \| null` | source の前に追加するテキスト |
-| `footer?` | `string \| null` | source の後に追加するテキスト |
-| `copy?` | `string \| null` | parser を経由せず出力にそのままコピーする絶対パス |
-| `children?` | `KubbReactNode` | source / import / export |
+| `banner?` | `string \| null` | Text placed before the source blocks |
+| `footer?` | `string \| null` | Text placed after the source blocks |
+| `copy?` | `string \| null` | Absolute path of a file to copy to the output |
+| `inline?` | `boolean \| null` | Do not write the file; the files that import it pull in its declarations (see Inline sources below) |
+| `children?` | `KubbReactNode` | The file's sources, imports, and exports |
 
 ```tsx
 <File baseName="petStore.ts" path="src/models/petStore.ts">
-  <File.Source name="Pet" isExportable isIndexable>
-    {`export type Pet = { id: number; name: string }`}
-  </File.Source>
+  <Type export name="Pet">
+    {`{ id: number; name: string }`}
+  </Type>
 </File>
 ```
 
-### File.Source
+### Code
 
-囲む `File` に属する source テキストのブロック。children が source 文字列。
+An already-emitted declaration in any language inside a `File` (a schema emitted by a printer, a class built as text, etc.). For declarations written in JSX or TypeScript types, place a JavaScript component directly under `File`.
 
 | Prop | Type | Description |
 |------|------|-------------|
-| `name?` | `string \| null` | 重複排除と barrel 生成のための識別子 |
-| `isExportable?` | `boolean \| null` | source を export 宣言として扱う。source テキスト自体には `export` キーワードが別途必要 |
-| `isIndexable?` | `boolean \| null` | barrel / index 生成に含める |
-| `isTypeOnly?` | `boolean \| null` | type-only export として扱う |
-| `inline?` | `{ expression: string } \| null` | import 側のファイルが source を import せず取り込む |
-| `children?` | `KubbReactNode` | ブロックの source テキスト |
+| `name` | `string` | Declaration name (for the barrel and deduplication) |
+| `export?` | `boolean` | Include in the barrel. The text itself needs its own `export` |
+| `default?` | `boolean` | Make it a default export (excluded from the barrel) |
+| `space?` | `'type' \| 'value'` | Type or value. Defaults to `'value'`. A `'type'` import and barrel entry are emitted with `type` |
+| `children?` | `KubbReactNode` | The emitted declaration |
 
 ```tsx
-<File.Source name="AddPetStatus200" isTypeOnly isExportable inline={{ expression: 'Pet' }}>
-  {`export type AddPetStatus200 = Pet`}
-</File.Source>
+<File baseName="pet.ts" path="src/gen/pet.ts">
+  <Code name="petSchema" export>
+    {printer.print(node)}
+  </Code>
+</File>
+```
+
+### Raw
+
+Text inside a `File` that carries no declaration (a statement such as `faker.seed(1)`, JSON, markdown). Excluded from the barrel.
+
+| Prop | Type | Description |
+|------|------|-------------|
+| `name?` | `string` | Deduplication key. Writes a block that several templates add to one file only once |
+| `children?` | `KubbReactNode` | The text to write as is |
+
+```tsx
+<File baseName="pet.ts" path="src/gen/pet.ts">
+  <File.Import names={[{ name: 'faker', space: 'value' }]} path="@faker-js/faker" />
+  <Raw name="faker-seed">{'faker.seed(1)'}</Raw>
+</File>
+```
+
+### Origin
+
+Records where in the input the enclosed sources come from, so openapi-import and similar tools can trace generated code back to definitions. It applies to source blocks in any language inside a `File`. Use it when one template writes code from several places in the input. Without it, a source carries the position of the node being generated. An inner `Origin` takes precedence over an outer one.
+
+| Prop | Type | Description |
+|------|------|-------------|
+| `pointer?` | `string` | Input location in the format the adapter reads (for example `#/paths/~1pets/get/responses/200`) |
+| `children?` | `KubbReactNode` | The sources it applies to |
+
+```tsx
+<File baseName="getPets.ts" path="src/gen/getPets.ts">
+  <Type export name="GetPetsResponses">
+    {printer.print(responses)}
+  </Type>
+  <Origin pointer={response.pointer}>
+    <Type export name="GetPetsStatus200">
+      {printer.print(response.schema)}
+    </Type>
+  </Origin>
+</File>
 ```
 
 ### File.Import
 
+Emits imports at the top of the enclosing `File`.
+
 | Prop | Type | Description |
 |------|------|-------------|
-| `name` | `string \| Array<string \| { propertyName: string; name?: string }>` | string は default / namespace import、配列は named import |
-| `path` | `string` | import 元のモジュール指定子 |
-| `root?` | `string \| null` | ファイル相対で import パスを解決する root |
-| `isTypeOnly?` | `boolean \| null` | `import type` を出力 |
-| `isNameSpace?` | `boolean \| null` | `import * as name` を出力 |
+| `names` | `Array<{ name: string; alias?: string; space?: 'type' \| 'value' }>` | Names to import. `name` is the name on the target module's side (`'default'` is the default export, `'*'` the whole module); `alias` is the local name |
+| `path` | `string` | Module to import from |
+| `root?` | `string \| null` | File path the import is relative to |
+
+Names with `space` set to `'type'` are emitted with `type`; names without `space` are emitted as values.
 
 ```tsx
-<File.Import name={['useState']} path="react" />
+<File.Import names={[{ name: 'useState', space: 'value' }]} path="react" />
 // import { useState } from 'react'
 
-<File.Import name="z" path="zod" isNameSpace />
+<File.Import names={[{ name: '*', alias: 'z', space: 'value' }]} path="zod" />
 // import * as z from 'zod'
+
+<File.Import names={[{ name: 'default', alias: 'useSWR', space: 'value' }]} path="swr" />
+// import useSWR from 'swr'
+
+<File.Import names={[{ name: 'Pet', space: 'type' }]} root={target.path} path={types.path} />
+// import type { Pet } from './models/Pet'
 ```
 
 ### File.Export
 
+Emits exports at the top of the enclosing `File`.
+
 | Prop | Type | Description |
 |------|------|-------------|
-| `name?` | `string \| Array<string> \| null` | export する binding。省略は wildcard export |
-| `path` | `string` | export 元のモジュール指定子 |
-| `isTypeOnly?` | `boolean \| null` | `export type` を出力 |
-| `asAlias?` | `boolean \| null` | `export * as name` を出力 |
+| `names` | `Array<{ name: string; alias?: string; space?: 'type' \| 'value' }>` | Names to export. `{ name: '*' }` exports everything, and adding an `alias` to it exports the module under a single name |
+| `path` | `string` | Module to export from |
+
+Names without `space` are values.
 
 ```tsx
-<File.Export name={['Pet']} path="./models/petStore" />
-// export { Pet } from './models/petStore'
+<File.Export names={[{ name: 'Pet', space: 'type' }]} path="./models/petStore" />
+// export type { Pet } from './models/petStore'
 
-<File.Export path="./models/petStore" isTypeOnly />
-// export type * from './models/petStore'
+<File.Export names={[{ name: '*', space: 'value' }]} path="./models/petStore" />
+// export * from './models/petStore'
+
+<File.Export names={[{ name: '*', alias: 'models', space: 'value' }]} path="./models" />
+// export * as models from './models'
 ```
 
-### Const
+### Schema
 
-TypeScript の定数宣言。children は初期化式。
+Prints `node`, adds the printer's imports, and calls the function with the code as `children`. Renders nothing if the printer returns nothing.
 
 | Prop | Type | Description |
 |------|------|-------------|
-| `name` | `string` | 定数の識別子 |
-| `export?` | `boolean \| null` | `export` を付ける |
+| `node` | `SchemaNode` | The schema to print |
+| `printer` | `Printer` | A printer such as one made with `createPrinter` |
+| `children` | `(code: string) => KubbReactNode` | Renders a declaration from the code |
+
+```tsx
+<Schema node={node} printer={printer}>
+  {(code) => (
+    <Const export name="petSchema">
+      {code}
+    </Const>
+  )}
+</Schema>
+```
+
+### JavaScript components
+
+JavaScript components emit TypeScript. All of them accept `export?: boolean | null` (adds `export`) and `JSDoc?: { comments?: Array<string | undefined> } | null` (a JSDoc block). A component directly under `File` becomes an independent source block named by `name`. With `export` it goes into the barrel (not when `default` is also set). In an `inline` file, the importing side uses its body instead of the name.
+
+```tsx
+<File baseName="pet.ts" path="src/zod/pet.ts">
+  <Const export name="petSchema">
+    {'z.object({ id: z.number() })'}
+  </Const>
+  <Type export name="Pet">
+    {'z.infer<typeof petSchema>'}
+  </Type>
+</File>
+```
+
+#### Const
+
+A `const` declaration. The children are the initializer.
+
+| Prop | Type | Description |
+|------|------|-------------|
+| `name` | `string` | Name |
 | `type?` | `string \| null` | `const name:` の後の型注釈 |
 | `asConst?` | `boolean \| null` | 初期化式の後に `as const` |
-| `JSDoc?` | `JSDoc \| null` | 宣言の前に置く JSDoc |
-| `children?` | `KubbReactNode` | 初期化式 |
 
 ```tsx
 <Const export name="petSchema" type="z.ZodType<Pet>">
@@ -156,21 +244,18 @@ TypeScript の定数宣言。children は初期化式。
 // export const petSchema: z.ZodType<Pet> = z.object({ id: z.number() })
 ```
 
-### Function
+#### Function
 
-TypeScript の関数宣言。children は関数本体。
+A function declaration. The children are the function body.
 
 | Prop | Type | Description |
 |------|------|-------------|
-| `name` | `string` | 関数の識別子 |
-| `export?` | `boolean \| null` | `export` を付ける |
+| `name` | `string` | Name |
 | `default?` | `boolean \| null` | `export` の後に `default` を出力 |
-| `async?` | `boolean \| null` | `async` を出力。`returnType` を `Promise<…>` で包む |
-| `params?` | `string \| null` | 括弧内の引数リスト |
-| `generics?` | `string \| Array<string> \| null` | ジェネリクス。配列はカンマ結合 |
+| `async?` | `boolean \| null` | Emits `async` and wraps `returnType` in `Promise<…>` |
+| `params?` | `string \| null` | Parameter list |
+| `generics?` | `string \| Array<string> \| null` | Type parameters. An array is joined with commas |
 | `returnType?` | `string \| null` | `:` の後の戻り値型 |
-| `JSDoc?` | `JSDoc \| null` | 宣言の前に置く JSDoc |
-| `children?` | `KubbReactNode` | 関数本体 |
 
 ```tsx
 <Function export async name="getPet" generics={['TData = Pet']} params="petId: string" returnType="TData">
@@ -179,13 +264,9 @@ TypeScript の関数宣言。children は関数本体。
 // export async function getPet<TData = Pet>(petId: string): Promise<TData> { … }
 ```
 
-### Function.Arrow
+#### Function.Arrow
 
-`const` に代入するアロー関数。`Function` の全 prop に加えて:
-
-| Prop | Type | Description |
-|------|------|-------------|
-| `singleLine?` | `boolean \| null` | ブロックではなく波括弧なしの式本体にする |
+An arrow function assigned to a `const`. Takes every `Function` prop plus `singleLine?: boolean | null` (uses an expression body without braces).
 
 ```tsx
 <Function.Arrow export name="double" params="n: number" returnType="number" singleLine>
@@ -194,31 +275,33 @@ TypeScript の関数宣言。children は関数本体。
 // export const double = (n: number): number => n * 2
 ```
 
-### Type
+#### Type
 
-TypeScript の type alias。children は型式。
+A type alias or interface. The children are the type. The barrel re-exports it with `export type`.
 
 | Prop | Type | Description |
 |------|------|-------------|
-| `name` | `string` | 大文字で始まる識別子 |
-| `export?` | `boolean \| null` | `export` を付ける |
-| `JSDoc?` | `JSDoc \| null` | 宣言の前に置く JSDoc |
-| `children?` | `KubbReactNode` | 右辺の型式 |
+| `name` | `string` | Alias name |
+| `syntax?` | `'type' \| 'interface'` | `'interface'` emits `interface Name { … }`, so the children must be an object type. Defaults to `'type'` |
 
 ```tsx
 <Type export name="PetId">
   {`string | number`}
 </Type>
 // export type PetId = string | number
+
+<Type export name="Pet" syntax="interface">
+  {`{ id: number }`}
+</Type>
+// export interface Pet { id: number }
 ```
 
 ### Markdown components
 
-markdown コンポーネントは自前の source ブロックを出力するため、`File.Source` ではなく `File` 直下に置く。`parserMd` で markdown として書き出す。
+Each Markdown component emits its own source block, so place it directly under `File`, not inside `Code` / `Raw`. Name the file `.md` so that `parserMd` outputs it.
 
 ```tsx
-import { jsxRenderer } from 'kubb/jsx'
-import { File, Frontmatter, Heading, Paragraph, List, Callout } from 'kubb/jsx'
+import { Callout, File, Frontmatter, Heading, List, Paragraph, jsxRenderer } from 'kubb/jsx'
 
 const renderer = jsxRenderer()
 
@@ -235,19 +318,27 @@ await renderer.render(
 
 | Component | Props | Output |
 |-----------|-------|--------|
-| `Callout` | `type: 'tip' \| 'note' \| 'important' \| 'warning' \| 'caution'`, `title?: string \| null`, `children: string` | GitHub 風 `> [!WARNING] Heads up` ブロック引用 |
-| `Frontmatter` | `data: Record<string, unknown>` | `---` で囲んだ YAML。`File` の最初の child に置く |
-| `Heading` | `level: 1..6`, `children: string` | ATX 見出し |
-| `List` | `items: ReadonlyArray<string>`, `ordered?: boolean \| null` | markdown リスト（既定は bullet） |
+| `Callout` | `type: 'tip' \| 'note' \| 'important' \| 'warning' \| 'caution'` (emitted in uppercase), `title?: string \| null` (text on the marker line), `children: string` (each line gets `> `) | GitHub alert in `> [!TYPE]` notation |
+| `Frontmatter` | `data: Record<string, unknown>` | YAML wrapped in `---`. Place it as the first child of `File`. An empty `data` emits nothing |
+| `Heading` | `level: 1 \| 2 \| 3 \| 4 \| 5 \| 6` (number of `#`), `children: string` | ATX heading (`level={2}` gives `## Installation`) |
+| `List` | `items: ReadonlyArray<string>`, `ordered?: boolean \| null` (numbered `1.`, `2.` ...; the default is a `-` list) | A list with one item per line |
 | `Paragraph` | `children: string` | 段落。inline markdown はそのまま通る |
+
+```tsx
+<Callout type="warning" title="Heads up">
+  Breaking change in v6.
+</Callout>
+// > [!WARNING] Heads up
+// > Breaking change in v6.
+```
 
 ### Jsx
 
-生の JSX 文字列（fragment 含む）を生成 source に埋め込む。`Function` 内でコンポーネント本体を出力するのに使う。children は plain string 必須。
+Embeds a raw JSX string (including fragments), for example as a component body inside `Function`. The children must be a single plain string.
 
 | Prop | Type | Description |
 |------|------|-------------|
-| `children?` | `string` | そのまま埋め込む JSX 文字列 |
+| `children?` | `string` | The JSX source to write as is |
 
 ```tsx
 <Function name="MyComponent" export>
@@ -257,14 +348,31 @@ await renderer.render(
 
 ## Notes
 
-- `jsxRenderer` は React を使わない。コンポーネントは素の関数として実行されるため hooks と suspense は使えない
-- 設定後、plugin 内の `.tsx` は `jsx-runtime` / `jsx-dev-runtime` を `kubb/jsx` から自動解決する
-- `Type` の `name` が大文字で始まらないとコンポーネントが throw する
-- JavaScript コンポーネントは `File.Source` 内にネストして `.ts` ファイルへ書き出す
-- `inline.expression` は宣言の右辺。全 source が inline のファイルは書き出されず、import 側のファイルは名前の代わりに式と必要な import を受け取る。取り込み方は parser の `inline` メンバーが決める
-- Source: https://kubb.dev/docs/5.x/reference/jsx (docs/5.x/reference/jsx.md of kubb@5.20.0, retrieved 2026-11-14)
-- Added since 5.11: `File.Source` gained the `inline` prop (inline sources, changelog v5.14.0); the official `isExportable` description now states that the source text still needs its own `export` keyword (docs diff 5.11 → 5.20)
+- Source: https://kubb.dev/docs/5.x/reference/jsx (docs/5.x/reference/jsx.md of kubb@5.40.0, retrieved 2026-12-10)
+- Migration (5.20 → 5.40): Added `Code` / `Raw` / `Origin`, and `File.Source` is deprecated (5.23.3, #4725). `Type` / `TypeNode` accept `syntax: 'interface'` (5.23.3, #4725). Write `File.Import` / `File.Export` with a `names` array (`{ name, alias?, space? }`). `jsxRenderer` renders JSX when the generator has no `renderer` (5.23.5, #4736). Components that return a Promise, a React element, or a plain object fail with `KUBB_RENDER_FAILED` (5.29.0, #4834). The `inline` prop of `File`, the `Schema` component, and the `Choose a component` table come from the docs diff 5.20 → 5.40 (not recorded individually in the changelog). For the list of deprecated APIs, see [deprecations](./deprecations.md)
+- Deprecated (removed in v6): `File.Source` (replace with `Code` / `Raw`, or with `Const` / `Type` / `Function` directly under `File`) and the `inline` prop of `Const` / `Type` / `Function` (replace with `inline` on `File`). Confirmed from the `@deprecated` tags in the `@kubb/renderer-jsx` 5.40.0 sources (`File.tsx`, `js/Const.tsx`, `js/Function.tsx`, `js/Type.tsx`)
+- In the `@kubb/ast` 5.40.0 type definitions (`ImportNode` / `ExportNode`), the old `name` / `isTypeOnly` / `isNameSpace` remain marked `@deprecated ... Removed in Kubb v6`. Replace them with `names`
+- The statement in the 5.20 page that "`Type` throws if `name` does not start with an uppercase letter" is absent from the official 5.40.0 page, so it was removed (whether the implementation changed is not confirmed by the official docs)
+
+### Inline sources
+
+`copy` and `inline` make a `File` copied or inlined instead of emitted.
+
+- `copy` is the absolute path of a file to copy to the output. If the parser has a `copy` hook, it goes through it. Its sources are subject to the barrel but are not printed
+- `inline` means Kubb does not write the file. A file that imports it pulls in the `Const` or `Type` and the imports its body needs. A type used only once, or a bare name, replaces the name. Otherwise it becomes one local declaration, numbered like `Response2` on a collision. Importing a `Function` or an already-emitted `Code` fails with [`KUBB_INLINE_FAILED`](./diagnostics.md) because there is no body
+
+```tsx
+<File baseName="AddPet.ts" path="src/gen/models/AddPet.ts" inline>
+  <Type export name="AddPetStatus200">
+    {'Pet'}
+  </Type>
+</File>
+```
+
+The parser's `inline(files)` hook runs before the barrel, and only those files pull in inline sources. `parserTs` / `parserTsx` provide it. `inline` with an `InlineLanguage` object set still works for older parsers but is deprecated. With the `kubb/jsx` setup, `.tsx` files load `jsx-runtime` / `jsx-dev-runtime` from `kubb/jsx`.
 
 ## Related
 
 - [kit-api](./kit-api.md)
+- [deprecations](./deprecations.md)
+- [diagnostics](./diagnostics.md)

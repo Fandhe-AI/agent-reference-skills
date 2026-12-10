@@ -1,6 +1,6 @@
 # Integrations overview
 
-Kubb を Studio・CI・ビルド中のいずれかから実行する。各連携は共有の `kubb.config.ts` を使う。
+Run Kubb from places other than the CLI (Kubb Studio, CI builds, build tool plugins, openapi-import, AI assistants). All of them use the same `kubb.config.ts`.
 
 ## Signature / Usage
 
@@ -8,12 +8,11 @@ Kubb を Studio・CI・ビルド中のいずれかから実行する。各連携
 
 | 区分 | 連携 | 内容 |
 |------|------|------|
-| Studio | Kubb Studio | ローカルプロジェクトを Studio に接続し、生成ファイルをブラウザーでレビュー |
-| CI | CI snapshots | 任意の CI からインストール可能な Studio スナップショットを公開 |
-| CI | GitHub Actions | GitHub Actions からスナップショットを公開し、生成ファイルの変更をレビュー |
-| CI | GitLab CI | GitLab CI からスナップショットを公開し、生成ファイルの変更をレビュー |
-| TypeScript | openapi-import | `*.openapi.yaml` を TypeScript で import し、plugin の出力を型チェック（experimental） |
-| Build tools | Vite / webpack / Rollup / Rolldown / Rspack / esbuild / Farm / Nuxt / Astro | それぞれ `kubb/vite` `kubb/webpack` `kubb/rollup` `kubb/rolldown` `kubb/rspack` `kubb/esbuild` `kubb/farm` `kubb/nuxt` `kubb/astro` から import |
+| Studio | Kubb Studio | Connect a local project and review the generated files in the browser |
+| CI | CI builds | Publish an installable package for each pull request from GitHub Actions, GitLab CI, or any CI |
+| Build tools | Vite / webpack / Rollup / Rolldown / Rspack / esbuild / Farm / Nuxt / Astro | Generate when the build of Vite, webpack, Rollup, Rolldown, Rspack, esbuild, Farm, Nuxt, or Astro starts. Import from `kubb/vite` `kubb/webpack` `kubb/rollup` `kubb/rolldown` `kubb/rspack` `kubb/esbuild` `kubb/farm` `kubb/nuxt` `kubb/astro` respectively |
+| TypeScript | openapi-import | Import `*.openapi.yaml` in TypeScript and type-check a plugin's output without generated files |
+| AI assistants | Claude Code / Cursor, etc. | Run Kubb through the CLI or Kubb Studio (official `docs/5.x/ai`) |
 
 ```text
 kubb/vite  kubb/webpack  kubb/rollup  kubb/rolldown  kubb/rspack
@@ -34,7 +33,8 @@ plugin が別ファイルに書くコード（バンドルされた client ラ�
 
 ## Notes
 
-- Source: https://kubb.dev/docs/5.x/integrations/overview （kubb@5.20.0 の docs/5.x/integrations/overview.md、取得日 2026-11-14）
+- Source: https://kubb.dev/docs/5.x/integrations/overview (docs/5.x/integrations/overview.md of kubb@5.40.0, retrieved 2026-12-10)
+- Migration (5.20 → 5.40): The official overview became a page of only cards and diagrams, the three cards CI snapshots / GitHub Actions / GitLab CI were merged into "CI builds", and an AI assistants card was added. The "experimental" label for openapi-import is not in the 5.40.0 card text. The "Import a spec" section below and the import paths keep the 5.20.0 overview's wording (not in the 5.40.0 overview); for the latest, see the openapi-import page and the official build-tools pages. Not recorded individually in the changelog
 - Vite・Nuxt・Astro はビルド時のみ生成する。開発サーバーを起動する前に `kubb generate` を実行する
 - バンドラー連携は `defineConfig` と同じ既定値を適用し、ビルド中に `output.format` / `output.lint` / `output.postGenerate` を実行する。サマリーは表示するが `json` / `file` / `html` reporter は実行しない（原文は reference/configuration の Defaults を参照）
 - Migration (5.11 → 5.20): the 5.11.0 docs said bundler integrations apply fewer defaults than the CLI (no Markdown parser, no reporters, no `output.postGenerate`); the 5.20.0 docs state the opposite for defaults and `postGenerate` as above. The changelog records generating once per build in every bundler (5.9.0, #4266) and the `kubb generate` summary after a build (5.9.4, #4293), but not the defaults change itself.
