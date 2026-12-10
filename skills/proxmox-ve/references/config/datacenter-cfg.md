@@ -118,14 +118,11 @@ Example: `bwlimit: default=10240,migration=51200`
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
 | `next-id` | complex | `lower=100,upper=1000000` | Auto-selected VMID range boundaries |
-| `token-policy` | complex | — | Cluster-wide policy for creating and updating API tokens (see below) |
 
-`next-id` sub-options: `lower=<int>,upper=<int>,unique=<1\|0>,enforce=<1\|0>`
+`next-id` sub-options: `lower=<int>,upper=<int>,unique=<1|0>,enforce=<1|0>`
 
 - `unique` (default 0): only suggest VMIDs that are neither in use nor were used before (Proxmox VE records every VMID in `/etc/pve/virtual-guest/used-guest-ids`).
 - `enforce` (default 0): make the range (and, with `unique`, never-used VMIDs) a hard limit for new guests; operations on existing guests such as restores over them are not restricted.
-
-`token-policy` sub-options: `max-lifetime=<seconds>` (implies `require-expiry`), `require-expiry`, `default-to-max-lifetime`, `disallow-expiry-extension`, `allow-extension-on-regenerate`, `require-privilege-separation` (booleans default 0). Example: `pvesh set /cluster/options --token-policy max-lifetime=7776000`.
 
 ### Notifications & Email
 
@@ -169,6 +166,9 @@ Example: `bwlimit: default=10240,migration=51200`
 |------|------|---------|-------------|
 | `u2f` | complex | — | U2F two-factor authentication settings: `appid=<URL>,origin=<URL>` |
 | `webauthn` | complex | — | WebAuthn/FIDO2 settings: `id=<domain>,origin=<URL>,rp=<name>` |
+| `token-policy` | complex | — | Cluster-wide policy for creating and updating API tokens |
+
+`token-policy` sub-options: `max-lifetime=<seconds>` (implies `require-expiry`), `require-expiry`, `default-to-max-lifetime`, `disallow-expiry-extension`, `allow-extension-on-regenerate`, `require-privilege-separation` (booleans default 0). Example: `pvesh set /cluster/options --token-policy max-lifetime=7776000`.
 
 ### Performance
 

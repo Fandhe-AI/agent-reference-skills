@@ -56,13 +56,13 @@ pct restore <ctid> /path/to/backup.tar.zst
 - Enable `nesting=1` feature to run Docker or systemd inside a container
 - Templates are tar archives managed by `pveam`; available from official Proxmox template repositories
 - Resource limits use Linux cgroupv2 in modern Proxmox versions
+- Up to 32 network interfaces (`net0` to `net31`) per container. The read-only `meta` property (`ctime`, guest identity `uid` / `rtime`) is unknown to nodes older than 9.3: see [guest-identity.md](./guest-identity.md).
+- Source: https://pve.proxmox.com/pve-docs/chapter-pct.html (pve-docs 9.3.1, git.proxmox.com pve-docs commit fd588bc, retrieved 2026-12-10)
 
 ### OCI Images
 
 - Proxmox VE can create containers from OCI (Open Container Initiative) images, both system containers and application containers; running application containers is currently a technology preview. A container created from an OCI image still uses the existing LXC framework.
 - Obtaining: in the web interface, upload an OCI image manually or pull it from a registry with the **Pull from OCI registry** button on the container template view of a storage. Once the template is on a storage, create the container with `pct create` or the web interface wizard.
-- Up to 32 network interfaces (`net0` to `net31`) per container. The read-only `meta` property (`ctime`, guest identity `uid` / `rtime`) is unknown to nodes older than 9.3: see [guest-identity.md](./guest-identity.md).
-- Source: https://pve.proxmox.com/pve-docs/chapter-pct.html (pve-docs 9.3.1, git.proxmox.com pve-docs commit fd588bc, retrieved 2026-12-10)
 
 ## Related
 
