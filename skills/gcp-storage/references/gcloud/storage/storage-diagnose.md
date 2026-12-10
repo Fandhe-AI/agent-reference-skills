@@ -244,7 +244,7 @@ SYNOPSIS
 | `gcloud storage diagnose` | `--object-size=OBJECT_SIZE` | FLAGS | Object size to use for the diagnostic tests. |
 | `gcloud storage diagnose` | `--object-sizes=[OBJECT_SIZES,...]` | FLAGS | List of object sizes to use for the tests. |
 | `gcloud storage diagnose` | `--export` | FLAGS | Generate and export a diagnostic bundle. |
-| `gcloud storage diagnose` | `--destination=DESTINATION` | FLAGS | Destination file path where the diagnostic bundle will be exported. |
+| `gcloud storage diagnose` | `--destination=DESTINATION` | FLAGS | Destination file path where the diagnostic bundle will be exported. (In gcloud 593.0.0 the value must be an existing directory; a file path fails with "Invalid destination path".) |
 
 ## Notes
 
