@@ -39,7 +39,8 @@ export const users = pgTable("users", {
 
 ## Notes
 
-- `pgTable.withRLS('name', columns)` enables RLS on a table without any policy; adding any `pgPolicy` to a table auto-enables RLS
+- `pgTable.withRLS('name', columns)` enables RLS on a table with or without policies (policies are passed as the third argument, e.g. `pgTable.withRLS('posts', { id: integer() }, () => [pgPolicy('read posts', { for: 'select', to: 'public', using: sql`true` })])`); the `.enableRLS()` table method is deprecated in v1
+- If a table has policies but is defined with plain `pgTable(...)`, drizzle-kit still enables RLS on it, and disables RLS again if the last policy is removed; with `pgTable.withRLS(...)` RLS stays enabled when the table has no policies (docs commit 5b71f3f, retrieved 2026-12-10; the published `drizzle-orm@1.0.0-rc.6` declarations mark `enableRLS` `@deprecated use pgTable.withRLS() instead`)
 - `pgRole(name, { createRole, createDb, inherit })` defines a role; `pgRole(name).existing()` marks a role that already exists in the DB so drizzle-kit does not manage it
 - `pgPolicy(...).link(existingTable)` attaches a policy to a table that already exists in the database (common with Neon/Supabase-managed tables)
 - `drizzle.config.ts`'s `entities.roles` (`true` / `{ exclude, include, provider: 'neon' | 'supabase' }`) controls which roles drizzle-kit manages in migrations

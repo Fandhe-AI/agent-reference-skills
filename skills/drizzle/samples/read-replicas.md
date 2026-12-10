@@ -6,7 +6,7 @@ source: https://orm.drizzle.team/docs/read-replicas
 
 Send reads to one or more read replicas and everything else to the primary, using `withReplicas()` (rc.5 routing: primary by default, replicas via `db.$replica`).
 
-Adapted (not in the official docs): the official page still routes plain `select()` to a replica; the example below uses `db.$replica` as documented for 1.0.0-rc.5.
+Adapted (not in the official docs): the official page still routes plain `select()` to a replica; the example below uses `db.$replica` as documented for 1.0.0-rc.5 (the rc.6 release notes do not change `withReplicas()` routing).
 
 ```ts
 import { drizzle } from 'drizzle-orm/node-postgres';

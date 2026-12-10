@@ -203,7 +203,7 @@ The runtime calls `onError` when replication fails permanently. After this call,
 
 ## Notes
 
-- Source: https://orm.drizzle.team/docs/realtime-live-collections (docs repo commit 55f7f9e, retrieved 2026-11-14)
+- Source: https://orm.drizzle.team/docs/realtime-live-collections (docs repo commit 5b71f3f, retrieved 2026-12-10; page unchanged since 55f7f9e)
 - Drizzle Pulse is PostgreSQL-only realtime for `drizzle-orm@rc`. It is distinct from Supabase Realtime (skill `supabase`) and Upstash (skill `upstash`).
 - Prerequisites listed by the official page: the Drizzle Pulse overview, Queries, and a started runtime (see Server setup).
 - Transcribed from `pg/realtime-live-collections.mdx` (pg is the canonical dialect).
