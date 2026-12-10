@@ -16,13 +16,12 @@ Upstash Redis security features: TLS encryption, ACL, IP allowlisting, encryptio
 
 ### Redis ACL
 - Restricts specific users to a subset of commands and key patterns
-- Available on all paid plans
 - Works with the REST API through dedicated ACL tokens
 - ACL users must be **manually redefined** when migrating from a regional to a global database
 
 ### Application Level Encryption
 - Client-side encryption protects data in use but operations that must read the data (increments, comparisons, searches) will not work; the docs mention client features such as the Java Lettuce cipher codec and say SDK-level encryption is planned
-- Source: https://upstash.com/docs/redis/features/security (fetched 2026-11-14; no version pin on the site)
+- Source: https://upstash.com/docs/redis/features/security (fetched 2026-11-14; re-fetched 2026-12-10 from upstash/docs `cf874bcd`: the paid-plan note for ACL was removed and VPC Peering / PrivateLink moved from Pro to Enterprise upon request; no version pin on the site)
 
 ### Credential Protection
 - Prod Pack feature: database credentials are not stored in Upstash infrastructure and are shown only once when enabled (save them immediately); the console CLI, Data Browser, Monitor and ACL are disabled
@@ -38,7 +37,7 @@ Upstash Redis security features: TLS encryption, ACL, IP allowlisting, encryptio
 - Encrypts data stored in block storage (EBS)
 
 ### Private Connectivity
-- **VPC Peering** and **AWS PrivateLink**: Pro-tier features that bypass public internet for database access
+- **VPC Peering** and **AWS PrivateLink**: bypass the public internet for database access; available on the Enterprise plan upon request (contact support@upstash.com to enable)
 
 ## Related
 
