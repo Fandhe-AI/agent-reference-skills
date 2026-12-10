@@ -32,7 +32,7 @@ DESCRIPTION
 
 EXAMPLES
     To delete a backup with the name BACKUP_ID under backup collection
-    BACKUP_ID-collection in us-central1 region, run:
+    BACKUP_COLLECTION_ID in us-central1 region, run:
 
         $ gcloud redis clusters backups delete BACKUP_ID \
             --backup-collection=BACKUP_COLLECTION_ID --region=us-central1 \
@@ -106,7 +106,7 @@ NOTES
 
 ### gcloud redis clusters backups describe
 
-Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`BACKUP_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`BACKUP_COLLECTION_ID`, `BACKUP_ID`), also in its description, for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -129,11 +129,11 @@ DESCRIPTION
         backup.
 
 EXAMPLES
-    To display the metadata for a backup named BACKUP_ID, under my-collection
+    To display the metadata for a backup named BACKUP_ID, under BACKUP_COLLECTION_ID
     backup collection, in us-central1 region, run:
 
         $ gcloud redis clusters backups describe BACKUP_ID \
-            --backup_collection=my-collection --region=us-central1 \
+            --backup_collection=BACKUP_COLLECTION_ID --region=us-central1 \
             --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
