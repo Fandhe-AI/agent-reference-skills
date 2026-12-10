@@ -183,7 +183,7 @@ Source: https://lefthook.dev/configuration/no_auto_install
 - **型:** Boolean
 - **デフォルト:** `false`
 
-デフォルトでは lefthook は設定変更を検知すると `lefthook run` 実行時にフックを自動インストール・更新する。`true` に設定するとこの自動動作を無効化する。`--no-auto-install` フラグでも制御可能。
+デフォルトでは lefthook は設定変更を検知すると `lefthook run` 実行時にフックを自動インストール・更新する。`true` に設定するとこの自動動作を無効化する。`--no-auto-install` フラグ、または一部のプロセスだけ同期を止める環境変数 `LEFTHOOK_NO_AUTO_INSTALL`（[environment-variables.md](../usage/environment-variables.md)）でも制御可能。
 
 ```yaml
 # lefthook.yml
@@ -233,7 +233,7 @@ Lefthook のコンソール出力の詳細度を管理する。
 - `failure` - 失敗したステップを表示
 - `execution` - 実行ログを表示
 - `execution_out` - 実行出力を表示
-- `execution_info` - `EXECUTE > ...` ログを表示
+- `execution_info` - ジョブ実行ログ（`lint ❯ ...`）を表示
 - `skips` - 「skip」メッセージ（ファイル不一致など）を表示
 
 ```yaml

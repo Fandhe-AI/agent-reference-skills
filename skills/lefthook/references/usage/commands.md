@@ -122,7 +122,9 @@ $ lefthook run pre-commit --all-files
 $ lefthook run pre-commit --file file1.js --file file2.js
 ```
 
-**注意:** 両方のオプションが指定された場合、`--all-files` は無視され、明示的に指定されたファイルが優先される。
+**注意:** 両方のオプションが指定された場合、`--file` で指定したファイルが全ファイルのリストに追加される。
+
+- Source: https://lefthook.dev/usage/commands/run (lefthook v2.3.2 `docs/usage/commands/run.md`、取得 2026-12-10)。Migration (v2.2 → v2.3): v2.2.2 の docs は「`--all-files` は無視される」と記載していた
 
 ## lefthook add
 
