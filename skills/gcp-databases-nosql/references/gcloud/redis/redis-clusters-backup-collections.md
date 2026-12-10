@@ -239,8 +239,22 @@ SYNOPSIS
         [--sort-by=[FIELD,...]] [--uri] [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud redis clusters backup-collections describe` | `BACKUP_COLLECTION` | POSITIONAL ARGUMENTS | ID of the backup collection or fully qualified identifier for the backup collection. |
+| `gcloud redis clusters backup-collections describe` | `--region=REGION` | POSITIONAL ARGUMENTS | The name of the Redis region of the backup collection. |
+| `gcloud redis clusters backup-collections list` | `--region=REGION` | FLAGS | ID of the region or fully qualified identifier for the region. |
+| `gcloud redis clusters backup-collections list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud redis clusters backup-collections list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud redis clusters backup-collections list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud redis clusters backup-collections list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud redis clusters backup-collections list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
 - Corrected from the official docs (runnable form only; the help text above is verbatim): the `describe` example starts with the unexpanded template `{commmand}` instead of the command name; the runnable form uses `gcloud redis clusters backup-collections describe`.
 - Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
