@@ -53,6 +53,7 @@ Event families:
 | Request-scoped API | `pre_api_request`, `post_api_request`, `api_request_error`, `pre_auxiliary_call`, `post_auxiliary_call` |
 | Tool lifecycle | `pre_tool_call`, `post_tool_call`, `transform_tool_result` |
 | Human input | `on_human_input_request`, `on_human_input_resolved` (`kind` = `sudo` / `clarify` / `approval`; typed answer never included) |
+| Session prompt | `on_session_prompt`, `on_session_prompt_settled` (gateway-only; carry the `prompt_id` that answers the prompt; see Notes) |
 | Approval | `pre_approval_request`, `post_approval_response` (`choice`: `once`, `session`, `always`, `deny`, `timeout`, `cancelled`) |
 | Subagent | `subagent_start`, `subagent_stop` |
 
@@ -71,7 +72,8 @@ Event families:
 - Expensive payload construction is gated behind `has_hook(...)`: register only hooks you consume, keep callbacks fast, offload network export.
 - Behavior-changing request/execution wrappers are middleware, not observers. A first-party NeMo Relay shared-metrics path exists that does not need an observability plugin; the official Langfuse catalog plugin is an example consumer.
 - `pre_tool_call` full return contract: https://hermes-agent.nousresearch.com/docs/user-guide/features/hooks#pre_tool_call.
-- Source: https://hermes-agent.nousresearch.com/docs/developer-guide/observer-hooks (pinned to v0.23.1)
+- Session Prompt Lifecycle: `on_session_prompt` / `on_session_prompt_settled` fire in the gateway when the session owner opens a prompt that a person answers for a session's viewers (CLI, Ink TUI, Desktop or a phone app), and again when it stops being open. Unlike `on_human_input_request`, each call carries the answering id. `kind` / `prompt_id` answers through: `approval` (`approval.request` event / `approval.respond`), `clarify` (`clarify.request` / `clarify.respond`), and `sudo`, `secret`, `clarify` (batch panel), `vault.unlock_prompt`, `vault.code`, `vault.save_login` (server-to-client request frame / a response frame with that `srq-` id, or `clarify.lock`). Window requests a client app answers on its own (`theme.*`, `tour`, `preview.*`, `window.read`, `terminal.read`, `setup_beat`), requests never replayed to a reconnecting viewer, and prompts with no viewer attached do not fire. Fields: `session_id`, `kind`, `prompt_id`, `execution_generation` (turn generation for `approval` / `clarify`, `None` for request frames), and on the opened hook `params` (deep copy of what the viewers received, every string force-redacted even with `security.redact_secrets: false`); the settled hook adds `reason` (`resolved`, `timeout`, `interrupted` for a frame, or `settled` for an `approval.settled` / `clarify.settled` event). What the person typed is never included. Each prompt id gets exactly one opened and one settled call, in that order. Calls are queued and run in order on one worker thread, never under the session's locks, on the agent thread or on the event loop, in the scope of the agent that owns the session. Use them to answer or track a specific gateway-session prompt; use `on_human_input_request` for a surface-neutral "waiting on you" signal (also covers messaging platforms and CLI prompts, no answerable id, once per `clarify` call). Source: `gateway/session_prompt_hooks.py`.
+- Source: https://hermes-agent.nousresearch.com/docs/developer-guide/observer-hooks (pinned to v1.0.0, retrieved 2026-12-09)
 
 ## Related
 

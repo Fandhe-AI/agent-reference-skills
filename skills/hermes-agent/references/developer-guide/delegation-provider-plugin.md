@@ -85,8 +85,8 @@ Route keys: `model`, `provider`, `base_url`, `api_key`, `api_mode`, `request_ove
 - Picker metadata: `display_name` and `summary` label the backend in `/delegation`. Plugins use `ctx.delegation_backends` (`list_backends()`, `set_global_backend(name, *, session_key="", apply_now=False)`); core code uses `agent.delegation_backends`. `set_global_backend` raises `PermissionError` on package-manager-managed installs and `ValueError` for a backend that cannot run. `hermes_cli.auth_model_picker.prompt_model_selection(model_ids, current_model="", title=...)` reuses the model picker.
 - A session routes on the backend its `delegate_task` schema was built from (pinned with the session's tools); a save or hand edit of `delegation.backend` applies from the next session (`/new`), or at the next turn with `apply_now=True` (`/delegation <backend> --now`, one prompt-cache break).
 - `task_parameters` and `description` must be deterministic for a given `config` (prompt caching). All arguments and returns are plain JSON, so providers run unchanged under `plugins.isolation: host`.
-- Testing: load the plugin through real discovery against a temporary `HERMES_HOME` and assert on `tools.registry.registry.get_definitions({"delegate_task"})` and `tools.delegate_tool.delegate_task(...)`; `tests/tools/test_delegation_backends.py` is a complete example.
-- Source: https://hermes-agent.nousresearch.com/docs/developer-guide/delegation-provider-plugin (pinned to v0.23.1)
+- Testing: load the plugin through real discovery against a temporary `HERMES_HOME` and assert on `tools.registry.registry.get_definitions({"delegate_task"})` and `agent.subagents.spawn.delegate_task(...)`; `tests/tools/test_delegation_backends.py` is a complete example.
+- Source: https://hermes-agent.nousresearch.com/docs/developer-guide/delegation-provider-plugin (pinned to v1.0.0, retrieved 2026-12-09)
 
 ## Related
 

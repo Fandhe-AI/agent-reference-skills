@@ -1,6 +1,6 @@
 # Terminal Environment Provider Plugins
 
-Third-party sandbox vendors integrate terminal backends as plugins installed under `~/.hermes/plugins/`, selected like built-ins via `terminal.backend` in `config.yaml`. Built-in backends (local, Docker, Modal, Daytona, Vercel Sandbox, SSH) live under `tools/environments/`; Singularity moved out of tree in v0.23.1 and the official Singularity/Apptainer plugin (https://github.com/NousResearch/hermes-official-plugins/tree/main/singularity) is a complete worked example of this page.
+Third-party sandbox vendors integrate terminal backends as plugins installed under `~/.hermes/plugins/`, selected like built-ins via `terminal.backend` in `config.yaml`. Built-in backends (local, Docker, Modal, Daytona, Vercel Sandbox, SSH) live under `terminal_backends/`; Singularity moved out of tree in v0.23.1 and the official Singularity/Apptainer plugin (https://github.com/NousResearch/hermes-official-plugins/tree/main/singularity) is a complete worked example of this page.
 
 ## Signature / Usage
 
@@ -81,7 +81,7 @@ Core surfaces driven by provider attributes:
 | Dangerous-command approval skipping | `skip_container_guards` |
 | Container path/cwd handling | `is_container` |
 | Where commands start when `terminal.cwd` is unset or unusable | `default_cwd` |
-| Bot Desktop, `computer_use` and the browser following the terminal | `supports_streams` + the environment's `exec_prefix()` |
+| Agent screen, `computer_use` and the browser following the terminal | `supports_streams` + the environment's `exec_prefix()` |
 | Synced cache-file path translation | `cache_path_base` |
 | Secret stripping from spawned subprocesses | `strip_env_keys` |
 | Per-session sandbox isolation (`container_persistent: false`) | `session_isolated_when_nonpersistent` |
@@ -96,11 +96,33 @@ Core surfaces driven by provider attributes:
 - Environment object contract: `execute(command, timeout=None, ...)` returns `{"output": str, "exit_code": int}`; `cleanup()` is called on session teardown / idle reaping. Subclassing `tools.environments.base.BaseEnvironment` is recommended but not required.
 - If the sandbox is resumed by name (durable VM), set `session_isolated_when_nonpersistent = True` so each session gets its own sandbox under `terminal.container_persistent: false`.
 - Mirrors the Browser Provider Plugins guide (same registration flow and scope semantics).
-- Source: https://hermes-agent.nousresearch.com/docs/developer-guide/terminal-environment-plugin (pinned to v0.23.1)
+- Source: https://hermes-agent.nousresearch.com/docs/developer-guide/terminal-environment-plugin (pinned to v1.0.0, retrieved 2026-12-09)
 
 ### Migration (v0.22 -> v0.23)
 
 - `singularity` is no longer a built-in backend or reserved name; it is the official out-of-tree Singularity/Apptainer plugin.
+
+### Background processes and `cleanup()`
+
+A background command (`terminal(background=true)`) on a non-local backend is polled through the environment object that spawned it. When Hermes tears that environment down (`cleanup()` on session close, idle reaping, or eviction after a connection failure), it marks those processes `lost` so their pollers stop, but only after `cleanup()` returned without raising (or reported the sandbox already gone, a 404 / "not found"). If your `cleanup()` only drops a connection and the jobs keep running where the same environment object can still reach them (the built-in SSH backend reconnects on the next `execute()`), declare it so the poller keeps collecting the real exit code:
+
+```python
+class AcmeEnvironment(BaseEnvironment):
+    cleanup_stops_processes = False  # cleanup() disconnects; jobs survive and stay reachable
+```
+
+The default is `True`. Raise from `cleanup()` only while the sandbox may still be live; once it is destroyed, log any later failure instead.
+
+### Hosted scopes
+
+A hosted deployment runs many tenants' agents in one Hermes process, each agent's commands, code, background processes and files living in that agent's own remote sandbox. A backend that provides those sandboxes sets `serves_hosted_scopes = True`. With a hosted `hermes_scope.Scope` bound (a tenant other than `local`), Hermes refuses every backend without it, the built-ins included.
+
+- Identity: the sandbox is the agent's, not the task's or the session's: `SandboxIdentity(scope.tenant, scope.agent)` from `terminal_backends/hosted_scope.py`. `create_environment` additionally receives `scope=` and `sandbox=`, and `task_id` is `sandbox.key`. Create or resume the sandbox that `sandbox` names and nothing else.
+- Guard: Hermes wraps the environment in `ScopedEnvironment`; every call first checks that the bound scope names the same agent (else `CrossAgentHandleRefused`) and passes it to your method as `scope=`. Implement `execute`, `cleanup`, `stop_idle`, `start_process`, `attach_process`, `stop_process`, plus `fetch_file`, `fetch_realpath` and `get_temp_dir` when present, each accepting `scope=`; otherwise creation is refused with `HostedSandboxRequired`. An idle hosted sandbox is suspended with `stop_idle`, never destroyed in its place; a sandbox with a background process still running is never reaped.
+- Tools: terminal, `execute_code` (remote kernel), background processes and the file tools all go through your environment and never touch the host filesystem; media the agent names is read inside the sandbox. Tools with no sandbox route yet (browser, computer use, image/video generation, TTS, skills, cron, delegation, kanban, MCP servers from the agent's config, checkpoints, `@`-references, etc.) fail closed in a hosted scope.
+- Long-lived processes: `start_process(self, name, argv, *, child_env=None, scope)` -> `ProcessStream`, `attach_process(self, name, *, scope)` -> `ProcessStream | None`, `stop_process(self, name, *, scope)` -> `bool`. `ProcessStream` (from `sandbox_scope`) holds byte pipes `stdin` / `stdout` and a `poll()`; every operation checks the bound scope.
+- Credentials never reach a hosted sandbox as values from the secret store (no credential broker exists yet).
+- Conformance: `terminal_backends/conformance.py` holds the isolation checks Hermes runs against its recording stub backend (`tests/tools/test_sandbox_scope_conformance.py`); run the same checks against your provider.
 
 ### File tools and the host filesystem
 
@@ -142,7 +164,7 @@ class AcmeBoxEnvironment(BaseEnvironment):
 
 `default_cwd` is read on every command, so keep it cheap (no network calls). Relative paths are ignored, because Hermes would anchor them on the host.
 
-### Bot Desktop and `computer_use`: `supports_streams` + `exec_prefix()`
+### Agent screen and `computer_use`: `supports_streams` + `exec_prefix()`
 
 The screen, `computer_use` and the browser follow the terminal into Docker and SSH sandboxes (and the Singularity plugin's) by spawning long-lived processes there with stdin and stdout left open. A plugin backend opts in by (1) setting `supports_streams = True` on the provider (`bot_desktop.placement: auto` then places the screen inside your backend instead of refusing) and (2) giving the environment an `exec_prefix(*, user=None, interactive=True)` method that returns a local argv running whatever follows inside the sandbox with stdin/stdout open (shape of `docker exec -i <container>`), or `None` when it can't right now. Hermes appends `bash -c <script>` as separate words, so the sandbox needs `bash`. Return a list, not a command string.
 
