@@ -2,7 +2,7 @@
 name: rive
 description: >
   Rive アニメーションランタイム Web/React。useRive, useRiveFile, useStateMachineInput, RiveComponent, State Machine,
-  Data Binding, ViewModel/ViewModelInstance, Events, Layout/Fit/Alignment, .riv。@rive-app/canvas, webgl2, react-canvas, react-webgl2, enableGPUCanvas, enableSettling, deferDecoding, inkbleed, CLI。Scripting/Luau, Artboard, Path/Paint/Renderer, WGSL。Focus/Gamepad/Text input, Script fetch/Security
+  Data Binding, ViewModel/ViewModelInstance, Events, Layout/Fit/Alignment, .riv。@rive-app/canvas, webgl2, react-canvas, react-webgl2, enableGPUCanvas, enableSettling, deferDecoding, inkbleed, Rive CLI。Scripting/Luau, Artboard, Path/Paint/Renderer, WGSL。Focus/Gamepad/Text input, Script fetch/Security
 user-invocable: false
 ---
 
