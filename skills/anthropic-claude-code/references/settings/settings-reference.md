@@ -206,7 +206,6 @@ Sections of the official page that hold each key's entry (the Topic column below
 | `sandbox.credentials.files` | Block or mask reads of a credential file inside the sandbox | Sandbox settings | Any file |
 | `sandbox.credentials.preset` | Choose whether the sandbox hides common credential locations such as `~/.ssh` and `~/.aws` | Sandbox settings | User or managed |
 | `sandbox.credentials.sigv4` | Choose whether streaming, presigned, or SigV4A AWS requests fail or pass through | Sandbox settings | User or managed |
-| `sandbox.credentials.preset` | string: `"standard"` or `"none"` | `"standard"` |
 | `sandbox.enabled` | Turn on Bash sandboxing on macOS, Linux, and WSL2 | Sandbox settings | Any file |
 | `sandbox.enableWeakerNestedSandbox` | Run the Linux sandbox inside an unprivileged container | Sandbox settings | Any file |
 | `sandbox.enableWeakerNetworkIsolation` | Let `gh`, `gcloud`, and `terraform` verify TLS behind a MITM proxy inside the sandbox on macOS | Sandbox settings | Any file |
@@ -500,6 +499,7 @@ Type and Default per key, copied from each key's entry on the official page. `un
 | `attributionProject` | string: a Project UUID or ID, or a billing group on a Claude apps gateway | unset |
 | `attributionProjectPolicy` | object with `default` (string, the Project UUID or ID) | none |
 | `customHeadersHelper` | string: absolute executable path or shell command line | unset |
+| `sandbox.credentials.preset` | string: `"standard"` or `"none"` | `"standard"` |
 | `desktopMcpServersListScope` | string: `"code"`, `"all"`, or `"off"` | unset (counts as `"code"`) |
 | `disableDirectMcpSkills` | Boolean | unset |
 | `disableWindowsBashCommandSplit` | Boolean | `false` |
@@ -509,7 +509,7 @@ Type and Default per key, copied from each key's entry on the official page. `un
 
 - Source: https://code.claude.com/docs/en/settings-reference.md (retrieved 2026-12-10). Rows for `allowedAdminConsoleOrgUUIDs` (v2.1.336+), `attributionProject` / `attributionProjectPolicy` (v2.1.305+), `customHeadersHelper` (v2.1.341+), `desktopMcpServersListScope`, `disableDirectMcpSkills` (v2.1.331+), `disableWindowsBashCommandSplit` (v2.1.319+), `enforceAnthropicSignIn` (v2.1.329+), and `sandbox.credentials.preset` (v2.1.341+) were added from the official index and key entries.
 - Changed in v2.1.341 (changelog): sandboxed commands no longer read saved SSH, cloud, and similar logins by default. Allow one location with `sandbox.filesystem.allowRead`, or all of them with `sandbox.credentials.preset` set to `"none"`. `customHeadersHelper` also arrives in v2.1.341; its refresh interval is `CLAUDE_CODE_CUSTOM_HEADERS_HELPER_TTL_MS` (default 300000).
-- Changed in v2.1.341 (changelog): a top-level `"defaultMode": "default"` in managed or user settings now starts sessions in manual mode instead of auto mode; MDM and `managed-settings.json` rules (except `cleanupPeriodDays`) are no longer ignored when server settings hold nothing valid.
+- Changed in v2.1.341 (changelog): `"defaultMode": "default"` under `permissions` (`permissions.defaultMode`, not a top-level key) in managed or user settings now starts sessions in manual mode instead of auto mode; MDM and `managed-settings.json` rules (except `cleanupPeriodDays`) are no longer ignored when server settings hold nothing valid.
 - Global config keys (`autoConnectIde`, `autoInstallIdeExtension`, `claudeInChromeDefaultEnabled`, `copyFullResponse`, `copyOnSelect`, `defaultToAgentsView`, `diffTool`, `externalEditorContext`, `leftArrowOpensAgents`, `prStatusFooterEnabled`, plus removed `permissionExplainerEnabled` and `teammateDefaultModel`) go in `~/.claude.json`, not a settings file; Claude Code ignores them in `settings.json`. Claude Code and `/config` write most of them for you.
 - Removed keys: `permissionExplainerEnabled` removed in v2.1.257 (with the `Ctrl+E` command explanation on Bash and PowerShell permission prompts); `teammateDefaultModel` removed in v2.1.234 (with its `/config` row); `taskOutputMaxChars` removed in v2.1.277 (with the `TaskOutput` tool it sized). Setting them has no effect on current versions.
 - Removed key: `subagentStatusLine` is no longer a setting as of v2.1.323: subagent rows always use the default look, and settings files that still hold the key load as before. The key is no longer listed on the official settings page.
