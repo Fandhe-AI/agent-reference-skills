@@ -163,12 +163,13 @@ $ flutter pub add firebase_data_connect
 
 - Install the Firebase CLI and sign in with `firebase login` first; detailed platform setup is in "Add Firebase to your Flutter app" (https://firebase.google.com/docs/flutter/setup). The complete plugin list is "Available Firebase Flutter plugins" (https://firebase.google.com/docs/flutter/setup#available-plugins).
 - Firebase Authentication supports email and password, phone numbers, anonymous sessions, and federated providers such as Google, Apple, and GitHub.
+- For a step-by-step walkthrough of adding, reading, updating, and deleting Firestore documents, follow the "Persist data with Cloud Firestore" recipe (`/cookbook/persistence/firestore`; see samples/firestore-persistence.md), or start from the Cloud Firestore quickstart.
 - Cloud Firestore is the recommended default for a scalable NoSQL database with realtime sync and offline caching (chat apps, collaborative tools, field service apps). Offline persistence is enabled by default on Android and Apple platforms and can be enabled on the web.
 - Firebase SQL Connect (formerly Firebase Data Connect) provides a managed PostgreSQL database and a generated type-safe Dart SDK built on `firebase_data_connect`; see the choose-a-database page for comparison.
 - Dart support for Cloud Functions for Firebase is experimental: enable the `dartfunctions` experiment in the Firebase CLI before running `firebase init functions`; the APIs might change before a stable release. It uses the `firebase_functions` and `firebase_admin_sdk` packages and lets a single Dart package share data models, JSON serialization, and validation between client and server (see "Sharing code between Flutter apps and Dart backends" on dart.dev).
 - Also listed: a blog post on hosting a Flutter app on the web with Firebase, a "Get to know Firebase for Flutter" codelab and video workshop, the FirebaseUI authentication codelab, Firebase AI Logic documentation, and community videos.
 - This page covers Firebase from Flutter; backend platforms and ORMs with their own APIs (such as supabase and drizzle) are covered by other skills.
-- Source: https://docs.flutter.dev/data-and-backend/firebase (flutter/website `acea420`, fetched 2026-11-14).
+- Source: https://docs.flutter.dev/data-and-backend/firebase (flutter/website `0a81940`, fetched 2026-12-10).
 
 ## Related
 

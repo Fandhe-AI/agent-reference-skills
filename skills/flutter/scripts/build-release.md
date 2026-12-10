@@ -177,7 +177,7 @@ With content hashing (Flutter 3.50 or later), for cache-busting across deploymen
 flutter build web --wasm --web-content-hash
 ```
 
-Hashed files can use `Cache-Control: public, max-age=31536000, immutable`; keep `index.html` and `flutter_bootstrap.js` on `no-cache`. Add `--static-assets-url=https://cdn.example.com/` (with the trailing `/`) to inject a CDN prefix, and `--no-web-resources-cdn` to bundle the rendering engine into `build/web/canvaskit/`.
+`--web-content-hash` inserts an eight-character content hash into entrypoint and `build/web/assets/**` filenames (for example `main.dart.HASH.js`), so don't reference those files by fixed URL; load assets through `rootBundle` or the asset APIs. Hashed files can use `Cache-Control: public, max-age=31536000, immutable`; keep `index.html` and `flutter_bootstrap.js` on `no-cache`. Add `--static-assets-url=https://cdn.example.com/` (with the trailing `/`) to inject a CDN prefix, and `--no-web-resources-cdn` to bundle the rendering engine into `build/web/canvaskit/`.
 
 Validate a release build locally by serving `build/web` (the docs name `python -m http.server 8000` or the `dhttpd` package).
 
@@ -187,17 +187,17 @@ Source: https://docs.flutter.dev/deployment/web
 
 ```sh
 npm install -g firebase-tools
-firebase experiments:enable webframeworks
 firebase init hosting
 ```
 
-Answer `yes` to using a web framework, choose `Flutter Web`, then deploy:
+At the prompts, select (or create) a Firebase project, enter `build/web` as the public directory, choose whether to configure a single-page app, and answer `no` if asked to overwrite an existing `build/web/index.html`. Then build and deploy:
 
 ```sh
+flutter build web
 firebase deploy
 ```
 
-`firebase deploy` runs `flutter build web --release` automatically.
+`firebase deploy` no longer builds the app (the earlier `webframeworks` experiment flow did). To build on every deploy, add `"predeploy": ["flutter build web"]` to the `"hosting"` section of `firebase.json`.
 
 ## Obfuscate a build
 
