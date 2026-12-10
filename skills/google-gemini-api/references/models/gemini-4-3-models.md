@@ -76,6 +76,7 @@ All cards also list Code execution, Function calling, Search grounding, Structur
 - Gemini 3.7 Flash and 3.5 Flash are deprecated and automatically routed; Gemini 3.8 Flash card describes it as "our most intelligent Flash model, engineered for long-horizon software engineering, autonomous agents, and complex enterprise workflows".
 - Docs fetched 2026-11-14 (the Gemini 4 Carbon / Argon / Hydrogen and Gemini 3.x cards were re-checked against the current pages). Computer use is GA as of 2026-10-30 per the changelog, so the earlier "Supported (Preview)" labels no longer appear on the cards. The Gemini 3.1 Pro and 3.7 Flash cards link `/docs/latest-model` (the 3.7 card says it is the page for Gemini 3.8 Flash).
 - API surface: Interactions API and generateContent (the Flash-Lite card's code uses generateContent; the Gemini 4 models explicitly do not support explicit caching, which is a generateContent feature).
+- `gemini-4-neon` (GA 2026-11-18) has no section here; see `whats-new-gemini-4-neon.md`. `gemini-4-argon` is deprecated (routes to `gemini-4-carbon` on 2026-12-15) and Carbon / Argon standard pricing is $4.00 / $20.00 per 1M tokens since 2026-12-01 (see `whats-new-gemini-4-carbon.md`). Cards in this file were not re-fetched on 2026-12-10.
 
 ## Related
 

@@ -27,6 +27,8 @@ In `generateContent` the corresponding enum values are `AUDIO_L16`, `AUDIO_MULAW
 | `gemini-2.5-pro-preview-tts` | Text / Audio | 8,192 / 16,384 | Preview | December 2025 |
 | `gemini-2.5-flash-native-audio-preview-12-2025` | Audio, video, text / Audio and text | 131,072 / 8,192 | Preview | September 2025 |
 | `gemini-3.1-flash-live-preview` | Text, images, audio / Text and audio | 131,072 / 65,536 | Legacy preview; update to Gemini 3.8 Live | March 2026 |
+| `gemini-4-live` | Text, images, audio, video / Text and audio | 131,072 / 65,536 | Current (December 2, 2026) | December 2026 |
+| `gemini-4-live-translate` | Audio (speech) / Audio (translated speech) | not re-extracted (card not fetched) | Current (December 2, 2026) | December 2026 |
 | `gemini-3.8-live` | Text, images, audio / Text and audio | 131,072 / 65,536 | Stable | September 2026 |
 | `gemini-3.8-live-extended-thinking` | Text, images, audio / Text and audio | 131,072 / 65,536 | Stable | September 2026 |
 | `gemini-3.5-live-translate-preview` | Audio (speech) / Audio (translated speech) and Text (transcript) | 131,072 / 65,536 | Preview | June 2026 |
@@ -61,6 +63,9 @@ Capabilities:
 - Live API is v1beta only per the api-versions table; Live models are not available through the Batch API.
 - Docs fetched 2026-10-16; the Gemini 3.8 Flash TTS, 3.8 Flash-Lite TTS, 3.8 Live, 3.8 Live Extended Thinking and 3.1 Flash Live cards (and the deprecation dates above) were re-checked on 2026-11-14 with no other changes; the Voice remixing guide was added to the voice ecosystem on 2026-11-04 (changelog). Supported-language tables (130 languages for Flash TTS, 101 for Flash-Lite TTS, BCP-47 table for Transcribe) are on the source pages and not reproduced here.
 - Distance: Gemini Live / TTS differ from the Realtime API and TTS in openai-realtime-audio.
+- Gemini 4 Live (`gemini-4-live`, source https://aistudio.google.com/docs/models/gemini-4-live, fetched 2026-12-10): unified real-time audio model on the Live API. Fast default mode (omit `thinking_level` or set `MINIMAL`) cuts Time to First Audio by over 3x versus Gemini 3.8 Live and supports `NON_BLOCKING` and `BLOCKING` function calls and function response scheduling; deeper thinking mode (`thinking_level` `LOW`, `MEDIUM`, `HIGH`) requires `NON_BLOCKING` function declarations and `server_content.interaction_status` tracking, and does not support `BLOCKING` calls or scheduling. Adds the extended voice library (over 2,000 preset voices), voice replication for Tier 3 projects (designed voices are not supported), Proactive Video, `send_context_update` mid-session instruction and tool updates, and upgraded telephony VAD. Supports function calling, Google Search grounding, audio generation and thinking (configurable); Batch API, Flex, Priority and caching are not supported. Token pricing matches Gemini 3.8 Live (changelog December 2, 2026).
+- Gemini 4 Live Translate (`gemini-4-live-translate`): real-time speech-to-speech translation across more than 70 languages (4,900+ language pairs); optional extended voice library via `speechConfig`, instant voice replication remains the default, Voices API voices are not supported (changelog December 2, 2026; the model card page itself was not fetched). The deprecations page (fetched 2026-12-10) now names `gemini-4-live` as the replacement for `gemini-3.8-live`, `gemini-3.8-live-extended-thinking`, `gemini-3.1-flash-live-preview`, `gemini-2.5-flash-native-audio-preview-12-2025` and the older Live models, and `gemini-4-live-translate` for `gemini-3.5-live-translate-preview`.
+- Source: https://aistudio.google.com/docs/models/gemini-4-live (fetched 2026-12-10). The other cards in this file were not re-fetched on 2026-12-10 (still as of 2026-11-14).
 
 ## Related
 

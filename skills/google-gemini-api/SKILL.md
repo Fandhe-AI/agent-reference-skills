@@ -2,9 +2,9 @@
 name: google-gemini-api
 description: >
   Google Gemini API (Gemini Developer API) の Interactions API, generateContent,
-  GenAI SDK (google-genai / @google/genai 3.x), Gemini 4 Carbon / Hydrogen, Decisions API, Live API,
+  GenAI SDK (google-genai / @google/genai), Gemini 4 Neon / Carbon / Hydrogen, Decisions API, Live API,
   ephemeral tokens, Managed Agents, Deep Research, function calling, Google Search grounding, File Search,
-  Files API, thought signatures, Nano Banana, Omni, Veo, Lyria, Batch API, Flex / Priority, OpenAI 互換, gemini-api CLI。
+  Files API, thought signatures, Nano Banana 3, Omni, Veo, Lyria, Batch API, Flex / Priority, OpenAI 互換, gemini-api。
 user-invocable: false
 ---
 
@@ -14,18 +14,19 @@ Google Gemini API (Gemini Developer API, `ai.google.dev`) のリファレンス�
 
 ## 対象バージョン
 
-- Docs fetched 2026-11-14（URL に版なし。Markdown twin は `https://aistudio.google.com/docs/<slug>.md`）。公式ドキュメントは `ai.google.dev/gemini-api/docs` から `aistudio.google.com/docs`（API リファレンスは `aistudio.google.com/api-reference`）へ移転済みで、旧 URL は 301 で解決する。既存ページの `source:` は旧 `ai.google.dev` URL のまま（新規ページは新ホスト）。
+- Docs fetched 2026-11-14。2026-12-10 に changelog / models / deprecations / libraries と新モデル 3 ページ（Neon・Nano Banana 3・Gemini 4 Live）を再取得（URL に版なし。Markdown twin は `https://aistudio.google.com/docs/<slug>.md`）。公式ドキュメントは `ai.google.dev/gemini-api/docs` から `aistudio.google.com/docs`（API リファレンスは `aistudio.google.com/api-reference`）へ移転済みで、旧 URL は 301 で解決する。既存ページの `source:` は旧 `ai.google.dev` URL のまま（新規ページは新ホスト）。
 - API: Interactions API v1 (GA) / v1beta。SDK 3.x の既定は `v1`（2.x は `v1beta`）。Live API・Ephemeral Tokens・Agents / Managed Agents・Webhooks・Explicit Context Caching は `v1beta` のみのため、SDK 3.x では `api_version="v1beta"` を明示する（`migration/api-versions.md`）
-- 最新モデル: Gemini 4 Carbon（2026-11-10 GA）/ Gemini 4 Hydrogen（11-12 GA、`xhigh` thinking level）/ Gemini 4 Argon（10-13 GA）/ Gemini 3.8 系。Decisions API（Gemini Decision 1、11-11）。Gemini API CLI `gemini-api`（beta）
-- SDK（2026-11-14 実測。2026-10-16 の baseline は括弧内）:
-  - `google-genai` 3.3.0 (PyPI)（2.31.0）
-  - `@google/genai` 3.3.0 (npm latest)（2.30.0）
-  - `google.golang.org/genai` v1.77.0（v1.75.0）
-  - `com.google.genai:google-genai` 2.3.0 (Maven)（1.57.0）
-  - `Google.GenAI` 2.1.0 (NuGet)（1.26.1）
+- 最新モデル: Gemini 4 Neon（2026-11-18 GA、有料のみ）/ Gemini 4 Carbon（11-10 GA）/ Gemini 4 Hydrogen（11-12 GA、`xhigh` thinking level）/ Gemini 4 Live・Live Translate（12-02）/ Nano Banana 3（`gemini-nano-banana-3`、12-08 GA）/ Gemini 3.8 系。Gemini 4 Argon は非推奨（2026-12-15 に `gemini-4-carbon` へ自動ルーティング）。Carbon / Argon の導入価格は 11-30 終了。Decisions API（Gemini Decision 1、11-11）。Gemini API CLI `gemini-api`（beta）
+- 停止予定: `lyria-realtime-exp` と Live Music API（`live.music.connect`）は 2026-12-15 停止（代替なし。非リアルタイムは `lyria-3.5`）
+- SDK（2026-12-10 実測。2026-11-14 の値は括弧内）:
+  - `google-genai` 3.9.0 (PyPI)（3.3.0）
+  - `@google/genai` 3.9.0 (npm latest)（3.3.0）
+  - `google.golang.org/genai` v1.82.0（v1.77.0）
+  - `com.google.genai:google-genai` 2.8.0 (Maven)（2.3.0）
+  - `Google.GenAI` 2.5.0 (NuGet)（2.1.0）
 - SDK 3.0 の破壊的変更: 既定 API version が `v1`、Python は既定 HTTP クライアントが `httpx2`、JS は Node.js 22 以上必須、`CodeExecutionResultStep.result` が union 型（`getting-started/libraries.md`）
-- SDK の GitHub 原本はタグ `python-genai@v3.3.0` / `js-genai@v3.3.0` / `go-genai@v1.77.0`（リポジトリ googleapis/python-genai 等のタグ `v3.3.0`）。旧 baseline は `python-genai@v2.31.0` / `js-genai@v2.30.0` / `go-genai@v1.75.0`
-- 未追従: 2026-10-16 取得の既存ページのうち、changelog（2026-10-26 〜 11-12）に変更が載っていないページは再取得していない。Maven / NuGet の 2.x の破壊的変更は未調査
+- SDK の GitHub 原本はリポジトリ googleapis/python-genai・js-genai のタグ `v3.9.0`、googleapis/go-genai のタグ `v1.82.0`。前回は `v3.3.0` / `v1.77.0`、旧 baseline は `v2.31.0` / `v2.30.0` / `v1.75.0`
+- 未追従: 2026-10-16 / 11-14 取得の既存ページのうち、changelog に変更が載っていないページは再取得していない。changelog（2026-11-17 〜 12-08）の次の項目は本文未収録: Genie 4（`genie-4`）、Tool retrieval（Preview）、Mid-conversation system instructions（`system_input` step）、Office / OpenDocument ファイルの入力とスライス、Gemini 3.5 Transcribe の voice editing、Gemini 4 の durable implicit caching、Managed Agents Dashboard、Gemini 4 Live Translate のモデルカード。`generate-content/` `interactions-core/` `media-generation/image-generation.md` の Nano Banana 3 固有パラメータ、`live-realtime/` の `gemini-4-live` 対応は未更新（`gemini-3.8-live` の例が残る）。Python / JS 3.4.0〜3.9.0 と Go / Maven / NuGet の破壊的変更は未調査（Python のリリースノートのみ確認）
 
 ## 近接スキルとの棲み分け
 
@@ -91,7 +92,7 @@ skills/google-gemini-api/
     models/
       README.md
       models-catalog.md  gemini-4-3-models.md  gemini-2-models.md  gemini-3-developer-guide.md
-      whats-new-gemini-4-carbon.md  whats-new-gemini-4-hydrogen.md  whats-new-gemini-4-argon.md
+      whats-new-gemini-4-carbon.md  whats-new-gemini-4-hydrogen.md  whats-new-gemini-4-argon.md  whats-new-gemini-4-neon.md
       whats-new-gemini-3-8.md  whats-new-gemini-3-7.md  whats-new-gemini-3-6.md  whats-new-gemini-3-5.md
       agent-models.md  audio-live-models.md  image-video-models.md  music-models.md
       embedding-models.md  specialized-models.md
@@ -144,7 +145,7 @@ skills/google-gemini-api/
 | 画像生成 (Nano Banana)・Omni・Veo・TTS・音楽生成 (Lyria)・voice design / remixing | media-generation | [references/media-generation/README.md](references/media-generation/README.md) |
 | Managed Agents・Antigravity agent・Deep Research・environments・credentials・hooks | managed-agents | [references/managed-agents/README.md](references/managed-agents/README.md) |
 | Batch API・Flex / Priority inference・webhooks・rate limits・pricing・エラー対処 | platform-ops | [references/platform-ops/README.md](references/platform-ops/README.md) |
-| モデル一覧・世代別 what's new (Gemini 4 Carbon / Hydrogen / Argon, 3.8)・埋め込み / 音声 / 画像動画 / agent モデル | models | [references/models/README.md](references/models/README.md) |
+| モデル一覧・世代別 what's new (Gemini 4 Neon / Carbon / Hydrogen / Argon, 3.8)・埋め込み / 音声 / 画像動画 / agent モデル | models | [references/models/README.md](references/models/README.md) |
 | generateContent から Interactions への移行・SDK 移行・破壊的変更・非推奨・OpenAI 互換 | migration | [references/migration/README.md](references/migration/README.md) |
 | REST エンドポイント・リクエスト / レスポンス仕様 (v1 / v1beta) を確認したい | rest-reference | [references/rest-reference/README.md](references/rest-reference/README.md) |
 | 典型的な使い方を知りたい | samples | [samples/README.md](samples/README.md) |

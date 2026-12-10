@@ -39,6 +39,7 @@ On all non-realtime Lyria cards: Audio generation Supported; Caching, Code execu
 - The catalog page lists Lyria 3.5, Lyria 3 Clip, Lyria 3 Pro and Lyria RealTime under "Music generation models"; `lyria-3.5-pro-preview` and `lyria-3.5-clip-preview` appear only as card pages.
 - Lyria RealTime is documented under "Realtime music generation" (Live API, v1beta only per the api-versions table).
 - Docs fetched 2026-10-16. API surface: Lyria 3.x via the Music generation guide (Interactions API / generateContent have separate guides in this skill); Lyria RealTime via the Live API.
+- Deprecation (changelog December 8, 2026; deprecations page fetched 2026-12-10): `lyria-realtime-exp` is deprecated and shuts down on December 15, 2026. It is the only model on the Live Music API (`BidiGenerateMusic` endpoint); Live Music sessions will fail with WebSocket close errors, REST calls return HTTP `4xx`, requests are not rerouted, and the GenAI SDK `live.music.connect` methods retire on the same date. There is no drop-in real-time replacement; for non-real-time generation use `lyria-3.5` or `lyria-3-clip-preview`. The `lyria-realtime-exp` row and Lyria RealTime pages in this skill describe the pre-shutdown behaviour.
 
 ## Related
 
