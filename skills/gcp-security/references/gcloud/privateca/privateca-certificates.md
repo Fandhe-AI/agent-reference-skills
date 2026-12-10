@@ -51,14 +51,14 @@ EXAMPLES
     To create a certificate using a CSR:
 
         $ gcloud privateca certificates create frontend-server-tls \
-          --issuer-pool=my-pool --issuer-location=us-west1 \
+          --issuer-pool=ISSUER_POOL_ID --issuer-location=us-west1 \
           --csr=./csr.pem --cert-output-file=./cert.pem --validity=P30D \
           --project=PROJECT_ID
 
     To create a certificate using a client-generated key:
 
         $ gcloud privateca certificates create frontend-server-tls \
-          --issuer-pool=my-pool --issuer-location=us-west1 \
+          --issuer-pool=ISSUER_POOL_ID --issuer-location=us-west1 \
           --generate-key --key-output-file=./key \
           --cert-output-file=./cert.pem --dns-san=www.example.com \
           --use-preset-profile=leaf_server_tls \
@@ -454,8 +454,8 @@ EXAMPLES
 
         $ gcloud privateca certificates describe frontend-server-tls \
             --issuer-pool=ISSUER_POOL_ID --issuer-location=us-west1 \
-            --format="value(pemCertificate)" > ./frontend-server-tls.crt \
-            --project=PROJECT_ID
+            --project=PROJECT_ID \
+            --format="value(pemCertificate)" > ./frontend-server-tls.crt
 
 POSITIONAL ARGUMENTS
      CERTIFICATE resource - The certificate for which to obtain metadata. The
@@ -551,15 +551,13 @@ The following is equivalent to the first example above.
 
         $ gcloud privateca certificates export CERTIFICATE_ID \
             --issuer-pool=ISSUER_POOL_ID --output-file=cert.pem \
-            --project=PROJECT_ID \
-            --issuer-location=ISSUER_LOCATION
+            --project=PROJECT_ID
 
 The following is equivalent to the second example above.
 
         $ gcloud privateca certificates export CERTIFICATE_ID \
             --issuer-pool=ISSUER_POOL_ID --include-chain --output-file=chain.pem \
-            --project=PROJECT_ID \
-            --issuer-location=ISSUER_LOCATION
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      CERTIFICATE resource - The certificate to export. The arguments in this
