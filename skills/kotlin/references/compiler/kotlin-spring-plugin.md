@@ -86,7 +86,7 @@ Annotations the plugin makes `open`:
 - Maven: support is provided by the `kotlin-maven-allopen` plugin dependency.
 - The Kotlin version in the official examples is the `springBootSupportedKotlinVersion` macro, rendered here as 2.4.21 (docs `v.list` at `JetBrains/kotlin-web-site` commit `d37bdfc24c84752337ad01c57d18f3df7ee0e2e0`, retrieved 2026-12-10), not the latest Kotlin version 2.5.0.
 - The Gradle Groovy DSL variant (`id "org.jetbrains.kotlin.plugin.spring" version "..."`) is shown in the official page alongside the Kotlin DSL.
-- Source: https://kotlinlang.org/docs/kotlin-spring-plugin.html (kotlin-web-site 2f28ab9, fetched 2026-11-14)
+- Source: https://kotlinlang.org/docs/kotlin-spring-plugin.html (`JetBrains/kotlin-web-site` commit `d37bdfc24c84752337ad01c57d18f3df7ee0e2e0`, retrieved 2026-12-10)
 
 ## Related
 

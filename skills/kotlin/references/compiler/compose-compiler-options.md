@@ -46,7 +46,7 @@ Configuring the Compose compiler directly:
 ## Notes
 
 - Source: https://kotlinlang.org/docs/compose-compiler-options.html (`JetBrains/kotlin-web-site` commit `d37bdfc24c84752337ad01c57d18f3df7ee0e2e0`, retrieved 2026-12-10).
-- Source inconsistency: the official example still shows `ComposeFeatureFlag.PausableComposition` and `ComposeFeatureFlag.OptimizeNonSkippingGroups`, but the Kotlin 2.5.0 compatibility guide (https://kotlinlang.org/docs/compatibility-guide-24.html) lists both as deprecated in 2.4.0 and raised to errors in 2.5.0 (features enabled by default); the examples above use placeholders for that reason. `StrongSkipping` and `IntrinsicRemember` flags were removed in 2.5.0.
+- Source inconsistency: the official example still shows `ComposeFeatureFlag.PausableComposition` and `ComposeFeatureFlag.OptimizeNonSkippingGroups`, but the Kotlin 2.4.x compatibility guide (https://kotlinlang.org/docs/compatibility-guide-24.html, which also records the 2.5.0 follow-up) lists both as deprecated in 2.4.0 and raised to errors in 2.5.0 (features enabled by default); the examples above use placeholders for that reason. `StrongSkipping` and `IntrinsicRemember` flags were removed in 2.5.0.
 - The Gradle plugin provides defaults for several options that were only specified manually before Kotlin 2.0. If you set any of them with `freeCompilerArgs`, Gradle reports a duplicate options error.
 - This page covers compiler plugin configuration only. Compose UI APIs (Composable, Modifier, remember) are in android-compose-ui.
 
