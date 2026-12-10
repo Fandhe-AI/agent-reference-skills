@@ -39,7 +39,7 @@ Executable names for the dependency. Default: plugin name.
 
 ### boolean
 
-Mark arguments as boolean type.
+Mark arguments as boolean type. By default, arguments are expected to have string values. Set to `true` to have only `string` arguments take a value, like Node.js does.
 
 ### config
 
@@ -51,7 +51,7 @@ Arguments containing config file paths. Shorthand `true` sets alias, string, and
 
 ### fromArgs
 
-Parse return value as new script:
+Parse return value as new script. Can be an array of strings, or a function that returns an array of strings, parsed separately. A function can also return a string to have it parsed as shell script text, for tools that run the command in a shell (e.g. `env-cmd --use-shell`):
 
 ```javascript
 { fromArgs: ['exec'] }  // nodemon --exec "node index.js"
@@ -65,9 +65,13 @@ Shorthand for Node import aliases:
 { import: ['r', 'experimental-loader', 'require', 'loader'] }
 ```
 
+### passToConfig
+
+Set to `true` to receive invocations from package scripts in `options.configArgs`. Each invocation contains the parsed `args` and the working directory (`cwd`). The Vite plugin uses these to match `--mode` to the config file the command selects. Knip omits invocations after a shell directory change when it cannot determine their working directory.
+
 ### positional
 
-`true` to use first positional argument as entry point.
+`true` to use first positional argument as entry point, or a function that returns the positional arguments to use as entry points.
 
 ### resolve
 
@@ -85,6 +89,14 @@ Function returning inputs from parsed arguments:
 (parsed: ParsedArgs) => parsed['flag'] ? [toDependency('package')] : []
 ```
 
+### stopEarly
+
+Set to `true` to stop parsing options at the first positional argument, like Node.js does with `node [options] script.js [arguments]`. The arguments after it belong to the script.
+
 ### string
 
 Mark arguments as strings (prevents number conversion by minimist).
+
+## Notes
+
+- Source: https://knip.dev/writing-a-plugin/argument-parsing (knip@6.55.0 docs, retrieved 2026-12-10)

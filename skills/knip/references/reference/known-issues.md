@@ -2,7 +2,11 @@
 
 Source: https://knip.dev/reference/known-issues
 
-## 1. Exceptions from Config Files
+## 1. Config Files
+
+Many plugins import config files such as `webpack.config.js` and `vite.config.ts` to find entry files and dependencies. That avoids many false positives, but sometimes causes the issues below: exceptions, unhandled rejections, working directory, path aliases and JSON5 syntax.
+
+### Exceptions from Config Files
 
 Plugins may throw exceptions when loading config files in Knip's environment.
 
@@ -29,7 +33,15 @@ ERROR: Please fix or visit https://knip.dev/reference/known-issues
 
 The named file is the one Knip was loading or whose work was still running. When a dependency shared between config files causes the rejection, another file may be named. Sometimes updating the dependency that causes the rejection helps (upgrading `fumadocs-mdx` to v15.2.1 or later resolved the reported case). See the workarounds above for more.
 
-## 2. Path Aliases in Config Files
+### Working Directory in Config Files
+
+Knip loads configuration files in workspaces without changing the working directory. In a monorepo, such a file runs from the directory Knip was started in, typically the root, while the tool itself usually runs from the workspace directory. In the file and the libraries it calls, `process.cwd()` returns that directory and relative file paths resolve from it. This may result in an error, or in a file that loads fine but behaves differently, for example when it generates files based on the working directory.
+
+**Workarounds:**
+- Use absolute paths based on the location of the configuration file, e.g. with `import.meta.dirname` (or `__dirname`)
+- Disable loading the file (see Exceptions from Config Files)
+
+### Path Aliases in Config Files
 
 TypeScript path aliases may fail with "Cannot find module".
 
@@ -37,14 +49,30 @@ TypeScript path aliases may fail with "Cannot find module".
 - Convert to relative paths
 - Inject module support: `NODE_OPTIONS="--import tsx" knip`
 - Use Bun with knip-bun
+- See Exceptions from Config Files for more potential workarounds
 
-## 3. Nx Daemon
+### JSON5 Syntax in Config Files
+
+Knip parses `.json5` configuration files (e.g. `electron-builder.json5`) as JSON with comments and trailing commas. Other JSON5 syntax gives an error:
+
+```sh
+$ knip
+ERROR: Error loading electron-builder.json5 (Expected property name or '}' in JSON at position 5 (line 3 column 3))
+```
+
+Not supported: unquoted and single-quoted keys, single-quoted and multi-line strings, character escapes that JSON lacks (such as `\x41`), hexadecimal numbers, a leading or trailing decimal point, a leading `+`, `Infinity` and `NaN`, white space other than spaces, tabs and newlines.
+
+**Workarounds:**
+- Limit the file to supported syntax, e.g. use double-quoted keys and strings
+- Disable loading the file (see Exceptions from Config Files)
+
+## 2. Nx Daemon
 
 "Daemon process terminated and closed the connection"
 
 **Solution:** `NX_DAEMON=false knip`
 
-## 4. Raw transfer memory errors
+## 3. Raw transfer memory errors
 
 On machines with low RAM or Windows with Node.js >=22, oxc-parser raw transfer may fail under memory pressure with `RangeError: Array buffer allocation failed`.
 
@@ -54,7 +82,7 @@ On machines with low RAM or Windows with Node.js >=22, oxc-parser raw transfer m
 KNIP_DISABLE_RAW_TRANSFER=1 knip
 ```
 
-## 5. Stale cache results
+## 4. Stale cache results
 
 With `--cache`, configuration or path alias changes may leave results stale (e.g. an import still reported as unresolved after the missing file is added). Newly added `.gitignore` files are also not detected automatically.
 
@@ -62,4 +90,4 @@ With `--cache`, configuration or path alias changes may leave results stale (e.g
 
 ## Notes
 
-- Source: https://knip.dev/reference/known-issues (knip@6.45.1 docs, retrieved 2026-11-14)
+- Source: https://knip.dev/reference/known-issues (knip@6.55.0 docs, retrieved 2026-12-10)

@@ -26,6 +26,7 @@ knip --production
 ### What's Included
 
 - `entry` and `project` patterns suffixed with `!`
+- The default mode uses the `!`-suffixed patterns too, so there is no need to list them again without `!`
 - Production `entry` patterns from plugins (Next.js, Remix)
 - Only the `start` script from package.json
 - Excludes exports marked with `@internal`
@@ -72,4 +73,4 @@ knip --production --exclude types
 
 ## Notes
 
-- Source: https://knip.dev/features/production-mode (knip@6.45.1 docs, retrieved 2026-11-14)
+- Source: https://knip.dev/features/production-mode (knip@6.55.0 docs, retrieved 2026-12-10)

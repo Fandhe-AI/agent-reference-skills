@@ -37,7 +37,7 @@ const config = ['.nycrc', '.nycrc.{json,yml,yaml}', 'nyc.config.{js,cjs,mjs}', '
 const resolveConfig = config => {
   const extend = config?.extends ?? [];
   const requires = config?.require ?? [];
-  return [extend, requires].flat().map(id => toDeferResolve(id));
+  return [extend, requires].flat().map(id => toModule(id));
 };
 
 const plugin = { title, enablers, isEnabled, config, resolveConfig };
@@ -62,11 +62,15 @@ const resolveConfig = localConfig => {
 ```javascript
 const resolveFromAST = (program) => {
   const componentPaths = getComponentPaths(program);
-  return [...production, ...componentPaths].map(id => toProductionEntry(id));
+  return [...production, ...componentPaths].map(id =>
+    toEntry(id, { production: true })
+  );
 };
 ```
 
 `resolveFromAST` accesses dynamic configuration values not available in parsed objects.
+
+When `resolveFromAST` returns a plain array, including `[]`, Knip combines it with any inputs from `resolveConfig`. If the AST supplies all inputs for a JavaScript or TypeScript config, return `{ inputs, isLoadConfig: false }` to skip loading that file. For other file types or an AST with parse errors, Knip discards the object result and follows the plugin's usual loading behavior.
 
 ## Custom Resolution (Fallback)
 
@@ -96,4 +100,5 @@ JSON, YAML, TOML, JavaScript, TypeScript, plain text.
 ## Notes
 
 - Use `entry` instead of `config` when the config file has no entry-point options or string dependency references; Knip would only add the `config` files as entry files anyway
-- Source: https://knip.dev/writing-a-plugin (knip@6.45.1 docs, retrieved 2026-11-14)
+- Input helpers such as `toModule`, `toEntryPath` and `toEntry` tell Knip what a plugin found and how to handle it; choose the helper that matches the tool's input (see Inputs). The earlier `toDeferResolve` / `toProductionEntry` helpers no longer exist in the 6.55.0 docs
+- Source: https://knip.dev/writing-a-plugin (knip@6.55.0 docs, retrieved 2026-12-10)
