@@ -10,16 +10,18 @@ supabase init
 
 `supabase/` ディレクトリと `config.toml` を生成する。
 
-## VS Code 設定付きで初期化
+## IDE 設定を対話的に構成して初期化（CLI 3.6.0）
 
 ```sh
-supabase init --with-vscode-settings
+supabase init --interactive
 ```
 
-## IntelliJ IDEA 設定付きで初期化
+CLI 3.6.0 の `supabase init -h` に `--with-vscode-settings` / `--with-intellij-settings` は無い（v2 系のフラグ）。`init` は v3.4.0 から `supabase/config.jsonc` を生成する。
+
+## config.toml を維持して初期化
 
 ```sh
-supabase init --with-intellij-settings
+supabase init && supabase config convert --to toml
 ```
 
 ## ローカル環境の起動
