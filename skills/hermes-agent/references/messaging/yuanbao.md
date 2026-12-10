@@ -8,7 +8,7 @@ Hermes connects to Yuanbao, Tencent's enterprise messaging platform, over a WebS
 hermes plugins install yuanbao
 ```
 
-Plugins are installed per profile; use `hermes -p <profile> plugins install yuanbao` for another profile. Restart the gateway afterwards so it serves the platform. The plugin source is `NousResearch/hermes-labs-plugins` (`yuanbao` directory), which carries the full setup guide.
+Plugins are installed per agent; use `hermes -p <profile> plugins install yuanbao` for another agent. Restart the gateway afterwards so it serves the platform. The plugin source is `NousResearch/hermes-labs-plugins` (`yuanbao` directory), which carries the full setup guide.
 
 The names are unchanged from the v0.22.2 core adapter. Environment (v0.22.2 page, same names in the plugin):
 
@@ -57,12 +57,12 @@ Tools from the plugin: `yb_query_group_info`, `yb_query_group_members`, `yb_send
 - Auto-sethome: the first user to message the bot becomes the home channel owner (a first DM upgrades a group home channel to direct). `/sethome` sets it manually.
 - Sends a waiting message on slow responses; message dedup; typing indicator. `hermes gateway run -vv` enables verbose logging.
 - Adapted: the v0.22.2 Hermes page lists YUANBAO_WS_URL / YUANBAO_API_DOMAIN with example.com placeholders, but the same page states both have built-in defaults; they are shown here as commented optional overrides.
-- Source: https://hermes-agent.nousresearch.com/docs/user-guide/messaging/yuanbao (pinned to v0.23.1)
+- Source: https://hermes-agent.nousresearch.com/docs/user-guide/messaging/yuanbao (pinned to v1.0.0)
 
 ### Migration (v0.22 -> v0.23): Yuanbao moved out of core
 
 - The Yuanbao gateway platform and `yb_*` tools are no longer in Hermes core; they ship as the `yuanbao` plugin from the Hermes Labs catalog (`hermes plugins install yuanbao`). All names stay the same: the `YUANBAO_*` variables, the `platforms.yuanbao` block (and the legacy `gateway.yuanbao` block) in `config.yaml`, the `yuanbao` toolset and the tool names.
-- Upgrading needs nothing: every profile already using Yuanbao (`YUANBAO_APP_ID` or `YUANBAO_APP_KEY` plus `YUANBAO_APP_SECRET` in `.env`, `platforms.yuanbao` enabled, or the `yuanbao` / `hermes-yuanbao` toolset listed for another platform) gets the plugin installed automatically by `hermes update` or on the profile's first start (honours `security.allow_lazy_installs`). A failed attempt is retried with a backoff; `hermes update` always retries. This happens once per profile: after `hermes plugins remove yuanbao` it stays removed.
+- Upgrading needs nothing: every agent already using Yuanbao (`YUANBAO_APP_ID` or `YUANBAO_APP_KEY` plus `YUANBAO_APP_SECRET` in `.env`, `platforms.yuanbao` enabled, or the `yuanbao` / `hermes-yuanbao` toolset listed for another platform) gets the plugin installed automatically by `hermes update` or on the profile's first start (honours `security.allow_lazy_installs`). A failed attempt is retried with a backoff; `hermes update` always retries. This happens once per profile: after `hermes plugins remove yuanbao` it stays removed.
 - The core dependency repair note (`hermes pm repair` for `websockets` / `httpx`) was dropped from the page.
 
 ## Related

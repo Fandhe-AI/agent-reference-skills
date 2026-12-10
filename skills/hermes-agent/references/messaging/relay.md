@@ -12,7 +12,7 @@ hermes gateway enroll \
 
 `enroll` redeems the single-use token for per-gateway credentials and writes `GATEWAY_RELAY_ID`, `GATEWAY_RELAY_SECRET`, `GATEWAY_RELAY_DELIVERY_KEY` (plus `GATEWAY_RELAY_URL` / `GATEWAY_RELAY_WAKE_URL` when supplied) into `~/.hermes/.env`. Restart the gateway afterwards.
 
-To keep a profile off the relay:
+To keep an agent off the relay:
 
 ```yaml
 platforms:
@@ -45,7 +45,8 @@ platforms:
 - `enroll` refuses to run in managed/hosted installs. Explicit `enabled: false` wins over any relay URL.
 - 401 at enroll: re-login (`hermes auth add nous`); 403: token invalid / expired / used / other tenant. WebSocket close 4401 after a successful handshake means the secret was revoked and relay is disabled.
 - Use native adapters (Telegram, Discord, ...) if you run your own bots directly.
-- Source: https://hermes-agent.nousresearch.com/docs/user-guide/messaging/relay (pinned to v0.23.1)
+- Inbound attachments missing, with a log line saying a `/relay/media/` URL "is not on the relay origin" (v1.0 docs): the gateway sends its bearer only to the origin of `GATEWAY_RELAY_URL`, but the connector mints re-host URLs from its `PUBLIC_BASE_URL`. Point both at the same scheme, host and port.
+- Source: https://hermes-agent.nousresearch.com/docs/user-guide/messaging/relay (pinned to v1.0.0)
 
 ## Related
 

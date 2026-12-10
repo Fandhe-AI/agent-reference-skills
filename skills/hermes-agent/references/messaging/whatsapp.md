@@ -31,7 +31,7 @@ hermes gateway
 | `whatsapp.unauthorized_dm_behavior` | `pair` / `ignore` | `ignore` keeps a private number silent |
 | `whatsapp.reply_prefix` | string | Header on replies (default `☤ **Hermes Agent**`; empty disables) |
 | `whatsapp.send_read_receipts` | bool (default `false`) | Mark accepted inbound messages read |
-| `platforms.whatsapp.extra.bridge_port` | int | Bridge port (launch profile 3000; secondaries pick 3001-3999) |
+| `platforms.whatsapp.extra.bridge_port` | int | Bridge port (launch agent 3000; secondaries pick 3001-3999) |
 | `gateway.platforms.whatsapp.extra.text_batch_delay_seconds` | float (default 0.3, max 2.0) | Debounce quiet period; `0` disables batching |
 | `gateway.platforms.whatsapp.extra.text_batch_split_delay_seconds` | float (default 1.0, max 4.0) | Extended delay near split threshold |
 | `WHATSAPP_DEBUG` | env | `true` logs raw message events to `bridge.log` |
@@ -47,7 +47,26 @@ hermes gateway
 - Responses split at 4,096 characters; Markdown converted (`**bold**` -> `*bold*`, `# Heading` -> `*Heading*`, links -> `text (url)`).
 - Voice in: `.ogg` opus transcribed by STT; voice out: MP3 attachments. Native polls (clarify-as-poll; never for approvals) and location pins supported in bot mode.
 - For a stable business bot see the Cloud API page (official Meta path, needs a public webhook URL).
-- Source: https://hermes-agent.nousresearch.com/docs/user-guide/messaging/whatsapp (pinned to v0.23.1)
+- Source: https://hermes-agent.nousresearch.com/docs/user-guide/messaging/whatsapp (pinned to v1.0.0)
+
+### Changes in v1.0.0 (from v0.23.1)
+
+- A 405 reconnect loop means WhatsApp refused the WhatsApp Web build, not that the account logged out; do not re-pair for it. Update Hermes first (`hermes update`).
+- WhatsApp Web version: the bridge looks the build up on every connect (Baileys' published version and web.whatsapp.com, newest wins; falls back to the newest build seen in this run, then to the build bundled with Baileys). On a 405 it backs off from 3 s up to 5 minutes, logs the build and its source to `bridge.log`, and `/health` reports `waVersion`, `waVersionSource` and `versionRefusals`. Pairing stops at once with the close code. Emergency pin in the agent's `config.yaml` (three dot-separated numbers; `""` or absent = automatic; the pin wins over lookups; a value under `platforms.whatsapp.extra` wins over other locations; a malformed value stops the connection with status `whatsapp_web_version_invalid`; takes effect after `hermes gateway restart` or the next pairing run; remove it once automatic resolution works again):
+
+```yaml
+# ~/.hermes/config.yaml (or ~/.hermes/profiles/<name>/config.yaml)
+whatsapp:
+  web_version: "2.3000.1023456789"   # three dot-separated numbers; "" or absent = automatic
+```
+
+- Bridge adoption: a bridge left running by a crashed gateway is adopted only when it was started with the settings this gateway would use (DM and group policy, allowlists, mode, reply prefix, read receipts, other bridge settings, and the bridge's `package.json`); otherwise it is restarted without re-pairing (one started by an older Hermes is restarted once). Changing any bridge setting (including `web_version`, debug, owner-message forwarding, message length, chunk delay, send timeout, media cache directories) restarts the bridge on the next connection without re-pairing.
+- Bridge API authentication: the bridge (loopback only) requires a bearer token on every route, read from `platforms/whatsapp/session/.bridge-token` (owner-only, created by the gateway on first start; every newly spawned bridge gets a fresh secret). The gateway adopts a running bridge only after it proves it holds the secret via `GET /auth-proof`; a listener that fails the proof is never stopped by port, and once this session's bridge was stopped by its pidfile a listener still holding the port fails WhatsApp with `whatsapp_bridge_foreign_session`. Cron and `hermes send` read the same file and never create it (`No WhatsApp bridge token` until the gateway has started the session). A bridge launched by hand without `HERMES_WHATSAPP_BRIDGE_TOKEN` refuses to serve.
+- Wake words: regex wake words go in `mention_patterns`; a captionless voice note matches them only with `voice_mention_patterns: true` (transcribed first; off by default because every unaddressed group voice note then goes to your STT provider; the turn reuses the transcript).
+- The session directory stays owner-only (`0700`) and the bridge writes its key files and `bridge.log` (which carries QR pairing payloads) as `0600`; managed (NixOS/systemd) installs and containers keep the modes their umask or mount sets.
+- Customer-facing bot: if the bot number answers customers (`WHATSAPP_ALLOWED_USERS=*`, `WHATSAPP_ALLOW_ALL_USERS=true`, or a customer list), set `display.platforms.whatsapp.tool_progress` to `"off"` (default `new`) and `interim_assistant_messages: false` (default `true`), set a home channel to your own operator chat (`platforms.whatsapp.home_channel` with `platform` and `chat_id`, or `WHATSAPP_HOME_CHANNEL`; otherwise every new session's first message gets a `/sethome` prompt and anyone running `/sethome` takes over cron delivery), and set `extra.allow_admin_from` / `group_allow_admin_from` so customers keep only `/help` and `/whoami` (plus `user_allowed_commands`); send `/whoami` from your phone for the exact ID. `hermes whatsapp` warns when bot mode allows everyone and no home channel is set.
+- Troubleshooting additions: pairing that stops with "WhatsApp closed the connection before linking (405 ...)" means WhatsApp rejected this build (rerun `hermes whatsapp`, `hermes update`, or pin `whatsapp.web_version`); `bridge.log` repeating "WhatsApp refused WhatsApp Web ... (405 ...)" means the session is fine, do not re-pair; "WhatsApp cannot decrypt incoming messages ... (Bad MAC)" means the paired session no longer decrypts (dashboard shows `retrying`, `/health` reports `healthy: false` with a `decrypt` block): re-pair from the dashboard or `hermes whatsapp`. Re-pair after bridge crashes only if the log says the session logged out.
+- Terminology: the docs now say "agent" for "profile" (section "Multiple agents"; the launch agent uses bridge port 3000, secondaries pick the first free port in 3001-3999).
 
 ## Related
 

@@ -33,7 +33,7 @@ mcp_servers:
 
 ```bash
 # Reload after config changes (inside a session)
-/reload-mcp
+/reload mcp
 
 # Expose Hermes itself as an MCP server (official mcp-serve plugin)
 hermes plugins install mcp-serve
@@ -57,4 +57,5 @@ hermes plugins install mcp-serve
 - Set `enabled: false` to preserve a config block without connecting.
 - Ensure `npx` (JS servers) and `uvx` (Python servers) are available in `$PATH`.
 - Migration (v0.22 -> v0.23): running Hermes as an MCP server moved from the built-in `hermes mcp serve` to the `mcp-serve` plugin (`hermes plugins install mcp-serve`, then `hermes mcp-serve`). An MCP client configured with `"args": ["mcp", "serve"]` changes them to `["mcp-serve"]`; tool names and parameters are unchanged, and `hermes mcp serve` now prints the new spelling and the install line.
-- Source: https://hermes-agent.nousresearch.com/docs/user-guide/features/mcp (pinned to v0.23.1)
+- v1.0.0: the MCP catalog was removed. `hermes mcp install`, `catalog` and `picker` only print the `hermes mcp add` command to use (`install` exits 1); servers installed from the catalog earlier are ordinary `mcp_servers` entries and keep working. The session reload command is `/reload mcp` (v0.23: `/reload-mcp`). `hermes mcp reauth <name>` or `reauth --all` re-authenticates OAuth servers. A scheme-less proxy value such as `proxy.corp:3128` is read as `http://proxy.corp:3128`.
+- Source: https://hermes-agent.nousresearch.com/docs/user-guide/features/mcp (pinned to v1.0.0, retrieved 2026-12-09)

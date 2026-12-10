@@ -35,7 +35,7 @@ curl http://localhost:3978/health   # ok
 | `TEAMS_HOME_CHANNEL` / `TEAMS_HOME_CHANNEL_NAME` | Cron / proactive delivery conversation |
 | `TEAMS_PORT` | Webhook port (default `3978`) |
 | `TEAMS_REQUIRE_MENTION` / `platforms.teams.require_mention` | Answer only @mentions / replies in channels and group chats (default `false`) |
-| `platforms.teams.extra.delivery_mode` | `graph` or `incoming_webhook` (meeting summaries; inert without the `teams_pipeline` plugin) |
+| `platforms.teams.extra.delivery_mode` | `graph` or `incoming_webhook` (meeting summaries; inert unless the `teams-pipeline` catalog plugin is installed and enabled) |
 | `extra.chat_id` / `team_id` + `channel_id` / `access_token` / `incoming_webhook_url` | Delivery targets |
 
 ## Notes
@@ -47,7 +47,8 @@ curl http://localhost:3978/health   # ok
 - Microsoft Graph caveat: app-only (application permission) posting to channels / chats is limited to migration scenarios (Teamwork.Migrate.All); see https://learn.microsoft.com/en-us/graph/api/channel-post-messages.
 - Always set `TEAMS_ALLOWED_USERS`; unauthorized messages are silently dropped.
 - Adapted: prefixed `cd ~/.hermes/hermes-agent &&` (as in the upstream ACP / DingTalk / SMS pages) because `pm` lives in the Hermes install checkout.
-- Source: https://hermes-agent.nousresearch.com/docs/user-guide/messaging/teams (pinned to v0.23.1)
+- Meeting-summary delivery is handled by this adapter when the `teams-pipeline` catalog plugin is installed (`hermes plugins install teams-pipeline --enable`; see Teams Meetings); the settings only take effect once the plugin binds itself to the `msgraph_webhook` ingress.
+- Source: https://hermes-agent.nousresearch.com/docs/user-guide/messaging/teams (pinned to v1.0.0)
 
 ## Related
 

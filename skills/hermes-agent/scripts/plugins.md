@@ -124,8 +124,10 @@ hermes plugins install mcp-serve
 
 ## 注記
 
+v1.0.0 の変更: `hermes plugins config <name>`（別名 `configure` / `settings`）は、プラグインが宣言した `config_schema` の各キー（`plugins.entries.<id>.settings` に保存）と `requires_env` の各変数（エージェントの `.env` に保存、秘密値はマスク入力）を対話式に編集する。`hermes plugins idle-tasks [name] [--pause TASK | --resume TASK]` はプラグインが `ctx.register_idle_task` で登録したアイドルタスクの一覧と一時停止・再開を行う。メモリプロバイダーの ByteRover / RetainDB は同梱ではなくなり、plugin catalog の非サポート Hermes Labs プラグインとして導入する。Teams 会議パイプラインは公式 `teams-pipeline` プラグイン（`hermes plugins install teams-pipeline --enable`）になった。
+
 v0.23 の変更: `hermes plugins update`（名前なし）で更新可能なプラグインを一括更新できる。
 
-- Source: https://hermes-agent.nousresearch.com/docs/reference/cli-commands (pinned to v0.23.1)
-- Source: https://hermes-agent.nousresearch.com/docs/user-guide/import-from-other-agents (pinned to v0.23.1)
-- Source: https://hermes-agent.nousresearch.com/docs/user-guide/features/mcp (pinned to v0.23.1)
+- Source: https://hermes-agent.nousresearch.com/docs/reference/cli-commands (pinned to v1.0.0, retrieved 2026-12-09)
+- Source: https://hermes-agent.nousresearch.com/docs/user-guide/import-from-other-agents (pinned to v1.0.0, retrieved 2026-12-09)
+- Source: https://hermes-agent.nousresearch.com/docs/user-guide/features/mcp (pinned to v1.0.0, retrieved 2026-12-09)
