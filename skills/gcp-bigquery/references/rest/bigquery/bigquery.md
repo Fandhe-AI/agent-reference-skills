@@ -6,7 +6,7 @@ source: https://bigquery.googleapis.com/$discovery/rest?version=v2
 
 ## Signature / Usage
 
-Base URL: `https://bigquery.googleapis.com/bigquery/v2`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v2). The URL and parameters shown for a method come from the first version on its `Versions` line; a request or response type marked with a version, such as `Type` (v1), applies to that version and links to the definition of that version, a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and parameters of another version, see the Discovery document of that version under Source in Notes.
+Base URL: `https://bigquery.googleapis.com/bigquery/v2`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v2). The URL and parameters shown for a method come from the first version on its `Versions` line; a request or response type marked with a version, such as `Type` (v1), applies to that version and links to the definition of that version, a type marked with several versions, such as `Type` (v1, v1beta1), has one definition for those versions, a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and parameters of another version, see the pinned Discovery document of that version linked on the `Generated from` line in Notes.
 
 ### `bigquery.datasets.delete`
 
@@ -431,7 +431,7 @@ Authorization: Bearer ACCESS_TOKEN
 | `all` | query | boolean | no | Whether to list all datasets, including hidden ones |
 | `filter` | query | string | no | An expression for filtering the results of the request by label. The syntax is `labels.<name>[:<value>]`. Multiple filters can be AND-ed together by connecting with a space. Example: `labels.department:receiving labels.active`. See Filtering datasets using labels (https://cloud.google.com/bigquery/docs/filtering-labels#filtering_datasets_using_labels) for details. |
 | `maxResults` | query | integer (uint32) | no | The maximum number of results to return in a single response page. Leverage the page tokens to iterate through the entire collection. |
-| `pageToken` | query | string | no | Page token, returned by a previous call, to request the next page of results |
+| `pageToken` | query | string | no | Page token, returned by a previous call, to request the next page of results In the REST JSON response the field is `nextPageToken` (`DatasetList`); pass its value as `pageToken`. |
 
 ### `bigquery.datasets.patch` parameters
 
@@ -511,7 +511,7 @@ Authorization: Bearer ACCESS_TOKEN
 | `maxCreationTime` | query | string (uint64) | no | Max value for job creation time, in milliseconds since the POSIX epoch. If set, only jobs created before or at this timestamp are returned. |
 | `maxResults` | query | integer (uint32) | no | The maximum number of results to return in a single response page. Leverage the page tokens to iterate through the entire collection. |
 | `minCreationTime` | query | string (uint64) | no | Min value for job creation time, in milliseconds since the POSIX epoch. If set, only jobs created after or at this timestamp are returned. |
-| `pageToken` | query | string | no | Page token, returned by a previous call, to request the next page of results. |
+| `pageToken` | query | string | no | Page token, returned by a previous call, to request the next page of results. In the REST JSON response the field is `nextPageToken` (`JobList`); pass its value as `pageToken`. |
 | `parentJobId` | query | string | no | If set, show only child jobs of the specified parent. Otherwise, show all top-level jobs. |
 | `projection` | query | string enum | no | Restrict information returned to a set of selected fields Values: `full`, `minimal`. |
 | `stateFilter` | query | repeated string enum | no | Filter for job state Values: `done`, `pending`, `running`. |
@@ -545,7 +545,7 @@ Authorization: Bearer ACCESS_TOKEN
 | `projectId` | path | string | yes | Required. Project ID of the models to list. |
 | `datasetId` | path | string | yes | Required. Dataset ID of the models to list. |
 | `maxResults` | query | integer (uint32) | no | The maximum number of results to return in a single response page. Leverage the page tokens to iterate through the entire collection. |
-| `pageToken` | query | string | no | Page token, returned by a previous call to request the next page of results |
+| `pageToken` | query | string | no | Page token, returned by a previous call to request the next page of results In the REST JSON response the field is `nextPageToken` (`ListModelsResponse`); pass its value as `pageToken`. |
 
 ### `bigquery.models.patch` parameters
 
@@ -566,7 +566,7 @@ Authorization: Bearer ACCESS_TOKEN
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
 | `maxResults` | query | integer (uint32) | no | `maxResults` unset returns all results, up to 50 per page. Additionally, the number of projects in a page may be fewer than `maxResults` because projects are retrieved and then filtered to only projects with the BigQuery API enabled. |
-| `pageToken` | query | string | no | Page token, returned by a previous call, to request the next page of results. If not present, no further pages are present. |
+| `pageToken` | query | string | no | Page token, returned by a previous call, to request the next page of results. If not present, no further pages are present. In the REST JSON response the field is `nextPageToken` (`ProjectList`); pass its value as `pageToken`. |
 
 ### `bigquery.routines.delete` parameters
 
@@ -606,7 +606,7 @@ Authorization: Bearer ACCESS_TOKEN
 | `datasetId` | path | string | yes | Required. Dataset ID of the routines to list |
 | `filter` | query | string | no | If set, then only the Routines matching this filter are returned. The supported format is `routineType:{RoutineType}`, where `{RoutineType}` is a RoutineType enum. For example: `routineType:SCALAR_FUNCTION`. |
 | `maxResults` | query | integer (uint32) | no | The maximum number of results to return in a single response page. Leverage the page tokens to iterate through the entire collection. |
-| `pageToken` | query | string | no | Page token, returned by a previous call, to request the next page of results |
+| `pageToken` | query | string | no | Page token, returned by a previous call, to request the next page of results In the REST JSON response the field is `nextPageToken` (`ListRoutinesResponse`); pass its value as `pageToken`. |
 | `readMask` | query | string (google-fieldmask) | no | If set, then only the Routine fields in the field mask, as well as project_id, dataset_id and routine_id, are returned in the response. If unset, then the following Routine fields are returned: etag, project_id, dataset_id, routine_id, routine_type, creation_time, last_modified_time, and language. |
 
 ### `bigquery.routines.setIamPolicy` parameters
@@ -678,7 +678,7 @@ Authorization: Bearer ACCESS_TOKEN
 | `datasetId` | path | string | yes | Required. Dataset ID of row access policies to list. |
 | `tableId` | path | string | yes | Required. Table ID of the table to list row access policies. |
 | `pageSize` | query | integer (int32) | no | The maximum number of results to return in a single response page. Leverage the page tokens to iterate through the entire collection. |
-| `pageToken` | query | string | no | Page token, returned by a previous call, to request the next page of results. |
+| `pageToken` | query | string | no | Page token, returned by a previous call, to request the next page of results. In the REST JSON response the field is `nextPageToken` (`ListRowAccessPoliciesResponse`); pass its value as `pageToken`. |
 
 ### `bigquery.rowAccessPolicies.testIamPermissions` parameters
 
@@ -755,7 +755,7 @@ Authorization: Bearer ACCESS_TOKEN
 | `projectId` | path | string | yes | Required. Project ID of the tables to list |
 | `datasetId` | path | string | yes | Required. Dataset ID of the tables to list |
 | `maxResults` | query | integer (uint32) | no | The maximum number of results to return in a single response page. Leverage the page tokens to iterate through the entire collection. |
-| `pageToken` | query | string | no | Page token, returned by a previous call, to request the next page of results |
+| `pageToken` | query | string | no | Page token, returned by a previous call, to request the next page of results In the REST JSON response the field is `nextPageToken` (`TableList`); pass its value as `pageToken`. |
 
 ### `bigquery.tables.patch` parameters
 
@@ -789,9 +789,9 @@ Authorization: Bearer ACCESS_TOKEN
 
 ## Notes
 
-- Generated from the Discovery document(s) v2 of `bigquery` (retrieved 2026-11-14). Resources on this page: datasets, jobs, models, projects, routines, rowAccessPolicies, tabledata, tables.
+- Generated from the Discovery document(s) v2 of `bigquery` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/bigquery.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v2 (revision 20261009) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/bigquery.v2.json). Resources on this page: datasets, jobs, models, projects, routines, rowAccessPolicies, tabledata, tables.
 - The Required column is `yes` for path variables and required parameters, and `conditional` when the description says "Required if ..." (mutually exclusive alternatives), when a `parent.child` parameter is required only inside an optional parent message or one branch of a oneof, or when the description says that some requests must specify it (for example, `options.requestedPolicyVersion` must be 3 to get a policy with conditional role bindings). Path variables are `yes` unless a note below names an alternative route without them.
-- Message schemas (the request and response types named above) are listed under `references/rest-schemas/bigquery/`; they are the `schemas` section of the Discovery documents in Source.
+- Message schemas (the request and response types named above) are listed under `references/rest-schemas/bigquery/`; they are the `schemas` section of the pinned Discovery documents linked on the `Generated from` line.
 - Regional endpoints: the Discovery document (`bigquery` v2, revision 20261009) also lists 25 endpoints of the form `https://bigquery.LOCATION.rep.googleapis.com/` (Regional Endpoint), for LOCATION in `asia-south1`, `asia-south2`, `europe-west1`, `europe-west10`, `europe-west2`, `europe-west3`, `europe-west4`, `europe-west6`, `europe-west8`, `europe-west9`, `me-central2`, `northamerica-northeast1`, `northamerica-northeast2`, `us-central1`, `us-central2`, `us-east1`, `us-east4`, `us-east5`, `us-east7`, `us-south1`, `us-west1`, `us-west2`, `us-west3`, `us-west4`, `us-west8`. The method URLs above use the global host `https://bigquery.googleapis.com/`; to send a request through one of these endpoints, replace the host with the endpoint for the resource's location (for example `https://bigquery.asia-south1.rep.googleapis.com/`) and keep the path.
 - Corrected from the Discovery document: the `datasetId` description of `bigquery.datasets.undelete` reads "Required. Dataset ID of dataset being deleted", and the `projectId` / `datasetId` / `tableId` descriptions of `bigquery.rowAccessPolicies.insert` and `.update` read "Required. Project ID of the table to get the row access policy." (likewise Dataset ID / Table ID), the text of `rowAccessPolicies.get`; the table describes the dataset to restore and the table of the row access policy to create or update.
 - Corrected from the Discovery document: the `bigquery.datasets.list`, `models.list`, `routines.list` and `tables.list` descriptions also state legacy dataset-role requirements, "Lists all datasets in the specified project to which the user has been granted the READER dataset role." (datasets.list) and "Requires the READER dataset role." (models.list, routines.list, tables.list); the summaries above omit them and keep the "IAM Permissions" part of the same descriptions (roles such as `roles/bigquery.metadataViewer` contain these permissions without data access; see `references/iam/`).
