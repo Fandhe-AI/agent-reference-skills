@@ -204,7 +204,7 @@ curl https://api.anthropic.com/v1/organizations/spend_limits \
     -H "X-Api-Key: $ANTHROPIC_ADMIN_KEY"
 ```
 
-List Spend Limits は beta ヘッダー `anthropic-beta: spend-limit-reads-2026-09-26` が必須で、Claude Enterprise 専用（Claude Console 非対応）。公式 API リファレンスの例は環境変数名に `ANTHROPIC_API_KEY` を使うが、本ファイルでは `ANTHROPIC_ADMIN_KEY` に統一している。`scope_type[]` / `limit`（1〜1000）/ `page` で絞り込める。以降の Spend Limits 節は公式ガイドの例で、`anthropic-beta` ヘッダーを付けていない。
+List Spend Limits は beta ヘッダー `anthropic-beta: spend-limit-reads-2026-09-26` が必須。Claude Enterprise 向けで、Claude Console 組織は早期アクセス preview（Anthropic のアカウントチームへ申請）。公式 API リファレンスの例は環境変数名に `ANTHROPIC_API_KEY` を使うが、本ファイルでは `ANTHROPIC_ADMIN_KEY` に統一している。`scope_type[]` / `limit`（1〜1000）/ `page` で絞り込める。以降の Spend Limits 節は公式ガイドの例で、`anthropic-beta` ヘッダーを付けていない。
 
 ## Spend Limits: 各メンバーの effective spend limit 一覧の取得
 
@@ -214,7 +214,7 @@ curl "https://api.anthropic.com/v1/organizations/spend_limits/effective?limit=20
     -H "anthropic-version: 2023-06-01"
 ```
 
-`read:spend_limits` スコープが必要。Claude Enterprise 専用。金額は課金通貨の minor unit（USD ならセント）の文字列で、`amount` が `null` なら unlimited。
+`read:spend_limits` スコープが必要。Claude Enterprise 向け（Claude Console 組織は早期アクセス preview）。金額は課金通貨の minor unit（USD ならセント）の文字列で、`amount` が `null` なら unlimited。
 
 ## Spend Limits: 単一 spend limit の取得
 

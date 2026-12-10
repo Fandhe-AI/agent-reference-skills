@@ -50,13 +50,14 @@ curl https://api.anthropic.com/v1/messages \
 - CLI sign-in, WIF, and App Attest give a short-lived token for one workspace; WIF acts as a service account
 - If `ANTHROPIC_API_KEY` is set, the SDK and CLI use it and skip CLI sign-in and WIF; a credential passed in code comes before the variable. Check with `ant auth status`; full order on the WIF reference page (credential precedence)
 - Browser apps: call the API from your own back end. A direct browser request is CORS and needs `anthropic-dangerous-direct-browser-access: true` (TypeScript SDK: `dangerouslyAllowBrowser`); ZDR or a customer-managed encryption key on the workspace blocks browser requests with 401 `authentication_error` (`CORS requests are not allowed for this Organization`). A request forwarded by a back end keeps the browser's `Origin` header and is treated as a browser request
-- API keys and WIF grant the same access to Claude API endpoints; App Attest tokens are scoped to a workspace, expire after one hour, and authorize only Messages API calls.
-- Key expiration: choose a preset (3h/1d/7d/30d), a custom duration, or **Never** when creating a key at Settings → API keys. Organization max-expiration policy can limit or disable **Never**. Expiration is set at creation time and cannot be changed afterward.
-- Anthropic emails the key creator before expiration (7 days before for keys with lifetime ≥14 days, 1 day before for lifetime ≥7 days); shorter-lived keys expire without a warning email.
+- API keys and WIF grant the same access to Claude API endpoints; App Attest tokens are scoped to a workspace, expire after one hour, and authorize only Messages and token counting calls (per the App Attest page and the Authentication page's App Attest card, retrieved 2026-12-10).
+- Key expiration: choose a preset (3 hours, 1 day, 7 days, or 30 days), a custom date and time, or **Never** when creating a key on the API keys page (`platform.claude.com/keys/api-keys`) in the Claude Console. An organization maximum-expiration policy limits presets and custom dates to that maximum and does not offer **Never**. Expiration is set at creation time and cannot be changed afterward.
+- If the key lasts at least 3 days, Anthropic emails the key's creator before it expires.
 - An expired key returns `401 authentication_error` on use; expired keys cannot be reactivated, only replaced.
 - The Admin API reports each key's `expires_at` on List/Retrieve API Keys endpoints (`null` when no expiration is set).
 - Store keys in a secrets manager and revoke any leaked key regardless of expiration.
-- Source: https://platform.claude.com/docs/en/manage-claude/authentication (retrieved 2026-12-10). The key-expiration notes above are from an earlier retrieval and are not re-verified against the current Developer API keys page
+- Source: https://platform.claude.com/docs/en/manage-claude/authentication (retrieved 2026-12-10)
+- Source: https://platform.claude.com/docs/en/manage-claude/api-keys (retrieved 2026-12-10; key expiration)
 
 ## Related
 

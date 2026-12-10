@@ -48,7 +48,7 @@ curl "https://api.anthropic.com/v1/organizations/users?limit=20" \
 
 ## Notes
 
-- The current official page no longer mentions the `anthropic-beta: ce-user-management-2026-07-13` header for groups and custom roles; its examples send only `x-api-key` and `anthropic-version` (the SDK and CLI use the `beta` namespace, e.g. `client.beta.organization.rbac_groups`). Only the sign-out endpoint requires a beta header
+- The `anthropic-beta: ce-user-management-2026-07-13` header for groups and custom roles is deprecated (the official `anthropic-beta` value list says it is no longer needed, retrieved 2026-12-10); the examples send only an API credential and `anthropic-version` (the SDK and CLI use the `beta` namespace, e.g. `client.beta.organization.rbac_groups`). Only the sign-out endpoint requires a beta header
 - Sign out everywhere: the request has no body and ends the person's sessions, trusted devices, and OAuth tokens across their whole Claude account (other organizations and individual plans included); the member keeps their seat and role and can sign in again at once. The primary owner cannot be signed out (400 `cannot_sign_out_primary_owner`); other 400s: `organization_not_enrolled_in_beta`, missing beta header. Retrying is safe (200). It has no separate rate limit and works under any SSO mode. To keep someone out, remove them or disable them in the identity provider
 - Scopes: member/invite `GET` need `read:members`, `POST`/`DELETE` need `write:members`; assigning `managed` additionally needs `write:rbac_groups`; a `read:org_audit` key can call every `GET`
 - Plugins and Claude Tag are Enterprise-only beta endpoints; the IP allowlist is beta for both organization types
