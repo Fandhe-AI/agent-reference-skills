@@ -8,7 +8,7 @@ Beta. A model alias is a pool of models that an application calls by one name, s
 
 ## Signature / Usage
 
-Call an alias on the `/ai/run` REST endpoint with `custom/<alias-name>` as the model and `cf-aig-gateway-id` to select the gateway (set `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN`; replace `my-gateway` and the alias).
+Call an alias (works with `/ai/run`, `/ai/v1/chat/completions`, `/ai/v1/responses`, and `/ai/v1/messages`) on the `/ai/run` REST endpoint with `custom/<alias-name>` as the model and `cf-aig-gateway-id` to select the gateway (set `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN`; replace `my-gateway` and the alias).
 
 ```bash
 curl "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/ai/run" \
@@ -101,6 +101,7 @@ Path prefix `/client/v4/accounts/{account_id}/ai-gateway/gateways/{gateway_id}`;
 
 ## Related
 
+- [features-multi-provider-routing.md](./features-multi-provider-routing.md)
 - [features-dynamic-routing.md](./features-dynamic-routing.md)
 - [features-auto-router.md](./features-auto-router.md)
 - [usage-rest-api.md](./usage-rest-api.md)

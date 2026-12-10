@@ -111,7 +111,7 @@ run();
 - Corrected from the official docs: private key read from a file instead of an inline literal; `crypto.webcrypto.subtle` used consistently; the `for await` loop ensures lines are processed in order and awaited (the original used an async `line` callback).
 - Hybrid encryption: a per-log AES-GCM key encrypts the data; that AES key is encrypted with your RSA public key (OAEP, SHA-256). The official page also shows an `openssl rsautl -decrypt` command for a generic encrypted file; it can only decrypt data small enough for direct RSA, so it does not apply to the hybrid AES-encrypted log bodies; use the script above.
 - All three are required: upload the public key, turn on Logpush in gateway settings, and create and enable a Logpush job (choose destination per https://developers.cloudflare.com/logs/logpush/logpush-job/enable-destinations/, e.g. R2 at https://developers.cloudflare.com/logs/logpush/logpush-job/enable-destinations/r2/, selecting the AI Gateway dataset). Pricing: https://developers.cloudflare.com/logs/logpush/pricing/.
-- Logpush exports regardless of whether log collection is on; `cf-aig-collect-log*` headers do not change what it exports. Limit increases are requested through a form linked from the official page.
+- Logpush exports regardless of whether log collection is on; `cf-aig-collect-log*` headers do not change what it exports, and exported logs include the encrypted request and response bodies even when payload collection is off. Limit increases are requested through a form linked from the official page.
 
 ## Related
 

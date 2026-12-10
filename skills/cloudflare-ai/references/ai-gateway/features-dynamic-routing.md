@@ -97,9 +97,9 @@ export default {
 | Type | Inputs | Outputs | Properties |
 |------|--------|---------|------------|
 | `start` | none | `next` | — (every route must start with it) |
-| `conditional` | Request | `true`, `false` | `conditions` using MongoDB-like operators `$eq`, `$ne`, `$in`, `$and`, `$or`, e.g. `{"metadata.plan": {"$eq": "free"}}` |
+| `conditional` | Request | `true`, `false` | `conditions` against request metadata using MongoDB-like operators `$eq`, `$ne`, `$in`, `$and`, `$or`, `$contains`, e.g. `{"metadata.plan": {"$eq": "free"}}` |
 | `percentage` | Request | up to 5 outputs keyed by percentage (e.g. `"10%"`); keys must sum to 100% | — |
-| `rate` | Request | `success`, optional `fallback` (route terminates if absent) | `limitType` ("count" or "cost"), `key` (e.g. `metadata.user_id`), `limit`, `window` (seconds) |
+| `rate` | Request | `success`, optional `fallback` (route terminates if absent) | `limitType` ("count" or "cost"), `key` (metadata key, e.g. `metadata.user_id`), `limit`, `window` (seconds) |
 | `model` | Request | `success` (model starts streaming), optional `fallback` (after all retries/timeout) | `provider`, `model`, `timeout` (ms), `retries` |
 | `end` | Request | none (empty `outputs`) | — returns last successful model response, else error |
 
@@ -131,6 +131,9 @@ export default {
 
 ## Notes
 
+- Conditional and rate / budget limit elements read request metadata only (`metadata.<key>`), not the request body, headers, model, or task. Available keys: custom metadata sent in `cf-aig-metadata`, and `metadata.cf.user_id` (added for Cloudflare Access user requests; absent for service tokens). To route on another value such as task type, add it to `cf-aig-metadata`. Missing keys evaluate as missing.
+- `$contains` matches one entry of a comma-separated string (metadata values cannot be arrays): with `cf-aig-metadata: {"groups": "engineering,finance"}`, `{"conditions": {"metadata.groups": {"$contains": "finance"}}}` is true. It trims spaces, is case-sensitive, and matches whole entries only (`finance` does not match `finance-readonly`).
+- Rate / budget `key` is a metadata key such as `metadata.user_id` or `metadata.cf.user_id`; requests without the key share one limit. To enforce budgets without falling back to another model use policies (features-policies.md); use a cost-based limit in a route when you want fallback after a budget is used up.
 - Concepts: Route (named, versioned; used as the model name `dynamic/<name>`), Nodes (Start, Conditional, Percentage, Model, Rate Limit, Budget Limit, End), Metadata (key-value context from your app, referenced in rules), Versions (each change makes a draft; deploy to go live; instant rollback).
 - Setup: gateway > **Routing** > **Create dynamic route** > Editor > define nodes > **Save** a version > deploy. Prerequisites: gateway authentication on and upstream provider keys stored with BYOK.
 - Dynamic routes accept only the OpenAI chat completions request shape (via `/ai/v1/chat/completions`, the AI binding, or `/compat/chat/completions`); other formats such as Anthropic Messages return `400`. The `/ai/run` REST endpoint does not support dynamic routes; requests to it return `400` with error code `7003` (see [reference-troubleshooting.md](./reference-troubleshooting.md)).
@@ -145,5 +148,6 @@ export default {
 - [usage-chat-completion.md](./usage-chat-completion.md)
 - [usage-worker-binding-methods.md](./usage-worker-binding-methods.md)
 - [configuration-bring-your-own-keys.md](./configuration-bring-your-own-keys.md)
+- [features-policies.md](./features-policies.md)
 - [features-spend-limits.md](./features-spend-limits.md)
 - [observability-custom-metadata.md](./observability-custom-metadata.md)

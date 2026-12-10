@@ -117,6 +117,7 @@ export default {
 - The source recommends configuring external models natively through AI Gateway and the AI Search model settings; this manual pattern still works.
 - Retrieved chunk text is placed in a user message; treat indexed content as untrusted input to the model (prompt injection).
 - AI SDK specifics (`generateText`, providers) belong to the vercel-ai-sdk skill.
+- `cf` CLI variant (official page updated 2026-12): the Worker config can be `cloudflare.config.ts` (`bindings.aiSearchNamespace({ namespace: "default", dev: { remote: true } })` or `bindings.aiSearch({ name })`, `compatibilityDate` set) instead of the Wrangler file; create the project with `cf init <name>`, run `cf dev` (local URL usually `http://localhost:5173` instead of `http://localhost:8787`), `cf auth login`, and `cf deploy`; the Worker code is unchanged. The `cf` config declares the secret as `OPENAI_API_KEY: bindings.secret()`. Source: https://developers.cloudflare.com/ai-search/how-to/bring-your-own-generation-model/ (cloudflare-docs production e254aca, retrieved 2026-12-10).
 
 ## Related
 

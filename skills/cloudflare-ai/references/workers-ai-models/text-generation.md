@@ -81,7 +81,7 @@ Sixteen models in this table are flagged with a planned deprecation date of 2026
 
 ### Common input parameters
 
-Parameters shared by the catalog models are on [text-generation-parameters.md](./text-generation-parameters.md). Decision-style models (`@cf/cloudflare/clef`, `@cf/cloudflare/clef-flash`, `@cf/cloudflare/clef-omni`, `@cf/cloudflare/clairic`) are also listed as Text Generation on the Workers AI site but use a different request shape; see [decision-models.md](./decision-models.md).
+Parameters shared by the catalog models are on [text-generation-parameters.md](./text-generation-parameters.md). Decision-style models (`@cf/cloudflare/clef`, `@cf/cloudflare/clef-flash`, `@cf/cloudflare/clef-omni`, `@cf/cloudflare/clairic`, `@cf/cloudflare/clairic-flash`) are also listed as Text Generation on the Workers AI site but use a different request shape; see [decision-models.md](./decision-models.md).
 
 ## Notes
 

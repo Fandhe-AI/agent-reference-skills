@@ -6,7 +6,7 @@
 | Namespaces | Instance grouping, namespace vs instance bindings | [namespaces.md](./namespaces.md) |
 | Get started | Choosing a setup method, dashboard flow | [get-started.md](./get-started.md) |
 | Get started: Workers binding | Create, populate, query from a Worker | [get-started-workers.md](./get-started-workers.md) |
-| Get started: Wrangler | CLI quickstart | [get-started-wrangler.md](./get-started-wrangler.md) |
+| Get started: CLI | cf / Wrangler CLI quickstart | [get-started-cli.md](./get-started-cli.md) |
 | Get started: REST API | Create instance, upload, search over HTTP | [get-started-rest-api.md](./get-started-rest-api.md) |
 | Get started: Python SDK | Python quickstart | [get-started-python-sdk.md](./get-started-python-sdk.md) |
 | Bindings configuration | ai_search_namespaces and ai_search binding config | [bindings-configuration.md](./bindings-configuration.md) |
@@ -24,7 +24,7 @@
 | MCP endpoint | Built-in MCP search tool | [mcp.md](./mcp.md) |
 | Migration from AutoRAG | Legacy binding and REST migration, filter changes | [migration-from-autorag.md](./migration-from-autorag.md) |
 | Workers binding (legacy) | env.AI.autorag() reference | [workers-binding-legacy.md](./workers-binding-legacy.md) |
-| Wrangler commands | wrangler ai-search commands | [wrangler-commands.md](./wrangler-commands.md) |
+| CLI commands | cf and wrangler ai-search commands | [cli-commands.md](./cli-commands.md) |
 | Data sources | Built-in storage, file types, limits, OCR | [data-sources.md](./data-sources.md) |
 | R2 data source | R2 bucket source and metadata | [data-source-r2.md](./data-source-r2.md) |
 | Website data source | Crawling, headers, selectors, metadata | [data-source-website.md](./data-source-website.md) |

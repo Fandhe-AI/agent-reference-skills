@@ -261,6 +261,7 @@ export default {
 - Secrets are only available once deployed; use `.dev.vars` locally. Install `jose` with `npm i jose`.
 - The BigQuery service account and query are Google Cloud concepts; sampled tables must be cloned to your own GCP namespace to run job queries.
 - Source reference architecture: https://developers.cloudflare.com/reference-architecture/diagrams/ai/bigquery-workers-ai/ ; for scheduled ingestion use a Cron Trigger (cloudflare-workers).
+- `cf` variant: declare `BQ_CLIENT_EMAIL`, `BQ_PRIVATE_KEY`, `BQ_PRIVATE_KEY_ID`, `BQ_PROJECT_ID` as `bindings.secret()` in `cloudflare.config.ts`, keep values in `.dev.vars` (the key variable is `BQ_PRIVATE_KEY`, earlier `BQ_CLIENT_KEY`), run `cf dev` (http://localhost:5173) and `cf deploy --secrets-file .dev.vars`. Source: https://developers.cloudflare.com/workers-ai/guides/tutorials/using-bigquery-with-workers-ai/ (cloudflare-docs production e254aca, retrieved 2026-12-10).
 
 ## Related
 

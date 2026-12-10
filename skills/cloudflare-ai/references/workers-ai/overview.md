@@ -31,6 +31,7 @@ const answer = await env.AI.run('@cf/meta/llama-3.1-8b-instruct', {
 - Workers AI is generally available. Custom requirements (private custom models, higher limits): https://forms.gle/axnnpGDb6xrmR31T6
 - Feedback: the `#workers-ai` channel on https://discord.cloudflare.com ; Wrangler issues in https://github.com/cloudflare/workers-sdk/issues/new/choose
 - Use cases: https://developers.cloudflare.com/use-cases/ai/
+- The related-products list no longer includes Pages; full-stack apps use Workers with static assets. Source: https://developers.cloudflare.com/workers-ai/ (cloudflare-docs production e254aca, retrieved 2026-12-10).
 
 ## Related
 

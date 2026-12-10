@@ -56,6 +56,7 @@ const response = await env.AI.run(
 - Exceeding a limit returns an error; see Errors (`429`).
 - Custom requirements (private custom models or higher limits): Custom Requirements Form https://forms.gle/axnnpGDb6xrmR31T6
 - Batch payloads must be under 10 MB (see Batch API); LoRA constraints are on the LoRA page.
+- Inferences during local development (`cf dev` or `wrangler dev`) also count toward these limits. Source: https://developers.cloudflare.com/workers-ai/platform/limits/ (cloudflare-docs production e254aca, retrieved 2026-12-10).
 
 ## Related
 

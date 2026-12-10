@@ -101,4 +101,4 @@ declare module "react" {
 ## Related
 
 - [Public endpoint usage](../references/ai-search/public-endpoint-usage.md)
-- [Get started with Wrangler](../references/ai-search/get-started-wrangler.md)
+- [Get started with Wrangler](../references/ai-search/get-started-cli.md)

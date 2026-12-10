@@ -129,9 +129,10 @@ npx wrangler vectorize info tutorial-index
 - Metadata indexes must be created before vectors are inserted (right after index creation is recommended); `--type` accepts `string`, `number`, `boolean`. Metadata indexing is asynchronous (a few seconds).
 - `mutationId` returned by insert identifies an asynchronous operation; `vectorize info` shows `processedUpToMutation`. Re-inserting an existing ID returns a mutation ID but does not change the vector count; use upsert to overwrite.
 - Vectorize is available on Workers Free and Paid.
-- The source's step text mentions a `"vectorise"` key; the actual config key is `vectorize`.
+- The earlier source text mentioned a `"vectorise"` key; the page now says the binding matches the `VECTORIZE` binding in your Worker configuration (config key `vectorize`).
 - Vectorize V2 requires wrangler 3.71.0 or later.
 - Wrangler flags: see cloudflare-wrangler (commands/vectorize.md).
+- `cf` CLI variant: `cf init vectorize-tutorial` (generates `cloudflare.config.ts`, installs dependencies, generates binding types), `cf auth login`, `cf vectorize create --name tutorial-index --index-config-dimensions 32 --index-config-metric euclidean`, `cf vectorize metadata-indexes create tutorial-index --property-name url --index-type string`, `cf vectorize metadata-indexes list --index-name tutorial-index`, `cf vectorize info tutorial-index`, and the binding `VECTORIZE: bindings.vectorize({ name: "tutorial-index" })` in `cloudflare.config.ts`. Source: https://developers.cloudflare.com/vectorize/get-started/intro/ (cloudflare-docs production e254aca, retrieved 2026-12-10).
 
 ## Related
 

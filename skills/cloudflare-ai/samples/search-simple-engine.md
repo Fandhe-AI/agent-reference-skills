@@ -83,6 +83,7 @@ curl -H "Authorization: Bearer <TOKEN>" "http://localhost:8787/?query=your+searc
 - For best results with this pattern, disable query rewriting and use small chunk sizes (256 tokens is usually enough).
 - `remote: true` lets `wrangler dev` proxy to the deployed instance because AI Search does not run locally.
 - Replace `my-instance` with your instance name.
+- `cf` CLI variant (official page updated 2026-12): the Worker config can be `cloudflare.config.ts` (`bindings.aiSearchNamespace({ namespace: "default", dev: { remote: true } })` or `bindings.aiSearch({ name })`, `compatibilityDate` set) instead of the Wrangler file; create the project with `cf init <name>`, run `cf dev` (local URL usually `http://localhost:5173` instead of `http://localhost:8787`), `cf auth login`, and `cf deploy`; the Worker code is unchanged. Source: https://developers.cloudflare.com/ai-search/how-to/simple-search-engine/ (cloudflare-docs production e254aca, retrieved 2026-12-10).
 
 ## Related
 

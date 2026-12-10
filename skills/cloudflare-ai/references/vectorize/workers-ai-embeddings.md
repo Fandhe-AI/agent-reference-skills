@@ -12,6 +12,13 @@ Generate 768-dimension embeddings with Workers AI `@cf/baai/bge-base-en-v1.5`, u
 npx wrangler vectorize create embeddings-index --dimensions=768 --metric=cosine
 ```
 
+With the Cloudflare CLI (`cf`):
+
+```sh
+cf auth login
+cf vectorize create --name embeddings-index --index-config-dimensions 768 --index-config-metric cosine
+```
+
 ```jsonc
 {
 	"vectorize": [
@@ -43,11 +50,6 @@ export interface Env {
 	AI: Ai;
 	INSERT_TOKEN: string;
 }
-interface EmbeddingResponse {
-	shape: number[];
-	data: number[][];
-}
-
 export default {
 	async fetch(request, env, ctx): Promise<Response> {
 		let path = new URL(request.url).pathname;
@@ -70,12 +72,16 @@ export default {
 				"This is a story about a llama",
 				"This is a story about a hugging emoji",
 			];
-			const modelResp: EmbeddingResponse = await env.AI.run(
-				"@cf/baai/bge-base-en-v1.5",
-				{
-					text: stories,
-				},
-			);
+			const modelResp = await env.AI.run("@cf/baai/bge-base-en-v1.5", {
+				text: stories,
+			});
+
+			if (!("data" in modelResp) || !modelResp.data) {
+				return Response.json(
+					{ error: "Failed to generate embeddings" },
+					{ status: 500 },
+				);
+			}
 
 			// Each vector needs an ID, a value (the vector) and optional metadata.
 			let vectors: VectorizeVector[] = [];
@@ -91,12 +97,16 @@ export default {
 
 		// Your query: expect this to match vector ID. 1 in this example
 		let userQuery = "orange cloud";
-		const queryVector: EmbeddingResponse = await env.AI.run(
-			"@cf/baai/bge-base-en-v1.5",
-			{
-				text: [userQuery],
-			},
-		);
+		const queryVector = await env.AI.run("@cf/baai/bge-base-en-v1.5", {
+			text: [userQuery],
+		});
+
+		if (!("data" in queryVector) || !queryVector.data?.[0]) {
+			return Response.json(
+				{ error: "Failed to generate query embedding" },
+				{ status: 500 },
+			);
+		}
 
 		let matches = await env.VECTORIZE.query(queryVector.data[0], {
 			topK: 1,
@@ -133,6 +143,8 @@ Expected response from `/`:
 - Mutations are asynchronous; wait a few seconds after `/insert` before querying.
 - Workers AI models and the `env.AI.run()` API are documented in [bindings-and-run.md](../workers-ai/bindings-and-run.md).
 - Suggested extensions in the source: more inputs, a query parameter via `URL.searchParams`, and a different metric.
+- Source: https://developers.cloudflare.com/vectorize/get-started/embeddings/ (cloudflare-docs production e254aca, retrieved 2026-12-10). The official code no longer declares an `EmbeddingResponse` interface: it types `env.AI.run()` results directly and checks `"data" in modelResp` (returning a `500` JSON error when missing), which is applied above.
+- `cf` CLI variant: `cf init embeddings-tutorial` creates the project (with `cloudflare.config.ts`); bindings are `VECTORIZE: bindings.vectorize({ name: "embeddings-index" })` and `AI: bindings.ai()` in `env`, with `compatibilityDate` set. Vectorize and Workers AI have no local simulation: set `dev: { remote: true }` on each binding in `cloudflare.config.ts` (or `"remote": true` in the Wrangler file). Run `cf workers types` after changing the config.
 
 ## Related
 

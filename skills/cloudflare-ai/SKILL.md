@@ -3,10 +3,10 @@ name: cloudflare-ai
 description: >
   Cloudflare の AI 基盤 (Workers AI / AI Gateway / Vectorize / AI Search)
   リファレンス。env.AI.run、REST API、OpenAI 互換、function calling、batch API、LoRA、
-  モデルカタログ (text generation / embeddings / image / ASR / TTS)、
-  AI Gateway (caching / rate limiting / fallbacks / BYOK / model aliases)、
-  VectorizeIndex (upsert/query)、AI Search (旧 AutoRAG、D1/R2、namespaces)。
-  Agents SDK は cloudflare-agents、Upstash Vector・各社 API とは別。
+  モデルカタログ (text generation/embeddings/image/ASR/TTS)、
+  AI Gateway (caching/rate limiting/policies/fallbacks/BYOK/model aliases)、
+  VectorizeIndex (upsert/query)、AI Search (旧 AutoRAG、D1/R2、namespaces)、cf CLI。
+  Agents SDK は cloudflare-agents、Upstash Vector とは別。
 user-invocable: false
 ---
 
@@ -16,13 +16,13 @@ Cloudflare 開発者プラットフォームの AI 4 製品 — Workers AI（サ
 
 ## 対象バージョン
 
-- 出典: developers.cloudflare.com（公式 Markdown twin）。docs にタグが無いため、`cloudflare/cloudflare-docs` の production SHA `34d908abc615fdf22eeb386b171b9657b9abcf38` と取得日 2026-11-14 で pin（旧 pin: `d0995b9` / 2026-11-03）
+- 出典: developers.cloudflare.com（公式 Markdown twin）。docs にタグが無いため、`cloudflare/cloudflare-docs` の production SHA `e254aca919db605088bd70e31ec03d57115a13cc` と取得日 2026-12-10 で pin（旧 pin: `34d908a` / 2026-11-14、`d0995b9` / 2026-11-03）。更新した頁の Notes に `e254aca` を記載し、未更新の頁は旧 pin のまま
 - 参考: npm `workers-ai-provider` 4.0.1（docs では `createAI` への移行を推奨と注記）/ `ai-gateway-provider` 4.0.2
 
 ## 他スキルとの使い分け
 
 - cloudflare-workers: `env` / bindings の概念、service bindings、RPC、ランタイム API。本スキルは AI 関連バインディング（`env.AI` / Vectorize / AI Search）の API のみ扱う
-- cloudflare-wrangler: Wrangler 全般（install / dev / deploy / 設定ファイルのキー仕様）。`wrangler vectorize` コマンドの詳細は cloudflare-wrangler の commands/vectorize.md ほかを参照。本スキルの `wrangler-commands.md` / `scripts/` は製品別の要点のみ
+- cloudflare-wrangler: Wrangler 全般（install / dev / deploy / 設定ファイルのキー仕様）。`wrangler vectorize` コマンドの詳細は cloudflare-wrangler の commands/vectorize.md ほかを参照。本スキルの `cli-commands.md` / `scripts/` は製品別の要点のみ
 - cloudflare-storage: R2 / KV / D1 の API。AI Search のデータソースとしての R2 の設定は本スキル、R2 バケット自体の操作は cloudflare-storage
 - cloudflare-agents: Agents SDK（Cloudflare 上のエージェント実装）は cloudflare-agents が担当。本スキルは AI Search の `agent-sdks` など接点のページのみ
 - vercel-ai-sdk: `ai` / `@ai-sdk/*` 本体は vercel-ai-sdk。本スキルは `workers-ai-provider` / `ai-gateway-provider` を使う側の Cloudflare 設定のみ
@@ -111,6 +111,9 @@ skills/cloudflare-ai/
       features-guardrails.md
       features-machine-payments.md
       features-model-aliases.md
+      features-multi-provider-routing.md
+      features-policies.md
+      features-prompt-caching.md
       features-rate-limiting.md
       features-spend-limits.md
       features-unified-billing.md
@@ -163,7 +166,7 @@ skills/cloudflare-ai/
       query-vectors.md
       what-is-a-vector-database.md
       workers-ai-embeddings.md
-      wrangler-commands.md
+      cli-commands.md
     ai-search/
       README.md
       agent-sdks.md
@@ -181,7 +184,7 @@ skills/cloudflare-ai/
       get-started-python-sdk.md
       get-started-rest-api.md
       get-started-workers.md
-      get-started-wrangler.md
+      get-started-cli.md
       get-started.md
       how-ai-search-works.md
       how-to-guides.md
@@ -213,7 +216,7 @@ skills/cloudflare-ai/
       ui-snippets.md
       website-parse-types.md
       workers-binding-legacy.md
-      wrangler-commands.md
+      cli-commands.md
   samples/
     README.md
     gateway-first-request-workers-ai.md
@@ -222,6 +225,7 @@ skills/cloudflare-ai/
     search-bring-your-own-model.md
     search-chunk-citations.md
     search-fetch-and-index-pages.md
+    search-for-agents.md
     search-human-in-the-loop-kb.md
     search-multiple-instances.md
     search-simple-engine.md
@@ -256,7 +260,7 @@ skills/cloudflare-ai/
 | text generation のパラメーターやモデル選定基準を知りたい | workers-ai-models | [references/workers-ai-models/README.md](references/workers-ai-models/README.md) |
 | embeddings・text-to-image・ASR・TTS・翻訳・分類モデルの入出力を調べたい | workers-ai-models | [references/workers-ai-models/README.md](references/workers-ai-models/README.md) |
 | AI Gateway を作成して最初のリクエストを中継したい | ai-gateway | [references/ai-gateway/README.md](references/ai-gateway/README.md) |
-| caching・rate limiting・fallbacks・dynamic routing・model aliases（`custom/<alias>`）を設定したい | ai-gateway | [references/ai-gateway/README.md](references/ai-gateway/README.md) |
+| caching・prompt caching・rate limiting・policies（spend limits は非推奨）・multi-provider routing・fallbacks・dynamic routing・model aliases（`custom/<alias>`）を設定したい | ai-gateway | [references/ai-gateway/README.md](references/ai-gateway/README.md) |
 | BYOK・認証・カスタムプロバイダー・カスタムドメインを設定したい | ai-gateway | [references/ai-gateway/README.md](references/ai-gateway/README.md) |
 | logs・analytics・costs・Logpush・OpenTelemetry で観測したい | ai-gateway | [references/ai-gateway/README.md](references/ai-gateway/README.md) |
 | 各プロバイダー（OpenAI 互換 / Anthropic / Bedrock / Vertex / Gemini ほか）への接続方法を知りたい | ai-gateway | [references/ai-gateway/README.md](references/ai-gateway/README.md) |
@@ -268,5 +272,5 @@ skills/cloudflare-ai/
 | `search` / `chatCompletions` を Workers バインディング・REST API・Python SDK から呼びたい | ai-search | [references/ai-search/README.md](references/ai-search/README.md) |
 | チャンク分割・filtering・reranking・similarity cache を調整したい | ai-search | [references/ai-search/README.md](references/ai-search/README.md) |
 | AutoRAG からの移行・namespaces・マルチテナント構成・公開エンドポイントを設定したい | ai-search | [references/ai-search/README.md](references/ai-search/README.md) |
-| 典型的な使い方を知りたい（AI Gateway 経由の推論・AI Search の実例） | samples | [samples/README.md](samples/README.md) |
+| 典型的な使い方を知りたい（AI Gateway 経由の推論・AI Search の実例・Search for Agents） | samples | [samples/README.md](samples/README.md) |
 | インストール・CLI コマンド（wrangler・REST 呼び出し）を知りたい | scripts | [scripts/README.md](scripts/README.md) |

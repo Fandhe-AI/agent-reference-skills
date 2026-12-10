@@ -221,6 +221,7 @@ curl -H "Authorization: Bearer <TOKEN>" "http://localhost:8787/search?q=what+is+
 - Uploaded content is limited to 4 MB per item. An instance supports up to five custom metadata fields (`text`, `number`, `boolean`, `datetime`); changing the schema re-indexes existing documents.
 - The metadata snippet assumes a `metadata: Record<string, string>` built beforehand (the official page extracts it with the Browser Run `/json` endpoint; extraction is best-effort).
 - `--type builtin` follows the source page; the Wrangler reference lists only `r2` and `web-crawler` for `--type`, so omit `--type` if your Wrangler version rejects it.
+- `cf` CLI variant (official page updated 2026-12): the Worker config can be `cloudflare.config.ts` (`bindings.aiSearchNamespace({ namespace: "default", dev: { remote: true } })` or `bindings.aiSearch({ name })`, `compatibilityDate` set) instead of the Wrangler file; create the project with `cf init <name>`, run `cf dev` (local URL usually `http://localhost:5173` instead of `http://localhost:8787`), `cf auth login`, and `cf deploy`; the Worker code is unchanged. The `cf` config declares the browser binding as `bindings.browser({ dev: { remote: true } })`. Source: https://developers.cloudflare.com/ai-search/how-to/fetch-and-index-web-pages/ (cloudflare-docs production e254aca, retrieved 2026-12-10).
 
 ## Related
 

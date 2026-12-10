@@ -135,11 +135,12 @@ const { rerankedDocuments } = await rerank({
 ## Notes
 
 - The `workers-ai-provider` package is deprecated per the source; use `createAI` instead.
-- Requires `ai@^7` and `@ai-sdk/provider@^4`. The `AI` binding must be in the Wrangler config (`"ai": { "binding": "AI" }`).
+- Requires `ai@^7` and `@ai-sdk/provider@^4.0.22` (Agents SDK v0.35.1 and later; v0.35.0 accepts `^4`). The `AI` binding must be in the Wrangler config (`"ai": { "binding": "AI" }`).
 - Model IDs start with `@cf/` and autocomplete from `@cloudflare/workers-types`.
 - `createAI({ binding: env.AI, id: "my-gateway" })` selects another gateway; the same provider also calls AI Gateway catalog models such as `anthropic/claude-opus-5.5`. Gateway options, caching, fallback: cloudflare-agents skill (models: ai-sdk; https://developers.cloudflare.com/agents/)
 - The `ai` package API (`generateText`, `streamText`, `Output.object`, `embedMany`, ...) belongs to vercel-ai-sdk; `z.object` schemas belong to zod. This page covers only the Workers AI provider setup.
 - Provider SDKs for the underlying vendors (OpenAI, Anthropic, Gemini): openai-api-core, anthropic-api-core, google-gemini-api.
+- In Agents SDK v0.35.1 and later, `createAI` needs `ai@^7` and `@ai-sdk/provider@^4.0.22` (v0.35.0 accepts `^4`). Worker configuration can also be written in `cloudflare.config.ts` for the Cloudflare CLI (`cf`): `env: { AI: bindings.ai({ dev: { remote: true } }) }` with `defineConfig` / `bindings` from `cf/config`; Workers AI has no local simulation, so `dev: { remote: true }` makes `cf dev` run inference remotely (standard usage charges apply). Source: https://developers.cloudflare.com/workers-ai/configuration/ai-sdk/ (cloudflare-docs production e254aca, retrieved 2026-12-10).
 
 ## Related
 

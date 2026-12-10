@@ -1,18 +1,41 @@
 ---
-source: https://developers.cloudflare.com/vectorize/reference/wrangler-commands/
+source: https://developers.cloudflare.com/vectorize/reference/cli-commands/
 ---
 
-# Wrangler commands (Vectorize)
+# CLI commands (Vectorize)
 
-Command names used with Vectorize; full flag tables live in the cloudflare-wrangler skill.
+Command names used with Vectorize in the Cloudflare CLI (`cf`) and Wrangler; Wrangler flag tables live in the cloudflare-wrangler skill.
 
 ## Signature / Usage
+
+Cloudflare CLI (`cf`):
+
+```sh
+cf vectorize create [options]
+cf vectorize delete <index-name>
+cf vectorize get <index-name>
+cf vectorize info <index-name>
+cf vectorize list
+cf vectorize metadata-indexes create <index-name> [options]
+cf vectorize metadata-indexes delete <index-name> [options]
+cf vectorize metadata-indexes list [options]
+cf vectorize vectors bulk-delete [options]
+cf vectorize vectors bulk-get [options]
+cf vectorize vectors insert <index-name> [options]
+cf vectorize vectors list [options]
+cf vectorize vectors query <index-name> [options]
+cf vectorize vectors upsert <index-name> [options]
+```
+
+Wrangler:
 
 ```sh
 npx wrangler vectorize create <NAME>
 ```
 
 ## Options / Props
+
+The table below lists the Wrangler commands. `cf` equivalents: `create` (`--name`, `--index-config-dimensions`, `--index-config-metric` `cosine` / `euclidean` / `dot-product`, `--index-config-preset`, `--description`), `metadata-indexes create <index-name> --property-name <name> --index-type string|number|boolean`, `vectors list --index-name <name> --result-count <n> --cursor <cursor>`, `vectors insert|upsert <index-name> --file <ndjson>`; every `cf` command also accepts `--dry-run` and `--body <json>`.
 
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
@@ -33,6 +56,7 @@ npx wrangler vectorize create <NAME>
 
 ## Notes
 
+- Source: https://developers.cloudflare.com/vectorize/reference/cli-commands/ (cloudflare-docs production e254aca, retrieved 2026-12-10). The page was previously `/vectorize/reference/wrangler-commands/`. Vectorize CLI commands operate on remote indexes; Vectorize does not support `--local`.
 - Full per-flag documentation and global flags: cloudflare-wrangler skill, commands/vectorize.md.
 - Guides write the property flag as `--property-name`; the command reference writes `--propertyName`.
 

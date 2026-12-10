@@ -60,6 +60,7 @@ Transform response:
 - The `{ ... }` placeholder in the `conversionOptions` line stands for a JSON object of options (see Conversion options for a concrete example).
 - Supported response (`/supported`) is `{ "success": true, "result": [ { "extension": ".html", "mimeType": "text/html" }, ... ] }`.
 - Failed conversions are returned per file with `format: "error"` and an `error` message; the overall response can still have `success: true`.
+- `cf` CLI: `cf ai to-markdown --files cat.jpeg somatosensory.pdf` converts local files; `cf ai list-markdown-supported-formats` lists supported formats. Custom `conversionOptions` need the REST API or the Workers binding. Source: https://developers.cloudflare.com/workers-ai/features/markdown-conversion/usage/rest-api/ (cloudflare-docs production e254aca, retrieved 2026-12-10).
 
 ## Related
 

@@ -246,6 +246,7 @@ export default App;
 - `onTurn()` returns the text that the pipeline speaks; `context.messages` carries conversation history for follow-ups.
 - The page's multi-person variant uses RealtimeKit for the audio layer and keeps this agent as the answer engine (https://developers.cloudflare.com/realtime/realtimekit/).
 - Voice and the Agents SDK are covered by the cloudflare-agents skill (voice; https://developers.cloudflare.com/agents/); the AI SDK `generateText` by vercel-ai-sdk.
+- `cf` CLI variant (official page updated 2026-12): the Worker config can be `cloudflare.config.ts` (`bindings.aiSearchNamespace({ namespace: "default", dev: { remote: true } })` or `bindings.aiSearch({ name })`, `compatibilityDate` set) instead of the Wrangler file; create the project with `cf init <name>`, run `cf dev` (local URL usually `http://localhost:5173` instead of `http://localhost:8787`), `cf auth login`, and `cf deploy`; the Worker code is unchanged. Source: https://developers.cloudflare.com/ai-search/how-to/talk-to-your-knowledge-base/ (cloudflare-docs production e254aca, retrieved 2026-12-10).
 
 ## Related
 

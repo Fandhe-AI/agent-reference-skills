@@ -49,7 +49,7 @@ const logs = await env.AI_SEARCH.get("my-instance")
 | `embedding_model` | string | — | Create only: sets the vector dimensions and cannot be changed after creation (see models.md / indexing-methods.md). |
 | `index_method` | object | — | `{ vector: boolean, keyword: boolean }`. |
 | `fusion_method` | string | — | `rrf` or `max`. |
-| `indexing_options` | object | — | `keyword_tokenizer`, `use_ocr`. |
+| `indexing_options` | object | — | `keyword_tokenizer`, `use_ocr`, `file_summary`. Replaced as a whole on update. |
 | `retrieval_options` | object | — | `keyword_match_mode`, `boost_by`. |
 | `reranking` | boolean | — | Toggle reranking. |
 | `reranking_model` | string | — | Reranking model. |
@@ -84,6 +84,7 @@ const logs = await env.AI_SEARCH.get("my-instance")
 
 - `embedding_model` is creation-only (configuration docs: "Only available to be changed when creating a new AI Search"; it sets the vector dimensions). To use a different embedding model, create a new instance and re-index.
 - `jobs.create({ description })`: description up to 255 characters. Job objects: `id`, `source` (`user` or `schedule`), optional `description`, `last_seen_at`, `started_at`, `ended_at`, `end_reason`. Logs: `id`, `message`, `message_type`, `created_at`, plus `result_info`.
+- `update()` replaces `indexing_options` as a whole: include the current value of every indexing option (`keyword_tokenizer`, `use_ocr`, `file_summary`); omitted options return to defaults. `indexing_options.file_summary` turns on LLM file summaries (see data-sources.md).
 - `stats()` is the polling endpoint for indexing completion.
 - User-triggered syncs have a 30 second cooldown (error `7020`).
 - Source: https://developers.cloudflare.com/ai-search/api/instances/workers-binding/ and https://developers.cloudflare.com/ai-search/configuration/data-source/d1/ (pin 34d908a / fetched 2026-11-14)

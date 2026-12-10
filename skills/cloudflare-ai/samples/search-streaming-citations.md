@@ -133,6 +133,7 @@ export default {
 - Corrected from the official docs: the official loop `continue`s on every `event:` line, so the names of events other than `chunks` were dropped and their data reached the client as unnamed `message` events; it also discarded the final partial line. The loop now forwards other event names, resets the event type only at the blank line that ends an event, and flushes the remaining buffer. A `chunks` payload that is not an array aborts the stream instead of throwing on `.map`.
 - The `chunks` event comes before the streamed answer, so a UI can render citations before the answer finishes.
 - Authenticated, per-user responses must not be stored in a shared cache; `cache-control: no-cache` is kept from the source.
+- `cf` CLI variant (official page updated 2026-12): the Worker config can be `cloudflare.config.ts` (`bindings.aiSearchNamespace({ namespace: "default", dev: { remote: true } })` or `bindings.aiSearch({ name })`, `compatibilityDate` set) instead of the Wrangler file; create the project with `cf init <name>`, run `cf dev` (local URL usually `http://localhost:5173` instead of `http://localhost:8787`), `cf auth login`, and `cf deploy`; the Worker code is unchanged. Source: https://developers.cloudflare.com/ai-search/how-to/chunk-citations/ (cloudflare-docs production e254aca, retrieved 2026-12-10).
 
 ## Related
 

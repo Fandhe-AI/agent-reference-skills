@@ -131,6 +131,7 @@ const citations = response.chunks
 - Each chunk has `id`, `type`, `score` (0 to 1), `text`, `item.key`, `item.timestamp`, `item.metadata`, and `scoring_details` (`vector_score`, `keyword_score`, `keyword_rank`, `vector_rank`, `reranking_score`, `fusion_method`). `keyword_*` and `fusion_method` appear with hybrid or keyword retrieval; `reranking_score` appears when reranking is enabled.
 - `search()` returns the same `chunks` array, so the pattern also works for retrieval-only responses.
 - Multi-instance searches tag each chunk with `instance_id`.
+- `cf` CLI variant (official page updated 2026-12): the Worker config can be `cloudflare.config.ts` (`bindings.aiSearchNamespace({ namespace: "default", dev: { remote: true } })` or `bindings.aiSearch({ name })`, `compatibilityDate` set) instead of the Wrangler file; create the project with `cf init <name>`, run `cf dev` (local URL usually `http://localhost:5173` instead of `http://localhost:8787`), `cf auth login`, and `cf deploy`; the Worker code is unchanged. Source: https://developers.cloudflare.com/ai-search/how-to/chunk-citations/ (cloudflare-docs production e254aca, retrieved 2026-12-10).
 
 ## Related
 
