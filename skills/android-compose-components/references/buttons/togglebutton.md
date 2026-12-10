@@ -5,18 +5,20 @@ Filled, standalone checkable button that switches between primary and tonal colo
 ## Signature / Usage
 
 ```kotlin
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun ToggleButton(
     checked: Boolean,
     onCheckedChange: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
+    buttonSize: ToggleButtonSize = ToggleButtonDefaults.size,
     enabled: Boolean = true,
-    shapes: ToggleButtonShapes = ToggleButtonDefaults.shapesFor(ButtonDefaults.MinHeight),
-    colors: ToggleButtonColors = ToggleButtonDefaults.toggleButtonColors(),
-    elevation: ButtonElevation? = ButtonDefaults.buttonElevation(),
+    icon: @Composable (() -> Unit)? = null,
+    shapes: ToggleButtonShapes = ToggleButtonDefaults.shapesFor(buttonSize),
+    colors: ToggleButtonColors = ToggleButtonDefaults.colors(),
+    elevation: ToggleButtonElevation? = ToggleButtonDefaults.elevation(),
     border: BorderStroke? = null,
-    contentPadding: PaddingValues = ButtonDefaults.contentPaddingFor(ButtonDefaults.MinHeight),
+    contentPadding: PaddingValues =
+        ToggleButtonDefaults.contentPaddingFor(buttonSize, hasStartIcon = icon != null),
     interactionSource: MutableInteractionSource? = null,
     content: @Composable RowScope.() -> Unit,
 )
@@ -39,23 +41,26 @@ ToggleButton(checked = checked, onCheckedChange = { checked = it }) {
 | `checked` | `Boolean` | — | Whether this toggle button is toggled on or off. |
 | `onCheckedChange` | `(Boolean) -> Unit` | — | Called when this toggle button is clicked. |
 | `modifier` | `Modifier` | `Modifier` | Applied to this button. |
+| `buttonSize` | `ToggleButtonSize` | `ToggleButtonDefaults.size` | Size (`ExtraSmall` / `Small` / `Medium` / `Large` / `ExtraLarge`) controlling height, padding and icon size; `ToggleButtonDefaults.size` is `Small`. |
 | `enabled` | `Boolean` | `true` | Controls the enabled state. |
-| `shapes` | `ToggleButtonShapes` | `ToggleButtonDefaults.shapesFor(ButtonDefaults.MinHeight)` | `shape` / `pressedShape` / `checkedShape`; the button morphs between them on interaction when they are `CornerBasedShape`s. |
-| `colors` | `ToggleButtonColors` | `ToggleButtonDefaults.toggleButtonColors()` | Container/content colors, separately for the unchecked and `checked` states. |
-| `elevation` | `ButtonElevation?` | `ButtonDefaults.buttonElevation()` | Elevation in different states. |
+| `icon` | `@Composable (() -> Unit)?` | `null` | Optional icon placed before `content`. |
+| `shapes` | `ToggleButtonShapes` | `ToggleButtonDefaults.shapesFor(buttonSize)` | `shape` / `pressedShape` / `checkedShape`; the button morphs between them on interaction when they are `CornerBasedShape`s. |
+| `colors` | `ToggleButtonColors` | `ToggleButtonDefaults.colors()` | Container/content colors, separately for the unchecked and `checked` states. |
+| `elevation` | `ToggleButtonElevation?` | `ToggleButtonDefaults.elevation()` | Elevation in different states. |
 | `border` | `BorderStroke?` | `null` | Border drawn around the container. |
-| `contentPadding` | `PaddingValues` | `ButtonDefaults.contentPaddingFor(ButtonDefaults.MinHeight)` | Spacing between the container and content. |
+| `contentPadding` | `PaddingValues` | `ToggleButtonDefaults.contentPaddingFor(buttonSize, hasStartIcon = icon != null)` | Spacing between the container and content. |
 | `interactionSource` | `MutableInteractionSource?` | `null` | Optional hoisted source for observing/emitting `Interaction`s. |
 | `content` | `@Composable RowScope.() -> Unit` | — | Content, e.g. `Icon` and/or `Text`. |
 
 ## Notes
 
-- Style variants share the same `checked` / `onCheckedChange` signature, differing in default `colors` / `elevation` / `border`: `ElevatedToggleButton` (high emphasis, `ToggleButtonDefaults.elevatedToggleButtonColors()` — use only when visual separation from a patterned container is required), `FilledTonalToggleButton` (medium emphasis, secondary color mapping via `ToggleButtonDefaults.filledTonalToggleButtonColors()`), `OutlinedToggleButton` (medium emphasis, no `elevation`, default `border` from `ToggleButtonDefaults.outlinedToggleButtonBorder(enabled, checked)` — pairs well with `ToggleButton` to indicate a secondary alternative action).
-- `TonalToggleButton` is deprecated in favor of `FilledTonalToggleButton` (same parameters).
-- Requires `@OptIn(ExperimentalMaterial3ExpressiveApi::class)`.
+- Style variants (`ElevatedToggleButton`, `FilledTonalToggleButton`, `OutlinedToggleButton`) share the same parameter list, with defaults taken from their own `ElevatedToggleButtonDefaults` / `FilledTonalToggleButtonDefaults` / `OutlinedToggleButtonDefaults` objects (`size`, `shapesFor`, `colors()`, `elevation()`, `contentPaddingFor`). `OutlinedToggleButton` has `elevation = null` and `border = OutlinedToggleButtonDefaults.border(enabled, checked)` (no border while checked).
+- Not experimental in material3 1.5.0: the `ToggleButton` function carries no `@ExperimentalMaterial3ExpressiveApi` / `@ExperimentalMaterial3Api` annotation in the 1.5.0 sources (earlier alpha builds required `@OptIn(ExperimentalMaterial3ExpressiveApi::class)`).
+- Corrected from an earlier revision of this page: the signature above follows the material3 1.5.0 sources (`buttonSize` and `icon` parameters, `ToggleButtonElevation`, `ToggleButtonDefaults.colors()`); `ToggleButtonDefaults.toggleButtonColors()` and the `ButtonDefaults.*` defaults no longer apply. A `TonalToggleButton` function does not exist in the 1.5.0 sources.
 - For a single-icon toggle with no text label, use `IconToggleButton` instead.
 - For grouped/multi-select toggles inside a `ButtonGroup`, use the `ButtonGroupScope.toggleableItem(checked, label, onCheckedChange, icon, weight, enabled)` scope function rather than this standalone composable; for mutually-exclusive grouped choices use `SegmentedButton`.
 - Package: `androidx.compose.material3`.
+- Source: https://dl.google.com/android/maven2/androidx/compose/material3/material3-android/1.5.0/material3-android-1.5.0-sources.jar (`ToggleButton.kt`, retrieved 2026-12-10)
 
 ## Related
 

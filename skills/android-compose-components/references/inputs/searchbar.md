@@ -61,7 +61,8 @@ ExpandedFullScreenSearchBar(
 
 ## Notes
 
-- Experimental API (`@ExperimentalMaterial3Api`).
+- Not experimental in material3 1.5.0: the `SearchBarState`-based `SearchBar` overloads carry no `@ExperimentalMaterial3Api` annotation in the 1.5.0 sources (`SearchBar.kt`); the older `expanded` / `onExpandedChange` overloads of `SearchBar` and `DockedSearchBar` remain `@ExperimentalMaterial3Api`.
+- Source: https://dl.google.com/android/maven2/androidx/compose/material3/material3-android/1.5.0/material3-android-1.5.0-sources.jar (retrieved 2026-12-10)
 - `rememberSearchBarState(initialValue: SearchBarValue = SearchBarValue.Collapsed, animationSpecForExpand, animationSpecForCollapse): SearchBarState` creates the shared state driving both the collapsed `SearchBar` and its expanded counterpart.
 - `SearchBarDefaults.InputField(textFieldState: TextFieldState, searchBarState: SearchBarState, onSearch, modifier, enabled, readOnly, textStyle, placeholder, leadingIcon, trailingIcon, prefix, suffix, inputTransformation, outputTransformation, scrollState, shape, colors, interactionSource, keyboardOptions, lineLimits = TextFieldLineLimits.SingleLine)` is the query field shared between `SearchBar` and the expanded variants.
 - An older overload of `SearchBar` (`inputField`, `expanded: Boolean`, `onExpandedChange`, `content`) and `DockedSearchBar` still exist but are `@Deprecated` in favor of this `SearchBarState`-based API; official guide examples may still show the deprecated `expanded`/`onExpandedChange` pattern.

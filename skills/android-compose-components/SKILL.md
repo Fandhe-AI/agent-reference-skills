@@ -146,6 +146,11 @@ skills/android-compose-components/
       material-shapes.md
 ```
 
+## 対象バージョン
+
+- `androidx.compose.material3` 1.5.0 (stable、2026-11-19 公開、BOM 2026.12.00 は未確認) を基準に、実験的 API の注記・シグネチャを 1.5.0 の sources.jar で再照合したページ: `buttons/togglebutton`、`pickers/{timepicker,timeinput,timepickerdialog,remembertimepickerstate}`、`inputs/{exposeddropdownmenubox,exposeddropdownmenu,securetextfield,searchbar,expandedfullscreensearchbar,expandeddockedsearchbar}` (取得 2026-12-10)
+- 上記以外のページは未再照合 (1.4.0 / 1.5.0-alpha 時点の記述を含む)。版 pin は無く、本文の版言及は各ページ `## Notes` を参照
+
 ## 探索手順
 
 タスクからカテゴリを引き、カテゴリの README.md で目的のページを特定する:

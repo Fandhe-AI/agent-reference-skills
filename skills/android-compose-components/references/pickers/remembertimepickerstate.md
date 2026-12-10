@@ -34,7 +34,8 @@ val hour = timePickerState.hour
 ## Notes
 
 - Returns a `TimePickerState` exposing `hour: Int` and `minute: Int`.
-- Experimental API (`@ExperimentalMaterial3Api`).
+- Not experimental in material3 1.5.0: `rememberTimePickerState` carries no `@ExperimentalMaterial3Api` annotation in the 1.5.0 sources (`TimePicker.kt`).
+- Source: https://dl.google.com/android/maven2/androidx/compose/material3/material3-android/1.5.0/material3-android-1.5.0-sources.jar (retrieved 2026-12-10)
 - Package: `androidx.compose.material3`.
 
 ## Related
