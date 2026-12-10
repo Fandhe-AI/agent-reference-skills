@@ -2,8 +2,8 @@
 name: openai-realtime-audio
 description: >
   OpenAI API (developers.openai.com) の音声 API リファレンス。
-  GPT-Live (gpt-live-1, full-duplex, delegation, /v1/live/sessions),
-  Realtime API (WebRTC / WARP / WebSocket / SIP, sessions / events, client secrets,
+  GPT-Live (gpt-live-1.1 / gpt-live-1, full-duplex, delegation, /v1/live/sessions),
+  Realtime API (WebRTC / WARP / WebSocket / SIP, client secrets,
   VAD (server_vad / semantic_vad), tools/MCP), speech-to-speech voice agents,
   speech-to-text (gpt-transcribe / gpt-live-transcribe), text-to-speech, custom voices (prompt-to-voice), translation。
 user-invocable: false
@@ -13,11 +13,11 @@ user-invocable: false
 
 OpenAI の音声 API を 2 系統でカバーする。
 
-- GPT-Live（`gpt-live-1`、full-duplex で backend への delegation を持つ音声 API、`/v1/live/sessions`、2026-09-10 GA）。公式ハブは新規の会話型音声アプリでは GPT-Live から始めるよう案内している
+- GPT-Live（`gpt-live-1.1`（2026-11-19 公開、`gpt-live-1` は 2027-06-01 停止予定）、full-duplex で backend への delegation を持つ音声 API、`/v1/live/sessions`、2026-09-10 GA）。公式ハブは新規の会話型音声アプリでは GPT-Live から始めるよう案内している
 - Realtime API（WebRTC / WARP / WebSocket / SIP 経由の低遅延 speech-to-speech セッション）と、Audio エンドポイント（file transcription, text-to-speech, custom voices）
 
-対象版: developers.openai.com の Markdown twin。2026-10-17 に全ページを取得し、2026-11-14 に changelog（最新 Nov 5, 2026）を再確認して `live/sip.md`（outbound SIP 全 organization 提供・India SIP エンドポイント）・`live/sessions.md`（GPT-Live の新 voice 9 種）・`audio/custom-voices.md`（prompt-to-voice）・`realtime/sip.md` を再取得・更新した。他ページは 2026-10-17 取得のまま（URL に版は無い）。
-Deprecation の要点: TTS モデルは 2027-01-06、文字起こしモデルと `/v1/audio/translations` は 2027-02-26、legacy realtime / audio は 2027-01-20 に停止予定。
+対象版: developers.openai.com の Markdown twin。2026-10-17 に全ページを取得し、2026-11-14 に changelog（最新 Nov 5, 2026）を再確認して `live/sip.md`（outbound SIP 全 organization 提供・India SIP エンドポイント）・`live/sessions.md`（GPT-Live の新 voice 9 種）・`audio/custom-voices.md`（prompt-to-voice）・`realtime/sip.md` を再取得・更新した。2026-12-10 に changelog（最新 Dec 6, 2026）と deprecations を再確認し、`gpt-live-1.1`・WebRTC standby（`wake_policy` / `idle_timeout_s`）・新 voice 7 種を `live/overview.md` `live/sessions.md` `live/costs.md` `live/events.md` `live/webrtc.md` `live/websocket.md` `live/prompting.md` に反映した（公式の他の例は `gpt-live-1` のまま残っており、該当ページは未追従）。他ページは 2026-10-17 取得のまま（URL に版は無い）。
+Deprecation の要点: TTS モデルは 2027-01-06、文字起こしモデルと `/v1/audio/translations` は 2027-02-26、legacy realtime / audio は 2027-01-20、`gpt-realtime-2` と `gpt-live-1` は 2027-06-01 に停止予定。
 
 ## ディレクトリ構成
 

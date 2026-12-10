@@ -9,7 +9,7 @@ Server (Node.js, `openai` SDK with Live support):
 ```javascript
 const result = await client.live.create({
   session: {
-    model: "gpt-live-1",
+    model: "gpt-live-1.1",
     instructions:
       "Be concise. Delegate requests needing current information to the backend, which can search the web.",
     delegation: {
