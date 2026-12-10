@@ -1,20 +1,20 @@
 # @kubb/plugin-cypress
 
-OpenAPI 仕様から operation ごとの型付き `cy.request()` ヘルパーを生成するプラグイン（plugin-cypress 5.5.12 の docs に準拠）。
+A plugin that generates a typed `cy.request()` helper per operation from an OpenAPI specification (based on the plugin-cypress 5.5.12 docs).
 
-各ヘルパーは仕様名どおりの grouped `path` / `query` / `headers` / `body` を取り、`Cypress.Chainable<{Operation}Response>` としてレスポンスボディを返す。
+Each helper takes grouped `path` / `query` / `headers` / `body` with the spec's names and returns the response body as a `Cypress.Chainable<{Operation}Response>`.
 
 ## Signature / Usage
 
-### インストール
+### Installation
 
 ```bash
 npm install --save-dev @kubb/plugin-cypress
 ```
 
-`@kubb/plugin-ts` が必要。テストを実行するプロジェクトに `cypress` v15 または v16 を入れる。ヘルパーはグローバルの `Cypress` 名前空間を使うため、生成ファイルを含む tsconfig に `"types": ["cypress"]` を追加する。
+`@kubb/plugin-ts` is required. Install `cypress` v15 or v16 in the project that runs the tests. The helpers use the global `Cypress` namespace, so add `"types": ["cypress"]` to the tsconfig that includes the generated files.
 
-### 設定例
+### Configuration example
 
 ```typescript
 import { defineConfig } from 'kubb/config'
@@ -43,26 +43,26 @@ getPetById({ path: { petId: 1 } }).then((pet) => {
 
 ## Options / Props
 
-`paramsType` / `pathParamsType` / `paramsCasing` / `contentType` / `generators` は削除され、`transformers.name` は `resolver` に置き換わった。
+`paramsType` / `pathParamsType` / `paramsCasing` / `contentType` / `generators` were removed, and `transformers.name` was replaced by `resolver`.
 
-| オプション | 型 | デフォルト | 説明 |
+| Option | Type | Default | Description |
 |-----------|-----|----------|------|
-| `output` | `Output` | `{ path: 'cypress', barrel: { type: 'named' } }` | 出力先（`path` / `mode` / `barrel` / `banner` / `footer`） |
-| `group` | `Group` | None | tag / path によるフォルダー分割（`output.mode: 'directory'` 必須） |
-| `baseURL` | `string` | None | 各リクエストに付与するベース URL。省略時はホストを付けず spec の相対パスを使い、Cypress 自身の `baseUrl` に対して解決される。ホストは各ヘルパーの URL に埋め込まれる |
-| `include` | `Array<Include>` | None | 対象を絞り込む |
-| `exclude` | `Array<Exclude>` | `[]` | 対象を除外する |
-| `override` | `Array<Override>` | `[]` | パターン単位のオプション上書き |
-| `resolver` | `ResolverInput<ResolverCypress>` | `resolverCypress` | 生成名・ファイルパスのカスタマイズ。独自の名前空間は持たず共通の `name` / `file` / `imports` のみ |
-| `macros` | `Array<Macro>` | `[]` | 出力前の AST ノード書き換え |
+| `output` | `Output` | `{ path: 'cypress', barrel: { type: 'named' } }` | Output location (`path` / `mode` / `barrel` / `banner` / `footer`) |
+| `group` | `Group` | None | Split into folders by tag / path (requires `output.mode: 'directory'`) |
+| `baseURL` | `string` | None | Base URL added to each request. When omitted, no host is added and the spec's relative paths are used, resolved against Cypress's own `baseUrl`. The host is embedded in each helper's URL |
+| `include` | `Array<Include>` | None | Narrow the targets |
+| `exclude` | `Array<Exclude>` | `[]` | Exclude targets |
+| `override` | `Array<Override>` | `[]` | Override options per pattern |
+| `resolver` | `ResolverInput<ResolverCypress>` | `resolverCypress` | Customize generated names and file paths. It has no namespace of its own, only the common `name` / `file` / `imports` |
+| `macros` | `Array<Macro>` | `[]` | Rewrite AST nodes before output |
 
 ## Notes
 
-- Petstore の spec はほとんどのレスポンスで JSON と XML を宣言するため、`contentType` で JSON を残す。無いとレスポンスボディは `Pet \| string` 型になる。`petId` のような `int64` は既定のアダプターで `bigint`（例: `1n`）だが、`integerType: 'number'` では `number` になる
-- `baseURL` は各ヘルパーのリクエスト URL に Kubb が書き込む値で、実行時の設定は不要。adapter の server URL は使われない（5.5.12 の docs）
-- Migration (5.3.1 → 5.5.12): 5.4 系で `resolver` が patch の配列を受け付け、`cypressGenerator` を廃止して `cypressOperation` template を `addTemplate` で登録（出力は同じ）。OpenAPI 文書の文字列（パスのバッククォート・バックスラッシュ・`$` など）は生成コードでテキストのまま残る。コンパイルできなかった実仕様の生成コードを修正。Kubb `^5.27.1` が必要（`@kubb/plugin-cypress` CHANGELOG.md）
-- Source: https://kubb.dev/extensions/kubb-labs/plugin-cypress/overview と https://kubb.dev/extensions/kubb-labs/plugin-cypress/options （`@kubb/plugin-cypress@5.5.12`、`kubb-labs/plugins` タグ `@kubb/plugin-cypress@5.5.12`（commit `6ad1803`）の `packages/plugin-cypress/docs/{overview,options}.md` と `.d.ts`、取得日 2026-12-10）
-- Migration (v4 → v5): リクエストヘルパーは grouped `*Options` の後に変更なしの `Partial<Cypress.RequestOptions>` を取る。`dataReturnType` は削除され、ヘルパーはボディを `Cypress.Chainable<T>` として返す。HTTP メソッドは大文字、import は `*Options` / `*Response` 名。`baseURL` / `exclude` / `include` / `override` の形は変わらない。validator オプションは無い
+- The Petstore spec declares both JSON and XML for most responses, so keep JSON with `contentType`. Without it, the response body is typed `Pet \| string`. An `int64` such as `petId` is `bigint` (for example `1n`) with the default adapter, but `number` with `integerType: 'number'`
+- `baseURL` is the value Kubb writes into each helper's request URL, so no runtime configuration is needed. The adapter's server URL is not used (5.5.12 docs)
+- Migration (5.3.1 → 5.5.12): in the 5.4 series `resolver` accepts an array of patches, `cypressGenerator` was removed, and the `cypressOperation` template is registered with `addTemplate` (the output is the same). Strings from the OpenAPI document (backticks, backslashes and `$` in paths, etc.) stay as text in the generated code. Generated code for real specs that failed to compile was fixed. Kubb `^5.27.1` is required (`@kubb/plugin-cypress` CHANGELOG.md)
+- Source: https://kubb.dev/extensions/kubb-labs/plugin-cypress/overview and https://kubb.dev/extensions/kubb-labs/plugin-cypress/options (`@kubb/plugin-cypress@5.5.12`, `packages/plugin-cypress/docs/{overview,options}.md` and `.d.ts` at tag `@kubb/plugin-cypress@5.5.12` (commit `6ad1803`) of `kubb-labs/plugins`, retrieved 2026-12-10)
+- Migration (v4 → v5): a request helper takes the grouped `*Options` followed by an unchanged `Partial<Cypress.RequestOptions>`. `dataReturnType` was removed, and helpers return the body as a `Cypress.Chainable<T>`. HTTP methods are uppercase, and imports use the `*Options` / `*Response` names. The shapes of `baseURL` / `exclude` / `include` / `override` are unchanged. There is no validator option
 
 ## Related
 

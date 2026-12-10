@@ -1,6 +1,6 @@
 # plugin-axios: Authentication
 
-生成クライアントに `auth` resolver を設定する。operation は OpenAPI の security scheme を使い、資格情報を渡すまでリクエストは未認証のまま。
+Configure the `auth` resolver on the generated client. Operations use the OpenAPI security schemes, and requests stay unauthenticated until you supply credentials.
 
 ## Signature / Usage
 
@@ -12,15 +12,15 @@ client.setConfig({
 })
 ```
 
-`auth` はトークン文字列または関数。関数は async 可で、トークンまたは `undefined`（その scheme をスキップ）を返す。runtime は、含まれる全 scheme のトークンが得られた最初の security requirement を送る。API キーとセッション cookie を同時に要求する requirement は両方を送る。
+`auth` is a token string or a function. The function may be async and returns a token or `undefined` (skip that scheme). The runtime sends the first security requirement for which a token is available for every scheme it contains. A requirement that needs both an API key and a session cookie sends both.
 
-`.kubb/client.ts` は spec の scheme を名前付きで `securitySchemes` として export する。`mutualTLS` scheme は除外される（資格情報が TLS ハンドシェイクのクライアント証明書であり、`auth` resolver が返すトークンではないため）。生成された operation はここの scheme を参照し、必要な scope を加える:
+`.kubb/client.ts` exports the spec's schemes by name as `securitySchemes`. `mutualTLS` schemes are excluded (the credential is the client certificate in the TLS handshake, not a token returned by the `auth` resolver). Generated operations reference the schemes here and add the scopes they need:
 
 ```typescript
 security: [{ ...securitySchemes.petstore_auth, scopes: ['write:pets'] }]
 ```
 
-resolver に渡される `Auth` オブジェクトで scheme ごとに資格情報を選べる:
+The `Auth` object passed to the resolver lets you pick credentials per scheme:
 
 ```typescript
 client.setConfig({
@@ -28,7 +28,7 @@ client.setConfig({
 })
 ```
 
-環境（テナント等）ごとに別トークンを使う場合は `createClient` で独立クライアントを作る:
+To use different tokens per environment (tenant etc.), create independent clients with `createClient`:
 
 ```typescript
 import { createClient } from './gen/.kubb/client'
@@ -43,27 +43,27 @@ const { data } = await getPetById({ path: { petId: 1 }, client: tenant })
 
 ## Options / Props
 
-| Spec の scheme | `Auth` オブジェクト | トークンの送信先 |
+| Spec scheme | `Auth` object | Where the token is sent |
 | --- | --- | --- |
 | `http` bearer | `{ type: 'http', scheme: 'bearer' }` | `Authorization: Bearer <token>` |
 | `http` basic | `{ type: 'http', scheme: 'basic' }` | `Authorization: Basic <base64>` |
-| `apiKey` header | `{ type: 'apiKey', name, in: 'header' }` | `name` のリクエストヘッダー |
-| `apiKey` query | `{ type: 'apiKey', name, in: 'query' }` | `name` のクエリパラメーター |
-| `apiKey` cookie | `{ type: 'apiKey', name, in: 'cookie' }` | `Cookie` ヘッダー |
+| `apiKey` header | `{ type: 'apiKey', name, in: 'header' }` | Request header `name` |
+| `apiKey` query | `{ type: 'apiKey', name, in: 'query' }` | Query parameter `name` |
+| `apiKey` cookie | `{ type: 'apiKey', name, in: 'cookie' }` | `Cookie` header |
 | `oauth2` | `{ type: 'oauth2', scopes, flows }` | `Authorization: Bearer <token>` |
 | `openIdConnect` | `{ type: 'openIdConnect', scopes, url }` | `Authorization: Bearer <token>` |
 
 ## Notes
 
-- basic 認証では生の `username:password` 文字列を返す。runtime が base64 エンコードして `Basic` プレフィックスを付ける
-- 1 回のリクエストだけ上書きするには、その呼び出しに `auth` を渡す（トークンのリフレッシュ向き）。自分で設定したヘッダー（client レベルの `headers`、またはヘッダーパラメーターを宣言する operation の呼び出しに渡した `headers`）は解決済みトークンより常に優先される
-- OpenAPI security scheme 外の認証は、async の request interceptor で署名やカスタムヘッダーを付与する
-- 例は adapter に [`integerType: 'number'`](https://kubb.dev/extensions/kubb-labs/adapter-oas/options#integertype) を設定しており、`petId` のような `int64` の id は `number` になる。既定では `bigint` で、呼び出しには `1n` を渡す
-- `mutualTLS` scheme: クライアント証明書はリクエストではなく接続に載せる。Node.js では証明書を持つ undici `Agent` 経由で送る（custom transport を使う）。ブラウザーではブラウザー自身がクライアント証明書を選ぶ
+- For basic auth, return the raw `username:password` string. The runtime base64-encodes it and adds the `Basic` prefix
+- To override for a single request, pass `auth` to that call (useful for token refresh). Headers you set yourself (client-level `headers`, or `headers` passed to a call of an operation that declares header parameters) always take precedence over the resolved token
+- For authentication outside the OpenAPI security schemes, add signatures or custom headers in an async request interceptor
+- The examples set [`integerType: 'number'`](https://kubb.dev/extensions/kubb-labs/adapter-oas/options#integertype) on the adapter, so `int64` ids such as `petId` become `number`. The default is `bigint`, and calls then pass `1n`
+- `mutualTLS` scheme: the client certificate belongs on the connection, not the request. In Node.js, send it through an undici `Agent` that holds the certificate (use a custom transport). In browsers, the browser itself picks the client certificate
 - Migration (5.x → 6.0): an auth requirement that needs several schemes now sends all of them (previously the runtime tried each scheme until one returned a token; see the 6.0 "Behavior changes" in the migration guide). Each security scheme is written once as `securitySchemes` in `.kubb/client.ts` (6.0.0 CHANGELOG)
-- `auth` が無ければ client はトークンを付けない。`oauth2` scheme は spec に `metadataUrl` があれば `auth` にも渡す。自分で設定した header / query キーはトークンより優先される
-- 内容は plugin-fetch 版と同一（原文が同文）
-- Source: https://kubb.dev/extensions/kubb-labs/plugin-axios/guides/configure-requests#authenticate-requests （`@kubb/plugin-axios@6.8.4`、`kubb-labs/plugins` タグ `@kubb/plugin-axios@6.8.4`（commit `6ad1803`）の `packages/plugin-axios/docs/guides/configure-requests.md`、取得日 2026-12-10）。公式ページ `authentication` / `base-url` / `interceptors` は 6.0.4 で `configure-requests` に統合され（`@kubb/plugin-axios` CHANGELOG.md）、このページは該当節（Authenticate requests / Several security schemes / Mutual TLS）に対応する。`Auth` の形は spec の security scheme ごとの表のとおり（`type` / `scheme` / `name` / `in` / `scopes` / `flows` / `url`）
+- Without `auth`, the client sends no token. For an `oauth2` scheme, `metadataUrl` from the spec is also passed to `auth`. Header / query keys you set yourself take precedence over the token
+- The content is identical to the plugin-fetch version (the source text is the same)
+- Source: https://kubb.dev/extensions/kubb-labs/plugin-axios/guides/configure-requests#authenticate-requests (`@kubb/plugin-axios@6.8.4`, `packages/plugin-axios/docs/guides/configure-requests.md` at tag `@kubb/plugin-axios@6.8.4` (commit `6ad1803`) of `kubb-labs/plugins`, retrieved 2026-12-10). The official pages `authentication` / `base-url` / `interceptors` were merged into `configure-requests` in 6.0.4 (`@kubb/plugin-axios` CHANGELOG.md); this page corresponds to the relevant sections (Authenticate requests / Several security schemes / Mutual TLS). The shape of `Auth` follows the per-scheme table for the spec's security schemes (`type` / `scheme` / `name` / `in` / `scopes` / `flows` / `url`)
 
 ## Related
 

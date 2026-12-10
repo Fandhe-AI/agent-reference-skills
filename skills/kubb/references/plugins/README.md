@@ -2,19 +2,19 @@
 
 | Name | Description | Path |
 |------|-------------|------|
-| @kubb/core | Kubb のコアエンジン（プラグインドライバー・ファイルマネージャー・ビルド制御層）。Kubb 5.40.0 の… | [core.md](./core.md) |
-| プラグイン概要 | Kubb の拡張モデル（adapter / plugin / macro / resolver / printer…… | [overview.md](./overview.md) |
-| @kubb/plugin-axios | OpenAPI 仕様から type-safe な Axios クライアントを生成するプラグイン。operation ごとに 1 つの async 関数を… | [plugin-axios.md](./plugin-axios.md) |
-| @kubb/plugin-barrel | Kubb が生成したコードの `index.ts` バレルファイルを書き出すプラグイン。Kubb（`kubb` パッケージ）に標準同梱され… | [plugin-barrel.md](./plugin-barrel.md) |
-| @kubb/plugin-client | OpenAPI 仕様の各 operation を、自分で書いた client モジュールを呼ぶ型付き関数へ変換するプラグイン。生成コードは… | [plugin-client.md](./plugin-client.md) |
-| @kubb/plugin-cypress | OpenAPI 仕様から operation ごとの型付き `cy.request()` ヘルパーを生成するプラグイン（plugin-cypress 5.5.12 の… | [plugin-cypress.md](./plugin-cypress.md) |
-| @kubb/plugin-faker | OpenAPI スキーマから Faker.js モックデータのファクトリ関数を生成するプラグイン。スキーマごとに 1 つのファクトリを… | [plugin-faker.md](./plugin-faker.md) |
-| @kubb/plugin-fetch | OpenAPI 仕様から type-safe な Fetch API クライアントを生成するプラグイン。operation ごとに 1 つの async 関数を… | [plugin-fetch.md](./plugin-fetch.md) |
-| @kubb/plugin-mcp | OpenAPI 仕様から MCP（Model Context Protocol）サーバーを生成するプラグイン。各 operation が AI アシスタントから… | [plugin-mcp.md](./plugin-mcp.md) |
-| @kubb/plugin-msw | OpenAPI 仕様から operation ごとの型付き MSW（Mock Service Worker）リクエストハンドラーを生成するプラグイン（plugin-msw… | [plugin-msw.md](./plugin-msw.md) |
-| @kubb/plugin-react-query | OpenAPI 仕様から React Query（TanStack Query）のヘルパーを生成するプラグイン。既定では `queryOptions` / `mutationOptions`… | [plugin-react-query.md](./plugin-react-query.md) |
-| @kubb/plugin-redoc | OpenAPI 仕様を Redoc で文書化する単一 HTML ページを生成するプラグイン（plugin-redoc 5.2.19 の docs に準拠）。 | [plugin-redoc.md](./plugin-redoc.md) |
-| @kubb/plugin-swr | OpenAPI 仕様から SWR hooks（クエリごとの `useSWR`、ミューテーションごとの `useSWRMutation`）を生成するプラグイン… | [plugin-swr.md](./plugin-swr.md) |
-| @kubb/plugin-ts | OpenAPI スキーマから TypeScript の型・インターフェースを生成するプラグイン。 | [plugin-ts.md](./plugin-ts.md) |
-| @kubb/plugin-vue-query | OpenAPI 仕様から Vue Query（TanStack Query）のヘルパーを生成するプラグイン。既定では `queryOptions` ファクトリとキーのみ、… | [plugin-vue-query.md](./plugin-vue-query.md) |
-| @kubb/plugin-zod | OpenAPI スキーマから Zod バリデーションスキーマを生成するプラグイン。v5 で Zod v3 対応は廃止され、`zod@^4` 専用に… | [plugin-zod.md](./plugin-zod.md) |
+| @kubb/core | Kubb's core engine (plugin driver, file manager and build control layer), based on Kubb 5.40.0 | [core.md](./core.md) |
+| Plugin overview | Kubb's extension model (adapter / plugin / macro / resolver / printer / parser / storage) and the plugin list | [overview.md](./overview.md) |
+| @kubb/plugin-axios | Plugin that generates a type-safe Axios client from an OpenAPI specification, one async function per operation | [plugin-axios.md](./plugin-axios.md) |
+| @kubb/plugin-barrel | Plugin that writes `index.ts` barrel files for generated code, bundled with Kubb (the `kubb` package) | [plugin-barrel.md](./plugin-barrel.md) |
+| @kubb/plugin-client | Plugin that turns each operation into a typed function calling a client module you write, independent of Fetch / axios | [plugin-client.md](./plugin-client.md) |
+| @kubb/plugin-cypress | Plugin that generates a typed `cy.request()` helper per operation (plugin-cypress 5.5.12) | [plugin-cypress.md](./plugin-cypress.md) |
+| @kubb/plugin-faker | Plugin that generates Faker.js mock data factory functions per schema, with partial overrides | [plugin-faker.md](./plugin-faker.md) |
+| @kubb/plugin-fetch | Plugin that generates a type-safe Fetch API client from an OpenAPI specification, one async function per operation | [plugin-fetch.md](./plugin-fetch.md) |
+| @kubb/plugin-mcp | Plugin that generates an MCP (Model Context Protocol) server where each operation becomes a tool for AI assistants | [plugin-mcp.md](./plugin-mcp.md) |
+| @kubb/plugin-msw | Plugin that generates typed MSW (Mock Service Worker) request handlers per operation (plugin-msw 6.4.4) | [plugin-msw.md](./plugin-msw.md) |
+| @kubb/plugin-react-query | Plugin that generates React Query (TanStack Query) helpers: `queryOptions` / `mutationOptions` by default, hooks with `hooks: true` | [plugin-react-query.md](./plugin-react-query.md) |
+| @kubb/plugin-redoc | Plugin that generates a single Redoc HTML page documenting an OpenAPI specification (plugin-redoc 5.2.19) | [plugin-redoc.md](./plugin-redoc.md) |
+| @kubb/plugin-swr | Plugin that generates SWR hooks (`useSWR` per query, `useSWRMutation` per mutation) | [plugin-swr.md](./plugin-swr.md) |
+| @kubb/plugin-ts | Plugin that generates TypeScript types and interfaces from OpenAPI schemas | [plugin-ts.md](./plugin-ts.md) |
+| @kubb/plugin-vue-query | Plugin that generates Vue Query (TanStack Query) helpers: `queryOptions` by default, composables with `hooks: true` | [plugin-vue-query.md](./plugin-vue-query.md) |
+| @kubb/plugin-zod | Plugin that generates Zod validation schemas from OpenAPI schemas, `zod@^4` only since v5 | [plugin-zod.md](./plugin-zod.md) |

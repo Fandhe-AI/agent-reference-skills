@@ -1,6 +1,6 @@
 # plugin-axios: Base URL
 
-`baseURL` をクライアントプラグインまたは生成クライアントに設定する。
+Set `baseURL` on the client plugin or the generated client.
 
 ## Signature / Usage
 
@@ -21,7 +21,7 @@ export default defineConfig({
 })
 ```
 
-実行時に設定する場合:
+To set it at runtime:
 
 ```typescript
 import { client } from './gen/.kubb/client'
@@ -29,7 +29,7 @@ import { client } from './gen/.kubb/client'
 client.setConfig({ baseURL: import.meta.env.VITE_API_URL })
 ```
 
-独立クライアントを作って operation に渡す:
+Create an independent client and pass it to the operation:
 
 ```typescript
 import { createClient } from './gen/.kubb/client'
@@ -40,13 +40,13 @@ const staging = createClient({ baseURL: 'https://staging.petstore.swagger.io/v2'
 const { data } = await getPetById({ path: { petId: 1 }, client: staging })
 ```
 
-単一呼び出しだけ上書き:
+To override for a single call:
 
 ```typescript
 const { data } = await getPetById({ path: { petId: 1 }, baseURL: 'https://localhost:3000' })
 ```
 
-path または operation が独自の `servers` を宣言できる（アップロードやストリーミング用ホストなど）。その URL がその operation の既定 `baseURL` になる。`adapterOas` の `server.index` でエントリーを選び、無ければ先頭を使う:
+A path or an operation can declare its own `servers` (for example an upload or streaming host). That URL becomes the default `baseURL` for the operation. Select the entry with `server.index` on `adapterOas`; the first is used if it is not set:
 
 ```yaml
 paths:
@@ -57,7 +57,7 @@ paths:
       operationId: streamEvents
 ```
 
-OpenAPI 3.2 では server に `name` を付けられる。生成される `.kubb/client.ts` は名前付き server を `servers` として export するので、名前で選べる:
+In OpenAPI 3.2, a server can have a `name`. The generated `.kubb/client.ts` exports named servers as `servers`, so you can select one by name:
 
 ```yaml
 servers:
@@ -75,15 +75,15 @@ client.setConfig({ baseURL: servers.staging })
 
 ## Notes
 
-- トップレベルの OpenAPI server URL は、`adapterOas` の `server` オプションを使ってもクライアントの `baseURL` を設定しない
-- 相対 server URL（`/v2` など）や `{variable}` プレースホルダーを含む URL は無視され、クライアントの `baseURL` が使われる
-- 例は adapter に [`integerType: 'number'`](https://kubb.dev/extensions/kubb-labs/adapter-oas/options#integertype) を設定しており、`int64` の id は `number` になる。既定では `bigint`
-- `${...}` 補間を含む値は動的のまま、生成クライアント設定に template literal として出力される。`baseURL: '${process.env.API_URL}'` はビルド時の値を焼き込まず実行時に環境変数を読む
-- 優先順位（先に見つかったものを使う）: 1. 呼び出し時の `baseURL`、2. operation 自身の `servers`、3. path の `servers`、4. `client` として渡した `createClient({ baseURL })` のクライアント、5. `client.setConfig({ baseURL })`、6. `pluginAxios` の `baseURL` オプション
+- The top-level OpenAPI server URL does not set the client's `baseURL`, even with the `server` option of `adapterOas`
+- Relative server URLs (such as `/v2`) and URLs containing `{variable}` placeholders are ignored, and the client's `baseURL` is used
+- The examples set [`integerType: 'number'`](https://kubb.dev/extensions/kubb-labs/adapter-oas/options#integertype) on the adapter, so `int64` ids become `number`. The default is `bigint`
+- A value containing `${...}` interpolation stays dynamic and is emitted as a template literal in the generated client config. `baseURL: '${process.env.API_URL}'` reads the environment variable at runtime instead of baking in the build-time value
+- Precedence (the first one found is used): 1. `baseURL` on the call, 2. the operation's own `servers`, 3. the path's `servers`, 4. a client passed as `client` via `createClient({ baseURL })`, 5. `client.setConfig({ baseURL })`, 6. the `baseURL` option of `pluginAxios`
 - Migration (5.x → 6.0): a `servers` entry on a path or operation is now that operation's default `baseURL`; a `baseURL` on the call still wins (6.0.0 CHANGELOG)
-- 独立クライアントには `createAxios({ ... })`（`.kubb/config.ts` から始まり共有 `client` / `getAxiosInstance()` を引き継がない、6.8.0）と `client.extend({ ... })`（共有 config をコピーし親の interceptor を先に実行）もある。`createClient()` は共有 config を interceptor なしでコピーする
-- operation の `servers` が選ばれるとき、`adapterOas` の `server.index` が無ければ先頭を使う。`baseURL` オプションは `.kubb/config.ts` に書かれ、`.kubb/client.ts` が `setConfig` に渡す
-- Source: https://kubb.dev/extensions/kubb-labs/plugin-axios/guides/configure-requests#set-the-base-url （`@kubb/plugin-axios@6.8.4`、`kubb-labs/plugins` タグ `@kubb/plugin-axios@6.8.4`（commit `6ad1803`）の `packages/plugin-axios/docs/guides/configure-requests.md`、取得日 2026-12-10）。公式ページ `authentication` / `base-url` / `interceptors` は 6.0.4 で `configure-requests` に統合され（`@kubb/plugin-axios` CHANGELOG.md）、このページは該当節（Where settings apply / Set the base URL / Which server a call picks / Named servers）に対応する
+- For independent clients there are also `createAxios({ ... })` (starts from `.kubb/config.ts` and does not inherit the shared `client` / `getAxiosInstance()`, 6.8.0) and `client.extend({ ... })` (copies the shared config and runs the parent's interceptors first). `createClient()` copies the shared config without interceptors
+- When an operation's `servers` is selected and `server.index` is not set on `adapterOas`, the first entry is used. The `baseURL` option is written to `.kubb/config.ts`, and `.kubb/client.ts` passes it to `setConfig`
+- Source: https://kubb.dev/extensions/kubb-labs/plugin-axios/guides/configure-requests#set-the-base-url (`@kubb/plugin-axios@6.8.4`, `packages/plugin-axios/docs/guides/configure-requests.md` at tag `@kubb/plugin-axios@6.8.4` (commit `6ad1803`) of `kubb-labs/plugins`, retrieved 2026-12-10). The official pages `authentication` / `base-url` / `interceptors` were merged into `configure-requests` in 6.0.4 (`@kubb/plugin-axios` CHANGELOG.md); this page corresponds to the relevant sections (Where settings apply / Set the base URL / Which server a call picks / Named servers)
 
 ## Related
 

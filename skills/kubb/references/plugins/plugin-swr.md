@@ -1,19 +1,19 @@
 # @kubb/plugin-swr
 
-OpenAPI 仕様から SWR hooks（クエリごとの `useSWR`、ミューテーションごとの `useSWRMutation`）を生成するプラグイン（plugin-swr 5.12.10 の docs に準拠）。
+A plugin that generates SWR hooks (`useSWR` per query and `useSWRMutation` per mutation) from an OpenAPI specification (based on the plugin-swr 5.12.10 docs).
 
 ## Signature / Usage
 
-### インストール
+### Installation
 
 ```bash
 npm install --save-dev @kubb/plugin-swr
 npm install swr
 ```
 
-HTTP クライアントは同梱されない。`@kubb/plugin-ts`（または codec 型を使う場合は `pluginZod({ inferred: 'codec' })`）とクライアントプラグイン（`@kubb/plugin-fetch` / `@kubb/plugin-axios` / `@kubb/plugin-client`）が必要で、クライアント側で `sdk` を未設定にする。`swr` 2.2 以降の v2 を利用側アプリに入れる。バリデーションはクライアントプラグイン側で設定する。
+No HTTP client is bundled. You need `@kubb/plugin-ts` (or `pluginZod({ inferred: 'codec' })` when using codec types) and a client plugin (`@kubb/plugin-fetch` / `@kubb/plugin-axios` / `@kubb/plugin-client`), and you leave `sdk` unset on the client. Install `swr` v2 (2.2 or later) in the consuming app. Configure validation on the client plugin.
 
-### 設定例
+### Configuration example
 
 ```typescript
 import { defineConfig } from 'kubb/config'
@@ -30,35 +30,35 @@ export default defineConfig({
 
 ## Options / Props
 
-`parser` / `paramsType` / `pathParamsType` / `paramsCasing` は削除され、`transformers.name` は `resolver` に置き換わった。
+`parser` / `paramsType` / `pathParamsType` / `paramsCasing` were removed, and `transformers.name` was replaced by `resolver`.
 
-| オプション | 型 | デフォルト | 説明 |
+| Option | Type | Default | Description |
 |-----------|-----|----------|------|
-| `output` | `Output` | `{ path: 'hooks', barrel: { type: 'named' } }` | 出力先（`path` / `mode` / `barrel` / `banner` / `footer`） |
-| `group` | `Group` | None | tag / path によるフォルダー分割 |
-| `client` | `'fetch' \| 'axios' \| 'ky' \| 'client'` | 自動検出 | hooks が呼ぶ登録済みクライアントプラグイン。複数登録時に指定。`'ky'` は `@kubb/plugin-ky`。クライアントプラグインが 1 つも無いと生成が失敗する。`'client'` は `@kubb/plugin-client`（クライアントモジュールが `RequestConfig` / `ResponseErrorConfig` 型も export する必要あり） |
-| `returnType` | `'full' \| 'data'` | `'data'` | hooks が resolve する値の形。`'full'` はクライアントの `RequestResult` 全体（`{ status, data, error, contentType, headers, request, response }`）を返し status・レスポンスヘッダーを読める。クライアントプラグイン側の `returnType` が `'full'` か `'plain'` である必要があり、クライアントが `'data'` だと生成時にエラーで止まる |
-| `query` | `Partial<Query> \| false` | `{ methods: ['GET', 'QUERY'], importPath: 'swr' }` | `useSWR` hooks の設定・無効化。`methods` を上書きする場合 `'QUERY'` を残さないと QUERY operation がスキップされる。`importPath` は `import useSWR from '${importPath}'` として出力 |
-| `queryKey` | `(props: { node, casing, variant }) => Array<unknown>` | export 済み `queryKeyTransformer` | 各クエリ hook の SWR キー構築（`variant: 'query'`）。文字列は `JSON.stringify(...)` で包む。header パラメーターを持つ operation の key helper は optional な `headers` を受け取る（既定の key には含めない）。key に足すには文字列 `'...(headers ? [headers] : [])'` を返す配列に含める（5.12.10 の docs。changelog に導入版の記載なし）。既定 key は `[{ url, params }, query, body]`（operation が持つ部分のみ） |
-| `mutation` | `Partial<Mutation> \| false` | `{ methods: ['POST', 'PUT', 'PATCH', 'DELETE'], importPath: 'swr/mutation' }` | `useSWRMutation` hooks の設定・無効化 |
-| `mutationKey` | `(props: { node, casing, variant }) => Array<unknown>` | export 済み `mutationKeyTransformer` | 各ミューテーション hook の SWR キー構築（`variant: 'mutation'`） |
-| `include` | `Array<Include>` | None | 対象を絞り込む |
-| `exclude` | `Array<Exclude>` | `[]` | 対象を除外する |
-| `override` | `Array<Override>` | `[]` | パターン単位のオプション上書き |
-| `resolver` | `ResolverInput<ResolverSwr>` | `resolverSwr` | 生成名・ファイルパスのカスタマイズ（旧 `transformers.name`） |
-| `macros` | `Array<Macro>` | `[]` | 出力前の AST ノード書き換え |
+| `output` | `Output` | `{ path: 'hooks', barrel: { type: 'named' } }` | Output location (`path` / `mode` / `barrel` / `banner` / `footer`) |
+| `group` | `Group` | None | Split into folders by tag / path |
+| `client` | `'fetch' \| 'axios' \| 'ky' \| 'client'` | Auto-detected | The registered client plugin the hooks call. Specify it when several are registered. `'ky'` is `@kubb/plugin-ky`. Generation fails when there is no client plugin. `'client'` is `@kubb/plugin-client` (the client module must also export the `RequestConfig` / `ResponseErrorConfig` types) |
+| `returnType` | `'full' \| 'data'` | `'data'` | Shape of the value the hooks resolve. `'full'` returns the client's whole `RequestResult` (`{ status, data, error, contentType, headers, request, response }`), so you can read the status and response headers. The client plugin's `returnType` must be `'full'` or `'plain'`, and generation stops with an error if the client uses `'data'` |
+| `query` | `Partial<Query> \| false` | `{ methods: ['GET', 'QUERY'], importPath: 'swr' }` | Configure or disable the `useSWR` hooks. If you override `methods`, keep `'QUERY'`, or QUERY operations are skipped. `importPath` is output as `import useSWR from '${importPath}'` |
+| `queryKey` | `(props: { node, casing, variant }) => Array<unknown>` | Exported `queryKeyTransformer` | Build the SWR key of each query hook (`variant: 'query'`). Wrap strings in `JSON.stringify(...)`. The key helper of an operation with header parameters takes an optional `headers` (not included in the default key). To add it to the key, include the string `'...(headers ? [headers] : [])'` in the returned array (5.12.10 docs; the changelog does not record the version that introduced it). The default key is `[{ url, params }, query, body]` (only the parts the operation has) |
+| `mutation` | `Partial<Mutation> \| false` | `{ methods: ['POST', 'PUT', 'PATCH', 'DELETE'], importPath: 'swr/mutation' }` | Configure or disable the `useSWRMutation` hooks |
+| `mutationKey` | `(props: { node, casing, variant }) => Array<unknown>` | Exported `mutationKeyTransformer` | Build the SWR key of each mutation hook (`variant: 'mutation'`) |
+| `include` | `Array<Include>` | None | Narrow the targets |
+| `exclude` | `Array<Exclude>` | `[]` | Exclude targets |
+| `override` | `Array<Override>` | `[]` | Override options per pattern |
+| `resolver` | `ResolverInput<ResolverSwr>` | `resolverSwr` | Customize generated names and file paths (formerly `transformers.name`) |
+| `macros` | `Array<Macro>` | `[]` | Rewrite AST nodes before output |
 
 ## Notes
 
-- `useSWRInfinite` hooks は生成されない
-- Migration (v4 → v5): 同じクライアントセレクター・grouped パラメーター・クライアント側バリデーションを使う。`mutation.paramsToTrigger` は削除され、ミューテーションのパラメーターは常に `trigger()` 経由で渡す（例: `useUpdatePet().trigger({ path: { petId }, body: pet })`）
-- Migration (v4 → v5): パラメーター有無のガードは削除され、リクエストのキーは `shouldFetch` で決まる。`false` にするとリクエストを無効化
+- No `useSWRInfinite` hooks are generated
+- Migration (v4 → v5): the same client selector, grouped parameters and client-side validation are used. `mutation.paramsToTrigger` was removed, and mutation parameters are always passed through `trigger()` (for example `useUpdatePet().trigger({ path: { petId }, body: pet })`)
+- Migration (v4 → v5): the guard on whether parameters are present was removed, and the request key is decided by `shouldFetch`. Setting it to `false` disables the request
 - Migration (5.4 → 5.9): `returnType` was added in 5.8.0 (default `'data'` keeps the previous output); `resolver.query.clientName` and `resolver.mutation.typeName` were removed in 5.7.0 (delete them from a custom `resolver`); the default `queryKeyTransformer` / `mutationKeyTransformer` are exported since 5.4.4 (spread `queryKeyTransformer(props)` to extend the default key); `inferred: 'direction'` was renamed `inferred: 'codec'` in 5.5.1
 - Migration (5.4 → 5.9): 5.9.0 removes `throwOnError` from the hooks' `client` option, nests a tag group in the folders of its OpenAPI 3.2 `parent` tags (`group.name` keeps one folder per tag) and writes a status range in lower case (`'2XX'` becomes `'2xx'`). Hooks are skipped for `text/event-stream` and JSON Lines operations. Node.js 22.22 or newer is required since 5.5.0
-- Migration (5.9.1 → 5.12.10): 5.10.0 で `@kubb/plugin-ky` が追加され、`client` に `'ky'` を指定できる。resolver は patch の配列を受け付ける（左から右へ merge）。生成クライアントの `importPath` を使う query hook も、そのモジュールから client を import する。5.10.1 で解決済みの `group` オプションが未設定のとき `undefined` ではなく `null` になる（カスタム generator が `ctx.options.group` を読む場合のみ影響）。`kubb add` / `kubb init` / `kubb update` は `package.json` に無ければ生成コードが import するライブラリ（`zod` など）を追加する（`kubb` を更新した場合のみ）。Kubb `^5.27.1` が必要（`@kubb/plugin-swr` CHANGELOG.md）
-- Source: https://kubb.dev/extensions/kubb-labs/plugin-swr/options と https://kubb.dev/extensions/kubb-labs/plugin-swr/overview （`@kubb/plugin-swr@5.12.10`、`kubb-labs/plugins` タグ `@kubb/plugin-swr@5.12.10`（commit `6ad1803`）の `packages/plugin-swr/docs/{overview,options}.md` と `.d.ts`、取得日 2026-12-10）
+- Migration (5.9.1 → 5.12.10): 5.10.0 added `@kubb/plugin-ky`, so `client` can be `'ky'`. The resolver accepts an array of patches (merged from left to right). A query hook that uses the generated client's `importPath` also imports the client from that module. In 5.10.1, the resolved `group` option is `null` instead of `undefined` when unset (this affects only custom generators that read `ctx.options.group`). `kubb add` / `kubb init` / `kubb update` add the libraries the generated code imports (such as `zod`) to `package.json` if missing (only when `kubb` is updated). Kubb `^5.27.1` is required (`@kubb/plugin-swr` CHANGELOG.md)
+- Source: https://kubb.dev/extensions/kubb-labs/plugin-swr/options and https://kubb.dev/extensions/kubb-labs/plugin-swr/overview (`@kubb/plugin-swr@5.12.10`, `packages/plugin-swr/docs/{overview,options}.md` and `.d.ts` at tag `@kubb/plugin-swr@5.12.10` (commit `6ad1803`) of `kubb-labs/plugins`, retrieved 2026-12-10)
 - Source inconsistency: the 5.14 / 5.12 docs describe the `queryKey` / `mutationKey` props as the operation `node` and the `variant`; the published `.d.ts` also passes `casing` (kept in the type column above)
-- 呼び出し方は [swr-calling-operations](../plugin-guides/swr-calling-operations.md) を参照
+- For how to call operations, see [swr-calling-operations](../plugin-guides/swr-calling-operations.md)
 
 ## Related
 

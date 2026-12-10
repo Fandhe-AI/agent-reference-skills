@@ -1,14 +1,14 @@
-# プラグイン概要
+# Plugin overview
 
-Kubb の拡張モデル（adapter / plugin / macro / resolver / printer / parser / storage）とプラグイン一覧（docs 5.x explanation/extensions に準拠。5.40.0 では元ページが削除され、内容は introduction/architecture・reference/kit/extensions・how-to/customize に分散）。
+Kubb's extension model (adapter / plugin / macro / resolver / printer / parser / storage) and the plugin list (based on the docs 5.x explanation/extensions page; in 5.40.0 the original page was removed and its content is spread across introduction/architecture, reference/kit/extensions and how-to/customize).
 
 ## Signature / Usage
 
-### 拡張の選び方
+### Choosing an extension
 
 Use an existing plugin when it generates the output you need. To add an output or replace a pipeline layer, build on `kubb/kit`, a subpath of the `kubb` package.
 
-| 変更したいもの | 拡張 | 理由 |
+| What to change | Extension | Reason |
 | --- | --- | --- |
 | Input format | Adapter | Translate the format into Kubb's shared AST |
 | Schema meaning before generation | Macro | Transform nodes before the plugin processes them |
@@ -24,7 +24,7 @@ Macros run before printer handlers, so a macro change is visible to every output
 
 A plugin factory returns a name, options, and lifecycle hooks. It registers templates and a resolver during `kubb:plugin:setup`, then produces files during generation. Setup runs once per plugin.
 
-### 依存関係と順序
+### Dependencies and order
 
 Declared dependencies run before their dependents. Kubb uses `enforce: 'pre'`, normal plugins, then `enforce: 'post'` and declaration order to break ties. Dependencies take priority over `enforce`. A plugin declares its dependencies as a record keyed by plugin name. A missing required entry fails the run with `KUBB_MISSING_DEPENDENCY` before any plugin runs, and an `optional: true` entry is skipped when its plugin is missing. Post-enforced plugins can process other plugins' emitted files; the built-in barrel plugin uses this to generate re-exports.
 
@@ -35,19 +35,19 @@ Declared dependencies run before their dependents. Kubb uses `enforce: 'pre'`, n
 - **Macros** rewrite the AST before generation. **Printers** turn schema nodes into output for one target (TypeScript types, Zod expressions)
 - **Renderers**: `kubb/jsx` provides the JSX renderer without React. Pass another renderer with `addTemplate(template, { renderer })`
 
-### プラグイン一覧
+### Plugin list
 
-| 区分 | パッケージ |
+| Category | Packages |
 | --- | --- |
-| 型生成 | `@kubb/plugin-ts` |
-| HTTP クライアント | `@kubb/plugin-axios` / `@kubb/plugin-fetch` / `@kubb/plugin-client`（ユーザーが書いたクライアントモジュールを呼ぶ型付き関数） |
-| データフェッチング | `@kubb/plugin-react-query` / `@kubb/plugin-vue-query` / `@kubb/plugin-swr` |
-| バリデーション・モック | `@kubb/plugin-zod` / `@kubb/plugin-faker` / `@kubb/plugin-msw` |
-| テスト・ドキュメント | `@kubb/plugin-cypress` / `@kubb/plugin-redoc` |
-| AI 連携 | `@kubb/plugin-mcp` |
-| 出力構成 | `@kubb/plugin-barrel`（ビルトイン） |
+| Type generation | `@kubb/plugin-ts` |
+| HTTP client | `@kubb/plugin-axios` / `@kubb/plugin-fetch` / `@kubb/plugin-client` (typed functions that call a client module you write) |
+| Data fetching | `@kubb/plugin-react-query` / `@kubb/plugin-vue-query` / `@kubb/plugin-swr` |
+| Validation and mocks | `@kubb/plugin-zod` / `@kubb/plugin-faker` / `@kubb/plugin-msw` |
+| Testing and docs | `@kubb/plugin-cypress` / `@kubb/plugin-redoc` |
+| AI integration | `@kubb/plugin-mcp` |
+| Output layout | `@kubb/plugin-barrel` (built in) |
 
-### 設定例
+### Configuration example
 
 ```typescript
 import { defineConfig } from 'kubb/config'

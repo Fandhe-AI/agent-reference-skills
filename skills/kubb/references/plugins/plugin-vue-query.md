@@ -1,19 +1,19 @@
 # @kubb/plugin-vue-query
 
-OpenAPI 仕様から Vue Query（TanStack Query）のヘルパーを生成するプラグイン。既定では `queryOptions` ファクトリとキーのみ、`hooks: true` でリアクティブなパラメーターを持つ `useQuery` / `useMutation` composables も生成する（plugin-vue-query 5.14.10 の docs に準拠）。
+A plugin that generates Vue Query (TanStack Query) helpers from an OpenAPI specification. By default it generates only `queryOptions` factories and keys, and `hooks: true` also generates `useQuery` / `useMutation` composables with reactive parameters (based on the plugin-vue-query 5.14.10 docs).
 
 ## Signature / Usage
 
-### インストール
+### Installation
 
 ```bash
 npm install --save-dev @kubb/plugin-vue-query
 npm install @tanstack/vue-query vue
 ```
 
-HTTP クライアントは同梱されない。`@kubb/plugin-ts`（または codec 型を使う場合は `pluginZod({ inferred: 'codec' })`）とクライアントプラグイン（`@kubb/plugin-fetch` / `@kubb/plugin-axios` / `@kubb/plugin-client`）が必要で、クライアント側で `sdk` を未設定にする。`@tanstack/vue-query` 5.41 以降の v5 と `vue` 3.3 以降の v3 を利用側アプリに入れる。バリデーションはクライアントプラグイン側で設定する。
+No HTTP client is bundled. You need `@kubb/plugin-ts` (or `pluginZod({ inferred: 'codec' })` when using codec types) and a client plugin (`@kubb/plugin-fetch` / `@kubb/plugin-axios` / `@kubb/plugin-client`), and you leave `sdk` unset on the client. Install `@tanstack/vue-query` v5 (5.41 or later) and `vue` v3 (3.3 or later) in the consuming app. Configure validation on the client plugin.
 
-### 設定例
+### Configuration example
 
 ```typescript
 import { defineConfig } from 'kubb/config'
@@ -34,36 +34,36 @@ export default defineConfig({
 
 ## Options / Props
 
-`@kubb/plugin-react-query` と同様の v5 構成。`parser` / `paramsType` / `paramsCasing` は削除され、`transformers.name` は `resolver` に置き換わった。
+The v5 structure is the same as `@kubb/plugin-react-query`. `parser` / `paramsType` / `paramsCasing` were removed, and `transformers.name` was replaced by `resolver`.
 
-| オプション | 型 | デフォルト | 説明 |
+| Option | Type | Default | Description |
 |-----------|-----|----------|------|
-| `output` | `Output` | `{ path: 'hooks', barrel: { type: 'named' } }` | 出力先（`path` / `mode` / `barrel` / `banner` / `footer`） |
-| `group` | `Group` | None | tag / path によるフォルダー分割 |
-| `client` | `'fetch' \| 'axios' \| 'ky' \| 'client'` | 自動検出 | composables が呼ぶ登録済みクライアントプラグイン。`'ky'` は `@kubb/plugin-ky`。クライアントプラグインが 1 つも無いと生成が失敗する。`'client'` は `@kubb/plugin-client`（クライアントモジュールが `RequestConfig` / `ResponseErrorConfig` 型も export する必要あり） |
-| `returnType` | `'full' \| 'data'` | `'data'` | composables が resolve する値の形。`'full'` はクライアントの `RequestResult` 全体（`{ status, data, error, contentType, headers, request, response }`）を返し status・レスポンスヘッダーを読める（`result.value?.response.headers.get('ETag')`）。infinite query はカーソルを `lastPage.data` から読む。クライアントプラグイン側の `returnType` が `'full'` か `'plain'` である必要があり、クライアントが `'data'` だと生成時にエラーで止まる |
-| `infinite` | `Partial<Infinite> \| false` | `false` | `infiniteQueryOptions` / `useInfiniteQuery` の生成。`hooks: true` が必要。サブオプション（`queryParam` 既定 `'id'`、`initialPageParam` 既定 `0`、`nextParam` / `previousParam` / `cursorParam`（非推奨）/ `getNextPageParam` / `getPreviousPageParam` 既定 `null`）は plugin-react-query と同じ。`getNextPageParam` / `getPreviousPageParam` は文字列または関数（`definePageParam` は `@kubb/plugin-vue-query` から import） |
-| `query` | `Partial<Query> \| false` | `{ methods: ['GET', 'QUERY'], importPath: '@tanstack/vue-query' }` | クエリの設定・無効化。`methods` を上書きする場合 `'QUERY'` を残さないと QUERY operation がスキップされる |
-| `queryKey` | `(props: { node, casing, variant }) => Array<unknown>` | export 済み `queryKeyTransformer` | 各クエリの `queryKey` 構築（`variant` は `'query'` / `'infiniteQuery'`）。文字列は `JSON.stringify(...)` で包む。既定キーは infinite に `infinite: true` を付与。header パラメーターを持つ operation の key helper は optional な `headers` を受け取る（既定の key には含めない）。key に足すには文字列 `'...(headers ? [headers] : [])'` を返す配列に含める（レスポンスを変え、キャッシュや devtools に残しても安全な header のみ） |
-| `mutation` | `Partial<Mutation> \| false` | `{ methods: ['POST', 'PUT', 'PATCH', 'DELETE'], importPath: '@tanstack/vue-query' }` | ミューテーションの設定・無効化。`hooks` 指定時 `useMutation` の import 元になる |
-| `mutationKey` | `(props: { node, casing, variant }) => Array<unknown>` | export 済み `mutationKeyTransformer` | 各ミューテーションの `mutationKey` 構築（`variant: 'mutation'`） |
-| `hooks` | `boolean` | `false` | factory の上に `use*` composables（`useQuery` / `useInfiniteQuery` / `useMutation`）を生成 |
-| `include` | `Array<Include>` | None | 対象を絞り込む |
-| `exclude` | `Array<Exclude>` | `[]` | 対象を除外する |
-| `override` | `Array<Override>` | `[]` | パターン単位のオプション上書き |
-| `resolver` | `ResolverInput<ResolverVueQuery>` | `resolverVueQuery` | 生成名・ファイルパスのカスタマイズ（旧 `transformers.name`） |
-| `macros` | `Array<Macro>` | `[]` | 出力前の AST ノード書き換え |
+| `output` | `Output` | `{ path: 'hooks', barrel: { type: 'named' } }` | Output location (`path` / `mode` / `barrel` / `banner` / `footer`) |
+| `group` | `Group` | None | Split into folders by tag / path |
+| `client` | `'fetch' \| 'axios' \| 'ky' \| 'client'` | Auto-detected | The registered client plugin the composables call. `'ky'` is `@kubb/plugin-ky`. Generation fails when there is no client plugin. `'client'` is `@kubb/plugin-client` (the client module must also export the `RequestConfig` / `ResponseErrorConfig` types) |
+| `returnType` | `'full' \| 'data'` | `'data'` | Shape of the value the composables resolve. `'full'` returns the client's whole `RequestResult` (`{ status, data, error, contentType, headers, request, response }`), so you can read the status and response headers (`result.value?.response.headers.get('ETag')`). Infinite queries read the cursor from `lastPage.data`. The client plugin's `returnType` must be `'full'` or `'plain'`, and generation stops with an error if the client uses `'data'` |
+| `infinite` | `Partial<Infinite> \| false` | `false` | Generate `infiniteQueryOptions` / `useInfiniteQuery`. Requires `hooks: true`. The sub-options (`queryParam` default `'id'`, `initialPageParam` default `0`, `nextParam` / `previousParam` / `cursorParam` (deprecated) / `getNextPageParam` / `getPreviousPageParam` default `null`) are the same as in plugin-react-query. `getNextPageParam` / `getPreviousPageParam` are a string or a function (import `definePageParam` from `@kubb/plugin-vue-query`) |
+| `query` | `Partial<Query> \| false` | `{ methods: ['GET', 'QUERY'], importPath: '@tanstack/vue-query' }` | Configure or disable queries. If you override `methods`, keep `'QUERY'`, or QUERY operations are skipped |
+| `queryKey` | `(props: { node, casing, variant }) => Array<unknown>` | Exported `queryKeyTransformer` | Build the `queryKey` of each query (`variant` is `'query'` / `'infiniteQuery'`). Wrap strings in `JSON.stringify(...)`. The default key adds `infinite: true` for infinite queries. The key helper of an operation with header parameters takes an optional `headers` (not included in the default key). To add it to the key, include the string `'...(headers ? [headers] : [])'` in the returned array (only headers that change the response and are safe to keep in the cache and devtools) |
+| `mutation` | `Partial<Mutation> \| false` | `{ methods: ['POST', 'PUT', 'PATCH', 'DELETE'], importPath: '@tanstack/vue-query' }` | Configure or disable mutations. It is the import source of `useMutation` when `hooks` is set |
+| `mutationKey` | `(props: { node, casing, variant }) => Array<unknown>` | Exported `mutationKeyTransformer` | Build the `mutationKey` of each mutation (`variant: 'mutation'`) |
+| `hooks` | `boolean` | `false` | Generate `use*` composables (`useQuery` / `useInfiniteQuery` / `useMutation`) on top of the factories |
+| `include` | `Array<Include>` | None | Narrow the targets |
+| `exclude` | `Array<Exclude>` | `[]` | Exclude targets |
+| `override` | `Array<Override>` | `[]` | Override options per pattern |
+| `resolver` | `ResolverInput<ResolverVueQuery>` | `resolverVueQuery` | Customize generated names and file paths (formerly `transformers.name`) |
+| `macros` | `Array<Macro>` | `[]` | Rewrite AST nodes before output |
 
 ## Notes
 
-- Migration (v4 → v5): React Query の変更（`hooks` 既定 `false`、grouped `*Options`、自動 `enabled` ガード削除、`client` は `'axios' | 'fetch'` の自動検出）に加え、各パラメーターグループが `MaybeRefOrGetter` を受け取り、生成クライアント呼び出しで `toValue()` により unwrap される。composables を保つには `hooks: true`
+- Migration (v4 → v5): in addition to the React Query changes (`hooks` defaults to `false`, grouped `*Options`, the automatic `enabled` guard removed, and `client` auto-detected from `'axios' | 'fetch'`), each parameter group accepts `MaybeRefOrGetter` and is unwrapped with `toValue()` in the generated client call. Set `hooks: true` to keep the composables
 - Migration (5.5 → 5.10): `returnType` was added in 5.9.0 (default `'data'` keeps the previous output); `resolver.query.clientName` and `resolver.mutation.typeName` were removed in 5.8.0 (delete them from a custom `resolver`); the default `queryKeyTransformer` / `mutationKeyTransformer` are exported since 5.5.4 (`import { queryKeyTransformer } from '@kubb/plugin-vue-query'`, spread its result to extend the default key); `inferred: 'direction'` was renamed `inferred: 'codec'` in 5.6.1
 - Migration (5.5 → 5.10): 5.10.0 removes `throwOnError` from the composables' `client` option, nests a tag group in the folders of its OpenAPI 3.2 `parent` tags (`group.name` keeps one folder per tag) and writes a status range in lower case (`'2XX'` becomes `'2xx'`). Composables are skipped for `text/event-stream` (5.7.0) and JSON Lines (5.10.0) operations. Node.js 22.22 or newer is required since 5.6.0
-- Migration (5.10.1 → 5.14.10): 5.11.0 で `@kubb/plugin-ky` が追加され、`client` に `'ky'` を指定できる。5.13.0 でカスタム `queryKey` が header パラメーターを key に含められる（key helper は optional `headers` を受け取る）。`returnType: 'full'` では未使用の成功ステータス型を import しない（`noUnusedLocals` で壊れていた）。resolver は patch の配列を受け付ける（左から右へ merge）。生成クライアントの `importPath` を使う query hook も、そのモジュールから client を import する。5.13.3 で infinite composable の `UseInfiniteQueryOptions` の型引数を `@tanstack/vue-query` の宣言順に渡す（`query` オプションの `select` とページパラメーターがレスポンスボディ型になっていた）。`kubb add` / `kubb init` / `kubb update` は `package.json` に無ければ生成コードが import するライブラリ（`zod` など）を追加する（`kubb` を更新した場合のみ）。Kubb `^5.27.1` が必要（`@kubb/plugin-vue-query` CHANGELOG.md）
-- Source: https://kubb.dev/extensions/kubb-labs/plugin-vue-query/options と https://kubb.dev/extensions/kubb-labs/plugin-vue-query/overview （`@kubb/plugin-vue-query@5.14.10`、`kubb-labs/plugins` タグ `@kubb/plugin-vue-query@5.14.10`（commit `6ad1803`）の `packages/plugin-vue-query/docs/{overview,options}.md` と `.d.ts`、取得日 2026-12-10）
+- Migration (5.10.1 → 5.14.10): 5.11.0 added `@kubb/plugin-ky`, so `client` can be `'ky'`. In 5.13.0, a custom `queryKey` can include header parameters in the key (the key helper takes an optional `headers`). With `returnType: 'full'`, the unused success status types are no longer imported (this broke under `noUnusedLocals`). The resolver accepts an array of patches (merged from left to right). A query hook that uses the generated client's `importPath` also imports the client from that module. In 5.13.3, the type arguments of `UseInfiniteQueryOptions` in infinite composables are passed in the declaration order of `@tanstack/vue-query` (the `select` of the `query` option and the page parameter had been typed as the response body). `kubb add` / `kubb init` / `kubb update` add the libraries the generated code imports (such as `zod`) to `package.json` if missing (only when `kubb` is updated). Kubb `^5.27.1` is required (`@kubb/plugin-vue-query` CHANGELOG.md)
+- Source: https://kubb.dev/extensions/kubb-labs/plugin-vue-query/options and https://kubb.dev/extensions/kubb-labs/plugin-vue-query/overview (`@kubb/plugin-vue-query@5.14.10`, `packages/plugin-vue-query/docs/{overview,options}.md` and `.d.ts` at tag `@kubb/plugin-vue-query@5.14.10` (commit `6ad1803`) of `kubb-labs/plugins`, retrieved 2026-12-10)
 - Source inconsistency: the 5.14 / 5.12 docs describe the `queryKey` / `mutationKey` props as the operation `node` and the `variant`; the published `.d.ts` also passes `casing` (kept in the type column above)
-- Suspense hook オプションはこのプラグインの options にない（`useSuspenseQuery` は React Query 側のオプション）
-- 呼び出し方は [vue-query-calling-operations](../plugin-guides/vue-query-calling-operations.md) を参照
+- The Suspense hook options are not in this plugin's options (`useSuspenseQuery` is a React Query option)
+- For how to call operations, see [vue-query-calling-operations](../plugin-guides/vue-query-calling-operations.md)
 
 ## Related
 

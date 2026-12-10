@@ -1,19 +1,19 @@
 # @kubb/plugin-react-query
 
-OpenAPI 仕様から React Query（TanStack Query）のヘルパーを生成するプラグイン。既定では `queryOptions` / `mutationOptions` ファクトリとキーのみ、`hooks: true` で `useQuery` / `useMutation` も生成する（plugin-react-query 5.14.10 の docs に準拠）。
+A plugin that generates React Query (TanStack Query) helpers from an OpenAPI specification. By default it generates only `queryOptions` / `mutationOptions` factories and keys, and `hooks: true` also generates `useQuery` / `useMutation` (based on the plugin-react-query 5.14.10 docs).
 
 ## Signature / Usage
 
-### インストール
+### Installation
 
 ```bash
 npm install --save-dev @kubb/plugin-react-query
 npm install @tanstack/react-query
 ```
 
-HTTP クライアントは同梱されない。`@kubb/plugin-ts`（または codec 型を使う場合は `pluginZod({ inferred: 'codec' })`）とクライアントプラグイン（`@kubb/plugin-fetch` / `@kubb/plugin-axios` / `@kubb/plugin-client`）が必要で、クライアント側で `sdk` を未設定にする。`@tanstack/react-query` 5.82 以降の v5 を利用側アプリに入れる。バリデーションはクライアントプラグイン側で設定する。
+No HTTP client is bundled. You need `@kubb/plugin-ts` (or `pluginZod({ inferred: 'codec' })` when using codec types) and a client plugin (`@kubb/plugin-fetch` / `@kubb/plugin-axios` / `@kubb/plugin-client`), and you leave `sdk` unset on the client. Install `@tanstack/react-query` v5 (5.82 or later) in the consuming app. Configure validation on the client plugin.
 
-### 設定例
+### Configuration example
 
 ```typescript
 import { defineConfig } from 'kubb/config'
@@ -34,43 +34,43 @@ export default defineConfig({
 
 ## Options / Props
 
-v5 で構成が大きく変わった。`parser` / `paramsType` / `pathParamsType` / `paramsCasing` / `contentType` は削除され、`transformers.name` は `resolver` に置き換わった。
+The structure changed substantially in v5. `parser` / `paramsType` / `pathParamsType` / `paramsCasing` / `contentType` were removed, and `transformers.name` was replaced by `resolver`.
 
-| オプション | 型 | デフォルト | 説明 |
+| Option | Type | Default | Description |
 |-----------|-----|----------|------|
-| `output` | `Output` | `{ path: 'hooks', barrel: { type: 'named' } }` | 出力先（`path` / `mode` / `barrel` / `banner` / `footer`） |
-| `group` | `Group` | None | tag / path によるフォルダー分割 |
-| `client` | `'fetch' \| 'axios' \| 'ky' \| 'client'` | 自動検出 | hooks が呼ぶ登録済みクライアントプラグイン。単一なら自動検出、複数登録時に指定。`'ky'` は `@kubb/plugin-ky`。クライアントプラグインが 1 つも無いと生成が失敗する。`'client'` は `@kubb/plugin-client`（クライアントモジュールが `RequestConfig` / `ResponseErrorConfig` 型も export する必要あり） |
-| `returnType` | `'full' \| 'data'` | `'data'` | hooks が resolve する値の形。`'full'` はクライアントの `RequestResult` 全体（`{ status, data, error, contentType, headers, request, response }`）を返し status・レスポンスヘッダーを読める。infinite query はカーソルを `lastPage.data` から読む。クライアントプラグイン側の `returnType` が `'full'` か `'plain'` である必要があり、クライアントが `'data'` だと生成時にエラーで止まる |
-| `infinite` | `Partial<Infinite> \| false` | `false` | `infiniteQueryOptions` / `useInfiniteQuery` の生成。`hooks: true` が必要 |
-| `suspense` | `Partial<object> \| false` | `false` | `useSuspenseQuery` の生成（`{}` で有効化）。TanStack Query v5 以上・`hooks: true` が必要 |
-| `query` | `Partial<Query> \| false` | `{ methods: ['GET', 'QUERY'], importPath: '@tanstack/react-query' }` | クエリの設定・無効化。`methods` を上書きする場合 `'QUERY'` を残さないと QUERY operation がスキップされる |
-| `queryKey` | `(props: { node, casing, variant }) => Array<unknown>` | export 済み `queryKeyTransformer` | 各クエリの `queryKey` 構築。文字列はそのままコードに埋め込まれるので文字列リテラルは `JSON.stringify(...)` で包む。`variant` は `'query'` / `'suspenseQuery'` / `'infiniteQuery'` / `'suspenseInfiniteQuery'`。header パラメーターを持つ operation の key helper は optional な `headers` を受け取る（既定の key には含めない）。key に足すには文字列 `'...(headers ? [headers] : [])'` を返す配列に含める（レスポンスを変え、キャッシュや devtools に残しても安全な header のみ） |
-| `mutation` | `Partial<Mutation> \| false` | `{ methods: ['POST', 'PUT', 'PATCH', 'DELETE'], importPath: '@tanstack/react-query' }` | ミューテーションの設定・無効化 |
-| `mutationKey` | `(props: { node, casing, variant }) => Array<unknown>` | export 済み `mutationKeyTransformer` | 各ミューテーションの `mutationKey` 構築（`variant` は `'mutation'`） |
-| `customOptions` | `{ importPath: string, name?: string }` | None | 全 hook を自前の options 関数経由にする。`name` の既定は `'useCustomHookOptions'`。`hooks: true` が必要。`importPath` が出力フォルダー内で未作成なら Kubb が雛形を生成 |
-| `hooks` | `boolean` | `false` | factory の上に `use*` hook（`useQuery` / `useSuspenseQuery` / `useInfiniteQuery` / `useSuspenseInfiniteQuery` / `useMutation`）を生成 |
-| `include` | `Array<Include>` | None | 対象を絞り込む |
-| `exclude` | `Array<Exclude>` | `[]` | 対象を除外する |
-| `override` | `Array<Override>` | `[]` | パターン単位のオプション上書き |
-| `resolver` | `ResolverInput<ResolverReactQuery>` | `resolverReactQuery` | 生成名・ファイルパスのカスタマイズ（旧 `transformers.name`） |
-| `macros` | `Array<Macro>` | `[]` | 出力前の AST ノード書き換え |
+| `output` | `Output` | `{ path: 'hooks', barrel: { type: 'named' } }` | Output location (`path` / `mode` / `barrel` / `banner` / `footer`) |
+| `group` | `Group` | None | Split into folders by tag / path |
+| `client` | `'fetch' \| 'axios' \| 'ky' \| 'client'` | Auto-detected | The registered client plugin the hooks call. A single one is auto-detected, and you specify it when several are registered. `'ky'` is `@kubb/plugin-ky`. Generation fails when there is no client plugin. `'client'` is `@kubb/plugin-client` (the client module must also export the `RequestConfig` / `ResponseErrorConfig` types) |
+| `returnType` | `'full' \| 'data'` | `'data'` | Shape of the value the hooks resolve. `'full'` returns the client's whole `RequestResult` (`{ status, data, error, contentType, headers, request, response }`), so you can read the status and response headers. Infinite queries read the cursor from `lastPage.data`. The client plugin's `returnType` must be `'full'` or `'plain'`, and generation stops with an error if the client uses `'data'` |
+| `infinite` | `Partial<Infinite> \| false` | `false` | Generate `infiniteQueryOptions` / `useInfiniteQuery`. Requires `hooks: true` |
+| `suspense` | `Partial<object> \| false` | `false` | Generate `useSuspenseQuery` (enable with `{}`). Requires TanStack Query v5 or later and `hooks: true` |
+| `query` | `Partial<Query> \| false` | `{ methods: ['GET', 'QUERY'], importPath: '@tanstack/react-query' }` | Configure or disable queries. If you override `methods`, keep `'QUERY'`, or QUERY operations are skipped |
+| `queryKey` | `(props: { node, casing, variant }) => Array<unknown>` | Exported `queryKeyTransformer` | Build the `queryKey` of each query. Strings are embedded in the code as is, so wrap string literals in `JSON.stringify(...)`. `variant` is `'query'` / `'suspenseQuery'` / `'infiniteQuery'` / `'suspenseInfiniteQuery'`. The key helper of an operation with header parameters takes an optional `headers` (not included in the default key). To add it to the key, include the string `'...(headers ? [headers] : [])'` in the returned array (only headers that change the response and are safe to keep in the cache and devtools) |
+| `mutation` | `Partial<Mutation> \| false` | `{ methods: ['POST', 'PUT', 'PATCH', 'DELETE'], importPath: '@tanstack/react-query' }` | Configure or disable mutations |
+| `mutationKey` | `(props: { node, casing, variant }) => Array<unknown>` | Exported `mutationKeyTransformer` | Build the `mutationKey` of each mutation (`variant` is `'mutation'`) |
+| `customOptions` | `{ importPath: string, name?: string }` | None | Route every hook through your own options function. `name` defaults to `'useCustomHookOptions'`. Requires `hooks: true`. If `importPath` does not exist yet inside the output folder, Kubb generates a scaffold |
+| `hooks` | `boolean` | `false` | Generate `use*` hooks (`useQuery` / `useSuspenseQuery` / `useInfiniteQuery` / `useSuspenseInfiniteQuery` / `useMutation`) on top of the factories |
+| `include` | `Array<Include>` | None | Narrow the targets |
+| `exclude` | `Array<Exclude>` | `[]` | Exclude targets |
+| `override` | `Array<Override>` | `[]` | Override options per pattern |
+| `resolver` | `ResolverInput<ResolverReactQuery>` | `resolverReactQuery` | Customize generated names and file paths (formerly `transformers.name`) |
+| `macros` | `Array<Macro>` | `[]` | Rewrite AST nodes before output |
 
-### infinite のサブオプション
+### Sub-options of infinite
 
-| オプション | 型 | デフォルト | 説明 |
+| Option | Type | Default | Description |
 |-----------|-----|----------|------|
-| `infinite.queryParam` | `string` | `'id'` | ページカーソルを運ぶクエリパラメーター |
-| `infinite.initialPageParam` | `unknown` | `0` | 初回 fetch の `pageParam` 初期値 |
-| `infinite.nextParam` | `string \| Array<string> \| null` | `null` | レスポンス上の次ページカーソルのパス（`'pagination.next.id'` または配列形式） |
-| `infinite.previousParam` | `string \| Array<string> \| null` | `null` | 前ページカーソルのパス |
-| `infinite.cursorParam` | `string \| null` | `null` | 非推奨。カーソルを持つトップレベルのレスポンスフィールド名（ドットパス不可）。`nextParam` / `previousParam` を使う |
-| `infinite.getNextPageParam` | `string \| PageParamFn \| null` | `null` | `getNextPageParam` のソースをそのまま埋め込む（文字列または関数）。`nextParam` / `cursorParam` より優先 |
-| `infinite.getPreviousPageParam` | `string \| PageParamFn \| null` | `null` | `getPreviousPageParam` のソース（文字列または関数）。`previousParam` / `cursorParam` より優先 |
+| `infinite.queryParam` | `string` | `'id'` | Query parameter that carries the page cursor |
+| `infinite.initialPageParam` | `unknown` | `0` | Initial `pageParam` of the first fetch |
+| `infinite.nextParam` | `string \| Array<string> \| null` | `null` | Path of the next-page cursor in the response (`'pagination.next.id'` or an array) |
+| `infinite.previousParam` | `string \| Array<string> \| null` | `null` | Path of the previous-page cursor |
+| `infinite.cursorParam` | `string \| null` | `null` | Deprecated. Name of the top-level response field that holds the cursor (no dot paths). Use `nextParam` / `previousParam` |
+| `infinite.getNextPageParam` | `string \| PageParamFn \| null` | `null` | Embeds the source of `getNextPageParam` as is (a string or a function). Takes precedence over `nextParam` / `cursorParam` |
+| `infinite.getPreviousPageParam` | `string \| PageParamFn \| null` | `null` | Source of `getPreviousPageParam` (a string or a function). Takes precedence over `previousParam` / `cursorParam` |
 
-`getNextPageParam` / `nextParam` / `cursorParam` のいずれも無い場合、hook は `initialPageParam` から空配列のページが来るまでカウントアップする（配列レスポンスのみ。それ以外のレスポンスでは生成時に警告）。
+When none of `getNextPageParam` / `nextParam` / `cursorParam` is set, the hook counts up from `initialPageParam` until an empty page arrives (array responses only; for other responses, generation warns).
 
-`definePageParam` はページとページパラメーターの型を付け、関数のソースを返す。通常の関数も使える。コピーされるのはソースのみなので、関数は config ファイルの変数を参照できない:
+`definePageParam` types the page and the page parameter and returns the function's source. A regular function also works. Only the source is copied, so the function cannot reference variables from the config file:
 
 ```typescript
 import { definePageParam, pluginReactQuery } from '@kubb/plugin-react-query'
@@ -86,7 +86,7 @@ pluginReactQuery({
 })
 ```
 
-`queryKey` / `mutationKey` は既定の key を置き換えず拡張できる。`queryKeyTransformer` / `mutationKeyTransformer` を import して結果を spread する（既定のセグメントはリリース間で変わり得るので個別要素を読まない）:
+`queryKey` / `mutationKey` can extend the default key instead of replacing it. Import `queryKeyTransformer` / `mutationKeyTransformer` and spread the result (do not read individual elements, because the default segments can change between releases):
 
 ```typescript
 import { queryKeyTransformer } from '@kubb/plugin-react-query'
@@ -102,16 +102,16 @@ mutationKey: (props) => [JSON.stringify(props.node.operationId), ...mutationKeyT
 
 ## Notes
 
-- Migration (v4 → v5): `hooks` の既定が `true` から `false` になった。`use*` を保つには `hooks: true`（`false` でもキーとオプションファクトリは出力される）
-- Migration (v4 → v5): クエリ・ミューテーションは grouped `*Options`（`body` / `path` / `query` / `headers`）を取り、末尾のクライアント設定は `path` / `query` / `body` / `headers` / `url` を除く。`TData` は 2xx レスポンスのみ、エラーは `TError`。`*MutationKey` 型エイリアスの import は削除しランタイムのキーヘルパーを使う
-- 自動の `enabled` ガードは削除された。リクエストを遅延するには TanStack Query の `enabled` か `skipToken` を使う。Suspense hook は常に実行される
-- `baseURL` とバリデーションはクライアントプラグイン側に移動し、このプラグインの `parser` は削除
+- Migration (v4 → v5): the default of `hooks` changed from `true` to `false`. Set `hooks: true` to keep `use*` (with `false`, the keys and option factories are still output)
+- Migration (v4 → v5): queries and mutations take the grouped `*Options` (`body` / `path` / `query` / `headers`), and the trailing client config excludes `path` / `query` / `body` / `headers` / `url`. `TData` covers 2xx responses only, and errors are `TError`. The import of the `*MutationKey` type alias was removed, so use the runtime key helper
+- The automatic `enabled` guard was removed. To defer a request, use TanStack Query's `enabled` or `skipToken`. Suspense hooks always run
+- `baseURL` and validation moved to the client plugin, and this plugin's `parser` was removed
 - Migration (5.5 → 5.10): `returnType` was added in 5.9.0 (default `'data'` keeps the previous output); `resolver.query.clientName` and `resolver.mutation.typeName` were removed in 5.8.0 (they were never called, so delete them from a custom `resolver`); the default `queryKeyTransformer` / `mutationKeyTransformer` are exported since 5.5.4; `inferred: 'direction'` was renamed `inferred: 'codec'` in 5.6.1 (`'direction'` is a deprecated alias)
 - Migration (5.5 → 5.10): 5.10.0 removes `throwOnError` from the hooks' `client` option (always `true`; pass `contentType` for a multi-media-type mutation on the mutation variables instead), nests a tag group in the folders of its OpenAPI 3.2 `parent` tags (`group: { type: 'tag', name: ({ group }) => group }` keeps one folder per tag), and writes a status range in lower case (`ListPetsStatus2XX` becomes `ListPetsStatus2xx`, `'2XX'` becomes `'2xx'`). Hooks are skipped for `text/event-stream` (5.7.0) and JSON Lines (5.10.0) operations. Node.js 22.22 or newer is required since 5.6.0
-- Migration (5.10.1 → 5.14.10): 5.11.0 で `@kubb/plugin-ky` が追加され、`client` に `'ky'` を指定できる。5.13.0 でカスタム `queryKey` が header パラメーターを key に含められる（key helper は optional `headers` を受け取る）。`returnType: 'full'` では未使用の成功ステータス型を import しない（`noUnusedLocals` で壊れていた）。resolver は patch の配列を受け付ける（左から右へ merge）。生成クライアントの `importPath` を使う query hook も、そのモジュールから client を import する。5.13.4 で生成された query hook が TanStack Query の結果へ `queryKey` を書き込まなくなった（`@tanstack/react-query` 5.107 以降で `Maximum update depth exceeded` になり得た）。5.13.3 でクライアントプラグインが除外した operation を `HookOptions` 型から外す。`kubb add` / `kubb init` / `kubb update` は `package.json` に無ければ生成コードが import するライブラリ（`zod` など）を追加する（`kubb` を更新した場合のみ）。Kubb `^5.27.1` が必要（`@kubb/plugin-react-query` CHANGELOG.md）
-- Source: https://kubb.dev/extensions/kubb-labs/plugin-react-query/options と https://kubb.dev/extensions/kubb-labs/plugin-react-query/overview （`@kubb/plugin-react-query@5.14.10`、`kubb-labs/plugins` タグ `@kubb/plugin-react-query@5.14.10`（commit `6ad1803`）の `packages/plugin-react-query/docs/{overview,options}.md` と `.d.ts`、取得日 2026-12-10）
+- Migration (5.10.1 → 5.14.10): 5.11.0 added `@kubb/plugin-ky`, so `client` can be `'ky'`. In 5.13.0, a custom `queryKey` can include header parameters in the key (the key helper takes an optional `headers`). With `returnType: 'full'`, the unused success status types are no longer imported (this broke under `noUnusedLocals`). The resolver accepts an array of patches (merged from left to right). A query hook that uses the generated client's `importPath` also imports the client from that module. In 5.13.4, generated query hooks no longer write `queryKey` into the TanStack Query result (this could cause `Maximum update depth exceeded` with `@tanstack/react-query` 5.107 or later). In 5.13.3, operations excluded by the client plugin are removed from the `HookOptions` type. `kubb add` / `kubb init` / `kubb update` add the libraries the generated code imports (such as `zod`) to `package.json` if missing (only when `kubb` is updated). Kubb `^5.27.1` is required (`@kubb/plugin-react-query` CHANGELOG.md)
+- Source: https://kubb.dev/extensions/kubb-labs/plugin-react-query/options and https://kubb.dev/extensions/kubb-labs/plugin-react-query/overview (`@kubb/plugin-react-query@5.14.10`, `packages/plugin-react-query/docs/{overview,options}.md` and `.d.ts` at tag `@kubb/plugin-react-query@5.14.10` (commit `6ad1803`) of `kubb-labs/plugins`, retrieved 2026-12-10)
 - Source inconsistency: the 5.14 / 5.12 docs describe the `queryKey` / `mutationKey` props as the operation `node` and the `variant`; the published `.d.ts` also passes `casing` (kept in the type column above)
-- 呼び出し方は [react-query-calling-operations](../plugin-guides/react-query-calling-operations.md) を参照
+- For how to call operations, see [react-query-calling-operations](../plugin-guides/react-query-calling-operations.md)
 
 ## Related
 

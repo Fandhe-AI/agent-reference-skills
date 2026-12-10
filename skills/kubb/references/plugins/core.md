@@ -1,6 +1,6 @@
 # @kubb/core
 
-Kubb のコアエンジン（プラグインドライバー・ファイルマネージャー・ビルド制御層）。`packages/core/README.md` と docs 5.x reference/kit/engine に準拠。
+Kubb's core engine (plugin driver, file manager and build control layer). Based on `packages/core/README.md` and the docs 5.x reference/kit/engine page.
 
 ## Signature / Usage
 

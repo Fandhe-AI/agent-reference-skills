@@ -1,20 +1,20 @@
 # @kubb/plugin-redoc
 
-OpenAPI 仕様を Redoc で文書化する単一 HTML ページを生成するプラグイン（plugin-redoc 5.2.19 の docs に準拠）。
+A plugin that generates a single HTML page documenting an OpenAPI specification with Redoc (based on the plugin-redoc 5.2.19 docs).
 
-仕様全体がページに埋め込まれるため、ビルド不要で任意の静的ホストに公開できる。表示にはネットワークが必要（jsDelivr から SRI ハッシュ検証付きの固定 Redoc バンドル、Google Fonts からフォントを読み込む）。
+The whole specification is embedded in the page, so it can be published to any static host without a build. Viewing needs a network connection (it loads a pinned Redoc bundle from jsDelivr with SRI hash verification, and fonts from Google Fonts).
 
 ## Signature / Usage
 
-### インストール
+### Installation
 
 ```bash
 npm install --save-dev @kubb/plugin-redoc
 ```
 
-他のプラグイン・パッケージは不要。仕様は既定の OpenAPI アダプター `adapterOas` 経由で読まれ、OpenAPI 3 / Swagger 2 の文書を返す他のアダプターからも読める（5.2.19 以降。それ以前は `adapterOas` のみ）。
+No other plugins or packages are needed. The specification is read through the default OpenAPI adapter `adapterOas`, and it can also be read from other adapters that return an OpenAPI 3 / Swagger 2 document (5.2.19 or later; before that only `adapterOas`).
 
-### 設定例
+### Configuration example
 
 ```typescript
 import { defineConfig } from 'kubb/config'
@@ -29,22 +29,22 @@ export default defineConfig({
 })
 ```
 
-`src/gen/docs.html` に 1 ファイルが書き出される。
+A single file is written to `src/gen/docs.html`.
 
 ## Options / Props
 
-`pluginRedoc()` のオプションは `output` のみ。[共通プラグインオプション](https://kubb.dev/docs/5.x/reference/plugin-options)は受け付けない。
+The only option of `pluginRedoc()` is `output`. It does not accept the [common plugin options](https://kubb.dev/docs/5.x/reference/plugin-options).
 
-| オプション | 型 | デフォルト | 説明 |
+| Option | Type | Default | Description |
 |-----------|-----|----------|------|
-| `output` | `{ path: string }` | `{ path: 'docs.html' }` | 生成される Redoc HTML ファイルの出力先 |
-| `output.path` | `string` | `'docs.html'` | HTML のファイルパス。グローバル `output.path` からの相対。多くのプラグインと異なりディレクトリではなく単一ファイルを指す。`.html` で終えること（無いと拡張子なしの正確なパスに書かれる） |
+| `output` | `{ path: string }` | `{ path: 'docs.html' }` | Output location of the generated Redoc HTML file |
+| `output.path` | `string` | `'docs.html'` | File path of the HTML, relative to the global `output.path`. Unlike most plugins, it points to a single file, not a directory. End it with `.html` (otherwise it is written to the exact path without an extension) |
 
 ## Notes
 
-- `output.path` はグローバル `output.path` に対して解決される（上の例では `src/gen/docs.html`）。旧版の例のようにルートからの `./docs/index.html` ではない
-- Migration (5.2.2 → 5.2.19): ページは `<!DOCTYPE html>` で始まり（quirks mode を避ける）、ファイル名は `output.path` に従う。OpenAPI 文書は `adapterOas` 以外のアダプターからも読める（文書が OpenAPI 3 / Swagger 2 でなければ `KUBB_ADAPTER_REQUIRED` で失敗する点は同じ）。`@kubb/adapter-oas` は peer dependency ではなくなった（`@kubb/plugin-redoc` CHANGELOG.md）
-- Source: https://kubb.dev/extensions/kubb-labs/plugin-redoc/options （`@kubb/plugin-redoc@5.2.19`、`kubb-labs/plugins` タグ `@kubb/plugin-redoc@5.2.19`（commit `6ad1803`）の `packages/plugin-redoc/docs/options.md`、取得日 2026-12-10）。`output.path` は拡張子 `.html` で終える（無いと拡張子なしのファイルになる）
+- `output.path` is resolved against the global `output.path` (`src/gen/docs.html` in the example above). It is not `./docs/index.html` from the root as in the old example
+- Migration (5.2.2 → 5.2.19): the page starts with `<!DOCTYPE html>` (to avoid quirks mode), and the file name follows `output.path`. The OpenAPI document can be read from adapters other than `adapterOas` (it still fails with `KUBB_ADAPTER_REQUIRED` if the document is not OpenAPI 3 / Swagger 2). `@kubb/adapter-oas` is no longer a peer dependency (`@kubb/plugin-redoc` CHANGELOG.md)
+- Source: https://kubb.dev/extensions/kubb-labs/plugin-redoc/options (`@kubb/plugin-redoc@5.2.19`, `packages/plugin-redoc/docs/options.md` at tag `@kubb/plugin-redoc@5.2.19` (commit `6ad1803`) of `kubb-labs/plugins`, retrieved 2026-12-10). End `output.path` with the `.html` extension (otherwise the file has no extension)
 
 ## Related
 
