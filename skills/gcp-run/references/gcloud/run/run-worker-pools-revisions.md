@@ -355,6 +355,13 @@ EXAMPLES
     https://cloud.google.com/logging/docs/view/advanced_filters
 ```
 
+Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
+
+```bash
+gcloud alpha run worker-pools revisions logs read my-revision \
+    --log-filter='timestamp<="2015-05-31T23:59:59Z" AND timestamp>="2015-05-31T00:00:00Z"'
+```
+
 ### gcloud alpha run worker-pools revisions logs tail
 
 ```text
