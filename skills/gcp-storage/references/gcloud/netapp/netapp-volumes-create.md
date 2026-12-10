@@ -426,23 +426,6 @@ NOTES
         $ gcloud beta netapp volumes create
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined and the corrections listed in Notes are applied.
-
-```bash
-gcloud netapp volumes create NAME \
-    --location=us-central1 \
-    --capacity=1024 \
-    --protocols=smb \
-    --share-name=share2 \
-    --storage-pool=sp2 \
-    --description="test smb" \
-    --security-style=ntfs \
-    --smb-settings=SHOW_SNAPSHOT,SHOW_PREVIOUS_VERSIONS,ACCESS_BASED_ENUMERATION \
-    --snap-reserve=0.1 \
-    --async \
-    --project=PROJECT_ID
-```
-
 ### gcloud beta netapp volumes create
 
 ```text
@@ -604,7 +587,7 @@ SYNOPSIS
 | `gcloud netapp volumes create` | `--snapshot-weekly=[day=DAY],[hour=HOUR],[minute=MINUTE],[snapshots-to-keep=SNAPSHOTS-TO-KEEP]` | OPTIONAL FLAGS | Make a snapshot every week e.g. at Monday 04:00, Wednesday 05:20, Sunday 23:50 |
 | `gcloud netapp volumes create` | `--source-snapshot=SOURCE_SNAPSHOT` | OPTIONAL FLAGS | ID of the snapshot or fully qualified identifier for the snapshot. |
 | `gcloud netapp volumes create` | `--throughput-mibps=THROUGHPUT_MIBPS` | OPTIONAL FLAGS | The desired throughput of the volume in MiB/s. |
-| `gcloud netapp volumes create` | `--tiering-policy=[tier-action=ENABLED|PAUSED,...]` | OPTIONAL FLAGS | Tiering Policy contains auto tiering policy on a volume. |
+| `gcloud netapp volumes create` | `--tiering-policy=[tier-action=ENABLED\|PAUSED,...]` | OPTIONAL FLAGS | Tiering Policy contains auto tiering policy on a volume. |
 | `gcloud netapp volumes create` | `--unix-permissions=UNIX_PERMISSIONS` | OPTIONAL FLAGS | Unix permissions the mount point will be created with. |
 | `gcloud netapp volumes create` | `--source-backup=SOURCE_BACKUP` | OPTIONAL FLAGS | ID of the backup or fully qualified identifier for the backup. |
 | `gcloud netapp volumes create` | `--backup_vault=BACKUP_VAULT` | OPTIONAL FLAGS | The Backup Vault of the backup. |
@@ -615,9 +598,7 @@ SYNOPSIS
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Examples that omit the `--location` of the resource that the SYNOPSIS requires (gcloud 593.0.0 otherwise fails with "Error parsing [...]") add `--location=LOCATION`.
 - Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
 - Deprecated (quoted from the 593.0.0 help; the migration target is the one the help names): `gcloud netapp volumes create --snap-reserve`: "The snap-reserve option is deprecated".
-- Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
 - Deprecated flag: the SMB example passes `--snap-reserve=0.1`, which the 593.0.0 help marks as deprecated ("The snap-reserve option is deprecated"); it is kept as in the help example and can be omitted.
-- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the SMB `volumes create` help example has no `--location`; the volume resource takes its location from a fully specified name, `--location` or the `netapp/location` property (no default), so the runnable form adds `--location=us-central1`.
 - Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.

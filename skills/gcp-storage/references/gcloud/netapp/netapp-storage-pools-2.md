@@ -29,7 +29,7 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
-Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders, and `--project=PROJECT_ID`; it also passes `--active-directory=ACTIVE_DIRECTORY`, the first update flag in the SYNOPSIS that takes a single value, as the field to change; check the target first with the `describe` command of the same group where it exists (see Notes).
+Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help text on this page has no EXAMPLES; the GA help and EXAMPLES are on [netapp-storage-pools-1.md](./netapp-storage-pools-1.md)); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders, and `--project=PROJECT_ID`; it also passes `--active-directory=ACTIVE_DIRECTORY`, the first update flag in the SYNOPSIS that takes a single value, as the field to change; check the target first with the `describe` command of the same group where it exists (see Notes).
 
 ```bash
 gcloud alpha netapp storage-pools update STORAGE_POOL_ID \
