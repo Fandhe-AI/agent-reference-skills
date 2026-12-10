@@ -150,6 +150,7 @@ When reporting an issue, include the SDK or REST surface, operation, stable erro
 ## Notes
 
 - Open beta: Sandboxes are available on Pro plans and above (see the callout on this page).
+- Source inconsistency: this page says a fresh beta Sandbox accepts 1, 2, 4, 8, or 16 vCPU, that a plan sets runtime up to 24 hours, and that each Resume starts a new runtime window of the full length. The Limits page (./limits.md) says 1, 2, or 4 vCPU and one hour of active runtime per Sandbox, and the Reference, Pause and resume, and Managed lifecycle pages say Resume keeps the remaining runtime. The text above is kept verbatim from this page; use the Limits page figures as the beta bounds and check the Sandbox's actual entitlement. The npm `inngest` 4.27.0 SDK validates only that `vcpu` is a positive integer (`components/sandbox/validation.js`), so the allowed sizes are enforced by the service, not the SDK.
 - Source: https://www.inngest.com/docs-markdown/sandboxes/troubleshooting (retrieved 2026-12-10)
 
 ## Related

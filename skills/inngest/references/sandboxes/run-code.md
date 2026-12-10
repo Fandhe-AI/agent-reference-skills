@@ -174,6 +174,7 @@ type RunnerOptions = {
 ## Notes
 
 - Sandboxes are experimental (imported from `inngest/experimental`; TypeScript SDK 4.25.0+); the API can change.
+- Source inconsistency: the bullet above says the runner `timeout` can be raised to `"5m"`. The Commands page (./commands.md) documents `$` with timeouts such as `"45m"` (a timeout over five minutes runs as a process that the steps follow), and the Troubleshooting page (./troubleshooting.md) separates the five-minute limit of the direct client from durable execution. The runner forwards `timeout` to the same command path as `$` (`components/sandbox/runners.js` in npm `inngest` 4.27.0). Treat "5m" as the figure stated on this page, not as a verified cap for runners, and check the Limits page (./limits.md) before relying on a longer runner timeout.
 - inngest@4.27.0 (2026-11-23): a `$.sh` template that combines interpolated values with `<<` in its static text is rejected before the command starts (`SandboxValidationError`, heredoc bodies ignore the quoting added around values), and so are backticks in static text of templates with interpolated values. Use `printf %s ${value}` to pass untrusted text, and `$(command)` instead of backticks. Source: https://github.com/inngest/inngest-js/releases/tag/inngest%404.27.0 (the official page does not mention this; confirmed in `components/sandbox/dollar.js` of the npm package).
 - Source: https://www.inngest.com/docs-markdown/sandboxes/features/run-code (retrieved 2026-12-10)
 
