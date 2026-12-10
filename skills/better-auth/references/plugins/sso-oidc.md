@@ -159,7 +159,7 @@ Set it on a provider in `defaultSSO`, because `/sso/register` and `/sso/update-p
 
 ## Notes
 
-- Source: https://www.better-auth.com/docs/plugins/sso/oidc (better-auth v1.7.23 docs)
+- Source: https://www.better-auth.com/docs/plugins/sso/oidc (better-auth v1.7.30 docs)
 - Removed in 1.7.23 docs: the former Azure AD B2C note (`mapping: { email: "emails" }`). The generic rule remains: when the email claim is a list, the first address is used, so map `email` to the list claim (for example `emails`) if your IdP sends addresses only there. All SSO users are created with `emailVerified: false` unless the deprecated `trustEmailVerified` is on.
 - Source (1.7 changes): https://www.better-auth.com/docs/guides/1-7-upgrade-guide (better-auth v1.7.23 docs)
 - Changed in 1.7: the OIDC account subject is the verified `sub`; `oidcConfig.mapping.id` is removed.

@@ -264,7 +264,7 @@ await auth.api.adminCreateOAuthClient({
 Prefer inline `jwks` for clients whose host you do not control.
 
 - `jwks` must be a JWK Set object with a non-empty `keys` array of public signing keys (a bare key array is rejected). EC keys use P-256, P-384, or P-521, and OKP keys use Ed25519.
-- `jwks_uri` must be an HTTPS URL on a public host. Its origin must be in `trustedOrigins`, unless it matches the origin of a CIMD `client_id`. `trustedOrigins` applies to the whole app. That origin is then also trusted for redirects and requests.
+- `jwks_uri` must be an HTTPS URL on a public host. Its origin must be in `trustedOrigins`, unless it matches the origin of a URL `client_id` registered through a client discovery, or the discovery explicitly allows the key origin (see the CIMD plugin's `isCrossOriginJwksUriAllowed`). `trustedOrigins` applies to the whole app. That origin is then also trusted for redirects and requests.
 
 The client sends `client_assertion_type=urn:ietf:params:oauth:client-assertion-type:jwt-bearer` and the signed `client_assertion` instead of a secret. The assertion is signed with `RS256`, `RS384`, `RS512`, `PS256`, `PS384`, `PS512`, `ES256`, `ES384`, `ES512`, or `EdDSA`, and must contain:
 
@@ -273,9 +273,12 @@ The client sends `client_assertion_type=urn:ietf:params:oauth:client-assertion-t
 | `iss` | The `client_id` |
 | `sub` | The `client_id` |
 | `aud` | The URL of the endpoint that receives the assertion, or the provider's issuer |
-| `exp` | Required. At most `assertionMaxLifetime` (default 300 seconds) from now |
+| `exp` | Required. At most `assertionMaxLifetime` (default 300 seconds) from now. Allows `assertionClockTolerance` of skew. |
+| `nbf` | Optional. When present, not in the future. Allows `assertionClockTolerance` of skew. |
 | `jti` | Required. A unique value for each assertion |
-| `iat` | Optional. When present, not older than `assertionMaxLifetime` |
+| `iat` | Optional. When present, not older than `assertionMaxLifetime`. Allows `assertionClockTolerance` of skew. |
+
+A client whose clock runs ahead of the provider's can send an `nbf` that is still in the future when the provider checks it, and one whose clock runs behind can send an `exp` that has already passed. Both fail with `401 invalid_client` and "client assertion signature verification failed". To accept a small skew, set `assertionClockTolerance` to the number of seconds to allow (default `0`, capped at `60`). The provider keeps each `jti` until the assertion's `exp` plus the tolerance, so a replayed assertion is still rejected.
 
 #### Rotating client keys
 
@@ -399,12 +402,15 @@ Manage it in the database instead. Software that each organization runs as its o
 | `clientPrivileges` | `(context) => Awaitable<boolean \| undefined>` | Can only deny. Actions: `create`, `read`, `update`, `delete`, `list`, `rotate`, `configure-client-credentials-scopes`. |
 | `clientReference` | `(context) => Awaitable<string \| undefined>` | Owner reference (such as an organization ID) for new clients. |
 | `assertionMaxLifetime` | `number` | Seconds. Default `300`. |
+| `assertionClockTolerance` | `number` | Seconds of clock skew accepted on `nbf`, `exp`, and `iat` of a `private_key_jwt` assertion. Default `0`; values above `60` are treated as `60`, negative or non-finite values as `0`. |
 | `allowClientKeyRotation` | `boolean` | Enables `POST /oauth2/client/rotate-keys`. Default `false`. |
 | `allowPublicClientPrelogin` | `boolean` | Enables `/oauth2/public-client-prelogin`. Default `false`. |
 
 ## Notes
 
-- Source: https://www.better-auth.com/docs/plugins/oauth-provider/clients (better-auth v1.7.23 docs)
+- A CIMD client whose keys are on another origin can be allowed with the CIMD plugin's `isCrossOriginJwksUriAllowed` (see `cimd.md`, Key set origin). Better Auth calls it only for a `jwks_uri` that the default rule rejects, and only a resolved `true` allows it; match the client origin and the key origin together, because a CIMD document is written by the client and its `jwks_uri` is fetched without the metadata document's fetch limits. Custom client discoveries can implement the same hook; clients registered without a discovery, including Dynamic Client Registration, still need `trustedOrigins` (v1.7.30 docs).
+- A `jwks_uri` key set is cached for 5 minutes in each server process. When refetching fails, the cached keys keep verifying assertions, including those without a `kid`, for up to 10 minutes after the last successful fetch, unless the response was not a valid key set; a client discovery can extend this window for transient failures with `jwksStaleIfError` (values below ten minutes leave the existing window in place; the CIMD plugin sets it from `metadataStaleIfError`). When an assertion names a key the cached set lacks, Better Auth fetches the `jwks_uri` again before rejecting it (OIDC Core §10.1.1); concurrent assertions for the same `jwks_uri` share one fetch that never uses a fetch started before the assertion arrived, and if that refetch fails the assertion is rejected even while older keys are served stale (v1.7.30 docs).
+- Source: https://www.better-auth.com/docs/plugins/oauth-provider/clients (better-auth v1.7.30 docs)
 - `client_credentials` is fail closed. A client's user-delegated `scope` never authorizes machine access. `clientPrivileges` must approve `configure-client-credentials-scopes` and a non-empty `client_credentials_scopes` must be assigned through the admin endpoints. The assigned value is both the maximum requestable scope set and the default when the token request omits `scope`.
 - Client secrets are hashed by default and shown only once. `rotateClientSecret` invalidates the previous secret immediately.
 - Changed in 1.7: client creation returns `201 Created` (use `validateInitialAccessToken` for machine registration); registration requires reciprocal `response_types` / `grant_types`; unauthenticated registration without `token_endpoint_auth_method` now creates a confidential client (`client_secret_basic`, generated secret), so register `"none"` explicitly for public clients; token requests must use the client's registered auth method.

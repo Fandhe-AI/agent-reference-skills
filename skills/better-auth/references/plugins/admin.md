@@ -453,7 +453,7 @@ Additional fields on the session table:
 ### Notes (v1.7.23)
 
 - The default `user` resource permissions include `set-phone` (added since the v1.7.10 docs), alongside `set-email`, `get`, and `update`
-- Source: https://www.better-auth.com/docs/plugins/admin (better-auth v1.7.23 docs)
+- Source: https://www.better-auth.com/docs/plugins/admin (better-auth v1.7.30 docs)
 - `authClient.admin.listUsers` returns `{ data, error }`; the pagination sample reads `data.total` after an error check instead of `users.total` (Adapted from the official docs)
 
 ## Related

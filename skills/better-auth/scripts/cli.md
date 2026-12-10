@@ -1,6 +1,6 @@
 # CLI
 
-Project operations via the `npx auth@latest` command (init / upgrade / check / create-admin / info / secret). Requires Node.js 22.12 or newer (source: v1.7.10 upgrade guide).
+Project operations via the `npx auth@latest` command (init / upgrade / check / create-admin / info / secret). Requires Node.js 22.12 or newer (source: v1.7.10 upgrade guide; not re-checked in 1.7.30).
 
 ## Initialize a project
 

@@ -60,7 +60,7 @@ export const signOut = createServerFn({ method: "POST" }).handler(async () => {
 ## Notes
 
 - Functions that need to set cookies (like `signOut`) on the server require `tanstackStartCookies` (the last plugin in the array); the client SDK / `authClient` is recommended over server actions with `auth.api`
-- Source: https://www.better-auth.com/docs/integrations/tanstack (better-auth v1.7.23 docs)
+- Source: https://www.better-auth.com/docs/integrations/tanstack (better-auth v1.7.30 docs)
 - Three protection strategies: `beforeLoad` with a server function to verify sessions before rendering a route; a pathless `_protected` layout route to protect multiple child routes at once; or calling `ensureSession()` inside a server function before sensitive operations
 - Quick start: `npm create @tanstack/start` and select the Better Auth add-on to scaffold a pre-configured project
 

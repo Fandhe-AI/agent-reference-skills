@@ -211,7 +211,7 @@ Table used for database-backed rate limiting:
 - Disabled by default in development mode
 - IPv6 addresses are normalized to prevent bypass attacks
 - Changed since 1.7.10 docs: the connecting-IP guidance is a three-case table (`ipAddressHeaders` for a proxy-set header, `trustedProxies` for `X-Forwarded-For` chains, `ipAddressHeaders: []` or a server-set header for direct clients), plus behavior when no address is found and `disableIpTracking`
-- Source: https://www.better-auth.com/docs/concepts/rate-limit (better-auth v1.7.23 docs)
+- Source: https://www.better-auth.com/docs/concepts/rate-limit (better-auth v1.7.30 docs)
 
 ## Related
 
