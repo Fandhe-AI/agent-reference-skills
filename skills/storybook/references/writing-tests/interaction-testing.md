@@ -132,9 +132,12 @@ export const ShadowDOMExample: Story = {
 
 ## Notes
 
+- 11.0: the "With the test-runner" CLI/CI text was removed from the docs; run interaction tests with the Vitest addon, which requires a Vite-based framework
+- The code in this page uses CSF 3 object stories; the 11.0.3 official snippets use CSF 4 (`preview.meta()` / `meta.story()`) and warn that CSF 1, 2, and 3 will be removed in a future version of Storybook
 - Always `await` `userEvent` and `expect` calls for proper logging
 - Prefer queries by role over `data-testid`: Role > Label > Placeholder > Text > TestId
 - Use `fn()` from `storybook/test` to spy on args
+- Source: https://storybook.js.org/docs/writing-tests/interaction-testing (Storybook v11.0.3, fetched 2026-12-10).
 
 ## Related
 

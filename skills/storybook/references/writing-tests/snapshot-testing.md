@@ -39,7 +39,8 @@ test('Button throws error', async () => {
 - Prefer visual tests or interaction tests over snapshot tests for UI components
 - The Storyshots addon is deprecated — use the Portable Stories API instead
 - Portable Stories API works with Jest and Vitest (Playwright CT integration removed in 10.6.0)
-- If Portable Stories cannot be used, the test-runner also supports snapshot testing
+- 11.0: the "Snapshot testing with the test-runner" section was removed from the docs along with the test-runner
+- Source: https://storybook.js.org/docs/writing-tests/snapshot-testing (Storybook v11.0.3, fetched 2026-12-10).
 
 ## Related
 
