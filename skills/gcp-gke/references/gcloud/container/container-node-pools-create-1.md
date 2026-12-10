@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud container node-pools create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud container node-pools create - create a node pool in a running
@@ -110,7 +112,8 @@ EXAMPLES
     cluster "sample-cluster", run:
 
         $ gcloud container node-pools create node-pool-1 \
-            --cluster=sample-cluster
+            --cluster=sample-cluster \
+            --project=PROJECT_ID
 
     The new node pool will show up in the cluster after all the nodes have been
     provisioned.
@@ -118,7 +121,8 @@ EXAMPLES
     To create a node pool with 5 nodes, run:
 
         $ gcloud container node-pools create node-pool-1 \
-            --cluster=sample-cluster --num-nodes=5
+            --cluster=sample-cluster --num-nodes=5 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      NAME
@@ -1760,12 +1764,119 @@ NOTES
         $ gcloud beta container node-pools create
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud container node-pools create` | `NAME` | POSITIONAL ARGUMENTS | The name of the node pool to create. |
+| `gcloud container node-pools create` | `--accelerator=[type=TYPE,[count=COUNT,gpu-driver-version=GPU_DRIVER_VERSION,gpu-partition-size=GPU_PARTITION_SIZE,gpu-sharing-strategy=GPU_SHARING_STRATEGY,max-shared-clients-per-gpu=MAX_SHARED_CLIENTS_PER_GPU],...]` | FLAGS | Attaches accelerators (e.g. GPUs) to all nodes. |
+| `gcloud container node-pools create` | `--accelerator-network-profile=ACCELERATOR_NETWORK_PROFILE` | FLAGS | Accelerator Network Profile that will be used by the node pool. |
+| `gcloud container node-pools create` | `--add-maintenance-exclusion-until-end-of-support` | FLAGS | Add node pool maintenance exclusion until the end of support. |
+| `gcloud container node-pools create` | `--additional-node-network=[network=NETWORK_NAME,subnetwork=SUBNETWORK_NAME[,stack-type=STACK_TYPE],...]` | FLAGS | Attach an additional network interface to each node in the pool. |
+| `gcloud container node-pools create` | `--additional-pod-network=[subnetwork=SUBNETWORK_NAME,pod-ipv4-range=SECONDARY_RANGE_NAME,[max-pods-per-node=NUM_PODS],...]` | FLAGS | Specify the details of a secondary range to be used for an additional pod network. |
+| `gcloud container node-pools create` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud container node-pools create` | `--autoscaled-rollout-policy=[wait-for-drain-duration=WAIT-FOR-DRAIN-DURATION]` | FLAGS | Autoscaled rollout policy options for blue-green upgrade. |
+| `gcloud container node-pools create` | `--boot-disk-kms-key=BOOT_DISK_KMS_KEY` | FLAGS | The Customer Managed Encryption Key used to encrypt the boot disk attached to each node in the node pool. |
+| `gcloud container node-pools create` | `--boot-disk-provisioned-iops=BOOT_DISK_PROVISIONED_IOPS` | FLAGS | Configure the Provisioned IOPS for the node pool boot disks. |
+| `gcloud container node-pools create` | `--boot-disk-provisioned-throughput=BOOT_DISK_PROVISIONED_THROUGHPUT` | FLAGS | Configure the Provisioned Throughput for the node pool boot disks. |
+| `gcloud container node-pools create` | `--cluster=CLUSTER` | FLAGS | The cluster to add the node pool to. |
+| `gcloud container node-pools create` | `--confidential-node-type=CONFIDENTIAL_NODE_TYPE` | FLAGS | Enable confidential nodes for the node pool. |
+| `gcloud container node-pools create` | `--consolidation-delay=CONSOLIDATION_DELAY` | FLAGS | Set the duration after which the Cluster Autoscaler can scale down underutilized nodes. |
+| `gcloud container node-pools create` | `--containerd-config-from-file=PATH_TO_FILE` | FLAGS | Path of the YAML file that contains containerd configuration entries like configuring access to private image registries. |
+| `gcloud container node-pools create` | `--data-cache-count=DATA_CACHE_COUNT` | FLAGS | Specifies the number of local SSDs to be utilized for GKE Data Cache in the node pool. |
+| `gcloud container node-pools create` | `--disk-size=DISK_SIZE` | FLAGS | Size for node VM boot disks in GB. |
+| `gcloud container node-pools create` | `--disk-type=DISK_TYPE` | FLAGS | Type of the node VM boot disk. |
+| `gcloud container node-pools create` | `--enable-autoprovisioning` | FLAGS | Enables Cluster Autoscaler to treat the node pool as if it was autoprovisioned. |
+| `gcloud container node-pools create` | `--enable-autorepair` | FLAGS | Enable node autorepair feature for a node pool. |
+| `gcloud container node-pools create` | `--enable-autoupgrade` | FLAGS | Sets autoupgrade feature for a node pool. |
+| `gcloud container node-pools create` | `--enable-blue-green-upgrade` | FLAGS | Changes node pool upgrade strategy to blue-green upgrade. |
+| `gcloud container node-pools create` | `--enable-confidential-nodes` | FLAGS | Enable confidential nodes for the node pool. |
+| `gcloud container node-pools create` | `--enable-confidential-storage` | FLAGS | Enable confidential storage for the node pool. |
+| `gcloud container node-pools create` | `--enable-gvnic` | FLAGS | Enable the use of GVNIC for this cluster. |
+| `gcloud container node-pools create` | `--enable-image-streaming` | FLAGS | Enable Image Streaming for the node pool, allowing nodes to stream container image data from Artifact Registry on demand to reduce container start times. |
+| `gcloud container node-pools create` | `--enable-insecure-kubelet-readonly-port` | FLAGS | Enables the Kubelet's insecure read only port. |
+| `gcloud container node-pools create` | `--enable-kernel-module-signature-enforcement` | FLAGS | Enforces that kernel modules are signed on all nodes in the node pool. |
+| `gcloud container node-pools create` | `--enable-nested-virtualization` | FLAGS | Enables the use of nested virtualization on the node pool. |
+| `gcloud container node-pools create` | `--enable-private-nodes` | FLAGS | Enables provisioning nodes with private IP addresses only. |
+| `gcloud container node-pools create` | `--enable-queued-provisioning` | FLAGS | Mark the nodepool as Queued only. |
+| `gcloud container node-pools create` | `--enable-surge-upgrade` | FLAGS | Changes node pool upgrade strategy to surge upgrade. |
+| `gcloud container node-pools create` | `--flex-start` | FLAGS | Start the node pool with Flex Start provisioning model. |
+| `gcloud container node-pools create` | `--image=IMAGE` | FLAGS | The Operating System image for the node pool. |
+| `gcloud container node-pools create` | `--image-project=IMAGE_PROJECT` | FLAGS | The Google Cloud project storing the Operating System image for the node pool. |
+| `gcloud container node-pools create` | `--image-type=IMAGE_TYPE` | FLAGS | The image type to use for the node pool. |
+| `gcloud container node-pools create` | `--labels=[KEY=VALUE,...]` | FLAGS | Labels to apply to the Google Cloud resources of node pools in the Kubernetes Engine cluster. |
+| `gcloud container node-pools create` | `--logging-variant=LOGGING_VARIANT` | FLAGS | Specifies the logging variant that will be deployed on all the nodes in the node pool. |
+| `gcloud container node-pools create` | `--machine-type=MACHINE_TYPE, -m MACHINE_TYPE` | FLAGS | The type of machine to use for nodes. |
+| `gcloud container node-pools create` | `--max-pods-per-node=MAX_PODS_PER_NODE` | FLAGS | The max number of pods per node for this node pool. |
+| `gcloud container node-pools create` | `--max-run-duration=MAX_RUN_DURATION` | FLAGS | Limit the runtime of each node in the node pool to the specified duration. |
+| `gcloud container node-pools create` | `--max-surge-upgrade=MAX_SURGE_UPGRADE` | FLAGS | Number of extra (surge) nodes to be created on each upgrade of the node pool. Default: 1. |
+| `gcloud container node-pools create` | `--max-unavailable-upgrade=MAX_UNAVAILABLE_UPGRADE` | FLAGS | Number of nodes that can be unavailable at the same time on each upgrade of the node pool. |
+| `gcloud container node-pools create` | `--metadata=KEY=VALUE,[KEY=VALUE,...]` | FLAGS | Compute Engine metadata to be made available to the guest operating system running on nodes within the node pool. |
+| `gcloud container node-pools create` | `--metadata-from-file=KEY=LOCAL_FILE_PATH,[...]` | FLAGS | Same as --metadata except that the value for the entry will be read from a local file. |
+| `gcloud container node-pools create` | `--min-cpu-platform=PLATFORM` | FLAGS | When specified, the nodes for the new node pool will be scheduled on host with specified CPU architecture or a newer one. |
+| `gcloud container node-pools create` | `--network-performance-configs=[PROPERTY=VALUE,...]` | FLAGS | Configures network performance settings for the node pool. |
+| `gcloud container node-pools create` | `--node-architecture-taint-behavior=NODE_ARCHITECTURE_TAINT_BEHAVIOR` | FLAGS | Control how architecture taint should be applied to nodes in a new node pool. |
+| `gcloud container node-pools create` | `--node-group=NODE_GROUP` | FLAGS | Assign instances of this pool to run on the specified Google Compute Engine node group. |
+| `gcloud container node-pools create` | `--node-labels=[NODE_LABEL,...]` | FLAGS | Applies the given Kubernetes labels on all nodes in the new node pool. |
+| `gcloud container node-pools create` | `--node-locations=ZONE,[ZONE,...]` | FLAGS | The set of zones in which the node pool's nodes should be located. |
+| `gcloud container node-pools create` | `--node-pool-soak-duration=NODE_POOL_SOAK_DURATION` | FLAGS | Time in seconds to be spent waiting during blue-green upgrade before deleting the blue pool and completing the upgrade. |
+| `gcloud container node-pools create` | `--node-taints=[NODE_TAINT,...]` | FLAGS | Applies the given kubernetes taints on all nodes in the new node pool, which can be used with tolerations for pod scheduling. |
+| `gcloud container node-pools create` | `--node-version=NODE_VERSION` | FLAGS | The Kubernetes version to use for nodes. |
+| `gcloud container node-pools create` | `--num-nodes=NUM_NODES` | FLAGS | The number of nodes in the node pool in each of the cluster's zones. |
+| `gcloud container node-pools create` | `--opportunistic-maintenance=[node-idle-time=NODE_IDLE_TIME,window=WINDOW,min-nodes=MIN_NODES,...]` | FLAGS | Opportunistic maintenance options. |
+| `gcloud container node-pools create` | `--performance-monitoring-unit=PERFORMANCE_MONITORING_UNIT` | FLAGS | Sets the Performance Monitoring Unit level. |
+| `gcloud container node-pools create` | `--placement-policy=PLACEMENT_POLICY` | FLAGS | Indicates the desired resource policy to use. |
+| `gcloud container node-pools create` | `--placement-type=PLACEMENT_TYPE` | FLAGS | Placement type allows to define the type of node placement within this node pool. |
+| `gcloud container node-pools create` | `--preemptible` | FLAGS | Create nodes using preemptible VM instances in the new node pool. |
+| `gcloud container node-pools create` | `--resource-manager-tags=[KEY=VALUE,...]` | FLAGS | Applies the specified comma-separated resource manager tags that has the GCE\_FIREWALL purpose to all nodes in the new node pool. |
+| `gcloud container node-pools create` | `--sandbox=[type=TYPE]` | FLAGS | Enables the requested sandbox on all nodes in the node pool. |
+| `gcloud container node-pools create` | `--secondary-boot-disk=[disk-image=DISK_IMAGE,[mode=MODE],...]` | FLAGS | Attaches secondary boot disks to all nodes in the node pool. |
+| `gcloud container node-pools create` | `--shielded-integrity-monitoring` | FLAGS | Enables monitoring and attestation of the boot integrity of the instance. |
+| `gcloud container node-pools create` | `--shielded-secure-boot` | FLAGS | The instance will boot with secure boot enabled. |
+| `gcloud container node-pools create` | `--sole-tenant-min-node-cpus=SOLE_TENANT_MIN_NODE_CPUS` | FLAGS | A integer value that specifies the minimum number of vCPUs that each sole tenant node must have to use CPU overcommit. |
+| `gcloud container node-pools create` | `--sole-tenant-node-affinity-file=SOLE_TENANT_NODE_AFFINITY_FILE` | FLAGS | JSON/YAML file containing the configuration of desired sole tenant nodes onto which this node pool could be backed by. |
+| `gcloud container node-pools create` | `--spot` | FLAGS | Create nodes using spot VM instances in the new node pool. |
+| `gcloud container node-pools create` | `--standard-rollout-policy=[batch-node-count=BATCH_NODE_COUNT,batch-percent=BATCH_NODE_PERCENTAGE,batch-soak-duration=BATCH_SOAK_DURATION,...]` | FLAGS | Standard rollout policy options for blue-green upgrade. |
+| `gcloud container node-pools create` | `--storage-pools=STORAGE_POOL,[...]` | FLAGS | A list of storage pools where the node pool's boot disks will be provisioned. |
+| `gcloud container node-pools create` | `--subnetwork=SUBNETWORK` | FLAGS | The subnetwork to use for nodes. |
+| `gcloud container node-pools create` | `--system-config-from-file=PATH_TO_FILE` | FLAGS | Path of the YAML/JSON file that contains the node configuration, including Linux kernel parameters (sysctls) and kubelet configs. |
+| `gcloud container node-pools create` | `--tags=TAG,[TAG,...]` | FLAGS | Applies the given Compute Engine tags (comma separated) on all nodes in the new node-pool. |
+| `gcloud container node-pools create` | `--threads-per-core=THREADS_PER_CORE` | FLAGS | The number of visible threads per physical core for each node. |
+| `gcloud container node-pools create` | `--tpu-topology=TPU_TOPOLOGY` | FLAGS | The desired physical topology for the PodSlice. |
+| `gcloud container node-pools create` | `--windows-os-version=WINDOWS_OS_VERSION` | FLAGS | Specifies the Windows Server Image to use when creating a Windows node pool. |
+| `gcloud container node-pools create` | `--workload-metadata=WORKLOAD_METADATA` | FLAGS | Type of metadata server available to pods running in the node pool. |
+| `gcloud container node-pools create` | `--create-pod-ipv4-range=[KEY=VALUE,...]` | FLAGS | Create a new pod range for the node pool. |
+| `gcloud container node-pools create` | `--pod-ipv4-range=NAME` | FLAGS | Set the pod range to be used as the source for pod IPs for the pods in this node pool. |
+| `gcloud container node-pools create` | `--enable-autoscaling` | FLAGS | Enables autoscaling for a node pool. |
+| `gcloud container node-pools create` | `--location-policy=LOCATION_POLICY` | FLAGS | Location policy specifies the algorithm used when scaling-up the node pool. |
+| `gcloud container node-pools create` | `--max-nodes=MAX_NODES` | FLAGS | Maximum number of nodes per zone in the node pool. |
+| `gcloud container node-pools create` | `--min-nodes=MIN_NODES` | FLAGS | Minimum number of nodes per zone in the node pool. |
+| `gcloud container node-pools create` | `--total-max-nodes=TOTAL_MAX_NODES` | FLAGS | Maximum number of all nodes in the node pool. |
+| `gcloud container node-pools create` | `--total-min-nodes=TOTAL_MIN_NODES` | FLAGS | Minimum number of all nodes in the node pool. |
+| `gcloud container node-pools create` | `--enable-best-effort-provision` | FLAGS | Enable best effort provision for nodes |
+| `gcloud container node-pools create` | `--min-provision-nodes=MIN_PROVISION_NODES` | FLAGS | Specifies the minimum number of nodes to be provisioned during creation |
+| `gcloud container node-pools create` | `--ephemeral-storage-local-ssd[=[capacity=CAPACITY],[count=COUNT]]` | FLAGS | Parameters for the ephemeral storage filesystem. |
+| `gcloud container node-pools create` | `--local-nvme-ssd-block[=[count=COUNT]]` | FLAGS | Adds the requested local SSDs on all nodes in default node pool(s) in the new cluster. |
+| `gcloud container node-pools create` | `--local-ssd-count=LOCAL_SSD_COUNT` | FLAGS | The number of local SSD disks to provision on each node, formatted and mounted in the filesystem. |
+| `gcloud container node-pools create` | `--location=LOCATION` | FLAGS | Compute zone or region (e.g. us-central1-a or us-central1) for the cluster. |
+| `gcloud container node-pools create` | `--region=REGION` | FLAGS | Compute region (e.g. us-central1) for a regional cluster. |
+| `gcloud container node-pools create` | `--zone=ZONE, -z ZONE` | FLAGS | Compute zone (e.g. us-central1-a) for a zonal cluster. |
+| `gcloud container node-pools create` | `--node-drain-grace-period-seconds=NODE_DRAIN_GRACE_PERIOD_SECONDS` | FLAGS | The grace period in seconds for nodes to drain before being forcefully removed. |
+| `gcloud container node-pools create` | `--node-drain-pdb-timeout-seconds=NODE_DRAIN_PDB_TIMEOUT_SECONDS` | FLAGS | The timeout in seconds for the node pool to be drained. |
+| `gcloud container node-pools create` | `--respect-pdb-during-node-pool-deletion` | FLAGS | Whether to respect PDBs when deleting nodes in the node pool. |
+| `gcloud container node-pools create` | `--reservation=RESERVATION` | FLAGS | The name of the reservation, required when --reservation-affinity=specific. |
+| `gcloud container node-pools create` | `--reservation-affinity=RESERVATION_AFFINITY` | FLAGS | The type of the reservation for the node pool. |
+| `gcloud container node-pools create` | `--scopes=[SCOPE,...]` | FLAGS | Specifies scopes for the node instances. Default: "gke-default". |
+| `gcloud container node-pools create` | `--service-account=SERVICE_ACCOUNT` | FLAGS | The Google Cloud Platform Service Account to be used by the node VMs. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
 - Deprecated (quoted from the 593.0.0 help; the migration target is the one the help names): `gcloud container node-pools create --scopes`: "DEPRECATION WARNING: https://www.googleapis.com/auth/sqlservice account scope and sql alias do not provide SQL instance management capabilities and have been deprecated. Please, use https://www.googleapis.com/auth/sqlservice.admin or sql-admin to manage your Google SQL Service instances.".
 - Corrected from the official docs (the help text above is verbatim): the `--system-config-from-file` YAML example sets `topologyManager` `policy: BestEffort`, while the list of supported values on the same page is `none`, `best-effort`, `single-numa-node` or `restricted`; use `policy: best-effort`; the autoscaling flag descriptions (`--enable-autoscaling`, `--max-nodes`, `--min-nodes`, `--total-max-nodes`, `--total-min-nodes`) say they apply to "the node pool specified by --node-pool (or default node pool if unspecified)"; this command has no `--node-pool` flag in its SYNOPSIS, and the node pool is the one named by the required positional `NAME`.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/container/node-pools/create (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
