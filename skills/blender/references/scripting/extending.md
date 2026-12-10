@@ -40,7 +40,7 @@ import requests
 
 The `bpy` package on PyPI lets you run Blender Python scripts without launching the GUI:
 
-Adapted (not in the official docs): pinned to the 5.2 LTS this skill targets; an unpinned `pip install bpy` installs the non-LTS 5.3.1 (PyPI latest, retrieved 2026-12-10).
+Adapted (not in the official docs): the version pin `==5.2.5` is added; see Notes.
 
 ```sh
 pip install bpy==5.2.5
@@ -101,7 +101,7 @@ blender --background --python-expr \
 - Blender's Python is isolated by design; packages installed system-wide are not available unless `--python-use-system-env` is passed or `PYTHONPATH` is set before launch.
 - The recommended pattern for extensions that need third-party packages is to **vendor** (bundle) them inside the extension `.zip` under a `wheels/` directory, declared in `blender_manifest.toml` under `[wheels]`.
 - `bpy` on PyPI is for pipeline/scripting use only — it does not support rendering with Cycles GPU or most interactive operators; use the full Blender binary for production renders.
-- Adapted from the official docs: the install example pins `bpy==5.2.5` (5.2 LTS, Python 3.13 only) because the unpinned command installs non-LTS 5.3.1.
+- Adapted (not in the official docs): the install example pins `bpy==5.2.5` (5.2 LTS, Python 3.13 only) because an unpinned `pip install bpy` installs the non-LTS 5.3.1 (PyPI latest, retrieved 2026-12-10; https://pypi.org/project/bpy/).
 - Each `bpy` PyPI version pinches a narrow Python version; consult https://pypi.org/project/bpy/ for the compatibility matrix.
 - The `--python-use-system-env` flag existed before 4.x but had known issues; prefer vendoring or Blender's own pip for reliable dependency management.
 
