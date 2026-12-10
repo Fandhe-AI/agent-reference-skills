@@ -165,6 +165,8 @@ NOTES
 
 ### gcloud beyondcorp security-gateways applications create
 
+Adapted (not in the official docs): in this help text, the `gcloud beyondcorp security-gateways applications create` example adds the arguments that the SYNOPSIS requires (`APPLICATION --location=LOCATION --security-gateway=SECURITY_GATEWAY`) and the target project (`--project=PROJECT_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud beyondcorp security-gateways applications create - create
@@ -186,7 +188,7 @@ DESCRIPTION
 EXAMPLES
     To create the application, run:
 
-        $ gcloud beyondcorp security-gateways applications create
+        $ gcloud beyondcorp security-gateways applications create APPLICATION --location=LOCATION --security-gateway=SECURITY_GATEWAY --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Application resource - Identifier. Name of the resource. The arguments in
@@ -402,6 +404,8 @@ NOTES
 
 ### gcloud beyondcorp security-gateways applications delete
 
+Adapted (not in the official docs): in this help text, the `gcloud beyondcorp security-gateways applications delete` example adds the arguments that the SYNOPSIS requires (`APPLICATION --location=LOCATION --security-gateway=SECURITY_GATEWAY`) and the target project (`--project=PROJECT_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud beyondcorp security-gateways applications delete - delete
@@ -419,7 +423,7 @@ DESCRIPTION
 EXAMPLES
     To delete the application, run:
 
-        $ gcloud beyondcorp security-gateways applications delete
+        $ gcloud beyondcorp security-gateways applications delete APPLICATION --location=LOCATION --security-gateway=SECURITY_GATEWAY --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Application resource - Name of the resource. The arguments in this group
@@ -506,6 +510,8 @@ NOTES
 
 ### gcloud beyondcorp security-gateways applications describe
 
+Adapted (not in the official docs): in this help text, the `gcloud beyondcorp security-gateways applications describe` example adds the arguments that the SYNOPSIS requires (`APPLICATION --location=LOCATION --security-gateway=SECURITY_GATEWAY`) and the target project (`--project=PROJECT_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud beyondcorp security-gateways applications describe - describe
@@ -522,7 +528,7 @@ DESCRIPTION
 EXAMPLES
     To describe the application, run:
 
-        $ gcloud beyondcorp security-gateways applications describe
+        $ gcloud beyondcorp security-gateways applications describe APPLICATION --location=LOCATION --security-gateway=SECURITY_GATEWAY --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Application resource - The resource name of the Application using the
@@ -587,6 +593,8 @@ NOTES
 
 ### gcloud beyondcorp security-gateways applications get-iam-policy
 
+Adapted (not in the official docs): in this help text, the IAM policy examples add `--security-gateway=SECURITY_GATEWAY`, which the SYNOPSIS requires with the short ID (Notes); the `get-iam-policy` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`APPLICATION_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud beyondcorp security-gateways applications get-iam-policy - get the
@@ -603,11 +611,12 @@ DESCRIPTION
 
 EXAMPLES
     To get the IAM policy for a security gateway application
-    my-security-gateway-application run:
+    APPLICATION_ID run:
 
         $ gcloud beyondcorp security-gateways applications get-iam-policy \
-            my-security-gateway-application --project=consumer-project-id \
-            --location=global
+            APPLICATION_ID --project=PROJECT_ID \
+            --location=global \
+            --security-gateway=SECURITY_GATEWAY
 
 POSITIONAL ARGUMENTS
      Application resource - The security gateway application for which to get
@@ -698,13 +707,15 @@ NOTES
 Adapted (not in the official docs): runnable form of the example(s) above: the corrections listed in Notes are applied.
 
 ```bash
-gcloud beyondcorp security-gateways applications get-iam-policy my-security-gateway-application \
-    --project=consumer-project-id \
+gcloud beyondcorp security-gateways applications get-iam-policy APPLICATION_ID \
+    --project=PROJECT_ID \
     --location=global \
-    --security-gateway=my-security-gateway
+    --security-gateway=SECURITY_GATEWAY
 ```
 
 ### gcloud beyondcorp security-gateways applications list
+
+Adapted (not in the official docs): in this help text, the `gcloud beyondcorp security-gateways applications list` example adds the arguments that the SYNOPSIS requires (`--security-gateway=SECURITY_GATEWAY --location=LOCATION`) and the target project (`--project=PROJECT_ID`); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -722,7 +733,7 @@ DESCRIPTION
 EXAMPLES
     To list all applications, run:
 
-        $ gcloud beyondcorp security-gateways applications list
+        $ gcloud beyondcorp security-gateways applications list --security-gateway=SECURITY_GATEWAY --location=LOCATION --project=PROJECT_ID
 
 REQUIRED FLAGS
      SecurityGateway resource - The parent location to which the resources
@@ -1053,15 +1064,73 @@ NOTES
             set-iam-policy
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud beyondcorp security-gateways applications add-iam-policy-binding` | `APPLICATION` | POSITIONAL ARGUMENTS | ID of the application or fully qualified identifier for the application. |
+| `gcloud beyondcorp security-gateways applications add-iam-policy-binding` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location id. |
+| `gcloud beyondcorp security-gateways applications add-iam-policy-binding` | `--security-gateway=SECURITY_GATEWAY` | POSITIONAL ARGUMENTS | The security gateway ID. |
+| `gcloud beyondcorp security-gateways applications add-iam-policy-binding` | `--member=PRINCIPAL` | REQUIRED FLAGS | The principal to add the binding for. |
+| `gcloud beyondcorp security-gateways applications add-iam-policy-binding` | `--role=ROLE` | REQUIRED FLAGS | Role name to assign to the principal. |
+| `gcloud beyondcorp security-gateways applications add-iam-policy-binding` | `--condition=[KEY=VALUE,...]` | OPTIONAL FLAGS | A condition to include in the binding. |
+| `gcloud beyondcorp security-gateways applications add-iam-policy-binding` | `--condition-from-file=PATH_TO_FILE` | OPTIONAL FLAGS | Path to a local JSON or YAML file that defines the condition. |
+| `gcloud beyondcorp security-gateways applications create` | `APPLICATION` | POSITIONAL ARGUMENTS | ID of the application or fully qualified identifier for the application. |
+| `gcloud beyondcorp security-gateways applications create` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location id of the application resource. |
+| `gcloud beyondcorp security-gateways applications create` | `--security-gateway=SECURITY_GATEWAY` | POSITIONAL ARGUMENTS | The securityGateway id of the application resource. |
+| `gcloud beyondcorp security-gateways applications create` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud beyondcorp security-gateways applications create` | `--display-name=DISPLAY_NAME` | FLAGS | An arbitrary user-provided name for the application resource. |
+| `gcloud beyondcorp security-gateways applications create` | `--endpoint-matchers=[hostname=HOSTNAME],[ports=PORTS]` | FLAGS | An array of conditions to match the application's network endpoint. |
+| `gcloud beyondcorp security-gateways applications create` | `--request-id=REQUEST_ID` | FLAGS | An optional request ID to identify requests. |
+| `gcloud beyondcorp security-gateways applications create` | `--schema=SCHEMA` | FLAGS | Type of the external application. |
+| `gcloud beyondcorp security-gateways applications create` | `--upstreams=[egressPolicy=EGRESSPOLICY],[external=EXTERNAL],[network=NETWORK],[proxyProtocol=PROXYPROTOCOL]` | FLAGS | Which upstream resources to forward traffic to. |
+| `gcloud beyondcorp security-gateways applications delete` | `APPLICATION` | POSITIONAL ARGUMENTS | ID of the application or fully qualified identifier for the application. |
+| `gcloud beyondcorp security-gateways applications delete` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location id of the application resource. |
+| `gcloud beyondcorp security-gateways applications delete` | `--security-gateway=SECURITY_GATEWAY` | POSITIONAL ARGUMENTS | The securityGateway id of the application resource. |
+| `gcloud beyondcorp security-gateways applications delete` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud beyondcorp security-gateways applications delete` | `--request-id=REQUEST_ID` | FLAGS | An optional request ID to identify requests. |
+| `gcloud beyondcorp security-gateways applications delete` | `--validate-only` | FLAGS | If set, validates request by executing a dry-run which would not alter the resource in any way. |
+| `gcloud beyondcorp security-gateways applications describe` | `APPLICATION` | POSITIONAL ARGUMENTS | ID of the application or fully qualified identifier for the application. |
+| `gcloud beyondcorp security-gateways applications describe` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location id of the application resource. |
+| `gcloud beyondcorp security-gateways applications describe` | `--security-gateway=SECURITY_GATEWAY` | POSITIONAL ARGUMENTS | The securityGateway id of the application resource. |
+| `gcloud beyondcorp security-gateways applications get-iam-policy` | `APPLICATION` | POSITIONAL ARGUMENTS | ID of the application or fully qualified identifier for the application. |
+| `gcloud beyondcorp security-gateways applications get-iam-policy` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location id of the application resource. |
+| `gcloud beyondcorp security-gateways applications get-iam-policy` | `--security-gateway=SECURITY_GATEWAY` | POSITIONAL ARGUMENTS | The securityGateway id of the application resource. |
+| `gcloud beyondcorp security-gateways applications get-iam-policy` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud beyondcorp security-gateways applications get-iam-policy` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud beyondcorp security-gateways applications get-iam-policy` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud beyondcorp security-gateways applications get-iam-policy` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud beyondcorp security-gateways applications list` | `--security-gateway=SECURITY_GATEWAY` | REQUIRED FLAGS | ID of the securityGateway or fully qualified identifier for the securityGateway. |
+| `gcloud beyondcorp security-gateways applications list` | `--location=LOCATION` | REQUIRED FLAGS | The location id of the securityGateway resource. |
+| `gcloud beyondcorp security-gateways applications list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud beyondcorp security-gateways applications list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud beyondcorp security-gateways applications list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud beyondcorp security-gateways applications list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud beyondcorp security-gateways applications list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud beyondcorp security-gateways applications remove-iam-policy-binding` | `APPLICATION` | POSITIONAL ARGUMENTS | ID of the application or fully qualified identifier for the application. |
+| `gcloud beyondcorp security-gateways applications remove-iam-policy-binding` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location id. |
+| `gcloud beyondcorp security-gateways applications remove-iam-policy-binding` | `--security-gateway=SECURITY_GATEWAY` | POSITIONAL ARGUMENTS | The security gateway ID. |
+| `gcloud beyondcorp security-gateways applications remove-iam-policy-binding` | `--member=PRINCIPAL` | REQUIRED FLAGS | The principal to remove the binding for. |
+| `gcloud beyondcorp security-gateways applications remove-iam-policy-binding` | `--role=ROLE` | REQUIRED FLAGS | The role to remove the principal from. |
+| `gcloud beyondcorp security-gateways applications remove-iam-policy-binding` | `--all` | OPTIONAL FLAGS | Remove all bindings with this role and principal, irrespective of any conditions. |
+| `gcloud beyondcorp security-gateways applications remove-iam-policy-binding` | `--condition=[KEY=VALUE,...]` | OPTIONAL FLAGS | The condition of the binding that you want to remove. |
+| `gcloud beyondcorp security-gateways applications remove-iam-policy-binding` | `--condition-from-file=PATH_TO_FILE` | OPTIONAL FLAGS | Path to a local JSON or YAML file that defines the condition. |
+| `gcloud beyondcorp security-gateways applications set-iam-policy` | `APPLICATION` | POSITIONAL ARGUMENTS | ID of the application or fully qualified identifier for the application. |
+| `gcloud beyondcorp security-gateways applications set-iam-policy` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location id of the application resource. |
+| `gcloud beyondcorp security-gateways applications set-iam-policy` | `--security-gateway=SECURITY_GATEWAY` | POSITIONAL ARGUMENTS | The securityGateway id of the application resource. |
+| `gcloud beyondcorp security-gateways applications set-iam-policy` | `POLICY_FILE` | POSITIONAL ARGUMENTS | Path to a local JSON or YAML formatted file containing a valid policy. |
+
 ## Notes
 
-- Removed from the official examples: the `set-iam-policy` example in `gcloud help` replaces the whole IAM policy of the resource with a local file, so running it with a file that lacks the existing bindings revokes them. To see the current policy, use the `get-iam-policy` command of the same group where it exists. To grant or revoke one role, use the `add-iam-policy-binding` / `remove-iam-policy-binding` commands of the same group where they exist; to replace a whole policy, follow the official IAM guide (https://cloud.google.com/iam/docs/managing-policies), which covers policy versions, conditions and the `etag`.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Removed from the official examples: the `set-iam-policy` example in `gcloud help` replaces the whole IAM policy of the resource with a local file, so running it with a file that lacks the existing bindings revokes them. To grant or revoke one role, use the `add-iam-policy-binding` / `remove-iam-policy-binding` commands of the same group where they exist; to replace a whole policy, follow the official IAM guide (https://cloud.google.com/iam/docs/managing-policies), which covers policy versions, conditions and the `etag`.
+- Corrected from the official docs (examples that give only the command): the examples of `gcloud beyondcorp security-gateways applications create` (added: `APPLICATION --location=LOCATION --security-gateway=SECURITY_GATEWAY`); `gcloud beyondcorp security-gateways applications delete` (added: `APPLICATION --location=LOCATION --security-gateway=SECURITY_GATEWAY`); `gcloud beyondcorp security-gateways applications describe` (added: `APPLICATION --location=LOCATION --security-gateway=SECURITY_GATEWAY`); `gcloud beyondcorp security-gateways applications list` (added: `--security-gateway=SECURITY_GATEWAY --location=LOCATION`) in `gcloud help` give only the command, without the arguments that the SYNOPSIS requires; the examples here add them as the SYNOPSIS placeholders, plus `--project=PROJECT_ID` so that the command does not act on the `core/project` property. Replace them with your values.
 - Corrected from the official docs (email addresses in examples and flag descriptions): the help text uses `test-user@gmail.com`, `test123@example.domain.com`, `domain:example.domain.com` (in flag descriptions or examples), on real email domains rather than a reserved example domain; copying one into a command could change access for, or send mail to, a real account, so this page writes `test-user@example.com` for `test-user@gmail.com`, `SERVICE_ACCOUNT_NAME@PROJECT_ID.iam.gserviceaccount.com` for `test123@example.domain.com`, `domain:example.com` for `domain:example.domain.com`.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `get-iam-policy` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
+- Corrected from the official docs (IAM policy examples): the `gcloud beyondcorp security-gateways applications get-iam-policy` example names the resource by a short ID and omits `--security-gateway`, which the SYNOPSIS requires with it (the "To set the ... attribute" list of the help gives only a fully specified name, the flag or a property, and no default); the example here adds `--security-gateway=SECURITY_GATEWAY` (Adapted).
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
 - Corrected from the official docs (the help text above differs only where marked Adapted): the `applications describe` positional argument gives the form `projects/{project_id}/locations/global/securityGateway/{security_gateway_id}/applications/{application_id}`; the collection is plural: `projects/{project_id}/locations/global/securityGateways/{security_gateway_id}/applications/{application_id}` (Discovery document `beyondcorp` v1: `projects/{projectsId}/locations/{locationsId}/securityGateways/{securityGatewaysId}`; the `create`, `delete` and `update` pages of this group also use `securityGateways`).
-- Incomplete example: the `create`, `delete`, `describe` and `list` examples give only the command; gcloud 593.0.0 fails with "argument (APPLICATION : --location=LOCATION --security-gateway=SECURITY_GATEWAY): Must be specified." (`list`: "argument (--security-gateway : --location): Must be specified."). Add the required arguments (see SYNOPSIS and FLAGS on this page).
-- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the `get-iam-policy` example omits `--security-gateway`, which the SYNOPSIS requires for the resource (no property sets it); gcloud 593.0.0 fails with "Failed to find attribute [security-gateway]" without it, so the runnable form adds `--security-gateway=my-security-gateway`, the security gateway of the `add-iam-policy-binding` and `remove-iam-policy-binding` examples on this page.
-- Text taken verbatim (except the examples marked Adapted (see the Corrected and Removed lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: beta, ga.
+- Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected and Removed lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected and Removed lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/beyondcorp/security-gateways/applications (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)

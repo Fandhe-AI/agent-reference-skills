@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud privateca certificates create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`ISSUER_POOL_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud privateca certificates create - create a new certificate
@@ -49,16 +51,18 @@ EXAMPLES
     To create a certificate using a CSR:
 
         $ gcloud privateca certificates create frontend-server-tls \
-          --issuer-pool=my-pool --issuer-location=us-west1 \
-          --csr=./csr.pem --cert-output-file=./cert.pem --validity=P30D
+          --issuer-pool=ISSUER_POOL_ID --issuer-location=us-west1 \
+          --csr=./csr.pem --cert-output-file=./cert.pem --validity=P30D \
+          --project=PROJECT_ID
 
     To create a certificate using a client-generated key:
 
         $ gcloud privateca certificates create frontend-server-tls \
-          --issuer-pool=my-pool --issuer-location=us-west1 \
+          --issuer-pool=ISSUER_POOL_ID --issuer-location=us-west1 \
           --generate-key --key-output-file=./key \
           --cert-output-file=./cert.pem --dns-san=www.example.com \
-          --use-preset-profile=leaf_server_tls
+          --use-preset-profile=leaf_server_tls \
+          --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      CERTIFICATE resource - The name of the certificate to issue. If the
@@ -423,6 +427,8 @@ GCLOUD WIDE FLAGS
 
 ### gcloud privateca certificates describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`ISSUER_POOL_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud privateca certificates describe - get metadata for a certificate
@@ -440,13 +446,15 @@ EXAMPLES
     To get metadata for the 'frontend-server-tls' certificate:
 
         $ gcloud privateca certificates describe frontend-server-tls \
-            --issuer-pool=my-pool --issuer-location=us-west1
+            --issuer-pool=ISSUER_POOL_ID --issuer-location=us-west1 \
+            --project=PROJECT_ID
 
     To download the PEM-encoded certificate for the 'frontend-server-tls'
     certificate to a file called 'frontend-server-tls.crt':
 
         $ gcloud privateca certificates describe frontend-server-tls \
-            --issuer-pool=my-pool --issuer-location=us-west1 \
+            --issuer-pool=ISSUER_POOL_ID --issuer-location=us-west1 \
+            --project=PROJECT_ID \
             --format="value(pemCertificate)" > ./frontend-server-tls.crt
 
 POSITIONAL ARGUMENTS
@@ -505,6 +513,8 @@ API REFERENCE
 
 ### gcloud privateca certificates export
 
+Adapted (not in the official docs): in this help text, the `export` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CERTIFICATE_ID`, `ISSUER_POOL_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud privateca certificates export - export a pem-encoded certificate to
@@ -519,16 +529,18 @@ SYNOPSIS
 EXAMPLES
     To export a single pem-encoded certificate to a file, run the following:
 
-        $ gcloud privateca certificates export my-cert \
-            --issuer-pool=my-pool --issuer-location=us-west1 \
-            --output-file=cert.pem
+        $ gcloud privateca certificates export CERTIFICATE_ID \
+            --issuer-pool=ISSUER_POOL_ID --issuer-location=us-west1 \
+            --output-file=cert.pem \
+            --project=PROJECT_ID
 
     To export a pem-encoded certificate along with its issuing chain in the
     same file, run the following:
 
-        $ gcloud privateca certificates export my-cert \
-            --issuer-pool=my-pool --issuer-location=us-west1 \
-            --include-chain --output-file=chain.pem
+        $ gcloud privateca certificates export CERTIFICATE_ID \
+            --issuer-pool=ISSUER_POOL_ID --issuer-location=us-west1 \
+            --include-chain --output-file=chain.pem \
+            --project=PROJECT_ID
 
     You can omit the --issuer-location flag in both of the above examples if
     you've already set the privateca/location property. For example:
@@ -537,13 +549,15 @@ EXAMPLES
 
 The following is equivalent to the first example above.
 
-        $ gcloud privateca certificates export my-cert \
-            --issuer-pool=my-pool --output-file=cert.pem
+        $ gcloud privateca certificates export CERTIFICATE_ID \
+            --issuer-pool=ISSUER_POOL_ID --output-file=cert.pem \
+            --project=PROJECT_ID
 
 The following is equivalent to the second example above.
 
-        $ gcloud privateca certificates export my-cert \
-            --issuer-pool=my-pool --include-chain --output-file=chain.pem
+        $ gcloud privateca certificates export CERTIFICATE_ID \
+            --issuer-pool=ISSUER_POOL_ID --include-chain --output-file=chain.pem \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      CERTIFICATE resource - The certificate to export. The arguments in this
@@ -607,6 +621,8 @@ GCLOUD WIDE FLAGS
 
 ### gcloud privateca certificates list
 
+Adapted (not in the official docs): in this help text, example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud privateca certificates list - list certificates within a project
@@ -635,8 +651,7 @@ EXAMPLES
 
         $ gcloud privateca certificates list --issuer-pool=my-pool \
             --location=us-west1 \
-            --filter="issuer_certificate_authority='projects/1234567890/loca\
-        tions/us-west1/caPools/my-pool/certificateAuthorities/my-ca'"
+            --filter="issuer_certificate_authority='projects/1234567890/locations/us-west1/caPools/my-pool/certificateAuthorities/my-ca'"
 
     You can omit the --location flag in both of the above examples if you've
     already set the privateca/location property. For example:
@@ -722,16 +737,9 @@ GCLOUD WIDE FLAGS
     Run $ gcloud help for details.
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
-
-```bash
-gcloud privateca certificates list \
-    --issuer-pool=my-pool \
-    --location=us-west1 \
-    --filter="issuer_certificate_authority='projects/1234567890/locations/us-west1/caPools/my-pool/certificateAuthorities/my-ca'"
-```
-
 ### gcloud privateca certificates revoke
+
+Adapted (not in the official docs): in this help text, the `revoke` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`ISSUER_POOL_ID`); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -751,16 +759,18 @@ EXAMPLES
     To revoke the 'frontend-server-tls' certificate due to key compromise:
 
         $ gcloud privateca certificates revoke \
-            --certificate=frontend-server-tls --issuer-pool=my-pool \
-            --issuer-location=us-west1 --reason=key_compromise
+            --certificate=frontend-server-tls --issuer-pool=ISSUER_POOL_ID \
+            --issuer-location=us-west1 --reason=key_compromise \
+            --project=PROJECT_ID
 
     To revoke the a certificate with the serial number
     '7dc1d9186372de2e1f4824abb1c4c9e5e43cbb40' due to a newer one being issued:
 
         $ gcloud privateca certificates revoke \
             --serial-number=7dc1d9186372de2e1f4824abb1c4c9e5e43cbb40 \
-            --issuer-pool=my-pool --issuer-location=us-west1 \
-            --reason=superseded
+            --issuer-pool=ISSUER_POOL_ID --issuer-location=us-west1 \
+            --reason=superseded \
+            --project=PROJECT_ID
 
 REQUIRED FLAGS
      The certificate identifier.
@@ -845,7 +855,7 @@ GCLOUD WIDE FLAGS
 
 ### gcloud privateca certificates update
 
-Adapted (not in the official docs): in this help text, the `--clear-labels` examples in the flag descriptions add the arguments that the SYNOPSIS requires (`CERTIFICATE --issuer-location=ISSUER_LOCATION --issuer-pool=ISSUER_POOL`); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `--clear-labels` examples in the flag descriptions add the arguments that the SYNOPSIS requires and the target project (`CERTIFICATE_ID --issuer-location=ISSUER_LOCATION --issuer-pool=ISSUER_POOL --project=PROJECT_ID`); the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`ISSUER_POOL_ID`); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -862,8 +872,9 @@ EXAMPLES
     To update labels on a certificate:
 
         $ gcloud privateca certificates update frontend-server-tls \
-           --issuer-pool=my-pool --issuer-location=us-west1 \
-           --update-labels=in_use=true
+           --issuer-pool=ISSUER_POOL_ID --issuer-location=us-west1 \
+           --update-labels=in_use=true \
+           --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      CERTIFICATE resource - The certificate to update. The arguments in this
@@ -924,11 +935,11 @@ FLAGS
 
           For example, to remove all labels:
 
-              $ gcloud privateca certificates update CERTIFICATE --issuer-location=ISSUER_LOCATION --issuer-pool=ISSUER_POOL --clear-labels
+              $ gcloud privateca certificates update CERTIFICATE_ID --issuer-location=ISSUER_LOCATION --issuer-pool=ISSUER_POOL --project=PROJECT_ID --clear-labels
 
           To remove all existing labels and create two new labels, foo and baz:
 
-              $ gcloud privateca certificates update CERTIFICATE --issuer-location=ISSUER_LOCATION --issuer-pool=ISSUER_POOL --clear-labels \
+              $ gcloud privateca certificates update CERTIFICATE_ID --issuer-location=ISSUER_LOCATION --issuer-pool=ISSUER_POOL --project=PROJECT_ID --clear-labels \
                 --update-labels foo=bar,baz=qux
 
        --remove-labels=[KEY,...]
@@ -945,12 +956,88 @@ GCLOUD WIDE FLAGS
     Run $ gcloud help for details.
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud privateca certificates create` | `[CERTIFICATE]` | POSITIONAL ARGUMENTS | ID of the CERTIFICATE or fully qualified identifier for the CERTIFICATE. |
+| `gcloud privateca certificates create` | `--issuer-location=ISSUER_LOCATION` | POSITIONAL ARGUMENTS | The location of the CERTIFICATE. |
+| `gcloud privateca certificates create` | `--issuer-pool=ISSUER_POOL` | POSITIONAL ARGUMENTS | The parent CA Pool of the CERTIFICATE. |
+| `gcloud privateca certificates create` | `--cert-output-file=CERT_OUTPUT_FILE` | REQUIRED FLAGS | The path where the resulting PEM-encoded certificate chain file should be written (ordered from leaf to root). |
+| `gcloud privateca certificates create` | `--validate-only` | REQUIRED FLAGS | If this flag is set, the certificate resource will not be persisted and the returned certificate will not contain the pem\_certificate field. |
+| `gcloud privateca certificates create` | `--csr=CSR` | REQUIRED FLAGS | A PEM-encoded certificate signing request file path. |
+| `gcloud privateca certificates create` | `--rdn-sequence-subject` | REQUIRED FLAGS | If this value is set then the issued certificate will use the subject found in the CSR preserving the exact RDN sequence. |
+| `gcloud privateca certificates create` | `--dns-san=[DNS_SAN,...]` | REQUIRED FLAGS | One or more comma-separated DNS Subject Alternative Names. |
+| `gcloud privateca certificates create` | `--email-san=[EMAIL_SAN,...]` | REQUIRED FLAGS | One or more comma-separated email Subject Alternative Names. |
+| `gcloud privateca certificates create` | `--ip-san=[IP_SAN,...]` | REQUIRED FLAGS | One or more comma-separated IP Subject Alternative Names. |
+| `gcloud privateca certificates create` | `--subject=[SUBJECT,...]` | REQUIRED FLAGS | X.501 name of the certificate subject. |
+| `gcloud privateca certificates create` | `--uri-san=[URI_SAN,...]` | REQUIRED FLAGS | One or more comma-separated URI Subject Alternative Names. |
+| `gcloud privateca certificates create` | `--generate-key` | REQUIRED FLAGS | Use this flag to have a new private key securely generated on your machine. |
+| `gcloud privateca certificates create` | `--key-output-file=KEY_OUTPUT_FILE` | REQUIRED FLAGS | The path where the generated private key file should be written (in PEM format). |
+| `gcloud privateca certificates create` | `--key-algorithm=KEY_ALGORITHM` | REQUIRED FLAGS | The crypto algorithm to use for generating the client-side private key. Default: "rsa-2048". |
+| `gcloud privateca certificates create` | `--kms-key-version=KMS_KEY_VERSION` | REQUIRED FLAGS | ID of the key version or fully qualified identifier for the key version. |
+| `gcloud privateca certificates create` | `--kms-key=KMS_KEY` | REQUIRED FLAGS | The KMS key of the key version. |
+| `gcloud privateca certificates create` | `--kms-keyring=KMS_KEYRING` | REQUIRED FLAGS | The KMS keyring of the key version. |
+| `gcloud privateca certificates create` | `--kms-location=KMS_LOCATION` | REQUIRED FLAGS | The location of the key version. |
+| `gcloud privateca certificates create` | `--kms-project=KMS_PROJECT` | REQUIRED FLAGS | The project containing the key version. |
+| `gcloud privateca certificates create` | `--use-preset-profile=USE_PRESET_PROFILE` | REQUIRED FLAGS | The name of an existing preset profile used to encapsulate X.509 parameter values. |
+| `gcloud privateca certificates create` | `--extended-key-usages=[EXTENDED_KEY_USAGES,...]` | REQUIRED FLAGS | The list of extended key usages for this certificate. |
+| `gcloud privateca certificates create` | `--is-ca-cert` | REQUIRED FLAGS | Whether this certificate is for a CertificateAuthority or not. |
+| `gcloud privateca certificates create` | `--key-usages=[KEY_USAGES,...]` | REQUIRED FLAGS | The list of key usages for this certificate. |
+| `gcloud privateca certificates create` | `--max-chain-length=MAX_CHAIN_LENGTH` | REQUIRED FLAGS | Maximum depth of subordinate CAs allowed under this CA for a CA certificate. |
+| `gcloud privateca certificates create` | `--unconstrained-chain-length` | REQUIRED FLAGS | If set, allows an unbounded number of subordinate CAs under this newly issued CA certificate. |
+| `gcloud privateca certificates create` | `--name-constraints-critical` | REQUIRED FLAGS | Indicates whether or not name constraints are marked as critical. |
+| `gcloud privateca certificates create` | `--name-excluded-dns=[NAME_EXCLUDED_DNS,...]` | REQUIRED FLAGS | One or more comma-separated DNS names which are excluded from being issued certificates. |
+| `gcloud privateca certificates create` | `--name-excluded-email=[NAME_EXCLUDED_EMAIL,...]` | REQUIRED FLAGS | One or more comma-separated emails which are excluded from being issued certificates. |
+| `gcloud privateca certificates create` | `--name-excluded-ip=[NAME_EXCLUDED_IP,...]` | REQUIRED FLAGS | One or more comma-separated IP ranges which are excluded from being issued certificates. |
+| `gcloud privateca certificates create` | `--name-excluded-uri=[NAME_EXCLUDED_URI,...]` | REQUIRED FLAGS | One or more comma-separated URIs which are excluded from being issued certificates. |
+| `gcloud privateca certificates create` | `--name-permitted-dns=[NAME_PERMITTED_DNS,...]` | REQUIRED FLAGS | One or more comma-separated DNS names which are permitted to be issued certificates. |
+| `gcloud privateca certificates create` | `--name-permitted-email=[NAME_PERMITTED_EMAIL,...]` | REQUIRED FLAGS | One or more comma-separated email addresses which are permitted to be issued certificates. |
+| `gcloud privateca certificates create` | `--name-permitted-ip=[NAME_PERMITTED_IP,...]` | REQUIRED FLAGS | One or more comma-separated IP ranges which are permitted to be issued certificates. |
+| `gcloud privateca certificates create` | `--name-permitted-uri=[NAME_PERMITTED_URI,...]` | REQUIRED FLAGS | One or more comma-separated URIs which are permitted to be issued certificates. |
+| `gcloud privateca certificates create` | `--ca=CA` | OPTIONAL FLAGS | The name of an existing certificate authority to use for issuing the certificate. |
+| `gcloud privateca certificates create` | `--labels=[KEY=VALUE,...]` | OPTIONAL FLAGS | List of label KEY=VALUE pairs to add. |
+| `gcloud privateca certificates create` | `--requested-not-before-time=REQUESTED_NOT_BEFORE_TIME` | OPTIONAL FLAGS | The requested not before time for the certificate, in ISO 8601 format (e.g., 2026-04-29T23:18:06Z). |
+| `gcloud privateca certificates create` | `--subject-key-id=SUBJECT_KEY_ID` | OPTIONAL FLAGS | Optional field to specify subject key ID for certificate. |
+| `gcloud privateca certificates create` | `--validity=VALIDITY` | OPTIONAL FLAGS | The validity of this certificate, as an ISO8601 duration. Default: "P30D". |
+| `gcloud privateca certificates create` | `--template=TEMPLATE` | OPTIONAL FLAGS | ID of the certificate\_template or fully qualified identifier for the certificate\_template. |
+| `gcloud privateca certificates create` | `--template-location=TEMPLATE_LOCATION` | OPTIONAL FLAGS | The location of the certificate\_template. |
+| `gcloud privateca certificates describe` | `CERTIFICATE` | POSITIONAL ARGUMENTS | ID of the CERTIFICATE or fully qualified identifier for the CERTIFICATE. |
+| `gcloud privateca certificates describe` | `--issuer-location=ISSUER_LOCATION` | POSITIONAL ARGUMENTS | The location of the CERTIFICATE. |
+| `gcloud privateca certificates describe` | `--issuer-pool=ISSUER_POOL` | POSITIONAL ARGUMENTS | The ID of the issuing CA Pool. |
+| `gcloud privateca certificates export` | `CERTIFICATE` | POSITIONAL ARGUMENTS | ID of the CERTIFICATE or fully qualified identifier for the CERTIFICATE. |
+| `gcloud privateca certificates export` | `--issuer-location=ISSUER_LOCATION` | POSITIONAL ARGUMENTS | The location of the CERTIFICATE. |
+| `gcloud privateca certificates export` | `--issuer-pool=ISSUER_POOL` | POSITIONAL ARGUMENTS | The parent CA Pool of the CERTIFICATE. |
+| `gcloud privateca certificates export` | `--output-file=OUTPUT_FILE` | REQUIRED FLAGS | The path where the resulting PEM-encoded certificate will be written. |
+| `gcloud privateca certificates export` | `--include-chain` | OPTIONAL FLAGS | Whether to include the certificate's issuer chain in the exported file. |
+| `gcloud privateca certificates list` | `--issuer-pool=ISSUER_POOL` | FLAGS | ID of the CA\_POOL or fully qualified identifier for the CA\_POOL. |
+| `gcloud privateca certificates list` | `--location=LOCATION` | FLAGS | The location of the CA\_POOL. |
+| `gcloud privateca certificates list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud privateca certificates list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud privateca certificates list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. Default: 100. |
+| `gcloud privateca certificates list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud privateca certificates list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud privateca certificates revoke` | `--certificate=CERTIFICATE` | REQUIRED FLAGS | ID of the certificate or fully qualified identifier for the certificate. |
+| `gcloud privateca certificates revoke` | `--serial-number=SERIAL_NUMBER` | REQUIRED FLAGS | The serial number of the certificate. |
+| `gcloud privateca certificates revoke` | `--reason=REASON` | OPTIONAL FLAGS | Revocation reason to include in the CRL. Default: "unspecified". |
+| `gcloud privateca certificates revoke` | `--issuer-pool=ISSUER_POOL` | OPTIONAL FLAGS | ID of the Issuing CA pool or fully qualified identifier for the Issuing CA pool. |
+| `gcloud privateca certificates revoke` | `--issuer-location=ISSUER_LOCATION` | OPTIONAL FLAGS | The location of the Issuing CA pool. |
+| `gcloud privateca certificates update` | `CERTIFICATE` | POSITIONAL ARGUMENTS | ID of the CERTIFICATE or fully qualified identifier for the CERTIFICATE. |
+| `gcloud privateca certificates update` | `--issuer-location=ISSUER_LOCATION` | POSITIONAL ARGUMENTS | The location of the CERTIFICATE. |
+| `gcloud privateca certificates update` | `--issuer-pool=ISSUER_POOL` | POSITIONAL ARGUMENTS | The parent CA Pool of the CERTIFICATE. |
+| `gcloud privateca certificates update` | `--update-labels=[KEY=VALUE,...]` | FLAGS | List of label KEY=VALUE pairs to update. |
+| `gcloud privateca certificates update` | `--clear-labels` | FLAGS | Remove all labels. |
+| `gcloud privateca certificates update` | `--remove-labels=[KEY,...]` | FLAGS | List of label keys to remove. |
+
 ## Notes
 
-- Corrected from the official docs (labels examples in flag descriptions): the `--clear-labels` examples in the flag descriptions of `gcloud privateca certificates update` (added: `CERTIFICATE --issuer-location=ISSUER_LOCATION --issuer-pool=ISSUER_POOL`) give only the command and the labels flags, without the resource and the arguments that the SYNOPSIS requires (they are the common labels help of gcloud); the examples here add them as the SYNOPSIS placeholders. Replace them with your values.
-- Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `export` / `revoke` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`CERTIFICATE_ID`, `ISSUER_POOL_ID`), also in their descriptions.
+- Corrected from the official docs (labels examples in flag descriptions): the `--clear-labels` examples in the flag descriptions of `gcloud privateca certificates update` (added: `CERTIFICATE_ID --issuer-location=ISSUER_LOCATION --issuer-pool=ISSUER_POOL --project=PROJECT_ID`) give only the command and the labels flags, without the resource and the arguments that the SYNOPSIS requires (they are the common labels help of gcloud); the examples here add them as the SYNOPSIS placeholders, plus `--project=PROJECT_ID` so that the command does not act on the `core/project` property. Replace them with your values.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
+- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
 - Corrected from the official docs (the help text above differs only where marked Adapted): the `revoke` example writes `--reason=key_compromise`, while the `--reason` description lists the value as `key-compromise`. gcloud 593.0.0 accepts both spellings, because it converts `_` to `-` in choice values (with `--reason=bogus_value` it reports "Invalid choice: 'bogus-value'"); `--reason=key-compromise` is the spelling the flag description documents.
-- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: ga.
+- Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/privateca/certificates (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)

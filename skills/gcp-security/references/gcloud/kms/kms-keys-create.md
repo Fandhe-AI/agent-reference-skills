@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud kms keys create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud kms keys create - create a new key
@@ -79,7 +81,8 @@ EXAMPLES
     software within the keyring fellowship and location us-east1:
 
         $ gcloud kms keys create frodo --location=us-east1 \
-            --keyring=fellowship --purpose=encryption
+            --keyring=fellowship --purpose=encryption \
+            --project=PROJECT_ID
 
     The following command creates a key named strider with protection level
     software within the keyring rangers and location global with a specified
@@ -87,7 +90,8 @@ EXAMPLES
 
         $ gcloud kms keys create strider --location=global \
             --keyring=rangers --purpose=encryption --rotation-period=30d \
-            --next-rotation-time=2017-10-12T12:34:56.1234Z
+            --next-rotation-time=2017-10-12T12:34:56.1234Z \
+            --project=PROJECT_ID
 
     The following command creates a raw encryption key named foo with
     protection level software within the keyring fellowship and location
@@ -95,7 +99,8 @@ EXAMPLES
 
         $ gcloud kms keys create foo --location=us-east1 \
             --keyring=fellowship --purpose=raw-encryption \
-            --default-algorithm=aes-128-cbc --labels=env=prod,team=kms
+            --default-algorithm=aes-128-cbc --labels=env=prod,team=kms \
+            --project=PROJECT_ID
 
     The following command creates an asymmetric key named samwise with
     protection level software and default algorithm ec-sign-p256-sha256 within
@@ -103,14 +108,16 @@ EXAMPLES
 
         $ gcloud kms keys create samwise --location=us-east1 \
             --keyring=fellowship --purpose=asymmetric-signing \
-            --default-algorithm=ec-sign-p256-sha256
+            --default-algorithm=ec-sign-p256-sha256 \
+            --project=PROJECT_ID
 
     The following command creates a key named gimli with protection level hsm
     and default algorithm google-symmetric-encryption within the keyring
     fellowship and location us-east1:
 
         $ gcloud kms keys create gimli --location=us-east1 \
-            --keyring=fellowship --purpose=encryption --protection-level=hsm
+            --keyring=fellowship --purpose=encryption --protection-level=hsm \
+            --project=PROJECT_ID
 
     The following command creates a key named legolas with protection level
     external and default algorithm external-symmetric-encryption within the
@@ -119,7 +126,8 @@ EXAMPLES
         $ gcloud kms keys create legolas --location=us-central1 \
             --keyring=fellowship --purpose=encryption \
             --default-algorithm=external-symmetric-encryption \
-            --protection-level=external --skip-initial-version-creation
+            --protection-level=external --skip-initial-version-creation \
+            --project=PROJECT_ID
 
     The following command creates a key named bilbo with protection level
     external-vpc and default algorithm external-symmetric-encryption and an
@@ -131,8 +139,8 @@ EXAMPLES
             --default-algorithm=external-symmetric-encryption \
             --protection-level=external-vpc \
             --skip-initial-version-creation \
-            --crypto-key-backend="projects/$(gcloud config get project)/
-            locations/us-central1/ekmConnections/eagles"
+            --crypto-key-backend="projects/PROJECT_ID/locations/us-central1/ekmConnections/eagles" \
+            --project=PROJECT_ID
 
     The following command creates a key named arwen with protection level
     software within the keyring fellowship and location us-east1 with a Key
@@ -141,8 +149,8 @@ EXAMPLES
 
         $ gcloud kms keys create arwen --location=us-east1 \
             --keyring=fellowship --purpose=encryption \
-            --allowed-access-reasons=customer-initiated-access,\
-        google-initiated-system-operation
+            --allowed-access-reasons=customer-initiated-access,google-initiated-system-operation \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Key resource - The KMS key resource. The arguments in this group can be
@@ -292,13 +300,15 @@ gcloud kms keys create bilbo \
     --default-algorithm=external-symmetric-encryption \
     --protection-level=external-vpc \
     --skip-initial-version-creation \
-    --crypto-key-backend="projects/$(gcloud config get project)/locations/us-central1/ekmConnections/eagles"
+    --crypto-key-backend="projects/PROJECT_ID/locations/us-central1/ekmConnections/eagles" \
+    --project=PROJECT_ID
 
 gcloud kms keys create arwen \
     --location=us-east1 \
     --keyring=fellowship \
     --purpose=encryption \
-    --allowed-access-reasons=customer-initiated-access,google-initiated-system-operation
+    --allowed-access-reasons=customer-initiated-access,google-initiated-system-operation \
+    --project=PROJECT_ID
 ```
 
 ### gcloud beta kms keys create
@@ -341,12 +351,35 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud kms keys create` | `KEY` | POSITIONAL ARGUMENTS | ID of the key or fully qualified identifier for the key. |
+| `gcloud kms keys create` | `--keyring=KEYRING` | POSITIONAL ARGUMENTS | The KMS keyring of the key. |
+| `gcloud kms keys create` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The Google Cloud location for the key. |
+| `gcloud kms keys create` | `--purpose=PURPOSE` | REQUIRED FLAGS | The "purpose" of the key. |
+| `gcloud kms keys create` | `--allowed-access-reasons=[ALLOWED_ACCESS_REASONS,...]` | OPTIONAL FLAGS | The list of allowed Key Access Justifications access reasons on the key. |
+| `gcloud kms keys create` | `--crypto-key-backend=CRYPTO_KEY_BACKEND` | OPTIONAL FLAGS | For keys with the external-vpc protection level, the name of the EkmConnection that is used to access the key material in your EKM. |
+| `gcloud kms keys create` | `--default-algorithm=DEFAULT_ALGORITHM` | OPTIONAL FLAGS | The default algorithm for the crypto key. |
+| `gcloud kms keys create` | `--destroy-scheduled-duration=DESTROY_SCHEDULED_DURATION` | OPTIONAL FLAGS | The amount of time that versions of the key should spend in the DESTROY\_SCHEDULED state before transitioning to DESTROYED. |
+| `gcloud kms keys create` | `--hsm-trusted-wrapping` | OPTIONAL FLAGS | Enable HSM trusted wrapping capabilities for the key. |
+| `gcloud kms keys create` | `--import-only` | OPTIONAL FLAGS | Restrict this key to imported versions only. |
+| `gcloud kms keys create` | `--labels=[KEY=VALUE,...]` | OPTIONAL FLAGS | List of label KEY=VALUE pairs to add. |
+| `gcloud kms keys create` | `--next-rotation-time=NEXT_ROTATION_TIME` | OPTIONAL FLAGS | Next automatic rotation time of the key. |
+| `gcloud kms keys create` | `--protection-level=PROTECTION_LEVEL` | OPTIONAL FLAGS | Protection level of the key. Default: "software". |
+| `gcloud kms keys create` | `--rotation-period=ROTATION_PERIOD` | OPTIONAL FLAGS | Automatic rotation period of the key. |
+| `gcloud kms keys create` | `--skip-initial-version-creation` | OPTIONAL FLAGS | Skip creating the first version in a key and setting it as primary during creation. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
+- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the `external-vpc` example wraps the `--crypto-key-backend` value after `projects/$(gcloud config get project)/`, so joining the lines puts a space before `locations/` inside the quoted value, which is not a valid EkmConnection resource name; the runnable form removes the space (`projects/$(gcloud config get project)/locations/us-central1/ekmConnections/eagles`).
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the `external-vpc` example wraps the `--crypto-key-backend` value after `projects/$(gcloud config get project)/`, so joining the lines puts a space before `locations/` inside the quoted value, which is not a valid EkmConnection resource name. Both the help text and the runnable form here put the value on one line and use `projects/PROJECT_ID/` instead of `$(gcloud config get project)`, matching `--project=PROJECT_ID`, so the key and its EkmConnection are in the same explicit project.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/kms/keys/create (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

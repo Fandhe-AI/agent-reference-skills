@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud storage buckets update
 
-Adapted (not in the official docs): in this help text, the email addresses and domains on real email domains use the reserved `example.com` domain; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder; the email addresses and domains on real email domains use the reserved `example.com` domain; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -60,18 +60,21 @@ EXAMPLES
     bucket named "my-bucket" to NEARLINE and sets requester pays to true:
 
         $ gcloud storage buckets update gs://my-bucket \
-            --default-storage-class=NEARLINE --requester-pays
+            --default-storage-class=NEARLINE --requester-pays \
+            --project=PROJECT_ID
 
     The following command updates the retention period of a Cloud Storage
     bucket named "my-bucket" to one year and thirty-six minutes:
 
         $ gcloud storage buckets update gs://my-bucket \
-            --retention-period=1y36m
+            --retention-period=1y36m \
+            --project=PROJECT_ID
 
     The following command clears the retention period of a bucket:
 
         $ gcloud storage buckets update gs://my-bucket \
-            --clear-retention-period
+            --clear-retention-period \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      [URL ...]
@@ -432,7 +435,7 @@ cat > ip-filter.json <<'EOF'
   ]
 }
 EOF
-gcloud storage buckets update gs://my-bucket --ip-filter-file=ip-filter.json
+gcloud storage buckets update gs://my-bucket --ip-filter-file=ip-filter.json --project=PROJECT_ID
 ```
 
 ### gcloud alpha storage buckets update
@@ -478,12 +481,67 @@ SYNOPSIS
           --[no-]enable-autoclass] [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud storage buckets update` | `[URL ...]` | POSITIONAL ARGUMENTS | Specifies the URLs of the buckets to update. |
+| `gcloud storage buckets update` | `--additional-headers=HEADER=VALUE` | FLAGS | Includes arbitrary headers in storage API calls. |
+| `gcloud storage buckets update` | `--clear-soft-delete` | FLAGS | Clears bucket soft delete settings. |
+| `gcloud storage buckets update` | `--continue-on-error, -c` | FLAGS | If any operations are unsuccessful, the command will exit with a non-zero exit status after completing the remaining operations. |
+| `gcloud storage buckets update` | `--[no-]default-event-based-hold` | FLAGS | Sets the default value for an event-based hold on the bucket. |
+| `gcloud storage buckets update` | `--default-storage-class=DEFAULT_STORAGE_CLASS` | FLAGS | Sets the default storage class for the bucket. |
+| `gcloud storage buckets update` | `--encryption-enforcement-file=ENCRYPTION_ENFORCEMENT_FILE` | FLAGS | Sets the encryption enforcement configuration for the bucket from a JSON file. |
+| `gcloud storage buckets update` | `--lock-retention-period` | FLAGS | Locks an unlocked retention policy on the buckets. |
+| `gcloud storage buckets update` | `--read-paths-from-stdin, -I` | FLAGS | Read the list of URLs from stdin. |
+| `gcloud storage buckets update` | `--recovery-point-objective=SETTING, --rpo=SETTING` | FLAGS | Sets the recovery point objective (https://cloud.google.com/architecture/dr-scenarios-planning-guide#basics\_of\_dr\_planning) of a bucket. |
+| `gcloud storage buckets update` | `--[no-]requester-pays` | FLAGS | Allows you to configure a Cloud Storage bucket so that the requester pays all costs related to accessing the bucket and its objects. |
+| `gcloud storage buckets update` | `--soft-delete-duration=SOFT_DELETE_DURATION` | FLAGS | Duration to retain soft-deleted objects. |
+| `gcloud storage buckets update` | `--[no-]uniform-bucket-level-access` | FLAGS | Enables or disables uniform bucket-level access (https://cloud.google.com/storage/docs/bucket-policy-only) for the buckets. |
+| `gcloud storage buckets update` | `--[no-]versioning` | FLAGS | Allows you to configure a Cloud Storage bucket to keep old versions of objects. |
+| `gcloud storage buckets update` | `--acl-file=ACL_FILE` | FLAGS | Path to a local JSON or YAML formatted file containing a valid policy. |
+| `gcloud storage buckets update` | `--add-acl-grant=[ACL_GRANT,...]` | FLAGS | Key-value pairs mirroring the JSON accepted by your cloud provider. |
+| `gcloud storage buckets update` | `--canned-acl=PREDEFINED_ACL, --predefined-acl=PREDEFINED_ACL, -a PREDEFINED_ACL` | FLAGS | Applies predefined, or "canned," ACLs to a resource. |
+| `gcloud storage buckets update` | `--remove-acl-grant=REMOVE_ACL_GRANT` | FLAGS | Key-value pairs mirroring the JSON accepted by your cloud provider. |
+| `gcloud storage buckets update` | `--add-default-object-acl-grant=[DEFAULT_OBJECT_ACL_GRANT,...]` | FLAGS | Adds default object ACL grant. |
+| `gcloud storage buckets update` | `--default-object-acl-file=DEFAULT_OBJECT_ACL_FILE` | FLAGS | Sets the default object ACL from file for the bucket. |
+| `gcloud storage buckets update` | `--predefined-default-object-acl=PREDEFINED_DEFAULT_OBJECT_ACL` | FLAGS | Apply a predefined set of default object access controls tobuckets |
+| `gcloud storage buckets update` | `--remove-default-object-acl-grant=REMOVE_DEFAULT_OBJECT_ACL_GRANT` | FLAGS | Removes default object ACL grant. |
+| `gcloud storage buckets update` | `--clear-cors` | FLAGS | Clears the bucket's CORS settings. |
+| `gcloud storage buckets update` | `--cors-file=CORS_FILE` | FLAGS | Sets the Cross-Origin Resource Sharing (CORS) configuration on a bucket. |
+| `gcloud storage buckets update` | `--clear-default-encryption-key` | FLAGS | Clears the bucket's default encryption key. |
+| `gcloud storage buckets update` | `--default-encryption-key=DEFAULT_ENCRYPTION_KEY` | FLAGS | Set the default KMS key for the bucket. |
+| `gcloud storage buckets update` | `--clear-ip-filter` | FLAGS | Disables and clears IP filter configuration of the bucket. |
+| `gcloud storage buckets update` | `--ip-filter-file=IP_FILTER_FILE` | FLAGS | Sets the IP filter for the bucket. |
+| `gcloud storage buckets update` | `--clear-labels` | FLAGS | Clear all labels associated with a bucket. |
+| `gcloud storage buckets update` | `--labels-file=LABELS_FILE` | FLAGS | Sets the label configuration for the bucket. |
+| `gcloud storage buckets update` | `--remove-labels=[LABEL_KEYS,...]` | FLAGS | Remove labels by their key names. |
+| `gcloud storage buckets update` | `--update-labels=[LABEL_KEYS_AND_VALUES,...]` | FLAGS | Add or update labels. |
+| `gcloud storage buckets update` | `--clear-lifecycle` | FLAGS | Removes all lifecycle configuration for the bucket. |
+| `gcloud storage buckets update` | `--lifecycle-file=LIFECYCLE_FILE` | FLAGS | Sets the lifecycle management configuration on a bucket. |
+| `gcloud storage buckets update` | `--clear-log-bucket` | FLAGS | Disables usage and storage logging for the bucket specified in the overall update command. |
+| `gcloud storage buckets update` | `--log-bucket=LOG_BUCKET` | FLAGS | Enables usage and storage logging for the bucket specified in the overall update command, outputting log files to the bucket specified in this flag. |
+| `gcloud storage buckets update` | `--clear-log-object-prefix` | FLAGS | Clears the prefix used to determine the naming of log objects in the logging bucket. |
+| `gcloud storage buckets update` | `--log-object-prefix=LOG_OBJECT_PREFIX` | FLAGS | Specifies a prefix for the names of logs generated in the log bucket. |
+| `gcloud storage buckets update` | `--clear-pap, --clear-public-access-prevention` | FLAGS | Unsets the public access prevention setting on a bucket. |
+| `gcloud storage buckets update` | `--[no-]pap, --[no-]public-access-prevention` | FLAGS | If True, sets public access prevention (https://cloud.google.com/storage/docs/public-access-prevention) to "enforced". |
+| `gcloud storage buckets update` | `--clear-retention-period` | FLAGS | Clears the object retention period for a bucket. |
+| `gcloud storage buckets update` | `--retention-period=RETENTION_PERIOD` | FLAGS | Minimum retention period (https://cloud.google.com/storage/docs/bucket-lock#retention-periods) for objects stored in the bucket, for example --retention-period=P1Y1M1DT5S. |
+| `gcloud storage buckets update` | `--clear-web-error-page` | FLAGS | Clear website error page if bucket is hosting website. |
+| `gcloud storage buckets update` | `--web-error-page=WEB_ERROR_PAGE` | FLAGS | Cloud Storage allows you to configure a bucket to behave like a static website. |
+| `gcloud storage buckets update` | `--clear-web-main-page-suffix` | FLAGS | Clear website main page suffix if bucket is hosting website. |
+| `gcloud storage buckets update` | `--web-main-page-suffix=WEB_MAIN_PAGE_SUFFIX` | FLAGS | Cloud Storage allows you to configure a bucket to behave like a static website. |
+| `gcloud storage buckets update` | `--autoclass-terminal-storage-class=AUTOCLASS_TERMINAL_STORAGE_CLASS` | AUTOCLASS FLAGS | The storage class that objects in the bucket eventually transition to if they are not read for a certain length of time. |
+| `gcloud storage buckets update` | `--[no-]enable-autoclass` | AUTOCLASS FLAGS | The Autoclass feature automatically selects the best storage class for objects based on access patterns. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a resource you did not intend; the examples here use `--project=PROJECT_ID`, which sets the project that the command runs against (quota and billing) but does not limit which existing bucket a `gs://BUCKET` URL refers to, because bucket names are global across projects. Replace it and the bucket names in the example with your values, and confirm the bucket name and the project that owns it (for example with `gcloud storage buckets describe gs://BUCKET`) before the change.
 - Corrected from the official docs (email addresses in examples and flag descriptions): the help text uses `user-tim@gmail.com` (in flag descriptions or examples), on real email domains rather than a reserved example domain; copying one into a command could change access for, or send mail to, a real account, so this page writes `user-tim@example.com` for `user-tim@gmail.com`.
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
 - Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the `--ip-filter-file` JSON example ends the `vpcNetworkSources` array with a trailing comma after the last element, which is not valid JSON; the runnable form writes the file without it. It also replaces the allow-all range `0.0.0.0/0` with example ranges (`203.0.113.0/24`, a documentation range, and `10.0.0.0/24`); list the ranges that must reach the bucket, since an enabled IP filter blocks requests from every other address.
-- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
+- Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/storage/buckets/update (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)

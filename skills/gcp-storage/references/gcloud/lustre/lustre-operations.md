@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud lustre operations cancel
 
+Adapted (not in the official docs): in this help text, the `gcloud lustre operations cancel` example adds the arguments that the SYNOPSIS requires (`OPERATION --location=LOCATION`) and the target project (`--project=PROJECT_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud lustre operations cancel - cancel operations
@@ -24,7 +26,7 @@ DESCRIPTION
 EXAMPLES
     To cancel the operation, run:
 
-        $ gcloud lustre operations cancel
+        $ gcloud lustre operations cancel OPERATION --location=LOCATION --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Operation resource - The name of the operation resource to be cancelled.
@@ -78,11 +80,14 @@ NOTES
 Adapted (not in the official docs): runnable form of the example(s) above: the corrections listed in Notes are applied.
 
 ```bash
-gcloud lustre operations cancel my-operation \
-    --location=us-central1-a
+gcloud lustre operations cancel OPERATION_ID \
+    --location=us-central1-a \
+    --project=PROJECT_ID
 ```
 
 ### gcloud lustre operations delete
+
+Adapted (not in the official docs): in this help text, the `gcloud lustre operations delete` example adds the arguments that the SYNOPSIS requires (`OPERATION --location=LOCATION`) and the target project (`--project=PROJECT_ID`); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -98,7 +103,7 @@ DESCRIPTION
 EXAMPLES
     To delete the operation, run:
 
-        $ gcloud lustre operations delete
+        $ gcloud lustre operations delete OPERATION --location=LOCATION --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Operation resource - The name of the operation resource to be deleted. The
@@ -152,11 +157,14 @@ NOTES
 Adapted (not in the official docs): runnable form of the example(s) above: the corrections listed in Notes are applied.
 
 ```bash
-gcloud lustre operations delete my-operation \
-    --location=us-central1-a
+gcloud lustre operations delete OPERATION_ID \
+    --location=us-central1-a \
+    --project=PROJECT_ID
 ```
 
 ### gcloud lustre operations describe
+
+Adapted (not in the official docs): in this help text, the `gcloud lustre operations describe` example adds the arguments that the SYNOPSIS requires (`OPERATION --location=LOCATION`) and the target project (`--project=PROJECT_ID`); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -172,7 +180,7 @@ DESCRIPTION
 EXAMPLES
     To describe the operation, run:
 
-        $ gcloud lustre operations describe
+        $ gcloud lustre operations describe OPERATION --location=LOCATION --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Operation resource - The name of the operation resource. The arguments in
@@ -226,11 +234,14 @@ NOTES
 Adapted (not in the official docs): runnable form of the example(s) above: the corrections listed in Notes are applied.
 
 ```bash
-gcloud lustre operations describe my-operation \
-    --location=us-central1-a
+gcloud lustre operations describe OPERATION_ID \
+    --location=us-central1-a \
+    --project=PROJECT_ID
 ```
 
 ### gcloud lustre operations list
+
+Adapted (not in the official docs): in this help text, the `gcloud lustre operations list` example adds the arguments that the SYNOPSIS requires (`--location=LOCATION`) and the target project (`--project=PROJECT_ID`); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -247,7 +258,7 @@ DESCRIPTION
 EXAMPLES
     To list all operations, run:
 
-        $ gcloud lustre operations list
+        $ gcloud lustre operations list --location=LOCATION --project=PROJECT_ID
 
 REQUIRED FLAGS
      Location resource - The name of the operation's parent resource. This
@@ -327,6 +338,8 @@ gcloud lustre operations list \
 
 ### gcloud lustre operations wait
 
+Adapted (not in the official docs): in this help text, the `gcloud lustre operations wait` example adds the arguments that the SYNOPSIS requires (`OPERATION --location=LOCATION`) and the target project (`--project=PROJECT_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud lustre operations wait - wait operations
@@ -341,7 +354,7 @@ DESCRIPTION
 EXAMPLES
     To wait the operation, run:
 
-        $ gcloud lustre operations wait
+        $ gcloud lustre operations wait OPERATION --location=LOCATION --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Operation resource - The name of the operation resource to wait on. The
@@ -455,12 +468,35 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud lustre operations cancel` | `OPERATION` | POSITIONAL ARGUMENTS | ID of the operation or fully qualified identifier for the operation. |
+| `gcloud lustre operations cancel` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location id of the operation resource. |
+| `gcloud lustre operations delete` | `OPERATION` | POSITIONAL ARGUMENTS | ID of the operation or fully qualified identifier for the operation. |
+| `gcloud lustre operations delete` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location id of the operation resource. |
+| `gcloud lustre operations describe` | `OPERATION` | POSITIONAL ARGUMENTS | ID of the operation or fully qualified identifier for the operation. |
+| `gcloud lustre operations describe` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location id of the operation resource. |
+| `gcloud lustre operations list` | `--location=LOCATION` | REQUIRED FLAGS | ID of the location or fully qualified identifier for the location. |
+| `gcloud lustre operations list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud lustre operations list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud lustre operations list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud lustre operations list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud lustre operations list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud lustre operations wait` | `OPERATION` | POSITIONAL ARGUMENTS | ID of the operation or fully qualified identifier for the operation. |
+| `gcloud lustre operations wait` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location id of the operation resource. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `cancel` / `delete` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`OPERATION_ID`), also in their descriptions.
+- Corrected from the official docs (examples that give only the command): the examples of `gcloud lustre operations cancel` (added: `OPERATION --location=LOCATION`); `gcloud lustre operations delete` (added: `OPERATION --location=LOCATION`); `gcloud lustre operations describe` (added: `OPERATION --location=LOCATION`); `gcloud lustre operations list` (added: `--location=LOCATION`); `gcloud lustre operations wait` (added: `OPERATION --location=LOCATION`) in `gcloud help` give only the command, without the arguments that the SYNOPSIS requires; the examples here add them as the SYNOPSIS placeholders, plus `--project=PROJECT_ID` so that the command does not act on the `core/project` property. Replace them with your values.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the examples give only the command, without the operation and `--location` that the SYNOPSIS requires (gcloud 593.0.0: "Must be specified"); the runnable forms pass the sample operation `my-operation` (`list` takes no operation) and the zone `us-central1-a` used by the other Lustre examples.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the examples give only the command, without the operation and `--location` that the SYNOPSIS requires (gcloud 593.0.0: "Must be specified"); the runnable forms pass the zone `us-central1-a` used by the other Lustre examples and, for `wait` only, the sample operation `my-operation` (`list` takes no operation); the `cancel` / `delete` / `describe` examples use the placeholders `OPERATION_ID` and `--project=PROJECT_ID` instead.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them); the examples that gave only the command add the SYNOPSIS placeholders (see the Corrected line above).
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/lustre/operations (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

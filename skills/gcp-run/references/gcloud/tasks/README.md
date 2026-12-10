@@ -16,6 +16,6 @@
 | gcloud tasks list | 3 commands (alpha, beta, ga); tasks list … | [tasks-list.md](./tasks-list.md) |
 | gcloud tasks locations | 6 commands (alpha, beta, ga); tasks locations describe … | [tasks-locations.md](./tasks-locations.md) |
 | gcloud tasks queues (part 1) | 40 commands (alpha, beta, ga); tasks queues add-iam-policy-binding … | [tasks-queues-1.md](./tasks-queues-1.md) |
-| gcloud tasks queues (part 2) | 3 commands (alpha, beta, ga); alpha tasks queues update … | [tasks-queues-2.md](./tasks-queues-2.md) |
+| gcloud tasks queues (part 2) | 3 commands (alpha); alpha tasks queues update … | [tasks-queues-2.md](./tasks-queues-2.md) |
 | gcloud tasks renew-lease | alpha tasks renew-lease | [tasks-renew-lease.md](./tasks-renew-lease.md) |
 | gcloud tasks run | 3 commands (alpha, beta, ga); tasks run … | [tasks-run.md](./tasks-run.md) |

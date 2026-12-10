@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud beyondcorp security-gateways applications update
 
+Adapted (not in the official docs): in this help text, the `gcloud beyondcorp security-gateways applications update` example adds the arguments that the SYNOPSIS requires and a field to change (`APPLICATION --location=LOCATION --security-gateway=SECURITY_GATEWAY --display-name=DISPLAY_NAME`) and the target project (`--project=PROJECT_ID`), and its description is changed to match those arguments; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud beyondcorp security-gateways applications update - update
@@ -37,9 +39,9 @@ DESCRIPTION
     Update an application
 
 EXAMPLES
-    To update the application, run:
+    To update the display name of the application, run:
 
-        $ gcloud beyondcorp security-gateways applications update
+        $ gcloud beyondcorp security-gateways applications update APPLICATION --location=LOCATION --security-gateway=SECURITY_GATEWAY --display-name=DISPLAY_NAME --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Application resource - Identifier. Name of the resource. The arguments in
@@ -693,11 +695,34 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud beyondcorp security-gateways applications update` | `APPLICATION` | POSITIONAL ARGUMENTS | ID of the application or fully qualified identifier for the application. |
+| `gcloud beyondcorp security-gateways applications update` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location id of the application resource. |
+| `gcloud beyondcorp security-gateways applications update` | `--security-gateway=SECURITY_GATEWAY` | POSITIONAL ARGUMENTS | The securityGateway id of the application resource. |
+| `gcloud beyondcorp security-gateways applications update` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud beyondcorp security-gateways applications update` | `--display-name=DISPLAY_NAME` | FLAGS | An arbitrary user-provided name for the application resource. |
+| `gcloud beyondcorp security-gateways applications update` | `--request-id=REQUEST_ID` | FLAGS | An optional request ID to identify requests. |
+| `gcloud beyondcorp security-gateways applications update` | `--schema=SCHEMA` | FLAGS | Type of the external application. |
+| `gcloud beyondcorp security-gateways applications update` | `--endpoint-matchers=[hostname=HOSTNAME],[ports=PORTS]` | FLAGS | Set endpoint\_matchers to new value. |
+| `gcloud beyondcorp security-gateways applications update` | `--add-endpoint-matchers=[hostname=HOSTNAME],[ports=PORTS]` | FLAGS | Add new value to endpoint\_matchers list. |
+| `gcloud beyondcorp security-gateways applications update` | `--clear-endpoint-matchers` | FLAGS | Clear endpoint\_matchers value and set to empty list. |
+| `gcloud beyondcorp security-gateways applications update` | `--remove-endpoint-matchers=[hostname=HOSTNAME],[ports=PORTS]` | FLAGS | Remove existing value from endpoint\_matchers list. |
+| `gcloud beyondcorp security-gateways applications update` | `--upstreams=[egressPolicy=EGRESSPOLICY],[external=EXTERNAL],[network=NETWORK],[proxyProtocol=PROXYPROTOCOL]` | FLAGS | Set upstreams to new value. |
+| `gcloud beyondcorp security-gateways applications update` | `--add-upstreams=[egressPolicy=EGRESSPOLICY],[external=EXTERNAL],[network=NETWORK],[proxyProtocol=PROXYPROTOCOL]` | FLAGS | Add new value to upstreams list. |
+| `gcloud beyondcorp security-gateways applications update` | `--clear-upstreams` | FLAGS | Clear upstreams value and set to empty list. |
+| `gcloud beyondcorp security-gateways applications update` | `--remove-upstreams=[egressPolicy=EGRESSPOLICY],[external=EXTERNAL],[network=NETWORK],[proxyProtocol=PROXYPROTOCOL]` | FLAGS | Remove existing value from upstreams list. |
+
 ## Notes
 
-- Incomplete example: the `update` example gives only the command; gcloud 593.0.0 fails with "argument (APPLICATION : --location=LOCATION --security-gateway=SECURITY_GATEWAY): Must be specified.". Add the required arguments (see SYNOPSIS and FLAGS on this page).
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples that give only the command): the example of `gcloud beyondcorp security-gateways applications update` (added: `APPLICATION --location=LOCATION --security-gateway=SECURITY_GATEWAY --display-name=DISPLAY_NAME`) in `gcloud help` gives only the command, without the arguments that the SYNOPSIS requires; the example here adds them as the SYNOPSIS placeholders, plus `--project=PROJECT_ID` so that the command does not act on the `core/project` property. Replace them with your values.
+- Corrected from the official docs (update example): the `gcloud beyondcorp security-gateways applications update` example names no field to change; the example here adds `--display-name=DISPLAY_NAME`, the first update flag in the SYNOPSIS that takes a single value, and its description says which field it changes. Use the update flags on this page for other fields.
+- Corrected from the official docs (example description): the description of the `gcloud beyondcorp security-gateways applications update` example in `gcloud help` ("To update the application, run:") does not match the arguments that the example now passes; this page writes "To update the display name of the application, run:" (Adapted).
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/beyondcorp/security-gateways/applications (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

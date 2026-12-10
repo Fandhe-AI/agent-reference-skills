@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud storage mv
 
+Adapted (not in the official docs): in this help text, the `mv` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud storage mv - moves or renames objects
@@ -83,24 +85,28 @@ DESCRIPTION
 EXAMPLES
     To move all objects from a bucket to a local directory you could use:
 
-        $ gcloud storage mv gs://my_bucket/* dir
+        $ gcloud storage mv gs://my_bucket/* dir \
+            --project=PROJECT_ID
 
     Similarly, to move all objects from a local directory to a bucket you could
     use:
 
-        $ gcloud storage mv ./dir gs://my_bucket
+        $ gcloud storage mv ./dir gs://my_bucket \
+            --project=PROJECT_ID
 
     The following command renames all objects under gs://my_bucket/oldprefix to
     be under gs://my_bucket/newprefix, otherwise preserving the naming
     structure:
 
-        $ gcloud storage mv gs://my_bucket/oldprefix gs://my_bucket/newprefix
+        $ gcloud storage mv gs://my_bucket/oldprefix gs://my_bucket/newprefix \
+            --project=PROJECT_ID
 
     The following command would clear all custom contexts from the destination
     object while moving the object to the destination bucket.
 
         $ gcloud storage mv gs://my-bucket/object \
-            gs://destination-bucket/object --clear-custom-contexts
+            gs://destination-bucket/object --clear-custom-contexts \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      [SOURCE ...]
@@ -502,10 +508,62 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud storage mv` | `[SOURCE ...]` | POSITIONAL ARGUMENTS | The source path(s) to copy. |
+| `gcloud storage mv` | `DESTINATION` | POSITIONAL ARGUMENTS | The destination path. |
+| `gcloud storage mv` | `--additional-headers=HEADER=VALUE` | FLAGS | Includes arbitrary headers in storage API calls. |
+| `gcloud storage mv` | `--all-versions, -A` | FLAGS | Copy all source versions from a source bucket or folder. |
+| `gcloud storage mv` | `--no-clobber, -n` | FLAGS | Do not overwrite existing files or objects at the destination. |
+| `gcloud storage mv` | `--content-md5=MD5_DIGEST` | FLAGS | Manually specified MD5 hash digest for the contents of an uploaded file. |
+| `gcloud storage mv` | `--continue-on-error, -c` | FLAGS | If any operations are unsuccessful, the command will exit with a non-zero exit status after completing the remaining operations. |
+| `gcloud storage mv` | `--daisy-chain, -D` | FLAGS | Copy in "daisy chain" mode, which means copying an object by first downloading it to the machine where the command is run, then uploading it to the destination bucket. |
+| `gcloud storage mv` | `--do-not-decompress` | FLAGS | Do not automatically decompress downloaded gzip files. |
+| `gcloud storage mv` | `--include-managed-folders` | FLAGS | Includes managed folders in command operations. |
+| `gcloud storage mv` | `--manifest-path=MANIFEST_PATH, -L MANIFEST_PATH` | FLAGS | Outputs a manifest log file with detailed information about each item that was copied. |
+| `gcloud storage mv` | `--preserve-posix, -P` | FLAGS | Causes POSIX attributes to be preserved when objects are copied. |
+| `gcloud storage mv` | `--print-created-message, -v` | FLAGS | Prints the version-specific URL for each copied object. |
+| `gcloud storage mv` | `--read-paths-from-stdin, -I` | FLAGS | Read the list of resources to copy from stdin. |
+| `gcloud storage mv` | `--skip-unsupported, -U` | FLAGS | Skip objects with unsupported object types. |
+| `gcloud storage mv` | `--storage-class=STORAGE_CLASS, -s STORAGE_CLASS` | FLAGS | Specify the storage class of the destination object. |
+| `gcloud storage mv` | `--canned-acl=PREDEFINED_ACL, --predefined-acl=PREDEFINED_ACL, -a PREDEFINED_ACL` | FLAGS | Applies predefined, or "canned," ACLs to a resource. |
+| `gcloud storage mv` | `--[no-]preserve-acl, -p` | FLAGS | Preserves ACLs when copying in the cloud. |
+| `gcloud storage mv` | `--gzip-in-flight=[FILE_EXTENSIONS,...], -j [FILE_EXTENSIONS,...]` | FLAGS | Applies gzip transport encoding to any file upload whose extension matches the input extension list. |
+| `gcloud storage mv` | `--gzip-in-flight-all, -J` | FLAGS | Applies gzip transport encoding to file uploads. |
+| `gcloud storage mv` | `--gzip-local=[FILE_EXTENSIONS,...], -z [FILE_EXTENSIONS,...]` | FLAGS | Applies gzip content encoding to any file upload whose extension matches the input extension list. |
+| `gcloud storage mv` | `--gzip-local-all, -Z` | FLAGS | Applies gzip content encoding to file uploads. |
+| `gcloud storage mv` | `--ignore-symlinks` | FLAGS | Ignore file symlinks instead of copying what they point to. |
+| `gcloud storage mv` | `--preserve-symlinks` | FLAGS | Preserve symlinks instead of copying what they point to. |
+| `gcloud storage mv` | `--decryption-keys=[DECRYPTION_KEY,...]` | ENCRYPTION FLAGS | A comma-separated list of customer-supplied encryption keys (RFC 4648 section 4 base64-encoded AES256 strings) that will be used to decrypt Cloud Storage objects. |
+| `gcloud storage mv` | `--encryption-key=ENCRYPTION_KEY` | ENCRYPTION FLAGS | The encryption key to use for encrypting target objects. |
+| `gcloud storage mv` | `--cache-control=CACHE_CONTROL` | OBJECT METADATA FLAGS | How caches should handle requests and responses. |
+| `gcloud storage mv` | `--content-disposition=CONTENT_DISPOSITION` | OBJECT METADATA FLAGS | How content should be displayed. |
+| `gcloud storage mv` | `--content-encoding=CONTENT_ENCODING` | OBJECT METADATA FLAGS | How content is encoded (e.g. gzip). |
+| `gcloud storage mv` | `--content-language=CONTENT_LANGUAGE` | OBJECT METADATA FLAGS | Content's language (e.g. en signifies "English"). |
+| `gcloud storage mv` | `--content-type=CONTENT_TYPE` | OBJECT METADATA FLAGS | Type of data contained in the object (e.g. text/html). |
+| `gcloud storage mv` | `--custom-time=CUSTOM_TIME` | OBJECT METADATA FLAGS | Custom time for Cloud Storage objects in RFC 3339 format. |
+| `gcloud storage mv` | `--clear-custom-contexts` | OBJECT METADATA FLAGS | Clears all custom contexts on objects. |
+| `gcloud storage mv` | `--custom-contexts=[CUSTOM_CONTEXTS_KEYS_AND_VALUES,...]` | OBJECT METADATA FLAGS | Sets custom contexts on objects. |
+| `gcloud storage mv` | `--custom-contexts-file=CUSTOM_CONTEXTS_FILE` | OBJECT METADATA FLAGS | Path to a local JSON or YAML file containing custom contexts one wants to set on an object. |
+| `gcloud storage mv` | `--remove-custom-contexts=[CUSTOM_CONTEXTS_KEYS,...]` | OBJECT METADATA FLAGS | Removes the custom contexts on the object, if an entry is not found, it would be ignored. |
+| `gcloud storage mv` | `--update-custom-contexts=[CUSTOM_CONTEXTS_KEYS_AND_VALUES,...]` | OBJECT METADATA FLAGS | Updates the custom contexts on the object, if an entry is found, it would be overwritten, otherwise the entry would be added. |
+| `gcloud storage mv` | `--clear-custom-metadata` | OBJECT METADATA FLAGS | Clears all custom metadata on objects. |
+| `gcloud storage mv` | `--custom-metadata=[CUSTOM_METADATA_KEYS_AND_VALUES,...]` | OBJECT METADATA FLAGS | Sets custom metadata on objects. |
+| `gcloud storage mv` | `--remove-custom-metadata=[METADATA_KEYS,...]` | OBJECT METADATA FLAGS | Removes individual custom metadata keys from objects. |
+| `gcloud storage mv` | `--update-custom-metadata=[CUSTOM_METADATA_KEYS_AND_VALUES,...]` | OBJECT METADATA FLAGS | Adds or sets individual custom metadata key value pairs on objects. |
+| `gcloud storage mv` | `--if-generation-match=GENERATION` | PRECONDITION FLAGS | Execute only if the generation matches the generation of the requested object. |
+| `gcloud storage mv` | `--if-metageneration-match=METAGENERATION` | PRECONDITION FLAGS | Execute only if the metageneration matches the metageneration of the requested object. |
+| `gcloud storage mv` | `--retain-until=DATETIME` | RETENTION FLAGS | Ensures the destination object is retained until the specified time in RFC 3339 format. |
+| `gcloud storage mv` | `--retention-mode=RETENTION_MODE` | RETENTION FLAGS | Sets the destination object retention mode to either "Locked" or "Unlocked". |
+
 ## Notes
 
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `mv` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could run against the `core/project` property or a project you did not intend; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. A `gs://` URL names a bucket globally, so `--project` does not change which bucket or object a URL targets: before a change, confirm that the bucket belongs to the project you expect (for example with `gcloud storage buckets describe gs://BUCKET_NAME --format="value(project_number)"`) and check the URL itself.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/storage/mv (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
