@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/managed-agents/scheduled-deployments / last verified: 2026-10-17 -->
+<!-- source: https://platform.claude.com/docs/en/managed-agents/scheduled-deployments / last verified: 2026-12-10 -->
 
 # Scheduled deployments
 
@@ -94,6 +94,8 @@ Each lifecycle change emits a webhook event (see webhooks.md, Deployment / Deplo
 ## Notes
 
 - All Managed Agents API requests require the `managed-agents-2026-04-01` beta header.
+
+- Async tools: set `async_tools` to `{"type": "enabled"}` (or `{"type": "disabled"}`; `null` returns 400) when you create or update a deployment to run its sessions with them (see `../sessions/async-tools.md`). Each session copies the value when it starts, so a change applies from the next run; they can add runtime and token costs. The API checks the agent's models when you turn them on and when you change the agent while on (400 if unsupported). If a run's session can't use them, the run fails with `session_creation_rejected_error` and the deployment does not pause; update the deployment to turn them off if runs keep failing.
 
 ## Related
 

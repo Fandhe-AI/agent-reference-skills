@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/api/beta/sessions/create, /list, /retrieve, /update, /delete, /archive, /events/list, /events/send, /events/stream, /resources/add, /resources/list, /resources/retrieve, /resources/update, /resources/delete, /threads/list, /threads/retrieve, /threads/archive, /threads/events/list, /threads/events/stream / last verified: 2026-10-17 -->
+<!-- source: https://platform.claude.com/docs/en/api/beta/sessions/create, /list, /retrieve, /update, /delete, /archive, /events/list, /events/send, /events/stream, /resources/add, /resources/list, /resources/retrieve, /resources/update, /resources/delete, /threads/list, /threads/retrieve, /threads/archive, /threads/events/list, /threads/events/stream / last verified: 2026-12-10 -->
 
 # Sessions API
 
@@ -54,6 +54,7 @@ curl https://api.anthropic.com/v1/sessions \
 | `resources` | array of `GitHubRepositoryResourceParams` \| `FileResourceParams` \| `MemoryStoreResourceParam` | Resources to mount (see Resources below) |
 | `title` | optional string | Human-readable title |
 | `vault_ids` | optional array of string | Vault IDs for stored credentials |
+| `async_tools` | optional `{type:"enabled"}` \| `{type:"disabled"}` | Whether the agent keeps working and answers messages while its tool calls run. Defaults to disabled; session creation fails with `enabled` if the model does not support async tools. Returned on the session object. See `../sessions/async-tools.md`. |
 | `budget` | optional `BetaManagedAgentsBudgetLimit` = `{type:"limit", max_list_cost:{amount, currency}}` | Enforced spend ceiling; omit for an uncapped session. `amount` is a minor-units integer decimal string (`"2500"` = $25.00); `currency` is an uppercase ISO-4217 code (`USD` is the only one currently supported). Priced at list price regardless of negotiated discounts. Every model the session can run (the agent's and each callable agent's) must have a public list price, or the request is rejected with reason `model_not_budgetable`. |
 
 ### Agent model config (nested under `agent`)
@@ -62,7 +63,7 @@ curl https://api.anthropic.com/v1/sessions \
 |------|------|-------------|
 | `model.id` | `BetaManagedAgentsModel` (e.g. `claude-sonnet-5`, `claude-opus-5`, `claude-sonnet-4-6`, ...) or string | Model powering the agent |
 | `model.effort` | `"low"\|"medium"\|"high"\|"xhigh"\|"max"` or `{type: <level>}` | Reasoning depth vs latency tradeoff; invalid combos rejected at create |
-| `model.speed` | `"standard"\|"fast"` | `fast` = faster output tokens at premium price; not all models support it |
+| `model.speed` | `"standard"\|"fast"` | `fast` = faster output tokens at premium price; not all models support it. Fast mode on Claude Opus 4.8 was removed on 2026-11-30 (see `../getting-started/migration.md`) |
 | `tools[].type` | `"agent_toolset_20260401"` \| `"mcp_toolset"` \| `"custom"` | Built-in toolset, MCP-server toolset, or client-executed custom tool |
 | `model.inference_geo` | string | Geographic region for model inference |
 | `tools[].configs[].permission_policy` | `{type:"always_allow"}` \| `{type:"always_ask"}` \| `{type:"auto"}` | Per-tool execution approval policy |
@@ -87,7 +88,7 @@ curl https://api.anthropic.com/v1/sessions \
 | `agent` | `SessionAgent` | Snapshot of the resolved agent at creation time (includes `multiagent.agents[]` roster when applicable) |
 | `status` | `"rescheduling"\|"running"\|"idle"\|"terminated"` | |
 | `stats` | `{active_seconds, duration_seconds}` | |
-| `usage` | `{input_tokens, output_tokens, cache_read_input_tokens, cache_creation:{ephemeral_1h_input_tokens, ephemeral_5m_input_tokens}}` | Cumulative across turns |
+| `usage` | `{input_tokens, output_tokens, cache_read_input_tokens, cache_creation:{ephemeral_1h_input_tokens, ephemeral_5m_input_tokens}, server_tool_use?: {web_search_requests?, web_fetch_requests?}}` | Cumulative across turns; `server_tool_use` counts server-executed web search / fetch requests |
 | `resources` | array of `GitHubRepositoryResource` \| `FileResource` \| `MemoryStoreResource` | |
 | `budget` | `BetaManagedAgentsBudgetLimit \| null` | The session's enforced spend ceiling, or null when no budget is set |
 | `outcome_evaluations` | array of `{outcome_id, description, iteration, result, explanation, completed_at}` | One per `user.define_outcome` sent |
