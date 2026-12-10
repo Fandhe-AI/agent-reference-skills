@@ -26,7 +26,13 @@ yarn dev
 bun run dev
 ```
 
-ポートのデフォルト値はランタイムにより異なる（Cloudflare Workers: 8787 / Node.js: 3000 / Vite: 5173）。
+ポートのデフォルト値はランタイムにより異なる（Cloudflare Workers の Vite スターター: 5173 / Wrangler 利用時の `wrangler dev`: 8787 / Node.js: 3000 / Vite: 5173）。
+
+サーバーを起動せずにリクエストを送る場合は Hono CLI を使う。
+
+```sh
+npx hono request /
+```
 
 ## Bun のホットリロード起動
 

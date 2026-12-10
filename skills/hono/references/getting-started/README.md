@@ -8,9 +8,9 @@
 | Basic | Core concepts for building Hono applications. The same application code works across all supported runtimes; only the entry point and serve call differ. | [basic.md](./basic.md) |
 | Bun | Run Hono natively on Bun. No adapter is required; export the app with an optional `port` field. | [bun.md](./bun.md) |
 | Tencent CloudBase | Deploy Hono to Tencent CloudBase HTTP Cloud Functions, which run a plain Node.js process listening on port `9000` and started through `scf_bootstrap`. `@hono/node-server` works as-is; no extra Hono adapter is required. | [cloudbase.md](./cloudbase.md) |
-| Cloudflare Pages | Deploy Hono to Cloudflare Pages with Vite and JSX support. Supports bindings (KV, R2, etc.) via `wrangler.toml`. | [cloudflare-pages.md](./cloudflare-pages.md) |
-| Cloudflare Workers + Vite | Build full-stack Hono applications on Cloudflare Workers using Vite for both server-side rendering (via Hono's JSX renderer) and client-side bundling. | [cloudflare-workers-vite.md](./cloudflare-workers-vite.md) |
-| Cloudflare Workers | Deploy Hono to Cloudflare Workers. The app is the default export; the Worker runtime calls `app.fetch` automatically. | [cloudflare-workers.md](./cloudflare-workers.md) |
+| Cloudflare Pages | Hono v4 only: Cloudflare Pages with Vite and JSX support. The `hono/cloudflare-pages` adapter is removed in v5. | [cloudflare-pages.md](./cloudflare-pages.md) |
+| Cloudflare Workers + Vite | Moved: the `cloudflare-workers` create-hono template uses Vite now; points to the Cloudflare Workers page. | [cloudflare-workers-vite.md](./cloudflare-workers-vite.md) |
+| Cloudflare Workers | Deploy Hono to Cloudflare Workers with the Vite + `cf` CLI starter (or Wrangler). The app is the default export; the Worker runtime calls `app.fetch` automatically. | [cloudflare-workers.md](./cloudflare-workers.md) |
 | Deno | Run Hono on Deno or deploy to Deno Deploy. Uses `Deno.serve()` as the entry point. | [deno.md](./deno.md) |
 | Fastly Compute | Deploy Hono to Fastly Compute using `@fastly/hono-fastly-compute`. | [fastly.md](./fastly.md) |
 | Google Cloud Run | Deploy a Hono app as a containerized service on Google Cloud Run. Any runtime (Node.js, Bun, Deno) is supported via Dockerfile. | [google-cloud-run.md](./google-cloud-run.md) |

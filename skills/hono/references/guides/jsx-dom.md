@@ -121,9 +121,12 @@ const [transitionNameClass] = useState(() =>
 
 ## Notes
 
+- v5: for new code use [Signals](./jsx-signal.md) where you can; no new features are added to the hooks, and hooks that a signal can replace, such as `useState()`, may be deprecated in the future (https://github.com/honojs/hono/issues/5706).
 - The hook API is compatible with React's — same names and semantics.
 - Use `hono/jsx/dom` as `jsxImportSource` (not `hono/jsx`) for the smaller client runtime.
+- Source: https://hono.dev/docs/guides/jsx-dom (honojs/website@b82c004, retrieved 2026-12-10)
 
 ## Related
 
 - [jsx.md](./jsx.md)
+- [jsx-signal.md](./jsx-signal.md)

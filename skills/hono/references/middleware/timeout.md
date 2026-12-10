@@ -41,4 +41,4 @@ timeout(
 )
 ```
 
-- Source: https://hono.dev/docs/middleware/builtin/timeout (honojs/website@20aab4e0, retrieved 2026-11-14)
+- Source: https://hono.dev/docs/middleware/builtin/timeout (honojs/website@b82c004, retrieved 2026-12-10)
