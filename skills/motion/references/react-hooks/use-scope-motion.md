@@ -54,7 +54,7 @@ const onClick = () => {
 - By default setup runs once, on mount; a new setup function on each render doesn't re-run it. `ref`, `transition` and `matchMedia` are read only when the scope is created, so if the `ref` element mounts later (for example after a conditional render), add a `deps` entry that changes when it mounts.
 - If `ref` isn't attached to an element, selectors resolve in the whole document.
 - Differs from `useAnimate`: `useAnimate` scopes only `animate`; `useScopeMotion` also collects `inView`, `hover`, `press`, `drag`, `scroll`, `resize` and `delay`.
-- Added in motion 14.5.0. Motion for Vue (motion-v 2.9.0) has `useScopeMotion(domRef, setup, options?)` with reactive options; the motion.dev docs have no Vue page for it (CHANGELOG: https://github.com/motiondivision/motion/blob/v14.14.0/CHANGELOG.md, release notes: https://github.com/motiondivision/motion-vue/releases/tag/v2.9.0).
+- Added in motion 14.5.0. Motion for Vue (motion-v 2.9.0) has `useScopeMotion(domRef, setup, options?)` with reactive options; the motion.dev docs have no Vue page for it (CHANGELOG: https://github.com/motiondivision/motion/blob/v15.0.2/CHANGELOG.md, release notes: https://github.com/motiondivision/motion-vue/releases/tag/v2.9.0).
 - Source: https://motion.dev/docs/react-use-scope-motion (fetched 2026-11-14).
 
 ## Related

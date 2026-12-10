@@ -97,7 +97,7 @@ press(plusButton, () => {
 - Keyboard accessible by default (Enter key support). With keyboard accessibility, `info.success` is `false` if the element is blurred while Enter is held.
 - With `count`, the start callback fires on the first press so a press style can show at once; the gesture only succeeds after the last press. If the next press comes too late or too far away, it is cancelled and `success` is `false`.
 - With `hold`, releasing early or moving the pointer more than a few pixels cancels the gesture, so scrolling on a touch device doesn't trigger a long press. `press` also stops the context menu that touch devices open on a long press.
-- `count`, `hold` and `repeat` were added in motion 14.10.0 (motion-v 2.12.0 for Vue; CHANGELOG: https://github.com/motiondivision/motion/blob/v14.14.0/CHANGELOG.md).
+- `count`, `hold` and `repeat` were added in motion 14.10.0 (motion-v 2.12.0 for Vue; CHANGELOG: https://github.com/motiondivision/motion/blob/v15.0.2/CHANGELOG.md).
 - Source: https://motion.dev/docs/press (fetched 2026-11-14).
 
 ## Related
