@@ -130,9 +130,9 @@ diffuse_dir   = rl.outputs["Diffuse Direct"]   # 5.0+ name; 'DiffDir' before 5.0
 aov_socket    = rl.outputs["MyColor"]   # custom AOV
 ```
 
-## Render pass names (RE_PASSNAME_*, DNA_scene_enums.h v5.2.2)
+## Render pass names (RE_PASSNAME_*, DNA_scene_enums.h v5.2.5)
 
-These are the internal render pass names from the `RE_PASSNAME_*` defines in `DNA_scene_enums.h` (v5.2.2). They are not a definition of Render Layers node socket names. Except for the Combined and Cryptomatte rows below, the Render Layers socket name matches the pass name.
+These are the internal render pass names from the `RE_PASSNAME_*` defines in `DNA_scene_enums.h` (v5.2.5; identical to v5.2.2). They are not a definition of Render Layers node socket names. Except for the Combined and Cryptomatte rows below, the Render Layers socket name matches the pass name.
 
 | Pass | Pass name / Render Layers socket |
 |------|-------------|

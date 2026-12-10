@@ -18,8 +18,8 @@ blender --background --python-expr "import sys; print(sys.version)"
 # PyPI から最新版をインストール（Python バージョンの一致が必要）
 pip install bpy
 
-# バージョンを指定してインストール（5.2.2 は requires_python ==3.13.*、cp313 wheel のみ）
-pip install bpy==5.2.2
+# バージョンを指定してインストール（5.2.5 は requires_python ==3.13.*、cp313 wheel のみ）
+pip install bpy==5.2.5
 
 # Blender 公式 PyPI インデックスからアーカイブ版をインストール（レガシー例）
 pip install bpy==3.6.0 --extra-index-url https://download.blender.org/pypi/
