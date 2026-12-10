@@ -49,6 +49,8 @@ AndroidView(
 - `CameraXViewfinder` is provided by the `androidx.camera:camera-compose` artifact and is the recommended Compose-native path (no `AndroidView` interop layer). It takes a `SurfaceRequest` directly and has no `CameraController`-driven overload; collect the `SurfaceRequest` from `Preview.setSurfaceProvider { request -> ... }` (e.g. into a `State` via `produceState`) and pass it as `surfaceRequest`.
 - The `AndroidView` approach wraps the View-based `PreviewView` and is useful when a `CameraController` or manual `Preview.setSurfaceProvider` binding is already in place; `PreviewView.ImplementationMode` and `PreviewView.ScaleType` only apply to that path, not to `CameraXViewfinder`.
 - Artifact: `androidx.camera:camera-compose` (for `CameraXViewfinder`) or `androidx.camera:camera-view` (for `PreviewView`).
+- CameraX 1.7.0: `CameraXViewfinder` in `camera-compose` takes callbacks such as `onScreenFlashReady` and `onStreamStateChanged` (checked in camera-compose-1.7.0-sources.jar); per the release notes it also adds built-in pinch-to-zoom and tap-to-focus parameters, `onZoomRatioChanged`, `onTapToFocus` and `onRelease`, and the public `Preview.STREAM_STATE_IDLE` / `STREAM_STATE_STREAMING` constants (parameter names beyond the two verified ones follow the release notes only).
+- Source: https://developer.android.com/jetpack/androidx/releases/camera (CameraX 1.7.0 release notes, 2026-11-18; retrieved 2026-12-10)
 
 ## Related
 

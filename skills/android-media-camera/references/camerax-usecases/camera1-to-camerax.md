@@ -67,6 +67,7 @@ var camera = cameraProvider.bindToLifecycle(
 
 - Camera1 (`Camera`) has been deprecated since Android 5.0 (API level 21). Android offers CameraX (Jetpack) and Camera2 (low-level framework API); the guide recommends CameraX for most cases.
 - CameraX supports Android 5.0 (API level 21) and higher (the page states over 98% of existing devices) and is tested on over 150 physical devices in the CameraX Test Lab.
+- Source inconsistency: this page states API 21, while the CameraX architecture page (retrieved 2026-12-10) states Android 7.0 (API level 24) and higher; the `camera-core` 1.7.0 AAR manifest declares `minSdkVersion="24"` (measured). Check the minSdk of the version you pin.
 - CameraX has four use cases: `Preview`, `ImageCapture`, `VideoCapture`, `ImageAnalysis`. A shared `ViewPort` ensures all active use cases see the same pixels. Lifecycle, rotation, and scaling are handled automatically.
 - `PreviewView` has `TextureView` and `SurfaceView` implementations; `PreviewView.ImplementationMode.COMPATIBLE` uses `TextureView`, `PERFORMANCE` uses `SurfaceView` (when possible).
 - CameraX drives the camera stack on an `Executor` (default internal one, or set your own) and calls blocking platform APIs only from background threads. A camera limiter (e.g. `DEFAULT_BACK_CAMERA`) lets CameraX skip initializing unneeded cameras to cut setup latency on low-end devices.

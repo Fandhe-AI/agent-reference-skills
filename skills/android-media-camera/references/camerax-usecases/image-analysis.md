@@ -55,6 +55,8 @@ fun interface Analyzer {
 - `imageProxy.close()` must always be called or the pipeline stalls / frames are dropped; do not call `Image.close()` directly on the wrapped `Media.Image`.
 - For ML Kit integration, see MlKitAnalyzer.
 - Artifact: `androidx.camera:camera-core`.
+- CameraX 1.7.0: `ImageAnalysis.OUTPUT_IMAGE_FORMAT_PRIVATE` (value 4) and `ImageProxy.getHardwareBuffer()` are public for GPU-based, zero-copy analysis pipelines (checked in camera-core-1.7.0-sources.jar); the release notes also add `ImageAnalysis.getImageAnalysisCapabilities(CameraInfo).isOutputFormatSupported(int)`.
+- Source: https://developer.android.com/jetpack/androidx/releases/camera (CameraX 1.7.0 release notes, 2026-11-18; retrieved 2026-12-10)
 
 ## Related
 

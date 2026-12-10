@@ -16,13 +16,13 @@ Android の Media3 (再生・セッション) と CameraX (撮影) の公式ド�
 
 ## 対象バージョン
 
-取得日 2026-11-14。出典は developer.android.com のガイドページと androidx リリースノート。
+取得日 2026-11-14（CameraX 1.7.0 / MediaRouter 1.9.0 の追従分は 2026-12-10）。出典は developer.android.com のガイドページと androidx リリースノート。
 
-- Media3: 1.11.1（stable）。1.12.0-beta01 は pre-release のため本文未追従（`C.DEFAULT_BUFFER_SEGMENT_SIZE` 変更・`Timeline.getPeriodPosition` 削除等）
-- CameraX: 公式ガイドの記載どおり 1.7.0-rc02（stable は 1.6.2）
-- MediaRouter: 版数は各ページ未記載（stable 1.8.1、1.9.0-rc01 は未追従）
-- `developer.android.com/reference/**` は取得不可のため、シグネチャはガイドページとリリースノートに基づく
-- 追跡トリガー: Media3 1.12.0 stable、CameraX 1.7.0 stable、MediaRouter 1.9.0 stable の公開時に `/update-skill android-media-camera check`
+- Media3: 1.11.1（stable、Google Maven 実測 2026-12-10）。1.12.0-rc01 は pre-release のため本文未追従（`C.DEFAULT_BUFFER_SEGMENT_SIZE` 変更・`Timeline.getPeriodPosition` 削除等）
+- CameraX: 1.7.0（stable、2026-11-18）。`camerax-architecture.md` は公式ガイドの記載に追従（minSdk 24・Java 11 target）。Camera2 Interop V2 の stable 化は `camera2-interop.md` の Notes。他ページの本文は 2026-11-14 取得のままで、1.7.0 の追加分は該当ページの Notes のみ（未追従: Kotlin DSL ビルダー、`camera-common`、ImageAnalysis の capabilities 等の詳細）。`camera-state.md` / `camera1-to-camerax.md` の API 21 の記述は公式原文のまま（minSdk 24 との食い違いは Notes に記載）
+- MediaRouter: 1.9.0（stable、2026-11-18）。追加分は `media-router.md` の Notes のみ。他ページの版数は未記載
+- `developer.android.com/reference/**` は取得不可のため、シグネチャはガイドページ・リリースノートと Google Maven の sources.jar に基づく
+- 追跡トリガー: Media3 1.12.0 stable、CameraX 1.7.x 以降の stable、MediaRouter 1.9.x 以降の stable の公開時に `/update-skill android-media-camera check`
 
 ## ディレクトリ構成
 
