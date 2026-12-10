@@ -10,16 +10,16 @@ Command-line tool to create and set up a new Expo and React Native project, with
 
 ```sh
 # npm
-npx create-expo-app@latest --template default@sdk-58
+npx create-expo-app@latest
 
 # yarn
-yarn create expo-app --template default@sdk-58
+yarn create expo-app
 
 # pnpm
-pnpm create expo-app --template default@sdk-58
+pnpm create expo-app
 
 # bun
-bun create expo --template default@sdk-58
+bun create expo
 ```
 
 ## Options / Props
@@ -46,17 +46,17 @@ Templates:
 
 ## Notes
 
-- During the SDK 58 transition period, `create-expo-app@latest` without `--template` creates an SDK 57 project. For Expo Go on a physical device use an SDK 57 project; otherwise use `--template default@sdk-58`.
+- `create-expo-app@latest` without `--template` creates a project from the latest SDK template (SDK 58 while `expo` latest is 58.x; verified: npm `expo-template-default` dist-tag `latest` = `sdk-58` = 58.0.38 on 2026-12-10). The earlier SDK 58 transition note (default was SDK 57; pass `--template default@sdk-58`) no longer applies. To create a project for another SDK, pass `--template default@sdk-<N>`.
 - The app name entered at the prompt is also used as the app config `name`.
 - Package managers: npm (Expo Build default if **package-lock.json**), Yarn 1 (**yarn.lock**), Yarn 2+ (uses `nodeLinker: node-modules` in **.yarnrc.yml**; on Expo Build set `corepack: true` in the build profile of **eas.json** and pin `packageManager` in **package.json**), pnpm (`nodeLinker: hoisted` by default in **pnpm-workspace.yaml**; SDK 54 and later support isolated installations, so the setting can be deleted), Bun (see the Using Bun guide).
 - Migrating between package managers requires manually carrying out the extra configuration, including for Expo Services.
 - Distinct from React itself and from React Native core components (View, Text, FlatList); see the react / react-native skills for those.
-- Source pinned by fetch date 2026-10-17 (modificationDate: October 16, 2026); `create-expo-app` 5.0.0.
+- Source pinned by fetch date 2026-12-10 (modificationDate: November 17, 2026); `create-expo-app` 5.0.0.
 
 ```yaml
 nodeLinker: node-modules
 ```
-- Source: https://docs.expo.dev/more/create-expo/ (docs/pages/more/create-expo.mdx at tag expo@58.0.25); the docs now say "Expo Build" / "Expo Services" (formerly "EAS"). The `--template default@sdk-58` commands and the SDK 58 transition note are unchanged.
+- Source: https://docs.expo.dev/more/create-expo/ (docs/pages/more/create-expo.mdx at main commit baaa7e6 (retrieved 2026-12-10)); the docs now say "Expo Build" / "Expo Services" (formerly "EAS"). The `--template default@sdk-58` flag and the SDK 58 transition note were removed from the official commands.
 
 ## Related
 

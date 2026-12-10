@@ -66,10 +66,11 @@ Via a library's config plugin:
 </manifest>
 ```
 
-- iOS: most packages provide boilerplate reasons via config plugins; tailor them to your use case for App Store acceptance. **Info.plist** changes cannot be updated over-the-air; they are deployed only with a new native binary (e.g. `eas build`). Existing React Native app: edit **Info.plist** directly (Xcode recommended).
+- iOS: most packages provide boilerplate reasons via config plugins; tailor them to your use case for App Store acceptance. **Info.plist** changes cannot be updated over-the-air; they are deployed only with a new native binary (e.g. `eas build`). Existing React Native app: edit **Info.plist** directly (Xcode recommended). To show a permission message in the user's language, add the matching usage description key, such as `NSCameraUsageDescription`, to the `ios` object in each locale file (see "Translating app metadata" in the official Localization guide, https://docs.expo.dev/guides/localization/#translating-app-metadata; not included in this skill).
 - Web: permissions such as Camera and Location can only be requested from a secure context (`https://` or `http://localhost`).
 - Resetting permissions: OS-level restriction prevents asking for the same permission more than once; uninstall and reinstall the native app to test flows. In Expo Go, delete and reinstall by running `npx expo start` and pressing I or A in the terminal UI.
-- Source modificationDate: July 28, 2026 (unversioned guide, fetched 2026-10-17).
+- Source modificationDate: November 13, 2026 (fetched 2026-12-10).
+- Source: https://docs.expo.dev/guides/permissions/ (docs/pages/guides/permissions.mdx at main commit baaa7e6 (retrieved 2026-12-10)).
 
 ## Related
 

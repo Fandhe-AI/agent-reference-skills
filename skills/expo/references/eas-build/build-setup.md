@@ -30,7 +30,7 @@ eas build --platform all
 Create a sample project:
 
 ```sh
-npx create-expo-app@latest my-app --template default@sdk-58
+npx create-expo-app@latest my-app
 ```
 
 ## Notes
@@ -42,7 +42,7 @@ npx create-expo-app@latest my-app --template default@sdk-58
 - `eas build` waits for completion by default (interruptible); list builds with `eas build:list`.
 - Additional configuration: environment variables, monorepos (build-with-monorepos.md), private npm packages, specific tool versions (build-eas-json.md).
 - Install directly to an Android device/iOS Simulator only if built for that purpose; store builds go through the stores (TestFlight etc.). Submit with Expo Submit.
-- Source: https://docs.expo.dev/build/setup/ (docs/pages/build/setup.mdx at tag expo@58.0.25).
+- Source: https://docs.expo.dev/build/setup/ (docs/pages/build/setup.mdx at main commit baaa7e6 (retrieved 2026-12-10)).
 
 ## Related
 

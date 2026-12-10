@@ -21,8 +21,8 @@ Most installation and configuration steps are identical whether or not you use E
 ## Notes
 
 - All main features are designed to be agnostic of the build pipeline.
-- Downsides: Expo Build helps with bookkeeping for the runtime version and channel. Builds that use the same channel and runtime version are grouped into a **Deployments** section on expo.dev; these bookkeeping and insights features are unavailable without other Expo Services.
-- Source: https://docs.expo.dev/eas-update/standalone-service/ (docs/pages/eas-update/standalone-service.mdx at tag expo@58.0.25).
+- Downsides: Expo Build helps with bookkeeping for the runtime version and channel. Builds that use the same channel and runtime version are grouped into deployments in the **Native deployments** table on the page of each runtime version in the Expo dashboard (open a runtime version from the **Runtimes** page); these bookkeeping and insights features are unavailable without other Expo Services.
+- Source: https://docs.expo.dev/eas-update/standalone-service/ (docs/pages/eas-update/standalone-service.mdx at main commit baaa7e6 (retrieved 2026-12-10)).
 
 ## Related
 

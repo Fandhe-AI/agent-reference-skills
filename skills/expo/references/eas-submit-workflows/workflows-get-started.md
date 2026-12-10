@@ -9,7 +9,7 @@ Create your first workflow with Expo Workflows: development builds for Android e
 ## Signature / Usage
 
 ```sh
-npx create-expo-app@latest --template default@sdk-58
+npx create-expo-app@latest
 npm install -g eas-cli
 
 # Generate a workflow that creates development builds for Android and iOS (.eas/workflows/build.yml)
@@ -83,12 +83,12 @@ jobs:
 - Prerequisites: an Expo account, a project, and EAS CLI. Follow the `[Action requested]` prompts when `eas workflow:create` shows them; it writes the workflow file and sets up the project for building with Expo Build.
 - `eas workflow:create --template deploy` configures Expo Build and Expo Update, sets app identifiers, and writes `.eas/workflows/deploy.yml`. When run, it fingerprints the project, then builds and submits a production build when there are native changes, or publishes an over-the-air update when a matching build already exists.
 - Production builds need signing credentials: `eas credentials:configure-build -p android -e production` and `eas credentials:configure-build -p ios -e production`.
-- Link GitHub in the project's GitHub settings (install the GitHub app, select the matching repository). App Store Connect triggers require connecting the App Store Connect app under Project settings > General > Connections. The Slack example reads `SLACK_WEBHOOK_URL` from the `production` Expo Services environment.
+- Link GitHub in the project's GitHub settings (install the GitHub app, select the matching repository). App Store Connect triggers require connecting the App Store Connect app under Project settings > General > Connections; the connection requires a team App Store Connect API key (an individual key cannot be used; see submit-ios.md, "Choose an API key type"). The Slack example reads `SLACK_WEBHOOK_URL` from the `production` Expo Services environment.
 - If a job fails, the workflow can be re-run from its failed jobs without repeating successful work (see Manage workflow runs).
-- Source: https://docs.expo.dev/eas/workflows/get-started/ (docs/pages/eas/workflows/get-started.mdx at tag expo@58.0.25).
+- Source: https://docs.expo.dev/eas/workflows/get-started/ (docs/pages/eas/workflows/get-started.mdx at main commit baaa7e6 (retrieved 2026-12-10)).
 - Distinct from GitHub Actions: `.eas/workflows/*.yml` is Expo Workflows syntax. See github-docs for GitHub Actions.
 - The Expo Tools VS Code extension provides descriptions and autocompletion for workflow files.
-- Source modificationDate: October 16, 2026 (fetched 2026-10-17).
+- Source modificationDate: November 30, 2026 (fetched 2026-12-10).
 
 ## Related
 

@@ -26,8 +26,8 @@ Other commands:
 ```sh
 eas update --environment production
 
-eas env:exec --environment production 'echo $APP_VARIANT'
-eas env:exec --environment production 'npx sentry-expo-upload-sourcemaps dist'
+eas env:exec production 'echo $APP_VARIANT'
+eas env:exec production 'npx sentry-expo-upload-sourcemaps dist'
 ```
 
 Workflow job environments (build then update with the same environment):
@@ -99,8 +99,8 @@ Exposed to each job; not part of any project environment and not available when 
 - Expo Hosting: only plain text and sensitive variables can be used; secrets cannot be deployed. Client-side `EXPO_PUBLIC_*` values are inlined by `npx expo export`; server-side values (API routes, `+api.ts`) are uploaded with `eas deploy`. Variables loaded with `--environment` take precedence over `.env` / `.env.local`. Deployments are immutable, so re-export and re-deploy after changing a variable.
 - Read variables on later Expo Build jobs with `process.env.VARIABLE_NAME` (Node.js) or `$VARIABLE_NAME` (shell). `set-env` is available in `PATH` on Expo Build workers.
 - Keep the job environment in sync with the build profile to avoid mismatched secrets.
-- Source modificationDate: July 29, 2026 (fetched 2026-10-17).
-- Source: https://docs.expo.dev/eas/environment-variables/usage/ (docs/pages/eas/environment-variables/usage.mdx at tag expo@58.0.25).
+- Source modificationDate: November 24, 2026 (fetched 2026-12-10).
+- Source: https://docs.expo.dev/eas/environment-variables/usage/ (docs/pages/eas/environment-variables/usage.mdx at main commit baaa7e6 (retrieved 2026-12-10)).
 
 ## Related
 

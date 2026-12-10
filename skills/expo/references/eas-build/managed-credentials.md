@@ -23,10 +23,10 @@ eas credentials
 
 - Generating iOS credentials (distribution certificate, provisioning profile, push key) requires signing in with an Apple Developer Program membership.
 - Other credentials, such as the FCM API Key and Apple Push Key, are needed to send push notifications but are not involved in app signing.
-- Team sharing: once the project is configured for collaboration (organization account), teammates with sufficient permissions can run `eas build`. After iOS credentials are generated, collaborators can start iOS builds with only their Expo accounts, without access to the Apple Developer team.
+- Team sharing: once the project is configured for collaboration (organization account), teammates with sufficient permissions can run `eas build`. After iOS credentials are generated, collaborators can start iOS builds with only their Expo accounts, without access to the Apple Developer team. EAS CLI still asks them to log in to an Apple account when they run `eas build`; this login is optional (see the Apple Developer Program roles and permissions guide, "Steps for the team developer", not included in this skill).
 - Security concerns: see the Security guide (not included in this skill) or use local credentials instead.
 - Credentials can be synced to a local machine or existing credentials migrated to be automatically managed (see the Syncing credentials and Existing credentials guides, not included in this skill).
-- Source: https://docs.expo.dev/app-signing/managed-credentials/ (docs/pages/app-signing/managed-credentials.mdx at tag expo@58.0.25).
+- Source: https://docs.expo.dev/app-signing/managed-credentials/ (docs/pages/app-signing/managed-credentials.mdx at main commit baaa7e6 (retrieved 2026-12-10)).
 
 ## Related
 
