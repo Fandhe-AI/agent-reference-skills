@@ -14,7 +14,7 @@ AWS (Amazon Web Services) 全サービスの索引スキル。サービス名・
 
 ## 分割投入中
 
-この版は分割 PR の途中で、`references/services/` には README の順で先頭 88 件（`abuse-signal` 〜 `cloudwatch-logs`）のページだけを収録している。残りの 364 件のページと README の行は後続 PR で追加する。下記「収録状況」の件数は全 452 サービスの値。
+この版は分割 PR の途中で、`references/services/` には README の順で先頭 179 件（`abuse-signal` 〜 `frauddetector`）のページだけを収録している。残りの 273 件のページと README の行は後続 PR で追加する。下記「収録状況」の件数は全 452 サービスの値。
 
 ## 収録状況
 
@@ -61,7 +61,7 @@ skills/aws-services-index/
   references/
     services/
       README.md              # 全サービスの索引表（Name = タイトル (`<モデル id>`)、Description = 概要文）
-      <モデル id>.md         # 1 サービス 1 ページ（現時点 88 ページ、完成時 452 ページ）
+      <モデル id>.md         # 1 サービス 1 ページ（現時点 179 ページ、完成時 452 ページ）
 ```
 
 ## 探索手順
