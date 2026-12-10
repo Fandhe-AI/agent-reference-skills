@@ -63,7 +63,7 @@ Every field accepts optional `instructions` as a string, JSON object, or JSON ar
 ## Notes
 
 - Errors: unsupported field types throw `Experimental_ExtractionUnsupportedFieldTypeError` before provider I/O or, for AI Gateway models, after the gateway rejects the field. Invalid inputs throw `InvalidArgumentError`; malformed answers throw `InvalidResponseDataError`. Fields the model refuses throw `Experimental_ExtractionRefusalError`. Model instances must implement v4; other versions throw `UnsupportedModelVersionError`.
-- Source: https://ai-sdk.dev/docs/reference/ai-sdk-core/extract (ai@7.1.4, 取得 2026-12-10)
+- Source: https://ai-sdk.dev/docs/reference/ai-sdk-core/extract (ai@7.1.4, retrieved 2026-12-10)
 
 ## Related
 

@@ -46,7 +46,7 @@ The fields above describe text requests (`type: 'text'`). Successful image reque
 ## Notes
 
 - Stability: batch support is experimental and the API may change in patch releases.
-- Source: https://ai-sdk.dev/docs/reference/ai-sdk-core/get-batch-results (ai@7.1.4, 取得 2026-12-10)
+- Source: https://ai-sdk.dev/docs/reference/ai-sdk-core/get-batch-results (ai@7.1.4, retrieved 2026-12-10)
 
 ## Related
 

@@ -56,7 +56,7 @@ const batch = await startBatch({
 
 - The official reference snippet omits `provider` and uses the bare ID `gpt-5.4-nano`; the example above uses `openai/gpt-5.4-nano` because the default AI Gateway expects a `creator/model-name` ID. Alternatively pass `provider` explicitly as in the Batch guide (`provider: anthropic` with `claude-haiku-5-5`).
 - Stability: batch support is experimental and the API may change in patch releases.
-- Source: https://ai-sdk.dev/docs/reference/ai-sdk-core/start-batch (ai@7.1.4, 取得 2026-12-10)
+- Source: https://ai-sdk.dev/docs/reference/ai-sdk-core/start-batch (ai@7.1.4, retrieved 2026-12-10)
 
 ## Related
 

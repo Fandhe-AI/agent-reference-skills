@@ -561,7 +561,7 @@ while (step < maxSteps) {
 - If the default `isStepCount(20)` limit stops a tool loop that could otherwise continue, the SDK logs a warning with guidance on configuring `stopWhen`. Set `stopWhen` explicitly to choose a limit, even if you want to keep `isStepCount(20)`. Explicit stop conditions do not produce this warning.
 - `WorkflowAgent.stream()` does not apply a default step limit. It continues until the model stops calling tools or another natural termination condition is met. Configure an explicit condition such as `isStepCount(20)` when you need to bound its model calls. `WorkflowAgent.generate()` stops after 20 steps by default and logs the same warning.
 - A steering message that is waiting when the model finishes its answer keeps the loop going for another step. So does a queued message, unless the answer was cut off. See Steering above.
-- Source (Steering, `WorkflowAgent.generate()` default): https://ai-sdk.dev/docs/agents/loop-control (ai@7.1.4, 取得 2026-12-10)
+- Source (Steering, `WorkflowAgent.generate()` default): https://ai-sdk.dev/docs/agents/loop-control (ai@7.1.4, retrieved 2026-12-10)
 - `stoppedBy` (`'model' | 'stop-condition' | 'tool-without-execute' | 'approval'`) and `steer(message, { id?, interrupt? })` match the ai@7.1.4 `.d.ts`.
 - Use `isLoopFinished()` with caution. Without a step limit, the agent could potentially run indefinitely or incur significant costs if the model keeps making tool calls.
 - An experimental sandbox returned from `prepareStep` only applies to tool execution in that step. Later steps use the `experimental_sandbox` passed at call time unless they return their own override. Unlike `runtimeContext` and `toolsContext`, it is not persisted.

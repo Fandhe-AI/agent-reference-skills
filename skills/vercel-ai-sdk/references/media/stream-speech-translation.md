@@ -69,7 +69,7 @@ import { streamSpeechTranslation } from 'ai';
 
 - Experimental: `Experimental_SpeechTranslationModelV4` may change in patch releases.
 - Rename (7.1): `experimental_streamTranslate` was renamed `streamSpeechTranslation` and is no longer labeled experimental in the docs; the old name remains exported as a deprecated alias (confirmed in the ai@7.1.4 `.d.ts`, which also types `fullStream` as `SpeechTranslationStreamPart`).
-- Source: https://ai-sdk.dev/docs/reference/ai-sdk-core/stream-speech-translation (ai@7.1.4, 取得 2026-12-10)
+- Source: https://ai-sdk.dev/docs/reference/ai-sdk-core/stream-speech-translation (ai@7.1.4, retrieved 2026-12-10)
 - The result promises settle as the stream is consumed. If you stop consuming `fullStream` early (e.g. `break` out of the loop), the underlying provider connection is closed and pending result promises reject.
 - This is the AI SDK function via provider packages; for raw OpenAI realtime audio see openai-realtime-audio.
 

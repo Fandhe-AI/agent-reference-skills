@@ -305,7 +305,7 @@ const { text } = await generateText({
 - Available models: OpenAI, Anthropic, Google, Meta, xAI, Mistral, DeepSeek, Amazon Bedrock, Cohere, Perplexity, Alibaba and others; 20+ providers. Model IDs in examples are copied as written.
 - Platform configuration (AI Gateway dashboard, OIDC, BYOK, pricing, deployment) belongs to the vercel skill; this page covers the AI SDK `gateway` provider API only.
 - Package version at the pinned tag: `@ai-sdk/gateway` 4.0.166.
-- Source: https://ai-sdk.dev/providers/ai-sdk-providers/ai-gateway (ai@7.1.4, 取得 2026-12-10)
+- Source: https://ai-sdk.dev/providers/ai-sdk-providers/ai-gateway (ai@7.1.4, retrieved 2026-12-10)
 
 ### Gateway-executed tool changes (ai@7.0.173)
 

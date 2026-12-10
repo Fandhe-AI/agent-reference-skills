@@ -291,4 +291,4 @@ export async function POST(req: Request) {
 - Server-side assistant message IDs: `generateMessageId: createIdGenerator({ prefix: 'msg', size: 16 })` in `toUIMessageStream`, or write a `start` part with `messageId` via `createUIMessageStream`.
 - Streaming tool input persists `rawInput` while in `input-streaming`; legacy `rawInput` on `output-error` tool parts is deprecated (store arguments in `input`). Resumable streams are in `chatbot-resume-streams.md`.
 - Prompt caching: if you use prompt caching, store messages in a type that keeps the key order of JSON objects, such as a Postgres `json` or `text` column. Types that reorder keys, such as Postgres `jsonb` or a DynamoDB map, change the request text of tool calls and tool results, which causes cache misses. See https://ai-sdk.dev/docs/troubleshooting/prompt-cache-misses-with-stored-messages.
-- Source: https://ai-sdk.dev/docs/ai-sdk-ui/chatbot-message-persistence (ai@7.1.4, 取得 2026-12-10)
+- Source: https://ai-sdk.dev/docs/ai-sdk-ui/chatbot-message-persistence (ai@7.1.4, retrieved 2026-12-10)

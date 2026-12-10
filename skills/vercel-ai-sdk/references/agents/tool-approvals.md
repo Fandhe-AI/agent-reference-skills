@@ -263,7 +263,7 @@ Every serverless instance that might handle a request needs the same secret. Whe
 - Subagent tools cannot use `toolApproval`.
 - During re-validation of approvals reconstructed from history, `toolCall.toolMetadata` and `toolCall.dynamic` come from the current server-side tool definition. The deprecated `toolCall.title` field is also restored from that definition. A server-side policy denial prevents execution even when the client supplies an approved response with a valid signature.
 - Chat SDK's `createChatTools` marks its write tools and `getUser` as needing approval. A `toolApproval` rule overrides those defaults; see the Chat Platforms page.
-- Source: https://ai-sdk.dev/docs/agents/tool-approvals (ai@7.1.4, 取得 2026-12-10)
+- Source: https://ai-sdk.dev/docs/agents/tool-approvals (ai@7.1.4, retrieved 2026-12-10)
 
 ## Related
 

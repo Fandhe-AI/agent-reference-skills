@@ -260,7 +260,7 @@ Summary table checked against `ai` 7.1.4 `dist/*.d.ts` (`index-*.d.ts`).
 
 ## Notes
 
-- Source: https://ai-sdk.dev/docs/ai-sdk-core/compaction (ai@7.1.4, 取得 2026-12-10). New page in 7.1.4.
+- Source: https://ai-sdk.dev/docs/ai-sdk-core/compaction (ai@7.1.4, retrieved 2026-12-10). New page in 7.1.4.
 - The Options / Props table is a summary assembled from the page text and the `ai` 7.1.4 `dist/*.d.ts` (all nine helpers are exported from `ai`); `groupMessageExchanges` and `markSummaryMessage` / `createSummaryMessage` signatures were confirmed only by export, not field by field.
 - The placeholders `__MODEL__` and `__SUMMARY_MODEL__` stand for a model configured by the caller (the official page uses a model-selector placeholder).
 - Distinct from the `agent-context-compaction` sample (agent loop recipes); this page is the AI SDK Core helper reference. `pruneMessages` (see ui/prune-messages) deletes whole tool calls and results, `mapToolResults` rewrites them in place.

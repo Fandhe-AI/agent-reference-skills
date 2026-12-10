@@ -105,7 +105,7 @@ type ActiveTools<TOOLS extends ToolSet> =
 
 ## Notes
 
-- Source: https://ai-sdk.dev/docs/reference/ai-sdk-core/stream-text (ai@7.1.4, 取得 2026-12-10)
+- Source: https://ai-sdk.dev/docs/reference/ai-sdk-core/stream-text (ai@7.1.4, retrieved 2026-12-10)
 - 7.1.4 changes: result `stoppedBy` (also on the step result and on `onEnd`), per-call `onWarning` callback, automatic `streamRetries` now back off exponentially (2 s, 4 s, ..., or the provider `retry-after-ms` / `retry-after` delay), and `steer({ interrupt: true })` on the experimental steering object (see generateText).
 - 7.0.173 changes: `sendReasoning` for UI message streams now defaults to true (was false); new `redactToolErrors` option; finish reason `'interrupted'`; `onStepError`; `ping` and experimental `steering-message` stream parts (`ping` is a transient provider heartbeat with no generated content, does not reset model-output timeouts, and is omitted from text and UI message streams; `steering-message` carries `id`, `message`, `stepNumber` and is streamed before the `start-step` part of the step that received it); `experimental_steering`; `request.url`.
 - For outputs consumed once, see [streamText low memory](./stream-text-low-memory.md): same execution engine with one stream consumer and no replay buffer.

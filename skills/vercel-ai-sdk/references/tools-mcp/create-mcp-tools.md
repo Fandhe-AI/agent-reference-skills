@@ -49,7 +49,7 @@ Throws `MCPClientError` for malformed definitions or duplicate names. API routes
 
 ## Notes
 
-- Source: https://ai-sdk.dev/docs/reference/ai-sdk-core/create-mcp-tools (ai@7.1.4, 取得 2026-12-10). New page in 7.1.4.
+- Source: https://ai-sdk.dev/docs/reference/ai-sdk-core/create-mcp-tools (ai@7.1.4, retrieved 2026-12-10). New page in 7.1.4.
 - Signature checked against `@ai-sdk/mcp` 2.0.113 `dist/index.d.ts`: `createMCPTools(definitions: unknown): Record<string, DynamicTool & { _meta?: ToolMeta }>`; throws `MCPClientError` if definitions are invalid or tool names are duplicated.
 - To execute tools over an MCP connection in the same runtime as the model, use `client.tools()` (see createMCPClient) instead. Distinct from `createMCPClient`, which connects to an MCP server.
 

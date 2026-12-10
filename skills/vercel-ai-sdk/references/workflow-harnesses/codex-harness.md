@@ -82,7 +82,7 @@ Supported credential environment variables: `VERCEL_OIDC_TOKEN`, `AI_GATEWAY_API
 - Requires a network sandbox with at least one exposed port.
 - Built-ins in `agent.tools`: `bash` and `webSearch` (common names), `apply_patch` (freeform patch string), `view_image` (local image `path`, optional `detail` and `environment_id`). Some file mutations appear as dynamic `fileChange` tool parts.
 - Known limitations: no built-in tool approval requests; use `permissionMode: 'allow-all'` (host-executed AI SDK tool approvals still work). When the app-server must cold-resume a thread, Codex provides no raw events for `apply_patch` and `view_image`, so those calls cannot be surfaced for that resumed thread. The Codex app-server cannot disable loading repository-owned configuration such as `.codex/config.toml`. Repository hooks still require separate per-hook trust before execution, so it is an acceptable limitation.
-- Source: https://ai-sdk.dev/providers/ai-sdk-harnesses/codex (ai@7.1.4, 取得 2026-12-10). `keepAliveMs?: number` is declared in the `@ai-sdk/harness-codex` 1.0.208 `.d.ts`.
+- Source: https://ai-sdk.dev/providers/ai-sdk-harnesses/codex (ai@7.1.4, retrieved 2026-12-10). `keepAliveMs?: number` is declared in the `@ai-sdk/harness-codex` 1.0.208 `.d.ts`.
 - Distance: this is the AI SDK adapter around Codex, not the Codex CLI / config.toml / AGENTS.md reference (see openai-codex) nor the OpenAI API itself (see openai-api-core, openai-agents).
 
 ## Related

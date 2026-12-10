@@ -58,7 +58,7 @@ The full page also lists xAI Grok, Moonshot AI, Alibaba, Cerebras, Hugging Face,
 - Community providers are created with the Language Model Specification (see `custom-providers` in the community section of the official site).
 - Provider packages here are AI SDK adapters; the underlying provider APIs are covered by openai-api-core, anthropic-api-core and other provider-specific skills.
 
-- Source: https://ai-sdk.dev/providers/ai-sdk-providers (ai@7.1.4, 取得 2026-12-10)
+- Source: https://ai-sdk.dev/providers/ai-sdk-providers (ai@7.1.4, retrieved 2026-12-10)
 - Capability table update (ai@7.1.4): the xAI `grok-4`, `grok-3` and `grok-3-mini` rows now show Image Input as supported; the Cohere `command-r-plus` and `command-r` rows are renamed `command-r-plus-08-2024` and `command-r-08-2024`.
 
 ## Related

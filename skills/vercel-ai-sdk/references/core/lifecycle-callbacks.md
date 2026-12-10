@@ -135,7 +135,7 @@ const result = await generateText({
 
 ## Notes
 
-- Source: https://ai-sdk.dev/docs/ai-sdk-core/lifecycle-callbacks (ai@7.1.4, 取得 2026-12-10)
+- Source: https://ai-sdk.dev/docs/ai-sdk-core/lifecycle-callbacks (ai@7.1.4, retrieved 2026-12-10)
 - `onStepFinish` is deprecated. Use `onStepEnd` for new code.
 - Decision callbacks are experimental; exported types are `Experimental_DecideStartEvent` and `Experimental_DecideEndEvent`.
 - Extraction callbacks are experimental; exported types are `Experimental_ExtractStartEvent` and `Experimental_ExtractEndEvent`.

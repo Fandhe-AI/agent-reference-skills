@@ -272,5 +272,5 @@ Keep a normal text input so users can ask follow-up questions (`sendAutomaticall
 
 ## Notes
 
-- Source: https://ai-sdk.dev/cookbook/next/webmcp-tools (ai@7.1.4, 取得 2026-12-10). Added in 7.1.4. The runnable example is `examples/ai-e2e-next/app/chat/webmcp` in the AI SDK repository (cart tools module, browser hook, page).
+- Source: https://ai-sdk.dev/cookbook/next/webmcp-tools (ai@7.1.4, retrieved 2026-12-10). Added in 7.1.4. The runnable example is `examples/ai-e2e-next/app/chat/webmcp` in the AI SDK repository (cart tools module, browser hook, page).
 - The demo keeps cart state in the tab and resets on reload. For deployment replace the local-only guard with authentication and apply your own policies to browser-supplied tool definitions and results. `createMCPTools` and `Experimental_WebMCPTransport` are documented in `references/tools-mcp/create-mcp-tools.md` and `references/tools-mcp/mcp-tools.md`; this is the browser-executed counterpart of `mcp-tools-nextjs-route.md` (server-side MCP clients).

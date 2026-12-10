@@ -314,7 +314,7 @@ A small subset of the transcription models supported by the AI SDK providers (se
 
 - Stability: `transcribe` and `streamTranscription` have no `experimental_` prefix as of 7.1; the streaming telemetry callbacks (`experimental_onStreamTranscriptionStart` / `experimental_onStreamTranscriptionEnd`) are still experimental.
 - Rename (7.1): `experimental_streamTranscribe` was renamed `streamTranscription`; the old name remains exported as a deprecated alias (confirmed in the ai@7.1.4 `.d.ts`).
-- Source: https://ai-sdk.dev/docs/ai-sdk-core/transcription (ai@7.1.4, 取得 2026-12-10)
+- Source: https://ai-sdk.dev/docs/ai-sdk-core/transcription (ai@7.1.4, retrieved 2026-12-10)
 - This page covers the AI SDK function via provider packages, not the raw provider speech APIs. For OpenAI realtime / STT / TTS raw APIs see openai-realtime-audio and openai-api-core.
 
 ## Related

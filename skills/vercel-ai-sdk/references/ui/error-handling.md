@@ -116,7 +116,7 @@ AI SDK-created client errors use exported error classes with marker-based `.isIn
 
 ## Notes
 
-- Source: https://ai-sdk.dev/docs/ai-sdk-ui/error-handling (ai@7.1.4, 取得 2026-12-10)
+- Source: https://ai-sdk.dev/docs/ai-sdk-ui/error-handling (ai@7.1.4, retrieved 2026-12-10)
 - Default logger emits each deprecation code once per loaded SDK instance. In Node.js these are `DeprecationWarning` with a stable `AISDK_DEP_*` code in `warning.code` (via `process.on('warning', handler)`); browser/edge console messages include the code in brackets. `--throw-deprecation`, `--no-deprecation`, `--trace-deprecation` affect all `DeprecationWarning`s and only the default Node.js logger.
 - Show a generic error message such as "Something went wrong." to avoid leaking server information.
 - For AI SDK UI requests, `APICallError.requestBodyValues` is `undefined` so prompts and messages are not copied into client-facing errors; response text remains available as `message` and `responseBody`.

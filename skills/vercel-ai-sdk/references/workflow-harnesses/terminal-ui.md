@@ -77,7 +77,7 @@ Controls: `Enter` submit; `y` / `n` approve or deny tool calls; `Up` / `Down` sc
 - The transport controls endpoint, authentication, and request body; the UI keeps its internal chat id and message history private to the transport contract.
 - Add the sandbox description to agent instructions if the model should know details such as working directory, public hostname, or exposed ports.
 - Distance: `ToolLoopAgent` here is the AI SDK agent class; model-vendor agent SDKs live in openai-agents / anthropic-agent-sdk. This TUI is unrelated to the Claude Code or Codex terminal apps (anthropic-claude-code*, openai-codex).
-- Source: https://ai-sdk.dev/docs/agents/terminal-ui (ai@7.1.4, 取得 2026-12-10)
+- Source: https://ai-sdk.dev/docs/agents/terminal-ui (ai@7.1.4, retrieved 2026-12-10)
 
 ## Related
 

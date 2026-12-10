@@ -153,7 +153,7 @@ with shared PostgreSQL history, Redis streams, and approvals.
 
 ## Notes
 
-- Source: https://ai-sdk.dev/docs/agents/durability (ai@7.1.4, 取得 2026-12-10)
+- Source: https://ai-sdk.dev/docs/agents/durability (ai@7.1.4, retrieved 2026-12-10)
 - New in ai@7.1.4. The official page shows the two integration examples side by side in an HTML table; here they are two labeled code blocks with the same code.
 - The Azure example relies on `ToolLoopAgent.settings`, a public getter that ai@7.1.4 declares as `get settings(): Readonly<ToolLoopAgentSettings<...>>` (checked in the published `.d.ts`). The `ai-sdk-azure-durable-task` package itself was not inspected.
 - Distinct from other skills: this is AI SDK agent durability (`@ai-sdk/workflow`, `ai-sdk-azure-durable-task`, eve). Workflow DevKit and platform deployment are covered by the vercel skill; durable-step engines such as Inngest by the inngest skill; Cloudflare Workflows by cloudflare-stateful.

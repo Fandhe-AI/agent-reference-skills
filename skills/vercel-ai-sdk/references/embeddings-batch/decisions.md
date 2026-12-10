@@ -237,7 +237,7 @@ if (result.answers.requestsRefund.probability >= 0.8) {
 - Core does not choose another model, but a provider can implement routing through its provider options. For example, AI Gateway supports conditional decision fallbacks under `providerOptions.gateway.models`.
 - Runnable examples: `examples/ai-functions/src/decide` in the `vercel/ai` repository.
 
-- Source: https://ai-sdk.dev/docs/ai-sdk-core/decisions (ai@7.1.4, 取得 2026-12-10)
+- Source: https://ai-sdk.dev/docs/ai-sdk-core/decisions (ai@7.1.4, retrieved 2026-12-10)
 - Official example change: the multimodal image now uses `await readFile('package.png')` because remote URLs need `experimental_download` (without it `DownloadError` is thrown).
 
 ## Related

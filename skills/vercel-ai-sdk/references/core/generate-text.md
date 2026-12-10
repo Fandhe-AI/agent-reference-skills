@@ -126,7 +126,7 @@ type ActiveTools<TOOLS extends ToolSet> =
 
 - The official generateText reference describes `messages` as automatically converting useChat UI messages, but the parameter type is `ModelMessage[]`; per the [convertToModelMessages reference](https://ai-sdk.dev/docs/reference/ai-sdk-ui/convert-to-model-messages), UI messages must be converted explicitly.
 - Several result properties (`reasoning`, `reasoningText`, `request`, `response`, `providerMetadata`, `totalUsage`) and callbacks (`onStepFinish`, `onFinish`, `experimental_onToolCallStart`, `experimental_onToolCallFinish`) are deprecated; replacements are listed above.
-- Source: https://ai-sdk.dev/docs/reference/ai-sdk-core/generate-text (ai@7.1.4, 取得 2026-12-10)
+- Source: https://ai-sdk.dev/docs/reference/ai-sdk-core/generate-text (ai@7.1.4, retrieved 2026-12-10)
 - 7.1.4 additions: result `stoppedBy` (also on the step result passed to `onStepEnd`), per-call `onWarning` callback (`LogWarningsFunction` in the `ai` 7.1.4 `.d.ts`; `StoppedBy` is `'model' | 'stop-condition' | 'tool-without-execute' | 'approval'`), and `steer({ interrupt: true })` on the experimental steering object.
 - 7.0.173 additions: finish reason `'interrupted'`, `onStepError`, `experimental_steering` / `experimental_steeringMessages`, `createDownload` and `abortSignal` for `experimental_download`, and `request.url` (provider-reported HTTP origin) on request metadata. The steering guide is at https://ai-sdk.dev/docs/agents/loop-control#steering.
 - `experimental_*` options (`experimental_toolCallers`, `experimental_refineToolInput`, `experimental_sandbox`, `experimental_download`) are experimental and may change in incremental package releases.

@@ -51,7 +51,7 @@ Capabilities of popular models (excerpt; Check = supported, Cross = not supporte
 - Self-hosted models: Ollama provider (community), LM Studio (OpenAI-compatible), Baseten, Browser AI; any self-hosted provider supporting the OpenAI specification works with the OpenAI Compatible Provider.
 - Community providers listed on the page include Ollama (`ollama-ai-provider`), Redis Agent Memory (`@redis/vercel-ai-sdk`), ZeroGPU (`@zerogpu/ai-sdk-provider`), Upstash AgentKit (`@upstash/agentkit-ai-sdk`), OpenRouter (`@openrouter/ai-sdk-provider`), Cloudflare Workers AI (`workers-ai-provider`), Portkey, Mem0, Letta, Claude Code Provider (`ai-sdk-provider-claude-code`), Codex CLI Provider (`ai-sdk-provider-codex-cli`), Gemini CLI, OpenCode, A2A, ACP, MCP Sampling and others; see the source page for the full list.
 - Model capability rows for OpenAI, Anthropic and Google are generated from provider model catalogs on the official page (`pnpm generate:model-capabilities-docs`); at ai@7.1.4 the Mistral `pixtral-large-latest` row is gone and `mistral-large-latest` supports image input.
-- Source: https://ai-sdk.dev/docs/foundations/providers-and-models (ai@7.1.4, 取得 2026-12-10)
+- Source: https://ai-sdk.dev/docs/foundations/providers-and-models (ai@7.1.4, retrieved 2026-12-10)
 - 7.1.4 changes on the source page: `grok-4`, `grok-3` and `grok-3-mini` now show image input as supported; new rows `gpt-6.2-astra`, `gpt-6.2-sol`, `gemini-nano-banana-3` and `gemini-4-neon`; new community provider Upstash AgentKit. The excerpt table above includes only `grok-4` (updated) and `gpt-6.2-astra` (new).
 - The language model specification is published as an open-source package and can be used to create custom providers.
 

@@ -246,7 +246,7 @@ const analysisAgent = new ToolLoopAgent({
 
 ## Notes
 
-- Source (onStepError / onWarning / onError / onAbort / settings / experimental_steering / createDownload): https://ai-sdk.dev/docs/reference/ai-sdk-core/tool-loop-agent (ai@7.1.4, 取得 2026-12-10). `onWarning`, the `settings` getter (`get settings(): Readonly<ToolLoopAgentSettings<...>>`) and `steer(message, { id?, interrupt? })` match the ai@7.1.4 `.d.ts`.
+- Source (onStepError / onWarning / onError / onAbort / settings / experimental_steering / createDownload): https://ai-sdk.dev/docs/reference/ai-sdk-core/tool-loop-agent (ai@7.1.4, retrieved 2026-12-10). `onWarning`, the `settings` getter (`get settings(): Readonly<ToolLoopAgentSettings<...>>`) and `steer(message, { id?, interrupt? })` match the ai@7.1.4 `.d.ts`.
 - `generate()` returns a `GenerateTextResult` and `stream()` a `StreamTextResult`; see generateText / streamText in the core category.
 - `experimental_` options (`experimental_toolCallers`, `experimental_refineToolInput`, `experimental_download`, `experimental_sandbox`, `experimental_transform`) can change in patch releases.
 - The official page's example passes a plain `{ schema }` object; this page uses `Output.object({ schema })` as in Building Agents and the Output reference.

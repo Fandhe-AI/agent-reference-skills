@@ -203,7 +203,7 @@ When the history is intact, the two request bodies first differ where the new me
 
 ## Notes
 
-- Source: https://ai-sdk.dev/docs/troubleshooting/prompt-cache-misses-with-stored-messages (new in 7.1.4) and https://ai-sdk.dev/docs/troubleshooting/missing-tool-results-error (ai@7.1.4, 取得 2026-12-10).
+- Source: https://ai-sdk.dev/docs/troubleshooting/prompt-cache-misses-with-stored-messages (new in 7.1.4) and https://ai-sdk.dev/docs/troubleshooting/missing-tool-results-error (ai@7.1.4, retrieved 2026-12-10).
 - `prompt-cache-misses-with-stored-messages` (7.1.4): the code is copied verbatim from the official page, including `stepCountIs` (the stop-condition helper used elsewhere in this skill is `isStepCount`; `ai` 7.1.4 still exports both names). `specificationVersion: 'v4'` and the `include.requestBody` option match the `ai` 7.1.4 `.d.ts`; the model ID `gpt-6-luna` is transcribed as published.
 - `missing-tool-results-error` (7.1.4): the official examples now use `input` on the `tool-call` part and `output: { type: 'text', value: ... }` on the `tool-result` part (previously `args` / `result`); the row text above is unchanged because it carries no code.
 - Several rows reference removed or older APIs (for example the stream data protocol of SDK `3.0.20`, `LanguageModelV1`, `StreamingTextResponse`, `unsupported-model-version` for AI SDK 5); they are kept because the official page remains in the 7.1.4 documentation.

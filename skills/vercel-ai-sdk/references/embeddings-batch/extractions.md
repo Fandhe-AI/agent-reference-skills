@@ -251,7 +251,7 @@ const result = await experimental_extract({
 - Stability: this API and the extraction model specification are experimental and may change in patch releases. Pass an extraction model instance, resolve a model through a provider registry, or use a string ID resolved by the default provider.
 - Provider specification: `Experimental_ExtractionModelV4` is exported from `@ai-sdk/provider` and declares `specificationVersion: 'v4'`, `provider`, `modelId`, `supportedFieldTypes`, and `doExtract(options)`. Extraction models are isolated from stable `ProviderV4`.
 - Download hook: remote file URLs in `state` throw `DownloadError` without `experimental_download`; inline bytes and data URLs need no hook (confirmed in the ai@7.1.4 docs).
-- Source: https://ai-sdk.dev/docs/ai-sdk-core/extractions (ai@7.1.4, 取得 2026-12-10)
+- Source: https://ai-sdk.dev/docs/ai-sdk-core/extractions (ai@7.1.4, retrieved 2026-12-10)
 
 ## Related
 

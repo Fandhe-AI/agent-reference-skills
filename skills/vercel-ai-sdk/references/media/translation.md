@@ -153,7 +153,7 @@ A small subset of the translation models supported by the AI SDK providers (see 
 ### General notes
 
 - Experimental: `Experimental_SpeechTranslationModelV4` may change in patch releases.
-- Source: https://ai-sdk.dev/docs/ai-sdk-core/translation (ai@7.1.4, 取得 2026-12-10)
+- Source: https://ai-sdk.dev/docs/ai-sdk-core/translation (ai@7.1.4, retrieved 2026-12-10)
 - Rename (7.1): `experimental_streamTranslate` was renamed `streamSpeechTranslation` and the official examples now call `openai.speechTranslation(...)` instead of `openai.translation(...)` (the provider factory was not checked against the `@ai-sdk/openai` types); `experimental_streamTranslate` remains exported as a deprecated alias (confirmed in the ai@7.1.4 `.d.ts`).
 - This page covers the AI SDK function via provider packages, not the raw provider realtime APIs. For raw OpenAI realtime audio see openai-realtime-audio.
 

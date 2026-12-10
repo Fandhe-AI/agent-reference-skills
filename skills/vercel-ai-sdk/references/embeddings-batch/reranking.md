@@ -114,7 +114,7 @@ console.log(response); // { id, timestamp, modelId, headers, body }
 
 ### General notes
 
-- Source: https://ai-sdk.dev/docs/ai-sdk-core/reranking (ai@7.1.4, 取得 2026-12-10)
+- Source: https://ai-sdk.dev/docs/ai-sdk-core/reranking (ai@7.1.4, retrieved 2026-12-10)
 
 ## Related
 

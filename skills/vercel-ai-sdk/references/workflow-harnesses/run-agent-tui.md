@@ -63,7 +63,7 @@ type ResponseStatisticsMode = 'outputTokenCount' | 'outputTokensPerSecond';
 - The sandbox is forwarded to every `agent.stream()` call as `experimental_sandbox`; include the sandbox description in the agent instructions when the model should know the working directory or exposed ports.
 - Use `agent` for agents runnable from free-form input; `transport` for remote agents; call `agent.generate()` / `agent.stream()` directly for fixed prompts, per-call options, structured output, custom result inspection, or custom stream processing.
 - Distance: terminal UI for AI SDK agents only; not the Claude Code or Codex CLIs (anthropic-claude-code*, openai-codex).
-- Source: https://ai-sdk.dev/docs/reference/ai-sdk-tui/run-agent-tui (ai@7.1.4, 取得 2026-12-10)
+- Source: https://ai-sdk.dev/docs/reference/ai-sdk-tui/run-agent-tui (ai@7.1.4, retrieved 2026-12-10)
 
 ## Related
 

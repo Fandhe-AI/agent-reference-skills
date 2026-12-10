@@ -292,7 +292,7 @@ All lifecycle functions accept `providerOptions`, `headers`, `timeout`, and `abo
 ## Notes
 
 - Stability: batch support is experimental and the API may change in patch releases.
-- Source: https://ai-sdk.dev/docs/ai-sdk-core/batch (ai@7.1.4, 取得 2026-12-10)
+- Source: https://ai-sdk.dev/docs/ai-sdk-core/batch (ai@7.1.4, retrieved 2026-12-10)
 - Cancellation and listing are optional provider capabilities; calling either with a provider that does not implement it throws an `UnsupportedFunctionalityError`.
 - Batch retrieval does not run an AI SDK tool loop or invoke client-defined `execute` functions. Treat result content and provider metadata as untrusted model output, and avoid logging it indiscriminately because it can contain sensitive data.
 - Request controls affect communication with the provider only; they do not change the provider's processing deadline or cancel a batch that has already been submitted.

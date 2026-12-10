@@ -175,7 +175,7 @@ if (ExtractionRefusalError.isInstance(error)) {
 - Common solutions for `UIMessageStreamError`: always send a `*-start` chunk before any `*-delta` or `*-end` chunk for the same ID; make the `id` of `*-delta` / `*-end` chunks match the `*-start` chunk; on error paths in custom transports emit the full start / delta / end sequence; review stream producer logic when operations are concurrent or streams are merged.
 - Experimental: the decision errors belong to `experimental_decide`, and the extraction errors to `experimental_extract`; their APIs may change in patch releases. Extraction error properties and constructors were checked against the `@ai-sdk/provider` 4.0.40 `.d.ts`; the new extraction error pages are https://ai-sdk.dev/docs/reference/ai-sdk-errors/ai-extraction-refusal-error and https://ai-sdk.dev/docs/reference/ai-sdk-errors/ai-extraction-unsupported-field-type-error.
 
-- Source: https://ai-sdk.dev/docs/reference/ai-sdk-errors/ai-invalid-prompt-error and https://ai-sdk.dev/docs/reference/ai-sdk-errors/ai-tool-choice-violation-error (ai@7.0.173); updated pages ai-invalid-tool-approval-signature-error, ai-no-such-model-error, ai-no-such-provider-error, ai-no-transcript-generated-error, ai-no-translation-generated-error and the two new extraction error pages at ai@7.1.4 (取得 2026-12-10)
+- Source: https://ai-sdk.dev/docs/reference/ai-sdk-errors/ai-invalid-prompt-error and https://ai-sdk.dev/docs/reference/ai-sdk-errors/ai-tool-choice-violation-error (ai@7.0.173); updated pages ai-invalid-tool-approval-signature-error, ai-no-such-model-error, ai-no-such-provider-error, ai-no-transcript-generated-error, ai-no-translation-generated-error and the two new extraction error pages at ai@7.1.4 (retrieved 2026-12-10)
 
 ## Related
 

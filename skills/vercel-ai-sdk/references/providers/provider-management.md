@@ -180,7 +180,7 @@ const result = await streamText({
 
 ## Notes
 
-- Source: https://ai-sdk.dev/docs/ai-sdk-core/provider-management (ai@7.1.4, 取得 2026-12-10)
+- Source: https://ai-sdk.dev/docs/ai-sdk-core/provider-management (ai@7.1.4, retrieved 2026-12-10)
 - Experimental decision models: custom providers accept `decisionModels` aliases, and registries expose `decisionModel('provider:model')`. These return model instances for `experimental_decide`. Direct string IDs use Gateway by default, or an explicitly configured default provider with a `decisionModel` method. Registry middleware for language and image models does not apply to decision.
 - Experimental extraction models: custom providers accept `extractionModels` aliases, and registries expose `extractionModel('provider:model')`. These return model instances for `experimental_extract`. Direct string IDs use an explicitly configured default provider with an `extractionModel` method. See https://ai-sdk.dev/docs/ai-sdk-core/extractions#model-aliases-and-registries.
 - Model IDs in the official examples (for example `gpt-6-astra`) are copied as written in the source.

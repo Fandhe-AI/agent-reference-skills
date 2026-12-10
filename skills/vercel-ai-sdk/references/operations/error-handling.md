@@ -109,7 +109,7 @@ const { textStream } = streamText({
 
 ## Notes
 
-- Source: https://ai-sdk.dev/docs/ai-sdk-core/error-handling (ai@7.1.4, 取得 2026-12-10)
+- Source: https://ai-sdk.dev/docs/ai-sdk-core/error-handling (ai@7.1.4, retrieved 2026-12-10)
 - Regular errors (`generateText`, simple streams that do not support error chunks) are thrown and handled with `try/catch`. See `errors.md` for the error types.
 - `maxRetries` retries failures that happen while starting a model call. `streamRetries` retries well-formed provider error events received after response streaming has begun.
 - Stream retries rerun only the failed model step with the same accumulated conversation and generation context. Earlier completed steps, including their tool calls and tool results, are not replayed. Tool input, tool calls, approval requests, tool callbacks, and client-side tool execution from a failed attempt are discarded; they are only exposed or executed after an attempt reaches a successful model-call finish.

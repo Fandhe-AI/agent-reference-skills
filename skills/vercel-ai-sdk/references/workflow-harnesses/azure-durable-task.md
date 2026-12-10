@@ -388,7 +388,7 @@ Only `/transport` belongs in the browser bundle.
 
 ## Notes
 
-- Source: https://ai-sdk.dev/docs/agents/azure-durable-task (ai@7.1.4, 取得 2026-12-10)
+- Source: https://ai-sdk.dev/docs/agents/azure-durable-task (ai@7.1.4, retrieved 2026-12-10)
 - New in ai@7.1.4. The official page's `<Note>` blocks are rendered as `**Note:**` paragraphs.
 - Community package (`vercel-labs/ai-sdk-azure-durable-task`, public preview). Its API is documented here only at the level of the official page; the package `.d.ts` was not inspected.
 - `attachDurability` can inherit `model`, `instructions`, and lifecycle hooks from `ToolLoopAgent.settings`; ai@7.1.4 declares that public getter (checked in the published `ai` `.d.ts`). The official text calls the settings-getter proposal still open; keep `...settings` for SDK 6 and for releases without the getter.

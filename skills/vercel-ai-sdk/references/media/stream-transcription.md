@@ -62,7 +62,7 @@ import { streamTranscription } from 'ai';
 ## Notes
 
 - Rename (7.1): `experimental_streamTranscribe` was renamed `streamTranscription` and is no longer labeled experimental in the docs; the old name remains exported as a deprecated alias (confirmed in the ai@7.1.4 `.d.ts`). The lifecycle callbacks and the WebSocket wire format below are still experimental.
-- Source: https://ai-sdk.dev/docs/reference/ai-sdk-core/stream-transcription (ai@7.1.4, 取得 2026-12-10)
+- Source: https://ai-sdk.dev/docs/reference/ai-sdk-core/stream-transcription (ai@7.1.4, retrieved 2026-12-10)
 - The result promises settle as the stream is consumed. If you stop consuming `fullStream` early (e.g. `break` out of the loop), the underlying provider connection is closed and pending result promises reject.
 - Wire format (experimental): streaming transcription over WebSocket is serialized with the experimental transcription-stream envelope defined in `@ai-sdk/provider-utils` (`experimental_parseTranscriptionStreamClientFrame`, `experimental_serializeTranscriptionStreamPart`, `experimental_parseTranscriptionStreamPart`): the client sends one `transcription-stream.start` TEXT frame, audio as BINARY frames, and a `transcription-stream.audio-done` TEXT frame; each server TEXT frame is one JSON-serialized transcription stream part. AI Gateway implements the server side of this envelope.
 - This is the AI SDK function via provider packages; for raw OpenAI realtime audio see openai-realtime-audio.

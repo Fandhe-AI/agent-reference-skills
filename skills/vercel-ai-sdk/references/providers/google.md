@@ -277,7 +277,7 @@ const { text } = await generateText({
 });
 ```
 
-- Source: https://ai-sdk.dev/providers/ai-sdk-providers/google (ai@7.1.4, 取得 2026-12-10)
+- Source: https://ai-sdk.dev/providers/ai-sdk-providers/google (ai@7.1.4, retrieved 2026-12-10)
 - This is the AI SDK provider package; it is not a reference for the raw Gemini / Vertex APIs, and no dedicated Google API skill exists in this repository.
 
 ## Related
