@@ -36,7 +36,7 @@ deno add -D npm:@biomejs/biome
 
 ## インストールスクリプトでのインストール（Node.js 不要）
 
-The official docs pipe the installer straight into the shell (macOS / Linux and Windows PowerShell); the pipe form is omitted. Download, inspect, then run in three steps. 最新の stable バイナリを入れて `PATH` に追加する（インストール先: `${XDG_BIN_HOME:-$HOME/.local/bin}` / `%LOCALAPPDATA%\Biome\bin`）。
+公式 docs はインストーラーをシェルへ直接パイプする形（macOS / Linux と Windows PowerShell）で案内しているが、パイプ形は載せない。ダウンロード、内容確認、実行の 3 段で行う。最新の stable バイナリを入れて `PATH` に追加する（インストール先: `${XDG_BIN_HOME:-$HOME/.local/bin}` / `%LOCALAPPDATA%\Biome\bin`）。
 
 Adapted (not in the official docs): パイプ実行を、スクリプトを保存・内容確認してから実行する 3 段に分けた。
 
