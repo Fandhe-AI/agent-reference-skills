@@ -138,10 +138,13 @@ NOTES
         $ gcloud beta kms keys versions delete
 ```
 
-Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders, and `--project=PROJECT_ID`; check the target first with the `describe` command of the same group where it exists (see Notes).
+Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders (including `--key`, `--keyring` and `--location`, which a short version ID needs to locate its parent), and `--project=PROJECT_ID`; check the target first with the `describe` command of the same group where it exists (see Notes).
 
 ```bash
 gcloud kms keys versions delete VERSION_ID \
+    --key=KEY \
+    --keyring=KEYRING \
+    --location=LOCATION \
     --project=PROJECT_ID
 ```
 
@@ -410,7 +413,7 @@ EXAMPLES
 
         $ gcloud kms keys versions export-trusted-key-wrapped VERSION_ID \
             --key=frodo --keyring=fellowship --location=us-east1 \
-            --wrapping-key-version=projects/PROJECT_ID/locations/us-east1/keyRings/fellowship/cryptoKeys/samwise/cryptoKeyVersions/1 \
+            --wrapping-key-version=projects/PROJECT_ID/locations/us-east1/keyRings/fellowship/cryptoKeys/samwise/cryptoKeyVersions/VERSION_ID \
             --wrapped-key-file=/tmp/my/public_key.file \
             --project=PROJECT_ID
 
@@ -990,7 +993,7 @@ EXAMPLES
         $ gcloud kms keys versions update VERSION_ID --location=us-east1 \
             --keyring=fellowship --key=bilbo \
             --protection-level=external-vpc \
-            --crypto-key-backend="projects/$(gcloud config get project)/locations/us-east1/ekmConnections/eagles" \
+            --crypto-key-backend="projects/PROJECT_ID/locations/us-east1/ekmConnections/eagles" \
             --ekm-connection-key-path=v0/some/key/path \
             --project=PROJECT_ID
 
@@ -1052,7 +1055,7 @@ gcloud beta kms keys versions update 8 \
     --keyring=fellowship \
     --key=bilbo \
     --protection-level=external-vpc \
-    --crypto-key-backend="projects/$(gcloud config get project)/locations/us-east1/ekmConnections/eagles" \
+    --crypto-key-backend="projects/PROJECT_ID/locations/us-east1/ekmConnections/eagles" \
     --ekm-connection-key-path=v0/some/key/path \
     --project=PROJECT_ID
 ```
@@ -1513,7 +1516,7 @@ SYNOPSIS
 - Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
 - Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Corrected from the official docs (the help text above is verbatim): the `destroy` DESCRIPTION says "Schedules the given version for destruction in 24 hours."; the version stays in the scheduled for destruction state for the scheduled for destruction duration of its key, not a fixed 24 hours. "The default scheduled for destruction duration is 30 days", and a custom duration can be set at key creation (`--destroy-scheduled-duration` of `gcloud kms keys create`); the version can be restored with `gcloud kms keys versions restore` until then (https://docs.cloud.google.com/kms/docs/destroy-restore).
+- Corrected from the official docs (the help text above differs only where marked Adapted): the `destroy` DESCRIPTION says "Schedules the given version for destruction in 24 hours."; the version stays in the scheduled for destruction state for the scheduled for destruction duration of its key, not a fixed 24 hours. "The default scheduled for destruction duration is 30 days", and a custom duration can be set at key creation (`--destroy-scheduled-duration` of `gcloud kms keys create`); the version can be restored with `gcloud kms keys versions restore` until then (https://docs.cloud.google.com/kms/docs/destroy-restore).
 - Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the external-key `update` examples pass `--protection-level` (and `--crypto-key-backend`), which the GA SYNOPSIS does not list (gcloud 593.0.0: "--protection-level flag is available in one or more alternate release tracks. Try: gcloud alpha kms keys versions update --protection-level gcloud beta kms keys versions update --protection-level"); the `gcloud beta kms keys versions update` SYNOPSIS on this page lists both flags, so the runnable form runs the beta command.
 - Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS. The minimal examples after the help text of commands without EXAMPLES are not from `gcloud help` (see the Adapted from line above).
