@@ -1,12 +1,11 @@
 ---
 name: cloudflare-wrangler
 description: >
-  Cloudflare Workers 開発ツール (Wrangler CLI v4 / @cloudflare/vite-plugin v2 / Vitest 統合 / Miniflare / test server) の
-  リファレンス。wrangler dev / deploy / versions / rollback / tail の全フラグ、
-  wrangler.jsonc、.dev.vars、remote bindings、
+  Cloudflare Workers 開発ツール (Wrangler CLI v4 / @cloudflare/vite-plugin v2 / Miniflare / test server) の
+  リファレンス。wrangler dev / deploy / versions / rollback / tail / secret / types 全フラグ、wrangler.jsonc、.dev.vars、remote bindings /
   @cloudflare/vitest-plugin (旧 vitest-pool-workers)、gradual deployments / version skew、
-  Workers Builds、source maps。
-  ランタイム API は cloudflare-workers、KV / D1 / R2 は cloudflare-storage。
+  Workers Builds / source maps。
+  ランタイムは cloudflare-workers、KV / D1 / R2 は cloudflare-storage。
 user-invocable: false
 ---
 

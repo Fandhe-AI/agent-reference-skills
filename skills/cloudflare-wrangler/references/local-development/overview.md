@@ -110,7 +110,7 @@ Running `wrangler dev -e staging` (or `CLOUDFLARE_ENV=staging vite dev`) runs th
 
 These bindings are recommended to have `remote: true` (they rely on Cloudflare's network or have complex backends not fully simulated locally).
 
-Browser Run (the official text says there is no current local simulation; see Notes for the conflict with the bindings matrix):
+Browser Run (the official text says there is no current local simulation; superseded: Browser Run now runs against local Chrome by default, see Notes):
 
 ```jsonc
 {
@@ -204,6 +204,8 @@ remote = true
 ```
 
 If `remote: true` is not specified for Browser Run, Vectorize, mTLS, or Images, Cloudflare **will issue a warning**. If a Workers AI binding has `remote` set to `false`, Cloudflare will **produce an error**. If the property is omitted, Cloudflare connects to the remote resource and issues a warning to add the property.
+
+Updated (see Notes): Wrangler also rejects `remote: false` for Media Transformations, Vectorize, mTLS, and Images, and Browser Run now has a local Chrome simulation by default.
 
 Dispatch Namespaces (Workers for Platforms) — run the dynamic dispatch Worker locally while connecting to the remote dispatch namespace:
 

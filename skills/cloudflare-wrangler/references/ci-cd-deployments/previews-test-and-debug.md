@@ -137,12 +137,14 @@ curl --fail --silent --show-error --request POST \
   --output preview-cpu.pprof.gz
 ```
 
-- `cf` CLI: the official page shows the command below. Source inconsistency: the official command is written `cf previews deployments profile "$DEPLOYMENT_ID" --worker my-worker --preview my-preview ...`, but the published `cf` 1.0.0 `dist/_meta/commands.json` lists `cf workers previews deployments profile <deployment-id>` with options `--worker`, `--preview-id`, `--actor-id`, `--duration-ms`, `--namespace-id`, `--profile-type`, `--text`, `--body`, `--dry-run` (no `--preview`; no top-level `cf previews deployments profile`). Run `cf workers previews deployments profile --help` before using it.
+- `cf` CLI: Source inconsistency: the official page writes `cf previews deployments profile "$DEPLOYMENT_ID" --worker my-worker --preview my-preview ...`, but the published `cf` 1.0.0 `dist/_meta/commands.json` lists `cf workers previews deployments profile <deployment-id>` with options `--worker`, `--preview-id`, `--actor-id`, `--duration-ms`, `--namespace-id`, `--profile-type`, `--text`, `--body`, `--dry-run` (no `--preview`; no top-level `cf previews deployments profile`). The example below uses the verified command; run `cf workers previews deployments profile --help` before using it.
+
+Adapted (not in the official docs): the command path and `--preview-id` follow the published `cf` 1.0.0 command metadata, not the official page.
 
 ```sh
-cf previews deployments profile "$DEPLOYMENT_ID" \
+cf workers previews deployments profile "$DEPLOYMENT_ID" \
   --worker my-worker \
-  --preview my-preview \
+  --preview-id "$PREVIEW_ID" \
   --duration-ms 5000 \
   --profile-type cpu > preview-cpu.pprof
 ```

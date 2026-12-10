@@ -41,7 +41,7 @@ wrangler containers images list [OPTIONS]
 Remove an image from your containers registry.
 
 ```txt
-wrangler containers images delete [IMAGE] [OPTIONS]
+wrangler containers images delete <IMAGE> [OPTIONS]
 ```
 
 ### `registries`
@@ -61,7 +61,7 @@ wrangler containers registries list [OPTIONS]
 Configure a new registry for your account.
 
 ```txt
-wrangler containers registries configure [DOMAIN] [OPTIONS]
+wrangler containers registries configure <DOMAIN> [OPTIONS]
 ```
 
 The credential flags are mutually exclusive. Use the one that matches the registry you are configuring.
@@ -73,7 +73,7 @@ When run interactively, wrangler will prompt you for your secret and store it in
 Remove a registry configuration from your account.
 
 ```txt
-wrangler containers registries delete [DOMAIN] [OPTIONS]
+wrangler containers registries delete <DOMAIN> [OPTIONS]
 ```
 
 #### `registries credentials`
