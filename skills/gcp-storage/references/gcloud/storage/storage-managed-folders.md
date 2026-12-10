@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud storage managed-folders add-iam-policy-binding
 
-Adapted (not in the official docs): in this help text, the IAM policy examples use the `ROLE_ID` placeholder, also in their descriptions, for role IDs that are not in the IAM roles reference (Notes); the other email addresses and domains on real email domains use the reserved `example.com` domain; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the IAM policy examples name the target project (`--project=PROJECT_ID`) and use the `ROLE_ID` placeholder, also in their descriptions, for role IDs that are not in the IAM roles reference (Notes); the other email addresses and domains on real email domains use the reserved `example.com` domain; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -34,19 +34,22 @@ EXAMPLES
 
         $ gcloud storage managed-folders add-iam-policy-binding \
             gs://bucket/managed-folder --member=user:john.doe@example.com \
-            --role=roles/storage.objectCreator
+            --role=roles/storage.objectCreator \
+            --project=PROJECT_ID
 
     To make objects in gs://bucket/managed-folder publicly readable:
 
         $ gcloud storage managed-folders add-iam-policy-binding \
             gs://bucket/managed-folder --member=allUsers \
-            --role=roles/storage.objectViewer
+            --role=roles/storage.objectViewer \
+            --project=PROJECT_ID
 
     To specify a custom role for a principal on gs://bucket/managed-folder:
 
         $ gcloud storage managed-folders add-iam-policy-binding \
             gs://bucket/managed-folder --member=user:john.doe@example.com \
-            --role=ROLE_ID
+            --role=ROLE_ID \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      URL
@@ -131,10 +134,13 @@ Adapted (not in the official docs): runnable form of the example(s) above: the c
 ```bash
 gcloud storage managed-folders add-iam-policy-binding gs://bucket/managed-folder \
     --member=user:john.doe@example.com \
-    --role=projects/my-project/roles/customRoleName
+    --role=projects/my-project/roles/customRoleName \
+    --project=PROJECT_ID
 ```
 
 ### gcloud storage managed-folders create
+
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -151,7 +157,8 @@ EXAMPLES
     The following command creates a managed folder called folder/ in a bucket
     named my-bucket:
 
-        $ gcloud storage managed-folders create gs://my-bucket/folder/
+        $ gcloud storage managed-folders create gs://my-bucket/folder/ \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      URL [URL ...]
@@ -180,6 +187,8 @@ NOTES
 
 ### gcloud storage managed-folders delete
 
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud storage managed-folders delete - delete managed folders
@@ -196,7 +205,8 @@ EXAMPLES
     The following command deletes a managed folder named folder in a bucket
     called my-bucket:
 
-        $ gcloud storage managed-folders delete gs://my-bucket/folder/
+        $ gcloud storage managed-folders delete gs://my-bucket/folder/ \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      URL [URL ...]
@@ -231,6 +241,8 @@ NOTES
 
 ### gcloud storage managed-folders describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder, for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud storage managed-folders describe - describe managed folders
@@ -246,7 +258,8 @@ EXAMPLES
     The following command shows information about a managed folder named folder
     in a bucket called my-bucket:
 
-        $ gcloud storage managed-folders describe gs://my-bucket/folder/
+        $ gcloud storage managed-folders describe gs://my-bucket/folder/ \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      URL
@@ -279,6 +292,8 @@ NOTES
 
 ### gcloud storage managed-folders get-iam-policy
 
+Adapted (not in the official docs): in this help text, the IAM policy examples name the target project (`--project=PROJECT_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud storage managed-folders get-iam-policy - get the IAM policy for a
@@ -297,12 +312,14 @@ EXAMPLES
     bucket:
 
         $ gcloud storage managed-folders get-iam-policy \
-            gs://bucket/managed-folder/
+            gs://bucket/managed-folder/ \
+            --project=PROJECT_ID
 
     To output the IAM policy for gs://bucket/managed-folder to a file:
 
         $ gcloud storage managed-folders get-iam-policy \
-            gs://bucket/managed-folder/ > policy.txt
+            gs://bucket/managed-folder/ > policy.txt \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      URL
@@ -405,7 +422,7 @@ NOTES
 
 ### gcloud storage managed-folders remove-iam-policy-binding
 
-Adapted (not in the official docs): in this help text, the email addresses and domains on real email domains use the reserved `example.com` domain; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the IAM policy examples name the target project (`--project=PROJECT_ID`); the other email addresses and domains on real email domains use the reserved `example.com` domain; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -431,7 +448,8 @@ EXAMPLES
 
         $ gcloud storage managed-folders remove-iam-policy-binding \
             gs://bucket/managed-folder --member=user:john.doe@example.com \
-            --role=roles/storage.objectCreator
+            --role=roles/storage.objectCreator \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      URL
@@ -571,6 +589,13 @@ NOTES
         $ gcloud alpha storage managed-folders set-iam-policy
 ```
 
+Adapted (not in the official docs): read-only example in place of the removed `set-iam-policy` example; it shows the current IAM policy of the same resource and changes nothing (see Notes).
+
+```bash
+gcloud storage managed-folders get-iam-policy gs://bucket/managed-folder \
+    --project=PROJECT_ID
+```
+
 ### gcloud alpha storage managed-folders add-iam-policy-binding
 
 ```text
@@ -671,14 +696,56 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud storage managed-folders add-iam-policy-binding` | `URL` | POSITIONAL ARGUMENTS | URL of the managed folder to add IAM policy binding to. |
+| `gcloud storage managed-folders add-iam-policy-binding` | `--member=PRINCIPAL` | REQUIRED FLAGS | The principal to add the binding for. |
+| `gcloud storage managed-folders add-iam-policy-binding` | `--role=ROLE` | REQUIRED FLAGS | Role name to assign to the principal. |
+| `gcloud storage managed-folders add-iam-policy-binding` | `--condition=[KEY=VALUE,...]` | OPTIONAL FLAGS | A condition to include in the binding. |
+| `gcloud storage managed-folders add-iam-policy-binding` | `--condition-from-file=PATH_TO_FILE` | OPTIONAL FLAGS | Path to a local JSON or YAML file that defines the condition. |
+| `gcloud storage managed-folders create` | `URL [URL ...]` | POSITIONAL ARGUMENTS | The URLs of the folders to create. |
+| `gcloud storage managed-folders create` | `--additional-headers=HEADER=VALUE` | FLAGS | Includes arbitrary headers in storage API calls. |
+| `gcloud storage managed-folders delete` | `URL [URL ...]` | POSITIONAL ARGUMENTS | The URLs of the managed folders to delete. |
+| `gcloud storage managed-folders delete` | `--additional-headers=HEADER=VALUE` | FLAGS | Includes arbitrary headers in storage API calls. |
+| `gcloud storage managed-folders delete` | `--continue-on-error, -c` | FLAGS | If any operations are unsuccessful, the command will exit with a non-zero exit status after completing the remaining operations. |
+| `gcloud storage managed-folders describe` | `URL` | POSITIONAL ARGUMENTS | The URL of the managed folder to describe. |
+| `gcloud storage managed-folders describe` | `--additional-headers=HEADER=VALUE` | FLAGS | Includes arbitrary headers in storage API calls. |
+| `gcloud storage managed-folders describe` | `--raw` | FLAGS | Shows metadata in the format returned by the API instead of standardizing it. |
+| `gcloud storage managed-folders get-iam-policy` | `URL` | POSITIONAL ARGUMENTS | URL of the managed folder to get the IAM policy of. |
+| `gcloud storage managed-folders list` | `URL [URL ...]` | POSITIONAL ARGUMENTS | The URLs of the resources to list. |
+| `gcloud storage managed-folders list` | `--additional-headers=HEADER=VALUE` | FLAGS | Includes arbitrary headers in storage API calls. |
+| `gcloud storage managed-folders list` | `--raw` | FLAGS | Shows metadata in the format returned by the API instead of standardizing it. |
+| `gcloud storage managed-folders list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud storage managed-folders list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud storage managed-folders list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud storage managed-folders list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud storage managed-folders list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud storage managed-folders remove-iam-policy-binding` | `URL` | POSITIONAL ARGUMENTS | URL of managed folder to remove IAM policy binding from. |
+| `gcloud storage managed-folders remove-iam-policy-binding` | `--member=PRINCIPAL` | REQUIRED FLAGS | The principal to remove the binding for. |
+| `gcloud storage managed-folders remove-iam-policy-binding` | `--role=ROLE` | REQUIRED FLAGS | The role to remove the principal from. |
+| `gcloud storage managed-folders remove-iam-policy-binding` | `--all` | OPTIONAL FLAGS | Remove all bindings with this role and principal, irrespective of any conditions. |
+| `gcloud storage managed-folders remove-iam-policy-binding` | `--condition=[KEY=VALUE,...]` | OPTIONAL FLAGS | The condition of the binding that you want to remove. |
+| `gcloud storage managed-folders remove-iam-policy-binding` | `--condition-from-file=PATH_TO_FILE` | OPTIONAL FLAGS | Path to a local JSON or YAML file that defines the condition. |
+| `gcloud storage managed-folders set-iam-policy` | `URLS [URLS ...]` | POSITIONAL ARGUMENTS | URLs for managed folders to apply the IAM policy to. |
+| `gcloud storage managed-folders set-iam-policy` | `POLICY_FILE` | POSITIONAL ARGUMENTS | Path to a local JSON or YAML formatted file containing a valid policy. |
+| `gcloud storage managed-folders set-iam-policy` | `--continue-on-error, -c` | FLAGS | If any operations are unsuccessful, the command will exit with a non-zero exit status after completing the remaining operations. |
+| `gcloud storage managed-folders set-iam-policy` | `--etag=ETAG, -e ETAG` | FLAGS | Custom etag to set on IAM policy. |
+
 ## Notes
 
-- Removed from the official examples: the `set-iam-policy` example in `gcloud help` replaces the whole IAM policy of the resource with a local file, so running it with a file that lacks the existing bindings revokes them. To see the current policy, use the `get-iam-policy` command of the same group where it exists. To grant or revoke one role, use the `add-iam-policy-binding` / `remove-iam-policy-binding` commands of the same group where they exist; to replace a whole policy, follow the official IAM guide (https://cloud.google.com/iam/docs/managing-policies), which covers policy versions, conditions and the `etag`.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (IAM policy examples): the `add-iam-policy-binding` / `remove-iam-policy-binding` examples in `gcloud help` pass a short resource ID without `--project`, so gcloud takes the project from the `core/project` property and a same-named resource in another project could get the binding changed; the examples here add `--project=PROJECT_ID` (replace it with the target project, or use the fully qualified resource name).
+- Removed from the official examples: the `set-iam-policy` example in `gcloud help` replaces the whole IAM policy of the resource with a local file, so running it with a file that lacks the existing bindings revokes them. To grant or revoke one role, use the `add-iam-policy-binding` / `remove-iam-policy-binding` commands of the same group where they exist; to replace a whole policy, follow the official IAM guide (https://cloud.google.com/iam/docs/managing-policies), which covers policy versions, conditions and the `etag`. The read-only `get-iam-policy` example after the help text shows the current policy of the same resource.
 - Role ID: `gcloud help` writes `roles/customRoleName` in the example and its description, but it is not listed in the IAM roles reference pages of the gcp-* skills (generated from the roles-permissions pages retrieved 2026-11-14), so this page uses the `ROLE_ID` placeholder in both (Adapted); replace it with the ID of the role to grant or to remove.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
+- Corrected from the official docs (IAM policy examples): the `get-iam-policy` examples in `gcloud help` pass a short resource ID without `--project`, so gcloud takes the project from the `core/project` property and could show the policy or permissions of a same-named resource in another project; the examples here add `--project=PROJECT_ID` (replace it with the target project, or use the fully qualified resource name).
 - Corrected from the official docs (email addresses in examples and flag descriptions): the help text uses `test-user@gmail.com`, `test123@example.domain.com`, `domain:example.domain.com` (in flag descriptions or examples), on real email domains rather than a reserved example domain; copying one into a command could change access for, or send mail to, a real account, so this page writes `test-user@example.com` for `test-user@gmail.com`, `SERVICE_ACCOUNT_NAME@PROJECT_ID.iam.gserviceaccount.com` for `test123@example.domain.com`, `domain:example.com` for `domain:example.domain.com`.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Corrected from the official docs (runnable form only; the help text above is verbatim): the custom-role example passes `--role=roles/customRoleName`; the `roles/` prefix names predefined roles, and a custom role is addressed by its full name (`projects/PROJECT_ID/roles/ROLE_ID` or `organizations/ORGANIZATION_ID/roles/ROLE_ID`), so the runnable form uses `projects/my-project/roles/customRoleName`.
-- Text taken verbatim (except the examples marked Adapted (see the Corrected and Removed lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
+- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the custom-role example passes `--role=roles/customRoleName`; the `roles/` prefix names predefined roles, and a custom role is addressed by its full name (`projects/PROJECT_ID/roles/ROLE_ID` or `organizations/ORGANIZATION_ID/roles/ROLE_ID`), so the runnable form uses `projects/my-project/roles/customRoleName`.
+- Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected and Removed lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected and Removed lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/storage/managed-folders (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
