@@ -2,7 +2,7 @@
 
 State slice returned by `useViewportStore()`; for example to read the current zoom level inside a node.
 
-## 型定義
+## Signature / Usage
 
 ```typescript
 type ViewportStore = {
@@ -13,16 +13,7 @@ type ViewportStore = {
 };
 ```
 
-## プロパティ
-
-| Name | Type | Description |
-|------|------|-------------|
-| `paneDragging` | `boolean` | Whether the pane is being dragged |
-| `transform` | `Transform` | `[x, y, zoom]` |
-| `width` | `number` | Flow container width |
-| `height` | `number` | Flow container height |
-
-## 使用例
+### 使用例
 
 ```tsx
 import { useViewportStore, type ViewportStore } from '@xyflow/react';
@@ -40,11 +31,20 @@ export function ViewportLookup() {
 }
 ```
 
-## 注意点
+## Options / Props
+
+| Name | Type | Description |
+|------|------|-------------|
+| `paneDragging` | `boolean` | Whether the pane is being dragged |
+| `transform` | `Transform` | `[x, y, zoom]` |
+| `width` | `number` | Flow container width |
+| `height` | `number` | Flow container height |
+
+## Notes
 
 - State shape of the store returned by `useViewportStore()` (v13).
 - Source: https://reactflow.dev/api-reference/types/viewport-store (fetched 2026-12-10); https://github.com/xyflow/xyflow/blob/%40xyflow/react%4013.0.3/packages/react/CHANGELOG.md (13.0.0)
 
-## 関連
+## Related
 
 - [ReactFlowStoreApi](./ReactFlowStoreApi.md)

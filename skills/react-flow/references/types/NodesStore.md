@@ -2,7 +2,7 @@
 
 State slice returned by `useNodesStore()`: the `nodes` array plus lookups of internal nodes by id and of child nodes by parent id.
 
-## 型定義
+## Signature / Usage
 
 ```typescript
 type NodesStore<NodeType extends Node = Node> = {
@@ -13,16 +13,7 @@ type NodesStore<NodeType extends Node = Node> = {
 };
 ```
 
-## プロパティ
-
-| Name | Type | Description |
-|------|------|-------------|
-| `nodes` | `NodeType[]` | Nodes array |
-| `nodeLookup` | `NodeLookup<InternalNode<NodeType>>` | Internal nodes by id |
-| `parentLookup` | `ParentLookup<InternalNode<NodeType>>` | Child nodes by parent id |
-| `nodesInitialized` | `boolean` | Whether all nodes have been measured |
-
-## 使用例
+### 使用例
 
 ```tsx
 import { useNodesStore, type NodesStore } from '@xyflow/react';
@@ -40,11 +31,20 @@ export function NodesInspector() {
 }
 ```
 
-## 注意点
+## Options / Props
+
+| Name | Type | Description |
+|------|------|-------------|
+| `nodes` | `NodeType[]` | Nodes array |
+| `nodeLookup` | `NodeLookup<InternalNode<NodeType>>` | Internal nodes by id |
+| `parentLookup` | `ParentLookup<InternalNode<NodeType>>` | Child nodes by parent id |
+| `nodesInitialized` | `boolean` | Whether all nodes have been measured |
+
+## Notes
 
 - State shape of the store returned by `useNodesStore()` (v13). Lookups are `Map`s.
 - Source: https://reactflow.dev/api-reference/types/nodes-store (fetched 2026-12-10); https://github.com/xyflow/xyflow/blob/%40xyflow/react%4013.0.3/packages/react/CHANGELOG.md (13.0.0)
 
-## 関連
+## Related
 
 - [ReactFlowStoreApi](./ReactFlowStoreApi.md)

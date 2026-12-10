@@ -2,23 +2,13 @@
 
 Returns the node with the given ID. The component re-renders whenever that node changes (selection, position, data, ...). New in v13.
 
-## Signature
+## Signature / Usage
 
 ```ts
 useNode<NodeType extends Node = Node>(id: string): NodeType | undefined
 ```
 
-## Parameters
-
-| Name | Type | Description |
-|------|------|-------------|
-| `id` | `string` | ID of the node to return |
-
-## Returns
-
-`NodeType | undefined`
-
-## 使用例
+### 使用例
 
 ```tsx
 import { useNode } from '@xyflow/react';
@@ -30,13 +20,23 @@ export default function ({ id }) {
 }
 ```
 
-## 注意点
+## Options / Props
+
+| Name | Type | Description |
+|------|------|-------------|
+| `id` | `string` | ID of the node to return |
+
+### Returns
+
+`NodeType | undefined`
+
+## Notes
 
 - Accepts a generic type argument of a custom node type: `useNode<CustomNodeType>(id)`.
 - v13: subscribing to one node (`useNode`) or one edge (`useEdge`) re-renders only when that element changes, which is the fine-grained alternative to `useNodes`.
 - Source: https://reactflow.dev/api-reference/hooks/use-node (fetched 2026-12-10); https://github.com/xyflow/xyflow/blob/%40xyflow/react%4013.0.3/packages/react/CHANGELOG.md (13.0.0)
 
-## 関連
+## Related
 
 - [useNodes.md](./useNodes.md)
 - [useEdge.md](./useEdge.md)

@@ -2,7 +2,7 @@
 
 `@xyflow/react` v12 から v13 へのマイグレーションガイド。v13 はパフォーマンス改善が中心で、ほとんどのアプリは小さな変更で移行できる。React 18 と Zustand 5 が必須で、UMD ビルドは廃止された。
 
-## 詳細説明
+## Signature / Usage
 
 ### インストール
 
@@ -185,8 +185,6 @@ if (!reached) {
 - `useReactFlow().changeParent(nodeId, parentId)`: 画面上の位置を保ったまま親ノードを変更する
 - 親ノードを子ノードより前に並べる必要がなくなった
 
-## コード例
-
 ### 変更ハンドラーの移行 (v12 → v13)
 
 ```tsx
@@ -217,7 +215,7 @@ export default function Flow() {
 }
 ```
 
-## 注意点
+## Notes
 
 - Source: https://reactflow.dev/learn/troubleshooting/migrate-to-v13 (fetched 2026-12-10), https://github.com/xyflow/xyflow/blob/%40xyflow/react%4013.0.3/packages/react/CHANGELOG.md (13.0.0 – 13.0.3)
 - `@xyflow/react` 13.0.3 (`@xyflow/system` 1.0.1) の `package.json` は `react >=18` を peer dependency、`zustand ^5.0.15` を dependency に持つ
@@ -225,7 +223,7 @@ export default function Flow() {
 - ガイドに載っていない 13.0.0 の変更 (CHANGELOG): 内部ストアの `lib` ("react") エントリの削除。13.0.1〜13.0.3 はパッチ (npm の README、矢印キー移動時にアナウンスする座標を移動後に変更、`EdgeToolbar` の `zIndex`、MiniMap `zoomStep` の既定値の記載修正)
 - v12 以前のページ (`useStore` / `useStoreApi` / `useHandleConnections` / `HandleConnection` / `Handle` / `applyNodeChanges` / `applyEdgeChanges`) は v12 までの記述として残してあり、各ページ冒頭と Notes に v13 での扱いを明記している
 
-## 関連
+## Related
 
 - [./migrate-to-v12.md](./migrate-to-v12.md)
 - [./common-errors.md](./common-errors.md)

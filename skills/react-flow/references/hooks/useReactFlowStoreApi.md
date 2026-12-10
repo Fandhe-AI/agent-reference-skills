@@ -2,24 +2,13 @@
 
 Returns the Zustand store APIs of React Flow's individual stores so state can be read or updated on demand without subscribing. v13 name of the removed `useStoreApi` (the single store was split into six).
 
-## Signature
+## Signature / Usage
 
 ```ts
 useReactFlowStoreApi<NodeType extends Node = Node, EdgeType extends Edge = Edge>(): ReactFlowStoreApi<NodeType, EdgeType>
 ```
 
-## Returns
-
-| Name | Type |
-|------|------|
-| `optionsStore` | `StoreApi<ReactFlowState<NodeType, EdgeType>>` |
-| `viewportStore` | `StoreApi<ViewportStore>` |
-| `connectionStore` | `StoreApi<ConnectionStore<NodeType>>` |
-| `nodesStore` | `StoreApi<NodesStore<NodeType>>` |
-| `edgesStore` | `StoreApi<EdgesStore<EdgeType>>` |
-| `selectionStore` | `StoreApi<SelectionStore>` |
-
-## 使用例
+### 使用例
 
 ```tsx
 import { useState, useCallback } from 'react';
@@ -53,13 +42,24 @@ function Flow() {
 }
 ```
 
-## 注意点
+## Options / Props
+
+| Name | Type |
+|------|------|
+| `optionsStore` | `StoreApi<ReactFlowState<NodeType, EdgeType>>` |
+| `viewportStore` | `StoreApi<ViewportStore>` |
+| `connectionStore` | `StoreApi<ConnectionStore<NodeType>>` |
+| `nodesStore` | `StoreApi<NodesStore<NodeType>>` |
+| `edgesStore` | `StoreApi<EdgesStore<EdgeType>>` |
+| `selectionStore` | `StoreApi<SelectionStore>` |
+
+## Notes
 
 - Use only when no dedicated hook (`useReactFlow`, `useViewport`, ...) fits. Accepts generic type arguments of custom node and edge types.
 - Computing a value on demand (this hook) versus subscribing to it (`useNodesStore`) is a trade-off between heavy event handlers and unnecessary re-renders.
 - Source: https://reactflow.dev/api-reference/hooks/use-react-flow-store-api (fetched 2026-12-10); https://github.com/xyflow/xyflow/blob/%40xyflow/react%4013.0.3/packages/react/CHANGELOG.md (13.0.0)
 
-## 関連
+## Related
 
 - [useNodesStore.md](./useNodesStore.md)
 - [useStoreApi.md](./useStoreApi.md)

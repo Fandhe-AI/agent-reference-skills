@@ -2,7 +2,7 @@
 
 State slice returned by `useSelectionStore()`: information about the selection box drawn by the user.
 
-## 型定義
+## Signature / Usage
 
 ```typescript
 type SelectionStore = {
@@ -10,13 +10,7 @@ type SelectionStore = {
 };
 ```
 
-## プロパティ
-
-| Name | Type | Description |
-|------|------|-------------|
-| `userSelectionRect` | `SelectionRect \| null` | Selection box currently drawn by the user |
-
-## 使用例
+### 使用例
 
 Adapted (not in the official docs): adds a `null` check for `userSelectionRect` and uses the CSS function `translate(...)` instead of `transform(...)`.
 
@@ -43,12 +37,18 @@ export function SelectionBoxInspector() {
 }
 ```
 
-## 注意点
+## Options / Props
+
+| Name | Type | Description |
+|------|------|-------------|
+| `userSelectionRect` | `SelectionRect \| null` | Selection box currently drawn by the user |
+
+## Notes
 
 - Corrected from the official docs: `userSelectionRect` is typed `SelectionRect | null` but the API page's example reads its fields without a null check and uses a non-existent CSS function `transform(...)`; the example guards against `null` and uses `translate(...)`.
 - State shape of the store returned by `useSelectionStore()` (v13).
 - Source: https://reactflow.dev/api-reference/types/selection-store (fetched 2026-12-10); https://github.com/xyflow/xyflow/blob/%40xyflow/react%4013.0.3/packages/react/CHANGELOG.md (13.0.0)
 
-## 関連
+## Related
 
 - [ReactFlowStoreApi](./ReactFlowStoreApi.md)

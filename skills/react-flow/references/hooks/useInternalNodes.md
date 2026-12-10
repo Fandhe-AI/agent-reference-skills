@@ -2,23 +2,13 @@
 
 Returns the internal node objects for the given node IDs. The component re-renders whenever any of the selected nodes changes. Plural counterpart of `useInternalNode`.
 
-## Signature
+## Signature / Usage
 
 ```ts
 useInternalNodes<NodeType extends Node = Node>(ids: readonly string[]): InternalNode<NodeType>[]
 ```
 
-## Parameters
-
-| Name | Type | Description |
-|------|------|-------------|
-| `ids` | `readonly string[]` | IDs of the nodes to observe; an empty array returns no nodes |
-
-## Returns
-
-`InternalNode<NodeType>[]`
-
-## 使用例
+### 使用例
 
 ```tsx
 import { useInternalNodes } from '@xyflow/react';
@@ -37,12 +27,22 @@ export default function () {
 }
 ```
 
-## 注意点
+## Options / Props
+
+| Name | Type | Description |
+|------|------|-------------|
+| `ids` | `readonly string[]` | IDs of the nodes to observe; an empty array returns no nodes |
+
+### Returns
+
+`InternalNode<NodeType>[]`
+
+## Notes
 
 - Accepts a generic type argument of a custom node type: `useInternalNodes<CustomNodeType>([...])`.
 - Source: https://reactflow.dev/api-reference/hooks/use-internal-nodes (fetched 2026-12-10); https://github.com/xyflow/xyflow/blob/%40xyflow/react%4013.0.3/packages/react/CHANGELOG.md (13.0.0)
 
-## 関連
+## Related
 
 - [useInternalNode.md](./useInternalNode.md)
 - [useNode.md](./useNode.md)

@@ -2,7 +2,7 @@
 
 State slice returned by `useEdgesStore()`: lookups for edges by id and connections by node id.
 
-## 型定義
+## Signature / Usage
 
 ```typescript
 type EdgesStore<EdgeType extends Edge = Edge> = {
@@ -12,15 +12,7 @@ type EdgesStore<EdgeType extends Edge = Edge> = {
 };
 ```
 
-## プロパティ
-
-| Name | Type | Description |
-|------|------|-------------|
-| `edges` | `EdgeType[]` | Edges array |
-| `edgeLookup` | `EdgeLookup<EdgeType>` | Edges by id |
-| `connectionLookup` | `ConnectionLookup` | Connections by node id |
-
-## 使用例
+### 使用例
 
 ```tsx
 import { useEdgesStore, type EdgesStore } from '@xyflow/react';
@@ -38,11 +30,19 @@ export function EdgesInspector() {
 }
 ```
 
-## 注意点
+## Options / Props
+
+| Name | Type | Description |
+|------|------|-------------|
+| `edges` | `EdgeType[]` | Edges array |
+| `edgeLookup` | `EdgeLookup<EdgeType>` | Edges by id |
+| `connectionLookup` | `ConnectionLookup` | Connections by node id |
+
+## Notes
 
 - State shape of the store returned by `useEdgesStore()` (v13). Lookups are `Map`s.
 - Source: https://reactflow.dev/api-reference/types/edges-store (fetched 2026-12-10); https://github.com/xyflow/xyflow/blob/%40xyflow/react%4013.0.3/packages/react/CHANGELOG.md (13.0.0)
 
-## 関連
+## Related
 
 - [ReactFlowStoreApi](./ReactFlowStoreApi.md)
