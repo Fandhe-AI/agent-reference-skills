@@ -167,7 +167,7 @@ spark = SparkSession.builder \
 # Read S3 Storage Lens data
 df = spark.read \
     .format("iceberg") \
-    .load("s3tablescatalog.lens_my-config_exp.default_storage_metrics")
+    .load("s3tablescatalog.`lens_my-config_exp`.default_storage_metrics")
 
 # Analyze data
 df.filter("record_type = 'BUCKET'") \
@@ -249,7 +249,7 @@ LIMIT 100;                                             -- Result limit
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-lens-s3-tables-querying.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-lens-s3-tables-querying.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Corrected from the official docs: the Spark example in the source registers the catalog as `s3tablescatalog` but loads `s3tablescatalog/aws-s3.lens_my-config_exp.default_storage_metrics`; a Spark table identifier must start with the registered catalog name, so the identifier is changed to `s3tablescatalog.lens_my-config_exp.default_storage_metrics`. The source does not point the catalog at the `aws-s3` table bucket, so the `spark.sql.catalog.s3tablescatalog.glue.id` setting (`<account-id>:s3tablescatalog/aws-s3`) is added, following the `glue.id` form in the bundled `accessing-tables/s3-tables-integrating-emr.md`; replace `<account-id>` with your AWS account ID.
+- Corrected from the official docs: the Spark example in the source registers the catalog as `s3tablescatalog` but loads `s3tablescatalog/aws-s3.lens_my-config_exp.default_storage_metrics`; a Spark table identifier must start with the registered catalog name, so the identifier is changed to ``s3tablescatalog.`lens_my-config_exp`.default_storage_metrics``; the namespace contains a hyphen, so Spark requires it to be quoted with backticks. The source does not point the catalog at the `aws-s3` table bucket, so the `spark.sql.catalog.s3tablescatalog.glue.id` setting (`<account-id>:s3tablescatalog/aws-s3`) is added, following the `glue.id` form in the bundled `accessing-tables/s3-tables-integrating-emr.md`; replace `<account-id>` with your AWS account ID.
 - The source's "Next steps" link list is omitted.
 
 ## Related
