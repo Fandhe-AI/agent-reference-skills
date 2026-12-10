@@ -47,8 +47,8 @@ EXAMPLES
 
         $ gcloud bigtable instances create my-instance-id \
             --display-name="My Instance" \
-            --cluster-config=id=ID,zone=us-east1-c \
-            --cluster-config=id=ID,zone=us-west1-c,nodes=3 \
+            --cluster-config=id=CLUSTER_ID_1,zone=us-east1-c \
+            --cluster-config=id=CLUSTER_ID_2,zone=us-west1-c,nodes=3 \
             --project=PROJECT_ID
 
     To create an instance with HDD storage and 10 nodes, run:
