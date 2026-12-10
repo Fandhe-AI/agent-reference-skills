@@ -86,7 +86,6 @@ For a complete list of Amazon S3 endpoints, see [Amazon S3 endpoints and quotas]
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/WebsiteEndpoints.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/WebsiteEndpoints.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Caution: a website endpoint serves only publicly readable content and supports GET and HEAD requests over HTTP only; HTTPS and access points are not supported. The source recommends AWS Amplify Hosting or Amazon CloudFront when HTTPS is needed, and notes that Requester Pays buckets return `403 Access Denied` on a website endpoint.
 
 ## Related
 

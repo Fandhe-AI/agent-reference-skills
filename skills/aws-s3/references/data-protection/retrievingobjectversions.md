@@ -98,7 +98,6 @@ For information about restoring a previous object version, see [Restoring previo
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/RetrievingObjectVersions.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/RetrievingObjectVersions.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Omitted: the diagram images, because this skill does not keep images.
 - The `Note` in the console section says "For an example, see the AWS CLI tab"; the page has no tabs, and the AWS CLI example that copies a previous version in place is on [Restoring previous versions](./restoringpreviousversions.md).
-- Caution: deleting the current version in the console steps permanently removes that version (the dialog requires entering `permanently delete`).
 - Distance: this page is about retrieving object versions in Amazon S3; for Cloudflare R2 see cloudflare-storage, for Google Cloud Storage see gcp-storage, and for Supabase Storage see supabase.
 
 ## Related

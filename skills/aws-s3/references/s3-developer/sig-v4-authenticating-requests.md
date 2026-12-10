@@ -60,7 +60,6 @@ Signature=fe5f80f77d5fa3beca038a248ff027d0445342fe2855ddc963176630326f1024
 <!-- markdownlint-disable-next-line MD037 -->
 - Adapted (not in the official docs): the source says "** Verification of the identity of the requester**"; the spaces inside the emphasis markers were removed (markdownlint MD037).
 - Omitted: the list item "HTTP Authorization header", because it says that all Amazon S3 REST operations except POST uploads require this header; https://docs.aws.amazon.com/AmazonS3/latest/developerguide/RESTCommonRequestHeaders.html (retrieved 2026-12-02) states "For anonymous requests this header is not required."
-- Caution: https://docs.aws.amazon.com/AmazonS3/latest/developerguide/specify-signature-version.html (retrieved 2026-12-02) states "Signature Version 2 is being turned off (deprecated) in Amazon S3."
 
 ## Related
 

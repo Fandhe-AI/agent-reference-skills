@@ -83,37 +83,6 @@ Follow the steps to create and subscribe to an Amazon Simple Queue Service (Amaz
 
    1. Choose **Save**.
 
-1. (Optional) If the Amazon SQS queue or the Amazon SNS topic is server-side encryption enabled with AWS Key Management Service (AWS KMS), add the following policy to the associated symmetric encryption customer managed key.
-
-   You must add the policy to a customer managed key because you cannot modify the AWS managed key for Amazon SQS or Amazon SNS.
-
-   *JSON*
-
-   ```json
-   {
-       "Version":"2012-10-17",
-       "Id": "example-ID",
-       "Statement": [
-           {
-               "Sid": "example-statement-ID",
-               "Effect": "Allow",
-               "Principal": {
-                   "Service": "s3.amazonaws.com"
-               },
-               "Action": [
-                   "kms:GenerateDataKey",
-                   "kms:Decrypt"
-               ],
-               "Resource": "*"
-           }
-       ]
-   }
-   ```
-
-   For more information about using SSE for Amazon SQS and Amazon SNS with AWS KMS, see the following:
-   - [Key management](https://docs.aws.amazon.com/sns/latest/dg/sns-key-management.html) in the *Amazon Simple Notification Service Developer Guide*.
-   - [Key management](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-key-management.html) in the *Amazon Simple Queue Service Developer Guide*.
-
 1. Note the queue ARN.
 
    The SQS queue that you created is another resource in your AWS account. It has a unique Amazon Resource Name (ARN). You need this ARN in the next step. The ARN is of the following format:
@@ -192,8 +161,8 @@ Now, you can test the setup by uploading an object to your bucket and verifying 
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/ways-to-add-notification-config-to-bucket.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/ways-to-add-notification-config-to-bucket.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Dropped languages: .NET, Java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
-- Caution: the KMS key policy example uses `"Resource": "*"` and the `s3.amazonaws.com` service principal without a condition; in a KMS key policy `"*"` refers to the key the policy is attached to. The example is intentionally broad; narrow it for real use, for example with `aws:SourceArn` and `aws:SourceAccount` condition keys.
 - Corrected from the official docs: the source says "sqs-getting-started.htmlReceiveMessage.html"; https://docs.aws.amazon.com/AmazonS3/latest/userguide/ways-to-add-notification-config-to-bucket.html (retrieved 2026-12-10) renders the same broken link, which does not resolve to an Amazon SQS Developer Guide page, and the same page links the Amazon SQS getting-started guide as https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-getting-started.html, so the "Receiving a Message" link points to that page.
+- Omitted: the optional step of "Step 1: Create an Amazon SQS queue" that adds a policy to the customer managed key when the queue or topic uses SSE-KMS (its policy example and links), because the policy grants `kms:GenerateDataKey` and `kms:Decrypt` to the `s3.amazonaws.com` service principal with `"Resource": "*"` and no `aws:SourceArn` or `aws:SourceAccount` condition; narrowing it would need conditions that the source does not give.
 
 ## Related
 

@@ -95,7 +95,6 @@ This creates a new current version of the object with the content from the speci
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/RestoringPreviousVersions.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/RestoringPreviousVersions.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Omitted: the diagram images, because this skill does not keep images.
 - Omitted: the "Using the AWS SDKs" section (the Python tab with `rollback_object` and the paragraph that introduces it), because `bucket.object_versions.filter(Prefix=object_key)` selects every key that begins with `object_key` (the ListObjectVersions `Prefix` selects "only those keys that begin with the specified prefix", see `../api/s3/operations-3.md`), so the loop would also permanently delete versions of other keys that share the prefix; fixing it would need code that the source does not show.
-- Caution: the console steps that delete the current version remove it permanently; the AWS CLI `copy-object` example keeps every existing version and creates a new current version.
 - The source marks user input placeholders with `{{...}}` (and `{{{{...}}}}` where the value sits inside another placeholder); they are kept verbatim.
 - Distance: this page is about restoring object versions in Amazon S3; for Cloudflare R2 see cloudflare-storage, for Google Cloud Storage see gcp-storage, and for Supabase Storage see supabase.
 

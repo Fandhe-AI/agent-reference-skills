@@ -191,7 +191,6 @@ To enable the CloudWatch publishing option by using the Amazon S3 REST API, you 
 - Adapted (not in the official docs): the source says "Home Region **"; changed to "Home Region**" to remove the space inside the emphasis markers.
 - Adapted (not in the official docs): the source's organization-level (`AwsOrg`) example also sets `Exclude.Buckets`; the same page states "When you create an organization-level configuration that includes all accounts, you can include or exclude only Regions, not buckets.", so the `Buckets` entry is removed from the example.
 - The source's closing "Next steps" paragraph and its link list are omitted.
-- Caution: `put-storage-lens-configuration` submits the whole configuration for the given `--config-id`. The S3 Tables variant page of this skill (https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens-disabling.html, retrieved 2026-12-02) states that the operation "replaces the entire configuration" and says to include the dashboard's existing settings, such as its scope, advanced tier categories, CloudWatch publishing, and export destination. Do the same before you run the example against an existing dashboard.
 
 ## Related
 

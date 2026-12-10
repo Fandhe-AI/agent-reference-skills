@@ -113,7 +113,6 @@ You can use presigned URLs that are valid for more than 7 days that you will sen
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/developerguide/specify-signature-version.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/developerguide/specify-signature-version.md; retrieved 2026-12-02; guide Document history latest entry 2026-06-15)
 - The SDK table and the PowerShell cmdlet blocks are kept as in the source (a table and untagged code blocks, not language tabs).
-- Caution: the source says Signature Version 2 "is being turned off (deprecated)" without a date; it does not give the cut-off dates for the Regions that still accept it.
 
 ## Related
 

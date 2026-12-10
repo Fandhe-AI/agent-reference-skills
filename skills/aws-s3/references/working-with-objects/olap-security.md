@@ -44,7 +44,7 @@ The `describe-managed-prefix-lists` subnets support gateway virtual private clou
 
 ### Object Lambda Access Point CORS support
 
-When S3 Object Lambda receives a request from a browser or the request includes an `Origin` header, S3 Object Lambda always adds an `Access-Control-Allow-Origin: *` response header.
+When S3 Object Lambda receives a request from a browser or the request includes an `Origin` header, S3 Object Lambda always adds an `"AllowedOrigins":"*"` header field.
 
 For more information, see [Using cross-origin resource sharing (CORS)](https://docs.aws.amazon.com/AmazonS3/latest/userguide/cors.html).
 
@@ -105,7 +105,6 @@ Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/olap-po
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/olap-security.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/olap-security.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/olap-policies.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed because it grants the `lambda:InvokeFunction` permission (limited with `aws:CalledVia`) that this page says is required.
-- Corrected from the official docs: the source page says S3 Object Lambda adds an `"AllowedOrigins":"*"` header field. `AllowedOrigins` is a property name in a CORS configuration, not a response header; the header a browser evaluates is `Access-Control-Allow-Origin`, so the sentence names that header.
 - Corrected from the official docs: in the borrowed policy, `s3:List*` (for example, `s3:ListBucket`) applies to the access point ARN itself, so the `Resource` lists the access point ARN and the object ARN separately.
 
 ## Related
