@@ -88,7 +88,7 @@
 | Listing all Storage Lens groups | Learn how to list all Amazon S3 Storage Lens groups in an account and home Region. | [storage-lens-groups-list.md](./storage-lens-groups-list.md) |
 | Viewing Storage Lens group details | Learn how to view the configuration details of an Amazon S3 Storage Lens group. | [storage-lens-groups-view.md](./storage-lens-groups-view.md) |
 | Deleting a Storage Lens group | Learn how to delete an Amazon S3 Storage Lens group. | [storage-lens-groups-delete.md](./storage-lens-groups-delete.md) |
-| Cataloging and analyzing your data with S3 Inventory |  | [storage-inventory.md](./storage-inventory.md) |
+| Cataloging and analyzing your data with S3 Inventory | Overview of S3 Inventory, its output formats (CSV, ORC, Parquet), and the metadata fields reported for objects. | [storage-inventory.md](./storage-inventory.md) |
 | Configuring Amazon S3 Inventory | Configure Amazon S3 Inventory to generate automated reports about your objects and metadata. | [configure-inventory.md](./configure-inventory.md) |
 | Locating your inventory list | Learn where Amazon S3 Inventory lists are located. | [storage-inventory-location.md](./storage-inventory-location.md) |
 | Setting up Amazon S3 Event Notifications for inventory completion | Learn how to set up Amazon S3 Event Notifications to be notified when an inventory list is published. | [storage-inventory-notification.md](./storage-inventory-notification.md) |

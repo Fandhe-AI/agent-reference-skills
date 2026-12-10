@@ -12,9 +12,11 @@ Amazon S3 can publish events to an Amazon Simple Notification Service (Amazon SN
 
 The following notification configuration defines that all `manifest.checksum` files newly added to the destination bucket are processed by the AWS Lambda `cloud-function-list-write`.
 
+Adapted (not in the official docs): the Lambda notification uses `CloudFunctionConfiguration` instead of `QueueConfiguration`, and the Lambda ARN includes the `function:` resource type.
+
 ```xml
 <NotificationConfiguration>
-  <QueueConfiguration>
+  <CloudFunctionConfiguration>
       <Id>1</Id>
       <Filter>
           <S3Key>
@@ -28,9 +30,9 @@ The following notification configuration defines that all `manifest.checksum` fi
               </FilterRule>
           </S3Key>
      </Filter>
-     <CloudFunction>arn:aws:lambda:{{us-west-2}}:{{222233334444}}:cloud-function-list-write</CloudFunction>
+     <CloudFunction>arn:aws:lambda:{{us-west-2}}:{{222233334444}}:function:cloud-function-list-write</CloudFunction>
      <Event>s3:ObjectCreated:*</Event>
-  </QueueConfiguration>
+  </CloudFunctionConfiguration>
   </NotificationConfiguration>
 ```
 
@@ -39,6 +41,7 @@ For more information, see [Using AWS Lambda with Amazon S3](https://docs.aws.ama
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-inventory-notification.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-inventory-notification.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Corrected from the official docs: Lambda targets are configured with `CloudFunctionConfiguration` (not `QueueConfiguration`), and a Lambda function ARN has the form `arn:aws:lambda:region:account:function:name`.
 - The source marks user input placeholders with `{{...}}`; they are kept verbatim.
 
 ## Related

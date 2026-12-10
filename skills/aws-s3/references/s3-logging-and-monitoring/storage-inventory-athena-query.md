@@ -132,13 +132,13 @@ Athena can query Amazon S3 Inventory files in [Apache optimized row columnar (OR
 1. You can now run various queries on your inventory, as shown in the following examples. Replace each `{{user input placeholder}}` with your own information.
 
    ```sql
-   # Get a list of the latest inventory report dates available.
+   -- Get a list of the latest inventory report dates available.
    SELECT DISTINCT dt FROM {{your_table_name}} ORDER BY 1 DESC limit 10;
              
-   # Get the encryption status for a provided report date.
+   -- Get the encryption status for a provided report date.
    SELECT encryption_status, count(*) FROM {{your_table_name}} WHERE dt = '{{YYYY-MM-DD-HH-MM}}' GROUP BY encryption_status;
              
-   # Get the encryption status for inventory report dates in the provided range.
+   -- Get the encryption status for inventory report dates in the provided range.
    SELECT dt, encryption_status, count(*) FROM {{your_table_name}} 
    WHERE dt > '{{YYYY-MM-DD-HH-MM}}' AND dt < '{{YYYY-MM-DD-HH-MM}}' GROUP BY dt, encryption_status;
    ```
@@ -146,7 +146,7 @@ Athena can query Amazon S3 Inventory files in [Apache optimized row columnar (OR
    When you configure S3 Inventory to add the Object Access Control List (Object ACL) field to an inventory report, the report displays the value for the Object ACL field as a base64-encoded string. To get the decoded value in JSON for the Object ACL field, you can query this field by using Athena. See the following query examples. For more information about the Object ACL field, see [Working with the Object ACL field](https://docs.aws.amazon.com/AmazonS3/latest/userguide/objectacl.html).
 
    ```sql
-   # Get the S3 keys that have Object ACL grants with public access.
+   -- Get the S3 keys that have Object ACL grants with public access.
    WITH grants AS (
        SELECT key,
            CAST(
@@ -161,8 +161,10 @@ Athena can query Amazon S3 Inventory files in [Apache optimized row columnar (OR
    WHERE element_at(grant, 'uri') = 'http://acs.amazonaws.com/groups/global/AllUsers'
    ```
 
+   Adapted (not in the official docs): the SQL comments use `--` (Athena does not accept `#`), the column is `object_owner`, and the ACL count query decodes the base64 value first.
+
    ```sql
-   # Get the S3 keys that have Object ACL grantees in addition to the object owner.
+   -- Get the S3 keys that have Object ACL grantees in addition to the object owner.
    WITH grants AS 
        (SELECT key,
        from_utf8(from_base64(object_access_control_list)) AS object_access_control_list,
@@ -172,13 +174,13 @@ Athena can query Amazon S3 Inventory files in [Apache optimized row columnar (OR
        FROM {{your_table_name}})
    SELECT key,
           grant,
-          objectowner
+          object_owner
    FROM grants, UNNEST(grants_array) AS t(grant)
    WHERE cardinality(grants_array) > 1 AND element_at(grant, 'canonicalId') != object_owner;
    ```
 
    ```sql
-   # Get the S3 keys with READ permission that is granted in the Object ACL. 
+   -- Get the S3 keys with READ permission that is granted in the Object ACL. 
    WITH grants AS (
        SELECT key,
            CAST(
@@ -194,7 +196,7 @@ Athena can query Amazon S3 Inventory files in [Apache optimized row columnar (OR
    ```
 
    ```sql
-   # Get the S3 keys that have Object ACL grants to a specific canonical user ID.
+   -- Get the S3 keys that have Object ACL grants to a specific canonical user ID.
    WITH grants AS (
        SELECT key,
            CAST(
@@ -210,10 +212,10 @@ Athena can query Amazon S3 Inventory files in [Apache optimized row columnar (OR
    ```
 
    ```sql
-   # Get the number of grantees on the Object ACL.
+   -- Get the number of grantees on the Object ACL.
    SELECT key,
           object_access_control_list,
-          json_array_length(json_extract(object_access_control_list,'$.grants')) AS grants_count
+          json_array_length(json_extract(from_utf8(from_base64(object_access_control_list)),'$.grants')) AS grants_count
    FROM {{your_table_name}};
    ```
 
@@ -222,6 +224,7 @@ For more information about using Athena, see the [Amazon Athena User Guide](http
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-inventory-athena-query.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-inventory-athena-query.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Corrected from the official docs: Athena SQL comments use `--` rather than `#`; `objectowner` is `object_owner`; the grantee-count query applies `from_utf8(from_base64(...))` before `json_extract`.
 - The source marks user input placeholders with `{{...}}`; they are kept verbatim.
 
 ## Related
