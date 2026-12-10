@@ -336,19 +336,19 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The queue name. For example. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/queues/{queuesId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
+| `name` | path | string | yes | Required. The queue name. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/queues/{queuesId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
 
 ### `cloudtasks.projects.locations.queues.purge` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The queue name. For example. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/queues/{queuesId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
+| `name` | path | string | yes | Required. The queue name. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/queues/{queuesId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
 
 ### `cloudtasks.projects.locations.queues.resume` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The queue name. For example. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/queues/{queuesId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
+| `name` | path | string | yes | Required. The queue name. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/queues/{queuesId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
 
 ### `cloudtasks.projects.locations.queues.setIamPolicy` parameters
 

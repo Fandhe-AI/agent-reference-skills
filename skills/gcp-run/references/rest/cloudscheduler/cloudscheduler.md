@@ -259,7 +259,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Identifier. The config resource name which includes the project and location and must end in 'cmekConfig', in the format projects/PROJECT_ID/locations/LOCATION_ID/cmekConfig` Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/cmekConfig\`. |
+| `name` | path | string | yes | Identifier. The config resource name which includes the project and location and must end in 'cmekConfig', in the format projects/PROJECT_ID/locations/LOCATION_ID/cmekConfig\` Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/cmekConfig`. |
 | `updateMask` | query | string (google-fieldmask) | no | Optional. List of fields to be updated in this request. |
 
 ## Notes
