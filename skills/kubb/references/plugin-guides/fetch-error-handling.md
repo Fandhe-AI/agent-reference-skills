@@ -167,9 +167,9 @@ When the plugin sets [`returnType: 'data'`](https://kubb.dev/extensions/kubb-lab
 
 ## Notes
 
-- 各生成パッケージは独自の `ResponseError` クラスを同梱するため、`instanceof` ではなく `ResponseError.is(error)`（error name を検査）で絞り込む
-- `ParseError` は 6.3.0 で `ValidationError` に改名された（`@kubb/plugin-client@6.7.11` の `templates/standardSchema.ts` に `ParseError` を deprecated alias として残すことを確認）。`error.name === 'ParseError'` の判定は更新が必要
-- `throwOnError: false` の呼び出しに `.unwrap()` すると同じ `error` が reject になり `try`/`catch` で扱える
+- Each generated package ships its own `ResponseError` class, so narrow with `ResponseError.is(error)` (which checks the error name) instead of `instanceof`
+- `ParseError` was renamed to `ValidationError` in 6.3.0 (verified that `templates/standardSchema.ts` in `@kubb/plugin-client@6.7.11` keeps `ParseError` as a deprecated alias). A check on `error.name === 'ParseError'` needs updating
+- Calling `.unwrap()` on a `throwOnError: false` call rejects with the same `error`, so it can be handled with `try`/`catch`
 - Migration (5.x → 6.0): `client.interceptors.error` handlers now also receive network errors, aborts, and validation errors, so narrow with `ResponseError.is` before reading `status`; an aborted call rejects with the signal's reason; a failed call without a body reports `{ status, statusText }` as `error`; invalid JSON under a JSON media type throws a validation error (`ParseError` in 6.0, `ValidationError` since 6.3.0); `ResponseError.data` holds the validated body; every result and thrown `ResponseError` carries `headers` (6.0.0 CHANGELOG and migrate-to-v6)
 - Migration (6.0 → 6.3): `ParseError` is renamed `ValidationError`, which carries `status` / `method` / `direction` / `source` (`@kubb/plugin-fetch` 6.3.0 CHANGELOG)
 - Source: https://kubb.dev/extensions/kubb-labs/plugin-fetch/guides/error-handling (text of the `@kubb/plugin-fetch@6.8.4` tag, `packages/plugin-fetch/docs/guides/error-handling.md`; the live kubb.dev page was ahead of the tag when retrieved 2026-12-10)

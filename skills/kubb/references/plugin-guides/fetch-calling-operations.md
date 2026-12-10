@@ -117,10 +117,10 @@ Kubb generates a call for a `trace` operation, but `fetch` rejects the `TRACE` m
 
 ## Notes
 
-- 例は adapter に [`integerType: 'number'`](https://kubb.dev/extensions/kubb-labs/adapter-oas/options#integertype) を設定しており、`petId` のような `int64` の id は `number` になる。既定では `bigint` で、呼び出しには `1n` を渡す
-- `headers` はレスポンスの `Headers`（`contentType` の次のキー）。ヘッダーを宣言した operation では、`status` を絞り込んだ後 `get` がその名前を補完し、値は文字列のまま
-- `request` / `response` は native の `Request` / `Response`（plugin-axios 版は `AxiosRequestConfig` / `AxiosResponse`）
-- `result.contentType` は parameters を除いた media type（例: `'text/html'`）。6.0.1 のガイドは "the negotiated response media type" と書いていた
+- The example sets [`integerType: 'number'`](https://kubb.dev/extensions/kubb-labs/adapter-oas/options#integertype) on the adapter, so an `int64` id such as `petId` becomes `number`. The default is `bigint`, and calls then take `1n`
+- `headers` is the response `Headers` (the key after `contentType`). For an operation that declares headers, after narrowing `status`, `get` completes those names, and values stay strings
+- `request` / `response` are the native `Request` / `Response` (`AxiosRequestConfig` / `AxiosResponse` in plugin-axios)
+- `result.contentType` is the media type without parameters (for example `'text/html'`). The 6.0.1 guide described it as "the negotiated response media type"
 - Migration (5.x → 6.0): every result and thrown `ResponseError` now carries the response's `Headers` as `headers`; a `responseType` on a call is replaced by `parseAs`; a call to an operation with its own `servers` goes to that server unless `baseURL` is passed on the call (6.0.0 CHANGELOG and migrate-to-v6)
 - Source: https://kubb.dev/extensions/kubb-labs/plugin-fetch/guides/calling-operations (text of the `@kubb/plugin-fetch@6.8.4` tag, `packages/plugin-fetch/docs/guides/calling-operations.md`; the live kubb.dev page was ahead of the tag when retrieved 2026-12-10)
 

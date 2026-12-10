@@ -187,10 +187,10 @@ With an SDK root class, add interceptors on `api.client`, because the root class
 ## Notes
 
 - Requires `kubb` 5.19.0 or later (stated in the official upgrade steps; the 6.0.1 guide said 5.18.4).
-- 6.8.4 のガイドは旧 6.0.1 の 11 行の「What to change」表と個別節（Template imports / Renamed and removed exports / Transports / Error interceptors / Status ranges / Generated file paths / SDK class names）を 1 つの表と「Common rewrites」の diff に再編した
+- The 6.8.4 guide reorganizes the 6.0.1 11-row "What to change" table and the separate sections (Template imports / Renamed and removed exports / Transports / Error interceptors / Status ranges / Generated file paths / SDK class names) into one table and a "Common rewrites" diff
 - Migration (5.x → 6.0): `@kubb/plugin-fetch` 6.0.0 runs the fetch and axios clients on one core (`@kubb/plugin-client`) with the same interceptors and client factory; `templates/fetch.ts` is gone, `FetchOptions` is now `NativeOptions`, `codecs` is now `mediaTypes`, and `toEventStream` is replaced by `client.stream` (6.0.0 CHANGELOG, Major Changes)
 - Migration (5.x → 6.0): `returnType: 'plain'` is no longer accepted or offered on `@kubb/plugin-fetch` and `@kubb/plugin-axios` because it generated code that did not typecheck; it stays available on `@kubb/plugin-client` (6.0.1 CHANGELOG). The 6.8.4 options page lists `returnType` as `'full' | 'data'` only
-- `ParseError` は `ValidationError` に置き換わり、`ParseError` は deprecated alias として引き続き export される（6.3.0 CHANGELOG、[fetch-error-handling](./fetch-error-handling.md)、`@kubb/plugin-client@6.7.11` の `templates/standardSchema.ts` で確認）
+- `ParseError` is replaced by `ValidationError`, and `ParseError` is still exported as a deprecated alias (6.3.0 CHANGELOG, [fetch-error-handling](./fetch-error-handling.md), verified in `templates/standardSchema.ts` of `@kubb/plugin-client@6.7.11`)
 - Source: https://kubb.dev/extensions/kubb-labs/plugin-fetch/guides/migrate-to-v6 (text of the `@kubb/plugin-fetch@6.8.4` tag, `packages/plugin-fetch/docs/guides/migrate-to-v6.md`; the live kubb.dev page was ahead of the tag when retrieved 2026-12-10)
 
 ## Related

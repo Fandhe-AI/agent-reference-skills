@@ -1,6 +1,6 @@
 # plugin-fetch: Authentication
 
-生成クライアントに `auth` resolver を設定する。operation は OpenAPI の security scheme を使い、資格情報を渡すまでリクエストは未認証のまま。
+Set an `auth` resolver on the generated client. Operations use the OpenAPI security schemes, and requests stay unauthenticated until you supply credentials.
 
 ## Signature / Usage
 
@@ -47,10 +47,10 @@ security: [{ ...securitySchemes.petstore_auth, scopes: ['write:pets'] }]
 
 ## Notes
 
-- 公式は旧 `authentication` ガイドを `configure-requests` に統合した（kubb.dev の `/plugin-fetch/guides/authentication` は `configure-requests#authenticate-requests` へ 301 リダイレクトする）。本スキルは既存リンクを保つため、「Authenticate requests」「Several security schemes」「Mutual TLS」をこのページに置いている
-- 1 回のリクエストだけ上書きするには、その呼び出しに `auth` を渡す（トークンのリフレッシュ向き）。自分で設定したヘッダー（client レベルの `headers`、またはヘッダーパラメーターを宣言する operation の呼び出しに渡した `headers`）は解決済みトークンより優先される（6.0.1 のガイドの記述。6.8.4 のガイドは「A header or query key you set yourself wins over the token」と書く）
-- 別 client ごとにトークンを分ける例は [fetch-base-url](./fetch-base-url.md) の「Where settings apply」（`createClient({ baseURL, auth })`）にある
-- 例は adapter に [`integerType: 'number'`](https://kubb.dev/extensions/kubb-labs/adapter-oas/options#integertype) を設定しており、`int64` の id は `number` になる。既定では `bigint` で、呼び出しには `1n` を渡す
+- The official docs merged the old `authentication` guide into `configure-requests` (kubb.dev redirects `/plugin-fetch/guides/authentication` to `configure-requests#authenticate-requests` with a 301). To keep existing links working, this skill keeps "Authenticate requests", "Several security schemes", and "Mutual TLS" on this page
+- To override for a single request only, pass `auth` on that call (suited to token refresh). Headers you set yourself (client-level `headers`, or `headers` passed to a call of an operation that declares header parameters) win over the resolved token (as stated in the 6.0.1 guide; the 6.8.4 guide says "A header or query key you set yourself wins over the token")
+- For per-client tokens, see "Where settings apply" in [fetch-base-url](./fetch-base-url.md) (`createClient({ baseURL, auth })`)
+- The example sets [`integerType: 'number'`](https://kubb.dev/extensions/kubb-labs/adapter-oas/options#integertype) on the adapter, so an `int64` id becomes `number`. The default is `bigint`, and calls then take `1n`
 - Migration (5.x → 6.0): an auth requirement that needs several schemes now sends all of them (previously the runtime tried each scheme until one returned a token; see the 6.0 "Behavior changes" in the migration guide). Each security scheme is written once as `securitySchemes` in `.kubb/client.ts` (6.0.0 CHANGELOG)
 - Source: https://kubb.dev/extensions/kubb-labs/plugin-fetch/guides/configure-requests#authenticate-requests (text of the `@kubb/plugin-fetch@6.8.4` tag, `packages/plugin-fetch/docs/guides/configure-requests.md`; the live kubb.dev page was ahead of the tag when retrieved 2026-12-10)
 

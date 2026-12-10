@@ -107,9 +107,9 @@ Next, build the client [on the shared runtime](./client-write-your-client.md), w
 
 ## Notes
 
-- このガイドは `@kubb/plugin-client@6.0.1` のタグには存在せず、6.7.11 のタグにある。6.0.1 の migrate-to-v6 / write-your-client に書かれていた `client.stream` の説明は、このページと 6.7.11 の両ガイドに分かれて残っている
-- 生成された stream 関数の `contentType: { response: 'text/event-stream' }` と `eventShape` は Server-Sent Events のみ。JSON Lines は `contentType.response` に `application/jsonl` または `application/x-ndjson` を渡す
-- fetch / axios クライアント側の stream の使い方（stop / resume / error）は [fetch-server-sent-events](./fetch-server-sent-events.md) / [axios-server-sent-events](./axios-server-sent-events.md)
+- This guide does not exist in the `@kubb/plugin-client@6.0.1` tag; it is in the 6.7.11 tag. The `client.stream` description that the 6.0.1 migrate-to-v6 / write-your-client guides carried is now split between this page and the two 6.7.11 guides
+- `contentType: { response: 'text/event-stream' }` and `eventShape` on a generated stream function apply to Server-Sent Events only. For JSON Lines, pass `application/jsonl` or `application/x-ndjson` as `contentType.response`
+- For how to use a stream (stop / resume / error) on the fetch / axios clients, see [fetch-server-sent-events](./fetch-server-sent-events.md) / [axios-server-sent-events](./axios-server-sent-events.md)
 - Source: https://kubb.dev/extensions/kubb-labs/plugin-client/guides/streaming (text of the `@kubb/plugin-client@6.7.11` tag, `packages/plugin-client/docs/guides/streaming.md`; the live kubb.dev page was ahead of the tag when retrieved 2026-12-10)
 
 ## Related

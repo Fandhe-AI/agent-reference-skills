@@ -1,6 +1,6 @@
 # plugin-fetch: Base URL
 
-`baseURL` をクライアントプラグインまたは生成クライアントに設定する。設定の適用範囲（全呼び出し / 別 client / 呼び出し単位）と、呼び出しが使う base URL の優先順位、operation 単位の `servers`、名前付き server を扱う。
+Set `baseURL` on the client plugin or on the generated client. Covers where a setting applies (every call / a separate client / one call), the order of precedence for the base URL a call uses, per-operation `servers`, and named servers.
 
 ## Signature / Usage
 
@@ -75,10 +75,10 @@ client.setConfig({ baseURL: servers.staging })
 
 ## Notes
 
-- 公式は旧 `base-url` ガイドを `configure-requests` に統合した（kubb.dev の `/plugin-fetch/guides/base-url` は `configure-requests#set-the-base-url` へ 301 リダイレクトする）。本スキルは既存リンクを保つため、`configure-requests` の「Where settings apply」「Set the base URL」「Which server a call picks」「Named servers」をこのページに置き、認証・interceptors・retry は [fetch-authentication](./fetch-authentication.md) / [fetch-interceptors](./fetch-interceptors.md) に分けている。3 ページの元の冒頭文は "Set the base URL, credentials, shared headers, and interceptors on the generated Fetch client, for every call or for one."
-- 優先順位（先に見つかったものを使う）: 1. 呼び出し時の `baseURL`、2. operation 自身の `servers`、次に path の `servers`、3. `client` として渡したクライアント、4. `client.setConfig({ baseURL })`、5. プラグインの `baseURL` オプション。6.0.1 のガイドは operation の `servers` と path の `servers` を別々の順位に数えていた
-- プラグインの `baseURL` オプションに `${...}` 補間を含めると template literal になり、実行時に環境変数を読む（[`baseURL`](https://kubb.dev/extensions/kubb-labs/plugin-fetch/options#baseurl) オプションの説明）
-- 6.8.0 で `createFetch` / `createAxios` / `createKy` が `.kubb/client.ts` に追加された。`createFetch({ ... })` は `.kubb/config.ts` から始まり共有 `client` から何も引き継がない（`@kubb/plugin-fetch` 6.8.0 CHANGELOG）
+- The official docs merged the old `base-url` guide into `configure-requests` (kubb.dev redirects `/plugin-fetch/guides/base-url` to `configure-requests#set-the-base-url` with a 301). To keep existing links working, this skill keeps "Where settings apply", "Set the base URL", "Which server a call picks", and "Named servers" from `configure-requests` on this page, and splits authentication, interceptors, and retry into [fetch-authentication](./fetch-authentication.md) / [fetch-interceptors](./fetch-interceptors.md). The original opening sentence of the three pages is "Set the base URL, credentials, shared headers, and interceptors on the generated Fetch client, for every call or for one."
+- Precedence (the first one found is used): 1. `baseURL` on the call, 2. the operation's own `servers`, then the path's `servers`, 3. a client passed as `client`, 4. `client.setConfig({ baseURL })`, 5. the plugin `baseURL` option. The 6.0.1 guide counted the operation `servers` and the path `servers` as separate ranks
+- A `${...}` interpolation in the plugin `baseURL` option becomes a template literal and reads environment variables at run time (from the description of the [`baseURL`](https://kubb.dev/extensions/kubb-labs/plugin-fetch/options#baseurl) option)
+- 6.8.0 added `createFetch` / `createAxios` / `createKy` to `.kubb/client.ts`. `createFetch({ ... })` starts from `.kubb/config.ts` and inherits nothing from the shared `client` (`@kubb/plugin-fetch` 6.8.0 CHANGELOG)
 - Migration (5.x → 6.0): a `servers` entry on a path or operation is now that operation's default `baseURL`; a `baseURL` on the call still wins (6.0.0 CHANGELOG)
 - Source: https://kubb.dev/extensions/kubb-labs/plugin-fetch/guides/configure-requests#set-the-base-url (text of the `@kubb/plugin-fetch@6.8.4` tag, `packages/plugin-fetch/docs/guides/configure-requests.md`; the live kubb.dev page was ahead of the tag when retrieved 2026-12-10)
 

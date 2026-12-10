@@ -1,6 +1,6 @@
 # plugin-fetch: Interceptors
 
-`client.interceptors.request` / `.response` / `.error` にハンドラーを登録し、呼び出し全体に挙動を適用する。ハンドラーは解決済みの request、デコード済みの result、または呼び出しが行き着いた error を受け取る。あわせて失敗した呼び出しの `retry` を扱う。
+Register handlers on `client.interceptors.request` / `.response` / `.error` to apply behavior across calls. A handler receives the resolved request, the decoded result, or the error a call ended with. Also covers `retry` for failed calls.
 
 ## Signature / Usage
 
@@ -107,10 +107,10 @@ A streaming call uses the same `retry`. See [Stop, abort, and resume](./fetch-se
 
 ## Notes
 
-- 公式は旧 `interceptors` ガイドを `configure-requests` に統合した（kubb.dev の `/plugin-fetch/guides/interceptors` は `configure-requests#add-interceptors` へ 301 リダイレクトする）。本スキルは既存リンクを保つため、「Add interceptors」と「Retry a failed call」をこのページに置いている。`client.createClient` / `client.extend` の説明は [fetch-base-url](./fetch-base-url.md) の「Where settings apply」表にある
-- `retry` は 6.3.0 で追加された opt-in 設定（`@kubb/plugin-fetch` 6.3.0 CHANGELOG）。既定は無効で、`POST` / `PATCH` は `retry.methods` が挙げた場合のみ再試行する
-- 6.0.1 のガイドは error ハンドラーの例で `error.name === 'AbortError'` と `return error` を使っていた。6.8.4 のガイドは何も返さないハンドラーが error を保持すると書く
-- 例は adapter に [`integerType: 'number'`](https://kubb.dev/extensions/kubb-labs/adapter-oas/options#integertype) を設定しており、`int64` の id は `number` になる。既定では `bigint`
+- The official docs merged the old `interceptors` guide into `configure-requests` (kubb.dev redirects `/plugin-fetch/guides/interceptors` to `configure-requests#add-interceptors` with a 301). To keep existing links working, this skill keeps "Add interceptors" and "Retry a failed call" on this page. For `client.createClient` / `client.extend`, see the "Where settings apply" table in [fetch-base-url](./fetch-base-url.md)
+- `retry` is an opt-in setting added in 6.3.0 (`@kubb/plugin-fetch` 6.3.0 CHANGELOG). It is disabled by default, and `POST` / `PATCH` are retried only when listed in `retry.methods`
+- The 6.0.1 guide used `error.name === 'AbortError'` and `return error` in the error-handler example. The 6.8.4 guide says a handler that returns nothing keeps the error
+- The example sets [`integerType: 'number'`](https://kubb.dev/extensions/kubb-labs/adapter-oas/options#integertype) on the adapter, so an `int64` id becomes `number`. The default is `bigint`
 - Migration (5.x → 6.0): response handlers now receive a `DecodedResponse` (the shape `TransportResult` had) after the body is decoded, and `ResolvedRequest` carries `stream` in place of `responseType`; `client.interceptors.error` handlers now also get network errors, aborts, and validation errors, so narrow with `ResponseError.is` before reading `status`, and each handler gets the error the previous one returned (6.0.0 CHANGELOG and migrate-to-v6)
 - Source: https://kubb.dev/extensions/kubb-labs/plugin-fetch/guides/configure-requests#add-interceptors (text of the `@kubb/plugin-fetch@6.8.4` tag, `packages/plugin-fetch/docs/guides/configure-requests.md`; the live kubb.dev page was ahead of the tag when retrieved 2026-12-10)
 
