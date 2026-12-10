@@ -29,19 +29,19 @@ DESCRIPTION
 
 EXAMPLES
     To add an IAM policy binding for the role of ROLE_ID for the user
-    PRINCIPAL_EMAIL with table TABLE_ID in instance my-instance, run:
+    PRINCIPAL_EMAIL with table TABLE_ID in instance INSTANCE_ID, run:
 
         $ gcloud bigtable tables add-iam-policy-binding TABLE_ID \
-            --instance=`my-instance` --member=`user:PRINCIPAL_EMAIL` \
+            --instance=`INSTANCE_ID` --member=`user:PRINCIPAL_EMAIL` \
             --role=`ROLE_ID` \
             --project=PROJECT_ID
 
     To add an IAM policy binding which expires at the end of the year 2019 for
     the role of roles/bigtable.admin and the user PRINCIPAL_EMAIL with
-    table TABLE_ID in instance my-instance, run:
+    table TABLE_ID in instance INSTANCE_ID, run:
 
         $ gcloud bigtable tables add-iam-policy-binding TABLE_ID \
-            --instance=`my-instance` --member=`user:PRINCIPAL_EMAIL` \
+            --instance=`INSTANCE_ID` --member=`user:PRINCIPAL_EMAIL` \
             --role=`roles/bigtable.admin` \
             --condition=`expression=request.time < \
             timestamp("2020-01-01T00:00:00Z"),title=expires_end_of_2019,description=Expires at midnight on 2019-12-31` \
@@ -165,13 +165,13 @@ Adapted (not in the official docs): runnable form of the example(s) above: lines
 
 ```bash
 gcloud bigtable tables add-iam-policy-binding TABLE_ID \
-    --instance='my-instance' \
+    --instance='INSTANCE_ID' \
     --member='user:PRINCIPAL_EMAIL' \
     --role='ROLE_ID' \
     --project=PROJECT_ID
 
 gcloud bigtable tables add-iam-policy-binding TABLE_ID \
-    --instance='my-instance' \
+    --instance='INSTANCE_ID' \
     --member='user:PRINCIPAL_EMAIL' \
     --role='roles/bigtable.admin' \
     --condition='expression=request.time < timestamp("2020-01-01T00:00:00Z"),title=expires_end_of_2019,description=Expires at midnight on 2019-12-31' \
@@ -226,7 +226,7 @@ SYNOPSIS
 - Corrected from the official docs (IAM policy examples): the IAM examples in `gcloud help` use `test-user@gmail.com`, an address on a real email domain rather than a reserved example domain, so running them unchanged `add-iam-policy-binding` would grant the role to the account if it exists; the examples here use `PRINCIPAL_EMAIL` for `test-user@gmail.com` (replace it with the principal you have approval to change).
 - Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the example wraps flag values in backticks (for example `` --instance=`my-instance` ``), which the shell runs as command substitutions; the runnable form passes the values in single quotes.
+- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the example wraps flag values in backticks (for example `` --instance=`INSTANCE_ID` ``), which the shell runs as command substitutions; the runnable form passes the values in single quotes.
 - Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.

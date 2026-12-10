@@ -31,20 +31,20 @@ DESCRIPTION
 EXAMPLES
     To add an IAM policy binding for the role of ROLE_ID for the user
     PRINCIPAL_EMAIL with schema bundle SCHEMA_BUNDLE_ID in instance
-    my-instance and table my-table, run:
+    INSTANCE_ID and table TABLE_ID, run:
 
         $ gcloud bigtable schema-bundles add-iam-policy-binding \
-            SCHEMA_BUNDLE_ID --instance=`my-instance` --table=`my-table` \
+            SCHEMA_BUNDLE_ID --instance=`INSTANCE_ID` --table=`TABLE_ID` \
             --member=`user:PRINCIPAL_EMAIL` --role=`ROLE_ID` \
             --project=PROJECT_ID
 
     To add an IAM policy binding which expires at the end of the year 2025 for
     the role of roles/bigtable.admin and the user PRINCIPAL_EMAIL with
-    schema bundle SCHEMA_BUNDLE_ID in instance my-instance and table my-table,
+    schema bundle SCHEMA_BUNDLE_ID in instance INSTANCE_ID and table TABLE_ID,
     run:
 
         $ gcloud bigtable schema-bundles add-iam-policy-binding \
-            SCHEMA_BUNDLE_ID --instance=`my-instance` --table=`my-table` \
+            SCHEMA_BUNDLE_ID --instance=`INSTANCE_ID` --table=`TABLE_ID` \
             --member=`user:PRINCIPAL_EMAIL` \
             --role=`roles/bigtable.admin` \
             --condition=`expression=request.time < \
@@ -178,15 +178,15 @@ Adapted (not in the official docs): runnable form of the example(s) above: lines
 
 ```bash
 gcloud bigtable schema-bundles add-iam-policy-binding SCHEMA_BUNDLE_ID \
-    --instance='my-instance' \
-    --table='my-table' \
+    --instance='INSTANCE_ID' \
+    --table='TABLE_ID' \
     --member='user:PRINCIPAL_EMAIL' \
     --role='ROLE_ID' \
     --project=PROJECT_ID
 
 gcloud bigtable schema-bundles add-iam-policy-binding SCHEMA_BUNDLE_ID \
-    --instance='my-instance' \
-    --table='my-table' \
+    --instance='INSTANCE_ID' \
+    --table='TABLE_ID' \
     --member='user:PRINCIPAL_EMAIL' \
     --role='roles/bigtable.admin' \
     --condition='expression=request.time < timestamp("2021-01-01T00:00:00Z"),title=expires_end_of_2020,description=Expires at midnight on 2020-12-31' \
@@ -212,11 +212,11 @@ DESCRIPTION
     Create a new Bigtable schema bundle.
 
 EXAMPLES
-    To create a schema bundle my-schema-bundle in instance my-instance and
-    table my-table, using the descriptor file my-descriptor-file.pb:
+    To create a schema bundle my-schema-bundle in instance INSTANCE_ID and
+    table TABLE_ID, using the descriptor file my-descriptor-file.pb:
 
         $ gcloud bigtable schema-bundles create my-schema-bundle \
-            --instance=test-instance --table=test-table \
+            --instance=INSTANCE_ID --table=TABLE_ID \
             --proto-descriptors-file=my-descriptor-file.pb \
             --project=PROJECT_ID
 
@@ -224,7 +224,7 @@ EXAMPLES
     my-schema-file.avsc:
 
         $ gcloud bigtable schema-bundles create my-schema-bundle \
-            --instance=test-instance --table=test-table \
+            --instance=INSTANCE_ID --table=TABLE_ID \
             --avro-schema-path=my-schema-file.avsc \
             --project=PROJECT_ID
 
@@ -336,11 +336,11 @@ DESCRIPTION
     Delete a Bigtable schema bundle.
 
 EXAMPLES
-    To delete the schema bundle SCHEMA_BUNDLE_ID in instance my-instance and
-    table my-table:
+    To delete the schema bundle SCHEMA_BUNDLE_ID in instance INSTANCE_ID and
+    table TABLE_ID:
 
         $ gcloud bigtable schema-bundles delete SCHEMA_BUNDLE_ID \
-            --instance=test-instance --table=test-table \
+            --instance=INSTANCE_ID --table=TABLE_ID \
             --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
@@ -420,11 +420,11 @@ DESCRIPTION
     Describe a Bigtable schema bundle.
 
 EXAMPLES
-    To describe the schema bundle SCHEMA_BUNDLE_ID in instance my-instance and
-    table my-table:
+    To describe the schema bundle SCHEMA_BUNDLE_ID in instance INSTANCE_ID and
+    table TABLE_ID:
 
         $ gcloud bigtable schema-bundles describe SCHEMA_BUNDLE_ID \
-            --instance=test-instance --table=test-table \
+            --instance=INSTANCE_ID --table=TABLE_ID \
             --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
@@ -507,10 +507,10 @@ DESCRIPTION
 
 EXAMPLES
     To get the IAM policy on the schema bundle SCHEMA_BUNDLE_ID in instance
-    my-instance and table my-table, run:
+    INSTANCE_ID and table TABLE_ID, run:
 
         $ gcloud bigtable schema-bundles get-iam-policy SCHEMA_BUNDLE_ID \
-            --instance=`my-instance` --table=`my-table` \
+            --instance=`INSTANCE_ID` --table=`TABLE_ID` \
             --project=PROJECT_ID
 
     See https://cloud.google.com/iam/docs/managing-policies for more
@@ -606,8 +606,8 @@ Adapted (not in the official docs): runnable form of the example(s) above: the c
 
 ```bash
 gcloud bigtable schema-bundles get-iam-policy SCHEMA_BUNDLE_ID \
-    --instance='my-instance' \
-    --table='my-table' \
+    --instance='INSTANCE_ID' \
+    --table='TABLE_ID' \
     --project=PROJECT_ID
 ```
 
@@ -627,15 +627,15 @@ DESCRIPTION
     List all schema bundles of a Bigtable table.
 
 EXAMPLES
-    To list the schema bundles in instance my-instance and table my-table:
+    To list the schema bundles in instance INSTANCE_ID and table TABLE_ID:
 
-        $ gcloud bigtable schema-bundles list --instance=my-instance \
-            --table=my-table
+        $ gcloud bigtable schema-bundles list --instance=INSTANCE_ID \
+            --table=TABLE_ID
 
     To list all schema bundles that match the given filter:
 
-        $ gcloud bigtable schema-bundles list --instance=my-instance \
-            --table=my-table --filter="name=( `NAME` ... )"
+        $ gcloud bigtable schema-bundles list --instance=INSTANCE_ID \
+            --table=TABLE_ID --filter="name=( `NAME` ... )"
 
 REQUIRED FLAGS
      Table resource - Bigtable table for which to list all schema bundles. The
@@ -724,9 +724,9 @@ Adapted (not in the official docs): runnable form of the example(s) above: the c
 
 ```bash
 gcloud bigtable schema-bundles list \
-    --instance=my-instance \
-    --table=my-table \
-    --filter='name=( projects/my-project/instances/my-instance/tables/my-table/schemaBundles/my-schema-bundle )'
+    --instance=INSTANCE_ID \
+    --table=TABLE_ID \
+    --filter='name=( projects/PROJECT_ID/instances/INSTANCE_ID/tables/TABLE_ID/schemaBundles/my-schema-bundle )'
 ```
 
 ### gcloud bigtable schema-bundles remove-iam-policy-binding
@@ -752,20 +752,20 @@ DESCRIPTION
 EXAMPLES
     To remove an IAM policy binding for the role of ROLE_ID for the user
     PRINCIPAL_EMAIL with schema bundle SCHEMA_BUNDLE_ID in instance
-    my-instance and table my-table, run:
+    INSTANCE_ID and table TABLE_ID, run:
 
         $ gcloud bigtable schema-bundles remove-iam-policy-binding \
-            SCHEMA_BUNDLE_ID --instance=`my-instance` --table=`my-table` \
+            SCHEMA_BUNDLE_ID --instance=`INSTANCE_ID` --table=`TABLE_ID` \
             --member=`user:PRINCIPAL_EMAIL` --role=`ROLE_ID` \
             --project=PROJECT_ID
 
     To remove an IAM policy binding which expires at the end of the year 2025
     for the role of roles/bigtable.admin and the user PRINCIPAL_EMAIL
-    with schema bundle SCHEMA_BUNDLE_ID in instance my-instance and table
-    my-table, run:
+    with schema bundle SCHEMA_BUNDLE_ID in instance INSTANCE_ID and table
+    TABLE_ID, run:
 
         $ gcloud bigtable schema-bundles remove-iam-policy-binding \
-            SCHEMA_BUNDLE_ID --instance=`my-instance` --table=`my-table` \
+            SCHEMA_BUNDLE_ID --instance=`INSTANCE_ID` --table=`TABLE_ID` \
             --member=`user:PRINCIPAL_EMAIL` \
             --role=`roles/bigtable.admin` \
             --condition=`expression=request.time < \
@@ -904,15 +904,15 @@ Adapted (not in the official docs): runnable form of the example(s) above: lines
 
 ```bash
 gcloud bigtable schema-bundles remove-iam-policy-binding SCHEMA_BUNDLE_ID \
-    --instance='my-instance' \
-    --table='my-table' \
+    --instance='INSTANCE_ID' \
+    --table='TABLE_ID' \
     --member='user:PRINCIPAL_EMAIL' \
     --role='ROLE_ID' \
     --project=PROJECT_ID
 
 gcloud bigtable schema-bundles remove-iam-policy-binding SCHEMA_BUNDLE_ID \
-    --instance='my-instance' \
-    --table='my-table' \
+    --instance='INSTANCE_ID' \
+    --table='TABLE_ID' \
     --member='user:PRINCIPAL_EMAIL' \
     --role='roles/bigtable.admin' \
     --condition='expression=request.time < timestamp("2021-01-01T00:00:00Z"),title=expires_end_of_2020,description=Expires at midnight on 2020-12-31' \
@@ -1463,7 +1463,7 @@ SYNOPSIS
 - Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` / `get-iam-policy` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
 - Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the example wraps flag values in backticks (for example `` --instance=`my-instance` ``), which the shell runs as command substitutions; the runnable form passes the values in single quotes.
+- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the example wraps flag values in backticks (for example `` --instance=`INSTANCE_ID` ``), which the shell runs as command substitutions; the runnable form passes the values in single quotes.
 - Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the filter example `` --filter="name=( `NAME` ... )" `` puts backticks inside double quotes, so the shell runs `NAME` as a command substitution and passes its output instead of a name; the runnable form single-quotes the filter and uses a full schema bundle name with placeholder IDs (`my-project`, `my-schema-bundle`).
 - Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected and Removed lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected and Removed lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
