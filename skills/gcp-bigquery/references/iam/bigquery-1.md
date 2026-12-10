@@ -138,7 +138,7 @@ Generated example (not in the official docs) describing the first role on this p
 gcloud iam roles describe roles/bigquery.admin
 ```
 
-This page gives no grant command: choose the least-privileged role that covers the task, and grant it on its lowest-level resource (Dataset). To check whether a role can be granted on a specific resource narrower than the project, list the roles grantable on that resource with `gcloud iam list-grantable-roles RESOURCE`, where `RESOURCE` is the full resource name or URI (the command is covered by the gcp-foundation skill).
+This page gives no grant command: choose the least-privileged role that covers the task, and grant it on the lowest-level resource named in that role's own description (it differs per role, for example Dataset, Connection, or a Resource Manager resource only). To check whether a role can be granted on a specific resource narrower than the project, list the roles grantable on that resource with `gcloud iam list-grantable-roles RESOURCE`, where `RESOURCE` is the full resource name or URI (the command is covered by the gcp-foundation skill).
 
 ## Notes
 

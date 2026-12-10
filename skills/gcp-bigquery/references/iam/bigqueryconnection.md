@@ -6,7 +6,7 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions/bigqueryconnect
 
 ## Signature / Usage
 
-Predefined roles of `bigqueryconnection` (role ID, description, included permissions) and, for each permission of this service, the roles that contain it.
+Predefined roles of `bigqueryconnection` (role ID, description, included permissions).
 
 ### Roles
 

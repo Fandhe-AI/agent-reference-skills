@@ -6,7 +6,7 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions/bigquerydatapol
 
 ## Signature / Usage
 
-Predefined roles of `bigquerydatapolicy` (role ID, description, included permissions) and, for each permission of this service, the roles that contain it.
+Predefined roles of `bigquerydatapolicy` (role ID, description, included permissions).
 
 ### Roles
 
@@ -44,7 +44,7 @@ Generated example (not in the official docs) describing the first role on this p
 gcloud iam roles describe roles/bigquerydatapolicy.admin
 ```
 
-This page gives no grant command: choose the least-privileged role that covers the task, and grant it on the narrowest resource the role supports (this role entry does not list its lowest-level resources). To check whether a role can be granted on a specific resource narrower than the project, list the roles grantable on that resource with `gcloud iam list-grantable-roles RESOURCE`, where `RESOURCE` is the full resource name or URI (the command is covered by the gcp-foundation skill).
+This page gives no grant command: choose the least-privileged role that covers the task, and grant it on a Resource Manager resource (project, folder or organization), the only resources the role descriptions on this page allow. To check whether a role can be granted on a specific resource narrower than the project, list the roles grantable on that resource with `gcloud iam list-grantable-roles RESOURCE`, where `RESOURCE` is the full resource name or URI (the command is covered by the gcp-foundation skill).
 
 ## Notes
 
