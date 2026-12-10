@@ -93,7 +93,6 @@ If you enabled IAM Identity Center before November 15, 2023, you have an [organi
 - Source: https://docs.aws.amazon.com/singlesignon/latest/userguide/enable-account-instance-console.html (Markdown twin https://docs.aws.amazon.com/singlesignon/latest/userguide/enable-account-instance-console.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-13): merged as "Permit account instance creation in member accounts" (decision 2026-12-02).
 - Snippet taken from https://docs.aws.amazon.com/singlesignon/latest/userguide/control-account-instance.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed; the page describes account instances, whose creation the SCP controls, and the borrowed SCP shows the sso:CreateInstance permission that governs creating an instance.
 - Caution: the SCP is a Deny guardrail on "Resource": "*" for sso:CreateInstance; scope the allowed account IDs for real use.
-- Caution: {{...}} marks placeholders of the source; replace "<ALLOWED-ACCOUNT-ID>" with your account IDs (the bracketed form is not valid JSON as written).
 
 ## Related
 

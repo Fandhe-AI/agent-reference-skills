@@ -42,6 +42,13 @@ NOTES
         $ gcloud beta model-armor floorsettings describe
 ```
 
+Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders, and `--project=PROJECT_ID`.
+
+```bash
+gcloud model-armor floorsettings describe \
+    --project=PROJECT_ID
+```
+
 ### gcloud model-armor floorsettings update
 
 ```text
@@ -348,10 +355,42 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud model-armor floorsettings describe` | `--full-uri=FULL_URI` | FLAGS | Full uri of the floor setting |
+| `gcloud model-armor floorsettings update` | `--full-uri=FULL_URI` | REQUIRED FLAGS | Full uri of the floor setting |
+| `gcloud model-armor floorsettings update` | `--enable-floor-setting-enforcement=ENABLE_FLOOR_SETTING_ENFORCEMENT` | OPTIONAL FLAGS | Enable or disable the floor setting enforcement. |
+| `gcloud model-armor floorsettings update` | `--[no-]enable-multi-language-detection` | OPTIONAL FLAGS | Enable multi-language detection for floor setting, allowing Model Armor to process content in multiple languages. |
+| `gcloud model-armor floorsettings update` | `--malicious-uri-filter-settings-enforcement=MALICIOUS_URI_FILTER_SETTINGS_ENFORCEMENT` | OPTIONAL FLAGS | Malicious URI filter settings. |
+| `gcloud model-armor floorsettings update` | `--add-google-mcp-server-apis=[API,...]` | OPTIONAL FLAGS | Appends the given APIs to the list of Google MCP server APIs. |
+| `gcloud model-armor floorsettings update` | `--clear-google-mcp-server-apis` | OPTIONAL FLAGS | Removes all APIs from the list of Google MCP server APIs. |
+| `gcloud model-armor floorsettings update` | `--google-mcp-server-apis=[API,...]` | OPTIONAL FLAGS | Replaces the current list of Google MCP server APIs with the provided list. |
+| `gcloud model-armor floorsettings update` | `--remove-google-mcp-server-apis=[API,...]` | OPTIONAL FLAGS | Removes the given APIs from the list of Google MCP server APIs. |
+| `gcloud model-armor floorsettings update` | `--add-integrated-services=[INTEGRATED_SERVICE,...]` | OPTIONAL FLAGS | Set the list of integrated services for the floor setting. |
+| `gcloud model-armor floorsettings update` | `--clear-integrated-services` | OPTIONAL FLAGS | Clear all integrated services from the floor setting. |
+| `gcloud model-armor floorsettings update` | `--remove-integrated-services=[INTEGRATED_SERVICE,...]` | OPTIONAL FLAGS | Remove specified service(s) from the list of integrated services. |
+| `gcloud model-armor floorsettings update` | `--add-rai-settings-filters=confidenceLevel=CONFIDENCELEVEL],[filterType=FILTERTYPE]` | OPTIONAL FLAGS | Add rai filter settings. |
+| `gcloud model-armor floorsettings update` | `--clear-rai-settings-filters` | OPTIONAL FLAGS | Clear all rai filter settings. |
+| `gcloud model-armor floorsettings update` | `--rai-settings-filters=confidenceLevel=CONFIDENCELEVEL],[filterType=FILTERTYPE]` | OPTIONAL FLAGS | Set rai\_settings\_filters to new value. |
+| `gcloud model-armor floorsettings update` | `--remove-rai-settings-filters=confidenceLevel=CONFIDENCELEVEL],[filterType=FILTERTYPE]` | OPTIONAL FLAGS | Remove rai filter settings. |
+| `gcloud model-armor floorsettings update` | `--advanced-config-deidentify-template=ADVANCED_CONFIG_DEIDENTIFY_TEMPLATE` | OPTIONAL FLAGS | The sdp filter settings enforcement. |
+| `gcloud model-armor floorsettings update` | `--advanced-config-inspect-template=ADVANCED_CONFIG_INSPECT_TEMPLATE` | OPTIONAL FLAGS | The sdp filter settings enforcement. |
+| `gcloud model-armor floorsettings update` | `--basic-config-filter-enforcement=BASIC_CONFIG_FILTER_ENFORCEMENT` | OPTIONAL FLAGS | The sdp filter settings enforcement. |
+| `gcloud model-armor floorsettings update` | `--[no-]enable-google-mcp-server-cloud-logging` | OPTIONAL FLAGS | Enable Cloud Logging for Google MCP server sanitization to log Model Armor sanitization results. |
+| `gcloud model-armor floorsettings update` | `--google-mcp-server-enforcement-type=GOOGLE_MCP_SERVER_ENFORCEMENT_TYPE` | OPTIONAL FLAGS | Specifies the enforcement mode for Google MCP server sanitization, such as "INSPECT\_ONLY" or "INSPECT\_AND\_BLOCK". |
+| `gcloud model-armor floorsettings update` | `--[no-]enable-vertex-ai-cloud-logging` | OPTIONAL FLAGS | Enable Cloud Logging for Vertex AI sanitization to log Model Armor sanitization results. |
+| `gcloud model-armor floorsettings update` | `--vertex-ai-enforcement-type=VERTEX_AI_ENFORCEMENT_TYPE` | OPTIONAL FLAGS | Specifies the enforcement mode for Vertex AI sanitization, such as "INSPECT\_ONLY" or "INSPECT\_AND\_BLOCK". |
+| `gcloud model-armor floorsettings update` | `--pi-and-jailbreak-filter-settings-confidence-level=PI_AND_JAILBREAK_FILTER_SETTINGS_CONFIDENCE_LEVEL` | OPTIONAL FLAGS | The pi and jailbreak filter settings confidence level. |
+| `gcloud model-armor floorsettings update` | `--pi-and-jailbreak-filter-settings-enforcement=PI_AND_JAILBREAK_FILTER_SETTINGS_ENFORCEMENT` | OPTIONAL FLAGS | The pi and jailbreak filter settings enforcement. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Adapted from the official docs: the help of `gcloud model-armor floorsettings describe` has no EXAMPLES in any release track on this page; this page adds a minimal example after its help text, built from the SYNOPSIS: the required positional arguments and flags only, with placeholders (`*_ID` for resource arguments, the metavar for flags, and the first value for flags that take one of a list of values), and `--project=PROJECT_ID`; optional arguments are left out.
 - Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS. The minimal examples after the help text of commands without EXAMPLES are not from `gcloud help` (see the Adapted from line above).
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/model-armor/floorsettings (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

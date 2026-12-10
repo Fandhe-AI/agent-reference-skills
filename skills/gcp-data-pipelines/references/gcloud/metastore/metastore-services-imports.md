@@ -52,7 +52,7 @@ SYNOPSIS
 
 EXAMPLES
     To describe a metadata import with the ID IMPORT_ID under service
-    my-service, run:
+    SERVICE_ID, run:
 
         $ gcloud beta metastore services imports describe IMPORT_ID \
             --service=SERVICE_ID \

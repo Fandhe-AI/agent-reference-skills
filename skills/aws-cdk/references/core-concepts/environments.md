@@ -74,7 +74,6 @@ new MyFirstStack(app, 'first-stack-eu', { env: envEU });
 
 - Source: https://docs.aws.amazon.com/cdk/v2/guide/environments.html (Markdown twin https://docs.aws.amazon.com/cdk/v2/guide/environments.md; retrieved 2026-12-02; guide Document history latest entry 2026-10-10)
 - Corrected from the official docs: the source says the number in a Region code represents an Availability Zone and that us-east-1 is an Availability Zone; us-east-1 is a Region, and Availability Zones are named like us-east-1a (see https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-availability-zones.html). The `--profile` example had its placeholder angle brackets removed because `<...>` is shell redirection syntax.
-- Caution: the credentials-file example uses the placeholder key values of the AWS documentation (`...EXAMPLE`, `...EXAMPLEKEY`) and the account IDs `238383838383` and `837873873873` are example values. Never commit real access keys or session tokens.
 - Mechanical change (MD037): spaces just inside emphasis markers (`* text*`, `** text**`) were removed; the wording is unchanged.
 
 ## Related

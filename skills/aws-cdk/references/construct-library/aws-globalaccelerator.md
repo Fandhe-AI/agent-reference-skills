@@ -218,7 +218,6 @@ this module.
 - Mechanical change: heading levels are shifted under the template sections; `*` list markers are written as `-` (MD004); consecutive blank lines outside code blocks are collapsed to one (MD012); the README of the aws_globalaccelerator_endpoints module is merged as the last subsection (see the second Source line); the wording is unchanged.
 - L1 constructs: the Cfn* classes of this module are generated one-to-one from CloudFormation resource types: CfnAccelerator ↔ AWS::GlobalAccelerator::Accelerator, CfnCrossAccountAttachment ↔ AWS::GlobalAccelerator::CrossAccountAttachment, CfnEndpointGroup ↔ AWS::GlobalAccelerator::EndpointGroup, CfnListener ↔ AWS::GlobalAccelerator::Listener
 - Corrected from the official docs: the source says "two Application Load"; the example in the same README (aws-cdk-lib 2.278.0) imports the load balancers with `elbv2.NetworkLoadBalancer.fromNetworkLoadBalancerAttributes` and registers them as `ga_endpoints.NetworkLoadBalancerEndpoint`, so the text says Network Load Balancers and the example ARNs use the NLB form (`loadbalancer/net/`) instead of `loadbalancer/app/`.
-- Caution: the account IDs, ARNs and secret names in the examples (for example `123456789012`) are placeholders.
 - Distance: Google Cloud load balancing is the gcp-load-balancing skill. CDK is the AWS tool that synthesizes CloudFormation templates; Google Cloud IaC (Terraform / Infrastructure Manager) is the gcp-iac skill and CloudFormation template syntax is the aws-cloudformation skill.
 
 ## Related

@@ -6,7 +6,7 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions/bigtable
 
 ## Signature / Usage
 
-Predefined roles of `bigtable` (role ID, description, included permissions) and, for each permission, the roles that contain it.
+Predefined roles of `bigtable` (role ID, description, included permissions) and, for each permission of this service, the roles that contain it. The permissions table covers only the permissions the official page lists for this service (the `bigtable.*` namespace). Roles can also include permissions of other services (for example `cloudkms.keyHandles.create` in `roles/bigtable.admin`); those appear only in the per-role Permissions lists, so a permission missing from the table is not evidence that no role grants it.
 
 ### Roles
 
@@ -35,15 +35,17 @@ Predefined roles of `bigtable` (role ID, description, included permissions) and,
 - Provides read-only access to the data stored within Bigtable tables. Intended for data scientists, dashboard generators, and other data-analysis scenarios. Lowest-level resources where you can grant this role: - Table
 - Permissions (40): `bigtable.appProfiles.get`, `bigtable.appProfiles.list`, `bigtable.authorizedViews.get`, `bigtable.authorizedViews.list`, `bigtable.authorizedViews.readRows`, `bigtable.authorizedViews.sampleRowKeys`, `bigtable.backups.get`, `bigtable.backups.list`, `bigtable.clusters.get`, `bigtable.clusters.list`, `bigtable.hotTablets.list`, `bigtable.instances.executeQuery`, `bigtable.instances.get`, `bigtable.instances.list`, `bigtable.instances.ping`, `bigtable.keyvisualizer.get`, `bigtable.keyvisualizer.list`, `bigtable.locations.list`, `bigtable.logicalViews.get`, `bigtable.logicalViews.list`, `bigtable.logicalViews.readRows`, `bigtable.materializedViews.get`, `bigtable.materializedViews.list`, `bigtable.materializedViews.readRows`, `bigtable.materializedViews.sampleRowKeys`, `bigtable.memoryLayers.get`, `bigtable.memoryLayers.list`, `bigtable.schemaBundles.get`, `bigtable.schemaBundles.list`, `bigtable.tables.checkConsistency`, `bigtable.tables.generateConsistencyToken`, `bigtable.tables.get`, `bigtable.tables.list`, `bigtable.tables.readRows`, `bigtable.tables.sampleRowKeys`, `monitoring.metricDescriptors.get`, `monitoring.metricDescriptors.list`, `monitoring.timeSeries.create`, `monitoring.timeSeries.list`, `resourcemanager.projects.get`
 
-### Example: grant a role
+### Example: inspect a role
 
-Generated example (not in the official docs) granting the first role on this page at its lowest-level resource (Table):
+Generated example (not in the official docs) describing the first role on this page; it reads the role definition and does not change any IAM policy:
 
 ```bash
-gcloud bigtable instances tables add-iam-policy-binding TABLE_ID --instance=INSTANCE_ID \
-  --member="user:EMAIL_ADDRESS" \
-  --role="roles/bigtable.admin"
+gcloud iam roles describe roles/bigtable.admin
 ```
+
+This page gives no grant command: choose the least-privileged role that covers the task, and grant it at its lowest-level resource (Table) with `gcloud bigtable instances tables add-iam-policy-binding`. To check whether a role can be granted on a specific resource narrower than the project, list the roles grantable on that resource with `gcloud iam list-grantable-roles RESOURCE`, where `RESOURCE` is the full resource name or URI (the command is covered by the gcp-foundation skill).
+
+## Options / Props
 
 ### Permissions and the roles that contain them
 

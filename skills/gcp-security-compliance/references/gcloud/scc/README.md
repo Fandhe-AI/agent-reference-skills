@@ -8,7 +8,7 @@
 | gcloud scc custom-modules etd | 8 commands (alpha); alpha scc custom-modules etd create … | [scc-custom-modules-etd.md](./scc-custom-modules-etd.md) |
 | gcloud scc custom-modules sha | 19 commands (alpha, ga); scc custom-modules sha create … | [scc-custom-modules-sha.md](./scc-custom-modules-sha.md) |
 | gcloud scc findings (part 1) | 22 commands (alpha, beta, ga); scc findings bulk-mute … | [scc-findings-1.md](./scc-findings-1.md) |
-| gcloud scc findings (part 2) | 2 commands (alpha, beta, ga); alpha scc findings update … | [scc-findings-2.md](./scc-findings-2.md) |
+| gcloud scc findings (part 2) | 2 commands (alpha); alpha scc findings update … | [scc-findings-2.md](./scc-findings-2.md) |
 | gcloud scc iac-validation-reports | 6 commands (alpha, ga); scc iac-validation-reports create … | [scc-iac-validation-reports.md](./scc-iac-validation-reports.md) |
 | gcloud scc manage billing-metadata describe | alpha scc manage billing-metadata describe | [scc-manage-billing-metadata-describe.md](./scc-manage-billing-metadata-describe.md) |
 | gcloud scc manage custom-modules etd | 18 commands (alpha, ga); scc manage custom-modules etd create … | [scc-manage-custom-modules-etd.md](./scc-manage-custom-modules-etd.md) |

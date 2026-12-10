@@ -1,10 +1,10 @@
 # plugin-client: Authentication
 
-認証は自前の `client` 内にある。`@kubb/plugin-client` は資格情報を送らず、各 operation が必要とする scheme を client に伝え、client が処理を決める。
+Authentication lives inside your own `client`. `@kubb/plugin-client` sends no credentials: each operation tells the client which schemes it needs, and the client decides what to do.
 
 ## Signature / Usage
 
-各生成関数は spec の operation の security scheme を `security` として渡す:
+Each generated function passes the operation's security schemes from the spec as `security`:
 
 ```typescript
 apiClient<GetPetByIdResponses, ThrowOnError>({
@@ -15,15 +15,26 @@ apiClient<GetPetByIdResponses, ThrowOnError>({
 })
 ```
 
-各エントリーは 1 つの security requirement で、どれか 1 つを満たせばよい。API キーとセッション cookie のように複数 scheme を同時に要求する requirement は配列になり、client はそれら全てを送る: `security: [[{ type: 'apiKey', name: 'api_key', in: 'header' }, { type: 'apiKey', name: 'sid', in: 'cookie' }]]`。
+Each entry is one security requirement, and satisfying any one of them is enough. A requirement that needs several schemes at once, such as an API key plus a session cookie, is an array, and the client sends all of them: `security: [[{ type: 'apiKey', name: 'api_key', in: 'header' }, { type: 'apiKey', name: 'sid', in: 'cookie' }]]`.
 
-`oauth2` エントリーは URL 付きの `flows` を持ち、spec が `oauth2MetadataUrl` を設定していれば `metadataUrl` も持つ。`openIdConnect` エントリーは discovery の `url` を持つ。client はこれらでフロー（OpenAPI 3.2 の `deviceAuthorization` フローなど）を実行し、bearer トークンとして送れる:
+An `oauth2` entry carries `flows` with URLs, and `metadataUrl` when the spec sets `oauth2MetadataUrl`. An `openIdConnect` entry carries the discovery `url`. The client can run the flow with these (for example the OpenAPI 3.2 `deviceAuthorization` flow) and send the result as a bearer token:
 
 ```typescript
 security: [{ type: 'oauth2', flows: { deviceAuthorization: { deviceAuthorizationUrl: 'https://auth.example.com/device', tokenUrl: 'https://auth.example.com/token' } }, scopes: ['read'] }]
 ```
 
-client は送信前に任意の処理を `await` できる。次の例は `setAuth` で登録したトークン関数を await し、トークンを secrets store やリフレッシュ呼び出しから取得できる:
+The shape of `security`:
+
+| Shape | Meaning |
+| --- | --- |
+| No `security` field | The operation is public. Skip authentication |
+| One entry per requirement | Satisfying any one requirement is enough |
+| An array inside the list | One requirement needs all of its schemes (such as an API key plus a session cookie). Send all of them |
+| `type: 'http'` with `scheme` | `'bearer'` or `'basic'`. Other HTTP schemes arrive as `'bearer'` |
+| `type: 'oauth2'` with `flows` / `metadataUrl` | Flow URLs for obtaining a token |
+| `type: 'openIdConnect'` with `url` | The discovery URL |
+
+Await the token before the request. It can come from a secrets store or a refresh call:
 
 ```typescript
 // src/client.ts
@@ -35,16 +46,10 @@ export function setAuth(resolve: GetToken) {
   getToken = resolve
 }
 
-export async function client(config: RequestConfig) {
-  const token = config.security?.length ? await getToken?.() : undefined
-
-  const response = await fetch(url, {
-    method: config.method,
-    headers: { ...(token ? { Authorization: `Bearer ${token}` } : {}), ...(config.headers as Record<string, string>) },
-    // ...
-  })
-  // ...
-}
+// inside send(), after `headers` and before fetch(). This sends bearer tokens only, not API keys or basic credentials.
+const bearer = config.security?.flat().some((auth) => auth.type !== 'apiKey' && auth.scheme !== 'basic')
+const token = bearer ? await getToken?.() : undefined
+if (token && !headers.has('Authorization')) headers.set('Authorization', `Bearer ${token}`)
 ```
 
 ```typescript
@@ -54,22 +59,22 @@ import { setAuth } from './client'
 setAuth(async () => readTokenFromSecretsStore())
 ```
 
-署名（AWS SigV4 等）や複数の認証方式は `config.security` を読んで operation ごとに選ぶか、呼び出しごとに別の `client` を渡す。どちらの方法も使える:
+For signing (such as AWS SigV4), pass a different `client` to the call:
 
 ```typescript
-import { createSignedClient } from './clients/iam'
-
 await getPetById({ path: { petId: 1 }, client: createSignedClient() })
 ```
 
 ## Notes
 
-- security 要件のない operation は `security` フィールドを渡さない。公開エンドポイントで認証をスキップする目印になる
-- 例は adapter に [`integerType: 'number'`](https://kubb.dev/extensions/kubb-labs/adapter-oas/options#integertype) を設定しており、`petId` のような `int64` の id は `number` になる。既定では `bigint` で、呼び出しには `1n` を渡す
+- An operation without security requirements gets no `security` field. This marks a public endpoint where authentication is skipped
+- The examples set [`integerType: 'number'`](https://kubb.dev/extensions/kubb-labs/adapter-oas/options#integertype) on the adapter, so `int64` ids such as `petId` become `number`. The default is `bigint`, and calls then pass `1n`
 - Migration (5.x → 6.0): generated functions now call `apiClient<TResponses, ThrowOnError>(...)`; a `security` entry is one scheme, or an array of schemes to send together, and `oauth2` / `openIdConnect` entries carry `flows` / `metadataUrl` / `url` (migrate-to-v6 and the 6.0 authentication guide)
-- 呼び出しに渡した client はその呼び出しに限り既定を置き換える
-- plugin-fetch / plugin-axios の組み込み `auth` resolver とは別物（こちらは自前 client で実装する）
-- Source: https://kubb.dev/extensions/kubb-labs/plugin-client/guides/authentication （`@kubb/plugin-client@6.0.1`、取得日 2026-11-14）
+- A client passed to a call replaces the default for that call only
+- This is separate from the built-in `auth` resolver of plugin-fetch / plugin-axios (here you implement it in your own client)
+- The official `authentication` page was merged into the Authenticate section of `write-your-client` in 6.0.4 (`@kubb/plugin-client` CHANGELOG.md). The `createSignedClient` import is also absent from the official example (undefined, as in the source)
+- The bearer-token snippet is a fragment of `send()` in [client-write-your-client](./client-write-your-client.md): it runs after `headers` is initialised there (JSON `Content-Type` and the joined `Cookie` are kept) and before `fetch()`. It matches the official example verbatim
+- Source: https://kubb.dev/extensions/kubb-labs/plugin-client/guides/write-your-client#authenticate (`@kubb/plugin-client@6.7.11`, `packages/plugin-client/docs/guides/write-your-client.md` at tag `@kubb/plugin-client@6.7.11` (commit `6ad1803`) of `kubb-labs/plugins`, retrieved 2026-12-10)
 
 ## Related
 

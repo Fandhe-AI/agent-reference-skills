@@ -110,7 +110,6 @@ To use the AWS CLI integration with IAM Identity Center, download, install, and 
 - Adapted (not in the official docs): the source says "**Trusted identity propagation across applications **"; the spaces inside the emphasis markers are removed (MD037).
 - Snippet taken from https://docs.aws.amazon.com/singlesignon/latest/userguide/control-account-instance.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed; the page introduces IAM Identity Center and its two instance types, and the borrowed SCP shows the sso:CreateInstance permission that governs creating an instance.
 - Caution: the SCP is a Deny guardrail on "Resource": "*" for sso:CreateInstance; scope the allowed account IDs for real use.
-- Caution: {{...}} marks placeholders of the source; replace "<ALLOWED-ACCOUNT-ID>" with your account IDs (the bracketed form is not valid JSON as written).
 - Distance: this page describes IAM Identity Center only; for GitHub Actions OIDC federation see github-docs, and for organization administration of other vendors see anthropic-admin-platform and openai-platform-ops.
 
 ## Related

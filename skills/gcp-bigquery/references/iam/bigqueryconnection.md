@@ -6,13 +6,14 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions/bigqueryconnect
 
 ## Signature / Usage
 
-Predefined roles of `bigqueryconnection` (role ID, description, included permissions) and, for each permission, the roles that contain it.
+Predefined roles of `bigqueryconnection` (role ID, description, included permissions).
 
 ### Roles
 
 #### BigQuery Connection Service Agent (`roles/bigqueryconnection.serviceAgent`)
 
-- Gives BigQuery Connection Service access to Cloud SQL instances in user projects. > \[!WARNING\] > \*\*Warning:\*\* Do not grant service agent roles to any principals except service agents (https://docs.cloud.google.com/iam/docs/service-agents).
+- Gives BigQuery Connection Service access to Cloud SQL instances in user projects.
+- **Warning:** Do not grant service agent roles to any principals except service agents (https://docs.cloud.google.com/iam/docs/service-agents).
 - Permissions (10): `cloudsql.instances.connect`, `cloudsql.instances.get`, `logging.logEntries.create`, `logging.logEntries.route`, `monitoring.metricDescriptors.create`, `monitoring.metricDescriptors.get`, `monitoring.metricDescriptors.list`, `monitoring.monitoredResourceDescriptors.get`, `monitoring.monitoredResourceDescriptors.list`, `monitoring.timeSeries.create`
 
 ### Example: inspect a role

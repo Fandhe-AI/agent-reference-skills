@@ -6,13 +6,14 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions/bigqueryspark
 
 ## Signature / Usage
 
-Predefined roles of `bigqueryspark` (role ID, description, included permissions) and, for each permission, the roles that contain it.
+Predefined roles of `bigqueryspark` (role ID, description, included permissions).
 
 ### Roles
 
 #### BigQuery Spark Service Agent (`roles/bigqueryspark.serviceAgent`)
 
-- Gives BigQuery Spark access to the service accounts in the user project. > \[!WARNING\] > \*\*Warning:\*\* Do not grant service agent roles to any principals except service agents (https://docs.cloud.google.com/iam/docs/service-agents).
+- Gives BigQuery Spark access to the service accounts in the user project.
+- **Warning:** Do not grant service agent roles to any principals except service agents (https://docs.cloud.google.com/iam/docs/service-agents).
 - Permissions (1): `iam.serviceAccounts.getAccessToken`
 
 ### Example: inspect a role

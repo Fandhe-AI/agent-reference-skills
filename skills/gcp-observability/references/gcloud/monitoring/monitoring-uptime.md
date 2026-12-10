@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud monitoring uptime create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud monitoring uptime create - create a new uptime check or synthetic
@@ -50,13 +52,14 @@ EXAMPLES
 
         $ gcloud monitoring uptime create DISPLAY_NAME \
             --resource-type=uptime-url \
-            --resource-labels=host=google.com,project_id=PROJECT_ID
+            --resource-labels=host=google.com,project_id=PROJECT_ID \
+            --project=PROJECT_ID
 
     To create a synthetic monitor, run:
 
         $ gcloud monitoring uptime create SYNTHETIC_MONITOR_NAME \
-            --synthetic-target=projects/PROJECT_ID/locations/REGION/\
-        functions/FUNCTION_NAME
+            --synthetic-target=projects/PROJECT_ID/locations/REGION/functions/FUNCTION_NAME \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      DISPLAY_NAME
@@ -354,14 +357,9 @@ NOTES
         $ gcloud beta monitoring uptime create
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
-
-```bash
-gcloud monitoring uptime create SYNTHETIC_MONITOR_NAME \
-    --synthetic-target=projects/PROJECT_ID/locations/REGION/functions/FUNCTION_NAME
-```
-
 ### gcloud monitoring uptime delete
+
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -377,7 +375,8 @@ DESCRIPTION
 EXAMPLES
     To delete an uptime check or synthetic monitor:
 
-        $ gcloud monitoring uptime delete CHECK_ID
+        $ gcloud monitoring uptime delete CHECK_ID \
+            --project=PROJECT_ID
 
     More information can be found at
     https://cloud.google.com/monitoring/uptime-checks/manage#delete.
@@ -425,6 +424,8 @@ NOTES
 
 ### gcloud monitoring uptime describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder, for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud monitoring uptime describe - describe an uptime check or synthetic
@@ -439,7 +440,8 @@ DESCRIPTION
 EXAMPLES
     To describe an uptime check or synthetic monitor:
 
-        $ gcloud monitoring uptime describe CHECK_ID
+        $ gcloud monitoring uptime describe CHECK_ID \
+            --project=PROJECT_ID
 
     More information can be found at
     https://cloud.google.com/monitoring/uptime-checks/manage#get.
@@ -636,6 +638,8 @@ NOTES
 
 ### gcloud monitoring uptime update
 
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud monitoring uptime update - update an existing uptime check or
@@ -681,7 +685,8 @@ DESCRIPTION
 EXAMPLES
     To update an uptime check or synthetic monitor, run:
 
-        $ gcloud monitoring uptime update CHECK_ID --period=5 --timeout=30
+        $ gcloud monitoring uptime update CHECK_ID --period=5 --timeout=30 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Uptime check or synthetic monitor resource - Name of the uptime check or
@@ -1283,11 +1288,99 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud monitoring uptime create` | `DISPLAY_NAME` | POSITIONAL ARGUMENTS | Display name for the uptime check or synthetic monitor. |
+| `gcloud monitoring uptime create` | `--synthetic-target=SYNTHETIC_TARGET` | REQUIRED FLAGS | The target of the Synthetic Monitor. |
+| `gcloud monitoring uptime create` | `--group-id=GROUP_ID` | REQUIRED FLAGS | The group of resources being monitored. |
+| `gcloud monitoring uptime create` | `--group-type=GROUP_TYPE` | REQUIRED FLAGS | The resource type of the group members, defaults to gce-instance. |
+| `gcloud monitoring uptime create` | `--resource-labels=[KEY=VALUE,...]` | REQUIRED FLAGS | Values for all of the labels listed in the associated monitored resource descriptor. |
+| `gcloud monitoring uptime create` | `--resource-type=RESOURCE_TYPE` | REQUIRED FLAGS | Type of monitored resource, defaults to uptime-url. |
+| `gcloud monitoring uptime create` | `--body=BODY` | OPTIONAL FLAGS | The request body associated with the HTTP POST request. |
+| `gcloud monitoring uptime create` | `--content-type=CONTENT_TYPE` | OPTIONAL FLAGS | The content type header to use for the check, defaults to unspecified. |
+| `gcloud monitoring uptime create` | `--custom-content-type=CUSTOM_CONTENT_TYPE` | OPTIONAL FLAGS | A user-provided content type header to use for the check. |
+| `gcloud monitoring uptime create` | `--headers=[KEY=VALUE,...]` | OPTIONAL FLAGS | The list of headers to send as part of the uptime check request. |
+| `gcloud monitoring uptime create` | `--mask-headers=MASK_HEADERS` | OPTIONAL FLAGS | Whether to encrypt the header information, defaults to false. |
+| `gcloud monitoring uptime create` | `--password=PASSWORD` | OPTIONAL FLAGS | The password to use when authenticating with the HTTP server. |
+| `gcloud monitoring uptime create` | `--path=PATH` | OPTIONAL FLAGS | The path to the page against which to run the check, defaults to /. |
+| `gcloud monitoring uptime create` | `--pings-count=PINGS_COUNT` | OPTIONAL FLAGS | Number of ICMP pings to send alongside the request. |
+| `gcloud monitoring uptime create` | `--port=PORT` | OPTIONAL FLAGS | The port on the server against which to run the check. |
+| `gcloud monitoring uptime create` | `--protocol=PROTOCOL` | OPTIONAL FLAGS | The protocol of the request, defaults to http. |
+| `gcloud monitoring uptime create` | `--request-method=REQUEST_METHOD` | OPTIONAL FLAGS | The HTTP request method to use, defaults to get. |
+| `gcloud monitoring uptime create` | `--service-agent-auth=SERVICE_AGENT_AUTH` | OPTIONAL FLAGS | The type of authentication to use for the HTTP request. |
+| `gcloud monitoring uptime create` | `--username=USERNAME` | OPTIONAL FLAGS | The username to use when authenticating with the HTTP server. |
+| `gcloud monitoring uptime create` | `--validate-ssl=VALIDATE_SSL` | OPTIONAL FLAGS | Whether to include SSL certificate validation as a part of the uptime check, defaults to false. |
+| `gcloud monitoring uptime create` | `--status-classes=[status-class,...]` | OPTIONAL FLAGS | List of HTTP status classes. |
+| `gcloud monitoring uptime create` | `--status-codes=[status-code,...]` | OPTIONAL FLAGS | List of HTTP Status Codes. |
+| `gcloud monitoring uptime create` | `--matcher-content=MATCHER_CONTENT` | OPTIONAL FLAGS | String, regex or JSON content to match. |
+| `gcloud monitoring uptime create` | `--matcher-type=MATCHER_TYPE` | OPTIONAL FLAGS | The type of content matcher that is applied to the server output, defaults to contains-string. |
+| `gcloud monitoring uptime create` | `--json-path=JSON_PATH` | OPTIONAL FLAGS | JSONPath within the response output pointing to the expected content to match. |
+| `gcloud monitoring uptime create` | `--json-path-matcher-type=JSON_PATH_MATCHER_TYPE` | OPTIONAL FLAGS | The type of JSONPath match that is applied to the JSON output, defaults to exact-match. |
+| `gcloud monitoring uptime create` | `--period=PERIOD` | OPTIONAL FLAGS | The time between uptime check or synthetic monitor executions in minutes, defaults to 1. |
+| `gcloud monitoring uptime create` | `--regions=[field,...]` | OPTIONAL FLAGS | The list of regions from which the check is run. |
+| `gcloud monitoring uptime create` | `--timeout=TIMEOUT` | OPTIONAL FLAGS | The maximum amount of time in seconds to wait for the request to complete, defaults to 60. |
+| `gcloud monitoring uptime create` | `--user-labels=[KEY=VALUE,...]` | OPTIONAL FLAGS | List of label KEY=VALUE pairs to add. |
+| `gcloud monitoring uptime delete` | `CHECK_ID` | POSITIONAL ARGUMENTS | ID of the uptime check or synthetic monitor or fully qualified identifier for the uptime check or synthetic monitor. |
+| `gcloud monitoring uptime describe` | `CHECK_ID` | POSITIONAL ARGUMENTS | ID of the uptime check or synthetic monitor or fully qualified identifier for the uptime check or synthetic monitor. |
+| `gcloud monitoring uptime list-configs` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud monitoring uptime list-configs` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud monitoring uptime list-configs` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud monitoring uptime list-configs` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud monitoring uptime list-configs` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud monitoring uptime list-ips` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud monitoring uptime list-ips` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud monitoring uptime list-ips` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud monitoring uptime list-ips` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud monitoring uptime list-ips` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud monitoring uptime update` | `CHECK_ID` | POSITIONAL ARGUMENTS | ID of the uptime check or synthetic monitor or fully qualified identifier for the uptime check or synthetic monitor. |
+| `gcloud monitoring uptime update` | `--body=BODY` | FLAGS | The request body associated with the HTTP POST request. |
+| `gcloud monitoring uptime update` | `--content-type=CONTENT_TYPE` | FLAGS | The content type header to use for the check, defaults to unspecified. |
+| `gcloud monitoring uptime update` | `--custom-content-type=CUSTOM_CONTENT_TYPE` | FLAGS | A user-provided content type header to use for the check. |
+| `gcloud monitoring uptime update` | `--mask-headers=MASK_HEADERS` | FLAGS | Whether to encrypt the header information, defaults to false. |
+| `gcloud monitoring uptime update` | `--password=PASSWORD` | FLAGS | The password to use when authenticating with the HTTP server. |
+| `gcloud monitoring uptime update` | `--path=PATH` | FLAGS | The path to the page against which to run the check, defaults to /. |
+| `gcloud monitoring uptime update` | `--pings-count=PINGS_COUNT` | FLAGS | Number of ICMP pings to send alongside the request. |
+| `gcloud monitoring uptime update` | `--port=PORT` | FLAGS | The port on the server against which to run the check. |
+| `gcloud monitoring uptime update` | `--request-method=REQUEST_METHOD` | FLAGS | The HTTP request method to use, defaults to get. |
+| `gcloud monitoring uptime update` | `--service-agent-auth=SERVICE_AGENT_AUTH` | FLAGS | The type of authentication to use for the HTTP request. |
+| `gcloud monitoring uptime update` | `--username=USERNAME` | FLAGS | The username to use when authenticating with the HTTP server. |
+| `gcloud monitoring uptime update` | `--validate-ssl=VALIDATE_SSL` | FLAGS | Whether to include SSL certificate validation as a part of the uptime check, defaults to false. |
+| `gcloud monitoring uptime update` | `--add-status-classes=[status-class,...]` | FLAGS | The list of HTTP status classes to add to the uptime check. |
+| `gcloud monitoring uptime update` | `--clear-status-classes=CLEAR_STATUS_CLASSES` | FLAGS | Clear all HTTP status classes on the uptime check. |
+| `gcloud monitoring uptime update` | `--remove-status-classes=[status-class,...]` | FLAGS | The list of HTTP status classes to remove from the uptime check. |
+| `gcloud monitoring uptime update` | `--set-status-classes=[status-class,...]` | FLAGS | List of HTTP status classes. |
+| `gcloud monitoring uptime update` | `--add-status-codes=[status-code,...]` | FLAGS | The list of HTTP status codes to add to the uptime check. |
+| `gcloud monitoring uptime update` | `--clear-status-codes=CLEAR_STATUS_CODES` | FLAGS | Clear all HTTP status codes on the uptime check. |
+| `gcloud monitoring uptime update` | `--remove-status-codes=[status-code,...]` | FLAGS | The list of HTTP status codes to remove from the uptime check. |
+| `gcloud monitoring uptime update` | `--set-status-codes=[status-code,...]` | FLAGS | List of HTTP status codes. |
+| `gcloud monitoring uptime update` | `--update-headers=[KEY=VALUE,...]` | FLAGS | The list of headers to add to the uptime check. |
+| `gcloud monitoring uptime update` | `--clear-headers=CLEAR_HEADERS` | FLAGS | Clear all headers on the uptime check. |
+| `gcloud monitoring uptime update` | `--remove-headers=[KEY,...]` | FLAGS | The list of header keys to remove from the uptime check. |
+| `gcloud monitoring uptime update` | `--display-name=DISPLAY_NAME` | FLAGS | The display name for the uptime check or synthetic monitor. |
+| `gcloud monitoring uptime update` | `--period=PERIOD` | FLAGS | The time between uptime check or synthetic monitor executions in minutes, defaults to 1. |
+| `gcloud monitoring uptime update` | `--timeout=TIMEOUT` | FLAGS | The maximum amount of time in seconds to wait for the request to complete, defaults to 60. |
+| `gcloud monitoring uptime update` | `--add-regions=[region,...]` | FLAGS | The list of regions to add to the uptime check. |
+| `gcloud monitoring uptime update` | `--clear-regions=CLEAR_REGIONS` | FLAGS | Clear all regions on the uptime check. |
+| `gcloud monitoring uptime update` | `--remove-regions=[region,...]` | FLAGS | The list of regions to remove from the uptime check. |
+| `gcloud monitoring uptime update` | `--set-regions=[region,...]` | FLAGS | The list of regions from which the check is run. |
+| `gcloud monitoring uptime update` | `--update-user-labels=[KEY=VALUE,...]` | FLAGS | List of label KEY=VALUE pairs to update. |
+| `gcloud monitoring uptime update` | `--clear-user-labels` | FLAGS | Remove all labels. |
+| `gcloud monitoring uptime update` | `--remove-user-labels=[KEY,...]` | FLAGS | List of label keys to remove. |
+| `gcloud monitoring uptime update` | `--matcher-content=MATCHER_CONTENT` | FLAGS | String, regex or JSON content to match. |
+| `gcloud monitoring uptime update` | `--matcher-type=MATCHER_TYPE` | FLAGS | The type of content matcher that is applied to the server output, defaults to contains-string. |
+| `gcloud monitoring uptime update` | `--json-path=JSON_PATH` | FLAGS | JSONPath within the response output pointing to the expected content to match. |
+| `gcloud monitoring uptime update` | `--json-path-matcher-type=JSON_PATH_MATCHER_TYPE` | FLAGS | The type of JSONPath match that is applied to the JSON output, defaults to exact-match. |
+
 ## Notes
 
-- Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
+- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/monitoring/uptime (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

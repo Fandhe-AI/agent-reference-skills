@@ -444,8 +444,25 @@ SYNOPSIS
         --new-name=NEW_NAME [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud config configurations activate` | `CONFIGURATION_NAME` | POSITIONAL ARGUMENTS | Name of the configuration to activate |
+| `gcloud config configurations create` | `CONFIGURATION_NAME` | POSITIONAL ARGUMENTS | Name of the configuration to create |
+| `gcloud config configurations create` | `--activate` | FLAGS | If true, activate this configuration upon create. |
+| `gcloud config configurations delete` | `CONFIGURATION_NAMES [CONFIGURATION_NAMES ...]` | POSITIONAL ARGUMENTS | Name of the configuration to delete. |
+| `gcloud config configurations describe` | `CONFIGURATION_NAME` | POSITIONAL ARGUMENTS | Name of the configuration to describe |
+| `gcloud config configurations describe` | `--all` | FLAGS | Include unset properties in output. |
+| `gcloud config configurations list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud config configurations list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud config configurations list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud config configurations rename` | `CONFIGURATION_NAME` | POSITIONAL ARGUMENTS | Name of the configuration to rename |
+| `gcloud config configurations rename` | `--new-name=NEW_NAME` | REQUIRED FLAGS | Specifies the new name of the configuration. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description, with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
