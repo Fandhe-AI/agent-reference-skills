@@ -103,6 +103,12 @@ From the v7.92.0 release notes:
 - "Fix form-level validation errors appearing before submission during `isValid` checks (#14015)"
 - "Fix form state values becoming inconsistent (#13948)"
 
+From the v7.93.0 release notes:
+
+- "Fix `isValid` not stopping at the first invalid nested field (#14043)"
+- "Fix resolver-based `isValid` checks triggering native validation messages (#14064)"
+- "Fix object-valued registered fields not being tracked as a single dirty field (#14074)"
+
 ## Related
 
 - [useFormState](./useformstate.md)

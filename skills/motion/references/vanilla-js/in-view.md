@@ -35,6 +35,10 @@ stop() // stop detection
 | `margin` | string | `0` | Viewport boundary adjustment (px/%) |
 | `amount` | `"some" \| "all" \| number` | `"some"` | Visibility threshold (0–1 proportion) |
 
+## Notes
+
+- 15.0: `inView` pools `IntersectionObserver` instances, in line with `whileInView` (CHANGELOG: https://github.com/motiondivision/motion/blob/v15.0.2/CHANGELOG.md).
+
 ## Related
 
 - [scroll](./scroll.md)

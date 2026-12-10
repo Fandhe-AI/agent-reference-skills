@@ -9,6 +9,7 @@ vercel certs ls
 vercel certs issue foo.com bar.com
 vercel certs issue foo.com --challenge-only
 vercel certs rm [certificate-id]
+vercel certs delete [certificate-id]
 vercel certs add --crt certificate.pem --key private-key.pem --ca ca.pem
 vercel certs list --next 1234567890123
 ```
@@ -26,10 +27,10 @@ vercel certs list --next 1234567890123
 
 ## Notes
 
-- Subcommands: `ls`, `issue [domain1 domain2 ...]`, `rm [certificate-id]`, `add` (upload a custom certificate; requires an Enterprise team and all of `--crt` / `--key` / `--ca`)
+- Subcommands: `ls`, `issue [domain1 domain2 ...]`, `rm [certificate-id]` (the official page documents this as `vercel certs delete [certificate-id]`, deleting a certificate by ID), `add` (upload a custom certificate; requires an Enterprise team and all of `--crt` / `--key` / `--ca`)
 - Vercel auto-manages certificates; manual issuance is rarely needed
 
-- Source: https://vercel.com/docs/cli/certs (fetched 2026-11-14)
+- Source: https://vercel.com/docs/cli/certs (fetched 2026-12-10)
 
 ## Related
 

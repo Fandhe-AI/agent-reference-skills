@@ -142,7 +142,7 @@ The `initialRouteName` navigator prop is removed. Export `unstable_settings.anch
 
 #### Replace `redirect` and `initialParams`
 
-Layout `Screen` components no longer accept `redirect` or `initialParams`. Render a `Redirect` from the route file; for access control use a protected route with `redirectTo`:
+Layout `Screen` components no longer accept `redirect` or `initialParams`. Render a `Redirect` from the route file; for access control use a protected route:
 
 ```tsx
 import { Stack } from 'expo-router';
@@ -154,7 +154,7 @@ export default function RootLayout() {
 
   return (
     <Stack>
-      <Stack.Protected guard={isSignedIn} redirectTo="/sign-in">
+      <Stack.Protected guard={isSignedIn}>
         <Stack.Screen name="account" />
       </Stack.Protected>
       <Stack.Screen name="sign-in" />
@@ -462,7 +462,7 @@ Import base and native stack helpers from `expo-router`; navigator-specific help
 
 - Expo Router tests: see the Testing page for SDK 58 helpers.
 - Original page lists a pull request number per removed API; omitted here.
-- Source: https://docs.expo.dev/router/migrate/sdk-57-to-58/ (docs/pages/router/migrate/sdk-57-to-58.mdx at tag expo@58.0.25).
+- Source: https://docs.expo.dev/router/migrate/sdk-57-to-58/ (docs/pages/router/migrate/sdk-57-to-58.mdx at main commit baaa7e6 (retrieved 2026-12-10)).
 
 ## Related
 

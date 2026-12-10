@@ -59,11 +59,12 @@ Builds the specified entry for server-side rendering. `--ssrManifest [name]` emi
 | `--ssrManifest [name]` | Emit ssr manifest json |
 | `--emptyOutDir` | Force empty outDir when it's outside of root |
 | `-w, --watch` | Rebuilds when modules have changed on disk |
+| `--bypass-lock` | Allow running alongside another Vite process for this project |
 | `-c, --config <file>` | Use specified config file |
 | `--base <path>` | Public base path (default: `/`) |
 | `-l, --logLevel <level>` | info \| warn \| error \| silent |
 | `--clearScreen` | Allow/disable clear screen when logging |
-| `--configLoader <loader>` | `bundle` (default) / `runner` (experimental) / `native` (experimental) |
+| `--configLoader <loader>` | `bundle` (default) / `native` |
 | `--profile [name]` | Write Node.js inspector profile to `<name>.cpuprofile` |
 | `-d, --debug [feat]` | Show debug logs |
 | `-f, --filter <filter>` | Filter debug logs |

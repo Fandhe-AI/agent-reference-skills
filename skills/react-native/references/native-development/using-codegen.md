@@ -1,5 +1,5 @@
 ---
-source: https://reactnative.dev/docs/0.88/the-new-architecture/using-codegen
+source: https://reactnative.dev/docs/0.89/the-new-architecture/using-codegen
 ---
 
 # Using Codegen

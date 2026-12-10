@@ -65,7 +65,7 @@ opencode
 
 This stops the running background service. `--server` still connects to an explicitly selected server; `opencode service start` can still start the shared service explicitly. To return to automatic service use, run `opencode service unset disabled`. Pairing requires the shared service and is unavailable while it is disabled.
 
-See [Troubleshooting](https://opencode.ai/docs/troubleshooting/) for shared service diagnostics and the [API reference](https://opencode.ai/docs/api/) for server endpoints.
+See [Troubleshooting](https://opencode.ai/docs/troubleshooting/) for shared service diagnostics and the [API reference](https://opencode.ai/docs/build/api/) for server endpoints.
 
 ### Paths
 
@@ -99,6 +99,7 @@ Run `opencode uninstall` to confirm removal. OpenCode stops registered backgroun
 
 ## Notes
 
+- Source: https://opencode.ai/docs/cli/ (tag v2.5.1, commit d98c6c1, retrieved 2026-12-10)
 - `opencode uninstall` removes the installation; preview with `--dry-run` first and use `--force` only in environments where removal is intended.
 
 ## Related

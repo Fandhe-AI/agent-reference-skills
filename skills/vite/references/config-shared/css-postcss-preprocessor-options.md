@@ -2,7 +2,7 @@
 source: https://vite.dev/config/shared-options#css-postcss
 ---
 
-# css.postcss / css.preprocessorOptions / css.devSourcemap
+# css.postcss / css.preprocessorOptions / dev.sourcemap
 
 PostCSS config, pre-processor options (including `additionalData` and worker count), and dev sourcemaps.
 
@@ -39,7 +39,7 @@ export default defineConfig({
 | `css.preprocessorOptions` | `Record<string, object>` | — | Options passed to CSS pre-processors, keyed by file extension. |
 | `css.preprocessorOptions[extension].additionalData` | `string \| ((source: string, filename: string) => (string \| { content: string; map?: SourceMap }))` | — | Inject extra code for each style content. |
 | `css.preprocessorMaxWorkers` | `number \| true` | `true` | Maximum threads CSS preprocessors can use. `true` = number of CPUs minus 1; `0` = run in the main thread. |
-| `css.devSourcemap` | `boolean` | `false` | Enable sourcemaps during dev. |
+| `dev.sourcemap` | `boolean \| { js?: boolean; css?: boolean }` | `{ js: true, css: false }` | Whether to enable sourcemaps during dev. Setting it to a `boolean` sets both JS and CSS. Replaces `css.devSourcemap`. |
 
 ## Notes
 
@@ -47,7 +47,8 @@ export default defineConfig({
 - Supported pre-processors: `sass` / `scss` (uses `sass-embedded` if installed, otherwise `sass`; `sass-embedded` recommended for performance), `less`, `styl` / `stylus` (only `define` supported, passed as an object).
 - `additionalData`: if it includes actual styles (not just variables), those styles are duplicated in the final bundle. Since the same code is prepended to files in different directories, relative paths do not resolve correctly; use absolute paths or aliases.
 - `css.preprocessorMaxWorkers`: depending on the preprocessor options, Vite may run preprocessors on the main thread even if not set to `0`.
-- `css.devSourcemap`: Experimental.
+- `dev.sourcemap`: Experimental (feedback for `dev.sourcemap.css`). In the 8.3.8 docs this option was documented as `css.devSourcemap` (`boolean`, default `false`); the 8.4.2 docs list it as `dev.sourcemap` instead, and the 8.4.2 `vite` package (`dist/node/index.d.ts`) marks `css.devSourcemap` as `@deprecated Use \`dev.sourcemap.css\` instead.`
+- Source: https://vite.dev/config/shared-options#dev-sourcemap (docs at tag `v8.4.2`, fetched 2026-12-10)
 
 ## Related
 

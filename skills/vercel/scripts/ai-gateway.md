@@ -22,6 +22,12 @@ vercel ai-gateway api-keys create --name my-key --amount 500 --refresh-period mo
 vercel ai-gateway api-keys create --name my-key --amount 500 --refresh-period monthly --alert-thresholds 75,100
 ```
 
+Team の Token Pass クレジットだけを使うキー（作成後に変更不可）。
+
+```sh
+vercel ai-gateway api-keys create --name token-pass --token-pass
+```
+
 ## API キーの一覧・詳細・失効
 
 ```sh
@@ -60,6 +66,12 @@ vercel ai-gateway budgets set project my-project --amount 200
 
 ```sh
 vercel ai-gateway budgets set project --default --amount 200 --refresh-period monthly
+```
+
+変更理由を activity log に記録（`--message`、500 文字まで。`set` / `remove` で使える）。
+
+```sh
+vercel ai-gateway budgets set user teammate@example.com --amount 100 --message "Eval run for the launch"
 ```
 
 ```sh
@@ -104,6 +116,62 @@ vercel ai-gateway rules update rule_123 --no-enable
 
 ```sh
 vercel ai-gateway rules remove rule_123 --yes
+```
+
+## リクエスト・セッションの参照
+
+直近 1 時間のリクエストを表示（`--since` / `--until` は ISO 8601 または `24h` / `7d`。最大 32 日前まで）。
+
+```sh
+vercel ai-gateway requests list
+```
+
+自分の失敗リクエスト（4xx / 5xx）を JSON で表示。
+
+```sh
+vercel ai-gateway requests list --since 24h --user me --model openai/gpt-5.6-sol --status 4xx --status 5xx --json
+```
+
+1 件の詳細（generation ID を指定）。
+
+```sh
+vercel ai-gateway requests inspect gen_01KA0Z5V7M3QK8T2N9X4B6C1DE
+```
+
+セッション一覧（`--since` は最大 7 日前、UTC 日単位）。
+
+```sh
+vercel ai-gateway sessions list --since 7d --user me --agent "Claude Code"
+```
+
+```sh
+vercel ai-gateway sessions inspect <session-id>
+```
+
+## Private Inference の管理
+
+プライベートプロバイダーを接続（API キーは `--api-key -` で stdin から読む）。
+
+```sh
+vercel ai-gateway private-inference providers create acme-vllm --base-url https://vllm.example.com/v1
+```
+
+```sh
+cat key.txt | vercel ai-gateway private-inference providers update acme-vllm --api-key -
+```
+
+プロバイダーが提供するモデルを探し、プライベートモデルとして追加。
+
+```sh
+vercel ai-gateway private-inference providers discover acme-vllm --query llama
+vercel ai-gateway private-inference models create --provider acme-vllm --api-model acme/llama-70b
+```
+
+> **警告**: 削除は確認を伴う。端末なしでは `--confirm-name <slug>` で承認する。
+
+```sh
+vercel ai-gateway private-inference models delete my-model --confirm-name my-model
+vercel ai-gateway private-inference providers delete my-vllm --with-models --confirm-name my-vllm
 ```
 
 ## モデルの参照
@@ -163,3 +231,9 @@ vercel ai-gateway setup --reconfigure --yes
 ```
 
 `vercel setup gateway` は同じ AI Gateway ステップのみを実行する（[setup.md](./setup.md) 参照）。
+
+## Notes
+
+- `vercel@68.3.0` 以降、`api-keys revoke` / `rules remove` / `budgets remove`（と隠しコマンドの `budgets defaults remove`）は `--yes` に代えて承認 `--confirm-name <NAME>` を取る（キー ID / ルール ID / 予算の対象名、`--default` ではスコープ）。`--yes` は人とスクリプトでは非推奨警告付きで次のメジャーまで動く。エージェントは `--yes` で実行できない。上の `--yes` 付きの例は公式ページの記述
+- `vercel@67.0.0`: `budgets set` は `--increase <USD>` で現在の予算に加算できる（`--amount` とは併用不可）。`vercel@65.17.0`: `budgets remove` の確認を拒否した場合の終了コードは 130
+- Source: https://vercel.com/docs/cli/ai-gateway (fetched 2026-12-10); リリースノート https://vercel.com/docs/cli/release-notes (fetched 2026-12-10)

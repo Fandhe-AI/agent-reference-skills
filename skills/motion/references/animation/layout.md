@@ -36,7 +36,8 @@ The `layout` prop animates size/position changes automatically using CSS `transf
 - Inline elements won't animate; ensure `display` is not `inline`.
 - Combine with `AnimatePresence` + `layoutId` for smooth enter/exit shared transitions.
 - Use `scrollbar-gutter: stable` to prevent scrollbar-driven layout jumps.
-- Layout springs preserve velocity from the animation they interrupt (14.13.0, CHANGELOG: https://github.com/motiondivision/motion/blob/v14.14.0/CHANGELOG.md).
+- Motion gives a moving element a compositor layer with `will-change: transform`; through adaptive acceleration it limits how many layers exist at once to keep frame rates high on more devices. In 15.0 the first 100 projecting nodes of `animateLayout` receive `will-change`, with start-up and runtime performance improvements (https://motion.dev/docs/react-layout-animations, fetched 2026-12-10; CHANGELOG: https://github.com/motiondivision/motion/blob/v15.0.2/CHANGELOG.md).
+- Layout springs preserve velocity from the animation they interrupt (14.13.0, CHANGELOG: https://github.com/motiondivision/motion/blob/v15.0.2/CHANGELOG.md).
 - Source: https://motion.dev/docs/react-layout-animations (fetched 2026-11-14).
 
 ### Mass from size

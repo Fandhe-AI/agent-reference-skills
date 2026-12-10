@@ -127,4 +127,4 @@ test('renders primary', async () => {
 
 - [Portable Stories — Jest](./jest.md)
 - [Portable Stories — Playwright](./playwright.md)
-- [CSF](../csf.md)
+- [CSF](../../writing-stories/csf.md)

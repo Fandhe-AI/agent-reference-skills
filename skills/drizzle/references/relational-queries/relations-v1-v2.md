@@ -16,7 +16,10 @@ import { defineRelations } from 'drizzle-orm';
 export const relations = defineRelations(schema, (r) => ({
   users: {
     invitee: r.one.users({ from: r.users.invitedBy, to: r.users.id }),
-    posts: r.many.posts(),
+    posts: r.many.posts({
+      from: r.users.id,
+      to: r.posts.authorId,
+    }),
   },
   posts: {
     author: r.one.users({ from: r.posts.authorId, to: r.users.id }),
@@ -97,7 +100,7 @@ const response = await db.query.users.findMany({
 ```
 
 - Migration (v0 → v1): the official guide notes that the `_relations` module still exists in rc.5 but RQB v1 support has been removed from the database drivers; use `import { defineRelations } from 'drizzle-orm'`. The guide's "before" examples now import `relations` from `drizzle-orm` (0.x); early v1 betas exposed it as `drizzle-orm/_relations`.
-- Source: https://orm.drizzle.team/docs/relations-v1-v2 (docs repo commit 55f7f9e, retrieved 2026-11-14); `optional: false` only removes `null` from the related value's inferred type and creates no database constraint.
+- Source: https://orm.drizzle.team/docs/relations-v1-v2 (docs repo commit 5b71f3f, retrieved 2026-12-10; the `users.posts` example now spells out `from: r.users.id, to: r.posts.authorId` instead of `r.many.posts()`); `optional: false` only removes `null` from the related value's inferred type and creates no database constraint.
 
 ## Related
 

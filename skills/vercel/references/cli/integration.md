@@ -23,6 +23,12 @@ vercel integration resource delete my-database --disconnect-all --yes
 vercel integration resource create-threshold my-database 50 100 2000 --yes
 vercel integration resource claim my-stripe-sandbox
 vercel integration resource inspect my-database --json
+vercel integration resource token my-database
+vercel integration resource token my-database --role readonly
+vercel integration resource token my-database --project my-project
+vercel integration resource token my-database --json
+vercel integration list --scope my-team
+vercel integration add neon --environment staging
 ```
 
 ## Options / Props
@@ -144,6 +150,16 @@ Argument: `[resource-name]`.
 | `--no-wait` | | Print the claim URL and exit without opening the browser or polling |
 | `--json` | | Output as JSON |
 
+### integration resource token
+
+Argument: `<resource-name>` (name or ID of the resource). Private Beta, available to all plans.
+
+| Name | Shorthand | Description |
+|------|-----------|-------------|
+| `--role` | | One of the roles the resource defines; defaults to the resource's default role |
+| `--project` | `-p` | Get the token that this project's Development environment receives, instead of a token as you (project name or ID; the resource must be connected to that environment) |
+| `--json` | | Output `token`, `tokenType`, `expiresIn` (seconds until it expires), and `expiresAt` (milliseconds since the epoch) |
+
 ### integration resource inspect
 
 Argument: `<resource-name>`. Option: `--json` (output as JSON).
@@ -154,6 +170,10 @@ Argument: `<resource-name>`. Option: `--json` (output as JSON).
 - `<integration-name>` is the integration's URL slug (e.g. `neon` for `https://vercel.com/marketplace/neon`); multi-product integrations use slash syntax `integration/product` (e.g. `aws/aws-dynamodb`)
 - `vercel integration-resource <subcommand>` and `vc ir <subcommand>` are backward-compatible aliases (not mentioned on the current official page; not confirmed)
 - Renamed since the previous fetch (2026-10-16): `--format` / `-F json` is now `--json`; `--metadata` is `--meta`; `--plan` is `--billing-plan`; `--installation-id` is `--installation`; `--authorization-id` is `--authorization`; `integration resource remove` is `integration resource delete` (alias `rm`). The shorthands `-n`, `-m`, `-p`, `-i`, `-c` are not listed on the current page. Whether the old names still work is not confirmed in official docs
+- `integration list` in a directory with no linked project lists every resource in the team (for example `vercel integration list --scope my-team`); with a linked project it lists that project's resources. Unclaimed sandbox resources also show a hint below the table with how many can be claimed (see `claim`)
+- `integration resource token <resource-name>` prints only a short-lived access token (expires after 15 minutes) that tools and scripts can use as, for example, a database password instead of a long-lived secret. By default it gets a token as you (works for resources not connected to any project; you need to view the resource's secrets in the Vercel dashboard, and locked resources also need permission to unlock them); as yourself you can get up to 5 tokens for the same resource, and 20 in total, every 5 minutes, so reuse a token while it's valid. Vercel may ask you to authenticate again (for example when your login is more than a day old): a terminal prompts for login; in non-interactive mode run `vercel login` and rerun. Not every marketplace integration supports access tokens; otherwise get connection details with `vercel env pull`
+- Release notes (vercel@68.7.0): `vercel integration resource token <resource>` prints a short-lived access token for a marketplace resource; `--project <project>` mints the token that project's Development environment receives, and `--role` picks one of the roles the resource defines
+- Release notes (vercel@66.0.0): `vercel integration list` lists every Marketplace resource in the team when it runs in a directory with no linked project, for example `vercel integration list --scope my-team`; before, it failed with `No project linked` unless you passed `--all` or a project name
 - Removing an integration requires deleting all its resources first (`integration resource delete`)
 - Unclaimed sandbox resources show a yellow `[SANDBOX]` tag in the Status column of `vercel integration list`; with `--json` each sandbox resource has `claim_status: "sandbox"`
 - `accept-terms` accepts an integration's legal terms and installs it on the team without provisioning a resource; requires an interactive terminal and human confirmation (only `neon` accepts `--yes`) and does not replace integrations that require a browser flow or device attestation
@@ -163,7 +183,8 @@ Argument: `<resource-name>`. Option: `--json` (output as JSON).
 - `disconnect` exits with code 1 if the project is not connected to the resource
 - `create-threshold` sets auto-recharge for a prepaid resource (applies to all resources of an installation with installation-level billing). Rules: amounts non-negative, `minimum <= spend`, `minimum <= limit`, `limit >= spend`, and `spend` within the billing plan's allowed range
 - `claim` with no name: 0 sandbox resources prints a message and exits 0; 1 prompts for confirmation; 2 or more shows a picker. It polls up to five minutes; Ctrl-C exits with code 130
-- Source: https://vercel.com/docs/cli/integration (fetched 2026-11-14)
+- Source: https://vercel.com/docs/cli/integration (fetched 2026-12-10)
+- Source: https://vercel.com/docs/cli/release-notes (fetched 2026-12-10)
 
 ## Related
 

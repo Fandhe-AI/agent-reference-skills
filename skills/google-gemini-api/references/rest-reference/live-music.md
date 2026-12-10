@@ -101,6 +101,7 @@ Server messages (`BidiGenerateMusicServerMessage`), union `messageType`: `setupC
 - Distinct from openai-realtime-audio (speech sessions); this API streams generated music audio chunks.
 - A guard for messages without `server_content` and the imports were added; the source snippet indexes `audio_chunks[0]` unconditionally.
 - Docs fetched 2026-10-16.
+- Shutdown (changelog December 8, 2026; https://aistudio.google.com/docs/deprecations fetched 2026-12-10): `lyria-realtime-exp` and the Live Music API (`BidiGenerateMusic`) shut down on December 15, 2026 with no automatic rerouting and no drop-in real-time replacement; SDK `live.music.connect` retires the same day. After that date this page's content no longer applies; use `lyria-3.5` or `lyria-3-clip-preview` for non-real-time generation.
 
 ## Related
 

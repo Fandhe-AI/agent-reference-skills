@@ -39,6 +39,7 @@ const loadFeatures = import("./features.js").then(res => res.default)
 - `domAnimation` (+18kb): animations, variants, exit animations, press/hover/focus gestures.
 - `domMax` (+28kb): everything in `domAnimation` plus pan/drag gestures and layout animations.
 - The `m` component requires manual feature loading via `LazyMotion`.
+- motion-v 2.14.0: a rejected async `features` load no longer triggers an unhandled rejection (https://github.com/motiondivision/motion-vue/releases/tag/v2.14.0).
 - Initial bundle can drop from ~34kb to 6kb with lazy loading.
 - Async feature loading requires bundler support (Webpack, Rollup).
 

@@ -36,7 +36,7 @@ const result = await db.query.users.findMany({
 
 - Inside relational queries, references to a table's columns must go through the callback parameter (`(t) => ...`), not the imported table object — this applies to `orderBy`, `where.RAW`, `extras`, and subqueries inside `extras`.
 - `.findFirst()` adds `limit 1` to the query.
-- Aggregations are not supported in `extras`; use the core query builder (`select`) for that.
+- Aggregate functions over the rows of the queried table, such as `count(*)` or `sum(...)`, are not supported in `extras`: relational queries do not add a `GROUP BY` clause. To count or sum related rows use a subquery in `extras` (for example `db.$count(...)`); for grouped results use the core query builder (`select`). (docs commit 5b71f3f, retrieved 2026-12-10; the earlier wording was "aggregations are not supported in `extras`".)
 - `columns: {}` combined with `with` lets you select only nested relation fields.
 - Prepared statements support placeholders in `where`, `limit`, and `offset` via `sql.placeholder(...)`.
 - Migration (v0 → v1): the `where` and `orderBy` clauses moved from callback-array syntax (`where: (users, { eq }) => eq(users.id, 1)`) to object syntax (`where: { id: 1 }`, `orderBy: { id: "asc" }`); filtering by related tables and `offset` on nested `with` entries are new in v1 (Relational Queries v2 API). See relations-v1-v2 for the full diff.
@@ -46,7 +46,7 @@ const result = await db.query.users.findMany({
 - Migration (rc.4 → rc.5): `where` throws on an explicit `undefined`; use `EmptyFilter` (`import { EmptyFilter } from 'drizzle-orm/relations'`) when an absent filter is intended. Relation filters with no conditions (`{}`) are skipped; use `true` / `false` to filter by presence / absence.
 - Migration (rc.4 → rc.5): `orderBy` can order by related rows (`orderBy: { posts: { createdAt: 'desc(max)' } }`, `orderBy: { posts: 'asc(count)' }`, `orderBy: { author: { isAdmin: 'desc' }, createdAt: 'desc' }`).
 - Migration (rc.4 → rc.5): for `mysql`, `postgres`, `cockroach`, `mssql` RQBv2 uses a new query build strategy; opt out per query with `strategy: 'basic'`. Raw SQL `where` / `orderBy` that references relation aliases (for example `"comments"."r"`) can become unreachable.
-- Migration (rc.4 → rc.5): relational queries are cached by caches with the `all` strategy (`global: true`); use `withCache: true` to cache explicitly or `withCache: false` to opt out.
+- Migration (rc.4 → rc.5): relational queries are cached by caches with the `all` strategy (`global: true`); use `withCache: true` to cache explicitly or `withCache: false` to opt out. Migration (rc.5 → rc.6): query caching and the `withCache` option were removed (see `references/advanced/cache.md`).
 
 ```ts
 db.query.users.findMany({ where: { isActive: params.isActive ?? EmptyFilter } })

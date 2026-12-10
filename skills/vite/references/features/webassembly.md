@@ -61,13 +61,42 @@ TypeScript declaration file `add.d.wasm.ts` (requires `allowArbitraryExtensions`
 export function add(a: number, b: number): number
 ```
 
+Source phase imports (static and dynamic forms) give the compiled `WebAssembly.Module` without instantiating it:
+
+```js
+import source mod from './example.wasm'
+
+// `mod` is a `WebAssembly.Module`; instantiate it whenever (and however) you like
+const instance = await WebAssembly.instantiate(mod)
+instance.exports.test()
+```
+
+```js
+import source mod from './example.wasm'
+
+const instance = await WebAssembly.instantiate(mod, {
+  './imports.js': {
+    someFunc: () => {
+      /* ... */
+    },
+  },
+})
+```
+
+```js
+const mod = await import.source('./example.wasm')
+```
+
 ## Notes
 
 - If the WebAssembly module declares imports, Vite resolves them from JavaScript modules: each import's module name is an import specifier (resolved relative to the `.wasm` file) and requested members are wired into the instance automatically.
 - Follows the WebAssembly/ES Module Integration proposal. Because instantiation is asynchronous, a directly imported `.wasm` file behaves as an async module and requires top-level `await` support.
 - Without `allowArbitraryExtensions` TypeScript reports errors like `Module '"*.wasm"' has no exported member 'add'`; with it enabled TypeScript looks for `{filename}.d.wasm.ts`.
 - In production builds, `.wasm` files smaller than `assetsInlineLimit` are inlined as base64 strings; otherwise they are treated as a static asset and fetched on demand.
-- For SSR builds only Node.js compatible runtimes are supported: both direct `.wasm` imports and `.wasm?init` rely on `node:fs`.
+- Modules are compiled with the JS String Builtins and Imported String Constants proposals enabled, matching the WebAssembly/ES Module Integration loader.
+- Source phase imports (Vite 8.4+, TC39 source phase imports proposal) return the `WebAssembly.Module` and leave instantiation to you, so you can satisfy the module's own imports and instantiate it as many times as needed. The docs state that this will be the recommended alternative to `?init` once TypeScript 7.1 is released as stable.
+- For SSR builds only Node.js compatible runtimes are supported: direct `.wasm` imports, source phase imports, and `.wasm?init` rely on `node:fs`.
+- Source: https://vite.dev/guide/features#webassembly (docs at tag `v8.4.2`, fetched 2026-12-10)
 
 ## Related
 

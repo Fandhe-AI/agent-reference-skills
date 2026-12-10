@@ -1,5 +1,5 @@
 ---
-source: https://reactnative.dev/docs/0.88/boxshadowvalue
+source: https://reactnative.dev/docs/0.89/boxshadowvalue
 ---
 
 # BoxShadowValue Object Type

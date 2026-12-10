@@ -134,6 +134,7 @@ Output token limit guidance (`max_output_tokens`, total thinking + output):
 - Pricing section (source): through November 30, 2026 input $2.00 / output (including thinking tokens) $10.00 per 1M tokens ($4.00 / $20.00 starting December 1, 2026). Not available on the Free tier. Grounding with Google Search remains billed per query.
 - API surface: Interactions API (examples use `client.interactions.create`).
 - Distance: Core text-generation call shape resembles Responses API in openai-api-core and Messages API in anthropic-api-core but is a different API. Managed Agents with Antigravity are distinct from anthropic-managed-agents, anthropic-agent-sdk, openai-agents and hermes-agent.
+- Deprecation (changelog December 1, 2026; fetched 2026-12-10): `gemini-4-argon` is deprecated; from December 15, 2026 it is no longer selectable in Google AI Studio and API requests route automatically to `gemini-4-carbon` at Gemini 4 Carbon rates (same API schema and rate limits). Standard rates match ($4.00 per 1M input, $20.00 per 1M output); `gemini-4-carbon` can spend more thinking tokens, so review `thinking_level`, `max_output_tokens` and client timeouts. See `whats-new-gemini-4-neon.md` for the faster alternative.
 
 ## Related
 

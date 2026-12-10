@@ -1,7 +1,7 @@
 # evals
 
 Copy-pasteable `curl` calls for creating evals, running them, and checking results via the `/v1/evals` endpoint. All examples assume `OPENAI_API_KEY` is exported (SDK install and auth setup are covered by the `openai-api-core` skill).
-> **警告**: Evals platform は廃止予定（2026-06-03 告知）。2026-10-31 に既存 eval が read-only、2026-11-30 に Evals dashboard と API がシャットダウン予定。移行先は `promptfoo.md` を参照。
+> **警告**: Evals platform は廃止予定（2026-06-03 告知）。2026-10-31 に既存 eval が read-only、2026-11-30 に Evals dashboard と API がシャットダウン（期日経過）。移行先は `promptfoo.md` を参照。
 
 ## Create an eval
 

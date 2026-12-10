@@ -1,5 +1,5 @@
 ---
-source: https://reactnative.dev/docs/0.88/targetevent
+source: https://reactnative.dev/docs/0.89/targetevent
 ---
 
 # TargetEvent Object Type

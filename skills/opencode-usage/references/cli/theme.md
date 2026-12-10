@@ -10,7 +10,7 @@ OpenCode comes with many built-in themes for light and dark modes. Choose one in
 
 ### Choose a theme
 
-Press `Ctrl+P`, select **Open settings**, then open **Theme**. The default theme is `opencode`.
+Press `Ctrl+P`, select **Open settings**, then open **Theme**. The default theme is `opencode`. The previous default is still available as `opencode-classic`.
 
 You can also set the theme and mode in your global [CLI settings](https://opencode.ai/docs/cli/config/):
 
@@ -178,8 +178,8 @@ Semantic tokens assign colors to UI roles. Components use these roles instead of
 
 | Group | Purpose |
 | --- | --- |
-| `text` | Base, muted, faint, action, form-field, and feedback text. `faint` defaults to `muted`. |
-| `background` | Base, raised surfaces, actions, form fields, and feedback fills. |
+| `text` | Base, muted, faint, selection, action, form-field, and feedback text. `faint` defaults to `muted`. |
+| `background` | Base, selection, raised surfaces, actions, form fields, and feedback fills. |
 | `border`, `scrollbar` | Border and scrollbar colors. |
 | `diff` | Added, removed, context, highlight, and line-number colors. |
 | `syntax` | Source-code highlighting. |
@@ -203,6 +203,8 @@ For example, `text.muted` controls secondary text while `background.raised` defi
   }
 }
 ```
+
+`text.selection` and `background.selection` color text you select with the mouse or keyboard. They default to the focused primary action, `text.action.primary.$focused` on `background.action.primary.$focused`.
 
 Syntax keys are `comment`, `keyword`, `function`, `variable`, `string`, `number`, `type`, `operator`, and `punctuation`.
 
@@ -248,6 +250,10 @@ Panels, dialogs, menus, and toasts select their depth from `background.raised`. 
 ```
 
 The TUI resolves references again after applying `@dialog`, so tokens that reference `$background.base` follow the dialog background. A contextual action `base` becomes the fallback for its unspecified states; explicit state overrides still win.
+
+## Notes
+
+- Source: https://opencode.ai/docs/cli/theme/ (tag v2.5.1, commit d98c6c1, retrieved 2026-12-10)
 
 ## Related
 

@@ -1,5 +1,5 @@
 ---
-source: https://reactnative.dev/docs/0.88/style
+source: https://reactnative.dev/docs/0.89/style
 ---
 
 # Style

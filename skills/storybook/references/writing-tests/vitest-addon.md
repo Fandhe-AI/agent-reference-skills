@@ -10,7 +10,7 @@ Transform stories into component tests that run in a real browser environment vi
 
 ### Requirements
 
-- Storybook framework using Vite (`react-vite`, `vue3-vite`, `sveltekit`, or `@storybook/nextjs-vite`)
+- Storybook framework using Vite (`react-vite`, `vue3-vite`, `sveltekit`, `@storybook/nextjs-vite`, or `storybook-solidjs-vite` for SolidJS)
 - Vitest >= 3.0
 - MSW >= 2.0 (if used)
 - Next.js >= 14.1 (for Next.js projects)
@@ -45,7 +45,7 @@ export default mergeConfig(
           plugins: [
             storybookTest({
               configDir: path.join(dirname, '.storybook'),
-              storybookScript: 'yarn storybook --no-open',
+              storybookScript: 'yarn storybook',
             }),
           ],
           test: {
@@ -56,7 +56,6 @@ export default mergeConfig(
               headless: true,
               instances: [{ browser: 'chromium' }],
             },
-            setupFiles: ['./.storybook/vitest.setup.ts'],
           },
         },
       ],
@@ -131,11 +130,14 @@ storybookTest({
 
 ## Notes
 
-- Vitest 5 browser tests are supported (10.6.1, CHANGELOG: "Addon Vitest: Support Vitest 5 browser tests - #36270"). The requirements list above is unchanged between the 10.6.2 and 10.6.7 docs
+- Vitest 5 browser tests are supported (10.6.1, CHANGELOG: "Addon Vitest: Support Vitest 5 browser tests - #36270"). The requirements list above (Vitest >= 3.0) is unchanged between the 10.6.2 and 10.6.7 docs; the 11.0.3 docs add SolidJS (see the 11.0 note below)
 - Does **not** require a running Storybook instance to execute tests
-- For projects with existing Vitest tests, use separate test projects (Vitest >= 4.0) or workspaces (Vitest 3.x)
+- For projects with existing Vitest tests, use a separate test project to define separate configurations for Storybook tests and other tests
 - Playwright browser binaries must be installed: `playwright install`
-- Source: https://storybook.js.org/docs/writing-tests/integrations/vitest-addon (Storybook v10.6.7, fetched 2026-11-14).
+- 11.0: SolidJS is added to the supported renderers (the Vite framework linked in the docs is `storybook-solidjs-vite`, https://github.com/solidjs-community/storybook). The Webpack builder is not supported; migrate to Vite (see the migration guide).
+- 11.0: the docs' Vitest config examples no longer set `setupFiles: ['./.storybook/vitest.setup.ts']` and use `storybookScript: 'yarn storybook'` (without `--no-open`). The docs do not state why `setupFiles` was dropped or whether preview decorators / globalTypes / parameters are applied automatically in 11; if migrating from 10.x, check the migration guide before removing an existing `setupFiles` entry.
+- 11.0: the Vitest 3 workspace-file example and the "Comparison to the test runner" section were removed (the comparison table moved to the migration guide), as was the `m.createRoot is not a function` React FAQ. The 11.0.3 docs show `test.projects` only, while the Requirements line still says Vitest >= 3.0; the docs do not say how Vitest 3.0-3.1 users should configure it.
+- Source: https://storybook.js.org/docs/writing-tests/integrations/vitest-addon (Storybook v11.0.3, fetched 2026-12-10).
 
 ### Isolating Storybook tests from other tests
 
@@ -144,12 +146,12 @@ storybookTest({
 - To isolate inherited project configuration, set `extends: false` on the Storybook project and explicitly configure its required framework plugins and aliases, either on that project or through Storybook's `viteFinal` (see the main-config `viteFinal` page)
 - Root `globalSetup` still runs once per test run, even with `extends: false`. Root Vite plugins are not inherited by that project, so configure any plugin it needs on the Storybook project itself. Move unit-only global setup into the unit-test project
 - Coverage is a global Vitest option, so `extends: false` does not isolate it. When you run `vitest --project=storybook --coverage`, Vitest still uses the root `test.coverage` configuration
-- Use a test project if you're using Vitest >= 4.0, or a workspace for previous versions, to define separate configurations for Storybook tests and other tests
+- Use a test project to define separate configurations for Storybook tests and other tests
 
 ## Related
 
 - [Vitest Addon Migration Guide](./vitest-addon-migration-guide.md)
-- [Test Runner (comparison)](./test-runner.md)
+- [Test runner (removed in Storybook 11)](./test-runner.md)
 - [Running in CI](./in-ci.md)
 - [Test Coverage](./test-coverage.md)
 - [Interaction Testing](./interaction-testing.md)

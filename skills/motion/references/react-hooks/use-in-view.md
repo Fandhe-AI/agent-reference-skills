@@ -35,6 +35,7 @@ Returns a boolean: `true` when the element is inside the viewport, `false` other
 
 - Works with any HTML element via ref.
 - `margin` won't affect cross-origin iframes without an explicit `root`.
+- 15.0: the vanilla `inView` pools `IntersectionObserver` instances, in line with `whileInView` (CHANGELOG: https://github.com/motiondivision/motion/blob/v15.0.2/CHANGELOG.md). motion-v 2.14.0 release notes say `useInView` and `useScroll` share observers and stop polling with no subscribers (https://github.com/motiondivision/motion-vue/releases/tag/v2.14.0); the React docs page does not describe this.
 - Combine with `useAnimate` for enter animations.
 
 ## Related

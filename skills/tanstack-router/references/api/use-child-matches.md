@@ -20,12 +20,14 @@ function Component() {
 
 | Name | Type | Description |
 |------|------|-------------|
-| `select` | `(matches: RouteMatch[]) => T` | Optional selector; result compared via shallow equality to control re-renders |
+| `select` | `(matches: RouteMatch[]) => T` | Optional selector; in React the result is compared with `===` (after `replaceEqualDeep` when structural sharing is enabled) to control re-renders |
 | `structuralSharing` | `boolean` | Enables structural sharing on the returned value |
 
 ## Notes
 
 - Use `useMatch` to get the current match itself.
+- In React, configures whether structural sharing (`replaceEqualDeep`) is enabled for the value returned by `useChildMatches`, both when `select` is provided and when it is omitted.
+- Source: https://tanstack.com/router/latest/docs/api/router/useChildMatchesHook (pinned release-2026-12-05-1858, retrieved 2026-12-10)
 
 ## Related
 

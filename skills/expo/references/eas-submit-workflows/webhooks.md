@@ -22,7 +22,47 @@ eas webhook:list
 eas webhook:delete
 ```
 
-Example verification server:
+A webhook server handles the HTTP POST request and verifies the `expo-signature` header. If Expo Workflows runs your builds, you don't need a server to post build results to Slack: add a `slack` job to the workflow that runs after the build job, and use `after` instead of `needs` to also post when the build fails.
+
+Example verification route (Expo Router API route, deployed with Expo Hosting; handles requests to `/webhook`):
+
+```ts src/app/webhook+api.ts
+export async function POST(request: Request) {
+  const expoSignature = request.headers.get('expo-signature') ?? '';
+  const body = await request.text();
+  const encoder = new TextEncoder();
+  // process.env.SECRET_WEBHOOK_KEY has to match SECRET value set with `eas webhook:create` command
+  const key = await crypto.subtle.importKey(
+    'raw',
+    encoder.encode(process.env.SECRET_WEBHOOK_KEY),
+    { name: 'HMAC', hash: 'SHA-1' },
+    false,
+    ['verify']
+  );
+  const hexPairs = expoSignature.replace('sha1=', '').match(/../g) ?? [];
+  const signature = new Uint8Array(hexPairs.map(pair => parseInt(pair, 16)));
+  const isValid = await crypto.subtle.verify('HMAC', key, signature, encoder.encode(body));
+
+  if (!isValid) {
+    return new Response("Signatures didn't match!", { status: 500 });
+  }
+
+  // Do something here. For example, send a notification to Slack!
+  // console.log(JSON.parse(body));
+  return new Response('OK!');
+}
+```
+
+Add `SECRET_WEBHOOK_KEY` as a sensitive environment variable for Expo Hosting in the `production` environment, then export the project and deploy it to production:
+
+```sh
+npx expo export --platform web
+eas deploy --prod --environment production
+```
+
+Use the production URL with the `/webhook` path as the webhook URL, for example `https://my-app.expo.app/webhook`.
+
+Example verification server (Express):
 
 ```js
 const crypto = require('crypto');
@@ -101,9 +141,10 @@ Adapted (not in the official docs): abridged from the official build webhook pay
 
 - Expo Services calls the webhook with an HTTP POST and a JSON body. If the webhook responds with a status code outside 200-399, delivery is retried a few more times with exponential back-off.
 - The signing secret must be at least 16 characters long. Expo Services sends an `expo-signature` HTTP header: a hex-encoded HMAC-SHA1 digest of the request body using the secret as the HMAC key, prefixed `sha1=` in the verification example.
+- `eas deploy` uploads Expo Services environment variables only with the `--environment` flag; without it, `SECRET_WEBHOOK_KEY` is undefined in the route.
 - To test locally, forward `localhost:8080` with a tunnel service such as ngrok.
-- Source modificationDate: January 15, 2025 (fetched 2026-10-17). Examples in the official payloads contain 2021 dates and old SDK versions; treat them as shape illustrations only.
-- Source: https://docs.expo.dev/eas/webhooks/ (docs/pages/eas/webhooks.mdx at tag expo@58.0.25).
+- Source modificationDate: December 03, 2026 (fetched 2026-12-10). Examples in the official payloads contain 2021 dates and old SDK versions; treat them as shape illustrations only.
+- Source: https://docs.expo.dev/eas/webhooks/ (docs/pages/eas/webhooks.mdx at main commit baaa7e6 (retrieved 2026-12-10)).
 
 ## Related
 

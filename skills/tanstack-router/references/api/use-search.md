@@ -33,7 +33,12 @@ useSearch(options: UseSearchOptions): SearchObject | TSelected | undefined
 | `strict` | `boolean` | `true` | When `false`, loosens types to `Partial<FullSearchSchema>` |
 | `shouldThrow` | `boolean` | `true` | When `false`, returns `undefined` if no match |
 | `select` | `(search) => TSelected` | — | Transforms the returned search object |
-| `structuralSharing` | `boolean` | — | Enables structural sharing for the selected value |
+| `structuralSharing` | `boolean` | — | Enables structural sharing (`replaceEqualDeep`) for the returned value, with or without `select` |
+
+## Notes
+
+- In React, configures whether structural sharing (`replaceEqualDeep`) is enabled for the value returned by `useSearch`, both when `select` is provided and when it is omitted.
+- Source: https://tanstack.com/router/latest/docs/api/router/useSearchHook (pinned release-2026-12-05-1858, retrieved 2026-12-10)
 
 ## Related
 

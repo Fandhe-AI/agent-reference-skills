@@ -1,5 +1,5 @@
 ---
-source: https://reactnative.dev/docs/0.88/usewindowdimensions
+source: https://reactnative.dev/docs/0.89/usewindowdimensions
 ---
 
 # useWindowDimensions
@@ -43,7 +43,7 @@ const {height, width, scale, fontScale} = useWindowDimensions();
 ```
 
 - 0.88: With the iOS UIScene lifecycle (SceneDelegate support), the app window is resizable and `useWindowDimensions()` updates with the current values ([0.88 release blog](https://reactnative.dev/blog/2026/10/19/react-native-0.88)).
-- Source: https://reactnative.dev/docs/0.88/usewindowdimensions (react-native-website commit a459a29, retrieved 2026-11-14)
+- Source: https://reactnative.dev/docs/0.89/usewindowdimensions (react-native-website commit e679844, retrieved 2026-12-10)
 
 ## Related
 

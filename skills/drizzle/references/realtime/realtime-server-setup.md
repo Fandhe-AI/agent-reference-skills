@@ -225,7 +225,7 @@ Before the runtime stops, each live collection calls its [`onError`](https://orm
 
 ## Notes
 
-- Source: https://orm.drizzle.team/docs/realtime-server-setup (docs repo commit 55f7f9e, retrieved 2026-11-14)
+- Source: https://orm.drizzle.team/docs/realtime-server-setup (docs repo commit 5b71f3f, retrieved 2026-12-10; page unchanged since 55f7f9e)
 - Drizzle Pulse is PostgreSQL-only realtime for `drizzle-orm@rc`. It is distinct from Supabase Realtime (skill `supabase`) and Upstash (skill `upstash`).
 - Prerequisites listed by the official page: the Drizzle Pulse overview and Queries.
 - Transcribed from `pg/realtime-server-setup.mdx` (pg is the canonical dialect). The two tables were moved under Options / Props; their order differs from the official page, where they follow the code that uses them.

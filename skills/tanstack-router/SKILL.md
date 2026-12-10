@@ -15,7 +15,7 @@ user-invocable: false
 TanStack Router (`@tanstack/react-router`) の公式ドキュメントを蒸留したスキル。
 ユーザーのタスクに応じて適切な README.md を読み、そこから個別ファイルへ辿ること。
 
-対象 `@tanstack/react-router` 1.170.46（TanStack/router のリリースタグ release-2026-11-08-0104 で docs を pin、取得日 2026-11-14）。
+対象 `@tanstack/react-router` 1.171.0（TanStack/router のリリースタグ release-2026-12-05-1858 で docs を pin、取得日 2026-12-10）。
 
 ## ディレクトリ構成
 
@@ -130,6 +130,8 @@ skills/tanstack-router/
       strip-search-params.md
       eslint-plugin-router.md
       create-route-property-order.md
+      no-unselected-router-state.md
+      prefer-structural-sharing.md
       query.md
       defer.md
       await.md
@@ -202,7 +204,7 @@ skills/tanstack-router/
 | タスク | カテゴリ | 参照 README |
 |--------|---------|------------|
 | 導入・インストール（Vite/Rspack/Webpack/Esbuild/Router CLI）・React Router からの移行 | getting-started | [references/getting-started/README.md](references/getting-started/README.md) |
-| Devtools・設計思想（Decisions on DX）・他ライブラリとの比較・FAQ | getting-started | [references/getting-started/README.md](references/getting-started/README.md) |
+| Devtools（`trustedTypesPolicy` 等）・設計思想（Decisions on DX）・他ライブラリとの比較・FAQ | getting-started | [references/getting-started/README.md](references/getting-started/README.md) |
 | ファイル/コードベースルーティングの基本概念・ルートツリー構造・マッチング規則 | core-routing | [references/core-routing/README.md](references/core-routing/README.md) |
 | ファイル命名規則（`$`/`_`/`(group)` 等）・Virtual File Routes・URL Rewrites | core-routing | [references/core-routing/README.md](references/core-routing/README.md) |
 | `Link` / `useNavigate` / `linkOptions` / `createLink` によるナビゲーション | navigation | [references/navigation/README.md](references/navigation/README.md) |
@@ -215,6 +217,6 @@ skills/tanstack-router/
 | 個別 API（フック・コンポーネント・関数・型）のシグネチャを正確に知りたい | api | [references/api/README.md](references/api/README.md) |
 | 型（ToOptions / RouterState / RouteApi / RedirectType / NotFoundError / ViewTransitionOptions 等）を調べたい | api | [references/api/README.md](references/api/README.md) |
 | File-based routing generator 設定（routesDirectory / generatedRouteTree / routeToken / indexToken / autoCodeSplitting / routeFileIgnorePrefix 等） | api | [references/api/README.md](references/api/README.md) |
-| `defer` / `Await` / `useAwaited`・ESLint プラグイン・TanStack Query 統合の API | api | [references/api/README.md](references/api/README.md) |
+| `defer` / `Await` / `useAwaited`・ESLint プラグイン（`create-route-property-order` / `no-unselected-router-state` / `prefer-structural-sharing`）・TanStack Query 統合の API | api | [references/api/README.md](references/api/README.md) |
 | 典型的な使い方（ファイルルーティング・認証ガード・SSR・Query 統合等）の実装例を知りたい | samples | [samples/README.md](samples/README.md) |
 | インストール・scaffold・bundler plugin 設定・CLI・Devtools・ESLint コマンドを知りたい | scripts | [scripts/README.md](scripts/README.md) |

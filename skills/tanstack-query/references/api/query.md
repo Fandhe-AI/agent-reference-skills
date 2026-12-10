@@ -58,7 +58,7 @@ new Query<TQueryFnData, TError, TData, TQueryKey>(config: QueryConfig<TQueryFnDa
 
 - Instances are created and managed internally by `QueryCache`; application code normally uses `QueryClient` or hooks like `useQuery`. Direct access is via `queryCache.find()` / `findAll()`.
 - Defined in `packages/query-core/src/query.ts`.
-- Source: https://raw.githubusercontent.com/TanStack/query/release-2026-11-06-2304/docs/framework/react/reference/classes/Query.md (tag `release-2026-11-06-2304`, fetched 2026-11-14)
+- Source: https://raw.githubusercontent.com/TanStack/query/release-2026-12-08-0832/docs/framework/react/reference/classes/Query.md (tag `release-2026-12-08-0832`, fetched 2026-12-10)
 
 ## Related
 

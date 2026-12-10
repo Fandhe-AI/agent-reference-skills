@@ -60,7 +60,7 @@ Data キャッシュのみパージ。
 vercel cache purge --type data
 ```
 
-タグ指定でキャッシュを無効化。
+タグ指定でキャッシュを無効化（リリースノート vercel@67.0.0: 確認プロンプトも `--yes` も不要。`--yes` を渡すスクリプトは引き続き動作する）。
 
 ```sh
 vercel cache invalidate --tag foo
@@ -138,6 +138,8 @@ IP ブロックの追加（下書きとして保存され、`vercel firewall pub
 vercel firewall ip-blocks block <ip>
 ```
 
+リリースノート（vercel@68.0.0）: `firewall rules remove` / `rules move` / `ip-blocks block` / `ip-blocks unblock` は `--yes` に代わり、対象を指す承認 `--confirm-name <NAME>`（ルール ID、または IP アドレス / CIDR）を取る。エージェントは `--yes` で変更をステージできず `confirmation_required`（exit 2）になる。人・スクリプトでは `--yes` が非推奨警告付きで次のメジャーまで動作する。
+
 カスタムルールの一覧表示。
 
 ```sh
@@ -198,7 +200,7 @@ Webhook の詳細確認。
 vercel webhooks inspect <id>
 ```
 
-Webhook の削除（確認プロンプトを省略するには `--yes`）。
+Webhook の削除（確認プロンプトを省略するには `--yes`。リリースノート vercel@68.0.0: `--yes` に代わり Webhook ID を指す `--confirm-name <ID>` を取り、エージェントは `--yes` で削除できない。`--yes` は人・スクリプトで非推奨警告付きで動作）。
 
 > **警告**: Webhook を削除するとそのエンドポイントへのイベント配信が停止される。
 

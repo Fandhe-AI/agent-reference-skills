@@ -176,6 +176,10 @@ From the v7.92.0 release notes:
 - "Fix `handleSubmit` incorrectly updating form state after `reset()` during asynchronous callbacks (#13991)"
 - "Fix `handleSubmit` not supporting nullish and primitive transformed values with disabled fields (#13999, #14011)"
 
+From the v7.93.0 release notes:
+
+- "Fix `handleSubmit` not stopping at the first invalid nested field with native validation (#14026)"
+
 ## Related
 
 - [useForm — setError](./useform-seterror.md)

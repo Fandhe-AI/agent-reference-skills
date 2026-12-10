@@ -65,7 +65,12 @@ State ownership:
 - Project scaffold (Node 18+ recommended): keep component code separate from server logic (`server/` and `web/` with `src/component.tsx` building to `dist/component.js`); `npm install react@^19 react-dom@^19` plus `-D typescript esbuild`; bundle with `esbuild src/component.tsx --bundle --format=esm --jsx=automatic --outfile=dist/component.js`, then inline the bundle in the resource HTML (`<div id="root"></div><script type="module">…</script>`). Render from `toolResult?.structuredContent` delivered by `ui/notifications/tool-result` and treat it as untrusted input. The Pizzaz gallery (List, Carousel, Map, Album, Video) in the examples page shows bundling assets, wiring host APIs, and state structure.
 - Cross-session durable storage: keep latency low for interactive UI, protect private data with server-side authorization, plan for data residency/compliance, rate-limit retries and concurrent UI instances, and version stored objects for migration.
 - Widget localization: host mirrors locale to `document.documentElement.lang`; use it to drive `react-intl` or similar.
-- Source: https://developers.openai.com/plugins/build/chatgpt-ui (local .md twin copy, fetched 2026-11-14).
+- Source: https://developers.openai.com/plugins/build/chatgpt-ui (local .md twin copy, fetched 2026-11-14; Widget origins section re-fetched 2026-12-10).
+- Widget origins (changelog 2026-11-30): for remote MCP apps registered with ChatGPT, the widget is hosted at `https://mcp-endpoint-<hash>.web-sandbox.oaiusercontent.com`, where `<hash>` is the first 32 lowercase hex characters of the SHA-256 of the exact configured MCP server URL (UTF-8, no normalization: path, trailing slash, and query change the hash). Apps with the same exact endpoint share the origin. MCP servers configured directly in Codex Desktop use registration-based widget origins instead.
+- During migration a widget can still use an origin derived from its declared domain; `data-mcp-app-origin-generated` on the host wrapper (outside the widget HTML) holds the full generated origin and can differ from the active iframe origin until the app migrates.
+- Keep `_meta.ui.domain` / `_meta["openai/widgetDomain"]` set to your app's domain (used for Open in app and link handling; still required for plugin submission with UI) and do not replace it with the generated origin. It no longer selects the sandbox subdomain.
+- When the origin changes, `localStorage` and IndexedDB data from the old origin are unavailable at the new one; keep durable data on the backend and let the widget initialize with empty storage. If you change the MCP endpoint, update dependent origin allowlists before switching.
+- Widget CSP fields do not configure API CORS headers or an embedded page's `frame-ancestors` policy. CORS must allow the widget origin; `frame-ancestors` must allow every ancestor origin, including the widget sandbox and ChatGPT. See [widget-origin-migration.md](../guides/widget-origin-migration.md).
 - Checkout UI (`window.openai.requestCheckout`) is covered separately. See [Checkout and monetization](./checkout-monetization.md).
 
 ## Related
@@ -73,3 +78,4 @@ State ownership:
 - [MCP server](./mcp-server.md)
 - [App quickstart](./app-quickstart.md)
 - [Checkout and monetization](./checkout-monetization.md)
+- [Migrate to generated widget origins](../guides/widget-origin-migration.md)

@@ -1,5 +1,5 @@
 ---
-source: https://reactnative.dev/docs/0.88/network
+source: https://reactnative.dev/docs/0.89/network
 ---
 
 # Networking
@@ -137,7 +137,7 @@ For apps without the UIScene lifecycle, call it from `application:didFinishLaunc
 - The `AppDelegate` snippet (unchanged in the 0.88 docs) is a legacy-bridge example (`-(void)` delegate method, `_bridge = [[RCTBridge alloc] ...]`); current templates return BOOL from `application:didFinishLaunchingWithOptions:` and start React Native via `RCTReactNativeFactory`, so only the `RCTSetCustomNSURLSessionConfigurationProvider` call (made early, before starting React Native) is the relevant part. The `_bridge` line is kept verbatim from the official page.
 - 0.88: iOS SceneDelegate lifecycle support is added (UIScene lifecycle); with it the startup code moves to a SceneDelegate (see the `scene:willConnectToSession:options:` snippet above). See the 0.88 release blog. On Android, `fetch` needs `android.permission.INTERNET`, which the community template manifest already declares.
 - The WebSocket example uses cleartext `ws://` as on the official page; per the ATS / Android API 28 cleartext rules above, use `wss://` in production.
-- Source: https://reactnative.dev/docs/0.88/network (react-native-website commit a459a29, retrieved 2026-11-14)
+- Source: https://reactnative.dev/docs/0.89/network (react-native-website commit e679844, retrieved 2026-12-10)
 
 ## Related
 

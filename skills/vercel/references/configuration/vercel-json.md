@@ -169,6 +169,16 @@ Static JSON configuration file for overriding Vercel project defaults. Place in 
 - Source: https://vercel.com/docs/project-configuration/vercel-json (fetched 2026-11-14)
 - `routes` is case-insensitive for `src`; prefer `rewrites`/`redirects`/`headers` for new code
 
+### Release notes: vercel.json changes in Vercel CLI 65.16.0 to 68.9.0
+
+These fields appear only in the CLI release notes, not on the vercel.json docs page above (not re-verified against the schema).
+
+- `functions` (including service functions): `triggers` is accepted as the stable name of `experimentalTriggers` with the same fields. `vercel build`, `vercel dev` and `vercel deploy` send and read it as `experimentalTriggers`; a function that sets both is rejected (vercel@68.9.0)
+- `services.<name>`: accepts `proxy` with the same shape as the top-level `proxy` (vercel@68.0.0); `image` (and `daemons.<name>.image`) runs a prebuilt Vercel Container Registry image instead of building one, an image without a tag or digest runs `:latest`, and an image service or daemon needs no root or entrypoint and cannot set build settings or `functions` (vercel@67.0.0)
+- `publishContainerImages` (top-level, `services.<name>`, `schedules.<name>`, `builds[].config`): pushes Dockerfile images to Vercel Container Registry when OCI layout output is enabled (vercel@68.3.0); it also covers the container images of Next.js `route.go` handlers (vercel@68.7.0)
+- `schedules.<name>`: prebuilt Vercel Container Registry images are supported on command schedules (vercel@68.7.0). `command` was renamed `run` in vercel@65.16.0 (same argument array and rules; requires a Dockerfile or Containerfile entrypoint and a root), and `command` is no longer accepted
+- Source: https://vercel.com/docs/cli/release-notes (vercel@65.16.0 to 68.9.0, fetched 2026-12-10)
+
 ## Related
 
 - [vercel-ts.md](./vercel-ts.md)

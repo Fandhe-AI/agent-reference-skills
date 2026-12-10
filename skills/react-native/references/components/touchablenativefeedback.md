@@ -1,5 +1,5 @@
 ---
-source: https://reactnative.dev/docs/0.88/touchablenativefeedback
+source: https://reactnative.dev/docs/0.89/touchablenativefeedback
 ---
 
 # TouchableNativeFeedback
@@ -73,7 +73,6 @@ Inherits [TouchableWithoutFeedback Props](./touchablewithoutfeedback.md#options-
 | --- | --- | --- | --- |
 | background | backgroundPropType | | Determines the type of background drawable used to display feedback. Takes an object with a `type` property and extra data depending on the `type`. It is recommended to use one of the static methods to generate that dictionary. |
 | useForeground | bool | | Set to true to add the ripple effect to the foreground of the view, instead of the background. Check `TouchableNativeFeedback.canUseNativeForeground()` first, as this is only available on Android 6.0 and above; on older versions you will get a warning and fallback to background. |
-| hasTVPreferredFocus | bool | Android | TV preferred focus (see documentation for the View component). |
 | nextFocusDown | number | Android | TV next focus down (see documentation for the View component). |
 | nextFocusForward | number | Android | TV next focus forward. |
 | nextFocusLeft | number | Android | TV next focus left. |
@@ -121,6 +120,7 @@ static canUseNativeForeground(): boolean;
 - At the moment it only supports having a single View instance as a child node, as it's implemented by replacing that View with another instance of RCTView node with some additional properties set.
 - The snippet uses `Math.floor` instead of the official example's `Math.round` so each hex digit stays in 0–15 (Math.round can return 16, producing an invalid 7-digit color).
 - This is a React Native core component (imported from `react-native`, rendered as a native view). It is distinct from same-named UI parts in apple-swiftui / apple-uikit, android-compose-components / android-compose-ui, windows-winui-controls, and the web UI libraries ark-ui / chakra-ui / fandhe-frontend.
+- 0.89: the `hasTVPreferredFocus` prop is no longer listed on this page (the 0.89 release blog states the deprecated `View` `hasTVPreferredFocus` prop is removed; react-native 0.89.0 type definitions do not declare it on this component).
 
 ## Related
 

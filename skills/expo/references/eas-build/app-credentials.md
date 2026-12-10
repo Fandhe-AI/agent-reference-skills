@@ -39,7 +39,7 @@ The 3 primary iOS credentials, all associated with your Apple Developer account:
 
 | Credential | Limit per account | App-specific? | Can be revoked with no production side effects? | Used at |
 | --- | --- | --- | --- | --- |
-| Distribution Certificate | 2 | No | Yes | Build time |
+| Distribution Certificate | 3 | No | Yes | Build time |
 | Push Notification Key | 2 | No | No | Run time |
 | Provisioning Profile | Unlimited | Yes | Yes | Build time |
 
@@ -55,11 +55,12 @@ Codesigns an existing **.ipa** with a new ad hoc provisioning profile (for examp
 
 - Never check the Android keystore into the repository (debug keystores are the only exception).
 - Google sets the validity start date of a new upload certificate 72 hours in the future after a key reset.
+- You can have a maximum of 3 distribution certificates associated with your Apple Developer account, and a single certificate can be used with any number of apps.
 - Provisioning profiles expire after 12 months, without affecting production apps; create a new one with `eas build -p ios` or `eas credentials`.
 - A push key stored in your account is used only by the apps it's assigned to. To assign an existing key to an app, run `eas credentials`, select `iOS` and a build profile, then `Push Notifications: Manage your Apple Push Notifications Key`, and then `Use an existing push key`.
 - Uploading a new APN key does not change users' Expo Push Tokens; push notification keys do not expire.
 - `eas credentials` deletion only removes credentials from Expo's servers, not from Apple's.
-- Source: https://docs.expo.dev/app-signing/app-credentials/ (docs/pages/app-signing/app-credentials.mdx at tag expo@58.0.25).
+- Source: https://docs.expo.dev/app-signing/app-credentials/ (docs/pages/app-signing/app-credentials.mdx at main commit baaa7e6 (retrieved 2026-12-10)).
 
 ## Related
 

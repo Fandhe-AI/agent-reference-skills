@@ -141,6 +141,10 @@ Production のランタイムエラー（過去 1 時間）。
 vercel logs runtime --environment production --query 'level:error' --since 1h
 ```
 
+## 関数呼び出しの表示（リリースノート）
+
+リリースノート（vercel@67.0.0）: `vercel logs function-invocations` は 1 呼び出し 1 レコードで、HTTP ステータス・メソッド・所要時間・path type・リクエスト ID・host と path を表示し、エラーコード（`[timeout]` 等）があれば末尾に付く。`vercel logs requests` が常に除外するバックグラウンド実行（ISR 再検証等）も含む。バックグラウンド実行は `--query 'pathType:background_func'`、タイムアウトは `--query 'errorCode:timeout'` で絞り込む。Observability Plus が無い場合は直近の期間のみ。公式 docs の logs ページには未掲載。
+
 ## 削除・変更されたオプション
 
 `--follow` は非推奨。警告を出し、ストリーミングせずクエリ結果を返す（ライブストリーミングは行われない）。以下は削除済みで、指定すると使用法エラーとなり置き換え先が表示される。

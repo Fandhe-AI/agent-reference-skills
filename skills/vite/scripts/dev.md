@@ -45,11 +45,12 @@ vite -m staging
 | `--strictPort` | Exit if specified port is already in use (`boolean`) |
 | `--force` | Force the optimizer to ignore the cache and re-bundle (`boolean`) |
 | `--experimentalBundle` | Use experimental full bundle mode (this is highly experimental) (`boolean`) |
+| `--bypass-lock` | Allow running alongside another Vite process for this project (`boolean`) |
 | `-c, --config <file>` | Use specified config file (`string`) |
 | `--base <path>` | Public base path (default: `/`) (`string`) |
 | `-l, --logLevel <level>` | info \| warn \| error \| silent (`string`) |
 | `--clearScreen` | Allow/disable clear screen when logging (`boolean`) |
-| `--configLoader <loader>` | `bundle` (default) / `runner` (experimental) / `native` (experimental) |
+| `--configLoader <loader>` | `bundle` (default) / `native` |
 | `--profile [name]` | Start built-in Node.js inspector and write the profile to `<name>.cpuprofile` |
 | `-d, --debug [feat]` | Show debug logs (`string \| boolean`) |
 | `-f, --filter <filter>` | Filter debug logs (`string`) |
@@ -57,7 +58,7 @@ vite -m staging
 | `-h, --help` | Display available CLI options |
 | `-v, --version` | Display version number |
 
-> **Warning**: The official CLI table marks `--experimentalBundle` as "highly experimental". Use it in a production project only after verifying in a throwaway environment. `--configLoader runner` / `native` are also experimental.
+> **Warning**: The official CLI table marks `--experimentalBundle` as "highly experimental". Use it in a production project only after verifying in a throwaway environment. `--bypass-lock` skips the duplicate-process lock check (lock files live in the `lock` subdirectory of `cacheDir`).
 
 ## Check help and version
 

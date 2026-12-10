@@ -77,7 +77,7 @@ Both fields can also be set on a model or variant when only part of a provider's
 
 ### Timeouts
 
-HTTP requests wait up to five minutes for response headers and up to fifteen minutes between streamed response chunks. Set the provider's `settings.headerTimeout` or `settings.chunkTimeout` to a number of milliseconds to change a limit, or to `false` to disable it. `settings.timeout` additionally bounds the whole request from send until the response completes; it has no default. These configuration settings apply provider-wide, not per model or variant. On a WebSocket transport, `chunkTimeout` bounds the gap between frames instead and defaults to thirty minutes.
+HTTP requests wait up to five minutes for response headers (ten minutes for Gemini and DeepSeek models) and up to fifteen minutes between streamed response chunks. Set the provider's `settings.headerTimeout` or `settings.chunkTimeout` to a number of milliseconds to change a limit, or to `false` to disable it. `settings.timeout` additionally bounds the whole request from send until the response completes; it has no default. These configuration settings apply provider-wide, not per model or variant. On a WebSocket transport, `chunkTimeout` bounds the gap between frames instead and defaults to thirty minutes.
 
 ```jsonc
 // opencode.jsonc
@@ -137,6 +137,10 @@ WebSocket behavior follows these rules:
 - xAI continues from stored responses only. With its default `store: false`, each step is sent in full over the reused connection.
 - A closed socket reconnects on the next step. If the connection cannot open, the session continues over HTTP.
 - Provider plugins with `http.request` or `http.response` hooks stay on HTTP so each request remains observable.
+
+## Notes
+
+- Source: https://opencode.ai/docs/providers/#endpoint (tag v2.5.1, commit d98c6c1, retrieved 2026-12-10)
 
 ## Related
 

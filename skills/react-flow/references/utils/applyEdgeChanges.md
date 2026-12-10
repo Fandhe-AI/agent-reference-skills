@@ -1,44 +1,56 @@
 # applyEdgeChanges
 
-Applies an array of edge changes to an existing edges array, returning a new updated array.
+> **Removed in v13**: `applyEdgeChanges` was removed in 13 (it is no longer exported from `@xyflow/react`). Use `changes.applyTo(edges)` on the `EdgeChangeset` received by `onEdgesChange`.
 
 ## Signature
 
 ```typescript
+// v12
 applyEdgeChanges(
   changes: EdgeChange<EdgeType>[],
   edges: EdgeType[]
 ): EdgeType[]
+
+// v13
+changes.applyTo(edges: EdgeType[]): EdgeType[]
 ```
-
-## Parameters
-
-| Name | Type | Description |
-|------|------|-------------|
-| `changes` | `EdgeChange<EdgeType>[]` | Array of changes to apply |
-| `edges` | `EdgeType[]` | Array of edges to apply the changes to |
-
-## Returns
-
-`EdgeType[]` — An updated array of edges after applying the specified changes.
 
 ## 使用例
 
+Old API (v12):
+
 ```tsx
 import { useState, useCallback } from 'react';
-import { ReactFlow, applyEdgeChanges, type EdgeChange } from '@xyflow/react';
-
+import { ReactFlow, applyEdgeChanges } from '@xyflow/react';
 export default function Flow() {
   const [nodes, setNodes] = useState([]);
   const [edges, setEdges] = useState([]);
-
   const onEdgesChange = useCallback(
-    (changes: EdgeChange[]) => {
+    (changes) => {
       setEdges((oldEdges) => applyEdgeChanges(changes, oldEdges));
     },
     [setEdges],
   );
+  return (
+    <ReactFlow nodes={nodes} edges={edges} onEdgesChange={onEdgesChange} />
+  );
+}
+```
 
+New API (v13):
+
+```tsx
+import { useState, useCallback } from 'react';
+import { ReactFlow } from '@xyflow/react';
+export default function Flow() {
+  const [nodes, setNodes] = useState([]);
+  const [edges, setEdges] = useState([]);
+  const onEdgesChange = useCallback(
+    (changes) => {
+      setEdges((oldEdges) => changes.applyTo(oldEdges));
+    },
+    [setEdges],
+  );
   return (
     <ReactFlow nodes={nodes} edges={edges} onEdgesChange={onEdgesChange} />
   );
@@ -47,10 +59,12 @@ export default function Flow() {
 
 ## 注意点
 
-- `<ReactFlow />` コンポーネント上の各種イベントが `EdgeChange` オブジェクトを生成する。このユーティリティはそれらの変更を適用するための標準的な手段
-- カスタム動作が不要な場合は、`useEdgesState` フックが `useState` とこの関数を組み合わせた便利なラッパーを提供する
+- Migration (v12 → v13): `onEdgesChange` now receives a `EdgeChangeset` instead of an array; call `changes.applyTo(...)`. The standalone util is no longer exported. Source: https://reactflow.dev/learn/troubleshooting/migrate-to-v13 (fetched 2026-12-10), https://reactflow.dev/api-reference/utils/apply-edge-changes (fetched 2026-12-10)
+- If you don't need custom behavior, `useEdgesState` wraps `changes.applyTo()` and `useState` for you.
+- See `EdgeChangeset` for reading changes by type or by edge and for editing a changeset before applying it.
 
 ## 関連
 
+- [EdgeChangeset](../types/EdgeChangeset.md)
+- [useEdgesState](../hooks/useEdgesState.md)
 - [applyNodeChanges.md](./applyNodeChanges.md)
-- [addEdge.md](./addEdge.md)

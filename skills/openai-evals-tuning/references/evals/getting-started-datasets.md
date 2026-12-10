@@ -26,9 +26,9 @@ Dashboard workflow (no code):
 
 - CSV columns become both prompt variables and grader reference columns.
 - Datasets are designed for iterative, ad-hoc annotation; move to the Evals API (`working-with-evals.md`) for repeatable, larger-scale, or API-driven evaluation.
-- Same deprecation window as the rest of the Evals platform: read-only 2026-10-31, shutdown 2026-11-30.
+- Same deprecation window as the rest of the Evals platform: read-only 2026-10-31, shutdown 2026-11-30 (date passed; listed under Past deprecations as of 2026-12-10).
 - If you need evaluation against external models, interaction with eval runs via API, or larger-scale runs, use Evals (`working-with-evals.md`) instead of Datasets.
-- Saved prompts used in Datasets are reusable prompt objects, deprecated on 2026-06-03; the `v1/prompts` API and reusable prompt objects are scheduled to shut down on 2026-11-30. To migrate, move the prompt content into application code (Migrate from prompt objects).
+- Saved prompts used in Datasets are reusable prompt objects, deprecated on 2026-06-03; the `v1/prompts` API and reusable prompt objects shut down on 2026-11-30 (date passed; listed under Past deprecations as of 2026-12-10). To migrate, move the prompt content into application code (Migrate from prompt objects).
 - When moving to Promptfoo, dataset review and prompt iteration remain OpenAI Platform features and do not move to Promptfoo (per the cookbook "Moving from OpenAI Evals to Promptfoo").
 
 ## Related

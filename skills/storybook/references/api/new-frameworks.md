@@ -110,4 +110,4 @@ global.window.STORYBOOK_ENV = 'vue';
 ## Related
 
 - [CLI Options](./cli-options.md)
-- [CSF](./csf.md)
+- [CSF](../writing-stories/csf.md)

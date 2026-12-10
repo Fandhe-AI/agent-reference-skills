@@ -45,6 +45,7 @@ cancel() // stop tracking
 ## Notes
 
 - Behavior changes (CHANGELOG): 13.4.4 removed `ScrollTimeline` support for JS callbacks; 13.4.7 made more `offset`s hardware accelerated via `ViewTimeline`; 13.5.0 uses the main thread for all `offset` animations.
+- 15.0: container scroll polling stops when subscribers are cleared (CHANGELOG: https://github.com/motiondivision/motion/blob/v15.0.2/CHANGELOG.md).
 - When passing an animation, its playback is scrubbed by scroll position rather than time.
 - `offset` strings combine a target edge and a container edge, e.g. `"start end"`.
 

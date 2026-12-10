@@ -6,8 +6,6 @@ Zustand ストアでノード・エッジ状態を集中管理し、カスタム
 // store.ts
 import { create } from 'zustand';
 import {
-  applyNodeChanges,
-  applyEdgeChanges,
   addEdge,
   type Node,
   type Edge,
@@ -30,11 +28,11 @@ const useStore = create<RFState>((set, get) => ({
   edges: [],
 
   onNodesChange: (changes) => {
-    set({ nodes: applyNodeChanges(changes, get().nodes) });
+    set({ nodes: changes.applyTo(get().nodes) });
   },
 
   onEdgesChange: (changes) => {
-    set({ edges: applyEdgeChanges(changes, get().edges) });
+    set({ edges: changes.applyTo(get().edges) });
   },
 
   onConnect: (connection) => {

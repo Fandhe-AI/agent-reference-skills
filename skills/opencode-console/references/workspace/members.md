@@ -18,7 +18,7 @@ Each person receives an email titled **Join Acme Inc. on OpenCode** with a **Joi
 
 Invitations expire after 7 days. Everyone joins as **Member**; [change their role](#change-a-role) after they join.
 
-[OpenCode Go](../console/go-overview.md) and Go Plus are for a single member. To invite teammates, upgrade to Go Teams ($20 per member per month). On Go Teams, every member you invite or provision gets their own Go limits, charged $20 a month from when they join.
+On [OpenCode Go](../console/go-overview.md) and Go Plus, people you invite use free models or the workspace balance. To give everyone their own Go limits, upgrade to Go Teams ($20 per member per month, starting from one member). Each member who joins is charged $20 a month from when they join.
 
 Members can also join automatically:
 
@@ -70,6 +70,7 @@ Click a member to see their monthly budget, models and clients they use, usage c
 
 ## Notes
 
+- Source: https://opencode.ai/docs/console/members/ (anomalyco/opencode tag v2.5.1, commit d98c6c1, retrieved 2026-12-10)
 - New members always join as Member; roles are described in [Workspaces](./workspaces.md).
 - OpenCode Go is a Console subscription name, not the Go programming language (go-echo).
 

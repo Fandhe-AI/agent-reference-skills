@@ -125,5 +125,5 @@ Semantic type using `SBType` structure.
 
 ## Related
 
-- [CSF](./csf.md)
+- [CSF](../writing-stories/csf.md)
 - [Parameters](./parameters.md)

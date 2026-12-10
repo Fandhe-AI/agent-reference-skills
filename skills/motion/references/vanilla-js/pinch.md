@@ -57,7 +57,7 @@ pinch(".photo", () => ({
 - `pinch`, `animate` and `drag` share the same `scale`, `rotate`, `x` and `y` values. A pinch that starts while `animate` changes these values stops those animations.
 - With `drag` on the same element, drag continues from the remaining finger without a jump, and a zoom doesn't end in a fling.
 - A pinch is never a press: on an element with both `press` and `pinch`, a pinch ends the press as a cancel (`info.success` is `false`). Without `drag` on the element, a pinch also stops a draggable parent from dragging.
-- Added in motion 14.11.0. 14.11.1 changed snap points to use velocity-based prediction for the rotation snap point and made the transform origin configurable between element-relative origin and pointer center. 14.13.0 fixed a `drag` started during a snap animation breaking the animation. motion-v 2.12.0 adds `pinch` and `addPinchListeners` (CHANGELOG: https://github.com/motiondivision/motion/blob/v14.14.0/CHANGELOG.md).
+- Added in motion 14.11.0. 14.11.1 changed snap points to use velocity-based prediction for the rotation snap point and made the transform origin configurable between element-relative origin and pointer center. 14.13.0 fixed a `drag` started during a snap animation breaking the animation. motion-v 2.12.0 adds `pinch` and `addPinchListeners` (CHANGELOG: https://github.com/motiondivision/motion/blob/v15.0.2/CHANGELOG.md).
 - Source: https://motion.dev/docs/pinch (fetched 2026-11-14).
 
 ## Related

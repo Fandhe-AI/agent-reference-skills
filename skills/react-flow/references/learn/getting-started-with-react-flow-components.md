@@ -25,9 +25,10 @@ The tutorial progresses through:
 
 ## 注意点
 
-- React Flow UI components are additive on top of core React Flow hooks (`useReactFlow`, `useStore`, `Position`) — they do not replace them
+- React Flow UI components are additive on top of core React Flow hooks (`useReactFlow`, `useNodesStore`, `Position`) — they do not replace them
 - `getNodeConnections()` is used instead of manually filtering the `edges` array to find a node's connected inputs
 - `updateNodeData()` (from `useReactFlow()`) is the recommended way to mutate a single node's `data` from within a custom node component
+- Migration (v12 → v13): the Sum node example reads `nodeLookup` with `useNodesStore` (formerly `useStore`). Source: https://reactflow.dev/learn/tutorials/getting-started-with-react-flow-components (fetched 2026-12-10)
 
 ## 関連
 

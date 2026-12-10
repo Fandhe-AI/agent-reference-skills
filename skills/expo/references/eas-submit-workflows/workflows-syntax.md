@@ -56,11 +56,12 @@ jobs:
 | Key | Description |
 | --- | --- |
 | `name` | Human-friendly workflow name shown on the Expo dashboard |
-| `run_name` | Title of an individual run; string with `${{ }}` expressions (contexts `github`, `app_store_connect`, `inputs`, `workflow`, `app`, `account`; no `success()`, `failure()`, `hashFiles()`); rendered text over 255 characters is truncated to 254 plus an ellipsis; an unsupported context makes the run store an error and no custom title |
-| `on` | Events that start a run: GitHub events, a schedule, App Store Connect events, or a call from another workflow (`workflow_call`). Any workflow can also be run with `eas workflow:run` or the REST API regardless of `on` |
+| `run_name` | Title of an individual run; string with `${{ }}` expressions (contexts `github`, `app_store_connect`, `sentry`, `observe`, `inputs`, `workflow`, `app`, `account`; no `success()`, `failure()`, `hashFiles()`); rendered text over 255 characters is truncated to 254 plus an ellipsis; an unsupported context makes the run store an error and no custom title |
+| `on` | Events that start a run: GitHub events, a schedule, App Store Connect events, new Sentry issues, new errors in Expo Observe, or a call from another workflow (`workflow_call`). Any workflow can also be run with `eas workflow:run` or the REST API regardless of `on` |
 | `jobs` | One or more jobs |
 | `defaults` | Defaults for all jobs: `hooks`, `image`, `run.working_directory`, `tools` |
 | `concurrency` | `group` (required), `cancel_in_progress`, and `queue`; see Concurrency below |
+| `permissions` | `account.role` (`runner`, `developer`, or `release_manager`): the role jobs act with on the account that owns the project; see Permissions below |
 
 ### Triggers (`on`)
 
@@ -71,6 +72,9 @@ jobs:
 | `pull_request` | `branches` (default `['*']`; the run uses the workflow files and code from the head commit of the PR branch, not the base branch), `types` (default `opened`, `reopened`, `synchronize`; supported: `opened`, `edited`, `base_ref_changed`, `ready_for_review`, `reopened`, `synchronize`, `labeled`), `paths`, `if`. Fork PRs do not trigger runs |
 | `pull_request_labeled` | `labels` (default `[]`; may also be given directly as a list), `if` |
 | `pull_request_comment` | `types` (default `['created']`; `created`, `edited`, `deleted`), `if`. Open, unmerged PRs only; no `branches` / `paths` filter; fork PRs do not trigger |
+| `issue_comment` | `types` (default `['created']`; `created`, `edited`, `deleted`), `if`. Open issues only (comments on closed issues do not trigger runs; comments on pull requests trigger only `pull_request_comment`); no `branches` / `paths` filter. The run uses the workflow files and the latest commit on the default branch (`github.ref_name` is the default branch name, `sha` its latest commit) |
+| `sentry` | `issue: {}` (new Sentry issue; `if` accepted). Needs the Sentry connection (Expo account to Sentry, project to Sentry project), a connected GitHub repository, and the workflow file on the default branch |
+| `observe` | `new_error` with optional `environments` (non-empty list; exact match with the environment reported to Expo Observe), `platforms` (`android`, `ios`), and `if` |
 | `app_store_connect` | At least one domain: `app_version.states`, `build_upload.states` (`complete`, `failed`, `processing`, `awaiting_upload`), `external_beta.states`, `beta_feedback.types` (`crash`, `screenshot`; the `app_store_connect` context of this event has only `id`, `type`, `url`, and the feedback is read with `eas testflight:feedback "${{ app_store_connect.beta_feedback.url }}" --json` after `eas/checkout`); each domain accepts `if`. Filter values are lowercase and case-sensitive. Requires the App Store Connect connection in the Expo dashboard |
 | `schedule` | `cron` list (unix-cron). Paid plans; only runs from the default branch; GMT time zone; may be delayed under high load |
 | `workflow_dispatch` | `inputs` (see below) |
@@ -80,7 +84,35 @@ jobs:
 
 `external_beta.states`: `processing`, `processing_exception`, `missing_export_compliance`, `ready_for_beta_testing`, `in_beta_testing`, `expired`, `ready_for_beta_submission`, `in_export_compliance_review`, `waiting_for_beta_review`, `in_beta_review`, `beta_rejected`, `beta_approved`.
 
-`on.<trigger>.if`: boolean or an expression string (with or without `${{ }}`), at most 250 characters, in one `${{ }}` block; a false condition means no run starts (retries skip the check). Example: `if: ${{ !github.event.pull_request.draft }}`.
+`on.issue_comment` example. Any person who can comment on an issue in the repository can start a run; to limit runs to people with access, check `github.event.comment.author_association` in `if`:
+
+```yaml
+on:
+  issue_comment:
+    if: ${{ startsWith(github.event.comment.body, '/build') && contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.comment.author_association) }}
+```
+
+`on.sentry.issue` example:
+
+```yaml
+# Triggers when a Sentry issue is created.
+on:
+  sentry:
+    issue: {}
+```
+
+`on.observe.new_error` runs when Expo Observe detects a new error group (identified by fingerprint and environment). The same fingerprint first seen in staging and later in production can trigger a run in each environment; repeated occurrences in the same environment do not trigger another run, even on a different platform. Existing error groups do not trigger runs when you add the workflow, and detection runs periodically, so a run may not start immediately. Filters apply to the first occurrence that identifies the new group; a later occurrence does not trigger the workflow if the first one did not match. Runs use the latest commit of the default branch; connect the project's GitHub repository and push the workflow file there. Use `new_error: {}` to match every new error group.
+
+```yaml
+on:
+  observe:
+    new_error:
+      environments: [production]
+      platforms: [android, ios]
+      if: ${{ observe.event.severity == 'fatal' }}
+```
+
+`on.<trigger>.if`: boolean or an expression string (with or without `${{ }}`), at most 250 characters, in one `${{ }}` block; a false condition means no run starts (retries skip the check). Example: `if: ${{ !github.event.pull_request.draft }}`. `if` is accepted under `push`, `ref_delete`, `pull_request`, `pull_request_labeled`, `pull_request_comment`, `issue_comment`, `sentry.issue`, `observe.new_error`, and each `app_store_connect` event domain. It can use the `github`, `app_store_connect`, `sentry`, `observe`, `inputs`, `workflow`, `app`, and `account` contexts.
 
 ### `workflow_dispatch.inputs`
 
@@ -130,10 +162,11 @@ eas workflow:run .eas/workflows/deploy.yml -F environment=production -F debug=tr
 | --- | --- |
 | `jobs.<job_id>` | Unique ID within the workflow (alphanumerics and underscores) |
 | `name` | Human-friendly job name |
-| `type` | Pre-packaged job type: `build`, `deploy`, `fingerprint`, `get-build`, `submit`, `testflight`, `update`, `update-rollout`, `branch-delete`, `maestro`, `maestro-cloud`, `slack`, `email`, `github-comment`, `apple-device-registration-request`, `require-approval`, `doc`, `repack` |
+| `type` | Pre-packaged job type: `build`, `deploy`, `fingerprint`, `get-build`, `submit`, `testflight`, `update`, `update-rollout`, `branch-delete`, `maestro`, `maestro-cloud`, `slack`, `email`, `github-comment`, `github-pull-request`, `appdrop`, `apple-device-registration-request`, `require-approval`, `doc`, `repack` |
 | `params` | Parameters of the pre-packaged job |
 | `environment` | Expo Services environment: `production`, `preview`, or `development` |
-| `env` | Job environment variables (not available on `apple-device-registration-request`, `branch-delete`, `doc`, `email`, `get-build`, `github-comment`, `require-approval`, `slack`, `update-rollout`) |
+| `env` | Job environment variables (not available on `apple-device-registration-request`, `branch-delete`, `doc`, `email`, `get-build`, `github-comment`, `github-pull-request`, `require-approval`, `slack`, `update-rollout`) |
+| `permissions` | `account.role` (`runner`, `developer`, `release_manager`): the role the job acts with; overrides the workflow's `permissions`. The role sets the job's `EXPO_TOKEN` (commands such as `eas update` in jobs that run on a VM) and gates environment variables: if the role is lower than Release Manager and the job's environment has protected environment variables, the job fails when it loads its variables (jobs that run on a VM always load them) |
 | `hooks` | Steps before/after the main action for `build`, `deploy`, `fingerprint`, `maestro`, `maestro-cloud`, `repack`, `submit`, `testflight`, `update`; hook names are job-specific. `defaults.hooks` sets defaults; a job-level key overrides the same default key; an empty array opts a job out |
 | `needs` | Job IDs that must succeed first |
 | `after` | Job IDs that must finish (success or not) first |
@@ -148,11 +181,23 @@ eas workflow:run .eas/workflows/deploy.yml -F environment=production -F debug=tr
 
 Workers: `linux-medium` 4 vCPU / 16 GiB / 14 GiB SSD; `linux-large` 8 vCPU / 32 GiB / 28 GiB; `linux-medium-nested-virtualization` 4 vCPU / 16 GiB / 14 GiB; `linux-large-nested-virtualization` 4 vCPU / 32 GiB / 28 GiB; `macos-medium` 5 efficiency cores / 20 GiB / 125 GiB; `macos-large` 10 / 40 GiB / 125 GiB. Android Emulator jobs need a `linux-*-nested-virtualization` worker; iOS builds and simulator jobs need a `macos-*` worker.
 
+### Permissions
+
+`permissions` sets the role that jobs in the workflow act with on the account that owns the project; a job can override it with `jobs.<job_id>.permissions`.
+
+```yaml
+permissions:
+  account:
+    role: release_manager
+```
+
+`permissions.account.role` is one of `runner`, `developer`, `release_manager`. The person or robot that starts the run must have the requested role or a higher one in the role hierarchy; otherwise the job fails. Runs triggered by GitHub events, App Store Connect events, or a schedule act as the GitHub App robot, which has the Developer role by default. Without `permissions`, jobs act with the role of the person or robot that starts the run, up to Release Manager.
+
 ### Concurrency
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `group` | `string` | yes | Group key: literal text and `${{ }}` expressions (contexts `github`, `app_store_connect`, `inputs`, `workflow`, `app`, `account`; no job-level contexts, `success()`, `failure()`, `hashFiles()`). Template at most 250 characters; rendered key at most 2048 bytes; an empty or non-scalar key fails the run |
+| `group` | `string` | yes | Group key: literal text and `${{ }}` expressions (contexts `github`, `app_store_connect`, `sentry`, `observe`, `inputs`, `workflow`, `app`, `account`; no job-level contexts, `success()`, `failure()`, `hashFiles()`). Template at most 250 characters; rendered key at most 2048 bytes; an empty or non-scalar key fails the run |
 | `cancel_in_progress` | `boolean` or expression | no | Whether a new run cancels the active and waiting runs of its group instead of waiting. Default `false`. One `${{ }}` block of at most 250 characters, evaluated once at run creation |
 | `queue` | `single` or `max` | no | How many runs can wait. `single` (default): only the newest waits and replaces the waiting one. `max`: up to 100 wait and start in creation order; a run beyond 100 is canceled. `queue: max` cannot be combined with `cancel_in_progress: true` |
 
@@ -196,11 +241,11 @@ concurrency:
 | `uses` | Built-in `eas/*` function, or a custom function path starting with `./` or `../` |
 | `with` | Inputs for the function |
 
-Built-in functions: `eas/checkout` (input `ref`: branch, qualified tag, or full commit SHA; shallow fetch; set on the job's first checkout step only; needs a Git-based project source), `eas/install_node_modules`, `eas/download_build`, `eas/prebuild`, `eas/restore_cache`, `eas/save_cache`, `eas/send_slack_message`, `eas/use_npm_token`, `eas/upload_artifact`, `eas/download_artifact`, `eas/posthog_capture_event`, `eas/posthog_flag_rollout`, `eas/posthog_wait_for_metric`, `eas/posthog_wait_for_query`, `eas/posthog_annotation`, `eas/posthog_upload_sourcemaps`. Custom functions can call built-in `eas/*` functions.
+Built-in functions: `eas/checkout` (checks out your project source files into the job's working directory; in a custom job the working directory is empty until this step runs, so a step before it cannot find files such as **package.json**; input `ref`: branch, qualified tag, or full commit SHA; shallow fetch; set on the job's first checkout step only; needs a Git-based project source), `eas/install_node_modules`, `eas/download_build`, `eas/prebuild`, `eas/restore_cache`, `eas/save_cache`, `eas/send_slack_message`, `eas/use_npm_token`, `eas/upload_artifact`, `eas/download_artifact`, `eas/posthog_capture_event`, `eas/posthog_flag_rollout`, `eas/posthog_wait_for_metric`, `eas/posthog_wait_for_query`, `eas/posthog_annotation`, `eas/posthog_upload_sourcemaps`. Custom functions can call built-in `eas/*` functions.
 
 ### Interpolation contexts and functions
 
-Use `${{ expression }}`. Contexts: `after`, `needs`, `steps`, `inputs`, `github`, `workflow` (`id`, `name`, `filename`, `url`), `app` (`id`, `slug`), `account` (`id`, `name`), `app_store_connect`, `env`, and `jobs` (only in `on.workflow_call.outputs`). `inputs` also holds the inputs a calling job sets in `with`. A called run gets the `github` context of the run that called it.
+Use `${{ expression }}`. Contexts: `after`, `needs`, `steps`, `inputs`, `github`, `workflow` (`id`, `name`, `filename`, `url`), `app` (`id`, `slug`), `account` (`id`, `name`), `app_store_connect`, `sentry` (only for runs triggered by `on.sentry.issue`: `action`, `issue.id`, `issue.title`, `issue.level`, `issue.permalink`, and more), `observe` (only for runs triggered by `on.observe.new_error`, their retries, and the workflows they call: `observe.event.id`, `type` (always `new_error`), `occurredAt`, `appId`, `fingerprint.value`, `severity` (`fatal` or `error`), `environment`, `platform`, `exception.type`, `exception.message`; no stack trace), `env`, and `jobs` (only in `on.workflow_call.outputs`). `inputs` also holds the inputs a calling job sets in `with`. A called run gets the `github` context of the run that called it.
 
 Operators: `==`, `!=`, `===`, `!==`, `<`, `>`, `<=`, `>=`, `&&`, `||`, `!`, and the ternary `condition ? a : b`. Quote a value that contains a ternary, because `:` is also YAML syntax; do not put an `if:` condition in a `|` block (the trailing newline breaks it).
 
@@ -210,6 +255,7 @@ Expressions are evaluated at four points. Run creation: `run_name`, `on.<trigger
 | --- | --- | --- | --- | --- |
 | `github`, `inputs`, `workflow`, `app`, `account` | yes | yes | yes | yes |
 | `app_store_connect` | yes | yes | yes (`build` jobs only) | yes |
+| `sentry`, `observe` | yes | yes | yes | yes |
 | `needs`, `after` | no | yes | yes | yes |
 | `jobs` | no | no | no | yes |
 | `env` | no | yes | yes | no |
@@ -226,7 +272,7 @@ Expressions are evaluated at four points. Run creation: `run_name`, `on.<trigger
 | `success()` / `failure()` | Whether all previous jobs succeeded / any previous job failed |
 | `always()` / `never()` | Always `true` / always `false`. `always()` in a step's `if` runs the step even after an earlier step failed; in a job's `if` it does not override `needs` (use `after`). `never()` keeps a job or step in the file without running it |
 | `fromJSON(value)` / `toJSON(value)` | `JSON.parse` / `JSON.stringify` |
-| `contains(value, substring)`, `startsWith(value, prefix)`, `endsWith(value, suffix)` | String checks |
+| `contains(value, substring)`, `startsWith(value, prefix)`, `endsWith(value, suffix)` | String checks. If `value` is an array, `contains` checks whether one of its elements is equal to `substring` (for example `contains(fromJSON('["main", "develop"]'), github.ref_name)`) |
 | `hashFiles(...globs)` | Hash of files matching globs (useful for cache keys); only within a job's steps |
 | `replaceAll(input, stringToReplace, replacementString)` | Replace all occurrences |
 | `substring(input, start, end)` | Uses `String#substring`; `end` is optional |
@@ -285,7 +331,7 @@ jobs:
 - Custom function call steps accept `id`, `name`, `with`, `if`, `env`; the path must be a static literal without `${{ }}` or backslashes; do not set `working_directory` on the call step.
 - Per-job parameters and outputs of the pre-packaged jobs are documented in the pre-packaged jobs page. The `github` and `app_store_connect` context field lists are in the environment page; this page lists them only by name.
 - The built-in function details for `eas/*` (inputs of cache, artifact, Slack, npm token, and PostHog functions) are not reproduced here; see the official page.
-- Source: https://docs.expo.dev/eas/workflows/syntax/ (docs/pages/eas/workflows/syntax.mdx at tag expo@58.0.25). Sections used: on.workflow_call, Workflow call jobs, concurrency, Interpolation (Operators, Context availability, always / never), on.pull_request, on.app_store_connect.beta_feedback.types.
+- Source: https://docs.expo.dev/eas/workflows/syntax/ (docs/pages/eas/workflows/syntax.mdx at main commit baaa7e6 (retrieved 2026-12-10)). Sections used: on.workflow_call, Workflow call jobs, concurrency, Interpolation (Operators, Context availability, always / never), on.pull_request, on.app_store_connect.beta_feedback.types.
 
 ## Related
 

@@ -17,10 +17,11 @@ vercel signup --email user@example.com
 
 ## Notes
 
+- You do not need an account to deploy: run `vercel deploy --temporary` to get a live URL, then claim the project later (Deploying without logging in, https://vercel.com/docs/deployments/deploy-without-logging-in).
 - If you already have a Vercel account, use `vercel login` instead.
 - The command asks for your email address, then opens the sign-up page in your browser, where you create the account with that email.
 - Run `vercel whoami` to confirm the account you are signed in as.
-- Source: https://vercel.com/docs/cli/signup (fetched 2026-11-14)
+- Source: https://vercel.com/docs/cli/signup (fetched 2026-12-10)
 
 ## Related
 

@@ -62,7 +62,7 @@ setupBackgroundUpdates();
 
 - **Critical/mandatory updates**: no first-class support in `expo-updates`; implement your own logic (the `expo/UpdatesAPIDemo` repository shows one approach).
 - **Client-side control**: override the update URL and request headers at runtime with `Updates.setUpdateURLAndRequestHeadersOverride()` (see [Override update configuration at runtime](./override.md)).
-- **Monitoring adoption**: an update's details page shows the number of users who ran it and the number of failed installs; the deployments page shows a table and chart per channel and runtime version.
+- **Monitoring adoption**: an update's details page shows the number of users who ran it and the number of failed installs; a channel's page (`channels/<name>`) has an **Active users** chart and table of the users who ran each update on the channel over a given time period; use the **Runtime** selector at the top of the page to choose a runtime version.
 
 ## Notes
 
@@ -70,7 +70,7 @@ setupBackgroundUpdates();
 - Support for calling `Updates.reloadAsync()` while the app is backgrounded is experimental; monitor for crashes when first enabled. Downloading an update in the background is safe. Unless you persist and restore state, the user will experience a cold boot on reopening.
 - The background task example is adapted: the official guide returns `Promise.resolve()`, while the expo-background-task reference requires tasks to return `BackgroundTaskResult.Success` or `Failed`.
 - A rollback directive is returned from `checkForUpdateAsync()` with `isAvailable: false` and `isRollBackToEmbedded: true` (`UpdateCheckResultRollBack`). `fetchUpdateAsync()` then returns `UpdateFetchResultRollBackToEmbedded`, and `reloadAsync()` applies the rollback. The official example checks only `isAvailable`.
-- Source: https://docs.expo.dev/eas-update/download-updates/ (docs/pages/eas-update/download-updates.mdx at tag expo@58.0.25).
+- Source: https://docs.expo.dev/eas-update/download-updates/ (docs/pages/eas-update/download-updates.mdx at main commit baaa7e6 (retrieved 2026-12-10)).
 
 ## Related
 

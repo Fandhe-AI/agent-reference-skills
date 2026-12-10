@@ -50,12 +50,17 @@ AndroidRuntime: Process: com.myapp.MyApp, PID: 12498
 AndroidRuntime: com.facebook.react.common.JavascriptException
 ```
 
-On iOS the trace shows `-[EXUpdatesAppController throwException:]` and `-[EXUpdatesErrorRecovery _crash]`, yet generally indicates an error that originated in JavaScript. Apple's crash reporting omits the exception message, so reproduce locally with the Xcode debugger or macOS Console app attached.
+On iOS the trace shows `-[EXUpdatesAppController throwException:]` and `-[EXUpdatesErrorRecovery _crash]`, yet generally indicates an error that originated in JavaScript. Apple's crash report does not show the exception message in the backtrace. Two other places record the original JavaScript error: the exception name (when the fatal error comes from JavaScript it has the form `RCTFatalException: <the JavaScript error>`; symbolicate the crash report and read the exception name), and `Updates.readLogEntriesAsync(maxAge?)`, which returns the error that `expo-updates` serialized when it caught it. `maxAge` is in milliseconds and defaults to `3600000` (one hour), so pass a larger value to reach an older crash; one day is the oldest entry you can retrieve. If neither is available, reproduce locally with the Xcode debugger or macOS Console app attached.
+
+### After an update is marked as failed
+
+After `expo-updates` marks an update as failed, it does not launch that update on the device again, and restarting the app does not clear the mark. `Updates.checkForUpdateAsync()` reports the update as unavailable with the reason `updatePreviouslyFailed`. To recover a device in this state, publish a new update or reinstall the app. One frequent cause of an update that fails to launch is configuration present at build time but missing at publish time: Metro inlines `EXPO_PUBLIC_*` environment variables into the bundle, so set them for `eas update` as well as for `eas build`.
 
 ## Notes
 
+- Source inconsistency check: `readLogEntriesAsync(maxAge?: number): Promise<UpdatesLogEntry[]>` and the `updatePreviouslyFailed` reason were confirmed in the published `expo-updates` 58.0.23 type definitions (`build/Updates.d.ts`, `build/Updates.types.d.ts`).
 - Disclaimer from the source: the documented behavior is subject to change and should not be relied upon. Test thoroughly in production-like environments before publishing updates.
-- Source: https://docs.expo.dev/eas-update/error-recovery/ (docs/pages/eas-update/error-recovery.mdx at tag expo@58.0.25).
+- Source: https://docs.expo.dev/eas-update/error-recovery/ (docs/pages/eas-update/error-recovery.mdx at main commit baaa7e6 (retrieved 2026-12-10)).
 
 ## Related
 

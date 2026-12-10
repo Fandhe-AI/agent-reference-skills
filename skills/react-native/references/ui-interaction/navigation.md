@@ -1,5 +1,5 @@
 ---
-source: https://reactnative.dev/docs/0.88/navigation
+source: https://reactnative.dev/docs/0.89/navigation
 ---
 
 # Navigating Between Screens

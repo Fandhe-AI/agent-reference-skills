@@ -60,7 +60,8 @@ export function Eraser() {
 ```tsx
 export function Lasso({ partial }: { partial: boolean }) {
   const { flowToScreenPosition, setNodes } = useReactFlow();
-  const { width, height, nodeLookup } = useStore();
+  const { width, height } = useViewportStore();
+  const { nodeLookup } = useNodesStore();
   const canvas = useRef<HTMLCanvasElement>(null);
   const pointRef = useRef<[number, number][]>([]);
 

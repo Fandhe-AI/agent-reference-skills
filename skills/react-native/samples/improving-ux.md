@@ -1,5 +1,5 @@
 ---
-source: https://reactnative.dev/docs/0.88/improvingux
+source: https://reactnative.dev/docs/0.89/improvingux
 ---
 
 # Improving User Experience
@@ -52,7 +52,7 @@ const App = () => {
         keyboardType="default"
         returnKeyType="next"
         onSubmitEditing={() => emailInput.current?.focus()}
-        blurOnSubmit={false}
+        submitBehavior="submit"
       />
       <TextInput
         style={styles.input}
@@ -65,7 +65,7 @@ const App = () => {
         keyboardType="email-address"
         returnKeyType="send"
         onSubmitEditing={submit}
-        blurOnSubmit={true}
+        submitBehavior="blurAndSubmit"
       />
     </View>
   );
@@ -180,4 +180,4 @@ export default App;
 - Make interactive elements 44x44 or larger (`padding`, `minWidth`, `minHeight`, or `hitSlop`).
 - Wrap inputs in `KeyboardAvoidingView` (with `behavior="padding"`) so the software keyboard does not cover them; see the source page for the full example.
 - `TouchableNativeFeedback` ripple works on Android only; fall back to another Touchable on iOS.
-- `blurOnSubmit` is kept from the official example but is deprecated in 0.87; `submitBehavior` replaces it and overrides it when both are set (`blurOnSubmit={false}` -> `submitBehavior="submit"`, `blurOnSubmit={true}` -> `submitBehavior="blurAndSubmit"`).
+- 0.89: the official examples now use `submitBehavior` (`"submit"` / `"blurAndSubmit"`) in place of `blurOnSubmit`, which was removed in 0.89; the earlier 0.87 / 0.88 pages used `blurOnSubmit={false}` / `blurOnSubmit={true}`.

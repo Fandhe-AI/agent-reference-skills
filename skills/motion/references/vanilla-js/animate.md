@@ -52,6 +52,7 @@ animate(".product", { x: 200, y: -120 }, { duration: 0.6, path: arc() })
 
 - Alternative: use CSS `offset-path` to animate along a fixed path by animating `offsetDistance`, e.g. `animate(".product", { offsetDistance: ["0%", "100%"] }, { duration: 2 })`. `arc()` can create curves dynamically.
 
+- 15.0: SVG values (`cx`, `r`, `fill`, `strokeWidth`) are written to `style` where the browser supports them as CSS properties, and an unset `pathSpacing` is `1 - pathLength`; see `guides/upgrade-guide.md`. Numeric strings in exponent notation (e.g. `1e-3`) parse correctly (CHANGELOG `mixComplex` fix: https://github.com/motiondivision/motion/blob/v15.0.2/CHANGELOG.md).
 - Animatable props include CSS styles, independent transforms (`x`, `y`, `z`, `rotate`, `scale`), CSS variables (`"--rotate"`), SVG path props (`pathLength`), colors, and arbitrary numbers.
 - Returns `AnimationControls`:
   - Read-only: `duration`.

@@ -4,14 +4,14 @@ description: >
   OpenAI Apps SDK / ChatGPT plugins (developers.openai.com/plugins) のリファレンス。
   ChatGPT 内アプリを MCP サーバーとして公開する側の API。
   window.openai, useOpenAiGlobal, registerAppTool, ui://widget,
-  _meta, openai/outputTemplate, OAuth, plugin.json / mcp.json (Agent Plugins),
+  _meta (ui.domain), widget origin 移行, openai/outputTemplate, OAuth, plugin.json / mcp.json (Agent Plugins),
   MCP Events, Plugin Extensions, Checkout API, 接続テスト・審査・申請。
 user-invocable: false
 ---
 
 ## 対象バージョン
 
-出典 developers.openai.com/plugins の `.md` twin（URL に版が無いため取得日 2026-11-14 で pin）。変換仕様 3 件（product-checkout / restaurant-reservation / local-services-request-quote）は未収録。
+出典 developers.openai.com/plugins の `.md` twin（URL に版が無いため取得日 2026-11-14 で pin。widget origin 移行（changelog 2026-11-30、期限 12-15）は 2026-12-10 に再取得）。変換仕様 3 件（product-checkout / restaurant-reservation / local-services-request-quote）は未収録。
 
 ## ディレクトリ構成
 
@@ -63,6 +63,7 @@ skills/openai-apps-sdk/
       README.md
       optimize-metadata.md
       security-privacy.md
+      widget-origin-migration.md
       submit-claude-plugin.md
   samples/
     README.md
@@ -112,6 +113,7 @@ skills/openai-apps-sdk/
 | ローカル stdio MCP サーバーを持つ desktop-only プラグイン（requires_local_executor）を提出したい | deploy | [references/deploy/README.md](references/deploy/README.md) |
 | Claude Code のプラグイン・コネクタを OpenAI プラグインへ変換・提出したい | guides | [references/guides/README.md](references/guides/README.md) |
 | ツール名・description・パラメータのメタデータを最適化したい | guides | [references/guides/README.md](references/guides/README.md) |
+| widget origin の自動生成移行（`_meta.ui.domain` の役割変更・CORS / frame-ancestors 更新）に対応したい | guides | [references/guides/README.md](references/guides/README.md) |
 | セキュリティ・プライバシー・プロンプトインジェクション対策を確認したい | guides | [references/guides/README.md](references/guides/README.md) |
 | 典型的な使い方を知りたい（動く MCP サーバー / UI リソース / OAuth / Checkout の実例） | samples | [samples/README.md](samples/README.md) |
 | インストール・ローカル開発・パッケージング・マーケットプレイス CLI コマンドを知りたい | scripts | [scripts/README.md](scripts/README.md) |

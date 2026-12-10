@@ -25,6 +25,13 @@ Full list of breaking changes and new features between `drizzle-orm@0.x` / `driz
 | `postgres-js` JSON | Manual `JSON.stringify()` workaround in raw SQL | rc.5: remove it (the driver serializes JSON itself); wrap JSON arrays in `sql.param(jsonArrayValue)` |
 | Relational query SQL shape | Relation aliases reachable from raw SQL | rc.5: optimized strategy nests subqueries; raw SQL may need updating, or set `strategy: 'basic'` |
 | SQLite proxy / `db.get()` | `drizzle(callback, config)`, rows wrapped in `{ rows }` | rc.5: `drizzle(executors, config)` with `run` / `all` / `get` (optional `batch`); `get` returns a row or `undefined` |
+| Output decoding / codecs | Drivers configured output decoding (`postgres-js` transparent decoders, `bun-sql` `bigint`, `neon-http` global type parsers) | rc.6: removed; custom client parsers need `refineCodecs(...)` codecs; cast codecs removed, raw `db.execute()` honors the driver's configuration |
+| Query caching | `cache` option, `upstashCache()`, `$withCache()`, `withCache` | rc.6: removed (`drizzle-orm/cache/*`, `db.$cache`, `drizzle-orm/used-tables`) |
+| PostgreSQL indexes | `index(...).concurrently()` | rc.6: removed (migrations run in a transaction); snapshot format 10 |
+| Module format | CommonJS + ESM | rc.6: `drizzle-orm` and `drizzle-kit` are ESM only; Node.js `^20.19.0 \|\| >=22.12.0` |
+| Drizzle Postgres driver | `@drizzle-team/minipg` peer dependency, `drizzle-orm/postgres/http/neon` | rc.6: bundled as `drizzle-orm/postgres`; `minipgCodecs` → `postgresCodecs`; Neon HTTP at `drizzle-orm/postgres/neon-http` |
+| `concat` / `substring` | Dialect-independent shapes | rc.6: dialect-specific shapes (`concat(a, b, ...rest)` emits `concat(...)` on `mysql` / `singlestore` / `mssql`; `substring` options differ per dialect, e.g. `sqlite` / `mssql` `substring(column, start, length?)`) |
+| Subquery fields | Selected subquery fields typed non-nullable | rc.6: typed `\| null` |
 | `drizzle-kit push --strict` | Explicit flag | Removed; strict confirmation prompting is now default (use `--force` to skip, `--explain` to preview SQL) |
 
 ## New features (non-breaking)
@@ -61,7 +68,8 @@ const db = drizzle({ jit: true });
 - Migration (v0 → v1): this page is the canonical breaking-change reference linked from `upgrade-v1`; follow `upgrade-v1` for the step-by-step upgrade procedure (run `drizzle-kit up` first).
 - Migration (v0 → v1): mssql-core and cockroach-core are new dialects introduced in v1, not ports of pre-existing v0 dialects. The low-level `node-mssql` driver client itself (used under the new MSSQL dialect) is covered by the separate `mssql` skill.
 - Migration (rc.4 → rc.5): the rows and bullets marked rc.5 were added from the pinned docs commit 55f7f9e; the official page lists them under "Breaking changes" and "Other features". Earlier text of this page that mentioned `--ignore-conflicts` as a generic flag describes the pre-rc.5 behavior and still applies to non-PostgreSQL dialects (the rc.5 release notes only name the `postgresql` dialect).
-- Source: https://orm.drizzle.team/docs/v0-v1-changes and https://orm.drizzle.team/docs/latest-releases/drizzle-orm-v1rc5 (docs repo commit 55f7f9e, retrieved 2026-11-14)
+- Migration (rc.5 → rc.6): the rows marked rc.6 come from the rc.6 release notes (docs commit 5b71f3f, retrieved 2026-12-10); the official `v0-v1-changes` page only gained the `.concurrently()` removal paragraph in that range. Also in rc.6: `mysql` / `singlestore` `$returningId` cannot be combined with `onDuplicateKeyUpdate`; `pg` / `cockroach` / `mysql` / `singlestore` / `sqlite` no longer silently drop non-positive pagination params; `drizzle-orm/up-migrations/*` helpers were removed in favour of shared migrators; `@types/mssql` peer minimum is `9.1.11` (`mssql` / `@types/mssql` peer ranges are `>=`).
+- Source: https://orm.drizzle.team/docs/v0-v1-changes, https://orm.drizzle.team/docs/latest-releases/drizzle-orm-v1rc5 and https://orm.drizzle.team/docs/latest-releases/drizzle-orm-v1rc6 (docs repo commits 55f7f9e / 5b71f3f, retrieved 2026-11-14 / 2026-12-10)
 - Transcribed from `pg/v0-v1-changes.mdx` (dialect-specific source path; `source:` above uses the dialect-less rendered URL per this skill's pg-canonical convention).
 
 ## Related

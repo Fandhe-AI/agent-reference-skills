@@ -217,6 +217,10 @@ return fields.map((field, index) => (
 - v7.92.0: "Fix `trigger` losing nested field array root errors (#13975)"
 - v7.92.0: "Fix `useFieldArray` retaining validation rules after the rules prop is removed (#13992)"
 - v7.92.0: "Fix stale schema resolver errors after field array operations (#14008)"
+- v7.93.0: "Fix `useFieldArray` displaying resolver errors for untouched rows in `onTouched` mode (#14054)"
+- v7.93.0: "Fix `useFieldArray` losing per-row dirty state when validation rules are provided (#14065)"
+- v7.93.0: "Fix `useFieldArray` losing remaining row registrations after removal when validation rules are provided (#14094)"
+- v7.93.0: "Fix field array dirty state when updating values from a parent field (#14095)"
 
 ## Related
 

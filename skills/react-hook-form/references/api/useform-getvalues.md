@@ -144,6 +144,10 @@ From the v7.91.0 release notes:
 
 - "Avoid unnecessary copies when calling `getValues()` (#13894)"
 
+From the v7.93.0 release notes:
+
+- "Fix `getValues` filtering values when `dirtyFields` or `touchedFields` is false (#14083)"
+
 ## Related
 
 - [useForm — setValue](./useform-setvalue.md)

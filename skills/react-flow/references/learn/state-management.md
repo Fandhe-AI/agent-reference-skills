@@ -25,8 +25,6 @@ bun add zustand
 ```typescript
 import { create } from 'zustand';
 import {
-  applyNodeChanges,
-  applyEdgeChanges,
   addEdge,
   type Node,
   type Edge,
@@ -51,11 +49,11 @@ const useStore = create<RFState>((set, get) => ({
   edges: [],
 
   onNodesChange: (changes) => {
-    set({ nodes: applyNodeChanges(changes, get().nodes) });
+    set({ nodes: changes.applyTo(get().nodes) });
   },
 
   onEdgesChange: (changes) => {
-    set({ edges: applyEdgeChanges(changes, get().edges) });
+    set({ edges: changes.applyTo(get().edges) });
   },
 
   onConnect: (connection) => {
@@ -125,6 +123,7 @@ function ColorChooserNode({ id, data }) {
 - The `nodrag` CSS class on interactive elements inside custom nodes prevents accidental drag-start during interaction
 - Zustand selectors (e.g., `useStore((s) => s.updateNodeColor)`) allow components to subscribe only to the values they need, reducing unnecessary re-renders
 - This pattern eliminates the need to pass functions through node `data` fields
+- Migration (v12 → v13): `useStore` / `useStoreApi` of `@xyflow/react` are replaced by the `use...Store` hooks; the `useStore` in this guide is the app's own Zustand store. Source: https://reactflow.dev/learn/advanced-use/state-management (fetched 2026-12-10), https://reactflow.dev/learn/troubleshooting/migrate-to-v13 (fetched 2026-12-10)
 
 ## 関連
 

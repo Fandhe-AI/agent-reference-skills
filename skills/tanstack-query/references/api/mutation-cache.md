@@ -33,11 +33,12 @@ const mutationCache = new MutationCache({
 |------|-------------|
 | `getAll()` | Retrieves all cached mutations, returning an array of `Mutation` instances. Rarely needed except for advanced scenarios |
 | `subscribe(callback)` | Registers a listener for cache updates including state changes and mutation additions/removals. Returns an unsubscribe function |
-| `clear()` | Completely empties the cache for a fresh start |
+| `clear()` | Removes all mutations and clears their garbage collection timers; mutations that are already running continue to execute |
 
 ## Notes
 
 - Global callbacks will always be called regardless of mutation-specific configurations, whereas `defaultOptions` can be overridden at the individual mutation level
+- Source: https://raw.githubusercontent.com/TanStack/query/release-2026-12-08-0832/docs/framework/react/reference/classes/MutationCache.md (tag `release-2026-12-08-0832`, fetched 2026-12-10)
 
 ## Related
 

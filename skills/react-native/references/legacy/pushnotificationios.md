@@ -1,5 +1,5 @@
 ---
-source: https://reactnative.dev/docs/0.88/pushnotificationios
+source: https://reactnative.dev/docs/0.89/pushnotificationios
 ---
 
 # PushNotificationIOS
@@ -104,7 +104,7 @@ Instance getters on a received notification:
 - 0.88: Push notification registration and delivery callbacks belong to `UIApplicationDelegate`, so implement them in your `AppDelegate` even when React Native is bootstrapped from `SceneDelegate` (0.88 docs). React Native 0.88 adds iOS SceneDelegate lifecycle support (single scene only) (0.88 release blog).
 - The 0.88 docs show `permissions?: PushNotificationPermissions[]`, but the Flow implementation (Libraries/PushNotificationIOS/PushNotificationIOS.js) takes a permissions object `{alert?, badge?, sound?}` and only requests truthy keys; the array overload in the .d.ts returns void. Example: `PushNotificationIOS.requestPermissions({alert: true, badge: true, sound: false})`.
 - iOS-native notification APIs themselves (UserNotifications, APNs): see apple-app-services and apple-uikit.
-- Source: https://reactnative.dev/docs/0.88/pushnotificationios (react-native-website commit a459a29, retrieved 2026-11-14)
+- Source: https://reactnative.dev/docs/0.89/pushnotificationios (react-native-website commit e679844, retrieved 2026-12-10)
 
 ## Related
 

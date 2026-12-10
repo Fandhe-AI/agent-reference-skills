@@ -53,17 +53,19 @@ Save Markdown agents globally for all projects or inside a project:
 .opencode/agents/<name>.md
 ```
 
-OpenCode discovers project `.opencode` directories from the current directory up to the project root. A nested path becomes part of the agent ID:
+OpenCode discovers project `.opencode` directories from the current directory to the filesystem root. A nested path becomes part of the agent ID:
 
 ```text
 .opencode/agents/team/reviewer.md  →  team/reviewer
 ```
 
+To set the agent ID explicitly instead of deriving it from the file path, add a string `name` field to the Markdown frontmatter. Any `agents.<id>` entry in `opencode.jsonc` must match that same ID to merge with the file, or omit `name` to keep the path-derived ID.
+
 ### Formats
 
 #### Markdown
 
-Frontmatter accepts the same fields as an `agents` configuration entry. The Markdown body becomes the agent's `system` prompt:
+Frontmatter accepts the same fields as an `agents` configuration entry, plus an optional `name` string that overrides the path-derived agent ID. The Markdown body becomes the agent's `system` prompt:
 
 ```md title=".opencode/agents/explainer.md"
 ---
@@ -206,6 +208,7 @@ Global `permissions` apply before agent-specific rules, so later agent rules can
 
 ## Notes
 
+- Source: https://opencode.ai/docs/agents/ (tag v2.5.1, commit d98c6c1, retrieved 2026-12-10)
 - The `explainer` example relies on its prompt only; add `permissions` rules to enforce that it does not edit files.
 - With `shell` denied, the reviewer cannot run `git diff`; the parent agent must include the diff or the changed files in the subagent prompt.
 - Adapted from the official docs: the `reviewer` examples replace the `edit` (and `shell`) denies with a deny-all rule followed by `read` and `glob` allows and `.env` read denies. The last matching rule wins, and the base policy allows every action, so denying only `edit` and `shell` would still let the reviewer use `shell` or launch another agent through `subagent`.

@@ -8,6 +8,11 @@ List recent deployments for the currently-linked Vercel Project. Alias: `vercel 
 vercel list
 vercel list [project-name]
 vercel list --status READY,BUILDING
+vercel list [project-name] --policy errored=6m
+vercel list --policy canceled=6m --policy errored=6m --policy preview=6m --policy production=6m
+vercel list --meta key1=value1 --meta key2=value2
+vercel list --environment production
+vercel list --next 1584722256178
 vercel list --meta githubCommitSha=de8b89f
 vercel list my-app --environment=staging
 vercel list --all
@@ -21,7 +26,7 @@ vercel list --json
 |------|-----------|-------------|
 | `--meta` | `-m` | Filter by deployment metadata `KEY=value` (repeatable) |
 | `--policy` | `-p` | Show expiration per deployment retention policy `type=duration` (repeatable) |
-| `--yes` | | Skip new-project setup questions |
+| `--yes` | | Deprecated, no effect (see Notes) |
 | `--status` | `-s` | Filter by status: `BUILDING`, `ERROR`, `INITIALIZING`, `QUEUED`, `READY`, `CANCELED`, `BLOCKED` (comma-separated) |
 | `--environment` | | Filter by environment: `production`, `preview`, or custom environment name |
 | `--next` | | Pagination cursor (ms timestamp from previous response) |
@@ -34,11 +39,13 @@ vercel list --json
 
 - `vercel ls` is the short form of `vercel list`
 - When the current directory is not linked to a project, the command lists deployments across all projects in the current scope
-- `--yes` and `--prod` are not mentioned on the current official page (not confirmed in official docs); `--environment production` is the documented way to list production deployments
+- `--prod` is not mentioned on the current official page (not confirmed in official docs); `--environment production` is the documented way to list production deployments
+- Release notes (vercel@68.9.0): `--yes` on `vercel list` is deprecated and has no effect. It still works with a warning until the next major. Its old alias `--confirm` gets the same warning, in place of the one that asked for `--yes`. With `--format json`, the warning goes in the result's `warnings`
 - When more deployments remain, the output ends with the command for the next page, which passes a cursor to `--next`
 - `BLOCKED` = deployments that Vercel blocked from building
-- Source: https://vercel.com/docs/cli/list (fetched 2026-11-14)
-- Metadata filtering useful for finding deployments by Git commit SHA
+- Metadata filtering useful for finding deployments by Git commit SHA; repeat `--meta` for multiple key/value pairs. To see a deployment's meta values, use `GET /deployments/{idOrUrl}` in the REST API
+- Source: https://vercel.com/docs/cli/list (fetched 2026-12-10)
+- Source: https://vercel.com/docs/cli/release-notes (fetched 2026-12-10)
 
 ## Related
 

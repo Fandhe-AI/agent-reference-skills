@@ -42,6 +42,7 @@ e.Pre(middleware.RewriteWithConfig(middleware.RewriteConfig{
 - Captured segments are referenced with `$1`, `$2`, etc.
 - Each `*` is non-greedy (internally converted to `(.*?)`); a trailing `*` matches the remaining path.
 - Must be registered via `Echo#Pre()` so rewriting happens before the router matches the path.
+- Since v5.4.7, a Rewrite middleware attached after routing (on `Echo#Use`, a group or a route) applies its targets literally: relative targets and absolute URLs are rejected, as are targets with a dot segment or a leading `//`. `Echo#Pre` registration, shown above, is unchanged (GHSA-w5j2-g3fc-pwr6). Source: https://github.com/labstack/echo/releases/tag/v5.4.7 (fetched 2026-12-10).
 
 ## Related
 

@@ -34,6 +34,7 @@ class DevEnvironment {
 
   async transformRequest(url: string): Promise<TransformResult | null>
   async warmupRequest(url: string): Promise<void>
+  addSafeModule(id: string): void
   async fetchModule(
     id: string,
     importer?: string,
@@ -72,6 +73,7 @@ interface TransformResult {
 | config | `ResolvedConfig & ResolvedDevEnvironmentOptions` | Resolved config options for this environment. Server-global options are defaults for all environments and can be overridden (resolve conditions, external, optimizedDeps). |
 | transformRequest(url) | `Promise<TransformResult \| null>` | Resolves the URL to an id, loads it, and processes the code using the plugins pipeline. The module graph is also updated. |
 | warmupRequest(url) | `Promise<void>` | Registers a request to be processed with low priority, to avoid waterfalls. |
+| addSafeModule(id) | `void` | Registers a resolved module ID as safe to load in this environment, even outside `server.fs.allow`; `server.fs.deny` still applies. Call from the plugin's `transform` hook when it adds a reference to the module. |
 | fetchModule(id, importer?, options?) | `Promise<FetchResult>` | Called by the module runner to retrieve information about a module; wraps `transformRequest` in the format the runner understands. Not meant to be called manually. |
 
 ## Notes
@@ -79,6 +81,7 @@ interface TransformResult {
 - `transformRequest(url)` uses the plugin pipeline to resolve `url` to a module `id`, load it (from the file system or a virtual module plugin), then transform it. Imports and metadata are recorded in the environment module graph by creating or updating the module node, and the transform result is stored in the module.
 - The docs note the `transformRequest` / `warmupRequest` names may be reviewed before release (for example `environment.processModule(url)` or `environment.loadModule(url)`).
 - Plugins can access the current environment through `this.environment`.
+- `addSafeModule(id)` is new in Vite 8.4; see [registering-safe-modules.md](./registering-safe-modules.md).
 - Release Candidate: the Environment API is generally in the release candidate phase.
 
 ## Related

@@ -15,6 +15,12 @@ vercel teams members remove user@example.com
 vercel teams sso --json
 vercel teams request
 vercel teams request user_abc123
+vercel teams create
+vercel teams invite
+vercel teams switch
+vercel teams members
+vercel teams members --next 1584722256178
+vercel teams sso
 ```
 
 ## Options / Props
@@ -54,7 +60,7 @@ vercel teams request user_abc123
 - `members remove <member>` takes an email, username, or user ID, then asks for confirmation; no option skips the prompt, so run it in an interactive terminal. If the team's invoices go to that member, you are first asked for a new invoice recipient.
 - `switch` does not accept the global `--token` flag; use `--scope` to override scope for a single command.
 - Earlier docs used `add`, `--format json`, and `-N`; the current official page documents `create`, `--json`, and `--next` (aliases not confirmed).
-- Source: https://vercel.com/docs/cli/teams (fetched 2026-11-14)
+- Source: https://vercel.com/docs/cli/teams (fetched 2026-12-10)
 
 ## Related
 

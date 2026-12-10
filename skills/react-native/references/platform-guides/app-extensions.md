@@ -1,5 +1,5 @@
 ---
-source: https://reactnative.dev/docs/0.88/app-extensions
+source: https://reactnative.dev/docs/0.89/app-extensions
 ---
 
 # App Extensions

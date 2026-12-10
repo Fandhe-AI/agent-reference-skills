@@ -45,7 +45,7 @@ const form = useForm({
 | [Superstruct](https://github.com/ianstormtaylor/superstruct)              | `superstructResolver` from `@hookform/resolvers/superstruct`              | `superstruct`                           | Yes           | `firstError`        |
 | [typanion](https://github.com/arcanis/typanion)                           | `typanionResolver` from `@hookform/resolvers/typanion`                    | `typanion`                              | Yes           | `firstError`        |
 | [TypeBox](https://github.com/sinclairzx81/typebox)                        | `typeboxResolver` from `@hookform/resolvers/typebox`                      | `@sinclair/typebox`                     | Yes           | `firstError \| all` |
-| [TypeSchema](https://typeschema.com)                                      | `typeschemaResolver` from `@hookform/resolvers/typeschema`                | `@typeschema/main` and a schema library | No            | `firstError \| all` |
+| [TypeSchema](https://github.com/decs/typeschema)                          | `typeschemaResolver` from `@hookform/resolvers/typeschema`                | `@typeschema/main` and a schema library | No            | `firstError \| all` |
 | [Valibot](https://github.com/fabian-hiller/valibot)                       | `valibotResolver` from `@hookform/resolvers/valibot`                      | `valibot`                               | Yes           | `firstError \| all` |
 | [Vest](https://github.com/ealush/vest)                                    | `vestResolver` from `@hookform/resolvers/vest`                            | `vest`                                  | No            | `firstError \| all` |
 | [VineJS](https://github.com/vinejs/vine)                                  | `vineResolver` from `@hookform/resolvers/vine`                            | `@vinejs/vine`                          | Yes           | `firstError \| all` |
@@ -71,7 +71,7 @@ For detailed working examples, see the dedicated [Zod guide](./zod.md) and [Yup 
 
 ## Notes
 
-- Source: https://react-hook-form.com/integrations/resolvers (documentation master c0511c9, fetched 2026-11-14)
+- Source: https://react-hook-form.com/integrations/resolvers (documentation master 522f555, fetched 2026-12-10)
 - The `@hookform/resolvers` package adapts schema libraries; the schema libraries' own APIs (for example Zod) are outside this skill, see the zod skill for Zod.
 
 ## Related

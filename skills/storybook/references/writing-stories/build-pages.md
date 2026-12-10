@@ -83,23 +83,38 @@ export const AppProfilePage = () => (
 
 ### Global containers via decorator
 
-```typescript
-// .storybook/preview.ts
-const context = { NavigationContainer: NavigationNormal };
+With CSF 4, story files import your preview file, so the preview can't borrow a mock from a story: that would be a circular import. Export the mock from its own module instead.
 
-const AppDecorator = (storyFn) => (
-  <GlobalContainerContext.Provider value={context}>
-    {storyFn()}
-  </GlobalContainerContext.Provider>
-);
+```tsx
+// .storybook/preview.tsx
+import * as React from 'react';
 
-const preview: Preview = {
-  decorators: [AppDecorator],
+// Replace your-framework with the framework you are using (e.g., react-vite, nextjs, nextjs-vite)
+import { definePreview } from '@storybook/your-framework';
+
+// 👇 Import a mock component, not a story: stories import this preview file, so importing one here is a circular import
+import { NavigationMock } from '../components/NavigationMock';
+import GlobalContainerContext from '../components/lib/GlobalContainerContext';
+
+const context = {
+  NavigationContainer: NavigationMock,
 };
+
+const AppDecorator = (storyFn) => {
+  return (
+    <GlobalContainerContext.Provider value={context}>{storyFn()}</GlobalContainerContext.Provider>
+  );
+};
+
+export default definePreview({
+  addons: [/* ... */],
+  decorators: [AppDecorator],
+});
 ```
 
 ## Notes
 
+- Source: https://storybook.js.org/docs/writing-stories/build-pages-with-storybook (storybookjs/storybook tag v11.0.3, `docs/writing-stories/build-pages-with-storybook.mdx`, retrieved 2026-12-10). v11 changed the global container decorator example to CSF 4 (`definePreview`) with a mock imported from its own module instead of a story.
 - Prefer pure presentational pages when possible — stories become straightforward and args align well with Controls.
 - The context provider pattern lets you swap real containers for presentational mocks without changing the component.
 - For network requests and module mocking, see [Mocking Network Requests](./mocking-network-requests.md) and [Mocking Modules](./mocking-modules.md).

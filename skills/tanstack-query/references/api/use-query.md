@@ -44,7 +44,7 @@ const result = useQuery({
 | `throwOnError` | `boolean \| (error, query) => boolean` | Propagates errors to nearest error boundary |
 | `meta` | `Record<string, unknown>` | Additional metadata stored on the cache entry |
 | `queryKeyHashFn` | `(queryKey: QueryKey) => string` | Custom key hashing function |
-| `notifyOnChangeProps` | `string[]` | Specifies which returned properties trigger a re-render |
+| `notifyOnChangeProps` | `string[] \| 'all'` | Specifies which returned properties trigger a re-render |
 | `persister` | `(queryFn, context, query) => TQueryFnData \| Promise<TQueryFnData>` | Experimental. Persists the result of a query to an external storage, bypassing the need to actually call the `queryFn`. Useful for persisting a query's data across e.g. server/client boundaries |
 
 ## Returns
@@ -53,8 +53,8 @@ const result = useQuery({
 |------|------|-------------|
 | `status` | `'pending' \| 'error' \| 'success'` | Overall query status |
 | `isPending` / `isSuccess` / `isError` | `boolean` | Derived from `status` |
-| `isLoadingError` | `boolean` | `true` if first fetch failed |
-| `isRefetchError` | `boolean` | `true` if refetch failed |
+| `isLoadingError` | `boolean` | `true` if the query has an error and no data to display |
+| `isRefetchError` | `boolean` | `true` if the query has an error and still has data to display |
 | `data` | `TData \| undefined` | Last successful response |
 | `error` | `TError \| null` | Error object or `null` |
 | `dataUpdatedAt` | `number` | Timestamp of last success |
@@ -72,6 +72,12 @@ const result = useQuery({
 | `errorUpdateCount` | `number` | Sum of all errors |
 | `isEnabled` | `boolean` | Whether the query observer is active |
 | `refetch(options?)` | `(options?: { throwOnError?, cancelRefetch? }) => Promise` | Manually refetches |
+
+## Notes
+
+- `status` is `error` if the query has an error from a fetch that failed after its retries or if `select` threw; `success` if the query has cached data (even if `select` returns `undefined`) or data from `placeholderData`; otherwise `pending`. `isPending` is `true` when there is no cached data, no `placeholderData` data and no error; `isLoadingError` when the query has an error and no data to display; `isRefetchError` when it has an error and still has data to display
+- With `DefinedInitialDataOptions` (`initialData` defined) `data` is typed as never `undefined`, but at runtime it is still `undefined` if `select` throws on its first call
+- Source: https://raw.githubusercontent.com/TanStack/query/release-2026-12-08-0832/docs/framework/react/reference/functions/useQuery.md (tag `release-2026-12-08-0832`, fetched 2026-12-10)
 
 ## Related
 

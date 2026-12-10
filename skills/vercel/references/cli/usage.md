@@ -23,6 +23,7 @@ vercel billing usage --json
 | `--from` / `--to` | | Deprecated aliases of `--since` / `--until`; still work but print a deprecation warning |
 | `--breakdown` | | Show usage grouped by time period: `daily`, `weekly`, or `monthly` |
 | `--group-by` | | Group usage by `project` or `region`. Can't combine with `--breakdown` |
+| `--organization` | | `<slug\|id>`: usage of the whole organization, from any of its teams (release notes vercel@67.0.0; not in the docs page). With `--group-by team` for a per-team breakdown |
 | `--json` | | Print the usage data as a single JSON object on stdout instead of a table |
 
 ## Notes
@@ -34,9 +35,12 @@ vercel billing usage --json
 - Output has separate tables for infrastructure usage and subscription licenses with columns Service, Usage (in the service's unit), and Cost. Cost is accrued before credits and discounts, in USD or legacy MIUs, and isn't the invoice amount.
 - JSON output has `period`, `context`, `costUnit` (`USD` or `managed_infrastructure_units`), `services`, `totals`, and `creditBalance` (when available; omitted for custom date ranges). `--breakdown` adds a `breakdown` object; `--group-by` adds a `groupBy` object.
 - The previous page listed `Effective Cost` / `Billed Cost` columns, `chargeCount`, and `grandTotal`; the current docs don't mention them.
-- Source: https://vercel.com/docs/cli/usage (fetched 2026-11-14)
+- Release notes (vercel@67.0.0): `vercel billing usage` now shows an organization team's own share of the organization's billed usage, and adds `--organization <slug|id>` for the whole organization from any of its teams, with `--group-by team` for a per-team breakdown.
+- Release notes (vercel@68.1.0): `vercel billing usage` now shows Hobby teams their usage against the included amounts, instead of failing.
+- Release notes (vercel@66.6.0): `vercel billing contract` and its deprecated `vercel contract` alias were removed (the `/v1/billing/contract-commitments` API endpoint it read is being removed; there is no replacement command), so the former link to the contract page is dropped from Related.
+- Source: https://vercel.com/docs/cli/usage (fetched 2026-12-10)
+- Source: https://vercel.com/docs/cli/release-notes (fetched 2026-12-10)
 
 ## Related
 
 - [billing.md](./billing.md)
-- [contract.md](./contract.md)

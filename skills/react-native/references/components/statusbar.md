@@ -1,5 +1,5 @@
 ---
-source: https://reactnative.dev/docs/0.88/statusbar
+source: https://reactnative.dev/docs/0.89/statusbar
 ---
 
 # StatusBar
@@ -290,6 +290,7 @@ Status bar style type (enum).
 
 - It is not recommended to use the static API and the component for the same prop, because any value set by the static API will get overridden by the one set by the component in the next render.
 - This is a React Native core component (imported from `react-native`, rendered as a native view). It is distinct from same-named UI parts in apple-swiftui / apple-uikit, android-compose-components / android-compose-ui, windows-winui-controls, and the web UI libraries ark-ui / chakra-ui / fandhe-frontend.
+- 0.89 (iOS, iPhone Duo): `StatusBar.getVerticalBarEdgeIOS()` and the `useVerticalBarEdgeIOS()` hook (exported from `react-native`) report the edge of the vertical rail: `'leading'` or `'trailing'`, or `null` when the system places no vertical bar (other devices, orientations that keep the status bar at the top, or before iOS 27.1). It is not a device detection API; an iPhone Duo can report `null` (for example when unfolded in portrait). The 0.89 docs page does not list these; signatures follow react-native 0.89.0 `StatusBar.d.ts` and `useVerticalBarEdgeIOS.d.ts` ([0.89 release blog](https://reactnative.dev/blog/2026/12/09/react-native-0.89)).
 
 ## Related
 

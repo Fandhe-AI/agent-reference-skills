@@ -1,6 +1,6 @@
 # vercel firewall
 
-Manage Vercel Firewall: custom rules, IP blocks, system bypass, attack mode, and system mitigations. Custom rule and IP block changes are staged until published.
+Manage Vercel Firewall: custom rules, managed bot rules, WAF managed rulesets, IP blocks, system bypass, attack mode, and system mitigations. Custom rule and IP block changes are staged until published.
 
 ## Signature / Usage
 
@@ -14,6 +14,13 @@ vercel firewall persistent-actions list --since 6h --limit 50
 vercel firewall bot-management
 vercel firewall system-bypass add 10.0.0.1 --domain example.com --yes
 vercel firewall system-mitigations pause --yes
+vercel firewall managed-rulesets list
+vercel firewall managed-rulesets enable owasp
+vercel firewall managed-rulesets disable owasp
+vercel firewall managed-rulesets update owasp --group sqli --action deny
+vercel firewall managed-rulesets update bot-protection --action challenge --yes
+vercel firewall managed-rulesets update ai-bots --group ai-crawlers --action deny --yes
+vercel firewall rules update bot-id --action deep-analysis
 vercel firewall rules list
 vercel firewall rules add "Block bots" \
   --condition '{"type":"user_agent","op":"sub","value":"crawler"}' \
@@ -45,6 +52,7 @@ vercel firewall publish --confirm-name my-app
 | `--rate-limit-keys` | Count by: `ip` (default), `ja4`, `header:<name>` (repeatable) |
 | `--rate-limit-algo` | Algorithm: `fixed_window` (default), `token_bucket` |
 | `--rate-limit-action` | Action when limit exceeded: `rate_limit` (default), `deny`, `challenge`, `log` |
+| `--rate-limit-response-condition` | Release notes (vercel@67.0.0): a `response_code` or `response_header` condition to count only the responses that match (can also be set from the interactive add and update flows on a Priority project); not in the official page's options list |
 | `--redirect-url` | Redirect destination URL or path |
 | `--redirect-permanent` | Use 301 (default: 307) |
 | `--name` | Rename the rule (`update` only) |
@@ -91,6 +99,16 @@ vercel firewall publish --confirm-name my-app
 | `rules enable` / `disable` / `remove <name-or-id>` | Staged changes; `-y, --yes` skips confirmation |
 | `rules move <name-or-id>` | Pass exactly one of `--position <NUMBER>` (1-based), `--first`, `--last`; `-y, --yes` |
 
+### managed-rulesets list / enable / disable / update
+
+| Name | Description |
+|------|-------------|
+| `<ruleset-id>` | `bot-protection` (`off`, `log`, `challenge`), `ai-bots` (`off`, `log`, `deny`, per category with `--group` if the team has categories), `owasp` or `crs` (OWASP Core Ruleset; per rule group `log`, `deny`, `off`) |
+| `--group <group>` | (`update`) Rule group ID, such as `sqli` or `ai-crawlers`; omit it for a ruleset without groups such as Bot Protection; `managed-rulesets list` shows them |
+| `--action <action>` | (`update`) One of the ruleset's actions |
+| `-y, --yes` | (`enable` / `disable` / `update`) Skip the confirmation prompt |
+| `--json` / `--project <name-or-id>` | JSON output / project (defaults to the linked project) |
+
 ### system-bypass add / remove
 
 | Name | Description |
@@ -129,9 +147,10 @@ vercel firewall publish --confirm-name my-app
 - **Immediate**: `system-bypass`, `attack-mode`, `system-mitigations` take effect without publishing
 - Read-only reporting subcommands: `overview` (config plus last day of activity; needs no Observability Plus), `status` (config in evaluation order: bypass, system mitigations, attack challenge mode, IP blocks, custom rules, managed rulesets), `traffic` (`list` / `ls`, `inspect`), `alerts` (`list` / `ls`, `inspect`), `persistent-actions` (`list` / `ls`, `inspect <ip>`), `bot-management`. Traffic, alerts and persistent actions need a team scope; traffic windows beyond plan retention (e.g. `--since 7d`) require Observability Plus (extends to 30 days)
 - Traffic dimensions: `ip`, `ja4`, `asn`, `user-agent`, `path`, `rule`, `host`, `bot`, `country`, `action`. `traffic inspect` returns a not-found error when the value has no traffic in the window; use `unknown-bot <category>` for unknown bot traffic
-- `bot-management` lists the managed rules Bot Protection (`bot-protection`: off/log/challenge), AI Bots (`ai-bots`: allow/log/challenge/deny) and BotID (`bot-id`: basic/deep-analysis; deep analysis not on Hobby), project-only. Change them with `rules update <slug> --action ...` (staged, then publish); `rules add|remove|enable|disable|move` refuse these slugs. `rules list --team-level` lists custom rules alone
+- `bot-management` lists the managed rules Bot Protection (`bot-protection`: off/log/challenge), AI Bots (`ai-bots`: allow/log/challenge/deny) and BotID (`bot-id`: basic/deep-analysis; deep analysis not on Hobby), project-only, plus the top unknown bot categories over the last 24 hours (team-scoped; needs a Priority project, otherwise only the managed rules print). Change Bot Protection and AI Bots with `managed-rulesets update <ruleset-id> --action ...` and BotID with `rules update bot-id --action ...` (staged, then publish); `rules add|remove|enable|disable|move` refuse these slugs. `rules update` on a managed bot rule accepts `--action` only. `--json` returns `{ managed, unknownBotTraffic }`; `traffic inspect` also accepts the WAF id that traffic reports, such as `managed_bot_protection`. `rules list --team-level` lists custom rules alone
 - `system-mitigations pause` pauses automatic DDoS protection for 24 hours (you remain responsible for usage fees from traffic that would have been blocked); `resume` re-enables. `system-bypass` entries take effect immediately; use a custom rule with a bypass action to allow traffic your own custom rules block
 - `vercel firewall diff` reviews staged changes; `vercel firewall discard --yes` cancels them; in a terminal `publish` lists the staged changes and asks to confirm
+- Managed rulesets (WAF rulesets that Vercel maintains) are staged as drafts and need `publish`. `enable` shows the ruleset and asks to confirm (OWASP starts with its default rule groups); `disable` resets changed rule groups to defaults (the prompt lists them); `update` with `--group` needs the ruleset on (except AI Bots, which a category change turns on), prompts for group and action in a terminal when omitted, and warns when publishing would start blocking or challenging. If OWASP isn't on the team's plan, add it from the project's Firewall page in the dashboard first; on Pro it requires a Priority project (otherwise `enable`, `update`, and `publish` fail with `OWASP Core Ruleset requires a Priority project for <project>`)
 - Renamed vs the previous fetch: `rules edit` is now `rules update`, `rules reorder` is now `rules move`, `rules add --json` is now `--data`, `--disabled` / `--enabled` are now `--no-enable` / `--enable`, `--filter` is now `--query`, `--top` is now `--limit`; the old names are not confirmed in the current official docs
 - `--ai` and interactive modes need a TTY; in scripts and CI use `--condition` or `--data`. `--condition` sets are ANDed; `--or` starts a new OR group. `header` / `cookie` / `query` conditions need a `key`; `"neg": true` negates a condition; omit `value` for `ex` / `nex`. `rules update --description ""` clears the description
 - `traffic inspect <dimension> <value>` takes a rule id for `rule`; text output of `traffic list` shows rule names while `--json` keeps the id as `value`
@@ -139,7 +158,11 @@ vercel firewall publish --confirm-name my-app
 - Operator values: `eq`, `neq`, `sub`, `pre`, `suf`, `re`, `ex`, `nex`, `inc`, `ninc`, `gt`, `gte`, `lt`, `lte`
 - Actions: `deny` (403), `challenge`, `log`, `bypass` (skips remaining custom rules, not system-level mitigations), `rate_limit`, `redirect`; `--duration` on a `deny` e.g. `30m` blocks the client for that time after the first match
 - Attack mode lets known legitimate bots through without a challenge
-- Source: https://vercel.com/docs/cli/firewall (fetched 2026-11-14)
+- Release notes (vercel@68.0.0): `rules remove`, `rules move`, `ip-blocks block`, and `ip-blocks unblock` now take an approval that names what they act on, `--confirm-name <NAME>` (the rule ID, or the IP address or CIDR range), in place of `--yes`. Agents can no longer stage these changes with `--yes`; without `--confirm-name` they get `confirmation_required` (exit 2), with what would be staged in `data.effects` and the command to run once the user approves. People and scripts keep today's prompt, exit codes and JSON, and `--yes` still works for them with a deprecation warning until the next major. The official page still documents `-y, --yes` for these commands
+- Release notes (vercel@68.7.0): `--yes` on `rules enable` and `rules disable` is deprecated; it only skips the offer to publish. It still works with a warning until the next major. When a rule name matches several rules, the commands suggested to agents no longer add `--yes`
+- Release notes (vercel@67.0.0): `rules` supports response conditions on rate limit rules via `--rate-limit-response-condition` (a `response_code` or `response_header` condition counts only matching responses)
+- Source: https://vercel.com/docs/cli/firewall (fetched 2026-12-10)
+- Source: https://vercel.com/docs/cli/release-notes (fetched 2026-12-10)
 
 ## Related
 

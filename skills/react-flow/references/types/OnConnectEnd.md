@@ -49,6 +49,7 @@ export default function Flow() {
 - コネクションが成功・失敗・キャンセルいずれの場合でも呼び出される
 - ノード外にドロップして新規ノードを作成する「ドロップ to クリエイト」パターンの実装に活用できる
 - `event` はマウスとタッチ両方に対応している
+- Migration (v12 → v13): `connectionState.to` (also for `onReconnectEnd`) is in flow coordinates instead of screen coordinates, so it can be used as a node position directly; `connectionState.pointer` is the screen position. `fromHandle` / `toHandle` are `HandleBounds`. Source: https://reactflow.dev/learn/troubleshooting/migrate-to-v13 (fetched 2026-12-10), https://reactflow.dev/api-reference/types/final-connection-state (fetched 2026-12-10)
 
 ## 関連
 

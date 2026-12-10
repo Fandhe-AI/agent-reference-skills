@@ -23,7 +23,7 @@ eas update --channel [channel-name] --message "[message]" --environment [environ
 - A React Native project, for example:
 
 ```sh
-npx create-expo-app@latest my-app --template default@sdk-58
+npx create-expo-app@latest my-app
 ```
 
 - Expo CLI and the Expo Metro Config. If the `expo` package is not installed, run `npx install-expo-modules@latest`.
@@ -119,7 +119,7 @@ Publishing generates a new update bundle and uploads it to Expo servers. The cha
 
 - If you plan to use Expo Update with Expo Build, follow the Expo Build setup guide first; Expo Update can also be used without other Expo Services (see [Using Expo Update without other Expo Services](./standalone-service.md)).
 - The official page's "Set up Expo Update with an AI agent" prompt block is not reproduced.
-- Source: https://docs.expo.dev/eas-update/getting-started/ (docs/pages/eas-update/getting-started.mdx at tag expo@58.0.25).
+- Source: https://docs.expo.dev/eas-update/getting-started/ (docs/pages/eas-update/getting-started.mdx at main commit baaa7e6 (retrieved 2026-12-10)).
 
 ## Related
 

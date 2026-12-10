@@ -64,21 +64,33 @@ npm install react-hook-form zod @hookform/resolvers
 npm install @hookform/resolvers yup
 ```
 
-## DevTools のインストール（npm）
+## DevTools
 
-`@hookform/devtools` はフォームの状態をリアルタイムにデバッグするための開発ツール。開発依存として追加する。
+DevTools は react-hook-form v7.93.0 以降に組み込み済み。追加パッケージは不要で、`react-hook-form/devtools` から import する（`react-hook-form` のインストールのみ）。
+
+```sh
+npm install react-hook-form
+```
+
+```tsx
+import { DevTool } from "react-hook-form/devtools"
+```
+
+## 旧 DevTools パッケージ（v7.92 以前、npm）
+
+v7.93.0 より前は別パッケージ `@hookform/devtools` を開発依存として追加していた。v7.93.0 以降は削除してよい（公式）。
 
 ```sh
 npm install @hookform/devtools -D
 ```
 
-## DevTools のインストール（yarn）
+## 旧 DevTools パッケージ（v7.92 以前、yarn）
 
 ```sh
 yarn add @hookform/devtools -D
 ```
 
-## DevTools のインストール（pnpm）
+## 旧 DevTools パッケージ（v7.92 以前、pnpm）
 
 ```sh
 pnpm add @hookform/devtools -D

@@ -22,7 +22,7 @@ OpenAI currently covers inference costs on third-party models within these limit
 
 - Calls to external models pass data to third parties and are subject to different terms and weaker safety guarantees than calls to OpenAI models.
 - Tool calls are currently not supported when evaluating external models.
-- The Evals platform is being deprecated: existing evals become read-only on 2026-10-31 and the dashboard and API are scheduled to shut down on 2026-11-30.
+- The Evals platform is being deprecated: existing evals become read-only on 2026-10-31 and the dashboard and API shut down on 2026-11-30 (date passed; listed under Past deprecations as of 2026-12-10).
 - Custom endpoint must be an OpenAI Chat Completions-compatible `https://` endpoint; keys are encrypted.
 
 ## Related

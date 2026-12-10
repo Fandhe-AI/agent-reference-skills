@@ -12,8 +12,11 @@ Catalog of all models available through the Gemini API, grouped by generation an
 | Model | Endpoint |
 |---|---|
 | Gemini 4 Carbon | gemini-4-carbon |
+| Gemini 4 Neon | gemini-4-neon |
 | Gemini 4 Argon | gemini-4-argon |
 | Gemini 4 Hydrogen | gemini-4-hydrogen |
+| Gemini 4 Live | gemini-4-live |
+| Gemini 4 Live Translate | gemini-4-live-translate |
 | Gemini 3.8 Flash | gemini-3.8-flash |
 | Gemini 3.8 Live | gemini-3.8-live |
 | Gemini 3.8 Live Extended Thinking | gemini-3.8-live-extended-thinking |
@@ -22,6 +25,7 @@ Catalog of all models available through the Gemini API, grouped by generation an
 | Gemini 3.6 Flash | gemini-3.6-flash |
 | Gemini 3.5 Flash-Lite | gemini-3.5-flash-lite |
 | Gemini 3.1 Flash-Lite | gemini-3.1-flash-lite |
+| Nano Banana 3 | gemini-nano-banana-3 |
 | Nano Banana 2.1 | gemini-nano-banana-2.1 |
 | Nano Banana 2 | gemini-3.1-flash-image |
 | Nano Banana 2 Lite | gemini-3.1-flash-lite-image |
@@ -37,10 +41,11 @@ Catalog of all models available through the Gemini API, grouped by generation an
 
 ## Options / Props
 
-Gemini 4 group on the page (card description; all three: context 1M tokens, max output 64K / 1M tokens, modalities Text, Image, Audio, Video, PDF):
+Gemini 4 group on the page (card description; all four: context 1M tokens, max output 64K / 1M tokens, modalities Text, Image, Audio, Video, PDF):
 
 | Model | Endpoint | Card description |
 | --- | --- | --- |
+| Gemini 4 Neon | `gemini-4-neon` | Frontier-level intelligence with fast end-to-end completion, positioned between Hydrogen and Carbon (see `whats-new-gemini-4-neon.md`). |
 | Gemini 4 Carbon | `gemini-4-carbon` | Our strongest reasoning model, built for complex software engineering, multimodal knowledge work, scientific reasoning, and cybersecurity defense. |
 | Gemini 4 Argon | `gemini-4-argon` | Our efficient Gemini 4 frontier reasoning model, delivering faster responses and lower token spend per turn compared to Gemini 4 Carbon across complex coding, agentic, math, and science tasks. |
 | Gemini 4 Hydrogen | `gemini-4-hydrogen` | Brings cutting-edge intelligence to everyone, with speed and efficiency for everyday coding and agentic workflows, featuring a shared 1M context window and long decodes up to 1M tokens. |
@@ -100,6 +105,7 @@ Model version name patterns:
 - Source: https://aistudio.google.com/docs/models (fetched 2026-11-14). The catalog now lists the Gemini 4 models (Carbon, Argon, Hydrogen); see `whats-new-gemini-4-carbon.md`, `whats-new-gemini-4-argon.md`, `whats-new-gemini-4-hydrogen.md`.
 - Per-model specs are aggregated in `gemini-4-3-models.md`, `gemini-2-models.md`, `audio-live-models.md`, `image-video-models.md`, `music-models.md`, `embedding-models.md`, `agent-models.md`, `specialized-models.md`.
 - API surface: model catalog applies to both the Interactions API and generateContent; the Interactions API is the recommended surface for new projects.
+- 2026-12-10 re-fetch of https://aistudio.google.com/docs/models: the catalog adds `gemini-4-neon` (GA 2026-11-18, see `whats-new-gemini-4-neon.md`), `gemini-4-live` and `gemini-4-live-translate` (2026-12-02), `gemini-nano-banana-3` (2026-12-08) and `genie-4` (GA 2026-11-19, Interactions API `v1beta` real-time interactive world generation; not covered by a page in this skill). `gemini-4-argon` is marked Deprecated and routes to `gemini-4-carbon` from December 15, 2026. Gemini 4 Carbon and Argon introductory pricing ended on November 30, 2026; standard paid-tier rates are $4.00 per 1M input tokens, $20.00 per 1M output tokens and $0.20 per 1M cached input tokens (changelog December 1, 2026). Per-model details elsewhere in the `models/` pages were not all re-fetched (unverified).
 
 ## Related
 
@@ -107,4 +113,5 @@ Model version name patterns:
 - [What's new in Gemini 4 Carbon](./whats-new-gemini-4-carbon.md)
 - [What's new in Gemini 4 Argon](./whats-new-gemini-4-argon.md)
 - [What's new in Gemini 4 Hydrogen](./whats-new-gemini-4-hydrogen.md)
+- [What's new in Gemini 4 Neon](./whats-new-gemini-4-neon.md)
 - [Gemini 4 / 3.x model cards](./gemini-4-3-models.md)

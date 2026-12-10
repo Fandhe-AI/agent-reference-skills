@@ -73,7 +73,7 @@ jobs:
 
 ## Options / Props
 
-Optional environment variables for repairing iOS credentials on CI (ASC API key):
+Optional environment variables for repairing iOS credentials on CI (ASC API key). The key must be a team key; an individual key cannot manage certificates or provisioning profiles (see `submit-ios.md`, "Choose an API key type"):
 
 | Name | Description |
 | --- | --- |
@@ -91,7 +91,7 @@ Optional environment variables for repairing iOS credentials on CI (ASC API key)
 - `--no-wait` exits the step once the build is triggered; you are not billed for CI time while Expo Build performs the build. CI passes only if triggering succeeds. Remove the flag if another CI step must run after build completion.
 - For internal distribution builds with ad hoc provisioning on CI, refresh the profile with `--refresh-ad-hoc-provisioning-profile` and `--non-interactive` (`eas build`), or `refresh_ad_hoc_provisioning_profile: true` in the Workflows build job `params`.
 - Travis CI, GitLab CI, Bitbucket Pipelines and CircleCI examples on the source page run the same `npx eas-cli build --platform all --non-interactive --no-wait` step after `npm ci` (`apk add --no-cache bash` is used with `node:alpine` images).
-- Source: https://docs.expo.dev/build/building-on-ci/ (docs/pages/build/building-on-ci.mdx at tag expo@58.0.25).
+- Source: https://docs.expo.dev/build/building-on-ci/ (docs/pages/build/building-on-ci.mdx at main commit baaa7e6 (retrieved 2026-12-10)).
 
 ## Related
 

@@ -6,6 +6,8 @@ source: https://opencode.ai/docs/console/harnesses/claude-code/
 
 Claude Code speaks the Anthropic Messages API. Point it at Console with two environment variables and use any paid or Go model, including GPT, Gemini, and open models. Console translates the request for models that don't accept Anthropic Messages.
 
+The [Console CLI](https://opencode.ai/docs/console/harnesses/#console-cli) sets up Claude Code with one command, including the workspace's policies, MCP servers, skills and instructions. Run `npx @opencode/console setup claude-code`. The steps below set it up by hand.
+
 ## Signature / Usage
 
 ```bash
@@ -54,7 +56,7 @@ Use the Go base URL and a key from a workspace with a [Go](https://opencode.ai/d
 Use any model ID from the [Console](https://opencode.ai/docs/console/models/#endpoints) or [Go](https://opencode.ai/docs/console/go/#endpoints) table. Switch models in a session with `/model`, or pick one for a single run.
 
 ```bash
-claude --model gpt-6.1-sol
+claude --model kimi-k3
 ```
 
 ### Console MCP
@@ -77,6 +79,7 @@ Run `/mcp` in Claude Code, select `opencode-console`, and sign in from the brows
 
 ## Notes
 
+- Source: https://opencode.ai/docs/console/harnesses/claude-code/ (anomalyco/opencode tag v2.5.1, commit d98c6c1, retrieved 2026-12-10)
 - Use `ANTHROPIC_AUTH_TOKEN`, not `ANTHROPIC_API_KEY`. If you are signed in to a Claude account, run `/logout` first so Claude Code doesn't send that login to Console.
 - Claude Code itself is covered by anthropic-claude-code (settings, env vars by anthropic-claude-code; MCP by anthropic-claude-code-extend); this page covers only routing it through the OpenCode Console gateway.
 - Distinct from the OpenCode server HTTP API covered by opencode-build.

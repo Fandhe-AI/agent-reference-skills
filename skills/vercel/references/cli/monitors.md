@@ -13,13 +13,18 @@ vercel monitors add --project my-app --body ./monitor.json
 ```
 
 ```bash
+vercel monitors ls --all
 vercel monitors ls --all --format json
+vercel monitors schema
 vercel monitors ls --project my-app --type custom
 vercel monitors schema --type built-in
 vercel monitors schema --type custom --format json
 vercel monitors inspect ar_abc123 --format json
+vercel monitors rm ar_abc123
 vercel monitors rm ar_abc123 --yes
+vercel monitors delete ar_abc123 --yes
 vercel monitors update ar_abc123 --body ./patch.json
+vercel monitors patch ar_abc123 --body ./patch.json
 vercel monitors update ar_abc123 --project my-app
 ```
 
@@ -83,7 +88,12 @@ Patch body (`patch.json`):
 Notification destinations:
 
 ```bash
+vercel monitors notifications
 vercel monitors notifications ls ar_example
+vercel monitors notifications ar_example --json | jq '.notifications'
+vercel monitors notifications link ar_example --slack-channel C123
+vercel monitors notifications update ar_example --slack-channel C123 --critical-only
+vercel monitors notifications unlink ar_example --webhook wh_example
 vercel monitors notifications link ar_example --slack-channel C123 --slack-installation-id icfg_example
 vercel monitors notifications link ar_example --webhook wh_example --critical-only
 vercel monitors notifications update ar_example --webhook wh_example --no-critical-only
@@ -111,9 +121,10 @@ vercel monitors notifications unlink ar_example --slack-channel C123
 | `-p, --project` | `ls`, `add`, `update` | Project by name or ID (`ls`: monitors affecting it; `add`/`update`: apply the monitor to it) |
 | `-a, --all` | `ls`, `add`, `update` | `ls`: every accessible monitor in the team. `add`/`update`: apply a built-in monitor to every project |
 | `--type` | `ls`, `schema` | Monitor type. On `ls` repeatable and comma-separated |
-| `--body` | `add`, `update` | Path to a JSON file (full body for `add`, partial for `update`) |
+| `--body` | `add`, `update` | Path to a JSON file (full body for `add`, partial for `update`). Per the release notes, `--file <PATH>` and inline JSON `--data <JSON>` (with `-` for stdin) are the canonical options as of vercel@68.1.0 and `--body` is a hidden deprecated alias |
 | `--format` | all | Output format; supports `json` |
-| `-y, --yes` | `rm` | Skip the confirmation prompt |
+| `-y, --yes` | `rm` | Skip the confirmation prompt (docs). Deprecated as of vercel@68.7.0 in favor of `--confirm-name` |
+| `--confirm-name <ID>` | `rm` | vercel@68.7.0: approval that names the monitor by its ID |
 
 ### notifications options
 
@@ -149,7 +160,10 @@ vercel monitors notifications unlink ar_example --slack-channel C123
 - Migrating from `vercel alerts rules`: `ls`, `schema`, `create` (now `add`), `inspect`, `rm`, `update` map one-to-one onto `vercel monitors`. JSON keys rename `rules` to `monitors`, `ruleTypes` to `monitorTypes`, `rule` to `monitor`, `ruleId` to `monitorId`.
 - Validation failures return an `error` object with `code` and `message`, plus an `issues` array of field paths when available.
 - `notifications`: sign in with `vercel login` or a token; no linked project needed; in non-interactive mode pass `--scope` unless linked. With no subcommand it runs `ls`; without a monitor ID it lists destinations for every readable monitor. Link a Slack channel only after installing the Vercel app and inviting it to the channel. Link webhooks by ID (find with `vercel webhooks list`). `link`/`update`/`unlink` apply without confirmation; unlink doesn't delete the webhook or uninstall Slack. `update` needs exactly one of `--critical-only` / `--no-critical-only`; its `patch` alias is deprecated. Each mutation takes one monitor ID and exactly one destination. In non-interactive mode JSON also includes `status`, `message`, `next`, per-monitor `monitorId`, and mutation `action`.
-- Source: https://vercel.com/docs/cli/monitors (fetched 2026-11-14)
+- Release notes (vercel@68.7.0): `vercel monitors remove` now takes an approval that names the monitor, `--confirm-name <ID>`, in place of `--yes`. Before it asks, it shows the monitor's name and type, that it stops sending alerts, and that the removal can't be undone. The deprecated `vercel alerts rules remove` gets the same approval. Agents can no longer remove a monitor with `--yes`. Without `--confirm-name` they get `confirmation_required` (exit 2), with the preview in `data.effects` and the command to run once the user approves. People and scripts keep today's exit codes and piped answers, and `--yes` still works for them with a deprecation warning until the next major. With `--json`, the deprecation goes in the result's `warnings`. Without an approval, the suggested command adds `--confirm-name` instead of `--yes`. With `--yes`, the command now reads the monitor before it removes it, so a missing monitor gets its not-found error first. The receipts of `vercel monitors add` and `vercel monitors update` now show the monitor name, ID, type and scope as remote text, so control characters in a name can no longer reach the terminal
+- Release notes (vercel@68.1.0): `vercel monitors add` and `vercel monitors update` gained canonical `--file <PATH>` and inline JSON `--data <JSON>` options (with `-` for stdin), keeping `--body <PATH>` as a hidden deprecated alias for backwards compatibility
+- Source: https://vercel.com/docs/cli/monitors (fetched 2026-12-10)
+- Source: https://vercel.com/docs/cli/release-notes (fetched 2026-12-10)
 
 ## Related
 

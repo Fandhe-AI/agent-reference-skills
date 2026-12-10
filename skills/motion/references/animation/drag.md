@@ -74,6 +74,8 @@ function Scrubber() {
 - Set `draggable={false}` on child `<img>` elements to avoid the browser ghost image.
 - Pair `dragControls` with `dragListener={false}` to start drag from a separate handle.
 - A framework-free `drag()` function (with `constraints`, `elastic`, `momentum` and headless `x` / `y` motion values) is available in vanilla JS since motion 14.4.0; see `vanilla-js/drag.md`. Its `elastic` default is documented as `0.35`, while `dragElastic` here is documented as `0.5`.
+- 15.0: the `motion` component loads its drag code asynchronously the first time a component uses `drag`, so a test that drags immediately after render may start before the code arrives. Await `preloadFeatures()` (from `motion/react`) in the test setup; Jest's CommonJS build already includes the drag code. A `motion/react-sync` import avoids on-demand loading (https://motion.dev/docs/react-drag, fetched 2026-12-10).
+- 15.0: `Reorder` no longer swallows the initial drag event before `drag` loads (15.0.1), and no longer drops a `pointermove` made during a handoff (CHANGELOG: https://github.com/motiondivision/motion/blob/v15.0.2/CHANGELOG.md).
 - Source: https://motion.dev/docs/react-drag (fetched 2026-11-14).
 
 ## Related

@@ -1,5 +1,5 @@
 ---
-source: https://reactnative.dev/docs/0.88/accessibility
+source: https://reactnative.dev/docs/0.89/accessibility
 ---
 
 # Accessibility
@@ -79,12 +79,12 @@ Accessibility actions:
 | `aria-selected` | both | boolean | Whether a selectable element is selected. |
 | `experimental_accessibilityOrder` | both | array of `nativeID` | Order in which assistive technologies focus descendant components. Experimental. |
 | `accessibilityActions` | both | array of `{name: string, label?: string}` | Actions the component supports. |
-| `onAccessibilityAction` | both | function | Handles action requests; receives an event with `nativeEvent.actionName`. |
+| `onAccessibilityAction` | both | function | Handles action requests; receives an event with `nativeEvent.actionName`. For the Android `setProgress` action, `nativeEvent.value` may also contain the requested numeric value. |
 | `onAccessibilityEscape` | iOS | function | Called on the "escape" gesture, a two finger Z shaped gesture; should move back hierarchically (e.g. dismiss a modal). |
 | `onAccessibilityTap` | iOS | function | Called when someone activates an accessible element by double tapping on it while selected. |
 | `onMagicTap` | iOS | function | Called on the "magic tap" gesture (double-tap with two fingers); performs the most relevant action. |
 
-Standard action names for `accessibilityActions`: `'magicTap'` (iOS only), `'escape'` (iOS only), `'activate'`, `'increment'`, `'decrement'`, `'longpress'` (Android only), `'expand'` (Android only), `'collapse'` (Android only).
+Standard action names for `accessibilityActions`: `'magicTap'` (iOS only), `'escape'` (iOS only), `'activate'`, `'increment'`, `'decrement'`, `'longpress'` (Android only), `'expand'` (Android only), `'collapse'` (Android only), `'setProgress'` (Android only).
 
 ## Notes
 
@@ -104,6 +104,7 @@ Standard action names for `accessibilityActions`: `'magicTap'` (iOS only), `'esc
 - Check whether a screen reader is active with the AccessibilityInfo API.
 - Testing TalkBack on Android: toggle via Settings, Accessibility, TalkBack; emulators need a Google Play image to install TalkBack; or via `adb shell settings put secure enabled_accessibility_services ...`.
 - Testing VoiceOver: enable on a device via Settings, General, Accessibility. VoiceOver isn't available via the simulator, but Accessibility Inspector from Xcode can use macOS VoiceOver; testing on a device is always best.
+- 0.89: the `'setProgress'` standard action (Android) sets an adjustable component to a specific value; when Android provides a value, the `onAccessibilityAction` event includes it in `event.nativeEvent.value`. Action names match react-native 0.89.0 `AccessibilityActionName` in `ViewAccessibility.d.ts`.
 
 ## Related
 

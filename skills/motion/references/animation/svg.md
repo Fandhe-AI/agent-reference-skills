@@ -15,7 +15,7 @@ Motion provides a `motion` component for every SVG element, enabling line drawin
 | Name | Type | Description |
 |------|------|-------------|
 | `pathLength` | `number` (0-1) | Total drawn length of the stroke |
-| `pathSpacing` | `number` (0-1) | Length of the gap between segments |
+| `pathSpacing` | `number` (0-1) | Length of the gap between segments. Unset, it is `1 - pathLength` (15.0+), so a segment passing the end of the path continues from the start |
 | `pathOffset` | `number` (0-1) | Where the drawn segment begins |
 
 Supported elements: `path`, `circle`, `ellipse`, `line`, `polygon`, `polyline`, `rect`.
@@ -80,6 +80,9 @@ function Component() {
 - By default Motion sets SVG transform origin to the element center (matching CSS); use `transformBox: "view-box"` to restore native behavior.
 - `MotionValue`s pass through both attribute targets (`cx={cx}`) and `style` (`style={{ opacity }}`).
 - Components available: `motion.svg`, `motion.path`, `motion.circle`, `motion.ellipse`, `motion.rect`, `motion.line`, `motion.polygon`, `motion.polyline`, and filter primitives like `motion.feTurbulence`, `motion.feDisplacementMap`.
+- Motion 15 writes an SVG value to `style` when the browser supports it as a CSS property (`cx`, `r`, `fill`, `strokeWidth`); other values (`viewBox`, `d`, `attrX`) are still written as attributes. An inline style beats a stylesheet, so `circle { fill: red }` no longer overrides an animated `fill`, and the attribute keeps its first value (read the current value with `getComputedStyle(element)`).
+- Motion 15: an unset `pathSpacing` is `1 - pathLength` (14: `1`), enabling infinite looping by animating `pathOffset`; set `pathSpacing: 1` for the v14 behaviour (segment disappears off the end). `stroke-dashoffset` is no longer written when `pathOffset` isn't set.
+- Source: https://motion.dev/docs/react-svg-animation and https://motion.dev/docs/react-upgrade-guide (fetched 2026-12-10).
 
 ## Related
 

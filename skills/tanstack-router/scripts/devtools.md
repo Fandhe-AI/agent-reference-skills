@@ -32,5 +32,6 @@ function App() {
 | Name | Type | Description |
 | --- | --- | --- |
 | position | `'top-left' \| 'top-right' \| 'bottom-left' \| 'bottom-right'` | Corner placement in floating mode |
-| shadowDOMTarget | Element | Target for Shadow DOM rendering in fixed mode |
+| shadowDOMTarget | `ShadowRoot` | Shadow root to add the devtools styles to; by default the styles go to the shadow root the devtools render in, or to the document when they do not render in a shadow root |
+| trustedTypesPolicy | `{ createHTML: (html: string) => unknown }` | Trusted Types policy the devtools use to create their HTML templates; pass one when the page enforces `require-trusted-types-for 'script'` |
 | containerElement | Element | Custom container for embedded mode |

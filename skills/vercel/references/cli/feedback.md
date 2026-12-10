@@ -49,10 +49,13 @@ Recommended optional fields:
 
 - On success the command prints `Feedback sent`. `vercel feedback` with no note or fields shows help without submitting
 - A note is optional when at least one `--field` is given. Use one positional note (including `-`) or `--field note=...`; combining both is an error
+- Don't include secrets or personally identifiable information (PII) in feedback
 - Agents can use it to report issues hit while completing tasks (the official page recommends `--field model=<your model name>`)
 - The whole submission, including metadata, must fit within 1 MiB. With telemetry enabled the CLI includes locally known metadata and preserves your named fields; with telemetry disabled it sends only your feedback
 - Global options accepted: `--cwd`, `--debug`, `--global-config`, `--help`, `--local-config`, `--no-color`, `--non-interactive`, `--scope`, `--token`, `--version`
-- Source: https://vercel.com/docs/cli/feedback (fetched 2026-11-14)
+- Release notes (vercel@66.0.0, Major): when the native binary can't be installed, downloaded or started and no fix works, the error suggests installing `vercel@65.16.0` (the last release that falls back to the JS CLI) and then running `vercel feedback` to report what machine it's on
+- Source: https://vercel.com/docs/cli/feedback (fetched 2026-12-10)
+- Source: https://vercel.com/docs/cli/release-notes (fetched 2026-12-10)
 
 ## Related
 

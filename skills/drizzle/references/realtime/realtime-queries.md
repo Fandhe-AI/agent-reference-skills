@@ -157,7 +157,7 @@ export const ordersByStatusSummary = ordersPulse
 
 ## Notes
 
-- Source: https://orm.drizzle.team/docs/realtime-queries (docs repo commit 55f7f9e, retrieved 2026-11-14)
+- Source: https://orm.drizzle.team/docs/realtime-queries (docs repo commit 5b71f3f, retrieved 2026-12-10; page unchanged since 55f7f9e)
 - Drizzle Pulse is PostgreSQL-only realtime for `drizzle-orm@rc`. It is distinct from Supabase Realtime (skill `supabase`) and Upstash (skill `upstash`).
 - Prerequisites listed by the official page: the Drizzle Pulse overview and schema declaration.
 - Transcribed from `pg/realtime-queries.mdx` (pg is the canonical dialect).

@@ -34,7 +34,7 @@ await Updates.setExtraParamAsync('example-key', 'example-value');
 
 Like every network request, the request also exposes the device's IP address to the server. The library does not add personal information such as a name, email address, or account ID, and does not read the device's location, contacts, or files; the requests carry such data only if your code puts it in an extra param, a request header, or an error message.
 
-Expo Update stores the client ID and the IP address with each request record, including the failed update IDs when the request carries them. It uses them to count installations and failed installs per update for the deployments dashboard, to measure usage, and to decide which installations get an update during a rollout. The launch error text is kept only in raw request logs, which Expo deletes after three days. Expo does not derive a location, combine the data with data from other apps, use it for advertising, or share it with data brokers. Expo processes it on your behalf, as your service provider, under Expo's data processing agreement.
+Expo Update stores the client ID and the IP address with each request record, including the failed update IDs when the request carries them. It uses them to count installations and failed installs per update for the over-the-air updates pages on the Expo dashboard, to measure usage, and to decide which installations get an update during a rollout. The launch error text is kept only in raw request logs, which Expo deletes after three days. Expo does not derive a location, combine the data with data from other apps, use it for advertising, or share it with data brokers. Expo processes it on your behalf, as your service provider, under Expo's data processing agreement.
 
 ## Options / Props
 
@@ -76,10 +76,10 @@ The data is not linked to the user because the client ID is random and does not 
 ## Notes
 
 - These answers assume you use Expo Update as your update server. If you host updates yourself (see standalone-service.md), the same headers go to your server, and you declare what your server stores instead.
-- `expo-updates` does not ship a privacy manifest, so the Xcode privacy report for an archive does not list the data above. Add it to your answers from this page.
+- Source inconsistency: the official page (main commit baaa7e6, retrieved 2026-12-10) says `expo-updates` ships a privacy manifest that declares the Device ID and the Crash Data above, so the Xcode privacy report lists them; the earlier version of the page said it does not. The published `expo-updates` 58.0.23 package (npm latest, measured 2026-12-10) contains no `PrivacyInfo.xcprivacy` file, so treat the manifest as not present in the published package: add the data above to your answers from this page.
 - If your app also includes `expo-observe`, add the declarations from the official App store privacy declarations for Expo Observe page (https://docs.expo.dev/eas/observe/reference/store-privacy-declarations/; not covered by this skill). Both libraries use the same client ID, so one Device or other IDs entry on Google Play and one Device ID entry on the App Store cover both; the same applies to the crash data entries.
 - The snippet above is not from the official page (which has no code); it only illustrates the `Updates.setExtraParamAsync()` API named in the table.
-- Source: https://docs.expo.dev/eas-update/store-privacy-declarations/ (docs/pages/eas-update/store-privacy-declarations.mdx at tag expo@58.0.25).
+- Source: https://docs.expo.dev/eas-update/store-privacy-declarations/ (docs/pages/eas-update/store-privacy-declarations.mdx at main commit baaa7e6 (retrieved 2026-12-10)).
 
 ## Related
 

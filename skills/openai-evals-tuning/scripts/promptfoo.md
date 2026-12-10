@@ -1,6 +1,6 @@
 # promptfoo
 
-Evals platform の移行先 Promptfoo の CLI コマンド集。Evals dashboard / API は 2026-11-30 にシャットダウン予定。`OPENAI_API_KEY` の設定が前提。
+Evals platform の移行先 Promptfoo の CLI コマンド集。Evals dashboard / API は 2026-11-30 にシャットダウン（期日経過）。`OPENAI_API_KEY` の設定が前提。
 
 ## サンプルの初期化 (npx)
 

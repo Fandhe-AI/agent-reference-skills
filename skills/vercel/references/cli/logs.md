@@ -13,6 +13,13 @@ vercel logs requests --query 'httpStatus >= 500'
 
 vercel logs runtime --environment production --query 'level:error' --since 1h
 vercel logs requests --query 'requestMethod:POST AND cacheResult:MISS'
+vercel logs --project my-app
+vercel logs --deployment dpl_xxxxx
+vercel logs --environment production
+vercel logs runtime --query 'level:error AND timeout'
+vercel logs --since 2h
+vercel logs --since 2026-01-15T10:00:00Z --until 2026-01-15T11:00:00Z
+vercel logs --limit 500
 vercel logs --next <cursor>
 vercel logs runtime --query 'level:error' --json | jq 'select(.type == "log") | .data'
 ```
@@ -42,7 +49,11 @@ vercel logs runtime --query 'level:error' --json | jq 'select(.type == "log") | 
 - `--non-interactive` implies `--json`
 - KQL syntax: `field:value`, `field:(a OR b)`, `field:*`, `field != value`, numeric comparisons (`>`, `>=`, `<`, `<=`) on request records such as `httpStatus`, `field:*text*`, `AND` / `OR` / `NOT`, grouping with `(...)`. Wrap the whole query in single quotes; double-quote values with spaces or reserved characters. In runtime logs a bare word searches the message (case-insensitive). `requestId` uses the query time window; widen with `--since` for requests older than 30 minutes. List fields with `vercel logs runtime --help` / `vercel logs requests --help`
 - `-F json` is not mentioned on the current official page (not confirmed in official docs)
-- Source: https://vercel.com/docs/cli/logs (fetched 2026-11-14)
+- Quoting: wrap the complete query in single quotes; double-quote values that contain spaces or KQL-reserved characters, including request IDs that contain colons. In runtime logs multiple bare words combine with `AND`
+- When the query matches more records than returned, table output prints a `Next page:` command; with `--json` pass the summary line's `pagination.next` value to `--next`
+- Release notes (vercel@67.0.0): `vercel logs function-invocations` displays function invocations: one record per invocation, with HTTP status, method, duration, path type, request ID, and host and path, followed by the error code (such as `[timeout]`) when the invocation reported one. One request can have several records (for example two ISR revalidations), and with Fluid compute several requests can share one `invocationId`, so neither ID identifies a record. It includes background function executions, such as ISR revalidations, which `vercel logs requests` always excludes. Filter them with `--query 'pathType:background_func'`, and find timeouts with `--query 'errorCode:timeout'`. With `--json`, each record is an invocation line with the unchanged API event, including Active CPU, memory, and cold start measures. Without Observability Plus, only a recent window is available; when a query starts too early the CLI shows the API's message naming the window, and when a `--next` cursor's window is too old it says to run the query again with a larger `--limit`
+- Source: https://vercel.com/docs/cli/logs (fetched 2026-12-10)
+- Source: https://vercel.com/docs/cli/release-notes (fetched 2026-12-10)
 
 ### Removed and changed options
 

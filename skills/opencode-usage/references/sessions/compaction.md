@@ -54,7 +54,7 @@ opencode api post /api/session/ses_example/compact --data '{}'
 The `api` command discovers and authenticates with the background service. Its
 response confirms the request was accepted; it does not wait for the summary.
 Follow `session.compaction.*` events to learn when it finishes. See the
-[API reference](https://opencode.ai/docs/api/) for the full operation.
+[API reference](https://opencode.ai/docs/build/api/) for the full operation.
 
 | Rule | Behavior |
 | --- | --- |
@@ -100,6 +100,29 @@ Add `compaction` to any [OpenCode configuration file](https://opencode.ai/docs/c
 - A token count such as `20000` also works. The same count is a large share of a small window and a small share of a large one.
 - A token count at least as large as the model's window is ignored and the default applies.
 
+#### Window
+
+The window is the model's input limit (`limit.input`), capped at its context limit (`limit.context`). A model with
+only one of the two uses that one. A model with neither has no automatic compaction; OpenCode compacts once when the
+provider rejects a request as too long.
+
+Limit overrides in config replace one field at a time. When the catalog sets both limits, raising only
+`limit.context` leaves the window at the catalog's input limit, so set `limit.input` as well:
+
+```jsonc title="opencode.jsonc"
+{
+  "providers": {
+    "openai": {
+      "models": {
+        "gpt-6.1-sol": {
+          "limit": { "context": 1050000, "input": 1000000 },
+        },
+      },
+    },
+  },
+}
+```
+
 ### Model
 
 By default OpenCode writes the summary itself, using the session's model. Set
@@ -118,19 +141,8 @@ If that model cannot be resolved, OpenCode falls back to the session's model.
 
 ### Background compaction
 
-Experimental. This may change, break, or be removed in any release without notice.
-
-Automatic compaction normally pauses the session while the summary is written. With background compaction, OpenCode
-writes the summary ahead of time and swaps it in when compaction is due:
-
-```jsonc title="opencode.jsonc"
-{
-  "$schema": "https://opencode.ai/config.json",
-  "experimental": {
-    "background_compaction": true,
-  },
-}
-```
+OpenCode writes the summary ahead of time, while the session keeps going, and swaps it in when compaction is due.
+Automatic compaction then doesn't pause the session to write one:
 
 ```text
 60k tokens before the threshold   summary of the conversation so far starts in the background
@@ -145,9 +157,20 @@ and the threshold.
 | --- | --- |
 | Cost | The summary request reuses the prompt cache. A summary that is never used, for example because the session ends before the threshold, still costs tokens. |
 | Waits | If the summary is still being written when compaction is due, the session waits for it to finish. |
-| Falls back | Compaction summarizes as usual if the conversation since the held summary grew past about 40% of the threshold, or if the model, instructions, or start of the conversation changed. |
-| Skipped | Not used for native compaction, right after a model switch, or when a provider rejects a request as too long. After a break longer than the prompt cache lifetime, it starts from the next response instead. |
+| Falls back | Compaction summarizes as usual if the conversation since the held summary grew past about 40% of the threshold, or if the start of the conversation changed. |
+| Skipped | Not used for native compaction. Right after a model switch, or after a break longer than the prompt cache lifetime, it starts from the next response instead. |
 | Storage | Held summaries live in memory and are lost on restart. |
+
+Turn it off to write the summary only when compaction is due:
+
+```jsonc title="opencode.jsonc"
+{
+  "$schema": "https://opencode.ai/config.json",
+  "compaction": {
+    "background": false,
+  },
+}
+```
 
 ### Providers
 
@@ -248,13 +271,14 @@ The settings and behavior on this page apply to V2.
 | `keep.tokens` | non-negative integer | `15000` | Approximate recent conversation kept beside the summary. Larger values preserve more detail but leave less room for new work. |
 | `buffer` | percentage string or token count | `"15%"`, at least 16k | Share of the model's context window kept free. Automatic compaction starts once the conversation reaches the rest. Larger values compact earlier. |
 | `agents.compaction.model` | model reference | session's model | Model used to write summaries |
-| `experimental.background_compaction` | boolean | — | Experimental background summary writing |
+| `background` | boolean | `true` | Write the summary ahead of time so automatic compaction doesn't wait for it. See [Background compaction](#background-compaction). |
 | `settings.compaction.type` | `native` \| `summary` | — | Per provider or model; model overrides provider |
 
 ## Notes
 
+- Source: https://opencode.ai/docs/compaction/ (tag v2.5.1, commit d98c6c1, retrieved 2026-12-10)
 - Compaction is lossy; increase `keep.tokens` when exact recent details matter.
-- `experimental.background_compaction` may change or be removed in any release.
+- Migration (v2.3.0 → v2.5.1): background compaction is documented as `compaction.background` (default `true`) and `experimental.background_compaction` is no longer listed in the docs. Whether the old key is still accepted is not stated in the docs.
 - V1 fields `preserve_recent_tokens`, `reserved`, `tail_turns`, `prune` were replaced or ignored in V2 (see Migrate from V1: Configuration).
 - Model IDs in examples (`gpt-6.1-sol`, `claude-sonnet-5-5`) are transcribed as written in the source.
 

@@ -27,11 +27,12 @@ vite build [root]
 | `--ssrManifest [name]` | `boolean \| string` | Emit ssr manifest json |
 | `--emptyOutDir` | `boolean` | Force empty outDir when it's outside of root |
 | `-w, --watch` | `boolean` | Rebuilds when modules have changed on disk |
+| `--bypass-lock` | `boolean` | Allow running alongside another Vite process for this project |
 | `-c, --config <file>` | `string` | Use specified config file |
 | `--base <path>` | `string` | Public base path (default: `/`) |
 | `-l, --logLevel <level>` | `string` | info \| warn \| error \| silent |
 | `--clearScreen` | `boolean` | Allow/disable clear screen when logging |
-| `--configLoader <loader>` | `string` | `bundle` (default), `runner` (experimental) or `native` (experimental) |
+| `--configLoader <loader>` | `string` | Use `bundle` to bundle the config with Rolldown, or `native` to load using the native runtime (default: `bundle`) |
 | `--profile [name]` | `boolean \| string` | Start built-in Node.js inspector and write the profile to `<name>.cpuprofile` |
 | `-d, --debug [feat]` | `string \| boolean` | Show debug logs |
 | `-f, --filter <filter>` | `string` | Filter debug logs |

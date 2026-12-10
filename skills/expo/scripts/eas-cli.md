@@ -4,7 +4,7 @@ source: https://docs.expo.dev/eas/cli/
 
 # EAS CLI
 
-EAS CLI commands. Targets eas-cli 27.10.0 (npm latest, 2026-11-13), which is versioned separately from the Expo SDK (not tied to SDK 58). Since 27.0.0, the reason a command failed is written to stderr instead of stdout.
+EAS CLI commands. Targets eas-cli 28.2.0 (npm latest, 2026-12-05; measured 2026-12-10), which is versioned separately from the Expo SDK (not tied to SDK 58). Since 27.0.0, the reason a command failed is written to stderr instead of stdout. In 28.0.0, `eas whoami` / `eas account:view` gained `--json` and `--non-interactive` and now reject unknown flags and extra arguments.
 
 > **Warning**: The `eas` commands in this file modify resources on EAS (builds, updates, environment variables, store submissions). Run them against a throwaway test project and account, and verify the impact before running them on a production project. Authenticate with an interactive login, or in CI set the `EXPO_TOKEN` environment variable (never write its value into the repository).
 
@@ -24,7 +24,7 @@ eas whoami
 eas logout
 ```
 
-In environments without a browser, use `eas login --device`.
+In environments without a browser, use `eas login --device`. `eas whoami --json` prints machine-readable status (`signed-in`, `signed-out`, `token-rejected`, or `indeterminate`; non-zero exit unless signed in); unknown flags are rejected since 28.0.0.
 
 ## Create a new EAS project
 
@@ -299,6 +299,6 @@ eas workflow:cancel
 
 ## Notes
 
-- Command names, flags, and descriptions follow the generated EAS CLI reference (eas-cli 27.7.2 at tag `expo@58.0.25`); `workflow:run --git-branch` / `--git-commit-hash` and `workflow:ssh` are in that reference, and the version-by-version changes are in the eas-cli CHANGELOG.
-- Source: https://docs.expo.dev/eas/cli/ (docs/pages/eas/cli.mdx and docs/ui/components/EASCLIReference/data/eas-cli-commands.json at tag expo@58.0.25).
-- Source: https://github.com/expo/eas-cli/blob/main/CHANGELOG.md (27.0.0: failure reasons are written to stderr; 27.7.0: `--git-branch` / `--git-commit-hash`; 25.0.0: browser-based `eas login` default, `--environment` required for `eas update` on SDK 55+).
+- Command names, flags, and descriptions follow the generated EAS CLI reference (eas-cli 28.2.0, docs main commit baaa7e6, retrieved 2026-12-10); `workflow:run --git-branch` / `--git-commit-hash` and `workflow:ssh` are in that reference, and the version-by-version changes are in the eas-cli CHANGELOG.
+- Source: https://docs.expo.dev/eas/cli/ (docs/pages/eas/cli.mdx and docs/ui/components/EASCLIReference/data/eas-cli-commands.json at main commit baaa7e6, retrieved 2026-12-10).
+- Source: https://github.com/expo/eas-cli/blob/main/CHANGELOG.md (28.0.0: `whoami` / `account:view` `--json` and strict flags; 27.0.0: failure reasons are written to stderr; 27.7.0: `--git-branch` / `--git-commit-hash`; 25.0.0: browser-based `eas login` default, `--environment` required for `eas update` on SDK 55+).

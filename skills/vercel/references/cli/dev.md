@@ -27,7 +27,9 @@ vercel dev --yes
 - With `--local` and no linked project, the CLI does not pull environment variables from Vercel; project settings come from local configuration such as `vercel.json`
 - `--experimental-https` appears on the official page only as a `next dev` flag in a related guide link, not as a `vercel dev` option; not confirmed for `vercel dev`
 - Not confirmed in the current official page: the `-l` shorthand and the default port 3000 for `--listen`
-- Source: https://vercel.com/docs/cli/dev (fetched 2026-11-14)
+- Release notes (vercel@67.0.0, 68.0.0, 68.9.0): `vercel dev` pulls the image of an `image` service (`services.<name>.image` in `vercel.json`, a prebuilt Vercel Container Registry image). When the pull fails, it runs a local copy with a warning; with no local copy, it fails and asks you to run `vercel vcr login docker` when the pull isn't authorized. `triggers` in `vercel.json` `functions` is read as `experimentalTriggers`. A `ContainerImage` output returned by a builder is restored by `vercel dev`
+- Source: https://vercel.com/docs/cli/dev (fetched 2026-12-10)
+- Source: https://vercel.com/docs/cli/release-notes (fetched 2026-12-10)
 
 ## Related
 

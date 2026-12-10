@@ -59,7 +59,7 @@ Available themes include:
 - `aura`, `ayu`, `carbonfox`, `cobalt2`, `cursor`, `dracula`, `everforest`, `flexoki`
 - `catppuccin`, `catppuccin-frappe`, `catppuccin-macchiato`
 - `github`, `gruvbox`, `kanagawa`, `material`, `matrix`, `mercury`, `monokai`, `nightowl`, `nord`
-- `one-dark`, `opencode`, `orng`, `lucent-orng`, `osaka-jade`, `palenight`, `rosepine`
+- `one-dark`, `opencode`, `opencode-classic`, `orng`, `lucent-orng`, `osaka-jade`, `palenight`, `rosepine`
 - `solarized`, `synthwave84`, `tokyonight`, `vercel`, `vesper`, `zenburn`
 
 The `system` theme is available when OpenCode can read your terminal palette.
@@ -225,8 +225,8 @@ palette:
 
 | Group        | Purpose                                                       |
 | ------------ | ------------------------------------------------------------- |
-| `text`       | Base, muted, faint, action, form-field, and feedback text  |
-| `background` | Base, surfaces, actions, form fields, and feedback fills    |
+| `text`       | Base, muted, faint, selection, action, form-field, and feedback text |
+| `background` | Base, selection, surfaces, actions, form fields, and feedback fills |
 | `border`     | Borders                                                       |
 | `scrollbar`  | Scrollbars                                                    |
 | `diff`       | Added, removed, context, highlight, and line-number colors     |
@@ -268,6 +268,7 @@ for its unspecified states; an explicit state override still wins.
 
 ## Notes
 
+- Source: https://opencode.ai/docs/themes/ (tag v2.5.1, commit d98c6c1, retrieved 2026-12-10)
 - Theme selection lives in `cli.json` (terminal client), not `opencode.json`.
 
 ## Related

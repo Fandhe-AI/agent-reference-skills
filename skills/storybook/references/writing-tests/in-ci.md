@@ -68,8 +68,10 @@ npm run test-storybook -- --coverage
 ## Notes
 
 - Use Docker images with Playwright pre-installed (e.g., `mcr.microsoft.com/playwright`) for optimal performance
-- If the Vitest addon cannot be used, the test-runner also supports CI execution
+- The Vitest addon requires a Vite-based framework. If your project uses Webpack, [migrate to Vite](./vitest-addon-migration-guide.md) first; the test-runner is not available in Storybook 11
+- The `test-storybook` script in this page is defined as `vitest --project=storybook` (Vitest addon), so `npm run test-storybook -- --coverage` runs Vitest, not `@storybook/test-runner`
 - Visual test changes accepted locally auto-accept in CI to avoid duplicate reviews
+- Source: https://storybook.js.org/docs/writing-tests/in-ci (Storybook v11.0.3, fetched 2026-12-10).
 
 ## Related
 
