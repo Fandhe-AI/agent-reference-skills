@@ -8,7 +8,7 @@
 | gcloud topic client-certificate | 3 commands (alpha, beta, ga); topic client-certificate … | [topic-client-certificate.md](./topic-client-certificate.md) |
 | gcloud topic command-conventions | 3 commands (alpha, beta, ga); topic command-conventions … | [topic-command-conventions.md](./topic-command-conventions.md) |
 | gcloud topic configurations (part 1) | topic configurations | [topic-configurations-1.md](./topic-configurations-1.md) |
-| gcloud topic configurations (part 2) | 2 commands (alpha, beta, ga); beta topic configurations … | [topic-configurations-2.md](./topic-configurations-2.md) |
+| gcloud topic configurations (part 2) | 2 commands (alpha, beta); beta topic configurations … | [topic-configurations-2.md](./topic-configurations-2.md) |
 | gcloud topic datetimes | 3 commands (alpha, beta, ga); topic datetimes … | [topic-datetimes.md](./topic-datetimes.md) |
 | gcloud topic endpoint-override | 3 commands (alpha, beta, ga); topic endpoint-override … | [topic-endpoint-override.md](./topic-endpoint-override.md) |
 | gcloud topic escaping | 3 commands (alpha, beta, ga); topic escaping … | [topic-escaping.md](./topic-escaping.md) |
