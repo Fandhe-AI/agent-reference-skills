@@ -61,7 +61,7 @@ Files to touch for a full-path built-in provider:
 | `hermes_cli/models.py` | `_PROVIDER_MODELS`, `_PROVIDER_LABELS`, `_PROVIDER_ALIASES`, `list_available_providers()` order, `provider_model_ids()` for live `/models` |
 | `hermes_cli/runtime_provider.py` | Runtime branch returning the dict above |
 | `hermes_cli/main.py` | `provider_labels`, `providers` list in `select_provider_and_model()`, dispatch, `--provider` choices, login/logout, `_model_flow_<provider>()` |
-| `agent/auxiliary_client.py` | Default aux model in `_API_KEY_PROVIDER_AUX_MODELS` |
+| `agent/auxiliary_client.py` | Legacy fallback table `_API_KEY_PROVIDER_AUX_MODELS_FALLBACK` (do not add new providers; set `default_aux_model` on the `ProviderProfile` instead) |
 | `agent/model_metadata.py` | Context lengths |
 | `agent/<provider>_adapter.py`, `run_agent.py`, `pyproject.toml` | Native providers only |
 | tests, `website/docs/` | Coverage and user docs |
@@ -77,7 +77,7 @@ Files to touch for a full-path built-in provider:
 - `config["model"]` can be a string or a dict.
 - Test with `scripts/run_tests.sh tests/hermes_cli/test_runtime_provider_resolution.py tests/hermes_cli/test_cli_provider_resolution.py tests/hermes_cli/test_setup_model_provider.py tests/agent/test_provider_parity.py -q`.
 - The full-checklist criteria name OAuth/token-refresh providers as Nous Portal, Codex and Qwen Portal (Copilot no longer listed in v0.23.1; GitHub Copilot now ships as the out-of-tree `github-copilot` labs plugin, see Model Provider Plugins). The auxiliary-task examples are vision summarization, context compression summaries and memory flushes (web-extraction and session-search summaries dropped from the list).
-- Source: https://hermes-agent.nousresearch.com/docs/developer-guide/adding-providers (pinned to v0.23.1)
+- Source: https://hermes-agent.nousresearch.com/docs/developer-guide/adding-providers (pinned to v1.0.0, retrieved 2026-12-09)
 
 ## Related
 
