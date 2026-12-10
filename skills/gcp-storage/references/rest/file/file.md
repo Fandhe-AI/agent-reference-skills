@@ -211,7 +211,7 @@ Base URL: `https://file.googleapis.com`. Methods are listed by `id`; the `Versio
 
 - Versions: v1, v1beta1
 - `GET https://file.googleapis.com/v1/{+parent}/snapshots`
-- Lists all snapshots in the parent `projects/{projectsId}/locations/{locationsId}/instances/{instancesId}` for either a specified location or for all locations. (Corrected from the Discovery document; the original description is quoted in Notes.)
+- Lists all snapshots in the parent `projects/{projectsId}/locations/{locationsId}/instances/{instancesId}`. (Corrected from the Discovery document; the original description is quoted in Notes.)
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `ListSnapshotsResponse`
 
