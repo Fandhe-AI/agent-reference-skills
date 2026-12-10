@@ -567,8 +567,9 @@ Adapted (not in the official docs): runnable form of the example(s) above: the c
 
 ```bash
 gcloud logging views list \
-    --bucket=my-bucket \
-    --location=global
+    --bucket=BUCKET \
+    --location=LOCATION \
+    --project=PROJECT_ID
 ```
 
 ### gcloud logging views remove-iam-policy-binding
@@ -1129,7 +1130,7 @@ SYNOPSIS
 - Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` / `get-iam-policy` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
 - Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Corrected from the official docs (runnable form only; the help text above is verbatim): the `list` example omits `--bucket` and `--location`, which the SYNOPSIS requires (`gcloud logging views list --bucket=BUCKET --location=LOCATION`; gcloud 593.0.0: "argument --bucket --location: Must be specified"); the runnable form adds `--bucket=my-bucket --location=global`, the bucket and location of the other examples on this page.
+- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the `list` example omits `--bucket` and `--location`, which the SYNOPSIS requires (`gcloud logging views list --bucket=BUCKET --location=LOCATION`; gcloud 593.0.0: "argument --bucket --location: Must be specified"); the runnable form uses the same Adapted example as the help text above (`--bucket=BUCKET --location=LOCATION --project=PROJECT_ID`; replace them with your values).
 - Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected and Removed lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected and Removed lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them); the examples that gave only the command add the SYNOPSIS placeholders (see the Corrected line above).
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.

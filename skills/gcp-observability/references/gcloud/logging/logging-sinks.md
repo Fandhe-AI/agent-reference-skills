@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud logging sinks create
 
-Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`BUCKET_ID`); example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `create` example names the source project with the `PROJECT_ID` placeholder, the destination project of the log bucket with `DESTINATION_PROJECT_ID`, and the existing resources with placeholders (`BUCKET_ID`); example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -76,7 +76,7 @@ EXAMPLES
     To route all logs to a log bucket in a different project, run:
 
         $ gcloud logging sinks create my-sink \
-            logging.googleapis.com/projects/PROJECT_ID/locations/global/buckets/BUCKET_ID \
+            logging.googleapis.com/projects/DESTINATION_PROJECT_ID/locations/global/buckets/BUCKET_ID \
             --project=PROJECT_ID
 
     To route all logs to another project, run:
