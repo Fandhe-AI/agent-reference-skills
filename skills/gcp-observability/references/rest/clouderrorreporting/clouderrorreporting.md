@@ -170,7 +170,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | The group resource name. The identifier is derived from key parts of the error-log content and is treated as Service Data. For information about how Service Data is handled, see Google Cloud Privacy Notice (https://cloud.google.com/terms/cloud-privacy-notice). For a list of supported locations, see Supported Regions (https://cloud.google.com/logging/docs/region-support). `global` is the default when unspecified. This route takes `projects/{projectsId}/groups/{groupsId}` (from its `flatPath`); for `projects/{projectsId}/locations/{locationsId}/groups/{groupsId}`, use `clouderrorreporting.projects.locations.groups.update`. (Shortened from the Discovery description, which lists the forms of both routes; see Notes.) |
+| `name` | path | string | yes | The group resource name. In the group resource name, the `group_id` is a unique identifier for a particular error group. The identifier is derived from key parts of the error-log content and is treated as Service Data. For information about how Service Data is handled, see Google Cloud Privacy Notice (https://cloud.google.com/terms/cloud-privacy-notice). For a list of supported locations, see Supported Regions (https://cloud.google.com/logging/docs/region-support). `global` is the default when unspecified. This route takes `projects/{projectsId}/groups/{groupsId}` (from its `flatPath`); for `projects/{projectsId}/locations/{locationsId}/groups/{groupsId}`, use `clouderrorreporting.projects.locations.groups.update`. (Shortened from the Discovery description, which lists the forms of both routes; see Notes.) |
 
 ### `clouderrorreporting.projects.locations.deleteEvents` parameters
 
@@ -218,7 +218,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | The group resource name. The identifier is derived from key parts of the error-log content and is treated as Service Data. For information about how Service Data is handled, see Google Cloud Privacy Notice (https://cloud.google.com/terms/cloud-privacy-notice). For a list of supported locations, see Supported Regions (https://cloud.google.com/logging/docs/region-support). `global` is the default when unspecified. This route takes `projects/{projectsId}/locations/{locationsId}/groups/{groupsId}` (from its `flatPath`); for `projects/{projectsId}/groups/{groupsId}`, use `clouderrorreporting.projects.groups.update`. (Shortened from the Discovery description, which lists the forms of both routes; see Notes.) |
+| `name` | path | string | yes | The group resource name. In the group resource name, the `group_id` is a unique identifier for a particular error group. The identifier is derived from key parts of the error-log content and is treated as Service Data. For information about how Service Data is handled, see Google Cloud Privacy Notice (https://cloud.google.com/terms/cloud-privacy-notice). For a list of supported locations, see Supported Regions (https://cloud.google.com/logging/docs/region-support). `global` is the default when unspecified. This route takes `projects/{projectsId}/locations/{locationsId}/groups/{groupsId}` (from its `flatPath`); for `projects/{projectsId}/groups/{groupsId}`, use `clouderrorreporting.projects.groups.update`. (Shortened from the Discovery description, which lists the forms of both routes; see Notes.) |
 
 ## Notes
 

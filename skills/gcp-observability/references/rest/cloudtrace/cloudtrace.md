@@ -93,7 +93,7 @@ Base URL: `https://cloudtrace.googleapis.com`. Methods are listed by `id`; the `
 
 ### Example request
 
-Generated from the Discovery entry of `cloudtrace.projects.traces.batchWrite` (not in the official docs); replace the upper-case placeholders (path variables from the method's `flatPath`; URL-encode query values) and `ACCESS_TOKEN`. `ACCESS_TOKEN` is an OAuth 2.0 access token for a principal allowed to call the method; the Google Cloud client libraries (the gcp-client-libraries skill) obtain and send it:
+Generated from the Discovery entry of `cloudtrace.projects.traces.batchWrite` (not in the official docs); replace the upper-case placeholders (path variables from the method's `flatPath`; URL-encode query values) and `ACCESS_TOKEN`. `ACCESS_TOKEN` is an OAuth 2.0 access token for a principal allowed to call the method; the Google Cloud client libraries (the gcp-client-libraries skill) obtain and send it. This request line has no body: the method requires a JSON request body of type `BatchWriteSpansRequest` (field `spans`, see `references/rest-schemas/cloudtrace/`), so add `Content-Type: application/json` and that body before sending:
 
 ```http
 POST /v2/projects/PROJECT/traces:batchWrite HTTP/1.1
