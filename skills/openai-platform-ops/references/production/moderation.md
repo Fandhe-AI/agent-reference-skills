@@ -75,4 +75,5 @@ print(output_moderation.flagged)
 
 ## Related
 
+- [CSAM Classifier](./csam-classifier.md)
 - [Safety best practices](./safety-best-practices.md)
