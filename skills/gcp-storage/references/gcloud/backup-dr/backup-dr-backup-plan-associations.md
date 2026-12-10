@@ -659,7 +659,7 @@ EXAMPLES
             --project=PROJECT_ID \
             --workload-project=WORKLOAD_PROJECT
 
-    To update backup plan association sample-bpa in project workload-project
+    To update backup plan association sample-bpa in project WORKLOAD_PROJECT
     and location us-central1 with backup plan sample-backup-plan in project
     PROJECT_ID, run:
 
