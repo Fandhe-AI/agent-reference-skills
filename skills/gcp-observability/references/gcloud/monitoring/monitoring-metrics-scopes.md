@@ -23,13 +23,13 @@ SYNOPSIS
 
 EXAMPLES
     The following command adds a monitored project with the ID
-    monitored-project-1 to a metrics scope with project id metrics-scope-1:
+    monitored-project-1 to a metrics scope with project id PROJECT_ID:
 
         $ gcloud beta monitoring metrics-scopes create \
             projects/monitored-project-1 --project=PROJECT_ID
 
     The following command adds a monitored project with the ID
-    monitored-project-1 to a metrics scope with project id metrics-scope-1:
+    monitored-project-1 to a metrics scope with project id METRICS_SCOPE_PROJECT_ID:
 
         $ gcloud beta monitoring metrics-scopes create \
             locations/global/metricsScopes/METRICS_SCOPE_PROJECT_ID/projects/monitored-project-1 \
@@ -51,13 +51,13 @@ SYNOPSIS
 
 EXAMPLES
     The following command removes a monitored project with the ID
-    monitored-project-1 from a metrics scope with project id metrics-scope-1:
+    monitored-project-1 from a metrics scope with project id PROJECT_ID:
 
         $ gcloud beta monitoring metrics-scopes delete \
             projects/monitored-project-1 --project=PROJECT_ID
 
     The following command removes a monitored project with the ID
-    monitored-project-1 from a metrics scope with project id metrics-scope-1:
+    monitored-project-1 from a metrics scope with project id METRICS_SCOPE_PROJECT_ID:
 
         $ gcloud beta monitoring metrics-scopes delete \
             locations/global/metricsScopes/METRICS_SCOPE_PROJECT_ID/projects/monitored-project-1 \
