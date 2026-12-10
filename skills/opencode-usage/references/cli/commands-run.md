@@ -18,7 +18,7 @@ $ opencode run "Explain this repository"
 
 In CI, pass a provider API key as a secret and use standalone mode so the private server receives it. For example, this GitHub Actions job reviews the checked-out repository:
 
-Adapted (not in the official docs): the workflow runs on pushes to the default branch instead of `pull_request`, adds read-only `permissions`, pins `actions/checkout` to the v4.4.0 commit SHA with `persist-credentials: false`, and pins `@opencode/cli` to 2.3.0.
+Adapted (not in the official docs): the workflow runs on pushes to the default branch instead of `pull_request`, adds read-only `permissions`, pins `actions/checkout` to the v4.4.0 commit SHA with `persist-credentials: false`, and pins `@opencode/cli` to 2.5.1.
 
 ```yaml
 name: OpenCode review
@@ -36,7 +36,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           persist-credentials: false
-      - run: npm install --global @opencode/cli@2.3.0
+      - run: npm install --global @opencode/cli@2.5.1
       - run: opencode run --standalone --model anthropic/claude-sonnet-5-5 "Review this repository for correctness and summarize any issues."
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}

@@ -4,7 +4,7 @@
 | --- | --- | --- |
 | Tools | Built-in tool catalog overview and extensions | [tools-overview.md](./tools-overview.md) |
 | Tools: Files | read, glob, grep, edit, write, patch | [tools-files.md](./tools-files.md) |
-| Tools: Shell, Web, Image | shell, webfetch, websearch, experimental_image_generate | [tools-shell-web.md](./tools-shell-web.md) |
+| Tools: Shell, Web, Image | shell, webfetch, websearch, generate_image | [tools-shell-web.md](./tools-shell-web.md) |
 | Tools: Interaction and Automation | question, skill, subagent, execute, sessions, worktrees | [tools-interaction-automation.md](./tools-interaction-automation.md) |
 | Tools: Browser | Code Mode browser namespace in the desktop app | [tools-browser.md](./tools-browser.md) |
 | MCP servers | Setup, config, and management | [mcp-overview.md](./mcp-overview.md) |

@@ -24,6 +24,9 @@ Control automatic context compaction and how much recent context it preserves.
 }
 ```
 
+Set `compaction.background` to `false` to write the summary only when compaction is due, instead of ahead of time. See
+[Background compaction](https://opencode.ai/docs/compaction/#background-compaction).
+
 `buffer` is the share of the model's context window kept free before automatic compaction starts.
 
 Local summaries remain the default. Opt into native provider compaction for both
@@ -69,6 +72,10 @@ A provider's or model's `settings.cache.warming` overrides it, and
 `settings.cache.ttl` sets how long the provider keeps the cache. See the
 [warming guide](https://opencode.ai/docs/warming/) for request behavior, customization, and cost
 considerations, and [cache lifetime](https://opencode.ai/docs/models/#cache-lifetime) for `cache.ttl`.
+
+## Notes
+
+- Source: https://opencode.ai/docs/config/#compaction (tag v2.5.1, commit d98c6c1, retrieved 2026-12-10)
 
 ## Related
 

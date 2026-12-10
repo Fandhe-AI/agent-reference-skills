@@ -42,6 +42,16 @@ Keep guidance that applies everywhere in the global file. Put repository-wide gu
 
 If the workspace is outside the project root, only the global file is loaded. Set `OPENCODE_DISABLE_PROJECT_CONFIG=1` to skip project `AGENTS.md` discovery without disabling the global file.
 
+### CLAUDE.md fallback
+
+In any directory without an `AGENTS.md`, OpenCode reads `CLAUDE.md` instead. Without a global
+`~/.config/opencode/AGENTS.md`, it reads `~/.claude/CLAUDE.md`. A directory's `AGENTS.md` always wins over its
+`CLAUDE.md`, so a symlink between the two loads once.
+
+Set `OPENCODE_DISABLE_CLAUDE_CODE_PROMPT=1` to skip every `CLAUDE.md`, or `OPENCODE_DISABLE_CLAUDE_CODE=1` to also skip
+`.claude` skills. The server reads both when it starts. For the background service, persist them with
+`opencode service set env` and run `opencode service restart`.
+
 ### Discovery
 
 Instruction files below the workspace are discovered as the agent explores the project. Reading a file or listing a directory loads any `AGENTS.md` files between that target and the workspace.
@@ -127,8 +137,8 @@ Configured instructions load after `AGENTS.md` files, in the order they are list
 
 ## Notes
 
+- Source: https://opencode.ai/docs/instructions/ (tag v2.5.1, commit d98c6c1, retrieved 2026-12-10)
 - Remote `https://` instructions are fetched when the config loads and are treated as instructions; use URLs only from origins you control and trust.
-- OpenCode V2 recognizes `AGENTS.md` only. It does not use `CLAUDE.md` as a fallback.
 - Local files update like `AGENTS.md` when they change. New files matching a glob load on the next config change.
 - Missing files are skipped. A URL that cannot be fetched is skipped, or keeps its last fetched content.
 - With `OPENCODE_DISABLE_PROJECT_CONFIG=1`, or when the workspace is outside the project, relative entries resolve against the global config directory.

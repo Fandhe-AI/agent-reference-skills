@@ -83,7 +83,7 @@ Here, `openai/coding-default` is the selectable reference and `gpt-6.1-sol` is s
 
 OpenCode recognizes `text`, `regex`, and `lark`. Other format names from models.dev are ignored without dropping the model or its tools. If a proxy in front of a catalog model rejects freeform tools, set `capabilities.freeform` to `[]` on that model.
 
-These are fallback assumptions, not detected capabilities. Set accurate `capabilities` and `limit` values when known; explicit values replace the fallbacks. Add `disabled: true` to hide a model from the available catalog:
+These are fallback assumptions, not detected capabilities. Set accurate `capabilities` and `limit` values when known; explicit values replace the fallbacks. Automatic compaction uses `limit.input` capped at `limit.context`; see [Window](https://opencode.ai/docs/compaction/#window). Add `disabled: true` to hide a model from the available catalog:
 
 ```jsonc
 // opencode.jsonc
@@ -107,6 +107,10 @@ These are fallback assumptions, not detected capabilities. Set accurate `capabil
 | `settings` | Provider-package options such as `baseURL` or `reasoningEffort`. |
 | `headers` | Additional HTTP request headers. |
 | `body` | Provider-specific request body fields. |
+
+## Notes
+
+- Source: https://opencode.ai/docs/models/#options (tag v2.5.1, commit d98c6c1, retrieved 2026-12-10)
 
 ## Related
 
