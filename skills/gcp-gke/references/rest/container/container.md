@@ -288,7 +288,7 @@ Base URL: `https://container.googleapis.com`. Methods are listed by `id`; the `V
 - `GET https://container.googleapis.com/v1/{+name}/serverConfig`
 - Returns configuration info about the Google Kubernetes Engine service.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/container`, `https://www.googleapis.com/auth/container.read-only`
-- Request: —; Response: [`ServerConfig` (v1)](../../rest-schemas/container/container-2.md#serverconfig), [`ServerConfig` (v1beta1)](../../rest-schemas/container/container-3.md#serverconfig-v1beta1)
+- Request: —; Response: [`ServerConfig` (v1)](../../rest-schemas/container/container-2.md#serverconfig), [`ServerConfig` (v1beta1)](../../rest-schemas/container/container-2.md#serverconfig-v1beta1)
 
 ### `container.projects.locations.list`
 
@@ -562,7 +562,7 @@ Base URL: `https://container.googleapis.com`. Methods are listed by `id`; the `V
 - `GET https://container.googleapis.com/v1/projects/{projectId}/zones/{zone}/serverconfig`
 - Returns configuration info about the Google Kubernetes Engine service.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/container`, `https://www.googleapis.com/auth/container.read-only`
-- Request: —; Response: [`ServerConfig` (v1)](../../rest-schemas/container/container-2.md#serverconfig), [`ServerConfig` (v1beta1)](../../rest-schemas/container/container-3.md#serverconfig-v1beta1)
+- Request: —; Response: [`ServerConfig` (v1)](../../rest-schemas/container/container-2.md#serverconfig), [`ServerConfig` (v1beta1)](../../rest-schemas/container/container-2.md#serverconfig-v1beta1)
 
 ### `container.projects.zones.operations.cancel`
 
@@ -877,7 +877,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The name (project, location, cluster) of the cluster to complete upgrade. Specified. Format for this method (from its `flatPath`): `projects/{projectsId}/zones/{zonesId}/clusters/{clustersId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
+| `name` | path | string | yes | Required. The name (project, location, cluster) of the cluster to complete upgrade. Format for this method (from its `flatPath`): `projects/{projectsId}/zones/{zonesId}/clusters/{clustersId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
 
 ### `container.projects.zones.clusters.completeIpRotation` parameters
 

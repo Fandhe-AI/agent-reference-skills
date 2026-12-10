@@ -190,7 +190,7 @@ Base URL: `https://gkehub.googleapis.com`. Methods are listed by `id`; the `Vers
 - `POST https://gkehub.googleapis.com/v1/{+parent}/memberships`
 - Creates a new Membership. \*\*This is currently only supported for GKE clusters on Google Cloud\*\*. To register other clusters, follow the instructions at https://cloud.google.com/anthos/multicluster-management/connect/registering-a-cluster.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`Membership` (v1)](../../rest-schemas/gkehub/gkehub-2.md#membership), [`Membership` (v1beta1)](../../rest-schemas/gkehub/gkehub-2.md#membership-v1beta1), [`Membership` (v1beta, v1alpha)](../../rest-schemas/gkehub/gkehub-2.md#membership); Response: `Operation`
+- Request: [`Membership` (v1)](../../rest-schemas/gkehub/gkehub-1.md#membership), [`Membership` (v1beta1)](../../rest-schemas/gkehub/gkehub-1.md#membership-v1beta1), [`Membership` (v1beta, v1alpha)](../../rest-schemas/gkehub/gkehub-1.md#membership); Response: `Operation`
 - Request body fields that not every version has (Discovery documents): `infrastructureType` (v1beta1 only); `clusterTier` (v1, v1beta, v1alpha only). Send only the fields of the version you call.
 
 ### `gkehub.projects.locations.memberships.delete`
@@ -263,7 +263,7 @@ Base URL: `https://gkehub.googleapis.com`. Methods are listed by `id`; the `Vers
 - `GET https://gkehub.googleapis.com/v1/{+name}`
 - Gets the details of a Membership.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: [`Membership` (v1)](../../rest-schemas/gkehub/gkehub-2.md#membership), [`Membership` (v1beta1)](../../rest-schemas/gkehub/gkehub-2.md#membership-v1beta1), [`Membership` (v1beta, v1alpha)](../../rest-schemas/gkehub/gkehub-2.md#membership)
+- Request: —; Response: [`Membership` (v1)](../../rest-schemas/gkehub/gkehub-1.md#membership), [`Membership` (v1beta1)](../../rest-schemas/gkehub/gkehub-1.md#membership-v1beta1), [`Membership` (v1beta, v1alpha)](../../rest-schemas/gkehub/gkehub-1.md#membership)
 
 ### `gkehub.projects.locations.memberships.getIamPolicy`
 
@@ -295,7 +295,7 @@ Base URL: `https://gkehub.googleapis.com`. Methods are listed by `id`; the `Vers
 - `PATCH https://gkehub.googleapis.com/v1/{+name}`
 - Updates an existing Membership.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`Membership` (v1)](../../rest-schemas/gkehub/gkehub-2.md#membership), [`Membership` (v1beta1)](../../rest-schemas/gkehub/gkehub-2.md#membership-v1beta1), [`Membership` (v1beta, v1alpha)](../../rest-schemas/gkehub/gkehub-2.md#membership); Response: `Operation`
+- Request: [`Membership` (v1)](../../rest-schemas/gkehub/gkehub-1.md#membership), [`Membership` (v1beta1)](../../rest-schemas/gkehub/gkehub-1.md#membership-v1beta1), [`Membership` (v1beta, v1alpha)](../../rest-schemas/gkehub/gkehub-1.md#membership); Response: `Operation`
 - Request body fields that not every version has (Discovery documents): `infrastructureType` (v1beta1 only); `clusterTier` (v1, v1beta, v1alpha only). Send only the fields of the version you call.
 
 ### `gkehub.projects.locations.memberships.rbacrolebindings.create`
@@ -1083,7 +1083,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Identifier. Name of the rollout sequence/locations/global/rolloutSequences/{NAME}. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/rolloutSequences/{rolloutSequencesId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
+| `name` | path | string | yes | Identifier. Name of the rollout sequence. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/rolloutSequences/{rolloutSequencesId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
 | `updateMask` | query | string (google-fieldmask) | no | Optional. The list of fields to update. |
 
 ### `gkehub.projects.locations.rolloutSequences.upgrade` parameters
