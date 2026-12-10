@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud bigtable tables get-iam-policy
 
-Adapted (not in the official docs): in this help text, the IAM policy examples name the target project (`--project=PROJECT_ID`); the `get-iam-policy` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`TABLE_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the IAM policy examples name the target project (`--project=PROJECT_ID`); the `get-iam-policy` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`INSTANCE_ID`, `TABLE_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -26,10 +26,10 @@ DESCRIPTION
     Get an IAM policy on a Cloud Bigtable table.
 
 EXAMPLES
-    To get the IAM policy on the table TABLE_ID in instance my-instance, run:
+    To get the IAM policy on the table TABLE_ID in instance INSTANCE_ID, run:
 
         $ gcloud bigtable tables get-iam-policy TABLE_ID \
-            --instance=`my-instance` \
+            --instance=`INSTANCE_ID` \
             --project=PROJECT_ID
 
     See https://cloud.google.com/iam/docs/managing-policies for more
@@ -116,7 +116,7 @@ Adapted (not in the official docs): runnable form of the example(s) above: the c
 
 ```bash
 gcloud bigtable tables get-iam-policy TABLE_ID \
-    --instance='my-instance' \
+    --instance='INSTANCE_ID' \
     --project=PROJECT_ID
 ```
 
