@@ -1,11 +1,12 @@
 ---
 name: kubb
 description: >
-  Kubb v5 (OpenAPI / Swagger コードジェネレーター, kubb 5.40) リファレンス。
-  kubb.config.ts、TypeScript 型・TanStack Query フック・Zod・Faker・MSW 生成プラグイン、
-  Fetch / Axios / SWR / React Query クライアント、plugin-client。CLI (search / self-update / remove 含む)、
-  kubb add レジストリ、openapi-import、Kubb Studio、Kit (kubb/kit)、parser-ts / parser-md、
-  adapter-oas、diagnostics、モノレポ対応。TanStack Query 本体は tanstack-query スキル。
+  Kubb v5 (OpenAPI / Swagger コードジェネレーター, kubb 5.40)。
+  kubb.config.ts、plugin-ts v6 TypeScript 型、plugin-client、Fetch / Axios / SWR / React Query
+  クライアント (ValidationError・SSE streaming)、TanStack Query・Zod・Faker・MSW 生成。
+  CLI (search / self-update / remove 含む)、kubb add レジストリ、openapi-import、Kubb Studio、
+  Kit (kubb/kit)、parser-ts / parser-md、adapter-oas、diagnostics、モノレポ対応。
+  TanStack Query 本体は tanstack-query。
 user-invocable: false
 ---
 
@@ -14,7 +15,16 @@ user-invocable: false
 Kubb（kubb.dev）の `/docs/5.x` と `/extensions/kubb-labs/*` のドキュメントを網羅したスキル。
 ユーザーのタスクに応じて適切な README.md を読み、そこから個別ファイルへ辿ること。
 
-対象 Kubb v5 stable — kubb / @kubb/core / adapter-oas / parser-ts / parser-md / plugin-barrel / unplugin-kubb 5.40.0（kubb-labs/kubb タグ `kubb@5.40.0`、commit `4b5d881`、npm 公開 2026-12-09、取得日 2026-12-10）。`@kubb/mcp` は 5.31.0 で止まり、`kubb mcp` コマンドと @kubb/mcp パッケージは 5.32.0 で削除（changelog #4895）。`references/` のうち commands / helpers / ai / getting-started / reference / integrations / kit / adapters / parsers / guides は 5.40.0 に追従済み。**未追従**: `plugins/`（`core.md` / `plugin-barrel.md` を含む）・`plugin-guides/`・`examples/`・`samples/`・`scripts/` は旧 pin（5.20.0 / 下記プラグイン版）のまま（Generator → Template 改名、`kubb mcp` 削除、プラグインの新版は未反映）。プラグインは kubb-labs/plugins からパッケージ単位で pin（plugin-ts 5.5.1、client 6.0.1、fetch 6.0.1、axios 6.0.1、zod 5.9.1、faker 5.4.1、msw 6.2.1、react-query 5.10.1、vue-query 5.10.1、swr 5.9.1、mcp 5.5.1、cypress 5.3.1、redoc 5.2.2）。取得日 2026-11-14。examples はタグ `@kubb/plugin-client@6.0.1`（commit `8e70d90`）。plugin-solid-query / plugin-svelte-query / plugin-oas は v4 系（4.39.3）のままで v5 リリースなし。
+対象 Kubb v5 stable — kubb / @kubb/core / adapter-oas / parser-ts / parser-md / plugin-barrel / unplugin-kubb 5.40.0（kubb-labs/kubb タグ `kubb@5.40.0`、commit `4b5d881`、npm 公開 2026-12-09、取得日 2026-12-10）。`@kubb/mcp` は 5.31.0 で止まり、`kubb mcp` コマンドと @kubb/mcp パッケージは 5.32.0 で削除（changelog #4895）。プラグインは kubb-labs/plugins からパッケージ単位でタグ pin（commit `6ad1803`、取得日 2026-12-10）: plugin-ts 6.0.12、plugin-client 6.7.11、plugin-fetch / plugin-axios 6.8.4、plugin-zod 5.14.0、plugin-react-query / plugin-vue-query 5.14.10、plugin-swr 5.12.10、plugin-msw 6.4.4、plugin-faker 5.6.13、plugin-mcp 5.9.11、plugin-cypress 5.5.12、plugin-redoc 5.2.19。examples はタグ `@kubb/plugin-client@6.7.11`（commit `6ad1803`）。
+
+追従状況（2026-12-10 時点）: `references/` の commands / helpers / ai / getting-started / reference / integrations / kit / adapters / parsers / guides / plugins / plugin-guides / examples は 5.40.0 と上記プラグイン版に追従済み。
+
+**未追従 / 未収録**:
+- 本文が旧 pin（kubb 5.20.0）のままのページ: `getting-started/quick-start.md`、`guides/tutorial.md`、`ai/claude.md` / `ai/claude-desktop.md` / `ai/mcp.md`（5.40.0 docs に存在しない）、`helpers/mcp.md`・`commands/mcp.md`（`kubb mcp` 削除済み）、`reference/registry.md`（5.40.0 docs に無い）、`helpers/unplugin.md` の一部、`plugins/overview.md` の出典（5.20.0 の explanation/extensions）。`kit/generators.md` は公式が Templates へ移行済み（`kit/templates.md` を優先）。
+- `samples/`（`programmatic-build.md` の出典は kubb@5.20.0）と `scripts/`（kubb 5.20.0 基準、`scripts/install.md` の plugin-swr 5.9.1 を含む）は旧 pin のまま。
+- `@kubb/plugin-solid-query` / `@kubb/plugin-svelte-query` は v4 系（最終 4.39.3）のみで v5 リリースなし（`examples/solid-query.md` / `examples/svelte-query.md` は v4 専用）。
+- `@kubb/plugin-ky`（0.7.4）と `@kubb/plugin-valibot`（0.4.13）は kubb-labs/plugins に存在するが専用ページは無い（`plugin-client` / `plugin-react-query` 等の `client: 'ky'` / `validator: 'valibot'` の記述内でのみ言及）。
+- 公式に新規ガイドがあっても `plugin-guides/` の 41 ページに無い領域は未収録（ky / valibot 関連、`kubb-labs/plugins` の他ガイド）。
 
 ## ディレクトリ構成
 
@@ -47,18 +57,18 @@ skills/kubb/
       plugin-ts.md
       plugin-vue-query.md
       plugin-zod.md
-    plugin-guides/            # 30 ページ（プラグイン別 how-to）
+    plugin-guides/            # 41 ページ（プラグイン別 how-to）
       README.md
-      fetch-*.md              # authentication / base-url / calling-operations / error-handling / interceptors / migrate-to-v6 / serialization / server-sent-events / transport
+      fetch-*.md              # authentication / base-url / calling-operations / error-handling / interceptors / migrate-to-v6 / serialization / server-sent-events / transport（9 ページ）
       axios-*.md              # 同上 9 ページ
-      client-*.md             # authentication / calling-operations / migrate-to-v6 / validate-requests-and-responses / write-your-client
-      react-query-calling-operations.md
-      vue-query-calling-operations.md
-      swr-calling-operations.md
+      client-*.md             # authentication / calling-operations / migrate-to-v6 / streaming / validate-requests-and-responses / write-your-client（6 ページ）
+      react-query-*.md        # calling-operations / infinite-queries / query-keys（3 ページ）
+      vue-query-*.md          # calling-operations / infinite-queries / query-keys（3 ページ）
+      swr-*.md                # calling-operations / query-keys（2 ページ）
+      zod-*.md                # coercion / compiled-schemas / customization / format-mappings / inferred-types（5 ページ）
+      ts-*.md                 # customization / migrate-to-v6（2 ページ）
       msw-mock-api.md
       mcp-server.md
-      ts-customization.md
-      zod-customization.md
     adapters/
       README.md
       adapter-oas.md
@@ -82,7 +92,7 @@ skills/kubb/
       resolvers.md
       storage.md
       templates.md
-    commands/                 # CLI 10 コマンド (mcp は削除済みページ)
+    commands/                 # CLI 11 ページ (mcp は 5.32.0 で削除済みの旧ページ)
       README.md
       init.md
       generate.md
@@ -110,7 +120,7 @@ skills/kubb/
       diagnostics.md
       kit-api.md
       jsx.md
-      registry.md       # 5.40 docs では削除
+      registry.md       # 5.40 docs では削除（5.20.0 の本文のまま）
       github-actions.md
       deprecations.md
       permissions.md
@@ -212,7 +222,7 @@ skills/kubb/
 | Zod スキーマ・Faker モック・MSW ハンドラー生成 | plugins | [references/plugins/README.md](references/plugins/README.md) |
 | React Query / Vue Query / SWR hooks 生成（Solid Query / Svelte Query は v5 で削除） | plugins | [references/plugins/README.md](references/plugins/README.md) |
 | barrel（index.ts）出力、Cypress テスト定義・MCP サーバー・Redoc ドキュメント生成 | plugins | [references/plugins/README.md](references/plugins/README.md) |
-| プラグイン別 how-to（認証・baseURL・interceptors・SSE・transport・エラー処理・シリアライズ・バリデーション） | plugin-guides | [references/plugin-guides/README.md](references/plugin-guides/README.md) |
+| プラグイン別 how-to（認証・baseURL・interceptors・SSE / client streaming・transport・エラー処理・ValidationError・シリアライズ・バリデーション・v6 移行・infinite query / query key・Zod の coercion / compiled schemas / format mappings・plugin-ts v6 移行） | plugin-guides | [references/plugin-guides/README.md](references/plugin-guides/README.md) |
 | OpenAPI 仕様のパース・アダプター（@kubb/adapter-oas） | adapters | [references/adapters/README.md](references/adapters/README.md) |
 | Kubb の AST から TypeScript / Markdown ソースへの変換（parser-ts / parser-md） | parsers | [references/parsers/README.md](references/parsers/README.md) |
 | Kit API（`kubb/kit`）の概念別リファレンス（plugins / generators / templates / context / resolvers / hooks / storage） | kit | [references/kit/README.md](references/kit/README.md) |
