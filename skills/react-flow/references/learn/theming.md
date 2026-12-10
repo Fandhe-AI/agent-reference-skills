@@ -24,15 +24,14 @@ Base styles are **mandatory** for React Flow to function correctly. Import Tailw
 
 ### Color Modes
 
-React Flow supports three built-in color modes via the `colorMode` prop on `<ReactFlow />`:
+React Flow follows your site's color mode automatically (v13): when an ancestor has `data-theme="dark"` / `data-theme="light"` or a `dark` / `light` class, that mode is used; otherwise it follows the user's OS color scheme. To force a mode, pass `'light'` or `'dark'` to the `forceColorMode` prop on `<ReactFlow />`.
 
 | Value | Description |
 |-------|-------------|
 | `'light'` | Light theme |
 | `'dark'` | Dark theme |
-| `'system'` | Follows OS preference |
 
-When active, React Flow adds a class to the `.react-flow` root element that enables mode-specific CSS rules.
+When forced, React Flow adds the mode as a class to the `.react-flow` root element that enables mode-specific CSS rules. `light-dark()` in your own CSS follows the same scheme.
 
 ### CSS Variables
 
@@ -84,7 +83,7 @@ export default function Flow() {
 
 // Color mode prop
 export default function Flow() {
-  return <ReactFlow colorMode="dark" nodes={[]} edges={[]} />;
+  return <ReactFlow forceColorMode="dark" nodes={[]} edges={[]} />;
 }
 
 // Tailwind CSS in custom nodes
@@ -107,7 +106,8 @@ function CustomNode({ data }) {
 - 内部クラス（`.react-flow__*`）の一部は機能に必要なため、上書きすると予期しないバグが発生する場合がある
 - Tailwind CSS を使う場合は `@xyflow/react/dist/base.css` を先にインポートし、Tailwind を後にインポートすること
 - カスタムノードにはデフォルトスタイルが適用されない。CSS Modules・Tailwind・インラインスタイルなど任意の手法を使用できる
-- `colorMode="system"` は OS のカラースキーム設定に追従する
+- v13: the `colorMode` prop was removed; pin the mode with `forceColorMode`. When unset, it follows the `data-theme` / `dark` / `light` class, otherwise the OS setting
+- Migration (v12 → v13): all shipped CSS (`style.css`, `base.css`, `xy-theme.css`) lives in `@layer xyflow`; declare the layer order once, e.g. `@layer theme, base, xyflow, components, utilities;` with Tailwind CSS. `@xyflow/react/style.css` is the new short import (`dist/style.css` still works) and `@xyflow/react/xy-theme.css` ships the default theme. Source: https://reactflow.dev/learn/customization/theming (fetched 2026-12-10), https://reactflow.dev/learn/troubleshooting/migrate-to-v13 (fetched 2026-12-10)
 
 ## 関連
 

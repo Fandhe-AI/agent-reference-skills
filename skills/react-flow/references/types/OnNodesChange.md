@@ -6,7 +6,7 @@
 
 ```typescript
 type OnNodesChange<NodeType extends Node = Node> = (
-  changes: NodeChange<NodeType>[],
+  changes: NodeChangeset<NodeType>,
 ) => void;
 ```
 
@@ -14,19 +14,19 @@ type OnNodesChange<NodeType extends Node = Node> = (
 
 | Name | Type | Description |
 |------|------|-------------|
-| `changes` | `NodeChange<NodeType>[]` | ノードへの変更を表すオブジェクトの配列 |
+| `changes` | `NodeChangeset<NodeType>` | `NodeChangeset` holding the node changes (iterable; apply with `applyTo()`) |
 
 ## 使用例
 
 ```tsx
-import { ReactFlow, applyNodeChanges, type OnNodesChange } from '@xyflow/react';
+import { ReactFlow, type Node, type OnNodesChange } from '@xyflow/react';
 import { useCallback, useState } from 'react';
 
 export default function Flow() {
-  const [nodes, setNodes] = useState([]);
+  const [nodes, setNodes] = useState<Node[]>([]);
 
   const onNodesChange: OnNodesChange = useCallback(
-    (changes) => setNodes((nds) => applyNodeChanges(changes, nds)),
+    (changes) => setNodes((nds) => changes.applyTo(nds)),
     [setNodes]
   );
 
@@ -36,12 +36,14 @@ export default function Flow() {
 
 ## 注意点
 
-- `applyNodeChanges` ユーティリティと組み合わせて使うのが標準パターン
+- v13: `changes` is a `NodeChangeset`. Apply it with `changes.applyTo(nodes)` (`applyNodeChanges` was removed)
 - カスタムノード型を使う場合はジェネリクスで指定する: `OnNodesChange<CustomNodeType>`
 - `useNodesState` フックを使うと `onNodesChange` ハンドラが自動的にセットアップされる
 - ノード位置の変更（ドラッグ）も `NodeChange` として通知される
+- Migration (v12 → v13): the handler receives a `NodeChangeset` instead of a `NodeChange[]` array. Source: https://reactflow.dev/learn/troubleshooting/migrate-to-v13 (fetched 2026-12-10), https://reactflow.dev/api-reference/types/on-nodes-change (fetched 2026-12-10)
 
 ## 関連
 
+- [NodeChangeset](./NodeChangeset.md)
 - [OnEdgesChange](./OnEdgesChange.md)
 - [OnNodesDelete](./OnNodesDelete.md)

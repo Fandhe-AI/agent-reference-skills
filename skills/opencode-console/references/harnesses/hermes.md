@@ -6,6 +6,8 @@ source: https://opencode.ai/docs/console/harnesses/hermes/
 
 [Hermes Agent](https://hermes-agent.nousresearch.com) includes OpenCode providers for pay-as-you-go and Go. It picks the right API for each paid or Go model. Free-tier chat models require OpenCode and return HTTP `403` from Hermes.
 
+The [Console CLI](https://opencode.ai/docs/console/harnesses/#console-cli) sets up Hermes with one command, including the workspace's policies, MCP servers, skills and instructions. It needs Hermes v0.22.6 or later. Run `npx @opencode/console setup hermes`, then `hermes gateway restart`. The steps below set it up by hand.
+
 ## Signature / Usage
 
 Run the model setup and select **OpenCode Zen** for pay-as-you-go or **OpenCode Go** for Go.
@@ -39,7 +41,7 @@ hermes mcp add opencode-console --url https://opencode.ai/console/mcp --auth oau
 hermes mcp login opencode-console
 ```
 
-Or add it to `~/.hermes/config.yaml` and run `/reload-mcp` in a session.
+Or add it to `~/.hermes/config.yaml` and run `/reload mcp` in a session.
 
 ```yaml
 mcp_servers:
@@ -57,6 +59,7 @@ mcp_servers:
 
 ## Notes
 
+- Source: https://opencode.ai/docs/console/harnesses/hermes/ (anomalyco/opencode tag v2.5.1, commit d98c6c1, retrieved 2026-12-10)
 - Go requires a session ID on every request. Hermes v0.21.6 and later send it automatically.
 - Hermes Agent itself is covered by hermes-agent; this page covers only its OpenCode providers. Hermes Agent is unrelated to the Hermes JS engine in react-native.
 - Distinct from the OpenCode server HTTP API covered by opencode-build.

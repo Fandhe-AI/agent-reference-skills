@@ -45,12 +45,11 @@ export default function Flow() {
 
 - `addEdge()` ユーティリティを使用して `Connection` から `Edge` オブジェクトに変換できる
 - `onConnect` コールバックで受け取る引数の型として使用する
-- `NodeConnection` と `HandleConnection` はこの型を拡張して `edgeId` を追加している
+- `NodeConnection` extends this type with `edgeId` (`HandleConnection` was removed in v13)
 
 ## 関連
 
 - [./NodeConnection.md](./NodeConnection.md)
-- [./HandleConnection.md](./HandleConnection.md)
 - [./ConnectionState.md](./ConnectionState.md)
 - [./IsValidConnection.md](./IsValidConnection.md)
 - [./OnConnect.md](./OnConnect.md)

@@ -94,6 +94,12 @@ db.query.users.findMany({ with: { posts: true }, withCache: true })
 
 - Source: https://orm.drizzle.team/docs/latest-releases/drizzle-orm-v1rc5 (docs repo commit 55f7f9e, retrieved 2026-11-14)
 
+### rc.6 changes
+
+- Migration (rc.5 → rc.6): query caching was removed from `drizzle-orm`: the `drizzle-orm/cache/core` and `drizzle-orm/cache/upstash` modules, the `cache` option of the `drizzle()` constructors, `db.$cache`, `.$withCache()` of select queries, the `withCache` option of relational queries, the `EffectCache` service of the Effect drivers and the `drizzle-orm/used-tables` module (rc.6 release notes, "Breaking changes").
+- Source inconsistency: the official `pg/cache.mdx` page (docs commit 5b71f3f) is unchanged and still documents `upstashCache()` / `global` / `$withCache()`, but the rc.6 release notes list the removal and the published `drizzle-orm@1.0.0-rc.6` package (checked with `npm pack`) has no `./cache/*` or `./used-tables` entry in `package.json` `exports` and no `upstashCache` / `$withCache` declaration. The page body and the rc.5 section above are kept verbatim and apply to rc.5 and earlier only; on rc.6 these APIs are not available.
+- Source: https://orm.drizzle.team/docs/latest-releases/drizzle-orm-v1rc6 (docs repo commit 5b71f3f, retrieved 2026-12-10)
+
 ## Related
 
 - [Transactions](./transactions.md)

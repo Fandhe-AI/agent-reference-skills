@@ -69,12 +69,13 @@ export default function SubFlowExample() {
 
 ## 注意点
 
-- Parent nodes **must appear before their children** in the `nodes` / `defaultNodes` array
+- v13: parent nodes no longer need to appear before their children in the `nodes` / `defaultNodes` array (in v12 and earlier they had to come first)
 - The `parentId` option was called `parentNode` in versions before 11.11.0
 - When a parent node is moved, all child nodes move with it
 - `extent: 'parent'` prevents children from being dragged outside the parent boundary
 - The `group` node type is a convenience built-in with no handles; any node type can serve as a parent
 - To control edge rendering order over parented nodes, set `zIndex` via `defaultEdgeOptions`
+- Migration (v12 → v13): the ordering requirement is removed; `changeParent(nodeId, parentId)` of `useReactFlow` moves a node to a new parent while keeping its screen position. Source: https://reactflow.dev/learn/troubleshooting/migrate-to-v13 (fetched 2026-12-10), https://github.com/xyflow/xyflow/blob/%40xyflow/react%4013.0.3/packages/react/CHANGELOG.md (fetched 2026-12-10)
 
 ## 関連
 

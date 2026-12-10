@@ -44,7 +44,7 @@ export default function Flow() {
 | `pannable` | `boolean` | `false` | Enable viewport panning by dragging inside the minimap |
 | `zoomable` | `boolean` | `false` | Enable viewport zooming by scrolling inside the minimap |
 | `inversePan` | `boolean` | — | Invert panning direction in the minimap |
-| `zoomStep` | `number` | `10` | Zoom step size when zooming via the minimap |
+| `zoomStep` | `number` | `1` | Zoom step size when zooming via the minimap |
 | `offsetScale` | `number` | `5` | Padding offset around the flow in the minimap view |
 | `ariaLabel` | `string \| null` | `'Mini Map'` | Accessibility label for the minimap element |
 | `onClick` | `(event: MouseEvent, position: XYPosition) => void` | — | Callback when the minimap background is clicked |
@@ -56,6 +56,7 @@ export default function Flow() {
 - `nodeColor`, `nodeStrokeColor`, and `nodeClassName` each accept a function `(node: Node) => string` for per-node dynamic styling.
 - TypeScript users can import `MiniMapProps` for prop type definitions.
 - `PanelPosition` values: `'top-left'`, `'top-center'`, `'top-right'`, `'bottom-left'`, `'bottom-center'`, `'bottom-right'`.
+- 13.0.3: the documented default of `zoomStep` is corrected to `1` (it was documented as `10`; the source default is `1`). Source: https://github.com/xyflow/xyflow/blob/%40xyflow/react%4013.0.3/packages/react/CHANGELOG.md (fetched 2026-12-10)
 
 ## 関連
 

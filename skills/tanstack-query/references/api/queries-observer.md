@@ -28,6 +28,8 @@ const unsubscribe = observer.subscribe((result) => {
 ## Notes
 
 - The options for the `QueriesObserver` are exactly the same as those of `useQueries`
+- When the queries passed to `getOptimisticResult` match the observed ones, those results also become the current result, so a later `setQueries` call with the same queries does not notify listeners about them
+- Source: https://raw.githubusercontent.com/TanStack/query/release-2026-12-08-0832/docs/framework/react/reference/classes/QueriesObserver.md (tag `release-2026-12-08-0832`, fetched 2026-12-10)
 
 ## Related
 

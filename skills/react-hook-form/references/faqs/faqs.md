@@ -131,6 +131,20 @@ For async default values, you can use the following methods:
   }
   ```
 
+- Reactive `values`
+
+  ```javascript
+  function App() {
+    const { data } = useQuery() // data returns { firstName: '', lastName: '' }
+    const { register, handleSubmit } = useForm({
+      values: data,
+      resetOptions: {
+        keepDirtyValues: true, // keep dirty fields unchanged, but update defaultValues
+      },
+    })
+  }
+  ```
+
 `defaultValues` are cached after the first render. If data arrives later or the selected record changes, use reactive `values` or call `reset(data)`. Changing the `defaultValues` prop alone does not replace values already mounted in the form.
 
 ### Should I use register or Controller?
@@ -164,20 +178,6 @@ const {
 ```
 
 File inputs and custom class instances need application-level comparison because the browser can cancel file selection and those values are not plain form data. See `formState` for the full state model.
-
-- Reactive `values`
-
-  ```javascript
-  function App() {
-    const { data } = useQuery() // data returns { firstName: '', lastName: '' }
-    const { register, handleSubmit } = useForm({
-      values: data,
-      resetOptions: {
-        keepDirtyValues: true, // keep dirty fields unchanged, but update defaultValues
-      },
-    })
-  }
-  ```
 
 ### How to share ref usage?
 
@@ -294,6 +294,170 @@ React Hook Form offers several ways to read form values. They differ in what re-
 | `useFormState` / `formState` | When the state you read changes | Form state such as `errors`, `isDirty` or `isSubmitting`, not field values. |
 | Local React state | Every change you store in it | Values that also drive UI outside the form. Avoid mirroring every input into state. |
 
+### Isn't using uncontrolled inputs working against React?
+
+No. Uncontrolled inputs are a standard React pattern: an input that receives `defaultValue` instead of `value` is described in React's own docs (https://react.dev/reference/react-dom/components/input#providing-an-initial-value-for-an-input). React Hook Form keeps form values in its own store instead of in React state. Your UI still renders from those values: `useWatch` and `formState` subscribe a component to exactly the values or state it renders, and `reset`, `setValue`, and the reactive `values` prop write back to the inputs.
+
+The model controls when components re-render, not who owns the form. Controlled components are fully supported through `Controller` and `useController`, and one form can mix both kinds of input. See controlled and uncontrolled inputs (../advanced/controlled-mixed-uncontrolled.md).
+
+### Isn't React Hook Form painful with MUI, Ant Design, and other component libraries?
+
+Writing a `Controller` around every field on every form gets repetitive, but you don't need to. Wrap each library component with `useController` once, then use the wrapper like any other input:
+
+```tsx
+import TextField, { type TextFieldProps } from "@mui/material/TextField"
+import {
+  useController,
+  type FieldValues,
+  type UseControllerProps,
+} from "react-hook-form"
+
+type FormTextFieldProps<T extends FieldValues> = UseControllerProps<T> &
+  Omit<
+    TextFieldProps,
+    "name" | "value" | "defaultValue" | "onChange" | "onBlur"
+  >
+
+export function FormTextField<T extends FieldValues>({
+  name,
+  control,
+  rules,
+  defaultValue,
+  shouldUnregister,
+  disabled,
+  helperText,
+  ...props
+}: FormTextFieldProps<T>) {
+  const {
+    field: { ref, ...field },
+    fieldState,
+  } = useController({
+    name,
+    control,
+    rules,
+    defaultValue,
+    shouldUnregister,
+    disabled,
+  })
+
+  return (
+    <TextField
+      {...props}
+      {...field}
+      inputRef={ref} // lets React Hook Form focus the field on error
+      error={fieldState.invalid}
+      helperText={fieldState.error?.message ?? helperText}
+    />
+  )
+}
+```
+
+```tsx
+<FormTextField
+  control={control}
+  name="email" // type-checked against your form values
+  label="Email"
+  rules={{ required: "Email is required" }}
+/>
+```
+
+Each wrapper re-renders only when its own field changes, so a form with a hundred wrapped fields doesn't re-render all of them on every keystroke. The same approach works for selects, date pickers, and autocompletes. For shadcn/ui, its `FormField` component already does this; see the shadcn/ui guide (../integrations/shadcn-ui.md).
+
+### Why does my form still re-render on every keystroke?
+
+A component re-renders when it subscribes to something that changed. If the component that calls `useForm` re-renders while you type, it has usually subscribed to more than it needs:
+
+- **`watch()` at the top of the form.** Every watched change re-renders the whole form. Move the read into the component that displays the value with `useWatch`, or use `subscribe` for side effects.
+- **Reading `formState` at the top of the form.** `formState` subscribes to each property you read, such as `isValid` or `isDirty`. Read it with `useFormState` in the component that uses it, such as the submit button.
+- **Copying values into `useState`.** Updating React state from `onChange` re-renders that component on every keystroke, which brings back the problem React Hook Form avoids. Read values from the form instead.
+- **Calling `getValues()` to render.** It does not subscribe, so the output goes stale. Developers then often add `watch` to fix it, which re-renders the form again. Use `useWatch` instead.
+
+To find the cause, turn on **Highlight updates when components render** in React DevTools and type into a field. See isolating form subscriptions (../advanced/isolating-subscriptions.md) for a full example.
+
+### Do I have to keep TypeScript types and my schema in sync?
+
+No. Leave out the generic and let `useForm` infer both types from the resolver. Field names, `defaultValues`, and `errors` use the schema's input type. `handleSubmit` receives its output type:
+
+```tsx
+import { zodResolver } from "@hookform/resolvers/zod"
+import { useForm } from "react-hook-form"
+import { z } from "zod"
+
+const schema = z.object({
+  email: z.email("Enter a valid email address"),
+  age: z.string().regex(/^\d+$/, "Enter a whole number").transform(Number),
+})
+
+export function ProfileForm() {
+  const { register, handleSubmit } = useForm({
+    resolver: zodResolver(schema),
+    defaultValues: { email: "", age: "" }, // input type: age is a string
+  })
+
+  const onSubmit = handleSubmit((data) => {
+    console.log(data.age.toFixed()) // output type: age is a number
+  })
+
+  return (
+    <form onSubmit={onSubmit}>
+      <input {...register("email")} />
+      <input inputMode="numeric" {...register("age")} />
+      <button type="submit">Save</button>
+    </form>
+  )
+}
+```
+
+The official resolvers for Zod, Valibot, ArkType, Yup, and Standard Schema all infer this way. If you write `useForm<FormValues>` yourself and `FormValues` does not match the schema, TypeScript reports the mismatch on the `resolver` line. To fix it, remove the generic or derive it from the schema, as described in input and output types (../integrations/zod.md).
+
+A resolver also keeps every validation rule in one schema, rather than spread across `register` calls. Rules on `register` stay available for small forms where you want each rule next to its input.
+
+### Can different fields validate at different times?
+
+`mode` and `reValidateMode` apply to the whole form. To give one field an earlier trigger, call `trigger` from that field's `onBlur` or `onChange` option. React Hook Form stores the new value before it calls your handler:
+
+```tsx
+const { register, trigger } = useForm({
+  mode: "onSubmit", // every other field validates on submit
+  defaultValues: { username: "", bio: "" },
+})
+
+<input
+  {...register("username", {
+    required: "Choose a username",
+    onBlur: () => trigger("username"), // this field also validates on blur
+  })}
+/>
+```
+
+When one field's validation depends on another, list it in `deps` so both fields re-validate together. For rules that span the whole form, use the form-level `validate` option.
+
+### How do I show progress during async validation?
+
+Read `isValidating` from `formState` for the whole form, or `validatingFields` (since 7.51.0) for a single field:
+
+```tsx
+const {
+  register,
+  formState: { errors, validatingFields },
+} = useForm({ defaultValues: { username: "" } })
+
+<input
+  {...register("username", {
+    validate: async (value) =>
+      (await isUsernameAvailable(value)) || "That username is taken",
+  })}
+/>
+{validatingFields.username && <span>Checking…</span>}
+{errors.username && <p role="alert">{errors.username.message}</p>}
+```
+
+### Do I still need a form library with React 19 Actions?
+
+Not always. For a short form that the server validates on submit, `<form action>` with `useActionState` may be all you need. React Hook Form is for the client side of a form: validation before submitting, field-level errors as the user types, dirty and touched tracking, field arrays, and focusing the first invalid field. Actions handle the submission.
+
+The two work together. Validate with `handleSubmit`, then pass the data to your action. See React 19 (../integrations/react-19.md) and Server Actions (../advanced/server-actions.md) for complete examples, including progressive enhancement.
+
 ### Why is default value not changing correctly with ternary operator?
 
 React Hook Form doesn't control your entire form and inputs, which is why React doesn't recognize that the actual input has been exchanged or swapped. As a solution, you can resolve this problem by giving a unique `key` prop to your input. You can also read more about the key props from this article written by Kent C. Dodds (https://kentcdodds.com/blog/understanding-reacts-key-prop).
@@ -367,7 +531,7 @@ Do not wrap `render()` in `act()` just to hide the warning. See the complete tes
 
 - The official page also shows a JS tab for the "How to share ref usage?" example (same code without type annotations); only the TS version is kept here.
 - The reference-style Japanese summary that earlier versions of this page held (performance, form-reset table, Formik size table) was replaced by the redesigned official page; the Formik / Redux Form size figures are no longer in the official text.
-- Source: https://react-hook-form.com/faqs (documentation master c0511c9, fetched 2026-11-14)
+- Source: https://react-hook-form.com/faqs (documentation master 522f555, fetched 2026-12-10)
 - In the manual-validation example (verbatim), the unregistered `lastName` input never updates the form value on its own, so call `setValue` for every change and use `setError` only for the forbidden value; otherwise `onSubmit` can run with a stale value.
 - In the shared-ref example (verbatim), assigning `input.value = ""` only changes the DOM and does not update React Hook Form's internal value or dirty state; use `setValue` or `resetField` to clear a value and keep the shared ref for focus or scroll.
 

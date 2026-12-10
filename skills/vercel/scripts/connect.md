@@ -96,8 +96,28 @@ vercel connect delete scl_abc123
 vercel connect delete scl_abc123 --disconnect-all --yes
 ```
 
+## トリガーの有効化・無効化
+
+既存コネクタのトリガーを有効化（`--trigger-input` は `@<path>` でファイル、`@-` で stdin）。
+
+```sh
+vercel connect update scl_abc123 --triggers --trigger-input @triggers.json
+```
+
+トリガーを無効化し、トリガーの設定データを消去（`--triggers` とは併用不可）。
+
+```sh
+vercel connect update scl_abc123 --no-triggers
+```
+
 ## ダッシュボードで開く
 
 ```sh
 vercel connect open scl_abc123
 ```
+
+## Notes
+
+- `vercel@68.7.0` 以降、`connect delete` / `detach` / `revoke-tokens` は `--yes` に代えて承認 `--confirm-name <ID>`（`detach` はプロジェクトの `<NAME>`）を取る。`--yes` は人とスクリプトでは非推奨警告付きで次のメジャーまで動く。エージェントは `--yes` で実行できず、`--confirm-name` なしでは `confirmation_required`（exit 2）になる。上の `--yes` 付きの例は公式ページの記述（リリースノート https://vercel.com/docs/cli/release-notes 、取得 2026-12-10）
+- `vercel@68.3.0` で `vercel connect requests`（list / inspect / create / approve / reject / withdraw）が追加された。公式ページには未掲載で、引数はリリースノートに記載がないため例は載せない
+- Source: https://vercel.com/docs/cli/connect (fetched 2026-12-10)

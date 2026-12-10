@@ -31,7 +31,7 @@ export default {
 | `waitUntil` | `promise: Promise` | Extends request handler lifetime for the promise. Same timeout as the function; cancelled on timeout. Node.js and Edge Runtime |
 | `getEnv` | none | Gets Vercel System Environment Variables |
 | `getDeadline` | returns `Date \| undefined` | Shared invocation deadline based on `maxDuration` (includes `waitUntil` tasks); `undefined` when unavailable |
-| `metric` | `name: string, value: number, attributes?: Record<string, string>` | Records a custom metric data point |
+| `metric` | `name: string, value: number, attributes?: Record<string, string>` | Records a custom metric data point (function invocation or daemon) |
 | `geolocation` | `request: Request` | Location info (`city`, `country`, `flag`, `countryRegion`, `region`, `latitude`, `longitude`, `postalCode`) |
 | `ipAddress` | `request: Request` | IP address from headers |
 | `invalidateByTag` | `tag: string \| string[]` | Marks tag stale; revalidated in background on next request |
@@ -123,6 +123,8 @@ const s3Client = new s3.S3Client({
 - `attachDatabasePool` supports pg, MySQL2, MariaDB, MongoDB, ioredis, cassandra-driver, and other compatible pools
 - `unstable_getAffinityId()` / `unstable_getAffinityHeaders()` are marked `@experimental` in the package typings: "may change without notice". `affinityId` must be 1 to 256 visible ASCII characters without spaces. `oidc` defaults to `false`; enable it only for a trusted destination (service-binding URLs do not need it) and avoid forwarding the token through redirects to untrusted destinations. Source: `@vercel/functions` 3.11.3 package typings (`affinity.d.ts`) and CHANGELOG (3.11.0)
 - `@vercel/functions` 3.11.3: PostgreSQL pool cleanup is associated with the request that checked out the connection; repeated `attachDatabasePool` on the same PostgreSQL pool is idempotent. Source: `@vercel/functions` 3.11.3 CHANGELOG
+- `@vercel/functions` 3.12.0: `metric()` also works in a daemon (when the runtime IPC is unavailable it writes to the daemon metrics FIFO); in a daemon it throws a `RangeError` when the metric is larger than 4096 bytes as a JSON line. Source: `@vercel/functions` 3.12.2 CHANGELOG and `docs/index/functions/metric.md` (npm tarball, retrieved 2026-12-10)
+- `@vercel/functions` 3.12.2: MongoDB idle connection cleanup waits after check-in, including the driver's maintenance interval; it requires `mongodb` 6.18.0 or later with a positive `maxIdleTimeMS` and `minPoolSize: 0`. Source: `@vercel/functions` 3.12.2 CHANGELOG and `docs/index/functions/attachDatabasePool.md` (npm tarball, retrieved 2026-12-10)
 - Function signature: Vercel Functions use a Web Handler; `request` is a web `Request` (`NextRequest` in Next.js). The `context` parameter is deprecated in favor of `@vercel/functions` (`waitUntil`). `export default { fetch(request) {...} }` is also supported (Hono, ElysiaJS, H3, etc.)
 - Request cancellation (Node.js runtime only, opt-in): set `"supportsCancellation": true` for the matching paths under `functions` in `vercel.json`. On client disconnect `request.signal` (an `AbortSignal`) fires and the function is terminated, whether or not the code listens for the signal; wrap must-finish work in `waitUntil` or `after`
 - `SIGTERM`: sent before scale-down termination on the Node.js, Bun, Rust, and Python runtimes and container images; code may run up to 500 ms (30 s for container images) afterward

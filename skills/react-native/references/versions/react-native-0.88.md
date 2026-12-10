@@ -90,14 +90,15 @@ Swift Package Manager rollout plan: 0.87 introduced experimental support; 0.88 h
 - Starting with the iOS 27 SDK, Apple requires the UIScene lifecycle; UIKit apps built with Xcode 27 fail to launch without it. 0.88 adds support as an additive change keeping the `AppDelegate` path. Keep `UIApplicationSupportsMultipleScenes` set to `false`; only the first URL context or user activity from the connection options is forwarded at launch. Migration: move the entry point from `AppDelegate` to a `SceneDelegate`, forward URL and user-activity callbacks to `RCTLinkingManager`, add a `UIApplicationSceneManifest` key to `Info.plist`. With the UIScene lifecycle the app window is resizable; `Dimensions.get()` and `useWindowDimensions()` update with current values.
 - Web-based event dispatching: event props keep the same names, receive the same synthetic event objects and run in the same order; direct events such as `onLayout` still fire only on the target. Code reaching into React Native's event internals is what to test. On Canary, if an element has both a declarative prop and an imperative listener for the same event, the prop runs first.
 - ArrayBuffer for synchronous methods: inputs can borrow JavaScript memory and are valid only until the method returns; copy with `ArrayBuffer.arrayBufferWithCopiedBytes(data)` to retain. Accessing `ArrayBuffer.bytes` or `.size` after a borrowed buffer is revoked throws `IllegalStateException`.
-- 0.88 is the latest stable and 0.85.x moves to unsupported (per the post). Expo projects get 0.88 as part of Expo SDK 58.
+- 0.88 was the latest stable when the post was published, and 0.85.x moved to unsupported (per the post); 0.89 is now the latest stable. Expo projects get 0.88 as part of Expo SDK 58.
 - Deviation from the release blog: the listener example captures `ref.current` in a local variable so cleanup removes the listener from the same node (the blog reads `ref.current` inside cleanup).
-- The reference pages follow the 0.88 docs (react-native-website commit a459a29, retrieved 2026-11-14); `0.88:` lines in individual pages add release-blog content that the docs pages do not state. npm latest is 0.88.1.
+- This page follows the 0.88 release blog; the reference pages were initially built from the 0.88 docs (react-native-website commit a459a29, retrieved 2026-11-14) and now follow the 0.89 docs (see react-native-0.89.md); `0.88:` lines in individual pages add release-blog content that the docs pages do not state. npm latest was 0.88.1 at that time (0.89.0 was published 2026-12-09).
 - Distinct from Apple platform skills (apple-uikit, apple-swift) for native UIScene details.
 
 ## Related
 
 - [react-native-0.87.md](./react-native-0.87.md)
+- [react-native-0.89.md](./react-native-0.89.md)
 - [../workflow/upgrading.md](../workflow/upgrading.md)
 - [../workflow/metro.md](../workflow/metro.md)
 - [../components/inputaccessoryview.md](../components/inputaccessoryview.md)

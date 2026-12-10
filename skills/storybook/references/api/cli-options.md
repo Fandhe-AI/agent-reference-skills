@@ -263,5 +263,5 @@ storybook[@version] sandbox [framework-filter] [options]
 
 ## Related
 
-- [CSF](./csf.md)
+- [CSF](../writing-stories/csf.md)
 - [Frameworks](./new-frameworks.md)

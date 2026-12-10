@@ -9,15 +9,15 @@ Commands to create a new project, install packages, and validate package version
 ## Create a new project (SDK 58)
 
 ```sh
-npx create-expo-app@latest --template default@sdk-58
+npx create-expo-app@latest
 ```
 
-Source: `https://docs.expo.dev/more/create-expo/`. During the SDK 58 transition period, `create-expo-app@latest` without `--template` creates an SDK 57 project (use SDK 57 if you test with Expo Go on a physical device). Forms for other package managers: yarn `yarn create expo-app --template default@sdk-58`, pnpm `pnpm create expo-app --template default@sdk-58`, bun `bun create expo --template default@sdk-58`.
+Source: `https://docs.expo.dev/more/create-expo/`. `create-expo-app@latest` creates a project from the latest SDK template (SDK 58; npm `expo-template-default` `latest` = 58.0.38 on 2026-12-10). Forms for other package managers: yarn `yarn create expo-app`, pnpm `pnpm create expo-app`, bun `bun create expo`.
 
 ## Create with default options
 
 ```sh
-npx create-expo-app@latest --yes --template default@sdk-58
+npx create-expo-app@latest --yes
 ```
 
 `--yes` creates the project with the default options.
@@ -25,7 +25,7 @@ npx create-expo-app@latest --yes --template default@sdk-58
 ## Create without installing dependencies
 
 ```sh
-npx create-expo-app@latest --no-install --template default@sdk-58
+npx create-expo-app@latest --no-install
 ```
 
 Skips installing npm dependencies and CocoaPods.
@@ -33,7 +33,7 @@ Skips installing npm dependencies and CocoaPods.
 ## Create without generating AGENTS.md
 
 ```sh
-npx create-expo-app@latest --no-agents-md --template default@sdk-58
+npx create-expo-app@latest --no-agents-md
 ```
 
 By default, AGENTS.md is generated (and .claude/settings.json as well when Claude Code is detected).

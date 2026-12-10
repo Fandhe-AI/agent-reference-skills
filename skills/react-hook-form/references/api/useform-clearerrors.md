@@ -97,6 +97,12 @@ clearErrors("test.firstName") // for clear single input error
 - Why: `isValid` is derived from validation, not from whether the `errors` object was manually emptied. Calling `clearErrors` does not run validation or make an invalid form valid.
 - Fix: Fix the invalid values and call `trigger()` if you need to recompute validity immediately.
 
+### Changes since v7.90
+
+From the v7.93.0 release notes:
+
+- "Fix `clearErrors` retaining native validation messages (#14071)"
+
 ## Related
 
 - [useForm — trigger](./useform-trigger.md)

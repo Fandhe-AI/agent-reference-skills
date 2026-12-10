@@ -3,8 +3,8 @@
 | Name | Description | Path |
 |------|-------------|------|
 | addEdge | Adds an edge (or connection) to an existing array of edges, with… | [addEdge.md](./addEdge.md) |
-| applyEdgeChanges | Applies an array of edge changes to an existing edges array,… | [applyEdgeChanges.md](./applyEdgeChanges.md) |
-| applyNodeChanges | Applies an array of node changes to an existing nodes array,… | [applyNodeChanges.md](./applyNodeChanges.md) |
+| applyEdgeChanges | Removed in v13: use changes.applyTo(edges) on the EdgeChangeset. | [applyEdgeChanges.md](./applyEdgeChanges.md) |
+| applyNodeChanges | Removed in v13: use changes.applyTo(nodes) on the NodeChangeset. | [applyNodeChanges.md](./applyNodeChanges.md) |
 | getBezierPath | Generates an SVG path string and label/offset coordinates… | [getBezierPath.md](./getBezierPath.md) |
 | getConnectedEdges | Filters an edge array, returning only edges that connect to… | [getConnectedEdges.md](./getConnectedEdges.md) |
 | getIncomers | Returns all nodes that have an outgoing edge targeting the… | [getIncomers.md](./getIncomers.md) |

@@ -22,7 +22,7 @@ $ opencode pair
   █▀▀▀▀▀█ ...
 ```
 
-Opening a link in a browser signs it in with a session cookie and loads the web UI. Scanning the QR code from the OpenCode app, or pasting the link into its server address field, connects the app the same way. Sessions last 30 days; changing the server password signs every session out.
+Opening a link in a browser signs it in with a session cookie and loads the web UI. Scanning the QR code from the OpenCode app, or pasting the link into its server address field, connects the app the same way. Paired sessions stay signed in until you change the server password, which signs every session out (browser cookies expire after 400 days).
 
 #### Over SSH
 
@@ -68,6 +68,19 @@ The first time it turns remote access on, it asks before going ahead:
 ```
 
 Without an interactive terminal, the command fails unless you pass `--yes` to accept. Once accepted, later runs skip the prompt, even after remote access has been turned off with `opencode service set remote false`.
+
+Remote access uses the public relay at `opentunnel.xyz`. To use your own OpenTunnel server instead, set `OPENTUNNEL_API` to its URL. `pair --remote` creates the tunnel from your shell and the background server connects it, so both need the variable:
+
+```bash
+$ opencode service set env OPENTUNNEL_API https://tunnel.example.com
+$ OPENTUNNEL_API=https://tunnel.example.com opencode pair --remote
+```
+
+A device keeps one tunnel, on the relay that created it. To move to another relay, first delete that tunnel with the [OpenTunnel CLI](https://github.com/anomalyco/opentunnel), with `OPENTUNNEL_API` pointing at the old relay (unset for `opentunnel.xyz`), then turn remote access on again as above:
+
+```bash
+$ opentunnel delete --yes
+```
 
 ### Configure
 
@@ -134,8 +147,32 @@ Other HTTP clients use Basic auth. The username is always `opencode`, and only t
 $ curl -u opencode:a-long-secret http://127.0.0.1:4096/api/info
 ```
 
+`opencode service set password` only applies to the managed background service. `opencode serve` reads `OPENCODE_PASSWORD` and otherwise generates a new password on every start.
+
+### Docker
+
+Each release publishes an image to `ghcr.io/anomalyco/opencode`, tagged with its version. The image's entrypoint is `opencode`, which starts the TUI, so pass `serve`. Bind to `0.0.0.0`: the default `127.0.0.1` is only reachable inside the container.
+
+Adapted (not in the official docs): the published port is bound to the host's loopback address (`127.0.0.1:4096:4096`); the official example publishes `-p 4096:4096`, which exposes the server on every host interface. The unquoted `<version>` placeholder is replaced by a quoted `${OPENCODE_VERSION}` variable (set it to a published image tag first), because the shell would read `<version>` as a redirection.
+
+```bash
+$ docker run -d --name opencode -p 127.0.0.1:4096:4096 \
+    -e OPENCODE_PASSWORD="a-long-secret" \
+    -e ANTHROPIC_API_KEY \
+    -v opencode-data:/root/.local/share/opencode \
+    -v opencode-config:/root/.config/opencode \
+    -v "$PWD":/workspace -w /workspace \
+    "ghcr.io/anomalyco/opencode:${OPENCODE_VERSION}" serve --hostname 0.0.0.0 --port 4096
+```
+
+- Set `OPENCODE_PASSWORD` so the password stays the same across restarts.
+- Mount the data directory, `/root/.local/share/opencode`. It holds the database with your sessions, and they are lost with the container otherwise. Mount the config directory, `/root/.config/opencode`, to keep your global config.
+- Check readiness with `curl -u opencode:a-long-secret http://127.0.0.1:4096/api/info`.
+
 ## Notes
 
+- Source: https://opencode.ai/docs/cli/web/ (tag v2.5.1, commit d98c6c1, retrieved 2026-12-10)
+- Adapted from the official docs: the Docker example publishes the port on `127.0.0.1` only; use a reverse proxy or a different `-p` mapping if other hosts must reach it.
 - `pair --remote` and `--hostname 0.0.0.0` expose the server beyond localhost; use a strong password and only on hosts where that is intended.
 
 ## Related

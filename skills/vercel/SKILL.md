@@ -6,11 +6,11 @@ description: >
   @vercel/functions、Vercel Blob、Global Config（旧 Edge Config）、
   Marketplace Storage（Neon / Upstash / Supabase）、OIDC、
   デプロイメント（Git 連携 / rollback / rolling release）、環境変数、ドメイン、DNS、ログ、キャッシュ、CDN、
-  vercel billing / monitors / drains / ci / templates。
+  vercel billing / monitors / drains / ci / templates / board。
 user-invocable: false
 ---
 
-対象バージョン: vercel.com/docs Markdown twins (取得日 2026-11-14) / Vercel CLI 65.16.0 / @vercel/blob 2.9.0 / @vercel/global-config 1.5.1 / @vercel/functions 3.11.3
+対象バージョン: vercel.com/docs Markdown twins (取得日 2026-11-14、`references/cli/` は 2026-12-10 に再取得し 66.0.0〜68.9.0 のリリースノートを反映) / Vercel CLI 68.9.0 / @vercel/blob 2.9.0 / @vercel/global-config 1.5.1 / @vercel/functions 3.12.2
 
 ## ディレクトリ構成
 
@@ -32,6 +32,7 @@ skills/vercel/
       billing.md
       bisect.md
       blob.md
+      board.md
       budgets.md
       build.md
       buy.md
@@ -78,9 +79,12 @@ skills/vercel/
       metrics.md
       microfrontends.md
       monitors.md
+      networking.md
       oauth-apps.md
+      oidc-policies.md
       open.md
       organizations.md
+      page-integrity.md
       pricing.md
       project.md
       promote.md
@@ -244,7 +248,8 @@ skills/vercel/
 |--------|---------|------------|
 | CLI コマンドの使い方を知りたい（deploy, dev, env, rollback など） | cli | [references/cli/README.md](references/cli/README.md) |
 | CLI のグローバルオプション（--token, --scope, --debug）を確認したい | cli | [references/cli/README.md](references/cli/README.md) |
-| 請求・予算・請求書（billing / budgets / usage / contract）、モニター・ドレイン・CI・テンプレート・Schedules の CLI を知りたい | cli | [references/cli/README.md](references/cli/README.md) |
+| board・networking（PrivateLink）・page-integrity・oidc-policies・ai-gateway・security scans の CLI、66〜68 のリリースノート由来の変更（`--confirm-name`、ネイティブバイナリ化）を知りたい | cli | [references/cli/README.md](references/cli/README.md) |
+| 請求・予算・請求書（billing / budgets / usage。contract は 66.6.0 で削除済み）、モニター・ドレイン・CI・テンプレート・Schedules の CLI を知りたい | cli | [references/cli/README.md](references/cli/README.md) |
 | Blob の TTL（ttlDays / setTtl）を知りたい | storage/vercel-blob | [references/storage/vercel-blob/README.md](references/storage/vercel-blob/README.md) |
 | vercel.json / vercel.ts の設定項目を確認したい | configuration | [references/configuration/README.md](references/configuration/README.md) |
 | Build Output API の仕様を確認したい | configuration | [references/configuration/README.md](references/configuration/README.md) |

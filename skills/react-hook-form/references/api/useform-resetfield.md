@@ -81,6 +81,11 @@ From the v7.91.0 release notes:
 
 - "Fix dirty state tracking and `resetField()` with falsy values (#13868, #13900)"
 
+From the v7.93.0 release notes:
+
+- "Fix `reset` and `resetField` retaining native validation messages (#14067)"
+- "Fix `resetField` not discarding pending asynchronous validation results (#14091)"
+
 ## Related
 
 - [useForm — reset](./useform-reset.md)

@@ -38,6 +38,18 @@ OpenCode adds `$schema` when it creates or migrates this file. Valid edits reloa
 
 Unknown settings are ignored. Keep `$schema` so your editor flags invalid values.
 
+#### Legacy `tui.json`
+
+V1 kept terminal client settings in `tui.json`. V2 reads it once, as a migration source, and never layers it under
+`cli.json`:
+
+- When `cli.json` is missing, the CLI creates it from the supported settings in the global `tui.json` next to it and
+  from the saved preferences in `kv.json` in the state directory.
+- Once `cli.json` exists, `tui.json` is ignored. Later edits to it have no effect, and you can keep or delete it.
+- Deleting `cli.json` runs the migration again on the next start.
+- The legacy files are never changed or deleted.
+- Only the global `tui.json` is read. Project-local `tui.json` files and `tui.jsonc` are not migrated.
+
 ### Inline config
 
 Set `OPENCODE_CLI_CONFIG_CONTENT` to apply CLI settings from inline JSON:
@@ -82,7 +94,8 @@ Configure mouse capture, scrolling, editor context, pastes, and prompt image pre
   "prompt": {
     "editor": true,
     "paste": "compact",
-    "image_preview": false
+    "image_preview": false,
+    "hints": true
   }
 }
 ```
@@ -304,6 +317,7 @@ Only use feature IDs currently listed by the TUI's **Experiments** dialog. Unkno
 | `prompt.editor`            | boolean                         | Includes the active editor file or selection as prompt context.             |
 | `prompt.paste`             | `compact` or `full`             | Shows large pastes as compact placeholders or as full text.                  |
 | `prompt.image_preview`     | boolean                         | Shows image attachment previews above the prompt input.                     |
+| `prompt.hints`             | boolean                         | Shows the agent and command shortcut hints under the prompt input.          |
 
 ### Sessions
 
@@ -402,6 +416,7 @@ Only use feature IDs currently listed by the TUI's **Experiments** dialog. Unkno
 
 ## Notes
 
+- Source: https://opencode.ai/docs/cli/config/ (tag v2.5.1, commit d98c6c1, retrieved 2026-12-10)
 - `cli.json` applies to terminal clients only; server and project settings live in `opencode.json(c)`.
 - `session.permissions: "autoaccept"` accepts every permission request automatically; use only in disposable environments.
 

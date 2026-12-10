@@ -114,9 +114,18 @@ opencode plugin add 'github:acme/plugins#main::path:packages/opencode-plugin'
 
 Branches, tags, complete commit hashes, and npm's `::path:` repository-subdirectory selectors are supported. Configure local paths directly; tarball and npm alias targets are not accepted by `plugin add`.
 
+A package updates itself when it names what to follow: `name@latest`, a version range such as `name@^1.2.0`,
+`name@~1.2.0`, `name@1.x` or `name@>=1.2.0 <2`, a Git branch such as `github:acme/plugin#main`, or a Git `semver:` range.
+OpenCode checks it on startup and every 24 hours, installs a newer version, and reloads it. A range only moves to versions
+inside it. If the new version fails to load, the previous one keeps running and stays installed.
+
+A bare name (`name`) or repository (`github:acme/plugin`) stays on the version it installed. So do other npm tags such as
+`name@next` and Git tags. `plugin check` still reports their updates and `plugin update` installs them. Exact versions and
+commit hashes are pinned.
+
 ### Reload
 
-Changes under watched config directories reload automatically. Server startup loads cached package plugins immediately, installs missing packages in the background, and checks unpinned npm and Git plugins for updates without changing the installed package. Exact npm versions and full Git commit hashes stay pinned. Changes to unwatched local dependencies may still require restarting OpenCode.
+Changes under watched config directories reload automatically. Server startup loads cached package plugins immediately, installs missing packages in the background, and checks unpinned npm and Git plugins for updates. Exact npm versions and full Git commit hashes stay pinned. Changes to unwatched local dependencies may still require restarting OpenCode.
 
 ```sh
 touch .opencode/plugins/concise/index.ts
@@ -150,6 +159,7 @@ TUI-only plugins are configured separately and remain active when connected to a
 
 ## Notes
 
+- Source: https://opencode.ai/docs/plugins/ (tag v2.5.1, commit d98c6c1, retrieved 2026-12-10)
 - Plugin development (tools, hooks, integrations, commands, agents, and the plugin API) is out of scope for this skill; see the official guide at https://opencode.ai/docs/build/plugins/.
 - Plugins run with your user privileges; install only packages and Git sources you trust.
 - OpenCode plugins are distinct from Claude Code plugins (anthropic-claude-code-extend).

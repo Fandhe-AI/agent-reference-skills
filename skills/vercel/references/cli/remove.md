@@ -10,6 +10,7 @@ vercel remove [deployment-url-1 deployment-url-2]
 vercel remove [project-name]
 vercel remove my-project --safe
 vercel remove my-deployment.com --yes
+vercel remove example-app-6vd6bhoqt.vercel.app --yes
 ```
 
 ## Options / Props
@@ -25,7 +26,7 @@ vercel remove my-deployment.com --yes
 - The official page also says that using the project name removes the entire Vercel Project from the current scope unless `--safe` is used (its usage caption: "remove a Vercel Project and all of its deployments")
 - With `--safe` and a project name, only removes deployments without active domains
 - Deployments can also be removed from the Vercel Dashboard
-- Source: https://vercel.com/docs/cli/remove (fetched 2026-11-14)
+- Source: https://vercel.com/docs/cli/remove (fetched 2026-12-10)
 
 ## Related
 

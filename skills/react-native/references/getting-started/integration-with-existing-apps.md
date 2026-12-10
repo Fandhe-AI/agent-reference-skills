@@ -1,5 +1,5 @@
 ---
-source: https://reactnative.dev/docs/0.88/integration-with-existing-apps
+source: https://reactnative.dev/docs/0.89/integration-with-existing-apps
 ---
 
 # Integration with Existing Apps
@@ -32,7 +32,7 @@ Create a new folder for the integrated project, then **move your existing Androi
 In the root directory, copy the template `package.json` (the template branch matches the docs version):
 
 ```shell
-curl -O https://raw.githubusercontent.com/react-native-community/template/refs/heads/0.88-stable/template/package.json
+curl -O https://raw.githubusercontent.com/react-native-community/template/refs/heads/0.89-stable/template/package.json
 ```
 
 Then:
@@ -425,11 +425,11 @@ brew install cocoapods
 Two files are needed: a **Gemfile** (Ruby dependencies) and a **Podfile**. From the project root download the Gemfile; from the `ios` folder download the Podfile (template branch matches the docs version):
 
 ```shell
-curl -O https://raw.githubusercontent.com/react-native-community/template/refs/heads/0.88-stable/template/Gemfile
+curl -O https://raw.githubusercontent.com/react-native-community/template/refs/heads/0.89-stable/template/Gemfile
 ```
 
 ```shell
-curl -O https://raw.githubusercontent.com/react-native-community/template/refs/heads/0.88-stable/template/ios/Podfile
+curl -O https://raw.githubusercontent.com/react-native-community/template/refs/heads/0.89-stable/template/ios/Podfile
 ```
 
 If you created your project with Xcode 16, update the Gemfile:
@@ -934,15 +934,15 @@ Modify `SceneDelegate.swift` to pass initial properties when starting React Nati
 
 ## Notes
 
-- The official 0.88 docs still import from `react-native/Libraries/NewAppScreen`, but that path is not shipped in react-native 0.87.0 or 0.88.1 (moved to the separate `@react-native/new-app-screen` package); the App.tsx snippet here avoids it.
+- The official 0.89 docs still import from `react-native/Libraries/NewAppScreen`, but that path is not shipped in react-native 0.87.0, 0.88.1 or 0.89.0 (moved to the separate `@react-native/new-app-screen` package); the App.tsx snippet here avoids it.
 - Adapted (not in the official docs): (1) the Java `MainApplication` diff gained the missing semicolon on `import com.facebook.react.soloader.OpenSourceMergedSoMapping;`; (2) the Objective-C call is `presentViewController:animated:completion:` with `completion:nil` added (the official text omits `completion:`); (3) the Swift initial-props example gained the missing comma after `withModuleName: "HelloWorld"`; (4) the release-build script passes each path as a separately quoted argument, `/bin/sh "$WITH_ENVIRONMENT" "$REACT_NATIVE_XCODE"`, so paths containing spaces work; the official script uses `/bin/sh -c "$WITH_ENVIRONMENT $REACT_NATIVE_XCODE"`.
-- Corrected (differs from the official docs): the official top-level build.gradle diff shows AGP 7.3.1 as unchanged context; it is aligned with the React Native Community Template (`classpath("com.android.tools.build:gradle")` with no version number, from the template's `0.88-stable` android/build.gradle) because 7.3.1 does not support compileSdk 35.
+- Corrected (differs from the official docs): the official top-level build.gradle diff shows AGP 7.3.1 as unchanged context; it is aligned with the React Native Community Template (`classpath("com.android.tools.build:gradle")` with no version number, from the template's `0.89-stable` android/build.gradle) because 7.3.1 does not support compileSdk 35.
 - Corrected (differs from the official docs): the official Java snippet passes `OpenSourceMergedSoMapping` directly; because it is a Kotlin `object`, Java must use `OpenSourceMergedSoMapping.INSTANCE`.
-- Adapted (not in the official docs): the official docs compute the template branch at render time (getTemplateBranchNameForCurrentVersion()); it is written out as `0.88-stable` for this version in the curl commands.
+- Adapted (not in the official docs): the official docs compute the template branch at render time (getTemplateBranchNameForCurrentVersion()); it is written out as `0.89-stable` for this version in the curl commands.
 - Requirements: React Native can be added as a single view or user flow to an existing app; the template `package.json` / `Gemfile` / `Podfile` are fetched from the React Native Community Template branch matching the docs version.
 - The userID / token above are placeholders from the docs; never ship real secrets in initial properties.
-- 0.88: the iOS SceneDelegate lifecycle is supported (additive; the `AppDelegate` path stays compatible). Starting with the iOS 27 SDK, Apple requires the UIScene lifecycle (UIKit apps built with Xcode 27 fail to launch). Section 6 and the "SceneDelegate bootstrap" example come from the 0.88 docs; single scene only (keep `UIApplicationSupportsMultipleScenes` set to `false`).
-- Source: https://reactnative.dev/docs/0.88/integration-with-existing-apps and https://reactnative.dev/blog/2026/10/19/react-native-0.88 (pinned to react-native-website commit a459a29, retrieved 2026-11-14).
+- 0.88: the iOS SceneDelegate lifecycle is supported (additive; the `AppDelegate` path stays compatible). Starting with the iOS 27 SDK, Apple requires the UIScene lifecycle (UIKit apps built with Xcode 27 fail to launch). Section 6 and the "SceneDelegate bootstrap" example come from the 0.88 docs (unchanged in 0.89); single scene only (keep `UIApplicationSupportsMultipleScenes` set to `false`).
+- Source: https://reactnative.dev/docs/0.89/integration-with-existing-apps and https://reactnative.dev/blog/2026/10/19/react-native-0.88 (pinned to react-native-website commit e679844, retrieved 2026-12-10).
 - Distance: the Android side (Activity, Gradle, manifests) is native Android development, see android-architecture and android-build-gradle; the iOS side (UIViewController, SceneDelegate, CocoaPods, Xcode build phases) is native iOS development, see apple-uikit, apple-swift, and apple-distribution. The React Native specifics (RNGP, `RCTReactNativeFactory`, `ReactActivity`) belong to this skill.
 
 ## Related

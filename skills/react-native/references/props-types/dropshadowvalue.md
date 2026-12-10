@@ -1,5 +1,5 @@
 ---
-source: https://reactnative.dev/docs/0.88/dropshadowvalue
+source: https://reactnative.dev/docs/0.89/dropshadowvalue
 ---
 
 # DropShadowValue Object Type

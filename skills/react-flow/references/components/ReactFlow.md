@@ -59,11 +59,10 @@ export default function Flow() {
 | `width` | `number` | — | Sets fixed flow width |
 | `height` | `number` | — | Sets fixed flow height |
 | `nodeOrigin` | `NodeOrigin` | `[0, 0]` | Node placement origin point |
-| `paneClickDistance` | `number` | `0` | Mouse movement threshold triggering click |
-| `nodeClickDistance` | `number` | `0` | Node click distance threshold |
+| `paneDragThreshold` | `number` | `1` | Pixels the pointer must move before the pane starts panning or selecting; shorter movement counts as a click (`onPaneClick`). Replaces `paneClickDistance` |
 | `nodeDragThreshold` | `number` | `1` | Pixels required before drag triggers |
 | `connectionDragThreshold` | `number` | `1` | Pixels before connection line appears |
-| `colorMode` | `ColorMode` | `'light'` | Controls styling color scheme |
+| `forceColorMode` | `ColorMode` | — | Forces a color scheme on the flow container; by default the mode is detected from the site (`data-theme` or a `dark` / `light` class higher in the DOM). Replaces `colorMode` |
 | `debug` | `boolean` | `false` | Logs debug info to console |
 | `ariaLabelConfig` | `Partial<AriaLabelConfig>` | — | Customizable accessibility labels |
 | `proOptions` | `ProOptions` | — | Pro subscription options |
@@ -77,7 +76,7 @@ export default function Flow() {
 | `viewport` | `Viewport` | — | Controlled viewport state |
 | `onViewportChange` | `(viewport: Viewport) => void` | — | Handler for viewport updates |
 | `fitView` | `boolean` | — | Auto-fit all nodes initially |
-| `fitViewOptions` | `FitViewOptionsBase` | — | Customize initial fit behavior |
+| `fitViewOptions` | `FitViewOptionsBase` | `{ padding: '5%' }` | Customize initial fit behavior |
 | `minZoom` | `number` | `0.5` | Minimum zoom level |
 | `maxZoom` | `number` | `2` | Maximum zoom level |
 | `snapToGrid` | `boolean` | — | Enable grid snapping |
@@ -92,7 +91,7 @@ export default function Flow() {
 
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
-| `elevateEdgesOnSelect` | `boolean` | `false` | Raise z-index of selected edges |
+| `elevateEdgesOnSelect` | `boolean` | `true` | Raise z-index of selected edges |
 | `defaultMarkerColor` | `string \| null` | `'#b1b1b7'` | Edge marker color |
 | `defaultEdgeOptions` | `DefaultEdgeOptions` | — | Default settings for new edges |
 | `reconnectRadius` | `number` | `10` | Connection trigger radius |
@@ -178,7 +177,7 @@ export default function Flow() {
 | `onNodeMouseLeave` | `NodeMouseHandler` | Mouse leave handler |
 | `onNodeContextMenu` | `NodeMouseHandler` | Right-click handler |
 | `onNodesDelete` | `OnNodesDelete` | Node deletion handler |
-| `onNodesChange` | `OnNodesChange` | Controlled flow update handler |
+| `onNodesChange` | `OnNodesChange` | Controlled flow update handler; receives a `NodeChangeset` (v13) |
 
 ### Edge Event Handlers
 
@@ -192,9 +191,9 @@ export default function Flow() {
 | `onEdgeContextMenu` | `EdgeMouseHandler` | Right-click handler |
 | `onReconnect` | `OnReconnect` | Edge reconnection handler |
 | `onReconnectStart` | `(event: MouseEvent, edge: Edge, type: string) => void` | Reconnection start handler |
-| `onReconnectEnd` | `(event: MouseEvent, edge: Edge, type: string, state: ReconnectState) => void` | Reconnection end handler |
+| `onReconnectEnd` | `(event: MouseEvent \| TouchEvent, edge: Edge, handleType: HandleType, connectionState: FinalConnectionState) => void` | Reconnection end handler; `connectionState.to` is in flow coordinates (v13) |
 | `onEdgesDelete` | `OnEdgesDelete` | Edge deletion handler |
-| `onEdgesChange` | `OnEdgesChange` | Controlled flow update handler |
+| `onEdgesChange` | `OnEdgesChange` | Controlled flow update handler; receives an `EdgeChangeset` (v13) |
 
 ### Connection Event Handlers
 
@@ -241,6 +240,12 @@ export default function Flow() {
 - The `<ReactFlow />` container must have an explicit width and height (e.g. via CSS or inline styles).
 - Props are exported as the `ReactFlowProps` type for TypeScript users.
 - Since @xyflow/react 12.12.1 ([xyflow/xyflow#6068](https://github.com/xyflow/xyflow/pull/6068)): clicking the pane cancels a pending click connection and calls `onClickConnectEnd`. Source: https://github.com/xyflow/xyflow/blob/%40xyflow/react%4012.12.1/packages/react/CHANGELOG.md (fetched 2026-11-14)
+- Migration (v12 → v13): `paneClickDistance` is replaced by `paneDragThreshold` (default `1`; unlike the old prop the pane only starts panning or selecting after the pointer moved further than the threshold, and it works with every enabled mouse button). Source: https://reactflow.dev/learn/troubleshooting/migrate-to-v13 (fetched 2026-12-10), https://github.com/xyflow/xyflow/blob/%40xyflow/react%4013.0.3/packages/react/CHANGELOG.md (fetched 2026-12-10)
+- Migration (v12 → v13): `nodeClickDistance` is removed. A node click fires unless a drag actually moved the node (or the pointer was released outside it); use `nodeDragThreshold` (and `snapGrid`) instead. If only `nodeClickDistance` was set, use its value for `nodeDragThreshold`. Source: https://reactflow.dev/learn/troubleshooting/migrate-to-v13 (fetched 2026-12-10), https://github.com/xyflow/xyflow/blob/%40xyflow/react%4013.0.3/packages/react/CHANGELOG.md (fetched 2026-12-10)
+- Migration (v12 → v13): the `colorMode` prop is removed. The color mode is detected automatically from `data-theme` or a `dark` / `light` class name higher in the DOM tree; pass `forceColorMode` to override it. Source: https://reactflow.dev/learn/troubleshooting/migrate-to-v13 (fetched 2026-12-10), https://github.com/xyflow/xyflow/blob/%40xyflow/react%4013.0.3/packages/react/CHANGELOG.md (fetched 2026-12-10)
+- Migration (v12 → v13): `elevateEdgesOnSelect` now defaults to `true`, and the default `fitView` / `fitBounds` padding is `5%`. Numbers passed to `fitViewOptions.padding` are pixels (they were relative units before). Source: https://reactflow.dev/learn/troubleshooting/migrate-to-v13 (fetched 2026-12-10), https://github.com/xyflow/xyflow/blob/%40xyflow/react%4013.0.3/packages/react/CHANGELOG.md (fetched 2026-12-10)
+- Migration (v12 → v13): `onNodesChange` / `onEdgesChange` receive a `NodeChangeset` / `EdgeChangeset` (call `changes.applyTo(nodes)`); `onConnectEnd` / `onReconnectEnd` report `to` in flow coordinates; `applyNodeChanges` / `applyEdgeChanges` are no longer exported. Source: https://reactflow.dev/learn/troubleshooting/migrate-to-v13 (fetched 2026-12-10)
+- v13 styles: `@xyflow/react/style.css` is the short import (the old `@xyflow/react/dist/style.css` still works) and all shipped CSS lives in `@layer xyflow`. Source: https://reactflow.dev/learn/troubleshooting/migrate-to-v13 (fetched 2026-12-10), https://reactflow.dev/api-reference/react-flow (fetched 2026-12-10)
 
 ## 関連
 

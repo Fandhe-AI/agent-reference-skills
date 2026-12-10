@@ -21,6 +21,20 @@ Explain how authentication works in this project
 
 Press **Shift+Enter**, **Ctrl+Enter**, **Alt+Enter**, or **Ctrl+J** for a new line. While OpenCode is working, **Enter** steers the active session; press **Ctrl+X**, then **Enter** to queue the prompt for later.
 
+### Projects and directories
+
+The directory you start OpenCode in is where it searches files and runs shell commands. Directories in the same Git
+repository, including its worktrees, belong to one project. A directory without version control is its own project.
+
+Pass a directory to start in another project:
+
+```bash
+opencode ~/code/another-project
+```
+
+Press **Ctrl+O** to open recent sessions and projects. Press **Right** on a project to list its worktrees, and
+**Ctrl+N** there to create a new one.
+
 ### Context
 
 Type `@` to search for a file, then select it to attach that file to the prompt. Keep typing after `@` to narrow the results.
@@ -73,7 +87,9 @@ Press **Ctrl+X**, then **A** to choose an agent, or run `/agents`. Press **Shift
 
 ### Sessions
 
-Press **Ctrl+X**, then **N** to start a new session. Press **Ctrl+X**, then **L** or run `/sessions` to return to an existing session; **Ctrl+O** opens recent sessions and projects together.
+Each session is a separate conversation with its own history and directory. Run `/new` or press **Ctrl+X**, then **N** to start one for a separate task; earlier sessions stay available. New sessions start in the directory you launched OpenCode in, or in the current session's directory with [`session.new_location`](https://opencode.ai/docs/cli/config/#sessions) set to `inherit`.
+
+Press **Ctrl+X**, then **L** or run `/sessions` to return to an existing session. In that list, **Ctrl+A** switches between sessions in the current directory and sessions in all projects. **Ctrl+O** opens recent sessions and projects together.
 
 Tabs are enabled by default. Use **Ctrl+Tab** and **Ctrl+Shift+Tab** to move between them, **Ctrl+X** then **W** to close one, and **Ctrl+Shift+T** to reopen the last closed tab.
 
@@ -96,6 +112,7 @@ The leader key is **Ctrl+X** by default. See [Keybinds](https://opencode.ai/docs
 
 ## Notes
 
+- Source: https://opencode.ai/docs/cli/tui/ (tag v2.5.1, commit d98c6c1, retrieved 2026-12-10)
 - OpenCode slash commands and shortcuts are distinct from Claude Code slash commands and keybindings (anthropic-claude-code).
 
 ## Related

@@ -8,7 +8,7 @@ Learn how to use basic debugging techniques to fix an update issue.
 
 ## Signature / Usage
 
-Verify which updates run on which builds, starting at the Expo website Deployments page (a _deployment_ is a group of builds and their corresponding updates). If you do not use Expo Build, the Deployments page is empty; see "Configuration without Expo Build" below.
+Verify which updates run on which builds, starting at the **Over-the-air updates** section in the Expo dashboard project sidebar, which has four pages: **Channels** (each channel, its status, and the branch it is linked to), **Update groups** (each published update with its channel, runtime version, and platforms), **Branches** (each branch and its latest update), and **Runtimes** (each runtime version; its page has a **Native deployments** table). A _deployment_ is a group of builds that have the same runtime version and channel, plus the branch and updates those builds receive; a build's page on the **Builds** page shows its runtime version and channel in the **Deployment** field. If you do not use Expo Build, your channels do not show any builds; see "Configuration without Expo Build" below.
 
 Adapted (not in the official docs): adds `--environment`, which the EAS CLI reference marks as required for Expo SDK 55 or greater.
 
@@ -22,12 +22,12 @@ After publishing, the output displays the branch and the runtime version.
 
 | Problem | Fix |
 | --- | --- |
-| Unexpected channel | The build was built with the wrong channel; configure the channel and rebuild |
-| Unexpected runtime version | Configure the runtime version and rebuild |
-| Unexpected branch | Map the channel to the correct branch |
-| Missing updates | Publish an update to the branch; if already published, check the Updates page for a runtime version matching the build |
-| Missing branch | Channel is correct but not linked; map it to the branch |
-| Missing deployment | Build is not configured for Expo Update; configure channel and runtime version, verify general configuration, and rebuild |
+| Unexpected channel | The **Deployment** field on the build's page shows an unexpected channel: the build was built with the wrong channel; configure the channel and rebuild |
+| Unexpected runtime version | The build's **Deployment** field shows an unexpected runtime version (its Runtimes page shows the deployment but no updates); configure the runtime version and rebuild |
+| Unexpected branch | The channel page's **Channel–branch mapping** section shows an unexpected branch; map the channel to the correct branch |
+| Missing updates | The **Channel–branch mapping** section shows **No updates yet** (builds use their embedded code and assets): publish an update to the branch; if already published, check the **Update groups** page for a runtime version matching the build |
+| Missing branch | The **Channel–branch mapping** section shows **No branches are mapped to this channel**: map the channel to the correct branch |
+| Missing deployment | The channel is not in the **Native deployments** table on the page of your runtime version: the build is not configured for Expo Update; configure channel and runtime version, verify general configuration, and rebuild |
 
 #### Automatic roll back when an update crashes
 
@@ -183,7 +183,7 @@ This creates "update 3" (a re-publish of update 1) as the most recent update on 
 
 ## Notes
 
-- Source: https://docs.expo.dev/eas-update/debug/ (docs/pages/eas-update/debug.mdx at tag expo@58.0.25).
+- Source: https://docs.expo.dev/eas-update/debug/ (docs/pages/eas-update/debug.mdx at main commit baaa7e6 (retrieved 2026-12-10)).
 
 ## Related
 

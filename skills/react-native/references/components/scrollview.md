@@ -1,5 +1,5 @@
 ---
-source: https://reactnative.dev/docs/0.88/scrollview
+source: https://reactnative.dev/docs/0.89/scrollview
 ---
 
 # ScrollView
@@ -62,9 +62,9 @@ Inherits [View Props](./view.md#options--props).
 | bouncesZoom | bool | `true` | iOS | When `true`, gestures can drive zoom past min/max and the zoom animates to the limit at gesture end; otherwise zoom does not exceed the limits. |
 | canCancelContentTouches | bool | `true` | iOS | When `false`, once tracking starts, won't try to drag if the touch moves. |
 | centerContent | bool | `false` | iOS | Automatically centers the content when it is smaller than the scroll view bounds. |
-| contentContainerStyle | View Style | | | Styles applied to the scroll view content container which wraps all child views. |
+| contentContainerStyle | View Style | | | Styles applied to the content container which wraps all child views. See the Notes for the interaction with `contentInsetAdjustmentBehavior` on iOS. |
 | contentInset | object: `{top, left, bottom, right}` | `{top: 0, left: 0, bottom: 0, right: 0}` | iOS | Amount by which the content is inset from the edges of the scroll view. |
-| contentInsetAdjustmentBehavior | enum(`'automatic'`, `'scrollableAxes'`, `'never'`, `'always'`) | `'never'` | iOS | How the safe area insets modify the content area (iOS 11 and later). |
+| contentInsetAdjustmentBehavior | enum(`'automatic'`, `'scrollableAxes'`, `'never'`, `'always'`) | `'never'` | iOS | How the safe area insets modify the content area. Along the scrollable axis, the insets become content insets, so content scrolls under the system UI such as the status bar or home indicator. Across the scrollable axis, every value except `'never'` pads the content container by the insets, so content is laid out clear of the system UI, such as the rail on iPhone Duo or the camera cutout in landscape; the container's background and the scroll indicator still extend to the screen edge. On every edge, padding from `contentContainerStyle` counts toward the inset, so content sits at the larger of the two. |
 | contentOffset | Point | `{x: 0, y: 0}` | | Manually set the starting scroll offset. |
 | decelerationRate | enum(`'fast'`, `'normal'`), number | `'normal'` | | How quickly the scroll view decelerates after the user lifts their finger. `'normal'` 0.998 on iOS, 0.985 on Android; `'fast'` 0.99 on iOS, 0.9 on Android. |
 | directionalLockEnabled | bool | `false` | iOS | Try to lock to only vertical or horizontal scrolling while dragging. |
@@ -157,6 +157,8 @@ scrollToEnd(options?: {animated?: boolean});
 - `removeClippedSubviews`: using this property may lead to bugs (missing content) in some circumstances - use at your own risk.
 - `maintainVisibleContentPosition` caveats: reordering elements with this enabled will probably cause jumpiness (don't re-order the content of ScrollViews or Lists that use it); it uses `contentOffset` and `frame.origin` in native code, so occlusion and transforms are not taken into account.
 - This is the React Native core `ScrollView` (imported from `react-native`, rendered as a native view). It is distinct from same-named parts in apple-swiftui / apple-uikit, android-compose-components / android-compose-ui, windows-winui-controls, and the web UI libraries ark-ui / chakra-ui / fandhe-frontend.
+- 0.89 (iOS, `contentInsetAdjustmentBehavior` set): `contentContainerStyle` padding behaves as a minimum at safe area edges. Pixel values: if a safe area inset applies on an edge, the greater of the `padding` or the inset is used; an edge without an inset, such as the top of a scroll view below a header, keeps its full `padding`. Percentage values: across the scrollable axis the `padding` is used directly in place of the safe area inset; along it the safe area inset still applies and the `padding` adds to it.
+- 0.89: the release blog lists this as a breaking change for `ScrollView` and `FlatList` with `contentInsetAdjustmentBehavior="automatic"` (check list spacing at safe area edges after upgrading); it also lets apps drop the nested `SafeAreaView` on most lists and handles horizontal safe areas such as the iPhone Duo rail ([0.89 release blog](https://reactnative.dev/blog/2026/12/09/react-native-0.89)). `ScrollView` `unstable_getScrollParent` is removed.
 
 ## Related
 

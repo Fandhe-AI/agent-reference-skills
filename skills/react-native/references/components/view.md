@@ -1,5 +1,5 @@
 ---
-source: https://reactnative.dev/docs/0.88/view
+source: https://reactnative.dev/docs/0.89/view
 ---
 
 # View
@@ -75,7 +75,7 @@ For `View` responder props (e.g., `onResponderMove`), the synthetic touch event 
 | nextFocusLeft | number | | Android | Next view to receive focus when the user navigates left. |
 | nextFocusRight | number | | Android | Next view to receive focus when the user navigates right. |
 | nextFocusUp | number | | Android | Next view to receive focus when the user navigates up. |
-| onAccessibilityAction | function | | | Invoked when the user performs the accessibility actions. The only argument is an event containing the name of the action. |
+| onAccessibilityAction | function | | | Invoked when the user performs an accessibility action. The event includes the action name. For the Android `setProgress` action, it may also include the requested numeric value. |
 | onAccessibilityEscape | function | | iOS | When `accessible` is `true`, invoked when the user performs the escape gesture. |
 | onAccessibilityTap | function | | iOS | When `accessible` is true, invoked when the user performs the accessibility tap gesture. |
 | onLayout | `({nativeEvent: LayoutEvent}) => void` | | | Invoked on mount and on layout changes. Fired once the layout has been calculated, but the new layout may not yet be reflected on screen (especially if a layout animation is in progress). |
@@ -107,6 +107,8 @@ For `View` responder props (e.g., `onResponderMove`), the synthetic touch event 
 - `experimental_accessibilityOrder` is experimental: "Experimental APIs may contain bugs and are likely to change in a future version of React Native. Don't use them in production."
 - The official 0.88 type table lists `onResponderTerminationRequest` as `=> void`, but its description and the Gesture Responder System page (`evt => true`) show it returns a boolean; the boolean form is used here.
 - This is the React Native core `View` (imported from `react-native`, rendered as a native view). It is distinct from same-named parts in apple-swiftui / apple-uikit (`UIView`), android-compose-components / android-compose-ui, windows-winui-controls, and the web UI libraries ark-ui / chakra-ui / fandhe-frontend.
+- 0.89: `onAccessibilityAction` receives an event that includes the action name (`event.nativeEvent.actionName`); for the Android `setProgress` action it may also include the requested numeric value (`event.nativeEvent.value`).
+- 0.89: `experimental_onSafeAreaInsetsChange` is a built-in, low-level callback for system safe area insets (`(event: SafeAreaInsetsChangeEvent) => unknown`, per react-native 0.89.0 `ViewPropTypes.d.ts`); it is not in the 0.89 docs page. The deprecated `hasTVPreferredFocus` prop is removed ([0.89 release blog](https://reactnative.dev/blog/2026/12/09/react-native-0.89)).
 
 ## Related
 

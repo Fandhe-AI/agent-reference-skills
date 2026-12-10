@@ -33,3 +33,4 @@ await db.$cache.invalidate({ tables: users });
 - Mutations (`insert`/`update`/`delete`) still trigger the cache's `onMutate` handler to invalidate matching cached queries even when `global: false`.
 - Not supported: raw ``db.execute(sql`...`)`` queries, queries inside `db.transaction(...)`, relational queries (`db.query.*`), AWS Data API drivers, and views.
 - Upstash Redis itself (its own SDK, commands, pricing) is covered by the separate `upstash` skill; this page only covers the `upstashCache()` adapter Drizzle plugs into it.
+- Migration (rc.5 → rc.6): query caching (`drizzle-orm/cache/upstash`, the `cache` constructor option, `db.$cache`, `.$withCache()`) was removed in `drizzle-orm@1.0.0-rc.6`, so this sample only works on rc.5 and earlier; see `references/advanced/cache.md` (Source: https://orm.drizzle.team/docs/latest-releases/drizzle-orm-v1rc6, retrieved 2026-12-10).

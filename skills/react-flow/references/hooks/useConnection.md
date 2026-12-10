@@ -44,8 +44,8 @@ export default function CustomHandle() {
 - 接続インタラクションが非アクティブな場合、`null` 参照ではなく各プロパティが `null` になる
 - ハンドルのカラー変化などの条件付き UI に利用するのが典型的なユースケース
 - `connectionSelector` を活用することで不要な再レンダリングを防ぎパフォーマンスを向上できる
+- 13.0.0: with a selector, the component no longer re-renders on every pointer move. Source: https://github.com/xyflow/xyflow/blob/%40xyflow/react%4013.0.3/packages/react/CHANGELOG.md (fetched 2026-12-10)
 
 ## 関連
 
-- [useHandleConnections.md](./useHandleConnections.md)
 - [useNodeConnections.md](./useNodeConnections.md)

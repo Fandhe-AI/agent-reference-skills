@@ -62,11 +62,12 @@ Use `{env:NAME}` for environment substitution. Shell expressions such as `$NAME`
 | `disabled` | No | Prevents connection when `true`. Defaults to `false`. |
 | `codemode` | No | Set to `false` to expose tools directly instead of through Code Mode. Defaults to `true`. |
 | `timeout` | No | Per-server timeout overrides. |
-| `protocol` | No | `legacy` (default), `auto`, or `2026-07-28`. See Protocol version. |
+| `protocol` | No | `auto` (default), `legacy`, or `2026-07-28`. See Protocol version. |
 | `pool` | No | Share one connection across directories. Defaults to `false`. See Shared connections. |
 
 ## Notes
 
+- Source: https://opencode.ai/docs/mcp-servers/#local (tag v2.5.1, commit d98c6c1, retrieved 2026-12-10)
 - Local servers run arbitrary commands with your user's authority; add only servers you trust.
 - Protocol spec is `mcp-spec`; Claude Code and Codex MCP setup are in other skills.
 

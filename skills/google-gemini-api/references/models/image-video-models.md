@@ -11,6 +11,7 @@ Aggregated model cards for image generation (Nano Banana family, Imagen 4) and v
 The cards contain no code; model codes as listed on the pages:
 
 ```text
+gemini-nano-banana-3
 gemini-nano-banana-2.1
 gemini-3.1-flash-image
 gemini-3.1-flash-lite-image
@@ -29,13 +30,14 @@ Image models (Nano Banana):
 
 | Model code | Name | Inputs / Output | Input / output token limit | Status | Latest update |
 | --- | --- | --- | --- | --- | --- |
+| `gemini-nano-banana-3` | Nano Banana 3 | Text, Image, Video / Image and Text | 131,072 / 65,536 | Stable (paid tier only, GA December 8, 2026) | December 2026 |
 | `gemini-nano-banana-2.1` | Nano Banana 2.1 | Text, Image, Video, PDF / Image and Text | 131,072 / 32,768 | Stable | October 2026 |
 | `gemini-3.1-flash-image` | Nano Banana 2 | Text, Image, Video, PDF / Image and Text | 131,072 / 32,768 | Stable | February 2026 |
 | `gemini-3.1-flash-lite-image` | Nano Banana 2 Lite | Text, Image, Video, PDF / Image and Text | 65,536 / 4,096 | Stable | June 2026 |
 | `gemini-3-pro-image` | Nano Banana Pro | Image and Text / Image and Text | 65,536 / 32,768 | Stable | November 2025 |
 | `gemini-2.5-flash-image` | Nano Banana | Image and Text / Image and Text | 65,536 / 32,768 | Stable (`gemini-2.5-flash-image-preview` deprecated) | October 2025 |
 
-All five: Image generation Supported; Audio generation, Caching, Code execution, File search, Function calling, Maps grounding, Live API, Structured outputs, URL context Not supported; Batch API Supported; Flex and Priority inference Not supported. Search grounding Supported on 2.1, 2, and Pro (Not supported on Nano Banana 2 Lite and Nano Banana). Thinking: Supported on 2.1, 2, Pro; "Supported (minimal and high)" on 2 Lite; Not supported on Nano Banana.
+All five older rows: Image generation Supported; Audio generation, Caching, Code execution, File search, Function calling, Maps grounding, Live API, Structured outputs, URL context Not supported; Batch API Supported; Flex and Priority inference Not supported. Search grounding Supported on 2.1, 2, and Pro (Not supported on Nano Banana 2 Lite and Nano Banana). Thinking: Supported on 2.1, 2, Pro; "Supported (minimal and high)" on 2 Lite; Not supported on Nano Banana.
 
 Key updates quoted from cards:
 
@@ -66,6 +68,8 @@ Imagen and video models:
 - Gemini Omni 1.2 Flash GA (changelog November 5, 2026): up to 15-second video generation and conversational editing (3 to 10 seconds for first and last frame interpolation, and 3 to 10 seconds per-turn video extension up to 30 seconds total), improved character and subject consistency across up to 6 reference images, 30% lower video output pricing ($12.00 per 1M tokens), and doubled paid-tier rate limits. Effective December 3, 2026, requests to `gemini-omni-1.1-flash` automatically route to `gemini-omni-1.2-flash` at Gemini Omni 1.2 Flash rates (deprecations page lists 1.1 deprecated August 27, 2026, shutdown December 3, 2026). The previous version of this page listed a 1,048,576-token context window for Omni 1.1; the current card gives input 131,072 / output 65,536 tokens.
 - The `veo-3.1-*-preview` cards say those IDs were shut down on October 22, 2026; migrate to Gemini Omni Flash (`gemini-omni-1.2-flash`).
 - Distance: openai-images-video covers gpt-image and Sora, which are different products.
+- Nano Banana 3 (`gemini-nano-banana-3`, source https://aistudio.google.com/docs/models/gemini-nano-banana-3, fetched 2026-12-10): GA on the paid tier on December 8, 2026 (changelog), Interactions API and `generateContent`. Key updates: native alpha transparency (`response_format.background` `"auto"` / `"opaque"` / `"transparent"` in the Interactions API, `imageConfig.background` in `generateContent`), layer decomposition into 3 to 6 full-canvas layers, object segmentation, promptable dense visual perception (instance segmentation, metric depth, 3D surface normals), direct upsampling to `2K` / `4K` / `8K` (`generation_config.image_config.task: "upscale"`; `imageConfig.task: "UPSCALE"`), layered SVG generation (`task: "svg_layering"`), hard mask-based editing (`ImageMetadata` `reference_type` `base_image` / `mask`), `1K` (default) to `8K` output, Google Web and Image Search grounding, and thinking levels `minimal`, `medium` (default), `high`. Not supported: audio generation, code execution, caching, file search, function calling, Maps grounding, Live API, structured outputs, URL context. `gemini-nano-banana-2.1` remains available with no announced shutdown date. The deprecations page now names `gemini-nano-banana-3` as the replacement for the older image models and Imagen 4. The detailed Nano Banana 3 task parameters in `media-generation/image-generation.md` were not re-fetched (unverified there).
+- The Nano Banana 2.1 and older cards in this file were not re-fetched on 2026-12-10 (still as of 2026-11-14).
 
 ## Related
 

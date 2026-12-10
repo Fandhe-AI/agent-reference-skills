@@ -1,5 +1,5 @@
 ---
-source: https://reactnative.dev/docs/0.88/text
+source: https://reactnative.dev/docs/0.89/text
 ---
 
 # Text
@@ -162,7 +162,7 @@ Rationale given: (Developer) components are designed with strong isolation in mi
 | accessibilityRole | AccessibilityRole | | | Tells the screen reader to treat the focused element as having a specific role. On iOS, roles map to Accessibility Traits; on Android they have similar functionality on TalkBack. |
 | accessibilityState | AccessibilityState | | | Tells the screen reader to treat the element as being in a specific state, passed as an object, e.g. `{selected: true, disabled: true}`. |
 | accessibilityActions | array | | | List of action objects (each with name and label) an assistive technology can invoke. |
-| onAccessibilityAction | function | | | Invoked when the user performs the accessibility actions. |
+| onAccessibilityAction | function | | | Invoked when the user performs an accessibility action. The event includes the action name. For the Android `setProgress` action, it may also include the requested numeric value. |
 | accessible | boolean | `true` | | When set to `true`, indicates that the view is an accessibility element. |
 | adjustsFontSizeToFit | boolean | `false` | | Whether fonts should be scaled down automatically to fit given style constraints. |
 | allowFontScaling | boolean | `true` | | Whether fonts should scale to respect Text Size accessibility settings. |
@@ -205,6 +205,8 @@ Rationale given: (Developer) components are designed with strong isolation in mi
 | testID | string | | | Used to locate this view in end-to-end tests. |
 | textBreakStrategy | enum(`'simple'`, `'highQuality'`, `'balanced'`) | `highQuality` | Android | Text break strategy on Android API Level 23+. |
 | lineBreakStrategyIOS | enum(`'none'`, `'standard'`, `'hangul-word'`, `'push-out'`) | `'none'` | iOS | Line break strategy on iOS 14+. |
+| lineBreak | enum(`'auto'`, `'loose'`, `'normal'`, `'strict'`) | `'auto'` | Android | Sets the strictness of line-breaking rules, including which characters can start or end a line in Chinese and Japanese text. Available on Android 13 (API level 33) and later, ignored on earlier Android versions. |
+| wordBreak | enum(`'normal'`, `'auto-phrase'`) | `'normal'` | Android | Sets word-based line breaking. The `'auto-phrase'` value breaks Japanese text at phrase boundaries. It depends on the device locale and has no effect when that locale does not support phrase-based breaking. Available on Android 13 (API level 33) and later, ignored on earlier Android versions. |
 
 ### Type Definitions
 
@@ -262,6 +264,8 @@ Returned in the callback as a result of a component layout change. Contains `lin
 - `Text` components don't provide text nodes, the same way paragraph elements (`<p>`) on Web are element nodes instead of text nodes. Text nodes can be found as their child nodes instead.
 - 0.88: `fontVariationSettings` is now supported on both `<Text>` and `<TextInput>`, on Android and iOS, in both CSS string form and object form (see the Text Style Props page) ([0.88 release blog](https://reactnative.dev/blog/2026/10/19/react-native-0.88)).
 - This is the React Native core `Text` (imported from `react-native`, rendered as a native view). It is distinct from same-named parts in apple-swiftui / apple-uikit, android-compose-components / android-compose-ui, windows-winui-controls, and the web UI libraries ark-ui / chakra-ui / fandhe-frontend.
+- 0.89: `onAccessibilityAction` receives an event that includes the action name (`event.nativeEvent.actionName`); for the Android `setProgress` action it may also include the requested numeric value (`event.nativeEvent.value`).
+- 0.89: `lineBreak` and `wordBreak` (Android 13+, the CSS `line-break` / `word-break` properties) are added; the unions match react-native 0.89.0 `TextProps.d.ts` ([0.89 release blog](https://reactnative.dev/blog/2026/12/09/react-native-0.89)).
 
 ## Related
 

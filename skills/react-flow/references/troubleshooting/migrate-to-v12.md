@@ -272,6 +272,7 @@ import '@xyflow/react/dist/style.css';
 - `parentNode` → `parentId` のリネームはサブフロー機能を使っている場合に必須
 - カスタムな `applyChanges` 実装では "reset" イベントが "replace" に変更された
 - `react-flow__handle-connecting` / `react-flow__handle-valid` の CSS クラスを使用していた場合は更新が必要
+- Migration (v12 → v13): the `colorMode` prop shown here is removed in v13 (automatic detection + `forceColorMode`), and `applyNodeChanges` / `useStore` used in the examples are no longer exported. Source: https://reactflow.dev/learn/troubleshooting/migrate-to-v13 (fetched 2026-12-10)
 
 ## 関連
 

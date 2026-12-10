@@ -114,6 +114,10 @@ From the v7.92.0 release notes:
 - "Fix `trigger` losing nested field array root errors (#13975)"
 - "Fix `trigger` not marking nested fields as touched when `shouldTouch` targets a parent (#13978)"
 
+From the v7.93.0 release notes:
+
+- "Fix `trigger` not awaiting form-level validation before validating named fields (#14055)"
+
 ## Related
 
 - [useForm — register](./useform-register.md)

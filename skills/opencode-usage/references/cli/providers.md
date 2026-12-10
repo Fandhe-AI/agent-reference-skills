@@ -90,6 +90,7 @@ Some providers also use their native ambient credential chain instead of an API-
 - Amazon Bedrock supports the AWS default credential chain, including profiles, access-key environments, web identity, and container credentials. It also supports `AWS_BEARER_TOKEN_BEDROCK`.
 - Google Vertex uses Application Default Credentials and a resolvable project. For example, authenticate with `gcloud auth application-default login` and set `GOOGLE_CLOUD_PROJECT`.
 - Azure exposes **Microsoft Entra ID (Azure CLI)** as a connect method when `az` is installed. Run `az login` first, then select that method in `/connect` or `auth login azure`.
+- [Claude Agent](https://opencode.ai/docs/providers/#claude-agent) uses your Claude Code login. Run `claude auth login` first, then select Claude Agent in `/connect` or run `auth login claude-agent`.
 
 ```bash
 gcloud auth application-default login
@@ -129,6 +130,7 @@ V2 imports supported credentials from the legacy `auth.json` in the OpenCode dat
 
 ## Notes
 
+- Source: https://opencode.ai/docs/cli/providers/ (tag v2.5.1, commit d98c6c1, retrieved 2026-12-10)
 - Passing API keys on the command line or in `service set env` places secrets in shell history; prefer interactive entry where possible.
 
 ## Related

@@ -1,11 +1,11 @@
 ---
 name: react-hook-form
 description: >
-  React Hook Form v7 (RHF、非制御フォームライブラリ) リファレンス。別名 rhf / React-Hook-Form。
+  React Hook Form v7 (RHF、非制御フォームライブラリ) リファレンス。別名 rhf。
   useForm, register, handleSubmit, watch, setValue, getValues, getErrors, reset、
   Controller, useFieldArray / FieldArray, formState / FormState, ErrorMessage、
   resolver (Zod / Yup / Joi)、バリデーション、Server Actions / useActionState、
-  DevTools (@hookform/devtools)、TypeScript 型、v7→v8 移行 (beta)、React Compiler。
+  組み込み DevTools (react-hook-form/devtools、旧 @hookform/devtools)、TypeScript 型、v7→v8 移行 (beta)、React Compiler。
 user-invocable: false
 ---
 
@@ -16,8 +16,8 @@ React Hook Form v7 の全 API ドキュメントを網羅したスキル。
 
 ## 対象バージョン
 
-- ライブラリ: react-hook-form v7.92.0（GitHub Releases の latest stable、2026-11-11 公開。v8.0.0-beta.5 は prerelease のため対象外）
-- ドキュメント原本: GitHub `react-hook-form/documentation` の master commit `c0511c9`（現行リリースタグは v1〜v3 のみのため commit pin）、2026-11-14 取得。docs 再設計後の構成（`/advanced-usage/<slug>`、`/integrations/<slug>`）に追従
+- ライブラリ: react-hook-form v7.93.0（GitHub Releases の latest stable、2026-12-05 公開。組み込み DevTools `react-hook-form/devtools` を追加。v8.0.0-beta.5 は prerelease のため対象外）
+- ドキュメント原本: GitHub `react-hook-form/documentation` の master commit `522f555`（2026-12-06、現行リリースタグは v1〜v3 のみのため commit pin）、2026-12-10 取得。変更のあった FAQs・DevTools・resolvers・get-started（schema-validation）のみ再取得し、他ページの `source` 注記は旧 pin `c0511c9` のまま（docs の差分なし）。docs 再設計後の構成（`/advanced-usage/<slug>`、`/integrations/<slug>`）に追従
 - 参照先: https://react-hook-form.com（`/docs/...`、`/get-started`、`/ts`、`/advanced-usage`、`/dev-tools`）
 - `ErrorMessage` は v7.88 から本体内蔵。`FormState`（旧 `FormStateSubscribe`）のファイル名は `formstatesubscribe.md` を維持
 
@@ -173,6 +173,6 @@ skills/react-hook-form/
 | Zod / Yup resolver、shadcn/ui、Next.js、React 19 との統合 | integrations | [references/integrations/README.md](references/integrations/README.md) |
 | v7 → v8 (beta) 移行、破壊的変更、React Compiler 対応 | migration | [references/migration/README.md](references/migration/README.md) |
 | パフォーマンス、クラスコンポーネント、watch vs getValues、条件付きレンダリング | faqs | [references/faqs/README.md](references/faqs/README.md) |
-| DevTools のインストール・デバッグ | dev-tools | [references/dev-tools/README.md](references/dev-tools/README.md) |
+| DevTools (組み込み react-hook-form/devtools) の導入・デバッグ | dev-tools | [references/dev-tools/README.md](references/dev-tools/README.md) |
 | 典型的な使い方を知りたい、実装例を参照したい | samples | [samples/README.md](samples/README.md) |
 | インストール・開発環境セットアップのコマンドを知りたい | scripts | [scripts/README.md](scripts/README.md) |

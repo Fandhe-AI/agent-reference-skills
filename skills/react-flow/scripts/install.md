@@ -38,7 +38,7 @@ yarn add @xyflow/react
 bun add @xyflow/react
 ```
 
-インストール後、アプリのエントリーファイルに `import '@xyflow/react/dist/style.css';` を追加する。このインポートは必須。
+インストール後、アプリのエントリーファイルに `import '@xyflow/react/dist/style.css';` を追加する。このインポートは必須。v13 では短い `import '@xyflow/react/style.css';` も使える（`dist/style.css` も引き続き有効）。v13 は React 18 以上が必須（Zustand を使う場合は Zustand 5）。
 
 ## 開発サーバーの起動
 

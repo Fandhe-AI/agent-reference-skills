@@ -57,6 +57,7 @@ export default function Flow() {
 
 - プロトタイピングやドキュメント例用に設計されており、本番環境では Zustand などより高度な状態管理の利用を推奨
 - カスタムノード型のジェネリクス引数に対応
+- v13: the returned `onNodesChange` receives a `NodeChangeset` and applies it with `changes.applyTo()` internally. Source: https://reactflow.dev/api-reference/types/node-changeset (fetched 2026-12-10)
 
 ## 関連
 

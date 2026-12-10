@@ -95,5 +95,5 @@ The following parameters are provided by built-in addons:
 
 ## Related
 
-- [CSF](./csf.md)
+- [CSF](../writing-stories/csf.md)
 - [ArgTypes](./arg-types.md)

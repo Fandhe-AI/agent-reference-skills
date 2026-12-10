@@ -22,11 +22,11 @@ type ConnectionInProgress = {
   inProgress: true;
   isValid: boolean | null;
   from: XYPosition;
-  fromHandle: Handle;
+  fromHandle: HandleBounds;
   fromPosition: Position;
   fromNode: NodeBase;
   to: XYPosition;
-  toHandle: Handle | null;
+  toHandle: HandleBounds | null;
   toPosition: Position;
   toNode: NodeBase | null;
 };
@@ -41,11 +41,11 @@ type ConnectionState = ConnectionInProgress | NoConnection;
 | `inProgress` | `true` | `false` | Whether a connection is actively being created |
 | `isValid` | `boolean \| null` | `null` | Validity state when hovering a handle. `null` if no `isValidConnection` callback |
 | `from` | `XYPosition` | `null` | Starting coordinates of the connection drag |
-| `fromHandle` | `Handle` | `null` | The handle where the connection started |
+| `fromHandle` | `HandleBounds` | `null` | The handle where the connection started |
 | `fromPosition` | `Position` | `null` | Position side (Top/Bottom/Left/Right) of the source handle |
 | `fromNode` | `NodeBase` | `null` | The source node |
 | `to` | `XYPosition` | `null` | Current cursor coordinates during drag |
-| `toHandle` | `Handle \| null` | `null` | The target handle if hovering over one |
+| `toHandle` | `HandleBounds \| null` | `null` | The target handle if hovering over one |
 | `toPosition` | `Position` | `null` | Position side of the target handle |
 | `toNode` | `NodeBase \| null` | `null` | The target node if hovering over one |
 
@@ -78,6 +78,7 @@ function ConnectionStatus() {
 - `inProgress` が `true` の場合のみ他のプロパティが非 null 値を持つ（判別型）
 - `useConnection` フックで取得する
 - `isValid` は `isValidConnection` コールバックが設定されている場合のみ `boolean` になる。未設定の場合は常に `null`
+- Migration (v12 → v13): the type of `fromHandle` / `toHandle` is `HandleBounds` (formerly `Handle`). Source: https://reactflow.dev/learn/troubleshooting/migrate-to-v13 (fetched 2026-12-10), https://reactflow.dev/api-reference/types/connection-state (fetched 2026-12-10)
 
 ## 関連
 

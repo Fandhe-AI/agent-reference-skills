@@ -76,6 +76,8 @@ const { ValidForm } = composeStories(stories, {
 
 ## Notes
 
+- In test files that contain stories, import `userEvent` from `storybook/test` rather than `@testing-library/user-event`. Storybook uses its own copy of `user-event` when running stories, so importing `@testing-library/user-event` can cause conflicts between both copies; if components don't receive click or keyboard events in a story, this import is a likely cause
+- Source: https://storybook.js.org/docs/writing-tests/integrations/stories-in-unit-tests (Storybook v11.0.3, fetched 2026-12-10).
 - `setProjectAnnotations()` is required to ensure decorators and parameters from `.storybook/preview` are applied
 - Replace `your-framework` with your actual package (e.g., `@storybook/react-vite`, `@storybook/nextjs`)
 - For Next.js Vite projects, if you encounter "Cannot find module" errors add the plugin to `vitest.config.ts`:

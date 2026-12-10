@@ -52,10 +52,10 @@ The runtime has no direct filesystem access, imports, or timers. It provides `fe
 
 ### Sessions
 
-The `opencode` Code Mode namespace contains session utilities:
+The `opencode.session` Code Mode namespace contains session utilities. Without Code Mode they are listed as `opencode_session_rename` and `opencode_session_move`.
 
-- `session_rename` changes the title of the current session, or another session selected by `sessionID`.
-- `session_move` moves the current session, or another selected session, to a relative or absolute `directory`. The move takes effect at a safe boundary, so destination-dependent work belongs in a later call.
+- `rename` changes the title of the current session, or another session selected by `sessionID`.
+- `move` moves the current session, or another selected session, to a relative or absolute `directory`. The move takes effect at a safe boundary, so destination-dependent work belongs in a later call.
 
 ```text
 Rename this session to "Timeout cleanup", then move it to the new worktree.
@@ -63,7 +63,7 @@ Rename this session to "Timeout cleanup", then move it to the new worktree.
 
 ### Worktrees
 
-The same namespace manages worktrees for the session's project:
+The `opencode` namespace manages worktrees for the session's project:
 
 - `worktree_create` creates a worktree from a `name` and returns its `directory`. The project's worktree configuration selects the destination and strategy.
 - `worktree_list` lists the project's worktrees.
@@ -83,14 +83,15 @@ Create a worktree named "login" and move this session into it.
 | `skill` | skill ID | skill ID |
 | `subagent` | agent ID, `description`, `prompt`, `sessionID` | selected agent ID |
 | `execute` | JavaScript (Code Mode) | `*` (deny removes Code Mode) |
-| `session_rename` | title, `sessionID` | — |
-| `session_move` | `directory`, `sessionID` | — |
+| `rename` (`opencode_session_rename`) | title, `sessionID` | — |
+| `move` (`opencode_session_move`) | `directory`, `sessionID` | — |
 | `worktree_create` | `name` | — |
 | `worktree_list` | — | — |
 | `worktree_remove` | directory, `force` | worktree directory (`edit` action) |
 
 ## Notes
 
+- Source: https://opencode.ai/docs/tools/#interaction (tag v2.5.1, commit d98c6c1, retrieved 2026-12-10)
 - Using `worktree_remove` with `force` discards uncommitted changes; confirm first.
 - OpenCode skills are distinct from Claude Code Agent Skills (anthropic-claude-code-extend) and Codex skills (openai-codex).
 - OpenCode subagents and permissions are distinct from Claude Code (anthropic-claude-code-extend / anthropic-claude-code-admin).

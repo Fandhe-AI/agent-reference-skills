@@ -231,14 +231,14 @@ const zoomSelector = (s) => s.transform[2] >= 0.9;
 
 // カスタムノード内
 function ZoomNode({ data }) {
-  const showContent = useStore(zoomSelector);
+  const showContent = useViewportStore(zoomSelector);
   return showContent ? data.content : <Placeholder />;
 }
 ```
 
 ### ポイント
 
-- `useStore` フックとセレクターでズーム状態を監視する（`s.transform[2]` がズームレベル）
+- Watch the zoom state with the `useViewportStore` hook and a selector (`s.transform[2]` is the zoom level; v13. v12 uses `useStore`)
 - ズームアウト時にスケルトン UI（グレーのバー）でビジュアル階層を維持
 - 手動イベントハンドラなしにビューポート状態に応じてレスポンシブな UI を実現
 

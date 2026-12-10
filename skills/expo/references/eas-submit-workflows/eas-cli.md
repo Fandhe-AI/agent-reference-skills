@@ -82,7 +82,7 @@ eas metadata:push [-e <value>] [--non-interactive]
 
 | Group | Commands |
 | --- | --- |
-| Account | `account:audit`, `account:login` (alias `login`), `account:logout` (alias `logout`), `account:usage`, `account:view` (alias `whoami`), `analytics`, `autocomplete`, `billing:manage`, `billing:subscribe` |
+| Account | `account:audit`, `account:login` (alias `login`), `account:logout` (alias `logout`), `account:usage`, `account:view` (alias `whoami`; `--json` and `--non-interactive` since 28.0.0), `analytics`, `autocomplete`, `billing:manage`, `billing:subscribe` |
 | Branch / channel (Expo Update) | `branch:create\|delete\|list\|rename\|view`, `channel:create\|delete\|edit\|insights\|list\|pause\|protect\|resume\|rollout\|unprotect\|view` |
 | Build | `build`, `build:cancel`, `build:configure`, `build:delete`, `build:dev`, `build:download`, `build:inspect`, `build:list`, `build:resign`, `build:run`, `build:submit`, `build:version:get\|set\|sync`, `build:view` |
 | Credentials / devices | `credentials`, `credentials:configure-build`, `device:create\|delete\|list\|rename\|view` |
@@ -93,7 +93,7 @@ eas metadata:push [-e <value>] [--non-interactive]
 | Integrations | `integrations:asc:connect\|disconnect\|status`, `integrations:convex:*`, `integrations:posthog:connect\|dashboard\|disconnect`, `integrations:supabase:advisors\|connect\|dashboard\|disconnect` |
 | Metadata | `metadata:lint`, `metadata:pull`, `metadata:push` |
 | Observe | `observe:errors`, `observe:event`, `observe:events`, `observe:metrics`, `observe:metrics-summary`, `observe:routes`, `observe:session`, `observe:versions` |
-| Simulator (EXPERIMENTAL) | `simulator`, `simulator:availability\|devices\|egress\|events\|exec\|get\|list\|start\|stop` and the `sim:*` equivalents |
+| Simulator (EXPERIMENTAL) | `simulator`, `simulator:availability\|crashes\|devices\|egress\|events\|exec\|get\|list\|network-requests\|start\|stop` and the `sim:*` equivalents (`simulator:crashes` and `simulator:network-requests` since 28.1.0; `--network-capture-recording` on `simulator:start` since 28.0.0) |
 | Submit / TestFlight | `submit` (alias `build:submit`), `submit:cancel`, `submit:list`, `submit:retry`, `submit:status`, `submit:view`, `testflight:crashes`, `testflight:feedback` |
 | Update | `update`, `update:configure`, `update:delete`, `update:edit`, `update:embedded:delete\|list\|upload\|view`, `update:insights`, `update:list`, `update:republish`, `update:revert-update-rollout`, `update:roll-back-to-embedded`, `update:rollback`, `update:view` |
 | Webhooks | `webhook:create`, `webhook:delete`, `webhook:list`, `webhook:update`, `webhook:view` |
@@ -101,8 +101,11 @@ eas metadata:push [-e <value>] [--non-interactive]
 
 ## Notes
 
-- The official reference documents EAS CLI 27.7.2 (`cliVersion` in docs/pages/eas/cli.mdx at tag expo@58.0.25); npm latest is 27.10.0. EAS CLI is versioned separately from the Expo SDK. Source: https://docs.expo.dev/eas/cli/ (docs/pages/eas/cli.mdx at tag expo@58.0.25).
-- Since 27.0.0, the reason a command fails is written to `stderr` instead of `stdout`. Source: https://github.com/expo/eas-cli/blob/v27.10.0/CHANGELOG.md
+- The official reference documents EAS CLI 28.2.0 (`cliVersion` in docs/pages/eas/cli.mdx at main commit baaa7e6, retrieved 2026-12-10); npm latest is 28.2.0 (measured with `npm view eas-cli dist-tags` and `eas --version` on 2026-12-10). EAS CLI is versioned separately from the Expo SDK. Source: https://docs.expo.dev/eas/cli/ (docs/pages/eas/cli.mdx at main commit baaa7e6).
+- Since 27.0.0, the reason a command fails is written to `stderr` instead of `stdout`. Source: https://github.com/expo/eas-cli/blob/v28.2.0/CHANGELOG.md
+- Breaking in 28.0.0: `eas whoami` and `eas account:view` now accept `--json` and `--non-interactive` and reject unknown flags and extra arguments (measured with eas-cli 28.2.0: `eas whoami --bogus` prints `Nonexistent flag: --bogus` and fails). With `--json`, a successful lookup exits 0 with status `signed-in`, an actor (use `actor.id` as the identifier), and a list of accounts; an unsuccessful lookup exits 1 with status `signed-out`, `token-rejected`, or `indeterminate`.
+- 28.2.0: `eas` signs in to Apple with `EXPO_APPLE_APP_SPECIFIC_PASSWORD` when `EXPO_APPLE_ID` is set and no Apple ID password is given. 28.1.0: `ios.uploadDebugSymbols` build profile key (uploads the dSYM archive of an iOS build to Expo Observe).
+- Source inconsistency: the official command data (`eas-cli-commands.json`, built from the `main` README of eas-cli) lists `eas integrations:github:connect` and `eas integrations:github:status` (connect and show the GitHub repository linked to the project); the published eas-cli 28.2.0 does not have them (`eas integrations --help` lists only `asc`, `convex`, `posthog`, `supabase`; `eas integrations:github:connect` fails with `Command integrations:github:connect not found`), so they are not in the command index above.
 - Node.js 20 support is deprecated: EAS CLI prints a warning on Node.js 20, and a future release will require Node.js 22 or later.
 - Most listing commands accept `--json` (non-JSON messages go to `stderr`; implies `--non-interactive`) and `--non-interactive`.
 - `eas submit` is an alias target of `eas build:submit`.

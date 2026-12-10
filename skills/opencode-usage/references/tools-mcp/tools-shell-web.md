@@ -42,7 +42,7 @@ Permission: `websearch` with the query as its resource. See [Web search](https:/
 
 ### Image generate
 
-`experimental_image_generate` creates a new image from a prompt, or edits existing ones. It is experimental and appears while a connected provider has an image model. To choose its default model, see [`experimental.image_generate`](https://opencode.ai/docs/config/#image-generation).
+`generate_image` creates a new image from a prompt, or edits existing ones. It is experimental and appears while a connected provider has an image model. To choose its default model, see [`experimental.image_generate`](https://opencode.ai/docs/config/#image-generation).
 
 ```text
 Generate a flat app icon of a paper plane on a blue background and save it to assets/icon.png.
@@ -50,7 +50,7 @@ Generate a flat app icon of a paper plane on a blue background and save it to as
 
 Give it a `prompt`, and optionally `images` to edit or use as references, a specific `model`, or a `path` to save to. It runs in the background and notifies the session with the saved path when the image is ready.
 
-Permission: `experimental_image_generate` with the selected model as its resource.
+Permission: `generate_image` with the selected model as its resource.
 
 ## Options / Props
 
@@ -59,11 +59,13 @@ Permission: `experimental_image_generate` with the selected model as its resourc
 | `shell` | command, `workdir`, `timeout` (ms), `background` | each scanner-produced command |
 | `webfetch` | URL, format (`markdown` / `text` / `html`), `timeout` (up to 120 s) | requested URL |
 | `websearch` | `query` | the query |
-| `experimental_image_generate` | `prompt`, `images`, `model`, `path` | selected model |
+| `generate_image` | `prompt`, `images`, `model`, `path` | selected model |
 
 ## Notes
 
+- Source: https://opencode.ai/docs/tools/#commands (tag v2.5.1, commit d98c6c1, retrieved 2026-12-10)
 - `shell` has the host user's filesystem, process, and network authority. Use narrow permission rules and prefer a disposable environment for untrusted tasks.
+- Renamed since v2.3.0: the experimental image tool `experimental_image_generate` is now `generate_image` (permission name included); the config key is `experimental.image_generate`.
 - The `websearch` tool is configured in OpenCode (`websearch` config key); it is unrelated to OpenCode Console's web search (see opencode-console).
 
 ## Related

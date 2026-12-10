@@ -55,7 +55,7 @@ Lists and triages the vulnerabilities Security Review reports (same ones as the 
 | `--repository <REPOSITORY>` | String | Only list vulnerabilities in this Git repository (`<owner>/<repo>`), including projects deployed from it; any other format fails |
 | `-e, --environment <ENVIRONMENT>` | String | Only list vulnerabilities in this environment |
 | `--git-branch <BRANCH>` | String | Only list vulnerabilities on this Git branch |
-| `--status <STATUS>` | String | Comma-separated: `open`, `closed`, `dismissed`, or `all` (default `open`) |
+| `--status <STATUS>` | String | Comma-separated statuses to list: `open` or `closed`, or `all` (default `open`); `dismissed` also lists closed vulnerabilities |
 | `--severity <SEVERITY>` | String | Comma-separated: `critical`, `high`, `medium`, `low` |
 | `-q, --query <TEXT>` | String | Search titles, summaries, and descriptions |
 | `-n, --limit <NUMBER>` | Number | Number to return (default 20, maximum 100) |
@@ -70,7 +70,7 @@ Lists and triages the vulnerabilities Security Review reports (same ones as the 
 | `--message <TEXT>` | String | Note recorded with the dismissal, up to 500 characters |
 | `--json` | Boolean | Output the vulnerability and the outcome as JSON |
 
-`inspect` shows one vulnerability in full (`--json` outputs it as JSON); `reopen` reopens a dismissed vulnerability (`--json` supported).
+`inspect` shows one vulnerability in full (`--json` outputs it as JSON); `reopen` reopens a closed vulnerability, including one that Security Review closed (`--json` outputs the vulnerability and the outcome as JSON). `dismiss` closes a vulnerability as a false positive or an accepted risk, the same as Close Vulnerability in the dashboard; to close a fixed one as Resolved, use the dashboard.
 
 Available checks:
 
@@ -103,10 +103,12 @@ Check status values:
 - In non-interactive environments the JSON report is written to stdout automatically, and every error path emits a structured JSON payload with a machine-readable `reason` and suggested follow-up commands.
 - Exit code `0`: report produced, even when checks are failing or muted. Exit code `1`: missing team scope or failed API request. Exit code `2`: unknown slug or invalid flag. Gate CI on the report contents, not the exit code.
 - Muting individual findings does not change a check's status to `muted`; muted findings do not count as violations, so the check is `failing` or `passing` based on the rest. `muted` means the whole check is muted
-- `vulnerabilities`: dismissing an already-dismissed vulnerability changes nothing and exits `0` (JSON outcome `unchanged`); a different reason or message fails, so reopen then dismiss again. Closed vulnerabilities cannot be dismissed or reopened. If Security Review is not enabled for the team the command fails. Output is JSON only with `--json`; non-terminal `list` prints tab-separated rows. Vulnerability output includes source code and exploit details: treat it as sensitive
+- `vulnerabilities`: dismissing a vulnerability that is already closed changes nothing and keeps its recorded reason and comment (to change them, reopen it and dismiss it again); reopening an open vulnerability changes nothing and exits `0`. Which vulnerabilities you can see and change depends on your role. If Security Review is not enabled for the team the command fails. Output is JSON only with `--json`; non-terminal `list` prints tab-separated rows. Vulnerability output includes source code and exploit details: treat it as sensitive
 - The earlier `-F, --format` flag is not in the current official page
 - The report can contain member emails, token names, and project settings. Treat output as sensitive and do not write it to shared or public logs.
-- Source: https://vercel.com/docs/cli/security (fetched 2026-11-14)
+- Release notes (vercel@68.2.0): `vercel security scans` (or `vercel security scan`) prepares and starts Security Review deep scans, with the inputs of the dashboard's New Deep Scan dialog. `vercel security scans` plans a deep scan of the project the directory is linked to and shows its estimated cost; `--project <PROJECT>` or `--repository <REPOSITORY>` scans another project or a whole repository, and `--skip-cache` also scans code that an earlier deep scan covered. Nothing is billed until the scan starts. `vercel security scans start` starts the scan prepared for the project (in a terminal it finds or prepares one and asks before starting); `vercel security scans start <scan>` starts a scan by its ID, which scripts and agents must pass. `vercel security scans inspect <scan>` shows a scan's status, plan, and the vulnerabilities it found. `vercel security scans cancel <scan>` cancels a deep scan (one that has not started is deleted; a running one stops before its next review). `vercel security vulnerabilities list --scan <scan>` lists only the vulnerabilities one scan found.
+- Source: https://vercel.com/docs/cli/security (fetched 2026-12-10)
+- Source: https://vercel.com/docs/cli/release-notes (fetched 2026-12-10)
 
 ## Related
 

@@ -23,8 +23,8 @@ type ReactFlowInstance<NodeType extends Node = Node, EdgeType extends Edge = Edg
   updateEdge: (id: string, update: Partial<EdgeType> | ((edge: EdgeType) => Partial<EdgeType>), options?: { replace: boolean }) => void;
   updateEdgeData: (id: string, update: Partial<Record<string, unknown>> | ((edge: EdgeType) => Partial<Record<string, unknown>>), options?: { replace: boolean }) => void;
   getNodesBounds: (nodes: (string | NodeType | InternalNode)[]) => Rect;
-  getHandleConnections: (params: { type: 'source' | 'target'; id?: string; nodeId: string }) => HandleConnection[];
-  getNodeConnections: (params: { type?: 'source' | 'target'; nodeId: string; handleId?: string }) => NodeConnection[];
+  getNodeConnections: (params: { type?: 'source' | 'target'; nodeId: string; handleId?: string | null }) => NodeConnection[];
+  changeParent: (nodeId: string, parentId: string | null) => void;
   // Intersection
   getIntersectingNodes: (node: NodeType | Rect | { id: string }, partially?: boolean, nodes?: NodeType[]) => NodeType[];
   isNodeIntersecting: (node: NodeType | Rect | { id: string }, area: Rect, partially?: boolean) => boolean;
@@ -64,8 +64,8 @@ type ReactFlowInstance<NodeType extends Node = Node, EdgeType extends Edge = Edg
 | `updateEdge` | `(id, update, options?) => void` | エッジのプロパティを更新 |
 | `updateEdgeData` | `(id, update, options?) => void` | エッジの `data` プロパティを更新 |
 | `getNodesBounds` | `(nodes) => Rect` | 指定ノード群の境界矩形を計算 |
-| `getHandleConnections` | `(params) => HandleConnection[]` | 特定ハンドルの接続情報を取得 |
 | `getNodeConnections` | `(params) => NodeConnection[]` | ノードの全接続を取得（フィルタ可能） |
+| `changeParent` | `(nodeId, parentId) => void` | Changes a node's parent (its on-screen position is preserved; v13) |
 
 ## 交差判定メソッド
 
@@ -135,6 +135,7 @@ function FlowController() {
 - ビューポート操作メソッドは `Promise<boolean>` を返す（アニメーション完了を await できる）
 - `viewportInitialized` が `true` になるまでビューポート操作は正常に動作しない場合がある
 - `updateNode` / `updateEdge` の `options.replace` を `true` にすると、マージではなく完全置換になる
+- Migration (v12 → v13): `getHandleConnections` is removed; use `getNodeConnections` (`id` → `handleId`). `changeParent` is new in v13. Animated viewport methods (`fitView`, `setCenter`, `zoomTo`, ...) resolve with `false` when interrupted. Source: https://reactflow.dev/learn/troubleshooting/migrate-to-v13 (fetched 2026-12-10), https://reactflow.dev/api-reference/types/react-flow-instance (fetched 2026-12-10)
 
 ## 関連
 

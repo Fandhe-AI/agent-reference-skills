@@ -124,4 +124,4 @@ test('renders with override', async () => {
 
 - [Portable Stories — Vitest](./vitest.md)
 - [Portable Stories — Playwright](./playwright.md)
-- [CSF](../csf.md)
+- [CSF](../../writing-stories/csf.md)

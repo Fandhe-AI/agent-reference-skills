@@ -98,6 +98,8 @@ const meta = {
 
 ## Notes
 
+- Source: https://storybook.js.org/docs/writing-stories/mocking-data-and-modules/mocking-modules (storybookjs/storybook tag v11.0.3, `docs/writing-stories/mocking-data-and-modules/mocking-modules.mdx`, retrieved 2026-12-10).
+- Some frameworks already mock the modules of the meta-framework, because they don't work outside of it: Next.js (nextjs-vite) mocks modules such as `next/navigation`, and SvelteKit mocks `$app/forms`, `$app/navigation` and `$app/state`.
 - `sb.mock()` must be called only in `.storybook/preview.ts`, not in story files.
 - Local module paths in `sb.mock()` must be relative, include the file extension, and avoid aliases.
 - Webpack: automocking only works with ESM-only node_modules. Use mock files for CommonJS packages.

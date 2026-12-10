@@ -66,8 +66,51 @@ await fetch('https://example.com', { method: 'POST', body: file });
 
 const formData = new FormData();
 formData.append('data', file);
-await fetch('https://example.com', { method: 'POST', body: formData });
+await fetch('https://example.com/api/upload', { method: 'POST', body: formData });
 ```
+
+To receive this upload on a server, you can use an Expo Router API route that reads the file from the `data` field and returns its name, type, and size:
+
+```ts src/app/api/upload+api.ts
+export async function POST(request: Request) {
+  const formData = await request.formData();
+  const [file] = formData.getAll('data');
+
+  if (!(file instanceof File)) {
+    return Response.json({ error: 'Expected a file in the "data" field.' }, { status: 400 });
+  }
+
+  return Response.json({ name: file.name, type: file.type, size: file.size });
+}
+```
+
+If you deploy the route with Expo Hosting, it runs with an in-memory file system; to keep uploaded files, send them to a storage service instead of writing them with `node:fs`.
+
+Uploading a file with progress. `file.upload()` reports how many bytes the upload sent through `onProgress`; on iOS this example requires `expo-file-system` 58.0.16 or later, because earlier versions can crash the app when the upload starts:
+
+```ts example.ts
+import { File, Paths, UploadType } from 'expo-file-system';
+
+// This can be a file created, picked, or downloaded earlier.
+const file = new File(Paths.document, 'video.mp4');
+const controller = new AbortController();
+
+try {
+  const result = await file.upload('https://example.com/upload', {
+    uploadType: UploadType.MULTIPART,
+    fieldName: 'file',
+    onProgress: ({ bytesSent, totalBytes }) => {
+      console.log(`Uploaded ${Math.round((bytesSent / totalBytes) * 100)}%`);
+    },
+    signal: controller.signal,
+  });
+  console.log(result.status, result.body);
+} catch (error) {
+  console.error(error);
+}
+```
+
+To cancel the upload, call `controller.abort()`; the promise then rejects with an `AbortError`. The promise resolves for every response from the server, including error responses such as `400`, so check `result.status` before you use `result.body`. To read the upload state, or to start the upload later, use `file.createUploadTask()` and call `uploadAsync()` on the task.
 
 Moving and copying:
 
@@ -277,8 +320,9 @@ Enums: `EncodingType` (`Base64 = "base64"`, `UTF8 = "utf8"`); `FileMode` (`ReadO
 - Preview details: `File.canPreview()` resolves `false` when the platform cannot preview or a checked file is missing or has an unsupported type, and rejects on invalid or unreadable files; keep files available until the viewer closes; on a single file, `mimeType` defaults to the file's `type` (pass it explicitly if the extension does not identify the type, particularly on Android). If a share sheet is useful, compose with `expo-sharing` when previewing fails.
 - Existing React Native apps (no CNG): add `LSSupportsOpeningDocumentsInPlace` and `UIFileSharingEnabled` (`<true/>`) to `ios/[app]/Info.plist`.
 - The Moving and copying snippet is verbatim from the official page (it awaits `copy()` / `move()` and notes the `copySync()` / `moveSync()` alternatives); the file picker example in the official page now reads `const result = await File.pickFileAsync(); if (!result.canceled) { console.log(result.result.textSync()); }`.
+- Signature check: `File.upload(url: string, options?: UploadOptions): Promise<UploadResult>` (`UploadResult` is `{ body: string; status: number; headers: Record<string, string> }`), `UploadOptions.uploadType` / `fieldName` / `onProgress` / `signal`, `UploadType.MULTIPART`, and `createUploadTask(...)` / `UploadTask.uploadAsync()` were confirmed in the published `expo-file-system` 58.0.17 type definitions (`build/File.d.ts`, `build/NetworkTasks.types.d.ts`, 2026-12-10). The `expo-file-system` 58.0.16 minimum for iOS uploads is from the official page and was not independently verified.
 - Source code: https://github.com/expo/expo/tree/sdk-58/packages/expo-file-system
-- Source: https://docs.expo.dev/versions/v58.0.0/sdk/filesystem/ (docs/pages/versions/v58.0.0/sdk/filesystem.mdx at tag expo@58.0.25).
+- Source: https://docs.expo.dev/versions/v58.0.0/sdk/filesystem/ (docs/pages/versions/v58.0.0/sdk/filesystem.mdx at main commit baaa7e6 (retrieved 2026-12-10)).
 
 ## Related
 

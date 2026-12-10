@@ -40,11 +40,10 @@ test('Login Form inputs', async ({ page }) => {
 - The story is addressed via `/iframe.html?id=<story-id>`. Playwright example targets `http://localhost:6006`.
 - The play function runs after the story renders and sequences interactions.
 - The official snippet reads values with `page.inputValue()` + `toBe`, which does not wait for the play function; web-first `toHaveValue` retries until it completes.
-- Source: https://storybook.js.org/docs/writing-tests/integrations/stories-in-end-to-end-tests (Storybook v10.6.2).
+- Source: https://storybook.js.org/docs/writing-tests/integrations/stories-in-end-to-end-tests (Storybook v10.6.2; the 11.0.3 page differs only by the removal of the "Test runner" link in its related list).
 
 ## Related
 
 - [Interaction testing](./interaction-testing.md)
 - [Portable stories](./portable-stories.md)
-- [Test runner](./test-runner.md)
 - [Vitest addon](./vitest-addon.md)

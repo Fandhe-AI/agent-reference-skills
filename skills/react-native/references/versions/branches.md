@@ -37,6 +37,7 @@ https://github.com/react/react-native/tree/0.88-stable
 
 - Yoga values are commit hashes in `facebook/yoga`. A dash means the component is not shipped in that release.
 - The table is as published on the unversioned releases page (retrieved 2026-11-14) and includes 0.88-stable. The 0.88 release blog separately states React 19.3.0 is synced into React Native and Hermes moves to 260318099.0.4; these differ from the table row above, so treat the table as the source for branch pins and the blog as release-note text.
+- Re-checked 2026-12-10 at react-native-website commit e679844: the table is unchanged apart from GitHub organization links and still ends at 0.88-stable (no 0.89-stable row yet). For 0.89 the release blog states React 19.3.0, Hermes 260318099.0.9 and Metro 0.88.
 - Hermes here is the Hermes JS engine for React Native; unrelated to the hermes-agent skill.
 
 ## Related

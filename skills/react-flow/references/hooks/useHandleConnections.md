@@ -1,6 +1,6 @@
 # useHandleConnections
 
-> **Deprecated**: `useNodeConnections()` に移行してください。
+> **Removed in v13**: `useHandleConnections` was removed in `@xyflow/react` 13. Use `useNodeConnections()` (this page is kept as the v12 and earlier documentation).
 
 特定のハンドルまたはハンドルタイプへの接続の配列を返す。
 
@@ -52,6 +52,7 @@ export default function MyNode() {
 - **非推奨 (Deprecated)**: より高機能な `useNodeConnections()` を使用すること
 - 接続が変化するたびにコンポーネントが再レンダリングされる
 - 同種ハンドルが1つだけの場合は `id` の指定は不要
+- Migration (v12 → v13): `useHandleConnections` is removed (it was deprecated in v12). Use `useNodeConnections({ handleType, handleId })`, which returns `NodeConnection[]`; the `HandleConnection` type is removed too. Source: https://reactflow.dev/learn/troubleshooting/migrate-to-v13 (fetched 2026-12-10), https://github.com/xyflow/xyflow/blob/%40xyflow/react%4013.0.3/packages/react/CHANGELOG.md (fetched 2026-12-10)
 
 ## 関連
 

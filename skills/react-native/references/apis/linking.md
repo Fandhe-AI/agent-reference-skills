@@ -1,5 +1,5 @@
 ---
-source: https://reactnative.dev/docs/0.88/linking
+source: https://reactnative.dev/docs/0.89/linking
 ---
 
 # Linking
@@ -188,7 +188,7 @@ func application(
 - 0.88: iOS SceneDelegate support. `RCTReactNativeFactory` gains SceneDelegate entry points (`startReactNativeWithModuleName:inWindow:connectionOptions:` and `startReactNativeWithModuleName:inWindow:initialProperties:connectionOptions:`). Migration includes forwarding the scene's URL and user-activity callbacks to `RCTLinkingManager`. At launch, React Native forwards only the first URL context or user activity from the scene's connection options. Support in 0.88 is limited to a single scene ([0.88 release blog](https://reactnative.dev/blog/2026/10/19/react-native-0.88)).
 - Android intent example: `Linking.sendIntent('android.intent.action.POWER_USAGE_SUMMARY')`, or with extras `[{key: 'android.provider.extra.APP_PACKAGE', value: 'com.facebook.katana'}]` for `android.settings.APP_NOTIFICATION_SETTINGS`.
 - Distinct from `react-router` / `tanstack-router` (web routers); this is the native app-link API.
-- Source: https://reactnative.dev/docs/0.88/linking (react-native-website commit a459a29, retrieved 2026-11-14)
+- Source: https://reactnative.dev/docs/0.89/linking (react-native-website commit e679844, retrieved 2026-12-10)
 
 ## Related
 

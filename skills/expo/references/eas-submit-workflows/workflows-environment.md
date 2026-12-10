@@ -55,7 +55,7 @@ jobs:
 | Context | Description |
 | --- | --- |
 | `env` | Record of environment variables by name; available within a job's context, not at top level (not in `on` triggers) |
-| `github` | Fields from the triggering GitHub event: `triggering_actor`, `event_name` (`pull_request`, `push`, `schedule`, `workflow_dispatch`), `sha`, `ref`, `ref_name`, `ref_type`, `commit_message`, `label`, `repository`, `repository_owner`, `event` (full GitHub webhook payload). With `eas workflow:run`, `event_name` is `workflow_dispatch` and other fields are empty; with `--git-branch` and `--git-commit-hash`, `event_name` is `push`, `sha` / `commit_message` come from the commit, `ref` / `ref_name` / `ref_type` from the branch, `repository` / `repository_owner` stay empty, and `event` is not set (read inputs from the `inputs` context). `inputs` is `workflow_dispatch` or `workflow_call` inputs |
+| `github` | Fields from the triggering GitHub event: `triggering_actor`, `event_name` (`pull_request`, `push`, `schedule`, `workflow_dispatch`, `issue_comment`), `sha`, `ref`, `ref_name`, `ref_type`, `commit_message`, `label`, `repository`, `repository_owner`, `event` (full GitHub webhook payload). With `eas workflow:run`, `event_name` is `workflow_dispatch` and other fields are empty; with `--git-branch` and `--git-commit-hash`, `event_name` is `push`, `sha` / `commit_message` come from the commit, `ref` / `ref_name` / `ref_type` from the branch, `repository` / `repository_owner` stay empty, and `event` is not set (read inputs from the `inputs` context). `inputs` is `workflow_dispatch` or `workflow_call` inputs |
 | `inputs` | Inputs provided on manual `workflow_dispatch` runs; in a called run (reusable workflow) the inputs of that run; empty otherwise |
 | `needs` | Upstream jobs listed in `needs`; each has `status` (`success`, `failure`, `skipped`) and `outputs` |
 | `after` | Upstream jobs listed in `after` (whether or not they succeeded); same `status` and `outputs` shape |
@@ -63,6 +63,8 @@ jobs:
 | `metadata` | Build metadata for `build` jobs (`buildProfile`, `appVersion`, `appBuildVersion`, `sdkVersion`, `runtimeVersion`, `gitCommitHash`, `distribution`); empty object for jobs without build metadata |
 | `workflow` | Current run: `id`, `name`, `filename`, `url` |
 | `app_store_connect` | Present only for App Store Connect-triggered runs: `app`, `build_upload`, `app_version`, `external_beta`, `beta_feedback` |
+| `observe` | Present only for runs triggered by `on.observe.new_error` (also on retry and in called workflows, not on manual start): `observe.event` carries the error's severity, environment, platform, fingerprint, and exception details |
+| `sentry` | Present only for runs triggered by `on.sentry.issue`; see workflows-syntax.md |
 
 Examples:
 
@@ -91,7 +93,7 @@ jobs:
 - The official examples write these `run` values unquoted.
 - The job environment decides which Expo Services environment variables a job can read: `build` jobs infer it from the build profile's `environment` in eas.json; `submit` jobs inherit it from the submitted build; `maestro` and `maestro-cloud` jobs default to `preview`; other jobs default to `production`. Override with `jobs.<job_id>.environment`.
 - Job configuration (`params`, `if`, `outputs`, and the value of `env`) is interpolated before dispatch to a worker, where `env` contains only the Expo Services environment variables for the resolved environment. `run` commands are interpolated on the worker, where `env` reflects the full runtime environment. Read variables like `EAS_BUILD_ID` inside a `run` step, not in `params`.
-- Source: https://docs.expo.dev/eas/workflows/environment/ (docs/pages/eas/workflows/environment.mdx at tag expo@58.0.25).
+- Source: https://docs.expo.dev/eas/workflows/environment/ (docs/pages/eas/workflows/environment.mdx at main commit baaa7e6 (retrieved 2026-12-10)).
 - Values from secret or sensitive Expo Services environment variables are redacted in workflow logs.
 - Avoid naming your own variables with the `EAS_` prefix so they do not shadow worker variables such as `EAS_BUILD_ID`, `EAS_BUILD_PROJECT_ID`, and `CI`. Workers also expose toolchain variables such as `HOME`, `PATH`, `LANG`, `ANDROID_HOME`, `ANDROID_SDK_ROOT`, and `JAVA_HOME`, whose values depend on the worker image and may change.
 - `set-env` is on the worker `PATH`; it is the environment-variable counterpart of `set-output`.
@@ -105,7 +107,7 @@ jobs:
       steps:
         - run: printf '%s\n' "${GITHUB_CONTEXT}"
   ```
-- Source modificationDate: September 17, 2026 (fetched 2026-10-17). Distinct from GitHub Actions: the `github` context here mirrors GitHub event fields but the workflow syntax is Expo-specific; see github-docs for GitHub Actions.
+- Source modificationDate: November 24, 2026 (fetched 2026-12-10). Distinct from GitHub Actions: the `github` context here mirrors GitHub event fields but the workflow syntax is Expo-specific; see github-docs for GitHub Actions.
 
 ## Related
 

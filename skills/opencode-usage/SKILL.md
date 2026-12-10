@@ -1,18 +1,18 @@
 ---
 name: opencode-usage
 description: >
-  OpenCode (opencode.ai のオープンソース AI コーディングエージェント, v2) の利用リファレンス。
-  opencode.jsonc 設定, agents (build / plan), models, providers, OpenCode skills, commands, plugins,
-  Ollama ローカルモデル, MCP servers, tools, websearch, network, permissions, policies,
-  snapshots, compaction, warming, TUI, keybinds, opencode run / serve, ACP,
-  AGENTS.md instructions, formatters, themes, troubleshooting, V1 移行。
+  OpenCode (opencode.ai のオープンソース AI コーディングエージェント, v2)の利用リファレンス。
+  opencode.jsonc 設定, agents (build/plan), models, providers (Claude Agent/LiteLLM),
+  Ollama ローカルモデル, OpenCode skills, commands, plugins, MCP, tools, websearch,
+  network, permissions, policies, enterprise, snapshots, compaction, warming, TUI, keybinds,
+  opencode run/serve, ACP, AGENTS.md/CLAUDE.md, formatters, themes, troubleshooting, V1 移行。
 user-invocable: false
 ---
 
 # opencode-usage
 
 OpenCode v2 — opencode.ai のオープンソース AI コーディングエージェント（CLI / TUI / Desktop / Web）の利用側リファレンス。npm パッケージは `@opencode/cli`。
-出典は https://opencode.ai/docs/ と https://opencode.ai/docs/cli/ 、原本は anomalyco/opencode のタグ v2.3.0（commit a6b15d3、2026-11-13）の `services/site/src/docs/content/*.mdx` と `cli/*.mdx`。
+出典は https://opencode.ai/docs/ と https://opencode.ai/docs/cli/ 、原本は anomalyco/opencode のタグ v2.5.1（commit d98c6c1、取得 2026-12-10。旧 pin は v2.3.0 / a6b15d3）の `services/site/src/docs/content/*.mdx` と `cli/*.mdx`。
 V1（`/v1/docs`）は対象外で、V1 からの移行のみ `references/getting-started/migrate-v1.md` と `migrate-v1-configuration.md` に集約する。
 
 ## 姉妹スキル
@@ -98,6 +98,7 @@ skills/opencode-usage/
       README.md
       permissions.md
       policies.md
+      enterprise.md
     sessions/
       README.md
       snapshots.md
@@ -184,7 +185,7 @@ skills/opencode-usage/
 | OpenCode skills・commands・plugins の設定を知りたい | agents-models | [references/agents-models/README.md](references/agents-models/README.md) |
 | tools（ファイル・シェル・Web・ブラウザ）の仕様と websearch・network 設定を知りたい | tools-mcp | [references/tools-mcp/README.md](references/tools-mcp/README.md) |
 | MCP servers（local / remote）の接続・OAuth・タイムアウト・権限名を設定したい | tools-mcp | [references/tools-mcp/README.md](references/tools-mcp/README.md) |
-| permissions のルールを設計したい、policies で組織制約を掛けたい | permissions-policies | [references/permissions-policies/README.md](references/permissions-policies/README.md) |
+| permissions のルールを設計したい、policies で組織制約を掛けたい、managed config での無料モデル遮断・承認済みプロバイダー限定・well-known endpoint・リモートアクセス無効化など組織展開（enterprise）を知りたい | permissions-policies | [references/permissions-policies/README.md](references/permissions-policies/README.md) |
 | snapshots・compaction・warming などセッション挙動を調整したい | sessions | [references/sessions/README.md](references/sessions/README.md) |
 | CLI のコマンド（opencode run / serve / auth / mcp / models 等）を引きたい | cli | [references/cli/README.md](references/cli/README.md) |
 | TUI・keybinds・theme・ACP・web・plugins・cli.json Settings・Providers（プロバイダー接続）の CLI 側仕様を知りたい | cli | [references/cli/README.md](references/cli/README.md) |

@@ -209,6 +209,7 @@ Select a running command in the **Shell** tab and press **Enter**, or click it, 
 | `session.tab.close`                   | `<leader>w`             | Close current session tab                |
 | `session.tab.reopen`                  | `ctrl+shift+t`          | Reopen last closed session tab           |
 | `session.timeline`                    | `<leader>g`             | Show session timeline                    |
+| `session.find`                        | `<leader>f,super+f`     | Find in session                          |
 | `session.fork`                        | `none`                  | Fork session from message                |
 | `session.rename`                      | `ctrl+r`                | Rename session                           |
 | `session.delete`                      | `ctrl+d`                | Delete session                           |
@@ -423,6 +424,7 @@ Select a running command in the **Shell** tab and press **Enter**, or click it, 
 
 ## Notes
 
+- Source: https://opencode.ai/docs/cli/keybinds/ (tag v2.5.1, commit d98c6c1, retrieved 2026-12-10)
 - OpenCode keybinds are configured in `cli.json` and are distinct from Claude Code keybindings (`keybindings.json`, anthropic-claude-code).
 
 ## Related

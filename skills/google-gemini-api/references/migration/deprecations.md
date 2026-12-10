@@ -4,7 +4,7 @@ source: https://ai.google.dev/gemini-api/docs/deprecations
 
 # Gemini deprecations
 
-Known deprecation schedules for stable (GA) and preview models and managed agents in the Gemini API. A "deprecation" is the announcement that a model is no longer supported and will be "shut down" soon; after shutdown the endpoint is no longer available. Announcements are made on the Release notes page; the earliest shutdown dates are tracked here (docs fetched 2026-11-14).
+Known deprecation schedules for stable (GA) and preview models and managed agents in the Gemini API. A "deprecation" is the announcement that a model is no longer supported and will be "shut down" soon; after shutdown the endpoint is no longer available. Announcements are made on the Release notes page; the earliest shutdown dates are tracked here (docs fetched 2026-12-10).
 
 ## Signature / Usage
 
@@ -25,9 +25,12 @@ Each table lists Model (or Agent), Release date, Shutdown date, Recommended repl
 
 | Model | Release date | Shutdown date | Recommended replacement |
 |---|---|---|---|
+| `gemini-4-live` | December 2, 2026 | No shutdown date announced |  |
+| `gemini-4-live-translate` | December 2, 2026 | No shutdown date announced |  |
+| `gemini-4-neon` | November 18, 2026 | No shutdown date announced |  |
 | `gemini-4-hydrogen` | November 12, 2026 | No shutdown date announced |  |
 | `gemini-4-carbon` | November 10, 2026 | No shutdown date announced |  |
-| `gemini-4-argon` | October 13, 2026 | No shutdown date announced |  |
+| `gemini-4-argon` | October 13, 2026 | December 15, 2026 | `gemini-4-carbon` (`gemini-4-argon` is deprecated. Effective December 15, 2026, API requests will automatically route to `gemini-4-carbon`. Consider `gemini-4-neon` for faster responses.) |
 
 ### Gemini 3 models
 
@@ -35,8 +38,8 @@ Each table lists Model (or Agent), Release date, Shutdown date, Recommended repl
 |---|---|---|---|
 | `gemini-3.8-flash-tts` | September 22, 2026 | No shutdown date announced |  |
 | `gemini-3.8-flash-lite-tts` | September 22, 2026 | No shutdown date announced |  |
-| `gemini-3.8-live` | September 15, 2026 | No shutdown date announced |  |
-| `gemini-3.8-live-extended-thinking` | September 15, 2026 | No shutdown date announced |  |
+| `gemini-3.8-live` | September 15, 2026 | No shutdown date announced | `gemini-4-live` |
+| `gemini-3.8-live-extended-thinking` | September 15, 2026 | No shutdown date announced | `gemini-4-live` |
 | `gemini-3.8-flash` | September 2, 2026 | No shutdown date announced |  |
 | `gemini-3.7-flash` | August 13, 2026 | N/A | `gemini-3.8-flash` (`gemini-3.7-flash` is no longer available in Google AI Studio; the endpoint is not shutting down and automatically routes API requests to `gemini-3.8-flash`) |
 | `gemini-3.6-flash` | July 21, 2026 | No shutdown date announced |  |
@@ -63,7 +66,7 @@ Each table lists Model (or Agent), Release date, Shutdown date, Recommended repl
 
 | Model | Release date | Shutdown date | Recommended replacement |
 |---|---|---|---|
-| `gemini-2.5-pro` | June 17, 2025 | December 1, 2026 | `gemini-3.8-flash` (`gemini-2.5-pro` is no longer available in Google AI Studio; effective December 1, 2026, API requests to `gemini-2.5-pro` will automatically route to `gemini-3.8-flash`) |
+| `gemini-2.5-pro` | June 17, 2025 | December 1, 2026 | `gemini-3.8-flash` (`gemini-2.5-pro` is deprecated and is no longer available in Google AI Studio. Effective December 1, 2026, the endpoint automatically routes API requests to `gemini-3.8-flash`.) |
 
 #### Deprecated models
 
@@ -78,7 +81,7 @@ Each table lists Model (or Agent), Release date, Shutdown date, Recommended repl
 
 | Model | Release date | Shutdown date | Recommended replacement |
 |---|---|---|---|
-| `gemini-2.5-flash` | June 17, 2025 | December 1, 2026 | `gemini-3.5-flash-lite` (`gemini-2.5-flash` is no longer available in Google AI Studio; effective December 1, 2026, API requests to `gemini-2.5-flash` will automatically route to `gemini-3.5-flash-lite`) |
+| `gemini-2.5-flash` | June 17, 2025 | December 1, 2026 | `gemini-3.5-flash-lite` (`gemini-2.5-flash` is deprecated and is no longer available in Google AI Studio. Effective December 1, 2026, the endpoint automatically routes API requests to `gemini-3.5-flash-lite`.) |
 | `gemini-2.5-flash-lite` | July 22, 2025 | No shutdown date announced |  |
 
 #### Deprecated models
@@ -87,7 +90,7 @@ Each table lists Model (or Agent), Release date, Shutdown date, Recommended repl
 |---|---|---|---|
 | `gemini-2.5-flash-lite-preview-09-2025` | September 25, 2025 | March 31, 2026 | `gemini-3.1-flash-lite` |
 | `gemini-2.5-flash-preview-05-20` | May 20, 2025 | November 18, 2025 | `gemini-3.6-flash` |
-| `gemini-2.5-flash-preview-09-2025` | September 25, 2025 | February 17, 2026 | `gemini-3.6-flash` |
+| `gemini-2.5-flash-preview-09-2025` | September 25, 2025 | February 17, 2026 | `gemini-3.5-flash-lite` |
 
 ### Gemini 2.0 models
 
@@ -106,24 +109,26 @@ Each table lists Model (or Agent), Release date, Shutdown date, Recommended repl
 
 | Model | Release date | Shutdown date | Recommended replacement |
 |---|---|---|---|
-| `gemini-3.8-live` | September 15, 2026 | No shutdown date announced |  |
-| `gemini-3.8-live-extended-thinking` | September 15, 2026 | No shutdown date announced |  |
+| `gemini-4-live` | December 2, 2026 | No shutdown date announced |  |
+| `gemini-4-live-translate` | December 2, 2026 | No shutdown date announced |  |
+| `gemini-3.8-live` | September 15, 2026 | No shutdown date announced | `gemini-4-live` |
+| `gemini-3.8-live-extended-thinking` | September 15, 2026 | No shutdown date announced | `gemini-4-live` |
 | `gemini-3.5-transcribe-live` | August 2026 | No shutdown date announced |  |
 
 #### Preview models
 
 | Model | Release date | Shutdown date | Recommended replacement |
 |---|---|---|---|
-| `gemini-3.5-live-translate-preview` | June 2026 | No shutdown date announced |  |
-| `gemini-3.1-flash-live-preview` | March 11, 2026 | No shutdown date announced | `gemini-3.8-live` |
-| `gemini-2.5-flash-native-audio-preview-12-2025` | December 12, 2025 | March 31, 2027 | `gemini-3.8-live` |
+| `gemini-3.5-live-translate-preview` | June 2026 | No shutdown date announced | `gemini-4-live-translate` |
+| `gemini-3.1-flash-live-preview` | March 11, 2026 | No shutdown date announced | `gemini-4-live` |
+| `gemini-2.5-flash-native-audio-preview-12-2025` | December 12, 2025 | March 31, 2027 | `gemini-4-live` |
 
 #### Deprecated models
 
 | Model | Release date | Shutdown date | Recommended replacement |
 |---|---|---|---|
-| `gemini-live-2.5-flash-preview` | June 17, 2025 | December 9, 2025 | `gemini-3.8-live` |
-| `gemini-2.0-flash-live-001` | April 9, 2025 | December 9, 2025 | `gemini-3.8-live` |
+| `gemini-live-2.5-flash-preview` | June 17, 2025 | December 9, 2025 | `gemini-4-live` |
+| `gemini-2.0-flash-live-001` | April 9, 2025 | December 9, 2025 | `gemini-4-live` |
 
 ### Audio models
 
@@ -160,9 +165,10 @@ Each table lists Model (or Agent), Release date, Shutdown date, Recommended repl
 
 | Model | Release date | Shutdown date | Recommended replacement |
 |---|---|---|---|
+| `gemini-nano-banana-3` | December 8, 2026 | No shutdown date announced |  |
 | `gemini-nano-banana-2.1` | October 6, 2026 | No shutdown date announced |  |
 | `gemini-3.1-flash-lite-image` | June 30, 2026 | No shutdown date announced |  |
-| `gemini-3.1-flash-image` | May 28, 2026 | No shutdown date announced | `gemini-nano-banana-2.1` |
+| `gemini-3.1-flash-image` | May 28, 2026 | No shutdown date announced | `gemini-nano-banana-3` |
 | `gemini-3-pro-image` | May 28, 2026 | No shutdown date announced |  |
 | `gemini-2.5-flash-image` | October 2, 2025 | March 15, 2027 | `gemini-3.1-flash-lite-image` |
 
@@ -170,10 +176,10 @@ Each table lists Model (or Agent), Release date, Shutdown date, Recommended repl
 
 | Model | Release date | Shutdown date | Recommended replacement |
 |---|---|---|---|
-| `gemini-3.1-flash-image-preview` | February 26, 2026 | June 25, 2026 | `gemini-nano-banana-2.1` |
+| `gemini-3.1-flash-image-preview` | February 26, 2026 | June 25, 2026 | `gemini-nano-banana-3` |
 | `gemini-3-pro-image-preview` | November 20, 2025 | June 25, 2026 | `gemini-3-pro-image` |
-| `gemini-2.5-flash-image-preview` | May 7, 2025 | January 15, 2026 | `gemini-nano-banana-2.1` |
-| `gemini-2.0-flash-preview-image-generation` | May 7, 2025 | November 14, 2025 | `gemini-nano-banana-2.1` |
+| `gemini-2.5-flash-image-preview` | May 7, 2025 | January 15, 2026 | `gemini-nano-banana-3` |
+| `gemini-2.0-flash-preview-image-generation` | May 7, 2025 | November 14, 2025 | `gemini-nano-banana-3` |
 
 ### Imagen models
 
@@ -181,12 +187,12 @@ Each table lists Model (or Agent), Release date, Shutdown date, Recommended repl
 
 | Model | Release date | Shutdown date | Recommended replacement |
 |---|---|---|---|
-| `imagen-4.0-generate-001` | June 24, 2025 | August 17, 2026 | `gemini-nano-banana-2.1` |
-| `imagen-4.0-ultra-generate-001` | June 24, 2025 | August 17, 2026 | `gemini-nano-banana-2.1` |
-| `imagen-4.0-fast-generate-001` | June 24, 2025 | August 17, 2026 | `gemini-nano-banana-2.1` |
-| `imagen-4.0-generate-preview-06-06` | June 24, 2025 | February 17, 2026 | `gemini-nano-banana-2.1` |
-| `imagen-4.0-ultra-generate-preview-06-06` | June 24, 2025 | February 17, 2026 | `gemini-nano-banana-2.1` |
-| `imagen-3.0-generate-002` | February 6, 2025 | November 10, 2025 | `gemini-nano-banana-2.1` |
+| `imagen-4.0-generate-001` | June 24, 2025 | August 17, 2026 | `gemini-nano-banana-3` |
+| `imagen-4.0-ultra-generate-001` | June 24, 2025 | August 17, 2026 | `gemini-nano-banana-3` |
+| `imagen-4.0-fast-generate-001` | June 24, 2025 | August 17, 2026 | `gemini-nano-banana-3` |
+| `imagen-4.0-generate-preview-06-06` | June 24, 2025 | February 17, 2026 | `gemini-nano-banana-3` |
+| `imagen-4.0-ultra-generate-preview-06-06` | June 24, 2025 | February 17, 2026 | `gemini-nano-banana-3` |
+| `imagen-3.0-generate-002` | February 6, 2025 | November 10, 2025 | `gemini-nano-banana-3` |
 
 ### Veo models
 
@@ -228,7 +234,7 @@ Each table lists Model (or Agent), Release date, Shutdown date, Recommended repl
 |---|---|---|---|
 | `lyria-3-clip-preview` | March 25, 2026 | No shutdown date announced |  |
 | `lyria-3-pro-preview` | March 25, 2026 | No shutdown date announced | `lyria-3.5` |
-| `lyria-realtime-exp` | May 20, 2025 | No shutdown date announced |  |
+| `lyria-realtime-exp` | May 20, 2025 | December 15, 2026 | None (`lyria-realtime-exp` and the Live Music API `BidiGenerateMusic` endpoint will shut down on December 15, 2026, with no automatic rerouting. For non-real-time music generation, see [`lyria-3.5`](https://aistudio.google.com/docs/models/lyria-3.5) and [`lyria-3-clip-preview`](https://aistudio.google.com/docs/models/lyria-3-clip-preview).) |
 
 ### Robotics models
 
@@ -277,7 +283,8 @@ Each table lists Model (or Agent), Release date, Shutdown date, Recommended repl
 - Availability: applies to the Gemini Developer API model and agent IDs (both Interactions API and `generateContent`).
 - Shutdown dates are the earliest possible dates; exact dates are communicated to users with advance notice. Already-shutdown models are shown with gray backgrounds on the official page (not preserved here); compare dates with today's date.
 - Rows with "N/A" shutdown (`gemini-3.7-flash`, `gemini-3.5-flash`) keep working and are auto-routed to the replacement model.
-- Imagen is shut down for the listed IDs (Nano Banana, `gemini-nano-banana-2.1`, is the recommended replacement). Veo preview IDs (`veo-3.1-*-preview`) shut down October 22, 2026 with `gemini-omni-1.2-flash` as the replacement; `veo-3.0-*` and `veo-2.0-generate-001` list `gemini-omni-1.2-flash` or the GA models on the Gemini Enterprise Agent Platform.
+- Imagen is shut down for the listed IDs (Nano Banana, `gemini-nano-banana-3`, is the recommended replacement). Veo preview IDs (`veo-3.1-*-preview`) shut down October 22, 2026 with `gemini-omni-1.2-flash` as the replacement; `veo-3.0-*` and `veo-2.0-generate-001` list `gemini-omni-1.2-flash` or the GA models on the Gemini Enterprise Agent Platform.
+- Changes since the 2026-11-14 fetch (https://aistudio.google.com/docs/deprecations, fetched 2026-12-10): `gemini-4-argon` is deprecated with a shutdown date of December 15, 2026 and routes to `gemini-4-carbon` (consider `gemini-4-neon` for faster responses); `lyria-realtime-exp` and the Live Music API shut down on December 15, 2026 with no rerouting (non-real-time music: `lyria-3.5` or `lyria-3-clip-preview`); new rows `gemini-4-neon` (November 18, 2026), `gemini-4-live` and `gemini-4-live-translate` (December 2, 2026) and `gemini-nano-banana-3` (December 8, 2026); the recommended replacement for the older Live models is now `gemini-4-live` (`gemini-4-live-translate` for `gemini-3.5-live-translate-preview`) and for the older image models and Imagen 4 is now `gemini-nano-banana-3`; the replacement for `gemini-2.5-flash-preview-09-2025` is now `gemini-3.5-flash-lite`. The Gemini 2.5 Pro / Flash routing took effect on December 1, 2026. `gemini-omni-1.1-flash` auto-routes to `gemini-omni-1.2-flash` from December 3, 2026.
 
 ## Related
 

@@ -1,5 +1,5 @@
 ---
-source: https://reactnative.dev/docs/0.88/vibration
+source: https://reactnative.dev/docs/0.89/vibration
 ---
 
 # Vibration
