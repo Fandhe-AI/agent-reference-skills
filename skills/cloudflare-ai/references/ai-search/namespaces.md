@@ -68,10 +68,10 @@ Bind individual instances of the `default` namespace with `ai_search`:
 - A namespace can expose its own public `/search`, `/chat/completions`, and `/mcp` endpoints; see namespace-public-endpoints.md.
 - The binding manages instances inside its namespace only. To create, update, or delete namespaces themselves, use the REST API, Terraform, or Wrangler (see namespaces-rest-api.md, namespaces-terraform.md).
 - Terraform: from Cloudflare Terraform provider v5.29.0, use `cloudflare_ai_search_namespace` to create a namespace and set `namespace` on `cloudflare_ai_search_instance`; if omitted the instance is created in `default`. Changing `namespace` on an existing instance replaces it (see instances-terraform.md).
-- Source: https://developers.cloudflare.com/ai-search/concepts/namespaces/ (pin 34d908a / fetched 2026-11-14)
+- Source: https://developers.cloudflare.com/ai-search/concepts/namespaces/ (cloudflare-docs production e254aca, retrieved 2026-12-10)
 - Binding mechanics (`env`, `wrangler.jsonc`) are covered by the cloudflare-workers and cloudflare-wrangler skills.
 - The namespace binding requires a compatibility date of `2026-03-27` or later. With Wrangler it also needs `@cloudflare/workers-types` 4.20260304.0 and `wrangler` 4.68.1 or later; with `cf`, run `cf workers types` to generate types (or use `@cloudflare/workers-types` 4.20260304.0 or later).
-- In `cloudflare.config.ts` the namespace binding is `bindings.aiSearchNamespace({ namespace, dev: { remote: true } })` and the instance binding is `bindings.aiSearch({ name })`. Source: https://developers.cloudflare.com/ai-search/concepts/namespaces/ (cloudflare-docs production e254aca, retrieved 2026-12-10).
+- In `cloudflare.config.ts` the namespace binding is `bindings.aiSearchNamespace({ namespace, dev: { remote: true } })` and the instance binding is `bindings.aiSearch({ name })`.
 
 ## Related
 

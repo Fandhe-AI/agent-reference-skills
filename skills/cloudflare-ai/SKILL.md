@@ -273,4 +273,4 @@ skills/cloudflare-ai/
 | チャンク分割・filtering・reranking・similarity cache を調整したい | ai-search | [references/ai-search/README.md](references/ai-search/README.md) |
 | AutoRAG からの移行・namespaces・マルチテナント構成・公開エンドポイントを設定したい | ai-search | [references/ai-search/README.md](references/ai-search/README.md) |
 | 典型的な使い方を知りたい（AI Gateway 経由の推論・AI Search の実例・Search for Agents） | samples | [samples/README.md](samples/README.md) |
-| インストール・CLI コマンド（wrangler・REST 呼び出し）を知りたい | scripts | [scripts/README.md](scripts/README.md) |
+| インストール・CLI コマンド（wrangler・cf・REST 呼び出し）を知りたい | scripts | [scripts/README.md](scripts/README.md) |

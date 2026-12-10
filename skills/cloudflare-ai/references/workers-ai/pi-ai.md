@@ -87,7 +87,7 @@ const ai = createAI({ binding: env.AI, id: "my-gateway" });
 - `ai.streamSimple()` and `ai.completeSimple()` take Pi AI's simple options (`reasoning`, `maxTokens`).
 - Gateway options, catalog models, fallback: the cloudflare-agents skill (models: pi-ai; harnesses: pi; https://developers.cloudflare.com/agents/). The Agents SDK is outside this category.
 - The Vercel `ai` package equivalent is on the ai-sdk page; its API belongs to vercel-ai-sdk.
-- `createAI` now needs `@earendil-works/pi-ai@~1.8.0` (previously `~1.5.0`). Worker configuration can also be written in `cloudflare.config.ts` for the Cloudflare CLI (`cf`): `env: { AI: bindings.ai({ dev: { remote: true } }) }` with `defineConfig` / `bindings` from `cf/config`; Workers AI has no local simulation, so `dev: { remote: true }` makes `cf dev` run inference remotely (standard usage charges apply). Source: https://developers.cloudflare.com/workers-ai/configuration/pi-ai/ (cloudflare-docs production e254aca, retrieved 2026-12-10).
+- Worker configuration can also be written in `cloudflare.config.ts` for the Cloudflare CLI (`cf`): `env: { AI: bindings.ai({ dev: { remote: true } }) }` with `defineConfig` / `bindings` from `cf/config`; Workers AI has no local simulation, so `dev: { remote: true }` makes `cf dev` run inference remotely (standard usage charges apply). Source: https://developers.cloudflare.com/workers-ai/configuration/pi-ai/ (cloudflare-docs production e254aca, retrieved 2026-12-10).
 
 ## Related
 

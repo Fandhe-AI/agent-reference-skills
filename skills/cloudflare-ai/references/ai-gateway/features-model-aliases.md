@@ -91,7 +91,7 @@ Path prefix `/client/v4/accounts/{account_id}/ai-gateway/gateways/{gateway_id}`;
 
 ## Notes
 
-- Source: https://developers.cloudflare.com/ai-gateway/features/routing/model-aliases/ (pin 34d908a / fetched 2026-11-14); changelog https://developers.cloudflare.com/changelog/ai-gateway/2026-11-04-model-aliases/.
+- Source: https://developers.cloudflare.com/ai-gateway/features/routing/model-aliases/ (cloudflare-docs production e254aca, retrieved 2026-12-10); changelog https://developers.cloudflare.com/changelog/ai-gateway/2026-11-04-model-aliases/.
 - Dashboard: gateway > **Routing** > **Create alias**; enter a name (the dashboard adds `custom/`), pick models (drag to order; **Add model** for fallbacks), choose a routing algorithm. Renaming changes the name the application must request. Config changes can take time to reach other locations; a request may use a cached alias configuration while it refreshes.
 - Prerequisites: a gateway with authentication on, plus Unified Billing or stored provider keys for the models. Calling the REST API needs a Cloudflare API token with **Account** > **Workers AI** > **Read**, which differs from the AI Gateway permissions used to manage aliases. Not every catalog model is available as an alias target.
 - Routing options supplied with a request override the alias's saved algorithm. Only models and providers that support the request format and pass gateway checks are eligible; fallback does not bypass authentication, billing, or gateway policies.

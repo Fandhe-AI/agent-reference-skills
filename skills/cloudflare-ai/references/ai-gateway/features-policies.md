@@ -31,9 +31,12 @@ curl "https://api.cloudflare.com/client/v4/accounts/{account_id}/ai-gateway/gate
 
 Identity without Cloudflare Access comes from the `cf-aig-metadata` header (referenced as `metadata.<key>`):
 
+Adapted (not in the official docs): added the `cf-aig-authorization` header, required for gateways with authentication enabled (see `configuration-authentication.md`), and quoted the URL variables. See Notes.
+
 ```bash
-curl https://gateway.ai.cloudflare.com/v1/$ACCOUNT_ID/$GATEWAY_ID/openai/chat/completions \
+curl "https://gateway.ai.cloudflare.com/v1/${ACCOUNT_ID}/${GATEWAY_ID}/openai/chat/completions" \
   --header "Authorization: Bearer $OPENAI_API_KEY" \
+  --header "cf-aig-authorization: Bearer $CLOUDFLARE_API_TOKEN" \
   --header "Content-Type: application/json" \
   --header 'cf-aig-metadata: {"user_id": "user-1234", "team": "research"}' \
   --data '{
@@ -133,6 +136,7 @@ cf.country == "US"
 
 ## Notes
 
+- Adapted from the official docs: the `cf-aig-metadata` curl example adds `cf-aig-authorization: Bearer $CLOUDFLARE_API_TOKEN` because new gateways require authentication, and quotes the URL.
 - Source: https://developers.cloudflare.com/ai-gateway/features/policies/ (cloudflare-docs production e254aca, retrieved 2026-12-10). The official API examples render `{account_id}` as `%7Baccount_id%7D` in the Markdown twin; the page source uses `{account_id}`, which is kept here.
 - Evaluation: every policy is evaluated; creation order is irrelevant. A matching block always wins (`403`). Remaining matches are grouped by resolved actor and resource into budget buckets; an `Allow without a cap` policy in a bucket skips the spend check, several caps with the same window take the highest amount, and the request must be under the limit in every bucket (`429` otherwise). No match returns `403` (default deny).
 - The first policy turns on enforcement: with no enabled policies everything is allowed; after the first, requests matching no policy are blocked. Add an Everyone / All models policy first.

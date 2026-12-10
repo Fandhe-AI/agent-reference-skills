@@ -311,7 +311,7 @@ curl -X POST "https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT
 
 ## Notes
 
-- Source: https://developers.cloudflare.com/ai-search/get-started/cli/, https://developers.cloudflare.com/ai-search/api/namespaces/rest-api/, and https://developers.cloudflare.com/ai-search/configuration/data-source/d1/ (pin 34d908a / fetched 2026-11-14)
+- Source: https://developers.cloudflare.com/ai-search/get-started/cli/, https://developers.cloudflare.com/ai-search/api/namespaces/rest-api/, and https://developers.cloudflare.com/ai-search/configuration/data-source/d1/ (cloudflare-docs production e254aca, retrieved 2026-12-10)
 - Corrected from the official docs: Wrangler is installed locally with `npm install wrangler`, so bare `wrangler` is not on `PATH` unless also installed globally; every command uses `npx wrangler`.
 - Corrected from the official docs: the Wrangler web-crawler example uses `--source developers.cloudflare.com`, but the website data source page states that only domains onboarded onto the same Cloudflare account can be crawled; `example.com` (as in the REST example) stands in for your own domain.
 - Adapted from the official docs: REST examples read `CLOUDFLARE_ACCOUNT_ID` / `CLOUDFLARE_API_TOKEN` from the environment. The token needs the Account permissions `AI Search:Edit` and `AI Search:Run`.

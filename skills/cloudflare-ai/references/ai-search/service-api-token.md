@@ -66,8 +66,8 @@ Use the returned `id` as `token_id`:
 - Adapted from the official docs: the creator token is read from an environment variable instead of an inline literal in the create command.
 - The permission group id `9e9b428a0bcd46fd80e580b46a69963c` is the AI Search Index Engine permission as given in the source.
 - Related errors: `7012`, `7075`, `7076`, instance error `bucket_unauthorized`; for D1, a token that cannot read the database pauses the instance with status `paused_invalid_api_token` (see error-codes.md).
-- Source: https://developers.cloudflare.com/ai-search/configuration/indexing/service-api-token/ (pin 34d908a / fetched 2026-11-14)
-- The dashboard and Wrangler create and register a service API token automatically the first time you create an R2-backed instance. With the Cloudflare CLI (`cf`), the REST API, or a Workers binding on an account without a token, register one first: `cf ai-search tokens create "AI Search Service Token" --api-token-id "<CF_API_ID>" --api-token "<CF_API_KEY>"`, list with `cf ai-search tokens list`, and pass `--token-id` when creating the instance. Source: https://developers.cloudflare.com/ai-search/configuration/indexing/service-api-token/ (cloudflare-docs production e254aca, retrieved 2026-12-10).
+- Source: https://developers.cloudflare.com/ai-search/configuration/indexing/service-api-token/ (cloudflare-docs production e254aca, retrieved 2026-12-10)
+- The dashboard and Wrangler create and register a service API token automatically the first time you create an R2-backed instance. With the Cloudflare CLI (`cf`), the REST API, or a Workers binding on an account without a token, register one first: `cf ai-search tokens create "AI Search Service Token" --api-token-id "<CF_API_ID>" --api-token "<CF_API_KEY>"`, list with `cf ai-search tokens list`, and pass `--token-id` when creating the instance.
 
 ## Related
 
