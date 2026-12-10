@@ -561,9 +561,31 @@ NOTES
     This command is currently in beta and might change without notice.
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud beta` | `--account=ACCOUNT` | GLOBAL FLAGS | Google Cloud user account to use for invocation. |
+| `gcloud beta` | `--billing-project=BILLING_PROJECT` | GLOBAL FLAGS | The Google Cloud project that will be charged quota for operations performed in gcloud. |
+| `gcloud beta` | `--configuration=CONFIGURATION` | GLOBAL FLAGS | Named configuration to use for this command invocation. |
+| `gcloud beta` | `--flags-file=YAML_FILE` | GLOBAL FLAGS | A YAML or JSON file that specifies a --flag:value dictionary. |
+| `gcloud beta` | `--flatten=[KEY,...]` | GLOBAL FLAGS | Flatten output resource slices in KEY into separate records for each item in each slice. |
+| `gcloud beta` | `--format=FORMAT` | GLOBAL FLAGS | Sets the format for printing command output resources. |
+| `gcloud beta` | `--help` | GLOBAL FLAGS | Display detailed help. |
+| `gcloud beta` | `--project=PROJECT_ID` | GLOBAL FLAGS | The Google Cloud project ID to use for this invocation. |
+| `gcloud beta` | `--quiet, -q` | GLOBAL FLAGS | Disable all interactive prompts when running gcloud commands. |
+| `gcloud beta` | `--verbosity=VERBOSITY` | GLOBAL FLAGS | Sets the verbosity level for this command invocation. Default: "warning". |
+| `gcloud beta` | `--version, -v` | GLOBAL FLAGS | Print version information and exit. |
+| `gcloud beta` | `--access-token-file=ACCESS_TOKEN_FILE` | OTHER FLAGS | A file path to read the access token. |
+| `gcloud beta` | `--impersonate-service-account=SERVICE_ACCOUNT_EMAILS` | OTHER FLAGS | All API requests for this gcloud invocation, instead of using the currently selected account, will be made as the given service account or target service account in an impersonation delegation chain. |
+| `gcloud beta` | `--log-http` | OTHER FLAGS | Log all HTTP server requests and responses to stderr. |
+| `gcloud beta` | `--trace-token=TRACE_TOKEN` | OTHER FLAGS | Token used to route traces of service requests for investigation of issues. |
+| `gcloud beta` | `--user-output-enabled` | OTHER FLAGS | Print user intended output to the console. |
+
 ## Notes
 
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: ga.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: beta.
 - Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/beta (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
