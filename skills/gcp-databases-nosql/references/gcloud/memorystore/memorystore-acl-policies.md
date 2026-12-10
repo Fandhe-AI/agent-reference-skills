@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud memorystore acl-policies create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud memorystore acl-policies create - create aclPolicies
@@ -25,7 +27,8 @@ DESCRIPTION
 EXAMPLES
     To create the aclPolicy, run:
 
-        $ gcloud memorystore acl-policies create
+        $ gcloud memorystore acl-policies create \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      AclPolicy resource - Identifier. Full resource path of the ACL policy. The
@@ -112,10 +115,13 @@ Adapted (not in the official docs): runnable form of the example(s) above: the c
 ```bash
 gcloud memorystore acl-policies create my-acl-policy \
     --location=us-central1 \
-    --rules=rule=RULE,username=USERNAME
+    --rules=rule=RULE,username=USERNAME \
+    --project=PROJECT_ID
 ```
 
 ### gcloud memorystore acl-policies delete
+
+Adapted (not in the official docs): in this help text, the `gcloud memorystore acl-policies delete` example adds the arguments that the SYNOPSIS requires (`ACL_POLICY --location=LOCATION`) and the target project (`--project=PROJECT_ID`); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -132,7 +138,7 @@ DESCRIPTION
 EXAMPLES
     To delete the aclPolicy, run:
 
-        $ gcloud memorystore acl-policies delete
+        $ gcloud memorystore acl-policies delete ACL_POLICY --location=LOCATION --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      AclPolicy resource - Memorystore ACL policy resource name using the form:
@@ -201,11 +207,14 @@ NOTES
 Adapted (not in the official docs): runnable form of the example(s) above: the corrections listed in Notes are applied.
 
 ```bash
-gcloud memorystore acl-policies delete my-acl-policy \
-    --location=us-central1
+gcloud memorystore acl-policies delete ACL_POLICY_ID \
+    --location=us-central1 \
+    --project=PROJECT_ID
 ```
 
 ### gcloud memorystore acl-policies describe
+
+Adapted (not in the official docs): in this help text, the `gcloud memorystore acl-policies describe` example adds the arguments that the SYNOPSIS requires (`ACL_POLICY --location=LOCATION`) and the target project (`--project=PROJECT_ID`); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -221,7 +230,7 @@ DESCRIPTION
 EXAMPLES
     To describe the aclPolicy, run:
 
-        $ gcloud memorystore acl-policies describe
+        $ gcloud memorystore acl-policies describe ACL_POLICY --location=LOCATION --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      AclPolicy resource - Memorystore ACL policy resource name using the form:
@@ -278,11 +287,14 @@ NOTES
 Adapted (not in the official docs): runnable form of the example(s) above: the corrections listed in Notes are applied.
 
 ```bash
-gcloud memorystore acl-policies describe my-acl-policy \
-    --location=us-central1
+gcloud memorystore acl-policies describe ACL_POLICY_ID \
+    --location=us-central1 \
+    --project=PROJECT_ID
 ```
 
 ### gcloud memorystore acl-policies list
+
+Adapted (not in the official docs): in this help text, the `gcloud memorystore acl-policies list` example adds the arguments that the SYNOPSIS requires (`--location=LOCATION`) and the target project (`--project=PROJECT_ID`); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -299,7 +311,7 @@ DESCRIPTION
 EXAMPLES
     To list all aclPolicies, run:
 
-        $ gcloud memorystore acl-policies list
+        $ gcloud memorystore acl-policies list --location=LOCATION --project=PROJECT_ID
 
 REQUIRED FLAGS
      Location resource - The resource name of the ACL policy location using the
@@ -383,6 +395,8 @@ gcloud memorystore acl-policies list \
 
 ### gcloud memorystore acl-policies revisions describe
 
+Adapted (not in the official docs): in this help text, the `gcloud memorystore acl-policies revisions describe` example adds the arguments that the SYNOPSIS requires (`REVISION --acl-policy=ACL_POLICY --location=LOCATION`) and the target project (`--project=PROJECT_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud memorystore acl-policies revisions describe - describe
@@ -399,7 +413,7 @@ DESCRIPTION
 EXAMPLES
     To describe the aclPolicyRevision, run:
 
-        $ gcloud memorystore acl-policies revisions describe
+        $ gcloud memorystore acl-policies revisions describe REVISION --acl-policy=ACL_POLICY --location=LOCATION --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Revision resource - Memorystore ACL policy revision resource name using
@@ -473,6 +487,8 @@ gcloud memorystore acl-policies revisions describe REVISION \
 
 ### gcloud memorystore acl-policies revisions list
 
+Adapted (not in the official docs): in this help text, the `gcloud memorystore acl-policies revisions list` example adds the arguments that the SYNOPSIS requires (`--acl-policy=ACL_POLICY --location=LOCATION`) and the target project (`--project=PROJECT_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud memorystore acl-policies revisions list - list aclPolicyRevisions
@@ -489,7 +505,7 @@ DESCRIPTION
 EXAMPLES
     To list all aclPolicyRevisions, run:
 
-        $ gcloud memorystore acl-policies revisions list
+        $ gcloud memorystore acl-policies revisions list --acl-policy=ACL_POLICY --location=LOCATION --project=PROJECT_ID
 
 REQUIRED FLAGS
      AclPolicy resource - The resource name of the ACL policy to list revisions
@@ -586,6 +602,8 @@ gcloud memorystore acl-policies revisions list \
 
 ### gcloud memorystore acl-policies update
 
+Adapted (not in the official docs): in this help text, the `gcloud memorystore acl-policies update` example adds the arguments that the SYNOPSIS requires (`ACL_POLICY --location=LOCATION`) and the target project (`--project=PROJECT_ID`); the `update` example is removed (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud memorystore acl-policies update - update aclPolicies
@@ -600,11 +618,6 @@ SYNOPSIS
 
 DESCRIPTION
     Update an aclPolicy
-
-EXAMPLES
-    To update the aclPolicy, run:
-
-        $ gcloud memorystore acl-policies update
 
 POSITIONAL ARGUMENTS
      AclPolicy resource - Identifier. Full resource path of the ACL policy. The
@@ -754,9 +767,10 @@ NOTES
 Adapted (not in the official docs): runnable form of the example(s) above: the corrections listed in Notes are applied.
 
 ```bash
-gcloud memorystore acl-policies update my-acl-policy \
+gcloud memorystore acl-policies update ACL_POLICY_ID \
     --location=us-central1 \
-    --add-rules=rule=RULE,username=USERNAME
+    --add-rules=rule=RULE,username=USERNAME \
+    --project=PROJECT_ID
 ```
 
 ### gcloud beta memorystore acl-policies create
@@ -939,13 +953,59 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud memorystore acl-policies create` | `ACL_POLICY` | POSITIONAL ARGUMENTS | ID of the aclPolicy or fully qualified identifier for the aclPolicy. |
+| `gcloud memorystore acl-policies create` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location id of the aclPolicy resource. |
+| `gcloud memorystore acl-policies create` | `--rules=[rule=RULE],[username=USERNAME]` | REQUIRED FLAGS | Required, The ACL rules within the ACL policy. |
+| `gcloud memorystore acl-policies create` | `--request-id=REQUEST_ID` | OPTIONAL FLAGS | Idempotent request UUID. . |
+| `gcloud memorystore acl-policies delete` | `ACL_POLICY` | POSITIONAL ARGUMENTS | ID of the aclPolicy or fully qualified identifier for the aclPolicy. |
+| `gcloud memorystore acl-policies delete` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location id of the aclPolicy resource. |
+| `gcloud memorystore acl-policies delete` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud memorystore acl-policies delete` | `--etag=ETAG` | FLAGS | Etag of the ACL policy. |
+| `gcloud memorystore acl-policies delete` | `--request-id=REQUEST_ID` | FLAGS | Idempotent request UUID. |
+| `gcloud memorystore acl-policies describe` | `ACL_POLICY` | POSITIONAL ARGUMENTS | ID of the aclPolicy or fully qualified identifier for the aclPolicy. |
+| `gcloud memorystore acl-policies describe` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location id of the aclPolicy resource. |
+| `gcloud memorystore acl-policies list` | `--location=LOCATION` | REQUIRED FLAGS | ID of the location or fully qualified identifier for the location. |
+| `gcloud memorystore acl-policies list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud memorystore acl-policies list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud memorystore acl-policies list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud memorystore acl-policies list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud memorystore acl-policies list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud memorystore acl-policies revisions describe` | `REVISION` | POSITIONAL ARGUMENTS | ID of the revision or fully qualified identifier for the revision. |
+| `gcloud memorystore acl-policies revisions describe` | `--acl-policy=ACL_POLICY` | POSITIONAL ARGUMENTS | The aclPolicy id of the revision resource. |
+| `gcloud memorystore acl-policies revisions describe` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location id of the revision resource. |
+| `gcloud memorystore acl-policies revisions list` | `--acl-policy=ACL_POLICY` | REQUIRED FLAGS | ID of the aclPolicy or fully qualified identifier for the aclPolicy. |
+| `gcloud memorystore acl-policies revisions list` | `--location=LOCATION` | REQUIRED FLAGS | The location id of the aclPolicy resource. |
+| `gcloud memorystore acl-policies revisions list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud memorystore acl-policies revisions list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud memorystore acl-policies revisions list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud memorystore acl-policies revisions list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud memorystore acl-policies revisions list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud memorystore acl-policies update` | `ACL_POLICY` | POSITIONAL ARGUMENTS | ID of the aclPolicy or fully qualified identifier for the aclPolicy. |
+| `gcloud memorystore acl-policies update` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location id of the aclPolicy resource. |
+| `gcloud memorystore acl-policies update` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud memorystore acl-policies update` | `--request-id=REQUEST_ID` | FLAGS | Idempotent request UUID. |
+| `gcloud memorystore acl-policies update` | `--rules=[rule=RULE],[username=USERNAME]` | FLAGS | Set rules to new value. |
+| `gcloud memorystore acl-policies update` | `--add-rules=[rule=RULE],[username=USERNAME]` | FLAGS | Add new value to rules list. |
+| `gcloud memorystore acl-policies update` | `--clear-rules` | FLAGS | Clear rules value and set to empty list. |
+| `gcloud memorystore acl-policies update` | `--remove-rules=[rule=RULE],[username=USERNAME]` | FLAGS | Remove existing value from rules list. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`ACL_POLICY_ID`), also in their descriptions.
+- Corrected from the official docs (examples that give only the command): the examples of `gcloud memorystore acl-policies delete` (added: `ACL_POLICY --location=LOCATION`); `gcloud memorystore acl-policies describe` (added: `ACL_POLICY --location=LOCATION`); `gcloud memorystore acl-policies list` (added: `--location=LOCATION`); `gcloud memorystore acl-policies revisions describe` (added: `REVISION --acl-policy=ACL_POLICY --location=LOCATION`); `gcloud memorystore acl-policies revisions list` (added: `--acl-policy=ACL_POLICY --location=LOCATION`); `gcloud memorystore acl-policies update` (added: `ACL_POLICY --location=LOCATION`) in `gcloud help` give only the command, without the arguments that the SYNOPSIS requires; the examples here add them as the SYNOPSIS placeholders, plus `--project=PROJECT_ID` so that the command does not act on the `core/project` property. Replace them with your values.
+- Incomplete example: the `gcloud memorystore acl-policies update` example names no field to change, and its SYNOPSIS has no update flag that takes a single value to use as a placeholder; add the update flags for the fields to change (see the flags on this page).
+- Removed from the official examples: the `gcloud memorystore acl-policies update` example in `gcloud help` names no field to change, and its SYNOPSIS has no update flag that takes a single value to use as a placeholder; see the update flags on this page.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Corrected from the official docs (runnable form only; the help text above is verbatim): the examples give only the command, without the ACL policy and `--location` (and `--rules` for `create`) that the SYNOPSIS requires (gcloud 593.0.0: "Must be specified"); the runnable form adds sample values; `update` adds a rule with `--add-rules`, since an update without a change flag has nothing to apply. Replace `RULE` with a Valkey ACL rule (https://valkey.io/topics/acl/) and quote it when it contains spaces, and `USERNAME` with the IAM user or service account.
-- Corrected from the official docs (runnable form only; the help text above is verbatim): the examples give only the command, without the revision, `--acl-policy` and `--location` that the SYNOPSIS requires (gcloud 593.0.0: "Must be specified"); the runnable form adds sample values.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the examples give only the command, without the ACL policy and `--location` (and `--rules` for `create`) that the SYNOPSIS requires (gcloud 593.0.0: "Must be specified"); the runnable form adds sample values; `update` adds a rule with `--add-rules`, since an update without a change flag has nothing to apply. Replace `RULE` with a Valkey ACL rule (https://valkey.io/topics/acl/) and quote it when it contains spaces, and `USERNAME` with the IAM user or service account.
+- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the examples give only the command, without the revision, `--acl-policy` and `--location` that the SYNOPSIS requires (gcloud 593.0.0: "Must be specified"); the runnable form adds sample values.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected and Removed lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected and Removed lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/memorystore/acl-policies (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
