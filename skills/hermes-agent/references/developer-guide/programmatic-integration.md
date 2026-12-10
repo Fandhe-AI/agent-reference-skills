@@ -73,7 +73,7 @@ Terminal run status:
 | Gateway shutdown during run (`/v1/runs` only) | `interrupted` | `run.interrupted` |
 | Ended without finishing (iteration budget, partial) | `failed` | `run.failed` (`partial`, `turn_exit_reason`, `output`) |
 
-Pi-style RPC mapping: `prompt` -> `prompt.submit`; `steer` -> `session.steer`; `follow_up` -> `prompt.submit` queued; `abort` -> `session.interrupt`; `set_model` -> `command.dispatch` `/model <provider:model>`; `compact` -> `session.compress`; `get_state` -> `session.status`; `get_messages` -> `session.history`; `switch_session` -> `session.resume`; `fork` -> `session.branch`; `ui_request` / `ui_response` -> server-to-client requests answered by JSON-RPC responses.
+Pi-style RPC mapping (standalone `tui_gateway` process; on the shared gateway `compact`, `get_state` and `fork` are refused with `-32601` because `session.compress`, `session.status` and `session.branch` are not served there): `prompt` -> `prompt.submit`; `steer` -> `session.steer`; `follow_up` -> `prompt.submit` queued; `abort` -> `session.interrupt`; `set_model` -> `command.dispatch` `/model <provider:model>`; `compact` -> `session.compress`; `get_state` -> `session.status`; `get_messages` -> `session.history`; `switch_session` -> `session.resume`; `fork` -> `session.branch`; `ui_request` / `ui_response` -> server-to-client requests answered by JSON-RPC responses.
 
 ## Notes
 

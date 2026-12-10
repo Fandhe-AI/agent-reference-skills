@@ -288,7 +288,7 @@ Moved internal modules stay importable under their old names for pinned catalog 
 | Import | What it gives you |
 |---|---|
 | `agent.file_safety.get_read_block_error(path)` / `raise_if_read_blocked(path)` | Error string (or `ValueError`) if Hermes's file tools would refuse to read `path`; pass an absolute path |
-| `agent.file_safety.get_write_denied_error(path)` / `is_write_denied(path)` | Same for writes (credential stores, skills-hub cache, project `.env`, `/proc`, outside `HERMES_WRITE_SAFE_ROOT`) |
+| `agent.file_safety.get_write_denied_error(path)` / `is_write_denied(path)` | Same for writes (credential stores, skills-hub cache, `/proc`, outside `HERMES_WRITE_SAFE_ROOT`; project-local `.env` files are read-denied but writable) |
 | `hermes_yaml.safe_load(text)` / `safe_dump(data)` | The YAML reader and writer Hermes uses; Hermes does not ship PyYAML |
 | `hermes_cli.urllib_security.open_credentialed_url(request, timeout=...)` | Opens a `urllib.request.Request` dropping credential headers when a redirect leaves the original origin |
 | `agent.retry_utils.parse_retry_after_seconds(value)` | Seconds from a `Retry-After` value or headers mapping (float clamped at `0.0`), or `None` |
