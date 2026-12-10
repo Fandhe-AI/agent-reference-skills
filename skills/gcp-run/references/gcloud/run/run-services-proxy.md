@@ -38,7 +38,7 @@ EXAMPLES
         $ gcloud run services proxy SERVICE_ID --port=8080 \
             --project=PROJECT_ID
 
-    To proxy the existing traffic tag 'my-tag' on the service 'my-service:
+    To proxy the existing traffic tag 'my-tag' on the service 'SERVICE_ID:
 
         $ gcloud run services proxy SERVICE_ID --tag=my-tag \
             --project=PROJECT_ID
