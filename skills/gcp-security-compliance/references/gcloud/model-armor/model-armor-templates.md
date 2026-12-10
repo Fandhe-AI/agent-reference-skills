@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud model-armor templates create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder; the example starts on its own line instead of after "run:" (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud model-armor templates create - create Model Armor Template
@@ -28,9 +30,12 @@ DESCRIPTION
     Creates a new Template in a given project and location.
 
 EXAMPLES
-    To create a Template, run:        $ gcloud model-armor templates create my-template \
+    To create a Template, run:
+
+        $ gcloud model-armor templates create my-template \
             --location=us-central1 \
-            --malicious-uri-filter-settings-enforcement=enabled
+            --malicious-uri-filter-settings-enforcement=enabled \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Template resource - Identifier. name of resource The arguments in this
@@ -313,15 +318,9 @@ NOTES
         $ gcloud beta model-armor templates create
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: the corrections listed in Notes are applied.
-
-```bash
-gcloud model-armor templates create my-template \
-    --location=us-central1 \
-    --malicious-uri-filter-settings-enforcement=enabled
-```
-
 ### gcloud model-armor templates delete
+
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`TEMPLATE_ID`); the example starts on its own line instead of after "run:" (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -335,8 +334,11 @@ DESCRIPTION
     Deletes a Template.
 
 EXAMPLES
-    To delete a Template, run:        $ gcloud model-armor templates delete my-template \
-            --location=us-central1
+    To delete a Template, run:
+
+        $ gcloud model-armor templates delete TEMPLATE_ID \
+            --location=us-central1 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Template resource - Name of the resource The arguments in this group can
@@ -405,14 +407,9 @@ NOTES
         $ gcloud beta model-armor templates delete
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: the corrections listed in Notes are applied.
-
-```bash
-gcloud model-armor templates delete my-template \
-    --location=us-central1
-```
-
 ### gcloud model-armor templates describe
+
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`TEMPLATE_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the example starts on its own line instead of after "run:" (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -426,8 +423,11 @@ DESCRIPTION
     Gets a Template.
 
 EXAMPLES
-    To get a Template, run:        $ gcloud model-armor templates describe my-template \
-            --location=us-central1
+    To get a Template, run:
+
+        $ gcloud model-armor templates describe TEMPLATE_ID \
+            --location=us-central1 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Template resource - Name of the resource The arguments in this group can
@@ -480,14 +480,9 @@ NOTES
         $ gcloud beta model-armor templates describe
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: the corrections listed in Notes are applied.
-
-```bash
-gcloud model-armor templates describe my-template \
-    --location=us-central1
-```
-
 ### gcloud model-armor templates list
+
+Adapted (not in the official docs): in this help text, the example starts on its own line instead of after "run:" (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -502,7 +497,9 @@ DESCRIPTION
     Lists Templates in a given project and location.
 
 EXAMPLES
-    To list Templates in a given project and location, run:        $ gcloud model-armor templates list list --location=us-central1
+    To list Templates in a given project and location, run:
+
+        $ gcloud model-armor templates list list --location=us-central1
 
 REQUIRED FLAGS
      Location resource - Parent value for ListTemplatesRequest This represents
@@ -585,6 +582,8 @@ gcloud model-armor templates list \
 
 ### gcloud model-armor templates sanitize-model-response
 
+Adapted (not in the official docs): in this help text, the `sanitize-model-response` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`TEMPLATE_ID`); the example starts on its own line instead of after "run:" (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud model-armor templates sanitize-model-response - sanitize Model
@@ -602,9 +601,12 @@ DESCRIPTION
     Sanitizes a model response.
 
 EXAMPLES
-    To sanitize a model response, run:        $ gcloud model-armor templates sanitize-model-response my-template \
+    To sanitize a model response, run:
+
+        $ gcloud model-armor templates sanitize-model-response TEMPLATE_ID \
             --location=us-central1 \
-            --model-response-data="test-model-response"
+            --model-response-data="test-model-response" \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Template resource - Represents resource name of template e.g.
@@ -696,12 +698,15 @@ NOTES
 Adapted (not in the official docs): runnable form of the example(s) above: the corrections listed in Notes are applied.
 
 ```bash
-gcloud model-armor templates sanitize-model-response my-template \
+gcloud model-armor templates sanitize-model-response TEMPLATE_ID \
     --location=us-central1 \
-    --model-response-data-text="test-model-response"
+    --model-response-data-text="test-model-response" \
+    --project=PROJECT_ID
 ```
 
 ### gcloud model-armor templates sanitize-user-prompt
+
+Adapted (not in the official docs): in this help text, the `sanitize-user-prompt` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`TEMPLATE_ID`); the example starts on its own line instead of after "run:" (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -718,8 +723,11 @@ DESCRIPTION
     Sanitizes a user prompt.
 
 EXAMPLES
-    To sanitize a user prompt, run:        $ gcloud model-armor templates sanitize-user-prompt my-template \
-            --location=us-central1 --user-prompt-data="test-user-prompt"
+    To sanitize a user prompt, run:
+
+        $ gcloud model-armor templates sanitize-user-prompt TEMPLATE_ID \
+            --location=us-central1 --user-prompt-data="test-user-prompt" \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Template resource - Represents resource name of template e.g.
@@ -807,12 +815,15 @@ NOTES
 Adapted (not in the official docs): runnable form of the example(s) above: the corrections listed in Notes are applied.
 
 ```bash
-gcloud model-armor templates sanitize-user-prompt my-template \
+gcloud model-armor templates sanitize-user-prompt TEMPLATE_ID \
     --location=us-central1 \
-    --user-prompt-data-text="test-user-prompt"
+    --user-prompt-data-text="test-user-prompt" \
+    --project=PROJECT_ID
 ```
 
 ### gcloud model-armor templates update
+
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`TEMPLATE_ID`); the example starts on its own line instead of after "run:" (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -838,8 +849,11 @@ DESCRIPTION
     Updates a Template.
 
 EXAMPLES
-    To update a Template, run:        $ gcloud model-armor templates update my-template \
-            --location=us-central1 --clear-labels
+    To update a Template, run:
+
+        $ gcloud model-armor templates update TEMPLATE_ID \
+            --location=us-central1 --clear-labels \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Template resource - Identifier. name of resource The arguments in this
@@ -1245,14 +1259,6 @@ NOTES
         $ gcloud beta model-armor templates update
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: the corrections listed in Notes are applied.
-
-```bash
-gcloud model-armor templates update my-template \
-    --location=us-central1 \
-    --clear-labels
-```
-
 ### gcloud beta model-armor templates create
 
 ```text
@@ -1469,14 +1475,98 @@ SYNOPSIS
           | --remove-labels=REMOVE_LABELS] [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud model-armor templates create` | `TEMPLATE` | POSITIONAL ARGUMENTS | ID of the template or fully qualified identifier for the template. |
+| `gcloud model-armor templates create` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location id of the template resource. |
+| `gcloud model-armor templates create` | `--malicious-uri-filter-settings-enforcement=MALICIOUS_URI_FILTER_SETTINGS_ENFORCEMENT` | REQUIRED FLAGS | Tells whether the Malicious URI filter is enabled or disabled. |
+| `gcloud model-armor templates create` | `--rai-settings-filters=[confidenceLevel=CONFIDENCELEVEL],[filterType=FILTERTYPE]` | REQUIRED FLAGS | Required, List of Responsible AI filters enabled for template. |
+| `gcloud model-armor templates create` | `--basic-config-filter-enforcement=BASIC_CONFIG_FILTER_ENFORCEMENT` | REQUIRED FLAGS | Tells whether the Sensitive Data Protection basic config is enabled or disabled. |
+| `gcloud model-armor templates create` | `--advanced-config-deidentify-template=ADVANCED_CONFIG_DEIDENTIFY_TEMPLATE` | REQUIRED FLAGS | Optional Sensitive Data Protection Deidentify template resource name. |
+| `gcloud model-armor templates create` | `--advanced-config-inspect-template=ADVANCED_CONFIG_INSPECT_TEMPLATE` | REQUIRED FLAGS | Sensitive Data Protection inspect template resource name |
+| `gcloud model-armor templates create` | `--pi-and-jailbreak-filter-settings-confidence-level=PI_AND_JAILBREAK_FILTER_SETTINGS_CONFIDENCE_LEVEL` | REQUIRED FLAGS | Confidence level for this filter. |
+| `gcloud model-armor templates create` | `--pi-and-jailbreak-filter-settings-enforcement=PI_AND_JAILBREAK_FILTER_SETTINGS_ENFORCEMENT` | REQUIRED FLAGS | Tells whether Prompt injection and Jailbreak filter is enabled or disabled. |
+| `gcloud model-armor templates create` | `--labels=[LABELS,...]` | OPTIONAL FLAGS | Labels as key value pairs. |
+| `gcloud model-armor templates create` | `--request-id=REQUEST_ID` | OPTIONAL FLAGS | An optional request ID to identify requests. |
+| `gcloud model-armor templates create` | `--template-metadata-custom-llm-response-safety-error-code=TEMPLATE_METADATA_CUSTOM_LLM_RESPONSE_SAFETY_ERROR_CODE` | OPTIONAL FLAGS | Indicates the custom error code set by the user to be returned to the end user if the LLM response trips Model Armor filters. |
+| `gcloud model-armor templates create` | `--template-metadata-custom-llm-response-safety-error-message=TEMPLATE_METADATA_CUSTOM_LLM_RESPONSE_SAFETY_ERROR_MESSAGE` | OPTIONAL FLAGS | Indicates the custom error message set by the user to be returned to the end user if the LLM response trips Model Armor filters. |
+| `gcloud model-armor templates create` | `--template-metadata-custom-prompt-safety-error-code=TEMPLATE_METADATA_CUSTOM_PROMPT_SAFETY_ERROR_CODE` | OPTIONAL FLAGS | Indicates the custom error code set by the user to be returned to the end user by the service extension if the prompt trips Model Armor filters. |
+| `gcloud model-armor templates create` | `--template-metadata-custom-prompt-safety-error-message=TEMPLATE_METADATA_CUSTOM_PROMPT_SAFETY_ERROR_MESSAGE` | OPTIONAL FLAGS | Indicates the custom error message set by the user to be returned to the end user if the prompt trips Model Armor filters. |
+| `gcloud model-armor templates create` | `--template-metadata-ignore-partial-invocation-failures` | OPTIONAL FLAGS | If true, partial detector failures should be ignored. |
+| `gcloud model-armor templates create` | `--template-metadata-log-operations` | OPTIONAL FLAGS | If true, log template crud operations. |
+| `gcloud model-armor templates create` | `--template-metadata-log-sanitize-operations` | OPTIONAL FLAGS | If true, log sanitize operations. |
+| `gcloud model-armor templates create` | `--filter-version-selector=FILTER_VERSION_SELECTOR` | OPTIONAL FLAGS | Allows customers to pin to a specific, immutable Filter Version. |
+| `gcloud model-armor templates create` | `--filter-version-selector-alias=FILTER_VERSION_SELECTOR_ALIAS` | OPTIONAL FLAGS | Allows customers to use a predefined alias that dynamically points to a specific version based on internal upgrades. |
+| `gcloud model-armor templates delete` | `TEMPLATE` | POSITIONAL ARGUMENTS | ID of the template or fully qualified identifier for the template. |
+| `gcloud model-armor templates delete` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location id of the template resource. |
+| `gcloud model-armor templates delete` | `--request-id=REQUEST_ID` | FLAGS | An optional request ID to identify requests. |
+| `gcloud model-armor templates describe` | `TEMPLATE` | POSITIONAL ARGUMENTS | ID of the template or fully qualified identifier for the template. |
+| `gcloud model-armor templates describe` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location id of the template resource. |
+| `gcloud model-armor templates list` | `--location=LOCATION` | REQUIRED FLAGS | ID of the location or fully qualified identifier for the location. |
+| `gcloud model-armor templates list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud model-armor templates list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud model-armor templates list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud model-armor templates list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud model-armor templates list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud model-armor templates sanitize-model-response` | `TEMPLATE` | POSITIONAL ARGUMENTS | ID of the template or fully qualified identifier for the template. |
+| `gcloud model-armor templates sanitize-model-response` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location id of the template resource. |
+| `gcloud model-armor templates sanitize-model-response` | `--user-prompt=USER_PROMPT` | FLAGS | User Prompt associated with Model response. |
+| `gcloud model-armor templates sanitize-model-response` | `--model-response-data-text=MODEL_RESPONSE_DATA_TEXT` | FLAGS | Plaintext string data for sanitization. |
+| `gcloud model-armor templates sanitize-model-response` | `--model-response-data-byte-item-from-file=PATH_TO_FILE` | FLAGS | Bytes Data. |
+| `gcloud model-armor templates sanitize-model-response` | `--model-response-data-byte-item-type=MODEL_RESPONSE_DATA_BYTE_ITEM_TYPE` | FLAGS | The type of byte data. |
+| `gcloud model-armor templates sanitize-user-prompt` | `TEMPLATE` | POSITIONAL ARGUMENTS | ID of the template or fully qualified identifier for the template. |
+| `gcloud model-armor templates sanitize-user-prompt` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location id of the template resource. |
+| `gcloud model-armor templates sanitize-user-prompt` | `--user-prompt-data-text=USER_PROMPT_DATA_TEXT` | FLAGS | Plaintext string data for sanitization. |
+| `gcloud model-armor templates sanitize-user-prompt` | `--byte-item-data-from-file=PATH_TO_FILE` | FLAGS | Bytes Data. |
+| `gcloud model-armor templates sanitize-user-prompt` | `--byte-item-data-type=BYTE_ITEM_DATA_TYPE` | FLAGS | The type of byte data. |
+| `gcloud model-armor templates update` | `TEMPLATE` | POSITIONAL ARGUMENTS | ID of the template or fully qualified identifier for the template. |
+| `gcloud model-armor templates update` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location id of the template resource. |
+| `gcloud model-armor templates update` | `--request-id=REQUEST_ID` | FLAGS | An optional request ID to identify requests. |
+| `gcloud model-armor templates update` | `--clear-filter-config` | FLAGS | Set template.filterConfig back to default value. |
+| `gcloud model-armor templates update` | `--malicious-uri-filter-settings-enforcement=MALICIOUS_URI_FILTER_SETTINGS_ENFORCEMENT` | FLAGS | Tells whether the Malicious URI filter is enabled or disabled. |
+| `gcloud model-armor templates update` | `--basic-config-filter-enforcement=BASIC_CONFIG_FILTER_ENFORCEMENT` | FLAGS | Tells whether the Sensitive Data Protection basic config is enabled or disabled. |
+| `gcloud model-armor templates update` | `--advanced-config-deidentify-template=ADVANCED_CONFIG_DEIDENTIFY_TEMPLATE` | FLAGS | Optional Sensitive Data Protection Deidentify template resource name. |
+| `gcloud model-armor templates update` | `--advanced-config-inspect-template=ADVANCED_CONFIG_INSPECT_TEMPLATE` | FLAGS | Sensitive Data Protection inspect template resource name |
+| `gcloud model-armor templates update` | `--pi-and-jailbreak-filter-settings-confidence-level=PI_AND_JAILBREAK_FILTER_SETTINGS_CONFIDENCE_LEVEL` | FLAGS | Confidence level for this filter. |
+| `gcloud model-armor templates update` | `--pi-and-jailbreak-filter-settings-enforcement=PI_AND_JAILBREAK_FILTER_SETTINGS_ENFORCEMENT` | FLAGS | Tells whether Prompt injection and Jailbreak filter is enabled or disabled. |
+| `gcloud model-armor templates update` | `--rai-settings-filters=[confidenceLevel=CONFIDENCELEVEL],[filterType=FILTERTYPE]` | FLAGS | Set rai\_settings\_filters to new value. |
+| `gcloud model-armor templates update` | `--add-rai-settings-filters=[confidenceLevel=CONFIDENCELEVEL],[filterType=FILTERTYPE]` | FLAGS | Add new value to rai\_settings\_filters list. |
+| `gcloud model-armor templates update` | `--clear-rai-settings-filters` | FLAGS | Clear rai\_settings\_filters value and set to empty list. |
+| `gcloud model-armor templates update` | `--remove-rai-settings-filters=[confidenceLevel=CONFIDENCELEVEL],[filterType=FILTERTYPE]` | FLAGS | Remove existing value from rai\_settings\_filters list. |
+| `gcloud model-armor templates update` | `--clear-template-metadata` | FLAGS | Set template.templateMetadata back to default value. |
+| `gcloud model-armor templates update` | `--template-metadata-custom-llm-response-safety-error-code=TEMPLATE_METADATA_CUSTOM_LLM_RESPONSE_SAFETY_ERROR_CODE` | FLAGS | Indicates the custom error code set by the user to be returned to the end user if the LLM response trips Model Armor filters. |
+| `gcloud model-armor templates update` | `--template-metadata-custom-llm-response-safety-error-message=TEMPLATE_METADATA_CUSTOM_LLM_RESPONSE_SAFETY_ERROR_MESSAGE` | FLAGS | Indicates the custom error message set by the user to be returned to the end user if the LLM response trips Model Armor filters. |
+| `gcloud model-armor templates update` | `--template-metadata-custom-prompt-safety-error-code=TEMPLATE_METADATA_CUSTOM_PROMPT_SAFETY_ERROR_CODE` | FLAGS | Indicates the custom error code set by the user to be returned to the end user by the service extension if the prompt trips Model Armor filters. |
+| `gcloud model-armor templates update` | `--template-metadata-custom-prompt-safety-error-message=TEMPLATE_METADATA_CUSTOM_PROMPT_SAFETY_ERROR_MESSAGE` | FLAGS | Indicates the custom error message set by the user to be returned to the end user if the prompt trips Model Armor filters. |
+| `gcloud model-armor templates update` | `--[no-]template-metadata-ignore-partial-invocation-failures` | FLAGS | If true, partial detector failures should be ignored. |
+| `gcloud model-armor templates update` | `--[no-]template-metadata-log-operations` | FLAGS | If true, log template crud operations. |
+| `gcloud model-armor templates update` | `--[no-]template-metadata-log-sanitize-operations` | FLAGS | If true, log sanitize operations. |
+| `gcloud model-armor templates update` | `--filter-version-selector=FILTER_VERSION_SELECTOR` | FLAGS | Allows customers to pin to a specific, immutable Filter Version. |
+| `gcloud model-armor templates update` | `--filter-version-selector-alias=FILTER_VERSION_SELECTOR_ALIAS` | FLAGS | Allows customers to use a predefined alias that dynamically points to a specific version based on internal upgrades. |
+| `gcloud model-armor templates update` | `--labels=[LABELS,...]` | FLAGS | Set labels to new value. |
+| `gcloud model-armor templates update` | `--update-labels=[UPDATE_LABELS,...]` | FLAGS | Update labels value or add key value pair. |
+| `gcloud model-armor templates update` | `--clear-labels` | FLAGS | Clear labels value and set to empty map. |
+| `gcloud model-armor templates update` | `--remove-labels=REMOVE_LABELS` | FLAGS | Remove existing value from map labels. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `sanitize-model-response` / `sanitize-user-prompt` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`TEMPLATE_ID`), also in their descriptions.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
+- Corrected from the official docs: the help puts the `gcloud model-armor templates create` example on the same line as the sentence before it ("... run:        $ gcloud model-armor templates create ..."); this page starts the example on its own line, so that it is shown and adapted as the other examples are (Adapted).
+- Corrected from the official docs: the help puts the `gcloud model-armor templates delete` example on the same line as the sentence before it ("... run:        $ gcloud model-armor templates delete ..."); this page starts the example on its own line, so that it is shown and adapted as the other examples are (Adapted).
+- Corrected from the official docs: the help puts the `gcloud model-armor templates describe` example on the same line as the sentence before it ("... run:        $ gcloud model-armor templates describe ..."); this page starts the example on its own line, so that it is shown and adapted as the other examples are (Adapted).
+- Corrected from the official docs: the help puts the `gcloud model-armor templates list` example on the same line as the sentence before it ("... run:        $ gcloud model-armor templates list ..."); this page starts the example on its own line, so that it is shown and adapted as the other examples are (Adapted).
+- Corrected from the official docs: the help puts the `gcloud model-armor templates sanitize-model-response` example on the same line as the sentence before it ("... run:        $ gcloud model-armor templates sanitize-model-response ..."); this page starts the example on its own line, so that it is shown and adapted as the other examples are (Adapted).
+- Corrected from the official docs: the help puts the `gcloud model-armor templates sanitize-user-prompt` example on the same line as the sentence before it ("... run:        $ gcloud model-armor templates sanitize-user-prompt ..."); this page starts the example on its own line, so that it is shown and adapted as the other examples are (Adapted).
+- Corrected from the official docs: the help puts the `gcloud model-armor templates update` example on the same line as the sentence before it ("... run:        $ gcloud model-armor templates update ..."); this page starts the example on its own line, so that it is shown and adapted as the other examples are (Adapted).
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Corrected from the official docs (runnable form only; the help text above is verbatim): the `create`, `delete`, `describe`, `list`, `sanitize-model-response`, `sanitize-user-prompt` and `update` examples put `$ gcloud` on the same line as the preceding sentence; the runnable form starts each command on its own line.
-- Corrected from the official docs (runnable form only; the help text above is verbatim): the `list` example repeats `list` (`gcloud model-armor templates list list --location=us-central1`; gcloud 593.0.0: "unrecognized arguments: list"); the runnable form gives it once.
-- Corrected from the official docs (runnable form only; the help text above is verbatim): the `sanitize-model-response` and `sanitize-user-prompt` examples pass `--model-response-data` and `--user-prompt-data`, which are not flags of these commands (gcloud 593.0.0: "unrecognized arguments: --model-response-data=test-model-response (did you mean '--model-response-data-text'?)" and the same for `--user-prompt-data-text`); the runnable form uses `--model-response-data-text` and `--user-prompt-data-text`.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the `list` example repeats `list` (`gcloud model-armor templates list list --location=us-central1`; gcloud 593.0.0: "unrecognized arguments: list"); the runnable form gives it once.
+- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the `sanitize-model-response` and `sanitize-user-prompt` examples pass `--model-response-data` and `--user-prompt-data`, which are not flags of these commands (gcloud 593.0.0: "unrecognized arguments: --model-response-data=test-model-response (did you mean '--model-response-data-text'?)" and the same for `--user-prompt-data-text`); the runnable form uses `--model-response-data-text` and `--user-prompt-data-text`.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/model-armor/templates (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
