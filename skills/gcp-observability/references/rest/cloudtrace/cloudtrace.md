@@ -140,7 +140,7 @@ Authorization: Bearer ACCESS_TOKEN
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
 | `name` | path | string | yes | Required. The full resource name of the sink to update, including the parent resource and the sink identifier: "projects/\[PROJECT_NUMBER\]/traceSinks/\[SINK_ID\]" Example: `"projects/12345/traceSinks/my-sink-id"`. |
-| `updateMask` | query | string (google-fieldmask) | yes | Required. Field mask that specifies the fields in `trace_sink` that are to be updated. A sink field is overwritten if, and only if, it is in the update mask. `name` and `writer_identity` fields cannot be updated. An empty `update_mask` is considered an error. For a detailed `FieldMask` definition, see https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#fieldmask Example: `updateMask=output_config`. In the REST URL, send each path in lowerCamelCase: `traceSink`, `writerIdentity` (see Notes). |
+| `updateMask` | query | string (google-fieldmask) | yes | Required. Field mask that specifies the fields in `trace_sink` that are to be updated. A sink field is overwritten if, and only if, it is in the update mask. `name` and `writer_identity` fields cannot be updated. An empty `update_mask` is considered an error. For a detailed `FieldMask` definition, see https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#fieldmask Example: `updateMask=output_config`. In the REST URL, send each path in lowerCamelCase: `outputConfig`. |
 
 ### `cloudtrace.projects.traces.batchWrite` parameters
 
