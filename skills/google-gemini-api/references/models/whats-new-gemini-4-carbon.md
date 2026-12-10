@@ -177,6 +177,7 @@ Carbon vs Argon (source): both share the same 1M unified context window, built-i
 - API surface: Interactions API (examples use `client.interactions.create`).
 - Distance: Managed Agents with Antigravity are distinct from anthropic-managed-agents, anthropic-agent-sdk, openai-agents and hermes-agent. The Gemini "Agent Skills" (`gemini-api-dev` coding-agent skill) are not Claude Code Agent Skills.
 - Adapted from the official example: `genai.Client()` became `genai.Client(http_options={"api_version": "v1beta"})` in the Managed Agents snippet (SDK 3.x defaults to `v1`; Managed Agents are `v1beta` only, see `references/migration/api-versions.md`).
+- Pricing update (changelog December 1, 2026; fetched 2026-12-10): the introductory pricing period ended on November 30, 2026. Standard paid-tier rates are now $4.00 per 1M input tokens, $20.00 per 1M output tokens (including thinking tokens) and $0.20 per 1M cached input tokens, with corresponding Batch, Flex and Priority rates; any introductory $2.00 / $10.00 figure on this page is historical. `gemini-4-argon` requests route to this model from December 15, 2026.
 
 ## Related
 

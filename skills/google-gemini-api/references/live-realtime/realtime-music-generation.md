@@ -180,6 +180,7 @@ Playback control: `session.play()`, `session.pause()`, `session.stop()`, `sessio
 - Limitations: instrumental only; prompts are checked by safety filters (triggering prompts are ignored, with an explanation in the output's `filtered_prompt` field); output audio is always watermarked.
 - Best practices: implement robust client audio buffering (network jitter, latency variation); be descriptive; iterate and steer gradually; experiment with prompt weights.
 - Non-streaming music generation is covered by the media-generation category (Lyria 3.5). Availability: v1beta only.
+- Shutdown (changelog December 8, 2026; https://aistudio.google.com/docs/deprecations fetched 2026-12-10): `lyria-realtime-exp` and the Live Music API (`BidiGenerateMusic`) shut down on December 15, 2026 with no automatic rerouting and no drop-in real-time replacement; SDK `live.music.connect` retires the same day. After that date this page's content no longer applies; use `lyria-3.5` or `lyria-3-clip-preview` for non-real-time generation.
 
 ## Related
 
