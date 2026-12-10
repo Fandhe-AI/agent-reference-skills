@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud access-context-manager lookup-configured-perimeter
 
-Adapted (not in the official docs): in this help text, the `lookup-configured-perimeter` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `lookup-configured-perimeter` example uses `--project=PROJECT_ID` (a placeholder; `--project` does not select the target, see Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
