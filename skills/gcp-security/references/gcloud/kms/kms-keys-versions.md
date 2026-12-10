@@ -698,7 +698,7 @@ NOTES
 
 ### gcloud kms keys versions import-trusted-key-wrapped
 
-Adapted (not in the official docs): in this help text, the `import-trusted-key-wrapped` example names the target project with the `PROJECT_ID` placeholder; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `import-trusted-key-wrapped` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`VERSION_ID`), also in its description; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -715,11 +715,11 @@ DESCRIPTION
     Imports a trusted key wrapped version.
 
 EXAMPLES
-    The following command imports a key into version 1 of frodo:
+    The following command imports a key into version VERSION_ID of frodo:
 
-        $ gcloud kms keys versions import-trusted-key-wrapped --version=1 \
+        $ gcloud kms keys versions import-trusted-key-wrapped --version=VERSION_ID \
             --key=frodo --keyring=fellowship --location=us-east1 \
-            --importing-key-version=projects/PROJECT_ID/locations/us-east1/keyRings/fellowship/cryptoKeys/samwise/cryptoKeyVersions/1 \
+            --importing-key-version=projects/PROJECT_ID/locations/us-east1/keyRings/fellowship/cryptoKeys/samwise/cryptoKeyVersions/VERSION_ID \
             --algorithm=aes-256-gcm \
             --wrapped-key-file=/tmp/my/wrapped_key.file \
             --project=PROJECT_ID
@@ -1042,7 +1042,7 @@ NOTES
 Adapted (not in the official docs): runnable form of the example(s) above: the corrections listed in Notes are applied.
 
 ```bash
-gcloud beta kms keys versions update 8 \
+gcloud beta kms keys versions update VERSION_ID \
     --location=us-east1 \
     --keyring=fellowship \
     --key=frodo \
@@ -1050,7 +1050,7 @@ gcloud beta kms keys versions update 8 \
     --external-key-uri=https://example.kms/v0/some/key/path \
     --project=PROJECT_ID
 
-gcloud beta kms keys versions update 8 \
+gcloud beta kms keys versions update VERSION_ID \
     --location=us-east1 \
     --keyring=fellowship \
     --key=bilbo \
