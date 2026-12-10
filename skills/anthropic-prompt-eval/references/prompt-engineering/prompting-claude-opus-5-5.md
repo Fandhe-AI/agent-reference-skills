@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5 / last verified: 2026-10-17 -->
+<!-- source: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5 / last verified: 2026-12-10 -->
 
 # Prompting Claude Opus 5.5
 
@@ -58,13 +58,14 @@ It goes on to name four unwanted stops: (1) a long summary announcing the next s
 
 ## Safeguard refusals
 
-Safety classifiers cover biology, cybersecurity, and reasoning extraction.
+Claude Opus 5.5 runs safety classifiers, including for biology, cybersecurity, and reasoning extraction.
 
 - Biology: same safeguards as Claude Fable 5.1; new if coming from Opus 5. Everyday health/educational questions unaffected; life sciences work: Life Sciences Verification Program.
 - Cybersecurity: finding vulnerabilities in source code is allowed; high-risk dual-use isn't; legitimate blocked work: Cyber Verification Program.
+- Cryptography: a narrow safeguard can return a `cryptanalysis` or a `cyber` refusal for research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes; some benign math research can get one too. It isn't meant to decline using cryptography in software, though other safeguards might still apply. The Cyber Verification Program doesn't lift it.
 - Reasoning extraction: prompts pushing the model to reproduce its internal reasoning may be declined with `reasoning_extraction`; remove them, set `display: "summarized"`. Short explanations or action summaries are still fine.
 
-A decline is a normal response with `stop_reason: "refusal"` and a `stop_details` object naming the category. Server-side fallback can retry on a fallback model except for `reasoning_extraction` declines, which are returned to you.
+A decline is a normal response with `stop_reason: "refusal"` and a `stop_details` object naming the category. Server-side fallback (beta on the Claude API and Claude Models on Google Cloud, Anthropic managed) can retry on another model; with `fallbacks: "default"` it doesn't retry `reasoning_extraction` declines, which are returned to you.
 
 ## User-facing progress updates
 
@@ -140,7 +141,10 @@ Output a vanilla HTML/CSS personal website with placeholder data. Do not use a c
 ## Notes
 
 - Four breaking API changes when migrating from Opus 5 are in the model migration guide (not on this page); API parameter details (`effort`, `thinking.display`, beta headers) are an anthropic-api-core topic.
+- Server-side fallback (`fallbacks: "default"`, beta) in `## Safeguard refusals` is stated as on the source page; the API request parameters and beta details belong to anthropic-api-core, which is authoritative (see the source's Refusals and fallback page).
+- The Cryptography refusal bullet is on the source page's list although the source's intro says classifiers cover biology, cybersecurity, and reasoning extraction ("including for" is not exhaustive).
 - Beta header names above are stated as on the source page.
+- Source: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5 (Safeguard refusals section re-read 2026-12-10 via the `.md` twin; `cryptanalysis` added).
 
 ## Related
 

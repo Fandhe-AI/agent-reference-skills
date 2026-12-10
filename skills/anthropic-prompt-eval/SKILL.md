@@ -14,7 +14,7 @@ user-invocable: false
 Claude API (platform.claude.com) — プロンプトエンジニアリング技法とモデル別プロンプティング差異、
 評価設計・グレーディング・ガードレール、代表的なユースケース実装ガイドをカバーする公式リファレンス。
 
-対象: 取得日 2026-11-14 時点の platform.claude.com/docs（Claude Fable 5.2 / Mythos 5.2 追従済み。モデル別ガイドは Fable 5.2 〜 Haiku 5.5、system prompts は Fable 5.2（2026-11-09）まで）。`claude-prompting-best-practices` の Fable 5.2 以外の本文と他カテゴリは 2026-10-17 の取得内容のまま（再差分未実施）。
+対象: 取得日 2026-12-10 時点の platform.claude.com/docs（Claude Fable 5.2 / Mythos 5.2 追従済み。モデル別ガイドは Fable 5.2 〜 Haiku 5.5、system prompts は各モデルページの `## <date>` 見出しを再確認済みで最新は Fable 5.1 の 2026-11-13）。`claude-prompting-best-practices`・モデル別ガイド・test-evaluate は 2026-12-10 に `.md` twin と本文比較済み。use-cases の各ガイドは要約収録で、見出し・段落の語彙照合のみ実施。
 
 Messages API・structured outputs・streaming など API 呼び出し自体の詳細は `anthropic-api-core` の領域。
 
