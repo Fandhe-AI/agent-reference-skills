@@ -1,10 +1,10 @@
 ---
 name: anthropic-api-core
 description: >
-  Claude API (platform.claude.com) の Messages API (anthropic-version 2026-10-21、temperature / top_p / top_k 削除、Fable 5.2)。
-  streaming, thinking / preserved thinking / effort, message threads, fast mode, prompt caching,
-  context editing, compaction, structured outputs, Batches, token counting, vision / PDF, Files API,
-  errors, rate limits, beta headers, Bedrock / Vertex AI / Google Cloud / Foundry。
+  Claude API (platform.claude.com) Messages API (anthropic-version 2026-10-21、temperature/top_p/top_k削除、Fable 5.2)。
+  streaming(SSE),thinking(adaptive)/preserved thinking/effort,prompt caching,context editing,
+  compaction(on-demand/threshold),structured outputs,Message Batches,token counting,vision/PDF,Files API,
+  citations,embeddings(Voyage AI),errors,rate limits,beta headers,Bedrock/Vertex AI/Foundry
 user-invocable: false
 ---
 
