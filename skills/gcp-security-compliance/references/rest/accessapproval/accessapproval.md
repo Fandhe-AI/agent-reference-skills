@@ -380,7 +380,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `parent` | path | string | yes | The parent resource. This may be "projects/{project}", "folders/{folder}", or "organizations/{organization}". Format for this method (from its `flatPath`): `projects/{projectsId}`. |
+| `parent` | path | string | yes | The parent resource. This may be "projects/{project}", "folders/{folder}", or "organizations/{organization}". Format for this method (from its `flatPath`): `projects/{projectsId}`. In the text, `folders/{folder}` (route of `accessapproval.folders.approvalRequests.list`), `organizations/{organization}` (route of `accessapproval.organizations.approvalRequests.list`) name other routes, not this method (see Notes). |
 | `filter` | query | string | no | A filter on the type of approval requests to retrieve. Must be one of the following values: \* \[not set\]: Requests that are pending or have active approvals. \* ALL: All requests. \* PENDING: Only pending requests. \* ACTIVE: Only active (i.e. currently approved) requests. \* DISMISSED: Only requests that have been dismissed, or requests that are not approved and past expiration. \* EXPIRED: Only requests that have been approved, and the approval has expired. \* HISTORY: Active, dismissed and expired requests. |
 | `pageSize` | query | integer (int32) | no | Requested page size. |
 | `pageToken` | query | string | no | A token identifying the page of results to return. In the REST JSON response the field is `nextPageToken` (`ListApprovalRequestsResponse`); pass its value as `pageToken`. |
@@ -407,7 +407,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | The resource name of the settings. Format is one of: \* "projects/{project}/accessApprovalSettings" \* "folders/{folder}/accessApprovalSettings" \* "organizations/{organization}/accessApprovalSettings" Format for this method (from its `flatPath`): `projects/{projectsId}/accessApprovalSettings`. |
+| `name` | path | string | yes | The resource name of the settings. Format is one of: \* "projects/{project}/accessApprovalSettings" \* "folders/{folder}/accessApprovalSettings" \* "organizations/{organization}/accessApprovalSettings" Format for this method (from its `flatPath`): `projects/{projectsId}/accessApprovalSettings`. In the text, `folders/{folder}/accessApprovalSettings` (route of `accessapproval.folders.updateAccessApprovalSettings`), `organizations/{organization}/accessApprovalSettings` (route of `accessapproval.organizations.updateAccessApprovalSettings`) name other routes, not this method (see Notes). |
 | `updateMask` | query | string (google-fieldmask) | no | The update mask applies to the settings. Only the top level fields of AccessApprovalSettings (notification_emails & enrolled_services) are supported. For each field, if it is included, the currently stored value will be entirely overwritten with the value of the field passed in this request. For the `FieldMask` definition, see https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#fieldmask If this field is left unset, only the notification_emails field will be updated. |
 
 ## Notes
