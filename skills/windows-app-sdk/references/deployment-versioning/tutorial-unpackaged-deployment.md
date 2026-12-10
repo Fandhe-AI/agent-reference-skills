@@ -45,6 +45,7 @@ int main()
 | `majorMinorVersion` | Hex-encoded major.minor version of the Windows App SDK, e.g. `0x00010005` = 1.5, `0x00010006` = 1.6. |
 | `versionTag` | Optional version tag string (empty for stable). |
 | `minVersion` | Minimum acceptable `PACKAGE_VERSION`. |
+| `options` | `MddBootstrapInitializeOptions` value taken by `MddBootstrapInitialize2` (`MddBootstrapInitializeOptions_None` for default behavior). |
 
 ## Notes
 
