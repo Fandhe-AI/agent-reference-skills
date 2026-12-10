@@ -6,7 +6,7 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions/kuberun
 
 ## Signature / Usage
 
-Predefined roles of `kuberun` (role ID, description, included permissions) and, for each permission of this service, the roles that contain it.
+Predefined roles of `kuberun` (role ID, description, included permissions).
 
 ### Roles
 
