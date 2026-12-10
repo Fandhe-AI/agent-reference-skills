@@ -17,10 +17,40 @@ https://opencode.ai/inference/go/openai/v1/chat/completions
 | [Claude Code](./claude-code.md) | Yes | Yes | Yes |
 | [Codex](./codex.md) | Yes | Yes | Yes |
 | [Hermes](./hermes.md) | Built in | Built in | Yes |
+| [OpenClaw](./openclaw.md) | Plugin | Built in | Yes |
 | [Pi](./pi.md) | Built in | Built in | Yes |
 | [Raycast](./raycast.md) | Extension | Extension | Yes |
 
 Free-tier chat models are only available from within OpenCode. Other harnesses receive HTTP `403` for those models, even with a Console API key. Use paid models or a Go subscription.
+
+### Console CLI
+
+The [Console CLI](https://github.com/anomalyco/opencode-console-cli) connects a harness to your workspace with one command. It needs Node.js 22 or later.
+
+| Harness | Command |
+| --- | --- |
+| Claude Code | `npx @opencode/console setup claude-code` |
+| Codex | `npx @opencode/console setup codex` |
+| Hermes | `npx @opencode/console setup hermes` |
+| OpenClaw | `npx @opencode/console setup openclaw` |
+| Pi | `npx @opencode/console setup pi` |
+| DeepSeek Harness | `npx @opencode/console setup deepseek-harness` |
+
+Your browser opens Console, where you approve the sign-in and pick the workspace. The harness then gets
+
+- the workspace's models, through Console
+- the workspace's policies, checked before every tool call
+- the workspace's MCP servers, skills and instructions
+
+The CLI keeps the harness in sync with the workspace and updates itself.
+
+To keep a harness's own sign-in and models, such as a Claude or ChatGPT subscription, add `--keep-provider`. The harness still gets the workspace's policies, MCP servers, skills and instructions. It works with Claude Code, Codex, Hermes and OpenClaw.
+
+```bash
+npx @opencode/console setup codex --keep-provider
+```
+
+To set up a harness by hand, or one the CLI doesn't cover, use an API key and the base URLs below.
 
 ### Get an API key
 
@@ -65,7 +95,7 @@ Send a stable session ID with every request so Console can route a conversation 
 x-opencode-session: ses_...
 ```
 
-Console also recognizes the native session headers sent by Claude Code, Codex, Hermes, and Pi, so they need no extra configuration.
+Console also recognizes the native session headers sent by Claude Code, Codex, Hermes, and Pi, and OpenClaw sends `x-opencode-session` itself, so none of them need extra configuration.
 
 ### Console MCP
 
@@ -79,6 +109,7 @@ Each harness page shows how to add it. OpenCode adds the server automatically as
 
 ## Notes
 
+- Source: https://opencode.ai/docs/console/harnesses/ (anomalyco/opencode tag v2.5.1, commit d98c6c1, retrieved 2026-12-10)
 - Distinct from the OpenCode server HTTP API covered by opencode-build.
 - The harness applications themselves are covered by anthropic-claude-code (Claude Code), openai-codex (Codex) and hermes-agent (Hermes); this page covers only pointing them at the Console gateway.
 - The Console MCP server is a workspace-management endpoint; the protocol spec is mcp-spec, and Claude Code / Codex MCP configuration is covered by their own skills.
@@ -88,6 +119,7 @@ Each harness page shows how to add it. OpenCode adds the server automatically as
 - [Claude Code](./claude-code.md)
 - [Codex](./codex.md)
 - [Hermes](./hermes.md)
+- [OpenClaw](./openclaw.md)
 - [Pi](./pi.md)
 - [Raycast](./raycast.md)
 - [API Overview](../api/overview.md)

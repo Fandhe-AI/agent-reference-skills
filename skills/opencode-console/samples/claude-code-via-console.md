@@ -42,7 +42,7 @@ Go base URL (key from a workspace with a Go subscription):
 Pick a model for one run, and add the Console MCP server for all projects:
 
 ```bash
-claude --model gpt-6.1-sol
+claude --model kimi-k3
 claude mcp add --transport http --scope user opencode-console https://opencode.ai/console/mcp
 ```
 

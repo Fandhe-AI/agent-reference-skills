@@ -46,7 +46,7 @@ Budgets are checked when a request starts. Requests already in progress finish, 
 
 Each member sees their own spending and limit on **Activity**. Open **My usage** for **Activity › Overview**, including budget details and reset dates.
 
-Owners and admins can open **Activity › Usage** from the spending chart. It breaks down cost by day, model, and person, and the **Export usage** button downloads daily totals for the last 7, 30, or 90 days as CSV.
+Owners and admins can open **Activity › Usage** from the spending chart. It breaks down cost by day, model, and person, and the **Export usage** button downloads daily totals for the last 7, 30, or 90 days as CSV. To download the same file from a script, use the [Usage export API](../api/usage-export.md).
 
 ## Options / Props
 
@@ -85,6 +85,7 @@ By default, a budget covers **All spend**. You can narrow it to selected models;
 
 ## Notes
 
+- Source: https://opencode.ai/docs/console/budgets/ (anomalyco/opencode tag v2.5.1, commit d98c6c1, retrieved 2026-12-10)
 - Budget policies are part of workspace policies; they are distinct from Claude Code permission or spend settings (anthropic-claude-code-admin).
 - OpenCode Go is a Console subscription name, not the Go programming language (go-echo).
 

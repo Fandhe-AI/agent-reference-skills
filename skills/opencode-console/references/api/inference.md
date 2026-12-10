@@ -4,7 +4,7 @@ source: https://opencode.ai/docs/console/api/inference/
 
 # Inference API
 
-Console inference serves OpenAI, Anthropic, and Gemini-compatible APIs from `https://opencode.ai/inference`. Send a JSON `POST` request to the endpoint that matches the model's API family.
+Console inference serves OpenAI, Anthropic, and Gemini-compatible APIs from `https://opencode.ai/inference`. Send a JSON `POST` request to the endpoint that matches the model's API family, or use the [AI SDK](./ai-sdk.md) provider.
 
 ## Signature / Usage
 
@@ -34,12 +34,17 @@ Authorization: Bearer <token>
 | OpenAI Responses | `/inference/openai/v1/responses` |
 | Anthropic Messages | `/inference/anthropic/v1/messages` |
 | Gemini | `/inference/google/v1beta/models/<model>:generateContent` |
+| System One (decisions) | `/inference/systemone/v1/systemone` |
+| OpenAI Decisions | `/inference/openai/v1/decisions` |
+| OpenAI Embeddings | `/inference/openai/v1/embeddings` |
 
 Each model is served by one API family. See the [model endpoints](https://opencode.ai/docs/console/models/#endpoints) table, or fetch the live list:
 
 ```bash
 curl https://opencode.ai/inference/v1/models
 ```
+
+The [model list API](./models.md) explains every field in the response, and the Console list that includes your connected providers.
 
 #### OpenAI Chat Completions
 
@@ -97,6 +102,41 @@ curl -X POST "https://opencode.ai/inference/google/v1beta/models/gemini-4-argon:
   }'
 ```
 
+#### System One
+
+Decision models such as `jev-1.14`, `gemini-decision-1`, and `gpt-6-luna-decision` answer typed questions about a `state` instead of generating text. See [decision models](https://opencode.ai/docs/console/models/#jev) for question types and media inputs.
+
+```bash
+curl -X POST "https://opencode.ai/inference/systemone/v1/systemone" \
+  -H "Authorization: Bearer <token>" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "jev-1.14",
+    "state": "My card was charged twice and I need a refund today",
+    "questions": { "urgent": { "type": "noul", "instructions": "Is this request urgent?" } }
+  }'
+```
+
+The same models also take OpenAI's Decisions format at `/inference/openai/v1/decisions`.
+
+#### OpenAI Embeddings
+
+Embedding models such as `text-embedding-3-small` and `qwen3-embedding-8b` use the Embeddings API. See [embedding models](https://opencode.ai/docs/console/models/#embedding-models) for every model and option.
+
+```bash
+curl -X POST "https://opencode.ai/inference/openai/v1/embeddings" \
+  -H "Authorization: Bearer <token>" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "qwen3-embedding-8b",
+    "input": "How do I reset my password?"
+  }'
+```
+
+[Go](https://opencode.ai/docs/console/go/#endpoints) serves the decision and embedding models it includes at the same paths under `/inference/go`.
+
+To send many Messages, Chat Completions, Responses, or Embeddings requests at a discount and read the results later, use the [Batch API](https://opencode.ai/docs/console/api/batches/).
+
 ### Cost
 
 Every response reports what the request cost you, beside the usage its API already returns: in `usage` for OpenAI and Anthropic, and in `usageMetadata` for Gemini. Streams report it on the event that carries the final usage: the final usage chunk for Chat Completions with `stream_options.include_usage`, `response.completed` for Responses, `message_delta` for Messages, and the last chunk for Gemini.
@@ -127,6 +167,7 @@ Image generation reports the same fields on the response, and on each completed 
 
 ## Notes
 
+- Source: https://opencode.ai/docs/console/api/inference/ (anomalyco/opencode tag v2.5.1, commit d98c6c1, retrieved 2026-12-10)
 - Distinct from the OpenCode server HTTP API covered by opencode-build.
 - Free-tier chat models return HTTP `403` outside OpenCode, even with an API key.
 - The OpenAI / Anthropic / Gemini request formats are those vendors' own APIs; vendor API details are covered by openai-api-core, anthropic-api-core and google-gemini-api.
@@ -134,4 +175,7 @@ Image generation reports the same fields on the response, and on each completed 
 ## Related
 
 - [API Overview](./overview.md)
+- [Model list API](./models.md)
+- [Batch API](./batches.md)
+- [AI SDK provider](./ai-sdk.md)
 - [Providers API](./providers.md)
