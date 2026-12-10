@@ -64,7 +64,7 @@ NOTES
 
 ### gcloud beta deployment-manager types create
 
-Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`NAME_ID`); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the name of the resource it creates with a placeholder (`NAME_ID`); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME

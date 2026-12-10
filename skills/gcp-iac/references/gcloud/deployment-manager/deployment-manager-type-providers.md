@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud beta deployment-manager type-providers create
 
-Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`PROVIDER_NAME_ID`); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the name of the resource it creates with a placeholder (`PROVIDER_NAME_ID`); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -31,6 +31,15 @@ EXAMPLES
             PROVIDER_NAME_ID --api-options-file=my-options.yaml \
             --descriptor-url=<descriptor URL> --description="My type." \
             --project=PROJECT_ID
+```
+
+Adapted (not in the official docs): runnable form of the example(s) above: the corrections listed in Notes are applied.
+
+```bash
+gcloud beta deployment-manager type-providers create \
+    PROVIDER_NAME_ID --api-options-file=my-options.yaml \
+    --descriptor-url=DESCRIPTOR_URL --description="My type." \
+    --project=PROJECT_ID
 ```
 
 ### gcloud beta deployment-manager type-providers delete
@@ -115,6 +124,15 @@ EXAMPLES
             PROVIDER_NAME_ID --api-options-file=my-options.yaml \
             --descriptor-url=<descriptor URL> --description="My type." \
             --project=PROJECT_ID
+```
+
+Adapted (not in the official docs): runnable form of the example(s) above: the corrections listed in Notes are applied.
+
+```bash
+gcloud beta deployment-manager type-providers update \
+    PROVIDER_NAME_ID --api-options-file=my-options.yaml \
+    --descriptor-url=DESCRIPTOR_URL --description="My type." \
+    --project=PROJECT_ID
 ```
 
 ### gcloud alpha deployment-manager type-providers create
@@ -219,6 +237,7 @@ SYNOPSIS
 - Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
 - Deprecated: the Deployment Manager documentation says "Support for Google Cloud Deployment Manager was discontinued on April 1, 2026.", "After June 30, 2027, you won't be able to use the Deployment Manager service, and it will be turned down. All related APIs and functions will no longer be supported." and "As of June 30, 2026, new users are blocked from enabling Google Cloud Deployment Manager V2 API or creating their first deployment."; it recommends Infrastructure Manager (https://docs.cloud.google.com/deployment-manager/docs/deprecations, retrieved 2026-11-19).
 - The EXAMPLES of alpha / beta commands that have no GA version (under the beta command when it exists, otherwise under the alpha command) are verbatim from `gcloud alpha|beta <command> --help` of Google Cloud CLI 593.0.0 (retrieved 2026-12-01), except the examples marked Adapted (see the Corrected lines above).
+- Corrected from the official docs (runnable form only; the help text above is verbatim): `<descriptor URL>` is a shell redirection when pasted into bash; the runnable form writes it as the upper-case placeholder `DESCRIPTOR_URL` (the `--descriptor-url` value is the URL of the type provider's descriptor document).
 - Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14): the NAME and SYNOPSIS of every command and the full help text of GA commands; the EXAMPLES of alpha / beta commands that have no GA version come from their `--help` (see the EXAMPLES line). Release tracks on this page: alpha, beta.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
