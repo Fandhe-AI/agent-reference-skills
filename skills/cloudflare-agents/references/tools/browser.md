@@ -129,7 +129,11 @@ try {
 			"Page.frameNavigated",
 			({ params }) => {
 				// params is typed: params.frame is a Frame.
-				if (!params.frame.parentId) console.log("navigated", params.frame.url);
+				if (!params.frame.parentId) {
+					// The URL can carry tokens: log the origin and path only.
+					const { origin, pathname } = new URL(params.frame.url);
+					console.log("navigated", origin + pathname);
+				}
 			},
 			{ sessionId },
 		);

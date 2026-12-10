@@ -185,7 +185,7 @@ export class MyAgent extends Agent<Env> {
 
 Call it from a **Reconnect** button; when the server needs authorization, `onMcpUpdate` delivers its `auth_url` and the Authorize button opens it:
 
-Adapted (not in the official docs): the initial state includes `resourceTemplates`, which `MCPServersState` requires, the agent `name` is the signed-in user's id to match the routing check above, and the authorization link opens from an Authorize button on the `authenticating` state instead of `window.open()` after the awaited call (browsers can block a popup opened after an async call).
+Adapted (not in the official docs): the initial state includes `resourceTemplates`, which `MCPServersState` requires, the agent `name` is the signed-in user's id to match the routing check above, and the authorization link opens from an Authorize button on the `authenticating` state instead of `window.open()` after the awaited call (browsers can block a popup opened after an async call). `handleReconnect` catches the rejection of `reconnectMcpServer()` (it throws when the server is not registered or the attempt fails) so it is not an unhandled rejection; the failure itself reaches the UI through `onMcpUpdate`.
 
 ```tsx
 import { useAgent } from "agents/react";
@@ -209,7 +209,11 @@ function App({ userId }: { userId: string }) {
 	});
 
 	const handleReconnect = async (serverId: string) => {
-		await agent.stub.reconnectServer(serverId);
+		try {
+			await agent.stub.reconnectServer(serverId);
+		} catch {
+			// A failed attempt is shown through server.state and server.error from onMcpUpdate.
+		}
 	};
 
 	return (
@@ -247,6 +251,7 @@ function App({ userId }: { userId: string }) {
 - Adapted from the official docs: the reconnect sample opens the authorization link from an Authorize button (shown for `authenticating` servers with `auth_url`) rather than calling `window.open()` after the awaited `reconnectServer()`, which popup blockers can block. The reconnect React sample's `name` is the signed-in user's id, and the callable `reconnectServer` is reached through the routed agent connection, so it is covered by the `onBeforeConnect` / `onBeforeRequest` checks above; do not expose `reconnectMcpServer(id)` to unauthenticated callers. (The earlier source retry sample used unauthenticated `/disconnect` and `/connect` endpoints and was removed upstream; any endpoint that adds a server from a caller-supplied URL must still authenticate and allowlist server URLs, see [Connect to an MCP server](./connect-mcp-client.md).)
 - Adapted from the official docs: the source's `{ cors: true }` is dropped. It sends `Access-Control-Allow-Origin: *` on every matched response, which lets any site call these endpoints from a browser and cannot carry the session cookie the OAuth callback relies on. Serve the client from the same origin, or pass explicit CORS headers for one trusted origin (routing-options reference).
 - The OAuth callback (`/agents/<agent>/<name>/callback` by default) also passes through `onBeforeRequest`. It is a top-level browser redirect that carries no `Authorization` header, so `authenticate()` must recognize the browser session there (for example a session cookie), or the connection never leaves `authenticating`.
+- Adapted from the official docs: `handleReconnect` wraps the awaited `reconnectServer()` call in `try`/`catch` because `reconnectMcpServer()` throws for an unregistered server or a failed attempt; the failed state and `server.error` are rendered from `onMcpUpdate`.
 - Never log OAuth tokens or the callback's `code`/`state`. Tokens are stored in the Agent's SQLite storage. PKCE and `state` validation are handled by the built-in provider.
 - Distance lines: this is a Cloudflare Agent as OAuth MCP client. Claude Code `/mcp` auth is anthropic-claude-code-extend; Claude API MCP connector is anthropic-api-tools-mcp; OpenAI Agents SDK MCP is openai-agents; the OAuth spec is mcp-spec; ChatGPT MCP apps are openai-apps-sdk.
 - Source: https://developers.cloudflare.com/agents/model-context-protocol/guides/oauth-mcp-client/ (cloudflare-docs commit 9849621, retrieved 2026-12-09)
