@@ -92,7 +92,7 @@ NOTES
         $ gcloud beta cloud-shell scp
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: the wrapped lines are joined.
+Adapted (not in the official docs): runnable form of the example(s) above: the wrapped lines are joined and the correction listed in Notes is applied.
 
 ```bash
 gcloud cloud-shell scp \
