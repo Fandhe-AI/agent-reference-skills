@@ -29,7 +29,9 @@ li = hdr.index("list")
 page_unit, held_units, hits_total, found = {}, [], 0, set()
 out = [hdr + ["held_for_secret_review", "held_hits"]]
 for r in body:
-    if len(r) <= li or not r[li].endswith(".txt") or not os.path.exists(r[li]):
+    if len(r) > li and r[li].endswith(".txt") and not os.path.exists(r[li]):
+        sys.exit(f"unit list not found: {r[li]} (cannot check it for held values; fix PLAN_TSV or restore the list)")
+    if len(r) <= li or not r[li].endswith(".txt"):
         out.append(r + ["-", "-"])
         continue
     n = 0

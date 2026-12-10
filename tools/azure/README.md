@@ -4,7 +4,7 @@
 `_/` は gitignore 対象のため、ローカルの `_/` が失われても計画を再開できるよう、ツールと小さな判断データだけをリポジトリに置く。
 計画の全体像・経緯・再開手順は `docs/azure-skills.md` を参照（別 PR で追加）。
 
-- 中身は作業時のファイルを無加工でコピーしたもの（コード・メモとも編集なし）。レビュー指摘があってもここでは直さない
+- 中身は作業時のファイルを無加工でコピーしたもの（コード・メモとも編集なし）。例外は保管時のレビューで直した 3 点で、ローカルの作業ツールにも同じ修正を入れた（`tools/run_checks.sh` はどれか 1 つの検査が失敗したら終了コード 1 で終わり、秘密情報ゲートの失敗も含める。`OUT` は `cd` の前に絶対パスにする。`tools/mark_held_units.py` は unit 一覧のファイルが無ければ飛ばさずにエラー終了する）。それ以外の指摘はここでは直さない
 - 配布スキル（`skills/`）ではなく、`npx skills add` の対象外
 - このディレクトリから直接実行する想定ではない。下記の手順で `_/tools/azure/` へ戻してから使う
 
@@ -18,7 +18,7 @@ cp -Rp tools/azure/. _/tools/azure/
 rm _/tools/azure/README.md
 ```
 
-このアーカイブは分割 PR（`chore/archive-azure-tools-1`〜`-10`）で投入しており、生成器（`gen_rest.py` ほか）・`a_assign_providers.py` 等と `data/` の判断表は 2/10 以降に入る。全パートがそろうまで復元はできない。なお `tools/secret_gate.py` と `data/secret_allow.tsv` は下記の理由で収録していない。
+このアーカイブは分割 PR（`chore/archive-azure-tools-1`〜`-9`）で投入しており、生成器（`gen_rest.py` ほか）・`a_assign_providers.py`・`tools/secret_gate.py` 等と `data/` の判断表は 2/9 以降に入る。全パートがそろうまで復元はできない。なお `data/secret_allow.tsv` は下記の理由で収録していない。
 
 その後、下記「除外したもの」の再取得・再生成を行い、各スクリプト冒頭の絶対パスを自分の環境に合わせて読み替える。
 
@@ -67,13 +67,16 @@ pin の一覧は `tools/gen_all.sh` の `test "$(git -C ... rev-parse HEAD)" = .
 | `data/rbac_ops.tsv`（約 2.0 MB） | azure-docs の RBAC 記事から作る大きな派生表 | `rbac_inventory.py <azdocs>/articles/role-based-access-control data/rbac_roles.tsv data/rbac_ops_by_provider.tsv data/rbac_ops.tsv` |
 | `data/gen_measure*.tsv` / `*.txt`、`data/rest_measure.tsv`、`data/selftest_checks.txt` | 試作・計測の出力（`estimate2.py` / `estimate.py` が読む） | `gen_sample.py` / `rest_measure.py`、自己テストの再実行 |
 | `data/a_fetch_*.tsv`、`data/a_landing*.tsv`、`data/a_ratelimit_*.tsv`、`data/a_code_parity*.tsv`、`data/a_md_html_parity.tsv` | Phase 0 の取得ログ・ランディングページのメタ情報・計測結果 | `a_fetch.py` / `a_landing_meta.py` / `a_code_parity.py` / `a_md_html_parity.py` |
-| `data/secret_allow.tsv` | 許可する値の sha256 に加えて値の形（英大文字→A 等）と長さを持ち、辞書語の値は sha256 から逆算できる（例示パスワードを含む）。収録するかは確認待ち | 生成後に `secret_shapes.py` が候補を書き、`secret_review.py` で確認して作り直す |
+| `data/secret_allow.tsv` | 許可する値の sha256 に加えて値の形（英大文字→A 等）と長さを持ち、辞書語の値は sha256 から逆算できる（例示パスワードを含む） | Azure の作業を再開するときに、利用者が確認した値から作り直す（`secret_shapes.py` が候補を書き、`secret_review.py` で確認する）。それまで `secret_gate.py` は Azure の例示値を許可せず、すべて要確認として報告する |
 | `data/secret_held.tsv`、`out/gen3-secret-review.tsv` | 秘密情報に似た値の確認用（マスク済みでも保管しない） | 生成後に `secret_shapes.py` / `secret_review.py` で作り直す |
-| `tools/secret_gate.py` | AWS の公開ドキュメントの例示キー（`...EXAMPLE` 形）を許可リストとして含み、秘密情報ゲート自身がその行を検出するため | 元になった AWS 版 `_/tools/aws/tools/secret_gate.py` に Azure の規則（`azkey88` / `connstr` / `entra_secret` / `jwt` と `data/secret_allow.tsv` の読み込み）を足して作り直す。`secret_shapes.py` / `secret_review.py` / `mark_held_units.py` / `unit_tree.py` / `run_checks.sh` がこれを import・実行する |
 | `lic/`（約 3.6 MB） | 各上流リポジトリの LICENSE / NOTICE の取得物 | 上記 pin の各リポジトリから LICENSE / NOTICE を取り直す（`make_license.py` が読む） |
 | `evidence-A/`、`estimate*.txt` | Phase 0 part A の実行ログ・見積もりの出力 | `estimate.py` / `estimate2.py` を再実行 |
 | `out/`（約 1 GB） | 生成物（`gen1`〜`gen7`）・検査結果・unit の試作 | `gen_all.sh <OUT>` → `run_checks.sh <OUT>`、`plan_units.py` / `unit_tree.py` |
 | `__pycache__/`、`tools/backup/`、`tools/bak/`、`data/backup/`、`*.bak*` | キャッシュ・作業中の退避 | 不要 |
+
+## 秘密情報ゲートについて
+
+`tools/secret_gate.py` は AWS 版を元にした秘密情報ゲートで、許可リストとして AWS の公開ドキュメントの例示キー（`EXAMPLE` を含む値）だけを持つ。このファイル自身をゲートに通すと、`NOT_SECRET_TOKEN = {...` の行が鍵名の規則に 1 件当たる（誤検出）。この 1 件は利用者の判断で許容しており、それ以外の保管ファイルのヒットは 0 件。
 
 ## ファイル一覧
 
@@ -82,7 +85,7 @@ pin の一覧は `tools/gen_all.sh` の `test "$(git -C ... rev-parse HEAD)" = .
 - `tools/` の Phase 0 part A（`a_*.py`）: 取得・ランディングページ・TOC・サービス表・担当割り当て・旧名・終了告知の引用
 - `tools/` の棚卸し: `rest_inventory.py`、`az_dump.py`、`az_inventory.py`、`rbac_inventory.py`、`sdk_inventory.py`、`doc_sources.py`、`rest_measure.py`
 - `tools/` の機械生成: `gen_all.sh`、`gen_rest.py`、`gen_az.py`、`gen_az_census.py`、`gen_rbac.py`、`gen_index.py`、`gen_azurerm.py`、`gen_common.py`、`gen_sample.py`、`make_license.py`、`clean_page.py`、`html2text.py`、`split_sections.py`
-- `tools/` の検査: `run_checks.sh`、`check_skills.py`、`check_coverage.py`、`check_gen_counts.py`、`check_links.py`、`check_placeholders.py`、`selftest_checks.py`、`selftest_gen_checks.py`、`secret_feed.py`、`secret_shapes.py`、`secret_review.py`、`markdownlint.jsonc`
+- `tools/` の検査: `run_checks.sh`、`check_skills.py`、`check_coverage.py`、`check_gen_counts.py`、`check_links.py`、`check_placeholders.py`、`selftest_checks.py`、`selftest_gen_checks.py`、`secret_feed.py`、`secret_gate.py`、`secret_shapes.py`、`secret_review.py`、`markdownlint.jsonc`
 - `tools/` のガイド: `guide_inventory.py`、`guide_fetch.py`、`guide_clean_page.py`、`guide_code_parity.py`、`guide_mirror_check.py`、`guide_page_tiers.py`、`guide_ratio.py`、`guide_report_tables.py`、`guide_scope_lines.py`、`guide_units.py`、`guide_check_unit.py`、`guide_issue_template.md`
 - `tools/` の PR 単位（unit）と見積もり: `plan_units.py`、`simulate_units.py`、`unit_tree.py`、`mark_held_units.py`、`make_assign_b.py`、`make_assign_from_a.py`、`estimate.py`、`estimate2.py`
 - `out/`: `units-v7/ISSUE_TEMPLATE.md`・`units-v7/FILING.tsv`（起票用のテンプレートと一覧）、`units-v7.status.txt`、`units-v7.held.txt`（秘密情報の確認待ちで保留中の unit）
