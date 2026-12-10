@@ -14,6 +14,7 @@
 | plugin-client: Authentication | 認証は自前の `client` 内にある。`@kubb/plugin-client` は資格情報を送らず、各 operation が… | [client-authentication.md](./client-authentication.md) |
 | plugin-client: Calling operations | 各生成関数はグループ化された 1 つのオプションオブジェクトを受け取り、client の promise を返す。 | [client-calling-operations.md](./client-calling-operations.md) |
 | plugin-client: Migrate to v6 | `@kubb/plugin-client` 6 の移行。自前 client のジェネリック化・`stream` メソッド・新しい `RequestConfig` フィールドなど。 | [client-migrate-to-v6.md](./client-migrate-to-v6.md) |
+| plugin-client: Stream Server-Sent Events and JSON Lines | `client.stream` と関連する型を自前 client に追加し、ストリーム operation がコンパイルされ型付き event / 行を返すようにする。 | [client-streaming.md](./client-streaming.md) |
 | plugin-client: Validate requests and responses | `@kubb/plugin-client` 自体は検証しない。`validator` を設定すると schema を自前 client に渡し… | [client-validate-requests-and-responses.md](./client-validate-requests-and-responses.md) |
 | plugin-client: Write your client | 生成関数は `importPath` 経由で自前モジュールを import する。そのモジュールが生成関数の呼ぶ唯一の… | [client-write-your-client.md](./client-write-your-client.md) |
 | plugin-fetch: Authentication | 生成クライアントに `auth` resolver を設定する。operation は OpenAPI の security scheme を使い… | [fetch-authentication.md](./fetch-authentication.md) |

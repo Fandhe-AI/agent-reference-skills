@@ -1,101 +1,110 @@
 # plugin-fetch: Serialization
 
-生成クライアントは OpenAPI の `style` / `explode` でパラメーターをエンコードし、media type でボディをエンコード・デコードする。各生成 operation はパラメーター style と content type を保持するため、通常は追加設定不要。
+Configure how the generated Fetch client serializes OpenAPI parameters and encodes request and response bodies by media type.
 
 ## Signature / Usage
 
+Each generated call carries its parameter styles and content types, so most specs need no setup.
+
 ### Parameter styles
 
-spec で `style` / `explode` を指定しないパラメーターは、その位置の既定を使う。
+A parameter without `style` or `explode` in the spec uses its location's default.
 
-query パラメーターの既定は `form` style。spec が別に指定しない限り配列は繰り返しキーに展開され、`spaceDelimited` / `pipeDelimited` / `deepObject` は配列とオブジェクトの畳み方を変える。
+#### Query
 
-| Style            | `explode` | Input               | Result           |
-| ---------------- | --------- | ------------------- | ---------------- |
-| `form` (default) | `true`    | `{ id: [3, 4, 5] }` | `id=3&id=4&id=5` |
-| `form`           | `false`   | `{ id: [3, 4, 5] }` | `id=3,4,5`       |
-| `spaceDelimited` | `false`   | `{ id: [3, 4, 5] }` | `id=3%204%205`   |
-| `pipeDelimited`  | `false`   | `{ id: [3, 4, 5] }` | `id=3\|4\|5`     |
-| `deepObject`     | `n/a`     | `{ a: { b: 1 } }`   | `a%5Bb%5D=1`     |
+For a query parameter named `id`:
 
-`explode: true` では `spaceDelimited` / `pipeDelimited` は `form` と同じ繰り返しキーに戻るため、区切り文字は `explode: false` のときだけ現れる。
+| Style            | `explode` | Input            | Sent             |
+| ---------------- | --------- | ---------------- | ---------------- |
+| `form` (default) | `true`    | `[3, 4, 5]`      | `id=3&id=4&id=5` |
+| `form`           | `false`   | `[3, 4, 5]`      | `id=3,4,5`       |
+| `form` (default) | `true`    | `{ a: 1, b: 2 }` | `a=1&b=2`        |
+| `spaceDelimited` | `false`   | `[3, 4, 5]`      | `id=3%204%205`   |
+| `pipeDelimited`  | `false`   | `[3, 4, 5]`      | `id=3%7C4%7C5`   |
+| `deepObject`     | n/a       | `{ a: 1 }`       | `id%5Ba%5D=1`    |
 
-path パラメーターの既定は `simple` style（値そのまま）。`label` は `.` を、`matrix` は `;name=` セグメントを前置する。下の結果は `id` という名前のパラメーターのシリアライズ済みセグメント。
+`spaceDelimited` and `pipeDelimited` default `explode` to `false`. A space in a value goes out as `%20`.
 
-| Style              | `explode` | Input            | Result            |
+#### Path
+
+For a path parameter named `id`, the segment that replaces `{id}`:
+
+| Style              | `explode` | Input            | Sent              |
 | ------------------ | --------- | ---------------- | ----------------- |
 | `simple` (default) | `false`   | `[3, 4, 5]`      | `3,4,5`           |
+| `simple` (default) | `false`   | `{ x: 1, y: 2 }` | `x,1,y,2`         |
 | `label`            | `true`    | `[3, 4, 5]`      | `.3.4.5`          |
 | `matrix`           | `true`    | `[3, 4, 5]`      | `;id=3;id=4;id=5` |
-| `simple`           | `false`   | `{ x: 1, y: 2 }` | `x,1,y,2`         |
 
-header パラメーターは `simple` style、cookie パラメーターは `form` style を使う。どちらも style は固定で `explode` のみ変えられるため、これらの位置のメタデータは `explode` だけを持つ。header 値はそのまま送られ、cookie 値は URL エンコードされて 1 本の `Cookie` ヘッダーになる。
+#### Header
 
-| Location | `explode` | Input                             | Result                 |
-| -------- | --------- | --------------------------------- | ---------------------- |
-| header   | `false`   | `[3, 4]`                          | `X-Ids: 3,4`           |
-| header   | `true`    | `{ role: 'admin' }`               | `X-Filter: role=admin` |
-| cookie   | `false`   | `{ session: 'abc', ids: [1, 2] }` | `session=abc; ids=1,2` |
-| cookie   | `true`    | `{ ids: [1, 2] }`                 | `ids=1; ids=2`         |
+Headers use the `simple` style, and only `explode` varies. Values go out as they are.
+
+| `explode`         | Input                           | Sent                   |
+| ----------------- | ------------------------------- | ---------------------- |
+| `false` (default) | `'X-Ids': [3, 4]`               | `X-Ids: 3,4`           |
+| `false` (default) | `'X-Filter': { role: 'admin' }` | `X-Filter: role,admin` |
+| `true`            | `'X-Filter': { role: 'admin' }` | `X-Filter: role=admin` |
+
+#### Cookie
+
+Cookies use the `form` style, or the OpenAPI 3.2 `cookie` style, joined into one `Cookie` header.
+
+| Style            | `explode` | Input                             | Sent                   |
+| ---------------- | --------- | --------------------------------- | ---------------------- |
+| `form` (default) | `false`   | `{ session: 'abc', ids: [1, 2] }` | `session=abc; ids=1,2` |
+| `form`           | `true`    | `{ ids: [1, 2] }`                 | `ids=1; ids=2`         |
+| `cookie`         | `true`    | `{ ids: [1, 2] }`                 | `ids=1; ids=2`         |
+
+`form` percent-encodes values. `cookie` sends them as they are, and a value it cannot send, such as one with `;`, throws a `TypeError`.
+
+See also [Delimited styles and allowReserved](#delimited-styles-and-allowreserved).
 
 ### Override parameter serialization
 
-既定を置き換えるには、クライアントの `serializer.query` または `serializer.path` を上書きする。省略した関数は既定のまま:
+Set `query`, `path`, `header`, or `cookie` in `serializer` to replace that serializer, on the client or on one call. Other keys keep theirs:
 
 ```typescript
-import { client } from './gen/.kubb/client'
 import qs from 'qs'
+import { client } from './gen/.kubb/client'
 
 client.setConfig({
-  serializer: {
-    query: (params) => qs.stringify(params, { arrayFormat: 'brackets' }),
-  },
+  serializer: { query: (params) => qs.stringify(params, { arrayFormat: 'brackets' }) },
 })
 ```
 
-この方法で設定した serializer は全呼び出しで動く。単一呼び出しに `serializer` を渡せば、そのリクエストだけ上書きできる。
-
-Kubb は spec が必要とする serializer を `.kubb/serializers/` に書き出し、`.kubb/config.ts` に列挙する。`.kubb/client.ts` がそれを `setConfig` に渡す。core 自身は serializer を持たない。
-
-| Key in `serializer` | File                                                                                 | Written for                    |
-| ------------------- | ------------------------------------------------------------------------------------ | ------------------------------ |
-| `query`             | `query.ts`, or `queryStyles.ts` for a spec with a styled query parameter             | every spec                     |
-| `path`              | `path.ts`, plus `pathStyles.ts` for a spec with a `label` or `matrix` path parameter | every spec                     |
-| `header`            | `headers.ts`                                                                         | a spec with a header parameter |
-| `cookie`            | `cookies.ts`                                                                         | a spec with a cookie parameter |
-
-spec が登録しなかった serializer を必要とする呼び出しは、`serializer.cookie` のようにキー名を示す `TypeError` を投げる。そのような呼び出しを送るにはクライアントに設定する。`serializer.header` が無いと、配列やオブジェクトの header 値は JSON で送られる。
+[Serializer files](#serializer-files) lists the file Kubb writes for each key.
 
 ### Built-in media types
 
-| Keys                                                                                     | Encodes                                           | Decodes                                    |
-| ---------------------------------------------------------------------------------------- | ------------------------------------------------- | ------------------------------------------ |
-| `application/json`, `application/*+json`, `text/json`                                    | JSON                                              | JSON                                       |
-| `text/*`                                                                                 | a string                                          | text                                       |
-| `multipart/form-data`, `application/x-www-form-urlencoded`                               | `FormData` or `URLSearchParams` from an object    | `FormData`                                 |
-| `application/octet-stream`, `application/pdf`, `image/*`, `audio/*`, `video/*`           | a `Blob` as is                                    | `Blob`                                     |
-| `text/event-stream`, `application/jsonl`, `application/x-ndjson`, `application/json-seq` |                                                   | text, or item by item with `client.stream` |
-| `*/*`                                                                                    | JSON for objects, strings and binary bodies as is | JSON, or text when the body is not JSON    |
+| Keys                                                                                     | Encodes                                           | Decodes                                                                                                                                           |
+| ---------------------------------------------------------------------------------------- | ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `application/json`, `application/*+json`, `text/json`                                    | JSON                                              | JSON                                                                                                                                              |
+| `text/*`                                                                                 | a string as is                                    | text                                                                                                                                              |
+| `multipart/form-data`, `application/x-www-form-urlencoded`                               | `FormData` or `URLSearchParams` from an object    | `FormData`                                                                                                                                        |
+| `application/octet-stream`, `application/pdf`, `image/*`, `audio/*`, `video/*`           | a `Blob` as is                                    | `Blob`                                                                                                                                            |
+| `text/event-stream`, `application/jsonl`, `application/x-ndjson`, `application/json-seq` |                                                   | text, or item by item with [`client.stream`](./fetch-server-sent-events.md) |
+| `*/*`                                                                                    | JSON for objects, strings and binary bodies as is | JSON, or text when the body is not JSON                                                                                                           |
 
-`.kubb/client.ts` は、ドキュメントにその型のボディがある場合だけ form media type を登録し、stream の場合だけ stream media type を登録する。`multipartFormData` は `.kubb/mediaTypes/formData.ts`、`urlencoded` は `.kubb/mediaTypes/urlencoded.ts` にある。stream media type は `.kubb/sse.ts` の `streamMediaTypes`。
-
-キーはパターンにできる。runtime は type を小文字化しパラメーターを落としてから、完全一致、`application/*+json` のような suffix、`text/*` のようなワイルドカード、`*/*` の順に試す。自分のキーは小文字で書く。
+The runtime matches the lower-cased type without its parameters: the exact type, then a suffix such as `application/*+json`, then a wildcard such as `text/*`, then `*/*`. Write your own keys in lower case.
 
 ### Encode request bodies
 
-operation が request content type を 1 つだけ宣言する場合、Kubb が生成関数にそれを設定するのでボディだけ渡せばよい。複数受け付ける operation では呼び出しに `contentType` を指定する。content type の無いボディは、すでにエンコード済みでない限り `application/json` で送られる。
+To pick a request content type, set `contentType` on the call. A body without a content type goes out as `application/json`, unless it is already encoded.
 
-エンコード済みボディ（`FormData` / `URLSearchParams` / `Blob` / `ArrayBuffer` / typed arrays / streams / string）はどの組み込み media type でもそのまま通る。JSON media type 下の string は JSON エンコードされる。
+- Every built-in media type sends an encoded body as is: `FormData`, `URLSearchParams`, `Blob`, `ArrayBuffer`, typed arrays, streams, and strings. Under a JSON media type, a string is JSON-encoded.
+- For a `FormData` body, the runtime removes `Content-Type`, so the transport sets it with the multipart boundary.
+- XML, YAML, and CSV have no built-in encoder, so an object under one throws a `TypeError`. Pass the encoded string, cast to the body type (`body: xml as unknown as AddPetBodyXml`), or add a media type.
 
-XML / YAML / CSV の media type には組み込みハンドラーが無く、その下でオブジェクトを送ると `TypeError` を投げる。エンコード済みボディを string で渡すか、media type を登録する。生成されるボディ型は `Pet` のような schema なので、string ボディにはキャストが必要: `body: xml as unknown as AddPetBodyXml`。
+See also [Default content types](#default-content-types) and [`bigint` request bodies](#bigint-request-bodies).
 
 ### Add a media type
 
-`mediaTypes` で media type ごとにハンドラーを登録する。`encode` はボディと完全な `contentType` を含む context を受け取り、`fetch` が送れる値を返す。`decode` は `Response` を受け取るので、バイナリ形式はバイト列を読める:
+Register a handler under its media type in `mediaTypes`. `encode` gets the body and a context with the full `contentType`, and returns what `fetch` can send. `decode` gets the `Response`, so a binary format can read bytes:
 
 ```typescript
-import { client } from './gen/.kubb/client'
 import { XMLBuilder, XMLParser } from 'fast-xml-parser'
+import { client } from './gen/.kubb/client'
 
 client.setConfig({
   mediaTypes: {
@@ -107,33 +116,27 @@ client.setConfig({
 })
 ```
 
-ハンドラーはキーごとに、組み込み、先の `setConfig` 呼び出し、単一呼び出しに渡した場合はクライアント側の順にマージされる。`decode` だけのエントリーでも、エンコードは `*/*` など次の一致を通る。
-
-ストリーミング形式は `stream` を足し、2xx ボディを項目ごとに読む。runtime は各項目を検証する:
+For how handlers combine, see [Media type merge order](#media-type-merge-order). A streaming format adds `stream`, which reads a 2xx body item by item. The runtime validates each item:
 
 ```typescript
 client.setConfig({
-  mediaTypes: {
-    'multipart/mixed': { stream: (body, { contentType }) => readParts(body, boundaryOf(contentType)) },
-  },
+  mediaTypes: { 'multipart/mixed': { stream: (body, { contentType }) => readParts(body, boundaryOf(contentType)) } },
 })
 ```
 
 ### Decode responses
 
-runtime はレスポンスの `Content-Type` ごとにボディをデコードする。media type は result の `contentType` にあり、複数返す operation では `switch (result.contentType)` で `data` が絞り込まれる。
+The runtime decodes each body by the response `Content-Type`. A `switch (result.contentType)` narrows `data` for an operation that returns several media types.
 
-- `Content-Type` の無い 2xx レスポンスは、呼び出しが `contentType.response` で求めた media type、次に `*/*` としてデコードされる
-- 204 / 205 / 304 レスポンス、`HEAD` リクエスト、空ボディは `data: undefined`
-- JSON media type 下の不正な JSON は `ParseError` を投げる。catch するか、寛容な `application/json` ハンドラーを登録する
+| Response                                             | `data`                                                                                  |
+| ---------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| 204, 205, or 304, a `HEAD` request, or an empty body | `undefined`                                                                             |
+| Invalid JSON under a JSON media type                 | Throws a `ValidationError`. Catch it, or register a lenient `application/json` handler. |
+| 2xx with `parseAs` set on the call                   | Read as `'json'`, `'text'`, `'blob'`, `'arrayBuffer'`, or `'stream'`.                   |
 
-1 回の呼び出しで lookup を省くには `parseAs` を `'json'` / `'text'` / `'blob'` / `'arrayBuffer'` / `'stream'` に設定する。2xx ボディにのみ適用される。成功コンテンツがバイナリのみの operation には Kubb が `parseAs: 'blob'` を設定する:
+See also [Default content types](#default-content-types) and [Binary and vendor responses](#binary-and-vendor-responses).
 
-```typescript
-const { data } = await getReport({ path: { id: '123' }, parseAs: 'text' })
-```
-
-生成される型は組み込み media type の戻り値に従う。`application/xml` / `application/yaml` / `text/csv` のようにテキストとして読まれるレスポンスは、ドキュメントがオブジェクト schema を与えていても `string` 型。`application/vnd.github.object` のようなベンダー型は JSON ボディをパースするため schema 型のまま。登録した media type は値を変えるがその型は変えないので、`data` を絞り込むかキャストする:
+XML, YAML, and CSV responses are typed `string`, even with an object schema. A media type you register changes the value but not the type, so cast `data`:
 
 ```typescript
 const result = await getPetById({ path: { petId: 1 }, contentType: { response: 'application/xml' } })
@@ -142,36 +145,80 @@ if (result.contentType === 'application/xml') {
 }
 ```
 
-[Server-sent events](https://kubb.dev/extensions/kubb-labs/plugin-fetch/guides/server-sent-events) は stream media type と `client.stream` を扱う。
+> [!NOTE]
+> With the adapter's default [`integerType: 'bigint'`](https://kubb.dev/extensions/kubb-labs/adapter-oas/options#integertype), an `int64` field is typed `bigint`, but `JSON.parse` returns a `number`. Set `integerType: 'number'`, or turn on [`validator: 'zod'`](https://kubb.dev/extensions/kubb-labs/plugin-fetch/options#validator), which converts the field. `JSON.parse` loses precision above `Number.MAX_SAFE_INTEGER` either way, so declare an exact 64-bit ID as a string.
 
-### Validate responses
+### Less common cases
 
-クライアントプラグインで `validator` を有効にし、同じ設定に `pluginZod` を登録する。既定は無効:
+#### Delimited styles and allowReserved
 
-```typescript
-import { pluginFetch } from '@kubb/plugin-fetch'
+For a [query parameter](#parameter-styles):
 
-pluginFetch({ validator: 'zod' })
-```
+- With `explode: true`, `spaceDelimited` and `pipeDelimited` repeat the key, like `form`.
+- With `allowReserved`, reserved characters stay as they are, except `#`, `&`, and `+`.
 
-方向ごとに指定する場合:
+#### Serializer files
 
-```typescript
-pluginFetch({ validator: { request: 'zod', response: 'zod' } })
-```
+Kubb writes these files to `.kubb/serializers/` and registers them in `.kubb/config.ts`:
 
-`'zod'` は成功レスポンスボディとエラーボディを検証する。`request` は送信前にリクエストボディを検証する。Kubb は各生成呼び出しに対応する schema を渡し、runtime はデコード済みボディをそれでパースする。不一致は schema の `issues` を持つ `ParseError` を投げる。
+| Key in `serializer` | File                                                           | Written for                    |
+| ------------------- | -------------------------------------------------------------- | ------------------------------ |
+| `query`             | `query.ts`, or `queryStyles.ts` with a styled query parameter  | every spec                     |
+| `path`              | `path.ts`, plus `pathStyles.ts` with a `label` or `matrix` one | every spec                     |
+| `header`            | `headers.ts`                                                   | a spec with a header parameter |
+| `cookie`            | `cookies.ts`                                                   | a spec with a cookie parameter |
+
+A call that needs an unregistered serializer throws a `TypeError` that names it, such as `serializer.cookie`. Without `serializer.header`, an array or object header value goes out as JSON.
+
+#### Form and stream media types
+
+`.kubb/config.ts` registers the form and stream types from [Built-in media types](#built-in-media-types) only when the spec uses them. `.kubb/client.ts` passes that config to `setConfig`.
+
+- A form type, from `.kubb/mediaTypes/formData.ts` or `.kubb/mediaTypes/urlencoded.ts`, needs a body of that type.
+- The stream types, `streamMediaTypes` from `.kubb/sse.ts`, need an operation that streams.
+
+To send a type the spec does not declare, [add a media type](#add-a-media-type).
+
+#### Default content types
+
+When a call or a response leaves out the content type:
+
+- A generated call sends the first request content type the operation declares.
+- A 2xx response without a `Content-Type` decodes as the call's `contentType.response`, then as `*/*`.
+
+#### `bigint` request bodies
+
+A `bigint` in a request body goes out as a JSON number. A value outside the safe-integer range throws a `TypeError` instead of losing precision, so register a media type to send it another way.
+
+#### Media type merge order
+
+A handler replaces the entry under the same media type key, both in the built-ins and in earlier `setConfig` calls. A handler passed on one call replaces the client's. An entry with only `decode` still encodes through the next match, such as `*/*`.
+
+#### Binary and vendor responses
+
+When every success content type is binary, Kubb sets `parseAs: 'blob'`, so `data` is a `Blob` whatever its media type. The generated types follow what the built-in media types return. A vendor type such as `application/vnd.github.object` keeps its schema type.
+
+#### Parameter validation
+
+When [`validator`](https://kubb.dev/extensions/kubb-labs/plugin-fetch/options#validator) checks `params`, the call sends what each `<operation>PathSchema`, `QuerySchema`, `HeadersSchema`, or `CookiesSchema` returns:
+
+- A codec param such as a `Date` goes out in its wire form.
+- Path and query keys the spec does not declare, such as a cache-buster, are stripped.
+- Undeclared headers pass through, and declared ones match in any casing. Client-level `headers` are checked too, and `auth` values are not.
+
+With codecs, pair `request` and `params` with [`pluginZod({ inferred: 'codec' })`](https://kubb.dev/extensions/kubb-labs/plugin-zod/options#inferred), so the request types accept domain values such as a `Date`. To skip the checks, [turn validation off at runtime](./fetch-error-handling.md#turn-validation-off-at-runtime).
+
+#### Error body validation
+
+With `validator` on, a non-2xx body is checked against the schema of its status, then its range such as `5xx`, then `default`. Without a match, it stays unchecked. An error body that fails its schema throws a `ValidationError` instead of the `ResponseError`, also with `throwOnError: false`. The `ValidationError` keeps the response `status`. To recover, see [Validation failures](./fetch-error-handling.md#validation-failures).
 
 ## Notes
 
-- `FormData` ボディでは runtime が `Content-Type` ヘッダーを削除し、transport が multipart boundary 付きで設定する
-- 例は adapter に [`integerType: 'number'`](https://kubb.dev/extensions/kubb-labs/adapter-oas/options#integertype) を設定しており、`petId` のような `int64` の id は `number` になる。既定では `bigint` で、呼び出しには `1n` を渡す
-- adapter 既定の `integerType: 'bigint'` では `format: int64` のフィールドは `bigint` 型だが `JSON.parse` は `number` を返す。`adapterOas` に `integerType: 'number'` を設定するか、フィールドを `bigint` に変換する `validator: 'zod'` を有効にする。いずれでも `JSON.parse` は `Number.MAX_SAFE_INTEGER` を超えると精度を失うため、厳密な 64 ビット ID はドキュメント上 string で宣言する
-- `mediaTypes` / `parseAs` は呼び出し単位でも渡せる
-- `parseAs: 'stream'` は server-sent events ページを参照
+- The 6.8.4 guide drops the 6.0.1 "Validate responses" section and moves the `validator` description to "Parameter validation" and "Error body validation". The parameter-style table is merged with the equivalent table of the old [client-write-your-client](./client-write-your-client.md), and this table (the `Sent` column) is authoritative
 - Migration (5.x → 6.0): `codecs` is now `mediaTypes`, `serialize` is now `encode`, and `deserialize` is now `decode` (receiving the `Response`; read the body yourself with `await response.text()`); `serializer.body` is removed (move a custom body serializer into a `mediaTypes` entry); `responseType` on a call is replaced by `parseAs`; `defaultQuerySerializer` / `defaultPathSerializer` / `applyHeaderStyles` are now `serializeQuery` / `serializePath` / `serializeHeaders`, `serializer.header` and `serializer.cookie` are new keys, and `setConfig({ serializer })` merges per key; `formMediaTypes` is gone (form media types live in `.kubb/mediaTypes/`) (6.0.0 CHANGELOG and migrate-to-v6)
 - Migration (5.x → 6.0): behavior changes that compile without errors — an object query parameter without a `style` goes out as `name=odie&age=3` rather than `filter[name]=odie` (set `style: deepObject` to keep brackets), an array or object header without a `style` goes out as `X-Ids: 3,4` rather than JSON, a space in a query value goes out as `%20` rather than `+`, `spaceDelimited` / `pipeDelimited` default `explode` to `false`, a `style: cookie` parameter goes out without percent-encoding (a value it cannot send, such as one containing `;`, throws a `TypeError`), `body: null` goes out as the JSON document `null`, and an empty body is `undefined` for every media type including text (migrate-to-v6, Behavior changes)
-- Source: https://kubb.dev/extensions/kubb-labs/plugin-fetch/guides/serialization （`@kubb/plugin-fetch@6.0.1`、取得日 2026-11-14）
+- Migration (6.0 → 6.3): `ParseError` is renamed `ValidationError` (`error.name` is now `'ValidationError'`; `ParseError` stays exported as a deprecated alias), and a `ValidationError` thrown inside a call carries `status`, `method`, `direction`, and `source` (`@kubb/plugin-fetch` 6.3.0 CHANGELOG). Since 6.6.0 a JSON Lines record that is not valid JSON throws a `ValidationError` instead of a `SyntaxError` (6.6.0 CHANGELOG)
+- Source: https://kubb.dev/extensions/kubb-labs/plugin-fetch/guides/serialization (text of the `@kubb/plugin-fetch@6.8.4` tag, `packages/plugin-fetch/docs/guides/serialization.md`; the live kubb.dev page was ahead of the tag when retrieved 2026-12-10)
 
 ## Related
 

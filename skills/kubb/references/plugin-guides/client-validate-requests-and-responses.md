@@ -1,8 +1,12 @@
 # plugin-client: Validate requests and responses
 
-`@kubb/plugin-client` 自体は検証しない。`validator` を設定すると schema を自前 client に渡し、client が実行する。
+Pass Zod schemas from `@kubb/plugin-zod` to your client and run them there. For Valibot, add `pluginValibot()` from `@kubb/plugin-valibot` instead of `pluginZod()`, and write `'valibot'` where this guide writes `'zod'`.
 
 ## Signature / Usage
+
+### Pass the schemas
+
+Add `pluginZod()` and set [`validator`](https://kubb.dev/extensions/kubb-labs/plugin-client/options#validator). Without `pluginZod()`, generation stops with an error.
 
 Adapted (not in the official docs): `importPath` is `'../../client'` instead of the official `'../../../client'`, which resolves to `src/client.ts` only with `group: { type: 'tag' }`
 
@@ -24,7 +28,14 @@ export default defineConfig({
 })
 ```
 
-生成される各呼び出しに schema が含まれる:
+| `validator`           | Keys on `config.validator`            |
+| --------------------- | ------------------------------------- |
+| `'zod'`               | `response`, `error`                   |
+| `{ response: 'zod' }` | `response`, `error`                   |
+| `{ request: 'zod' }`  | `request`                             |
+| `{ params: 'zod' }`   | `path`, `query`, `headers`, `cookies` |
+
+Each generated call now carries the schemas:
 
 ```typescript
 apiClient<AddPetResponses, ThrowOnError>({
@@ -35,9 +46,11 @@ apiClient<AddPetResponses, ThrowOnError>({
 })
 ```
 
-1 呼び出しに渡した `validator` はキーごとにマージされるので、`validator: { request }` は生成済みの response schema を保ったまま request schema を加える。呼び出し単位の `error` は生成された error マップ全体を置き換える。
+A per-call `validator` merges per key: `{ request }` adds a request schema and keeps the generated response schema. A per-call `error` replaces the whole error map.
 
-`RequestConfig` に `validator` フィールドを追加し、`client` 内で schema を実行する。Zod schema は [Standard Schema](https://standardschema.dev) に従うため、互換ライブラリなら `~standard.validate` が使える:
+### Run them in your client
+
+Add `validator` to your `RequestConfig` and run each schema with `~standard.validate`, the [Standard Schema](https://standardschema.dev) method Zod implements:
 
 ```typescript
 // src/client.ts
@@ -55,36 +68,37 @@ if (result && 'issues' in result && result.issues) throw new Error('Response val
 const validatedBody = result && 'value' in result ? result.value : body
 ```
 
-`error` は `{ 404: schema, '5xx': schema, default: schema }` のように status をキーにする。正確な status、次にその range、次に `default` を選び、どれにも一致しなければ検証をスキップする。
+Return `validatedBody` as `data`, so a transforming schema takes effect.
 
-`validator: { params: 'zod' }` では、各呼び出しが path / query / header / cookie パラメーターの schema も渡す:
+`error` is keyed by status, such as `{ 404: schema, '5xx': schema, default: schema }`. Try the exact status, then its range, then `default`, and skip validation when none matches.
+
+### Validate params
+
+With `validator: { params: 'zod' }`, each call also passes its path, query, header, and cookie schemas:
 
 ```typescript
-apiClient<PutEventResponses, ThrowOnError>({
-  method: 'PUT',
-  url: '/events/{day}',
-  ...config,
-  validator: {
-    path: putEventPathSchema,
-    query: putEventQuerySchema,
-    headers: toHeadersStandardSchema(putEventHeadersSchema, putEventHeadersSchema.shape),
-    ...config.validator,
-  },
-})
+validator: {
+  path: putEventPathSchema,
+  query: putEventQuerySchema,
+  headers: toHeadersStandardSchema(putEventHeadersSchema, putEventHeadersSchema.shape),
+  ...config.validator,
+}
 ```
 
-`RequestConfig` の `validator` フィールドに `path` / `query` / `headers` / `cookies` を追加する。URL とヘッダーを組み立てる前に `config.path` / `config.query` / `config.headers` / `config.cookies` に対して実行し、返された値を送る。
+1. Add `path`, `query`, `headers`, and `cookies` to the `validator` field of `RequestConfig`.
+2. Run each on `config.path`, `config.query`, `config.headers`, or `config.cookies` before you build the URL and headers.
+3. Send the values they return. The path and query schemas strip keys the spec does not declare.
+4. Export `toHeadersStandardSchema` from your `importPath` module. Copy it from `@kubb/plugin-client/templates/standardSchema.ts`.
+
+> [!WARNING]
+> A `toHeadersStandardSchema` that returns the schema unchanged strips undeclared headers, such as an `Authorization` header your client adds. The template keeps them and matches declared headers in any casing.
 
 ## Notes
 
-- `validatedBody` を `data` として返すと、値を変換する schema が有効になる。response schema がなければ `validatedBody` は元の `body`
-- `validator: { request: 'zod' }` / `{ params: 'zod' }` / `{ response: 'zod' }` で片方向のみ渡せる
-- path と query の schema は spec が宣言しないキーを取り除くため、宣言済みのパラメーターだけが送られる。`Authorization` など client 自身が足すヘッダーは宣言されていないため、headers schema は未宣言キーを通す
-- 生成された呼び出しは `importPath` のモジュールから `toHeadersStandardSchema` を import するので、そのモジュールが export する必要がある（さもないと生成コードはコンパイルできない）。`toHeadersStandardSchema` は Standard Schema とオブジェクトの宣言済みキーを受け取り、宣言済みヘッダーを大文字小文字を問わず照合し、未宣言ヘッダーを通す Standard Schema を返す。`@kubb/plugin-fetch` が生成する `.kubb/standardSchema.ts` からコピーする。schema をそのまま返すだけでは足りない（plain object schema は `Authorization` などの未宣言ヘッダーを取り除く）
+- The generated call imports `toHeadersStandardSchema` from the `importPath` module, so that module must export it or the generated code does not compile. The 6.7.11 guide says to copy it from `@kubb/plugin-client/templates/standardSchema.ts` (the 6.0.1 guide said the `.kubb/standardSchema.ts` that `@kubb/plugin-fetch` generates); `templates/standardSchema.ts` exists in the `@kubb/plugin-client@6.7.11` tarball
 - Migration (5.x → 6.0): the generated `validator` now carries `error` as a map keyed by status (`{ 405: addPetStatus405Schema }`) instead of a single schema, and is spread before `...config.validator` so a per-call `validator` merges per key; `validator: { params: 'zod' }` is new (6.0.0 CHANGELOG: "Check an error body against the schema of its own status with a `validator.error` map")
-- plugin 一覧に `pluginZod()` がないと、生成はエラーで停止する
 - `importPath` was changed from the upstream guide: the upstream snippet omits `group` but points one directory higher, which assumes `group: { type: 'tag' }` (output in `src/gen/clients/<tag>/`). Without `group`, files go to `src/gen/clients/`, so `../../client` resolves to `src/client.ts` (see plugins/plugin-client.md)
-- Source: https://kubb.dev/extensions/kubb-labs/plugin-client/guides/validate-requests-and-responses （`@kubb/plugin-client@6.0.1`、取得日 2026-11-14）
+- Source: https://kubb.dev/extensions/kubb-labs/plugin-client/guides/validate-requests-and-responses (text of the `@kubb/plugin-client@6.7.11` tag, `packages/plugin-client/docs/guides/validate-requests-and-responses.md`; the live kubb.dev page was ahead of the tag when retrieved 2026-12-10)
 
 ## Related
 
