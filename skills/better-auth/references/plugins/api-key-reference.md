@@ -132,7 +132,7 @@ CREATE INDEX idx_apikey_config_id ON apikey(config_id);
 - Storing API keys in plaintext is vulnerable in the event of a database breach. Hashing is enabled by default and strongly recommended
 - Adding an underscore to prefixes is recommended (e.g. `hello_`)
 - `keyExpiration.defaultExpiresIn` is a number of seconds (the v1.7.10 docs said milliseconds); `null` means no expiration (default `null`)
-- Source: https://www.better-auth.com/docs/plugins/api-key/reference (better-auth v1.7.23 docs)
+- Source: https://www.better-auth.com/docs/plugins/api-key/reference (better-auth v1.7.30 docs)
 
 ### DB schema
 

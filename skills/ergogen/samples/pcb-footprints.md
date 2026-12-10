@@ -45,7 +45,7 @@ pcbs:
           B: GND
           C: DATA
     references: true
-    template: default
+    template: kicad5
 ```
 
 ## Notes
@@ -54,4 +54,7 @@ pcbs:
 - `params.from` / `params.to` assign net names; `{{colrow}}` and `{{name}}` expand to per-point attributes
 - `adjust.shift` offsets the footprint from the key center (useful for diodes placed between switches)
 - `references: true` includes silkscreen reference designators in output
+- `template` is `kicad5` (default), `kicad8`, or a bundled template name; there is no template called `default`
+- Footprint `asym` defaults to `source`; `where: true` already matches mirrored points
 - Generated `.kicad_pcb` is un-routed; use KiCad's router or FreeRouting afterward
+- Source: https://docs.ergogen.xyz/pcbs and https://github.com/ergogen/ergogen/blob/v4.3.0/src/pcbs.js (ergogen-docs commit `00c7367`, tag `v4.3.0`, fetched 2026-12-10)

@@ -12,12 +12,24 @@ Resolver は生成コードの名前を決める。Adapter が仕様を [AST](./
 type ResolverPatch = {
   name?: (name: string) => string
   file?: {
+    name?: (node: SchemaNode | OperationNode, exportName?: string) => string | undefined
     baseName?: (params: { name: string; extname: string }) => string
     path?: (params: { baseName: string; output: Output }) => string
   }
+  imports?: Resolver['imports']
   // plugin-specific namespaces, such as query.keyName or schema.typeName
 }
 ```
+
+The following table lists the main methods that the `resolver` option can replace. Each plugin's options page lists its own namespace.
+
+| Method | Builds | Plugin |
+| --- | --- | --- |
+| `name(name)` | Every identifier | All |
+| `file.baseName({ name, extname })` | A file name, extension included | All |
+| `file.path({ baseName, output })` | The full file path | All |
+| `query.keyName(node)` | A query key, such as `getPetByIdQueryKey` | `@kubb/plugin-react-query`, `@kubb/plugin-vue-query` |
+| `response.status(node, statusCode)` | A response name, such as `GetPetByIdStatus200` | `@kubb/plugin-ts`, `@kubb/plugin-zod`, `@kubb/plugin-faker` |
 
 メソッドはマージ済みの完全な Resolver にバインドされた `this` context で実行されるため、アロー関数ではなく通常の関数として書く。`this.default.name(name)` は常に Kubb コアの `camelCase` デフォルトを適用する。Plugin プリセットの `name` メソッドはこれとは別に存在する。
 
@@ -109,14 +121,17 @@ pluginTs({
 
 ## Notes
 
-- Source: https://kubb.dev/docs/5.x/how-to/resolvers (docs/5.x/how-to/resolvers.md of kubb@5.20.0, retrieved 2026-11-14). The `this` rules and signatures for overrides are in the Kit reference ([resolvers.md](../kit/resolvers.md), "Resolver overrides")
+- Source: https://kubb.dev/docs/5.x/how-to/customize#resolvers (kubb@5.40.0 docs/5.x/how-to/customize.md, retrieved 2026-12-10). The `this` rules and signatures for overrides are in the Kit reference ([resolvers.md](../kit/resolvers.md), "Resolver overrides")
 - The returned `file.path` is resolved against the root `output.path` directory and may not escape it (`KUBB_PATH_TRAVERSAL`)
 - Migration (5.11 → 5.20): the 5.11 docs said a returned `file.path` may not escape the project root and showed `path({ baseName, output })` returning `${output.path}/mocks/${baseName}`; the 5.20 docs resolve it against the root `output.path` directory, which it must stay inside (docs diff 5.11 → 5.20; the `KUBB_PATH_TRAVERSAL` catalog entry changed the same way)
+- Removed upstream (5.40): the standalone `docs/5.x/how-to/resolvers` page is gone; its content is now the "Resolvers" section of the single [Customize generated code](./customize.md) page (`how-to/customize`). The 5.40 section lists the overridable methods in a table (reproduced above), keeps the five examples (prefix names, rename files, move files, query keys, response types), and drops the long intro and the `ResolverPatch` walkthrough kept here from the 5.20 page; the signatures now live in the Kit reference ("Resolver overrides"). The 5.40 `file.path` warning: it replaces the plugin's `output.path` and `group` layout, the returned path resolves against the root `output.path` and must stay inside it, and moved files get no `index.ts` barrel.
+- Migration (5.20 → 5.40): the resolver override shape lists `file.name` (names a node's file before casing; return `undefined` to keep the default) and `imports`; `defineResolver` parts and a list argument to `setResolver` were added (v5.23.1, #4688). `driver.getResolver(pluginName)` is deprecated in favor of `ctx.getResolver(pluginName)` / `getResolver(pluginName)` (`reference/deprecations.md`).
 - Resolver の概念的な役割は [resolvers.md](./resolvers.md) を参照
 - Resolver 自体の実装（`createResolver`）は [creating-plugins.md](./creating-plugins.md) の「Resolvers」セクションを参照
 
 ## Related
 
+- [customize](./customize.md)
 - [resolvers](./resolvers.md)
 - [creating-plugins](./creating-plugins.md)
 - [concepts-plugins](./concepts-plugins.md)

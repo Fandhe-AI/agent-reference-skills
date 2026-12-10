@@ -240,9 +240,9 @@ jwt({
         keyPairConfig: { alg: 'EdDSA' },
     },
     jwt: {
-        sign: async (jwtPayload) => {
+        sign: async (jwtPayload, header) => {
             return await new SignJWT(jwtPayload)
-                .setProtectedHeader({ alg: "EdDSA", kid: process.env.currentKid, typ: "JWT" })
+                .setProtectedHeader({ alg: "EdDSA", kid: process.env.currentKid, typ: "JWT", ...header }) // header carries typ: "at+jwt" for OAuth access tokens
                 .sign(process.env.clientPrivateKey)
         },
     },
@@ -276,7 +276,11 @@ jwt({
 - The private key is encrypted with AES256 GCM by default. Keeping encryption enabled is recommended for security
 - JWKS is cached indefinitely and only refreshed when the key ID (kid) differs
 - When used with the OAuth Provider or MCP plugin, disable the `/token` endpoint (`disabledPaths: ["/token"]`) and set `disableSettingJwtHeader: true`; otherwise a session JWT can be accepted by a resource server as an access token (see OAuth Provider Mode)
-- Source: https://www.better-auth.com/docs/plugins/jwt (better-auth v1.7.23 docs)
+- Custom `jwt.sign` (v1.7.30 docs): the callback receives an optional second `header` argument (`{ typ?: string; cty?: string }` in the published types, plus an optional third `signingConfig` argument) that you should apply to the signed header. The OAuth provider passes `typ: "at+jwt"` for access tokens, and resource servers that check `typ`, as RFC 9068 §4 requires, reject an access token without it. In 1.8, the provider's own endpoints reject it too, and so does `requireMcpAuth` unless you set `jwksUrl`.
+- OAuth Provider mode (v1.7.30 docs): when the OAuth provider signs tokens with the JWT plugin, verifiers in the same process as the auth server (the provider's introspection, revocation, and end-session endpoints, `oauthProviderResourceClient(auth)`, and `requireMcpAuth`) read the keys directly instead of requesting `/jwks`, unless `jwks.remoteUrl` is set; the read skips the router, so hooks and rate limits on `/jwks` do not apply to it. Passing an explicit `jwksUrl` to `oauthProviderResourceClient(auth)` or `requireMcpAuth` fetches the keys over HTTP instead. Access tokens are JWTs only when the client requests a `resource` and `disableJwtPlugin` is off; otherwise they are opaque and have no signing keys to read, so verify them by introspection with `remoteVerify` in `oauthProviderResourceClient` or `createMcpProtectedRequestHandler` (`requireMcpAuth` verifies JWT access tokens only).
+- In 1.7, the provider's own endpoints recognize a JWT access token by its `azp` claim, not by its `typ` header. Introspection, UserInfo, and `requireMcpAuth` accept a JWT signed with these keys that carries `azp` and an accepted `aud` (UserInfo also requires the `openid` scope and a `sub` that names an existing user), so a JWT that your code signs with `auth.api.signJWT` and that carries `azp` can work as an access token for that client, with the `scope` its payload names. Never sign a payload that carries `azp`, and remove `azp` from any payload built from input you did not write. The gap is closed in 1.8: introspection and UserInfo require `typ: "at+jwt"`, and so does `requireMcpAuth` unless you set `jwksUrl` (with `jwksUrl` set, `requireMcpAuth` still verifies the token locally and requires only `azp`).
+- Custom adapter `getJwks`: when a verifier in the same process reads the keys, `getJwks` receives the request being verified in `ctx.request` and `ctx.headers` (introspection, revocation, end-session, and `requireMcpAuth`); `oauthProviderResourceClient(auth)` does not pass its request, so there `ctx` carries only the auth context in `ctx.context`. Because `getJwks` can return different keys for each request (such as per tenant), these verifiers do not cache its result and call it on every verification, so cache inside your store if reads are expensive, keyed by whatever your store selects keys by.
+- Source: https://www.better-auth.com/docs/plugins/jwt (better-auth v1.7.30 docs)
 
 ### DB schema
 

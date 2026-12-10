@@ -273,7 +273,7 @@ Options used on this page; every plugin option, provider field, endpoint, and th
 
 ## Notes
 
-- Source: https://www.better-auth.com/docs/plugins/sso (better-auth v1.7.23 docs)
+- Source: https://www.better-auth.com/docs/plugins/sso (better-auth v1.7.30 docs)
 - Source (1.7 changes): https://www.better-auth.com/docs/guides/1-7-upgrade-guide (better-auth v1.7.23 docs)
 - Docs split in 1.7.23: the former single SSO page is now index + OIDC, SAML, SAML security, users and organizations, domain verification, and reference pages.
 - Self-service SSO, where customers configure their own connection through an onboarding link, is available with Better Auth Infrastructure. For a fixed set of providers configured in code, the official docs point to the Generic OAuth plugin or social providers; to let other apps sign in with yours, use the OAuth Provider plugin.

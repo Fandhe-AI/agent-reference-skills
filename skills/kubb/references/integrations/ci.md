@@ -1,33 +1,33 @@
-# CI snapshots
+# CI builds
 
-`kubb studio snapshot` が CI ランナー上でパッケージを生成し、1 リクエストで Studio にアップロードして終了する。プルリクエスト / マージリクエストとデフォルトブランチで実行し、レビュアーが出力を比較できるようにする。
+A build is an installable npm package of the generated code. `kubb studio build` creates it on the CI runner, uploads it to Studio, and exits. Run it on pull requests / merge requests and their base branch so each request has a build to compare against. If you want the pipeline to fail when the committed code is out of date, use `kubb generate --check` instead.
 
 ## Signature / Usage
 
-ペアリング不要の自動識別がない CI では、ベースブランチで安定した `--id` を使い、プルリクエスト実行で `--base-id` に渡す:
+On CI without automatic identification that needs no pairing, use a stable `--id` on the base branch and pass the same id as `--base-id` in pull request runs:
 
 ```shell
-kubb studio snapshot --id jenkins:api:main                              # on main
-kubb studio snapshot --id jenkins:api:pr-12 --base-id jenkins:api:main  # on a pull request
+kubb studio build --id jenkins:api:main                              # on main
+kubb studio build --id jenkins:api:pr-12 --base-id jenkins:api:main  # on a pull request
 ```
 
 tarball URL を別ステップに渡す:
 
 ```shell
-kubb studio snapshot --json | jq -r '.url'
+kubb studio build --json | jq -r '.url'
 ```
 
-スナップショットのインストール:
+To install a build (put the registry key in `.npmrc` and run the install command for the build result; pnpm and Yarn use the same URL and the same `.npmrc`):
 
 ```ini
 //kubb.studio/:_authToken=${KUBB_REGISTRY_TOKEN}
 ```
 
 ```shell
-npm i https://kubb.studio/packages/<agent>/<package>.tgz
+npm i https://kubb.studio/packages/<runner>/<package>.tgz
 ```
 
-pnpm と Yarn も同じ URL・同じ `.npmrc` でインストールする。Yarn 1 はパッケージのスコープ用 registry も必要で、無いと HTTP 403 でインストールに失敗する:
+Yarn 1 also needs a registry for the package's scope; without it the install fails with HTTP 403:
 
 ```ini
 @<scope>:registry=https://kubb.studio/
@@ -35,30 +35,40 @@ pnpm と Yarn も同じ URL・同じ `.npmrc` でインストールする。Yarn
 
 ## Options / Props
 
-| Provider | Agent identity | Guide |
-|----------|----------------|-------|
-| GitHub Actions | Detected | [github-actions.md](./github-actions.md) |
-| GitLab CI | Detected | [gitlab.md](./gitlab.md) |
-| Bitbucket Pipelines, CircleCI | Detected. Pass `--base-id` to compare with a branch | Run `kubb studio snapshot` with `KUBB_TOKEN` set |
-| Other | Pass `--id` and `--base-id` | 上記コード例 |
+| Provider | Runner identity | Compares with the base branch | Setup |
+|----------|-----------------|-------------------------------|-------|
+| GitHub Actions | Detected | Detected | [github-actions.md](./github-actions.md) |
+| GitLab CI | Detected | Detected | [gitlab.md](./gitlab.md) |
+| Bitbucket Pipelines, CircleCI | Detected | Pass `--base-id` | Set `KUBB_TOKEN` and run `kubb studio build` |
+| Other | Pass `--id` | Pass `--base-id` | The code example above |
 
 ## Prerequisites
 
 - Kubb 5.6.2 以降で動作する `kubb.config.ts` のあるリポジトリ
-- Kubb Studio の組織と組織 CI API キー。信頼できるパイプラインだけが読める secret に `KUBB_TOKEN` として保存する
-- スナップショットのインストールには別の `registry` API キーを使う。どちらも Studio の Settings › Developers › Tokens で作成する（`KUBB_TOKEN` は type CI、インストール用は type Registry）
-- `tsdown` を `kubb` の隣に開発依存として置く（`npm i -D tsdown`）。スナップショットは `dist` を `tsdown` でビルドするが、Kubb は既定ではインストールしない
+- Put `@kubb/build` in devDependencies at the same version as `kubb` (`npm i -D @kubb/build`). With Kubb 5.40.0 or later, the GitHub Action installs it instead
+- Two Studio API keys (created in Settings › Integrations). The CI token is for the builds of one project, and you pick that project when creating it. Studio names the build's package after that project
+
+| Key type | Store it as | Used for |
+|----------|-------------|----------|
+| CI | `KUBB_TOKEN`. Store it as a secret readable only by trusted pipelines | Publishing the project's build |
+| Registry | `KUBB_REGISTRY_TOKEN` (read by `.npmrc`) | Installing the build |
 
 ## Notes
 
-- Source: https://kubb.dev/docs/5.x/integrations/ci （kubb@5.20.0 の docs/5.x/integrations/ci.md、取得日 2026-11-14）
-- CI エージェントのエディターを開くと、最新の未失効パッケージの閲覧・ソース行へのコメント・生成 HTML のプレビューができる。Studio はランナー終了後に保存済み tarball を読む。出力を更新するにはパイプラインを再実行する
-- Studio にスナップショットの diff ビューは無い。GitHub Action はプルリクエストコメントに変更された生成ファイルを列挙し、どのプロバイダーでも `kubb studio snapshot --json` が `changes` / `branchChanges` で報告する
-- スナップショットは 7 日で失効する。push のない期間が 1 週間を超えうる場合はデフォルトブランチ実行をスケジュールする
-- 結果フィールドは原文の reference/commands/studio の「CI agent identity」「Snapshot output」を参照
+- Source: https://kubb.dev/docs/5.x/integrations/ci (docs/5.x/integrations/ci.md of kubb@5.40.0, retrieved 2026-12-10)
+- Migration (5.20 → 5.40): `kubb studio snapshot` was renamed to `kubb studio build`, and "CI agent" to "CI runner" (5.34.0, #4918). The assumption of putting `tsdown` in devDependencies was replaced by `@kubb/build`. The build version rules, the requirement that a CI token belong to a project, the pinning of the runner, the merging of array configs, and the pointer to `kubb generate --check` come from the docs diff 5.20 → 5.40 (no individual changelog entry)
+- On GitHub Actions, if you have added the repository to Studio, `kubb-labs/action` needs no CI key (the action exchanges the run's ID token for a key, and the build goes into that repository's project). A job that runs `kubb studio build` itself needs `KUBB_TOKEN`
+- Studio rejects a CI token with no project with "Create a token for a project". Recreate it for that project and replace `KUBB_TOKEN`. A CI runner stays with the project it first built; if a token for another project sends the same identity, it fails with "This CI runner belongs to project ...". Use that project's token, pass a different `--id`, or delete the runner in Studio
+- For semver projects, the build version is the `version` in `package.json`, or else the previous release with the patch incremented. A date-version project ignores `package.json` and gets the next date version. An existing version makes the build fail, so bump it or pass `--bump` / `--package-version` (official `reference/commands/studio#build`)
+- If the config exports an array ([configuration](../reference/configuration.md)), the build combines the output of all entries into one package
+- Opening the CI runner's editor lets you browse the latest unexpired package, comment on source lines, and preview the generated HTML. Rerun the pipeline to update the output
+- Studio has no build diff view. The GitHub Action lists the changed generated files in the comment, and on any provider `--json` reports them as `changes` / `branchChanges`. For the result fields, see "CI runner identity" and "Build output" in the official `reference/commands/studio`
+- A build expires after 7 days. If periods without a push may exceed a week, schedule a run on the default branch
 
 ## Related
 
 - [studio.md](./studio.md)
 - [github-actions.md](./github-actions.md)
 - [gitlab.md](./gitlab.md)
+- [github-actions (reference)](../reference/github-actions.md)
+- [configuration](../reference/configuration.md)

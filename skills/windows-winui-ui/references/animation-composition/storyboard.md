@@ -42,6 +42,8 @@ myStoryboard.Begin();
 - Typically declared as a XAML resource (`Application.Resources`, `FrameworkElement.Resources`) and given an `x:Name` so it can be referenced from code-behind.
 - Theme animations have no innate trigger, so they must be hosted inside a `Storyboard` (as `VisualState.Storyboard` or `VisualTransition.Storyboard`, or a loose resource `Begin()` explicitly).
 - Fires a single `Completed` event (inherited from `Timeline`) when playback finishes.
+- A storyboard can also be started entirely in XAML with `EventTrigger` + `BeginStoryboard`. This legacy syntax is supported for compatibility but only works for a trigger based on the `FrameworkElement.Loaded` event; triggering off other events throws exceptions or fails to compile (wording added to the official page in the revision fetched 2026-12-10).
+- Source: https://learn.microsoft.com/en-us/windows/apps/develop/motion/storyboarded-animations (windows-dev-docs `main`, fetched 2026-12-10)
 
 ## Related
 

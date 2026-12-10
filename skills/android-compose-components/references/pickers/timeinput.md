@@ -32,8 +32,9 @@ TimeInput(state = timePickerState)
 
 ## Notes
 
-- Experimental API (`@ExperimentalMaterial3Api`).
-- A second overload accepts `shapes: TimePickerShapes` and `colors = TimePickerDefaults.richColors()` matching the "rich" `TimePicker` variant.
+- Not experimental in material3 1.5.0: `TimeInput` carries no `@ExperimentalMaterial3Api` annotation in the 1.5.0 sources (`TimePicker.kt`); it was `@ExperimentalMaterial3Api` in 1.4.0.
+- Source: https://dl.google.com/android/maven2/androidx/compose/material3/material3-android/1.5.0/material3-android-1.5.0-sources.jar (retrieved 2026-12-10)
+- A second overload accepts `shapes: TimePickerShapes` and `colors = TimeInputDefaults.vibrantColors()` matching the vibrant `TimePicker` variant (no `richColors()` exists in the 1.5.0 sources).
 - Shares `TimePickerState` with `TimePicker`; toggle between the two to let users switch dial/input modes.
 - Package: `androidx.compose.material3`.
 

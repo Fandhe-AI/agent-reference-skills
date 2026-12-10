@@ -73,12 +73,12 @@ export const serverClient = createAuthClient({
 The defaults come from your auth server's resolved base URL. That URL includes `basePath`, such as `https://auth.example.com/api/auth`:
 
 - `issuer` defaults to `jwt.issuer` when the JWT plugin sets it. Otherwise, it defaults to the base URL, which matches the issuer the provider signs.
-- `jwksUrl` defaults to `jwks.remoteUrl` when the JWT plugin sets it. Otherwise, it defaults to the base URL followed by `jwks.jwksPath`, which is `/jwks` by default.
+- Without `jwksUrl`, the signing keys are read from the auth instance in-process, with no request to its own `/jwks` endpoint. When the JWT plugin sets `jwks.remoteUrl`, the keys are fetched from that URL instead. Set `jwksUrl` to fetch them from another URL. With `disableJwtPlugin`, the provider issues only opaque access tokens, which have no signing keys to read, so verify them with `remoteVerify`.
 - `audience` defaults to the base URL. See the warning below.
 
 With a dynamic `baseURL`, the base URL is known only per request, so the defaults that use it are empty. Pass `issuer`, `jwksUrl`, and `audience` explicitly.
 
-Do not rely on the default audience. It is the auth server's URL, not your API's identifier, and it is also the default `aud` of JWT plugin session JWTs. With the defaults, a signed-in user's session JWT can pass as an access token. Set `audience` to your API's resource identifier, and add `typ: "at+jwt"` and `requiredClaims: ["azp"]`.
+Do not rely on the default audience. It is the auth server's URL, not your API's identifier, and it is also the default `aud` of JWT plugin session JWTs. With the defaults, a signed-in user's session JWT can pass as an access token. Set `audience` to your API's resource identifier, and add `typ: "at+jwt"` and `requiredClaims: ["azp"]`. The MCP authorization specification says an MCP server must validate that a token was issued for it as the intended audience, so an MCP server should not use the default.
 
 ```ts
 import { isAPIError } from "better-auth/api";
@@ -114,13 +114,13 @@ To accept bearer tokens alone on a route, use `verifyBearerToken`. It takes a ra
 For DPoP-bound tokens:
 
 - The proof is checked against `request.url`. A proxy in front of the API must forward the external scheme, host, and path.
-- The replay store rejects a proof that was already used. The default store is in memory. It is safe only for a single instance. If your API runs on several instances or on serverless, pass a shared store, as below. The shared store needs database-backed verification storage, and rejects DPoP requests when only secondary storage is configured.
+- The replay store rejects a proof that was already used. The default store is in memory. It is safe only for a single instance. If your API runs on several instances or on serverless, pass a shared store, as below. The shared store records each proof where your auth instance keeps verification values: in secondary storage when you configure it without `verification.storeInDatabase`, and otherwise in the database.
 
 ```ts
 import { createDpopReplayStore } from "better-auth/oauth2";
 import { auth } from "@/lib/auth";
 
-const replayStore = createDpopReplayStore((await auth.$context).internalAdapter);
+const replayStore = createDpopReplayStore(await auth.$context);
 
 // Pass it with the other options, as in the example above:
 // verifyAccessTokenRequest(input, { jwksUrl, verifyOptions, dpop: { replayStore } })
@@ -144,7 +144,7 @@ If your API also receives opaque tokens, have it introspect them:
 2. Link it to the resource (see Introspection below).
 3. Pass its credentials as `remoteVerify`.
 
-With `remoteVerify` set, every token is introspected after the local JWT check. Introspection also confirms the session is still active. The `typ` check reads the JWT header, which the introspection result does not have, so only the local check applies it. Set `force: true` to skip the local check, including `typ`. Introspection reports a JWT as active only when it has `azp`, so session JWTs still fail with `force: true`.
+With `remoteVerify` set, every token is introspected after the local JWT check. Introspection also confirms the session is still active. The `typ` check reads the JWT header, which the introspection result does not have, so in 1.7 only the local check applies it. Set `force: true` to skip the local check, including `typ`. Introspection reports a JWT as active only when it has `azp`, so session JWTs still fail with `force: true`. In 1.7, introspection does not check `typ`, though: any JWT signed with the provider's keys that carries an `azp` that names an enabled client and your API's `aud` reports active, including one your app signs with the JWT plugin. Keep the local check, without `force`, so `typ: "at+jwt"` still applies. The gap is closed in 1.8: introspection and UserInfo require `typ: "at+jwt"`, and so does `requireMcpAuth` unless you set `jwksUrl`. From 1.8, `force: true` skips only the resource server's local check, and introspection still checks the original JWT header.
 
 ```ts
 const payload = await verifyAccessTokenRequest(requestToResourceInput(req), {
@@ -176,7 +176,7 @@ An authenticated client can introspect an access token only when:
 
 To set up the second case, register your API as a resource ([oauth-provider-tokens.md](./oauth-provider-tokens.md)) and link the client to it (`adminLinkClientResource` for existing clients). Any other caller gets `{ active: false }`, the same response as for an unknown or expired token. Only the client that requested a refresh token can introspect it.
 
-An access token tied to a session is reported inactive once that session ends. When a session is deleted, such as at sign-out, Better Auth also revokes its refresh tokens that lack `offline_access`. A refresh token can lose `offline_access` when a refresh narrows its scopes. Any other refresh token stays active after its session ends, until it expires or is revoked, and its response omits `sid`.
+An access token tied to a session is reported inactive once that session ends. When a session is deleted, such as at sign-out, Better Auth also revokes its refresh tokens that lack `offline_access`. A refresh token can lose `offline_access` when a refresh narrows its scopes. A refresh token without `offline_access` that was issued in a session is tied to that session: it is reported inactive once the session expires or is deleted, and Better Auth revokes it at sign-out. Device authorization grant tokens have no session. A refresh token with `offline_access` stays active after its session ends, until it expires or is revoked, and its response omits `sid`.
 
 For an access token, the introspection response (RFC 7662 §2.2) includes extension access token claims, `customAccessTokenClaims`, per-resource `customClaims`, and the reserved claims the server owns (`iss`, `sub`, `aud`, `scope`, and similar). A JWT access token returns the claims signed at issuance. An opaque access token returns claims recomputed at introspection. Per-issuance claims and claims that depend on the grant type therefore appear only for JWT access tokens. A refresh token response omits `aud`, extension claims, `customAccessTokenClaims`, and per-resource `customClaims`. See Claim precedence in [oauth-provider-reference.md](./oauth-provider-reference.md).
 
@@ -210,7 +210,7 @@ export const GET = async () =>
 
 | Name | Type | Description |
 | --- | --- | --- |
-| `jwksUrl` | `string` | JWKS URL. Resource client default: `jwks.remoteUrl`, else base URL + `jwks.jwksPath` (`/jwks`). |
+| `jwksUrl` | `string` | JWKS URL. Resource client default: `jwks.remoteUrl`, otherwise the keys are read in-process from the auth instance (no `/jwks` request). |
 | `verifyOptions.issuer` | `string` | Expected `iss`. Resource client default: `jwt.issuer`, else the base URL. |
 | `verifyOptions.audience` | `string` | Expected `aud`. Set it to your API's resource identifier; the default (auth server URL) is unsafe. |
 | `verifyOptions.typ` | `string` | Use `"at+jwt"` to reject non-access-token JWTs. |
@@ -219,16 +219,18 @@ export const GET = async () =>
 | `isScopeSatisfied` | function | Changes how `requiredScopes` are matched. |
 | `remoteVerify` | `{ introspectUrl, clientId, clientSecret, allowMissingAudience? }` | Introspect every token after the local JWT check. Needs a `client_secret_post` client linked to the resource. |
 | `force` | `boolean` | With `remoteVerify`, skip the local JWT check (including `typ`). |
-| `dpop.replayStore` | replay store | Shared replay store (e.g. `createDpopReplayStore(ctx.context.internalAdapter)`). Default in-memory, single instance only. |
+| `dpop.replayStore` | replay store | Shared replay store (e.g. `createDpopReplayStore(await auth.$context)`). Default in-memory, single instance only. |
 
 ## Notes
 
-- Source: https://www.better-auth.com/docs/plugins/oauth-provider/resource-server (better-auth v1.7.23 docs)
+- Challenges (v1.7.30 docs): with `request` passed to `createResourceServerChallenge`, the 401 challenge depends on the scheme the client used. The `DPoP` scheme gets a `DPoP` challenge for every 401, including an expired or revoked token (RFC 9449 §7.2; a client that supports only DPoP might not act on a `Bearer` challenge). The `Bearer` scheme gets a `Bearer` challenge unless the failure is DPoP-specific (such as an invalid proof), which gets a `DPoP` challenge. Any other scheme, such as `Basic`, or a token with no scheme gets a `Bearer` challenge, so the client can still find your protected resource metadata. An `insufficient_scope` 403 on a `DPoP` request also gets a `DPoP` challenge whose `error_description` names the missing scope (for example `DPoP error="insufficient_scope", scope="files:write", error_description="access token is missing required scope: files:write", algs="ES256"`).
+- Signing keys are cached for five minutes. If a refetch after that fails or times out, a key set fetched less than ten minutes ago still verifies tokens that name one of its keys, or name none, so a key the issuer already rotated out can pass for up to ten minutes after the last successful fetch. Without a cached key set (a cold start, or a custom `jwt.adapter.getJwks`, whose keys are not cached), or for a token that names a key the set lacks, the failed refetch is reported as an error. These windows ignore the key set's `Cache-Control` header (v1.7.30 docs).
+- Source: https://www.better-auth.com/docs/plugins/oauth-provider/resource-server (better-auth v1.7.30 docs)
 - Renamed in 1.7: the DPoP verifier `verifyAccessToken` is now `verifyBearerToken` (rejects DPoP-bound tokens); use `verifyAccessTokenRequest` for DPoP-capable endpoints. Protected-operation `scopes` became `requiredScopes`; `challengeScopes` supplies the `WWW-Authenticate` hint; `createInsufficientScopeError` / `createResourceServerChallenge` are the helpers (from the 1.7 upgrade guide, carried over from the 1.7.10 notes).
 - `verifyAccessTokenRequest` is also available as `serverClient.verifyAccessTokenRequest(req, ...)`. For JWT tokens verify the signature with JWKS, `iss`, `aud`, `exp` / `nbf`, and `scope`; for opaque tokens call `/oauth2/introspect` and require `active: true`.
 - Opaque access tokens are recomputed per introspection call; JWTs are frozen at issuance. A JWT carrying `sid` is `active: false` at introspection once its session ends.
 - Behind a TLS-terminating proxy, forward or canonicalize the external scheme, host, and path to match `baseURL` (DPoP `htu`).
-- `createDpopReplayStore` needs database-backed verification storage; it rejects DPoP requests when only secondary storage is configured.
+- `createDpopReplayStore` takes the auth context (`await auth.$context`) and records proofs in secondary storage or the database, wherever the auth instance keeps verification values (`DpopReplayAuthContext | DpopReplayReservations` in `@better-auth/core`; the v1.7.23 docs passed `(await auth.$context).internalAdapter` and required database-backed verification storage).
 
 ## Related
 

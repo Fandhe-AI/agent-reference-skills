@@ -97,7 +97,7 @@ const routes = Layer.mergeAll(homeRoute, authRoutes, profileRoute);
 - The route path (`/api/auth/*`) must match your Better Auth `basePath`.
 - The CORS middleware applies to every route, so list only the origins that need cookie access.
 - For cross-site cookies, see the Cookies concept page.
-- Source: https://www.better-auth.com/docs/integrations/effect (better-auth v1.7.10 docs)
+- Source: https://www.better-auth.com/docs/integrations/effect (better-auth v1.7.30 docs)
 
 ## Related
 

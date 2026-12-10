@@ -7,7 +7,7 @@ Managed transactional email with pre-built templates, via `sendEmail` / `createE
 ```ts
 import { sendEmail } from "@better-auth/infra";
 
-await sendEmail({
+const result = await sendEmail({
   template: "verify-email",
   to: "user@example.com",
   variables: {
@@ -17,16 +17,19 @@ await sendEmail({
     appName: "Your App",
   },
 });
+
+if (!result.success) {
+  console.error("Failed to send email:", result.error);
+}
 ```
 
-Reusable sender:
+These helpers return a result instead of throwing when delivery fails. Reusable sender:
 
 ```ts
 import { createEmailSender } from "@better-auth/infra";
 
 const emailSender = createEmailSender({
   apiKey: process.env.BETTER_AUTH_API_KEY,
-  apiUrl: process.env.BETTER_AUTH_API_URL,
 });
 
 await emailSender.send({
@@ -39,17 +42,91 @@ await emailSender.send({
 });
 ```
 
+Bulk send:
+
 ```ts
-interface EmailConfig {
-  apiKey?: string;   // Your Better Auth Infrastructure API key
-  apiUrl?: string;   // Custom API URL (optional)
-}
+import { sendBulkEmails } from "@better-auth/infra";
+
+const result = await sendBulkEmails({
+  template: "reset-password",
+  emails: [
+    {
+      to: "user1@example.com",
+      variables: {
+        resetLink: "https://yourapp.com/reset?token=one",
+        userEmail: "user1@example.com",
+      },
+    },
+    {
+      to: "user2@example.com",
+      variables: {
+        resetLink: "https://yourapp.com/reset?token=two",
+        userEmail: "user2@example.com",
+      },
+    },
+  ],
+});
+```
+
+```ts
+async function sendEmail<T extends EmailTemplateId>(
+  options: SendEmailOptions<T>,
+  config?: EmailConfig
+): Promise<SendEmailResult>
+
+async function sendBulkEmails<T extends EmailTemplateId>(
+  options: SendBulkEmailsOptions<T>,
+  config?: EmailConfig
+): Promise<SendBulkEmailsResult>
+
+const emailSender = createEmailSender(config?: EmailConfig);
+await emailSender.send(options);
+await emailSender.sendBulk(options);
+const templates = await emailSender.getTemplates();
 
 interface SendEmailResult {
   success: boolean;
-  messageId?: string;  // Email provider message ID
-  error?: string;      // Error message if failed
+  messageId?: string;
+  error?: string;
 }
+
+interface SendBulkEmailsResult {
+  success: boolean;
+  failures?: Record<string, { error?: string; messageId?: string }[]>;
+}
+```
+
+Use with Better Auth (`dash()` does not send these emails for you; pass `sendEmail` into Better Auth's email callbacks, keep them `async`, and `await` the send):
+
+Adapted (not in the official docs): added `advanced.backgroundTasks.handler` (`waitUntil` from your platform) so the awaited send runs off the response path and the password-reset response time does not reveal whether the email is registered.
+
+```ts
+import { betterAuth } from "better-auth";
+import { sendEmail } from "@better-auth/infra";
+
+export const auth = betterAuth({
+  advanced: {
+    backgroundTasks: { handler: waitUntil },
+  },
+  emailAndPassword: {
+    enabled: true,
+    async sendResetPassword({ user, url }) {
+      const result = await sendEmail({
+        template: "reset-password",
+        to: user.email,
+        variables: {
+          resetLink: url,
+          userEmail: user.email,
+          userName: user.name,
+          appName: "Your App",
+        },
+      });
+      if (!result.success) {
+        console.error("Failed to send email:", result.error);
+      }
+    },
+  },
+});
 ```
 
 ## Options / Props
@@ -72,39 +149,46 @@ Templates and their variables (optional variables in parentheses):
 | stale-account-user | userEmail, daysSinceLastActive, loginTime | userName, appName, loginLocation, loginDevice, loginIp |
 | stale-account-admin | userEmail, userId, adminEmail, daysSinceLastActive, loginTime | userName, appName, loginLocation, loginDevice, loginIp |
 
+`EmailConfig` (second argument to `sendEmail` / `sendBulkEmails`, or the argument to `createEmailSender`):
+
+| Option | Type | Description |
+| --- | --- | --- |
+| `apiKey` | `string` | Your API key. Falls back to `BETTER_AUTH_API_KEY`. |
+| `apiUrl` | `string` | Better Auth Infrastructure API URL. Default: `https://dash.better-auth.com` |
+| `apiOptions` | `object` | HTTP client options. Accepts `timeout?: number` (ms, default `3000`) and `headers?: Record<string, string>`. |
+| `apiTimeout` | `number` | Deprecated alias for `apiOptions.timeout`. |
+
+`sendEmail` options:
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `template` | `EmailTemplateId` | Yes | Template to send. Variables are typed from this ID. |
+| `to` | `string` | Yes | Recipient email address. |
+| `variables` | `EmailTemplateVariables<T>` | Yes | Template variables. Required and optional fields depend on `template`. |
+| `subject` | `string` | No | Subject override. Uses the template default when omitted. |
+| `clientIp` | `string` | No | End-user IP for abuse limits. Omit in Better Auth callbacks. If you send outside a request, pass only an IP your server determined, never a client-supplied value. |
+
+`sendBulkEmails` options:
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `template` | `EmailTemplateId` | Yes | Template used for every email. |
+| `emails` | `Array<{ to: string; variables?: EmailTemplateVariables<T> }>` | Yes | Recipients. Per-recipient `variables` override shared `variables`. |
+| `subject` | `string` | No | Subject override shared across all emails. |
+| `variables` | `Record<string, string>` | No | Shared variables applied to every email. |
+| `clientIp` | `string` | No | Same rules as `sendEmail`. |
+
 Plan requirements: Transactional Email is not available on Starter; available on Pro, Business, Enterprise.
 
 ## Notes
 
-- Environment variables read automatically: `BETTER_AUTH_API_KEY`, and optionally `BETTER_AUTH_API_URL=https://api.betterauth.com`. This is the value shown in the Email/SMS service docs; the `dash()` / `sentinel()` plugin option `apiUrl` is a separate setting whose documented default is `https://dash.better-auth.com`.
-- Overview lists multiple provider support (AWS SES, SendGrid, Resend), type-safe template variables, and deliverability optimization.
-- Avoid awaiting the email sending in production to prevent timing attacks. On serverless platforms, use `waitUntil` or similar to ensure the email is sent without blocking the response. (Integration section note.)
-- The official integration example awaits `sendEmail`; it is shown here with `void` (the pattern used in the email-password docs) per the official warning, so the response does not wait for delivery. On serverless platforms pass the promise to `waitUntil` or similar. (https://www.better-auth.com/docs/authentication/email-password)
-- Source: https://www.better-auth.com/docs/infrastructure/services/email (better-auth v1.7.10 docs)
-- Integration with Better Auth flows:
-
-```ts
-import { betterAuth } from "better-auth";
-import { sendEmail } from "@better-auth/infra";
-
-export const auth = betterAuth({
-  emailAndPassword: {
-    enabled: true,
-    async sendResetPassword({ user, url }) {
-      void sendEmail({
-        template: "reset-password",
-        to: user.email,
-        variables: {
-          resetLink: url,
-          userEmail: user.email,
-          userName: user.name,
-          appName: "Your App",
-        },
-      });
-    },
-  },
-});
-```
+- Call `sendEmail`, `sendBulkEmails`, and `createEmailSender` from server code only; they authenticate with your Infrastructure API key. Install `@better-auth/infra` and set `BETTER_AUTH_API_KEY` as described in `getting-started.md`. If you omit `apiKey` or `apiUrl`, the client reads `BETTER_AUTH_API_KEY` and `BETTER_AUTH_API_URL`.
+- Adapted: the `Use with Better Auth` sample adds `advanced.backgroundTasks.handler`, which the official sample omits, to keep password-reset timing independent of whether the account exists. `waitUntil` is your platform's function (for example from `cloudflare:workers`).
+- Better Auth callbacks: on serverless, set `advanced.backgroundTasks.handler` to your platform's `waitUntil`; Better Auth then passes the callback promise to the handler on password reset, sign-up verification, and invitations, so the HTTP response does not wait for delivery. `/send-verification-email` awaits `sendVerificationEmail` and does not use `backgroundTasks`, so that request waits for delivery. Do not `void` the send in these callbacks: Better Auth can only track a promise the callback returns. (v1.7.30 docs; the v1.7.10 docs warned against awaiting the send, and the earlier version of this page showed a `void` form, which no longer matches the official guidance.)
+- `getTemplates()` lists templates available to your project and returns an empty array if the request fails. Treat `error` as an opaque string. Bulk `failures` is keyed by recipient address.
+- The `dash()` / `sentinel()` plugin option `apiUrl` is a separate setting from the email client's `apiUrl`; both document the default `https://dash.better-auth.com`. (The v1.7.10 docs showed `BETTER_AUTH_API_URL=https://api.betterauth.com` for the email service.)
+- The v1.7.30 overview lists pre-built templates for common authentication flows, type-safe template IDs and variables, and managed delivery (the v1.7.10 overview also named AWS SES, SendGrid, and Resend and deliverability optimization).
+- Source: https://www.better-auth.com/docs/infrastructure/services/email (better-auth v1.7.30 docs)
 
 ## Related
 

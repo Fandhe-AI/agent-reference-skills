@@ -17,7 +17,9 @@ Windows AI Foundry を中心とした Windows 上の AI/ML 開発機能の公式
 エージェント連携 (MCP / App Actions)、低レベル GPU 推論 (DirectML)、NPU ハードウェア・プロファイリング (Copilot+ PC / WPR / WPA) を扱う。
 ユーザーのタスクに応じて適切な README.md を読み、そこから個別ファイルへ辿ること。
 
-対象版: MS Learn 取得日 2026-11-14 (en-us)、Windows ML 2.5.96 (ORT 1.28.3) / Windows ML Runtime API 2.7.2021-experimental (ORT 1.30.0)。
+対象版: MS Learn 取得日 2026-12-10 (en-us、ページ更新日は各ページ Notes の Source 行)、Windows ML 2.6.93 stable (ORT 1.30.1) / Windows ML Runtime API・Task APIs 2.9.42-experimental (ORT 1.30.1)、Windows App SDK 2.6.4 (Phi Silica の LAF トークン不要)。
+
+未追従 (2026-12-10 時点): Windows ML の CGC backend (`runtime/model-compilation-execution`)・Task APIs (`tasks/overview` / `tasks/choose-model-path` / chat-completion / decision)・`winml cgc` コマンドとその CGC セットアップ・サンプル、VSR の device-selection ページは専用ページ無し (video-scaler.md の Notes に要点のみ)。`winml-cli-samples.md` の `windowsml==2.7.2021a0` は当該公式サンプルページの記載どおり (2.9.42a0 へ未更新)。取得日 2026-11-14 のままのページは再確認していない (ページ更新日が 11-14 以前または未確認)。
 
 ## ディレクトリ構成
 
@@ -118,7 +120,7 @@ skills/windows-ai/
       supported-execution-providers.md
       tutorial.md
       update-eps.md
-      webgpu-ep-experimental.md
+      webgpu-ep.md
       winml-cli.md
       third-party-notices.md
       winml-cli-agent-skill.md
@@ -271,10 +273,10 @@ skills/windows-ai/
 | LearningModel / LearningModelSession でモデルをバインド・評価したい | windows-ml | [references/windows-ml/README.md](references/windows-ml/README.md) |
 | Windows ML の CLI・診断ログ・WebGPU EP を扱いたい | windows-ml | [references/windows-ml/README.md](references/windows-ml/README.md) |
 | Windows AI API の開発環境構築・初回呼び出し・Phi Silica / OCR / Imaging / Semantic Search のチュートリアルを進めたい | ai-apis | [references/ai-apis/README.md](references/ai-apis/README.md) |
-| Windows ML Runtime API (experimental, C++/Python) でパイプライン・ステージ・テンソル・GGUF (llama.cpp) を明示制御したい | windows-ml | [references/windows-ml/README.md](references/windows-ml/README.md) |
+| Windows ML Runtime API (experimental, C++/Python。C# は一時ラッパー経由) でパイプライン・ステージ・テンソルを明示制御したい (GGUF / SafeTensors は Runtime パイプライン非対応で Task APIs 経由、llama.cpp は `windowsml-llama-core`) | windows-ml | [references/windows-ml/README.md](references/windows-ml/README.md) |
 | 自前の LM / Whisper モデルで Text Generation / Speech Recognition (experimental) を使いたい | windows-ml | [references/windows-ml/README.md](references/windows-ml/README.md) |
 | モデル配布 (同梱 / 別途ダウンロード / アプリ間共有)・推論の効率化・複数 ORT 版の同居を設計したい | windows-ml | [references/windows-ml/README.md](references/windows-ml/README.md) |
-| Windows ML CLI (`winml`: sys / inspect / catalog / config / export / analyze / optimize / quantize / compile / build / perf / eval) でモデルを変換・量子化・EP 向けコンパイル・ベンチマークしたい (winml-cli-*) | windows-ml | [references/windows-ml/README.md](references/windows-ml/README.md) |
+| Windows ML CLI (`winml`: sys / inspect / catalog / cgc / config / export / analyze / optimize / quantize / compile / build / perf / eval) でモデルを変換・量子化・EP 向けコンパイル・ベンチマークしたい (winml-cli-*) | windows-ml | [references/windows-ml/README.md](references/windows-ml/README.md) |
 | Windows ML の EP による高速化の概要・サードパーティライセンスを確認したい | windows-ml | [references/windows-ml/README.md](references/windows-ml/README.md) |
 | Foundry Local を WinUI / C# アプリに組み込みたい | foundry-local | [references/foundry-local/README.md](references/foundry-local/README.md) |
 | Foundry Local で LLM をローカルホストしたい | foundry-local | [references/foundry-local/README.md](references/foundry-local/README.md) |

@@ -82,7 +82,7 @@ const response = await auth.api.signInEmail({
 ### Error handling
 
 ```typescript
-import { APIError, isAPIError } from "better-auth/api";
+import { isAPIError } from "better-auth/api";
 
 try {
   await auth.api.signInEmail({
@@ -115,6 +115,7 @@ try {
 - The `asResponse` option is used when full HTTP response metadata is needed
 - All endpoints defined by core features or plugins are automatically available
 - Error instances inherit from `APIError`, providing a consistent error-handling pattern
+- Check for the error with `isAPIError` rather than `instanceof APIError`: when an app resolves more than one copy of `better-call`, an `APIError` from one copy fails `instanceof` against the other (v1.7.30 docs)
 
 ### Security
 
@@ -122,6 +123,8 @@ try {
 - Headers provide metadata such as user session tokens and IP address information needed for rate limiting and fraud detection
 - Response headers include auth cookies and require careful handling for security
 - All server-side calls execute as trusted code
+
+- Source: https://www.better-auth.com/docs/concepts/api (better-auth v1.7.30 docs)
 
 ## Related
 
