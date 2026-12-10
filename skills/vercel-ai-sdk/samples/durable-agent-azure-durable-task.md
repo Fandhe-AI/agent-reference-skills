@@ -353,11 +353,13 @@ export async function GET(
 
 Connect `useChat` and persist both messages and the complete transport cursor; `resume: true` reconnects instead of scheduling a replacement run:
 
+Adapted (not in the official docs): the cursor is kept in memory and saved in the same `sessionStorage` entry as the messages, only while no response is streaming, so a reload never restores a cursor ahead of the saved messages.
+
 ```tsx
 // app/page.tsx
 'use client';
 
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useChat } from '@ai-sdk/react';
 import {
   isToolUIPart,
@@ -369,7 +371,11 @@ import {
   type DurableUiCursor,
 } from 'ai-sdk-azure-durable-task/transport';
 
-type Cache = { id: string; messages: UIMessage[] };
+type Cache = {
+  id: string;
+  messages: UIMessage[];
+  cursors?: Record<string, DurableUiCursor>;
+};
 const cacheKey = 'durable-support-chat';
 
 export default function Page() {
@@ -387,20 +393,18 @@ function Chat({ cache }: { cache: Cache }) {
   const [input, setInput] = useState('');
   const [responding, setResponding] = useState(false);
   const [actionError, setActionError] = useState<string>();
+  const cursors = useRef<Record<string, DurableUiCursor>>(
+    cache.cursors ?? {},
+  );
   const [transport] = useState(
     () =>
       new DurableChatTransport({
         api: '/api/runs',
         storage: {
-          get: id => {
-            const saved = sessionStorage.getItem(`durable-cursor:${id}`);
-            return saved ? (JSON.parse(saved) as DurableUiCursor) : undefined;
+          get: id => cursors.current[id],
+          set: (id, cursor) => {
+            cursors.current[id] = cursor;
           },
-          set: (id, cursor) =>
-            sessionStorage.setItem(
-              `durable-cursor:${id}`,
-              JSON.stringify(cursor),
-            ),
         },
       }),
   );
@@ -412,18 +416,23 @@ function Chat({ cache }: { cache: Cache }) {
     sendAutomaticallyWhen: lastAssistantMessageIsCompleteWithApprovalResponses,
   });
   const { messages, status, error, sendMessage } = chat;
+  const busy = status === 'submitted' || status === 'streaming';
   useEffect(() => {
+    if (busy) return;
     sessionStorage.setItem(
       cacheKey,
-      JSON.stringify({ id: cache.id, messages }),
+      JSON.stringify({
+        id: cache.id,
+        messages,
+        cursors: { ...cursors.current },
+      }),
     );
-  }, [cache.id, messages]);
+  }, [cache.id, messages, busy]);
   const waiting = messages.some(message =>
     message.parts.some(
       part => isToolUIPart(part) && part.state === 'approval-requested',
     ),
   );
-  const busy = status === 'submitted' || status === 'streaming';
 
   async function approve(id: string, approved: boolean) {
     setResponding(true);
@@ -536,5 +545,5 @@ const credit = durableTool({
 - Try interruption and recovery: start DTS, PostgreSQL, Redis, the worker and Next.js; ask "Issue a demo credit for 150."; wait for the approval buttons and inspect the parked run in the DTS dashboard; stop the worker with Ctrl+C and refresh the browser (the pending gate remains); restart `npx tsx worker.mts` with the same configuration; approve the displayed operation to get the demo receipt and summary; a further message joins the same durable conversation.
 - The extension uses committed-step streaming: model output is published after the model checkpoint commits, not as each provider token arrives; refreshing replays retained UI events and does not rerun committed model steps. Stopping the chat reader before sending approval avoids a race with an SSE connection still closing at the gate; it does not stop the durable run.
 - `sessionStorage` survives a refresh in the same tab, not closing it. In production persist messages server-side, scope all cache keys to the signed-in user and tenant, and clear them on sign-out; with no message cache, reset the stream cursor to zero and rebuild from retained events. The per-tool effect key (`options.durable.idempotencyKey`) is distinct from the submission's `idempotency-key` header, which deduplicates scheduling a turn; approval authorizes an operation but does not make its effects exactly once.
-- Source inconsistency: the guide says to persist both messages and the complete transport cursor, but its code saves the cursor immediately in the transport `storage.set` callback while `messages` are saved afterwards in a separate `useEffect`; a reload in between can resume from a cursor ahead of the saved messages and miss unsaved output. The code is kept verbatim from the guide. The guide states a recovery only for the case of no message cache (reset the stream cursor to zero and rebuild from retained events) and does not address a cursor that is ahead of the saved messages; in production persist messages server-side so they are saved together with the cursor, and treat a cursor/message mismatch as that no-cache case.
+- Adapted from the official guide: the guide's code saves the cursor immediately in the transport `storage.set` callback while `messages` are saved afterwards in a separate `useEffect`, so a reload in between could resume from a cursor ahead of the saved messages and miss unsaved output. Here `set` only updates an in-memory ref, and the effect writes messages and cursors as one snapshot only when `status` is not `submitted` / `streaming`; a reload during a stream therefore resumes from the last idle snapshot (messages and cursor consistent). In production persist messages server-side so they are saved together with the cursor.
 - Move to production: use Azure Managed Durable Task Scheduler instead of the emulator (`credential: null` is emulator-only) with the endpoint and Azure credentials on both client and worker; run the worker as a supervised long-lived Node.js service with graceful shutdown; use shared persistent PostgreSQL and Redis with TLS, tenant isolation, backups and retention covering approval and reconnection windows (the local Docker commands configure no durable volumes or production security); add authenticated ownership checks to submission, status, streaming and decisions and require reviewer permissions for approval; handle invalid input, expired stream cursors (HTTP 410), stale approval tokens and receipt conflicts explicitly; keep compatible worker versions for in-flight runs, configure session limits and retention, and call a session handle's `finish()` when the conversation is closed.
