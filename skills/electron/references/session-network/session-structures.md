@@ -197,6 +197,7 @@ The `proxyBypassRules` is a comma separated list of rules described below:
 | `path` | string | The extension's file path. |
 | `version` | string | |
 | `url` | string | The extension's `chrome-extension://` URL. |
+| `dynamicId` | string | A per-load identifier Chromium generates for the extension, used in place of `id` in the `chrome-extension://` URLs of web accessible resources declared with `use_dynamic_url`. It changes every time the extension is loaded. |
 
 ### ExtensionInfo Object
 
@@ -233,6 +234,7 @@ The `proxyBypassRules` is a comma separated list of rules described below:
 
 ## Notes
 
+* Source: https://raw.githubusercontent.com/electron/electron/v45.7.0/docs/api/structures/extension.md (tag v45.7.0, retrieved 2026-12-10). `Extension.dynamicId` is new since v45.3.2; it matches `electron.d.ts` of electron@45.7.0 (`dynamicId: string`).
 * Source pages (https://www.electronjs.org/docs/latest/api/structures/<name>): cookie, proxy-config, resolved-host, resolved-endpoint, certificate, certificate-principal, referrer, web-request-filter, web-socket-options, shared-dictionary-info, shared-dictionary-usage-info, service-worker-info, extension, extension-info, preload-script, preload-script-registration.
 * `Cookie` is returned by [Cookies](./cookies.md); `ProxyConfig` by `ses.setProxy`; `ResolvedHost` / `ResolvedEndpoint` by `ses.resolveHost` / `net.resolveHost`; `Certificate` by `ses.setCertificateVerifyProc`; `WebRequestFilter` by [WebRequest](./web-request.md); `WebSocketOptions` by [net.WebSocket](./web-socket.md); `PreloadScript` / `PreloadScriptRegistration` by `ses.registerPreloadScript`.
 * `Referrer` is a standalone structure used elsewhere in the Electron API.
