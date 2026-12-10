@@ -1,10 +1,10 @@
 ---
-source: https://developers.cloudflare.com/workflows/reference/wrangler-commands/
+source: https://developers.cloudflare.com/workflows/reference/cli-commands/
 ---
 
-# Wrangler workflows commands
+# CLI commands (Wrangler and cf)
 
-Summary of `wrangler workflows` subcommands for managing Workflows and their instances; full flag documentation lives in the cloudflare-wrangler skill.
+Summary of `wrangler workflows` subcommands and of the Cloudflare CLI (`cf`) `cf workflows` commands for managing Workflows and their instances; full Wrangler flag documentation lives in the cloudflare-wrangler skill. The official page was renamed from `wrangler-commands` to `cli-commands` and now has a `cf` tab and a Wrangler tab (the old URL redirects).
 
 ## Signature / Usage
 
@@ -23,7 +23,30 @@ npx wrangler workflows instances resume <NAME> <ID>
 npx wrangler workflows instances delete <NAME> [ID]
 ```
 
+`cf workflows` commands (Cloudflare CLI, deployed Workflows via the Cloudflare API; `--local` is not supported):
+
+```sh
+cf workflows list [options]
+cf workflows get <workflow-name>
+cf workflows delete <workflow-name>
+cf workflows instances create <workflow-name> [options]
+cf workflows instances list --workflow-name <WORKFLOW_NAME>
+cf workflows instances get <instance-id> --workflow-name <WORKFLOW_NAME>
+cf workflows instances events send <event-type> --workflow-name <WORKFLOW_NAME> --instance-id <INSTANCE_ID>
+cf workflows instances pause <instance-id> --workflow-name <WORKFLOW_NAME> --status pause
+cf workflows instances resume <instance-id> --workflow-name <WORKFLOW_NAME> --status resume
+cf workflows instances terminate <instance-id> --workflow-name <WORKFLOW_NAME> --status terminate
+cf workflows instances restart <instance-id> --workflow-name <WORKFLOW_NAME> --status restart
+cf workflows instances delete <instance-id> --workflow-name <WORKFLOW_NAME>
+```
+
 ## Options / Props
+
+### cf workflows
+
+Commands in the official `cf` tab: `workflows list` (`--per-page`, `--page`, `--search`), `get`, `delete`, `instances create` (`--instance-id`, `--instance-retention-error`, `--instance-retention-success`, `--params`, `--body`), `instances list` (`--workflow-name` required, `--page`, `--per-page`, `--cursor`, `--start`, `--end`), `instances get`, `instances delete`, `instances batch create`, `instances batch delete` (`--instances` required), `instances events send` (`--workflow-name`, `--instance-id` required), `instances pause` / `resume` / `restart` / `terminate` (`--workflow-name` required; `--rollback`, `--from-count`, `--from-name`), `instances step get` (`--name` required, `--attempt`, `--text`), `concurrency create` / `get` / `list` / `edit` / `delete` (account-scoped concurrency keys; create takes `--name`, `--limit`, `--grouped`), `settings get` / `edit` (`--default-retention-success-retention`, `--default-retention-error-retention`) and `versions get` / `graph` / `list`. Every command also accepts `--dry-run`; delete-style commands accept `--force`; most accept `--body` (raw JSON request body).
+
+### wrangler workflows
 
 Flags shared by every subcommand:
 
@@ -64,9 +87,11 @@ Subcommand-specific flags and arguments:
 ## Notes
 
 - `<ID>` accepts `latest` for the most recent instance on describe, send-event, terminate, restart, pause, resume, and delete.
+- `cf` instance commands take an explicit instance ID (from `cf workflows instances list --workflow-name <WORKFLOW_NAME>`). For `pause`, `resume`, `terminate` and `restart`, pass `--status` with the value matching the subcommand (for example `--status pause`); the `--status` value, not the subcommand, selects the action. `terminate` and `delete` ask for confirmation; add `--force` in non-interactive shells. Argument spellings come from the official `cf` tab (`cf` is in beta and was not installed to confirm with `--help`).
 - Wrangler global flags (`--config`, `--env`, `--cwd`, `--env-file`, `--profile`, version, and so on) are covered in the cloudflare-wrangler skill, as are the command pages for the rest of Wrangler.
 - `terminate` is irreversible and `delete` removes state; run them only against the intended Workflow.
 - `--local` requires Wrangler 4.79.0 or greater and a running `wrangler dev` session; see [local-development.md](./local-development.md).
+- Source: https://developers.cloudflare.com/workflows/reference/cli-commands/index.md (cloudflare-docs production 9849621, fetched 2026-12-10)
 
 ## Related
 

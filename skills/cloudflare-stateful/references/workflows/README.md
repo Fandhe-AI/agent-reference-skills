@@ -26,7 +26,7 @@
 | Data location | jurisdiction settings for instance data | [data-location.md](./data-location.md) |
 | Event subscriptions | Lifecycle events published to Queues | [event-subscriptions.md](./event-subscriptions.md) |
 | Metrics and analytics | workflowsAdaptiveGroups dimensions, event types, GraphQL | [metrics-analytics.md](./metrics-analytics.md) |
-| Wrangler workflows commands | Subcommand and flag summary for wrangler workflows | [wrangler-commands.md](./wrangler-commands.md) |
+| CLI commands (Wrangler and cf) | Subcommand and flag summary for wrangler workflows and cf workflows | [cli-commands.md](./cli-commands.md) |
 | Glossary | Workflows terminology | [glossary.md](./glossary.md) |
 | Release notes | Workflows changelog 2024-10 to 2026-04 | [changelog.md](./changelog.md) |
 | Python Workflows SDK | WorkflowEntrypoint, step.do decorator, sleep, errors in Python | [python-sdk.md](./python-sdk.md) |

@@ -533,6 +533,14 @@ function ResearchUI({ userId, token }: { userId: string; token: string }) {
 - The LLM model ID in the example is the official value and may be retired; pick a current model from your provider. The same pattern works with any LLM SDK.
 - The quick-start template: `npm create cloudflare@latest -- --template cloudflare/docs-examples/workflows/durableAgent` (uses AI Gateway).
 - `tools.map(({ run, ...rest }) => rest)` leaves `run` unused, as in the official sample.
+- Cloudflare CLI (`cf`) path: create the project with `cf init durable-ai-agent`, declare `ResearchAgent: exports.durableObject({ storage: "sqlite" })` and `ResearchWorkflow: exports.workflow({ name: "research-workflow" })` under `worker.exports` and the matching `bindings.durableObject()` / `bindings.workflow()` entries plus `ANTHROPIC_API_KEY: bindings.secret()` under `worker.env` in `cloudflare.config.ts`, and generate types with `cf workers types`. Run locally with `cf dev` (default `http://localhost:5173`); deploy with `cf deploy --secrets-file .env` so the secret is uploaded during deployment; inspect runs with `cf workflows instances get <INSTANCE_ID> --workflow-name research-workflow`.
+
+```sh
+cf init durable-ai-agent
+cf deploy --secrets-file .env
+cf workflows instances get <INSTANCE_ID> --workflow-name research-workflow
+```
+- Source: https://developers.cloudflare.com/workflows/get-started/durable-agents/index.md (cloudflare-docs production 9849621, fetched 2026-12-10)
 
 ## Related
 

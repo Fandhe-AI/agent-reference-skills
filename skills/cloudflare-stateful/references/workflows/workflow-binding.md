@@ -229,20 +229,38 @@ const { created, errors } = await env.MY_WORKFLOW.createBatch({
 
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
+| 10002 | `number` | — | The entry's `params` contain a value Workflows cannot store, such as a function |
 | 10405 | `number` | — | An instance with this ID already exists |
 | 10415 | `number` | — | An earlier entry in the same batch uses this ID; only the first entry is created |
 
 ## Notes
 
+- `create` rejects with an `Error` when it cannot create the instance. `error.message` includes an identifier in parentheses for: `(instance.already_exists)` (an instance with this ID exists), `(instance.invalid_id)` (invalid ID, for example longer than 100 characters) and `(body)` (an option has an invalid value, such as a `retention` duration in the wrong format or a non-string `id`). These errors have no numeric `code`; other failures such as rate limiting can include a different identifier or none. To handle a duplicate ID, check `error.message` for the identifier:
+
+```ts
+try {
+	await env.MY_WORKFLOW.create({ id: myIdDefinedFromOtherSystem });
+} catch (err) {
+	if (
+		!(err instanceof Error) ||
+		!err.message.includes("(instance.already_exists)")
+	) {
+		throw err;
+	}
+	// An instance with this ID already exists
+}
+```
+
 - `create` throws if the ID is already used by an instance still within its retention limit; to re-run with the same ID use `restart` on the existing instance. A type parameter on `Workflow<T>` does not validate params and does not propagate types into the Workflow itself.
-- `createBatch` does not throw for an existing ID; it reports the entry in `errors`. It throws before creating anything if any entry has invalid options (invalid ID or retention duration). Each created instance still counts against the creation rate limit.
-- Using the `count` form in local development and getting its types from `wrangler types` requires Wrangler 4.148.0 or later. Passing an array to `createBatch` is deprecated; the array form silently skips existing or repeated IDs.
+- `createBatch` does not throw for an existing ID, a repeated ID or unstorable `params`; it reports the entry in `errors` (each error has `index`, `id`, a code and a message; if you gave no `id`, the error includes the generated one). If more than one reason applies, the entry is reported with `10405` or `10415`, not `10002`. In the `count` form all instances share `params`, so unstorable `params` report `10002` for every instance and none are created. Other failures (for example an internal error) use a different code. It throws before creating anything if any entry has invalid options (invalid ID or retention duration). Each created instance still counts against the creation rate limit.
+- Using the `count` form in local development and getting its types from `wrangler types` requires Wrangler 4.148.0 or later. Passing an array to `createBatch` is deprecated; the array form silently skips entries whose ID exists or repeats, or whose `params` cannot be stored.
 - `deleteBatch` accepts 1 to 100 IDs; duplicates count toward the limit and are deleted once; missing IDs appear in `errors`; any invalid ID fails the call before deleting anything. Deleting a running instance stops execution without running rollback handlers.
 - `get` throws if the instance ID does not exist or is invalid.
-- Binding from a Worker requires compatibility date `2024-10-22` or later. Call `wrangler types` after editing the Wrangler config.
+- Binding from a Worker requires compatibility date `2024-10-22` or later. Call `wrangler types` (or `cf workers types`) after editing the configuration file; the `Workflow` type is part of those generated types.
+- A Workflow declared in `exports` is called on `ctx.exports.<ClassName>` with the same methods; see workflow-configuration.md.
 - Adapted from the official docs: the typed-binding example used an unquoted `user@example.com`, and it created an instance on every request from any caller; it now requires `Authorization: Bearer <TRIGGER_TOKEN>` (rejected when the secret is unset), the same check as [trigger-workflows.md](./trigger-workflows.md).
 - Corrected for version drift: the 2026-11-03 snapshot said retention defaults to the account maximum; the 2026-11-14 docs say the Workflow `default_retention`, then the account default, then the plan default.
-- Source: https://developers.cloudflare.com/workflows/build/workers-api/index.md (cloudflare-docs production 34d908a, fetched 2026-11-14)
+- Source: https://developers.cloudflare.com/workflows/build/workers-api/index.md (cloudflare-docs production 9849621, fetched 2026-12-10)
 
 ## Related
 

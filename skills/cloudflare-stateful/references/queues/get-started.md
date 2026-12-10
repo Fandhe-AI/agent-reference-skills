@@ -97,8 +97,10 @@ npx wrangler tail
 - The producer enqueues a message for every request it receives and has no authentication, so anyone who can reach the Worker URL can add messages (each one a billed operation). Put it behind authentication before exposing it; the publish-from-worker sample in this skill shows a fail-closed bearer-token check.
 - Each queue can have only one consumer Worker; connecting a second one fails at deploy.
 - Without a consumer, messages stay on the queue until retention expires (default 4 days).
+- This tutorial accesses the queue from a producer Worker. To publish messages from a service outside Workers, see https://developers.cloudflare.com/queues/examples/publish-to-a-queue-via-http/ (the queues-publish-via-http sample).
 - If you use R2 Bucket Event Notifications you do not need a producer Worker. See https://developers.cloudflare.com/r2/buckets/event-notifications/.
 - Use `waitUntil()` for asynchronous work that finishes after the handler returns.
+- Source: https://developers.cloudflare.com/queues/get-started/index.md (cloudflare-docs production 9849621, fetched 2026-12-10)
 
 ## Related
 

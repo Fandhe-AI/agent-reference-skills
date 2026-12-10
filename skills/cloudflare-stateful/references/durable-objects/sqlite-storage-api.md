@@ -199,6 +199,14 @@ ctx.abort();
 - Write behaviour: multiple `put`/`delete` calls without an intervening `await` are coalesced atomically. Awaiting `put()` applies backpressure (and disables coalescing); an unawaited flood of writes could exceed the 128 MB isolate memory limit.
 - `deleteAll()` also deletes an active alarm for compatibility dates `2026-02-24` or later (or with the `delete_all_deletes_alarm` flag); earlier, call `deleteAlarm()` separately.
 - On a KV-backed object, `put()` throws `RangeError` when the serialized value exceeds 128 KiB (131072 bytes).
+- Export: use the Cloudflare CLI (`cf`) to download a SQLite-backed object's database as a single `.sqlite` file without waking the object. It writes `<OBJECT_NAME>.sqlite` in the current directory by default.
+
+```sh
+cf durable-objects export --worker <WORKER_NAME> --class <CLASS_NAME> --name <OBJECT_NAME>
+```
+
+  Options: `--output <FILE>` (`-o`) sets the output path; `--id <OBJECT_ID>` exports by 64-character hex ID instead of `--name` (cannot be combined with `--name` or `--jurisdiction`); `--jurisdiction <JURISDICTION>` (`eu`, `fedramp`, `us`, `none`; default `none`) applies to an object selected with `--name` (cannot be combined with `--id`); `--namespace-id <NAMESPACE_ID>` targets a namespace by ID instead of `--worker` and `--class` (cannot be combined with either).
+- Source: https://developers.cloudflare.com/durable-objects/api/sqlite-storage-api/index.md (cloudflare-docs production 9849621, fetched 2026-12-10)
 - Using Drizzle ORM on top of Durable Object SQLite is covered by the drizzle skill; D1, Workers KV and R2 are covered by cloudflare-storage.
 
 ## Related

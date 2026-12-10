@@ -128,10 +128,41 @@ npx wrangler secret put D1_REST_API_TOKEN
 ## Notes
 
 - Each scheduled run creates a new Workflow instance; scheduled instances carry the cron expression and trigger time on `event.schedule`.
+- Cloudflare CLI (`cf`) configuration for the same Workflow (`cloudflare.config.ts`; the official page's `cf` tab uses Wrangler as the build tool, so `package.json` lists `"cf": "latest"` and `"wrangler": "latest"` in `devDependencies`, and `cf deploy` creates the scheduled instances):
+
+```ts
+import { bindings, defineConfig, exports } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+export default defineConfig({
+	worker: {
+		name: "backup-d1",
+		entrypoint,
+		compatibilityDate: "2026-12-10",
+		compatibilityFlags: ["nodejs_compat"],
+		exports: {
+			backupWorkflow: exports.workflow({
+				name: "backup-workflow",
+				schedules: ["0 0 * * *"],
+			}),
+		},
+		env: {
+			ACCOUNT_ID: bindings.text("account-id"),
+			DATABASE_ID: bindings.text("database-id"),
+			D1_REST_API_TOKEN: bindings.secret(),
+			BACKUP_BUCKET: bindings.r2({
+				name: "d1-backups",
+			}),
+		},
+	},
+});
+```
+
 - Use a current Wrangler release; if your local schema does not recognize `schedules`, update Wrangler before deploying.
 - The token needs permission to export the target D1 database. The `ACCOUNT_ID` and `DATABASE_ID` values in `vars` are placeholders.
 - The steps use default retry settings: a missing `at_bookmark` or `signed_url` throws, so the step retries until the export is ready or retries are exhausted.
 - The signed URL and bearer token are sensitive; do not log them.
+- Source: https://developers.cloudflare.com/workflows/examples/backup-d1/index.md (cloudflare-docs production 9849621, fetched 2026-12-10)
 
 ## Related
 
