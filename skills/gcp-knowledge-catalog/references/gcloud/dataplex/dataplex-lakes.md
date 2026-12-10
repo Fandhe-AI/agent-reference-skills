@@ -113,7 +113,7 @@ NOTES
 
 ### gcloud dataplex lakes add-iam-policy-binding
 
-Adapted (not in the official docs): in this help text, the IAM policy examples use placeholders for principals on real email domains; the other email addresses and domains on real email domains use the reserved `example.com` domain; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the IAM policy examples name the target project (`--project=PROJECT_ID`) and use placeholders for principals on real email domains; the other email addresses and domains on real email domains use the reserved `example.com` domain; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -133,7 +133,8 @@ EXAMPLES
 
         $ gcloud dataplex lakes add-iam-policy-binding test-lake \
             --location=us-central1 --role=roles/dataplex.viewer \
-            --member=user:PRINCIPAL_EMAIL
+            --member=user:PRINCIPAL_EMAIL \
+            --project=PROJECT_ID
 
     See https://cloud.google.com/dataplex/docs/iam-roles for details of policy
     role and member types.
@@ -207,6 +208,8 @@ NOTES
 
 ### gcloud dataplex lakes authorize
 
+Adapted (not in the official docs): in this help text, the `authorize` example names the target project with the `PROJECT_ID` placeholder, also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud dataplex lakes authorize - authorize a service agent to manage
@@ -224,22 +227,22 @@ DESCRIPTION
     secondary project, a Cloud Storage bucket, or a BigQuery dataset.
 
 EXAMPLES
-    To authorize the service agent in project test-project to manage resources
+    To authorize the service agent in project PROJECT_ID to manage resources
     in the project test-project2, run:
 
-        $ gcloud dataplex lakes authorize --project=test-project \
+        $ gcloud dataplex lakes authorize --project=PROJECT_ID \
             --project-resource=test-project2
 
-    To authorize the service agent in project test-project to manage the Cloud
+    To authorize the service agent in project PROJECT_ID to manage the Cloud
     Storage bucket dataplex-storage-bucket, run:
 
-        $ gcloud dataplex lakes authorize --project=test-project \
+        $ gcloud dataplex lakes authorize --project=PROJECT_ID \
             --storage-bucket-resource=dataplex-storage-bucket
 
-    To authorize the service agent in project test-project to manage the
+    To authorize the service agent in project PROJECT_ID to manage the
     BigQuery dataset test-dataset in project test-project2, run:
 
-        $ gcloud dataplex lakes authorize --project=test-project \
+        $ gcloud dataplex lakes authorize --project=PROJECT_ID \
             --bigquery-dataset-resource=test-dataset \
             --secondary-project=test-project2
 
@@ -290,6 +293,8 @@ NOTES
 
 ### gcloud dataplex lakes create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud dataplex lakes create - create a Dataplex lake resource
@@ -322,14 +327,16 @@ EXAMPLES
     To create a Dataplex lake with name my-dataplex-lake in location
     us-central1, run:
 
-        $ gcloud dataplex lakes create my-dataplex-lake --location=us-central
+        $ gcloud dataplex lakes create my-dataplex-lake --location=us-central \
+            --project=PROJECT_ID
 
     To create a Dataplex lake with name my-dataplex-lake in location
     us-central1 with metastore service service-123abc attached, run:
 
         $ gcloud dataplex lakes create my-dataplex-lake \
             --location=us-central \
-            --metastore-service=projects/my-project/services/service-123abc
+            --metastore-service=projects/PROJECT_ID/services/service-123abc \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Lakes resource - Arguments and flags that define the Dataplex lake you
@@ -412,14 +419,18 @@ Adapted (not in the official docs): runnable form of the example(s) above: the c
 
 ```bash
 gcloud dataplex lakes create my-dataplex-lake \
-    --location=us-central1
+    --location=us-central1 \
+    --project=PROJECT_ID
 
 gcloud dataplex lakes create my-dataplex-lake \
     --location=us-central1 \
-    --metastore-service=projects/my-project/locations/us-central1/services/service-123abc
+    --metastore-service=projects/PROJECT_ID/locations/us-central1/services/service-123abc \
+    --project=PROJECT_ID
 ```
 
 ### gcloud dataplex lakes deauthorize
+
+Adapted (not in the official docs): in this help text, the `deauthorize` example names the target project with the `PROJECT_ID` placeholder, also in its description; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -438,22 +449,22 @@ DESCRIPTION
     from a secondary project, a Cloud Storage bucket, or a BigQuery dataset.
 
 EXAMPLES
-    To deauthorize the service agent in project test-project from managing
+    To deauthorize the service agent in project PROJECT_ID from managing
     resources in the project test-project2, run:
 
-        $ gcloud dataplex lakes deauthorize --project=test-project \
+        $ gcloud dataplex lakes deauthorize --project=PROJECT_ID \
             --project-resource=test-project2
 
-    To deauthorize the service agent in project test-project from managing the
+    To deauthorize the service agent in project PROJECT_ID from managing the
     Cloud Storage bucket dataplex-storage-bucket, run:
 
-        $ gcloud dataplex lakes deauthorize --project=test-project \
+        $ gcloud dataplex lakes deauthorize --project=PROJECT_ID \
             --storage-bucket-resource=dataplex-storage-bucket
 
-    To deauthorize the service agent in project test-project from managing the
+    To deauthorize the service agent in project PROJECT_ID from managing the
     BigQuery dataset test-dataset in project test-project2, run:
 
-        $ gcloud dataplex lakes deauthorize --project=test-project \
+        $ gcloud dataplex lakes deauthorize --project=PROJECT_ID \
             --bigquery-dataset-resource=test-dataset \
             --secondary-project=test-project2
 
@@ -504,6 +515,8 @@ NOTES
 
 ### gcloud dataplex lakes delete
 
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud dataplex lakes delete - delete a Dataplex lake resource
@@ -518,7 +531,8 @@ DESCRIPTION
 EXAMPLES
     To delete a Dataplex lake test-lake in location us-central1, run:
 
-        $ gcloud dataplex lakes delete test-lake --location=us-central1
+        $ gcloud dataplex lakes delete test-lake --location=us-central1 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Lake resource - Arguments and flags that define the Dataplex lake you want
@@ -577,6 +591,8 @@ NOTES
 
 ### gcloud dataplex lakes describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder, for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud dataplex lakes describe - describe a Dataplex lake resource
@@ -591,7 +607,8 @@ DESCRIPTION
 EXAMPLES
     To describe a Dataplex lake test-lake in location us-central1, run:
 
-        $ gcloud dataplex lakes describe test-lake --location=us-central1
+        $ gcloud dataplex lakes describe test-lake --location=us-central1 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Lake resource - Arguments and flags that define the Dataplex lake you want
@@ -645,6 +662,8 @@ NOTES
 
 ### gcloud dataplex lakes get-iam-policy
 
+Adapted (not in the official docs): in this help text, the IAM policy examples name the target project (`--project=PROJECT_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud dataplex lakes get-iam-policy - get the IAM policy for a Dataplex
@@ -666,7 +685,8 @@ EXAMPLES
     us-central1, run:
 
         $ gcloud dataplex lakes get-iam-policy test-lake \
-          --location=us-central1
+          --location=us-central1 \
+          --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Lake resource - Arguments and flags that define the Dataplex lake IAM
@@ -839,7 +859,7 @@ NOTES
 
 ### gcloud dataplex lakes remove-iam-policy-binding
 
-Adapted (not in the official docs): in this help text, the IAM policy examples use placeholders for principals on real email domains; the other email addresses and domains on real email domains use the reserved `example.com` domain; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the IAM policy examples name the target project (`--project=PROJECT_ID`) and use placeholders for principals on real email domains; the other email addresses and domains on real email domains use the reserved `example.com` domain; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -860,7 +880,8 @@ EXAMPLES
 
         $ gcloud dataplex lakes remove-iam-policy-binding test-lake \
             --location=us-central1 --role=roles/dataplex.viewer \
-            --member=user:PRINCIPAL_EMAIL
+            --member=user:PRINCIPAL_EMAIL \
+            --project=PROJECT_ID
 
     See https://cloud.google.com/dataplex/docs/iam-roles for details of policy
     role and member types.
@@ -1003,7 +1024,17 @@ NOTES
         $ gcloud alpha dataplex lakes set-iam-policy
 ```
 
+Adapted (not in the official docs): read-only example in place of the removed `set-iam-policy` example; it shows the current IAM policy of the same resource and changes nothing (see Notes).
+
+```bash
+gcloud dataplex lakes get-iam-policy \
+    --location=us-central1 test-lake \
+    --project=PROJECT_ID
+```
+
 ### gcloud dataplex lakes update
+
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder, also in its description; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -1021,12 +1052,12 @@ DESCRIPTION
 EXAMPLES
     To update a Dataplex Lake test-lake in location us-central1 to have the
     display name first-dataplex-lake and metastore service
-    projects/test-lake/locations/us-central1/service/test-service, run:
+    projects/PROJECT_ID/locations/us-central1/service/test-service, run:
 
         $ gcloud dataplex lakes update test-lake --location=us-central1 \
             --display-name="first-dataplex-lake" \
-            --metastore-service="projects/test-lake/locations/us-central1/se\
-        rvice/test-service"
+            --metastore-service="projects/PROJECT_ID/locations/us-central1/service/test-service" \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Lakes resource - Arguments and flags that define the Dataplex lake you
@@ -1111,7 +1142,8 @@ Adapted (not in the official docs): runnable form of the example(s) above: lines
 gcloud dataplex lakes update test-lake \
     --location=us-central1 \
     --display-name="first-dataplex-lake" \
-    --metastore-service="projects/test-lake/locations/us-central1/services/test-service"
+    --metastore-service="projects/PROJECT_ID/locations/us-central1/services/test-service" \
+    --project=PROJECT_ID
 ```
 
 ### gcloud alpha dataplex lakes actions list
@@ -1269,15 +1301,85 @@ SYNOPSIS
         [--validate-only] [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud dataplex lakes actions list` | `--lake=LAKE` | REQUIRED FLAGS | ID of the lake or fully qualified identifier for the lake. |
+| `gcloud dataplex lakes actions list` | `--location=LOCATION` | REQUIRED FLAGS | Location of the Dataplex resource. |
+| `gcloud dataplex lakes actions list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud dataplex lakes actions list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud dataplex lakes actions list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud dataplex lakes actions list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud dataplex lakes actions list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud dataplex lakes add-iam-policy-binding` | `LAKE` | POSITIONAL ARGUMENTS | ID of the lakes or fully qualified identifier for the lakes. |
+| `gcloud dataplex lakes add-iam-policy-binding` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location of the Dataplex resource. |
+| `gcloud dataplex lakes add-iam-policy-binding` | `--member=PRINCIPAL` | REQUIRED FLAGS | The principal to add the binding for. |
+| `gcloud dataplex lakes add-iam-policy-binding` | `--role=ROLE` | REQUIRED FLAGS | Role name to assign to the principal. |
+| `gcloud dataplex lakes authorize` | `--project-resource=PROJECT_RESOURCE` | REQUIRED FLAGS | The identifier of the project whose resources the service agent will manage. |
+| `gcloud dataplex lakes authorize` | `--storage-bucket-resource=STORAGE_BUCKET_RESOURCE` | REQUIRED FLAGS | The identifier of the Cloud Storage bucket that the service agent will manage. |
+| `gcloud dataplex lakes authorize` | `--bigquery-dataset-resource=BIGQUERY_DATASET_RESOURCE` | REQUIRED FLAGS | The identifier of the BigQuery dataset that the service agent will manage. |
+| `gcloud dataplex lakes authorize` | `--secondary-project=SECONDARY_PROJECT` | REQUIRED FLAGS | The identifier of the project where the BigQuery dataset is located. |
+| `gcloud dataplex lakes create` | `LAKE` | POSITIONAL ARGUMENTS | ID of the lakes or fully qualified identifier for the lakes. |
+| `gcloud dataplex lakes create` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location of the Dataplex resource. |
+| `gcloud dataplex lakes create` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud dataplex lakes create` | `--description=DESCRIPTION` | FLAGS | Description of the lake. |
+| `gcloud dataplex lakes create` | `--display-name=DISPLAY_NAME` | FLAGS | Display name of the lake. |
+| `gcloud dataplex lakes create` | `--labels=[KEY=VALUE,...]` | FLAGS | List of label KEY=VALUE pairs to add. |
+| `gcloud dataplex lakes create` | `--metastore-service=METASTORE_SERVICE` | FLAGS | A relative reference to the Dataproc Metastore (https://cloud.google.com/dataproc-metastore/docs) service instance into which metadata will be published. |
+| `gcloud dataplex lakes create` | `--validate-only` | FLAGS | Validate the create action, but don't actually perform it. |
+| `gcloud dataplex lakes deauthorize` | `--project-resource=PROJECT_RESOURCE` | REQUIRED FLAGS | The identifier of the project whose resources the service agent will no longer manage. |
+| `gcloud dataplex lakes deauthorize` | `--storage-bucket-resource=STORAGE_BUCKET_RESOURCE` | REQUIRED FLAGS | The identifier of the Cloud Storage bucket that the service agent will no longer manage. |
+| `gcloud dataplex lakes deauthorize` | `--bigquery-dataset-resource=BIGQUERY_DATASET_RESOURCE` | REQUIRED FLAGS | The identifier of the BigQuery dataset that the service agent will no longer manage. |
+| `gcloud dataplex lakes deauthorize` | `--secondary-project=SECONDARY_PROJECT` | REQUIRED FLAGS | The identifier of the project where the BigQuery dataset is located. |
+| `gcloud dataplex lakes delete` | `LAKE` | POSITIONAL ARGUMENTS | ID of the lake or fully qualified identifier for the lake. |
+| `gcloud dataplex lakes delete` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Location of the Dataplex resource. |
+| `gcloud dataplex lakes delete` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud dataplex lakes describe` | `LAKE` | POSITIONAL ARGUMENTS | ID of the lake or fully qualified identifier for the lake. |
+| `gcloud dataplex lakes describe` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Location of the Dataplex resource. |
+| `gcloud dataplex lakes get-iam-policy` | `LAKE` | POSITIONAL ARGUMENTS | ID of the lake or fully qualified identifier for the lake. |
+| `gcloud dataplex lakes get-iam-policy` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Location of the Dataplex resource. |
+| `gcloud dataplex lakes get-iam-policy` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud dataplex lakes get-iam-policy` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud dataplex lakes get-iam-policy` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud dataplex lakes get-iam-policy` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud dataplex lakes list` | `--location=LOCATION` | FLAGS | ID of the location or fully qualified identifier for the location. |
+| `gcloud dataplex lakes list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud dataplex lakes list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud dataplex lakes list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud dataplex lakes list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud dataplex lakes list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud dataplex lakes remove-iam-policy-binding` | `LAKE` | POSITIONAL ARGUMENTS | ID of the lakes or fully qualified identifier for the lakes. |
+| `gcloud dataplex lakes remove-iam-policy-binding` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location of the Dataplex resource. |
+| `gcloud dataplex lakes remove-iam-policy-binding` | `--member=PRINCIPAL` | REQUIRED FLAGS | The principal to remove the binding for. |
+| `gcloud dataplex lakes remove-iam-policy-binding` | `--role=ROLE` | REQUIRED FLAGS | The role to remove the principal from. |
+| `gcloud dataplex lakes set-iam-policy` | `LAKE` | POSITIONAL ARGUMENTS | ID of the lakes or fully qualified identifier for the lakes. |
+| `gcloud dataplex lakes set-iam-policy` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location of the Dataplex resource. |
+| `gcloud dataplex lakes set-iam-policy` | `POLICY_FILE` | POSITIONAL ARGUMENTS | Path to a local JSON or YAML formatted file containing a valid policy. |
+| `gcloud dataplex lakes update` | `LAKE` | POSITIONAL ARGUMENTS | ID of the lakes or fully qualified identifier for the lakes. |
+| `gcloud dataplex lakes update` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location of the Dataplex resource. |
+| `gcloud dataplex lakes update` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud dataplex lakes update` | `--description=DESCRIPTION` | FLAGS | Description of the lake |
+| `gcloud dataplex lakes update` | `--display-name=DISPLAY_NAME` | FLAGS | Display Name |
+| `gcloud dataplex lakes update` | `--labels=[KEY=VALUE,...]` | FLAGS | List of label KEY=VALUE pairs to add. |
+| `gcloud dataplex lakes update` | `--metastore-service=METASTORE_SERVICE` | FLAGS | A relative reference to the Dataproc Metastore (https://cloud.google.com/dataproc-metastore/docs) service instance into which metadata will be published. |
+| `gcloud dataplex lakes update` | `--validate-only` | FLAGS | Validate the update action, but don't actually perform it. |
+
 ## Notes
 
-- Removed from the official examples: the `set-iam-policy` example in `gcloud help` replaces the whole IAM policy of the resource with a local file, so running it with a file that lacks the existing bindings revokes them. To see the current policy, use the `get-iam-policy` command of the same group where it exists. To grant or revoke one role, use the `add-iam-policy-binding` / `remove-iam-policy-binding` commands of the same group where they exist; to replace a whole policy, follow the official IAM guide (https://cloud.google.com/iam/docs/managing-policies), which covers policy versions, conditions and the `etag`.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (IAM policy examples): the `add-iam-policy-binding` / `remove-iam-policy-binding` examples in `gcloud help` pass a short resource ID without `--project`, so gcloud takes the project from the `core/project` property and a same-named resource in another project could get the binding changed; the examples here add `--project=PROJECT_ID` (replace it with the target project, or use the fully qualified resource name).
+- Removed from the official examples: the `set-iam-policy` example in `gcloud help` replaces the whole IAM policy of the resource with a local file, so running it with a file that lacks the existing bindings revokes them. To grant or revoke one role, use the `add-iam-policy-binding` / `remove-iam-policy-binding` commands of the same group where they exist; to replace a whole policy, follow the official IAM guide (https://cloud.google.com/iam/docs/managing-policies), which covers policy versions, conditions and the `etag`. The read-only `get-iam-policy` example after the help text shows the current policy of the same resource.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `authorize` / `create` / `deauthorize` / `delete` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
+- Corrected from the official docs (IAM policy examples): the `get-iam-policy` examples in `gcloud help` pass a short resource ID without `--project`, so gcloud takes the project from the `core/project` property and could show the policy or permissions of a same-named resource in another project; the examples here add `--project=PROJECT_ID` (replace it with the target project, or use the fully qualified resource name).
 - Corrected from the official docs (email addresses in examples and flag descriptions): the help text uses `test-user@gmail.com`, `test123@example.domain.com`, `domain:example.domain.com` (in flag descriptions or examples), on real email domains rather than a reserved example domain; copying one into a command could change access for, or send mail to, a real account, so this page writes `test-user@example.com` for `test-user@gmail.com`, `SERVICE_ACCOUNT_NAME@PROJECT_ID.iam.gserviceaccount.com` for `test123@example.domain.com`, `domain:example.com` for `domain:example.domain.com`.
 - Corrected from the official docs (IAM policy examples): the IAM examples in `gcloud help` use `foo@gmail.com`, an address on a real email domain rather than a reserved example domain, so running them unchanged `add-iam-policy-binding` would grant the role to the account if it exists and `remove-iam-policy-binding` would remove a matching existing binding, revoking the account's access; the examples here use `PRINCIPAL_EMAIL` for `foo@gmail.com` (replace it with the principal you have approval to change).
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
+- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Corrected from the official docs (runnable form only; the help text above is verbatim): the `--metastore-service` flag takes `projects/{project_number}/locations/{location_id}/services/{service_id}` "where the location matches the location of the lake", but the `create` example omits `locations/{location_id}` and the `update` example writes `service/` for `services/`; the runnable form uses `projects/my-project/locations/us-central1/services/service-123abc` and `projects/test-lake/locations/us-central1/services/test-service`.
-- Corrected from the official docs (runnable form only; the help text above is verbatim): the examples say "in location us-central1" but pass `--location=us-central`, which is not a region ID; the runnable form passes `--location=us-central1`.
-- Text taken verbatim (except the examples marked Adapted (see the Corrected and Removed lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
+- Corrected from the official docs (the runnable form; the help text above keeps the official wording except the lines marked Adapted): the `--metastore-service` flag takes `projects/{project_number}/locations/{location_id}/services/{service_id}` "where the location matches the location of the lake", but the `create` example omits `locations/{location_id}` and the `update` example writes `service/` for `services/`; the runnable form uses `projects/PROJECT_ID/locations/us-central1/services/service-123abc` and `projects/PROJECT_ID/locations/us-central1/services/test-service`.
+- Corrected from the official docs (the runnable form; the help text above keeps the official wording except the lines marked Adapted): the examples say "in location us-central1" but pass `--location=us-central`, which is not a region ID; the runnable form passes `--location=us-central1`.
+- Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected and Removed lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected and Removed lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/dataplex/lakes (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
