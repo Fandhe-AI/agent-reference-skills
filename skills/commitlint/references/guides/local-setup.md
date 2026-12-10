@@ -88,7 +88,7 @@ pre-commit install
 ```
 
 - List every package your configuration needs in `additional_dependencies`: shareable configs from `extends`, plugins and parser presets.
-- Pin the versions (for example `"@commitlint/cli@21.2.4"`) for reproducible installs. `pre-commit autoupdate` skips `repo: local` hooks, so bump the versions by hand.
+- Pin the versions (for example `"@commitlint/cli@21.3.0"`) for reproducible installs. `pre-commit autoupdate` skips `repo: local` hooks, so bump the versions by hand.
 - commitlint runs on the `commit-msg` hook, so that hook type has to be installed. `default_install_hook_types` takes care of it; without it run `pre-commit install --hook-type commit-msg`.
 - `default_stages: [pre-commit]` keeps your other hooks, the ones that declare no `stages`, from also running on the commit message.
 - The hook needs Node.js 22.12 or later. By default pre-commit uses the `node` on your `PATH` only when it is installed outside your home directory. A Node.js from nvm, mise, volta or fnm is ignored, and pre-commit downloads the latest Node.js on the first run instead (on Windows it always downloads). A system Node.js outside your home directory is used as it is, even if it is older than commitlint needs. Set `language_version` on the hook to choose: `system` uses the `node` on your `PATH`, and a version number such as `22.12.0` makes pre-commit download that version.

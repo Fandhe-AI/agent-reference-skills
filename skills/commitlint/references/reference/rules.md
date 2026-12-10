@@ -181,7 +181,7 @@ export default {
 
 - **条件**: scope が空であること
 - **Applicable**: `never`
-- **補足**: `always` の場合、空の括弧 `feat(): subject` も違反として報告される（v21.3.0）
+- **補足**: `never` が既定。`always`（scope を空にすることを要求）では、明示的な空の括弧 `feat(): subject` / `feat()!: subject` も違反として報告される（v21.3.0。メッセージ: `scope must be empty, remove the empty "()"`）
 
 ### scope-enum
 
