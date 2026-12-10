@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud backup-dr backup-vaults create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud backup-dr backup-vaults create - create a Backup and DR backup vault
@@ -31,7 +33,8 @@ EXAMPLES
     minimum enforced-retention for backups of 1 month and 1 day, run:
 
         $ gcloud backup-dr backup-vaults create BACKUP_VAULT \
-            --location=MY_LOCATION --backup-min-enforced-retention="p1m1d"
+            --location=MY_LOCATION --backup-min-enforced-retention="p1m1d" \
+            --project=PROJECT_ID
 
     To create a new backup vault BACKUP_VAULT in location MY_LOCATION with
     minimum enforced-retention for backups of 1 day and description
@@ -39,7 +42,8 @@ EXAMPLES
 
         $ gcloud backup-dr backup-vaults create BACKUP_VAULT \
             --location=MY_LOCATION --backup-min-enforced-retention="1d" \
-            --description=DESCRIPTION
+            --description=DESCRIPTION \
+            --project=PROJECT_ID
 
     To create a new backup vault BACKUP_VAULT in location MY_LOCATION with
     minimum enforced-retention for backups of 1 day and label key1 with value
@@ -47,7 +51,8 @@ EXAMPLES
 
         $ gcloud backup-dr backup-vaults create BACKUP_VAULT \
             --location=MY_LOCATION --backup-min-enforced-retention="1d" \
-            --labels=key1=value1
+            --labels=key1=value1 \
+            --project=PROJECT_ID
 
     To create a new backup vault BACKUP_VAULT in location MY_LOCATION with
     minimum enforced-retention for backups of 1 day and effective-time
@@ -55,7 +60,8 @@ EXAMPLES
 
         $ gcloud backup-dr backup-vaults create BACKUP_VAULT \
             --location=MY_LOCATION --backup-min-enforced-retention="1d" \
-            --effective-time="2024-03-22"
+            --effective-time="2024-03-22" \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Backup Vault resource - Name of the backup vault to create. A vault name
@@ -162,6 +168,8 @@ NOTES
 
 ### gcloud backup-dr backup-vaults delete
 
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud backup-dr backup-vaults delete - delete the specified Backup Vault
@@ -178,20 +186,23 @@ EXAMPLES
     To delete a backup vault BACKUP_VAULT in location MY_LOCATION, run:
 
         $ gcloud backup-dr backup-vaults delete BACKUP_VAULT \
-            --location=MY_LOCATION
+            --location=MY_LOCATION \
+            --project=PROJECT_ID
 
     To override restrictions against the deletion of a backup vault
     BACKUP_VAULT containing inactive datasources in location MY_LOCATION, run:
 
         $ gcloud backup-dr backup-vaults delete BACKUP_VAULT \
-            --location=MY_LOCATION --ignore-inactive-datasources
+            --location=MY_LOCATION --ignore-inactive-datasources \
+            --project=PROJECT_ID
 
     To override restrictions against the deletion of a backup vault
     BACKUP_VAULT containing backup plan references in location MY_LOCATION,
     run:
 
         $ gcloud backup-dr backup-vaults delete BACKUP_VAULT \
-            --location=MY_LOCATION --ignore-backup-plan-references
+            --location=MY_LOCATION --ignore-backup-plan-references \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Backup Vault resource - Name of the backup vault to delete. Before you
@@ -270,6 +281,8 @@ NOTES
 
 ### gcloud backup-dr backup-vaults describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder, and adds `--location=LOCATION`, which the SYNOPSIS requires with the short ID, for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud backup-dr backup-vaults describe - show the metadata for a Backup
@@ -285,7 +298,9 @@ DESCRIPTION
 EXAMPLES
     To view details associated with backup vault 'BACKUP_VAULT', run:
 
-        $ gcloud backup-dr backup-vaults describe BACKUP_VAULT
+        $ gcloud backup-dr backup-vaults describe BACKUP_VAULT \
+            --project=PROJECT_ID \
+            --location=LOCATION
 
 POSITIONAL ARGUMENTS
      Backup Vault resource - Name of the backup vault to retreive metadata of.
@@ -441,6 +456,8 @@ NOTES
 
 ### gcloud backup-dr backup-vaults update
 
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud backup-dr backup-vaults update - update a Backup and DR backup vault
@@ -461,7 +478,8 @@ EXAMPLES
     update field, run:
 
         $ gcloud backup-dr backup-vaults update BACKUP_VAULT \
-            --location=MY_LOCATION --effective-time="2024-03-22"
+            --location=MY_LOCATION --effective-time="2024-03-22" \
+            --project=PROJECT_ID
 
     To update a backup vault BACKUP_VAULT in location MY_LOCATION with multiple
     update fields, run:
@@ -469,7 +487,8 @@ EXAMPLES
         $ gcloud backup-dr backup-vaults update BACKUP_VAULT \
             --location=MY_LOCATION \
             --backup-min-enforced-retention="400000s" \
-            --description="Updated backup vault"
+            --description="Updated backup vault" \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Backup Vault resource - Name of the existing backup vault to update. The
@@ -739,10 +758,52 @@ SYNOPSIS
         [--unlock-backup-min-enforced-retention] [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud backup-dr backup-vaults create` | `BACKUP_VAULT` | POSITIONAL ARGUMENTS | ID of the Backup Vault or fully qualified identifier for the Backup Vault. |
+| `gcloud backup-dr backup-vaults create` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location of the Backup Vault. |
+| `gcloud backup-dr backup-vaults create` | `--backup-min-enforced-retention=BACKUP_MIN_ENFORCED_RETENTION` | REQUIRED FLAGS | Backups will be kept for this minimum period before they can be deleted. |
+| `gcloud backup-dr backup-vaults create` | `--access-restriction=ACCESS_RESTRICTION` | OPTIONAL FLAGS | Authorize certain sources and destinations for data being sent into, or restored from, the backup vault being created. Default: "within-org". |
+| `gcloud backup-dr backup-vaults create` | `--no-async` | OPTIONAL FLAGS | Wait for the operation in progress to complete. |
+| `gcloud backup-dr backup-vaults create` | `--backup-retention-inheritance=BACKUP_RETENTION_INHERITANCE` | OPTIONAL FLAGS | The inheritance mode for enforced retention end time of the backup within this backup vault. |
+| `gcloud backup-dr backup-vaults create` | `--description=DESCRIPTION` | OPTIONAL FLAGS | Optional description for the backup vault (2048 characters or less). |
+| `gcloud backup-dr backup-vaults create` | `--effective-time=EFFECTIVE_TIME` | OPTIONAL FLAGS | The time at which the enforced retention period becomes locked. |
+| `gcloud backup-dr backup-vaults create` | `--kms-key=KMS_KEY` | OPTIONAL FLAGS | The Cloud KMS key resource name to be used for encryption. |
+| `gcloud backup-dr backup-vaults create` | `--labels=[KEY=VALUE,...]` | OPTIONAL FLAGS | Optional resource labels to represent metadata provided by the user. |
+| `gcloud backup-dr backup-vaults delete` | `BACKUP_VAULT` | POSITIONAL ARGUMENTS | ID of the Backup Vault or fully qualified identifier for the Backup Vault. |
+| `gcloud backup-dr backup-vaults delete` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location of the Backup Vault. |
+| `gcloud backup-dr backup-vaults delete` | `--allow-missing` | FLAGS | Allow idempotent deletion of backup vault. |
+| `gcloud backup-dr backup-vaults delete` | `--no-async` | FLAGS | Wait for the operation in progress to complete. |
+| `gcloud backup-dr backup-vaults delete` | `--ignore-backup-plan-references` | FLAGS | If set, the following restrictions against deletion of the backup vault instance can be overridden: \* deletion of a backup vault instance being actively referenced by a backup plan. |
+| `gcloud backup-dr backup-vaults delete` | `--ignore-inactive-datasources` | FLAGS | If set, the following restrictions against deletion of the backup vault instance can be overridden: \* deletion of a backup vault instance containing no backups,but still contains empty datasources. |
+| `gcloud backup-dr backup-vaults describe` | `BACKUP_VAULT` | POSITIONAL ARGUMENTS | ID of the Backup Vault or fully qualified identifier for the Backup Vault. |
+| `gcloud backup-dr backup-vaults describe` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location of the Backup Vault. |
+| `gcloud backup-dr backup-vaults list` | `--location=LOCATION` | FLAGS | ID of the location or fully qualified identifier for the location. |
+| `gcloud backup-dr backup-vaults list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud backup-dr backup-vaults list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud backup-dr backup-vaults list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud backup-dr backup-vaults list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud backup-dr backup-vaults list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud backup-dr backup-vaults update` | `BACKUP_VAULT` | POSITIONAL ARGUMENTS | ID of the Backup Vault or fully qualified identifier for the Backup Vault. |
+| `gcloud backup-dr backup-vaults update` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location of the Backup Vault. |
+| `gcloud backup-dr backup-vaults update` | `--access-restriction=ACCESS_RESTRICTION` | FLAGS | Authorize certain sources and destinations for data being sent into, or restored from the current backup vault. |
+| `gcloud backup-dr backup-vaults update` | `--no-async` | FLAGS | Wait for the operation in progress to complete. |
+| `gcloud backup-dr backup-vaults update` | `--backup-min-enforced-retention=BACKUP_MIN_ENFORCED_RETENTION` | FLAGS | Backups will be kept for this minimum period before they can be deleted. |
+| `gcloud backup-dr backup-vaults update` | `--description=DESCRIPTION` | FLAGS | Optional description for the backup vault (2048 characters or less). |
+| `gcloud backup-dr backup-vaults update` | `--effective-time=EFFECTIVE_TIME` | FLAGS | The time at which the enforced retention period becomes locked. |
+| `gcloud backup-dr backup-vaults update` | `--force-update` | FLAGS | If set, allow update to extend the minimum enforced retention for backup vault. |
+| `gcloud backup-dr backup-vaults update` | `--force-update-access-restriction` | FLAGS | If set, the access restriction can be updated even if there are non-compliant data sources. |
+| `gcloud backup-dr backup-vaults update` | `--unlock-backup-min-enforced-retention` | FLAGS | Removes the lock on the backup minimum enforced retention period, and resets the effective time. |
+
 ## Notes
 
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it. Those that omit the `--location` that the SYNOPSIS requires with the short ID (gcloud 593.0.0 otherwise fails with "Error parsing [...]") add `--location=LOCATION`.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/backup-dr/backup-vaults (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
