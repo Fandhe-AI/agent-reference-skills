@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/manage-claude/admin-api, https://platform.claude.com/docs/en/api/admin/users, https://platform.claude.com/docs/en/api/admin/invites, https://platform.claude.com/docs/en/api/admin/workspaces, https://platform.claude.com/docs/en/api/admin/api_keys, https://platform.claude.com/docs/en/api/admin/usage_report, https://platform.claude.com/docs/en/api/admin/cost_report, https://platform.claude.com/docs/en/manage-claude/usage-cost-api, https://platform.claude.com/docs/en/manage-claude/spend-limits-api, https://platform.claude.com/docs/en/api/beta/organization/spend_limits/list, https://platform.claude.com/docs/en/manage-claude/plugins-api, https://platform.claude.com/docs/en/manage-claude/opentelemetry/api, https://platform.claude.com/docs/en/api/beta/organization/telemetry_destinations / last verified: 2026-10-17 -->
+<!-- source: https://platform.claude.com/docs/en/manage-claude/admin-api, https://platform.claude.com/docs/en/api/admin/users, https://platform.claude.com/docs/en/api/admin/invites, https://platform.claude.com/docs/en/api/admin/workspaces, https://platform.claude.com/docs/en/api/admin/api_keys, https://platform.claude.com/docs/en/api/admin/usage_report, https://platform.claude.com/docs/en/api/admin/cost_report, https://platform.claude.com/docs/en/manage-claude/usage-cost-api, https://platform.claude.com/docs/en/manage-claude/spend-limits-api, https://platform.claude.com/docs/en/api/beta/organization/spend_limits/list, https://platform.claude.com/docs/en/manage-claude/plugins-api, https://platform.claude.com/docs/en/manage-claude/opentelemetry/api, https://platform.claude.com/docs/en/api/beta/organization/telemetry_destinations, https://platform.claude.com/docs/en/manage-claude/organization-webhooks, https://platform.claude.com/docs/en/api/beta/organization/webhooks, https://platform.claude.com/docs/en/manage-claude/claude-tag-api, https://platform.claude.com/docs/en/manage-claude/ip-allowlist-api, https://platform.claude.com/docs/en/manage-claude/user-profiles, https://platform.claude.com/docs/en/api/beta/user_profiles, https://platform.claude.com/docs/en/api/beta/organization/analytics/connectors/list / last verified: 2026-12-10 -->
 
 # admin-curl
 
@@ -10,7 +10,7 @@ export ANTHROPIC_ADMIN_KEY="sk-ant-admin01-..."
 
 Admin API keys are created in Claude Console → Settings → Admin keys, by an organization admin/owner. New API keys (regular `sk-ant-api03-...` keys) cannot be created through the Admin API — only through Console.
 
-Spend Limits API は主に Claude Enterprise 向け（List Spend Limits は Enterprise 専用）。Set Spend Limit は、Claude Console 組織でも organization / workspace の月次限度額を設定できる（早期アクセス preview、Anthropic のアカウントチームへ申請）。Plugins API は Claude Enterprise 専用。いずれもスコープ付き Admin API key（`read:spend_limits` / `write:spend_limits` / `read:plugins` / `write:plugins`）が必要。公式ガイドの例は環境変数名に `ANTHROPIC_API_KEY` を使うが、本ファイルでは `ANTHROPIC_ADMIN_KEY` に統一している。
+Spend Limits API は主に Claude Enterprise 向け（List Spend Limits は Enterprise 専用）。Set Spend Limit は、Claude Console 組織でも organization / workspace の月次限度額を設定できる（早期アクセス preview、Anthropic のアカウントチームへ申請）。Plugins API は Claude Enterprise 専用。いずれもスコープ付き Admin API key（`read:spend_limits` / `write:spend_limits` / `read:plugins` / `write:plugins`）が必要。公式ガイドの例は環境変数名に `ANTHROPIC_API_KEY` を使うが、本ファイルでは `ANTHROPIC_ADMIN_KEY` に統一している。2026-12 追記分の Webhooks / Claude Tag / Analytics connectors も、公式 API リファレンスの `Authorization: Bearer $ANTHROPIC_API_KEY` を `x-api-key: $ANTHROPIC_ADMIN_KEY` に置き換えている（`anthropic-version: 2026-10-21` と beta ヘッダーは公式例のまま）。IP allowlist と User profiles は公式例の認証ヘッダーをそのまま使う。
 
 ## 組織情報の取得
 
@@ -570,3 +570,264 @@ curl "https://api.anthropic.com/v1/organizations/telemetry_destinations/${DESTIN
 ```
 
 destination の更新（`POST /v1/organizations/telemetry_destinations/{id}`）の curl は、公式 API リファレンスの例が空 body のため本ファイルには収録しない。
+
+## Webhooks: endpoint 一覧の取得
+
+beta ヘッダー `anthropic-beta: webhooks-2026-10-07` が全リクエストで必要（無いと 404。組織で機能が有効になるまでも 404。HIPAA readiness 有効の組織では利用不可）。Admin API key、`org:admin` スコープの OAuth bearer token、または組織スコープの個人・サービスアカウントキーで呼ぶ。
+
+```bash
+curl https://api.anthropic.com/v1/organizations/webhooks \
+    -H 'anthropic-version: 2026-10-21' \
+    -H 'anthropic-beta: webhooks-2026-10-07' \
+    -H "x-api-key: $ANTHROPIC_ADMIN_KEY"
+```
+
+## Webhooks: endpoint の作成
+
+```bash
+curl https://api.anthropic.com/v1/organizations/webhooks \
+    -H 'Content-Type: application/json' \
+    -H 'anthropic-version: 2026-10-21' \
+    -H 'anthropic-beta: webhooks-2026-10-07' \
+    -H "x-api-key: $ANTHROPIC_ADMIN_KEY" \
+    -d '{
+          "enabled_events": [
+            "user_profile.enforcement_action_opened",
+            "user_profile.enforcement_action_resolved"
+          ],
+          "url": "https://example.com/anthropic-webhooks",
+          "name": "Enforcement actions"
+        }'
+```
+
+## Webhooks: endpoint の取得
+
+```bash
+curl https://api.anthropic.com/v1/organizations/webhooks/$WEBHOOK_ENDPOINT_ID \
+    -H 'anthropic-version: 2026-10-21' \
+    -H 'anthropic-beta: webhooks-2026-10-07' \
+    -H "x-api-key: $ANTHROPIC_ADMIN_KEY"
+```
+
+## Webhooks: signing secret の再生成
+
+> **警告**: 古い secret は直ちに使えなくなり、新しい secret はこのレスポンスでしか返らない。受信側の secret を更新する手順を用意してから実施すること。
+
+```bash
+curl https://api.anthropic.com/v1/organizations/webhooks/$WEBHOOK_ENDPOINT_ID/regenerate_signing_secret \
+    -X POST \
+    -H 'anthropic-version: 2026-10-21' \
+    -H 'anthropic-beta: webhooks-2026-10-07' \
+    -H "x-api-key: $ANTHROPIC_ADMIN_KEY"
+```
+
+## Webhooks: endpoint の削除
+
+> **警告**: endpoint を削除するとそのエンドポイントへの配信が止まる。`$WEBHOOK_ENDPOINT_ID` は一覧で確認した対象のみを指定する。
+
+```bash
+curl https://api.anthropic.com/v1/organizations/webhooks/$WEBHOOK_ENDPOINT_ID \
+    -X DELETE \
+    -H 'anthropic-version: 2026-10-21' \
+    -H 'anthropic-beta: webhooks-2026-10-07' \
+    -H "x-api-key: $ANTHROPIC_ADMIN_KEY"
+```
+
+endpoint の更新（`POST /v1/organizations/webhooks/{id}`）の curl は、公式 API リファレンスの例が空 body（`-d '{}'`）のため収録しない。
+
+## Claude Tag: Slack workspace 一覧の取得
+
+Enterprise Admin API key が必要（`GET` は `read:claude_tag`、`POST` / `DELETE` は `write:claude_tag` スコープ。Claude Console で作成したキーは使えない）。beta ヘッダー `anthropic-beta: experimental-claude-tag-2026-10-21` が必要。
+
+```bash
+curl https://api.anthropic.com/v1/organizations/claude_tag/slack_workspaces \
+    -H 'anthropic-version: 2026-10-21' \
+    -H 'anthropic-beta: experimental-claude-tag-2026-10-21' \
+    -H "x-api-key: $ANTHROPIC_ADMIN_KEY"
+```
+
+## Claude Tag: workspace 設定の更新
+
+```bash
+curl https://api.anthropic.com/v1/organizations/claude_tag/slack_workspaces/$ID \
+    -H 'Content-Type: application/json' \
+    -H 'anthropic-version: 2026-10-21' \
+    -H 'anthropic-beta: experimental-claude-tag-2026-10-21' \
+    -H "x-api-key: $ANTHROPIC_ADMIN_KEY" \
+    -d '{
+          "settings": {
+            "enabled": true,
+            "instructions": "Keep replies short."
+          }
+        }'
+```
+
+## Claude Tag: Slack channel 一覧の取得
+
+`slack_workspace_id`（Slack 自身の workspace ID）が必須。
+
+```bash
+curl -G https://api.anthropic.com/v1/organizations/claude_tag/slack_channels \
+    -H 'anthropic-version: 2026-10-21' \
+    -H 'anthropic-beta: experimental-claude-tag-2026-10-21' \
+    -H "x-api-key: $ANTHROPIC_ADMIN_KEY" \
+    -d 'slack_workspace_id=slack_workspace_id'
+```
+
+## Claude Tag: Slack channel のセットアップ
+
+```bash
+curl https://api.anthropic.com/v1/organizations/claude_tag/slack_channels \
+    -H 'Content-Type: application/json' \
+    -H 'anthropic-version: 2026-10-21' \
+    -H 'anthropic-beta: experimental-claude-tag-2026-10-21' \
+    -H "x-api-key: $ANTHROPIC_ADMIN_KEY" \
+    -d '{
+          "slack": {
+            "channel_id": "C0456EFGH",
+            "workspace_id": "T0123ABCD"
+          },
+          "settings": {
+            "enabled": true,
+            "instructions": "Keep replies short."
+          }
+        }'
+```
+
+## Claude Tag: Slack channel の削除
+
+> **警告**: 取り消せない。channel の保存済み設定と Bundle Target を削除し、続けてバックグラウンドで channel のセッションとトランスクリプト・メモリ・routines・公開済み artifact も削除する（Slack 側の channel とメッセージは変わらない）。`enabled` が true に解決される channel は 400 `slack_channel_enabled` で拒否されるため、先に `enabled` を false にする。`$ID` は取得で確認した対象のみを指定する。
+
+```bash
+curl https://api.anthropic.com/v1/organizations/claude_tag/slack_channels/$ID \
+    -X DELETE \
+    -H 'anthropic-version: 2026-10-21' \
+    -H 'anthropic-beta: experimental-claude-tag-2026-10-21' \
+    -H "x-api-key: $ANTHROPIC_ADMIN_KEY"
+```
+
+## Claude Tag: bundle の取得と target の追加
+
+```bash
+curl https://api.anthropic.com/v1/organizations/claude_tag/bundles \
+    -H 'anthropic-version: 2026-10-21' \
+    -H 'anthropic-beta: experimental-claude-tag-2026-10-21' \
+    -H "x-api-key: $ANTHROPIC_ADMIN_KEY"
+
+curl https://api.anthropic.com/v1/organizations/claude_tag/bundles/$BUNDLE_ID/targets \
+    -H 'Content-Type: application/json' \
+    -H 'anthropic-version: 2026-10-21' \
+    -H 'anthropic-beta: experimental-claude-tag-2026-10-21' \
+    -H "x-api-key: $ANTHROPIC_ADMIN_KEY" \
+    -d '{
+          "slack_channel_id": "slch_01SvpyRQK3nN6eH9uhRA7n1q",
+          "type": "slack_channel"
+        }'
+```
+
+## Claude Tag: bundle の target 削除
+
+> **警告**: Bundle を Slack channel または workspace から外す（再実行は 404）。`$BUNDLE_ID` と `$TARGET_ID` の両方を一覧で確認してから指定する。
+
+```bash
+curl https://api.anthropic.com/v1/organizations/claude_tag/bundles/$BUNDLE_ID/targets/$TARGET_ID \
+    -X DELETE \
+    -H 'anthropic-version: 2026-10-21' \
+    -H 'anthropic-beta: experimental-claude-tag-2026-10-21' \
+    -H "x-api-key: $ANTHROPIC_ADMIN_KEY"
+```
+
+## IP allowlist: 現在のリストの取得
+
+beta ヘッダー `anthropic-beta: admin-ip-allowlist-2026-10-22` が必要。公式例は `org:admin` スコープの access token を `Authorization: Bearer` で送る（Enterprise Admin API key などのキーは `authorization` の代わりに `x-api-key` で送る）。書き込む前に必ず読み、返ってくる `ip_ranges_version` を控える。
+
+```bash
+curl "https://api.anthropic.com/v1/organizations/ip_allowlist" \
+  -H "authorization: Bearer $ANTHROPIC_AUTH_TOKEN" \
+  -H "anthropic-version: 2026-10-21" \
+  -H "anthropic-beta: admin-ip-allowlist-2026-10-22"
+```
+
+## IP allowlist: リストの置き換え
+
+> **警告**: 書き込みはリスト全体を置き換える。リストを広げすぎる（全 IPv4 を許可）ことも、自分のアクセス元を含めず閉め出すことも可能。allowlist が有効な間は、リストに載っているアドレスから送信する。IPv4 と IPv6 は別々の range が必要。直前に取得した `ip_ranges_version` を渡し、使用中の range を入れ替える場合は公式の手順に従う。
+
+```bash
+curl "https://api.anthropic.com/v1/organizations/ip_allowlist" \
+  -H "authorization: Bearer $ANTHROPIC_AUTH_TOKEN" \
+  -H "anthropic-version: 2026-10-21" \
+  -H "anthropic-beta: admin-ip-allowlist-2026-10-22" \
+  -H "content-type: application/json" \
+  -d '{
+    "ip_ranges": ["198.51.100.0/24", "203.0.113.0/24", "2001:db8::/48"],
+    "ip_ranges_version": "09b7842f4c2732d8848f1d4c2fa72b037903aaa8568c48d3db55a3c7bed395a8"
+  }'
+```
+
+## User profiles: 作成と取得
+
+公式の API リファレンス例の認証ヘッダー（`Authorization: Bearer $ANTHROPIC_API_KEY`）のまま。作成した user profile の不透明 ID をエンドユーザーごとのリクエストに付ける。
+
+```bash
+curl https://api.anthropic.com/v1/user_profiles \
+    -H 'Content-Type: application/json' \
+    -H 'anthropic-version: 2026-10-21' \
+    -H "Authorization: Bearer $ANTHROPIC_API_KEY" \
+    -d '{
+          "external_user_details": {
+            "account_status": "active",
+            "country": "US",
+            "entity_type": "business",
+            "onboarded_at": "2024-11-02T08:15:00Z",
+            "reference_id": "user_12345"
+          },
+          "metadata": {},
+          "name": "Example User"
+        }'
+
+curl https://api.anthropic.com/v1/user_profiles/$USER_PROFILE_ID \
+    -H 'anthropic-version: 2026-10-21' \
+    -H "Authorization: Bearer $ANTHROPIC_API_KEY"
+```
+
+## User profiles: 更新
+
+```bash
+curl https://api.anthropic.com/v1/user_profiles/$USER_PROFILE_ID \
+    -H 'Content-Type: application/json' \
+    -H 'anthropic-version: 2026-10-21' \
+    -H "Authorization: Bearer $ANTHROPIC_API_KEY" \
+    -d '{
+          "external_user_details": {
+            "account_status": "suspended"
+          }
+        }'
+```
+
+## User profiles: enrollment URL の作成
+
+```bash
+curl https://api.anthropic.com/v1/user_profiles/$USER_PROFILE_ID/enrollment_url \
+    -X POST \
+    -H 'anthropic-version: 2026-10-21' \
+    -H "Authorization: Bearer $ANTHROPIC_API_KEY"
+```
+
+## User profiles: 削除
+
+> **警告**: 先にそのプロファイル ID の送信を止めること（削除後の挙動は公式の User profiles ガイドの Delete a profile を参照）。`$USER_PROFILE_ID` は取得で確認した対象のみを指定する。
+
+```bash
+curl https://api.anthropic.com/v1/user_profiles/$USER_PROFILE_ID \
+    -X DELETE \
+    -H 'anthropic-version: 2026-10-21' \
+    -H "Authorization: Bearer $ANTHROPIC_API_KEY"
+```
+
+## Analytics: connectors 一覧の取得
+
+```bash
+curl https://api.anthropic.com/v1/organizations/analytics/connectors \
+    -H 'anthropic-version: 2026-10-21' \
+    -H "x-api-key: $ANTHROPIC_ADMIN_KEY"
+```

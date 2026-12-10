@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/api/beta/organization/webhooks/create, https://platform.claude.com/docs/en/api/beta/organization/webhooks/list, https://platform.claude.com/docs/en/api/beta/organization/webhooks/retrieve, https://platform.claude.com/docs/en/api/beta/organization/webhooks/update, https://platform.claude.com/docs/en/api/beta/organization/webhooks/delete, https://platform.claude.com/docs/en/api/beta/organization/webhooks/regenerate_signing_secret, https://platform.claude.com/docs/en/api/beta/webhooks / last verified: 2026-11-14 -->
+<!-- source: https://platform.claude.com/docs/en/api/beta/organization/webhooks/create, https://platform.claude.com/docs/en/api/beta/organization/webhooks/list, https://platform.claude.com/docs/en/api/beta/organization/webhooks/retrieve, https://platform.claude.com/docs/en/api/beta/organization/webhooks/update, https://platform.claude.com/docs/en/api/beta/organization/webhooks/delete, https://platform.claude.com/docs/en/api/beta/organization/webhooks/regenerate_signing_secret, https://platform.claude.com/docs/en/api/beta/webhooks / last verified: 2026-12-10 -->
 
 # Organization Webhook Endpoints Admin API (beta)
 
@@ -63,7 +63,7 @@ Response (200):
 
 | Name | Type | Description |
 |------|------|-------------|
-| enabled_events | array of event type | Event types to deliver. Must list at least one. Values: `user_profile.enforcement_action_opened`, `user_profile.enforcement_action_resolved`, `user_profile.program_status_updated` |
+| enabled_events | array of event type | Event types to deliver. Must list at least one. Values: `external_key.failed`, `external_key.recovered`, `external_storage.failed`, `external_storage.recovered`, `user_profile.enforcement_action_opened`, `user_profile.enforcement_action_resolved`, `user_profile.program_status_updated` |
 | url | string | HTTPS URL deliveries are sent to (minLength 1) |
 | description | optional string | Notes about the endpoint |
 | name | optional string | Short label |
@@ -117,19 +117,21 @@ Event payload (`BetaWebhookEvent`): `type` (`"event"`), `id` (unique event ident
 | deployment run | `deployment_run.failed`, `deployment_run.started`, `deployment_run.succeeded` |
 | environment | `environment.archived`, `environment.created`, `environment.deleted`, `environment.updated` |
 | memory store | `memory_store.archived`, `memory_store.created`, `memory_store.deleted` |
+| external key | `external_key.failed`, `external_key.recovered` |
+| external storage | `external_storage.failed`, `external_storage.recovered` |
 | session | `session.archived`, `session.budget_reached`, `session.created`, `session.deleted`, `session.idled`, `session.outcome_evaluation_ended`, `session.pending`, `session.requires_action`, `session.running`, `session.status_idled`, `session.status_rescheduled`, `session.status_run_started`, `session.status_terminated`, `session.thread_created`, `session.thread_idled`, `session.thread_terminated`, `session.updated` |
 | user profile | `user_profile.enforcement_action_opened`, `user_profile.enforcement_action_resolved`, `user_profile.program_status_updated` |
 | vault | `vault.archived`, `vault.created`, `vault.deleted` |
 | vault credential | `vault_credential.archived`, `vault_credential.created`, `vault_credential.deleted`, `vault_credential.refresh_failed` |
 
-`user_profile.*` data objects: `type`, `id` (user profile ID), `organization_id`; the two enforcement types also carry `enforcement_action_id` (`enac_...`).
+`external_key.*` data objects carry `id` (`ekey_...`) and `organization_id`; `external_storage.*` carry `id` (`estrg_...`, the External Storage whose bucket failed Anthropic's daily check or passes it again) and `organization_id`. `user_profile.*` data objects: `type`, `id` (user profile ID), `organization_id`; the two enforcement types also carry `enforcement_action_id` (`enac_...`).
 
 ## Notes
 
 - Adapted from the official docs: the create example `url` is an HTTPS example URL instead of the official `"x"`, which fails the HTTPS URL requirement.
 - Beta; every request must include `anthropic-beta: webhooks-2026-10-07`. A request without it returns `404`, exactly as if the API did not exist. Anthropic turns organization webhook endpoints on per organization; until then requests also return `404`. Not available to organizations with HIPAA readiness enabled.
-- The `enabled_events` enum on these endpoints lists three values (including `user_profile.program_status_updated`), while the organization-webhooks guide describes two event types (`user_profile.enforcement_action_opened` / `user_profile.enforcement_action_resolved`) and says other types are rejected with `400`. The two official pages differ; the guide's two are the documented accepted types.
-- The full `data.type` list above comes from the shared webhook event domain types page, which also covers workspace-level events such as sessions, vaults, and agents; only the `user_profile.*` types are documented for organization endpoints.
+- The `enabled_events` enum on these endpoints lists seven values. The organization-webhooks guide (https://platform.claude.com/docs/en/manage-claude/organization-webhooks, retrieved 2026-12-10) documents user profile events (`user_profile.enforcement_action_opened` / `user_profile.enforcement_action_resolved`), encryption key events (`external_key.failed` when the KMS keeps refusing a customer-managed key, `external_key.recovered` when it works again; either can be missed, and `failed` can arrive twice), and customer-owned storage events (`external_storage.failed` when a bucket fails the daily check, `external_storage.recovered`); it refers to the API reference for other types such as `user_profile.program_status_updated`.
+- The full `data.type` list above comes from the shared webhook event domain types page, which also covers workspace-level events such as sessions, vaults, and agents; only the `user_profile.*`, `external_key.*`, and `external_storage.*` types are documented for organization endpoints.
 - The signing secret is returned only on create and regenerate; after regenerate, deliveries are signed with the new secret from then on.
 - Source: https://platform.claude.com/docs/en/api/beta/organization/webhooks/create (and sibling list / retrieve / update / delete / regenerate_signing_secret pages), https://platform.claude.com/docs/en/api/beta/webhooks (retrieved 2026-11-14)
 

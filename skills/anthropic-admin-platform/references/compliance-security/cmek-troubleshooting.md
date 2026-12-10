@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/manage-claude/cmek-troubleshooting / last verified: 2026-11-14 -->
+<!-- source: https://platform.claude.com/docs/en/manage-claude/cmek-troubleshooting / last verified: 2026-12-10 -->
 
 # Troubleshoot CMEK
 
@@ -42,7 +42,9 @@ Attaching fails on Claude Platform on AWS (no Verify step, so a key problem show
 | Cause | Fix |
 | --- | --- |
 | Key policy mismatch | Print the key policy with `get-key-policy` and compare it with the policy on the setup page |
-| Condition mismatch | Any `EncryptionContext` or `aws:SourceArn` condition must include this workspace |
+| The key policy leaves out the workspace | If the key policy lists workspaces, add this workspace to each list; otherwise check that the `aws:SourceArn` condition matches this workspace's ARN, and don't remove that condition |
+| The key policy has an `aws:SourceAccount` condition | Remove it from both service principal statements and keep `aws:SourceArn`; Anthropic's calls send only the source ARN |
+| Key selected while creating a workspace | A key policy that lists workspaces can't list one that doesn't exist yet; create the workspace without the key, then add it to the key policy |
 | Key state or location | The key must be enabled, single-Region, and in the same AWS account and region as the workspace |
 | Missing permissions | The signed-in principal needs `kms:DescribeKey`, `kms:Encrypt` and `kms:Decrypt` on the key |
 
@@ -81,7 +83,7 @@ Refusals when attaching or adding a key:
 
 - Google Cloud check of the grant: `gcloud kms keys get-iam-policy <your-key-name> --project=<your-project-id> --location=<region> --keyring=<your-keyring-name>`.
 - Expected CloudTrail errors: on Claude Platform and Claude Enterprise each check (verify, attach, view on claude.ai) adds four expected access-denied errors. To filter, match all three values: `requestParameters.encryptionContext.associatedData` = `Y21lay12YWxpZGF0aW9u`, `userIdentity.accountId` = `915198916910`, `resources.ARN` = `arn:aws:kms:<REGION>:<AWS_ACCOUNT_ID>:key/<KEY_ID>`. The first value alone isn't enough because any caller can set it.
-- Source: https://platform.claude.com/docs/en/manage-claude/cmek-troubleshooting (retrieved 2026-11-14)
+- Source: https://platform.claude.com/docs/en/manage-claude/cmek-troubleshooting (retrieved 2026-12-10)
 
 ## Related
 

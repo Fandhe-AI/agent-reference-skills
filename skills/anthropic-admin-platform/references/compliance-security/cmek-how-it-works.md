@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/manage-claude/cmek-how-it-works / last verified: 2026-11-14 -->
+<!-- source: https://platform.claude.com/docs/en/manage-claude/cmek-how-it-works / last verified: 2026-12-10 -->
 
 # How CMEK works
 
@@ -29,7 +29,7 @@ Snippet taken from https://platform.claude.com/docs/en/manage-claude/cmek-aws-km
 
 | Aspect | Claude Platform / Claude Platform on AWS | Claude Enterprise |
 | --- | --- | --- |
-| What one key protects | a workspace (one key can serve several) | the whole organization (only one key) |
+| What one key protects | a workspace (one key can serve several; also on Claude Models on Google Cloud (Anthropic managed)) | the whole organization (only one key) |
 | Key location | Claude Platform: AWS KMS, Google Cloud KMS or Azure Key Vault (provider may charge). Claude Platform on AWS: an AWS KMS key in the AWS account that hosts your organization, in the same region as the workspace (see cmek-claude-platform-on-aws.md) | AWS KMS, Google Cloud KMS or Azure Key Vault |
 | Encryption operations (Claude Platform and Claude Enterprise) | processed in US regions; key can be outside the US at some latency cost | same |
 
@@ -41,7 +41,7 @@ Snippet taken from https://platform.claude.com/docs/en/manage-claude/cmek-aws-km
 - Effect: the key protects only data written after it takes effect; existing data (chats, files, sessions) stays under Anthropic's key and isn't re-encrypted. On Claude Platform and Claude Platform on AWS a key attached before a workspace's first request takes effect with that request; in a workspace in use it can take up to a day, and data written meanwhile stays under Anthropic's key, hence a new workspace is recommended.
 - Visibility: your cloud's audit log can record every operation Anthropic performs with your key (where logging must be turned on, the setup page lists it as a prerequisite); in AWS CloudTrail some entries are expected errors. Changes to your CMEK configuration appear in the Compliance API Activity Feed; key operations don't.
 - Each wrap or unwrap is a round trip to your KMS and can add a little latency. For cryptographic standards such as FIPS, see the CMEK whitepaper in the Trust Center (https://trust.anthropic.com/resources).
-- Source: https://platform.claude.com/docs/en/manage-claude/cmek-how-it-works (retrieved 2026-11-14)
+- Source: https://platform.claude.com/docs/en/manage-claude/cmek-how-it-works (retrieved 2026-12-10)
 - Source (snippet): https://platform.claude.com/docs/en/manage-claude/cmek-aws-kms (retrieved 2026-11-14)
 
 ## Related

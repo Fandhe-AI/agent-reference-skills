@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/manage-claude/opentelemetry/api / last verified: 2026-10-17 -->
+<!-- source: https://platform.claude.com/docs/en/manage-claude/opentelemetry/api / last verified: 2026-12-10 -->
 
 # Set up OpenTelemetry with the Claude API
 
@@ -6,12 +6,15 @@ Add a destination in the Claude Console (or via the Admin API) so the API sends 
 
 ## Signature / Usage
 
-Create a destination with the Admin API (beta header `telemetry-destinations-2026-08-11`):
+Create a destination with the Admin API (beta header `telemetry-destinations-2026-08-11`). From 2026-12-09 an API key from the Claude Console, including an Admin API key, can only view and test destinations; create, change, disable, and delete need an admin sign-in or a service account `org:admin` token:
 
 ```bash
+# Sign in once as an admin, which opens a browser.
+ant auth login --profile admin --admin
+
 curl --fail-with-body -sS "https://api.anthropic.com/v1/organizations/telemetry_destinations" \
-  -H "x-api-key: $ANTHROPIC_API_KEY" \
-  -H "anthropic-version: 2023-06-01" \
+  -H "authorization: Bearer $(ant auth print-credentials --profile admin --access-token)" \
+  -H "anthropic-version: 2026-10-21" \
   -H "anthropic-beta: telemetry-destinations-2026-08-11" \
   -H "content-type: application/json" \
   -d '{
@@ -75,11 +78,13 @@ Delivery errors:
 
 ## Notes
 
+- Admin API key limitation (2026-12-09): to add, change, disable, or delete a destination, use the Console, sign in to the `ant` CLI as an admin, or use a service account's `org:admin` token, and leave `ANTHROPIC_API_KEY` unset (the SDK and CLI would send it instead of the sign-in or token). Console API keys still list, retrieve, and test.
 - Requires the admin role in the Console organization to add or change destinations (developer role can view). On Claude Platform on AWS, requests go to `https://aws-external-anthropic.{region}.api.aws` signed with AWS credentials, and the IAM policy decides who manages destinations.
 - Requires an OTLP/HTTP endpoint accepting protobuf at an HTTPS URL on port 443 (an OpenTelemetry Collector listens on 4318 by default; front it with HTTPS on 443 or a proxy).
 - After delivery the data is held by the chosen service, outside Anthropic, under that service's retention and access controls.
+- Source: https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#admin-api-and-cli (retrieved 2026-12-10)
 - Test a destination with **Test** in **More actions**; confirm the `anthropic.test` span arrives. Filter on `service.name` = `claude-platform` to find API spans.
-- Delivery rules: at least once (deduplicate by trace ID + span ID); best effort (lost spans are not resent); first request of each delivery is gzip-compressed (`Content-Encoding: gzip`) and resent uncompressed on `400` / `415`; retried a limited number of times on timeout, connection / TLS / DNS failure, or `408` / `429` / `5xx`; TLS handshake and response headers each within 5 seconds, 10 seconds total per delivery; `User-Agent: Claude-Platform`.
+- Delivery rules: at least once (deduplicate by trace ID + span ID); best effort (lost spans are not resent); first request of each delivery is gzip-compressed (`Content-Encoding: gzip`) and resent right away uncompressed on `400` / `406` / `415` / `422` (later requests to that destination are then usually sent uncompressed for about a day); retried a limited number of times on timeout, connection / TLS / DNS failure, or `408` / `429` / `5xx`; TLS handshake and response headers each within 5 seconds, 10 seconds total per delivery; `User-Agent: Claude-Platform`.
 - The API disables a destination when the endpoint sends a `3xx` redirect, the hostname resolves to a non-public IP, or all deliveries fail for 24 hours. Fix the cause, then **Enable** from **More actions** with the **Workspace** filter on **All**. If you change the host of the OTLP endpoint URL, re-enter header values and align or clear the traces endpoint URL.
 - Spans go to every enabled destination covering the workspace where the request or session runs.
 - The API reads trace context from the W3C `traceparent` header; if its sampled flag is off, the API emits no spans for that request. With the SDK, call it inside your own span; with other clients, inject `traceparent` into request headers.

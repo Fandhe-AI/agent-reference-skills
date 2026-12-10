@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/manage-claude/wif-providers/kubernetes / last verified: 2026-08-07 -->
+<!-- source: https://platform.claude.com/docs/en/manage-claude/wif-providers/kubernetes / last verified: 2026-12-10 -->
 
 # Use WIF with Kubernetes
 
@@ -48,6 +48,9 @@ spec:
 - Many self-managed clusters use an internal-only issuer URL (e.g. `https://kubernetes.default.svc.cluster.local`); use `inline` JWKS mode with the `keys` array from `kubectl get --raw /openid/v1/jwks` (not the `{"keys": [...]}` wrapper). With `inline` keys you must manually update the issuer on cluster key rotation.
 - For managed Kubernetes with a public/native issuer, see the provider-specific paths: AWS EKS, Google GKE, Azure AKS.
 - Scoping warning: `subject_prefix` of `system:serviceaccount:*` matches every service account in the cluster; without an `audience` matcher the rule also matches default-audience tokens every pod already has. Pin `<namespace>:<name>` with no trailing `*` and always set `audience`.
+- When the federation rule covers all workspaces or more than one, the token exchange must carry `workspace_id` (`ANTHROPIC_WORKSPACE_ID`; for the `ant` CLI, set `ANTHROPIC_PROFILE` to a federation profile that sets `workspace_id`)
+- The projected-token mechanism is native to every Kubernetes distribution, and the cluster API server is the OIDC issuer. On managed services see the AWS (EKS), Google Cloud (GKE) and Azure (AKS) guides for the provider-managed issuer URL; if the cluster runs SPIRE, the SPIRE OIDC Discovery Provider is the issuer instead
+- Source: https://platform.claude.com/docs/en/manage-claude/wif-providers/kubernetes (retrieved 2026-12-10)
 
 ## Related
 

@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/api/beta/organization/plugins / last verified: 2026-10-17 -->
+<!-- source: https://platform.claude.com/docs/en/api/beta/organization/plugins / last verified: 2026-12-10 -->
 
 # Plugins Admin API (Beta)
 
@@ -129,6 +129,8 @@ Delete returns `{ type: "plugin_deleted", id }`.
 - Download Archive: each download of a Plugin from a member's personal marketplace by a read key records a `claude_plugin_archive_accessed` event on the Compliance API activity feed (organization-owned downloads are not recorded). Name saved files from the IDs in the path, since the attachment filename is not unique.
 - Installation settings and shares are mutually exclusive: installation-setting paths return 404 for a member-owned Plugin, and the shares path returns 404 for an organization-owned one. Shares are read-only here.
 - Writing the `organization` target stops the Plugin inheriting its marketplace's default even when the value equals it; removing it returns the Plugin to that default and leaves group settings in place. Send a Plugin's installation-setting writes (set / remove) one at a time: concurrent writes can get 503 with `x-should-retry: true` and are safe to repeat after a second or two. Removing a setting that is not held returns 404.
+- Other errors (`error.details.error_code`, HTTP 400): `cmek_key_disabled` (the workspace's customer-managed key is disabled or revoked; re-enable and retry), `cmek_key_network_blocked` (the KMS network controls blocked the request; the key may be healthy), `unsupported_charset` (the `Content-Type` charset must be UTF-8, ISO-8859-1 or US-ASCII, or absent), `scan_failed` (the version did not pass its content scan); 409 `skill_name_taken` (a skill has the name of an organization skill this API does not list; `skill_name` is that name); 403 `sandbox_egress_restricted`.
+- Source: https://platform.claude.com/docs/en/api/beta/organization/plugins (and sibling pages; retrieved 2026-12-10)
 
 ## Related
 

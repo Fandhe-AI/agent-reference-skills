@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/api/beta/organization/rbac_groups, https://platform.claude.com/docs/en/api/beta/organization/rbac_groups/create, https://platform.claude.com/docs/en/api/beta/organization/rbac_groups/list, https://platform.claude.com/docs/en/api/beta/organization/rbac_groups/retrieve, https://platform.claude.com/docs/en/api/beta/organization/rbac_groups/update, https://platform.claude.com/docs/en/api/beta/organization/rbac_groups/delete, https://platform.claude.com/docs/en/api/beta/organization/rbac_groups/members/add, https://platform.claude.com/docs/en/api/beta/organization/rbac_groups/members/list, https://platform.claude.com/docs/en/api/beta/organization/rbac_groups/members/remove / last verified: 2026-10-16 -->
+<!-- source: https://platform.claude.com/docs/en/api/beta/organization/rbac_groups, https://platform.claude.com/docs/en/api/beta/organization/rbac_groups/create, https://platform.claude.com/docs/en/api/beta/organization/rbac_groups/list, https://platform.claude.com/docs/en/api/beta/organization/rbac_groups/retrieve, https://platform.claude.com/docs/en/api/beta/organization/rbac_groups/update, https://platform.claude.com/docs/en/api/beta/organization/rbac_groups/delete, https://platform.claude.com/docs/en/api/beta/organization/rbac_groups/members/add, https://platform.claude.com/docs/en/api/beta/organization/rbac_groups/members/list, https://platform.claude.com/docs/en/api/beta/organization/rbac_groups/members/remove / last verified: 2026-12-10 -->
 
 # RBAC Groups Admin API
 
@@ -81,6 +81,8 @@ curl https://api.anthropic.com/v1/organizations/rbac_groups \
 
 - Requires the `ce-user-management-2026-07-13` beta header; available only to Claude Enterprise organizations.
 - Groups with `source_type: "scim"` (IdP-provisioned) cannot be renamed, deleted, or have membership modified via this API.
+- Errors (`error.details.error_code`): `rbac_group_grants_owner_access` (400; a role on an RBAC Group in the request grants owner access, so this API does not add or remove members, send invites for it, or delete the group; use the organization's admin settings in Claude) and `rbac_group_owner_access_unconfirmed` (400; the owner-access check could not finish and nothing changed; retrying will not help); `sandbox_egress_restricted` (403; the request came from a Claude sandbox with restricted network access, send it from outside or from a sandbox with unrestricted network access).
+- Source: https://platform.claude.com/docs/en/api/beta/organization/rbac/groups (and sibling pages) (retrieved 2026-12-10)
 
 ## Related
 

@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/api/beta/organization/spend_limits, https://platform.claude.com/docs/en/api/beta/organization/spend_limits/list, https://platform.claude.com/docs/en/api/beta/organization/spend_limits/set, https://platform.claude.com/docs/en/api/beta/organization/spend_limits/delete, https://platform.claude.com/docs/en/api/beta/organization/spend_limits/retrieve, https://platform.claude.com/docs/en/api/beta/organization/spend_limits/effective/list, https://platform.claude.com/docs/en/api/beta/organization/spend_limits/increase_requests/approve, https://platform.claude.com/docs/en/api/beta/organization/spend_limits/increase_requests/deny, https://platform.claude.com/docs/en/api/beta/organization/spend_limits/increase_requests/list, https://platform.claude.com/docs/en/api/beta/organization/spend_limits/increase_requests/retrieve / last verified: 2026-10-16 -->
+<!-- source: https://platform.claude.com/docs/en/api/beta/organization/spend_limits, https://platform.claude.com/docs/en/api/beta/organization/spend_limits/list, https://platform.claude.com/docs/en/api/beta/organization/spend_limits/set, https://platform.claude.com/docs/en/api/beta/organization/spend_limits/delete, https://platform.claude.com/docs/en/api/beta/organization/spend_limits/retrieve, https://platform.claude.com/docs/en/api/beta/organization/spend_limits/effective/list, https://platform.claude.com/docs/en/api/beta/organization/spend_limits/increase_requests/approve, https://platform.claude.com/docs/en/api/beta/organization/spend_limits/increase_requests/deny, https://platform.claude.com/docs/en/api/beta/organization/spend_limits/increase_requests/list, https://platform.claude.com/docs/en/api/beta/organization/spend_limits/increase_requests/retrieve / last verified: 2026-12-10 -->
 
 # Spend Limits Admin API
 
@@ -8,7 +8,7 @@ List and set spend limits (per-user overrides for Claude Enterprise; organizatio
 
 | Method | Path | Description |
 |--------|------|-------------|
-| GET | `/v1/organizations/spend_limits` | List Spend Limits (beta header `spend-limit-reads-2026-09-26` required; Claude Enterprise only) |
+| GET | `/v1/organizations/spend_limits` | List Spend Limits (beta header `spend-limit-reads-2026-09-26` required; Claude Enterprise, and Claude Console in early access preview) |
 | POST | `/v1/organizations/spend_limits` | Set Spend Limit (upsert) |
 | GET | `/v1/organizations/spend_limits/{spend_limit_id}` | Get Spend Limit |
 | DELETE | `/v1/organizations/spend_limits/{spend_limit_id}` | Delete Spend Limit |
@@ -34,7 +34,8 @@ curl https://api.anthropic.com/v1/organizations/spend_limits \
 |------|------|-------------|
 | limit | optional number | Default `20`, range `1`-`1000` |
 | page | optional string | Opaque cursor from `next_page` |
-| scope_type | optional array (max 100) of `"organization"` \| `"organization_service"` \| `"rbac_group"` \| `"seat_tier"` \| `"user"` \| `"workspace"` | Return only limits with these scope types; omit for all |
+| scope_type | optional array (max 100) of `"organization"` \| `"organization_service"` \| `"rbac_group"` \| `"seat_tier"` \| `"usage_tier"` \| `"user"` \| `"workspace"` | Return only limits with these scope types; omit for all; a scope type that does not apply to the organization returns 400 |
+| workspace_id | optional string | Only limits whose `scope.workspace_id` is this workspace (`wrkspc_...`); Claude Console organizations only, others get 400 |
 
 Returns `{ data: SpendLimit[], next_page }`; results are ordered by scope type `organization`, `seat_tier`, `rbac_group`, `organization_service`, `user` (fixed order within a type, not creation order).
 
@@ -120,8 +121,9 @@ SpendLimitIncreaseRequest object:
 ## Notes
 
 - Requires an Admin API key (`sk-ant-admin...`) — Claude Enterprise seat-tier / group / org defaults are set via claude.ai instead.
-- List Spend Limits is supported for Claude Enterprise organizations only (not Claude Console) and requires `anthropic-beta: spend-limit-reads-2026-09-26`.
-- Delete only removes per-user override rows; seat-tier/group/org-level rows cannot be deleted via this endpoint (falls back to inherited limit).
+- List Spend Limits requires `anthropic-beta: spend-limit-reads-2026-09-26`. For a Claude Console organization it is an early access preview (contact your Anthropic account team) and lists limits newest first, including the read-only `usage_tier` limit; Claude Enterprise limits are grouped by scope type in the order above. Source inconsistency: the Spend Limits API guide still says the API is Claude Enterprise only.
+- Delete: for Claude Enterprise it only removes per-user override rows (seat-tier/group/org-level rows cannot be deleted; falls back to inherited limit). A Claude Console organization can delete its `organization` and `workspace` limits (early access preview) but not its `usage_tier` limit.
+- Source: https://platform.claude.com/docs/en/api/beta/organization/spend_limits/list and /delete (retrieved 2026-12-10)
 - Deny is idempotent when already `denied`; denying an already-`approved` request returns 400.
 - Anthropic emails the requester on approve/deny unless `suppress_notification` is set.
 

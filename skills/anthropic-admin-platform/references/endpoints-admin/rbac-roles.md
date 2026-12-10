@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/api/beta/organization/rbac_roles, https://platform.claude.com/docs/en/api/beta/organization/rbac_roles/list, https://platform.claude.com/docs/en/api/beta/organization/rbac_roles/retrieve, https://platform.claude.com/docs/en/api/beta/organization/rbac_roles/permissions/list / last verified: 2026-10-16 -->
+<!-- source: https://platform.claude.com/docs/en/api/beta/organization/rbac_roles, https://platform.claude.com/docs/en/api/beta/organization/rbac_roles/list, https://platform.claude.com/docs/en/api/beta/organization/rbac_roles/retrieve, https://platform.claude.com/docs/en/api/beta/organization/rbac_roles/permissions/list / last verified: 2026-12-10 -->
 
 # RBAC Roles Admin API
 
@@ -58,6 +58,8 @@ curl https://api.anthropic.com/v1/organizations/rbac_roles \
 - The role `name` field is deprecated and always equals `display_name`; read the role name from `display_name`.
 - A blanket `capability_access_all` / `capability_access_all_ga` action row grants every covered product-feature entitlement; consumers must expand it rather than treat it as a single entitlement, or under-report effective access. Neither blanket mode grants model-access entitlements.
 - `tool_name` and `scope` values containing characters outside `[a-zA-Z0-9_-]` are server-encoded into a stable `{prefix}_{32-hex}` form; the original value is not recoverable from it.
+- Errors (`error.details.error_code`): `organization_type_not_supported` (400; each endpoint's description says which organization types it supports), `parent_organization_required` (400; the endpoint serves only organizations that belong to a parent organization), `rbac_role_not_found` (404).
+- Source: https://platform.claude.com/docs/en/api/beta/organization/rbac/roles (and sibling pages) (retrieved 2026-12-10)
 
 ## Related
 

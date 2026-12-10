@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/api/compliance/apps/sessions / last verified: 2026-10-17 -->
+<!-- source: https://platform.claude.com/docs/en/api/compliance/apps/sessions / last verified: 2026-12-10 -->
 
 # Apps Sessions Compliance API
 
@@ -45,7 +45,10 @@ curl https://api.anthropic.com/v1/compliance/apps/sessions/local \
 |------|----------|------|-------------|
 | `created_at.gt/gte/lt/lte` | local list | string (RFC 3339, UTC offset required) | Filter on the session's first inference call |
 | `updated_at.gte` | local list | string (RFC 3339, UTC offset required) | Sessions whose last inference call is at or after this time; combines with `created_at` filters, does not change ordering or pagination. For polling sessions active since a previous pass |
-| `created_at.gt/gte/lt/lte` | remote list | string (RFC 3339) | Filter by creation time. There is no `updated_at` filter |
+| `created_at.gt/gte/lt/lte` | remote list | string (RFC 3339) | Filter by creation time |
+| `order_by` | remote list | `"created_at"` \| `"updated_at"` | Default `created_at` (newest first). `updated_at` lists the least recently active first; it requires `updated_at.gte` or `updated_at.gt` on every page (within the last 30 days on the first) and allows no other filter except `organization_ids[]` |
+| `updated_at.gt/gte` | remote list | string (RFC 3339) | Sessions with transcript activity after (or at or after) this time, or shortly before it; requires `order_by=updated_at` |
+| `project_ids[]` | remote list | array<string>, max 10 | Sessions of these projects; only IDs of projects whose `is_coordinated` is true (any other project ID is 400; also 400 when the projects hold more than 5,000 sessions). Requires exactly one organization; cannot be combined with `user_ids[]` |
 | `organization_ids[]` | remote list | array<string>, max 500 | Narrow to child organizations; omit to span every readable organization |
 | `user_ids[]` | remote list | array<string>, max 10 | Sessions owned by specific users; agent-owned sessions are excluded when set |
 | `limit` | lists | number | Default 100, max 500 |
@@ -93,8 +96,9 @@ Messages response also carries `next_page` and `session` (the session object; `u
 | `agent_id` | string \| null | Owning automated agent; at most one of `user` / `agent_id` is set |
 | `started_by_user` | object \| null | Human initiator of an agent-owned session (e.g. Slack mention, scheduled trigger) |
 | `status` | string | `active`, `paused`, `archived`, `failed`, plus transient `pending` (listed, but messages returns 404 for it); treat unknown as unknown state |
-| `product_surface` | string \| null | Currently `cowork_remote` (Cowork on claude.ai web or mobile) |
-| `claude_project_id` | string \| null | Bound project ID |
+| `product_surface` | string \| null | `cowork_remote` (Cowork on claude.ai web or mobile), `claude_tag` (Claude Tag sessions started in Slack), `claude_projects` (sessions of a project whose `is_coordinated` is true); more values will appear, treat unrecognized as an unclassified surface |
+| `scheduled_task_id` | string \| null | ID of the scheduled task whose run started the session, prefixed `trig_`; the task may no longer exist; null when none is recorded |
+| `claude_project_id` | string \| null | ID of the project the session is bound to, as the projects endpoints return it |
 | `created_at` / `updated_at` | string | RFC 3339, UTC |
 
 ### Remote message object
@@ -115,8 +119,13 @@ Messages response also carries `next_page` and `session` (the session object; `u
 - Local messages on a very large session: some pages are too large and return 400 (retrying does not help). If `order=desc` was used, re-read oldest-first from the first page (omit `order` and `page`). If an oldest-first page still returns 400, contact Anthropic support with the `request-id` response header.
 - Never included in local transcripts: extended-thinking content, the request `system` field (a presence-only marker is emitted), and `tools[]` definitions. Project-level instructions such as CLAUDE.md appear as a user-role context block.
 - Remote transcripts exclude thinking blocks and images. On the remote messages endpoint `session.user.email_address`, `session.started_by_user`, and `session.claude_project_id` are always null; read them from the list endpoint.
+- Remote list polling: a session can join the list some time after its `created_at`, behind sessions already returned, so start each `created_at.gte` window well before the previous poll began and deduplicate by `id`; an overlap does not cover every such session, so omit the time filters to list those too.
+- Remote list returns 403 with `error.details.error_code` `organization_compliance_restricted` when an organization the request covers (or the key's own organization) has compliance settings that do not allow its remote sessions to be listed; the same 403 applies to the remote messages endpoint, and a retry does not help until those settings change. The error does not say which organization it is.
+- Notes for the assistant that Claude's apps add to a user's message are withheld on remote messages: such a `text` block is returned empty with `added_as_context: true`; other added text is returned in full.
 - Remote messages return 404 for `pending`, deleted, or out-of-scope sessions; a malformed session ID returns 400.
 - Session transcripts here are distinct from Claude Code analytics and Managed Agents sessions covered by other anthropic-* skills; this page is the Compliance API view only.
+
+- Source: https://platform.claude.com/docs/en/api/compliance/apps/sessions (retrieved 2026-12-10)
 
 ## Related
 

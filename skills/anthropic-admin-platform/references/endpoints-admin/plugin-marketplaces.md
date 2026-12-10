@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/api/beta/organization/plugin_marketplaces / last verified: 2026-10-17 -->
+<!-- source: https://platform.claude.com/docs/en/api/beta/organization/plugin_marketplaces / last verified: 2026-12-10 -->
 
 # Plugin Marketplaces Admin API (Beta)
 
@@ -102,6 +102,8 @@ curl "https://api.anthropic.com/v1/organizations/plugin_marketplaces/${MARKETPLA
 - A member's personal marketplace cannot be updated here (403).
 - Validation endpoints return a report with `valid: false` for a missing, private, or unreadable source rather than refusing. Plugin sources outside the marketplace are fetched anonymously from GitHub (a private one is reported as not found); sources on any other host are not fetched, and the report notes they will be checked at actual synchronization. Nothing is recorded on the Compliance API activity feed.
 - A `default_installation_preference` value this API does not yet name is returned as stored.
+- Errors (`error.details.error_code`): `unsupported_charset` (400; the `Content-Type` charset must be UTF-8, ISO-8859-1 or US-ASCII, or absent), `sandbox_egress_restricted` (403).
+- Source: https://platform.claude.com/docs/en/api/beta/organization/plugin_marketplaces (and sibling pages) (retrieved 2026-12-10)
 
 ## Related
 

@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/manage-claude/access-transparency-log / last verified: 2026-10-17 -->
+<!-- source: https://platform.claude.com/docs/en/manage-claude/access-transparency-log / last verified: 2026-12-10 -->
 
 # Verify Access Transparency events with the transparency log (beta)
 
@@ -9,8 +9,8 @@ Cryptographically verify that no Access Transparency event (`anthropic_access`, 
 ```bash
 curl --fail-with-body -sS \
   "https://api.anthropic.com/v1/compliance/transparency_log/checkpoint" \
-  --header "x-api-key: $ANTHROPIC_COMPLIANCE_ACCESS_KEY" \
-  --header "anthropic-version: 2023-06-01"
+  -H "x-api-key: $ANTHROPIC_COMPLIANCE_ACCESS_KEY" \
+  -H "anthropic-version: 2026-10-21"
 ```
 
 Run the open-source verifier (Go 1.26+) on your own infrastructure, at least daily:
@@ -88,13 +88,14 @@ Published key fingerprints (as of the source page):
 - Each event on the Activity Feed carries `transparency_log_leaf_index` (absent, not `null`, when no leaf). It is a pointer, not a proof; verify inclusion. Index-less events occur only while not enrolled or for events recorded before the log was created.
 - Events enter the log before the feed serves them, so an entry can briefly precede its event on the feed (not a discrepancy). Events appear within two business days of the access. An inclusion proof 404 shortly after an event is served is transient; retry. Unavailable a day later is the anomaly to escalate.
 - It proves committed fields are unchanged and the log is append-only. It does not prove every access was recorded or that a record is accurate; fields outside the leaf (e.g. `workspace_uuid`) are not covered. Beta; not designed or certified to satisfy any security, privacy, or regulatory requirement.
-- A leaf is the schema-version byte `0x01` plus RFC 8785 canonical JSON of 11 fields: `id`, `type`, `created_at`, `accessed_at`, `organization_id`, `organization_uuid`, `workspace_id`, `accessor_department`, `reason_code`, `actor` (`type`, `email_address`), `resource_details` (`type`, `id`, `parent`). Omitted documented fields enter as `null`; `actor.email_address` and `resource_details.parent` are always `null` under `0x01`. Leaf hash is `SHA-256(0x00 || entry)`; interior nodes are `SHA-256(0x01 || left || right)`. The page includes a test vector for your canonicalization code.
+- A leaf is a schema-version byte plus RFC 8785 canonical JSON of that version's fields. Version `0x01` has 11 required fields and no optional field; version `0x02` has the same 11 plus the optional `user_profile_id` (`uprof_...`, the user profile the accessed or preserved data was created under), which enters the leaf only when the served event has it as a string. Once your log starts writing a version it writes every new leaf under it; leaves never change, so one log can hold several versions. `axt-verify` `v0.2.0` and later rebuild `0x02` (every release rebuilds `0x01`); a release that does not rebuild a version reports its leaves as verification failures (exit `1`), so install the newest release as soon as it is published and keep the same `--org` / `--state`. Do not give an earlier release a state file a newer release saved (copy it first). The `0x01` fields: `id`, `type`, `created_at`, `accessed_at`, `organization_id`, `organization_uuid`, `workspace_id`, `accessor_department`, `reason_code`, `actor` (`type`, `email_address`), `resource_details` (`type`, `id`, `parent`). Omitted documented fields enter as `null`; `actor.email_address` and `resource_details.parent` are always `null` under `0x01`. Leaf hash is `SHA-256(0x00 || entry)`; interior nodes are `SHA-256(0x01 || left || right)`. The page includes a test vector for your canonicalization code.
 - Checkpoint signature: the first four bytes of the decoded signature are the `key_hash`; the rest is an ASN.1 DER ECDSA P-256 signature over the SHA-256 of the note body (everything before the blank line). Ignore unknown extra lines and signature lines for other origins or unknown key hashes. Never cache a checkpoint.
 - Key rotation is announced in the fingerprints table at least 30 days before the switch date. A key not listed in that table is not legitimate whatever `GET /keys` returns. Each `axt-verify` release carries exactly one key; upgrade on the switch date (old release after the switch, or new release before it, exits `1`).
 - Verification run order: fetch and fingerprint-filter keys; establish latest checkpoint (first run via `/checkpoint`, later runs via `/consistency` from the saved size); check the origin line byte for byte; verify signature; prove append-only (smaller size fails, equal size needs equal root, larger needs RFC 9162 consistency proof); prove each event's inclusion; re-check previously seen events; save the checkpoint and verified event records.
 - Caching: responses are `private` with `Vary: x-api-key`; no shared cache. Full tiles and full entry bundles are `private, max-age=604800, immutable`; everything else is `private, no-store`.
 - Entry bundles contain event plaintext, so the whole surface needs the Activity Feed scope; any key that can read your Activity Feed can read your whole log. The proof endpoints are conveniences; all proofs are computable from tiles.
 - `axt-verify run` re-reads events starting seven days (`--overlap`) before the newest event previously read; `axt-verify checkpoint` does checkpoint and append-only steps only; `axt-verify events FILE` verifies exported events without touching the feed or state; `--save FILE`, `--from FILE`, `--from-trusted` support your own checkpoint archive. With a parent-organization key, run one copy per child organization (own `--org` and `--state`).
+- Source: https://platform.claude.com/docs/en/manage-claude/access-transparency-log (retrieved 2026-12-10)
 
 ## Related
 

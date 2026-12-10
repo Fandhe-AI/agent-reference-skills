@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/api/organization/service_accounts, https://platform.claude.com/docs/en/api/organization/service_accounts/list, https://platform.claude.com/docs/en/api/organization/service_accounts/retrieve, https://platform.claude.com/docs/en/api/organization/service_accounts/create, https://platform.claude.com/docs/en/api/organization/service_accounts/update, https://platform.claude.com/docs/en/api/organization/service_accounts/archive, https://platform.claude.com/docs/en/api/organization/service_accounts/workspaces/add, https://platform.claude.com/docs/en/api/organization/service_accounts/workspaces/list, https://platform.claude.com/docs/en/api/organization/service_accounts/workspaces/remove / last verified: 2026-10-16 -->
+<!-- source: https://platform.claude.com/docs/en/api/organization/service_accounts, https://platform.claude.com/docs/en/api/organization/service_accounts/list, https://platform.claude.com/docs/en/api/organization/service_accounts/retrieve, https://platform.claude.com/docs/en/api/organization/service_accounts/create, https://platform.claude.com/docs/en/api/organization/service_accounts/update, https://platform.claude.com/docs/en/api/organization/service_accounts/archive, https://platform.claude.com/docs/en/api/organization/service_accounts/workspaces/add, https://platform.claude.com/docs/en/api/organization/service_accounts/workspaces/list, https://platform.claude.com/docs/en/api/organization/service_accounts/workspaces/remove / last verified: 2026-12-10 -->
 
 # Service Accounts Admin API
 
@@ -77,6 +77,8 @@ Mirrors `workspaces.md`'s `POST/GET/DELETE /workspaces/{workspace_id}/service_ac
 - Requires an OAuth bearer (user or WIF-minted service account token) or Console session for all write operations; Admin API keys are not accepted.
 - Archive is idempotent but rejected (400) if any live federation rule still targets the account.
 - With `limit=1` on List Workspaces, the response may return 2 entries (implicit + one explicit) so a pagination cursor can be derived; archived service accounts return an empty list.
+- Errors (`error.details.error_code`): `api_key_requester_unconfirmed` (403; the API could not confirm the request came from your organization and refused an API-key change, so it is safe to resend the same request; if it persists, contact Anthropic support with the `request_id`) (when archiving, the service account is archived but some of its API keys may not be); `sandbox_egress_restricted` (403; the request came from a Claude sandbox with restricted network access, send it from outside or from a sandbox with unrestricted network access).
+- Source: https://platform.claude.com/docs/en/api/organization/service_accounts/archive (and sibling pages) (retrieved 2026-12-10)
 
 ## Related
 

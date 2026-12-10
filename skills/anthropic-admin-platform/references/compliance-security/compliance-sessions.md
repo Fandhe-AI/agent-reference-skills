@@ -1,8 +1,8 @@
-<!-- source: https://platform.claude.com/docs/en/manage-claude/compliance-sessions / last verified: 2026-10-17 -->
+<!-- source: https://platform.claude.com/docs/en/manage-claude/compliance-sessions / last verified: 2026-12-10 -->
 
 # Retrieve session transcripts
 
-List the sessions users run in Claude apps and agents (Cowork, Claude Code, Claude Science, Claude for Microsoft 365, Claude in Chrome, Google Docs/Sheets/Slides add-ins) and retrieve their transcripts through the Compliance API. Claude Enterprise organizations only. Required scope: `read:compliance_user_data` on the Compliance Access Key (same key as the chat/file/project endpoints); Admin API keys (`sk-ant-admin01-...`) get 403.
+List the sessions users run in Claude apps and agents (Cowork, Claude Code, Claude Science, Claude for Microsoft 365, Claude in Chrome, Google Docs/Sheets/Slides add-ins, Claude Tag, new projects experience) and retrieve their transcripts through the Compliance API. Claude Enterprise organizations only. Required scope: `read:compliance_user_data` on the Compliance Access Key (same key as the chat/file/project endpoints); Admin API keys (`sk-ant-admin01-...`) get 403.
 
 ## Signature / Usage
 
@@ -11,7 +11,7 @@ List the sessions users run in Claude apps and agents (Cowork, Claude Code, Clau
 curl --fail-with-body -sS -G \
   "https://api.anthropic.com/v1/compliance/apps/sessions/local" \
   --header "x-api-key: $ANTHROPIC_COMPLIANCE_ACCESS_KEY" \
-  --header "anthropic-version: 2023-06-01" \
+  --header "anthropic-version: 2026-10-21" \
   --data-urlencode "created_at.gte=2026-07-01T00:00:00Z" \
   --data-urlencode "limit=100"
 
@@ -19,7 +19,7 @@ curl --fail-with-body -sS -G \
 curl --fail-with-body -sS \
   "https://api.anthropic.com/v1/compliance/apps/sessions/local/$session_id/messages" \
   --header "x-api-key: $ANTHROPIC_COMPLIANCE_ACCESS_KEY" \
-  --header "anthropic-version: 2023-06-01"
+  --header "anthropic-version: 2026-10-21"
 ```
 
 ## Options / Props
@@ -45,13 +45,17 @@ Product to endpoint family:
 | Claude in Chrome | local | `claude_in_chrome` |
 | Claude add-ins for Google Docs / Sheets / Slides | local | `office_agents/google_docs`, `office_agents/google_sheets`, `office_agents/google_slides` |
 | Cowork started on claude.ai web or mobile (cloud) | remote | `cowork_remote` |
+| Claude Tag sessions started in Slack (Anthropic-managed or self-hosted runner pool) | remote | `claude_tag` |
+| Sessions in the new projects experience (a project's conversation and threads) | remote | `claude_projects` |
 
 Query parameters:
 
 | Name | Applies to | Description |
 | --- | --- | --- |
 | `created_at.gte` / `.gt` / `.lt` / `.lte` | local list, remote list | RFC 3339 timestamp (local requires a UTC offset); upper bound must be after the lower bound |
-| `updated_at.gte` | local list only | Sessions whose last inference call is at or after the time; remote has no `updated_at` filter |
+| `updated_at.gte` | local list | Sessions whose last inference call is at or after the time |
+| `order_by=updated_at` with `updated_at.gte` / `.gt` | remote list | Sessions with activity since a time, least recently active first; first-page bound within the last 30 days; only `organization_ids[]` may be combined; no upper bounds |
+| `project_ids[]` | remote list | 1-10 IDs of new-experience (`chan_`) projects only; exactly one `organization_ids[]` value; not combinable with `user_ids[]`; projects together up to 5,000 sessions |
 | `organization_ids[]` | remote list | Up to 500 values; omit for every readable organization |
 | `user_ids[]` | remote list | 1-10 user IDs; excludes agent-owned sessions |
 | `limit` | lists | Default 100, max 500 |
@@ -79,6 +83,26 @@ Query parameters:
 - Claude Science calls connectors from code in a `repl` tool call, so match on the `input` code (use `tool_use_input_max_bytes=-1`), unlike Cowork / Claude Code which use `mcp__<server>__<tool>` names.
 - Remote sessions: owned by a user or an agent (`agent_id` prefix `cagt_`, `started_by_user` identifies the human for agent-owned runs); `status` is `pending`, `active`, `paused`, `archived`, or `failed`; messages endpoint returns 404 for `pending` sessions. On the remote messages envelope, `user.email_address`, `started_by_user`, and `claude_project_id` are always `null`. To retrieve a unified-experience chat, use the chat endpoints instead.
 - Alternative to pull-based retrieval: OpenTelemetry logging (Cowork, Claude Code), which is push-based, includes host/device metadata and token usage but you run the collector.
+
+### Remote sessions: Claude Tag, new projects experience, polling (2026-12)
+
+- Coverage is stable for Cowork (local and remote), Claude Code, and Claude for Microsoft 365; it is in beta for every other product, including Claude Tag and the new projects experience. The remote endpoints return Cowork, Claude Tag, and new-experience project sessions only; Claude Code cloud sessions are returned only when they belong to a new-experience project.
+- A new-experience project's conversation and threads run as remote sessions (`product_surface` `claude_projects`, `claude_project_id` = the `chan_` project ID, `user` = project owner, `agent_id` `null`). A thread on a user's machine can also appear as a local session with no linking field. Sessions that started before November 12, 2026 are not returned; without the filter, sessions from before coverage began for your organization are omitted.
+- `claude_project_id` prefix is `claude_proj_` or, in the new projects experience, `chan_`.
+- Polling with `order_by=updated_at`: start `updated_at.gte` about 2 hours before the last completed run started (not from the latest `updated_at` received, which can trail activity by an hour or more), follow `next_page` to `null` with unchanged parameters, deduplicate sessions and messages on `id`, refetch transcripts even if `updated_at` is unchanged, and list the default order from time to time (late or missing activity times are missed silently; status changes and deletions do not advance `updated_at`). After a break over 30 days, list in the default order once.
+
+```bash
+curl --fail-with-body -sS -G \
+  "https://api.anthropic.com/v1/compliance/apps/sessions/remote" \
+  -H "x-api-key: $ANTHROPIC_COMPLIANCE_ACCESS_KEY" \
+  -H "anthropic-version: 2026-10-21" \
+  --data-urlencode "order_by=updated_at" \
+  --data-urlencode "updated_at.gte=2026-12-03T08:00:00Z"
+```
+
+- Claude Tag transcripts: other Claude sessions' messages and other bots' Slack posts can arrive as `user` messages with a `delivery` object; not every `user` message is from a person. Retention is unlimited by default but they are deleted when the channel is removed from Claude Tag or deleted in Slack, or the Slack workspace or Enterprise Grid is disconnected, or the Slack app is uninstalled; export first. Deleting a new-experience project deletes its sessions. Sessions Claude starts from a chat are deleted with the chat.
+- Scheduled tasks: no endpoint lists, retrieves, or deletes them; the Activity Feed does not record creating, editing, or deleting one; deleting a task deletes the sessions its runs started. Claude Code cloud scheduled task runs are not returned (except within new-experience projects).
+- Source: https://platform.claude.com/docs/en/manage-claude/compliance-sessions (retrieved 2026-12-10)
 
 ## Related
 

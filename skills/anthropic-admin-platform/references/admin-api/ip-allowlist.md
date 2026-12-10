@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/manage-claude/ip-allowlist / last verified: 2026-11-14 -->
+<!-- source: https://platform.claude.com/docs/en/manage-claude/ip-allowlist / last verified: 2026-12-10 -->
 
 # IP allowlisting (beta)
 
@@ -20,7 +20,7 @@ Rejected API requests return a 403 `permission_error` with the message:
 Your IP address isn't in this organization's allowed range.
 ```
 
-Setup steps (settings UI, no API):
+Setup steps (settings UI; to read or replace the list programmatically see ip-allowlist-api.md):
 
 1. Turn on the **IP allowlist** toggle (nothing changes until you save). Claude Platform: the Security page in the Claude Console. Claude Enterprise: claude.ai > Organization settings > Organization and access.
 2. Click **Add entry** (Claude Console) or **Add IP range** (claude.ai), enter one or more addresses or ranges separated by commas, press Enter, then **Save** and confirm.
@@ -67,9 +67,12 @@ Setup steps (settings UI, no API):
 - Selecting the way-back checkbox means an attacker who compromises an admin's or owner's session could update the allowlist remotely. The Compliance API Activity Feed records allowlist changes if you set up the Compliance API.
 - Limitations (Claude Platform): covers requests to Claude Managed Agents endpoints, not the agents themselves, and not networking in the Managed Agents runtime; does not apply to Claude in Amazon Bedrock, Claude Platform on AWS, Claude Models on Google Cloud, or Claude in Microsoft Foundry.
 - Limitations (Claude Enterprise): Claude Design, Claude in Slack, and Claude Academy are not covered. A task Claude is working on when a user is blocked can continue for up to 24 hours; the user cannot open or control that chat from outside the list.
-- Source: https://platform.claude.com/docs/en/manage-claude/ip-allowlist (retrieved 2026-11-14)
+- Limitations (Claude Enterprise, scheduled tasks): a blocked user's cloud scheduled tasks (Cowork, the unified Claude experience, Claude Code cloud scheduled tasks) keep starting runs on schedule or on GitHub events with no time limit, and the user cannot open or change them from outside the list. To stop new runs for one user, remove the user or take away custom roles that grant the scheduled tasks permission; for every member, an owner turns off **Scheduled tasks** under **Remote sessions** in claude.ai > Organization settings > Capabilities. Scheduled tasks that belong to Claude in Slack can keep running.
+- In a Claude Enterprise organization an Enterprise Admin API key does not expire. For Claude Science, see the Identity and access section of the Claude Science admin controls.
+- Source: https://platform.claude.com/docs/en/manage-claude/ip-allowlist (retrieved 2026-12-10)
 
 ## Related
 
 - [admin-api-keys.md](./admin-api-keys.md)
 - [admin-api.md](./admin-api.md)
+- [ip-allowlist-api.md](./ip-allowlist-api.md)

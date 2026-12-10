@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api / last verified: 2026-11-14 -->
+<!-- source: https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api / last verified: 2026-12-10 -->
 
 # Usage and Cost Analytics API
 
@@ -230,7 +230,20 @@ Neither counts toward the five-dimension limit, and `limit` doesn't apply to the
 - Per-user Claude Code cost: call the cost endpoint with `products[]=claude_code&group_by[]=actor`. Console organizations can also use the Claude Code Analytics API.
 - Integrations should set a User-Agent header such as `User-Agent: YourApp/1.0.0 (https://yourapp.com)`.
 - The migration sections' before / after SDK snippets are omitted here; see the source page.
-- Source: https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api (retrieved 2026-11-14)
+- Parent organization: with a `read:analytics` key created at the parent organization level (see https://platform.claude.com/docs/en/manage-claude/admin-api-keys#create-a-key-for-a-parent-organization), both endpoints report across the child organizations; rows sum across them by default. `group_by[]=organization_id` gives each child its own rows and `organization_ids[]` limits the report to the listed child IDs (an ID that is not a child matches nothing). `organization_id` and `organization_ids[]` return an error for any caller except a parent organization's key. Example (rows carry `row.group.organization_id`):
+
+```bash
+curl --globoff "https://api.anthropic.com/v1/organizations/analytics/cost?\
+starting_at=2026-10-01T00:00:00Z&\
+ending_at=2026-11-01T00:00:00Z&\
+group_by[]=organization_id&\
+limit=100" \
+  -H "anthropic-version: 2026-10-21" \
+  -H "anthropic-beta: analytics-usage-cost-2026-08-24" \
+  -H "x-api-key: $ANTHROPIC_API_KEY"
+```
+
+- Source: https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api (retrieved 2026-12-10)
 
 ## Related
 

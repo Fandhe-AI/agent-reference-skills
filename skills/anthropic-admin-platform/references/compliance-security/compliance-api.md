@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/manage-claude/compliance-api / last verified: 2026-10-16 -->
+<!-- source: https://platform.claude.com/docs/en/manage-claude/compliance-api / last verified: 2026-12-10 -->
 
 # Compliance API
 
@@ -9,7 +9,8 @@ Programmatic access to your organization's Claude activity, chats, files, projec
 ```bash
 curl --fail-with-body -sS \
   "https://api.anthropic.com/v1/compliance/activities?limit=1" \
-  --header "x-api-key: $ANTHROPIC_COMPLIANCE_ACCESS_KEY"
+  --header "x-api-key: $ANTHROPIC_COMPLIANCE_ACCESS_KEY" \
+  --header "anthropic-version: 2026-10-21"
 ```
 
 Every endpoint lives under `/v1/compliance/*` on `https://api.anthropic.com` and authenticates through the `x-api-key` header. Two key types unlock the Compliance API: a **Compliance Access Key** (created in claude.ai) reaches every endpoint, and an **Admin API key** (created in Claude Console) reaches the Activity Feed only.
@@ -18,6 +19,11 @@ A Claude Enterprise tenant has one parent organization with linked organizations
 
 ## Notes
 
+- Source: https://platform.claude.com/docs/en/manage-claude/compliance-api (retrieved 2026-12-10)
+- Send the `anthropic-version` header on every request (for example `2026-10-21`; see API versions). An empty or unavailable value returns 400 `invalid_request_error` on every endpoint; if the header is omitted, some endpoints return 400 and the others process the request as version `2023-06-01`.
+- An Admin API key created while the Safety Cases API is available to the organization also reaches that API; a Compliance Access Key reaches every endpoint except parts of the Safety Cases API.
+- Claude Models on Google Cloud (Anthropic managed) and Claude Platform on AWS organizations do not create these keys; they read the Activity Feed with the platform's base URL and credentials.
+- Remote sessions also include Claude Tag sessions started in Slack (cloud or self-hosted runner pool) and sessions in the new projects experience (see `compliance-content-data.md`).
 - All `/v1/compliance/*` endpoints share a rate limit of 600 requests per minute per parent organization; local session endpoints count only against that shared limit, and remote session endpoints carry a second request budget on top.
 - The Compliance API differs from the claude.ai audit-log CSV export (narrower, capped lookback, no content access) and from the Analytics API (aggregated usage/cost vs. per-event records).
 - Inference hooks act inline (pre-inference, can deny in real time); the Compliance API retrieves records after the fact with richer data.
