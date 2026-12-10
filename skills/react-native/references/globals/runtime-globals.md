@@ -32,7 +32,7 @@ It is inlined during compilation and gets completely stripped out with the `if` 
 - `navigator` and `alert`: the official pages are marked work in progress and refer to the MDN documentation (`https://developer.mozilla.org/en-US/docs/Web/API/Window/navigator`, `https://developer.mozilla.org/en-US/docs/Web/API/Window/alert`).
 - `self` and `window` link to the MDN pages `https://developer.mozilla.org/en-US/docs/Web/API/Window/self` and `https://developer.mozilla.org/en-US/docs/Web/API/Window/window`; `global`, `self` and `window` all point to `https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/globalThis`.
 - `global` is documented at `https://nodejs.org/api/globals.html#global`.
-- `self` is not listed in the sidebar of the 0.88 docs, but the page exists at `https://reactnative.dev/docs/0.89/global-self`.
+- `self` is not listed in the sidebar of the docs (as of 0.88; not re-checked against the 0.89 sidebar), but the page exists at `https://reactnative.dev/docs/0.89/global-self`.
 - The `__DEV__` page title is "✨ __DEV__" in the source.
 - 0.89: `structuredClone` and `DOMException` are available as globals, as on the web (`structuredClone<T>(value: T): T` in react-native 0.89.0 `src/types/globals.d.ts`). `structuredClone` keeps `Date`, `Map`, `Set`, `RegExp` and circular references and handles `ArrayBuffer`, `DataView`, typed arrays, boxed `BigInt` values and `Error` subclasses; it does not support transferring values. React Native also polyfills `Array.prototype.toSorted` and `Array.prototype.toReversed` when the runtime lacks them. These are not in the 0.89 docs globals pages ([0.89 release blog](https://reactnative.dev/blog/2026/12/09/react-native-0.89)).
 

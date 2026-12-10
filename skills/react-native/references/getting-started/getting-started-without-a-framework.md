@@ -79,6 +79,7 @@ If everything is set up correctly, you should see your new app running in your A
 
 ## Notes
 
+- 0.89: new apps created with the Community CLI use Swift Package Manager by default on macOS: `init` runs `react-native spm add --deintegrate` and does not run `pod install`; pass `--skip-spm` to stay on CocoaPods. The CocoaPods step above applies to CocoaPods projects ([0.89 release blog](https://reactnative.dev/blog/2026/12/09/react-native-0.89)).
 - Prerequisite: first set up your environment (`set-up-your-environment`).
 - The `init` step is not necessary if you are integrating React Native into an existing application, if you have installed Expo (https://docs.expo.dev/bare/installing-expo-modules/) in your project, or if you are adding Android support to an existing React Native project (see `integration-with-existing-apps`). A third-party CLI such as Ignite CLI (https://github.com/infinitered/ignite) can also be used.
 - Metro is similar to web bundlers such as Vite and webpack, but is designed end-to-end for React Native. For instance, Metro uses Babel (https://babel.dev/) to transform syntax such as JSX into executable JavaScript.

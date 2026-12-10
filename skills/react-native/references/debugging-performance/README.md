@@ -12,6 +12,6 @@
 | Other Debugging Features | Additional debugging features plus legacy methods: Performance Monitor overlay and Safari Developer Tools (direct JSC debugging). | [other-debugging-features.md](./other-debugging-features.md) |
 | Performance Overview | Frame-rate fundamentals (JS thread vs UI thread) and common sources of performance problems with suggested fixes. | [performance.md](./performance.md) |
 | Profiling | Analyzing app performance: Android UI profiling with System Tracing in Android Studio Profiler, reading traces, and resolving JS and native UI issues. | [profiling.md](./profiling.md) |
-| React Native DevTools | The built-in debugger for React Native, based on the Chrome DevTools frontend, with Console, Sources, Network, Performance, Memory, React Components and React Profiler panels. | [react-native-devtools.md](./react-native-devtools.md) |
+| React Native DevTools | The built-in debugger for React Native, based on the Chrome DevTools frontend, with Console, Sources, Network, Performance, Memory, React Components, React Profiler and React Suspense panels. | [react-native-devtools.md](./react-native-devtools.md) |
 | Systrace | `Systrace` marks JavaScript events with a tag and integer value so they can be identified in an Android profiling trace. | [systrace.md](./systrace.md) |
 | Testing | Guide to static analysis, unit / integration / component / end-to-end testing for React Native apps (Jest, React Native Testing Library, Detox, Appium, Maestro). | [testing-overview.md](./testing-overview.md) |
