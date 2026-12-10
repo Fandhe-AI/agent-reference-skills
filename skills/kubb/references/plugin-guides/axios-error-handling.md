@@ -50,6 +50,8 @@ class ResponseError extends Error {
 
 `isResponseError<Responses>(error)` は、catch したエラーを 1 つの operation の `ResponseError` に絞り込む。続けて `status` を調べると `data` がその status に宣言されたボディに絞られる。`4xx` のような range キーは個別エントリーを持たない status をカバーし、`default` は残りをカバーする。型引数は実行時に検査されないので `try` は 1 つの operation に絞る:
 
+Adapted (not in the official docs): `GetPetByIdResponses` is only generated with `pluginTs({ operations: 'export' })`; the `@kubb/plugin-ts` 6 default `'inline'` does not emit it.
+
 ```typescript
 import { isResponseError } from './gen/.kubb/client'
 import type { GetPetByIdResponses } from './gen/types/GetPetById'

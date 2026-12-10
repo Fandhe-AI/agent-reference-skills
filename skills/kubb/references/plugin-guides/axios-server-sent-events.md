@@ -189,7 +189,7 @@ OpenAPI 3.0 / 3.1 では、これらの media type の `schema` が 1 行を記�
 {"level": "warn", "message": "slow"}
 ```
 
-呼び出しは宣言された media type を `Accept` に載せる。行末は CRLF / CR / LF のいずれでもよく、空行はスキップされ、改行なしの最終行も数えられる。JSON として不正な行はループから `SyntaxError` を投げる。
+呼び出しは宣言された media type を `Accept` に載せる。行末は CRLF / CR / LF のいずれでもよく、空行はスキップされ、改行なしの最終行も数えられる。JSON として不正な行はループから `ValidationError` を投げる（6.6.0 より前は `SyntaxError`）。
 
 各 item は event ラッパーなしの `LogEntry`:
 
@@ -219,7 +219,7 @@ for await (const entry of await streamLogs()) {
 
 ### Validate events
 
-plugin オプションの `validator: 'zod'` では、typed events なら event 全体、payload なら `data` に validator が走る。失敗した event は `onValidationError` を呼ぶ。`{ value }` を返せば続行し、返さなければループが `ParseError` を投げる:
+plugin オプションの `validator: 'zod'` では、typed events なら event 全体、payload なら `data` に validator が走る。失敗した event は `onValidationError` を呼ぶ。`{ value }` を返せば続行し、返さなければループが `ValidationError`（旧 `ParseError`）を投げる:
 
 ```typescript
 const { stream } = await streamChat({
@@ -437,9 +437,9 @@ import type { ServerSentEvent } from './gen/.kubb/client'
 - Migration (5.x → 6.0): `toEventStream(call, { shape })` is replaced by `client.stream({ ...config, eventShape })`, and `EventStreamResult` / `EventStreamCall` are gone in favor of `StreamResult` named with the responses record and the event type, such as `StreamResult<StreamPetsResponses, true, ServerSentEvent<PetEvent>>` (a stream typed with `TypedEvent<…>` stays the same); `ServerSentEvent`, `TypedEvent`, and `StreamResult` moved from `.kubb/sse.ts` to `.kubb/client.ts` (6.0.0 CHANGELOG and migrate-to-v6)
 - Migration (5.x → 6.0): an operation whose only success content type is JSON Lines now returns a `StreamResult` with one parsed item per line (it used to return the whole body as one string); a stream response that declares headers returns `StreamResultWithHeaders`, or `UnwrappedStreamResultWithHeaders` with `returnType: 'data'`; a stream call sends `Accept: text/event-stream` (or the JSON Lines media type); an aborted call or stream rejects with the signal's reason (migrate-to-v6)
 - Migration (5.12 → 5.13): a successful stream call with a body that is not a stream, such as a JSON body, throws a `TypeError` with the body as its `cause`, and an event the server ends without a blank line is dropped, as browser `EventSource` does, so end every event with a blank line (migrate-to-v6, "From 5.12 or earlier")
-- Migration (6.0.1 → 6.8.4): 公式ガイドは構成を組み替え（How Kubb detects a stream / Stop, abort, and resume / Handle errors / JSON or an event stream / Stream with the client）、再開例は失敗した再接続を再試行して最後の失敗を再 throw し、検証 / render エラー後に event を飛ばさない形になった（6.7 系）。`retry` オプションで切断した `text/event-stream` を `Last-Event-ID` 付きで再オープンできる（6.3.0）。2xx でボディが stream でない場合は `cause` にボディを持つ `TypeError`、`maxEventSize` を超える event は `RangeError`、不正な JSON line は `SyntaxError`、schema に合わない item は `ValidationError`（`onValidationError` が `{ value }` を返せば除く）。ループ内のエラーは `client.interceptors.error` をスキップするが、失敗した `retry` 再オープンがエラー status か stream でないボディを得た場合は除く
+- Migration (6.0.1 → 6.8.4): 公式ガイドは構成を組み替え（How Kubb detects a stream / Stop, abort, and resume / Handle errors / JSON or an event stream / Stream with the client）、再開例は失敗した再接続を再試行して最後の失敗を再 throw し、検証 / render エラー後に event を飛ばさない形になった（6.7 系）。`retry` オプションで切断した `text/event-stream` を `Last-Event-ID` 付きで再オープンできる（6.3.0）。2xx でボディが stream でない場合は `cause` にボディを持つ `TypeError`、`maxEventSize` を超える event は `RangeError`、不正な JSON line は `ValidationError`（6.6.0 で `SyntaxError` から変更）、schema に合わない item は `ValidationError`（`onValidationError` が `{ value }` を返せば除く）。ループ内のエラーは `client.interceptors.error` をスキップするが、失敗した `retry` 再オープンがエラー status か stream でないボディを得た場合は除く
 - Source: https://kubb.dev/extensions/kubb-labs/plugin-axios/guides/server-sent-events （`@kubb/plugin-axios@6.8.4`、`kubb-labs/plugins` タグ `@kubb/plugin-axios@6.8.4`（commit `6ad1803`）の `packages/plugin-axios/docs/guides/server-sent-events.md`、取得日 2026-12-10）
-- The official reconnect example assigns `lastEventId = result.lastEventId || lastEventId` while the same page says an empty `id:` field clears the last event ID; the example is kept verbatim, so assign `result.lastEventId` directly if you need an empty `id:` to reset the resume position (upstream inconsistency)
+- Resolved in 6.8.4: the reconnect example now assigns `lastEventId = result.lastEventId` directly, so an empty `id:` field resets the resume position as described above
 
 ## Related
 

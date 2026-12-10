@@ -59,7 +59,7 @@ export type Pet = {
 | `include` | `Array<Include>` | None | 対象を絞り込むフィルタリング |
 | `exclude` | `Array<Exclude>` | `[]` | 対象を除外するフィルタリング |
 | `override` | `Array<Override>` | `[]` | パターン単位のオプション上書き |
-| `resolver` | `ResolverPatch<ResolverTs>` | `resolverTs` | 生成名・ファイルパスのカスタマイズ（旧 `transformers.name`）。1 つの patch または patch の配列（左から右へ `resolverTs` に merge）。省略したメンバーは既定のまま。メンバーは下記「Resolver members」 |
+| `resolver` | `ResolverInput<ResolverTs>` | `resolverTs` | 生成名・ファイルパスのカスタマイズ（旧 `transformers.name`）。1 つの patch または patch の配列（左から右へ `resolverTs` に merge）。省略したメンバーは既定のまま。メンバーは下記「Resolver members」 |
 | `macros` | `Array<Macro>` | `[]` | 出力前の AST ノード書き換え |
 | `printer` | `{ nodes?: PrinterTsNodes }` | None | スキーマ種別ごとのハンドラー差し替え。各ハンドラーは TypeScript の型を文字列で返す（コンパイラーノードを返すハンドラーは deprecated） |
 

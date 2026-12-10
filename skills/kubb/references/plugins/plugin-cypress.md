@@ -53,7 +53,7 @@ getPetById({ path: { petId: 1 } }).then((pet) => {
 | `include` | `Array<Include>` | None | 対象を絞り込む |
 | `exclude` | `Array<Exclude>` | `[]` | 対象を除外する |
 | `override` | `Array<Override>` | `[]` | パターン単位のオプション上書き |
-| `resolver` | `ResolverPatch<ResolverCypress>` | `resolverCypress` | 生成名・ファイルパスのカスタマイズ。独自の名前空間は持たず共通の `name` / `file` / `imports` のみ |
+| `resolver` | `ResolverInput<ResolverCypress>` | `resolverCypress` | 生成名・ファイルパスのカスタマイズ。独自の名前空間は持たず共通の `name` / `file` / `imports` のみ |
 | `macros` | `Array<Macro>` | `[]` | 出力前の AST ノード書き換え |
 
 ## Notes

@@ -12,7 +12,7 @@ OpenAPI 仕様を Redoc で文書化する単一 HTML ページを生成する�
 npm install --save-dev @kubb/plugin-redoc
 ```
 
-他のプラグイン・パッケージは不要。仕様は既定の OpenAPI アダプター `adapterOas` 経由で読まれ、他のアダプターでは失敗する。
+他のプラグイン・パッケージは不要。仕様は既定の OpenAPI アダプター `adapterOas` 経由で読まれ、OpenAPI 3 / Swagger 2 の文書を返す他のアダプターからも読める（5.2.19 以降。それ以前は `adapterOas` のみ）。
 
 ### 設定例
 

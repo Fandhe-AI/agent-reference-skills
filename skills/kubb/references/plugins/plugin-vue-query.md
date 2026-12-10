@@ -51,7 +51,7 @@ export default defineConfig({
 | `include` | `Array<Include>` | None | 対象を絞り込む |
 | `exclude` | `Array<Exclude>` | `[]` | 対象を除外する |
 | `override` | `Array<Override>` | `[]` | パターン単位のオプション上書き |
-| `resolver` | `ResolverPatch<ResolverVueQuery>` | `resolverVueQuery` | 生成名・ファイルパスのカスタマイズ（旧 `transformers.name`） |
+| `resolver` | `ResolverInput<ResolverVueQuery>` | `resolverVueQuery` | 生成名・ファイルパスのカスタマイズ（旧 `transformers.name`） |
 | `macros` | `Array<Macro>` | `[]` | 出力前の AST ノード書き換え |
 
 ## Notes

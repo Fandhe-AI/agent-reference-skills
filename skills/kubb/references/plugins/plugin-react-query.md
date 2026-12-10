@@ -53,7 +53,7 @@ v5 で構成が大きく変わった。`parser` / `paramsType` / `pathParamsType
 | `include` | `Array<Include>` | None | 対象を絞り込む |
 | `exclude` | `Array<Exclude>` | `[]` | 対象を除外する |
 | `override` | `Array<Override>` | `[]` | パターン単位のオプション上書き |
-| `resolver` | `ResolverPatch<ResolverReactQuery>` | `resolverReactQuery` | 生成名・ファイルパスのカスタマイズ（旧 `transformers.name`） |
+| `resolver` | `ResolverInput<ResolverReactQuery>` | `resolverReactQuery` | 生成名・ファイルパスのカスタマイズ（旧 `transformers.name`） |
 | `macros` | `Array<Macro>` | `[]` | 出力前の AST ノード書き換え |
 
 ### infinite のサブオプション
