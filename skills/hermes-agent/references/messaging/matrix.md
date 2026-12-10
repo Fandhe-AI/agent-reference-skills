@@ -50,15 +50,18 @@ hermes gateway
 ## Notes
 
 - Rooms with 2 or fewer joined members are classified as DMs and bypass `MATRIX_ALLOWED_ROOMS`, `MATRIX_REQUIRE_MENTION` and `MATRIX_FREE_RESPONSE_ROOMS`.
-- If your client reserves `/`, use `!command` (e.g. `!model`, `!stop`); only known commands are normalized.
+- If your client reserves `/`, use `!command` (e.g. `!help`, `!model`, `!stop`; v1.0 docs use `!help` where v0.23 showed `!commands`); only known commands are normalized.
 - Reaction controls: ✅ approve once, ♾️ approve always, ❌ deny, number reactions for `/model`. LaTeX `$...$` / `$$...$$` sent as `data-mx-maths`.
-- E2EE needs `libolm` plus the `matrix` extra (Linux only); crypto store in `~/.hermes/platforms/matrix/store/`. Deleting `crypto.db` leaves stale one-time keys server-side: generate a new access token (fresh device ID), clear the store, set `MATRIX_RECOVERY_KEY`, then `/discardsession` in Element.
+- E2EE needs `libolm` plus the `matrix-e2ee` extra (`hermes pm install --extra matrix-e2ee`; v1.0: the plain `matrix` extra never resolves `python-olm`; `python-olm` ships wheels only for Linux on Python 3.11/3.12, elsewhere it compiles libolm and needs `cmake` and a C++ compiler; with E2EE `optional` / `required` the gateway installs it on connect and `hermes update` adds it); crypto store in `~/.hermes/platforms/matrix/store/`. Deleting `crypto.db` leaves stale one-time keys server-side: generate a new access token (fresh device ID), clear the store, set `MATRIX_RECOVERY_KEY`, then `/discardsession` in Element.
 - On macOS/Windows run the adapter in a Linux container in proxy mode: host enables `API_SERVER_ENABLED=true`, `API_SERVER_KEY`, `API_SERVER_HOST=0.0.0.0` (port 8642); container sets `GATEWAY_PROXY_URL` + `GATEWAY_PROXY_KEY`. v1 limitations: tool progress and approval prompts are not relayed.
 - A host clock ahead of real time causes all events to be dropped as "too old" (5-second startup-grace filter); sync with NTP.
 - `/resume` will not resume a named session from another room unless `/resume --cross-room <session name>`.
 - Outgoing voice is tagged `org.matrix.msc3245.voice`; an audio file attached via `MEDIA:` without `[[audio_as_voice]]` is sent as a plain `m.audio`.
 - Set both user and room allowlists for private deployments; without them anyone reaching the bot in a joined room can trigger an agent turn.
-- Source: https://hermes-agent.nousresearch.com/docs/user-guide/messaging/matrix (pinned to v0.23.1)
+- v1.0 E2EE failure modes: if `mautrix[encryption]` (the `[matrix-e2ee]` extra) cannot be installed or `libolm` is missing, `optional` mode falls back to a plain (unencrypted) client with a warning, and `required` mode refuses to start the Matrix adapter with an error. With `MATRIX_E2EE_MODE=off` (default) nothing is installed and no warning is logged.
+- Processed `m.notice` events count as bot messages: they use the gateway's bot loop guard and never get a pairing reply, and a notice sender still needs `MATRIX_ALLOWED_USERS` (or another human rung). By default, after Hermes answers a notice sender, that sender's next notice gets no reply until someone sends a regular message in the room or the room has gone 10 minutes without a notice; set `gateway.bot_loop_guard.bot_replies_expect_reply: true` for back-and-forth (still capped at `max_hops`, default 4).
+- Messages sent while the gateway is offline (v1.0): startup drops old events by default and logs one WARNING per connect with the count and age range. Opt in to catch-up with `platforms.matrix.extra.catch_up_window_seconds` (seconds, clamped to 0-86400, default `0`; e.g. `3600`). On restart a saved per-agent sync cursor makes the newest 20 old messages per room within the window eligible, up to 100 overall; room, ignore-pattern and mention rules still apply. The first start has no cursor and does not replay history; your account's own messages and rooms you joined or rejoined at or after the bound are excluded. Limited timelines after long downtime are logged, not recovered. The cursor is saved before dispatch, so a crash mid-batch loses rather than duplicates messages. Only the gateway advances the cursor (cron delivery or `hermes send` while it is stopped does not). Catch-up does not fix clock skew.
+- Source: https://hermes-agent.nousresearch.com/docs/user-guide/messaging/matrix (pinned to v1.0.0)
 
 ## Related
 

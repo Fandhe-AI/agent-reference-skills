@@ -3,7 +3,7 @@
 Import an existing OpenClaw (`~/.openclaw`), Claude Code (`~/.claude`), OpenAI Codex CLI (`~/.codex`) or Cursor (`~/.cursor`) setup into Hermes.
 
 ```bash
-# Once per profile: the command comes from the official agent-importers plugin
+# Once per agent (profile): the command comes from the official agent-importers plugin
 hermes plugins install agent-importers
 
 hermes import-agent                    # auto-detect ~/.openclaw, ~/.claude, ~/.codex or ~/.cursor
@@ -27,6 +27,6 @@ hermes import-agent --sync --dry-run
 - Codex CLI: `AGENTS.md` and `memories/*.md` become memory entries; `[mcp_servers.*]` becomes `mcp_servers`; skills go to `~/.hermes/skills/codex-imports/<name>/`.
 - Cursor: `AGENTS.md` and `rules/*.md` / `rules/*.mdc` become memory entries (`.mdc` frontmatter is stripped); `mcp.json` `mcpServers` becomes `mcp_servers`; skills go to `~/.hermes/skills/cursor-imports/<name>/`.
 - API keys and credential files are never imported (OpenClaw's allowlisted keys come over only with `--migrate-secrets`); secret-looking MCP env vars / headers are stripped and listed in the report. Configure providers with `hermes setup` or `~/.hermes/.env`.
-- Existing MCP servers / skills are reported as conflicts and skipped unless `--overwrite`. The sync manifest is `~/.hermes/import-sync.json` (per profile) and covers Claude Code, Codex CLI and Cursor imports.
+- Existing MCP servers / skills are reported as conflicts and skipped unless `--overwrite`. The sync manifest is `~/.hermes/import-sync.json` (per agent) and covers Claude Code, Codex CLI and Cursor imports.
 - Migrate from v0.22: coming from OpenClaw, `hermes claw migrate` still works and is the same as `hermes import-agent openclaw` (see the OpenClaw migration reference).
-- Source: https://hermes-agent.nousresearch.com/docs/user-guide/import-from-other-agents (pinned to v0.23.1)
+- Source: https://hermes-agent.nousresearch.com/docs/user-guide/import-from-other-agents (pinned to v1.0.0, retrieved 2026-12-09)

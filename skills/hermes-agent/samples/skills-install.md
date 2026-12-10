@@ -44,4 +44,5 @@ skills:
 - The agent autonomously creates and updates skills after complex workflows (5+ tool calls) or user corrections via `skill_manage`.
 - Local skills take precedence over external directory versions when names conflict.
 - All hub skills are scanned for exfiltration, injection, and supply-chain threats before installation.
-- Source: https://hermes-agent.nousresearch.com/docs/user-guide/features/skills (pinned to v0.22.2)
+- v1.0.0: skill cards on the Hermes Marketplace have an Install in Hermes button that opens Hermes Desktop with a source-qualified target (`official/...`, `clawhub/...`, or a repository path for bundled skills); the same target works with `hermes skills install <identifier>`. The reload command is `/reload skills` (v0.23: `/reload-skills`). The `skill_manage` write-approval gate does not cover edits to skill files by the generic file tools or the terminal.
+- Source: https://hermes-agent.nousresearch.com/docs/user-guide/features/skills (pinned to v1.0.0, retrieved 2026-12-09)

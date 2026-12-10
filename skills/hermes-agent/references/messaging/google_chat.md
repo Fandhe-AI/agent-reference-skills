@@ -38,10 +38,10 @@ Setup: GCP project, enable Google Chat API and Cloud Pub/Sub API, create a servi
 - Requires a Google Workspace (Gmail-only accounts cannot host Chat apps). There is no "Chat Bot Caller" IAM role; grant only subscription-level Pub/Sub roles, never project-level.
 - The marker is a real posted message edited in place with the response. Limits: 4000 characters per message (auto-split); supported markdown `*bold*`, `_italic_`, `~strike~`, code, no headings or lists; thread replies keep separate sessions.
 - Clarify questions render as Card v2 buttons plus "Other / type answer".
-- Native attachments need per-user OAuth because `media.upload` rejects service accounts: register an OAuth Desktop client once per profile (`python -m plugins.platforms.google_chat.oauth --client-secret /path/to/client_secret.json`), then each user runs `/setup-files`, `/setup-files start`, `/setup-files <PASTED_URL>` (revoke with `/setup-files revoke`). Only the `chat.messages.create` scope is requested; tokens in `~/.hermes/google_chat_user_tokens/<sanitized_email>.json`.
-- Under multi-profile gateways every `GOOGLE_CHAT_*` is read from the routed profile's `.env`; no fallback to Application Default Credentials across profiles.
+- Native attachments need per-user OAuth because `media.upload` rejects service accounts: register an OAuth Desktop client once per agent (`python -m plugins.platforms.google_chat.oauth --client-secret /path/to/client_secret.json`), then each user runs `/setup-files`, `/setup-files start`, `/setup-files <PASTED_URL>` (revoke with `/setup-files revoke`). Only the `chat.messages.create` scope is requested; tokens in `~/.hermes/google_chat_user_tokens/<sanitized_email>.json`.
+- Under multi-agent gateways every `GOOGLE_CHAT_*` is read from the routed agent's `.env`; a secondary agent never inherits the default agent's project, subscription or service account, and the adapter refuses to fall back to Application Default Credentials across agents (it logs an explicit error; put `GOOGLE_CHAT_SERVICE_ACCOUNT_JSON` in that agent's `.env`). The OAuth client secret is agent-scoped: each agent registers its own.
 - Silent bot: check undelivered messages in the subscription, then the topic IAM binding. Default quota is 60 messages per space per minute. Bearer tokens attach only to Google-owned hosts (SSRF protection).
-- Source: https://hermes-agent.nousresearch.com/docs/user-guide/messaging/google_chat (pinned to v0.23.1)
+- Source: https://hermes-agent.nousresearch.com/docs/user-guide/messaging/google_chat (pinned to v1.0.0)
 
 ## Related
 

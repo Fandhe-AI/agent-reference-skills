@@ -1,6 +1,6 @@
 # Install
 
-Hermes Agent のインストールと依存パッケージ（PM 管理）の操作。対象は v0.23.1 の公式ドキュメント（インストーラーの手順そのものは v0.22.2 から変更なし）。
+Hermes Agent のインストールと依存パッケージ（PM 管理）の操作。対象は v1.0.0 の公式ドキュメント（インストーラーの手順そのものは v0.22.2 から変更なし）。
 
 ## クイックインストール（Linux / macOS / WSL2）
 
@@ -110,7 +110,7 @@ pkg update
 pkg install hermes-agent
 ```
 
-> **警告**: 公式ドキュメント（v0.22.2）は「Termux パッケージは現在動作しない」と明記している（修正作業中）。事前に署名付き APT リポジトリの設定（公開鍵の取得とフィンガープリント検証、`hermes-agent.list` の作成）が必要で、手順は公式の Android / Termux ページを参照する。`install.sh` は Termux では使わない。
+> **警告**: 公式ドキュメント（v1.0.0）は「Termux パッケージは現在確実には動作しない」と明記している（修正作業中）。安定版（stable）の Termux リリースはまだ公開されておらず、手順は `canary` チャンネルを使う（`stable` の URL は 404）。事前に署名付き APT リポジトリの設定（公開鍵の取得とフィンガープリント検証、`hermes-agent.list` の作成）が必要で、手順は公式の Android / Termux ページを参照する。`install.sh` は Termux では使わない。
 
 ## アップデート
 
@@ -136,8 +136,10 @@ hermes uninstall
 
 ## 注記
 
+v1.0.0 の変更: Termux の APT は `canary` チャンネル（`hermes-canary` スイート）のみ公開。`hermes update --force`（Linux / macOS）は進行中の作業の待機を省き、各 gateway を即停止して中断したチャット turn・cron ジョブ・バックグラウンド委譲を 1 行ずつ表示する。デスクトップバンドルの動作要件は macOS 13 以降（Apple Silicon）、Windows 11 22H2 以降、Linux AppImage は Ubuntu 22.04 / Debian 12（glibc 2.35 以降、x86_64）または Ubuntu 24.04 / Debian 13（arm64）で、それ以外は `install.sh` / `install.ps1` を使う。Linux AppImage、macOS Squirrel/Zip、Windows `.appinstaller` MSIX は既定でバックグラウンドの事前取得を行い、準備後に **Restart to update** へ切り替わる（無効化は Settings → About の **Prepare updates in the background**）。PM の launch は lease / lock を各世代の外側 `installs/INSTALL_KEY/leases/` と `installs/INSTALL_KEY/locks/` に書く。更新間で PM が参照する `UV_*` のうち保持されるのは index 設定と転送設定（`UV_NATIVE_TLS`・`UV_INSECURE_HOST`・`UV_HTTP_TIMEOUT`・`UV_HTTP_RETRIES`・`UV_CONCURRENT_DOWNLOADS`）のみで、低速回線で更新がタイムアウトするときは `UV_HTTP_TIMEOUT` を上げる前に `UV_CONCURRENT_DOWNLOADS=1` を設定する。
+
 v0.23 の変更: PM のブラウザ用 optional package は `agent-browser` から `chromium` に改称。JavaScript ツールは npm から pnpm に移行（開発者向けコマンドは `pnpm install --frozen-lockfile` など）。`hermes pm doctor --repair`、`hermes pm install --without <EXTRA>` / `--extra <EXTRA>` が追加。インストーラーは新規インストールを最新 stable リリースに置き、main の先頭には `--channel main`（Windows は `-Channel main`）を渡す。Termux の `chromium` はシステムの `pkg install chromium` があれば使われる（無ければブラウザツールは使えない）。
 
-- Source: https://hermes-agent.nousresearch.com/docs/reference/package-management (pinned to v0.23.1)
-- Source: https://hermes-agent.nousresearch.com/docs/getting-started/updating (pinned to v0.23.1)
-- Source: https://hermes-agent.nousresearch.com/docs/getting-started/termux (pinned to v0.23.1)
+- Source: https://hermes-agent.nousresearch.com/docs/reference/package-management (pinned to v1.0.0, retrieved 2026-12-09)
+- Source: https://hermes-agent.nousresearch.com/docs/getting-started/updating (pinned to v1.0.0, retrieved 2026-12-09)
+- Source: https://hermes-agent.nousresearch.com/docs/getting-started/termux (pinned to v1.0.0, retrieved 2026-12-09)

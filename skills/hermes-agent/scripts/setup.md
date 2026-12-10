@@ -118,7 +118,9 @@ hermes import-agent
 
 ## 注記
 
+v1.0.0 の変更: 初回の `hermes setup` は「How do you want to power Hermes?」の 1 問だけを尋ね、残りは推奨既定値で進める。選択肢は Free（アカウント・API キー不要、無料の `nous/welcome` モデル、OS ユーザーごとに 1 回、端末で自分で答えたときのみ・利用可能な場合のみ表示）、Sign in to Nous Portal、Use my own API key or a subscription（`hermes model` のピッカー）、Full Setup、Blank Slate。最初の 3 つは terminal backend・messaging・service の画面を飛ばすので、後から `hermes setup terminal`・`hermes setup gateway`・`hermes tools` で追加する。
+
 v0.23 の変更: 初回 `hermes setup` に他エージェントのインポート提案が加わった。`hermes setup model` 等のセクション指定、`hermes config` / `hermes doctor` / `hermes status` のコマンドは変更なし。
 
-- Source: https://hermes-agent.nousresearch.com/docs/reference/cli-commands (pinned to v0.23.1)
-- Source: https://hermes-agent.nousresearch.com/docs/user-guide/import-from-other-agents (pinned to v0.23.1)
+- Source: https://hermes-agent.nousresearch.com/docs/reference/cli-commands (pinned to v1.0.0, retrieved 2026-12-09)
+- Source: https://hermes-agent.nousresearch.com/docs/user-guide/import-from-other-agents (pinned to v1.0.0, retrieved 2026-12-09)

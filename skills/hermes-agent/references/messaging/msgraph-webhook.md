@@ -1,6 +1,6 @@
 # Microsoft Graph Webhook Listener
 
-The `msgraph_webhook` gateway platform is an inbound event listener for Microsoft Graph change notifications (meeting transcripts, calendar, chat). It is not a chat bot; its primary consumer is the Teams meeting summary pipeline.
+The `msgraph_webhook` gateway platform is an inbound event listener for Microsoft Graph change notifications (meeting transcripts, calendar, chat). It is not a chat bot; its primary consumer is the Teams meeting summary pipeline, shipped as the official `teams-pipeline` catalog plugin (`hermes plugins install teams-pipeline --enable`); the listener itself stays in core and the plugin binds to it.
 
 ## Signature / Usage
 
@@ -47,7 +47,7 @@ Status codes: 202 accepted / deduped, 200 validation handshake (echoes token), 4
 - Needs Microsoft Graph application credentials and a public HTTPS URL (Graph does not call private endpoints); terminate TLS at a reverse proxy since the listener speaks plain HTTP.
 - Binding `0.0.0.0`, `::` or a LAN IP without `allowed_source_cidrs` is refused at startup; review Microsoft's published IP ranges quarterly.
 - Distinct from the `teams` platform (a chat bot users type to).
-- Source: https://hermes-agent.nousresearch.com/docs/user-guide/messaging/msgraph-webhook (pinned to v0.23.1)
+- Source: https://hermes-agent.nousresearch.com/docs/user-guide/messaging/msgraph-webhook (pinned to v1.0.0)
 
 ## Related
 

@@ -1,8 +1,14 @@
 # WeCom (Enterprise WeChat)
 
-Hermes connects to WeCom (企业微信) through the AI Bot WebSocket gateway: real-time bidirectional communication with no public endpoint or webhook. For the inbound-webhook, self-built-app mode see WeCom Callback.
+The WeCom AI Bot gateway platform is no longer part of Hermes core (v1.0.0). It ships as the `wecom` Hermes Labs plugin in NousResearch/hermes-labs-plugins (https://github.com/NousResearch/hermes-labs-plugins/tree/main/wecom), which carries the full setup guide and also serves the WeCom Callback mode. Hermes Labs plugin: built by Nous Research, not supported, and likely not maintained going forward.
 
 ## Signature / Usage
+
+```bash
+hermes plugins install wecom
+```
+
+Plugins are installed per agent: use `hermes -p <profile> plugins install wecom` for another agent. This Hermes Labs plugin is not installed automatically: run the install command before first use and answer yes to the enable prompt (or add `--enable`); run it again to reinstall (for example after `hermes plugins remove`). The rest of this page (variables, config, behaviour) is the pre-plugin core documentation from v0.23.1; the plugin repository now carries the current setup guide. Names stay the same.
 
 ```bash
 # ~/.hermes/.env
@@ -56,7 +62,9 @@ Env: `WECOM_BOT_ID`, `WECOM_SECRET`, `WECOM_ALLOWED_USERS`, `WECOM_HOME_CHANNEL`
 - Inbound AES-256-CBC media is decrypted automatically (needs `cryptography`; `hermes pm repair`).
 - Reply mode (`aibot_respond_msg`) correlates responses to the inbound request; falls back to proactive `aibot_send_msg` when the context has expired.
 - Heartbeat ping every 30 s; reconnect backoff 2, 5, 10, 30, 60 s; dedup window 5 minutes (max 1000 IDs).
-- Source: https://hermes-agent.nousresearch.com/docs/user-guide/messaging/wecom (pinned to v0.23.1)
+- v1.0.0: wecom left Hermes core. Every name stays the same: `WECOM_*` environment variables, the `platforms.wecom` block and the `hermes-wecom` toolset. Plugins are installed per agent; restart the gateway after installing so it serves the platform.
+- Upgrading: an agent whose `config.yaml` predates the move (schema stamp `_config_version` below 55, or recorded use at 55) and that already used the platform gets the plugin installed automatically by `hermes update` or on its first start (honours `security.allow_lazy_installs`; once per agent: a later `hermes plugins remove` stays removed). An agent that sets the platform up after upgrading gets nothing installed: Hermes Labs code is installed only when asked, and the agent and gateway print one line naming `hermes plugins install wecom`. If you ran it with settings only in `.env` before upgrading, run that command once. The dashboard and Desktop Channels pages do not offer Hermes Labs platforms in their add list until the plugin is enabled and loaded.
+- Source: https://hermes-agent.nousresearch.com/docs/user-guide/messaging/wecom (pinned to v1.0.0; page body from v0.23.1 core docs, 2026-12-09)
 
 ## Related
 

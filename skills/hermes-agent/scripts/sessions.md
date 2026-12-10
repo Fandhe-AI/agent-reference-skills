@@ -103,7 +103,9 @@ hermes profile alias <name> --name <alias-name>
 
 ## 注記
 
+v1.0.0 の変更: 引数なしの `hermes sessions` は端末では `browse` と同じピッカー（矢印キー + Enter で `hermes --resume <id>` 相当）を開き、端末以外では `list` を出力する。`hermes sessions list` は 1 スレッド 1 行（圧縮済みスレッドは生きている継続側の id）で、subagent の run は含まれず、cron / webhook / push / kanban / tool / one-shot の run と空のセッションは `--all` を付けたときだけ出る。チャット内の `/sessions` は `/resume`（`/resume [all] [full] [search <query>]`）に変わった。1 つのセッションをクラシック CLI・TUI・Desktop で同時に開ける（他の画面から送られた turn は `── continued on Desktop ──` の行の下に表示される）。
+
 v0.23 の変更: `hermes sessions discard` / `archive` / `refresh-prompts` の追加。gateway 稼働中の `hermes sessions prune` は gateway に選択したセッションの削除を依頼する。`hermes sessions optimize`、および gateway 停止中の `prune` は、他の Hermes プロセス（Desktop・dashboard・cron）が `state.db` を保持している間は拒否される（停止するか `--force`）。
 
-- Source: https://hermes-agent.nousresearch.com/docs/user-guide/sessions (pinned to v0.23.1)
-- Source: https://hermes-agent.nousresearch.com/docs/reference/cli-commands (pinned to v0.23.1)
+- Source: https://hermes-agent.nousresearch.com/docs/user-guide/sessions (pinned to v1.0.0, retrieved 2026-12-09)
+- Source: https://hermes-agent.nousresearch.com/docs/reference/cli-commands (pinned to v1.0.0, retrieved 2026-12-09)
