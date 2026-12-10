@@ -1,12 +1,15 @@
 ---
-source: https://securitycenter.googleapis.com/$discovery/rest?version=v1
+source:
+  - https://securitycenter.googleapis.com/$discovery/rest?version=v1
+  - https://securitycenter.googleapis.com/$discovery/rest?version=v1beta2
+  - https://securitycenter.googleapis.com/$discovery/rest?version=v1beta1
 ---
 
 # Security Command Center API REST API (securitycenter) (part 2/2)
 
 ## Signature / Usage
 
-Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v1).
+Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v1). The URL and parameters shown for a method come from the first version on its `Versions` line; a request or response type marked with a version, such as `Type` (v1), applies to that version and links to the definition of that version, a type marked with several versions, such as `Type` (v1, v1beta1), has one definition for those versions, a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and parameters of another version, see the pinned Discovery document of that version linked on the `Generated from` line in Notes.
 
 ### `securitycenter.organizations.securityHealthAnalyticsSettings.customModules.listDescendant`
 
@@ -16,12 +19,6 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
 - Request: —; Response: `ListDescendantSecurityHealthAnalyticsCustomModulesResponse`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `parent` | path | string | yes | — |
-| `pageSize` | query | integer (int32) | no | — |
-| `pageToken` | query | string | no | — |
-
 ### `securitycenter.organizations.securityHealthAnalyticsSettings.customModules.patch`
 
 - Versions: v1
@@ -29,11 +26,6 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
 - Request: `GoogleCloudSecuritycenterV1SecurityHealthAnalyticsCustomModule`; Response: `GoogleCloudSecuritycenterV1SecurityHealthAnalyticsCustomModule`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | — |
-| `updateMask` | query | string (google-fieldmask) | no | — |
 
 ### `securitycenter.organizations.securityHealthAnalyticsSettings.customModules.simulate`
 
@@ -43,10 +35,6 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
 - Request: `SimulateSecurityHealthAnalyticsCustomModuleRequest`; Response: `SimulateSecurityHealthAnalyticsCustomModuleResponse`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `parent` | path | string | yes | — |
-
 ### `securitycenter.organizations.securityHealthAnalyticsSettings.effectiveCustomModules.get`
 
 - Versions: v1
@@ -54,10 +42,6 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
 - Request: —; Response: `GoogleCloudSecuritycenterV1EffectiveSecurityHealthAnalyticsCustomModule`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | — |
 
 ### `securitycenter.organizations.securityHealthAnalyticsSettings.effectiveCustomModules.list`
 
@@ -67,12 +51,6 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
 - Request: —; Response: `ListEffectiveSecurityHealthAnalyticsCustomModulesResponse`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `parent` | path | string | yes | — |
-| `pageSize` | query | integer (int32) | no | — |
-| `pageToken` | query | string | no | — |
-
 ### `securitycenter.organizations.simulations.attackExposureResults.attackPaths.list`
 
 - Versions: v1
@@ -80,13 +58,6 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
 - Request: —; Response: `ListAttackPathsResponse`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `parent` | path | string | yes | — |
-| `filter` | query | string | no | — |
-| `pageSize` | query | integer (int32) | no | — |
-| `pageToken` | query | string | no | — |
 
 ### `securitycenter.organizations.simulations.attackExposureResults.valuedResources.list`
 
@@ -96,14 +67,6 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
 - Request: —; Response: `ListValuedResourcesResponse`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `parent` | path | string | yes | — |
-| `filter` | query | string | no | — |
-| `orderBy` | query | string | no | — |
-| `pageSize` | query | integer (int32) | no | — |
-| `pageToken` | query | string | no | — |
-
 ### `securitycenter.organizations.simulations.attackPaths.list`
 
 - Versions: v1
@@ -111,13 +74,6 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
 - Request: —; Response: `ListAttackPathsResponse`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `parent` | path | string | yes | — |
-| `filter` | query | string | no | — |
-| `pageSize` | query | integer (int32) | no | — |
-| `pageToken` | query | string | no | — |
 
 ### `securitycenter.organizations.simulations.get`
 
@@ -127,10 +83,6 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
 - Request: —; Response: `Simulation`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | — |
-
 ### `securitycenter.organizations.simulations.valuedResources.attackPaths.list`
 
 - Versions: v1
@@ -138,13 +90,6 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
 - Request: —; Response: `ListAttackPathsResponse`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `parent` | path | string | yes | — |
-| `filter` | query | string | no | — |
-| `pageSize` | query | integer (int32) | no | — |
-| `pageToken` | query | string | no | — |
 
 ### `securitycenter.organizations.simulations.valuedResources.get`
 
@@ -154,10 +99,6 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
 - Request: —; Response: `ValuedResource`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | — |
-
 ### `securitycenter.organizations.simulations.valuedResources.list`
 
 - Versions: v1
@@ -166,25 +107,14 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
 - Request: —; Response: `ListValuedResourcesResponse`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `parent` | path | string | yes | — |
-| `filter` | query | string | no | — |
-| `orderBy` | query | string | no | — |
-| `pageSize` | query | integer (int32) | no | — |
-| `pageToken` | query | string | no | — |
-
 ### `securitycenter.organizations.sources.create`
 
 - Versions: v1, v1beta1
 - `POST https://securitycenter.googleapis.com/v1/{+parent}/sources`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
-- Request: `Source`; Response: `Source`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `parent` | path | string | yes | — |
+- Request: [`Source` (v1)](../../rest-schemas/securitycenter/securitycenter-3.md#source), [`Source` (v1beta1)](../../rest-schemas/securitycenter/securitycenter-3.md#source-v1beta1); Response: [`Source` (v1)](../../rest-schemas/securitycenter/securitycenter-3.md#source), [`Source` (v1beta1)](../../rest-schemas/securitycenter/securitycenter-3.md#source-v1beta1)
+- Request body fields that not every version has (Discovery documents): `canonicalName` (v1 only). Send only the fields of the version you call.
 
 ### `securitycenter.organizations.sources.findings.create`
 
@@ -192,12 +122,8 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 - `POST https://securitycenter.googleapis.com/v1/{+parent}/findings`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
-- Request: `Finding`; Response: `Finding`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `parent` | path | string | yes | — |
-| `findingId` | query | string | no | — |
+- Request: [`Finding` (v1)](../../rest-schemas/securitycenter/securitycenter-1.md#finding), [`GoogleCloudSecuritycenterV1beta1Finding` (v1beta1)](../../rest-schemas/securitycenter/securitycenter-1.md#googlecloudsecuritycenterv1beta1finding); Response: [`Finding` (v1)](../../rest-schemas/securitycenter/securitycenter-1.md#finding), [`GoogleCloudSecuritycenterV1beta1Finding` (v1beta1)](../../rest-schemas/securitycenter/securitycenter-1.md#googlecloudsecuritycenterv1beta1finding)
+- Request body fields that not every version has (Discovery documents): `access`, `affectedResources`, `agent`, `agentAnomaly`, `agentDataAccessEvents`, `agentSessions`, `aiModel`, `application`, `artifactGuardPolicies`, `attackExposure`, `backupDisasterRecovery`, `canonicalName` and 51 more (v1 only). Send only the fields of the version you call.
 
 ### `securitycenter.organizations.sources.findings.externalSystems.patch`
 
@@ -207,22 +133,14 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
 - Request: `GoogleCloudSecuritycenterV1ExternalSystem`; Response: `GoogleCloudSecuritycenterV1ExternalSystem`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | — |
-| `updateMask` | query | string (google-fieldmask) | no | — |
-
 ### `securitycenter.organizations.sources.findings.group`
 
 - Versions: v1, v1beta1
 - `POST https://securitycenter.googleapis.com/v1/{+parent}/findings:group`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
-- Request: `GroupFindingsRequest`; Response: `GroupFindingsResponse`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `parent` | path | string | yes | — |
+- Request: [`GroupFindingsRequest` (v1)](../../rest-schemas/securitycenter/securitycenter-2.md#groupfindingsrequest), [`GroupFindingsRequest` (v1beta1)](../../rest-schemas/securitycenter/securitycenter-2.md#groupfindingsrequest-v1beta1); Response: [`GroupFindingsResponse` (v1)](../../rest-schemas/securitycenter/securitycenter-2.md#groupfindingsresponse), [`GroupFindingsResponse` (v1beta1)](../../rest-schemas/securitycenter/securitycenter-3.md#groupfindingsresponse-v1beta1)
+- Request body fields that not every version has (Discovery documents): `compareDuration` (v1 only). Send only the fields of the version you call.
 
 ### `securitycenter.organizations.sources.findings.list`
 
@@ -230,18 +148,7 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 - `GET https://securitycenter.googleapis.com/v1/{+parent}/findings`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
-- Request: —; Response: `ListFindingsResponse`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `parent` | path | string | yes | — |
-| `compareDuration` | query | string (google-duration) | no | — |
-| `fieldMask` | query | string (google-fieldmask) | no | — |
-| `filter` | query | string | no | — |
-| `orderBy` | query | string | no | — |
-| `pageSize` | query | integer (int32) | no | — |
-| `pageToken` | query | string | no | — |
-| `readTime` | query | string (google-datetime) | no | — |
+- Request: —; Response: [`ListFindingsResponse` (v1)](../../rest-schemas/securitycenter/securitycenter-3.md#listfindingsresponse), [`ListFindingsResponse` (v1beta1)](../../rest-schemas/securitycenter/securitycenter-3.md#listfindingsresponse-v1beta1)
 
 ### `securitycenter.organizations.sources.findings.patch`
 
@@ -249,12 +156,8 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 - `PATCH https://securitycenter.googleapis.com/v1/{+name}`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
-- Request: `Finding`; Response: `Finding`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | — |
-| `updateMask` | query | string (google-fieldmask) | no | — |
+- Request: [`Finding` (v1)](../../rest-schemas/securitycenter/securitycenter-1.md#finding), [`GoogleCloudSecuritycenterV1beta1Finding` (v1beta1)](../../rest-schemas/securitycenter/securitycenter-1.md#googlecloudsecuritycenterv1beta1finding); Response: [`Finding` (v1)](../../rest-schemas/securitycenter/securitycenter-1.md#finding), [`GoogleCloudSecuritycenterV1beta1Finding` (v1beta1)](../../rest-schemas/securitycenter/securitycenter-1.md#googlecloudsecuritycenterv1beta1finding)
+- Request body fields that not every version has (Discovery documents): `access`, `affectedResources`, `agent`, `agentAnomaly`, `agentDataAccessEvents`, `agentSessions`, `aiModel`, `application`, `artifactGuardPolicies`, `attackExposure`, `backupDisasterRecovery`, `canonicalName` and 51 more (v1 only). Send only the fields of the version you call.
 
 ### `securitycenter.organizations.sources.findings.setMute`
 
@@ -264,21 +167,13 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
 - Request: `SetMuteRequest`; Response: `Finding`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | — |
-
 ### `securitycenter.organizations.sources.findings.setState`
 
 - Versions: v1, v1beta1
 - `POST https://securitycenter.googleapis.com/v1/{+name}:setState`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
-- Request: `SetFindingStateRequest`; Response: `Finding`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | — |
+- Request: `SetFindingStateRequest`; Response: [`Finding` (v1)](../../rest-schemas/securitycenter/securitycenter-1.md#finding), [`GoogleCloudSecuritycenterV1beta1Finding` (v1beta1)](../../rest-schemas/securitycenter/securitycenter-1.md#googlecloudsecuritycenterv1beta1finding)
 
 ### `securitycenter.organizations.sources.findings.updateSecurityMarks`
 
@@ -286,13 +181,8 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 - `PATCH https://securitycenter.googleapis.com/v1/{+name}`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
-- Request: `SecurityMarks`; Response: `SecurityMarks`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | — |
-| `startTime` | query | string (google-datetime) | no | — |
-| `updateMask` | query | string (google-fieldmask) | no | — |
+- Request: [`SecurityMarks` (v1)](../../rest-schemas/securitycenter/securitycenter-3.md#securitymarks), [`GoogleCloudSecuritycenterV1beta1SecurityMarks` (v1beta1)](../../rest-schemas/securitycenter/securitycenter-1.md#googlecloudsecuritycenterv1beta1securitymarks); Response: [`SecurityMarks` (v1)](../../rest-schemas/securitycenter/securitycenter-3.md#securitymarks), [`GoogleCloudSecuritycenterV1beta1SecurityMarks` (v1beta1)](../../rest-schemas/securitycenter/securitycenter-1.md#googlecloudsecuritycenterv1beta1securitymarks)
+- Request body fields that not every version has (Discovery documents): `canonicalName` (v1 only). Send only the fields of the version you call.
 
 ### `securitycenter.organizations.sources.get`
 
@@ -300,11 +190,7 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 - `GET https://securitycenter.googleapis.com/v1/{+name}`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
-- Request: —; Response: `Source`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | — |
+- Request: —; Response: [`Source` (v1)](../../rest-schemas/securitycenter/securitycenter-3.md#source), [`Source` (v1beta1)](../../rest-schemas/securitycenter/securitycenter-3.md#source-v1beta1)
 
 ### `securitycenter.organizations.sources.getIamPolicy`
 
@@ -314,23 +200,13 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
 - Request: `GetIamPolicyRequest`; Response: `Policy`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `resource` | path | string | yes | — |
-
 ### `securitycenter.organizations.sources.list`
 
 - Versions: v1, v1beta1
 - `GET https://securitycenter.googleapis.com/v1/{+parent}/sources`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
-- Request: —; Response: `ListSourcesResponse`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `parent` | path | string | yes | — |
-| `pageSize` | query | integer (int32) | no | — |
-| `pageToken` | query | string | no | — |
+- Request: —; Response: [`ListSourcesResponse`](../../rest-schemas/securitycenter/securitycenter-3.md#listsourcesresponse) (same fields in v1, v1beta1; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes))
 
 ### `securitycenter.organizations.sources.patch`
 
@@ -338,12 +214,8 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 - `PATCH https://securitycenter.googleapis.com/v1/{+name}`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
-- Request: `Source`; Response: `Source`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | — |
-| `updateMask` | query | string (google-fieldmask) | no | — |
+- Request: [`Source` (v1)](../../rest-schemas/securitycenter/securitycenter-3.md#source), [`Source` (v1beta1)](../../rest-schemas/securitycenter/securitycenter-3.md#source-v1beta1); Response: [`Source` (v1)](../../rest-schemas/securitycenter/securitycenter-3.md#source), [`Source` (v1beta1)](../../rest-schemas/securitycenter/securitycenter-3.md#source-v1beta1)
+- Request body fields that not every version has (Discovery documents): `canonicalName` (v1 only). Send only the fields of the version you call.
 
 ### `securitycenter.organizations.sources.setIamPolicy`
 
@@ -353,10 +225,6 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
 - Request: `SetIamPolicyRequest`; Response: `Policy`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `resource` | path | string | yes | — |
-
 ### `securitycenter.organizations.sources.testIamPermissions`
 
 - Versions: v1, v1beta1
@@ -364,10 +232,6 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
 - Request: `TestIamPermissionsRequest`; Response: `TestIamPermissionsResponse`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `resource` | path | string | yes | — |
 
 ### `securitycenter.organizations.updateContainerThreatDetectionSettings`
 
@@ -377,11 +241,6 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
 - Request: `ContainerThreatDetectionSettings`; Response: `ContainerThreatDetectionSettings`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | — |
-| `updateMask` | query | string (google-fieldmask) | no | — |
-
 ### `securitycenter.organizations.updateEventThreatDetectionSettings`
 
 - Versions: v1beta2
@@ -390,11 +249,6 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
 - Request: `EventThreatDetectionSettings`; Response: `EventThreatDetectionSettings`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | — |
-| `updateMask` | query | string (google-fieldmask) | no | — |
-
 ### `securitycenter.organizations.updateOrganizationSettings`
 
 - Versions: v1, v1beta1
@@ -402,12 +256,7 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 -
 - Deprecated: `deprecated: true` in the Discovery document
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
-- Request: `OrganizationSettings`; Response: `OrganizationSettings`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | — |
-| `updateMask` | query | string (google-fieldmask) | no | — |
+- Request: [`OrganizationSettings`](../../rest-schemas/securitycenter/securitycenter-3.md#organizationsettings) (same fields in v1, v1beta1; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes)); Response: [`OrganizationSettings`](../../rest-schemas/securitycenter/securitycenter-3.md#organizationsettings) (same fields in v1, v1beta1; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes))
 
 ### `securitycenter.organizations.updateRapidVulnerabilityDetectionSettings`
 
@@ -417,11 +266,6 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
 - Request: `RapidVulnerabilityDetectionSettings`; Response: `RapidVulnerabilityDetectionSettings`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | — |
-| `updateMask` | query | string (google-fieldmask) | no | — |
-
 ### `securitycenter.organizations.updateSecurityHealthAnalyticsSettings`
 
 - Versions: v1beta2
@@ -429,11 +273,6 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
 - Request: `SecurityHealthAnalyticsSettings`; Response: `SecurityHealthAnalyticsSettings`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | — |
-| `updateMask` | query | string (google-fieldmask) | no | — |
 
 ### `securitycenter.organizations.updateVirtualMachineThreatDetectionSettings`
 
@@ -443,11 +282,6 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
 - Request: `VirtualMachineThreatDetectionSettings`; Response: `VirtualMachineThreatDetectionSettings`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | — |
-| `updateMask` | query | string (google-fieldmask) | no | — |
-
 ### `securitycenter.organizations.updateWebSecurityScannerSettings`
 
 - Versions: v1beta2
@@ -455,11 +289,6 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
 - Request: `WebSecurityScannerSettings`; Response: `WebSecurityScannerSettings`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | — |
-| `updateMask` | query | string (google-fieldmask) | no | — |
 
 ### `securitycenter.organizations.valuedResources.list`
 
@@ -469,14 +298,6 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
 - Request: —; Response: `ListValuedResourcesResponse`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `parent` | path | string | yes | — |
-| `filter` | query | string | no | — |
-| `orderBy` | query | string | no | — |
-| `pageSize` | query | integer (int32) | no | — |
-| `pageToken` | query | string | no | — |
-
 ### `securitycenter.organizations.virtualMachineThreatDetectionSettings.calculate`
 
 - Versions: v1beta2
@@ -485,11 +306,6 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
 - Request: —; Response: `VirtualMachineThreatDetectionSettings`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | — |
-| `showEligibleModulesOnly` | query | boolean | no | — |
-
 ### `securitycenter.organizations.webSecurityScannerSettings.calculate`
 
 - Versions: v1beta2
@@ -497,11 +313,6 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
 - Request: —; Response: `WebSecurityScannerSettings`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | — |
-| `showEligibleModulesOnly` | query | boolean | no | — |
 
 ### `securitycenter.projects.assets.group`
 
@@ -512,10 +323,6 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
 - Request: `GroupAssetsRequest`; Response: `GroupAssetsResponse`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `parent` | path | string | yes | — |
-
 ### `securitycenter.projects.assets.list`
 
 - Versions: v1
@@ -525,17 +332,6 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
 - Request: —; Response: `ListAssetsResponse`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `parent` | path | string | yes | — |
-| `compareDuration` | query | string (google-duration) | no | — |
-| `fieldMask` | query | string (google-fieldmask) | no | — |
-| `filter` | query | string | no | — |
-| `orderBy` | query | string | no | — |
-| `pageSize` | query | integer (int32) | no | — |
-| `pageToken` | query | string | no | — |
-| `readTime` | query | string (google-datetime) | no | — |
-
 ### `securitycenter.projects.assets.updateSecurityMarks`
 
 - Versions: v1
@@ -543,12 +339,6 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
 - Request: `SecurityMarks`; Response: `SecurityMarks`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | — |
-| `startTime` | query | string (google-datetime) | no | — |
-| `updateMask` | query | string (google-fieldmask) | no | — |
 
 ### `securitycenter.projects.bigQueryExports.create`
 
@@ -558,11 +348,6 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
 - Request: `GoogleCloudSecuritycenterV1BigQueryExport`; Response: `GoogleCloudSecuritycenterV1BigQueryExport`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `parent` | path | string | yes | — |
-| `bigQueryExportId` | query | string | no | — |
-
 ### `securitycenter.projects.bigQueryExports.delete`
 
 - Versions: v1
@@ -570,10 +355,6 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
 - Request: —; Response: `Empty`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | — |
 
 ### `securitycenter.projects.bigQueryExports.get`
 
@@ -583,10 +364,6 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
 - Request: —; Response: `GoogleCloudSecuritycenterV1BigQueryExport`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | — |
-
 ### `securitycenter.projects.bigQueryExports.list`
 
 - Versions: v1
@@ -594,12 +371,6 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
 - Request: —; Response: `ListBigQueryExportsResponse`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `parent` | path | string | yes | — |
-| `pageSize` | query | integer (int32) | no | — |
-| `pageToken` | query | string | no | — |
 
 ### `securitycenter.projects.bigQueryExports.patch`
 
@@ -609,11 +380,6 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
 - Request: `GoogleCloudSecuritycenterV1BigQueryExport`; Response: `GoogleCloudSecuritycenterV1BigQueryExport`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | — |
-| `updateMask` | query | string (google-fieldmask) | no | — |
-
 ### `securitycenter.projects.containerThreatDetectionSettings.calculate`
 
 - Versions: v1beta2
@@ -621,11 +387,6 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
 - Request: —; Response: `ContainerThreatDetectionSettings`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | — |
-| `showEligibleModulesOnly` | query | boolean | no | — |
 
 ### `securitycenter.projects.eventThreatDetectionSettings.calculate`
 
@@ -635,11 +396,6 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
 - Request: —; Response: `EventThreatDetectionSettings`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | — |
-| `showEligibleModulesOnly` | query | boolean | no | — |
-
 ### `securitycenter.projects.eventThreatDetectionSettings.customModules.create`
 
 - Versions: v1
@@ -647,10 +403,6 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
 - Request: `EventThreatDetectionCustomModule`; Response: `EventThreatDetectionCustomModule`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `parent` | path | string | yes | — |
 
 ### `securitycenter.projects.eventThreatDetectionSettings.customModules.delete`
 
@@ -660,10 +412,6 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
 - Request: —; Response: `Empty`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | — |
-
 ### `securitycenter.projects.eventThreatDetectionSettings.customModules.get`
 
 - Versions: v1
@@ -671,10 +419,6 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
 - Request: —; Response: `EventThreatDetectionCustomModule`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | — |
 
 ### `securitycenter.projects.eventThreatDetectionSettings.customModules.list`
 
@@ -684,12 +428,6 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
 - Request: —; Response: `ListEventThreatDetectionCustomModulesResponse`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `parent` | path | string | yes | — |
-| `pageSize` | query | integer (int32) | no | — |
-| `pageToken` | query | string | no | — |
-
 ### `securitycenter.projects.eventThreatDetectionSettings.customModules.listDescendant`
 
 - Versions: v1
@@ -697,12 +435,6 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
 - Request: —; Response: `ListDescendantEventThreatDetectionCustomModulesResponse`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `parent` | path | string | yes | — |
-| `pageSize` | query | integer (int32) | no | — |
-| `pageToken` | query | string | no | — |
 
 ### `securitycenter.projects.eventThreatDetectionSettings.customModules.patch`
 
@@ -712,11 +444,6 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
 - Request: `EventThreatDetectionCustomModule`; Response: `EventThreatDetectionCustomModule`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | — |
-| `updateMask` | query | string (google-fieldmask) | no | — |
-
 ### `securitycenter.projects.eventThreatDetectionSettings.effectiveCustomModules.get`
 
 - Versions: v1
@@ -724,10 +451,6 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
 - Request: —; Response: `EffectiveEventThreatDetectionCustomModule`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | — |
 
 ### `securitycenter.projects.eventThreatDetectionSettings.effectiveCustomModules.list`
 
@@ -737,12 +460,6 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
 - Request: —; Response: `ListEffectiveEventThreatDetectionCustomModulesResponse`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `parent` | path | string | yes | — |
-| `pageSize` | query | integer (int32) | no | — |
-| `pageToken` | query | string | no | — |
-
 ### `securitycenter.projects.eventThreatDetectionSettings.validateCustomModule`
 
 - Versions: v1
@@ -750,10 +467,6 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
 - Request: `ValidateEventThreatDetectionCustomModuleRequest`; Response: `ValidateEventThreatDetectionCustomModuleResponse`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `parent` | path | string | yes | — |
 
 ### `securitycenter.projects.findings.bulkMute`
 
@@ -763,10 +476,6 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
 - Request: `BulkMuteFindingsRequest`; Response: `Operation`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `parent` | path | string | yes | — |
-
 ### `securitycenter.projects.getContainerThreatDetectionSettings`
 
 - Versions: v1beta2
@@ -774,10 +483,6 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
 - Request: —; Response: `ContainerThreatDetectionSettings`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | — |
 
 ### `securitycenter.projects.getEventThreatDetectionSettings`
 
@@ -787,10 +492,6 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
 - Request: —; Response: `EventThreatDetectionSettings`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | — |
-
 ### `securitycenter.projects.getRapidVulnerabilityDetectionSettings`
 
 - Versions: v1beta2
@@ -798,10 +499,6 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
 - Request: —; Response: `RapidVulnerabilityDetectionSettings`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | — |
 
 ### `securitycenter.projects.getSecurityCenterSettings`
 
@@ -811,10 +508,6 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
 - Request: —; Response: `SecurityCenterSettings`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | — |
-
 ### `securitycenter.projects.getSecurityHealthAnalyticsSettings`
 
 - Versions: v1beta2
@@ -822,10 +515,6 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
 - Request: —; Response: `SecurityHealthAnalyticsSettings`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | — |
 
 ### `securitycenter.projects.getVirtualMachineThreatDetectionSettings`
 
@@ -835,10 +524,6 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
 - Request: —; Response: `VirtualMachineThreatDetectionSettings`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | — |
-
 ### `securitycenter.projects.getWebSecurityScannerSettings`
 
 - Versions: v1beta2
@@ -846,10 +531,6 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
 - Request: —; Response: `WebSecurityScannerSettings`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | — |
 
 ### `securitycenter.projects.locations.clusters.containerThreatDetectionSettings.calculate`
 
@@ -859,11 +540,6 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
 - Request: —; Response: `ContainerThreatDetectionSettings`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | — |
-| `showEligibleModulesOnly` | query | boolean | no | — |
-
 ### `securitycenter.projects.locations.clusters.getContainerThreatDetectionSettings`
 
 - Versions: v1beta2
@@ -871,10 +547,6 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
 - Request: —; Response: `ContainerThreatDetectionSettings`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | — |
 
 ### `securitycenter.projects.locations.clusters.updateContainerThreatDetectionSettings`
 
@@ -884,11 +556,6 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
 - Request: `ContainerThreatDetectionSettings`; Response: `ContainerThreatDetectionSettings`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | — |
-| `updateMask` | query | string (google-fieldmask) | no | — |
-
 ### `securitycenter.projects.locations.muteConfigs.delete`
 
 - Versions: v1
@@ -896,10 +563,6 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
 - Request: —; Response: `Empty`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | — |
 
 ### `securitycenter.projects.locations.muteConfigs.get`
 
@@ -909,10 +572,6 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
 - Request: —; Response: `GoogleCloudSecuritycenterV1MuteConfig`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | — |
-
 ### `securitycenter.projects.locations.muteConfigs.patch`
 
 - Versions: v1
@@ -920,11 +579,6 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
 - Request: `GoogleCloudSecuritycenterV1MuteConfig`; Response: `GoogleCloudSecuritycenterV1MuteConfig`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | — |
-| `updateMask` | query | string (google-fieldmask) | no | — |
 
 ### `securitycenter.projects.muteConfigs.create`
 
@@ -934,11 +588,6 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
 - Request: `GoogleCloudSecuritycenterV1MuteConfig`; Response: `GoogleCloudSecuritycenterV1MuteConfig`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `parent` | path | string | yes | — |
-| `muteConfigId` | query | string | no | — |
-
 ### `securitycenter.projects.muteConfigs.delete`
 
 - Versions: v1
@@ -946,10 +595,6 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
 - Request: —; Response: `Empty`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | — |
 
 ### `securitycenter.projects.muteConfigs.get`
 
@@ -959,10 +604,6 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
 - Request: —; Response: `GoogleCloudSecuritycenterV1MuteConfig`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | — |
-
 ### `securitycenter.projects.muteConfigs.list`
 
 - Versions: v1
@@ -970,12 +611,6 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
 - Request: —; Response: `ListMuteConfigsResponse`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `parent` | path | string | yes | — |
-| `pageSize` | query | integer (int32) | no | — |
-| `pageToken` | query | string | no | — |
 
 ### `securitycenter.projects.muteConfigs.patch`
 
@@ -985,11 +620,6 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
 - Request: `GoogleCloudSecuritycenterV1MuteConfig`; Response: `GoogleCloudSecuritycenterV1MuteConfig`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | — |
-| `updateMask` | query | string (google-fieldmask) | no | — |
-
 ### `securitycenter.projects.notificationConfigs.create`
 
 - Versions: v1
@@ -997,11 +627,6 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
 - Request: `NotificationConfig`; Response: `NotificationConfig`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `parent` | path | string | yes | — |
-| `configId` | query | string | no | — |
 
 ### `securitycenter.projects.notificationConfigs.delete`
 
@@ -1011,10 +636,6 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
 - Request: —; Response: `Empty`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | — |
-
 ### `securitycenter.projects.notificationConfigs.get`
 
 - Versions: v1
@@ -1022,10 +643,6 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
 - Request: —; Response: `NotificationConfig`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | — |
 
 ### `securitycenter.projects.notificationConfigs.list`
 
@@ -1035,12 +652,6 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
 - Request: —; Response: `ListNotificationConfigsResponse`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `parent` | path | string | yes | — |
-| `pageSize` | query | integer (int32) | no | — |
-| `pageToken` | query | string | no | — |
-
 ### `securitycenter.projects.notificationConfigs.patch`
 
 - Versions: v1
@@ -1048,11 +659,6 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
 - Request: `NotificationConfig`; Response: `NotificationConfig`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | — |
-| `updateMask` | query | string (google-fieldmask) | no | — |
 
 ### `securitycenter.projects.rapidVulnerabilityDetectionSettings.calculate`
 
@@ -1062,10 +668,6 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
 - Request: —; Response: `RapidVulnerabilityDetectionSettings`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | — |
-
 ### `securitycenter.projects.securityHealthAnalyticsSettings.calculate`
 
 - Versions: v1beta2
@@ -1073,11 +675,6 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
 - Request: —; Response: `SecurityHealthAnalyticsSettings`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | — |
-| `showEligibleModulesOnly` | query | boolean | no | — |
 
 ### `securitycenter.projects.securityHealthAnalyticsSettings.customModules.create`
 
@@ -1087,10 +684,6 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
 - Request: `GoogleCloudSecuritycenterV1SecurityHealthAnalyticsCustomModule`; Response: `GoogleCloudSecuritycenterV1SecurityHealthAnalyticsCustomModule`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `parent` | path | string | yes | — |
-
 ### `securitycenter.projects.securityHealthAnalyticsSettings.customModules.delete`
 
 - Versions: v1
@@ -1098,10 +691,6 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
 - Request: —; Response: `Empty`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | — |
 
 ### `securitycenter.projects.securityHealthAnalyticsSettings.customModules.get`
 
@@ -1111,10 +700,6 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
 - Request: —; Response: `GoogleCloudSecuritycenterV1SecurityHealthAnalyticsCustomModule`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | — |
-
 ### `securitycenter.projects.securityHealthAnalyticsSettings.customModules.list`
 
 - Versions: v1
@@ -1122,12 +707,6 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
 - Request: —; Response: `ListSecurityHealthAnalyticsCustomModulesResponse`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `parent` | path | string | yes | — |
-| `pageSize` | query | integer (int32) | no | — |
-| `pageToken` | query | string | no | — |
 
 ### `securitycenter.projects.securityHealthAnalyticsSettings.customModules.listDescendant`
 
@@ -1137,12 +716,6 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
 - Request: —; Response: `ListDescendantSecurityHealthAnalyticsCustomModulesResponse`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `parent` | path | string | yes | — |
-| `pageSize` | query | integer (int32) | no | — |
-| `pageToken` | query | string | no | — |
-
 ### `securitycenter.projects.securityHealthAnalyticsSettings.customModules.patch`
 
 - Versions: v1
@@ -1150,11 +723,6 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
 - Request: `GoogleCloudSecuritycenterV1SecurityHealthAnalyticsCustomModule`; Response: `GoogleCloudSecuritycenterV1SecurityHealthAnalyticsCustomModule`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | — |
-| `updateMask` | query | string (google-fieldmask) | no | — |
 
 ### `securitycenter.projects.securityHealthAnalyticsSettings.customModules.simulate`
 
@@ -1164,10 +732,6 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
 - Request: `SimulateSecurityHealthAnalyticsCustomModuleRequest`; Response: `SimulateSecurityHealthAnalyticsCustomModuleResponse`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `parent` | path | string | yes | — |
-
 ### `securitycenter.projects.securityHealthAnalyticsSettings.effectiveCustomModules.get`
 
 - Versions: v1
@@ -1175,10 +739,6 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
 - Request: —; Response: `GoogleCloudSecuritycenterV1EffectiveSecurityHealthAnalyticsCustomModule`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | — |
 
 ### `securitycenter.projects.securityHealthAnalyticsSettings.effectiveCustomModules.list`
 
@@ -1188,12 +748,6 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
 - Request: —; Response: `ListEffectiveSecurityHealthAnalyticsCustomModulesResponse`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `parent` | path | string | yes | — |
-| `pageSize` | query | integer (int32) | no | — |
-| `pageToken` | query | string | no | — |
-
 ### `securitycenter.projects.sources.findings.externalSystems.patch`
 
 - Versions: v1
@@ -1201,11 +755,6 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
 - Request: `GoogleCloudSecuritycenterV1ExternalSystem`; Response: `GoogleCloudSecuritycenterV1ExternalSystem`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | — |
-| `updateMask` | query | string (google-fieldmask) | no | — |
 
 ### `securitycenter.projects.sources.findings.group`
 
@@ -1215,10 +764,6 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
 - Request: `GroupFindingsRequest`; Response: `GroupFindingsResponse`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `parent` | path | string | yes | — |
-
 ### `securitycenter.projects.sources.findings.list`
 
 - Versions: v1
@@ -1226,17 +771,6 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
 - Request: —; Response: `ListFindingsResponse`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `parent` | path | string | yes | — |
-| `compareDuration` | query | string (google-duration) | no | — |
-| `fieldMask` | query | string (google-fieldmask) | no | — |
-| `filter` | query | string | no | — |
-| `orderBy` | query | string | no | — |
-| `pageSize` | query | integer (int32) | no | — |
-| `pageToken` | query | string | no | — |
-| `readTime` | query | string (google-datetime) | no | — |
 
 ### `securitycenter.projects.sources.findings.patch`
 
@@ -1246,11 +780,6 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
 - Request: `Finding`; Response: `Finding`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | — |
-| `updateMask` | query | string (google-fieldmask) | no | — |
-
 ### `securitycenter.projects.sources.findings.setMute`
 
 - Versions: v1
@@ -1258,10 +787,6 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
 - Request: `SetMuteRequest`; Response: `Finding`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | — |
 
 ### `securitycenter.projects.sources.findings.setState`
 
@@ -1271,10 +796,6 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
 - Request: `SetFindingStateRequest`; Response: `Finding`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | — |
-
 ### `securitycenter.projects.sources.findings.updateSecurityMarks`
 
 - Versions: v1
@@ -1282,12 +803,6 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
 - Request: `SecurityMarks`; Response: `SecurityMarks`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | — |
-| `startTime` | query | string (google-datetime) | no | — |
-| `updateMask` | query | string (google-fieldmask) | no | — |
 
 ### `securitycenter.projects.sources.list`
 
@@ -1297,12 +812,6 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
 - Request: —; Response: `ListSourcesResponse`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `parent` | path | string | yes | — |
-| `pageSize` | query | integer (int32) | no | — |
-| `pageToken` | query | string | no | — |
-
 ### `securitycenter.projects.updateContainerThreatDetectionSettings`
 
 - Versions: v1beta2
@@ -1310,11 +819,6 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
 - Request: `ContainerThreatDetectionSettings`; Response: `ContainerThreatDetectionSettings`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | — |
-| `updateMask` | query | string (google-fieldmask) | no | — |
 
 ### `securitycenter.projects.updateEventThreatDetectionSettings`
 
@@ -1324,11 +828,6 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
 - Request: `EventThreatDetectionSettings`; Response: `EventThreatDetectionSettings`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | — |
-| `updateMask` | query | string (google-fieldmask) | no | — |
-
 ### `securitycenter.projects.updateRapidVulnerabilityDetectionSettings`
 
 - Versions: v1beta2
@@ -1336,11 +835,6 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
 - Request: `RapidVulnerabilityDetectionSettings`; Response: `RapidVulnerabilityDetectionSettings`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | — |
-| `updateMask` | query | string (google-fieldmask) | no | — |
 
 ### `securitycenter.projects.updateSecurityHealthAnalyticsSettings`
 
@@ -1350,11 +844,6 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
 - Request: `SecurityHealthAnalyticsSettings`; Response: `SecurityHealthAnalyticsSettings`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | — |
-| `updateMask` | query | string (google-fieldmask) | no | — |
-
 ### `securitycenter.projects.updateVirtualMachineThreatDetectionSettings`
 
 - Versions: v1beta2
@@ -1362,11 +851,6 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
 - Request: `VirtualMachineThreatDetectionSettings`; Response: `VirtualMachineThreatDetectionSettings`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | — |
-| `updateMask` | query | string (google-fieldmask) | no | — |
 
 ### `securitycenter.projects.updateWebSecurityScannerSettings`
 
@@ -1376,11 +860,6 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
 - Request: `WebSecurityScannerSettings`; Response: `WebSecurityScannerSettings`
 
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | — |
-| `updateMask` | query | string (google-fieldmask) | no | — |
-
 ### `securitycenter.projects.virtualMachineThreatDetectionSettings.calculate`
 
 - Versions: v1beta2
@@ -1388,11 +867,6 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
 - Request: —; Response: `VirtualMachineThreatDetectionSettings`
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `name` | path | string | yes | — |
-| `showEligibleModulesOnly` | query | boolean | no | — |
 
 ### `securitycenter.projects.webSecurityScannerSettings.calculate`
 
@@ -1402,28 +876,779 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
 - Request: —; Response: `WebSecurityScannerSettings`
 
+### Example request
+
+Generated from the Discovery entry of `securitycenter.organizations.securityHealthAnalyticsSettings.customModules.listDescendant` (not in the official docs); replace the upper-case placeholders (path variables from the method's `flatPath`; URL-encode query values) and `ACCESS_TOKEN`. `ACCESS_TOKEN` is an OAuth 2.0 access token for a principal allowed to call the method; the Google Cloud client libraries (the gcp-client-libraries skill) obtain and send it:
+
+```http
+GET /v1/organizations/ORGANIZATION/securityHealthAnalyticsSettings/customModules:listDescendant HTTP/1.1
+Host: securitycenter.googleapis.com
+Authorization: Bearer ACCESS_TOKEN
+```
+
+## Options / Props
+
+### `securitycenter.organizations.securityHealthAnalyticsSettings.customModules.listDescendant` parameters
+
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | — |
+| `parent` | path | string | yes | Format for this method (from its `flatPath`): `organizations/{organizationsId}/securityHealthAnalyticsSettings`. |
+| `pageSize` | query | integer (int32) | no | — |
+| `pageToken` | query | string | no | — In the REST JSON response the field is `nextPageToken` (`ListDescendantSecurityHealthAnalyticsCustomModulesResponse`); pass its value as `pageToken`. |
+
+### `securitycenter.organizations.securityHealthAnalyticsSettings.customModules.patch` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Format for this method (from its `flatPath`): `organizations/{organizationsId}/securityHealthAnalyticsSettings/customModules/{customModulesId}`. |
+| `updateMask` | query | string (google-fieldmask) | no | — |
+
+### `securitycenter.organizations.securityHealthAnalyticsSettings.customModules.simulate` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `parent` | path | string | yes | Format for this method (from its `flatPath`): `organizations/{organizationsId}/securityHealthAnalyticsSettings`. |
+
+### `securitycenter.organizations.securityHealthAnalyticsSettings.effectiveCustomModules.get` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Format for this method (from its `flatPath`): `organizations/{organizationsId}/securityHealthAnalyticsSettings/effectiveCustomModules/{effectiveCustomModulesId}`. |
+
+### `securitycenter.organizations.securityHealthAnalyticsSettings.effectiveCustomModules.list` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `parent` | path | string | yes | Format for this method (from its `flatPath`): `organizations/{organizationsId}/securityHealthAnalyticsSettings`. |
+| `pageSize` | query | integer (int32) | no | — |
+| `pageToken` | query | string | no | — In the REST JSON response the field is `nextPageToken` (`ListEffectiveSecurityHealthAnalyticsCustomModulesResponse`); pass its value as `pageToken`. |
+
+### `securitycenter.organizations.simulations.attackExposureResults.attackPaths.list` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `parent` | path | string | yes | Format for this method (from its `flatPath`): `organizations/{organizationsId}/simulations/{simulationsId}/attackExposureResults/{attackExposureResultsId}`. |
+| `filter` | query | string | no | — |
+| `pageSize` | query | integer (int32) | no | — |
+| `pageToken` | query | string | no | — In the REST JSON response the field is `nextPageToken` (`ListAttackPathsResponse`); pass its value as `pageToken`. |
+
+### `securitycenter.organizations.simulations.attackExposureResults.valuedResources.list` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `parent` | path | string | yes | Format for this method (from its `flatPath`): `organizations/{organizationsId}/simulations/{simulationsId}/attackExposureResults/{attackExposureResultsId}`. |
+| `filter` | query | string | no | — |
+| `orderBy` | query | string | no | — |
+| `pageSize` | query | integer (int32) | no | — |
+| `pageToken` | query | string | no | — In the REST JSON response the field is `nextPageToken` (`ListValuedResourcesResponse`); pass its value as `pageToken`. |
+
+### `securitycenter.organizations.simulations.attackPaths.list` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `parent` | path | string | yes | Format for this method (from its `flatPath`): `organizations/{organizationsId}/simulations/{simulationsId}`. |
+| `filter` | query | string | no | — |
+| `pageSize` | query | integer (int32) | no | — |
+| `pageToken` | query | string | no | — In the REST JSON response the field is `nextPageToken` (`ListAttackPathsResponse`); pass its value as `pageToken`. |
+
+### `securitycenter.organizations.simulations.get` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Format for this method (from its `flatPath`): `organizations/{organizationsId}/simulations/{simulationsId}`. |
+
+### `securitycenter.organizations.simulations.valuedResources.attackPaths.list` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `parent` | path | string | yes | Format for this method (from its `flatPath`): `organizations/{organizationsId}/simulations/{simulationsId}/valuedResources/{valuedResourcesId}`. |
+| `filter` | query | string | no | — |
+| `pageSize` | query | integer (int32) | no | — |
+| `pageToken` | query | string | no | — In the REST JSON response the field is `nextPageToken` (`ListAttackPathsResponse`); pass its value as `pageToken`. |
+
+### `securitycenter.organizations.simulations.valuedResources.get` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Format for this method (from its `flatPath`): `organizations/{organizationsId}/simulations/{simulationsId}/valuedResources/{valuedResourcesId}`. |
+
+### `securitycenter.organizations.simulations.valuedResources.list` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `parent` | path | string | yes | Format for this method (from its `flatPath`): `organizations/{organizationsId}/simulations/{simulationsId}`. |
+| `filter` | query | string | no | — |
+| `orderBy` | query | string | no | — |
+| `pageSize` | query | integer (int32) | no | — |
+| `pageToken` | query | string | no | — In the REST JSON response the field is `nextPageToken` (`ListValuedResourcesResponse`); pass its value as `pageToken`. |
+
+### `securitycenter.organizations.sources.create` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `parent` | path | string | yes | Format for this method (from its `flatPath`): `organizations/{organizationsId}`. |
+
+### `securitycenter.organizations.sources.findings.create` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `parent` | path | string | yes | Format for this method (from its `flatPath`): `organizations/{organizationsId}/sources/{sourcesId}`. |
+| `findingId` | query | string | no | — |
+
+### `securitycenter.organizations.sources.findings.externalSystems.patch` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Format for this method (from its `flatPath`): `organizations/{organizationsId}/sources/{sourcesId}/findings/{findingsId}/externalSystems/{externalSystemsId}`. |
+| `updateMask` | query | string (google-fieldmask) | no | — |
+
+### `securitycenter.organizations.sources.findings.group` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `parent` | path | string | yes | Format for this method (from its `flatPath`): `organizations/{organizationsId}/sources/{sourcesId}`. |
+
+### `securitycenter.organizations.sources.findings.list` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `parent` | path | string | yes | Format for this method (from its `flatPath`): `organizations/{organizationsId}/sources/{sourcesId}`. |
+| `compareDuration` | query | string (google-duration) | no | — |
+| `fieldMask` | query | string (google-fieldmask) | no | — |
+| `filter` | query | string | no | — |
+| `orderBy` | query | string | no | — |
+| `pageSize` | query | integer (int32) | no | — |
+| `pageToken` | query | string | no | — In the REST JSON response the field is `nextPageToken` (`ListFindingsResponse`); pass its value as `pageToken`. |
+| `readTime` | query | string (google-datetime) | no | — |
+
+### `securitycenter.organizations.sources.findings.patch` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Format for this method (from its `flatPath`): `organizations/{organizationsId}/sources/{sourcesId}/findings/{findingsId}`. |
+| `updateMask` | query | string (google-fieldmask) | no | — |
+
+### `securitycenter.organizations.sources.findings.setMute` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Format for this method (from its `flatPath`): `organizations/{organizationsId}/sources/{sourcesId}/findings/{findingsId}`. |
+
+### `securitycenter.organizations.sources.findings.setState` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Format for this method (from its `flatPath`): `organizations/{organizationsId}/sources/{sourcesId}/findings/{findingsId}`. |
+
+### `securitycenter.organizations.sources.findings.updateSecurityMarks` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Format for this method (from its `flatPath`): `organizations/{organizationsId}/sources/{sourcesId}/findings/{findingsId}/securityMarks`. |
+| `startTime` | query | string (google-datetime) | no | — |
+| `updateMask` | query | string (google-fieldmask) | no | — |
+
+### `securitycenter.organizations.sources.get` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Format for this method (from its `flatPath`): `organizations/{organizationsId}/sources/{sourcesId}`. |
+
+### `securitycenter.organizations.sources.getIamPolicy` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `resource` | path | string | yes | Format for this method (from its `flatPath`): `organizations/{organizationsId}/sources/{sourcesId}`. |
+
+### `securitycenter.organizations.sources.list` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `parent` | path | string | yes | Format for this method (from its `flatPath`): `organizations/{organizationsId}`. |
+| `pageSize` | query | integer (int32) | no | — |
+| `pageToken` | query | string | no | — In the REST JSON response the field is `nextPageToken` (`ListSourcesResponse`); pass its value as `pageToken`. |
+
+### `securitycenter.organizations.sources.patch` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Format for this method (from its `flatPath`): `organizations/{organizationsId}/sources/{sourcesId}`. |
+| `updateMask` | query | string (google-fieldmask) | no | — |
+
+### `securitycenter.organizations.sources.setIamPolicy` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `resource` | path | string | yes | Format for this method (from its `flatPath`): `organizations/{organizationsId}/sources/{sourcesId}`. |
+
+### `securitycenter.organizations.sources.testIamPermissions` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `resource` | path | string | yes | Format for this method (from its `flatPath`): `organizations/{organizationsId}/sources/{sourcesId}`. |
+
+### `securitycenter.organizations.updateContainerThreatDetectionSettings` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Format for this method (from its `flatPath`): `organizations/{organizationsId}/containerThreatDetectionSettings`. |
+| `updateMask` | query | string (google-fieldmask) | no | — |
+
+### `securitycenter.organizations.updateEventThreatDetectionSettings` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Format for this method (from its `flatPath`): `organizations/{organizationsId}/eventThreatDetectionSettings`. |
+| `updateMask` | query | string (google-fieldmask) | no | — |
+
+### `securitycenter.organizations.updateOrganizationSettings` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Format for this method (from its `flatPath`): `organizations/{organizationsId}/organizationSettings`. |
+| `updateMask` | query | string (google-fieldmask) | no | — |
+
+### `securitycenter.organizations.updateRapidVulnerabilityDetectionSettings` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Format for this method (from its `flatPath`): `organizations/{organizationsId}/rapidVulnerabilityDetectionSettings`. |
+| `updateMask` | query | string (google-fieldmask) | no | — |
+
+### `securitycenter.organizations.updateSecurityHealthAnalyticsSettings` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Format for this method (from its `flatPath`): `organizations/{organizationsId}/securityHealthAnalyticsSettings`. |
+| `updateMask` | query | string (google-fieldmask) | no | — |
+
+### `securitycenter.organizations.updateVirtualMachineThreatDetectionSettings` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Format for this method (from its `flatPath`): `organizations/{organizationsId}/virtualMachineThreatDetectionSettings`. |
+| `updateMask` | query | string (google-fieldmask) | no | — |
+
+### `securitycenter.organizations.updateWebSecurityScannerSettings` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Format for this method (from its `flatPath`): `organizations/{organizationsId}/webSecurityScannerSettings`. |
+| `updateMask` | query | string (google-fieldmask) | no | — |
+
+### `securitycenter.organizations.valuedResources.list` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `parent` | path | string | yes | Format for this method (from its `flatPath`): `organizations/{organizationsId}`. |
+| `filter` | query | string | no | — |
+| `orderBy` | query | string | no | — |
+| `pageSize` | query | integer (int32) | no | — |
+| `pageToken` | query | string | no | — In the REST JSON response the field is `nextPageToken` (`ListValuedResourcesResponse`); pass its value as `pageToken`. |
+
+### `securitycenter.organizations.virtualMachineThreatDetectionSettings.calculate` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Format for this method (from its `flatPath`): `organizations/{organizationsId}/virtualMachineThreatDetectionSettings`. |
 | `showEligibleModulesOnly` | query | boolean | no | — |
 
-### Example request skeleton
+### `securitycenter.organizations.webSecurityScannerSettings.calculate` parameters
 
-Generated from the Discovery entry of `securitycenter.organizations.securityHealthAnalyticsSettings.customModules.listDescendant` (not in the official docs); replace the `{...}` path variables (URL-encode query values):
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Format for this method (from its `flatPath`): `organizations/{organizationsId}/webSecurityScannerSettings`. |
+| `showEligibleModulesOnly` | query | boolean | no | — |
 
-```bash
-curl -X GET \
-  -H "Authorization: Bearer $(gcloud auth print-access-token)" \
-  "https://securitycenter.googleapis.com/v1/{+parent}/customModules:listDescendant"
-```
+### `securitycenter.projects.assets.group` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `parent` | path | string | yes | Format for this method (from its `flatPath`): `projects/{projectsId}`. |
+
+### `securitycenter.projects.assets.list` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `parent` | path | string | yes | Format for this method (from its `flatPath`): `projects/{projectsId}`. |
+| `compareDuration` | query | string (google-duration) | no | — |
+| `fieldMask` | query | string (google-fieldmask) | no | — |
+| `filter` | query | string | no | — |
+| `orderBy` | query | string | no | — |
+| `pageSize` | query | integer (int32) | no | — |
+| `pageToken` | query | string | no | — In the REST JSON response the field is `nextPageToken` (`ListAssetsResponse`); pass its value as `pageToken`. |
+| `readTime` | query | string (google-datetime) | no | — |
+
+### `securitycenter.projects.assets.updateSecurityMarks` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Format for this method (from its `flatPath`): `projects/{projectsId}/assets/{assetsId}/securityMarks`. |
+| `startTime` | query | string (google-datetime) | no | — |
+| `updateMask` | query | string (google-fieldmask) | no | — |
+
+### `securitycenter.projects.bigQueryExports.create` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `parent` | path | string | yes | Format for this method (from its `flatPath`): `projects/{projectsId}`. |
+| `bigQueryExportId` | query | string | no | — |
+
+### `securitycenter.projects.bigQueryExports.delete` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Format for this method (from its `flatPath`): `projects/{projectsId}/bigQueryExports/{bigQueryExportsId}`. |
+
+### `securitycenter.projects.bigQueryExports.get` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Format for this method (from its `flatPath`): `projects/{projectsId}/bigQueryExports/{bigQueryExportsId}`. |
+
+### `securitycenter.projects.bigQueryExports.list` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `parent` | path | string | yes | Format for this method (from its `flatPath`): `projects/{projectsId}`. |
+| `pageSize` | query | integer (int32) | no | — |
+| `pageToken` | query | string | no | — In the REST JSON response the field is `nextPageToken` (`ListBigQueryExportsResponse`); pass its value as `pageToken`. |
+
+### `securitycenter.projects.bigQueryExports.patch` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Format for this method (from its `flatPath`): `projects/{projectsId}/bigQueryExports/{bigQueryExportsId}`. |
+| `updateMask` | query | string (google-fieldmask) | no | — |
+
+### `securitycenter.projects.containerThreatDetectionSettings.calculate` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Format for this method (from its `flatPath`): `projects/{projectsId}/containerThreatDetectionSettings`. |
+| `showEligibleModulesOnly` | query | boolean | no | — |
+
+### `securitycenter.projects.eventThreatDetectionSettings.calculate` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Format for this method (from its `flatPath`): `projects/{projectsId}/eventThreatDetectionSettings`. |
+| `showEligibleModulesOnly` | query | boolean | no | — |
+
+### `securitycenter.projects.eventThreatDetectionSettings.customModules.create` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `parent` | path | string | yes | Format for this method (from its `flatPath`): `projects/{projectsId}/eventThreatDetectionSettings`. |
+
+### `securitycenter.projects.eventThreatDetectionSettings.customModules.delete` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Format for this method (from its `flatPath`): `projects/{projectsId}/eventThreatDetectionSettings/customModules/{customModulesId}`. |
+
+### `securitycenter.projects.eventThreatDetectionSettings.customModules.get` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Format for this method (from its `flatPath`): `projects/{projectsId}/eventThreatDetectionSettings/customModules/{customModulesId}`. |
+
+### `securitycenter.projects.eventThreatDetectionSettings.customModules.list` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `parent` | path | string | yes | Format for this method (from its `flatPath`): `projects/{projectsId}/eventThreatDetectionSettings`. |
+| `pageSize` | query | integer (int32) | no | — |
+| `pageToken` | query | string | no | — In the REST JSON response the field is `nextPageToken` (`ListEventThreatDetectionCustomModulesResponse`); pass its value as `pageToken`. |
+
+### `securitycenter.projects.eventThreatDetectionSettings.customModules.listDescendant` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `parent` | path | string | yes | Format for this method (from its `flatPath`): `projects/{projectsId}/eventThreatDetectionSettings`. |
+| `pageSize` | query | integer (int32) | no | — |
+| `pageToken` | query | string | no | — In the REST JSON response the field is `nextPageToken` (`ListDescendantEventThreatDetectionCustomModulesResponse`); pass its value as `pageToken`. |
+
+### `securitycenter.projects.eventThreatDetectionSettings.customModules.patch` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Format for this method (from its `flatPath`): `projects/{projectsId}/eventThreatDetectionSettings/customModules/{customModulesId}`. |
+| `updateMask` | query | string (google-fieldmask) | no | — |
+
+### `securitycenter.projects.eventThreatDetectionSettings.effectiveCustomModules.get` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Format for this method (from its `flatPath`): `projects/{projectsId}/eventThreatDetectionSettings/effectiveCustomModules/{effectiveCustomModulesId}`. |
+
+### `securitycenter.projects.eventThreatDetectionSettings.effectiveCustomModules.list` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `parent` | path | string | yes | Format for this method (from its `flatPath`): `projects/{projectsId}/eventThreatDetectionSettings`. |
+| `pageSize` | query | integer (int32) | no | — |
+| `pageToken` | query | string | no | — In the REST JSON response the field is `nextPageToken` (`ListEffectiveEventThreatDetectionCustomModulesResponse`); pass its value as `pageToken`. |
+
+### `securitycenter.projects.eventThreatDetectionSettings.validateCustomModule` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `parent` | path | string | yes | Format for this method (from its `flatPath`): `projects/{projectsId}/eventThreatDetectionSettings`. |
+
+### `securitycenter.projects.findings.bulkMute` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `parent` | path | string | yes | Format for this method (from its `flatPath`): `projects/{projectsId}`. |
+
+### `securitycenter.projects.getContainerThreatDetectionSettings` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Format for this method (from its `flatPath`): `projects/{projectsId}/containerThreatDetectionSettings`. |
+
+### `securitycenter.projects.getEventThreatDetectionSettings` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Format for this method (from its `flatPath`): `projects/{projectsId}/eventThreatDetectionSettings`. |
+
+### `securitycenter.projects.getRapidVulnerabilityDetectionSettings` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Format for this method (from its `flatPath`): `projects/{projectsId}/rapidVulnerabilityDetectionSettings`. |
+
+### `securitycenter.projects.getSecurityCenterSettings` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Format for this method (from its `flatPath`): `projects/{projectsId}/securityCenterSettings`. |
+
+### `securitycenter.projects.getSecurityHealthAnalyticsSettings` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Format for this method (from its `flatPath`): `projects/{projectsId}/securityHealthAnalyticsSettings`. |
+
+### `securitycenter.projects.getVirtualMachineThreatDetectionSettings` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Format for this method (from its `flatPath`): `projects/{projectsId}/virtualMachineThreatDetectionSettings`. |
+
+### `securitycenter.projects.getWebSecurityScannerSettings` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Format for this method (from its `flatPath`): `projects/{projectsId}/webSecurityScannerSettings`. |
+
+### `securitycenter.projects.locations.clusters.containerThreatDetectionSettings.calculate` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/clusters/{clustersId}/containerThreatDetectionSettings`. |
+| `showEligibleModulesOnly` | query | boolean | no | — |
+
+### `securitycenter.projects.locations.clusters.getContainerThreatDetectionSettings` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/clusters/{clustersId}/containerThreatDetectionSettings`. |
+
+### `securitycenter.projects.locations.clusters.updateContainerThreatDetectionSettings` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/clusters/{clustersId}/containerThreatDetectionSettings`. |
+| `updateMask` | query | string (google-fieldmask) | no | — |
+
+### `securitycenter.projects.locations.muteConfigs.delete` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/muteConfigs/{muteConfigsId}`. |
+
+### `securitycenter.projects.locations.muteConfigs.get` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/muteConfigs/{muteConfigsId}`. |
+
+### `securitycenter.projects.locations.muteConfigs.patch` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/muteConfigs/{muteConfigsId}`. |
+| `updateMask` | query | string (google-fieldmask) | no | — |
+
+### `securitycenter.projects.muteConfigs.create` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `parent` | path | string | yes | Format for this method (from its `flatPath`): `projects/{projectsId}`. |
+| `muteConfigId` | query | string | no | — |
+
+### `securitycenter.projects.muteConfigs.delete` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Format for this method (from its `flatPath`): `projects/{projectsId}/muteConfigs/{muteConfigsId}`. |
+
+### `securitycenter.projects.muteConfigs.get` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Format for this method (from its `flatPath`): `projects/{projectsId}/muteConfigs/{muteConfigsId}`. |
+
+### `securitycenter.projects.muteConfigs.list` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `parent` | path | string | yes | Format for this method (from its `flatPath`): `projects/{projectsId}`. |
+| `pageSize` | query | integer (int32) | no | — |
+| `pageToken` | query | string | no | — In the REST JSON response the field is `nextPageToken` (`ListMuteConfigsResponse`); pass its value as `pageToken`. |
+
+### `securitycenter.projects.muteConfigs.patch` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Format for this method (from its `flatPath`): `projects/{projectsId}/muteConfigs/{muteConfigsId}`. |
+| `updateMask` | query | string (google-fieldmask) | no | — |
+
+### `securitycenter.projects.notificationConfigs.create` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `parent` | path | string | yes | Format for this method (from its `flatPath`): `projects/{projectsId}`. |
+| `configId` | query | string | no | — |
+
+### `securitycenter.projects.notificationConfigs.delete` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Format for this method (from its `flatPath`): `projects/{projectsId}/notificationConfigs/{notificationConfigsId}`. |
+
+### `securitycenter.projects.notificationConfigs.get` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Format for this method (from its `flatPath`): `projects/{projectsId}/notificationConfigs/{notificationConfigsId}`. |
+
+### `securitycenter.projects.notificationConfigs.list` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `parent` | path | string | yes | Format for this method (from its `flatPath`): `projects/{projectsId}`. |
+| `pageSize` | query | integer (int32) | no | — |
+| `pageToken` | query | string | no | — In the REST JSON response the field is `nextPageToken` (`ListNotificationConfigsResponse`); pass its value as `pageToken`. |
+
+### `securitycenter.projects.notificationConfigs.patch` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Format for this method (from its `flatPath`): `projects/{projectsId}/notificationConfigs/{notificationConfigsId}`. |
+| `updateMask` | query | string (google-fieldmask) | no | — |
+
+### `securitycenter.projects.rapidVulnerabilityDetectionSettings.calculate` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Format for this method (from its `flatPath`): `projects/{projectsId}/rapidVulnerabilityDetectionSettings`. |
+
+### `securitycenter.projects.securityHealthAnalyticsSettings.calculate` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Format for this method (from its `flatPath`): `projects/{projectsId}/securityHealthAnalyticsSettings`. |
+| `showEligibleModulesOnly` | query | boolean | no | — |
+
+### `securitycenter.projects.securityHealthAnalyticsSettings.customModules.create` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `parent` | path | string | yes | Format for this method (from its `flatPath`): `projects/{projectsId}/securityHealthAnalyticsSettings`. |
+
+### `securitycenter.projects.securityHealthAnalyticsSettings.customModules.delete` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Format for this method (from its `flatPath`): `projects/{projectsId}/securityHealthAnalyticsSettings/customModules/{customModulesId}`. |
+
+### `securitycenter.projects.securityHealthAnalyticsSettings.customModules.get` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Format for this method (from its `flatPath`): `projects/{projectsId}/securityHealthAnalyticsSettings/customModules/{customModulesId}`. |
+
+### `securitycenter.projects.securityHealthAnalyticsSettings.customModules.list` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `parent` | path | string | yes | Format for this method (from its `flatPath`): `projects/{projectsId}/securityHealthAnalyticsSettings`. |
+| `pageSize` | query | integer (int32) | no | — |
+| `pageToken` | query | string | no | — In the REST JSON response the field is `nextPageToken` (`ListSecurityHealthAnalyticsCustomModulesResponse`); pass its value as `pageToken`. |
+
+### `securitycenter.projects.securityHealthAnalyticsSettings.customModules.listDescendant` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `parent` | path | string | yes | Format for this method (from its `flatPath`): `projects/{projectsId}/securityHealthAnalyticsSettings`. |
+| `pageSize` | query | integer (int32) | no | — |
+| `pageToken` | query | string | no | — In the REST JSON response the field is `nextPageToken` (`ListDescendantSecurityHealthAnalyticsCustomModulesResponse`); pass its value as `pageToken`. |
+
+### `securitycenter.projects.securityHealthAnalyticsSettings.customModules.patch` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Format for this method (from its `flatPath`): `projects/{projectsId}/securityHealthAnalyticsSettings/customModules/{customModulesId}`. |
+| `updateMask` | query | string (google-fieldmask) | no | — |
+
+### `securitycenter.projects.securityHealthAnalyticsSettings.customModules.simulate` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `parent` | path | string | yes | Format for this method (from its `flatPath`): `projects/{projectsId}/securityHealthAnalyticsSettings`. |
+
+### `securitycenter.projects.securityHealthAnalyticsSettings.effectiveCustomModules.get` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Format for this method (from its `flatPath`): `projects/{projectsId}/securityHealthAnalyticsSettings/effectiveCustomModules/{effectiveCustomModulesId}`. |
+
+### `securitycenter.projects.securityHealthAnalyticsSettings.effectiveCustomModules.list` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `parent` | path | string | yes | Format for this method (from its `flatPath`): `projects/{projectsId}/securityHealthAnalyticsSettings`. |
+| `pageSize` | query | integer (int32) | no | — |
+| `pageToken` | query | string | no | — In the REST JSON response the field is `nextPageToken` (`ListEffectiveSecurityHealthAnalyticsCustomModulesResponse`); pass its value as `pageToken`. |
+
+### `securitycenter.projects.sources.findings.externalSystems.patch` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Format for this method (from its `flatPath`): `projects/{projectsId}/sources/{sourcesId}/findings/{findingsId}/externalSystems/{externalSystemsId}`. |
+| `updateMask` | query | string (google-fieldmask) | no | — |
+
+### `securitycenter.projects.sources.findings.group` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `parent` | path | string | yes | Format for this method (from its `flatPath`): `projects/{projectsId}/sources/{sourcesId}`. |
+
+### `securitycenter.projects.sources.findings.list` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `parent` | path | string | yes | Format for this method (from its `flatPath`): `projects/{projectsId}/sources/{sourcesId}`. |
+| `compareDuration` | query | string (google-duration) | no | — |
+| `fieldMask` | query | string (google-fieldmask) | no | — |
+| `filter` | query | string | no | — |
+| `orderBy` | query | string | no | — |
+| `pageSize` | query | integer (int32) | no | — |
+| `pageToken` | query | string | no | — In the REST JSON response the field is `nextPageToken` (`ListFindingsResponse`); pass its value as `pageToken`. |
+| `readTime` | query | string (google-datetime) | no | — |
+
+### `securitycenter.projects.sources.findings.patch` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Format for this method (from its `flatPath`): `projects/{projectsId}/sources/{sourcesId}/findings/{findingsId}`. |
+| `updateMask` | query | string (google-fieldmask) | no | — |
+
+### `securitycenter.projects.sources.findings.setMute` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Format for this method (from its `flatPath`): `projects/{projectsId}/sources/{sourcesId}/findings/{findingsId}`. |
+
+### `securitycenter.projects.sources.findings.setState` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Format for this method (from its `flatPath`): `projects/{projectsId}/sources/{sourcesId}/findings/{findingsId}`. |
+
+### `securitycenter.projects.sources.findings.updateSecurityMarks` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Format for this method (from its `flatPath`): `projects/{projectsId}/sources/{sourcesId}/findings/{findingsId}/securityMarks`. |
+| `startTime` | query | string (google-datetime) | no | — |
+| `updateMask` | query | string (google-fieldmask) | no | — |
+
+### `securitycenter.projects.sources.list` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `parent` | path | string | yes | Format for this method (from its `flatPath`): `projects/{projectsId}`. |
+| `pageSize` | query | integer (int32) | no | — |
+| `pageToken` | query | string | no | — In the REST JSON response the field is `nextPageToken` (`ListSourcesResponse`); pass its value as `pageToken`. |
+
+### `securitycenter.projects.updateContainerThreatDetectionSettings` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Format for this method (from its `flatPath`): `projects/{projectsId}/containerThreatDetectionSettings`. |
+| `updateMask` | query | string (google-fieldmask) | no | — |
+
+### `securitycenter.projects.updateEventThreatDetectionSettings` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Format for this method (from its `flatPath`): `projects/{projectsId}/eventThreatDetectionSettings`. |
+| `updateMask` | query | string (google-fieldmask) | no | — |
+
+### `securitycenter.projects.updateRapidVulnerabilityDetectionSettings` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Format for this method (from its `flatPath`): `projects/{projectsId}/rapidVulnerabilityDetectionSettings`. |
+| `updateMask` | query | string (google-fieldmask) | no | — |
+
+### `securitycenter.projects.updateSecurityHealthAnalyticsSettings` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Format for this method (from its `flatPath`): `projects/{projectsId}/securityHealthAnalyticsSettings`. |
+| `updateMask` | query | string (google-fieldmask) | no | — |
+
+### `securitycenter.projects.updateVirtualMachineThreatDetectionSettings` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Format for this method (from its `flatPath`): `projects/{projectsId}/virtualMachineThreatDetectionSettings`. |
+| `updateMask` | query | string (google-fieldmask) | no | — |
+
+### `securitycenter.projects.updateWebSecurityScannerSettings` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Format for this method (from its `flatPath`): `projects/{projectsId}/webSecurityScannerSettings`. |
+| `updateMask` | query | string (google-fieldmask) | no | — |
+
+### `securitycenter.projects.virtualMachineThreatDetectionSettings.calculate` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Format for this method (from its `flatPath`): `projects/{projectsId}/virtualMachineThreatDetectionSettings`. |
+| `showEligibleModulesOnly` | query | boolean | no | — |
+
+### `securitycenter.projects.webSecurityScannerSettings.calculate` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Format for this method (from its `flatPath`): `projects/{projectsId}/webSecurityScannerSettings`. |
+| `showEligibleModulesOnly` | query | boolean | no | — |
 
 ## Notes
 
-- Generated from the Discovery document(s) v1, v1beta2, v1beta1 of `securitycenter` (retrieved 2026-11-14). Resources on this page: organizations, projects.
-- The Required column is `yes` for path variables and required parameters, and `conditional` when the description says "Required if ..." (mutually exclusive alternatives), when a `parent.child` parameter is required only inside an optional parent message or one branch of a oneof. Path variables are `yes` unless a note below names an alternative route without them.
-- Message schemas (the request and response types named above) are listed under `references/rest-schemas/securitycenter/`; they are the `schemas` section of the Discovery documents in Source.
+- Generated from the Discovery document(s) v1, v1beta2, v1beta1 of `securitycenter` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/securitycenter.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261023) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/securitycenter.v1.json, v1beta2 (revision 20261023) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/securitycenter.v1beta2.json, v1beta1 (revision 20261023) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/securitycenter.v1beta1.json). Resources on this page: organizations, projects.
+- The Required column is `yes` for path variables and required parameters, and `conditional` when the description says "Required if ..." (mutually exclusive alternatives), when a `parent.child` parameter is required only inside an optional parent message or one branch of a oneof, or when the description says that some requests must specify it (for example, `options.requestedPolicyVersion` must be 3 to get a policy with conditional role bindings). Path variables are `yes` unless a note below names an alternative route without them.
+- Message schemas (the request and response types named above) are listed under `references/rest-schemas/securitycenter/`; they are the `schemas` section of the pinned Discovery documents linked on the `Generated from` line.
 - Deprecated methods (`deprecated: true` in Discovery): `securitycenter.organizations.updateOrganizationSettings`, `securitycenter.projects.assets.group`, `securitycenter.projects.assets.list`. Avoid them in new code.
-- Regional endpoints: the Discovery document (`securitycenter` v1, revision 20261023) also lists 3 endpoints of the form `https://securitycenter.LOCATION.rep.googleapis.com/` (Regional Endpoint), for LOCATION in `eu`, `me-central2`, `us`. The method URLs above use the global host `https://securitycenter.googleapis.com/`; to send a request through one of these endpoints, replace the host with the endpoint for the resource's location (for example `https://securitycenter.me-central2.rep.googleapis.com/`) and keep the path.
+- Regional endpoints: the Discovery documents (`securitycenter` v1 revision 20261023, v1beta2 revision 20261023, v1beta1 revision 20261023) each list 3 endpoints of the form `https://securitycenter.LOCATION.rep.googleapis.com/` (Regional Endpoint), for LOCATION in `eu`, `me-central2`, `us`. The method URLs above use the global host `https://securitycenter.googleapis.com/`; to send a request through one of these endpoints, replace the host with the endpoint for the resource's location (for example `https://securitycenter.me-central2.rep.googleapis.com/`) and keep the path.
 - Source: https://securitycenter.googleapis.com/$discovery/rest?version=v1, https://securitycenter.googleapis.com/$discovery/rest?version=v1beta2, https://securitycenter.googleapis.com/$discovery/rest?version=v1beta1 (https://developers.google.com/discovery)
 
 ## Related
