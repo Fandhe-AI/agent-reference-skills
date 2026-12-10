@@ -89,12 +89,12 @@ Attributes specific to JVM:
 ## Notes
 
 - Source: https://kotlinlang.org/docs/maven-kotlin-compiler.html (`JetBrains/kotlin-web-site` commit `d37bdfc24c84752337ad01c57d18f3df7ee0e2e0`, retrieved 2026-12-10): `languageVersion` / `apiVersion` accept 2.2 to 2.6 (2.6 Experimental) and `jvmTarget` / `jdkRelease` accept up to 28. In Maven projects, generation of the compiler reference index (default in 2.5.0, see the 2.5.0 release notes) requires incremental compilation to be enabled.
+
 ### How the JVM-specific options interact
 
 - If you don't set `jvmTarget` explicitly, the Kotlin Maven plugin uses the `jdkRelease` value, or the default `1.8` if `jdkRelease` isn't set either.
 - The JDK that the compiler uses is defined by the `jdkHome` option. If you don't set `jdkHome` explicitly, the Kotlin Maven plugin passes the toolchain's JDK to the compiler as `jdkHome`. You can specify the toolchain's JDK in the `maven-toolchains-plugin` or the `jdkToolchain` option. An explicit `jdkHome` value always takes precedence over the toolchain.
 - Neither the `jdkHome` option nor the toolchain affects the `jvmTarget` option.
-- Source: https://kotlinlang.org/docs/maven-kotlin-compiler.html (kotlin-web-site 2f28ab9, fetched 2026-11-14)
 
 ## Related
 

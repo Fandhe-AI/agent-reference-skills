@@ -41,7 +41,7 @@ Channel types differ in how many elements they store and whether `send()` can su
 
 | Type | Behavior |
 | --- | --- |
-| Unlimited | Grows indefinitely; `send()` never suspends (`OutOfMemoryException` if memory runs out) |
+| Unlimited | Grows indefinitely; `send()` never suspends (`OutOfMemoryError` on the JVM if memory runs out) |
 | Buffered | Bounded by the given size; `send()` suspends when full |
 | Rendezvous (default) | No buffer; `send()` and `receive()` suspend until the other is called |
 | Conflated | A new element overwrites the previous one; `send()` never suspends and the receiver always gets the latest element |
@@ -152,6 +152,7 @@ println("Initial element is available immediately: $nextElement") // no initial 
 - The official samples call `produce` without an opt-in; in kotlinx.coroutines 1.11.0 `CoroutineScope.produce` is `@ExperimentalCoroutinesApi`, so real code needs `@OptIn(ExperimentalCoroutinesApi::class)`.
 
 - Source: https://kotlinlang.org/docs/channels.html (docs text re-checked against `Kotlin/kotlinx.coroutines` commit `8de702c6c9d4767607f43e6228825c60ae1c6841`, retrieved 2026-12-10; library version unchanged at 1.11.0). The channel interfaces / types section is new on the official page; the examples below it are unchanged.
+- Corrected from the official docs: the official table writes `OutOfMemoryException`, which is not a JVM or Kotlin type; the JVM throws `java.lang.OutOfMemoryError` (see `basics/exceptions.md`).
 
 ## Related
 

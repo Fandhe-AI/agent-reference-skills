@@ -115,7 +115,7 @@ inline fun <T, R> T.customLet(block: (T) -> R): R {
 | `-Xreturn-value-checker=disable` | compiler option | Disables the checker |
 | `returnValueCheckerMode` | Gradle DSL property | Mode for main source sets (`ReturnValueCheckerMode`, Experimental `@OptIn(ExperimentalKotlinGradlePluginApi::class)`) |
 | `returnValueCheckerModeForTests` | Gradle DSL property | Mode for non-main source sets; defaults to `returnValueCheckerMode` |
-| `@MustUseReturnValues` | annotation | Marks a file, class or function whose results must be used |
+| `@MustUseReturnValues` | annotation | Marks a file or class whose results must be used |
 | `@IgnorableReturnValue` | annotation | Suppresses reports for a function whose result may be ignored |
 
 ## Notes

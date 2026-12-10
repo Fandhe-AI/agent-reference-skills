@@ -46,6 +46,7 @@ Supported libraries (status):
 ## Notes
 
 - Source: https://kotlinlang.org/docs/ksp-overview.html (`JetBrains/kotlin-web-site` commit `d37bdfc24c84752337ad01c57d18f3df7ee0e2e0`, retrieved 2026-12-10). Changed versus the previous pin 2f28ab9 / 2026-11-14: the official page now renders kspVersion 2.3.15 / kotlinVersion 2.5.0; the table lists Room 2.x and 3.x separately, Dagger, Hilt and DeepLinkDispatch are officially supported, and Koin Annotations is deprecated in favor of the Koin Compiler Plugin.
+- Source inconsistency: the table above says KSP 2.3.15 supports KGP `2.3.20-2.4.x`, while the same official docs render `kotlinVersion` 2.5.0 with KSP 2.3.15 in the quickstart (`compiler/ksp-quickstart.md`). The table is kept verbatim; treat the KGP range as not yet updated for 2.5 on the official page.
 - KSP hides compiler changes behind a well-defined API, so processors need less maintenance; trade-off: KSP-based processors can't examine expressions or statements, and can't modify source code. KSP models declarations and type information, not function bodies.
 - Compilation flow: KSP loads and runs the processors; processors analyze the source code and its dependencies through symbols and types and generate new files (source files, resources) but cannot modify existing files; the Kotlin compiler then compiles the original source together with the generated code.
 - Typical use cases: dependency injection (Dagger), serialization (Moshi), database management (Room).
