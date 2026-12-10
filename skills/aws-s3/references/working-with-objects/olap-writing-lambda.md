@@ -21,182 +21,6 @@ To learn about complete end-to-end procedures for some S3 Object Lambda tasks, s
 This section assumes that your Object Lambda Access Point is configured to call the Lambda function for `GetObject`. S3 Object Lambda includes the Amazon S3 API operation, `WriteGetObjectResponse`, which enables the Lambda function to provide customized data and response headers to the `GetObject` caller. 
 
 `WriteGetObjectResponse` gives you extensive control over the status code, response headers, and response body, based on your processing needs. You can use `WriteGetObjectResponse` to respond with the whole transformed object, portions of the transformed object, or other responses based on the context of your application. The following section shows unique examples of using the `WriteGetObjectResponse` API operation.
-- **Example 1:** Respond with HTTP status code 403 (Forbidden) 
-- **Example 2:** Respond with a transformed image
-- **Example 3:** Stream compressed content
-
-**Example 1: Respond with HTTP status code 403 (Forbidden)**
-
-You can use `WriteGetObjectResponse` to respond with the HTTP status code 403 (Forbidden) based on the content of the object.
-
-#### Python
-
-```python
-import boto3
-import requests 
-
-def handler(event, context):
-    s3 = boto3.client('s3')
-
-    """
-    Retrieve the operation context object from the event. This object indicates where the WriteGetObjectResponse request
-    should be delivered and contains a presigned URL in 'inputS3Url' where we can download the requested object from.
-    The 'userRequest' object has information related to the user who made this 'GetObject' request to 
-    S3 Object Lambda.
-    """
-    get_context = event["getObjectContext"]
-    user_request_headers = event["userRequest"]["headers"]
-
-    route = get_context["outputRoute"]
-    token = get_context["outputToken"]
-    s3_url = get_context["inputS3Url"]
-
-    # Check for the presence of a 'CustomHeader' header and deny or allow based on that header.
-    is_token_present = "SuperSecretToken" in user_request_headers
-
-    if is_token_present:
-        # If the user presented our custom 'SuperSecretToken' header, we send the requested object back to the user.
-        response = requests.get(s3_url)
-        s3.write_get_object_response(RequestRoute=route, RequestToken=token, Body=response.content)
-    else:
-        # If the token is not present, we send an error back to the user. 
-        s3.write_get_object_response(RequestRoute=route, RequestToken=token, StatusCode=403,
-        ErrorCode="NoSuperSecretTokenFound", ErrorMessage="The request was not secret enough.")
-
-    # Gracefully exit the Lambda function.
-    return { 'status_code': 200 }
-```
-
-#### Node.js
-
-```javascript
-const { S3 } = require('aws-sdk');
-const axios = require('axios').default;
-
-exports.handler = async (event) => {
-    const s3 = new S3();
-
-    // Retrieve the operation context object from the event. This object indicates where the WriteGetObjectResponse request
-    // should be delivered and contains a presigned URL in 'inputS3Url' where we can download the requested object from.
-    // The 'userRequest' object has information related to the user who made this 'GetObject' request to S3 Object Lambda.
-    const { userRequest, getObjectContext } = event;
-    const { outputRoute, outputToken, inputS3Url } = getObjectContext;
-
-    // Check for the presence of a 'CustomHeader' header and deny or allow based on that header.
-    const isTokenPresent = Object
-        .keys(userRequest.headers)
-        .includes("SuperSecretToken");
-
-    if (!isTokenPresent) {
-        // If the token is not present, we send an error back to the user. The 'await' in front of the request
-        // indicates that we want to wait for this request to finish sending before moving on. 
-        await s3.writeGetObjectResponse({
-            RequestRoute: outputRoute,
-            RequestToken: outputToken,
-            StatusCode: 403,
-            ErrorCode: "NoSuperSecretTokenFound",
-            ErrorMessage: "The request was not secret enough.",
-        }).promise();
-    } else {
-        // If the user presented our custom 'SuperSecretToken' header, we send the requested object back to the user.
-        // Again, note the presence of 'await'.
-        const presignedResponse = await axios.get(inputS3Url);
-        await s3.writeGetObjectResponse({
-            RequestRoute: outputRoute,
-            RequestToken: outputToken,
-            Body: presignedResponse.data,
-        }).promise();
-    }
-
-    // Gracefully exit the Lambda function.
-    return { statusCode: 200 };
-}
-```
-
-**Example 2: Respond with a transformed image**
-
-When performing an image transformation, you might find that you need all the bytes of the source object before you can start processing them. In this case, your `WriteGetObjectResponse` request returns the whole object to the requesting application in one call.
-
-#### Node.js
-
-```javascript
-const { S3 } = require('aws-sdk');
-const axios = require('axios').default;
-const sharp = require('sharp');
-
-exports.handler = async (event) => {
-    const s3 = new S3();
-
-    // Retrieve the operation context object from the event. This object indicates where the WriteGetObjectResponse request
-    // should be delivered and has a presigned URL in 'inputS3Url' where we can download the requested object from.
-    const { getObjectContext } = event;
-    const { outputRoute, outputToken, inputS3Url } = getObjectContext;
-
-    // In this case, we're resizing .png images that are stored in S3 and are accessible through the presigned URL
-    // 'inputS3Url'.
-    const { data } = await axios.get(inputS3Url, { responseType: 'arraybuffer' });
-
-    // Resize the image.
-    const resized = await sharp(data)
-        .resize({ width: 256, height: 256 })
-        .toBuffer();
-
-    // Send the resized image back to the client.
-    await s3.writeGetObjectResponse({
-        RequestRoute: outputRoute,
-        RequestToken: outputToken,
-        Body: resized,
-    }).promise();
-
-    // Gracefully exit the Lambda function.
-    return { statusCode: 200 };
-}
-```
-
-**Example 3: Stream compressed content**
-
-When you're compressing objects, compressed data is produced incrementally. Consequently, you can use your `WriteGetObjectResponse` request to return the compressed data as soon as it's ready. As shown in this example, you don't need to know the length of the completed transformation.
-
-#### Node.js
-
-```javascript
-const { S3 } = require('aws-sdk');
-const axios = require('axios').default;
-const zlib = require('zlib');
-
-exports.handler = async (event) => {
-    const s3 = new S3();
-
-    // Retrieve the operation context object from the event. This object indicates where the WriteGetObjectResponse request
-    // should be delivered and has a presigned URL in 'inputS3Url' where we can download the requested object from.
-    const { getObjectContext } = event;
-    const { outputRoute, outputToken, inputS3Url } = getObjectContext;
-
-    // Download the object from S3 and process it as a stream, because it might be a huge object and we don't want to
-    // buffer it in memory. Note the use of 'await' because we want to wait for 'writeGetObjectResponse' to finish 
-    // before we can exit the Lambda function. 
-    await axios({
-        method: 'GET',
-        url: inputS3Url,
-        responseType: 'stream',
-    }).then(
-        // Gzip the stream.
-        response => response.data.pipe(zlib.createGzip())
-    ).then(
-        // Finally send the gzip-ed stream back to the client.
-        stream => s3.writeGetObjectResponse({
-            RequestRoute: outputRoute,
-            RequestToken: outputToken,
-            Body: stream,
-            ContentType: "text/plain",
-            ContentEncoding: "gzip",
-        }).promise()
-    );
-
-    // Gracefully exit the Lambda function.
-    return { statusCode: 200 };
-}
-```
 
 > [!NOTE]
 > Although S3 Object Lambda allows up to 60 seconds to send a complete response to the caller through the `WriteGetObjectResponse` request, the actual amount of time available might be less. For example, your Lambda function timeout might be less than 60 seconds. In other cases, the caller might have more stringent timeouts.
@@ -222,7 +46,7 @@ For the request syntax URI parameters, see [`HeadObject`](https://docs.aws.amazo
 
 The following example shows a Lambda JSON input payload for `HeadObject`.
 
-Adapted (not in the official docs): the `**` characters around the key names are removed; the handler examples on this page read the keys as `headObjectContext` and `inputS3Url`.
+Adapted (not in the official docs): the `**` characters around the key names are removed; the `HeadObject` section of this page names the keys `headObjectContext` and `inputS3Url`.
 
 ```json
 {
@@ -314,41 +138,6 @@ The following example shows the structure of the Lambda response JSON for `HeadO
 }
 ```
 
-The following example shows how to use the presigned URL to populate your response by modifying the header values as needed before returning the JSON.
-
-Adapted (not in the official docs): the `print(event)` line is removed because the event contains the presigned URL (`inputS3Url`).
-
-```python
-import requests
-
-def lambda_handler(event, context):
-    # Extract the presigned URL from the input.
-    s3_url = event["headObjectContext"]["inputS3Url"]
-
-    # Get the head of the object from S3.     
-    response = requests.head(s3_url)
-    
-    # Return the error to S3 Object Lambda (if applicable).           
-    if (response.status_code >= 400):
-        return {
-            "statusCode": response.status_code,
-            "errorCode": "RequestFailure",                         
-            "errorMessage": "Request to S3 failed"    
-    }
-    
-    # Store the headers in a dictionary.
-    response_headers = dict(response.headers)
-
-    # This obscures Content-Type in a transformation, it is optional to add
-    response_headers["Content-Type"] = "" 
-
-    # Return the headers to S3 Object Lambda.     
-    return {
-        "statusCode": response.status_code,
-        "headers": response_headers     
-        }
-```
-
 ### Working with `ListObjects` requests in Lambda
 
 This section assumes that your Object Lambda Access Point is configured to call the Lambda function for `ListObjects`. Lambda will receive the JSON payload with a new object named `listObjectsContext`. `listObjectsContext`contains a single property, `inputS3Url`, which is a presigned URL for the supporting access point for `ListObjects`.
@@ -365,7 +154,7 @@ For the request syntax URI parameters, see [`ListObjects`](https://docs.aws.amaz
 
 The following example shows the Lambda JSON input payload for `ListObjects`.
 
-Adapted (not in the official docs): the `**` characters around the key names are removed; the handler examples on this page read the keys as `listObjectsContext` and `inputS3Url`. The comma after the `inputS3Url` value is removed, as in the `HeadObject` payload example.
+Adapted (not in the official docs): the `**` characters around the key names are removed; the `ListObjects` section of this page names the keys `listObjectsContext` and `inputS3Url`. The comma after the `inputS3Url` value is removed, as in the `HeadObject` payload example.
 
 ```json
 {
@@ -413,74 +202,6 @@ Adapted (not in the official docs): the `**` characters around the key names are
 Your Lambda function should return a JSON object that contains the status code, list XML result, or error information that will be returned from S3 Object Lambda.
 
 S3 Object Lambda does not process or validate `listResultXml`, but instead forwards it to `ListObjects` caller. For `listBucketResult`, S3 Object Lambda expects certain properties to be of a specific type and will throw exceptions if it cannot parse them. `listResultXml` and `listBucketResult` can not be provided at the same time.
-
-The following example demonstrates how to use the presigned URL to call Amazon S3 and use the result to populate a response, including error checking.
-
-```python
-import requests 
-import xmltodict
-
-def lambda_handler(event, context):
-    # Extract the presigned URL from the input.
-    s3_url = event["listObjectsContext"]["inputS3Url"]
-
-
-    # Get the head of the object from Amazon S3.
-    response = requests.get(s3_url)
-
-    # Return the error to S3 Object Lambda (if applicable).
-    if (response.status_code >= 400):
-        error = xmltodict.parse(response.content)
-        return {
-            "statusCode": response.status_code,
-            "errorCode": error["Error"]["Code"],
-            "errorMessage": error["Error"]["Message"]
-        }
-
-    # Store the XML result in a dict.
-    response_dict = xmltodict.parse(response.content)
-
-    # This obscures StorageClass in a transformation, it is optional to add
-    for item in response_dict['ListBucketResult']['Contents']:
-        item['StorageClass'] = ""
-
-    # Convert back to XML.
-    listResultXml = xmltodict.unparse(response_dict)
-    
-    # Create response with listResultXml.
-    response_with_list_result_xml = {
-        'statusCode': 200,
-        'listResultXml': listResultXml
-    }
-
-    # Create response with listBucketResult.
-    response_dict['ListBucketResult'] = sanitize_response_dict(response_dict['ListBucketResult'])
-    response_with_list_bucket_result = {
-        'statusCode': 200,
-        'listBucketResult': response_dict['ListBucketResult']
-    }
-
-    # Return the list to S3 Object Lambda.
-    # Can return response_with_list_result_xml or response_with_list_bucket_result
-    return response_with_list_result_xml
-
-# Converting the response_dict's key to correct casing
-def sanitize_response_dict(response_dict: dict):
-    new_response_dict = dict()
-    for key, value in response_dict.items():
-        new_key = key[0].lower() + key[1:] if key != "ID" else 'id'
-        if type(value) == list:
-            newlist = []
-            for element in value:
-                if type(element) == type(dict()):
-                    element = sanitize_response_dict(element)
-                newlist.append(element)
-            value = newlist
-        elif type(value) == dict:
-            value = sanitize_response_dict(value)
-        new_response_dict[new_key] = value
-    return new_response_dict
-```
 
 The following example shows the structure of the Lambda response JSON for `ListObjects`.
 
@@ -536,7 +257,7 @@ For the request syntax URI parameters, see [`ListObjectsV2`](https://docs.aws.am
 
 The following example shows the Lambda JSON input payload for `ListObjectsV2`.
 
-Adapted (not in the official docs): the `**` characters around the key names are removed; the handler examples on this page read the keys as `listObjectsV2Context` and `inputS3Url`. The comma after the `inputS3Url` value is removed, as in the `HeadObject` payload example.
+Adapted (not in the official docs): the `**` characters around the key names are removed; the `ListObjectsV2` section of this page names the keys `listObjectsV2Context` and `inputS3Url`. The comma after the `inputS3Url` value is removed, as in the `HeadObject` payload example.
 
 ```json
 {
@@ -585,74 +306,6 @@ Your Lambda function should return a JSON object that contains the status code, 
 
 S3 Object Lambda does not process or validate `listResultXml`, but instead forwards it to `ListObjectsV2` caller. For `listBucketResult`, S3 Object Lambda expects certain properties to be of a specific type and will throw exceptions if it cannot parse them. `listResultXml` and `listBucketResult` can not be provided at the same time.
 
-The following example demonstrates how to use the presigned URL to call Amazon S3 and use the result to populate a response, including error checking.
-
-```python
-import requests 
-import xmltodict
-
-def lambda_handler(event, context):
-    # Extract the presigned URL from the input.
-    s3_url = event["listObjectsV2Context"]["inputS3Url"]
-
-
-    # Get the head of the object from Amazon S3.
-    response = requests.get(s3_url)
-
-    # Return the error to S3 Object Lambda (if applicable).
-    if (response.status_code >= 400):
-        error = xmltodict.parse(response.content)
-        return {
-            "statusCode": response.status_code,
-            "errorCode": error["Error"]["Code"],
-            "errorMessage": error["Error"]["Message"]
-        }
-
-    # Store the XML result in a dict.
-    response_dict = xmltodict.parse(response.content)
-
-    # This obscures StorageClass in a transformation, it is optional to add
-    for item in response_dict['ListBucketResult']['Contents']:
-        item['StorageClass'] = ""
-
-    # Convert back to XML.
-    listResultXml = xmltodict.unparse(response_dict)
-    
-    # Create response with listResultXml.
-    response_with_list_result_xml = {
-        'statusCode': 200,
-        'listResultXml': listResultXml
-    }
-
-    # Create response with listBucketResult.
-    response_dict['ListBucketResult'] = sanitize_response_dict(response_dict['ListBucketResult'])
-    response_with_list_bucket_result = {
-        'statusCode': 200,
-        'listBucketResult': response_dict['ListBucketResult']
-    }
-
-    # Return the list to S3 Object Lambda.
-    # Can return response_with_list_result_xml or response_with_list_bucket_result
-    return response_with_list_result_xml
-
-# Converting the response_dict's key to correct casing
-def sanitize_response_dict(response_dict: dict):
-    new_response_dict = dict()
-    for key, value in response_dict.items():
-        new_key = key[0].lower() + key[1:] if key != "ID" else 'id'
-        if type(value) == list:
-            newlist = []
-            for element in value:
-                if type(element) == type(dict()):
-                    element = sanitize_response_dict(element)
-                newlist.append(element)
-            value = newlist
-        elif type(value) == dict:
-            value = sanitize_response_dict(value)
-        new_response_dict[new_key] = value
-    return new_response_dict
-```
-
 The following example shows the structure of the Lambda response JSON for `ListObjectsV2`.
 
 ```json
@@ -699,10 +352,8 @@ The following example shows the structure of the Lambda response JSON for `ListO
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/olap-writing-lambda.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/olap-writing-lambda.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Caution: the `SuperSecretToken` request-header check in Example 1 only demonstrates how to return a 403 with `WriteGetObjectResponse`. The presence of a caller-supplied header is not authentication, so do not use it for access control; use IAM and access point policies for that.
-- Adapted (not in the official docs): the `HeadObject` Python example drops the `print(event)` line so that the presigned `inputS3Url` in the event is not written to the function logs.
-- Adapted (not in the official docs): in the `HeadObject`, `ListObjects`, and `ListObjectsV2` input payload examples, the source writes the keys as `"**headObjectContext**"`, `"**listObjectsContext**"`, `"**listObjectsV2Context**"`, and `"**inputS3Url**"`; the `**` characters are removed because the handler examples on the same page read `event["headObjectContext"]["inputS3Url"]`, `event["listObjectsContext"]["inputS3Url"]`, and `event["listObjectsV2Context"]["inputS3Url"]`. In the `ListObjects` and `ListObjectsV2` payload examples, the source also puts a comma after the `inputS3Url` value, directly before the closing `}`; it is removed so that the payload is valid JSON, as in the `HeadObject` payload example on the same page.
-- Omitted: the Python examples of Example 2 and Example 3. Example 2 calls `Image.ANTIALIAS`, which Pillow 10.0.0 removed (https://pillow.readthedocs.io/en/stable/releasenotes/10.0.0.html, retrieved 2026-12-10); Example 3 has `for data in self.__iter__()` without the closing colon, which is a Python syntax error.
+- Adapted (not in the official docs): in the `HeadObject`, `ListObjects`, and `ListObjectsV2` input payload examples, the source writes the keys as `"**headObjectContext**"`, `"**listObjectsContext**"`, `"**listObjectsV2Context**"`, and `"**inputS3Url**"`; the `**` characters are removed because the same page says that the payload "contains a key called `headObjectContext`. Inside the context, there is a single property called `inputS3Url`" and names the objects `listObjectsContext` and `listObjectsV2Context`. In the `ListObjects` and `ListObjectsV2` payload examples, the source also puts a comma after the `inputS3Url` value, directly before the closing `}`; it is removed so that the payload is valid JSON, as in the `HeadObject` payload example on the same page.
+- Omitted: the code examples of "Working with `GetObject` requests in Lambda" (Example 1: Respond with HTTP status code 403 (Forbidden), Example 2: Respond with a transformed image, Example 3: Stream compressed content) and the Python examples that call the presigned URL in the `HeadObject`, `ListObjects`, and `ListObjectsV2` sections. They call `inputS3Url` without the signed headers, while [Event context format and usage](./olap-event-context.md) says "If there are signed headers in the URL, the Lambda function must include these headers in the call to Amazon S3, except for the `Host` header"; the `ListObjects` and `ListObjectsV2` examples also fail when the list has zero or one object. In addition, the Python example of Example 2 calls `Image.ANTIALIAS`, which Pillow 10.0.0 removed (https://pillow.readthedocs.io/en/stable/releasenotes/10.0.0.html, retrieved 2026-12-10), and the Python example of Example 3 has `for data in self.__iter__()` without the closing colon.
 - Dropped languages: Java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 
 ## Related
