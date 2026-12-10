@@ -156,6 +156,8 @@ void main() {
 
 Sampler from `toImageSync` (slots are looked up once in the constructor):
 
+Adapted (not in the official docs): the cache is invalidated when the size or `radius` changes, and the previous image and the `Picture` are disposed (plus a `dispose()` for the last image).
+
 ```dart
 class SDFPainter {
   SDFPainter(this.sdfShader, this.renderShader)
@@ -171,11 +173,20 @@ class SDFPainter {
   final UniformVec2Slot _renderSize;
   final ImageSamplerSlot _renderTexture;
   Image? _sdf;
+  Size? _sdfGeneratedSize;
   bool isDirty = false;
-  double radius = 0.5;
+  double _radius = 0.5;
+
+  double get radius => _radius;
+  set radius(double value) {
+    if (value != _radius) {
+      _radius = value;
+      isDirty = true;
+    }
+  }
 
   void paint(Canvas canvas, Size size) {
-    if (_sdf == null || isDirty) {
+    if (_sdf == null || isDirty || _sdfGeneratedSize != size) {
       final recorder = PictureRecorder();
       final subCanvas = Canvas(recorder);
       final paint = Paint()..shader = sdfShader;
@@ -183,7 +194,11 @@ class SDFPainter {
       _sdfRadius.set(radius);
       subCanvas.drawRect(Rect.fromLTWH(0, 0, size.width, size.height), paint);
       final picture = recorder.endRecording();
+      final oldSdf = _sdf;
       _sdf = picture.toImageSync(size.width.toInt(), size.height.toInt());
+      picture.dispose();
+      oldSdf?.dispose();
+      _sdfGeneratedSize = size;
       isDirty = false;
     }
 
@@ -194,6 +209,11 @@ class SDFPainter {
       Rect.fromLTWH(0, 0, size.width, size.height),
       Paint()..shader = renderShader,
     );
+  }
+
+  void dispose() {
+    _sdf?.dispose();
+    _sdf = null;
   }
 }
 ```
@@ -232,6 +252,7 @@ cat foo.json
 - Colors: there is no built-in color type; use `vec4` RGBA. The output `fragColor` expects normalized `0.0` to `1.0` values with premultiplied alpha, unlike typical Flutter colors (`0-255`, unpremultiplied).
 - Samplers provide a `dart:ui` `Image` (decoded image, or `Scene.toImageSync` / `Picture.toImageSync`). The image uses `TileMode.clamp` by default; customizing the tile mode is not supported and must be emulated in the shader.
 - Performance: look up each uniform slot once and reuse it instead of calling `getUniformFloat` on every frame. Under Skia, loading a shader may be expensive because it compiles to the platform-specific shader at runtime; precache fragment program objects before an animation. Reuse a `FragmentShader` across frames rather than creating a new one per frame.
+- Adapted from the official docs: the `SDFPainter` sample (official code keeps a stale cached image on resize or `radius` change and never disposes the `Image` / `Picture`).
 - Source: https://docs.flutter.dev/ui/design/graphics/fragment-shaders (flutter/website `0a81940`, fetched 2026-12-10).
 - Shell example: variable and command-substitution quoting added relative to the official page (`cd "${FLUTTER}"`, `"$(find ...)"`) to survive paths with spaces.
 - Flutter fragment shaders (GLSL via `FragmentProgram`). Distinct from Rive, Theatre.js, and Motion effects (rive, theatrejs, motion skills) and from Metal / CUDA compute kernels (apple-silicon, nvidia-cuda skills); Impeller is the Flutter rendering backend.
