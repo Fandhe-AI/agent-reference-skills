@@ -1,10 +1,8 @@
 ---
 name: knip
 description: >
-  Knip (TypeScript / JavaScript 未使用コード検出ツール) リファレンス。
-  未使用ファイル・export・依存関係・型・列挙メンバー・循環依存 (circular dependencies / cycles) 検出、
-  auto-fix、unused subpaths (`--include-subpath-exports`)、--output-file、monorepo (workspaces)、catalog (pnpm / Yarn / Bun catalogs)、
-  knip.json / knip.config.ts、プラグイン、ignore、reporter (SARIF)、
+  Knip (TypeScript / JavaScript 未使用コード検出ツール) リファレンス。未使用ファイル・export・依存関係・型・列挙メンバー・循環依存 (circular dependencies / cycles) 検出、
+  suppressions (--suppress-all)、auto-fix、unused subpaths (--include-subpath-exports)、--output-file、monorepo (workspaces)、catalog (pnpm / Yarn / Bun catalogs)、knip.json / knip.config.ts、プラグイン、ignore、reporter (SARIF)、
   初回クリーンアップ (first cleanup)、段階導入 (adopt gradually)、how Knip works。
 user-invocable: false
 ---
@@ -12,7 +10,7 @@ user-invocable: false
 # Knip リファレンス
 
 Knip の公式ドキュメント全コアページを網羅したスキル。
-対象: Knip v6（6.45.1 時点の docs、2026-11-14 取得。npm latest 6.45.1）。6.41.0 → 6.45.1 の変更（`--output-file`・`--include-subpath-exports` / unused subpaths・プラグイン 207 件ほか）を反映済み。samples / scripts も同版へ追従。
+対象: Knip v6（6.55.0 時点の docs、2026-12-10 取得。npm latest 6.55.0、docs 原本は `webpro-nl/knip` のタグ `knip@6.55.0` の `packages/docs`）。6.45.1 → 6.55.0 の変更（bulk suppressions・`--suppress-all` / `--check-suppressions`、プラグイン 223 件、plugin inputs の `toModule` / `toEntryPath` 化ほか）を反映済み。変更の無かったページの `Source:` は旧取得日（knip@6.45.1 / 2026-11-14）のまま。samples は 6.55.0 の変更に影響されないため据え置き。
 ユーザーのタスクに応じて適切な README.md を読み、そこから個別ファイルへ辿ること。
 
 ## ディレクトリ構成
@@ -38,6 +36,7 @@ skills/knip/
     features/
       README.md
       auto-fix.md
+      bulk-suppressions.md
       catalogs.md
       compilers.md
       custom-elements.md
@@ -57,6 +56,7 @@ skills/knip/
       issue-reproduction.md
       namespace-imports.md
       performance.md
+      reject-new-suppressions.md
       troubleshooting.md
       using-knip-in-ci.md
       working-with-commonjs.md
@@ -120,9 +120,9 @@ skills/knip/
 | 機能一覧・ゼロ設定の仕組み・初回クリーンアップ後の対応を知りたい | overview | [references/overview/README.md](references/overview/README.md) |
 | エントリーファイル・プラグインの仕組み・内部動作を理解したい | explanations | [references/explanations/README.md](references/explanations/README.md) |
 | 導入理由・他ツールとの比較・移行手順を知りたい | explanations | [references/explanations/README.md](references/explanations/README.md) |
-| auto-fix・production mode・monorepo・catalogs・reporters (cycles / SARIF 出力を含む) を使いたい | features | [references/features/README.md](references/features/README.md) |
+| auto-fix・bulk suppressions (`--suppress-all`)・production mode・monorepo・catalogs・reporters (cycles / SARIF 出力を含む) を使いたい | features | [references/features/README.md](references/features/README.md) |
 | rules / filters・compilers・script parser を設定したい | features | [references/features/README.md](references/features/README.md) |
-| 段階導入 (adopt gradually)・プロジェクトファイル設定・トラブルシューティング・CI 統合 | guides | [references/guides/README.md](references/guides/README.md) |
+| 段階導入 (adopt gradually)・既存 issue の抑制と CI での新規抑制拒否・プロジェクトファイル設定・トラブルシューティング・CI 統合 | guides | [references/guides/README.md](references/guides/README.md) |
 | パフォーマンス最適化・CommonJS 対応・namespace imports | guides | [references/guides/README.md](references/guides/README.md) |
 | CLI フラグ・設定オプション・issue types・JSDoc タグ | reference | [references/reference/README.md](references/reference/README.md) |
 | FAQ・プラグイン一覧・統合ツール・既知の問題を調べたい | reference | [references/reference/README.md](references/reference/README.md) |

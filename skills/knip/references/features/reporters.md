@@ -41,7 +41,7 @@ Reporters without an `--output-file` keep writing to `stdout`. Files are written
 knip --reporter json
 ```
 
-Output is one line of JSON. The top level is an object with a single `issues` array; each element groups every issue found in one file:
+Output is one line of JSON. The top level has an `issues` array and a `suppressed` array; each element of `issues` groups every issue found in one file:
 
 ```json
 {
@@ -51,13 +51,15 @@ Output is one line of JSON. The top level is an object with a single `issues` ar
       "file": "src/math.ts",
       "exports": [{ "name": "factorial", "line": 12, "col": 14, "pos": 256 }]
     }
-  ]
+  ],
+  "suppressed": []
 }
 ```
 
 - `file`: path relative to the working directory
 - `owners`: `{ name }[]`, only when a `CODEOWNERS` file is found
 - one key per enabled issue type; items have `name` and optionally `namespace`, `line`, `col`, `pos`
+- `suppressed`: same shape as `issues`; holds the issues kept out of `issues` by the suppressions file (see Bulk Suppressions). Empty when there is no such file. Use it to track how much known debt is left, per file or per issue type.
 
 ### CODEOWNERS
 
@@ -173,4 +175,4 @@ Supports local files and npm packages. Can be repeated. Can also be set in the K
 ## Notes
 
 - Actions are pinned to full commit SHAs here; the upstream docs reference mutable tags (`@v4`)
-- Source: https://knip.dev/features/reporters (knip@6.45.1 docs, retrieved 2026-11-14)
+- Source: https://knip.dev/features/reporters (knip@6.55.0 docs, retrieved 2026-12-10)
