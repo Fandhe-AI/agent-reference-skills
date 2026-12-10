@@ -1,6 +1,6 @@
 # Vue Query Example
 
-OpenAPI 仕様から Vue Query（TanStack Query）のヘルパーを生成する設定例。Fetch クライアント（`@kubb/plugin-fetch`）を `pluginVueQuery` が自動検出し、composables が生成関数を呼ぶ。
+Example configuration that generates Vue Query (TanStack Query) helpers from an OpenAPI spec. `pluginVueQuery` detects the Fetch client (`@kubb/plugin-fetch`) automatically, and the composables call the generated functions.
 
 ## kubb.config.ts
 
@@ -44,7 +44,7 @@ export default defineConfig(() => {
 })
 ```
 
-## 依存関係
+## Dependencies
 
 ```json
 {
@@ -53,9 +53,9 @@ export default defineConfig(() => {
     "@kubb/plugin-fetch": "workspace:*",
     "@kubb/plugin-ts": "workspace:*",
     "@kubb/plugin-vue-query": "workspace:*",
-    "@tanstack/vue-query": "^5.107.1",
+    "@tanstack/vue-query": "^5.108.6",
     "kubb": "catalog:",
-    "vue": "^3.5.45"
+    "vue": "^3.5.47"
   },
   "devDependencies": {
     "typescript": "catalog:"
@@ -65,8 +65,8 @@ export default defineConfig(() => {
 
 ## Notes
 
-- Source: https://github.com/kubb-labs/plugins/tree/@kubb/plugin-client@6.0.1/examples/vue-query — `examples/vue-query` of kubb-labs/plugins at tag `@kubb/plugin-client@6.0.1` (commit 8e70d907e7bb968e612990f1c8c31347257ac9ee, fetched 2026-11-14) (`kubb.config.ts`, `package.json`). `catalog:` / `workspace:*` are monorepo specifiers; replace with real versions outside the repo
-- Versions outside the monorepo (the releases published with the pinned tags): `kubb` 5.20.0, `@kubb/adapter-oas` 5.20.0, `@kubb/plugin-ts` 5.5.1, `@kubb/plugin-fetch` 6.0.1, `@kubb/plugin-vue-query` 5.10.1; `typescript`: use your project's version
+- Source: https://github.com/kubb-labs/plugins/tree/@kubb/plugin-client@6.7.11/examples/vue-query — `examples/vue-query` of kubb-labs/plugins at tag `@kubb/plugin-client@6.7.11` (commit 6ad1803add9795c840067e4d0d995c2eaf177295, fetched 2026-12-10) (`kubb.config.ts`, `package.json`). `catalog:` / `workspace:*` are monorepo specifiers; replace with real versions outside the repo
+- Versions outside the monorepo (the releases published with the pinned tags): `kubb` 5.40.0, `@kubb/adapter-oas` 5.40.0, `@kubb/plugin-ts` 6.0.12, `@kubb/plugin-fetch` 6.8.4, `@kubb/plugin-vue-query` 5.14.10; `typescript`: use your project's version
 - This config does not set `hooks: true`, so only the `queryOptions` factories and keys are generated (the v5 default). Replaces the v3/v4 shape (`client: { dataReturnType: 'full' }`, `pluginOas`). The package declares `node >=22.22`
 
 ## Related

@@ -1,6 +1,6 @@
 # Client Example (@kubb/plugin-client)
 
-`@kubb/plugin-client` で、ユーザーが書いたクライアントモジュール（`importPath`）を呼ぶ型付き関数を生成する設定例。生成コードは Fetch・axios・Kubb ランタイムに依存せず、`src/client.ts` の `client` と型を import する。Axios クライアントは [axios.md](./axios.md)、Fetch クライアントは [fetch.md](./fetch.md) を参照。
+Example configuration that uses `@kubb/plugin-client` to generate typed functions that call a client module you write yourself (`importPath`). The generated code does not depend on Fetch, axios, or the Kubb runtime; it imports `client` and the types from `src/client.ts`. For an Axios client see [axios.md](./axios.md); for a Fetch client see [fetch.md](./fetch.md).
 
 ## kubb.config.ts
 
@@ -42,9 +42,9 @@ export default defineConfig(() => {
 })
 ```
 
-## src/client.ts（クライアントモジュールの骨組み）
+## src/client.ts (client module skeleton)
 
-Kubb は型付き operation を生成し、`importPath` のこのファイルから `client` と各型を import する。それ以外はユーザーの責務（`fetch` を自前のトランスポートに差し替え、認証・リトライ・interceptor・検証・シリアライザーを追加する）。
+Kubb generates the typed operations and imports `client` and the types from this file at `importPath`. Everything else is up to you (replace `fetch` with your own transport; add authentication, retries, interceptors, validation, and serializers).
 
 ```typescript
 /**
@@ -242,11 +242,11 @@ client.stream = async <TResponses, ThrowOnError extends boolean = true, TEvent =
 }
 ```
 
-（`client.stream` と `StreamResult` / `ServerSentEvent` / `SuccessOf` は spec に server-sent event operation がある場合にクライアントモジュールが export する必要がある。この骨組みはストリームを解析せず throw する）
+(The client module must export `client.stream`, `StreamResult`, `ServerSentEvent`, and `SuccessOf` when the spec has a server-sent event operation. This skeleton does not parse streams and throws instead.)
 
 ## Notes
 
-- Source: https://github.com/kubb-labs/plugins/tree/@kubb/plugin-client@6.0.1/examples/client — `examples/client` of kubb-labs/plugins at tag `@kubb/plugin-client@6.0.1` (commit 8e70d907e7bb968e612990f1c8c31347257ac9ee, fetched 2026-11-14) (`kubb.config.ts`, `src/client.ts`). The previous page titled "Axios Client Example" used the v3/v4 shape (`@kubb/core`, `pluginOas`, `pluginClient({ client: 'axios' })`); that content moved to the Axios example ([axios.md](./axios.md))
+- Source: https://github.com/kubb-labs/plugins/tree/@kubb/plugin-client@6.7.11/examples/client — `examples/client` of kubb-labs/plugins at tag `@kubb/plugin-client@6.7.11` (commit 6ad1803add9795c840067e4d0d995c2eaf177295, fetched 2026-12-10) (`kubb.config.ts`, `src/client.ts`). The previous page titled "Axios Client Example" used the v3/v4 shape (`@kubb/core`, `pluginOas`, `pluginClient({ client: 'axios' })`); that content moved to the Axios example ([axios.md](./axios.md))
 - Migration (5.11 → 5.20): `@kubb/plugin-client` 6.0.0 replaces `toEventStream(call, { shape })` with `client.stream({ ...config, eventShape })`, names its result `StreamResult` with the event type (`EventStreamResult` is gone), and requires a custom client (`importPath`) to be generic and to add a `stream` method; the skeleton above follows this shape (`client` is generic, `client.stream` throws). Its `RequestConfig` also gains `cookies`, `contentType`, `parseAs`, `eventShape`, and `security` takes `Auth` objects. See [../plugins/plugin-client.md](../plugins/plugin-client.md)
 - In v5, `@kubb/plugin-client` is a typed function generator for a client module you write (`importPath` is required). For a ready-made client use `@kubb/plugin-axios` or `@kubb/plugin-fetch`
 - `importPath` is written into every generated import as given, so it must resolve from the generated file

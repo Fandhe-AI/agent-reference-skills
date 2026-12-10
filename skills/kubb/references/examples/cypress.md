@@ -1,6 +1,6 @@
 # Cypress Example
 
-OpenAPI 仕様から Cypress リクエスト定義を生成する設定例。1 つ目の config は型を `models.ts` の単一ファイルに、Cypress ヘルパーを tag ごとのフォルダーに出力し、2 つ目は group なしで別ディレクトリへ出力する。
+Example configuration that generates Cypress request definitions from an OpenAPI spec. The first config writes types to a single `models.ts` file and Cypress helpers to per-tag folders; the second writes to a separate directory without grouping.
 
 ## kubb.config.js
 
@@ -63,7 +63,7 @@ export default defineConfig([
 ])
 ```
 
-## 依存関係
+## Dependencies
 
 ```json
 {
@@ -75,7 +75,7 @@ export default defineConfig([
     "react": "^19.3.1"
   },
   "devDependencies": {
-    "cypress": "^16.2.1",
+    "cypress": "^16.5.0",
     "typescript": "catalog:"
   }
 }
@@ -83,8 +83,8 @@ export default defineConfig([
 
 ## Notes
 
-- Source: https://github.com/kubb-labs/plugins/tree/@kubb/plugin-client@6.0.1/examples/cypress — `examples/cypress` of kubb-labs/plugins at tag `@kubb/plugin-client@6.0.1` (commit 8e70d907e7bb968e612990f1c8c31347257ac9ee, fetched 2026-11-14) (`kubb.config.js`, `package.json`). `catalog:` / `workspace:*` are monorepo specifiers; replace with real versions outside the repo
-- Versions outside the monorepo (the releases published with the pinned tags): `kubb` 5.20.0, `@kubb/adapter-oas` 5.20.0, `@kubb/plugin-ts` 5.5.1, `@kubb/plugin-cypress` 5.3.1; `typescript`: use your project's version
+- Source: https://github.com/kubb-labs/plugins/tree/@kubb/plugin-client@6.7.11/examples/cypress — `examples/cypress` of kubb-labs/plugins at tag `@kubb/plugin-client@6.7.11` (commit 6ad1803add9795c840067e4d0d995c2eaf177295, fetched 2026-12-10) (`kubb.config.js`, `package.json`). `catalog:` / `workspace:*` are monorepo specifiers; replace with real versions outside the repo
+- Versions outside the monorepo (the releases published with the pinned tags): `kubb` 5.40.0, `@kubb/adapter-oas` 5.40.0, `@kubb/plugin-ts` 6.0.12, `@kubb/plugin-cypress` 5.5.12; `typescript`: use your project's version
 - The package declares `node >=22.22`. `generate` runs `KUBB_DISABLE_TELEMETRY=1 kubb generate`
 - Replaces the v3/v4 shape (`@kubb/core`, `pluginOas`, `input: { path }`)
 
