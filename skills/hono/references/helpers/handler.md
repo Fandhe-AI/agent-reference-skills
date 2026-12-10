@@ -277,6 +277,7 @@ The app registers the middleware and the handler one by one, so they run in the 
 
 - New in Hono v5 (`hono/handler`; not in v4.13.x). `defineHandler()` and `composeHandlers()` are marked Experimental on the official page.
 - `createMiddleware()` and `factory.createHandlers()` in `hono/factory` are deprecated in favour of `defineMiddleware()` and `defineHandler()`; they still exist in 5.0.0 (the type definitions say they will be removed in the next major version). See [Factory Helper](./factory.md).
+- Source inconsistency: the RPC client example under `defineHandler()` validation calls `client.users[':id'].$post()` with `param`, `json` and a `{ id: string; name: string }` response, but no `POST /users/:id` route is defined on this page (the examples define `GET /users/:id` and `POST /users` only), and the `app` it passes to `hc<typeof app>` is not the chained route type. The official page is kept verbatim; read it as an illustration of a `POST /users/:id` route defined with `param`, `json` and `response` options chained on `app` (the official page does not show that definition).
 - Source: https://hono.dev/docs/helpers/handler (honojs/website@b82c004, retrieved 2026-12-10)
 
 ## Related
