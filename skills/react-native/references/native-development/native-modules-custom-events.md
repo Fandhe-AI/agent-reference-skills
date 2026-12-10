@@ -1,5 +1,5 @@
 ---
-source: https://reactnative.dev/docs/0.88/the-new-architecture/native-modules-custom-events
+source: https://reactnative.dev/docs/0.89/the-new-architecture/native-modules-custom-events
 ---
 
 # Emitting Events in Native Modules

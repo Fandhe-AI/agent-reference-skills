@@ -1,5 +1,5 @@
 ---
-source: https://reactnative.dev/docs/0.88/easing
+source: https://reactnative.dev/docs/0.89/easing
 ---
 
 # Easing

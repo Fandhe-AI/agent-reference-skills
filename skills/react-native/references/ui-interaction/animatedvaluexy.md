@@ -1,5 +1,5 @@
 ---
-source: https://reactnative.dev/docs/0.88/animatedvaluexy
+source: https://reactnative.dev/docs/0.89/animatedvaluexy
 ---
 
 # Animated.ValueXY
@@ -57,6 +57,7 @@ const panResponder = PanResponder.create({
 
 - `ValueXY` is a handy way to deal with 2D interactions, such as panning or dragging; it is a drop-in replacement for `Value` in many cases.
 - The 0.88 docs example uses `useNativeDriver: true` for the spring; `getLayout()` binds `left`/`top`, which the native driver only accepts with the experimental Shared Animation Backend, so this page uses `false`.
+- 0.89: the Shared Animation Backend is on by default, so the native driver accepts layout props such as `left` / `top` (the release blog states layout props animate on the native driver) ([0.89 release blog](https://reactnative.dev/blog/2026/12/09/react-native-0.89)); the snippet on this page keeps `useNativeDriver: false`, which still works.
 - This is the React Native `Animated` API; distinct from Motion for React (motion), Jetpack Compose animation (android-compose-graphics-animation) and SwiftUI animation (apple-swiftui).
 
 ## Related

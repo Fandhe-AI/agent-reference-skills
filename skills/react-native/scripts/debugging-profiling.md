@@ -1,12 +1,12 @@
 ---
-source: https://reactnative.dev/docs/0.88/debugging
+source: https://reactnative.dev/docs/0.89/debugging
 ---
 
 # Debugging and Profiling
 
-Commands for debugging and Hermes release runs. Other sources: https://reactnative.dev/docs/0.88/hermes, https://reactnative.dev/docs/0.88/debugging-release-builds.
+Commands for debugging and Hermes release runs. Other sources: https://reactnative.dev/docs/0.89/hermes, https://reactnative.dev/docs/0.89/debugging-release-builds.
 
-The docs pages react-native-devtools, profiling and other-debugging-methods contain no runnable shell commands (they describe UI and shortcuts), so none are collected from them.
+The docs pages react-native-devtools, profiling and other-debugging-features contain no runnable shell commands (they describe UI and shortcuts), so none are collected from them.
 
 ## Open the Dev Menu on Android
 

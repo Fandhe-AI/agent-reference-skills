@@ -1,5 +1,5 @@
 ---
-source: https://reactnative.dev/docs/0.88/accessibilityinfo
+source: https://reactnative.dev/docs/0.89/accessibilityinfo
 ---
 
 # AccessibilityInfo
@@ -41,6 +41,7 @@ reduceMotionChangedSubscription.remove();
 | `isHighTextContrastEnabled()` | Android | `static isHighTextContrastEnabled(): Promise<boolean>` | Whether high text contrast is enabled. |
 | `isDarkerSystemColorsEnabled()` | iOS | `static isDarkerSystemColorsEnabled(): Promise<boolean>` | Whether dark system colors is enabled. |
 | `prefersCrossFadeTransitions()` | iOS | `static prefersCrossFadeTransitions(): Promise<boolean>;` | Whether reduce motion and prefer cross-fade transitions settings are enabled. |
+| `isShowBordersEnabled()` | iOS | `static isShowBordersEnabled(): Promise<boolean>;` | Whether the Show Borders setting is enabled. This setting outlines tappable controls and was called Button Shapes before iOS 26.1. On Android, the promise resolves to `false`. |
 | `setAccessibilityFocus()` | All | `static setAccessibilityFocus(reactTag: number);` | Deprecated. Set accessibility focus to a React component. |
 | `sendAccessibilityEvent()` | All | `static sendAccessibilityEvent(host: HostInstance, eventType: AccessibilityEventTypes);` | Imperatively trigger an accessibility event on a component. `host` (required): the component ref. `eventType` (required): one of `'click'` (Android only), `'focus'`, `'viewHoverEnter'` (Android only), or `'windowStateChange'` (Android only). |
 
@@ -56,6 +57,7 @@ reduceMotionChangedSubscription.remove();
 | `reduceMotionChanged` | All | Reduce motion toggle changed (or "Transition Animation Scale" in "Developer options" is "Animation off"). Argument is a boolean. |
 | `reduceTransparencyChanged` | iOS | Reduce transparency toggle changed. Argument is a boolean. |
 | `screenReaderChanged` | All | Screen reader state changed. Argument is a boolean. |
+| `showBordersChanged` | iOS | Fires when the Show Borders setting changes (called Button Shapes before iOS 26.1). Argument is a boolean. |
 
 ## Notes
 
@@ -63,6 +65,7 @@ reduceMotionChangedSubscription.remove();
 - Make sure that any `View` you want to receive the accessibility focus has `accessible={true}` (applies to `setAccessibilityFocus` and `sendAccessibilityEvent`).
 - Since 0.85: `AccessibilityInfo.setAccessibilityFocus` deprecated in favor of `AccessibilityInfo.sendAccessibilityEvent` ([0.85 release blog](https://reactnative.dev/blog/2026/04/07/react-native-0.85)).
 - Since 0.86: `isDarkerSystemColorsEnabled`, `isHighTextContrastEnabled` and `prefersCrossFadeTransitions` previously returned promises that never resolved on unsupported platforms; they now resolve to `false` ([0.86 release blog](https://reactnative.dev/blog/2026/06/11/react-native-0.86)).
+- 0.89: `isShowBordersEnabled()` and the `showBordersChanged` event expose the iOS Show Borders setting (formerly Button Shapes); signatures match react-native 0.89.0 `AccessibilityInfo.d.ts` ([0.89 release blog](https://reactnative.dev/blog/2026/12/09/react-native-0.89)).
 
 ## Related
 

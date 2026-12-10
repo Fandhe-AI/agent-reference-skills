@@ -1,5 +1,5 @@
 ---
-source: https://reactnative.dev/docs/0.88/global-intersectionobserver
+source: https://reactnative.dev/docs/0.89/global-intersectionobserver
 ---
 
 # IntersectionObserver globals
@@ -34,6 +34,7 @@ Constructor `options` (optional object):
 | --- | --- | --- |
 | `root` | Element \| null | An element that is an ancestor of the target, whose bounding rectangle will be considered the viewport. Defaults to the root viewport if not specified or if `null`. |
 | `rootMargin` | string | A string which specifies a set of offsets to add to the root's bounding box when calculating intersections. Defaults to `"0px 0px 0px 0px"`. |
+| `scrollMargin` | string | A string which specifies a set of offsets to add to the clipping box of every scroll container between the root and the target when calculating intersections. Defaults to `"0px 0px 0px 0px"`. |
 | `threshold` | number \| number[] | Either a single number or an array of numbers between 0.0 and 1.0, specifying a ratio of intersection area to total bounding box area for the observed target. Defaults to `[0]` if `rnRootThreshold` is not set. |
 | `rnRootThreshold` | number \| number[] | React Native specific. Either a single number or an array of numbers between 0.0 and 1.0, specifying a ratio of intersection area to the total root area. |
 
@@ -43,6 +44,7 @@ Constructor `options` (optional object):
 | --- | --- | --- |
 | `root` | property | The element or document whose bounds are used as the bounding box when testing for intersection. |
 | `rootMargin` | property | An offset rectangle applied to the root's bounding box when calculating intersections. |
+| `scrollMargin` | property | An offset rectangle applied to the clipping box of every scroll container between the root and the target when calculating intersections. Unlike `rootMargin`, it doesn't change the root's bounding box, so it doesn't affect the reported `rootBounds`. |
 | `rnRootThresholds` | property | Non-standard. A list of root thresholds, sorted in increasing numeric order, where each threshold is a ratio of intersection area to bounding box area of the specified root view, which defaults to the viewport. |
 | `thresholds` | property | A list of thresholds, sorted in increasing numeric order, where each threshold is a ratio of intersection area to bounding box area of an observed target. |
 | `disconnect()` | method | Stops the `IntersectionObserver` object from observing any target. |
@@ -68,7 +70,9 @@ Constructor `options` (optional object):
 - Experimental (Canary): "This API is currently only available in React Native's Canary and Experimental channels. If you want to try it out, please enable the Canary Channel in your app." Both official pages are titled with the experimental marker.
 - `rnRootThreshold` (option), `rnRootThresholds` and `rnRootIntersectionRatio` are Non-standard: "This is a React Native specific extension."
 - Notifications for a target are generated when any of the thresholds specified in `rnRootThresholds` or `thresholds` are crossed for that target.
-- Page for `IntersectionObserverEntry`: https://reactnative.dev/docs/0.88/global-intersectionobserverentry
+- Page for `IntersectionObserverEntry`: https://reactnative.dev/docs/0.89/global-intersectionobserverentry
+- 0.89: the docs add the `scrollMargin` option and property.
+- Source inconsistency: the 0.89 docs describe `scrollMargin` as supported, but react-native 0.89.0 `src/private/webapis/intersectionobserver/IntersectionObserver.js` throws `Failed to construct 'IntersectionObserver': The 'scrollMargin' option is not supported.` when the option is passed, and the `scrollMargin` getter always throws `This property is not supported.`. Do not rely on `scrollMargin` at runtime in 0.89.0.
 
 ## Related
 

@@ -1,5 +1,5 @@
 ---
-source: https://reactnative.dev/docs/0.88/running-on-simulator-ios
+source: https://reactnative.dev/docs/0.89/running-on-simulator-ios
 ---
 
 # Running On Simulator

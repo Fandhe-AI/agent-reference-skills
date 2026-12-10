@@ -1,5 +1,5 @@
 ---
-source: https://reactnative.dev/docs/0.88/linking-libraries-ios
+source: https://reactnative.dev/docs/0.89/linking-libraries-ios
 ---
 
 # Linking Libraries
@@ -32,6 +32,7 @@ After installing pods, the next build links the native code thanks to the autoli
 
 ## Notes
 
+- 0.89: new apps use Swift Package Manager by default (`react-native spm add --deintegrate`), and `pod install` stops with an error on an app that uses SwiftPM; the CocoaPods step above applies to apps that remain on CocoaPods ([0.89 release blog](https://reactnative.dev/blog/2026/12/09/react-native-0.89)).
 - Added the CocoaPods install step (bundle exec pod install in ios/); the official page omits it although iOS autolinking runs through the Podfile.
 - Placeholder quoted here; the official page shows it unquoted.
 - All the libraries shipped with React Native live in the `Libraries` folder in the root of the repository. Some are pure JavaScript and you only need to `require` them. Others rely on native code; in that case you have to add those files to your app, otherwise the app throws an error as soon as you try to use the library.

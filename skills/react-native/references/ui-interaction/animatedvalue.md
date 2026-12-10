@@ -1,5 +1,5 @@
 ---
-source: https://reactnative.dev/docs/0.88/animatedvalue
+source: https://reactnative.dev/docs/0.89/animatedvalue
 ---
 
 # Animated.Value

@@ -1,5 +1,5 @@
 ---
-source: https://reactnative.dev/docs/0.88/debugging
+source: https://reactnative.dev/docs/0.89/debugging
 ---
 
 # Debugging Basics
@@ -31,7 +31,7 @@ LogBox.ignoreLogs([
 - Console errors show as notifications with a count; warnings show a banner without details, prompting you to open React Native DevTools. While DevTools is open, all errors except fatal errors are hidden from LogBox. The Console panel in DevTools is recommended as the source of truth.
 - `LogBox.ignoreAllLogs()` disables LogBox notifications (useful for product demos). `LogBox.ignoreLogs()` disables them per log (exact message, substring or regex).
 - LogBox treats certain errors from React as warnings; advanced users can customise the filter via `LogBoxData.setWarningFilter()`.
-- Performance Monitor: select "Perf Monitor" in the Dev Menu (Android and iOS). It runs in-app and is a guide; use Android Studio and Xcode native tooling for accurate measurements.
+- Performance Monitor: select "Perf Monitor" in the Dev Menu (Android and iOS). It runs in-app and is a guide; use Android Studio and Xcode native tooling for accurate measurements. 0.89: the "Performance Monitor" section moved from this docs page to Other Debugging Features (see ./other-debugging-features.md).
 - Distinct from react-dom / browser debugging and from native IDE debuggers (apple-uikit, android-architecture); this page covers the React Native in-app tooling.
 
 ## Related

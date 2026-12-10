@@ -1,5 +1,5 @@
 ---
-source: https://reactnative.dev/docs/0.88/appendix
+source: https://reactnative.dev/docs/0.89/appendix
 ---
 
 # Appendix
@@ -43,7 +43,7 @@ export default TurboModuleRegistry.getEnforcing<Spec>(
 
 ## Notes
 
-- The official Appendix page has no code example; the snippet is quoted verbatim from the Turbo Native Modules guide (https://reactnative.dev/docs/0.88/turbo-native-modules).
+- The official Appendix page has no code example; the snippet is quoted verbatim from the Turbo Native Modules guide (https://reactnative.dev/docs/0.89/turbo-native-modules).
 - Deviation from the official page: the official table lists "{ foo: string, ...} as const" for TypeScript, which is not a valid type; valid TypeScript type forms are shown instead.
 - Corrected: the official table lists the Java type as `string` (Java uses `String`), the iOS promise type as `RCTPromiseResolve` (the block type is `RCTPromiseResolveBlock`), and the Flow object literal as `{| foo: string, ...|}`, which mixes exact and explicit-inexact syntax.
 - 0.88: Java TurboModules can take and return ArrayBuffer; Codegen maps it to com.facebook.react.bridge.ArrayBuffer (not in the 0.88 docs table; iOS mapping not stated in the 0.88 release blog).

@@ -1,5 +1,5 @@
 ---
-source: https://reactnative.dev/docs/0.88/alertios
+source: https://reactnative.dev/docs/0.89/alertios
 ---
 
 # Removed APIs
@@ -17,16 +17,16 @@ Use Alert instead.
 
 | API | Original replacement guidance | Source |
 | --- | --- | --- |
-| AlertIOS | Use `Alert` instead. | https://reactnative.dev/docs/0.88/alertios |
-| AsyncStorage | Use one of the community packages instead (search: storage). | https://reactnative.dev/docs/0.88/asyncstorage |
-| CheckBox | Use one of the community packages instead (search: checkbox). | https://reactnative.dev/docs/0.88/checkbox |
-| Clipboard | Use one of the community packages instead (search: clipboard). | https://reactnative.dev/docs/0.88/clipboard |
-| DatePickerAndroid | Use one of the community packages instead (search: datepicker). | https://reactnative.dev/docs/0.88/datepickerandroid |
-| DatePickerIOS | Use one of the community packages instead (search: datepicker). | https://reactnative.dev/docs/0.88/datepickerios |
-| ImagePickerIOS | Use one of the community packages instead (search: image picker). | https://reactnative.dev/docs/0.88/imagepickerios |
-| SegmentedControlIOS | Use one of the community packages instead (search: segmentedcontrol). | https://reactnative.dev/docs/0.88/segmentedcontrolios |
-| StatusBarIOS | Use `StatusBar` for mutating the status bar. | https://reactnative.dev/docs/0.88/statusbarios |
-| TimePickerAndroid | Use one of the community packages instead (search: timepicker). | https://reactnative.dev/docs/0.88/timepickerandroid |
+| AlertIOS | Use `Alert` instead. | https://reactnative.dev/docs/0.89/alertios |
+| AsyncStorage | Use one of the community packages instead (search: storage). | https://reactnative.dev/docs/0.89/asyncstorage |
+| CheckBox | Use one of the community packages instead (search: checkbox). | https://reactnative.dev/docs/0.89/checkbox |
+| Clipboard | Use one of the community packages instead (search: clipboard). | https://reactnative.dev/docs/0.89/clipboard |
+| DatePickerAndroid | Use one of the community packages instead (search: datepicker). | https://reactnative.dev/docs/0.89/datepickerandroid |
+| DatePickerIOS | Use one of the community packages instead (search: datepicker). | https://reactnative.dev/docs/0.89/datepickerios |
+| ImagePickerIOS | Use one of the community packages instead (search: image picker). | https://reactnative.dev/docs/0.89/imagepickerios |
+| SegmentedControlIOS | Use one of the community packages instead (search: segmentedcontrol). | https://reactnative.dev/docs/0.89/segmentedcontrolios |
+| StatusBarIOS | Use `StatusBar` for mutating the status bar. | https://reactnative.dev/docs/0.89/statusbarios |
+| TimePickerAndroid | Use one of the community packages instead (search: timepicker). | https://reactnative.dev/docs/0.89/timepickerandroid |
 
 ## Notes
 

@@ -1,5 +1,5 @@
 ---
-source: https://reactnative.dev/docs/0.88/animated
+source: https://reactnative.dev/docs/0.89/animated
 ---
 
 # Animated
@@ -92,6 +92,7 @@ Properties:
 - `isInteraction` / interaction handles are documented as on the 0.88 page; `InteractionManager` itself was removed in 0.87 (use `requestIdleCallback`), and the docs do not state the current effect of interaction handles.
 - Using the native driver: specify `useNativeDriver: true`; see the Animations guide.
 - Since 0.85: a new Shared Animation Backend powers how animations are applied for both Animated and Reanimated; per the 0.85 release blog, layout props can be animated with the native driver in Animated (experimental channel, available from 0.85.1).
+- 0.89: the Shared Animation Backend (introduced in 0.85) is on by default, along with the C++ implementation of Native Animated it runs on. For Animated with the native driver, layout props (dimensions, position, flex, margin, padding, border width and gap) can animate with `useNativeDriver: true` (before, these needed `useNativeDriver: false` and updated from the JS thread), the text of `Text` nodes can also be animated, and the update path is faster. Check native-driver animations after upgrading; libraries that still reference `RCTNativeAnimatedModule` on iOS must migrate (the legacy `RCTNativeAnimatedModule` is removed in 0.89) ([0.89 release blog](https://reactnative.dev/blog/2026/12/09/react-native-0.89)).
 - This is the React Native `Animated` API; distinct from Motion for React (motion), Jetpack Compose animation (android-compose-graphics-animation) and SwiftUI animation (apple-swiftui).
 
 ## Related
