@@ -25,8 +25,10 @@ import { ViewTransition } from 'react'
 
 ## Notes
 
+- Source: https://nextjs.org/docs/app/guides/view-transitions (v16.5.1)
 - Works in the App Router with no configuration (`experimental.viewTransition` was removed in `v16.3.0`). React 19.3 includes the `<ViewTransition>` component and the `addTransitionType` API used in this guide.
-- Activated by Transitions, `<Suspense>`, and `useDeferredValue` — plain `setState` does not trigger animations.
+- Activated by Transitions, `<Suspense>`, and `useDeferredValue` — plain `setState` does not trigger animations. In Next.js, navigations with `<Link>`, `router.push()` and `router.replace()` are transitions, so animations activate automatically; browser history navigation does not trigger them (see below).
+- Browser history navigation: Browser Back/Forward buttons, history swipe gestures, `router.back()` and `router.forward()` do not trigger view transition animations, including shared element morphs, even with matching `name` props (Next.js handles them through `popstate`, for which React skips view transition animations to preserve scroll and form restoration). To animate a return to the gallery use a `<Link href="/">` (a new navigation) with `transitionTypes={['nav-back']}` for the directional slide. The `default: "none"` on `enter` / `exit` covers transitions without a type such as `router.refresh()` and Suspense reveals.
 - Requires Chromium 125+ / recent Safari / Firefox for transition types and `view-transition-class`; without support, transitions simply don't animate.
 - The morph only plays when destination content renders in the same commit as navigation (prefetched/cached pages); suspended content falls back to its enter animation.
 - `::view-transition { pointer-events: none; }` restores click interactivity on unnamed content during a transition.

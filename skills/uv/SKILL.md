@@ -4,7 +4,7 @@ description: >
   uv (Astral 製 高速 Python パッケージ / プロジェクトマネージャー) のリファレンス。
   pyproject.toml, uv.lock, uv init / add / sync / run / lock, uv pip, uv venv, uvx / uv tool,
   uv python install / pin, PEP 723, tool.uv.sources, uv build / publish, uv_build,
-  uv.toml, UV_* 環境変数, uv auth, Docker / GitHub Actions / PyTorch 連携。
+  uv.toml, UV_* 環境変数, uv auth, proxy-index, Docker / GitHub Actions / PyTorch 連携。
 user-invocable: false
 ---
 
@@ -14,8 +14,8 @@ uv (Astral 製 高速 Python パッケージ / プロジェクトマネージャ
 
 ## 対象バージョン
 
-uv 0.13.8 (GitHub tag `0.13.8` = commit `3d97a6aad5ad989c1b4fc89406d54f0dce370b72`, released 2026-11-12; main は使用禁止)。0.13.1 からの差分は tag 間の `docs/` diff・CHANGELOG・`crates/uv-cli` / `uv-settings` / `uv-static` の diff で確認済み。
-生成ページ（reference/cli・reference/settings・reference/environment・concepts の preview 一覧）はリポジトリに未コミットのため、docs.astral.sh の Markdown twin（`<path>/index.md`）から取得（初回 2026-10-16、0.13.8 追従分は 2026-11-14 に再確認）。live の installation ページが install.sh 0.13.8 を配布しており、live サイトと tag の一致を確認済み。
+uv 0.13.13 (GitHub tag `0.13.13` = commit `f213d1e48907decaf429002021f5f8a0c282c074`, released 2026-12-04; main は使用禁止)。0.13.8 からの差分は tag 間の `docs/` diff（空白・折り返しを無視した単語単位の比較）・CHANGELOG・`crates/uv-cli` / `uv-settings` / `uv-static` の diff で確認済み。0.13.9〜0.13.13 の主な変更は proxy index（preview `proxy-index`）、preview 機能 `venv-redirect-files` / `http2-keep-alive` / `reject-dynamic-version-exact` の追加、`uv check` の ty 既定範囲（`>=0,<2`）、GitHub Actions ガイドの `setup-uv` v10.4.0 化。
+生成ページ（reference/cli・reference/settings・reference/environment・concepts の preview 一覧）はリポジトリに未コミットのため、docs.astral.sh の Markdown twin（`<path>/index.md`）から取得（初回 2026-10-16、0.13.13 追従分は 2026-12-10 に再確認）。live の installation ページが install.sh 0.13.13 を配布しており、live サイトと tag の一致を確認済み。一部ページの Notes 内の「0.13.8」は当時の記述の出典版として残している（未追従ではなく履歴）。
 
 ## ディレクトリ構成
 

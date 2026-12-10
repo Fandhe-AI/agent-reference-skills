@@ -5,7 +5,7 @@
 ## Signature / Usage
 
 ```rust
-// fandhe-frontend-wireframe-ui 0.52.0 / src/question.rs
+// fandhe-frontend-wireframe-ui 0.52.3 / src/question.rs
 #[must_use]
 pub fn question(
     label: &str,

@@ -5,7 +5,7 @@
 ## Signature / Usage
 
 ```rust
-// fandhe-frontend-wireframe-ui 0.52.0 / src/accordion.rs
+// fandhe-frontend-wireframe-ui 0.52.3 / src/accordion.rs
 #[must_use]
 pub fn accordion(items: Vec<(&str, Node, bool)>, size: Size) -> Node
 

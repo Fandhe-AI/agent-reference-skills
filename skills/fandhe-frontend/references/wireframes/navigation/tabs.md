@@ -5,7 +5,7 @@
 ## Signature / Usage
 
 ```rust
-// fandhe-frontend-wireframe-ui 0.52.0 / src/tabs.rs
+// fandhe-frontend-wireframe-ui 0.52.3 / src/tabs.rs
 #[must_use]
 pub fn tabs(items: &[&str], active: Option<usize>, orientation: Orientation, size: Size) -> Node
 

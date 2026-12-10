@@ -101,6 +101,7 @@ Route resolution order: headers → redirects → proxy → `beforeFiles` rewrit
 - Modifiers: `*` (zero or more), `+` (one or more), `?` (zero or one) — e.g. `/blog/:slug*` matches `/blog`, `/blog/a`, `/blog/a/b/c`.
 - Regex: wrap in parens after a param, e.g. `/blog/:slug(\d{1,})`.
 - Escape literal regex special characters (`( ) { } : * + ?` etc.) with `\\`.
+- `source` matching is case-insensitive for `headers`, `redirects` and `rewrites` (all of `beforeFiles` / `afterFiles` / `fallback`), and `next.config.js` has no stable option to make it case-sensitive. E.g. `/blog/:slug` also matches `/Blog/first-post` and `/BLOG/first-post`; a redirect from `/About` to `/about` also matches `/about`, so the destination redirects to itself. To match one exact spelling, check `request.nextUrl.pathname` in Proxy (e.g. `=== '/About'` before redirecting) and set the header / `NextResponse.redirect()` / `NextResponse.rewrite()` there instead.
 
 ## Related
 

@@ -64,8 +64,17 @@ Flutter web WebAssembly can use multiple threads, which requires specific HTTP r
 
 | Name | Value |
 | --- | --- |
-| `Cross-Origin-Embedder-Policy` | `credentialless` or `require-corp` |
+| `Cross-Origin-Embedder-Policy` | `credentialless` (Chromium and Firefox) or `require-corp` (all browsers, including Safari) |
 | `Cross-Origin-Opener-Policy` | `same-origin` |
+
+Safari (WebKit) doesn't support `Cross-Origin-Embedder-Policy: credentialless`. To enable `window.crossOriginIsolated` and `SharedArrayBuffer` in Safari, return `Cross-Origin-Embedder-Policy: require-corp` and add `Cross-Origin-Resource-Policy` or CORS headers to cross-origin subresources.
+
+### Use multi-threaded mode with GPU workloads
+
+When `window.crossOriginIsolated` is `true`, Flutter runs its 2D WebAssembly rasterizer on a dedicated Web Worker with an `OffscreenCanvas` object. This offloads display-list rasterization from the browser main thread, while your Dart UI code continues to run on the main isolate. Keep the following in mind for custom GPU or 3D workloads:
+
+- Custom GPU contexts stay on their host thread: WebGL2 or WebGPU work that your app runs on its own `<canvas>` element or `OffscreenCanvas` object executes on the thread where you create that context, and still shares the browser's underlying GPU command queue with Flutter.
+- Per-frame `ImageBitmap` imports cross worker boundaries: in multi-threaded mode, importing a new `ImageBitmap` every frame with `ui_web.createImageFromImageBitmap` or `ui_web.createImageFromTextureSource` transfers handles across Web Worker `postMessage` boundaries. To avoid per-frame texture copies in full-viewport 3D scenes, composite a DOM `<canvas>` element with an `HtmlElementView` widget, or force single-threaded rendering by setting `forceSingleThreadedSkwasm` to `true` in the initialization configuration.
 
 ### Browser compatibility
 
@@ -182,7 +191,7 @@ void main() {
 - The `flutter_first_frame` mark records a timestamp relative to navigation start (`performance.timeOrigin`); the `flutter_first_frame_render` measure tracks Dart execution from `main()` (after engine and `.wasm` module instantiation) to the first rendered frame. For `@JS()` extension-type syntax, WasmGC representation details, and boundary performance guidelines see "WebAssembly support in JS interop" and "Dart WebAssembly compilation" on dart.dev.
 - Deploying Wasm in production (server headers, compression, cold-start latency, CDN) is covered in the Build and release a web app page (`/deployment/web#deploy-webassembly-in-production`).
 - Flutter Wasm here means Dart compiled with dart2wasm for Flutter web; it is distinct from Rust-to-Wasm toolchains (see the rust skill).
-- Source: https://docs.flutter.dev/platform-integration/web/wasm (flutter/website `acea420`, fetched 2026-11-14).
+- Source: https://docs.flutter.dev/platform-integration/web/wasm (flutter/website `0a81940`, fetched 2026-12-10).
 
 ## Related
 

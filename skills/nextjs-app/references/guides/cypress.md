@@ -41,6 +41,7 @@ export default defineConfig({
 
 - Cypress versions below 13.6.3 don't support TypeScript 5 with `moduleResolution: "bundler"`.
 - Cypress doesn't support Component Testing for `async` Server Components — use E2E tests instead.
+- With Cache Components, previous pages remain hidden in the DOM after client-side navigation, so queries such as `cy.get()` can still match those elements. Use `.filter(':visible')` to narrow the matches before interacting or asserting on their count (the official E2E example now uses `cy.get('h1').filter(':visible').contains('About')`). See the Preserving UI state guide (`preserving-ui-state.md`) for details (v16.5.1 docs; App Router only).
 - Component tests don't run a Next.js server, so server-dependent features (e.g. `<Image />` optimization) may not work out of the box.
 
 ## Related

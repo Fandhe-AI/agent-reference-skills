@@ -2,9 +2,9 @@
 source: https://geminicli.com/docs/changelogs/
 ---
 
-# Announcements v0.63.0 - v0.70.0 (2026-10-06 to 2026-11-19)
+# Announcements v0.63.0 - v0.71.0 (2026-10-06 to 2026-11-24)
 
-Release announcements for v0.63.0 - v0.70.0 (the latest announcement in the v0.72.1 changelog): autonomous plan execution, `models` command and `--list-models`, `/stats heatmap`, standalone `theme.json`, extension validation, SubagentStop hook, policy engine hardening.
+Release announcements for v0.63.0 - v0.71.0 (the latest announcement in the v0.73.0 changelog): autonomous plan execution, `models` command and `--list-models`, `/stats heatmap`, standalone `theme.json`, extension validation, SubagentStop hook, policy engine hardening, asynchronous PowerShell parsing.
 
 ## Signature / Usage
 
@@ -76,11 +76,16 @@ PR/author citations from the source are omitted below; bullet text is taken from
 - **Policy Engine Hardening & Shell Safety:** Evaluated policy regex patterns with re2js for linear-time evaluation and matched prefix and regex rules against top-level command arguments.
 - **System MCP & IDE Security Isolation:** Skipped system MCP servers with insecure command permissions and isolated IDE companion discovery using per-user directories with atomic port writes.
 - **Model Token Limits & HTTP Timeout Scaling:** Reported accurate output token limits in model listings and dynamically scaled HTTP client body timeouts for long-running requests.
+### v0.71.0 - 2026-11-24
+
+- **Asynchronous PowerShell Parsing & UI Responsiveness:** Parsed PowerShell commands asynchronously and introduced scoped parse caching to eliminate redundant shell spawns and prevent UI spinner freezes.
+- **Development Infrastructure & Artifact Registry:** Pushed development worker images to a private Artifact Registry to improve container builds and release workflows.
+
 - Hooks, MCP, sandbox, and the policy engine here are Gemini CLI's own and are distinct from Claude Code, OpenAI Codex, and OpenCode equivalents.
-- Source: https://geminicli.com/docs/changelogs/ (v0.72.1, retrieved 2026-12-07)
+- Source: https://geminicli.com/docs/changelogs/ (v0.73.0, retrieved 2026-12-10)
 
 ## Related
 
 - [Announcements v0.50.0 - v0.61.0](./announcements-v0-50-to-v0-61.md)
-- [Stable release v0.70.0](./stable-latest.md)
+- [Stable release v0.71.0](./stable-latest.md)
 - [Preview release v0.70.0-preview.0](./preview-release.md)

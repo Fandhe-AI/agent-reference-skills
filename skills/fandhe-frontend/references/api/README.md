@@ -4,7 +4,7 @@
 | --- | --- | --- |
 | fandhe-frontend-app API | ページ組み立て・共通レイアウト・Loader trait を提供するアプリケーション API | [app-api.md](./app-api.md) |
 | 束縛 (binding) API | テキスト・属性・class の状態束縛マーカーを SSR へ埋め込む API | [binding-api.md](./binding-api.md) |
-| コンポーネント記述 API | `fandhe-frontend-core` のマクロ非依存プレーン Rust コンポーネント記述 API（Node/el/text/raw_html/render） | [component-api.md](./component-api.md) |
+| コンポーネント記述 API | `fandhe-frontend-core` のマクロ非依存プレーン Rust コンポーネント記述 API（Node/el/text/raw_html/render、SeoHead） | [component-api.md](./component-api.md) |
 | fandhe-frontend-headless-ui API | unstyled UI コンポーネント層の公開 API（anatomy/state/aria/date/color） | [headless-ui-api.md](./headless-ui-api.md) |
 | hydrate() API | `fandhe-frontend-wasm-client` のハイドレーション・CSR マウント API | [hydration-api.md](./hydration-api.md) |
 | ハイドレーション状態フォーマット | DOM 属性へ状態を注入するエンコード/デコードフォーマット仕様 | [hydration-state-format.md](./hydration-state-format.md) |

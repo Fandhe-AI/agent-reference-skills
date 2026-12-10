@@ -53,13 +53,15 @@ const adapter = {
 
 ## Notes
 
-- Source: https://nextjs.org/docs/app/api-reference/adapters/immutable-static-assets (v16.4.6)
+- Source: https://nextjs.org/docs/app/api-reference/adapters/immutable-static-assets (v16.5.1)
 
 - Immutable assets are requested without the `?dpl` query parameter and live in a shared namespace across deployments.
 - They must not change (even after a new deployment) or be deleted for as long as active deployments use them.
 - Next.js may use a truncated shorter content hash as the filename; `immutableHash` holds the full hash so you can validate that no hash collision occurred.
 - Non-immutable static assets (e.g. the `public` folder, or older Next.js versions) must still be supported; they may change between deployments and are requested with `?dpl`.
 - End-user-facing documentation is the `supportsImmutableAssets` option of `next.config.js`.
+
+- With `output: 'standalone'`, immutable static assets are only enabled when an adapter is configured. The build still calls the adapter's `onBuildComplete` before it writes the standalone directory, so the adapter can deploy the immutable files. Without an adapter, `config.supportsImmutableAssets` is ignored for standalone builds.
 
 ## Related
 

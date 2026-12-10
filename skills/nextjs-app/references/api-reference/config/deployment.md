@@ -29,7 +29,7 @@ module.exports = {
 }
 ```
 
-Can also be set via `NEXT_DEPLOYMENT_ID` env var (config value takes precedence if both set).
+Can also be set via `NEXT_DEPLOYMENT_ID` env var (a non-empty env var takes precedence over the config value if both are set).
 
 When configured, Next.js:
 - Appends `?dpl=<deploymentId>` to static asset URLs
@@ -37,7 +37,7 @@ When configured, Next.js:
 - Adds `x-nextjs-deployment-id` header to navigation responses
 - Injects `data-dpl-id` attribute on `<html>`
 
-- The `deploymentId` is also included in the `'use cache'` cache key, invalidating cache entries when it changes.
+- The `deploymentId` is used in place of the build ID in the `'use cache'` cache key; when the key includes a build ID, changing the deployment ID invalidates those cache entries.
 - Next.js does not read the `?dpl=` query parameter on incoming requests (it is for cache busting, not routing). A per-deployment value only avoids version skew if your host or CDN also routes requests by deployment; without that, clients reaching an instance from another deployment during a rollout reload rather than navigate.
 
 On a deployment ID mismatch between client and server, a hard navigation (full reload) is triggered instead of client-side navigation. Stabilized in `v14.1.4` (was `experimental.deploymentId` since `v13.4.10`). `v16.2.0`: the Pages Router detects version skew from the response header rather than the build ID, and the build ID is constant when `deploymentId` is set.

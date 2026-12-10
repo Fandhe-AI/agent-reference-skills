@@ -38,13 +38,14 @@ export async function ProductList() {
 
 ## Notes
 
-- Source: https://nextjs.org/docs/app/guides/optimizing-the-static-shell (v16.4.6)
+- Source: https://nextjs.org/docs/app/guides/optimizing-the-static-shell (v16.5.1)
 
 - Prerequisite: enable `cacheComponents` and resolve the route's blocking validation errors first (see Migrating to Cache Components). Consider Partial Prefetching for client navigations.
+- Cache reusable work: consider whether each async subtree needs recomputing per request; caching a function or component does not cache its parents or siblings.
 - Push data access down: move `params`, `searchParams`, `cookies()`, `headers()` reads into the Server Component for the region that needs them, behind `<Suspense>`. Resolve small promises inline with `.then()`, or start a request without awaiting it and pass the promise to a Client Component that unwraps it with `use()`. Client Components can often use `useParams()` / `useSearchParams()` instead, which resolve synchronously during a client navigation.
 - Loading states: use sibling boundaries for independent regions, nested boundaries to reveal related regions in stages. Keep the layout-owning container outside the boundary, and reserve space in fallbacks. An empty fallback is only appropriate when the resolved component also has no visual footprint (e.g. an auth gate returning `null`). `loading.tsx` can remain as an outer fallback.
 - Related patterns: parallel data fetching, preloading, passing runtime values as arguments to cached functions, React `cache()` for per-request dedup, on-demand revalidation when writes change cached data.
-- Validation: `next dev` validates whether each page load or client navigation has instant UI; a route can be instant for one entry point and show an insight for another. Suggested fixes: cache the component or data, or wrap in / move into Suspense. Use `instant()` from `@next/playwright` to assert the static shell. For production builds with `next start`, enable `experimental.exposeTestingApiInProductionBuild` for the test build.
+- Validation: `next dev` validates whether each page load or client navigation has instant UI; a route can be instant for one entry point and show an insight for another. Suggested fixes: cache the component or data, or wrap in / move into Suspense. Use `instant()` from `@next/playwright` to assert the static shell (see the Playwright testing guide, `testing-instant-navigations` and `initial-page-loads` sections, for how hydration affects assertions). For tests against `next start`, follow the production setup in the Playwright testing guide (previously documented here as enabling `experimental.exposeTestingApiInProductionBuild`).
 - A layout redirect does not protect a database query or Server Action; keep authorization checks in the data access functions. `unauthorized()` / `forbidden()` after streaming starts keep a `200` status.
 - Optimizer skill: `npx skills add vercel/next.js --skill next-cache-components-optimizer`.
 

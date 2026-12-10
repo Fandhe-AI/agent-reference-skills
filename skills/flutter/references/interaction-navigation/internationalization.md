@@ -8,22 +8,19 @@ How to internationalize a Flutter app: `flutter_localizations`, generated `AppLo
 
 ## Signature / Usage
 
-By default, Flutter only provides US English localizations. Add `flutter_localizations` and `intl`:
+By default, Flutter only provides US English localizations. New projects created with `flutter create` depend on the `material_ui` package, which provides the Material widgets and their localizations. If you're adding localization to an existing project that still imports `package:flutter/material.dart` or `package:flutter/cupertino.dart`, first migrate it to the standalone design packages:
 
 ```console
-$ flutter pub add flutter_localizations:"{sdk: flutter}" intl:any
+$ dart fix --apply --code=migrate_design_widgets
 ```
 
-```yaml
-dependencies:
-  flutter:
-    sdk: flutter
-  flutter_localizations:
-    sdk: flutter
-  intl: any
+Because `material_ui` already exports `GlobalMaterialLocalizations`, no extra import is needed:
+
+```dart
+import 'package:material_ui/material_ui.dart';
 ```
 
-Specify `localizationsDelegates` and `supportedLocales`:
+Don't import `package:flutter_localizations/flutter_localizations.dart` alongside `package:material_ui/material_ui.dart` or `package:cupertino_ui/cupertino_ui.dart` without `show` or `hide`: `flutter_localizations` exports deprecated copies of `GlobalMaterialLocalizations` and `GlobalCupertinoLocalizations` (as of Flutter 3.50), which cause an `ambiguous_import` error. Specify `localizationsDelegates` and `supportedLocales`:
 
 ```dart
 return const MaterialApp(
@@ -39,7 +36,23 @@ return const MaterialApp(
 
 ### Add your own localized messages
 
-1. Add the dependencies (above).
+1. Add the `flutter_localizations` and `intl` packages as dependencies:
+
+```console
+$ flutter pub add flutter_localizations:"{sdk: flutter}" intl:any
+```
+
+This adds the following entries in the `pubspec.yaml` file:
+
+```yaml
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  intl: any
+```
+
 2. Enable the `generate` flag in the `flutter` section of `pubspec.yaml`:
 
 ```yaml
@@ -673,8 +686,10 @@ $ dart run intl_translation:generate_from_arb \
 ## Notes
 
 - Migration (3.32): localized messages are generated into source, not a synthetic `package:flutter_gen`; the `synthetic-package` option is deprecated (see /release/breaking-changes/flutter-generate-i10n-source).
-- Flutter projects will soon be encouraged to use the `material_ui` and `cupertino_ui` packages, but `flutter create` hasn't yet been updated to do this by default. To migrate now, run `dart fix --apply --code=migrate_design_widgets`. (Opt-in since Flutter 3.47, in-framework libraries formally deprecated in 3.50; see the release category. The 3.50 migration guide also replaces the three-delegate `localizationsDelegates` list with `GlobalMaterialLocalizations.delegates` from `material_ui`.)
-- If your app is based on `CupertinoApp`, use `GlobalCupertinoLocalizations.delegates`. If it is based on `WidgetsApp`, use `flutter_localizations.GlobalWidgetsLocalizations.delegate` (import `package:flutter_localizations/flutter_localizations.dart` as `flutter_localizations`).
+- Since the 2026-12 docs: new projects created with `flutter create` depend on `material_ui`; the earlier "projects will soon be encouraged to use `material_ui`" wording was removed. Existing projects migrate with `dart fix --apply --code=migrate_design_widgets` (opt-in since Flutter 3.47, in-framework libraries formally deprecated in 3.50; see the release category).
+- If your app is based on `CupertinoApp`, use `GlobalCupertinoLocalizations.delegates` from `cupertino_ui`; if the `CupertinoApp` also uses Material widgets from `material_ui`, use `GlobalMaterialLocalizations.delegates`, which includes the Cupertino and Widgets delegates. If your app is based on `WidgetsApp`, add `flutter_localizations` as a dependency and pass `[GlobalWidgetsLocalizations.delegate]` to `localizationsDelegates`, importing with `show GlobalWidgetsLocalizations`: `import 'package:flutter_localizations/flutter_localizations.dart' show GlobalWidgetsLocalizations;` (the `show` clause isn't required in a file that doesn't import `material_ui` or `cupertino_ui`, but keeps the deprecated Material / Cupertino classes out of scope).
+- Source: https://docs.flutter.dev/ui/internationalization (flutter/website `0a81940`, fetched 2026-12-10).
+- In the add-language example (`NnMaterialLocalizations`), `GlobalWidgetsLocalizations` is only exported by `package:flutter_localizations`, which also exports a deprecated `GlobalMaterialLocalizations`; to avoid an `ambiguous_import` error with `package:material_ui`, the official example imports `package:flutter_localizations/flutter_localizations.dart` with `show GlobalWidgetsLocalizations` alongside `package:material_ui/material_ui.dart`.
 - `GlobalMaterialLocalizations.delegate` provides localized strings and other values for the Material Components library; `GlobalWidgetsLocalizations.delegate` defines the default text direction (left-to-right or right-to-left) for `widgets.dart`.
 - The full `Locale.fromSubtags` constructor is preferred as it supports `scriptCode`, though the `Locale` default constructor is still fully valid.
 - The Material app has to actually be started to initialize `AppLocalizations`; otherwise `AppLocalizations.of(context)!.helloWorld` causes a null exception.

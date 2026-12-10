@@ -5,7 +5,7 @@
 ## Signature / Usage
 
 ```rust
-// fandhe-frontend-wireframe-ui 0.52.0 / src/menu.rs
+// fandhe-frontend-wireframe-ui 0.52.3 / src/menu.rs
 #[must_use]
 pub fn menu(
     items: &[MenuItem<'_>],

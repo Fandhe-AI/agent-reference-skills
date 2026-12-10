@@ -68,7 +68,7 @@ Source: https://docs.flutter.dev/platform-integration/web/building
 flutter run -d chrome --wasm
 ```
 
-Multi-threaded Wasm rendering requires the server to return `Cross-Origin-Embedder-Policy: credentialless` (or `require-corp`) and `Cross-Origin-Opener-Policy: same-origin`; without them the app runs single-threaded. See the web references.
+Multi-threaded Wasm rendering requires the server to return `Cross-Origin-Embedder-Policy: credentialless` (Chromium and Firefox) or `require-corp` (all browsers, including Safari) and `Cross-Origin-Opener-Policy: same-origin`; without them the app runs single-threaded. See the web references.
 
 ## Disable web hot reload
 

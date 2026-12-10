@@ -68,12 +68,12 @@ editorconfig.py /path/to/file.md
 
 ## Notes
 
-- Based on the editorconfig-core-js v4.0.0 (`63b38ab`) README and `src/cli.ts`, and the editorconfig-checker v4.0.2 README, fetched 2026-11-14.
+- Based on the editorconfig-core-js v4.0.3 (`15088c2`) README and `src/cli.ts` (both identical to v4.0.0), fetched 2026-12-10, and the editorconfig-checker v4.0.2 README, fetched 2026-11-14.
 - With several paths, a `[<path>]` line precedes each file's output (`src/cli.ts`). `-f` selects the config file name (default `.editorconfig`) and is unrelated to editorconfig-checker's `-f` (output format).
-- `--unset` removes properties whose final value is `unset` from the output (option defined in `src/cli.ts`; not listed in the v4.0.0 README usage).
+- `--unset` removes properties whose final value is `unset` from the output (option defined in `src/cli.ts`; not listed in the v4.0.3 README usage).
 - The `editorconfig.py` command name is not stated in the editorconfig-core-py README (not confirmed upstream).
-- Source: https://github.com/editorconfig/editorconfig-core-js/blob/v4.0.0/README.md (fetched 2026-11-14)
-- Source: https://github.com/editorconfig/editorconfig-core-js/blob/v4.0.0/src/cli.ts (fetched 2026-11-14)
+- Source: https://github.com/editorconfig/editorconfig-core-js/blob/v4.0.3/README.md (fetched 2026-12-10)
+- Source: https://github.com/editorconfig/editorconfig-core-js/blob/v4.0.3/src/cli.ts (fetched 2026-12-10)
 - Source: https://github.com/editorconfig-checker/editorconfig-checker/blob/v4.0.2/README.md (fetched 2026-11-14)
 - Source: https://github.com/editorconfig/editorconfig-core-py/blob/v0.17.1/README.rst (fetched 2026-11-14)
 

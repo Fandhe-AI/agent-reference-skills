@@ -12,7 +12,7 @@ user-invocable: false
 
 ## 対象バージョン
 
-対象 Next.js v16.4.6（2026-11-09 リリース）。出典: https://nextjs.org/docs/app 、原本 vercel/next.js tag v16.4.6 `docs/01-app/`。v16.4.2 からの差分（docs 37 ファイル）を反映済み。
+対象 Next.js v16.5.1（2026-12-07 リリース、npm `latest`）。出典: https://nextjs.org/docs/app 、原本 vercel/next.js tag v16.5.1 `docs/01-app/`。v16.4.6 からの差分（docs 変更 126 ファイル・新規 7 ファイル）を反映済み。`scripts/cli.md` / `scripts/bundle-analyzer.md` / `scripts/codemod.md` と、`## Notes` の Source 行が `(v16.4.6)` のままのページは v16.5.1 で未再確認（未追従）。
 
 ## 対象範囲
 
@@ -55,6 +55,7 @@ skills/nextjs-app/
       agent-upgrade.md
       ai-agents.md
       analytics.md
+      background-jobs.md
       app-router-migration.md
       authentication.md
       authentication-with-cache-components.md
@@ -69,10 +70,12 @@ skills/nextjs-app/
       codemods.md
       content-security-policy.md
       css-in-js.md
+      custom-webpack.md
       custom-server.md
       cypress.md
       data-security.md
       debugging.md
+      devtools.md
       deploying-to-platforms.md
       draft-mode.md
       environment-variables.md
@@ -111,6 +114,7 @@ skills/nextjs-app/
       progressive-web-apps.md
       public-static-pages.md
       redirecting.md
+      request-insights.md
       rendering-philosophy.md
       runtime-prefetching.md
       sass.md
@@ -150,6 +154,7 @@ skills/nextjs-app/
         generateViewport.md
         headers.md
         ImageResponse.md
+        image-optimizer-transform.md
         io.md
         navigation.md
         NextRequest.md
@@ -194,8 +199,10 @@ skills/nextjs-app/
         page.md
         parallel-routes.md
         proxy.md
+        proxy-go.md
         public-folder.md
         route.md
+        route-go.md
         route-groups.md
         src-folder.md
         template.md

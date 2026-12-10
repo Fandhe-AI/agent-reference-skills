@@ -42,6 +42,7 @@ response = client.chat.completions.create(
 
 ## Related
 
+- [CSAM Classifier](./csam-classifier.md)
 - [Safety best practices](./safety-best-practices.md)
 - [Under-18 guidance](./under-18-guidance.md)
 - [Moderation](./moderation.md)

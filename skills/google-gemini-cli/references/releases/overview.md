@@ -4,7 +4,7 @@ source: https://geminicli.com/docs/changelogs/
 
 # Gemini CLI release notes (overview)
 
-Release channels (nightly, preview, stable) and an index of the announcement versions covered by the v0.72.1 changelog, with the page that records each.
+Release channels (nightly, preview, stable) and an index of the announcement versions covered by the v0.73.0 changelog, with the page that records each.
 
 ## Signature / Usage
 
@@ -35,18 +35,18 @@ npm install -g @google/gemini-cli@preview
 | v0.31.0 - v0.37.0 | 2026-02-27 to 2026-04-08 | [announcements-v0-31-to-v0-37.md](./announcements-v0-31-to-v0-37.md) |
 | v0.38.0 - v0.45.0 | 2026-04-14 to 2026-06-03 | [announcements-v0-38-to-v0-45.md](./announcements-v0-38-to-v0-45.md) |
 | v0.50.0 - v0.61.0 | 2026-07-08 to 2026-09-23 | [announcements-v0-50-to-v0-61.md](./announcements-v0-50-to-v0-61.md) |
-| v0.63.0 - v0.70.0 | 2026-10-06 to 2026-11-19 | [announcements-v0-63-to-v0-70.md](./announcements-v0-63-to-v0-70.md) |
+| v0.63.0 - v0.71.0 | 2026-10-06 to 2026-11-24 | [announcements-v0-63-to-v0-71.md](./announcements-v0-63-to-v0-71.md) |
 
 ## Notes
 
 - Gemini CLI has three major release channels: nightly, preview, and stable. For most users, the stable release is recommended. For the full changelog, see Releases on GitHub (https://github.com/google-gemini/gemini-cli/releases).
-- The `latest.md` / `preview.md` files inside the v0.72.1 docs describe v0.70.0 (stable) and v0.70.0-preview.0 (preview), both released November 19, 2026. The `index.md` has no announcement section for v0.71.0 or v0.72.x; this skill pins tag v0.72.1 (stable) and does not state what changed in v0.71.0 / v0.72.x.
+- The `latest.md` / `preview.md` files inside the v0.73.0 docs describe v0.71.0 (stable, released November 24, 2026) and v0.70.0-preview.0 (preview, released November 19, 2026). The `index.md` has an announcement section for v0.71.0 and none for v0.72.x or v0.73.0; this skill pins tag v0.73.0 (stable) and does not state what changed in v0.72.x / v0.73.0.
 - Versions with no announcement section in the source: v0.13, v0.14, v0.17, v0.46 - v0.49, v0.51, v0.55 - v0.57, v0.62.
 - Gemini CLI release channels are distinct from Claude Code, OpenAI Codex, and OpenCode (anthropic-claude-code-* / openai-codex / opencode-usage skills).
-- Source: https://geminicli.com/docs/changelogs/ (v0.72.1, retrieved 2026-12-07)
+- Source: https://geminicli.com/docs/changelogs/ (v0.73.0, retrieved 2026-12-10)
 
 ## Related
 
-- [Stable release v0.70.0](./stable-latest.md)
+- [Stable release v0.71.0](./stable-latest.md)
 - [Preview release v0.70.0-preview.0](./preview-release.md)
 - [Breaking changes and deprecations](./breaking-changes-and-deprecations.md)

@@ -46,7 +46,15 @@ export default nextConfig
 
 ## Cache key composition
 
-A cache entry key is derived from: Build ID, a hash of the function's location/signature (Function ID), serializable arguments (including variables captured from outer scope), and (dev only) the HMR refresh hash.
+A cache entry key is derived from, in order:
+
+1. **Function ID**: a secure hash of the function's location and signature.
+2. **Serializable arguments**: props (for components) or function arguments, including variables captured from outer scope.
+3. **Implementation**: a hash of the cached function's module and the modules it imports, together with the Next.js version. Editing that code or upgrading Next.js invalidates the function's entries.
+4. **Runtime environment variables**: a hash of the values of the environment variables the cached code reads at runtime.
+5. **HMR refresh hash** (development only).
+
+The implementation hash is computed in production builds with Turbopack. In development, with webpack, or when the cached code reads `process.env` in a way that can't be analyzed statically (for example `process.env[key]`), the key includes the build ID in place of the implementation hash and environment variables, so a new build invalidates all entries. If `deploymentId` is configured, it overrides the build ID for cache key purposes.
 
 ## Cache output
 
@@ -84,12 +92,16 @@ async function getData() {
 - When [Draft Mode](https://nextjs.org/docs/app/guides/draft-mode) is enabled, cached functions re-execute on every request and results are not saved; `draftMode().isEnabled` may be read inside the scope, but `enable()`/`disable()` throw.
 - To prerender an entire route, add `use cache` to every segment file it renders: the `page`, the `layout`, and any parallel route slots (`default` / `page`). Each segment is a separate entry point and caches independently. A cached `layout` does not cache the `children` it renders, since slots pass through without affecting its entry.
 - When a cache directive (`use cache`, `use cache: private`, `use cache: remote`) is at the top of a file, you can import its exported functions into a Client Component and call them directly; they run on the server and return the result, like a Server Function. Prefer calling cached functions on the server and passing results down as props.
+- For tag invalidation across server instances, see `cacheHandlers` Distributed Tag Coordination (https://nextjs.org/docs/app/api-reference/config/next-config-js/cacheHandlers#distributed-tag-coordination).
 - Hosting providers can replace the default cache handler, and some do not store `use cache` output at runtime: values computed during prerendering are still reused by later requests, values computed at request time are not. Check the provider's docs; consider `use cache: remote` when the default in-memory cache is not enough or the provider does not store runtime output.
 - Only exported functions are available to Client Components when the directive is at the top of a file; other exports (constants, objects) are dropped and importing one fails the build with an "export doesn't exist" error. Move shared values to a separate file without the directive.
 - Proxy does not apply directive transforms, so `use cache` has no effect there: a function cached elsewhere runs as an ordinary function when Proxy imports it, and calling `cacheLife` / `cacheTag` in it throws.
 - Self-hosted: cache entries persist across requests; control cache size with `cacheMaxMemorySize`. Serverless: entries typically do not persist across requests; build-time caching works normally.
-- If a build hangs ("Filling a cache during prerender timed out"), you are likely passing an uncached/runtime Promise (e.g. from `cookies()`) into a `use cache` scope — await it outside first.
+- If a build hangs (timeout after 54 seconds by default; v16.5.1 error text: `Route "/blog/[slug]": A \`"use cache"\` function took too long during prerendering. The most common cause is passing unresolved request-specific arguments, such as \`params\` or \`searchParams\`, into the cached function.`; older text: "Filling a cache during prerender timed out"), you are likely passing an uncached/runtime Promise (e.g. from `cookies()`) into a `use cache` scope — await it outside first.
 - Not supported with static export deployment.
+- With the default in-memory handler, entries are lost on a new deploy, while entries in a durable cache handler can be reused. See [use cache: remote](./use-cache-remote.md) "Persistence across deploys".
+- Thrown errors: errors thrown inside a cached function cross a serialization boundary, even when caught by another function on the server. The caller receives a reconstructed error; custom error classes and properties such as `code` or `status` are not preserved, so `error instanceof CustomError` fails. In development the error keeps its original `name`, `message`, and stack. In production the name and message are replaced with a generic error and a `digest` is included to correlate it with server logs. For expected failures, return a serializable value such as `{ ok: false, code: 'NOT_FOUND' }` and branch on it in the caller.
+- Source: https://nextjs.org/docs/app/api-reference/directives/use-cache (v16.5.1)
 - This is a Cache Components feature. Version history: `v16.0.0` stabilized `use cache` (enabled with Cache Components); `v15.0.0` introduced it experimentally.
 
 ## Related

@@ -2,9 +2,9 @@
 source: https://geminicli.com/docs/changelogs/latest
 ---
 
-# Latest stable release: v0.70.0
+# Latest stable release: v0.71.0
 
-The "latest" changelog page in the v0.72.1 docs: stable release v0.70.0 (released November 19, 2026), install command, and highlights.
+The "latest" changelog page in the v0.73.0 docs: stable release v0.71.0 (released November 24, 2026), install command, and highlights.
 
 ## Signature / Usage
 
@@ -18,14 +18,13 @@ npm install -g @google/gemini-cli
 
 - For most users, the latest stable release is the recommended release.
 - Highlights (verbatim):
-  - **Policy Engine Hardening**: Evaluated policy regex patterns using `re2js` for linear-time matching against ReDoS vulnerabilities, matched `commandPrefix` and `commandRegex` rules strictly against top-level command arguments, and enforced user confirmation for shell commands with unresolved variable expansions.
-  - **MCP & IDE Security Isolation**: Enforced security permission checks to skip system MCP servers with insecure command permissions, isolated IDE companion discovery using per-user directories and atomic port file writes, and disclosed canonical link targets in consent prompts.
-  - **Model Listing & Network Resilience**: Accurately reported output token limits and initialized authentication capabilities when listing models, and dynamically scaled HTTP client body timeouts when request timeouts exceed the default 300 seconds.
-  - **Session & Workspace State Preservation**: Preserved Unicode characters and stripped ANSI escape fragments in session previews, maintained selected git worktrees across authentication restarts, and safely restored workspace directories only upon successful chat resumption.
-- The "What's Changed" list in the source is a per-PR list (23 entries, from "Changelog for v0.69.0-preview.0" to "chore(deps): adjust workspace dependency pins and update simple-git") and is not reproduced here; the full changelog compare link is https://github.com/google-gemini/gemini-cli/compare/v0.69.0...v0.70.0
-- Version facts: this skill is pinned to tag v0.72.1 (stable). The `latest.md` file inside that tag's docs says "Latest stable release: v0.70.0"; the `changelogs/index.md` in the same tag has announcements through v0.70.0 and none for v0.71.0 or v0.72.x.
+  - **Asynchronous PowerShell Parsing**: Executed PowerShell command parsing asynchronously off the main UI loop, eliminating spinner freezes and keeping terminal rendering responsive during shell command inspection.
+  - **Shell Parse Caching**: Introduced lifecycle-scoped AST parse caching across policy evaluation, confirmation building, and execution to eliminate redundant external shell process spawns.
+  - **Worker Image Deployment**: Configured development worker container images to push to private Google Cloud Artifact Registry repositories to enhance build infrastructure security and reliability.
+- The "What's Changed" list in the source is a per-PR list (5 entries, from "Changelog for v0.70.0-preview.0" to "chore(gcp): push development worker to private artifact registry") and is not reproduced here; the full changelog compare link is https://github.com/google-gemini/gemini-cli/compare/v0.70.0...v0.71.0
+- Version facts: this skill is pinned to tag v0.73.0 (npm `latest` and GitHub Latest release, 2026-12-08). The `latest.md` file inside that tag's docs still says "Latest stable release: v0.71.0" (released November 24, 2026), and `changelogs/index.md` has announcements through v0.71.0 and none for v0.72.x or v0.73.0, so the docs changelog lags the npm release; this skill does not state what changed in v0.72.x / v0.73.0 beyond the docs diff recorded in SKILL.md.
 - Gemini CLI's `latest` channel is unrelated to Claude Code, OpenAI Codex, or OpenCode release channels (anthropic-claude-code-* / openai-codex / opencode-usage skills).
-- Source: https://geminicli.com/docs/changelogs/latest (v0.72.1, retrieved 2026-12-07)
+- Source: https://geminicli.com/docs/changelogs/latest (v0.73.0, retrieved 2026-12-10)
 
 ## Related
 
