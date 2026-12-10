@@ -37,22 +37,21 @@ Type `/` in the CLI to open the autocomplete menu. Built-in commands are case-in
 | `/compress [here [N] \| focus topic]` | Manually compress context. `here [N]` keeps the most recent N exchanges (default 2) verbatim. |
 | `/rollback` | List or restore filesystem checkpoints (`/rollback [number]`) |
 | `/diff [staged\|all\|session] [--stat] [path...]` | Show git changes; `session` is the cumulative diff of everything Hermes changed (requires checkpoints) |
-| `/snapshot [create\|restore <id>\|prune]` (alias `/snap`) | Create or restore state snapshots of Hermes config/state |
-| `/stop` | Kill all running background processes |
+| `/backup [snapshot\|export\|import]` | CLI only. One command for state snapshots and agent archives; bare `/backup` lists the three |
+| `/backup snapshot [create\|restore <id>\|prune]` | CLI only. Create or restore state snapshots of Hermes config/state |
+| `/stop` | Interrupt the running turn, then end this session's running background processes and its background subagents |
+| `/pause [reason \| off]` | Global emergency stop (in-session form of `hermes pause`): holds new cron, kanban and gateway work until `/pause off`; in-flight work finishes |
+| `/discard <admission_id>` | Drop a turn the gateway lost in a restart without re-running it (recorded as interrupted) |
 | `/queue <prompt>` (alias `/q`) | Queue a prompt for the next turn; `list`, `edit N`, `rm N`, `move A B`, `clear`, `add <prompt>` manage the queue |
 | `/steer <prompt>` | Inject a mid-run note delivered after the next tool call (no interrupt) |
-| `/goal <text>` | Set a standing goal worked across turns; judged after each turn. Subcommands `status`, `pause`, `resume`, `clear`. Default budget 20 turns (`goals.max_turns`). |
-| `/subgoal <text>` | Append a criterion to the active goal (`/subgoal remove <N>`, `/subgoal clear`) |
-| `/heartbeat every <interval> <prompt>` (alias `/hb`) | Recurring prompt re-entering this session when idle (min 60s). Subcommands `status`, `pause`, `resume`, `clear`. |
-| `/loop [interval] <prompt> [--times N] [--until <condition>]` (alias `/proactive`) | Re-run a prompt on an interval in this session. Subcommands `status`, `pause`, `resume`, `stop`. |
+| `/goal <text>` | Set a standing goal worked across turns; judged after each turn. Subcommands `status`, `pause`, `resume`, `clear`, `add <criterion>`, `subgoals`, `remove <N\|all>`. Default budget 20 turns (`goals.max_turns`). |
+| `/loop [interval] <prompt> [--times N] [--forever] [--later] [--until <condition>]` | Re-run a prompt on an interval in this session (no interval: self-paced). `--times N` caps runs (default cap 100, `loops.max_ticks`); `--forever` removes the cap; `--later` holds the first run one interval; `--until` lets a judge stop it. Subcommands `status`, `pause`, `resume`, `stop`. Replaces `/heartbeat` (`/loop 10m <prompt> --later --forever`). |
 | `/refine [focus]` | Run the memory/skill self-improvement review now |
 | `/review [instructions]` | Spawn an independent reviewer subagent (model via `auxiliary.review`) |
 | `/moa <prompt>` | Run one prompt through the default Mixture of Agents preset |
-| `/resume [name]` | Resume a named session |
-| `/sessions` (TUI alias `/switch`) | Classic CLI: session picker. TUI: live session switcher; `/sessions new` starts another live session. |
-| `/egress [status]` | Show Docker egress proxy status |
+| `/resume [name\|id\|number]` | The one way back into an earlier conversation: bare `/resume` lists recent sessions, `/resume <name, id or number>` switches. TUI: `/resume new` starts another live session. Replaces `/sessions`. |
 | `/redraw` | Force a full UI repaint |
-| `/status` | Session info plus a local Session recap block |
+| `/status` | Session info plus a local Session recap block; the Docker egress proxy status block follows when the proxy is enabled or set up (replaces `/egress`) |
 | `/context [all]` (alias `/ctx`) | Context-window breakdown; `all` adds per-skill and per-toolset costs |
 | `/agents` (alias `/tasks`) | Show active agents and running tasks |
 | `/bg <prompt>` | Run a prompt in a separate background session |
@@ -68,24 +67,21 @@ Type `/` in the CLI to open the autocomplete menu. Built-in commands are case-in
 |---------|-------------|
 | `/config` | Show current configuration |
 | `/model [model-name]` | Show or change the model. Forms: `provider:model`, `custom:model`, `custom:name:model`, `custom`, `@preset/<slug>`, user aliases. Flags: `--global`, `--session`, `--once`, `--refresh`, `--provider <name>`, `--reasoning <level>`. `/model reset` (no flags) drops this session's pick and goes back to `config.yaml`'s model without losing the conversation. No args opens the interactive picker. |
-| `/codex-runtime [auto\|codex_app_server\|on\|off]` | Toggle the optional Codex app-server runtime |
+| `/model --runtime` | Toggle the optional Codex app-server runtime (replaces `/codex-runtime`; `auto`, `codex_app_server`, `on`, `off`) |
 | `/personality` | Set a predefined personality (`none` / `default` / `neutral` clears) |
-| `/verbose` | Cycle tool progress display: off, new, all, verbose |
-| `/focus [on\|off\|status]` | Focus view: display-only reduced output |
+| `/verbose [off\|new\|all\|verbose]` | Cycle or set tool progress display. `/verbose focus [on\|off\|status]`: focus view (display-only reduced output; replaces `/focus`) |
 | `/fast [normal\|fast\|auto\|cold\|status]` | Fast mode (OpenAI Priority Processing / Anthropic Fast Mode) |
 | `/reasoning [level\|show\|hide\|full\|clamp] [--global]` | Reasoning effort (`none` ... `ultra`) and display |
 | `/skin` | Show or change the display skin/theme |
-| `/export [profile] [-o out.tar.gz]` | CLI only. Pack a profile into a `.tar.gz` (credentials stripped) |
-| `/import <archive.tar.gz> [--name <name>]` | CLI only. Install a profile archive as a new profile |
-| `/statusbar` (alias `/sb`) | Toggle the context/model status bar |
-| `/battery [on\|off\|status]` | Battery read-out in the status bar |
+| `/backup export [agent] [-o out.tar.gz]` | CLI only. Pack an agent into a `.tar.gz` (credentials stripped) |
+| `/backup import <archive.tar.gz> [--name <name>]` | CLI only. Install an agent archive as a new agent |
+| `/statusbar` (alias `/sb`) | Toggle the context/model status bar. `/statusbar battery [on\|off\|status]` battery read-out; `/statusbar indicator [kaomoji\|emoji\|unicode\|ascii]` (CLI-only) busy-indicator style |
 | `/voice [on\|off\|tts\|status]` | CLI voice mode (record key `voice.record_key`, default `Ctrl+B`) |
 | `/yolo` | Toggle YOLO mode (skip dangerous-command approvals) |
 | `/approvals [manual\|smart\|off]` | Show or set the persistent approval mode |
 | `/footer [on\|off\|status]` | Runtime-metadata footer on final replies |
 | `/busy [queue\|steer\|interrupt\|status]` | Behavior when messaging while Hermes is working |
 | `/autoprune [on\|off\|later\|status]` | Decide automatic pruning of old ended sessions (off by default). Hermes asks once when the disk holding `state.db` runs low; `on`/`off` save `sessions.auto_prune`, `later` reminds you in a week. Works in the CLI, TUI, Desktop and messaging gateway (Slack: `/hermes autoprune`) |
-| `/indicator [kaomoji\|emoji\|unicode\|ascii]` | CLI-only: busy-indicator style |
 | `/timestamps [on\|off\|status]` | CLI-only: `[HH:MM]` timestamps |
 | `/wake [on\|off\|status]` | CLI-only: "Hey Hermes" wake word |
 
@@ -107,13 +103,11 @@ Type `/` in the CLI to open the autocomplete menu. Built-in commands are case-in
 | `/blueprint [name] [slot=value ...]` (alias `/bp`) | Set up an automation from a blueprint template |
 | `/curator` | Background skill maintenance (`status`, `run`, `pin`, `archive`) |
 | `/kanban <action>` | Drive the multi-profile collaboration board (`list`, `show`, `create`, `comment`, `unblock`, `dispatch`, `boards ...`) |
-| `/reload-mcp` (alias `/reload_mcp`) | Reload MCP servers from config.yaml |
 | `/connectors` | TUI-only. Connector accounts list (keys: up/down, `r`, `a`, `c`, `x`, Tab, Esc/`q`) |
-| `/reload-skills` (alias `/reload_skills`) | Re-scan `~/.hermes/skills/` |
-| `/reload` | Reload `.env` into the running session |
+| `/reload [mcp\|skills]` | Bare `/reload` reloads `.env` into the running session; `/reload mcp` reloads MCP servers (asks first: invalidates the prompt cache); `/reload skills` re-scans `~/.hermes/skills/` |
+| `/mcp` | CLI only. Interactive MCP server picker: inspect servers, toggle tools live, reconnect, enable/disable, authenticate OAuth servers |
 | `/plugins [update\|auto-update [on\|off]]` | List installed plugins and status; `update` updates every plugin that has an update, `auto-update` shows or sets unattended plugin updates |
-| `/pet [list\|<slug>]` | Toggle or adopt a petdex mascot |
-| `/hatch <description>` (alias `/generate-pet`) | Generate a new petdex pet from a description |
+| `/pet [list\|hatch <description>\|<slug>]` | Toggle or adopt a petdex mascot; `hatch` generates a new pet from a description (replaces `/hatch`) |
 
 #### Info and Exit
 
@@ -124,16 +118,15 @@ Type `/` in the CLI to open the autocomplete menu. Built-in commands are case-in
 | `/version` | Hermes Agent version, build, environment |
 | `/whoami` | Slash command access level (admin / user) |
 | `/usage` | Token usage, cost, duration, and Account limits when available |
-| `/topup` | Nous balance and billing |
-| `/subscription` (alias `/upgrade`) | CLI only. View/change Nous plan |
+| `/billing [topup\|upgrade]` | Nous balance and plan (`topup` manages billing on the portal, `upgrade` changes the plan; replaces `/topup` and `/subscription`) |
 | `/login` | Sign in with a Nous account |
 | `/insights` | Usage insights (last 30 days) |
 | `/update` | Update Hermes Agent |
-| `/platforms` (alias `/gateway`) | Gateway/messaging platform status |
+| `/platforms [list\|pause <name>\|resume <name>]` | Messaging platform status on every surface; in a chat, `pause`/`resume` stop retrying / re-queue a failing adapter (replaces `/platform`) |
 | `/paste` | Attach a clipboard image |
 | `/copy [number]` | Copy the last (or Nth-from-last) assistant response. CLI-only. |
 | `/image <path>` | Attach a local image for the next prompt |
-| `/debug` | Upload debug report and get shareable links |
+| `/debug [upload\|nous upload\|local]` | Bare `/debug` shows the privacy notice and uploads nothing; `upload` sends an allowlisted summary to a public paste; `nous upload` sends to Nous-internal storage (classic CLI only); `local` prints the report |
 | `/profile` | Show active profile name and home directory |
 | `/quit` (also `/exit`) | Exit the CLI |
 
@@ -151,21 +144,21 @@ Supported inside Telegram, Discord, Slack, WhatsApp, Signal, Email, Home Assista
 | Command | Description |
 |---------|-------------|
 | `/start` | Platform handshake; acknowledged silently |
-| `/new [name]` (alias `/reset`), `/status`, `/stop`, `/retry`, `/undo`, `/title`, `/resume`, `/sessions [all] [search <query>]` | Session control (`/sessions all` is admin only) |
+| `/new [name]` (alias `/reset`), `/status`, `/stop`, `/retry`, `/undo`, `/title`, `/resume [all] [full] [search <query> \| <number\|name\|id>]` | Session control (`/resume all` is admin only) |
 | `/pause [reason \| off]` | Global emergency stop for new cron, kanban and gateway work |
 | `/discard` | Drop a turn Hermes lost in a restart so this chat's queued messages run again; the lost turn is not re-run (recorded as interrupted). On Slack use `/hermes discard` |
 | `/save <json\|md\|html> [filename] [redact]` | Export the current session as JSON, Markdown, or HTML and send the file into the chat as a document; bare `/save` shows usage, `redact` scrubs secrets first |
-| `/model`, `/codex-runtime`, `/personality`, `/fast`, `/reasoning`, `/voice [... join\|channel\|leave]`, `/footer`, `/verbose`, `/yolo` | Configuration (`/verbose` off by default; needs `display.tool_progress_command: true`) |
-| `/sethome` (alias `/set-home`) | Mark the chat as the platform home channel |
-| `/compress`, `/rollback`, `/diff`, `/context`, `/egress`, `/agents` | Context and state inspection |
+| `/model` (`--runtime`), `/personality`, `/fast`, `/reasoning`, `/voice [... join\|channel\|leave]`, `/footer`, `/verbose`, `/yolo` | Configuration (`/verbose` off by default; needs `display.tool_progress_command: true`; `/yolo` on takes a gateway admin in a DM or per-user session) |
+| `/sethome` | Mark the chat as the platform home channel |
+| `/mute [duration]` | Toggle silence for this chat; while muted the gateway drops incoming messages (no turn, no reply); slash commands still work. `/mute 30m`, `/mute 2h`, `/mute 1d` mute for that long |
+| `/compress`, `/rollback`, `/diff`, `/context`, `/agents` | Context and state inspection |
 | `/topic [off\|help\|session-id]` | Telegram DM only. Multi-session topic mode |
-| `/usage`, `/topup`, `/login`, `/whoami`, `/insights [days]` | Usage and account |
-| `/bg`, `/btw`, `/queue`, `/steer`, `/goal`, `/subgoal`, `/heartbeat`, `/loop`, `/refine`, `/review`, `/moa`, `/branch` | Background and multi-turn control |
-| `/init`, `/learn`, `/plan`, `/bundles`, `/reload-skills`, `/curator`, `/suggestions`, `/blueprint`, `/memory`, `/skills [pending\|approve\|reject\|diff\|approval]`, `/kanban`, `/reload-mcp` | Skills, memory, automation |
-| `/platform <list\|pause\|resume> [name]` | Operate a running gateway platform adapter |
-| `/commands [page]` | Browse all commands and skills |
+| `/usage`, `/billing [topup\|upgrade]`, `/login`, `/whoami`, `/insights [days]` | Usage and account |
+| `/bg`, `/btw`, `/queue`, `/steer`, `/goal`, `/loop`, `/refine`, `/review`, `/moa`, `/branch` | Background and multi-turn control |
+| `/init`, `/learn`, `/plan`, `/bundles`, `/reload skills`, `/curator`, `/suggestions`, `/blueprint`, `/memory`, `/skills [pending\|approve\|reject\|diff\|approval]`, `/kanban`, `/reload mcp` | Skills, memory, automation |
+| `/platforms [list\|pause <name>\|resume <name>]` | Operate a running gateway platform adapter (a connected adapter cannot be paused) |
 | `/approve [session\|always]`, `/deny` | Approve or reject a pending dangerous command |
-| `/update`, `/restart`, `/debug`, `/help` | Maintenance |
+| `/update`, `/restart`, `/debug [upload]`, `/help [page]` | Maintenance (`/help <page>` browses all commands and skills; replaces `/commands`) |
 | `/<skill-name>` | Invoke an installed skill |
 
 ### Custom model aliases
@@ -189,15 +182,41 @@ Use with `/model fav`, `/model grok --global`, or `hermes chat --model <alias>`.
 
 ## Notes
 
+### Renamed commands (v1.0)
+
+A renamed command runs nothing: typing the old name answers one line pointing at the new one.
+
+| Old | New |
+|---|---|
+| `/set-home` | `/sethome` |
+| `/platform`, `/gateway` | `/platforms` |
+| `/snapshot`, `/snap` | `/backup snapshot` |
+| `/export`, `/import` | `/backup export`, `/backup import` |
+| `/sessions`, `/session`, `/switch` | `/resume` (`/sessions all` -> `/resume all`, `/sessions search <q>` -> `/resume search <q>`) |
+| `/reload-mcp`, `/reload-skills` | `/reload mcp`, `/reload skills` |
+| `/focus` | `/verbose focus` |
+| `/battery`, `/indicator` | `/statusbar battery`, `/statusbar indicator` |
+| `/egress` | `/status` |
+| `/codex-runtime` | `/model --runtime` |
+| `/hatch`, `/generate-pet` | `/pet hatch` |
+| `/subgoal` | `/goal add` (list: `/goal subgoals`, `/goal remove <N>`, `/goal remove all`) |
+| `/commands` | `/help` (`/help <page>`) |
+| `/topup`, `/subscription`, `/upgrade` | `/billing topup`, `/billing upgrade` |
+| `/heartbeat`, `/hb` | `/loop ... --later --forever` |
+| `/proactive` | `/loop` |
+
+- Per-command `user_allowed_commands` keys: folded forms keep their own key (`goal-add`, `model-runtime`, `status-egress`, `help-pages`); a list naming an old command grants its new key, and `topup` grants `billing`.
+- Messaging-only commands are now `/sethome`, `/restart`, `/approve`, `/deny`, `/topic`, `/mute`, `/start`; `/discard` works in the CLI (`/discard <admission_id>`) and in chats.
+
 - Admin/user split: platforms with a per-user allowlist give admins every command; regular users get only `user_allowed_commands` plus the always-allowed `/help` and `/whoami`. Configure `allow_admin_from` / `user_allowed_commands` (and `group_allow_admin_from` / `group_user_allowed_commands`) in the platform's `extra:` block of `~/.hermes/config.yaml`. If `allow_admin_from` is unset, all allowed users can run every command.
 - A skill whose name matches a built-in command or alias never gets its own `/<name>`; use `/skill <name>`.
 - Quick commands are resolved at dispatch time and may not appear in autocomplete/help. String-only prompt shortcuts are not supported.
-- CLI-only: `/skin`, `/snapshot`, `/export`, `/import`, `/reload`, `/tools`, `/toolsets`, `/browser`, `/config`, `/cron`, `/platforms`, `/paste`, `/image`, `/statusbar`, `/battery`, `/focus`, `/plugins`, `/indicator`, `/wake`, `/journey`, `/redraw`, `/clear`, `/history`, `/copy`, `/handoff`, `/prompt`, `/pet`, `/hatch`, `/timestamps`, `/subscription`, `/quit`.
-- Messaging-only: `/sethome`, `/restart`, `/approve`, `/deny`, `/topic`, `/platform`, `/pause`, `/discard`, `/commands`. TUI-only: `/connectors`.
+- CLI-only: `/skin`, `/backup`, bare `/reload` (`.env`), `/tools`, `/mcp`, `/toolsets`, `/browser`, `/config`, `/cron`, `/paste`, `/image`, `/statusbar`, `/plugins`, `/wake`, `/journey`, `/redraw`, `/clear`, `/history`, `/copy`, `/handoff`, `/prompt`, `/pet`, `/timestamps`, `/quit`.
+- Messaging-only: `/sethome`, `/restart`, `/approve`, `/deny`, `/topic`, `/mute`, `/start` (typed in the CLI they answer that they run in messaging chats; `/approve` and `/deny` also answer a pending approval in the TUI and Desktop). TUI-only: `/connectors`.
 - Switching models mid-conversation resets the prompt cache.
 - Destructive commands (`/clear`, `/new` / `/reset`, `/undo`, `/exit --delete` / `/quit --delete`) open a modal: Approve Once, Always Approve (persists `approvals.destructive_slash_confirm: false`), or Cancel. Append `now`, `--yes`, or `-y` to skip once; set `approvals.destructive_slash_confirm: false` to disable globally.
-- On the gateway's session, prompts queued mid-run with `/queue` live in the gateway's shared queue: `list`/`rm`/`edit`/`clear` act on every prompt queued there (other windows' too), and `move` is refused for prompts the gateway holds. In classic `hermes chat`, `/snapshot restore` closes the local readers and drains the local gateway before restoring offline, then reconnects with the restored history. `/worktree` on exit asks keep / archive / remove for a dirty or unpushed tree. In messaging, `/model reset` clears this chat's session override (memory, persisted copy, any pending `--once` restore) so `channel_overrides` / `config.yaml` decide again. `/refine` works on an idle chat and posts its result in the same chat.
-- Source: https://hermes-agent.nousresearch.com/docs/reference/slash-commands (pinned to v0.23.1). This page is condensed; the official page carries the full per-command descriptions.
+- On the gateway's session, prompts queued mid-run with `/queue` live in the gateway's shared queue: `list`/`rm`/`edit`/`clear` act on every prompt queued there (other windows' too), and `move` is refused for prompts the gateway holds. In classic `hermes chat`, `/backup snapshot restore` closes the local readers and drains the local gateway before restoring offline, then reconnects with the restored history. `/worktree` on exit asks keep / archive / remove for a dirty or unpushed tree. In messaging, `/model reset` clears this chat's session override (memory, persisted copy, any pending `--once` restore) so `channel_overrides` / `config.yaml` decide again. `/refine` works on an idle chat and posts its result in the same chat.
+- Source: https://hermes-agent.nousresearch.com/docs/reference/slash-commands (pinned to v1.0.0, retrieved 2026-12-09). This page is condensed; the official page carries the full per-command descriptions.
 
 ### Migration (v0.22 -> v0.23)
 

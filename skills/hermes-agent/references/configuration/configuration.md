@@ -295,8 +295,10 @@ compression:
 
 ```yaml
 agent:
-  max_turns: 90  # Max iterations per conversation turn
+  max_turns: none  # Iterations per conversation turn (default: none = unlimited)
 ```
+
+`agent.max_turns` is unlimited by default. To impose a cap set a positive integer; `"none"`, `"null"`, `"unlimited"`, `"infinite"`, `"infinity"`, `"inf"`, `0` and `-1` all mean no limit. Subagents follow the same rule: `delegation.max_iterations` is unlimited by default and accepts the same values.
 
 | Threshold | Level   | Injected Message |
 |-----------|---------|-----------------|
@@ -447,6 +449,8 @@ display:
   skin: default
   theme_mode: auto             # auto | light | dark
   streaming: false             # Stream tokens in real-time (CLI)
+  program_status: true         # CLI + TUI: OSC 7501 Program Status reports (idle / working / blocked / done / error)
+  program_resume: true         # CLI + TUI: OSC 7577 Program Resume reports so supporting terminals can restore the session
   show_reasoning: false        # Show model thinking tokens
   show_cost: false             # Show estimated $ cost
   bell_on_complete: false      # Terminal bell on task completion
@@ -501,7 +505,8 @@ ElevenLabs also accepts `stt.elevenlabs.language_code`. Command backends fall ba
 voice:
   record_key: "ctrl+b"         # Push-to-talk key
   max_recording_seconds: 120   # Hard stop for long recordings
-  auto_tts: false              # Enable spoken replies automatically with /voice on
+  auto_tts: false              # Enable automatic spoken replies in gateway chats
+  auto_tts_mode: "all"         # "all" (legacy default) | "voice_only" (audio only when the triggering message is voice)
   silence_threshold: 200       # RMS threshold for speech detection
   silence_duration: 3.0        # Seconds of silence before auto-stop
 ```
@@ -664,6 +669,7 @@ DMs always work without a mention. Free-response channels bypass the mention req
 ```yaml
 security:
   redact_secrets: true           # Redact API key patterns in tool output and logs
+  redact_phone_numbers: true     # Mask E.164 phone numbers in replies sent to chats (on by default)
   website_blocklist:
     enabled: false
     domains: []                  # Exact or wildcard domain rules
@@ -680,10 +686,15 @@ Cross-session prompt caching is automatic when the provider supports it (Claude 
 
 ```yaml
 prompt_caching:
-  cache_ttl: "5m"   # "5m", "1h" (Anthropic-supported tiers) or "auto"; other values are ignored
+  cache_ttl: "auto"   # default; or pin "5m" / "1h"; "off" disables caching; any other value means "5m"
+  route_ttl_ceilings: {}   # per-provider cap, e.g. {nous: "5m"}; {<provider>: "1h"} lifts a shipped cap
 ```
 
-`"auto"` picks `1h` for human-paced sessions (CLI, TUI, Desktop, messaging platforms) and `5m` for machine-paced ones (subagents, cron, `hermes -q` one-shots, webhooks, Kanban workers, API server, batch runs). The 1h tier writes at 2x the base input price (5m at 1.25x). Delegated subagents are always clamped to `5m`.
+`cache_ttl: "off"` (also `false`, `none`, `disabled`, `no`) turns prompt caching off entirely, for OAuth plans that bill cache writes as extra usage or proxies that inject their own `cache_control`. `prompt_caching.route_ttl_ceilings` caps the tier per provider so a route that silently keeps less than it is asked for is not asked for (or billed for) the dearer tier; a ceiling also clamps what the cache clock believes.
+
+`/context` shows one shared prompt-cache clock (warm-until time with tier and how sure Hermes is: proven / declared / assumed; `expired ... ago`; or `unknown` after a `/model` switch, fallback, endpoint change or compaction), saved with the session. The CLI and TUI status bars show `● live 4m` / `○ cold` (`cache_state` field; Desktop shows **Cache live** / **Cache cold**). v1.0 also keeps the cache warm with no setting: shortly before an entry would expire Hermes re-sends the last request with the smallest output cap (at most 3 keep-alives per message you send, only when a keep-alive costs less than the re-send it prevents), may compact before expiry, and after expiry offloads old tool results to `$HERMES_HOME/cache/pruned/` with a `full result: <path>` pointer. Subagents, cron jobs, one-shots, `/background`, `/btw` and the API server warm only while a tool is running.
+
+`"auto"` (the default in v1.0) picks the tier per session from who paces it: a session a person types into (CLI, TUI, Desktop, messaging platforms) starts on `5m` (idle keep-alives run on the 5-minute cache) and moves to `1h` the first time its 5-minute cache expires, on the next message you send, then stays on `1h` for the session (`/new` starts on `5m` again); machine-paced sessions stay on `5m` (subagents, cron, `hermes -q` one-shots, webhooks, Kanban workers, API server, batch runs). v0.23.1 documented `1h` for human-paced sessions; the v1.0 page describes the start tier as `5m`. The 1h tier writes at 2x the base input price (5m at 1.25x). Delegated subagents are always clamped to `5m`.
 
 ## Sessions: auto-prune and reset
 
@@ -728,7 +739,13 @@ delegation:
   model: ""       # Override model for subagents (empty = inherit parent)
   provider: ""    # Override provider (empty = inherit parent)
   base_url: ""    # Direct OpenAI-compatible endpoint (highest precedence)
-  api_key: ""     # API key for base_url (falls back to OPENAI_API_KEY)
+  api_key: ""     # API key for base_url (omitted = the parent agent's key, or the named provider's own key)
+  max_iterations: null        # Tool-calling turns per child; null = unlimited (default), same values as agent.max_turns
+  max_concurrent_children: 10 # Parallel children per batch and concurrent background units (floor 1, no ceiling; was 3 in v0.23.1)
+  resumable_ttl_hours: 48     # A child stopped by a restart, crash or provider failure stays continuable (delegate_task action=continue) this long
+  max_resumable: 32           # Per agent, how many such children keep their worktree pinned
+  auto_resume: false          # Opt-in: the gateway resumes children stopped by a limit or a restart/crash, at most twice each; spends tokens unattended
+  auto_resume_deadline_minutes: 360  # With auto_resume: give up this long after a child's first stop
   prefix_stagger_seconds: 0   # Prompt-cache warm-up for batches; N (max 60) only caps the wait for the first child's first streamed response; 0 = off
   gateway_mode: auto          # Gateway sessions: auto | inline | background
 ```
@@ -771,8 +788,42 @@ Defaults:
 
 ## Notes
 
-- Source: https://hermes-agent.nousresearch.com/docs/user-guide/configuration (pinned to v0.23.1)
-- This page is a condensed digest; the v0.23.1 source is much larger. Only the changes from v0.22.2 are folded in above and below.
+- Source: https://hermes-agent.nousresearch.com/docs/user-guide/configuration (pinned to v1.0.0, retrieved 2026-12-09)
+- This page is a condensed digest; the v1.0.0 source is much larger. Only the changes from v0.23.1 are folded in above and below.
+
+### Credentials written by Hermes (v1.0)
+
+When Hermes itself writes a credential for a config field, the value goes to the agent's `.env` and `config.yaml` stores only a reference.
+
+```yaml
+# config.yaml after `hermes config set model.api_key <key>`
+model:
+  api_key: ${HERMES_MODEL_API_KEY}
+```
+
+| Field | Saved in `.env` as |
+|---|---|
+| `model.api_key` | `HERMES_MODEL_API_KEY` |
+| `auxiliary.<task>.api_key` | `AUXILIARY_<TASK>_API_KEY` |
+| `delegation.api_key` | `HERMES_DELEGATION_API_KEY` |
+| a new `custom_providers` entry | `HERMES_CUSTOM_<HOST>[_<PORT>][_<PATH>]_<HASH>_API_KEY` (`config.yaml` stores `key_env: <that name>`) |
+| `providers.<name>.api_key` | `HERMES_PROVIDER_<NAME>_<HASH>_API_KEY` |
+
+`<HASH>` is 8 hex characters derived from the exact endpoint URL (or provider name). A running gateway re-reads `.env` at the start of every turn; other processes pick the key up after `/reload` or a restart. Inline credentials already in `config.yaml` still work but are discouraged; `hermes config set <field> <value>` rewrites one as a reference. For custom auxiliary / delegation endpoints, `api_key` is used first; without one Hermes reuses the main model's key only on the main endpoint's exact origin, and `OPENAI_API_KEY` only on OpenAI hosts or the exact paired `OPENAI_BASE_URL`.
+
+### Other v1.0 changes
+
+- Foreground command isolation: on Linux when the gateway runs as a systemd service with a user systemd session, each foreground `terminal` command runs in its own transient user scope (`systemd-run --user --scope --unit hermes-fg-<gateway-pid>-<suffix>`), so an OOM inside it stops the command's cgroup instead of the gateway's; without a user session the command runs unwrapped and the gateway logs one warning (`sudo loginctl enable-linger <gateway-user>` fixes it).
+- `skills.index_desc_limit` (default `60`, range 60-1024): characters of each skill description shown in the system prompt's skill index; longer rows cost prompt tokens on every session.
+- `gateway.sessiondb_loop_guard: off | warn | raise`: debugging aid that flags synchronous `state.db` calls on the gateway event loop (process-wide; only the launching agent's config sets it).
+- `agent.codex_request_compression` (default `true`): zstd-compresses request bodies to the ChatGPT Codex `/responses` endpoint on Python 3.14+, resending plain JSON once on a bare HTTP 400.
+- Loop guardrails: a repeated identical call past `hard_stop_after` is steered (not run again, turn continues) on every surface; `hard_stop_enabled` now governs only the `same_tool_failure` halt.
+- Write approval: `skills.write_approval` / `memory.write_approval` gate writes made through the `skill_manage` / `memory` tools only; neither covers direct edits by file tools or the terminal. Writes from the background self-improvement review are always scanned.
+- `display.focus_view` is toggled with `/verbose focus` (was `/focus`); the battery status-bar toggle is `/statusbar battery`; status-bar field `cache_state` is new.
+- Website blocklist now applies to `web_extract`, browser navigation, `vision_analyze` / `video_analyze` URLs and skills hub downloads (`web_search` is no longer listed).
+- `dashboard.sessions: gateway | legacy` (default `gateway`): who runs a standalone `hermes serve` / `hermes dashboard`'s chats. `dashboard.public_url` is legacy and dashboard-only; the Webapp reads `webapp.public_url`. `dashboard` is deprecated in favor of the gateway Webapp; sign-in is set up with `hermes webapp register` / `hermes webapp password`.
+- `onboarding.step` (internal resume position for the sessionless first-run guide) is new; `onboarding.run` now covers the guide or the classic onboarding chat.
+- Auxiliary examples now use `google/gemini-3.5-flash-lite` instead of `google/gemini-2.5-flash`, and the Codex route example model is `gpt-6-sol`.
 
 ### Webapp
 
@@ -780,13 +831,13 @@ The gateway can serve the Desktop workspace in a browser on its own listener (se
 
 ```yaml
 webapp:
-  enabled: false     # true: the gateway serves the Webapp
-  host: 127.0.0.1    # 127.0.0.1, ::1 or localhost; or 0.0.0.0 / :: for other machines (dashboard sign-in required)
+  enabled: false     # true: the gateway serves the Webapp (set automatically by `hermes webapp`)
+  host: 127.0.0.1    # 127.0.0.1, ::1, localhost, 0.0.0.0, ::, or one IP of this machine (remote binds require sign-in)
   port: 9120         # fixed, so the browser's address stays the same across gateway restarts
   public_url: ""     # the https:// address a reverse proxy or tunnel serves the Webapp at (sign-in required)
 ```
 
-- `host`: `0.0.0.0` / `::` require a dashboard sign-in provider (without one the gateway serves native clients only and `hermes webapp --status` says why); any other value, another loopback address such as `127.0.0.2` included, keeps the Webapp off. In a container use `0.0.0.0`.
+- `host`: `127.0.0.1`, `::1` or `localhost` keep the Webapp on this machine; `0.0.0.0` / `::` require a Webapp sign-in provider (`hermes webapp register` or `hermes webapp password`; without one the gateway serves native clients only and `hermes webapp --status` says why); one unicast IP of this machine (LAN or Tailscale, IPv4 or IPv6) serves it on that address behind the same gate plus a companion loopback listener on the same port. Hostnames, `127.0.0.2`, broadcast/multicast/reserved ranges, IPv6 link-local and IPv4-mapped IPv6 keep the Webapp off. In a container use `0.0.0.0`. `hermes webapp` turns `webapp.enabled` on automatically.
 - `port`: a standalone profile's gateway needs a port other than the default gateway's; Settings -> Web Access -> Start picks the first free port above 9120 no other profile uses and saves it, never replacing a port you set.
 - `public_url`: must be an `http://` or `https://` address with no credentials, query or fragment, else the Webapp stays off; turns on sign-in even on a loopback host. `dashboard.public_url` never applies to the Webapp, but `dashboard.trusted_proxies` does (the Webapp takes `X-Forwarded-*` only from loopback and listed addresses; `*` and `/0` networks are rejected).
 - Native clients (CLI, TUI, Desktop) never sign in to the gateway's own listener.
@@ -797,7 +848,7 @@ webapp:
 agent:
   restart_drain_timeout: 0          # default: interrupt in-flight chat turns at once
   cron_drain_timeout: 30            # floor for cron jobs and api_server (/v1) runs
-  restart_after_turn_timeout: 1800  # /restart and `gateway restart`: wait for turns BEFORE stopping
+  restart_after_turn_timeout: 1800  # /restart and `gateway restart` restart when idle; warn (never interrupt) every N s
 ```
 
 With `0` a restart interrupts a running turn immediately (it settles as interrupted, is never rerun; queued messages behind it run in order on the new gateway). `HERMES_RESTART_DRAIN_TIMEOUT` overrides the config value. The generated systemd unit sizes `TimeoutStopSec` from this value (the larger of `restart_drain_timeout` and `cron_drain_timeout` + 10 s, plus 30 s headroom, at least 60 s): after raising `restart_drain_timeout`, re-run `hermes gateway install`, otherwise systemd SIGKILLs the gateway mid-drain. launchd caps its stop timeout at 60 s.

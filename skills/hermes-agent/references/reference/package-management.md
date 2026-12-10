@@ -95,7 +95,15 @@ Network retries: probes and non-resumable transfers get at most 4 attempts, back
 - The first PM generation that replaces a pre-PM `venv/` or `.venv` also carries the extras that venv held (Matrix, FAL, ...); a carried extra that no longer builds is left out with a message, and `hermes pm install --extra NAME` adds it back once the build is fixed.
 - The pinned Linux Python records `clang`/`clang++`; when those are not on `PATH` but `gcc`/`g++` are (stock Debian, Ubuntu, WSL), PM points `CC`/`CXX` (and `LDSHARED`/`LDCXXSHARED`) at them and defaults `AR` to the host's `ar`. With no compiler at all, a source build fails with a hint to install one (`sudo apt install build-essential`).
 - Plugin snapshots keep a plugin's runtime dependencies and selected extras only; a plugin requirement naming `hermes-agent` is checked by PM against the running Hermes version (PEP 440), and a plugin that excludes the running version is refused or skipped at load. The workspace is solved only for the interpreter's platform and architecture.
-- Source: https://hermes-agent.nousresearch.com/docs/reference/package-management (pinned to v0.23.1)
+- Source: https://hermes-agent.nousresearch.com/docs/reference/package-management (pinned to v1.0.0, retrieved 2026-12-09)
+
+### Changes in v1.0
+
+- Leases and locks live beside the generations, not inside them: `installs/INSTALL_KEY/leases/environments/GENERATION/`, `leases/pm-runtime/GENERATION/` and `installs/INSTALL_KEY/locks/`; PM runtime generations are in `installs/INSTALL_KEY/pm-runtime/generations/`. A sandbox can keep `environments/` and `pm-runtime/generations/` read-only and grant write access to `leases/` and `locks/` alone. Processes started on an earlier release keep the old in-generation `.leases/` and `.install.lock` / `.prepare.lock` files until they exit.
+- Core's `uv.lock` takes precedence over the plugin seed: when core moves a package past the previous environment's pin, the package moves to core's version (`uv lock -P name==version`) and a plugin that cannot accept it is disabled by the update.
+- The default-plugins pass sends all requests to one PM worker, one at a time.
+- Ambient `UV_*` settings cannot redirect the project, interpreter or cache; regular builds keep uv index settings and the transport settings `UV_NATIVE_TLS`, `UV_INSECURE_HOST`, `UV_HTTP_TIMEOUT`, `UV_HTTP_RETRIES`, `UV_CONCURRENT_DOWNLOADS` (on a slow link set `UV_CONCURRENT_DOWNLOADS=1` before raising `UV_HTTP_TIMEOUT`).
+- A `pnpm_config_user_agent` override is refused unless it names the pinned pnpm version.
 
 ### Migration (v0.22 -> v0.23)
 
