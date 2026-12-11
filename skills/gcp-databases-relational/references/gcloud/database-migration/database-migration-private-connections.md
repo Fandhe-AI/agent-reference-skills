@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud database-migration private-connections create
 
-Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder, and adds `--region=REGION`, which the SYNOPSIS requires; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder, and replaces `--location=us-central1` with `--region=us-central1`, because the SYNOPSIS takes the region with `--region` and has no `--location` flag; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -42,11 +42,10 @@ EXAMPLES
         To create a private connection with PSC Interface called 'my-privateConnection', run:
 
         $ gcloud database-migration private-connections create \
-          my-private-connection --location=us-central1 \
+          my-private-connection --region=us-central1 \
           --display-name=my-private-connection \
           --network-attachment=network-attachment-example \
-          --project=PROJECT_ID \
-          --region=REGION
+          --project=PROJECT_ID
 
         To use a private connection, all migrations and connection profiles that use this configuration must be in the same region.
 
@@ -538,7 +537,7 @@ REGIONAL ENDPOINTS
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`PRIVATE_CONNECTION_ID`), also in their descriptions. Examples that omit the `--region` of the resource that the SYNOPSIS requires (gcloud 593.0.0 otherwise fails with "Error parsing [...]") add `--region=REGION`.
 - Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the `create` example passes `--network-attachment=network-attachment-example`, but the flag description on this page asks for the full URI of the network attachment (`projects/test-project/regions/us-central1/networkAttachments/my-na`), so the runnable form passes `--network-attachment=projects/my-project/regions/us-central1/networkAttachments/network-attachment-example`.
+- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the `create` example passes `--network-attachment=network-attachment-example`, but the flag description on this page asks for the full URI of the network attachment (`projects/test-project/regions/us-central1/networkAttachments/my-na`), so the runnable form passes `--network-attachment=projects/PROJECT_ID/regions/us-central1/networkAttachments/network-attachment-example`.
 - Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the example passes `--location=us-central1`, but the SYNOPSIS of this command takes the region with `--region` and has no `--location` flag (gcloud 593.0.0: "unrecognized arguments: --location=us-central1"); the runnable form uses `--region=us-central1`.
 - Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.

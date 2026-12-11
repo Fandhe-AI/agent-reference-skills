@@ -134,7 +134,7 @@ REGIONAL ENDPOINTS
 
 ### gcloud database-migration objects lookup
 
-Adapted (not in the official docs): in this help text, the `lookup` example adds `--region=REGION`, which the SYNOPSIS requires with the short ID (the project is left as the help gives it) (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `lookup` example replaces `--location=us-central1` with `--region=us-central1`, because the SYNOPSIS takes the region with `--region` and has no `--location` flag (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -155,8 +155,7 @@ EXAMPLES
     To lookup an existing migration job object:
 
         $ gcloud database-migration objects lookup --migration-job=my-job \
-          --location=us-central1 --database=my-database \
-          --region=REGION
+          --region=us-central1 --database=my-database
 
 REQUIRED FLAGS
      The source object identifier.
