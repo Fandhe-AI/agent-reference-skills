@@ -2,8 +2,8 @@
 
 担当: 計画 `_/local-plans/azure-skills.md` Phase 0 の 1（取得方式）・2（混入物）・3（長いページ）・4（サービス棚卸しと割り当て）・
 6（退役）・7（命名衝突）・13（三ツール導入確認）。
-変数: `R=/Users/nancy/fandhe/agent-skills/agent-reference-skills`、`Z=$R/_/tools/azure`、
-`S=/private/tmp/claude-501/-Users-nancy-fandhe-agent-skills-agent-reference-skills/740f948b-85e0-476a-8ffa-f11b2e9ffd31/scratchpad/azure`。
+変数: `R=<REPO_ROOT>`、`Z=$R/_/tools/azure`、
+`S=<SCRATCH>/azure`。
 数値はすべて下記コマンドの出力からの転記。UA は全リクエストで `Mozilla/5.0 (docs-research)`。取得は en-us のみ（`a_fetch.py` は
 learn.microsoft.com の en-us 以外の URL を拒否する）。Azure API・`az login`・認証情報は使っていない。ファイル削除なし、`sed -i` なし。
 

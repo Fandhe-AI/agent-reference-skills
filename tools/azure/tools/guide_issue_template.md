@@ -17,7 +17,7 @@ The first line above is the issue / PR title (Japanese, Conventional Commits). E
 | Categories continued from an earlier unit | {appended_categories} |
 | Flags | {flag_counts} |
 
-`Z=/Users/nancy/fandhe/agent-skills/agent-reference-skills/_/tools/azure`. `_/` is gitignored and is **not** in your worktree:
+`Z=<REPO_ROOT>/_/tools/azure`. `_/` is gitignored and is **not** in your worktree:
 read every input by the **absolute** path given in the unit file. Write outputs only inside your worktree (`<worktree>/skills/{skill}/...`).
 
 ## Inputs (read-only)

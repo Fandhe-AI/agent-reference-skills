@@ -18,23 +18,42 @@ cp -Rp tools/azure/. _/tools/azure/
 rm _/tools/azure/README.md
 ```
 
+保管したファイルでは作業環境の絶対パスをプレースホルダーに置き換えてある（下記「パスのプレースホルダー」）。コピーした後、`REPO_ROOT` と `SCRATCH` を自分の環境の値にして、次の `python3` で実際のパスに戻す（`sed -i` は macOS と GNU で引数が違うため使わない）。
+
+```bash
+REPO_ROOT="$(git rev-parse --show-toplevel)" SCRATCH="/path/to/scratch" python3 -I - <<'PY'
+import os, pathlib
+rep = {"<REPO_ROOT>": os.environ["REPO_ROOT"], "<SCRATCH>": os.environ["SCRATCH"], "<HOME>": os.path.expanduser("~")}
+for p in pathlib.Path(os.environ["REPO_ROOT"], "_/tools/azure").rglob("*"):
+    if p.is_file() and p.suffix in {".py", ".sh", ".md"}:
+        t = p.read_text(encoding="utf-8")
+        n = t
+        for k, v in rep.items():
+            n = n.replace(k, v)
+        if n != t:
+            p.write_text(n, encoding="utf-8")
+            print("replaced:", p)
+PY
+```
+
 このアーカイブは分割 PR（`chore/archive-azure-tools-1`〜`-9`）で投入しており、生成器（`gen_rest.py` ほか）・`a_assign_providers.py`・`tools/secret_gate.py` 等と `data/` の判断表は 2/9 以降に入る。全パートがそろうまで復元はできない。なお `data/secret_allow.tsv` は下記の理由で収録していない。
 
-その後、下記「除外したもの」の再取得・再生成を行い、各スクリプト冒頭の絶対パスを自分の環境に合わせて読み替える。
+その後、下記「除外したもの」の再取得・再生成を行う。
 
-## 絶対パスについて
+## パスのプレースホルダー
 
-保管したファイルには作業環境の絶対パスがそのまま残っている（スナップショットを編集しないため）。読み替え先は次のとおり。
+リポジトリは公開のため、作業環境の絶対パス（作業者のアカウント名を含む）は保管時にプレースホルダーへ置き換えた。置き換えはこの 1 点だけで、ほかの内容は変えていない。
 
-| 記号 | 元の値（要約） | 意味 |
-| --- | --- | --- |
-| `R` | `<repo>`（作業者の home 配下のクローン） | リポジトリのルート |
-| `Z` | `<repo>/_/tools/azure` | このディレクトリの復元先 |
-| `S` | `<scratchpad>/azure`（`/private/tmp/claude-501/...` 配下のセッション用 scratchpad） | 大きな clone・取得物の置き場 |
+| プレースホルダー | 意味 |
+| --- | --- |
+| `<REPO_ROOT>` | リポジトリのルート（メモ中の `R`）。`Z` は `<REPO_ROOT>/_/tools/azure` |
+| `<SCRATCH>` | セッション用の scratchpad。大きな clone・取得物は `<SCRATCH>/azure`（メモ中の `S`）に置いた |
+| `<HOME>` | 作業者のホームディレクトリ（`phase0-B.md` の実行記録の 1 か所のみ） |
 
-絶対パスを含むファイル: `tools/gen_all.sh`（`Z` / `S`）、`tools/run_checks.sh`（`Z` / `S`）、`tools/unit_tree.py`（`Z`）、
-`tools/selftest_gen_checks.py`（`SPEC_ROOT` = `$S/specs/specification`）、`tools/guide_issue_template.md`、
+プレースホルダーを含むファイル: `tools/gen_all.sh`（`Z` / `S`）、`tools/run_checks.sh`（`Z` / `S`）、`tools/unit_tree.py`（`Z`）、
+`tools/selftest_gen_checks.py`（`SPEC_ROOT` = `<SCRATCH>/azure/specs/specification`）、`tools/guide_issue_template.md`、
 `out/units-v7/ISSUE_TEMPLATE.md`、`brief-phase0-common.md`、`phase0-A.md`、`phase0-B.md`、`phase0-summary.md`、`phase1-guides.md`。
+シェルスクリプトと Python はプレースホルダーのままでは動かないため、上の復元手順で必ず置き換える。
 
 ## pin した出典
 
@@ -77,6 +96,9 @@ pin の一覧は `tools/gen_all.sh` の `test "$(git -C ... rev-parse HEAD)" = .
 ## 既知の制約
 
 - `tools/run_checks.sh` は、生成物に `references/rest/`・`references/cli/`・`references/rbac/` があるときだけ `check_coverage.py` で網羅を照合する。担当が割り当てられたディレクトリが丸ごと無いと照合そのものが飛ばされ、`check_coverage.py assign` も生成ページの有無は見ないため、欠落を見逃す。再開時は割り当て表（`data/assign_kind.tsv`）の担当ごとに `check_coverage.py rest|az|rbac <data> <assign_kind.tsv> <OUT> <skill>` を手で実行し、ディレクトリの欠落も含めて確かめる
+- `tools/secret_gate.py` の `allowlisted_only()` / `matched_values()` は AWS 由来の規則（`key` / `akid` / `secret40`）だけを見て、Azure の規則（`azkey88` / `connstr` / `entra_secret` / `jwt`）は見ない。`scan_line()` は Azure の規則も見るが、この 2 関数を例示値の公開判定に使うと Azure の資格情報の形を見落とすため、再開時は Azure の規則の一致値にも同じ判定を足すか、AWS 専用として使う
+- `tools/a_services.py` は公開ミラーのリポジトリ一覧に名前があるだけで tier 1 と判定し、ライセンス列（none や空）を見ない。`tools/doc_sources.py` はこの場合を tier 2 とするため判定が食い違いうる。再開時は `data/services.tsv` の tier 1 の行のライセンスを手で確かめる
+- `tools/check_skills.py` は出典 URL が分類表（`data/services.tsv`）のどの接頭辞にも一致しないと tier を None にし、ライセンス検査を通す（tier 不明は転記しないという契約に反する）。再開時は分類表に無い出典を持つページが無いことを別に確かめる
 
 ## 秘密情報ゲートについて
 

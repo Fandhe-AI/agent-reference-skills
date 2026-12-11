@@ -2,8 +2,8 @@
 # 生成物の検査を全部回す（markdownlint は npx のため sandbox 外で実行すること）。結果は OUT-checks/ に保存。
 # 使い方: run_checks.sh OUT（どれか 1 つでも失敗したら終了コード 1。秘密情報ゲートも fail-closed）
 set -uo pipefail
-OUT="$(cd "$1" && pwd)" || exit 2; Z=/Users/nancy/fandhe/agent-skills/agent-reference-skills/_/tools/azure
-S=/private/tmp/claude-501/-Users-nancy-fandhe-agent-skills-agent-reference-skills/740f948b-85e0-476a-8ffa-f11b2e9ffd31/scratchpad/azure; C="${OUT%/}-checks"; mkdir -p "$C"
+OUT="$(cd "$1" && pwd)" || exit 2; Z=<REPO_ROOT>/_/tools/azure
+S=<SCRATCH>/azure; C="${OUT%/}-checks"; mkdir -p "$C"
 cd "$OUT" || exit 2
 fail=0
 SK=$(ls -d azure-* | tr '\n' ' ')

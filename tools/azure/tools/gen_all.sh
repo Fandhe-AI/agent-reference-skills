@@ -3,8 +3,8 @@
 # 使い方: gen_all.sh OUT [REST_FENCE=request-line] [OPS_FENCE=none]
 set -euo pipefail
 OUT="$1"; REST_FENCE="${2:-request-line}"; OPS_FENCE="${3:-none}"
-Z=/Users/nancy/fandhe/agent-skills/agent-reference-skills/_/tools/azure
-S=/private/tmp/claude-501/-Users-nancy-fandhe-agent-skills-agent-reference-skills/740f948b-85e0-476a-8ffa-f11b2e9ffd31/scratchpad/azure
+Z=<REPO_ROOT>/_/tools/azure
+S=<SCRATCH>/azure
 if [ -e "$OUT" ] && [ -n "$(ls -A "$OUT")" ]; then echo "refusing non-empty $OUT"; exit 2; fi
 mkdir -p "$OUT"
 test "$(git -C "$S/specs" rev-parse HEAD)" = c3502379990ac2bf75ebc51f71327a817efa3f39

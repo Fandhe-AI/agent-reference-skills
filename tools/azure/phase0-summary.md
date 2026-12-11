@@ -1,7 +1,7 @@
 # Azure Phase 0 まとめ（part A + part B、2026-12-02）
 
 詳細と根拠のコマンド出力は `phase0-A.md`（docs 側）・`phase0-B.md`（spec / CLI / SDK / RBAC / ライセンス / 見積もり / 検査）、ユーザー決定は `decisions.md`。
-パス: `Z=/Users/nancy/fandhe/agent-skills/agent-reference-skills/_/tools/azure`。
+パス: `Z=<REPO_ROOT>/_/tools/azure`。
 
 ## 1. 取得方式（part A）
 
