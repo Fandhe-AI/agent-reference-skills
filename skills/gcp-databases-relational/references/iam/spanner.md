@@ -6,7 +6,7 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions/spanner
 
 ## Signature / Usage
 
-Predefined roles of `spanner` (role ID, description, included permissions) and, for each permission, the roles that contain it.
+Predefined roles of `spanner` (role ID, description, included permissions) and, for each permission of this service, the roles that contain it. The permissions table covers only the permissions the official page lists for this service (the `spanner.*` namespace). Roles can also include permissions of other services (for example `cloudkms.keyHandles.create` in `roles/spanner.admin`); those appear only in the per-role Permissions lists, so a permission missing from the table is not evidence that no role grants it.
 
 ### Roles
 
@@ -77,18 +77,21 @@ Predefined roles of `spanner` (role ID, description, included permissions) and, 
 
 #### Cloud Spanner API Service Agent (`roles/spanner.serviceAgent`)
 
-- Cloud Spanner API Service Agent > \[!WARNING\] > \*\*Warning:\*\* Do not grant service agent roles to any principals except service agents (https://docs.cloud.google.com/iam/docs/service-agents).
+- Cloud Spanner API Service Agent
+- **Warning:** Do not grant service agent roles to any principals except service agents (https://docs.cloud.google.com/iam/docs/service-agents).
 - Permissions (39): `aiplatform.endpoints.get`, `aiplatform.endpoints.list`, `aiplatform.endpoints.predict`, `aiplatform.models.get`, `aiplatform.models.list`, `compute.disks.create`, `compute.disks.createTagBinding`, `compute.disks.use`, `compute.instances.create`, `compute.instances.createTagBinding`, `compute.instances.delete`, `compute.instances.get`, `compute.instances.setLabels`, `compute.instances.setMetadata`, `compute.instances.setServiceAccount`, `compute.networks.create`, `compute.networks.use`, `compute.networks.useExternalIp`, `compute.subnetworks.create`, `compute.subnetworks.use`, `compute.subnetworks.useExternalIp`, `discoveryengine.rankingConfigs.rank`, `logging.logEntries.create`, `run.jobs.run`, `run.routes.invoke`, `spanner.databases.beginOrRollbackReadWriteTransaction`, `spanner.databases.beginReadOnlyTransaction`, `spanner.databases.partitionQuery`, `spanner.databases.select`, `spanner.databases.useDataBoost`, `spanner.databases.write`, `spanner.sessions.create`, `storage.buckets.create`, `storage.buckets.get`, `storage.buckets.list`, `storage.objects.create`, `storage.objects.delete`, `storage.objects.get`, `storage.objects.list`
 
-### Example: grant a role
+### Example: inspect a role
 
-Generated example (not in the official docs) granting the first role on this page at one of its lowest-level resources (Instance; the role page lists Instance, Database):
+Generated example (not in the official docs) describing the first role on this page; it reads the role definition and does not change any IAM policy:
 
 ```bash
-gcloud spanner instances add-iam-policy-binding INSTANCE_ID \
-  --member="user:EMAIL_ADDRESS" \
-  --role="roles/spanner.admin"
+gcloud iam roles describe roles/spanner.admin
 ```
+
+This page gives no grant command: choose the least-privileged role that covers the task, and grant it at one of its lowest-level resources (Instance; the role page lists Instance, Database) with `gcloud spanner instances add-iam-policy-binding`. To check whether a role can be granted on a specific resource narrower than the project, list the roles grantable on that resource with `gcloud iam list-grantable-roles RESOURCE`, where `RESOURCE` is the full resource name or URI (the command is covered by the gcp-foundation skill).
+
+## Options / Props
 
 ### Permissions and the roles that contain them
 
