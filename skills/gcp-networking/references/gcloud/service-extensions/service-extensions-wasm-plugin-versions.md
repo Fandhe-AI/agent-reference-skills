@@ -218,8 +218,8 @@ NOTES
 Adapted (not in the official docs): runnable form of the example(s) above: the corrections listed in Notes are applied.
 
 ```bash
-gcloud service-extensions wasm-plugin-versions delete my-plugin-version \
-    --wasm-plugin=my-plugin
+gcloud service-extensions wasm-plugin-versions delete WASM_PLUGIN_VERSION_ID \
+    --wasm-plugin=WASM_PLUGIN_ID
 ```
 
 ### gcloud service-extensions wasm-plugin-versions describe
@@ -307,8 +307,8 @@ NOTES
 Adapted (not in the official docs): runnable form of the example(s) above: the corrections listed in Notes are applied.
 
 ```bash
-gcloud service-extensions wasm-plugin-versions describe my-plugin-version \
-    --wasm-plugin=my-plugin
+gcloud service-extensions wasm-plugin-versions describe WASM_PLUGIN_VERSION_ID \
+    --wasm-plugin=WASM_PLUGIN_ID
 ```
 
 ### gcloud service-extensions wasm-plugin-versions list
@@ -530,12 +530,44 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud service-extensions wasm-plugin-versions create` | `WASM_PLUGIN_VERSION` | POSITIONAL ARGUMENTS | ID of the WasmPluginVersion or fully qualified identifier for the WasmPluginVersion. |
+| `gcloud service-extensions wasm-plugin-versions create` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location ID. |
+| `gcloud service-extensions wasm-plugin-versions create` | `--wasm-plugin=WASM_PLUGIN` | POSITIONAL ARGUMENTS | The ID of the WasmPlugin. |
+| `gcloud service-extensions wasm-plugin-versions create` | `--image=IMAGE` | REQUIRED FLAGS | URI of the image containing the plugin's Wasm module, stored in the Artifact Registry. |
+| `gcloud service-extensions wasm-plugin-versions create` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud service-extensions wasm-plugin-versions create` | `--description=DESCRIPTION` | OPTIONAL FLAGS | A human-readable description of the resource. |
+| `gcloud service-extensions wasm-plugin-versions create` | `--labels=[KEY=VALUE,...]` | OPTIONAL FLAGS | List of KEY=VALUE labels to attach to this resource. |
+| `gcloud service-extensions wasm-plugin-versions create` | `--plugin-config=PLUGIN_CONFIG` | OPTIONAL FLAGS | Plugin configuration in the textual format. |
+| `gcloud service-extensions wasm-plugin-versions create` | `--plugin-config-file=PATH_TO_FILE` | OPTIONAL FLAGS | Path to a file containing the plugin configuration. |
+| `gcloud service-extensions wasm-plugin-versions create` | `--plugin-config-uri=PLUGIN_CONFIG_URI` | OPTIONAL FLAGS | URI of the image containing the plugin's configuration, stored in the Artifact Registry. |
+| `gcloud service-extensions wasm-plugin-versions delete` | `WASM_PLUGIN_VERSION` | POSITIONAL ARGUMENTS | ID of the WasmPluginVersion or fully qualified identifier for the WasmPluginVersion. |
+| `gcloud service-extensions wasm-plugin-versions delete` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location ID. |
+| `gcloud service-extensions wasm-plugin-versions delete` | `--wasm-plugin=WASM_PLUGIN` | POSITIONAL ARGUMENTS | The ID of the WasmPlugin. |
+| `gcloud service-extensions wasm-plugin-versions delete` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud service-extensions wasm-plugin-versions describe` | `WASM_PLUGIN_VERSION` | POSITIONAL ARGUMENTS | ID of the WasmPluginVersion or fully qualified identifier for the WasmPluginVersion. |
+| `gcloud service-extensions wasm-plugin-versions describe` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location ID. |
+| `gcloud service-extensions wasm-plugin-versions describe` | `--wasm-plugin=WASM_PLUGIN` | POSITIONAL ARGUMENTS | The ID of the WasmPlugin. |
+| `gcloud service-extensions wasm-plugin-versions list` | `--wasm-plugin=WASM_PLUGIN` | REQUIRED FLAGS | ID of the WasmPlugin or fully qualified identifier for the WasmPlugin. |
+| `gcloud service-extensions wasm-plugin-versions list` | `--location=LOCATION` | REQUIRED FLAGS | The location ID. |
+| `gcloud service-extensions wasm-plugin-versions list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud service-extensions wasm-plugin-versions list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud service-extensions wasm-plugin-versions list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud service-extensions wasm-plugin-versions list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud service-extensions wasm-plugin-versions list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs: existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`WASM_PLUGIN_ID`, `WASM_PLUGIN_VERSION_ID`), also in their descriptions; replace them with your values.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the `delete` and `describe` example omits `--wasm-plugin`, which the SYNOPSIS requires for the resource (no property sets it); gcloud 593.0.0 fails with "Failed to find attribute [wasm-plugin]" without it, so the runnable form adds `--wasm-plugin=my-plugin`, the plugin of the `create` example on this page (the location falls back to `global`: "use global location").
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Corrected from the official docs (runnable form only; the help text above is verbatim): the `delete` and `describe` example omits `--wasm-plugin`, which the SYNOPSIS requires for the resource (no property sets it); gcloud 593.0.0 fails with "Failed to find attribute [wasm-plugin]" without it, so the runnable form adds `--wasm-plugin=my-plugin`, the plugin of the `create` example on this page (the location falls back to `global`: "use global location").
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/service-extensions/wasm-plugin-versions (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
