@@ -2,4 +2,4 @@
 
 | Name | Description | Path |
 |---|---|---|
-| Web Security Scanner API (websecurityscanner) | 36 schemas | [websecurityscanner.md](./websecurityscanner.md) |
+| Web Security Scanner API (websecurityscanner) | 36 schema definitions (30 types; a type that differs by version has one definition per version) | [websecurityscanner.md](./websecurityscanner.md) |
