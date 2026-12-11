@@ -39,7 +39,7 @@ EXAMPLES
     OR
 
         $ gcloud network-security firewall-endpoints delete \
-            organizations/1234/locations/us-central1-a/firewallEndpoints/FIREWALL_ENDPOINT_ID
+            organizations/ORGANIZATION_ID/locations/us-central1-a/firewallEndpoints/FIREWALL_ENDPOINT_ID
 
 POSITIONAL ARGUMENTS
      Firewall endpoint resource - Firewall Plus. The arguments in this group

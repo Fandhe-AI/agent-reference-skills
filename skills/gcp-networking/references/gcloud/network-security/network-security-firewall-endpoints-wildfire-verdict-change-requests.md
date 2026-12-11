@@ -32,7 +32,7 @@ EXAMPLES
 
         $ gcloud network-security firewall-endpoints \
             wildfire-verdict-change-requests create \
-            --endpoint=organizations/1234/locations/us-central1-a/firewallEndpoints/FIREWALL_ENDPOINT_ID --hash=deadbeef --verdict=malware \
+            --endpoint=organizations/ORGANIZATION_ID/locations/us-central1-a/firewallEndpoints/FIREWALL_ENDPOINT_ID --hash=deadbeef --verdict=malware \
             --comment="bad file"
 
     To create the same verdict change request for a project-level endpoint:
@@ -143,7 +143,7 @@ EXAMPLES
 
         $ gcloud network-security firewall-endpoints \
             wildfire-verdict-change-requests get req-123 \
-            --endpoint=organizations/1234/locations/us-central1-a/firewallEndpoints/FIREWALL_ENDPOINT_ID
+            --endpoint=organizations/ORGANIZATION_ID/locations/us-central1-a/firewallEndpoints/FIREWALL_ENDPOINT_ID
 
     To get a WildFire Verdict Change Request with name req-123 for a
     project-level endpoint

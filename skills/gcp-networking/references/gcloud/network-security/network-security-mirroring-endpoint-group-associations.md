@@ -330,7 +330,7 @@ EXAMPLES
     To get a description of a mirroring endpoint group association called
     MIRRORING_ENDPOINT_GROUP_ASSOCIATION_ID in project PROJECT_ID and location global, run:
 
-    $ gcloud network-security mirroring-endpoint-group-associations \        describe my-association --project=PROJECT_ID --location=global
+    $ gcloud network-security mirroring-endpoint-group-associations \        describe MIRRORING_ENDPOINT_GROUP_ASSOCIATION_ID --project=PROJECT_ID --location=global
 
     OR
 

@@ -447,6 +447,7 @@ Adapted (not in the official docs): runnable form of the example(s) above: the c
 
 ```bash
 gcloud network-security address-groups describe ADDRESS_GROUP_ID \
+    --project=PROJECT_ID \
     --location=global
 ```
 

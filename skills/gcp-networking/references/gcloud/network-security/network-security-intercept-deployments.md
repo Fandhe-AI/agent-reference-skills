@@ -216,7 +216,7 @@ gcloud network-security intercept-deployments create my-deployment \
     --intercept-deployment-group-location=global \
     --forwarding-rule=FORWARDING_RULE_ID \
     --forwarding-rule-location=us-central1 \
-    --intercept-deployment-group=my-deployment-group
+    --intercept-deployment-group=INTERCEPT_DEPLOYMENT_GROUP_ID
 
 gcloud network-security intercept-deployments create my-deployment \
     --project=PROJECT_ID \

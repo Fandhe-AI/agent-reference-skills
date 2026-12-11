@@ -330,7 +330,7 @@ EXAMPLES
     To get a description of an intercept endpoint group association called
     INTERCEPT_ENDPOINT_GROUP_ASSOCIATION_ID in project PROJECT_ID and location global, run:
 
-    $ gcloud network-security intercept-endpoint-group-associations \        describe my-association --project=PROJECT_ID --location=global
+    $ gcloud network-security intercept-endpoint-group-associations \        describe INTERCEPT_ENDPOINT_GROUP_ASSOCIATION_ID --project=PROJECT_ID --location=global
 
     OR
 

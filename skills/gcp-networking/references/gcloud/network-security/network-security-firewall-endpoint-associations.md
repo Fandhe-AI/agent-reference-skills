@@ -191,7 +191,7 @@ Adapted (not in the official docs): runnable form of the example(s) above: lines
 ```bash
 gcloud network-security firewall-endpoint-associations create \
     --network=projects/PROJECT_ID/global/networks/myNetwork \
-    --endpoint=organizations/1234/locations/us-central1-a/firewallEndpoints/FIREWALL_ENDPOINT_ID \
+    --endpoint=organizations/ORGANIZATION_ID/locations/us-central1-a/firewallEndpoints/FIREWALL_ENDPOINT_ID \
     --zone=us-central1-a \
     --project=PROJECT_ID
 ```

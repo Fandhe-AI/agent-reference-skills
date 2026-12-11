@@ -216,7 +216,7 @@ gcloud network-security mirroring-deployments create my-deployment \
     --mirroring-deployment-group-location=global \
     --forwarding-rule=FORWARDING_RULE_ID \
     --forwarding-rule-location=us-central1 \
-    --mirroring-deployment-group=my-deployment-group
+    --mirroring-deployment-group=MIRRORING_DEPLOYMENT_GROUP_ID
 
 gcloud network-security mirroring-deployments create my-deployment \
     --project=PROJECT_ID \
