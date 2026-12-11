@@ -92,6 +92,17 @@ Fandhe-AI/actions の reusable workflow を `@latest` で呼び出す wrapper）
   実在する値・資格情報・秘密は入れない。JSON の形を示すだけで、そのまま送る要求ではない（行の文言にも書く）。
   表の型の定義に無いフィールド・値は作らない。この範囲を超える生成（`rest-schemas`
   以外のページ、メソッドの要求本文・応答の作り込み等）は P0、無関係なページからの借用は P1 のまま
+  `gcp-*` の機械生成ページには、同じ 2026-12-11 のユーザー判断で、さらに 3 種類の例外がある。公式例が無い場合に限り、
+  次の生成例を fence にしてよい。公式例がある場合は公式例を優先し、生成例は足さない。
+  (1) `references/rest/**` の `### Example request`: Discovery document から組んだ HTTP の要求行（メソッド・パス・
+  Host・`Authorization` の `ACCESS_TOKEN` だけで、値・本文は入れない）。直前に `Generated from the Discovery entry of
+  <method id> (not in the official docs); ...` の行を置く。(2) `references/iam/**` の生成例（`gcloud iam roles describe`
+  や付与コマンド等）: 直前に `Generated example (not in the official docs) ...` の行を置き、ロール名・リソースは
+  プレースホルダーにする。(3) `references/gcloud/**`（`gcp-cli` は `references/commands/**`）のうち、公式 `gcloud help` に
+  EXAMPLES が無いコマンドの、SYNOPSIS から組んだ最小例: 直前に `Adapted (not in the official docs): minimal example built
+  from the SYNOPSIS (the help has no EXAMPLES); ...` の行を置き、SYNOPSIS が必須とする引数・フラグだけをプレースホルダーで渡す。
+  いずれも値・資格情報・秘密・本文は入れない。範囲外の生成は `_/tools/gcp/check_gcp_skills.py` で検出し、範囲を超える
+  生成（値・本文の作り込み等）は P0、無関係なページからの借用は P1 のまま
 - **言語規約（P1）**: description・エージェント定義は日本語、リファレンス本文は
   出典公式ドキュメントの言語（通常は英語。fandhe-frontend / fandhe-backend は日本語）
 - **キーワード衝突の棲み分け（P1）**: 同名 API を持つスキル間（ark-ui / chakra-ui /
