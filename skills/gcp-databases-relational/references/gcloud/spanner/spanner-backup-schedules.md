@@ -1487,8 +1487,76 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud spanner backup-schedules add-iam-policy-binding` | `BACKUP_SCHEDULE` | POSITIONAL ARGUMENTS | ID of the backupSchedule or fully qualified identifier for the backupSchedule. |
+| `gcloud spanner backup-schedules add-iam-policy-binding` | `--database=DATABASE` | POSITIONAL ARGUMENTS | The name of the Cloud Spanner database. |
+| `gcloud spanner backup-schedules add-iam-policy-binding` | `--instance=INSTANCE` | POSITIONAL ARGUMENTS | The name of the Cloud Spanner instance. |
+| `gcloud spanner backup-schedules add-iam-policy-binding` | `--member=PRINCIPAL` | REQUIRED FLAGS | The principal to add the binding for. |
+| `gcloud spanner backup-schedules add-iam-policy-binding` | `--role=ROLE` | REQUIRED FLAGS | Role name to assign to the principal. |
+| `gcloud spanner backup-schedules add-iam-policy-binding` | `--condition=[KEY=VALUE,...]` | OPTIONAL FLAGS | A condition to include in the binding. |
+| `gcloud spanner backup-schedules add-iam-policy-binding` | `--condition-from-file=PATH_TO_FILE` | OPTIONAL FLAGS | Path to a local JSON or YAML file that defines the condition. |
+| `gcloud spanner backup-schedules create` | `BACKUP_SCHEDULE` | POSITIONAL ARGUMENTS | ID of the backup-schedule or fully qualified identifier for the backup-schedule. |
+| `gcloud spanner backup-schedules create` | `--database=DATABASE` | POSITIONAL ARGUMENTS | The Cloud Spanner database for the backup-schedule. |
+| `gcloud spanner backup-schedules create` | `--instance=INSTANCE` | POSITIONAL ARGUMENTS | The Cloud Spanner instance for the backup-schedule. |
+| `gcloud spanner backup-schedules create` | `--backup-type=[BACKUP_TYPE]` | REQUIRED FLAGS | Type of backups created by this schedule. |
+| `gcloud spanner backup-schedules create` | `--cron=CRON` | REQUIRED FLAGS | Textual representation of the crontab. |
+| `gcloud spanner backup-schedules create` | `--retention-duration=RETENTION_DURATION` | REQUIRED FLAGS | The retention duration of a backup that must be at least 6 hours and at most 366 days. |
+| `gcloud spanner backup-schedules create` | `--encryption-type=ENCRYPTION_TYPE` | OPTIONAL FLAGS | The encryption type of the backup. |
+| `gcloud spanner backup-schedules create` | `--kms-keys=[KMS_KEYS,...]` | OPTIONAL FLAGS | IDs of the keys or fully qualified identifiers for the keys. |
+| `gcloud spanner backup-schedules create` | `--kms-key=KMS_KEY` | OPTIONAL FLAGS | ID of the key or fully qualified identifier for the key. |
+| `gcloud spanner backup-schedules create` | `--kms-keyring=KMS_KEYRING` | OPTIONAL FLAGS | KMS keyring id of the key. |
+| `gcloud spanner backup-schedules create` | `--kms-location=KMS_LOCATION` | OPTIONAL FLAGS | Cloud location for the key. |
+| `gcloud spanner backup-schedules create` | `--kms-project=KMS_PROJECT` | OPTIONAL FLAGS | Cloud project id for the key. |
+| `gcloud spanner backup-schedules delete` | `BACKUP_SCHEDULE` | POSITIONAL ARGUMENTS | ID of the backup-schedule or fully qualified identifier for the backup-schedule. |
+| `gcloud spanner backup-schedules delete` | `--database=DATABASE` | POSITIONAL ARGUMENTS | The Cloud Spanner database for the backup-schedule. |
+| `gcloud spanner backup-schedules delete` | `--instance=INSTANCE` | POSITIONAL ARGUMENTS | The Cloud Spanner instance for the backup-schedule. |
+| `gcloud spanner backup-schedules describe` | `BACKUP_SCHEDULE` | POSITIONAL ARGUMENTS | ID of the backup-schedule or fully qualified identifier for the backup-schedule. |
+| `gcloud spanner backup-schedules describe` | `--database=DATABASE` | POSITIONAL ARGUMENTS | The Cloud Spanner database for the backup-schedule. |
+| `gcloud spanner backup-schedules describe` | `--instance=INSTANCE` | POSITIONAL ARGUMENTS | The Cloud Spanner instance for the backup-schedule. |
+| `gcloud spanner backup-schedules get-iam-policy` | `BACKUP_SCHEDULE` | POSITIONAL ARGUMENTS | ID of the backupSchedule or fully qualified identifier for the backupSchedule. |
+| `gcloud spanner backup-schedules get-iam-policy` | `--database=DATABASE` | POSITIONAL ARGUMENTS | The name of the Cloud Spanner database. |
+| `gcloud spanner backup-schedules get-iam-policy` | `--instance=INSTANCE` | POSITIONAL ARGUMENTS | The name of the Cloud Spanner instance. |
+| `gcloud spanner backup-schedules get-iam-policy` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud spanner backup-schedules get-iam-policy` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud spanner backup-schedules get-iam-policy` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud spanner backup-schedules get-iam-policy` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud spanner backup-schedules list` | `--database=DATABASE` | REQUIRED FLAGS | ID of the database or fully qualified identifier for the database. |
+| `gcloud spanner backup-schedules list` | `--instance=INSTANCE` | REQUIRED FLAGS | The Cloud Spanner instance for the database. |
+| `gcloud spanner backup-schedules list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud spanner backup-schedules list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud spanner backup-schedules list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud spanner backup-schedules list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud spanner backup-schedules list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud spanner backup-schedules remove-iam-policy-binding` | `BACKUP_SCHEDULE` | POSITIONAL ARGUMENTS | ID of the backupSchedule or fully qualified identifier for the backupSchedule. |
+| `gcloud spanner backup-schedules remove-iam-policy-binding` | `--database=DATABASE` | POSITIONAL ARGUMENTS | The name of the Cloud Spanner database. |
+| `gcloud spanner backup-schedules remove-iam-policy-binding` | `--instance=INSTANCE` | POSITIONAL ARGUMENTS | The name of the Cloud Spanner instance. |
+| `gcloud spanner backup-schedules remove-iam-policy-binding` | `--member=PRINCIPAL` | REQUIRED FLAGS | The principal to remove the binding for. |
+| `gcloud spanner backup-schedules remove-iam-policy-binding` | `--role=ROLE` | REQUIRED FLAGS | The role to remove the principal from. |
+| `gcloud spanner backup-schedules remove-iam-policy-binding` | `--all` | OPTIONAL FLAGS | Remove all bindings with this role and principal, irrespective of any conditions. |
+| `gcloud spanner backup-schedules remove-iam-policy-binding` | `--condition=[KEY=VALUE,...]` | OPTIONAL FLAGS | The condition of the binding that you want to remove. |
+| `gcloud spanner backup-schedules remove-iam-policy-binding` | `--condition-from-file=PATH_TO_FILE` | OPTIONAL FLAGS | Path to a local JSON or YAML file that defines the condition. |
+| `gcloud spanner backup-schedules set-iam-policy` | `BACKUP_SCHEDULE` | POSITIONAL ARGUMENTS | ID of the backupSchedule or fully qualified identifier for the backupSchedule. |
+| `gcloud spanner backup-schedules set-iam-policy` | `--database=DATABASE` | POSITIONAL ARGUMENTS | The name of the Cloud Spanner database. |
+| `gcloud spanner backup-schedules set-iam-policy` | `--instance=INSTANCE` | POSITIONAL ARGUMENTS | The name of the Cloud Spanner instance. |
+| `gcloud spanner backup-schedules set-iam-policy` | `POLICY_FILE` | POSITIONAL ARGUMENTS | Path to a local JSON or YAML formatted file containing a valid policy. |
+| `gcloud spanner backup-schedules update` | `BACKUP_SCHEDULE` | POSITIONAL ARGUMENTS | ID of the backup-schedule or fully qualified identifier for the backup-schedule. |
+| `gcloud spanner backup-schedules update` | `--database=DATABASE` | POSITIONAL ARGUMENTS | The Cloud Spanner database for the backup-schedule. |
+| `gcloud spanner backup-schedules update` | `--instance=INSTANCE` | POSITIONAL ARGUMENTS | The Cloud Spanner instance for the backup-schedule. |
+| `gcloud spanner backup-schedules update` | `--cron=CRON` | REQUIRED FLAGS | Textual representation of the crontab. |
+| `gcloud spanner backup-schedules update` | `--encryption-type=ENCRYPTION_TYPE` | REQUIRED FLAGS | The encryption type of the backup. |
+| `gcloud spanner backup-schedules update` | `--retention-duration=RETENTION_DURATION` | REQUIRED FLAGS | The retention duration of a backup that must be at least 6 hours and at most 366 days. |
+| `gcloud spanner backup-schedules update` | `--kms-keys=[KMS_KEYS,...]` | REQUIRED FLAGS | IDs of the keys or fully qualified identifiers for the keys. |
+| `gcloud spanner backup-schedules update` | `--kms-key=KMS_KEY` | REQUIRED FLAGS | ID of the key or fully qualified identifier for the key. |
+| `gcloud spanner backup-schedules update` | `--kms-keyring=KMS_KEYRING` | REQUIRED FLAGS | KMS keyring id of the key. |
+| `gcloud spanner backup-schedules update` | `--kms-location=KMS_LOCATION` | REQUIRED FLAGS | Cloud location for the key. |
+| `gcloud spanner backup-schedules update` | `--kms-project=KMS_PROJECT` | REQUIRED FLAGS | Cloud project id for the key. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Corrected from the official docs (IAM policy examples): the `add-iam-policy-binding` / `remove-iam-policy-binding` examples in `gcloud help` pass a short resource ID without `--project`, so gcloud takes the project from the `core/project` property and a same-named resource in another project could get the binding changed; the examples here add `--project=PROJECT_ID` (replace it with the target project, or use the fully qualified resource name). Existing resources that these examples name with fixed names (such as `my-auth-provider`) are written as placeholders (`DATABASE`, `INSTANCE`), also in their descriptions.
 - Removed from the official examples: the `set-iam-policy` example in `gcloud help` replaces the whole IAM policy of the resource with a local file, so running it with a file that lacks the existing bindings revokes them. To grant or revoke one role, use the `add-iam-policy-binding` / `remove-iam-policy-binding` commands of the same group where they exist; to replace a whole policy, follow the official IAM guide (https://cloud.google.com/iam/docs/managing-policies), which covers policy versions, conditions and the `etag`. The read-only `get-iam-policy` example after the help text shows the current policy of the same resource.
 - Role ID: `gcloud help` writes `roles/editor` in the example and its description, but it is not listed in the IAM roles reference pages of the gcp-* skills (generated from the roles-permissions pages retrieved 2026-11-14), so this page uses the `ROLE_ID` placeholder in both (Adapted); replace it with the ID of the role to grant or to remove.
@@ -1499,8 +1567,8 @@ SYNOPSIS
 - Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` / `get-iam-policy` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
 - Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Corrected from the official docs (runnable form only; the help text above is verbatim): the conditional binding examples grant `roles/editor`, but the `--condition` description on this page says that with a condition `--role cannot be a basic role` (`roles/editor`, `roles/owner`, `roles/viewer`), and gcloud 593.0.0 rejects the `add-iam-policy-binding` example ("Binding with a condition and a basic role is not allowed"); the runnable forms of `add-iam-policy-binding` and the matching `remove-iam-policy-binding` use `roles/spanner.backupAdmin`, the role of the conditional binding examples of `gcloud spanner backups add-iam-policy-binding`.
 - Choice values: the `update` example passes `--encryption-type=GOOGLE_DEFAULT_ENCRYPTION` while the flag lists `google-default-encryption`; gcloud lowercases a choice value and turns `_` into `-` before matching, so both spellings select the same choice (checked with gcloud 593.0.0: both pass argument parsing, while `--encryption-type=BOGUS_VALUE` fails with "Invalid choice: 'bogus-value'"). The example needs no change.
+- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the conditional binding examples grant `roles/editor`, but the `--condition` description on this page says that with a condition `--role cannot be a basic role` (`roles/editor`, `roles/owner`, `roles/viewer`), and gcloud 593.0.0 rejects the `add-iam-policy-binding` example ("Binding with a condition and a basic role is not allowed"); the runnable forms of `add-iam-policy-binding` and the matching `remove-iam-policy-binding` use `roles/spanner.backupAdmin`, the role of the conditional binding examples of `gcloud spanner backups add-iam-policy-binding`.
 - Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected and Removed lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected and Removed lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
