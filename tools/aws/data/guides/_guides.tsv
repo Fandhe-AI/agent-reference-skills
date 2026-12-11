@@ -1,0 +1,32 @@
+guide_base	skill	guide_status	reason	short	pages_in_llms_now	pages_listed_phase0	include	option	exclude
+https://docs.aws.amazon.com/IAM/latest/UserGuide/	aws-iam	include	join: model iam (title match)	iam	676	654	476	199	1
+https://docs.aws.amazon.com/singlesignon/latest/userguide/	aws-iam	include	plan: aws-iam covers Identity Center (sso-admin model)	identity-center	260	260	258	0	2
+https://docs.aws.amazon.com/singlesignon/latest/developerguide/	aws-iam	include	plan: Identity Center SCIM (identitystore model)	identity-center-scim	21	21	19	0	2
+https://docs.aws.amazon.com/singlesignon/latest/app-setup/	aws-iam	option	option: per-application setup catalog for third-party apps (334 pages)	identity-center-apps	334	334	0	334	0
+https://docs.aws.amazon.com/rolesanywhere/latest/userguide/	aws-iam	include	join: model rolesanywhere (title match)	roles-anywhere	39	39	37	1	1
+https://docs.aws.amazon.com/signin/latest/userguide/	aws-iam	include	plan: model signin assigned to aws-iam	sign-in	41	41	40	0	1
+https://docs.aws.amazon.com/organizations/latest/userguide/	aws-iam	subset	plan: aws-iam covers Organizations SCP / RCP (model organizations is aws-governance-ops)	organizations-policies	259	259	17	0	242
+https://docs.aws.amazon.com/cli/latest/userguide/	aws-cli	include	plan: aws-cli (AWS CLI v2 User Guide)	cli	317	317	78	238	1
+https://docs.aws.amazon.com/sdkref/latest/guide/	aws-cli	option	option: SDKs and Tools Reference Guide needs one owner among aws-cli / aws-sdk-js / aws-sdk-python / aws-sdk-rust	sdkref	56	56	0	55	1
+https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/	aws-sdk-js	include	plan: aws-sdk-js (SDK v3 Developer Guide)	js	135	135	80	54	1
+https://docs.aws.amazon.com/sdk-for-rust/latest/dg/	aws-sdk-rust	include	plan: aws-sdk-rust (Rust Developer Guide)	rust	88	88	46	41	1
+https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/	aws-cloudformation	include	join: model cloudformation (title match)	cfn	235	235	232	2	1
+https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/	aws-cloudformation	templateref	decision 3-3: resource-type pages are not transcribed; non-resource pages counted as an option	template-reference	330	330	0	44	286
+https://docs.aws.amazon.com/cloudcontrolapi/latest/userguide/	aws-cloudformation	include	plan: model cloudcontrol assigned to aws-cloudformation	cloud-control	18	18	17	0	1
+https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/	aws-cloudformation	include	CloudFormation Hooks User Guide (CloudFormation feature)	hooks	48	48	46	1	1
+https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/	aws-cloudformation	include	CloudFormation CLI User Guide (extension development)	extensions	33	33	31	0	2
+https://docs.aws.amazon.com/cfn-guard/latest/ug/	aws-cloudformation	option	option: CloudFormation Guard (separate open-source policy tool, not named in the plan)	guard	24	24	0	22	2
+https://docs.aws.amazon.com/cdk/v2/guide/	aws-cdk	include	plan: aws-cdk (CDK v2 Developer Guide)	cdk	124	124	121	2	1
+https://docs.aws.amazon.com/cdk/blocks/devguide/	aws-cdk	option	option: AWS CDK Blocks (new product, not named in the plan)	cdk-blocks	27	27	0	27	0
+https://docs.aws.amazon.com/lambda/latest/dg/	aws-lambda	include	join: model lambda (title match)	lambda	545	545	438	106	1
+https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/	aws-lambda	subset	plan: Lambda@Edge is aws-lambda (CloudFront DG pages only; model cloudfront is aws-networking)	lambda-edge	341	341	20	0	321
+https://docs.aws.amazon.com/AmazonS3/latest/userguide/	aws-s3	include	join: model s3 (title match)	s3	874	874	873	0	1
+https://docs.aws.amazon.com/AmazonS3/latest/developerguide/	aws-s3	include	join: model s3 (title match)	s3-developer	239	239	52	185	2
+https://docs.aws.amazon.com/amazon-s3-encryption-client/latest/developerguide/	aws-s3	option	option: Amazon S3 Encryption Client (client-side library, not named in the plan)	encryption-client	18	18	0	17	1
+https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/	aws-dynamodb	include	join: model dynamodb (title match)	dynamodb	692	692	534	155	3
+https://docs.aws.amazon.com/cli/v1/userguide/	aws-cli	excluded-guide	superseded major version: AWS CLI v1 (plan and Phase 0 pin AWS CLI v2 2.42.7)			300	0	0	300
+https://docs.aws.amazon.com/sdk-for-javascript/v2/developer-guide/	aws-sdk-js	excluded-guide	superseded major version: JS SDK v2 (plan pins SDK v3)			124	0	0	124
+https://docs.aws.amazon.com/sdk-for-python/v4/guide/	aws-sdk-python	excluded-guide	decision 3-2: SDK for Python v4 Developer Preview is out of scope			60	0	0	60
+https://docs.aws.amazon.com/cdk/v1/guide/	aws-cdk	excluded-guide	superseded major version: CDK v1 (plan pins aws-cdk v2.278.0)			61	0	0	61
+https://docs.aws.amazon.com/AmazonS3/latest/s3-outposts/	aws-s3	excluded-guide	plan: Outposts is out of scope			73	0	0	73
+https://docs.aws.amazon.com/boto3/latest/guide/ (rst: boto/boto3 tag 1.44.15)	aws-sdk-python	include	plan: aws-sdk-python (boto3)	boto3	67	(no llms.txt)	38	28	1
