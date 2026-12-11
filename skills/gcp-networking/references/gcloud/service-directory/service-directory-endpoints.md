@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud service-directory endpoints create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`NAMESPACE_ID`, `SERVICE_ID`), and the network with the `PROJECT_NUMBER` placeholder (the `--network` value takes the project number, not the ID); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud service-directory endpoints create - creates an endpoint
@@ -28,10 +30,11 @@ EXAMPLES
     To create a Service Directory endpoint, run:
 
         $ gcloud service-directory endpoints create my-endpoint \
-            --service=my-service --namespace=my-namespace \
+            --service=SERVICE_ID --namespace=NAMESPACE_ID \
             --location=us-east1 --address=1.2.3.4 --port=5 \
             --annotations=a=b,c=d \
-            --network=projects/123456789/locations/global/networks/default
+            --network=projects/PROJECT_NUMBER/locations/global/networks/default \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Endpoint resource - The Service Directory endpoint to create. The endpoint
@@ -126,6 +129,8 @@ NOTES
 
 ### gcloud service-directory endpoints delete
 
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`ENDPOINT_ID`, `NAMESPACE_ID`, `SERVICE_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud service-directory endpoints delete - deletes an endpoint
@@ -142,9 +147,10 @@ DESCRIPTION
 EXAMPLES
     To delete a Service Directory endpoint, run:
 
-        $ gcloud service-directory endpoints delete my-endpoint \
-            --service=my-service --namespace=my-namespace \
-            --location=us-east1
+        $ gcloud service-directory endpoints delete ENDPOINT_ID \
+            --service=SERVICE_ID --namespace=NAMESPACE_ID \
+            --location=us-east1 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Endpoint resource - The Service Directory endpoint to delete. The
@@ -210,6 +216,8 @@ NOTES
 
 ### gcloud service-directory endpoints describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`ENDPOINT_ID`, `NAMESPACE_ID`, `SERVICE_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud service-directory endpoints describe - describes an endpoint
@@ -226,9 +234,10 @@ DESCRIPTION
 EXAMPLES
     To describe a Service Directory endpoint, run:
 
-        $ gcloud service-directory endpoints describe my-endpoint \
-            --service=my-service --namespace=my-namespace \
-            --location=us-east1
+        $ gcloud service-directory endpoints describe ENDPOINT_ID \
+            --service=SERVICE_ID --namespace=NAMESPACE_ID \
+            --location=us-east1 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Endpoint resource - The Service Directory endpoint to describe. The
@@ -390,6 +399,8 @@ NOTES
 
 ### gcloud service-directory endpoints update
 
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`ENDPOINT_ID`, `NAMESPACE_ID`, `SERVICE_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud service-directory endpoints update - updates an endpoint
@@ -407,10 +418,11 @@ DESCRIPTION
 EXAMPLES
     To update a Service Directory endpoint, run:
 
-        $ gcloud service-directory endpoints update my-endpoint \
-            --service=my-service --namespace=my-namespace \
+        $ gcloud service-directory endpoints update ENDPOINT_ID \
+            --service=SERVICE_ID --namespace=NAMESPACE_ID \
             --location=us-east1 --address=1.2.3.4 --port=5 \
-            --annotations=a=b,c=d
+            --annotations=a=b,c=d \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Endpoint resource - The Service Directory endpoint to update. The
@@ -627,10 +639,47 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud service-directory endpoints create` | `ENDPOINT` | POSITIONAL ARGUMENTS | ID of the endpoint or fully qualified identifier for the endpoint. |
+| `gcloud service-directory endpoints create` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The name of the region for the endpoint. |
+| `gcloud service-directory endpoints create` | `--namespace=NAMESPACE` | POSITIONAL ARGUMENTS | The name of the namespace for the endpoint. |
+| `gcloud service-directory endpoints create` | `--service=SERVICE` | POSITIONAL ARGUMENTS | The name of the service for the endpoint. |
+| `gcloud service-directory endpoints create` | `--address=ADDRESS` | FLAGS | IPv4 or IPv6 address of the endpoint. |
+| `gcloud service-directory endpoints create` | `--annotations=[KEY=VALUE,...]` | FLAGS | Annotations for the endpoint. |
+| `gcloud service-directory endpoints create` | `--network=NETWORK` | FLAGS | Specifies the Google Compute Engine Network (VPC) of the Endpoint. |
+| `gcloud service-directory endpoints create` | `--port=PORT` | FLAGS | Port that the endpoint is running on, must be in the range of \[0, 65535\]. |
+| `gcloud service-directory endpoints delete` | `ENDPOINT` | POSITIONAL ARGUMENTS | ID of the endpoint or fully qualified identifier for the endpoint. |
+| `gcloud service-directory endpoints delete` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The name of the region for the endpoint. |
+| `gcloud service-directory endpoints delete` | `--namespace=NAMESPACE` | POSITIONAL ARGUMENTS | The name of the namespace for the endpoint. |
+| `gcloud service-directory endpoints delete` | `--service=SERVICE` | POSITIONAL ARGUMENTS | The name of the service for the endpoint. |
+| `gcloud service-directory endpoints describe` | `ENDPOINT` | POSITIONAL ARGUMENTS | ID of the endpoint or fully qualified identifier for the endpoint. |
+| `gcloud service-directory endpoints describe` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The name of the region for the endpoint. |
+| `gcloud service-directory endpoints describe` | `--namespace=NAMESPACE` | POSITIONAL ARGUMENTS | The name of the namespace for the endpoint. |
+| `gcloud service-directory endpoints describe` | `--service=SERVICE` | POSITIONAL ARGUMENTS | The name of the service for the endpoint. |
+| `gcloud service-directory endpoints list` | `--service=SERVICE` | REQUIRED FLAGS | ID of the service or fully qualified identifier for the service. |
+| `gcloud service-directory endpoints list` | `--location=LOCATION` | REQUIRED FLAGS | The name of the region for the service. |
+| `gcloud service-directory endpoints list` | `--namespace=NAMESPACE` | REQUIRED FLAGS | The name of the namespace for the service. |
+| `gcloud service-directory endpoints list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud service-directory endpoints list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud service-directory endpoints list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud service-directory endpoints update` | `ENDPOINT` | POSITIONAL ARGUMENTS | ID of the endpoint or fully qualified identifier for the endpoint. |
+| `gcloud service-directory endpoints update` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The name of the region for the endpoint. |
+| `gcloud service-directory endpoints update` | `--namespace=NAMESPACE` | POSITIONAL ARGUMENTS | The name of the namespace for the endpoint. |
+| `gcloud service-directory endpoints update` | `--service=SERVICE` | POSITIONAL ARGUMENTS | The name of the service for the endpoint. |
+| `gcloud service-directory endpoints update` | `--address=ADDRESS` | FLAGS | IPv4 or IPv6 address of the endpoint. |
+| `gcloud service-directory endpoints update` | `--annotations=[KEY=VALUE,...]` | FLAGS | Annotations for the endpoint. |
+| `gcloud service-directory endpoints update` | `--port=PORT` | FLAGS | Port that the endpoint is running on, must be in the range of \[0, 65535\]. |
+
 ## Notes
 
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`ENDPOINT_ID`, `NAMESPACE_ID`, `SERVICE_ID`), also in their descriptions.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/service-directory/endpoints (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
