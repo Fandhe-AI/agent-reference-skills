@@ -2,4 +2,4 @@
 
 | Name | Description | Path |
 |---|---|---|
-| Public Certificate Authority API (publicca) | 1 schemas | [publicca.md](./publicca.md) |
+| Public Certificate Authority API (publicca) | 1 schema | [publicca.md](./publicca.md) |

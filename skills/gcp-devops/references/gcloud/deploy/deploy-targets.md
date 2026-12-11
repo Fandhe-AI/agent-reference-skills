@@ -743,7 +743,7 @@ DESCRIPTION
 EXAMPLES
     To remove an IAM policy binding for the role of
     'roles/clouddeploy.operator' for the user 'PRINCIPAL_EMAIL' on
-    'my-target' with the region 'us-central1', run:
+    'TARGET_ID' with the region 'us-central1', run:
 
         $ gcloud deploy targets remove-iam-policy-binding TARGET_ID \
             --region='us-central1' --member='user:PRINCIPAL_EMAIL' \
@@ -1341,8 +1341,71 @@ SYNOPSIS
         POLICY_FILE [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud deploy targets add-iam-policy-binding` | `TARGET` | POSITIONAL ARGUMENTS | ID of the target or fully qualified identifier for the target. |
+| `gcloud deploy targets add-iam-policy-binding` | `--region=REGION` | POSITIONAL ARGUMENTS | Location of the target. |
+| `gcloud deploy targets add-iam-policy-binding` | `--member=PRINCIPAL` | REQUIRED FLAGS | The principal to add the binding for. |
+| `gcloud deploy targets add-iam-policy-binding` | `--role=ROLE` | REQUIRED FLAGS | Role name to assign to the principal. |
+| `gcloud deploy targets add-iam-policy-binding` | `--condition=[KEY=VALUE,...]` | OPTIONAL FLAGS | A condition to include in the binding. |
+| `gcloud deploy targets add-iam-policy-binding` | `--condition-from-file=PATH_TO_FILE` | OPTIONAL FLAGS | Path to a local JSON or YAML file that defines the condition. |
+| `gcloud deploy targets delete` | `TARGET` | POSITIONAL ARGUMENTS | ID of the target or fully qualified identifier for the target. |
+| `gcloud deploy targets delete` | `--region=REGION` | POSITIONAL ARGUMENTS | The Cloud region for the target. |
+| `gcloud deploy targets describe` | `TARGET` | POSITIONAL ARGUMENTS | ID of the target or fully qualified identifier for the target. |
+| `gcloud deploy targets describe` | `--region=REGION` | POSITIONAL ARGUMENTS | The Cloud region for the target. |
+| `gcloud deploy targets describe` | `--delivery-pipeline=DELIVERY_PIPELINE` | FLAGS | The name of the Cloud Deploy delivery pipeline |
+| `gcloud deploy targets describe` | `--list-all-pipelines` | FLAGS | List all Delivery Pipelines associated with a target. |
+| `gcloud deploy targets describe` | `--skip-pipeline-lookup` | FLAGS | If set, skip fetching details of associated pipelines when describing a target. |
+| `gcloud deploy targets export` | `TARGET` | POSITIONAL ARGUMENTS | ID of the target or fully qualified identifier for the target. |
+| `gcloud deploy targets export` | `--region=REGION` | POSITIONAL ARGUMENTS | The Cloud region for the target. |
+| `gcloud deploy targets export` | `--destination=DESTINATION` | FLAGS | Path to a YAML file where the configuration will be exported. |
+| `gcloud deploy targets get-iam-policy` | `TARGET` | POSITIONAL ARGUMENTS | ID of the target or fully qualified identifier for the target. |
+| `gcloud deploy targets get-iam-policy` | `--region=REGION` | POSITIONAL ARGUMENTS | Location of the target. |
+| `gcloud deploy targets get-iam-policy` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud deploy targets get-iam-policy` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud deploy targets get-iam-policy` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud deploy targets get-iam-policy` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud deploy targets list` | `--region=REGION` | FLAGS | ID of the location or fully qualified identifier for the location. |
+| `gcloud deploy targets list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud deploy targets list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud deploy targets list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud deploy targets list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud deploy targets list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud deploy targets redeploy` | `TARGET` | POSITIONAL ARGUMENTS | ID of the target or fully qualified identifier for the target. |
+| `gcloud deploy targets redeploy` | `--region=REGION` | POSITIONAL ARGUMENTS | The Cloud region for the target. |
+| `gcloud deploy targets redeploy` | `--delivery-pipeline=DELIVERY_PIPELINE` | REQUIRED FLAGS | The name of the Cloud Deploy delivery pipeline |
+| `gcloud deploy targets redeploy` | `--annotations=[KEY=VALUE,...]` | OPTIONAL FLAGS | Annotations to apply to the rollout. |
+| `gcloud deploy targets redeploy` | `--description=DESCRIPTION` | OPTIONAL FLAGS | Description of rollout created during a rollback. |
+| `gcloud deploy targets redeploy` | `--labels=[KEY=VALUE,...]` | OPTIONAL FLAGS | Labels to apply to the rollout. |
+| `gcloud deploy targets redeploy` | `--override-deploy-policies=[POLICY,...]` | OPTIONAL FLAGS | Deploy policies to override |
+| `gcloud deploy targets redeploy` | `--rollout-id=ROLLOUT_ID` | OPTIONAL FLAGS | ID to assign to the generated rollout for promotion. |
+| `gcloud deploy targets redeploy` | `--starting-phase-id=STARTING_PHASE_ID` | OPTIONAL FLAGS | If set, starts the created rollout at the specified phase. |
+| `gcloud deploy targets remove-iam-policy-binding` | `TARGET` | POSITIONAL ARGUMENTS | ID of the target or fully qualified identifier for the target. |
+| `gcloud deploy targets remove-iam-policy-binding` | `--region=REGION` | POSITIONAL ARGUMENTS | Location of the target. |
+| `gcloud deploy targets remove-iam-policy-binding` | `--member=PRINCIPAL` | REQUIRED FLAGS | The principal to remove the binding for. |
+| `gcloud deploy targets remove-iam-policy-binding` | `--role=ROLE` | REQUIRED FLAGS | The role to remove the principal from. |
+| `gcloud deploy targets remove-iam-policy-binding` | `--all` | OPTIONAL FLAGS | Remove all bindings with this role and principal, irrespective of any conditions. |
+| `gcloud deploy targets remove-iam-policy-binding` | `--condition=[KEY=VALUE,...]` | OPTIONAL FLAGS | The condition of the binding that you want to remove. |
+| `gcloud deploy targets remove-iam-policy-binding` | `--condition-from-file=PATH_TO_FILE` | OPTIONAL FLAGS | Path to a local JSON or YAML file that defines the condition. |
+| `gcloud deploy targets rollback` | `TARGET` | POSITIONAL ARGUMENTS | ID of the target or fully qualified identifier for the target. |
+| `gcloud deploy targets rollback` | `--region=REGION` | POSITIONAL ARGUMENTS | The Cloud region for the target. |
+| `gcloud deploy targets rollback` | `--delivery-pipeline=DELIVERY_PIPELINE` | REQUIRED FLAGS | The name of the Cloud Deploy delivery pipeline |
+| `gcloud deploy targets rollback` | `--annotations=[KEY=VALUE,...]` | OPTIONAL FLAGS | Annotations to apply to the rollback. |
+| `gcloud deploy targets rollback` | `--description=DESCRIPTION` | OPTIONAL FLAGS | Description of rollout created during a rollback. |
+| `gcloud deploy targets rollback` | `--labels=[KEY=VALUE,...]` | OPTIONAL FLAGS | Labels to apply to the rollback. |
+| `gcloud deploy targets rollback` | `--override-deploy-policies=[POLICY,...]` | OPTIONAL FLAGS | Deploy policies to override |
+| `gcloud deploy targets rollback` | `--release=RELEASE` | OPTIONAL FLAGS | Name of the release to rollback to. |
+| `gcloud deploy targets rollback` | `--rollout-id=ROLLOUT_ID` | OPTIONAL FLAGS | ID to assign to the generated rollout for promotion. |
+| `gcloud deploy targets rollback` | `--starting-phase-id=STARTING_PHASE_ID` | OPTIONAL FLAGS | If set, starts the created rollout at the specified phase. |
+| `gcloud deploy targets set-iam-policy` | `TARGET` | POSITIONAL ARGUMENTS | ID of the target or fully qualified identifier for the target. |
+| `gcloud deploy targets set-iam-policy` | `--region=REGION` | POSITIONAL ARGUMENTS | Location of the target. |
+| `gcloud deploy targets set-iam-policy` | `POLICY_FILE` | POSITIONAL ARGUMENTS | Path to a local JSON or YAML formatted file containing a valid policy. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Corrected from the official docs (IAM policy examples): the `add-iam-policy-binding` / `remove-iam-policy-binding` examples in `gcloud help` pass a short resource ID without `--project`, so gcloud takes the project from the `core/project` property and a same-named resource in another project could get the binding changed; the examples here add `--project=PROJECT_ID` (replace it with the target project, or use the fully qualified resource name). Existing resources that these examples name with fixed names (such as `my-auth-provider`) are written as placeholders (`TARGET_ID`), also in their descriptions.
 - Removed from the official examples: the `set-iam-policy` example in `gcloud help` replaces the whole IAM policy of the resource with a local file, so running it with a file that lacks the existing bindings revokes them. To grant or revoke one role, use the `add-iam-policy-binding` / `remove-iam-policy-binding` commands of the same group where they exist; to replace a whole policy, follow the official IAM guide (https://cloud.google.com/iam/docs/managing-policies), which covers policy versions, conditions and the `etag`. The read-only `get-iam-policy` example after the help text shows the current policy of the same resource.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `delete` / `export` / `redeploy` / `rollback` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. The `$ gcloud` examples inside the flag descriptions and the command descriptions of the help text do not name the project (this page does not add `--project` to them); add `--project` with the ID of the target project (and your resource IDs) when you run one.
