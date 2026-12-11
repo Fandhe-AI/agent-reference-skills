@@ -140,7 +140,7 @@ With the Essentials or Plus feature tiers, you can also set a policy for passwor
 1. Set a value for **Prevent use of previous passwords**, if available. To use this feature, choose the Essentials or Plus [feature tier](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-sign-in-feature-plans.html) in your user pool. The value of this parameter is the number of previous passwords that a new password is prevented from matching when a user resets their password.
 
 To reset access for an expired user account, do one of the following:
-- Send a new temporary password and reset the expiration period with an [AdminCreateUser](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_AdminSetUserPassword.html) API request that has `MessageAction` set to `RESEND`.
+- Send a new temporary password and reset the expiration period with an [AdminCreateUser](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_AdminCreateUser.html) API request that has `MessageAction` set to `RESEND`.
 - Delete the user profile and create a new one.
 - Generate a new confirmation code in an [AdminResetUserPassword](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_AdminResetUserPassword.html) API request.
 
@@ -150,6 +150,7 @@ To reset access for an expired user account, do one of the following:
 - Mechanical change: heading levels are shifted under the template sections; tabs are written as sub-headings; callouts are written as GitHub alerts; list markers `+` are written as `-`; links to anchors within the page are written with the page URL; the wording is unchanged.
 - Omitted: the truncated sentence fragment "The following e" at the end of the paragraph that precedes the second `AccountRecoverySetting` example, because the source sentence is cut off.
 - Distinction: this page describes user accounts in an Amazon Cognito user pool as an AWS service. For a TypeScript authentication library see the `better-auth` skill, for Supabase Auth the `supabase` skill, and for Google Cloud Identity Platform the `gcp-security` skill.
+- Corrected from the official docs: the source says "[AdminCreateUser](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_AdminSetUserPassword.html)"; https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_AdminCreateUser.html (retrieved 2026-12-12) is the AdminCreateUser page, where `MessageAction` `RESEND` is defined.
 
 ## Related
 

@@ -4,7 +4,7 @@
 | --- | --- | --- |
 | Managing users in your user pool | After you create a user pool, you can create, confirm, and manage user accounts. | [managing-users.md](./managing-users.md) |
 | Configuring policies for user creation | Learn about configuration options for controlling the user sign-up and account creation process in a user pool. | [user-pool-settings-admin-create-user-policy.md](./user-pool-settings-admin-create-user-policy.md) |
-| Signing up and confirming user accounts | User accounts are added to your user pool in one of the following ways: | [signing-up-users-in-your-app.md](./signing-up-users-in-your-app.md) |
+| Signing up and confirming user accounts | User accounts are added to your user pool in one of the following ways. | [signing-up-users-in-your-app.md](./signing-up-users-in-your-app.md) |
 | Configuring email or phone verification | Email or phone verification. | [user-pool-settings-email-phone-verification.md](./user-pool-settings-email-phone-verification.md) |
 | Configuring MFA, authentication, verification and invitation messages | Configure and manage SMS and email verification and user invitation messages. | [cognito-user-pool-settings-message-customizations.md](./cognito-user-pool-settings-message-customizations.md) |
 | Creating user accounts as administrator | Create user accounts in the Amazon Cognito console or with the User Pools API. | [how-to-create-user-accounts.md](./how-to-create-user-accounts.md) |

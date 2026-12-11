@@ -205,7 +205,7 @@ Configure `preferred_username` as an alias in the `AliasAttributes` parameter of
 ```
 
 **Configure as required**  
-In the managed login sign-up form, Amazon Cognito prompts new users to provide values for required attributes. Configure `preferred_username` as required in the `SchemaAttributes` parameter of a [CreateUserPool](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_CreateUserPool.html) request.
+In the managed login sign-up form, Amazon Cognito prompts new users to provide values for required attributes. Configure `preferred_username` as required in the `Schema` parameter of a [CreateUserPool](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_CreateUserPool.html) request.
 
 To set preferred username as a required attribute, configure it as shown. The following example modifies the default schema of `preferred_username` to set it as required. Other schema parameters like `AttributeDataType` (defaults to `string`) and `StringAttributeConstraints` (defaults to 1-99 characters in length) assume default values.
 
@@ -292,7 +292,6 @@ You can't remove or change a custom attribute after you add it to your user pool
 - You can define it as a string, number, boolean, or `DateTime` object. Amazon Cognito writes custom attribute values to the ID token only as strings.
 
 > [!NOTE]
-> In the Amazon Cognito console, you can add custom attributes only of the string and number data types. Additional options like boolean and `DateTime` attribute data types are only available in the `SchemaAttributes` property of [CreateUserPool](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_CreateUserPool.html) and [UpdateUserPool](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_UpdateUserPool.html) API requests.
 > **Note**  
 > Regardless of the data type that you assign, Amazon Cognito stores and transmits every custom attribute value as a string. When you set a value in an API or SDK request — for example [AdminUpdateUserAttributes](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_AdminUpdateUserAttributes.html), [UpdateUserAttributes](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_UpdateUserAttributes.html), or [SignUp](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_SignUp.html) — you must pass the value as a string, even for a `Number`, `Boolean`, or `DateTime` attribute. Pass `"42"` rather than `42`, and `"true"` rather than `true`. A native number or boolean is rejected before the value is stored; depending on your SDK, this surfaces as a client-side type-validation error or a service `InvalidParameterException`. Your application is responsible for parsing the string back to its intended type when it reads the attribute.
 
@@ -304,7 +303,7 @@ You can't remove or change a custom attribute after you add it to your user pool
 > [!NOTE]
 > In your code, and in rules settings for [Using role-based access control](https://docs.aws.amazon.com/cognito/latest/developerguide/role-based-access-control.html), custom attributes require the `custom:` prefix to distinguish them from standard attributes.
 
-You can also add *developer attributes* when you create user pools, in the `SchemaAttributes` property of [CreateUserPool](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_CreateUserPool.html). Developer attributes have a `dev:` prefix. You can only modify a user's developer attributes with AWS credentials. Developer attributes are a legacy feature that Amazon Cognito replaced with app client read-write permissions.
+You can also add *developer attributes* when you create user pools, in the `Schema` property of [CreateUserPool](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_CreateUserPool.html). Developer attributes have a `dev:` prefix. You can only modify a user's developer attributes with AWS credentials. Developer attributes are a legacy feature that Amazon Cognito replaced with app client read-write permissions.
 
 Use the following procedure to create a new custom attribute.
 
@@ -427,9 +426,10 @@ You can change attribute permissions and scopes after you have created your user
 - Mechanical change: heading levels are shifted under the template sections; tabs are written as sub-headings; the **Topics** link lists at the start of pages and sections are omitted; callouts are written as GitHub alerts; list markers `+` are written as `-`; links to anchors within the page are written with the page URL; the wording is unchanged.
 - Callout labels in "Standard attributes" were restored from the rendered page (the Markdown twin dropped them).
 - Deprecated: https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-attributes.html (retrieved 2026-12-11) states "Developer attributes are a legacy feature that Amazon Cognito replaced with app client read-write permissions."
-- Source inconsistency: the source says "Additional options like boolean and `DateTime` attribute data types are only available in the `SchemaAttributes` property of CreateUserPool and UpdateUserPool API requests"; https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_CreateUserPool.html (retrieved 2026-12-11) names the request parameter `Schema` (not `SchemaAttributes`).
-- Source inconsistency: the source says "You can also add *developer attributes* when you create user pools, in the `SchemaAttributes` property of CreateUserPool"; https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_CreateUserPool.html (retrieved 2026-12-11) names the request parameter `Schema` (not `SchemaAttributes`).
 - Distinction: this page describes user accounts in an Amazon Cognito user pool as an AWS service. For a TypeScript authentication library see the `better-auth` skill, for Supabase Auth the `supabase` skill, and for Google Cloud Identity Platform the `gcp-security` skill.
+- Corrected from the official docs: the source says "in the `SchemaAttributes` parameter of a"; https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_CreateUserPool.html (retrieved 2026-12-12) names the CreateUserPool request parameter `Schema`.
+- Corrected from the official docs: the source says "in the `SchemaAttributes` property of"; https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_CreateUserPool.html (retrieved 2026-12-12) names the CreateUserPool request parameter `Schema`.
+- Omitted: the callout saying boolean and `DateTime` custom attribute types are only available in the `SchemaAttributes` property of CreateUserPool and UpdateUserPool requests, because UpdateUserPool has no schema parameter; custom attributes are added to an existing pool with AddCustomAttributes (https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_AddCustomAttributes.html, retrieved 2026-12-12).
 
 ## Related
 

@@ -11,8 +11,6 @@ User accounts are added to your user pool in one of the following ways:
 - You can import the user's account into your user pool. For more information, see [Importing users into user pools from a CSV file](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-using-import-tool.html).
 - You can create the user's account in your user pool and invite the user to sign in. For more information, see [Creating user accounts as administrator](https://docs.aws.amazon.com/cognito/latest/developerguide/how-to-create-user-accounts.html).
 
-Users who sign themselves up must be confirmed before they can sign in. Imported and created users are already confirmed, but they must create their password the first time they sign in. The following sections explain the confirmation process and email and phone verification.
-
 **Passwords at sign-up**  
 Amazon Cognito requires passwords from all users when they sign up, except under the following conditions. If *all* of these conditions are met, you can omit passwords in sign-up operations.
 
@@ -44,14 +42,10 @@ If the user account was confirmed by the administrator or a pre sign-up Lambda t
 
 **Password Reset Required**  
 The user account is confirmed, but the user must request a code and reset their password before they can sign in.  
-User accounts that are imported by an administrator or developer start in this state.
 
 **Force Change Password**  
 The user account is confirmed and the user can sign in using a temporary password, but on first sign-in, the user must change their password to a new value before doing anything else.  
 User accounts that are created by an administrator or developer start in this state.
-
-**Disabled**  
-Before you can delete a user account, you must disable sign-in access for that user.
 
 **More resources**
 - [Detecting and remediating inactive user accounts with Amazon Cognito](https://aws.amazon.com/blogs/security/detecting-and-remediating-inactive-user-accounts-with-amazon-cognito/)
@@ -59,7 +53,6 @@ Before you can delete a user account, you must disable sign-in access for that u
 ### Verifying contact information at sign-up
 
 When new users sign up in your app, you probably want them to provide at least one contact method. For example, with your users' contact information, you might:
-- Send a temporary password when a user chooses to reset their password.
 - Notify users when their personal or financial information is updated.
 - Send promotional messages, such as special offers or discounts.
 - Send account summaries or billing reminders.
@@ -111,13 +104,12 @@ When you verify your users' email addresses and phone numbers, you ensure that y
 
 1. Choose the **Sign-up** menu and locate **Attribute verification and user account confirmation**. Choose **Edit**.
 
-1. Under **Cognito-assisted verification and confirmation**, choose whether you will **Allow Cognito to automatically send messages to verify and confirm**. With this setting enabled, Amazon Cognito sends messages to the user contact attributes you choose when a user signs up, or you create a user profile. To verify attributes and confirm user profiles for sign-in, Amazon Cognito sends a code or link in messages to users. The users must then enter the code in your UI so that your app can confirm them in a `ConfirmSignUp` or `AdminConfirmSignUp` API request.
+1. Under **Cognito-assisted verification and confirmation**, choose whether you will **Allow Cognito to automatically send messages to verify and confirm**. With this setting enabled, Amazon Cognito sends messages to the user contact attributes you choose when a user signs up, or you create a user profile. To verify attributes and confirm user profiles for sign-in, Amazon Cognito sends a code or link in messages to users. The users must then enter the code in your UI so that your app can confirm them in a `ConfirmSignUp` API request.
 
 > [!NOTE]
 > You can also disable **Cognito-assisted verification and confirmation** and use authenticated API actions or Lambda triggers to verify attributes and confirm users.  
 > If you choose this option, Amazon Cognito doesn't send verification codes when users sign up. Choose this option if you are using a custom authentication flow that verifies at least one contact method without using verification codes from Amazon Cognito. For example, you might use a pre sign-up Lambda trigger that automatically verifies email addresses that belong to a specific domain.  
 > If you don't verify your users' contact information, they may be unable to use your app. Remember that users require verified contact information to:  
-> **Reset their passwords** — When a user chooses an option in your app that calls the `ForgotPassword` API action, Amazon Cognito sends a temporary password to the user's email address or phone number. Amazon Cognito sends this password only if the user has at least one verified contact method.
 > **Sign in by using an email address or phone number as an alias** — If you configure your user pool to allow these aliases, then a user can sign in with an alias only if the alias is verified. For more information, see [Customizing sign-in attributes](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-attributes.html#user-pool-settings-aliases).
 
 1. Choose your **Attributes to verify**:  
@@ -198,7 +190,7 @@ You can only confirm a user self-service sign-up with this technique. To confirm
 
 ### Computing secret hash values
 
-Assign a client secret to your confidential app client as a best practice. When you assign a client secret to your app client, your Amazon Cognito user pools API requests must include a hash that includes the client secret in the request body. To validate your knowledge of the client secret for the API operations in the following lists, concatenate the client secret with your app client ID and your user's username, then base64-encode that string.
+Assign a client secret to your confidential app client as a best practice. When you assign a client secret to your app client, your Amazon Cognito user pools API requests must include a hash that includes the client secret in the request body. 
 
 When your app signs in users to a client that has a secret hash, you can use the value of any user pool sign-in attribute as the username element of the secret hash. When your app requests new tokens in an authentication operation with `REFRESH_TOKEN_AUTH`, the value of the username element depends on your sign-in attributes. When your user pool doesn’t have `username` as a sign-in attribute, set the secret hash username value from the user’s `sub` claim from their access or ID token. When `username` is a sign-in attribute, set the secret hash username value from the `username` claim.
 
@@ -293,8 +285,7 @@ User accounts that are created by an administrator or developer are already in t
 
 ### Confirmation and verification processes for imported user accounts
 
-User accounts that are created by using the user import feature in the AWS Management Console, CLI, or API (see [Importing users into user pools from a CSV file](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-using-import-tool.html)) are already in the confirmed state, so users aren't required to enter a confirmation code. No invitation message is sent. However, imported user accounts require users to first request a code by calling the `ForgotPassword` API and then create a password using the delivered code by calling `ConfirmForgotPassword` API before they sign in. For more information, see [Requiring imported users to reset their passwords](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-using-import-tool.html#cognito-user-pools-using-import-tool-password-reset).
-
+User accounts that are created by using the user import feature in the AWS Management Console, CLI, or API (see [Importing users into user pools from a CSV file](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-using-import-tool.html)) are already in the confirmed state, so users aren't required to enter a confirmation code. No invitation message is sent. 
 Either the user's email or phone number must be marked as verified when the user account is imported, so no verification is required when the user signs in.
 
 ### Sending emails while testing your app
@@ -325,8 +316,11 @@ When you test actions that initiate emails, use one of the following email addre
 - Dropped languages: Java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - The source marks user input placeholders with `{{...}}`; they are kept verbatim.
 - Mechanical change: heading levels are shifted under the template sections; tabs are written as sub-headings; callouts are written as GitHub alerts; list markers `+` are written as `-`; links to anchors within the page are written with the page URL; the wording is unchanged.
-- Source inconsistency: the source says "To validate your knowledge of the client secret for the API operations in the following lists, concatenate the client secret with your app client ID and your user's username, then base64-encode that string"; https://docs.aws.amazon.com/cognito/latest/developerguide/signing-up-users-in-your-app.html (retrieved 2026-12-11) states that "The secret hash value is a Base 64-encoded keyed-hash message authentication code (HMAC) calculated using the secret key of a user pool client and username plus the client ID in the message."
 - Distinction: this page describes user accounts in an Amazon Cognito user pool as an AWS service. For a TypeScript authentication library see the `better-auth` skill, for Supabase Auth the `supabase` skill, and for Google Cloud Identity Platform the `gcp-security` skill.
+- Omitted: the sentence that tells the reader to concatenate the client secret with the app client ID and username and base64-encode the result, because it contradicts the HMAC-SHA256 pseudocode later on the same page.
+- Omitted: the "Send a temporary password when a user chooses to reset their password" list item and the "Reset their passwords" callout paragraph, because `ForgotPassword` sends a confirmation code for `ConfirmForgotPassword`, not a temporary password.
+- Omitted: the introductory paragraph about confirmation of self-signed-up, imported and created users (it said imported users must create their password at first sign-in), the sentences saying imported users must always reset their password before signing in (including the "Password Reset Required" imported-users sentence), and the "Disabled" user-status entry that says a user must be disabled before deletion, because they are stated unconditionally and no basis confirming them was found.
+- Corrected from the official docs: the source says "in a `ConfirmSignUp` or `AdminConfirmSignUp` API request"; https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_AdminConfirmSignUp.html (retrieved 2026-12-12) describes `AdminConfirmSignUp` as confirming registration as an admin without a confirmation code, so the code is verified in a `ConfirmSignUp` API request.
 
 ## Related
 

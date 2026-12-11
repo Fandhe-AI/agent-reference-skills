@@ -154,7 +154,7 @@ AWS Management Console searches are always prefix ("starts with") searches.
 ### Searching for users with the `ListUsers` API
 
  To search for users from your app, use the Amazon Cognito [ListUsers API](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_ListUsers.html). This API uses the following parameters: 
--  `AttributesToGet`: An array of strings, where each string is the name of a user attribute to be returned for each user in the search results. To retrieve all attributes, don't include an `AttributesToGet` parameter or request `AttributesToGet` with a value of the literal string `null`.
+-  `AttributesToGet`: An array of strings, where each string is the name of a user attribute to be returned for each user in the search results. To retrieve all attributes, don't include an `AttributesToGet` parameter.
 -  `Filter`: A filter string of the form "`AttributeName` `Filter-Type` "`AttributeValue`"". Quotation marks within the filter string must be escaped using the backslash (`\`) character. For example, `"family_name = \"Reddy\""`. If the filter string is empty, `ListUsers` returns all users in the user pool. 
   -  `AttributeName`: The name of the attribute to search for. You can only search for one attribute at a time. 
 
@@ -167,7 +167,7 @@ AWS Management Console searches are always prefix ("starts with") searches.
 -  `PaginationToken`: A token to get more results from a previous search. Amazon Cognito expires the pagination token after one hour.
 -  `UserPoolId`: The user pool ID for the user pool on which the search should be performed.
 
-All searches are case-insensitive. Search results are sorted by the attribute named by the `AttributeName` string, in ascending order.
+Search results are sorted by the attribute named by the `AttributeName` string, in ascending order.
 
 ### Examples of using the `ListUsers` API
 
@@ -231,6 +231,8 @@ If the previous example returns a pagination token, the following example return
 - Mechanical change: heading levels are shifted under the template sections; tabs are written as sub-headings; callouts are written as GitHub alerts; list markers `+` are written as `-`; the wording is unchanged.
 - Omitted: the "Delete a user account (console)" and "Delete a user account (API)" tabs (the console procedure and the `DeleteUser` / `AdminDeleteUser` request bodies), because they delete user accounts.
 - Distinction: this page describes user accounts in an Amazon Cognito user pool as an AWS service. For a TypeScript authentication library see the `better-auth` skill, for Supabase Auth the `supabase` skill, and for Google Cloud Identity Platform the `gcp-security` skill.
+- Corrected from the official docs: the source says "parameter or request `AttributesToGet` with a value of the literal string `null`"; https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_ListUsers.html (retrieved 2026-12-12) states that without the `AttributesToGet` parameter Amazon Cognito returns all attributes.
+- Omitted: the sentence "All searches are case-insensitive.", because the same page marks username and status as case-sensitive.
 
 ## Related
 

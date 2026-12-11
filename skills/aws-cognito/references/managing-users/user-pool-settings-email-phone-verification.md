@@ -75,7 +75,7 @@ For example, your user pool allows sign-in with an email address alias, and requ
 
 1. Choose **Save changes**.
 
-To require attribute update verification with the Amazon Cognito API, you can set the `AttributesRequireVerificationBeforeUpdate` parameter in an [UpdateUserPool](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_UpdateUserPool.html) request.
+To require attribute update verification with the Amazon Cognito API, you can set the `UserAttributeUpdateSettings.AttributesRequireVerificationBeforeUpdate` parameter in an [UpdateUserPool](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_UpdateUserPool.html) request.
 
 ### Authorizing Amazon Cognito to send SMS messages on your behalf
 
@@ -94,6 +94,7 @@ https://{{<your user pool domain>}}/confirmUser/?client_id={{abcdefg12345678}}&u
 - The source marks user input placeholders with `{{...}}`; they are kept verbatim.
 - Mechanical change: heading levels are shifted under the template sections; callouts are written as GitHub alerts; list markers `+` are written as `-`; the wording is unchanged.
 - Distinction: this page describes user accounts in an Amazon Cognito user pool as an AWS service. For a TypeScript authentication library see the `better-auth` skill, for Supabase Auth the `supabase` skill, and for Google Cloud Identity Platform the `gcp-security` skill.
+- Corrected from the official docs: the source says "you can set the `AttributesRequireVerificationBeforeUpdate` parameter"; https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_UpdateUserPool.html (retrieved 2026-12-12) lists `AttributesRequireVerificationBeforeUpdate` under the `UserAttributeUpdateSettings` request parameter.
 
 ## Related
 

@@ -38,7 +38,7 @@ When you create a username that matches another username except for the letter c
 
 **Client secret**  
 API parameter name: [GenerateSecret](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_CreateUserPoolClient.html#CognitoUserPools-CreateUserPoolClient-request-GenerateSecret)  
-When you create an app client, you can generate a client secret so that only trusted sources can make requests to your user pool. For more information, see [Application-specific settings with app clients](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-client-apps.html). To change a client secret, create a new app client in the same user pool.
+When you create an app client, you can generate a client secret so that only trusted sources can make requests to your user pool. For more information, see [Application-specific settings with app clients](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-client-apps.html).
 
 **Required attributes**  
 API parameter name: [Schema](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_CreateUserPool.html#CognitoUserPools-CreateUserPool-request-Schema)  
@@ -118,6 +118,7 @@ aws cognito-idp update-user-pool-client --generate-cli-skeleton --output json
 - Source: https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pool-updating.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pool-updating.md; retrieved 2026-12-11; guide Document history latest entry 2026-11-10)
 - Mechanical change: heading levels are shifted under the template sections; the **Topics** link lists at the start of pages and sections are omitted; callouts are written as GitHub alerts; list markers `+` are written as `-`; the wording is unchanged.
 - Distinction: this page describes user accounts in an Amazon Cognito user pool as an AWS service. For a TypeScript authentication library see the `better-auth` skill, for Supabase Auth the `supabase` skill, and for Google Cloud Identity Platform the `gcp-security` skill.
+- Omitted: the sentence saying that changing a client secret requires a new app client, because a confidential app client can hold up to two secrets for rotation (AddUserPoolClientSecret).
 
 ## Related
 

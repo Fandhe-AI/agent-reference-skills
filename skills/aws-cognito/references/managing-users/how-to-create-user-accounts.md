@@ -70,8 +70,6 @@ When you create a user *without* a password, your request only succeeds if the u
 
 You might want to require attributes in your user pool but collect those attributes after you administratively create users, during user interaction in your application. Administrators can omit values for required attributes when they create users *with temporary passwords*. You can't omit required-attribute values for passwordless users.
 
-Users with missing values for required attributes and a temporary password get a [NEW\_PASSWORD\_REQUIRED](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_RespondToAuthChallenge.html#CognitoUserPools-RespondToAuthChallenge-request-ChallengeResponses) challenge at first sign-in. They can then provide a value for the missing required attributes in the `requiredAttributes` parameter. You can create users with passwords and without required attributes only if all required attributes are [mutable](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-attributes.html#user-pool-settings-custom-attributes). Users can only complete sign-in with `NEW_PASSWORD_REQUIRED` challenges and required-attribute values if the required attributes are [writeable](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-client-apps.html#cognito-user-pools-app-idp-settings-about) from the app client they sign in with.
-
 When you set a permanent password for an administrator-created user, their status changes to `CONFIRMED` and your user pool doesn't prompt them for a new password *or* required attributes at their first sign-in.
 
 ### Creating a new user in the AWS Management Console
@@ -213,6 +211,7 @@ Snippet taken from https://docs.aws.amazon.com/cognito/latest/developerguide/use
 - Snippet taken from https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-admin-create-user-policy.html (retrieved 2026-12-11): the source page has no code, so the `AdminCreateUserConfig` request element that sets `AllowAdminCreateUserOnly` and the invitation message for users that an administrator creates, which this page describes, is borrowed.
 - Mechanical change: heading levels are shifted under the template sections; callouts are written as GitHub alerts; list markers `+` are written as `-`; links to anchors within the page are written with the page URL; the wording is unchanged.
 - Distinction: this page describes user accounts in an Amazon Cognito user pool as an AWS service. For a TypeScript authentication library see the `better-auth` skill, for Supabase Auth the `supabase` skill, and for Google Cloud Identity Platform the `gcp-security` skill.
+- Omitted: the paragraph about the `NEW_PASSWORD_REQUIRED` challenge for users with missing required attributes, because it names a `requiredAttributes` parameter for supplying them, whereas the `NEW_PASSWORD_REQUIRED` response is sent in `ChallengeResponses` of `RespondToAuthChallenge` (`userAttributes.<attribute name>`) and no basis for the parameter name was found.
 
 ## Related
 
