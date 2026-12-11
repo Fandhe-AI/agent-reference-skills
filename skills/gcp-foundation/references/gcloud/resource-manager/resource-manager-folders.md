@@ -6,11 +6,11 @@ source: https://docs.cloud.google.com/sdk/gcloud/reference/resource-manager/fold
 
 ## Signature / Usage
 
-GA commands show the full `gcloud help` text; alpha and beta commands show NAME and SYNOPSIS (use `gcloud alpha|beta <command> --help` for the rest).
+GA commands show the full `gcloud help` text; alpha and beta commands show NAME and SYNOPSIS, plus EXAMPLES for commands that have no GA version, shown under one track only (the beta command when it exists, otherwise the alpha command; use `gcloud alpha|beta <command> --help` for the rest).
 
 ### gcloud resource-manager folders add-iam-policy-binding
 
-Adapted (not in the official docs): in this help text, the IAM policy examples use placeholders for principals on real email domains and use the `ROLE_ID` placeholder, also in their descriptions, for role IDs that are not in the IAM roles reference (Notes); the other email addresses and domains on real email domains use the reserved `example.com` domain; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the IAM policy examples name the target project (`--project=PROJECT_ID`), use placeholders for principals on real email domains and use the `ROLE_ID` placeholder, also in their descriptions, for role IDs that are not in the IAM roles reference (Notes); the other email addresses and domains on real email domains use the reserved `example.com` domain; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -33,7 +33,8 @@ EXAMPLES
     'PRINCIPAL_EMAIL' on the folder 'folder-id', run:
 
         $ gcloud resource-manager folders add-iam-policy-binding folder-id \
-            --member='user:PRINCIPAL_EMAIL' --role='ROLE_ID'
+            --member='user:PRINCIPAL_EMAIL' --role='ROLE_ID' \
+            --project=PROJECT_ID
 
     To add an IAM policy binding which expires at the end of the year 2018 for
     the role of 'roles/storage.objectAdmin' and the user 'PRINCIPAL_EMAIL'
@@ -43,8 +44,8 @@ EXAMPLES
             --member='user:PRINCIPAL_EMAIL' \
             --role='roles/storage.objectAdmin' \
             --condition='expression=request.time <
-         timestamp("2019-01-01T00:00:00Z"),title=expires_end_of_2018,descrip\
-        tion=Expires at midnight on 2018-12-31'
+         timestamp("2019-01-01T00:00:00Z"),title=expires_end_of_2018,description=Expires at midnight on 2018-12-31' \
+            --project=PROJECT_ID
 
     See https://cloud.google.com/iam/docs/managing-policies for details of
     policy role and member types.
@@ -147,10 +148,13 @@ Adapted (not in the official docs): runnable form of the example(s) above: lines
 gcloud resource-manager folders add-iam-policy-binding folder-id \
     --member='user:PRINCIPAL_EMAIL' \
     --role='roles/storage.objectAdmin' \
-    --condition='expression=request.time < timestamp("2019-01-01T00:00:00Z"),title=expires_end_of_2018,description=Expires at midnight on 2018-12-31'
+    --condition='expression=request.time < timestamp("2019-01-01T00:00:00Z"),title=expires_end_of_2018,description=Expires at midnight on 2018-12-31' \
+    --project=PROJECT_ID
 ```
 
 ### gcloud resource-manager folders create
+
+Adapted (not in the official docs): in this help text, the `create` example names the existing resources with placeholders (`ORGANIZATION_ID`), also in its description; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -172,10 +176,10 @@ EXAMPLES
             --folder=2345
 
     The following command creates a folder with the name abc into an
-    organization with ID 1234:
+    organization with ID ORGANIZATION_ID:
 
         $ gcloud resource-manager folders create --display-name=abc \
-            --organization=1234
+            --organization=ORGANIZATION_ID
 
 REQUIRED FLAGS
      --display-name=DISPLAY_NAME
@@ -218,6 +222,8 @@ NOTES
 
 ### gcloud resource-manager folders delete
 
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`FOLDER_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud resource-manager folders delete - delete a folder
@@ -235,9 +241,10 @@ DESCRIPTION
       o The folder to be deleted is not empty.
 
 EXAMPLES
-    The following command deletes a folder with the ID 123456789:
+    The following command deletes a folder with the ID FOLDER_ID:
 
-        $ gcloud resource-manager folders delete 123456789
+        $ gcloud resource-manager folders delete FOLDER_ID \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      FOLDER_ID
@@ -261,6 +268,8 @@ NOTES
 
 ### gcloud resource-manager folders describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`FOLDER_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud resource-manager folders describe - show metadata for a folder
@@ -277,9 +286,10 @@ DESCRIPTION
         folder.
 
 EXAMPLES
-    The following command prints metadata for a folder with the ID 3589215982:
+    The following command prints metadata for a folder with the ID FOLDER_ID:
 
-        $ gcloud resource-manager folders describe 3589215982
+        $ gcloud resource-manager folders describe FOLDER_ID \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      FOLDER_ID
@@ -381,6 +391,8 @@ NOTES
 
 ### gcloud resource-manager folders get-iam-policy
 
+Adapted (not in the official docs): in this help text, the IAM policy examples name the target project (`--project=PROJECT_ID`); the `get-iam-policy` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`FOLDER_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud resource-manager folders get-iam-policy - get IAM policy for a
@@ -396,9 +408,10 @@ DESCRIPTION
 
 EXAMPLES
     The following command prints the IAM policy for a folder with the ID
-    3589215982:
+    FOLDER_ID:
 
-        $ gcloud resource-manager folders get-iam-policy 3589215982
+        $ gcloud resource-manager folders get-iam-policy FOLDER_ID \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      FOLDER_ID
@@ -530,6 +543,8 @@ NOTES
 
 ### gcloud resource-manager folders move
 
+Adapted (not in the official docs): in this help text, the `move` example names the existing resources with placeholders (`FOLDER_ID`, `ORGANIZATION_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud resource-manager folders move - move a folder to a new position
@@ -551,15 +566,15 @@ DESCRIPTION
       o Permission missing for performing this move.
 
 EXAMPLES
-    The following command moves a folder with the ID 123456789 into a folder
-    with the ID 2345:
+    The following command moves a folder with the ID FOLDER_ID into a folder
+    with the ID FOLDER_ID:
 
-        $ gcloud resource-manager folders move 123456789 --folder=2345
+        $ gcloud resource-manager folders move FOLDER_ID --folder=FOLDER_ID
 
-    The following command moves a folder with the ID 123456789 into an
-    organization with ID 1234:
+    The following command moves a folder with the ID FOLDER_ID into an
+    organization with ID ORGANIZATION_ID:
 
-        $ gcloud resource-manager folders move 123456789 --organization=1234
+        $ gcloud resource-manager folders move FOLDER_ID --organization=ORGANIZATION_ID
 
 POSITIONAL ARGUMENTS
      FOLDER_ID
@@ -594,7 +609,7 @@ NOTES
 
 ### gcloud resource-manager folders remove-iam-policy-binding
 
-Adapted (not in the official docs): in this help text, the IAM policy examples use placeholders for principals on real email domains and use the `ROLE_ID` placeholder, also in their descriptions, for role IDs that are not in the IAM roles reference (Notes); the other email addresses and domains on real email domains use the reserved `example.com` domain; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the IAM policy examples name the target project (`--project=PROJECT_ID`), use placeholders for principals on real email domains and use the `ROLE_ID` placeholder, also in their descriptions, for role IDs that are not in the IAM roles reference (Notes); the other email addresses and domains on real email domains use the reserved `example.com` domain; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -618,7 +633,8 @@ EXAMPLES
 
         $ gcloud resource-manager folders remove-iam-policy-binding \
             folder-id --member='user:PRINCIPAL_EMAIL' \
-            --role='ROLE_ID'
+            --role='ROLE_ID' \
+            --project=PROJECT_ID
 
     To remove an IAM policy binding with a condition of
     expression='request.time < timestamp("2019-01-01T00:00:00Z")',
@@ -630,8 +646,8 @@ EXAMPLES
             folder-id --member='user:PRINCIPAL_EMAIL' \
             --role='roles/storage.objectAdmin' \
             --condition='expression=request.time <
-         timestamp("2019-01-01T00:00:00Z"),title=expires_end_of_2018,descrip\
-        tion=Expires at midnight on 2018-12-31'
+         timestamp("2019-01-01T00:00:00Z"),title=expires_end_of_2018,description=Expires at midnight on 2018-12-31' \
+            --project=PROJECT_ID
 
     To remove all IAM policy bindings regardless of the condition for the role
     of 'roles/storage.objectAdmin' and for the user 'PRINCIPAL_EMAIL' on
@@ -639,7 +655,8 @@ EXAMPLES
 
         $ gcloud resource-manager folders remove-iam-policy-binding \
             folder-id --member='user:PRINCIPAL_EMAIL' \
-            --role='roles/storage.objectAdmin' --all
+            --role='roles/storage.objectAdmin' --all \
+            --project=PROJECT_ID
 
     See https://cloud.google.com/iam/docs/managing-policies for details of
     policy role and member types.
@@ -747,7 +764,8 @@ Adapted (not in the official docs): runnable form of the example(s) above: lines
 gcloud resource-manager folders remove-iam-policy-binding folder-id \
     --member='user:PRINCIPAL_EMAIL' \
     --role='roles/storage.objectAdmin' \
-    --condition='expression=request.time < timestamp("2019-01-01T00:00:00Z"),title=expires_end_of_2018,description=Expires at midnight on 2018-12-31'
+    --condition='expression=request.time < timestamp("2019-01-01T00:00:00Z"),title=expires_end_of_2018,description=Expires at midnight on 2018-12-31' \
+    --project=PROJECT_ID
 ```
 
 ### gcloud resource-manager folders set-iam-policy
@@ -790,7 +808,16 @@ NOTES
         $ gcloud beta resource-manager folders set-iam-policy
 ```
 
+Adapted (not in the official docs): read-only example in place of the removed `set-iam-policy` example; it shows the current IAM policy of the same resource and changes nothing (see Notes).
+
+```bash
+gcloud resource-manager folders get-iam-policy FOLDER_ID \
+    --project=PROJECT_ID
+```
+
 ### gcloud resource-manager folders undelete
+
+Adapted (not in the official docs): in this help text, the `undelete` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`FOLDER_ID`), also in its description; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -810,9 +837,10 @@ DESCRIPTION
         active folder under this folder's parent.
 
 EXAMPLES
-    The following command undeletes the folder with the ID 3589215982:
+    The following command undeletes the folder with the ID FOLDER_ID:
 
-        $ gcloud resource-manager folders undelete 3589215982
+        $ gcloud resource-manager folders undelete FOLDER_ID \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      FOLDER_ID
@@ -836,6 +864,8 @@ NOTES
 
 ### gcloud resource-manager folders update
 
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`FOLDER_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud resource-manager folders update - update the display name of a
@@ -856,11 +886,12 @@ DESCRIPTION
         parent.
 
 EXAMPLES
-    The following command updates a folder with the ID 123456789 to have the
+    The following command updates a folder with the ID FOLDER_ID to have the
     name "Foo Bar and Grill":
 
-        $ gcloud resource-manager folders update 123456789 \
-            --display-name="Foo Bar and Grill"
+        $ gcloud resource-manager folders update FOLDER_ID \
+            --display-name="Foo Bar and Grill" \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      FOLDER_ID
@@ -1162,6 +1193,18 @@ SYNOPSIS
     gcloud alpha resource-manager folders search [--query=QUERY]
         [--limit=LIMIT] [--page-size=PAGE_SIZE] [--sort-by=[FIELD,...]]
         [GCLOUD_WIDE_FLAG ...]
+
+EXAMPLES
+    The following command lists the folders that have been marked for deletion:
+
+        $ gcloud alpha resource-manager folders search \
+            --query='state:DELETE_REQUESTED'
+
+    Folders with their displayNames starting with sun like sunflower-folder,
+    sunburn-folder etc. can be listed using the below command
+
+        $ gcloud alpha resource-manager folders search \
+            --query='displayName:sun*'
 ```
 
 ### gcloud alpha resource-manager folders set-iam-policy
@@ -1199,14 +1242,75 @@ SYNOPSIS
         --display-name=DISPLAY_NAME [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud resource-manager folders add-iam-policy-binding` | `FOLDER` | POSITIONAL ARGUMENTS | ID of the folder or fully qualified identifier for the folder. |
+| `gcloud resource-manager folders add-iam-policy-binding` | `--member=PRINCIPAL` | REQUIRED FLAGS | The principal to add the binding for. |
+| `gcloud resource-manager folders add-iam-policy-binding` | `--role=ROLE` | REQUIRED FLAGS | Role name to assign to the principal. |
+| `gcloud resource-manager folders add-iam-policy-binding` | `--condition=[KEY=VALUE,...]` | OPTIONAL FLAGS | A condition to include in the binding. |
+| `gcloud resource-manager folders add-iam-policy-binding` | `--condition-from-file=PATH_TO_FILE` | OPTIONAL FLAGS | Path to a local JSON or YAML file that defines the condition. |
+| `gcloud resource-manager folders create` | `--display-name=DISPLAY_NAME` | REQUIRED FLAGS | Friendly display name to use for the new folder. |
+| `gcloud resource-manager folders create` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud resource-manager folders create` | `--folder=FOLDER_ID` | OPTIONAL FLAGS | ID for the folder to use as a parent |
+| `gcloud resource-manager folders create` | `--organization=ORGANIZATION_ID` | OPTIONAL FLAGS | ID for the organization to use as a parent |
+| `gcloud resource-manager folders create` | `--tags=[KEY=VALUE,...]` | OPTIONAL FLAGS | List of tags KEY=VALUE pairs to bind. |
+| `gcloud resource-manager folders delete` | `FOLDER_ID` | POSITIONAL ARGUMENTS | ID for the folder you want to delete. |
+| `gcloud resource-manager folders describe` | `FOLDER_ID` | POSITIONAL ARGUMENTS | ID for the folder you want to describe. |
+| `gcloud resource-manager folders get-ancestors-iam-policy` | `FOLDER_ID` | POSITIONAL ARGUMENTS | ID of the folder or fully qualified identifier for the folder. |
+| `gcloud resource-manager folders get-ancestors-iam-policy` | `--include-deny` | FLAGS | Include deny policies on the project and its ancestors in the result |
+| `gcloud resource-manager folders get-ancestors-iam-policy` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud resource-manager folders get-ancestors-iam-policy` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud resource-manager folders get-ancestors-iam-policy` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud resource-manager folders get-ancestors-iam-policy` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud resource-manager folders get-iam-policy` | `FOLDER_ID` | POSITIONAL ARGUMENTS | ID for the folder whose policy you want to get. |
+| `gcloud resource-manager folders get-iam-policy` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud resource-manager folders get-iam-policy` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud resource-manager folders get-iam-policy` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud resource-manager folders get-iam-policy` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud resource-manager folders list` | `--folder=FOLDER_ID` | FLAGS | ID for the folder to list folders under |
+| `gcloud resource-manager folders list` | `--organization=ORGANIZATION_ID` | FLAGS | ID for the organization to list folders under |
+| `gcloud resource-manager folders list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud resource-manager folders list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud resource-manager folders list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud resource-manager folders list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud resource-manager folders list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud resource-manager folders move` | `FOLDER_ID` | POSITIONAL ARGUMENTS | ID for the folder you want to move. |
+| `gcloud resource-manager folders move` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud resource-manager folders move` | `--folder=FOLDER_ID` | FLAGS | ID for the folder to use as a parent |
+| `gcloud resource-manager folders move` | `--organization=ORGANIZATION_ID` | FLAGS | ID for the organization to use as a parent |
+| `gcloud resource-manager folders remove-iam-policy-binding` | `FOLDER` | POSITIONAL ARGUMENTS | ID of the folder or fully qualified identifier for the folder. |
+| `gcloud resource-manager folders remove-iam-policy-binding` | `--member=PRINCIPAL` | REQUIRED FLAGS | The principal to remove the binding for. |
+| `gcloud resource-manager folders remove-iam-policy-binding` | `--role=ROLE` | REQUIRED FLAGS | The role to remove the principal from. |
+| `gcloud resource-manager folders remove-iam-policy-binding` | `--all` | OPTIONAL FLAGS | Remove all bindings with this role and principal, irrespective of any conditions. |
+| `gcloud resource-manager folders remove-iam-policy-binding` | `--condition=[KEY=VALUE,...]` | OPTIONAL FLAGS | The condition of the binding that you want to remove. |
+| `gcloud resource-manager folders remove-iam-policy-binding` | `--condition-from-file=PATH_TO_FILE` | OPTIONAL FLAGS | Path to a local JSON or YAML file that defines the condition. |
+| `gcloud resource-manager folders set-iam-policy` | `FOLDER_ID` | POSITIONAL ARGUMENTS | ID for the folder whose policy you want to set. |
+| `gcloud resource-manager folders set-iam-policy` | `POLICY_FILE` | POSITIONAL ARGUMENTS | JSON or YAML file with the IAM policy. |
+| `gcloud resource-manager folders undelete` | `FOLDER_ID` | POSITIONAL ARGUMENTS | ID for the folder you want to undelete. |
+| `gcloud resource-manager folders update` | `FOLDER_ID` | POSITIONAL ARGUMENTS | ID for the folder you want to update. |
+| `gcloud resource-manager folders update` | `--display-name=DISPLAY_NAME` | REQUIRED FLAGS | New display name for the folder (unique under the same parent). |
+| `gcloud alpha resource-manager folders search` | `--query=QUERY` | FLAGS | A boolean expression for the search criteria used to select the folders to return. |
+| `gcloud alpha resource-manager folders search` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud alpha resource-manager folders search` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | This flag specifies the maximum number of folders per page. |
+| `gcloud alpha resource-manager folders search` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+
 ## Notes
 
-- Removed from the official examples: the `set-iam-policy` example in `gcloud help` replaces the whole IAM policy of the resource with a local file, so running it with a file that lacks the existing bindings revokes them. To see the current policy, use the `get-iam-policy` command of the same group where it exists. To grant or revoke one role, use the `add-iam-policy-binding` / `remove-iam-policy-binding` commands of the same group where they exist; to replace a whole policy, follow the official IAM guide (https://cloud.google.com/iam/docs/managing-policies), which covers policy versions, conditions and the `etag`.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (IAM policy examples): the `add-iam-policy-binding` / `remove-iam-policy-binding` examples in `gcloud help` pass a short resource ID without `--project`, so gcloud takes the project from the `core/project` property and a same-named resource in another project could get the binding changed; the examples here add `--project=PROJECT_ID` (replace it with the target project, or use the fully qualified resource name).
+- Removed from the official examples: the `set-iam-policy` example in `gcloud help` replaces the whole IAM policy of the resource with a local file, so running it with a file that lacks the existing bindings revokes them. To grant or revoke one role, use the `add-iam-policy-binding` / `remove-iam-policy-binding` commands of the same group where they exist; to replace a whole policy, follow the official IAM guide (https://cloud.google.com/iam/docs/managing-policies), which covers policy versions, conditions and the `etag`. The read-only `get-iam-policy` example after the help text shows the current policy of the same resource.
 - Role ID: `gcloud help` writes `roles/editor` in the example and its description, but it is not listed in the IAM roles reference pages of the gcp-* skills (generated from the roles-permissions pages retrieved 2026-11-14), so this page uses the `ROLE_ID` placeholder in both (Adapted); replace it with the ID of the role to grant or to remove.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `delete` / `undelete` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) are written as placeholders (`FOLDER_ID`, `ORGANIZATION_ID`), also in their descriptions.
+- Corrected from the official docs (IAM policy examples): the `get-iam-policy` examples in `gcloud help` pass a short resource ID without `--project`, so gcloud takes the project from the `core/project` property and could show the policy or permissions of a same-named resource in another project; the examples here add `--project=PROJECT_ID` (replace it with the target project, or use the fully qualified resource name).
 - Corrected from the official docs (email addresses in examples and flag descriptions): the help text uses `test-user@gmail.com`, `test123@example.domain.com`, `domain:example.domain.com` (in flag descriptions or examples), on real email domains rather than a reserved example domain; copying one into a command could change access for, or send mail to, a real account, so this page writes `test-user@example.com` for `test-user@gmail.com`, `SERVICE_ACCOUNT_NAME@PROJECT_ID.iam.gserviceaccount.com` for `test123@example.domain.com`, `domain:example.com` for `domain:example.domain.com`.
 - Corrected from the official docs (IAM policy examples): the IAM examples in `gcloud help` use `test-user@gmail.com`, an address on a real email domain rather than a reserved example domain, so running them unchanged `add-iam-policy-binding` would grant the role to the account if it exists and `remove-iam-policy-binding` would remove a matching existing binding, revoking the account's access; the examples here use `PRINCIPAL_EMAIL` for `test-user@gmail.com` (replace it with the principal you have approval to change).
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` / `get-iam-policy` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
+- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Text taken verbatim (except the examples marked Adapted (see the Corrected and Removed lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- The EXAMPLES of alpha / beta commands that have no GA version (under the beta command when it exists, otherwise under the alpha command) are verbatim from `gcloud alpha|beta <command> --help` of Google Cloud CLI 593.0.0 (retrieved 2026-12-01).
+- Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected and Removed lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14): the NAME and SYNOPSIS of every command and the full help text of GA commands; the EXAMPLES of alpha / beta commands that have no GA version come from their `--help` (see the EXAMPLES line). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected and Removed lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/resource-manager/folders (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)

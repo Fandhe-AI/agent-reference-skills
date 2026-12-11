@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud services vpc-peerings connect
 
+Adapted (not in the official docs): in this help text, the `connect` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud services vpc-peerings connect - connect to a service via VPC peering
@@ -31,13 +33,15 @@ EXAMPLES
     the service to use, run:
 
         $ gcloud services vpc-peerings connect --network=my-network \
-            --service=your-service --ranges=google-range-1,google-range-2
+            --service=your-service --ranges=google-range-1,google-range-2 \
+            --project=PROJECT_ID
 
     To run the same command asynchronously (non-blocking), run:
 
         $ gcloud services vpc-peerings connect --network=my-network \
             --service=your-service --ranges=google-range-1,google-range-2 \
-            --async
+            --async \
+            --project=PROJECT_ID
 
 REQUIRED FLAGS
      --network=NETWORK
@@ -72,6 +76,8 @@ NOTES
 
 ### gcloud services vpc-peerings delete
 
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud services vpc-peerings delete - delete a private service connection
@@ -91,12 +97,14 @@ EXAMPLES
     current project to a service called your-service run:
 
         $ gcloud services vpc-peerings delete --network=my-network \
-            --service=your-service
+            --service=your-service \
+            --project=PROJECT_ID
 
     To run the same command asynchronously (non-blocking), run:
 
         $ gcloud services vpc-peerings delete --network=my-network \
-            --service=your-service --async
+            --service=your-service --async \
+            --project=PROJECT_ID
 
 REQUIRED FLAGS
      --network=NETWORK
@@ -128,6 +136,8 @@ NOTES
 
 ### gcloud services vpc-peerings disable-vpc-service-controls
 
+Adapted (not in the official docs): in this help text, the `disable-vpc-service-controls` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud services vpc-peerings disable-vpc-service-controls - disable VPC
@@ -152,12 +162,14 @@ EXAMPLES
     my-network on the current project to a service called your-service, run:
 
         $ gcloud services vpc-peerings disable-vpc-service-controls \
-            --network=my-network --service=your-service
+            --network=my-network --service=your-service \
+            --project=PROJECT_ID
 
     To run the same command asynchronously (non-blocking), run:
 
         $ gcloud services vpc-peerings disable-vpc-service-controls \
-            --network=my-network --service=your-service --async
+            --network=my-network --service=your-service --async \
+            --project=PROJECT_ID
 
 REQUIRED FLAGS
      --network=NETWORK
@@ -188,6 +200,8 @@ NOTES
 ```
 
 ### gcloud services vpc-peerings enable-vpc-service-controls
+
+Adapted (not in the official docs): in this help text, the `enable-vpc-service-controls` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -236,12 +250,14 @@ EXAMPLES
     my-network on the current project to a service called your-service, run:
 
         $ gcloud services vpc-peerings enable-vpc-service-controls \
-            --network=my-network --service=your-service
+            --network=my-network --service=your-service \
+            --project=PROJECT_ID
 
     To run the same command asynchronously (non-blocking), run:
 
         $ gcloud services vpc-peerings enable-vpc-service-controls \
-            --network=my-network --service=your-service --async
+            --network=my-network --service=your-service --async \
+            --project=PROJECT_ID
 
 REQUIRED FLAGS
      --network=NETWORK
@@ -478,6 +494,8 @@ NOTES
 
 ### gcloud services vpc-peerings update
 
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud services vpc-peerings update - update a private service connection
@@ -499,13 +517,15 @@ EXAMPLES
     google-range-1,google-range-2 for the service to use, run:
 
         $ gcloud services vpc-peerings update --network=my-network \
-            --service=your-service --ranges=google-range-1,google-range-2
+            --service=your-service --ranges=google-range-1,google-range-2 \
+            --project=PROJECT_ID
 
     To run the same command asynchronously (non-blocking), run:
 
         $ gcloud services vpc-peerings update --network=my-network \
             --service=your-service --ranges=google-range-1,google-range-2 \
-            --async
+            --async \
+            --project=PROJECT_ID
 
 REQUIRED FLAGS
      --network=NETWORK
@@ -780,10 +800,41 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud services vpc-peerings connect` | `--network=NETWORK` | REQUIRED FLAGS | The network in the current project to be peered with the service |
+| `gcloud services vpc-peerings connect` | `--ranges=RANGES` | REQUIRED FLAGS | The names of IP CIDR ranges for service to use. |
+| `gcloud services vpc-peerings connect` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud services vpc-peerings connect` | `--service=SERVICE` | OPTIONAL FLAGS | The service to connect to. Default: "servicenetworking.googleapis.com". |
+| `gcloud services vpc-peerings delete` | `--network=NETWORK` | REQUIRED FLAGS | The network in the current project which is peered with the service |
+| `gcloud services vpc-peerings delete` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud services vpc-peerings delete` | `--service=SERVICE` | OPTIONAL FLAGS | The service to connect to. Default: "servicenetworking.googleapis.com". |
+| `gcloud services vpc-peerings disable-vpc-service-controls` | `--network=NETWORK` | REQUIRED FLAGS | The network in the current project that is peered with the service. |
+| `gcloud services vpc-peerings disable-vpc-service-controls` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud services vpc-peerings disable-vpc-service-controls` | `--service=SERVICE` | OPTIONAL FLAGS | The service to enable VPC service controls for. Default: "servicenetworking.googleapis.com". |
+| `gcloud services vpc-peerings enable-vpc-service-controls` | `--network=NETWORK` | REQUIRED FLAGS | The network in the current project that is peered with the service. |
+| `gcloud services vpc-peerings enable-vpc-service-controls` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud services vpc-peerings enable-vpc-service-controls` | `--service=SERVICE` | OPTIONAL FLAGS | The service to enable VPC service controls for. Default: "servicenetworking.googleapis.com". |
+| `gcloud services vpc-peerings get-vpc-service-controls` | `--network=NETWORK` | REQUIRED FLAGS | The network in the current project that is peered with the service. |
+| `gcloud services vpc-peerings get-vpc-service-controls` | `--service=SERVICE` | OPTIONAL FLAGS | The service to get VPC service controls for. Default: "servicenetworking.googleapis.com". |
+| `gcloud services vpc-peerings list` | `--network=NETWORK` | REQUIRED FLAGS | The network in the current project to list connections with the service |
+| `gcloud services vpc-peerings list` | `--service=SERVICE` | OPTIONAL FLAGS | The service to list connections |
+| `gcloud services vpc-peerings operations describe` | `--name=OPERATION_NAME` | REQUIRED FLAGS | The name of operation to describe |
+| `gcloud services vpc-peerings operations wait` | `--name=OPERATION_NAME` | REQUIRED FLAGS | The name of operation to wait |
+| `gcloud services vpc-peerings update` | `--network=NETWORK` | REQUIRED FLAGS | The network in the current project to be peered with the service |
+| `gcloud services vpc-peerings update` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud services vpc-peerings update` | `--force` | OPTIONAL FLAGS | If specified, the update call will proceed even if the update can be destructive. |
+| `gcloud services vpc-peerings update` | `--ranges=RANGES` | OPTIONAL FLAGS | The names of IP CIDR ranges for service to use. |
+| `gcloud services vpc-peerings update` | `--service=SERVICE` | OPTIONAL FLAGS | The service to connect to. Default: "servicenetworking.googleapis.com". |
+
 ## Notes
 
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `connect` / `delete` / `disable-vpc-service-controls` / `enable-vpc-service-controls` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/services/vpc-peerings (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
