@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud alpha number-registry org-number-registries create
 
-Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder, and adds the required `--organization`, `--admin-project` and `--target-scopes` as placeholders; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -29,12 +29,13 @@ EXAMPLES
 
         $ gcloud alpha number-registry org-number-registries create \
             my-org-number-registry --location=global \
-            --project=PROJECT_ID
+            --organization=ORGANIZATION --admin-project=ADMIN_PROJECT \
+            --target-scopes=TARGET_SCOPES --project=PROJECT_ID
 ```
 
 ### gcloud alpha number-registry org-number-registries delete
 
-Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`ORG_NUMBER_REGISTRY_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`ORG_NUMBER_REGISTRY_ID`), also in its description, and adds the required `--organization` as a placeholder; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -51,12 +52,12 @@ EXAMPLES
 
         $ gcloud alpha number-registry org-number-registries delete \
             ORG_NUMBER_REGISTRY_ID --location=global \
-            --project=PROJECT_ID
+            --organization=ORGANIZATION --project=PROJECT_ID
 ```
 
 ### gcloud alpha number-registry org-number-registries describe
 
-Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`ORG_NUMBER_REGISTRY_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`ORG_NUMBER_REGISTRY_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes), and adds the required `--organization` as a placeholder; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -74,7 +75,7 @@ EXAMPLES
 
         $ gcloud alpha number-registry org-number-registries describe \
             ORG_NUMBER_REGISTRY_ID --location=global \
-            --project=PROJECT_ID
+            --organization=ORGANIZATION --project=PROJECT_ID
 ```
 
 ### gcloud alpha number-registry org-number-registries list
@@ -94,7 +95,7 @@ EXAMPLES
     To list all org number registries run:
 
         $ gcloud alpha number-registry org-number-registries list \
-            --location=global
+            --location=global --organization=ORGANIZATION
 ```
 
 ## Options / Props

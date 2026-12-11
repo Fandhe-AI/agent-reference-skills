@@ -78,7 +78,7 @@ EXAMPLES
 
 ### gcloud alpha zone-management service-accounts keys create
 
-Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder, also in its description; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder, also in its description, adds the `OUTPUT_FILE` argument that the SYNOPSIS requires, and writes the flag as `--service-account` (the help text has `--service_account`); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -95,8 +95,8 @@ EXAMPLES
     test-service-account in project PROJECT_ID and location us-central1, run:
 
         $ gcloud alpha zone-management service-accounts keys create \
-            --service_account=test-service-account --location=us-central1 \
-            --project=PROJECT_ID
+            OUTPUT_FILE --service-account=test-service-account \
+            --location=us-central1 --project=PROJECT_ID
 ```
 
 ### gcloud alpha zone-management service-accounts list

@@ -31,7 +31,7 @@ EXAMPLES
 
 ### gcloud alpha number-registry discovered-ranges find-free-ip-ranges
 
-Adapted (not in the official docs): in this help text, the `find-free-ip-ranges` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `find-free-ip-ranges` example names the target project with the `PROJECT_ID` placeholder, and joins the wrapped command line (the help text has a backslash followed by spaces); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -47,7 +47,8 @@ SYNOPSIS
 EXAMPLES
     To find free IP ranges in a discovered range my-discovered-range run:
 
-    $ gcloud alpha number-registry discovered-ranges \        find-free-ip-ranges my-discovered-range --location=global \
+    $ gcloud alpha number-registry discovered-ranges find-free-ip-ranges \
+        my-discovered-range --location=global \
         --cidr-prefix-length=24 --range-count=1 \
         --project=PROJECT_ID
 ```

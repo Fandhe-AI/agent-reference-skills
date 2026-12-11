@@ -219,7 +219,7 @@ Adapted (not in the official docs): runnable form of the example(s) above: the c
 
 ```bash
 gcloud service-extensions wasm-plugin-versions delete WASM_PLUGIN_VERSION_ID \
-    --wasm-plugin=WASM_PLUGIN_ID
+    --wasm-plugin=WASM_PLUGIN_ID --project=PROJECT_ID
 ```
 
 ### gcloud service-extensions wasm-plugin-versions describe
@@ -308,7 +308,7 @@ Adapted (not in the official docs): runnable form of the example(s) above: the c
 
 ```bash
 gcloud service-extensions wasm-plugin-versions describe WASM_PLUGIN_VERSION_ID \
-    --wasm-plugin=WASM_PLUGIN_ID
+    --wasm-plugin=WASM_PLUGIN_ID --project=PROJECT_ID
 ```
 
 ### gcloud service-extensions wasm-plugin-versions list
@@ -565,7 +565,7 @@ SYNOPSIS
 - Corrected from the official docs: existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`WASM_PLUGIN_ID`, `WASM_PLUGIN_VERSION_ID`), also in their descriptions; replace them with your values.
 - Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Corrected from the official docs (runnable form only; the help text above is verbatim): the `delete` and `describe` example omits `--wasm-plugin`, which the SYNOPSIS requires for the resource (no property sets it); gcloud 593.0.0 fails with "Failed to find attribute [wasm-plugin]" without it, so the runnable form adds `--wasm-plugin=my-plugin`, the plugin of the `create` example on this page (the location falls back to `global`: "use global location").
+- Corrected from the official docs (runnable form only; the help text above is verbatim): the `delete` and `describe` example omits `--wasm-plugin`, which the SYNOPSIS requires for the resource (no property sets it); gcloud 593.0.0 fails with "Failed to find attribute [wasm-plugin]" without it, so the runnable form adds `--wasm-plugin=WASM_PLUGIN_ID` (replace it with the plugin that holds the version) and `--project=PROJECT_ID` (the location falls back to `global`: "use global location").
 - Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.

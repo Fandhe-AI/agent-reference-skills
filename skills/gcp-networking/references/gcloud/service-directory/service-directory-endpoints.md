@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud service-directory endpoints create
 
-Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`NAMESPACE_ID`, `SERVICE_ID`); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`NAMESPACE_ID`, `SERVICE_ID`), and the network with the `PROJECT_NUMBER` placeholder (the `--network` value takes the project number, not the ID); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -33,7 +33,7 @@ EXAMPLES
             --service=SERVICE_ID --namespace=NAMESPACE_ID \
             --location=us-east1 --address=1.2.3.4 --port=5 \
             --annotations=a=b,c=d \
-            --network=projects/PROJECT_ID/locations/global/networks/default \
+            --network=projects/PROJECT_NUMBER/locations/global/networks/default \
             --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS

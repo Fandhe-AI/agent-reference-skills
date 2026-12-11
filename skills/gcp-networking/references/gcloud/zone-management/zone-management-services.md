@@ -30,7 +30,7 @@ EXAMPLES
 
 ### gcloud alpha zone-management services enable
 
-Adapted (not in the official docs): in this help text, the `enable` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `enable` example names the target project with the `PROJECT_ID` placeholder, also in its description; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -42,7 +42,7 @@ SYNOPSIS
         [--zone=ZONE] [GCLOUD_WIDE_FLAG ...]
 
 EXAMPLES
-    To enable vertex service in location us-central1 in test-project project
+    To enable vertex service in location us-central1 in PROJECT_ID project
     and test-zone zone, run:
 
         $ gcloud alpha zone-management services enable vertex \

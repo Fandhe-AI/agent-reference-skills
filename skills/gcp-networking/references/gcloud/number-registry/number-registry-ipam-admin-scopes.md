@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud alpha number-registry ipam-admin-scopes check-availability
 
+Adapted (not in the official docs): in this help text, the `check-availability` example joins the wrapped command line (the help text has a backslash followed by spaces); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud alpha number-registry ipam-admin-scopes check-availability - check
@@ -22,7 +24,8 @@ SYNOPSIS
 EXAMPLES
     To check the availability of an organization scope run:
 
-    $ gcloud alpha number-registry ipam-admin-scopes \        check-availability --location=global \
+    $ gcloud alpha number-registry ipam-admin-scopes check-availability \
+        --location=global \
         --scopes organizations/123456789
 ```
 
@@ -50,7 +53,7 @@ EXAMPLES
 
 ### gcloud alpha number-registry ipam-admin-scopes create
 
-Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder, and adds the required flags `--enabled-addon-platforms` and `--scopes` as placeholders; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -69,7 +72,8 @@ EXAMPLES
 
         $ gcloud alpha number-registry ipam-admin-scopes create \
             my-ipam-admin-scope --location=global \
-            --project=PROJECT_ID
+            --enabled-addon-platforms=ENABLED_ADDON_PLATFORMS \
+            --scopes=SCOPES --project=PROJECT_ID
 ```
 
 ### gcloud alpha number-registry ipam-admin-scopes delete

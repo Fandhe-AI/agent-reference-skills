@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud alpha number-registry realms create
 
-Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder, and adds the required flags `--registry-book` and `--traffic-type` as placeholders; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -27,8 +27,8 @@ EXAMPLES
     To create a realm my-realm run:
 
         $ gcloud alpha number-registry realms create my-realm \
-            --location=global \
-            --project=PROJECT_ID
+            --location=global --registry-book=REGISTRY_BOOK \
+            --traffic-type=TRAFFIC_TYPE --project=PROJECT_ID
 ```
 
 ### gcloud alpha number-registry realms delete
