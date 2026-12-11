@@ -90,10 +90,12 @@ Before you add an OIDC IdP to your user pool configuration and assign it to app 
 
 1. Complete the required fields.
 
-   Under **Start URL**, enter a URL at the `/authorize` endpoint for the user pool domain that signs in with your Salesforce IdP. When your users access your connected app, Salesforce directs them to this URL to complete sign-in. Then Salesforce redirects the users to the callback URL that you have associated with your app client.
+   Under **Start URL**, enter a URL at the `/oauth2/authorize` endpoint for the user pool domain that signs in with your Salesforce IdP. When your users access your connected app, Salesforce directs them to this URL to complete sign-in. Then Salesforce redirects the users to the callback URL that you have associated with your app client.
+
+   Adapted (not in the official docs): the path `/authorize` is changed to `/oauth2/authorize`.
 
    ```
-   https://{{mydomain.auth.us-east-1.amazoncognito.com}}/authorize?response_type=code&client_id={{<your_client_id>}}&redirect_uri={{https://www.example.com}}&identity_provider={{CorpSalesforce}}
+   https://{{mydomain.auth.us-east-1.amazoncognito.com}}/oauth2/authorize?response_type=code&client_id={{<your_client_id>}}&redirect_uri={{https://www.example.com}}&identity_provider={{CorpSalesforce}}
    ```
 
 1. Enable **OAuth settings** and enter the URL of the `/oauth2/idpresponse` endpoint for your user pool domain in **Callback URL**. This is the URL where Salesforce issues the authorization code that Amazon Cognito exchanges for an OAuth token.
@@ -138,7 +140,7 @@ After you set up your IdP, you can configure your user pool to handle authentica
 
 1. Choose an **Attribute request method**. IdPs might require that requests to their `userInfo` endpoints are formatted as either `GET` or `POST`. The Amazon Cognito `userInfo` endpoint requires `HTTP GET` requests, for example.
 
-1. Choose a **Setup method** for the way that you want your user pool to determine the path to key OIDC-federation endpoints at your IdP. Typically, IdPs host a `/well-known/openid-configuration` endpoint at an issuer base URL. If this is the case for your provider, the **Auto fill through issuer URL** option prompts you for that base URL, attempts to access the `/well-known/openid-configuration` path from there, and reads the endpoints listed there. You might have non-typical endpoint paths or wish to pass requests to one or more endpoints through an alternate proxy. In this case, select **Manual input** and specify paths for the `authorization`, `token`, `userInfo`, and `jwks_uri` endpoints.
+1. Choose a **Setup method** for the way that you want your user pool to determine the path to key OIDC-federation endpoints at your IdP. Typically, IdPs host a `/.well-known/openid-configuration` endpoint at an issuer base URL. If this is the case for your provider, the **Auto fill through issuer URL** option prompts you for that base URL, attempts to access the `/.well-known/openid-configuration` path from there, and reads the endpoints listed there. You might have non-typical endpoint paths or wish to pass requests to one or more endpoints through an alternate proxy. In this case, select **Manual input** and specify paths for the `authorization`, `token`, `userInfo`, and `jwks_uri` endpoints.
 
 > [!NOTE]
 > The URL should start with `https://`, and shouldn't end with a slash `/`. Only port numbers 443 and 80 can be used with this URL. For example, Salesforce uses this URL:  
@@ -211,6 +213,9 @@ In a federation flow, your application redirects to the `/oauth2/authorize` endp
 
 - Source: https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-oidc-idp.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-oidc-idp.md; retrieved 2026-12-11; guide Document history latest entry 2026-11-10)
 - The source marks user input placeholders with `{{...}}`; they are kept verbatim.
+- Corrected from the official docs: the source says "enter a URL at the `/authorize` endpoint for the user pool domain"; https://docs.aws.amazon.com/cognito/latest/developerguide/authorization-endpoint.html (retrieved 2026-12-11) shows "The `/oauth2/authorize` endpoint is a redirection endpoint that supports two redirect destinations.", and the same page uses `/oauth2/authorize` in its other request examples.
+- Adapted (not in the official docs): in the Salesforce **Start URL** example, the path `/authorize` is changed to `/oauth2/authorize`; basis: https://docs.aws.amazon.com/cognito/latest/developerguide/authorization-endpoint.html (retrieved 2026-12-11) states "The `/oauth2/authorize` endpoint is a redirection endpoint that supports two redirect destinations."
+- Corrected from the official docs: the source says "Typically, IdPs host a `/well-known/openid-configuration` endpoint at an issuer base URL. If this is the case for your provider, the **Auto fill through issuer URL** option prompts you for that base URL, attempts to access the `/well-known/openid-configuration` path"; the same page (https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-oidc-idp.html, retrieved 2026-12-11) shows the discovery URLs with the path `/.well-known/openid-configuration` (for example `https://MyDomainName.my.salesforce.com/.well-known/openid-configuration`).
 - Mechanical change: heading levels are shifted under the template sections; the **Topics** link lists at the start of pages and sections are omitted; tabs are written as sub-headings; callouts are written as GitHub alerts; list markers `+` are written as `-`; extra spaces after list markers are removed; an empty list item that only wraps a nested list is removed and the nested list is un-indented; a missing space after the list marker `1.` is added; the wording is unchanged.
 - Omitted: the figures (images) of the source page are not reproduced; the sentences that refer to them are kept.
 - Distinction: this page describes Amazon Cognito user pools as an AWS service. For a TypeScript authentication library see the `better-auth` skill, for Supabase Auth the `supabase` skill, and for Google Cloud Identity Platform the `gcp-security` skill.
