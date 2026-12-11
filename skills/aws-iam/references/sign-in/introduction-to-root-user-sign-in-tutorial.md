@@ -88,7 +88,7 @@ The [root user](https://docs.aws.amazon.com/signin/latest/userguide/account-root
 
 A project user is someone who accesses a project. Projects are only available if you use our new AWS experience. When you're a project user, you also have access to AWS Settings. We're currently releasing our new experience to a limited number of customers. You might not be able to access this experience yet.
 
-An [IAM user](https://docs.aws.amazon.com/signin/latest/userguide/iam-user-type.html) is an identity within your AWS account that has specific custom permissions. When an IAM user signs in, they can use a sign-in URL that includes their AWS account or alias, such as ` https://{{account_alias_or_id}}.signin.aws.amazon.com/console/` instead of the main AWS sign in URL `[https://console.aws.amazon.com/](https://console.aws.amazon.com/)`.
+An [IAM user](https://docs.aws.amazon.com/signin/latest/userguide/iam-user-type.html) is an identity within your AWS account that has specific custom permissions. When an IAM user signs in, they can use a sign-in URL that includes their AWS account or alias, such as ` https://{{account_alias_or_id}}.signin.aws.amazon.com/console/` instead of the main AWS sign in URL [`https://console.aws.amazon.com/`](https://console.aws.amazon.com/).
 
 You can sign in to up to 5 different identities simultaneously in a single browser in the AWS Management Console. These can be a combination of root users, IAM users, or federated roles in different accounts or in the same account. If you sign in to a project, this is automatically enabled and can't be turned off. For details, see [Signing in to multiple accounts](https://docs.aws.amazon.com/awsconsolehelpdocs/latest/gsg/multisession.html) in the *AWS Management Console Getting Started Guide*.
 
@@ -105,6 +105,7 @@ $ aws login
 - Source: https://docs.aws.amazon.com/signin/latest/userguide/introduction-to-root-user-sign-in-tutorial.html (Markdown twin https://docs.aws.amazon.com/signin/latest/userguide/introduction-to-root-user-sign-in-tutorial.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-10)
 - Source: https://docs.aws.amazon.com/signin/latest/userguide/how-to-sign-in.html (Markdown twin https://docs.aws.amazon.com/signin/latest/userguide/how-to-sign-in.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-10): merged as "Sign in to the AWS Management Console" (decision 2026-12-02).
 - Snippet taken from https://docs.aws.amazon.com/signin/latest/userguide/command-line-sign-in.html (retrieved 2026-12-02): borrowed because the page is related to starting the browser-based sign-in from the AWS CLI, and the source page has no code.
+- Mechanical change: links that the Markdown twin wraps whole in a code span (a backtick before the opening bracket and after the closing parenthesis, so the link is not rendered) are written as links whose text is code-formatted, as on the rendered page; the text is unchanged.
 
 ## Related
 

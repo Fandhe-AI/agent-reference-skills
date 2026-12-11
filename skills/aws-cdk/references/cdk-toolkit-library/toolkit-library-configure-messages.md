@@ -6,7 +6,7 @@ source: https://docs.aws.amazon.com/cdk/v2/guide/toolkit-library-configure-messa
 
 ## Signature / Usage
 
-The AWS CDK Toolkit Library provides the ` [IIoHost](https://docs.aws.amazon.com/cdk/api/toolkit-lib/Package/toolkit-lib/Interface/IIoHost/) ` interface to customize how messages and interactions are handled during CDK operations, enabling you to control the display of deployment progress, error messages, and user prompts to better integrate with your application’s user experience.
+The AWS CDK Toolkit Library provides the [`IIoHost`](https://docs.aws.amazon.com/cdk/api/toolkit-lib/Package/toolkit-lib/Interface/IIoHost/) interface to customize how messages and interactions are handled during CDK operations, enabling you to control the display of deployment progress, error messages, and user prompts to better integrate with your application’s user experience.
 
 Before performing operations like deployment or synthesis, you need to understand how the CDK Toolkit communicates with users. The `IIoHost` interface serves as the communication channel between the CDK Toolkit and your application, handling both outgoing messages and incoming user responses.
 
@@ -317,6 +317,7 @@ const toolkit = new Toolkit({
 <!-- markdownlint-disable MD037 -->
 - Corrected from the official docs: the source says "in the * AWS CDK Toolkit Library API Reference*"; the spaces just inside the emphasis markers were removed (MD037).
 <!-- markdownlint-enable MD037 -->
+- Mechanical change: links that the Markdown twin wraps whole in a code span (a backtick before the opening bracket and after the closing parenthesis, so the link is not rendered) are written as links whose text is code-formatted, as on the rendered page; the text is unchanged.
 
 ## Related
 

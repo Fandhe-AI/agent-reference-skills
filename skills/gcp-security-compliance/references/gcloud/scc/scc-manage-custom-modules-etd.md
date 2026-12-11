@@ -87,6 +87,8 @@ NOTES
 
 ### gcloud scc manage custom-modules etd delete
 
+Adapted (not in the official docs): in this help text, the `delete` example names the existing resources with placeholders (`MODULE_ID_OR_NAME_ID`), also in its description; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud scc manage custom-modules etd delete - delete an Event Threat
@@ -105,32 +107,31 @@ DESCRIPTION
     will done for the request (module will not be deleted).
 
 EXAMPLES
-    To delete an Event Threat Detection custom module with ID 123456 for
+    To delete an Event Threat Detection custom module with ID MODULE_ID_OR_NAME_ID for
     organization 123, run:
 
-        $ gcloud scc manage custom-modules etd delete 123456 \
+        $ gcloud scc manage custom-modules etd delete MODULE_ID_OR_NAME_ID \
             --organization=123
 
-    To delete a Event Threat Detection custom module with ID 123456 for folder
+    To delete a Event Threat Detection custom module with ID MODULE_ID_OR_NAME_ID for folder
     456, run:
 
-        $ gcloud scc manage custom-modules etd delete 123456 --folder=456
+        $ gcloud scc manage custom-modules etd delete MODULE_ID_OR_NAME_ID --folder=456
 
-    To delete a Event Threat Detection custom module with ID 123456 for project
+    To delete a Event Threat Detection custom module with ID MODULE_ID_OR_NAME_ID for project
     789, run:
 
-        $ gcloud scc manage custom-modules etd delete 123456 --project=789
+        $ gcloud scc manage custom-modules etd delete MODULE_ID_OR_NAME_ID --project=789
 
     You can also specify the parent more generally:
 
-        $ gcloud scc manage custom-modules etd delete 123456 \
+        $ gcloud scc manage custom-modules etd delete MODULE_ID_OR_NAME_ID \
             --parent=organizations/123
 
     Or just specify the fully qualified module name:
 
         $ gcloud scc manage custom-modules etd delete \
-            organizations/123/locations/global/\
-        eventThreatDetectionCustomModules/123456
+            organizations/123/locations/global/eventThreatDetectionCustomModules/123456
 
 POSITIONAL ARGUMENTS
      MODULE_ID_OR_NAME
@@ -174,13 +175,9 @@ NOTES
         $ gcloud alpha scc manage custom-modules etd delete
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
-
-```bash
-gcloud scc manage custom-modules etd delete organizations/123/locations/global/eventThreatDetectionCustomModules/123456
-```
-
 ### gcloud scc manage custom-modules etd describe
+
+Adapted (not in the official docs): in this help text, the `describe` example names the existing resources with placeholders (`MODULE_ID_OR_NAME_ID`); example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -202,32 +199,31 @@ DESCRIPTION
     state.
 
 EXAMPLES
-    To get the details of a Event Threat Detection custom module with ID 123456
+    To get the details of a Event Threat Detection custom module with ID MODULE_ID_OR_NAME_ID
     for organization 123, run:
 
-        $ gcloud scc manage custom-modules etd describe 123456 \
+        $ gcloud scc manage custom-modules etd describe MODULE_ID_OR_NAME_ID \
             --organization=123
 
-    To get the details of a Event Threat Detection custom module with ID 123456
+    To get the details of a Event Threat Detection custom module with ID MODULE_ID_OR_NAME_ID
     for folder 456, run:
 
-        $ gcloud scc manage custom-modules etd describe 123456 --folder=456
+        $ gcloud scc manage custom-modules etd describe MODULE_ID_OR_NAME_ID --folder=456
 
-    To get the details of a Event Threat Detection custom module with ID 123456
+    To get the details of a Event Threat Detection custom module with ID MODULE_ID_OR_NAME_ID
     for project 789, run:
 
-        $ gcloud scc manage custom-modules etd describe 123456 --project=789
+        $ gcloud scc manage custom-modules etd describe MODULE_ID_OR_NAME_ID --project=789
 
     You can also specify the parent more generally:
 
-        $ gcloud scc manage custom-modules etd describe 123456 \
+        $ gcloud scc manage custom-modules etd describe MODULE_ID_OR_NAME_ID \
             --parent=organizations/123
 
     Or just specify the fully qualified module name:
 
         $ gcloud scc manage custom-modules etd describe \
-            organizations/123/locations/global/\
-        eventThreatDetectionCustomModules/123456
+            organizations/123/locations/global/eventThreatDetectionCustomModules/123456
 
 POSITIONAL ARGUMENTS
      MODULE_ID_OR_NAME
@@ -267,13 +263,9 @@ NOTES
         $ gcloud alpha scc manage custom-modules etd describe
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
-
-```bash
-gcloud scc manage custom-modules etd describe organizations/123/locations/global/eventThreatDetectionCustomModules/123456
-```
-
 ### gcloud scc manage custom-modules etd describe-effective
+
+Adapted (not in the official docs): in this help text, the `describe-effective` example names the existing resources with placeholders (`MODULE_ID_OR_NAME_ID`); example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -291,33 +283,32 @@ DESCRIPTION
 
 EXAMPLES
     To get the effective details of a Event Threat Detection custom module with
-    ID 123456 for organization 123, run:
+    ID MODULE_ID_OR_NAME_ID for organization 123, run:
 
-        $ gcloud scc manage custom-modules etd describe-effective 123456 \
+        $ gcloud scc manage custom-modules etd describe-effective MODULE_ID_OR_NAME_ID \
             --organization=123
 
     To get the effective details of a Event Threat Detection custom module with
-    ID 123456 for folder 456, run:
+    ID MODULE_ID_OR_NAME_ID for folder 456, run:
 
-        $ gcloud scc manage custom-modules etd describe-effective 123456 \
+        $ gcloud scc manage custom-modules etd describe-effective MODULE_ID_OR_NAME_ID \
             --folder=456
 
     To get the effective details of a Event Threat Detection custom module with
-    ID 123456 for project 789, run:
+    ID MODULE_ID_OR_NAME_ID for project 789, run:
 
-        $ gcloud scc manage custom-modules etd describe-effective 123456 \
+        $ gcloud scc manage custom-modules etd describe-effective MODULE_ID_OR_NAME_ID \
             --project=789
 
     You can also specify the parent more generally:
 
-        $ gcloud scc manage custom-modules etd describe-effective 123456 \
+        $ gcloud scc manage custom-modules etd describe-effective MODULE_ID_OR_NAME_ID \
             --parent=organizations/123
 
     Or just specify the fully qualified module name:
 
         $ gcloud scc manage custom-modules etd describe-effective \
-            organizations/123/locations/global/\
-        effectiveEventThreatDetectionCustomModules/123456
+            organizations/123/locations/global/effectiveEventThreatDetectionCustomModules/123456
 
 POSITIONAL ARGUMENTS
      MODULE_ID_OR_NAME
@@ -355,12 +346,6 @@ NOTES
     This variant is also available:
 
         $ gcloud alpha scc manage custom-modules etd describe-effective
-```
-
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
-
-```bash
-gcloud scc manage custom-modules etd describe-effective organizations/123/locations/global/effectiveEventThreatDetectionCustomModules/123456
 ```
 
 ### gcloud scc manage custom-modules etd list
@@ -498,8 +483,7 @@ EXAMPLES
     To list resident and descendant Event Threat Detection custom modules for
     project 789, run:
 
-        $ gcloud scc manage custom-modules etd list-descendant \
-            --project=projects/789
+        $ gcloud scc manage custom-modules etd list-descendant --project=projects/789
 
 REQUIRED FLAGS
      Exactly one of these must be specified:
@@ -594,8 +578,7 @@ EXAMPLES
     To list resident and inherited effective Event Threat Detection custom
     modules with effective enablement states for project 789, run:
 
-        $ gcloud scc manage custom-modules etd list-effective \
-            --project=projects/789
+        $ gcloud scc manage custom-modules etd list-effective --project=projects/789
 
 REQUIRED FLAGS
      Exactly one of these must be specified:
@@ -655,6 +638,8 @@ NOTES
 
 ### gcloud scc manage custom-modules etd update
 
+Adapted (not in the official docs): in this help text, the `update` example names the existing resources with placeholders (`MODULE_ID_OR_NAME_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud scc manage custom-modules etd update - update an Event Threat
@@ -668,10 +653,10 @@ SYNOPSIS
           | --project=PROJECT_ID_OR_NUMBER] [GCLOUD_WIDE_FLAG ...]
 
 EXAMPLES
-    To update an Event Threat Detection custom module with ID 123456 for
+    To update an Event Threat Detection custom module with ID MODULE_ID_OR_NAME_ID for
     organization 123, run:
 
-        $ gcloud scc manage custom-modules etd update 123456 \
+        $ gcloud scc manage custom-modules etd update MODULE_ID_OR_NAME_ID \
           --organization=organizations/123 --enablement-state="ENABLED" \
           --custom-config-file=custom_config.json
 
@@ -930,12 +915,82 @@ SYNOPSIS
           | --project=PROJECT_ID_OR_NUMBER) [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud scc manage custom-modules etd create` | `--custom-config-file=CUSTOM_CONFIG` | REQUIRED FLAGS | Path to a JSON custom configuration file of the ETD custom module. |
+| `gcloud scc manage custom-modules etd create` | `--display-name=DISPLAY-NAME` | REQUIRED FLAGS | The display name of the custom module. |
+| `gcloud scc manage custom-modules etd create` | `--enablement-state=ENABLEMENT_STATE` | REQUIRED FLAGS | Sets the enablement state of the Event Threat Detection custom module. |
+| `gcloud scc manage custom-modules etd create` | `--module-type=MODULE_TYPE` | REQUIRED FLAGS | Type of the custom module. |
+| `gcloud scc manage custom-modules etd create` | `--folder=FOLDER_ID` | REQUIRED FLAGS | Folder associated with the custom module. |
+| `gcloud scc manage custom-modules etd create` | `--organization=ORGANIZATION_ID` | REQUIRED FLAGS | Organization associated with the custom module. |
+| `gcloud scc manage custom-modules etd create` | `--parent=PARENT` | REQUIRED FLAGS | Parent associated with the custom module. |
+| `gcloud scc manage custom-modules etd create` | `--project=PROJECT_ID_OR_NUMBER` | REQUIRED FLAGS | Project associated with the custom module. |
+| `gcloud scc manage custom-modules etd create` | `--validate-only` | OPTIONAL FLAGS | If present, the request is validated (including IAM checks) but no action is taken. |
+| `gcloud scc manage custom-modules etd delete` | `MODULE_ID_OR_NAME` | POSITIONAL ARGUMENTS | The custom module ID or name. |
+| `gcloud scc manage custom-modules etd delete` | `--validate-only` | FLAGS | If present, the request is validated (including IAM checks) but no action is taken. |
+| `gcloud scc manage custom-modules etd delete` | `--folder=FOLDER_ID` | FLAGS | Folder associated with the custom module. |
+| `gcloud scc manage custom-modules etd delete` | `--organization=ORGANIZATION_ID` | FLAGS | Organization associated with the custom module. |
+| `gcloud scc manage custom-modules etd delete` | `--parent=PARENT` | FLAGS | Parent associated with the custom module. |
+| `gcloud scc manage custom-modules etd delete` | `--project=PROJECT_ID_OR_NUMBER` | FLAGS | Project associated with the custom module. |
+| `gcloud scc manage custom-modules etd describe` | `MODULE_ID_OR_NAME` | POSITIONAL ARGUMENTS | The custom module ID or name. |
+| `gcloud scc manage custom-modules etd describe` | `--folder=FOLDER_ID` | FLAGS | Folder associated with the custom module. |
+| `gcloud scc manage custom-modules etd describe` | `--organization=ORGANIZATION_ID` | FLAGS | Organization associated with the custom module. |
+| `gcloud scc manage custom-modules etd describe` | `--parent=PARENT` | FLAGS | Parent associated with the custom module. |
+| `gcloud scc manage custom-modules etd describe` | `--project=PROJECT_ID_OR_NUMBER` | FLAGS | Project associated with the custom module. |
+| `gcloud scc manage custom-modules etd describe-effective` | `MODULE_ID_OR_NAME` | POSITIONAL ARGUMENTS | The custom module ID or name. |
+| `gcloud scc manage custom-modules etd describe-effective` | `--folder=FOLDER_ID` | FLAGS | Folder associated with the custom module. |
+| `gcloud scc manage custom-modules etd describe-effective` | `--organization=ORGANIZATION_ID` | FLAGS | Organization associated with the custom module. |
+| `gcloud scc manage custom-modules etd describe-effective` | `--parent=PARENT` | FLAGS | Parent associated with the custom module. |
+| `gcloud scc manage custom-modules etd describe-effective` | `--project=PROJECT_ID_OR_NUMBER` | FLAGS | Project associated with the custom module. |
+| `gcloud scc manage custom-modules etd list` | `--folder=FOLDER_ID` | REQUIRED FLAGS | Folder associated with the custom module. |
+| `gcloud scc manage custom-modules etd list` | `--organization=ORGANIZATION_ID` | REQUIRED FLAGS | Organization associated with the custom module. |
+| `gcloud scc manage custom-modules etd list` | `--parent=PARENT` | REQUIRED FLAGS | Parent associated with the custom module. |
+| `gcloud scc manage custom-modules etd list` | `--project=PROJECT_ID_OR_NUMBER` | REQUIRED FLAGS | Project associated with the custom module. |
+| `gcloud scc manage custom-modules etd list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud scc manage custom-modules etd list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud scc manage custom-modules etd list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud scc manage custom-modules etd list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud scc manage custom-modules etd list-descendant` | `--folder=FOLDER_ID` | REQUIRED FLAGS | Folder associated with the custom module. |
+| `gcloud scc manage custom-modules etd list-descendant` | `--organization=ORGANIZATION_ID` | REQUIRED FLAGS | Organization associated with the custom module. |
+| `gcloud scc manage custom-modules etd list-descendant` | `--parent=PARENT` | REQUIRED FLAGS | Parent associated with the custom module. |
+| `gcloud scc manage custom-modules etd list-descendant` | `--project=PROJECT_ID_OR_NUMBER` | REQUIRED FLAGS | Project associated with the custom module. |
+| `gcloud scc manage custom-modules etd list-descendant` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud scc manage custom-modules etd list-descendant` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud scc manage custom-modules etd list-descendant` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud scc manage custom-modules etd list-descendant` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud scc manage custom-modules etd list-effective` | `--folder=FOLDER_ID` | REQUIRED FLAGS | Folder associated with the custom module. |
+| `gcloud scc manage custom-modules etd list-effective` | `--organization=ORGANIZATION_ID` | REQUIRED FLAGS | Organization associated with the custom module. |
+| `gcloud scc manage custom-modules etd list-effective` | `--parent=PARENT` | REQUIRED FLAGS | Parent associated with the custom module. |
+| `gcloud scc manage custom-modules etd list-effective` | `--project=PROJECT_ID_OR_NUMBER` | REQUIRED FLAGS | Project associated with the custom module. |
+| `gcloud scc manage custom-modules etd list-effective` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud scc manage custom-modules etd list-effective` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud scc manage custom-modules etd list-effective` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud scc manage custom-modules etd list-effective` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud scc manage custom-modules etd update` | `MODULE_ID_OR_NAME` | POSITIONAL ARGUMENTS | The custom module ID or name. |
+| `gcloud scc manage custom-modules etd update` | `--custom-config-file=PATH_TO_FILE` | REQUIRED FLAGS | Path to a JSON file that contains the custom config to set for the module. |
+| `gcloud scc manage custom-modules etd update` | `--enablement-state=ENABLEMENT_STATE` | REQUIRED FLAGS | Sets the enablement state of the Event Threat Detection custom module. |
+| `gcloud scc manage custom-modules etd update` | `--validate-only` | OPTIONAL FLAGS | If present, the request is validated (including IAM checks) but no action is taken. |
+| `gcloud scc manage custom-modules etd update` | `--folder=FOLDER_ID` | OPTIONAL FLAGS | Folder associated with the custom module. |
+| `gcloud scc manage custom-modules etd update` | `--organization=ORGANIZATION_ID` | OPTIONAL FLAGS | Organization associated with the custom module. |
+| `gcloud scc manage custom-modules etd update` | `--parent=PARENT` | OPTIONAL FLAGS | Parent associated with the custom module. |
+| `gcloud scc manage custom-modules etd update` | `--project=PROJECT_ID_OR_NUMBER` | OPTIONAL FLAGS | Project associated with the custom module. |
+| `gcloud scc manage custom-modules etd validate` | `--custom-config-file=CUSTOM_CONFIG` | REQUIRED FLAGS | Path to a JSON custom configuration file of the ETD custom module. |
+| `gcloud scc manage custom-modules etd validate` | `--module-type=MODULE_TYPE` | REQUIRED FLAGS | Type of the custom module. |
+| `gcloud scc manage custom-modules etd validate` | `--folder=FOLDER_ID` | REQUIRED FLAGS | Folder associated with the custom module. |
+| `gcloud scc manage custom-modules etd validate` | `--organization=ORGANIZATION_ID` | REQUIRED FLAGS | Organization associated with the custom module. |
+| `gcloud scc manage custom-modules etd validate` | `--parent=PARENT` | REQUIRED FLAGS | Parent associated with the custom module. |
+| `gcloud scc manage custom-modules etd validate` | `--project=PROJECT_ID_OR_NUMBER` | REQUIRED FLAGS | Project associated with the custom module. |
+
 ## Notes
 
-- Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Corrected from the official docs (the help text above is verbatim): the `describe` description says to use "gcloud scc manage custom-modules etd get-effective" to retrieve a custom module with its effective enablement state, but this group has no `get-effective` command; the command on this page that does this is `gcloud scc manage custom-modules etd describe-effective` (`get-effective` is a command of the separate `gcloud scc custom-modules sha` and `gcloud alpha scc custom-modules etd` groups).
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here keep the parent flag the help gives (`--organization`, `--folder`, `--parent` or `--project`; exactly one is allowed). Replace the parent and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group, with the same parent, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) are written as placeholders (`MODULE_ID_OR_NAME_ID`), also in their descriptions.
+- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
+- Corrected from the official docs (the help text above differs only where marked Adapted): the `describe` description says to use "gcloud scc manage custom-modules etd get-effective" to retrieve a custom module with its effective enablement state, but this group has no `get-effective` command; the command on this page that does this is `gcloud scc manage custom-modules etd describe-effective` (`get-effective` is a command of the separate `gcloud scc custom-modules sha` and `gcloud alpha scc custom-modules etd` groups).
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them).
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/scc/manage/custom-modules/etd (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

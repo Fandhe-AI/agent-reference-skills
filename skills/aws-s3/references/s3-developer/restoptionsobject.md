@@ -20,12 +20,14 @@ If `cors` is not enabled on the bucket, then Amazon S3 returns a `403 Forbidden`
 
 #### Syntax
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```http
-1. OPTIONS /{{ObjectName}} HTTP/1.1
-2. Host: {{BucketName}}.s3.amazonaws.com 
-3. Origin: {{Origin}}
-4. Access-Control-Request-Method: {{HTTPMethod}}
-5. Access-Control-Request-Headers: {{RequestHeader}}
+OPTIONS /{{ObjectName}} HTTP/1.1
+Host: {{BucketName}}.s3.amazonaws.com 
+Origin: {{Origin}}
+Access-Control-Request-Method: {{HTTPMethod}}
+Access-Control-Request-Headers: {{RequestHeader}}
 ```
 
 #### Request Parameters
@@ -68,26 +70,30 @@ This implementation of the operation does not return response elements.
 
 ##### Sample Request
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```http
-1. OPTIONS /exampleobject HTTP/1.1
-2. Host: examplebucket.s3.amazonaws.com 
-3. Origin: http://www.example.com
-4. Access-Control-Request-Method: PUT
+OPTIONS /exampleobject HTTP/1.1
+Host: examplebucket.s3.amazonaws.com 
+Origin: http://www.example.com
+Access-Control-Request-Method: PUT
 ```
 
 ##### Sample Response
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```http
- 1. HTTP/1.1 200 OK
- 2. x-amz-id-2: 6SvaESv3VULYPLik5LLl7lSPPtSnBvDdGmnklX1HfUl7uS2m1DF6td6KWKNjYMXZ
- 3. x-amz-request-id: BDC4B83DF5096BBE
- 4. Date: Wed, 21 Aug 2012 23:09:55 GMT
- 5. Etag: "1f1a1af1f1111111111111c11aed1da1"
- 6. Access-Control-Allow-Origin: http://www.example.com
- 7. Access-Control-Allow-Methods: PUT
- 8. Access-Control-Expose-Headers: x-amz-request-id
- 9. Content-Length: 0
-10. Server: AmazonS3
+HTTP/1.1 200 OK
+x-amz-id-2: 6SvaESv3VULYPLik5LLl7lSPPtSnBvDdGmnklX1HfUl7uS2m1DF6td6KWKNjYMXZ
+x-amz-request-id: BDC4B83DF5096BBE
+Date: Wed, 21 Aug 2012 23:09:55 GMT
+Etag: "1f1a1af1f1111111111111c11aed1da1"
+Access-Control-Allow-Origin: http://www.example.com
+Access-Control-Allow-Methods: PUT
+Access-Control-Expose-Headers: x-amz-request-id
+Content-Length: 0
+Server: AmazonS3
 ```
 
 ### Related Resources
@@ -98,6 +104,7 @@ This implementation of the operation does not return response elements.
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/developerguide/RESTOPTIONSobject.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/developerguide/RESTOPTIONSobject.md; retrieved 2026-12-02; guide Document history latest entry 2026-06-15)
+- Adapted (not in the official docs): the Markdown twin of the source puts display line numbers (`1.`, `2.`, ...) at the start of every line of 3 code blocks; they are removed so the code can be copied as it is (the rendered page shows the same code without them). The code is otherwise unchanged unless another Adapted line says so.
 
 ## Related
 

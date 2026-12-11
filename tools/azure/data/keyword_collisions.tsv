@@ -1,0 +1,36 @@
+keyword	n_skills	skills
+Azure	3	gcp-services-index mssql windows-packaging-publish
+Functions	6	cloudflare-pages gcp-run gcp-services-index react supabase vercel
+Storage	5	gcp-bigquery gcp-storage supabase vercel windows-data-storage
+Queue	1	bullmq
+Table	3	mssql shadcn-ui tanstack-table
+Blob	1	vercel
+Key Vault	0	
+AKS	0	
+Kubernetes	2	anthropic-managed-agents gcp-apigee-ops
+Cosmos	0	
+Service Bus	0	
+Event Grid	0	
+Event Hubs	0	
+Entra	0	
+Managed Identity	0	
+managed identity	0	
+Bicep	0	
+ARM	0	
+Foundry	4	anthropic-api-core anthropic-claude-code-deploy gcp-hybrid-migration windows-ai
+OpenAI	11	anthropic-models-sdks cloudflare-ai google-gemini-api openai-agents openai-api-core openai-apps-sdk openai-codex openai-evals-tuning openai-images-video openai-platform-ops openai-realtime-audio
+Container Apps	0	
+App Service	0	
+Static Web Apps	0	
+Redis	4	bullmq cloudflare-storage gcp-databases-nosql upstash
+SQL	7	cloudflare-stateful drizzle gcp-data-pipelines gcp-databases-nosql gcp-databases-relational mssql supabase
+PostgreSQL	4	bullmq fandhe-db gcp-databases-relational supabase
+Monitor	1	nvidia-sync
+Application Insights	0	
+Front Door	0	
+API Management	0	
+Terraform	4	gcp-apigee-ops gcp-iac gcp-sap openai-platform-ops
+Logic Apps	0	
+Identity	6	anthropic-admin-platform gcp-agent-platform gcp-gke gcp-security stripe windows-packaging-publish
+MCP	23	anthropic-agent-sdk anthropic-api-tools-mcp anthropic-claude-code-extend anthropic-managed-agents better-auth blender cloudflare-agents figma gcp-api-management gcp-apigee gcp-foundation gcp-gemini-enterprise-cx inngest mcp-spec openai-agents openai-apps-sdk openai-codex openai-realtime-audio opencode-usage playwright storybook supabase windows-ai
+Agent	20	anthropic-agent-sdk anthropic-api-tools-mcp anthropic-claude-code-deploy anthropic-claude-code-extend anthropic-managed-agents cloudflare-agents gcp-agent-platform gcp-agent-platform-ml gcp-agent-search gcp-ai-apis gcp-dialogflow gcp-gemini-enterprise-cx gcp-observability gcp-sap gcp-sap-apps gcp-services-index hermes-agent inngest openai-agents openai-apps-sdk

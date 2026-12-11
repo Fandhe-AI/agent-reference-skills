@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud netapp volumes replications create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud netapp volumes replications create - create a Cloud NetApp Volume
@@ -35,8 +37,8 @@ EXAMPLES
         $ gcloud netapp volumes replications create NAME \
           --location=us-central1 --volume=vol1 \
           --replication-schedule=EVERY_10_MINUTES \
-          --destination-volume-parameters=storage_pool=sp1,\
-        volume_id=vol2,share_name=share2
+          --destination-volume-parameters=storage_pool=sp1,volume_id=vol2,share_name=share2 \
+          --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Replication resource - The Replication to create. The arguments in this
@@ -173,17 +175,9 @@ NOTES
         $ gcloud beta netapp volumes replications create
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
-
-```bash
-gcloud netapp volumes replications create NAME \
-    --location=us-central1 \
-    --volume=vol1 \
-    --replication-schedule=EVERY_10_MINUTES \
-    --destination-volume-parameters=storage_pool=sp1,volume_id=vol2,share_name=share2
-```
-
 ### gcloud netapp volumes replications delete
+
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -203,13 +197,15 @@ EXAMPLES
     arguments:
 
         $ gcloud netapp volumes replications delete NAME \
-          --location=us-central1 --volume=vol1
+          --location=us-central1 --volume=vol1 \
+          --project=PROJECT_ID
 
     To delete a Replication named NAME asynchronously, run the following
     command:
 
         $ gcloud netapp volumes replications delete NAME \
-          --location=us-central1 --volume=vol1 --async
+          --location=us-central1 --volume=vol1 --async \
+          --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Replication resource - The Replication to delete. The arguments in this
@@ -294,6 +290,8 @@ NOTES
 
 ### gcloud netapp volumes replications describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder, for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud netapp volumes replications describe - describe a Cloud NetApp
@@ -312,7 +310,8 @@ EXAMPLES
     location and volume:
 
         $ gcloud netapp volumes replications describe NAME \
-          --location=us-central1 --volume=vol1
+          --location=us-central1 --volume=vol1 \
+          --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Replication resource - The Replication to describe. The arguments in this
@@ -393,6 +392,8 @@ NOTES
 
 ### gcloud netapp volumes replications establish-peering
 
+Adapted (not in the official docs): in this help text, the `establish-peering` example names the target project with the `PROJECT_ID` placeholder, and adds `--location=LOCATION`, which the SYNOPSIS requires; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud netapp volumes replications establish-peering - establish peering
@@ -417,7 +418,9 @@ EXAMPLES
           --volume=volume1 --peer-cluster-name=peer-cluster-name1 \
           --peer-svm-name=peer-svm-name1 \
           --peer-volume-name=peer-volume-name1 \
-          --peer-ip-addresses=1.1.1.1,2.2.2.2
+          --peer-ip-addresses=1.1.1.1,2.2.2.2 \
+          --project=PROJECT_ID \
+          --location=LOCATION
 
 POSITIONAL ARGUMENTS
      Replication resource - The Hybrid replication to establish peering for.
@@ -631,6 +634,8 @@ NOTES
 
 ### gcloud netapp volumes replications resume
 
+Adapted (not in the official docs): in this help text, the `resume` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud netapp volumes replications resume - resume a Cloud NetApp Volume
@@ -649,13 +654,15 @@ EXAMPLES
     arguments:
 
         $ gcloud netapp volumes replications resume NAME \
-          --location=us-central1 --volume=vol1
+          --location=us-central1 --volume=vol1 \
+          --project=PROJECT_ID
 
     To resume a Replication named NAME asynchronously, run the following
     command:
 
         $ gcloud netapp volumes replications resume NAME \
-          --location=us-central1 --volume=vol1 --async
+          --location=us-central1 --volume=vol1 --async \
+          --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Replication resource - The Replication to create. The arguments in this
@@ -740,6 +747,8 @@ NOTES
 
 ### gcloud netapp volumes replications reverse
 
+Adapted (not in the official docs): in this help text, the `reverse` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud netapp volumes replications reverse - reverse a Cloud NetApp Volume
@@ -758,13 +767,15 @@ EXAMPLES
     arguments:
 
         $ gcloud netapp volumes replications reverse NAME \
-          --location=us-central1 --volume=vol1
+          --location=us-central1 --volume=vol1 \
+          --project=PROJECT_ID
 
     To reverse a Replication named NAME asynchronously, run the following
     command:
 
         $ gcloud netapp volumes replications reverse NAME \
-          --location=us-central1 --volume=vol1 --async
+          --location=us-central1 --volume=vol1 --async \
+          --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Replication resource - The Replication to reverse direction. The arguments
@@ -849,6 +860,8 @@ NOTES
 
 ### gcloud netapp volumes replications stop
 
+Adapted (not in the official docs): in this help text, the `stop` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud netapp volumes replications stop - stop a Cloud NetApp Volume
@@ -866,12 +879,14 @@ EXAMPLES
     arguments:
 
         $ gcloud netapp volumes replications stop NAME \
-          --location=us-central1 --volume=vol1
+          --location=us-central1 --volume=vol1 \
+          --project=PROJECT_ID
 
     To stop a Replication named NAME asynchronously, run the following command:
 
         $ gcloud netapp volumes replications stop NAME \
-          --location=us-central1 --volume=vol1 --async
+          --location=us-central1 --volume=vol1 --async \
+          --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Replication resource - The Replication to create. The arguments in this
@@ -963,6 +978,8 @@ NOTES
 
 ### gcloud netapp volumes replications sync
 
+Adapted (not in the official docs): in this help text, the `sync` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud netapp volumes replications sync - sync a Cloud NetApp Volume
@@ -980,12 +997,14 @@ EXAMPLES
     arguments:
 
         $ gcloud netapp volumes replications sync NAME \
-          --location=us-central1 --volume=vol1
+          --location=us-central1 --volume=vol1 \
+          --project=PROJECT_ID
 
     To sync a Replication named NAME asynchronously, run the following command:
 
         $ gcloud netapp volumes replications sync NAME \
-          --location=us-central1 --volume=vol1 --async
+          --location=us-central1 --volume=vol1 --async \
+          --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Replication resource - The Replication to sync. The arguments in this
@@ -1070,7 +1089,7 @@ NOTES
 
 ### gcloud netapp volumes replications update
 
-Adapted (not in the official docs): in this help text, the `--clear-labels` examples in the flag descriptions add the arguments that the SYNOPSIS requires and the parent resource flag that a short resource ID needs (`REPLICATION --location=LOCATION --volume=VOLUME`); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `--clear-labels` examples in the flag descriptions add the arguments that the SYNOPSIS requires and the target project and the parent resource flag that a short resource ID needs (`REPLICATION_ID --location=LOCATION --volume=VOLUME --project=PROJECT_ID`); the `update` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -1095,7 +1114,8 @@ EXAMPLES
         $ gcloud netapp volumes replications update NAME \
           --location=us-central1 --volume=vol1 \
           --replication-schedule=EVERY_5_MINUTES \
-          --description="new description" --cluster-location= us-central1
+          --description="new description" --cluster-location= us-central1 \
+          --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Replication resource - The Replication to update. The arguments in this
@@ -1188,11 +1208,11 @@ FLAGS
 
           For example, to remove all labels:
 
-              $ gcloud netapp volumes replications update REPLICATION --location=LOCATION --volume=VOLUME --clear-labels
+              $ gcloud netapp volumes replications update REPLICATION_ID --location=LOCATION --volume=VOLUME --project=PROJECT_ID --clear-labels
 
           To remove all existing labels and create two new labels, foo and baz:
 
-              $ gcloud netapp volumes replications update REPLICATION --location=LOCATION --volume=VOLUME --clear-labels \
+              $ gcloud netapp volumes replications update REPLICATION_ID --location=LOCATION --volume=VOLUME --project=PROJECT_ID --clear-labels \
                 --update-labels foo=bar,baz=qux
 
        --remove-labels=[KEY,...]
@@ -1224,7 +1244,8 @@ gcloud netapp volumes replications update NAME \
     --volume=vol1 \
     --replication-schedule=EVERY_5_MINUTES \
     --description="new description" \
-    --cluster-location=us-central1
+    --cluster-location=us-central1 \
+    --project=PROJECT_ID
 ```
 
 ### gcloud beta netapp volumes replications create
@@ -1511,12 +1532,79 @@ SYNOPSIS
         [--clear-labels | --remove-labels=[KEY,...]] [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud netapp volumes replications create` | `REPLICATION` | POSITIONAL ARGUMENTS | ID of the replication or fully qualified identifier for the replication. |
+| `gcloud netapp volumes replications create` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location of the replication. |
+| `gcloud netapp volumes replications create` | `--destination-volume-parameters=[description=DESCRIPTION],[share_name=SHARE_NAME],[storage_pool=STORAGE_POOL],[tiering_policy=TIERING_POLICY],[volume_id=VOLUME_ID]` | REQUIRED FLAGS | Required, sets destination\_volume\_parameters value. |
+| `gcloud netapp volumes replications create` | `--replication-schedule=REPLICATION_SCHEDULE` | REQUIRED FLAGS | The schedule for the Replication. |
+| `gcloud netapp volumes replications create` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud netapp volumes replications create` | `--cluster-location=CLUSTER_LOCATION` | OPTIONAL FLAGS | Location of the user cluster. |
+| `gcloud netapp volumes replications create` | `--description=DESCRIPTION` | OPTIONAL FLAGS | A description of the Cloud NetApp Replication |
+| `gcloud netapp volumes replications create` | `--labels=[KEY=VALUE,...]` | OPTIONAL FLAGS | List of label KEY=VALUE pairs to add. |
+| `gcloud netapp volumes replications create` | `--volume=VOLUME` | OPTIONAL FLAGS | ID of the volume or fully qualified identifier for the volume. |
+| `gcloud netapp volumes replications delete` | `REPLICATION` | POSITIONAL ARGUMENTS | ID of the replication or fully qualified identifier for the replication. |
+| `gcloud netapp volumes replications delete` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location of the replication. |
+| `gcloud netapp volumes replications delete` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud netapp volumes replications delete` | `--volume=VOLUME` | FLAGS | ID of the volume or fully qualified identifier for the volume. |
+| `gcloud netapp volumes replications describe` | `REPLICATION` | POSITIONAL ARGUMENTS | ID of the replication or fully qualified identifier for the replication. |
+| `gcloud netapp volumes replications describe` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location of the replication. |
+| `gcloud netapp volumes replications describe` | `--volume=VOLUME` | FLAGS | ID of the volume or fully qualified identifier for the volume. |
+| `gcloud netapp volumes replications establish-peering` | `REPLICATION` | POSITIONAL ARGUMENTS | ID of the replication or fully qualified identifier for the replication. |
+| `gcloud netapp volumes replications establish-peering` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location of the replication. |
+| `gcloud netapp volumes replications establish-peering` | `--peer-cluster-name=PEER_CLUSTER_NAME` | REQUIRED FLAGS | Name of the destination cluster to be peered with the source cluster. |
+| `gcloud netapp volumes replications establish-peering` | `--peer-svm-name=PEER_SVM_NAME` | REQUIRED FLAGS | Name of the local source vserver svm to be peered with the destination cluster. |
+| `gcloud netapp volumes replications establish-peering` | `--peer-volume-name=PEER_VOLUME_NAME` | REQUIRED FLAGS | Name of the source volume to be peered with the destination volume. |
+| `gcloud netapp volumes replications establish-peering` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud netapp volumes replications establish-peering` | `--peer-ip-addresses=PEER_IP_ADDRESS,[...]` | OPTIONAL FLAGS | List of ip addresses to be used for peering. |
+| `gcloud netapp volumes replications establish-peering` | `--volume=VOLUME` | OPTIONAL FLAGS | ID of the volume or fully qualified identifier for the volume. |
+| `gcloud netapp volumes replications list` | `--location=LOCATION` | FLAGS | ID of the location or fully qualified identifier for the location. |
+| `gcloud netapp volumes replications list` | `--volume=VOLUME` | FLAGS | ID of the volume or fully qualified identifier for the volume. |
+| `gcloud netapp volumes replications list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud netapp volumes replications list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud netapp volumes replications list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud netapp volumes replications list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud netapp volumes replications list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud netapp volumes replications resume` | `REPLICATION` | POSITIONAL ARGUMENTS | ID of the replication or fully qualified identifier for the replication. |
+| `gcloud netapp volumes replications resume` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location of the replication. |
+| `gcloud netapp volumes replications resume` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud netapp volumes replications resume` | `--volume=VOLUME` | FLAGS | ID of the volume or fully qualified identifier for the volume. |
+| `gcloud netapp volumes replications reverse` | `REPLICATION` | POSITIONAL ARGUMENTS | ID of the replication or fully qualified identifier for the replication. |
+| `gcloud netapp volumes replications reverse` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location of the replication. |
+| `gcloud netapp volumes replications reverse` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud netapp volumes replications reverse` | `--volume=VOLUME` | FLAGS | ID of the volume or fully qualified identifier for the volume. |
+| `gcloud netapp volumes replications stop` | `REPLICATION` | POSITIONAL ARGUMENTS | ID of the replication or fully qualified identifier for the replication. |
+| `gcloud netapp volumes replications stop` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location of the replication. |
+| `gcloud netapp volumes replications stop` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud netapp volumes replications stop` | `--force` | FLAGS | Indicates whether to stop replication forcefully while data transfer is in progress. |
+| `gcloud netapp volumes replications stop` | `--volume=VOLUME` | FLAGS | ID of the volume or fully qualified identifier for the volume. |
+| `gcloud netapp volumes replications sync` | `REPLICATION` | POSITIONAL ARGUMENTS | ID of the replication or fully qualified identifier for the replication. |
+| `gcloud netapp volumes replications sync` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location of the replication. |
+| `gcloud netapp volumes replications sync` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud netapp volumes replications sync` | `--volume=VOLUME` | FLAGS | ID of the volume or fully qualified identifier for the volume. |
+| `gcloud netapp volumes replications update` | `REPLICATION` | POSITIONAL ARGUMENTS | ID of the replication or fully qualified identifier for the replication. |
+| `gcloud netapp volumes replications update` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location of the replication. |
+| `gcloud netapp volumes replications update` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud netapp volumes replications update` | `--cluster-location=CLUSTER_LOCATION` | FLAGS | Location of the user cluster. |
+| `gcloud netapp volumes replications update` | `--description=DESCRIPTION` | FLAGS | A description of the Cloud NetApp Replication |
+| `gcloud netapp volumes replications update` | `--replication-schedule=REPLICATION_SCHEDULE` | FLAGS | The schedule for the Replication. |
+| `gcloud netapp volumes replications update` | `--update-labels=[KEY=VALUE,...]` | FLAGS | List of label KEY=VALUE pairs to update. |
+| `gcloud netapp volumes replications update` | `--volume=VOLUME` | FLAGS | ID of the volume or fully qualified identifier for the volume. |
+| `gcloud netapp volumes replications update` | `--clear-labels` | FLAGS | Remove all labels. |
+| `gcloud netapp volumes replications update` | `--remove-labels=[KEY,...]` | FLAGS | List of label keys to remove. |
+
 ## Notes
 
-- Corrected from the official docs (labels examples in flag descriptions): the `--clear-labels` examples in the flag descriptions of `gcloud netapp volumes replications update` (added: `REPLICATION --location=LOCATION --volume=VOLUME`) give only the command and the labels flags, without the resource and the arguments that the SYNOPSIS requires (they are the common labels help of gcloud); the examples here add them as the SYNOPSIS placeholders. Replace them with your values. For `gcloud netapp volumes replications update`, the examples also add `--volume=VOLUME`: the SYNOPSIS lists it as optional, but a short resource ID takes its parent from it (POSITIONAL ARGUMENTS).
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `establish-peering` / `resume` / `reverse` / `stop` / `sync` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Examples that omit the `--location` of the resource that the SYNOPSIS requires (gcloud 593.0.0 otherwise fails with "Error parsing [...]") add `--location=LOCATION`.
+- Corrected from the official docs (labels examples in flag descriptions): the `--clear-labels` examples in the flag descriptions of `gcloud netapp volumes replications update` (added: `REPLICATION_ID --location=LOCATION --volume=VOLUME --project=PROJECT_ID`) give only the command and the labels flags, without the resource and the arguments that the SYNOPSIS requires (they are the common labels help of gcloud); the examples here add them as the SYNOPSIS placeholders, plus `--project=PROJECT_ID` so that the command does not act on the `core/project` property. Replace them with your values. For `gcloud netapp volumes replications update`, the examples also add `--volume=VOLUME`: the SYNOPSIS lists it as optional, but a short resource ID takes its parent from it (POSITIONAL ARGUMENTS).
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
+- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Corrected from the official docs (runnable form only; the help text above is verbatim): the `update` example has a space after `--cluster-location=`, so the flag gets an empty value and `us-central1` becomes an extra argument (gcloud 593.0.0: "unrecognized arguments: us-central1"); the runnable form removes the space.
-- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the `update` example has a space after `--cluster-location=`, so the flag gets an empty value and `us-central1` becomes an extra argument (gcloud 593.0.0: "unrecognized arguments: us-central1"); the runnable form removes the space.
+- Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/netapp/volumes/replications (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)

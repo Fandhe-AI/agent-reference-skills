@@ -1,0 +1,26 @@
+merged_key	titles	into_key	reason
+/entra/identity/role-based-access-control/groups-concept	Users, groups, and roles	/entra/identity	merged: bread-only article under parent docset
+/entra/identity/saas-apps/tutorial-list	SaaS application tutorials	/entra/identity	merged: bread-only article under parent docset
+/azure/api-management/scripts	Azure PowerShell	/azure/api-management	merged: bread-only article under parent docset
+/azure/logic-apps/biztalk-server-migration-overview	Biztalk Services	/azure/logic-apps	merged: bread-only article under parent docset
+/azure/redis/faq	Cache	/azure/redis	merged: bread-only article under parent docset
+/azure/hdinsight/hadoop/apache-hadoop-introduction	Hadoop	/azure/hdinsight	merged: bread-only article under parent docset
+/azure/hdinsight/hbase/apache-hbase-overview	HBase	/azure/hdinsight	merged: bread-only article under parent docset
+/azure/hdinsight/interactive-query/apache-interactive-query-get-started	Interactive Query	/azure/hdinsight	merged: bread-only article under parent docset
+/azure/hdinsight/kafka/apache-kafka-introduction	Kafka	/azure/hdinsight	merged: bread-only article under parent docset
+/azure/hdinsight/domain-joined/hdinsight-security-overview	Enterprise Security	/azure/hdinsight	merged: bread-only article under parent docset
+/azure/hdinsight/hdinsight-overview	ML Services;Storm	/azure/hdinsight	merged: bread-only article under parent docset
+/azure/hdinsight/spark/apache-spark-overview	Spark	/azure/hdinsight	merged: bread-only article under parent docset
+/connectors/connector-reference/connector-reference-logicapps-connectors	Connectors	/connectors	merged: bread-only article under parent docset
+/azure/logic-apps/logic-apps-enterprise-integration-overview	B2B and EDI	/azure/logic-apps	merged: bread-only article under parent docset
+/azure/logic-apps/rules-engine/rules-engine-overview	Rules Engine	/azure/logic-apps	merged: bread-only article under parent docset
+/azure/machine-learning/algorithm-module-reference	Algorithm and Module Reference	/azure/machine-learning	merged: bread-only article under parent docset
+/azure/azure-monitor/fundamentals/overview	Operations Management Suite	/azure/azure-monitor	merged: bread-only article under parent docset
+/azure/security/journey	Journey	/azure/security	merged: bread-only article under parent docset
+/azure/azure-sql/virtual-machines/linux/sql-server-on-linux-vm-what-is-iaas-overview	Linux	/azure/azure-sql/virtual-machines	merged: bread-only article under parent docset
+/azure/storage/data-lake-storage-gen2	Data Lake Storage Gen2	/azure/storage	merged: bread-only article under parent docset
+/azure/virtual-machines/workloads	Workloads	/azure/virtual-machines	merged: bread-only article under parent docset
+/azure/sap/workloads/get-started	Azure VMs for SAP workloads	/azure/sap	merged: bread-only article under parent docset
+/azure/virtual-machines/workloads/hpc	High Performance Computing	/azure/virtual-machines	merged: bread-only article under parent docset
+/azure/cost-management-billing/automate	Cost Management	/azure/cost-management-billing	merged: bread-only article under parent docset
+/azure/app-testing/load-testing	Load Testing	/azure/app-testing	merged: bread-only article under parent docset

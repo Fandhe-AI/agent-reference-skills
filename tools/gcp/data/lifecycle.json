@@ -1,0 +1,766 @@
+[
+ {
+  "svc": "cloudiot",
+  "status": "shut-down",
+  "dates": "IoT Core discontinued August 16, 2023 (not accepting new customers); Eventarc table: deprecated August 16, 2022, shutdown August 16, 2023",
+  "successor": null,
+  "url": "https://cloud.google.com/terms/services/index-20230712",
+  "quote": "IoT Core will be discontinued on August 16, 2023 and is not accepting new customers.",
+  "notes": "Also https://docs.cloud.google.com/eventarc/docs/deprecations: \"Eventarc support for Cloud IoT events | August 16, 2022 | August 16, 2023 | Service shutdown complete\"; status page lists Google Cloud IoT (inactive). Product docs (cloud.google.com/iot/docs) no longer exist. Re-checked 2026-11-28: the archived Services Summary index-20230712 was re-fetched (HTML checked, the quote is unchanged); the Eventarc row is in https://docs.cloud.google.com/eventarc/docs/deprecations.md.txt; status.cloud.google.com/summary (HTML checked) still says \"Google Cloud IoT (inactive) Cloud IoT is now deprecated.\"; the current Services Summary (cloud.google.com/terms/services) no longer lists IoT Core; cloud.google.com/iot-core redirects to https://docs.cloud.google.com/architecture/connected-devices/iot-platform-product-architecture, and iot/docs returns 404.",
+  "retrieved": "2026-11-28"
+ },
+ {
+  "svc": "clouddebugger",
+  "status": "shut-down",
+  "dates": "deprecated May 16, 2022; shut down May 31, 2023",
+  "successor": "Snapshot Debugger (open source, archived Sept 7, 2023)",
+  "url": "https://docs.cloud.google.com/stackdriver/docs/deprecations/debugger-deprecation.md.txt",
+  "quote": "Cloud Debugger was deprecated on **May 16, 2022** and the service was shut down on **May 31, 2023**.",
+  "notes": ""
+ },
+ {
+  "svc": "containerregistry",
+  "status": "shut-down",
+  "dates": "deprecated May 15, 2023; shut down March 18, 2025 (GKE read of images stopped June 03, 2025)",
+  "successor": "Artifact Registry",
+  "url": "https://docs.cloud.google.com/artifact-registry/docs/transition/transition-from-gcr.md.txt",
+  "quote": "Container Registry is deprecated. Effective March 18, 2025, Container Registry is shut down and writing images to Container Registry is unavailable.",
+  "notes": "Deprecated date from https://docs.cloud.google.com/kubernetes-engine/docs/deprecations/container-registry.md.txt: \"Container Registry was deprecated on May 15, 2023\""
+ },
+ {
+  "svc": "remotebuildexecution",
+  "status": "unconfirmed",
+  "dates": null,
+  "successor": null,
+  "url": "https://docs.cloud.google.com/iam/docs/roles-permissions/remotebuildexecution",
+  "quote": "",
+  "notes": "No docs page for the product found (remote-build-execution/docs 404, not in sitemap, absent from current Services Summary); web search found no deprecation notice. IAM roles page still exists (Beta roles)."
+ },
+ {
+  "svc": "servicebroker",
+  "status": "deprecated",
+  "dates": "no date given (the SAP BTP guide is marked DEPRECATED and says Cloud Service Broker replaced it)",
+  "successor": "Cloud Service Broker (cloud-service-broker)",
+  "url": "https://docs.cloud.google.com/sap/docs/scp/scp-cf-gcp-service-broker-guide.md.txt",
+  "quote": "The Cloud Service Broker (`cloud-service-broker`) replaced the Open Service Broker for Google Cloud (`gcp-service-broker`) as the service broker for Cloud Foundry.",
+  "notes": "No product docs page or deprecation notice found; IAM page titled \"Open Service Broker for Google Cloud\" only. Added 2026-11-30 (correction, existing text kept): the SAP on Google Cloud guide for Cloud Foundry on SAP BTP is marked \"**DEPRECATED:** This solution is deprecated.\" and names the successor in the quote above. The existing entry's status was unconfirmed; this candidate changes it to deprecated with no shutdown date. Kf documents the successor (https://docs.cloud.google.com/migrate/kf/docs/2.11/how-to/deploying-cloud-sb).",
+  "retrieved": "2026-11-30"
+ },
+ {
+  "svc": "cloudjobdiscovery",
+  "status": "active",
+  "dates": "no product-level notice (Cloud Job Discovery = old name of Cloud Talent Solution; v2 API removed, v3/v3p1beta1/v4beta1 shut down Oct 13, 2021)",
+  "successor": "Cloud Talent Solution (same product)",
+  "url": "https://docs.cloud.google.com/talent-solution/job-search/docs.md.txt",
+  "quote": "Cloud Talent Solution is a service that brings machine learning to the job search experience",
+  "notes": "Release notes https://docs.cloud.google.com/talent-solution/docs/release-notes.md.txt line: \"Cloud Job Discovery has added several new fields in the schema\". Current Services Summary lists Talent Solution. Re-checked 2026-11-28: the two official pages give different dates for the old versions and both are kept verbatim. Release notes: \"Deprecated means that these versions will continue to work until October 13, 2021, at which time these versions will be shut down.\" Migration page (https://docs.cloud.google.com/talent-solution/job-search/docs/migrate.md.txt): \"Calls to deprecated versions (v3p1beta1, v4beta1, and v3) will be unsuccessful starting **October 14, 2021**.\" The Discovery document `jobs` (v3, v3p1beta1, v4) is still bundled; v4 is the current version.",
+  "retrieved": "2026-11-28"
+ },
+ {
+  "svc": "gameservices",
+  "status": "shut-down",
+  "dates": "date not stated on official pages found",
+  "successor": null,
+  "url": "https://status.cloud.google.com/summary",
+  "quote": "Game Servers have been shut down.",
+  "notes": "Google Cloud Service Health lists Game Servers under Inactive Products. game-servers/docs no longer exists (404)."
+ },
+ {
+  "svc": "cloudprivatecatalog",
+  "status": "active",
+  "dates": "no notice (IAM service id cloudprivatecatalog is titled \"Service Catalog\")",
+  "successor": "Service Catalog (same product, renamed)",
+  "url": "https://docs.cloud.google.com/service-catalog/docs.md.txt",
+  "quote": "With Service Catalog, developers and cloud admins can make their solutions discoverable to their internal enterprise users.",
+  "notes": "Rename Private Catalog->Service Catalog inferred from IAM page title only; Services Summary lists Service Catalog."
+ },
+ {
+  "svc": "dataprep",
+  "status": "unconfirmed",
+  "dates": null,
+  "successor": null,
+  "url": "https://cloud.google.com/dataprep/docs",
+  "quote": "",
+  "notes": "cloud.google.com/dataprep/docs now redirects to docs.trifacta.com (third-party, Alteryx); no Google Cloud deprecation/shutdown notice found; absent from current Services Summary."
+ },
+ {
+  "svc": "kuberun",
+  "status": "active",
+  "dates": "no notice found (Knative serving, formerly Cloud Run for Anthos)",
+  "successor": "Knative serving (GKE Enterprise)",
+  "url": "https://docs.cloud.google.com/kubernetes-engine/enterprise/knative-serving/docs/release-notes.md.txt",
+  "quote": "Support for Knative Serving 1.1.2 is now available in version 1.23.0-gke.17 of Cloud Run for Anthos on Google Cloud.",
+  "notes": "Weak evidence: only absence of a notice in release notes; the quoted line is an old entry. Current Services Summary lists Knative."
+ },
+ {
+  "svc": "automl",
+  "status": "shut-down",
+  "dates": "Legacy AutoML Vision/Video Intelligence July 31, 2024; Tables July 24, 2024; Natural Language Aug 7, 2024 (deprecated Jan 23 / Jul 31, 2023). AutoML Video July 31, 2025; AutoML Text June 15, 2025; AutoML Translation Sept 30, 2025",
+  "successor": "Vertex AI (Gemini tuning for Video/Text; Cloud Translation - Advanced for Translation)",
+  "url": "https://docs.cloud.google.com/vertex-ai/docs/deprecations.md.txt",
+  "quote": "| Legacy AutoML Vision | January 23, 2023 | July 31, 2024 |",
+  "notes": "AutoML Translation: https://docs.cloud.google.com/translate/automl/docs/deprecations.md.txt \"AutoML Translation | September 16, 2024 | September 30, 2025\". Service Health lists AutoML Vision/Video/Tables/NL/Translation as inactive. Re-checked 2026-11-28 for gcp-ai-apis: the AutoML Translation row is unchanged and continues \"Migrate your applications to [Cloud Translation - Advanced](https://docs.cloud.google.com/translate/docs/advanced/custom-translation-quickstart) to replicate the functionality of AutoML Translation.\"; translate/automl/docs redirects to translate/automl/docs/deprecations; natural-language/automl/docs, vision/automl/docs and video-intelligence/automl/docs redirect to https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/beginner/beginners-guide (HTML checked). The vertex-ai deprecations quote was taken from the gcp-agent-platform-ml pool (agent-platform-ml-pool/depr-out, 2026-11-28) and not re-fetched here.",
+  "retrieved": "2026-11-28"
+ },
+ {
+  "svc": "automlrecommendations",
+  "status": "active",
+  "dates": "no notice found (Recommendations AI still listed in current Services Summary)",
+  "successor": "Vertex AI Search for commerce -> AI Commerce Search (separate rebrand)",
+  "url": "https://cloud.google.com/terms/services",
+  "quote": "Recommendations AI : Recommendations AI enables customers to build a personalized recommendation system using ML models.",
+  "notes": "Listed with an asterisk in the Summary; no product docs page was checked (recommendations-ai/docs not in sitemap)."
+ },
+ {
+  "svc": "translationhub",
+  "status": "deprecated",
+  "dates": "deprecated June 30, 2025; shutdown September 20, 2026 (that date is already past as of 2026-11-15, but the page still says \"will be shut down\")",
+  "successor": "Cloud Translation (translate/docs/deprecations/translation-hub)",
+  "url": "https://docs.cloud.google.com/translation-hub/docs/deprecations.md.txt",
+  "quote": "Starting on June 30, 2025, Translation Hub is officially deprecated and will no longer be supported. You can continue using Translation Hub until September 20, 2026, when it will be shut down.",
+  "notes": "Re-checked 2026-11-28: the row is unchanged and the page still uses the future tense, so the status stays deprecated (no shutdown-complete notice was found). The Cloud Translation copy of the row (https://docs.cloud.google.com/translate/docs/deprecations/translation-hub.md.txt) adds: \"For continued service, you should migrate to [Cloud Translation](https://docs.cloud.google.com/translate).\" translation-hub/docs redirects to cloud.google.com/translate, but the deprecations twin is still served. The current Services Summary still lists Translation Hub (HTML checked).",
+  "retrieved": "2026-11-28"
+ },
+ {
+  "svc": "contentwarehouse",
+  "status": "shut-down",
+  "dates": "deprecated January 16, 2024 (Document AI deprecation table); no longer available after January 16, 2025",
+  "successor": null,
+  "url": "https://docs.cloud.google.com/document-warehouse/docs/release-notes.md.txt",
+  "quote": "Document AI Warehouse is deprecated and will no longer be available on Google Cloud after January 16, 2025.",
+  "notes": "Service Health lists Document AI Warehouse as inactive: \"Attention, Document AI Warehouse has been deprecated and is no longer supported.\" (https://status.cloud.google.com/summary). document-warehouse/docs landing page no longer exists. Correction 2026-11-28 (added; the sentence before is kept from the 2026-11-15 entry): that sentence is no longer accurate; document-warehouse/docs redirects to document-warehouse/docs/overview (200), and the docs tree is still served. Its deprecations page (https://docs.cloud.google.com/document-warehouse/docs/deprecations.md.txt) has \"| Document AI Warehouse | January 16, 2024 | January 16, 2025 |\"; the Document AI deprecation page lists only the deprecated date (\"| Document AI Warehouse | January 16, 2024 |\", https://docs.cloud.google.com/document-ai/docs/deprecation.md.txt). The status page text was re-checked as HTML on 2026-11-28.",
+  "retrieved": "2026-11-28"
+ },
+ {
+  "svc": "mediaasset",
+  "status": "unconfirmed",
+  "dates": null,
+  "successor": null,
+  "url": "https://docs.cloud.google.com/iam/docs/roles-permissions/mediaasset",
+  "quote": "",
+  "notes": "Sitemap lists media-asset/docs but it returns 404; absent from current Services Summary; no notice found. Re-checked 2026-11-28: the current sitemap has no media-asset path and media-asset/docs returns 404; the IAM page has only a service agent role; gcloud 593.0.0 has `gcloud alpha media` with the `asset` subgroup hidden.",
+  "retrieved": "2026-11-28"
+ },
+ {
+  "svc": "pubsublite",
+  "status": "deprecated",
+  "dates": "Effective January 31, 2027 turned down; unavailable to new customers after September 24, 2024; inactive-use access removed from July 15, 2025",
+  "successor": "Google Cloud Managed Service for Apache Kafka or Pub/Sub",
+  "url": "https://docs.cloud.google.com/pubsub/lite/docs.md.txt",
+  "quote": "Pub/Sub Lite is deprecated. Effective January 31, 2027, Pub/Sub Lite will be turned down.",
+  "notes": "Older release note (https://docs.cloud.google.com/pubsub/lite/docs/release-notes.md.txt) says \"Effective March 18, 2026\"; the docs landing page (newer) says January 31, 2027."
+ },
+ {
+  "svc": "datalabeling",
+  "status": "shut-down",
+  "dates": "Legacy AI Platform Data Labeling Service: deprecated January 23, 2023, shutdown January 31, 2025; Vertex AI Data Labeling Service: deprecated June 30, 2023, shutdown October 3, 2024",
+  "successor": "Google Cloud console labels / partners (Labelbox, Snorkel via Marketplace)",
+  "url": "https://docs.cloud.google.com/vertex-ai/docs/deprecations.md.txt",
+  "quote": "| Legacy AI Platform Data Labeling Service | January 23, 2023 | January 31, 2025 |",
+  "notes": "datalabeling.googleapis.com v1beta1 is the legacy AI Platform Data Labeling API."
+ },
+ {
+  "svc": "appdevelopmentexperience",
+  "status": "unconfirmed",
+  "dates": null,
+  "successor": null,
+  "url": "https://docs.cloud.google.com/iam/docs/roles-permissions/appdevelopmentexperience",
+  "quote": "",
+  "notes": "Only a service agent role exists; no product docs or notice found."
+ },
+ {
+  "svc": "cloudprofiler",
+  "status": "active",
+  "dates": "no notice found",
+  "successor": null,
+  "url": "https://docs.cloud.google.com/profiler/docs.md.txt",
+  "quote": "is a statistical, low-overhead profiler that continuously gathers CPU usage and memory-allocation information from your production applications.",
+  "notes": "Listed in current Services Summary."
+ },
+ {
+  "svc": "cloudtrace",
+  "status": "active",
+  "dates": "no product-level notice; feature: trace sinks deprecated February 18, 2026, shutdown February 18, 2027",
+  "successor": null,
+  "url": "https://docs.cloud.google.com/trace/docs.md.txt",
+  "quote": "Cloud Trace is a distributed tracing system for Google Cloud that collects latency data from applications",
+  "notes": ""
+ },
+ {
+  "svc": "cloudmigration",
+  "status": "active",
+  "dates": "no notice (IAM id cloudmigration is titled Migrate to Virtual Machines; role \"Velostrata Manager\")",
+  "successor": null,
+  "url": "https://cloud.google.com/terms/services",
+  "quote": "Migrate to Virtual Machines : Migrate to Virtual Machines is a fully-managed migration service",
+  "notes": "Per-version support lifecycle only: https://docs.cloud.google.com/migrate/virtual-machines/support/lifecycle.md.txt Added 2026-11-30 (existing text kept): the lifecycle page lists only 4.x releases (the Velostrata-based version the cloudmigration roles name), e.g. \"| 4.11 | 2020-08-12 | VMware source - 2022-12-31 AWS/Azure source - TBA |\" and \"| 4.10 | 2020-05-27 | 2021-05-27 |\". The current product is Migrate to Virtual Machines 5.0 (docs path migrate/virtual-machines/docs/5.0, IAM vmmigration); `migrate/compute-engine` resolves to `migrate/virtual-machines/docs/5.0` (HTML). The IAM roles are all Beta (\"Velostrata Manager\", \"Velostrata Storage Access\", \"Velostrata Manager Connection Agent\"). Migrate to Containers release notes (https://docs.cloud.google.com/migrate/containers/docs/release-notes.md.txt, v1.15.0): \"The use of migration sources based on Migrate to Virtual Machines v4 is no longer supported.\" No statement that the 4.x service itself was shut down was found.",
+  "retrieved": "2026-11-30"
+ },
+ {
+  "svc": "rapidmigrationassessment",
+  "status": "shut-down",
+  "dates": "end of sale July 30, 2024; shut down June 30, 2025",
+  "successor": null,
+  "url": "https://docs.cloud.google.com/migration-center/docs/deprecations.md.txt",
+  "quote": "Rapid Migration Assessment API reached end of sale on July 30, 2024, and was shut down on June 30, 2025.",
+  "notes": "Related in the same table: StratoZone end of sale July 30, 2024, shut down September 30, 2024."
+ },
+ {
+  "svc": "resourcesettings",
+  "status": "shut-down",
+  "dates": "deprecated November 7, 2023; shutdown October 1, 2024",
+  "successor": null,
+  "url": "https://docs.cloud.google.com/resource-manager/docs/deprecations.md.txt",
+  "quote": "| Resource Settings | November 7, 2023 | October 1, 2024 |",
+  "notes": ""
+ },
+ {
+  "svc": "dataprocessing",
+  "status": "unconfirmed",
+  "dates": null,
+  "successor": null,
+  "url": "https://docs.cloud.google.com/iam/docs/roles-permissions/dataprocessing",
+  "quote": "",
+  "notes": "IAM title \"Customer Usage Data Processing\"; no docs page or notice found."
+ },
+ {
+  "svc": "dataprocrm",
+  "status": "unconfirmed",
+  "dates": null,
+  "successor": null,
+  "url": "https://docs.cloud.google.com/iam/docs/roles-permissions/dataprocrm",
+  "quote": "",
+  "notes": "IAM title \"Managed Service for Apache Spark Resource Manager\". Docs page: https://docs.cloud.google.com/managed-spark/docs/guides/dataprocrm-audit-logging (\"Cloud Audit Logs for Dataproc Resource Manager let you track administrative and data-access operations on your resources\"; query `protoPayload.serviceName=\"dataprocrm.googleapis.com\"`; in the Managed Service for Apache Spark navigation under serverless monitoring, retrieved 2026-11-28). No deprecation notice found (parent product is active in Services Summary).",
+  "retrieved": "2026-11-28"
+ },
+ {
+  "svc": "vpcaccess",
+  "status": "active",
+  "dates": "no deprecation notice; docs recommend Direct VPC egress instead of a connector",
+  "successor": null,
+  "url": "https://docs.cloud.google.com/vpc/docs/serverless-vpc-access.md.txt",
+  "quote": "with no Serverless VPC Access connector required.",
+  "notes": "Recommendation only, not a deprecation."
+ },
+ {
+  "svc": "anthos",
+  "status": "unconfirmed",
+  "dates": null,
+  "successor": "GKE Enterprise / Cloud Service Mesh (not verified as successor)",
+  "url": "https://docs.cloud.google.com/iam/docs/roles-permissions/anthos",
+  "quote": "",
+  "notes": "No anthos/docs docs page (404); the term is absent from current Services Summary. Official pages found only show renames (Anthos Service Mesh -> Cloud Service Mesh); no product shutdown notice."
+ },
+ {
+  "svc": "anthosaudit",
+  "status": "unconfirmed",
+  "dates": null,
+  "successor": null,
+  "url": "https://docs.cloud.google.com/iam/docs/roles-permissions/anthosaudit",
+  "quote": "",
+  "notes": "Service agent role only; no notice found."
+ },
+ {
+  "svc": "anthossupport",
+  "status": "unconfirmed",
+  "dates": null,
+  "successor": null,
+  "url": "https://docs.cloud.google.com/iam/docs/roles-permissions/anthossupport",
+  "quote": "",
+  "notes": "Service agent role only; no notice found."
+ },
+ {
+  "svc": "cloudsecurityscanner",
+  "status": "active",
+  "dates": "no notice (Web Security Scanner; SCC Enterprise tier deprecation is separate)",
+  "successor": null,
+  "url": "https://cloud.google.com/terms/services",
+  "quote": "Web Security Scanner : Web Security Scanner is a web application security scanner that enables developers",
+  "notes": ""
+ },
+ {
+  "svc": "containerscanning",
+  "status": "active",
+  "dates": "no notice",
+  "successor": null,
+  "url": "https://docs.cloud.google.com/artifact-analysis/docs/container-scanning-overview.md.txt",
+  "quote": "Container scanning identifies new and existing vulnerabilities and malicious packages in the open-source dependencies for container images in your Artifact Registry repositories.",
+  "notes": ""
+ },
+ {
+  "svc": "ondemandscanning",
+  "status": "active",
+  "dates": "no notice",
+  "successor": null,
+  "url": "https://docs.cloud.google.com/artifact-analysis/docs/ondemandscanning-audit-logging.md.txt",
+  "quote": "Cloud Audit Logs for On-Demand Scanning API let you track administrative and data-access operations on your resources",
+  "notes": ""
+ },
+ {
+  "svc": "cloudfunctions",
+  "status": "active",
+  "dates": "no notice; renamed Cloud Run functions",
+  "successor": null,
+  "url": "https://cloud.google.com/terms/services",
+  "quote": "Cloud Run functions (formerly Cloud Functions) : Cloud Run functions is a lightweight",
+  "notes": "1st gen / 2nd gen docs split; release notes: \"Cloud Functions (1st gen) is now known as Cloud Run functions (1st gen).\""
+ },
+ {
+  "svc": "appengine",
+  "status": "active",
+  "dates": "no product-level notice (feature/runtime deprecations only)",
+  "successor": null,
+  "url": "https://cloud.google.com/terms/services",
+  "quote": "App Engine : App Engine enables you to build and host applications on the same systems that power Google",
+  "notes": ""
+ },
+ {
+  "svc": "appengineflex",
+  "status": "active",
+  "dates": "no product-level notice",
+  "successor": null,
+  "url": "https://docs.cloud.google.com/appengine/docs/flexible/deprecations.md.txt",
+  "quote": "defines the deprecation policy that applies to App Engine.",
+  "notes": "Landing page for feature deprecations; flexible environment product itself has no shutdown notice."
+ },
+ {
+  "svc": "firewallinsights",
+  "status": "active",
+  "dates": "no notice",
+  "successor": null,
+  "url": "https://docs.cloud.google.com/network-intelligence-center/docs/firewall-insights/concepts/overview.md.txt",
+  "quote": "Firewall Insights helps you understand and optimize your firewall rules.",
+  "notes": ""
+ },
+ {
+  "svc": "compliancescanning",
+  "status": "unconfirmed",
+  "dates": null,
+  "successor": null,
+  "url": "https://docs.cloud.google.com/iam/docs/roles-permissions/compliancescanning",
+  "quote": "",
+  "notes": "Service agent role only; no notice found."
+ },
+ {
+  "svc": "cloudoptimization",
+  "status": "unconfirmed",
+  "dates": null,
+  "successor": null,
+  "url": "https://docs.cloud.google.com/iam/docs/roles-permissions/cloudoptimization",
+  "quote": "",
+  "notes": "No docs page (optimization/docs 404) or notice found. Re-checked 2026-11-28: cloud.google.com/optimization redirects to cloud.google.com/ai. Route Optimization docs are on developers.google.com/maps/documentation/route-optimization (Google Maps Platform); its overview and cloud-setup pages (HTML checked) do not mention Cloud Optimization, and the guessed migrate-from-cloud-fleet-routing and faq URLs return 404. A move from Cloud Optimization to Route Optimization is not confirmed by official text.",
+  "retrieved": "2026-11-28"
+ },
+ {
+  "svc": "timeseriesinsights",
+  "status": "active",
+  "dates": "no notice; still listed in current Services Summary (docs page timeseries-insights/docs is 404)",
+  "successor": null,
+  "url": "https://cloud.google.com/terms/services",
+  "quote": "Timeseries Insights API : Timeseries Insights API enables large-scale time series forecasting and anomaly detection in real time.",
+  "notes": "Weak: only the Services Summary lists it. Re-checked 2026-11-28 (HTML checked): still listed; timeseries-insights/docs still returns 404 and the sitemap has no timeseries-insights path. IAM roles are marked Beta.",
+  "retrieved": "2026-11-28"
+ },
+ {
+  "svc": "speakerid",
+  "status": "unconfirmed",
+  "dates": null,
+  "successor": null,
+  "url": "https://docs.cloud.google.com/iam/docs/roles-permissions/speakerid",
+  "quote": "",
+  "notes": "Present in the June 2025 Services Summary (https://cloud.google.com/archive/terms/services-20250619) but absent from the current one; docs page speaker-id/docs 404. No explicit notice. Re-checked 2026-11-28: still absent from the current Services Summary, speaker-id/docs still 404, and cloud.google.com/speaker-id redirects to cloud.google.com/gemini-enterprise-cx (no Speaker ID text found there).",
+  "retrieved": "2026-11-28"
+ },
+ {
+  "svc": "livestream",
+  "status": "active",
+  "dates": "no notice",
+  "successor": null,
+  "url": "https://docs.cloud.google.com/livestream/docs.md.txt",
+  "quote": "With Live Stream API, you can transcode live, linear video streams into a variety of formats.",
+  "notes": "Re-checked 2026-11-28: unchanged; the Live Stream API release notes have no deprecation item (the only matching line is the page header, ai-apis-tools/negative-evidence.txt).",
+  "retrieved": "2026-11-28"
+ },
+ {
+  "svc": "videostitcher",
+  "status": "active",
+  "dates": "no notice",
+  "successor": null,
+  "url": "https://docs.cloud.google.com/video-stitcher/docs.md.txt",
+  "quote": "The Video Stitcher API helps you generate dynamic content for delivery to client devices.",
+  "notes": "Re-checked 2026-11-28: unchanged; the current Services Summary lists Video Stitcher (HTML checked).",
+  "retrieved": "2026-11-28"
+ },
+ {
+  "svc": "visionai",
+  "status": "active",
+  "dates": "no notice; renamed from Vertex AI Vision",
+  "successor": null,
+  "url": "https://docs.cloud.google.com/vision-ai/docs.md.txt",
+  "quote": "Easily build and deploy Gemini Enterprise Agent Platform Vision (previously Vertex AI Vision) applications using a single platform.",
+  "notes": "Re-checked 2026-11-28: unchanged; the overview says \"Gemini Enterprise Agent Platform Vision (formerly Vertex AI Vision)\". The vision-ai release notes have no deprecation item (only the page header matches, ai-apis-tools/negative-evidence.txt). Visual Inspection AI: visual-inspection-ai/docs returns 404 and it has no IAM service of its own, so its status is unconfirmed (no entry).",
+  "retrieved": "2026-11-28"
+ },
+ {
+  "svc": "cloudhub",
+  "status": "active",
+  "dates": "no notice (Beta roles)",
+  "successor": null,
+  "url": "https://docs.cloud.google.com/hub/docs/setup-cloud-hub.md.txt",
+  "quote": "Cloud Hub aggregates data across Google Cloud so that you can view the data in centralized dashboards in the Google Cloud console.",
+  "notes": ""
+ },
+ {
+  "svc": "cloudconfig",
+  "status": "unconfirmed",
+  "dates": null,
+  "successor": null,
+  "url": "https://docs.cloud.google.com/iam/docs/roles-permissions/cloudconfig",
+  "quote": "",
+  "notes": "IAM title is Firebase Remote Config (Firebase docs not checked)."
+ },
+ {
+  "svc": "osconfig",
+  "status": "active",
+  "dates": "no notice (VM Manager)",
+  "successor": null,
+  "url": "https://cloud.google.com/terms/services",
+  "quote": "VM Manager : VM Manager is a suite of tools that enables you to manage operating systems",
+  "notes": ""
+ },
+ {
+  "svc": "marketplacesolutions",
+  "status": "unconfirmed",
+  "dates": null,
+  "successor": null,
+  "url": "https://docs.cloud.google.com/iam/docs/roles-permissions/marketplacesolutions",
+  "quote": "",
+  "notes": "Beta roles only; no docs page or notice found."
+ },
+ {
+  "svc": "dspm",
+  "status": "deprecated",
+  "dates": "deprecated September 14, 2026; shutdown on or after February 1, 2027",
+  "successor": null,
+  "url": "https://docs.cloud.google.com/security-command-center/docs/deprecations.md.txt",
+  "quote": "| Data Security Posture Management | September 14, 2026 | On or after February 1, 2027 |",
+  "notes": ""
+ },
+ {
+  "svc": "networkactions",
+  "status": "active",
+  "dates": "no notice (IAM title Service Extensions)",
+  "successor": null,
+  "url": "https://docs.cloud.google.com/service-extensions/docs.md.txt",
+  "quote": "Service Extensions is an extensibility product that enables the users of Google Cloud applications",
+  "notes": ""
+ },
+ {
+  "svc": "apigeeconnect",
+  "status": "active",
+  "dates": "no notice (Apigee Connect agent still receiving fixes)",
+  "successor": null,
+  "url": "https://docs.cloud.google.com/apigee/docs/release-notes.md.txt",
+  "quote": "The Apigee Connect agent now uses HTTP/2 keepalive pings on the control-plane connection",
+  "notes": "Weak: only active maintenance in release notes."
+ },
+ {
+  "svc": "apigeeregistry",
+  "status": "unconfirmed",
+  "dates": "Preview only (Pre-GA); no notice",
+  "successor": null,
+  "url": "https://docs.cloud.google.com/apigee/docs/registry/release-notes.md.txt",
+  "quote": "Pre-GA features are available \"as is\" and might have limited support.",
+  "notes": ""
+ },
+ {
+  "svc": "source",
+  "status": "deprecated",
+  "dates": "End of Sale: unavailable to new customers effective June 17, 2024; shutdown date to be communicated at least one year in advance (not yet announced)",
+  "successor": "Alternatives listed in migration guide (e.g. GitHub, GitLab, Secure Source Manager)",
+  "url": "https://docs.cloud.google.com/source-repositories/docs/migration-guides.md.txt",
+  "quote": "Cloud Source Repositories is End of Sale.",
+  "notes": "Extra (not in the requested list). Release notes https://docs.cloud.google.com/source-repositories/docs/release-notes.md.txt: \"Effective June 17, 2024, Cloud Source Repositories isn't available to new customers.\""
+ },
+ {
+  "svc": "datacatalog",
+  "status": "shut-down",
+  "dates": "deprecated February 3, 2025; shutdown June 1, 2026",
+  "successor": "Knowledge Catalog (Dataplex) for metadata search and cataloging (deprecation notice and transition: gcp-knowledge-catalog); Policy Tag Manager (taxonomies and policy tags, for BigQuery column-level access control and dynamic data masking) is not deprecated and continues under datacatalog.googleapis.com (API, gcloud and IAM: gcp-bigquery)",
+  "url": "https://docs.cloud.google.com/data-catalog/docs/deprecations.md.txt",
+  "quote": "| Data Catalog | February 3, 2025 | June 1, 2026 |",
+  "notes": "Extra (not in the requested list). The same row is on the Knowledge Catalog deprecations page (https://docs.cloud.google.com/dataplex/docs/deprecations.md.txt). The deprecation applies to the metadata search and cataloging features; Policy Tag Manager (taxonomies and policy tags), used for BigQuery column-level access control and dynamic data masking, isn't deprecated and is still served under datacatalog.googleapis.com (Data Catalog deprecations page). Sensitive Data Protection deprecations page: \"Data Catalog is discontinued\".",
+  "retrieved": "2026-11-21",
+  "scope": "metadata search and cataloging features; Policy Tag Manager continues"
+ },
+ {
+  "svc": "ml",
+  "status": "shut-down",
+  "dates": "Legacy AI Platform Training: deprecated January 23, 2023, shutdown April 7, 2025; Legacy AI Platform Prediction: deprecated January 23, 2023, shutdown April 7, 2025",
+  "successor": "Agent Platform (formerly Vertex AI) custom training and inference",
+  "url": "https://docs.cloud.google.com/vertex-ai/docs/deprecations.md.txt",
+  "quote": "| Legacy AI Platform Training | January 23, 2023 | April 7, 2025 |",
+  "notes": "Second row: \"| Legacy AI Platform Prediction | January 23, 2023 | April 7, 2025 | ... All models, associated metadata, and deployments were deleted after the shutdown date.\" ml.googleapis.com v1 is \"AI Platform Training & Prediction API\" (Discovery title). gcloud `ml` (language / speech / translate / video / vision) is a different surface (Cloud ML APIs) and is not covered by this entry.",
+  "retrieved": "2026-11-21"
+ },
+ {
+  "svc": "aiplatform",
+  "status": "deprecated",
+  "scope": "some features only: Explainable AI, Feature Store (Legacy), the Generative AI module of the SDK, legacy Pipelines and the retired text-bison / chat-bison / code-gecko model IDs; also Feature Store Optimized online serving (the deprecations row recommends migrating to Bigtable online serving) and NVIDIA P100 GPUs for training / inference (end of support); the service continues",
+  "dates": "Vertex Explainable AI (deprecated March 16, 2026, sunset March 16, 2027); Vertex AI Feature Store (Legacy) and Feature Store Optimized online serving (deprecated February 17, 2026, sunset February 17, 2027; the rows also say \"Beginning on May 17, 2026, no new features will be added\"); Generative AI module in the Vertex AI SDK (deprecated June 24, 2025, removed June 24, 2026); Legacy AI Platform Pipelines (shutdown January 31, 2025); retired model IDs text-bison, chat-bison, code-gecko (retired April 21, 2025, model-versions page); NVIDIA P100 GPUs (end of support September 15, 2026, training/configure-compute and predictions/using-nvidia-triton pages, which link to compute/docs/eol/p100-eos)",
+  "successor": "Agent Platform features named on the deprecations page; gemini-2.5-flash-lite / gemini-embedding-001 for the retired model IDs (model-versions page)",
+  "url": "https://docs.cloud.google.com/vertex-ai/docs/deprecations.md.txt",
+  "quote": "| Vertex AI Feature Store (Legacy) | February 17, 2026 | February 17, 2027 | Vertex AI Feature Store (Legacy) is deprecated.",
+  "notes": "Other quotes: \"| Vertex Explainable AI | March 16, 2026 | March 16, 2027 |\"; \"| Generative AI module in the Vertex AI SDK | June 24, 2025 | June 24, 2026 |\" (https://docs.cloud.google.com/vertex-ai/generative-ai/docs/deprecations.md.txt); \"| `text-bison` | May 2023 | April 21, 2025 |\" (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions.md.txt). The model-versions table does not use the words PaLM or Codey. ML side (re-checked 2026-11-28, wording kept as in the source): \"Vertex Explainable AI is deprecated. Beginning on March 16, 2026, no new features will be added. On March 16, 2027, the capability will be fully sunset and APIs will no longer be available.\"; \"Vertex AI Feature Store Optimized online serving is deprecated. Beginning on May 17, 2026, no new features will be added and only critical patches will be provided. On February 17, 2027, the capability will be fully sunset and APIs will no longer be available.\"; \"| Legacy AI Platform Pipelines | July 31, 2023 | January 31, 2025 |\". Explainable AI docs are served only at the old path without redirect and are not in the sitemap or the navigation (https://docs.cloud.google.com/vertex-ai/docs/explainable-ai/overview.md.txt): \"Vertex Explainable AI is deprecated as of March 16, 2026. Access to Vertex Explainable AI will no longer be available on or after March 16, 2027.\" Feature Store (Legacy) docs likewise remain at https://docs.cloud.google.com/vertex-ai/docs/featurestore/overview.md.txt behind a deprecation banner (\"Vertex AI Feature Store (Legacy) provides a centralized repository for organizing, storing, and serving ML features.\"); the current Feature Store (V2) pages carry the banner \"Gemini Enterprise Agent Platform Feature Store Optimized online serving is deprecated.\" (https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/featurestore/latest/overview.md.txt). GPU (https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/configure-compute.md.txt and the same Caution in https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/using-nvidia-triton.md.txt): \"NVIDIA P100 GPUs reach end of support on September 15, 2026.\" SDK (https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/python-sdk/sdk-migration.md.txt): \"The vertexai.Client class is deprecated. Please use agentplatform.Client instead.\"; \"The classic machine learning surface (datasets, training, models, prediction, tracking, pipelines) is fully supported, unaffected by version 2.0.1 changes\". Model Monitoring: v2 is Preview and v1 is Generally Available (model-monitoring/overview), no deprecation. No notice was found for TensorBoard, Vizier, Ray on Agent Platform, Experiments, ML Metadata or Model Registry. AutoML Video / AutoML Text stay in the `automl` entry. The gen-AI items were retrieved on 2026-11-21 and not re-fetched; the ML-side items on 2026-11-28.",
+  "retrieved": "2026-11-28"
+ },
+ {
+  "svc": "notebooks",
+  "status": "shut-down",
+  "scope": "managed notebooks and user-managed notebooks only; Workbench instances continue",
+  "dates": "managed notebooks: deprecated January 16, 2024, shutdown April 14, 2025; user-managed notebooks: deprecated January 16, 2024, shutdown April 14, 2025",
+  "successor": "Workbench instances",
+  "url": "https://docs.cloud.google.com/vertex-ai/docs/deprecations.md.txt",
+  "quote": "| Vertex AI Workbench managed notebooks | January 16, 2024 | April 14, 2025 | On April 14, 2025, support for managed notebooks ended, and the ability to create managed notebooks instances was removed.",
+  "notes": "The same rows say existing instances continue until March 30, 2026 (managed: then deleted; user-managed: converted to Compute Engine VMs). Verbatim (future tense kept as in the source): \"Existing instances will continue to function until March 30, 2026, but patches, updates, and upgrades won't be available. On March 30, 2026, all managed notebooks instances and their associated data will be deleted.\"; \"On March 30, 2026, your user-managed notebooks instances will be converted to standard Compute Engine virtual machines (VMs).\" The old docs paths (vertex-ai/docs/workbench/managed/introduction, vertex-ai/docs/workbench/user-managed/introduction and the migrate-to-instances pages linked from these rows) resolve to the deprecations page anchors #managed-notebooks / #user-managed-notebooks (HTML checked 2026-11-28); the current Workbench docs have no managed / user-managed trees. Not covered: Workbench image families have their own end-of-support dates (https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/image-versioning.md.txt), a version-support policy.",
+  "retrieved": "2026-11-28"
+ },
+ {
+  "svc": "cloudaicompanion",
+  "status": "deprecated",
+  "scope": "new Gemini Code Assist Standard and Enterprise subscriptions only",
+  "dates": "new subscriptions: October 9, 2026; annual renewals and additional licenses: January 31, 2027; monthly renewals: December 31, 2027 (no shutdown date in the table)",
+  "successor": null,
+  "url": "https://docs.cloud.google.com/gemini/docs/deprecations/features.md.txt",
+  "quote": "| Gemini Code Assist new Standard and Enterprise subscriptions | October 9, 2026 |   | After October 9, 2026, you can no longer purchase new Gemini Code Assist Standard or Enterprise subscriptions.",
+  "notes": "Sunset page https://docs.cloud.google.com/gemini/docs/codeassist/sunset.md.txt: \"Starting October 9, 2026, you can no longer purchase new Gemini Code Assist Standard or Enterprise subscriptions.\" Also on the features table: \"| Deprecated IAM permissions | September 1, 2024 | February 1, 2026 |\" and \"| Gemini Code Assist tools | October 2, 2025 | October 14, 2025 |\".",
+  "retrieved": "2026-11-21"
+ },
+ {
+  "svc": "geminicloudassist",
+  "status": "deprecated",
+  "scope": "Gemini Cloud Assist investigations only: creating, running and editing need Premium Support or account-team access",
+  "dates": "deprecated April 10, 2026; shutdown April 10, 2026 (restriction, not removal)",
+  "successor": null,
+  "url": "https://docs.cloud.google.com/cloud-assist/deprecations/features.md.txt",
+  "quote": "| Deprecated feature: [Gemini Cloud Assist investigations](https://docs.cloud.google.com/cloud-assist/investigations) | April 10, 2026 | April 10, 2026 | As of the deprecation date, creating, running, and editing investigations are only available to users with a Premium Support contract or who have requested access through their account team.",
+  "notes": "The VPC Service Controls row is marked OBSOLETE (\"it is now supported\"). Permission row: \"| Deprecated permission: `cloudaicompanion.instances.completeTask` | April 8, 2026 | April 8, 2026 |\".",
+  "retrieved": "2026-11-21"
+ },
+ {
+  "svc": "discoveryengine",
+  "status": "deprecated",
+  "scope": "Grounded Generation API and Agent Search for healthcare only; Agent Search continues",
+  "dates": "Agent Search for healthcare: won't be available after May 15, 2027; Grounded Generation API: no date in the notice (not accepting new requests)",
+  "successor": "Gemini Enterprise Agent Platform grounding (for the Grounded Generation API)",
+  "url": "https://docs.cloud.google.com/generative-ai-app-builder/docs/grounded-gen.md.txt",
+  "quote": "> **Deprecated:** The Grounded Generation API is deprecated. Google isn't accepting new requests for the Grounded Generation API. Use Gemini Enterprise Agent Platform for grounding instead, which is publicly available.",
+  "notes": "Healthcare banner on https://docs.cloud.google.com/generative-ai-app-builder/docs/prepare-data.md.txt: \"> **Deprecated:** Agent Search for healthcare is deprecated and won't be available after May 15, 2027.\" No deprecations page was found for Agent Search; dates are from the page banners only.",
+  "retrieved": "2026-11-21"
+ },
+ {
+  "svc": "dataflow",
+  "status": "deprecated",
+  "scope": "Some features only (the service is active): Dataflow SQL (deprecated July 31, 2024, shutdown January 31, 2025); NVIDIA T4 and P4 GPUs on Dataflow (deprecated, End of Life August 1, 2027); hot key detection and logging for streaming pipelines (deprecated, release note of March 31, 2022, no shutdown date)",
+  "dates": "see scope",
+  "successor": "Beam SQL (for Dataflow SQL); G2 (NVIDIA L4) VM family (for T4 / P4)",
+  "url": "https://docs.cloud.google.com/dataflow/docs/deprecations.md.txt",
+  "quote": "| Dataflow SQL | July 31, 2024 | January 31, 2025 | See [Dataflow SQL](https://docs.cloud.google.com/dataflow/docs/deprecations/dataflow-sql) for details. |",
+  "notes": "Dataflow SQL page (https://docs.cloud.google.com/dataflow/docs/deprecations/dataflow-sql.md.txt): \"As of July 31, 2024, you can't access Dataflow SQL in the Google Cloud console.\" / \"As of January 31, 2025, you can't use Dataflow SQL in the Google Cloud CLI.\" GPU banner (https://docs.cloud.google.com/dataflow/docs/gpu/use-gpus.md.txt): \"NVIDIA T4 and P4 GPUs are deprecated on Dataflow and will reach End of Life on August 1, 2027.\" Release notes (https://docs.cloud.google.com/dataflow/docs/release-notes.md.txt, March 31, 2022): \"Hot key detection and logging is deprecated for streaming pipelines.\" SDKs (https://docs.cloud.google.com/dataflow/docs/support/sdk-version-support-status.md.txt): Dataflow SDK 2.x for Java 2.0.0-2.4.0 \"Decommissioned as of Aug 12, 2020\"; 2.0.0-beta1..3 \"Decommissioned as of February 28, 2018\"; Dataflow SDK 2.5.0 (Java / Python) \"Deprecated as of June 6, 2019\" and is \"the last Dataflow SDK release that is separate from the Apache Beam SDK releases\"; Dataflow Python SDK 0.4.0-0.6.0 \"Decommissioned as of January 29, 2018\", 0.2.7 and earlier \"Decommissioned as of March 23, 2017\". Apache Beam SDK 2.x versions are per-version Supported / Deprecated / Decommissioned rows (Java 2.0.0-2.4.0 Decommissioned). Python 2: the Beam runtime table lists Python 2.7 only for Beam 2.24.0 and earlier, and those Python SDK rows are marked Deprecated (not Decommissioned); no Python 2 shutdown date was found. Flex Templates: no deprecation notice for an older Flex Template format was found (base image release note: \"Python3.10 is deprecated and will be no longer updated since next release\", https://docs.cloud.google.com/dataflow/docs/reference/flex-templates-base-images.md.txt).",
+  "retrieved": "2026-11-28"
+ },
+ {
+  "svc": "composer",
+  "status": "deprecated",
+  "scope": "Managed Airflow (Legacy Gen 1) (formerly Cloud Composer 1) environments, and Managed Airflow (Gen 2) (formerly Cloud Composer 2) environments with versions 2.0.x only; Managed Airflow (Gen 2) 2.1.x and later and Managed Airflow (Gen 3) are not affected",
+  "dates": "Legacy Gen 1: \"On September 15, 2026 , all Managed Airflow (Legacy Gen 1) environments will reach their planned end of life, and you won't be able to use them.\" (post-maintenance mode since March 25, 2024; no new Cloud Composer 1 environments starting September 15, 2025); Gen 2 2.0.x: \"On September 15, 2026 , versions 2.0.x of Managed Airflow (Gen 2) will reach their planned end of life, and you won't be able to use them.\" (as stated on the page retrieved 2026-11-28)",
+  "successor": "Managed Airflow (Gen 3) (formerly Cloud Composer 3), or a later Managed Airflow (Gen 2) version",
+  "url": "https://docs.cloud.google.com/composer/docs/composer-versioning-overview.md.txt",
+  "quote": "On **March 25, 2024** , Managed Airflow (Legacy Gen 1) entered its post-maintenance mode. Google will not release any further updates to Managed Airflow (Legacy Gen 1), including new versions of Airflow, bugfixes, and security updates. On **September 15, 2026** , all Managed Airflow (Legacy Gen 1) environments will reach their planned end of life, and you won't be able to use them.",
+  "notes": "Same page: \"On **September 15, 2026** , versions 2.0.x of Managed Airflow (Gen 2) will reach their planned end of life, and you won't be able to use them. Versions 2.1.x and later aren't affected by this change.\" Release notes (https://docs.cloud.google.com/composer/docs/release-notes.md.txt, July 02, 2025): \"Starting **September 15, 2025**, you will no longer be able to create new Cloud Composer 1 environments.\" / \"On **September 15, 2026** , all Cloud Composer 1 and Cloud Composer 2 version 2.0.x environments will reach their planned end of life, and you **won't be able to use them**.\" Status: deprecated (not shut-down) and limited by `scope`: the planned end-of-life date (September 15, 2026) is before the retrieval date (2026-11-28), but the pages retrieved on 2026-11-28 (composer-versioning-overview, composer-versions \"approaching their end of life\") still use the future tense, and no post-date statement was found; the dates are given as the source states them (same treatment as the translationhub entry). Related (not shutdowns): Composer release notes July 24, 2026: \"Starting in September, 2026, **Airflow 2.10.5 will no longer be included** in new Managed Airflow images and builds.\" Rename: release notes April 15, 2026: \"Cloud Composer is evolving to become **Managed Service for Apache Airflow**\".",
+  "retrieved": "2026-11-28"
+ },
+ {
+  "svc": "dataproc",
+  "status": "deprecated",
+  "scope": "Some features only (the service is active): Dataproc on GKE runtime version 2.0 (Spark 3.1) (deprecated, release note of September 03, 2024); Dataproc v1beta2 APIs (deprecated, release note of July 09, 2021); the `--enable-confidential-compute` flag and `enableConfidentialCompute` field (deprecated, release note of May 29, 2026)",
+  "dates": "see scope (no shutdown dates in the notices)",
+  "successor": "Spark Engine 3.5 on Managed Service for Apache Spark on GKE; Dataproc v1 API; `--confidential-compute-type` flag",
+  "url": "https://docs.cloud.google.com/managed-spark/docs/release-notes.md.txt",
+  "quote": "Deprecated [Dataproc on GKE runtime versions](https://docs.cloud.google.com/dataproc/docs/guides/dpgke/dataproc-gke-versions#spark_engine_31) 2.0 (Spark 3.1) is deprecated.",
+  "notes": "Other quotes from the same release notes: \"Deprecated The Dataproc v1beta2 APIs are deprecated. Please use the [Dataproc v1 APIs]\" (July 09, 2021); \"The `--enable-confidential-compute` flag and `enableConfidentialCompute` field are deprecated in favor of the new type-specific flag/field.\" (May 29, 2026); older Dataproc on GKE beta: \"Existing beta customers can continue using the beta release, but note that the beta release is planned to be deprecated and removed.\" (November 01, 2021, no date). GKE versions page (https://docs.cloud.google.com/managed-spark/docs/guides/dpgke/gke-versions.md.txt) marks 3.5-dataproc-22 and 3.5-dataproc-17 as \"(Deprecated)\". Serverless runtime versions 1.0, 1.1, 2.0 and 2.1 each have a last-release announcement (for example July 31, 2025: subminor version 1.1.111 is the last release of runtime version 1.1, which will no longer be supported; paraphrased, links removed). Component Gateway: no deprecation notice was found. Rename: the new name first appears in the release notes on April 02, 2026 (\"**Managed Service for Apache Spark** (formerly Dataproc on Compute Engine) subminor cluster image versions\"); console unification on April 03, 2026: \"**Dataproc** and **Google Cloud Serverless for Apache Spark** are now unified in the Google Cloud console under the [**Managed Service for Apache Spark**](https://console.cloud.google.com/dataproc/overview) brand.\" (gcp-services-index renamed-products.md records 2026-04-22; no April 22, 2026 entry exists in the retrieved release notes).",
+  "retrieved": "2026-11-28"
+ },
+ {
+  "svc": "metastore",
+  "status": "deprecated",
+  "scope": "Some features only (the service is active): Hive Metastore versions 1.2.2 and 2.2.0 (no new services; release note of March 13, 2026); multi-region and custom dual-region services (no new services; release note of January 13, 2026)",
+  "dates": "see scope (existing services continue to function; no shutdown dates)",
+  "successor": null,
+  "url": "https://docs.cloud.google.com/dataproc-metastore/docs/release-notes.md.txt",
+  "quote": "Deprecated The Hive Metastore versions 1.2.2 and 2.2.0 are deprecated. You can no longer create services with these versions. Existing services will continue to function.",
+  "notes": "Second quote (January 13, 2026): \"Deprecated Multi-region and custom dual region support for Dataproc Metastore is deprecated. You can no longer create new multi-region or custom dual region services. Existing services will continue to function.\" Inconsistency kept verbatim: the version policy page (https://docs.cloud.google.com/dataproc-metastore/docs/version-policy.md.txt) still lists \"2.2.0\" and \"1.2.2\" among the supported stable Hive patch versions.",
+  "retrieved": "2026-11-28"
+ },
+ {
+  "svc": "datafusion",
+  "status": "deprecated",
+  "scope": "Older Cloud Data Fusion instance versions only: 6.1 through 6.10 are past their last day of support (6.10: March 31, 2026); existing instances keep working but are unsupported. The service and 6.11.1 (supported until February 28, 2027) continue",
+  "dates": "per-version last day of support (version support policy table): 6.11.1 February 28, 2027; 6.10 March 31, 2026; 6.9 March 31, 2025; 6.8 August 31, 2024; 6.7 February 29, 2024; ... 6.1 June 30, 2021",
+  "successor": "Cloud Data Fusion 6.11.1",
+  "url": "https://docs.cloud.google.com/data-fusion/docs/version-support-policy.md.txt",
+  "quote": "When a version is not supported, existing instances will continue to work, but no new instances can be created.",
+  "notes": "Table row: \"| [6.10](https://docs.cloud.google.com/data-fusion/docs/release-notes#May_21_2024) | May 21, 2024 | March 31, 2026 |\". Release notes (https://docs.cloud.google.com/data-fusion/docs/release-notes.md.txt): \"Cloud Data Fusion version 6.9 is no longer supported.\" (March 31, 2025); \"Dataproc 2.0 is no longer supported in Cloud Data Fusion version 6.11.1 and later.\" (August 27, 2025). This is a version-support policy, not a product deprecation; recorded here with `scope` limited to the unsupported versions.",
+  "retrieved": "2026-11-28"
+ },
+ {
+  "svc": "datastream",
+  "status": "deprecated",
+  "scope": "Datastream API v1alpha1 only (v1 is GA)",
+  "dates": "v1alpha1: \"will be deprecated by the end of 2022\" (no shutdown date)",
+  "successor": "Datastream API v1",
+  "url": "https://docs.cloud.google.com/datastream/docs/use-the-datastream-api.md.txt",
+  "quote": "The v1 version of the Datastream API is now generally available. If you're using the v1alpha1 version of this API, then we strongly recommend migrating to the v1 version. The v1alpha1 version will be deprecated by the end of 2022.",
+  "notes": "The Discovery document datastream.v1alpha1 (revision 20260719) is still published in _/tools/gcp/data/discovery/ and in the public Discovery list (preferred: false). No other deprecation was found in the Datastream release notes.",
+  "retrieved": "2026-11-28"
+ },
+ {
+  "svc": "dialogflow",
+  "status": "deprecated",
+  "scope": "some features only: the Dialogflow CX console, gemini-2.5-flash / gemini-2.5-flash-lite in generative features, Legacy Dialogflow Messenger, and the Agent Assist features Article suggestion, FAQ assist and Smart compose; Dialogflow ES / CX and Agent Assist continue",
+  "dates": "Dialogflow CX console \"will be deprecated on **October 31, 2025**\" (then routed to the Conversational Agents console); gemini-2.5-flash and gemini-2.5-flash-lite \"will be deprecated by Dec 23, 2026\"; Agent Assist Article suggestion and FAQ assist: no new conversation profiles August 21, 2025, deprecated April 1, 2026, shutdown April 1, 2026; Smart compose \"will be permanently removed in October 2025\"",
+  "successor": "Conversational Agents console (for the CX console); newer Gemini models such as gemini-3.1-flash-lite (for generative features); the new Dialogflow CX Messenger (for Legacy Dialogflow Messenger); Generative smart reply (for Smart compose)",
+  "url": "https://docs.cloud.google.com/dialogflow/docs/release-notes.md.txt",
+  "quote": "will be deprecated on **October 31, 2025** . After that date all users will be automatically routed to the [Conversational Agents console](https://conversational-agents.cloud.google.com/projects).",
+  "notes": "Other quotes (same release notes unless noted): \"`gemini-2.5-flash` and `gemini-2.5-flash-lite` models will be deprecated by Dec 23, 2026. Upgrade to newer Gemini models such as `gemini-3.1-flash-lite` before the deprecation date.\"; \"The old version is now deprecated, and it is recommended that all users of the old version\" (Legacy Dialogflow Messenger). Agent Assist (https://docs.cloud.google.com/gemini-enterprise-cx/agent-assist/deprecations.md.txt): \"| Article suggestion | August 21, 2025 | April 1, 2026 | April 1, 2026 |\" and \"| FAQ assist | August 21, 2025 | April 1, 2026 | April 1, 2026 |\"; Agent Assist release notes: \"is no longer in use and will be permanently removed in October 2025.\" (Smart compose). Relationship to CX Agent Studio (gcp-gemini-enterprise-cx, not a deprecation): \"CX Agent Studio represents the evolution of Dialogflow CX\" (https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio.md.txt) and \"you may want to reuse your existing\" flows (https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio/flow.md.txt); Dialogflow CX console note: \"consoles use the same Dialogflow API.\" No product-level deprecation was found for Dialogflow ES or CX (ai-apis-tools/negative-evidence.txt lists all 28 matching lines of the release notes). Not in scope because superseded or already past: the May 08, 2024 note says the `us-dialogflow.googleapis.com` endpoint and `locations/us` alias \"will be discontinued starting May 21, 2024\", but the November 07, 2024 note says \"As of August 2024, `us-dialogflow.*` has been re-introduced as the canonical endpoint for the US multi-region.\" (Dialogflow CX); older model IDs (text-bison, gemini-1.0-pro, gemini-1.5-pro / gemini-1.5-flash on September 1, 2025), the ES Google Assistant integration (removed June 13, 2023) and the V1 API (shut down 2020-2021) are past items in the same release notes.",
+  "retrieved": "2026-11-28"
+ },
+ {
+  "svc": "recaptchaenterprise",
+  "status": "deprecated",
+  "scope": "the v1beta1 API endpoint and older Mobile SDK versions only; the v1 API continues. The product was renamed (reCAPTCHA Enterprise -> part of Google Cloud Fraud Defense), not shut down",
+  "dates": "v1beta1 endpoint deprecated on August 31, 2025; \"Starting June 2026, the `v1beta1` endpoint will be progressively shut down.\"; Mobile SDK: 18.1 and earlier, 17.x and 16.x shut down Q2 2026, SafetyNet reCAPTCHA shut down Q3 2025, 18.2-18.6 deprecated (shut down Q1 2027 to Q1 2028), per the deprecation-policy-mobile table",
+  "successor": "reCAPTCHA Enterprise API v1; newer Mobile SDK versions",
+  "url": "https://docs.cloud.google.com/recaptcha/docs/migration-v1.md.txt",
+  "quote": "Starting June 2026, the `v1beta1` endpoint will be progressively shut down.",
+  "notes": "Same page: \"The `v1beta1` endpoint was deprecated on August 31, 2025.\" Mobile SDK table (https://docs.cloud.google.com/recaptcha/docs/deprecation-policy-mobile.md.txt), e.g. \"| 18.1 | Shutdown | Feb 01, 2023 |\" (Shut down column Q2 2026) and the SafetyNet reCAPTCHA row (Shut down Q3 2025). Rename (https://docs.cloud.google.com/recaptcha/docs/release-notes.md.txt): \"reCAPTCHA is part of Google Cloud Fraud Defense, a suite of security products designed to protect your websites and applications from fraud and abuse.\" and \"This change does not affect existing reCAPTCHA functionality.\" The current Services Summary (HTML checked) lists \"Google Cloud Fraud Defense (formerly reCAPTCHA Enterprise)\" under User Protection Services; the IAM page title is Google Cloud Fraud Defense.",
+  "retrieved": "2026-11-28"
+ },
+ {
+  "svc": "clouddocumentai",
+  "status": "deprecated",
+  "scope": "some features only: legacy processors (v1 and v1beta3), Human in the Loop (HITL) and listed processor versions; Document AI continues. Document AI Warehouse is the separate `contentwarehouse` entry",
+  "dates": "Document AI legacy processors \"will be discontinued on **June 30, 2026**\" (release notes, February 17, 2026); Human in the Loop (HITL) deprecated January 16, 2024; processor version `pretrained-foundation-model-v1.4-2025-05-16` deprecated March 31, 2026 (deprecation table)",
+  "successor": "\"more stable, higher-quality processors\" (release notes)",
+  "url": "https://docs.cloud.google.com/document-ai/docs/release-notes.md.txt",
+  "quote": "Document AI legacy processors will be discontinued on **June 30, 2026**.",
+  "notes": "Deprecation page (https://docs.cloud.google.com/document-ai/docs/deprecation.md.txt): \"| Human in the Loop (HITL) | January 16, 2024 |\" and \"| `pretrained-foundation-model-v1.4-2025-05-16` | March 31, 2026 |\". The release-notes item continues \"To preempt the risk of service failure while using legacy processors, we recommend transitioning to more stable, higher-quality processors.\" The svc key is the IAM name; the Discovery document is `documentai`.",
+  "retrieved": "2026-11-28"
+ },
+ {
+  "svc": "dlp",
+  "status": "shut-down",
+  "scope": "two Data Catalog integration features only (sending inspection results to Data Catalog, and tagging tables based on data profiles); Sensitive Data Protection continues",
+  "dates": "both features: deprecated February 3, 2025, shutdown September 30, 2025",
+  "successor": "Knowledge Catalog (send inspection results to Knowledge Catalog; add Knowledge Catalog aspects based on data profiles)",
+  "url": "https://docs.cloud.google.com/sensitive-data-protection/docs/deprecations.md.txt",
+  "quote": "| Send inspection results from Sensitive Data Protection to Data Catalog | February 3, 2025 | September 30, 2025 | Data Catalog is discontinued, and this feature is shut down.",
+  "notes": "Second row: \"| Tag tables in Knowledge Catalog based on insights from data profiles | February 3, 2025 | September 30, 2025 | Data Catalog is discontinued, and this feature is shut down.\"",
+  "retrieved": "2026-11-28"
+ },
+ {
+  "svc": "recommendationengine",
+  "status": "active",
+  "dates": "no deprecation date; the Recommendations Engine API (beta) and its docs \"remain available, but they will no longer be updated\" (AI Commerce Search release notes, January 15, 2021)",
+  "successor": "Retail API (retail.googleapis.com), recommended by the same release note",
+  "url": "https://docs.cloud.google.com/gemini-enterprise-cx/ai-commerce-search/release-notes.md.txt",
+  "quote": "This product has migrated to the Retail API from the Recommendations Engine API.",
+  "notes": "Same release note: \"The previous API (service endpoint `https://recommendationengine.googleapis.com`) and its [documentation set](https://docs.cloud.google.com/recommendations-ai/docs/apis) remain available, but they will no longer be updated. If you used the previous API while it was in beta, we recommend migrating your recommendations to the Retail API (service endpoint `https://retail.googleapis.com`).\" Not labelled deprecated: the official text says only \"no longer be updated\". recommendations-ai/docs redirects to gemini-enterprise-cx/ai-commerce-search. The current Services Summary (HTML checked) lists Recommendations AI as a product (served by the Retail API).",
+  "retrieved": "2026-11-28"
+ },
+ {
+  "svc": "retail",
+  "status": "active",
+  "dates": "no notice; renamed June 29, 2026 (Retail Search -> Vertex AI Search for commerce -> AI Commerce Search in Gemini Enterprise for Customer Experience)",
+  "successor": null,
+  "url": "https://docs.cloud.google.com/gemini-enterprise-cx/ai-commerce-search/release-notes.md.txt",
+  "quote": "Vertex AI Search for commerce, which has been previously known under the mame Retail Search, has been rebranded to AI Commerce Search in Gemini Enterprise for Customer Experience.",
+  "notes": "The word mame is a typo in the source, kept verbatim. The current Services Summary (HTML checked) lists \"AI Commerce Search on Gemini Enterprise for Customer Experience (formerly Vertex AI Search for Commerce) : powered by Google’s Retail API\". retail/docs redirects to gemini-enterprise-cx/ai-commerce-search. The Discovery document title for `retail` is \"AI Commerce Search API\". Agent Search for Industry (formerly Vertex AI Search for Industry) is Discovery Engine (gcp-agent-search), not this service.",
+  "retrieved": "2026-11-28"
+ },
+ {
+  "svc": "apigee",
+  "status": "deprecated",
+  "scope": "some features only: Apigee Classic UI, apigeectl, ProxyV2 / TargetV2 metrics, Configurable API proxies (Preview), the Gemini Code Assist @Apigee tool and GenAI Incident Summary (Preview); Apigee and Apigee hybrid continue. Apigee hybrid versions 1.13 and older are past their official EOL dates",
+  "dates": "Apigee Classic UI: shutdown announced May 29, 2025, shutdown date August 29, 2025 (release notes November 02, 2025: shutdown finalized on November 2, 2025); apigeectl: deprecated April 17, 2024, shutdown date April 17, 2025; ProxyV2 and TargetV2 metrics: April 17, 2024 / April 17, 2025; Configurable API proxies (Preview): August 17, 2023 / November 10, 2023; Gemini Code Assist @Apigee tool: October 9, 2025 / October 14, 2025; GenAI Incident Summary (Preview): deprecated and shut down as of July 10, 2026",
+  "successor": "Apigee in the Google Cloud console (for the Classic UI); Helm (for apigeectl)",
+  "url": "https://docs.cloud.google.com/apigee/docs/deprecations.md.txt",
+  "quote": "| Apigee Classic UI | May 29, 2025 | August 29, 2025 | See [Apigee Classic UI shutdown](https://docs.cloud.google.com/apigee/docs/deprecations/apigee-classic-ui) |",
+  "notes": "The deprecations page still lists the Classic UI under *current* deprecations (\"The Apigee Classic UI will be shutdown as of August 29, 2025.\", https://docs.cloud.google.com/apigee/docs/deprecations/apigee-classic-ui.md.txt). Shut-down table rows: \"| `apigeectl` command line interface | April 17, 2024 | April 17, 2025 |\", \"| Gemini Code Assist `@Apigee` tool | October 9, 2025 | October 14, 2025 |\", \"| Configurable API proxies (Preview) | August 17, 2023 | November 10, 2023 |\"; the GenAI Incident Summary row has only one date (\"| GenAI Incident Summary (Preview) | July 10, 2026 |\") and its page says \"is deprecated and shut down as of July 10, 2026.\" apigeectl page: \"`apigeectl`, is deprecated as of April 17, 2024\" and \"Support for `apigeectl` in Apigee hybrid v1.10 and v1.11 will end in April of 2025.\" Apigee hybrid (https://docs.cloud.google.com/apigee/docs/hybrid/supported-platforms.md.txt): \"The official EOL dates for Apigee hybrid versions 1.13 and older have been reached.\" Apigee Edge (separate site docs.apigee.com, not the `apigee` IAM service): no product shutdown notice found; Edge for Private Cloud follows an LTS policy (https://docs.apigee.com/release/private-cloud-release-lifecycle-policy, HTML): \"| 4.54.00.00 | October 2026 | April 2028 | October 2029 |\" (Released / Full support ends / Maintenance ends (end of life)). Release notes (https://docs.cloud.google.com/apigee/docs/release-notes.md.txt, sweep 2026-11-30 in apimig-tools/negative-evidence.txt): November 02, 2025 \"The Apigee Classic UI shutdown is complete. The shutdown was finalized on November 2, 2025, completing the migration of Apigee to the Google Cloud console.\" (the deprecations page still shows August 29, 2025 in its current table); July 10, 2026 entry says the GenAI Incident Summary feature \"is deprecated and shut down as of July 9, 2026.\" while the deprecations page says July 10, 2026 (both kept verbatim). Apigee hybrid release notes: \"Support for customer-installed Anthos Service Mesh deprecated\" (v1.9.0) and \"The environment role \"Apigee Deployer\" has been deprecated, and replaced by \"Apigee Environment Admin\".\" (v1.7.0).",
+  "retrieved": "2026-11-30"
+ },
+ {
+  "svc": "endpointsportal",
+  "status": "shut-down",
+  "dates": "Cloud Endpoints Portal deprecated March 21, 2022; creation of new portals disabled April 21, 2022; shut down March 21, 2023",
+  "successor": null,
+  "url": "https://docs.cloud.google.com/endpoints/docs/deprecations/endpoints-portal-deprecation.md.txt",
+  "quote": "Cloud Endpoints Portal was deprecated as an API documentation tool for Cloud Endpoints on March 21, 2022.",
+  "notes": "Same page: \"| **March 21, 2023** | Cloud Endpoints Portal shut down |\". The IAM page endpointsportal has only the service agent role (roles/endpointsportal.serviceAgent). Deprecations table (https://docs.cloud.google.com/endpoints/docs/deprecations.md.txt): \"| Cloud Endpoints Portal | March 21, 2022 | March 21, 2023 |\".",
+  "retrieved": "2026-11-30"
+ },
+ {
+  "svc": "endpoints",
+  "status": "shut-down",
+  "scope": "Cloud Endpoints Frameworks v1 for the App Engine standard environment only; Cloud Endpoints (OpenAPI / gRPC with ESP / ESPv2) and Endpoints Frameworks v2 continue",
+  "dates": "Endpoints Frameworks v1 (App Engine standard) deprecated August 2, 2017, shut down September 3, 2018",
+  "successor": "Endpoints Frameworks v2",
+  "url": "https://docs.cloud.google.com/endpoints/docs/deprecations.md.txt",
+  "quote": "| Cloud Endpoints Frameworks v1 (App Engine standard environment) | August 2, 2017 | September 3, 2018 |",
+  "notes": "Frameworks v1 page (https://docs.cloud.google.com/endpoints/docs/deprecations/frameworks-v1-app-engine-standard.md.txt): \"Cloud Endpoints Frameworks v1 for the App Engine standard environment was deprecated on August 2, 2017. The service is scheduled to be shutdown on September 3, 2018, and the documentation will be removed.\" (future tense kept as in the source). No deprecation notice for ESP (v1): the docs describe ESP and ESPv2 side by side (choose-endpoints-option) and migrate-to-esp-v2 only says \"some ESP flags have been deprecated or replaced in ESPv2\". The *current* deprecations table is empty.",
+  "retrieved": "2026-11-30"
+ },
+ {
+  "svc": "migrationcenter",
+  "status": "shut-down",
+  "scope": "StratoZone and the Migration Center discovery client v5 only (and the Rapid Migration Assessment API, its own svc); Migration Center continues",
+  "dates": "StratoZone: end of sale July 30, 2024, shut down September 30, 2024; Migration Center discovery client v5: end of sale July 30, 2024, shut down June 30, 2025",
+  "successor": "Migration Center (for StratoZone)",
+  "url": "https://docs.cloud.google.com/migration-center/docs/deprecations.md.txt",
+  "quote": "| Migration Center discovery client v5 (End of sale) | **July 30, 2024** | **June 30, 2025** | Migration Center discovery client v5 reached end of sale on July 30, 2024, and was shut down on June 30, 2025. |",
+  "notes": "StratoZone (https://docs.cloud.google.com/migration-center/docs/deprecations/stratozone-deprecation.md.txt): \"StratoZone reached end of sale on July 30, 2024, and was shut down on September 30, 2024.\" Release notes (https://docs.cloud.google.com/migration-center/docs/release-notes.md.txt): \"The Migration Center discovery client v5 and the Rapid Migration Assessment API were shut down on June 30, 2025, and are no longer available.\" and \"StratoZone was shut down on September 30, 2024, and is no longer available.\"; the earlier July 30, 2024 entry said \"StratoZone is scheduled for end of sale on July 30, 2024, and will reach end of life (complete shutdown) on October 1, 2024.\" (October 1 vs September 30, both kept verbatim). Release notes: \"Change Discovery client 5.3.5.4: Migration Center Collector renamed to Migration Center discovery client.\" StratoZone has no IAM service of its own; the existing rapidmigrationassessment entry already covers the Rapid Migration Assessment API row of the same table.",
+  "retrieved": "2026-11-30"
+ },
+ {
+  "svc": "vmwareengine",
+  "status": "active",
+  "dates": "no product notice; first-generation ve1 hardware is being retired on a rolling basis (targeted EoL notifications begin rolling out in Q1 2026)",
+  "successor": null,
+  "url": "https://docs.cloud.google.com/vmware-engine/docs/howto-migrate-ve1-hardware.md.txt",
+  "quote": "Google Cloud is retiring first-generation `ve1` hardware on a rolling basis as the physical infrastructure reaches the end of its useful life.",
+  "notes": "Same page: \"These targeted notifications begin rolling out in Q1 2026\" and workloads move \"to supported `ve1` or `ve2` hardware\". Scope is hardware generation only (per-customer EoL emails); the service continues. Not a deprecation of the vmwareengine API. Other items in the release notes / service announcements (https://docs.cloud.google.com/vmware-engine/docs/service-announcements.md.txt): \"All 3-year (36-month) post-paid `ve2` [committed use discounts (CUDs)](https://docs.cloud.google.com/vmware-engine/docs/cud) for Google Cloud VMware Engine purchased after May 31, 2026, will terminate on October 15, 2028.\"; release notes November 14, 2023: \"Removed ability to manage point-to-site (P2S) VPN gateways for projects with existing P2S VPN gateways.\" and \"Elevate privilege option is no longer available.\" (the howto-elevate-privilege page now describes solution users instead).",
+  "retrieved": "2026-11-30"
+ },
+ {
+  "svc": "apihub",
+  "status": "deprecated",
+  "scope": "some features only: Vertex AI Extensions in API hub, pull-based ingestion for Apigee and Apigee hybrid plugins, Apigee proxy deployment attributes; API hub continues",
+  "dates": "Vertex AI Extensions no longer supported as of September 8, 2025; pull-based ingestion for Apigee plugins no longer supported as of July 31, 2025",
+  "successor": null,
+  "url": "https://docs.cloud.google.com/apigee/docs/apihub/release-notes.md.txt",
+  "quote": "The Vertex AI Extensions feature is no longer supported in API hub as of **September 8, 2025**.",
+  "notes": "Same release notes: \"is no longer supported for `Apigee and Apigee hybrid` plugins as of **July 31, 2025**\" (pull-based ingestion) and the heading \"Deprecation of Apigee proxy deployment attributes\". No notice that the earlier Registry-based Apigee API hub was replaced (the Apigee Registry release notes stop at July 19, 2023).",
+  "retrieved": "2026-11-30"
+ },
+ {
+  "svc": "gdchardwaremanagement",
+  "status": "deprecated",
+  "scope": "legacy Google Distributed Cloud connected rack hardware (Config 1 / Config 2) only: end of sale, existing deployments supported until the end of the contract term; GDC connected servers and refreshed racks continue",
+  "dates": "release notes February 21, 2025: legacy rack hardware \"has reached end-of-sale and can no longer be ordered\"; February 03, 2026: the racks form factor \"has been deprecated\"",
+  "successor": "Google Distributed Cloud connected servers and refreshed rack hardware",
+  "url": "https://docs.cloud.google.com/distributed-cloud/connected/latest/docs/release-notes.md.txt",
+  "quote": "The legacy GDC connected rack hardware (also known as \"Config 1\" and \"Config 2\") has reached end-of-sale and can no longer be ordered.",
+  "notes": "Same release notes: \"The Google Distributed Cloud connected racks form factor, also known as Config 1 and Config 2, has been deprecated and all documentation for Google Distributed Cloud connected features related to this form factor has been removed from product documentation.\" and \"Google continues to support your existing legacy rack deployments until the end of your contract term.\" July 08, 2024: \"As of this release, Google Distributed Cloud connected no longer supports Cloud control plane clusters.\" and raw block storage for VM workloads removed (these concern edgecontainer, owned by gcp-networking). Distributed Cloud Edge Appliance (https://docs.cloud.google.com/distributed-cloud/edge-appliance/deprecated-notice.md.txt): \"Distributed Cloud Edge Appliance has been discontinued.\" (no IAM service identified; applianceactivation may or may not be related, unconfirmed).",
+  "retrieved": "2026-11-30"
+ }
+]

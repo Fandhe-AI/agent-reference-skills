@@ -11,7 +11,7 @@ Use `sts:<Action>` in the `Action` element of an IAM policy. The tables below li
 Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/troubleshoot_iam-ec2.html (lines 116-116 of its Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/troubleshoot_iam-ec2.md, retrieved 2026-12-01, verbatim: a policy example from the IAM User Guide):
 
 ```json
-{"Version":"2012-10-17",		 	 	 "Statement": [{"Effect": "Allow","Principal": {"Service": ["ec2.amazonaws.com"]},"Action": ["sts:AssumeRole"]}]}
+{"Version":"2012-10-17","Statement": [{"Effect": "Allow","Principal": {"Service": ["ec2.amazonaws.com"]},"Action": ["sts:AssumeRole"]}]}
 ```
 
 ## Options / Props

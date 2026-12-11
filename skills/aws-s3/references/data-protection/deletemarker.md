@@ -44,16 +44,19 @@ The following figure shows that a [ListObjectsV2](https://docs.aws.amazon.com/Am
 
 Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/ManagingDelMarkers.html
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```http
-1. DELETE /photo.gif?versionId=4857693 HTTP/1.1
-2. Host: bucket.s3.amazonaws.com
-3. Date: Wed, 28 Oct 2009 22:32:00 GMT
-4. Authorization: AWS AKIAIOSFODNN7EXAMPLE:0RQf4/cRonhpaBX5sCYVf1bNRuU=
+DELETE /photo.gif?versionId=4857693 HTTP/1.1
+Host: bucket.s3.amazonaws.com
+Date: Wed, 28 Oct 2009 22:32:00 GMT
+Authorization: AWS AKIAIOSFODNN7EXAMPLE:0RQf4/cRonhpaBX5sCYVf1bNRuU=
 ```
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/DeleteMarker.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/DeleteMarker.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Adapted (not in the official docs): the Markdown twin of the page that the snippet is taken from puts display line numbers (`1.`, `2.`, ...) at the start of every line of 1 code block; they are removed so the code can be copied as it is (the rendered page shows the same code without them). The code is otherwise unchanged unless another Adapted line says so.
 - Omitted: the diagram images, because this skill does not keep images.
 - Corrected from the official docs: the source says "The object specified in the `DELETE` request is not actually deleted."; https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/s3/service/2006-03-01/s3-2006-03-01.json (api-models-aws commit `5f67801`, retrieved 2026-11-30) shows, in the `DeleteObject` documentation, "If bucket versioning is suspended, the operation removes the object that has a null `versionId`, if there is one, and inserts a delete marker that becomes the current version of the object."
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/ManagingDelMarkers.html (retrieved 2026-12-02): the source page has no code, so the `DELETE` request with a `versionId` that removes a delete marker is borrowed from the page "Managing delete markers" of this skill, because the page says that a `DELETE` call can be made on a delete marker.

@@ -6,7 +6,7 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions/datamigration
 
 ## Signature / Usage
 
-Predefined roles of `datamigration` (role ID, description, included permissions) and, for each permission, the roles that contain it.
+Predefined roles of `datamigration` (role ID, description, included permissions) and, for each permission of this service, the roles that contain it. The permissions table covers only the permissions the official page lists for this service (the `datamigration.*` namespace). Roles can also include permissions of other services (for example `cloudaicompanion.entitlements.get` in `roles/datamigration.admin`); those appear only in the per-role Permissions lists, so a permission missing from the table is not evidence that no role grants it.
 
 ### Roles
 
@@ -22,18 +22,21 @@ Predefined roles of `datamigration` (role ID, description, included permissions)
 
 #### Database Migration Service Agent (`roles/datamigration.serviceAgent`)
 
-- Gives Cloud Database Migration service account access to Cloud SQL resources. > \[!WARNING\] > \*\*Warning:\*\* Do not grant service agent roles to any principals except service agents (https://docs.cloud.google.com/iam/docs/service-agents).
+- Gives Cloud Database Migration service account access to Cloud SQL resources.
+- **Warning:** Do not grant service agent roles to any principals except service agents (https://docs.cloud.google.com/iam/docs/service-agents).
 - Permissions (85): `alloydb.backups.create`, `alloydb.backups.get`, `alloydb.backups.list`, `alloydb.clusters.create`, `alloydb.clusters.delete`, `alloydb.clusters.generateClientCertificate`, `alloydb.clusters.get`, `alloydb.clusters.import`, `alloydb.clusters.list`, `alloydb.clusters.update`, `alloydb.instances.connect`, `alloydb.instances.create`, `alloydb.instances.delete`, `alloydb.instances.executeSql`, `alloydb.instances.get`, `alloydb.instances.list`, `alloydb.instances.update`, `alloydb.operations.get`, `alloydb.operations.list`, `alloydb.users.login`, `cloudsql.backupRuns.create`, `cloudsql.backupRuns.export`, `cloudsql.backupRuns.get`, `cloudsql.backupRuns.list`, `cloudsql.databases.delete`, `cloudsql.databases.get`, `cloudsql.databases.list`, `cloudsql.instances.connect`, `cloudsql.instances.create`, `cloudsql.instances.delete`, `cloudsql.instances.demoteMaster`, `cloudsql.instances.executeSql`, `cloudsql.instances.export`, `cloudsql.instances.get`, `cloudsql.instances.import`, `cloudsql.instances.list`, `cloudsql.instances.login`, `cloudsql.instances.migrate`, `cloudsql.instances.promoteReplica`, `cloudsql.instances.restart`, `cloudsql.instances.restoreBackup`, `cloudsql.instances.startReplica`, `cloudsql.instances.stopReplica`, `cloudsql.instances.update`, `compute.forwardingRules.use`, `compute.globalAddresses.create`, `compute.globalAddresses.createInternal`, `compute.globalAddresses.delete`, `compute.globalAddresses.deleteInternal`, `compute.globalAddresses.get`, `compute.globalOperations.get`, `compute.networkAttachments.get`, `compute.networkAttachments.list`, `compute.networks.addPeering`, `compute.networks.get`, `compute.networks.list`, `compute.networks.listPeeringRoutes`, `compute.networks.removePeering`, `compute.networks.use`, `compute.regionOperations.get`, `compute.regionOperations.list`, `compute.routers.list`, `compute.routes.get`, `compute.routes.list`, `compute.serviceAttachments.get`, `compute.serviceAttachments.list`, `compute.serviceAttachments.update`, `compute.subnetworks.get`, `compute.subnetworks.list`, `compute.subnetworks.use`, `datamigration.connectionprofiles.create`, `datamigration.connectionprofiles.delete`, `datamigration.connectionprofiles.get`, `datamigration.connectionprofiles.list`, `datamigration.connectionprofiles.update`, `datamigration.operations.get`, `logging.logEntries.list`, `logging.logServiceIndexes.list`, `logging.logServices.list`, `logging.logs.list`, `networkmanagement.connectivitytests.list`, `serviceusage.services.use`, `storage.folders.delete`, `storage.objects.get`, `storage.objects.list`
 
-### Example: grant a role
+### Example: inspect a role
 
-Generated example (not in the official docs) granting the first role on this page on a whole project (the role entry on this page does not list the lowest-level resources where it can be granted; granting it on a narrower resource, where the role supports that, limits the scope):
+Generated example (not in the official docs) describing the first role on this page; it reads the role definition and does not change any IAM policy:
 
 ```bash
-gcloud projects add-iam-policy-binding PROJECT_ID \
-  --member="user:EMAIL_ADDRESS" \
-  --role="roles/datamigration.admin"
+gcloud iam roles describe roles/datamigration.admin
 ```
+
+This page gives no grant command: choose the least-privileged role that covers the task, and grant it on the narrowest resource the role supports (this role entry does not list its lowest-level resources). To check whether a role can be granted on a specific resource narrower than the project, list the roles grantable on that resource with `gcloud iam list-grantable-roles RESOURCE`, where `RESOURCE` is the full resource name or URI (the command is covered by the gcp-foundation skill).
+
+## Options / Props
 
 ### Permissions and the roles that contain them
 

@@ -676,8 +676,50 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud spanner instance-partitions create` | `INSTANCE_PARTITION` | POSITIONAL ARGUMENTS | ID of the instance partition or fully qualified identifier for the instance partition. |
+| `gcloud spanner instance-partitions create` | `--instance=INSTANCE` | POSITIONAL ARGUMENTS | The Cloud Spanner instance for the instance partition. |
+| `gcloud spanner instance-partitions create` | `--config=CONFIG` | REQUIRED FLAGS | Instance configuration defines the geographic placement and replication used by the instance partition. |
+| `gcloud spanner instance-partitions create` | `--description=DESCRIPTION` | REQUIRED FLAGS | Description of the instance partition. |
+| `gcloud spanner instance-partitions create` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud spanner instance-partitions create` | `--nodes=NODES` | OPTIONAL FLAGS | Number of nodes for the instance partition. |
+| `gcloud spanner instance-partitions create` | `--processing-units=PROCESSING_UNITS` | OPTIONAL FLAGS | Number of processing units for the instance partition. |
+| `gcloud spanner instance-partitions create` | `--autoscaling-storage-target=AUTOSCALING_STORAGE_TARGET` | OPTIONAL FLAGS | Specifies the target percentage of storage the autoscaled instance can utilize. |
+| `gcloud spanner instance-partitions create` | `--autoscaling-high-priority-cpu-target=AUTOSCALING_HIGH_PRIORITY_CPU_TARGET` | OPTIONAL FLAGS | Specifies the target percentage of high-priority CPU the autoscaled instance can utilize. |
+| `gcloud spanner instance-partitions create` | `--autoscaling-total-cpu-target=AUTOSCALING_TOTAL_CPU_TARGET` | OPTIONAL FLAGS | Specifies the target percentage of total CPU the autoscaled instance can utilize. |
+| `gcloud spanner instance-partitions create` | `--autoscaling-max-nodes=AUTOSCALING_MAX_NODES` | OPTIONAL FLAGS | Maximum number of nodes for the autoscaled instance. |
+| `gcloud spanner instance-partitions create` | `--autoscaling-min-nodes=AUTOSCALING_MIN_NODES` | OPTIONAL FLAGS | Minimum number of nodes for the autoscaled instance. |
+| `gcloud spanner instance-partitions create` | `--autoscaling-max-processing-units=AUTOSCALING_MAX_PROCESSING_UNITS` | OPTIONAL FLAGS | Maximum number of processing units for the autoscaled instance. |
+| `gcloud spanner instance-partitions create` | `--autoscaling-min-processing-units=AUTOSCALING_MIN_PROCESSING_UNITS` | OPTIONAL FLAGS | Minimum number of processing units for the autoscaled instance. |
+| `gcloud spanner instance-partitions delete` | `INSTANCE_PARTITION` | POSITIONAL ARGUMENTS | ID of the instance partition or fully qualified identifier for the instance partition. |
+| `gcloud spanner instance-partitions delete` | `--instance=INSTANCE` | POSITIONAL ARGUMENTS | The Cloud Spanner instance for the instance partition. |
+| `gcloud spanner instance-partitions describe` | `INSTANCE_PARTITION` | POSITIONAL ARGUMENTS | ID of the instance partition or fully qualified identifier for the instance partition. |
+| `gcloud spanner instance-partitions describe` | `--instance=INSTANCE` | POSITIONAL ARGUMENTS | The Cloud Spanner instance for the instance partition. |
+| `gcloud spanner instance-partitions list` | `--instance=INSTANCE` | FLAGS | ID of the instance or fully qualified identifier for the instance. |
+| `gcloud spanner instance-partitions list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud spanner instance-partitions list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud spanner instance-partitions list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud spanner instance-partitions list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud spanner instance-partitions update` | `INSTANCE_PARTITION` | POSITIONAL ARGUMENTS | ID of the instance partition or fully qualified identifier for the instance partition. |
+| `gcloud spanner instance-partitions update` | `--instance=INSTANCE` | POSITIONAL ARGUMENTS | The Cloud Spanner instance for the instance partition. |
+| `gcloud spanner instance-partitions update` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud spanner instance-partitions update` | `--description=DESCRIPTION` | FLAGS | Description of the instance partition. |
+| `gcloud spanner instance-partitions update` | `--nodes=NODES` | FLAGS | Number of nodes for the instance partition. |
+| `gcloud spanner instance-partitions update` | `--processing-units=PROCESSING_UNITS` | FLAGS | Number of processing units for the instance partition. |
+| `gcloud spanner instance-partitions update` | `--autoscaling-storage-target=AUTOSCALING_STORAGE_TARGET` | FLAGS | Specifies the target percentage of storage the autoscaled instance can utilize. |
+| `gcloud spanner instance-partitions update` | `--autoscaling-high-priority-cpu-target=AUTOSCALING_HIGH_PRIORITY_CPU_TARGET` | FLAGS | Specifies the target percentage of high-priority CPU the autoscaled instance can utilize. |
+| `gcloud spanner instance-partitions update` | `--autoscaling-total-cpu-target=AUTOSCALING_TOTAL_CPU_TARGET` | FLAGS | Specifies the target percentage of total CPU the autoscaled instance can utilize. |
+| `gcloud spanner instance-partitions update` | `--autoscaling-max-nodes=AUTOSCALING_MAX_NODES` | FLAGS | Maximum number of nodes for the autoscaled instance. |
+| `gcloud spanner instance-partitions update` | `--autoscaling-min-nodes=AUTOSCALING_MIN_NODES` | FLAGS | Minimum number of nodes for the autoscaled instance. |
+| `gcloud spanner instance-partitions update` | `--autoscaling-max-processing-units=AUTOSCALING_MAX_PROCESSING_UNITS` | FLAGS | Maximum number of processing units for the autoscaled instance. |
+| `gcloud spanner instance-partitions update` | `--autoscaling-min-processing-units=AUTOSCALING_MIN_PROCESSING_UNITS` | FLAGS | Minimum number of processing units for the autoscaled instance. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`INSTANCE_ID`, `INSTANCE_PARTITION_ID`), also in their descriptions.
 - Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
 - Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.

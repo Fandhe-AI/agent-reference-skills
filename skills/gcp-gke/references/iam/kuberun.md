@@ -6,18 +6,20 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions/kuberun
 
 ## Signature / Usage
 
-Predefined roles of `kuberun` (role ID, description, included permissions) and, for each permission, the roles that contain it.
+Predefined roles of `kuberun` (role ID, description, included permissions).
 
 ### Roles
 
 #### KubeRun Events Control Plane Service Agent (`roles/kuberun.eventsControlPlaneServiceAgent`)
 
-- Service account role used to setup authentication for the control plane used by KubeRun Events. > \[!WARNING\] > \*\*Warning:\*\* Do not grant service agent roles to any principals except service agents (https://docs.cloud.google.com/iam/docs/service-agents).
+- Service account role used to setup authentication for the control plane used by KubeRun Events.
+- **Warning:** Do not grant service agent roles to any principals except service agents (https://docs.cloud.google.com/iam/docs/service-agents).
 - Permissions (18): `cloudscheduler.jobs.create`, `cloudscheduler.jobs.delete`, `cloudscheduler.jobs.get`, `logging.sinks.create`, `logging.sinks.delete`, `logging.sinks.get`, `pubsub.subscriptions.create`, `pubsub.subscriptions.delete`, `pubsub.subscriptions.get`, `pubsub.topics.attachSubscription`, `pubsub.topics.create`, `pubsub.topics.delete`, `pubsub.topics.get`, `pubsub.topics.getIamPolicy`, `pubsub.topics.setIamPolicy`, `resourcemanager.projects.get`, `storage.buckets.get`, `storage.buckets.update`
 
 #### KubeRun Events Data Plane Service Agent (`roles/kuberun.eventsDataPlaneServiceAgent`)
 
-- Service account role used to setup authentication for the data plane used by KubeRun Events. > \[!WARNING\] > \*\*Warning:\*\* Do not grant service agent roles to any principals except service agents (https://docs.cloud.google.com/iam/docs/service-agents).
+- Service account role used to setup authentication for the data plane used by KubeRun Events.
+- **Warning:** Do not grant service agent roles to any principals except service agents (https://docs.cloud.google.com/iam/docs/service-agents).
 - Permissions (7): `cloudtrace.traces.patch`, `monitoring.timeSeries.create`, `pubsub.subscriptions.consume`, `pubsub.subscriptions.get`, `pubsub.topics.get`, `pubsub.topics.publish`, `resourcemanager.projects.get`
 
 ### Example: inspect a role

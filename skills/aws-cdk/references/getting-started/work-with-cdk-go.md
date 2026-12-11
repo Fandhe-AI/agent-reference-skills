@@ -93,7 +93,7 @@ The CDK provides variadic helper functions such as `jsii.Strings` for building s
 
 #### Working with any slice
 
-Certain constructs expect properties that are a list of multiple types (union types in TypeScript). In Go, these are as a slice of any (`*[]any`). The `any` ensures that the compiler will allow the assignment of different types there. Refer to the documentation for the ` [AWS CDK Go package](https://pkg.go.dev/github.com/aws/aws-cdk-go/awscdk/v2) ` to find out what the allowed types are.
+Certain constructs expect properties that are a list of multiple types (union types in TypeScript). In Go, these are as a slice of any (`*[]any`). The `any` ensures that the compiler will allow the assignment of different types there. Refer to the documentation for the [`AWS CDK Go package`](https://pkg.go.dev/github.com/aws/aws-cdk-go/awscdk/v2) to find out what the allowed types are.
 
 To work with such properties, use the helper functions provided by `jsii` to create slices of any from different types:
 - `jsii.AnySlice` 
@@ -124,12 +124,13 @@ If you encounter a compiler error like the following, it means that string slice
 Cannot use 'jsii.Strings("arn:aws:s3:::bucket1", "arn:aws:s3:::bucket2")' (type *[]*string) as the type *[]interface{}
 ```
 
-To resolve this error, replace `jsii.Strings()` with `jsii.AnyStrings()`. See this ` [CDK GitHub issue](https://github.com/aws/aws-cdk/issues/35630) ` for more context and additional solutions.
+To resolve this error, replace `jsii.Strings()` with `jsii.AnyStrings()`. See this [`CDK GitHub issue`](https://github.com/aws/aws-cdk/issues/35630) for more context and additional solutions.
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cdk/v2/guide/work-with-cdk-go.html (Markdown twin https://docs.aws.amazon.com/cdk/v2/guide/work-with-cdk-go.md; retrieved 2026-12-02; guide Document history latest entry 2026-10-10)
 - Dropped languages: go (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only). The `go` code blocks were removed; the prose and the untagged blocks (the `cdk init` command and the compiler error output) are kept.
+- Mechanical change: links that the Markdown twin wraps whole in a code span (a backtick before the opening bracket and after the closing parenthesis, so the link is not rendered) are written as links whose text is code-formatted, as on the rendered page; the text is unchanged.
 
 ## Related
 

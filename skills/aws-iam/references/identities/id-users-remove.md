@@ -55,43 +55,43 @@ Unlike the AWS Management Console, when you delete a IAM user with the AWS CLI, 
 
 1. Delete the user's password, if the user has one.
 
-   `[aws iam delete-login-profile](https://docs.aws.amazon.com/cli/latest/reference/iam/delete-login-profile.html)`
+   [`aws iam delete-login-profile`](https://docs.aws.amazon.com/cli/latest/reference/iam/delete-login-profile.html)
 
 1. Delete the user's access keys, if the user has them.
 
-   `[aws iam list-access-keys](https://docs.aws.amazon.com/cli/latest/reference/iam/list-access-keys.html)` (to list the user's access keys) and `[aws iam delete-access-key](https://docs.aws.amazon.com/cli/latest/reference/iam/delete-access-key.html)`
+   [`aws iam list-access-keys`](https://docs.aws.amazon.com/cli/latest/reference/iam/list-access-keys.html) (to list the user's access keys) and [`aws iam delete-access-key`](https://docs.aws.amazon.com/cli/latest/reference/iam/delete-access-key.html)
 
 1. Delete the user's signing certificate. Note that when you delete a security credential, it's gone forever and can't be retrieved.
 
-   `[aws iam list-signing-certificates](https://docs.aws.amazon.com/cli/latest/reference/iam/list-signing-certificates.html)` (to list the user's signing certificates) and `[aws iam delete-signing-certificate](https://docs.aws.amazon.com/cli/latest/reference/iam/delete-signing-certificate.html)`
+   [`aws iam list-signing-certificates`](https://docs.aws.amazon.com/cli/latest/reference/iam/list-signing-certificates.html) (to list the user's signing certificates) and [`aws iam delete-signing-certificate`](https://docs.aws.amazon.com/cli/latest/reference/iam/delete-signing-certificate.html)
 
 1. Delete the user's SSH public key, if the user has them.
 
-   `[aws iam list-ssh-public-keys](https://docs.aws.amazon.com/cli/latest/reference/iam/list-ssh-public-keys.html)` (to list the user's SSH public keys) and `[aws iam delete-ssh-public-key](https://docs.aws.amazon.com/cli/latest/reference/iam/delete-ssh-public-key.html)`
+   [`aws iam list-ssh-public-keys`](https://docs.aws.amazon.com/cli/latest/reference/iam/list-ssh-public-keys.html) (to list the user's SSH public keys) and [`aws iam delete-ssh-public-key`](https://docs.aws.amazon.com/cli/latest/reference/iam/delete-ssh-public-key.html)
 
 1. Delete the user's Git credentials.
 
-   `[aws iam list-service-specific-credentials](https://docs.aws.amazon.com/cli/latest/reference/iam/list-service-specific-credentials.html)` (to list the user's git credentials) and `[aws iam delete-service-specific-credential](https://docs.aws.amazon.com/cli/latest/reference/iam/delete-service-specific-credential.html)`
+   [`aws iam list-service-specific-credentials`](https://docs.aws.amazon.com/cli/latest/reference/iam/list-service-specific-credentials.html) (to list the user's git credentials) and [`aws iam delete-service-specific-credential`](https://docs.aws.amazon.com/cli/latest/reference/iam/delete-service-specific-credential.html)
 
 1. Deactivate the user's multi-factor authentication (MFA) device, if the user has one.
 
-   `[aws iam list-mfa-devices](https://docs.aws.amazon.com/cli/latest/reference/iam/list-mfa-devices.html)` (to list the user's MFA devices), `[aws iam deactivate-mfa-device](https://docs.aws.amazon.com/cli/latest/reference/iam/deactivate-mfa-device.html)` (to deactivate the device), and `[aws iam delete-virtual-mfa-device](https://docs.aws.amazon.com/cli/latest/reference/iam/delete-virtual-mfa-device.html)` (to permanently delete a virtual MFA device)
+   [`aws iam list-mfa-devices`](https://docs.aws.amazon.com/cli/latest/reference/iam/list-mfa-devices.html) (to list the user's MFA devices), [`aws iam deactivate-mfa-device`](https://docs.aws.amazon.com/cli/latest/reference/iam/deactivate-mfa-device.html) (to deactivate the device), and [`aws iam delete-virtual-mfa-device`](https://docs.aws.amazon.com/cli/latest/reference/iam/delete-virtual-mfa-device.html) (to permanently delete a virtual MFA device)
 
 1. Delete the user's inline policies.
 
-   `[aws iam list-user-policies](https://docs.aws.amazon.com/cli/latest/reference/iam/list-user-policies.html)` (to list the inline policies for the user) and [`aws iam delete-user-policy`](https://docs.aws.amazon.com/cli/latest/reference/iam/delete-user-policy.html) (to delete the policy)
+   [`aws iam list-user-policies`](https://docs.aws.amazon.com/cli/latest/reference/iam/list-user-policies.html) (to list the inline policies for the user) and [`aws iam delete-user-policy`](https://docs.aws.amazon.com/cli/latest/reference/iam/delete-user-policy.html) (to delete the policy)
 
 1. Detach any managed policies that are attached to the user.
 
-   `[aws iam list-attached-user-policies](https://docs.aws.amazon.com/cli/latest/reference/iam/list-attached-user-policies.html)` (to list the managed policies attached to the user) and [`aws iam detach-user-policy`](https://docs.aws.amazon.com/cli/latest/reference/iam/detach-user-policy.html) (to detach the policy)
+   [`aws iam list-attached-user-policies`](https://docs.aws.amazon.com/cli/latest/reference/iam/list-attached-user-policies.html) (to list the managed policies attached to the user) and [`aws iam detach-user-policy`](https://docs.aws.amazon.com/cli/latest/reference/iam/detach-user-policy.html) (to detach the policy)
 
 1. Remove the user from any IAM groups.
 
-   `[aws iam list-groups-for-user](https://docs.aws.amazon.com/cli/latest/reference/iam/list-groups-for-user.html)` (to list the IAM groups to which the user belongs) and `[aws iam remove-user-from-group](https://docs.aws.amazon.com/cli/latest/reference/iam/remove-user-from-group.html)`
+   [`aws iam list-groups-for-user`](https://docs.aws.amazon.com/cli/latest/reference/iam/list-groups-for-user.html) (to list the IAM groups to which the user belongs) and [`aws iam remove-user-from-group`](https://docs.aws.amazon.com/cli/latest/reference/iam/remove-user-from-group.html)
 
 1. Delete the user.
 
-   `[aws iam delete-user](https://docs.aws.amazon.com/cli/latest/reference/iam/delete-user.html)`
+   [`aws iam delete-user`](https://docs.aws.amazon.com/cli/latest/reference/iam/delete-user.html)
 
 ### Deactivating an IAM user
 
@@ -144,6 +144,7 @@ The following policy includes a condition that starts the policy on December 24,
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_users_remove.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/id_users_remove.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
 - Caution: deleting an IAM user and its credentials cannot be undone; review last accessed information first, and run the CLI steps against the intended user name only.
 - Caution: the deactivation policies are Deny statements with `"Action": "*"` and `"Resource": "*"`; attach them only to the intended user (not to administrators or yourself), and replace the example dates before use.
+- Mechanical change: links that the Markdown twin wraps whole in a code span (a backtick before the opening bracket and after the closing parenthesis, so the link is not rendered) are written as links whose text is code-formatted, as on the rendered page; the text is unchanged.
 
 ## Related
 

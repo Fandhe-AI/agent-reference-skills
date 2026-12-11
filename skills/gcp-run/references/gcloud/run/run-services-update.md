@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud run services update
 
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud run services update - update Cloud Run environment variables and
@@ -76,7 +78,8 @@ EXAMPLES
     To update one or more env vars:
 
         $ gcloud run services update myservice \
-          --update-env-vars=KEY1=VALUE1,KEY2=VALUE2
+          --update-env-vars=KEY1=VALUE1,KEY2=VALUE2 \
+          --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Service resource - Service to update the configuration of. The arguments
@@ -853,11 +856,105 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud run services update` | `[SERVICE]` | POSITIONAL ARGUMENTS | ID of the service or fully qualified identifier for the service. |
+| `gcloud run services update` | `--namespace=NAMESPACE` | POSITIONAL ARGUMENTS | Specific to Cloud Run for Anthos: Kubernetes namespace for the service. |
+| `gcloud run services update` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud run services update` | `--breakglass=JUSTIFICATION` | FLAGS | Justification to bypass Binary Authorization policy constraints and allow the operation. |
+| `gcloud run services update` | `--clear-vpc-connector` | FLAGS | Remove the VPC connector for this resource. |
+| `gcloud run services update` | `--concurrency=CONCURRENCY` | FLAGS | Set the maximum number of concurrent requests allowed per container instance. |
+| `gcloud run services update` | `--container=CONTAINER` | FLAGS | Specifies a container by name. |
+| `gcloud run services update` | `--[no-]cpu-boost` | FLAGS | Whether to allocate extra CPU to containers on startup to reduce the perceived latency of a cold start request. |
+| `gcloud run services update` | `--[no-]cpu-throttling` | FLAGS | Whether to throttle the CPU when the container is not actively serving requests. |
+| `gcloud run services update` | `--[no-]default-url` | FLAGS | Toggles the default url for a run service. |
+| `gcloud run services update` | `--[no-]deploy-health-check` | FLAGS | Schedules a single instance of the Revision and waits for it to pass its startup probe for the deployment to succeed. |
+| `gcloud run services update` | `--execution-environment=EXECUTION_ENVIRONMENT` | FLAGS | Selects the execution environment where the application will run. |
+| `gcloud run services update` | `--gpu-type=GPU_TYPE` | FLAGS | The GPU type to use. |
+| `gcloud run services update` | `--[no-]gpu-zonal-redundancy` | FLAGS | Set GPU zonal redundancy. |
+| `gcloud run services update` | `--[no-]iap` | FLAGS | Whether to enable IAP for the Service. |
+| `gcloud run services update` | `--ingress=INGRESS` | FLAGS | Set the ingress traffic sources allowed to call the service. Default: "all". |
+| `gcloud run services update` | `--[no-]invoker-iam-check` | FLAGS | Optionally disable invoker IAM checks. |
+| `gcloud run services update` | `--max=MAX` | FLAGS | The maximum number of container instances to run for this Service. |
+| `gcloud run services update` | `--max-instances=MAX_INSTANCES` | FLAGS | The maximum number of container instances for this Revision to run or 'default' to remove. |
+| `gcloud run services update` | `--min=MIN` | FLAGS | The minimum number of container instances to run for this Service or 'default' to remove. |
+| `gcloud run services update` | `--min-instances=MIN_INSTANCES` | FLAGS | The minimum number of container instances to run for this Revision or 'default' to remove. |
+| `gcloud run services update` | `--region=REGION` | FLAGS | Region in which the resource can be found. |
+| `gcloud run services update` | `--remove-containers=[CONTAINER,...]` | FLAGS | List of containers to remove. |
+| `gcloud run services update` | `--revision-suffix=REVISION_SUFFIX` | FLAGS | Specify the suffix of the revision name. |
+| `gcloud run services update` | `--scaling=SCALING` | FLAGS | The scaling mode to use for this service. |
+| `gcloud run services update` | `--scaling-concurrency-target=SCALING_CONCURRENCY_TARGET` | FLAGS | This represents the concurrency utilization target threshold for scaling up new instances. |
+| `gcloud run services update` | `--scaling-cpu-target=SCALING_CPU_TARGET` | FLAGS | This represents the CPU utilization target threshold for scaling up new instances. |
+| `gcloud run services update` | `--service-account=SERVICE_ACCOUNT` | FLAGS | the email address of an IAM service account associated with the revision of the service. |
+| `gcloud run services update` | `--[no-]session-affinity` | FLAGS | Whether to enable session affinity for connections to the service. |
+| `gcloud run services update` | `--tag=TAG` | FLAGS | Traffic tag to assign to the newly created revision. |
+| `gcloud run services update` | `--timeout=TIMEOUT` | FLAGS | Set the maximum request execution time (timeout). |
+| `gcloud run services update` | `--no-traffic` | FLAGS | True to avoid sending traffic to the revision being deployed. |
+| `gcloud run services update` | `--vpc-connector=VPC_CONNECTOR` | FLAGS | Set a VPC connector for this resource. |
+| `gcloud run services update` | `--vpc-egress=VPC_EGRESS` | FLAGS | Specify which of the outbound traffic to send through Direct VPC egress or the VPC connector for this resource. |
+| `gcloud run services update` | `--add-cloudsql-instances=[CLOUDSQL-INSTANCES,...]` | FLAGS | Append the given values to the current Cloud SQL instances. |
+| `gcloud run services update` | `--clear-cloudsql-instances` | FLAGS | Empty the current Cloud SQL instances. |
+| `gcloud run services update` | `--remove-cloudsql-instances=[CLOUDSQL-INSTANCES,...]` | FLAGS | Remove the given values from the current Cloud SQL instances. |
+| `gcloud run services update` | `--set-cloudsql-instances=[CLOUDSQL-INSTANCES,...]` | FLAGS | Completely replace the current Cloud SQL instances with the given values. |
+| `gcloud run services update` | `--add-custom-audiences=[CUSTOM-AUDIENCES,...]` | FLAGS | Append the given values to the current custom audiences. |
+| `gcloud run services update` | `--clear-custom-audiences` | FLAGS | Empty the current custom audiences. |
+| `gcloud run services update` | `--remove-custom-audiences=[CUSTOM-AUDIENCES,...]` | FLAGS | Remove the given values from the current custom audiences. |
+| `gcloud run services update` | `--set-custom-audiences=[CUSTOM-AUDIENCES,...]` | FLAGS | Completely replace the current custom audiences with the given values. |
+| `gcloud run services update` | `--add-volume=[KEY=VALUE,...]` | FLAGS | Adds a volume to the Cloud Run resource. |
+| `gcloud run services update` | `--clear-volumes` | FLAGS | Remove all existing volumes from the Cloud Run resource, including volumes mounted as secrets |
+| `gcloud run services update` | `--remove-volume=[VOLUME,...]` | FLAGS | Removes volumes from the Cloud Run resource. |
+| `gcloud run services update` | `--add-volume-mount=[volume=NAME,mount-path=MOUNT_PATH,...]` | FLAGS | Adds a mount to the current container. |
+| `gcloud run services update` | `--args=[ARG,...]` | FLAGS | Comma-separated arguments passed to the command run by the container image. |
+| `gcloud run services update` | `--clear-volume-mounts` | FLAGS | Remove all existing mounts from the current container. |
+| `gcloud run services update` | `--command=[COMMAND,...]` | FLAGS | Entrypoint for the container image. |
+| `gcloud run services update` | `--cpu=CPU` | FLAGS | Set a CPU limit in Kubernetes cpu units. |
+| `gcloud run services update` | `--depends-on=[CONTAINER,...]` | FLAGS | List of container dependencies to add to the current container. |
+| `gcloud run services update` | `--gpu=GPU` | FLAGS | Cloud Run supports values 0 or 1. 1 gpu also requires a minimum 4 --cpu value and a minimum 16Gi --memory value. |
+| `gcloud run services update` | `--image=IMAGE` | FLAGS | Name of the container image to deploy (e.g. us-docker.pkg.dev/cloudrun/container/hello:latest). |
+| `gcloud run services update` | `--liveness-probe=[KEY=VALUE,...]` | FLAGS | Comma separated settings for liveness probe in the form KEY=VALUE. |
+| `gcloud run services update` | `--memory=MEMORY` | FLAGS | Set a memory limit. |
+| `gcloud run services update` | `--port=PORT` | FLAGS | Container port to receive requests at. |
+| `gcloud run services update` | `--readiness-probe=[KEY=VALUE,...]` | FLAGS | Comma separated settings for readiness probe in the form KEY=VALUE. |
+| `gcloud run services update` | `--remove-volume-mount=[MOUNT_PATH,...]` | FLAGS | Removes the volume mounted at the specified path from the current container. |
+| `gcloud run services update` | `--startup-probe=[KEY=VALUE,...]` | FLAGS | Comma separated settings for startup probe in the form KEY=VALUE. |
+| `gcloud run services update` | `--[no-]use-http2` | FLAGS | Whether to use HTTP/2 for connections to the service. |
+| `gcloud run services update` | `--workdir=WORKDIR` | FLAGS | Working directory of the container process. |
+| `gcloud run services update` | `--clear-env-vars` | FLAGS | Remove all environment variables. |
+| `gcloud run services update` | `--env-vars-file=FILE_PATH` | FLAGS | Path to a local YAML or ENV file with definitions for all environment variables. |
+| `gcloud run services update` | `--set-env-vars=[KEY=VALUE,...]` | FLAGS | List of key-value pairs to set as environment variables. |
+| `gcloud run services update` | `--remove-env-vars=[KEY,...]` | FLAGS | List of environment variables to be removed. |
+| `gcloud run services update` | `--update-env-vars=[KEY=VALUE,...]` | FLAGS | List of key-value pairs to set as environment variables. |
+| `gcloud run services update` | `--clear-secrets` | FLAGS | Remove all secrets. |
+| `gcloud run services update` | `--set-secrets=[KEY=VALUE,...]` | FLAGS | List of key-value pairs to set as secrets. |
+| `gcloud run services update` | `--remove-secrets=[KEY,...]` | FLAGS | List of secrets to be removed. |
+| `gcloud run services update` | `--update-secrets=[KEY=VALUE,...]` | FLAGS | List of key-value pairs to set as secrets. |
+| `gcloud run services update` | `--binary-authorization=POLICY` | FLAGS | Binary Authorization policy to check against. |
+| `gcloud run services update` | `--clear-binary-authorization` | FLAGS | Remove any previously set Binary Authorization policy. |
+| `gcloud run services update` | `--clear-encryption-key-shutdown-hours` | FLAGS | Remove any previously set CMEK key shutdown hours setting. |
+| `gcloud run services update` | `--encryption-key-shutdown-hours=ENCRYPTION_KEY_SHUTDOWN_HOURS` | FLAGS | The number of hours to wait before an automatic shutdown server after CMEK key revocation is detected. |
+| `gcloud run services update` | `--clear-key` | FLAGS | Remove any previously set CMEK key reference. |
+| `gcloud run services update` | `--key=KEY` | FLAGS | CMEK key reference to encrypt the container with. |
+| `gcloud run services update` | `--clear-labels` | FLAGS | Remove all labels. |
+| `gcloud run services update` | `--remove-labels=[KEY,...]` | FLAGS | List of label keys to remove. |
+| `gcloud run services update` | `--labels=[KEY=VALUE,...]` | FLAGS | List of label KEY=VALUE pairs to add. |
+| `gcloud run services update` | `--update-labels=[KEY=VALUE,...]` | FLAGS | List of label KEY=VALUE pairs to update. |
+| `gcloud run services update` | `--clear-network` | FLAGS | Disconnect this Cloud Run service from the VPC network it is connected to. |
+| `gcloud run services update` | `--network=NETWORK` | FLAGS | The VPC network that the Cloud Run service will be able to send traffic to. |
+| `gcloud run services update` | `--subnet=SUBNET` | FLAGS | The VPC subnetwork that the Cloud Run service will get IPs from. |
+| `gcloud run services update` | `--clear-network-tags` | FLAGS | Clears all existing network tags from the Cloud Run service. |
+| `gcloud run services update` | `--network-tags=[TAG,...]` | FLAGS | Applies the given network tags (comma separated) to the Cloud Run service. |
+| `gcloud run services update` | `--clear-post-key-revocation-action-type` | FLAGS | Remove any previously set post CMEK key revocation action type. |
+| `gcloud run services update` | `--post-key-revocation-action-type=POST_KEY_REVOCATION_ACTION_TYPE` | FLAGS | Action type after CMEK key revocation. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
 - Deprecated (quoted from the 593.0.0 help; the migration target is the one the help names): `gcloud run services update --vpc-egress all`: "(DEPRECATED) Sends all outbound traffic through Direct VPC egress or the VPC connector. Provides the same functionality as 'all-traffic'. Prefer to use 'all-traffic' instead.".
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/run/services/update (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

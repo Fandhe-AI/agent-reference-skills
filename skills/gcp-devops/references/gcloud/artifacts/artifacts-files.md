@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud artifacts files delete
 
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder, and adds `--location=LOCATION`, `--repository=REPOSITORY`, which the SYNOPSIS requires; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud artifacts files delete - delete an Artifact Registry file
@@ -31,7 +33,10 @@ EXAMPLES
     To delete a file named pkg:1.0.0:file1.txt under the current project,
     repository, and location, run:
 
-        $ gcloud artifacts files delete pkg:v0.0.1:file1.txt
+        $ gcloud artifacts files delete pkg:v0.0.1:file1.txt \
+            --project=PROJECT_ID \
+            --location=LOCATION \
+            --repository=REPOSITORY
 
 POSITIONAL ARGUMENTS
      File resource - The Artifact Registry file to delete. The arguments in
@@ -99,6 +104,8 @@ API REFERENCE
 
 ### gcloud artifacts files describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder, and adds `--location=LOCATION`, `--repository=REPOSITORY`, which the SYNOPSIS requires with the short ID, for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud artifacts files describe - describe an Artifact Registry file
@@ -121,7 +128,10 @@ EXAMPLES
     To describe a file named my-file.txt under the current project, repository,
     and location, run:
 
-        $ gcloud artifacts files describe my-file.txt
+        $ gcloud artifacts files describe my-file.txt \
+            --project=PROJECT_ID \
+            --location=LOCATION \
+            --repository=REPOSITORY
 
 POSITIONAL ARGUMENTS
      File resource - The Artifact Registry file to describe. The arguments in
@@ -184,6 +194,8 @@ API REFERENCE
 
 ### gcloud artifacts files download
 
+Adapted (not in the official docs): in this help text, the `download` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`REPOSITORY_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud artifacts files download - download an Artifact Registry file
@@ -199,26 +211,26 @@ DESCRIPTION
     Downloads an Artifact Registry file based on file name.
 
 EXAMPLES
-    To download a file named myfile in project my-project under repository
-    my-repo in us-central1 to the local path ~/:
+    To download a file named myfile in project PROJECT_ID under repository
+    REPOSITORY_ID in us-central1 to the local path ~/:
 
         $ gcloud artifacts files download --location=us-central1 \
-          --project=my-project --repository=my-repo --destination=~/ \
+          --project=PROJECT_ID --repository=REPOSITORY_ID --destination=~/ \
           myfile
 
-    To download a file named myfile in project my-project under repository
-    my-repo in us-central1 to the local path ~/ using parallel multipart
+    To download a file named myfile in project PROJECT_ID under repository
+    REPOSITORY_ID in us-central1 to the local path ~/ using parallel multipart
     download with 4 threads:
 
         $ gcloud artifacts files download --location=us-central1 \
-          --project=my-project --repository=my-repo --destination=~/ \
+          --project=PROJECT_ID --repository=REPOSITORY_ID --destination=~/ \
           --parallelism=4 myfile
 
-    To download a file named myfile in project my-project under repository
-    my-repo in us-central1 to the local path ~/ with file overwriting enabled:
+    To download a file named myfile in project PROJECT_ID under repository
+    REPOSITORY_ID in us-central1 to the local path ~/ with file overwriting enabled:
 
         $ gcloud artifacts files download --location=us-central1 \
-          --project=my-project --repository=my-repo --destination=~/ \
+          --project=PROJECT_ID --repository=REPOSITORY_ID --destination=~/ \
           myfile --allow-overwrite
 
 POSITIONAL ARGUMENTS
@@ -290,6 +302,8 @@ GCLOUD WIDE FLAGS
 
 ### gcloud artifacts files list
 
+Adapted (not in the official docs): in this help text, example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud artifacts files list - list Artifact Registry files
@@ -336,19 +350,16 @@ EXAMPLES
     To list files with name as my-file:
 
         $ gcloud artifacts files list \
-          --filter='name="projects/my-project/locations/us/repositories/my\
-        -repo/files/my-file"'
+          --filter='name="projects/my-project/locations/us/repositories/my-repo/files/my-file"'
 
     To list files with a given partial name, use * to match any character in
     name:
 
         $ gcloud artifacts files list \
-          --filter='name="projects/my-project/locations/us/repositories/my\
-        -repo/files/*file"'
+          --filter='name="projects/my-project/locations/us/repositories/my-repo/files/*file"'
 
         $ gcloud artifacts files list \
-          --filter='name="projects/my-project/locations/us/repositories/my\
-        -repo/files/my-*"'
+          --filter='name="projects/my-project/locations/us/repositories/my-repo/files/my-*"'
 
     To list files that have annotations:
 
@@ -473,20 +484,9 @@ NOTES
         $ gcloud beta artifacts files list
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
-
-```bash
-gcloud artifacts files list \
-    --filter='name="projects/my-project/locations/us/repositories/my-repo/files/my-file"'
-
-gcloud artifacts files list \
-    --filter='name="projects/my-project/locations/us/repositories/my-repo/files/*file"'
-
-gcloud artifacts files list \
-    --filter='name="projects/my-project/locations/us/repositories/my-repo/files/my-*"'
-```
-
 ### gcloud artifacts files update
+
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder, and adds `--location=LOCATION`, `--repository=REPOSITORY`, which the SYNOPSIS requires; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -508,11 +508,17 @@ EXAMPLES
     CAUTION: This command will overwrite any existing annotations on the file.
 
         $ gcloud artifacts files update my-file.txt \
-          --annotations=key1=value1,key2=value2
+          --annotations=key1=value1,key2=value2 \
+          --project=PROJECT_ID \
+          --location=LOCATION \
+          --repository=REPOSITORY
 
     To clear all annotations on the file run the following command:
 
-        $ gcloud artifacts files update my-file.txt --annotations={}
+        $ gcloud artifacts files update my-file.txt --annotations={} \
+            --project=PROJECT_ID \
+            --location=LOCATION \
+            --repository=REPOSITORY
 
 POSITIONAL ARGUMENTS
      File resource - The Artifact Registry file to update. The arguments in
@@ -599,6 +605,8 @@ API REFERENCE
 
 ### gcloud artifacts files upload
 
+Adapted (not in the official docs): in this help text, the `upload` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud artifacts files upload - uploads files to Artifact Registry
@@ -618,21 +626,21 @@ EXAMPLES
     "us-central1":
 
         $ gcloud artifacts files upload --location=us-central1 \
-          --project=myproject --repository=myrepo --file=myfile \
+          --project=PROJECT_ID --repository=myrepo --file=myfile \
           --source=/path/to/file/
 
     To upload an artifact file located in /path/to/file/ to a repository in
     "us-central1":
 
         $ gcloud artifacts files upload --location=us-central1 \
-          --project=myproject --repository=myrepo --file=myfile \
+          --project=PROJECT_ID --repository=myrepo --file=myfile \
           --source=/path/to/file/ --file-type=artifact
 
     To upload all files located in directory /path/to/file/ to a repository in
     "us-central1" as attachment files:
 
         $ gcloud artifacts files upload --location=us-central1 \
-          --project=myproject --repository=myrepo \
+          --project=PROJECT_ID --repository=myrepo \
           --source-directory=/path/to/file/ --file-type=attachment
 
 REQUIRED FLAGS
@@ -729,11 +737,54 @@ SYNOPSIS
         [--sort-by=[FIELD,...]] [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud artifacts files delete` | `FILE` | POSITIONAL ARGUMENTS | ID of the file or fully qualified identifier for the file. |
+| `gcloud artifacts files delete` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Location of the file. |
+| `gcloud artifacts files delete` | `--repository=REPOSITORY` | POSITIONAL ARGUMENTS | The repository associated with the file. |
+| `gcloud artifacts files delete` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud artifacts files describe` | `FILE` | POSITIONAL ARGUMENTS | ID of the file or fully qualified identifier for the file. |
+| `gcloud artifacts files describe` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Location of the file. |
+| `gcloud artifacts files describe` | `--repository=REPOSITORY` | POSITIONAL ARGUMENTS | The repository associated with the file. |
+| `gcloud artifacts files download` | `FILE` | POSITIONAL ARGUMENTS | ID of the file or fully qualified identifier for the file. |
+| `gcloud artifacts files download` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Location of the file. |
+| `gcloud artifacts files download` | `--repository=REPOSITORY` | POSITIONAL ARGUMENTS | Repository of the file. |
+| `gcloud artifacts files download` | `--destination=DESTINATION` | REQUIRED FLAGS | The path where you want to download the file. |
+| `gcloud artifacts files download` | `--allow-overwrite` | OPTIONAL FLAGS | If specified, the command overwrites an existing file |
+| `gcloud artifacts files download` | `--local-filename=LOCAL_FILENAME` | OPTIONAL FLAGS | If specified, the name of the downloaded file on the local system is set to the value you use for LOCAL\_FILENAME. |
+| `gcloud artifacts files download` | `--parallelism=PARALLELISM` | OPTIONAL FLAGS | Specifies the number of threads to use for downloading the file in parallel. |
+| `gcloud artifacts files list` | `--package=PACKAGE` | FLAGS | List all files in a specified artifact, such as a container image or a language package. |
+| `gcloud artifacts files list` | `--tag=TAG` | FLAGS | List all files in the artifact version with the specified tag. |
+| `gcloud artifacts files list` | `--version=VERSION` | FLAGS | List all files in the specified artifact version. |
+| `gcloud artifacts files list` | `--location=LOCATION` | FLAGS | Location of the repository. |
+| `gcloud artifacts files list` | `--repository=REPOSITORY` | FLAGS | ID of the repository or fully qualified identifier for the repository. |
+| `gcloud artifacts files list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud artifacts files list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud artifacts files list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud artifacts files list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud artifacts files update` | `FILE` | POSITIONAL ARGUMENTS | ID of the file or fully qualified identifier for the file. |
+| `gcloud artifacts files update` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Location of the file. |
+| `gcloud artifacts files update` | `--repository=REPOSITORY` | POSITIONAL ARGUMENTS | The repository associated with the file. |
+| `gcloud artifacts files update` | `--annotations=[KEY=VALUE,...]` | FLAGS | List of annotations in the format of KEY=VALUE pairs to add, update, or remove. |
+| `gcloud artifacts files upload` | `--source=SOURCE` | REQUIRED FLAGS | The path to the file you are uploading. |
+| `gcloud artifacts files upload` | `--source-directory=SOURCE_DIRECTORY` | REQUIRED FLAGS | The directory you are uploading. |
+| `gcloud artifacts files upload` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud artifacts files upload` | `--file=FILE` | OPTIONAL FLAGS | The name under which the file will be uploaded. |
+| `gcloud artifacts files upload` | `--file-type=FILE_TYPE` | OPTIONAL FLAGS | The type of the file to upload. Default: "attachment". |
+| `gcloud artifacts files upload` | `--skip-existing` | OPTIONAL FLAGS | If specified, skip uploading files that already exist in the repository, and continue to upload the remaining files. |
+| `gcloud artifacts files upload` | `--location=LOCATION` | OPTIONAL FLAGS | Location of the repository. |
+| `gcloud artifacts files upload` | `--repository=REPOSITORY` | OPTIONAL FLAGS | ID of the repository or fully qualified identifier for the repository. |
+
 ## Notes
 
-- Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `delete` / `download` / `update` / `upload` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`REPOSITORY_ID`), also in their descriptions. Examples that omit the `--location` / `--repository` of the resource that the SYNOPSIS requires (gcloud 593.0.0 otherwise fails with "Error parsing [...]") add `--location=LOCATION`, `--repository=REPOSITORY`.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it. Those that omit the `--location` / `--repository` that the SYNOPSIS requires with the short ID (gcloud 593.0.0 otherwise fails with "Error parsing [...]") add `--location=LOCATION`, `--repository=REPOSITORY`.
+- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/artifacts/files (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

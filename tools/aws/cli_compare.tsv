@@ -1,0 +1,462 @@
+ns	model	ref	model_cmds	ref_only	model_only
+abuse-signal	abuse-signal	4	3	wait	
+accessanalyzer	accessanalyzer	39	39		
+account-access-runtime	account-access-runtime	2	2		
+account-access	account-access	12	11	wait	
+account	account	18	18		
+acm-pca	acm-pca	24	23	wait	
+acm	acm	56	55	wait	
+agent-discovery	agent-discovery	1	1		
+agent-registry-control	agent-registry-control	25	24	wait	
+agent-registry	agent-registry	7	3	install-skill list-skills sign-out uninstall-skill	
+agent-toolkit	-	9	0	add-skill check-skill-updates get-skill-file get-skill-metadata list-available-skills list-installed-skills remove-skill search-skills update-skill	
+aiops	aiops	11	11		
+amp	amp	45	44	wait	
+amplify	amplify	37	37		
+amplifybackend	amplifybackend	31	31		
+amplifyuibuilder	amplifyuibuilder	28	28		
+apigateway	api-gateway	124	124		
+apigatewaymanagementapi	apigatewaymanagementapi	3	3		
+apigatewayv2	apigatewayv2	103	103		
+apiportal	apiportal	46	46		
+appconfig	appconfig	56	56	wait	get-configuration
+appconfigcloudextension	appconfigcloudextension	2	2		
+appconfigdata	appconfigdata	2	2		
+appfabric	appfabric	26	26		
+appflow	appflow	25	25		
+appintegrations	appintegrations	23	23		
+application-autoscaling	application-auto-scaling	14	14		
+application-insights	application-insights	33	33		
+application-signals	application-signals	30	30		
+applicationcostprofiler	applicationcostprofiler	6	6		
+appmesh	app-mesh	38	38		
+appmonetization	appmonetization	48	48		
+apprunner	apprunner	37	37		
+appstream	appstream	91	90	wait	
+appsync	appsync	74	74		
+arc-region-switch	arc-region-switch	23	22	wait	
+arc-zonal-shift	arc-zonal-shift	15	15		
+artifact	artifact	17	17		
+athena	athena	75	75		
+auditmanager	auditmanager	62	62		
+autoscaling-plans	auto-scaling-plans	6	6		
+autoscaling	auto-scaling	68	68		
+b2bi	b2bi	31	30	wait	
+backup-external	backup-external	31	31		
+backup-gateway	backup-gateway	25	25		
+backup	backup	116	116		
+backupsearch	backupsearch	12	12		
+batch	batch	48	48		
+bcm-dashboards	bcm-dashboards	15	15		
+bcm-data-exports	bcm-data-exports	12	12		
+bcm-pricing-calculator	bcm-pricing-calculator	37	37		
+bcm-recommended-actions	bcm-recommended-actions	1	1		
+bedrock-agent-runtime	bedrock-agent-runtime	29	29		
+bedrock-agent	bedrock-agent	86	86		
+bedrock-agentcore-control	bedrock-agentcore-control	176	175	wait	
+bedrock-agentcore	bedrock-agentcore	79	79		
+bedrock-data-automation-runtime	bedrock-data-automation-runtime	6	6		
+bedrock-data-automation	bedrock-data-automation	27	27		
+bedrock-runtime	bedrock-runtime	8	8		
+bedrock	bedrock	133	133		
+billing	billing	34	34		
+billingconductor	billingconductor	34	34		
+braket	braket	17	17		
+budgets	budgets	26	26		
+ce	cost-explorer	47	47		
+chatbot	chatbot	34	34		
+chime-sdk-identity	chime-sdk-identity	30	30		
+chime-sdk-media-pipelines	chime-sdk-media-pipelines	31	31		
+chime-sdk-meetings	chime-sdk-meetings	16	16		
+chime-sdk-messaging	chime-sdk-messaging	51	51		
+chime-sdk-voice	chime-sdk-voice	86	96		create-proxy-session delete-proxy-session delete-voice-connector-proxy get-proxy-session get-sip-media-application-alexa-skill-configuration get-voice-connector-proxy list-proxy-sessions put-sip-media-application-alexa-skill-configuration put-voice-connector-proxy update-proxy-session
+chime	chime	62	62		
+cleanrooms	cleanrooms	103	103		
+cleanroomsml	cleanroomsml	59	59		
+cli-dev	-	0	0		
+cloud9	cloud9	13	13		
+cloudcontrol	cloudcontrol	9	8	wait	
+clouddirectory	clouddirectory	66	66		
+cloudextensions	cloudextensions	16	16		
+cloudformation	cloudformation	95	92	deploy package wait	
+cloudfront-keyvaluestore	cloudfront-keyvaluestore	6	6		
+cloudfront	cloudfront	170	167	sign sign-cookies wait	
+cloudhsm	cloudhsm	0	20		add-tags-to-resource create-hapg create-hsm create-luna-client delete-hapg delete-hsm delete-luna-client describe-hapg describe-hsm describe-luna-client get-config list-available-zones list-hapgs list-hsms list-luna-clients list-tags-for-resource modify-hapg modify-hsm modify-luna-client remove-tags-from-resource
+cloudhsmv2	cloudhsm-v2	18	18		
+cloudsearch	cloudsearch	26	26		
+cloudsearchdomain	cloudsearch-domain	3	3		
+cloudtrail-data	cloudtrail-data	1	1		
+cloudtrail	cloudtrail	62	60	validate-logs verify-query-results	
+cloudwatch	cloudwatch	60	59	wait	
+cloudwatchomni	cloudwatchomni	90	90		
+codeartifact	codeartifact	49	48	login	
+codebuild	codebuild	59	59		
+codecatalyst	codecatalyst	38	38		
+codecommit	codecommit	81	80	credential-helper	
+codeconnections	codeconnections	27	27		
+codeguru-reviewer	codeguru-reviewer	15	14	wait	
+codeguru-security	codeguru-security	13	13		
+codeguruprofiler	codeguruprofiler	23	23		
+codepipeline	codepipeline	44	44		
+codestar-connections	codestar-connections	27	27		
+codestar-notifications	codestar-notifications	13	13		
+cognito-identity	cognito-identity	23	23		
+cognito-idp	cognito-identity-provider	153	153		
+cognito-sync	cognito-sync	17	17		
+comprehend	comprehend	85	85		
+comprehendmedical	comprehendmedical	25	26		detect-entities
+compute-optimizer-automation	compute-optimizer-automation	27	27		
+compute-optimizer	compute-optimizer	28	28		
+configservice	config-service	104	102	get-status subscribe	
+configure	-	11	0	add-model agent-toolkit export-credentials get import list list-profiles mfa-login set sso sso-session	
+connect-contact-lens	connect-contact-lens	1	1		
+connect	connect	405	405		
+connectcampaigns	connectcampaigns	22	22		
+connectcampaignsv2	connectcampaignsv2	37	37		
+connectcases	connectcases	47	47		
+connecthealth	connecthealth	22	22		
+connectparticipant	connectparticipant	11	11		
+connectscheduling	connectscheduling	6	6		
+continuum	continuum	34	33	wait	
+controlcatalog	controlcatalog	6	6		
+controltower	controltower	28	28		
+cost-optimization-hub	cost-optimization-hub	8	8		
+credentialbroker-control	credentialbroker-control	14	13	wait	
+credentialbroker	credentialbroker	4	4		
+cur	cost-and-usage-report-service	7	7		
+customer-profiles	customer-profiles	120	120		
+databrew	databrew	44	44		
+dataexchange	dataexchange	37	37		
+datapipeline	data-pipeline	20	19	list-runs	
+datasync	datasync	53	53		
+datazone	datazone	196	196		
+dax	dax	21	21		
+ddb	-	2	0	put select	
+deadline	deadline	128	127	wait	
+deploy	codedeploy	49	47	deregister install push register uninstall wait	batch-get-deployment-instances get-deployment-instance list-deployment-instances skip-wait-time-for-instance-termination
+detective	detective	29	29		
+devicefarm	device-farm	77	77		
+devops-agent	devops-agent	64	64		
+devops-guru	devops-guru	31	31		
+directconnect	direct-connect	69	73		allocate-connection-on-interconnect describe-connection-loa describe-connections-on-interconnect describe-interconnect-loa
+discovery	application-discovery-service	26	28		describe-export-configurations export-configurations
+dlm	dlm	9	8	create-default-role	
+dms	database-migration-service	120	119	wait	
+docdb-elastic	docdb-elastic	19	19		
+docdb	docdb	57	56	wait	
+drs	drs	69	70		retry-data-replication
+ds-data	directory-service-data	17	17		
+ds	directory-service	81	80	wait	
+dsql	dsql	19	16	generate-db-connect-admin-auth-token generate-db-connect-auth-token wait	
+dynamodb	dynamodb	64	62	wait wizard	
+dynamodbstreams	dynamodb-streams	4	4		
+ebs	ebs	6	6		
+ec2-instance-connect	ec2-instance-connect	4	2	open-tunnel ssh	
+ec2	ec2	860	859	wait	
+ecr-public	ecr-public	44	42	get-login-password wait	
+ecr	ecr	64	62	get-login-password wait	
+ecs	ecs	91	88	deploy monitor-express-gateway-service wait	
+efs	efs	29	32		create-tags delete-tags describe-tags
+eks-auth	eks-auth	1	1		
+eks	eks	73	70	get-token update-kubeconfig wait	
+elasticache	elasticache	78	77	wait	
+elasticbeanstalk	elastic-beanstalk	48	47	wait	
+elb-proxy	elb-proxy	19	18	wait	
+elb	elastic-load-balancing	30	29	wait	
+elbv2	elastic-load-balancing-v2	52	51	wait	
+elementalinference	elementalinference	38	37	wait	
+emr-containers	emr-containers	28	25	create-role-associations delete-role-associations update-role-trust-policy	
+emr-serverless	emr-serverless	22	22		
+emr	emr	72	57	add-steps create-cluster create-default-roles create-hbase-backup disable-hbase-backups get install-applications modify-cluster-attributes put restore-from-hbase-backup schedule-hbase-backup socks ssh terminate-clusters wait	
+endusermessaging	endusermessaging	28	27	wait	
+entityresolution	entityresolution	38	38		
+es	elasticsearch-service	52	52		
+events	eventbridge	58	57	wizard	
+eventsv2	eventbridgev2	27	26	wait	
+evs	evs	24	24		
+firehose	firehose	12	12		
+fis	fis	26	26		
+fms	fms	42	42		
+forecast	forecast	63	63		
+forecastquery	forecastquery	2	2		
+frauddetector	frauddetector	73	73		
+freetier	freetier	5	5		
+fsx	fsx	68	68		
+gamelift	gamelift	122	120	get-game-session-log upload-build	
+gameliftstreams	gameliftstreams	31	30	wait	
+geo-maps	geo-maps	5	5		
+geo-places	geo-places	7	7		
+geo-routes	geo-routes	5	5		
+glacier	glacier	34	33	wait	
+globalaccelerator	global-accelerator	56	56		
+glue	glue	318	318		
+grafana	grafana	25	25		
+greengrass	greengrass	92	92		
+greengrassv2	greengrassv2	29	29		
+groundstation	groundstation	41	40	wait	
+guardduty	guardduty	100	103		accept-invitation disassociate-from-master-account get-master-account
+health	health	27	27		
+healthlake	healthlake	26	25	wait	
+history	-	2	0	list show	
+iam-toolbox	iam-toolbox	2	2		
+iam	iam	183	181	wait wizard	
+identitystore	identitystore	22	22		
+imagebuilder	imagebuilder	78	77	wait	
+importexport	-	6	0	cancel-job create-job get-shipping-label get-status list-jobs update-job	
+inspector-scan	inspector-scan	1	1		
+inspector	inspector	37	37		
+inspector2	inspector2	85	84	wait	
+interconnect	interconnect	14	13	wait	
+internetmonitor	internetmonitor	16	16		
+invoicing	invoicing	21	21		
+iot-data	iot-data-plane	11	11		
+iot-jobs-data	iot-jobs-data-plane	5	5		
+iot-managed-integrations	iot-managed-integrations	83	83		
+iot	iot	268	272		attach-principal-policy detach-principal-policy list-policy-principals list-principal-policies
+iotdeviceadvisor	iotdeviceadvisor	14	14		
+iotfleetwise	iotfleetwise	57	57		
+iotsecuretunneling	iotsecuretunneling	8	8		
+iotsitewise	iotsitewise	149	148	wait	
+iotthingsgraph	iotthingsgraph	0	35		associate-entity-to-thing create-flow-template create-system-instance create-system-template delete-flow-template delete-namespace delete-system-instance delete-system-template deploy-system-instance deprecate-flow-template deprecate-system-template describe-namespace dissociate-entity-from-thing get-entities get-flow-template get-flow-template-revisions get-namespace-deletion-status get-system-instance get-system-template get-system-template-revisions get-upload-status list-flow-execution-messages list-tags-for-resource search-entities search-flow-executions search-flow-templates search-system-instances search-system-templates search-things tag-resource undeploy-system-instance untag-resource update-flow-template update-system-template upload-entity-definitions
+iottwinmaker	iottwinmaker	40	40		
+iotwireless	iot-wireless	107	112		get-position get-position-configuration list-position-configurations put-position-configuration update-position
+ivs-realtime	ivs-realtime	40	40		
+ivs	ivs	46	46		
+ivschat	ivschat	17	17		
+kafka	kafka	73	73		
+kafkaconnect	kafkaconnect	21	21		
+kendra-ranking	kendra-ranking	9	9		
+kendra	kendra	66	66		
+keyspaces	keyspaces	19	19		
+keyspacesstreams	keyspacesstreams	4	4		
+kinesis-video-archived-media	kinesis-video-archived-media	6	6		
+kinesis-video-media	kinesis-video-media	1	1		
+kinesis-video-signaling	kinesis-video-signaling	2	2		
+kinesis-video-webrtc-storage	kinesis-video-webrtc-storage	2	2		
+kinesis	kinesis	57	56	wait	
+kinesisanalytics	kinesis-analytics	20	20		
+kinesisanalyticsv2	kinesis-analytics-v2	41	41		
+kinesisvideo	kinesis-video	32	32		
+kms	kms	56	56		
+lakeformation	lakeformation	71	71		
+lambda-core	lambda-core	23	22	wait	
+lambda-microvms	lambda-microvms	24	24		
+lambda-web	lambda-web	22	20	deploy wait	
+lambda	lambda	91	90	wait wizard	invoke-async
+launch-wizard	launch-wizard	15	15		
+lex-models	lex-model-building-service	0	42		create-bot-version create-intent-version create-slot-type-version delete-bot delete-bot-alias delete-bot-channel-association delete-bot-version delete-intent delete-intent-version delete-slot-type delete-slot-type-version delete-utterances get-bot get-bot-alias get-bot-aliases get-bot-channel-association get-bot-channel-associations get-bot-versions get-bots get-builtin-intent get-builtin-intents get-builtin-slot-types get-export get-import get-intent get-intent-versions get-intents get-migration get-migrations get-slot-type get-slot-type-versions get-slot-types get-utterances-view list-tags-for-resource put-bot put-bot-alias put-intent put-slot-type start-import start-migration tag-resource untag-resource
+lex-runtime	lex-runtime-service	5	5		
+lexv2-models	lex-models-v2	108	107	wait	
+lexv2-runtime	lex-runtime-v2	5	5		
+license-manager-linux-subscriptions	license-manager-linux-subscriptions	11	11		
+license-manager-user-subscriptions	license-manager-user-subscriptions	17	17		
+license-manager	license-manager	62	62		
+lightsail	lightsail	168	167	push-container-image	
+location	location	65	64	wait	
+login	-	0	0		
+logout	-	0	0		
+logs	cloudwatch-logs	115	117	tail	list-tags-log-group tag-log-group untag-log-group
+lookoutequipment	lookoutequipment	0	49		create-dataset create-inference-scheduler create-label create-label-group create-model create-retraining-scheduler delete-dataset delete-inference-scheduler delete-label delete-label-group delete-model delete-resource-policy delete-retraining-scheduler describe-data-ingestion-job describe-dataset describe-inference-scheduler describe-label describe-label-group describe-model describe-model-version describe-resource-policy describe-retraining-scheduler import-dataset import-model-version list-data-ingestion-jobs list-datasets list-inference-events list-inference-executions list-inference-schedulers list-label-groups list-labels list-model-versions list-models list-retraining-schedulers list-sensor-statistics list-tags-for-resource put-resource-policy start-data-ingestion-job start-inference-scheduler start-retraining-scheduler stop-inference-scheduler stop-retraining-scheduler tag-resource untag-resource update-active-model-version update-inference-scheduler update-label-group update-model update-retraining-scheduler
+m2	m2	37	37		
+machinelearning	machine-learning	29	28	wait	
+macie2	macie2	82	81	wait	
+mailmanager	mailmanager	60	60		
+managedblockchain-query	managedblockchain-query	9	9		
+managedblockchain	managedblockchain	27	27		
+marketplace-agreement	marketplace-agreement	36	36		
+marketplace-catalog	marketplace-catalog	16	16		
+marketplace-deployment	marketplace-deployment	8	8		
+marketplace-discovery	marketplace-discovery	10	10		
+marketplace-entitlement	marketplace-entitlement-service	1	1		
+marketplace-reporting	marketplace-reporting	1	1		
+marketplacecommerceanalytics	marketplace-commerce-analytics	1	2		start-support-data-export
+mediaconnect	mediaconnect	97	96	wait	
+mediaconvert	mediaconvert	33	34		describe-endpoints
+medialive	medialive	124	123	wait	
+mediapackage-vod	mediapackage-vod	17	17		
+mediapackage	mediapackage	18	19		rotate-channel-credentials
+mediapackagev2	mediapackagev2	31	30	wait	
+mediastore-data	mediastore-data	5	5		
+mediastore	mediastore	21	21		
+mediatailor	mediatailor	48	48		
+medical-imaging	medical-imaging	18	18		
+memorydb	memorydb	45	45		
+meteringmarketplace	marketplace-metering	4	4		
+mgh	migration-hub	21	21		
+mgn	mgn	106	106		
+migration-hub-refactor-spaces	migration-hub-refactor-spaces	24	24		
+migrationhub-config	migrationhub-config	4	4		
+migrationhuborchestrator	migrationhuborchestrator	31	31		
+migrationhubstrategy	migrationhubstrategy	22	22		
+mpa	mpa	22	22		
+mq	mq	25	25		
+mturk	mturk	39	39		
+mwaa-serverless	mwaa-serverless	16	16		
+mwaa	mwaa	11	12		publish-metrics
+neptune-graph	neptune-graph	35	34	wait	
+neptune	neptune	72	71	wait	
+neptunedata	neptunedata	48	48		
+network-firewall	network-firewall	73	72	wait	
+network-security-manager	network-security-manager	48	48		
+networkflowmonitor	networkflowmonitor	35	35		
+networkmanager	networkmanager	122	122		
+networkmonitor	networkmonitor	12	12		
+notifications	notifications	40	40		
+notificationscontacts	notificationscontacts	9	9		
+nova-act	nova-act	16	16		
+oam	oam	15	15		
+observabilityadmin	observabilityadmin	58	58		
+odb	odb	88	88		
+omics	omics	108	107	wait	
+opensearch	opensearch	103	103		
+opensearchmemory	opensearchmemory	21	20	wait	
+opensearchserverless	opensearchserverless	54	54		
+organizations	organizations	63	63		
+osis	osis	22	22		
+outposts	outposts	45	45		
+partnercentral-account	partnercentral-account	34	34		
+partnercentral-benefits	partnercentral-benefits	17	17		
+partnercentral-channel	partnercentral-channel	21	21		
+partnercentral-marketing	partnercentral-marketing	23	23		
+partnercentral-revenue-measurement	partnercentral-revenue-measurement	19	19		
+partnercentral-selling	partnercentral-selling	63	63		
+payment-cryptography-data	payment-cryptography-data	15	15		
+payment-cryptography	payment-cryptography	32	32		
+payments	payments	6	6		
+pca-connector-ad	pca-connector-ad	25	25		
+pca-connector-scep	pca-connector-scep	12	12		
+pcs	pcs	19	19		
+personalize-events	personalize-events	5	5		
+personalize-runtime	personalize-runtime	3	3		
+personalize	personalize	71	71		
+pi	pi	14	14		
+pinpoint-email	pinpoint-email	42	42		
+pinpoint-sms-voice-v2	pinpoint-sms-voice-v2	110	110		
+pinpoint-sms-voice	pinpoint-sms-voice	8	8		
+pinpoint	pinpoint	122	122		
+pipes	pipes	10	10		
+polly	polly	16	15	wait	
+pricing-plan-manager	pricing-plan-manager	9	9		
+pricing	pricing	5	5		
+proton	proton	1	87	wait	accept-environment-account-connection cancel-component-deployment cancel-environment-deployment cancel-service-instance-deployment cancel-service-pipeline-deployment create-component create-environment create-environment-account-connection create-environment-template create-environment-template-version create-repository create-service create-service-instance create-service-sync-config create-service-template create-service-template-version create-template-sync-config delete-component delete-deployment delete-environment delete-environment-account-connection delete-environment-template delete-environment-template-version delete-repository delete-service delete-service-sync-config delete-service-template delete-service-template-version delete-template-sync-config get-account-settings get-component get-deployment get-environment get-environment-account-connection get-environment-template get-environment-template-version get-repository get-repository-sync-status get-resources-summary get-service get-service-instance get-service-instance-sync-status get-service-sync-blocker-summary get-service-sync-config get-service-template get-service-template-version get-template-sync-config get-template-sync-status list-component-outputs list-component-provisioned-resources list-components list-deployments list-environment-account-connections list-environment-outputs list-environment-provisioned-resources list-environment-template-versions list-environment-templates list-environments list-repositories list-repository-sync-definitions list-service-instance-outputs list-service-instance-provisioned-resources list-service-instances list-service-pipeline-outputs list-service-pipeline-provisioned-resources list-service-template-versions list-service-templates list-services list-tags-for-resource notify-resource-deployment-status-change reject-environment-account-connection tag-resource untag-resource update-account-settings update-component update-environment update-environment-account-connection update-environment-template update-environment-template-version update-service update-service-instance update-service-pipeline update-service-sync-blocker update-service-sync-config update-service-template update-service-template-version update-template-sync-config
+qapps	qapps	35	35		
+qbusiness	qbusiness	82	82		
+qconnect	qconnect	94	96		get-recommendations query-assistant
+quicksight	quicksight	327	327		
+ram	ram	36	36		
+rbin	rbin	10	10		
+rds-data	rds-data	5	6		execute-sql
+rds	rds	171	168	add-option-to-option-group generate-db-auth-token remove-option-from-option-group wait	modify-option-group
+redshift-data	redshift-data	12	12		
+redshift-serverless	redshift-serverless	65	65		
+redshift	redshift	147	146	wait	
+rekognition	rekognition	76	75	wait	
+repostspace	repostspace	20	19	wait	
+resiliencehub	resiliencehub	63	63		
+resiliencehubv2	resiliencehubv2	74	73	wait	
+resource-explorer-2	resource-explorer-2	32	32		
+resource-groups	resource-groups	23	23		
+resourcegroupstaggingapi	resource-groups-tagging-api	9	9		
+rolesanywhere	rolesanywhere	30	30		
+route53-recovery-cluster	route53-recovery-cluster	4	4		
+route53-recovery-control-config	route53-recovery-control-config	26	25	wait	
+route53-recovery-readiness	route53-recovery-readiness	32	32		
+route53	route-53	84	83	wait	
+route53domains	route-53-domains	36	36		
+route53globalresolver	route53globalresolver	53	53		
+route53profiles	route53profiles	17	17		
+route53resolver	route53resolver	73	73		
+rtbfabric	rtbfabric	44	43	wait	
+rum	rum	20	20		
+s3	-	9	0	cp ls mb mv presign rb rm sync website	
+s3api	s3	116	115	wait	
+s3control	s3-control	97	97		
+s3files	s3files	22	22		
+s3outposts	s3outposts	5	5		
+s3tables	s3tables	64	64		
+s3vectors	s3vectors	22	22		
+sagemaker-a2i-runtime	sagemaker-a2i-runtime	5	5		
+sagemaker-edge	sagemaker-edge	3	3		
+sagemaker-featurestore-runtime	sagemaker-featurestore-runtime	7	7		
+sagemaker-gateway-runtime	sagemaker-gateway-runtime	1	1		
+sagemaker-geospatial	sagemaker-geospatial	19	19		
+sagemaker-inference-router-runtime	sagemaker-inference-router-runtime	2	2		
+sagemaker-metrics	sagemaker-metrics	2	2		
+sagemaker-runtime	sagemaker-runtime	2	2		
+sagemaker	sagemaker	454	453	wait	
+sagemakerjobruntime	sagemakerjobruntime	4	4		
+sagemakertrainingsessionruntime	sagemakertrainingsessionruntime	5	5		
+savingsplans	savingsplans	10	10		
+scheduler	scheduler	12	12		
+schemas	schemas	32	31	wait	
+sdb	-	10	0	batch-delete-attributes batch-put-attributes create-domain delete-attributes delete-domain domain-metadata get-attributes list-domains put-attributes select	
+secretsmanager	secrets-manager	26	26		
+security-ir	security-ir	25	25		
+securityagent	securityagent	97	97		
+securityhub	securityhub	123	126		accept-invitation disassociate-from-master-account get-master-account
+securitylake	securitylake	31	31		
+serverlessrepo	serverlessapplicationrepository	14	14		
+service-quotas	service-quotas	26	26		
+servicecatalog-appregistry	service-catalog-appregistry	24	24		
+servicecatalog	service-catalog	91	90	generate	
+servicediscovery	servicediscovery	30	30		
+ses	ses	69	68	wait	
+sesv2	sesv2	117	117		
+shield	shield	35	36		delete-subscription
+signer-data	signer-data	1	1		
+signer	signer	20	19	wait	
+signin	signin	16	16	create-oauth2-token-with-token-exchange	create-o-auth2-token-with-token-exchange
+signup	-	0	0		
+simpledbv2	simpledbv2	4	3	wait	
+snow-device-management	snow-device-management	13	13		
+snowball	snowball	27	27		
+sns	sns	42	42		
+socialmessaging	socialmessaging	38	38		
+sqs	sqs	23	23		
+ssm-contacts	ssm-contacts	39	39		
+ssm-guiconnect	ssm-guiconnect	3	3		
+ssm-incidents	ssm-incidents	32	31	wait	
+ssm-quicksetup	ssm-quicksetup	14	14		
+ssm-sap	ssm-sap	27	27		
+ssm	ssm	155	154	wait	
+sso-admin	sso-admin	79	79		
+sso-oidc	sso-oidc	4	4		
+sso	sso	5	4	login	
+stepfunctions	sfn	37	37		
+storagegateway	storage-gateway	96	96		
+sts	sts	12	12		
+supplychain	supplychain	30	30		
+support-app	support-app	10	10		
+support	support	20	20		
+supportauthz	supportauthz	11	11		
+sustainability	sustainability	4	4		
+swf	swf	39	39		
+synthetics	synthetics	22	22		
+taxsettings	taxsettings	16	16		
+textract	textract	38	38		
+timestream-influxdb	timestream-influxdb	24	24		
+timestream-query	timestream-query	15	15		
+timestream-write	timestream-write	19	19		
+transcribe	transcribe	46	45	wait	
+transfer	transfer	72	71	wait	
+translate	translate	19	19		
+trustedadvisor	trustedadvisor	12	12		
+update	-	0	0		
+uxc	uxc	3	3		
+verifiedpermissions	verifiedpermissions	34	34		
+voice-id	voice-id	29	29		
+vpc-lattice	vpc-lattice	73	73		
+waf-regional	waf-regional	81	81		
+waf	waf	77	77		
+wafv2	wafv2	64	64		
+wellarchitected	wellarchitected	113	112	wait	
+wickr	wickr	44	44		
+wisdom	wisdom	39	41		get-recommendations query-assistant
+workdocs	workdocs	44	44		
+workmail	workmail	92	92		
+workmailmessageflow	workmailmessageflow	2	2		
+workspaces-instances	workspaces-instances	14	14		
+workspaces-thin-client	workspaces-thin-client	16	16		
+workspaces-web	workspaces-web	75	75		
+workspaces	workspaces	128	128		
+xray	xray	38	38		

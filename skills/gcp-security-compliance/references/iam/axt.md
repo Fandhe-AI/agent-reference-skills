@@ -6,7 +6,7 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions/axt
 
 ## Signature / Usage
 
-Predefined roles of `axt` (role ID, description, included permissions) and, for each permission, the roles that contain it.
+Predefined roles of `axt` (role ID, description, included permissions) and, for each permission of this service, the roles that contain it. The permissions table covers only the permissions the official page lists for this service (the `axt.*` namespace). Roles can also include permissions of other services (for example `resourcemanager.organizations.get` in `roles/axt.admin`); those appear only in the per-role Permissions lists, so a permission missing from the table is not evidence that no role grants it.
 
 ### Roles
 
@@ -15,15 +15,17 @@ Predefined roles of `axt` (role ID, description, included permissions) and, for 
 - Enable Access Transparency for Organization Lowest-level resources where you can grant this role: - Project
 - Permissions (5): `axt.labels.get`, `axt.labels.set`, `resourcemanager.organizations.get`, `resourcemanager.projects.get`, `resourcemanager.projects.list`
 
-### Example: grant a role
+### Example: inspect a role
 
-Generated example (not in the official docs) granting the first role on this page on the organization (Access Transparency is enabled and checked for the organization, and `access-approval-transparency-kaj/enable-access-transparency.md` requires `roles/axt.admin` to be listed for your principal under the organization; the role page also allows narrower grants down to a project):
+Generated example (not in the official docs) describing the first role on this page; it reads the role definition and does not change any IAM policy:
 
 ```bash
-gcloud organizations add-iam-policy-binding ORGANIZATION_ID \
-  --member="user:EMAIL_ADDRESS" \
-  --role="roles/axt.admin"
+gcloud iam roles describe roles/axt.admin
 ```
+
+This page gives no grant command: choose the least-privileged role that covers the task, and grant it on the organization (Access Transparency is enabled and checked for the organization, and `access-approval-transparency-kaj/enable-access-transparency.md` requires `roles/axt.admin` to be listed for your principal under the organization; the role page also allows narrower grants down to a project) with `gcloud organizations add-iam-policy-binding`. To check whether a role can be granted on a specific resource narrower than the project, list the roles grantable on that resource with `gcloud iam list-grantable-roles RESOURCE`, where `RESOURCE` is the full resource name or URI (the command is covered by the gcp-foundation skill).
+
+## Options / Props
 
 ### Permissions and the roles that contain them
 

@@ -6,11 +6,11 @@ source: https://docs.cloud.google.com/sdk/gcloud/reference/access-context-manage
 
 ## Signature / Usage
 
-GA commands show the full `gcloud help` text; alpha and beta commands show NAME and SYNOPSIS (use `gcloud alpha|beta <command> --help` for the rest).
+GA commands show the full `gcloud help` text; alpha and beta commands show NAME and SYNOPSIS, plus EXAMPLES for commands that have no GA version, shown under one track only (the beta command when it exists, otherwise the alpha command; use `gcloud alpha|beta <command> --help` for the rest).
 
 ### gcloud access-context-manager policies add-iam-policy-binding
 
-Adapted (not in the official docs): in this help text, the IAM policy examples use placeholders for principals on real email domains and use the `ROLE_ID` placeholder, also in their descriptions, for role IDs that are not in the IAM roles reference (Notes); the other email addresses and domains on real email domains use the reserved `example.com` domain; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the IAM policy examples use placeholders for principals on real email domains; the other email addresses and domains on real email domains use the reserved `example.com` domain; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -28,12 +28,12 @@ DESCRIPTION
     consists of a role, identity, and access policy.
 
 EXAMPLES
-    To add an IAM policy binding for the role of ROLE_ID for the
+    To add an IAM policy binding for the role of roles/notebooks.admin for the
     user 'PRINCIPAL_EMAIL' on the access policy 'accessPolicies/123', run:
 
         $ gcloud access-context-manager policies add-iam-policy-binding \
             --member='user:PRINCIPAL_EMAIL' \
-            --role='ROLE_ID' accessPolicies/123
+            --role='roles/notebooks.admin' accessPolicies/123
 
     See https://cloud.google.com/iam/docs/managing-policies for details of
     policy role and member types.
@@ -315,6 +315,12 @@ NOTES
         $ gcloud beta access-context-manager policies describe
 ```
 
+Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders.
+
+```bash
+gcloud access-context-manager policies describe
+```
+
 ### gcloud access-context-manager policies get-iam-policy
 
 ```text
@@ -403,6 +409,8 @@ NOTES
 
 ### gcloud access-context-manager policies list
 
+Adapted (not in the official docs): in this help text, the `gcloud access-context-manager policies list` example adds the arguments that the SYNOPSIS requires (`--organization=ORGANIZATION`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud access-context-manager policies list - list access policies
@@ -418,7 +426,7 @@ DESCRIPTION
 EXAMPLES
     To list access policies, run the following command:
 
-        $ gcloud access-context-manager policies list
+        $ gcloud access-context-manager policies list --organization=ORGANIZATION
 
     This command prints a list of Access Policies in a tabular form:
 
@@ -483,13 +491,6 @@ NOTES
         $ gcloud alpha access-context-manager policies list
 
         $ gcloud beta access-context-manager policies list
-```
-
-Adapted (not in the official docs): runnable form of the example(s) above: the corrections listed in Notes are applied.
-
-```bash
-gcloud access-context-manager policies list \
-    --organization=organizations/123
 ```
 
 ### gcloud access-context-manager policies remove-iam-policy-binding
@@ -685,6 +686,12 @@ NOTES
         $ gcloud beta access-context-manager policies set-iam-policy
 ```
 
+Adapted (not in the official docs): read-only example in place of the removed `set-iam-policy` example; it shows the current IAM policy of the same resource and changes nothing (see Notes).
+
+```bash
+gcloud access-context-manager policies get-iam-policy accessPolicies/1234
+```
+
 ### gcloud access-context-manager policies update
 
 ```text
@@ -859,6 +866,8 @@ SYNOPSIS
 
 ### gcloud alpha access-context-manager policies config export
 
+Adapted (not in the official docs): in this help text, the `export` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud alpha access-context-manager policies config export - export the
@@ -868,6 +877,31 @@ SYNOPSIS
     gcloud alpha access-context-manager policies config export ([POLICY] --all)
         [--path=PATH; default="-"] [--resource-format=RESOURCE_FORMAT]
         [GCLOUD_WIDE_FLAG ...]
+
+EXAMPLES
+    To export the configuration for an access policy, run:
+
+        $ gcloud alpha access-context-manager policies config export \
+            my-access-policy \
+            --project=PROJECT_ID
+
+    To export the configuration for an access policy to a file, run:
+
+        $ gcloud alpha access-context-manager policies config export \
+            my-access-policy --path=/path/to/dir/ \
+            --project=PROJECT_ID
+
+    To export the configuration for an access policy in Terraform HCL format,
+    run:
+
+        $ gcloud alpha access-context-manager policies config export \
+            my-access-policy --resource-format=terraform \
+            --project=PROJECT_ID
+
+    To export the configurations for all access policies within a project, run:
+
+        $ gcloud alpha access-context-manager policies config export --all \
+            --project=PROJECT_ID
 ```
 
 ### gcloud alpha access-context-manager policies create
@@ -969,17 +1003,61 @@ SYNOPSIS
         [--title=TITLE] [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud access-context-manager policies add-iam-policy-binding` | `[POLICY]` | POSITIONAL ARGUMENTS | ID of the policy or fully qualified identifier for the policy. |
+| `gcloud access-context-manager policies add-iam-policy-binding` | `--member=PRINCIPAL` | REQUIRED FLAGS | The principal to add the binding for. |
+| `gcloud access-context-manager policies add-iam-policy-binding` | `--role=ROLE` | REQUIRED FLAGS | Role name to assign to the principal. |
+| `gcloud access-context-manager policies add-iam-policy-binding` | `--condition=[KEY=VALUE,...]` | OPTIONAL FLAGS | A condition to include in the binding. |
+| `gcloud access-context-manager policies add-iam-policy-binding` | `--condition-from-file=PATH_TO_FILE` | OPTIONAL FLAGS | Path to a local JSON or YAML file that defines the condition. |
+| `gcloud access-context-manager policies create` | `--organization=ORGANIZATION` | REQUIRED FLAGS | Parent organization for the access policies. |
+| `gcloud access-context-manager policies create` | `--title=TITLE` | REQUIRED FLAGS | Short human-readable title of the access policy. |
+| `gcloud access-context-manager policies create` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud access-context-manager policies create` | `--scopes=[SCOPES,...]` | OPTIONAL FLAGS | Folder or project on which this policy is applicable. |
+| `gcloud access-context-manager policies delete` | `[POLICY]` | POSITIONAL ARGUMENTS | ID of the policy or fully qualified identifier for the policy. |
+| `gcloud access-context-manager policies describe` | `[POLICY]` | POSITIONAL ARGUMENTS | ID of the policy or fully qualified identifier for the policy. |
+| `gcloud access-context-manager policies get-iam-policy` | `[POLICY]` | POSITIONAL ARGUMENTS | ID of the policy or fully qualified identifier for the policy. |
+| `gcloud access-context-manager policies get-iam-policy` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud access-context-manager policies get-iam-policy` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud access-context-manager policies get-iam-policy` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud access-context-manager policies get-iam-policy` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud access-context-manager policies list` | `--organization=ORGANIZATION` | REQUIRED FLAGS | ID of the organization or fully qualified identifier for the organization. |
+| `gcloud access-context-manager policies list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud access-context-manager policies list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud access-context-manager policies list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud access-context-manager policies list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud access-context-manager policies remove-iam-policy-binding` | `[POLICY]` | POSITIONAL ARGUMENTS | ID of the policy or fully qualified identifier for the policy. |
+| `gcloud access-context-manager policies remove-iam-policy-binding` | `--member=PRINCIPAL` | REQUIRED FLAGS | The principal to remove the binding for. |
+| `gcloud access-context-manager policies remove-iam-policy-binding` | `--role=ROLE` | REQUIRED FLAGS | The role to remove the principal from. |
+| `gcloud access-context-manager policies remove-iam-policy-binding` | `--all` | OPTIONAL FLAGS | Remove all bindings with this role and principal, irrespective of any conditions. |
+| `gcloud access-context-manager policies remove-iam-policy-binding` | `--condition=[KEY=VALUE,...]` | OPTIONAL FLAGS | The condition of the binding that you want to remove. |
+| `gcloud access-context-manager policies remove-iam-policy-binding` | `--condition-from-file=PATH_TO_FILE` | OPTIONAL FLAGS | Path to a local JSON or YAML file that defines the condition. |
+| `gcloud access-context-manager policies set-iam-policy` | `[POLICY]` | POSITIONAL ARGUMENTS | ID of the policy or fully qualified identifier for the policy. |
+| `gcloud access-context-manager policies set-iam-policy` | `POLICY_FILE` | POSITIONAL ARGUMENTS | Path to a local JSON or YAML formatted file containing a valid policy. |
+| `gcloud access-context-manager policies update` | `[POLICY]` | POSITIONAL ARGUMENTS | ID of the policy or fully qualified identifier for the policy. |
+| `gcloud access-context-manager policies update` | `--title=TITLE` | FLAGS | Short human-readable title of the access policy. |
+| `gcloud alpha access-context-manager policies config export` | `[POLICY]` | POSITIONAL ARGUMENTS | ID of the policy or fully qualified identifier for the policy. |
+| `gcloud alpha access-context-manager policies config export` | `--all` | POSITIONAL ARGUMENTS | Retrieve all resources within the project. |
+| `gcloud alpha access-context-manager policies config export` | `--path=PATH` | FLAGS | Path of the directory or file to output configuration(s). Default: "-". |
+| `gcloud alpha access-context-manager policies config export` | `--resource-format=RESOURCE_FORMAT` | FLAGS | Format of the configuration to export. |
+
 ## Notes
 
-- Removed from the official examples: the `set-iam-policy` example in `gcloud help` replaces the whole IAM policy of the resource with a local file, so running it with a file that lacks the existing bindings revokes them. To see the current policy, use the `get-iam-policy` command of the same group where it exists. To grant or revoke one role, use the `add-iam-policy-binding` / `remove-iam-policy-binding` commands of the same group where they exist; to replace a whole policy, follow the official IAM guide (https://cloud.google.com/iam/docs/managing-policies), which covers policy versions, conditions and the `etag`.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Adapted from the official docs: the help of `gcloud access-context-manager policies describe` has no EXAMPLES in any release track on this page; this page adds a minimal example after its help text, built from the SYNOPSIS: the required positional arguments and flags only, with placeholders (`*_ID` for resource arguments, the metavar for flags, and the first value for flags that take one of a list of values); optional arguments are left out.
+- No example (not in the official docs): the help of `gcloud access-context-manager policies delete` has no EXAMPLES in any release track on this page, and its SYNOPSIS has no required argument that names the resource to change (the resource is given with optional flags), so this page adds no minimal example for it; see the SYNOPSIS and the flag descriptions above.
+- No example (not in the official docs): the help of `gcloud access-context-manager policies update` has no EXAMPLES in any release track on this page, and its SYNOPSIS has no required argument that names the resource to change (the resource is given with optional flags), so this page adds no minimal example for it; see the SYNOPSIS and the flag descriptions above.
+- Removed from the official examples: the `set-iam-policy` example in `gcloud help` replaces the whole IAM policy of the resource with a local file, so running it with a file that lacks the existing bindings revokes them. To grant or revoke one role, use the `add-iam-policy-binding` / `remove-iam-policy-binding` commands of the same group where they exist; to replace a whole policy, follow the official IAM guide (https://cloud.google.com/iam/docs/managing-policies), which covers policy versions, conditions and the `etag`. The read-only `get-iam-policy` example after the help text shows the current policy of the same resource.
 - Role ID: `gcloud help` writes `roles/editor` in the example and its description, but it is not listed in the IAM roles reference pages of the gcp-* skills (generated from the roles-permissions pages retrieved 2026-11-14), so this page uses the `ROLE_ID` placeholder in both (Adapted); replace it with the ID of the role to grant or to remove.
-- Role ID: `gcloud help` writes `roles/notebooks.admin` in the example and its description, but it is not listed in the IAM roles reference pages of the gcp-* skills (generated from the roles-permissions pages retrieved 2026-11-14), so this page uses the `ROLE_ID` placeholder in both (Adapted); replace it with the ID of the role to grant or to remove.
+- Corrected from the official docs (export examples): the `export` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values. An access policy is not a project resource: for the other commands of this page the policy is given by the `POLICY` argument (or `--organization` / `--scopes` for `create`), and `--project` does not select it.
+- Corrected from the official docs (examples that give only the command): the example of `gcloud access-context-manager policies list` (added: `--organization=ORGANIZATION`) in `gcloud help` gives only the command, without the arguments that the SYNOPSIS requires; the example here adds them as the SYNOPSIS placeholders, so that the command names the organization explicitly. Replace them with your values.
 - Corrected from the official docs (email addresses in examples and flag descriptions): the help text uses `test-user@gmail.com`, `test123@example.domain.com`, `domain:example.domain.com` (in flag descriptions or examples), on real email domains rather than a reserved example domain; copying one into a command could change access for, or send mail to, a real account, so this page writes `test-user@example.com` for `test-user@gmail.com`, `SERVICE_ACCOUNT_NAME@PROJECT_ID.iam.gserviceaccount.com` for `test123@example.domain.com`, `domain:example.com` for `domain:example.domain.com`.
 - Corrected from the official docs (IAM policy examples): the IAM examples in `gcloud help` use `test-user@gmail.com`, an address on a real email domain rather than a reserved example domain, so running them unchanged `add-iam-policy-binding` would grant the role to the account if it exists and `remove-iam-policy-binding` would remove a matching existing binding, revoking the account's access; the examples here use `PRINCIPAL_EMAIL` for `test-user@gmail.com` (replace it with the principal you have approval to change).
-- Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Corrected from the official docs (runnable form only; the help text above is verbatim): the `list` example omits `--organization`, which the SYNOPSIS requires (`gcloud access-context-manager policies list --organization=ORGANIZATION`; gcloud 593.0.0: "argument --organization: Must be specified."), so the runnable form adds `--organization=organizations/123`, the organization of the `create` examples on this page.
-- Text taken verbatim (except the examples marked Adapted (see the Corrected and Removed lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected and Removed lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- The EXAMPLES of alpha / beta commands that have no GA version (under the beta command when it exists, otherwise under the alpha command) are verbatim from `gcloud alpha|beta <command> --help` of Google Cloud CLI 593.0.0 (retrieved 2026-12-01), except the examples and flag descriptions marked Adapted (see the Corrected and Removed lines above).
+- Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected and Removed lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14): the NAME and SYNOPSIS of every command and the full help text of GA commands; the EXAMPLES of alpha / beta commands that have no GA version come from their `--help` (see the EXAMPLES line). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected and Removed lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them); the examples that gave only the command add the SYNOPSIS placeholders (see the Corrected line above). The minimal examples after the help text of commands without EXAMPLES are not from `gcloud help` (see the Adapted from line above).
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/access-context-manager/policies (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

@@ -13,7 +13,7 @@ AWS provides policy generation information in JSON format to streamline the auto
 The following table lists the actions for which IAM Access Analyzer generates policies with action-level information.
 
 > [!IMPORTANT]
-> The `iam:UpdateAccountName` action will be deprecated on April 22, 2026. After April 22, 2026, only the `[account:PutAccountName](https://docs.aws.amazon.com/accounts/latest/reference/API_PutAccountName.html)` permission will control account name update access. We strongly recommend that you update any [service control policies (SCPs)](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html) that control account name updates to use the `account:PutAccountName` permission.
+> The `iam:UpdateAccountName` action will be deprecated on April 22, 2026. After April 22, 2026, only the [`account:PutAccountName`](https://docs.aws.amazon.com/accounts/latest/reference/API_PutAccountName.html) permission will control account name update access. We strongly recommend that you update any [service control policies (SCPs)](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html) that control account name updates to use the `account:PutAccountName` permission.
 
 Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-policy-generation.html
 
@@ -286,6 +286,7 @@ Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analy
 - Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-policy-generation.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed because it shows the permissions needed to generate a policy, which is what this services list is about.
 - Caution: the borrowed policy uses `"Resource": "*"` as in the source; scope it down where the actions allow it.
 - The `iam:UpdateAccountName` deprecation date stated by the source (April 22, 2026) precedes the retrieval date of this page; the notice is kept as in the source.
+- Mechanical change: links that the Markdown twin wraps whole in a code span (a backtick before the opening bracket and after the closing parenthesis, so the link is not rendered) are written as links whose text is code-formatted, as on the rendered page; the text is unchanged.
 
 ## Related
 

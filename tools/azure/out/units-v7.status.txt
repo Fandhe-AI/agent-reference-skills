@@ -1,0 +1,6 @@
+plan=0
+sim=0
+held=0
+gen_selftest=0
+checks_selftest=0
+ALLDONE

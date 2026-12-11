@@ -344,42 +344,42 @@ Use `lambda:<Action>` in the `Action` element of an IAM policy. The tables below
 | `ListMicrovmImageVersions` | `lambda-microvms` | `lambda:ListMicrovmImageVersions` |
 | `ListMicrovmImages` | `lambda-microvms` | `lambda:ListMicrovmImages` |
 | `ListMicrovms` | `lambda-microvms` | `lambda:ListMicrovms` |
-| `ListTags` | `lambda-microvms` | `lambda:ListTags` |
+| `ListTags` | `lambda-microvms` | not listed |
 | `ResumeMicrovm` | `lambda-microvms` | `lambda:ResumeMicrovm` |
 | `RunMicrovm` | `lambda-microvms` | `lambda:PassNetworkConnector`, `lambda:RunMicrovm`, `iam:PassRole` |
 | `SuspendMicrovm` | `lambda-microvms` | `lambda:SuspendMicrovm` |
-| `TagResource` | `lambda-microvms` | `lambda:TagResource` |
+| `TagResource` | `lambda-microvms` | not listed |
 | `TerminateMicrovm` | `lambda-microvms` | `lambda:TerminateMicrovm` |
-| `UntagResource` | `lambda-microvms` | `lambda:UntagResource` |
+| `UntagResource` | `lambda-microvms` | not listed |
 | `UpdateMicrovmImage` | `lambda-microvms` | `lambda:PassNetworkConnector`, `lambda:UpdateMicrovmImage`, `iam:PassRole` |
 | `UpdateMicrovmImageVersion` | `lambda-microvms` | `lambda:UpdateMicrovmImageVersion` |
 | `CreateWebFunction` | `lambda-web` | `lambda:CreateWebFunction`, `lambda:PassNetworkConnector`, `lambda:TagResource`, `iam:PassRole` |
 | `CreateWebFunctionEndpoint` | `lambda-web` | `lambda:CreateWebFunctionEndpoint` |
 | `CreateWebFunctionRevision` | `lambda-web` | `lambda:CreateWebFunctionRevision`, `lambda:PassNetworkConnector`, `iam:PassRole` |
-| `DeleteResourcePolicy` | `lambda-web` | `lambda:DeleteResourcePolicy`, `lambda:RemovePermission` |
+| `DeleteResourcePolicy` | `lambda-web` | not listed |
 | `DeleteWebFunction` | `lambda-web` | `lambda:DeleteWebFunction` |
 | `DeleteWebFunctionEndpoint` | `lambda-web` | `lambda:DeleteWebFunctionEndpoint` |
 | `DeleteWebFunctionRevision` | `lambda-web` | `lambda:DeleteWebFunctionRevision` |
-| `GetResourcePolicy` | `lambda-web` | `lambda:GetPolicy`, `lambda:GetResourcePolicy` |
+| `GetResourcePolicy` | `lambda-web` | not listed |
 | `GetWebAccountSettings` | `lambda-web` | `lambda:GetWebAccountSettings` |
 | `GetWebFunction` | `lambda-web` | `lambda:GetWebFunction` |
 | `GetWebFunctionEndpoint` | `lambda-web` | `lambda:GetWebFunctionEndpoint` |
 | `GetWebFunctionRevision` | `lambda-web` | `lambda:GetWebFunctionRevision` |
-| `ListTags` | `lambda-web` | `lambda:ListTags` |
+| `ListTags` | `lambda-web` | not listed |
 | `ListWebFunctionEndpoints` | `lambda-web` | `lambda:ListWebFunctionEndpoints` |
 | `ListWebFunctionRevisions` | `lambda-web` | `lambda:ListWebFunctionRevisions` |
 | `ListWebFunctions` | `lambda-web` | `lambda:ListWebFunctions` |
-| `PutResourcePolicy` | `lambda-web` | `lambda:AddPermission`, `lambda:PutResourcePolicy`, `lambda:RemovePermission` |
-| `TagResource` | `lambda-web` | `lambda:TagResource` |
-| `UntagResource` | `lambda-web` | `lambda:UntagResource` |
+| `PutResourcePolicy` | `lambda-web` | not listed |
+| `TagResource` | `lambda-web` | not listed |
+| `UntagResource` | `lambda-web` | not listed |
 | `UpdateWebFunctionEndpoint` | `lambda-web` | `lambda:UpdateWebFunctionEndpoint` |
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_lambda.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_lambda.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there, except the rows of "API operations and the actions they authorize" named under "Checked against the actions table" below. "not listed" means the documentation has no value.
 - No policy example: the only examples found in the AWS documentation (https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-reference-policy-checks.html) illustrate policies that are flagged as problematic (the page says: "Using unsupported tag condition keys in the `Condition` element of a policy with `"Effect": "Deny"` can be overly permissive, because the condition is ignored for that service."), so none is shown.
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
-- Checked against the actions table: in "API operations and the actions they authorize", the rows for `DeleteResourcePolicy` (SDK client `lambda-web`), `GetResourcePolicy` (SDK client `lambda-web`), `ListTags` (SDK client `lambda-microvms`), `ListTags` (SDK client `lambda-web`), `PutResourcePolicy` (SDK client `lambda-web`), `TagResource` (SDK client `lambda-microvms`), `TagResource` (SDK client `lambda-web`), `UntagResource` (SDK client `lambda-microvms`), `UntagResource` (SDK client `lambda-web`) list actions whose own entries in the actions table link to an operation of another API (the reference lists same-named operations of several APIs under one entry). The rows are copied as written; the API reference pages generated from the service models show the checked mapping and explain it in their Notes.
+- Checked against the actions table: the "API operations defined by" entry of the reference lists same-named operations of several APIs under one item. For the rows of `DeleteResourcePolicy` (SDK client `lambda-web`), `GetResourcePolicy` (SDK client `lambda-web`), `ListTags` (SDK client `lambda-microvms`), `ListTags` (SDK client `lambda-web`), `PutResourcePolicy` (SDK client `lambda-web`), `TagResource` (SDK client `lambda-microvms`), `TagResource` (SDK client `lambda-web`), `UntagResource` (SDK client `lambda-microvms`), `UntagResource` (SDK client `lambda-web`), the entry lists actions whose own entries in the actions table link to an operation of another API. Those actions are left out of these rows, the other actions of the entry are kept, and actions whose entries in the actions table link to this API's operation are added (the same mapping as the API reference pages generated from the service models). "not listed" in these rows means that no action remains.
 
 ## Related
 

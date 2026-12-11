@@ -20,6 +20,14 @@ storybook dev --port 6006
 storybook dev --host 0.0.0.0
 ```
 
+## ブラウザを開いて起動
+
+```sh
+storybook dev --open
+```
+
+Storybook 11 では `storybook dev` は既定でブラウザを開かず URL を表示する。`--no-open` は非推奨で、警告付きで無視される。
+
 ## CI モードで起動（プロンプトなし・ブラウザ非起動）
 
 ```sh
@@ -66,21 +74,37 @@ storybook doctor
 
 プロジェクト内の一般的な問題を検出して修正提案を出力する。
 
-## AI プロンプトの生成
+## AI エージェント向けセットアップ指示の生成
 
 ```sh
-storybook ai setup
+storybook skills setup
 ```
 
-React renderer + Vite builder の構成のみ対応。AI エージェントに Storybook の設定と初期ストーリー作成を指示する Markdown プロンプトを生成し、`--output` 未指定時は stdout に出力する。
+Storybook 11 で `storybook ai setup` から改名された（experimental）。React / Angular / Vue renderer + Vite builder の構成のみ対応。Storybook の設定と初期ストーリー作成を指示する Markdown を stdout に出力する。
 
-## AI プロンプトをファイルに出力
+## 指示をファイルに出力
 
 ```sh
-storybook ai setup --output storybook-setup.md
+storybook skills setup > storybook-setup.md
 ```
 
-`-o, --output <path>` でプロンプトを stdout ではなくファイルへ書き出す。React renderer + Vite builder の構成のみ対応。
+シェルアクセスの無いエージェントへ渡すときはリダイレクトでファイルへ書き出す。
+
+## エージェント向けスキル指示の表示
+
+```sh
+storybook skills --help
+```
+
+利用可能なスキル ID（`component-docs` / `write-stories` / `test-stories` / `ui-review` / `setup`）を一覧表示する。
+
+## エージェント向けツールの実行
+
+```sh
+storybook tools docs list
+```
+
+コンポーネント一覧の取得、ストーリー検索、テスト実行、レビュー公開などのツール（experimental）。`--json` で構造化出力、`--help` でツールの引数を表示。
 
 ## ストーリーインデックスのビルド
 

@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud container clusters create-auto
 
+Adapted (not in the official docs): in this help text, the `create-auto` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud container clusters create-auto - create an Autopilot cluster for
@@ -96,7 +98,8 @@ DESCRIPTION
 EXAMPLES
     To create a cluster with the default configuration, run:
 
-        $ gcloud container clusters create-auto sample-cluster
+        $ gcloud container clusters create-auto sample-cluster \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      NAME
@@ -1242,11 +1245,122 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud container clusters create-auto` | `NAME` | POSITIONAL ARGUMENTS | The name of the cluster to create. |
+| `gcloud container clusters create-auto` | `--anonymous-authentication-config=ANONYMOUS_AUTHENTICATION_CONFIG` | FLAGS | Enable or restrict anonymous access to the cluster. |
+| `gcloud container clusters create-auto` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud container clusters create-auto` | `--auto-monitoring-scope=AUTO_MONITORING_SCOPE` | FLAGS | Enables Auto-Monitoring for a specific scope within the cluster. |
+| `gcloud container clusters create-auto` | `--autopilot-general-profile=AUTOPILOT_GENERAL_PROFILE` | FLAGS | Sets the Autopilot general profile for the cluster; possible values are none and no-performance. |
+| `gcloud container clusters create-auto` | `--autopilot-privileged-admission=[ALLOWLIST_PATHS,...]` | FLAGS | Specifies which privileged workload allowlist paths can be referenced and installed by AllowlistSynchronizers in Autopilot modes. |
+| `gcloud container clusters create-auto` | `--autoprovisioning-enable-insecure-kubelet-readonly-port` | FLAGS | Enables the Kubelet's insecure read only port for Autoprovisioned Node Pools. |
+| `gcloud container clusters create-auto` | `--autoprovisioning-network-tags=TAGS,[TAGS,...]` | FLAGS | Applies the given Compute Engine tags (comma separated) on all nodes in the auto-provisioned node pools of the new Standard cluster or the new Autopilot cluster. |
+| `gcloud container clusters create-auto` | `--autoprovisioning-resource-manager-tags=[KEY=VALUE,...]` | FLAGS | Applies the specified comma-separated resource manager tags that has the GCE\_FIREWALL purpose to all nodes in the new Autopilot cluster or all auto-provisioned nodes in the new Standard cluster. |
+| `gcloud container clusters create-auto` | `--binauthz-evaluation-mode=BINAUTHZ_EVALUATION_MODE` | FLAGS | Enable Binary Authorization for this cluster. |
+| `gcloud container clusters create-auto` | `--boot-disk-kms-key=BOOT_DISK_KMS_KEY` | FLAGS | The Customer Managed Encryption Key used to encrypt the boot disk attached to each node in the node pool. |
+| `gcloud container clusters create-auto` | `--cluster-ipv4-cidr=CLUSTER_IPV4_CIDR` | FLAGS | The IP address range for the pods in this cluster in CIDR notation (e.g. 10.0.0.0/14). |
+| `gcloud container clusters create-auto` | `--cluster-secondary-range-name=NAME` | FLAGS | Set the secondary range to be used as the source for pod IPs. |
+| `gcloud container clusters create-auto` | `--cluster-version=CLUSTER_VERSION` | FLAGS | The Kubernetes version to use for the master and nodes. |
+| `gcloud container clusters create-auto` | `--confidential-node-type=CONFIDENTIAL_NODE_TYPE` | FLAGS | Enable confidential nodes for the cluster. |
+| `gcloud container clusters create-auto` | `--containerd-config-from-file=PATH_TO_FILE` | FLAGS | Path of the YAML file that contains containerd configuration entries like configuring access to private image registries. |
+| `gcloud container clusters create-auto` | `--control-plane-egress=CONTROL_PLANE_EGRESS` | FLAGS | Configures the egress policy for the GKE control plane to control outbound traffic from the kube-apiserver. |
+| `gcloud container clusters create-auto` | `--create-subnetwork=[KEY=VALUE,...]` | FLAGS | Create a new subnetwork for the cluster. |
+| `gcloud container clusters create-auto` | `--database-encryption-key=DATABASE_ENCRYPTION_KEY` | FLAGS | Enable Database Encryption. |
+| `gcloud container clusters create-auto` | `--disable-l4-lb-firewall-reconciliation` | FLAGS | Disable reconciliation on the cluster for L4 Load Balancer VPC firewalls targeting ingress traffic. |
+| `gcloud container clusters create-auto` | `--disable-multi-nic-lustre` | FLAGS | Disable the Lustre CSI driver to automatically detect and configure all suitable network interfaces on a node for Lustre IO. |
+| `gcloud container clusters create-auto` | `--enable-agent-sandbox` | FLAGS | Enable the Agent Sandbox feature on the cluster. |
+| `gcloud container clusters create-auto` | `--enable-ambient-networking` | FLAGS | Enable ambient networking on the cluster. |
+| `gcloud container clusters create-auto` | `--enable-authorized-networks-on-private-endpoint` | FLAGS | Enable enforcement of --master-authorized-networks CIDR ranges for traffic reaching cluster's control plane via private IP. |
+| `gcloud container clusters create-auto` | `--enable-auto-ipam` | FLAGS | Enable the Auto IP Address Management (Auto IPAM) feature for the cluster. |
+| `gcloud container clusters create-auto` | `--enable-backup-restore` | FLAGS | Enable the Backup for GKE add-on. |
+| `gcloud container clusters create-auto` | `--enable-cilium-clusterwide-network-policy` | FLAGS | Enable Cilium Clusterwide Network Policies on the cluster. |
+| `gcloud container clusters create-auto` | `--enable-confidential-nodes` | FLAGS | Enable confidential nodes for the cluster. |
+| `gcloud container clusters create-auto` | `--enable-default-compute-class` | FLAGS | Enable the default compute class to use for the cluster. |
+| `gcloud container clusters create-auto` | `--enable-dns-access` | FLAGS | Enable access to the cluster's control plane over DNS-based endpoint. |
+| `gcloud container clusters create-auto` | `--enable-fleet` | FLAGS | Set cluster project as the fleet host project. |
+| `gcloud container clusters create-auto` | `--enable-google-cloud-access` | FLAGS | When you enable Google Cloud Access, any public IP addresses owned by Google Cloud can reach the public control plane endpoint of your cluster. |
+| `gcloud container clusters create-auto` | `--enable-ip-access` | FLAGS | Enable access to the cluster's control plane over private IP and public IP if --enable-private-endpoint is not enabled. |
+| `gcloud container clusters create-auto` | `--enable-k8s-certs-via-dns` | FLAGS | Enable K8s client certificates Authentication to the cluster's control plane over DNS-based endpoint. |
+| `gcloud container clusters create-auto` | `--enable-k8s-tokens-via-dns` | FLAGS | Enable K8s Service Account tokens Authentication to the cluster's control plane over DNS-based endpoint. |
+| `gcloud container clusters create-auto` | `--enable-kernel-module-signature-enforcement` | FLAGS | Enforces that kernel modules are signed on all new nodes in the cluster unless explicitly overridden with --no-enable-kernel-module-signature-enforcement when creating the nodepool. |
+| `gcloud container clusters create-auto` | `--enable-kubernetes-unstable-apis=API,[API,...]` | FLAGS | Enable Kubernetes beta API features on this cluster. |
+| `gcloud container clusters create-auto` | `--enable-legacy-lustre-port` | FLAGS | Allow the Lustre CSI driver to initialize LNet (the virtual network layer for Lustre kernel module) using port 6988. |
+| `gcloud container clusters create-auto` | `--enable-lustre-csi-driver` | FLAGS | Enable the Lustre CSI Driver GKE add-on. |
+| `gcloud container clusters create-auto` | `--enable-master-global-access` | FLAGS | Use with private clusters to allow access to the master's private endpoint from any Google Cloud region or on-premises environment regardless of the private cluster's region. |
+| `gcloud container clusters create-auto` | `--enable-multi-networking` | FLAGS | Enables multi-networking on the cluster. |
+| `gcloud container clusters create-auto` | `--enable-ray-cluster-logging` | FLAGS | Enable automatic log processing sidecar for Ray clusters. |
+| `gcloud container clusters create-auto` | `--enable-ray-cluster-monitoring` | FLAGS | Enable automatic metrics collection for Ray clusters. |
+| `gcloud container clusters create-auto` | `--enable-ray-operator` | FLAGS | Enable the Ray Operator GKE add-on. |
+| `gcloud container clusters create-auto` | `--fleet-project=PROJECT_ID_OR_NUMBER` | FLAGS | Sets fleet host project for the cluster. |
+| `gcloud container clusters create-auto` | `--hpa-profile=HPA_PROFILE` | FLAGS | Set Horizontal Pod Autoscaler behavior. |
+| `gcloud container clusters create-auto` | `--image=IMAGE` | FLAGS | The Operating System image for the node pool. |
+| `gcloud container clusters create-auto` | `--image-project=IMAGE_PROJECT` | FLAGS | The Google Cloud project storing the Operating System image for the node pool. |
+| `gcloud container clusters create-auto` | `--image-type=IMAGE_TYPE` | FLAGS | The image type to use for the cluster. |
+| `gcloud container clusters create-auto` | `--labels=[KEY=VALUE,...]` | FLAGS | Labels to apply to the Google Cloud resources in use by the Kubernetes Engine cluster. |
+| `gcloud container clusters create-auto` | `--logging=[COMPONENT,...]` | FLAGS | Set the components that have logging enabled. |
+| `gcloud container clusters create-auto` | `--managed-otel-scope=MANAGED_OTEL_SCOPE` | FLAGS | Specifies the scope of Managed OpenTelemetry within the cluster. |
+| `gcloud container clusters create-auto` | `--membership-type=MEMBERSHIP_TYPE` | FLAGS | Specify a membership type for the cluster's fleet membership. |
+| `gcloud container clusters create-auto` | `--monitoring=[COMPONENT,...]` | FLAGS | Set the components that have monitoring enabled. |
+| `gcloud container clusters create-auto` | `--network=NETWORK` | FLAGS | The Compute Engine Network that the cluster will connect to. |
+| `gcloud container clusters create-auto` | `--node-creation-mode=NODE_CREATION_MODE` | FLAGS | Configures node creation mode for the cluster, either via kubelet or via control plane. |
+| `gcloud container clusters create-auto` | `--private-endpoint-subnetwork=NAME` | FLAGS | Sets the subnetwork GKE uses to provision the control plane's private endpoint. |
+| `gcloud container clusters create-auto` | `--release-channel=CHANNEL` | FLAGS | Release channel a cluster is subscribed to. |
+| `gcloud container clusters create-auto` | `--security-group=SECURITY_GROUP` | FLAGS | The name of the RBAC security group for use with Google security groups in Kubernetes RBAC (https://kubernetes.io/docs/reference/access-authn-authz/rbac/). |
+| `gcloud container clusters create-auto` | `--security-posture=SECURITY_POSTURE` | FLAGS | Sets the mode of the Kubernetes security posture API's off-cluster features. |
+| `gcloud container clusters create-auto` | `--services-ipv4-cidr=CIDR` | FLAGS | Set the IP range for the services IPs. |
+| `gcloud container clusters create-auto` | `--services-secondary-range-name=NAME` | FLAGS | Set the secondary range to be used for services (e.g. ClusterIPs). |
+| `gcloud container clusters create-auto` | `--subnetwork=SUBNETWORK` | FLAGS | The Google Compute Engine subnetwork (https://cloud.google.com/compute/docs/subnetworks) to which the cluster is connected. |
+| `gcloud container clusters create-auto` | `--tier=TIER` | FLAGS | (DEPRECATED) Set the desired tier for the cluster. |
+| `gcloud container clusters create-auto` | `--workload-policies=WORKLOAD_POLICIES` | FLAGS | Add Autopilot workload policies to the cluster. |
+| `gcloud container clusters create-auto` | `--workload-vulnerability-scanning=WORKLOAD_VULNERABILITY_SCANNING` | FLAGS | Sets the mode of the Kubernetes security posture API's workload vulnerability scanning. |
+| `gcloud container clusters create-auto` | `--additive-vpc-scope-dns-domain=ADDITIVE_VPC_SCOPE_DNS_DOMAIN` | FLAGS | The domain used in Additive VPC scope. |
+| `gcloud container clusters create-auto` | `--disable-additive-vpc-scope` | FLAGS | Disables Additive VPC Scope. |
+| `gcloud container clusters create-auto` | `--aggregation-ca=CA_POOL_PATH` | FLAGS | The Certificate Authority Service caPool that will back the aggregation CA |
+| `gcloud container clusters create-auto` | `--cluster-ca=CA_POOL_PATH` | FLAGS | The Certificate Authority Service caPool that will back the cluster CA |
+| `gcloud container clusters create-auto` | `--control-plane-disk-encryption-key=KEY` | FLAGS | The Cloud KMS symmetric encryption cryptoKey that will be used to encrypt the control plane disks |
+| `gcloud container clusters create-auto` | `--etcd-api-ca=CA_POOL_PATH` | FLAGS | The Certificate Authority Service caPool that will back the etcd API CA |
+| `gcloud container clusters create-auto` | `--etcd-peer-ca=CA_POOL_PATH` | FLAGS | The Certificate Authority Service caPool that will back the etcd peer CA |
+| `gcloud container clusters create-auto` | `--gkeops-etcd-backup-encryption-key=KEY` | FLAGS | The Cloud KMS symmetric encryption cryptoKey that will be used to encrypt the disaster recovery etcd backups for the cluster |
+| `gcloud container clusters create-auto` | `--service-account-signing-keys=KEY_VERSION,[KEY_VERSION,...]` | FLAGS | A Cloud KMS asymmetric signing cryptoKeyVersion that will be used to sign service account tokens |
+| `gcloud container clusters create-auto` | `--service-account-verification-keys=KEY_VERSION,[KEY_VERSION,...]` | FLAGS | A Cloud KMS asymmetric signing cryptoKeyVersion that will be used to verify service account tokens. |
+| `gcloud container clusters create-auto` | `--dataplane-v2-observability-mode=DATAPLANE_V2_OBSERVABILITY_MODE` | FLAGS | (REMOVED) Select Advanced Datapath Observability mode for the cluster. |
+| `gcloud container clusters create-auto` | `--disable-dataplane-v2-flow-observability` | FLAGS | Disables Advanced Datapath Observability. |
+| `gcloud container clusters create-auto` | `--enable-dataplane-v2-flow-observability` | FLAGS | Enables Advanced Datapath Observability which allows for a real-time view into pod-to-pod traffic within your cluster. |
+| `gcloud container clusters create-auto` | `--disable-pod-snapshots` | FLAGS | Disable the Pod Snapshot feature on the cluster. |
+| `gcloud container clusters create-auto` | `--enable-pod-snapshots` | FLAGS | Enable the Pod Snapshot feature on the cluster. |
+| `gcloud container clusters create-auto` | `--enable-insecure-binding-system-authenticated` | FLAGS | Allow using system:authenticated as a subject in ClusterRoleBindings and RoleBindings. |
+| `gcloud container clusters create-auto` | `--enable-insecure-binding-system-unauthenticated` | FLAGS | Allow using system:unauthenticated and system:anonymous as subjects in ClusterRoleBindings and RoleBindings. |
+| `gcloud container clusters create-auto` | `--enable-master-authorized-networks` | FLAGS | Allow only specified set of CIDR blocks (specified by the --master-authorized-networks flag) to connect to Kubernetes master through HTTPS. |
+| `gcloud container clusters create-auto` | `--master-authorized-networks=NETWORK,[NETWORK,...]` | FLAGS | The list of CIDR blocks (up to 100 for private cluster, 50 for public cluster) that are allowed to connect to Kubernetes master through HTTPS. |
+| `gcloud container clusters create-auto` | `--enable-private-endpoint` | FLAGS | Cluster is managed using the private IP address of the master API endpoint. |
+| `gcloud container clusters create-auto` | `--enable-private-nodes` | FLAGS | Cluster is created with no public IP addresses on the cluster nodes. |
+| `gcloud container clusters create-auto` | `--master-ipv4-cidr=MASTER_IPV4_CIDR` | FLAGS | IPv4 CIDR range to use for the master network. |
+| `gcloud container clusters create-auto` | `--enable-secret-manager` | FLAGS | Enables the Secret Manager CSI driver provider component. |
+| `gcloud container clusters create-auto` | `--enable-secret-manager-rotation` | FLAGS | Enables the rotation of secrets in the Secret Manager CSI driver provider component. |
+| `gcloud container clusters create-auto` | `--secret-manager-rotation-interval=SECRET_MANAGER_ROTATION_INTERVAL` | FLAGS | Set the rotation period for secrets in the Secret Manager CSI driver provider component. |
+| `gcloud container clusters create-auto` | `--enable-secret-sync` | FLAGS | Enables the Secret Sync component. |
+| `gcloud container clusters create-auto` | `--enable-secret-sync-rotation` | FLAGS | Enables the rotation of secrets in the Secret Sync component. |
+| `gcloud container clusters create-auto` | `--secret-sync-rotation-interval=SECRET_SYNC_ROTATION_INTERVAL` | FLAGS | Set the rotation period for secrets in the Secret Sync component. |
+| `gcloud container clusters create-auto` | `--location=LOCATION` | FLAGS | Compute zone or region (e.g. us-central1-a or us-central1) for the cluster. |
+| `gcloud container clusters create-auto` | `--region=REGION` | FLAGS | Compute region (e.g. us-central1) for a regional cluster. |
+| `gcloud container clusters create-auto` | `--zone=ZONE, -z ZONE` | FLAGS | Compute zone (e.g. us-central1-a) for a zonal cluster. |
+| `gcloud container clusters create-auto` | `--maintenance-minor-version-disruption-interval=MAINTENANCE_MINOR_VERSION_DISRUPTION_INTERVAL` | FLAGS | Set the minimum interval of time between minor version cluster upgrades. |
+| `gcloud container clusters create-auto` | `--maintenance-patch-version-disruption-interval=MAINTENANCE_PATCH_VERSION_DISRUPTION_INTERVAL` | FLAGS | Set the minimum interval of time between patch version cluster upgrades. |
+| `gcloud container clusters create-auto` | `--scopes=[SCOPE,...]` | FLAGS | Specifies scopes for the node instances. Default: "gke-default". |
+| `gcloud container clusters create-auto` | `--service-account=SERVICE_ACCOUNT` | FLAGS | The Google Cloud Platform Service Account to be used by the node VMs. |
+| `gcloud container clusters create-auto` | `--wiz-sensor-api-key-secret-uri=WIZ_SENSOR_API_KEY_SECRET_URI` | FLAGS | The Secret Manager URI for the Wiz API key secret, for example, projects/my-project/secrets/my-api-key/versions/1 or projects/my-project/secrets/my-api-key/versions/latest. |
+| `gcloud container clusters create-auto` | `--wiz-sensor-proxy-secret-uri=WIZ_SENSOR_PROXY_SECRET_URI` | FLAGS | The Secret Manager URI for the Wiz proxy configuration, for example, projects/my-project/secrets/my-proxy-secret/versions/1 or projects/my-project/secrets/my-proxy-secret/versions/latest. |
+| `gcloud container clusters create-auto` | `--wiz-sensor-registry-secret-uri=WIZ_SENSOR_REGISTRY_SECRET_URI` | FLAGS | The Secret Manager URI for the Wiz registry secret, for example, projects/my-project/secrets/my-registry-secret/versions/1 or projects/my-project/secrets/my-registry-secret/versions/latest. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create-auto` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
 - Deprecated (quoted from the 593.0.0 help; the migration target is the one the help names): `gcloud container clusters create-auto --tier`: "The --tier flag is deprecated. More info: https://cloud.google.com/kubernetes-engine/docs/release-notes#September_02_2025."; `gcloud container clusters create-auto --dataplane-v2-observability-mode`: "Flag --dataplane-v2-observability-mode has been removed."; `gcloud container clusters create-auto --scopes`: "DEPRECATION WARNING: https://www.googleapis.com/auth/sqlservice account scope and sql alias do not provide SQL instance management capabilities and have been deprecated. Please, use https://www.googleapis.com/auth/sqlservice.admin or sql-admin to manage your Google SQL Service instances.".
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/container/clusters/create-auto (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

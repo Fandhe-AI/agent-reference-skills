@@ -1,0 +1,20 @@
+docs_path	status	date	url	decision
+/azure/governance/blueprints	retiring	2027-01-31	https://learn.microsoft.com/en-us/azure/governance/blueprints/overview	index-only
+/azure/spring-apps	retiring	2028-03-31	https://learn.microsoft.com/en-us/azure/spring-apps/basic-standard/retirement-announcement	index-only
+/azure/spring-apps/basic-standard	retiring	2028-03-31	https://learn.microsoft.com/en-us/azure/spring-apps/basic-standard/retirement-announcement	index-only
+/azure/spring-apps/enterprise	retiring	2028-03-31	https://learn.microsoft.com/en-us/azure/spring-apps/basic-standard/retirement-announcement	index-only
+/azure/dev-box	retiring	2028-09-18	https://learn.microsoft.com/en-us/azure/dev-box/dev-box-retirement-guide	index-only
+/azure/deployment-environments	retiring	2027-02-22	https://learn.microsoft.com/en-us/azure/deployment-environments/deployment-environments-retirement-guide	index-only
+/azure/lab-services	retiring	2027-06-28	https://learn.microsoft.com/en-us/azure/lab-services/retirement-guide	index-only
+/azure/data-share	retiring	2029-11-12	https://learn.microsoft.com/en-us/azure/data-share/retirement	index-only
+/azure/cloud-services-extended-support	retiring	2027-03-31	https://learn.microsoft.com/en-us/azure/cloud-services-extended-support/overview	index-only
+/azure/azure-cache-for-redis	retiring	(date not in quoted sentence)	https://learn.microsoft.com/en-us/azure/azure-cache-for-redis/cache-overview	index-only
+/azure/automanage	retiring	2027-09-30	https://learn.microsoft.com/en-us/azure/automanage/overview-about	index-only
+/azure/dedicated-hsm	retiring	2028-07-31 (support for existing customers)	https://learn.microsoft.com/en-us/azure/dedicated-hsm/overview	index-only
+/azure/ai-services/custom-vision-service	retiring	2028-09-25 (support for existing customers)	https://learn.microsoft.com/en-us/azure/ai-services/custom-vision-service/overview	index-only
+/azure/healthcare-apis/azure-api-for-fhir	deprecated	2026-09-30 (deprecated)	https://learn.microsoft.com/en-us/azure/healthcare-apis/azure-api-for-fhir/overview	out
+/azure/data-manager-for-agri	retired	2025-09-01	https://learn.microsoft.com/en-us/azure/data-manager-for-agri/overview-azure-data-manager-for-agriculture	out
+/azure/confidential-ledger/managed-confidential-consortium-framework-migration	deprecated	(deprecated; docs moved to archive)	https://learn.microsoft.com/en-us/azure/managed-ccf/	out
+/azure/communication-services	partial-retiring	2028-09-30 (impacted services/SDKs)	https://learn.microsoft.com/en-us/azure/communication-services/acs-retirement-and-breaking-changes-guide	include+notes
+/azure/communication-services/overview	partial-retiring	2028-09-30 (impacted services/SDKs)	https://learn.microsoft.com/en-us/azure/communication-services/acs-retirement-and-breaking-changes-guide	include+notes
+/appcenter	retired	2025-03-31	https://learn.microsoft.com/en-us/appcenter/retirement	out

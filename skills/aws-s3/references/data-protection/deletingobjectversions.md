@@ -72,13 +72,15 @@ For information about using other AWS SDKs, see the [AWS Developer Center](https
 **Example — Deleting a specific version**  
 The following example deletes version `UIORUnfnd89493jJFJ` of `photo.gif`.  
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```http
-1. DELETE /photo.gif?versionId=UIORUnfnd89493jJFJ HTTP/1.1 
-2. Host: bucket.s3.amazonaws.com
-3. Date: Wed, 12 Oct 2009 17:50:00 GMT
-4. Authorization: AWS AKIAIOSFODNN7EXAMPLE:xQE0diMbLRepdf3YB+FIEXAMPLE=
-5. Content-Type: text/plain
-6. Content-Length: 0
+DELETE /photo.gif?versionId=UIORUnfnd89493jJFJ HTTP/1.1 
+Host: bucket.s3.amazonaws.com
+Date: Wed, 12 Oct 2009 17:50:00 GMT
+Authorization: AWS AKIAIOSFODNN7EXAMPLE:xQE0diMbLRepdf3YB+FIEXAMPLE=
+Content-Type: text/plain
+Content-Length: 0
 ```
 
 #### Using the AWS CLI
@@ -99,6 +101,7 @@ For more information about deleting object versions, see the following topics:
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/DeletingObjectVersions.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/DeletingObjectVersions.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Adapted (not in the official docs): the Markdown twin of the source puts display line numbers (`1.`, `2.`, ...) at the start of every line of 1 code block; they are removed so the code can be copied as it is (the rendered page shows the same code without them). The code is otherwise unchanged unless another Adapted line says so.
 - Omitted: the diagram images, because this skill does not keep images.
 - Corrected from the official docs: the source says "Instead of deleting the current object version, Amazon S3 retains the current version as a noncurrent version by adding a *delete marker*, which then becomes the current version."; https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-expire-general-considerations.html (retrieved 2026-12-02) shows, for a "Versioning-suspended bucket", that "Amazon S3 creates a delete marker with null as the version ID. This delete marker replaces any object version with a null version ID in the version hierarchy, which effectively deletes the object."
 - Corrected from the official docs: the source says "must be the bucket owner"; https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/s3/service/2006-03-01/s3-2006-03-01.json (api-models-aws commit `5f67801`, retrieved 2026-11-30) shows, in the `DeleteObject` documentation, "To delete a specific version of an object from a versioning-enabled bucket, you must have the `s3:DeleteObjectVersion` permission."

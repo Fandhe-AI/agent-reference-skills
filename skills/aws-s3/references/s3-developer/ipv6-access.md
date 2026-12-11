@@ -69,15 +69,17 @@ IAM policies that filter IP addresses use [IP Address Condition Operators](https
 
 You can modify the bucket policy's `Condition` element to allow both IPv4 (`54.240.143.0/24`) and IPv6 (`2001:DB8:1234:5678::/64`) address ranges as shown in the following example. You can use the same type of `Condition` block shown in the example to update both your IAM user and bucket policies.
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```
-1.        "Condition": {
-2.          "IpAddress": {
-3.             "aws:SourceIp": [
-4.               "54.240.143.0/24",
-5.                "2001:DB8:1234:5678::/64"
-6.              ]
-7.           }
-8.         }
+       "Condition": {
+         "IpAddress": {
+            "aws:SourceIp": [
+              "54.240.143.0/24",
+               "2001:DB8:1234:5678::/64"
+             ]
+          }
+        }
 ```
 
 Before using IPv6 you must update all relevant IAM user and bucket policies that use IP address filtering. Avoid using IP address filtering in bucket policies. 
@@ -119,6 +121,7 @@ ping ipv6.s3.dualstack.us-west-2.amazonaws.com
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/developerguide/ipv6-access.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/developerguide/ipv6-access.md; retrieved 2026-12-02; guide Document history latest entry 2026-06-15)
+- Adapted (not in the official docs): the Markdown twin of the source puts display line numbers (`1.`, `2.`, ...) at the start of every line of 1 code block; they are removed so the code can be copied as it is (the rendered page shows the same code without them). The code is otherwise unchanged unless another Adapted line says so.
 - Dropped languages: none of the source's Java code remains to drop; the source tags 3 non-Java blocks (a `curl` command, its output and a `ping` command) with `java` (see the Adapted lines) (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - Adapted (not in the official docs): the 3 code blocks tagged `java` in the source are a `curl` command (now `bash`), its output (now `text`) and a `ping` command (now `bat`); the block contents are unchanged.
 - Corrected from the official docs: the source says "Any IP addresses outside of this range will be denied access to the bucket (`examplebucket`). Since all IPv6 addresses are outside of the allowed range, this policy prevents IPv6 addresses from being able to access"; https://docs.aws.amazon.com/AmazonS3/latest/developerguide/ipv6-access.html (same page, retrieved 2026-12-02) shows that an `Allow` statement only grants access to the matching range (implicit deny), and an explicit `Deny` (for example with `NotIpAddress`) is needed to refuse other addresses, as in the example bucket policies using condition keys.

@@ -137,7 +137,7 @@ $ python -m pip install -r requirements.txt
 
 Your CDK Pipelines application will include at least two stacks: one that represents the pipeline itself, and one or more stacks that represent the application deployed through it. Stacks can also be grouped into *stages*, which you can use to deploy copies of infrastructure stacks to different environments. For now, we’ll consider the pipeline, and later delve into the application it will deploy.
 
-The construct ` [CodePipeline](https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.pipelines.CodePipeline.html) ` is the construct that represents a CDK Pipeline that uses AWS CodePipeline as its deployment engine. When you instantiate `CodePipeline` in a stack, you define the source location for the pipeline (such as a GitHub repository). You also define the commands to build the app.
+The construct [`CodePipeline`](https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.pipelines.CodePipeline.html) is the construct that represents a CDK Pipeline that uses AWS CodePipeline as its deployment engine. When you instantiate `CodePipeline` in a stack, you define the source location for the pipeline (such as a GitHub repository). You also define the commands to build the app.
 
 For example, the following defines a pipeline whose source is stored in a GitHub repository. It also includes a build step for a TypeScript CDK application. Fill in the information about your GitHub repo where indicated.
 
@@ -283,13 +283,13 @@ cdk deploy
 
 ### Application stages
 
-To define a multi-stack AWS application that can be added to the pipeline all at once, define a subclass of ` [Stage](https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.Stage.html) `. (This is different from `CdkStage` in the CDK Pipelines module.)
+To define a multi-stack AWS application that can be added to the pipeline all at once, define a subclass of [`Stage`](https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.Stage.html). (This is different from `CdkStage` in the CDK Pipelines module.)
 
 The stage contains the stacks that make up your application. If there are dependencies between the stacks, the stacks are automatically added to the pipeline in the right order. Stacks that don’t depend on each other are deployed in parallel. You can add a dependency relationship between stacks by calling `stack1.addDependency(stack2)`.
 
 Stages accept a default `env` argument, which becomes the default environment for the stacks inside it. (Stacks can still have their own environment specified.).
 
-An application is added to the pipeline by calling ` [addStage()](https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.pipelines.CodePipeline.html#addwbrstagestage-optionss) ` with instances of [Stage](https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.Stage.html). A stage can be instantiated and added to the pipeline multiple times to define different stages of your DTAP or multi-Region application pipeline.
+An application is added to the pipeline by calling [`addStage()`](https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.pipelines.CodePipeline.html#addwbrstagestage-optionss) with instances of [Stage](https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.Stage.html). A stage can be instantiated and added to the pipeline multiple times to define different stages of your DTAP or multi-Region application pipeline.
 
 We will create a stack containing a simple Lambda function and place that stack in a stage. Then we will add the stage to the pipeline so it can be deployed.
 
@@ -485,7 +485,7 @@ class MyPipelineStack(cdk.Stack):
             env=cdk.Environment(account="111111111111", region="eu-west-1")))
 ```
 
-Every application stage added by `addStage()` results in the addition of a corresponding pipeline stage, represented by a ` [StageDeployment](https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.pipelines.StageDeployment.html) ` instance returned by the `addStage()` call. You can add pre-deployment or post-deployment actions to the stage by calling its `addPre()` or `addPost()` method.
+Every application stage added by `addStage()` results in the addition of a corresponding pipeline stage, represented by a [`StageDeployment`](https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.pipelines.StageDeployment.html) instance returned by the `addStage()` call. You can add pre-deployment or post-deployment actions to the stage by calling its `addPre()` or `addPost()` method.
 
 **Example**
 
@@ -518,7 +518,7 @@ testing_stage = pipeline.add_stage(MyPipelineAppStage(self, "testing",
 testing_stage.add_post(ManualApprovalStep('approval'))
 ```
 
-You can add stages to a ` [Wave](https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.pipelines.Wave.html) ` to deploy them in parallel, for example when deploying a stage to multiple accounts or Regions.
+You can add stages to a [`Wave`](https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.pipelines.Wave.html) to deploy them in parallel, for example when deploying a stage to multiple accounts or Regions.
 
 **Example**
 
@@ -552,7 +552,7 @@ wave.add_stage(MyPipelineAppStage(self, "MyAppUS",
 
 ### Testing deployments
 
-You can add steps to a CDK Pipeline to validate the deployments that you’re performing. For example, you can use the CDK Pipeline library’s ` [ShellStep](https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.pipelines.ShellStep.html) ` to perform tasks such as the following:
+You can add steps to a CDK Pipeline to validate the deployments that you’re performing. For example, you can use the CDK Pipeline library’s [`ShellStep`](https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.pipelines.ShellStep.html) to perform tasks such as the following:
 - Trying to access a newly deployed Amazon API Gateway backed by a Lambda function
 - Checking a setting of a deployed resource by issuing an AWS CLI command
 
@@ -853,6 +853,7 @@ The stack failed its previous deployment and is in a non-retryable state. Delete
 - Corrected from the official docs: the source tells you to delete the legacy S3 bucket right after upgrading; `bootstrapping-env.md` states that all AWS CDK applications in the environment must be re-deployed at least once before deleting it, so the page now says so.
 - Corrected from the official docs: the Windows bootstrap example had `aws://<ACCOUNT-NUMBER></REGION> --profile< ADMIN-PROFILE>`; the corrected form is `aws://<ACCOUNT-NUMBER>/<REGION> --profile <ADMIN-PROFILE>`.
 - Corrected from the official docs: the JavaScript examples ran `npm run build` in the synth step, but `cdk init app --language javascript` creates no `build` script (`npm run build` fails with a missing-script error), so it is removed from the JavaScript examples and kept in the TypeScript ones.
+- Mechanical change: links that the Markdown twin wraps whole in a code span (a backtick before the opening bracket and after the closing parenthesis, so the link is not rendered) are written as links whose text is code-formatted, as on the rendered page; the text is unchanged.
 
 ## Related
 

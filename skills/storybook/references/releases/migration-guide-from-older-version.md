@@ -1,16 +1,48 @@
-# Migration guide from Storybook 8.x to 9.1
+# Migration guide from Storybook 9.x to 10.6
 
-Guide for upgrading from Storybook 8.x to 9.1: breaking changes, automatic upgrade, package consolidation, and optional migrations. Storybook 9 adds Storybook Test (component testing, accessibility testing, test coverage), a 48% lighter bundle, React Native for device and web, and tags-based story organization.
+Guide for upgrading from Storybook 9.x to 10.6 (the last 10.x minor). Storybook 10 is a breaking maintenance release focused on ESM-only package distribution; main features: ESM-only to reduce install size, CSF Next preview with better type safety and autocompletion, improved tags-based filtering. For 10.x to 11 see the Storybook 11 guide. The earlier 8.x to 9.1 guide is retained under Notes.
 
 ## Signature / Usage
 
 ```bash
-npx storybook@9 upgrade
+npx storybook@^10 upgrade
 ```
 
-The upgrade finds all Storybook projects, checks that no breaking change blocks the project (otherwise it prints resolution instructions), upgrades dependencies, and runs automigrations (check, explain, ask approval, apply). To add Storybook 9 to a new project, run `npm create storybook@latest`.
+Run it at the repository root (pnpm: `pnpm --allow-build=esbuild dlx storybook@^10 upgrade`, yarn: `yarn dlx storybook@^10 upgrade`). It finds all Storybook projects, checks that none of the breaking changes below blocks the project (otherwise it prints resolution instructions), upgrades dependencies, and runs automigrations (check, explain, ask approval, apply). To add Storybook 10 to a new project:
 
-## Major breaking changes
+```bash
+npm create storybook@^10
+```
+
+## Options / Props
+
+### Major breaking changes
+
+- Main configuration (`.storybook/main.js|ts`) and other presets must be valid ESM.
+- Node.js 20.19+ or 22.12+ is required.
+
+If a blocker applies, keep using Storybook 9.x. See `MIGRATION.md` ("From version 9.x to 10.0.0") for the full list.
+
+### Optional migrations
+
+- `test-runner` to `addon-vitest`: `addon-vitest` and the Storybook Test experience are designed to supersede the `test-runner` (faster, better authoring). Consider it if the project uses React, Vue, or Svelte and is built with Vite (see the Vitest addon automatic setup). The test runner is incompatible with Storybook 11.
+- CSF 2 to CSF 3: a codemod converts stories (update the glob to fit your files):
+
+```bash
+npx storybook@latest migrate csf-2-to-3 --glob="**/*.stories.tsx"
+```
+
+## Notes
+
+- Using Storybook 7 or 8: use the prior migration guides (8.x to 9.1 is retained below; 7.x to 8.6 is on the 8.6 docs).
+- Troubleshooting: run `storybook doctor`; try `build` instead of `dev`; consult the full migration notes (`MIGRATION.md`, "From version 9.x to 10.0.0"); search or file GitHub issues; remove non-`@storybook` addons to isolate incompatibilities (keep the `storybook` package); bisect prereleases (for example `10.0.0-alpha.0` is nearly identical to `9.1.x`).
+- The page title in the v11.0.3 docs is "Migration guide from Storybook 9.x to 10.6"; in the v10.6.2 docs this slug held the 8.x to 9.1 guide.
+- Source: https://storybook.js.org/docs/releases/migration-guide-from-older-version (Storybook v11.0.3; the retained 8.x to 9.1 section is from the v10.6.2 page).
+
+### Migration guide from Storybook 8.x to 9.1 (retained from v10.6.2)
+
+Storybook 9 adds Storybook Test (component testing, accessibility testing, test coverage), a 48% lighter bundle, React Native for device and web, and tags-based story organization. Command: `npx storybook@9 upgrade` (new project: `npm create storybook@latest`).
+#### Major breaking changes
 
 - Packages consolidated/removed (see below)
 - Essential addons (viewport, controls, interactions, actions) moved to core
@@ -20,7 +52,7 @@ The upgrade finds all Storybook projects, checks that no breaking change blocks 
 - Manager builder removed alias for `util`, `assert` and `process`
 - Ecosystem minimums: Node 20+, Angular 18+, Lit v3+, Next.js 14+, Svelte 5+, Vite 5+, Vitest 3+, npm 10+, pnpm 9+, yarn 4+, TypeScript 4.9+
 
-## Package structure changes
+#### Package structure changes
 
 Removed packages (consolidated into core `storybook`):
 
@@ -60,20 +92,14 @@ Moved to internal paths (work in 9.x, likely removed in 10.0; addon authors may 
 | `@storybook/telemetry` | `storybook/internal/telemetry` |
 | `@storybook/types` | `storybook/internal/types` |
 
-## Optional migrations
+#### Optional migrations
 
-- `test-runner` to `addon-vitest`: `addon-vitest` and the Storybook Test experience are designed to supersede the `test-runner` (faster, better authoring). Consider it if the project uses React, Vue, or Svelte and is built with Vite.
+- `test-runner` to `addon-vitest`: `addon-vitest` and the Storybook Test experience are designed to supersede the `test-runner` (faster, better authoring). Consider it if the project uses React, Vue, or Svelte and is built with Vite. The test runner is removed in Storybook 11.
 - CSF 2 to CSF 3: a codemod converts stories (update the glob to fit your files). The codemod command is given in the official page as a snippet; it is not reproduced in the local source.
 
-## Notes
-
-- Troubleshooting: run `storybook doctor`; try `build` instead of `dev` for clearer errors; consult the full migration notes (`MIGRATION.md`, section "From version 8.x to 9.0.0"); remove non-`@storybook` addons to isolate incompatibilities (keep the `storybook` package); bisect prerelease versions (e.g. `9.0.0-alpha.0` is nearly identical to `8.6.x`).
-- Storybook 7.x -> 8.x and 6.x -> 8.x have separate older guides on the 8.6 docs (`release-8-6`).
-- If a new requirement blocks you, stay on Storybook 8.x.
-- For Storybook 9.x to 10, see the Storybook 10 guide.
-- Source: https://storybook.js.org/docs/releases/migration-guide-from-older-version (Storybook v10.6.2).
+If a new requirement blocks you, stay on Storybook 8.x. Troubleshooting: see `MIGRATION.md`, "From version 8.x to 9.0.0"; bisect prereleases (`9.0.0-alpha.0` is nearly identical to `8.6.x`).
 
 ## Related
 
-- [Migration guide for Storybook 10](./migration-guide.md)
+- [Migration guide for Storybook 11](./migration-guide.md)
 - [Upgrading Storybook](./upgrading.md)

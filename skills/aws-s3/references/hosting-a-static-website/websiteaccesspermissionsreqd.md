@@ -95,21 +95,23 @@ S3 Object Ownership is an Amazon S3 bucket-level setting that you can use to bot
 
 To make an object publicly readable using an ACL, grant READ permission to the `AllUsers` group, as shown in the following grant element. Add this grant element to the object ACL. For information about managing ACLs, see [Access control list (ACL) overview](https://docs.aws.amazon.com/AmazonS3/latest/userguide/acl-overview.html).
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```xml
-1. <Grant>
-2.   <Grantee xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-3.           xsi:type="Group">
-4.     <URI>http://acs.amazonaws.com/groups/global/AllUsers</URI>
-5.   </Grantee>
-6.   <Permission>READ</Permission>
-7. </Grant>
+<Grant>
+  <Grantee xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:type="Group">
+    <URI>http://acs.amazonaws.com/groups/global/AllUsers</URI>
+  </Grantee>
+  <Permission>READ</Permission>
+</Grant>
 ```
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/WebsiteAccessPermissionsReqd.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/WebsiteAccessPermissionsReqd.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Adapted (not in the official docs): the Markdown twin of the source puts display line numbers (`1.`, `2.`, ...) at the start of every line of 1 code block; they are removed so the code can be copied as it is (the rendered page shows the same code without them). The code is otherwise unchanged unless another Adapted line says so.
 - Omitted: the paragraph that points readers who want to keep Block Public Access on to the CloudFront walkthroughs, because the S3 walkthrough uses the website endpoint as the origin and https://docs.aws.amazon.com/AmazonS3/latest/userguide/WebsiteEndpoints.html (retrieved 2026-12-02) states that a website endpoint "Supports only publicly readable content".
-- The numbers `1.` to `7.` at the start of the lines of the `xml` block are line numbers in the source, not part of the grant element; remove them before use.
 - The policy and the ACL are intentionally public examples; use them only for content that anyone on the internet may read.
 
 ## Related

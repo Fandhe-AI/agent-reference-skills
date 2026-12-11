@@ -28,8 +28,8 @@
 | gcloud container backup-restore volume-backups | 4 commands (alpha, beta); beta container backup-restore volume-backups describe … | [container-backup-restore-volume-backups.md](./container-backup-restore-volume-backups.md) |
 | gcloud container backup-restore volume-restores | 4 commands (alpha, beta); beta container backup-restore volume-restores describe … | [container-backup-restore-volume-restores.md](./container-backup-restore-volume-restores.md) |
 | gcloud container bare-metal admin-clusters | 21 commands (alpha, beta, ga); container bare-metal admin-clusters create … | [container-bare-metal-admin-clusters.md](./container-bare-metal-admin-clusters.md) |
-| gcloud container bare-metal clusters (part 1) | 12 commands (alpha, beta, ga); container bare-metal clusters create … | [container-bare-metal-clusters-1.md](./container-bare-metal-clusters-1.md) |
-| gcloud container bare-metal clusters (part 2) | 9 commands (alpha, beta, ga); beta container bare-metal clusters query-version-config … | [container-bare-metal-clusters-2.md](./container-bare-metal-clusters-2.md) |
+| gcloud container bare-metal clusters (part 1) | 12 commands (beta, ga); container bare-metal clusters create … | [container-bare-metal-clusters-1.md](./container-bare-metal-clusters-1.md) |
+| gcloud container bare-metal clusters (part 2) | 9 commands (alpha, beta); beta container bare-metal clusters query-version-config … | [container-bare-metal-clusters-2.md](./container-bare-metal-clusters-2.md) |
 | gcloud container bare-metal node-pools | 18 commands (alpha, beta, ga); container bare-metal node-pools create … | [container-bare-metal-node-pools.md](./container-bare-metal-node-pools.md) |
 | gcloud container bare-metal operations | 9 commands (alpha, beta, ga); container bare-metal operations describe … | [container-bare-metal-operations.md](./container-bare-metal-operations.md) |
 | gcloud container bare-metal standalone-clusters | 6 commands (alpha); alpha container bare-metal standalone-clusters describe … | [container-bare-metal-standalone-clusters.md](./container-bare-metal-standalone-clusters.md) |
@@ -64,7 +64,7 @@
 | gcloud container clusters complete-control-plane-upgrade | 3 commands (alpha, beta, ga); container clusters complete-control-plane-upgrade … | [container-clusters-complete-control-plane-upgrade.md](./container-clusters-complete-control-plane-upgrade.md) |
 | gcloud container clusters config | alpha container clusters config export | [container-clusters-config.md](./container-clusters-config.md) |
 | gcloud container clusters create (part 1) | container clusters create | [container-clusters-create-1.md](./container-clusters-create-1.md) |
-| gcloud container clusters create (part 2) | 2 commands (alpha, beta, ga); beta container clusters create … | [container-clusters-create-2.md](./container-clusters-create-2.md) |
+| gcloud container clusters create (part 2) | 2 commands (alpha, beta); beta container clusters create … | [container-clusters-create-2.md](./container-clusters-create-2.md) |
 | gcloud container clusters create-auto | 3 commands (alpha, beta, ga); container clusters create-auto … | [container-clusters-create-auto.md](./container-clusters-create-auto.md) |
 | gcloud container clusters delete | 3 commands (alpha, beta, ga); container clusters delete … | [container-clusters-delete.md](./container-clusters-delete.md) |
 | gcloud container clusters describe | 3 commands (alpha, beta, ga); container clusters describe … | [container-clusters-describe.md](./container-clusters-describe.md) |
@@ -73,7 +73,7 @@
 | gcloud container clusters list | 3 commands (alpha, beta, ga); container clusters list … | [container-clusters-list.md](./container-clusters-list.md) |
 | gcloud container clusters resize | 3 commands (alpha, beta, ga); container clusters resize … | [container-clusters-resize.md](./container-clusters-resize.md) |
 | gcloud container clusters update (part 1) | container clusters update | [container-clusters-update-1.md](./container-clusters-update-1.md) |
-| gcloud container clusters update (part 2) | 2 commands (alpha, beta, ga); beta container clusters update … | [container-clusters-update-2.md](./container-clusters-update-2.md) |
+| gcloud container clusters update (part 2) | 2 commands (alpha, beta); beta container clusters update … | [container-clusters-update-2.md](./container-clusters-update-2.md) |
 | gcloud container clusters upgrade | 3 commands (alpha, beta, ga); container clusters upgrade … | [container-clusters-upgrade.md](./container-clusters-upgrade.md) |
 | gcloud container fleet cloudrun apply | 3 commands (alpha, beta, ga); container fleet cloudrun apply … | [container-fleet-cloudrun-apply.md](./container-fleet-cloudrun-apply.md) |
 | gcloud container fleet cloudrun describe | 3 commands (alpha, beta, ga); container fleet cloudrun describe … | [container-fleet-cloudrun-describe.md](./container-fleet-cloudrun-describe.md) |
@@ -312,7 +312,7 @@
 | gcloud container node-pools complete-upgrade | 3 commands (alpha, beta, ga); container node-pools complete-upgrade … | [container-node-pools-complete-upgrade.md](./container-node-pools-complete-upgrade.md) |
 | gcloud container node-pools config | alpha container node-pools config export | [container-node-pools-config.md](./container-node-pools-config.md) |
 | gcloud container node-pools create (part 1) | container node-pools create | [container-node-pools-create-1.md](./container-node-pools-create-1.md) |
-| gcloud container node-pools create (part 2) | 2 commands (alpha, beta, ga); beta container node-pools create … | [container-node-pools-create-2.md](./container-node-pools-create-2.md) |
+| gcloud container node-pools create (part 2) | 2 commands (alpha, beta); beta container node-pools create … | [container-node-pools-create-2.md](./container-node-pools-create-2.md) |
 | gcloud container node-pools delete | 3 commands (alpha, beta, ga); container node-pools delete … | [container-node-pools-delete.md](./container-node-pools-delete.md) |
 | gcloud container node-pools describe | 3 commands (alpha, beta, ga); container node-pools describe … | [container-node-pools-describe.md](./container-node-pools-describe.md) |
 | gcloud container node-pools get-upgrade-info | 3 commands (alpha, beta, ga); container node-pools get-upgrade-info … | [container-node-pools-get-upgrade-info.md](./container-node-pools-get-upgrade-info.md) |
@@ -323,7 +323,7 @@
 | gcloud container subnets | 3 commands (alpha, beta, ga); container subnets list-usable … | [container-subnets.md](./container-subnets.md) |
 | gcloud container vmware admin-clusters | 15 commands (alpha, beta, ga); container vmware admin-clusters describe … | [container-vmware-admin-clusters.md](./container-vmware-admin-clusters.md) |
 | gcloud container vmware clusters (part 1) | 17 commands (alpha, beta, ga); container vmware clusters create … | [container-vmware-clusters-1.md](./container-vmware-clusters-1.md) |
-| gcloud container vmware clusters (part 2) | 7 commands (alpha, beta, ga); alpha container vmware clusters delete … | [container-vmware-clusters-2.md](./container-vmware-clusters-2.md) |
+| gcloud container vmware clusters (part 2) | 7 commands (alpha); alpha container vmware clusters delete … | [container-vmware-clusters-2.md](./container-vmware-clusters-2.md) |
 | gcloud container vmware node-pools | 18 commands (alpha, beta, ga); container vmware node-pools create … | [container-vmware-node-pools.md](./container-vmware-node-pools.md) |
 | gcloud container vmware operations | 9 commands (alpha, beta, ga); container vmware operations describe … | [container-vmware-operations.md](./container-vmware-operations.md) |
 | gcloud container workload | container workload profiles manifests create | [container-workload.md](./container-workload.md) |

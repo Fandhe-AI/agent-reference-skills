@@ -13,102 +13,103 @@ Message types referenced by the methods listed under `references/rest/datacatalo
 ### `Binding`
 
 - Associates `members`, or principals, with a `role`.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `Empty`
 
 - A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); }
-- Version: v1
+- Version: v1 (same fields in v1beta1)
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `Expr`
 
 - Represents a textual expression in the Common Expression Language (CEL) syntax. CEL is a C-like expression language. The syntax and semantics of CEL are documented at https://github.com/google/cel-spec. Example (Comparison): title: "Summary size limit" description: "Determines if a summary is less than 100 chars" expression: "document.summary.size() < 100" Example (Equality): title: "Requestor is owner" description: "Determines if requestor is the document owner" expression: "document.owner == request.auth.claims.email" Example (Logic): title: "Public documents" description: "Determine whether the document should be publicly visible" expression: "document.type != 'private' && document.type != 'internal'" Example (Data Manipulation): title: "Notification string" description: "Create a notification string with a timestamp." expression: "'New message received at ' + string(document.create_time)" The exact variables and functions that may be referenced within an expression are determined by the service that evaluates it. See the service documentation for additional information.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `GetIamPolicyRequest`
 
 - Request message for `GetIamPolicy` method.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `GetPolicyOptions`
 
 - Encapsulates settings provided to GetIamPolicy.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `GoogleCloudDatacatalogV1BigQueryConnectionSpec`
 
 - Specification for the BigQuery connection.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `GoogleCloudDatacatalogV1BigQueryDateShardedSpec`
 
 - Specification for a group of BigQuery tables with the `[prefix]YYYYMMDD` name pattern. For more information, see Introduction to partitioned tables (https://cloud.google.com/bigquery/docs/partitioned-tables#partitioning_versus_sharding).
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `GoogleCloudDatacatalogV1BigQueryRoutineSpec`
 
 - Fields specific for BigQuery routines.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `GoogleCloudDatacatalogV1BigQueryTableSpec`
 
 - Describes a BigQuery table.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `GoogleCloudDatacatalogV1BusinessContext`
 
 - Business Context of the entry.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `GoogleCloudDatacatalogV1CloudBigtableInstanceSpec`
 
 - Specification that applies to Instance entries that are part of `CLOUD_BIGTABLE` system. (user_specified_type)
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `GoogleCloudDatacatalogV1CloudBigtableInstanceSpecCloudBigtableClusterSpec`
 
 - Spec that applies to clusters of an Instance of Cloud Bigtable.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `GoogleCloudDatacatalogV1CloudBigtableSystemSpec`
 
 - Specification that applies to all entries that are part of `CLOUD_BIGTABLE` system (user_specified_type)
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `GoogleCloudDatacatalogV1CloudSqlBigQueryConnectionSpec`
 
 - Specification for the BigQuery connection to a Cloud SQL instance.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `GoogleCloudDatacatalogV1ColumnSchema`
 
 - A column within a schema. Columns can be nested inside other columns.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `GoogleCloudDatacatalogV1ColumnSchemaFieldElementType`
 
 - Represents the type of a field element.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `GoogleCloudDatacatalogV1ColumnSchemaLookerColumnSpec`
 
 - Column info specific to Looker System.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `GoogleCloudDatacatalogV1CommonUsageStats`
 
 - Common statistics on the entry's usage. They can be set on any system.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `GoogleCloudDatacatalogV1Contacts`
 
 - Contact people for the entry.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `GoogleCloudDatacatalogV1ContactsPerson`
 
 - A contact person for the entry.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `GoogleCloudDatacatalogV1CrossRegionalSource`
 
@@ -118,62 +119,62 @@ Message types referenced by the methods listed under `references/rest/datacatalo
 ### `GoogleCloudDatacatalogV1DataSource`
 
 - Physical location of an entry.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `GoogleCloudDatacatalogV1DataSourceConnectionSpec`
 
 - Specification that applies to a data source connection. Valid only for entries with the `DATA_SOURCE_CONNECTION` type. Only one of internal specs can be set at the time, and cannot be changed later.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `GoogleCloudDatacatalogV1DatabaseTableSpec`
 
 - Specification that applies to a table resource. Valid only for entries with the `TABLE` type.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `GoogleCloudDatacatalogV1DatabaseTableSpecDatabaseViewSpec`
 
 - Specification that applies to database view.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `GoogleCloudDatacatalogV1DataplexExternalTable`
 
 - External table registered by Dataplex Universal Catalog. Dataplex Universal Catalog publishes data discovered from an asset into multiple other systems (BigQuery, DPMS) in form of tables. We call them "external tables". External tables are also synced into the Data Catalog. This message contains pointers to those external tables (fully qualified name, resource name et cetera) within the Data Catalog.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `GoogleCloudDatacatalogV1DataplexFilesetSpec`
 
 - Entry specification for a Dataplex Universal Catalog fileset.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `GoogleCloudDatacatalogV1DataplexSpec`
 
 - Common Dataplex Universal Catalog fields.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `GoogleCloudDatacatalogV1DataplexTableSpec`
 
 - Entry specification for a Dataplex Universal Catalog table.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `GoogleCloudDatacatalogV1DatasetSpec`
 
 - Specification that applies to a dataset. Valid only for entries with the `DATASET` type.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `GoogleCloudDatacatalogV1DumpItem`
 
 - Wrapper for any item that can be contained in the dump.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `GoogleCloudDatacatalogV1Entry`
 
 - Entry metadata. A Data Catalog entry represents another resource in Google Cloud Platform (such as a BigQuery dataset or a Pub/Sub topic) or outside of it. You can use the `linked_resource` field in the entry resource to refer to the original resource ID of the source system. An entry resource contains resource details, for example, its schema. Additionally, you can attach flexible metadata to an entry in the form of a Tag.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `GoogleCloudDatacatalogV1EntryOverview`
 
 - Entry overview fields for rich text descriptions of entries.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `GoogleCloudDatacatalogV1ExportTaxonomiesResponse`
 
@@ -183,57 +184,57 @@ Message types referenced by the methods listed under `references/rest/datacatalo
 ### `GoogleCloudDatacatalogV1FeatureOnlineStoreSpec`
 
 - Detail description of the source information of a Vertex Feature Online Store.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `GoogleCloudDatacatalogV1FilesetSpec`
 
 - Specification that applies to a fileset. Valid only for entries with the 'FILESET' type.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `GoogleCloudDatacatalogV1GcsFileSpec`
 
 - Specification of a single file in Cloud Storage.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `GoogleCloudDatacatalogV1GcsFilesetSpec`
 
 - Describes a Cloud Storage fileset entry.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `GoogleCloudDatacatalogV1GraphSpec`
 
 - Specification that applies to a graph.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `GoogleCloudDatacatalogV1GraphSpecGraphElementTable`
 
 - Element table definition.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `GoogleCloudDatacatalogV1GraphSpecGraphElementTableGraphNodeReference`
 
 - A reference to a source or destination node in a graph edge.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `GoogleCloudDatacatalogV1GraphSpecGraphElementTableLabelAndProperties`
 
 - The label and its properties. Each label is associated with a set of properties.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `GoogleCloudDatacatalogV1GraphSpecGraphElementTableProperty`
 
 - A property declaration.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `GoogleCloudDatacatalogV1ImportEntriesMetadata`
 
 - Metadata message for long-running operation returned by the ImportEntries.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `GoogleCloudDatacatalogV1ImportEntriesResponse`
 
 - Response message for long-running operation returned by the ImportEntries.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `GoogleCloudDatacatalogV1ImportTaxonomiesRequest`
 
@@ -263,7 +264,7 @@ Message types referenced by the methods listed under `references/rest/datacatalo
 ### `GoogleCloudDatacatalogV1LookerSystemSpec`
 
 - Specification that applies to entries that are part `LOOKER` system (user_specified_type)
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `GoogleCloudDatacatalogV1MigrationConfig`
 
@@ -273,7 +274,7 @@ Message types referenced by the methods listed under `references/rest/datacatalo
 ### `GoogleCloudDatacatalogV1ModelSpec`
 
 - Specification that applies to a model. Valid only for entries with the `MODEL` type.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `GoogleCloudDatacatalogV1OrganizationConfig`
 
@@ -283,42 +284,45 @@ Message types referenced by the methods listed under `references/rest/datacatalo
 ### `GoogleCloudDatacatalogV1PersonalDetails`
 
 - Entry metadata relevant only to the user and private to them.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `GoogleCloudDatacatalogV1PhysicalSchema`
 
 - Native schema used by a resource represented as an entry. Used by query engines for deserializing and parsing source data.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `GoogleCloudDatacatalogV1PhysicalSchemaAvroSchema`
 
 - Schema in Avro JSON format.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `GoogleCloudDatacatalogV1PhysicalSchemaCsvSchema`
 
 - Marks a CSV-encoded data source.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudDatacatalogV1PhysicalSchemaOrcSchema`
 
 - Marks an ORC-encoded data source.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudDatacatalogV1PhysicalSchemaParquetSchema`
 
 - Marks a Parquet-encoded data source.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudDatacatalogV1PhysicalSchemaProtobufSchema`
 
 - Schema in protocol buffer format.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `GoogleCloudDatacatalogV1PhysicalSchemaThriftSchema`
 
 - Schema in Thrift format.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `GoogleCloudDatacatalogV1PolicyTag`
 
@@ -328,12 +332,12 @@ Message types referenced by the methods listed under `references/rest/datacatalo
 ### `GoogleCloudDatacatalogV1ReconcileTagsMetadata`
 
 - Long-running operation metadata message returned by the ReconcileTags.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `GoogleCloudDatacatalogV1ReconcileTagsResponse`
 
 - Long-running operation response message returned by ReconcileTags.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `GoogleCloudDatacatalogV1ReplaceTaxonomyRequest`
 
@@ -343,17 +347,17 @@ Message types referenced by the methods listed under `references/rest/datacatalo
 ### `GoogleCloudDatacatalogV1RoutineSpec`
 
 - Specification that applies to a routine. Valid only for entries with the `ROUTINE` type.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `GoogleCloudDatacatalogV1RoutineSpecArgument`
 
 - Input or output argument of a function or stored procedure.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `GoogleCloudDatacatalogV1Schema`
 
 - Represents a schema, for example, a BigQuery, GoogleSQL, or Avro schema.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `GoogleCloudDatacatalogV1SearchCatalogRequest`
 
@@ -388,7 +392,7 @@ Message types referenced by the methods listed under `references/rest/datacatalo
 ### `GoogleCloudDatacatalogV1ServiceSpec`
 
 - Specification that applies to a Service resource. Valid only for entries with the `SERVICE` type.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `GoogleCloudDatacatalogV1SetConfigRequest`
 
@@ -398,62 +402,62 @@ Message types referenced by the methods listed under `references/rest/datacatalo
 ### `GoogleCloudDatacatalogV1SpannerTableSpec`
 
 - Specification of a Spanner table.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `GoogleCloudDatacatalogV1SpannerTableSpecSpannerForeignKey`
 
 - Specification of a Spanner foreign key.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `GoogleCloudDatacatalogV1SpannerTableSpecSpannerForeignKeyForeignKeyColumnMapping`
 
 - Column mapping for a Spanner foreign key.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `GoogleCloudDatacatalogV1SpannerTableSpecSpannerPrimaryKey`
 
 - Specification of a Spanner primary key.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `GoogleCloudDatacatalogV1SqlDatabaseSystemSpec`
 
 - Specification that applies to entries that are part `SQL_DATABASE` system (user_specified_type)
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `GoogleCloudDatacatalogV1StorageProperties`
 
 - Details the properties of the underlying storage.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `GoogleCloudDatacatalogV1SystemTimestamps`
 
 - Timestamps associated with this resource in a particular system.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `GoogleCloudDatacatalogV1TableSpec`
 
 - Normal BigQuery table specification.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `GoogleCloudDatacatalogV1Tag`
 
 - Tags contain custom metadata and are attached to Data Catalog resources. Tags conform with the specification of their tag template. See Data Catalog IAM (https://cloud.google.com/data-catalog/docs/concepts/iam) for information on the permissions needed to create or view tags.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `GoogleCloudDatacatalogV1TagField`
 
 - Contains the value and additional information on a field within a Tag.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `GoogleCloudDatacatalogV1TagFieldEnumValue`
 
 - An enum value.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `GoogleCloudDatacatalogV1TaggedEntry`
 
 - Wrapper containing Entry and information about Tags that should and should not be attached to it.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `GoogleCloudDatacatalogV1Taxonomy`
 
@@ -468,32 +472,32 @@ Message types referenced by the methods listed under `references/rest/datacatalo
 ### `GoogleCloudDatacatalogV1UsageSignal`
 
 - The set of all usage signals that Data Catalog stores. Note: Usually, these signals are updated daily. In rare cases, an update may fail but will be performed again on the next day.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `GoogleCloudDatacatalogV1UsageStats`
 
 - Detailed statistics on the entry's usage. Usage statistics have the following limitations: - Only BigQuery tables have them. - They only include BigQuery query jobs. - They might be underestimated because wildcard table references are not yet counted. For more information, see Querying multiple tables using a wildcard table (https://cloud.google.com/bigquery/docs/querying-wildcard-tables)
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `GoogleCloudDatacatalogV1VertexDatasetSpec`
 
 - Specification for vertex dataset resources.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `GoogleCloudDatacatalogV1VertexModelSourceInfo`
 
 - Detail description of the source information of a Vertex model.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `GoogleCloudDatacatalogV1VertexModelSpec`
 
 - Specification for vertex model resources.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `GoogleCloudDatacatalogV1ViewSpec`
 
 - Table view specification.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `GoogleCloudDatacatalogV1beta1ExportTaxonomiesResponse`
 
@@ -588,9 +592,9 @@ Message types referenced by the methods listed under `references/rest/datacatalo
 ### `Policy`
 
 - An Identity and Access Management (IAM) policy, which specifies access controls for Google Cloud resources. A `Policy` is a collection of `bindings`. A `binding` binds one or more `members`, or principals, to a single `role`. Principals can be user accounts, service accounts, Google groups, and domains (such as G Suite). A `role` is a named list of permissions; each `role` can be an IAM predefined role or a user-created custom role. For some types of Google Cloud resources, a `binding` can also specify a `condition`, which is a logical expression that allows access to a resource only if the expression evaluates to `true`. A condition can add constraints based on attributes of the request, the resource, or both. To learn which resources support conditions in their IAM policies, see the IAM documentation (https://cloud.google.com/iam/help/conditions/resource-policies). The JSON and YAML examples of this description are shown below. For a description of IAM and its features, see the IAM documentation (https://cloud.google.com/iam/docs/).
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
-Adapted (not in the official docs): the JSON example of the Discovery `Policy` description, quoted as a JSON block; only the trailing comma after the `condition.expression` value is removed, so that the block is valid JSON (see Notes).
+Adapted (not in the official docs): the JSON example of the Discovery `Policy` description, quoted as a JSON block; only the trailing comma after the `condition.expression` value is removed, so that the block is valid JSON, and the `domain:google.com` member is written as `domain:example.com` (see Notes).
 
 ```json
 {
@@ -600,7 +604,7 @@ Adapted (not in the official docs): the JSON example of the Discovery `Policy` d
       "members": [
         "user:mike@example.com",
         "group:admins@example.com",
-        "domain:google.com",
+        "domain:example.com",
         "serviceAccount:my-project-id@appspot.gserviceaccount.com"
       ]
     },
@@ -621,14 +625,14 @@ Adapted (not in the official docs): the JSON example of the Discovery `Policy` d
 }
 ```
 
-YAML example from the description (line breaks and indentation restored from the source proto; see Notes):
+Adapted (not in the official docs): the YAML example of the description, with line breaks and indentation restored from the source proto and the `domain:google.com` member written as `domain:example.com` (see Notes).
 
 ```yaml
 bindings:
 - members:
   - user:mike@example.com
   - group:admins@example.com
-  - domain:google.com
+  - domain:example.com
   - serviceAccount:my-project-id@appspot.gserviceaccount.com
   role: roles/resourcemanager.organizationAdmin
 - members:
@@ -645,22 +649,22 @@ version: 3
 ### `SetIamPolicyRequest`
 
 - Request message for `SetIamPolicy` method.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `Status`
 
 - The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by gRPC (https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the API Design Guide (https://cloud.google.com/apis/design/errors).
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `TestIamPermissionsRequest`
 
 - Request message for `TestIamPermissions` method.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `TestIamPermissionsResponse`
 
 - Response message for `TestIamPermissions` method.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### Shape of `Binding`
 
@@ -746,8 +750,8 @@ Adapted (not in the official docs): `role` is `roles/datacatalog.viewer`, a pred
 | Field | Type | Description |
 |---|---|---|
 | `tableSourceType` | string enum | Output only. The table source type. Values: `TABLE_SOURCE_TYPE_UNSPECIFIED`, `BIGQUERY_VIEW`, `BIGQUERY_TABLE`, `BIGQUERY_MATERIALIZED_VIEW`. |
-| `tableSpec` | GoogleCloudDatacatalogV1TableSpec | Specification of a BigQuery table. Populated only if the `table_source_type` is `BIGQUERY_TABLE`. Mutually exclusive with `viewSpec` (proto `oneof type_spec`; set at most one; see Notes). |
-| `viewSpec` | GoogleCloudDatacatalogV1ViewSpec | Table view specification. Populated only if the `table_source_type` is `BIGQUERY_VIEW`. Mutually exclusive with `tableSpec` (proto `oneof type_spec`; set at most one; see Notes). |
+| `tableSpec` | GoogleCloudDatacatalogV1TableSpec | Specification of a BigQuery table. Populated only if the `table_source_type` is `BIGQUERY_TABLE`. In `v1`, mutually exclusive with `viewSpec` (proto `oneof type_spec`; set at most one; not confirmed for `v1beta1`; see Notes). |
+| `viewSpec` | GoogleCloudDatacatalogV1ViewSpec | Table view specification. Populated only if the `table_source_type` is `BIGQUERY_VIEW`. In `v1`, mutually exclusive with `tableSpec` (proto `oneof type_spec`; set at most one; not confirmed for `v1beta1`; see Notes). |
 
 ### `GoogleCloudDatacatalogV1BusinessContext` fields
 
@@ -865,8 +869,8 @@ Adapted (not in the official docs): `role` is `roles/datacatalog.viewer`, a pred
 
 | Field | Type | Description |
 |---|---|---|
-| `baseTable` | string | Name of a singular table this view reflects one to one. Mutually exclusive with `sqlQuery` (proto `oneof source_definition`; set at most one; see Notes). |
-| `sqlQuery` | string | SQL query used to generate this view. Mutually exclusive with `baseTable` (proto `oneof source_definition`; set at most one; see Notes). |
+| `baseTable` | string | Name of a singular table this view reflects one to one. In `v1`, mutually exclusive with `sqlQuery` (proto `oneof source_definition`; set at most one; not confirmed for `v1beta1`; see Notes). |
+| `sqlQuery` | string | SQL query used to generate this view. In `v1`, mutually exclusive with `baseTable` (proto `oneof source_definition`; set at most one; not confirmed for `v1beta1`; see Notes). |
 | `viewType` | string enum | Type of this view. Values: `VIEW_TYPE_UNSPECIFIED`, `STANDARD_VIEW`, `MATERIALIZED_VIEW`. |
 
 ### `GoogleCloudDatacatalogV1DataplexExternalTable` fields
@@ -917,38 +921,38 @@ Adapted (not in the official docs): `role` is `roles/datacatalog.viewer`, a pred
 
 | Field | Type | Description |
 |---|---|---|
-| `bigqueryDateShardedSpec` | GoogleCloudDatacatalogV1BigQueryDateShardedSpec | Output only. Specification for a group of BigQuery tables with the `[prefix]YYYYMMDD` name pattern. For more information, see Introduction to partitioned tables (https://cloud.google.com/bigquery/docs/partitioned-tables#partitioning_versus_sharding). Mutually exclusive with `gcsFilesetSpec`, `bigqueryTableSpec` (proto `oneof type_spec`; a response contains at most one; see Notes). |
-| `bigqueryTableSpec` | GoogleCloudDatacatalogV1BigQueryTableSpec | Output only. Specification that applies to a BigQuery table. Valid only for entries with the `TABLE` type. Mutually exclusive with `gcsFilesetSpec`, `bigqueryDateShardedSpec` (proto `oneof type_spec`; a response contains at most one; see Notes). |
+| `bigqueryDateShardedSpec` | GoogleCloudDatacatalogV1BigQueryDateShardedSpec | Output only. Specification for a group of BigQuery tables with the `[prefix]YYYYMMDD` name pattern. For more information, see Introduction to partitioned tables (https://cloud.google.com/bigquery/docs/partitioned-tables#partitioning_versus_sharding). In `v1`, mutually exclusive with `gcsFilesetSpec`, `bigqueryTableSpec` (proto `oneof type_spec`; a response contains at most one; not confirmed for `v1beta1`; see Notes). |
+| `bigqueryTableSpec` | GoogleCloudDatacatalogV1BigQueryTableSpec | Output only. Specification that applies to a BigQuery table. Valid only for entries with the `TABLE` type. In `v1`, mutually exclusive with `gcsFilesetSpec`, `bigqueryDateShardedSpec` (proto `oneof type_spec`; a response contains at most one; not confirmed for `v1beta1`; see Notes). |
 | `businessContext` | GoogleCloudDatacatalogV1BusinessContext | Business Context of the entry. Not supported for BigQuery datasets |
-| `cloudBigtableSystemSpec` | GoogleCloudDatacatalogV1CloudBigtableSystemSpec | Specification that applies to Cloud Bigtable system. Only settable when `integrated_system` is equal to `CLOUD_BIGTABLE` Mutually exclusive with `sqlDatabaseSystemSpec`, `lookerSystemSpec` (proto `oneof system_spec`; set at most one; see Notes). |
+| `cloudBigtableSystemSpec` | GoogleCloudDatacatalogV1CloudBigtableSystemSpec | Specification that applies to Cloud Bigtable system. Only settable when `integrated_system` is equal to `CLOUD_BIGTABLE` In `v1`, mutually exclusive with `sqlDatabaseSystemSpec`, `lookerSystemSpec` (proto `oneof system_spec`; set at most one; not confirmed for `v1beta1`; see Notes). |
 | `dataSource` | GoogleCloudDatacatalogV1DataSource | Output only. Physical location of the entry. |
-| `dataSourceConnectionSpec` | GoogleCloudDatacatalogV1DataSourceConnectionSpec | Specification that applies to a data source connection. Valid only for entries with the `DATA_SOURCE_CONNECTION` type. Mutually exclusive with `databaseTableSpec`, `routineSpec`, `datasetSpec`, `filesetSpec`, `serviceSpec`, `modelSpec`, `featureOnlineStoreSpec` (proto `oneof spec`; set at most one; see Notes). |
-| `databaseTableSpec` | GoogleCloudDatacatalogV1DatabaseTableSpec | Specification that applies to a table resource. Valid only for entries with the `TABLE` or `EXPLORE` type. Mutually exclusive with `dataSourceConnectionSpec`, `routineSpec`, `datasetSpec`, `filesetSpec`, `serviceSpec`, `modelSpec`, `featureOnlineStoreSpec` (proto `oneof spec`; set at most one; see Notes). |
-| `datasetSpec` | GoogleCloudDatacatalogV1DatasetSpec | Specification that applies to a dataset. Mutually exclusive with `databaseTableSpec`, `dataSourceConnectionSpec`, `routineSpec`, `filesetSpec`, `serviceSpec`, `modelSpec`, `featureOnlineStoreSpec` (proto `oneof spec`; set at most one; see Notes). |
+| `dataSourceConnectionSpec` | GoogleCloudDatacatalogV1DataSourceConnectionSpec | Specification that applies to a data source connection. Valid only for entries with the `DATA_SOURCE_CONNECTION` type. In `v1`, mutually exclusive with `databaseTableSpec`, `routineSpec`, `datasetSpec`, `filesetSpec`, `serviceSpec`, `modelSpec`, `featureOnlineStoreSpec` (proto `oneof spec`; set at most one; not confirmed for `v1beta1`; see Notes). |
+| `databaseTableSpec` | GoogleCloudDatacatalogV1DatabaseTableSpec | Specification that applies to a table resource. Valid only for entries with the `TABLE` or `EXPLORE` type. In `v1`, mutually exclusive with `dataSourceConnectionSpec`, `routineSpec`, `datasetSpec`, `filesetSpec`, `serviceSpec`, `modelSpec`, `featureOnlineStoreSpec` (proto `oneof spec`; set at most one; not confirmed for `v1beta1`; see Notes). |
+| `datasetSpec` | GoogleCloudDatacatalogV1DatasetSpec | Specification that applies to a dataset. In `v1`, mutually exclusive with `databaseTableSpec`, `dataSourceConnectionSpec`, `routineSpec`, `filesetSpec`, `serviceSpec`, `modelSpec`, `featureOnlineStoreSpec` (proto `oneof spec`; set at most one; not confirmed for `v1beta1`; see Notes). |
 | `description` | string | Entry description that can consist of several sentences or paragraphs that describe entry contents. The description must not contain Unicode non-characters as well as C0 and C1 control codes except tabs (HT), new lines (LF), carriage returns (CR), and page breaks (FF). The maximum size is 2000 bytes when encoded in UTF-8. Default value is an empty string. |
 | `displayName` | string | Display name of an entry. The maximum size is 500 bytes when encoded in UTF-8. Default value is an empty string. |
-| `featureOnlineStoreSpec` | GoogleCloudDatacatalogV1FeatureOnlineStoreSpec | FeatureonlineStore spec for Vertex AI Feature Store. Mutually exclusive with `databaseTableSpec`, `dataSourceConnectionSpec`, `routineSpec`, `datasetSpec`, `filesetSpec`, `serviceSpec`, `modelSpec` (proto `oneof spec`; set at most one; see Notes). |
-| `filesetSpec` | GoogleCloudDatacatalogV1FilesetSpec | Specification that applies to a fileset resource. Valid only for entries with the `FILESET` type. Mutually exclusive with `databaseTableSpec`, `dataSourceConnectionSpec`, `routineSpec`, `datasetSpec`, `serviceSpec`, `modelSpec`, `featureOnlineStoreSpec` (proto `oneof spec`; set at most one; see Notes). |
+| `featureOnlineStoreSpec` | GoogleCloudDatacatalogV1FeatureOnlineStoreSpec | FeatureonlineStore spec for Vertex AI Feature Store. In `v1`, mutually exclusive with `databaseTableSpec`, `dataSourceConnectionSpec`, `routineSpec`, `datasetSpec`, `filesetSpec`, `serviceSpec`, `modelSpec` (proto `oneof spec`; set at most one; not confirmed for `v1beta1`; see Notes). |
+| `filesetSpec` | GoogleCloudDatacatalogV1FilesetSpec | Specification that applies to a fileset resource. Valid only for entries with the `FILESET` type. In `v1`, mutually exclusive with `databaseTableSpec`, `dataSourceConnectionSpec`, `routineSpec`, `datasetSpec`, `serviceSpec`, `modelSpec`, `featureOnlineStoreSpec` (proto `oneof spec`; set at most one; not confirmed for `v1beta1`; see Notes). |
 | `fullyQualifiedName` | string | Fully Qualified Name (FQN) (https://cloud.google.com/data-catalog/docs/fully-qualified-names) of the resource. Set automatically for entries representing resources from synced systems. Settable only during creation, and read-only later. Can be used for search and lookup of the entries. |
-| `gcsFilesetSpec` | GoogleCloudDatacatalogV1GcsFilesetSpec | Specification that applies to a Cloud Storage fileset. Valid only for entries with the `FILESET` type. Mutually exclusive with `bigqueryTableSpec`, `bigqueryDateShardedSpec` (proto `oneof type_spec`; set at most one; see Notes). |
+| `gcsFilesetSpec` | GoogleCloudDatacatalogV1GcsFilesetSpec | Specification that applies to a Cloud Storage fileset. Valid only for entries with the `FILESET` type. In `v1`, mutually exclusive with `bigqueryTableSpec`, `bigqueryDateShardedSpec` (proto `oneof type_spec`; set at most one; not confirmed for `v1beta1`; see Notes). |
 | `graphSpec` | GoogleCloudDatacatalogV1GraphSpec | Spec for graph. |
-| `integratedSystem` | string enum | Output only. Indicates the entry's source system that Data Catalog integrates with, such as BigQuery, Pub/Sub, or Dataproc Metastore. Mutually exclusive with `userSpecifiedSystem` (proto `oneof system`; a response contains at most one; see Notes). Values: `INTEGRATED_SYSTEM_UNSPECIFIED`, `BIGQUERY`, `CLOUD_PUBSUB`, `DATAPROC_METASTORE`, `DATAPLEX`, `CLOUD_SPANNER`, `CLOUD_BIGTABLE`, `CLOUD_SQL`, `LOOKER`, `VERTEX_AI`. |
+| `integratedSystem` | string enum | Output only. Indicates the entry's source system that Data Catalog integrates with, such as BigQuery, Pub/Sub, or Dataproc Metastore. In `v1`, mutually exclusive with `userSpecifiedSystem` (proto `oneof system`; a response contains at most one; not confirmed for `v1beta1`; see Notes). Values: `INTEGRATED_SYSTEM_UNSPECIFIED`, `BIGQUERY`, `CLOUD_PUBSUB`, `DATAPROC_METASTORE`, `DATAPLEX`, `CLOUD_SPANNER`, `CLOUD_BIGTABLE`, `CLOUD_SQL`, `LOOKER`, `VERTEX_AI`. |
 | `labels` | `map<string, string>` | Cloud labels attached to the entry. In Data Catalog, you can create and modify labels attached only to custom entries. Synced entries have unmodifiable labels that come from the source system. |
 | `linkedResource` | string | The resource this metadata entry refers to. For Google Cloud Platform resources, `linked_resource` is the Full Resource Name (https://cloud.google.com/apis/design/resource_names#full_resource_name). For example, the `linked_resource` for a table resource from BigQuery is: `//bigquery.googleapis.com/projects/{PROJECT_ID}/datasets/{DATASET_ID}/tables/{TABLE_ID}` Output only when the entry is one of the types in the `EntryType` enum. For entries with a `user_specified_type`, this field is optional and defaults to an empty string. The resource string must contain only letters (a-z, A-Z), numbers (0-9), underscores (\_), periods (.), colons (:), slashes (/), dashes (-), and hashes (#). The maximum size is 200 bytes when encoded in UTF-8. |
-| `lookerSystemSpec` | GoogleCloudDatacatalogV1LookerSystemSpec | Specification that applies to Looker sysstem. Only settable when `user_specified_system` is equal to `LOOKER` Mutually exclusive with `sqlDatabaseSystemSpec`, `cloudBigtableSystemSpec` (proto `oneof system_spec`; set at most one; see Notes). |
-| `modelSpec` | GoogleCloudDatacatalogV1ModelSpec | Model specification. Mutually exclusive with `databaseTableSpec`, `dataSourceConnectionSpec`, `routineSpec`, `datasetSpec`, `filesetSpec`, `serviceSpec`, `featureOnlineStoreSpec` (proto `oneof spec`; set at most one; see Notes). |
+| `lookerSystemSpec` | GoogleCloudDatacatalogV1LookerSystemSpec | Specification that applies to Looker sysstem. Only settable when `user_specified_system` is equal to `LOOKER` In `v1`, mutually exclusive with `sqlDatabaseSystemSpec`, `cloudBigtableSystemSpec` (proto `oneof system_spec`; set at most one; not confirmed for `v1beta1`; see Notes). |
+| `modelSpec` | GoogleCloudDatacatalogV1ModelSpec | Model specification. In `v1`, mutually exclusive with `databaseTableSpec`, `dataSourceConnectionSpec`, `routineSpec`, `datasetSpec`, `filesetSpec`, `serviceSpec`, `featureOnlineStoreSpec` (proto `oneof spec`; set at most one; not confirmed for `v1beta1`; see Notes). |
 | `name` | string | Output only. Identifier. The resource name of an entry in URL format. Note: The entry itself and its child resources might not be stored in the location specified in its name. |
 | `personalDetails` | GoogleCloudDatacatalogV1PersonalDetails | Output only. Additional information related to the entry. Private to the current user. |
-| `routineSpec` | GoogleCloudDatacatalogV1RoutineSpec | Specification that applies to a user-defined function or procedure. Valid only for entries with the `ROUTINE` type. Mutually exclusive with `databaseTableSpec`, `dataSourceConnectionSpec`, `datasetSpec`, `filesetSpec`, `serviceSpec`, `modelSpec`, `featureOnlineStoreSpec` (proto `oneof spec`; set at most one; see Notes). |
+| `routineSpec` | GoogleCloudDatacatalogV1RoutineSpec | Specification that applies to a user-defined function or procedure. Valid only for entries with the `ROUTINE` type. In `v1`, mutually exclusive with `databaseTableSpec`, `dataSourceConnectionSpec`, `datasetSpec`, `filesetSpec`, `serviceSpec`, `modelSpec`, `featureOnlineStoreSpec` (proto `oneof spec`; set at most one; not confirmed for `v1beta1`; see Notes). |
 | `schema` | GoogleCloudDatacatalogV1Schema | Schema of the entry. An entry might not have any schema attached to it. |
-| `serviceSpec` | GoogleCloudDatacatalogV1ServiceSpec | Specification that applies to a Service resource. Mutually exclusive with `databaseTableSpec`, `dataSourceConnectionSpec`, `routineSpec`, `datasetSpec`, `filesetSpec`, `modelSpec`, `featureOnlineStoreSpec` (proto `oneof spec`; set at most one; see Notes). |
+| `serviceSpec` | GoogleCloudDatacatalogV1ServiceSpec | Specification that applies to a Service resource. In `v1`, mutually exclusive with `databaseTableSpec`, `dataSourceConnectionSpec`, `routineSpec`, `datasetSpec`, `filesetSpec`, `modelSpec`, `featureOnlineStoreSpec` (proto `oneof spec`; set at most one; not confirmed for `v1beta1`; see Notes). |
 | `sourceSystemTimestamps` | GoogleCloudDatacatalogV1SystemTimestamps | Timestamps from the underlying resource, not from the Data Catalog entry. Output only when the entry has a system listed in the `IntegratedSystem` enum. For entries with `user_specified_system`, this field is optional and defaults to an empty timestamp. |
 | `spannerTableSpec` | GoogleCloudDatacatalogV1SpannerTableSpec | Specification of a Spanner table. |
-| `sqlDatabaseSystemSpec` | GoogleCloudDatacatalogV1SqlDatabaseSystemSpec | Specification that applies to a relational database system. Only settable when `user_specified_system` is equal to `SQL_DATABASE` Mutually exclusive with `lookerSystemSpec`, `cloudBigtableSystemSpec` (proto `oneof system_spec`; set at most one; see Notes). |
-| `type` | string enum | The type of the entry; the values of the `EntryType` enum are listed below. Mutually exclusive with `userSpecifiedType` (proto `oneof entry_type`; set at most one; see Notes). Values: `ENTRY_TYPE_UNSPECIFIED`, `TABLE`, `MODEL`, `DATA_STREAM`, `FILESET`, `CLUSTER`, `DATABASE`, `DATA_SOURCE_CONNECTION`, `ROUTINE`, `LAKE`, `ZONE`, `SERVICE`, `DATABASE_SCHEMA`, `DASHBOARD`, `EXPLORE`, `LOOK`, `FEATURE_ONLINE_STORE`, `FEATURE_VIEW`, `FEATURE_GROUP`, `GRAPH`, `NODE`, `EDGE`. |
+| `sqlDatabaseSystemSpec` | GoogleCloudDatacatalogV1SqlDatabaseSystemSpec | Specification that applies to a relational database system. Only settable when `user_specified_system` is equal to `SQL_DATABASE` In `v1`, mutually exclusive with `lookerSystemSpec`, `cloudBigtableSystemSpec` (proto `oneof system_spec`; set at most one; not confirmed for `v1beta1`; see Notes). |
+| `type` | string enum | The type of the entry; the values of the `EntryType` enum are listed below. In `v1`, mutually exclusive with `userSpecifiedType` (proto `oneof entry_type`; set at most one; not confirmed for `v1beta1`; see Notes). Values: `ENTRY_TYPE_UNSPECIFIED`, `TABLE`, `MODEL`, `DATA_STREAM`, `FILESET`, `CLUSTER`, `DATABASE`, `DATA_SOURCE_CONNECTION`, `ROUTINE`, `LAKE`, `ZONE`, `SERVICE`, `DATABASE_SCHEMA`, `DASHBOARD`, `EXPLORE`, `LOOK`, `FEATURE_ONLINE_STORE`, `FEATURE_VIEW`, `FEATURE_GROUP`, `GRAPH`, `NODE`, `EDGE`. |
 | `usageSignal` | GoogleCloudDatacatalogV1UsageSignal | Resource usage statistics. |
-| `userSpecifiedSystem` | string | Indicates the entry's source system that Data Catalog doesn't automatically integrate with. The `user_specified_system` string has the following limitations: \* Is case insensitive. \* Must begin with a letter or underscore. \* Can only contain letters, numbers, and underscores. \* Must be at least 1 character and at most 64 characters long. Mutually exclusive with `integratedSystem` (proto `oneof system`; set at most one; see Notes). |
-| `userSpecifiedType` | string | Custom entry type that doesn't match any of the values allowed for input and listed in the `EntryType` enum. When creating an entry, first check the type values in the enum. If there are no appropriate types for the new entry, provide a custom value, for example, `my_special_type`. The `user_specified_type` string has the following limitations: \* Is case insensitive. \* Must begin with a letter or underscore. \* Can only contain letters, numbers, and underscores. \* Must be at least 1 character and at most 64 characters long. Mutually exclusive with `type` (proto `oneof entry_type`; set at most one; see Notes). |
+| `userSpecifiedSystem` | string | Indicates the entry's source system that Data Catalog doesn't automatically integrate with. The `user_specified_system` string has the following limitations: \* Is case insensitive. \* Must begin with a letter or underscore. \* Can only contain letters, numbers, and underscores. \* Must be at least 1 character and at most 64 characters long. In `v1`, mutually exclusive with `integratedSystem` (proto `oneof system`; set at most one; not confirmed for `v1beta1`; see Notes). |
+| `userSpecifiedType` | string | Custom entry type that doesn't match any of the values allowed for input and listed in the `EntryType` enum. When creating an entry, first check the type values in the enum. If there are no appropriate types for the new entry, provide a custom value, for example, `my_special_type`. The `user_specified_type` string has the following limitations: \* Is case insensitive. \* Must begin with a letter or underscore. \* Can only contain letters, numbers, and underscores. \* Must be at least 1 character and at most 64 characters long. In `v1`, mutually exclusive with `type` (proto `oneof entry_type`; set at most one; not confirmed for `v1beta1`; see Notes). |
 
 ### `GoogleCloudDatacatalogV1EntryOverview` fields
 
@@ -1123,12 +1127,12 @@ Adapted (not in the official docs): `role` is `roles/datacatalog.viewer`, a pred
 
 | Field | Type | Description |
 |---|---|---|
-| `avro` | GoogleCloudDatacatalogV1PhysicalSchemaAvroSchema | Schema in Avro JSON format. Mutually exclusive with `thrift`, `protobuf`, `parquet`, `orc`, `csv` (proto `oneof schema`; set at most one; see Notes). |
-| `csv` | GoogleCloudDatacatalogV1PhysicalSchemaCsvSchema | Marks a CSV-encoded data source. Mutually exclusive with `avro`, `thrift`, `protobuf`, `parquet`, `orc` (proto `oneof schema`; set at most one; see Notes). |
-| `orc` | GoogleCloudDatacatalogV1PhysicalSchemaOrcSchema | Marks an ORC-encoded data source. Mutually exclusive with `avro`, `thrift`, `protobuf`, `parquet`, `csv` (proto `oneof schema`; set at most one; see Notes). |
-| `parquet` | GoogleCloudDatacatalogV1PhysicalSchemaParquetSchema | Marks a Parquet-encoded data source. Mutually exclusive with `avro`, `thrift`, `protobuf`, `orc`, `csv` (proto `oneof schema`; set at most one; see Notes). |
-| `protobuf` | GoogleCloudDatacatalogV1PhysicalSchemaProtobufSchema | Schema in protocol buffer format. Mutually exclusive with `avro`, `thrift`, `parquet`, `orc`, `csv` (proto `oneof schema`; set at most one; see Notes). |
-| `thrift` | GoogleCloudDatacatalogV1PhysicalSchemaThriftSchema | Schema in Thrift format. Mutually exclusive with `avro`, `protobuf`, `parquet`, `orc`, `csv` (proto `oneof schema`; set at most one; see Notes). |
+| `avro` | GoogleCloudDatacatalogV1PhysicalSchemaAvroSchema | Schema in Avro JSON format. In `v1`, mutually exclusive with `thrift`, `protobuf`, `parquet`, `orc`, `csv` (proto `oneof schema`; set at most one; not confirmed for `v1beta1`; see Notes). |
+| `csv` | GoogleCloudDatacatalogV1PhysicalSchemaCsvSchema | Marks a CSV-encoded data source. In `v1`, mutually exclusive with `avro`, `thrift`, `protobuf`, `parquet`, `orc` (proto `oneof schema`; set at most one; not confirmed for `v1beta1`; see Notes). |
+| `orc` | GoogleCloudDatacatalogV1PhysicalSchemaOrcSchema | Marks an ORC-encoded data source. In `v1`, mutually exclusive with `avro`, `thrift`, `protobuf`, `parquet`, `csv` (proto `oneof schema`; set at most one; not confirmed for `v1beta1`; see Notes). |
+| `parquet` | GoogleCloudDatacatalogV1PhysicalSchemaParquetSchema | Marks a Parquet-encoded data source. In `v1`, mutually exclusive with `avro`, `thrift`, `protobuf`, `orc`, `csv` (proto `oneof schema`; set at most one; not confirmed for `v1beta1`; see Notes). |
+| `protobuf` | GoogleCloudDatacatalogV1PhysicalSchemaProtobufSchema | Schema in protocol buffer format. In `v1`, mutually exclusive with `avro`, `thrift`, `parquet`, `orc`, `csv` (proto `oneof schema`; set at most one; not confirmed for `v1beta1`; see Notes). |
+| `thrift` | GoogleCloudDatacatalogV1PhysicalSchemaThriftSchema | Schema in Thrift format. In `v1`, mutually exclusive with `avro`, `protobuf`, `parquet`, `orc`, `csv` (proto `oneof schema`; set at most one; not confirmed for `v1beta1`; see Notes). |
 
 ### `GoogleCloudDatacatalogV1PhysicalSchemaAvroSchema` fields
 
@@ -1343,7 +1347,7 @@ Adapted (not in the official docs): `role` is `roles/datacatalog.viewer`, a pred
 | Field | Type | Description |
 |---|---|---|
 | `column` | string | Resources like entry can have schemas associated with them. This scope allows you to attach tags to an individual column based on that schema. To attach a tag to a nested column, separate column names with a dot (`.`). Example: `column.nested_column`. |
-| `dataplexTransferStatus` | string enum | Output only. Denotes the transfer status of the Tag Template. Values: `DATAPLEX_TRANSFER_STATUS_UNSPECIFIED`, `MIGRATED`, `TRANSFERRED`. |
+| `dataplexTransferStatus` | string enum | Output only. Denotes the transfer status of the Tag Template. Values: `DATAPLEX_TRANSFER_STATUS_UNSPECIFIED`, `MIGRATED` (deprecated, see Notes), `TRANSFERRED`. |
 | `fields` | `map<string, GoogleCloudDatacatalogV1TagField>` | Required. Maps the ID of a tag field to its value and additional information about that field. Tag template defines valid field IDs. A tag must have at least 1 field and at most 500 fields. |
 | `name` | string | Identifier. The resource name of the tag in URL format where tag ID is a system-generated identifier. Note: The tag itself might not be stored in the location specified in its name. |
 | `template` | string | Required. The resource name of the tag template this tag uses. Example: `projects/{PROJECT_ID}/locations/{LOCATION}/tagTemplates/{TAG_TEMPLATE_ID}` This field cannot be modified after creation. |
@@ -1353,14 +1357,14 @@ Adapted (not in the official docs): `role` is `roles/datacatalog.viewer`, a pred
 
 | Field | Type | Description |
 |---|---|---|
-| `boolValue` | boolean | The value of a tag field with a boolean type. Mutually exclusive with `doubleValue`, `stringValue`, `timestampValue`, `enumValue`, `richtextValue` (proto `oneof kind`; set at most one; see Notes). |
+| `boolValue` | boolean | The value of a tag field with a boolean type. In `v1`, mutually exclusive with `doubleValue`, `stringValue`, `timestampValue`, `enumValue`, `richtextValue` (proto `oneof kind`; set at most one; not confirmed for `v1beta1`; see Notes). |
 | `displayName` | string | Output only. The display name of this field. |
-| `doubleValue` | number (double) | The value of a tag field with a double type. Mutually exclusive with `stringValue`, `boolValue`, `timestampValue`, `enumValue`, `richtextValue` (proto `oneof kind`; set at most one; see Notes). |
-| `enumValue` | GoogleCloudDatacatalogV1TagFieldEnumValue | The value of a tag field with an enum type. This value must be one of the allowed values listed in this enum. Mutually exclusive with `doubleValue`, `stringValue`, `boolValue`, `timestampValue`, `richtextValue` (proto `oneof kind`; set at most one; see Notes). |
+| `doubleValue` | number (double) | The value of a tag field with a double type. In `v1`, mutually exclusive with `stringValue`, `boolValue`, `timestampValue`, `enumValue`, `richtextValue` (proto `oneof kind`; set at most one; not confirmed for `v1beta1`; see Notes). |
+| `enumValue` | GoogleCloudDatacatalogV1TagFieldEnumValue | The value of a tag field with an enum type. This value must be one of the allowed values listed in this enum. In `v1`, mutually exclusive with `doubleValue`, `stringValue`, `boolValue`, `timestampValue`, `richtextValue` (proto `oneof kind`; set at most one; not confirmed for `v1beta1`; see Notes). |
 | `order` | integer (int32) | Output only. The order of this field with respect to other fields in this tag. Can be set by Tag. For example, a higher value can indicate a more important field. The value can be negative. Multiple fields can have the same order, and field orders within a tag don't have to be sequential. |
-| `richtextValue` | string | The value of a tag field with a rich text type. The maximum length is 10 MiB as this value holds HTML descriptions including encoded images. The maximum length of the text without images is 100 KiB. Mutually exclusive with `doubleValue`, `stringValue`, `boolValue`, `timestampValue`, `enumValue` (proto `oneof kind`; set at most one; see Notes). |
-| `stringValue` | string | The value of a tag field with a string type. The maximum length is 2000 UTF-8 characters. Mutually exclusive with `doubleValue`, `boolValue`, `timestampValue`, `enumValue`, `richtextValue` (proto `oneof kind`; set at most one; see Notes). |
-| `timestampValue` | string (google-datetime) | The value of a tag field with a timestamp type. Mutually exclusive with `doubleValue`, `stringValue`, `boolValue`, `enumValue`, `richtextValue` (proto `oneof kind`; set at most one; see Notes). |
+| `richtextValue` | string | The value of a tag field with a rich text type. The maximum length is 10 MiB as this value holds HTML descriptions including encoded images. The maximum length of the text without images is 100 KiB. In `v1`, mutually exclusive with `doubleValue`, `stringValue`, `boolValue`, `timestampValue`, `enumValue` (proto `oneof kind`; set at most one; not confirmed for `v1beta1`; see Notes). |
+| `stringValue` | string | The value of a tag field with a string type. The maximum length is 2000 UTF-8 characters. In `v1`, mutually exclusive with `doubleValue`, `boolValue`, `timestampValue`, `enumValue`, `richtextValue` (proto `oneof kind`; set at most one; not confirmed for `v1beta1`; see Notes). |
+| `timestampValue` | string (google-datetime) | The value of a tag field with a timestamp type. In `v1`, mutually exclusive with `doubleValue`, `stringValue`, `boolValue`, `enumValue`, `richtextValue` (proto `oneof kind`; set at most one; not confirmed for `v1beta1`; see Notes). |
 
 ### `GoogleCloudDatacatalogV1TagFieldEnumValue` fields
 
@@ -1588,9 +1592,9 @@ Adapted (not in the official docs): `role` is `roles/datacatalog.viewer`, a pred
 |---|---|---|
 | `done` | boolean | If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. |
 | `error` | Status | The error result of the operation in case of failure or cancellation. |
-| `metadata` | `map<string, any>` | Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. |
+| `metadata` | `map<string, any>` | Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. `google.protobuf.Any` in REST JSON: an object with `@type` (the type URL) and the fields of that message; see Notes. |
 | `name` | string | The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. |
-| `response` | `map<string, any>` | The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. |
+| `response` | `map<string, any>` | The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. `google.protobuf.Any` in REST JSON: an object with `@type` (the type URL) and the fields of that message; see Notes. |
 
 ### `Policy` fields
 
@@ -1611,7 +1615,7 @@ Adapted (not in the official docs): `role` is `roles/datacatalog.viewer`, a pred
 | Field | Type | Description |
 |---|---|---|
 | `code` | integer (int32) | The status code, which should be an enum value of google.rpc.Code. |
-| `details` | `array<map<string, any>>` | A list of messages that carry the error details. There is a common set of message types for APIs to use. |
+| `details` | `array<map<string, any>>` | A list of messages that carry the error details. There is a common set of message types for APIs to use. `google.protobuf.Any` in REST JSON: an object with `@type` (the type URL) and the fields of that message; see Notes. |
 | `message` | string | A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. |
 
 ### `TestIamPermissionsRequest` fields
@@ -1628,7 +1632,9 @@ Adapted (not in the official docs): `role` is `roles/datacatalog.viewer`, a pred
 
 ## Notes
 
-- Generated from the Discovery document(s) v1, v1beta1 of `datacatalog` (retrieved 2026-11-14); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (heading suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Generated from the Discovery document(s) v1, v1beta1 of `datacatalog` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/datacatalog.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/datacatalog.v1.json, v1beta1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/datacatalog.v1beta1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Adapted from the Discovery document: the JSON and YAML examples of the `Policy` description grant `roles/resourcemanager.organizationAdmin` to `domain:google.com`, a real domain; this page writes that member as `domain:example.com`, a domain reserved for examples (RFC 2606). The examples show the policy format only: do not apply them as they are, and grant each principal only the narrowest role it needs on the target resource.
+- Deprecated enum values: a value marked "(deprecated)" in a Values list is marked deprecated in the Discovery document (its `enumDeprecated` entry, or an `enumDescriptions` entry that begins with "Deprecated"); where that entry reads "Deprecated: Use `X` instead.", the mark names `X`. Use the named replacement, or a value that is not deprecated, in new requests.
 - Adapted (not in the official docs): the example `Binding` value is not generated with an empty `role` and `members` (the Discovery `Policy.bindings` description says that each binding must contain at least one principal); it uses the `viewer` role of this service from the IAM roles reference (https://docs.cloud.google.com/iam/docs/roles-permissions, see `references/iam/`), or the basic Viewer role when the service has none, and one placeholder principal.
 - Corrected from the Discovery document: the JSON example in the `Policy` description (the `google.iam.v1` text shared by the IAM methods) has a trailing comma after the `condition.expression` value (`"expression": "request.time < timestamp('2020-10-01T00:00:00.000Z')", } }`), which is not valid JSON; the same comma is in the proto comment. This page shows the example as a JSON block without that comma. The Discovery text of the YAML example has lost its line breaks and indentation, so the YAML block is taken from the proto comment (`google/iam/v1/policy.proto`, https://github.com/googleapis/googleapis/blob/5ce024537af135bb2a0d3228072dd660047956aa/google/iam/v1/policy.proto, commit `5ce0245`, retrieved 2026-11-21).
 - Deprecated (partly): the Data Catalog deprecations page lists Data Catalog with deprecated date "February 3, 2025" and shutdown date "June 1, 2026", and says "This deprecation applies to Data Catalog metadata search and cataloging features (such as custom entries, entry groups, and tag templates). The Policy Tag Manager service (taxonomies and policy tags), which is used for column-level access control and dynamic data masking in BigQuery, isn't deprecated and continues to be served under the `datacatalog.googleapis.com` API endpoint. The `datacatalog.googleapis.com` API must remain enabled for projects that use BigQuery policy tags."; for metadata search and cataloging it points to Knowledge Catalog (https://docs.cloud.google.com/dataplex/docs/transition-to-dataplex-catalog) (https://docs.cloud.google.com/data-catalog/docs/deprecations, retrieved 2026-11-19). The Discovery documents used here (`datacatalog` v1 and v1beta1, retrieved 2026-11-14) contain `catalog.search`, the organization and project config methods, the v1 long-running operations and the Policy Tag Manager methods (taxonomies, policy tags); they contain no entry group, entry, tag or tag template methods, so this skill does not list those (they belong to the shut-down cataloging features).
@@ -1636,19 +1642,21 @@ Adapted (not in the official docs): `role` is `roles/datacatalog.viewer`, a pred
 - Corrected from the Discovery document: the link https://cloud.google.com//data-catalog/docs/fully-qualified-names has a double slash after the host name; this page shows it as https://cloud.google.com/data-catalog/docs/fully-qualified-names.
 - Adapted from the Discovery document: the `type` description of `GoogleCloudDatacatalogV1Entry` reads "The type of the entry. For details, see `EntryType`." with a link to the `entrytype` anchor of the official REST reference page; that anchor does not exist on this page, so the cell refers to the enum values listed in the same cell.
 - Corrected from the Discovery document: the `TestIamPermissionsResponse.permissions` description reads "A subset of `TestPermissionsRequest.permissions` that the caller is allowed."; the same text is in the `google.iam.v1` proto, where the request message of `TestIamPermissions` is `TestIamPermissionsRequest` (`google/iam/v1/iam_policy.proto`, https://github.com/googleapis/googleapis/blob/5ce024537af135bb2a0d3228072dd660047956aa/google/iam/v1/iam_policy.proto, commit `5ce0245`, retrieved 2026-11-21).
+- A field marked `google.protobuf.Any` is `map<string, any>` in the Discovery document, whose definition says "Contains field @type with type URL". The protobuf JSON mapping (https://protobuf.dev/programming-guides/json/) writes it as an object with `@type` and the fields of the embedded message; a message with a special JSON form (such as `Duration`) goes in a `value` field next to `@type`.
+- A field typed `string (byte)` holds binary data as a base64-encoded string in REST JSON: encode the bytes before sending them, and decode a returned value. Source inconsistency on the alphabet: the Discovery format reference (https://developers.google.com/discovery/v1/type-format, retrieved 2026-11-24) says "A padded, base64-encoded string of bytes, encoded with a URL and filename safe alphabet", while the ProtoJSON format (https://protobuf.dev/programming-guides/json/, retrieved 2026-11-24) says "standard base64 encoding with paddings" and "Either standard or URL-safe base64 encoding with/without paddings are accepted". Neither page is specific to this API, so which alphabet it returns is not confirmed; a decoder should accept both.
 - Deprecated: `GoogleCloudDatacatalogV1SearchCatalogRequestScope.includePublicTagTemplates` (v1) (`deprecated: true` in the Discovery document and its description). The Discovery document states no replacement.
-- Mutually exclusive fields of `GoogleCloudDatacatalogV1BigQueryTableSpec`: `viewSpec`, `tableSpec` are the members of `oneof type_spec` in the proto (`google/cloud/datacatalog/v1/table_spec.proto`, https://github.com/googleapis/googleapis/blob/5ce024537af135bb2a0d3228072dd660047956aa/google/cloud/datacatalog/v1/table_spec.proto, commit `5ce0245`), so a message contains at most one of them (for output-only fields, the response contains at most one). The Discovery document has no notation for `oneof` and lists them as independent fields.
-- Mutually exclusive fields of `GoogleCloudDatacatalogV1DatabaseTableSpecDatabaseViewSpec`: `baseTable`, `sqlQuery` are the members of `oneof source_definition` in the proto (`google/cloud/datacatalog/v1/datacatalog.proto`, https://github.com/googleapis/googleapis/blob/5ce024537af135bb2a0d3228072dd660047956aa/google/cloud/datacatalog/v1/datacatalog.proto, commit `5ce0245`), so a message contains at most one of them (for output-only fields, the response contains at most one). The Discovery document has no notation for `oneof` and lists them as independent fields.
-- Mutually exclusive fields of `GoogleCloudDatacatalogV1Entry`: `type`, `userSpecifiedType` are the members of `oneof entry_type` in the proto (`google/cloud/datacatalog/v1/datacatalog.proto`, https://github.com/googleapis/googleapis/blob/5ce024537af135bb2a0d3228072dd660047956aa/google/cloud/datacatalog/v1/datacatalog.proto, commit `5ce0245`), so a message contains at most one of them (for output-only fields, the response contains at most one). The Discovery document has no notation for `oneof` and lists them as independent fields.
-- Mutually exclusive fields of `GoogleCloudDatacatalogV1Entry`: `integratedSystem`, `userSpecifiedSystem` are the members of `oneof system` in the proto (`google/cloud/datacatalog/v1/datacatalog.proto`, https://github.com/googleapis/googleapis/blob/5ce024537af135bb2a0d3228072dd660047956aa/google/cloud/datacatalog/v1/datacatalog.proto, commit `5ce0245`), so a message contains at most one of them (for output-only fields, the response contains at most one). The Discovery document has no notation for `oneof` and lists them as independent fields.
-- Mutually exclusive fields of `GoogleCloudDatacatalogV1Entry`: `sqlDatabaseSystemSpec`, `lookerSystemSpec`, `cloudBigtableSystemSpec` are the members of `oneof system_spec` in the proto (`google/cloud/datacatalog/v1/datacatalog.proto`, https://github.com/googleapis/googleapis/blob/5ce024537af135bb2a0d3228072dd660047956aa/google/cloud/datacatalog/v1/datacatalog.proto, commit `5ce0245`), so a message contains at most one of them (for output-only fields, the response contains at most one). The Discovery document has no notation for `oneof` and lists them as independent fields.
-- Mutually exclusive fields of `GoogleCloudDatacatalogV1Entry`: `gcsFilesetSpec`, `bigqueryTableSpec`, `bigqueryDateShardedSpec` are the members of `oneof type_spec` in the proto (`google/cloud/datacatalog/v1/datacatalog.proto`, https://github.com/googleapis/googleapis/blob/5ce024537af135bb2a0d3228072dd660047956aa/google/cloud/datacatalog/v1/datacatalog.proto, commit `5ce0245`), so a message contains at most one of them (for output-only fields, the response contains at most one). The Discovery document has no notation for `oneof` and lists them as independent fields.
-- Mutually exclusive fields of `GoogleCloudDatacatalogV1Entry`: `databaseTableSpec`, `dataSourceConnectionSpec`, `routineSpec`, `datasetSpec`, `filesetSpec`, `serviceSpec`, `modelSpec`, `featureOnlineStoreSpec` are the members of `oneof spec` in the proto (`google/cloud/datacatalog/v1/datacatalog.proto`, https://github.com/googleapis/googleapis/blob/5ce024537af135bb2a0d3228072dd660047956aa/google/cloud/datacatalog/v1/datacatalog.proto, commit `5ce0245`), so a message contains at most one of them (for output-only fields, the response contains at most one). The Discovery document has no notation for `oneof` and lists them as independent fields.
+- Mutually exclusive fields of `GoogleCloudDatacatalogV1BigQueryTableSpec`: `viewSpec`, `tableSpec` are the members of `oneof type_spec` in the `v1` proto (`google/cloud/datacatalog/v1/table_spec.proto`, https://github.com/googleapis/googleapis/blob/5ce024537af135bb2a0d3228072dd660047956aa/google/cloud/datacatalog/v1/table_spec.proto, commit `5ce0245`), so a `v1` message contains at most one of them (for output-only fields, the response contains at most one). For `v1beta1`, the `v1beta1` proto at this commit does not have this `oneof` or `viewSpec`, `tableSpec`, although the `v1beta1` Discovery document lists them, so the constraint on them is not confirmed for `v1beta1`. The Discovery document has no notation for `oneof` and lists them as independent fields.
+- Mutually exclusive fields of `GoogleCloudDatacatalogV1DatabaseTableSpecDatabaseViewSpec`: `baseTable`, `sqlQuery` are the members of `oneof source_definition` in the `v1` proto (`google/cloud/datacatalog/v1/datacatalog.proto`, https://github.com/googleapis/googleapis/blob/5ce024537af135bb2a0d3228072dd660047956aa/google/cloud/datacatalog/v1/datacatalog.proto, commit `5ce0245`), so a `v1` message contains at most one of them (for output-only fields, the response contains at most one). For `v1beta1`, the `v1beta1` proto at this commit does not have this `oneof` or `baseTable`, `sqlQuery`, although the `v1beta1` Discovery document lists them, so the constraint on them is not confirmed for `v1beta1`. The Discovery document has no notation for `oneof` and lists them as independent fields.
+- Mutually exclusive fields of `GoogleCloudDatacatalogV1Entry`: `type`, `userSpecifiedType` are the members of `oneof entry_type` in the `v1` proto (`google/cloud/datacatalog/v1/datacatalog.proto`, https://github.com/googleapis/googleapis/blob/5ce024537af135bb2a0d3228072dd660047956aa/google/cloud/datacatalog/v1/datacatalog.proto, commit `5ce0245`), so a `v1` message contains at most one of them (for output-only fields, the response contains at most one). For `v1beta1`, the `v1beta1` proto at this commit does not have this `oneof` or `type`, `userSpecifiedType`, although the `v1beta1` Discovery document lists them, so the constraint on them is not confirmed for `v1beta1`. The Discovery document has no notation for `oneof` and lists them as independent fields.
+- Mutually exclusive fields of `GoogleCloudDatacatalogV1Entry`: `integratedSystem`, `userSpecifiedSystem` are the members of `oneof system` in the `v1` proto (`google/cloud/datacatalog/v1/datacatalog.proto`, https://github.com/googleapis/googleapis/blob/5ce024537af135bb2a0d3228072dd660047956aa/google/cloud/datacatalog/v1/datacatalog.proto, commit `5ce0245`), so a `v1` message contains at most one of them (for output-only fields, the response contains at most one). For `v1beta1`, the `v1beta1` proto at this commit does not have this `oneof` or `integratedSystem`, `userSpecifiedSystem`, although the `v1beta1` Discovery document lists them, so the constraint on them is not confirmed for `v1beta1`. The Discovery document has no notation for `oneof` and lists them as independent fields.
+- Mutually exclusive fields of `GoogleCloudDatacatalogV1Entry`: `sqlDatabaseSystemSpec`, `lookerSystemSpec`, `cloudBigtableSystemSpec` are the members of `oneof system_spec` in the `v1` proto (`google/cloud/datacatalog/v1/datacatalog.proto`, https://github.com/googleapis/googleapis/blob/5ce024537af135bb2a0d3228072dd660047956aa/google/cloud/datacatalog/v1/datacatalog.proto, commit `5ce0245`), so a `v1` message contains at most one of them (for output-only fields, the response contains at most one). For `v1beta1`, the `v1beta1` proto at this commit does not have this `oneof` or `sqlDatabaseSystemSpec`, `lookerSystemSpec`, `cloudBigtableSystemSpec`, although the `v1beta1` Discovery document lists them, so the constraint on them is not confirmed for `v1beta1`. The Discovery document has no notation for `oneof` and lists them as independent fields.
+- Mutually exclusive fields of `GoogleCloudDatacatalogV1Entry`: `gcsFilesetSpec`, `bigqueryTableSpec`, `bigqueryDateShardedSpec` are the members of `oneof type_spec` in the `v1` proto (`google/cloud/datacatalog/v1/datacatalog.proto`, https://github.com/googleapis/googleapis/blob/5ce024537af135bb2a0d3228072dd660047956aa/google/cloud/datacatalog/v1/datacatalog.proto, commit `5ce0245`), so a `v1` message contains at most one of them (for output-only fields, the response contains at most one). For `v1beta1`, the `v1beta1` proto at this commit does not have this `oneof` or `gcsFilesetSpec`, `bigqueryTableSpec`, `bigqueryDateShardedSpec`, although the `v1beta1` Discovery document lists them, so the constraint on them is not confirmed for `v1beta1`. The Discovery document has no notation for `oneof` and lists them as independent fields.
+- Mutually exclusive fields of `GoogleCloudDatacatalogV1Entry`: `databaseTableSpec`, `dataSourceConnectionSpec`, `routineSpec`, `datasetSpec`, `filesetSpec`, `serviceSpec`, `modelSpec`, `featureOnlineStoreSpec` are the members of `oneof spec` in the `v1` proto (`google/cloud/datacatalog/v1/datacatalog.proto`, https://github.com/googleapis/googleapis/blob/5ce024537af135bb2a0d3228072dd660047956aa/google/cloud/datacatalog/v1/datacatalog.proto, commit `5ce0245`), so a `v1` message contains at most one of them (for output-only fields, the response contains at most one). For `v1beta1`, the `v1beta1` proto at this commit does not have this `oneof` or `databaseTableSpec`, `dataSourceConnectionSpec`, `routineSpec`, `datasetSpec`, `filesetSpec`, `serviceSpec`, `modelSpec`, `featureOnlineStoreSpec`, although the `v1beta1` Discovery document lists them, so the constraint on them is not confirmed for `v1beta1`. The Discovery document has no notation for `oneof` and lists them as independent fields.
 - Mutually exclusive fields of `GoogleCloudDatacatalogV1ImportTaxonomiesRequest`: `inlineSource`, `crossRegionalSource` are the members of `oneof source` in the proto (`google/cloud/datacatalog/v1/policytagmanagerserialization.proto`, https://github.com/googleapis/googleapis/blob/5ce024537af135bb2a0d3228072dd660047956aa/google/cloud/datacatalog/v1/policytagmanagerserialization.proto, commit `5ce0245`), so a message contains at most one of them (for output-only fields, the response contains at most one). The Discovery document has no notation for `oneof` and lists them as independent fields.
-- Mutually exclusive fields of `GoogleCloudDatacatalogV1PhysicalSchema`: `avro`, `thrift`, `protobuf`, `parquet`, `orc`, `csv` are the members of `oneof schema` in the proto (`google/cloud/datacatalog/v1/physical_schema.proto`, https://github.com/googleapis/googleapis/blob/5ce024537af135bb2a0d3228072dd660047956aa/google/cloud/datacatalog/v1/physical_schema.proto, commit `5ce0245`), so a message contains at most one of them (for output-only fields, the response contains at most one). The Discovery document has no notation for `oneof` and lists them as independent fields.
+- Mutually exclusive fields of `GoogleCloudDatacatalogV1PhysicalSchema`: `avro`, `thrift`, `protobuf`, `parquet`, `orc`, `csv` are the members of `oneof schema` in the `v1` proto (`google/cloud/datacatalog/v1/physical_schema.proto`, https://github.com/googleapis/googleapis/blob/5ce024537af135bb2a0d3228072dd660047956aa/google/cloud/datacatalog/v1/physical_schema.proto, commit `5ce0245`), so a `v1` message contains at most one of them (for output-only fields, the response contains at most one). For `v1beta1`, the `v1beta1` proto at this commit does not have this `oneof` or `avro`, `thrift`, `protobuf`, `parquet`, `orc`, `csv`, although the `v1beta1` Discovery document lists them, so the constraint on them is not confirmed for `v1beta1`. The Discovery document has no notation for `oneof` and lists them as independent fields.
 - Mutually exclusive fields of `GoogleCloudDatacatalogV1SearchCatalogResult`: `integratedSystem`, `userSpecifiedSystem` are the members of `oneof system` in the proto (`google/cloud/datacatalog/v1/search.proto`, https://github.com/googleapis/googleapis/blob/5ce024537af135bb2a0d3228072dd660047956aa/google/cloud/datacatalog/v1/search.proto, commit `5ce0245`), so a message contains at most one of them (for output-only fields, the response contains at most one). The Discovery document has no notation for `oneof` and lists them as independent fields.
 - Mutually exclusive fields of `GoogleCloudDatacatalogV1SetConfigRequest`: `tagTemplateMigration`, `catalogUiExperience` are the members of `oneof configuration` in the proto (`google/cloud/datacatalog/v1/datacatalog.proto`, https://github.com/googleapis/googleapis/blob/5ce024537af135bb2a0d3228072dd660047956aa/google/cloud/datacatalog/v1/datacatalog.proto, commit `5ce0245`), so a message contains at most one of them (for output-only fields, the response contains at most one). The Discovery document has no notation for `oneof` and lists them as independent fields.
-- Mutually exclusive fields of `GoogleCloudDatacatalogV1TagField`: `doubleValue`, `stringValue`, `boolValue`, `timestampValue`, `enumValue`, `richtextValue` are the members of `oneof kind` in the proto (`google/cloud/datacatalog/v1/tags.proto`, https://github.com/googleapis/googleapis/blob/5ce024537af135bb2a0d3228072dd660047956aa/google/cloud/datacatalog/v1/tags.proto, commit `5ce0245`), so a message contains at most one of them (for output-only fields, the response contains at most one). The Discovery document has no notation for `oneof` and lists them as independent fields.
+- Mutually exclusive fields of `GoogleCloudDatacatalogV1TagField`: `doubleValue`, `stringValue`, `boolValue`, `timestampValue`, `enumValue`, `richtextValue` are the members of `oneof kind` in the `v1` proto (`google/cloud/datacatalog/v1/tags.proto`, https://github.com/googleapis/googleapis/blob/5ce024537af135bb2a0d3228072dd660047956aa/google/cloud/datacatalog/v1/tags.proto, commit `5ce0245`), so a `v1` message contains at most one of them (for output-only fields, the response contains at most one). For `v1beta1`, the `v1beta1` proto at this commit does not have this `oneof` or `doubleValue`, `stringValue`, `boolValue`, `timestampValue`, `enumValue`, `richtextValue`, although the `v1beta1` Discovery document lists them, so the constraint on them is not confirmed for `v1beta1`. The Discovery document has no notation for `oneof` and lists them as independent fields.
 - Source: https://datacatalog.googleapis.com/$discovery/rest?version=v1, https://datacatalog.googleapis.com/$discovery/rest?version=v1beta1 (https://developers.google.com/discovery)
 
 ## Related

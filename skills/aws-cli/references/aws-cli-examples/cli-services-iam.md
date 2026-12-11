@@ -123,7 +123,7 @@ For more information, see [Access Management Resources](https://docs.aws.amazon.
 
 ### Setting an initial password for an IAM user
 
-The following command uses `[create-login-profile](https://docs.aws.amazon.com/cli/latest/reference/iam/create-login-profile.html)` to set an initial password on the specified user. When the user signs in for the first time, the user is required to change the password to something that only the user knows.
+The following command uses [`create-login-profile`](https://docs.aws.amazon.com/cli/latest/reference/iam/create-login-profile.html) to set an initial password on the specified user. When the user signs in for the first time, the user is required to change the password to something that only the user knows.
 
 ```
 $ aws iam create-login-profile --user-name {{MyUser}} --password {{My!User1Login8P@ssword}} --password-reset-required
@@ -178,6 +178,7 @@ $ aws iam delete-access-key --user-name {{MyUser}} --access-key-id AKIAIOSFODNN7
 - `aws iam delete-access-key` permanently deletes the access key. `AKIAIOSFODNN7EXAMPLE`, and `wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY` are AWS's documented placeholder values, not real credentials; never store real keys in files or commit them.
 - IAM itself (users, roles, policies) is covered by the aws-iam skill; this page shows only the CLI commands.
 - The commands in this page are examples run against your own AWS account and incur the usual charges. Resource names, IDs, and ARNs in the examples are placeholders; replace them with your own values and run the commands only in an account and Region where changes are acceptable.
+- Mechanical change: links that the Markdown twin wraps whole in a code span (a backtick before the opening bracket and after the closing parenthesis, so the link is not rendered) are written as links whose text is code-formatted, as on the rendered page; the text is unchanged.
 
 ## Related
 

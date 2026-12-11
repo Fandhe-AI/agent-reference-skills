@@ -165,7 +165,7 @@ Creating a role from the AWS CLI involves multiple steps. When you use the conso
 
 **To create a role for an AWS service from the AWS CLI**
 
-1. The following `[create-role](https://docs.aws.amazon.com/cli/latest/reference/iam/create-role.html)` command creates a role named *Test-Role* and attaches a trust policy to it:
+1. The following [`create-role`](https://docs.aws.amazon.com/cli/latest/reference/iam/create-role.html) command creates a role named *Test-Role* and attaches a trust policy to it:
 
    `aws iam create-role --role-name Test-Role --assume-role-policy-document file://Test-Role-Trust-Policy.json`
 
@@ -289,6 +289,7 @@ If you are going to use the role with Amazon EC2 or another AWS service that use
 - Adapted (not in the official docs): the source says "ReadOnlyRole"; changed to `Test-Role` so that the `attach-role-policy` example targets the role created in step 1.
 - Corrected from the official docs: the source says "you can specify a file location"; https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateRole.html (retrieved 2026-12-03) shows that `AssumeRolePolicyDocument` is a string ("you must provide a JSON policy that has been converted to a string"); reading the policy from a file with `file://` is an AWS CLI feature (https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-parameters-file.html, retrieved 2026-12-03).
 - `"Resource": "*"` in the examples and the `AdministratorAccess` managed policy mentioned in the source are intentionally broad; narrow the permissions to the actions and resources the service needs before real use.
+- Mechanical change: links that the Markdown twin wraps whole in a code span (a backtick before the opening bracket and after the closing parenthesis, so the link is not rendered) are written as links whose text is code-formatted, as on the rendered page; the text is unchanged.
 
 ## Related
 

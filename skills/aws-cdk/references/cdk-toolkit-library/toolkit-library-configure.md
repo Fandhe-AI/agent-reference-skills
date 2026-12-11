@@ -23,7 +23,7 @@ const toolkit = new Toolkit({
 
 ### Configuring stack selection
 
-Most CDK Toolkit actions require you to specify which stacks to operate on. The ` [StackSelector](https://docs.aws.amazon.com/cdk/api/toolkit-lib/Package/toolkit-lib/Interface/StackSelector/) ` configuration controls this selection.
+Most CDK Toolkit actions require you to specify which stacks to operate on. The [`StackSelector`](https://docs.aws.amazon.com/cdk/api/toolkit-lib/Package/toolkit-lib/Interface/StackSelector/) configuration controls this selection.
 
 #### Select all stacks
 
@@ -141,6 +141,7 @@ Each CDK Toolkit action (deploy, synth, list, etc.) has its own specific configu
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cdk/v2/guide/toolkit-library-configure.html (Markdown twin https://docs.aws.amazon.com/cdk/v2/guide/toolkit-library-configure.md; retrieved 2026-12-02; guide Document history latest entry 2026-10-10)
+- Mechanical change: links that the Markdown twin wraps whole in a code span (a backtick before the opening bracket and after the closing parenthesis, so the link is not rendered) are written as links whose text is code-formatted, as on the rendered page; the text is unchanged.
 
 ## Related
 

@@ -24,14 +24,14 @@ If the request succeeds and the requester is charged, the response includes the 
 
 - Use a `GET` request to download an object from a Requester Pays bucket, as shown in the following request.
 
-  Adapted (not in the official docs): the request line is `GET /{{[destinationObject]}} HTTP/1.1`; the source put a space after the leading `/` and a space before the colon in the `x-amz-request-payer` header.
+  Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed; the request line is `GET /{{[destinationObject]}} HTTP/1.1`; the source put a space after the leading `/` and a space before the colon in the `x-amz-request-payer` header.
 
   ```http
-  1. GET /{{[destinationObject]}} HTTP/1.1
-  2. Host: {{[BucketName]}}.s3.amazonaws.com
-  3. x-amz-request-payer: requester
-  4. Date: Wed, 01 Mar 2009 12:00:00 GMT
-  5. Authorization: AWS {{[Signature]}}
+  GET /{{[destinationObject]}} HTTP/1.1
+  Host: {{[BucketName]}}.s3.amazonaws.com
+  x-amz-request-payer: requester
+  Date: Wed, 01 Mar 2009 12:00:00 GMT
+  Authorization: AWS {{[Signature]}}
   ```
 
 If the GET request succeeds and the requester is charged, the response includes `x-amz-request-charged:requester`.
@@ -45,6 +45,7 @@ To download objects from a Requester Pays bucket using the AWS CLI, you specify 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/ObjectsinRequesterPaysBuckets.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/ObjectsinRequesterPaysBuckets.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Adapted (not in the official docs): the Markdown twin of the source puts display line numbers (`1.`, `2.`, ...) at the start of every line of 1 code block; they are removed so the code can be copied as it is (the rendered page shows the same code without them). The code is otherwise unchanged unless another Adapted line says so.
 - Adapted (not in the official docs): the request target is written `/{{[destinationObject]}}` and the header is written `x-amz-request-payer: requester` (no space before the colon), so that the request is well-formed HTTP/1.1.
 
 ## Related

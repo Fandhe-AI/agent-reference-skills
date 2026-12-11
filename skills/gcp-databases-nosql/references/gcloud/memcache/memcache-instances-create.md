@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud memcache instances create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud memcache instances create - create a Memorystore Memcached instance
@@ -40,7 +42,8 @@ EXAMPLES
 
         $ gcloud memcache instances create my-memcache-instance \
             --region=us-central1 --node-count=3 --node-cpu=2 \
-            --node-memory=2GB
+            --node-memory=2GB \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Instance resource - Arguments and flags that specify the Memcached
@@ -259,10 +262,34 @@ SYNOPSIS
         [--tags=[KEY=VALUE,...]] [--zones=[ZONES,...]] [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud memcache instances create` | `INSTANCE` | POSITIONAL ARGUMENTS | ID of the instance or fully qualified identifier for the instance. |
+| `gcloud memcache instances create` | `--region=REGION` | POSITIONAL ARGUMENTS | The name of the Memcached region of the instance. |
+| `gcloud memcache instances create` | `--node-count=NODE_COUNT` | REQUIRED FLAGS | Number of memcache nodes in this instance. |
+| `gcloud memcache instances create` | `--node-cpu=NODE_CPU` | REQUIRED FLAGS | Number of cpus per node in this instance. |
+| `gcloud memcache instances create` | `--node-memory=NODE_MEMORY` | REQUIRED FLAGS | Amount of memory allocated per node in this instance. |
+| `gcloud memcache instances create` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud memcache instances create` | `--authorized-network=AUTHORIZED_NETWORK` | OPTIONAL FLAGS | Full name of the Google Compute Engine network to which the instance is connected. |
+| `gcloud memcache instances create` | `--display-name=DISPLAY_NAME` | OPTIONAL FLAGS | An arbitrary and optional user provided name for the instance. |
+| `gcloud memcache instances create` | `--labels=[KEY=VALUE,...]` | OPTIONAL FLAGS | List of label KEY=VALUE pairs to add. |
+| `gcloud memcache instances create` | `--maintenance-window-day=MAINTENANCE_WINDOW_DAY` | OPTIONAL FLAGS | The day of week when the window starts, e.g. sunday. |
+| `gcloud memcache instances create` | `--maintenance-window-duration=MAINTENANCE_WINDOW_DURATION` | OPTIONAL FLAGS | Duration in integer hours (3 to 8) of the maintenance window. |
+| `gcloud memcache instances create` | `--maintenance-window-start-time=MAINTENANCE_WINDOW_START_TIME` | OPTIONAL FLAGS | Hour of day (0 to 23) for the start of maintenance window, in UTC time zone. |
+| `gcloud memcache instances create` | `--memcached-version=MEMCACHED_VERSION` | OPTIONAL FLAGS | Optional major version of Memcached software to use with the instance. |
+| `gcloud memcache instances create` | `--parameters=KEY=VALUE` | OPTIONAL FLAGS | User defined parameters to apply to the memcached process on each node. |
+| `gcloud memcache instances create` | `--reserved-ip-range-id=[RESERVED_IP_RANGE_ID,...]` | OPTIONAL FLAGS | Contains the name of allocated IP address ranges associated with the private service access connection for example, "test-default" associated with IP range 10.0.0.0/29. |
+| `gcloud memcache instances create` | `--tags=[KEY=VALUE,...]` | OPTIONAL FLAGS | List of tag KEY=VALUE pairs to add. |
+| `gcloud memcache instances create` | `--zones=[ZONES,...]` | OPTIONAL FLAGS | List of zones for the memcache nodes. |
+
 ## Notes
 
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/memcache/instances/create (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

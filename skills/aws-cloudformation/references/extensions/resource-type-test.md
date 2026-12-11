@@ -34,7 +34,7 @@ Alternatively, you can also specify using the public Lambda service and invoke f
 $ sam local start-lambda -d PORT
 ```
 
-Once you have the Lambda service started, use the `[test](https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/resource-type-cli-test.html)` command to perform contract tests:
+Once you have the Lambda service started, use the [`test`](https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/resource-type-cli-test.html) command to perform contract tests:
 
 ```sh
 $ cfn test
@@ -98,9 +98,9 @@ The tests themselves are located in the [suite](https://github.com/aws-cloudform
 To test `create` and `update` handlers, the CloudFormation CLI uses the resource type's schema and [Hypothesis](https://hypothesis.readthedocs.io/en/latest/), an open-source Python library used to generate testing strategies. The resource type schema is walked to generate a strategy for valid resource models, and the strategy is used to generate models for tests.
 
 Tests create, update, and delete resources to test various aspects of the resource handler contract during handler operations. The CloudFormation CLI uses PyTest `fixtures` to decrease the amount of time the contract tests take to perform. Using fixtures enable the tests within a test module to share resources, rather than have to create a new resource for each test. Currently, the contract tests employ the following fixtures:
-- `created_resource` in the `[handler\_create](https://github.com/aws-cloudformation/cloudformation-cli/blob/master/src/rpdk/core/contract/suite/resource/handler_create.py)` test module.
-- `updated_resource` in the `[handler\_update](https://github.com/aws-cloudformation/cloudformation-cli/blob/master/src/rpdk/core/contract/suite/resource/handler_update.py)` test module.
-- `deleted_resource` in `[handler\_delete](https://github.com/aws-cloudformation/cloudformation-cli/blob/master/src/rpdk/core/contract/suite/resource/handler_delete.py)` test module.
+- `created_resource` in the [`handler_create`](https://github.com/aws-cloudformation/cloudformation-cli/blob/master/src/rpdk/core/contract/suite/resource/handler_create.py) test module.
+- `updated_resource` in the [`handler_update`](https://github.com/aws-cloudformation/cloudformation-cli/blob/master/src/rpdk/core/contract/suite/resource/handler_update.py) test module.
+- `deleted_resource` in [`handler_delete`](https://github.com/aws-cloudformation/cloudformation-cli/blob/master/src/rpdk/core/contract/suite/resource/handler_delete.py) test module.
 
 ### Specifying input data for use in contract tests
 
@@ -401,6 +401,7 @@ For more information about testing using the AWS SAM CLI, see [Testing and Debug
 - Safety: the policy examples on this page that `Allow` actions on `"Resource": "*"` are intentionally broad; narrow the actions and resources before real use.
 - Distance: the `docker` skill covers Docker itself; this page uses a Docker container only to run the `--v2` contract tests.
 - Corrected from the official docs: the source says "SubnetId"; https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/resource-type-walkthrough.html (retrieved 2026-12-02) shows `"/SubnetId"` as the `overrides.json` key (the syntax example `property_name` and both `overrides.json` examples on this page use the JSON Pointer form here), and the CloudFormation CLI v0.2.41 source (commit 232d2983fcba15ff8f7da026c116efa51f5ae486, `src/rpdk/core/test.py`, `get_overrides`) decodes each key as a JSON Pointer. The keys in `inputs` files stay plain property names (`SubnetId`).
+- Mechanical change: links that the Markdown twin wraps whole in a code span (a backtick before the opening bracket and after the closing parenthesis, so the link is not rendered) are written as links whose text is code-formatted, as on the rendered page; the text is unchanged.
 
 ## Related
 

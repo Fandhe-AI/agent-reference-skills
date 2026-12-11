@@ -6,7 +6,7 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery
 
 ## Signature / Usage
 
-Predefined roles of `bigquery` (role ID, description, included permissions) and, for each permission, the roles that contain it.
+Predefined roles of `bigquery` (role ID, description, included permissions). The index of permissions and the roles that contain them is on [bigquery-2.md](./bigquery-2.md). The permissions table covers only the permissions the official page lists for this service (the `bigquery.*` namespace). Roles can also include permissions of other services (for example `bigquerymigration.translation.translate` in `roles/bigquery.admin`); those appear only in the per-role Permissions lists, so a permission missing from the table is not evidence that no role grants it.
 
 ### Roles
 
@@ -130,15 +130,15 @@ Predefined roles of `bigquery` (role ID, description, included permissions) and,
 - Administer all BigQuery security controls
 - Permissions (42): `bigquery.dataPolicies.attach`, `bigquery.dataPolicies.create`, `bigquery.dataPolicies.delete`, `bigquery.dataPolicies.get`, `bigquery.dataPolicies.getIamPolicy`, `bigquery.dataPolicies.list`, `bigquery.dataPolicies.setIamPolicy`, `bigquery.dataPolicies.update`, `bigquery.datasets.createTagBinding`, `bigquery.datasets.deleteTagBinding`, `bigquery.datasets.get`, `bigquery.datasets.getIamPolicy`, `bigquery.datasets.listEffectiveTags`, `bigquery.datasets.listSharedDatasetUsage`, `bigquery.datasets.listTagBindings`, `bigquery.datasets.setIamPolicy`, `bigquery.datasets.update`, `bigquery.datasets.updateTag`, `bigquery.jobs.create`, `bigquery.routines.get`, `bigquery.routines.list`, `bigquery.rowAccessPolicies.create`, `bigquery.rowAccessPolicies.delete`, `bigquery.rowAccessPolicies.get`, `bigquery.rowAccessPolicies.getIamPolicy`, `bigquery.rowAccessPolicies.list`, `bigquery.rowAccessPolicies.setIamPolicy`, `bigquery.rowAccessPolicies.update`, `bigquery.tables.createTagBinding`, `bigquery.tables.deleteTagBinding`, `bigquery.tables.get`, `bigquery.tables.getIamPolicy`, `bigquery.tables.list`, `bigquery.tables.listEffectiveTags`, `bigquery.tables.listTagBindings`, `bigquery.tables.setColumnDataPolicy`, `bigquery.tables.setIamPolicy`, `bigquery.tables.update`, `bigquery.tables.updateTag`, `dataplex.projects.search`, `resourcemanager.projects.get`, `resourcemanager.projects.list`
 
-### Example: grant a role
+### Example: inspect a role
 
-Generated example (not in the official docs) granting the first role on this page on a whole project (the role's lowest-level resource is Dataset; granting it there instead limits the scope, but this example does not show that command):
+Generated example (not in the official docs) describing the first role on this page; it reads the role definition and does not change any IAM policy:
 
 ```bash
-gcloud projects add-iam-policy-binding PROJECT_ID \
-  --member="user:EMAIL_ADDRESS" \
-  --role="roles/bigquery.admin"
+gcloud iam roles describe roles/bigquery.admin
 ```
+
+This page gives no grant command: choose the least-privileged role that covers the task, and grant it on the lowest-level resource named in that role's own description (it differs per role, for example Dataset, Connection, or a Resource Manager resource only). To check whether a role can be granted on a specific resource narrower than the project, list the roles grantable on that resource with `gcloud iam list-grantable-roles RESOURCE`, where `RESOURCE` is the full resource name or URI (the command is covered by the gcp-foundation skill).
 
 ## Notes
 
