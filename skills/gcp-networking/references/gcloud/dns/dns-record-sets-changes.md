@@ -52,7 +52,7 @@ NOTES
 
 ### gcloud dns record-sets changes list
 
-Adapted (not in the official docs): in this help text, the `gcloud dns record-sets changes list` example adds the arguments that the SYNOPSIS requires (`--zone=ZONE`) and the target project (`--project=PROJECT_ID`); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `gcloud dns record-sets changes list` example adds the arguments that the SYNOPSIS requires (`--zone=ZONE, -z ZONE`) and the target project (`--project=PROJECT_ID`); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -72,7 +72,7 @@ DESCRIPTION
 EXAMPLES
     To see the list of changes, run:
 
-        $ gcloud dns record-sets changes list --zone=ZONE --project=PROJECT_ID
+        $ gcloud dns record-sets changes list --zone=ZONE, -z ZONE --project=PROJECT_ID
 
     To see the list of first 10 changes, run:
 
@@ -203,7 +203,7 @@ SYNOPSIS
 ## Notes
 
 - The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
-- Corrected from the official docs (examples that give only the command): the example of `gcloud dns record-sets changes list` (added: `--zone=ZONE`) in `gcloud help` gives only the command, without the arguments that the SYNOPSIS requires; the example here adds them as the SYNOPSIS placeholders, plus `--project=PROJECT_ID` so that the command does not act on the `core/project` property. Replace them with your values.
+- Corrected from the official docs (examples that give only the command): the example of `gcloud dns record-sets changes list` (added: `--zone=ZONE, -z ZONE`) in `gcloud help` gives only the command, without the arguments that the SYNOPSIS requires; the example here adds them as the SYNOPSIS placeholders, plus `--project=PROJECT_ID` so that the command does not act on the `core/project` property. Replace them with your values.
 - Incomplete example: the `gcloud dns record-sets changes describe` and `gcloud dns record-sets changes list` examples omit `--zone`, which the SYNOPSIS requires (gcloud 593.0.0: "argument --zone: Must be specified."). Add the required flag (see FLAGS on this page).
 - Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
