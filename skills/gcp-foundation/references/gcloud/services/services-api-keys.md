@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud services api-keys create
 
-Adapted (not in the official docs): in this help text, the `create` example adds `--project=PROJECT_ID` as the request project; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `create` example adds `--project=PROJECT_ID` as the target project; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -166,7 +166,7 @@ NOTES
 
 ### gcloud services api-keys delete
 
-Adapted (not in the official docs): in this help text, the `delete` example adds `--project=PROJECT_ID` as the request project and the existing resources with placeholders (`KEY_ID`), and adds `--location=LOCATION`, which the SYNOPSIS requires; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `delete` example adds `--project=PROJECT_ID` as the target project and the existing resources with placeholders (`KEY_ID`), and adds `--location=LOCATION`, which the SYNOPSIS requires; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -252,7 +252,7 @@ NOTES
 
 ### gcloud services api-keys describe
 
-Adapted (not in the official docs): in this help text, the `describe` example adds `--project=PROJECT_ID` as the request project and the existing resources with placeholders (`KEY_ID`), and adds `--location=LOCATION`, which the SYNOPSIS requires with the short ID, and separates the two alternatives of the first example (the help writes `OR` after the first command) into two commands, for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `describe` example adds `--project=PROJECT_ID` as the target project and the existing resources with placeholders (`KEY_ID`), and adds `--location=LOCATION`, which the SYNOPSIS requires with the short ID, and separates the two alternatives of the first example (the help writes `OR` after the first command) into two commands, for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -523,7 +523,7 @@ NOTES
 
 ### gcloud services api-keys undelete
 
-Adapted (not in the official docs): in this help text, the `undelete` example adds `--project=PROJECT_ID` as the request project and the existing resources with placeholders (`KEY_ID`), and adds `--location=LOCATION`, which the SYNOPSIS requires, also in its description; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `undelete` example adds `--project=PROJECT_ID` as the target project and the existing resources with placeholders (`KEY_ID`), and adds `--location=LOCATION`, which the SYNOPSIS requires, also in its description; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME

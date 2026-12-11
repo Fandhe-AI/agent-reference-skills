@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud resource-manager org-policies allow
 
-Adapted (not in the official docs): in this help text, the `allow` example adds `--project=PROJECT_ID` as the request project, also in its description; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `allow` example adds `--project=PROJECT_ID` as the target project, also in its description; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -75,7 +75,7 @@ NOTES
 
 ### gcloud resource-manager org-policies delete
 
-Adapted (not in the official docs): in this help text, the `delete` example adds `--project=PROJECT_ID` as the request project, also in its description; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `delete` example adds `--project=PROJECT_ID` as the target project, also in its description; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -133,7 +133,7 @@ NOTES
 
 ### gcloud resource-manager org-policies deny
 
-Adapted (not in the official docs): in this help text, the `deny` example adds `--project=PROJECT_ID` as the request project, also in its description; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `deny` example adds `--project=PROJECT_ID` as the target project, also in its description; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -198,7 +198,7 @@ NOTES
 
 ### gcloud resource-manager org-policies describe
 
-Adapted (not in the official docs): in this help text, the `describe` example adds `--project=PROJECT_ID` as the request project, for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `describe` example adds `--project=PROJECT_ID` as the target project, for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -267,7 +267,7 @@ NOTES
 
 ### gcloud resource-manager org-policies disable-enforce
 
-Adapted (not in the official docs): in this help text, the `disable-enforce` example adds `--project=PROJECT_ID` as the request project, also in its description; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `disable-enforce` example adds `--project=PROJECT_ID` as the target project, also in its description; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -327,7 +327,7 @@ NOTES
 
 ### gcloud resource-manager org-policies enable-enforce
 
-Adapted (not in the official docs): in this help text, the `enable-enforce` example adds `--project=PROJECT_ID` as the request project, also in its description; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `enable-enforce` example adds `--project=PROJECT_ID` as the target project, also in its description; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -481,7 +481,7 @@ NOTES
 
 ### gcloud resource-manager org-policies set-policy
 
-Adapted (not in the official docs): in this help text, the `set-policy` example adds `--project=PROJECT_ID` as the request project, also in its description; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `set-policy` example adds `--project=PROJECT_ID` as the target project, also in its description; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME

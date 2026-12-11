@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud resource-manager tags keys add-iam-policy-binding
 
-Adapted (not in the official docs): in this help text, the IAM policy examples name the request project (`--project=PROJECT_ID`), use placeholders for principals on real email domains and use the `ROLE_ID` placeholder, also in their descriptions, for role IDs that are not in the IAM roles reference (Notes); the other email addresses and domains on real email domains use the reserved `example.com` domain; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the IAM policy examples name the target project (`--project=PROJECT_ID`), use placeholders for principals on real email domains and use the `ROLE_ID` placeholder, also in their descriptions, for role IDs that are not in the IAM roles reference (Notes); the other email addresses and domains on real email domains use the reserved `example.com` domain; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -135,7 +135,7 @@ NOTES
 
 ### gcloud resource-manager tags keys create
 
-Adapted (not in the official docs): in this help text, the `create` example adds `--project=PROJECT_ID` as the request project; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `create` example adds `--project=PROJECT_ID` as the target project; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -217,7 +217,7 @@ NOTES
 
 ### gcloud resource-manager tags keys delete
 
-Adapted (not in the official docs): in this help text, the `delete` example adds `--project=PROJECT_ID` as the request project; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `delete` example adds `--project=PROJECT_ID` as the target project; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -274,7 +274,7 @@ NOTES
 
 ### gcloud resource-manager tags keys describe
 
-Adapted (not in the official docs): in this help text, the `describe` example adds `--project=PROJECT_ID` as the request project, for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `describe` example adds `--project=PROJECT_ID` as the target project, for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -332,7 +332,7 @@ gcloud resource-manager tags keys describe tagKeys/123 \
 
 ### gcloud resource-manager tags keys get-iam-policy
 
-Adapted (not in the official docs): in this help text, the IAM policy examples name the request project (`--project=PROJECT_ID`); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the IAM policy examples name the target project (`--project=PROJECT_ID`); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -454,7 +454,7 @@ NOTES
 
 ### gcloud resource-manager tags keys remove-iam-policy-binding
 
-Adapted (not in the official docs): in this help text, the IAM policy examples name the request project (`--project=PROJECT_ID`), use placeholders for principals on real email domains and use the `ROLE_ID` placeholder, also in their descriptions, for role IDs that are not in the IAM roles reference (Notes); the other email addresses and domains on real email domains use the reserved `example.com` domain; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the IAM policy examples name the target project (`--project=PROJECT_ID`), use placeholders for principals on real email domains and use the `ROLE_ID` placeholder, also in their descriptions, for role IDs that are not in the IAM roles reference (Notes); the other email addresses and domains on real email domains use the reserved `example.com` domain; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -642,7 +642,7 @@ gcloud resource-manager tags keys get-iam-policy 456/env \
 
 ### gcloud resource-manager tags keys update
 
-Adapted (not in the official docs): in this help text, the `update` example adds `--project=PROJECT_ID` as the request project; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `update` example adds `--project=PROJECT_ID` as the target project; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME

@@ -71,7 +71,7 @@ EXAMPLES
 
 ### gcloud alpha resource-manager semantic-tags bindings list
 
-Adapted (not in the official docs): in this help text, example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `projects/PROJECT_ID` placeholder replaces the fixed project ID in the example, and example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -236,7 +236,7 @@ EXAMPLES
 
 ### gcloud alpha resource-manager semantic-tags values list
 
-Adapted (not in the official docs): in this help text, the `organizations/ORGANIZATION_ID` and `projects/PROJECT_ID` placeholders replace the fixed IDs in the examples, and example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `organizations/ORGANIZATION_ID` placeholder replaces the fixed ID in the examples, and example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME

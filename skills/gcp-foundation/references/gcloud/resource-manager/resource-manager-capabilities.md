@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud resource-manager capabilities describe
 
-Adapted (not in the official docs): in this help text, the `describe` example adds `--project=PROJECT_ID` as the request project, for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `describe` example adds `--project=PROJECT_ID` as the target project, for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -59,7 +59,7 @@ NOTES
 
 ### gcloud resource-manager capabilities update
 
-Adapted (not in the official docs): in this help text, the `update` example adds `--project=PROJECT_ID` as the request project; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `update` example adds `--project=PROJECT_ID` as the target project; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME

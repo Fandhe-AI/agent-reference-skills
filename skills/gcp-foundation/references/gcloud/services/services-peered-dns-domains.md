@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud services peered-dns-domains create
 
-Adapted (not in the official docs): in this help text, the `create` example adds `--project=PROJECT_ID` as the request project; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `create` example adds `--project=PROJECT_ID` as the target project; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -83,7 +83,7 @@ NOTES
 
 ### gcloud services peered-dns-domains delete
 
-Adapted (not in the official docs): in this help text, the `delete` example adds `--project=PROJECT_ID` as the request project; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `delete` example adds `--project=PROJECT_ID` as the target project; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
