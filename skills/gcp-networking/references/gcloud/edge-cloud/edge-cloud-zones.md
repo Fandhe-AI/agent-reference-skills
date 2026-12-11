@@ -439,9 +439,10 @@ NOTES
 Adapted (not in the official docs): read-only example in place of the removed `set-iam-policy` example; it shows the current IAM policy of the same resource and changes nothing (see Notes).
 
 ```bash
-gcloud edge-cloud zones get-iam-policy sample-zone \
+gcloud edge-cloud zones get-iam-policy \
     --project=PROJECT_ID \
-    --location=us-central1
+    --location=us-central1 \
+    --zone=sample-zone
 ```
 
 ### gcloud alpha edge-cloud zones describe
