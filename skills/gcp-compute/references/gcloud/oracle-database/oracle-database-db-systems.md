@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud oracle-database db-systems create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`DATABASE_PLUGGABLE_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud oracle-database db-systems create - create a new DbSystem
@@ -44,7 +46,8 @@ EXAMPLES
             --location=us-east4 --display-name="my db system" \
             --properties-db-home-db-version=xx.0.0.0 \
             --properties-db-system-initial-storage-size=1000 \
-            --properties-shape=VM.FOO
+            --properties-shape=VM.FOO \
+            --project=PROJECT_ID
 
     To create a DbSystem with pluggable database parameters specified, run:
 
@@ -52,8 +55,9 @@ EXAMPLES
             --location=us-east4 --display-name="my db system" \
             --properties-db-home-db-version=xx.0.0.0 \
             --properties-db-system-initial-storage-size=1000 \
-            --properties-shape=VM.FOO --database-pluggable-id=my-pdb-id \
-            --database-pluggable-name=my_pdb_name
+            --properties-shape=VM.FOO --database-pluggable-id=DATABASE_PLUGGABLE_ID \
+            --database-pluggable-name=my_pdb_name \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      DbSystem resource - Identifier. The name of the DbSystem resource in the
@@ -555,6 +559,8 @@ API REFERENCE
 
 ### gcloud oracle-database db-systems delete
 
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`DB_SYSTEM_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud oracle-database db-systems delete - delete a DbSystem
@@ -567,10 +573,11 @@ DESCRIPTION
     Delete a DbSystem.
 
 EXAMPLES
-    To delete a DbSystem with id my-db-system in the location us-east4, run:
+    To delete a DbSystem with id DB_SYSTEM_ID in the location us-east4, run:
 
-        $ gcloud oracle-database db-systems delete my-db-system \
-            --location=us-east4
+        $ gcloud oracle-database db-systems delete DB_SYSTEM_ID \
+            --location=us-east4 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      DbSystem resource - The name of the DbSystem in the following format:
@@ -634,6 +641,8 @@ API REFERENCE
 
 ### gcloud oracle-database db-systems describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`DB_SYSTEM_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud oracle-database db-systems describe - get details of a DbSystem
@@ -646,10 +655,11 @@ DESCRIPTION
     Get details of a DbSystem.
 
 EXAMPLES
-    To get a DbSystem with id my-db-system in the location us-east4, run:
+    To get a DbSystem with id DB_SYSTEM_ID in the location us-east4, run:
 
-        $ gcloud oracle-database db-systems describe my-db-system \
-            --location=us-east4
+        $ gcloud oracle-database db-systems describe DB_SYSTEM_ID \
+            --location=us-east4 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      DbSystem resource - The name of the DbSystem in the following format:
@@ -783,6 +793,8 @@ API REFERENCE
 
 ### gcloud oracle-database db-systems update
 
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`DB_SYSTEM_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud oracle-database db-systems update - update labels of a DbSystem
@@ -799,21 +811,24 @@ DESCRIPTION
     use --update-labels, --remove-labels or --clear-labels to manage them.
 
 EXAMPLES
-    To add or update labels on a DbSystem with id my-dbsystem in the location
+    To add or update labels on a DbSystem with id DB_SYSTEM_ID in the location
     us-east4, run:
 
-        $ gcloud oracle-database db-systems update my-dbsystem \
-            --location=us-east4 --update-labels=env=prod,team=oasis
+        $ gcloud oracle-database db-systems update DB_SYSTEM_ID \
+            --location=us-east4 --update-labels=env=prod,team=oasis \
+            --project=PROJECT_ID
 
     To remove the label team from the DbSystem, run:
 
-        $ gcloud oracle-database db-systems update my-dbsystem \
-            --location=us-east4 --remove-labels=team
+        $ gcloud oracle-database db-systems update DB_SYSTEM_ID \
+            --location=us-east4 --remove-labels=team \
+            --project=PROJECT_ID
 
     To clear all labels from the DbSystem, run:
 
-        $ gcloud oracle-database db-systems update my-dbsystem \
-            --location=us-east4 --clear-labels
+        $ gcloud oracle-database db-systems update DB_SYSTEM_ID \
+            --location=us-east4 --clear-labels \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      DbSystem resource - Identifier. The name of the DbSystem resource in the
@@ -951,12 +966,93 @@ API REFERENCE
     this API can be found at: https://cloud.google.com/oracle/database/docs
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud oracle-database db-systems create` | `DB_SYSTEM` | POSITIONAL ARGUMENTS | ID of the dbSystem or fully qualified identifier for the dbSystem. |
+| `gcloud oracle-database db-systems create` | `--display-name=DISPLAY_NAME` | REQUIRED FLAGS | The display name for the System db. |
+| `gcloud oracle-database db-systems create` | `--odb-subnet=ODB_SUBNET` | REQUIRED FLAGS | ID of the odbSubnet or fully qualified identifier for the odbSubnet. |
+| `gcloud oracle-database db-systems create` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud oracle-database db-systems create` | `--gcp-oracle-zone=GCP_ORACLE_ZONE` | OPTIONAL FLAGS | The GCP Oracle zone where Oracle DbSystem is hosted. |
+| `gcloud oracle-database db-systems create` | `--labels=[LABELS,...]` | OPTIONAL FLAGS | The labels or tags associated with the DbSystem. |
+| `gcloud oracle-database db-systems create` | `--location=LOCATION` | OPTIONAL FLAGS | For resources \[db\_system, odb-network, odb-subnet\], provides fallback value for resource location attribute. |
+| `gcloud oracle-database db-systems create` | `--odb-network=ODB_NETWORK` | OPTIONAL FLAGS | For resources \[odb-network, odb-subnet\], provides fallback value for resource odb-network attribute. |
+| `gcloud oracle-database db-systems create` | `--request-id=REQUEST_ID` | OPTIONAL FLAGS | An optional request ID to identify requests. |
+| `gcloud oracle-database db-systems create` | `--secret=SECRET` | OPTIONAL FLAGS | For resources \[database-admin-password-secret-version, database-tde-wallet-password-secret-version\], provides fallback value for resource secret attribute. |
+| `gcloud oracle-database db-systems create` | `--properties-compute-count=PROPERTIES_COMPUTE_COUNT` | OPTIONAL FLAGS | The number of CPU cores to enable for the DbSystem. |
+| `gcloud oracle-database db-systems create` | `--properties-database-edition=PROPERTIES_DATABASE_EDITION` | OPTIONAL FLAGS | The database edition of the DbSystem. |
+| `gcloud oracle-database db-systems create` | `--properties-initial-data-storage-size-gb=PROPERTIES_INITIAL_DATA_STORAGE_SIZE_GB` | OPTIONAL FLAGS | The initial data storage size in GB. |
+| `gcloud oracle-database db-systems create` | `--properties-license-model=PROPERTIES_LICENSE_MODEL` | OPTIONAL FLAGS | The license model of the DbSystem. |
+| `gcloud oracle-database db-systems create` | `--properties-shape=PROPERTIES_SHAPE` | OPTIONAL FLAGS | Shape of DB System. |
+| `gcloud oracle-database db-systems create` | `--properties-ssh-public-keys=[PROPERTIES_SSH_PUBLIC_KEYS,...]` | OPTIONAL FLAGS | SSH public keys to be stored with the DbSystem. |
+| `gcloud oracle-database db-systems create` | `--db-system-options-storage-management=DB_SYSTEM_OPTIONS_STORAGE_MANAGEMENT` | OPTIONAL FLAGS | The storage option used in DB system. |
+| `gcloud oracle-database db-systems create` | `--properties-compute-model=PROPERTIES_COMPUTE_MODEL` | OPTIONAL FLAGS | The compute model of the DbSystem. |
+| `gcloud oracle-database db-systems create` | `--properties-data-storage-size-gb=PROPERTIES_DATA_STORAGE_SIZE_GB` | OPTIONAL FLAGS | The data storage size in GB that is currently available to DbSystems. |
+| `gcloud oracle-database db-systems create` | `--properties-domain=PROPERTIES_DOMAIN` | OPTIONAL FLAGS | The host domain name of the DbSystem. |
+| `gcloud oracle-database db-systems create` | `--properties-hostname-prefix=PROPERTIES_HOSTNAME_PREFIX` | OPTIONAL FLAGS | Prefix for DB System host names. |
+| `gcloud oracle-database db-systems create` | `--properties-memory-size-gb=PROPERTIES_MEMORY_SIZE_GB` | OPTIONAL FLAGS | The memory size in GB. |
+| `gcloud oracle-database db-systems create` | `--properties-node-count=PROPERTIES_NODE_COUNT` | OPTIONAL FLAGS | The number of nodes to launch for a virtual machine DbSystem. |
+| `gcloud oracle-database db-systems create` | `--properties-private-ip=PROPERTIES_PRIVATE_IP` | OPTIONAL FLAGS | The private IP address of the DbSystem. |
+| `gcloud oracle-database db-systems create` | `--properties-reco-storage-size-gb=PROPERTIES_RECO_STORAGE_SIZE_GB` | OPTIONAL FLAGS | The reco/redo storage size in GB. |
+| `gcloud oracle-database db-systems create` | `--data-collection-options-is-diagnostics-events-enabled` | OPTIONAL FLAGS | Indicates whether to enable data collection for diagnostics. |
+| `gcloud oracle-database db-systems create` | `--data-collection-options-is-incident-logs-enabled` | OPTIONAL FLAGS | Indicates whether to enable incident logs and trace collection. |
+| `gcloud oracle-database db-systems create` | `--db-home-version=DB_HOME_VERSION` | OPTIONAL FLAGS | A valid Oracle Database version. |
+| `gcloud oracle-database db-systems create` | `--db-home-display-name=DB_HOME_DISPLAY_NAME` | OPTIONAL FLAGS | The display name for the Database Home. |
+| `gcloud oracle-database db-systems create` | `--db-home-is-unified-auditing-enabled` | OPTIONAL FLAGS | Whether unified auditing is enabled for the Database Home. |
+| `gcloud oracle-database db-systems create` | `--database-admin-password=DATABASE_ADMIN_PASSWORD` | OPTIONAL FLAGS | The password for the default ADMIN user. |
+| `gcloud oracle-database db-systems create` | `--database-admin-password-secret-version=DATABASE_ADMIN_PASSWORD_SECRET_VERSION` | OPTIONAL FLAGS | ID of the secretVersion or fully qualified identifier for the secretVersion. |
+| `gcloud oracle-database db-systems create` | `--database-character-set=DATABASE_CHARACTER_SET` | OPTIONAL FLAGS | The character set for the database. |
+| `gcloud oracle-database db-systems create` | `--database-db-home-name=DATABASE_DB_HOME_NAME` | OPTIONAL FLAGS | The name of the DbHome resource associated with the Database. |
+| `gcloud oracle-database db-systems create` | `--database-db-name=DATABASE_DB_NAME` | OPTIONAL FLAGS | The database name. |
+| `gcloud oracle-database db-systems create` | `--database-db-unique-name=DATABASE_DB_UNIQUE_NAME` | OPTIONAL FLAGS | The DB\_UNIQUE\_NAME of the Oracle Database being backed up. |
+| `gcloud oracle-database db-systems create` | `--database-id=DATABASE_ID` | OPTIONAL FLAGS | The database ID of the Database. |
+| `gcloud oracle-database db-systems create` | `--database-name=DATABASE_NAME` | OPTIONAL FLAGS | Identifier. |
+| `gcloud oracle-database db-systems create` | `--database-ncharacter-set=DATABASE_NCHARACTER_SET` | OPTIONAL FLAGS | The national character set for the database. |
+| `gcloud oracle-database db-systems create` | `--database-pluggable-id=DATABASE_PLUGGABLE_ID` | OPTIONAL FLAGS | The ID of the pluggable database associated with the Database. |
+| `gcloud oracle-database db-systems create` | `--database-pluggable-name=DATABASE_PLUGGABLE_NAME` | OPTIONAL FLAGS | The pluggable database associated with the Database. |
+| `gcloud oracle-database db-systems create` | `--database-tde-wallet-password=DATABASE_TDE_WALLET_PASSWORD` | OPTIONAL FLAGS | The TDE wallet password for the database. |
+| `gcloud oracle-database db-systems create` | `--database-tde-wallet-password-secret-version=DATABASE_TDE_WALLET_PASSWORD_SECRET_VERSION` | OPTIONAL FLAGS | ID of the secretVersion or fully qualified identifier for the secretVersion. |
+| `gcloud oracle-database db-systems create` | `--properties-db-version=PROPERTIES_DB_VERSION` | OPTIONAL FLAGS | The Oracle Database version. |
+| `gcloud oracle-database db-systems create` | `--db-backup-config-auto-enabled` | OPTIONAL FLAGS | If set to true, enables automatic backups on the database. |
+| `gcloud oracle-database db-systems create` | `--db-backup-config-auto-full-day=DB_BACKUP_CONFIG_AUTO_FULL_DAY` | OPTIONAL FLAGS | The day of the week on which the full backup should be performed on the database. |
+| `gcloud oracle-database db-systems create` | `--db-backup-config-auto-full-window=DB_BACKUP_CONFIG_AUTO_FULL_WINDOW` | OPTIONAL FLAGS | The window in which the full backup should be performed on the database. |
+| `gcloud oracle-database db-systems create` | `--db-backup-config-auto-incremental-window=DB_BACKUP_CONFIG_AUTO_INCREMENTAL_WINDOW` | OPTIONAL FLAGS | The window in which the incremental backup should be performed on the database. |
+| `gcloud oracle-database db-systems create` | `--db-backup-config-deletion-policy=DB_BACKUP_CONFIG_DELETION_POLICY` | OPTIONAL FLAGS | This defines when the backups will be deleted after Database termination. |
+| `gcloud oracle-database db-systems create` | `--db-backup-config-destination-details=[type=TYPE]` | OPTIONAL FLAGS | Details of the database backup destinations. |
+| `gcloud oracle-database db-systems create` | `--db-backup-config-retention-period-days=DB_BACKUP_CONFIG_RETENTION_PERIOD_DAYS` | OPTIONAL FLAGS | The number of days an automatic backup is retained before being automatically deleted. |
+| `gcloud oracle-database db-systems create` | `--time-zone-id=TIME_ZONE_ID` | OPTIONAL FLAGS | IANA Time Zone Database time zone. |
+| `gcloud oracle-database db-systems create` | `--time-zone-version=TIME_ZONE_VERSION` | OPTIONAL FLAGS | IANA Time Zone Database version number. |
+| `gcloud oracle-database db-systems delete` | `DB_SYSTEM` | POSITIONAL ARGUMENTS | ID of the dbSystem or fully qualified identifier for the dbSystem. |
+| `gcloud oracle-database db-systems delete` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location id of the dbSystem resource. |
+| `gcloud oracle-database db-systems delete` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud oracle-database db-systems delete` | `--request-id=REQUEST_ID` | FLAGS | An optional ID to identify the request. |
+| `gcloud oracle-database db-systems describe` | `DB_SYSTEM` | POSITIONAL ARGUMENTS | ID of the dbSystem or fully qualified identifier for the dbSystem. |
+| `gcloud oracle-database db-systems describe` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location id of the dbSystem resource. |
+| `gcloud oracle-database db-systems list` | `--location=LOCATION` | REQUIRED FLAGS | ID of the location or fully qualified identifier for the location. |
+| `gcloud oracle-database db-systems list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud oracle-database db-systems list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud oracle-database db-systems list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud oracle-database db-systems list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud oracle-database db-systems list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud oracle-database db-systems update` | `DB_SYSTEM` | POSITIONAL ARGUMENTS | ID of the dbSystem or fully qualified identifier for the dbSystem. |
+| `gcloud oracle-database db-systems update` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location id of the dbSystem resource. |
+| `gcloud oracle-database db-systems update` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud oracle-database db-systems update` | `--request-id=REQUEST_ID` | FLAGS | An optional ID to identify the request. |
+| `gcloud oracle-database db-systems update` | `--labels=[LABELS,...]` | FLAGS | Set labels to new value. |
+| `gcloud oracle-database db-systems update` | `--update-labels=[UPDATE_LABELS,...]` | FLAGS | Update labels value or add key value pair. |
+| `gcloud oracle-database db-systems update` | `--clear-labels` | FLAGS | Clear labels value and set to empty map. |
+| `gcloud oracle-database db-systems update` | `--remove-labels=REMOVE_LABELS` | FLAGS | Remove existing value from map labels. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`DATABASE_PLUGGABLE_ID`, `DB_SYSTEM_ID`), also in their descriptions.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
 - Deprecated (quoted from the 593.0.0 help; the migration target is the one the help names): `gcloud oracle-database db-systems create --properties-compute-model ocpu`: "Deprecated: This option is not supported. Please use ECPU instead. The compute model is physical.".
 - Incorrect example: the `create` examples pass `--properties-db-home-db-version` and `--properties-db-system-initial-storage-size`, which are not flags of this command; gcloud 593.0.0 rejects them ("unrecognized arguments: --properties-db-home-db-version=xx.0.0.0 (did you mean '--properties-db-version'?) --properties-db-system-initial-storage-size=1000 (did you mean '--properties-initial-data-storage-size-gb'?)"). Build the command from the SYNOPSIS and flags on this page.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/oracle-database/db-systems (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

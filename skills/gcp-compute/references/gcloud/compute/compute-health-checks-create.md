@@ -130,6 +130,12 @@ NOTES
         $ gcloud beta compute health-checks create grpc
 ```
 
+Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders; check the target first with the `describe` command of the same group where it exists (see Notes).
+
+```bash
+gcloud compute health-checks create grpc NAME_ID
+```
+
 ### gcloud compute health-checks create grpc-with-tls
 
 ```text
@@ -250,6 +256,12 @@ NOTES
         $ gcloud alpha compute health-checks create grpc-with-tls
 
         $ gcloud beta compute health-checks create grpc-with-tls
+```
+
+Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders; check the target first with the `describe` command of the same group where it exists (see Notes).
+
+```bash
+gcloud compute health-checks create grpc-with-tls NAME_ID
 ```
 
 ### gcloud compute health-checks create http
@@ -410,6 +422,12 @@ NOTES
         $ gcloud alpha compute health-checks create http
 
         $ gcloud beta compute health-checks create http
+```
+
+Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders; check the target first with the `describe` command of the same group where it exists (see Notes).
+
+```bash
+gcloud compute health-checks create http NAME_ID
 ```
 
 ### gcloud compute health-checks create http2
@@ -728,6 +746,12 @@ NOTES
         $ gcloud beta compute health-checks create https
 ```
 
+Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders; check the target first with the `describe` command of the same group where it exists (see Notes).
+
+```bash
+gcloud compute health-checks create https NAME_ID
+```
+
 ### gcloud compute health-checks create ssl
 
 ```text
@@ -877,6 +901,12 @@ NOTES
         $ gcloud alpha compute health-checks create ssl
 
         $ gcloud beta compute health-checks create ssl
+```
+
+Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders; check the target first with the `describe` command of the same group where it exists (see Notes).
+
+```bash
+gcloud compute health-checks create ssl NAME_ID
 ```
 
 ### gcloud compute health-checks create tcp
@@ -1041,6 +1071,12 @@ NOTES
         $ gcloud alpha compute health-checks create tcp
 
         $ gcloud beta compute health-checks create tcp
+```
+
+Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders; check the target first with the `describe` command of the same group where it exists (see Notes).
+
+```bash
+gcloud compute health-checks create tcp NAME_ID
 ```
 
 ### gcloud beta compute health-checks create grpc
@@ -1327,11 +1363,123 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud compute health-checks create grpc` | `NAME` | POSITIONAL ARGUMENTS | Name of the gRPC health check to create. |
+| `gcloud compute health-checks create grpc` | `--check-interval=CHECK_INTERVAL` | FLAGS | How often to perform a health check for an instance. Default: "5s". |
+| `gcloud compute health-checks create grpc` | `--description=DESCRIPTION` | FLAGS | An optional string description for the gRPC health check. |
+| `gcloud compute health-checks create grpc` | `--enable-logging` | FLAGS | Enable logging of health check probe results to Stackdriver. |
+| `gcloud compute health-checks create grpc` | `--grpc-service-name=GRPC_SERVICE_NAME` | FLAGS | An optional gRPC service name string of up to 1024 characters to include in the gRPC health check request. |
+| `gcloud compute health-checks create grpc` | `--healthy-threshold=HEALTHY_THRESHOLD` | FLAGS | The number of consecutive successful health checks before an unhealthy instance is marked as healthy. Default: 2. |
+| `gcloud compute health-checks create grpc` | `--timeout=TIMEOUT` | FLAGS | If Google Compute Engine doesn't receive a healthy response from the instance by the time specified by the value of this flag, the health check request is considered a failure. Default: "5s". |
+| `gcloud compute health-checks create grpc` | `--unhealthy-threshold=UNHEALTHY_THRESHOLD` | FLAGS | The number of consecutive health check failures before a healthy instance is marked as unhealthy. Default: 2. |
+| `gcloud compute health-checks create grpc` | `--global` | FLAGS | If set, the gRPC health check is global. |
+| `gcloud compute health-checks create grpc` | `--region=REGION` | FLAGS | Region of the gRPC health check to create. |
+| `gcloud compute health-checks create grpc` | `--port=PORT` | FLAGS | The TCP port number that this health check monitors. |
+| `gcloud compute health-checks create grpc` | `--use-serving-port` | FLAGS | If given, use the "serving port" for health checks |
+| `gcloud compute health-checks create grpc-with-tls` | `NAME` | POSITIONAL ARGUMENTS | Name of the gRPC with TLS health check to create. |
+| `gcloud compute health-checks create grpc-with-tls` | `--check-interval=CHECK_INTERVAL` | FLAGS | How often to perform a health check for an instance. Default: "5s". |
+| `gcloud compute health-checks create grpc-with-tls` | `--description=DESCRIPTION` | FLAGS | An optional string description for the gRPC with TLS health check. |
+| `gcloud compute health-checks create grpc-with-tls` | `--enable-logging` | FLAGS | Enable logging of health check probe results to Stackdriver. |
+| `gcloud compute health-checks create grpc-with-tls` | `--grpc-service-name=GRPC_SERVICE_NAME` | FLAGS | An optional gRPC service name string of up to 1024 characters to include in the gRPC health check request. |
+| `gcloud compute health-checks create grpc-with-tls` | `--healthy-threshold=HEALTHY_THRESHOLD` | FLAGS | The number of consecutive successful health checks before an unhealthy instance is marked as healthy. Default: 2. |
+| `gcloud compute health-checks create grpc-with-tls` | `--timeout=TIMEOUT` | FLAGS | If Google Compute Engine doesn't receive a healthy response from the instance by the time specified by the value of this flag, the health check request is considered a failure. Default: "5s". |
+| `gcloud compute health-checks create grpc-with-tls` | `--unhealthy-threshold=UNHEALTHY_THRESHOLD` | FLAGS | The number of consecutive health check failures before a healthy instance is marked as unhealthy. Default: 2. |
+| `gcloud compute health-checks create grpc-with-tls` | `--global` | FLAGS | If set, the gRPC with TLS health check is global. |
+| `gcloud compute health-checks create grpc-with-tls` | `--region=REGION` | FLAGS | Region of the gRPC with TLS health check to create. |
+| `gcloud compute health-checks create grpc-with-tls` | `--port=PORT` | FLAGS | The TCP port number that this health check monitors. |
+| `gcloud compute health-checks create grpc-with-tls` | `--use-serving-port` | FLAGS | If given, use the "serving port" for health checks |
+| `gcloud compute health-checks create http` | `NAME` | POSITIONAL ARGUMENTS | Name of the HTTP health check to create. |
+| `gcloud compute health-checks create http` | `--check-interval=CHECK_INTERVAL` | FLAGS | How often to perform a health check for an instance. Default: "5s". |
+| `gcloud compute health-checks create http` | `--description=DESCRIPTION` | FLAGS | An optional string description for the HTTP health check. |
+| `gcloud compute health-checks create http` | `--enable-logging` | FLAGS | Enable logging of health check probe results to Stackdriver. |
+| `gcloud compute health-checks create http` | `--healthy-threshold=HEALTHY_THRESHOLD` | FLAGS | The number of consecutive successful health checks before an unhealthy instance is marked as healthy. Default: 2. |
+| `gcloud compute health-checks create http` | `--host=HOST` | FLAGS | The value of the host header used for the health check. |
+| `gcloud compute health-checks create http` | `--proxy-header=PROXY_HEADER` | FLAGS | The type of proxy protocol header to be sent to the backend. Default: "NONE". |
+| `gcloud compute health-checks create http` | `--request-path=REQUEST_PATH` | FLAGS | The request path that this health check monitors. Default: "/". |
+| `gcloud compute health-checks create http` | `--response=RESPONSE` | FLAGS | When empty, status code of the response determines health. |
+| `gcloud compute health-checks create http` | `--source-regions=REGION,...,[...]` | FLAGS | Define the list of Google Cloud regions from which health checks are performed. |
+| `gcloud compute health-checks create http` | `--timeout=TIMEOUT` | FLAGS | If Google Compute Engine doesn't receive a healthy response from the instance by the time specified by the value of this flag, the health check request is considered a failure. Default: "5s". |
+| `gcloud compute health-checks create http` | `--unhealthy-threshold=UNHEALTHY_THRESHOLD` | FLAGS | The number of consecutive health check failures before a healthy instance is marked as unhealthy. Default: 2. |
+| `gcloud compute health-checks create http` | `--global` | FLAGS | If set, the HTTP health check is global. |
+| `gcloud compute health-checks create http` | `--region=REGION` | FLAGS | Region of the HTTP health check to create. |
+| `gcloud compute health-checks create http` | `--port=PORT` | FLAGS | The TCP port number that this health check monitors. Default: 80. |
+| `gcloud compute health-checks create http` | `--port-name=PORT_NAME` | FLAGS | The port name that this health check monitors. |
+| `gcloud compute health-checks create http` | `--use-serving-port` | FLAGS | If given, use the "serving port" for health checks |
+| `gcloud compute health-checks create http2` | `NAME` | POSITIONAL ARGUMENTS | Name of the HTTP2 health check to create. |
+| `gcloud compute health-checks create http2` | `--check-interval=CHECK_INTERVAL` | FLAGS | How often to perform a health check for an instance. Default: "5s". |
+| `gcloud compute health-checks create http2` | `--description=DESCRIPTION` | FLAGS | An optional string description for the HTTP2 health check. |
+| `gcloud compute health-checks create http2` | `--enable-logging` | FLAGS | Enable logging of health check probe results to Stackdriver. |
+| `gcloud compute health-checks create http2` | `--healthy-threshold=HEALTHY_THRESHOLD` | FLAGS | The number of consecutive successful health checks before an unhealthy instance is marked as healthy. Default: 2. |
+| `gcloud compute health-checks create http2` | `--host=HOST` | FLAGS | The value of the host header used for the health check. |
+| `gcloud compute health-checks create http2` | `--proxy-header=PROXY_HEADER` | FLAGS | The type of proxy protocol header to be sent to the backend. Default: "NONE". |
+| `gcloud compute health-checks create http2` | `--request-path=REQUEST_PATH` | FLAGS | The request path that this health check monitors. Default: "/". |
+| `gcloud compute health-checks create http2` | `--response=RESPONSE` | FLAGS | When empty, status code of the response determines health. |
+| `gcloud compute health-checks create http2` | `--timeout=TIMEOUT` | FLAGS | If Google Compute Engine doesn't receive a healthy response from the instance by the time specified by the value of this flag, the health check request is considered a failure. Default: "5s". |
+| `gcloud compute health-checks create http2` | `--unhealthy-threshold=UNHEALTHY_THRESHOLD` | FLAGS | The number of consecutive health check failures before a healthy instance is marked as unhealthy. Default: 2. |
+| `gcloud compute health-checks create http2` | `--global` | FLAGS | If set, the HTTP2 health check is global. |
+| `gcloud compute health-checks create http2` | `--region=REGION` | FLAGS | Region of the HTTP2 health check to create. |
+| `gcloud compute health-checks create http2` | `--port=PORT` | FLAGS | The TCP port number that this health check monitors. Default: 80. |
+| `gcloud compute health-checks create http2` | `--port-name=PORT_NAME` | FLAGS | The port name that this health check monitors. |
+| `gcloud compute health-checks create http2` | `--use-serving-port` | FLAGS | If given, use the "serving port" for health checks |
+| `gcloud compute health-checks create https` | `NAME` | POSITIONAL ARGUMENTS | Name of the HTTPS health check to create. |
+| `gcloud compute health-checks create https` | `--check-interval=CHECK_INTERVAL` | FLAGS | How often to perform a health check for an instance. Default: "5s". |
+| `gcloud compute health-checks create https` | `--description=DESCRIPTION` | FLAGS | An optional string description for the HTTPS health check. |
+| `gcloud compute health-checks create https` | `--enable-logging` | FLAGS | Enable logging of health check probe results to Stackdriver. |
+| `gcloud compute health-checks create https` | `--healthy-threshold=HEALTHY_THRESHOLD` | FLAGS | The number of consecutive successful health checks before an unhealthy instance is marked as healthy. Default: 2. |
+| `gcloud compute health-checks create https` | `--host=HOST` | FLAGS | The value of the host header used for the health check. |
+| `gcloud compute health-checks create https` | `--proxy-header=PROXY_HEADER` | FLAGS | The type of proxy protocol header to be sent to the backend. Default: "NONE". |
+| `gcloud compute health-checks create https` | `--request-path=REQUEST_PATH` | FLAGS | The request path that this health check monitors. Default: "/". |
+| `gcloud compute health-checks create https` | `--response=RESPONSE` | FLAGS | When empty, status code of the response determines health. |
+| `gcloud compute health-checks create https` | `--source-regions=REGION,...,[...]` | FLAGS | Define the list of Google Cloud regions from which health checks are performed. |
+| `gcloud compute health-checks create https` | `--timeout=TIMEOUT` | FLAGS | If Google Compute Engine doesn't receive a healthy response from the instance by the time specified by the value of this flag, the health check request is considered a failure. Default: "5s". |
+| `gcloud compute health-checks create https` | `--unhealthy-threshold=UNHEALTHY_THRESHOLD` | FLAGS | The number of consecutive health check failures before a healthy instance is marked as unhealthy. Default: 2. |
+| `gcloud compute health-checks create https` | `--global` | FLAGS | If set, the HTTPS health check is global. |
+| `gcloud compute health-checks create https` | `--region=REGION` | FLAGS | Region of the HTTPS health check to create. |
+| `gcloud compute health-checks create https` | `--port=PORT` | FLAGS | The TCP port number that this health check monitors. Default: 80. |
+| `gcloud compute health-checks create https` | `--port-name=PORT_NAME` | FLAGS | The port name that this health check monitors. |
+| `gcloud compute health-checks create https` | `--use-serving-port` | FLAGS | If given, use the "serving port" for health checks |
+| `gcloud compute health-checks create ssl` | `NAME` | POSITIONAL ARGUMENTS | Name of the SSL health check to create. |
+| `gcloud compute health-checks create ssl` | `--check-interval=CHECK_INTERVAL` | FLAGS | How often to perform a health check for an instance. Default: "5s". |
+| `gcloud compute health-checks create ssl` | `--description=DESCRIPTION` | FLAGS | An optional string description for the SSL health check. |
+| `gcloud compute health-checks create ssl` | `--enable-logging` | FLAGS | Enable logging of health check probe results to Stackdriver. |
+| `gcloud compute health-checks create ssl` | `--healthy-threshold=HEALTHY_THRESHOLD` | FLAGS | The number of consecutive successful health checks before an unhealthy instance is marked as healthy. Default: 2. |
+| `gcloud compute health-checks create ssl` | `--proxy-header=PROXY_HEADER` | FLAGS | The type of proxy protocol header to be sent to the backend. Default: "NONE". |
+| `gcloud compute health-checks create ssl` | `--request=REQUEST` | FLAGS | An optional string of up to 1024 characters to send once the health check TCP connection has been established. |
+| `gcloud compute health-checks create ssl` | `--response=RESPONSE` | FLAGS | An optional string of up to 1024 characters that the health checker expects to receive from the instance. |
+| `gcloud compute health-checks create ssl` | `--timeout=TIMEOUT` | FLAGS | If Google Compute Engine doesn't receive a healthy response from the instance by the time specified by the value of this flag, the health check request is considered a failure. Default: "5s". |
+| `gcloud compute health-checks create ssl` | `--unhealthy-threshold=UNHEALTHY_THRESHOLD` | FLAGS | The number of consecutive health check failures before a healthy instance is marked as unhealthy. Default: 2. |
+| `gcloud compute health-checks create ssl` | `--global` | FLAGS | If set, the SSL health check is global. |
+| `gcloud compute health-checks create ssl` | `--region=REGION` | FLAGS | Region of the SSL health check to create. |
+| `gcloud compute health-checks create ssl` | `--port=PORT` | FLAGS | The TCP port number that this health check monitors. Default: 80. |
+| `gcloud compute health-checks create ssl` | `--port-name=PORT_NAME` | FLAGS | The port name that this health check monitors. |
+| `gcloud compute health-checks create ssl` | `--use-serving-port` | FLAGS | If given, use the "serving port" for health checks |
+| `gcloud compute health-checks create tcp` | `NAME` | POSITIONAL ARGUMENTS | Name of the TCP health check to create. |
+| `gcloud compute health-checks create tcp` | `--check-interval=CHECK_INTERVAL` | FLAGS | How often to perform a health check for an instance. Default: "5s". |
+| `gcloud compute health-checks create tcp` | `--description=DESCRIPTION` | FLAGS | An optional string description for the TCP health check. |
+| `gcloud compute health-checks create tcp` | `--enable-logging` | FLAGS | Enable logging of health check probe results to Stackdriver. |
+| `gcloud compute health-checks create tcp` | `--healthy-threshold=HEALTHY_THRESHOLD` | FLAGS | The number of consecutive successful health checks before an unhealthy instance is marked as healthy. Default: 2. |
+| `gcloud compute health-checks create tcp` | `--proxy-header=PROXY_HEADER` | FLAGS | The type of proxy protocol header to be sent to the backend. Default: "NONE". |
+| `gcloud compute health-checks create tcp` | `--request=REQUEST` | FLAGS | An optional string of up to 1024 characters to send once the health check TCP connection has been established. |
+| `gcloud compute health-checks create tcp` | `--response=RESPONSE` | FLAGS | An optional string of up to 1024 characters that the health checker expects to receive from the instance. |
+| `gcloud compute health-checks create tcp` | `--source-regions=REGION,...,[...]` | FLAGS | Define the list of Google Cloud regions from which health checks are performed. |
+| `gcloud compute health-checks create tcp` | `--timeout=TIMEOUT` | FLAGS | If Google Compute Engine doesn't receive a healthy response from the instance by the time specified by the value of this flag, the health check request is considered a failure. Default: "5s". |
+| `gcloud compute health-checks create tcp` | `--unhealthy-threshold=UNHEALTHY_THRESHOLD` | FLAGS | The number of consecutive health check failures before a healthy instance is marked as unhealthy. Default: 2. |
+| `gcloud compute health-checks create tcp` | `--global` | FLAGS | If set, the TCP health check is global. |
+| `gcloud compute health-checks create tcp` | `--region=REGION` | FLAGS | Region of the TCP health check to create. |
+| `gcloud compute health-checks create tcp` | `--port=PORT` | FLAGS | The TCP port number that this health check monitors. Default: 80. |
+| `gcloud compute health-checks create tcp` | `--port-name=PORT_NAME` | FLAGS | The port name that this health check monitors. |
+| `gcloud compute health-checks create tcp` | `--use-serving-port` | FLAGS | If given, use the "serving port" for health checks |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Adapted from the official docs: the help of `gcloud compute health-checks create grpc` / `gcloud compute health-checks create grpc-with-tls` / `gcloud compute health-checks create http` / `gcloud compute health-checks create https` / `gcloud compute health-checks create ssl` / `gcloud compute health-checks create tcp` have no EXAMPLES in any release track on this page; this page adds a minimal example after each help text, built from the SYNOPSIS: the required positional arguments and flags only, with placeholders (`*_ID` for resource arguments, the metavar for flags, and the first value for flags that take one of a list of values); optional arguments are left out. Before running `gcloud compute health-checks create grpc` / `gcloud compute health-checks create grpc-with-tls` / `gcloud compute health-checks create http` / `gcloud compute health-checks create https` / `gcloud compute health-checks create ssl` / `gcloud compute health-checks create tcp`, which change resources or send a request, check the target with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `http2` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`NAME_ID`), also in their descriptions.
 - Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS. The minimal examples after the help text of commands without EXAMPLES are not from `gcloud help` (see the Adapted from line above).
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/health-checks/create (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

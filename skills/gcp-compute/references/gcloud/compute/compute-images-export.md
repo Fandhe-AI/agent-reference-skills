@@ -215,8 +215,27 @@ SYNOPSIS
         [--timeout=TIMEOUT; default="2h"] [--zone=ZONE] [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud compute images export` | `--destination-uri=DESTINATION_URI` | REQUIRED FLAGS | The Cloud Storage URI destination for the exported virtual disk file. |
+| `gcloud compute images export` | `--image=IMAGE` | REQUIRED FLAGS | The name of the disk image to export. |
+| `gcloud compute images export` | `--image-family=IMAGE_FAMILY` | REQUIRED FLAGS | The family of the disk image to be exported. |
+| `gcloud compute images export` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud compute images export` | `--cloudbuild-service-account=CLOUDBUILD_SERVICE_ACCOUNT` | OPTIONAL FLAGS | Image import and export tools use Cloud Build to import and export images to and from your project. |
+| `gcloud compute images export` | `--compute-service-account=COMPUTE_SERVICE_ACCOUNT` | OPTIONAL FLAGS | A temporary virtual machine instance is created in your project during image export. |
+| `gcloud compute images export` | `--export-format=EXPORT_FORMAT` | OPTIONAL FLAGS | Specify the format to export to, such as vmdk, vhdx, vpc, or qcow2. |
+| `gcloud compute images export` | `--image-project=IMAGE_PROJECT` | OPTIONAL FLAGS | The Google Cloud project against which all image and image family references will be resolved. |
+| `gcloud compute images export` | `--log-location=LOG_LOCATION` | OPTIONAL FLAGS | Directory in Cloud Storage to hold build logs. |
+| `gcloud compute images export` | `--network=NETWORK` | OPTIONAL FLAGS | The name of the network in your project to use for the image export. |
+| `gcloud compute images export` | `--subnet=SUBNET` | OPTIONAL FLAGS | Name of the subnetwork in your project to use for the image export. |
+| `gcloud compute images export` | `--timeout=TIMEOUT` | OPTIONAL FLAGS | Maximum time an export can last before it fails as "TIMEOUT". Default: "2h". |
+| `gcloud compute images export` | `--zone=ZONE` | OPTIONAL FLAGS | The zone to use when exporting the image. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `export` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
 - Corrected from the official docs (the help text above is verbatim): the `--cloudbuild-service-account` description says "You must specify the --logs-location flag when you set a user-managed service account", but this command has no `--logs-location` flag; the flag in the SYNOPSIS and FLAGS is `--log-location`.
 - Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
