@@ -97,7 +97,7 @@ Base URL: `https://networksecurity.googleapis.com`. Methods are listed by `id`; 
 - Creates a new firewall endpoint in a given organization and location.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: [`FirewallEndpoint` (v1)](../../rest-schemas/networksecurity/networksecurity-1.md#firewallendpoint), [`FirewallEndpoint` (v1beta1)](../../rest-schemas/networksecurity/networksecurity-1.md#firewallendpoint-v1beta1); Response: `Operation`
-- Request body fields that not every version has (Discovery documents): `explicitPrivateServiceConnectAttachment` (v1beta1 only). Send only the fields of the version you call.
+- Output-only response field that not every version has (Discovery documents): `explicitPrivateServiceConnectAttachment` (v1beta1 only; defined as `Output only` in the v1beta1 schema, so do not send it in a request body).
 
 ### `networksecurity.organizations.locations.firewallEndpoints.delete`
 
@@ -130,7 +130,7 @@ Base URL: `https://networksecurity.googleapis.com`. Methods are listed by `id`; 
 - Updates a single organization endpoint.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: [`FirewallEndpoint` (v1)](../../rest-schemas/networksecurity/networksecurity-1.md#firewallendpoint), [`FirewallEndpoint` (v1beta1)](../../rest-schemas/networksecurity/networksecurity-1.md#firewallendpoint-v1beta1); Response: `Operation`
-- Request body fields that not every version has (Discovery documents): `explicitPrivateServiceConnectAttachment` (v1beta1 only). Send only the fields of the version you call.
+- Output-only response field that not every version has (Discovery documents): `explicitPrivateServiceConnectAttachment` (v1beta1 only; defined as `Output only` in the v1beta1 schema, so do not send it in a request body).
 
 ### `networksecurity.organizations.locations.firewallEndpoints.wildfireVerdictChangeRequests.create`
 
@@ -169,7 +169,7 @@ Base URL: `https://networksecurity.googleapis.com`. Methods are listed by `id`; 
 - Versions: v1, v1beta1
 - `GET https://networksecurity.googleapis.com/v1/{+name}/locations`
 - Lists information about the supported locations for this service. This method lists locations based on the resource scope provided in the ListLocationsRequest.name field: \* \*\*Global locations\*\*: If `name` is empty, the method lists the public locations available to all projects. \* \*\*Project-specific locations\*\*: If `name` follows the format `projects/{project}`, the method lists locations visible to that specific project. This includes public, private, or other project-specific locations enabled for the project. For gRPC and client library implementations, the resource name is passed as the `name` field. For direct service calls, the resource name is incorporated into the request path based on the specific service implementation and version.
-- In the REST route above, `name` is a required path variable: set it to the project (`projects/{project}`, path pattern `^organizations/[^/]+$`). The Discovery document defines no URL for the empty-`name` case in the description above.
+- In the REST route above, `name` is a required path variable: set it to the organization (`organizations/{organization}`, path pattern `^organizations/[^/]+$`). The Discovery document defines no URL for the empty-`name` case in the description above.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `ListLocationsResponse`
 
@@ -700,7 +700,7 @@ Base URL: `https://networksecurity.googleapis.com`. Methods are listed by `id`; 
 - Creates a new firewall endpoint in a given project and location.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: [`FirewallEndpoint` (v1)](../../rest-schemas/networksecurity/networksecurity-1.md#firewallendpoint), [`FirewallEndpoint` (v1beta1)](../../rest-schemas/networksecurity/networksecurity-1.md#firewallendpoint-v1beta1); Response: `Operation`
-- Request body fields that not every version has (Discovery documents): `explicitPrivateServiceConnectAttachment` (v1beta1 only). Send only the fields of the version you call.
+- Output-only response field that not every version has (Discovery documents): `explicitPrivateServiceConnectAttachment` (v1beta1 only; defined as `Output only` in the v1beta1 schema, so do not send it in a request body).
 
 ### `networksecurity.projects.locations.firewallEndpoints.delete`
 
@@ -733,7 +733,7 @@ Base URL: `https://networksecurity.googleapis.com`. Methods are listed by `id`; 
 - Updates a single project endpoint.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: [`FirewallEndpoint` (v1)](../../rest-schemas/networksecurity/networksecurity-1.md#firewallendpoint), [`FirewallEndpoint` (v1beta1)](../../rest-schemas/networksecurity/networksecurity-1.md#firewallendpoint-v1beta1); Response: `Operation`
-- Request body fields that not every version has (Discovery documents): `explicitPrivateServiceConnectAttachment` (v1beta1 only). Send only the fields of the version you call.
+- Output-only response field that not every version has (Discovery documents): `explicitPrivateServiceConnectAttachment` (v1beta1 only; defined as `Output only` in the v1beta1 schema, so do not send it in a request body).
 
 ### `networksecurity.projects.locations.firewallEndpoints.wildfireVerdictChangeRequests.create`
 
@@ -803,7 +803,7 @@ Base URL: `https://networksecurity.googleapis.com`. Methods are listed by `id`; 
 
 - Versions: v1, v1beta1
 - `POST https://networksecurity.googleapis.com/v1/{+parent}/rules`
-- Creates a new GatewaySecurityPolicy in the parent `projects/{projectsId}/locations/{locationsId}/gatewaySecurityPolicies/{gatewaySecurityPoliciesId}`. (Corrected from the Discovery document; the original description is quoted in Notes.)
+- Creates a new GatewaySecurityPolicyRule in the parent `projects/{projectsId}/locations/{locationsId}/gatewaySecurityPolicies/{gatewaySecurityPoliciesId}`. (Corrected from the Discovery document; the original description is quoted in Notes.)
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: `GatewaySecurityPolicyRule`; Response: `Operation`
 
@@ -991,6 +991,14 @@ Base URL: `https://networksecurity.googleapis.com`. Methods are listed by `id`; 
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `InterceptEndpointGroup`
 
+### `networksecurity.projects.locations.interceptEndpointGroups.list`
+
+- Versions: v1, v1beta1
+- `GET https://networksecurity.googleapis.com/v1/{+parent}/interceptEndpointGroups`
+- Lists endpoint groups in a given project and location. See https://google.aip.dev/132.
+- Scopes: `https://www.googleapis.com/auth/cloud-platform`
+- Request: —; Response: `ListInterceptEndpointGroupsResponse`
+
 ### Example request
 
 Generated from the Discovery entry of `networksecurity.organizations.locations.addressGroups.get` (not in the official docs); replace the upper-case placeholders (path variables from the method's `flatPath`; URL-encode query values) and `ACCESS_TOKEN`. `ACCESS_TOKEN` is an OAuth 2.0 access token for a principal allowed to call the method; the Google Cloud client libraries (the gcp-client-libraries skill) obtain and send it:
@@ -1027,14 +1035,14 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. A name of the AddressGroup to delete. Must be. Format for this method (from its `flatPath`): `organizations/{organizationsId}/locations/{locationsId}/addressGroups/{addressGroupsId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
+| `name` | path | string | yes | Required. A name of the AddressGroup to delete. Format for this method (from its `flatPath`): `organizations/{organizationsId}/locations/{locationsId}/addressGroups/{addressGroupsId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
 | `requestId` | query | string | no | Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). |
 
 ### `networksecurity.organizations.locations.addressGroups.get` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. A name of the AddressGroup to get. Must be. Format for this method (from its `flatPath`): `organizations/{organizationsId}/locations/{locationsId}/addressGroups/{addressGroupsId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
+| `name` | path | string | yes | Required. A name of the AddressGroup to get. Format for this method (from its `flatPath`): `organizations/{organizationsId}/locations/{locationsId}/addressGroups/{addressGroupsId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
 
 ### `networksecurity.organizations.locations.addressGroups.list` parameters
 
@@ -1057,7 +1065,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. Name of the AddressGroup resource. It matches pattern. Format for this method (from its `flatPath`): `organizations/{organizationsId}/locations/{locationsId}/addressGroups/{addressGroupsId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
+| `name` | path | string | yes | Required. Name of the AddressGroup resource. Format for this method (from its `flatPath`): `organizations/{organizationsId}/locations/{locationsId}/addressGroups/{addressGroupsId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
 | `requestId` | query | string | no | Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). |
 | `updateMask` | query | string (google-fieldmask) | no | Optional. Field mask is used to specify the fields to be overwritten in the AddressGroup resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields will be overwritten. |
 
@@ -1702,7 +1710,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `parent` | path | string | yes | Required. The parent where this rule will be created./gatewaySecurityPolicies/\*. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/gatewaySecurityPolicies/{gatewaySecurityPoliciesId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
+| `parent` | path | string | yes | Required. The parent where this rule will be created. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/gatewaySecurityPolicies/{gatewaySecurityPoliciesId}`. (Shortened from the Discovery description, whose resource-name format writes `location` instead of `locations`; this page shows the format from the method's `flatPath`.) |
 | `gatewaySecurityPolicyRuleId` | query | string | no | The ID to use for the rule, which will become the final component of the rule's resource name. This value should be 4-63 characters, and valid characters are /a-z-/. |
 
 ### `networksecurity.projects.locations.gatewaySecurityPolicies.rules.delete` parameters
@@ -1715,7 +1723,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The name of the GatewaySecurityPolicyRule to retrieve./gatewaySecurityPolicies/\*/rules/\*. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/gatewaySecurityPolicies/{gatewaySecurityPoliciesId}/rules/{rulesId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
+| `name` | path | string | yes | Required. The name of the GatewaySecurityPolicyRule to retrieve. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/gatewaySecurityPolicies/{gatewaySecurityPoliciesId}/rules/{rulesId}`. (Shortened from the Discovery description, whose resource-name format writes `location` instead of `locations`; this page shows the format from the method's `flatPath`.) |
 
 ### `networksecurity.projects.locations.gatewaySecurityPolicies.rules.list` parameters
 
@@ -1775,7 +1783,7 @@ Authorization: Bearer ACCESS_TOKEN
 |---|---|---|---|---|
 | `name` | path | string | yes | Immutable. Identifier. The resource name of this deployment group, for example: `projects/123456789/locations/global/interceptDeploymentGroups/my-dg`. See https://google.aip.dev/122 for more details. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/interceptDeploymentGroups/{interceptDeploymentGroupsId}`. |
 | `requestId` | query | string | no | Optional. A unique identifier for this request. Must be a UUID4. This request is only idempotent if a `request_id` is provided. See https://google.aip.dev/155 for more details. |
-| `updateMask` | query | string (google-fieldmask) | no | Optional. The list of fields to update. Fields are specified relative to the deployment group (e.g. `description`; \*not\* `intercept_deployment_group.description`). See https://google.aip.dev/161 for more details. In the REST URL, send each path in lowerCamelCase: `interceptDeploymentGroup.description` (see Notes). |
+| `updateMask` | query | string (google-fieldmask) | no | Optional. The list of fields to update. Fields are specified relative to the deployment group (e.g. `description`; \*not\* `intercept_deployment_group.description`). See https://google.aip.dev/161 for more details. In the REST URL, send each path in lowerCamelCase (see Notes). |
 
 ### `networksecurity.projects.locations.interceptDeployments.create` parameters
 
@@ -1814,7 +1822,7 @@ Authorization: Bearer ACCESS_TOKEN
 |---|---|---|---|---|
 | `name` | path | string | yes | Immutable. Identifier. The resource name of this deployment, for example: `projects/123456789/locations/us-central1-a/interceptDeployments/my-dep`. See https://google.aip.dev/122 for more details. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/interceptDeployments/{interceptDeploymentsId}`. |
 | `requestId` | query | string | no | Optional. A unique identifier for this request. Must be a UUID4. This request is only idempotent if a `request_id` is provided. See https://google.aip.dev/155 for more details. |
-| `updateMask` | query | string (google-fieldmask) | no | Optional. The list of fields to update. Fields are specified relative to the deployment (e.g. `description`; \*not\* `intercept_deployment.description`). See https://google.aip.dev/161 for more details. In the REST URL, send each path in lowerCamelCase: `interceptDeployment.description` (see Notes). |
+| `updateMask` | query | string (google-fieldmask) | no | Optional. The list of fields to update. Fields are specified relative to the deployment (e.g. `description`; \*not\* `intercept_deployment.description`). See https://google.aip.dev/161 for more details. In the REST URL, send each path in lowerCamelCase (see Notes). |
 
 ### `networksecurity.projects.locations.interceptEndpointGroupAssociations.create` parameters
 
@@ -1853,7 +1861,7 @@ Authorization: Bearer ACCESS_TOKEN
 |---|---|---|---|---|
 | `name` | path | string | yes | Immutable. Identifier. The resource name of this endpoint group association, for example: `projects/123456789/locations/global/interceptEndpointGroupAssociations/my-eg-association`. See https://google.aip.dev/122 for more details. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/interceptEndpointGroupAssociations/{interceptEndpointGroupAssociationsId}`. |
 | `requestId` | query | string | no | Optional. A unique identifier for this request. Must be a UUID4. This request is only idempotent if a `request_id` is provided. See https://google.aip.dev/155 for more details. |
-| `updateMask` | query | string (google-fieldmask) | no | Optional. The list of fields to update. Fields are specified relative to the association (e.g. `description`; \*not\* `intercept_endpoint_group_association.description`). See https://google.aip.dev/161 for more details. In the REST URL, send each path in lowerCamelCase: `interceptEndpointGroupAssociation.description` (see Notes). |
+| `updateMask` | query | string (google-fieldmask) | no | Optional. The list of fields to update. Fields are specified relative to the association (e.g. `description`; \*not\* `intercept_endpoint_group_association.description`). See https://google.aip.dev/161 for more details. In the REST URL, send each path in lowerCamelCase (see Notes). |
 
 ### `networksecurity.projects.locations.interceptEndpointGroups.create` parameters
 
@@ -1876,6 +1884,16 @@ Authorization: Bearer ACCESS_TOKEN
 |---|---|---|---|---|
 | `name` | path | string | yes | Required. The name of the endpoint group to retrieve. Format: projects/{project}/locations/{location}/interceptEndpointGroups/{intercept_endpoint_group} Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/interceptEndpointGroups/{interceptEndpointGroupsId}`. |
 
+### `networksecurity.projects.locations.interceptEndpointGroups.list` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `parent` | path | string | yes | Required. The parent, which owns this collection of endpoint groups. Example: `projects/123456789/locations/global`. See https://google.aip.dev/132 for more details. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}`. |
+| `filter` | query | string | no | Optional. Filter expression. See https://google.aip.dev/160#filtering for more details. |
+| `orderBy` | query | string | no | Optional. Sort expression. See https://google.aip.dev/132#ordering for more details. |
+| `pageSize` | query | integer (int32) | no | Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. See https://google.aip.dev/158 for more details. |
+| `pageToken` | query | string | no | Optional. A page token, received from a previous `ListInterceptEndpointGroups` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListInterceptEndpointGroups` must match the call that provided the page token. See https://google.aip.dev/158 for more details. |
+
 ## Notes
 
 - Generated from the Discovery document(s) v1, v1beta1 of `networksecurity` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/networksecurity.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261104) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/networksecurity.v1.json, v1beta1 (revision 20261104) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/networksecurity.v1beta1.json). Resources on this page: organizations, projects.
@@ -1883,7 +1901,7 @@ Authorization: Bearer ACCESS_TOKEN
 - Message schemas (the request and response types named above) are listed under `references/rest-schemas/networksecurity/`; they are the `schemas` section of the pinned Discovery documents linked on the `Generated from` line.
 - Corrected from the Discovery document: the description of `networksecurity.projects.locations.firewallEndpoints.wildfireVerdictChangeRequests.create` is "Creates an Advanced malware sandbox verdict change request in a given firewall endpoint in a project and location.", but the path pattern of `parent` is `^projects/[^/]+/locations/[^/]+/firewallEndpoints/[^/]+$`, so a call covers only that parent; the summary of this method on this page names that parent.
 - Corrected from the Discovery document: the description of `networksecurity.projects.locations.firewallEndpoints.wildfireVerdictChangeRequests.list` is "Lists the Advanced malware sandbox verdict change requests in a given firewall endpoint in a project and location.", but the path pattern of `parent` is `^projects/[^/]+/locations/[^/]+/firewallEndpoints/[^/]+$`, so a call covers only that parent; the summary of this method on this page names that parent.
-- Corrected from the Discovery document: the description of `networksecurity.projects.locations.gatewaySecurityPolicies.rules.create` is "Creates a new GatewaySecurityPolicy in a given project and location.", but the path pattern of `parent` is `^projects/[^/]+/locations/[^/]+/gatewaySecurityPolicies/[^/]+$`, so a call covers only that parent; the summary of this method on this page names that parent.
+- Corrected from the Discovery document: the description of `networksecurity.projects.locations.gatewaySecurityPolicies.rules.create` is "Creates a new GatewaySecurityPolicy in a given project and location.", but the path pattern of `parent` is `^projects/[^/]+/locations/[^/]+/gatewaySecurityPolicies/[^/]+$`, so a call covers only that parent; the summary of this method on this page names that parent and the resource it creates (`GatewaySecurityPolicyRule`, the request type; the original text says GatewaySecurityPolicy).
 - Corrected from the Discovery document: the description of `networksecurity.projects.locations.gatewaySecurityPolicies.rules.list` is "Lists GatewaySecurityPolicyRules in a given project and location.", but the path pattern of `parent` is `^projects/[^/]+/locations/[^/]+/gatewaySecurityPolicies/[^/]+$`, so a call covers only that parent; the summary of this method on this page names that parent.
 - Corrected from the Discovery document: the description of `parent` in `networksecurity.organizations.locations.addressGroups.create` gives the resource name format `projects/*/locations/{location}`, but the path pattern of `parent` is `^organizations/[^/]+/locations/[^/]+$`; a value must match the pattern to reach the route.
 - Corrected from the Discovery document: the description of `name` in `networksecurity.organizations.locations.addressGroups.delete` gives the resource name format `projects/*/locations/{location}/addressGroups/*`, but the path pattern of `name` is `^organizations/[^/]+/locations/[^/]+/addressGroups/[^/]+$`; a value must match the pattern to reach the route.
