@@ -40,6 +40,8 @@ for p in pathlib.Path(os.environ["REPO_ROOT"], "_/tools/gcp").rglob("*"):
 PY
 ```
 
+このアーカイブは分割 PR #2428〜#2435（1/10〜8/10）、#2436（9/10、`add_runnable.py`）・#2437（10/10、`gen_sqlref.py`）と、README の追記 1 本で投入した。9/10・10/10 は下記「秘密情報ゲートの名前付きの例外」のとおり利用者の判断で収録した。
+
 その後、下記「除外したもの」の再取得・再生成を行う。
 
 ## パスのプレースホルダー
@@ -114,21 +116,48 @@ PY
 | `durable/*/*-scopes/`・`*-tools` 内の選定表（`sm-*.tsv`・`union*.tsv`・`navtree.tsv` など）・`durable/sap/` のプラン・ログ・差分 | 公開済みの手書きガイドを選んだときの作業データと実行記録 | 公開済みのため不要。選び直すときは各 `*-tools` のスクリプトを再実行する |
 | `durable/*/machine-checks/`・`durable/regen/` の計測（`measure-*.json`・`regress-*.tsv`・`pack-*.md`）・`durable/prevhelp-agent-platform.cmds.txt` | 検査結果・計測・実行記録 | 各スクリプトを再実行する |
 | `durable/apimig/apimig-tools/catdef.py` | 保管の条件の文字列検査（作業者のアカウント名の文字列）が、カテゴリ定義の中のページ名（Service Infrastructure の テナンシーユニット の管理ページ。英単語の一部が一致する）に当たる（誤検出）ため収録しない | apimig の手書きページのカテゴリ定義で、再生成には不要。公開済みの `gcp-api-management` などのカテゴリ構成が同じ内容を表す |
+| `durable/agent-platform-ml/agent-platform-ml-tools/regen.sh`・`durable/data-pipelines/data-pipelines-tools/regen.sh` | `agent-platform` 用の写しのまま残っていた破壊的なスクリプト（引数の scratch 配下の `agent-platform`・`agent-search`・`gemini-enterprise-cx` の `*-twin`・`*-twin-dropped`・`*-scopes` を `rm -rf` し、そのファミリーの再生成にはならない）。#2429・#2432 のレビューを受けて利用者の判断で保管から外した（ローカルの `_/tools/gcp/` には残っている） | 不要。各ファミリーの `emit.py` を直接実行する |
+| `durable/bin/tf_apply.sh`・`tf_init.sh`・`tf_plan.sh` | `gcp-iac` のページの確認に使った Cloud Build の Terraform の公式例の写し。`cd` の失敗を確かめずに `terraform apply -auto-approve` を実行するため保管しない（#2432 のレビュー） | 再生成には不要。必要なら `gcp-iac` の該当ページの例を使う |
 | `agent-ids.md`（`durable/leftovers/`・`durable/sap/`） | 作業セッションのサブエージェント ID | 不要 |
 | `bak-leftover/`・`durable/bak1265/`・`durable/architecture/_superseded-1/`・`durable/*/hand-snap*/`・`durable/apimig/apimig-tools-checkpoint1/`・`durable/apimig/snap-precheck/`・`__pycache__/`・`*.bak*`・`*.cover` | 作業中の退避・キャッシュ・カバレッジ | 不要 |
 
+## 秘密情報ゲートの名前付きの例外
+
+`add_runnable.py`（#2436）と `gen_sqlref.py`（#2437）は、`_/tools/aws/tools/secret_gate.py` が訂正表・構文の中の例示値を鍵名・鍵の形の規則に当てる（誤検出）。保管の条件（ヒット 0 件）の例外として、利用者の判断で次の行だけを許容して収録した。コードは変えていない。
+
+| 行 | 規則 | 内容 |
+| --- | --- | --- |
+| `add_runnable.py:2822` | key | docstring の語 `apikey:`（値ではない） |
+| `add_runnable.py:4943`・`4944` | secret40 | KMS 鍵のリソース名のプレースホルダー（コメントと定数 `_KMS_PH`） |
+| `add_runnable.py:5842`・`5853` | key | Hugging Face のアクセストークンのフラグに `{hf_token}` を埋め込む f 文字列のテンプレート（置き換え前の書式で、値ではない） |
+| `add_runnable.py:6229`・`6241`〜`6248` | key | gcloud の help の例示値（`fakepassword`・`fakesecuritytoken`・`fakesecret`）を `--*-prompt-for-*` に置き換える訂正表 |
+| `gen_sqlref.py:462`・`463` | key | BigQuery ML の `CREATE MODEL` の構文にある `HUGGING_FACE_TOKEN` オプションと型の書式 `string_value`（値ではない） |
+
+ほかに、作業者のアカウント名の文字列検査が `add_runnable.py:891` のページ名（`sole-` で始まる単一テナントノードのページ）の英単語の一部に当たる（誤検出）。
+
 ## 既知の制約
 
-- `add_runnable.py`（約 700 KB）と `gen_sqlref.py`（約 660 KB）は、秘密情報ゲートが訂正表の中の例示値（gcloud の help にあるパスワードのフラグの例示値、KMS 鍵のリソース名のプレースホルダー、BigQuery ML の構文にあるトークンのオプションなど）を鍵名・鍵の形の規則に当てる（誤検出）。`add_runnable.py` は、ほかに作業者のアカウント名の文字列検査も単一テナントノード（sole-tenant）のページ名の英単語の一部に当たる。保管の条件（ヒット 0 件）を満たさないため、利用者の判断が出るまで収録を保留している。収録するまでは、gcloud ページの実行可能な例の追記（`add_runnable.py`）と `gcp-bigquery` の SQL リファレンスの機械変換（`gen_sqlref.py`）は再生成できない。`add_runnable.py` を読み込む `add_options_table.py`・`add_preview_examples.py`・`rerun_runnable.py` と、`durable/` の一部のスクリプト（`durable/regen/bin/post_all.sh`・各波の `regen_*.sh` など）も動かない。`gen_machine.py` は単独で動くが、出力は公開済みのページ（実行可能な例・`## Options / Props` の表を足した後のもの）と一致しない
 - `durable/` は、各波のツールディレクトリのコード（`.py` / `.sh`）と少数のメモ（`carryover.md`・`leftovers/` の指示書と報告・`sap/decisions.md`・`sap/brief-sap-*.md`）だけを収録した。ツールが読む作業データ（選定表・スコープ・twin）は収録していないため、ファミリー別のスクリプトの多くはそのままでは動かない。生成器（ルートの `gen_machine.py` ほか）と検査は動く
 - `durable/bin-scratch/` と `durable/bin-2026-12-01/` は `durable/bin/` の古い版・日付付きの写しを含む（同名で内容が違うものがある）。新しいものは `durable/bin/` を使い、秘密情報ゲートは `durable/carryover.md` のとおり `durable/bin-2026-12-01/secret_gate.py` を使う
 - `durable/regen/bin/gen_all.sh` は help のキャッシュ（`<SCRATCH>/gcp-left/regen/help`）を前提にする。保管していないため、再生成の流れの手順 1 で作り直してから渡す
 - `CLAUDE.md` の `gcp-*` の項にある「収録済みの他の `gcp-*` スキルには未反映で、次回再生成で反映する」規則は、保管した生成器には入っているが `skills/` の既存ページには未反映（`durable/carryover.md`・`durable/leftovers/report-regen.md` に後退 30 件の記録）
+- `durable/tools/bigquery-tools/regen.sh` は `set -e` の下で削除対象のディレクトリが無いと emit の前に終了する
+- `bin/curl` のホスト抽出の正規表現は `?`・`#`・空白を区切りにせず、`$(printf ... | sort -u)` を未クォートで展開し、`dig` の引数の前に `--` が無い
+- `plan_all.py`・`durable/*/prepr-tools/plan_all_b.py` は引数を未クォートで `os.popen` の文字列へ展開し（`plan_all.py` は `2>/dev/null` で `pr_plan.py` の失敗も捨てる）、`sim_chain_apml.sh`・`sim_chain_clone2.sh`・`durable/bin-scratch/mkchain.sh` はパスを `python3 -c` の文字列リテラルへ直接展開する。`pr_status.py` は PR 番号を検証せず GraphQL の文字列へ補間し、`gh api` の失敗を確かめない。`durable/tools/bigquery-tools/peek.sh` は `head -${2:-4}` を未クォートで展開する
+- `make_pr.py` の `PRBODY` 未設定時の既定値はプレースホルダーを含む（`<SCRATCH>/prbody.md`）。復元手順で置き換えるまで開けない。シェルスクリプトのプレースホルダー（`SS=<SCRATCH>` など）はリダイレクトと解釈されるため、`set -e` の無いスクリプトは置き換え前に実行すると空の変数のまま後続を実行しうる
+- `durable/bin/resolve_split.sh` は GraphQL のスレッド取得・解決の失敗で非ゼロを返さず、`reviewThreads(first:100)` の続きを取らない。呼び出し元の `durable/bin/mkchain.sh` と `durable/sap/bin/sap_chain.sh` は出力に `OPEN` が無ければマージへ進む。`sap_chain.sh` は `secret-reviewed.txt` が読めなくても `grep` の失敗を `wc` が 0 にして PR 作成へ進む。再利用するときはスレッドの全件確認を別に行う
+- `durable/bin-2026-12-01/mkfinal-am.sh`・`durable/bin-scratch/mkfinal.sh`・`pushreflect.sh`・`repushreflect.sh` は `git push ... | grep -v '^remote:' || true` で `git push` の失敗も握りつぶす。`durable/bin-2026-12-01/threads.sh`・`durable/bin-scratch/threads.sh` は GraphQL のカーソルを未クォートのコマンド置換で展開する
+- `durable/bin-2026-12-01/secret_gate.py`（GCP 版）のプレースホルダー判定 `[A-Z][A-Z0-9_]{3,}` は、大文字英数字だけの資格情報も素通りさせうる（AWS 版の `_/tools/aws/tools/secret_gate.py` は鍵の形 `akid` / `secret40` に一致する値を例外にしている）
+- `durable/bin/quote_vars.py` は代入接頭辞の正規表現が `+=` を認識せず、`NAMES+=${NAME}` を語全体で引用してコマンド呼び出しに変える。`durable/data-pipelines/data-pipelines-tools/eff.py` は 3 列の TSV の末尾改行をパスに残し、`heads.sh`・`peek.sh` は twin をツール自身の配下で探す（`common.py` の `SRCS` は `data-pipelines-pool`）
+- `gen_machine.py` の docstring にある `--tag` は実装されていない。`HELP` 環境変数を最上位で必須にするため、`--only rest` / `--only iam` でも未設定だと `KeyError` で止まる。分割ページの `Release tracks on this page:` はパートではなくグループ全体のトラックから算出する。保管時の Codex のレビュー（#2435）は差分の切り詰めで完了していない
+- `gen_sqlref.py` はコードフェンスの開始文字の種類・長さを照合しないため、ネストしたフェンスで境界が崩れうる。モジュールの最上位で `sys.argv` の解析とファイルの読み込みを行うため、import すると副作用がある。保管時の Codex のレビュー（#2436・#2437）は差分の切り詰めで完了していない
+- `add_runnable.py` の訂正表には gcloud の help の IAM の例にあるアドレス（`test-user@` で始まる gmail.com のアドレス）がそのまま残る。help の例示値で、公開済みの `gcp-agent-platform` のページの Notes にも同じものがある
+- `durable/sap/brief-*.md`・`durable/leftovers/brief-*.md` は当時のサブエージェントへの指示書の写しで、当時の運用（報告が約 12,000 文字を超えたら重大な指摘だけを残す等）を含む。このリポジトリのどの仕組みからも読み込まれない。再利用する前に現行の規則に合わせて書き直す
 
 ## ファイル一覧
 
-- ルートの生成器: `gen_machine.py`、`gen_index.py`、`gen_oneofs.py`、`product_map.py`、`group_map.py`（`gen_sqlref.py` は収録を保留中。「既知の制約」参照）
-- ルートの後処理: `rerun_runnable.py`、`add_options_table.py`、`add_preview_examples.py`、`gcloud_readme_counts.py`（`add_runnable.py` は収録を保留中）
+- ルートの生成器: `gen_machine.py`、`gen_index.py`、`gen_oneofs.py`、`product_map.py`、`group_map.py`、`gen_sqlref.py`（名前付きの例外）
+- ルートの後処理: `add_runnable.py`（名前付きの例外）、`rerun_runnable.py`、`add_options_table.py`、`add_preview_examples.py`、`gcloud_readme_counts.py`
 - ルートの検査: `check_gcp_skills.py`、`check_gcp_coverage.py`
 - ルートの取得: `fetch_guides.sh`、`clean_twin.py`、`bin/curl`
 - ルートの分割 PR: `pr_plan.py`、`plan_all.py`、`partial_skill.py`、`partial_readme.py`、`make_pr.py`、`pr_status.py`
