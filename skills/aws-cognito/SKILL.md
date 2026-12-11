@@ -1,7 +1,7 @@
 ---
 name: aws-cognito
 description: >
-  AWS (Amazon Web Services) の Amazon Cognito user pools (cognito-identity-provider: AdminInitiateAuth・AdminCreateUser・ConfirmSignUp・CreateUserPool・GetGroup・SignUp)・identity pools / Federated Identities (cognito-identity: GetId・GetCredentialsForIdentity)・cognito-sync の型 (UserPoolType・UserPoolClientType・UserType・AuthenticationResultType・ChallengeNameType・AuthFlowType・NotAuthorizedException)・IAM アクション
+  AWS (Amazon Web Services) の Amazon Cognito の operation・データ型・エラー型・IAM アクション。cognito-identity-provider (user pools: AdminInitiateAuth・AdminCreateUser・ConfirmSignUp・CreateUserPool・SignUp、型 UserPoolType・UserPoolClientType・UserType・AuthenticationResultType・ChallengeNameType・NotAuthorizedException)・cognito-identity (identity pools: GetId・GetCredentialsForIdentity、cognito-identity: IAM)・cognito-sync
 user-invocable: false
 ---
 
@@ -15,7 +15,7 @@ AWS (Amazon Web Services) の Amazon Cognito 系スキル。**現時点で収録
 - 収録済み: IAM アクションのうち `cognito-identity:`（`references/iam-actions/cognito-identity.md`）
 - 未収録（今後追加）: `cognito-idp` / `cognito-sync` の IAM アクションページ、Amazon Cognito Developer Guide の手書きガイド
 
-参照本文は英語（Smithy モデルからの生成物）。
+参照本文は英語（Smithy モデル・Service Authorization Reference からの生成物）。
 
 ## ディレクトリ構成
 
