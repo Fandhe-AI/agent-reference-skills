@@ -107,36 +107,6 @@ accent-height, accumulate, additivive, alignment-baseline, ascent, attributename
 svg, a, altglyph, altglyphdef, altglyphitem, animatecolor, animatemotion, animatetransform, audio, canvas, circle, clippath, defs, desc, ellipse, filter, font, g, glyph, glyphref, hkern, image, line, lineargradient, marker, mask, metadata, mpath, path, pattern, polygon, polyline, radialgradient, rect, stop, style, switch, symbol, text, textpath, title, tref, tspan, video, view, vkern, feBlend, feColorMatrix, feComponentTransfer, feComposite, feConvolveMatrix, feDiffuseLighting, feDisplacementMap, feDistantLight, feFlood, feFuncA, feFuncB, feFuncG, feFuncR, feGaussianBlur, feMerge, feMergeNode, feMorphology, feOffset, fePointLight, feSpecularLighting, feSpotLight, feTile, feTurbulence
 ```
 
-#### Tools for managed login branding operations
-
-Amazon Cognito manages a file in the [JSON-Schema format](https://json-schema.org/docs) for the managed-login branding settings object. The following is how to programmatically update your branding style.
-
-**To update branding in the user pools API**
-
-1. In the Amazon Cognito console, create a default managed login branding style from the **Managed login** menu of your user pool. Assign it to an app client.
-
-1. Record the ID of the app client that you created the style for, for example `1example23456789`.
-
-1. Retrieve the settings for the branding style with a [DescribeManagedLoginBrandingByClient](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_DescribeManagedLoginBrandingByClient.html) API request with `ReturnMergedResources` set to `true`. The following is an example request body.
-
-   ```json
-   {
-      "ClientId": "1example23456789",
-      "ReturnMergedResources": true,
-      "UserPoolId": "us-east-1_EXAMPLE"
-   }
-   ```
-
-1. Modify the output of `DescribeManagedLoginBrandingByClient` with your customizations.
-
-   1. The response body is wrapped in a `ManagedLoginBranding` element that isn't part of the syntax for create and update operations. Remove this top level of the JSON object, and keep only the fields that the target operation accepts: remove `CreationDate` and `LastModifiedDate`; for `CreateManagedLoginBranding` also remove `ManagedLoginBrandingId` and add the required `ClientId` of the target app client; for `UpdateManagedLoginBranding` set `UserPoolId` and `ManagedLoginBrandingId` of the style to update. If the response contains `UseCognitoProvidedValues: true` (a style with default settings), remove it or set it to `false` before you send `Settings` or `Assets`; `true` is only for creating a style with default settings without other options.
-
-   1. To replace images, replace the `Bytes` value with the Base64-encoded binary data of each image file.
-
-   1. To update settings, modify the output of the `Settings` object and include it in your next request. Amazon Cognito ignores any values in your `Settings` object that aren't in the schema that you receive in your API response.
-
-1. Use the updated response body in a [CreateManagedLoginBranding](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_CreateManagedLoginBranding.html) or [UpdateManagedLoginBranding](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_UpdateManagedLoginBranding.html) request. If this request exceeds 2 MB in size, separate it out into multiple requests. These operations work in a `PATCH` model where original settings remain unchanged unless you specify otherwise.
-
 ## Options / Props
 
 | Term | Description |
@@ -198,8 +168,8 @@ Amazon Cognito manages a file in the [JSON-Schema format](https://json-schema.or
 - Mechanical change: heading levels are shifted under the template sections; definition lists are written as a table under Options / Props (the term in the first column, its definition in the second); tabbed sections are written as sub-sections or italic labels named after the tabs; callouts are written as GitHub alerts; links to in-page anchors that have no heading in this skill page are written as absolute links to the source page; the wording is unchanged.
 - Omitted: the figures (images) of the source page are not reproduced; the sentences that refer to them are kept.
 - Distinction: this page describes Amazon Cognito user pools as an AWS service. For a TypeScript authentication library see the `better-auth` skill, for Supabase Auth the `supabase` skill, and for Google Cloud Identity Platform the `gcp-security` skill.
-- Corrected from the official docs: the source says to remove only the top-level `ManagedLoginBranding` element before reusing the response. The response also contains `CreationDate` and `LastModifiedDate`, which the request syntax of `CreateManagedLoginBranding` and `UpdateManagedLoginBranding` doesn't include, and `CreateManagedLoginBranding` requires `ClientId` and takes no `ManagedLoginBrandingId`. The API reference also says `UseCognitoProvidedValues: true` is for creating a style with default settings and no values for any other option, so a returned `true` must be removed or set to `false` when `Settings` or `Assets` are sent (https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_CreateManagedLoginBranding.html, https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_UpdateManagedLoginBranding.html, https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_DescribeManagedLoginBrandingByClient.html, retrieved 2026-12-11).
-- Corrected from the official docs: the source links `UpdateManagedLoginBranding` to the documentation top page (the link points to the API reference page, as above), and the empty **Foundation** and **Components** headings under Detailed settings are omitted.
+- Omitted: the "Tools for managed login branding operations" section (its introduction, the "To update branding in the user pools API" procedure and the example `DescribeManagedLoginBrandingByClient` request body), because the procedure sends the response body with only the top-level `ManagedLoginBranding` element removed, while the response syntax of https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_DescribeManagedLoginBrandingByClient.html (retrieved 2026-12-11) includes `CreationDate`, `LastModifiedDate` and `UseCognitoProvidedValues`, which are not all in the request syntax of https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_CreateManagedLoginBranding.html (retrieved 2026-12-11), and that page states for `UseCognitoProvidedValues`: "When you specify `true` for this option, you must also omit values for `Settings` and `Assets` in the request."
+- Omitted: the empty **Foundation** and **Components** headings under Detailed settings.
 
 ## Related
 
