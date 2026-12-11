@@ -1,0 +1,315 @@
+toc_url	nodes	hrefs	local_unique	depth_max	top_titles
+https://learn.microsoft.com/en-us/azure/foundry/toc.json	1288	1073	958	6	What is Microsoft Foundry?;Product and capability map;Capability reference;Get started;Developer tools and integrations;Models;Agents;Toolboxes
+https://learn.microsoft.com/en-us/azure/ai-services/speech-service/toc.json	320	252	220	5	Speech service documentation;Overview;Speech tools;Speech to Text transcription;Text to speech;Speech translation;Voice Live;Keyword recognition
+https://learn.microsoft.com/en-us/azure/ai-services/language-service/toc.json	398	294	209	6	Azure Language in Foundry Tools documentation;Overview;Security and compliance;Core capabilities;Legacy capabilities;Azure Language concepts;Responsible use of AI;How-tos
+https://learn.microsoft.com/en-us/azure/ai-services/translator/toc.json	160	132	120	5	Azure Translator in Foundry Tools;Overview;Security principles;Text translation;Document translation (latest);Document translation SDK guide;Document translation (legacy);Microsoft Foundry tools
+https://learn.microsoft.com/en-us/azure/ai-services/computer-vision/toc.json	129	101	59	4	Azure Vision documentation;Overview;Scenario deep-dives;Image Analysis (legacy);Optical character recognition (OCR) (legacy);Enterprise readiness;Resources
+https://learn.microsoft.com/en-us/azure/ai-services/custom-vision-service/toc.json	56	43	30	3	Custom Vision Documentation;Overview;Quickstarts;Responsible use of AI;How-to guides;Reference;Resources
+https://learn.microsoft.com/en-us/azure/ai-services/content-safety/toc.json	67	56	42	3	Azure AI Content Safety Documentation;About Azure AI Content Safety;Concepts;Quickstarts;Samples;Responsible use of AI;How-to guides;Reference
+https://learn.microsoft.com/en-us/azure/bot-service/toc.json	86	73	67	4	Azure AI Bot Service documentation;Agents SDK documentation;Get started;Security;Deploy;Monitor and manage;Channels;Reference
+https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/toc.json	149	126	81	3	Azure Document Intelligence in Foundry Tools Documentation;Overview;Prebuilt models;Custom models;Add-on features;Concepts;Quickstarts;How-to guides
+https://learn.microsoft.com/en-us/azure/search/toc.json	448	352	328	6	Foundry IQ (Azure AI Search) documentation;Overview;Quickstart;Setup and management;Classic search;Agentic retrieval (RAG);Security;Development
+https://learn.microsoft.com/en-us/azure/azure-video-indexer/toc.json	113	86	66	4	Azure AI Video Indexer documentation;Overview;Quickstarts;Deploy service;Ingest media;Extract insights and enhance content;Customize models and prompts;Integrate systems
+https://learn.microsoft.com/en-us/azure/ai-services/immersive-reader/toc.json	33	26	22	3	Immersive Reader Documentation;Overview;Quickstart;How-To;Security advisory;Reference;Resources
+https://learn.microsoft.com/en-us/azure/machine-learning/toc.json	653	516	469	6	Azure Machine Learning Documentation;Overview;Set up;Quickstart;Tutorials;Interact with Azure Machine Learning;Work with data;Automated Machine Learning
+https://learn.microsoft.com/en-us/azure/databricks/toc.json	6679	6278	6184	8	Azure Databricks Documentation;What is Databricks?;Sign up for Databricks;Starter Journey;Get started tutorials;Workspace UI;Data guides;Data engineering
+https://learn.microsoft.com/en-us/azure/health-bot/toc.json	103	80	76	6	Healthcare agent service documentation;Overview;Quickstarts;Concepts;Responsible AI;Resources;APIs
+https://learn.microsoft.com/en-us/azure/open-datasets/toc.json	65	52	42	4	Azure Open Datasets documentation;Overview;Tutorial;How-to guides;Dataset catalog;Samples;Reference;Resources
+https://learn.microsoft.com/en-us/azure/sre-agent/toc.json	146	128	127	3	Azure SRE Agent documentation;What is SRE Agent?;Get started;Concepts;Capabilities;Tutorials;Reference
+https://learn.microsoft.com/en-us/azure/communication-services/toc.json	764	646	523	7	Azure Communication Services documentation;Overview;Fundamentals;Identity;Chat;Email;SMS;Advanced messaging with WhatsApp
+https://learn.microsoft.com/en-us/azure/machine-learning/data-science-virtual-machine/toc.json	37	29	26	3	Data Science Virtual Machine documentation;Overview;Quickstarts;Concepts;Samples;How-to guides;Resources;Reference
+https://learn.microsoft.com/en-us/azure/energy-data-services/toc.json	84	69	65	3	Microsoft Azure Data Manager for Energy Documentation;Overview;Quickstarts;Tutorials;Concepts;How-to guides;References;Resources
+https://learn.microsoft.com/en-us/azure/data-manager-for-agri/toc.json	41	29	27	3	Microsoft Azure Data Manager for Agriculture Preview documentation;Overview;Quickstarts;Concepts;How-to guides;References;Resources
+https://learn.microsoft.com/en-us/analysis-services/azure-analysis-services/toc.json	77	64	44	3	Azure Analysis Services Documentation;Overview;Quickstarts;Tutorials;Concepts;How-to;Reference;Resources
+https://learn.microsoft.com/en-us/azure/chaos-studio/toc.json	108	87	72	5	Chaos Studio Workspaces documentation;Chaos Studio Workspaces;About Azure Chaos Studio;Experiments (classic);Azure Chaos Studio shared reference;Azure Chaos Studio resources
+https://learn.microsoft.com/en-us/azure/data-explorer/toc.json	1561	1385	200	6	Azure Data Explorer documentation;Overview;Get started;Query data;Visualize data;Kusto Query Language;Management commands;Admin
+https://learn.microsoft.com/en-us/azure/storage/blobs/toc.json	898	723	497	7	Azure Blob Storage documentation;Overview;Blob Storage;Data Lake Storage
+https://learn.microsoft.com/en-us/azure/data-share/toc.json	50	40	27	3	Azure Data Share documentation;Overview;Quickstarts;Tutorials;Concepts;Samples;How-to guides;Reference
+https://learn.microsoft.com/en-us/azure/stream-analytics/toc.json	371	316	168	4	Azure Stream Analytics documentation;Overview;Quickstarts;Tutorials;Samples;Concepts;How-to guides;Stream Analytics Query Language
+https://learn.microsoft.com/en-us/azure/synapse-analytics/toc.json	2042	1793	653	7	Azure Synapse Analytics;Switch to dedicated SQL pool (formerly SQL DW) >;Overview;Quickstarts;Workspace;Database templates;Synapse SQL;Data Explorer
+https://learn.microsoft.com/en-us/purview/toc.json	1592	1400	1353	7	Microsoft Purview;Learn about Purview;What's new in Purview;Get started with Purview;Shared capabilities;Data security & compliance for AI;Data Security Posture Management;Data governance solutions
+https://learn.microsoft.com/en-us/azure/data-factory/toc.json	629	551	506	5	Data Factory Documentation;Switch to Data Factory in Microsoft Fabric documentation;Overview;Migrate to Fabric;Quickstarts;Tutorials;Samples;Concepts
+https://learn.microsoft.com/en-us/previous-versions/azure/data-lake-analytics/toc.json	83	64	63	5	Overview;Get started;Concepts;How-to guides;Reference
+https://learn.microsoft.com/en-us/azure/event-hubs/toc.json	228	178	135	5	Event Hubs Documentation;Overview;Quickstarts;Tutorials;Samples;Concepts;How-to guides;Reference
+https://learn.microsoft.com/en-us/azure/hdinsight/toc.json	538	442	427	5	Azure HDInsight documentation;HDInsight service;Apache Spark;Apache Hadoop;Apache Kafka;Apache HBase;Interactive Query;Enterprise readiness
+https://learn.microsoft.com/en-us/power-bi/developer/embedded/toc.json	95	80	64	4	Power BI embedded analytics documentation
+https://learn.microsoft.com/en-us/power-bi/fundamentals/toc.json	46	39	29	3	Power BI get started documentation;Overview;Get started;Understand licensing;Understand content types;Check compatibility and updates;Power BI support documentation;Resources
+https://learn.microsoft.com/en-us/fabric/fundamentals/toc.json	138	116	97	4	Microsoft Fabric fundamentals documentation;Get started with Fabric;Fabric data lifecycle;Navigate and find content;Manage workspaces;Manage and govern content;Use Direct Lake;Semantic views (preview)
+https://learn.microsoft.com/en-us/azure/cosmos-db/toc.json	790	660	436	6	Azure Cosmos DB documentation;Overview;Get started;Build AI Applications;Create secure solutions;Model data for partitioning;Throughput (Request units);Develop modern applications
+https://learn.microsoft.com/en-us/azure/documentdb/toc.json	494	413	155	5	Azure DocumentDB documentation (with MongoDB compatibility);Overview;Get started;Search and AI;Develop;Security;Global distribution;Scale and performance
+https://learn.microsoft.com/en-us/azure/managed-instance-apache-cassandra/toc.json	42	33	30	3	Azure Managed Instance for Apache Cassandra documentation;Overview;Quickstarts;Tutorials;Concepts;Security;How-to guides;Reference
+https://learn.microsoft.com/en-us/azure/logic-apps/toc.json	370	318	274	5	Azure Logic Apps documentation;Overview;Quickstarts;Tutorials;Samples;Concepts;How-to guides;Reference
+https://learn.microsoft.com/en-us/azure/app-service/toc.json	343	285	243	6	App Service Documentation;Overview;Integrate AI with App Service;Get started;Deployment and configuration;Logs and monitoring;Domain names and certificates;Database and service connection
+https://learn.microsoft.com/en-us/azure/cyclecloud/toc.json	156	132	125	4	Azure CycleCloud;Overview;Quickstarts;Tutorials;Concepts;How-To;Reference;Resources
+https://learn.microsoft.com/en-us/azure/virtual-machines/toc.json	1198	973	784	6	Virtual Machines Documentation;Overview;Compare compute products;Quickstarts;Tutorials;Develop;Workloads;Sizes
+https://learn.microsoft.com/en-us/azure/azure-functions/toc.json	540	437	364	5	Functions Documentation;Overview;Quickstarts;Tutorials;Samples;Concepts;Languages;How-to guides
+https://learn.microsoft.com/en-us/azure/aks/toc.json	1265	1000	884	7	Azure Kubernetes Service (AKS);What is AKS?;Introduction to AKS Automatic;Compare AKS with other Azure container options;Get started with AKS;Pricing and quotas;Set up clusters;Create and manage node pools
+https://learn.microsoft.com/en-us/azure/kubernetes-fleet/toc.json	94	79	66	3	Azure Kubernetes Fleet Manager;What is Azure Kubernetes Fleet Manager?;Quickstarts;Concepts;How-to guides;Resources;Reference;FAQ
+https://learn.microsoft.com/en-us/azure/quantum/toc.json	197	156	150	6	Microsoft Quantum documentation;Overview;The Azure Quantum service;The Microsoft Quantum Development Kit;Concepts in quantum computing;Resources
+https://learn.microsoft.com/en-us/azure/azure-compute-fleet/toc.json	12	11	11	2	What is Azure Compute Fleet?;Managed mode;Launch mode;Quickstarts;Allocation strategies;Spot VM configuration;Attribute based VM selection (Preview);Multi-region Compute Fleet (Preview)
+https://learn.microsoft.com/en-us/azure/azure-vmware/toc.json	247	206	154	4	Azure VMware Solution;VMware Cloud Foundation 9.1;Overview;What's new;Known issues;Azure VMware Solution Gen 1;Azure VMware Solution Gen 2;Cost optimization
+https://learn.microsoft.com/en-us/azure/batch/toc.json	176	155	127	4	Batch documentation;Overview;Quickstarts;Tutorials;Samples;Concepts;How-to guides;Reference
+https://learn.microsoft.com/en-us/azure/cloud-services-extended-support/toc.json	82	67	46	5	Azure Cloud Services (extended support) documentation;Overview;Quickstarts;Concepts;Migration;How To;Samples;Reference
+https://learn.microsoft.com/en-us/azure/container-instances/toc.json	144	118	94	4	Container Instances documentation;Overview;Quickstarts;Tutorials;Serverless sandboxes (preview);Samples;Concepts;How-to guides
+https://learn.microsoft.com/en-us/azure/azure-sql/toc.json	1059	838	619	8	Azure SQL Documentation;Azure SQL;Shared SQL DB & SQL MI docs;Azure SQL Database (SQL DB);Azure SQL Managed Instance (SQL MI);SQL Server on Azure VMs;Migrate from SQL Server;Reference
+https://learn.microsoft.com/en-us/azure/static-web-apps/toc.json	124	92	81	5	Azure Static Web Apps Documentation;Get started;Scenarios;Frameworks & libraries;Configuration;Custom domains;API backends;Database connections
+https://learn.microsoft.com/en-us/azure/virtual-machine-scale-sets/toc.json	219	176	152	4	Virtual Machines Scale Sets Documentation;Overview;Quickstarts;Tutorials;Scale;Reliability;Cost optimization;Management
+https://learn.microsoft.com/en-us/azure/service-fabric/toc.json	523	440	407	6	Service Fabric Documentation;Overview;Quickstarts;Tutorials;Best practices;Samples;Concepts;Managed cluster how-to guides
+https://learn.microsoft.com/en-us/azure/virtual-desktop/toc.json	284	223	159	6	Azure Virtual Desktop;Overview;Quickstart;Plan;Deploy;Manage;Connect;Monitor
+https://learn.microsoft.com/en-us/azure/container-apps/toc.json	340	268	241	4	Azure Container Apps documentation;Get started;AI integration;Key concepts;Develop & deploy;Observability;Scaling & performance;Domains & certificates
+https://learn.microsoft.com/en-us/azure/openshift/toc.json	124	102	96	3	Azure Red Hat OpenShift;About Azure Red Hat OpenShift;What's new with Azure Red Hat OpenShift?;Compare Azure Red Hat OpenShift architectures;Azure Red Hat OpenShift with hosted control planes;Azure Red Hat OpenShift with standard architecture;Reference;Resources
+https://learn.microsoft.com/en-us/azure/container-registry/toc.json	178	153	131	4	Azure Container Registry documentation;Container registries;Tasks;Reference;Troubleshoot;Resources
+https://learn.microsoft.com/en-us/azure/healthcare-apis/azure-api-for-fhir/toc.json	80	63	59	4	Azure API for FHIR documentation;Overview;Quickstarts;Tutorials;How-tos;Concepts;Resources;Reference
+https://learn.microsoft.com/en-us/azure/healthcare-apis/toc.json	39	35	35	2	Azure Health Data Services documentation;Overview;Get started;How-tos;Release notes;GitHub projects;FAQ
+https://learn.microsoft.com/en-us/azure/azure-cache-for-redis/toc.json	136	111	63	4	Azure Cache for Redis Documentation;Get started;Migration;Azure Cache for Redis;Azure Managed Redis;Samples;Reference;Resources
+https://learn.microsoft.com/en-us/azure/redis/toc.json	136	108	79	4	Azure Managed Redis Documentation;Get started;Azure Managed Redis;Migration;Azure Cache for Redis;Samples;Reference;Resources
+https://learn.microsoft.com/en-us/previous-versions/azure/mariadb/toc.json	119	88	88	4	Azure Database for MariaDB documentation;Overview;Quickstarts;Application Development;Server Management;High availability;Networking;Security
+https://learn.microsoft.com/en-us/azure/mysql/toc.json	237	184	158	5	Azure Database for MySQL;Overview;Azure Database for MySQL;Migration;Troubleshooting;Best practices;Reference;Resources
+https://learn.microsoft.com/en-us/azure/postgresql/toc.json	498	412	367	5	Azure Database for PostgreSQL documentation;Overview;Release notes;Quickstarts;Developer experience;Generative AI;Extensions;Configure and maintain
+https://learn.microsoft.com/en-us/azure/dms/toc.json	85	58	32	5	Database Migration Service documentation;Overview;Concepts;Tutorials;How-to guides;Reference;Resources
+https://learn.microsoft.com/en-us/azure/storage/tables/toc.json	120	92	54	6	Azure Table storage documentation;Overview;Quickstarts;Samples;Concepts;Security;How-to;Resources
+https://learn.microsoft.com/en-us/azure/azure-app-configuration/toc.json	274	205	172	6	Azure App Configuration documentation;Overview;Get started;Configuration management;AI configuration;Feature management;Hyperscale configuration;CI/CD integration
+https://learn.microsoft.com/en-us/azure/devops/toc.json	19	18	18	2	Azure DevOps;Get started >>;Azure DevOps MCP Server;Azure Artifacts >>;Azure Boards >>;Azure Pipelines >>;Azure Repos >>;Azure Test Plans >>
+https://learn.microsoft.com/en-us/azure/devtest-labs/toc.json	134	111	98	4	Azure DevTest Labs documentation;Overview;Quickstart;Tutorials;Samples;Concepts;How-to guides;Reference
+https://learn.microsoft.com/en-us/azure/devops/pipelines/toc.json	321	268	229	5	Azure Pipelines;Get started;Pipeline basics;Pipeline structure & logic;Agents & pools;Build & Deploy;Test;Monitor & Troubleshoot
+https://learn.microsoft.com/en-us/azure/devops/artifacts/toc.json	134	102	88	3	Azure Artifacts;Get started;Artifacts basics;Feeds;Publish;Restore;Upstream sources;Security and troubleshooting
+https://learn.microsoft.com/en-us/azure/devops/boards/toc.json	253	210	145	6	Azure Boards Documentation;Azure DevOps MCP Server;What is Azure Boards?;Best practices for Agile project management;Secure your Azure Boards;Quick reference - concepts and tasks;Get started;Boards & Kanban
+https://learn.microsoft.com/en-us/azure/deployment-environments/toc.json	53	41	32	2	Azure Deployment Environments documentation;Overview;Quickstarts;Concepts;Configure resources;Create and manage environments;Configure the ADE extensibility model;Use Azure Developer CLI with ADE
+https://learn.microsoft.com/en-us/azure/azure-monitor/toc.json	855	674	613	8	Azure Monitor Documentation;Overview;Getting started;Best practices;Observability Agent;Monitoring scenarios;Data sources;Data collection
+https://learn.microsoft.com/en-us/azure/devops/repos/toc.json	302	262	242	4	Azure Repos Documentation;What is Azure Repos?;Get started;Enterprise Live Migrations (ELM);Cross-service integration;Git;Team Foundation version control;Security
+https://learn.microsoft.com/en-us/azure/devops/test/toc.json	76	62	51	3	Azure Test Plans;What is Azure Test Plans?;Manual testing;Exploratory testing;Stakeholder feedback;Automated tests;Track progress and results;Settings & permissions
+https://learn.microsoft.com/en-us/azure/app-testing/toc.json	149	115	86	4	Azure App Testing docs;Overview;Azure Load Testing;Playwright Workspaces;Playwright Cloud Browsers MCP
+https://learn.microsoft.com/en-us/azure/managed-grafana/toc.json	73	56	47	4	Azure Managed Grafana;Overview;Quickstarts;Tutorial;Concepts;How-to guides;Security;Reference
+https://learn.microsoft.com/en-us/azure/dev-box/toc.json	91	75	64	3	Microsoft Dev Box documentation;Overview;Quickstarts;Concepts;Plan;Configure resources;Customize dev boxes;Create & connect to dev boxes
+https://learn.microsoft.com/en-us/azure/azure-arc/toc.json	43	35	26	3	Azure Arc Documentation;Overview;Concepts;Samples;Azure Arc resource bridge;Azure Arc-enabled servers >;Azure Arc-enabled Kubernetes >;Azure Arc-enabled data services >
+https://learn.microsoft.com/en-us/azure/expressroute/toc.json	189	141	105	6	ExpressRoute documentation;Get started;Configure;Deploy;Reliability;Security;Operational excellence;Reference
+https://learn.microsoft.com/en-us/azure/sentinel/toc.json	580	477	426	8	Microsoft Sentinel Documentation;Overview;Plan;Deploy;Microsoft Sentinel SIEM;Microsoft Sentinel platform;Collect and manage data;SOC optimizations
+https://learn.microsoft.com/en-us/azure/azure-local/toc.json	886	697	421	8	Azure Local documentation;Overview;Connected environments;Disconnected environments;Resources
+https://learn.microsoft.com/en-us/azure-stack/operator/toc.json	315	257	243	6	Azure Stack Hub Operator Documentation;Overview;Quickstarts;Tutorials;Concepts;How-to guides;Reference;Related
+https://learn.microsoft.com/en-us/azure/databox-online/toc.json	274	216	201	5	Azure Stack Edge Documentation;Azure Stack Edge Pro 2;Azure Stack Edge Pro - GPU;Azure Stack Edge Pro R;Azure Stack Edge Mini R;Shared features - Pro 2, Pro GPU, Pro R, Mini R;Shared device - Pro 2, Pro GPU, Pro R, Mini R
+https://learn.microsoft.com/en-us/azure/iot-edge/toc.json	169	129	107	5	Azure IoT Edge documentation;Overview;Quickstarts;Tutorials;Concepts;How-to guides;Azure IoT Edge for Linux on Windows (EFLOW);Reference
+https://learn.microsoft.com/en-us/entra/external-id/toc.json	331	263	166	6	Microsoft Entra External ID documentation;Overview;External ID in external tenants;External ID in workforce tenants
+https://learn.microsoft.com/en-us/entra/identity/domain-services/toc.json	89	75	67	4	Microsoft Entra Domain Services documentation;Overview;Tutorials;Samples;Concepts;How to;Reference;Resources
+https://learn.microsoft.com/en-us/azure/information-protection/toc.json	34	25	21	5	Azure Information Protection Documentation;Overview;How-to guides;Resources
+https://learn.microsoft.com/en-us/azure/api-management/toc.json	373	316	284	4	Azure API Management Documentation;Overview and concepts;Get started;Manage AI models, tools, and agents;Create and import APIs;Manage APIs with policies;Deploy, scale, and operate;Secure API access
+https://learn.microsoft.com/en-us/azure/event-grid/toc.json	379	310	264	6	Azure Event Grid Documentation;Overview;Event Grid namespaces;Event Grid basic;Reference;Resources
+https://learn.microsoft.com/en-us/azure/service-bus-messaging/toc.json	220	179	133	5	Service Bus Messaging Documentation;Overview;Quickstarts;Tutorials;Samples;Concepts;Security;How-to guides
+https://learn.microsoft.com/en-us/azure/digital-twins/toc.json	157	125	68	4	Azure Digital Twins documentation;Overview - About Azure Digital Twins;Quickstart - Get started with Azure Digital Twins Explorer;Tutorials;Concepts;How-to guides;Reference;Resources
+https://learn.microsoft.com/en-us/azure/iot-central/toc.json	133	108	99	5	Azure IoT Central documentation;Overview;Quickstarts;Tutorials;Concepts;How-to guides;Reference;Resources
+https://learn.microsoft.com/en-us/azure/iot-hub/toc.json	196	160	118	3	IoT Hub documentation;Overview;Quickstarts;IoT Hub with MQTT v5 (preview);Plan and scale your IoT Hub;Authenticate and authorize access;Connect a device;Route device-to-cloud data
+https://learn.microsoft.com/en-us/azure/iot-operations/toc.json	223	193	186	6	Azure IoT Operations
+https://learn.microsoft.com/en-us/azure/azure-maps/toc.json	201	163	149	5	Azure Maps documentation;Overview;Quickstarts;Tutorials;Concepts;How-to guides;Reference;Resources
+https://learn.microsoft.com/en-us/azure-sphere/toc.json	615	517	517	5	Azure Sphere Documentation;Retirement of Azure Sphere;What's new;Overview;Get started with a development kit;Connectivity solutions;Application development;Deployment and operations
+https://learn.microsoft.com/en-us/azure/notification-hubs/toc.json	99	84	69	4	Notification Hubs documentation;Overview;Quickstarts;Tutorials;Samples;Concepts;How-to guides;Reference
+https://learn.microsoft.com/en-us/previous-versions/windows/iot-core/toc.json	159	136	122	4	Windows 10 IoT Core;Windows 10 IoT Core Overview;Tutorials;Quick Start Guide;Hardware guidance;Hardware development;OS configuration;Driver guidance
+https://learn.microsoft.com/en-us/azure/automation/toc.json	163	134	115	4	Azure Automation Documentation;Overview;Quickstarts;Tutorials;Concepts;How-to guides;Troubleshoot;Retirements
+https://learn.microsoft.com/en-us/azure/advisor/toc.json	68	59	34	3	Azure Advisor Documentation;Overview;Get started;How-to guides;Recommendations;Workbooks;Reference;Resources
+https://learn.microsoft.com/en-us/azure/backup/toc.json	604	465	444	5	Azure Backup documentation;About Azure Backup;Backup management planes;Azure Backup Cyber Recovery;Azure VM backup;Azure Disk backup;Azure Blob backup;Azure Data Lake Storage vaulted backup
+https://learn.microsoft.com/en-us/azure/governance/blueprints/toc.json	77	62	46	3	Azure Blueprints documentation;Overview;Quickstarts;Tutorials;Samples;Concepts;How-to guides;Troubleshoot
+https://learn.microsoft.com/en-us/azure/lighthouse/toc.json	55	44	29	4	Azure Lighthouse documentation;Overview;Samples;Concepts;How-to guides;Reference;Resources
+https://learn.microsoft.com/en-us/azure/azure-resource-manager/managed-applications/toc.json	94	74	64	4	Azure Managed Applications documentation;Overview;Quickstarts;Tutorials;Samples;Concepts;How-to guides;Reference
+https://learn.microsoft.com/en-us/azure/migrate/toc.json	261	201	178	5	Azure Catalyst Documentation;Overview;Quickstarts;Key concepts;Discover inventory;Explore inventory;Create Business case;Create reports
+https://learn.microsoft.com/en-us/azure/governance/policy/toc.json	220	182	84	5	Azure Policy documentation;Overview;Quickstarts;Tutorials;Samples;Concepts;How-to guides;Troubleshoot
+https://learn.microsoft.com/en-us/azure/resource-mover/toc.json	31	23	19	3	Azure Resource Mover Documentation;Overview;Tutorials;Concepts;How-to Guides;Resources;Monitoring
+https://learn.microsoft.com/en-us/azure/azure-resource-manager/templates/toc.json	256	215	165	4	ARM template documentation;Overview;Quickstarts;Tutorials;Samples - Azure services;Concepts;How to;Reference
+https://learn.microsoft.com/en-us/azure/service-health/toc.json	74	57	50	3	Azure Service Health;Overview;Get started in Service Health;Get started in Resource Health;How-to Guides;Frequently asked questions;External Resources
+https://learn.microsoft.com/en-us/azure/site-recovery/toc.json	300	233	189	5	Site Recovery Documentation;Overview;What's New;Quickstarts;Tutorials;Concepts;How-to Guides;Automation
+https://learn.microsoft.com/en-us/azure/cloud-shell/toc.json	29	22	18	2	Overview;Get started with Azure Cloud Shell;How to use Azure Cloud Shell;Deploy Azure Cloud Shell in a virtual network;Security;Pricing;Reference
+https://learn.microsoft.com/en-us/azure/cost-management-billing/toc.json	182	156	150	4	Billing and subscriptions documentation;Overview;Tutorials;Concepts;How-to guides;Reference;Resources;Samples
+https://learn.microsoft.com/en-us/azure/azure-portal/toc.json	45	38	30	2	Azure portal documentation;Get started;Portal experience;Dashboards;Support requests;Azure mobile app;Reference;Resources
+https://learn.microsoft.com/en-us/azure/update-manager/toc.json	73	53	51	4	Azure Update Manager documentation;Overview;Getting started;Support matrix;Quickstarts;Tutorials;Concepts;Samples
+https://learn.microsoft.com/en-us/previous-versions/azure/media-services/latest/toc.json	216	165	139	4	Media Services Documentation;Overview;Quickstarts;Tutorials;Concepts;CODE SAMPLES;How-to guides;Troubleshooting
+https://learn.microsoft.com/en-us/azure/frontdoor/toc.json	264	211	166	6	Front Door and CDN documentation;Get started;Design & plan;Configure;Migration and upgrades;Security;Operational excellence;Cost operations
+https://learn.microsoft.com/en-us/azure/databox/toc.json	205	156	85	6	Azure Data Box Documentation - Offline Transfer
+https://learn.microsoft.com/en-us/appcenter/toc.json	186	164	155	4	App Center Overview;App Center Retirement;Help & Feedback;General;Getting Started;Dashboard;Distribute;Diagnostics
+https://learn.microsoft.com/en-us/azure/application-gateway/toc.json	196	159	141	4	Application Gateway documentation;Get started;Design;Security;Deploy;Health monitoring;Support and troubleshooting for Application Gateway;Reference
+https://learn.microsoft.com/en-us/azure/defender-for-cloud/toc.json	659	533	466	7	Microsoft Defender for Cloud documentation;Overview;Experience in the Defender portal;Deploy and configure;Posture management;Workload protection;DevOps security;Investigation & response
+https://learn.microsoft.com/en-us/azure/ddos-protection/toc.json	75	62	48	3	Azure DDoS Protection documentation;Get started;Configure;Deploy;Secure;Resiliency;Operational excellence;Reference
+https://learn.microsoft.com/en-us/azure/dns/toc.json	156	123	82	5	DNS documentation;Get started;Deploy;Design;Security;Monitor and manage;Troubleshoot;Reference
+https://learn.microsoft.com/en-us/azure/firewall/toc.json	146	120	101	3	Azure Firewall documentation;Get started;Design & architecture;Deploy;Configure;Secure;Migration and upgrades;Operational excellence
+https://learn.microsoft.com/en-us/azure/private-link/toc.json	109	92	60	3	Azure Private Link documentation;Get started;Configure;Deploy;Security;Operational excellence;Troubleshoot;Support and troubleshooting
+https://learn.microsoft.com/en-us/azure/operator-service-manager/toc.json	66	49	48	3	Azure Operator Service Manager documentation;Overview;Concepts;Quickstarts;How-to guides;Troubleshooting;Resources
+https://learn.microsoft.com/en-us/azure/load-balancer/toc.json	148	119	91	4	Azure Load Balancer;Get started;Deploy;Secure;Connectivity;Manage and monitor;Support and troubleshooting for Azure Load Balancer;Reference
+https://learn.microsoft.com/en-us/azure/virtual-network/toc.json	147	123	82	4	Virtual Network documentation;Overview;Get started;Security;Architecture and concepts;Plan and design;Deploy virtual network;Manage connectivity
+https://learn.microsoft.com/en-us/azure/virtual-wan/toc.json	241	182	151	6	Virtual WAN documentation;Overview;Design & architecture;Scenarios;Virtual WAN and virtual hub settings;Integrated NVA in a virtual hub;Site-to-site (S2S) connections;User VPN point-to-site (P2S) connections
+https://learn.microsoft.com/en-us/azure/enclave/toc.json	113	98	98	3	Azure Enclave documentation;Overview;Tutorial - Deploy Azure Enclave;Tutorial - Create a complex workload architecture;Governance, Security, and Compliance;Approvals;Service catalog (list 1);Service catalog (list 2)
+https://learn.microsoft.com/en-us/azure/vpn-gateway/toc.json	206	155	123	5	VPN Gateway documentation;Get started;Design & architecture;Configuration settings, SKUs & gateways;Create & manage a VPN gateway;Site-to-site (S2S) VPN;Point-to-site (P2S) VPN;IPv6 dual stack connections
+https://learn.microsoft.com/en-us/azure/web-application-firewall/toc.json	150	118	89	5	Azure Web Application Firewall documentation;Get started;Deploy;Configure;Secure;Operational excellence;Reference;Resources
+https://learn.microsoft.com/en-us/azure/nat-gateway/toc.json	57	48	27	2	Azure NAT Gateway documentation;Get started;Reliability;Deploy;Secure;Connectivity;Manage and monitor;Troubleshoot
+https://learn.microsoft.com/en-us/azure/networking/toc.json	158	121	108	4	Azure Networking Documentation;Networking fundamentals;Plan and design;Cross-service scenarios;Network foundation;Load balancing and content delivery;Hybrid connectivity;Network security
+https://learn.microsoft.com/en-us/azure/dedicated-hsm/toc.json	27	19	17	2	Dedicated HSM Documentation;Overview;Tutorials;Quickstarts;Concepts;How-to guides;Security;Reference
+https://learn.microsoft.com/en-us/azure/external-attack-surface-management/toc.json	29	23	23	3	Concepts;How-to;Quickstart;Tutorials;Integrations
+https://learn.microsoft.com/en-us/azure/azure-netapp-files/toc.json	336	265	242	7	Azure NetApp Files Documentation;Overview;Quickstarts;Concepts;How-to guides;FAQs;Reference;Resources
+https://learn.microsoft.com/en-us/azure/storage/files/toc.json	225	181	132	5	Azure Files documentation;Overview;Architecture;Create file shares;Authentication and authorization;Mount file shares;Data transfer and migration;Security and networking
+https://learn.microsoft.com/en-us/azure/storage/elastic-san/toc.json	72	56	47	5	Azure Elastic SAN documentation;Azure Elastic SAN;Azure Elastic SAN Next Generation (Preview)
+https://learn.microsoft.com/en-us/azure/storage/queues/toc.json	177	130	80	7	Azure Queue storage documentation;Overview;Quickstarts;Tutorials;Samples;Concepts;Security;How to
+https://learn.microsoft.com/en-us/azure/storage-actions/toc.json	46	37	27	3	Azure Storage Actions documentation;Overview;Quickstarts;Concepts;How-to;Reference;Resources
+https://learn.microsoft.com/en-us/azure/azure-signalr/toc.json	117	95	77	5	Azure SignalR Service documentation;Overview;Quickstarts;Tutorials;Samples;Concepts;How-to guides;References
+https://learn.microsoft.com/en-us/azure/azure-web-pubsub/toc.json	177	142	123	4	Web PubSub documentation;Overview;Quickstarts;Tutorials;How-to guides;MQTT (Preview);Chat (Preview);Socket.IO
+https://learn.microsoft.com/en-us/azure/azure-fluid-relay/toc.json	34	28	26	2	Azure Fluid Relay documentation;Overview;Quickstarts;Concepts;How-to guides;Reference;Resources
+https://learn.microsoft.com/en-us/azure/operator-nexus/toc.json	274	233	230	4	Azure Operator Nexus documentation;Overview;Concepts;Quickstarts;How-To Guides;Troubleshooting;FAQ;Reference
+https://learn.microsoft.com/en-us/azure/storage/container-storage/toc.json	74	57	42	4	Azure Container Storage documentation;Overview;How-to guides;Resources;Reference;Azure Container Storage (version 1.x.x)
+https://learn.microsoft.com/en-us/azure/azure-managed-lustre/toc.json	51	39	39	2	Azure Managed Lustre File System;Overview;Create a file system;Integrate with Azure Blob Storage;Scenarios;Performance;Access a file system;Use Azure Kubernetes Service with Azure Managed Lustre
+https://learn.microsoft.com/en-us/azure/confidential-ledger/toc.json	68	54	42	4	Confidential Computing Ledger;Azure confidential ledger;Microsoft's Signing Transparency Ledger;Security;References;Resources
+https://learn.microsoft.com/en-us/azure/lab-services/toc.json	139	115	104	5	Azure Lab Services docs;Overview;Migrate to lab plans;Quickstarts;Tutorials;Concepts;Scenarios;How-tos
+https://learn.microsoft.com/en-us/azure/iot/toc.json	50	39	39	4	Azure Internet of Things documentation;Overview;Azure Device Registry;References;Resources
+https://learn.microsoft.com/en-us/windows/iot/toc.json	1	1	1	1	Index
+https://learn.microsoft.com/en-us/azure/copilot/toc.json	53	44	38	3	Azure Copilot documentation;Overview;Agents in Azure Copilot;Concepts;How-to guides;Enhanced scenarios;Resources
+https://learn.microsoft.com/en-us/azure/storage-mover/toc.json	47	38	36	3	Azure Storage Mover documentation;Overview;On-premises to Azure;Other clouds to Azure migrations;Intra-Azure migrations;Reliability and resiliency;Resources
+https://learn.microsoft.com/en-us/entra/identity/hybrid/toc.json	332	278	242	6	Hybrid identity;Scenarios;Cloud sync reference;Connect sync reference
+https://learn.microsoft.com/en-us/entra/fundamentals/toc.json	79	67	65	3	Fundamentals documentation;Overview;Set up your tenant and directory;Add users and groups;Fundamental security settings;Support and help;Reference
+https://learn.microsoft.com/en-us/entra/id-protection/toc.json	50	40	31	3	Microsoft Entra ID Protection Documentation;Overview;Security Copilot + Microsoft Entra ID Protection;Concepts;How-to guides;Reference;Resources
+https://learn.microsoft.com/en-us/entra/identity/devices/toc.json	85	66	59	4	Device Identities Documentation;Overview;Tutorials;Concepts;How-to guides;Windows Devices;Apple Devices;Linux Devices
+https://learn.microsoft.com/en-us/entra/identity/conditional-access/toc.json	116	96	83	4	Conditional Access Documentation;Overview;Security Copilot + Microsoft Entra;Tutorials;Concepts;How-to guides;Reference;Resources
+https://learn.microsoft.com/en-us/entra/architecture/toc.json	185	153	151	5	Identity architecture and deployment
+https://learn.microsoft.com/en-us/entra/identity/authentication/toc.json	232	196	174	5	Authentication Documentation;Overview;Tutorials;Concepts;How-to guides;Reference;Resources
+https://learn.microsoft.com/en-us/entra/identity-platform/toc.json	421	315	285	6	Microsoft identity platform;Overview;Concepts;Single-page app (SPA);Web app;Web API;Desktop;Mobile
+https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/toc.json	76	60	51	4	Privileged Identity Management documentation;Overview;Concepts;How-to guides;Reference
+https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/toc.json	50	42	38	3	Managed identities for Azure resources;Overview;Concepts;How-to guides;Azure Virtual Machines (Azure VMs);Reference
+https://support.microsoft.com/en-us/accounts-billing/work-school/toc.json	ERR				UnicodeDecodeError
+https://learn.microsoft.com/en-us/azure/active-directory-b2c/toc.json	376	312	289	6	Azure AD B2C Documentation;Overview;Quickstarts;Tutorials;Samples;Concepts;How-to guides;Reference
+https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/toc.json	60	46	43	3	Microsoft Entra RBAC documentation;Overview;Concepts;How-to guides;Reference
+https://learn.microsoft.com/en-us/entra/id-governance/toc.json	256	208	189	5	Microsoft Entra ID Governance documentation;Overview;Scenarios;Security Copilot for Identity Governance;Tutorials;Concepts;How-to guides;Reference
+https://learn.microsoft.com/en-us/entra/identity/app-proxy/toc.json	81	72	65	3	Application proxy documentation;Overview;Tutorials;Samples;Concepts;How-to guides;Reference;Resources
+https://learn.microsoft.com/en-us/entra/identity/app-provisioning/toc.json	116	96	91	3	Application and HR provisioning documentation;Overview;Tutorials;Concepts;How-to guides;Reference;Resources
+https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/toc.json	179	148	140	6	Application management documentation;Overview;Quickstarts;Tutorials;Samples;Concepts;Single sign-on;Validate and publish your app to Microsoft Entra App Gallery
+https://learn.microsoft.com/en-us/entra/identity/saas-apps/toc.json	2006	1985	1980	3	Application articles;Single sign-on articles;User provisioning articles
+https://learn.microsoft.com/en-us/entra/identity/monitoring-health/toc.json	104	92	86	3	Monitoring and health documentation;Overview;Concepts;Quickstarts;How-to guides;Troubleshooting;Reference
+https://learn.microsoft.com/en-us/entra/verified-id/toc.json	94	77	49	3	Microsoft Entra Verified ID documentation;Get started;Concepts;Scenarios;How-to guides;Training;API reference;Samples and demos
+https://learn.microsoft.com/en-us/azure/api-center/toc.json	72	55	45	3	Azure API Center Documentation;Get started;Asset inventory;API governance;API discovery and consumption;API center management and operations;Reference;Resources
+https://learn.microsoft.com/en-us/previous-versions/azure/avere-vfxt/toc.json	26	21	21	3	Avere vFXT Documentation;Overview;Concepts;How-to guides;Resources
+https://learn.microsoft.com/en-us/azure/app-service/environment/toc.json	41	31	25	4	App Service Environment;Overview;Quickstarts;Tutorials;Concepts;How-To guides;Resources
+https://learn.microsoft.com/en-us/previous-versions/azure/developer/mobile-apps/azure-mobile-apps/toc.json	47	35	35	3	Azure Mobile Apps Overview;Get Started;How to;v4.2.0 Documentation (Retired)
+https://learn.microsoft.com/en-us/azure/internet-peering/toc.json	45	39	24	2	Internet peering documentation;Overview;Concepts;How-to guides;Security;Reference;Resources
+https://learn.microsoft.com/en-us/azure/resiliency/toc.json	63	49	43	4	Resiliency documentation;About Resiliency;Quickstart;Tutorials;Concepts;How-to guides
+https://learn.microsoft.com/en-us/azure/china/toc.json	15	12	12	2	Azure in China Playbook;Overview;Concepts;Resources
+https://learn.microsoft.com/en-us/previous-versions/azure/hpc-cache/toc.json	46	35	35	5	Azure HPC Cache documentation;Overview;Concepts;How-to guides;Resources
+https://learn.microsoft.com/en-us/azure/durable-task/common/toc.json	167	129	101	5	Durable Task Documentation;Overview;AI and agents;Get started;Concepts;Durable Task SDKs;Durable Functions;Storage
+https://learn.microsoft.com/en-us/azure/azure-government/toc.json	63	47	40	3	Azure Government Documentation;Overview;Quickstarts;Tutorials;Concepts;How-to guides;Compliance;Reference
+https://learn.microsoft.com/en-us/previous-versions/azure/germany/toc.json	38	32	32	3	Azure Germany Documentation;Overview;Get started;How To;Reference
+https://learn.microsoft.com/en-us/previous-versions/azure/vmware-cloudsimple/toc.json	91	75	73	4	VMware Solution by CloudSimple
+https://learn.microsoft.com/en-us/azure/iot-hub-device-update/toc.json	81	67	57	3	Device Update for IoT Hub documentation;Overview;Tutorials;Concepts;How-to guides;Reference;Resources
+https://learn.microsoft.com/en-us/azure/iot-dps/toc.json	122	97	62	4	Azure IoT Hub Device Provisioning Service documentation;Overview;Quickstarts;Tutorials;Concepts;How-to guides;Reference;Resources
+https://learn.microsoft.com/en-us/azure/certification/toc.json	5	5	5	1	Edge Secured-core documentation;What is Edge Secured-core?;Requirements;List of certified devices;Validate Edge Secured-core device
+https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/toc.json	376	335	299	4	Bicep documentation;Overview;Install;Quickstarts;Tutorials;Samples - Azure Services;Concepts;How to
+https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/toc.json	163	130	108	7	Manage Azure resources documentation;Overview;Azure Resource Manager MCP server (preview);Concepts;How to;Reference;Resources
+https://learn.microsoft.com/en-us/azure/azure-resource-manager/troubleshooting/toc.json	45	38	23	3	Deployment troubleshooting documentation;Overview;Quickstarts;How to;Reference;Resources
+https://learn.microsoft.com/en-us/azure/azure-resource-manager/custom-providers/toc.json	32	25	17	2	Azure Custom Resource Providers Documentation;Overview;Quickstarts;Tutorials;Concepts;How-to guides;Reference;Resources
+https://learn.microsoft.com/en-us/azure/partner-solutions/toc.json	25	18	18	4	Azure Native Integrations documentation;Partner services documentation
+https://learn.microsoft.com/en-us/previous-versions/azure/partner-solutions/astronomer/toc.json	9	6	6	2	Apache Airflow on Astro – An Azure Native ISV Service Documentation;Overview;Quickstarts;How to
+https://learn.microsoft.com/en-us/azure/partner-solutions/apache-kafka-confluent-cloud/toc.json	25	19	16	3	Apache Kafka & Apache Flink on Confluent Cloud;Overview;Quickstarts;How to;Reference
+https://learn.microsoft.com/en-us/azure/partner-solutions/datadog/toc.json	17	12	8	3	Datadog;Overview;Quickstarts;How to;Reference
+https://learn.microsoft.com/en-us/azure/partner-solutions/dynatrace/toc.json	21	16	9	3	Azure Native Dynatrace Service Documentation;Overview;Quickstarts;How to;Reference
+https://learn.microsoft.com/en-us/azure/partner-solutions/elastic/toc.json	15	10	6	3	Elastic;Overview;Quickstarts;How to;Reference
+https://learn.microsoft.com/en-us/azure/partner-solutions/informatica/toc.json	18	13	7	3	Informatica Intelligent Data Management Cloud;Overview;Quickstarts;How to;Reference
+https://learn.microsoft.com/en-us/previous-versions/azure/partner-solutions/logzio/toc.json	8	5	5	2	Overview;Quickstarts;How to
+https://learn.microsoft.com/en-us/previous-versions/azure/partner-solutions/neon/toc.json	10	7	7	2	Neon Serverless Postgres;Overview;Quickstart;How to
+https://learn.microsoft.com/en-us/azure/partner-solutions/new-relic/toc.json	20	15	7	3	Azure Native New Relic Service Documentation;Overview;Quickstarts;How to;Reference
+https://learn.microsoft.com/en-us/azure/partner-solutions/nginx/toc.json	11	7	5	2	NGINXaaS – An Azure Native ISV Service Documentation;Overview;Quickstarts;How to;Troubleshoot
+https://learn.microsoft.com/en-us/azure/partner-solutions/palo-alto/toc.json	12	8	6	3	Cloud NGFW by Palo Alto Networks - Azure Native ISV Service documentation;Overview;Quickstarts;How to
+https://learn.microsoft.com/en-us/azure/partner-solutions/qumulo/toc.json	15	12	5	2	Azure Native Qumulo Scalable File Service documentation;What is Azure Native Qumulo Scalable File Service?;FAQ;Get started;How to;SDKs and command-lines
+https://learn.microsoft.com/en-us/azure-stack/user/toc.json	225	182	172	6	Azure Stack Hub User Documentation;Overview;Quickstarts;Tutorials;How-to guides;Concepts;Reference;Related
+https://learn.microsoft.com/en-us/azure/nutanix/toc.json	7	6	6	2	Nutanix (NC2) Cloud Clusters on Azure
+https://learn.microsoft.com/en-us/previous-versions/azure/batch-ai/toc.json	25	18	12	2	Batch AI (Retired);Quickstarts;Tutorials;Samples;Concepts;How-to guides;Reference
+https://learn.microsoft.com/en-us/azure/sap/toc.json	336	257	248	7	SAP on Azure documentation;Overview;Service scenarios and selection guidance;SAP on Azure VM workloads;Azure Center for SAP solutions;SAP on Azure Automation framework;Azure Monitor for SAP solutions;Business Process Solutions
+https://learn.microsoft.com/en-us/previous-versions/azure/cloud-services/toc.json	93	73	69	6	How To;Overview;Get Started;Reference;Cloud Services (classic) documentation
+https://learn.microsoft.com/en-us/previous-versions/azure/cognitive-services/Bing-Web-Search/toc.json	35	25	25	3	Overview;Quickstarts;Tutorials;Samples;How-to guides;Concepts;Reference;Resources
+https://learn.microsoft.com/en-us/previous-versions/azure/ai-services/personalizer/toc.json	44	36	36	3	Personalizer Documentation;Overview;Quickstart;Responsible use of AI;How-to guides;Concepts;Tutorials
+https://learn.microsoft.com/en-us/previous-versions/azure/cognitive-services/Ink-Recognizer/toc.json	12	7	7	3	Ink Recognizer Documentation;Overview;Quickstarts;Concepts;Reference
+https://learn.microsoft.com/en-us/previous-versions/azure/communications-gateway/toc.json	50	38	38	3	Azure Communications Gateway documentation;Overview;Planning;Deployment;Integration with Operator Connect and Teams Phone Mobile;Integration with Microsoft Teams Direct Routing;Integration with Zoom Phone Cloud Peering;Maintenance
+https://learn.microsoft.com/en-us/connectors/toc.json	1821	1807	1805	4	Microsoft Copilot Studio, Microsoft Power Platform, and Azure Logic Apps connectors documentation;Overview;Custom connectors;Connectors in preview FAQ;Outbound IP addresses;Known issues;Provide feedback;Connector reference
+https://learn.microsoft.com/en-us/azure/connector-namespace/toc.json	14	9	8	2	Connector Namespace documentation;Overview;Concepts;Quickstart;How-to guides;Reference
+https://learn.microsoft.com/en-us/previous-versions/azure/container-service/dcos-swarm/toc.json	34	25	24	4	Overview;Quickstarts;Tutorials;Concepts;How-to guides;Resources
+https://learn.microsoft.com/en-us/previous-versions/azure/container-service/kubernetes/toc.json	27	20	20	3	Overview;Quickstarts;Tutorials;Concepts;How-to guides;Resources
+https://learn.microsoft.com/en-us/azure/databox-gateway/toc.json	39	31	30	3	Azure Data Box Gateway Documentation;Overview;Tutorials;Concepts;How to;Resources
+https://learn.microsoft.com/en-us/previous-versions/azure/data-catalog/toc.json	30	24	24	2	Azure Data Catalog documentation;Overview;Quickstarts;Tutorials;How-to guides;FAQ;Reference;Resources
+https://learn.microsoft.com/en-us/previous-versions/azure/data-lake-store/toc.json	73	57	57	4	Overview;Get started;Concepts;How to;Reference
+https://learn.microsoft.com/en-us/previous-versions/azure/fxt-edge-filer/toc.json	21	17	17	2	Azure FXT Edge Filer documentation;Overview;Tutorials;How-to guides;Resources
+https://learn.microsoft.com/en-us/entra/global-secure-access/toc.json	248	210	209	4	Global Secure Access documentation;Overview;Quickstarts;Tutorials;Operations;Samples;Concepts;How-to guides
+https://learn.microsoft.com/en-us/azure/governance/management-groups/toc.json	34	27	15	2	Azure management groups documentation;Overview;Quickstarts;Tutorials;Samples;How-to guides;Troubleshoot;Reference
+https://learn.microsoft.com/en-us/azure/governance/resource-graph/toc.json	64	53	35	3	Azure Resource Graph documentation;Overview;Quickstarts;Tutorials;Samples;Concepts;How-to guides;Troubleshoot
+https://learn.microsoft.com/en-us/azure/architecture/toc.json	706	529	505	8	Azure Architecture Center;Browse all Architectures;Architecture icons;What's new;Application architecture fundamentals;Azure landing zone;Azure categories;Azure for AWS professionals
+https://learn.microsoft.com/en-us/azure/healthcare-apis/fhir/toc.json	74	58	58	3	FHIR service documentation;Overview;Quickstarts;Configuration;Compliance with mandates;Search;FHIR operations;API reference
+https://learn.microsoft.com/en-us/azure/healthcare-apis/dicom/toc.json	42	34	34	3	DICOM service documentation;What is the DICOM service?;DICOM conformance statements;Get started;Tutorials;Configuration & operations;API reference;DICOM service open-source projects
+https://learn.microsoft.com/en-us/azure/healthcare-apis/events/toc.json	13	10	10	2	Events documentation;Overview;Quickstarts;How-tos;Troubleshoot events;Events FAQ
+https://learn.microsoft.com/en-us/previous-versions/azure/azure-health-insights/toc.json	13	9	9	2	Azure AI Health Insights documentation;Overview;Quickstarts;How-To;Responsible use of AI
+https://learn.microsoft.com/en-us/previous-versions/azure/azure-health-insights/radiology-insights/toc.json	29	22	22	3	Radiology Insights;Overview;Quickstarts;Responsible use of AI;Concepts;Reference;Resources
+https://learn.microsoft.com/en-us/previous-versions/azure/azure-health-insights/trial-matcher/toc.json	17	12	12	2	Trial Matcher;Overview;Quickstarts;Responsible use of AI;Concepts;Resources
+https://learn.microsoft.com/en-us/azure/developer/jenkins/toc.json	29	19	14	4	Jenkins on Azure;Overview;Get started;Tutorials;Samples;Resources
+https://learn.microsoft.com/en-us/previous-versions/azure/kinect-dk/toc.json	47	38	38	3	Azure Kinect DK documentation;Overview;Quickstarts;Concepts;How-to guides;Tools;Resources;References
+https://learn.microsoft.com/en-us/azure/business-process-tracking/toc.json	9	7	7	2	Azure Business Process Tracking documentation;Overview;How-to guides
+https://learn.microsoft.com/en-us/azure/integration-environments/toc.json	9	6	5	2	Azure Integration Environments documentation;Overview;How-to guides;Reference
+https://learn.microsoft.com/en-us/previous-versions/azure/machine-learning/classic/toc.json	63	45	44	4	Machine Learning Studio (classic) Documentation;Overview;Tutorials;Samples;Concepts;How-to guides;Reference;Resources
+https://learn.microsoft.com/en-us/previous-versions/azure/media-services/toc.json	1	1	1	1	Index
+https://learn.microsoft.com/en-us/previous-versions/azure/media-services/azure-media-player/toc.json	25	19	16	2	Overview;Quickstarts;Tutorials;Concepts;Samples;Reference
+https://learn.microsoft.com/en-us/azure/azure-relay/toc.json	58	42	30	5	Azure Relay Documentation;Overview;Tutorials;Samples;Concepts;How To;Reference;Resources
+https://support.microsoft.com/en-us/authenticator/toc.json	ERR				UnicodeDecodeError
+https://learn.microsoft.com/en-us/azure/adaptive-virtual-patching/toc.json	18	16	5	2	Azure Adaptive Virtual Patching documentation;What is Azure Adaptive Virtual Patching?;Deploy an Adaptive Shield;Manage protection and mitigations;FAQ and troubleshooting;Reference;Resources
+https://learn.microsoft.com/en-us/azure/agent-grid/toc.json	19	16	3	2	Azure Agent Grid documentation;What is Azure Agent Grid?;Configure Azure Agent Grid;Reference;Support and troubleshooting;Resources
+https://learn.microsoft.com/en-us/azure/bastion/toc.json	77	59	45	5	Bastion documentation;Overview;Get Started;Design & Architecture;Security;Configure;Troubleshoot;Reference
+https://learn.microsoft.com/en-us/azure/extended-zones/toc.json	37	28	19	2	Azure Extended Zones documentation;Overview;Quickstarts;Tutorials;Concepts;How-to guides;Arc-enabled PaaS workloads in Extended Zones;Security
+https://learn.microsoft.com/en-us/azure/firewall-manager/toc.json	52	43	30	3	Azure Firewall Manager documentation;Overview;Quickstarts;Tutorials;Concepts;Deploy;How-to guides;Reference
+https://learn.microsoft.com/en-us/previous-versions/azure/internet-analyzer/toc.json	12	8	8	2	Overview;Tutorial;How-to guides;Resources
+https://learn.microsoft.com/en-us/azure/multicloud-interconnect/toc.json	14	10	6	2	Azure Multicloud Interconnect documentation;Overview;Plan;Configure;Resources
+https://learn.microsoft.com/en-us/azure/network-watcher/toc.json	121	95	71	4	Network Watcher Documentation;Get started;Monitoring;Network diagnostic tools;Flow logs;Traffic analytics;Security;Reference
+https://learn.microsoft.com/en-us/azure/peering-service/toc.json	28	21	11	3	Peering Service Documentation;Overview;Concepts;How-to-guides;Security;References;Resources
+https://learn.microsoft.com/en-us/azure/route-server/toc.json	57	47	35	3	Route Server documentation;Overview;Quickstarts;Tutorials;Concepts;How-to guides;Monitor and troubleshoot;Security
+https://learn.microsoft.com/en-us/azure/traffic-manager/toc.json	82	70	52	3	Traffic Manager documentation;Overview;Quickstarts;Tutorials;Concepts;How-to guides;Reference;Resources
+https://learn.microsoft.com/en-us/azure/virtual-network/ip-services/toc.json	91	75	58	4	Virtual Network IP Services documentation;Overview;Quickstarts;Tutorials;Concepts;How-to;Reference;Resources
+https://learn.microsoft.com/en-us/azure/virtual-network-manager/toc.json	78	61	52	4	Virtual Network Manager documentation;Get started;Deploy;Configure;Secure network traffic;Manage IP addresses (IPAM);Troubleshoot;Reference
+https://learn.microsoft.com/en-us/previous-versions/azure/power-bi-workspace-collections/toc.json	20	14	14	3	Overview;Get started;How to
+https://learn.microsoft.com/en-us/previous-versions/azure/private-5g-core/toc.json	108	86	86	3	Resources;Azure Private 5G Core documentation;Overview;Quickstarts;Tutorials;Concepts;How-to guides;Reference
+https://learn.microsoft.com/en-us/azure/role-based-access-control/toc.json	136	115	99	4	Azure RBAC documentation;Overview;Quickstarts;Tutorials;Concepts;How-to guides;Reference;Resources
+https://learn.microsoft.com/en-us/azure/security/fundamentals/toc.json	110	91	80	3	Fundamentals Documentation;Overview;Shared responsibility;AI security;Security posture management;Detect and mitigate threats;Azure platform and infrastructure;Identity management
+https://learn.microsoft.com/en-us/azure/security/develop/toc.json	43	40	40	4	Secure Development Documentation;Concepts;Resources
+https://learn.microsoft.com/en-us/security/benchmark/azure/toc.json	207	198	192	3	Microsoft cloud security benchmark;Introduction;Security controls (MCSB v2);Security baselines for Azure (MCSB v1);Security baselines for Azure compute;Security Controls (previous benchmarks);Resources
+https://learn.microsoft.com/en-us/previous-versions/azure/service-fabric-mesh/toc.json	41	32	32	3	Overview;Quickstarts;Tutorials;Concepts;How-to guides;Reference;Resources
+https://learn.microsoft.com/en-us/previous-versions/azure/azure-sql-edge/toc.json	64	45	40	4	SQL Edge Documentation;Overview;Quickstarts;Tutorials;Concepts;How to;Samples;Resources
+https://learn.microsoft.com/en-us/azure/storage/file-sync/toc.json	140	111	77	5	Azure File Sync documentation;Overview;Tutorials;Deploy;Manage;Cloud tiering;Security and networking;Data transfer and migration
+https://learn.microsoft.com/en-us/previous-versions/azure/storsimple/toc.json	4	2	2	3	StorSimple documentation;StorSimple 8000 Series
+https://learn.microsoft.com/en-us/previous-versions/azure/virtual-machines/linux/classic/toc.json	58	45	31	4	Overview;Get Started;How to;Reference;Resources
+https://learn.microsoft.com/en-us/previous-versions/azure/virtual-machines/windows/classic/toc.json	59	46	27	4	Overview;Get started;How to;Reference;Resources
+https://learn.microsoft.com/en-us/azure/confidential-computing/toc.json	121	103	69	4	Azure confidential computing;What is confidential computing?;Why might I need it?;How do I get it?;References;Partner Solutions;Resources
+https://learn.microsoft.com/en-us/azure/cost-management-billing/costs/toc.json	172	122	95	5	Cost Management documentation;Overview;General;Pricing and estimation;Reporting and analytics;Monitoring;Cost optimization;Cost allocation
+https://learn.microsoft.com/en-us/azure/cost-management-billing/reservations/toc.json	117	102	69	3	Azure Reservations documentation;Overview;Concepts;How-to guides;Reference;Resources
+https://learn.microsoft.com/en-us/azure/cost-management-billing/microsoft-customer-agreement/toc.json	33	27	26	3	Microsoft Customer Agreement documentation;Overview;Concepts;Tutorials;How-to guides
+https://learn.microsoft.com/en-us/azure/cost-management-billing/scope-level/toc.json	14	9	9	2	Centrally managed Azure Hybrid Benefit documentation;Overview;Tutorials;Concepts;How-to guides;Resources
+https://learn.microsoft.com/en-us/azure/cost-management-billing/savings-plan/toc.json	30	24	24	3	Savings plan documentation;Overview;Concepts;How-to guides
+https://learn.microsoft.com/en-us/cloud-computing/finops/toc.json	152	128	123	5	FinOps documentation;Overview;Implementing FinOps;Microsoft Fabric workspace for FinOps;FinOps toolkit;Resources
+https://learn.microsoft.com/en-us/azure/devtest/offer/toc.json	21	16	13	2	Azure Dev/Test offer Docs;Overview;Quickstart;Concepts;How-to guides;Resources
+https://learn.microsoft.com/en-us/azure/service-connector/toc.json	76	66	64	3	Service Connector documentation;Overview;Quickstarts;Tutorials;Concepts;How-to guides;Samples;Reference
+https://learn.microsoft.com/en-us/azure/spring-apps/enterprise/toc.json	202	173	161	4	Azure Spring Apps Enterprise plan documentation;Documentation for all plans;Overview;Quickstarts;Tutorials;Concepts;Security;How-to guides
+https://learn.microsoft.com/en-us/azure/spring-apps/basic-standard/toc.json	171	144	133	4	Azure Spring Apps Basic/Standard plan documentation;Documentation for all plans;Overview;Quickstarts;Tutorials;Concepts;Security;How-to guides
+https://learn.microsoft.com/en-us/azure/defender-for-iot/organizations/toc.json	194	149	142	5	Microsoft Defender for IoT for end-user organizations;Overview;Quickstarts;Concepts;Deploy OT monitoring;Tutorials;How-to guides;Reference
+https://learn.microsoft.com/en-us/azure/key-vault/general/toc.json	113	90	65	4	General;Overview;Documentation for keys, secrets, and certificates;Quickstarts;Tutorials;Samples;Concepts;How-to guides
+https://learn.microsoft.com/en-us/previous-versions/azure/industry/agriculture/toc.json	26	20	20	2	Overview;Tutorials;Concepts;How to Guides;Troubleshoot;Reference
+https://learn.microsoft.com/en-us/azure/ai-gateway/toc.json	17	14	10	2	AI Gateway documentation;Overview;Quickstart;Move AI workloads to AI Gateway;Tool governance with Agent 365;In-product documentation;Reference
+https://learn.microsoft.com/en-us/azure/artifact-signing/toc.json	21	15	15	3	Artifact Signing documentation
+https://learn.microsoft.com/en-us/azure/automanage/toc.json	35	28	27	3	Azure Automanage;Overview;Quickstarts;Tutorials;Concepts;How to;References;Resources
+https://learn.microsoft.com/en-us/azure/azure-change-tracking-inventory/toc.json	14	10	10	2	Azure Change Tracking and Inventory documentation;Overview;Get started;Quickstarts;Tutorials;Manage Change Tracking and Inventory
+https://learn.microsoft.com/en-us/azure/azure-edge-hardware-center/toc.json	19	13	8	3	Azure Edge Hardware Center Documentation
+https://learn.microsoft.com/en-us/azure/azure-large-instances/toc.json	12	9	9	2	Azure Large Instances;Overview;Getting started;Workloads
+https://learn.microsoft.com/en-us/azure/education-hub/toc.json	22	12	12	3	Azure Education Hub documentation;Overview;Quickstarts;How-to guides;Troubleshooting
+https://learn.microsoft.com/en-us/azure/firmware-analysis/toc.json	23	19	19	2	Firmware analysis;Overview;Quickstarts;Tutorial using firmware analysis with the Azure portal;Concepts;How-to guides
+https://learn.microsoft.com/en-us/azure/high-performance-computing/toc.json	38	27	26	5	High-Performance Computing on Azure;Migrate HPC workloads to Azure;HPC and AI performance and benchmarking;Remote visualization for HPC;Choose a remote visualization deployment model;AI training
+https://learn.microsoft.com/en-us/azure/import-export/toc.json	27	19	16	3	Azure Import/Export documentation;Overview;Tutorials;Concepts;How to;Reference;Resources
+https://learn.microsoft.com/en-us/azure/microsoft-discovery/toc.json	208	176	109	3	Overview;Quickstarts;Tutorials;Onboarding user guide;Agents;Projects and shared sessions;Tools;Data and knowledge
+https://learn.microsoft.com/en-us/azure/migration/toc.json	42	34	27	5	Microsoft Azure Migration Hub
+https://learn.microsoft.com/en-us/azure/oracle/toc.json	49	39	32	3	Oracle on Azure Documentation;Overview;Oracle on Azure Virtual Machines;Oracle Database@Azure;Azure Workload Center for Oracle (Preview)
+https://learn.microsoft.com/en-us/azure/planetary-computer/toc.json	56	48	47	3	Microsoft Planetary Computer Pro;About Microsoft Planetary Computer Pro;Deploy & set up;Create a STAC collection;Ingest data;Configure collections for visualization;Connect and build applications;Working with data cubes
+https://learn.microsoft.com/en-us/previous-versions/azure/private-multi-access-edge-compute-mec/toc.json	4	3	3	3	Azure private multi-access edge compute documentation
+https://learn.microsoft.com/en-us/azure/storage-discovery/toc.json	25	17	15	3	Azure Storage Discovery documentation;Overview;Concepts;Tutorials;How-To;Resources
+https://learn.microsoft.com/en-us/cli/azure/toc.json	115	96	72	4	Azure CLI;Overview;What's new;Install;How-to guides;Tutorials;Samples;Survey guidance
+https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/toc.json	111	93	78	4	Azure Developer CLI
+https://learn.microsoft.com/en-us/azure/developer/terraform/toc.json	288	165	60	5	Terraform on Azure documentation;Overview;Install and Configure;Tools for Terraform;Quickstarts;Samples;Concepts;How-to guides
+https://learn.microsoft.com/en-us/azure/well-architected/toc.json	175	158	158	5	Microsoft Azure Well-Architected Framework
+https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/toc.json	202	162	138	8	What is the Cloud Adoption Framework?;What's new;Why Azure?;Azure foundation;Common scenarios;Resources
+https://learn.microsoft.com/en-us/azure/developer/javascript/toc.json	66	55	36	5	Azure for JavaScript & Node.js developers
+https://learn.microsoft.com/en-us/azure/developer/python/toc.json	130	101	72	4	Azure for Python developers;Get started;Azure AI apps;Web;Data;Containers;Logs;Azure SDK for Python
+https://learn.microsoft.com/en-us/azure/developer/rust/toc.json	25	18	16	5	Azure for Rust developers
+https://learn.microsoft.com/en-us/entra/workload-id/toc.json	36	30	27	3	Microsoft Entra Workload ID documentation;Overview;Concepts;How-to guides
+https://learn.microsoft.com/en-us/azure/templates/toc.json	61225	44330	44330	13	Overview;Change log;Reference
+https://learn.microsoft.com/en-us/rest/api/azure/toc.json	149401	143727	26786	7	Getting Started with REST;Advisor;Microsoft Foundry;AKS;Analysis Services;AI Gateway;AI Infrastructure Optimization;API Center
+https://learn.microsoft.com/en-us/azure/reliability/toc.json	152	129	95	4	Azure reliability documentation;Overview;Reliability guides for Azure services;Azure regions;Azure availability zones;Reliability concepts;Resources
+https://learn.microsoft.com/en-us/azure/quotas/toc.json	33	26	16	3	Azure Quotas documentation;Overview;Quickstarts;How-to guides;Quota Groups;Reference;Resources
+https://learn.microsoft.com/en-us/azure/ai-services/face/toc.json	67	52	38	3	Azure Face documentation;Overview;Concepts;How-to guides;Tutorials;Scenario deep-dives;Samples;Responsible use of AI
