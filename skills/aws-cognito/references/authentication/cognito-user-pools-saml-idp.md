@@ -15,7 +15,9 @@ With managed login, Amazon Cognito authenticates local and third-party IdP users
 
 ### Quick reference for IdP configuration
 
-You must configure your SAML IdP to accept request and send responses to your user pool. The documentation for your SAML IdP contains information about how to add your user pool as a relying party or application for your SAML 2.0 IdP. The documentation that follows provides the values that you must provide for the SP entity ID and assertion consumer service (ACS) URL.User pool SAML values quick reference
+You must configure your SAML IdP to accept request and send responses to your user pool. The documentation for your SAML IdP contains information about how to add your user pool as a relying party or application for your SAML 2.0 IdP. The documentation that follows provides the values that you must provide for the SP entity ID and assertion consumer service (ACS) URL.
+
+User pool SAML values quick reference
 
 **SP entity ID**  
 
@@ -51,6 +53,7 @@ If your users can't sign in after their `NameID` changes, delete their user prof
 
 - Source: https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-saml-idp.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-saml-idp.md; retrieved 2026-12-11; guide Document history latest entry 2026-11-10)
 - The source marks user input placeholders with `{{...}}`; they are kept verbatim.
+- Mechanical change: in the Markdown twin, the caption "User pool SAML values quick reference" is joined to the preceding sentence ("... (ACS) URL.User pool SAML values quick reference"); it is written as a separate paragraph. The wording is unchanged.
 - Mechanical change: heading levels are shifted under the template sections; the **Topics** link lists at the start of pages and sections are omitted; callouts are written as GitHub alerts; the wording is unchanged.
 - Omitted: the figures (images) of the source page are not reproduced; the sentences that refer to them are kept.
 - Distinction: this page describes Amazon Cognito user pools as an AWS service. For a TypeScript authentication library see the `better-auth` skill, for Supabase Auth the `supabase` skill, and for Google Cloud Identity Platform the `gcp-security` skill.

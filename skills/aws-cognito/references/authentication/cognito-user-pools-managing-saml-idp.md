@@ -64,8 +64,10 @@ Use the following commands to create and manage a SAML identity provider (IdP).
 
   Where `details.json` contains:
 
+  Adapted (not in the official docs): the `"ProviderDetails":` key is removed so that the file is a JSON object.
+
   ```
-  "ProviderDetails": { 
+  { 
         "MetadataFile": "{{<SAML metadata XML>}}",
         "IDPSignout" : "{{true}}",
         "RequestSigningAlgorithm" : "rsa-sha256",
@@ -87,8 +89,10 @@ Use the following commands to create and manage a SAML identity provider (IdP).
 
   Where `details.json` contains:
 
+  Adapted (not in the official docs): the `"ProviderDetails":` key is removed so that the file is a JSON object.
+
   ```
-  "ProviderDetails": { 
+  { 
         "MetadataFile": "{{<SAML metadata XML>}}",
         "IDPSignout" : "{{true}}",
         "RequestSigningAlgorithm" : "rsa-sha256",
@@ -131,6 +135,7 @@ Use the following commands to create and manage a SAML identity provider (IdP).
 - Source: https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managing-saml-idp.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managing-saml-idp.md; retrieved 2026-12-11; guide Document history latest entry 2026-11-10)
 - The source marks user input placeholders with `{{...}}`; they are kept verbatim.
 - Mechanical change: heading levels are shifted under the template sections; tabs are written as sub-headings; callouts are written as GitHub alerts; list markers `+` are written as `-`; the wording is unchanged.
+- Adapted (not in the official docs): in both `details.json` examples, the source writes the property fragment `"ProviderDetails": { ... }`; the `"ProviderDetails":` key is removed so that the file is a JSON object. Basis: `--provider-details` is the `ProviderDetails` member of the `CreateIdentityProvider` / `UpdateIdentityProvider` request, whose shape `ProviderDetailsType` is a map of string to string in the pinned API model (`aws/api-models-aws` commit `5f67801665323ce243c208079783ed895324e99a`, `cognito-identity-provider-2016-04-18.json`), so the file must hold the map itself (keys such as `MetadataFile` at the top level).
 - Omitted: the "To delete an IdP" block (the `aws cognito-idp delete-identity-provider` example and the `DeleteIdentityProvider` operation) and the console procedure "To delete a SAML provider" with its introduction, because they are examples that delete an identity provider.
 - Distinction: this page describes Amazon Cognito user pools as an AWS service. For a TypeScript authentication library see the `better-auth` skill, for Supabase Auth the `supabase` skill, and for Google Cloud Identity Platform the `gcp-security` skill.
 

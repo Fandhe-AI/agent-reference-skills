@@ -63,9 +63,11 @@ Your SAML IdP must include the following claims in the SAML assertion.
   A `Format` in your IdP `NameID` claim of `urn:oasis:names:tc:SAML:1.1:nameid-format:persistent` indicates that your IdP is passing an unchanging value. Amazon Cognito doesn't require this format declaration, and assigns a format of `urn:oasis:names:tc:SAML:1.1:nameid-format:unspecified` if your IdP doesn't specify a format of the `NameID` claim. This behavior complies with section 2.2.2 *Complex Type NameIDType*, of [the SAML 2.0 specification](https://groups.oasis-open.org/higherlogic/ws/public/download/35711/sstc-saml-core-errata-2.0-wd-06-diff.pdf/latest).
 - An `AudienceRestriction` claim with an `Audience` value that sets your user pool SP entity ID as the target of the response.
 
+  Adapted (not in the official docs): the missing closing tag `</saml:Audience>` is added.
+
   ```xml
   <saml:AudienceRestriction>
-    <saml:Audience> urn:amazon:cognito:sp:{{us-east-1_EXAMPLE}}
+    <saml:Audience> urn:amazon:cognito:sp:{{us-east-1_EXAMPLE}}</saml:Audience>
   </saml:AudienceRestriction>
   ```
 - For SP-initiated single sign-on, a `Response` element with an `InResponseTo` value of the original SAML request ID.
@@ -130,6 +132,7 @@ Amazon Cognito caches SAML metadata for up to six hours when you provide metadat
 
 - Source: https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-saml-idp-things-to-know.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-saml-idp-things-to-know.md; retrieved 2026-12-11; guide Document history latest entry 2026-11-10)
 - The source marks user input placeholders with `{{...}}`; they are kept verbatim.
+- Adapted (not in the official docs): in the `AudienceRestriction` example, the source opens `<saml:Audience>` but does not close it before `</saml:AudienceRestriction>`; the closing tag `</saml:Audience>` is added because an XML element that is opened must be closed for the document to be well-formed (XML 1.0, section 3).
 - Mechanical change: heading levels are shifted under the template sections; callouts are written as GitHub alerts; list markers `+` are written as `-`; the wording is unchanged.
 - Distinction: this page describes Amazon Cognito user pools as an AWS service. For a TypeScript authentication library see the `better-auth` skill, for Supabase Auth the `supabase` skill, and for Google Cloud Identity Platform the `gcp-security` skill.
 

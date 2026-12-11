@@ -44,10 +44,12 @@ Your SAML provider might send a `LogoutResponse` with more than one `AuthnStatem
 
 Configure single logout with the `IDPSignout` parameter of a [CreateIdentityProvider](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_CreateIdentityProvider.html) or [UpdateIdentityProvider](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_UpdateIdentityProvider.html) API request. The following is an example `ProviderDetails` of an IdP that supports SAML single logout.
 
+Adapted (not in the official docs): the duplicated comma after `"IDPSignout" : "{{true}}"` is removed.
+
 ```json
 "ProviderDetails": { 
       "MetadataURL" : "{{https://myidp.example.com/saml/metadata}}",
-      "IDPSignout" : "{{true}}",,
+      "IDPSignout" : "{{true}}",
       "RequestSigningAlgorithm" : "rsa-sha256",
       "EncryptedResponses" : "{{true}}",
       "IDPInit" : "{{true}}"
@@ -59,6 +61,7 @@ Configure single logout with the `IDPSignout` parameter of a [CreateIdentityProv
 - Source: https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-saml-idp-sign-out.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-saml-idp-sign-out.md; retrieved 2026-12-11; guide Document history latest entry 2026-11-10)
 - The source marks user input placeholders with `{{...}}`; they are kept verbatim.
 - Mechanical change: heading levels are shifted under the template sections; tabs are written as sub-headings; the wording is unchanged.
+- Adapted (not in the official docs): the source writes `"IDPSignout" : "{{true}}",,` with two commas; one comma is removed because a JSON object member list allows only one comma between members (JSON syntax, RFC 8259 section 4).
 - Omitted: the figures (images) of the source page are not reproduced; the sentences that refer to them are kept.
 - Distinction: this page describes Amazon Cognito user pools as an AWS service. For a TypeScript authentication library see the `better-auth` skill, for Supabase Auth the `supabase` skill, and for Google Cloud Identity Platform the `gcp-security` skill.
 
