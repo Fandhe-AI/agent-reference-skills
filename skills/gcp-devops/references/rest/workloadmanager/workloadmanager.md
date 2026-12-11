@@ -36,7 +36,7 @@ Base URL: `https://workloadmanager.googleapis.com`. Methods are listed by `id`; 
 
 - Versions: v1
 - `GET https://workloadmanager.googleapis.com/v1/{+parent}/actuations`
-- Lists Actuations in the parent `projects/{projectsId}/locations/{locationsId}/deployments/{deploymentsId}`, location and deployment. (Corrected from the Discovery document; the original description is quoted in Notes.)
+- Lists Actuations in the parent `projects/{projectsId}/locations/{locationsId}/deployments/{deploymentsId}`. (Corrected from the Discovery document; the original description is quoted in Notes.)
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `ListActuationsResponse`
 
@@ -449,7 +449,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The system id of the SAP system resource to delete. Formatted as. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/insights/{insightsId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
+| `name` | path | string | yes | Required. The system id of the SAP system resource to delete. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/insights/{insightsId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
 | `requestId` | query | string | no | Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). |
 
 ### `workloadmanager.projects.locations.insights.writeInsight` parameters
