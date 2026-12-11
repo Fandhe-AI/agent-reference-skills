@@ -30,8 +30,8 @@ You can use message templates to insert placeholders into your messages. Amazon 
 
 |  Description  |  Token  | Message type | 
 | --- | --- | --- | 
-| Verification code | {\#\#\#\#} | Verification, confirmation, and MFA messages | 
-| Temporary password | {\#\#\#\#} | Forgot-password and invitation messages | 
+| Verification code | {\#\#\#\#} | Verification, confirmation, forgot-password, and MFA messages | 
+| Temporary password | {\#\#\#\#} | Invitation messages | 
 | User name | {username} | Invitation and advanced security messages | 
 
 One of the available automated responses with [threat protection](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pool-settings-threat-protection.html) is to notify the user that Amazon Cognito detected potentially malicious activity. You can use advanced security template placeholders to do the following:
@@ -177,6 +177,7 @@ The Amazon Cognito console adds a similar policy for you when you select an Amaz
 - Source: https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pool-settings-message-customizations.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pool-settings-message-customizations.md; retrieved 2026-12-11; guide Document history latest entry 2026-11-10)
 - The source marks user input placeholders with `{{...}}`; they are kept verbatim.
 - Mechanical change: heading levels are shifted under the template sections; tabs are written as sub-headings; the **Topics** link lists at the start of pages and sections are omitted; callouts are written as GitHub alerts; list markers `+` are written as `-`; the wording is unchanged.
+- Corrected from the official docs: the source lists "Forgot-password" under the temporary password placeholder; the ForgotPassword API (https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_ForgotPassword.html, retrieved 2026-12-12) sends a confirmation code that the app passes to ConfirmForgotPassword, not a temporary password, so the row is moved to the verification code placeholder.
 
 ## Related
 

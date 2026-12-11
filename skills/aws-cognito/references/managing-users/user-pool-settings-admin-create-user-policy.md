@@ -55,7 +55,7 @@ The following example, when added to a full API request body, sets a user pool w
    }
 ```
 
-The following additional parameters of a [CreateUserPool](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_CreateUserPool.html) or [UpdateUserPool](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_UpdateUserPool.html) API request govern the creation of new users.
+The following additional parameters of a [CreateUserPool](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_CreateUserPool.html) or [UpdateUserPool](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_UpdateUserPool.html) API request govern the creation of new users. `Schema` is accepted only by `CreateUserPool`; to add custom attributes to an existing user pool, use [AddCustomAttributes](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_AddCustomAttributes.html).
 
 [AutoVerifiedAttributes](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_CreateUserPool.html#CognitoUserPools-CreateUserPool-request-AutoVerifiedAttributes)  
 The attributes, email addresses or phone numbers, that you want to [automatically send a message to](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-email-phone-verification.html#user-pool-settings-email-phone-verification.title) when you register a new user.
@@ -78,6 +78,7 @@ This parameter also sets the required attributes for your user pool. The followi
 
 - Source: https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-admin-create-user-policy.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-admin-create-user-policy.md; retrieved 2026-12-11; guide Document history latest entry 2026-11-10)
 - Mechanical change: heading levels are shifted under the template sections; tabs are written as sub-headings; the wording is unchanged.
+- Corrected from the official docs: the source presents `Schema` as a parameter of `CreateUserPool` or `UpdateUserPool`; the UpdateUserPool request syntax (https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_UpdateUserPool.html, retrieved 2026-12-12) has no `Schema` parameter, and AddCustomAttributes adds custom attributes to an existing pool.
 
 ## Related
 

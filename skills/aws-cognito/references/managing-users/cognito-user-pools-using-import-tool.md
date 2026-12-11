@@ -542,7 +542,7 @@ The following steps describe how to view the user pool import results.
 
 #### Interpreting the results
 
-Successfully imported users have their status set to "PasswordReset".
+Successfully imported users have their status set to "PasswordReset", except users imported with password hashes or with an available passwordless sign-in factor, whose status is `CONFIRMED`.
 
 In the following cases, the user will not be imported, but the import job will continue:
 - No auto-verified attributes are set to `true`.
@@ -556,7 +556,7 @@ In the following cases, the import job will fail:
 
 ### Requiring imported users to reset their passwords
 
-If your user pool only offers password-based sign-in, users must reset their passwords after they are imported. The first time they sign in, they can enter *any* password. Amazon Cognito prompts them to enter a new password in the API response to the sign-in request from your application.
+If you didn't import password hashes and your user pool only offers password-based sign-in, users must reset their passwords after they are imported. The first time they sign in, they can enter *any* password. Amazon Cognito prompts them to enter a new password in the API response to the sign-in request from your application.
 
 If your user pool has passwordless authentication factors, Amazon Cognito defaults to those for imported users. They're not prompted for a new password, and can sign in immediately with a passwordless email or SMS OTP. You can also prompt users to set a password so that they can complete other sign-in methods like username-password and passkey. The following conditions apply to passwordless sign-in after user import.
 
@@ -753,6 +753,7 @@ Amazon Cognito applies additional security measures to imported password hashes:
 - Mechanical change: heading levels are shifted under the template sections; tabs are written as sub-headings; the **Topics** link lists at the start of pages and sections are omitted; callouts are written as GitHub alerts; list markers `+` are written as `-`; links to anchors within the page are written with the page URL; the wording is unchanged.
 - Distinction: IAM roles and policies, and AWS STS, are covered by the `aws-iam` skill; this page covers the Amazon Cognito user pool side only.
 - Distinction: this page describes user accounts in an Amazon Cognito user pool as an AWS service. For a TypeScript authentication library see the `better-auth` skill, for Supabase Auth the `supabase` skill, and for Google Cloud Identity Platform the `gcp-security` skill.
+- Corrected from the official docs: the source states that imported users are in "PasswordReset" status and must reset passwords in all cases; the same page (Importing users with password hashes) states that users imported with password hashes are created as `CONFIRMED` and sign in with their existing passwords, so the statements are limited to imports without hashes and without an available passwordless factor.
 
 ## Related
 

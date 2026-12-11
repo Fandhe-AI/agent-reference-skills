@@ -77,7 +77,7 @@ The following procedure updates your configuration with the [ UpdateUserPool](ht
 
 1. Capture the existing state of your user pool with [ DescribeUserPool](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_DescribeUserPool.html).
 
-1. Format the output of `DescribeUserPool` to match the [ request parameters](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_UpdateUserPool.html#API_UpdateUserPool_RequestSyntax) of `UpdateUserPool`. Remove the following top-level fields and their child objects from the output JSON.
+1. Format the output of `DescribeUserPool` to match the [ request parameters](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_UpdateUserPool.html#API_UpdateUserPool_RequestSyntax) of `UpdateUserPool`. Remove the `UserPool` wrapper object so that its fields are at the top level, then remove the following top-level fields and their child objects from the output JSON.
    - `Arn`
    - `CreationDate`
    - `CustomDomain`
@@ -86,7 +86,7 @@ The following procedure updates your configuration with the [ UpdateUserPool](ht
      - Update this field with the [UpdateUserPoolDomain](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_UpdateUserPoolDomain.html) API operation.
    - `EmailConfigurationFailure`
    - `EstimatedNumberOfUsers`
-   - `Id`
+   - `Id` (copy its value to the top-level `UserPoolId` field before you remove it)
    - `LastModifiedDate`
    - `Name`
    - `SchemaAttributes`
@@ -119,6 +119,7 @@ aws cognito-idp update-user-pool-client --generate-cli-skeleton --output json
 - Mechanical change: heading levels are shifted under the template sections; the **Topics** link lists at the start of pages and sections are omitted; callouts are written as GitHub alerts; list markers `+` are written as `-`; the wording is unchanged.
 - Distinction: this page describes user accounts in an Amazon Cognito user pool as an AWS service. For a TypeScript authentication library see the `better-auth` skill, for Supabase Auth the `supabase` skill, and for Google Cloud Identity Platform the `gcp-security` skill.
 - Omitted: the sentence saying that changing a client secret requires a new app client, because a confidential app client can hold up to two secrets for rotation (AddUserPoolClientSecret).
+- Corrected from the official docs: the source removes `Id` without adding `UserPoolId`, and does not mention the `UserPool` wrapper of the DescribeUserPool output; the UpdateUserPool request syntax (https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_UpdateUserPool.html, retrieved 2026-12-12) requires a top-level `UserPoolId`.
 
 ## Related
 

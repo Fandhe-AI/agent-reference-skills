@@ -191,7 +191,7 @@ Create a new user pool with the [CreateUserPool](https://docs.aws.amazon.com/cog
 
 ###### Preferred username (API/SDK)
 
-The Amazon Cognito console creates user pools without `preferred_username` as an alias. To create user pools with a `preferred_username` alias, set up user pools with [CreateUserPool](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_CreateUserPool.html) API requests in an AWS SDK. To support the creation of preferred username attributes at sign-up, set `preferred_username` as a required attribute. In the managed login sign-up form, Amazon Cognito prompts new users to provide values for required attributes. You *can* set `preferred_username` as a required attribute in the Amazon Cognito console, but this doesn't make it available as an alias.
+The Amazon Cognito console creates user pools without `preferred_username` as an alias. To create user pools with a `preferred_username` alias, set up user pools with [CreateUserPool](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_CreateUserPool.html) API requests in an AWS SDK. To support the creation of preferred username attributes at sign-up, you can instead set `preferred_username` as a required attribute. A required attribute and an alias are separate choices: you can select `preferred_username` as required or as an alias, but not both. In the managed login sign-up form, Amazon Cognito prompts new users to provide values for required attributes. You *can* set `preferred_username` as a required attribute in the Amazon Cognito console, but this doesn't make it available as an alias.
 
 **Configure as an alias**  
 Configure `preferred_username` as an alias in the `AliasAttributes` parameter of a `CreateUserPool` request as shown. Remove any values that you don't want as alias attributes from the list.
@@ -430,6 +430,7 @@ You can change attribute permissions and scopes after you have created your user
 - Corrected from the official docs: the source says "in the `SchemaAttributes` parameter of a"; https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_CreateUserPool.html (retrieved 2026-12-12) names the CreateUserPool request parameter `Schema`.
 - Corrected from the official docs: the source says "in the `SchemaAttributes` property of"; https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_CreateUserPool.html (retrieved 2026-12-12) names the CreateUserPool request parameter `Schema`.
 - Omitted: the callout saying boolean and `DateTime` custom attribute types are only available in the `SchemaAttributes` property of CreateUserPool and UpdateUserPool requests, because UpdateUserPool has no schema parameter; custom attributes are added to an existing pool with AddCustomAttributes (https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_AddCustomAttributes.html, retrieved 2026-12-12).
+- Corrected from the official docs: the source reads as if `preferred_username` should be required while also being configured as an alias; the same page states that it can be selected as required or as an alias, but not both, so the two configurations are presented as alternatives.
 
 ## Related
 
