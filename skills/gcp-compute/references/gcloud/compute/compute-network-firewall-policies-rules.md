@@ -56,7 +56,7 @@ EXAMPLES
           --project=PROJECT_ID
 
     To create a rule with priority PRIORITY_ID in a regional network firewall policy
-    with name my-region-policy and description example rule, in region
+    with name FIREWALL_POLICY_ID and description example rule, in region
     region-a, run:
 
         $ gcloud compute network-firewall-policies rules create PRIORITY_ID \

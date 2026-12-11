@@ -95,7 +95,7 @@ SYNOPSIS
 
 EXAMPLES
     To create a regional network policy named my-region-policy under project
-    with ID test-project, in region my-region, run:
+    with ID PROJECT_ID, in region my-region, run:
 
         $ gcloud beta compute network-policies create my-region-policy \
             --project=PROJECT_ID --region=my-region
