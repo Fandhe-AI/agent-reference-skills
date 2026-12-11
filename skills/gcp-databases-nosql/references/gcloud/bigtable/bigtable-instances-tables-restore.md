@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud bigtable instances tables restore
 
-Adapted (not in the official docs): in this help text, the `restore` example names the target project with the `PROJECT_ID` placeholder (`SOURCE_PROJECT_ID` and `DESTINATION_PROJECT_ID` in the cross-project example); example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `restore` example names the target project with the `PROJECT_ID` placeholder; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -41,9 +41,9 @@ EXAMPLES
     run:
 
         $ gcloud bigtable instances tables restore \
-            --source=projects/SOURCE_PROJECT_ID/instances/instance1/clusters/cluster1/backups/backup1 \
-            --destination=projects/DESTINATION_PROJECT_ID/instances/instance2/tables/table2 \
-            --project=DESTINATION_PROJECT_ID
+            --source=projects/PROJECT_ID/instances/instance1/clusters/cluster1/backups/backup1 \
+            --destination=projects/PROJECT_ID/instances/instance2/tables/table2 \
+            --project=PROJECT_ID
 
 REQUIRED FLAGS
      Table resource - The destination to restore to. The arguments in this
