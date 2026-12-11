@@ -320,7 +320,6 @@ SYNOPSIS
 
 | Command | Argument | Help section | Description |
 | --- | --- | --- | --- |
-| `gcloud compute ssh` | `[USER@]INSTANCE` | POSITIONAL ARGUMENTS | Specifies the instance to SSH into. |
 | `gcloud compute ssh` | `[-- SSH_ARGS ...]` | POSITIONAL ARGUMENTS | Flags and positionals passed to the underlying ssh implementation. |
 | `gcloud compute ssh` | `--command=COMMAND` | FLAGS | A command to run on the virtual machine. |
 | `gcloud compute ssh` | `--container=CONTAINER` | FLAGS | The name or ID of a container inside of the virtual machine instance to connect to. |
