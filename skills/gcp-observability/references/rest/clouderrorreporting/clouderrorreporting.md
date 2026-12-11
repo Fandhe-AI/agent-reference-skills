@@ -12,6 +12,7 @@ Base URL: `https://clouderrorreporting.googleapis.com`. Methods are listed by `i
 
 - Versions: v1beta1
 - `DELETE https://clouderrorreporting.googleapis.com/v1beta1/{+projectName}/events`
+- Route of this method (from its `flatPath`; another method shares the URL template above): `DELETE https://clouderrorreporting.googleapis.com/v1beta1/projects/{projectsId}/events`
 - Deletes all error events of a given project.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `DeleteEventsResponse`
@@ -20,6 +21,7 @@ Base URL: `https://clouderrorreporting.googleapis.com`. Methods are listed by `i
 
 - Versions: v1beta1
 - `GET https://clouderrorreporting.googleapis.com/v1beta1/{+projectName}/events`
+- Route of this method (from its `flatPath`; another method shares the URL template above): `GET https://clouderrorreporting.googleapis.com/v1beta1/projects/{projectsId}/events`
 - Lists the specified events.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `ListEventsResponse`
@@ -36,6 +38,7 @@ Base URL: `https://clouderrorreporting.googleapis.com`. Methods are listed by `i
 
 - Versions: v1beta1
 - `GET https://clouderrorreporting.googleapis.com/v1beta1/{+projectName}/groupStats`
+- Route of this method (from its `flatPath`; another method shares the URL template above): `GET https://clouderrorreporting.googleapis.com/v1beta1/projects/{projectsId}/groupStats`
 - Lists the specified groups.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `ListGroupStatsResponse`
@@ -53,6 +56,7 @@ Base URL: `https://clouderrorreporting.googleapis.com`. Methods are listed by `i
 
 - Versions: v1beta1
 - `PUT https://clouderrorreporting.googleapis.com/v1beta1/{+name}`
+- Route of this method (from its `flatPath`; another method shares the URL template above): `PUT https://clouderrorreporting.googleapis.com/v1beta1/projects/{projectsId}/groups/{groupsId}`
 - Replace the data for the specified group. Fails if the group does not exist.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: `ErrorGroup`; Response: `ErrorGroup`
@@ -61,6 +65,7 @@ Base URL: `https://clouderrorreporting.googleapis.com`. Methods are listed by `i
 
 - Versions: v1beta1
 - `DELETE https://clouderrorreporting.googleapis.com/v1beta1/{+projectName}/events`
+- Route of this method (from its `flatPath`; another method shares the URL template above): `DELETE https://clouderrorreporting.googleapis.com/v1beta1/projects/{projectsId}/locations/{locationsId}/events`
 - Deletes all error events of a given project.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `DeleteEventsResponse`
@@ -69,6 +74,7 @@ Base URL: `https://clouderrorreporting.googleapis.com`. Methods are listed by `i
 
 - Versions: v1beta1
 - `GET https://clouderrorreporting.googleapis.com/v1beta1/{+projectName}/events`
+- Route of this method (from its `flatPath`; another method shares the URL template above): `GET https://clouderrorreporting.googleapis.com/v1beta1/projects/{projectsId}/locations/{locationsId}/events`
 - Lists the specified events.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `ListEventsResponse`
@@ -77,6 +83,7 @@ Base URL: `https://clouderrorreporting.googleapis.com`. Methods are listed by `i
 
 - Versions: v1beta1
 - `GET https://clouderrorreporting.googleapis.com/v1beta1/{+projectName}/groupStats`
+- Route of this method (from its `flatPath`; another method shares the URL template above): `GET https://clouderrorreporting.googleapis.com/v1beta1/projects/{projectsId}/locations/{locationsId}/groupStats`
 - Lists the specified groups.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `ListGroupStatsResponse`
@@ -94,6 +101,7 @@ Base URL: `https://clouderrorreporting.googleapis.com`. Methods are listed by `i
 
 - Versions: v1beta1
 - `PUT https://clouderrorreporting.googleapis.com/v1beta1/{+name}`
+- Route of this method (from its `flatPath`; another method shares the URL template above): `PUT https://clouderrorreporting.googleapis.com/v1beta1/projects/{projectsId}/locations/{locationsId}/groups/{groupsId}`
 - Replace the data for the specified group. Fails if the group does not exist.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: `ErrorGroup`; Response: `ErrorGroup`
@@ -162,7 +170,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | The group resource name. The identifier is derived from key parts of the error-log content and is treated as Service Data. For information about how Service Data is handled, see Google Cloud Privacy Notice (https://cloud.google.com/terms/cloud-privacy-notice). For a list of supported locations, see Supported Regions (https://cloud.google.com/logging/docs/region-support). `global` is the default when unspecified. This route takes `projects/{projectsId}/groups/{groupsId}` (from its `flatPath`); for `projects/{projectsId}/locations/{locationsId}/groups/{groupsId}`, use `clouderrorreporting.projects.locations.groups.update`. (Shortened from the Discovery description, which lists the forms of both routes; see Notes.) |
+| `name` | path | string | yes | The group resource name. In the group resource name, the `group_id` is a unique identifier for a particular error group. The identifier is derived from key parts of the error-log content and is treated as Service Data. For information about how Service Data is handled, see Google Cloud Privacy Notice (https://cloud.google.com/terms/cloud-privacy-notice). For a list of supported locations, see Supported Regions (https://cloud.google.com/logging/docs/region-support). `global` is the default when unspecified. This route takes `projects/{projectsId}/groups/{groupsId}` (from its `flatPath`); for `projects/{projectsId}/locations/{locationsId}/groups/{groupsId}`, use `clouderrorreporting.projects.locations.groups.update`. (Shortened from the Discovery description, which lists the forms of both routes; see Notes.) |
 
 ### `clouderrorreporting.projects.locations.deleteEvents` parameters
 
@@ -210,7 +218,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | The group resource name. The identifier is derived from key parts of the error-log content and is treated as Service Data. For information about how Service Data is handled, see Google Cloud Privacy Notice (https://cloud.google.com/terms/cloud-privacy-notice). For a list of supported locations, see Supported Regions (https://cloud.google.com/logging/docs/region-support). `global` is the default when unspecified. This route takes `projects/{projectsId}/locations/{locationsId}/groups/{groupsId}` (from its `flatPath`); for `projects/{projectsId}/groups/{groupsId}`, use `clouderrorreporting.projects.groups.update`. (Shortened from the Discovery description, which lists the forms of both routes; see Notes.) |
+| `name` | path | string | yes | The group resource name. In the group resource name, the `group_id` is a unique identifier for a particular error group. The identifier is derived from key parts of the error-log content and is treated as Service Data. For information about how Service Data is handled, see Google Cloud Privacy Notice (https://cloud.google.com/terms/cloud-privacy-notice). For a list of supported locations, see Supported Regions (https://cloud.google.com/logging/docs/region-support). `global` is the default when unspecified. This route takes `projects/{projectsId}/locations/{locationsId}/groups/{groupsId}` (from its `flatPath`); for `projects/{projectsId}/groups/{groupsId}`, use `clouderrorreporting.projects.groups.update`. (Shortened from the Discovery description, which lists the forms of both routes; see Notes.) |
 
 ## Notes
 
