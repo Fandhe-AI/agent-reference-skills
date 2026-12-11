@@ -667,7 +667,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://aiplatform.googleapis.com/v1/{+name}:cancel`
 - Cancels a BatchPredictionJob. Starts asynchronous cancellation on the BatchPredictionJob. The server makes the best effort to cancel the job, but success is not guaranteed. Clients can use JobService.GetBatchPredictionJob or other methods to check whether the cancellation succeeded or whether the job completed despite cancellation. On a successful cancellation, the BatchPredictionJob is not deleted;instead its BatchPredictionJob.state is set to `CANCELLED`. Any files already outputted by the job are not deleted.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudAiplatformV1CancelBatchPredictionJobRequest` (v1)](../../rest-schemas/aiplatform/aiplatform-4.md#googlecloudaiplatformv1cancelbatchpredictionjobrequest), [`GoogleCloudAiplatformV1beta1CancelBatchPredictionJobRequest` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-14.md#googlecloudaiplatformv1beta1cancelbatchpredictionjobrequest); Response: `GoogleProtobufEmpty`
+- Request: [`GoogleCloudAiplatformV1CancelBatchPredictionJobRequest` (v1)](../../rest-schemas/aiplatform/aiplatform-4.md#googlecloudaiplatformv1cancelbatchpredictionjobrequest), [`GoogleCloudAiplatformV1beta1CancelBatchPredictionJobRequest` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-15.md#googlecloudaiplatformv1beta1cancelbatchpredictionjobrequest); Response: `GoogleProtobufEmpty`
 
 ### `aiplatform.projects.locations.batchPredictionJobs.create`
 
@@ -708,7 +708,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://aiplatform.googleapis.com/v1/{+parent}/cachedContents`
 - Creates cached content, this call will initialize the cached content in the data storage, and users need to pay for the cache data storage.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudAiplatformV1CachedContent` (v1)](../../rest-schemas/aiplatform/aiplatform-4.md#googlecloudaiplatformv1cachedcontent), [`GoogleCloudAiplatformV1beta1CachedContent` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-14.md#googlecloudaiplatformv1beta1cachedcontent); Response: [`GoogleCloudAiplatformV1CachedContent` (v1)](../../rest-schemas/aiplatform/aiplatform-4.md#googlecloudaiplatformv1cachedcontent), [`GoogleCloudAiplatformV1beta1CachedContent` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-14.md#googlecloudaiplatformv1beta1cachedcontent)
+- Request: [`GoogleCloudAiplatformV1CachedContent` (v1)](../../rest-schemas/aiplatform/aiplatform-4.md#googlecloudaiplatformv1cachedcontent), [`GoogleCloudAiplatformV1beta1CachedContent` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-15.md#googlecloudaiplatformv1beta1cachedcontent); Response: [`GoogleCloudAiplatformV1CachedContent` (v1)](../../rest-schemas/aiplatform/aiplatform-4.md#googlecloudaiplatformv1cachedcontent), [`GoogleCloudAiplatformV1beta1CachedContent` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-15.md#googlecloudaiplatformv1beta1cachedcontent)
 
 ### `aiplatform.projects.locations.cachedContents.delete`
 
@@ -724,7 +724,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://aiplatform.googleapis.com/v1/{+name}`
 - Gets cached content configurations
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: [`GoogleCloudAiplatformV1CachedContent` (v1)](../../rest-schemas/aiplatform/aiplatform-4.md#googlecloudaiplatformv1cachedcontent), [`GoogleCloudAiplatformV1beta1CachedContent` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-14.md#googlecloudaiplatformv1beta1cachedcontent)
+- Request: —; Response: [`GoogleCloudAiplatformV1CachedContent` (v1)](../../rest-schemas/aiplatform/aiplatform-4.md#googlecloudaiplatformv1cachedcontent), [`GoogleCloudAiplatformV1beta1CachedContent` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-15.md#googlecloudaiplatformv1beta1cachedcontent)
 
 ### `aiplatform.projects.locations.cachedContents.list`
 
@@ -740,7 +740,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `PATCH https://aiplatform.googleapis.com/v1/{+name}`
 - Updates cached content configurations
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudAiplatformV1CachedContent` (v1)](../../rest-schemas/aiplatform/aiplatform-4.md#googlecloudaiplatformv1cachedcontent), [`GoogleCloudAiplatformV1beta1CachedContent` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-14.md#googlecloudaiplatformv1beta1cachedcontent); Response: [`GoogleCloudAiplatformV1CachedContent` (v1)](../../rest-schemas/aiplatform/aiplatform-4.md#googlecloudaiplatformv1cachedcontent), [`GoogleCloudAiplatformV1beta1CachedContent` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-14.md#googlecloudaiplatformv1beta1cachedcontent)
+- Request: [`GoogleCloudAiplatformV1CachedContent` (v1)](../../rest-schemas/aiplatform/aiplatform-4.md#googlecloudaiplatformv1cachedcontent), [`GoogleCloudAiplatformV1beta1CachedContent` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-15.md#googlecloudaiplatformv1beta1cachedcontent); Response: [`GoogleCloudAiplatformV1CachedContent` (v1)](../../rest-schemas/aiplatform/aiplatform-4.md#googlecloudaiplatformv1cachedcontent), [`GoogleCloudAiplatformV1beta1CachedContent` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-15.md#googlecloudaiplatformv1beta1cachedcontent)
 
 ### `aiplatform.projects.locations.collaborativeProjects.artifacts.add`
 
@@ -860,7 +860,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://aiplatform.googleapis.com/v1/{+name}:cancel`
 - Cancels a CustomJob. Starts asynchronous cancellation on the CustomJob. The server makes a best effort to cancel the job, but success is not guaranteed. Clients can use JobService.GetCustomJob or other methods to check whether the cancellation succeeded or whether the job completed despite cancellation. On successful cancellation, the CustomJob is not deleted; instead it becomes a job with a CustomJob.error value with a google.rpc.Status.code of 1, corresponding to `Code.CANCELLED`, and CustomJob.state is set to `CANCELLED`.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudAiplatformV1CancelCustomJobRequest` (v1)](../../rest-schemas/aiplatform/aiplatform-4.md#googlecloudaiplatformv1cancelcustomjobrequest), [`GoogleCloudAiplatformV1beta1CancelCustomJobRequest` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-14.md#googlecloudaiplatformv1beta1cancelcustomjobrequest); Response: `GoogleProtobufEmpty`
+- Request: [`GoogleCloudAiplatformV1CancelCustomJobRequest` (v1)](../../rest-schemas/aiplatform/aiplatform-4.md#googlecloudaiplatformv1cancelcustomjobrequest), [`GoogleCloudAiplatformV1beta1CancelCustomJobRequest` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-15.md#googlecloudaiplatformv1beta1cancelcustomjobrequest); Response: `GoogleProtobufEmpty`
 
 ### `aiplatform.projects.locations.customJobs.create`
 
@@ -940,7 +940,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://aiplatform.googleapis.com/v1/{+name}:cancel`
 - Cancels a DataLabelingJob. Success of cancellation is not guaranteed.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudAiplatformV1CancelDataLabelingJobRequest` (v1)](../../rest-schemas/aiplatform/aiplatform-4.md#googlecloudaiplatformv1canceldatalabelingjobrequest), [`GoogleCloudAiplatformV1beta1CancelDataLabelingJobRequest` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-14.md#googlecloudaiplatformv1beta1canceldatalabelingjobrequest); Response: `GoogleProtobufEmpty`
+- Request: [`GoogleCloudAiplatformV1CancelDataLabelingJobRequest` (v1)](../../rest-schemas/aiplatform/aiplatform-4.md#googlecloudaiplatformv1canceldatalabelingjobrequest), [`GoogleCloudAiplatformV1beta1CancelDataLabelingJobRequest` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-15.md#googlecloudaiplatformv1beta1canceldatalabelingjobrequest); Response: `GoogleProtobufEmpty`
 
 ### `aiplatform.projects.locations.dataLabelingJobs.create`
 
@@ -972,7 +972,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://aiplatform.googleapis.com/v1/{+parent}/dataLabelingJobs`
 - Lists DataLabelingJobs in a Location.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: [`GoogleCloudAiplatformV1ListDataLabelingJobsResponse` (v1)](../../rest-schemas/aiplatform/aiplatform-7.md#googlecloudaiplatformv1listdatalabelingjobsresponse), [`GoogleCloudAiplatformV1beta1ListDataLabelingJobsResponse` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-18.md#googlecloudaiplatformv1beta1listdatalabelingjobsresponse)
+- Request: —; Response: [`GoogleCloudAiplatformV1ListDataLabelingJobsResponse` (v1)](../../rest-schemas/aiplatform/aiplatform-7.md#googlecloudaiplatformv1listdatalabelingjobsresponse), [`GoogleCloudAiplatformV1beta1ListDataLabelingJobsResponse` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-19.md#googlecloudaiplatformv1beta1listdatalabelingjobsresponse)
 
 ### `aiplatform.projects.locations.dataLabelingJobs.operations.cancel`
 

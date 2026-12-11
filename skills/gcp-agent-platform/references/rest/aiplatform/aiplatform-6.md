@@ -72,7 +72,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://aiplatform.googleapis.com/v1/{+parent}/featureOnlineStores`
 - Lists FeatureOnlineStores in a given project and location.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: [`GoogleCloudAiplatformV1ListFeatureOnlineStoresResponse` (v1)](../../rest-schemas/aiplatform/aiplatform-7.md#googlecloudaiplatformv1listfeatureonlinestoresresponse), [`GoogleCloudAiplatformV1beta1ListFeatureOnlineStoresResponse` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-19.md#googlecloudaiplatformv1beta1listfeatureonlinestoresresponse)
+- Request: —; Response: [`GoogleCloudAiplatformV1ListFeatureOnlineStoresResponse` (v1)](../../rest-schemas/aiplatform/aiplatform-8.md#googlecloudaiplatformv1listfeatureonlinestoresresponse), [`GoogleCloudAiplatformV1beta1ListFeatureOnlineStoresResponse` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-19.md#googlecloudaiplatformv1beta1listfeatureonlinestoresresponse)
 
 ### `aiplatform.projects.locations.featureOnlineStores.operations.delete`
 
@@ -234,7 +234,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://aiplatform.googleapis.com/v1/{+parent}/features`
 - Lists Features in a given EntityType.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: [`GoogleCloudAiplatformV1ListFeaturesResponse` (v1)](../../rest-schemas/aiplatform/aiplatform-7.md#googlecloudaiplatformv1listfeaturesresponse), [`GoogleCloudAiplatformV1beta1ListFeaturesResponse` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-19.md#googlecloudaiplatformv1beta1listfeaturesresponse)
+- Request: —; Response: [`GoogleCloudAiplatformV1ListFeaturesResponse` (v1)](../../rest-schemas/aiplatform/aiplatform-8.md#googlecloudaiplatformv1listfeaturesresponse), [`GoogleCloudAiplatformV1beta1ListFeaturesResponse` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-19.md#googlecloudaiplatformv1beta1listfeaturesresponse)
 
 ### `aiplatform.projects.locations.featurestores.entityTypes.features.operations.cancel`
 
@@ -315,7 +315,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://aiplatform.googleapis.com/v1/{+parent}/entityTypes`
 - Lists EntityTypes in a given Featurestore.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: [`GoogleCloudAiplatformV1ListEntityTypesResponse` (v1)](../../rest-schemas/aiplatform/aiplatform-7.md#googlecloudaiplatformv1listentitytypesresponse), [`GoogleCloudAiplatformV1beta1ListEntityTypesResponse` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-18.md#googlecloudaiplatformv1beta1listentitytypesresponse)
+- Request: —; Response: [`GoogleCloudAiplatformV1ListEntityTypesResponse` (v1)](../../rest-schemas/aiplatform/aiplatform-7.md#googlecloudaiplatformv1listentitytypesresponse), [`GoogleCloudAiplatformV1beta1ListEntityTypesResponse` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-19.md#googlecloudaiplatformv1beta1listentitytypesresponse)
 
 ### `aiplatform.projects.locations.featurestores.entityTypes.operations.cancel`
 
@@ -427,7 +427,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://aiplatform.googleapis.com/v1/{+parent}/featurestores`
 - Lists Featurestores in a given project and location.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: [`GoogleCloudAiplatformV1ListFeaturestoresResponse` (v1)](../../rest-schemas/aiplatform/aiplatform-7.md#googlecloudaiplatformv1listfeaturestoresresponse), [`GoogleCloudAiplatformV1beta1ListFeaturestoresResponse` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-19.md#googlecloudaiplatformv1beta1listfeaturestoresresponse)
+- Request: —; Response: [`GoogleCloudAiplatformV1ListFeaturestoresResponse` (v1)](../../rest-schemas/aiplatform/aiplatform-8.md#googlecloudaiplatformv1listfeaturestoresresponse), [`GoogleCloudAiplatformV1beta1ListFeaturestoresResponse` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-19.md#googlecloudaiplatformv1beta1listfeaturestoresresponse)
 
 ### `aiplatform.projects.locations.featurestores.operations.cancel`
 
@@ -563,7 +563,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://aiplatform.googleapis.com/v1/{+name}:cancel`
 - Cancels a HyperparameterTuningJob. Starts asynchronous cancellation on the HyperparameterTuningJob. The server makes a best effort to cancel the job, but success is not guaranteed. Clients can use JobService.GetHyperparameterTuningJob or other methods to check whether the cancellation succeeded or whether the job completed despite cancellation. On successful cancellation, the HyperparameterTuningJob is not deleted; instead it becomes a job with a HyperparameterTuningJob.error value with a google.rpc.Status.code of 1, corresponding to `Code.CANCELLED`, and HyperparameterTuningJob.state is set to `CANCELLED`.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudAiplatformV1CancelHyperparameterTuningJobRequest` (v1)](../../rest-schemas/aiplatform/aiplatform-4.md#googlecloudaiplatformv1cancelhyperparametertuningjobrequest), [`GoogleCloudAiplatformV1beta1CancelHyperparameterTuningJobRequest` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-14.md#googlecloudaiplatformv1beta1cancelhyperparametertuningjobrequest); Response: `GoogleProtobufEmpty`
+- Request: [`GoogleCloudAiplatformV1CancelHyperparameterTuningJobRequest` (v1)](../../rest-schemas/aiplatform/aiplatform-4.md#googlecloudaiplatformv1cancelhyperparametertuningjobrequest), [`GoogleCloudAiplatformV1beta1CancelHyperparameterTuningJobRequest` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-15.md#googlecloudaiplatformv1beta1cancelhyperparametertuningjobrequest); Response: `GoogleProtobufEmpty`
 
 ### `aiplatform.projects.locations.hyperparameterTuningJobs.create`
 
@@ -595,7 +595,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://aiplatform.googleapis.com/v1/{+parent}/hyperparameterTuningJobs`
 - Lists HyperparameterTuningJobs in a Location.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: [`GoogleCloudAiplatformV1ListHyperparameterTuningJobsResponse` (v1)](../../rest-schemas/aiplatform/aiplatform-7.md#googlecloudaiplatformv1listhyperparametertuningjobsresponse), [`GoogleCloudAiplatformV1beta1ListHyperparameterTuningJobsResponse` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-19.md#googlecloudaiplatformv1beta1listhyperparametertuningjobsresponse)
+- Request: —; Response: [`GoogleCloudAiplatformV1ListHyperparameterTuningJobsResponse` (v1)](../../rest-schemas/aiplatform/aiplatform-8.md#googlecloudaiplatformv1listhyperparametertuningjobsresponse), [`GoogleCloudAiplatformV1beta1ListHyperparameterTuningJobsResponse` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-19.md#googlecloudaiplatformv1beta1listhyperparametertuningjobsresponse)
 
 ### `aiplatform.projects.locations.hyperparameterTuningJobs.operations.cancel`
 
@@ -683,7 +683,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://aiplatform.googleapis.com/v1/{+parent}/indexEndpoints`
 - Lists IndexEndpoints in a Location.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: [`GoogleCloudAiplatformV1ListIndexEndpointsResponse` (v1)](../../rest-schemas/aiplatform/aiplatform-7.md#googlecloudaiplatformv1listindexendpointsresponse), [`GoogleCloudAiplatformV1beta1ListIndexEndpointsResponse` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-19.md#googlecloudaiplatformv1beta1listindexendpointsresponse)
+- Request: —; Response: [`GoogleCloudAiplatformV1ListIndexEndpointsResponse` (v1)](../../rest-schemas/aiplatform/aiplatform-8.md#googlecloudaiplatformv1listindexendpointsresponse), [`GoogleCloudAiplatformV1beta1ListIndexEndpointsResponse` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-19.md#googlecloudaiplatformv1beta1listindexendpointsresponse)
 
 ### `aiplatform.projects.locations.indexEndpoints.mutateDeployedIndex`
 
@@ -691,7 +691,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://aiplatform.googleapis.com/v1/{+indexEndpoint}:mutateDeployedIndex`
 - Update an existing DeployedIndex under an IndexEndpoint.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudAiplatformV1DeployedIndex` (v1)](../../rest-schemas/aiplatform/aiplatform-5.md#googlecloudaiplatformv1deployedindex), [`GoogleCloudAiplatformV1beta1DeployedIndex` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-15.md#googlecloudaiplatformv1beta1deployedindex); Response: `GoogleLongrunningOperation`
+- Request: [`GoogleCloudAiplatformV1DeployedIndex` (v1)](../../rest-schemas/aiplatform/aiplatform-5.md#googlecloudaiplatformv1deployedindex), [`GoogleCloudAiplatformV1beta1DeployedIndex` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-16.md#googlecloudaiplatformv1beta1deployedindex); Response: `GoogleLongrunningOperation`
 
 ### `aiplatform.projects.locations.indexEndpoints.operations.cancel`
 
@@ -755,7 +755,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://aiplatform.googleapis.com/v1/{+indexEndpoint}:undeployIndex`
 - Undeploys an Index from an IndexEndpoint, removing a DeployedIndex from it, and freeing all resources it's using.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudAiplatformV1UndeployIndexRequest` (v1)](../../rest-schemas/aiplatform/aiplatform-13.md#googlecloudaiplatformv1undeployindexrequest), [`GoogleCloudAiplatformV1beta1UndeployIndexRequest` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-25.md#googlecloudaiplatformv1beta1undeployindexrequest); Response: `GoogleLongrunningOperation`
+- Request: [`GoogleCloudAiplatformV1UndeployIndexRequest` (v1)](../../rest-schemas/aiplatform/aiplatform-13.md#googlecloudaiplatformv1undeployindexrequest), [`GoogleCloudAiplatformV1beta1UndeployIndexRequest` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-26.md#googlecloudaiplatformv1beta1undeployindexrequest); Response: `GoogleLongrunningOperation`
 
 ### `aiplatform.projects.locations.indexes.create`
 
