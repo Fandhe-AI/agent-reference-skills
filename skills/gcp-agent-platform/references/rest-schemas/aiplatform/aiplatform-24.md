@@ -8,6 +8,93 @@ source: https://aiplatform.googleapis.com/$discovery/rest?version=v1beta1
 
 Message types referenced by the methods listed under `references/rest/aiplatform/`.
 
+### `GoogleCloudAiplatformV1beta1SchemaTrainingjobDefinitionAutoMlImageClassificationInputs`
+
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1SchemaTrainingjobDefinitionAutoMlImageClassificationMetadata`
+
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1SchemaTrainingjobDefinitionAutoMlImageObjectDetection`
+
+- A TrainingJob that trains and uploads an AutoML Image Object Detection Model.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1SchemaTrainingjobDefinitionAutoMlImageObjectDetectionInputs`
+
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1SchemaTrainingjobDefinitionAutoMlImageObjectDetectionMetadata`
+
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1SchemaTrainingjobDefinitionAutoMlImageSegmentation`
+
+- A TrainingJob that trains and uploads an AutoML Image Segmentation Model.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1SchemaTrainingjobDefinitionAutoMlImageSegmentationInputs`
+
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1SchemaTrainingjobDefinitionAutoMlImageSegmentationMetadata`
+
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1SchemaTrainingjobDefinitionAutoMlTables`
+
+- A TrainingJob that trains and uploads an AutoML Tables Model.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1SchemaTrainingjobDefinitionAutoMlTablesInputs`
+
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1SchemaTrainingjobDefinitionAutoMlTablesInputsTransformation`
+
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1SchemaTrainingjobDefinitionAutoMlTablesInputsTransformationAutoTransformation`
+
+- Training pipeline will infer the proper transformation based on the statistic of dataset.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1SchemaTrainingjobDefinitionAutoMlTablesInputsTransformationCategoricalArrayTransformation`
+
+- Treats the column as categorical array and performs following transformation functions. \* For each element in the array, convert the category name to a dictionary lookup index and generate an embedding for each index. Combine the embedding of all elements into a single embedding using the mean. \* Empty arrays treated as an embedding of zeroes.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1SchemaTrainingjobDefinitionAutoMlTablesInputsTransformationCategoricalTransformation`
+
+- Training pipeline will perform following transformation functions. \* The categorical string as is--no change to case, punctuation, spelling, tense, and so on. \* Convert the category name to a dictionary lookup index and generate an embedding for each index. \* Categories that appear less than 5 times in the training dataset are treated as the "unknown" category. The "unknown" category gets its own special lookup index and resulting embedding.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1SchemaTrainingjobDefinitionAutoMlTablesInputsTransformationNumericArrayTransformation`
+
+- Treats the column as numerical array and performs following transformation functions. \* All transformations for Numerical types applied to the average of the all elements. \* The average of empty arrays is treated as zero.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1SchemaTrainingjobDefinitionAutoMlTablesInputsTransformationNumericTransformation`
+
+- Training pipeline will perform following transformation functions. \* The value converted to float32. \* The z_score of the value. \* log(value+1) when the value is greater than or equal to 0. Otherwise, this transformation is not applied and the value is considered a missing value. \* z_score of log(value+1) when the value is greater than or equal to 0. Otherwise, this transformation is not applied and the value is considered a missing value. \* A boolean value that indicates whether the value is valid.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1SchemaTrainingjobDefinitionAutoMlTablesInputsTransformationTextArrayTransformation`
+
+- Treats the column as text array and performs following transformation functions. \* Concatenate all text values in the array into a single text value using a space (" ") as a delimiter, and then treat the result as a single text value. Apply the transformations for Text columns. \* Empty arrays treated as an empty text.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1SchemaTrainingjobDefinitionAutoMlTablesInputsTransformationTextTransformation`
+
+- Training pipeline will perform following transformation functions. \* The text as is--no change to case, punctuation, spelling, tense, and so on. \* Tokenize text to words. Convert each words to a dictionary lookup index and generate an embedding for each index. Combine the embedding of all elements into a single embedding using the mean. \* Tokenization is based on unicode script boundaries. \* Missing values get their own lookup index and resulting embedding. \* Stop-words receive no special treatment and are not removed.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1SchemaTrainingjobDefinitionAutoMlTablesInputsTransformationTimestampTransformation`
+
+- Training pipeline will perform following transformation functions. \* Apply the transformation functions for Numerical columns. \* Determine the year, month, day,and weekday. Treat each value from the \* timestamp as a Categorical column. \* Invalid numerical values (for example, values that fall outside of a typical timestamp range, or are extreme values) receive no special treatment and are not removed.
+- Version: v1beta1
+
 ### `GoogleCloudAiplatformV1beta1SchemaTrainingjobDefinitionAutoMlTablesMetadata`
 
 - Model metadata specific to AutoML Tables.
@@ -30,6 +117,7 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 ### `GoogleCloudAiplatformV1beta1SchemaTrainingjobDefinitionAutoMlTextExtractionInputs`
 
 - Version: v1beta1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudAiplatformV1beta1SchemaTrainingjobDefinitionAutoMlTextSentiment`
 
@@ -242,6 +330,7 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 ### `GoogleCloudAiplatformV1beta1SchemaVisualInspectionMaskSavedQueryMetadata`
 
 - Version: v1beta1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudAiplatformV1beta1SearchDataItemsResponse`
 
@@ -507,6 +596,7 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 
 - Request message for NotebookService.StartNotebookRuntime.
 - Version: v1beta1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudAiplatformV1beta1StepBasedLlmMetricSpec`
 
@@ -542,11 +632,13 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 
 - Request message for NotebookService.StopNotebookRuntime.
 - Version: v1beta1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudAiplatformV1beta1StopTrialRequest`
 
 - Request message for VizierService.StopTrial.
 - Version: v1beta1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudAiplatformV1beta1StoredContentsExample`
 
@@ -577,6 +669,7 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 
 - Configuration for using only the last entry of the conversation history as the search key.
 - Version: v1beta1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudAiplatformV1beta1StratifiedSplit`
 
@@ -668,124 +761,192 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 - The decay curve automated stopping rule builds a Gaussian Process Regressor to predict the final objective value of a Trial based on the already completed Trials and the intermediate measurements of the current Trial. Early stopping is requested for the current Trial if there is very low probability to exceed the optimal value found so far.
 - Version: v1beta1
 
-### `GoogleCloudAiplatformV1beta1StudySpecMedianAutomatedStoppingSpec`
+### Shape of `GoogleCloudAiplatformV1beta1SchemaTrainingjobDefinitionAutoMlImageClassificationInputs`
 
-- The median automated stopping rule stops a pending Trial if the Trial's best objective_value is strictly below the median 'performance' of all completed Trials reported up to the Trial's last measurement. Currently, 'performance' refers to the running average of the objective values reported by the Trial in each measurement.
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1StudySpecMetricSpec`
-
-- Represents a metric to optimize.
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1StudySpecMetricSpecSafetyMetricConfig`
-
-- Used in safe optimization to specify threshold levels and risk tolerance.
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1StudySpecParameterSpec`
-
-- Represents a single parameter to optimize.
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1StudySpecParameterSpecCategoricalValueSpec`
-
-- Value specification for a parameter in `CATEGORICAL` type.
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1StudySpecParameterSpecConditionalParameterSpec`
-
-- Represents a parameter spec with condition from its parent parameter.
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1StudySpecParameterSpecConditionalParameterSpecCategoricalValueCondition`
-
-- Represents the spec to match categorical values from parent parameter.
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1StudySpecParameterSpecConditionalParameterSpecDiscreteValueCondition`
-
-- Represents the spec to match discrete values from parent parameter.
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1StudySpecParameterSpecConditionalParameterSpecIntValueCondition`
-
-- Represents the spec to match integer values from parent parameter.
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1StudySpecParameterSpecDiscreteValueSpec`
-
-- Value specification for a parameter in `DISCRETE` type.
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1StudySpecParameterSpecDoubleValueSpec`
-
-- Value specification for a parameter in `DOUBLE` type.
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1StudySpecParameterSpecIntegerValueSpec`
-
-- Value specification for a parameter in `INTEGER` type.
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1StudySpecStudyStoppingConfig`
-
-- The configuration (stopping conditions) for automated stopping of a Study. Conditions include trial budgets, time budgets, and convergence detection.
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1StudySpecTransferLearningConfig`
-
-- This contains flag for manually disabling transfer learning for a study. The names of prior studies being used for transfer learning (if any) are also listed here.
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1StudyTimeConstraint`
-
-- Time-based Constraint for Study
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1SuggestTrialsMetadata`
-
-- Details of operations that perform Trials suggestion.
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1SuggestTrialsRequest`
-
-- Request message for VizierService.SuggestTrials.
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1SuggestTrialsResponse`
-
-- Response message for VizierService.SuggestTrials.
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1SummarizationHelpfulnessInput`
-
-- Input for summarization helpfulness metric.
-- Version: v1beta1
-
-### Shape of `GoogleCloudAiplatformV1beta1SchemaTrainingjobDefinitionAutoMlTablesMetadata`
-
-Generated from the Discovery schema (not in the official docs); values show each field type:
+Generated from the Discovery schema (not in the official docs); values show each field type, and the JSON shows the shape only (not a request to send as is):
 
 ```json
 {
-  "evaluatedDataItemsBigqueryUri": "string",
-  "trainCostMilliNodeHours": "string (int64)"
+  "baseModelId": "string",
+  "budgetMilliNodeHours": "string (int64)",
+  "disableEarlyStopping": "boolean",
+  "modelType": "string enum",
+  "multiLabel": "boolean",
+  "tunableParameter": "GoogleCloudAiplatformV1beta1SchemaTrainingjobDefinitionAutomlImageTrainingTunableParameter",
+  "uptrainBaseModelId": "string"
 }
 ```
 
-### Example `GoogleCloudAiplatformV1beta1SchemaTrainingjobDefinitionAutoMlTablesMetadata` value
+### Example `GoogleCloudAiplatformV1beta1SchemaTrainingjobDefinitionAutoMlImageClassificationInputs` value
 
-Generated from the field types (not in the official docs): a JSON value that matches the table, with empty strings, `0` (`1` where the description allows only positive values), `false`, empty arrays and objects, and for an enum its first value other than `*_UNSPECIFIED`. int64 values are JSON strings, as in the Discovery `format`. It shows the JSON shape only; it is not a request to send as is (fill in the values the method needs, and omit output-only fields in requests).
+Generated from the field types (not in the official docs): a JSON value that matches the table, with empty strings, `0` (`1` where the description allows only positive values), `false`, empty arrays and objects (a nested object is left empty, so its required fields are not shown), and for an enum its first value. int64 values are JSON strings, as in the Discovery `format`. It shows the JSON shape only; it is not a request to send as is (fill in the values the method needs, and omit output-only fields in requests).
 
 ```json
 {
-  "evaluatedDataItemsBigqueryUri": "",
-  "trainCostMilliNodeHours": "0"
+  "baseModelId": "",
+  "budgetMilliNodeHours": "0",
+  "disableEarlyStopping": false,
+  "modelType": "MODEL_TYPE_UNSPECIFIED",
+  "multiLabel": false,
+  "tunableParameter": {},
+  "uptrainBaseModelId": ""
 }
 ```
 
 ## Options / Props
+
+### `GoogleCloudAiplatformV1beta1SchemaTrainingjobDefinitionAutoMlImageClassificationInputs` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `baseModelId` | string | The ID of the `base` model. If it is specified, the new model will be trained based on the `base` model. Otherwise, the new model will be trained from scratch. The `base` model must be in the same Project and Location as the new Model to train, and have the same modelType. |
+| `budgetMilliNodeHours` | string (int64) | The training budget of creating this model, expressed in milli node hours i.e. 1,000 value in this field means 1 node hour. The actual metadata.costMilliNodeHours will be equal or less than this value. If further model training ceases to provide any improvements, it will stop without using the full budget and the metadata.successfulStopReason will be `model-converged`. Note, node_hour = actual_hour \* number_of_nodes_involved. For modelType `cloud`(default), the budget must be between 8,000 and 800,000 milli node hours, inclusive. The default value is 192,000 which represents one day in wall time, considering 8 nodes are used. For model types `mobile-tf-low-latency-1`, `mobile-tf-versatile-1`, `mobile-tf-high-accuracy-1`, the training budget must be between 1,000 and 100,000 milli node hours, inclusive. The default value is 24,000 which represents one day in wall time on a single node that is used. |
+| `disableEarlyStopping` | boolean | Use the entire training budget. This disables the early stopping feature. When false the early stopping feature is enabled, which means that AutoML Image Classification might stop training before the entire training budget has been used. |
+| `modelType` | string enum | — Values: `MODEL_TYPE_UNSPECIFIED`, `CLOUD`, `CLOUD_1`, `MOBILE_TF_LOW_LATENCY_1`, `MOBILE_TF_VERSATILE_1`, `MOBILE_TF_HIGH_ACCURACY_1`, `EFFICIENTNET`, `MAXVIT`, `VIT`, `COCA`. |
+| `multiLabel` | boolean | If false, a single-label (multi-class) Model will be trained (i.e. assuming that for each image just up to one annotation may be applicable). If true, a multi-label Model will be trained (i.e. assuming that for each image multiple annotations may be applicable). |
+| `tunableParameter` | GoogleCloudAiplatformV1beta1SchemaTrainingjobDefinitionAutomlImageTrainingTunableParameter | Trainer type for Vision TrainRequest. |
+| `uptrainBaseModelId` | string | The ID of `base` model for upTraining. If it is specified, the new model will be upTrained based on the `base` model for upTraining. Otherwise, the new model will be trained from scratch. The `base` model for upTraining must be in the same Project and Location as the new Model to train, and have the same modelType. |
+
+### `GoogleCloudAiplatformV1beta1SchemaTrainingjobDefinitionAutoMlImageClassificationMetadata` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `costMilliNodeHours` | string (int64) | The actual training cost of creating this model, expressed in milli node hours, i.e. 1,000 value in this field means 1 node hour. Guaranteed to not exceed inputs.budgetMilliNodeHours. |
+| `successfulStopReason` | string enum | For successful job completions, this is the reason why the job has finished. Values: `SUCCESSFUL_STOP_REASON_UNSPECIFIED`, `BUDGET_REACHED`, `MODEL_CONVERGED`. |
+
+### `GoogleCloudAiplatformV1beta1SchemaTrainingjobDefinitionAutoMlImageObjectDetection` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `inputs` | GoogleCloudAiplatformV1beta1SchemaTrainingjobDefinitionAutoMlImageObjectDetectionInputs | The input parameters of this TrainingJob. |
+| `metadata` | GoogleCloudAiplatformV1beta1SchemaTrainingjobDefinitionAutoMlImageObjectDetectionMetadata | The metadata information |
+
+### `GoogleCloudAiplatformV1beta1SchemaTrainingjobDefinitionAutoMlImageObjectDetectionInputs` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `budgetMilliNodeHours` | string (int64) | The training budget of creating this model, expressed in milli node hours i.e. 1,000 value in this field means 1 node hour. The actual metadata.costMilliNodeHours will be equal or less than this value. If further model training ceases to provide any improvements, it will stop without using the full budget and the metadata.successfulStopReason will be `model-converged`. Note, node_hour = actual_hour \* number_of_nodes_involved. For modelType `cloud`(default), the budget must be between 20,000 and 900,000 milli node hours, inclusive. The default value is 216,000 which represents one day in wall time, considering 9 nodes are used. For model types `mobile-tf-low-latency-1`, `mobile-tf-versatile-1`, `mobile-tf-high-accuracy-1` the training budget must be between 1,000 and 100,000 milli node hours, inclusive. The default value is 24,000 which represents one day in wall time on a single node that is used. |
+| `disableEarlyStopping` | boolean | Use the entire training budget. This disables the early stopping feature. When false the early stopping feature is enabled, which means that AutoML Image Object Detection might stop training before the entire training budget has been used. |
+| `modelType` | string enum | — Values: `MODEL_TYPE_UNSPECIFIED`, `CLOUD_HIGH_ACCURACY_1`, `CLOUD_LOW_LATENCY_1`, `CLOUD_1`, `MOBILE_TF_LOW_LATENCY_1`, `MOBILE_TF_VERSATILE_1`, `MOBILE_TF_HIGH_ACCURACY_1`, `CLOUD_STREAMING_1`, `SPINENET`, `YOLO`. |
+| `tunableParameter` | GoogleCloudAiplatformV1beta1SchemaTrainingjobDefinitionAutomlImageTrainingTunableParameter | Trainer type for Vision TrainRequest. |
+| `uptrainBaseModelId` | string | The ID of `base` model for upTraining. If it is specified, the new model will be upTrained based on the `base` model for upTraining. Otherwise, the new model will be trained from scratch. The `base` model for upTraining must be in the same Project and Location as the new Model to train, and have the same modelType. |
+
+### `GoogleCloudAiplatformV1beta1SchemaTrainingjobDefinitionAutoMlImageObjectDetectionMetadata` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `costMilliNodeHours` | string (int64) | The actual training cost of creating this model, expressed in milli node hours, i.e. 1,000 value in this field means 1 node hour. Guaranteed to not exceed inputs.budgetMilliNodeHours. |
+| `successfulStopReason` | string enum | For successful job completions, this is the reason why the job has finished. Values: `SUCCESSFUL_STOP_REASON_UNSPECIFIED`, `BUDGET_REACHED`, `MODEL_CONVERGED`. |
+
+### `GoogleCloudAiplatformV1beta1SchemaTrainingjobDefinitionAutoMlImageSegmentation` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `inputs` | GoogleCloudAiplatformV1beta1SchemaTrainingjobDefinitionAutoMlImageSegmentationInputs | The input parameters of this TrainingJob. |
+| `metadata` | GoogleCloudAiplatformV1beta1SchemaTrainingjobDefinitionAutoMlImageSegmentationMetadata | The metadata information. |
+
+### `GoogleCloudAiplatformV1beta1SchemaTrainingjobDefinitionAutoMlImageSegmentationInputs` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `baseModelId` | string | The ID of the `base` model. If it is specified, the new model will be trained based on the `base` model. Otherwise, the new model will be trained from scratch. The `base` model must be in the same Project and Location as the new Model to train, and have the same modelType. |
+| `budgetMilliNodeHours` | string (int64) | The training budget of creating this model, expressed in milli node hours i.e. 1,000 value in this field means 1 node hour. The actual metadata.costMilliNodeHours will be equal or less than this value. If further model training ceases to provide any improvements, it will stop without using the full budget and the metadata.successfulStopReason will be `model-converged`. Note, node_hour = actual_hour \* number_of_nodes_involved. Or actual_wall_clock_hours = train_budget_milli_node_hours / (number_of_nodes_involved \* 1000) For modelType `cloud-high-accuracy-1`(default), the budget must be between 20,000 and 2,000,000 milli node hours, inclusive. The default value is 192,000 which represents one day in wall time (1000 milli \* 24 hours \* 8 nodes). |
+| `modelType` | string enum | — Values: `MODEL_TYPE_UNSPECIFIED`, `CLOUD_HIGH_ACCURACY_1`, `CLOUD_LOW_ACCURACY_1`, `MOBILE_TF_LOW_LATENCY_1`. |
+
+### `GoogleCloudAiplatformV1beta1SchemaTrainingjobDefinitionAutoMlImageSegmentationMetadata` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `costMilliNodeHours` | string (int64) | The actual training cost of creating this model, expressed in milli node hours, i.e. 1,000 value in this field means 1 node hour. Guaranteed to not exceed inputs.budgetMilliNodeHours. |
+| `successfulStopReason` | string enum | For successful job completions, this is the reason why the job has finished. Values: `SUCCESSFUL_STOP_REASON_UNSPECIFIED`, `BUDGET_REACHED`, `MODEL_CONVERGED`. |
+
+### `GoogleCloudAiplatformV1beta1SchemaTrainingjobDefinitionAutoMlTables` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `inputs` | GoogleCloudAiplatformV1beta1SchemaTrainingjobDefinitionAutoMlTablesInputs | The input parameters of this TrainingJob. |
+| `metadata` | GoogleCloudAiplatformV1beta1SchemaTrainingjobDefinitionAutoMlTablesMetadata | The metadata information. |
+
+### `GoogleCloudAiplatformV1beta1SchemaTrainingjobDefinitionAutoMlTablesInputs` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `additionalExperiments` | `array<string>` | Additional experiment flags for the Tables training pipeline. |
+| `disableEarlyStopping` | boolean | Use the entire training budget. This disables the early stopping feature. By default, the early stopping feature is enabled, which means that AutoML Tables might stop training before the entire training budget has been used. |
+| `exportEvaluatedDataItemsConfig` | GoogleCloudAiplatformV1beta1SchemaTrainingjobDefinitionExportEvaluatedDataItemsConfig | Configuration for exporting test set predictions to a BigQuery table. If this configuration is absent, then the export is not performed. |
+| `optimizationObjective` | string | Objective function the model is optimizing towards. The training process creates a model that maximizes/minimizes the value of the objective function over the validation set. The supported optimization objectives depend on the prediction type. If the field is not set, a default objective function is used. classification (binary): "maximize-au-roc" (default) - Maximize the area under the receiver operating characteristic (ROC) curve. "minimize-log-loss" - Minimize log loss. "maximize-au-prc" - Maximize the area under the precision-recall curve. "maximize-precision-at-recall" - Maximize precision for a specified recall value. "maximize-recall-at-precision" - Maximize recall for a specified precision value. classification (multi-class): "minimize-log-loss" (default) - Minimize log loss. regression: "minimize-rmse" (default) - Minimize root-mean-squared error (RMSE). "minimize-mae" - Minimize mean-absolute error (MAE). "minimize-rmsle" - Minimize root-mean-squared log error (RMSLE). |
+| `optimizationObjectivePrecisionValue` | number (float) | Required when optimization_objective is "maximize-recall-at-precision". Must be between 0 and 1, inclusive. |
+| `optimizationObjectiveRecallValue` | number (float) | Required when optimization_objective is "maximize-precision-at-recall". Must be between 0 and 1, inclusive. |
+| `predictionType` | string | The type of prediction the Model is to produce. "classification" - Predict one out of multiple target values is picked for each row. "regression" - Predict a value based on its relation to other values. This type is available only to columns that contain semantically numeric values, i.e. integers or floating point number, even if stored as e.g. strings. |
+| `targetColumn` | string | The column name of the target column that the model is to predict. |
+| `trainBudgetMilliNodeHours` | string (int64) | Required. The train budget of creating this model, expressed in milli node hours i.e. 1,000 value in this field means 1 node hour. The training cost of the model will not exceed this budget. The final cost will be attempted to be close to the budget, though may end up being (even) noticeably smaller - at the backend's discretion. This especially may happen when further model training ceases to provide any improvements. If the budget is set to a value known to be insufficient to train a model for the given dataset, the training won't be attempted and will error. The train budget must be between 1,000 and 72,000 milli node hours, inclusive. |
+| `transformations` | `array<GoogleCloudAiplatformV1beta1SchemaTrainingjobDefinitionAutoMlTablesInputsTransformation>` | Each transformation will apply transform function to given input column. And the result will be used for training. When creating transformation for BigQuery Struct column, the column should be flattened using "." as the delimiter. |
+| `weightColumnName` | string | Column name that should be used as the weight column. Higher values in this column give more importance to the row during model training. The column must have numeric values between 0 and 10000 inclusively; 0 means the row is ignored for training. If weight column field is not set, then all rows are assumed to have equal weight of 1. |
+
+### `GoogleCloudAiplatformV1beta1SchemaTrainingjobDefinitionAutoMlTablesInputsTransformation` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `auto` | GoogleCloudAiplatformV1beta1SchemaTrainingjobDefinitionAutoMlTablesInputsTransformationAutoTransformation | — |
+| `categorical` | GoogleCloudAiplatformV1beta1SchemaTrainingjobDefinitionAutoMlTablesInputsTransformationCategoricalTransformation | — |
+| `numeric` | GoogleCloudAiplatformV1beta1SchemaTrainingjobDefinitionAutoMlTablesInputsTransformationNumericTransformation | — |
+| `repeatedCategorical` | GoogleCloudAiplatformV1beta1SchemaTrainingjobDefinitionAutoMlTablesInputsTransformationCategoricalArrayTransformation | — |
+| `repeatedNumeric` | GoogleCloudAiplatformV1beta1SchemaTrainingjobDefinitionAutoMlTablesInputsTransformationNumericArrayTransformation | — |
+| `repeatedText` | GoogleCloudAiplatformV1beta1SchemaTrainingjobDefinitionAutoMlTablesInputsTransformationTextArrayTransformation | — |
+| `text` | GoogleCloudAiplatformV1beta1SchemaTrainingjobDefinitionAutoMlTablesInputsTransformationTextTransformation | — |
+| `timestamp` | GoogleCloudAiplatformV1beta1SchemaTrainingjobDefinitionAutoMlTablesInputsTransformationTimestampTransformation | — |
+
+### `GoogleCloudAiplatformV1beta1SchemaTrainingjobDefinitionAutoMlTablesInputsTransformationAutoTransformation` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `columnName` | string | — |
+
+### `GoogleCloudAiplatformV1beta1SchemaTrainingjobDefinitionAutoMlTablesInputsTransformationCategoricalArrayTransformation` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `columnName` | string | — |
+
+### `GoogleCloudAiplatformV1beta1SchemaTrainingjobDefinitionAutoMlTablesInputsTransformationCategoricalTransformation` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `columnName` | string | — |
+
+### `GoogleCloudAiplatformV1beta1SchemaTrainingjobDefinitionAutoMlTablesInputsTransformationNumericArrayTransformation` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `columnName` | string | — |
+| `invalidValuesAllowed` | boolean | If invalid values is allowed, the training pipeline will create a boolean feature that indicated whether the value is valid. Otherwise, the training pipeline will discard the input row from trainining data. |
+
+### `GoogleCloudAiplatformV1beta1SchemaTrainingjobDefinitionAutoMlTablesInputsTransformationNumericTransformation` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `columnName` | string | — |
+| `invalidValuesAllowed` | boolean | If invalid values is allowed, the training pipeline will create a boolean feature that indicated whether the value is valid. Otherwise, the training pipeline will discard the input row from trainining data. |
+
+### `GoogleCloudAiplatformV1beta1SchemaTrainingjobDefinitionAutoMlTablesInputsTransformationTextArrayTransformation` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `columnName` | string | — |
+
+### `GoogleCloudAiplatformV1beta1SchemaTrainingjobDefinitionAutoMlTablesInputsTransformationTextTransformation` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `columnName` | string | — |
+
+### `GoogleCloudAiplatformV1beta1SchemaTrainingjobDefinitionAutoMlTablesInputsTransformationTimestampTransformation` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `columnName` | string | — |
+| `invalidValuesAllowed` | boolean | If invalid values is allowed, the training pipeline will create a boolean feature that indicated whether the value is valid. Otherwise, the training pipeline will discard the input row from trainining data. |
+| `timeFormat` | string | The format in which that time field is expressed. The time_format must either be one of: \* `unix-seconds` \* `unix-milliseconds` \* `unix-microseconds` \* `unix-nanoseconds` (for respectively number of seconds, milliseconds, microseconds and nanoseconds since start of the Unix epoch); or be written in `strftime` syntax. If time_format is not set, then the default format is RFC 3339 `date-time` format, where `time-offset` = `"Z"` (e.g. 1985-04-12T23:20:50.52Z) |
 
 ### `GoogleCloudAiplatformV1beta1SchemaTrainingjobDefinitionAutoMlTablesMetadata` fields
 
@@ -1166,7 +1327,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `dataItemViews` | `array<GoogleCloudAiplatformV1beta1DataItemView>` | The DataItemViews read. |
-| `nextPageToken` | string | A token to retrieve next page of results. Pass to SearchDataItemsRequest.page_token to obtain that page. |
+| `nextPageToken` | string | A token to retrieve next page of results. Pass to SearchDataItemsRequest.page_token to obtain that page. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
 
 ### `GoogleCloudAiplatformV1beta1SearchEntryPoint` fields
 
@@ -1200,7 +1361,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `features` | `array<GoogleCloudAiplatformV1beta1Feature>` | The Features matching the request. Fields returned: \* `name` \* `description` \* `labels` \* `create_time` \* `update_time` |
-| `nextPageToken` | string | A token, which can be sent as SearchFeaturesRequest.page_token to retrieve the next page. If this field is omitted, there are no subsequent pages. |
+| `nextPageToken` | string | A token, which can be sent as SearchFeaturesRequest.page_token to retrieve the next page. If this field is omitted, there are no subsequent pages. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
 
 ### `GoogleCloudAiplatformV1beta1SearchMigratableResourcesRequest` fields
 
@@ -1825,159 +1986,13 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `useElapsedDuration` | boolean | True if Measurement.elapsed_duration is used as the x-axis of each Trials Decay Curve. Otherwise, Measurement.step_count will be used as the x-axis. |
 
-### `GoogleCloudAiplatformV1beta1StudySpecMedianAutomatedStoppingSpec` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `useElapsedDuration` | boolean | True if median automated stopping rule applies on Measurement.elapsed_duration. It means that elapsed_duration field of latest measurement of current Trial is used to compute median objective value for each completed Trials. |
-
-### `GoogleCloudAiplatformV1beta1StudySpecMetricSpec` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `goal` | string enum | Required. The optimization goal of the metric. Values: `GOAL_TYPE_UNSPECIFIED`, `MAXIMIZE`, `MINIMIZE`. |
-| `metricId` | string | Required. The ID of the metric. Must not contain whitespaces and must be unique amongst all MetricSpecs. |
-| `safetyConfig` | GoogleCloudAiplatformV1beta1StudySpecMetricSpecSafetyMetricConfig | Used for safe search. In the case, the metric will be a safety metric. You must provide a separate metric for objective metric. |
-
-### `GoogleCloudAiplatformV1beta1StudySpecMetricSpecSafetyMetricConfig` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `desiredMinSafeTrialsFraction` | number (double) | Desired minimum fraction of safe trials (over total number of trials) that should be targeted by the algorithm at any time during the study (best effort). This should be between 0.0 and 1.0 and a value of 0.0 means that there is no minimum and an algorithm proceeds without targeting any specific fraction. A value of 1.0 means that the algorithm attempts to only Suggest safe Trials. |
-| `safetyThreshold` | number (double) | Safety threshold (boundary value between safe and unsafe). NOTE that if you leave SafetyMetricConfig unset, a default value of 0 will be used. |
-
-### `GoogleCloudAiplatformV1beta1StudySpecParameterSpec` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `categoricalValueSpec` | GoogleCloudAiplatformV1beta1StudySpecParameterSpecCategoricalValueSpec | The value spec for a 'CATEGORICAL' parameter. |
-| `conditionalParameterSpecs` | `array<GoogleCloudAiplatformV1beta1StudySpecParameterSpecConditionalParameterSpec>` | A conditional parameter node is active if the parameter's value matches the conditional node's parent_value_condition. If two items in conditional_parameter_specs have the same name, they must have disjoint parent_value_condition. |
-| `discreteValueSpec` | GoogleCloudAiplatformV1beta1StudySpecParameterSpecDiscreteValueSpec | The value spec for a 'DISCRETE' parameter. |
-| `doubleValueSpec` | GoogleCloudAiplatformV1beta1StudySpecParameterSpecDoubleValueSpec | The value spec for a 'DOUBLE' parameter. |
-| `integerValueSpec` | GoogleCloudAiplatformV1beta1StudySpecParameterSpecIntegerValueSpec | The value spec for an 'INTEGER' parameter. |
-| `parameterId` | string | Required. The ID of the parameter. Must not contain whitespaces and must be unique amongst all ParameterSpecs. |
-| `scaleType` | string enum | How the parameter should be scaled. Leave unset for `CATEGORICAL` parameters. Values: `SCALE_TYPE_UNSPECIFIED`, `UNIT_LINEAR_SCALE`, `UNIT_LOG_SCALE`, `UNIT_REVERSE_LOG_SCALE`. |
-
-### `GoogleCloudAiplatformV1beta1StudySpecParameterSpecCategoricalValueSpec` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `defaultValue` | string | A default value for a `CATEGORICAL` parameter that is assumed to be a relatively good starting point. Unset value signals that there is no offered starting point. Currently only supported by the Vertex AI Vizier service. Not supported by HyperparameterTuningJob or TrainingPipeline. |
-| `values` | `array<string>` | Required. The list of possible categories. |
-
-### `GoogleCloudAiplatformV1beta1StudySpecParameterSpecConditionalParameterSpec` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `parameterSpec` | GoogleCloudAiplatformV1beta1StudySpecParameterSpec | Required. The spec for a conditional parameter. |
-| `parentCategoricalValues` | GoogleCloudAiplatformV1beta1StudySpecParameterSpecConditionalParameterSpecCategoricalValueCondition | The spec for matching values from a parent parameter of `CATEGORICAL` type. |
-| `parentDiscreteValues` | GoogleCloudAiplatformV1beta1StudySpecParameterSpecConditionalParameterSpecDiscreteValueCondition | The spec for matching values from a parent parameter of `DISCRETE` type. |
-| `parentIntValues` | GoogleCloudAiplatformV1beta1StudySpecParameterSpecConditionalParameterSpecIntValueCondition | The spec for matching values from a parent parameter of `INTEGER` type. |
-
-### `GoogleCloudAiplatformV1beta1StudySpecParameterSpecConditionalParameterSpecCategoricalValueCondition` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `values` | `array<string>` | Required. Matches values of the parent parameter of 'CATEGORICAL' type. All values must exist in `categorical_value_spec` of parent parameter. |
-
-### `GoogleCloudAiplatformV1beta1StudySpecParameterSpecConditionalParameterSpecDiscreteValueCondition` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `values` | `array<number (double)>` | Required. Matches values of the parent parameter of 'DISCRETE' type. All values must exist in `discrete_value_spec` of parent parameter. The Epsilon of the value matching is 1e-10. |
-
-### `GoogleCloudAiplatformV1beta1StudySpecParameterSpecConditionalParameterSpecIntValueCondition` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `values` | `array<string (int64)>` | Required. Matches values of the parent parameter of 'INTEGER' type. All values must lie in `integer_value_spec` of parent parameter. |
-
-### `GoogleCloudAiplatformV1beta1StudySpecParameterSpecDiscreteValueSpec` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `defaultValue` | number (double) | A default value for a `DISCRETE` parameter that is assumed to be a relatively good starting point. Unset value signals that there is no offered starting point. It automatically rounds to the nearest feasible discrete point. Currently only supported by the Vertex AI Vizier service. Not supported by HyperparameterTuningJob or TrainingPipeline. |
-| `values` | `array<number (double)>` | Required. A list of possible values. The list should be in increasing order and at least 1e-10 apart. For instance, this parameter might have possible settings of 1.5, 2.5, and 4.0. This list should not contain more than 1,000 values. |
-
-### `GoogleCloudAiplatformV1beta1StudySpecParameterSpecDoubleValueSpec` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `defaultValue` | number (double) | A default value for a `DOUBLE` parameter that is assumed to be a relatively good starting point. Unset value signals that there is no offered starting point. Currently only supported by the Vertex AI Vizier service. Not supported by HyperparameterTuningJob or TrainingPipeline. |
-| `maxValue` | number (double) | Required. Inclusive maximum value of the parameter. |
-| `minValue` | number (double) | Required. Inclusive minimum value of the parameter. |
-
-### `GoogleCloudAiplatformV1beta1StudySpecParameterSpecIntegerValueSpec` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `defaultValue` | string (int64) | A default value for an `INTEGER` parameter that is assumed to be a relatively good starting point. Unset value signals that there is no offered starting point. Currently only supported by the Vertex AI Vizier service. Not supported by HyperparameterTuningJob or TrainingPipeline. |
-| `maxValue` | string (int64) | Required. Inclusive maximum value of the parameter. |
-| `minValue` | string (int64) | Required. Inclusive minimum value of the parameter. |
-
-### `GoogleCloudAiplatformV1beta1StudySpecStudyStoppingConfig` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `maxDurationNoProgress` | string (google-duration) | If the objective value has not improved for this much time, stop the study. WARNING: Effective only for single-objective studies. |
-| `maxNumTrials` | integer (int32) | If there are more than this many trials, stop the study. |
-| `maxNumTrialsNoProgress` | integer (int32) | If the objective value has not improved for this many consecutive trials, stop the study. WARNING: Effective only for single-objective studies. |
-| `maximumRuntimeConstraint` | GoogleCloudAiplatformV1beta1StudyTimeConstraint | If the specified time or duration has passed, stop the study. |
-| `minNumTrials` | integer (int32) | If there are fewer than this many COMPLETED trials, do not stop the study. |
-| `minimumRuntimeConstraint` | GoogleCloudAiplatformV1beta1StudyTimeConstraint | Each "stopping rule" in this proto specifies an "if" condition. Before Vizier would generate a new suggestion, it first checks each specified stopping rule, from top to bottom in this list. Note that the first few rules (e.g. minimum_runtime_constraint, min_num_trials) will prevent other stopping rules from being evaluated until they are met. For example, setting `min_num_trials=5` and `always_stop_after= 1 hour` means that the Study will ONLY stop after it has 5 COMPLETED trials, even if more than an hour has passed since its creation. It follows the first applicable rule (whose "if" condition is satisfied) to make a stopping decision. If none of the specified rules are applicable, then Vizier decides that the study should not stop. If Vizier decides that the study should stop, the study enters STOPPING state (or STOPPING_ASAP if should_stop_asap = true). IMPORTANT: The automatic study state transition happens precisely as described above; that is, deleting trials or updating StudyConfig NEVER automatically moves the study state back to ACTIVE. If you want to \_resume\_ a Study that was stopped, 1) change the stopping conditions if necessary, 2) activate the study, and then 3) ask for suggestions. If the specified time or duration has not passed, do not stop the study. |
-| `shouldStopAsap` | boolean | If true, a Study enters STOPPING_ASAP whenever it would normally enters STOPPING state. The bottom line is: set to true if you want to interrupt on-going evaluations of Trials as soon as the study stopping condition is met. (Please see Study.State documentation for the source of truth). |
-
-### `GoogleCloudAiplatformV1beta1StudySpecTransferLearningConfig` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `disableTransferLearning` | boolean | Flag to to manually prevent vizier from using transfer learning on a new study. Otherwise, vizier will automatically determine whether or not to use transfer learning. |
-| `priorStudyNames` | `array<string>` | Output only. Names of previously completed studies |
-
-### `GoogleCloudAiplatformV1beta1StudyTimeConstraint` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `endTime` | string (google-datetime) | Compares the wallclock time to this time. Must use UTC timezone. |
-| `maxDuration` | string (google-duration) | Counts the wallclock time passed since the creation of this Study. |
-
-### `GoogleCloudAiplatformV1beta1SuggestTrialsMetadata` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `clientId` | string | The identifier of the client that is requesting the suggestion. If multiple SuggestTrialsRequests have the same `client_id`, the service will return the identical suggested Trial if the Trial is pending, and provide a new Trial if the last suggested Trial was completed. |
-| `genericMetadata` | GoogleCloudAiplatformV1beta1GenericOperationMetadata | Operation metadata for suggesting Trials. |
-
-### `GoogleCloudAiplatformV1beta1SuggestTrialsRequest` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `clientId` | string | Required. The identifier of the client that is requesting the suggestion. If multiple SuggestTrialsRequests have the same `client_id`, the service will return the identical suggested Trial if the Trial is pending, and provide a new Trial if the last suggested Trial was completed. |
-| `contexts` | `array<GoogleCloudAiplatformV1beta1TrialContext>` | Optional. This allows you to specify the "context" for a Trial; a context is a slice (a subspace) of the search space. Typical uses for contexts: 1) You are using Vizier to tune a server for best performance, but there's a strong weekly cycle. The context specifies the day-of-week. This allows Tuesday to generalize from Wednesday without assuming that everything is identical. 2) Imagine you're optimizing some medical treatment for people. As they walk in the door, you know certain facts about them (e.g. sex, weight, height, blood-pressure). Put that information in the context, and Vizier will adapt its suggestions to the patient. 3) You want to do a fair A/B test efficiently. Specify the "A" and "B" conditions as contexts, and Vizier will generalize between "A" and "B" conditions. If they are similar, this will allow Vizier to converge to the optimum faster than if "A" and "B" were separate Studies. NOTE: You can also enter contexts as REQUESTED Trials, e.g. via the CreateTrial() RPC; that's the asynchronous option where you don't need a close association between contexts and suggestions. NOTE: All the Parameters you set in a context MUST be defined in the Study. NOTE: You must supply 0 or $suggestion_count contexts. If you don't supply any contexts, Vizier will make suggestions from the full search space specified in the StudySpec; if you supply a full set of context, each suggestion will match the corresponding context. NOTE: A Context with no features set matches anything, and allows suggestions from the full search space. NOTE: Contexts MUST lie within the search space specified in the StudySpec. It's an error if they don't. NOTE: Contexts preferentially match ACTIVE then REQUESTED trials before new suggestions are generated. NOTE: Generation of suggestions involves a match between a Context and (optionally) a REQUESTED trial; if that match is not fully specified, a suggestion will be geneated in the merged subspace. |
-| `suggestionCount` | integer (int32) | Required. The number of suggestions requested. It must be positive. |
-
-### `GoogleCloudAiplatformV1beta1SuggestTrialsResponse` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `endTime` | string (google-datetime) | The time at which operation processing completed. |
-| `startTime` | string (google-datetime) | The time at which the operation was started. |
-| `studyState` | string enum | The state of the Study. Values: `STATE_UNSPECIFIED`, `ACTIVE`, `INACTIVE`, `COMPLETED`. |
-| `trials` | `array<GoogleCloudAiplatformV1beta1Trial>` | A list of Trials. |
-
-### `GoogleCloudAiplatformV1beta1SummarizationHelpfulnessInput` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `instance` | GoogleCloudAiplatformV1beta1SummarizationHelpfulnessInstance | Required. Summarization helpfulness instance. |
-| `metricSpec` | GoogleCloudAiplatformV1beta1SummarizationHelpfulnessSpec | Required. Spec for summarization helpfulness score metric. |
-
 ## Notes
 
-- Generated from the Discovery document(s) v1beta1 of `aiplatform` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/aiplatform.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1beta1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/aiplatform.v1beta1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (heading suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
-- Deprecated: `GoogleCloudAiplatformV1beta1StudySpec.convexStopConfig` (`deprecated: true` in the Discovery document and its description). The Discovery document states no replacement.
+- Generated from the Discovery document(s) v1beta1 of `aiplatform` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/aiplatform.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1beta1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/aiplatform.v1beta1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
 - Source inconsistency: the `ReinforcementTuningParseResponseConfig` description says that, for the sample response "<ans>Yes</ans>", the parse config `{ "parseType": "REGEX_EXTRACT", "regexExtractExpression": ".*(.*?)" }` gives `"Yes"`, but the expression has no tag parts: in Python, `re.search(r'.*(.*?)', '<ans>Yes</ans>').group(1)` is the empty string (measured), not `Yes`. The same expression `".*(.*?)"` is in the `autoraterResponseParseConfig` description of `ReinforcementTuningAutoraterScorer` (a score "stored in the `2.0` block") and in the `parseResponseConfig` description of `SingleReinforcementTuningRewardConfig` ("the text only between `` and ``"), where the tag names are dropped as well. The public googleapis protos have no reinforcement tuning messages (googleapis commit fc38bc195c0db21fbf363f2b6d824b191e7496d1; the descriptions of `ReinforcementTuningParseResponseConfig` and `ReinforcementTuningCodeExecutionRewardScorer` in the java-genai SDK, commit f0114a755612c2f92a0cc351ad7fa15ca32d0e91, have the same text), so the full original form is not confirmed here; write an expression that matches the tags of your responses, and do not copy the example. The descriptions are verbatim.
 - Corrected from the Discovery document: the `steps` description of `StepBasedLlmMetricSpec` and the `promptTemplate` and `stepId` descriptions of `StepBasedLlmMetricSpecStep` write the reference to the output of an earlier step as `{step..output}`, with the step ID dropped, so it cannot be used in this form. The public googleapis protos have no step-based metric messages (googleapis commit fc38bc195c0db21fbf363f2b6d824b191e7496d1); the Gen AI SDK types in python-aiplatform (`StepBasedLLMMetricStep` and `StepBasedLLMMetric` in https://github.com/googleapis/python-aiplatform/blob/5f33314b8afacd02b390ad9c1bbf9fbd10101a94/agentplatform/_genai/types/common.py, generated by the Google Gen AI SDK generator) write it as `{step.<step_id>.output}` ("Later steps reference its output as `{step.<step_id>.output}`."), where `<step_id>` is the `stepId` of that step. The descriptions in the table are verbatim.
+- A field typed `string (byte)` holds binary data as a base64-encoded string in REST JSON: encode the bytes before sending them, and decode a returned value. Source inconsistency on the alphabet: the Discovery format reference (https://developers.google.com/discovery/v1/type-format, retrieved 2026-11-24) says "A padded, base64-encoded string of bytes, encoded with a URL and filename safe alphabet", while the ProtoJSON format (https://protobuf.dev/programming-guides/json/, retrieved 2026-11-24) says "standard base64 encoding with paddings" and "Either standard or URL-safe base64 encoding with/without paddings are accepted". Neither page is specific to this API, so which alphabet it returns is not confirmed; a decoder should accept both.
+- Deprecated: `GoogleCloudAiplatformV1beta1StudySpec.convexStopConfig` (`deprecated: true` in the Discovery document and its description). The Discovery document states no replacement.
 - Source: https://aiplatform.googleapis.com/$discovery/rest?version=v1beta1 (https://developers.google.com/discovery)
 
 ## Related
