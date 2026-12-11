@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud compute tpus tpu-vm scp
 
-Adapted (not in the official docs): in this help text, the `scp` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `scp` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`TPU_ID`); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -34,23 +34,23 @@ EXAMPLES
     To copy a file (for example, a text file in the local home directory) to a
     Cloud TPU VM, run:
 
-        $ gcloud compute tpus tpu-vm scp ~/my-file my-tpu: \
+        $ gcloud compute tpus tpu-vm scp ~/my-file TPU_ID: \
             --project=PROJECT_ID
 
     To copy a file into all workers in a Cloud TPU VM, run:
 
-        $ gcloud compute tpus tpu-vm scp ~/my-file my-tpu: --worker=all \
+        $ gcloud compute tpus tpu-vm scp ~/my-file TPU_ID: --worker=all \
             --project=PROJECT_ID
 
     To copy a file from a Cloud TPU VM to the home directory of the local
     computer, run:
 
-        $ gcloud compute tpus tpu-vm scp my-tpu:~/my-file ~/ \
+        $ gcloud compute tpus tpu-vm scp TPU_ID:~/my-file ~/ \
             --project=PROJECT_ID
 
     To copy all files in a folder to a Cloud TPU VM, run:
 
-        $ gcloud compute tpus tpu-vm scp ~/my-folder/ my-tpu: --recurse \
+        $ gcloud compute tpus tpu-vm scp ~/my-folder/ TPU_ID: --recurse \
             --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
@@ -188,6 +188,8 @@ SYNOPSIS
 
 | Command | Argument | Help section | Description |
 | --- | --- | --- | --- |
+| `gcloud compute tpus tpu-vm scp` | `[[USER@]INSTANCE:]SRC [[[USER@]INSTANCE:]SRC ...]` | POSITIONAL ARGUMENTS | Specifies the files to copy. |
+| `gcloud compute tpus tpu-vm scp` | `[[USER@]INSTANCE:]DEST` | POSITIONAL ARGUMENTS | Specifies a destination for the source files. |
 | `gcloud compute tpus tpu-vm scp` | `--compress` | FLAGS | Enable compression. |
 | `gcloud compute tpus tpu-vm scp` | `--dry-run` | FLAGS | Print the equivalent scp/ssh command that would be run to stdout, instead of executing it. |
 | `gcloud compute tpus tpu-vm scp` | `--force-key-file-overwrite` | FLAGS | If enabled, the gcloud command-line tool will regenerate and overwrite the files associated with a broken SSH key without asking for confirmation in both interactive and non-interactive environments. |

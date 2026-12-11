@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud compute tpus queued-resources scp
 
-Adapted (not in the official docs): in this help text, the `scp` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `scp` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`QUEUED_RESOURCE_ID`); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -36,39 +36,39 @@ EXAMPLES
     To copy a file (for example, a text file in the local home directory) to a
     Cloud Queued Resource, run:
 
-        $ gcloud compute tpus queued-resources scp ~/my-file my-qr: \
+        $ gcloud compute tpus queued-resources scp ~/my-file QUEUED_RESOURCE_ID: \
             --project=PROJECT_ID
 
     To copy a file into all nodes and workers in a Cloud TPU Queued Resource
     (with the default batch size), run:
 
-        $ gcloud compute tpus queued-resources scp ~/my-file my-qr: \
+        $ gcloud compute tpus queued-resources scp ~/my-file QUEUED_RESOURCE_ID: \
           --worker=all --node=all \
           --project=PROJECT_ID
 
     To copy a file into all nodes and workers in a Cloud TPU Queued Resource
     with a batch size of 4, run:
 
-        $ gcloud compute tpus queued-resources scp ~/my-file my-qr: \
+        $ gcloud compute tpus queued-resources scp ~/my-file QUEUED_RESOURCE_ID: \
           --worker=all --node=all --batch-size=4 \
           --project=PROJECT_ID
 
     To copy a file into all workers in the first node of a Cloud TPU Queued
     Resource, run:
 
-        $ gcloud compute tpus queued-resources scp ~/my-file my-qr: \
+        $ gcloud compute tpus queued-resources scp ~/my-file QUEUED_RESOURCE_ID: \
           --worker=all \
           --project=PROJECT_ID
 
     To copy a file from a Cloud TPU Queued Resource to the home directory of
     the local computer, run:
 
-        $ gcloud compute tpus queued-resources scp my-qr:~/my-file ~/ \
+        $ gcloud compute tpus queued-resources scp QUEUED_RESOURCE_ID:~/my-file ~/ \
             --project=PROJECT_ID
 
     To copy all files in a folder to a Cloud TPU Queued Resource, run:
 
-        $ gcloud compute tpus queued-resources scp ~/my-folder/ my-qr: \
+        $ gcloud compute tpus queued-resources scp ~/my-folder/ QUEUED_RESOURCE_ID: \
           --recurse \
           --project=PROJECT_ID
 
@@ -250,6 +250,8 @@ SYNOPSIS
 
 | Command | Argument | Help section | Description |
 | --- | --- | --- | --- |
+| `gcloud compute tpus queued-resources scp` | `[[USER@]INSTANCE:]SRC [[[USER@]INSTANCE:]SRC ...]` | POSITIONAL ARGUMENTS | Specifies the files to copy. |
+| `gcloud compute tpus queued-resources scp` | `[[USER@]INSTANCE:]DEST` | POSITIONAL ARGUMENTS | Specifies a destination for the source files. |
 | `gcloud compute tpus queued-resources scp` | `--batch-size=BATCH_SIZE` | FLAGS | Batch size for simultaneous command execution on the client's side. Default: 64. |
 | `gcloud compute tpus queued-resources scp` | `--compress` | FLAGS | Enable compression. |
 | `gcloud compute tpus queued-resources scp` | `--dry-run` | FLAGS | Print the equivalent scp/ssh command that would be run to stdout, instead of executing it. |

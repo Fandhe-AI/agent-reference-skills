@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud compute tpus tpu-vm ssh
 
-Adapted (not in the official docs): in this help text, the `ssh` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `ssh` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`TPU_ID`); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -33,24 +33,24 @@ DESCRIPTION
 EXAMPLES
     To SSH into a Cloud TPU VM, run:
 
-        $ gcloud compute tpus tpu-vm ssh my-tpu \
+        $ gcloud compute tpus tpu-vm ssh TPU_ID \
             --project=PROJECT_ID
 
     To SSH into worker 1 on a Cloud TPU VM Pod, run:
 
-        $ gcloud compute tpus tpu-vm ssh my-tpu --worker=1 \
+        $ gcloud compute tpus tpu-vm ssh TPU_ID --worker=1 \
             --project=PROJECT_ID
 
     To run an SSH command in a Cloud TPU VM (for example, to print the time
     since last boot), run:
 
-        $ gcloud compute tpus tpu-vm ssh my-tpu --command="last boot" \
+        $ gcloud compute tpus tpu-vm ssh TPU_ID --command="last boot" \
             --project=PROJECT_ID
 
     To run the same command in all workers in a Cloud TPU VM simultaneously,
     run:
 
-        $ gcloud compute tpus tpu-vm ssh my-tpu --command="last boot" \
+        $ gcloud compute tpus tpu-vm ssh TPU_ID --command="last boot" \
           --worker=all \
           --project=PROJECT_ID
 
@@ -228,6 +228,7 @@ SYNOPSIS
 
 | Command | Argument | Help section | Description |
 | --- | --- | --- | --- |
+| `gcloud compute tpus tpu-vm ssh` | `[USER@]TPU` | POSITIONAL ARGUMENTS | Specifies the Cloud TPU VM to SSH into. |
 | `gcloud compute tpus tpu-vm ssh` | `[-- SSH_ARGS ...]` | POSITIONAL ARGUMENTS | Flags and positionals passed to the underlying ssh implementation. |
 | `gcloud compute tpus tpu-vm ssh` | `--dry-run` | FLAGS | Print the equivalent scp/ssh command that would be run to stdout, instead of executing it. |
 | `gcloud compute tpus tpu-vm ssh` | `--force-key-file-overwrite` | FLAGS | If enabled, the gcloud command-line tool will regenerate and overwrite the files associated with a broken SSH key without asking for confirmation in both interactive and non-interactive environments. |

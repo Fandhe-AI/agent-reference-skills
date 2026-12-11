@@ -128,11 +128,11 @@ FLAGS
 
               $ gcloud compute tpus tpu-vm update example-tpu \
                   --attach-disk \
-                  source=projects/my-project/zones/us-central1-c/disks/my-disk,\
+                  source=projects/PROJECT_ID/zones/us-central1-c/disks/my-disk,\
               mode=read-only --zone=us-central1-c
 
           attaches the disk named
-          'projects/my-project/zones/us-central1-c/disks/my-disk' to a TPU VM
+          'projects/PROJECT_ID/zones/us-central1-c/disks/my-disk' to a TPU VM
           named 'example-tpu' in read-only mode in zone us-central1-c.
 
           The following keys are allowed:
@@ -153,11 +153,10 @@ FLAGS
           example:
 
               $ gcloud compute tpus tpu-vm update example-tpu \
-                  --detach-disk=projects/PROJECT_ID/zones/us-central1-c/disks/\
-              my-disk --zone=us-central1-c
+                  --detach-disk=projects/PROJECT_ID/zones/us-central1-c/disks/my-disk --zone=us-central1-c
 
           detaches the disk named
-          'projects/my-project/zones/us-central1-c/disks/my-disk' from a TPU VM
+          'projects/PROJECT_ID/zones/us-central1-c/disks/my-disk' from a TPU VM
           named 'example-tpu' in zone us-central1-c.
 
      At most one of these can be specified:

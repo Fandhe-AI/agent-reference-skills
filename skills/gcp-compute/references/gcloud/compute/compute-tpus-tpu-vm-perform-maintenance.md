@@ -23,7 +23,7 @@ SYNOPSIS
 
 EXAMPLES
     The following example command performs maintenance on a Cloud TPU named
-    "my-tpu" in the zone "us-central1-b" of the default project.
+    "TPU_ID" in the zone "us-central1-b" of the default project.
 
         $ gcloud alpha compute tpus tpu-vm perform-maintenance TPU_ID \
             --zone=us-central1-b \

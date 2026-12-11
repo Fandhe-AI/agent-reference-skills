@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud compute tpus queued-resources ssh
 
-Adapted (not in the official docs): in this help text, the `ssh` example names the target project with the `PROJECT_ID` placeholder, and adds `--output-directory=OUTPUT_DIRECTORY`, which the SYNOPSIS requires; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `ssh` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`QUEUED_RESOURCE_ID`); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -37,26 +37,23 @@ EXAMPLES
     To run an SSH command in a Cloud TPU Queued Resource's first node and first
     worker (for example, to print the time since last boot), run:
 
-        $ gcloud compute tpus queued-resources ssh my-qr \
+        $ gcloud compute tpus queued-resources ssh QUEUED_RESOURCE_ID \
           --command="last boot" \
-          --project=PROJECT_ID \
-          --output-directory=OUTPUT_DIRECTORY
+          --project=PROJECT_ID
 
     To run the same command in all nodes and workers in a Cloud TPU Queued
     Resource (with the default batch size), run:
 
-        $ gcloud compute tpus queued-resources ssh my-qr \
+        $ gcloud compute tpus queued-resources ssh QUEUED_RESOURCE_ID \
           --command="last boot" --worker=all --node=all \
-          --project=PROJECT_ID \
-          --output-directory=OUTPUT_DIRECTORY
+          --project=PROJECT_ID
 
     To run the same command in all nodes and workers in a Cloud TPU Queued
     Resource but batching the request in groups of 4, run:
 
-        $ gcloud compute tpus queued-resources ssh my-qr \
+        $ gcloud compute tpus queued-resources ssh QUEUED_RESOURCE_ID \
           --command="last boot" --worker=all --node=all --batch-size=4 \
-          --project=PROJECT_ID \
-          --output-directory=OUTPUT_DIRECTORY
+          --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      [USER@]QR
@@ -281,6 +278,7 @@ SYNOPSIS
 
 | Command | Argument | Help section | Description |
 | --- | --- | --- | --- |
+| `gcloud compute tpus queued-resources ssh` | `[USER@]QR` | POSITIONAL ARGUMENTS | Specifies the Cloud TPU Queued Resource to send SSH command to. |
 | `gcloud compute tpus queued-resources ssh` | `[-- SSH_ARGS ...]` | POSITIONAL ARGUMENTS | Flags and positionals passed to the underlying ssh implementation. |
 | `gcloud compute tpus queued-resources ssh` | `--batch-size=BATCH_SIZE` | FLAGS | Batch size for simultaneous command execution on the client's side. Default: 64. |
 | `gcloud compute tpus queued-resources ssh` | `--dry-run` | FLAGS | Print the equivalent scp/ssh command that would be run to stdout, instead of executing it. |
@@ -302,7 +300,7 @@ SYNOPSIS
 ## Notes
 
 - The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
-- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `ssh` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Examples that omit the `--output-directory` of the resource that the SYNOPSIS requires (gcloud 593.0.0 otherwise fails with "Error parsing [...]") add `--output-directory=OUTPUT_DIRECTORY`.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `ssh` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
 - Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.

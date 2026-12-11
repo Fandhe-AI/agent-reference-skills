@@ -174,7 +174,7 @@ OPTIONAL FLAGS
 
             $ gcloud compute tpus queued-resources create \
                 --data-disk \
-                source=projects/my-project/zones/us-central1-c/disks/my-disk,\
+                source=projects/PROJECT_ID/zones/us-central1-c/disks/my-disk,\
             mode=read-only
 
         The following keys are allowed:

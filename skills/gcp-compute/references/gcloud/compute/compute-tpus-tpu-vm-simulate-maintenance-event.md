@@ -24,7 +24,7 @@ SYNOPSIS
 
 EXAMPLES
     The following command simulates a maintenance event on workers 0 and 1 in
-    the Cloud TPU named "my-tpu" in zone "us-central1-b" of the default
+    the Cloud TPU named "TPU_ID" in zone "us-central1-b" of the default
     project.
 
         $ gcloud alpha compute tpus tpu-vm simulate-maintenance-event \

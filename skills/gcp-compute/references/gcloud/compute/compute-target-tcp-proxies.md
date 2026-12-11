@@ -487,11 +487,10 @@ NOTES
         $ gcloud beta compute target-tcp-proxies update
 ```
 
-Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders; it also passes `--backend-service=BACKEND_SERVICE`, the first update flag in the SYNOPSIS that takes a single value, as the field to change; check the target first with the `describe` command of the same group where it exists (see Notes).
+Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders; the SYNOPSIS marks every update flag as optional, so add the flag for the field you want to change before running it, since the command needs at least one; check the target first with the `describe` command of the same group where it exists (see Notes).
 
 ```bash
-gcloud compute target-tcp-proxies update NAME_ID \
-    --backend-service=BACKEND_SERVICE
+gcloud compute target-tcp-proxies update NAME_ID
 ```
 
 ### gcloud beta compute target-tcp-proxies create
