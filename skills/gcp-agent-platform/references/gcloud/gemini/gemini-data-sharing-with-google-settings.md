@@ -972,7 +972,7 @@ API REFERENCE
 
 ### gcloud gemini data-sharing-with-google-settings update
 
-Adapted (not in the official docs): in this help text, the `gcloud gemini data-sharing-with-google-settings update` example adds the arguments that the SYNOPSIS requires (`DATA_SHARING_WITH_GOOGLE_SETTING --location=LOCATION`) and the target project (`--project=PROJECT_ID`); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `gcloud gemini data-sharing-with-google-settings update` example adds the arguments that the SYNOPSIS requires (`DATA_SHARING_WITH_GOOGLE_SETTING --location=LOCATION`) and the target project (`--project=PROJECT_ID`); the `update` example is removed (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -990,11 +990,6 @@ SYNOPSIS
 
 DESCRIPTION
     Update a dataSharingWithGoogleSetting
-
-EXAMPLES
-    To update the dataSharingWithGoogleSetting, run:
-
-        $ gcloud gemini data-sharing-with-google-settings update DATA_SHARING_WITH_GOOGLE_SETTING --location=LOCATION --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      DataSharingWithGoogleSetting resource - Identifier. Name of the resource.
@@ -1215,8 +1210,9 @@ API REFERENCE
 - Corrected from the official docs (update example): the `gcloud gemini data-sharing-with-google-settings setting-bindings update` example names no field to change; the example here adds `--target=TARGET`, the first update flag in the SYNOPSIS that takes a single value, and its description says which field it changes. Use the update flags on this page for other fields.
 - Corrected from the official docs (example description): the description of the `gcloud gemini data-sharing-with-google-settings setting-bindings update` example in `gcloud help` ("To update the settingBinding, run:") does not match the arguments that the example now passes; this page writes "To update the target of the settingBinding, run:" (Adapted).
 - Incomplete example: the `gcloud gemini data-sharing-with-google-settings update` example names no field to change, and its SYNOPSIS has no update flag that takes a single value to use as a placeholder; add the update flags for the fields to change (see the flags on this page).
-- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: ga.
-- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Removed from the official examples: the `gcloud gemini data-sharing-with-google-settings update` example in `gcloud help` names no field to change, and its SYNOPSIS has no update flag that takes a single value to use as a placeholder; see the update flags on this page.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected and Removed lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected and Removed lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/gemini/data-sharing-with-google-settings (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
