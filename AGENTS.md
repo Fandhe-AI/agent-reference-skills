@@ -96,8 +96,8 @@ Fandhe-AI/actions の reusable workflow を `@latest` で呼び出す wrapper）
   (2) `references/rest/**` の `### Example request`: Discovery document から組んだ HTTP の要求行（メソッド・パス・
   Host・`Authorization` の `ACCESS_TOKEN` だけで、値・本文は入れない）。直前に `Generated from the Discovery entry of
   <method id> (not in the official docs); ...` の行を置く。(3) `references/iam/**` の生成例（ロール定義を読む `gcloud iam roles describe <role>` と、そのページのロールを
-  プロジェクトに付与する `add-iam-policy-binding` の 2 形だけ。生成元はそのページの IAM ロール表）: 直前に
-  `Generated example (not in the official docs) ...` の行を置き、メンバー・プロジェクトはプレースホルダーにする。(4) `references/gcloud/**`（`gcp-cli` は `references/commands/**`）のうち、公式 `gcloud help` に
+  プロジェクト・組織・サービス固有リソースに付与する `add-iam-policy-binding` の 2 形だけ。生成元はそのページの IAM ロール表）: 直前に
+  `Generated example (not in the official docs) ...` の行を置き、メンバー・対象 ID はプレースホルダーにする。(4) `references/gcloud/**`（`gcp-cli` は `references/commands/**`）のうち、公式 `gcloud help` に
   EXAMPLES が無いコマンドの、SYNOPSIS から組んだ最小例: 直前に `Adapted (not in the official docs): minimal example built
   from the SYNOPSIS (the help has no EXAMPLES); ...` の行を置き（既存ページの書式に揃える。公式 help に無い例である旨を行が明示する）、SYNOPSIS が必須とする引数・フラグだけをプレースホルダーで渡す。
   いずれも値・資格情報・秘密・本文は入れない。範囲外の生成は、メンテナーのローカルツール `_/tools/gcp/check_gcp_skills.py`（`.gitignore` 対象で CI には無い）で検出する。
