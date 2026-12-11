@@ -39,7 +39,7 @@ EXAMPLES
             --location=us-central1 \
             --resource-type="compute.googleapis.com/Instance" \
             --data-source="projects/PROJECT_ID/locations/us-central1/backupVaults/BACKUP_VAULT_ID/dataSources/DATA_SOURCE_ID" \
-            --restore-properties='{"project": "PROJECT_ID", "zone":
+            --restore-properties='{"project": "my-project", "zone":
          "us-central1-a", "resource": {"name": "test-vm-{EXECUTION_ID}"}}' \
             --project=PROJECT_ID
 
@@ -167,7 +167,7 @@ gcloud backup-dr restore-templates create my-template \
     --location=us-central1 \
     --resource-type="compute.googleapis.com/Instance" \
     --data-source="projects/PROJECT_ID/locations/us-central1/backupVaults/BACKUP_VAULT_ID/dataSources/DATA_SOURCE_ID" \
-    --restore-properties='{"project": "PROJECT_ID", "zone": "us-central1-a", "resource": {"name": "test-vm-{EXECUTION_ID}"}}' \
+    --restore-properties='{"project": "my-project", "zone": "us-central1-a", "resource": {"name": "test-vm-{EXECUTION_ID}"}}' \
     --project=PROJECT_ID
 
 gcloud backup-dr restore-templates create my-template \
