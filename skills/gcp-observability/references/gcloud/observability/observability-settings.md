@@ -36,15 +36,13 @@ EXAMPLES
     in location global:
 
         $ gcloud observability settings describe --folder=FOLDER_ID \
-            --location=global \
-            --project=PROJECT_ID
+            --location=global
 
     The following command describes settings on an organization with ID
     ORGANIZATION_ID, and in location global:
 
         $ gcloud observability settings describe \
-            --organization=ORGANIZATION_ID --location=global \
-            --project=PROJECT_ID
+            --organization=ORGANIZATION_ID --location=global
 
 REQUIRED FLAGS
      Location resource - The project/organization/folder location for which the
@@ -131,7 +129,7 @@ DESCRIPTION
 
 EXAMPLES
     The following command updates Observability settings for the project named
-    sample-project in location global:
+    PROJECT_ID in location global:
 
         $ gcloud observability settings update --project=PROJECT_ID \
             --location=global --update-mask=default_storage_location \
