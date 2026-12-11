@@ -43,10 +43,9 @@ Token exchange is designed so that an exchanged token can never grant more acces
 **Down-scoping only**  
 Token exchange never issues a scope that is broader than the subject token or the app client allows. The scopes in the issued token depend on whether you request scopes:  
 
-- When you request scopes, every requested scope must be in both the subject token's scopes and the app client's allowed scopes. If any requested scope is not in both sets, the request fails. Amazon Cognito doesn't issue a token with the remaining scopes.
+- When you request scopes, Amazon Cognito issues a token with the intersection of these requested scopes, the scopes of your `SubjectToken`, and the scopes that are allowed for the requesting app client.
 - When you don't request scopes, the issued token receives every scope that is in both the subject token's scopes and the app client's allowed scopes.
 - A subject token that is an access token contributes its own scopes. An ID token, SAML assertion, or external OIDC token carries no OAuth scopes. From these tokens, Amazon Cognito can issue only the standard OIDC scopes (`openid`, `email`, `phone`, and `profile`).
-For example, if you request scopes A and B but the subject token carries only A, the request fails. To get a token scoped to A, request A, or request no scopes at all.
 
 **No refresh token**  
 A token exchange never issues a refresh token. The issued token is short lived and expires on its own, so an exchanged token can't be used to mint new tokens after the original credential is no longer valid.
@@ -204,7 +203,9 @@ A delegation exchange returns a token whose decoded payload includes an `act` cl
 
 - Source: https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-token-exchange.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-token-exchange.md; retrieved 2026-12-11; guide Document history latest entry 2026-11-10)
 - The source marks user input placeholders with `{{...}}`; they are kept verbatim.
-- Corrected from the official docs: the source says "You can bind the issued token to a single audience and a single resource"; https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_GetDerivedToken.html (retrieved 2026-12-11) shows that for `GetDerivedToken` you can't request both `Audiences` and `Resources` in the same request, and each list accepts at most one value.
+- Corrected from the official docs: the source says "You can bind the issued token to a single audience and a single resource. Amazon Cognito validates each against a registered resource server in your user pool."; https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_GetDerivedToken.html (retrieved 2026-12-11) shows that for `GetDerivedToken` you can't request both `Audiences` and `Resources` in the same request, and each list accepts at most one value.
+- Corrected from the official docs: the source says "every requested scope must be in both the subject token's scopes and the app client's allowed scopes. If any requested scope is not in both sets, the request fails. Amazon Cognito doesn't issue a token with the remaining scopes."; https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_GetDerivedToken.html (retrieved 2026-12-11) shows for `Scopes`: "Amazon Cognito issues a token with the intersection of these requested scopes, the scopes of your `SubjectToken`, and the scopes that are allowed for the requesting app client."
+- Omitted: the example sentence "For example, if you request scopes A and B but the subject token carries only A, the request fails. To get a token scoped to A, request A, or request no scopes at all." because it contradicts the `GetDerivedToken` API reference, which states that the issued token has the intersection of the requested, subject token, and app client scopes.
 - Mechanical change: heading levels are shifted under the template sections; tabs are written as sub-headings; callouts are written as GitHub alerts; list markers `+` are written as `-`; links to anchors within the page are written with the page URL; the wording is unchanged.
 
 ## Related
