@@ -1041,7 +1041,7 @@ NOTES
 
 ### gcloud vector-search collections data-objects search
 
-Adapted (not in the official docs): in this help text, the `search` example adds `--dense-scann-target-recall=TARGET_RECALL`, which the SYNOPSIS requires with the short ID (the project is left as the help gives it) (Notes); the `--dense-scann-target-recall` description marks `--dense-scann-search-leaves-pct` and `--dense-scann-initial-candidate-count` as beta only (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `--dense-scann-target-recall` description marks `--dense-scann-search-leaves-pct` and `--dense-scann-initial-candidate-count` as beta only (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -1096,8 +1096,7 @@ EXAMPLES
             --collection=my-collection --location=us-central1 \
             --vector-search-field="genre_embedding" \
             --vector-from-file="vector.json" --use-index="my-index" \
-            --top-k=7 \
-            --dense-scann-target-recall=TARGET_RECALL
+            --top-k=7
 
     To search data objects from collection my-collection in location
     us-central1 using vector search with KNN for exact results, run:
@@ -1614,7 +1613,6 @@ SYNOPSIS
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `aggregate` / `batch-create` / `batch-delete` / `batch-update` / `create` / `delete` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`COLLECTION_ID`, `DATA_OBJECT_ID`, `DATA_OBJECT_ID_1`, `DATA_OBJECT_ID_2`), also in their descriptions.
 - Corrected from the official docs: the `--dense-scann-target-recall` description of the GA `gcloud vector-search collections data-objects search` says it "Cannot be combined with --dense-scann-search-leaves-pct or --dense-scann-initial-candidate-count.", but the GA command has neither flag (Google Cloud CLI 593.0.0: "unrecognized arguments: --dense-scann-search-leaves-pct=..." and "--dense-scann-initial-candidate-count=..."; `gcloud beta vector-search collections data-objects search` accepts both). `surface/vector_search/collections/data_objects/search.py` adds the two flags (the "Low-level Dense ScaNN Overrides" group) only when the release track is BETA (the beta SYNOPSIS is on `vector-search-collections-data-objects-2.md`). This page adds "(beta only)" after each of the two flags there (Adapted).
 - Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
-- Corrected from the official docs (read-only examples): read-only examples that name the resource by a short ID omit `--dense-scann-target-recall`, which the SYNOPSIS requires with it (gcloud 593.0.0 otherwise fails with "Error parsing [...]"); the examples here add `--dense-scann-target-recall=TARGET_RECALL` and leave the project as the help gives it.
 - Corrected from the official docs: `gcloud help` also wraps example lines inside the JSON strings of single-quoted values (such as `"title":"Batched Movie` and `1"` on the next line). Inside single quotes the shell keeps the line break and the indentation, so the JSON string would contain a raw line break, which JSON does not allow; this page writes the line break and the indentation inside those JSON strings as one space (Adapted). Line breaks between JSON values, outside the strings, are valid JSON whitespace and are kept.
 - Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
