@@ -43,7 +43,7 @@ DESCRIPTION
 
 EXAMPLES
     To import my-ubuntu22.04.vmdk from my-images-bucket to TARGET_PROJECT_ID in
-    us-central1, create my-image-import resource in my-project in us-central1.
+    us-central1, create my-image-import resource in PROJECT_ID in us-central1.
     Run:
 
         $ gcloud compute migration image-imports create my-image-import \
@@ -539,7 +539,6 @@ SYNOPSIS
 - Corrected from the official docs: the help puts the `gcloud compute migration image-imports describe` example on the same line as the sentence before it ("... run:        $ gcloud compute migration image-imports describe ..."); this page starts the example on its own line, so that it is shown and adapted as the other examples are (Adapted).
 - Corrected from the official docs: the help puts the `gcloud compute migration image-imports list` example on the same line as the sentence before it ("... run:        $ gcloud compute migration image-imports list ..."); this page starts the example on its own line, so that it is shown and adapted as the other examples are (Adapted).
 - Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
-- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the example puts `$ gcloud` on the same line as `Run:`, and the help wraps the `--target-project` value with a backslash; the runnable form starts the command on its own line and joins the value.
 - Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.

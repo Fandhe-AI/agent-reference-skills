@@ -46,7 +46,7 @@ DESCRIPTION
 
 EXAMPLES
     To import ub-14.04.5.ova from my-images-bucket to TARGET_PROJECT_ID in
-    us-central1, create my-image-import resource in my-project in us-central1.
+    us-central1, create my-image-import resource in PROJECT_ID in us-central1.
     Run:
 
         $ gcloud compute migration machine-image-imports create \

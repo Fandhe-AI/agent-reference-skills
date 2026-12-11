@@ -50,7 +50,7 @@ SYNOPSIS
 EXAMPLES
     To create a disk migration resource to migrate a volume vol-12345 from an
     AWS source SOURCE_ID to TARGET_PROJECT_ID in us-central1, create the
-    my-disk-migration disk migration resource in my-project in us-central1,
+    my-disk-migration disk migration resource in PROJECT_ID in us-central1,
     run:
 
         $ gcloud alpha compute migration disk-migrations create \

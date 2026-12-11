@@ -1082,13 +1082,6 @@ NOTES
         $ gcloud beta compute machine-images set-iam-policy
 ```
 
-Adapted (not in the official docs): read-only example in place of the removed `set-iam-policy` example; it shows the current IAM policy of the same resource and changes nothing (see Notes).
-
-```bash
-gcloud compute machine-images get-iam-policy MACHINE_IMAGE_ID \
-    --project=PROJECT_ID
-```
-
 ### gcloud compute machine-images test-iam-permissions
 
 Adapted (not in the official docs): in this help text, the IAM policy examples name the target project (`--project=PROJECT_ID`); the rest of the help text is verbatim (see Notes).
