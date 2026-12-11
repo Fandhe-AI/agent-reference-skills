@@ -77,13 +77,9 @@ NOTES
         $ gcloud alpha apphub applications set-iam-policy
 ```
 
-Adapted (not in the official docs): read-only examples in place of the removed `set-iam-policy` examples; they show the current IAM policy of the same resource and change nothing (see Notes).
+Adapted (not in the official docs): a read-only example in place of the removed `set-iam-policy` examples; it shows the current IAM policy of the same resource and change nothing (see Notes).
 
 ```bash
-gcloud apphub applications get-iam-policy APPLICATION_ID \
-    --location=us-east1 \
-    --project=PROJECT_ID
-
 gcloud apphub applications get-iam-policy APPLICATION_ID \
     --location=us-east1 \
     --project=PROJECT_ID
