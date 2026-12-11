@@ -427,13 +427,13 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The name of the data item to get, format. Format for this method (from its `flatPath`): `projects/{projectsId}/datasets/{datasetsId}/annotatedDatasets/{annotatedDatasetsId}/dataItems/{dataItemsId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
+| `name` | path | string | yes | Required. The name of the data item to get. Format for this method (from its `flatPath`): `projects/{projectsId}/datasets/{datasetsId}/annotatedDatasets/{annotatedDatasetsId}/dataItems/{dataItemsId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
 
 ### `datalabeling.projects.datasets.annotatedDatasets.dataItems.list` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `parent` | path | string | yes | Required. Name of the dataset to list data items, format. Format for this method (from its `flatPath`): `projects/{projectsId}/datasets/{datasetsId}/annotatedDatasets/{annotatedDatasetsId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
+| `parent` | path | string | yes | Required. Name of the dataset to list data items. Format for this method (from its `flatPath`): `projects/{projectsId}/datasets/{datasetsId}/annotatedDatasets/{annotatedDatasetsId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
 | `filter` | query | string | no | Optional. Filter is not supported at this moment. |
 | `pageSize` | query | integer (int32) | no | Optional. Requested page size. Server may return fewer results than requested. Default value is 100. |
 | `pageToken` | query | string | no | Optional. A token identifying a page of results for the server to return. Typically obtained by ListDataItemsResponse.next_page_token of the previous \[DataLabelingService.ListDataItems\] call. Return first page if empty. In the REST JSON response the field is `nextPageToken` (`GoogleCloudDatalabelingV1beta1ListDataItemsResponse`); pass its value as `pageToken`. |
@@ -442,13 +442,13 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. Name of the annotated dataset to delete, format/annotatedDatasets/ {annotated_dataset_id}. Format for this method (from its `flatPath`): `projects/{projectsId}/datasets/{datasetsId}/annotatedDatasets/{annotatedDatasetsId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
+| `name` | path | string | yes | Required. Name of the annotated dataset to delete, format: projects/{project_id}/datasets/{dataset_id}/annotatedDatasets/{annotated_dataset_id}. Format for this method (from its `flatPath`): `projects/{projectsId}/datasets/{datasetsId}/annotatedDatasets/{annotatedDatasetsId}`. |
 
 ### `datalabeling.projects.datasets.annotatedDatasets.examples.get` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. Name of example, format/annotatedDatasets/ {annotated_dataset_id}/examples/{example_id}. Format for this method (from its `flatPath`): `projects/{projectsId}/datasets/{datasetsId}/annotatedDatasets/{annotatedDatasetsId}/examples/{examplesId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
+| `name` | path | string | yes | Required. Name of example, format: projects/{project_id}/datasets/{dataset_id}/annotatedDatasets/{annotated_dataset_id}/examples/{example_id}. Format for this method (from its `flatPath`): `projects/{projectsId}/datasets/{datasetsId}/annotatedDatasets/{annotatedDatasetsId}/examples/{examplesId}`. |
 | `filter` | query | string | no | Optional. An expression for filtering Examples. Filter by annotation_spec.display_name is supported. Format "annotation_spec.display_name = {display_name}" |
 
 ### `datalabeling.projects.datasets.annotatedDatasets.examples.list` parameters
@@ -510,7 +510,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. Name of the annotated dataset to get, format/annotatedDatasets/ {annotated_dataset_id}. Format for this method (from its `flatPath`): `projects/{projectsId}/datasets/{datasetsId}/annotatedDatasets/{annotatedDatasetsId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
+| `name` | path | string | yes | Required. Name of the annotated dataset to get, format: projects/{project_id}/datasets/{dataset_id}/annotatedDatasets/{annotated_dataset_id}. Format for this method (from its `flatPath`): `projects/{projectsId}/datasets/{datasetsId}/annotatedDatasets/{annotatedDatasetsId}`. |
 
 ### `datalabeling.projects.datasets.annotatedDatasets.list` parameters
 
@@ -558,7 +558,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. Name of the evaluation./datasets/ {dataset_id}/evaluations/{evaluation_id}'. Format for this method (from its `flatPath`): `projects/{projectsId}/datasets/{datasetsId}/evaluations/{evaluationsId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
+| `name` | path | string | yes | Required. Name of the evaluation. Format: "projects/{project_id}/datasets/{dataset_id}/evaluations/{evaluation_id}" Format for this method (from its `flatPath`): `projects/{projectsId}/datasets/{datasetsId}/evaluations/{evaluationsId}`. |
 
 ### `datalabeling.projects.datasets.exportData` parameters
 
@@ -621,7 +621,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. Name of the evaluation job. /evaluationJobs/{evaluation_job_id}". Format for this method (from its `flatPath`): `projects/{projectsId}/evaluationJobs/{evaluationJobsId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
+| `name` | path | string | yes | Required. Name of the evaluation job. Format: "projects/{project_id}/evaluationJobs/{evaluation_job_id}" Format for this method (from its `flatPath`): `projects/{projectsId}/evaluationJobs/{evaluationJobsId}`. |
 
 ### `datalabeling.projects.evaluationJobs.list` parameters
 
