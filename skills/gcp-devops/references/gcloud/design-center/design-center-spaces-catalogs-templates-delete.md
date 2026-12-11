@@ -48,7 +48,7 @@ EXAMPLES
             --project=PROJECT_ID --location=us-central1 --force
 
     To delete the catalog template TEMPLATE_ID in catalog CATALOG_ID, space
-    SPACE_ID, project my-project and location us-central1 asynchronously, run:
+    SPACE_ID, project PROJECT_ID and location us-central1 asynchronously, run:
 
         $ gcloud design-center spaces catalogs templates delete \
             TEMPLATE_ID --catalog=CATALOG_ID --space=SPACE_ID \

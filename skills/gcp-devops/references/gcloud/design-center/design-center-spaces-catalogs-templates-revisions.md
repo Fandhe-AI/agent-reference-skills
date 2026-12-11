@@ -81,7 +81,7 @@ EXAMPLES
         $ gcloud design-center spaces catalogs templates revisions create \
            my-revision --project=PROJECT_ID --location=us-central1 \
            --space=SPACE_ID --catalog=CATALOG_ID --template=TEMPLATE_ID \
-           --oci-repo-uri=oci://us-west1-docker.pkg.dev/my-project/my-repo/my-chart --oci-repo-version=1.0.0
+           --oci-repo-uri=oci://us-west1-docker.pkg.dev/PROJECT_ID/my-repo/my-chart --oci-repo-version=1.0.0
 
         To create a revision using an Application Template Revision as the source, run:
 
@@ -218,7 +218,7 @@ REQUIRED FLAGS
 
          --oci-repo-uri=OCI_REPO_URI
             OCI Repo URI for OCI Repo source. Example:
-            oci://us-west1-docker.pkg.dev/my-project/my-repo/my-chart
+            oci://us-west1-docker.pkg.dev/PROJECT_ID/my-repo/my-chart
 
             This flag argument must be specified if any of the other arguments
             in this group are specified.
@@ -292,7 +292,7 @@ EXAMPLES
             projects/PROJECT_ID/locations/us-central1/spaces/SPACE_ID/catalogs/CATALOG_ID/templates/TEMPLATE_ID/revisions/REVISION_ID
 
     To delete the catalog template revision REVISION_ID in template
-    TEMPLATE_ID, catalog CATALOG_ID, space SPACE_ID, project my-project and
+    TEMPLATE_ID, catalog CATALOG_ID, space SPACE_ID, project PROJECT_ID and
     location us-central1 asynchronously, run:
 
         $ gcloud design-center spaces catalogs templates revisions delete \

@@ -26,7 +26,7 @@ DESCRIPTION
 
 EXAMPLES
     To delete the share SHARE_ID in catalog CATALOG_ID, space SPACE_ID, project
-    my-project and location us-central1, run:
+    PROJECT_ID and location us-central1, run:
 
         $ gcloud design-center spaces catalogs shares delete SHARE_ID \
             --catalog=CATALOG_ID --space=SPACE_ID --location=us-central1 \
@@ -38,7 +38,7 @@ EXAMPLES
             projects/PROJECT_ID/locations/us-central1/spaces/SPACE_ID/catalogs/CATALOG_ID/shares/SHARE_ID
 
     To delete the share SHARE_ID in catalog CATALOG_ID, space SPACE_ID, project
-    my-project and location us-central1 asynchronously, run:
+    PROJECT_ID and location us-central1 asynchronously, run:
 
         $ gcloud design-center spaces catalogs shares delete SHARE_ID \
             --catalog=CATALOG_ID --space=SPACE_ID --location=us-central1 \

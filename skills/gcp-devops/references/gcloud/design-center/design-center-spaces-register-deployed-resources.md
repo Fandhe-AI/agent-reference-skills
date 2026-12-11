@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud alpha design-center spaces register-deployed-resources
 
-Adapted (not in the official docs): in this help text, the `register-deployed-resources` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`SPACE_ID`), also in its description; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `register-deployed-resources` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`SPACE_ID`), also in its description; the Terraform state is passed from the `terraform.tfstate` file (the help text has a JSON stub with `[...]`) and the signed URI is the `SIGNED_TFSTATE_GCS_URI` placeholder, and the values that the help text wraps in backticks (command substitution in a shell) are in single quotes; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -31,16 +31,16 @@ EXAMPLES
 
         $ gcloud alpha design-center spaces register-deployed-resources \
             SPACE_ID --project=PROJECT_ID --location=us-central1 \
-            --apphub-application=`projects/PROJECT_ID/locations/us-central1/applications/my-app` \
-            --terraform-state='{"version":4, "resources": [...]}'
+            --apphub-application='projects/PROJECT_ID/locations/us-central1/applications/my-app' \
+            --terraform-state="$(cat terraform.tfstate)"
 
     To register deployed resources with an AppHub application using a signed
     GCS URI for the Terraform state file, run:
 
         $ gcloud alpha design-center spaces register-deployed-resources \
             SPACE_ID --project=PROJECT_ID --location=us-central1 \
-            --apphub-application=`projects/PROJECT_ID/locations/us-central1/applications/my-app` \
-            --tfstate-signed-gcs-uri=`https://storage.googleapis.com/my-bucket/tfstate.json?x-goog-signature=...`
+            --apphub-application='projects/PROJECT_ID/locations/us-central1/applications/my-app' \
+            --tfstate-signed-gcs-uri='SIGNED_TFSTATE_GCS_URI'
 ```
 
 ## Options / Props

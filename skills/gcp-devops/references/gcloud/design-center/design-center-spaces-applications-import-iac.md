@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud design-center spaces applications import-iac
 
-Adapted (not in the official docs): in this help text, the `import-iac` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`APPLICATION_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `import-iac` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`APPLICATION_ID`, `SPACE_ID`), also in its description; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -28,18 +28,18 @@ DESCRIPTION
 
 EXAMPLES
     To import IaC from a Google Cloud Storage URI into the application APPLICATION_ID
-    in space dev-space and location us-central1, run:
+    in space SPACE_ID and location us-central1, run:
 
         $ gcloud design-center spaces applications import-iac APPLICATION_ID \
-            --location=us-central1 --space=dev-space \
+            --location=us-central1 --space=SPACE_ID \
             --gcs-uri=gs://my-bucket/iac \
             --project=PROJECT_ID
 
     To import IaC from a local YAML file named iac_module.yaml into the
-    application APPLICATION_ID in space dev-space and location us-central1, run:
+    application APPLICATION_ID in space SPACE_ID and location us-central1, run:
 
         $ gcloud design-center spaces applications import-iac APPLICATION_ID \
-            --location=us-central1 --space=dev-space \
+            --location=us-central1 --space=SPACE_ID \
             --iac-module-from-file=iac_module.yaml \
             --project=PROJECT_ID
 
@@ -47,7 +47,7 @@ EXAMPLES
     allowing partial imports of valid edits, run:
 
         $ gcloud design-center spaces applications import-iac APPLICATION_ID \
-            --location=us-central1 --space=dev-space \
+            --location=us-central1 --space=SPACE_ID \
             --gcs-uri=gs://my-bucket/iac --allow-partial-import \
             --project=PROJECT_ID
 
@@ -55,7 +55,7 @@ EXAMPLES
     partial imports of valid edits, run:
 
         $ gcloud design-center spaces applications import-iac APPLICATION_ID \
-            --location=us-central1 --space=dev-space \
+            --location=us-central1 --space=SPACE_ID \
             --iac-module-from-file=iac_module.yaml --allow-partial-import \
             --project=PROJECT_ID
 
@@ -63,7 +63,7 @@ EXAMPLES
     without importing, run:
 
         $ gcloud design-center spaces applications import-iac APPLICATION_ID \
-            --location=us-central1 --space=dev-space \
+            --location=us-central1 --space=SPACE_ID \
             --gcs-uri=gs://my-bucket/iac --validate-iac \
             --project=PROJECT_ID
 
@@ -71,7 +71,7 @@ EXAMPLES
     importing, run:
 
         $ gcloud design-center spaces applications import-iac APPLICATION_ID \
-            --location=us-central1 --space=dev-space \
+            --location=us-central1 --space=SPACE_ID \
             --iac-module-from-file=iac_module.yaml --validate-iac \
             --project=PROJECT_ID
 
@@ -79,7 +79,7 @@ EXAMPLES
     and indicate that a future import should allow partial success, run:
 
         $ gcloud design-center spaces applications import-iac APPLICATION_ID \
-            --location=us-central1 --space=dev-space \
+            --location=us-central1 --space=SPACE_ID \
             --gcs-uri=gs://my-bucket/iac --validate-iac \
             --allow-partial-import \
             --project=PROJECT_ID
@@ -88,7 +88,7 @@ EXAMPLES
     indicate that a future import should allow partial success, run:
 
         $ gcloud design-center spaces applications import-iac APPLICATION_ID \
-            --location=us-central1 --space=dev-space \
+            --location=us-central1 --space=SPACE_ID \
             --iac-module-from-file=iac_module.yaml --validate-iac \
             --allow-partial-import \
             --project=PROJECT_ID

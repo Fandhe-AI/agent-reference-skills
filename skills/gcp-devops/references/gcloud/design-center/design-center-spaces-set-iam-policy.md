@@ -90,10 +90,6 @@ Adapted (not in the official docs): read-only examples in place of the removed `
 gcloud design-center spaces get-iam-policy SPACE_ID \
     --location=us-central1 \
     --project=PROJECT_ID
-
-gcloud design-center spaces get-iam-policy SPACE_ID \
-    --location=us-central1 \
-    --project=PROJECT_ID
 ```
 
 ### gcloud alpha design-center spaces set-iam-policy

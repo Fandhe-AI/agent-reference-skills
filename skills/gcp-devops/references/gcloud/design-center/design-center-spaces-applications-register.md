@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud alpha design-center spaces applications register
 
-Adapted (not in the official docs): in this help text, the `register` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`SPACE_ID`), also in its description; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `register` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`SPACE_ID`), also in its description; the Terraform state is passed from the `terraform.tfstate` file (the help text has a JSON stub with `[...]`) and the signed URI is the `SIGNED_TFSTATE_GCS_URI` placeholder, and the values that the help text wraps in backticks (command substitution in a shell) are in single quotes; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -26,21 +26,21 @@ SYNOPSIS
 
 EXAMPLES
     To register a deployed application with App Hub, using the application
-    my-application in the space SPACE_ID, in the project PROJECT_ID and
+    APPLICATION_ID in the space SPACE_ID, in the project PROJECT_ID and
     location us-central1, run:
 
         $ gcloud alpha design-center spaces applications register \
-            my-application --space=SPACE_ID --project=PROJECT_ID \
+            APPLICATION_ID --space=SPACE_ID --project=PROJECT_ID \
             --location=us-central1 \
-            --terraform-state='{"version":4, "resources": [...]}'
+            --terraform-state="$(cat terraform.tfstate)"
 
     To register a deployed application with App Hub, using a signed GCS URI for
     the Terraform state file, run:
 
         $ gcloud alpha design-center spaces applications register \
-            my-application --space=SPACE_ID --project=PROJECT_ID \
+            APPLICATION_ID --space=SPACE_ID --project=PROJECT_ID \
             --location=us-central1 \
-            --tfstate-signed-gcs-uri=`https://storage.googleapis.com/my-bucket/tfstate.json?x-goog-signature=...`
+            --tfstate-signed-gcs-uri='SIGNED_TFSTATE_GCS_URI'
 ```
 
 ## Options / Props

@@ -30,18 +30,18 @@ EXAMPLES
         $ gcloud alpha design-center spaces infer-connections SPACE_ID \
             --project=PROJECT_ID --location=us-central1
 
-    To infer connections for a space named my-space in location us-central1 and
+    To infer connections for a space named SPACE_ID in location us-central1 and
     project PROJECT_ID, with specific catalog template revision URIs and using
     Gemini, run:
 
-        $ gcloud alpha design-center spaces infer-connections platform \
+        $ gcloud alpha design-center spaces infer-connections SPACE_ID \
             --project=PROJECT_ID --location=us-central1 \
             --catalog-template-revision-uris=projects/PROJECT_ID/locations/us-central1/spaces/security/catalogs/security/templates/certificate-authority/revisions/rev1,projects/PROJECT_ID/locations/us-central1/spaces/security/catalogs/security/templates/certificate-authority/revisions/rev2 --use-gemini
 
     To infer connections for a space using the full resource name, run:
 
         $ gcloud alpha design-center spaces infer-connections \
-            projects/PROJECT_ID/locations/us-central1/spaces/platform \
+            projects/PROJECT_ID/locations/us-central1/spaces/SPACE_ID \
             --catalog-template-revision-uris=projects/PROJECT_ID/locations/us-central1/spaces/security/catalogs/security/templates/certificate-authority/revisions/rev1 \
             --use-gemini
 ```

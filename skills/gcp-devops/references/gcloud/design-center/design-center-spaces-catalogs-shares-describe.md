@@ -26,7 +26,7 @@ DESCRIPTION
 
 EXAMPLES
     To describe the share SHARE_ID in catalog CATALOG_ID, space SPACE_ID,
-    project my-project and location us-central1, run:
+    project PROJECT_ID and location us-central1, run:
 
         $ gcloud design-center spaces catalogs shares describe SHARE_ID \
             --catalog=CATALOG_ID --space=SPACE_ID --location=us-central1 \

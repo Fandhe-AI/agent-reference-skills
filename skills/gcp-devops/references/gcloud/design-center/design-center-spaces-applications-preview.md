@@ -59,14 +59,14 @@ EXAMPLES
         $ gcloud design-center spaces applications preview APPLICATION_ID \
           --space=SPACE_ID --project=PROJECT_ID --location=us-central1 \
           --create-sa \
-          --service-account=my-service-account@my-project.iam.gserviceaccount.com
+          --service-account=my-service-account@PROJECT_ID.iam.gserviceaccount.com
 
     To preview the application APPLICATION_ID and use a specific existing
     service account for the preview, run:
 
         $ gcloud design-center spaces applications preview APPLICATION_ID \
           --space=SPACE_ID --project=PROJECT_ID --location=us-central1 \
-          --service-account=projects/PROJECT_ID/serviceAccounts/my-service-account@my-project.iam.gserviceaccount.com
+          --service-account=projects/PROJECT_ID/serviceAccounts/my-service-account@PROJECT_ID.iam.gserviceaccount.com
 
     To preview the application APPLICATION_ID in space SPACE_ID, project
     PROJECT_ID and location us-central1 asynchronously, run:
@@ -189,7 +189,7 @@ gcloud design-center spaces applications preview APPLICATION_ID \
     --space=SPACE_ID \
     --project=PROJECT_ID \
     --location=us-central1 \
-    --service-account=projects/PROJECT_ID/serviceAccounts/my-service-account@my-project.iam.gserviceaccount.com
+    --service-account=projects/PROJECT_ID/serviceAccounts/my-service-account@PROJECT_ID.iam.gserviceaccount.com
 ```
 
 ### gcloud alpha design-center spaces applications preview
