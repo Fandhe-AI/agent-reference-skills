@@ -381,7 +381,7 @@ NOTES
 
 ### gcloud network-security address-groups describe
 
-Adapted (not in the official docs): in this help text, the `describe` example names the existing resource with a placeholder (`ADDRESS_GROUP_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `describe` example names the existing resource with a placeholder (`ADDRESS_GROUP_ID`), also in its description, for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
