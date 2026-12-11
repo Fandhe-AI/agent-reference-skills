@@ -6,7 +6,7 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions/accesscontextma
 
 ## Signature / Usage
 
-Predefined roles of `accesscontextmanager` (role ID, description, included permissions) and, for each permission, the roles that contain it.
+Predefined roles of `accesscontextmanager` (role ID, description, included permissions) and, for each permission of this service, the roles that contain it. The permissions table covers only the permissions the official page lists for this service (the `accesscontextmanager.*` namespace). Roles can also include permissions of other services (for example `resourcemanager.organizations.get` in `roles/accesscontextmanager.admin`); those appear only in the per-role Permissions lists, so a permission missing from the table is not evidence that no role grants it.
 
 ### Roles
 
@@ -55,15 +55,17 @@ Predefined roles of `accesscontextmanager` (role ID, description, included permi
 - —
 - Permissions (24): `accesscontextmanager.accessLevels.get`, `accesscontextmanager.accessLevels.list`, `accesscontextmanager.authorizedOrgsDescs.get`, `accesscontextmanager.authorizedOrgsDescs.list`, `accesscontextmanager.policies.get`, `accesscontextmanager.policies.getIamPolicy`, `accesscontextmanager.policies.list`, `accesscontextmanager.servicePerimeters.get`, `accesscontextmanager.servicePerimeters.list`, `iam.roles.get`, `logging.exclusions.get`, `logging.exclusions.list`, `logging.logEntries.list`, `logging.logMetrics.get`, `logging.logMetrics.list`, `logging.logServiceIndexes.list`, `logging.logServices.list`, `logging.logs.list`, `logging.sinks.get`, `logging.sinks.list`, `logging.usage.get`, `resourcemanager.organizations.get`, `resourcemanager.projects.get`, `resourcemanager.projects.list`
 
-### Example: grant a role
+### Example: inspect a role
 
-Generated example (not in the official docs) granting the first role on this page on the organization (access policies are organization resources, and the Access Context Manager guides describe the administrator as "an organization-level Access Context Manager administrator", who can also delegate a scoped policy by granting a role on the access policy itself with `gcloud access-context-manager policies add-iam-policy-binding` (`access-context-manager/scoped-policies.md`)):
+Generated example (not in the official docs) describing the first role on this page; it reads the role definition and does not change any IAM policy:
 
 ```bash
-gcloud organizations add-iam-policy-binding ORGANIZATION_ID \
-  --member="user:EMAIL_ADDRESS" \
-  --role="roles/accesscontextmanager.admin"
+gcloud iam roles describe roles/accesscontextmanager.admin
 ```
+
+This page gives no grant command: choose the least-privileged role that covers the task, and grant it on the organization (access policies are organization resources, and the Access Context Manager guides describe the administrator as "an organization-level Access Context Manager administrator", who can also delegate a scoped policy by granting a role on the access policy itself with `gcloud access-context-manager policies add-iam-policy-binding` (`access-context-manager/scoped-policies.md`)) with `gcloud organizations add-iam-policy-binding`. To check whether a role can be granted on a specific resource narrower than the project, list the roles grantable on that resource with `gcloud iam list-grantable-roles RESOURCE`, where `RESOURCE` is the full resource name or URI (the command is covered by the gcp-foundation skill).
+
+## Options / Props
 
 ### Permissions and the roles that contain them
 
