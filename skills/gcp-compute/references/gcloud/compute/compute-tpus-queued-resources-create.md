@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud compute tpus queued-resources create
 
-Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder, also in its description; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder, also in its description; the `--data-disk` example in its description is written on one line (the official text breaks the `source=...,mode=...` value across lines, which a shell reads as two arguments); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -174,8 +174,7 @@ OPTIONAL FLAGS
 
             $ gcloud compute tpus queued-resources create \
                 --data-disk \
-                source=projects/PROJECT_ID/zones/us-central1-c/disks/my-disk,\
-            mode=read-only
+                source=projects/PROJECT_ID/zones/us-central1-c/disks/my-disk,mode=read-only
 
         The following keys are allowed:
 

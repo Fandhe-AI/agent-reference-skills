@@ -26,18 +26,18 @@ DESCRIPTION
 EXAMPLES
     To retrieve the guest attributes, run:
 
-        $ gcloud compute tpus tpu-vm get-guest-attributes TPU_ID \
+        $ gcloud compute tpus tpu-vm get-guest-attributes my-tpu \
             --zone=us-central1-b
 
     To select only a specific query path, use the --query-path flag:
 
-        $ gcloud compute tpus tpu-vm get-guest-attributes TPU_ID \
+        $ gcloud compute tpus tpu-vm get-guest-attributes my-tpu \
             --zone=us-central1-b --query-path=lifecycle/event
 
     To only display the guest attributes for one of the workers in a TPU pod,
     use the --filter flag:
 
-        $ gcloud compute tpus tpu-vm get-guest-attributes TPU_ID \
+        $ gcloud compute tpus tpu-vm get-guest-attributes my-tpu \
             --zone=us-central1-b --filter="worker_id:3"
 
     where 3 is an example of the worker ID (0-indexed).

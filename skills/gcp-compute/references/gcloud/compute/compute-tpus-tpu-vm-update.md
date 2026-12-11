@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud compute tpus tpu-vm update
 
-Adapted (not in the official docs): in this help text, the `--clear-labels` examples in the flag descriptions add the arguments that the SYNOPSIS requires and the target project (`TPU_ID --zone=ZONE --project=PROJECT_ID`); the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`TPU_ID`), and adds `--zone=ZONE`, which the SYNOPSIS requires, also in its description; the example in the `--detach-disk` description names the project and the existing resources with placeholders (`PROJECT_ID`); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `--clear-labels` examples in the flag descriptions add the arguments that the SYNOPSIS requires and the target project (`TPU_ID --zone=ZONE --project=PROJECT_ID`); the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`TPU_ID`), and adds `--zone=ZONE`, which the SYNOPSIS requires, also in its description; the example in the `--detach-disk` description names the project and the existing resources with placeholders (`PROJECT_ID`); the `--attach-disk` example in its description is written on one line (the official text breaks the `source=...,mode=...` value across lines, which a shell reads as two arguments); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -128,8 +128,8 @@ FLAGS
 
               $ gcloud compute tpus tpu-vm update example-tpu \
                   --attach-disk \
-                  source=projects/PROJECT_ID/zones/us-central1-c/disks/my-disk,\
-              mode=read-only --zone=us-central1-c
+                  source=projects/PROJECT_ID/zones/us-central1-c/disks/my-disk,mode=read-only \
+                  --zone=us-central1-c
 
           attaches the disk named
           'projects/PROJECT_ID/zones/us-central1-c/disks/my-disk' to a TPU VM
