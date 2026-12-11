@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud storage cp
 
-Adapted (not in the official docs): in this help text, the `cp` example names the target project with the `PROJECT_ID` placeholder and the bucket with `BUCKET_NAME` (`DESTINATION_BUCKET_NAME`); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `cp` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -64,47 +64,47 @@ EXAMPLES
     The following command uploads all text files from the local directory to a
     bucket:
 
-        $ gcloud storage cp *.txt gs://BUCKET_NAME \
+        $ gcloud storage cp *.txt gs://my-bucket \
             --project=PROJECT_ID
 
     The following command downloads all text files from a bucket to your
     current directory:
 
-        $ gcloud storage cp gs://BUCKET_NAME/*.txt . \
+        $ gcloud storage cp gs://my-bucket/*.txt . \
             --project=PROJECT_ID
 
     The following command transfers all text files from a bucket to a different
     cloud storage provider:
 
-        $ gcloud storage cp gs://BUCKET_NAME/*.txt s3://BUCKET_NAME \
+        $ gcloud storage cp gs://my-bucket/*.txt s3://my-bucket \
             --project=PROJECT_ID
 
     Use the --recursive option to copy an entire directory tree. The following
     command uploads the directory tree dir:
 
-        $ gcloud storage cp --recursive dir gs://BUCKET_NAME \
+        $ gcloud storage cp --recursive dir gs://my-bucket \
             --project=PROJECT_ID
 
     Recursive listings are similar to adding ** to a query, except ** matches
     only cloud objects and will not match prefixes. For example, the following
-    would not match gs://BUCKET_NAME/dir/log.txt
+    would not match gs://my-bucket/dir/log.txt
 
-        $ gcloud storage cp gs://BUCKET_NAME/**/dir dir \
+        $ gcloud storage cp gs://my-bucket/**/dir dir \
             --project=PROJECT_ID
 
     ** retrieves a flat list of objects in a single API call. However, **
     matches folders for non-cloud queries. For example, a folder dir would be
     copied in the following.
 
-        $ gcloud storage cp ~/Downloads/**/dir gs://BUCKET_NAME \
+        $ gcloud storage cp ~/Downloads/**/dir gs://my-bucket \
             --project=PROJECT_ID
 
     The contexts are preserved when copying to Google Cloud Storage. To
     overwrite contexts on the destination object, use --custom-contexts or
     --custom-contexts-file. For example:
 
-        $ gcloud storage cp gs://BUCKET_NAME/object \
-            gs://DESTINATION_BUCKET_NAME/object \
+        $ gcloud storage cp gs://my-bucket/object \
+            gs://destination-bucket/object \
             --custom-contexts=key1=value1,key2=value2 \
             --project=PROJECT_ID
 
@@ -567,7 +567,7 @@ SYNOPSIS
 ## Notes
 
 - The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
-- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `cp` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. `--project` does not limit which bucket a `gs://` URL refers to (bucket names are global, so the same name in another project is not excluded): check the bucket URL and the project that owns the bucket before you run a command that copies, deletes or changes objects or folders, and use your own bucket name for the `BUCKET_NAME` placeholder.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `cp` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
 - Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
