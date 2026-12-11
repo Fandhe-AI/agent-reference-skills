@@ -20,7 +20,7 @@ $ aws s3 ls --endpoint-url {{http://localhost:4567}}
 
 To route requests for all services to a custom endpoint URL, use one of the following settings:
 - Environment variables:
-  - `AWS\_IGNORE\_CONFIGURED\_ENDPOINT\_URLS` - Ignore configured endpoint URLs.
+  - `AWS_IGNORE_CONFIGURED_ENDPOINT_URLS` - Ignore configured endpoint URLs.
 
 #### Linux or macOS
 
@@ -42,7 +42,7 @@ C:\> setx AWS_IGNORE_CONFIGURED_ENDPOINT_URLS {{true}}
 C:\> set AWS_IGNORE_CONFIGURED_ENDPOINT_URLS={{true}}
 ```
 
-- `AWS\_ENDPOINT\_URL` - Set global endpoint URL.
+- `AWS_ENDPOINT_URL` - Set global endpoint URL.
 
 #### Linux or macOS
 
@@ -65,12 +65,12 @@ C:\> set AWS_ENDPOINT_URL={{http://localhost:4567}}
 ```
 
 - The `config` file:
-  - `ignore\_configured\_endpoint\_urls` - Ignore configured endpoint URLs.
+  - `ignore_configured_endpoint_urls` - Ignore configured endpoint URLs.
 
     ```
     ignore_configured_endpoint_urls = true
     ```
-  - `endpoint\_url` - Set global endpoint URL.
+  - `endpoint_url` - Set global endpoint URL.
 
     ```
     endpoint_url = {{http://localhost:4567}}
@@ -81,7 +81,7 @@ Service-specific endpoints and the `--endpoint-url` command line option override
 ### Set to use FIPs endpoints for all AWS services
 
 To route requests for all services to use FIPs endpoints, use one of the following:
-- `AWS\_USE\_FIPS\_ENDPOINT` environment variable.
+- `AWS_USE_FIPS_ENDPOINT` environment variable.
 
 #### Linux or macOS
 
@@ -103,7 +103,7 @@ To route requests for all services to use FIPs endpoints, use one of the followi
   C:\> set AWS_USE_FIPS_ENDPOINT={{true}}
   ```
 
-- `use\_fips\_endpoint` file setting.
+- `use_fips_endpoint` file setting.
 
   ```
   use_fips_endpoint = true
@@ -118,7 +118,7 @@ For more information on specifying FIPS endpoints by AWS Region, see [FIPS Endpo
 ### Set to use dual-stack endpoints for all AWS services
 
 To route requests for all services to use dual-stack endpoints when available, use one of the following settings:
-- `AWS\_USE\_DUALSTACK\_ENDPOINT` environment variable.
+- `AWS_USE_DUALSTACK_ENDPOINT` environment variable.
 
 #### Linux or macOS
 
@@ -140,7 +140,7 @@ To route requests for all services to use dual-stack endpoints when available, u
   C:\> set AWS_USE_DUALSTACK_ENDPOINT={{true}}
   ```
 
-- `use\_dualstack\_endpoint` file setting.
+- `use_dualstack_endpoint` file setting.
 
   ```
   use_dualstack_endpoint = true
@@ -155,18 +155,18 @@ Service-specific endpoint configuration provides the option to use a persistent 
 Service-specific endpoints can be specified in the following ways:
 - The command line option `--endpoint-url` for a single command.
 - Environment variables:
-  - `AWS\_IGNORE\_CONFIGURED\_ENDPOINT\_URLS` - Ignore all configured endpoint URLs, unless specified on the command line.
-  - `AWS\_ENDPOINT\_URL\_<SERVICE>` - Specifies a custom endpoint that is used for a specific service, where `<SERVICE>` is replace with the AWS service identifier. For all service-specific variables, see [Service-specific endpoints: List of service-specific identifiers](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-endpoints.html#endpoints-service-specific-table).
+  - `AWS_IGNORE_CONFIGURED_ENDPOINT_URLS` - Ignore all configured endpoint URLs, unless specified on the command line.
+  - `AWS_ENDPOINT_URL_<SERVICE>` - Specifies a custom endpoint that is used for a specific service, where `<SERVICE>` is replace with the AWS service identifier. For all service-specific variables, see [Service-specific endpoints: List of service-specific identifiers](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-endpoints.html#endpoints-service-specific-table).
 - `config` file:
-  - `ignore\_configured\_endpoint\_urls` - Ignore all configured endpoint URLs, unless specified on the command line.
-  - The [`services`](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-files.html#cli-configure-files-format-services) section of the `config` file combined with the `endpoint\_url` file setting.
+  - `ignore_configured_endpoint_urls` - Ignore all configured endpoint URLs, unless specified on the command line.
+  - The [`services`](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-files.html#cli-configure-files-format-services) section of the `config` file combined with the `endpoint_url` file setting.
 
 #### Service-specific endpoints: Environment variables
 
 Environment variables override settings in your config file, but do not override options specified on the command line. Use environment variables if you want all profiles to use the same endpoints on your device.
 
 The following are service-specific environment variables:
-- `AWS\_IGNORE\_CONFIGURED\_ENDPOINT\_URLS` - Ignore all configured endpoint URLs, unless specified on the command line.
+- `AWS_IGNORE_CONFIGURED_ENDPOINT_URLS` - Ignore all configured endpoint URLs, unless specified on the command line.
 
 ##### Linux or macOS
 
@@ -188,7 +188,7 @@ The following are service-specific environment variables:
   C:\> set AWS_IGNORE_CONFIGURED_ENDPOINT_URLS={{true}}
   ```
 
-- `AWS\_ENDPOINT\_URL\_<SERVICE>` - Specifies a custom endpoint that is used for a specific service, where `<SERVICE>` is replaced with the AWS service identifier. For all service-specific variables, see [Service-specific endpoints: List of service-specific identifiers](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-endpoints.html#endpoints-service-specific-table).
+- `AWS_ENDPOINT_URL_<SERVICE>` - Specifies a custom endpoint that is used for a specific service, where `<SERVICE>` is replaced with the AWS service identifier. For all service-specific variables, see [Service-specific endpoints: List of service-specific identifiers](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-endpoints.html#endpoints-service-specific-table).
 
   The following environment variable examples sets an endpoint for AWS Elastic Beanstalk:
 
@@ -267,7 +267,7 @@ s3 =
 
 Account-based endpoints can be specified in the following ways:
 - Environment variables
-  - `AWS\_ACCOUNT\_ID` - Specifies the AWS account-based endpoint ID to use for calls to supported AWS services.
+  - `AWS_ACCOUNT_ID` - Specifies the AWS account-based endpoint ID to use for calls to supported AWS services.
 
 #### Linux or macOS
 
@@ -289,7 +289,7 @@ C:\> setx AWS_ACCOUNT_ID {{<account-id>}}
 C:\> set AWS_ACCOUNT_ID={{<account-id>}}
 ```
 
-- `AWS\_ACCOUNT\_ID\_ENDPOINT\_MODE` - Specifies whether to use AWS account-based endpoint IDs for calls to supported AWS services. Can be set to `preferred`, `disabled`, or `required`. Default value is `preferred`.
+- `AWS_ACCOUNT_ID_ENDPOINT_MODE` - Specifies whether to use AWS account-based endpoint IDs for calls to supported AWS services. Can be set to `preferred`, `disabled`, or `required`. Default value is `preferred`.
 
 #### Linux or macOS
 
@@ -312,12 +312,12 @@ C:\> set AWS_ACCOUNT_ID_ENDPOINT_MODE={{preferred}}
 ```
 
 - The `config` file:
-  - `aws\_account\_id` - Specifies the AWS account-based endpoint ID to use for calls to supported AWS services.
+  - `aws_account_id` - Specifies the AWS account-based endpoint ID to use for calls to supported AWS services.
 
     ```
     aws_account_id = {{<account-id>}}
     ```
-  - `account\_id\_endpoint\_mode` - Specifies whether to use AWS account-based endpoint IDs for calls to supported AWS services. Can be set to `preferred`, `disabled`, or `required`. Default value is preferred.
+  - `account_id_endpoint_mode` - Specifies whether to use AWS account-based endpoint IDs for calls to supported AWS services. Can be set to `preferred`, `disabled`, or `required`. Default value is preferred.
 
     ```
     account_id_endpoint_mode = {{preferred}}
@@ -339,21 +339,21 @@ Endpoint configuration settings are located in multiple places, such as the syst
 
 1. The `--endpoint-url` command line option.
 
-1. If enabled, the `AWS\_IGNORE\_CONFIGURED\_ENDPOINT\_URLS` global endpoint environment variable or profile setting `ignore\_configured\_endpoint\_urls` to ignore custom endpoints.
+1. If enabled, the `AWS_IGNORE_CONFIGURED_ENDPOINT_URLS` global endpoint environment variable or profile setting `ignore_configured_endpoint_urls` to ignore custom endpoints.
 
-1. The value provided by a service-specific environment variable `AWS\_ENDPOINT\_URL\_<SERVICE>`, such as `AWS_ENDPOINT_URL_DYNAMODB`.
+1. The value provided by a service-specific environment variable `AWS_ENDPOINT_URL_<SERVICE>`, such as `AWS_ENDPOINT_URL_DYNAMODB`.
 
-1. The values provided by the `AWS\_USE\_DUALSTACK\_ENDPOINT`, `AWS\_USE\_FIPS\_ENDPOINT`, and `AWS\_ENDPOINT\_URL` environment variables.
+1. The values provided by the `AWS_USE_DUALSTACK_ENDPOINT`, `AWS_USE_FIPS_ENDPOINT`, and `AWS_ENDPOINT_URL` environment variables.
 
-1. The `AWS\_ACCOUNT\_ID\_ENDPOINT\_MODE` environment variable is set to `preferred` or `required` using the Account ID in the `AWS\_ACCOUNT\_ID` environment variable or `aws\_account\_id` setting.
+1. The `AWS_ACCOUNT_ID_ENDPOINT_MODE` environment variable is set to `preferred` or `required` using the Account ID in the `AWS_ACCOUNT_ID` environment variable or `aws_account_id` setting.
 
-1. The service-specific endpoint value provided by the `endpoint\_url` setting within a `services` section of the shared `config` file.
+1. The service-specific endpoint value provided by the `endpoint_url` setting within a `services` section of the shared `config` file.
 
-1. The value provided by the `endpoint\_url` setting within a `profile` of the shared `config` file.
+1. The value provided by the `endpoint_url` setting within a `profile` of the shared `config` file.
 
-1. `use\_dualstack\_endpoint`, `use\_fips\_endpoint`, and `endpoint\_url` settings.
+1. `use_dualstack_endpoint`, `use_fips_endpoint`, and `endpoint_url` settings.
 
-1. The `account\_id\_endpoint\_mode` setting is set to `preferred` or `required` using the Account ID in the `AWS\_ACCOUNT\_ID` environment variable or `aws\_account\_id` setting.
+1. The `account_id_endpoint_mode` setting is set to `preferred` or `required` using the Account ID in the `AWS_ACCOUNT_ID` environment variable or `aws_account_id` setting.
 
 1. Any default endpoint URL for the respective AWS service is used last. For a list of the standard service endpoints available in each Region, see [AWS Regions and Endpoints](https://docs.aws.amazon.com/general/latest/gr/rande.html) in the *Amazon Web Services General Reference*.
 
@@ -758,6 +758,7 @@ The following table lists all service-specific identifiers, `config` file keys, 
 - Corrected from the official docs: the source writes the `config` file setting as `ignore_configure_endpoint_urls`, but the valid name is `ignore_configured_endpoint_urls` (matching `AWS_IGNORE_CONFIGURED_ENDPOINT_URLS`); the setting name is corrected in the description and example.
 - Corrected from the official docs: the source says the `ignore_configured_endpoint_urls` config setting ignores configured endpoint URLs unless specified using environment variables or on the command line; the setting also ignores `AWS_ENDPOINT_URL` and `AWS_ENDPOINT_URL_<SERVICE>`, and only an explicit `--endpoint-url` is an exception. The environment-variable exception is removed to match the precedence list.
 - Adapted from the official docs: in the first `services` example the profile referenced `s3-specific` while the section was defined as `[services testing-s3]`; the reference is changed to `testing-s3`.
+- Mechanical change: the backslash escapes that the Markdown twin puts inside code spans (a backslash before `_`) are removed, because a code span shows them literally (the rendered page has none); the text is unchanged.
 
 ## Related
 

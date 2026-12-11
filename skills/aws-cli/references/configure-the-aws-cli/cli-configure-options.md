@@ -27,7 +27,7 @@ In the AWS CLI you can use the following command line options to override the de
 
 **--ca-bundle {{<string>}}**  
 Specifies the certificate authority (CA) certificate bundle to use when verifying SSL certificates.
-If defined, this option overrides the value for the profile setting `ca\_bundle` and the `AWS\_CA\_BUNDLE` environment variable.
+If defined, this option overrides the value for the profile setting `ca_bundle` and the `AWS_CA_BUNDLE` environment variable.
 
 **--cli-auto-prompt**  
 Enables auto-prompt mode for a single command. As the following examples show, you can specify it at any point.  
@@ -37,14 +37,14 @@ $ aws --cli-auto-prompt
 $ aws dynamodb --cli-auto-prompt
 $ aws dynamodb describe-table --cli-auto-prompt
 ```
-This option overrides the `AWS\_CLI\_AUTO\_PROMPT` environment variable and the `cli\_auto\_prompt` profile setting.  
+This option overrides the `AWS_CLI_AUTO_PROMPT` environment variable and the `cli_auto_prompt` profile setting.  
 For information on the AWS CLI version 2 auto-prompt feature, see [Enabling and using command prompts in the AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-parameters-prompting.html).
 
 **--cli-binary-format**  
 Specifies how the AWS CLI version 2 interprets binary input parameters. It can be one of the following values:  
 - **base64** – This is the default value. An input parameter that is typed as a binary large object (BLOB) accepts a base64-encoded string. To pass true binary content, put the content in a file and provide the file's path and name with the `fileb://` prefix as the parameter's value. To pass base64-encoded text contained in a file, provide the file's path and name with the `file://` prefix as the parameter's value.
 - **raw-in-base64-out** – Default for the AWS CLI version 1. If the setting's value is `raw-in-base64-out`, files referenced using the `file://` prefix is read as text and then the AWS CLI attempts to encode it to binary.
-This overrides the `cli\_binary\_format` file configuration setting.  
+This overrides the `cli_binary_format` file configuration setting.  
 
 ```
 $ aws lambda invoke \
@@ -95,7 +95,7 @@ Disables auto-prompt mode for a single command.
 ```
 $ aws dynamodb describe-table --table-name Table1 --no-cli-auto-prompt
 ```
-This option overrides the `AWS\_CLI\_AUTO\_PROMPT` environment variable and the `cli\_auto\_prompt` profile setting.  
+This option overrides the `AWS_CLI_AUTO_PROMPT` environment variable and the `cli_auto_prompt` profile setting.  
 For information on the AWS CLI version 2 auto-prompt feature, see [Enabling and using command prompts in the AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-parameters-prompting.html).
 
 **--no-cli-pager**  
@@ -166,6 +166,7 @@ $ aws ec2 describe-instances --output table --region {{us-west-2}}
 - Source: https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-options.html (Markdown twin https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-options.md; retrieved 2026-12-02; guide Document history latest entry 2025-03-20)
 - Mechanical change: the page-internal links are written as absolute URLs of this page, list-marker and link-text spacing is normalized to satisfy markdownlint, and the Topics list is omitted; the text is unchanged.
 - Corrected from the official docs: the `--cli-auto-prompt` description writes the environment variable name in lowercase; the variable is `AWS_CLI_AUTO_PROMPT`.
+- Mechanical change: the backslash escapes that the Markdown twin puts inside code spans (a backslash before `_`) are removed, because a code span shows them literally (the rendered page has none); the text is unchanged.
 
 ## Related
 

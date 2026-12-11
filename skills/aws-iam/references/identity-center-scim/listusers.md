@@ -638,7 +638,7 @@ ListUsers currently supports the following optional query parameters:
 
 | Parameter | Description | Pattern / Range | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `cursor` | used to specify the next page for paginated calls | `[-a-zA-Z0-9\+=/:\_]\*` | — | Including the cursor parameter changes the default response format from non-paginated (with totalResults, startIndex, and itemsPerPage fields) to cursor-based paginated results (with itemsPerPage and nextCursor fields) |
+| `cursor` | used to specify the next page for paginated calls | `[-a-zA-Z0-9+=/:_]*` | — | Including the cursor parameter changes the default response format from non-paginated (with totalResults, startIndex, and itemsPerPage fields) to cursor-based paginated results (with itemsPerPage and nextCursor fields) |
 | `count` | used to specify the maximum number of results per page | Minimum value of 1, maximum value of 100 | 100 | — |
 | `filter` | used to filter out specific users | — | — | — |
 
@@ -657,6 +657,7 @@ The following IAM Identity Center SCIM implementation errors are common for this
 ## Notes
 
 - Source: https://docs.aws.amazon.com/singlesignon/latest/developerguide/listusers.html (Markdown twin https://docs.aws.amazon.com/singlesignon/latest/developerguide/listusers.md; retrieved 2026-12-02; guide Document history latest entry 2024-02-07)
+- Mechanical change: the backslash escapes that the Markdown twin puts inside code spans (a backslash before `_`, and before `+` and `*` in the `cursor` pattern) are removed, because a code span shows them literally (the rendered page has none); the text is unchanged.
 
 ## Related
 
