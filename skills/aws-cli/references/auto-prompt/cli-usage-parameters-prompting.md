@@ -146,7 +146,7 @@ Auto-prompt for the AWS CLI version 2 has 2 modes that can be configured:
 To configure auto-prompt you can use the following methods in order of precedence:
 - **Command line options** enable or disable auto-prompt for a single command. Use `--cli-auto-prompt` to call auto-prompt and `--no-cli-auto-prompt` to disable auto-prompt.
 - **Environment variables** use the `AWS_CLI_AUTO_PROMPT` variable.
-- **Shared config files** use the `cli\_auto\_prompt` setting.
+- **Shared config files** use the `cli_auto_prompt` setting.
 
 ## Notes
 
@@ -155,6 +155,7 @@ To configure auto-prompt you can use the following methods in order of precedenc
 - Source inconsistency: the Fuzzy searching text says that auto-prompt suggests Regions that contain `eu` after entering `--region eu`, but the example in the same source enters `--region west` and lists Regions that contain `west` (including `us-west-1`); both are kept as in the source.
 - Corrected from the official docs: the source says "aws ec2 run-instances"; https://docs.aws.amazon.com/cli/latest/reference/ec2/run-instances.html (retrieved 2026-12-03) has no `--item` option, and https://docs.aws.amazon.com/cli/latest/reference/dynamodb/put-item.html (retrieved 2026-12-03) has `--item (map)`; the text and the example use `aws dynamodb put-item`.
 - Corrected from the official docs: the source says "aws\_cli\_auto\_prompt"; https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-envvars.html (retrieved 2026-12-03) shows the environment variable `AWS_CLI_AUTO_PROMPT`.
+- Mechanical change: the backslash escapes that the Markdown twin puts inside code spans (a backslash before `_`) are removed, because a code span shows them literally (the rendered page has none); the text is unchanged.
 
 ## Related
 

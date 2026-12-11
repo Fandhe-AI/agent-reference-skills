@@ -60,7 +60,7 @@ If defined, this environment variable overrides the value for the profile settin
 
 **`AWS_ACCOUNT_ID`**  
 Specifies the AWS account-based endpoint ID to use for calls to supported AWS services. For more information on account-based endpoints, see [Account-based endpoints](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-endpoints.html#endpoints-accountid).  
-This setting overrides the `aws\_account\_id` setting. The `AWS\_ACCOUNT\_ID\_ENDPOINT\_MODE` environment variable or `account\_id\_endpoint\_mode` setting must be set to `preferred` or `required` to use this setting.  
+This setting overrides the `aws_account_id` setting. The `AWS_ACCOUNT_ID_ENDPOINT_MODE` environment variable or `account_id_endpoint_mode` setting must be set to `preferred` or `required` to use this setting.  
 **Endpoint precedence**  
 Endpoint configuration settings are located in multiple places, such as the system or user environment variables, local AWS configuration files, or explicitly declared on the command line as a parameter. The AWS CLI checks these endpoint settings in a particular order, and uses the endpoint setting with the highest precedence. For the endpoint precedence list, see [Endpoint configuration and settings precedence](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-endpoints.html#endpoints-precedence).
 
@@ -70,19 +70,19 @@ This setting can be set to the following:
 - **(default)** **`preferred`** – The endpoint should include account ID if available.
 - **`disabled`** – A resolved endpoint doesn't include account ID.
 - **`required`** – The endpoint must include account ID. If the account ID isn't available, the SDK throws an error.
-This setting overrides the `account\_id\_endpoint\_mode` setting. To use account-based endpoints, the ID must be set in the `AWS\_ACCOUNT\_ID` environment variable or `aws\_account\_id` setting.  
+This setting overrides the `account_id_endpoint_mode` setting. To use account-based endpoints, the ID must be set in the `AWS_ACCOUNT_ID` environment variable or `aws_account_id` setting.  
 **Endpoint precedence**  
 Endpoint configuration settings are located in multiple places, such as the system or user environment variables, local AWS configuration files, or explicitly declared on the command line as a parameter. The AWS CLI checks these endpoint settings in a particular order, and uses the endpoint setting with the highest precedence. For the endpoint precedence list, see [Endpoint configuration and settings precedence](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-endpoints.html#endpoints-precedence).
 
 **`AWS_CA_BUNDLE`**  
 Specifies the path to a certificate bundle to use for HTTPS certificate validation.  
-If defined, this environment variable overrides the value for the profile setting `ca\_bundle`. You can override this environment variable by using the `--ca-bundle` command line parameter.
+If defined, this environment variable overrides the value for the profile setting `ca_bundle`. You can override this environment variable by using the `--ca-bundle` command line parameter.
 
 **`AWS_CLI_AUTO_PROMPT`**  
 Enables the auto-prompt for the AWS CLI version 2. There are two settings that can be used:  
 - **`on`** uses the full auto-prompt mode each time you attempt to run an `aws` command. This includes pressing **ENTER** after both a complete command or incomplete command.
 - **`on-partial`** uses partial auto-prompt mode. If a command is incomplete or cannot be run due to client-side validation errors, auto-prompt is used. This mode is useful if you have pre-existing scripts, runbooks, or you only want to be auto-prompted for commands you are unfamiliar with rather than prompted on every command.
-If defined, this environment variable overrides the value for the `cli\_auto\_prompt` profile setting. You can override this environment variable by using the `--cli-auto-prompt` and `--no-cli-auto-prompt` command line parameters.
+If defined, this environment variable overrides the value for the `cli_auto_prompt` profile setting. You can override this environment variable by using the `--cli-auto-prompt` and `--no-cli-auto-prompt` command line parameters.
 For information on the AWS CLI version 2 auto-prompt feature, see [Enabling and using command prompts in the AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-parameters-prompting.html).
 
 **`AWS_CLI_FILE_ENCODING`**  
@@ -244,6 +244,7 @@ This environment variable only applies to an assumed role with web identity prov
 - Corrected from the official docs: the source says `setx` changes the value in the current command prompt session; it does not. `setx` takes effect only in sessions started afterwards, so use `set` for the current session.
 - Corrected from the official docs: the `AWS_CLI_FILE_ENCODING` description writes the variable name in lowercase; the environment variable is `AWS_CLI_FILE_ENCODING`.
 - Corrected from the official docs: the retry mode default is `standard` for the AWS CLI version 2 and `legacy` for version 1 (source says only `legacy (default)`).
+- Mechanical change: the backslash escapes that the Markdown twin puts inside code spans (a backslash before `_`) are removed, because a code span shows them literally (the rendered page has none); the text is unchanged.
 
 ## Related
 

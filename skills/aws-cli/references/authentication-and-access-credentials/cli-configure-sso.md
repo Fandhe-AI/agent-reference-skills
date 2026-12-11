@@ -294,11 +294,11 @@ IAM Identity Center configuration information is stored in the `config` file and
 #### IAM Identity Center configuration file
 
 The `sso-session` section of the `config` file is used to group configuration variables for acquiring SSO access tokens, which can then be used to acquire AWS credentials. The following settings are used:
-- **(Required)** `sso\_start\_url`
-- **(Required)** `sso\_region`
-- `sso\_account\_id`
-- `sso\_role\_name`
-- `sso\_registration\_scopes`
+- **(Required)** `sso_start_url`
+- **(Required)** `sso_region`
+- `sso_account_id`
+- `sso_role_name`
+- `sso_registration_scopes`
 
 You define an `sso-session` section and associate it to a profile. The `sso_region` and `sso_start_url` settings must be set within the `sso-session` section. Typically, `sso_account_id` and `sso_role_name` must be set in the `profile` section so that the SDK can request SSO credentials.
 
@@ -392,10 +392,10 @@ The authentication token is cached to disk under the `sso/cache` directory with 
 > Automated token refresh isn't supported using the legacy non-refreshable configuration. We recommend using the SSO token configuration.
 
 To manually add IAM Identity Center support to a named profile, you must add the following keys and values to the profile definition in the `config` file.
-- `sso\_start\_url`
-- `sso\_region`
-- `sso\_account\_id`
-- `sso\_role\_name`
+- `sso_start_url`
+- `sso_region`
+- `sso_account_id`
+- `sso_role_name`
 
 You can include any other keys and values that are valid in the `.aws/config` file. The following example is an IAM Identity Center profile:
 
@@ -539,6 +539,7 @@ Additional resources are as follows.
 - Corrected from the official docs: the source says "sso_role_name = {{readOnly}}"; the wizard example selects `ReadOnly`, and https://github.com/aws/aws-cli/blob/2.43.2/awscli/customizations/configure/sso_commands.py (tag 2.43.2, retrieved 2026-12-03) shows that `aws configure sso` writes the selected `roleName` as `sso_role_name`; the generated-configuration examples use `sso_role_name = {{ReadOnly}}`.
 - Corrected from the official docs: the source says "sso_region = {{us-west-2}}"; this is the dual-stack `my-sso-profile` example, and https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-files.html (retrieved 2026-12-03) shows that `sso_region` "Specifies the AWS Region that contains the AWS access portal host", and https://github.com/aws/aws-cli/blob/2.43.2/awscli/customizations/sso/resolve.py (tag 2.43.2, retrieved 2026-12-03) reads the host form as `{idcInstanceId}.portal.{region}.app.aws`; the example uses `sso_region = {{us-east-1}}` for the `us-east-1` portal URL.
 - Scope: this page covers AWS IAM Identity Center (successor to AWS Single Sign-On) for the AWS CLI; it is unrelated to GitHub OIDC (see `github-docs`) and to the SSO / identity features of `anthropic-admin-platform` and `openai-platform-ops`.
+- Mechanical change: the backslash escapes that the Markdown twin puts inside code spans (a backslash before `_`) are removed, because a code span shows them literally (the rendered page has none); the text is unchanged.
 
 ## Related
 

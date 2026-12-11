@@ -96,7 +96,7 @@ To import the `.csv` file, use the `aws configure import` command with the `--cs
 $ aws configure import --csv {{file://credentials.csv}}
 ```
 
-For more information, see `aws\_configure\_import`.
+For more information, see `aws_configure_import`.
 
 #### Directly editing the `config` and `credentials` files
 
@@ -154,6 +154,7 @@ For more information on using MFA with IAM, including how to assign MFA to an IA
 - Mechanical change: the page-internal links are written as absolute URLs of this page, list markers and heading levels are normalized to satisfy markdownlint, the tabbed sections are written as sub-headings, and the Topics list is omitted; the text is unchanged.
 - Mechanical change: the source's bold callout labels (Note, Important, Warning) are written as GitHub alerts (`> [!NOTE]` etc.); the text is unchanged.
 - Scope: this page covers how the AWS CLI uses IAM roles / users as credentials; creating and managing IAM roles, users and policies is covered by the `aws-iam` skill.
+- Mechanical change: the backslash escapes that the Markdown twin puts inside code spans (a backslash before `_`) are removed, because a code span shows them literally (the rendered page has none); the text is unchanged.
 
 ## Related
 
