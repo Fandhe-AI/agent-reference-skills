@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud developer-connect account-connectors create
 
+Adapted (not in the official docs): in this help text, the `gcloud developer-connect account-connectors create` example adds the arguments that the SYNOPSIS requires (`ACCOUNT_CONNECTOR`) and the target project (`--project=PROJECT_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud developer-connect account-connectors create - create
@@ -39,7 +41,7 @@ DESCRIPTION
 EXAMPLES
     To create the accountConnector, run:
 
-        $ gcloud developer-connect account-connectors create
+        $ gcloud developer-connect account-connectors create ACCOUNT_CONNECTOR --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      AccountConnector resource - Identifier. The resource name of the
@@ -321,10 +323,13 @@ Adapted (not in the official docs): runnable form of the example(s) above: the c
 
 ```bash
 gcloud developer-connect account-connectors create my-account-connector \
-    --location=us-central1
+    --location=us-central1 \
+    --project=PROJECT_ID
 ```
 
 ### gcloud developer-connect account-connectors delete
+
+Adapted (not in the official docs): in this help text, the `gcloud developer-connect account-connectors delete` example adds the arguments that the SYNOPSIS requires (`ACCOUNT_CONNECTOR --location=LOCATION`) and the target project (`--project=PROJECT_ID`); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -343,7 +348,7 @@ DESCRIPTION
 EXAMPLES
     To delete the accountConnector, run:
 
-        $ gcloud developer-connect account-connectors delete
+        $ gcloud developer-connect account-connectors delete ACCOUNT_CONNECTOR --location=LOCATION --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      AccountConnector resource - Name of the resource The arguments in this
@@ -434,11 +439,14 @@ NOTES
 Adapted (not in the official docs): runnable form of the example(s) above: the corrections listed in Notes are applied.
 
 ```bash
-gcloud developer-connect account-connectors delete my-account-connector \
-    --location=us-central1
+gcloud developer-connect account-connectors delete ACCOUNT_CONNECTOR_ID \
+    --location=us-central1 \
+    --project=PROJECT_ID
 ```
 
 ### gcloud developer-connect account-connectors describe
+
+Adapted (not in the official docs): in this help text, the `gcloud developer-connect account-connectors describe` example adds the arguments that the SYNOPSIS requires (`ACCOUNT_CONNECTOR --location=LOCATION`) and the target project (`--project=PROJECT_ID`); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -455,7 +463,7 @@ DESCRIPTION
 EXAMPLES
     To describe the accountConnector, run:
 
-        $ gcloud developer-connect account-connectors describe
+        $ gcloud developer-connect account-connectors describe ACCOUNT_CONNECTOR --location=LOCATION --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      AccountConnector resource - Name of the resource The arguments in this
@@ -513,11 +521,14 @@ NOTES
 Adapted (not in the official docs): runnable form of the example(s) above: the corrections listed in Notes are applied.
 
 ```bash
-gcloud developer-connect account-connectors describe my-account-connector \
-    --location=us-central1
+gcloud developer-connect account-connectors describe ACCOUNT_CONNECTOR_ID \
+    --location=us-central1 \
+    --project=PROJECT_ID
 ```
 
 ### gcloud developer-connect account-connectors list
+
+Adapted (not in the official docs): in this help text, the `gcloud developer-connect account-connectors list` example adds the arguments that the SYNOPSIS requires (`--location=LOCATION`) and the target project (`--project=PROJECT_ID`); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -534,7 +545,7 @@ DESCRIPTION
 EXAMPLES
     To list all accountConnectors, run:
 
-        $ gcloud developer-connect account-connectors list
+        $ gcloud developer-connect account-connectors list --location=LOCATION --project=PROJECT_ID
 
 REQUIRED FLAGS
      Location resource - Parent value for ListAccountConnectorsRequest This
@@ -617,6 +628,8 @@ gcloud developer-connect account-connectors list \
 
 ### gcloud developer-connect account-connectors update
 
+Adapted (not in the official docs): in this help text, the `gcloud developer-connect account-connectors update` example adds the arguments that the SYNOPSIS requires (`ACCOUNT_CONNECTOR`) and the target project (`--project=PROJECT_ID`); the `update` example is removed (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud developer-connect account-connectors update - update
@@ -644,11 +657,6 @@ SYNOPSIS
 
 DESCRIPTION
     Update an accountConnector
-
-EXAMPLES
-    To update the accountConnector, run:
-
-        $ gcloud developer-connect account-connectors update
 
 POSITIONAL ARGUMENTS
      AccountConnector resource - Identifier. The resource name of the
@@ -989,8 +997,9 @@ NOTES
 Adapted (not in the official docs): runnable form of the example(s) above: the corrections listed in Notes are applied.
 
 ```bash
-gcloud developer-connect account-connectors update my-account-connector \
-    --location=us-central1
+gcloud developer-connect account-connectors update ACCOUNT_CONNECTOR_ID \
+    --location=us-central1 \
+    --project=PROJECT_ID
 ```
 
 ### gcloud beta developer-connect account-connectors create
@@ -1179,13 +1188,90 @@ SYNOPSIS
           | --remove-labels=REMOVE_LABELS] [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud developer-connect account-connectors create` | `ACCOUNT_CONNECTOR` | POSITIONAL ARGUMENTS | ID of the accountConnector or fully qualified identifier for the accountConnector. |
+| `gcloud developer-connect account-connectors create` | `--annotations=[ANNOTATIONS,...]` | FLAGS | Allows users to store small amounts of arbitrary data. |
+| `gcloud developer-connect account-connectors create` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud developer-connect account-connectors create` | `--etag=ETAG` | FLAGS | This checksum is computed by the server based on the value of other fields, and may be sent on update and delete requests to ensure the client has an up-to-date value before proceeding. |
+| `gcloud developer-connect account-connectors create` | `--labels=[LABELS,...]` | FLAGS | Labels as key value pairs. |
+| `gcloud developer-connect account-connectors create` | `--location=LOCATION` | FLAGS | For resources \[account\_connector, custom-oauth-config-service-directory\], provides fallback value for resource location attribute. |
+| `gcloud developer-connect account-connectors create` | `--proxy-config-enabled` | FLAGS | Setting this to true allows the git and http proxies to perform actions on behalf of the user configured under the account connector. |
+| `gcloud developer-connect account-connectors create` | `--request-id=REQUEST_ID` | FLAGS | An optional request ID to identify requests. |
+| `gcloud developer-connect account-connectors create` | `--validate-only` | FLAGS | If set, validate the request, but do not actually post it. |
+| `gcloud developer-connect account-connectors create` | `--custom-oauth-config-auth-uri=CUSTOM_OAUTH_CONFIG_AUTH_URI` | FLAGS | The OAuth2 authrization server URL. |
+| `gcloud developer-connect account-connectors create` | `--custom-oauth-config-client-id=CUSTOM_OAUTH_CONFIG_CLIENT_ID` | FLAGS | Client ID of the OAuth application. |
+| `gcloud developer-connect account-connectors create` | `--custom-oauth-config-client-secret=CUSTOM_OAUTH_CONFIG_CLIENT_SECRET` | FLAGS | Client secret of the OAuth application. |
+| `gcloud developer-connect account-connectors create` | `--custom-oauth-config-host-uri=CUSTOM_OAUTH_CONFIG_HOST_URI` | FLAGS | Host URI of the OAuth application. |
+| `gcloud developer-connect account-connectors create` | `--custom-oauth-config-scm-provider=CUSTOM_OAUTH_CONFIG_SCM_PROVIDER` | FLAGS | Type of the SCM provider. |
+| `gcloud developer-connect account-connectors create` | `--custom-oauth-config-scopes=[CUSTOM_OAUTH_CONFIG_SCOPES,...]` | FLAGS | Scopes to be requested during OAuth. |
+| `gcloud developer-connect account-connectors create` | `--custom-oauth-config-token-uri=CUSTOM_OAUTH_CONFIG_TOKEN_URI` | FLAGS | The OAuth2 token request URL. |
+| `gcloud developer-connect account-connectors create` | `--custom-oauth-config-pkce-disabled` | FLAGS | Disable PKCE for this OAuth config. |
+| `gcloud developer-connect account-connectors create` | `--custom-oauth-config-ssl-ca-certificate=CUSTOM_OAUTH_CONFIG_SSL_CA_CERTIFICATE` | FLAGS | SSL certificate to use for requests to a private service. |
+| `gcloud developer-connect account-connectors create` | `--custom-oauth-config-service-directory=CUSTOM_OAUTH_CONFIG_SERVICE_DIRECTORY` | FLAGS | ID of the service or fully qualified identifier for the service. |
+| `gcloud developer-connect account-connectors create` | `--namespace=NAMESPACE` | FLAGS | The namespace id of the service resource. |
+| `gcloud developer-connect account-connectors create` | `--provider-oauth-config-scopes=[PROVIDER_OAUTH_CONFIG_SCOPES,...]` | FLAGS | User selected scopes to apply to the Oauth config In the event of changing scopes, user records under AccountConnector will be deleted and users will re-auth again. |
+| `gcloud developer-connect account-connectors create` | `--provider-oauth-config-system-id=PROVIDER_OAUTH_CONFIG_SYSTEM_ID` | FLAGS | Developer Connect provided OAuth. |
+| `gcloud developer-connect account-connectors delete` | `ACCOUNT_CONNECTOR` | POSITIONAL ARGUMENTS | ID of the accountConnector or fully qualified identifier for the accountConnector. |
+| `gcloud developer-connect account-connectors delete` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location id of the accountConnector resource. |
+| `gcloud developer-connect account-connectors delete` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud developer-connect account-connectors delete` | `--etag=ETAG` | FLAGS | The current etag of the AccountConnectorn. |
+| `gcloud developer-connect account-connectors delete` | `--force` | FLAGS | If set to true, any Users from this AccountConnector will also be deleted. |
+| `gcloud developer-connect account-connectors delete` | `--request-id=REQUEST_ID` | FLAGS | An optional request ID to identify requests. |
+| `gcloud developer-connect account-connectors delete` | `--validate-only` | FLAGS | If set, validate the request, but do not actually post it. |
+| `gcloud developer-connect account-connectors describe` | `ACCOUNT_CONNECTOR` | POSITIONAL ARGUMENTS | ID of the accountConnector or fully qualified identifier for the accountConnector. |
+| `gcloud developer-connect account-connectors describe` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location id of the accountConnector resource. |
+| `gcloud developer-connect account-connectors list` | `--location=LOCATION` | REQUIRED FLAGS | ID of the location or fully qualified identifier for the location. |
+| `gcloud developer-connect account-connectors list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud developer-connect account-connectors list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud developer-connect account-connectors list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud developer-connect account-connectors list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud developer-connect account-connectors list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud developer-connect account-connectors update` | `ACCOUNT_CONNECTOR` | POSITIONAL ARGUMENTS | ID of the accountConnector or fully qualified identifier for the accountConnector. |
+| `gcloud developer-connect account-connectors update` | `--[no-]allow-missing` | FLAGS | If set to true, and the accountConnector is not found a new accountConnector will be created. |
+| `gcloud developer-connect account-connectors update` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud developer-connect account-connectors update` | `--etag=ETAG` | FLAGS | This checksum is computed by the server based on the value of other fields, and may be sent on update and delete requests to ensure the client has an up-to-date value before proceeding. |
+| `gcloud developer-connect account-connectors update` | `--location=LOCATION` | FLAGS | For resources \[account\_connector, custom-oauth-config-service-directory\], provides fallback value for resource location attribute. |
+| `gcloud developer-connect account-connectors update` | `--request-id=REQUEST_ID` | FLAGS | An optional request ID to identify requests. |
+| `gcloud developer-connect account-connectors update` | `--[no-]validate-only` | FLAGS | If set, validate the request, but do not actually post it. |
+| `gcloud developer-connect account-connectors update` | `--annotations=[ANNOTATIONS,...]` | FLAGS | Set annotations to new value. |
+| `gcloud developer-connect account-connectors update` | `--update-annotations=[UPDATE_ANNOTATIONS,...]` | FLAGS | Update annotations value or add key value pair. |
+| `gcloud developer-connect account-connectors update` | `--clear-annotations` | FLAGS | Clear annotations value and set to empty map. |
+| `gcloud developer-connect account-connectors update` | `--remove-annotations=REMOVE_ANNOTATIONS` | FLAGS | Remove existing value from map annotations. |
+| `gcloud developer-connect account-connectors update` | `--clear-custom-oauth-config` | FLAGS | Set accountConnector.customOauthConfig back to default value. |
+| `gcloud developer-connect account-connectors update` | `--custom-oauth-config-client-id=CUSTOM_OAUTH_CONFIG_CLIENT_ID` | FLAGS | Client ID of the OAuth application. |
+| `gcloud developer-connect account-connectors update` | `--custom-oauth-config-client-secret=CUSTOM_OAUTH_CONFIG_CLIENT_SECRET` | FLAGS | Client secret of the OAuth application. |
+| `gcloud developer-connect account-connectors update` | `--custom-oauth-config-host-uri=CUSTOM_OAUTH_CONFIG_HOST_URI` | FLAGS | Host URI of the OAuth application. |
+| `gcloud developer-connect account-connectors update` | `--[no-]custom-oauth-config-pkce-disabled` | FLAGS | Disable PKCE for this OAuth config. |
+| `gcloud developer-connect account-connectors update` | `--custom-oauth-config-scm-provider=CUSTOM_OAUTH_CONFIG_SCM_PROVIDER` | FLAGS | Type of the SCM provider. |
+| `gcloud developer-connect account-connectors update` | `--custom-oauth-config-scopes=[CUSTOM_OAUTH_CONFIG_SCOPES,...]` | FLAGS | Scopes to be requested during OAuth. |
+| `gcloud developer-connect account-connectors update` | `--custom-oauth-config-ssl-ca-certificate=CUSTOM_OAUTH_CONFIG_SSL_CA_CERTIFICATE` | FLAGS | SSL certificate to use for requests to a private service. |
+| `gcloud developer-connect account-connectors update` | `--custom-oauth-config-service-directory=CUSTOM_OAUTH_CONFIG_SERVICE_DIRECTORY` | FLAGS | ID of the service or fully qualified identifier for the service. |
+| `gcloud developer-connect account-connectors update` | `--namespace=NAMESPACE` | FLAGS | The namespace id of the service resource. |
+| `gcloud developer-connect account-connectors update` | `--clear-provider-oauth-config` | FLAGS | Set accountConnector.providerOauthConfig back to default value. |
+| `gcloud developer-connect account-connectors update` | `--provider-oauth-config-scopes=[PROVIDER_OAUTH_CONFIG_SCOPES,...]` | FLAGS | User selected scopes to apply to the Oauth config In the event of changing scopes, user records under AccountConnector will be deleted and users will re-auth again. |
+| `gcloud developer-connect account-connectors update` | `--clear-proxy-config` | FLAGS | Set accountConnector.proxyConfig back to default value. |
+| `gcloud developer-connect account-connectors update` | `--[no-]proxy-config-enabled` | FLAGS | Setting this to true allows the git and http proxies to perform actions on behalf of the user configured under the account connector. |
+| `gcloud developer-connect account-connectors update` | `--labels=[LABELS,...]` | FLAGS | Set labels to new value. |
+| `gcloud developer-connect account-connectors update` | `--update-labels=[UPDATE_LABELS,...]` | FLAGS | Update labels value or add key value pair. |
+| `gcloud developer-connect account-connectors update` | `--clear-labels` | FLAGS | Clear labels value and set to empty map. |
+| `gcloud developer-connect account-connectors update` | `--remove-labels=REMOVE_LABELS` | FLAGS | Remove existing value from map labels. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`ACCOUNT_CONNECTOR_ID`), also in their descriptions.
+- Corrected from the official docs (examples that give only the command): the examples of `gcloud developer-connect account-connectors create` (added: `ACCOUNT_CONNECTOR`); `gcloud developer-connect account-connectors delete` (added: `ACCOUNT_CONNECTOR --location=LOCATION`); `gcloud developer-connect account-connectors describe` (added: `ACCOUNT_CONNECTOR --location=LOCATION`); `gcloud developer-connect account-connectors list` (added: `--location=LOCATION`); `gcloud developer-connect account-connectors update` (added: `ACCOUNT_CONNECTOR`) in `gcloud help` give only the command, without the arguments that the SYNOPSIS requires; the examples here add them as the SYNOPSIS placeholders, plus `--project=PROJECT_ID` so that the command does not act on the `core/project` property. Replace them with your values.
+- Incomplete example: the `gcloud developer-connect account-connectors update` example names no field to change, and its SYNOPSIS has no update flag that takes a single value to use as a placeholder; add the update flags for the fields to change (see the flags on this page).
+- Removed from the official examples: the `gcloud developer-connect account-connectors update` example in `gcloud help` names no field to change, and its SYNOPSIS has no update flag that takes a single value to use as a placeholder; see the update flags on this page.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Corrected from the official docs (runnable form only; the help text above is verbatim): the example gives only the command, without the `--location` that the SYNOPSIS requires (gcloud 593.0.0: "argument --location: Must be specified"); the runnable form adds sample values.
-- Corrected from the official docs (runnable form only; the help text above is verbatim): the example gives only the command, without the account connector name and `--location` that the SYNOPSIS requires (gcloud 593.0.0: "argument ACCOUNT_CONNECTOR: Must be specified"); the runnable form adds sample values.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the example gives only the command, without the `--location` that the SYNOPSIS requires (gcloud 593.0.0: "argument --location: Must be specified"); the runnable form adds sample values.
+- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the example gives only the command, without the account connector name and `--location` that the SYNOPSIS requires (gcloud 593.0.0: "argument ACCOUNT_CONNECTOR: Must be specified"); the runnable form adds sample values.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected and Removed lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected and Removed lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/developer-connect/account-connectors (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

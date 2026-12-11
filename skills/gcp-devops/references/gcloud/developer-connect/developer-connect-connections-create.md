@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud developer-connect connections create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`BITBUCKET_CLOUD_CONFIG_WORKSPACE_ID`, `GITHUB_ENTERPRISE_CONFIG_APP_ID`, `SECRET_ID`, `SECRET_ID_1`, `SECRET_ID_2`, `SECRET_ID_3`); example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud developer-connect connections create - create a connection resource
@@ -33,68 +35,58 @@ EXAMPLES
 
         $ gcloud developer-connect connections create my-connection \
             --github-config-app=developer-connect \
-            --github-config-authorizer-credential-oauth-token-secret-version\
-        =projects/my-project/secrets/my-oauth-token/versions/1 \
-            --github-config-app-installation-id=12345 --location=us-central1
+            --github-config-authorizer-credential-oauth-token-secret-version=projects/PROJECT_ID/secrets/SECRET_ID/versions/1 \
+            --github-config-app-installation-id=12345 --location=us-central1 \
+            --project=PROJECT_ID
 
     To create a GitHub Enterprise connection named my-connection in us-central1
     run:
 
         $ gcloud developer-connect connections create my-connection \
             --github-enterprise-config-host-uri=https://ghe.mycompany.com \
-            --github-enterprise-config-app-id=12345 --location=us-central1
+            --github-enterprise-config-app-id=GITHUB_ENTERPRISE_CONFIG_APP_ID --location=us-central1 \
+            --project=PROJECT_ID
 
     To create a GitLab connection named my-connection in us-central1 run:
 
         $ gcloud developer-connect connections create my-connection \
-            --gitlab-config-authorizer-credential-user-token-secret-version=\
-        projects/my-project/secrets/my-pat/versions/1 \
-            --gitlab-config-read-authorizer-credential-user-token-secret-ver\
-        sion=projects/my-project/secrets/my-read-pat/versions/1 \
-            --gitlab-config-webhook-secret-version=projects/my-project/\
-        secrets/my-webhook-secret/versions/1 --location=us-central1
+            --gitlab-config-authorizer-credential-user-token-secret-version=projects/PROJECT_ID/secrets/SECRET_ID_1/versions/1 \
+            --gitlab-config-read-authorizer-credential-user-token-secret-version=projects/PROJECT_ID/secrets/SECRET_ID_2/versions/1 \
+            --gitlab-config-webhook-secret-version=projects/PROJECT_ID/secrets/SECRET_ID_3/versions/1 --location=us-central1 \
+            --project=PROJECT_ID
 
     To create a GitLab Enterprise connection named my-connection in us-central1
     run:
 
         $ gcloud developer-connect connections create my-connection \
-            --gitlab-enterprise-config-host-uri=https://\
-        gitlab.mycompany.com \
-            --gitlab-enterprise-config-authorizer-credential-user-token-secr\
-        et-version=projects/my-project/secrets/my-pat/versions/1 \
-            --gitlab-enterprise-config-read-authorizer-credential-user-token\
-        -secret-version=projects/my-project/secrets/my-read-pat/versions/1 \
-            --gitlab-enterprise-config-webhook-secret-version=projects/\
-        my-project/secrets/my-webhook-secret/versions/1 \
-            --location=us-central1
+            --gitlab-enterprise-config-host-uri=https://gitlab.mycompany.com \
+            --gitlab-enterprise-config-authorizer-credential-user-token-secret-version=projects/PROJECT_ID/secrets/SECRET_ID_1/versions/1 \
+            --gitlab-enterprise-config-read-authorizer-credential-user-token-secret-version=projects/PROJECT_ID/secrets/SECRET_ID_2/versions/1 \
+            --gitlab-enterprise-config-webhook-secret-version=projects/PROJECT_ID/secrets/SECRET_ID_3/versions/1 \
+            --location=us-central1 \
+            --project=PROJECT_ID
 
     To create a Bitbucket Data Center connection named my-connection in
     us-central1 run:
 
         $ gcloud developer-connect connections create my-connection \
-            --bitbucket-data-center-config-host-uri=https://\
-        bitbucket.mycompany.com \
-            --bitbucket-data-center-config-authorizer-credential-user-token-\
-        secret-version=projects/my-project/secrets/my-pat/versions/1 \
-            --bitbucket-data-center-config-read-authorizer-credential-user-t\
-        oken-secret-version=projects/my-project/secrets/my-read-pat/\
-        versions/1 \
-            --bitbucket-data-center-config-webhook-secret-version=projects/\
-        my-project/secrets/my-webhook-secret/versions/1 \
-            --location=us-central1
+            --bitbucket-data-center-config-host-uri=https://bitbucket.mycompany.com \
+            --bitbucket-data-center-config-authorizer-credential-user-token-secret-version=projects/PROJECT_ID/secrets/SECRET_ID_1/versions/1 \
+            --bitbucket-data-center-config-read-authorizer-credential-user-token-secret-version=projects/PROJECT_ID/secrets/SECRET_ID_2/versions/1 \
+            --bitbucket-data-center-config-webhook-secret-version=projects/PROJECT_ID/secrets/SECRET_ID_3/versions/1 \
+            --location=us-central1 \
+            --project=PROJECT_ID
 
     To create a Bitbucket Cloud connection named my-connection in us-central1
     run:
 
         $ gcloud developer-connect connections create my-connection \
-            --bitbucket-cloud-config-workspace=my-workspace \
-            --bitbucket-cloud-config-authorizer-credential-user-token-secret\
-        -version=projects/my-project/secrets/my-pat/versions/1 \
-            --bitbucket-cloud-config-read-authorizer-credential-user-token-s\
-        ecret-version=projects/my-project/secrets/my-read-pat/versions/1 \
-            --bitbucket-cloud-config-webhook-secret-version=projects/\
-        my-project/secrets/my-webhook-secret/versions/1 \
-            --location=us-central1
+            --bitbucket-cloud-config-workspace=BITBUCKET_CLOUD_CONFIG_WORKSPACE_ID \
+            --bitbucket-cloud-config-authorizer-credential-user-token-secret-version=projects/PROJECT_ID/secrets/SECRET_ID_1/versions/1 \
+            --bitbucket-cloud-config-read-authorizer-credential-user-token-secret-version=projects/PROJECT_ID/secrets/SECRET_ID_2/versions/1 \
+            --bitbucket-cloud-config-webhook-secret-version=projects/PROJECT_ID/secrets/SECRET_ID_3/versions/1 \
+            --location=us-central1 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Connection resource - Identifier. The resource name of the connection, in
@@ -1307,43 +1299,6 @@ NOTES
         $ gcloud beta developer-connect connections create
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
-
-```bash
-gcloud developer-connect connections create my-connection \
-    --github-config-app=developer-connect \
-    --github-config-authorizer-credential-oauth-token-secret-version=projects/my-project/secrets/my-oauth-token/versions/1 \
-    --github-config-app-installation-id=12345 \
-    --location=us-central1
-
-gcloud developer-connect connections create my-connection \
-    --gitlab-config-authorizer-credential-user-token-secret-version=projects/my-project/secrets/my-pat/versions/1 \
-    --gitlab-config-read-authorizer-credential-user-token-secret-version=projects/my-project/secrets/my-read-pat/versions/1 \
-    --gitlab-config-webhook-secret-version=projects/my-project/secrets/my-webhook-secret/versions/1 \
-    --location=us-central1
-
-gcloud developer-connect connections create my-connection \
-    --gitlab-enterprise-config-host-uri=https://gitlab.mycompany.com \
-    --gitlab-enterprise-config-authorizer-credential-user-token-secret-version=projects/my-project/secrets/my-pat/versions/1 \
-    --gitlab-enterprise-config-read-authorizer-credential-user-token-secret-version=projects/my-project/secrets/my-read-pat/versions/1 \
-    --gitlab-enterprise-config-webhook-secret-version=projects/my-project/secrets/my-webhook-secret/versions/1 \
-    --location=us-central1
-
-gcloud developer-connect connections create my-connection \
-    --bitbucket-data-center-config-host-uri=https://bitbucket.mycompany.com \
-    --bitbucket-data-center-config-authorizer-credential-user-token-secret-version=projects/my-project/secrets/my-pat/versions/1 \
-    --bitbucket-data-center-config-read-authorizer-credential-user-token-secret-version=projects/my-project/secrets/my-read-pat/versions/1 \
-    --bitbucket-data-center-config-webhook-secret-version=projects/my-project/secrets/my-webhook-secret/versions/1 \
-    --location=us-central1
-
-gcloud developer-connect connections create my-connection \
-    --bitbucket-cloud-config-workspace=my-workspace \
-    --bitbucket-cloud-config-authorizer-credential-user-token-secret-version=projects/my-project/secrets/my-pat/versions/1 \
-    --bitbucket-cloud-config-read-authorizer-credential-user-token-secret-version=projects/my-project/secrets/my-read-pat/versions/1 \
-    --bitbucket-cloud-config-webhook-secret-version=projects/my-project/secrets/my-webhook-secret/versions/1 \
-    --location=us-central1
-```
-
 ### gcloud beta developer-connect connections create
 
 ```text
@@ -1382,11 +1337,69 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud developer-connect connections create` | `CONNECTION` | POSITIONAL ARGUMENTS | ID of the connection or fully qualified identifier for the connection. |
+| `gcloud developer-connect connections create` | `--annotations=[ANNOTATIONS,...]` | FLAGS | Allows clients to store small amounts of arbitrary data. |
+| `gcloud developer-connect connections create` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud developer-connect connections create` | `--disabled` | FLAGS | If disabled is set to true, functionality is disabled for this connection. |
+| `gcloud developer-connect connections create` | `--etag=ETAG` | FLAGS | This checksum is computed by the server based on the value of other fields, and may be sent on update and delete requests to ensure the client has an up-to-date value before proceeding. |
+| `gcloud developer-connect connections create` | `--git-proxy-config-enabled` | FLAGS | Setting this to true allows the git proxy to be used for performing git operations on the repositories linked in the connection. |
+| `gcloud developer-connect connections create` | `--labels=[LABELS,...]` | FLAGS | Labels as key value pairs. |
+| `gcloud developer-connect connections create` | `--location=LOCATION` | FLAGS | For resources \[connection, bitbucket-cloud-config-authorizer-credential-user-token-secret-version, bitbucket-cloud-config-read-authorizer-credential-user-token-secret-version, bitbucket-cloud-config-webhook-secret-version, bitbucket-data-center-config-authorizer-credential-user-token-secret-version, bitbucket-data-center-config-read-authorizer-credential-user-token-secret-version, bitbucket-data-center-config-service-directory, bitbucket-data-center-config-webhook-secret-version, crypto-key-config-reference, github-config-authorizer-credential-oauth-token-secret-version, github-enterprise-config-private-key-secret-version, github-enterprise-config-service-directory, github-enterprise-config-webhook-secret-version, gitlab-config-authorizer-credential-user-token-secret-version, gitlab-config-read-authorizer-credential-user-token-secret-version, gitlab-config-webhook-secret-version, gitlab-enterprise-config-authorizer-credential-user-token-secret-version, gitlab-enterprise-config-read-authorizer-credential-user-token-secret-version, gitlab-enterprise-config-service-directory, gitlab-enterprise-config-webhook-secret-version, http-config-basic-authentication-password-secret-version, http-config-bearer-token-authentication-secret-version, http-config-service-directory, secure-source-manager-instance-config\], provides fallback value for resource location attribute. |
+| `gcloud developer-connect connections create` | `--namespace=NAMESPACE` | FLAGS | For resources \[bitbucket-data-center-config-service-directory, github-enterprise-config-service-directory, gitlab-enterprise-config-service-directory, http-config-service-directory\], provides fallback value for resource namespace attribute. |
+| `gcloud developer-connect connections create` | `--request-id=REQUEST_ID` | FLAGS | An optional request ID to identify requests. |
+| `gcloud developer-connect connections create` | `--secret=SECRET` | FLAGS | For resources \[bitbucket-cloud-config-authorizer-credential-user-token-secret-version, bitbucket-cloud-config-read-authorizer-credential-user-token-secret-version, bitbucket-cloud-config-webhook-secret-version, bitbucket-data-center-config-authorizer-credential-user-token-secret-version, bitbucket-data-center-config-read-authorizer-credential-user-token-secret-version, bitbucket-data-center-config-webhook-secret-version, github-config-authorizer-credential-oauth-token-secret-version, github-enterprise-config-private-key-secret-version, github-enterprise-config-webhook-secret-version, gitlab-config-authorizer-credential-user-token-secret-version, gitlab-config-read-authorizer-credential-user-token-secret-version, gitlab-config-webhook-secret-version, gitlab-enterprise-config-authorizer-credential-user-token-secret-version, gitlab-enterprise-config-read-authorizer-credential-user-token-secret-version, gitlab-enterprise-config-webhook-secret-version, http-config-basic-authentication-password-secret-version, http-config-bearer-token-authentication-secret-version\], provides fallback value for resource secret attribute. |
+| `gcloud developer-connect connections create` | `--validate-only` | FLAGS | If set, validate the request, but do not actually post it. |
+| `gcloud developer-connect connections create` | `--crypto-key-config-reference=CRYPTO_KEY_CONFIG_REFERENCE` | FLAGS | ID of the cryptoKey or fully qualified identifier for the cryptoKey. |
+| `gcloud developer-connect connections create` | `--key-ring=KEY_RING` | FLAGS | The keyRing id of the cryptoKey resource. |
+| `gcloud developer-connect connections create` | `--secure-source-manager-instance-config=SECURE_SOURCE_MANAGER_INSTANCE_CONFIG` | FLAGS | ID of the instance or fully qualified identifier for the instance. |
+| `gcloud developer-connect connections create` | `--bitbucket-cloud-config-authorizer-credential-user-token-secret-version=BITBUCKET_CLOUD_CONFIG_AUTHORIZER_CREDENTIAL_USER_TOKEN_SECRET_VERSION` | FLAGS | ID of the secretVersion or fully qualified identifier for the secretVersion. |
+| `gcloud developer-connect connections create` | `--bitbucket-cloud-config-read-authorizer-credential-user-token-secret-version=BITBUCKET_CLOUD_CONFIG_READ_AUTHORIZER_CREDENTIAL_USER_TOKEN_SECRET_VERSION` | FLAGS | ID of the secretVersion or fully qualified identifier for the secretVersion. |
+| `gcloud developer-connect connections create` | `--bitbucket-cloud-config-webhook-secret-version=BITBUCKET_CLOUD_CONFIG_WEBHOOK_SECRET_VERSION` | FLAGS | ID of the secretVersion or fully qualified identifier for the secretVersion. |
+| `gcloud developer-connect connections create` | `--bitbucket-cloud-config-workspace=BITBUCKET_CLOUD_CONFIG_WORKSPACE` | FLAGS | The Bitbucket Cloud Workspace ID to be connected to Google Cloud Platform. |
+| `gcloud developer-connect connections create` | `--bitbucket-data-center-config-authorizer-credential-user-token-secret-version=BITBUCKET_DATA_CENTER_CONFIG_AUTHORIZER_CREDENTIAL_USER_TOKEN_SECRET_VERSION` | FLAGS | ID of the secretVersion or fully qualified identifier for the secretVersion. |
+| `gcloud developer-connect connections create` | `--bitbucket-data-center-config-host-uri=BITBUCKET_DATA_CENTER_CONFIG_HOST_URI` | FLAGS | The URI of the Bitbucket Data Center host this connection is for. |
+| `gcloud developer-connect connections create` | `--bitbucket-data-center-config-read-authorizer-credential-user-token-secret-version=BITBUCKET_DATA_CENTER_CONFIG_READ_AUTHORIZER_CREDENTIAL_USER_TOKEN_SECRET_VERSION` | FLAGS | ID of the secretVersion or fully qualified identifier for the secretVersion. |
+| `gcloud developer-connect connections create` | `--bitbucket-data-center-config-webhook-secret-version=BITBUCKET_DATA_CENTER_CONFIG_WEBHOOK_SECRET_VERSION` | FLAGS | ID of the secretVersion or fully qualified identifier for the secretVersion. |
+| `gcloud developer-connect connections create` | `--bitbucket-data-center-config-service-directory=BITBUCKET_DATA_CENTER_CONFIG_SERVICE_DIRECTORY` | FLAGS | ID of the service or fully qualified identifier for the service. |
+| `gcloud developer-connect connections create` | `--bitbucket-data-center-config-ssl-ca-certificate=BITBUCKET_DATA_CENTER_CONFIG_SSL_CA_CERTIFICATE` | FLAGS | SSL certificate authority to trust when making requests to Bitbucket Data Center. |
+| `gcloud developer-connect connections create` | `--github-config-app=GITHUB_CONFIG_APP` | FLAGS | The GitHub Application that was installed to the GitHub user or organization. |
+| `gcloud developer-connect connections create` | `--github-config-app-installation-id=GITHUB_CONFIG_APP_INSTALLATION_ID` | FLAGS | GitHub App installation id. |
+| `gcloud developer-connect connections create` | `--github-config-authorizer-credential-oauth-token-secret-version=GITHUB_CONFIG_AUTHORIZER_CREDENTIAL_OAUTH_TOKEN_SECRET_VERSION` | FLAGS | ID of the secretVersion or fully qualified identifier for the secretVersion. |
+| `gcloud developer-connect connections create` | `--github-enterprise-config-host-uri=GITHUB_ENTERPRISE_CONFIG_HOST_URI` | FLAGS | The URI of the GitHub Enterprise host this connection is for. |
+| `gcloud developer-connect connections create` | `--github-enterprise-config-app-id=GITHUB_ENTERPRISE_CONFIG_APP_ID` | FLAGS | ID of the GitHub App created from the manifest. |
+| `gcloud developer-connect connections create` | `--github-enterprise-config-app-installation-id=GITHUB_ENTERPRISE_CONFIG_APP_INSTALLATION_ID` | FLAGS | ID of the installation of the GitHub App. |
+| `gcloud developer-connect connections create` | `--github-enterprise-config-organization=GITHUB_ENTERPRISE_CONFIG_ORGANIZATION` | FLAGS | GitHub Enterprise organization in which the GitHub App is created. |
+| `gcloud developer-connect connections create` | `--github-enterprise-config-private-key-secret-version=GITHUB_ENTERPRISE_CONFIG_PRIVATE_KEY_SECRET_VERSION` | FLAGS | ID of the secretVersion or fully qualified identifier for the secretVersion. |
+| `gcloud developer-connect connections create` | `--github-enterprise-config-service-directory=GITHUB_ENTERPRISE_CONFIG_SERVICE_DIRECTORY` | FLAGS | ID of the service or fully qualified identifier for the service. |
+| `gcloud developer-connect connections create` | `--github-enterprise-config-ssl-ca-certificate=GITHUB_ENTERPRISE_CONFIG_SSL_CA_CERTIFICATE` | FLAGS | SSL certificate to use for requests to GitHub Enterprise. |
+| `gcloud developer-connect connections create` | `--github-enterprise-config-webhook-secret-version=GITHUB_ENTERPRISE_CONFIG_WEBHOOK_SECRET_VERSION` | FLAGS | ID of the secretVersion or fully qualified identifier for the secretVersion. |
+| `gcloud developer-connect connections create` | `--gitlab-config-authorizer-credential-user-token-secret-version=GITLAB_CONFIG_AUTHORIZER_CREDENTIAL_USER_TOKEN_SECRET_VERSION` | FLAGS | ID of the secretVersion or fully qualified identifier for the secretVersion. |
+| `gcloud developer-connect connections create` | `--gitlab-config-read-authorizer-credential-user-token-secret-version=GITLAB_CONFIG_READ_AUTHORIZER_CREDENTIAL_USER_TOKEN_SECRET_VERSION` | FLAGS | ID of the secretVersion or fully qualified identifier for the secretVersion. |
+| `gcloud developer-connect connections create` | `--gitlab-config-webhook-secret-version=GITLAB_CONFIG_WEBHOOK_SECRET_VERSION` | FLAGS | ID of the secretVersion or fully qualified identifier for the secretVersion. |
+| `gcloud developer-connect connections create` | `--gitlab-enterprise-config-authorizer-credential-user-token-secret-version=GITLAB_ENTERPRISE_CONFIG_AUTHORIZER_CREDENTIAL_USER_TOKEN_SECRET_VERSION` | FLAGS | ID of the secretVersion or fully qualified identifier for the secretVersion. |
+| `gcloud developer-connect connections create` | `--gitlab-enterprise-config-host-uri=GITLAB_ENTERPRISE_CONFIG_HOST_URI` | FLAGS | The URI of the GitLab Enterprise host this connection is for. |
+| `gcloud developer-connect connections create` | `--gitlab-enterprise-config-read-authorizer-credential-user-token-secret-version=GITLAB_ENTERPRISE_CONFIG_READ_AUTHORIZER_CREDENTIAL_USER_TOKEN_SECRET_VERSION` | FLAGS | ID of the secretVersion or fully qualified identifier for the secretVersion. |
+| `gcloud developer-connect connections create` | `--gitlab-enterprise-config-webhook-secret-version=GITLAB_ENTERPRISE_CONFIG_WEBHOOK_SECRET_VERSION` | FLAGS | ID of the secretVersion or fully qualified identifier for the secretVersion. |
+| `gcloud developer-connect connections create` | `--gitlab-enterprise-config-service-directory=GITLAB_ENTERPRISE_CONFIG_SERVICE_DIRECTORY` | FLAGS | ID of the service or fully qualified identifier for the service. |
+| `gcloud developer-connect connections create` | `--gitlab-enterprise-config-ssl-ca-certificate=GITLAB_ENTERPRISE_CONFIG_SSL_CA_CERTIFICATE` | FLAGS | SSL Certificate Authority certificate to use for requests to GitLab Enterprise instance. |
+| `gcloud developer-connect connections create` | `--http-config-host-uri=HTTP_CONFIG_HOST_URI` | FLAGS | The service provider's https endpoint. |
+| `gcloud developer-connect connections create` | `--http-config-service-directory=HTTP_CONFIG_SERVICE_DIRECTORY` | FLAGS | ID of the service or fully qualified identifier for the service. |
+| `gcloud developer-connect connections create` | `--http-config-ssl-ca-certificate=HTTP_CONFIG_SSL_CA_CERTIFICATE` | FLAGS | The SSL certificate to use for requests to the HTTP service provider. |
+| `gcloud developer-connect connections create` | `--http-config-bearer-token-authentication-secret-version=HTTP_CONFIG_BEARER_TOKEN_AUTHENTICATION_SECRET_VERSION` | FLAGS | ID of the secretVersion or fully qualified identifier for the secretVersion. |
+| `gcloud developer-connect connections create` | `--http-config-basic-authentication-username=HTTP_CONFIG_BASIC_AUTHENTICATION_USERNAME` | FLAGS | The username to authenticate as. |
+| `gcloud developer-connect connections create` | `--http-config-basic-authentication-password-secret-version=HTTP_CONFIG_BASIC_AUTHENTICATION_PASSWORD_SECRET_VERSION` | FLAGS | ID of the secretVersion or fully qualified identifier for the secretVersion. |
+
 ## Notes
 
-- Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`BITBUCKET_CLOUD_CONFIG_WORKSPACE_ID`, `GITHUB_ENTERPRISE_CONFIG_APP_ID`, `SECRET_ID`, `SECRET_ID_1`, `SECRET_ID_2`, `SECRET_ID_3`), also in their descriptions.
+- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/developer-connect/connections/create (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
