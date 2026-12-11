@@ -6,7 +6,7 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions/saasservicemgmt
 
 ## Signature / Usage
 
-Predefined roles of `saasservicemgmt` (role ID, description, included permissions) and, for each permission, the roles that contain it.
+Predefined roles of `saasservicemgmt` (role ID, description, included permissions) and, for each permission of this service, the roles that contain it. The permissions table covers only the permissions the official page lists for this service (the `saasservicemgmt.*` namespace). Roles can also include permissions of other services (for example `resourcemanager.projects.get` in `roles/saasservicemgmt.admin`); those appear only in the per-role Permissions lists, so a permission missing from the table is not evidence that no role grants it.
 
 ### Roles
 
@@ -22,18 +22,21 @@ Predefined roles of `saasservicemgmt` (role ID, description, included permission
 
 #### SaaS Service Management Service Agent (`roles/saasservicemgmt.serviceAgent`)
 
-- Service Agent used by SaaS Service Management. > \[!WARNING\] > \*\*Warning:\*\* Do not grant service agent roles to any principals except service agents (https://docs.cloud.google.com/iam/docs/service-agents).
+- Service Agent used by SaaS Service Management.
+- **Warning:** Do not grant service agent roles to any principals except service agents (https://docs.cloud.google.com/iam/docs/service-agents).
 - Permissions (118): `apphub.applications.create`, `apphub.applications.delete`, `apphub.applications.get`, `apphub.discoveredServices.list`, `apphub.discoveredServices.register`, `apphub.discoveredWorkloads.list`, `apphub.discoveredWorkloads.register`, `apphub.operations.get`, `apphub.services.create`, `apphub.services.delete`, `apphub.services.list`, `apphub.workloads.create`, `apphub.workloads.delete`, `apphub.workloads.list`, `artifactregistry.repositories.create`, `artifactregistry.repositories.downloadArtifacts`, `artifactregistry.repositories.get`, `artifactregistry.repositories.uploadArtifacts`, `config.deployments.create`, `config.deployments.delete`, `config.deployments.get`, `config.deployments.getState`, `config.deployments.update`, `config.operations.get`, `config.revisions.get`, `designcenter.applicationTemplateRevisions.get`, `designcenter.applicationTemplates.get`, `designcenter.applicationTemplates.update`, `designcenter.locations.get`, `designcenter.operations.get`, `monitoring.metricDescriptors.create`, `monitoring.timeSeries.create`, `saasservicemgmt.flagAttributes.create`, `saasservicemgmt.flagAttributes.get`, `saasservicemgmt.flagAttributes.list`, `saasservicemgmt.flagReleases.create`, `saasservicemgmt.flagReleases.get`, `saasservicemgmt.flagReleases.list`, `saasservicemgmt.flagRevisions.create`, `saasservicemgmt.flagRevisions.get`, `saasservicemgmt.flagRevisions.list`, `saasservicemgmt.flags.create`, `saasservicemgmt.flags.get`, `saasservicemgmt.flags.list`, `saasservicemgmt.flags.update`, `saasservicemgmt.locations.get`, `saasservicemgmt.locations.list`, `saasservicemgmt.operations.get`, `saasservicemgmt.operations.list`, `saasservicemgmt.poolKinds.create`, `saasservicemgmt.poolKinds.get`, `saasservicemgmt.poolKinds.list`, `saasservicemgmt.pools.create`, `saasservicemgmt.pools.get`, `saasservicemgmt.pools.list`, `saasservicemgmt.releases.create`, `saasservicemgmt.releases.get`, `saasservicemgmt.releases.list`, `saasservicemgmt.releases.update`, `saasservicemgmt.rolloutKinds.create`, `saasservicemgmt.rolloutKinds.delete`, `saasservicemgmt.rolloutKinds.get`, `saasservicemgmt.rolloutKinds.list`, `saasservicemgmt.rolloutKinds.update`, `saasservicemgmt.rollouts.create`, `saasservicemgmt.rollouts.delete`, `saasservicemgmt.rollouts.get`, `saasservicemgmt.rollouts.list`, `saasservicemgmt.rollouts.update`, `saasservicemgmt.saas.create`, `saasservicemgmt.saas.get`, `saasservicemgmt.saas.list`, `saasservicemgmt.saas.update`, `saasservicemgmt.saasReleases.create`, `saasservicemgmt.saasReleases.get`, `saasservicemgmt.saasReleases.list`, `saasservicemgmt.saasReleases.update`, `saasservicemgmt.tenantOperations.create`, `saasservicemgmt.tenantOperations.get`, `saasservicemgmt.tenantOperations.list`, `saasservicemgmt.tenants.create`, `saasservicemgmt.tenants.delete`, `saasservicemgmt.tenants.get`, `saasservicemgmt.tenants.list`, `saasservicemgmt.tenants.update`, `saasservicemgmt.unitGroupOperations.create`, `saasservicemgmt.unitGroupOperations.delete`, `saasservicemgmt.unitGroupOperations.get`, `saasservicemgmt.unitGroupOperations.list`, `saasservicemgmt.unitGroupOperations.update`, `saasservicemgmt.unitGroups.create`, `saasservicemgmt.unitGroups.delete`, `saasservicemgmt.unitGroups.get`, `saasservicemgmt.unitGroups.list`, `saasservicemgmt.unitGroups.update`, `saasservicemgmt.unitKinds.create`, `saasservicemgmt.unitKinds.get`, `saasservicemgmt.unitKinds.list`, `saasservicemgmt.unitKinds.update`, `saasservicemgmt.unitOperations.create`, `saasservicemgmt.unitOperations.delete`, `saasservicemgmt.unitOperations.get`, `saasservicemgmt.unitOperations.list`, `saasservicemgmt.unitOperations.update`, `saasservicemgmt.units.create`, `saasservicemgmt.units.delete`, `saasservicemgmt.units.get`, `saasservicemgmt.units.list`, `saasservicemgmt.units.update`, `storage.buckets.create`, `storage.buckets.delete`, `storage.buckets.get`, `storage.buckets.getIamPolicy`, `storage.buckets.setIamPolicy`, `storage.objects.create`, `storage.objects.delete`, `storage.objects.get`, `storage.objects.list`
 
-### Example: grant a role
+### Example: inspect a role
 
-Generated example (not in the official docs) granting the first role on this page on a whole project (the role entry on this page does not list the lowest-level resources where it can be granted; granting it on a narrower resource, where the role supports that, limits the scope):
+Generated example (not in the official docs) describing the first role on this page; it reads the role definition and does not change any IAM policy:
 
 ```bash
-gcloud projects add-iam-policy-binding PROJECT_ID \
-  --member="user:EMAIL_ADDRESS" \
-  --role="roles/saasservicemgmt.admin"
+gcloud iam roles describe roles/saasservicemgmt.admin
 ```
+
+This page gives no grant command: choose the least-privileged role that covers the task, and grant it on the narrowest resource the role supports (this role entry does not list its lowest-level resources). To check whether a role can be granted on a specific resource narrower than the project, list the roles grantable on that resource with `gcloud iam list-grantable-roles RESOURCE`, where `RESOURCE` is the full resource name or URI (the command is covered by the gcp-foundation skill).
+
+## Options / Props
 
 ### Permissions and the roles that contain them
 
