@@ -6,9 +6,11 @@ source: https://docs.cloud.google.com/sdk/gcloud/reference/artifacts/docker
 
 ## Signature / Usage
 
-GA commands show the full `gcloud help` text; alpha and beta commands show NAME and SYNOPSIS (use `gcloud alpha|beta <command> --help` for the rest).
+GA commands show the full `gcloud help` text; alpha and beta commands show NAME and SYNOPSIS, plus EXAMPLES for commands that have no GA version, shown under one track only (the beta command when it exists, otherwise the alpha command; use `gcloud alpha|beta <command> --help` for the rest).
 
 ### gcloud artifacts docker images delete
+
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -43,25 +45,27 @@ EXAMPLES
     To delete image busy-box in us-west1 and all of its digests and tags:
 
         $ gcloud artifacts docker images delete \
-          us-west1-docker.pkg.dev/my-project/my-repository/busy-box
+          us-west1-docker.pkg.dev/my-project/my-repository/busy-box \
+          --project=PROJECT_ID
 
     To delete image digest abcxyz under image busy-box:
 
         $ gcloud artifacts docker images delete \
-          us-west1-docker.pkg.dev/my-project/my-repository/\
-        busy-box@sha256:abcxyz
+          us-west1-docker.pkg.dev/my-project/my-repository/busy-box@sha256:abcxyz \
+          --project=PROJECT_ID
 
     To delete image digest abcxyz under image busy-box while there're other
     tags associate with the digest:
 
         $ gcloud artifacts docker images delete \
-          us-west1-docker.pkg.dev/my-project/my-repository/\
-        busy-box@sha256:abcxyz --delete-tags
+          us-west1-docker.pkg.dev/my-project/my-repository/busy-box@sha256:abcxyz --delete-tags \
+          --project=PROJECT_ID
 
     To delete an image digest and its only tag my-tag under image busy-box:
 
         $ gcloud artifacts docker images delete \
-          us-west1-docker.pkg.dev/my-project/my-repository/busy-box:my-tag
+          us-west1-docker.pkg.dev/my-project/my-repository/busy-box:my-tag \
+          --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      IMAGE
@@ -99,16 +103,9 @@ NOTES
         $ gcloud beta artifacts docker images delete
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
-
-```bash
-gcloud artifacts docker images delete us-west1-docker.pkg.dev/my-project/my-repository/busy-box@sha256:abcxyz
-
-gcloud artifacts docker images delete us-west1-docker.pkg.dev/my-project/my-repository/busy-box@sha256:abcxyz \
-    --delete-tags
-```
-
 ### gcloud artifacts docker images describe
+
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder, for checking a resource before a change (give it the same project, location and ID as the change; Notes); example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -139,13 +136,14 @@ EXAMPLES
     To describe an image digest abcxyz under image busy-box:
 
         $ gcloud artifacts docker images describe \
-          us-west1-docker.pkg.dev/my-project/my-repository/\
-        busy-box@sha256:abcxyz
+          us-west1-docker.pkg.dev/my-project/my-repository/busy-box@sha256:abcxyz \
+          --project=PROJECT_ID
 
     To describe an image busy-box with tag my-tag:
 
         $ gcloud artifacts docker images describe \
-          us-west1-docker.pkg.dev/my-project/my-repository/busy-box:my-tag
+          us-west1-docker.pkg.dev/my-project/my-repository/busy-box:my-tag \
+          --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      IMAGE
@@ -204,13 +202,9 @@ NOTES
         $ gcloud beta artifacts docker images describe
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
-
-```bash
-gcloud artifacts docker images describe us-west1-docker.pkg.dev/my-project/my-repository/busy-box@sha256:abcxyz
-```
-
 ### gcloud artifacts docker images get-operation
+
+Adapted (not in the official docs): in this help text, example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -228,8 +222,7 @@ EXAMPLES
     The following command gets an On-Demand Scanning operation.
 
         $ gcloud artifacts docker images get-operation \
-            projects/my-project/locations/europe/operations/\
-        ddf40882-0d55-4214-a619-c1c36df5040c
+            projects/my-project/locations/europe/operations/ddf40882-0d55-4214-a619-c1c36df5040c
 
 POSITIONAL ARGUMENTS
      Operation resource - The scan operation to get. The arguments in this
@@ -279,12 +272,6 @@ NOTES
     This variant is also available:
 
         $ gcloud beta artifacts docker images get-operation
-```
-
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
-
-```bash
-gcloud artifacts docker images get-operation projects/my-project/locations/europe/operations/ddf40882-0d55-4214-a619-c1c36df5040c
 ```
 
 ### gcloud artifacts docker images list
@@ -407,6 +394,8 @@ NOTES
 
 ### gcloud artifacts docker images list-vulnerabilities
 
+Adapted (not in the official docs): in this help text, example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud artifacts docker images list-vulnerabilities - list On-Demand
@@ -425,8 +414,7 @@ EXAMPLES
     Scanning scan.
 
         $ gcloud artifacts docker images list-vulnerabilities \
-            projects/my-project/locations/europe/scans/\
-        fff66882-0z55-4333-l619-z1z00df6040c
+            projects/my-project/locations/europe/scans/fff66882-0z55-4333-l619-z1z00df6040c
 
 POSITIONAL ARGUMENTS
      Scan resource - The scan resource to list vulnerabilites for. The
@@ -491,13 +479,9 @@ NOTES
         $ gcloud beta artifacts docker images list-vulnerabilities
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
-
-```bash
-gcloud artifacts docker images list-vulnerabilities projects/my-project/locations/europe/scans/fff66882-0z55-4333-l619-z1z00df6040c
-```
-
 ### gcloud artifacts docker images scan
+
+Adapted (not in the official docs): in this help text, the `scan` example names the target project with the `PROJECT_ID` placeholder; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -531,20 +515,22 @@ EXAMPLES
     Start a scan of a container image stored in Artifact Registry:
 
         $ gcloud artifacts docker images scan \
-          us-west1-docker.pkg.dev/my-project/my-repository/\
-        busy-box@sha256:abcxyz --remote
+          us-west1-docker.pkg.dev/my-project/my-repository/busy-box@sha256:abcxyz --remote \
+          --project=PROJECT_ID
 
     Start a scan of a container image stored in the Container Registry, and
     perform the analysis in Europe:
 
         $ gcloud artifacts docker images scan \
           eu.gcr.io/my-project/my-repository/my-image:latest --remote \
-          --location=europe
+          --location=europe \
+          --project=PROJECT_ID
 
     Start a scan of a container image stored locally, and perform the analysis
     in Asia:
 
-        $ gcloud artifacts docker images scan ubuntu:latest --location=asia
+        $ gcloud artifacts docker images scan ubuntu:latest --location=asia \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      RESOURCE_URI
@@ -636,10 +622,13 @@ Adapted (not in the official docs): runnable form of the example(s) above: lines
 
 ```bash
 gcloud artifacts docker images scan us-west1-docker.pkg.dev/my-project/my-repository/busy-box@sha256:0000000000000000000000000000000000000000000000000000000000000000 \
-    --remote
+    --remote \
+    --project=PROJECT_ID
 ```
 
 ### gcloud artifacts docker tags add
+
+Adapted (not in the official docs): in this help text, the `add` example names the target project with the `PROJECT_ID` placeholder; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -668,16 +657,16 @@ EXAMPLES
     us-west1:
 
         $ gcloud artifacts docker tags add \
-            us-west1-docker.pkg.dev/my-project/my-repository/\
-        busy-box@sha256:abcxyz \
-            us-west1-docker.pkg.dev/my-project/my-repository/busy-box:my-tag
+            us-west1-docker.pkg.dev/my-project/my-repository/busy-box@sha256:abcxyz \
+            us-west1-docker.pkg.dev/my-project/my-repository/busy-box:my-tag \
+            --project=PROJECT_ID
 
     To add tag my-tag to image busy-box referenced by tag latest in us-west1:
 
         $ gcloud artifacts docker tags add \
-            us-west1-docker.pkg.dev/my-project/my-repository/\
-        busy-box:latest \
-            us-west1-docker.pkg.dev/my-project/my-repository/busy-box:my-tag
+            us-west1-docker.pkg.dev/my-project/my-repository/busy-box:latest \
+            us-west1-docker.pkg.dev/my-project/my-repository/busy-box:my-tag \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      DOCKER_IMAGE
@@ -709,15 +698,9 @@ NOTES
         $ gcloud beta artifacts docker tags add
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
-
-```bash
-gcloud artifacts docker tags add us-west1-docker.pkg.dev/my-project/my-repository/busy-box@sha256:abcxyz us-west1-docker.pkg.dev/my-project/my-repository/busy-box:my-tag
-
-gcloud artifacts docker tags add us-west1-docker.pkg.dev/my-project/my-repository/busy-box:latest us-west1-docker.pkg.dev/my-project/my-repository/busy-box:my-tag
-```
-
 ### gcloud artifacts docker tags delete
+
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -736,7 +719,8 @@ EXAMPLES
     To delete tag my-tag from image busy-box in us-west1:
 
         $ gcloud artifacts docker tags delete \
-            us-west1-docker.pkg.dev/my-project/my-repository/busy-box:my-tag
+            us-west1-docker.pkg.dev/my-project/my-repository/busy-box:my-tag \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      DOCKER_TAG
@@ -858,6 +842,8 @@ NOTES
 
 ### gcloud artifacts docker upgrade migrate
 
+Adapted (not in the official docs): in this help text, the `migrate` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud artifacts docker upgrade migrate - migrate projects from Container
@@ -880,17 +866,20 @@ DESCRIPTION
 EXAMPLES
     To migrate a project my-project using gcr.io repositories:
 
-        $ gcloud artifacts docker upgrade migrate --projects=my-project
+        $ gcloud artifacts docker upgrade migrate --projects=my-project \
+            --project=PROJECT_ID
 
     To migrate several projects using gcr.io repositories:
 
         $ gcloud artifacts docker upgrade migrate \
-           --projects=my-project1,my-project2,my-project3
+           --projects=my-project1,my-project2,my-project3 \
+           --project=PROJECT_ID
 
     To migrate a project using pkg.dev repositories:
 
         $ gcloud artifacts docker upgrade migrate \
-           --from-gcr=gcr.io/project1 --to-pkg-dev=project2/repo_name
+           --from-gcr=gcr.io/project1 --to-pkg-dev=project2/repo_name \
+           --project=PROJECT_ID
 
 FLAGS
      --canary-reads=PERCENT
@@ -1097,6 +1086,13 @@ NAME
 SYNOPSIS
     gcloud beta artifacts docker upgrade print-iam-policy DOMAIN
         [GCLOUD_WIDE_FLAG ...]
+
+EXAMPLES
+    To print an equivalent Artifact Registry IAM policy for
+    'gcr.io/my-project':
+
+        $ gcloud beta artifacts docker upgrade print-iam-policy upgrade \
+          print-iam-policy gcr.io --project=my-project
 ```
 
 ### gcloud alpha artifacts docker images delete
@@ -1179,13 +1175,79 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud artifacts docker images delete` | `IMAGE` | POSITIONAL ARGUMENTS | A container image. |
+| `gcloud artifacts docker images delete` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud artifacts docker images delete` | `--delete-tags` | FLAGS | If specified, all tags associated with the image are deleted. |
+| `gcloud artifacts docker images describe` | `IMAGE` | POSITIONAL ARGUMENTS | A container image. |
+| `gcloud artifacts docker images describe` | `--metadata-filter=METADATA_FILTER` | FLAGS | Additional filter to fetch metadata for a given qualified image reference. |
+| `gcloud artifacts docker images describe` | `--show-all-metadata` | FLAGS | Include all metadata in the output. |
+| `gcloud artifacts docker images describe` | `--show-build-details` | FLAGS | Include build metadata in the output. |
+| `gcloud artifacts docker images describe` | `--show-deployment` | FLAGS | Include deployment metadata in the output. |
+| `gcloud artifacts docker images describe` | `--show-image-basis` | FLAGS | Include base image metadata in the output. |
+| `gcloud artifacts docker images describe` | `--show-package-vulnerability` | FLAGS | Include vulnerability metadata in the output. |
+| `gcloud artifacts docker images describe` | `--show-provenance` | FLAGS | Include intoto provenance metadata in the output, in the provenance\_summary section. |
+| `gcloud artifacts docker images describe` | `--show-sbom-references` | FLAGS | Include SBOM metadata in the output. |
+| `gcloud artifacts docker images get-operation` | `OPERATION` | POSITIONAL ARGUMENTS | ID of the operation or fully qualified identifier for the operation. |
+| `gcloud artifacts docker images get-operation` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Cloud multi-region. |
+| `gcloud artifacts docker images list` | `[IMAGE_PATH]` | POSITIONAL ARGUMENTS | An Artifact Registry repository or a container image. (When it is omitted, the help says: "If not specified, the values of the core/project, artifacts/location, and artifacts/repository properties are used.") |
+| `gcloud artifacts docker images list` | `--include-tags` | FLAGS | If specified, tags associated with each image digest are displayed up to a maximum of 100 tags per version. |
+| `gcloud artifacts docker images list` | `--occurrence-filter=OCCURRENCE_FILTER` | FLAGS | A filter for the occurrences which will be summarized. Default: 'kind="BUILD" OR kind="IMAGE" OR kind="DISCOVERY" OR kind="SBOM\_REFERENCE"'. |
+| `gcloud artifacts docker images list` | `--show-occurrences` | FLAGS | Show summaries of the various occurrence types. |
+| `gcloud artifacts docker images list` | `--show-occurrences-from=SHOW_OCCURRENCES_FROM` | FLAGS | The number of the most recent images for which to summarize occurrences. Default: 10. |
+| `gcloud artifacts docker images list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud artifacts docker images list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud artifacts docker images list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud artifacts docker images list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud artifacts docker images list-vulnerabilities` | `SCAN` | POSITIONAL ARGUMENTS | ID of the scan or fully qualified identifier for the scan. |
+| `gcloud artifacts docker images list-vulnerabilities` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Cloud multi-region. |
+| `gcloud artifacts docker images list-vulnerabilities` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud artifacts docker images list-vulnerabilities` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud artifacts docker images scan` | `RESOURCE_URI` | POSITIONAL ARGUMENTS | A container image in a Google Cloud registry (Artifact Registry or Container Registry), or a local container image. |
+| `gcloud artifacts docker images scan` | `--additional-package-types=[ADDITIONAL_PACKAGE_TYPES,...]` | FLAGS | (DEPRECATED) A comma-separated list of package types to scan in addition to OS packages. |
+| `gcloud artifacts docker images scan` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud artifacts docker images scan` | `--location=LOCATION` | FLAGS | The API location in which to perform package analysis. Default: "us". |
+| `gcloud artifacts docker images scan` | `--remote` | FLAGS | Whether the container image is located remotely or on your local machine. |
+| `gcloud artifacts docker images scan` | `--skip-package-types=[SKIP_PACKAGE_TYPES,...]` | FLAGS | A comma-separated list of package types to skip when scanning. |
+| `gcloud artifacts docker tags add` | `DOCKER_IMAGE` | POSITIONAL ARGUMENTS | Docker image - The container image that you want to tag. |
+| `gcloud artifacts docker tags add` | `DOCKER_TAG` | POSITIONAL ARGUMENTS | Image tag - The container image tag. |
+| `gcloud artifacts docker tags delete` | `DOCKER_TAG` | POSITIONAL ARGUMENTS | Image tag - The container image tag. |
+| `gcloud artifacts docker tags list` | `[IMAGE_PATH]` | POSITIONAL ARGUMENTS | An Artifact Registry repository or a container image. (When it is omitted, the help says: "If not specified, the values of the core/project, artifacts/location, and artifacts/repository properties are used.") |
+| `gcloud artifacts docker tags list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud artifacts docker tags list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud artifacts docker tags list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud artifacts docker tags list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud artifacts docker upgrade migrate` | `--canary-reads=PERCENT` | FLAGS | Send only a percent of reads to Artifact Registry. |
+| `gcloud artifacts docker upgrade migrate` | `--copy-only` | FLAGS | Only perform image copying |
+| `gcloud artifacts docker upgrade migrate` | `--from-gcr=GCR_HOST/PROJECT_ID` | FLAGS | Container Registry host + project to copy from. |
+| `gcloud artifacts docker upgrade migrate` | `--input-iam-policy-dir=DIRECTORY` | FLAGS | During the IAM update step, the tool applies all iam policies in the given directory. |
+| `gcloud artifacts docker upgrade migrate` | `--last-uploaded-versions=N` | FLAGS | Only copy the N most recently uploaded versions of each image. |
+| `gcloud artifacts docker upgrade migrate` | `--max-threads=MAX_THREADS` | FLAGS | Max number of images to copy simultaneously. Default: 8. |
+| `gcloud artifacts docker upgrade migrate` | `--output-iam-policy-dir=DIRECTORY` | FLAGS | Outputs Artifact Registry-equivalent bindings to this directory during IAM update step and then exits the tool. |
+| `gcloud artifacts docker upgrade migrate` | `--pkg-dev-location=PKG_DEV_LOCATION` | FLAGS | The location of the pkg-dev repository you are migrating to. |
+| `gcloud artifacts docker upgrade migrate` | `--projects=PROJECTS` | FLAGS | Comma seperated list of Container Registry projects to migrate to Artifact Registry gcr.io repositories. |
+| `gcloud artifacts docker upgrade migrate` | `--recent-images=NUM_DAYS` | FLAGS | Only copy images pulled or pushed in the last NUM\_DAYS days. |
+| `gcloud artifacts docker upgrade migrate` | `--skip-iam-update` | FLAGS | Migrate without changing iam-policy. |
+| `gcloud artifacts docker upgrade migrate` | `--skip-pre-copy` | FLAGS | Skip the initial copy of recent images before enabling redirection. |
+| `gcloud artifacts docker upgrade migrate` | `--to-pkg-dev=PROJECT_ID/REPOSITORY_ID` | FLAGS | Artifact Registry pkg.dev project ID and repository ID to copy to. |
+| `gcloud artifacts docker upgrade migrate` | `--use-analyze-iam` | FLAGS | Use analyzeIAMPolicy to get IAM bindings. |
+| `gcloud beta artifacts docker upgrade print-iam-policy` | `DOMAIN` | POSITIONAL ARGUMENTS | A Container Registry domain. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `add` / `delete` / `migrate` / `scan` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
+- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
 - Deprecated (quoted from the 593.0.0 help; the migration target is the one the help names): `gcloud artifacts docker images scan --additional-package-types`: "This flag is deprecated as scanning for all package types is now the default. To skip scanning for specific package types, use --skip-package-types.".
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Corrected from the official docs (runnable form only; the help text above is verbatim): the `images scan ... --remote` example passes the digest `sha256:abcxyz`, which is not a SHA-256 digest; gcloud 593.0.0 rejects it before scanning ("Extraction failed: could not parse the resource URI"); the runnable form uses a 64-digit placeholder digest (replace it with the digest of your image). The scan itself still needs the image, credentials and, for local images, Docker.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the `images scan ... --remote` example passes the digest `sha256:abcxyz`, which is not a SHA-256 digest; gcloud 593.0.0 rejects it before scanning ("Extraction failed: could not parse the resource URI"); the runnable form uses a 64-digit placeholder digest (replace it with the digest of your image). The scan itself still needs the image, credentials and, for local images, Docker.
+- The EXAMPLES of alpha / beta commands that have no GA version (under the beta command when it exists, otherwise under the alpha command) are verbatim from `gcloud alpha|beta <command> --help` of Google Cloud CLI 593.0.0 (retrieved 2026-12-01).
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14): the NAME and SYNOPSIS of every command and the full help text of GA commands; the EXAMPLES of alpha / beta commands that have no GA version come from their `--help` (see the EXAMPLES line). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/artifacts/docker (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

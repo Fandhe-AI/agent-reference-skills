@@ -6,9 +6,11 @@ source: https://docs.cloud.google.com/sdk/gcloud/reference/artifacts/print-setti
 
 ## Signature / Usage
 
-GA commands show the full `gcloud help` text; alpha and beta commands show NAME and SYNOPSIS (use `gcloud alpha|beta <command> --help` for the rest).
+GA commands show the full `gcloud help` text; alpha and beta commands show NAME and SYNOPSIS, plus EXAMPLES for commands that have no GA version, shown under one track only (the beta command when it exists, otherwise the alpha command; use `gcloud alpha|beta <command> --help` for the rest).
 
 ### gcloud artifacts print-settings gradle
+
+Adapted (not in the official docs): in this help text, the `gradle` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -26,15 +28,18 @@ EXAMPLES
     To print a snippet for the repository set in the artifacts/repository
     property in the default location:
 
-        $ gcloud artifacts print-settings gradle
+        $ gcloud artifacts print-settings gradle \
+            --project=PROJECT_ID
 
     To print a snippet for repository my-repository in the default location:
 
-        $ gcloud artifacts print-settings gradle --repository="my-repository"
+        $ gcloud artifacts print-settings gradle --repository="my-repository" \
+            --project=PROJECT_ID
 
     To print a snippet using service account key:
 
-        $ gcloud artifacts print-settings gradle --json-key=path/to/key.json
+        $ gcloud artifacts print-settings gradle --json-key=path/to/key.json \
+            --project=PROJECT_ID
 
 FLAGS
      --json-key=JSON_KEY
@@ -91,20 +96,25 @@ Adapted (not in the official docs): runnable form of the example(s) above: the c
 
 ```bash
 gcloud artifacts print-settings gradle \
-    --repository=my-repository \
-    --location=us
+    --repository=REPOSITORY_ID \
+    --location=us \
+    --project=PROJECT_ID
 
 gcloud artifacts print-settings gradle \
     --repository="my-repository" \
-    --location=us
+    --location=us \
+    --project=PROJECT_ID
 
 gcloud artifacts print-settings gradle \
-    --repository=my-repository \
+    --repository=REPOSITORY_ID \
     --location=us \
-    --json-key=path/to/key.json
+    --json-key=path/to/key.json \
+    --project=PROJECT_ID
 ```
 
 ### gcloud artifacts print-settings mvn
+
+Adapted (not in the official docs): in this help text, the `mvn` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -122,15 +132,18 @@ EXAMPLES
     To print a snippet for the repository set in the artifacts/repository
     property in the default location:
 
-        $ gcloud artifacts print-settings mvn
+        $ gcloud artifacts print-settings mvn \
+            --project=PROJECT_ID
 
     To print a snippet for repository my-repository in the default location:
 
-        $ gcloud artifacts print-settings mvn --repository="my-repository"
+        $ gcloud artifacts print-settings mvn --repository="my-repository" \
+            --project=PROJECT_ID
 
     To print a snippet using service account key:
 
-        $ gcloud artifacts print-settings mvn --json-key=path/to/key.json
+        $ gcloud artifacts print-settings mvn --json-key=path/to/key.json \
+            --project=PROJECT_ID
 
 FLAGS
      --json-key=JSON_KEY
@@ -187,20 +200,25 @@ Adapted (not in the official docs): runnable form of the example(s) above: the c
 
 ```bash
 gcloud artifacts print-settings mvn \
-    --repository=my-repository \
-    --location=us
+    --repository=REPOSITORY_ID \
+    --location=us \
+    --project=PROJECT_ID
 
 gcloud artifacts print-settings mvn \
     --repository="my-repository" \
-    --location=us
+    --location=us \
+    --project=PROJECT_ID
 
 gcloud artifacts print-settings mvn \
-    --repository=my-repository \
+    --repository=REPOSITORY_ID \
     --location=us \
-    --json-key=path/to/key.json
+    --json-key=path/to/key.json \
+    --project=PROJECT_ID
 ```
 
 ### gcloud artifacts print-settings npm
+
+Adapted (not in the official docs): in this help text, the `npm` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -219,20 +237,24 @@ EXAMPLES
     To print a snippet for the repository set in the artifacts/repository
     property in the default location:
 
-        $ gcloud artifacts print-settings npm
+        $ gcloud artifacts print-settings npm \
+            --project=PROJECT_ID
 
     To print a snippet for repository my-repository in the default location:
 
-        $ gcloud artifacts print-settings npm --repository="my-repository"
+        $ gcloud artifacts print-settings npm --repository="my-repository" \
+            --project=PROJECT_ID
 
     To print a snippet using service account key:
 
-        $ gcloud artifacts print-settings npm --json-key=path/to/key.json
+        $ gcloud artifacts print-settings npm --json-key=path/to/key.json \
+            --project=PROJECT_ID
 
     To print a snippet for the repository set in the artifacts/repository
     property with scope @my-company:
 
-        $ gcloud artifacts print-settings npm --scope=@my-company
+        $ gcloud artifacts print-settings npm --scope=@my-company \
+            --project=PROJECT_ID
 
 FLAGS
      --json-key=JSON_KEY
@@ -293,25 +315,31 @@ Adapted (not in the official docs): runnable form of the example(s) above: the c
 
 ```bash
 gcloud artifacts print-settings npm \
-    --repository=my-repository \
-    --location=us
+    --repository=REPOSITORY_ID \
+    --location=us \
+    --project=PROJECT_ID
 
 gcloud artifacts print-settings npm \
     --repository="my-repository" \
-    --location=us
+    --location=us \
+    --project=PROJECT_ID
 
 gcloud artifacts print-settings npm \
-    --repository=my-repository \
+    --repository=REPOSITORY_ID \
     --location=us \
-    --json-key=path/to/key.json
+    --json-key=path/to/key.json \
+    --project=PROJECT_ID
 
 gcloud artifacts print-settings npm \
-    --repository=my-repository \
+    --repository=REPOSITORY_ID \
     --location=us \
-    --scope=@my-company
+    --scope=@my-company \
+    --project=PROJECT_ID
 ```
 
 ### gcloud artifacts print-settings python
+
+Adapted (not in the official docs): in this help text, the `python` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -330,15 +358,18 @@ EXAMPLES
     To print a snippet for the repository set in the artifacts/repository
     property in the default location:
 
-        $ gcloud artifacts print-settings python
+        $ gcloud artifacts print-settings python \
+            --project=PROJECT_ID
 
     To print a snippet for repository my-repository in the default location:
 
-        $ gcloud artifacts print-settings python --repository="my-repository"
+        $ gcloud artifacts print-settings python --repository="my-repository" \
+            --project=PROJECT_ID
 
     To print a snippet using service account key:
 
-        $ gcloud artifacts print-settings python --json-key=path/to/key.json
+        $ gcloud artifacts print-settings python --json-key=path/to/key.json \
+            --project=PROJECT_ID
 
 FLAGS
      --json-key=JSON_KEY
@@ -395,20 +426,25 @@ Adapted (not in the official docs): runnable form of the example(s) above: the c
 
 ```bash
 gcloud artifacts print-settings python \
-    --repository=my-repository \
-    --location=us
+    --repository=REPOSITORY_ID \
+    --location=us \
+    --project=PROJECT_ID
 
 gcloud artifacts print-settings python \
     --repository="my-repository" \
-    --location=us
+    --location=us \
+    --project=PROJECT_ID
 
 gcloud artifacts print-settings python \
-    --repository=my-repository \
+    --repository=REPOSITORY_ID \
     --location=us \
-    --json-key=path/to/key.json
+    --json-key=path/to/key.json \
+    --project=PROJECT_ID
 ```
 
 ### gcloud beta artifacts print-settings apt
+
+Adapted (not in the official docs): in this help text, the `apt` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -418,6 +454,19 @@ NAME
 SYNOPSIS
     gcloud beta artifacts print-settings apt
         [--location=LOCATION --repository=REPOSITORY] [GCLOUD_WIDE_FLAG ...]
+
+EXAMPLES
+    To print a snippet for the repository set in the artifacts/repository
+    property in the default location:
+
+        $ gcloud beta artifacts print-settings apt \
+            --project=PROJECT_ID
+
+    To print a snippet for repository my-repository in the default location:
+
+        $ gcloud beta artifacts print-settings apt \
+            --repository="my-repository" \
+            --project=PROJECT_ID
 ```
 
 ### gcloud beta artifacts print-settings gradle
@@ -471,6 +520,8 @@ SYNOPSIS
 
 ### gcloud beta artifacts print-settings yum
 
+Adapted (not in the official docs): in this help text, the `yum` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud beta artifacts print-settings yum - print settings to add to the
@@ -479,6 +530,19 @@ NAME
 SYNOPSIS
     gcloud beta artifacts print-settings yum
         [--location=LOCATION --repository=REPOSITORY] [GCLOUD_WIDE_FLAG ...]
+
+EXAMPLES
+    To print a snippet for the repository set in the artifacts/repository
+    property in the default location:
+
+        $ gcloud beta artifacts print-settings yum \
+            --project=PROJECT_ID
+
+    To print a snippet for repository my-repository in the default location:
+
+        $ gcloud beta artifacts print-settings yum \
+            --repository="my-repository" \
+            --project=PROJECT_ID
 ```
 
 ### gcloud alpha artifacts print-settings apt
@@ -554,12 +618,37 @@ SYNOPSIS
         [--location=LOCATION --repository=REPOSITORY] [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud artifacts print-settings gradle` | `--json-key=JSON_KEY` | FLAGS | Path to service account JSON key. |
+| `gcloud artifacts print-settings gradle` | `--location=LOCATION` | FLAGS | Location of the repository. |
+| `gcloud artifacts print-settings gradle` | `--repository=REPOSITORY` | FLAGS | ID of the repository or fully qualified identifier for the repository. |
+| `gcloud artifacts print-settings mvn` | `--json-key=JSON_KEY` | FLAGS | Path to service account JSON key. |
+| `gcloud artifacts print-settings mvn` | `--location=LOCATION` | FLAGS | Location of the repository. |
+| `gcloud artifacts print-settings mvn` | `--repository=REPOSITORY` | FLAGS | ID of the repository or fully qualified identifier for the repository. |
+| `gcloud artifacts print-settings npm` | `--json-key=JSON_KEY` | FLAGS | Path to service account JSON key. |
+| `gcloud artifacts print-settings npm` | `--scope=SCOPE` | FLAGS | The scope to associate with the Artifact Registry registry. |
+| `gcloud artifacts print-settings npm` | `--location=LOCATION` | FLAGS | Location of the repository. |
+| `gcloud artifacts print-settings npm` | `--repository=REPOSITORY` | FLAGS | ID of the repository or fully qualified identifier for the repository. |
+| `gcloud artifacts print-settings python` | `--json-key=JSON_KEY` | FLAGS | Path to service account JSON key. |
+| `gcloud artifacts print-settings python` | `--location=LOCATION` | FLAGS | Location of the repository. |
+| `gcloud artifacts print-settings python` | `--repository=REPOSITORY` | FLAGS | ID of the repository or fully qualified identifier for the repository. |
+| `gcloud beta artifacts print-settings apt` | `--location=LOCATION` | FLAGS | Location of the repository. |
+| `gcloud beta artifacts print-settings apt` | `--repository=REPOSITORY` | FLAGS | ID of the repository or fully qualified identifier for the repository. |
+| `gcloud beta artifacts print-settings yum` | `--location=LOCATION` | FLAGS | Location of the repository. |
+| `gcloud beta artifacts print-settings yum` | `--repository=REPOSITORY` | FLAGS | ID of the repository or fully qualified identifier for the repository. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `apt` / `gradle` / `mvn` / `npm` / `python` / `yum` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`REPOSITORY_ID`), also in their descriptions.
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Corrected from the official docs (runnable form only; the help text above is verbatim): the example relies on the `artifacts/repository` and `artifacts/location` properties, which `gcloud help` describes as set already ("the repository set in the artifacts/repository property in the default location"); without them gcloud 593.0.0 fails ("Failed to find attribute [repository]" and "Failed to find attribute [location]"); the runnable form passes `--repository=my-repository --location=us`, using the repository name of the other examples on this page and the `us` location used elsewhere in the Artifact Registry help.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the example relies on the `artifacts/repository` and `artifacts/location` properties, which `gcloud help` describes as set already ("the repository set in the artifacts/repository property in the default location"); without them gcloud 593.0.0 fails ("Failed to find attribute [repository]" and "Failed to find attribute [location]"); the runnable form passes `--repository=my-repository --location=us`, using the repository name of the other examples on this page and the `us` location used elsewhere in the Artifact Registry help.
+- The EXAMPLES of alpha / beta commands that have no GA version (under the beta command when it exists, otherwise under the alpha command) are verbatim from `gcloud alpha|beta <command> --help` of Google Cloud CLI 593.0.0 (retrieved 2026-12-01), except the examples marked Adapted (see the Corrected lines above).
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14): the NAME and SYNOPSIS of every command and the full help text of GA commands; the EXAMPLES of alpha / beta commands that have no GA version come from their `--help` (see the EXAMPLES line). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/artifacts/print-settings (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
