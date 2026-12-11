@@ -534,12 +534,12 @@ DESCRIPTION
 
 EXAMPLES
     To list all connections in component my-component of application template
-    APPLICATION_TEMPLATE_ID, space SPACE_ID, project my-project and location
+    my-app-template, space my-space, project my-project and location
     us-central1, run:
 
         $ gcloud design-center spaces application-templates components \
             connections list --component=my-component \
-            --application-template=APPLICATION_TEMPLATE_ID --space=SPACE_ID \
+            --application-template=my-app-template --space=my-space \
             --project=my-project --location=us-central1
 
     Or run:

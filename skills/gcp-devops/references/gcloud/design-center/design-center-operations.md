@@ -333,7 +333,8 @@ Adapted (not in the official docs): runnable form of the example(s) above: the c
 
 ```bash
 gcloud design-center operations list \
-    --location=us-central1
+    --location=us-central1 \
+    --project=PROJECT_ID
 ```
 
 ### gcloud design-center operations wait
@@ -488,8 +489,7 @@ SYNOPSIS
 - Corrected from the official docs (examples that give only the command): the examples of `gcloud design-center operations cancel` (added: `OPERATION --location=LOCATION`); `gcloud design-center operations delete` (added: `OPERATION --location=LOCATION`); `gcloud design-center operations describe` (added: `OPERATION --location=LOCATION`); `gcloud design-center operations list` (added: `--location=LOCATION`) in `gcloud help` give only the command, without the arguments that the SYNOPSIS requires; the examples here add them as the SYNOPSIS placeholders, plus `--project=PROJECT_ID` so that the command does not act on the `core/project` property. Replace them with your values.
 - Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the example gives only the command, without the `--location` that the SYNOPSIS requires (gcloud 593.0.0: "argument --location: Must be specified"); the runnable form adds sample values.
-- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the example gives only the command, without the operation name and `--location` that the SYNOPSIS requires (gcloud 593.0.0: "argument (OPERATION : --location=LOCATION): Must be specified"); the runnable form adds sample values.
+- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the runnable forms use sample values (`OPERATION_ID`, `us-central1`) in place of the SYNOPSIS placeholders that the help-text examples above carry (`OPERATION`, `LOCATION`), and keep `--project=PROJECT_ID`.
 - Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them); the examples that gave only the command add the SYNOPSIS placeholders (see the Corrected line above).
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
