@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud sql instances patch
 
+Adapted (not in the official docs): in this help text, the example in the `--network` description names the project and the existing resources with placeholders (`PROJECT_ID`); the example in the `--psc-network-attachment-uri` description names the project and the existing resources with placeholders (`PROJECT_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud sql instances patch - updates the settings of a Cloud SQL instance
@@ -477,7 +479,7 @@ FLAGS
         specify using a network with a shared VPC, use the full URL of the
         network. For an example host project, 'testproject', and shared
         network, 'testsharednetwork', this would use the form:
-        --network=projects/testproject/global/networks/testsharednetwork
+        --network=projects/PROJECT_ID/global/networks/testsharednetwork
 
      --node-count=NODE_COUNT
         The number of nodes in the pool. This option is only available for read
@@ -823,7 +825,7 @@ FLAGS
           Full URI of the network attachment that is configured to support
           outbound connectivity from a Cloud SQL instance which uses Private
           Service Connect (PSC). For example, this would be of the
-          form:--psc-network-attachment-uri=projects/test-project/regions/us-central1/networkAttachments/my-na
+          form:--psc-network-attachment-uri=projects/PROJECT_ID/regions/us-central1/networkAttachments/my-na
 
      Entraid configuration for the SQL Server instance.
 
@@ -940,6 +942,14 @@ NOTES
         $ gcloud alpha sql instances patch
 
         $ gcloud beta sql instances patch
+```
+
+Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders, and `--project=PROJECT_ID`; it also passes `--active-directory-domain=ACTIVE_DIRECTORY_DOMAIN`, the first update flag in the SYNOPSIS that takes a single value, as the field to change; check the target first with the `describe` command of the same group where it exists (see Notes).
+
+```bash
+gcloud sql instances patch INSTANCE_ID \
+    --active-directory-domain=ACTIVE_DIRECTORY_DOMAIN \
+    --project=PROJECT_ID
 ```
 
 ### gcloud beta sql instances patch
@@ -1166,11 +1176,145 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud sql instances patch` | `INSTANCE` | POSITIONAL ARGUMENTS | Cloud SQL instance ID. |
+| `gcloud sql instances patch` | `--activation-policy=ACTIVATION_POLICY` | FLAGS | Activation policy for this instance. |
+| `gcloud sql instances patch` | `--active-directory-dns-servers=[DNS_SERVER_IP_ADDRESS,...]` | FLAGS | A comma-separated list of the DNS servers to be used for Active Directory. |
+| `gcloud sql instances patch` | `--active-directory-domain=ACTIVE_DIRECTORY_DOMAIN` | FLAGS | Managed Service for Microsoft Active Directory domain this instance is joined to. |
+| `gcloud sql instances patch` | `--active-directory-mode=ACTIVE_DIRECTORY_MODE` | FLAGS | Defines the Active Directory mode. |
+| `gcloud sql instances patch` | `--active-directory-organizational-unit=ACTIVE_DIRECTORY_ORGANIZATIONAL_UNIT` | FLAGS | Defines the organizational unit to be used for Active Directory. |
+| `gcloud sql instances patch` | `--active-directory-secret-manager-key=ACTIVE_DIRECTORY_SECRET_MANAGER_KEY` | FLAGS | The secret manager key storing administrator credentials. |
+| `gcloud sql instances patch` | `--[no-]assign-ip` | FLAGS | Assign a public IP address to the instance. |
+| `gcloud sql instances patch` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud sql instances patch` | `--audit-bucket-path=AUDIT_BUCKET_PATH` | FLAGS | The location, as a Cloud Storage bucket, to which audit files are uploaded. |
+| `gcloud sql instances patch` | `--audit-retention-interval=AUDIT_RETENTION_INTERVAL` | FLAGS | The number of days for audit log retention on disk, for example, 3dfor 3 days. |
+| `gcloud sql instances patch` | `--audit-upload-interval=AUDIT_UPLOAD_INTERVAL` | FLAGS | How often to upload audit logs (audit files), for example, 30mfor 30 minutes. |
+| `gcloud sql instances patch` | `--availability-type=AVAILABILITY_TYPE` | FLAGS | Specifies level of availability. |
+| `gcloud sql instances patch` | `--clear-active-directory` | FLAGS | Clears the Active Directory configuration. |
+| `gcloud sql instances patch` | `--clear-active-directory-dns-servers` | FLAGS | Removes the list of DNS Servers from the Active Directory Config. |
+| `gcloud sql instances patch` | `--clear-entra-id-config` | FLAGS | Clears the Entra ID config for the SQL Server instance. |
+| `gcloud sql instances patch` | `--clear-failover-dr-replica-name` | FLAGS | Clear the DR replica setting for the primary instance. |
+| `gcloud sql instances patch` | `--clear-password-policy` | FLAGS | Clear the existing password policy. |
+| `gcloud sql instances patch` | `--connector-enforcement=CONNECTOR_ENFORCEMENT` | FLAGS | Cloud SQL Connector enforcement mode. |
+| `gcloud sql instances patch` | `--cpu=CPU` | FLAGS | Whole number value indicating how many cores are desired in the machine. |
+| `gcloud sql instances patch` | `--data-api-access=DATA_API_ACCESS` | FLAGS | Controls connectivity to the instance using ExecuteSql API. |
+| `gcloud sql instances patch` | `--database-version=DATABASE_VERSION` | FLAGS | The database engine type and versions. |
+| `gcloud sql instances patch` | `--[no-]deletion-protection` | FLAGS | Enable deletion protection on a Cloud SQL instance. |
+| `gcloud sql instances patch` | `--deny-maintenance-period-end-date=DENY_MAINTENANCE_PERIOD_END_DATE` | FLAGS | Date when the deny maintenance period ends, that is 2021-01-10. |
+| `gcloud sql instances patch` | `--deny-maintenance-period-start-date=DENY_MAINTENANCE_PERIOD_START_DATE` | FLAGS | Date when the deny maintenance period begins, that is 2020-11-01. |
+| `gcloud sql instances patch` | `--deny-maintenance-period-time=DENY_MAINTENANCE_PERIOD_TIME` | FLAGS | Time when the deny maintenance period starts or ends, that is 05:00:00. |
+| `gcloud sql instances patch` | `--diff` | FLAGS | Show what changed as a result of the update. |
+| `gcloud sql instances patch` | `--edition=EDITION` | FLAGS | Specifies the edition of Cloud SQL instance. |
+| `gcloud sql instances patch` | `--enable-auto-upgrade-minor-version` | FLAGS | Enables auto-upgrade for MySQL 8.0 minor versions. |
+| `gcloud sql instances patch` | `--[no-]enable-bin-log` | FLAGS | Allows for data recovery from a specific point in time, down to a fraction of a second. |
+| `gcloud sql instances patch` | `--[no-]enable-connection-pooling` | FLAGS | Enable connection pooling for the instance. |
+| `gcloud sql instances patch` | `--[no-]enable-data-cache` | FLAGS | Enable use of data cache for accelerated read performance. |
+| `gcloud sql instances patch` | `--[no-]enable-database-replication` | FLAGS | Enable database replication. |
+| `gcloud sql instances patch` | `--[no-]enable-dataplex-integration` | FLAGS | Enable Dataplex integration for Google Cloud SQL. |
+| `gcloud sql instances patch` | `--[no-]enable-google-ml-integration` | FLAGS | Enable Vertex AI integration for Google Cloud SQL. |
+| `gcloud sql instances patch` | `--[no-]enable-google-private-path` | FLAGS | Enable a private path for Google Cloud services. |
+| `gcloud sql instances patch` | `--enable-password-policy` | FLAGS | Enable the password policy, which enforces user password management with the policies configured for the instance. |
+| `gcloud sql instances patch` | `--[no-]enable-point-in-time-recovery` | FLAGS | Allows for data recovery from a specific point in time, down to a fraction of a second, using write-ahead logs. |
+| `gcloud sql instances patch` | `--[no-]enable-private-service-connect` | FLAGS | Enable connecting to the Cloud SQL instance with Private Service Connect. |
+| `gcloud sql instances patch` | `--[no-]enable-psc-auto-connection-policy` | FLAGS | If set, service connection policy will be created by Cloud SQL when missing for PSC enabled instance. |
+| `gcloud sql instances patch` | `--[no-]enable-psc-auto-dns` | FLAGS | Enable per instance DNS records for PSC auto-connections. |
+| `gcloud sql instances patch` | `--[no-]enable-psc-write-endpoint-dns` | FLAGS | Enable the global DNS record pointing to the primary, for Enterprise Plus edition only. |
+| `gcloud sql instances patch` | `--enforce-new-sql-network-architecture` | FLAGS | Force the instance to use the new network architecture. |
+| `gcloud sql instances patch` | `--failover-dr-replica-name=FAILOVER_DR_REPLICA_NAME` | FLAGS | Set a Disaster Recovery (DR) replica with the specified name for the primary instance. |
+| `gcloud sql instances patch` | `--[no-]final-backup` | FLAGS | Enables the final backup to be taken at the time of instance deletion. |
+| `gcloud sql instances patch` | `--final-backup-retention-days=FINAL_BACKUP_RETENTION_DAYS` | FLAGS | Specifies number of days to retain final backup. |
+| `gcloud sql instances patch` | `--follow-gae-app=FOLLOW_GAE_APP` | FLAGS | First Generation instances only. |
+| `gcloud sql instances patch` | `--[no-]include-replicas-for-major-version-upgrade` | FLAGS | Enable the major version upgrade of replicas when the in-place major version upgrade of a primary instance is initated with --database-version. |
+| `gcloud sql instances patch` | `--[no-]insights-config-enhanced-query-insights-enabled` | FLAGS | Enable enhanced query insights for Enterprise Plus edition to provide more detailed query analytics. |
+| `gcloud sql instances patch` | `--[no-]insights-config-query-insights-enabled` | FLAGS | Enable query insights feature to provide query and query plan analytics. |
+| `gcloud sql instances patch` | `--insights-config-query-plans-per-minute=INSIGHTS_CONFIG_QUERY_PLANS_PER_MINUTE` | FLAGS | Number of query plans to sample every minute. |
+| `gcloud sql instances patch` | `--insights-config-query-string-length=INSIGHTS_CONFIG_QUERY_STRING_LENGTH` | FLAGS | Sets the default query length limit. |
+| `gcloud sql instances patch` | `--[no-]insights-config-record-application-tags` | FLAGS | Allow application tags to be recorded by the query insights feature. |
+| `gcloud sql instances patch` | `--[no-]insights-config-record-client-address` | FLAGS | Allow the client address to be recorded by the query insights feature. |
+| `gcloud sql instances patch` | `--instance-type=INSTANCE_TYPE` | FLAGS | The type of the instance. |
+| `gcloud sql instances patch` | `--maintenance-release-channel=MAINTENANCE_RELEASE_CHANNEL` | FLAGS | Which channel's updates to apply during the maintenance window. |
+| `gcloud sql instances patch` | `--maintenance-version=MAINTENANCE_VERSION` | FLAGS | The desired maintenance version of the instance. |
+| `gcloud sql instances patch` | `--maintenance-window-any` | FLAGS | Removes the user-specified maintenance window. |
+| `gcloud sql instances patch` | `--maintenance-window-day=MAINTENANCE_WINDOW_DAY` | FLAGS | Day of week for maintenance window, in UTC time zone. |
+| `gcloud sql instances patch` | `--maintenance-window-hour=MAINTENANCE_WINDOW_HOUR` | FLAGS | Hour of day for maintenance window, in UTC time zone. |
+| `gcloud sql instances patch` | `--memory=MEMORY` | FLAGS | Whole number value indicating how much memory is desired in the machine. |
+| `gcloud sql instances patch` | `--network=NETWORK` | FLAGS | Network in the current project that the instance will be part of. |
+| `gcloud sql instances patch` | `--node-count=NODE_COUNT` | FLAGS | The number of nodes in the pool. |
+| `gcloud sql instances patch` | `--password-policy-complexity=PASSWORD_POLICY_COMPLEXITY` | FLAGS | The complexity of the password. |
+| `gcloud sql instances patch` | `--[no-]password-policy-disallow-username-substring` | FLAGS | Disallow username as a part of the password. |
+| `gcloud sql instances patch` | `--password-policy-min-length=PASSWORD_POLICY_MIN_LENGTH` | FLAGS | Minimum number of characters allowed in the password. |
+| `gcloud sql instances patch` | `--password-policy-password-change-interval=PASSWORD_POLICY_PASSWORD_CHANGE_INTERVAL` | FLAGS | Minimum interval after which the password can be changed, for example, 2m for 2 minutes. |
+| `gcloud sql instances patch` | `--password-policy-reuse-interval=PASSWORD_POLICY_REUSE_INTERVAL` | FLAGS | Number of previous passwords that cannot be reused. |
+| `gcloud sql instances patch` | `--performance-capture-config=KEY=VALUE,[KEY=VALUE,...]` | FLAGS | A comma-separated list of performance capture settings to add to the MySQL instance. |
+| `gcloud sql instances patch` | `--pricing-plan=PRICING_PLAN, -p PRICING_PLAN` | FLAGS | First Generation instances only. |
+| `gcloud sql instances patch` | `--reconcile-psa-networking` | FLAGS | Reconciles the instance's PSA networking configuration. |
+| `gcloud sql instances patch` | `--[no-]recreate-replicas-on-primary-crash` | FLAGS | Allow/Disallow replica recreation when a primary MySQL instance operating in reduced durability mode crashes. |
+| `gcloud sql instances patch` | `--remove-deny-maintenance-period` | FLAGS | Removes the user-specified deny maintenance period. |
+| `gcloud sql instances patch` | `--replication=REPLICATION` | FLAGS | Type of replication this instance uses. |
+| `gcloud sql instances patch` | `--[no-]require-ssl` | FLAGS | mysqld should default to 'REQUIRE X509' for users connecting over IP. |
+| `gcloud sql instances patch` | `--[no-]retain-backups-on-delete` | FLAGS | Retain automated/ondemand backups of the instance after the instance is deleted. |
+| `gcloud sql instances patch` | `--server-ca-mode=SERVER_CA_MODE` | FLAGS | Set the server CA mode of the instance. |
+| `gcloud sql instances patch` | `--server-ca-pool=SERVER_CA_POOL` | FLAGS | Set the server CA pool of the instance. |
+| `gcloud sql instances patch` | `--server-certificate-rotation-mode=SERVER_CERTIFICATE_ROTATION_MODE` | FLAGS | Set the server certificate rotation mode of the instance. |
+| `gcloud sql instances patch` | `--simulate-maintenance-event` | FLAGS | Simulate a maintenance event without changing the version. |
+| `gcloud sql instances patch` | `--skip-precheck` | FLAGS | Skip the automated compatibility check step during an in-place major version upgrade of a Cloud SQL for MySQL instance initiated with --database-version. |
+| `gcloud sql instances patch` | `--ssl-mode=SSL_MODE` | FLAGS | Set the SSL mode of the instance. |
+| `gcloud sql instances patch` | `--[no-]storage-auto-increase` | FLAGS | Storage size can be increased, but it cannot be decreased; storage increases are permanent for the life of the instance. |
+| `gcloud sql instances patch` | `--storage-auto-increase-limit=STORAGE_AUTO_INCREASE_LIMIT` | FLAGS | Allows you to set a maximum storage capacity, in GB. |
+| `gcloud sql instances patch` | `--storage-provisioned-iops=STORAGE_PROVISIONED_IOPS` | FLAGS | Indicates how many IOPS to provision for the data disk. |
+| `gcloud sql instances patch` | `--storage-provisioned-throughput=STORAGE_PROVISIONED_THROUGHPUT` | FLAGS | Indicates how much throughput to provision for the data disk. |
+| `gcloud sql instances patch` | `--storage-size=STORAGE_SIZE` | FLAGS | Amount of storage allocated to the instance. |
+| `gcloud sql instances patch` | `--storage-type=STORAGE_TYPE` | FLAGS | The storage type for the instance, determined by the selected machine type. |
+| `gcloud sql instances patch` | `--switch-transaction-logs-to-cloud-storage` | FLAGS | Switches the location of the transaction logs used for PITR from disk to Cloud Storage. |
+| `gcloud sql instances patch` | `--threads-per-core=THREADS_PER_CORE` | FLAGS | The number of threads per core. |
+| `gcloud sql instances patch` | `--tier=TIER, -t TIER` | FLAGS | Specifies the machine type for the instance. |
+| `gcloud sql instances patch` | `--time-zone=TIME_ZONE` | FLAGS | Set a non-default time zone. |
+| `gcloud sql instances patch` | `--upgrade-sql-network-architecture` | FLAGS | Upgrade from old network architecture to new network architecture. |
+| `gcloud sql instances patch` | `--allowed-psc-projects=PROJECT,[PROJECT,...]` | FLAGS | A comma-separated list of projects. |
+| `gcloud sql instances patch` | `--clear-allowed-psc-projects` | FLAGS | This will clear the project allowlist of Private Service Connect, disallowing all projects from creating new Private Service Connect bindings to the instance. |
+| `gcloud sql instances patch` | `--authorized-gae-apps=APP,[APP,...]` | FLAGS | First Generation instances only. |
+| `gcloud sql instances patch` | `--clear-gae-apps` | FLAGS | Specified to clear the list of App Engine apps that can access this instance. |
+| `gcloud sql instances patch` | `--authorized-networks=NETWORK,[NETWORK,...]` | FLAGS | The list of external networks that are allowed to connect to the instance. |
+| `gcloud sql instances patch` | `--clear-authorized-networks` | FLAGS | Clear the list of external networks that are allowed to connect to the instance. |
+| `gcloud sql instances patch` | `--clear-connection-pool-flags` | FLAGS | This will clear the connection pool flags set on the instance. |
+| `gcloud sql instances patch` | `--connection-pool-flags=FLAG=VALUE,[FLAG=VALUE,...]` | FLAGS | Comma-separated list of connection pool flags to set on the instance connection pool. |
+| `gcloud sql instances patch` | `--clear-custom-subject-alternative-names` | FLAGS | This clears the customer specified DNS names. |
+| `gcloud sql instances patch` | `--custom-subject-alternative-names=DNS,[DNS,[DNS]]` | FLAGS | A comma-separated list of DNS names to add to the instance's SSL certificate. |
+| `gcloud sql instances patch` | `--clear-database-flags` | FLAGS | Clear the database flags set on the instance. |
+| `gcloud sql instances patch` | `--database-flags=FLAG=VALUE,[FLAG=VALUE,...]` | FLAGS | Comma-separated list of database flags to set on the instance. |
+| `gcloud sql instances patch` | `--clear-psc-auto-connections` | FLAGS | This removes all automatically created connections. |
+| `gcloud sql instances patch` | `--psc-auto-connections=[network=NETWORK],[project=PROJECT]` | FLAGS | A comma-separated list of networks or network-project pairs. |
+| `gcloud sql instances patch` | `--clear-psc-network-attachment-uri` | FLAGS | Disable outbound connectivity from a Cloud SQL instance which uses Private Service Connect (PSC). |
+| `gcloud sql instances patch` | `--psc-network-attachment-uri=PSC_NETWORK_ATTACHMENT_URI` | FLAGS | Full URI of the network attachment that is configured to support outbound connectivity from a Cloud SQL instance which uses Private Service Connect (PSC). |
+| `gcloud sql instances patch` | `--entra-id-application-id=ENTRA_ID_APPLICATION_ID` | FLAGS | Set the Entraid application ID. |
+| `gcloud sql instances patch` | `--entra-id-tenant-id=ENTRA_ID_TENANT_ID` | FLAGS | Set the Entraid tenant ID. |
+| `gcloud sql instances patch` | `--gce-zone=GCE_ZONE` | FLAGS | (DEPRECATED) Preferred Compute Engine zone (e.g. us-central1-a, us-central1-b, etc.). |
+| `gcloud sql instances patch` | `--secondary-zone=SECONDARY_ZONE` | FLAGS | Preferred secondary Compute Engine zone (e.g. us-central1-a, us-central1-b, etc.). |
+| `gcloud sql instances patch` | `--zone=ZONE` | FLAGS | Preferred Compute Engine zone (e.g. us-central1-a, us-central1-b, etc.). |
+| `gcloud sql instances patch` | `--[no-]auto-scale-disable-scale-in` | FLAGS | Disables automatic read pool scale-in. |
+| `gcloud sql instances patch` | `--[no-]auto-scale-enabled` | FLAGS | Enables read pool auto scaling. |
+| `gcloud sql instances patch` | `--auto-scale-in-cooldown-seconds=AUTO_SCALE_IN_COOLDOWN_SECONDS` | FLAGS | The cooldown period for automatic read pool scale-in. |
+| `gcloud sql instances patch` | `--auto-scale-max-node-count=AUTO_SCALE_MAX_NODE_COUNT` | FLAGS | Maximum number of read pool nodes to be maintained. |
+| `gcloud sql instances patch` | `--auto-scale-min-node-count=AUTO_SCALE_MIN_NODE_COUNT` | FLAGS | Minimum number of read pool nodes to be maintained. |
+| `gcloud sql instances patch` | `--auto-scale-out-cooldown-seconds=AUTO_SCALE_OUT_COOLDOWN_SECONDS` | FLAGS | The cooldown period for automatic read pool scale-out. |
+| `gcloud sql instances patch` | `--auto-scale-target-metrics=[METRIC=VALUE,...]` | FLAGS | Target metrics for read pool auto scaling. |
+| `gcloud sql instances patch` | `--no-backup` | FLAGS | Specified if daily backup should be disabled. |
+| `gcloud sql instances patch` | `--backup-location=BACKUP_LOCATION` | FLAGS | Choose where to store your backups. |
+| `gcloud sql instances patch` | `--backup-start-time=BACKUP_START_TIME` | FLAGS | Start time of daily backups, specified in the HH:MM format, in the UTC timezone. |
+| `gcloud sql instances patch` | `--retained-backups-count=RETAINED_BACKUPS_COUNT` | FLAGS | How many backups to keep. |
+| `gcloud sql instances patch` | `--retained-transaction-log-days=RETAINED_TRANSACTION_LOG_DAYS` | FLAGS | How many days of transaction logs to keep. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Adapted from the official docs: the help of `gcloud sql instances patch` has no EXAMPLES in any release track on this page; this page adds a minimal example after its help text, built from the SYNOPSIS: the required positional arguments and flags only, with placeholders (`*_ID` for resource arguments, the metavar for flags, and the first value for flags that take one of a list of values), and `--project=PROJECT_ID`; optional arguments are left out. Before running `gcloud sql instances patch`, which change resources or send a request, check the target with the `describe` command of the same group where it exists, with the same project, location and ID as the change. The minimal example of `gcloud sql instances patch` also passes `--active-directory-domain=ACTIVE_DIRECTORY_DOMAIN`, the first update flag in the SYNOPSIS that takes a single value, as the field to change; use the update flags on this page for other fields.
+- Corrected from the official docs: the value examples in the `--network` / `--psc-network-attachment-uri` flag descriptions name a fixed project (such as `fake-project`) and fixed numeric IDs in full resource names; this page writes the placeholders `PROJECT_ID` there (Adapted). Replace them with your values.
 - Deprecated (quoted from the 593.0.0 help; the migration target is the one the help names): `gcloud sql instances patch --gce-zone`: "Flag --gce-zone is deprecated and will be removed by release 255.0.0. Use --zone instead."; the removal release named in the help is older than 593.0.0, but it is still in the 593.0.0 help.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS. The minimal examples after the help text of commands without EXAMPLES are not from `gcloud help` (see the Adapted from line above).
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/sql/instances/patch (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

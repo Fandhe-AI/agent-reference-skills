@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud sql import bak
 
+Adapted (not in the official docs): in this help text, the `bak` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`INSTANCE_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud sql import bak - import data into a Cloud SQL instance from a BAK
@@ -33,19 +35,21 @@ DESCRIPTION
 
 EXAMPLES
     To import data from the BAK file my-bucket/my-export.bak into the database
-    my-database in the Cloud SQL instance my-instance, run:
+    my-database in the Cloud SQL instance INSTANCE_ID, run:
 
-        $ gcloud sql import bak my-instance gs://my-bucket/my-export.bak \
-            --database=my-database
+        $ gcloud sql import bak INSTANCE_ID gs://my-bucket/my-export.bak \
+            --database=my-database \
+            --project=PROJECT_ID
 
     To import data from the encrypted BAK file my-bucket/my-export.bak into the
-    database my-database in the Cloud SQL instance my-instance, with the
+    database my-database in the Cloud SQL instance INSTANCE_ID, with the
     certificate gs://my-bucket/my-cert.crt, private key
     gs://my-bucket/my-key.key and prompting for the private key password, run:
 
-        $ gcloud sql import bak my-instance gs://my-bucket/my-export.bak \
+        $ gcloud sql import bak INSTANCE_ID gs://my-bucket/my-export.bak \
             --database=my-database --cert-path=gs://my-bucket/my-cert.crt \
-            --pvk-path=gs://my-bucket/my-key.key --prompt-for-pvk-password
+            --pvk-path=gs://my-bucket/my-key.key --prompt-for-pvk-password \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      INSTANCE
@@ -230,6 +234,8 @@ NOTES
 
 ### gcloud sql import sql
 
+Adapted (not in the official docs): in this help text, the `sql` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud sql import sql - imports data into a Cloud SQL instance from a SQL
@@ -257,7 +263,8 @@ EXAMPLES
     specified Cloud SQL instance test-instance-1, run:
 
         $ gcloud sql import sql test-instance-1 \
-            gs://test-bucket/test-file.sql.gz --database=testdb
+            gs://test-bucket/test-file.sql.gz --database=testdb \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      INSTANCE
@@ -321,6 +328,8 @@ NOTES
 
 ### gcloud sql import tde
 
+Adapted (not in the official docs): in this help text, the `tde` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`INSTANCE_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud sql import tde - import TDE certificate into a Cloud SQL for SQL
@@ -342,21 +351,23 @@ DESCRIPTION
 EXAMPLES
     To import a TDE certificate with the name foo and certificate path
     my-bucket/my-cert.cert and private key path my-bucket/my-key.pvk and pvk
-    password my-pvk-password into the Cloud SQL instance my-instance, run:
+    password my-pvk-password into the Cloud SQL instance INSTANCE_ID, run:
 
-        $ gcloud sql import tde my-instance --certificate=foo \
+        $ gcloud sql import tde INSTANCE_ID --certificate=foo \
             --cert-path=gs://my-bucket/my-cert.cert \
             --pvk-path=gs://my-bucket/my-key.pvk \
-            --pvk-password=my-pvk-password
+            --pvk-password=my-pvk-password \
+            --project=PROJECT_ID
 
     To import a TDE certificate with the name foo and certificate path
     my-bucket/my-cert.cert and private key path my-bucket/my-key.pvk into the
-    Cloud SQL instance my-instance and prompting for the private key password,
+    Cloud SQL instance INSTANCE_ID and prompting for the private key password,
     run:
 
-        $ gcloud sql import tde my-instance --certificate=foo \
+        $ gcloud sql import tde INSTANCE_ID --certificate=foo \
             --cert-path=gs://my-bucket/my-cert.cert \
-            --pvk-path=gs://my-bucket/my-key.pvk --prompt-for-pvk-password
+            --pvk-path=gs://my-bucket/my-key.pvk --prompt-for-pvk-password \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      INSTANCE
@@ -534,10 +545,59 @@ SYNOPSIS
           | --pvk-password=PVK_PASSWORD)) [--async] [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud sql import bak` | `INSTANCE` | POSITIONAL ARGUMENTS | Cloud SQL instance ID. |
+| `gcloud sql import bak` | `[URI]` | POSITIONAL ARGUMENTS | Path to the BAK file file in Google Cloud Storage from which the import is made. |
+| `gcloud sql import bak` | `--database=DATABASE, -d DATABASE` | REQUIRED FLAGS | A new database into which the import is made. |
+| `gcloud sql import bak` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud sql import bak` | `--bak-type=BAK_TYPE` | OPTIONAL FLAGS | Type of bak file that will be imported. Default: "FULL". |
+| `gcloud sql import bak` | `--keep-encrypted` | OPTIONAL FLAGS | Whether or not to decrypt the imported encrypted BAK file. |
+| `gcloud sql import bak` | `--no-recovery` | OPTIONAL FLAGS | Whether or not the SQL Server import is executed with NORECOVERY keyword. |
+| `gcloud sql import bak` | `--recovery-only` | OPTIONAL FLAGS | Whether or not the SQL Server import skip download and bring database online. |
+| `gcloud sql import bak` | `--stop-at=STOP_AT` | OPTIONAL FLAGS | Equivalent to SQL Server STOPAT keyword. |
+| `gcloud sql import bak` | `--stop-at-mark=STOP_AT_MARK` | OPTIONAL FLAGS | Equivalent to SQL Server STOPATMARK keyword. |
+| `gcloud sql import bak` | `--[no-]striped` | OPTIONAL FLAGS | Whether SQL Server import should be striped. |
+| `gcloud sql import bak` | `--cert-path=CERT_PATH` | OPTIONAL FLAGS | Path to the encryption certificate file in Google Cloud Storage associated with the BAK file. |
+| `gcloud sql import bak` | `--pvk-path=PVK_PATH` | OPTIONAL FLAGS | Path to the encryption private key file in Google Cloud Storage associated with the BAK file. |
+| `gcloud sql import bak` | `--prompt-for-pvk-password` | OPTIONAL FLAGS | Prompt for the private key password associated with the BAK file with character echo disabled. |
+| `gcloud sql import bak` | `--pvk-password=PVK_PASSWORD` | OPTIONAL FLAGS | The private key password associated with the BAK file. |
+| `gcloud sql import csv` | `INSTANCE` | POSITIONAL ARGUMENTS | Cloud SQL instance ID. |
+| `gcloud sql import csv` | `URI` | POSITIONAL ARGUMENTS | Path to the CSV file in Google Cloud Storage from which the import is made. |
+| `gcloud sql import csv` | `--database=DATABASE, -d DATABASE` | REQUIRED FLAGS | The database (for example, guestbook) to which the import is made. |
+| `gcloud sql import csv` | `--table=TABLE` | REQUIRED FLAGS | The database table to import csv file into. |
+| `gcloud sql import csv` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud sql import csv` | `--columns=COLUMNS,[COLUMNS,...]` | OPTIONAL FLAGS | The columns to import from csv file. |
+| `gcloud sql import csv` | `--escape=ESCAPE` | OPTIONAL FLAGS | Specifies the character that should appear before a data character that needs to be escaped. |
+| `gcloud sql import csv` | `--fields-terminated-by=FIELDS_TERMINATED_BY` | OPTIONAL FLAGS | Specifies the character that splits column values. |
+| `gcloud sql import csv` | `--lines-terminated-by=LINES_TERMINATED_BY` | OPTIONAL FLAGS | Specifies the character that split line records. |
+| `gcloud sql import csv` | `--quote=QUOTE` | OPTIONAL FLAGS | Specifies the character that encloses values from columns that have string data type. |
+| `gcloud sql import csv` | `--user=USER` | OPTIONAL FLAGS | PostgreSQL user for this import operation. |
+| `gcloud sql import sql` | `INSTANCE` | POSITIONAL ARGUMENTS | Cloud SQL instance ID. |
+| `gcloud sql import sql` | `URI` | POSITIONAL ARGUMENTS | Path to the MySQL dump file in Google Cloud Storage from which the import is made. |
+| `gcloud sql import sql` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud sql import sql` | `--clean` | FLAGS | Option to clean (DROP) database objects before recreating them. corresponds to the clean flag for pg\_restore. |
+| `gcloud sql import sql` | `--database=DATABASE, -d DATABASE` | FLAGS | Database to which the import is made. |
+| `gcloud sql import sql` | `--if-exists` | FLAGS | Include an SQL statement (IF EXISTS) with each DROP statement produced by --clean; corresponds to the if-exists flag for pg\_restore. |
+| `gcloud sql import sql` | `--parallel` | FLAGS | Perform a parallel import. |
+| `gcloud sql import sql` | `--threads=THREADS` | FLAGS | Specifies the number of threads to use for the parallel import. |
+| `gcloud sql import sql` | `--user=USER` | FLAGS | PostgreSQL user for this import operation. |
+| `gcloud sql import tde` | `INSTANCE` | POSITIONAL ARGUMENTS | Cloud SQL instance ID. |
+| `gcloud sql import tde` | `--cert-path=CERT_PATH` | REQUIRED FLAGS | Path to the encryption certificate file in Google Cloud Storage. |
+| `gcloud sql import tde` | `--certificate=CERTIFICATE` | REQUIRED FLAGS | Name of the encryption certificate. |
+| `gcloud sql import tde` | `--pvk-path=PVK_PATH` | REQUIRED FLAGS | Path to the encryption private key file in Google Cloud Storage. |
+| `gcloud sql import tde` | `--prompt-for-pvk-password` | REQUIRED FLAGS | Prompt for the private key password associated with the certificate file with character echo disabled. |
+| `gcloud sql import tde` | `--pvk-password=PVK_PASSWORD` | REQUIRED FLAGS | The private key password associated with the certificate file. |
+| `gcloud sql import tde` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+
 ## Notes
 
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `bak` / `sql` / `tde` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`INSTANCE_ID`), also in their descriptions.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/sql/import (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
