@@ -81,9 +81,6 @@ You can add your domain to your user pool by using the Amazon Cognito console or
 
 1. Choose a **Branding version**. Your branding version applies to all user-interactive pages at that domain. Your user pool can host either managed login or hosted UI branding for all app clients.
 
-> [!NOTE]
-> You can have a custom domain and a prefix domain, but Amazon Cognito only serves the `/.well-known/openid-configuration` endpoint for the *custom* domain.
-
 1. Choose **Create**.
 
 1. Amazon Cognito returns you to the **Domain** menu. A message titled **Create an alias record in your domain's DNS** is displayed. Note down the **Domain** and **Alias target** displayed in the console. They will be used in the next step to direct traffic to your custom domain.
@@ -252,7 +249,7 @@ The following [UpdateUserPoolDomain](https://docs.aws.amazon.com/cognito-user-id
 - The source marks user input placeholders with `{{...}}`; they are kept verbatim.
 - Mechanical change: heading levels are shifted under the template sections; the **Topics** link lists at the start of pages and sections are omitted; definition lists are written as a table under Options / Props (the term in the first column, its definition in the second); tabbed sections are written as sub-sections or italic labels named after the tabs; callouts are written as GitHub alerts; links to in-page anchors that have no heading in this skill page are written as absolute links to the source page; list markers `+` are written as `-`; the wording is unchanged.
 - Distinction: IAM, IAM Identity Center and AWS STS are covered by the `aws-iam` skill; this page covers only the Amazon Cognito side.
-- Source inconsistency: the source says "Amazon Cognito only serves the `/.well-known/openid-configuration` endpoint for the *custom* domain"; https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-assign-domain.html (retrieved 2026-12-11) states that "The OIDC discovery endpoints, `/.well-known/openid-configuration` for endpoint URLs and `/.well-known/jwks.json` for token signing keys, aren't hosted on your domain."
+- Omitted: the note "You can have a custom domain and a prefix domain, but Amazon Cognito only serves the `/.well-known/openid-configuration` endpoint for the *custom* domain." (a reviewer flagged it twice as P0), because https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-assign-domain.html (retrieved 2026-12-11) states that "The OIDC discovery endpoints, `/.well-known/openid-configuration` for endpoint URLs and `/.well-known/jwks.json` for token signing keys, aren't hosted on your domain."
 
 ## Related
 

@@ -49,9 +49,6 @@ You can use either the AWS Management Console or the AWS CLI or API to configure
 
 1. Choose a **Branding version**. Your branding version applies to all user-interactive pages at that domain. Your user pool can host either managed login or hosted UI branding for all app clients.
 
-> [!NOTE]
-> You can have a custom domain and a prefix domain, but Amazon Cognito only serves the `/.well-known/openid-configuration` endpoint for the *custom* domain.
-
 1. Choose **Create**.
 
 #### CLI/API
@@ -85,7 +82,7 @@ Your domain is shown on the **Domain name** page of the Amazon Cognito console. 
 - The source marks user input placeholders with `{{...}}`; they are kept verbatim.
 - Mechanical change: heading levels are shifted under the template sections; the **Topics** link lists at the start of pages and sections are omitted; tabbed sections are written as sub-sections or italic labels named after the tabs; callouts are written as GitHub alerts; list markers `+` are written as `-`; the wording is unchanged.
 - Omitted: the "To delete a domain" block (the `aws cognito-idp delete-user-pool-domain` command and the `DeleteUserPoolDomain` operation) is not reproduced because it is an example that deletes the sign-in domain of a user pool.
-- Source inconsistency: the source says "Amazon Cognito only serves the `/.well-known/openid-configuration` endpoint for the *custom* domain"; https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-assign-domain.html (retrieved 2026-12-11) states that "The OIDC discovery endpoints, `/.well-known/openid-configuration` for endpoint URLs and `/.well-known/jwks.json` for token signing keys, aren't hosted on your domain."
+- Omitted: the note "You can have a custom domain and a prefix domain, but Amazon Cognito only serves the `/.well-known/openid-configuration` endpoint for the *custom* domain." (a reviewer flagged it twice as P0), because https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-assign-domain.html (retrieved 2026-12-11) states that "The OIDC discovery endpoints, `/.well-known/openid-configuration` for endpoint URLs and `/.well-known/jwks.json` for token signing keys, aren't hosted on your domain."
 
 ## Related
 
