@@ -332,6 +332,13 @@ NOTES
         $ gcloud beta compute backend-buckets create
 ```
 
+Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders; check the target first with the `describe` command of the same group where it exists (see Notes).
+
+```bash
+gcloud compute backend-buckets create BACKEND_BUCKET_NAME_ID \
+    --gcs-bucket-name=GCS_BUCKET_NAME
+```
+
 ### gcloud beta compute backend-buckets create
 
 ```text
@@ -382,10 +389,39 @@ SYNOPSIS
         [--global | --region=REGION] [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud compute backend-buckets create` | `BACKEND_BUCKET_NAME` | POSITIONAL ARGUMENTS | Name of the backend bucket to create. |
+| `gcloud compute backend-buckets create` | `--gcs-bucket-name=GCS_BUCKET_NAME` | REQUIRED FLAGS | The name of the Google Cloud Storage bucket to serve from. |
+| `gcloud compute backend-buckets create` | `--bypass-cache-on-request-headers=BYPASS_CACHE_ON_REQUEST_HEADERS` | OPTIONAL FLAGS | Bypass the cache when the specified request headers are matched - e.g. Pragma or Authorization headers. |
+| `gcloud compute backend-buckets create` | `--cache-key-include-http-header=[HEADER_FIELD_NAME,...]` | OPTIONAL FLAGS | Specifies a comma-separated list of HTTP headers, by field name, to include in cache keys. |
+| `gcloud compute backend-buckets create` | `--cache-key-query-string-whitelist=[QUERY_STRING,...]` | OPTIONAL FLAGS | Specifies a comma-separated list of query string parameters to include in cache keys. |
+| `gcloud compute backend-buckets create` | `--cache-mode=CACHE_MODE` | OPTIONAL FLAGS | Specifies the cache setting for all responses from this backend. |
+| `gcloud compute backend-buckets create` | `--client-ttl=CLIENT_TTL` | OPTIONAL FLAGS | Specifies a separate client (for example, browser client) TTL, separate from the TTL for Cloud CDN's edge caches. |
+| `gcloud compute backend-buckets create` | `--compression-mode=COMPRESSION_MODE` | OPTIONAL FLAGS | Compress text responses using Brotli or gzip compression, based on the client's Accept-Encoding header. |
+| `gcloud compute backend-buckets create` | `--custom-response-header=CUSTOM_RESPONSE_HEADER` | OPTIONAL FLAGS | Custom headers that the external Application Load Balancer adds to proxied responses. |
+| `gcloud compute backend-buckets create` | `--default-ttl=DEFAULT_TTL` | OPTIONAL FLAGS | Specifies the default TTL for cached content served by this origin for responses that do not have an existing valid TTL (max-age or s-maxage). |
+| `gcloud compute backend-buckets create` | `--description=DESCRIPTION` | OPTIONAL FLAGS | An optional, textual description for the backend bucket. |
+| `gcloud compute backend-buckets create` | `--[no-]enable-cdn` | OPTIONAL FLAGS | Enable Cloud CDN for the backend bucket. |
+| `gcloud compute backend-buckets create` | `--load-balancing-scheme=LOAD_BALANCING_SCHEME` | OPTIONAL FLAGS | The load balancing scheme of the backend bucket. |
+| `gcloud compute backend-buckets create` | `--max-ttl=MAX_TTL` | OPTIONAL FLAGS | Specifies the maximum allowed TTL for cached content served by this origin. |
+| `gcloud compute backend-buckets create` | `--[no-]negative-caching` | OPTIONAL FLAGS | Negative caching allows per-status code cache TTLs to be set, in order to apply fine-grained caching for common errors or redirects. |
+| `gcloud compute backend-buckets create` | `--negative-caching-policy=[[CODE=TTL],...]` | OPTIONAL FLAGS | Sets a cache TTL for the specified HTTP status code. |
+| `gcloud compute backend-buckets create` | `--[no-]request-coalescing` | OPTIONAL FLAGS | Enables request coalescing to the backend (recommended). |
+| `gcloud compute backend-buckets create` | `--resource-manager-tags=[KEY=VALUE,...]` | OPTIONAL FLAGS | Comma-separated list of Resource Manager tags to apply to the backend bucket. |
+| `gcloud compute backend-buckets create` | `--serve-while-stale=SERVE_WHILE_STALE` | OPTIONAL FLAGS | Serve existing content from the cache (if available) when revalidating content with the origin; this allows content to be served more quickly, and also allows content to continue to be served if the backend is down or reporting errors. |
+| `gcloud compute backend-buckets create` | `--signed-url-cache-max-age=SIGNED_URL_CACHE_MAX_AGE` | OPTIONAL FLAGS | The amount of time up to which the response to a signed URL request will be cached in the CDN. |
+| `gcloud compute backend-buckets create` | `--global` | OPTIONAL FLAGS | If set, the backend bucket is global. |
+| `gcloud compute backend-buckets create` | `--region=REGION` | OPTIONAL FLAGS | Region of the backend bucket to create. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Adapted from the official docs: the help of `gcloud compute backend-buckets create` has no EXAMPLES in any release track on this page; this page adds a minimal example after its help text, built from the SYNOPSIS: the required positional arguments and flags only, with placeholders (`*_ID` for resource arguments, the metavar for flags, and the first value for flags that take one of a list of values); optional arguments are left out. Before running `gcloud compute backend-buckets create`, which change resources or send a request, check the target with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
 - Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS. The minimal examples after the help text of commands without EXAMPLES are not from `gcloud help` (see the Adapted from line above).
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/backend-buckets/create (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

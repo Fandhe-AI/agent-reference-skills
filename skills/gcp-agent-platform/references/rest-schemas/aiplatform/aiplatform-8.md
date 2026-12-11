@@ -8,6 +8,46 @@ source: https://aiplatform.googleapis.com/$discovery/rest?version=v1
 
 Message types referenced by the methods listed under `references/rest/aiplatform/`.
 
+### `GoogleCloudAiplatformV1ListFeatureOnlineStoresResponse`
+
+- Response message for FeatureOnlineStoreAdminService.ListFeatureOnlineStores.
+- Version: v1
+
+### `GoogleCloudAiplatformV1ListFeatureViewSyncsResponse`
+
+- Response message for FeatureOnlineStoreAdminService.ListFeatureViewSyncs.
+- Version: v1
+
+### `GoogleCloudAiplatformV1ListFeatureViewsResponse`
+
+- Response message for FeatureOnlineStoreAdminService.ListFeatureViews.
+- Version: v1
+
+### `GoogleCloudAiplatformV1ListFeaturesResponse`
+
+- Response message for FeaturestoreService.ListFeatures. Response message for FeatureRegistryService.ListFeatures.
+- Version: v1
+
+### `GoogleCloudAiplatformV1ListFeaturestoresResponse`
+
+- Response message for FeaturestoreService.ListFeaturestores.
+- Version: v1
+
+### `GoogleCloudAiplatformV1ListFilesResponse`
+
+- Response message for ClaudeFileService.ListFiles.
+- Version: v1
+
+### `GoogleCloudAiplatformV1ListHyperparameterTuningJobsResponse`
+
+- Response message for JobService.ListHyperparameterTuningJobs
+- Version: v1
+
+### `GoogleCloudAiplatformV1ListIndexEndpointsResponse`
+
+- Response message for IndexEndpointService.ListIndexEndpoints.
+- Version: v1
+
 ### `GoogleCloudAiplatformV1ListIndexesResponse`
 
 - Response message for IndexService.ListIndexes.
@@ -97,6 +137,7 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 
 - Request message for VizierService.ListOptimalTrials.
 - Version: v1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudAiplatformV1ListOptimalTrialsResponse`
 
@@ -707,78 +748,99 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 - The output of a multi-trial Neural Architecture Search (NAS) jobs.
 - Version: v1
 
-### `GoogleCloudAiplatformV1NasJobSpec`
+### Shape of `GoogleCloudAiplatformV1ListFeatureOnlineStoresResponse`
 
-- Represents the spec of a NasJob.
-- Version: v1
-
-### `GoogleCloudAiplatformV1NasJobSpecMultiTrialAlgorithmSpec`
-
-- The spec of multi-trial Neural Architecture Search (NAS).
-- Version: v1
-
-### `GoogleCloudAiplatformV1NasJobSpecMultiTrialAlgorithmSpecMetricSpec`
-
-- Represents a metric to optimize.
-- Version: v1
-
-### `GoogleCloudAiplatformV1NasJobSpecMultiTrialAlgorithmSpecSearchTrialSpec`
-
-- Represent spec for search trials.
-- Version: v1
-
-### `GoogleCloudAiplatformV1NasJobSpecMultiTrialAlgorithmSpecTrainTrialSpec`
-
-- Represent spec for train trials.
-- Version: v1
-
-### `GoogleCloudAiplatformV1NasTrial`
-
-- Represents a uCAIP NasJob trial.
-- Version: v1
-
-### `GoogleCloudAiplatformV1NasTrialDetail`
-
-- Represents a NasTrial details along with its parameters. If there is a corresponding train NasTrial, the train NasTrial is also returned.
-- Version: v1
-
-### Shape of `GoogleCloudAiplatformV1ListIndexesResponse`
-
-Generated from the Discovery schema (not in the official docs); values show each field type:
+Generated from the Discovery schema (not in the official docs); values show each field type, and the JSON shows the shape only (not a request to send as is):
 
 ```json
 {
-  "indexes": "array<GoogleCloudAiplatformV1Index>",
+  "featureOnlineStores": "array<GoogleCloudAiplatformV1FeatureOnlineStore>",
   "nextPageToken": "string"
 }
 ```
 
-### Example `GoogleCloudAiplatformV1ListIndexesResponse` value
+### Example `GoogleCloudAiplatformV1ListFeatureOnlineStoresResponse` value
 
-Generated from the field types (not in the official docs): a JSON value that matches the table, with empty strings, `0` (`1` where the description allows only positive values), `false`, empty arrays and objects, and for an enum its first value other than `*_UNSPECIFIED`. int64 values are JSON strings, as in the Discovery `format`. It shows the JSON shape only; it is not a request to send as is (fill in the values the method needs, and omit output-only fields in requests).
+Generated from the field types (not in the official docs): a JSON value that matches the table, with empty strings, `0` (`1` where the description allows only positive values), `false`, empty arrays and objects (a nested object is left empty, so its required fields are not shown), and for an enum its first value. int64 values are JSON strings, as in the Discovery `format`. It shows the JSON shape only; it is not a request to send as is (fill in the values the method needs, and omit output-only fields in requests).
 
 ```json
 {
-  "indexes": [],
+  "featureOnlineStores": [],
   "nextPageToken": ""
 }
 ```
 
 ## Options / Props
 
+### `GoogleCloudAiplatformV1ListFeatureOnlineStoresResponse` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `featureOnlineStores` | `array<GoogleCloudAiplatformV1FeatureOnlineStore>` | The FeatureOnlineStores matching the request. |
+| `nextPageToken` | string | A token, which can be sent as ListFeatureOnlineStoresRequest.page_token to retrieve the next page. If this field is omitted, there are no subsequent pages. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
+
+### `GoogleCloudAiplatformV1ListFeatureViewSyncsResponse` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `featureViewSyncs` | `array<GoogleCloudAiplatformV1FeatureViewSync>` | The FeatureViewSyncs matching the request. |
+| `nextPageToken` | string | A token, which can be sent as ListFeatureViewSyncsRequest.page_token to retrieve the next page. If this field is omitted, there are no subsequent pages. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
+
+### `GoogleCloudAiplatformV1ListFeatureViewsResponse` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `featureViews` | `array<GoogleCloudAiplatformV1FeatureView>` | The FeatureViews matching the request. |
+| `nextPageToken` | string | A token, which can be sent as ListFeatureViewsRequest.page_token to retrieve the next page. If this field is omitted, there are no subsequent pages. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
+
+### `GoogleCloudAiplatformV1ListFeaturesResponse` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `features` | `array<GoogleCloudAiplatformV1Feature>` | The Features matching the request. |
+| `nextPageToken` | string | A token, which can be sent as ListFeaturesRequest.page_token to retrieve the next page. If this field is omitted, there are no subsequent pages. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
+
+### `GoogleCloudAiplatformV1ListFeaturestoresResponse` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `featurestores` | `array<GoogleCloudAiplatformV1Featurestore>` | The Featurestores matching the request. |
+| `nextPageToken` | string | A token, which can be sent as ListFeaturestoresRequest.page_token to retrieve the next page. If this field is omitted, there are no subsequent pages. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
+
+### `GoogleCloudAiplatformV1ListFilesResponse` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `data` | `array<GoogleCloudAiplatformV1ClaudeFile>` | The files. |
+| `next_page` | string | Opaque cursor for the next page. Unset on the last page, and always unset when `ids` was supplied, since batch fetch is single-page. |
+
+### `GoogleCloudAiplatformV1ListHyperparameterTuningJobsResponse` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `hyperparameterTuningJobs` | `array<GoogleCloudAiplatformV1HyperparameterTuningJob>` | List of HyperparameterTuningJobs in the requested page. HyperparameterTuningJob.trials of the jobs will be not be returned. |
+| `nextPageToken` | string | A token to retrieve the next page of results. Pass to ListHyperparameterTuningJobsRequest.page_token to obtain that page. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
+
+### `GoogleCloudAiplatformV1ListIndexEndpointsResponse` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `indexEndpoints` | `array<GoogleCloudAiplatformV1IndexEndpoint>` | List of IndexEndpoints in the requested page. |
+| `nextPageToken` | string | A token to retrieve next page of results. Pass to ListIndexEndpointsRequest.page_token to obtain that page. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
+
 ### `GoogleCloudAiplatformV1ListIndexesResponse` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `indexes` | `array<GoogleCloudAiplatformV1Index>` | List of indexes in the requested page. |
-| `nextPageToken` | string | A token to retrieve next page of results. Pass to ListIndexesRequest.page_token to obtain that page. |
+| `nextPageToken` | string | A token to retrieve next page of results. Pass to ListIndexesRequest.page_token to obtain that page. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
 
 ### `GoogleCloudAiplatformV1ListMemoriesResponse` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `memories` | `array<GoogleCloudAiplatformV1Memory>` | List of Memories in the requested page. |
-| `nextPageToken` | string | A token to retrieve the next page of results. Pass to ListMemoriesRequest.page_token to obtain that page. |
+| `nextPageToken` | string | A token to retrieve the next page of results. Pass to ListMemoriesRequest.page_token to obtain that page. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
 
 ### `GoogleCloudAiplatformV1ListMemoryRevisionsResponse` fields
 
@@ -792,14 +854,14 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `metadataSchemas` | `array<GoogleCloudAiplatformV1MetadataSchema>` | The MetadataSchemas found for the MetadataStore. |
-| `nextPageToken` | string | A token, which can be sent as ListMetadataSchemasRequest.page_token to retrieve the next page. If this field is not populated, there are no subsequent pages. |
+| `nextPageToken` | string | A token, which can be sent as ListMetadataSchemasRequest.page_token to retrieve the next page. If this field is not populated, there are no subsequent pages. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
 
 ### `GoogleCloudAiplatformV1ListMetadataStoresResponse` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `metadataStores` | `array<GoogleCloudAiplatformV1MetadataStore>` | The MetadataStores found for the Location. |
-| `nextPageToken` | string | A token, which can be sent as ListMetadataStoresRequest.page_token to retrieve the next page. If this field is not populated, there are no subsequent pages. |
+| `nextPageToken` | string | A token, which can be sent as ListMetadataStoresRequest.page_token to retrieve the next page. If this field is not populated, there are no subsequent pages. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
 
 ### `GoogleCloudAiplatformV1ListModelDeploymentMonitoringJobsResponse` fields
 
@@ -813,69 +875,69 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `modelEvaluationSlices` | `array<GoogleCloudAiplatformV1ModelEvaluationSlice>` | List of ModelEvaluations in the requested page. |
-| `nextPageToken` | string | A token to retrieve next page of results. Pass to ListModelEvaluationSlicesRequest.page_token to obtain that page. |
+| `nextPageToken` | string | A token to retrieve next page of results. Pass to ListModelEvaluationSlicesRequest.page_token to obtain that page. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
 
 ### `GoogleCloudAiplatformV1ListModelEvaluationsResponse` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `modelEvaluations` | `array<GoogleCloudAiplatformV1ModelEvaluation>` | List of ModelEvaluations in the requested page. |
-| `nextPageToken` | string | A token to retrieve next page of results. Pass to ListModelEvaluationsRequest.page_token to obtain that page. |
+| `nextPageToken` | string | A token to retrieve next page of results. Pass to ListModelEvaluationsRequest.page_token to obtain that page. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
 
 ### `GoogleCloudAiplatformV1ListModelVersionCheckpointsResponse` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `checkpoints` | `array<GoogleCloudAiplatformV1ModelVersionCheckpoint>` | List of Model Version checkpoints. |
-| `nextPageToken` | string | A token to retrieve the next page of results. Pass to ListModelVersionCheckpointsRequest.page_token to obtain that page. |
+| `nextPageToken` | string | A token to retrieve the next page of results. Pass to ListModelVersionCheckpointsRequest.page_token to obtain that page. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
 
 ### `GoogleCloudAiplatformV1ListModelVersionsResponse` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `models` | `array<GoogleCloudAiplatformV1Model>` | List of Model versions in the requested page. In the returned Model name field, version ID instead of regvision tag will be included. |
-| `nextPageToken` | string | A token to retrieve the next page of results. Pass to ListModelVersionsRequest.page_token to obtain that page. |
+| `nextPageToken` | string | A token to retrieve the next page of results. Pass to ListModelVersionsRequest.page_token to obtain that page. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
 
 ### `GoogleCloudAiplatformV1ListModelsResponse` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `models` | `array<GoogleCloudAiplatformV1Model>` | List of Models in the requested page. |
-| `nextPageToken` | string | A token to retrieve next page of results. Pass to ListModelsRequest.page_token to obtain that page. |
+| `nextPageToken` | string | A token to retrieve next page of results. Pass to ListModelsRequest.page_token to obtain that page. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
 
 ### `GoogleCloudAiplatformV1ListNasJobsResponse` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `nasJobs` | `array<GoogleCloudAiplatformV1NasJob>` | List of NasJobs in the requested page. NasJob.nas_job_output of the jobs will not be returned. |
-| `nextPageToken` | string | A token to retrieve the next page of results. Pass to ListNasJobsRequest.page_token to obtain that page. |
+| `nextPageToken` | string | A token to retrieve the next page of results. Pass to ListNasJobsRequest.page_token to obtain that page. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
 
 ### `GoogleCloudAiplatformV1ListNasTrialDetailsResponse` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `nasTrialDetails` | `array<GoogleCloudAiplatformV1NasTrialDetail>` | List of top NasTrials in the requested page. |
-| `nextPageToken` | string | A token to retrieve the next page of results. Pass to ListNasTrialDetailsRequest.page_token to obtain that page. |
+| `nextPageToken` | string | A token to retrieve the next page of results. Pass to ListNasTrialDetailsRequest.page_token to obtain that page. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
 
 ### `GoogleCloudAiplatformV1ListNotebookExecutionJobsResponse` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `nextPageToken` | string | A token to retrieve next page of results. Pass to ListNotebookExecutionJobsRequest.page_token to obtain that page. |
+| `nextPageToken` | string | A token to retrieve next page of results. Pass to ListNotebookExecutionJobsRequest.page_token to obtain that page. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
 | `notebookExecutionJobs` | `array<GoogleCloudAiplatformV1NotebookExecutionJob>` | List of NotebookExecutionJobs in the requested page. |
 
 ### `GoogleCloudAiplatformV1ListNotebookRuntimeTemplatesResponse` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `nextPageToken` | string | A token to retrieve next page of results. Pass to ListNotebookRuntimeTemplatesRequest.page_token to obtain that page. |
+| `nextPageToken` | string | A token to retrieve next page of results. Pass to ListNotebookRuntimeTemplatesRequest.page_token to obtain that page. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
 | `notebookRuntimeTemplates` | `array<GoogleCloudAiplatformV1NotebookRuntimeTemplate>` | List of NotebookRuntimeTemplates in the requested page. |
 
 ### `GoogleCloudAiplatformV1ListNotebookRuntimesResponse` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `nextPageToken` | string | A token to retrieve next page of results. Pass to ListNotebookRuntimesRequest.page_token to obtain that page. |
+| `nextPageToken` | string | A token to retrieve next page of results. Pass to ListNotebookRuntimesRequest.page_token to obtain that page. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
 | `notebookRuntimes` | `array<GoogleCloudAiplatformV1NotebookRuntime>` | List of NotebookRuntimes in the requested page. |
 
 ### `GoogleCloudAiplatformV1ListOnlineEvaluatorsResponse` fields
@@ -895,56 +957,56 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `nextPageToken` | string | A token to retrieve next page of results. Pass to ListPersistentResourcesRequest.page_token to obtain that page. |
+| `nextPageToken` | string | A token to retrieve next page of results. Pass to ListPersistentResourcesRequest.page_token to obtain that page. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
 | `persistentResources` | `array<GoogleCloudAiplatformV1PersistentResource>` | — |
 
 ### `GoogleCloudAiplatformV1ListPipelineJobsResponse` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `nextPageToken` | string | A token to retrieve the next page of results. Pass to ListPipelineJobsRequest.page_token to obtain that page. |
+| `nextPageToken` | string | A token to retrieve the next page of results. Pass to ListPipelineJobsRequest.page_token to obtain that page. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
 | `pipelineJobs` | `array<GoogleCloudAiplatformV1PipelineJob>` | List of PipelineJobs in the requested page. |
 
 ### `GoogleCloudAiplatformV1ListRagCorporaResponse` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `nextPageToken` | string | A token to retrieve the next page of results. Pass to ListRagCorporaRequest.page_token to obtain that page. |
+| `nextPageToken` | string | A token to retrieve the next page of results. Pass to ListRagCorporaRequest.page_token to obtain that page. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
 | `ragCorpora` | `array<GoogleCloudAiplatformV1RagCorpus>` | List of RagCorpora in the requested page. |
 
 ### `GoogleCloudAiplatformV1ListRagFilesResponse` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `nextPageToken` | string | A token to retrieve the next page of results. Pass to ListRagFilesRequest.page_token to obtain that page. |
+| `nextPageToken` | string | A token to retrieve the next page of results. Pass to ListRagFilesRequest.page_token to obtain that page. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
 | `ragFiles` | `array<GoogleCloudAiplatformV1RagFile>` | List of RagFiles in the requested page. |
 
 ### `GoogleCloudAiplatformV1ListReasoningEnginesResponse` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `nextPageToken` | string | A token to retrieve the next page of results. Pass to ListReasoningEnginesRequest.page_token to obtain that page. |
+| `nextPageToken` | string | A token to retrieve the next page of results. Pass to ListReasoningEnginesRequest.page_token to obtain that page. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
 | `reasoningEngines` | `array<GoogleCloudAiplatformV1ReasoningEngine>` | List of ReasoningEngines in the requested page. |
 
 ### `GoogleCloudAiplatformV1ListSandboxEnvironmentSnapshotsResponse` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `nextPageToken` | string | A token, which can be sent as ListSandboxEnvironmentSnapshotsRequest.page_token to retrieve the next page. Absence of this field indicates there are no subsequent pages. |
+| `nextPageToken` | string | A token, which can be sent as ListSandboxEnvironmentSnapshotsRequest.page_token to retrieve the next page. Absence of this field indicates there are no subsequent pages. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
 | `sandboxEnvironmentSnapshots` | `array<GoogleCloudAiplatformV1SandboxEnvironmentSnapshot>` | The SandboxEnvironmentSnapshots matching the request. |
 
 ### `GoogleCloudAiplatformV1ListSandboxEnvironmentTemplatesResponse` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `nextPageToken` | string | A token, which can be sent as ListSandboxEnvironmentTemplatesRequest.page_token to retrieve the next page. Absence of this field indicates there are no subsequent pages. |
+| `nextPageToken` | string | A token, which can be sent as ListSandboxEnvironmentTemplatesRequest.page_token to retrieve the next page. Absence of this field indicates there are no subsequent pages. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
 | `sandboxEnvironmentTemplates` | `array<GoogleCloudAiplatformV1SandboxEnvironmentTemplate>` | The SandboxEnvironmentTemplates matching the request. |
 
 ### `GoogleCloudAiplatformV1ListSandboxEnvironmentsResponse` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `nextPageToken` | string | A token, which can be sent as ListSandboxEnvironmentsRequest.page_token to retrieve the next page. Absence of this field indicates there are no subsequent pages. |
+| `nextPageToken` | string | A token, which can be sent as ListSandboxEnvironmentsRequest.page_token to retrieve the next page. Absence of this field indicates there are no subsequent pages. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
 | `sandboxEnvironments` | `array<GoogleCloudAiplatformV1SandboxEnvironment>` | The SandboxEnvironments matching the request. |
 
 ### `GoogleCloudAiplatformV1ListSavedQueriesResponse` fields
@@ -958,14 +1020,14 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `nextPageToken` | string | A token to retrieve the next page of results. Pass to ListSchedulesRequest.page_token to obtain that page. |
+| `nextPageToken` | string | A token to retrieve the next page of results. Pass to ListSchedulesRequest.page_token to obtain that page. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
 | `schedules` | `array<GoogleCloudAiplatformV1Schedule>` | List of Schedules in the requested page. |
 
 ### `GoogleCloudAiplatformV1ListSemanticGovernancePoliciesResponse` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `nextPageToken` | string | A token to retrieve the next page of results. Pass to ListSemanticGovernancePoliciesRequest.page_token to obtain that page. |
+| `nextPageToken` | string | A token to retrieve the next page of results. Pass to ListSemanticGovernancePoliciesRequest.page_token to obtain that page. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
 | `semanticGovernancePolicies` | `array<GoogleCloudAiplatformV1SemanticGovernancePolicy>` | The list of SemanticGovernancePolicies. |
 
 ### `GoogleCloudAiplatformV1ListServingProfilesResponse` fields
@@ -979,7 +1041,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `nextPageToken` | string | A token, which can be sent as ListSessionsRequest.page_token to retrieve the next page. Absence of this field indicates there are no subsequent pages. |
+| `nextPageToken` | string | A token, which can be sent as ListSessionsRequest.page_token to retrieve the next page. Absence of this field indicates there are no subsequent pages. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
 | `sessions` | `array<GoogleCloudAiplatformV1Session>` | A list of sessions matching the request. |
 
 ### `GoogleCloudAiplatformV1ListSpecialistPoolsResponse` fields
@@ -1000,35 +1062,35 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `nextPageToken` | string | A token, which can be sent as ListTensorboardExperimentsRequest.page_token to retrieve the next page. If this field is omitted, there are no subsequent pages. |
+| `nextPageToken` | string | A token, which can be sent as ListTensorboardExperimentsRequest.page_token to retrieve the next page. If this field is omitted, there are no subsequent pages. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
 | `tensorboardExperiments` | `array<GoogleCloudAiplatformV1TensorboardExperiment>` | The TensorboardExperiments mathching the request. |
 
 ### `GoogleCloudAiplatformV1ListTensorboardRunsResponse` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `nextPageToken` | string | A token, which can be sent as ListTensorboardRunsRequest.page_token to retrieve the next page. If this field is omitted, there are no subsequent pages. |
+| `nextPageToken` | string | A token, which can be sent as ListTensorboardRunsRequest.page_token to retrieve the next page. If this field is omitted, there are no subsequent pages. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
 | `tensorboardRuns` | `array<GoogleCloudAiplatformV1TensorboardRun>` | The TensorboardRuns mathching the request. |
 
 ### `GoogleCloudAiplatformV1ListTensorboardTimeSeriesResponse` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `nextPageToken` | string | A token, which can be sent as ListTensorboardTimeSeriesRequest.page_token to retrieve the next page. If this field is omitted, there are no subsequent pages. |
+| `nextPageToken` | string | A token, which can be sent as ListTensorboardTimeSeriesRequest.page_token to retrieve the next page. If this field is omitted, there are no subsequent pages. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
 | `tensorboardTimeSeries` | `array<GoogleCloudAiplatformV1TensorboardTimeSeries>` | The TensorboardTimeSeries mathching the request. |
 
 ### `GoogleCloudAiplatformV1ListTensorboardsResponse` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `nextPageToken` | string | A token, which can be sent as ListTensorboardsRequest.page_token to retrieve the next page. If this field is omitted, there are no subsequent pages. |
+| `nextPageToken` | string | A token, which can be sent as ListTensorboardsRequest.page_token to retrieve the next page. If this field is omitted, there are no subsequent pages. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
 | `tensorboards` | `array<GoogleCloudAiplatformV1Tensorboard>` | The Tensorboards mathching the request. |
 
 ### `GoogleCloudAiplatformV1ListTrainingPipelinesResponse` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `nextPageToken` | string | A token to retrieve the next page of results. Pass to ListTrainingPipelinesRequest.page_token to obtain that page. |
+| `nextPageToken` | string | A token to retrieve the next page of results. Pass to ListTrainingPipelinesRequest.page_token to obtain that page. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
 | `trainingPipelines` | `array<GoogleCloudAiplatformV1TrainingPipeline>` | List of TrainingPipelines in the requested page. |
 
 ### `GoogleCloudAiplatformV1ListTrialsResponse` fields
@@ -1093,7 +1155,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `acceleratorCount` | integer (int32) | The number of accelerators to attach to the machine. For accelerator optimized machine types (https://cloud.google.com/compute/docs/accelerator-optimized-machines), One may set the accelerator_count from 1 to N for machine with N GPUs. If accelerator_count is less than or equal to N / 2, Agent Platform co-schedules the replicas of the model into the same VM to save cost. For example, if the machine type is a3-highgpu-8g, which has 8 H100 GPUs, one can set accelerator_count to 1 to 8. If accelerator_count is 1, 2, 3, or 4, Agent Platform co-schedules 8, 4, 2, or 2 replicas of the model into the same VM to save cost. When co-scheduling, CPU, memory and storage on the VM will be distributed to replicas on the VM. For example, one can expect a co-scheduled replica requesting 2 GPUs out of a 8-GPU VM will receive 25% of the CPU, memory and storage of the VM. Note that the feature is not compatible with multihost_gpu_node_count. When multihost_gpu_node_count is set, the co-scheduling will not be enabled. |
-| `acceleratorType` | string enum | Immutable. The type of accelerator(s) that may be attached to the machine as per accelerator_count. Values: `ACCELERATOR_TYPE_UNSPECIFIED`, `NVIDIA_TESLA_K80`, `NVIDIA_TESLA_P100`, `NVIDIA_TESLA_V100`, `NVIDIA_TESLA_P4`, `NVIDIA_TESLA_T4`, `NVIDIA_TESLA_A100`, `NVIDIA_A100_80GB`, `NVIDIA_L4`, `NVIDIA_H100_80GB`, `NVIDIA_H100_MEGA_80GB`, `NVIDIA_H200_141GB`, `NVIDIA_B200`, `NVIDIA_GB200`, `NVIDIA_RTX_PRO_6000`, `TPU_V2`, `TPU_V3`, `TPU_V4_POD`, `TPU_V5_LITEPOD`. |
+| `acceleratorType` | string enum | Immutable. The type of accelerator(s) that may be attached to the machine as per accelerator_count. Values: `ACCELERATOR_TYPE_UNSPECIFIED`, `NVIDIA_TESLA_K80` (deprecated, see Notes), `NVIDIA_TESLA_P100`, `NVIDIA_TESLA_V100`, `NVIDIA_TESLA_P4`, `NVIDIA_TESLA_T4`, `NVIDIA_TESLA_A100`, `NVIDIA_A100_80GB`, `NVIDIA_L4`, `NVIDIA_H100_80GB`, `NVIDIA_H100_MEGA_80GB`, `NVIDIA_H200_141GB`, `NVIDIA_B200`, `NVIDIA_GB200`, `NVIDIA_RTX_PRO_6000`, `TPU_V2`, `TPU_V3`, `TPU_V4_POD`, `TPU_V5_LITEPOD`. |
 | `gpuPartitionSize` | string | Optional. Immutable. The Nvidia GPU partition size. When specified, the requested accelerators will be partitioned into smaller GPU partitions. For example, if the request is for 8 units of NVIDIA A100 GPUs, and gpu_partition_size="1g.10gb", the service will create 8 \* 7 = 56 partitioned MIG instances. The partition size must be a value supported by the requested accelerator. Refer to Nvidia GPU Partitioning (https://cloud.google.com/kubernetes-engine/docs/how-to/gpus-multi#multi-instance_gpu_partitions) for the available partition sizes. If set, the accelerator_count should be set to 1. |
 | `machineType` | string | Immutable. The type of the machine. See the list of machine types supported for prediction (https://cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/configure-compute#machine-types) See the list of machine types supported for custom training (https://cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/configure-compute#machine-types). For DeployedModel this field is optional, and the default value is `n1-standard-2`. For BatchPredictionJob or as part of WorkerPoolSpec this field is required. |
 | `reservationAffinity` | GoogleCloudAiplatformV1ReservationAffinity | Optional. Immutable. Configuration controlling how this resource pool consumes reservation. |
@@ -1216,7 +1278,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `key` | string | Represents the key of the filter. For example, "author" would apply to `metadata` entries with the key "author". |
 | `negate` | boolean | Indicates whether the filter will be negated. |
-| `op` | string enum | Represents the operator to apply to the filter. If not set, then EQUAL will be used. Values: `OPERATOR_UNSPECIFIED`, `EQUAL`, `GREATER_THAN`, `LESS_THAN`. |
+| `op` | string enum | Represents the operator to apply to the filter. If not set, then EQUAL will be used. Values: `OPERATOR_UNSPECIFIED`, `EQUAL`, `GREATER_THAN`, `LESS_THAN`. `OPERATOR_UNSPECIFIED` defaults to `EQUAL`. |
 | `value` | GoogleCloudAiplatformV1MemoryMetadataValue | Represents the value to compare to. |
 
 ### `GoogleCloudAiplatformV1MemoryGenerationTriggerConfig` fields
@@ -1905,76 +1967,18 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `searchTrials` | `array<GoogleCloudAiplatformV1NasTrial>` | Output only. List of NasTrials that were started as part of search stage. |
 | `trainTrials` | `array<GoogleCloudAiplatformV1NasTrial>` | Output only. List of NasTrials that were started as part of train stage. |
 
-### `GoogleCloudAiplatformV1NasJobSpec` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `multiTrialAlgorithmSpec` | GoogleCloudAiplatformV1NasJobSpecMultiTrialAlgorithmSpec | The spec of multi-trial algorithms. |
-| `resumeNasJobId` | string | The ID of the existing NasJob in the same Project and Location which will be used to resume search. search_space_spec and nas_algorithm_spec are obtained from previous NasJob hence should not provide them again for this NasJob. |
-| `searchSpaceSpec` | string | It defines the search space for Neural Architecture Search (NAS). |
-
-### `GoogleCloudAiplatformV1NasJobSpecMultiTrialAlgorithmSpec` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `metric` | GoogleCloudAiplatformV1NasJobSpecMultiTrialAlgorithmSpecMetricSpec | Metric specs for the NAS job. Validation for this field is done at `multi_trial_algorithm_spec` field. |
-| `multiTrialAlgorithm` | string enum | The multi-trial Neural Architecture Search (NAS) algorithm type. Defaults to `REINFORCEMENT_LEARNING`. Values: `MULTI_TRIAL_ALGORITHM_UNSPECIFIED`, `REINFORCEMENT_LEARNING`, `GRID_SEARCH`. |
-| `searchTrialSpec` | GoogleCloudAiplatformV1NasJobSpecMultiTrialAlgorithmSpecSearchTrialSpec | Required. Spec for search trials. |
-| `trainTrialSpec` | GoogleCloudAiplatformV1NasJobSpecMultiTrialAlgorithmSpecTrainTrialSpec | Spec for train trials. Top N \[TrainTrialSpec.max_parallel_trial_count\] search trials will be trained for every M \[TrainTrialSpec.frequency\] trials searched. |
-
-### `GoogleCloudAiplatformV1NasJobSpecMultiTrialAlgorithmSpecMetricSpec` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `goal` | string enum | Required. The optimization goal of the metric. Values: `GOAL_TYPE_UNSPECIFIED`, `MAXIMIZE`, `MINIMIZE`. |
-| `metricId` | string | Required. The ID of the metric. Must not contain whitespaces. |
-
-### `GoogleCloudAiplatformV1NasJobSpecMultiTrialAlgorithmSpecSearchTrialSpec` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `maxFailedTrialCount` | integer (int32) | The number of failed trials that need to be seen before failing the NasJob. If set to 0, Vertex AI decides how many trials must fail before the whole job fails. |
-| `maxParallelTrialCount` | integer (int32) | Required. The maximum number of trials to run in parallel. |
-| `maxTrialCount` | integer (int32) | Required. The maximum number of Neural Architecture Search (NAS) trials to run. |
-| `searchTrialJobSpec` | GoogleCloudAiplatformV1CustomJobSpec | Required. The spec of a search trial job. The same spec applies to all search trials. |
-
-### `GoogleCloudAiplatformV1NasJobSpecMultiTrialAlgorithmSpecTrainTrialSpec` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `frequency` | integer (int32) | Required. Frequency of search trials to start train stage. Top N \[TrainTrialSpec.max_parallel_trial_count\] search trials will be trained for every M \[TrainTrialSpec.frequency\] trials searched. |
-| `maxParallelTrialCount` | integer (int32) | Required. The maximum number of trials to run in parallel. |
-| `trainTrialJobSpec` | GoogleCloudAiplatformV1CustomJobSpec | Required. The spec of a train trial job. The same spec applies to all train trials. |
-
-### `GoogleCloudAiplatformV1NasTrial` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `endTime` | string (google-datetime) | Output only. Time when the NasTrial's status changed to `SUCCEEDED` or `INFEASIBLE`. |
-| `finalMeasurement` | GoogleCloudAiplatformV1Measurement | Output only. The final measurement containing the objective value. |
-| `id` | string | Output only. The identifier of the NasTrial assigned by the service. |
-| `startTime` | string (google-datetime) | Output only. Time when the NasTrial was started. |
-| `state` | string enum | Output only. The detailed state of the NasTrial. Values: `STATE_UNSPECIFIED`, `REQUESTED`, `ACTIVE`, `STOPPING`, `SUCCEEDED`, `INFEASIBLE`. |
-
-### `GoogleCloudAiplatformV1NasTrialDetail` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `name` | string | Output only. Resource name of the NasTrialDetail. |
-| `parameters` | string | The parameters for the NasJob NasTrial. |
-| `searchTrial` | GoogleCloudAiplatformV1NasTrial | The requested search NasTrial. |
-| `trainTrial` | GoogleCloudAiplatformV1NasTrial | The train NasTrial corresponding to search_trial. Only populated if search_trial is used for training. |
-
 ## Notes
 
-- Generated from the Discovery document(s) v1 of `aiplatform` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/aiplatform.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/aiplatform.v1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (heading suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
-- Descriptions not marked as corrected are verbatim from Discovery, which drops angle-bracket placeholders of the source comments (on this page: `GoogleCloudAiplatformV1ModelMonitoringAlertConfig.notificationChannels`): a format such as `projects//locations/global` stands for `projects/{project}/locations/global` (likewise `"@.iam.gserviceaccount.com"` lost the account ID before `@`, and a name format ending in a collection such as `projects/*/locations/*/registrations/` lost its last ID), and an expression such as `... && in labels` lost its left operand (for example `'label_value' in labels`). Check the method or field in the product's REST reference before relying on such a format.
-- Deprecated: `GoogleCloudAiplatformV1MigratableResource.dataLabelingDataset` (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: Data Labeling Dataset migration is no longer supported."
-- Deprecated: `GoogleCloudAiplatformV1MigrateResourceRequest.migrateDataLabelingDatasetConfig` (`deprecated: true` in the Discovery document and its description). The Discovery document states no replacement.
-- Deprecated: `GoogleCloudAiplatformV1NasJob.enableRestrictedImageTraining` (`deprecated: true` in the Discovery document). The Discovery document states no replacement.
+- Generated from the Discovery document(s) v1 of `aiplatform` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/aiplatform.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/aiplatform.v1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Deprecated enum values: a value marked "(deprecated)" in a Values list is marked deprecated in the Discovery document (its `enumDeprecated` entry, or an `enumDescriptions` entry that begins with "Deprecated"); where that entry reads "Deprecated: Use `X` instead.", the mark names `X`. Use the named replacement, or a value that is not deprecated, in new requests.
 - Corrected from the Discovery document: the `bigqueryTablePath` description of `ModelDeploymentMonitoringBigQueryTable` gives the format `bq://.model_deployment_monitoring_._`, with the placeholders dropped; the proto comment (`ModelDeploymentMonitoringBigQueryTable.bigquery_table_path` in https://github.com/googleapis/googleapis/blob/fc38bc195c0db21fbf363f2b6d824b191e7496d1/google/cloud/aiplatform/v1/model_deployment_monitoring_job.proto and https://github.com/googleapis/googleapis/blob/fc38bc195c0db21fbf363f2b6d824b191e7496d1/google/cloud/aiplatform/v1beta1/model_deployment_monitoring_job.proto) gives `bq://<project_id>.model_deployment_monitoring_<endpoint_id>.<tolower(log_source)>_<tolower(log_type)>`.
 - Corrected from the Discovery document: the `sliceDimensions` description of `ModelEvaluation` gives the filter as `slice.dimension = `, with the value dropped; the proto comment (`ModelEvaluation.slice_dimensions` in https://github.com/googleapis/googleapis/blob/fc38bc195c0db21fbf363f2b6d824b191e7496d1/google/cloud/aiplatform/v1/model_evaluation.proto and https://github.com/googleapis/googleapis/blob/fc38bc195c0db21fbf363f2b6d824b191e7496d1/google/cloud/aiplatform/v1beta1/model_evaluation.proto) gives `slice.dimension = <dimension>`.
 - Source inconsistency: the `allValues` description of `ModelEvaluationSlice.Slice.SliceSpec.SliceConfig` gives the example `{"all_values":{"value":true}}`, and Examples 4 and 5 of the `SliceConfig` schema description write `"all_values": { "value": true }`; the proto comments (https://github.com/googleapis/googleapis/blob/fc38bc195c0db21fbf363f2b6d824b191e7496d1/google/cloud/aiplatform/v1/model_evaluation_slice.proto and https://github.com/googleapis/googleapis/blob/fc38bc195c0db21fbf363f2b6d824b191e7496d1/google/cloud/aiplatform/v1beta1/model_evaluation_slice.proto) have the same examples, and the field is `google.protobuf.BoolValue all_values = 3`. The Discovery type of `allValues` is boolean, and protobuf's `wrappers.proto` (tag v33.1, https://github.com/protocolbuffers/protobuf/blob/v33.1/src/google/protobuf/wrappers.proto) says "The JSON representation for `BoolValue` is JSON `true` and `false`.", so in a REST JSON request the field is `"allValues": true`. The descriptions in the table are verbatim.
+- Descriptions not marked as corrected are verbatim from Discovery, which drops angle-bracket placeholders of the source comments (on this page: `GoogleCloudAiplatformV1ModelMonitoringAlertConfig.notificationChannels`): a format such as `projects//locations/global` stands for `projects/{project}/locations/global` (likewise `"@.iam.gserviceaccount.com"` lost the account ID before `@`, and a name format ending in a collection such as `projects/*/locations/*/registrations/` lost its last ID), and an expression such as `... && in labels` lost its left operand (for example `'label_value' in labels`). Check the method or field in the product's REST reference before relying on such a format.
+- A field typed `string (byte)` holds binary data as a base64-encoded string in REST JSON: encode the bytes before sending them, and decode a returned value. Source inconsistency on the alphabet: the Discovery format reference (https://developers.google.com/discovery/v1/type-format, retrieved 2026-11-24) says "A padded, base64-encoded string of bytes, encoded with a URL and filename safe alphabet", while the ProtoJSON format (https://protobuf.dev/programming-guides/json/, retrieved 2026-11-24) says "standard base64 encoding with paddings" and "Either standard or URL-safe base64 encoding with/without paddings are accepted". Neither page is specific to this API, so which alphabet it returns is not confirmed; a decoder should accept both.
+- Deprecated: `GoogleCloudAiplatformV1MigratableResource.dataLabelingDataset` (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: Data Labeling Dataset migration is no longer supported."
+- Deprecated: `GoogleCloudAiplatformV1MigrateResourceRequest.migrateDataLabelingDatasetConfig` (`deprecated: true` in the Discovery document and its description). The Discovery document states no replacement.
+- Deprecated: `GoogleCloudAiplatformV1NasJob.enableRestrictedImageTraining` (`deprecated: true` in the Discovery document). The Discovery document states no replacement.
 - Source: https://aiplatform.googleapis.com/$discovery/rest?version=v1 (https://developers.google.com/discovery)
 
 ## Related

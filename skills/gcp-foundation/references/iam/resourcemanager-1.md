@@ -6,7 +6,7 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions/resourcemanager
 
 ## Signature / Usage
 
-Predefined roles of `resourcemanager` (role ID, description, included permissions) and, for each permission, the roles that contain it.
+Predefined roles of `resourcemanager` (role ID, description, included permissions). The index of permissions and the roles that contain them is on [resourcemanager-2.md](./resourcemanager-2.md), [resourcemanager-3.md](./resourcemanager-3.md), [resourcemanager-4.md](./resourcemanager-4.md). The permissions table covers only the permissions the official page lists for this service (the `resourcemanager.*` namespace). Roles can also include permissions of other services (for example `essentialcontacts.contacts.create` in `roles/resourcemanager.folderAdmin`); those appear only in the per-role Permissions lists, so a permission missing from the table is not evidence that no role grants it.
 
 ### Roles
 
@@ -60,15 +60,15 @@ Predefined roles of `resourcemanager` (role ID, description, included permission
 - Provides permissions needed to browse the hierarchy and create folders. Lowest-level resources where you can grant this role: - Folder
 - Permissions (11): `essentialcontacts.contacts.get`, `essentialcontacts.contacts.list`, `orgpolicy.constraints.list`, `orgpolicy.policies.list`, `orgpolicy.policy.get`, `resourcemanager.capabilities.get`, `resourcemanager.folders.create`, `resourcemanager.folders.get`, `resourcemanager.folders.list`, `resourcemanager.projects.get`, `resourcemanager.projects.list`
 
-### Example: grant a role
+### Example: inspect a role
 
-Generated example (not in the official docs) granting the first role on this page on a whole project (the role entry on this page does not list the lowest-level resources where it can be granted; granting it on a narrower resource, where the role supports that, limits the scope):
+Generated example (not in the official docs) describing the first role on this page; it reads the role definition and does not change any IAM policy:
 
 ```bash
-gcloud projects add-iam-policy-binding PROJECT_ID \
-  --member="user:EMAIL_ADDRESS" \
-  --role="roles/resourcemanager.editor"
+gcloud iam roles describe roles/resourcemanager.editor
 ```
+
+This page gives no grant command: choose the least-privileged role that covers the task, and grant it on the narrowest resource the role supports (this role entry does not list its lowest-level resources). To check whether a role can be granted on a specific resource narrower than the project, list the roles grantable on that resource with `gcloud iam list-grantable-roles RESOURCE`, where `RESOURCE` is the full resource name or URI (the command is covered by the gcp-foundation skill).
 
 ## Notes
 

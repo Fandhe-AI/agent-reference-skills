@@ -1195,12 +1195,92 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud compute future-reservations cancel` | `FUTURE_RESERVATION` | POSITIONAL ARGUMENTS | ID of the future reservation or fully qualified identifier for the future reservation. |
+| `gcloud compute future-reservations cancel` | `--zone=ZONE` | POSITIONAL ARGUMENTS | The name of the Google Compute Engine zone. |
+| `gcloud compute future-reservations cancel` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud compute future-reservations create` | `FUTURE_RESERVATION` | POSITIONAL ARGUMENTS | Name of the future reservation to create. |
+| `gcloud compute future-reservations create` | `--[no-]auto-delete-auto-created-reservations` | REQUIRED FLAGS | If specified, the auto-created reservations for a future reservation are deleted at the end time (default) or at a specified delete time. |
+| `gcloud compute future-reservations create` | `--source-instance-template=SOURCE_INSTANCE_TEMPLATE` | REQUIRED FLAGS | The url of the instance template that will be used to populate the fields of the reservation. |
+| `gcloud compute future-reservations create` | `--machine-type=MACHINE_TYPE` | REQUIRED FLAGS | The predefined or custom machine type that you want to reserve. |
+| `gcloud compute future-reservations create` | `--accelerator=[count=COUNT],[type=TYPE]` | REQUIRED FLAGS | Manage the configuration of the type and number of accelerator cards attached. count The number of accelerators to attach to each instance in the reservation. type The specific type (e.g. nvidia-tesla-k80 for nVidia Tesla K80) of accelerator to attach to instances in the reservation. |
+| `gcloud compute future-reservations create` | `--local-ssd=[count=COUNT],[interface=INTERFACE],[size=SIZE]` | REQUIRED FLAGS | Manage the size and the interface of local SSD to use. |
+| `gcloud compute future-reservations create` | `--min-cpu-platform=MIN_CPU_PLATFORM` | REQUIRED FLAGS | Optional minimum CPU platform of the reservation to create. |
+| `gcloud compute future-reservations create` | `--tpu-version=TPU_VERSION` | REQUIRED FLAGS | The version of Cloud TPU to reserve. |
+| `gcloud compute future-reservations create` | `--chip-count=CHIP_COUNT` | REQUIRED FLAGS | The number of chips to reserve. |
+| `gcloud compute future-reservations create` | `--workload-type=WORKLOAD_TYPE` | REQUIRED FLAGS | The workload type of the TPU reservation. |
+| `gcloud compute future-reservations create` | `--start-time=START_TIME` | REQUIRED FLAGS | Start time of the Future Reservation. |
+| `gcloud compute future-reservations create` | `--duration=DURATION` | REQUIRED FLAGS | Alternate way of specifying time in the number of seconds to terminate capacity request relative to the start time of a request. |
+| `gcloud compute future-reservations create` | `--end-time=END_TIME` | REQUIRED FLAGS | End time of the Future Reservation. |
+| `gcloud compute future-reservations create` | `--deployment-type=DEPLOYMENT_TYPE` | OPTIONAL FLAGS | The deployment type for the reserved capacity. |
+| `gcloud compute future-reservations create` | `--description=DESCRIPTION` | OPTIONAL FLAGS | An optional description of the future reservation to create. |
+| `gcloud compute future-reservations create` | `--name-prefix=NAME_PREFIX` | OPTIONAL FLAGS | A name prefix for the auto-created reservations when capacity is delivered at the start time. |
+| `gcloud compute future-reservations create` | `--planning-status=PLANNING_STATUS` | OPTIONAL FLAGS | The planning status of the future reservation. |
+| `gcloud compute future-reservations create` | `--[no-]require-specific-reservation` | OPTIONAL FLAGS | Indicate whether the auto-created reservations can be consumed by VMs with "any reservation" defined. |
+| `gcloud compute future-reservations create` | `--reservation-mode=RESERVATION_MODE` | OPTIONAL FLAGS | The mode of the reservation. |
+| `gcloud compute future-reservations create` | `--reservation-name=RESERVATION_NAME` | OPTIONAL FLAGS | Name of reservations where the capacity is provisioned at the time of delivery of future reservations. |
+| `gcloud compute future-reservations create` | `--resource-manager-tags=[KEY=VALUE,...]` | OPTIONAL FLAGS | Resource manager tags to be bound to the future reservation. |
+| `gcloud compute future-reservations create` | `--scheduling-type=SCHEDULING_TYPE` | OPTIONAL FLAGS | Maintenance for the reserved capacity. |
+| `gcloud compute future-reservations create` | `--total-count=TOTAL_COUNT` | OPTIONAL FLAGS | The total number of instances for which capacity assurance is requested at a future time period. |
+| `gcloud compute future-reservations create` | `--zone=ZONE` | OPTIONAL FLAGS | Zone of the future reservation to create. |
+| `gcloud compute future-reservations create` | `--auto-created-reservations-delete-time=AUTO_CREATED_RESERVATIONS_DELETE_TIME` | OPTIONAL FLAGS | Automatically deletes an auto-created reservations at a specific time. |
+| `gcloud compute future-reservations create` | `--auto-created-reservations-duration=AUTO_CREATED_RESERVATIONS_DURATION` | OPTIONAL FLAGS | Automatically deletes an auto-created reservations after a specified number of days, hours, minutes, or seconds. |
+| `gcloud compute future-reservations create` | `--commitment-name=COMMITMENT_NAME` | OPTIONAL FLAGS | Name of commitment covering the delivered reservation at the time of delivery of future reservations. |
+| `gcloud compute future-reservations create` | `--commitment-plan=COMMITMENT_PLAN` | OPTIONAL FLAGS | The plan for this commitment to be created, which determines duration and discount rate. |
+| `gcloud compute future-reservations create` | `--previous-commitment-terms=PREVIOUS_COMMITMENT_TERMS` | OPTIONAL FLAGS | Applicable only if future reservation will deliver to an existing reservation with a ramp plan. |
+| `gcloud compute future-reservations create` | `--share-setting=SHARE_SETTING` | OPTIONAL FLAGS | Specify if this future reservation is shared, and if so, the type of sharing. |
+| `gcloud compute future-reservations create` | `--share-with=PROJECT,[PROJECT,...]` | OPTIONAL FLAGS | If this future reservation is shared, provide a comma-separated list of projects that this future reservation is shared with. |
+| `gcloud compute future-reservations delete` | `FUTURE_RESERVATION` | POSITIONAL ARGUMENTS | ID of the future reservation or fully qualified identifier for the future reservation. |
+| `gcloud compute future-reservations delete` | `--zone=ZONE` | POSITIONAL ARGUMENTS | The name of the Google Compute Engine zone. |
+| `gcloud compute future-reservations delete` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud compute future-reservations describe` | `FUTURE_RESERVATION` | POSITIONAL ARGUMENTS | ID of the future reservation or fully qualified identifier for the future reservation. |
+| `gcloud compute future-reservations describe` | `--zone=ZONE` | POSITIONAL ARGUMENTS | The name of the Google Compute Engine zone. |
+| `gcloud compute future-reservations list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud compute future-reservations list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud compute future-reservations list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud compute future-reservations list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud compute future-reservations list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud compute future-reservations update` | `FUTURE_RESERVATION` | POSITIONAL ARGUMENTS | Name of the future reservation to update. |
+| `gcloud compute future-reservations update` | `--[no-]auto-delete-auto-created-reservations` | FLAGS | If specified, the auto-created reservations for a future reservation are deleted at the end time (default) or at a specified delete time. |
+| `gcloud compute future-reservations update` | `--deployment-type=DEPLOYMENT_TYPE` | FLAGS | The deployment type for the reserved capacity. |
+| `gcloud compute future-reservations update` | `--description=DESCRIPTION` | FLAGS | An optional description of the future reservation to create. |
+| `gcloud compute future-reservations update` | `--[no-]enable-emergent-maintenance` | FLAGS | Emergent maintenance flag for the reservation, which enrolls all the underlying vms, hosts and SB infrastructure to receive emergent maintenance notifications in advance. |
+| `gcloud compute future-reservations update` | `--planning-status=PLANNING_STATUS` | FLAGS | The planning status of the future reservation. |
+| `gcloud compute future-reservations update` | `--[no-]require-specific-reservation` | FLAGS | Indicate whether the auto-created reservations can be consumed by VMs with "any reservation" defined. |
+| `gcloud compute future-reservations update` | `--reservation-name=RESERVATION_NAME` | FLAGS | Name of reservations where the capacity is provisioned at the time of delivery of future reservations. |
+| `gcloud compute future-reservations update` | `--scheduling-type=SCHEDULING_TYPE` | FLAGS | Maintenance for the reserved capacity. |
+| `gcloud compute future-reservations update` | `--total-count=TOTAL_COUNT` | FLAGS | The total number of instances for which capacity assurance is requested at a future time period. |
+| `gcloud compute future-reservations update` | `--zone=ZONE` | FLAGS | Zone of the future reservation to update. |
+| `gcloud compute future-reservations update` | `--auto-created-reservations-delete-time=AUTO_CREATED_RESERVATIONS_DELETE_TIME` | FLAGS | Automatically deletes an auto-created reservations at a specific time. |
+| `gcloud compute future-reservations update` | `--auto-created-reservations-duration=AUTO_CREATED_RESERVATIONS_DURATION` | FLAGS | Automatically deletes an auto-created reservations after a specified number of days, hours, minutes, or seconds. |
+| `gcloud compute future-reservations update` | `--clear-name-prefix` | FLAGS | Clears the name prefix for the system generated reservations. |
+| `gcloud compute future-reservations update` | `--name-prefix=NAME_PREFIX` | FLAGS | A name prefix for the auto-created reservations when capacity is delivered at the start time. |
+| `gcloud compute future-reservations update` | `--clear-share-settings` | FLAGS | Clear share settings on future reservation. |
+| `gcloud compute future-reservations update` | `--share-setting=SHARE_SETTING` | FLAGS | Specify if this future reservation is shared, and if so, the type of sharing. |
+| `gcloud compute future-reservations update` | `--share-with=PROJECT,[PROJECT,...]` | FLAGS | If this future reservation is shared, provide a comma-separated list of projects that this future reservation is shared with. |
+| `gcloud compute future-reservations update` | `--commitment-name=COMMITMENT_NAME` | FLAGS | Name of commitment covering the delivered reservation at the time of delivery of future reservations. |
+| `gcloud compute future-reservations update` | `--commitment-plan=COMMITMENT_PLAN` | FLAGS | The plan for this commitment to be created, which determines duration and discount rate. |
+| `gcloud compute future-reservations update` | `--previous-commitment-terms=PREVIOUS_COMMITMENT_TERMS` | FLAGS | Applicable only if future reservation will deliver to an existing reservation with a ramp plan. |
+| `gcloud compute future-reservations update` | `--machine-type=MACHINE_TYPE` | FLAGS | The predefined or custom machine type that you want to reserve. |
+| `gcloud compute future-reservations update` | `--min-cpu-platform=MIN_CPU_PLATFORM` | FLAGS | Optional minimum CPU platform of the reservation to create. |
+| `gcloud compute future-reservations update` | `--accelerator=[count=COUNT],[type=TYPE]` | FLAGS | Manage the configuration of the type and number of accelerator cards attached. count The number of accelerators to attach to each instance in the reservation. type The specific type (e.g. nvidia-tesla-k80 for nVidia Tesla K80) of accelerator to attach to instances in the reservation. |
+| `gcloud compute future-reservations update` | `--clear-accelerator` | FLAGS | Remove all accelerators from the future reservation. |
+| `gcloud compute future-reservations update` | `--clear-local-ssd` | FLAGS | Remove all local ssd information on the future reservation. |
+| `gcloud compute future-reservations update` | `--local-ssd=[count=COUNT],[interface=INTERFACE],[size=SIZE]` | FLAGS | Manage the size and the interface of local SSD to use. |
+| `gcloud compute future-reservations update` | `--start-time=START_TIME` | FLAGS | Start time of the Future Reservation. |
+| `gcloud compute future-reservations update` | `--duration=DURATION` | FLAGS | Alternate way of specifying time in the number of seconds to terminate capacity request relative to the start time of a request. |
+| `gcloud compute future-reservations update` | `--end-time=END_TIME` | FLAGS | End time of the Future Reservation. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `cancel` / `delete` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`FUTURE_RESERVATION_ID`), also in their descriptions.
 - Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Corrected from the official docs (runnable form only; the help text above is verbatim): the `list` example ("To list all Compute Engine future reservations") passes the positional argument `my-future-reservation`, but the `list` SYNOPSIS takes no positional arguments; the runnable form drops it (use `--filter` to narrow the list).
+- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the `list` example ("To list all Compute Engine future reservations") passes the positional argument `my-future-reservation`, but the `list` SYNOPSIS takes no positional arguments; the runnable form drops it (use `--filter` to narrow the list).
 - Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.

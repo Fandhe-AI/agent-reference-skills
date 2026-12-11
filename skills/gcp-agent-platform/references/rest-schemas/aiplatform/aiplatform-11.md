@@ -8,6 +8,46 @@ source: https://aiplatform.googleapis.com/$discovery/rest?version=v1
 
 Message types referenced by the methods listed under `references/rest/aiplatform/`.
 
+### `GoogleCloudAiplatformV1SandboxEnvironmentTemplate`
+
+- The specification of a SandboxEnvironmentTemplate. A SandboxEnvironmentTemplate defines a template for creating SandboxEnvironments.
+- Version: v1
+
+### `GoogleCloudAiplatformV1SandboxEnvironmentTemplateCustomContainerEnvironment`
+
+- The customized sandbox runtime environment for BYOC.
+- Version: v1
+
+### `GoogleCloudAiplatformV1SandboxEnvironmentTemplateCustomContainerSpec`
+
+- Specification for deploying from a custom container image.
+- Version: v1
+
+### `GoogleCloudAiplatformV1SandboxEnvironmentTemplateDefaultContainerEnvironment`
+
+- The default sandbox runtime environment for default container workloads.
+- Version: v1
+
+### `GoogleCloudAiplatformV1SandboxEnvironmentTemplateEgressControlConfig`
+
+- Configuration for egress control of sandbox instances.
+- Version: v1
+
+### `GoogleCloudAiplatformV1SandboxEnvironmentTemplateEgressControlConfigDnsPeeringConfig`
+
+- Configuration for peering a customer's private DNS zone so that sandbox egress can resolve customer-internal domains via the customer VPC.
+- Version: v1
+
+### `GoogleCloudAiplatformV1SandboxEnvironmentTemplateNetworkPort`
+
+- Represents a network port in a container.
+- Version: v1
+
+### `GoogleCloudAiplatformV1SandboxEnvironmentTemplateResourceRequirements`
+
+- Message to define resource requests and limits (mirroring Kubernetes) for each sandbox instance created from this template.
+- Version: v1
+
 ### `GoogleCloudAiplatformV1SavedQuery`
 
 - A SavedQuery is a view of the dataset. It references a subset of annotations by problem type and filters.
@@ -651,93 +691,108 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 - Training pipeline will perform following transformation functions. \* The categorical string as is--no change to case, punctuation, spelling, tense, and so on. \* Convert the category name to a dictionary lookup index and generate an embedding for each index. \* Categories that appear less than 5 times in the training dataset are treated as the "unknown" category. The "unknown" category gets its own special lookup index and resulting embedding.
 - Version: v1
 
-### `GoogleCloudAiplatformV1SchemaTrainingjobDefinitionAutoMlTablesInputsTransformationNumericArrayTransformation`
+### Shape of `GoogleCloudAiplatformV1SandboxEnvironmentTemplate`
 
-- Treats the column as numerical array and performs following transformation functions. \* All transformations for Numerical types applied to the average of the all elements. \* The average of empty arrays is treated as zero.
-- Version: v1
-
-### `GoogleCloudAiplatformV1SchemaTrainingjobDefinitionAutoMlTablesInputsTransformationNumericTransformation`
-
-- Training pipeline will perform following transformation functions. \* The value converted to float32. \* The z_score of the value. \* log(value+1) when the value is greater than or equal to 0. Otherwise, this transformation is not applied and the value is considered a missing value. \* z_score of log(value+1) when the value is greater than or equal to 0. Otherwise, this transformation is not applied and the value is considered a missing value. \* A boolean value that indicates whether the value is valid.
-- Version: v1
-
-### `GoogleCloudAiplatformV1SchemaTrainingjobDefinitionAutoMlTablesInputsTransformationTextArrayTransformation`
-
-- Treats the column as text array and performs following transformation functions. \* Concatenate all text values in the array into a single text value using a space (" ") as a delimiter, and then treat the result as a single text value. Apply the transformations for Text columns. \* Empty arrays treated as an empty text.
-- Version: v1
-
-### `GoogleCloudAiplatformV1SchemaTrainingjobDefinitionAutoMlTablesInputsTransformationTextTransformation`
-
-- Training pipeline will perform following transformation functions. \* The text as is--no change to case, punctuation, spelling, tense, and so on. \* Tokenize text to words. Convert each words to a dictionary lookup index and generate an embedding for each index. Combine the embedding of all elements into a single embedding using the mean. \* Tokenization is based on unicode script boundaries. \* Missing values get their own lookup index and resulting embedding. \* Stop-words receive no special treatment and are not removed.
-- Version: v1
-
-### `GoogleCloudAiplatformV1SchemaTrainingjobDefinitionAutoMlTablesInputsTransformationTimestampTransformation`
-
-- Training pipeline will perform following transformation functions. \* Apply the transformation functions for Numerical columns. \* Determine the year, month, day,and weekday. Treat each value from the \* timestamp as a Categorical column. \* Invalid numerical values (for example, values that fall outside of a typical timestamp range, or are extreme values) receive no special treatment and are not removed.
-- Version: v1
-
-### `GoogleCloudAiplatformV1SchemaTrainingjobDefinitionAutoMlTablesMetadata`
-
-- Model metadata specific to AutoML Tables.
-- Version: v1
-
-### `GoogleCloudAiplatformV1SchemaTrainingjobDefinitionAutoMlTextClassification`
-
-- A TrainingJob that trains and uploads an AutoML Text Classification Model.
-- Version: v1
-
-### `GoogleCloudAiplatformV1SchemaTrainingjobDefinitionAutoMlTextClassificationInputs`
-
-- Version: v1
-
-### `GoogleCloudAiplatformV1SchemaTrainingjobDefinitionAutoMlTextExtraction`
-
-- A TrainingJob that trains and uploads an AutoML Text Extraction Model.
-- Version: v1
-
-### `GoogleCloudAiplatformV1SchemaTrainingjobDefinitionAutoMlTextExtractionInputs`
-
-- Version: v1
-
-### Shape of `GoogleCloudAiplatformV1SavedQuery`
-
-Generated from the Discovery schema (not in the official docs); values show each field type:
+Generated from the Discovery schema (not in the official docs); values show each field type, and the JSON shows the shape only (not a request to send as is):
 
 ```json
 {
-  "annotationFilter": "string",
-  "annotationSpecCount": "integer (int32)",
   "createTime": "string (google-datetime)",
+  "customContainerEnvironment": "GoogleCloudAiplatformV1SandboxEnvironmentTemplateCustomContainerEnvironment",
+  "defaultContainerEnvironment": "GoogleCloudAiplatformV1SandboxEnvironmentTemplateDefaultContainerEnvironment",
   "displayName": "string",
-  "etag": "string",
-  "metadata": "any",
+  "egressControlConfig": "GoogleCloudAiplatformV1SandboxEnvironmentTemplateEgressControlConfig",
+  "ingressControlConfig": "GoogleCloudAiplatformV1PrivateServiceConnectConfig",
   "name": "string",
-  "problemType": "string",
-  "supportAutomlTraining": "boolean",
+  "state": "string enum",
   "updateTime": "string (google-datetime)"
 }
 ```
 
-### Example `GoogleCloudAiplatformV1SavedQuery` value
+### Example `GoogleCloudAiplatformV1SandboxEnvironmentTemplate` value
 
-Generated from the field types (not in the official docs): a JSON value that matches the table, with empty strings, `0` (`1` where the description allows only positive values), `false`, empty arrays and objects, and for an enum its first value other than `*_UNSPECIFIED`. int64 values are JSON strings, as in the Discovery `format`. It shows the JSON shape only; it is not a request to send as is (fill in the values the method needs, and omit output-only fields in requests).
+Generated from the field types (not in the official docs): a JSON value that matches the table, with empty strings, `0` (`1` where the description allows only positive values), `false`, empty arrays and objects (a nested object is left empty, so its required fields are not shown), and for an enum its first value. int64 values are JSON strings, as in the Discovery `format`. It shows the JSON shape only; it is not a request to send as is (fill in the values the method needs, and omit output-only fields in requests). A required string field (`Required.` in its description) takes a placeholder in capitals named after the field, for example `DISPLAY_NAME`; replace it with your value.
 
 ```json
 {
-  "annotationFilter": "",
-  "annotationSpecCount": 0,
-  "createTime": "2026-01-01T00:00:00Z",
-  "displayName": "",
-  "etag": "",
-  "metadata": null,
+  "createTime": "",
+  "customContainerEnvironment": {},
+  "defaultContainerEnvironment": {},
+  "displayName": "DISPLAY_NAME",
+  "egressControlConfig": {},
+  "ingressControlConfig": {},
   "name": "",
-  "problemType": "",
-  "supportAutomlTraining": false,
-  "updateTime": "2026-01-01T00:00:00Z"
+  "state": "UNSPECIFIED",
+  "updateTime": ""
 }
 ```
 
 ## Options / Props
+
+### `GoogleCloudAiplatformV1SandboxEnvironmentTemplate` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `createTime` | string (google-datetime) | Output only. The timestamp when this SandboxEnvironmentTemplate was created. |
+| `customContainerEnvironment` | GoogleCloudAiplatformV1SandboxEnvironmentTemplateCustomContainerEnvironment | The sandbox environment for custom container workloads. |
+| `defaultContainerEnvironment` | GoogleCloudAiplatformV1SandboxEnvironmentTemplateDefaultContainerEnvironment | The sandbox environment for default container workloads. |
+| `displayName` | string | Required. The display name of the SandboxEnvironmentTemplate. |
+| `egressControlConfig` | GoogleCloudAiplatformV1SandboxEnvironmentTemplateEgressControlConfig | Optional. The configuration for egress control of this template. |
+| `ingressControlConfig` | GoogleCloudAiplatformV1PrivateServiceConnectConfig | Optional. The configuration for private ingress (PSC-E) of this template. When set, the sandbox router is exposed privately via a PSC service attachment so VPC-SC customers can connect from their VPC over a private endpoint instead of the public internet. The resulting service attachment is surfaced on `SandboxEnvironment.connection_info.service_attachment`. Only the PSC-E (service-attachment/ingress) portion of `PrivateServiceConnectConfig` applies here: `enable_private_service_connect` and `project_allowlist` (the consumer projects allowed to connect). The nested `psc_interface_config` (PSC-I / egress) is not used for sandbox ingress; sandbox egress is configured via `egress_control_config` instead. |
+| `name` | string | Identifier. The resource name of the SandboxEnvironmentTemplate. Format: `projects/{project}/locations/{location}/reasoningEngines/{reasoning_engine}/sandboxEnvironmentTemplates/{sandbox_environment_template}` |
+| `state` | string enum | Output only. The state of the sandbox environment template. Values: `UNSPECIFIED`, `PROVISIONING`, `ACTIVE`, `DEPROVISIONING`, `DELETED`, `FAILED`. |
+| `updateTime` | string (google-datetime) | Output only. The timestamp when this SandboxEnvironmentTemplate was most recently updated. |
+
+### `GoogleCloudAiplatformV1SandboxEnvironmentTemplateCustomContainerEnvironment` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `customContainerSpec` | GoogleCloudAiplatformV1SandboxEnvironmentTemplateCustomContainerSpec | The specification of the custom container environment. |
+| `ports` | `array<GoogleCloudAiplatformV1SandboxEnvironmentTemplateNetworkPort>` | Ports to expose from the container. |
+| `resources` | GoogleCloudAiplatformV1SandboxEnvironmentTemplateResourceRequirements | Resource requests and limits for the container. |
+
+### `GoogleCloudAiplatformV1SandboxEnvironmentTemplateCustomContainerSpec` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `imageUri` | string | Required. The Artifact Registry Docker image URI (e.g., us-central1-docker.pkg.dev/my-project/my-repo/my-image:tag) of the container image that is to be run on each worker replica. |
+
+### `GoogleCloudAiplatformV1SandboxEnvironmentTemplateDefaultContainerEnvironment` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `defaultContainerCategory` | string enum | Required. The category of the default container image. Values: `DEFAULT_CONTAINER_CATEGORY_UNSPECIFIED`, `DEFAULT_CONTAINER_CATEGORY_COMPUTER_USE`, `DEFAULT_CONTAINER_CATEGORY_SHELL_SANDBOX`. |
+| `resources` | GoogleCloudAiplatformV1SandboxEnvironmentTemplateResourceRequirements | Optional. Resource requests and limits for the default container. |
+
+### `GoogleCloudAiplatformV1SandboxEnvironmentTemplateEgressControlConfig` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `dnsPeeringConfigs` | `array<GoogleCloudAiplatformV1SandboxEnvironmentTemplateEgressControlConfigDnsPeeringConfig>` | Optional. DNS peering configurations that allow sandbox egress to resolve customer-internal domains via the customer VPC. |
+| `internetAccess` | boolean | Optional. Whether to allow internet access. |
+| `networkAttachment` | string | Optional. The name of the customer VPC `NetworkAttachment` used to draw a PSC interface IP into the customer VPC for sandbox egress. |
+
+### `GoogleCloudAiplatformV1SandboxEnvironmentTemplateEgressControlConfigDnsPeeringConfig` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `domain` | string | Required. The DNS name suffix of the zone being peered to, e.g., "my-internal-domain.corp.". Must end with a dot. |
+| `targetNetwork` | string | Required. The VPC network name in the target_project where the DNS zone specified by `domain` is visible. |
+| `targetProject` | string | Required. The project ID hosting the Cloud DNS managed zone that contains the `domain`. The Vertex AI Service Agent requires the dns.peer role on this project. |
+
+### `GoogleCloudAiplatformV1SandboxEnvironmentTemplateNetworkPort` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `port` | integer (int32) | Optional. Port number to expose. This must be a valid port number, between 1 and 65535. |
+| `protocol` | string enum | Optional. Protocol for port. Defaults to TCP if not specified. Values: `PROTOCOL_UNSPECIFIED`, `TCP`, `UDP`. `PROTOCOL_UNSPECIFIED` defaults to `TCP`. |
+
+### `GoogleCloudAiplatformV1SandboxEnvironmentTemplateResourceRequirements` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `limits` | `map<string, string>` | Optional. The maximum amounts of compute resources allowed. Keys are resource names (e.g., "cpu", "memory"). Values are quantities (e.g., "500m", "1Gi"). |
+| `requests` | `map<string, string>` | Optional. The requested amounts of compute resources. Keys are resource names (e.g., "cpu", "memory"). Values are quantities (e.g., "250m", "512Mi"). |
 
 ### `GoogleCloudAiplatformV1SavedQuery` fields
 
@@ -799,7 +854,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `disableRetries` | boolean | Optional. Indicates if the job should retry for internal errors after the job starts running. If true, overrides `Scheduling.restart_job_on_worker_restart` to false. |
 | `maxWaitDuration` | string (google-duration) | Optional. This is the maximum duration that a job will wait for the requested resources to be provisioned if the scheduling strategy is set to \[Strategy.DWS_FLEX_START\]. If set to 0, the job will wait indefinitely. The default is 24 hours. |
 | `restartJobOnWorkerRestart` | boolean | Optional. Restarts the entire CustomJob if a worker gets restarted. This feature can be used by distributed training jobs that are not resilient to workers leaving and joining a job. |
-| `strategy` | string enum | Optional. This determines which type of scheduling strategy to use. Values: `STRATEGY_UNSPECIFIED`, `ON_DEMAND`, `LOW_COST`, `STANDARD`, `SPOT`, `FLEX_START`. |
+| `strategy` | string enum | Optional. This determines which type of scheduling strategy to use. Values: `STRATEGY_UNSPECIFIED`, `ON_DEMAND` (deprecated, see Notes), `LOW_COST` (deprecated, see Notes), `STANDARD`, `SPOT`, `FLEX_START`. `STRATEGY_UNSPECIFIED` defaults to `STANDARD`. |
 | `timeout` | string (google-duration) | Optional. The maximum job running time. The default is 7 days. |
 
 ### `GoogleCloudAiplatformV1Schema` fields
@@ -1227,9 +1282,9 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `enterpriseDatastore` | string | The uri of the Vertex AI Search data source. Deprecated. Use vertex_ai_search_datastore instead. REST JSON field name: `vertexAiSearchDatastore` (`vertex_ai_search_datastore` in the description). |
+| `enterpriseDatastore` | string | The uri of the Vertex AI Search data source. Deprecated. Use vertex_ai_search_datastore instead. REST JSON field name of the replacement (a separate field with its own type; see its row): `vertexAiSearchDatastore` (`vertex_ai_search_datastore` in the description). |
 | `inlineContext` | string | The grounding text passed inline with the Predict API. It can support up to 1 million bytes. |
-| `type` | string enum | The type of the grounding checking source. Values: `UNSPECIFIED`, `WEB`, `ENTERPRISE`, `VERTEX_AI_SEARCH`, `INLINE`. |
+| `type` | string enum | The type of the grounding checking source. Values: `UNSPECIFIED`, `WEB`, `ENTERPRISE` (deprecated, see Notes), `VERTEX_AI_SEARCH`, `INLINE`. |
 | `vertexAiSearchDatastore` | string | The uri of the Vertex AI Search data source. |
 
 ### `GoogleCloudAiplatformV1SchemaPredictParamsImageClassificationPredictionParams` fields
@@ -1915,71 +1970,13 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `columnName` | string | — |
 
-### `GoogleCloudAiplatformV1SchemaTrainingjobDefinitionAutoMlTablesInputsTransformationNumericArrayTransformation` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `columnName` | string | — |
-| `invalidValuesAllowed` | boolean | If invalid values is allowed, the training pipeline will create a boolean feature that indicated whether the value is valid. Otherwise, the training pipeline will discard the input row from trainining data. |
-
-### `GoogleCloudAiplatformV1SchemaTrainingjobDefinitionAutoMlTablesInputsTransformationNumericTransformation` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `columnName` | string | — |
-| `invalidValuesAllowed` | boolean | If invalid values is allowed, the training pipeline will create a boolean feature that indicated whether the value is valid. Otherwise, the training pipeline will discard the input row from trainining data. |
-
-### `GoogleCloudAiplatformV1SchemaTrainingjobDefinitionAutoMlTablesInputsTransformationTextArrayTransformation` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `columnName` | string | — |
-
-### `GoogleCloudAiplatformV1SchemaTrainingjobDefinitionAutoMlTablesInputsTransformationTextTransformation` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `columnName` | string | — |
-
-### `GoogleCloudAiplatformV1SchemaTrainingjobDefinitionAutoMlTablesInputsTransformationTimestampTransformation` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `columnName` | string | — |
-| `invalidValuesAllowed` | boolean | If invalid values is allowed, the training pipeline will create a boolean feature that indicated whether the value is valid. Otherwise, the training pipeline will discard the input row from trainining data. |
-| `timeFormat` | string | The format in which that time field is expressed. The time_format must either be one of: \* `unix-seconds` \* `unix-milliseconds` \* `unix-microseconds` \* `unix-nanoseconds` (for respectively number of seconds, milliseconds, microseconds and nanoseconds since start of the Unix epoch); or be written in `strftime` syntax. If time_format is not set, then the default format is RFC 3339 `date-time` format, where `time-offset` = `"Z"` (e.g. 1985-04-12T23:20:50.52Z) |
-
-### `GoogleCloudAiplatformV1SchemaTrainingjobDefinitionAutoMlTablesMetadata` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `evaluatedDataItemsBigqueryUri` | string | BigQuery destination uri for exported evaluated examples. |
-| `trainCostMilliNodeHours` | string (int64) | Output only. The actual training cost of the model, expressed in milli node hours, i.e. 1,000 value in this field means 1 node hour. Guaranteed to not exceed the train budget. |
-
-### `GoogleCloudAiplatformV1SchemaTrainingjobDefinitionAutoMlTextClassification` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `inputs` | GoogleCloudAiplatformV1SchemaTrainingjobDefinitionAutoMlTextClassificationInputs | The input parameters of this TrainingJob. |
-
-### `GoogleCloudAiplatformV1SchemaTrainingjobDefinitionAutoMlTextClassificationInputs` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `multiLabel` | boolean | — |
-
-### `GoogleCloudAiplatformV1SchemaTrainingjobDefinitionAutoMlTextExtraction` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `inputs` | GoogleCloudAiplatformV1SchemaTrainingjobDefinitionAutoMlTextExtractionInputs | The input parameters of this TrainingJob. |
-
 ## Notes
 
-- Generated from the Discovery document(s) v1 of `aiplatform` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/aiplatform.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/aiplatform.v1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (heading suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
-- Deprecated: `GoogleCloudAiplatformV1SchemaPredictParamsGroundingConfig.disableAttribution` (`deprecated: true` in the Discovery document). The Discovery document states no replacement.
-- Deprecated: `GoogleCloudAiplatformV1SchemaPredictParamsGroundingConfigSourceEntry.enterpriseDatastore` (`deprecated: true` in the Discovery document). Replacement or status stated in the description: "Use vertex_ai_search_datastore instead." REST JSON field name: `vertexAiSearchDatastore` (`vertex_ai_search_datastore` in the description).
+- Generated from the Discovery document(s) v1 of `aiplatform` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/aiplatform.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/aiplatform.v1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Deprecated enum values: a value marked "(deprecated)" in a Values list is marked deprecated in the Discovery document (its `enumDeprecated` entry, or an `enumDescriptions` entry that begins with "Deprecated"); where that entry reads "Deprecated: Use `X` instead.", the mark names `X`. Use the named replacement, or a value that is not deprecated, in new requests.
 - Google-internal links in the Discovery descriptions (short links `go/`, `b/`, `cs/`, `google3/` and `yaqs/`, their `http://` forms such as `http://go/...`, and links to Google-internal hosts such as `*.corp.google.com` and `*.googleplex.com`, with or without a scheme) are replaced with `(internal link)`; they are not reachable outside Google.
+- Deprecated: `GoogleCloudAiplatformV1SchemaPredictParamsGroundingConfig.disableAttribution` (`deprecated: true` in the Discovery document). The Discovery document states no replacement.
+- Deprecated: `GoogleCloudAiplatformV1SchemaPredictParamsGroundingConfigSourceEntry.enterpriseDatastore` (`deprecated: true` in the Discovery document). Replacement or status stated in the description: "Use vertex_ai_search_datastore instead." REST JSON field name of the replacement (a separate field with its own type; see its row): `vertexAiSearchDatastore` (`vertex_ai_search_datastore` in the description).
 - Source: https://aiplatform.googleapis.com/$discovery/rest?version=v1 (https://developers.google.com/discovery)
 
 ## Related

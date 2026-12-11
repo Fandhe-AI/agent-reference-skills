@@ -6,7 +6,7 @@ source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/backend-servi
 
 ## Signature / Usage
 
-GA commands show the full `gcloud help` text; alpha and beta commands show NAME and SYNOPSIS (use `gcloud alpha|beta <command> --help` for the rest).
+GA commands show the full `gcloud help` text; alpha and beta commands show NAME and SYNOPSIS, plus EXAMPLES for commands that have no GA version, shown under one track only (the beta command when it exists, otherwise the alpha command; use `gcloud alpha|beta <command> --help` for the rest).
 
 ### gcloud compute backend-services update-backend
 
@@ -422,6 +422,13 @@ NOTES
         $ gcloud beta compute backend-services update-backend
 ```
 
+Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders; for each required choice it uses the first alternative (`--instance-group=INSTANCE_GROUP`); check the target first with the `describe` command of the same group where it exists (see Notes).
+
+```bash
+gcloud compute backend-services update-backend BACKEND_SERVICE_NAME_ID \
+    --instance-group=INSTANCE_GROUP
+```
+
 ### gcloud beta compute backend-services add-backend
 
 ```text
@@ -643,6 +650,31 @@ SYNOPSIS
         BACKEND_SERVICE_NAME [NAME ...] [--regexp=REGEXP, -r REGEXP]
         [--filter=EXPRESSION] [--limit=LIMIT] [--page-size=PAGE_SIZE]
         [--sort-by=[FIELD,...]] [--uri] [GCLOUD_WIDE_FLAG ...]
+
+EXAMPLES
+    To get the effective security policies of backend_service with name
+    example-backend_service, run:
+
+        $ gcloud beta compute backend-services \
+            get-effective-security-policies example-backend_service
+
+    To show all fields of the security policy, please show in JSON format with
+    option --format=json
+
+    To list more the fields of the effective security policy rules in table
+    format, run:
+
+        $ gcloud beta compute backend-services \
+            get-effective-security-policies example-backend_service \
+            --format="table(
+          type,
+          security_policy_name,
+          priority,
+          description,
+          action,
+          preview,
+          expression,
+          src_ip_ranges.list():label=SRC_RANGES)"
 ```
 
 ### gcloud beta compute backend-services get-health
@@ -1398,10 +1430,58 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud compute backend-services update-backend` | `BACKEND_SERVICE_NAME` | POSITIONAL ARGUMENTS | Name of the backend service to operate on. |
+| `gcloud compute backend-services update-backend` | `--instance-group=INSTANCE_GROUP` | REQUIRED FLAGS | Name of the instance group to update in the backend service. |
+| `gcloud compute backend-services update-backend` | `--instance-group-region=INSTANCE_GROUP_REGION` | REQUIRED FLAGS | Region of the instance group to update in the backend service. |
+| `gcloud compute backend-services update-backend` | `--instance-group-zone=INSTANCE_GROUP_ZONE` | REQUIRED FLAGS | Zone of the instance group to update in the backend service. |
+| `gcloud compute backend-services update-backend` | `--network-endpoint-group=NETWORK_ENDPOINT_GROUP` | REQUIRED FLAGS | Name of the network endpoint group to update in the backend service. |
+| `gcloud compute backend-services update-backend` | `--network-endpoint-group-zone=NETWORK_ENDPOINT_GROUP_ZONE` | REQUIRED FLAGS | Zone of the network endpoint group to update in the backend service. |
+| `gcloud compute backend-services update-backend` | `--balancing-mode=BALANCING_MODE` | OPTIONAL FLAGS | Defines how to measure whether a backend can handle additional traffic or is fully loaded. |
+| `gcloud compute backend-services update-backend` | `--capacity-scaler=CAPACITY_SCALER` | OPTIONAL FLAGS | Scales down the target capacity (max utilization, max rate, or max connections) without changing the target capacity. |
+| `gcloud compute backend-services update-backend` | `--description=DESCRIPTION` | OPTIONAL FLAGS | An optional, textual description for the backend. |
+| `gcloud compute backend-services update-backend` | `--failover` | OPTIONAL FLAGS | Designates whether this is a failover backend. |
+| `gcloud compute backend-services update-backend` | `--max-utilization=MAX_UTILIZATION` | OPTIONAL FLAGS | Defines the maximum target for average utilization of the backend instance group. |
+| `gcloud compute backend-services update-backend` | `--preference=PREFERENCE` | OPTIONAL FLAGS | This parameter specifies whether a backend should be fully utilized before sending traffic to backends with the default preference. |
+| `gcloud compute backend-services update-backend` | `--traffic-duration=TRAFFIC_DURATION` | OPTIONAL FLAGS | The expected traffic duration for this service. |
+| `gcloud compute backend-services update-backend` | `--clear-custom-metrics` | OPTIONAL FLAGS | Clears current list of CUSTOM\_METRICS. |
+| `gcloud compute backend-services update-backend` | `--custom-metrics=[CUSTOM_METRICS,...]` | OPTIONAL FLAGS | List of custom metrics that are used for CUSTOM\_METRICS balancing mode and WEIGHTED\_ROUND\_ROBIN locality load balancing policy. |
+| `gcloud compute backend-services update-backend` | `--custom-metrics-file=[CUSTOM_METRICS,...]` | OPTIONAL FLAGS | File path to json file with custom metrics that are used for CUSTOM\_METRICS balancing mode and WEIGHTED\_ROUND\_ROBIN locality load balancing policy. |
+| `gcloud compute backend-services update-backend` | `--global` | OPTIONAL FLAGS | If set, the backend service is global. |
+| `gcloud compute backend-services update-backend` | `--region=REGION` | OPTIONAL FLAGS | Region of the backend service to operate on. |
+| `gcloud compute backend-services update-backend` | `--max-connections=MAX_CONNECTIONS` | OPTIONAL FLAGS | Maximum concurrent connections that the backend can handle. |
+| `gcloud compute backend-services update-backend` | `--max-connections-per-endpoint=MAX_CONNECTIONS_PER_ENDPOINT` | OPTIONAL FLAGS | Only valid for network endpoint group backends. |
+| `gcloud compute backend-services update-backend` | `--max-connections-per-instance=MAX_CONNECTIONS_PER_INSTANCE` | OPTIONAL FLAGS | Only valid for instance group backends. |
+| `gcloud compute backend-services update-backend` | `--max-in-flight-requests=MAX_IN_FLIGHT_REQUESTS` | OPTIONAL FLAGS | Maximum number of in-flight requests that the backend can handle. |
+| `gcloud compute backend-services update-backend` | `--max-in-flight-requests-per-endpoint=MAX_IN_FLIGHT_REQUESTS_PER_ENDPOINT` | OPTIONAL FLAGS | Only valid for network endpoint group backends. |
+| `gcloud compute backend-services update-backend` | `--max-in-flight-requests-per-instance=MAX_IN_FLIGHT_REQUESTS_PER_INSTANCE` | OPTIONAL FLAGS | Only valid for instance group backends. |
+| `gcloud compute backend-services update-backend` | `--max-rate=MAX_RATE` | OPTIONAL FLAGS | Maximum number of HTTP requests per second (RPS) that the backend can handle. |
+| `gcloud compute backend-services update-backend` | `--max-rate-per-endpoint=MAX_RATE_PER_ENDPOINT` | OPTIONAL FLAGS | Only valid for network endpoint group backends. |
+| `gcloud compute backend-services update-backend` | `--max-rate-per-instance=MAX_RATE_PER_INSTANCE` | OPTIONAL FLAGS | Only valid for instance group backends. |
+| `gcloud beta compute backend-services get-effective-security-policies` | `BACKEND_SERVICE_NAME` | POSITIONAL ARGUMENTS | Name of the backend service to get effective security policies. |
+| `gcloud beta compute backend-services get-effective-security-policies` | `[NAME ...]` | POSITIONAL ARGUMENTS | (DEPRECATED) If provided, show details for the specified names and/or URIs of resources. |
+| `gcloud beta compute backend-services get-effective-security-policies` | `--regexp=REGEXP, -r REGEXP` | FLAGS | (DEPRECATED) Regular expression to filter the names of the results on. |
+| `gcloud beta compute backend-services get-effective-security-policies` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud beta compute backend-services get-effective-security-policies` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud beta compute backend-services get-effective-security-policies` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud beta compute backend-services get-effective-security-policies` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud beta compute backend-services get-effective-security-policies` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud alpha compute backend-services set-security-policy` | `BACKEND_SERVICE_NAME` | POSITIONAL ARGUMENTS | Name of the backend service to operate on. |
+| `gcloud alpha compute backend-services set-security-policy` | `--security-policy=SECURITY_POLICY` | REQUIRED FLAGS | The security policy that will be set for this backend service. |
+| `gcloud alpha compute backend-services set-security-policy` | `--global` | OPTIONAL FLAGS | If set, the backend service is global. |
+| `gcloud alpha compute backend-services set-security-policy` | `--region=REGION` | OPTIONAL FLAGS | Region of the backend service to operate on. |
+
 ## Notes
 
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Adapted from the official docs: the help of `gcloud compute backend-services update-backend` have no EXAMPLES in any release track on this page; this page adds a minimal example after each help text, built from the SYNOPSIS: the required positional arguments and flags only, with placeholders (`*_ID` for resource arguments, the metavar for flags, and the first value for flags that take one of a list of values); optional arguments are left out. Before running `gcloud compute backend-services update-backend`, which change resources or send a request, check the target with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
+- The EXAMPLES of alpha / beta commands that have no GA version (under the beta command when it exists, otherwise under the alpha command) are verbatim from `gcloud alpha|beta <command> --help` of Google Cloud CLI 593.0.0 (retrieved 2026-12-01).
+- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14): the NAME and SYNOPSIS of every command and the full help text of GA commands; the EXAMPLES of alpha / beta commands that have no GA version come from their `--help` (see the EXAMPLES line). Release tracks on this page: alpha, beta, ga.
+- Deprecated alpha / beta commands (the 593.0.0 help marks them `(DEPRECATED)` at the start of the DESCRIPTION, which this page leaves out for alpha and beta commands; quoted verbatim): `gcloud alpha compute backend-services set-security-policy`: "This command is deprecated and will not be promoted to beta. Please use "gcloud beta backend-services update" instead.". Do not start new work with them; use the command that the quote names, where it names one.
+- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS. The minimal examples after the help text of commands without EXAMPLES are not from `gcloud help` (see the Adapted from line above).
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/backend-services (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
