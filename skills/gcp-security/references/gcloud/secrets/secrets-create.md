@@ -60,7 +60,7 @@ EXAMPLES
 
         $ printf "s3cr3t" | gcloud secrets create my-secret --data-file=- \
             --replication-policy=user-managed \
-            --locations=us-central1,us-east1
+            --locations=us-central1,us-east1 --project=PROJECT_ID
 
     Create a new secret named 'my-secret' in 'us-central1' and 'us-east1' with
     the value "s3cr3t" in PowerShell (Note: PowerShell will add a newline to
@@ -68,7 +68,7 @@ EXAMPLES
 
         $ Write-Output "s3cr3t" | gcloud secrets create my-secret \
             --data-file=- --replication-policy=user-managed \
-            --locations=us-central1,us-east1
+            --locations=us-central1,us-east1 --project=PROJECT_ID
 
     Create a secret with an automatic replication policy and a next rotation
     time:

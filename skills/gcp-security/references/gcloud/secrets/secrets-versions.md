@@ -42,8 +42,8 @@ EXAMPLES
     base64-encoded and decode:
 
         $ gcloud secrets versions access VERSION_ID --secret=SECRET_ID \
-            --format='get(payload.data)' | tr '_-' '/+' | base64 -d \
-            --project=PROJECT_ID
+            --project=PROJECT_ID \
+            --format='get(payload.data)' | tr '_-' '/+' | base64 -d
 
 POSITIONAL ARGUMENTS
      Version resource - Numeric secret version to access or a configured alias
@@ -132,15 +132,15 @@ EXAMPLES
     Create a new version of an existing secret named 'my-secret' with secret
     data "s3cr3t":
 
-        $ printf "s3cr3t" | gcloud secrets versions add my-secret \
-            --data-file=-
+        $ printf "s3cr3t" | gcloud secrets versions add SECRET_ID \
+            --project=PROJECT_ID --data-file=-
 
     Create a new version of an existing secret named 'my-secret' with secret
     data "s3cr3t" using PowerShell (Note: PowerShell will add a newline to the
     resulting secret):
 
-        $ Write-Output "s3cr3t" | gcloud secrets versions add my-secret \
-            --data-file=-
+        $ Write-Output "s3cr3t" | gcloud secrets versions add SECRET_ID \
+            --project=PROJECT_ID --data-file=-
 
     Create a new version of an existing secret named 'SECRET_ID' with secret
     data from a file:
