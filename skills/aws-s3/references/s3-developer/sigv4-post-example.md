@@ -25,23 +25,25 @@ The example uses the following example credentials the signature calculations. Y
 
 The following POST policy supports uploads to Amazon S3 with specific conditions.
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```json
- 1. { "expiration": "2015-12-30T12:00:00.000Z",
- 2.   "conditions": [
- 3.     {"bucket": "sigv4examplebucket"},
- 4.     ["starts-with", "$key", "user/user1/"],
- 5.     {"acl": "public-read"},
- 6.     {"success_action_redirect": "http://sigv4examplebucket.s3.amazonaws.com/successful_upload.html"},
- 7.     ["starts-with", "$Content-Type", "image/"],
- 8.     {"x-amz-meta-uuid": "14365123651274"},
- 9.     {"x-amz-server-side-encryption": "AES256"},
-10.     ["starts-with", "$x-amz-meta-tag", ""],
-11. 
-12.     {"x-amz-credential": "AKIAIOSFODNN7EXAMPLE/20151229/us-east-1/s3/aws4_request"},
-13.     {"x-amz-algorithm": "AWS4-HMAC-SHA256"},
-14.     {"x-amz-date": "20151229T000000Z" }
-15.   ]
-16. }
+{ "expiration": "2015-12-30T12:00:00.000Z",
+  "conditions": [
+    {"bucket": "sigv4examplebucket"},
+    ["starts-with", "$key", "user/user1/"],
+    {"acl": "public-read"},
+    {"success_action_redirect": "http://sigv4examplebucket.s3.amazonaws.com/successful_upload.html"},
+    ["starts-with", "$Content-Type", "image/"],
+    {"x-amz-meta-uuid": "14365123651274"},
+    {"x-amz-server-side-encryption": "AES256"},
+    ["starts-with", "$x-amz-meta-tag", ""],
+
+    {"x-amz-credential": "AKIAIOSFODNN7EXAMPLE/20151229/us-east-1/s3/aws4_request"},
+    {"x-amz-algorithm": "AWS4-HMAC-SHA256"},
+    {"x-amz-date": "20151229T000000Z" }
+  ]
+}
 ```
 
 This POST policy sets the following conditions on the request:
@@ -56,8 +58,10 @@ This POST policy sets the following conditions on the request:
 
 The following is a Base64-encoded version of this POST policy. You use this value as your StringToSign in signature calculation.
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```
-1. eyAiZXhwaXJhdGlvbiI6ICIyMDE1LTEyLTMwVDEyOjAwOjAwLjAwMFoiLA0KICAiY29uZGl0aW9ucyI6IFsNCiAgICB7ImJ1Y2tldCI6ICJzaWd2NGV4YW1wbGVidWNrZXQifSwNCiAgICBbInN0YXJ0cy13aXRoIiwgIiRrZXkiLCAidXNlci91c2VyMS8iXSwNCiAgICB7ImFjbCI6ICJwdWJsaWMtcmVhZCJ9LA0KICAgIHsic3VjY2Vzc19hY3Rpb25fcmVkaXJlY3QiOiAiaHR0cDovL3NpZ3Y0ZXhhbXBsZWJ1Y2tldC5zMy5hbWF6b25hd3MuY29tL3N1Y2Nlc3NmdWxfdXBsb2FkLmh0bWwifSwNCiAgICBbInN0YXJ0cy13aXRoIiwgIiRDb250ZW50LVR5cGUiLCAiaW1hZ2UvIl0sDQogICAgeyJ4LWFtei1tZXRhLXV1aWQiOiAiMTQzNjUxMjM2NTEyNzQifSwNCiAgICB7IngtYW16LXNlcnZlci1zaWRlLWVuY3J5cHRpb24iOiAiQUVTMjU2In0sDQogICAgWyJzdGFydHMtd2l0aCIsICIkeC1hbXotbWV0YS10YWciLCAiIl0sDQoNCiAgICB7IngtYW16LWNyZWRlbnRpYWwiOiAiQUtJQUlPU0ZPRE5ON0VYQU1QTEUvMjAxNTEyMjkvdXMtZWFzdC0xL3MzL2F3czRfcmVxdWVzdCJ9LA0KICAgIHsieC1hbXotYWxnb3JpdGhtIjogIkFXUzQtSE1BQy1TSEEyNTYifSwNCiAgICB7IngtYW16LWRhdGUiOiAiMjAxNTEyMjlUMDAwMDAwWiIgfQ0KICBdDQp9
+eyAiZXhwaXJhdGlvbiI6ICIyMDE1LTEyLTMwVDEyOjAwOjAwLjAwMFoiLA0KICAiY29uZGl0aW9ucyI6IFsNCiAgICB7ImJ1Y2tldCI6ICJzaWd2NGV4YW1wbGVidWNrZXQifSwNCiAgICBbInN0YXJ0cy13aXRoIiwgIiRrZXkiLCAidXNlci91c2VyMS8iXSwNCiAgICB7ImFjbCI6ICJwdWJsaWMtcmVhZCJ9LA0KICAgIHsic3VjY2Vzc19hY3Rpb25fcmVkaXJlY3QiOiAiaHR0cDovL3NpZ3Y0ZXhhbXBsZWJ1Y2tldC5zMy5hbWF6b25hd3MuY29tL3N1Y2Nlc3NmdWxfdXBsb2FkLmh0bWwifSwNCiAgICBbInN0YXJ0cy13aXRoIiwgIiRDb250ZW50LVR5cGUiLCAiaW1hZ2UvIl0sDQogICAgeyJ4LWFtei1tZXRhLXV1aWQiOiAiMTQzNjUxMjM2NTEyNzQifSwNCiAgICB7IngtYW16LXNlcnZlci1zaWRlLWVuY3J5cHRpb24iOiAiQUVTMjU2In0sDQogICAgWyJzdGFydHMtd2l0aCIsICIkeC1hbXotbWV0YS10YWciLCAiIl0sDQoNCiAgICB7IngtYW16LWNyZWRlbnRpYWwiOiAiQUtJQUlPU0ZPRE5ON0VYQU1QTEUvMjAxNTEyMjkvdXMtZWFzdC0xL3MzL2F3czRfcmVxdWVzdCJ9LA0KICAgIHsieC1hbXotYWxnb3JpdGhtIjogIkFXUzQtSE1BQy1TSEEyNTYifSwNCiAgICB7IngtYW16LWRhdGUiOiAiMjAxNTEyMjlUMDAwMDAwWiIgfQ0KICBdDQp9
 ```
 
 When you copy/paste the preceding policy, it should have carriage returns and new lines for your computed hash to match this value (ie. ASCII text, with CRLF line terminators).
@@ -73,41 +77,41 @@ The following example form specifies the preceding POST policy and supports a PO
 > [!NOTE]
 > You must update the bucket name, dates, credential, policy, and signature with valid values for this to successfully upload to S3.
 
-Adapted (not in the official docs): the form `action` uses `https://` instead of `http://`.
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed; the form `action` uses `https://` instead of `http://`.
 
 ```xml
- 1. <html>
- 2.   <head>
- 3.     
- 4.     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
- 5.     
- 6.   </head>
- 7.   <body>
- 8. 
- 9.   <form action="https://sigv4examplebucket.s3.amazonaws.com/" method="post" enctype="multipart/form-data">
-10.     Key to upload: 
-11.     <input type="input"  name="key" value="user/user1/${filename}" /><br />
-12.     <input type="hidden" name="acl" value="public-read" />
-13.     <input type="hidden" name="success_action_redirect" value="http://sigv4examplebucket.s3.amazonaws.com/successful_upload.html" />
-14.     Content-Type: 
-15.     <input type="input"  name="Content-Type" value="image/jpeg" /><br />
-16.     <input type="hidden" name="x-amz-meta-uuid" value="14365123651274" /> 
-17.     <input type="hidden" name="x-amz-server-side-encryption" value="AES256" /> 
-18.     <input type="text"   name="X-Amz-Credential" value="AKIAIOSFODNN7EXAMPLE/20151229/us-east-1/s3/aws4_request" />
-19.     <input type="text"   name="X-Amz-Algorithm" value="AWS4-HMAC-SHA256" />
-20.     <input type="text"   name="X-Amz-Date" value="20151229T000000Z" />
-21. 
-22.     Tags for File: 
-23.     <input type="input"  name="x-amz-meta-tag" value="" /><br />
-24.     <input type="hidden" name="Policy" value='{{<Base64-encoded policy string>}}' />
-25.     <input type="hidden" name="X-Amz-Signature" value="{{<signature-value>}}" />
-26.     File: 
-27.     <input type="file"   name="file" /> <br />
-28.     <!-- The elements after this will be ignored -->
-29.     <input type="submit" name="submit" value="Upload to Amazon S3" />
-30.   </form>
-31.   
-32. </html>
+<html>
+  <head>
+    
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    
+  </head>
+  <body>
+
+  <form action="https://sigv4examplebucket.s3.amazonaws.com/" method="post" enctype="multipart/form-data">
+    Key to upload: 
+    <input type="input"  name="key" value="user/user1/${filename}" /><br />
+    <input type="hidden" name="acl" value="public-read" />
+    <input type="hidden" name="success_action_redirect" value="http://sigv4examplebucket.s3.amazonaws.com/successful_upload.html" />
+    Content-Type: 
+    <input type="input"  name="Content-Type" value="image/jpeg" /><br />
+    <input type="hidden" name="x-amz-meta-uuid" value="14365123651274" /> 
+    <input type="hidden" name="x-amz-server-side-encryption" value="AES256" /> 
+    <input type="text"   name="X-Amz-Credential" value="AKIAIOSFODNN7EXAMPLE/20151229/us-east-1/s3/aws4_request" />
+    <input type="text"   name="X-Amz-Algorithm" value="AWS4-HMAC-SHA256" />
+    <input type="text"   name="X-Amz-Date" value="20151229T000000Z" />
+
+    Tags for File: 
+    <input type="input"  name="x-amz-meta-tag" value="" /><br />
+    <input type="hidden" name="Policy" value='{{<Base64-encoded policy string>}}' />
+    <input type="hidden" name="X-Amz-Signature" value="{{<signature-value>}}" />
+    File: 
+    <input type="file"   name="file" /> <br />
+    <!-- The elements after this will be ignored -->
+    <input type="submit" name="submit" value="Upload to Amazon S3" />
+  </form>
+  
+</html>
 ```
 
 The post parameters are case insensitive. For example, you can specify `x-amz-signature` or `X-Amz-Signature`.
@@ -115,6 +119,7 @@ The post parameters are case insensitive. For example, you can specify `x-amz-si
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/developerguide/sigv4-post-example.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/developerguide/sigv4-post-example.md; retrieved 2026-12-02; guide Document history latest entry 2026-06-15)
+- Adapted (not in the official docs): the Markdown twin of the source puts display line numbers (`1.`, `2.`, ...) at the start of every line of 3 code blocks; they are removed so the code can be copied as it is (the rendered page shows the same code without them). The code is otherwise unchanged unless another Adapted line says so.
 - The examples intentionally make the uploaded object publicly readable (`public-read` ACL), so anyone can read it; in production keep the object private and grant access with narrower permissions.
 - The access key ID and secret access key in the examples are the AWS documentation placeholders (`AKIAIOSFODNN7EXAMPLE`, `wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY`) and example values, not real credentials.
 - Adapted (not in the official docs): the form `action` is `https://sigv4examplebucket.s3.amazonaws.com/` instead of the source's `http://` URL, so that the upload and its signed form fields are not sent in clear text. The `success_action_redirect` value stays `http://` because the POST policy and its signature cover it.

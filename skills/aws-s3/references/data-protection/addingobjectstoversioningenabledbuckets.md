@@ -37,13 +37,16 @@ For information about using other AWS SDKs, see the [AWS Developer Center](https
 
 When you add an object to a versioning-enabled bucket, Amazon S3 returns the version ID of the object in the `x-amz-version-id` response header, as shown in the following example.
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```
-1. x-amz-version-id: 3/L4kqtJlcpXroDTDmJ+rmSpXd3dIbrHY
+x-amz-version-id: 3/L4kqtJlcpXroDTDmJ+rmSpXd3dIbrHY
 ```
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/AddingObjectstoVersioningEnabledBuckets.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/AddingObjectstoVersioningEnabledBuckets.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Adapted (not in the official docs): the Markdown twin of the source puts display line numbers (`1.`, `2.`, ...) at the start of every line of 1 code block; they are removed so the code can be copied as it is (the rendered page shows the same code without them). The code is otherwise unchanged unless another Adapted line says so.
 - Omitted: the diagram images, because this skill does not keep images.
 - Distance: this page is about adding objects to versioning-enabled Amazon S3 buckets; for Cloudflare R2 see cloudflare-storage, for Google Cloud Storage see gcp-storage, and for Supabase Storage see supabase.
 

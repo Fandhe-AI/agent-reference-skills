@@ -72,19 +72,25 @@ This example uses the following:
 - Key Name ‐ `homepage.html`
 The URL is as follows:
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```
-1. http://s3.us-east-1.amazonaws.com/example.com/homepage.html
+http://s3.us-east-1.amazonaws.com/example.com/homepage.html
 ```
 The request is as follows:
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```http
-1. GET /example.com/homepage.html HTTP/1.1
-2. Host: s3.us-east-1.amazonaws.com
+GET /example.com/homepage.html HTTP/1.1
+Host: s3.us-east-1.amazonaws.com
 ```
 The request with HTTP 1.0 and omitting the `Host` header is as follows:
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```http
-1. GET /example.com/homepage.html HTTP/1.0
+GET /example.com/homepage.html HTTP/1.0
 ```
 
 For information about DNS-compatible names, see [General purpose bucket naming rules](https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucketnamingrules.html). For more information about keys, see [Keys](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html#BasicsKeys).
@@ -98,14 +104,18 @@ This example uses the following:
 - **Key name** ‐ `homepage.html`
 The URL is as follows:
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```
-1. http://amzn-s3-demo-bucket1.s3.eu-west-1.amazonaws.com/homepage.html
+http://amzn-s3-demo-bucket1.s3.eu-west-1.amazonaws.com/homepage.html
 ```
 The request is as follows:
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```http
-1. GET /homepage.html HTTP/1.1
-2. Host: amzn-s3-demo-bucket1.s3.eu-west-1.amazonaws.com
+GET /homepage.html HTTP/1.1
+Host: amzn-s3-demo-bucket1.s3.eu-west-1.amazonaws.com
 ```
 
 **Example – CNAME alias method**
@@ -117,14 +127,18 @@ This example uses the following:
 - **Key name** ‐ `homepage.html`
 The URL is as follows:
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```
-1. http://www.example.com/homepage.html
+http://www.example.com/homepage.html
 ```
 The example is as follows:
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```http
-1. GET /homepage.html HTTP/1.1
-2. Host: www.example.com
+GET /homepage.html HTTP/1.1
+Host: www.example.com
 ```
 
 ### Customizing Amazon S3 URLs with CNAME records
@@ -135,19 +149,23 @@ Your bucket name must be the same as the CNAME. For example, if you create a CNA
 
 The CNAME DNS record should alias your domain name to the appropriate virtual hosted–style hostname. For example, if your bucket name and domain name are `images.example.com` and your bucket is in the US East (N. Virginia) Region, the CNAME record should alias to `images.example.com.s3.us-east-1.amazonaws.com`.
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```
-1. images.example.com CNAME 			images.example.com.s3.us-east-1.amazonaws.com.
+images.example.com CNAME 			images.example.com.s3.us-east-1.amazonaws.com.
 ```
 
 Amazon S3 uses the hostname to determine the bucket name. So the CNAME and the bucket name must be the same. For example, suppose that you have configured `www.example.com` as a CNAME for `www.example.com.s3.us-east-1.amazonaws.com`. When you access `http://www.example.com`, Amazon S3 receives a request similar to the following:
 
 **Example**
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```http
-1. GET / HTTP/1.1
-2. Host: www.example.com
-3. Date: {{date}}
-4. Authorization: {{signatureValue}}
+GET / HTTP/1.1
+Host: www.example.com
+Date: {{date}}
+Authorization: {{signatureValue}}
 ```
 
 Amazon S3 sees only the original hostname `www.example.com` and is unaware of the CNAME mapping used to resolve the request.
@@ -253,6 +271,7 @@ For all other Regions, the path-style syntax requires that you use the Region-sp
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/VirtualHosting.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/VirtualHosting.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Adapted (not in the official docs): the Markdown twin of the source puts display line numbers (`1.`, `2.`, ...) at the start of every line of 9 code blocks; they are removed so the code can be copied as it is (the rendered page shows the same code without them). The code is otherwise unchanged unless another Adapted line says so.
 - Adapted (not in the official docs): the SSL wildcard certificate note recommended HTTP as a workaround for bucket names containing dots; it now recommends dot-free bucket names or CloudFront so that HTTPS is kept. The CNAME alias example named the bucket `example.com` while the Host and URL were `www.example.com`; the bucket name was changed to `www.example.com` to match. In the path-style example the bucket name `www.example.com` did not match the `/example.com/` request path, so it was changed to `example.com`.
 
 ## Related

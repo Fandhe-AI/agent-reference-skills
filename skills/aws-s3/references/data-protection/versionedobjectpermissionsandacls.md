@@ -18,11 +18,13 @@ Likewise, to get the permissions of a specific object version, you must specify 
 **Example — Retrieving the permissions for a specified object version**  
 In the following example, Amazon S3 returns the permissions for the key, `my-image.jpg`, version ID, `DVBH40Nr8X8gUMLUo`.  
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```http
-1. GET /my-image.jpg?versionId=DVBH40Nr8X8gUMLUo&acl HTTP/1.1
-2. Host: bucket.s3.amazonaws.com
-3. Date: Wed, 28 Oct 2009 22:32:00 GMT
-4. Authorization: AWS AKIAIOSFODNN7EXAMPLE:0RQf4/cRonhpaBX5sCYVf1bNRuU
+GET /my-image.jpg?versionId=DVBH40Nr8X8gUMLUo&acl HTTP/1.1
+Host: bucket.s3.amazonaws.com
+Date: Wed, 28 Oct 2009 22:32:00 GMT
+Authorization: AWS AKIAIOSFODNN7EXAMPLE:0RQf4/cRonhpaBX5sCYVf1bNRuU
 ```
 
 For more information, see [GetObjectAcl](https://docs.aws.amazon.com/AmazonS3/latest/API/RESTObjectGETacl.html) in the *Amazon Simple Storage Service API Reference*.
@@ -30,6 +32,7 @@ For more information, see [GetObjectAcl](https://docs.aws.amazon.com/AmazonS3/la
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/VersionedObjectPermissionsandACLs.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/VersionedObjectPermissionsandACLs.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Adapted (not in the official docs): the Markdown twin of the source puts display line numbers (`1.`, `2.`, ...) at the start of every line of 1 code block; they are removed so the code can be copied as it is (the rendered page shows the same code without them). The code is otherwise unchanged unless another Adapted line says so.
 - Text taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/about-object-ownership.html (retrieved 2026-12-02): the note before the example quotes, verbatim, the second and third sentences of that page's first paragraph, which state the default Object Ownership setting (Bucket owner enforced).
 - Omitted: the "Example — Setting permissions for an object version" paragraph and its `PUT Object versionId acl` request, because the grantee canonical user ID in the paragraph (`b4bf1b36...`) is not the grantee ID in the request body (`a9a7b886...`); making them match would need a value that the source does not show. The `GET Object versionId acl` example remains.
 - The `Authorization` header value is a sample value shown by the source (`AKIAIOSFODNN7EXAMPLE` is the documentation placeholder access key).

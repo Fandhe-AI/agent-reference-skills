@@ -19,24 +19,24 @@ When you create a bucket or an object, Amazon S3 creates a default ACL that gran
 
 **Example**  
 
-Adapted (not in the official docs): the `xsi:type` value `Canonical User` is changed to `CanonicalUser`, the value that the Amazon S3 API uses (see Notes).
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed; the `xsi:type` value `Canonical User` is changed to `CanonicalUser`, the value that the Amazon S3 API uses (see Notes).
 
 ```xml
- 1. <?xml version="1.0" encoding="UTF-8"?>
- 2. <AccessControlPolicy xmlns="http://s3.amazonaws.com/doc/2006-03-01/">
- 3.   <Owner>
- 4.     <ID>*** Owner-Canonical-User-ID ***</ID>
- 5.   </Owner>
- 6.   <AccessControlList>
- 7.     <Grant>
- 8.       <Grantee xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
- 9.                xsi:type="CanonicalUser">
-10.         <ID>*** Owner-Canonical-User-ID ***</ID>
-11.       </Grantee>
-12.       <Permission>FULL_CONTROL</Permission>
-13.     </Grant>
-14.   </AccessControlList>
-15. </AccessControlPolicy>
+<?xml version="1.0" encoding="UTF-8"?>
+<AccessControlPolicy xmlns="http://s3.amazonaws.com/doc/2006-03-01/">
+  <Owner>
+    <ID>*** Owner-Canonical-User-ID ***</ID>
+  </Owner>
+  <AccessControlList>
+    <Grant>
+      <Grantee xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+               xsi:type="CanonicalUser">
+        <ID>*** Owner-Canonical-User-ID ***</ID>
+      </Grantee>
+      <Permission>FULL_CONTROL</Permission>
+    </Grant>
+  </AccessControlList>
+</AccessControlPolicy>
 ```
 
 The sample ACL includes an `Owner` element that identifies the owner by the AWS account's canonical user ID. For instructions on finding your canonical user ID, see [Finding an AWS account canonical user ID](https://docs.aws.amazon.com/AmazonS3/latest/userguide/acl-overview.html#finding-canonical-id). The `Grant` element identifies the grantee (either an AWS account or a predefined group) and the permission granted. This default ACL has one `Grant` element for the owner. You grant permissions by adding `Grant` elements, with each grant identifying the grantee and the permission. 
@@ -199,49 +199,51 @@ The following sample ACL on a bucket identifies the resource owner and a set of 
 
 **Example**  
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```xml
- 1. <?xml version="1.0" encoding="UTF-8"?>
- 2. <AccessControlPolicy xmlns="http://s3.amazonaws.com/doc/2006-03-01/">
- 3.   <Owner>
- 4.     <ID>Owner-canonical-user-ID</ID>
- 5.   </Owner>
- 6.   <AccessControlList>
- 7.     <Grant>
- 8.       <Grantee xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="CanonicalUser">
- 9.         <ID>Owner-canonical-user-ID</ID>
-10.       </Grantee>
-11.       <Permission>FULL_CONTROL</Permission>
-12.     </Grant>
-13.     
-14.     <Grant>
-15.       <Grantee xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="CanonicalUser">
-16.         <ID>user1-canonical-user-ID</ID>
-17.       </Grantee>
-18.       <Permission>WRITE</Permission>
-19.     </Grant>
-20. 
-21.     <Grant>
-22.       <Grantee xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="CanonicalUser">
-23.         <ID>user2-canonical-user-ID</ID>
-24.       </Grantee>
-25.       <Permission>READ</Permission>
-26.     </Grant>
-27. 
-28.     <Grant>
-29.       <Grantee xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="Group">
-30.         <URI>http://acs.amazonaws.com/groups/global/AllUsers</URI> 
-31.       </Grantee>
-32.       <Permission>READ</Permission>
-33.     </Grant>
-34.     <Grant>
-35.       <Grantee xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="Group">
-36.         <URI>http://acs.amazonaws.com/groups/s3/LogDelivery</URI>
-37.       </Grantee>
-38.       <Permission>WRITE</Permission>
-39.     </Grant>
-40. 
-41.   </AccessControlList>
-42. </AccessControlPolicy>
+<?xml version="1.0" encoding="UTF-8"?>
+<AccessControlPolicy xmlns="http://s3.amazonaws.com/doc/2006-03-01/">
+  <Owner>
+    <ID>Owner-canonical-user-ID</ID>
+  </Owner>
+  <AccessControlList>
+    <Grant>
+      <Grantee xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="CanonicalUser">
+        <ID>Owner-canonical-user-ID</ID>
+      </Grantee>
+      <Permission>FULL_CONTROL</Permission>
+    </Grant>
+    
+    <Grant>
+      <Grantee xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="CanonicalUser">
+        <ID>user1-canonical-user-ID</ID>
+      </Grantee>
+      <Permission>WRITE</Permission>
+    </Grant>
+
+    <Grant>
+      <Grantee xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="CanonicalUser">
+        <ID>user2-canonical-user-ID</ID>
+      </Grantee>
+      <Permission>READ</Permission>
+    </Grant>
+
+    <Grant>
+      <Grantee xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="Group">
+        <URI>http://acs.amazonaws.com/groups/global/AllUsers</URI> 
+      </Grantee>
+      <Permission>READ</Permission>
+    </Grant>
+    <Grant>
+      <Grantee xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="Group">
+        <URI>http://acs.amazonaws.com/groups/s3/LogDelivery</URI>
+      </Grantee>
+      <Permission>WRITE</Permission>
+    </Grant>
+
+  </AccessControlList>
+</AccessControlPolicy>
 ```
 
 ### Canned ACL
@@ -281,6 +283,7 @@ S3 Object Ownership is an Amazon S3 bucket-level setting that you can use to bot
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/acl-overview.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/acl-overview.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/acls.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/acls.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29): merged as "Managing access with ACLs" (decision 2026-12-02).
+- Adapted (not in the official docs): the Markdown twin of the source puts display line numbers (`1.`, `2.`, ...) at the start of every line of 2 code blocks; they are removed so the code can be copied as it is (the rendered page shows the same code without them). The code is otherwise unchanged unless another Adapted line says so.
 - The source marks user input placeholders with `{{...}}` (and `{{{{...}}}}` where the value sits inside another placeholder); they are kept verbatim.
 - Corrected from the official docs: the source says "Canonical User"; the first sample ACL uses it as the `xsi:type` value, and the S3 API model (https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/s3/service/2006-03-01/s3-2006-03-01.json, commit `5f67801665323ce243c208079783ed895324e99a` of 2026-11-30; this skill's `references/api/s3/` page `shapes-2.md`, enum `Type`) lists the grantee type values `CanonicalUser`, `AmazonCustomerByEmail` and `Group`, and the second sample ACL on the same page uses `CanonicalUser`.
 - Source inconsistency: in the CloudTrail `aclRequired` table the source lists the row `GetObject | A | A | B | Yes | null | Cross-account access granted by bucket policy` twice. The second copy is kept verbatim; comparing it with the server access logs table (`REST.GET.OBJECT | A | B | B | Yes | - | ...`), its Object owner value is probably `B`, not `A`. Not changed because the source is ambiguous.
