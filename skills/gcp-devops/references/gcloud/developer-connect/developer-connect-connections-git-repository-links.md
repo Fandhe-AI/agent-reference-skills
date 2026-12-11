@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud developer-connect connections git-repository-links create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CONNECTION_ID`), also in its description; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud developer-connect connections git-repository-links create - create a
@@ -27,18 +29,18 @@ DESCRIPTION
 
 EXAMPLES
     To create a git repository link 'my-git-repository-link' in a connection
-    my-connection in us-central1 run:
+    CONNECTION_ID in us-central1 run:
 
         $ gcloud developer-connect connections git-repository-links create \
             my-git-repository-link \
             --clone-uri=https://github.com/my-org/my-repo.git \
-            --connection=my-connection --location=us-central1
+            --connection=CONNECTION_ID --location=us-central1 \
+            --project=PROJECT_ID
 
     Or run:
 
         $ gcloud developer-connect connections git-repository-links create \
-            projects/my-project/locations/us-central1/connections/\
-        my-connection/gitRepositoryLinks/my-git-repository-link \
+            projects/PROJECT_ID/locations/us-central1/connections/CONNECTION_ID/gitRepositoryLinks/my-git-repository-link \
             --clone-uri=https://github.com/my-org/my-repo.git \
             --location=us-central1
 
@@ -182,15 +184,9 @@ NOTES
             create
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
-
-```bash
-gcloud developer-connect connections git-repository-links create projects/my-project/locations/us-central1/connections/my-connection/gitRepositoryLinks/my-git-repository-link \
-    --clone-uri=https://github.com/my-org/my-repo.git \
-    --location=us-central1
-```
-
 ### gcloud developer-connect connections git-repository-links delete
+
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CONNECTION_ID`, `GIT_REPOSITORY_LINK_ID`), also in its description; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -207,12 +203,13 @@ DESCRIPTION
     Delete a single git repository link.
 
 EXAMPLES
-    To delete a git repository link my-git-repository-link in a connection
-    my-connection in location us-central1 run:
+    To delete a git repository link GIT_REPOSITORY_LINK_ID in a connection
+    CONNECTION_ID in location us-central1 run:
 
         $ gcloud developer-connect connections git-repository-links delete \
-            my-git-repository-link --connection=my-connection \
-            --location=us-central1
+            GIT_REPOSITORY_LINK_ID --connection=CONNECTION_ID \
+            --location=us-central1 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      GitRepositoryLink resource - Name of the resource The arguments in this
@@ -307,6 +304,8 @@ NOTES
 
 ### gcloud developer-connect connections git-repository-links describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CONNECTION_ID`, `GIT_REPOSITORY_LINK_ID`); the line that `gcloud help` wraps inside an argument is joined, for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud developer-connect connections git-repository-links describe - get
@@ -321,11 +320,13 @@ DESCRIPTION
     Get details of a single git repository link.
 
 EXAMPLES
-    To get the details of a single git repository link my-git-repository-link
-    in a conenction my-connection in location us-central1 run:
+    To get the details of a single git repository link GIT_REPOSITORY_LINK_ID
+    in a conenction CONNECTION_ID in location us-central1 run:
 
-    $ gcloud developer-connect connections git-repository-links \        describe my-git-repository-link --connection=my-connection \
-        --location=us-central1-a
+    $ gcloud developer-connect connections git-repository-links \
+        describe GIT_REPOSITORY_LINK_ID --connection=CONNECTION_ID \
+        --location=us-central1-a \
+        --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      GitRepositoryLink resource - Name of the resource The arguments in this
@@ -393,9 +394,10 @@ NOTES
 Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined and the corrections listed in Notes are applied.
 
 ```bash
-gcloud developer-connect connections git-repository-links describe my-git-repository-link \
-    --connection=my-connection \
-    --location=us-central1
+gcloud developer-connect connections git-repository-links describe GIT_REPOSITORY_LINK_ID \
+    --connection=CONNECTION_ID \
+    --location=us-central1 \
+    --project=PROJECT_ID
 ```
 
 ### gcloud developer-connect connections git-repository-links fetch-read-token
@@ -871,13 +873,55 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud developer-connect connections git-repository-links create` | `GIT_REPOSITORY_LINK` | POSITIONAL ARGUMENTS | ID of the gitRepositoryLink or fully qualified identifier for the gitRepositoryLink. |
+| `gcloud developer-connect connections git-repository-links create` | `--connection=CONNECTION` | POSITIONAL ARGUMENTS | The connection id of the gitRepositoryLink resource. |
+| `gcloud developer-connect connections git-repository-links create` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location id of the gitRepositoryLink resource. |
+| `gcloud developer-connect connections git-repository-links create` | `--clone-uri=CLONE_URI` | REQUIRED FLAGS | Git Clone URI. |
+| `gcloud developer-connect connections git-repository-links create` | `--annotations=[ANNOTATIONS,...]` | OPTIONAL FLAGS | Allows clients to store small amounts of arbitrary data. |
+| `gcloud developer-connect connections git-repository-links create` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud developer-connect connections git-repository-links create` | `--etag=ETAG` | OPTIONAL FLAGS | This checksum is computed by the server based on the value of other fields, and may be sent on update and delete requests to ensure the client has an up-to-date value before proceeding. |
+| `gcloud developer-connect connections git-repository-links create` | `--labels=[LABELS,...]` | OPTIONAL FLAGS | Labels as key value pairs. |
+| `gcloud developer-connect connections git-repository-links create` | `--request-id=REQUEST_ID` | OPTIONAL FLAGS | An optional request ID to identify requests. |
+| `gcloud developer-connect connections git-repository-links create` | `--validate-only` | OPTIONAL FLAGS | If set, validate the request, but do not actually post it. |
+| `gcloud developer-connect connections git-repository-links delete` | `GIT_REPOSITORY_LINK` | POSITIONAL ARGUMENTS | ID of the gitRepositoryLink or fully qualified identifier for the gitRepositoryLink. |
+| `gcloud developer-connect connections git-repository-links delete` | `--connection=CONNECTION` | POSITIONAL ARGUMENTS | The connection id of the gitRepositoryLink resource. |
+| `gcloud developer-connect connections git-repository-links delete` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location id of the gitRepositoryLink resource. |
+| `gcloud developer-connect connections git-repository-links delete` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud developer-connect connections git-repository-links delete` | `--etag=ETAG` | FLAGS | This checksum is computed by the server based on the value of other fields, and may be sent on update and delete requests to ensure the client has an up-to-date value before proceeding. |
+| `gcloud developer-connect connections git-repository-links delete` | `--request-id=REQUEST_ID` | FLAGS | An optional request ID to identify requests. |
+| `gcloud developer-connect connections git-repository-links delete` | `--validate-only` | FLAGS | If set, validate the request, but do not actually post it. |
+| `gcloud developer-connect connections git-repository-links describe` | `GIT_REPOSITORY_LINK` | POSITIONAL ARGUMENTS | ID of the gitRepositoryLink or fully qualified identifier for the gitRepositoryLink. |
+| `gcloud developer-connect connections git-repository-links describe` | `--connection=CONNECTION` | POSITIONAL ARGUMENTS | The connection id of the gitRepositoryLink resource. |
+| `gcloud developer-connect connections git-repository-links describe` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location id of the gitRepositoryLink resource. |
+| `gcloud developer-connect connections git-repository-links fetch-read-token` | `GIT_REPOSITORY_LINK` | POSITIONAL ARGUMENTS | ID of the gitRepositoryLink or fully qualified identifier for the gitRepositoryLink. |
+| `gcloud developer-connect connections git-repository-links fetch-read-token` | `--connection=CONNECTION` | POSITIONAL ARGUMENTS | The connection id of the gitRepositoryLink resource. |
+| `gcloud developer-connect connections git-repository-links fetch-read-token` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location id of the gitRepositoryLink resource. |
+| `gcloud developer-connect connections git-repository-links fetch-read-write-token` | `GIT_REPOSITORY_LINK` | POSITIONAL ARGUMENTS | ID of the gitRepositoryLink or fully qualified identifier for the gitRepositoryLink. |
+| `gcloud developer-connect connections git-repository-links fetch-read-write-token` | `--connection=CONNECTION` | POSITIONAL ARGUMENTS | The connection id of the gitRepositoryLink resource. |
+| `gcloud developer-connect connections git-repository-links fetch-read-write-token` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location id of the gitRepositoryLink resource. |
+| `gcloud developer-connect connections git-repository-links list` | `--connection=CONNECTION` | REQUIRED FLAGS | ID of the connection or fully qualified identifier for the connection. |
+| `gcloud developer-connect connections git-repository-links list` | `--location=LOCATION` | REQUIRED FLAGS | The location id of the connection resource. |
+| `gcloud developer-connect connections git-repository-links list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud developer-connect connections git-repository-links list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud developer-connect connections git-repository-links list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud developer-connect connections git-repository-links list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud developer-connect connections git-repository-links list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`CONNECTION_ID`, `GIT_REPOSITORY_LINK_ID`), also in their descriptions.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
+- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Corrected from the official docs (runnable form only; the help text above is verbatim): the `describe` example passes `--location=us-central1-a`, a zone, while its text says the location is `us-central1`; the runnable form uses `--location=us-central1`.
-- Corrected from the official docs (runnable form only; the help text above is verbatim): the `fetch-read-token` and `fetch-read-write-token` examples repeat the command name (`fetch-read-token fetch-read-token`), so the second word is taken as GIT_REPOSITORY_LINK and the real link name as an extra argument (gcloud 593.0.0: "unrecognized arguments: my-git-repository-link"); the runnable form drops the repeated word.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the `describe` example passes `--location=us-central1-a`, a zone, while its text says the location is `us-central1`; the runnable form uses `--location=us-central1`.
+- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the `fetch-read-token` and `fetch-read-write-token` examples repeat the command name (`fetch-read-token fetch-read-token`), so the second word is taken as GIT_REPOSITORY_LINK and the real link name as an extra argument (gcloud 593.0.0: "unrecognized arguments: my-git-repository-link"); the runnable form drops the repeated word.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/developer-connect/connections/git-repository-links (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
