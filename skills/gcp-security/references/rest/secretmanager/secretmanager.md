@@ -387,7 +387,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/secrets/{secretsId}`. The Discovery description reads "Required in the URL: names the resource that this method acts on. The resource name of the Secret in the format `projects/*/secrets/*`."; in it, `projects/*/secrets/*` (route of `secretmanager.projects.secrets.patch`) names another route, not this method (see Notes). |
+| `name` | path | string | yes | Required in the URL: names the resource that this method acts on. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/secrets/{secretsId}`. The Discovery description reads "Output only. The resource name of the Secret in the format `projects/*/secrets/*`."; in it, `projects/*/secrets/*` (route of `secretmanager.projects.secrets.patch`) names another route, not this method (see Notes). |
 | `updateMask` | query | string (google-fieldmask) | yes | Required. Specifies the fields to be updated. |
 
 ### `secretmanager.projects.locations.secrets.rotateSecret` parameters
