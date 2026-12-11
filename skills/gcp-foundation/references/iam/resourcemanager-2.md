@@ -6,7 +6,7 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions/resourcemanager
 
 ## Signature / Usage
 
-Predefined roles of `resourcemanager` (role ID, description, included permissions) and, for each permission, the roles that contain it.
+Predefined roles of `resourcemanager` (role ID, description, included permissions) and, for each permission of this service, the roles that contain it. The permissions table covers only the permissions the official page lists for this service (the `resourcemanager.*` namespace). Roles can also include permissions of other services (for example `essentialcontacts.contacts.create` in `roles/resourcemanager.folderAdmin`); those appear only in the per-role Permissions lists, so a permission missing from the table is not evidence that no role grants it.
 
 ### Roles
 
@@ -55,15 +55,17 @@ Predefined roles of `resourcemanager` (role ID, description, included permission
 - Access to create, delete and list TagHolds under a TagValue
 - Permissions (3): `resourcemanager.tagHolds.create`, `resourcemanager.tagHolds.delete`, `resourcemanager.tagHolds.list`
 
-### Example: grant a role
+### Example: inspect a role
 
-Generated example (not in the official docs) granting the first role on this page at its lowest-level resource (Folder):
+Generated example (not in the official docs) describing the first role on this page; it reads the role definition and does not change any IAM policy:
 
 ```bash
-gcloud resource-manager folders add-iam-policy-binding FOLDER_ID \
-  --member="user:EMAIL_ADDRESS" \
-  --role="roles/resourcemanager.folderEditor"
+gcloud iam roles describe roles/resourcemanager.folderEditor
 ```
+
+This page gives no grant command: choose the least-privileged role that covers the task, and grant it on the lowest-level resource listed for that role in its entry above. For the first role on this page that resource is Folder, granted with `gcloud resource-manager folders add-iam-policy-binding`; other roles may list a different resource (for example a project), so use the matching `gcloud ... add-iam-policy-binding` command. To check whether a role can be granted on a specific resource narrower than the folder, list the roles grantable on that resource with `gcloud iam list-grantable-roles RESOURCE`, where `RESOURCE` is the full resource name or URI (the command is covered by the gcp-foundation skill).
+
+## Options / Props
 
 ### Permissions and the roles that contain them
 

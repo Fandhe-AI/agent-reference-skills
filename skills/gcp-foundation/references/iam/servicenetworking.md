@@ -6,7 +6,7 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions/servicenetworki
 
 ## Signature / Usage
 
-Predefined roles of `servicenetworking` (role ID, description, included permissions) and, for each permission, the roles that contain it.
+Predefined roles of `servicenetworking` (role ID, description, included permissions) and, for each permission of this service, the roles that contain it. The permissions table covers only the permissions the official page lists for this service (the `servicenetworking.*` namespace). Roles can also include permissions of other services (for example `resourcemanager.projects.get` in `roles/servicenetworking.admin`); those appear only in the per-role Permissions lists, so a permission missing from the table is not evidence that no role grants it.
 
 ### Roles
 
@@ -36,18 +36,21 @@ Predefined roles of `servicenetworking` (role ID, description, included permissi
 
 #### Service Networking Service Agent (`roles/servicenetworking.serviceAgent`)
 
-- Gives permission to manage network configuration, such as establishing network peering, necessary for service producers > \[!WARNING\] > \*\*Warning:\*\* Do not grant service agent roles to any principals except service agents (https://docs.cloud.google.com/iam/docs/service-agents).
+- Gives permission to manage network configuration, such as establishing network peering, necessary for service producers
+- **Warning:** Do not grant service agent roles to any principals except service agents (https://docs.cloud.google.com/iam/docs/service-agents).
 - Permissions (81): `compute.globalAddresses.get`, `compute.globalAddresses.list`, `compute.globalOperations.get`, `compute.networks.addPeering`, `compute.networks.create`, `compute.networks.delete`, `compute.networks.get`, `compute.networks.list`, `compute.networks.listPeeringRoutes`, `compute.networks.removePeering`, `compute.networks.update`, `compute.networks.updatePeering`, `compute.networks.updatePolicy`, `compute.projects.get`, `compute.regionOperations.get`, `compute.routers.get`, `compute.routers.list`, `compute.routes.list`, `compute.subnetworks.create`, `compute.subnetworks.delete`, `compute.subnetworks.get`, `compute.subnetworks.list`, `dns.changes.create`, `dns.changes.get`, `dns.changes.list`, `dns.dnsKeys.get`, `dns.dnsKeys.list`, `dns.gkeClusters.bindDNSResponsePolicy`, `dns.gkeClusters.bindPrivateDNSZone`, `dns.locations.get`, `dns.locations.list`, `dns.managedZoneOperations.get`, `dns.managedZoneOperations.list`, `dns.managedZones.create`, `dns.managedZones.delete`, `dns.managedZones.get`, `dns.managedZones.getIamPolicy`, `dns.managedZones.list`, `dns.managedZones.update`, `dns.networks.bindDNSResponsePolicy`, `dns.networks.bindPrivateDNSPolicy`, `dns.networks.bindPrivateDNSZone`, `dns.networks.targetWithPeeringZone`, `dns.networks.useHealthSignals`, `dns.operations.cancel`, `dns.operations.delete`, `dns.operations.get`, `dns.operations.list`, `dns.outboundEndpoints.bindPrivateDNSPolicy`, `dns.outboundEndpoints.bindPrivateDNSZone`, `dns.outboundEndpoints.create`, `dns.outboundEndpoints.delete`, `dns.outboundEndpoints.get`, `dns.outboundEndpoints.list`, `dns.outboundEndpoints.update`, `dns.policies.create`, `dns.policies.delete`, `dns.policies.get`, `dns.policies.list`, `dns.policies.listEffectiveTags`, `dns.policies.listTagBindings`, `dns.policies.update`, `dns.projects.get`, `dns.resourceRecordSets.create`, `dns.resourceRecordSets.delete`, `dns.resourceRecordSets.get`, `dns.resourceRecordSets.list`, `dns.resourceRecordSets.update`, `dns.responsePolicies.create`, `dns.responsePolicies.delete`, `dns.responsePolicies.get`, `dns.responsePolicies.list`, `dns.responsePolicies.update`, `dns.responsePolicyRules.create`, `dns.responsePolicyRules.delete`, `dns.responsePolicyRules.get`, `dns.responsePolicyRules.list`, `dns.responsePolicyRules.update`, `networkconnectivity.internalRanges.list`, `resourcemanager.projects.get`, `resourcemanager.projects.list`
 
-### Example: grant a role
+### Example: inspect a role
 
-Generated example (not in the official docs) granting the first role on this page on a whole project (the role entry on this page does not list the lowest-level resources where it can be granted; granting it on a narrower resource, where the role supports that, limits the scope):
+Generated example (not in the official docs) describing the first role on this page; it reads the role definition and does not change any IAM policy:
 
 ```bash
-gcloud projects add-iam-policy-binding PROJECT_ID \
-  --member="user:EMAIL_ADDRESS" \
-  --role="roles/servicenetworking.admin"
+gcloud iam roles describe roles/servicenetworking.admin
 ```
+
+This page gives no grant command: choose the least-privileged role that covers the task, and grant it on the narrowest resource the role supports (this role entry does not list its lowest-level resources). To check whether a role can be granted on a specific resource narrower than the project, list the roles grantable on that resource with `gcloud iam list-grantable-roles RESOURCE`, where `RESOURCE` is the full resource name or URI (the command is covered by the gcp-foundation skill).
+
+## Options / Props
 
 ### Permissions and the roles that contain them
 

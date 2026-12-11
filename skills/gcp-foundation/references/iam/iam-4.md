@@ -6,7 +6,7 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions/iam
 
 ## Signature / Usage
 
-Predefined roles of `iam` (role ID, description, included permissions) and, for each permission, the roles that contain it.
+Predefined roles of `iam` (role ID, description, included permissions) and, for each permission of this service, the roles that contain it. The permissions table covers only the permissions the official page lists for this service (the `iam.*` namespace). Roles can also include permissions of other services (for example `resourcemanager.projects.get` in `roles/iam.admin`); those appear only in the per-role Permissions lists, so a permission missing from the table is not evidence that no role grants it.
 
 ### Roles
 
@@ -159,15 +159,17 @@ Predefined roles of `iam` (role ID, description, included permissions) and, for 
 - IAM workspace pool admin able to bind IAM policies to Dasher accounts.
 - Permissions (4): `iam.googleapis.com/workspacePools.createPolicyBinding`, `iam.googleapis.com/workspacePools.deletePolicyBinding`, `iam.googleapis.com/workspacePools.searchPolicyBindings`, `iam.googleapis.com/workspacePools.updatePolicyBinding`
 
-### Example: grant a role
+### Example: inspect a role
 
-Generated example (not in the official docs) granting the first role on this page at its lowest-level resource (Service Account):
+Generated example (not in the official docs) describing the first role on this page; it reads the role definition and does not change any IAM policy:
 
 ```bash
-gcloud iam service-accounts add-iam-policy-binding SERVICE_ACCOUNT_EMAIL \
-  --member="user:EMAIL_ADDRESS" \
-  --role="roles/iam.serviceAccountAdmin"
+gcloud iam roles describe roles/iam.serviceAccountAdmin
 ```
+
+This page gives no grant command: choose the least-privileged role that covers the task, and grant it on the lowest-level resource listed for that role in its entry above. For the first role on this page that resource is Service Account, granted with `gcloud iam service-accounts add-iam-policy-binding`; other roles may list a different resource (for example a project), so use the matching `gcloud ... add-iam-policy-binding` command. To check whether a role can be granted on a specific resource narrower than the project, list the roles grantable on that resource with `gcloud iam list-grantable-roles RESOURCE`, where `RESOURCE` is the full resource name or URI (the command is covered by the gcp-foundation skill).
+
+## Options / Props
 
 ### Permissions and the roles that contain them
 
