@@ -6,13 +6,14 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions/containerregist
 
 ## Signature / Usage
 
-Predefined roles of `containerregistry` (role ID, description, included permissions) and, for each permission, the roles that contain it.
+Predefined roles of `containerregistry` (role ID, description, included permissions) and, for each permission of this service, the roles that contain it.
 
 ### Roles
 
 #### Container Registry Service Agent (`roles/containerregistry.ServiceAgent`)
 
-- Access for Container Registry > \[!WARNING\] > \*\*Warning:\*\* Do not grant service agent roles to any principals except service agents (https://docs.cloud.google.com/iam/docs/service-agents).
+- Access for Container Registry
+- **Warning:** Do not grant service agent roles to any principals except service agents (https://docs.cloud.google.com/iam/docs/service-agents).
 - Permissions (4): `pubsub.topics.publish`, `storage.objects.get`, `storage.objects.getIamPolicy`, `storage.objects.list`
 
 ### Example: inspect a role
