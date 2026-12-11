@@ -6,7 +6,7 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions/cloudhub
 
 ## Signature / Usage
 
-Predefined roles of `cloudhub` (role ID, description, included permissions) and, for each permission, the roles that contain it.
+Predefined roles of `cloudhub` (role ID, description, included permissions).
 
 ### Roles
 

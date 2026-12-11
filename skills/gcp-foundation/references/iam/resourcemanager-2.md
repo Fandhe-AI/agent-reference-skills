@@ -63,7 +63,7 @@ Generated example (not in the official docs) describing the first role on this p
 gcloud iam roles describe roles/resourcemanager.folderEditor
 ```
 
-This page gives no grant command: choose the least-privileged role that covers the task, and grant it at its lowest-level resource (Folder) with `gcloud resource-manager folders add-iam-policy-binding`. To check whether a role can be granted on a specific resource narrower than the folder, list the roles grantable on that resource with `gcloud iam list-grantable-roles RESOURCE`, where `RESOURCE` is the full resource name or URI (the command is covered by the gcp-foundation skill).
+This page gives no grant command: choose the least-privileged role that covers the task, and grant it on the lowest-level resource listed for that role in its entry above. For the first role on this page that resource is Folder, granted with `gcloud resource-manager folders add-iam-policy-binding`; other roles may list a different resource (for example a project), so use the matching `gcloud ... add-iam-policy-binding` command. To check whether a role can be granted on a specific resource narrower than the folder, list the roles grantable on that resource with `gcloud iam list-grantable-roles RESOURCE`, where `RESOURCE` is the full resource name or URI (the command is covered by the gcp-foundation skill).
 
 ## Options / Props
 
