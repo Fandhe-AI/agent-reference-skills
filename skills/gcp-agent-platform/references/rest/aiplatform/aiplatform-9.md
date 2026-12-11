@@ -1649,14 +1649,14 @@ Authorization: Bearer ACCESS_TOKEN
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
 | `name` | path | string | yes | Identifier. The resource name. Assigned by the server on create. Format: `projects/{project}/locations/{location}/reasoningEngines/{reasoning_engine}/feedbackEntries/{feedback_entry}` Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/reasoningEngines/{reasoningEnginesId}/feedbackEntries/{feedbackEntriesId}`. |
-| `updateMask` | query | string (google-fieldmask) | no | Optional. The field mask that controls which fields are updated. If unset or empty, all mutable fields of the FeedbackEntry are replaced with the values from feedback_entry. In the REST URL, send each path in lowerCamelCase: `feedbackEntry` (see Notes). |
+| `updateMask` | query | string (google-fieldmask) | no | Optional. The field mask that controls which fields are updated. If unset or empty, all mutable fields of the FeedbackEntry are replaced with the values from feedback_entry. |
 
 ### `aiplatform.projects.locations.reasoningEngines.feedbackEntries.updateFeedbackContext` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
 | `name` | path | string | yes | Identifier. The resource name. Assigned by the server on create. Format: `projects/{project}/locations/{location}/reasoningEngines/{reasoning_engine}/feedbackEntries/{feedback_entry}/feedbackContext` Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/reasoningEngines/{reasoningEnginesId}/feedbackEntries/{feedbackEntriesId}/feedbackContext`. |
-| `updateMask` | query | string (google-fieldmask) | no | Optional. The field mask that controls which fields are updated. If unset or empty, all mutable fields of the FeedbackContext are replaced with the values from feedback_context. In the REST URL, send each path in lowerCamelCase: `feedbackContext` (see Notes). |
+| `updateMask` | query | string (google-fieldmask) | no | Optional. The field mask that controls which fields are updated. If unset or empty, all mutable fields of the FeedbackContext are replaced with the values from feedback_context. |
 
 ### `aiplatform.projects.locations.reasoningEngines.get` parameters
 
@@ -1761,7 +1761,7 @@ Authorization: Bearer ACCESS_TOKEN
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
 | `name` | path | string | yes | Identifier. Represents the resource name of the Memory. Format: `projects/{project}/locations/{location}/reasoningEngines/{reasoning_engine}/memories/{memory}` Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/reasoningEngines/{reasoningEnginesId}/memories/{memoriesId}`. |
-| `updateMask` | query | string (google-fieldmask) | no | Optional. Mask specifying which fields to update. The following fields are immutable: \* `scope` \* `memory_type`. In the REST URL, send each path in lowerCamelCase: `memoryType` (see Notes). |
+| `updateMask` | query | string (google-fieldmask) | no | Optional. Mask specifying which fields to update. The following fields are immutable: \* `scope` \* `memory_type` |
 
 ### `aiplatform.projects.locations.reasoningEngines.memories.purge` parameters
 
