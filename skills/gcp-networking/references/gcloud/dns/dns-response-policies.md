@@ -672,7 +672,7 @@ NOTES
 
 ### gcloud dns response-policies rules update
 
-Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder, and the `# pylint: disable=line-too-long` comment, which would make the next line (`--project=PROJECT_ID`) part of the comment, is removed; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -694,7 +694,7 @@ EXAMPLES
 
         $ gcloud dns response-policies rules update myresponsepolicyrule \
             --response-policy="myresponsepolicy" \
-            --dns-name="www.newzone.com." # pylint: disable=line-too-long \
+            --dns-name="www.newzone.com." \
             --project=PROJECT_ID
 
     To update a new response policy rule with local data rrsets, run:
@@ -1222,7 +1222,7 @@ SYNOPSIS
 - Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
 - Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the GKE-scoped `create` example, introduced with "run (alpha/beta)", is written `gcloud dns response-policies create beta myresponsepolicy`; gcloud 593.0.0 rejects it ("unrecognized arguments: myresponsepolicy"). The GA SYNOPSIS lists `--gkeclusters` and `--location`, and the GA command parses without `beta`, so the runnable form drops `beta`.
-- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the first `rules update` example ends with `# pylint: disable=line-too-long`, which is not part of the command; the runnable form omits it.
+- Corrected from the official docs (the first `rules update` example): the example in `gcloud help` has a `# pylint: disable=line-too-long` comment line between the continued lines, which is not part of the command and, in a shell, would turn the following `--project=PROJECT_ID` line into part of the comment; both the help text above and the runnable form omit the comment.
 - Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
