@@ -241,7 +241,7 @@ EXAMPLES
     us-central1:
 
         $ gcloud network-connectivity regional-endpoints describe \
-            REGIONAL_ENDPOINT_ID --region=us-central1 [--project=PROJECT_ID] \
+            REGIONAL_ENDPOINT_ID --region=us-central1 \
             --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
