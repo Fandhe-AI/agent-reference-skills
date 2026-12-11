@@ -1,0 +1,979 @@
+llms_url	product	guide_type	type_by	title	llms_status	pages_listed	sub_llms_listed	llms_chars	full_md_status	full_md_bytes
+https://docs.aws.amazon.com/AL2/latest/relnotes/llms.txt	Amazon Linux 2	Release Notes	title	Amazon Linux 2 Release Notes	200	189	0	29213	yes	773930
+https://docs.aws.amazon.com/ARG/latest/APIReference/llms.txt	AWS Resource Groups Resource Groups	API Reference	title	AWS Resource Groups Resource Groups API Reference	200	48	0	8845	yes	242744
+https://docs.aws.amazon.com/ARG/latest/userguide/llms.txt	AWS Resource Groups	User Guide	title	AWS Resource Groups User Guide	200	44	0	7619	yes	641833
+https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/llms.txt	AWS CloudFormation	API Reference	title	AWS CloudFormation API Reference	200	191	0	38087	yes	843764
+https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/llms.txt	AWS CloudFormation	Template Reference	title	AWS CloudFormation Template Reference	200	330	272	92769	yes	1623114
+https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/llms.txt	AWS CloudFormation	User Guide	title	AWS CloudFormation User Guide	200	235	0	53765	yes	3123575
+https://docs.aws.amazon.com/AWSEC2/latest/APIReference/llms.txt	Amazon Elastic Compute Cloud	API Reference	title	Amazon Elastic Compute Cloud API Reference	200	1838	0	342980	yes	6281924
+https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/llms.txt	Amazon Elastic Compute Cloud	User Guide	title	Amazon Elastic Compute Cloud User Guide	200	737	0	153324	yes	6645061
+https://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/llms.txt	Amazon Simple Queue Service	API Reference	title	Amazon Simple Queue Service API Reference	200	39	0	7401	yes	297052
+https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/llms.txt	Amazon Simple Queue Service	Developer Guide	title	Amazon Simple Queue Service Developer Guide	200	196	0	49964	yes	1324244
+https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/llms.txt	Amazon CloudFront	Developer Guide	title	Amazon CloudFront Developer Guide	200	341	0	78612	yes	2814401
+https://docs.aws.amazon.com/AmazonCloudWatch/latest/APIReference/llms.txt	Amazon CloudWatch	API Reference	title	Amazon CloudWatch API Reference	200	121	0	23718	yes	597814
+https://docs.aws.amazon.com/AmazonCloudWatch/latest/cli/llms.txt	Amazon CloudWatch	Command Line Reference	title	Amazon CloudWatch Command Line Reference	200	17	0	3167	yes	110585
+https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/llms.txt	Amazon CloudWatch Logs	User Guide	title	Amazon CloudWatch Logs User Guide	200	292	0	62375	yes	1725391
+https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/llms.txt	Amazon CloudWatch	User Guide	title	Amazon CloudWatch User Guide	200	1284	0	306992	yes	10054510
+https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/llms.txt	Amazon CloudWatch Logs	API Reference	title	Amazon CloudWatch Logs API Reference	200	244	0	48761	yes	1081754
+https://docs.aws.amazon.com/AmazonECR/latest/APIReference/llms.txt	Amazon Elastic Container Registry	API Reference	title	Amazon Elastic Container Registry API Reference	200	127	0	22780	yes	588878
+https://docs.aws.amazon.com/AmazonECR/latest/public/llms.txt	Amazon ECR Public	User Guide	title	Amazon ECR Public User Guide	200	44	0	10271	yes	212411
+https://docs.aws.amazon.com/AmazonECR/latest/userguide/llms.txt	Amazon ECR	User Guide	title	Amazon ECR User Guide	200	140	0	26681	yes	838632
+https://docs.aws.amazon.com/AmazonECRPublic/latest/APIReference/llms.txt	Amazon Elastic Container Registry Public	API Reference	title	Amazon Elastic Container Registry Public API Reference	200	84	0	16817	yes	370602
+https://docs.aws.amazon.com/AmazonECS/latest/APIReference/llms.txt	Amazon Elastic Container Service	API Reference	title	Amazon Elastic Container Service API Reference	200	331	0	62077	yes	1756759
+https://docs.aws.amazon.com/AmazonECS/latest/bestpracticesguide/llms.txt	Amazon Elastic Container Service	Best Practices Guide	title	Amazon Elastic Container Service Best Practices Guide	200	0	0	22836	no (200 text/html)	-
+https://docs.aws.amazon.com/AmazonECS/latest/developerguide/llms.txt	Amazon Elastic Container Service	Developer Guide	title	Amazon Elastic Container Service Developer Guide	200	587	0	132135	yes	4583253
+https://docs.aws.amazon.com/AmazonElastiCache/latest/APIReference/llms.txt	Amazon ElastiCache	API Reference	title	Amazon ElastiCache API Reference	200	159	0	30122	yes	677952
+https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/llms.txt	Amazon ElastiCache	User Guide	title	Amazon ElastiCache User Guide	200	405	0	84410	yes	2891535
+https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/llms.txt	Amazon Relational Database Service	API Reference	title	Amazon Relational Database Service API Reference	200	310	0	57274	yes	1873351
+https://docs.aws.amazon.com/AmazonRDS/latest/AuroraMySQLReleaseNotes/llms.txt	Amazon Aurora	Release Notes	title	Amazon Aurora Release Notes for Aurora MySQL	200	168	0	37606	yes	1178000
+https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/llms.txt	Amazon Aurora	Release Notes	title	Amazon Aurora Release Notes for Aurora PostgreSQL	200	8	0	1524	yes	1835717
+https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/llms.txt	Amazon Aurora	User Guide	title	Amazon Aurora User Guide for Aurora	200	1013	0	233403	yes	10235065
+https://docs.aws.amazon.com/AmazonRDS/latest/OracleReleaseNotes/llms.txt	Amazon Relational Database Service Amazon RDS for Oracle	Release Notes	title	Amazon Relational Database Service Amazon RDS for Oracle Release Notes	200	9	0	1468	yes	7511491
+https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/llms.txt	Amazon Relational Database Service Amazon RDS for PostgreSQL	Release Notes	title	Amazon Relational Database Service Amazon RDS for PostgreSQL Release Notes	200	6	0	1155	yes	579060
+https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/llms.txt	Amazon Relational Database Service	User Guide	title	Amazon Relational Database Service User Guide	200	1412	0	317967	yes	10759954
+https://docs.aws.amazon.com/AmazonRDS/latest/gettingstartedguide/llms.txt	Amazon Relational Database Service	Getting Started Guide	title	Amazon Relational Database Service Getting Started Guide	200	24	0	5127	yes	91195
+https://docs.aws.amazon.com/AmazonS3/latest/API/llms.txt	Amazon S3	API Reference	title	Amazon S3 API Reference	200	757	0	132336	yes	3885070
+https://docs.aws.amazon.com/AmazonS3/latest/developerguide/llms.txt	Amazon Simple Storage Service	Developer Guide	title	Amazon Simple Storage Service Developer Guide	200	239	0	45831	yes	2719582
+https://docs.aws.amazon.com/AmazonS3/latest/s3-outposts/llms.txt	Amazon S3 on Outposts	User Guide	title	Amazon S3 on Outposts User Guide	200	73	0	15667	yes	408356
+https://docs.aws.amazon.com/AmazonS3/latest/userguide/llms.txt	Amazon Simple Storage Service	User Guide	title	Amazon Simple Storage Service User Guide	200	874	0	187462	yes	7391097
+https://docs.aws.amazon.com/AmazonSimpleDB/latest/DeveloperGuide/llms.txt	Amazon SimpleDB	Developer Guide	title	Amazon SimpleDB Developer Guide	200	79	0	14262	yes	228767
+https://docs.aws.amazon.com/AmazonSynthetics/latest/APIReference/llms.txt	Amazon CloudWatch Synthetics	API Reference	title	Amazon CloudWatch Synthetics Welcome	200	62	0	12589	yes	223644
+https://docs.aws.amazon.com/CDI-SDK/latest/ug/llms.txt	AWS Cloud Digital Interface Software Development Kit	User Guide	title	AWS Cloud Digital Interface Software Development Kit User Guide	200	4	0	879	yes	8281
+https://docs.aws.amazon.com/EDI/latest/eco-support-guide/llms.txt	EDI Cloud Operations Support Guide EDI Cloud Operations Support Concepts and Procedures	Other	-	EDI Cloud Operations Support Guide EDI Cloud Operations Support Concepts and Procedures	200	33	0	5076	yes	70262
+https://docs.aws.amazon.com/IAM/latest/APIReference/llms.txt	AWS Identity and Access Management	API Reference	title	AWS Identity and Access Management API Reference	200	253	0	47270	yes	1292093
+https://docs.aws.amazon.com/IAM/latest/UserGuide/llms.txt	AWS Identity and Access Management	User Guide	title	AWS Identity and Access Management User Guide	200	654	0	135277	yes	7958605
+https://docs.aws.amazon.com/IDR/latest/userguide/llms.txt	AWS Incident Detection and Response User Guide AWS Incident Detection and Response Concepts and Procedures	User Guide	url	AWS Incident Detection and Response User Guide AWS Incident Detection and Response Concepts and Procedures	200	39	0	7073	yes	157676
+https://docs.aws.amazon.com/MAP/latest/transform-userguide/llms.txt	AWS Migration Acceleration Program 2.0 Tagging Guide for AWS Transform	User Guide	title	AWS Migration Acceleration Program 2.0 Tagging Guide for AWS Transform User Guide for MAP for AWS Transform	200	24	0	4205	yes	79600
+https://docs.aws.amazon.com/MAP/latest/userguide/llms.txt	AWS Migration Acceleration Program 2.0 Tagging Guide	User Guide	title	AWS Migration Acceleration Program 2.0 Tagging Guide User Guide	200	23	0	3763	yes	79271
+https://docs.aws.amazon.com/MSK/2.0/APIReference/llms.txt	Amazon MSK API Reference 2.0	API Reference	url	Amazon MSK API Reference 2.0	200	9	0	1282	yes	113531
+https://docs.aws.amazon.com/MSKC/latest/mskc/llms.txt	Amazon MSK Connect	API Reference	title	Amazon MSK Connect API Reference	200	85	0	13128	yes	215298
+https://docs.aws.amazon.com/Monitron/latest/getting-started-guide/llms.txt	Amazon Monitron	Getting Started Guide	title	Amazon Monitron Getting Started Guide	200	6	0	1411	yes	43017
+https://docs.aws.amazon.com/Monitron/latest/user-guide/llms.txt	Amazon Monitron	User Guide	title	Amazon Monitron User Guide	200	161	0	31142	yes	482494
+https://docs.aws.amazon.com/OAM/latest/APIReference/llms.txt	Amazon CloudWatch Observability Access Manager	API Reference	title	Amazon CloudWatch Observability Access Manager API Reference	200	26	0	5248	yes	98257
+https://docs.aws.amazon.com/PRM/latest/aws-prm-onboarding-guide/llms.txt	AWS Revenue Measurement Onboarding guide for AWS Revenue Measurement	Other	-	AWS Revenue Measurement Onboarding guide for AWS Revenue Measurement	200	49	0	8815	yes	215491
+https://docs.aws.amazon.com/PricingPlanManager/latest/UserGuide/llms.txt	AWS Flat-Rate Plans	User Guide	title	AWS Flat-Rate Plans User Guide	200	11	0	1750	yes	73520
+https://docs.aws.amazon.com/Route53/latest/APIReference/llms.txt	Amazon Route 53	API Reference	title	Amazon Route 53 API Reference	200	407	0	87265	yes	2678888
+https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/llms.txt	Amazon Route 53	Developer Guide	title	Amazon Route 53 Developer Guide	200	839	0	161015	yes	2807032
+https://docs.aws.amazon.com/STS/latest/APIReference/llms.txt	AWS Security Token Service	API Reference	title	AWS Security Token Service API Reference	200	27	0	5467	yes	191504
+https://docs.aws.amazon.com/SchemaConversionTool/latest/userguide/llms.txt	AWS Schema Conversion Tool	User Guide	title	AWS Schema Conversion Tool User Guide	200	112	0	33345	yes	1042550
+https://docs.aws.amazon.com/abuse-signal/latest/APIReference/llms.txt	AWS Abuse Signal API	API Reference	title	AWS Abuse Signal API API Reference	200	12	0	2291	yes	41349
+https://docs.aws.amazon.com/abuse-signal/latest/userguide/llms.txt	AWS Abuse Signal API	User Guide	title	AWS Abuse Signal API User Guide	200	15	0	2550	yes	62068
+https://docs.aws.amazon.com/access-analyzer/latest/APIReference/llms.txt	IAM Access Analyzer	API Reference	title	IAM Access Analyzer API Reference	200	132	0	24802	yes	377807
+https://docs.aws.amazon.com/account-access-runtime/latest/APIReference/llms.txt	Account Access Runtime	API Reference	title	Account Access Runtime API Reference	200	9	0	1992	yes	22087
+https://docs.aws.amazon.com/account-access/latest/APIReference/llms.txt	Account access manager	API Reference	title	Account access manager API Reference	200	35	0	6719	yes	83855
+https://docs.aws.amazon.com/accounts/latest/APIReference/llms.txt	AWS Account Management	API Reference	title	AWS Account Management API Reference	200	27	0	5307	yes	155478
+https://docs.aws.amazon.com/accounts/latest/reference/llms.txt	AWS Account Management	User Guide	title	AWS Account Management User Guide	200	98	0	18798	yes	544939
+https://docs.aws.amazon.com/acm/latest/APIReference/llms.txt	AWS Certificate Manager	API Reference	title	AWS Certificate Manager API Reference	200	100	0	17562	yes	378672
+https://docs.aws.amazon.com/acm/latest/userguide/llms.txt	AWS Certificate Manager	User Guide	title	AWS Certificate Manager User Guide	200	166	0	29814	yes	916212
+https://docs.aws.amazon.com/agent-discovery/latest/APIReference/llms.txt	Agent Registry Public Search (Agent Discovery) API Reference Agent Registry Public Search (Agent Discovery)	API Reference	title	Agent Registry Public Search (Agent Discovery) API Reference Agent Registry Public Search (Agent Discovery) API Reference	200	13	0	2357	yes	27130
+https://docs.aws.amazon.com/agent-registry-control/latest/APIReference/llms.txt	AgentRegistry Control Plane API Reference AgentRegistry Control Plane	API Reference	title	AgentRegistry Control Plane API Reference AgentRegistry Control Plane API Reference	200	132	0	28049	yes	376099
+https://docs.aws.amazon.com/agent-registry/latest/APIReference/llms.txt	Agent Registry Data Plane API Reference Agent Registry Data Plane	API Reference	title	Agent Registry Data Plane API Reference Agent Registry Data Plane API Reference	200	30	0	6357	yes	77243
+https://docs.aws.amazon.com/agent-toolkit/latest/userguide/llms.txt	Agent Toolkit for AWS	User Guide	title	Agent Toolkit for AWS User Guide	200	29	0	6270	yes	153364
+https://docs.aws.amazon.com/agentworkspace/latest/devguide/llms.txt	Agent Workspace	Developer Guide	title	Agent Workspace Developer Guide	200	230	0	49417	yes	384244
+https://docs.aws.amazon.com/amazon-mq/latest/api-reference/llms.txt	Amazon MQ REST	API Reference	title	Amazon MQ REST API Reference	200	17	0	2802	yes	177413
+https://docs.aws.amazon.com/amazon-mq/latest/developer-guide/llms.txt	Amazon MQ	Developer Guide	title	Amazon MQ Developer Guide	200	151	0	33498	yes	834381
+https://docs.aws.amazon.com/amazon-mq/latest/migration-guide/llms.txt	Amazon MQ Amazon MQ Migration	Guide	title	Amazon MQ Amazon MQ Migration Guide	200	17	0	3227	yes	71784
+https://docs.aws.amazon.com/amazon-q-connect/latest/APIReference/llms.txt	Amazon Q in Connect	API Reference	title	Amazon Q in Connect API Reference	200	309	0	55099	yes	1071941
+https://docs.aws.amazon.com/amazon-s3-encryption-client/latest/developerguide/llms.txt	Amazon S3 Encryption Client	Developer Guide	title	Amazon S3 Encryption Client Developer Guide	200	18	0	3823	yes	152318
+https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/llms.txt	Amazon DynamoDB	API Reference	title	Amazon DynamoDB API Reference	200	257	0	48583	yes	1262531
+https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/llms.txt	Amazon DynamoDB	Developer Guide	title	Amazon DynamoDB Developer Guide	200	692	0	161852	yes	6594149
+https://docs.aws.amazon.com/amazonglacier/latest/dev/llms.txt	Amazon Glacier	Developer Guide	title	Amazon Glacier Developer Guide	200	185	0	37208	yes	944081
+https://docs.aws.amazon.com/amazonq/latest/api-reference/llms.txt	Amazon Q Business	API Reference	title	Amazon Q Business API Reference	200	310	0	54601	yes	1187640
+https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/llms.txt	Amazon Q Business	User Guide	title	Amazon Q Business User Guide	200	707	0	129794	yes	4327996
+https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/llms.txt	Amazon Q Developer	User Guide	title	Amazon Q Developer User Guide	200	164	0	32087	yes	820735
+https://docs.aws.amazon.com/amazonswf/latest/apireference/llms.txt	Amazon Simple Workflow Service	API Reference	title	Amazon Simple Workflow Service API Reference	200	134	0	27200	yes	626890
+https://docs.aws.amazon.com/amazonswf/latest/awsflowguide/llms.txt	AWS Flow Framework for Java	Developer Guide	title	AWS Flow Framework for Java Developer Guide	200	48	0	9400	yes	346680
+https://docs.aws.amazon.com/amazonswf/latest/developerguide/llms.txt	Amazon Simple Workflow Service	Developer Guide	title	Amazon Simple Workflow Service Developer Guide	200	72	0	13806	yes	411496
+https://docs.aws.amazon.com/amplify-admin-ui/latest/APIReference/llms.txt	AWS Amplify Admin UI	API Reference	title	AWS Amplify Admin UI API Reference	200	34	0	7437	yes	269230
+https://docs.aws.amazon.com/amplify/latest/APIReference/llms.txt	Amplify	API Reference	title	Amplify Welcome	200	62	0	9739	yes	275277
+https://docs.aws.amazon.com/amplify/latest/userguide/llms.txt	AWS Amplify Hosting	User Guide	title	AWS Amplify Hosting User Guide	200	129	0	25908	yes	534790
+https://docs.aws.amazon.com/amplifyuibuilder/latest/APIReference/llms.txt	AmplifyUIBuilder	API Reference	title	AmplifyUIBuilder Welcome	200	99	0	17645	yes	497933
+https://docs.aws.amazon.com/apigateway/latest/api/llms.txt	Amazon API Gateway	API Reference	title	Amazon API Gateway API Reference	200	174	0	26844	yes	1085936
+https://docs.aws.amazon.com/apigateway/latest/developerguide/llms.txt	Amazon API Gateway	Developer Guide	title	Amazon API Gateway Developer Guide	200	455	0	95394	yes	2678137
+https://docs.aws.amazon.com/apigatewayv2/latest/api-reference/llms.txt	Amazon API Gateway	API Reference	title	Amazon API Gateway API Reference	200	50	0	7969	yes	624098
+https://docs.aws.amazon.com/app-mesh/latest/APIReference/llms.txt	AWS App Mesh	API Reference	title	AWS App Mesh API Reference	200	183	0	32586	yes	615649
+https://docs.aws.amazon.com/app-mesh/latest/userguide/llms.txt	AWS App Mesh	User Guide	title	AWS App Mesh User Guide	200	57	0	7035	yes	552958
+https://docs.aws.amazon.com/app2container/latest/UserGuide/llms.txt	AWS App2Container	User Guide	title	AWS App2Container User Guide	200	43	0	8919	yes	465392
+https://docs.aws.amazon.com/appconfig/2019-10-09/APIReference/llms.txt	AWS AppConfig	API Reference	title	AWS AppConfig API Reference	200	94	0	20086	yes	554381
+https://docs.aws.amazon.com/appconfig/latest/userguide/llms.txt	AWS AppConfig	User Guide	title	AWS AppConfig User Guide	200	113	0	29642	yes	719388
+https://docs.aws.amazon.com/appfabric/latest/adminguide/llms.txt	AWS AppFabric	Administration Guide	title	AWS AppFabric Administration Guide	200	94	0	15199	yes	531097
+https://docs.aws.amazon.com/appfabric/latest/api/llms.txt	AWS AppFabric	API Reference	title	AWS AppFabric API Reference	200	56	0	9526	yes	187378
+https://docs.aws.amazon.com/appflow/1.0/APIReference/llms.txt	AmazonAppFlow	API Reference	title	AmazonAppFlow API Reference	200	180	0	33531	yes	589627
+https://docs.aws.amazon.com/appflow/latest/userguide/llms.txt	Amazon AppFlow	User Guide	title	Amazon AppFlow User Guide	200	118	0	25833	yes	1513904
+https://docs.aws.amazon.com/appintegrations/latest/APIReference/llms.txt	Amazon AppIntegrations	API Reference	title	Amazon AppIntegrations API Reference	200	48	0	8377	yes	177230
+https://docs.aws.amazon.com/application-discovery/latest/APIReference/llms.txt	AWS Application Discovery Service	API Reference	title	AWS Application Discovery Service API Reference	200	61	0	8729	yes	263766
+https://docs.aws.amazon.com/application-discovery/latest/userguide/llms.txt	AWS Application Discovery Service	User Guide	title	AWS Application Discovery Service User Guide	200	74	0	15681	yes	337583
+https://docs.aws.amazon.com/applicationsignals/latest/APIReference/llms.txt	Application Signals	API Reference	title	Application Signals Welcome	200	107	0	24169	yes	403686
+https://docs.aws.amazon.com/appmonetization/latest/APIReference/llms.txt	AWS App Monetization	API Reference	title	AWS App Monetization API Reference	200	122	0	21215	yes	529701
+https://docs.aws.amazon.com/appmonetization/latest/userguide/llms.txt	AWS App Monetization	User Guide	title	AWS App Monetization User Guide	200	39	0	6770	yes	175263
+https://docs.aws.amazon.com/apprunner/latest/api/llms.txt	AWS App Runner	API Reference	title	AWS App Runner API Reference	200	77	0	11506	yes	384531
+https://docs.aws.amazon.com/apprunner/latest/dg/llms.txt	AWS App Runner	Developer Guide	title	AWS App Runner Developer Guide	200	86	0	15577	yes	547718
+https://docs.aws.amazon.com/apprunner/latest/relnotes/llms.txt	AWS App Runner	Release Notes	title	AWS App Runner Release Notes	200	62	0	15249	yes	123157
+https://docs.aws.amazon.com/appstream2/latest/APIReference/llms.txt	Amazon WorkSpaces Applications	API Reference	title	Amazon WorkSpaces Applications API Reference	200	156	0	27654	yes	671854
+https://docs.aws.amazon.com/appstream2/latest/developerguide/llms.txt	Amazon WorkSpaces Applications	Administration Guide	title	Amazon WorkSpaces Applications Administration Guide	200	523	0	129268	yes	1820750
+https://docs.aws.amazon.com/appstudio/latest/userguide/llms.txt	AWS App Studio	User Guide	title	AWS App Studio User Guide	200	112	0	22013	yes	575154
+https://docs.aws.amazon.com/appsync/latest/APIReference/llms.txt	AWS AppSync	API Reference	title	AWS AppSync API Reference	200	136	0	20708	yes	532515
+https://docs.aws.amazon.com/appsync/latest/devguide/llms.txt	AWS AppSync GraphQL	Developer Guide	title	AWS AppSync GraphQL Developer Guide	200	189	0	39961	yes	1903953
+https://docs.aws.amazon.com/appsync/latest/eventapi/llms.txt	AWS AppSync Events	Developer Guide	title	AWS AppSync Events Developer Guide	200	64	0	11405	yes	354371
+https://docs.aws.amazon.com/arc-region-switch/latest/api/llms.txt	Amazon Application Recovery Controller	API Reference	title	Amazon Application Recovery Controller API Reference Guide for Region Switch	200	89	0	16069	yes	250018
+https://docs.aws.amazon.com/arc-zonal-shift/latest/api/llms.txt	Amazon Application Recovery Controller	API Reference	title	Amazon Application Recovery Controller API Reference Guide for Zonal Shift and Zonal Autoshift	200	27	0	5976	yes	149287
+https://docs.aws.amazon.com/artifact/latest/APIReference/llms.txt	AWS Artifact	API Reference	title	AWS Artifact Welcome	200	43	0	6471	yes	163816
+https://docs.aws.amazon.com/artifact/latest/ug/llms.txt	AWS Artifact	User Guide	title	AWS Artifact User Guide	200	28	0	5139	yes	114010
+https://docs.aws.amazon.com/assistant/latest/userguide/llms.txt	AWS assistant	User Guide	title	AWS assistant User Guide	200	24	0	4682	yes	123241
+https://docs.aws.amazon.com/athena/latest/APIReference/llms.txt	Amazon Athena	API Reference	title	Amazon Athena API Reference	200	154	0	29334	yes	536827
+https://docs.aws.amazon.com/athena/latest/ug/llms.txt	Amazon Athena	User Guide	title	Amazon Athena User Guide	200	636	0	121916	yes	3326636
+https://docs.aws.amazon.com/audit-manager/latest/APIReference/llms.txt	AWS Audit Manager	API Reference	title	AWS Audit Manager API Reference	200	120	0	18811	yes	606738
+https://docs.aws.amazon.com/audit-manager/latest/userguide/llms.txt	AWS Audit Manager	User Guide	title	AWS Audit Manager User Guide	200	169	0	35647	yes	1402238
+https://docs.aws.amazon.com/augmented-ai/2019-11-07/APIReference/llms.txt	Amazon Augmented AI	API Reference	title	Amazon Augmented AI API Reference	200	14	0	2680	yes	40239
+https://docs.aws.amazon.com/aurora-dsql/latest/APIReference/llms.txt	Amazon Aurora DSQL	API Reference	title	Amazon Aurora DSQL Welcome	200	31	0	5213	yes	119753
+https://docs.aws.amazon.com/aurora-dsql/latest/userguide/llms.txt	Amazon Aurora DSQL	User Guide	title	Amazon Aurora DSQL User Guide	200	139	0	29546	yes	1160739
+https://docs.aws.amazon.com/autoscaling/application/APIReference/llms.txt	Application Auto Scaling	API Reference	title	Application Auto Scaling API Reference	200	49	0	9770	yes	346994
+https://docs.aws.amazon.com/autoscaling/application/userguide/llms.txt	Application Auto Scaling	User Guide	title	Application Auto Scaling User Guide	200	80	0	16407	yes	476202
+https://docs.aws.amazon.com/autoscaling/ec2/APIReference/llms.txt	Amazon EC2 Auto Scaling	API Reference	title	Amazon EC2 Auto Scaling API Reference	200	163	0	30617	yes	643799
+https://docs.aws.amazon.com/autoscaling/ec2/userguide/llms.txt	Amazon EC2 Auto Scaling	User Guide	title	Amazon EC2 Auto Scaling User Guide	200	268	0	57262	yes	2429498
+https://docs.aws.amazon.com/autoscaling/plans/APIReference/llms.txt	AWS Auto Scaling Scaling Plans	API Reference	title	AWS Auto Scaling Scaling Plans API Reference	200	24	0	4252	yes	91189
+https://docs.aws.amazon.com/autoscaling/plans/userguide/llms.txt	AWS Auto Scaling Scaling Plans	User Guide	title	AWS Auto Scaling Scaling Plans User Guide	200	24	0	4675	yes	141167
+https://docs.aws.amazon.com/aws-backup/latest/APIReference/llms.txt	AWS Backup	API Reference	title	AWS Backup API Reference	200	340	0	66720	yes	1504566
+https://docs.aws.amazon.com/aws-backup/latest/devguide/llms.txt	AWS Backup	Developer Guide	title	AWS Backup Developer Guide	200	195	0	38541	yes	1849915
+https://docs.aws.amazon.com/aws-certification/latest/advanced-networking-specialty-01/llms.txt	AWS Certified Advanced Networking - Specialty	Certification Exam Guide	title	AWS Certified Advanced Networking - Specialty Exam Guide (ANS-C01)	200	7	0	1899	yes	33736
+https://docs.aws.amazon.com/aws-certification/latest/ai-business-strategist-01/llms.txt	AWS Certified AI Business Strategist	Certification Exam Guide	title	AWS Certified AI Business Strategist Exam Guide (AIB-C01)	200	8	0	2101	yes	27749
+https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/llms.txt	AWS Certified AI Practitioner	Certification Exam Guide	title	AWS Certified AI Practitioner Exam Guide (AIF-C01)	200	9	0	2281	yes	32073
+https://docs.aws.amazon.com/aws-certification/latest/ai-professional-01/llms.txt	AWS Certified Generative AI Developer - Professional	Certification Exam Guide	title	AWS Certified Generative AI Developer - Professional Exam Guide (AIP-C01)	200	10	0	2601	yes	51255
+https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/llms.txt	AWS Certified Cloud Practitioner	Certification Exam Guide	title	AWS Certified Cloud Practitioner Exam Guide (CLF-C02)	200	9	0	2274	yes	34952
+https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/llms.txt	AWS Certified Data Engineer - Associate	Certification Exam Guide	title	AWS Certified Data Engineer - Associate Exam Guide (DEA-C01)	200	8	0	1992	yes	36354
+https://docs.aws.amazon.com/aws-certification/latest/developer-associate-02/llms.txt	AWS Certified Developer - Associate	Certification Exam Guide	title	AWS Certified Developer - Associate Exam Guide (DVA-C02)	200	10	0	2415	yes	32455
+https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/llms.txt	AWS Certified Developer - Associate	Certification Exam Guide	title	AWS Certified Developer - Associate Exam Guide (DVA-C03)	200	10	0	2571	yes	31945
+https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/llms.txt	AWS Certified DevOps Engineer - Professional	Certification Exam Guide	title	AWS Certified DevOps Engineer - Professional Exam Guide (DOP-C02)	200	9	0	2708	yes	30611
+https://docs.aws.amazon.com/aws-certification/latest/machine-learning-engineer-associate-02/llms.txt	AWS Certified Machine Learning Engineer - Associate	Certification Exam Guide	title	AWS Certified Machine Learning Engineer - Associate Exam Guide (MLA-C02)	200	9	0	2662	yes	44884
+https://docs.aws.amazon.com/aws-certification/latest/machine-learning-specialty-01/llms.txt	AWS Certified Machine Learning - Specialty	Certification Exam Guide	title	AWS Certified Machine Learning - Specialty Exam Guide (MLS-C01)	200	8	0	2090	yes	19934
+https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/llms.txt	AWS Certified Security - Specialty	Certification Exam Guide	title	AWS Certified Security - Specialty Exam Guide (SCS-C03)	200	12	0	2623	yes	39658
+https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/llms.txt	AWS Certified Solutions Architect - Associate	Certification Exam Guide	title	AWS Certified Solutions Architect - Associate Exam Guide (SAA-C03)	200	10	0	2696	yes	37136
+https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-02/llms.txt	AWS Certified Solutions Architect - Professional	Certification Exam Guide	title	AWS Certified Solutions Architect - Professional Exam Guide (SAP-C02)	200	9	0	2549	yes	36737
+https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/llms.txt	AWS Certified Solutions Architect - Professional	Certification Exam Guide	title	AWS Certified Solutions Architect - Professional Exam Guide (SAP-C03)	200	8	0	2206	yes	54573
+https://docs.aws.amazon.com/aws-certification/latest/sysops-administrator-associate-03/llms.txt	AWS Certified CloudOps Engineer - Associate	Certification Exam Guide	title	AWS Certified CloudOps Engineer - Associate Exam Guide (SOA-C03)	200	11	0	2887	yes	37012
+https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/llms.txt	AWS Billing and Cost Management	API Reference	title	AWS Billing and Cost Management API Reference	200	746	0	164429	yes	2943787
+https://docs.aws.amazon.com/aws-managed-policy/latest/reference/llms.txt	AWS Managed Policy	Reference Guide	title	AWS Managed Policy Reference Guide	200	1653	0	340882	yes	8968063
+https://docs.aws.amazon.com/aws-supply-chain/latest/APIReference/llms.txt	AWS Supply Chain	API Reference	title	AWS Supply Chain API Reference	200	68	0	14295	yes	247651
+https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/llms.txt	AWS Billing	User Guide	title	AWS Billing User Guide	200	175	0	35448	yes	1048633
+https://docs.aws.amazon.com/awscloudtrail/latest/APIReference/llms.txt	AWS CloudTrail	API Reference	title	AWS CloudTrail API Reference	200	100	0	15961	yes	601333
+https://docs.aws.amazon.com/awscloudtrail/latest/partner-onboarding/llms.txt	AWS CloudTrail Lake Partner Onboarding	Guide	title	AWS CloudTrail Lake Partner Onboarding Guide	200	4	0	1501	yes	21189
+https://docs.aws.amazon.com/awscloudtrail/latest/userguide/llms.txt	AWS CloudTrail	User Guide	title	AWS CloudTrail User Guide	200	196	0	47930	yes	2188636
+https://docs.aws.amazon.com/awscloudtraildata/latest/APIReference/llms.txt	AWS CloudTrail	API Reference	title	AWS CloudTrail API Reference	200	9	0	2061	yes	19604
+https://docs.aws.amazon.com/awsconsolehelpdocs/latest/APIReference/llms.txt	AWS User Experience Customization Service	API Reference	title	AWS User Experience Customization Service API Reference	200	13	0	2462	yes	38936
+https://docs.aws.amazon.com/awsconsolehelpdocs/latest/gsg/llms.txt	AWS Management Console	Getting Started Guide	title	AWS Management Console Getting Started Guide	200	92	0	18560	yes	225009
+https://docs.aws.amazon.com/awssupport/latest/APIReference/llms.txt	AWS Support	API Reference	title	AWS Support API Reference	200	51	0	10203	yes	188937
+https://docs.aws.amazon.com/awssupport/latest/user/llms.txt	AWS Support	User Guide	title	AWS Support User Guide	200	170	0	34775	yes	1640262
+https://docs.aws.amazon.com/awstraining/latest/user-guide/llms.txt	AWS Training	User Guide	title	AWS Training User Guide	200	15	0	3530	yes	39311
+https://docs.aws.amazon.com/b2bi/latest/APIReference/llms.txt	AWS B2B Data Interchange	API Reference	title	AWS B2B Data Interchange API Reference	200	77	0	13484	yes	346860
+https://docs.aws.amazon.com/b2bi/latest/userguide/llms.txt	AWS B2B Data Interchange	User Guide	title	AWS B2B Data Interchange User Guide	200	52	0	9483	yes	293769
+https://docs.aws.amazon.com/batch/latest/APIReference/llms.txt	AWS Batch	API Reference	title	AWS Batch API Reference	200	202	0	36692	yes	935397
+https://docs.aws.amazon.com/batch/latest/userguide/llms.txt	AWS Batch	User Guide	title	AWS Batch User Guide	200	326	0	74413	yes	1302185
+https://docs.aws.amazon.com/bedrock-agentcore-control/latest/APIReference/llms.txt	Amazon Bedrock AgentCore Control Plane	API Reference	title	Amazon Bedrock AgentCore Control Plane API reference	200	622	0	123806	yes	2111061
+https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/llms.txt	Amazon Bedrock AgentCore Data Plane	API Reference	title	Amazon Bedrock AgentCore Data Plane API Reference	200	355	0	65879	yes	1006259
+https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/llms.txt	Amazon Bedrock AgentCore	Developer Guide	title	Amazon Bedrock AgentCore Developer Guide	200	646	0	149754	yes	6692528
+https://docs.aws.amazon.com/bedrock/latest/APIReference/llms.txt	Amazon Bedrock Bedrock	API Reference	title	Amazon Bedrock Bedrock API Reference	200	1380	0	271884	yes	4354333
+https://docs.aws.amazon.com/bedrock/latest/userguide/llms.txt	Amazon Bedrock	User Guide	title	Amazon Bedrock User Guide	200	1158	0	232003	yes	12395678
+https://docs.aws.amazon.com/bgw/v20210101/APIReference/llms.txt	AWS Backup Backup gateway	API Reference	url	AWS Backup Backup gateway	200	41	0	7008	yes	155954
+https://docs.aws.amazon.com/billingconductor/latest/APIReference/llms.txt	AWS Billing Conductor	API Reference	title	AWS Billing Conductor API Reference	200	88	0	18610	yes	319533
+https://docs.aws.amazon.com/billingconductor/latest/userguide/llms.txt	AWS Billing Conductor	User Guide	title	AWS Billing Conductor User Guide	200	50	0	9538	yes	215042
+https://docs.aws.amazon.com/blockchain-templates/latest/developerguide/llms.txt	AWS Blockchain Templates	Developer Guide	title	AWS Blockchain Templates Developer Guide	200	12	0	2682	yes	69985
+https://docs.aws.amazon.com/braket/latest/APIReference/llms.txt	Amazon Braket	API Reference	title	Amazon Braket API Reference	200	51	0	8403	yes	152472
+https://docs.aws.amazon.com/braket/latest/developerguide/llms.txt	Amazon Braket	Developer Guide	title	Amazon Braket Developer Guide	200	108	0	23670	yes	584234
+https://docs.aws.amazon.com/cases/latest/APIReference/llms.txt	Amazon Connect Cases	API Reference	title	Amazon Connect Cases API Reference	200	150	0	23059	yes	458517
+https://docs.aws.amazon.com/cdk/blocks/devguide/llms.txt	AWS CDK Blocks CDK Blocks	Developer Guide	title	AWS CDK Blocks CDK Blocks Developer Guide	200	27	0	3415	yes	290912
+https://docs.aws.amazon.com/cdk/v1/guide/llms.txt	AWS Cloud Development Kit (AWS CDK) v1	Developer Guide	title	AWS Cloud Development Kit (AWS CDK) v1 Developer Guide	200	61	0	9192	yes	845154
+https://docs.aws.amazon.com/cdk/v2/guide/llms.txt	AWS Cloud Development Kit (AWS CDK) v2	Developer Guide	title	AWS Cloud Development Kit (AWS CDK) v2 Developer Guide	200	124	0	23039	yes	1470277
+https://docs.aws.amazon.com/cfn-guard/latest/ug/llms.txt	AWS CloudFormation Guard	User Guide	title	AWS CloudFormation Guard User Guide	200	24	0	4565	yes	135132
+https://docs.aws.amazon.com/chatbot/latest/APIReference/llms.txt	Amazon Q Developer in chat applications	API Reference	title	Amazon Q Developer in chat applications API Reference	200	53	0	9839	yes	226165
+https://docs.aws.amazon.com/chatbot/latest/adminguide/llms.txt	Amazon Q Developer in chat applications	Administrator Guide	title	Amazon Q Developer in chat applications Administrator Guide	200	70	0	16195	yes	360782
+https://docs.aws.amazon.com/chime-sdk/latest/APIReference/llms.txt	Amazon Chime SDK	API Reference	title	Amazon Chime SDK API Reference	200	425	0	84877	yes	1695635
+https://docs.aws.amazon.com/chime-sdk/latest/ag/llms.txt	Amazon Chime SDK	Administration Guide	title	Amazon Chime SDK Administration Guide	200	124	0	23348	yes	353179
+https://docs.aws.amazon.com/chime-sdk/latest/dg/llms.txt	Amazon Chime SDK	Developer Guide	title	Amazon Chime SDK Developer Guide	200	264	0	53221	yes	1116857
+https://docs.aws.amazon.com/chime/latest/APIReference/llms.txt	Amazon Chime	API Reference	title	Amazon Chime API Reference	200	96	0	18631	yes	427540
+https://docs.aws.amazon.com/chime/latest/ag/llms.txt	Amazon Chime	Administration Guide	title	Amazon Chime Administration Guide	200	76	0	12444	yes	259883
+https://docs.aws.amazon.com/chime/latest/ug/llms.txt	Amazon Chime	User Guide	title	Amazon Chime User Guide	200	185	0	30690	yes	277928
+https://docs.aws.amazon.com/claude-platform/latest/userguide/llms.txt	Claude Platform on AWS	User Guide	title	Claude Platform on AWS User Guide	200	19	0	2255	yes	88038
+https://docs.aws.amazon.com/clean-rooms/latest/apireference/llms.txt	AWS Clean Rooms	API Reference	title	AWS Clean Rooms API Reference	200	344	0	68195	yes	1127579
+https://docs.aws.amazon.com/clean-rooms/latest/sql-reference/llms.txt	AWS Clean Rooms SQL	Reference	title	AWS Clean Rooms SQL Reference	200	239	0	41579	yes	524941
+https://docs.aws.amazon.com/clean-rooms/latest/userguide/llms.txt	AWS Clean Rooms	User Guide	title	AWS Clean Rooms User Guide	200	207	0	41981	yes	1338206
+https://docs.aws.amazon.com/cleanrooms-ml/latest/APIReference/llms.txt	AWS Clean Rooms ML	API Reference	title	AWS Clean Rooms ML API Reference	200	140	0	27770	yes	563848
+https://docs.aws.amazon.com/cli/latest/userguide/llms.txt	AWS Command Line Interface	User Guide	title	AWS Command Line Interface User Guide for Version 2	200	317	0	60978	yes	14266226
+https://docs.aws.amazon.com/cli/v1/userguide/llms.txt	AWS Command Line Interface	User Guide	title	AWS Command Line Interface User Guide for Version 1	200	300	0	56051	yes	13944041
+https://docs.aws.amazon.com/cloud-map/latest/api/llms.txt	AWS Cloud Map	API Reference	title	AWS Cloud Map API Reference	200	71	0	12606	yes	337361
+https://docs.aws.amazon.com/cloud-map/latest/dg/llms.txt	AWS Cloud Map	Developer Guide	title	AWS Cloud Map Developer Guide	200	47	0	8426	yes	251270
+https://docs.aws.amazon.com/cloud9/latest/APIReference/llms.txt	AWS Cloud9	API Reference	title	AWS Cloud9 API Reference	200	22	0	3944	yes	101107
+https://docs.aws.amazon.com/cloud9/latest/user-guide/llms.txt	AWS Cloud9	User Guide	title	AWS Cloud9 User Guide	200	156	0	28528	yes	1433358
+https://docs.aws.amazon.com/cloudcontrolapi/latest/APIReference/llms.txt	AWS Cloud Control API	API Reference	title	AWS Cloud Control API API Reference	200	17	0	3312	yes	100746
+https://docs.aws.amazon.com/cloudcontrolapi/latest/userguide/llms.txt	Cloud Control API	User Guide	title	Cloud Control API User Guide	200	18	0	3437	yes	529082
+https://docs.aws.amazon.com/clouddirectory/latest/APIReference/llms.txt	Amazon Cloud Directory	API Reference	title	Amazon Cloud Directory API Reference	200	169	0	30249	yes	675022
+https://docs.aws.amazon.com/clouddirectory/latest/developerguide/llms.txt	Amazon Cloud Directory	Developer Guide	title	Amazon Cloud Directory Developer Guide	200	58	0	10877	yes	200299
+https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/llms.txt	CloudFormation Hooks	User Guide	title	CloudFormation Hooks User Guide	200	48	0	10844	yes	394381
+https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/llms.txt	Extension development for CloudFormation CloudFormation Command Line Interface (CLI)	User Guide	title	Extension development for CloudFormation CloudFormation Command Line Interface (CLI) User Guide	200	33	0	6422	yes	293751
+https://docs.aws.amazon.com/cloudfront/latest/APIReference/llms.txt	Amazon CloudFront	API Reference	title	Amazon CloudFront API Reference	200	389	0	71166	yes	1942103
+https://docs.aws.amazon.com/cloudhsm/latest/APIReference/llms.txt	AWS CloudHSM	API Reference	title	AWS CloudHSM API Reference	200	30	0	4757	yes	122185
+https://docs.aws.amazon.com/cloudhsm/latest/userguide/llms.txt	AWS CloudHSM	User Guide	title	AWS CloudHSM User Guide	200	549	0	116656	yes	2549610
+https://docs.aws.amazon.com/cloudsearch/latest/developerguide/llms.txt	Amazon CloudSearch	Developer Guide	title	Amazon CloudSearch Developer Guide	200	160	0	25098	yes	612182
+https://docs.aws.amazon.com/cloudshell/latest/userguide/llms.txt	AWS CloudShell	User Guide	title	AWS CloudShell User Guide	200	36	0	6720	yes	237804
+https://docs.aws.amazon.com/cloudwatch-omni/latest/APIReference/llms.txt	Amazon CloudWatch Omni	API Reference	title	Amazon CloudWatch Omni API Reference	200	133	0	23296	yes	484516
+https://docs.aws.amazon.com/cloudwatch/latest/APIReference/llms.txt	Amazon CloudWatch Application Insights	API Reference	title	Amazon CloudWatch Application Insights Welcome	200	48	0	8118	yes	206751
+https://docs.aws.amazon.com/cloudwatch/latest/observabilityadmin/llms.txt	Amazon CloudWatch Observability Admin	API Reference	title	Amazon CloudWatch Observability Admin API Reference	200	155	0	32375	yes	546418
+https://docs.aws.amazon.com/cloudwatchinvestigations/latest/APIReference/llms.txt	CloudWatch investigations CloudWatch investigations	API Reference	title	CloudWatch investigations CloudWatch investigations API Reference	200	19	0	4153	yes	79867
+https://docs.aws.amazon.com/cloudwatchrum/latest/APIReference/llms.txt	CloudWatch RUM	API Reference	title	CloudWatch RUM API Reference	200	43	0	9147	yes	176166
+https://docs.aws.amazon.com/code-library/latest/ug/llms.txt	AWS SDK Code Examples Code Library	User Guide	url	AWS SDK Code Examples Code Library	200	3788	0	710206	yes	62868816
+https://docs.aws.amazon.com/codeartifact/latest/APIReference/llms.txt	AWS CodeArtifact	API Reference	title	AWS CodeArtifact Welcome	200	82	0	15174	yes	413330
+https://docs.aws.amazon.com/codeartifact/latest/ug/llms.txt	CodeArtifact CodeArtifact	User Guide	title	CodeArtifact CodeArtifact User Guide	200	128	0	24860	yes	697335
+https://docs.aws.amazon.com/codebuild/latest/APIReference/llms.txt	AWS CodeBuild	API Reference	title	AWS CodeBuild API Reference	200	136	0	22828	yes	632422
+https://docs.aws.amazon.com/codebuild/latest/public-builds/llms.txt	AWS CodeBuild public builds Public build results	Other	-	AWS CodeBuild public builds Public build results	200	4	0	989	yes	6599
+https://docs.aws.amazon.com/codebuild/latest/userguide/llms.txt	AWS CodeBuild	User Guide	title	AWS CodeBuild User Guide	200	313	0	61916	yes	1693398
+https://docs.aws.amazon.com/codecatalyst/latest/APIReference/llms.txt	Amazon CodeCatalyst	API Reference	title	Amazon CodeCatalyst Welcome	200	71	0	12476	yes	313833
+https://docs.aws.amazon.com/codecatalyst/latest/adk/llms.txt	Amazon CodeCatalyst	Developer Guide	title	Amazon CodeCatalyst Developer Guide	200	20	0	3360	yes	110616
+https://docs.aws.amazon.com/codecatalyst/latest/adminguide/llms.txt	Amazon CodeCatalyst	Administrator Guide	title	Amazon CodeCatalyst Administrator Guide	200	45	0	9697	yes	140306
+https://docs.aws.amazon.com/codecatalyst/latest/userguide/llms.txt	Amazon CodeCatalyst	User Guide	title	Amazon CodeCatalyst User Guide	200	469	0	99696	yes	2380701
+https://docs.aws.amazon.com/codecommit/latest/APIReference/llms.txt	AWS CodeCommit	API Reference	title	AWS CodeCommit API Reference	200	145	0	27419	yes	893570
+https://docs.aws.amazon.com/codecommit/latest/userguide/llms.txt	AWS CodeCommit	User Guide	title	AWS CodeCommit User Guide	200	122	0	24641	yes	1069065
+https://docs.aws.amazon.com/codeconnections/latest/APIReference/llms.txt	AWS CodeConnections	API Reference	title	AWS CodeConnections API Reference	200	47	0	8771	yes	172092
+https://docs.aws.amazon.com/codedeploy/latest/APIReference/llms.txt	AWS CodeDeploy	API Reference	title	AWS CodeDeploy API Reference	200	109	0	19624	yes	486959
+https://docs.aws.amazon.com/codedeploy/latest/userguide/llms.txt	AWS CodeDeploy	User Guide	title	AWS CodeDeploy User Guide	200	237	0	55464	yes	1423957
+https://docs.aws.amazon.com/codeguru/latest/profiler-api/llms.txt	Amazon CodeGuru Profiler	API Reference	title	Amazon CodeGuru Profiler API Reference	200	47	0	8498	yes	174773
+https://docs.aws.amazon.com/codeguru/latest/profiler-ug/llms.txt	Amazon CodeGuru Profiler	User Guide	title	Amazon CodeGuru Profiler User Guide	200	85	0	17788	yes	243688
+https://docs.aws.amazon.com/codeguru/latest/reviewer-api/llms.txt	Amazon CodeGuru Reviewer	API Reference	title	Amazon CodeGuru Reviewer API Reference	200	53	0	8285	yes	197092
+https://docs.aws.amazon.com/codeguru/latest/reviewer-ug/llms.txt	Amazon CodeGuru Reviewer	User Guide	title	Amazon CodeGuru Reviewer User Guide	200	68	0	14393	yes	254884
+https://docs.aws.amazon.com/codepipeline/latest/APIReference/llms.txt	CodePipeline	API Reference	title	CodePipeline API Reference	200	160	0	29229	yes	544503
+https://docs.aws.amazon.com/codepipeline/latest/userguide/llms.txt	AWS CodePipeline	User Guide	title	AWS CodePipeline User Guide	200	212	0	45841	yes	2116997
+https://docs.aws.amazon.com/codestar-notifications/latest/APIReference/llms.txt	AWS CodeStar Notifications	API Reference	title	AWS CodeStar Notifications Welcome	200	25	0	5156	yes	85117
+https://docs.aws.amazon.com/coding-plugin-for-sap-abap/latest/devguide/llms.txt	AWS Coding Plugin for SAP ABAP	Developer Guide	title	AWS Coding Plugin for SAP ABAP Developer Guide	200	22	0	4840	yes	71750
+https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/llms.txt	Amazon Cognito User Pools	API Reference	title	Amazon Cognito User Pools API Reference	200	264	0	56761	yes	2120191
+https://docs.aws.amazon.com/cognito/latest/developerguide/llms.txt	Amazon Cognito	Developer Guide	title	Amazon Cognito Developer Guide	200	262	0	55105	yes	3131030
+https://docs.aws.amazon.com/cognitoidentity/latest/APIReference/llms.txt	Amazon Cognito Federated Identities	API Reference	title	Amazon Cognito Federated Identities API Reference	200	36	0	6742	yes	187535
+https://docs.aws.amazon.com/cognitosync/latest/APIReference/llms.txt	Amazon Cognito Sync	API Reference	title	Amazon Cognito Sync API Reference	200	29	0	4209	yes	133831
+https://docs.aws.amazon.com/comprehend-medical/latest/api/llms.txt	Amazon Comprehend Medical	API Reference	title	Amazon Comprehend Medical API Reference	200	53	0	10165	yes	206448
+https://docs.aws.amazon.com/comprehend-medical/latest/dev/llms.txt	Amazon Comprehend Medical	Developer Guide	title	Amazon Comprehend Medical Developer Guide	200	31	0	6101	yes	187741
+https://docs.aws.amazon.com/comprehend/latest/APIReference/llms.txt	Amazon Comprehend Comprehend	API Reference	title	Amazon Comprehend Comprehend API Reference	200	195	0	36016	yes	778468
+https://docs.aws.amazon.com/comprehend/latest/dg/llms.txt	Amazon Comprehend	Developer Guide	title	Amazon Comprehend Developer Guide	200	166	0	29920	yes	957246
+https://docs.aws.amazon.com/compute-optimizer/latest/APIReference/llms.txt	AWS Compute Optimizer	API Reference	title	AWS Compute Optimizer API Reference	200	198	0	44925	yes	838138
+https://docs.aws.amazon.com/compute-optimizer/latest/ug/llms.txt	AWS Compute Optimizer	User Guide	title	AWS Compute Optimizer User Guide	200	85	0	17709	yes	685711
+https://docs.aws.amazon.com/config/latest/APIReference/llms.txt	AWS Config	API Reference	title	AWS Config API Reference	200	228	0	47896	yes	1281056
+https://docs.aws.amazon.com/config/latest/developerguide/llms.txt	AWS Config	Developer Guide	title	AWS Config Developer Guide	200	1150	0	259962	yes	22469717
+https://docs.aws.amazon.com/connect-decisions/latest/adminguide/llms.txt	Amazon Connect Decisions	Administrator Guide	title	Amazon Connect Decisions Administrator Guide	200	37	0	8237	yes	183885
+https://docs.aws.amazon.com/connect-decisions/latest/userguide/llms.txt	Amazon Connect Decisions	User Guide	title	Amazon Connect Decisions User Guide	200	40	0	9361	yes	233396
+https://docs.aws.amazon.com/connect-decisions/legacy/adminguide/llms.txt	AWS Supply Chain	Administrator Guide	title	AWS Supply Chain Administrator Guide	200	43	0	9135	yes	113824
+https://docs.aws.amazon.com/connect-decisions/legacy/userguide/llms.txt	AWS Supply Chain	User Guide	title	AWS Supply Chain User Guide	200	183	0	35053	yes	750558
+https://docs.aws.amazon.com/connect-outbound/latest/APIReference/llms.txt	Amazon Connect Outbound Campaigns	API Reference	title	Amazon Connect Outbound Campaigns API Reference	200	45	0	7891	yes	129582
+https://docs.aws.amazon.com/connect-participant/latest/APIReference/llms.txt	Amazon Connect Participant Service	API Reference	title	Amazon Connect Participant Service API Reference	200	33	0	6088	yes	102721
+https://docs.aws.amazon.com/connect/latest/APIReference/llms.txt	Amazon Connect Customer	API Reference	title	Amazon Connect Customer API Reference	200	2053	0	387157	yes	7796503
+https://docs.aws.amazon.com/connect/latest/adminguide/llms.txt	Amazon Connect Customer	Administrator Guide	title	Amazon Connect Customer Administrator Guide	200	1313	0	293730	yes	9509645
+https://docs.aws.amazon.com/connect/latest/devguide/llms.txt	Amazon Connect	Developer Guide	title	Amazon Connect Developer Guide	200	182	0	32204	yes	784840
+https://docs.aws.amazon.com/connecthealth/latest/APIReference/llms.txt	Amazon Connect Health	API Reference	title	Amazon Connect Health API Reference	200	87	0	15498	yes	233269
+https://docs.aws.amazon.com/connecthealth/latest/userguide/llms.txt	Amazon Connect Health	User Guide	title	Amazon Connect Health User Guide	200	47	0	10241	yes	331588
+https://docs.aws.amazon.com/consolemobileapp/latest/userguide/llms.txt	AWS Console Mobile Application	User Guide	title	AWS Console Mobile Application User Guide	200	17	0	2920	yes	52620
+https://docs.aws.amazon.com/contact-lens/latest/APIReference/llms.txt	Amazon Connect Contact Lens	API Reference	title	Amazon Connect Contact Lens API Reference	200	20	0	4009	yes	45380
+https://docs.aws.amazon.com/continuum/latest/APIReference/llms.txt	AWS Continuum for Code Vulnerabilities	API Reference	title	AWS Continuum for Code Vulnerabilities API Reference	200	112	0	19644	yes	333012
+https://docs.aws.amazon.com/continuum/latest/userguide/llms.txt	AWS Continuum	User Guide	title	AWS Continuum User Guide	200	24	0	4818	yes	201820
+https://docs.aws.amazon.com/controlcatalog/latest/APIReference/llms.txt	AWS Control Catalog	API Reference	title	AWS Control Catalog Welcome	200	33	0	6526	yes	104323
+https://docs.aws.amazon.com/controlcatalog/latest/userguide/llms.txt	AWS Control Catalog Security Information	User Guide	url	AWS Control Catalog Security Information	200	15	0	3008	yes	62967
+https://docs.aws.amazon.com/controltower/latest/APIReference/llms.txt	AWS Control Tower	API Reference	title	AWS Control Tower API Reference	200	64	0	11407	yes	218711
+https://docs.aws.amazon.com/controltower/latest/controlreference/llms.txt	AWS Control Tower Controls	Reference Guide	title	AWS Control Tower Controls Reference Guide	200	124	0	26182	yes	2857732
+https://docs.aws.amazon.com/controltower/latest/userguide/llms.txt	AWS Control Tower	User Guide	title	AWS Control Tower User Guide	200	295	0	66548	yes	1358543
+https://docs.aws.amazon.com/corretto/latest/corretto-11-ug/llms.txt	Amazon Corretto 11 Corretto 11	User Guide	title	Amazon Corretto 11 Corretto 11 User Guide	200	13	0	2127	yes	58344
+https://docs.aws.amazon.com/corretto/latest/corretto-17-ug/llms.txt	Amazon Corretto 17 Corretto 17	User Guide	title	Amazon Corretto 17 Corretto 17 User Guide	200	13	0	2123	yes	51865
+https://docs.aws.amazon.com/corretto/latest/corretto-21-ug/llms.txt	Amazon Corretto 21 Corretto 21	User Guide	title	Amazon Corretto 21 Corretto 21 User Guide	200	13	0	2123	yes	46275
+https://docs.aws.amazon.com/corretto/latest/corretto-25-ug/llms.txt	Amazon Corretto 25 Corretto 25	User Guide	title	Amazon Corretto 25 Corretto 25 User Guide	200	13	0	2123	yes	46469
+https://docs.aws.amazon.com/corretto/latest/corretto-27-ug/llms.txt	Amazon Corretto 27 Corretto 27	User Guide	title	Amazon Corretto 27 Corretto 27 User Guide	200	13	0	2123	yes	46302
+https://docs.aws.amazon.com/corretto/latest/corretto-8-ug/llms.txt	Amazon Corretto 8 Corretto 8	User Guide	title	Amazon Corretto 8 Corretto 8 User Guide	200	13	0	2102	yes	58981
+https://docs.aws.amazon.com/cost-management/latest/userguide/llms.txt	AWS Cost Management	User Guide	title	AWS Cost Management User Guide	200	223	0	49339	yes	957638
+https://docs.aws.amazon.com/credentialbroker-control/latest/APIReference/llms.txt	AWS IAM CredentialBroker Control Plane	API Reference	title	AWS IAM CredentialBroker Control Plane API Reference	200	69	0	14957	yes	254114
+https://docs.aws.amazon.com/credentialbroker/latest/APIReference/llms.txt	AWS IAM CredentialBroker Data Plane	API Reference	title	AWS IAM CredentialBroker Data Plane API Reference	200	9	0	2022	yes	43271
+https://docs.aws.amazon.com/cur/latest/userguide/llms.txt	AWS Data Exports	User Guide	title	AWS Data Exports User Guide	200	122	0	23224	yes	571724
+https://docs.aws.amazon.com/customerprofiles/latest/APIReference/llms.txt	Connect Customer Customer Profiles	API Reference	title	Connect Customer Customer Profiles Welcome	200	266	0	50074	yes	1059854
+https://docs.aws.amazon.com/data-exchange/latest/apireference/llms.txt	AWS Data Exchange	API Reference	title	AWS Data Exchange API Reference	200	110	0	19216	yes	364743
+https://docs.aws.amazon.com/data-exchange/latest/userguide/llms.txt	AWS Data Exchange	User Guide	title	AWS Data Exchange User Guide	200	158	0	36303	yes	674827
+https://docs.aws.amazon.com/database-encryption-sdk/latest/devguide/llms.txt	AWS Database Encryption SDK	Developer Guide	title	AWS Database Encryption SDK Developer Guide	200	71	0	13061	yes	661663
+https://docs.aws.amazon.com/databrew/latest/APIReference/llms.txt	AWS Glue DataBrew	API Reference	title	AWS Glue DataBrew API Reference	200	95	0	16370	yes	340517
+https://docs.aws.amazon.com/databrew/latest/dg/llms.txt	AWS Glue DataBrew	Developer Guide	title	AWS Glue DataBrew Developer Guide	200	314	0	60887	yes	541020
+https://docs.aws.amazon.com/datapipeline/latest/APIReference/llms.txt	AWS Data Pipeline	API Reference	title	AWS Data Pipeline API Reference	200	39	0	6869	yes	155063
+https://docs.aws.amazon.com/datapipeline/latest/DeveloperGuide/llms.txt	AWS Data Pipeline	Developer Guide	title	AWS Data Pipeline Developer Guide	200	164	0	32390	yes	603960
+https://docs.aws.amazon.com/datasync/latest/apireference/llms.txt	DataSync	API Reference	title	DataSync API Reference	200	106	0	21709	yes	530285
+https://docs.aws.amazon.com/datasync/latest/userguide/llms.txt	AWS DataSync	User Guide	title	AWS DataSync User Guide	200	103	0	22582	yes	791042
+https://docs.aws.amazon.com/datatransferterminal/latest/userguide/llms.txt	AWS Data Transfer Terminal	User Guide	title	AWS Data Transfer Terminal User Guide	200	27	0	5543	yes	108076
+https://docs.aws.amazon.com/datazone/latest/APIReference/llms.txt	Amazon DataZone	API Reference	title	Amazon DataZone API Reference	200	556	0	89076	yes	2162564
+https://docs.aws.amazon.com/datazone/latest/userguide/llms.txt	Amazon DataZone	User Guide	title	Amazon DataZone User Guide	200	163	0	39033	yes	674867
+https://docs.aws.amazon.com/dcv/latest/access-console/llms.txt	Amazon DCV Access Console Console	Guide	title	Amazon DCV Access Console Console Guide	200	59	0	12965	yes	172056
+https://docs.aws.amazon.com/dcv/latest/adminguide/llms.txt	Amazon DCV	Administrator Guide	title	Amazon DCV Administrator Guide	200	108	0	20919	yes	533624
+https://docs.aws.amazon.com/dcv/latest/extsdkguide/llms.txt	Amazon DCV Extension SDK	Developer Guide	title	Amazon DCV Extension SDK Developer Guide	200	14	0	2504	yes	28367
+https://docs.aws.amazon.com/dcv/latest/gw-admin/llms.txt	Amazon DCV Connection Gateway	Administrator Guide	title	Amazon DCV Connection Gateway Administrator Guide	200	20	0	3540	yes	75157
+https://docs.aws.amazon.com/dcv/latest/sm-admin/llms.txt	Amazon DCV Session Manager	Administrator Guide	title	Amazon DCV Session Manager Administrator Guide	200	38	0	7388	yes	144736
+https://docs.aws.amazon.com/dcv/latest/sm-cli/llms.txt	Amazon DCV Session Manager CLI	Guide	title	Amazon DCV Session Manager CLI Guide	200	23	0	3981	yes	51713
+https://docs.aws.amazon.com/dcv/latest/sm-dev/llms.txt	Amazon DCV Session Manager	Developer Guide	title	Amazon DCV Session Manager Developer Guide	200	16	0	2577	yes	87847
+https://docs.aws.amazon.com/dcv/latest/userguide/llms.txt	Amazon DCV	User Guide	title	Amazon DCV User Guide	200	48	0	8229	yes	196857
+https://docs.aws.amazon.com/dcv/latest/websdkguide/llms.txt	Amazon DCV Web Client SDK	Developer Guide	title	Amazon DCV Web Client SDK Developer Guide	200	12	0	2269	yes	131171
+https://docs.aws.amazon.com/deadline-cloud/latest/APIReference/llms.txt	AWS Deadline Cloud	API Reference	title	AWS Deadline Cloud API Reference	200	300	0	48441	yes	1143468
+https://docs.aws.amazon.com/deadline-cloud/latest/developerguide/llms.txt	Deadline Cloud	Developer Guide	title	Deadline Cloud Developer Guide	200	256	0	62259	yes	1196437
+https://docs.aws.amazon.com/deadline-cloud/latest/userguide/llms.txt	AWS Deadline Cloud	User Guide	title	AWS Deadline Cloud User Guide	200	146	0	30603	yes	980739
+https://docs.aws.amazon.com/deepracer/latest/developerguide/llms.txt	AWS DeepRacer	Developer Guide	title	AWS DeepRacer Developer Guide	200	0	0	17741	no (200 text/html)	-
+https://docs.aws.amazon.com/deepracer/latest/student-userguide/llms.txt	AWS DeepRacer Student	User Guide	title	AWS DeepRacer Student User Guide	200	0	0	17741	no (200 text/html)	-
+https://docs.aws.amazon.com/detective/latest/APIReference/llms.txt	Amazon Detective	API Reference	title	Amazon Detective API Reference	200	59	0	11103	yes	239618
+https://docs.aws.amazon.com/detective/latest/userguide/llms.txt	Amazon Detective	User Guide	title	Amazon Detective User Guide	200	106	0	22305	yes	475036
+https://docs.aws.amazon.com/devicefarm/latest/APIReference/llms.txt	AWS Device Farm Documentation	API Reference	title	AWS Device Farm Documentation API Reference	200	143	0	23727	yes	559198
+https://docs.aws.amazon.com/devicefarm/latest/developerguide/llms.txt	AWS Device Farm	Developer Guide	title	AWS Device Farm Developer Guide	200	118	0	22092	yes	967754
+https://docs.aws.amazon.com/devicefarm/latest/testgrid/llms.txt	Device Farm desktop browser testing	Guide	title	Device Farm desktop browser testing Guide for Desktop Browser Testing	200	28	0	4708	yes	85312
+https://docs.aws.amazon.com/devops-guru/latest/APIReference/llms.txt	Amazon DevOps Guru	API Reference	title	Amazon DevOps Guru API Reference	200	128	0	23592	yes	434853
+https://docs.aws.amazon.com/devops-guru/latest/userguide/llms.txt	Amazon DevOps Guru	User Guide	title	Amazon DevOps Guru User Guide	200	64	0	12450	yes	318346
+https://docs.aws.amazon.com/devopsagent/latest/APIReference/llms.txt	AWS DevOps Agent	API Reference	title	AWS DevOps Agent API Reference	200	228	0	39838	yes	706209
+https://docs.aws.amazon.com/devopsagent/latest/userguide/llms.txt	AWS DevOps Agent	User Guide	title	AWS DevOps Agent User Guide	200	89	0	22939	yes	1376211
+https://docs.aws.amazon.com/diagnostic-tools/latest/APIReference/llms.txt	AWS Diagnostic Tools AWS Diagnostic Tools	API Reference	title	AWS Diagnostic Tools AWS Diagnostic Tools API Reference	200	21	0	3436	yes	81247
+https://docs.aws.amazon.com/diagnostic-tools/latest/userguide/llms.txt	AWS Diagnostic Tools	User Guide	title	AWS Diagnostic Tools User Guide	200	19	0	4150	yes	89162
+https://docs.aws.amazon.com/directconnect/latest/APIReference/llms.txt	Direct Connect	API Reference	title	Direct Connect API Reference	200	114	0	22616	yes	660906
+https://docs.aws.amazon.com/directconnect/latest/PricingGuide/llms.txt	AWS Direct Connect Pricing	Guide	title	AWS Direct Connect Pricing Guide	200	3	0	1138	yes	17090
+https://docs.aws.amazon.com/directconnect/latest/UserGuide/llms.txt	AWS Direct Connect	User Guide	title	AWS Direct Connect User Guide	200	117	0	22682	yes	582927
+https://docs.aws.amazon.com/directoryservice/latest/admin-guide/llms.txt	AWS Directory Service	Administration Guide	title	AWS Directory Service Administration Guide	200	250	0	58090	yes	1391575
+https://docs.aws.amazon.com/directoryservice/latest/devguide/llms.txt	AWS Directory Service	API Reference	title	AWS Directory Service API Reference	200	133	0	25809	yes	587584
+https://docs.aws.amazon.com/directoryservicedata/latest/DirectoryServiceDataAPIReference/llms.txt	AWS Directory Service Data	API Reference	title	AWS Directory Service Data API Reference	200	28	0	5117	yes	166970
+https://docs.aws.amazon.com/dlami/latest/devguide/llms.txt	AWS Deep Learning AMIs	Developer Guide	title	AWS Deep Learning AMIs Developer Guide	200	146	0	23887	yes	231220
+https://docs.aws.amazon.com/dlm/latest/APIReference/llms.txt	Amazon Data Lifecycle Manager	API Reference	title	Amazon Data Lifecycle Manager API Reference	200	38	0	7045	yes	135136
+https://docs.aws.amazon.com/dms/latest/APIReference/llms.txt	AWS Database Migration Service	API Reference	title	AWS Database Migration Service API Reference	200	237	0	44569	yes	1357785
+https://docs.aws.amazon.com/dms/latest/oracle-to-aurora-mysql-migration-playbook/llms.txt	Oracle to Aurora MySQL Migration Playbook Oracle Database 19c to Amazon Aurora MySQL Migration Playbook	Other	-	Oracle to Aurora MySQL Migration Playbook Oracle Database 19c to Amazon Aurora MySQL Migration Playbook	200	104	0	31083	yes	742230
+https://docs.aws.amazon.com/dms/latest/oracle-to-aurora-postgresql-migration-playbook/llms.txt	Oracle to Aurora PostgreSQL Migration Playbook Oracle Database 19c to Amazon Aurora PostgreSQL Migration Playbook	Other	-	Oracle to Aurora PostgreSQL Migration Playbook Oracle Database 19c to Amazon Aurora PostgreSQL Migration Playbook	200	92	0	27816	yes	712505
+https://docs.aws.amazon.com/dms/latest/sbs/llms.txt	Database Migration Guide Step-by-Step Walkthroughs	Other	-	Database Migration Guide Step-by-Step Walkthroughs	200	243	0	61322	yes	998644
+https://docs.aws.amazon.com/dms/latest/sql-server-to-aurora-mysql-migration-playbook/llms.txt	SQL Server to Aurora MySQL Migration Playbook Microsoft SQL Server 2019 to Amazon Aurora MySQL Migration Playbook	Other	-	SQL Server to Aurora MySQL Migration Playbook Microsoft SQL Server 2019 to Amazon Aurora MySQL Migration Playbook	200	76	0	22047	yes	759043
+https://docs.aws.amazon.com/dms/latest/sql-server-to-aurora-postgresql-migration-playbook/llms.txt	SQL Server to Aurora PostgreSQL Migration Playbook Microsoft SQL Server 2019 to Amazon Aurora PostgreSQL Migration Playbook	Other	-	SQL Server to Aurora PostgreSQL Migration Playbook Microsoft SQL Server 2019 to Amazon Aurora PostgreSQL Migration Playbook	200	82	0	24903	yes	727741
+https://docs.aws.amazon.com/dms/latest/userguide/llms.txt	AWS Database Migration Service	User Guide	title	AWS Database Migration Service User Guide	200	303	0	61880	yes	3358847
+https://docs.aws.amazon.com/documentdb/latest/APIReference/llms.txt	Amazon DocumentDB (with MongoDB compatibility)	API Reference	title	Amazon DocumentDB (with MongoDB compatibility) API Reference	200	126	0	24206	yes	480593
+https://docs.aws.amazon.com/documentdb/latest/devguide/llms.txt	Amazon DocumentDB	Developer Guide	title	Amazon DocumentDB Developer Guide	200	527	0	96559	yes	3438963
+https://docs.aws.amazon.com/drs/latest/APIReference/llms.txt	AWS Elastic Disaster Recovery AWS Elastic Disaster Recovery Api Docs	API Reference	url	AWS Elastic Disaster Recovery AWS Elastic Disaster Recovery Api Docs	200	152	0	24981	yes	611993
+https://docs.aws.amazon.com/drs/latest/userguide/llms.txt	AWS Elastic Disaster Recovery	User Guide	title	AWS Elastic Disaster Recovery User Guide	200	200	0	46527	yes	974004
+https://docs.aws.amazon.com/dtconsole/latest/userguide/llms.txt	Developer Tools console	User Guide	title	Developer Tools console User Guide	200	99	0	21272	yes	543728
+https://docs.aws.amazon.com/ebs/latest/APIReference/llms.txt	EBS direct APIs	API Reference	title	EBS direct APIs API Reference	200	14	0	2861	yes	62976
+https://docs.aws.amazon.com/ebs/latest/userguide/llms.txt	Amazon EBS	User Guide	title	Amazon EBS User Guide	200	177	0	33454	yes	1280031
+https://docs.aws.amazon.com/ec2-instance-connect/latest/APIReference/llms.txt	Amazon EC2 Instance Connect	API Reference	title	Amazon EC2 Instance Connect API Reference	200	7	0	1555	yes	22417
+https://docs.aws.amazon.com/ec2/latest/devguide/llms.txt	Amazon Elastic Compute Cloud	Developer Guide	title	Amazon Elastic Compute Cloud Developer Guide	200	252	0	41014	yes	2957207
+https://docs.aws.amazon.com/ec2/latest/instancetypes/llms.txt	Amazon EC2 Instance Types	Other	-	Amazon EC2 Instance Types	200	14	0	2275	yes	1340710
+https://docs.aws.amazon.com/ec2/latest/windows-ami-reference/llms.txt	AWS Windows AMIs	Reference	title	AWS Windows AMIs Reference	200	13	0	2481	yes	211527
+https://docs.aws.amazon.com/efs/latest/APIReference/llms.txt	Amazon Elastic File System	API Reference	title	Amazon Elastic File System API Reference	200	51	0	9215	yes	374044
+https://docs.aws.amazon.com/efs/latest/ug/llms.txt	Amazon Elastic File System	User Guide	title	Amazon Elastic File System User Guide	200	133	0	27304	yes	729540
+https://docs.aws.amazon.com/eks/latest/APIReference/llms.txt	Amazon EKS	API Reference	title	Amazon EKS API Reference	200	237	0	43338	yes	1079303
+https://docs.aws.amazon.com/eks/latest/best-practices/llms.txt	Amazon EKS	Best Practices Guide	title	Amazon EKS Best Practices Guide	200	86	0	13501	yes	1475531
+https://docs.aws.amazon.com/eks/latest/eksctl/llms.txt	Eksctl User Guide Amazon EKS	Other	-	Eksctl User Guide Amazon EKS	200	61	0	9882	yes	277562
+https://docs.aws.amazon.com/eks/latest/userguide/llms.txt	Amazon EKS	User Guide	title	Amazon EKS User Guide	200	559	0	121312	yes	6216399
+https://docs.aws.amazon.com/elasticbeanstalk/latest/api/llms.txt	AWS Elastic Beanstalk	API Reference	title	AWS Elastic Beanstalk API Reference	200	112	0	20193	yes	408701
+https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/llms.txt	AWS Elastic Beanstalk	Developer Guide	title	AWS Elastic Beanstalk Developer Guide	200	422	0	94691	yes	3215999
+https://docs.aws.amazon.com/elasticbeanstalk/latest/platforms/llms.txt	AWS Elastic Beanstalk Platforms	Other	-	AWS Elastic Beanstalk Platforms	200	19	0	3897	yes	2927584
+https://docs.aws.amazon.com/elasticbeanstalk/latest/relnotes/llms.txt	AWS Elastic Beanstalk	Release Notes	title	AWS Elastic Beanstalk Release Notes	200	411	0	105241	yes	3655013
+https://docs.aws.amazon.com/elasticloadbalancing/2012-06-01/APIReference/llms.txt	Elastic Load Balancing	API Reference	title	Elastic Load Balancing API Reference	200	60	0	12105	yes	186362
+https://docs.aws.amazon.com/elasticloadbalancing/elb-proxy/latest/APIReference/llms.txt	Elastic Load Balancing for Envoy	API Reference	title	Elastic Load Balancing for Envoy API Reference	200	50	0	9339	yes	115334
+https://docs.aws.amazon.com/elasticloadbalancing/latest/APIReference/llms.txt	Elastic Load Balancing	API Reference	title	Elastic Load Balancing API Reference	200	113	0	21205	yes	402430
+https://docs.aws.amazon.com/elasticloadbalancing/latest/application/llms.txt	Elastic Load Balancing Application Load Balancers	Other	-	Elastic Load Balancing Application Load Balancers	200	69	0	14398	yes	727137
+https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/llms.txt	Elastic Load Balancing Classic Load Balancers	Other	-	Elastic Load Balancing Classic Load Balancers	200	47	0	8878	yes	304476
+https://docs.aws.amazon.com/elasticloadbalancing/latest/elbproxy/llms.txt	ELB for Envoy	User Guide	title	ELB for Envoy User Guide	200	39	0	7042	yes	183588
+https://docs.aws.amazon.com/elasticloadbalancing/latest/gateway/llms.txt	Elastic Load Balancing Gateway Load Balancers	Other	-	Elastic Load Balancing Gateway Load Balancers	200	28	0	4952	yes	124745
+https://docs.aws.amazon.com/elasticloadbalancing/latest/network/llms.txt	Elastic Load Balancing Network Load Balancers	Other	-	Elastic Load Balancing Network Load Balancers	200	55	0	10996	yes	486662
+https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/llms.txt	Elastic Load Balancing	User Guide	title	Elastic Load Balancing User Guide	200	18	0	3527	yes	131312
+https://docs.aws.amazon.com/elemental-appliances-software/latest/ug/llms.txt	AWS Elemental Appliances and Software Quote Confirmation	User Guide	title	AWS Elemental Appliances and Software Quote Confirmation User Guide	200	8	0	1472	yes	14634
+https://docs.aws.amazon.com/elemental-cf2/latest/configguide/llms.txt	AWS Elemental Conductor File Cluster Configuration	Guide	title	AWS Elemental Conductor File Cluster Configuration Guide	200	39	0	6887	yes	52218
+https://docs.aws.amazon.com/elemental-cf2/latest/installguide/llms.txt	AWS Elemental Conductor File Installation	Guide	title	AWS Elemental Conductor File Installation Guide	200	47	0	9883	yes	79029
+https://docs.aws.amazon.com/elemental-cf2/latest/migrationguide/llms.txt	AWS Elemental Conductor File Migration	Guide	title	AWS Elemental Conductor File Migration Guide	200	28	0	5490	yes	61174
+https://docs.aws.amazon.com/elemental-cl3/latest/apireference/llms.txt	Conductor Live	API Reference	title	Conductor Live API Reference	200	186	0	35173	yes	307817
+https://docs.aws.amazon.com/elemental-cl3/latest/configguide/llms.txt	AWS Elemental Conductor Live Configuration	Guide	title	AWS Elemental Conductor Live Configuration Guide	200	68	0	14250	yes	141342
+https://docs.aws.amazon.com/elemental-cl3/latest/installguide/llms.txt	AWS Elemental Conductor Live Installation	Guide	title	AWS Elemental Conductor Live Installation Guide	200	17	0	2971	yes	50734
+https://docs.aws.amazon.com/elemental-cl3/latest/migrationguide/llms.txt	AWS Elemental Conductor Live Migration	Guide	title	AWS Elemental Conductor Live Migration Guide	200	44	0	8313	yes	113653
+https://docs.aws.amazon.com/elemental-cl3/latest/ug/llms.txt	Conductor Live and Elemental Statmux	User Guide	title	Conductor Live and Elemental Statmux User Guide	200	83	0	14939	yes	166932
+https://docs.aws.amazon.com/elemental-cl3/latest/upgradeguide/llms.txt	AWS Elemental Conductor Live Upgrade	Guide	title	AWS Elemental Conductor Live Upgrade Guide	200	46	0	9447	yes	92959
+https://docs.aws.amazon.com/elemental-inference/latest/APIReference/llms.txt	AWS Elemental Inference	API Reference	title	AWS Elemental Inference API Reference	200	54	0	9861	yes	185223
+https://docs.aws.amazon.com/elemental-inference/latest/userguide/llms.txt	Elemental Inference	User Guide	title	Elemental Inference User Guide	200	137	0	26908	yes	326864
+https://docs.aws.amazon.com/elemental-live/latest/configguide/llms.txt	AWS Elemental Live Configuration	Guide	title	AWS Elemental Live Configuration Guide	200	44	0	9265	yes	74745
+https://docs.aws.amazon.com/elemental-live/latest/installguide/llms.txt	AWS Elemental Live Installation	Guide	title	AWS Elemental Live Installation Guide	200	17	0	3143	yes	64590
+https://docs.aws.amazon.com/elemental-live/latest/migrationguide/llms.txt	AWS Elemental Live Migration	Guide	title	AWS Elemental Live Migration Guide	200	17	0	3185	yes	47011
+https://docs.aws.amazon.com/elemental-live/latest/releasenotes/llms.txt	AWS Elemental Live, AWS Elemental Statmux, and AWS Elemental Conductor Live	Release Notes	title	AWS Elemental Live, AWS Elemental Statmux, and AWS Elemental Conductor Live Release Notes	200	39	0	8722	yes	247817
+https://docs.aws.amazon.com/elemental-live/latest/ug/llms.txt	AWS Elemental Live	User Guide	title	AWS Elemental Live User Guide	200	379	0	76305	yes	876020
+https://docs.aws.amazon.com/elemental-live/latest/upgradeguide/llms.txt	AWS Elemental Live Upgrade	Guide	title	AWS Elemental Live Upgrade Guide	200	14	0	2870	yes	29861
+https://docs.aws.amazon.com/elemental-onprem/latest/ug/llms.txt	Elemental On-Premises	User Guide	title	Elemental On-Premises User Guide	200	3	0	554	yes	1741
+https://docs.aws.amazon.com/elemental-server/latest/configguide/llms.txt	AWS Elemental Server Configuration	Guide	title	AWS Elemental Server Configuration Guide	200	37	0	8142	yes	59586
+https://docs.aws.amazon.com/elemental-server/latest/installguide/llms.txt	AWS Elemental Server Installation	Guide	title	AWS Elemental Server Installation Guide	200	35	0	7510	yes	59819
+https://docs.aws.amazon.com/elemental-server/latest/migrationguide/llms.txt	AWS Elemental Server Migration	Guide	title	AWS Elemental Server Migration Guide	200	15	0	3018	yes	34060
+https://docs.aws.amazon.com/elemental-server/latest/ug/llms.txt	AWS Elemental Server	User Guide	title	AWS Elemental Server User Guide	200	96	0	17362	yes	347362
+https://docs.aws.amazon.com/elemental-statmux/latest/configguide/llms.txt	AWS Elemental Statmux Configuration	Guide	title	AWS Elemental Statmux Configuration Guide	200	36	0	7532	yes	57212
+https://docs.aws.amazon.com/elemental-statmux/latest/installguide/llms.txt	AWS Elemental Statmux Installation	Guide	title	AWS Elemental Statmux Installation Guide	200	15	0	2883	yes	29216
+https://docs.aws.amazon.com/elemental-statmux/latest/upgradeguide/llms.txt	AWS Elemental Statmux Upgrade	Guide	title	AWS Elemental Statmux Upgrade Guide	200	22	0	4512	yes	39324
+https://docs.aws.amazon.com/emr-on-eks/latest/APIReference/llms.txt	Amazon EMR on EKS Amazon EMR on EKS	API Reference	title	Amazon EMR on EKS Amazon EMR on EKS API Reference	200	70	0	12371	yes	227573
+https://docs.aws.amazon.com/emr-serverless/latest/APIReference/llms.txt	Amazon EMR Serverless EMR Serverless	API Reference	title	Amazon EMR Serverless EMR Serverless API Reference	200	65	0	11629	yes	227132
+https://docs.aws.amazon.com/emr/latest/APIReference/llms.txt	Amazon EMR	API Reference	title	Amazon EMR API Reference	200	193	0	35510	yes	696428
+https://docs.aws.amazon.com/emr/latest/EMR-Serverless-UserGuide/llms.txt	Amazon EMR Amazon EMR Serverless	User Guide	title	Amazon EMR Amazon EMR Serverless User Guide	200	168	0	37645	yes	1156742
+https://docs.aws.amazon.com/emr/latest/EMR-on-EKS-DevelopmentGuide/llms.txt	Amazon EMR Amazon EMR on EKS Development	Guide	title	Amazon EMR Amazon EMR on EKS Development Guide	200	369	0	78651	yes	1090792
+https://docs.aws.amazon.com/emr/latest/ManagementGuide/llms.txt	Amazon EMR Management	Guide	title	Amazon EMR Management Guide	200	410	0	94536	yes	4102106
+https://docs.aws.amazon.com/emr/latest/ReleaseGuide/llms.txt	Amazon EMR Amazon EMR Release	Guide	title	Amazon EMR Amazon EMR Release Guide	200	586	0	116294	yes	9099989
+https://docs.aws.amazon.com/emulator/latest/userguide/llms.txt	AWS Emulator	User Guide	title	AWS Emulator User Guide	200	15	0	2479	yes	88601
+https://docs.aws.amazon.com/enclaves/latest/user/llms.txt	AWS Nitro Enclaves	User Guide	title	AWS Nitro Enclaves User Guide	200	41	0	7163	yes	259419
+https://docs.aws.amazon.com/encryption-sdk/latest/developer-guide/llms.txt	AWS Encryption SDK	Developer Guide	title	AWS Encryption SDK Developer Guide	200	70	0	13549	yes	946892
+https://docs.aws.amazon.com/end-user-messaging/latest/APIReference/llms.txt	AWS End User Messaging	API Reference	title	AWS End User Messaging API Reference	200	55	0	10995	yes	225049
+https://docs.aws.amazon.com/end-user-messaging/latest/userguide/llms.txt	AWS End User Messaging	User Guide	title	AWS End User Messaging User Guide	200	439	0	95463	yes	1448471
+https://docs.aws.amazon.com/entityresolution/latest/apireference/llms.txt	AWS Entity Resolution	API Reference	title	AWS Entity Resolution API Reference	200	90	0	16614	yes	343916
+https://docs.aws.amazon.com/entityresolution/latest/userguide/llms.txt	AWS Entity Resolution	User Guide	title	AWS Entity Resolution User Guide	200	76	0	15983	yes	421533
+https://docs.aws.amazon.com/eventbridge/latest/APIReference/llms.txt	Amazon EventBridge	API Reference	title	Amazon EventBridge API Reference	200	133	0	24410	yes	518949
+https://docs.aws.amazon.com/eventbridge/latest/onboarding/llms.txt	Amazon EventBridge Amazon EventBridge Onboarding	Guide	title	Amazon EventBridge Amazon EventBridge Onboarding Guide	200	8	0	1244	yes	44767
+https://docs.aws.amazon.com/eventbridge/latest/pipes-reference/llms.txt	Amazon EventBridge Pipes APIReference	Other	-	Amazon EventBridge Pipes APIReference	200	87	0	16805	yes	268404
+https://docs.aws.amazon.com/eventbridge/latest/ref/llms.txt	Amazon EventBridge Events	Reference	title	Amazon EventBridge Events Reference	200	372	0	68160	yes	716781
+https://docs.aws.amazon.com/eventbridge/latest/schema-reference/llms.txt	Amazon EventBridge Schemas REST	API Reference	title	Amazon EventBridge Schemas REST API Reference	200	22	0	3234	yes	83801
+https://docs.aws.amazon.com/eventbridge/latest/userguide/llms.txt	Amazon EventBridge	User Guide	title	Amazon EventBridge User Guide	200	244	0	54268	yes	1619875
+https://docs.aws.amazon.com/eventbridgev2/latest/APIReference/llms.txt	Amazon EventBridge Custom Event Bus Custom Event Bus	API Reference	title	Amazon EventBridge Custom Event Bus Custom Event Bus API Reference	200	85	0	15439	yes	259282
+https://docs.aws.amazon.com/events/latest/devguide/llms.txt	AWS Events API AWS Events API	Developer Guide	title	AWS Events API AWS Events API Developer Guide	200	27	0	4110	yes	37241
+https://docs.aws.amazon.com/evs/latest/APIReference/llms.txt	Amazon Elastic VMware Service	API Reference	title	Amazon Elastic VMware Service Welcome	200	60	0	10263	yes	213818
+https://docs.aws.amazon.com/evs/latest/userguide/llms.txt	Amazon Elastic VMware Service	User Guide	title	Amazon Elastic VMware Service User Guide	200	122	0	27613	yes	757332
+https://docs.aws.amazon.com/fedramp/latest/userguide/llms.txt	FedRamp Compliance Guide	User Guide	title	FedRamp Compliance Guide User Guide	200	17	0	3974	yes	396841
+https://docs.aws.amazon.com/filegateway/latest/filefsxw/llms.txt	AWS Storage Gateway Amazon FSx File Gateway	User Guide	title	AWS Storage Gateway Amazon FSx File Gateway User Guide	200	104	0	22722	yes	536738
+https://docs.aws.amazon.com/filegateway/latest/files3/llms.txt	AWS Storage Gateway Amazon S3 File Gateway	User Guide	title	AWS Storage Gateway Amazon S3 File Gateway User Guide	200	153	0	32847	yes	850156
+https://docs.aws.amazon.com/finops-agent/latest/userguide/llms.txt	AWS FinOps Agent (preview)	User Guide	title	AWS FinOps Agent (preview) User Guide	200	31	0	6808	yes	189562
+https://docs.aws.amazon.com/finspace/latest/data-api/llms.txt	Amazon FinSpace Data	API Reference	title	Amazon FinSpace Data API Reference	200	59	0	9010	yes	228810
+https://docs.aws.amazon.com/finspace/latest/management-api/llms.txt	Amazon FinSpace Management	API Reference	title	Amazon FinSpace Management API Reference	200	104	0	17417	yes	465732
+https://docs.aws.amazon.com/finspace/latest/userguide/llms.txt	Amazon FinSpace	User Guide	title	Amazon FinSpace User Guide	200	139	0	22694	yes	593322
+https://docs.aws.amazon.com/firehose/latest/APIReference/llms.txt	Amazon Data Firehose	API Reference	title	Amazon Data Firehose API Reference	200	119	0	23660	yes	478637
+https://docs.aws.amazon.com/firehose/latest/dev/llms.txt	Amazon Data Firehose	Developer Guide	title	Amazon Data Firehose Developer Guide	200	118	0	24915	yes	689336
+https://docs.aws.amazon.com/fis/latest/APIReference/llms.txt	AWS Fault Injection Service	API Reference	title	AWS Fault Injection Service API Reference	200	103	0	18185	yes	257859
+https://docs.aws.amazon.com/fis/latest/userguide/llms.txt	AWS Fault Injection Service	User Guide	title	AWS Fault Injection Service User Guide	200	71	0	12258	yes	593147
+https://docs.aws.amazon.com/fms/2018-01-01/APIReference/llms.txt	AWS Firewall Manager Firewall Management	API Reference	url	AWS Firewall Manager Firewall Management	200	137	0	27006	yes	490185
+https://docs.aws.amazon.com/forecast/latest/dg/llms.txt	Amazon Forecast	Developer Guide	title	Amazon Forecast Developer Guide	200	222	0	38745	yes	1082413
+https://docs.aws.amazon.com/frauddetector/latest/api/llms.txt	Amazon Fraud Detector	API Reference	title	Amazon Fraud Detector Welcome	200	148	0	21874	yes	477789
+https://docs.aws.amazon.com/frauddetector/latest/ug/llms.txt	Amazon Fraud Detector	User Guide	title	Amazon Fraud Detector User Guide	200	103	0	21161	yes	409714
+https://docs.aws.amazon.com/freertos/archive/202012.00/userguide/llms.txt	FreeRTOS	User Guide	title	FreeRTOS User Guide	200	142	0	24773	yes	1052445
+https://docs.aws.amazon.com/freertos/archive/202210.00/userguide/llms.txt	FreeRTOS	User Guide	title	FreeRTOS User Guide	200	153	0	26912	yes	1199223
+https://docs.aws.amazon.com/freertos/latest/portingguide/llms.txt	FreeRTOS Porting	Guide	title	FreeRTOS Porting Guide	200	18	0	3068	yes	108345
+https://docs.aws.amazon.com/freertos/latest/qualificationguide/llms.txt	FreeRTOS Qualification	Guide	title	FreeRTOS Qualification Guide	200	10	0	1970	yes	42392
+https://docs.aws.amazon.com/freertos/latest/userguide/llms.txt	FreeRTOS	User Guide	title	FreeRTOS User Guide	200	200	0	35448	yes	1243476
+https://docs.aws.amazon.com/fsx/latest/APIReference/llms.txt	Amazon FSx	API Reference	title	Amazon FSx API Reference	200	219	0	47629	yes	1279691
+https://docs.aws.amazon.com/fsx/latest/FileCacheGuide/llms.txt	Amazon File Cache File Cache	User Guide	title	Amazon File Cache File Cache User Guide	200	70	0	14744	yes	297861
+https://docs.aws.amazon.com/fsx/latest/LustreGuide/llms.txt	FSx for Lustre Lustre	User Guide	title	FSx for Lustre Lustre User Guide	200	118	0	24795	yes	702583
+https://docs.aws.amazon.com/fsx/latest/ONTAPGuide/llms.txt	FSx for ONTAP ONTAP	User Guide	title	FSx for ONTAP ONTAP User Guide	200	211	0	46934	yes	1385952
+https://docs.aws.amazon.com/fsx/latest/OpenZFSGuide/llms.txt	FSx for OpenZFS OpenZFS	User Guide	title	FSx for OpenZFS OpenZFS User Guide	200	91	0	17548	yes	527621
+https://docs.aws.amazon.com/fsx/latest/WindowsGuide/llms.txt	Amazon FSx for Windows File Server Windows	User Guide	title	Amazon FSx for Windows File Server Windows User Guide	200	132	0	34086	yes	912952
+https://docs.aws.amazon.com/gameliftservers/latest/apireference/llms.txt	Amazon GameLift Servers	API Reference	title	Amazon GameLift Servers API Reference	200	220	0	41765	yes	1530871
+https://docs.aws.amazon.com/gameliftservers/latest/developerguide/llms.txt	Amazon GameLift Servers Hosting	Guide	title	Amazon GameLift Servers Hosting Guide	200	197	0	49445	yes	1843805
+https://docs.aws.amazon.com/gameliftservers/latest/fleetiqguide/llms.txt	Amazon GameLift Servers FleetIQ	Developer Guide	title	Amazon GameLift Servers FleetIQ Developer Guide	200	41	0	9806	yes	96970
+https://docs.aws.amazon.com/gameliftservers/latest/flexmatchguide/llms.txt	Amazon GameLift Servers FlexMatch	Developer Guide	title	Amazon GameLift Servers FlexMatch Developer Guide	200	80	0	18387	yes	234780
+https://docs.aws.amazon.com/gameliftservers/latest/realtimeguide/llms.txt	Amazon GameLift Servers Realtime Servers	Developer Guide	title	Amazon GameLift Servers Realtime Servers Developer Guide	200	22	0	5204	yes	117003
+https://docs.aws.amazon.com/gameliftstreams/latest/apireference/llms.txt	Amazon GameLift Streams	API Reference	title	Amazon GameLift Streams API Reference	200	60	0	12615	yes	428637
+https://docs.aws.amazon.com/gameliftstreams/latest/developerguide/llms.txt	Amazon GameLift Streams	Developer Guide	title	Amazon GameLift Streams Developer Guide	200	74	0	15958	yes	509133
+https://docs.aws.amazon.com/general/latest/gr/llms.txt	AWS General Reference Reference guide	Other	-	AWS General Reference Reference guide	200	279	0	42473	yes	4683500
+https://docs.aws.amazon.com/global-accelerator/latest/api/llms.txt	AWS Global Accelerator	API Reference	title	AWS Global Accelerator API Reference	200	91	0	17368	yes	407442
+https://docs.aws.amazon.com/global-accelerator/latest/dg/llms.txt	AWS Global Accelerator	Developer Guide	title	AWS Global Accelerator Developer Guide	200	116	0	28030	yes	460505
+https://docs.aws.amazon.com/global-infrastructure/latest/regions/llms.txt	AWS Regions and Availability Zones	User Guide	title	AWS Regions and Availability Zones User Guide	200	6	0	923	yes	41009
+https://docs.aws.amazon.com/glue/latest/dg/llms.txt	AWS Glue	User Guide	title	AWS Glue User Guide	200	2134	0	402793	yes	8754646
+https://docs.aws.amazon.com/glue/latest/webapi/llms.txt	AWS Glue Web	API Reference	title	AWS Glue Web API Reference	200	809	0	135916	yes	3366896
+https://docs.aws.amazon.com/govcloud-us/latest/UserGuide/llms.txt	AWS GovCloud (US)	User Guide	title	AWS GovCloud (US) User Guide	200	217	0	46817	yes	752621
+https://docs.aws.amazon.com/grafana/latest/APIReference/llms.txt	Amazon Managed Grafana	API Reference	title	Amazon Managed Grafana API Reference	200	50	0	9897	yes	222590
+https://docs.aws.amazon.com/grafana/latest/userguide/llms.txt	Amazon Managed Grafana	User Guide	title	Amazon Managed Grafana User Guide	200	760	0	102258	yes	4014917
+https://docs.aws.amazon.com/greengrass/v1/apireference/llms.txt	AWS IoT Greengrass API Reference, Version 1	API Reference	url	AWS IoT Greengrass API Reference, Version 1	200	305	0	44710	yes	849920
+https://docs.aws.amazon.com/greengrass/v1/developerguide/llms.txt	AWS IoT Greengrass Developer Guide, Version 1	Developer Guide	url	AWS IoT Greengrass Developer Guide, Version 1	200	141	0	28289	yes	2028524
+https://docs.aws.amazon.com/greengrass/v2/APIReference/llms.txt	AWS IoT Greengrass API Reference, Version 2	API Reference	url	AWS IoT Greengrass API Reference, Version 2	200	75	0	14281	yes	275421
+https://docs.aws.amazon.com/greengrass/v2/developerguide/llms.txt	AWS IoT Greengrass Developer Guide, Version 2	Developer Guide	url	AWS IoT Greengrass Developer Guide, Version 2	200	311	0	71443	yes	4171778
+https://docs.aws.amazon.com/ground-station/latest/APIReference/llms.txt	AWS Ground Station	API Reference	title	AWS Ground Station API Reference	200	131	0	20830	yes	356604
+https://docs.aws.amazon.com/ground-station/latest/gs-agent-ug/llms.txt	AWS Ground Station AWS Ground Station Agent	User Guide	title	AWS Ground Station AWS Ground Station Agent User Guide	200	15	0	2236	yes	67802
+https://docs.aws.amazon.com/ground-station/latest/ug/llms.txt	AWS Ground Station	User Guide	title	AWS Ground Station User Guide	200	75	0	13509	yes	521832
+https://docs.aws.amazon.com/guardduty/latest/APIReference/llms.txt	Amazon GuardDuty	API Reference	title	Amazon GuardDuty API Reference	200	476	0	88712	yes	1298967
+https://docs.aws.amazon.com/guardduty/latest/ug/llms.txt	Amazon GuardDuty Amazon GuardDuty	User Guide	title	Amazon GuardDuty Amazon GuardDuty User Guide	200	266	0	63112	yes	2338884
+https://docs.aws.amazon.com/guidance/latest/agentic-vehicle-experience-on-aws/llms.txt	Guidance for Agentic Vehicle Experience on AWS Implementation	Guide	title	Guidance for Agentic Vehicle Experience on AWS Implementation Guide	200	127	0	26947	yes	517043
+https://docs.aws.amazon.com/guidance/latest/automotive-data-platform-on-aws/llms.txt	Guidance for an Automotive Data Platform on AWS Implementation	Guide	title	Guidance for an Automotive Data Platform on AWS Implementation Guide	200	50	0	10940	yes	360816
+https://docs.aws.amazon.com/guidance/latest/cloud-intelligence-dashboards/llms.txt	Cloud Intelligence Dashboards on AWS Implementation	Guide	title	Cloud Intelligence Dashboards on AWS Implementation Guide	200	89	0	14276	yes	936136
+https://docs.aws.amazon.com/guidance/latest/connected-mobility-on-aws/llms.txt	Guidance for Connected Mobility on AWS Implementation	Guide	title	Guidance for Connected Mobility on AWS Implementation Guide	200	105	0	21414	yes	604477
+https://docs.aws.amazon.com/guidance/latest/deploying-cross-region-disaster-recovery-with-aws-elastic-disaster-recovery/llms.txt	Guidance for Deploying Cross-Region Disaster Recovery with AWS Elastic Disaster Recovery Implementation	Guide	title	Guidance for Deploying Cross-Region Disaster Recovery with AWS Elastic Disaster Recovery Implementation Guide	200	12	0	2306	yes	87127
+https://docs.aws.amazon.com/guidance/latest/migrating-vmware-virtual-machines-to-nutanix-cloud-clusters-on-aws/llms.txt	Guidance for Migrating VMware Virtual Machines to Nutanix Cloud Clusters on AWS Implementation	Guide	title	Guidance for Migrating VMware Virtual Machines to Nutanix Cloud Clusters on AWS Implementation Guide	200	8	0	1959	yes	11983
+https://docs.aws.amazon.com/hands-on/latest/build-flutter-mobile-app-part-one/llms.txt	Build Flutter Mobile App Part One Hands-On	Tutorial	title	Build Flutter Mobile App Part One Hands-On Tutorial	200	5	0	1106	yes	90025
+https://docs.aws.amazon.com/hands-on/latest/build-flutter-mobile-app-part-two/llms.txt	Build Flutter Mobile App Part Two Hands-On	Tutorial	title	Build Flutter Mobile App Part Two Hands-On Tutorial	200	5	0	1135	yes	153240
+https://docs.aws.amazon.com/hands-on/latest/build-ios-app-amplify/llms.txt	Build an iOS Application Hands-on tutorials	Other	-	Build an iOS Application Hands-on tutorials	200	6	0	1050	yes	63067
+https://docs.aws.amazon.com/hands-on/latest/build-react-app-amplify-graphql/llms.txt	Build a Full Stack React Application Hands-on tutorials	Other	-	Build a Full Stack React Application Hands-on tutorials	200	5	0	1020	yes	33485
+https://docs.aws.amazon.com/hands-on/latest/build-web-app-s3-lambda-api-gateway-dynamodb/llms.txt	Build a Basic Web Application Hands-on tutorials	Other	-	Build a Basic Web Application Hands-on tutorials	200	7	0	1384	yes	35125
+https://docs.aws.amazon.com/hands-on/latest/create-continuous-delivery-pipeline/llms.txt	Create Continuous Delivery Pipeline Hands-on tutorials	Other	-	Create Continuous Delivery Pipeline Hands-on tutorials	200	6	0	1170	yes	37919
+https://docs.aws.amazon.com/hands-on/latest/deploy-lamp-lightsail/llms.txt	Deploy a LAMP Web App on Amazon Lightsail Hands-on tutorials	Other	-	Deploy a LAMP Web App on Amazon Lightsail Hands-on tutorials	200	0	0	20866	no (200 text/html)	-
+https://docs.aws.amazon.com/hands-on/latest/deploy-webapp-amplify/llms.txt	Deploy a Web App on AWS Amplify Hands-on tutorials	Other	-	Deploy a Web App on AWS Amplify Hands-on tutorials	200	6	0	1045	yes	31301
+https://docs.aws.amazon.com/hands-on/latest/host-static-website/llms.txt	Host a Static Website Hands-on tutorials	Other	-	Host a Static Website Hands-on tutorials	200	2	0	530	yes	14566
+https://docs.aws.amazon.com/hands-on/latest/set-up-an-aws-transfer-family-web-app/llms.txt	Set up an AWS Transfer Family web app Hands-on tutorials	Other	-	Set up an AWS Transfer Family web app Hands-on tutorials	200	6	0	1206	yes	22352
+https://docs.aws.amazon.com/hands-on/latest/setup-environment/llms.txt	Setting Up Your AWS Environment Hands-on tutorials	Other	-	Setting Up Your AWS Environment Hands-on tutorials	200	4	0	851	yes	19702
+https://docs.aws.amazon.com/health/latest/APIReference/llms.txt	AWS Health	API Reference	title	AWS Health API Reference	200	67	0	12942	yes	224031
+https://docs.aws.amazon.com/health/latest/ug/llms.txt	AWS Health	User Guide	title	AWS Health User Guide	200	51	0	9475	yes	297272
+https://docs.aws.amazon.com/healthimaging/latest/APIReference/llms.txt	AWS HealthImaging	API Reference	title	AWS HealthImaging API Reference	200	48	0	7645	yes	152770
+https://docs.aws.amazon.com/healthimaging/latest/devguide/llms.txt	AWS HealthImaging	Developer Guide	title	AWS HealthImaging Developer Guide	200	115	0	21280	yes	944306
+https://docs.aws.amazon.com/healthlake/latest/APIReference/llms.txt	AWS HealthLake	API Reference	title	AWS HealthLake API Reference	200	62	0	11874	yes	214491
+https://docs.aws.amazon.com/healthlake/latest/devguide/llms.txt	AWS HealthLake	Developer Guide	title	AWS HealthLake Developer Guide	200	167	0	33129	yes	1248574
+https://docs.aws.amazon.com/iam-toolbox/latest/APIReference/llms.txt	IAM Toolbox	API Reference	title	IAM Toolbox API Reference	200	13	0	2207	yes	52125
+https://docs.aws.amazon.com/imagebuilder/latest/APIReference/llms.txt	EC2 Image Builder	API Reference	title	EC2 Image Builder API Reference	200	192	0	37015	yes	1011263
+https://docs.aws.amazon.com/imagebuilder/latest/userguide/llms.txt	EC2 Image Builder	User Guide	title	EC2 Image Builder User Guide	200	127	0	25818	yes	1492176
+https://docs.aws.amazon.com/incident-manager/latest/APIReference/llms.txt	AWS Systems Manager Incident Manager	API Reference	title	AWS Systems Manager Incident Manager API Reference	200	145	0	22788	yes	595124
+https://docs.aws.amazon.com/incident-manager/latest/userguide/llms.txt	Incident Manager	User Guide	title	Incident Manager User Guide	200	56	0	12503	yes	394225
+https://docs.aws.amazon.com/infrastructure-composer/latest/dg/llms.txt	AWS Infrastructure Composer	Developer Guide	title	AWS Infrastructure Composer Developer Guide	200	74	0	15662	yes	254433
+https://docs.aws.amazon.com/inspector/latest/user/llms.txt	Amazon Inspector	User Guide	title	Amazon Inspector User Guide	200	145	0	26335	yes	1294158
+https://docs.aws.amazon.com/inspector/v2/APIReference/llms.txt	Inspector Inspector V2	API Reference	title	Inspector Inspector V2 API Reference	200	333	0	59183	yes	1117652
+https://docs.aws.amazon.com/interconnect/latest/api/llms.txt	AWS Interconnect	API Reference	title	AWS Interconnect API Reference	200	26	0	4238	yes	96377
+https://docs.aws.amazon.com/interconnect/latest/userguide/llms.txt	AWS Interconnect AWS Interconnect	User Guide	title	AWS Interconnect AWS Interconnect User Guide	200	18	0	3381	yes	93897
+https://docs.aws.amazon.com/internet-monitor/latest/api/llms.txt	Internet Monitor	API Reference	title	Internet Monitor API Reference	200	38	0	7700	yes	151304
+https://docs.aws.amazon.com/iot-device-defender/latest/devguide/llms.txt	AWS IoT Device Defender AWS IoT Device Defender	Developer Guide	title	AWS IoT Device Defender AWS IoT Device Defender Developer Guide	200	60	0	12083	yes	468440
+https://docs.aws.amazon.com/iot-expresslink/archive/v0.5/programmersguide/llms.txt	ExpressLink Programmer's	Guide	title	ExpressLink Programmer's Guide	200	10	0	2677	yes	68605
+https://docs.aws.amazon.com/iot-expresslink/archive/v1.0/programmersguide/llms.txt	ExpressLink Programmer's	Guide	title	ExpressLink Programmer's Guide	200	11	0	2604	yes	92953
+https://docs.aws.amazon.com/iot-expresslink/archive/v1.1.1/programmersguide/llms.txt	AWS IoT ExpressLink Programmer's	Guide	title	AWS IoT ExpressLink Programmer's Guide	200	13	0	2770	yes	131369
+https://docs.aws.amazon.com/iot-expresslink/archive/v1.1.2/programmersguide/llms.txt	AWS IoT ExpressLink Programmer's	Guide	title	AWS IoT ExpressLink Programmer's Guide	200	15	0	3299	yes	141185
+https://docs.aws.amazon.com/iot-expresslink/archive/v1.2/programmersguide/llms.txt	AWS IoT ExpressLink Programmer's	Guide	title	AWS IoT ExpressLink Programmer's Guide	200	15	0	3424	yes	172816
+https://docs.aws.amazon.com/iot-expresslink/latest/gettingstartedguide/llms.txt	ExpressLink	Getting Started Guide	title	ExpressLink Getting Started Guide	200	8	0	2353	yes	17831
+https://docs.aws.amazon.com/iot-expresslink/latest/oemonboardingguide/llms.txt	AWS IoT ExpressLink Onboarding-by-Claim Customer/OEM	Guide	title	AWS IoT ExpressLink Onboarding-by-Claim Customer/OEM Guide	200	8	0	1719	yes	24988
+https://docs.aws.amazon.com/iot-expresslink/latest/programmersguide/llms.txt	AWS IoT ExpressLink Programmer's	Guide	title	AWS IoT ExpressLink Programmer's Guide	200	18	0	4274	yes	217682
+https://docs.aws.amazon.com/iot-fleetwise/latest/APIReference/llms.txt	AWS IoT FleetWise	API Reference	title	AWS IoT FleetWise Welcome	200	134	0	20473	yes	530341
+https://docs.aws.amazon.com/iot-fleetwise/latest/developerguide/llms.txt	AWS IoT FleetWise	Developer Guide	title	AWS IoT FleetWise Developer Guide	200	107	0	18495	yes	584465
+https://docs.aws.amazon.com/iot-mi/latest/APIReference/llms.txt	Managed integrations	API Reference	title	Managed integrations Welcome	200	149	0	26395	yes	577107
+https://docs.aws.amazon.com/iot-mi/latest/devguide/llms.txt	Managed Integrations for AWS IoT Device Management	Developer Guide	title	Managed Integrations for AWS IoT Device Management Developer Guide	200	122	0	26003	yes	618467
+https://docs.aws.amazon.com/iot-sitewise/latest/APIReference/llms.txt	AWS IoT SiteWise	API Reference	title	AWS IoT SiteWise API Reference	200	372	0	66968	yes	1507581
+https://docs.aws.amazon.com/iot-sitewise/latest/appguide/llms.txt	AWS IoT SiteWise Monitor Application	Guide	title	AWS IoT SiteWise Monitor Application Guide	200	36	0	6634	yes	139697
+https://docs.aws.amazon.com/iot-sitewise/latest/userguide/llms.txt	AWS IoT SiteWise	User Guide	title	AWS IoT SiteWise User Guide	200	360	0	68639	yes	2068719
+https://docs.aws.amazon.com/iot-twinmaker/latest/apireference/llms.txt	AWS IoT TwinMaker	API Reference	title	AWS IoT TwinMaker API Reference	200	117	0	18713	yes	375486
+https://docs.aws.amazon.com/iot-twinmaker/latest/guide/llms.txt	AWS IoT TwinMaker	User Guide	title	AWS IoT TwinMaker User Guide	200	72	0	12546	yes	400181
+https://docs.aws.amazon.com/iot-wireless/latest/apireference/llms.txt	AWS IoT Wireless	API Reference	title	AWS IoT Wireless API Reference	200	253	0	44764	yes	801104
+https://docs.aws.amazon.com/iot-wireless/latest/developerguide/llms.txt	AWS IoT Wireless	Developer Guide	title	AWS IoT Wireless Developer Guide	200	109	0	23284	yes	795748
+https://docs.aws.amazon.com/iot/latest/apireference/llms.txt	AWS IoT	API Reference	title	AWS IoT API Reference	200	575	0	95299	yes	2162996
+https://docs.aws.amazon.com/iot/latest/developerguide/llms.txt	AWS IoT Core	Developer Guide	title	AWS IoT Core Developer Guide	200	407	0	84522	yes	3544340
+https://docs.aws.amazon.com/ivs/latest/BroadcastSWIntegAPIReference/llms.txt	Amazon IVS Multitrack Video Integration	API Reference	title	Amazon IVS Multitrack Video Integration API Reference	200	24	0	4857	yes	29727
+https://docs.aws.amazon.com/ivs/latest/ChatAPIReference/llms.txt	Amazon IVS Chat	API Reference	title	Amazon IVS Chat API Reference	200	30	0	5056	yes	117557
+https://docs.aws.amazon.com/ivs/latest/ChatUserGuide/llms.txt	Amazon IVS Chat	User Guide	title	Amazon IVS Chat User Guide	200	46	0	9462	yes	376980
+https://docs.aws.amazon.com/ivs/latest/LowLatencyAPIReference/llms.txt	Amazon IVS Low-Latency Streaming	API Reference	title	Amazon IVS Low-Latency Streaming API Reference	200	86	0	16086	yes	329272
+https://docs.aws.amazon.com/ivs/latest/LowLatencyUserGuide/llms.txt	Amazon IVS Low-Latency Streaming	User Guide	title	Amazon IVS Low-Latency Streaming User Guide	200	78	0	14822	yes	1193806
+https://docs.aws.amazon.com/ivs/latest/RealTimeAPIReference/llms.txt	Amazon IVS Real-Time Streaming	API Reference	title	Amazon IVS Real-Time Streaming API Reference	200	86	0	15511	yes	322979
+https://docs.aws.amazon.com/ivs/latest/RealTimeUserGuide/llms.txt	Amazon IVS Real-Time Streaming	User Guide	title	Amazon IVS Real-Time Streaming User Guide	200	63	0	13682	yes	884239
+https://docs.aws.amazon.com/ivs/latest/chatmsgapireference/llms.txt	Amazon IVS Chat Messaging	API Reference	title	Amazon IVS Chat Messaging API Reference	200	8	0	1452	yes	14975
+https://docs.aws.amazon.com/kendra/latest/APIReference/llms.txt	Amazon Kendra	API Reference	title	Amazon Kendra Welcome	200	237	0	41681	yes	1027552
+https://docs.aws.amazon.com/kendra/latest/dg/llms.txt	Amazon Kendra	Developer Guide	title	Amazon Kendra Developer Guide	200	176	0	32073	yes	2166866
+https://docs.aws.amazon.com/keyspaces/latest/APIReference/llms.txt	Amazon Keyspaces (for Apache Cassandra)	API Reference	title	Amazon Keyspaces (for Apache Cassandra) API Reference	200	61	0	11834	yes	224668
+https://docs.aws.amazon.com/keyspaces/latest/StreamsAPIReference/llms.txt	Amazon Keyspaces Streams	API Reference	title	Amazon Keyspaces Streams API Reference	200	26	0	5406	yes	73932
+https://docs.aws.amazon.com/keyspaces/latest/devguide/llms.txt	Amazon Keyspaces (for Apache Cassandra)	Developer Guide	title	Amazon Keyspaces (for Apache Cassandra) Developer Guide	200	310	0	65348	yes	1601650
+https://docs.aws.amazon.com/kinesis-agent-windows/latest/userguide/llms.txt	Amazon Kinesis Agent for Microsoft Windows	User Guide	title	Amazon Kinesis Agent for Microsoft Windows User Guide	200	19	0	3863	yes	247699
+https://docs.aws.amazon.com/kinesis/latest/APIReference/llms.txt	Amazon Kinesis Data Streams Service	API Reference	title	Amazon Kinesis Data Streams Service API Reference	200	130	0	24061	yes	569811
+https://docs.aws.amazon.com/kinesisanalytics/latest/dev/llms.txt	Amazon Kinesis Data Analytics for SQL Applications Developer Guide SQL	Developer Guide	title	Amazon Kinesis Data Analytics for SQL Applications Developer Guide SQL Developer Guide	200	183	0	37121	yes	761124
+https://docs.aws.amazon.com/kinesisanalytics/latest/sqlref/llms.txt	Amazon Kinesis Data Analytics SQL Reference SQL	Reference	title	Amazon Kinesis Data Analytics SQL Reference SQL Reference	200	120	0	20842	yes	447182
+https://docs.aws.amazon.com/kinesisvideostreams-webrtc-dg/latest/devguide/llms.txt	Kinesis Video Streams Amazon Kinesis Video Streams WebRTC	Developer Guide	title	Kinesis Video Streams Amazon Kinesis Video Streams WebRTC Developer Guide	200	49	0	9440	yes	241728
+https://docs.aws.amazon.com/kinesisvideostreams/latest/APIReference/llms.txt	Amazon Kinesis Video Streams	API Reference	title	Amazon Kinesis Video Streams API Reference	200	89	0	19186	yes	413000
+https://docs.aws.amazon.com/kinesisvideostreams/latest/dg/llms.txt	Amazon Kinesis Video Streams	Developer Guide	title	Amazon Kinesis Video Streams Developer Guide	200	113	0	22019	yes	619739
+https://docs.aws.amazon.com/kms/latest/APIReference/llms.txt	AWS Key Management Service	API Reference	title	AWS Key Management Service API Reference	200	76	0	12944	yes	831981
+https://docs.aws.amazon.com/kms/latest/cryptographic-details/llms.txt	AWS Key Management Service AWS KMS Cryptographic Details	Other	-	AWS Key Management Service AWS KMS Cryptographic Details	200	31	0	5902	yes	76660
+https://docs.aws.amazon.com/kms/latest/developerguide/llms.txt	AWS Key Management Service	Developer Guide	title	AWS Key Management Service Developer Guide	200	281	0	53931	yes	2356317
+https://docs.aws.amazon.com/lake-formation/latest/APIReference/llms.txt	Lake Formation	API Reference	title	Lake Formation API Reference	200	145	0	27507	yes	568057
+https://docs.aws.amazon.com/lake-formation/latest/dg/llms.txt	AWS Lake Formation	Developer Guide	title	AWS Lake Formation Developer Guide	200	265	0	62723	yes	1419505
+https://docs.aws.amazon.com/lambda/latest/api/llms.txt	AWS Lambda	API Reference	title	AWS Lambda API Reference	200	228	0	39012	yes	1100282
+https://docs.aws.amazon.com/lambda/latest/dg/llms.txt	AWS Lambda	Developer Guide	title	AWS Lambda Developer Guide	200	545	0	108398	yes	6264150
+https://docs.aws.amazon.com/lambda/latest/lambda-core/llms.txt	AWS Lambda Core	API Reference	title	AWS Lambda Core API Reference	200	38	0	6709	yes	209471
+https://docs.aws.amazon.com/lambda/latest/lambda-web/llms.txt	AWS Lambda Web	API Reference	title	AWS Lambda Web API Reference	200	45	0	7670	yes	209488
+https://docs.aws.amazon.com/lambda/latest/microvm-api/llms.txt	AWS Lambda MicroVMs	API Reference	title	AWS Lambda MicroVMs API Reference	200	48	0	8021	yes	227561
+https://docs.aws.amazon.com/launchwizard/latest/APIReference/llms.txt	AWS Launch Wizard	API Reference	title	AWS Launch Wizard Welcome	200	32	0	5489	yes	107141
+https://docs.aws.amazon.com/launchwizard/latest/userguide/llms.txt	AWS Launch Wizard	User Guide	title	AWS Launch Wizard User Guide	200	78	0	18203	yes	988870
+https://docs.aws.amazon.com/lexv2/latest/APIReference/llms.txt	Amazon Lex	API Reference	title	Amazon Lex Welcome	200	420	0	78847	yes	2553529
+https://docs.aws.amazon.com/lexv2/latest/dg/llms.txt	Amazon Lex V2	Developer Guide	title	Amazon Lex V2 Developer Guide	200	276	0	53029	yes	1340535
+https://docs.aws.amazon.com/license-manager-linux-subscriptions/latest/APIReference/llms.txt	License Manager Linux Subscriptions	API Reference	title	License Manager Linux Subscriptions API Reference	200	21	0	4604	yes	77311
+https://docs.aws.amazon.com/license-manager-user-subscriptions/latest/APIReference/llms.txt	License Manager User Subscriptions	API Reference	title	License Manager User Subscriptions API Reference	200	41	0	8578	yes	139079
+https://docs.aws.amazon.com/license-manager/latest/APIReference/llms.txt	AWS License Manager	API Reference	title	AWS License Manager API Reference	200	124	0	20528	yes	467955
+https://docs.aws.amazon.com/license-manager/latest/userguide/llms.txt	AWS License Manager	User Guide	title	AWS License Manager User Guide	200	110	0	23779	yes	499654
+https://docs.aws.amazon.com/lightsail-for-research/latest/ug/llms.txt	Amazon Lightsail for Research	User Guide	title	Amazon Lightsail for Research User Guide	200	49	0	11205	yes	181716
+https://docs.aws.amazon.com/lightsail/2016-11-28/api-reference/llms.txt	Amazon Lightsail	API Reference	title	Amazon Lightsail API Reference	200	307	0	59457	yes	1502983
+https://docs.aws.amazon.com/lightsail/latest/userguide/llms.txt	Amazon Lightsail	User Guide	title	Amazon Lightsail User Guide	200	414	0	112831	yes	3026462
+https://docs.aws.amazon.com/linux/al1/ug/llms.txt	Amazon Linux 1	User Guide	title	Amazon Linux 1 User Guide	200	28	0	4474	yes	2202180
+https://docs.aws.amazon.com/linux/al2/ug/llms.txt	Amazon Linux 2	User Guide	title	Amazon Linux 2 User Guide	200	56	0	8821	yes	313752
+https://docs.aws.amazon.com/linux/al2023/release-notes/llms.txt	Amazon Linux 2023	Release Notes	title	Amazon Linux 2023 Release Notes	200	217	0	41565	yes	10880843
+https://docs.aws.amazon.com/linux/al2023/ug/llms.txt	Amazon Linux 2023	User Guide	title	Amazon Linux 2023 User Guide	200	162	0	27788	yes	961247
+https://docs.aws.amazon.com/linux/al2027/release-notes/llms.txt	Amazon Linux 2027	Release Notes	title	Amazon Linux 2027 Release Notes	200	29	0	5343	yes	2271675
+https://docs.aws.amazon.com/linux/al2027/ug/llms.txt	Amazon Linux 2027	User Guide	title	Amazon Linux 2027 User Guide	200	117	0	18176	yes	501882
+https://docs.aws.amazon.com/local-zones/latest/ug/llms.txt	AWS Local Zones	User Guide	title	AWS Local Zones User Guide	200	14	0	2386	yes	52115
+https://docs.aws.amazon.com/location/latest/APIReference/llms.txt	Amazon Location Service	API Reference	title	Amazon Location Service API Reference	200	416	0	81488	yes	1322848
+https://docs.aws.amazon.com/location/latest/developerguide/llms.txt	Amazon Location Service	Developer Guide	title	Amazon Location Service Developer Guide	200	311	0	67917	yes	2702246
+https://docs.aws.amazon.com/location/previous/APIReference/llms.txt	Amazon Location Service Amazon Location Service	API Reference	url	Amazon Location Service Amazon Location Service	200	136	0	22721	yes	591939
+https://docs.aws.amazon.com/location/previous/developerguide/llms.txt	Amazon Location Service	Developer Guide	title	Amazon Location Service Developer Guide	200	178	0	37649	yes	919867
+https://docs.aws.amazon.com/m2/latest/APIReference/llms.txt	AWS Mainframe Modernization	API Reference	title	AWS Mainframe Modernization API Reference	200	93	0	10339	yes	359749
+https://docs.aws.amazon.com/m2/latest/userguide/llms.txt	AWS Mainframe Modernization	User Guide	title	AWS Mainframe Modernization User Guide	200	172	0	35516	yes	1759701
+https://docs.aws.amazon.com/machine-learning/latest/APIReference/llms.txt	MachineLearning	API Reference	title	MachineLearning API Reference	200	50	0	8880	yes	292815
+https://docs.aws.amazon.com/machine-learning/latest/dg/llms.txt	Amazon Machine Learning	Developer Guide	title	Amazon Machine Learning Developer Guide	200	92	0	19101	yes	343609
+https://docs.aws.amazon.com/macie/latest/APIReference/llms.txt	Amazon Macie REST	API Reference	title	Amazon Macie REST API Reference	200	57	0	14296	yes	908283
+https://docs.aws.amazon.com/macie/latest/user/llms.txt	Amazon Macie	User Guide	title	Amazon Macie User Guide	200	143	0	33534	yes	1523383
+https://docs.aws.amazon.com/managed-blockchain/latest/AMBQ-APIReference/llms.txt	Amazon Managed Blockchain AMB Query	API Reference	title	Amazon Managed Blockchain AMB Query API Reference	200	44	0	8122	yes	135471
+https://docs.aws.amazon.com/managed-blockchain/latest/APIReference/llms.txt	Amazon Managed Blockchain	API Reference	title	Amazon Managed Blockchain API Reference	200	69	0	10706	yes	247056
+https://docs.aws.amazon.com/managed-blockchain/latest/ambbtc-dg/llms.txt	AMB Access Bitcoin	Developer Guide	title	AMB Access Bitcoin Developer Guide	200	13	0	2656	yes	89795
+https://docs.aws.amazon.com/managed-blockchain/latest/ambp-dg/llms.txt	AMB Access Polygon	Developer Guide	title	AMB Access Polygon Developer Guide	200	16	0	2896	yes	105908
+https://docs.aws.amazon.com/managed-blockchain/latest/ambq-dg/llms.txt	Amazon Managed Blockchain Query	Developer Guide	title	Amazon Managed Blockchain Query Developer Guide	200	15	0	2554	yes	101294
+https://docs.aws.amazon.com/managed-blockchain/latest/ethereum-dev/llms.txt	Amazon Managed Blockchain (AMB) Ethereum	Developer Guide	title	Amazon Managed Blockchain (AMB) Ethereum Developer Guide	200	23	0	4557	yes	199010
+https://docs.aws.amazon.com/managed-blockchain/latest/hyperledger-fabric-dev/llms.txt	Amazon Managed Blockchain (AMB) Hyperledger Fabric	Developer Guide	title	Amazon Managed Blockchain (AMB) Hyperledger Fabric Developer Guide	200	51	0	12024	yes	370820
+https://docs.aws.amazon.com/managed-flink/latest/apiv2/llms.txt	Amazon Managed Service for Apache Flink (formerly Amazon Kinesis Data Analytics for Apache Flink)	API Reference	title	Amazon Managed Service for Apache Flink (formerly Amazon Kinesis Data Analytics for Apache Flink) API Reference	200	190	0	43124	yes	572192
+https://docs.aws.amazon.com/managed-flink/latest/java/llms.txt	Managed Service for Apache Flink Managed Service for Apache Flink	Developer Guide	title	Managed Service for Apache Flink Managed Service for Apache Flink Developer Guide	200	187	0	39928	yes	1762556
+https://docs.aws.amazon.com/managedservices/latest/ApiReference-cm/llms.txt	AWS Managed Services Change Management	API Reference	title	AWS Managed Services Change Management API Reference	200	53	0	7995	yes	173046
+https://docs.aws.amazon.com/managedservices/latest/accelerate-guide/llms.txt	AMS Accelerate User Guide AMS Accelerate Concepts and Procedures	Other	-	AMS Accelerate User Guide AMS Accelerate Concepts and Procedures	200	215	0	38964	yes	1063594
+https://docs.aws.amazon.com/managedservices/latest/appguide/llms.txt	AMS Advanced Application Developer's Guide AMS Advanced Application Deployment Options	Other	-	AMS Advanced Application Developer's Guide AMS Advanced Application Deployment Options	200	128	0	26489	yes	490644
+https://docs.aws.amazon.com/managedservices/latest/ctexguide/llms.txt	AMS Advanced Change Management User Guide AMS Advanced Change Type Examples	Other	-	AMS Advanced Change Management User Guide AMS Advanced Change Type Examples	200	2	0	629	yes	470929
+https://docs.aws.amazon.com/managedservices/latest/ctref/llms.txt	AMS Advanced Change Type Reference AMS Advanced Change Type Details	Other	-	AMS Advanced Change Type Reference AMS Advanced Change Type Details	200	394	0	116890	yes	5166873
+https://docs.aws.amazon.com/managedservices/latest/onboardingguide/llms.txt	AMS Advanced Onboarding Guide AMS Advanced Account Onboarding Information	Other	-	AMS Advanced Onboarding Guide AMS Advanced Account Onboarding Information	200	337	0	65988	yes	951321
+https://docs.aws.amazon.com/managedservices/latest/userguide/llms.txt	AMS Advanced User Guide AMS Advanced Concepts and Procedures	User Guide	url	AMS Advanced User Guide AMS Advanced Concepts and Procedures	200	448	0	80673	yes	1803561
+https://docs.aws.amazon.com/marketplace/latest/APIReference/llms.txt	AWS Marketplace	API Reference	title	AWS Marketplace API Reference	200	462	0	105670	yes	1554328
+https://docs.aws.amazon.com/marketplace/latest/buyerguide/llms.txt	AWS Marketplace Buyer	Guide	title	AWS Marketplace Buyer Guide	200	204	0	45896	yes	961642
+https://docs.aws.amazon.com/marketplace/latest/developerguide/llms.txt	AWS Marketplace	Developer Guide	title	AWS Marketplace Developer Guide	200	224	0	57109	yes	2535618
+https://docs.aws.amazon.com/marketplace/latest/storefrontguide/llms.txt	AWS Marketplace Storefront	User Guide	title	AWS Marketplace Storefront User Guide	200	34	0	6629	yes	171765
+https://docs.aws.amazon.com/marketplace/latest/userguide/llms.txt	AWS Marketplace Seller	Guide	title	AWS Marketplace Seller Guide	200	335	0	69316	yes	2808247
+https://docs.aws.amazon.com/mcp-sap/latest/awsforsapmcp/llms.txt	AWS for SAP MCP Server	User Guide	title	AWS for SAP MCP Server User Guide	200	12	0	1641	yes	88730
+https://docs.aws.amazon.com/mediaconnect/latest/api/llms.txt	AWS Elemental MediaConnect	API Reference	title	AWS Elemental MediaConnect API Reference	200	356	0	66710	yes	1121799
+https://docs.aws.amazon.com/mediaconnect/latest/ug/llms.txt	AWS Elemental MediaConnect	User Guide	title	AWS Elemental MediaConnect User Guide	200	280	0	59748	yes	1085139
+https://docs.aws.amazon.com/mediaconvert/latest/apireference/llms.txt	AWS Elemental MediaConvert API Reference	API Reference	title	AWS Elemental MediaConvert API Reference API Reference	200	32	0	4025	yes	7596401
+https://docs.aws.amazon.com/mediaconvert/latest/ug/llms.txt	MediaConvert	User Guide	title	MediaConvert User Guide	200	303	0	61150	yes	986535
+https://docs.aws.amazon.com/medialive/latest/apireference/llms.txt	AWS Elemental MediaLive API Reference	API Reference	title	AWS Elemental MediaLive API Reference API Reference	200	52	0	6608	yes	2843432
+https://docs.aws.amazon.com/medialive/latest/ug/llms.txt	MediaLive	User Guide	title	MediaLive User Guide	200	906	0	187554	yes	2079639
+https://docs.aws.amazon.com/mediapackage-vod/latest/apireference/llms.txt	AWS Elemental MediaPackage VOD	API Reference	title	AWS Elemental MediaPackage VOD API Reference	200	12	0	1948	yes	118468
+https://docs.aws.amazon.com/mediapackage/latest/APIReference/llms.txt	AWS Elemental MediaPackage V2 Live API Live	API Reference	title	AWS Elemental MediaPackage V2 Live API Live API Reference	200	85	0	15725	yes	398712
+https://docs.aws.amazon.com/mediapackage/latest/apireference/llms.txt	AWS Elemental MediaPackage Live	API Reference	title	AWS Elemental MediaPackage Live API Reference	200	14	0	2385	yes	196726
+https://docs.aws.amazon.com/mediapackage/latest/ug/llms.txt	AWS Elemental MediaPackage	User Guide	title	AWS Elemental MediaPackage User Guide	200	204	0	41307	yes	615086
+https://docs.aws.amazon.com/mediapackage/latest/userguide/llms.txt	AWS Elemental MediaPackage v2	User Guide	title	AWS Elemental MediaPackage v2 User Guide	200	127	0	27109	yes	597395
+https://docs.aws.amazon.com/mediatailor/latest/apireference/llms.txt	AWS Elemental MediaTailor	API Reference	title	AWS Elemental MediaTailor API Reference	200	122	0	21144	yes	467081
+https://docs.aws.amazon.com/mediatailor/latest/ug/llms.txt	AWS Elemental MediaTailor	User Guide	title	AWS Elemental MediaTailor User Guide	200	346	0	79755	yes	1881005
+https://docs.aws.amazon.com/memorydb/latest/APIReference/llms.txt	Amazon MemoryDB	API Reference	title	Amazon MemoryDB API Reference	200	87	0	13932	yes	298403
+https://docs.aws.amazon.com/memorydb/latest/devguide/llms.txt	Amazon MemoryDB	Developer Guide	title	Amazon MemoryDB Developer Guide	200	191	0	33551	yes	827029
+https://docs.aws.amazon.com/mgn/latest/APIReference/llms.txt	ApplicationMigrationService Application Migration Service Api Docs	API Reference	url	ApplicationMigrationService Application Migration Service Api Docs	200	224	0	36380	yes	906410
+https://docs.aws.amazon.com/mgn/latest/ug/llms.txt	AWS Transform MGN	User Guide	title	AWS Transform MGN User Guide	200	221	0	42175	yes	941319
+https://docs.aws.amazon.com/mhj/latest/userguide/llms.txt	AWS Migration Hub Journeys Migration Hub Journeys	User Guide	title	AWS Migration Hub Journeys Migration Hub Journeys User Guide	200	44	0	6128	yes	116922
+https://docs.aws.amazon.com/microservice-extractor/latest/userguide/llms.txt	AWS Microservice Extractor for .NET	User Guide	title	AWS Microservice Extractor for .NET User Guide	200	34	0	7932	yes	92564
+https://docs.aws.amazon.com/migrationhub-home-region/latest/APIReference/llms.txt	AWS Migration Hub Home Region	API Reference	title	AWS Migration Hub Home Region API Reference	200	11	0	2051	yes	32649
+https://docs.aws.amazon.com/migrationhub-orchestrator/latest/APIReference/llms.txt	Migration Hub Orchestrator	API Reference	title	Migration Hub Orchestrator Welcome	200	54	0	8035	yes	223750
+https://docs.aws.amazon.com/migrationhub-orchestrator/latest/userguide/llms.txt	AWS Migration Hub Orchestrator	User Guide	title	AWS Migration Hub Orchestrator User Guide	200	30	0	6141	yes	211756
+https://docs.aws.amazon.com/migrationhub-refactor-spaces/latest/APIReference/llms.txt	AWS Migration Hub Refactor Spaces	API Reference	title	AWS Migration Hub Refactor Spaces API Reference	200	46	0	6971	yes	240200
+https://docs.aws.amazon.com/migrationhub-refactor-spaces/latest/userguide/llms.txt	AWS Migration Hub Refactor Spaces	User Guide	title	AWS Migration Hub Refactor Spaces User Guide	200	33	0	6672	yes	177961
+https://docs.aws.amazon.com/migrationhub-strategy/latest/APIReference/llms.txt	Migration Hub Strategy Recommendations	API Reference	title	Migration Hub Strategy Recommendations API Reference	200	80	0	13511	yes	225921
+https://docs.aws.amazon.com/migrationhub-strategy/latest/userguide/llms.txt	Migration Hub Strategy Recommendations	User Guide	title	Migration Hub Strategy Recommendations User Guide	200	40	0	7985	yes	183673
+https://docs.aws.amazon.com/migrationhub/latest/ug/llms.txt	AWS Migration Hub	User Guide	title	AWS Migration Hub User Guide	200	95	0	17437	yes	386425
+https://docs.aws.amazon.com/mobile/sdkforunity/developerguide/llms.txt	AWS Mobile SDK for Unity	Developer Guide	title	AWS Mobile SDK for Unity Developer Guide	200	11	0	1501	yes	76684
+https://docs.aws.amazon.com/mobile/sdkforxamarin/developerguide/llms.txt	AWS Mobile SDK Xamarin	Developer Guide	title	AWS Mobile SDK Xamarin Developer Guide	200	28	0	5940	yes	146909
+https://docs.aws.amazon.com/mobileanalytics/latest/ug/llms.txt	Amazon Mobile Analytics	User Guide	title	Amazon Mobile Analytics User Guide	200	8	0	1377	yes	36508
+https://docs.aws.amazon.com/mpa/latest/APIReference/llms.txt	Multi-party approval	API Reference	title	Multi-party approval Welcome	200	60	0	9458	yes	195108
+https://docs.aws.amazon.com/mpa/latest/userguide/llms.txt	Multi-party approval	User Guide	title	Multi-party approval User Guide	200	40	0	6887	yes	279889
+https://docs.aws.amazon.com/msk/1.0/apireference-replicator/llms.txt	Amazon Managed Streaming for Apache Kafka Amazon MSK Replicator	API Reference	title	Amazon Managed Streaming for Apache Kafka Amazon MSK Replicator API Reference	200	8	0	1216	yes	67793
+https://docs.aws.amazon.com/msk/1.0/apireference/llms.txt	Amazon Managed Streaming for Apache Kafka Amazon MSK	API Reference	title	Amazon Managed Streaming for Apache Kafka Amazon MSK API Reference	200	47	0	6950	yes	547038
+https://docs.aws.amazon.com/msk/latest/developerguide/llms.txt	Amazon Managed Streaming for Apache Kafka	Developer Guide	title	Amazon Managed Streaming for Apache Kafka Developer Guide	200	464	0	95110	yes	1400211
+https://docs.aws.amazon.com/mwaa-serverless/latest/APIReference/llms.txt	Amazon Managed Workflows for Apache Airflow Serverless	API Reference	title	Amazon Managed Workflows for Apache Airflow Serverless API Reference	200	38	0	7972	yes	179724
+https://docs.aws.amazon.com/mwaa/latest/API/llms.txt	Amazon Managed Workflows for Apache Airflow Amazon MWAA	API Reference	url	Amazon Managed Workflows for Apache Airflow Amazon MWAA	200	29	0	4840	yes	128072
+https://docs.aws.amazon.com/mwaa/latest/migrationguide/llms.txt	Amazon Managed Workflows for Apache Airflow Migration	Guide	title	Amazon Managed Workflows for Apache Airflow Migration Guide	200	6	0	1142	yes	47528
+https://docs.aws.amazon.com/mwaa/latest/mwaa-serverless-userguide/llms.txt	Amazon Managed Workflows for Apache Airflow Serverless Amazon MWAA Serverless	User Guide	title	Amazon Managed Workflows for Apache Airflow Serverless Amazon MWAA Serverless User Guide	200	43	0	9285	yes	357133
+https://docs.aws.amazon.com/mwaa/latest/userguide/llms.txt	Amazon Managed Workflows for Apache Airflow	User Guide	title	Amazon Managed Workflows for Apache Airflow User Guide	200	106	0	24440	yes	1097676
+https://docs.aws.amazon.com/neptune-analytics/latest/apiref/llms.txt	NeptuneAnalyticsAPI	API Reference	title	NeptuneAnalyticsAPI Welcome	200	56	0	8892	yes	264745
+https://docs.aws.amazon.com/neptune-analytics/latest/userguide/llms.txt	Neptune Analytics Neptune Analytics	User Guide	title	Neptune Analytics Neptune Analytics User Guide	200	181	0	38432	yes	989025
+https://docs.aws.amazon.com/neptune/latest/apiref/llms.txt	Amazon Neptune	API Reference	title	Amazon Neptune API Reference	200	123	0	21639	yes	432862
+https://docs.aws.amazon.com/neptune/latest/data-api/llms.txt	Neptune Data API	API Reference	title	Neptune Data API Welcome	200	73	0	12093	yes	460221
+https://docs.aws.amazon.com/neptune/latest/userguide/llms.txt	Amazon Neptune	User Guide	title	Amazon Neptune User Guide	200	683	0	143580	yes	4639489
+https://docs.aws.amazon.com/network-firewall/latest/APIReference/llms.txt	AWS Network Firewall	API Reference	title	AWS Network Firewall API Reference	200	186	0	36623	yes	923513
+https://docs.aws.amazon.com/network-firewall/latest/developerguide/llms.txt	AWS Network Firewall	Developer Guide	title	AWS Network Firewall Developer Guide	200	247	0	53520	yes	1150137
+https://docs.aws.amazon.com/network-manager/latest/cloudwan/llms.txt	AWS Network Manager AWS Cloud WAN	User Guide	title	AWS Network Manager AWS Cloud WAN User Guide	200	146	0	29834	yes	613904
+https://docs.aws.amazon.com/network-manager/latest/infrastructure-performance/llms.txt	AWS Network Manager Infrastructure Performance	User Guide	title	AWS Network Manager Infrastructure Performance User Guide	200	11	0	2622	yes	36848
+https://docs.aws.amazon.com/network-manager/latest/sse-connect/llms.txt	AWS Network Manager Amazon VPC SSE connect	User Guide	title	AWS Network Manager Amazon VPC SSE connect User Guide	200	11	0	1668	yes	34776
+https://docs.aws.amazon.com/network-manager/latest/tgwnm/llms.txt	AWS Network Manager AWS Global Networks for Transit Gateways	User Guide	title	AWS Network Manager AWS Global Networks for Transit Gateways User Guide	200	73	0	14141	yes	269603
+https://docs.aws.amazon.com/network-security-manager/latest/APIReference/llms.txt	AWS Network Security Manager	API Reference	title	AWS Network Security Manager API Reference	200	104	0	19356	yes	476116
+https://docs.aws.amazon.com/network-security-manager/latest/devguide/llms.txt	AWS Network Security Manager	Developer Guide	title	AWS Network Security Manager Developer Guide	200	28	0	5941	yes	199694
+https://docs.aws.amazon.com/networkflowmonitor/2.0/APIReference/llms.txt	Network Flow Monitor	API Reference	title	Network Flow Monitor API Reference	200	42	0	8802	yes	182311
+https://docs.aws.amazon.com/networkmanager/latest/APIReference/llms.txt	AWS Network Manager	API Reference	title	AWS Network Manager API Reference	200	201	0	34726	yes	837864
+https://docs.aws.amazon.com/networkmonitor/latest/APIReference/llms.txt	Network Synthetic Monitor	API Reference	title	Network Synthetic Monitor API Reference	200	21	0	3970	yes	87973
+https://docs.aws.amazon.com/next-generation-sagemaker/latest/userguide/llms.txt	Amazon SageMaker	User Guide	title	Amazon SageMaker User Guide	200	12	0	1890	yes	116101
+https://docs.aws.amazon.com/notifications/latest/APIReference/llms.txt	AWS User Notifications	API Reference	title	AWS User Notifications API Reference	200	79	0	15658	yes	330801
+https://docs.aws.amazon.com/notifications/latest/userguide/llms.txt	AWS User Notifications	User Guide	title	AWS User Notifications User Guide	200	52	0	10416	yes	181664
+https://docs.aws.amazon.com/notificationscontacts/latest/APIReference/llms.txt	AWS User Notifications Contacts	API Reference	title	AWS User Notifications Contacts API Reference	200	16	0	3100	yes	53587
+https://docs.aws.amazon.com/nova-act/latest/APIReference/llms.txt	Amazon Nova Act Amazon Nova Act	API Reference	title	Amazon Nova Act Amazon Nova Act API Reference	200	47	0	8314	yes	144106
+https://docs.aws.amazon.com/nova-act/latest/userguide/llms.txt	Amazon Nova Act	User Guide	title	Amazon Nova Act User Guide	200	37	0	6599	yes	140948
+https://docs.aws.amazon.com/nova/latest/nova2-userguide/llms.txt	Amazon Nova	Developer Guide	title	Amazon Nova Developer Guide for Amazon Nova 2	200	131	0	26613	yes	1103837
+https://docs.aws.amazon.com/nova/latest/userguide/llms.txt	Amazon Nova	User Guide	title	Amazon Nova User Guide for Amazon Nova	200	176	0	30878	yes	1303360
+https://docs.aws.amazon.com/nspm/3.0/network-security-posture-management/latest/APIReference//llms.txt	AWS Shield - Network Security Posture Management AWS Shield - Network Security Posture Management	API Reference	title	AWS Shield - Network Security Posture Management AWS Shield - Network Security Posture Management API Reference	200	0	0	2439	no (200 text/html)	-
+https://docs.aws.amazon.com/odb/latest/APIReference/llms.txt	Oracle Database@AWS	API Reference	title	Oracle Database@AWS API Reference	200	187	0	34454	yes	968448
+https://docs.aws.amazon.com/odb/latest/UserGuide/llms.txt	Oracle Database@AWS Oracle Database@AWS	User Guide	title	Oracle Database@AWS Oracle Database@AWS User Guide	200	45	0	8920	yes	377114
+https://docs.aws.amazon.com/omics/latest/api/llms.txt	HealthOmics	API Reference	title	HealthOmics API Reference	200	205	0	30243	yes	847903
+https://docs.aws.amazon.com/omics/latest/dev/llms.txt	AWS HealthOmics	User Guide	title	AWS HealthOmics User Guide	200	145	0	24645	yes	1132065
+https://docs.aws.amazon.com/online-register/latest/data-formats/llms.txt	AWS Online Register of Data Formats Online Register of Data Formats	Other	-	AWS Online Register of Data Formats Online Register of Data Formats	200	459	0	86044	yes	2404979
+https://docs.aws.amazon.com/opensearch-service/latest/APIReference/llms.txt	Amazon OpenSearch Service	API Reference	title	Amazon OpenSearch Service API Reference	200	328	0	65509	yes	1254303
+https://docs.aws.amazon.com/opensearch-service/latest/MemoryAPIReference/llms.txt	Amazon OpenSearch Memory	API Reference	title	Amazon OpenSearch Memory API Reference	200	54	0	9270	yes	215283
+https://docs.aws.amazon.com/opensearch-service/latest/ServerlessAPIReference/llms.txt	Amazon OpenSearch Serverless	API Reference	title	Amazon OpenSearch Serverless API Reference	200	122	0	24355	yes	421240
+https://docs.aws.amazon.com/opensearch-service/latest/developerguide/llms.txt	Amazon OpenSearch Service	Developer Guide	title	Amazon OpenSearch Service Developer Guide	200	428	0	101723	yes	4627136
+https://docs.aws.amazon.com/organizations/latest/APIReference/llms.txt	AWS Organizations	API Reference	title	AWS Organizations API Reference	200	93	0	17701	yes	1271572
+https://docs.aws.amazon.com/organizations/latest/userguide/llms.txt	AWS Organizations	User Guide	title	AWS Organizations User Guide	200	259	0	61242	yes	2275850
+https://docs.aws.amazon.com/outposts/latest/APIReference/llms.txt	AWS Outposts	API Reference	title	AWS Outposts API Reference	200	91	0	14164	yes	355600
+https://docs.aws.amazon.com/outposts/latest/install-server/llms.txt	AWS Outposts Server installation guide	Other	-	AWS Outposts Server installation guide	200	34	0	6461	yes	64669
+https://docs.aws.amazon.com/outposts/latest/network-userguide/llms.txt	AWS Outposts User guide for second-generation Outposts racks	Other	-	AWS Outposts User guide for second-generation Outposts racks	200	47	0	8713	yes	358452
+https://docs.aws.amazon.com/outposts/latest/server-userguide/llms.txt	AWS Outposts	User Guide	title	AWS Outposts User Guide for Outposts servers	200	40	0	7320	yes	207368
+https://docs.aws.amazon.com/outposts/latest/userguide/llms.txt	AWS Outposts User guide for first-generation Outposts racks	User Guide	url	AWS Outposts User guide for first-generation Outposts racks	200	44	0	7738	yes	325846
+https://docs.aws.amazon.com/parallelcluster/latest/ug/llms.txt	AWS ParallelCluster AWS ParallelCluster	User Guide	title	AWS ParallelCluster AWS ParallelCluster User Guide (v3)	200	297	0	54939	yes	1490515
+https://docs.aws.amazon.com/parallelcluster/v2/ug/llms.txt	AWS ParallelCluster AWS ParallelCluster	User Guide	title	AWS ParallelCluster AWS ParallelCluster User Guide (v2)	200	96	0	15910	yes	538256
+https://docs.aws.amazon.com/partner-central/latest/APIReference/llms.txt	AWS Partner Central	API Reference	title	AWS Partner Central API Reference	200	417	0	88622	yes	1907306
+https://docs.aws.amazon.com/partner-central/latest/builder-guide/llms.txt	AWS Partner Central Builder	Guide	title	AWS Partner Central Builder Guide	200	10	0	2574	yes	24501
+https://docs.aws.amazon.com/partner-central/latest/crm/llms.txt	AWS Partner Central CRM	Guide	title	AWS Partner Central CRM Guide	200	84	0	17375	yes	300068
+https://docs.aws.amazon.com/partner-central/latest/developer-guide/llms.txt	AWS Partner Central	Developer Guide	title	AWS Partner Central Developer Guide	200	90	0	19090	yes	689572
+https://docs.aws.amazon.com/partner-central/latest/getting-started/llms.txt	AWS Partner Central	Getting Started Guide	title	AWS Partner Central Getting Started Guide	200	154	0	34363	yes	485075
+https://docs.aws.amazon.com/partner-central/latest/sales-guide/llms.txt	AWS Partner Central Sales	Guide	title	AWS Partner Central Sales Guide	200	34	0	7890	yes	261888
+https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/llms.txt	AWS Payment Cryptography Control Plane	API Reference	title	AWS Payment Cryptography Control Plane API Reference	200	64	0	13570	yes	333325
+https://docs.aws.amazon.com/payment-cryptography/latest/DataAPIReference/llms.txt	AWS Payment Cryptography Data Plane	API Reference	title	AWS Payment Cryptography Data Plane API Reference	200	87	0	19572	yes	282136
+https://docs.aws.amazon.com/payment-cryptography/latest/userguide/llms.txt	AWS Payment Cryptography	User Guide	title	AWS Payment Cryptography User Guide	200	124	0	25901	yes	640945
+https://docs.aws.amazon.com/payments-manager/latest/userguide/llms.txt	AWS Payments Manager	User Guide	title	AWS Payments Manager User Guide	200	11	0	2386	yes	47260
+https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/llms.txt	AWS Private CA Connector for Active Directory	API Reference	title	AWS Private CA Connector for Active Directory API Reference	200	73	0	14616	yes	255558
+https://docs.aws.amazon.com/pca-connector-scep/latest/APIReference/llms.txt	AWS Private CA Connector for SCEP	API Reference	title	AWS Private CA Connector for SCEP Welcome	200	25	0	4414	yes	94385
+https://docs.aws.amazon.com/pcs/latest/APIReference/llms.txt	AWS PCS	API Reference	title	AWS PCS API Reference	200	79	0	13197	yes	274470
+https://docs.aws.amazon.com/pcs/latest/userguide/llms.txt	AWS PCS	User Guide	title	AWS PCS User Guide	200	222	0	47101	yes	1055379
+https://docs.aws.amazon.com/performance-insights/latest/APIReference/llms.txt	Amazon RDS Performance Insights	API Reference	title	Amazon RDS Performance Insights API Reference	200	39	0	7774	yes	173908
+https://docs.aws.amazon.com/personalize/latest/dg/llms.txt	Amazon Personalize	Developer Guide	title	Amazon Personalize Developer Guide	200	436	0	79658	yes	2065818
+https://docs.aws.amazon.com/pinpoint-email/latest/APIReference/llms.txt	Amazon Pinpoint Email Service	API Reference	title	Amazon Pinpoint Email Service API Reference	200	83	0	17036	yes	272787
+https://docs.aws.amazon.com/pinpoint-sms-voice/latest/APIReference/llms.txt	Amazon Pinpoint SMS and Voice REST	API Reference	title	Amazon Pinpoint SMS and Voice REST API Reference	200	10	0	2200	yes	73176
+https://docs.aws.amazon.com/pinpoint/latest/apireference/llms.txt	Amazon Pinpoint REST	API Reference	title	Amazon Pinpoint REST API Reference	200	70	0	16815	yes	1524328
+https://docs.aws.amazon.com/pinpoint/latest/apireference_smsvoicev2/llms.txt	AWS End User Messaging SMS	API Reference	title	AWS End User Messaging SMS API Reference	200	205	0	41418	yes	995593
+https://docs.aws.amazon.com/pinpoint/latest/archguide/llms.txt	Amazon Pinpoint Resilient Architecture	Guide	title	Amazon Pinpoint Resilient Architecture Guide	200	28	0	6624	yes	233889
+https://docs.aws.amazon.com/pinpoint/latest/developerguide/llms.txt	Amazon Pinpoint	Developer Guide	title	Amazon Pinpoint Developer Guide	200	138	0	30749	yes	979845
+https://docs.aws.amazon.com/pinpoint/latest/userguide/llms.txt	Amazon Pinpoint	User Guide	title	Amazon Pinpoint User Guide	200	139	0	26045	yes	919692
+https://docs.aws.amazon.com/polly/latest/APIReference/llms.txt	Amazon Polly	API Reference	title	Amazon Polly API Reference	200	39	0	6405	yes	153245
+https://docs.aws.amazon.com/polly/latest/dg/llms.txt	Amazon Polly	Developer Guide	title	Amazon Polly Developer Guide	200	179	0	27840	yes	787158
+https://docs.aws.amazon.com/portingassistant/latest/userguide/llms.txt	Porting Assistant for .NET	User Guide	title	Porting Assistant for .NET User Guide	200	26	0	5196	yes	72968
+https://docs.aws.amazon.com/powershell/v4/userguide/llms.txt	AWS Tools for PowerShell (version 4)	User Guide	title	AWS Tools for PowerShell (version 4) User Guide	200	98	0	19527	yes	1397534
+https://docs.aws.amazon.com/powershell/v5/userguide/llms.txt	AWS Tools for PowerShell (version 5)	User Guide	title	AWS Tools for PowerShell (version 5) User Guide	200	105	0	21495	yes	1462332
+https://docs.aws.amazon.com/pricing-calculator/latest/userguide/llms.txt	AWS Pricing Calculator	User Guide	title	AWS Pricing Calculator User Guide	200	22	0	4768	yes	86548
+https://docs.aws.amazon.com/pricingplanmanager/latest/APIReference/llms.txt	Pricing Plan Manager	API Reference	title	Pricing Plan Manager API Reference	200	17	0	3662	yes	95269
+https://docs.aws.amazon.com/privateca/latest/APIReference/llms.txt	AWS Private Certificate Authority	API Reference	title	AWS Private Certificate Authority API Reference	200	53	0	10268	yes	267185
+https://docs.aws.amazon.com/privateca/latest/userguide/llms.txt	AWS Private Certificate Authority	User Guide	title	AWS Private Certificate Authority User Guide	200	161	0	30802	yes	1077270
+https://docs.aws.amazon.com/prometheus/latest/APIReference/llms.txt	Amazon Managed Service for Prometheus	API Reference	title	Amazon Managed Service for Prometheus API Reference	200	94	0	18974	yes	354382
+https://docs.aws.amazon.com/prometheus/latest/userguide/llms.txt	Amazon Managed Service for Prometheus	User Guide	title	Amazon Managed Service for Prometheus User Guide	200	131	0	29050	yes	638656
+https://docs.aws.amazon.com/proton/latest/APIReference/llms.txt	AWS Proton	API Reference	title	AWS Proton API Reference	200	145	0	24579	yes	630668
+https://docs.aws.amazon.com/proton/latest/userguide/llms.txt	AWS Proton	User Guide	title	AWS Proton User Guide	200	100	0	18288	yes	649524
+https://docs.aws.amazon.com/push-notifications/latest/userguide/llms.txt	AWS End User Messaging Push	User Guide	title	AWS End User Messaging Push User Guide	200	26	0	4683	yes	108769
+https://docs.aws.amazon.com/quick-setup/latest/APIReference/llms.txt	Quick Setup	API Reference	title	Quick Setup API Reference	200	29	0	4965	yes	113263
+https://docs.aws.amazon.com/quick/latest/userguide/llms.txt	AWS Quick	User Guide	title	AWS Quick User Guide	200	1133	0	218144	yes	5358927
+https://docs.aws.amazon.com/quicksight/latest/APIReference/llms.txt	AWS Quick	API Reference	title	AWS Quick API Reference	200	1523	0	270499	yes	4900083
+https://docs.aws.amazon.com/quicksight/latest/developerguide/llms.txt	AWS Quick Sight	Developer Guide	title	AWS Quick Sight Developer Guide	200	169	0	32918	yes	260200
+https://docs.aws.amazon.com/quickstarts/latest/s3backup/llms.txt	AWS Quick Start Guide: Back Up Your Files to Amazon Simple Storage Service Quick Start	Other	-	AWS Quick Start Guide: Back Up Your Files to Amazon Simple Storage Service Quick Start	200	5	0	1546	yes	6843
+https://docs.aws.amazon.com/r53recovery/latest/dg/llms.txt	Amazon Application Recovery Controller (ARC)	Developer Guide	title	Amazon Application Recovery Controller (ARC) Developer Guide	200	230	0	53364	yes	967440
+https://docs.aws.amazon.com/ram/latest/APIReference/llms.txt	AWS RAM	API Reference	title	AWS RAM API Reference	200	54	0	10867	yes	325509
+https://docs.aws.amazon.com/ram/latest/userguide/llms.txt	AWS Resource Access Manager	User Guide	title	AWS Resource Access Manager User Guide	200	57	0	9757	yes	458199
+https://docs.aws.amazon.com/rds/latest/auroraextendedcontent/llms.txt	Amazon Aurora Aurora Extended Content	Other	-	Amazon Aurora Aurora Extended Content	200	25	0	3086	yes	191772
+https://docs.aws.amazon.com/rdsdataservice/latest/APIReference/llms.txt	RDS Data API	API Reference	title	RDS Data API API Reference	200	21	0	3321	yes	67606
+https://docs.aws.amazon.com/recovery-cluster/latest/api/llms.txt	Amazon Application Recovery Controller Recovery Control Configuration	API Reference	title	Amazon Application Recovery Controller Recovery Control Configuration API Reference Guide	200	39	0	7140	yes	214779
+https://docs.aws.amazon.com/recovery-readiness/latest/api/llms.txt	Amazon Application Recovery Controller Recovery Readiness	API Reference	title	Amazon Application Recovery Controller Recovery Readiness API Reference Guide	200	46	0	8382	yes	156669
+https://docs.aws.amazon.com/recyclebin/latest/APIReference/llms.txt	Recycle Bin	API Reference	title	Recycle Bin Welcome	200	21	0	3281	yes	81921
+https://docs.aws.amazon.com/redshift-data/latest/APIReference/llms.txt	Amazon Redshift Data API	API Reference	title	Amazon Redshift Data API API Reference	200	25	0	4147	yes	147276
+https://docs.aws.amazon.com/redshift-serverless/latest/APIReference/llms.txt	Amazon Redshift Serverless	API Reference	title	Amazon Redshift Serverless Welcome	200	101	0	18462	yes	443008
+https://docs.aws.amazon.com/redshift/latest/APIReference/llms.txt	Amazon Redshift	API Reference	title	Amazon Redshift API Reference	200	258	0	46511	yes	1085357
+https://docs.aws.amazon.com/redshift/latest/dg/llms.txt	Amazon Redshift Database	Developer Guide	title	Amazon Redshift Database Developer Guide	200	1355	0	247653	yes	5514061
+https://docs.aws.amazon.com/redshift/latest/gsg/llms.txt	Amazon Redshift	Getting Started Guide	title	Amazon Redshift Getting Started Guide	200	18	0	3330	yes	95711
+https://docs.aws.amazon.com/redshift/latest/mgmt/llms.txt	Amazon Redshift Management	Guide	title	Amazon Redshift Management Guide	200	437	0	86312	yes	2902980
+https://docs.aws.amazon.com/reference-architecture-diagrams/latest/aerospace/llms.txt	Aerospace Reference Architecture Diagrams Architecture Diagrams	Other	-	Aerospace Reference Architecture Diagrams Architecture Diagrams	200	12	0	2303	yes	39391
+https://docs.aws.amazon.com/reference-architecture-diagrams/latest/agriculture/llms.txt	Agriculture Reference Architecture Diagrams Architecture Diagrams	Other	-	Agriculture Reference Architecture Diagrams Architecture Diagrams	200	6	0	1226	yes	16130
+https://docs.aws.amazon.com/reference-architecture-diagrams/latest/automotive/llms.txt	Automotive Reference Architecture Diagrams Architecture Diagrams	Other	-	Automotive Reference Architecture Diagrams Architecture Diagrams	200	9	0	1764	yes	55042
+https://docs.aws.amazon.com/reference-architecture-diagrams/latest/aws-managed-services-operational-excellence/llms.txt	AWS Managed Services (AMS) for Operational Excellence Architecture Diagrams	Other	-	AWS Managed Services (AMS) for Operational Excellence Architecture Diagrams	200	6	0	1513	yes	24968
+https://docs.aws.amazon.com/reference-architecture-diagrams/latest/centralized-ingress-alb/llms.txt	Centralized Ingress with Application Load Balancer Architecture Diagrams	Other	-	Centralized Ingress with Application Load Balancer Architecture Diagrams	200	3	0	943	yes	10077
+https://docs.aws.amazon.com/reference-architecture-diagrams/latest/centralizing-vpc-endpoints-tgw/llms.txt	Centralizing Amazon VPC Endpoints with AWS Transit Gateway Architecture Diagrams	Other	-	Centralizing Amazon VPC Endpoints with AWS Transit Gateway Architecture Diagrams	200	2	0	801	yes	7289
+https://docs.aws.amazon.com/reference-architecture-diagrams/latest/cold-chain-logistics-mendix/llms.txt	Cold Chain Logistics Powered by Mendix and AWS Architecture diagrams for transportation and logistics	Other	-	Cold Chain Logistics Powered by Mendix and AWS Architecture diagrams for transportation and logistics	200	2	0	889	yes	8296
+https://docs.aws.amazon.com/reference-architecture-diagrams/latest/contact-center/llms.txt	Contact Center Reference Architecture Diagrams Architecture Diagrams	Other	-	Contact Center Reference Architecture Diagrams Architecture Diagrams	200	6	0	1329	yes	16988
+https://docs.aws.amazon.com/reference-architecture-diagrams/latest/data-analytics/llms.txt	Data and Analytics Reference Architecture Diagrams Architecture Diagrams	Other	-	Data and Analytics Reference Architecture Diagrams Architecture Diagrams	200	25	0	4071	yes	83760
+https://docs.aws.amazon.com/reference-architecture-diagrams/latest/data-protection-aws-backup/llms.txt	Data Protection Reference Architectures with AWS Backup Architecture Diagrams	Other	-	Data Protection Reference Architectures with AWS Backup Architecture Diagrams	200	4	0	1131	yes	14437
+https://docs.aws.amazon.com/reference-architecture-diagrams/latest/decoupled-serverless-scheduler/llms.txt	Decoupled Serverless Scheduler Architecture Diagrams	Other	-	Decoupled Serverless Scheduler Architecture Diagrams	200	2	0	810	yes	6423
+https://docs.aws.amazon.com/reference-architecture-diagrams/latest/devops/llms.txt	DevOps and CI/CD Reference Architecture Diagrams Architecture Diagrams	Other	-	DevOps and CI/CD Reference Architecture Diagrams Architecture Diagrams	200	6	0	1323	yes	14825
+https://docs.aws.amazon.com/reference-architecture-diagrams/latest/digital-marketing/llms.txt	Digital Marketing Reference Architecture Diagrams Architecture Diagrams	Other	-	Digital Marketing Reference Architecture Diagrams Architecture Diagrams	200	9	0	1950	yes	27712
+https://docs.aws.amazon.com/reference-architecture-diagrams/latest/distributed-inspection-gwlb/llms.txt	Distributed Inspection Architectures with Gateway Load Balancer Architecture Diagrams	Other	-	Distributed Inspection Architectures with Gateway Load Balancer Architecture Diagrams	200	4	0	1115	yes	14523
+https://docs.aws.amazon.com/reference-architecture-diagrams/latest/education/llms.txt	Education Reference Architecture Diagrams Architecture Diagrams	Other	-	Education Reference Architecture Diagrams Architecture Diagrams	200	6	0	1284	yes	23949
+https://docs.aws.amazon.com/reference-architecture-diagrams/latest/electronics-hpc/llms.txt	Electronics, EDA, and HPC Reference Architecture Diagrams Architecture Diagrams	Other	-	Electronics, EDA, and HPC Reference Architecture Diagrams Architecture Diagrams	200	17	0	3280	yes	90936
+https://docs.aws.amazon.com/reference-architecture-diagrams/latest/expose-microservices-eks/llms.txt	Expose Microservices Using Amazon EKS Architecture Diagrams	Other	-	Expose Microservices Using Amazon EKS Architecture Diagrams	200	3	0	912	yes	11851
+https://docs.aws.amazon.com/reference-architecture-diagrams/latest/financial-services/llms.txt	Financial Services Reference Architecture Diagrams Architecture Diagrams	Other	-	Financial Services Reference Architecture Diagrams Architecture Diagrams	200	12	0	2300	yes	46630
+https://docs.aws.amazon.com/reference-architecture-diagrams/latest/govcloud-hybrid-connectivity/llms.txt	Hybrid Connectivity Between AWS GovCloud (US) and Commercial Regions Architecture Diagrams	Other	-	Hybrid Connectivity Between AWS GovCloud (US) and Commercial Regions Architecture Diagrams	200	4	0	1092	yes	13134
+https://docs.aws.amazon.com/reference-architecture-diagrams/latest/gwlb-east-west-inspection/llms.txt	Gateway Load Balancer Inspection Architectures Architecture Diagrams	Other	-	Gateway Load Balancer Inspection Architectures Architecture Diagrams	200	2	0	777	yes	7614
+https://docs.aws.amazon.com/reference-architecture-diagrams/latest/hybrid-connectivity-transit-gateway/llms.txt	Hybrid Connectivity to AWS Transit Gateway Architecture Diagrams	Other	-	Hybrid Connectivity to AWS Transit Gateway Architecture Diagrams	200	8	0	1767	yes	32769
+https://docs.aws.amazon.com/reference-architecture-diagrams/latest/hybrid-dns-route53/llms.txt	Hybrid DNS Resolution with Amazon Route 53 Resolver Endpoints Architecture Diagrams	Other	-	Hybrid DNS Resolution with Amazon Route 53 Resolver Endpoints Architecture Diagrams	200	4	0	1074	yes	17107
+https://docs.aws.amazon.com/reference-architecture-diagrams/latest/ipv6-vpc-architectures/llms.txt	Dual Stack and IPv6-only Amazon Amazon VPC Reference Architectures Architecture Diagrams	Other	-	Dual Stack and IPv6-only Amazon Amazon VPC Reference Architectures Architecture Diagrams	200	17	0	2893	yes	78724
+https://docs.aws.amazon.com/reference-architecture-diagrams/latest/manufacturing-on-aws/llms.txt	Manufacturing on AWS Architecture diagrams for manufacturing	Other	-	Manufacturing on AWS Architecture diagrams for manufacturing	200	6	0	1221	yes	9105
+https://docs.aws.amazon.com/reference-architecture-diagrams/latest/multicast-transit-gateway/llms.txt	Multicast Reference Architectures with AWS Transit Gateway Architecture Diagrams	Other	-	Multicast Reference Architectures with AWS Transit Gateway Architecture Diagrams	200	3	0	896	yes	10231
+https://docs.aws.amazon.com/reference-architecture-diagrams/latest/network-firewall-inspection-models/llms.txt	Inspection Deployment Models with AWS Network Firewall Architecture Diagrams	Other	-	Inspection Deployment Models with AWS Network Firewall Architecture Diagrams	200	6	0	1452	yes	25605
+https://docs.aws.amazon.com/reference-architecture-diagrams/latest/provide-daas-to-fleet-customers/llms.txt	Provide DaaS to Fleet Customers Architecture diagrams for transportation and logistics	Other	-	Provide DaaS to Fleet Customers Architecture diagrams for transportation and logistics	200	2	0	828	yes	7384
+https://docs.aws.amazon.com/reference-architecture-diagrams/latest/sd-wan-solutions/llms.txt	Reference Architectures for Implementing SD-WAN Solutions on AWS Architecture Diagrams	Other	-	Reference Architectures for Implementing SD-WAN Solutions on AWS Architecture Diagrams	200	7	0	1419	yes	30296
+https://docs.aws.amazon.com/reference-architecture-diagrams/latest/serverless-notifications-mobile-games/llms.txt	Serverless Notifications for Mobile Games Architecture Diagrams Game Tech	Other	-	Serverless Notifications for Mobile Games Architecture Diagrams Game Tech	200	2	0	883	yes	7826
+https://docs.aws.amazon.com/reference-architecture-diagrams/latest/siemens-nx-appstream/llms.txt	Siemens NX on Amazon WorkSpaces Applications Architecture diagrams for manufacturing	Other	-	Siemens NX on Amazon WorkSpaces Applications Architecture diagrams for manufacturing	200	4	0	999	yes	6991
+https://docs.aws.amazon.com/reference-architecture-diagrams/latest/smart-grocery-scan-and-go/llms.txt	Smart Grocery with Scan-and-Go, Computer Vision, and IoT Architecture diagrams for retail	Other	-	Smart Grocery with Scan-and-Go, Computer Vision, and IoT Architecture diagrams for retail	200	4	0	1051	yes	14836
+https://docs.aws.amazon.com/reference-architecture-diagrams/latest/storage/llms.txt	Storage Reference Architecture Diagrams Architecture Diagrams	Other	-	Storage Reference Architecture Diagrams Architecture Diagrams	200	2	0	625	yes	5221
+https://docs.aws.amazon.com/reference-architecture-diagrams/latest/traceability-serverless-analytics/llms.txt	Traceability with Serverless Analytics Architecture Diagrams	Other	-	Traceability with Serverless Analytics Architecture Diagrams	200	2	0	804	yes	7490
+https://docs.aws.amazon.com/reference-architecture-diagrams/latest/traffic-encryption-direct-connect/llms.txt	Traffic Encryption Options in AWS Direct Connect Architecture Diagrams	Other	-	Traffic Encryption Options in AWS Direct Connect Architecture Diagrams	200	4	0	1098	yes	18063
+https://docs.aws.amazon.com/reference-architecture-diagrams/latest/verified-access/llms.txt	AWS Verified Access Request Verification Flow Architecture Diagrams	Other	-	AWS Verified Access Request Verification Flow Architecture Diagrams	200	4	0	1057	yes	12934
+https://docs.aws.amazon.com/reference-architecture-diagrams/latest/vmware-cloud-networking/llms.txt	VMware Cloud on AWS Networking Reference Architectures Architecture Diagrams	Other	-	VMware Cloud on AWS Networking Reference Architectures Architecture Diagrams	200	4	0	1064	yes	15392
+https://docs.aws.amazon.com/rekognition/latest/APIReference/llms.txt	Amazon Rekognition Amazon Rekognition	API Reference	url	Amazon Rekognition Amazon Rekognition	200	251	0	55675	yes	944550
+https://docs.aws.amazon.com/rekognition/latest/customlabels-dg/llms.txt	Rekognition Custom Labels	Guide	title	Rekognition Custom Labels Guide	200	104	0	23384	yes	785295
+https://docs.aws.amazon.com/rekognition/latest/dg/llms.txt	Amazon Rekognition	Developer Guide	title	Amazon Rekognition Developer Guide	200	213	0	43484	yes	1892194
+https://docs.aws.amazon.com/repostprivate/latest/APIReference/llms.txt	AWS re:Post Private	API Reference	title	AWS re:Post Private Welcome	200	30	0	4447	yes	123456
+https://docs.aws.amazon.com/repostprivate/latest/adminguide/llms.txt	AWS re:Post Private re:Post Private	Administration Guide	title	AWS re:Post Private re:Post Private Administration Guide	200	19	0	3174	yes	27213
+https://docs.aws.amazon.com/repostprivate/latest/caguide/llms.txt	AWS re:Post Private Console	Administration Guide	title	AWS re:Post Private Console Administration Guide	200	37	0	6645	yes	101104
+https://docs.aws.amazon.com/repostprivate/latest/userguide/llms.txt	AWS re:Post Private	User Guide	title	AWS re:Post Private User Guide	200	17	0	2764	yes	36292
+https://docs.aws.amazon.com/res/archive/release-minus-1/ug/llms.txt	Research and Engineering Studio	User Guide	title	Research and Engineering Studio User Guide	200	104	0	18201	yes	425267
+https://docs.aws.amazon.com/res/archive/release-minus-2/ug/llms.txt	Research and Engineering Studio	User Guide	title	Research and Engineering Studio User Guide	200	104	0	18267	yes	423184
+https://docs.aws.amazon.com/res/archive/release-minus-3/ug/llms.txt	Research and Engineering Studio	User Guide	title	Research and Engineering Studio User Guide	200	103	0	18096	yes	416661
+https://docs.aws.amazon.com/res/archive/release-minus-4/ug/llms.txt	Research and Engineering Studio	User Guide	title	Research and Engineering Studio User Guide	200	103	0	18096	yes	410735
+https://docs.aws.amazon.com/res/latest/ug/llms.txt	Research and Engineering Studio	User Guide	title	Research and Engineering Studio User Guide	200	105	0	16504	yes	429896
+https://docs.aws.amazon.com/resilience-hub/latest/APIReference/llms.txt	AWS Resilience Hub	API Reference	title	AWS Resilience Hub Welcome	200	124	0	23345	yes	620640
+https://docs.aws.amazon.com/resilience-hub/latest/userguide/llms.txt	AWS Resilience Hub	User Guide	title	AWS Resilience Hub User Guide	200	342	0	76450	yes	834079
+https://docs.aws.amazon.com/resilience-hub/v2/APIReference/llms.txt	Next generation Resilience Hub	API Reference	title	Next generation Resilience Hub API Reference	200	210	0	35167	yes	654036
+https://docs.aws.amazon.com/resource-explorer/latest/apireference/llms.txt	AWS Resource Explorer	API Reference	title	AWS Resource Explorer API Reference	200	56	0	11773	yes	285480
+https://docs.aws.amazon.com/resource-explorer/latest/userguide/llms.txt	AWS Resource Explorer	User Guide	title	AWS Resource Explorer User Guide	200	60	0	11277	yes	551461
+https://docs.aws.amazon.com/resourcegroupstagging/latest/APIReference/llms.txt	Resource Groups Tagging API Tagging	API Reference	title	Resource Groups Tagging API Tagging API Reference	200	21	0	4133	yes	112768
+https://docs.aws.amazon.com/rolesanywhere/latest/APIReference/llms.txt	IAM Roles Anywhere	API Reference	title	IAM Roles Anywhere API Reference	200	51	0	8566	yes	199020
+https://docs.aws.amazon.com/rolesanywhere/latest/userguide/llms.txt	IAM Roles Anywhere	User Guide	title	IAM Roles Anywhere User Guide	200	39	0	8102	yes	277093
+https://docs.aws.amazon.com/rosa/latest/userguide/llms.txt	Red Hat OpenShift Service on AWS	User Guide	title	Red Hat OpenShift Service on AWS User Guide	200	31	0	5996	yes	308444
+https://docs.aws.amazon.com/route53globalresolver/1.0/userguide/llms.txt	Amazon Route 53 Global Resolver	User Guide	title	Amazon Route 53 Global Resolver User Guide	200	52	0	11967	yes	184780
+https://docs.aws.amazon.com/routing-control/latest/APIReference/llms.txt	Amazon Application Recovery Controller Routing Control	API Reference	title	Amazon Application Recovery Controller Routing Control API Reference Guide	200	12	0	2324	yes	43732
+https://docs.aws.amazon.com/rtb-fabric/latest/api/llms.txt	AWS RTB Fabric	API Reference	title	AWS RTB Fabric API Reference	200	93	0	14351	yes	373095
+https://docs.aws.amazon.com/rtb-fabric/latest/userguide/llms.txt	AWS RTB Fabric	User Guide	title	AWS RTB Fabric User Guide	200	53	0	11217	yes	335733
+https://docs.aws.amazon.com/sagemaker-lakehouse-architecture/latest/userguide/llms.txt	The lakehouse architecture of Amazon SageMaker	User Guide	title	The lakehouse architecture of Amazon SageMaker User Guide	200	28	0	6643	yes	97089
+https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/llms.txt	Amazon SageMaker Unified Studio	Administrator Guide	title	Amazon SageMaker Unified Studio Administrator Guide	200	190	0	48724	yes	973714
+https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/llms.txt	Amazon SageMaker Unified Studio	User Guide	title	Amazon SageMaker Unified Studio User Guide	200	463	0	109834	yes	2700
+https://docs.aws.amazon.com/sagemaker/latest/APIReference/llms.txt	Amazon SageMaker Amazon Sagemaker	API Reference	title	Amazon SageMaker Amazon Sagemaker API Reference	200	1453	0	270464	yes	5769909
+https://docs.aws.amazon.com/sagemaker/latest/dg/llms.txt	Amazon SageMaker AI	Developer Guide	title	Amazon SageMaker AI Developer Guide	200	2523	0	539426	yes	17422767
+https://docs.aws.amazon.com/sagemakertrainingsession/latest/APIReference/llms.txt	SageMaker Training Session	API Reference	title	SageMaker Training Session API Reference	200	43	0	8500	yes	92655
+https://docs.aws.amazon.com/sap/latest/general/llms.txt	General SAP Guides SAP Guides	Other	-	General SAP Guides SAP Guides	200	135	0	31094	yes	754592
+https://docs.aws.amazon.com/sap/latest/sap-AnyDB/llms.txt	Databases for SAP applications on AWS	Other	-	Databases for SAP applications on AWS	200	53	0	8710	yes	401023
+https://docs.aws.amazon.com/sap/latest/sap-businessobjects/llms.txt	SAP BusinessObjects on AWS SAP BusinessObjects Guides	Other	-	SAP BusinessObjects on AWS SAP BusinessObjects Guides	200	64	0	15025	yes	244772
+https://docs.aws.amazon.com/sap/latest/sap-hana/llms.txt	SAP HANA on AWS SAP HANA Guides	Other	-	SAP HANA on AWS SAP HANA Guides	200	129	0	26014	yes	892435
+https://docs.aws.amazon.com/sap/latest/sap-netweaver/llms.txt	SAP NetWeaver on AWS SAP NetWeaver Guides	Other	-	SAP NetWeaver on AWS SAP NetWeaver Guides	200	167	0	31049	yes	642837
+https://docs.aws.amazon.com/savingsplans/latest/APIReference/llms.txt	Savings Plans	API Reference	title	Savings Plans API Reference	200	27	0	4789	yes	82179
+https://docs.aws.amazon.com/savingsplans/latest/userguide/llms.txt	Savings Plans	User Guide	title	Savings Plans User Guide	200	46	0	8497	yes	101374
+https://docs.aws.amazon.com/scheduler/latest/APIReference/llms.txt	EventBridge Scheduler	API Reference	title	EventBridge Scheduler API Reference	200	38	0	6873	yes	122418
+https://docs.aws.amazon.com/scheduler/latest/UserGuide/llms.txt	EventBridge Scheduler	User Guide	title	EventBridge Scheduler User Guide	200	37	0	7408	yes	229990
+https://docs.aws.amazon.com/sdk-for-cpp/v1/developer-guide/llms.txt	AWS SDK for C++	Developer Guide	title	AWS SDK for C++ Developer Guide	200	100	0	18846	yes	1606529
+https://docs.aws.amazon.com/sdk-for-go/v1/developer-guide/llms.txt	AWS SDK for Go (version 1)	Developer Guide	title	AWS SDK for Go (version 1) Developer Guide	200	100	0	20145	yes	441020
+https://docs.aws.amazon.com/sdk-for-go/v2/developer-guide/llms.txt	AWS SDK for Go v2	Developer Guide	title	AWS SDK for Go v2 Developer Guide	200	50	0	8461	yes	1014924
+https://docs.aws.amazon.com/sdk-for-java/latest/developer-guide/llms.txt	AWS SDK for Java 2.x	Developer Guide	title	AWS SDK for Java 2.x Developer Guide for version 2.x	200	264	0	57139	yes	6673218
+https://docs.aws.amazon.com/sdk-for-java/v1/developer-guide/llms.txt	AWS SDK for Java 1.x	Developer Guide	title	AWS SDK for Java 1.x Developer Guide for version 1.x	200	91	0	18394	yes	574766
+https://docs.aws.amazon.com/sdk-for-javascript/v2/developer-guide/llms.txt	AWS SDK for JavaScript	Developer Guide	title	AWS SDK for JavaScript Developer Guide for SDK v2	200	124	0	25411	yes	590720
+https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/llms.txt	AWS SDK for JavaScript	Developer Guide	title	AWS SDK for JavaScript Developer Guide for SDK Version 3	200	135	0	28060	yes	2283985
+https://docs.aws.amazon.com/sdk-for-kotlin/latest/developer-guide/llms.txt	AWS SDK for Kotlin	Developer Guide	title	AWS SDK for Kotlin Developer Guide	200	100	0	19680	yes	1157485
+https://docs.aws.amazon.com/sdk-for-net/v3/developer-guide/llms.txt	AWS SDK for .NET (V3)	Developer Guide	title	AWS SDK for .NET (V3) Developer Guide	200	161	0	30620	yes	2643779
+https://docs.aws.amazon.com/sdk-for-net/v4/developer-guide/llms.txt	AWS SDK for .NET (V4)	Developer Guide	title	AWS SDK for .NET (V4) Developer Guide	200	134	0	25657	yes	1354069
+https://docs.aws.amazon.com/sdk-for-php/v3/developer-guide/llms.txt	AWS SDK for PHP	Developer Guide	title	AWS SDK for PHP Developer Guide for version 3	200	165	0	34424	yes	1124759
+https://docs.aws.amazon.com/sdk-for-python/v4/guide/llms.txt	AWS SDK for Python v4	Developer Guide	title	AWS SDK for Python v4 Developer Guide	200	60	0	12464	yes	359826
+https://docs.aws.amazon.com/sdk-for-ruby/v3/developer-guide/llms.txt	AWS SDK for Ruby	Developer Guide	title	AWS SDK for Ruby Developer Guide	200	60	0	10838	yes	607628
+https://docs.aws.amazon.com/sdk-for-rust/latest/dg/llms.txt	AWS SDK for Rust	Developer Guide	title	AWS SDK for Rust Developer Guide	200	88	0	14905	yes	999811
+https://docs.aws.amazon.com/sdk-for-sapabap/latest/developer-guide/llms.txt	AWS SDK for SAP ABAP	Developer Guide	title	AWS SDK for SAP ABAP Developer Guide	200	88	0	16738	yes	962639
+https://docs.aws.amazon.com/sdk-for-swift/latest/developer-guide/llms.txt	AWS SDK for Swift	Developer Guide	title	AWS SDK for Swift Developer Guide	200	50	0	9424	yes	794240
+https://docs.aws.amazon.com/sdkref/latest/guide/llms.txt	AWS SDKs and Tools	Reference Guide	title	AWS SDKs and Tools Reference Guide	200	56	0	11640	yes	544500
+https://docs.aws.amazon.com/secretsmanager/latest/apireference/llms.txt	AWS Secrets Manager	API Reference	title	AWS Secrets Manager API Reference	200	45	0	8584	yes	326153
+https://docs.aws.amazon.com/secretsmanager/latest/mes-onboarding/llms.txt	AWS Secrets Manager Managed external secrets partner onboarding guide	Other	-	AWS Secrets Manager Managed external secrets partner onboarding guide	200	7	0	1379	yes	10290
+https://docs.aws.amazon.com/secretsmanager/latest/userguide/llms.txt	AWS Secrets Manager	User Guide	title	AWS Secrets Manager User Guide	200	237	0	44534	yes	936416
+https://docs.aws.amazon.com/security-ir/latest/APIReference/llms.txt	AWS Security Incident Response	API Reference	title	AWS Security Incident Response API Reference	200	48	0	7233	yes	218695
+https://docs.aws.amazon.com/security-ir/latest/userguide/llms.txt	AWS Security Incident Response	User Guide	title	AWS Security Incident Response User Guide	200	141	0	29855	yes	375453
+https://docs.aws.amazon.com/security-lake/latest/APIReference/llms.txt	Amazon Security Lake	API Reference	title	Amazon Security Lake API Reference	200	64	0	14480	yes	251906
+https://docs.aws.amazon.com/security-lake/latest/userguide/llms.txt	Amazon Security Lake	User Guide	title	Amazon Security Lake User Guide	200	95	0	19722	yes	478673
+https://docs.aws.amazon.com/securityagent/latest/APIReference/llms.txt	AWS Security Agent	API Reference	title	AWS Security Agent API Reference	200	239	0	44516	yes	808638
+https://docs.aws.amazon.com/securityagent/latest/userguide/llms.txt	AWS Security Agent (now part of AWS Continuum)	User Guide	title	AWS Security Agent (now part of AWS Continuum) User Guide	200	108	0	26525	yes	835308
+https://docs.aws.amazon.com/securityhub/1.0/APIReference/llms.txt	AWS Security Hub CSPM	API Reference	title	AWS Security Hub CSPM API Reference	200	980	0	197446	yes	3101446
+https://docs.aws.amazon.com/securityhub/latest/partnerguide/llms.txt	AWS Security Hub CSPM Partner Integration	Guide	title	AWS Security Hub CSPM Partner Integration Guide	200	20	0	3857	yes	113775
+https://docs.aws.amazon.com/securityhub/latest/userguide/llms.txt	AWS Security Hub	User Guide	title	AWS Security Hub User Guide	200	425	0	91066	yes	5049555
+https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/llms.txt	AWS Serverless Application Model	Developer Guide	title	AWS Serverless Application Model Developer Guide	200	305	0	76199	yes	2036320
+https://docs.aws.amazon.com/serverlessrepo/latest/devguide/llms.txt	AWS Serverless Application Repository	Developer Guide	title	AWS Serverless Application Repository Developer Guide	200	44	0	9072	yes	302207
+https://docs.aws.amazon.com/service-authorization/latest/reference/llms.txt	Service Authorization Reference Service Authorization	Reference	title	Service Authorization Reference Service Authorization Reference	200	488	0	149782	yes	20299008
+https://docs.aws.amazon.com/servicecatalog/latest/APIReference/llms.txt	AWS Service Catalog	API Reference	title	AWS Service Catalog API Reference	200	191	0	35629	yes	788655
+https://docs.aws.amazon.com/servicecatalog/latest/adminguide/llms.txt	AWS Service Catalog	Administrator Guide	title	AWS Service Catalog Administrator Guide	200	96	0	20796	yes	373655
+https://docs.aws.amazon.com/servicecatalog/latest/arguide/llms.txt	AWS Service Catalog AppRegistry	Administrator Guide	title	AWS Service Catalog AppRegistry Administrator Guide	200	45	0	8266	yes	156554
+https://docs.aws.amazon.com/servicecatalog/latest/userguide/llms.txt	AWS Service Catalog	User Guide	title	AWS Service Catalog User Guide	200	13	0	2955	yes	29667
+https://docs.aws.amazon.com/servicequotas/2019-06-24/apireference/llms.txt	Service Quotas	API Reference	title	Service Quotas API Reference	200	42	0	8363	yes	180597
+https://docs.aws.amazon.com/servicequotas/latest/userguide/llms.txt	Service Quotas	User Guide	title	Service Quotas User Guide	200	31	0	6012	yes	140053
+https://docs.aws.amazon.com/ses/latest/APIReference-V2/llms.txt	Amazon Simple Email Service API v2	Reference	title	Amazon Simple Email Service API v2 Reference	200	244	0	45746	yes	787873
+https://docs.aws.amazon.com/ses/latest/APIReference/llms.txt	Amazon Simple Email Service	API Reference	title	Amazon Simple Email Service API Reference	200	118	0	23439	yes	348048
+https://docs.aws.amazon.com/ses/latest/dg/llms.txt	Amazon Simple Email Service	Developer Guide	title	Amazon Simple Email Service Developer Guide	200	315	0	57696	yes	2704289
+https://docs.aws.amazon.com/sesmailmanager/latest/APIReference/llms.txt	Amazon SES Mail Manager API Amazon SES Mail Manager	API Reference	title	Amazon SES Mail Manager API Amazon SES Mail Manager API Reference	200	147	0	26047	yes	401164
+https://docs.aws.amazon.com/signer/latest/api/llms.txt	AWS Signer	API Reference	title	AWS Signer API Reference	200	44	0	7037	yes	147727
+https://docs.aws.amazon.com/signer/latest/developerguide/llms.txt	AWS Signer	Developer Guide	title	AWS Signer Developer Guide	200	51	0	8916	yes	129792
+https://docs.aws.amazon.com/signin/latest/APIReference/llms.txt	AWS Sign-In	API Reference	title	AWS Sign-In Welcome	200	33	0	7558	yes	156608
+https://docs.aws.amazon.com/signin/latest/userguide/llms.txt	AWS Sign-In	User Guide	title	AWS Sign-In User Guide	200	41	0	7460	yes	352420
+https://docs.aws.amazon.com/silk/latest/developerguide/llms.txt	Amazon Silk	User Guide	title	Amazon Silk User Guide	200	25	0	4393	yes	100141
+https://docs.aws.amazon.com/singlesignon/latest/APIReference/llms.txt	IAM Identity Center IAM Identity Center	API Reference	title	IAM Identity Center IAM Identity Center API Reference	200	133	0	28456	yes	566863
+https://docs.aws.amazon.com/singlesignon/latest/IdentityStoreAPIReference/llms.txt	Identity Store	API Reference	title	Identity Store API Reference	200	46	0	8796	yes	317291
+https://docs.aws.amazon.com/singlesignon/latest/OIDCAPIReference/llms.txt	AWS IAM Identity Center OIDC	API Reference	title	AWS IAM Identity Center OIDC API Reference	200	10	0	2180	yes	58297
+https://docs.aws.amazon.com/singlesignon/latest/PortalAPIReference/llms.txt	AWS IAM Identity Center Portal	API Reference	title	AWS IAM Identity Center Portal API Reference	200	12	0	2557	yes	31663
+https://docs.aws.amazon.com/singlesignon/latest/app-setup/llms.txt	AWS IAM Identity Center Application Setup	Guide	title	AWS IAM Identity Center Application Setup Guide	200	334	0	33136	yes	2173509
+https://docs.aws.amazon.com/singlesignon/latest/developerguide/llms.txt	IAM Identity Center SCIM Implementation	Developer Guide	title	IAM Identity Center SCIM Implementation Developer Guide	200	21	0	4151	yes	110908
+https://docs.aws.amazon.com/singlesignon/latest/userguide/llms.txt	AWS IAM Identity Center	User Guide	title	AWS IAM Identity Center User Guide	200	260	0	63965	yes	1398882
+https://docs.aws.amazon.com/smc/latest/ag/llms.txt	AWS Service Management Connector	Administrator Guide	title	AWS Service Management Connector Administrator Guide	200	164	0	37819	yes	379314
+https://docs.aws.amazon.com/sms-voice/latest/userguide/llms.txt	AWS End User Messaging SMS	User Guide	title	AWS End User Messaging SMS User Guide	200	332	0	65287	yes	1762341
+https://docs.aws.amazon.com/snow/latest/swsbe-pack/llms.txt	Snowball Edge	Getting Started Guide	title	Snowball Edge Getting Started Guide	200	13	0	2445	yes	24748
+https://docs.aws.amazon.com/snowball/latest/api-reference/llms.txt	AWS Snowball Edge	API Reference	title	AWS Snowball Edge API Reference	200	93	0	15092	yes	354908
+https://docs.aws.amazon.com/snowball/latest/developer-guide/llms.txt	AWS Snowball Edge	Developer Guide	title	AWS Snowball Edge Developer Guide	200	147	0	29733	yes	880225
+https://docs.aws.amazon.com/sns/latest/api/llms.txt	Amazon Simple Notification Service	API Reference	title	Amazon Simple Notification Service API Reference	200	58	0	10694	yes	275608
+https://docs.aws.amazon.com/sns/latest/dg/llms.txt	Amazon Simple Notification Service	Developer Guide	title	Amazon Simple Notification Service Developer Guide	200	287	0	76534	yes	1968332
+https://docs.aws.amazon.com/social-messaging/latest/APIReference/llms.txt	AWS End User Messaging Social	API Reference	title	AWS End User Messaging Social API Reference	200	78	0	16109	yes	285815
+https://docs.aws.amazon.com/social-messaging/latest/userguide/llms.txt	AWS End User Messaging Social	User Guide	title	AWS End User Messaging Social User Guide	200	77	0	15076	yes	313052
+https://docs.aws.amazon.com/speke/latest/documentation/llms.txt	Secure Packager and Encoder Key Exchange API Specification Partner and customer guide	Other	-	Secure Packager and Encoder Key Exchange API Specification Partner and customer guide	200	34	0	7431	yes	205566
+https://docs.aws.amazon.com/sql-server-ec2/latest/userguide/llms.txt	Microsoft SQL Server on Amazon EC2	User Guide	title	Microsoft SQL Server on Amazon EC2 User Guide	200	30	0	6106	yes	207891
+https://docs.aws.amazon.com/ssm-guiconnect/latest/APIReference/llms.txt	AWS Systems Manager GUI Connect	API Reference	title	AWS Systems Manager GUI Connect API Reference	200	11	0	2539	yes	28620
+https://docs.aws.amazon.com/ssm-sap/latest/userguide/llms.txt	AWS Systems Manager for SAP	User Guide	title	AWS Systems Manager for SAP User Guide	200	30	0	5789	yes	167803
+https://docs.aws.amazon.com/ssmsap/latest/APIReference/llms.txt	AWS Systems Manager for SAP	API Reference	title	AWS Systems Manager for SAP API Reference Guide	200	55	0	9398	yes	171260
+https://docs.aws.amazon.com/startupadvisor/latest/userguide/llms.txt	AWS Startup Advisor	User Guide	title	AWS Startup Advisor User Guide	200	18	0	3563	yes	112081
+https://docs.aws.amazon.com/step-functions/latest/apireference/llms.txt	AWS Step Functions	API Reference	title	AWS Step Functions API Reference	200	105	0	20408	yes	394118
+https://docs.aws.amazon.com/step-functions/latest/dg/llms.txt	AWS Step Functions	Developer Guide	title	AWS Step Functions Developer Guide	200	179	0	36681	yes	1803233
+https://docs.aws.amazon.com/storagegateway/latest/APIReference/llms.txt	Storage Gateway	API Reference	title	Storage Gateway API Reference	200	135	0	25905	yes	815288
+https://docs.aws.amazon.com/storagegateway/latest/tgw/llms.txt	AWS Storage Gateway Tape Gateway	User Guide	title	AWS Storage Gateway Tape Gateway User Guide	200	143	0	28854	yes	760625
+https://docs.aws.amazon.com/storagegateway/latest/vgw/llms.txt	AWS Storage Gateway Volume Gateway	User Guide	title	AWS Storage Gateway Volume Gateway User Guide	200	132	0	27430	yes	699423
+https://docs.aws.amazon.com/streams/latest/dev/llms.txt	Amazon Kinesis Data Streams	Developer Guide	title	Amazon Kinesis Data Streams Developer Guide	200	302	0	63218	yes	1297224
+https://docs.aws.amazon.com/supportapp/latest/APIReference/llms.txt	AWS Support App in Slack	API Reference	title	AWS Support App in Slack API Reference	200	17	0	3269	yes	69534
+https://docs.aws.amazon.com/supportauthz/latest/APIReference/llms.txt	AWS Support authorization	API Reference	title	AWS Support authorization API Reference	200	25	0	4571	yes	83630
+https://docs.aws.amazon.com/sustainability/latest/APIReference/llms.txt	AWS Sustainability	API Reference	title	AWS Sustainability API Reference	200	16	0	3362	yes	53664
+https://docs.aws.amazon.com/sustainability/latest/userguide/llms.txt	AWS Sustainability AWS Sustainability	User Guide	title	AWS Sustainability AWS Sustainability User Guide	200	35	0	6920	yes	112649
+https://docs.aws.amazon.com/systems-manager-automation-runbooks/latest/userguide/llms.txt	AWS Systems Manager Automation Runbook Reference	User Guide	title	AWS Systems Manager Automation Runbook Reference User Guide	200	468	0	122801	yes	1959048
+https://docs.aws.amazon.com/systems-manager-cloud-extensions/latest/APIReference/llms.txt	AWS Systems Manager Cloud Extensions	API Reference	title	AWS Systems Manager Cloud Extensions API Reference	200	56	0	10686	yes	205983
+https://docs.aws.amazon.com/systems-manager/latest/APIReference/llms.txt	AWS Systems Manager	API Reference	title	AWS Systems Manager API Reference	200	334	0	63297	yes	1759419
+https://docs.aws.amazon.com/systems-manager/latest/userguide/llms.txt	AWS Systems Manager	User Guide	title	AWS Systems Manager User Guide	200	899	0	216814	yes	6743776
+https://docs.aws.amazon.com/tag-editor/latest/userguide/llms.txt	Tagging AWS Resources and Tag Editor	User Guide	title	Tagging AWS Resources and Tag Editor User Guide	200	31	0	6188	yes	158878
+https://docs.aws.amazon.com/talent/latest/adminguide/llms.txt	Amazon Connect Talent	Administrator Guide	title	Amazon Connect Talent Administrator Guide	200	35	0	6309	yes	130321
+https://docs.aws.amazon.com/talent/latest/userguide/llms.txt	Amazon Connect Talent	User Guide	title	Amazon Connect Talent User Guide	200	16	0	2828	yes	69678
+https://docs.aws.amazon.com/textract/latest/APIReference/llms.txt	Amazon Textract	API Reference	title	Amazon Textract API Reference	200	115	0	21732	yes	431421
+https://docs.aws.amazon.com/textract/latest/dg/llms.txt	Amazon Textract	Developer Guide	title	Amazon Textract Developer Guide	200	134	0	27949	yes	973421
+https://docs.aws.amazon.com/timestream/latest/APIReference/llms.txt	Amazon Timestream Write Amazon Timestream for LiveAnalytics	API Reference	url	Amazon Timestream Write Amazon Timestream for LiveAnalytics	200	111	0	20718	yes	334388
+https://docs.aws.amazon.com/timestream/latest/developerguide/llms.txt	Amazon Timestream	Developer Guide	title	Amazon Timestream Developer Guide	200	415	0	86850	yes	2078579
+https://docs.aws.amazon.com/tk-dotnet-refactoring/latest/userguide/llms.txt	AWS Toolkit for .NET Refactoring	User Guide	title	AWS Toolkit for .NET Refactoring User Guide	200	26	0	5902	yes	90404
+https://docs.aws.amazon.com/tnb/latest/APIReference/llms.txt	AWS Telco Network Builder	API Reference	title	AWS Telco Network Builder API Reference	200	73	0	12247	yes	236202
+https://docs.aws.amazon.com/tnb/latest/ug/llms.txt	AWS Telco Network Builder	User Guide	title	AWS Telco Network Builder User Guide	200	69	0	9901	yes	225603
+https://docs.aws.amazon.com/toolkit-for-jetbrains/latest/userguide/llms.txt	AWS Toolkit for JetBrains	User Guide	title	AWS Toolkit for JetBrains User Guide	200	82	0	17718	yes	265063
+https://docs.aws.amazon.com/toolkit-for-visual-studio/latest/user-guide/llms.txt	AWS Toolkit with Amazon Q	User Guide	title	AWS Toolkit with Amazon Q User Guide	200	74	0	15108	yes	368318
+https://docs.aws.amazon.com/toolkit-for-vscode/latest/userguide/llms.txt	AWS Toolkit for VS Code	User Guide	title	AWS Toolkit for VS Code User Guide	200	87	0	18830	yes	363118
+https://docs.aws.amazon.com/transcribe/latest/APIReference/llms.txt	Amazon Transcribe	API Reference	title	Amazon Transcribe API Reference	200	159	0	33515	yes	824497
+https://docs.aws.amazon.com/transcribe/latest/dg/llms.txt	Amazon Transcribe	Developer Guide	title	Amazon Transcribe Developer Guide	200	133	0	24514	yes	1024998
+https://docs.aws.amazon.com/transfer/latest/APIReference/llms.txt	AWS Transfer Family	API Reference	title	AWS Transfer Family API Reference	200	156	0	29190	yes	683065
+https://docs.aws.amazon.com/transfer/latest/userguide/llms.txt	AWS Transfer Family	User Guide	title	AWS Transfer Family User Guide	200	156	0	32774	yes	1271366
+https://docs.aws.amazon.com/transform/latest/launchguide/llms.txt	Migration Launch	Guide	title	Migration Launch Guide	200	11	0	1435	yes	123897
+https://docs.aws.amazon.com/transform/latest/userguide/llms.txt	AWS Transform	User Guide	title	AWS Transform User Guide	200	179	0	37621	yes	1606278
+https://docs.aws.amazon.com/translate/latest/APIReference/llms.txt	AWS Translate	API Reference	title	AWS Translate API Reference	200	43	0	7402	yes	168086
+https://docs.aws.amazon.com/translate/latest/dg/llms.txt	Amazon Translate	Developer Guide	title	Amazon Translate Developer Guide	200	72	0	13398	yes	290986
+https://docs.aws.amazon.com/trustedadvisor/latest/APIReference/llms.txt	AWS Trusted Advisor	API Reference	title	AWS Trusted Advisor API Reference	200	31	0	5747	yes	161557
+https://docs.aws.amazon.com/ts-influxdb/latest/ts-influxdb-api/llms.txt	Timestream for InfluxDB	API Reference	title	Timestream for InfluxDB Welcome	200	36	0	6391	yes	224070
+https://docs.aws.amazon.com/verified-access/latest/ug/llms.txt	AWS Verified Access	User Guide	title	AWS Verified Access User Guide	200	60	0	10767	yes	252893
+https://docs.aws.amazon.com/verifiedpermissions/latest/apireference/llms.txt	Amazon Verified Permissions	API Reference	title	Amazon Verified Permissions API Reference	200	117	0	25138	yes	616913
+https://docs.aws.amazon.com/verifiedpermissions/latest/userguide/llms.txt	Amazon Verified Permissions	User Guide	title	Amazon Verified Permissions User Guide	200	68	0	13578	yes	490429
+https://docs.aws.amazon.com/vm-import/latest/userguide/llms.txt	VM Import/Export	User Guide	title	VM Import/Export User Guide	200	47	0	8787	yes	170279
+https://docs.aws.amazon.com/voiceid/latest/APIReference/llms.txt	Amazon Connect Voice ID	API Reference	title	Amazon Connect Voice ID API Reference	200	64	0	7126	yes	269697
+https://docs.aws.amazon.com/vpc-lattice/latest/APIReference/llms.txt	Amazon VPC Lattice	API Reference	title	Amazon VPC Lattice API Reference	200	122	0	20731	yes	602942
+https://docs.aws.amazon.com/vpc-lattice/latest/ug/llms.txt	Amazon VPC Lattice	User Guide	title	Amazon VPC Lattice User Guide	200	70	0	11358	yes	445715
+https://docs.aws.amazon.com/vpc/latest/ipam/llms.txt	Amazon Virtual Private Cloud IP Address Manager	Other	-	Amazon Virtual Private Cloud IP Address Manager	200	92	0	15238	yes	616131
+https://docs.aws.amazon.com/vpc/latest/mirroring/llms.txt	Amazon Virtual Private Cloud Traffic Mirroring	Other	-	Amazon Virtual Private Cloud Traffic Mirroring	200	22	0	4021	yes	88513
+https://docs.aws.amazon.com/vpc/latest/network-access-analyzer/llms.txt	Amazon Virtual Private Cloud Network Access Analyzer	Other	-	Amazon Virtual Private Cloud Network Access Analyzer	200	17	0	3250	yes	85382
+https://docs.aws.amazon.com/vpc/latest/peering/llms.txt	Amazon Virtual Private Cloud VPC Peering	Other	-	Amazon Virtual Private Cloud VPC Peering	200	19	0	3519	yes	111571
+https://docs.aws.amazon.com/vpc/latest/privatelink/llms.txt	Amazon Virtual Private Cloud AWS PrivateLink	Other	-	Amazon Virtual Private Cloud AWS PrivateLink	200	46	0	7661	yes	407600
+https://docs.aws.amazon.com/vpc/latest/reachability/llms.txt	Amazon Virtual Private Cloud Reachability Analyzer	Other	-	Amazon Virtual Private Cloud Reachability Analyzer	200	22	0	3777	yes	129537
+https://docs.aws.amazon.com/vpc/latest/tgw/llms.txt	Amazon VPC AWS Transit Gateway	Other	-	Amazon VPC AWS Transit Gateway	200	159	0	30119	yes	555788
+https://docs.aws.amazon.com/vpc/latest/userguide/llms.txt	Amazon Virtual Private Cloud	User Guide	title	Amazon Virtual Private Cloud User Guide	200	216	0	43633	yes	1328274
+https://docs.aws.amazon.com/vpn/latest/clientvpn-admin/llms.txt	AWS Client VPN	Administrator Guide	title	AWS Client VPN Administrator Guide	200	123	0	23900	yes	370413
+https://docs.aws.amazon.com/vpn/latest/clientvpn-user/llms.txt	AWS Client VPN	User Guide	title	AWS Client VPN User Guide	200	29	0	5364	yes	187847
+https://docs.aws.amazon.com/vpn/latest/s2svpn/llms.txt	AWS Site-to-Site VPN	User Guide	title	AWS Site-to-Site VPN User Guide	200	94	0	18169	yes	452097
+https://docs.aws.amazon.com/vsts/latest/userguide/llms.txt	AWS Toolkit for Microsoft Azure DevOps	User Guide	title	AWS Toolkit for Microsoft Azure DevOps User Guide	200	35	0	5342	yes	200371
+https://docs.aws.amazon.com/waf/latest/APIReference/llms.txt	AWS WAFV2	API Reference	title	AWS WAFV2 API Reference	200	515	0	77852	yes	2943833
+https://docs.aws.amazon.com/waf/latest/DDOSAPIReference/llms.txt	AWS Shield Advanced AWS Shield Advanced	API Reference	title	AWS Shield Advanced AWS Shield Advanced API Reference	200	72	0	14021	yes	226603
+https://docs.aws.amazon.com/waf/latest/developerguide/llms.txt	AWS WAF, AWS Firewall Manager, and AWS Shield Advanced	Developer Guide	title	AWS WAF, AWS Firewall Manager, and AWS Shield Advanced Developer Guide	200	570	0	120199	yes	2978755
+https://docs.aws.amazon.com/wavelength/latest/developerguide/llms.txt	AWS Wavelength	Developer Guide	title	AWS Wavelength Developer Guide	200	14	0	2356	yes	68673
+https://docs.aws.amazon.com/wickr/latest/APIReference/llms.txt	AWS Wickr	API Reference	title	AWS Wickr API Reference	200	87	0	17115	yes	410347
+https://docs.aws.amazon.com/wickr/latest/adminguide-classic/llms.txt	AWS Wickr Classic	Administration Guide	title	AWS Wickr Classic Administration Guide	200	115	0	23070	yes	204120
+https://docs.aws.amazon.com/wickr/latest/adminguide/llms.txt	AWS Wickr	Administration Guide	title	AWS Wickr Administration Guide	200	165	0	31741	yes	376358
+https://docs.aws.amazon.com/wickr/latest/enterpriseadminguide/llms.txt	Wickr Enterprise	Administration Guide	title	Wickr Enterprise Administration Guide	200	108	0	21562	yes	173665
+https://docs.aws.amazon.com/wickr/latest/userguide/llms.txt	AWS Wickr	User Guide	title	AWS Wickr User Guide	200	59	0	8762	yes	101868
+https://docs.aws.amazon.com/wickr/latest/wickrenterpriseinstall/llms.txt	Wickr Enterprise Automated Install	Guide	title	Wickr Enterprise Automated Install Guide	200	33	0	5983	yes	93735
+https://docs.aws.amazon.com/wickr/latest/wickrio/llms.txt	AWS Wickr Bots and Integrations	Guide	title	AWS Wickr Bots and Integrations Guide	200	42	0	7121	yes	331874
+https://docs.aws.amazon.com/workmail/latest/APIReference/llms.txt	Amazon WorkMail	API Reference	title	Amazon WorkMail API Reference	200	133	0	16993	yes	753929
+https://docs.aws.amazon.com/workmail/latest/adminguide/llms.txt	Amazon WorkMail	Administrator Guide	title	Amazon WorkMail Administrator Guide	200	119	0	22146	yes	466695
+https://docs.aws.amazon.com/workmail/latest/userguide/llms.txt	Amazon WorkMail	User Guide	title	Amazon WorkMail User Guide	200	41	0	7151	yes	116015
+https://docs.aws.amazon.com/workspaces-core/latest/ag/llms.txt	Amazon WorkSpaces Core	Administration Guide	title	Amazon WorkSpaces Core Administration Guide	200	10	0	1987	yes	49771
+https://docs.aws.amazon.com/workspaces-core/latest/pg/llms.txt	Amazon WorkSpaces Core Technology Partner Integration	Guide	title	Amazon WorkSpaces Core Technology Partner Integration Guide	200	15	0	2794	yes	46186
+https://docs.aws.amazon.com/workspaces-instances/latest/api/llms.txt	WorkSpaces Instances	API Reference	title	WorkSpaces Instances API Reference	200	58	0	10623	yes	161740
+https://docs.aws.amazon.com/workspaces-thin-client/latest/ag/llms.txt	Amazon WorkSpaces Thin Client	Administrator Guide	title	Amazon WorkSpaces Thin Client Administrator Guide	200	58	0	12631	yes	204072
+https://docs.aws.amazon.com/workspaces-thin-client/latest/api/llms.txt	Amazon WorkSpaces Thin Client	API Reference	title	Amazon WorkSpaces Thin Client API Reference	200	30	0	3931	yes	173976
+https://docs.aws.amazon.com/workspaces-thin-client/latest/ug/llms.txt	Amazon WorkSpaces Thin Client	User Guide	title	Amazon WorkSpaces Thin Client User Guide	200	47	0	10349	yes	92905
+https://docs.aws.amazon.com/workspaces-web/latest/APIReference/llms.txt	Amazon WorkSpaces Secure Browser	API Reference	title	Amazon WorkSpaces Secure Browser API Reference	200	125	0	21251	yes	525451
+https://docs.aws.amazon.com/workspaces-web/latest/adminguide/llms.txt	Amazon WorkSpaces Secure Browser	Administration Guide	title	Amazon WorkSpaces Secure Browser Administration Guide	200	188	0	40992	yes	379340
+https://docs.aws.amazon.com/workspaces/latest/adminguide/llms.txt	Amazon WorkSpaces	Administration Guide	title	Amazon WorkSpaces Administration Guide	200	197	0	38995	yes	1777968
+https://docs.aws.amazon.com/workspaces/latest/api/llms.txt	Amazon WorkSpaces Service	API Reference	title	Amazon WorkSpaces Service API Reference	200	246	0	42708	yes	875786
+https://docs.aws.amazon.com/workspaces/latest/userguide/llms.txt	Amazon WorkSpaces	User Guide	title	Amazon WorkSpaces User Guide	200	41	0	6168	yes	394874
+https://docs.aws.amazon.com/xray/latest/api/llms.txt	AWS X-Ray	API Reference	title	AWS X-Ray API Reference	200	110	0	17329	yes	303002
+https://docs.aws.amazon.com/xray/latest/devguide/llms.txt	AWS X-Ray	Developer Guide	title	AWS X-Ray Developer Guide	200	155	0	27152	yes	1079985
+https://docs.aws.amazon.com/ai/llms.txt	AWS AI Service Cards	Hub (ai)	hub	AWS AI Service Cards	404	-	-	-	not-checked	-
+https://docs.aws.amazon.com/architecture-diagrams/llms.txt	AWS Architecture Center	Hub (architecture-diagrams)	hub	AWS Architecture Center	200	0	0	192	not-checked	-
+https://docs.aws.amazon.com/prescriptive-guidance/llms.txt	AWS Prescriptive Guidance	Hub (prescriptive-guidance)	hub	AWS Prescriptive Guidance	200	237	237	104237	not-checked	-
+https://docs.aws.amazon.com/solutions/llms.txt	AWS Solutions Library	Hub (solutions)	hub	AWS Solutions Library	200	640	41	170566	not-checked	-
+https://docs.aws.amazon.com/wellarchitected/llms.txt	AWS Well-Architected	Hub (wellarchitected)	hub	AWS Well-Architected	200	50	50	19966	not-checked	-
+https://docs.aws.amazon.com/whitepapers/llms.txt	AWS Whitepapers	Hub (whitepapers)	hub	AWS Whitepapers	200	219	164	87694	not-checked	-

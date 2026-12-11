@@ -1,0 +1,40 @@
+#!/bin/bash
+# 生成物 1 つに全検査を新規実行し、結果を <checks dir> に書く（2026-12-02）。markdownlint は npx（ネットワーク）なので別に実行する。
+# 使い方: bash run_checks.sh <gen dir> <checks dir（新規）> <stub dir（新規）> <api-models-aws> <base dir（比較の基準、例 $S/base13）> <prev gen>
+set -u
+G="$1"; C="$2"; ST="$3"; M="$4"; BASE="$5"; PREV="$6"
+A="$(cd "$(dirname "$0")/.." && pwd)"
+mkdir -p "$C"
+: > "$C/exits.txt"
+python3 -I "$A/tools/make_stub_skills.py" "$G" "$ST" --skip-dirs OUT > "$C/stub.txt" 2>&1
+python3 -I "$A/tools/check_skills.py" "$ST" 'aws-*' --expect-prefix 'AWS (Amazon Web Services) の' --iam-no-example "$A/iam-no-example.txt" \
+  --models "$M" --license-draft "$A/LICENSE.draft.md" --fence-audit "$M" "$A/data/iam-twins" --self-test-request-lines --self-test-type-defs > "$C/check_skills.txt" 2>&1
+echo "check_skills exit $?" >> "$C/exits.txt"
+python3 -I "$A/tools/check_op_actions.py" "$G" "$A/data/sar_full.md" "$M" --self-test > "$C/check_op_actions.txt" 2>&1
+echo "check_op_actions exit $?" >> "$C/exits.txt"
+python3 -I "$A/tools/check_doc_tokens.py" "$G" "$M" --self-test > "$C/check_doc_tokens.txt" 2>&1
+echo "check_doc_tokens exit $?" >> "$C/exits.txt"
+python3 -I "$A/tools/check_errata.py" "$G" "$M" --self-test > "$C/check_errata.txt" 2>&1
+echo "check_errata exit $?" >> "$C/exits.txt"
+python3 -I "$A/tools/fence_audit.py" "$G" --models "$M" --twins "$A/data/iam-twins" > "$C/fence_audit.txt" 2>&1
+echo "fence_audit exit $?" >> "$C/exits.txt"
+python3 -I "$A/tools/verify_twin_snippets.py" "$G" "$A/data/iam-twins" > "$C/verify_twin.txt" 2>&1
+echo "verify_twin exit $?" >> "$C/exits.txt"
+python3 -I "$A/tools/sum_np_notes.py" "$G" > "$C/sum_np.txt" 2>&1
+echo "sum_np exit $?" >> "$C/exits.txt"
+python3 -I "$A/tools/check_json_leak.py" "$A/data/sar" "$A/data/sar_full.md" "$M" "$G" > "$C/json_leak.txt" 2>&1
+echo "json_leak exit $?" >> "$C/exits.txt"
+rcs=0
+for sk in $(ls "$G" | grep -v '\.'); do
+  python3 -I "$A/tools/check_operations.py" skill "$M" "$A/data/sar_full.md" "$G" "$sk" --np "$A/data/not_published.tsv"; r=$?
+  echo "rc $sk $r"; [ "$r" -eq 0 ] || rcs=1
+done > "$C/check_operations.txt" 2>&1
+echo "check_operations (all skills) exit $rcs" >> "$C/exits.txt"
+python3 -I "$A/tools/compare_op_actions.py" "$BASE" "$G" --examples 12 > "$C/compare_base.txt" 2>&1
+echo "compare base exit $?" >> "$C/exits.txt"
+python3 -I "$A/tools/compare_op_actions.py" "$PREV" "$G" --examples 12 > "$C/compare_prev.txt" 2>&1
+echo "compare prev exit $?" >> "$C/exits.txt"
+E="$C/empty"; mkdir -p "$E"
+(cd "$(dirname "$G")" && diff -ruN "$E" "$(basename "$G")" | python3 -I "$A/tools/secret_gate.py") > "$C/secret_gate_stdin.txt" 2>&1
+echo "secret_gate stdin exit $?" >> "$C/exits.txt"
+echo DONE >> "$C/exits.txt"
