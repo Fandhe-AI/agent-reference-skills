@@ -719,7 +719,7 @@ SYNOPSIS
 
 ### gcloud alpha bigtable app-profiles config export
 
-Adapted (not in the official docs): in this help text, the `export` examples name the target project with the `PROJECT_ID` placeholder, and those that name a single app profile add `--instance=INSTANCE_ID`; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `export` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -735,13 +735,11 @@ EXAMPLES
     To export the configuration for an app profile, run:
 
         $ gcloud alpha bigtable app-profiles config export my-app-profile \
-            --instance=INSTANCE_ID \
             --project=PROJECT_ID
 
     To export the configuration for an app profile to a file, run:
 
         $ gcloud alpha bigtable app-profiles config export my-app-profile \
-            --instance=INSTANCE_ID \
             --path=/path/to/dir/ \
             --project=PROJECT_ID
 
@@ -749,7 +747,6 @@ EXAMPLES
     run:
 
         $ gcloud alpha bigtable app-profiles config export my-app-profile \
-            --instance=INSTANCE_ID \
             --resource-format=terraform \
             --project=PROJECT_ID
 
@@ -882,10 +879,10 @@ SYNOPSIS
 ## Notes
 
 - The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
-- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `export` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`APP_PROFILE_ID`, `INSTANCE_ID`, `ROUTE_TO_ID`), also in their descriptions. The `config export` examples that name a single app profile add `--instance=INSTANCE_ID`, which the SYNOPSIS requires to resolve a short app profile ID.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `export` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`APP_PROFILE_ID`, `INSTANCE_ID`, `ROUTE_TO_ID`), also in their descriptions.
 - Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the Data Boost example has no routing flag, but the SYNOPSIS requires exactly one of `--route-any` and `--route-to` (gcloud 593.0.0: "Exactly one of ... must be specified"); a Data Boost app profile uses a single-cluster routing policy (https://docs.cloud.google.com/bigtable/docs/data-boost-overview), so the runnable form adds `--route-to=ROUTE_TO_ID`.
+- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the Data Boost example has no routing flag, but the SYNOPSIS requires exactly one of `--route-any` and `--route-to` (gcloud 593.0.0: "Exactly one of ... must be specified"); a Data Boost app profile uses a single-cluster routing policy (https://docs.cloud.google.com/bigtable/docs/data-boost-overview), so the runnable form adds `--route-to=my-cluster-id`.
 - The EXAMPLES of alpha / beta commands that have no GA version (under the beta command when it exists, otherwise under the alpha command) are verbatim from `gcloud alpha|beta <command> --help` of Google Cloud CLI 593.0.0 (retrieved 2026-12-01), except the examples marked Adapted (see the Corrected lines above).
 - Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14): the NAME and SYNOPSIS of every command and the full help text of GA commands; the EXAMPLES of alpha / beta commands that have no GA version come from their `--help` (see the EXAMPLES line). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
