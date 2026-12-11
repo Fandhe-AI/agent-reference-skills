@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud scc findings bulk-mute
 
-Adapted (not in the official docs): in this help text, the `bulk-mute` example names the project (`--project` or the fully qualified name) with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `bulk-mute` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -31,25 +31,28 @@ EXAMPLES
     that equals XSS_SCRIPTING, run:
 
         $ gcloud scc findings bulk-mute --organization=organizations/123 \
-            --filter="category=\"XSS_SCRIPTING\""
+            --filter="category=\"XSS_SCRIPTING\"" \
+            --project=PROJECT_ID
 
     To bulk mute findings given folder 123 based on a filter on category that
     equals XSS_SCRIPTING, run:
 
         $ gcloud scc findings bulk-mute --folder=folders/123 \
-            --filter="category=\"XSS_SCRIPTING\""
+            --filter="category=\"XSS_SCRIPTING\"" \
+            --project=PROJECT_ID
 
     To bulk mute findings given project 123 based on a filter on category that
     equals XSS_SCRIPTING, run:
 
-        $ gcloud scc findings bulk-mute --project=projects/PROJECT_ID \
+        $ gcloud scc findings bulk-mute --project=PROJECT_ID/123 \
             --filter="category=\"XSS_SCRIPTING\""
 
     To bulk mute findings given organization 123 based on a filter on category
     that equals XSS_SCRIPTING and location=eu run:
 
         $ gcloud scc findings bulk-mute --organization=organizations/123 \
-            --filter="category=\"XSS_SCRIPTING\"" --location=locations/eu
+            --filter="category=\"XSS_SCRIPTING\"" --location=locations/eu \
+            --project=PROJECT_ID
 
 REQUIRED FLAGS
      --filter=FILTER
@@ -114,7 +117,7 @@ NOTES
 
 ### gcloud scc findings create
 
-Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`ORGANIZATION_ID`, `SOURCE_ID`); example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`ORGANIZATION_ID`, `SOURCE_ID`), and adds `--source=SOURCE`, which the SYNOPSIS requires, also in its description; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -152,7 +155,8 @@ EXAMPLES
             --state=ACTIVE --category='XSS_SCRIPTING' \
             --event-time=2023-01-11T07:00:06.861Z \
             --resource-name='//cloudresourcemanager.googleapis.com/projects/9876' \
-            --project=PROJECT_ID
+            --project=PROJECT_ID \
+            --source=SOURCE
 
     Create an ACTIVE finding testFinding with category: XSS_SCRIPTING attached
     to project with project number`9876 under organization ORGANIZATION_ID, source SOURCE_ID
@@ -296,7 +300,8 @@ gcloud scc findings create organizations/123456/sources/5678/findings/testFindin
     --category='XSS_SCRIPTING' \
     --event-time=2023-01-11T07:00:06.861Z \
     --resource-name='//cloudresourcemanager.googleapis.com/projects/9876' \
-    --project=PROJECT_ID
+    --project=PROJECT_ID \
+    --source=SOURCE
 
 gcloud scc findings create testFinding \
     --organization=ORGANIZATION_ID \
@@ -1000,7 +1005,7 @@ gcloud scc findings list-marks testFinding \
 
 ### gcloud scc findings set-mute
 
-Adapted (not in the official docs): in this help text, the `set-mute` example names the project (`--project` or the fully qualified name) with the `PROJECT_ID` placeholder and the existing resources with placeholders (`FINDING_ID`, `SOURCE_ID`); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `set-mute` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`FINDING_ID`, `SOURCE_ID`); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -1021,24 +1026,27 @@ EXAMPLES
     organizations/123/sources/456/findings/789, run:
 
         $ gcloud scc findings set-mute FINDING_ID \
-            --organization=organizations/123 --source=SOURCE_ID --mute=MUTED
+            --organization=organizations/123 --source=SOURCE_ID --mute=MUTED \
+            --project=PROJECT_ID
 
     To update finding's mute state to UNMUTED, given finding
     organizations/123/sources/456/findings/789, run:
 
         $ gcloud scc findings set-mute FINDING_ID \
-            --organization=organizations/123 --source=SOURCE_ID --mute=UNMUTED
+            --organization=organizations/123 --source=SOURCE_ID --mute=UNMUTED \
+            --project=PROJECT_ID
 
     To update finding's mute state to MUTED, given finding
     folders/123/sources/456/findings/789, run:
 
         $ gcloud scc findings set-mute FINDING_ID --folder=folders/123 \
-            --source=SOURCE_ID --mute=MUTED
+            --source=SOURCE_ID --mute=MUTED \
+            --project=PROJECT_ID
 
     To update finding's mute state to MUTED, given finding
     projects/123/sources/456/findings/789, run:
 
-        $ gcloud scc findings set-mute FINDING_ID --project=projects/PROJECT_ID \
+        $ gcloud scc findings set-mute FINDING_ID --project=PROJECT_ID/123 \
             --source=SOURCE_ID --mute=MUTED
 
     To update finding's mute state to MUTED, given finding
@@ -1046,7 +1054,8 @@ EXAMPLES
 
         $ gcloud scc findings set-mute FINDING_ID \
             --organization=organizations/123 --source=SOURCE_ID --mute=MUTED \
-            --location=locations/eu
+            --location=locations/eu \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      FINDING
@@ -1115,7 +1124,7 @@ NOTES
 
 ### gcloud scc findings update
 
-Adapted (not in the official docs): in this help text, the `update` example names the project (`--project` or the fully qualified name) with the `PROJECT_ID` placeholder and the existing resources with placeholders (`ORGANIZATION_ID`, `SOURCE_ID`); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`ORGANIZATION_ID`, `SOURCE_ID`); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -1136,7 +1145,8 @@ EXAMPLES
     Update testFinding's state from ACTIVE to INACTIVE:
 
         $ gcloud scc findings update `testFinding` --organization=ORGANIZATION_ID \
-            --source=5678 --state=INACTIVE
+            --source=5678 --state=INACTIVE \
+            --project=PROJECT_ID
 
     Update testFinding's state from ACTIVE to INACTIVE using project name for
     example-project:
@@ -1148,25 +1158,29 @@ EXAMPLES
     Update testFinding's state from ACTIVE to INACTIVE using folder name 456:
 
         $ gcloud scc findings update \
-            folders/456/sources/5678/findings/testFinding --state=INACTIVE
+            folders/456/sources/5678/findings/testFinding --state=INACTIVE \
+            --project=PROJECT_ID
 
     Override all source properties on testFinding:
 
         $ gcloud scc findings update `testFinding` --organization=ORGANIZATION_ID \
             --source=5678 \
-            --source-properties="propKey1=propVal1,propKey2=propVal2"
+            --source-properties="propKey1=propVal1,propKey2=propVal2" \
+            --project=PROJECT_ID
 
     Selectively update a specific source property on testFinding:
 
         $ gcloud scc findings update `testFinding` --organization=ORGANIZATION_ID \
             --source=5678 \
             --source-properties="propKey1=propVal1,propKey2=propVal2" \
-            --update-mask="source_properties.propKey1"
+            --update-mask="source_properties.propKey1" \
+            --project=PROJECT_ID
 
     Update finding testFinding with location=eu, state from ACTIVE to INACTIVE:
 
         $ gcloud scc findings update `testFinding` --organization=ORGANIZATION_ID \
-            --source=5678 --state=INACTIVE --location=eu
+            --source=5678 --state=INACTIVE --location=eu \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      FINDING
@@ -1272,29 +1286,33 @@ Adapted (not in the official docs): runnable form of the example(s) above: the c
 gcloud scc findings update testFinding \
     --organization=ORGANIZATION_ID \
     --source=5678 \
-    --state=INACTIVE
-
-gcloud scc findings update testFinding \
-    --organization=ORGANIZATION_ID \
-    --source=5678 \
-    --source-properties="propKey1=propVal1,propKey2=propVal2"
+    --state=INACTIVE \
+    --project=PROJECT_ID
 
 gcloud scc findings update testFinding \
     --organization=ORGANIZATION_ID \
     --source=5678 \
     --source-properties="propKey1=propVal1,propKey2=propVal2" \
-    --update-mask="source_properties.propKey1"
+    --project=PROJECT_ID
+
+gcloud scc findings update testFinding \
+    --organization=ORGANIZATION_ID \
+    --source=5678 \
+    --source-properties="propKey1=propVal1,propKey2=propVal2" \
+    --update-mask="source_properties.propKey1" \
+    --project=PROJECT_ID
 
 gcloud scc findings update testFinding \
     --organization=ORGANIZATION_ID \
     --source=5678 \
     --state=INACTIVE \
-    --location=eu
+    --location=eu \
+    --project=PROJECT_ID
 ```
 
 ### gcloud scc findings update-marks
 
-Adapted (not in the official docs): in this help text, the `update-marks` example names the project (`--project` or the fully qualified name) with the `PROJECT_ID` placeholder and the existing resources with placeholders (`ORGANIZATION_ID`, `SOURCE_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `update-marks` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`ORGANIZATION_ID`, `SOURCE_ID`), also in its description; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -1318,7 +1336,8 @@ EXAMPLES
 
         $ gcloud scc findings update-marks `testFinding` \
             --organization=ORGANIZATION_ID --source=5678 --security-marks="key1=v1" \
-            --update-mask="marks.markKey1"
+            --update-mask="marks.markKey1" \
+            --project=PROJECT_ID
 
     Update all security marks on testFinding, under project PROJECT_ID and
     source SOURCE_ID:
@@ -1331,19 +1350,22 @@ EXAMPLES
 
         $ gcloud scc findings update-marks \
             folders/456/sources/5678/findings/testFinding \
-            --security-marks="key1=v1,key2=v2"
+            --security-marks="key1=v1,key2=v2" \
+            --project=PROJECT_ID
 
     Update all security marks on testFinding, under organization ORGANIZATION_ID and
     source 5678:
 
         $ gcloud scc findings update-marks `testFinding` \
             --organization=ORGANIZATION_ID --source=5678 \
-            --security-marks="key1=v1,key2=v2"
+            --security-marks="key1=v1,key2=v2" \
+            --project=PROJECT_ID
 
     Delete all security marks on testFinding:
 
         $ gcloud scc findings update-marks `testFinding` \
-            --organization=ORGANIZATION_ID --source=5678 --security-marks=""
+            --organization=ORGANIZATION_ID --source=5678 --security-marks="" \
+            --project=PROJECT_ID
 
     Update all security marks on testFinding, under project PROJECT_ID,
     source SOURCE_ID and location=eu:
@@ -1434,17 +1456,20 @@ gcloud scc findings update-marks testFinding \
     --organization=ORGANIZATION_ID \
     --source=5678 \
     --security-marks="key1=v1" \
-    --update-mask=marks.key1
+    --update-mask=marks.key1 \
+    --project=PROJECT_ID
 
 gcloud scc findings update-marks testFinding \
     --organization=ORGANIZATION_ID \
     --source=5678 \
-    --security-marks="key1=v1,key2=v2"
+    --security-marks="key1=v1,key2=v2" \
+    --project=PROJECT_ID
 
 gcloud scc findings update-marks testFinding \
     --organization=ORGANIZATION_ID \
     --source=5678 \
-    --security-marks=""
+    --security-marks="" \
+    --project=PROJECT_ID
 ```
 
 ### gcloud beta scc findings create
@@ -1738,7 +1763,7 @@ SYNOPSIS
 ## Notes
 
 - The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
-- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `bulk-mute` / `create` / `export-to-bigquery` / `group` / `set-mute` / `update` / `update-marks` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. The `--project` of `bulk-mute` / `set-mute` / `update` / `update-marks` is one alternative of the parent group with `--organization` and `--folder` (exactly one is allowed), so only their examples that name a project use it (`--project=projects/PROJECT_ID`); the examples that name an organization or folder do not add it. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) are written as placeholders (`FINDING_ID`, `ORGANIZATION_ID`, `SOURCE_ID`), also in their descriptions.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `bulk-mute` / `create` / `export-to-bigquery` / `group` / `set-mute` / `update` / `update-marks` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) are written as placeholders (`FINDING_ID`, `ORGANIZATION_ID`, `SOURCE_ID`), also in their descriptions. Examples that omit the `--source` of the resource that the SYNOPSIS requires (gcloud 593.0.0 otherwise fails with "Error parsing [...]") add `--source=SOURCE`.
 - Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
 - Deprecated (quoted from the 593.0.0 help; the migration target is the one the help names): `gcloud scc findings group --compare-duration`: "The --compare-duration option is deprecated. For more information, see the deprecation notice (https://cloud.google.com/security-command-center/docs/release-notes#April_15_2024) on the SCC release notes page."; `gcloud scc findings group --read-time`: "The --read-time option is deprecated. For more information, see the deprecation notice (https://cloud.google.com/security-command-center/docs/release-notes#April_15_2024) on the SCC release notes page."; `gcloud scc findings list --compare-duration`: "The --compare-duration option is deprecated. For more information, see the deprecation notice (https://cloud.google.com/security-command-center/docs/release-notes#April_15_2024) on the SCC release notes page."; `gcloud scc findings list --read-time`: "The --read-time option is deprecated. For more information, see the deprecation notice (https://cloud.google.com/security-command-center/docs/release-notes#April_15_2024) on the SCC release notes page."; `gcloud scc findings list-marks --read-time`: "The --read-time option is deprecated. For more information, see the deprecation notice (https://cloud.google.com/security-command-center/docs/release-notes#April_15_2024) on the SCC release notes page.".
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
