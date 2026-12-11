@@ -35,7 +35,7 @@ To let your users sign in with their Amazon account, you register a Login with A
 
 1. For **Authorized scopes**, enter `profile`. This returns the user's name, email, and user ID. (Add `postal_code` only if you need the ZIP or postal code.)
 
-1. Map `email` to `email`, `name` to `name`, and `user_id` to your username attribute.
+1. Map `email` to `email` and `name` to `name`.
 
 1. Choose **Add identity provider**, and enable Login with Amazon on your app client.
 
@@ -68,6 +68,7 @@ https://{{<your-user-pool-domain>}}/oauth2/idpresponse
 - Source: https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-social-idp-lwa.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-social-idp-lwa.md; retrieved 2026-12-11; guide Document history latest entry 2026-11-10)
 - Snippet taken from https://docs.aws.amazon.com/cognito/latest/developerguide/tutorial-create-user-pool-social-idp.html (retrieved 2026-12-11): the source page has no code, so the return URL that you register with Login with Amazon for your user pool domain (the `/oauth2/idpresponse` endpoint), which this page describes, is borrowed.
 - The source marks user input placeholders with `{{...}}`; they are kept verbatim.
+- Corrected from the official docs: the source says "Map `email` to `email`, `name` to `name`, and `user_id` to your username attribute."; https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-specifying-attribute-mapping.html (retrieved 2026-12-11) shows "Amazon Cognito derives the `username` attribute in a federated user's profile from specific claims that your federated IdP passes" and lists `user_id` as the `username` source attribute for Login with Amazon, and states "When you want your federated users to have an attribute that exactly matches an attribute in your external user directory, map that attribute to a Amazon Cognito sign-in attribute like `preferred_username`." The mapping of `user_id` to the username attribute is removed.
 - Mechanical change: heading levels are shifted under the template sections; callouts are written as GitHub alerts; list markers `+` are written as `-`; the wording is unchanged.
 - Distinction: this page describes Amazon Cognito user pools as an AWS service. For a TypeScript authentication library see the `better-auth` skill, for Supabase Auth the `supabase` skill, and for Google Cloud Identity Platform the `gcp-security` skill.
 

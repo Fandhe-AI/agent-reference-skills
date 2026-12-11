@@ -37,7 +37,7 @@ Sign in with Apple requires four artifacts: an App ID, a Services ID (your Amazo
 
 1. For **Authorized scopes**, enter `email name`. Use only `email` if you don't need the user's name.
 
-1. Map `email` to `email` and `sub` to your user name attribute. Apple returns the user's name only on the first sign-in, so capture it then if you map it.
+1. Map `email` to `email`. Apple returns the user's name only on the first sign-in, so capture it then if you map it.
 
 1. Choose **Add identity provider**, and enable Apple on your app client.
 
@@ -70,6 +70,7 @@ https://{{<your-user-pool-domain>}}/oauth2/idpresponse
 - Source: https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-social-idp-apple.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-social-idp-apple.md; retrieved 2026-12-11; guide Document history latest entry 2026-11-10)
 - Snippet taken from https://docs.aws.amazon.com/cognito/latest/developerguide/tutorial-create-user-pool-social-idp.html (retrieved 2026-12-11): the source page has no code, so the Return URL that you register with Apple for your user pool domain (the `/oauth2/idpresponse` endpoint), which this page describes, is borrowed.
 - The source marks user input placeholders with `{{...}}`; they are kept verbatim.
+- Corrected from the official docs: the source says "Map `email` to `email` and `sub` to your user name attribute."; https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-specifying-attribute-mapping.html (retrieved 2026-12-11) shows "Amazon Cognito derives the `username` attribute in a federated user's profile from specific claims that your federated IdP passes" and lists `sub` as the `username` source attribute for Sign in with Apple, and states "When you want your federated users to have an attribute that exactly matches an attribute in your external user directory, map that attribute to a Amazon Cognito sign-in attribute like `preferred_username`." The mapping of `sub` to the user name attribute is removed.
 - Mechanical change: heading levels are shifted under the template sections; callouts are written as GitHub alerts; list markers `+` are written as `-`; the wording is unchanged.
 - Distinction: this page describes Amazon Cognito user pools as an AWS service. For a TypeScript authentication library see the `better-auth` skill, for Supabase Auth the `supabase` skill, and for Google Cloud Identity Platform the `gcp-security` skill.
 
