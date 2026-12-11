@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud iam workload-identity-pools providers create-oidc
 
-Adapted (not in the official docs): in this help text, the default mapping for AWS providers in the `--attribute-mapping` description writes the value of `"attribute.aws_role"` as one string (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `create-oidc` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`PROVIDER_ID`, `WORKLOAD_IDENTITY_POOL_ID`), also in its description; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the default mapping for AWS providers in the `--attribute-mapping` description writes the value of `"attribute.aws_role"` as one string (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -34,26 +34,21 @@ DESCRIPTION
 
 EXAMPLES
     The following command creates a disabled OIDC workload identity pool
-    provider in the default project with the ID my-workload-identity-pool.
+    provider in the default project with the ID WORKLOAD_IDENTITY_POOL_ID.
     Explicit values for all required and optional parameters are provided.
 
         $ gcloud iam workload-identity-pools providers create-oidc \
-            my-workload-identity-pool-provider --location="global" \
+            PROVIDER_ID --location="global" \
             --workload-identity-pool="my-workload-identity-pool" \
             --display-name="My workload pool provider" \
             --description="My workload pool provider description" \
             --disabled --attribute-mapping="google.subject=assertion.sub" \
             --attribute-condition="true" \
             --issuer-uri="https://test-idp.com" \
-            --discovery-uri=https://test-idp.com/.well-known/\
-        custom-openid-configuration \
-            --allowed-audiences="https://test-audience-1.com",\
-        "https://test-audience-2.com" --jwk-json-path="path/to/jwk.json" \
-            --actor-providers=projects/123/locations/global/\
-        workloadIdentityPools/my-workload-identity-pool/providers/\
-        actor-provider-1,projects/123/locations/global/\
-        workloadIdentityPools/my-workload-identity-pool/providers/\
-        actor-provider-2
+            --discovery-uri=https://test-idp.com/.well-known/custom-openid-configuration \
+            --allowed-audiences="https://test-audience-1.com","https://test-audience-2.com" --jwk-json-path="path/to/jwk.json" \
+            --actor-providers=projects/PROJECT_ID/locations/global/workloadIdentityPools/WORKLOAD_IDENTITY_POOL_ID/providers/actor-provider-1,projects/123/locations/global/workloadIdentityPools/WORKLOAD_IDENTITY_POOL_ID/providers/actor-provider-2 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Workload identity pool provider resource - The workload identity pool
@@ -299,24 +294,6 @@ NOTES
         $ gcloud beta iam workload-identity-pools providers create-oidc
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined and the corrections listed in Notes are applied.
-
-```bash
-gcloud iam workload-identity-pools providers create-oidc my-provider \
-    --location="global" \
-    --workload-identity-pool="my-workload-identity-pool" \
-    --display-name="My workload pool provider" \
-    --description="My workload pool provider description" \
-    --disabled \
-    --attribute-mapping="google.subject=assertion.sub" \
-    --attribute-condition="true" \
-    --issuer-uri="https://test-idp.com" \
-    --discovery-uri=https://test-idp.com/.well-known/custom-openid-configuration \
-    --allowed-audiences="https://test-audience-1.com","https://test-audience-2.com" \
-    --jwk-json-path="path/to/jwk.json" \
-    --actor-providers=projects/123/locations/global/workloadIdentityPools/my-workload-identity-pool/providers/actor-provider-1,projects/123/locations/global/workloadIdentityPools/my-workload-identity-pool/providers/actor-provider-2
-```
-
 ### gcloud beta iam workload-identity-pools providers create-oidc
 
 ```text
@@ -353,13 +330,33 @@ SYNOPSIS
         [--jwk-json-path=PATH_TO_FILE] [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud iam workload-identity-pools providers create-oidc` | `PROVIDER` | POSITIONAL ARGUMENTS | ID of the workload identity pool provider or fully qualified identifier for the workload identity pool provider. |
+| `gcloud iam workload-identity-pools providers create-oidc` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location name. |
+| `gcloud iam workload-identity-pools providers create-oidc` | `--workload-identity-pool=WORKLOAD_IDENTITY_POOL` | POSITIONAL ARGUMENTS | The ID to use for the pool, which becomes the final component of the resource name. |
+| `gcloud iam workload-identity-pools providers create-oidc` | `--attribute-mapping=[KEY=VALUE,...]` | REQUIRED FLAGS | Maps attributes from authentication credentials issued by an external identity provider to Google Cloud attributes, such as subject and segment. |
+| `gcloud iam workload-identity-pools providers create-oidc` | `--issuer-uri=ISSUER_URI` | REQUIRED FLAGS | The OIDC issuer URL. |
+| `gcloud iam workload-identity-pools providers create-oidc` | `--actor-providers=[ACTOR_PROVIDERS,...]` | OPTIONAL FLAGS | List of the resource names of workload identity pool providers in the same pool that are authorized to issue actor tokens for this provider. |
+| `gcloud iam workload-identity-pools providers create-oidc` | `--allowed-audiences=[ALLOWED_AUDIENCES,...]` | OPTIONAL FLAGS | Acceptable values for the aud field (audience) in the OIDC token. |
+| `gcloud iam workload-identity-pools providers create-oidc` | `--attribute-condition=ATTRIBUTE_CONDITION` | OPTIONAL FLAGS | A Common Expression Language (https://opensource.google/projects/cel) expression, in plain text, to restrict what otherwise valid authentication credentials issued by the provider should not be accepted. |
+| `gcloud iam workload-identity-pools providers create-oidc` | `--description=DESCRIPTION` | OPTIONAL FLAGS | A description for the provider. |
+| `gcloud iam workload-identity-pools providers create-oidc` | `--disabled` | OPTIONAL FLAGS | Whether the provider is disabled. |
+| `gcloud iam workload-identity-pools providers create-oidc` | `--discovery-uri=DISCOVERY_URI` | OPTIONAL FLAGS | URL to fetch the OIDC discovery document from, overriding the default URL derived from --issuer-uri. |
+| `gcloud iam workload-identity-pools providers create-oidc` | `--display-name=DISPLAY_NAME` | OPTIONAL FLAGS | A display name for the provider. |
+| `gcloud iam workload-identity-pools providers create-oidc` | `--jwk-json-path=PATH_TO_FILE` | OPTIONAL FLAGS | Optional file containing jwk public keys. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create-oidc` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`PROVIDER_ID`, `WORKLOAD_IDENTITY_POOL_ID`), also in their descriptions.
 - Corrected from the official docs: the default attribute mapping for AWS providers in the `--attribute-mapping` description (a JSON block in the flag definition, `command_lib/iam/flags.yaml` of Google Cloud CLI 593.0.0) writes the value of `"attribute.aws_role"` as five adjacent string literals on separate lines (`"assertion.arn.contains('assumed-role')"`, `" ? assertion.arn.extract('{account_arn}assumed-role/')"`, `"   + 'assumed-role/'"`, `"   + assertion.arn.extract('assumed-role/{role_name}/')"` and `" : assertion.arn"`), which neither `json.loads` nor `googlecloudsdk.core.yaml.load` of Google Cloud CLI 593.0.0 can parse ("Expecting ',' delimiter"; "while parsing a flow mapping"). This page writes them as one string, their concatenation with the spaces inside the literals (Adapted); the comma before `}` is left as in the help, which `googlecloudsdk.core.yaml.load` reads. The block shows the mapping that applies when no attribute mapping is defined; it is not a file that this command reads, and `--attribute-mapping` itself takes `KEY=VALUE` pairs (`[KEY=VALUE,...]`).
-- Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Corrected from the official docs (runnable form only; the help text above is verbatim): the provider ID `my-workload-identity-pool-provider` (34 characters) exceeds the 4-32 character limit of a provider ID, so the runnable form uses `my-provider`.
-- Text taken verbatim (except the flag description marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
+- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the provider ID `my-workload-identity-pool-provider` (34 characters) exceeds the 4-32 character limit of a provider ID, so the runnable form uses `my-provider`.
+- Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/iam/workload-identity-pools/providers/create-oidc (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
