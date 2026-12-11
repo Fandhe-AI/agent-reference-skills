@@ -187,14 +187,13 @@ Generated from the Discovery schema (not in the official docs); values show each
 
 ### Example `Binding` value
 
-Adapted (not in the official docs): `role` is `roles/servicedirectory.viewer`, a predefined role of this service listed under `references/iam/`, and `members` has one placeholder principal (`user:jose@example.com`, the address used in the IAM examples of the Discovery descriptions), because the `Policy.bindings` description requires at least one principal per binding. Check which roles can be granted on the resource of the method before you use the value. The value matches the table; it is not a request to send as is.
+Generated from the field types (not in the official docs): a JSON value that matches the table, with empty strings, `0` (`1` where the description allows only positive values), `false`, empty arrays and objects (a nested object is left empty, so its required fields are not shown), and for an enum its first value. int64 values are JSON strings, as in the Discovery `format`. It shows the JSON shape only; it is not a request to send as is (fill in the values the method needs, and omit output-only fields in requests).
 
 ```json
 {
-  "role": "roles/servicedirectory.viewer",
-  "members": [
-    "user:jose@example.com"
-  ]
+  "condition": {},
+  "members": [],
+  "role": ""
 }
 ```
 
