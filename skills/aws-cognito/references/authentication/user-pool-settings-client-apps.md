@@ -209,7 +209,7 @@ A sign-out URL indicates where your user is to be redirected after signing out.
 Your user pool might have many customers, each with their own app client and IdPs. You can configure your app client to have read and write access to only those user attributes that are relevant to the app. In cases like machine-to-machine (M2M) authorization, you can grant access to none of your user attributes.  
 
 **Considerations for attribute read and write permissions configuration**
-- When you create an app client and don't customize attribute read and write permissions, Amazon Cognito grants read and write permissions to all user pool attributes.
+- When you create an app client and don't customize attribute read and write permissions, your app can read the values of `email_verified`, `phone_number_verified`, and the standard attributes of your user pool, and can write the values of the standard attributes of your user pool.
 - You can grant write access to immutable [custom attributes](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-attributes.html#user-pool-settings-custom-attributes.title). Your app client can write values to immutable attributes when you create or sign up a user. After this, you can't write values to any immutable custom attributes for the user.
 - App clients must have write access to required attributes in your user pool. The Amazon Cognito console automatically sets required attributes as writeable.
 - You can't permit an app client to have write access to `email_verified` or `phone_number_verified`. A user pool administrator can modify these values. A user can only change the value of these attributes through [attribute verification](https://docs.aws.amazon.com/cognito/latest/developerguide/signing-up-users-in-your-app.html#allowing-users-to-sign-up-and-confirm-themselves.title).
@@ -340,6 +340,7 @@ AWS API: [DeleteUserPoolClient](https://docs.aws.amazon.com/cognito-user-identit
 - Callout labels in "App client types" were restored from the rendered page (the Markdown twin dropped them).
 - Callout labels in "App client terms" were restored from the rendered page (the Markdown twin dropped them).
 - Distinction: this page describes Amazon Cognito user pools as an AWS service. For a TypeScript authentication library see the `better-auth` skill, for Supabase Auth the `supabase` skill, and for Google Cloud Identity Platform the `gcp-security` skill.
+- Corrected from the official docs: the source says "Amazon Cognito grants read and write permissions to all user pool attributes."; https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_CreateUserPoolClient.html (retrieved 2026-12-11) shows for `ReadAttributes` that "When you don't specify the `ReadAttributes` for your app client, your app can read the values of `email_verified`, `phone_number_verified`, and the standard attributes of your user pool", and for `WriteAttributes` that "When you don't specify the `WriteAttributes` for your app client, your app can write the values of the Standard attributes of your user pool".
 
 ## Related
 
