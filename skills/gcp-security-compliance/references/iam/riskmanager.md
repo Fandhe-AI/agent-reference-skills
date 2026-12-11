@@ -48,7 +48,7 @@ Generated example (not in the official docs) describing the first role on this p
 gcloud iam roles describe roles/riskmanager.admin
 ```
 
-This page gives no grant command: choose the least-privileged role that covers the task, and grant it on the organization (Risk Manager (Cyber Insurance Hub) roles are granted on the enrolled organization, as in `ai-protection-ciem-dspm-risk-manager/risk-manager-overview.md`) with `gcloud organizations add-iam-policy-binding`. To check whether a role can be granted on a specific resource narrower than the organization, list the roles grantable on that resource with `gcloud iam list-grantable-roles RESOURCE`, where `RESOURCE` is the full resource name or URI (the command is covered by the gcp-foundation skill).
+This page gives no grant command: choose the least-privileged role that covers the task, and grant it on the organization (Risk Manager (Cyber Insurance Hub) roles are granted on the enrolled organization, as in `ai-protection-ciem-dspm-risk-manager/risk-manager-overview.md`) with `gcloud organizations add-iam-policy-binding`. To check whether a role can be granted on a specific resource narrower than the project, list the roles grantable on that resource with `gcloud iam list-grantable-roles RESOURCE`, where `RESOURCE` is the full resource name or URI (the command is covered by the gcp-foundation skill).
 
 ## Options / Props
 

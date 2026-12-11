@@ -6,7 +6,7 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions/ciem
 
 ## Signature / Usage
 
-Predefined roles of `ciem` (role ID, description, included permissions).
+Predefined roles of `ciem` (role ID, description, included permissions) and, for each permission of this service, the roles that contain it.
 
 ### Roles
 
