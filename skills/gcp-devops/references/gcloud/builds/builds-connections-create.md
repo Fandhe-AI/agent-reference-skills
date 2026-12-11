@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud builds connections create bitbucket-cloud
 
+Adapted (not in the official docs): in this help text, the `bitbucket-cloud` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CONNECTION_ID`); example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud builds connections create bitbucket-cloud - create a Cloud Build
@@ -37,14 +39,11 @@ EXAMPLES
     parameters:
 
         $ gcloud builds connections create bitbucket-cloud \
-            my-bitbucket-conn --project=myproj --region=us-central1 \
+            CONNECTION_ID --project=PROJECT_ID --region=us-central1 \
             --workspace=my-workspace \
-            --read-authorizer-token-secret-version=projects/myproj/secrets/\
-        read-pat/versions/1 \
-            --authorizer-token-secret-version=projects/myproj/secrets/\
-        admin-pat/versions/1 \
-            --webhook-secret-secret-version=projects/myproj/secrets/\
-        whsecret/versions/1
+            --read-authorizer-token-secret-version=projects/PROJECT_ID/secrets/read-pat/versions/1 \
+            --authorizer-token-secret-version=projects/PROJECT_ID/secrets/admin-pat/versions/1 \
+            --webhook-secret-secret-version=projects/PROJECT_ID/secrets/whsecret/versions/1
 
 POSITIONAL ARGUMENTS
      Connection resource - Connection to create. The arguments in this group
@@ -120,19 +119,9 @@ NOTES
         $ gcloud beta builds connections create bitbucket-cloud
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
-
-```bash
-gcloud builds connections create bitbucket-cloud my-bitbucket-conn \
-    --project=myproj \
-    --region=us-central1 \
-    --workspace=my-workspace \
-    --read-authorizer-token-secret-version=projects/myproj/secrets/read-pat/versions/1 \
-    --authorizer-token-secret-version=projects/myproj/secrets/admin-pat/versions/1 \
-    --webhook-secret-secret-version=projects/myproj/secrets/whsecret/versions/1
-```
-
 ### gcloud builds connections create bitbucket-data-center
+
+Adapted (not in the official docs): in this help text, the `bitbucket-data-center` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CONNECTION_ID`); example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -164,31 +153,24 @@ EXAMPLES
     parameters:
 
         $ gcloud builds connections create bitbucket-data-center \
-            my-bitbucket-conn --project=myproj --region=us-central1 \
+            CONNECTION_ID --project=PROJECT_ID --region=us-central1 \
             --host-uri=https://bitbucket-server.net \
-            --read-authorizer-token-secret-version=projects/myproj/secrets/\
-        read-pat/versions/1 \
-            --authorizer-token-secret-version=projects/myproj/secrets/\
-        admin-pat/versions/1 \
-            --webhook-secret-secret-version=projects/myproj/secrets/\
-        whsecret/versions/1
+            --read-authorizer-token-secret-version=projects/PROJECT_ID/secrets/read-pat/versions/1 \
+            --authorizer-token-secret-version=projects/PROJECT_ID/secrets/admin-pat/versions/1 \
+            --webhook-secret-secret-version=projects/PROJECT_ID/secrets/whsecret/versions/1
 
     To create a Bitbucket Data Center connection for a private Bitbucket Data
     Center server. Provide the service-directory-service and ssl-ca-file as
     well:
 
         $ gcloud builds connections create bitbucket-data-center \
-            my-private-bitbucket-conn \
+            CONNECTION_ID \
             --host-uri=https://my.private-bitbucket-server.net \
-            --project=myproj --region=us-central1 \
-            --service-directory-service=projects/myproj/namespaces/x/\
-        services/mysds --ssl-ca-file=mycertificate.crt \
-            --authorizer-token-secret-version=projects/myproj/secrets/\
-        admin-pat/versions/1 \
-            --read-authorizer-token-secret-version=projects/myproj/secrets/\
-        read-pat/versions/1 \
-            --webhook-secret-secret-version=projects/myproj/secrets/\
-        whsecret/versions/1
+            --project=PROJECT_ID --region=us-central1 \
+            --service-directory-service=projects/PROJECT_ID/namespaces/x/services/mysds --ssl-ca-file=mycertificate.crt \
+            --authorizer-token-secret-version=projects/PROJECT_ID/secrets/admin-pat/versions/1 \
+            --read-authorizer-token-secret-version=projects/PROJECT_ID/secrets/read-pat/versions/1 \
+            --webhook-secret-secret-version=projects/PROJECT_ID/secrets/whsecret/versions/1
 
 POSITIONAL ARGUMENTS
      Connection resource - Connection to create. The arguments in this group
@@ -278,26 +260,28 @@ NOTES
 Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined and the corrections listed in Notes are applied.
 
 ```bash
-gcloud builds connections create bitbucket-data-center my-bitbucket-conn \
-    --project=myproj \
+gcloud builds connections create bitbucket-data-center CONNECTION_ID \
+    --project=PROJECT_ID \
     --region=us-central1 \
     --host-uri=https://bitbucket-server.net \
-    --read-authorizer-token-secret-version=projects/myproj/secrets/read-pat/versions/1 \
-    --authorizer-token-secret-version=projects/myproj/secrets/admin-pat/versions/1 \
-    --webhook-secret-secret-version=projects/myproj/secrets/whsecret/versions/1
+    --read-authorizer-token-secret-version=projects/PROJECT_ID/secrets/read-pat/versions/1 \
+    --authorizer-token-secret-version=projects/PROJECT_ID/secrets/admin-pat/versions/1 \
+    --webhook-secret-secret-version=projects/PROJECT_ID/secrets/whsecret/versions/1
 
-gcloud builds connections create bitbucket-data-center my-private-bitbucket-conn \
+gcloud builds connections create bitbucket-data-center CONNECTION_ID \
     --host-uri=https://my.private-bitbucket-server.net \
-    --project=myproj \
+    --project=PROJECT_ID \
     --region=us-central1 \
-    --service-directory-service=projects/myproj/locations/us-central1/namespaces/x/services/mysds \
+    --service-directory-service=projects/PROJECT_ID/locations/us-central1/namespaces/x/services/mysds \
     --ssl-ca-file=mycertificate.crt \
-    --authorizer-token-secret-version=projects/myproj/secrets/admin-pat/versions/1 \
-    --read-authorizer-token-secret-version=projects/myproj/secrets/read-pat/versions/1 \
-    --webhook-secret-secret-version=projects/myproj/secrets/whsecret/versions/1
+    --authorizer-token-secret-version=projects/PROJECT_ID/secrets/admin-pat/versions/1 \
+    --read-authorizer-token-secret-version=projects/PROJECT_ID/secrets/read-pat/versions/1 \
+    --webhook-secret-secret-version=projects/PROJECT_ID/secrets/whsecret/versions/1
 ```
 
 ### gcloud builds connections create github
+
+Adapted (not in the official docs): in this help text, the `github` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`APP_INSTALLATION_ID`); example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -322,7 +306,7 @@ EXAMPLES
     To create a connection by following the installation process, provide only
     the connection name:
 
-        $ gcloud builds connections create github myconn --project=myproj \
+        $ gcloud builds connections create github myconn --project=PROJECT_ID \
             --region=us-central1
 
     The command will print a URL to be opened in a web browser in order to
@@ -330,7 +314,8 @@ EXAMPLES
     account that you use). After doing this authorization, you can get the
     connection's installation state with the describe command:
 
-        $ gcloud alpha builds connections describe myconn
+        $ gcloud alpha builds connections describe myconn \
+            --project=PROJECT_ID
 
     The output will include a second link to install the Cloud Build GitHub
     App. After doing this, the connection will be in installation state
@@ -343,10 +328,9 @@ EXAMPLES
     installation), provide both the authorizer secret token and the app
     installation id:
 
-        $ gcloud builds connections create github myconn --project=myproj \
+        $ gcloud builds connections create github myconn --project=PROJECT_ID \
             --region=us-central1 \
-            --authorizer-token-secret-version=projects/myproj/secrets/\
-        mytoken/versions/1 --app-installation-id=1234
+            --authorizer-token-secret-version=projects/PROJECT_ID/secrets/mytoken/versions/1 --app-installation-id=APP_INSTALLATION_ID
 
     Above command creates the connection in installation state COMPLETE, ready
     for adding repositories.
@@ -420,17 +404,9 @@ NOTES
         $ gcloud beta builds connections create github
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
-
-```bash
-gcloud builds connections create github myconn \
-    --project=myproj \
-    --region=us-central1 \
-    --authorizer-token-secret-version=projects/myproj/secrets/mytoken/versions/1 \
-    --app-installation-id=1234
-```
-
 ### gcloud builds connections create github-enterprise
+
+Adapted (not in the official docs): in this help text, the `github-enterprise` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`APP_ID`, `APP_INSTALLATION_ID`, `CONNECTION_ID`); example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -463,18 +439,18 @@ EXAMPLES
     the connection name and the host URI. If the server can only be accessed
     within a VPC, provide also the Service Directory service resource:
 
-        $ gcloud builds connections create github-enterprise my-ghe-conn \
-            --project=myproj --region=us-central1 \
+        $ gcloud builds connections create github-enterprise CONNECTION_ID \
+            --project=PROJECT_ID --region=us-central1 \
             --host-uri=https://my.ghe-server.net \
-            --service-directory-service=projects/myproj/namespaces/x/\
-        services/mysds
+            --service-directory-service=projects/PROJECT_ID/namespaces/x/services/mysds
 
     The command will print a URL to be opened in a web browser in order create
     and install a GitHub App in that server. After following the URL, you can
     get the connection's installation state with The describe command:
 
         $ gcloud alpha builds connections describe my-ghe-conn \
-            --region=us-central1
+            --region=us-central1 \
+            --project=PROJECT_ID
 
     If the connection's installation state is not COMPLETE yet, it will provide
     a link to continue the installation process. Once the connection is in
@@ -486,15 +462,12 @@ EXAMPLES
     To create a complete connection (e.g. based on an existing installation),
     provide all the parameters:
 
-        $ gcloud builds connections create github-enterprise my-ghe-conn \
-            --project=myproj --region=us-central1 --app-id=111 \
+        $ gcloud builds connections create github-enterprise CONNECTION_ID \
+            --project=PROJECT_ID --region=us-central1 --app-id=APP_ID \
             --app-slug=gcb-app \
-            --service-directory-service=projects/myproj/namespaces/x/\
-        services/mysds \
-            --private-key-secret-version=projects/myproj/secrets/pk/\
-        versions/1 \
-            --webhook-secret-secret-version=projects/myproj/secrets/\
-        whsecret/versions/1 --app-slug=myapp --app-installation-id=1234
+            --service-directory-service=projects/PROJECT_ID/namespaces/x/services/mysds \
+            --private-key-secret-version=projects/PROJECT_ID/secrets/pk/versions/1 \
+            --webhook-secret-secret-version=projects/PROJECT_ID/secrets/whsecret/versions/1 --app-slug=myapp --app-installation-id=APP_INSTALLATION_ID
 
     Above command creates the connection in installation state COMPLETE, ready
     for adding repositories.
@@ -610,25 +583,27 @@ NOTES
 Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined and the corrections listed in Notes are applied.
 
 ```bash
-gcloud builds connections create github-enterprise my-ghe-conn \
-    --project=myproj \
+gcloud builds connections create github-enterprise CONNECTION_ID \
+    --project=PROJECT_ID \
     --region=us-central1 \
     --host-uri=https://my.ghe-server.net \
-    --service-directory-service=projects/myproj/locations/us-central1/namespaces/x/services/mysds
+    --service-directory-service=projects/PROJECT_ID/locations/us-central1/namespaces/x/services/mysds
 
-gcloud builds connections create github-enterprise my-ghe-conn \
+gcloud builds connections create github-enterprise CONNECTION_ID \
     --host-uri=https://my.ghe-server.net \
-    --project=myproj \
+    --project=PROJECT_ID \
     --region=us-central1 \
-    --app-id=111 \
-    --service-directory-service=projects/myproj/locations/us-central1/namespaces/x/services/mysds \
-    --private-key-secret-version=projects/myproj/secrets/pk/versions/1 \
-    --webhook-secret-secret-version=projects/myproj/secrets/whsecret/versions/1 \
+    --app-id=APP_ID \
+    --service-directory-service=projects/PROJECT_ID/locations/us-central1/namespaces/x/services/mysds \
+    --private-key-secret-version=projects/PROJECT_ID/secrets/pk/versions/1 \
+    --webhook-secret-secret-version=projects/PROJECT_ID/secrets/whsecret/versions/1 \
     --app-slug=myapp \
-    --app-installation-id=1234
+    --app-installation-id=APP_INSTALLATION_ID
 ```
 
 ### gcloud builds connections create gitlab
+
+Adapted (not in the official docs): in this help text, the `gitlab` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CONNECTION_ID`); example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -660,42 +635,32 @@ EXAMPLES
     To create a GitLab connection for gitlab.com, provide all the required
     parameters:
 
-        $ gcloud builds connections create gitlab my-gitlab-conn \
-            --project=myproj --region=us-central1 \
-            --read-authorizer-token-secret-version=projects/myproj/secrets/\
-        read-pat/versions/1 \
-            --authorizer-token-secret-version=projects/myproj/secrets/\
-        api-pat/versions/1 \
-            --webhook-secret-secret-version=projects/myproj/secrets/\
-        whsecret/versions/1
+        $ gcloud builds connections create gitlab CONNECTION_ID \
+            --project=PROJECT_ID --region=us-central1 \
+            --read-authorizer-token-secret-version=projects/PROJECT_ID/secrets/read-pat/versions/1 \
+            --authorizer-token-secret-version=projects/PROJECT_ID/secrets/api-pat/versions/1 \
+            --webhook-secret-secret-version=projects/PROJECT_ID/secrets/whsecret/versions/1
 
     To create a GitLab connection for a GitLab server, provide host-uri
     parameter as well:
 
-        $ gcloud builds connections create gitlab my-gle-conn \
-            --host-uri=https://my.gle-server.net --project=myproj \
+        $ gcloud builds connections create gitlab CONNECTION_ID \
+            --host-uri=https://my.gle-server.net --project=PROJECT_ID \
             --region=us-central1 \
-            --authorizer-token-secret-version=projects/myproj/secrets/\
-        api-pat/versions/1 \
-            --read-authorizer-token-secret-version=projects/myproj/secrets/\
-        read-pat/versions/1 \
-            --webhook-secret-secret-version=projects/myproj/secrets/\
-        whsecret/versions/1
+            --authorizer-token-secret-version=projects/PROJECT_ID/secrets/api-pat/versions/1 \
+            --read-authorizer-token-secret-version=projects/PROJECT_ID/secrets/read-pat/versions/1 \
+            --webhook-secret-secret-version=projects/PROJECT_ID/secrets/whsecret/versions/1
 
     To create a GitLab connection for a private GitLab server. provide the
     service-directory-service and ssl-ca-file as well:
 
-        $ gcloud builds connections create gitlab my-gle-conn \
-            --host-uri=https://my.private-gle-server.net --project=myproj \
+        $ gcloud builds connections create gitlab CONNECTION_ID \
+            --host-uri=https://my.private-gle-server.net --project=PROJECT_ID \
             --region=us-central1 \
-            --service-directory-service=projects/myproj/namespaces/x/\
-        services/mysds --ssl-ca-file=mycertificate.crt \
-            --authorizer-token-secret-version=projects/myproj/secrets/\
-        api-pat/versions/1 \
-            --read-authorizer-token-secret-version=projects/myproj/secrets/\
-        read-pat/versions/1 \
-            --webhook-secret-secret-version=projects/myproj/secrets/\
-        whsecret/versions/1
+            --service-directory-service=projects/PROJECT_ID/namespaces/x/services/mysds --ssl-ca-file=mycertificate.crt \
+            --authorizer-token-secret-version=projects/PROJECT_ID/secrets/api-pat/versions/1 \
+            --read-authorizer-token-secret-version=projects/PROJECT_ID/secrets/read-pat/versions/1 \
+            --webhook-secret-secret-version=projects/PROJECT_ID/secrets/whsecret/versions/1
 
 POSITIONAL ARGUMENTS
      Connection resource - Connection to create. The arguments in this group
@@ -785,30 +750,30 @@ NOTES
 Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined and the corrections listed in Notes are applied.
 
 ```bash
-gcloud builds connections create gitlab my-gitlab-conn \
-    --project=myproj \
+gcloud builds connections create gitlab CONNECTION_ID \
+    --project=PROJECT_ID \
     --region=us-central1 \
-    --read-authorizer-token-secret-version=projects/myproj/secrets/read-pat/versions/1 \
-    --authorizer-token-secret-version=projects/myproj/secrets/api-pat/versions/1 \
-    --webhook-secret-secret-version=projects/myproj/secrets/whsecret/versions/1
+    --read-authorizer-token-secret-version=projects/PROJECT_ID/secrets/read-pat/versions/1 \
+    --authorizer-token-secret-version=projects/PROJECT_ID/secrets/api-pat/versions/1 \
+    --webhook-secret-secret-version=projects/PROJECT_ID/secrets/whsecret/versions/1
 
-gcloud builds connections create gitlab my-gle-conn \
+gcloud builds connections create gitlab CONNECTION_ID \
     --host-uri=https://my.gle-server.net \
-    --project=myproj \
+    --project=PROJECT_ID \
     --region=us-central1 \
-    --authorizer-token-secret-version=projects/myproj/secrets/api-pat/versions/1 \
-    --read-authorizer-token-secret-version=projects/myproj/secrets/read-pat/versions/1 \
-    --webhook-secret-secret-version=projects/myproj/secrets/whsecret/versions/1
+    --authorizer-token-secret-version=projects/PROJECT_ID/secrets/api-pat/versions/1 \
+    --read-authorizer-token-secret-version=projects/PROJECT_ID/secrets/read-pat/versions/1 \
+    --webhook-secret-secret-version=projects/PROJECT_ID/secrets/whsecret/versions/1
 
-gcloud builds connections create gitlab my-gle-conn \
+gcloud builds connections create gitlab CONNECTION_ID \
     --host-uri=https://my.private-gle-server.net \
-    --project=myproj \
+    --project=PROJECT_ID \
     --region=us-central1 \
-    --service-directory-service=projects/myproj/locations/us-central1/namespaces/x/services/mysds \
+    --service-directory-service=projects/PROJECT_ID/locations/us-central1/namespaces/x/services/mysds \
     --ssl-ca-file=mycertificate.crt \
-    --authorizer-token-secret-version=projects/myproj/secrets/api-pat/versions/1 \
-    --read-authorizer-token-secret-version=projects/myproj/secrets/read-pat/versions/1 \
-    --webhook-secret-secret-version=projects/myproj/secrets/whsecret/versions/1
+    --authorizer-token-secret-version=projects/PROJECT_ID/secrets/api-pat/versions/1 \
+    --read-authorizer-token-secret-version=projects/PROJECT_ID/secrets/read-pat/versions/1 \
+    --webhook-secret-secret-version=projects/PROJECT_ID/secrets/whsecret/versions/1
 ```
 
 ### gcloud beta builds connections create bitbucket-cloud
@@ -978,14 +943,63 @@ SYNOPSIS
           : --ssl-ca-file=SSL_CA_FILE] [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud builds connections create bitbucket-cloud` | `CONNECTION` | POSITIONAL ARGUMENTS | ID of the connection or fully qualified identifier for the connection. |
+| `gcloud builds connections create bitbucket-cloud` | `--region=REGION` | POSITIONAL ARGUMENTS | The Google Cloud region. |
+| `gcloud builds connections create bitbucket-cloud` | `--authorizer-token-secret-version=AUTHORIZER_TOKEN_SECRET_VERSION` | REQUIRED FLAGS | Secret containing the repository\_read,repository\_admin, pullrequest\_read, webhook repository/project/workspace access token. |
+| `gcloud builds connections create bitbucket-cloud` | `--read-authorizer-token-secret-version=READ_AUTHORIZER_TOKEN_SECRET_VERSION` | REQUIRED FLAGS | Secret containing the repository\_read repository/project/workspace access token. |
+| `gcloud builds connections create bitbucket-cloud` | `--webhook-secret-secret-version=WEBHOOK_SECRET_SECRET_VERSION` | REQUIRED FLAGS | Secret containing the webhook secret string for validating webhook events sent by Bitbucket Cloud. |
+| `gcloud builds connections create bitbucket-cloud` | `--workspace=WORKSPACE` | REQUIRED FLAGS | Workspace of the Bitbucket Cloud instance. |
+| `gcloud builds connections create bitbucket-cloud` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud builds connections create bitbucket-data-center` | `CONNECTION` | POSITIONAL ARGUMENTS | ID of the connection or fully qualified identifier for the connection. |
+| `gcloud builds connections create bitbucket-data-center` | `--region=REGION` | POSITIONAL ARGUMENTS | The Google Cloud region. |
+| `gcloud builds connections create bitbucket-data-center` | `--authorizer-token-secret-version=AUTHORIZER_TOKEN_SECRET_VERSION` | REQUIRED FLAGS | Secret containing the REPO\_ADMIN personal access token. |
+| `gcloud builds connections create bitbucket-data-center` | `--read-authorizer-token-secret-version=READ_AUTHORIZER_TOKEN_SECRET_VERSION` | REQUIRED FLAGS | Secret containing the REPO\_READ personal access token. |
+| `gcloud builds connections create bitbucket-data-center` | `--webhook-secret-secret-version=WEBHOOK_SECRET_SECRET_VERSION` | REQUIRED FLAGS | Secret containing the webhook secret string for validating webhook events sent by Bitbucket Data Center. |
+| `gcloud builds connections create bitbucket-data-center` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud builds connections create bitbucket-data-center` | `--host-uri=HOST_URI` | OPTIONAL FLAGS | URI of the Bitbucket Data Center instance. |
+| `gcloud builds connections create bitbucket-data-center` | `--service-directory-service=SERVICE_DIRECTORY_SERVICE` | OPTIONAL FLAGS | Service Directory service resource to use for accessing the Bitbucket Data Center. |
+| `gcloud builds connections create bitbucket-data-center` | `--ssl-ca-file=SSL_CA_FILE` | OPTIONAL FLAGS | File containing the SSL\_CA to be used. |
+| `gcloud builds connections create github` | `CONNECTION` | POSITIONAL ARGUMENTS | ID of the connection or fully qualified identifier for the connection. |
+| `gcloud builds connections create github` | `--region=REGION` | POSITIONAL ARGUMENTS | The Google Cloud region. |
+| `gcloud builds connections create github` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud builds connections create github` | `--authorizer-token-secret-version=AUTHORIZER_TOKEN_SECRET_VERSION` | FLAGS | Secret containing the authorizer user's token. |
+| `gcloud builds connections create github` | `--app-installation-id=APP_INSTALLATION_ID` | FLAGS | Installation ID of the Cloud Build GitHub App. |
+| `gcloud builds connections create github-enterprise` | `CONNECTION` | POSITIONAL ARGUMENTS | ID of the connection or fully qualified identifier for the connection. |
+| `gcloud builds connections create github-enterprise` | `--region=REGION` | POSITIONAL ARGUMENTS | The Google Cloud region. |
+| `gcloud builds connections create github-enterprise` | `--host-uri=HOST_URI` | REQUIRED FLAGS | URI of the GitHub Enterprise server. |
+| `gcloud builds connections create github-enterprise` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud builds connections create github-enterprise` | `--app-id=APP_ID` | OPTIONAL FLAGS | App ID of the GitHub App in the GitHub Enterprise server. |
+| `gcloud builds connections create github-enterprise` | `--app-slug=APP_SLUG` | OPTIONAL FLAGS | App slug (url-friendly name) of the GitHub App. |
+| `gcloud builds connections create github-enterprise` | `--private-key-secret-version=PRIVATE_KEY_SECRET_VERSION` | OPTIONAL FLAGS | Secret containing the private key of the GitHub App. |
+| `gcloud builds connections create github-enterprise` | `--webhook-secret-secret-version=WEBHOOK_SECRET_SECRET_VERSION` | OPTIONAL FLAGS | Secret containing the webhook secret string for validating webhook events generated by the GitHub App. |
+| `gcloud builds connections create github-enterprise` | `--app-installation-id=APP_INSTALLATION_ID` | OPTIONAL FLAGS | Installation ID of the Cloud Build GitHub App. |
+| `gcloud builds connections create github-enterprise` | `--service-directory-service=SERVICE_DIRECTORY_SERVICE` | OPTIONAL FLAGS | Service Directory service resource to use for accessing the GitHub Enterprise Server. |
+| `gcloud builds connections create github-enterprise` | `--ssl-ca-file=SSL_CA_FILE` | OPTIONAL FLAGS | File containing the SSL\_CA to be used. |
+| `gcloud builds connections create gitlab` | `CONNECTION` | POSITIONAL ARGUMENTS | ID of the connection or fully qualified identifier for the connection. |
+| `gcloud builds connections create gitlab` | `--region=REGION` | POSITIONAL ARGUMENTS | The Google Cloud region. |
+| `gcloud builds connections create gitlab` | `--authorizer-token-secret-version=AUTHORIZER_TOKEN_SECRET_VERSION` | REQUIRED FLAGS | Secret containing the api personal access token. |
+| `gcloud builds connections create gitlab` | `--read-authorizer-token-secret-version=READ_AUTHORIZER_TOKEN_SECRET_VERSION` | REQUIRED FLAGS | Secret containing the read\_api personal access token. |
+| `gcloud builds connections create gitlab` | `--webhook-secret-secret-version=WEBHOOK_SECRET_SECRET_VERSION` | REQUIRED FLAGS | Secret containing the webhook secret string for validating webhook events sent by GitLab. |
+| `gcloud builds connections create gitlab` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud builds connections create gitlab` | `--host-uri=HOST_URI` | OPTIONAL FLAGS | URI of the GitLab instance. |
+| `gcloud builds connections create gitlab` | `--service-directory-service=SERVICE_DIRECTORY_SERVICE` | OPTIONAL FLAGS | Service Directory service resource to use for accessing the gitlab.com or GitLab Enterprise Server. |
+| `gcloud builds connections create gitlab` | `--ssl-ca-file=SSL_CA_FILE` | OPTIONAL FLAGS | File containing the SSL\_CA to be used. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `bitbucket-cloud` / `bitbucket-data-center` / `github` / `github-enterprise` / `gitlab` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`APP_ID`, `APP_INSTALLATION_ID`, `CONNECTION_ID`), also in their descriptions.
+- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Corrected from the official docs (runnable form only; the help text above is verbatim): the `--service-directory-service` value `projects/myproj/namespaces/x/services/mysds` lacks the `locations/LOCATION/` segment of a Service Directory service name (`projects/*/locations/*/namespaces/*/services/*` in the Service Directory API, servicedirectory.v1 `projects.locations.namespaces.services`; see the `gcp-networking` skill); the runnable form inserts `locations/us-central1/`, the `--region` of the same example.
-- Corrected from the official docs (runnable form only; the help text above is verbatim): the complete-connection example omits `--host-uri`, which the SYNOPSIS requires (gcloud 593.0.0: "argument --host-uri: Must be specified"); the runnable form adds `--host-uri=https://my.ghe-server.net`, the host of the first example on this page.
-- Corrected from the official docs (runnable form only; the help text above is verbatim): the complete-connection example passes `--app-slug` twice (`gcb-app` and `myapp`); gcloud keeps the last value, so the runnable form drops the first one.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the `--service-directory-service` value `projects/myproj/namespaces/x/services/mysds` lacks the `locations/LOCATION/` segment of a Service Directory service name (`projects/*/locations/*/namespaces/*/services/*` in the Service Directory API, servicedirectory.v1 `projects.locations.namespaces.services`; see the `gcp-networking` skill); the runnable form inserts `locations/us-central1/`, the `--region` of the same example.
+- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the complete-connection example omits `--host-uri`, which the SYNOPSIS requires (gcloud 593.0.0: "argument --host-uri: Must be specified"); the runnable form adds `--host-uri=https://my.ghe-server.net`, the host of the first example on this page.
+- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the complete-connection example passes `--app-slug` twice (`gcb-app` and `myapp`); gcloud keeps the last value, so the runnable form drops the first one.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/builds/connections/create (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

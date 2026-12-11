@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud builds submit
 
+Adapted (not in the official docs): in this help text, the `submit` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CONNECTION_ID`, `GIT_REPOSITORY_LINK_ID`, `REPOSITORY_ID`), also in its description; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud builds submit - submit a build using Cloud Build
@@ -44,44 +46,47 @@ EXAMPLES
     gs://bucket/object.zip:
 
         $ gcloud builds submit "gs://bucket/object.zip" \
-           --tag=gcr.io/my-project/image
+           --tag=gcr.io/my-project/image \
+           --project=PROJECT_ID
 
     To submit a build with source located at storage URL gs://bucket/object.zip
     using config file config.yaml:
 
-        $ gcloud builds submit "gs://bucket/object.zip" --config=config.yaml
+        $ gcloud builds submit "gs://bucket/object.zip" --config=config.yaml \
+            --project=PROJECT_ID
 
     To submit a build with source from a source manifest:
 
         $ gcloud builds submit "gs://bucket/manifest.json" \
-            --config=config.yaml
+            --config=config.yaml \
+            --project=PROJECT_ID
 
     To submit a build with local source source.tgz asynchronously:
 
         $ gcloud builds submit "source.tgz" --tag=gcr.io/my-project/image \
-            --async
+            --async \
+            --project=PROJECT_ID
 
     To submit a build with source from a Git repository
     https://github.com/owner/repo:
 
         $ gcloud builds submit "https://github.com/owner/repo" \
-            --git-source-revision=main --config=config.yaml
+            --git-source-revision=main --config=config.yaml \
+            --project=PROJECT_ID
 
     To submit a build with source from a 2nd-gen Cloud Build repository
     resource
-    projects/my-project/locations/us-west1/connections/my-conn/repositories/my-repo:
+    projects/PROJECT_ID/locations/us-west1/connections/CONNECTION_ID/repositories/REPOSITORY_ID:
 
         $ gcloud builds submit \
-            "projects/my-project/locations/us-west1/connections/my-conn/repo\
-        sitories/my-repo" --revision=main
+            "projects/PROJECT_ID/locations/us-west1/connections/CONNECTION_ID/repositories/REPOSITORY_ID" --revision=main
 
     To submit a build with source from a Developer Connect GitRepositoryLink
     resource
-    projects/my-project/locations/us-west1/connections/my-conn/gitRepositoryLinks/my-repo-link:
+    projects/PROJECT_ID/locations/us-west1/connections/CONNECTION_ID/gitRepositoryLinks/GIT_REPOSITORY_LINK_ID:
 
         $ gcloud builds submit \
-            "projects/my-project/locations/us-west1/connections/my-conn/gitR\
-        epositoryLinks/my-repo-link" --revision=main
+            "projects/PROJECT_ID/locations/us-west1/connections/CONNECTION_ID/gitRepositoryLinks/GIT_REPOSITORY_LINK_ID" --revision=main
 
 POSITIONAL ARGUMENTS
      At most one of these can be specified:
@@ -287,11 +292,11 @@ NOTES
 Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined and the corrections listed in Notes are applied.
 
 ```bash
-gcloud builds submit "projects/my-project/locations/us-west1/connections/my-conn/repositories/my-repo" \
+gcloud builds submit "projects/PROJECT_ID/locations/us-west1/connections/CONNECTION_ID/repositories/REPOSITORY_ID" \
     --revision=main \
     --region=us-west1
 
-gcloud builds submit "projects/my-project/locations/us-west1/connections/my-conn/gitRepositoryLinks/my-repo-link" \
+gcloud builds submit "projects/PROJECT_ID/locations/us-west1/connections/CONNECTION_ID/gitRepositoryLinks/GIT_REPOSITORY_LINK_ID" \
     --revision=main \
     --region=us-west1
 ```
@@ -342,12 +347,45 @@ SYNOPSIS
           | --tag=TAG, -t TAG] [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud builds submit` | `[SOURCE]` | POSITIONAL ARGUMENTS | The location of the source to build. |
+| `gcloud builds submit` | `--no-source` | POSITIONAL ARGUMENTS | Specify that no source should be uploaded with this build. |
+| `gcloud builds submit` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud builds submit` | `--no-cache` | FLAGS | If set, disable layer caching when building with Kaniko. |
+| `gcloud builds submit` | `--default-buckets-behavior=DEFAULT_BUCKETS_BEHAVIOR` | FLAGS | How default buckets are setup. |
+| `gcloud builds submit` | `--dir=DIR` | FLAGS | Directory, relative to the source root, in which to run the build. |
+| `gcloud builds submit` | `--disk-size=DISK_SIZE` | FLAGS | Machine disk size (GB) to run the build. |
+| `gcloud builds submit` | `--gcs-log-dir=GCS_LOG_DIR` | FLAGS | A directory in Google Cloud Storage to hold build logs. |
+| `gcloud builds submit` | `--gcs-source-staging-dir=GCS_SOURCE_STAGING_DIR` | FLAGS | A directory in Google Cloud Storage to copy the source used for staging the build. |
+| `gcloud builds submit` | `--git-source-dir=GIT_SOURCE_DIR` | FLAGS | Directory, relative to the source root, in which to run the build. |
+| `gcloud builds submit` | `--git-source-revision=GIT_SOURCE_REVISION` | FLAGS | Revision to fetch from the Git repository such as a branch, a tag, a commit SHA, or any Git ref to run the build. |
+| `gcloud builds submit` | `--ignore-file=IGNORE_FILE` | FLAGS | Override the .gcloudignore file and use the specified file instead. |
+| `gcloud builds submit` | `--machine-type=MACHINE_TYPE` | FLAGS | Machine type used to run the build. |
+| `gcloud builds submit` | `--polling-interval=POLLING_INTERVAL` | FLAGS | Amount of time in seconds to wait between polling build status. Default: 1. |
+| `gcloud builds submit` | `--region=REGION` | FLAGS | The region of the Cloud Build Service to use. |
+| `gcloud builds submit` | `--revision=REVISION` | FLAGS | Revision to fetch from the Git repository such as a branch, a tag, a commit SHA, or any Git ref to run the build. |
+| `gcloud builds submit` | `--service-account=SERVICE_ACCOUNT` | FLAGS | The service account to use with this build. |
+| `gcloud builds submit` | `--substitutions=[KEY=VALUE,...]` | FLAGS | Parameters to be substituted in the build specification. |
+| `gcloud builds submit` | `--suppress-logs` | FLAGS | If set, build logs not streamed to stdout. |
+| `gcloud builds submit` | `--timeout=TIMEOUT` | FLAGS | Maximum time a build is run before it is failed as TIMEOUT. |
+| `gcloud builds submit` | `--worker-pool=WORKER_POOL` | FLAGS | Specify a worker pool for the build to run in. |
+| `gcloud builds submit` | `--worker-release=WORKER_RELEASE` | FLAGS | Specifies the release channel or version to use for the build worker image. |
+| `gcloud builds submit` | `--config=CONFIG` | FLAGS | The YAML or JSON file to use as the build configuration file. Default: "cloudbuild.yaml". |
+| `gcloud builds submit` | `--pack=[builder=BUILDER],[env=ENV],[image=IMAGE]` | FLAGS | Uses CNCF buildpack (https://buildpacks.io/) to create the app image. |
+| `gcloud builds submit` | `--tag=TAG, -t TAG` | FLAGS | The tag to use with a "docker build" image creation. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `submit` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`CONNECTION_ID`, `GIT_REPOSITORY_LINK_ID`, `REPOSITORY_ID`), also in their descriptions.
+- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Corrected from the official docs (runnable form only; the help text above is verbatim): the repository examples omit `--region`; the `--region` description on this page says that without it (and without the `builds/region` property) the region is `global`, and that a region must be specified for 2nd gen repositories ("global is not supported"); the runnable form adds `--region=us-west1`, the location in the resource name.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the repository examples omit `--region`; the `--region` description on this page says that without it (and without the `builds/region` property) the region is `global`, and that a region must be specified for 2nd gen repositories ("global is not supported"); the runnable form adds `--region=us-west1`, the location in the resource name.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/builds/submit (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
