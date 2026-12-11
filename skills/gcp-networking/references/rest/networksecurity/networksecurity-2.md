@@ -585,7 +585,7 @@ Authorization: Bearer ACCESS_TOKEN
 |---|---|---|---|---|
 | `name` | path | string | yes | Immutable. Identifier. The resource name of this endpoint group, for example: `projects/123456789/locations/global/interceptEndpointGroups/my-eg`. See https://google.aip.dev/122 for more details. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/interceptEndpointGroups/{interceptEndpointGroupsId}`. |
 | `requestId` | query | string | no | Optional. A unique identifier for this request. Must be a UUID4. This request is only idempotent if a `request_id` is provided. See https://google.aip.dev/155 for more details. |
-| `updateMask` | query | string (google-fieldmask) | no | Optional. The list of fields to update. Fields are specified relative to the endpoint group (e.g. `description`; \*not\* `intercept_endpoint_group.description`). See https://google.aip.dev/161 for more details. In the REST URL, send each path in lowerCamelCase: `interceptEndpointGroup.description` (see Notes). |
+| `updateMask` | query | string (google-fieldmask) | no | Optional. The list of fields to update. Fields are specified relative to the endpoint group (e.g. `description`; \*not\* `intercept_endpoint_group.description`). See https://google.aip.dev/161 for more details. In the REST URL, send each path in lowerCamelCase, relative to the resource: `description`. |
 
 ### `networksecurity.projects.locations.list` parameters
 
@@ -634,7 +634,7 @@ Authorization: Bearer ACCESS_TOKEN
 |---|---|---|---|---|
 | `name` | path | string | yes | Immutable. Identifier. The resource name of this deployment group, for example: `projects/123456789/locations/global/mirroringDeploymentGroups/my-dg`. See https://google.aip.dev/122 for more details. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/mirroringDeploymentGroups/{mirroringDeploymentGroupsId}`. |
 | `requestId` | query | string | no | Optional. A unique identifier for this request. Must be a UUID4. This request is only idempotent if a `request_id` is provided. See https://google.aip.dev/155 for more details. |
-| `updateMask` | query | string (google-fieldmask) | no | Optional. The list of fields to update. Fields are specified relative to the deployment group (e.g. `description`; \*not\* `mirroring_deployment_group.description`). See https://google.aip.dev/161 for more details. In the REST URL, send each path in lowerCamelCase: `mirroringDeploymentGroup.description` (see Notes). |
+| `updateMask` | query | string (google-fieldmask) | no | Optional. The list of fields to update. Fields are specified relative to the deployment group (e.g. `description`; \*not\* `mirroring_deployment_group.description`). See https://google.aip.dev/161 for more details. In the REST URL, send each path in lowerCamelCase, relative to the resource: `description`. |
 
 ### `networksecurity.projects.locations.mirroringDeployments.create` parameters
 
@@ -673,7 +673,7 @@ Authorization: Bearer ACCESS_TOKEN
 |---|---|---|---|---|
 | `name` | path | string | yes | Immutable. Identifier. The resource name of this deployment, for example: `projects/123456789/locations/us-central1-a/mirroringDeployments/my-dep`. See https://google.aip.dev/122 for more details. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/mirroringDeployments/{mirroringDeploymentsId}`. |
 | `requestId` | query | string | no | Optional. A unique identifier for this request. Must be a UUID4. This request is only idempotent if a `request_id` is provided. See https://google.aip.dev/155 for more details. |
-| `updateMask` | query | string (google-fieldmask) | no | Optional. The list of fields to update. Fields are specified relative to the deployment (e.g. `description`; \*not\* `mirroring_deployment.description`). See https://google.aip.dev/161 for more details. In the REST URL, send each path in lowerCamelCase: `mirroringDeployment.description` (see Notes). |
+| `updateMask` | query | string (google-fieldmask) | no | Optional. The list of fields to update. Fields are specified relative to the deployment (e.g. `description`; \*not\* `mirroring_deployment.description`). See https://google.aip.dev/161 for more details. In the REST URL, send each path in lowerCamelCase, relative to the resource: `description`. |
 
 ### `networksecurity.projects.locations.mirroringEndpointGroupAssociations.create` parameters
 
@@ -712,7 +712,7 @@ Authorization: Bearer ACCESS_TOKEN
 |---|---|---|---|---|
 | `name` | path | string | yes | Immutable. Identifier. The resource name of this endpoint group association, for example: `projects/123456789/locations/global/mirroringEndpointGroupAssociations/my-eg-association`. See https://google.aip.dev/122 for more details. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/mirroringEndpointGroupAssociations/{mirroringEndpointGroupAssociationsId}`. |
 | `requestId` | query | string | no | Optional. A unique identifier for this request. Must be a UUID4. This request is only idempotent if a `request_id` is provided. See https://google.aip.dev/155 for more details. |
-| `updateMask` | query | string (google-fieldmask) | no | Optional. The list of fields to update. Fields are specified relative to the association (e.g. `description`; \*not\* `mirroring_endpoint_group_association.description`). See https://google.aip.dev/161 for more details. In the REST URL, send each path in lowerCamelCase: `mirroringEndpointGroupAssociation.description` (see Notes). |
+| `updateMask` | query | string (google-fieldmask) | no | Optional. The list of fields to update. Fields are specified relative to the association (e.g. `description`; \*not\* `mirroring_endpoint_group_association.description`). See https://google.aip.dev/161 for more details. In the REST URL, send each path in lowerCamelCase, relative to the resource: `description`. |
 
 ### `networksecurity.projects.locations.mirroringEndpointGroups.create` parameters
 
@@ -751,7 +751,7 @@ Authorization: Bearer ACCESS_TOKEN
 |---|---|---|---|---|
 | `name` | path | string | yes | Immutable. Identifier. The resource name of this endpoint group, for example: `projects/123456789/locations/global/mirroringEndpointGroups/my-eg`. See https://google.aip.dev/122 for more details. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/mirroringEndpointGroups/{mirroringEndpointGroupsId}`. |
 | `requestId` | query | string | no | Optional. A unique identifier for this request. Must be a UUID4. This request is only idempotent if a `request_id` is provided. See https://google.aip.dev/155 for more details. |
-| `updateMask` | query | string (google-fieldmask) | no | Optional. The list of fields to update. Fields are specified relative to the endpoint group (e.g. `description`; \*not\* `mirroring_endpoint_group.description`). See https://google.aip.dev/161 for more details. In the REST URL, send each path in lowerCamelCase: `mirroringEndpointGroup.description` (see Notes). |
+| `updateMask` | query | string (google-fieldmask) | no | Optional. The list of fields to update. Fields are specified relative to the endpoint group (e.g. `description`; \*not\* `mirroring_endpoint_group.description`). See https://google.aip.dev/161 for more details. In the REST URL, send each path in lowerCamelCase, relative to the resource: `description`. |
 
 ### `networksecurity.projects.locations.operations.cancel` parameters
 
