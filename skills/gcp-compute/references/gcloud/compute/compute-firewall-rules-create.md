@@ -315,8 +315,32 @@ SYNOPSIS
         [--target-tags=TAG,[TAG,...]] [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud compute firewall-rules create` | `NAME` | POSITIONAL ARGUMENTS | Name of the firewall rule to create. |
+| `gcloud compute firewall-rules create` | `--action=ACTION` | REQUIRED FLAGS | The action for the firewall rule: whether to allow or deny matching traffic. |
+| `gcloud compute firewall-rules create` | `--allow=PROTOCOL[:PORT[-PORT]],[...]` | REQUIRED FLAGS | A list of protocols and ports whose traffic will be allowed. |
+| `gcloud compute firewall-rules create` | `--description=DESCRIPTION` | OPTIONAL FLAGS | A textual description for the firewall rule. |
+| `gcloud compute firewall-rules create` | `--destination-ranges=CIDR_RANGE,[CIDR_RANGE,...]` | OPTIONAL FLAGS | The firewall rule will apply to traffic that has destination IP address in these IP address block list. |
+| `gcloud compute firewall-rules create` | `--direction=DIRECTION` | OPTIONAL FLAGS | If direction is NOT specified, then default is to apply on incoming traffic. |
+| `gcloud compute firewall-rules create` | `--disabled` | OPTIONAL FLAGS | Disable a firewall rule and stop it from being enforced in the network. |
+| `gcloud compute firewall-rules create` | `--[no-]enable-logging` | OPTIONAL FLAGS | Enable logging for the firewall rule. |
+| `gcloud compute firewall-rules create` | `--logging-metadata=LOGGING_METADATA` | OPTIONAL FLAGS | Adds or removes metadata fields to or from the reported firewall logs. |
+| `gcloud compute firewall-rules create` | `--network=NETWORK` | OPTIONAL FLAGS | The network to which this rule is attached. Default: "default". |
+| `gcloud compute firewall-rules create` | `--priority=PRIORITY` | OPTIONAL FLAGS | This is an integer between 0 and 65535, both inclusive. |
+| `gcloud compute firewall-rules create` | `--resource-manager-tags=[KEY=VALUE,...]` | OPTIONAL FLAGS | A comma-separated list of Resource Manager tags to apply to the firewall. |
+| `gcloud compute firewall-rules create` | `--rules=PROTOCOL[:PORT[-PORT]],[...]` | OPTIONAL FLAGS | A list of protocols and ports to which the firewall rule will apply. |
+| `gcloud compute firewall-rules create` | `--source-ranges=CIDR_RANGE,[CIDR_RANGE,...]` | OPTIONAL FLAGS | A list of IP address blocks that are allowed to make inbound connections that match the firewall rule to the instances on the network. |
+| `gcloud compute firewall-rules create` | `--source-service-accounts=EMAIL,[EMAIL,...]` | OPTIONAL FLAGS | The email of a service account indicating the set of instances on the network which match a traffic source in the firewall rule. |
+| `gcloud compute firewall-rules create` | `--source-tags=TAG,[TAG,...]` | OPTIONAL FLAGS | A list of instance tags indicating the set of instances on the network to which the rule applies if all other fields match. |
+| `gcloud compute firewall-rules create` | `--target-service-accounts=EMAIL,[EMAIL,...]` | OPTIONAL FLAGS | The email of a service account indicating the set of instances to which firewall rules apply. |
+| `gcloud compute firewall-rules create` | `--target-tags=TAG,[TAG,...]` | OPTIONAL FLAGS | List of instance tags indicating the set of instances on the network which may accept connections that match the firewall rule. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. The `$ gcloud` examples inside the flag descriptions and the command descriptions of the help text do not name the project (this page does not add `--project` to them); add `--project` with the ID of the target project (and your resource IDs) when you run one.
 - Corrected from the official docs (the help text above is verbatim): the `--[no-]enable-logging` description shows `gcloud compute firewall-rules create MY-RULE --enable-logging` (and `--no-enable-logging`) "for an existing rule"; `create` does not change an existing rule and also needs `--action` or `--allow`. To change logging on an existing rule, use `gcloud compute firewall-rules update MY-RULE --enable-logging` (or `--no-enable-logging`); `update` documents the same `--[no-]enable-logging` flag.
 - Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.

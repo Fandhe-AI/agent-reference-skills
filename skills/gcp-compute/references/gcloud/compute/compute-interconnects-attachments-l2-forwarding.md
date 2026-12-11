@@ -88,6 +88,13 @@ NOTES
             add-mapping
 ```
 
+Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders; check the target first with the `describe` command of the same group where it exists (see Notes).
+
+```bash
+gcloud compute interconnects attachments l2-forwarding add-mapping NAME_ID \
+    --vlan-key=VLAN_KEY
+```
+
 ### gcloud compute interconnects attachments l2-forwarding create
 
 ```text
@@ -223,6 +230,16 @@ NOTES
         $ gcloud beta compute interconnects attachments l2-forwarding create
 ```
 
+Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders; check the target first with the `describe` command of the same group where it exists (see Notes).
+
+```bash
+gcloud compute interconnects attachments l2-forwarding create NAME_ID \
+    --geneve-vni=GENEVE_HEADER \
+    --interconnect=INTERCONNECT \
+    --network=NETWORK \
+    --tunnel-endpoint-ip-address=TUNNEL_ENDPOINT_IP_ADDRESS
+```
+
 ### gcloud compute interconnects attachments l2-forwarding describe-mapping
 
 ```text
@@ -285,6 +302,13 @@ NOTES
 
         $ gcloud beta compute interconnects attachments l2-forwarding \
             describe-mapping
+```
+
+Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders.
+
+```bash
+gcloud compute interconnects attachments l2-forwarding describe-mapping NAME_ID \
+    --vlan-key=VLAN_KEY
 ```
 
 ### gcloud compute interconnects attachments l2-forwarding list-mapping
@@ -464,6 +488,13 @@ NOTES
             remove-mapping
 ```
 
+Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders; check the target first with the `describe` command of the same group where it exists (see Notes).
+
+```bash
+gcloud compute interconnects attachments l2-forwarding remove-mapping NAME_ID \
+    --vlan-key=VLAN_KEY
+```
+
 ### gcloud compute interconnects attachments l2-forwarding update
 
 ```text
@@ -579,6 +610,12 @@ NOTES
         $ gcloud beta compute interconnects attachments l2-forwarding update
 ```
 
+Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders; check the target first with the `describe` command of the same group where it exists (see Notes).
+
+```bash
+gcloud compute interconnects attachments l2-forwarding update NAME_ID
+```
+
 ### gcloud compute interconnects attachments l2-forwarding update-mapping
 
 ```text
@@ -657,6 +694,13 @@ NOTES
 
         $ gcloud beta compute interconnects attachments l2-forwarding \
             update-mapping
+```
+
+Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders; check the target first with the `describe` command of the same group where it exists (see Notes).
+
+```bash
+gcloud compute interconnects attachments l2-forwarding update-mapping NAME_ID \
+    --vlan-key=VLAN_KEY
 ```
 
 ### gcloud beta compute interconnects attachments l2-forwarding add-mapping
@@ -875,11 +919,63 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud compute interconnects attachments l2-forwarding add-mapping` | `NAME` | POSITIONAL ARGUMENTS | Name of the interconnect attachment to patch. |
+| `gcloud compute interconnects attachments l2-forwarding add-mapping` | `--vlan-key=VLAN_KEY` | REQUIRED FLAGS | Desired VLAN key for L2 forwarding mapping for the attachment. |
+| `gcloud compute interconnects attachments l2-forwarding add-mapping` | `--appliance-ip-address=ADDRESSES` | OPTIONAL FLAGS | A single IPv4 or IPv6 address used as the destination IP address for ingress packets that match on a VLAN tag, but do not match a more specific inner VLAN tag. |
+| `gcloud compute interconnects attachments l2-forwarding add-mapping` | `--appliance-name=APPLIANCE_NAME` | OPTIONAL FLAGS | The name of the L2 appliance mapping rule. |
+| `gcloud compute interconnects attachments l2-forwarding add-mapping` | `--inner-vlan-to-appliance-mappings=[innerApplianceIpAddress=INNERAPPLIANCEIPADDRESS],[innerVlanTags=INNERVLANTAGS]` | OPTIONAL FLAGS | A list of mapping rules from inner VLAN tags to IP addresses. |
+| `gcloud compute interconnects attachments l2-forwarding add-mapping` | `--region=REGION` | OPTIONAL FLAGS | Region of the interconnect attachment to patch. |
+| `gcloud compute interconnects attachments l2-forwarding create` | `NAME` | POSITIONAL ARGUMENTS | Name of the interconnect attachment to create. |
+| `gcloud compute interconnects attachments l2-forwarding create` | `--geneve-vni=GENEVE_HEADER` | REQUIRED FLAGS | A VNI identier for Geneve header, as defined in https://datatracker.ietf.org/doc/html/rfc8926, used for L2 forwarding. |
+| `gcloud compute interconnects attachments l2-forwarding create` | `--interconnect=INTERCONNECT` | REQUIRED FLAGS | The interconnect for the interconnect attachment |
+| `gcloud compute interconnects attachments l2-forwarding create` | `--network=NETWORK` | REQUIRED FLAGS | The Google Network to use for L2 forwarding. |
+| `gcloud compute interconnects attachments l2-forwarding create` | `--tunnel-endpoint-ip-address=TUNNEL_ENDPOINT_IP_ADDRESS` | REQUIRED FLAGS | A single IPv4 or IPv6 address. |
+| `gcloud compute interconnects attachments l2-forwarding create` | `--bandwidth=BANDWIDTH` | OPTIONAL FLAGS | Provisioned capacity of the attachment. |
+| `gcloud compute interconnects attachments l2-forwarding create` | `--default-appliance-ip-address=DEFAULT_APPLIANCE_IP_ADDRESS` | OPTIONAL FLAGS | A single IPv4 or IPv6 address used as the default destination IP when there is no VLAN mapping result found for L2 forwarding. |
+| `gcloud compute interconnects attachments l2-forwarding create` | `--description=DESCRIPTION` | OPTIONAL FLAGS | Human-readable plain-text description of attachment. |
+| `gcloud compute interconnects attachments l2-forwarding create` | `--enable-admin` | OPTIONAL FLAGS | Administrative status of the interconnect attachment. |
+| `gcloud compute interconnects attachments l2-forwarding create` | `--mtu=MTU` | OPTIONAL FLAGS | Maximum transmission unit (MTU) is the size of the largest IP packet passing through this interconnect attachment. |
+| `gcloud compute interconnects attachments l2-forwarding create` | `--region=REGION` | OPTIONAL FLAGS | Region of the interconnect attachment to create. |
+| `gcloud compute interconnects attachments l2-forwarding create` | `--resource-manager-tags=[KEY=VALUE,...]` | OPTIONAL FLAGS | A comma-separated list of Resource Manager tags to apply to the interconnect. |
+| `gcloud compute interconnects attachments l2-forwarding describe-mapping` | `NAME` | POSITIONAL ARGUMENTS | Name of the interconnect attachment to describe. |
+| `gcloud compute interconnects attachments l2-forwarding describe-mapping` | `--vlan-key=VLAN_KEY` | REQUIRED FLAGS | Desired VLAN key for L2 forwarding mapping for the attachment. |
+| `gcloud compute interconnects attachments l2-forwarding describe-mapping` | `--region=REGION` | OPTIONAL FLAGS | Region of the interconnect attachment to describe. |
+| `gcloud compute interconnects attachments l2-forwarding list-mapping` | `NAME` | POSITIONAL ARGUMENTS | Name of the interconnect attachment to describe. |
+| `gcloud compute interconnects attachments l2-forwarding list-mapping` | `--region=REGION` | FLAGS | Region of the interconnect attachment to describe. |
+| `gcloud compute interconnects attachments l2-forwarding list-mapping` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud compute interconnects attachments l2-forwarding list-mapping` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud compute interconnects attachments l2-forwarding list-mapping` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud compute interconnects attachments l2-forwarding list-mapping` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud compute interconnects attachments l2-forwarding list-mapping` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud compute interconnects attachments l2-forwarding remove-mapping` | `NAME` | POSITIONAL ARGUMENTS | Name of the interconnect attachment to create. |
+| `gcloud compute interconnects attachments l2-forwarding remove-mapping` | `--vlan-key=VLAN_KEY` | REQUIRED FLAGS | Desired VLAN key for L2 forwarding mapping for the attachment. |
+| `gcloud compute interconnects attachments l2-forwarding remove-mapping` | `--region=REGION` | OPTIONAL FLAGS | Region of the interconnect attachment to create. |
+| `gcloud compute interconnects attachments l2-forwarding update` | `NAME` | POSITIONAL ARGUMENTS | Name of the interconnect attachment to patch. |
+| `gcloud compute interconnects attachments l2-forwarding update` | `--bandwidth=BANDWIDTH` | FLAGS | Provisioned capacity of the attachment. |
+| `gcloud compute interconnects attachments l2-forwarding update` | `--default-appliance-ip-address=DEFAULT_APPLIANCE_IP_ADDRESS` | FLAGS | A single IPv4 or IPv6 address used as the default destination IP when there is no VLAN mapping result found for L2 forwarding. |
+| `gcloud compute interconnects attachments l2-forwarding update` | `--description=DESCRIPTION` | FLAGS | Human-readable plain-text description of attachment. |
+| `gcloud compute interconnects attachments l2-forwarding update` | `--enable-admin` | FLAGS | Administrative status of the interconnect attachment. |
+| `gcloud compute interconnects attachments l2-forwarding update` | `--geneve-vni=GENEVE_HEADER` | FLAGS | A VNI identier for Geneve header, as defined in https://datatracker.ietf.org/doc/html/rfc8926, used for L2 forwarding. |
+| `gcloud compute interconnects attachments l2-forwarding update` | `--mtu=MTU` | FLAGS | Maximum transmission unit (MTU) is the size of the largest IP packet passing through this interconnect attachment. |
+| `gcloud compute interconnects attachments l2-forwarding update` | `--region=REGION` | FLAGS | Region of the interconnect attachment to patch. |
+| `gcloud compute interconnects attachments l2-forwarding update-mapping` | `NAME` | POSITIONAL ARGUMENTS | Name of the interconnect attachment to create. |
+| `gcloud compute interconnects attachments l2-forwarding update-mapping` | `--vlan-key=VLAN_KEY` | REQUIRED FLAGS | Desired VLAN key for L2 forwarding mapping for the attachment. |
+| `gcloud compute interconnects attachments l2-forwarding update-mapping` | `--appliance-ip-address=ADDRESSES` | OPTIONAL FLAGS | A single IPv4 or IPv6 address used as the destination IP address for ingress packets that match on a VLAN tag, but do not match a more specific inner VLAN tag. |
+| `gcloud compute interconnects attachments l2-forwarding update-mapping` | `--appliance-name=APPLIANCE_NAME` | OPTIONAL FLAGS | The name of the L2 appliance mapping rule. |
+| `gcloud compute interconnects attachments l2-forwarding update-mapping` | `--inner-vlan-to-appliance-mappings=[innerApplianceIpAddress=INNERAPPLIANCEIPADDRESS],[innerVlanTags=INNERVLANTAGS]` | OPTIONAL FLAGS | A list of mapping rules from inner VLAN tags to IP addresses. |
+| `gcloud compute interconnects attachments l2-forwarding update-mapping` | `--region=REGION` | OPTIONAL FLAGS | Region of the interconnect attachment to create. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Adapted from the official docs: the help of `gcloud compute interconnects attachments l2-forwarding add-mapping` / `gcloud compute interconnects attachments l2-forwarding create` / `gcloud compute interconnects attachments l2-forwarding describe-mapping` / `gcloud compute interconnects attachments l2-forwarding remove-mapping` / `gcloud compute interconnects attachments l2-forwarding update` / `gcloud compute interconnects attachments l2-forwarding update-mapping` have no EXAMPLES in any release track on this page; this page adds a minimal example after each help text, built from the SYNOPSIS: the required positional arguments and flags only, with placeholders (`*_ID` for resource arguments, the metavar for flags, and the first value for flags that take one of a list of values); optional arguments are left out. Before running `gcloud compute interconnects attachments l2-forwarding add-mapping` / `gcloud compute interconnects attachments l2-forwarding create` / `gcloud compute interconnects attachments l2-forwarding remove-mapping` / `gcloud compute interconnects attachments l2-forwarding update` / `gcloud compute interconnects attachments l2-forwarding update-mapping`, which change resources or send a request, check the target with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
 - Corrected from the official docs (examples that give only the command): the example of `gcloud compute interconnects attachments l2-forwarding list-mapping` (added: `NAME`) in `gcloud help` gives only the command, without the arguments that the SYNOPSIS requires; the example here adds them as the SYNOPSIS placeholders, plus `--project=PROJECT_ID` so that the command does not act on the `core/project` property. Replace them with your values.
 - Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them); the examples that gave only the command add the SYNOPSIS placeholders (see the Corrected line above).
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them); the examples that gave only the command add the SYNOPSIS placeholders (see the Corrected line above). The minimal examples after the help text of commands without EXAMPLES are not from `gcloud help` (see the Adapted from line above).
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/interconnects/attachments/l2-forwarding (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

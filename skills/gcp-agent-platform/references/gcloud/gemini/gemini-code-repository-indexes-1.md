@@ -221,7 +221,7 @@ API REFERENCE
 
 ### gcloud gemini code-repository-indexes describe
 
-Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CODE_REPOSITORY_INDEX_ID`), so that it checks a resource before a change with the same project, location and ID as the change (Notes); the description names the location that the command passes, `us-central1` (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CODE_REPOSITORY_INDEX_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the description names the location that the command passes, `us-central1` (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -720,7 +720,7 @@ API REFERENCE
 
 ### gcloud gemini code-repository-indexes repository-groups describe
 
-Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CODE_REPOSITORY_INDEX_ID`, `REPOSITORY_GROUP_ID`), so that it checks a resource before a change with the same project, location and ID as the change (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CODE_REPOSITORY_INDEX_ID`, `REPOSITORY_GROUP_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -800,7 +800,7 @@ API REFERENCE
 
 ### gcloud gemini code-repository-indexes repository-groups get-iam-policy
 
-Adapted (not in the official docs): in this help text, the IAM policy examples name the target project (`--project=PROJECT_ID`); the `get-iam-policy` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CODE_REPOSITORY_INDEX_ID`, `REPOSITORY_GROUP_ID`), so that it checks a resource before a change with the same project, location and ID as the change (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the IAM policy examples name the target project (`--project=PROJECT_ID`) and replace `--region=us-central1` with `--location=us-central1`, because the SYNOPSIS takes `--location` with the short ID and the command has no `--region` (Notes); the `get-iam-policy` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CODE_REPOSITORY_INDEX_ID`, `REPOSITORY_GROUP_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -827,7 +827,7 @@ EXAMPLES
     To print the IAM policy for a target REPOSITORY_GROUP_ID, run:
 
         $ gcloud gemini code-repository-indexes repository-groups \
-            get-iam-policy REPOSITORY_GROUP_ID --region=us-central1 \
+            get-iam-policy REPOSITORY_GROUP_ID --location=us-central1 \
             --code-repository-index=CODE_REPOSITORY_INDEX_ID \
             --project=PROJECT_ID
 
@@ -1621,12 +1621,12 @@ API REFERENCE
 - Corrected from the official docs: the `repository-groups create` and `update` examples write the Developer Connect repository as `projects/<PROJECT>/locations/<LOCATION>/connections/<CONNECTION>/gitRepositoryLinks/<REPOSITORY>` in an unquoted `--repositories` value; the angle-bracket placeholders are shell redirections when pasted into a shell (and `branchPattern=.*` is a glob pattern), so this page writes them as upper-case placeholders (`PROJECT`, `LOCATION`, `CONNECTION`, `REPOSITORY`) and single-quotes the value, in the examples and in the runnable form where one follows (Adapted).
 - Corrected from the official docs: the NAME line of `gcloud gemini code-repository-indexes repository-groups set-iam-policy` says "get the IAM policy for a code repository index repository group" (`brief` in `surface/gemini/code_repository_indexes/repository_groups/set_iam_policy.yaml` of Google Cloud CLI 593.0.0), the summary of `get-iam-policy`. The command sets the policy: its DESCRIPTION says that it "sets the IAM policy for a code repository index repository group as defined in a JSON or YAML file", and its resource is "The repository group for which to set the IAM policy." This page writes "set the IAM policy for a code repository index repository group" in the NAME line (Adapted).
 - Corrected from the official docs: the `repository-groups update` example says that it updates the repository group "with a new branch pattern for one of the Git repositories", but it passes `--repositories`, which the help describes as "Set repositories to new value. List of repositories to group."; the list in the flag replaces the whole list of the group, so a repository that the command does not name is removed from the group. This page adds a Caution before the help text and a short phrase to the description of the example (Adapted); the command is left as the help gives it. Before running it on a group with more than one repository, check the current list with `gcloud gemini code-repository-indexes repository-groups describe` for the same group and name every repository to keep; the help also has `--add-repositories` and `--remove-repositories`, which change the list instead of replacing it.
-- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` / `get-iam-policy` examples here use `--project=PROJECT_ID` and the same placeholders for the resources as the examples that change them, so that they check the resource that a change acts on; specify the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` / `get-iam-policy` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
 - Adapted from the official docs: a `--region` / `--location` that this page adds where the SYNOPSIS requires it takes the value of the full resource name in the example before an "Or with flags" example, or the region or location that the description of the example names; the `REGION` / `LOCATION` placeholder is used only when neither gives one.
+- Corrected from the official docs (IAM policy examples): the `gcloud gemini code-repository-indexes repository-groups get-iam-policy` example names the resource by a short ID and passes `--region=us-central1` instead of the `--location` that the SYNOPSIS requires with it (the command has no `--region`); the example here and the runnable form use `--location=us-central1` (Adapted).
 - Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Corrected from the official docs (runnable form only; the help text above is verbatim): the `repository-groups get-iam-policy` example passes `--region=us-central1`, but this command takes the location with `--location` (SYNOPSIS `(REPOSITORY_GROUP : --code-repository-index=CODE_REPOSITORY_INDEX --location=LOCATION)`) and has no `--region` (gcloud 593.0.0: "unrecognized arguments: --region=us-central1"); the runnable form uses `--location=us-central1`.
-- Corrected from the official docs (runnable form only; the help text above is verbatim): the file example passes `--repositories=@/path/to/repositories.json`; the flag description gives the file form as `--repositories=path_to_file.(yaml|json)`, without `@`, and gcloud 593.0.0 takes the `@` as part of the path ("Unable to read file [@/path/to/repositories.json]"); the runnable form drops the `@`.
+- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the file example passes `--repositories=@/path/to/repositories.json`; the flag description gives the file form as `--repositories=path_to_file.(yaml|json)`, without `@`, and gcloud 593.0.0 takes the `@` as part of the path ("Unable to read file [@/path/to/repositories.json]"); the runnable form drops the `@`.
 - Text taken verbatim (except the examples, flag descriptions and NAME lines marked Adapted (see the Corrected and Removed lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected and Removed lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.

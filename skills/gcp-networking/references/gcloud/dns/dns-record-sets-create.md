@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud dns record-sets create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud dns record-sets create - creates a record-set in a managed-zone
@@ -37,23 +39,25 @@ EXAMPLES
     [1.2.3.4, 9.8.7.6] and ttl 60 in my_zone run this:
 
         $ gcloud dns record-sets create foo.bar.com. \
-            --rrdatas=1.2.3.4,9.8.7.6 --type=A --ttl=60 --zone=my_zone
+            --rrdatas=1.2.3.4,9.8.7.6 --type=A --ttl=60 --zone=my_zone \
+            --project=PROJECT_ID
 
     To create a geo routed record-set with dnsName foo.bar.com., record type A,
     routing_policy_data "us-centra1=1.2.3.4,2.3.4.5;us-west1=3.4.5.6,9.8.7.6"
     and ttl 60 in my_zone.
 
         $ gcloud dns record-sets create foo.bar.com. \
-            --routing_policy_data="us-centra1=1.2.3.4,2.3.4.5;us-west1=3.4.5\
-        .6,9.8.7.6" --routing_policy_type=GEO --type=A --ttl=60 \
-            --zone=my_zone --location=us-east1-a
+            --routing_policy_data="us-centra1=1.2.3.4,2.3.4.5;us-west1=3.4.5.6,9.8.7.6" --routing_policy_type=GEO --type=A --ttl=60 \
+            --zone=my_zone --location=us-east1-a \
+            --project=PROJECT_ID
 
     To create a record-set with dnsName foo.bar.com., record type A, rrdata
     [1.2.3.4, 9.8.7.6] and ttl 60 in my_zone in us-east1-a run this:
 
         $ gcloud dns record-sets create us-east1-a.bar.com. \
             --rrdatas=1.2.3.4,9.8.7.6 --type=A --ttl=60 --zone=my_zone \
-            --location=us-east1-a
+            --location=us-east1-a \
+            --project=PROJECT_ID
 
     To create a failover type health checked routed record-set with dnsName
     foo.bar.com., record type A, primary routing data "config1", backup routing
@@ -64,9 +68,9 @@ EXAMPLES
             --zone=routing-policy-test --routing_policy_type=FAILOVER \
             --routing-policy-primary-data='config1' \
             --routing-policy-backup-data-type=GEO \
-            --routing-policy-backup-data='us-centra1=1.2.3.4,2.3.4.5;us-west\
-        1=3.4.5.6,9.8.7.6' --backup-data-trickle-ratio=0.1 \
-            --enable-health-checking --zone=my_zone
+            --routing-policy-backup-data='us-centra1=1.2.3.4,2.3.4.5;us-west1=3.4.5.6,9.8.7.6' --backup-data-trickle-ratio=0.1 \
+            --enable-health-checking --zone=my_zone \
+            --project=PROJECT_ID
 
     To create a geo fenced health checked routed record-set with dnsName
     foo.bar.com., record type A, routing-policy-data
@@ -75,9 +79,9 @@ EXAMPLES
 
         $ gcloud dns record-sets create foo.bar.com. --type=A --ttl=60 \
             --zone=routing-policy-test --routing_policy_type=GEO \
-            --routing_policy_data='us-centra1=config1,config2;us-west1=3.4.5\
-        .6,9.8.7.6' --enable-health-checking --enable-geo-fencing \
-            --zone=my_zone
+            --routing_policy_data='us-centra1=config1,config2;us-west1=3.4.5.6,9.8.7.6' --enable-health-checking --enable-geo-fencing \
+            --zone=my_zone \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      DNS_NAME
@@ -290,7 +294,8 @@ gcloud dns record-sets create foo.bar.com. \
     --type=A \
     --ttl=60 \
     --zone=my_zone \
-    --location=us-east1-a
+    --location=us-east1-a \
+    --project=PROJECT_ID
 
 gcloud dns record-sets create foo.bar.com. \
     --type=A \
@@ -301,7 +306,8 @@ gcloud dns record-sets create foo.bar.com. \
     --routing-policy-backup-data='us-central1=1.2.3.4,2.3.4.5;us-west1=3.4.5.6,9.8.7.6' \
     --backup-data-trickle-ratio=0.1 \
     --enable-health-checking \
-    --zone=my_zone
+    --zone=my_zone \
+    --project=PROJECT_ID
 
 gcloud dns record-sets create foo.bar.com. \
     --type=A \
@@ -310,7 +316,8 @@ gcloud dns record-sets create foo.bar.com. \
     --routing-policy-data='us-central1=config1,config2;us-west1=3.4.5.6,9.8.7.6' \
     --enable-health-checking \
     --enable-geo-fencing \
-    --zone=my_zone
+    --zone=my_zone \
+    --project=PROJECT_ID
 ```
 
 ### gcloud beta dns record-sets create
@@ -358,15 +365,40 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud dns record-sets create` | `DNS_NAME` | POSITIONAL ARGUMENTS | DNS or domain name of the record-set. |
+| `gcloud dns record-sets create` | `--type=TYPE` | REQUIRED FLAGS | DNS record type of the record-set (e.g. A, AAAA, MX etc.). |
+| `gcloud dns record-sets create` | `--zone=ZONE, -z ZONE` | REQUIRED FLAGS | Name of the managed zone whose record sets you want to manage. |
+| `gcloud dns record-sets create` | `--rrdatas=[RRDATA,...]` | REQUIRED FLAGS | DNS data (Address/CNAME/MX info, etc.) of the record-set. |
+| `gcloud dns record-sets create` | `--routing-policy-type=ROUTING_POLICY_TYPE` | REQUIRED FLAGS | Indicates what type of routing policy is being specified. |
+| `gcloud dns record-sets create` | `--enable-geo-fencing` | REQUIRED FLAGS | Specifies whether to enable fencing for geo queries. |
+| `gcloud dns record-sets create` | `--routing-policy-data=ROUTING_POLICY_DATA` | REQUIRED FLAGS | (DEPRECATED) The routing policy data supports one of two formats below, depending on the choice of routing-policy-type. |
+| `gcloud dns record-sets create` | `--routing-policy-item=[ROUTING_POLICY_ITEM,...]` | REQUIRED FLAGS | Specify this argument multiple times for a weighted round robin (WRR) or geolocation routing policy. |
+| `gcloud dns record-sets create` | `--routing-policy-backup-data-type=ROUTING_POLICY_BACKUP_DATA_TYPE` | REQUIRED FLAGS | For FAILOVER routing policies, the type of routing policy the backup data uses. |
+| `gcloud dns record-sets create` | `--routing-policy-primary-data=ROUTING_POLICY_PRIMARY_DATA` | REQUIRED FLAGS | The primary configuration for a primary backup routing policy. |
+| `gcloud dns record-sets create` | `--backup-data-trickle-ratio=BACKUP_DATA_TRICKLE_RATIO` | REQUIRED FLAGS | Specifies the percentage of traffic to send to the backup targets even when the primary targets are healthy. |
+| `gcloud dns record-sets create` | `--routing-policy-backup-data=ROUTING_POLICY_BACKUP_DATA` | REQUIRED FLAGS | (DEPRECATED) Specify the backup configuration for a primary backup routing policy. |
+| `gcloud dns record-sets create` | `--routing-policy-backup-item=[ROUTING_POLICY_BACKUP_ITEM,...]` | REQUIRED FLAGS | Specify this argument multiple times to define multiple items for a primary backup routing policy. |
+| `gcloud dns record-sets create` | `--enable-health-checking` | REQUIRED FLAGS | Required if specifying forwarding rule names for rrdata. |
+| `gcloud dns record-sets create` | `--health-check=HEALTH_CHECK` | REQUIRED FLAGS | Specifies the health check to be used for public IP health checking. |
+| `gcloud dns record-sets create` | `--location=LOCATION` | OPTIONAL FLAGS | Specifies the desired service location the request is sent to. |
+| `gcloud dns record-sets create` | `--ttl=TTL` | OPTIONAL FLAGS | TTL (time to live) for the record-set. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
+- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
 - Deprecated (quoted from the 593.0.0 help; the migration target is the one the help names): `gcloud dns record-sets create --routing-policy-data`: "The --routing-policy-data flag is deprecated. Use --routing-policy-item instead."; `gcloud dns record-sets create --routing-policy-backup-data`: "The --routing-policy-backup-data flag is deprecated. Use --routing-policy-backup-item instead.".
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
 - Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the failover and geo-fencing examples pass `--zone` twice (`--zone=routing-policy-test` and `--zone=my_zone`), while their descriptions create the record-set "in my_zone"; the runnable form keeps only `--zone=my_zone`.
 - Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the routing policy examples use the location `us-centra1`; the Cloud DNS routing policy guide writes the location of this value as `us-central1` in its examples ("such as `asia-east1=198.51.100.1;us-central1=203.0.113.1`", https://docs.cloud.google.com/dns/docs/configure-routing-policies), so the runnable form uses `us-central1`.
 - Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the routing-policy examples pass `--routing_policy_type` and `--routing_policy_data`, while the GA SYNOPSIS defines `--routing-policy-type` and `--routing-policy-data`; gcloud 593.0.0 rejects the underscore spellings in GA ("unrecognized arguments: --routing_policy_data flag is available in one or more alternate release tracks. ... (did you mean '--routing-policy-data'?)"), so the runnable form uses the hyphenated flags.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/dns/record-sets/create (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

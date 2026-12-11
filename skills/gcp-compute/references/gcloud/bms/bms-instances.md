@@ -6,7 +6,7 @@ source: https://docs.cloud.google.com/sdk/gcloud/reference/bms/instances
 
 ## Signature / Usage
 
-GA commands show the full `gcloud help` text; alpha and beta commands show NAME and SYNOPSIS (use `gcloud alpha|beta <command> --help` for the rest).
+GA commands show the full `gcloud help` text; alpha and beta commands show NAME and SYNOPSIS, plus EXAMPLES for commands that have no GA version, shown under one track only (the beta command when it exists, otherwise the alpha command; use `gcloud alpha|beta <command> --help` for the rest).
 
 ### gcloud bms instances describe
 
@@ -727,6 +727,8 @@ NOTES
 
 ### gcloud alpha bms instances auth-info
 
+Adapted (not in the official docs): in this help text, the `auth-info` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`INSTANCE_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud alpha bms instances auth-info - get authentication information for a
@@ -735,6 +737,13 @@ NAME
 SYNOPSIS
     gcloud alpha bms instances auth-info (INSTANCE : --region=REGION)
         [GCLOUD_WIDE_FLAG ...]
+
+EXAMPLES
+    To get authentication information for an instance called INSTANCE_ID in
+    project PROJECT_ID and region us-central1, run:
+
+        $ gcloud alpha bms instances auth-info INSTANCE_ID \
+            --project=PROJECT_ID --region=us-central1
 ```
 
 ### gcloud alpha bms instances describe
@@ -751,6 +760,8 @@ SYNOPSIS
 
 ### gcloud alpha bms instances disable-hyperthreading
 
+Adapted (not in the official docs): in this help text, the `disable-hyperthreading` example names the target project with the `PROJECT_ID` placeholder, and adds `--region=REGION`, which the SYNOPSIS requires; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud alpha bms instances disable-hyperthreading - disable hyperthreading
@@ -759,6 +770,13 @@ NAME
 SYNOPSIS
     gcloud alpha bms instances disable-hyperthreading
         (INSTANCE : --region=REGION) [--async] [GCLOUD_WIDE_FLAG ...]
+
+EXAMPLES
+    To disable hyperthreading for an instance named test-instance, run:
+
+        $ gcloud alpha bms instances disable-hyperthreading test-instance \
+            --project=PROJECT_ID \
+            --region=REGION
 ```
 
 ### gcloud alpha bms instances disable-serial-console
@@ -775,6 +793,8 @@ SYNOPSIS
 
 ### gcloud alpha bms instances enable-hyperthreading
 
+Adapted (not in the official docs): in this help text, the `enable-hyperthreading` example names the target project with the `PROJECT_ID` placeholder, and adds `--region=REGION`, which the SYNOPSIS requires; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud alpha bms instances enable-hyperthreading - enable hyperthreading
@@ -783,6 +803,13 @@ NAME
 SYNOPSIS
     gcloud alpha bms instances enable-hyperthreading
         (INSTANCE : --region=REGION) [--async] [GCLOUD_WIDE_FLAG ...]
+
+EXAMPLES
+    To enable hyperthreading for an instance named test-instance, run:
+
+        $ gcloud alpha bms instances enable-hyperthreading test-instance \
+            --project=PROJECT_ID \
+            --region=REGION
 ```
 
 ### gcloud alpha bms instances enable-serial-console
@@ -811,6 +838,8 @@ SYNOPSIS
 
 ### gcloud alpha bms instances reimage
 
+Adapted (not in the official docs): in this help text, the `reimage` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`INSTANCE_ID`), also in its description, and uses the flag name `--kms-crypto-key-version` that the SYNOPSIS defines (the help has `--kms-key-version`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud alpha bms instances reimage - reimage a Bare Metal Solution instance
@@ -820,6 +849,23 @@ SYNOPSIS
         --os-image=OS_IMAGE [--async]
         [--kms-crypto-key-version=KMS_CRYPTO_KEY_VERSION]
         [--ssh-keys=[SSH_KEYS,...]] [GCLOUD_WIDE_FLAG ...]
+
+EXAMPLES
+    To reimage an instance called INSTANCE_ID in region us-central1 with the OS
+    image code RHEL9x, run:
+
+        $ gcloud alpha bms instances reimage INSTANCE_ID \
+            --region=us-central1 --os-image=RHEL9x \
+            --project=PROJECT_ID
+
+    To set KMS key and ssh keys in order to connect the instance. Please use
+    corresponding flags:
+
+        $ gcloud alpha bms instances reimage INSTANCE_ID \
+            --region=us-central1 --os-image=RHEL9x \
+            --ssh-keys=ssh-key-1,ssh-key-2 \
+            --kms-crypto-key-version=sample-kms-key-version \
+            --project=PROJECT_ID
 ```
 
 ### gcloud alpha bms instances rename
@@ -881,12 +927,65 @@ SYNOPSIS
         [--clear-ssh-keys | --ssh-keys=[SSH_KEYS,...]] [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud bms instances describe` | `INSTANCE` | POSITIONAL ARGUMENTS | ID of the instance or fully qualified identifier for the instance. |
+| `gcloud bms instances describe` | `--region=REGION` | POSITIONAL ARGUMENTS | Region of the resource. |
+| `gcloud bms instances disable-serial-console` | `INSTANCE` | POSITIONAL ARGUMENTS | ID of the instance or fully qualified identifier for the instance. |
+| `gcloud bms instances disable-serial-console` | `--region=REGION` | POSITIONAL ARGUMENTS | Region of the resource. |
+| `gcloud bms instances disable-serial-console` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud bms instances enable-serial-console` | `INSTANCE` | POSITIONAL ARGUMENTS | ID of the instance or fully qualified identifier for the instance. |
+| `gcloud bms instances enable-serial-console` | `--region=REGION` | POSITIONAL ARGUMENTS | Region of the resource. |
+| `gcloud bms instances enable-serial-console` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud bms instances list` | `--region=REGION` | FLAGS | ID of the region or fully qualified identifier for the region. |
+| `gcloud bms instances list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud bms instances list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud bms instances rename` | `INSTANCE` | POSITIONAL ARGUMENTS | ID of the instance or fully qualified identifier for the instance. |
+| `gcloud bms instances rename` | `--region=REGION` | POSITIONAL ARGUMENTS | Region of the resource. |
+| `gcloud bms instances rename` | `--new-name=NEW_NAME` | REQUIRED FLAGS | New instance name for renaming an already existing instance. |
+| `gcloud bms instances reset` | `INSTANCE` | POSITIONAL ARGUMENTS | ID of the instance or fully qualified identifier for the instance. |
+| `gcloud bms instances reset` | `--region=REGION` | POSITIONAL ARGUMENTS | Region of the resource. |
+| `gcloud bms instances reset` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud bms instances start` | `INSTANCE` | POSITIONAL ARGUMENTS | ID of the instance or fully qualified identifier for the instance. |
+| `gcloud bms instances start` | `--region=REGION` | POSITIONAL ARGUMENTS | Region of the resource. |
+| `gcloud bms instances start` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud bms instances stop` | `INSTANCE` | POSITIONAL ARGUMENTS | ID of the instance or fully qualified identifier for the instance. |
+| `gcloud bms instances stop` | `--region=REGION` | POSITIONAL ARGUMENTS | Region of the resource. |
+| `gcloud bms instances stop` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud bms instances update` | `INSTANCE` | POSITIONAL ARGUMENTS | ID of the instance or fully qualified identifier for the instance. |
+| `gcloud bms instances update` | `--region=REGION` | POSITIONAL ARGUMENTS | Region of the resource. |
+| `gcloud bms instances update` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud bms instances update` | `--[no-]enable-hyperthreading` | FLAGS | Enable hyperthreading for the server. |
+| `gcloud bms instances update` | `--os-image=OS_IMAGE` | FLAGS | OS image to install on the server. |
+| `gcloud bms instances update` | `--update-labels=[KEY=VALUE,...]` | FLAGS | List of label KEY=VALUE pairs to update. |
+| `gcloud bms instances update` | `--clear-labels` | FLAGS | Remove all labels. |
+| `gcloud bms instances update` | `--remove-labels=[KEY,...]` | FLAGS | List of label keys to remove. |
+| `gcloud alpha bms instances auth-info` | `INSTANCE` | POSITIONAL ARGUMENTS | ID of the instance or fully qualified identifier for the instance. |
+| `gcloud alpha bms instances auth-info` | `--region=REGION` | POSITIONAL ARGUMENTS | Region of the resource. |
+| `gcloud alpha bms instances disable-hyperthreading` | `INSTANCE` | POSITIONAL ARGUMENTS | ID of the instance or fully qualified identifier for the instance. |
+| `gcloud alpha bms instances disable-hyperthreading` | `--region=REGION` | POSITIONAL ARGUMENTS | Region of the resource. |
+| `gcloud alpha bms instances disable-hyperthreading` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud alpha bms instances enable-hyperthreading` | `INSTANCE` | POSITIONAL ARGUMENTS | ID of the instance or fully qualified identifier for the instance. |
+| `gcloud alpha bms instances enable-hyperthreading` | `--region=REGION` | POSITIONAL ARGUMENTS | Region of the resource. |
+| `gcloud alpha bms instances enable-hyperthreading` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud alpha bms instances reimage` | `INSTANCE` | POSITIONAL ARGUMENTS | ID of the instance or fully qualified identifier for the instance. |
+| `gcloud alpha bms instances reimage` | `--region=REGION` | POSITIONAL ARGUMENTS | Region of the resource. |
+| `gcloud alpha bms instances reimage` | `--os-image=OS_IMAGE` | REQUIRED FLAGS | OS image to install on the server. |
+| `gcloud alpha bms instances reimage` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud alpha bms instances reimage` | `--kms-crypto-key-version=KMS_CRYPTO_KEY_VERSION` | OPTIONAL FLAGS | Resource ID of a KMS CryptoKeyVersion used to encrypt the initial password. |
+| `gcloud alpha bms instances reimage` | `--ssh-keys=[SSH_KEYS,...]` | OPTIONAL FLAGS | IDs of the SSH keys or fully qualified identifiers for the SSH keys. |
+
 ## Notes
 
-- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `disable-serial-console` / `enable-serial-console` / `rename` / `reset` / `start` / `stop` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`INSTANCE_ID`), also in their descriptions. Examples that omit the `--region` of the resource that the SYNOPSIS requires (gcloud 593.0.0 otherwise fails with "Error parsing [...]") add `--region=REGION`.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `auth-info` / `disable-hyperthreading` / `disable-serial-console` / `enable-hyperthreading` / `enable-serial-console` / `reimage` / `rename` / `reset` / `start` / `stop` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`INSTANCE_ID`), also in their descriptions. Examples that omit the `--region` of the resource that the SYNOPSIS requires (gcloud 593.0.0 otherwise fails with "Error parsing [...]") add `--region=REGION`.
+- Corrected from the official docs: the second `reimage` example in `gcloud help` uses `--kms-key-version`, which is not a flag of the command (the SYNOPSIS and the table above define `--kms-crypto-key-version`), so a copied command fails with an unrecognized argument; the example here uses `--kms-crypto-key-version` (Adapted).
 - Corrected from the official docs (labels examples in flag descriptions): the `--clear-labels` examples in the flag descriptions of `gcloud bms instances update` (added: `INSTANCE_ID --region=REGION --project=PROJECT_ID`) give only the command and the labels flags, without the resource and the arguments that the SYNOPSIS requires (they are the common labels help of gcloud); the examples here add them as the SYNOPSIS placeholders, plus `--project=PROJECT_ID` so that the command does not act on the `core/project` property. Replace them with your values.
 - Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
-- Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
+- The EXAMPLES of alpha / beta commands that have no GA version (under the beta command when it exists, otherwise under the alpha command) are verbatim from `gcloud alpha|beta <command> --help` of Google Cloud CLI 593.0.0 (retrieved 2026-12-01), except the examples and flag descriptions marked Adapted (see the Corrected lines above).
+- Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14): the NAME and SYNOPSIS of every command and the full help text of GA commands; the EXAMPLES of alpha / beta commands that have no GA version come from their `--help` (see the EXAMPLES line). Release tracks on this page: alpha, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/bms/instances (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)

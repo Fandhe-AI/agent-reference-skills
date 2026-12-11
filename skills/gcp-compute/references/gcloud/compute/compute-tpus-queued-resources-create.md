@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud compute tpus queued-resources create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder, also in its description; the `--data-disk` example in its description names the project with the `PROJECT_ID` placeholder and is written on one line (the official text breaks the `source=...,mode=...` value across lines, which a shell reads as two arguments); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute tpus queued-resources create - create a Queued Resource
@@ -41,17 +43,17 @@ DESCRIPTION
 
 EXAMPLES
     To create a Queued Resource with ID my-queued-resource in zone
-    us-central2-b and project my-project, run:
+    us-central2-b and project PROJECT_ID, run:
 
         $ gcloud compute tpus queued-resources create my-queued-resource \
             --accelerator-type=v4-8 --runtime-version=v2-alpha-tpuv4 \
-            --node-id=my-node-001 --zone=us-central2-b --project=my-project
+            --node-id=my-node-001 --zone=us-central2-b --project=PROJECT_ID
 
     To create a Queued Resource with multiple nodes, run:
 
         $ gcloud compute tpus queued-resources create my-queued-resource \
             --accelerator-type=v4-8 --runtime-version=v2-alpha-tpuv4 \
-            --node-count=2 --zone=us-central2-b --project=my-project
+            --node-count=2 --zone=us-central2-b --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Queued resource resource - The Queued Resource you want to create. The
@@ -172,8 +174,7 @@ OPTIONAL FLAGS
 
             $ gcloud compute tpus queued-resources create \
                 --data-disk \
-                source=projects/my-project/zones/us-central1-c/disks/my-disk,\
-            mode=read-only
+                source=projects/PROJECT_ID/zones/us-central1-c/disks/my-disk,mode=read-only
 
         The following keys are allowed:
 
@@ -337,10 +338,52 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud compute tpus queued-resources create` | `QUEUED_RESOURCE` | POSITIONAL ARGUMENTS | ID of the queued\_resource or fully qualified identifier for the queued\_resource. |
+| `gcloud compute tpus queued-resources create` | `--zone=ZONE` | POSITIONAL ARGUMENTS | The compute/zone of the Cloud TPU. |
+| `gcloud compute tpus queued-resources create` | `--runtime-version=RUNTIME_VERSION` | REQUIRED FLAGS | Runtime version for the TPU, such as tpu-ubuntu2204-base. |
+| `gcloud compute tpus queued-resources create` | `--accelerator-type=ACCELERATOR_TYPE` | REQUIRED FLAGS | Accelerator type for the TPU. |
+| `gcloud compute tpus queued-resources create` | `--topology=TOPOLOGY` | REQUIRED FLAGS | Chip topology for TPU. |
+| `gcloud compute tpus queued-resources create` | `--type=TYPE` | REQUIRED FLAGS | Type of TPU. |
+| `gcloud compute tpus queued-resources create` | `--node-id=NODE_ID` | REQUIRED FLAGS | Unqualified node identifier used to identify the node in the project once provisioned. |
+| `gcloud compute tpus queued-resources create` | `--node-count=NODE_COUNT` | REQUIRED FLAGS | The number of nodes in a multislice provision, also used to generate the qualified name for nodes in the provision. |
+| `gcloud compute tpus queued-resources create` | `--node-prefix=NODE_PREFIX` | REQUIRED FLAGS | Node prefix used to generate the qualified name of each node the multislice node provision. |
+| `gcloud compute tpus queued-resources create` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud compute tpus queued-resources create` | `--boot-disk=[KEY=VALUE,...]` | OPTIONAL FLAGS | Specifies the boot disk configuration. |
+| `gcloud compute tpus queued-resources create` | `--data-disk=[mode=MODE],[source=SOURCE]` | OPTIONAL FLAGS | Additional data disks for the TPU VM. |
+| `gcloud compute tpus queued-resources create` | `--description=DESCRIPTION` | OPTIONAL FLAGS | Text description of the TPU. |
+| `gcloud compute tpus queued-resources create` | `--guaranteed` | OPTIONAL FLAGS | If provided, the Node requested here will only be scheduled at the 'guaranteed' tier. |
+| `gcloud compute tpus queued-resources create` | `--internal-ips` | OPTIONAL FLAGS | Indicates that the IP addresses for the node should be internal. |
+| `gcloud compute tpus queued-resources create` | `--labels=[KEY=VALUE,...]` | OPTIONAL FLAGS | Resource labels to represent user-provided metadata. |
+| `gcloud compute tpus queued-resources create` | `--metadata=[KEY=VALUE,...]` | OPTIONAL FLAGS | List of comma-separated metadata key-value pairs for the Cloud TPU VM node. |
+| `gcloud compute tpus queued-resources create` | `--metadata-from-file=[KEY=VALUE,...]` | OPTIONAL FLAGS | Same as --metadata except the value for the entry will be read from a local file. |
+| `gcloud compute tpus queued-resources create` | `--network=NETWORK` | OPTIONAL FLAGS | Network that this TPU will be a part of. Default: "default". |
+| `gcloud compute tpus queued-resources create` | `--range=RANGE` | OPTIONAL FLAGS | CIDR range for the TPU. |
+| `gcloud compute tpus queued-resources create` | `--reserved` | OPTIONAL FLAGS | Specifies the request should be scheduled on reserved capacity. |
+| `gcloud compute tpus queued-resources create` | `--scopes=[SCOPES,...]` | OPTIONAL FLAGS | List of comma-separated scopes to be made available for the service account. |
+| `gcloud compute tpus queued-resources create` | `--service-account=SERVICE_ACCOUNT` | OPTIONAL FLAGS | Email address of the service account. |
+| `gcloud compute tpus queued-resources create` | `--shielded-secure-boot` | OPTIONAL FLAGS | Specifies that the TPU instances are created with secure boot enabled. |
+| `gcloud compute tpus queued-resources create` | `--spot` | OPTIONAL FLAGS | If provided, the Node requested here will be created as Spot VMs. |
+| `gcloud compute tpus queued-resources create` | `--subnetwork=SUBNETWORK` | OPTIONAL FLAGS | Subnetwork that this TPU will be a part of. |
+| `gcloud compute tpus queued-resources create` | `--tags=[TAGS,...]` | OPTIONAL FLAGS | Tags to apply to the TPU Node. |
+| `gcloud compute tpus queued-resources create` | `--valid-after-duration=VALID_AFTER_DURATION` | OPTIONAL FLAGS | A duration before which the TPU must not be provisioned, relative to the current time. |
+| `gcloud compute tpus queued-resources create` | `--valid-after-time=VALID_AFTER_TIME` | OPTIONAL FLAGS | An absolute time before which the TPU must not be provisioned. |
+| `gcloud compute tpus queued-resources create` | `--valid-until-duration=VALID_UNTIL_DURATION` | OPTIONAL FLAGS | A duration after which the TPU must not be provisioned, relative to the current time. |
+| `gcloud compute tpus queued-resources create` | `--valid-until-time=VALID_UNTIL_TIME` | OPTIONAL FLAGS | An absolute time after which resources must not be created. |
+| `gcloud compute tpus queued-resources create` | `--reservation-host-folder=RESERVATION_HOST_FOLDER` | OPTIONAL FLAGS | The folder hosting the reservation that the TPU should use. |
+| `gcloud compute tpus queued-resources create` | `--reservation-host-organization=RESERVATION_HOST_ORGANIZATION` | OPTIONAL FLAGS | The organization hosting the reservation that the TPU should use. |
+| `gcloud compute tpus queued-resources create` | `--reservation-host-project=RESERVATION_HOST_PROJECT` | OPTIONAL FLAGS | The project hosting the reservation that the TPU should use. |
+
 ## Notes
 
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
+- Corrected from the official docs: the value example in the `--data-disk` flag description names a fixed project (such as `my-project`) in the full resource name; this page writes the placeholder `PROJECT_ID` there (Adapted). Replace it with your value.
+- Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/tpus/queued-resources/create (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

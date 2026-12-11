@@ -246,8 +246,28 @@ SYNOPSIS
         [--global | --region=REGION] [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud compute forwarding-rules update` | `NAME` | POSITIONAL ARGUMENTS | Name of the forwarding rule to operate on. |
+| `gcloud compute forwarding-rules update` | `--allow-global-access` | FLAGS | If True, then clients from all regions can access this internal forwarding rule. |
+| `gcloud compute forwarding-rules update` | `--allow-psc-global-access` | FLAGS | If specified, clients from all regions can access this Private Service Connect forwarding rule. |
+| `gcloud compute forwarding-rules update` | `--external-managed-backend-bucket-migration-testing-percentage=EXTERNAL_MANAGED_BACKEND_BUCKET_MIGRATION_TESTING_PERCENTAGE` | FLAGS | Determines the fraction of requests that should be processed by the Global external Application Load Balancer. |
+| `gcloud compute forwarding-rules update` | `--load-balancing-scheme=LOAD_BALANCING_SCHEME` | FLAGS | Only for the Global external Application Load Balancer migration. |
+| `gcloud compute forwarding-rules update` | `--metadata-filter=[filter-labels=FILTER-LABELS],[filter-match-criteria=FILTER-MATCH-CRITERIA]` | FLAGS | Opaque filter criteria used by load balancer to restrict routing configuration to a limited set of xDS compliant clients. |
+| `gcloud compute forwarding-rules update` | `--source-ip-ranges=SOURCE_IP_RANGE,[...]` | FLAGS | List of comma-separated IP addresses or IP ranges. |
+| `gcloud compute forwarding-rules update` | `--update-labels=[KEY=VALUE,...]` | FLAGS | List of label KEY=VALUE pairs to update. |
+| `gcloud compute forwarding-rules update` | `--clear-external-managed-backend-bucket-migration-state` | FLAGS | Clears current state of external managed migration. |
+| `gcloud compute forwarding-rules update` | `--external-managed-backend-bucket-migration-state=EXTERNAL_MANAGED_BACKEND_BUCKET_MIGRATION_STATE` | FLAGS | Specifies the migration state. |
+| `gcloud compute forwarding-rules update` | `--clear-labels` | FLAGS | Remove all labels. |
+| `gcloud compute forwarding-rules update` | `--remove-labels=[KEY,...]` | FLAGS | List of label keys to remove. |
+| `gcloud compute forwarding-rules update` | `--global` | FLAGS | If set, the forwarding rule is global. |
+| `gcloud compute forwarding-rules update` | `--region=REGION` | FLAGS | Region of the forwarding rule to operate on. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
 - Corrected from the official docs (labels examples in flag descriptions): the `--clear-labels` examples in the flag descriptions of `gcloud compute forwarding-rules update` (added: `NAME --project=PROJECT_ID`) give only the command and the labels flags, without the resource and the arguments that the SYNOPSIS requires (they are the common labels help of gcloud); the examples here add them as the SYNOPSIS placeholders, plus `--project=PROJECT_ID` so that the command does not act on the `core/project` property. Replace them with your values.
 - Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.

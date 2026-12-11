@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud network-connectivity regional-endpoints create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud network-connectivity regional-endpoints create - create a new
@@ -34,7 +36,8 @@ EXAMPLES
             my-regional-endpoint --region=us-central1 \
             [--address=my-address] [--network=my-network] \
             [--subnetwork=my-subnet] \
-            --target-google-api=my-target-endpoint [--enable-global-access]
+            --target-google-api=my-target-endpoint [--enable-global-access] \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      RegionalEndpoint resource - Name of the regional endpoint to be created.
@@ -134,10 +137,13 @@ gcloud network-connectivity regional-endpoints create my-regional-endpoint \
     --network=my-network \
     --subnetwork=my-subnet \
     --target-google-api=my-target-endpoint \
-    --enable-global-access
+    --enable-global-access \
+    --project=PROJECT_ID
 ```
 
 ### gcloud network-connectivity regional-endpoints delete
+
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`REGIONAL_ENDPOINT_ID`), also in its description; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -152,10 +158,11 @@ DESCRIPTION
     Delete the specified regional endpoint.
 
 EXAMPLES
-    To delete a regional endpoint named 'my-regional-endpoint' in us-central1:
+    To delete a regional endpoint named 'REGIONAL_ENDPOINT_ID' in us-central1:
 
         $ gcloud network-connectivity regional-endpoints delete \
-            my-regional-endpoint --region=us-central1
+            REGIONAL_ENDPOINT_ID --region=us-central1 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      RegionalEndpoint resource - Name of the regional endpoint to be deleted.
@@ -215,6 +222,8 @@ NOTES
 
 ### gcloud network-connectivity regional-endpoints describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`REGIONAL_ENDPOINT_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud network-connectivity regional-endpoints describe - describe a
@@ -228,11 +237,12 @@ DESCRIPTION
     Retrieve and display details about a regional endpoint.
 
 EXAMPLES
-    Display details about a regional endpoint named 'my-regional-endpoint' in
+    Display details about a regional endpoint named 'REGIONAL_ENDPOINT_ID' in
     us-central1:
 
         $ gcloud network-connectivity regional-endpoints describe \
-            my-regional-endpoint --region=us-central1 [--project=my-project]
+            REGIONAL_ENDPOINT_ID --region=us-central1 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      RegionalEndpoint resource - Name of the regional endpoint to be described.
@@ -288,9 +298,9 @@ NOTES
 Adapted (not in the official docs): runnable form of the example(s) above: the corrections listed in Notes are applied.
 
 ```bash
-gcloud network-connectivity regional-endpoints describe my-regional-endpoint \
+gcloud network-connectivity regional-endpoints describe REGIONAL_ENDPOINT_ID \
     --region=us-central1 \
-    --project=my-project
+    --project=PROJECT_ID
 ```
 
 ### gcloud network-connectivity regional-endpoints list
@@ -440,12 +450,40 @@ SYNOPSIS
         [--sort-by=[FIELD,...]] [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud network-connectivity regional-endpoints create` | `REGIONAL_ENDPOINT` | POSITIONAL ARGUMENTS | ID of the regionalEndpoint or fully qualified identifier for the regionalEndpoint. |
+| `gcloud network-connectivity regional-endpoints create` | `--region=REGION` | POSITIONAL ARGUMENTS | The location Id. |
+| `gcloud network-connectivity regional-endpoints create` | `--target-google-api=TARGET_GOOGLE_API` | REQUIRED FLAGS | The service endpoint the regional endpoint will connect to. |
+| `gcloud network-connectivity regional-endpoints create` | `--address=ADDRESS` | OPTIONAL FLAGS | The IP Address of the Regional Endpoint. |
+| `gcloud network-connectivity regional-endpoints create` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud network-connectivity regional-endpoints create` | `--description=DESCRIPTION` | OPTIONAL FLAGS | Description of the regional endpoint. |
+| `gcloud network-connectivity regional-endpoints create` | `--enable-global-access` | OPTIONAL FLAGS | Whether the REGIONAL or GLOBAL access is enabled. |
+| `gcloud network-connectivity regional-endpoints create` | `--labels=[KEY=VALUE,...]` | OPTIONAL FLAGS | List of label KEY=VALUE pairs to add. |
+| `gcloud network-connectivity regional-endpoints create` | `--network=NETWORK` | OPTIONAL FLAGS | Consumer's VPC network that this regional endpoint belongs to. |
+| `gcloud network-connectivity regional-endpoints create` | `--subnetwork=SUBNETWORK` | OPTIONAL FLAGS | The name of the subnetwork from which the IP address will be allocated. |
+| `gcloud network-connectivity regional-endpoints delete` | `REGIONAL_ENDPOINT` | POSITIONAL ARGUMENTS | ID of the regionalEndpoint or fully qualified identifier for the regionalEndpoint. |
+| `gcloud network-connectivity regional-endpoints delete` | `--region=REGION` | POSITIONAL ARGUMENTS | The location Id. |
+| `gcloud network-connectivity regional-endpoints delete` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud network-connectivity regional-endpoints describe` | `REGIONAL_ENDPOINT` | POSITIONAL ARGUMENTS | ID of the regionalEndpoint or fully qualified identifier for the regionalEndpoint. |
+| `gcloud network-connectivity regional-endpoints describe` | `--region=REGION` | POSITIONAL ARGUMENTS | The location Id. |
+| `gcloud network-connectivity regional-endpoints list` | `--region=REGION` | REQUIRED FLAGS | ID of the region or fully qualified identifier for the region. |
+| `gcloud network-connectivity regional-endpoints list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud network-connectivity regional-endpoints list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud network-connectivity regional-endpoints list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud network-connectivity regional-endpoints list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`REGIONAL_ENDPOINT_ID`), also in their descriptions.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
 - Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): optional flags shown in square brackets in the example are written without the brackets.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/network-connectivity/regional-endpoints (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
