@@ -92,7 +92,6 @@ The following SDKs support the features and settings described in this topic. An
 - Mechanical change: the source's bold callout labels (Note, Warning) are written as GitHub alerts (`> [!NOTE]` etc.); the text is unchanged.
 - Mechanical change: the source section "Support by AWS SDKs and tools" is placed under `## Options / Props` as a sub-section.
 - Adapted from the official docs: the note on credential renewal is limited to credentials that AWS refreshes, because static temporary credentials in environment variables or the shared `credentials` file have no refresh source. The line is placed outside the official NOTE callout so that the callout stays verbatim.
-- Caution: the credential values in the examples are placeholders from the AWS documentation, not real credentials; do not commit real AWS credentials to a repository.
 
 ## Related
 

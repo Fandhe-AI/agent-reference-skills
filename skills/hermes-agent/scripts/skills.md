@@ -127,9 +127,11 @@ hermes skills tap
 
 ## 注記
 
+v1.0.0 の変更: スキルカードの Install in Hermes ボタンは Hermes Marketplace に移り、Desktop は `official/...` / `clawhub/...` などソース修飾付きのターゲットを受け付ける（同じ識別子を `hermes skills install <identifier>` に渡せる）。セッション中のスキル再読み込みは `/reload skills`（v0.23 は `/reload-skills`）。`skill_manage` の write_approval ゲートは、汎用ファイルツールやターミナルによるスキルファイルの直接編集には効かない。
+
 `hermes sync` コマンドの削除は、v0.22.2 の公式ドキュメント内で確認できなかったため記載しない。
 
 v0.23 の変更: インストール例を `official/migration/openclaw-migration`（optional skills カタログから削除済み。OpenClaw 移行は `hermes import-agent openclaw`）から `official/mcp/fastmcp` に変更した。信頼できる（`trusted`）レジストリに `wandb/skills`・`qdrant/skills`・`pinecone-io/skills`・`makenotion/skills`・`Airtable/skills`・`Shopify/Shopify-AI-Toolkit` が追加された。`hermes skills` のサブコマンド自体は変更なし。
 
-- Source: https://hermes-agent.nousresearch.com/docs/reference/cli-commands (pinned to v0.23.1)
-- Source: https://hermes-agent.nousresearch.com/docs/user-guide/features/skills (pinned to v0.23.1)
+- Source: https://hermes-agent.nousresearch.com/docs/reference/cli-commands (pinned to v1.0.0, retrieved 2026-12-09)
+- Source: https://hermes-agent.nousresearch.com/docs/user-guide/features/skills (pinned to v1.0.0, retrieved 2026-12-09)

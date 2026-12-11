@@ -28,7 +28,7 @@ wrangler ai-search search my-instance --query "What is Cloudflare?"
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
 | Workers API | guide | — | See get-started-workers.md. |
-| CLI | guide | — | See get-started-wrangler.md. |
+| CLI | guide | — | See get-started-cli.md. |
 | REST API | guide | — | See get-started-rest-api.md. |
 | Python SDK | guide | — | See get-started-python-sdk.md. |
 
@@ -41,6 +41,6 @@ wrangler ai-search search my-instance --query "What is Cloudflare?"
 ## Related
 
 - [Workers binding guide](./get-started-workers.md)
-- [Wrangler guide](./get-started-wrangler.md)
+- [CLI guide](./get-started-cli.md)
 - [REST API guide](./get-started-rest-api.md)
 - [Python SDK guide](./get-started-python-sdk.md)

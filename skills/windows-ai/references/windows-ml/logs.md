@@ -96,8 +96,10 @@ CPU Fallback (2024/01/15 10:30:45.600):
 - Start tracing before you start your application when you can. With Windows ML 2.8 and later, a trace that starts after your application is running still includes the Windows ML runtime state. If you already have an ETL file, skip to the rundown step.
 - Keep tracing sessions as short as possible to minimize ETL file size and processing time; `-filemode` writes traces directly to disk.
 - Troubleshooting: "wpaexporter.exe not found" means install Windows Performance Toolkit (run PowerShell as Administrator); "wpaexporter.exe failed with exit code" means check that `-EtlFilePath` points to a complete ETL file and `-WpaProfilePath` to `WindowsMLProfile.wpaProfile`; "Access denied" when starting WPR means run PowerShell as Administrator.
+- `Assigned Nodes` in an `EP Device Usage` entry is the provider-wide total, not a per-device count: when a provider exposes multiple devices, each device entry repeats that total, so count each provider only once (summing its device entries double-counts nodes). These entries don't establish how the provider's nodes are split across its devices.
+- The script counts each provider once when calculating CPU fallback. If a provider with assigned nodes exposes both CPU and accelerator devices, the result is `UNKNOWN` because its node count doesn't identify how many nodes ran on each device.
 - Tips: start tracing just before the scenario and stop immediately after, reproduce specific issues, and close unnecessary applications to reduce noise.
-- Source: https://learn.microsoft.com/en-us/windows/ai/new-windows-ml/logs (retrieved 2026-11-14)
+- Source: https://learn.microsoft.com/en-us/windows/ai/new-windows-ml/logs (retrieved 2026-12-10; page updated 2026-11-30)
 
 ## Related
 

@@ -127,6 +127,48 @@ curl "$WORKER_URL/sandboxes/claude-1/task"
 curl "$WORKER_URL/sandboxes/claude-1/diff"
 ```
 
+`cloudflare.config.ts` (Cloudflare CLI):
+
+```ts
+import { bindings, defineConfig, defineContainer, exports } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+const agentSandbox = defineContainer({
+	name: "sandbox-coding-agent-agentsandbox",
+	schedulingPolicy: "durable-object",
+	images: {
+		agent: {
+			dockerfile: "./Dockerfile",
+		},
+	},
+});
+
+export default defineConfig({
+	worker: {
+		name: "sandbox-coding-agent",
+		entrypoint,
+		compatibilityDate: "$today",
+		compatibilityFlags: ["nodejs_compat"],
+		observability: {
+			enabled: true,
+		},
+		env: {
+			AI_GATEWAY_ACCOUNT_ID: bindings.text("<ACCOUNT_ID>"),
+			AI_GATEWAY_ID: bindings.text("default"),
+			MODEL: bindings.text("claude-sonnet-5"),
+			AI_GATEWAY_TOKEN: bindings.secret(),
+		},
+		exports: {
+			AgentSandbox: exports.durableObject({
+				storage: "sqlite",
+				container: agentSandbox,
+			}),
+		},
+	},
+	containers: [agentSandbox],
+});
+```
+
 ## Notes
 
 - Prerequisites: the `sandbox-coding-agent` project from the runner page, plus Anthropic credentials in AI Gateway (Unified Billing credits or an Anthropic API key stored as a provider key).

@@ -101,4 +101,4 @@ export default defineConfig({
 }
 ```
 
-- Source: https://hono.dev/examples/cloudflare-vitest (honojs/website@20aab4e0, retrieved 2026-11-14).
+- Source: https://hono.dev/examples/cloudflare-vitest (honojs/website@b82c004, retrieved 2026-12-10).

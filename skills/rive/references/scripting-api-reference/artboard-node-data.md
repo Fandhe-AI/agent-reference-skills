@@ -14,7 +14,8 @@ end
 -- NodeReadData fields
 print(node.position.x, node.position.y, node.rotation, node.scaleX, node.scaleY)
 local path = node:asPath()   -- PathData? if this node is a Path
-local paint = node:asPaint() -- Paint? if this node is a ShapePaint (coming soon)
+local paint = node:asPaint() -- Paint? (path effect `update` only)
+local min, max = node:worldBounds()
 ```
 
 ## Options / Props
@@ -30,9 +31,17 @@ local paint = node:asPaint() -- Paint? if this node is a ShapePaint (coming soon
 | `x` / `y` | `number` | Local position components |
 | `scaleX` / `scaleY` | `number` | Local scale components |
 | `worldTransform` | read-only | World transform matrix (`xx, xy, yx, yy, tx, ty`) |
-| `paint` | — | Paint trait for Path nodes (coming soon) |
+| `paint` | `Paint?` | The stroke or fill a path effect applies to, on the node its `update` receives; otherwise nil. Same as `asPaint()` |
 | `asPath() -> PathData?` | — | This node as PathData, if it is a Path |
-| `asPaint() -> Paint?` | — | This node as Paint, if it is a ShapePaint (coming soon) |
+| `asPaint() -> Paint?` | — | The stroke or fill a path effect applies to, on the node its `update` receives; otherwise nil |
+| `bounds() -> (Vector, Vector)` | — | The node's own box in its local space as minimum and maximum points (layout box, shape / path / image extent, text layout box, shown nested artboard); both zero for a node with no size such as a group or bone |
+| `worldBounds() -> (Vector, Vector)` | — | The node's box in its artboard's space: `bounds` through the world transform, as the min and max points of the area it covers; a node with no size covers just its origin |
+
+## Notes
+
+- `paint` / `asPaint()` were "coming soon" in earlier docs; the current page describes them as returning the stroke or fill a path effect applies to.
+- See [artboard-view.md](./artboard-view.md) for `ArtboardView` and `NodeRef`, which hand out `NodeData`.
+- Source: https://rive.app/docs/scripting/api-reference/artboards/node-read-data.md (fetched 2026-12-10)
 
 ## Related
 

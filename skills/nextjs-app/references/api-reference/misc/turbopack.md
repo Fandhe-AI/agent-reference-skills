@@ -27,7 +27,7 @@ module.exports = {
 | turbopack.root | string | Filesystem root directory Turbopack uses to resolve modules (needed for `npm link`/monorepo setups). |
 | experimental.turbopackFileSystemCacheForDev | boolean | Enable filesystem cache for the dev server. Default `true` (dev). |
 | experimental.turbopackFileSystemCacheForBuild | boolean | Enable filesystem cache for builds. Default `true` (build); set `false` when the build environment does not preserve `.next/cache` between builds. |
-| experimental.turbopackGc | boolean \| object | Remove unreachable work from memory and the persistent cache. Default `false`. |
+| experimental.turbopackGc | boolean \| object | Remove unreachable work from memory and the persistent cache. Default `true` (since `v16.5.0`; `false` before). |
 | experimental.turbopackLazyDynamicImports | boolean | Compile client-side dynamic import targets when the browser first requests them. Default `false` (dev only). |
 | experimental.turbopackLazyDynamicImportsSSR | boolean | Compile dynamic import targets when server rendering first reaches them. Default `false` (dev only). |
 | experimental.turbopackPluginRuntimeStrategy | `'childProcesses' \| 'workerThreads' \| 'forceWorkerThreads'` | Whether Node.js evaluation (loaders, Babel, PostCSS) runs in child processes or worker threads. Default `'childProcesses'`. |
@@ -47,6 +47,6 @@ module.exports = {
 - Zero-config support: JS/TS/JSX/TSX, ESNext, CommonJS & ESM, Fast Refresh, React Server Components, global CSS, CSS Modules (via Lightning CSS), CSS nesting, `@import`, PostCSS, Sass (no custom `sassOptions.functions`), static asset & JSON imports, `tsconfig.json` path aliases.
 - Automatic root layout creation in the App Router is not supported; Turbopack instructs you to create it manually.
 - Webpack plugins are not supported (webpack loaders are, via `turbopack.rules`); `webpack()` config in `next.config.js` is ignored — use the `turbopack` key instead.
-- Magic comments `webpackIgnore`, `turbopackIgnore`, `turbopackOptional` apply to dynamic `import()`, `require()`, `require.resolve()`, and `new Worker()` (not static `import`).
+- Magic comments `webpackIgnore`, `turbopackIgnore`, `turbopackOptional` apply to dynamic `import()`, `require()`, `require.resolve()`, `new Worker()`, and `new URL()` (not static `import`).
 - Legacy Sass `~` imports from `node_modules` are not supported; drop the `~` or add a `turbopack.resolveAlias` mapping (`'~*': '*'`).
 - Generate a trace file for perf/memory debugging with `NEXT_TURBOPACK_TRACING=1 next dev` (writes `.next/dev/trace-turbopack`).

@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/manage-claude/wif-providers/github-actions / last verified: 2026-08-07 -->
+<!-- source: https://platform.claude.com/docs/en/manage-claude/wif-providers/github-actions / last verified: 2026-12-10 -->
 
 # Use WIF with GitHub Actions
 
@@ -34,6 +34,8 @@ steps:
 - Token also carries `repository`, `repository_owner`, `ref`, `sha`, `workflow`, `actor`, `event_name` — matchable via `claims`.
 - Each GitHub-issued token expires roughly 5 minutes after issuance; the request endpoint stays valid for the whole job, so re-fetch as needed (or wrap in a background loop) for long-running jobs.
 - Scoping warning: `subject_prefix` of `repo:your-org/*` alone matches every repo in the org, and without a `ref` constraint also matches `pull_request` runs from forks. Pin to a single repo (`repo:your-org/your-repo:*`), add `claims.ref` for a protected branch, and add `claims.repository_owner` as defense in depth.
+- When the federation rule covers all workspaces or more than one, the token exchange must carry `workspace_id` (`ANTHROPIC_WORKSPACE_ID`; for the `ant` CLI, set `ANTHROPIC_PROFILE` to a federation profile that sets `workspace_id`)
+- Source: https://platform.claude.com/docs/en/manage-claude/wif-providers/github-actions (retrieved 2026-12-10)
 
 ## Related
 

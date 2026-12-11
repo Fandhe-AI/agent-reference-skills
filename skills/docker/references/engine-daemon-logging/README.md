@@ -3,6 +3,7 @@
 | Name | Description | Path |
 |------|-------------|------|
 | Alternative container runtimes | Use runtimes other than runc (default under containerd) with Docker Engine: containerd shims, or runc drop-in replacements. | [alternative-runtimes.md](./alternative-runtimes.md) |
+| Manage jobs in Docker Engine (experimental) | Turn on the jobs extension in Docker Engine so Docker Compose can run one-shot and cron-scheduled jobs. | [daemon-jobs.md](./daemon-jobs.md) |
 | Read the daemon logs | Where to find daemon logs, how to enable debugging, and how to force a stack trace. | [daemon-logs.md](./daemon-logs.md) |
 | Docker daemon configuration overview | How to customize the Docker daemon, `dockerd`, with a JSON configuration file or startup flags. | [daemon-overview.md](./daemon-overview.md) |
 | Daemon proxy configuration | Configure the Docker daemon to reach Docker Hub, other registries, and other swarm nodes through an HTTP/HTTPS proxy. | [daemon-proxy.md](./daemon-proxy.md) |

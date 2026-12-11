@@ -43,13 +43,13 @@ const nextConfig: NextConfig = {
 }
 ```
 
-Set `devIndicators: false` to hide it entirely (compile/runtime errors still surface).
+Set `devIndicators: false` to hide the idle indicator. Compile errors, runtime errors, and Insights still appear, and the DevTools menu can be opened whenever a diagnostic badge is visible. To hide it temporarily from the browser, use **Show indicator** in the DevTools Preferences (Next.js DevTools guide).
 
 | Name | Type | Description |
 |------|------|-------------|
-| `position` | `'bottom-left' \| 'bottom-right' \| 'top-left' \| 'top-right'` | Where the indicator renders. Default `bottom-left`. |
+| `position` | `'bottom-left' \| 'bottom-right' \| 'top-left' \| 'top-right'` | Where the indicator initially appears. Default `bottom-left`; the position can also be changed in the browser by dragging the badge or via the DevTools Position preference. |
 
-- Use `next build --debug` to check whether a route is static (`○`) or dynamic (`ƒ`) if the indicator marks it unexpectedly.
+- For an indicator that marks a route as dynamic unexpectedly, see "Route information in DevTools" in the Next.js DevTools guide (Static/Dynamic label and its relation to Cache Components); the `next build --debug` troubleshooting steps were removed from this page in `v16.5.1`.
 - `appIsrStatus`, `buildActivity`, `buildActivityPosition` were deprecated in `15.2.0` and removed in `16.0.0`.
 
 ## httpAgentOptions

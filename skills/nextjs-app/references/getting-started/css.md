@@ -42,7 +42,7 @@ export default function Page() {
 
 | Name | Type | Description |
 |------|------|-------------|
-| Tailwind CSS | utility-first framework | Installed via `tailwindcss` + `@tailwindcss/postcss`; imported with `@import 'tailwindcss'` in global CSS |
+| Tailwind CSS | utility-first framework | Installed via `tailwindcss` + `@tailwindcss/turbopack` (loader registered in `turbopack.rules`); with webpack (`--webpack`) or Rspack use `@tailwindcss/postcss` instead; imported with `@import 'tailwindcss'` in global CSS |
 | CSS Modules | `*.module.css` | Locally scoped class names, avoids naming collisions |
 | Global CSS | `*.css` imported in root layout | Applies to every route; recommended only for truly global styles |
 | External stylesheets | npm package CSS | Importable anywhere in `app`, e.g. `bootstrap/dist/css/bootstrap.css` |
@@ -54,6 +54,38 @@ export default function Page() {
 - Global styles don't get removed on route navigation (React/Suspense stylesheet integration), which can cause conflicts — prefer Tailwind/CSS Modules for scoped styling
 - In development, CSS updates apply instantly via Fast Refresh; in production, CSS is concatenated into minified, code-split files
 - Sass and CSS-in-JS are supported via separate guides
+
+### Tailwind CSS setup (v16.5)
+
+`create-next-app` generates the Turbopack setup by default, and the PostCSS setup when you choose Rspack. Install `tailwindcss` and `@tailwindcss/turbopack` (for example `npm install -D tailwindcss @tailwindcss/turbopack`), then add the loader to `turbopack.rules` in your `next.config` file:
+
+```ts filename="next.config.ts"
+import type { NextConfig } from 'next'
+
+const nextConfig: NextConfig = {
+  turbopack: {
+    rules: {
+      '*.css': {
+        loaders: ['@tailwindcss/turbopack'],
+      },
+    },
+  },
+}
+
+export default nextConfig
+```
+
+If you build with webpack (`--webpack`) or Rspack, install `@tailwindcss/postcss` instead of `@tailwindcss/turbopack`, skip the `turbopack.rules` entry, and add the PostCSS plugin to a `postcss.config.mjs` file:
+
+```js filename="postcss.config.mjs"
+export default {
+  plugins: {
+    '@tailwindcss/postcss': {},
+  },
+}
+```
+
+- Source: https://nextjs.org/docs/app/getting-started/css (v16.5.1)
 
 ## Related
 

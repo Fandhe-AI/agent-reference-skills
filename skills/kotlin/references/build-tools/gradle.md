@@ -11,9 +11,9 @@ Gradle is a build system that downloads required dependencies, packages your cod
 ```kotlin
 plugins {
     // Replace `<...>` with the plugin name appropriate for your target environment
-    kotlin("<...>") version "2.4.21"
+    kotlin("<...>") version "2.5.0"
     // For example, if your target environment is JVM:
-    // kotlin("jvm") version "2.4.21"
+    // kotlin("jvm") version "2.5.0"
 }
 ```
 

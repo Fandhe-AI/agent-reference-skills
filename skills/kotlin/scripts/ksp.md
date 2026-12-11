@@ -4,7 +4,7 @@ source: https://kotlinlang.org/docs/ksp-command-line.html
 
 # KSP
 
-Commands and related options for running Kotlin Symbol Processing (KSP 2.3.12) from the command line. KSP is normally used through the Gradle plugin; the CLI is for other build-system integrations, processor development, testing, and debugging.
+Commands and related options for running Kotlin Symbol Processing (KSP 2.3.15) from the command line. KSP is normally used through the Gradle plugin; the CLI is for other build-system integrations, processor development, testing, and debugging.
 
 ## Basic invocation
 
@@ -26,10 +26,14 @@ Entry points: `KSPJvmMain` (Kotlin/JVM and Android), `KSPJsMain` (Kotlin/JS), `K
 
 ```sh
 java -cp \
-symbol-processing-aa-2.3.12.jar:symbol-processing-common-deps-2.3.12.jar:symbol-processing-api-2.3.12.jar:kotlin-stdlib-2.4.21.jar:kotlinx-coroutines-core-jvm-1.11.0.jar \
+symbol-processing-aa-2.3.15.jar:\
+symbol-processing-common-deps-2.3.15.jar:\
+symbol-processing-api-2.3.15.jar:\
+kotlin-stdlib-2.5.0.jar:\
+kotlinx-coroutines-core-jvm-1.11.0.jar \
 com.google.devtools.ksp.cmdline.KSPJvmMain \
--language-version=2.0 \
--api-version=2.0 \
+-language-version=2.5 \
+-api-version=2.5 \
 -jvm-target=11 \
 -module-name=main \
 -source-roots=project_dir/src/kotlin/main \
@@ -43,7 +47,7 @@ com.google.devtools.ksp.cmdline.KSPJvmMain \
 path/to/processor.jar
 ```
 
-The example is verbatim from the official page with the version macros expanded (kspVersion 2.3.12, kotlinVersion 2.4.21, coroutinesVersion 1.11.0), consistent with the dependency list on the same page. Get `artifacts.zip` from https://github.com/google/ksp/releases/tag/2.3.12. Source: https://kotlinlang.org/docs/ksp-command-line.html (kotlin-web-site 2f28ab9, fetched 2026-11-14).
+The example is verbatim from the official page with the version macros expanded (kspVersion 2.3.15, kotlinVersion 2.5.0, coroutinesVersion 1.11.0, languageVersion / apiVersion 2.5), consistent with the dependency list on the same page. Get `artifacts.zip` from https://github.com/google/ksp/releases/tag/2.3.15. Source: https://kotlinlang.org/docs/ksp-command-line.html (`JetBrains/kotlin-web-site` commit `d37bdfc24c84752337ad01c57d18f3df7ee0e2e0`, retrieved 2026-12-10).
 
 ## Show available options
 
@@ -73,4 +77,4 @@ KSP configuration names are derived from the Kotlin Multiplatform source sets. S
 -incremental-log=true -incremental-log-graph-origin=<fully-qualified-name>
 ```
 
-Option fragment to add when using KSP from the CLI. DOT files are generated in the `logs` directory. The official page writes `-incremental-log.graph.origin`, but the KSP 2.3.10 CLI parser (`incrementalLogGraphOrigin` to `camelToOptionName` in KSPConfig.kt) accepts only `-incremental-log-graph-origin`. An argument that matches nothing is treated as a processor classpath entry and does not cause an error. In Gradle, use `ksp.incremental.log=true` and `ksp.incremental.log.graph.origin=<fully-qualified-name>`. Source: https://kotlinlang.org/docs/ksp-incremental.html
+Option fragment to add when using KSP from the CLI. KSP writes the graph to `kspLookupGraphOrigin.dot` in the `logs` directory. The official page (kotlin-web-site `d37bdfc`) now also writes `-incremental-log-graph-origin`; the previous pin used `-incremental-log.graph.origin`, which the KSP 2.3.10 CLI parser (`incrementalLogGraphOrigin` to `camelToOptionName` in KSPConfig.kt) does not accept. In Gradle, use `ksp.incremental.log=true` and `ksp.incremental.log.graph.origin=<fully-qualified-name>`. Source: https://kotlinlang.org/docs/ksp-incremental.html

@@ -53,6 +53,8 @@ module.exports = config;
 
 ## Notes
 
+- Source: https://syncpack.dev/config/syncpackrc/ (tag `15.5.0`)
+- If no config file is found, the defaults are used. If one is found but cannot be read, parsed or imported, or fails validation, syncpack exits `1` with an error beginning `Could not load config from <file>:` (or `Could not load config from the syncpack property of package.json:`). It does not fall back to the defaults (changed in 15.5.0; earlier versions ignored the file)
 - JSON format is recommended for performance (avoids TypeScript/Node.js compilation overhead)
 - The `$schema` property enables IDE autocompletion when using JSON format
 - Configuration values are merged with defaults; only overrides need to be specified

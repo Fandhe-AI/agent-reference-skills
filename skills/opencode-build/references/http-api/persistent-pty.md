@@ -1,5 +1,5 @@
 ---
-source: https://opencode.ai/docs/api/#tag-persistentpty
+source: https://opencode.ai/docs/build/api/#tag-persistentpty
 ---
 
 # Persistent PTY API (experimental)
@@ -22,7 +22,7 @@ HTTP API operations of the `persistentPty` tag (operationId prefix `experimental
 | POST | `/api/experimental/persistent-pty/{ptyID}/connect-token` | `experimental.persistentPty.connectToken` | — |
 | GET | `/api/experimental/persistent-pty/{ptyID}/connect` | `experimental.persistentPty.connect` | Connect to a persistent PTY (WebSocket) |
 
-Excerpt from openapi.json (v2.3.0), operation `experimental.persistentPty.remove`:
+Excerpt from openapi.json (v2.5.1), operation `experimental.persistentPty.remove`:
 
 ```json
   {
@@ -111,7 +111,7 @@ Schemas (from `components.schemas`):
 | Parameter | In | Type | Required | Description |
 |-----------|----|------|----------|-------------|
 | sessionID | path | Session.ID | yes | — |
-| lines | query | string | no | — |
+| lines | query | string | no | Number of trailing rows to read, up to 65535. Defaults to the live terminal height; larger counts include retained history. |
 
 | Status | Description | Schema |
 |--------|-------------|--------|
@@ -252,7 +252,7 @@ Request body (`application/json`, required): PersistentPty.UpdateInput
 | Parameter | In | Type | Required | Description |
 |-----------|----|------|----------|-------------|
 | ptyID | path | Pty.ID | yes | — |
-| x-opencode-ticket | header | string | no | — |
+| x-opencode-ticket | header | string | no | Must be 1; requests without it are refused. |
 
 | Status | Description | Schema |
 |--------|-------------|--------|
@@ -270,12 +270,12 @@ Request body (`application/json`, required): PersistentPty.UpdateInput
 | Parameter | In | Type | Required | Description |
 |-----------|----|------|----------|-------------|
 | ptyID | path | Pty.ID | yes | — |
-| cursor | query | string | — | — |
-| role | query | string | — | — |
 | attachment_id | query | string | — | — |
-| takeover | query | string | — | — |
-| input_protocol | query | string | — | — |
-| ticket | query | string | — | — |
+| cursor | query | string | — | Output offset to replay from. Defaults to 0. |
+| role | query | string | — | Attach as controller (the default) or observer. |
+| takeover | query | string | — | Set to true to take over control of the terminal. |
+| input_protocol | query | string | — | Set to 1 to send framed input messages instead of raw terminal input. |
+| ticket | query | string | — | Single-use ticket from experimental.persistentPty.connectToken, which authorizes the connection without the usual credentials. |
 
 | Status | Description | Schema |
 |--------|-------------|--------|

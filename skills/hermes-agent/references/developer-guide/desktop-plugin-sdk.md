@@ -107,7 +107,7 @@ Contribution areas:
 
 `host.state` atoms (readonly; `.get()` in handlers, `useValue(atom)` in components): `activeSessionId`, `awaitingResponse`, `busy`, `busyBySession`, `focusedSessionId`, `focusedSessionProfile`, `focusedStoredSessionId`, `focusedUsage`, `cwd`, `gateway`, `model`, `profile`, `viewport`.
 
-`host` verbs: `notify({ kind, message, title?, detail?, action? })`, `notifyError(error, fallbackMessage)`, `navigate('/route')`, `openSession(id, { profile?, intent? })`, `newChat(profile?)`, `openWorkspace(id, { render, title?, minWidth?, onClose? })`, `paneVisibility(paneId)`, `onEvent(type, fn)`, `logs(...)`, `status()`, `restartGateway()`, `profileRoutes()`, `requestProfile(route, method, params?, timeoutMs?, { spawnPriority? })`, `request(method, params?)`, `spellcheck.{addWord, removeWord}` (Chromium spell-check dictionary; one bounded word, resolves `false` otherwise), `sessions.{pin, reorder, reorderPinned, setColor}`, `skills.{list, setEnabled}`, `toolsets.{list, setEnabled}`, `profiles.list`, `pluginDecisions`, `i18n.{registerAppLocale, languageOptions}`.
+`host` verbs: `notify({ kind, message, title?, detail?, action? })`, `notifyError(error, fallbackMessage)`, `navigate('/route')`, `openSession(id, { profile?, intent? })`, `newChat(profile?)`, `openWorkspace(id, { render, title?, minWidth?, onClose?, approvalScope? })` (`approvalScope: 'per-profile'` for a room of several profiles shows a per-profile approvals hint in the statusbar instead of the active profile's mode), `setProfileBackend({ plugin, profile, purpose?, prepare? | url, token })` -> `{ applied }`, `clearProfileBackend({ plugin, profile, beforeApply? })` -> `{ applied }`, `profileBackendFeatures` (`{ prepare, purpose, beforeApply }`), `paneVisibility(paneId)`, `onEvent(type, fn)`, `logs(...)`, `status()`, `restartGateway()`, `profileRoutes()`, `requestProfile(route, method, params?, timeoutMs?, { spawnPriority? })`, `request(method, params?)`, `spellcheck.{addWord, removeWord}` (Chromium spell-check dictionary; one bounded word, resolves `false` otherwise), `sessions.{pin, reorder, reorderPinned, setColor}`, `skills.{list, setEnabled}`, `toolsets.{list, setEnabled}`, `profiles.list`, `pluginDecisions`, `i18n.{registerAppLocale, languageOptions}`.
 
 SDK export groups: host, plugin contract types, area constants, area payload types, React/state (`useValue`, `atom`, `computed`, `useQuery`, `useMutation`, `useQueryClient`, `queryClient`, `Contribute`, `WorkspacePageHeaderControl`), theming (`useTheme`, `requestTheme`, OKLCH helpers), the UI kit (`Button`, `Input`, `Select*`, `Switch`, `Tabs*`, `Dialog*`, `Badge`, `Codicon`, ...) and helpers (`cn`, `icons`, `haptic`, `useI18n`, `relativeTime`, ...). `gatewayActivationEpoch()` is a named SDK export: a read-only counter that changes on every active route selection (including same-profile source swaps); capture it alongside the route before async work and check `gatewayActivationEpoch() === epoch` before mutation or UI publication. It is not a credential, permission grant, or durable gateway/session identity. New export names in v0.23.1: `PluginFiles`, `PluginFolder`, `PluginFileEntry`, `PluginFilesResult`, `KANBAN_CARD_AREAS`, `KanbanCardBadgeContribution` (+ `KanbanCard`, `KanbanCardBoard`, `KanbanCardBadge`, `KanbanCardBadgeTone`, `KANBAN_CARD_BADGE_HUES`, `KANBAN_CARD_BADGE_LIMITS`), `ComposerContextMenuProvider` (+ `ComposerContextMenuItem`, `ComposerContextMenuContext`, `ComposerContextMenuAction`), `TOOL_MEDIA_RENDERER_AREA`. Canonical list: `apps/desktop/src/sdk/index.ts`.
 
@@ -132,7 +132,36 @@ SDK export groups: host, plugin contract types, area constants, area payload typ
 - Build tooling in the page is now `pnpm run ...` (`pnpm run build`, `pnpm run i18n:keys` in `apps/desktop`); v0.22.2 said `npm run`.
 - Agents writing desktop plugins should load the bundled `hermes-desktop-plugins` skill (includes `templates/plugin.js`).
 - The Pet bubble, theme / composer / session-row / model-pill, embedding, transcript-directive, and backend (`plugin_api.py`, event push) sections of the source page are summarized only through the tables above; read the source page for their full payload details.
-- Source: https://hermes-agent.nousresearch.com/docs/developer-guide/desktop-plugin-sdk (pinned to v0.23.1)
+- Source: https://hermes-agent.nousresearch.com/docs/developer-guide/desktop-plugin-sdk (pinned to v1.0.0, retrieved 2026-12-09)
+
+### Two shells: classic and the redesign
+
+The app renders one of two shells. The redesign is the default; Settings -> Appearance -> Redesigned interface switches a window back to classic. A plugin never branches on the shell: every contribution area renders in both, and core decides where it lands.
+
+- `panes` use the same pane tree and placement rules; `collapsible: true` panes leave the grid below 640px (classic, edge overlay) or 1024px (redesign, sheet that keeps the declared `width`).
+- `routes` are a full page in the workspace pane (classic) or a page painted over the kept chat (redesign). Size your page root with `h-full`; a `flex-1 min-h-0` root collapses to its content in both.
+- `sidebar.nav` is a sidebar row (classic) or a button on the 60px global rail (redesign). `sidebarNav.prefs` uses the same ids on the rail (`capabilities`, `artifacts`, `cron`, plugin pages); Chats and Agents lead and Settings stays at the foot, and `new-session` / `messaging` have no rail button there.
+- `sessionRow.leading` / `.trailing` sit inside the row's one button in the redesign (before the title / before the age): keep them decorations; anything clickable must `stopPropagation()`.
+- `sidebar.profileGroup.header` sits under each expanded agent's heading in the Agents section (`route.connectionId` is that agent's machine).
+- `titleBar.*` clusters stay mounted (hidden) while Agents, Routines or Settings is open in the redesign.
+- `statusBar.left` / `.right`: currently limited in the redesign (no status bar); items are listed in the rail's System popover in Advanced mode. `themes`: theme CSS written against classic markup is currently limited there.
+- `host.state.viewport.narrow` is true below 640px in both shells; `ctx.runAction` answers `{ ok: false, reason: 'unavailable' }` for an action with nothing to act on in this shell (`view.toggleStatusbar` in the redesign).
+- The `/design-system` route (redesign only, ⌘K -> Design system) lists every redesign token and the shared primitives; a `routes` contribution cannot claim that path.
+
+### Your plugin's strings: `ctx.i18n.register` (redesign wording layer)
+
+The two shells word some nouns differently (classic: Bots, Profiles, Gateways, Cron jobs, Sessions; redesign: Agents, Machines, Routines, Chats). Register a `redesign` layer with only the strings whose words differ; the redesigned shell merges it over your bundles per locale, classic reads your bundles verbatim. `usePluginI18n` re-renders on a shell flip; `ctx.i18n.t` reads the shell at call time.
+
+```ts
+ctx.i18n.register(
+  { en: { title: 'Bots', count: n => `${n} bots` }, ja: { title: 'ボット' } },
+  { redesign: { en: { title: 'Agents', count: n => `${n} agents` }, ja: { title: 'エージェント' } } }
+)
+```
+
+### Routing an agent to a backend you run: `host.setProfileBackend`
+
+`host.setProfileBackend()` routes one agent to a backend your plugin runs on this computer (typically a sandbox behind a loopback proxy). The app asks the user first in a native dialog naming your plugin and the agent (optional one-line `purpose`, at most 160 characters). It accepts only `http://127.0.0.1`, `localhost` or `[::1]` addresses, refuses an agent that already connects to a remote host or runs through another plugin, and resolves `{ applied: false }` when the user declines. Pass `url` and `token` for a running backend, or `prepare` to start it only after the user agrees (a Cancel never calls `prepare`). A hook (`prepare`, `beforeApply`) may run up to 10 minutes while the composer and queue hold messages; the user's answer is kept 5 minutes. `host.clearProfileBackend()` routes the agent back after a confirm (use `beforeApply` to stop your backend and clear core's `profiles_run_elsewhere` marker). While core's `profiles_run_elsewhere/<profile>.json` marker names an agent, the app refuses to start it on this computer. While the connection is down the app asks `GET /api/plugins/<plugin>/status`; answer `{ "state": "starting" | "restarting" | "stopping" }` for a planned transition and `"running"` once back. Feature-detect with `typeof host.setProfileBackend === 'function'` and `host.profileBackendFeatures`. See the official page for the full request-retry and composer rules.
 
 ### Composer context menu rows (`COMPOSER_AREAS.contextMenu`, new since v0.22.2)
 

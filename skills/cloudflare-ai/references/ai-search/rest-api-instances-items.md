@@ -67,6 +67,7 @@ Items (`.../items`):
 - Creating an instance accepts `type` `r2`, `web-crawler`, or `d1` (see data-source-d1.md); `source` cannot be changed after creation.
 - Namespaces themselves (create, list, update, delete, move an instance) are managed with the namespaces REST API (namespaces-rest-api.md) or Terraform (instances-terraform.md, namespaces-terraform.md).
 - `public_endpoint_params` on `PUT` is replaced in full on each update (see custom-domains-and-access.md).
+- AI Search has no bulk-delete endpoint for items: delete items individually with the DELETE endpoint, looping in your client with throttling and exponential back-off to stay within rate limits. Source: https://developers.cloudflare.com/ai-search/api/items/rest-api/ (cloudflare-docs production e254aca, retrieved 2026-12-10).
 
 ## Related
 

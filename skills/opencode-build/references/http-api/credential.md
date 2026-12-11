@@ -1,5 +1,5 @@
 ---
-source: https://opencode.ai/docs/api/#tag-credential
+source: https://opencode.ai/docs/build/api/#tag-credential
 ---
 
 # Credential
@@ -16,7 +16,7 @@ Stored integration credentials: list, create, relabel, remove, and activate.
 | DELETE | `/api/credential/{credentialID}` | `credential.remove` | Remove credential |
 | POST | `/api/credential/{credentialID}/activate` | `credential.activate` | Activate credential |
 
-Excerpt from openapi.json (v2.3.0)
+Excerpt from openapi.json (v2.5.1)
 
 ```json
 {

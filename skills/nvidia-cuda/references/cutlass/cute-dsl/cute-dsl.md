@@ -13,6 +13,7 @@ media/docs/pythonDSL/cute_dsl.html
 ├── cute_dsl_general/dsl_dynamic_layout.html
 ├── cute_dsl_general/dsl_struct_types.html
 ├── cute_dsl_general/dsl_jit_caching.html
+├── cute_dsl_general/dsl_threading.html
 ├── cute_dsl_general/dsl_jit_compilation_options.html
 ├── cute_dsl_general/types.html
 ├── cute_dsl_general/framework_integration.html

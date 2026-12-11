@@ -22,14 +22,6 @@ This Lambda function uses Amazon Comprehend, a natural language processing (NLP)
 
 To get started, deploy the following Lambda function in your account and add the Amazon Resource Name (ARN) for the function to your Object Lambda Access Point configuration.
 
-Adapted (not in the official docs): the ARN below identifies the AWS Serverless Application Repository application to deploy, not the Lambda function. After deployment, use the ARN of the deployed Lambda function (`arn:aws:lambda:<region>:<account-id>:function:<function-name>`) in the Object Lambda Access Point configuration.
-
-The following is an example application ARN for this function:
-
-```
-arn:aws:serverlessrepo:{{us-east-1}}:{{111122223333}}:applications/ComprehendPiiAccessControlS3ObjectLambda
-```
-
 You can add or view this function on the AWS Management Console by using the following AWS Serverless Application Repository link: [ComprehendPiiAccessControlS3ObjectLambda](https://console.aws.amazon.com/lambda/home#/create/app?applicationId=arn:aws:serverlessrepo:us-east-1:839782855223:applications/ComprehendPiiAccessControlS3ObjectLambda).
 
 To view this function on GitHub, see [Amazon Comprehend S3 Object Lambda](https://github.com/aws-samples/amazon-comprehend-s3-object-lambdas).
@@ -41,14 +33,6 @@ This Lambda function uses Amazon Comprehend, a natural language processing (NLP)
 If you have documents in your bucket that include information such as credit card numbers or bank account information, you can configure the PII Redaction S3 Object Lambda function to detect PII and then return a copy of these documents in which PII entity types are redacted.
 
 To get started, deploy the following Lambda function in your account and add the ARN for the function to your Object Lambda Access Point configuration.
-
-Adapted (not in the official docs): the ARN below identifies the AWS Serverless Application Repository application to deploy, not the Lambda function. After deployment, use the ARN of the deployed Lambda function (`arn:aws:lambda:<region>:<account-id>:function:<function-name>`) in the Object Lambda Access Point configuration.
-
-The following is an example application ARN for this function:
-
-```
-arn:aws:serverlessrepo:{{us-east-1}}:{{111122223333}}:applications/ComprehendPiiRedactionS3ObjectLambda
-```
 
 You can add or view this function on the AWS Management Console by using the following AWS Serverless Application Repository link: [ComprehendPiiRedactionS3ObjectLambda](https://console.aws.amazon.com/lambda/home#/create/app?applicationId=arn:aws:serverlessrepo:us-east-1:839782855223:applications/ComprehendPiiRedactionS3ObjectLambda).
 
@@ -62,22 +46,33 @@ The Lambda function `S3ObjectLambdaDecompression` can decompress objects that ar
 
 To get started, deploy the following Lambda function in your account and add the ARN for the function to your Object Lambda Access Point configuration.
 
-Adapted (not in the official docs): the ARN below identifies the AWS Serverless Application Repository application to deploy, not the Lambda function. After deployment, use the ARN of the deployed Lambda function (`arn:aws:lambda:<region>:<account-id>:function:<function-name>`) in the Object Lambda Access Point configuration.
-
-The following is an example application ARN for this function:
-
-```
-arn:aws:serverlessrepo:{{us-east-1}}:{{111122223333}}:applications/S3ObjectLambdaDecompression
-```
-
 You can add or view this function on the AWS Management Console by using the following AWS Serverless Application Repository link: [S3ObjectLambdaDecompression](https://eu-west-1.console.aws.amazon.com/lambda/home?region=eu-west-1#/create/app?applicationId=arn:aws:serverlessrepo:eu-west-1:123065155563:applications/S3ObjectLambdaDecompression).
 
 To view this function on GitHub, see [S3 Object Lambda Decompression](https://github.com/aws-samples/amazon-s3-object-lambda-decompression).
 
+Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/olap-create.html
+
+```json
+{
+	"SupportingAccessPoint": "{{AccessPointArn}}",
+	"CloudWatchMetricsEnabled": {{false}},
+	"TransformationConfigurations": [{
+		"Actions": ["GetObject", "HeadObject", "ListObjects", "ListObjectsV2"],
+		"ContentTransformation": {
+			"AwsLambda": {
+				"FunctionArn": "{{FunctionArn}}",
+				"FunctionPayload": "{\"res-x\": \"100\",\"res-y\": \"100\"}"
+			}
+		}
+	}]
+}
+```
+
 ## Notes
 
-- Corrected from the official docs: the example ARNs are Serverless Application Repository application ARNs (used to deploy), while the Object Lambda Access Point configuration needs the Lambda function ARN of the deployed function.
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/olap-examples.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/olap-examples.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Omitted: the sentence "The following is an example ARN for this function:" and the ARN that follows it in Example 1, Example 2, and Example 3. The examples are AWS Serverless Application Repository application ARNs (`arn:aws:serverlessrepo:...:applications/...`), while the sentence before them asks you to add the ARN for the deployed Lambda function to the Object Lambda Access Point configuration.
+- Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/olap-create.html (retrieved 2026-12-02): after the omission this page has no code, so a configuration example from a related page of this skill is borrowed because it shows the `FunctionArn` of the Object Lambda Access Point configuration that this page asks you to add the ARN to.
 
 ## Related
 

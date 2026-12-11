@@ -18,6 +18,7 @@ public fun LazyVerticalGrid(
     flingBehavior: FlingBehavior = ScrollableDefaults.flingBehavior(),
     userScrollEnabled: Boolean = true,
     overscrollEffect: OverscrollEffect? = rememberOverscrollEffect(),
+    cacheWindow: LazyLayoutCacheWindow = LazyGridDefaults.cacheWindow(state),
     content: LazyGridScope.() -> Unit,
 )
 ```
@@ -42,6 +43,7 @@ LazyVerticalGrid(columns = GridCells.Adaptive(minSize = 128.dp)) {
 | `flingBehavior` | `FlingBehavior` | `ScrollableDefaults.flingBehavior()` | Fling behavior logic. |
 | `userScrollEnabled` | `Boolean` | `true` | Whether user gestures can scroll. |
 | `overscrollEffect` | `OverscrollEffect?` | `rememberOverscrollEffect()` | Overscroll effect. |
+| `cacheWindow` | `LazyLayoutCacheWindow` | `LazyGridDefaults.cacheWindow(state)` | Area ahead of / behind the viewport where items are prefetched and retained (stable since Compose Foundation 1.13; not in 1.12.x). The default does not cache items while the user is not scrolling. |
 | `content` | `LazyGridScope.() -> Unit` | — | DSL block using `item`/`items` (same shape as `LazyListScope`). |
 
 ## Notes
@@ -49,6 +51,7 @@ LazyVerticalGrid(columns = GridCells.Adaptive(minSize = 128.dp)) {
 - `LazyHorizontalGrid` is the row-based counterpart: same parameters with `rows: GridCells` instead of `columns`, and swapped arrangement defaults.
 - Grid items support `span` (via `LazyGridItemScope`/`LazyGridScope` item configuration) to make an item occupy multiple columns/rows.
 - Package: `androidx.compose.foundation.lazy.grid`.
+- Since 1.13 the cache window is passed through the `cacheWindow` parameter; see [LazyLayoutCacheWindow](./lazy-layout-cache-window.md). Verified in the Compose Foundation 1.13.1 sources jar (https://dl.google.com/android/maven2/androidx/compose/foundation/foundation-android/1.13.1/foundation-android-1.13.1-sources.jar, retrieved 2026-12-10).
 
 ## Related
 

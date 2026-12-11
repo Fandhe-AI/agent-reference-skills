@@ -66,12 +66,12 @@ module.exports = {
 
 | Name | Type | Description |
 |------|------|-------------|
-| `allowedOrigins` | `string[]` | Extra hosts allowed to invoke Server Actions. CSRF protection compares the host of the request's `Origin` header against the app's own host (`x-forwarded-host` or `host`); same-origin only by default. A request with no `Origin` header is allowed through with a warning. |
-| `bodySizeLimit` | `number \| string` | Max Server Action request body size (bytes or `'500kb'`/`'2mb'` style string). Default `1MB`. |
+| `allowedOrigins` | `string[]` | Additional trusted hosts allowed to invoke Server Actions. CSRF protection compares the host of the request's `Origin` header with `x-forwarded-host` (or `host` when absent); a mismatch is rejected unless the origin host matches an entry. Requests without an `Origin` header bypass this comparison. |
+| `bodySizeLimit` | `number \| string` | Max Server Action request body size (bytes or `'500kb'`/`'2mb'` style string). Default `1MB`. Configure it as `experimental.serverActions.bodySizeLimit`. |
 
 - `allowedOrigins` matching: only the `host` of the `Origin` header is matched (hostname plus port when the URL carries one, e.g. `my-proxy.com:8443`); write entries the same way. `*` stands in for exactly one label and `**` for one or more (only at the start of a pattern); partial replacement (`app-*.my-proxy.com`) is unsupported; a port cannot be wildcarded, so write it in full.
 - Behind a reverse proxy, no entry is needed if the proxy forwards the public host in `x-forwarded-host`; when it forwards its own host, add the host visible in the browser's address bar.
-- The `allowedOrigins` check runs in production as well as development. For remote development through a tunnel, list the tunnel hostname both in `allowedDevOrigins` (so the dev server serves its assets) and in `serverActions.allowedOrigins` (so actions are accepted).
+- The `allowedOrigins` check runs in production as well as development. The top-level `allowedDevOrigins` option controls access to development-server assets and endpoints separately: add a tunnel hostname there if access to those resources is blocked, and to `experimental.serverActions.allowedOrigins` if Server Actions fail the host comparison (a tunnel may need both).
 - `bodySizeLimit` applies to the raw HTTP body including `multipart/form-data` boundary/header overhead — leave ~10-20 KB headroom for uploads near the limit.
 - Server Actions are stable and enabled by default since Next.js 14; `experimental.serverActions: true` was only needed on v13.
 
@@ -131,6 +131,7 @@ module.exports = {
 ```
 
 - Listens for the browser `offline` / `online` events and detects network failures (a non-abort, non-timeout `fetch()` rejection) on navigation, prefetch and Server Action requests, then polls with `HEAD` requests (to the current page URL with the RSC header, aborted after 200 ms; a timeout also counts as online) until connectivity returns.
+- Only framework requests (navigation, prefetch, Server Action) enter the offline state or are retried; your own `fetch()` calls do not. Any framework request that fails without a response starts the connectivity check, whatever the cause, including one the browser blocks such as a redirect to another origin that fails CORS; the check then succeeds and the request is retried. For a link that redirects to another origin, use an `<a>` tag.
 - Backoff steps: 500 ms, 1 s, 2 s, then 3 s cap; the loop never gives up on its own. Blocked requests are retried once when the check succeeds; prefetches go through the existing prefetch queue.
 
 ## Related

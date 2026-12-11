@@ -33,9 +33,9 @@ Replace `package.json` with the following configuration:
     "remix": "3.2.0"
   },
   "devDependencies": {
-    "@cloudflare/vite-plugin": "2.0.0-beta.v.15",
+    "@cloudflare/vite-plugin": "2.0.1",
     "@pitlane/vite-plugin-remix": "0.9.1",
-    "cf": "1.0.0-beta.30",
+    "cf": "1.0.0",
     "typescript": "7.0.2",
     "vite": "npm:@voidzero-dev/vite-plus-core@1.6.0",
     "vite-plus": "1.6.0"
@@ -291,12 +291,12 @@ cf deploy
 
 ## Notes
 
-- This guide uses pre-release tooling: `@cloudflare/vite-plugin` `2.0.0-beta.v.15` and `cf` `1.0.0-beta.30` are pinned in `package.json`. Treat versions as a snapshot (fetched 2026-11-14).
+- This guide pins `@cloudflare/vite-plugin` `2.0.1` and `cf` `1.0.0` in `package.json`; Vite+ (`vite-plus` 1.6.0) and the Pitlane Remix plugin (0.9.1) are still pinned versions. Treat versions as a snapshot (fetched 2026-12-10). (The previous snapshot pinned the pre-releases `@cloudflare/vite-plugin` `2.0.0-beta.v.15` and `cf` `1.0.0-beta.30`.)
 - For Remix v2 applications, use the React Router guide ([react-router.md](./react-router.md)); this page is Remix 3 only. Pitlane is a third-party plugin; Vite+ and `cf` are separate tools.
 - Use a named export and call `clientEntry` directly in `src/public/counter.tsx`. Pitlane rewrites the source identity and maps it to a browser asset, so hydration works independently of the bundled Worker file paths.
 - The official guide streams server-rendered content with a `Frame` (`import { Frame } from "remix/component"`, routes `/frames` and `/panel`); see the source for the full code. Add browser packages or shared files to `assets.allowPackages` or `assets.allowFiles` in `vite.config.ts`.
 - `cf deploy` builds with Vite+ and prints your `workers.dev` URL. If prompted, select your Cloudflare account.
-- Source: https://developers.cloudflare.com/workers/framework-guides/web-apps/remix/ (cloudflare-docs production 34d908a, fetched 2026-11-14)
+- Source: https://developers.cloudflare.com/workers/framework-guides/web-apps/remix/ (cloudflare-docs production 9849621, fetched 2026-12-10)
 
 ## Related
 

@@ -36,9 +36,15 @@ npx wrangler workflows instances describe my-workflow <INSTANCE_ID> --local
 - Workflows declared only in `exports` work with `--local` and Local Explorer on Wrangler 4.142.0+ (Vite plugin 1.61.0+ for Local Explorer).
 - Known issues: Workflows are not supported as remote bindings or with `wrangler dev --remote`; local development ignores the `jurisdiction` setting.
 - `wrangler workflows` flags are documented in the cloudflare-wrangler skill; Vitest workflow introspection (`cloudflare:test`) is documented in the cloudflare-wrangler skill (vitest-integration).
+- Cloudflare CLI (`cf`): start a local session with `cf dev`, which starts the project's local development server (Vite with the Cloudflare Vite plugin, or Wrangler) and prints its local URL (by default `http://localhost:5173/` in Vite projects, or `http://127.0.0.1:8787/` with the Wrangler bundler). `cf workflows` commands operate on deployed Workflows via the Cloudflare API and `--local` is not currently supported; manage local instances in Local Explorer by appending `/cdn-cgi/local/explorer` to the printed URL. Workflows are not supported as remote bindings (`dev: { remote: true }` in `cloudflare.config.ts`).
+
+```sh
+cf dev
+```
+- Source: https://developers.cloudflare.com/workflows/build/local-development/index.md (cloudflare-docs production 9849621, fetched 2026-12-10)
 
 ## Related
 
-- [wrangler-commands.md](./wrangler-commands.md)
+- [cli-commands.md](./cli-commands.md)
 - [workflow-configuration.md](./workflow-configuration.md)
 - [data-location.md](./data-location.md)

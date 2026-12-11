@@ -238,7 +238,54 @@ Subrequest limit (top-level Wrangler key):
 
 - `default_retention` cannot be combined with `script_name`; set it on the Worker that defines the Workflow. Precedence: instance-level `retention` > binding `default_retention` > account default; retention cannot exceed the account limit.
 - Workers Paid Workflows created before the Paid default changed (see the changelog post https://developers.cloudflare.com/changelog/post/2026-09-10-paid-retention-default/) keep a 30-day default retention; new ones default to 7 days.
-- Source: https://developers.cloudflare.com/workflows/build/workers-api/index.md (cloudflare-docs production 34d908a, fetched 2026-11-14)
+- Cloudflare CLI (`cf`) equivalent: in `cloudflare.config.ts` a Workflow defined by a Worker is always declared in `worker.exports` with `exports.workflow()`, which accepts `name`, `limits`, `concurrency`, `schedules`, `defaultRetention` (`successRetention` / `errorRetention`) and `jurisdiction` (field list: https://developers.cloudflare.com/cf/projects/cloudflare-config/#declare-exports). The declaring Worker calls it through `ctx.exports` without an `env` binding; other Workers use `bindings.workflow({ name, worker, exportName })`. `worker.limits.cpuMs` / `worker.limits.subrequests` replace `limits.cpu_ms` / `limits.subrequests`. Run `cf workers types` to write `.cloudflare/types/index.d.ts` with `env`, `ctx.exports` and runtime types. For a Workflow in another Worker, `concurrency` and `default_retention` are set on the Worker that defines it (in Wrangler they cannot be combined with `script_name`).
+
+```ts
+import { defineConfig, exports } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+export default defineConfig({
+	worker: {
+		name: "billing-worker",
+		entrypoint,
+		// Set this to today's date
+		compatibilityDate: "2026-12-10",
+		exports: {
+			MyWorkflow: exports.workflow({
+				name: "billing-workflow",
+				schedules: ["0 * * * *"],
+			}),
+		},
+	},
+});
+```
+
+```ts
+import { bindings, defineConfig } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+export default defineConfig({
+	worker: {
+		name: "web-api-worker",
+		entrypoint,
+		// Set this to today's date
+		compatibilityDate: "2026-12-10",
+		env: {
+			// binding name env.MY_WORKFLOW
+			MY_WORKFLOW: bindings.workflow({
+				// name of your workflow
+				name: "billing-workflow",
+				// the Worker where the Workflow is defined
+				worker: "billing-worker",
+				// class that extends WorkflowEntrypoint in billing-worker
+				exportName: "MyWorkflow",
+			}),
+		},
+	},
+});
+```
+- For Pages projects, the `cf` tab of the official page recommends Workers with Static Assets instead of calling the Workflow from Pages; see call-workflows-from-pages.md.
+- Source: https://developers.cloudflare.com/workflows/build/workers-api/index.md (cloudflare-docs production 9849621, fetched 2026-12-10)
 - `step.sleep` does not count toward the steps limit. Workers Free is limited to 1,024 steps.
 - Workflows declared in `exports` are called from the declaring Worker through `ctx.exports`, keyed by class name (same API as a binding). Other Workers use a cross-script binding with `script_name` and `class_name` set to the export key. Local development of `ctx.exports.<Workflow>` needs Wrangler 4.142.0+, `@cloudflare/vite-plugin` 1.61.0+, or `@cloudflare/vitest-plugin` 1.3.0+. `wrangler types` (4.142.0+) types it as `Workflow<Params>`.
 - A binding and an export with the same `name` share instances, so a Workflow can move from binding to export without losing instances. Both declarations must use the same class and must not set the same setting to different values. A binding to a Workflow in another Worker cannot use the same `name` as an export in this Worker.

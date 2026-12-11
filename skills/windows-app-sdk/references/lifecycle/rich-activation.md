@@ -36,7 +36,8 @@ void RegisterForActivation()
 - Package: `Microsoft.Windows.AppLifecycle` (Windows App SDK).
 - Registrations are per-user; apps installed for multiple users must re-register for each user.
 - Unpackaged apps that use this API register dynamically (in addition to, or instead of, writing registry keys directly); packaged apps instead declare activation kinds in their application manifest.
-- Unpackaged apps must call `MddBootstrapInitialize` before using any Windows App SDK framework API, including `ActivationRegistrationManager`, and `MddBootstrapShutdown` on exit.
+- A framework-dependent unpackaged app must establish its Framework dependency before using any Windows App SDK framework API, including `ActivationRegistrationManager`: the official unpackaged example uses explicit `MddBootstrapInitialize2(majorMinorVersion, versionTag, minVersion, MddBootstrapInitializeOptions_None)` and `MddBootstrapShutdown` on exit (disable the Bootstrapper auto-initializer when managing initialization explicitly), and initializes COM on the calling thread before Bootstrapper initialization, balanced with COM uninitialization after shutdown. Packaged apps, including apps packaged with external location, can declare the Framework dependency statically in the package manifest; self-contained apps don't need Bootstrapper initialization for app-local Framework binaries and can use App Lifecycle subject to API-specific restrictions.
+- Source: https://learn.microsoft.com/en-us/windows/apps/windows-app-sdk/applifecycle/applifecycle-rich-activation (docs commit f8dda71, page ms.date 11/18/2026; fetched 2026-12-10)
 - Once registered, retrieve the resulting rich activation payload via `AppInstance.GetActivatedEventArgs()` and inspect `AppActivationArguments.Kind` / `.Data`.
 
 ## Related

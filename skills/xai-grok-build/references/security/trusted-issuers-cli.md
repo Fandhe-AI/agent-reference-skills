@@ -4,7 +4,7 @@ source: https://docs.grok.com/build/agents-window/security/trusted-issuers/cli
 
 # Sign in to the CLI with a trusted issuer
 
-A trusted issuer can sign a member in to the legacy Cursor CLI (`cursor-agent`) on a machine you run, with no browser login and no stored API key. The CLI uses the issuer's access token as its API key and acts as that member in the team that owns the issuer. Access tokens last at most an hour, so a long session needs a way to get the next one.
+A trusted issuer can sign a member in to the legacy CLI (`cursor-agent`) on a machine you run, with no browser login and no stored API key. The CLI uses the issuer's access token as its API key and acts as that member in the team that owns the issuer. Access tokens last at most an hour, so a long session needs a way to get the next one.
 
 ## Signature / Usage
 
@@ -69,7 +69,7 @@ If more than one is set, the CLI uses an API key first, then a token command, th
 - Token command rules: no shell (the string is split into program and arguments; pipes, redirects, and variable expansion don't work); clean environment (no Grok Build credential variables such as `CURSOR_API_KEY` or `CURSOR_TOKEN_COMMAND`); standard input closed and standard error discarded; at most 10 seconds and 64 KiB of output. You can also set `tokenCommand` in your user-level `cli-config.json`; a project's `tokenCommand` is ignored. The CLI keeps the access token in memory and reruns the command 5 minutes before expiry, or a quarter of the lifetime if shorter, and keeps using a still-valid token if renewal fails. Each run must return a newly signed assertion because each is accepted once; a refresh token in the exchange response is ignored.
 - Refresh tokens: the CLI rotates and stores each new refresh token and removes `CURSOR_REFRESH_TOKEN` from its own environment; restarts with the same value continue from the stored token. Use one refresh token per machine; presenting a token another machine already replaced makes Grok Build revoke every token the issuer minted for that member. Renewed tokens carry every scope member mode allows. Each refresh token lasts at most 30 days; an admin selects Revoke grants to end them early (turning off Issue refresh tokens only pauses renewal). A refresh token is a bearer credential, so pass it through a secret store and keep it out of logs, images, and shell history.
 - Grok Build administration is a separate product from Claude Code administration (anthropic-claude-code-admin) and from OpenCode Console (opencode-console).
-- Source: https://docs.grok.com/build/agents-window/security/trusted-issuers/cli (retrieved 2026-12-07)
+- Source: https://docs.grok.com/build/agents-window/security/trusted-issuers/cli (retrieved 2026-12-07; product naming re-checked against the source 2026-12-10)
 
 ## Related
 

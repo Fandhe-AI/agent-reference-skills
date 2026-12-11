@@ -65,11 +65,17 @@ s3.delete_object(Bucket="my-bucket", Key="image.png")
 ```
 
 ```sh
+cf r2 objects delete image.png --bucket-name test-bucket
+```
+
+```sh
 wrangler r2 object delete test-bucket/image.png
 ```
 
 ## Notes
 
+- Commands with `cf` operate on your remote bucket by default; pass `--local` to delete from local development storage instead, or `--force` to skip the confirmation prompt in scripts or CI. Wrangler v4 operates on local development storage by default; pass `--remote` to delete from your remote bucket.
+- Source: https://developers.cloudflare.com/r2/objects/delete-objects/ (cloudflare-docs production `9849621`, retrieved 2026-12-10).
 - Adapted from the official docs: added an authorization check (secret binding `AUTH_KEY_SECRET` compared to the `X-Custom-Auth-Key` header); the official example is unauthenticated and must not be deployed as is.
 - Deleting objects is irreversible.
 - Dashboard: select objects and/or folders (a mix is allowed), then **Delete** and confirm. To delete everything, use Empty a bucket.

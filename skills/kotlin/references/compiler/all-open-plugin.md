@@ -21,8 +21,8 @@ Gradle (`build.gradle.kts`):
 ```kotlin
 // build.gradle.kts
 plugins {
-    kotlin("jvm") version "2.4.21"
-    kotlin("plugin.allopen") version "2.4.21"
+    kotlin("jvm") version "2.5.0"
+    kotlin("plugin.allopen") version "2.5.0"
 }
 ```
 
@@ -38,7 +38,7 @@ Maven (`pom.xml`):
 
 ```xml
 <properties>
-    <kotlin.version>2.4.21</kotlin.version>
+    <kotlin.version>2.5.0</kotlin.version>
 </properties>
 
 <plugin>

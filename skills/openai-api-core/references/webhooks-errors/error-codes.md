@@ -11,7 +11,7 @@ from openai import OpenAI
 client = OpenAI()
 
 try:
-    response = client.responses.create(model="gpt-6-astra", input="Hello world")
+    response = client.responses.create(model="gpt-6.2-astra", input="Hello world")
 except openai.APIConnectionError as e:
     print(f"Failed to connect to OpenAI API: {e}")
 except openai.RateLimitError as e:
@@ -37,6 +37,7 @@ else:
 | 429 - Slow down | `error.type` `rate_limit_error`, `error.code` `slow_down`: request rate increased too quickly (can occur even within RPM/TPM limits) | Follow `Retry-After`, reduce the request rate, then increase it gradually |
 | 429 - Organization spend limit reached | `error.code` `organization_spend_limit_exceeded`: organization reached its enforced spend limit | Increase or remove the organization spend limit |
 | 429 - Project spend limit reached | `error.code` `project_spend_limit_exceeded`: project reached its enforced spend limit | Increase or remove the limit in project settings |
+| 429 - API key spend limit reached | `error.code` `api_key_spend_limit_exceeded`: the project API key reached its monthly hard spend limit; other keys continue unless a project or organization limit is also reached | Increase or remove the key's limit in API key settings (or ask an organization owner); otherwise access resumes after the monthly limit resets |
 | 429 - Organization usage limit reached | `error.code` `organization_usage_limit_exceeded`: OpenAI-assigned usage limit reached | Request a higher approved usage limit or contact support |
 | 500 - Server error | Issue on OpenAI's servers | Retry after a brief wait; check the status page |
 | 503 - Model temporarily overloaded | `error.type` `service_unavailable_error`, `error.code` `server_is_overloaded`: the requested model lacks capacity right now | Follow `Retry-After` when present, then retry; if it continues, check the status page |

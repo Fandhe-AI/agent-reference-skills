@@ -57,17 +57,18 @@ Upload limits:
 
 ## Notes
 
-- Cloudflare's Pages landing page says "Start new projects with Workers" (Workers + static assets supports most Pages use cases); see the cloudflare-workers skill (static-assets/migrate-from-pages and static-assets/direct-upload).
+- Cloudflare's Pages landing page says "Start new projects with Workers" (Workers + static assets supports most Pages use cases); see the cloudflare-workers skill (static-assets/migrate-from-pages and static-assets/direct-upload). The Direct Upload page now opens with a pointer to Workers Static Assets (`wrangler deploy`) and Direct Upload for Workers for new static sites and CLI deployments.
 - A Direct Upload project cannot be switched to Git integration later; create a new Git project instead.
 - Run your framework's build first. Wrangler accepts a single folder (no zip files); drag and drop accepts a zip or a folder.
 - `wrangler pages project create` prompts for project name and production branch; both are saved in `node_modules/.cache/wrangler` and reused. `wrangler pages deploy` can also create the project. If the cache exists and you want a new project, run `create` explicitly.
-- Corrected from the official docs: one note says existing Git-integrated projects can be deployed manually with `wrangler deploy`; Pages projects are deployed with `wrangler pages deploy` as shown elsewhere on the same page.
+- Existing Git-integrated projects can be deployed manually with `wrangler pages deploy` (the official page previously said `wrangler deploy`; it now links the `wrangler pages deploy` command, so no correction is needed).
 - Free-plan file limit is 20,000; paid plans can use 100,000 by setting `PAGES_WRANGLER_MAJOR_VERSION=4` (see Limits).
 - Drag and drop: **Create application** > **Get started** > **Drag and drop your files**. A red warning marks a too-large asset; you can delete it but not replace it, so re-upload the whole project. You can switch between Wrangler and drag and drop within a Direct Upload project.
 - Functions: dashboard drag and drop cannot compile a `functions` folder; use Wrangler (a `functions` folder in the working directory is uploaded). A `_worker.js` file works with both.
 - Direct Upload projects have no production branch controls; the PATCH call above updates it (keep the token out of version control).
 - Adapted from the official docs: the official command embeds `<API_TOKEN>`, `{account_id}` and `{project_name}` literally; they are shell variables here.
 - CI usage: see the Direct Upload with continuous integration guide.
+- Source: https://developers.cloudflare.com/pages/get-started/direct-upload/ (fetched 2026-12-10, cloudflare-docs 9849621)
 
 ## Related
 

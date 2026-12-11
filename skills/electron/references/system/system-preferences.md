@@ -261,8 +261,11 @@ Returns `Object`:
 * `shouldRenderRichAnimation` boolean - Returns true if rich animations should be rendered. Looks at session type (e.g. remote desktop) and accessibility settings to give guidance for heavy animations.
 * `scrollAnimationsEnabledBySystem` boolean - Determines on a per-platform basis whether scroll animations (e.g. produced by home/end key) should be enabled.
 * `prefersReducedMotion` boolean - Determines whether the user desires reduced motion based on platform APIs.
+* `prefersAnimatedImagesStartPaused` boolean - Determines whether the user prefers that animated images (e.g. GIFs) start paused, so they play only when the user chooses. On macOS 14 and later, this is `true` when the "Auto-play animated images" accessibility setting is off. Always `false` on Windows and Linux, which have no equivalent setting, and on earlier versions of macOS.
 
 Returns an object with system animation settings.
+
+To be notified when `prefersAnimatedImagesStartPaused` changes on macOS, pass `com.apple.accessibility.reduce.motion.autoplay.animated.images.status` (the value of [`AXAnimatedImagesEnabledDidChangeNotification`](https://developer.apple.com/documentation/accessibility/axanimatedimagesenableddidchangenotification)) to [`systemPreferences.subscribeLocalNotification()`](#systempreferencessubscribelocalnotificationevent-callback-macos).
 
 ### Properties
 
@@ -295,6 +298,7 @@ Helper alias for `getUserDefault` / `setUserDefault`; no object will ever exist 
 
 ## Notes
 
+* Source: https://raw.githubusercontent.com/electron/electron/v45.7.0/docs/api/system-preferences.md (tag v45.7.0, retrieved 2026-12-10). `prefersAnimatedImagesStartPaused` of `getAnimationSettings()` is new since v45.3.2; it matches `electron.d.ts` of electron@45.7.0 (`prefersAnimatedImagesStartPaused: boolean`).
 * Structure page: https://www.electronjs.org/docs/latest/api/structures/user-default-types
 * `systemPreferences.postNotification` / `subscribeNotification` operate on macOS `NSDistributedNotificationCenter` and are unrelated to the `Notification` class (OS desktop notifications). For UserNotifications / APNs see apple-app-services; for AppKit see apple-appkit.
 

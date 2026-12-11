@@ -63,8 +63,8 @@ Job management:
 | `telegram` / `discord` / `slack` | target | Home channel of that platform |
 | `telegram:-1001234567890` | target | Specific Telegram group |
 | `telegram:-1001234567890:17585` | target | Specific Telegram topic thread |
-| `bot-chat` | target | Inject output into this profile's canonical Bot Chat; the bot reads and responds |
-| `bot-chat:research` | target | Another local profile's Bot Chat |
+| `bot-chat` | target | Inject output into this agent's canonical Bot Chat; the bot reads and responds |
+| `bot-chat:research` | target | Another local agent's Bot Chat |
 
 ## Notes
 
@@ -72,12 +72,12 @@ Job management:
 - Respond with only `[SILENT]` when nothing changed; cron treats it as the delivery-suppression marker. It applies to successful runs only.
 - Hard failures post a `⚠️ Cron 'X' failed…` notice to the delivery target; `--failure-deliver local` suppresses it, `--failure-deliver slack:C_OPS` redirects it. Omit to follow `--deliver`.
 - Zero-token alternatives: script-only cron jobs (no LLM) and `hermes send` for one-shot piping.
-- Bot Chat delivery is machine-local (profile must exist, `hermes profile list`), costs a full bot turn per delivery, is combinable (`--deliver bot-chat,telegram`), and `all` never expands to bot-chat targets.
+- Bot Chat delivery is machine-local (the agent must exist, `hermes profile list`), costs a full bot turn per delivery, is combinable (`--deliver bot-chat,telegram`), and `all` never expands to bot-chat targets.
 - Schedule formats: relative delays (`in 30m`), intervals (`30m`, `every 2h`), natural day/time (`daily at 7am`, `weekdays at 9am`), cron expressions (`0 9 * * *`), ISO timestamps (`2025-06-15T09:00:00`).
 - The upstream guide (v0.22.2) lists bare `30m`/`1d` as one-shot (and says natural language is unsupported); the user-guide Cron page states bare durations are recurring and one-shots need the `in` prefix — this page follows the user guide.
 - Skills load in the order given before the prompt runs.
 - Test with `/cron run <job_id>` before waiting for the schedule.
-- Source: https://hermes-agent.nousresearch.com/docs/guides/automate-with-cron (pinned to v0.23.1)
+- Source: https://hermes-agent.nousresearch.com/docs/guides/automate-with-cron (v1.0.0, retrieved 2026-12-09)
 
 ## Related
 

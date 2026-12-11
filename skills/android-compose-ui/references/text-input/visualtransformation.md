@@ -51,7 +51,7 @@ TextField(
 |------|------|-------------|
 | `VisualTransformation.filter` | `(AnnotatedString) -> TransformedText` | Returns transformed display text plus an `OffsetMapping` for cursor/selection translation. `VisualTransformation.None` is the identity transform. |
 | `InputTransformation.transformInput` | `TextFieldBuffer.() -> Unit` | Runs after every user-driven change (keyboard, paste, drag-drop, accessibility) to a `TextFieldState`; can modify or `revertAllChanges()`. |
-| `InputTransformation.maxLength(n)` | built-in factory | Rejects input exceeding `n` characters and configures accessibility announcements. |
+| `InputTransformation.maxLength(n)` | built-in factory (`@Deprecated` in 1.13) | Rejects input exceeding `n` characters and configures accessibility announcements. Use `maxLengthReject(n)` (reject) or `maxLengthTrim(n)` (truncate) in 1.13+. |
 | `InputTransformation.then(next)` | chaining | Runs `next` after this transformation; changes are visible to the following transformation in the chain. |
 | `OutputTransformation.transformOutput` | `TextFieldBuffer.() -> Unit` | Reformats presented text on every recomposition without changing the underlying `TextFieldState`; discarded after each render. |
 
@@ -60,8 +60,9 @@ TextField(
 - `VisualTransformation` lives in `androidx.compose.ui.text.input`; `InputTransformation`/`OutputTransformation` live in `androidx.compose.foundation.text.input`.
 - The official user-input guide writes the digit check as `asCharSequence().isDigitsOnly()`, which is the `androidx.core.text` extension (not Kotlin stdlib); the snippet uses the stdlib `all { it.isDigit() }` instead to avoid the extra dependency.
 - Prefer `InputTransformation`/`OutputTransformation` (state-based fields) over `VisualTransformation` (value-based fields) in new code — they separate what is stored from what is shown and avoid manual offset-mapping.
-- Migration (pre-release): Compose Foundation 1.13.0-alpha03 deprecates `VisualTransformation` together with `BasicTextField(value, onValueChange)` (it is only exposed through that flavor); existing transformations should migrate to `OutputTransformation`. Neither is deprecated in stable 1.12.1 (BOM 2026.09.00).
-- Migration (pre-release): Compose Foundation 1.13.0-alpha03 deprecates `InputTransformation.maxLength` in favor of the new `InputTransformation.maxLengthTrim` (truncates excess input characters) and `InputTransformation.maxLengthReject` (rejects input that exceeds `maxLength`). In stable 1.12.1 `InputTransformation.maxLength(maxLength: Int)` remains the API, as in the snippet above.
+- Migration (1.12 → 1.13): `VisualTransformation` (ui-text 1.13.1) is `@Deprecated` together with `BasicTextField(value, onValueChange)` (deprecated in 1.13.0-alpha03; it is only exposed through that flavor); migrate existing transformations to `OutputTransformation`. Neither was deprecated in 1.12.1.
+- Migration (1.12 → 1.13): `InputTransformation.maxLength(maxLength: Int)` is `@Deprecated` in 1.13.1 (`ReplaceWith("this.maxLengthReject(maxLength)")`; it still rejects like `maxLengthReject`). New in 1.13: `InputTransformation.maxLengthTrim(maxLength: Int)` truncates excess input characters and `InputTransformation.maxLengthReject(maxLength: Int)` rejects the whole edit. The snippet above is kept verbatim from the official guide and uses the deprecated `maxLength`.
+- Source: https://developer.android.com/jetpack/androidx/releases/compose-foundation (retrieved 2026-12-10); https://dl.google.com/android/maven2/androidx/compose/foundation/foundation-android/1.13.1/foundation-android-1.13.1-sources.jar
 
 ## Related
 

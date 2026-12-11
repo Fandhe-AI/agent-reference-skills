@@ -1,5 +1,5 @@
 ---
-source: https://developers.cloudflare.com/workflows/reference/wrangler-commands/, https://developers.cloudflare.com/workflows/get-started/guide/, https://developers.cloudflare.com/workflows/build/trigger-workflows/, https://developers.cloudflare.com/workflows/build/local-development/, https://developers.cloudflare.com/workflows/build/events-and-parameters/
+source: https://developers.cloudflare.com/workflows/reference/cli-commands/, https://developers.cloudflare.com/workflows/get-started/guide/, https://developers.cloudflare.com/workflows/build/trigger-workflows/, https://developers.cloudflare.com/workflows/build/local-development/, https://developers.cloudflare.com/workflows/build/events-and-parameters/
 ---
 
 # Workflows
@@ -149,13 +149,29 @@ npx wrangler workflows instances describe my-workflow <INSTANCE_ID> --local
 
 All commands accept `--port` to target a specific `wrangler dev` session (default 8787).
 
+### Cloudflare CLI (`cf`) equivalents
+
+`cf workflows` commands act on deployed Workflows through the Cloudflare API (`--local` is not supported); use `cf dev` plus Local Explorer for local instances. Instance commands take an explicit instance ID. The action for `pause`, `resume`, `terminate` and `restart` is selected by `--status` (for example `--status terminate`), and confirmation prompts need `--force` in scripts.
+
+```sh
+cf init my-workflow
+cf dev
+cf deploy
+cf workflows instances create my-workflow --body '{"params":{"some":"data"}}'
+cf workflows instances list --workflow-name my-workflow
+cf workflows instances get <INSTANCE_ID> --workflow-name my-workflow
+cf workflows instances terminate <INSTANCE_ID> --workflow-name my-workflow --status terminate --rollback
+cf workflows instances batch delete my-workflow --instances <INSTANCE_ID> --instances <INSTANCE_ID>
+```
+
 ## Notes
 
 - Adapted from the official docs: the official guide runs `npx wrangler@latest workflows trigger ...` and `npx wrangler@latest dev|deploy` for Python; these use `npx wrangler`, the version installed in the project. `wrangler workflows` needs Wrangler 3.83.0 or greater, and `--local` needs 4.79.0 or greater.
 - Without `--local`, these commands act on the deployed Workflow in your account; `terminate`, `restart`, and `delete` change or remove real instance state.
+- The `cf` commands above come from the official CLI commands page (retrieved 2026-12-10); `cf` is in beta and was not installed to confirm the spellings with `--help`.
 - `send-event` payloads reach the instance's `waitForEvent` step; send only data your Workflow validates.
 
 ## Related
 
-- [Wrangler workflows commands](../references/workflows/wrangler-commands.md)
+- [CLI commands (Wrangler and cf)](../references/workflows/cli-commands.md)
 - [Local development](../references/workflows/local-development.md)

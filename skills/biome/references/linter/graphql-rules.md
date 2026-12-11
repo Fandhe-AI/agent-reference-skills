@@ -1,25 +1,42 @@
 # GraphQL ルール
 
-対象 Biome 2.5.15。
+## Signature / Usage
 
-## correctness
+Rules are enabled with `linter.rules.<group>.<rule>` in `biome.json`. The following is from "How to configure" on the official rule page:
+
+```json title="biome.json"
+{
+	"linter": {
+		"rules": {
+			"correctness": {
+				"noDuplicateFieldDefinitionNames": "error"
+			}
+		}
+	}
+}
+```
+
+## Options / Props
+
+### correctness
 
 | ルール | 推奨 | 説明 |
 |-------|------|------|
 | noDuplicateArgumentNames | ○ | フィールド・ディレクティブの引数名の重複を禁止 |
 | noDuplicateEnumValueNames | ○ | enum 値名の重複を禁止 |
+| noDuplicateFieldDefinitionNames | ○ | Disallow duplicate field definition names in a type (promoted from nursery) |
 | noDuplicateInputFieldNames | ○ | 入力オブジェクト内フィールドの重複を禁止 |
 | noDuplicateVariableNames | ○ | 変数定義の重複を禁止 |
 | useGraphqlNamedOperations | ○ | GraphQL 操作に名前を必須（nursery から昇格） |
 | useLoneAnonymousOperation | ○ | 複数操作のドキュメントでの匿名操作を禁止（nursery から昇格） |
 
-## nursery
+### nursery
 
 | ルール | 推奨 | 説明 |
 |-------|------|------|
-| noDuplicateFieldDefinitionNames | — | 型内のフィールド定義名の重複を禁止 |
+| useConsistentUnicodeBom | — | Require or disallow a Unicode BOM at the start of a file |
 
-## style
+### style
 
 | ルール | 推奨 | 説明 |
 |-------|------|------|
@@ -31,15 +48,25 @@
 | useInputName | — | mutation 引数名を常に "input" に |
 | useLoneExecutableDefinition | — | query / mutation / subscription / fragment を別ファイルに |
 
-## suspicious
+### suspicious
 
 | ルール | 推奨 | 説明 |
 |-------|------|------|
 | noDuplicateFields | ○ (info) | 操作内の重複フィールドを禁止 |
-| noDuplicateGraphqlOperationName | ○ | ドキュメント内の操作名の重複を禁止 |
+| noDuplicateGraphqlOperationName | — | Disallow duplicate operation names in a document |
 | noEmptySource | — | 空ソースを禁止 |
 | useDeprecatedDate | — | @deprecated に削除日を要求 |
 
 ## Notes
 
-- `noDuplicateArgumentNames` / `noDuplicateEnumValueNames` / `noDuplicateInputFieldNames` / `noDuplicateVariableNames` / `noDuplicateGraphqlOperationName` / `useGraphqlNamedOperations` / `useLoneAnonymousOperation` は nursery から昇格（`noDuplicateGraphqlOperationName` は suspicious）
+- Source: https://biomejs.dev/linter/rules/ (biomejs/website commit 7e55b3de, retrieved 2026-12-10). The old URL (`/linter/graphql/rules/`) redirects to `/linter/rules/#graphql` on the new site
+- Targets Biome 2.6.10. Row counts in the GraphQL section: correctness 7 / nursery 1 / style 7 / suspicious 4, 19 in total (there are also 19 individual pages `rules/*/graphql.mdx`)
+- `noDuplicateArgumentNames` / `noDuplicateEnumValueNames` / `noDuplicateInputFieldNames` / `noDuplicateVariableNames` / `noDuplicateGraphqlOperationName` / `useGraphqlNamedOperations` / `useLoneAnonymousOperation` were promoted from nursery (`noDuplicateGraphqlOperationName` is in suspicious)
+- Differences from the list as of 2.5.15: `noDuplicateFieldDefinitionNames` was promoted from nursery to correctness (recommended), and `useConsistentUnicodeBom` was added to nursery
+- Correction: the old page listed `noDuplicateGraphqlOperationName` as recommended, but the 2.6.10 list and the rule page ("This rule isn't recommended") say it is not recommended
+- `(warn)` / `(info)` mean that the default severity of the recommended rule is warning / information respectively (no mark means error)
+
+## Related
+
+- [graphql-sources.md](./graphql-sources.md)
+- [javascript-rules.md](./javascript-rules.md)

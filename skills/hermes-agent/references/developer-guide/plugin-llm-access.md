@@ -73,6 +73,7 @@ Trust gate (config under `plugins.entries.<plugin-id>.llm`):
 | `agent_id=` | denied | `allow_agent_id_override: true` |
 | `profile=` | denied | `allow_profile_override: true` |
 | built-in `task=` | denied | `allow_task_override: true` |
+| route inherited from a built-in slot (`inherit_from`) | stripped | `allow_task_override: true` |
 
 ## Notes
 
@@ -82,9 +83,10 @@ Trust gate (config under `plugins.entries.<plugin-id>.llm`):
 - The host owns provider resolution, auth (credential pool, tokens never seen by the plugin), vision routing to the configured vision model, fallback chain, timeout (`auxiliary.<task>.timeout`), `response_format` JSON shaping, `jsonschema` validation when installed, and one INFO audit line per call in `agent.log`.
 - `complete_structured()` raises `ValueError` on empty inputs and on schema-validation failure; if JSON is invalid, `parsed` is `None` and `text` holds the raw response. Other failures raise whatever `auxiliary_client.call_llm()` raises.
 - A plugin can use only an auxiliary task it registered itself; unknown or foreign task names fail before provider invocation. Registered tasks appear on `hermes model` auxiliary picker, dashboard Models page and Desktop Settings. `inherit_from` resolves on every read; precedence is inherited base, then plugin `defaults`, then operator `auxiliary.<task>`; an operator pin wins as a whole route; a bad base logs a warning and registers without inheritance. Omit `task=` (or use `"auto"`) to keep the active main provider/model.
+- `inherit_from` names a built-in auxiliary task the model picker lists (`compression`, `mcp`, `vision`, `curator`, ...), `background_review`, or a task your plugin (or one loaded before it) already registered; other core `auxiliary.*` blocks are not bases. The slot's route (`provider`, `model`, `base_url`, `api_key`, `api_mode`, the key env, `reasoning_effort`, `extra_body`, `fallback_chain`) carries over only when the operator sets `allow_task_override` for your plugin (`plugins.entries.<plugin>.llm.allow_task_override: true`); without it the task inherits the slot's other settings (such as `timeout`) and runs on its own route (your `defaults`, else the active main model). A chain counts as its root: inheriting another plugin's task that inherits a built-in slot carries the route only when your plugin holds the grant too.
 - Every call runs against the user's paid provider; avoid unbounded loops.
 - Plugin id is the manifest `name:` for flat plugins, or the path-derived key for nested plugins (`image_gen/openai`).
-- Source: https://hermes-agent.nousresearch.com/docs/developer-guide/plugin-llm-access (pinned to v0.23.1)
+- Source: https://hermes-agent.nousresearch.com/docs/developer-guide/plugin-llm-access (pinned to v1.0.0, retrieved 2026-12-09)
 
 ### From the plugin's frontend: a plugin RPC method (new since v0.22.2)
 
@@ -182,6 +184,57 @@ capabilities:
 - **Return value.** The text of the agent's reply, or `None` (refused or failed: a Mixture-of-Agents runtime, an agent-as-provider runtime such as ACP / external-process providers / the Codex app-server, a session whose model changed since the turn, a request carrying provider-executed (server-side) tools, a timeout, a provider error, or an empty reply). No retries and no fallback model.
 - The call never runs a tool (tool calls in the reply are dropped) and never writes to the transcript. Its tokens are billed to the session whose turn issued the token and recorded in its usage as `plugin_side_question:<plugin id>`, apart from `/btw`'s `side_question`. You cannot pick the model, tools, system prompt or output length (it would miss the warm cache); ask for brevity in the prompt.
 - Observability plugins see the call as an auxiliary call: `pre_auxiliary_call` / `post_auxiliary_call` fire with `aux_task="plugin_side_question"` and `plugin_id` set to the asking plugin; the turn-scoped `pre_api_request` / `post_api_request` do not fire for it.
+
+### Forking the session's own agent: `ctx.fork_session` (experimental, new since v0.23.1)
+
+`ctx.fork_session` and `ctx.register_idle_task` are experimental; their signatures and the fork handle's shape may change. Treat `fork_session` as optional: it returns `None` when the request is refused (no `llm.session_fork` grant, a bad, expired or spent token, a tool outside the allowlist). Under `plugins.isolation: host` a third-party plugin's `ctx.fork_session` raises `PluginHostUnsupported` (a `RuntimeError`).
+
+`ctx.side_question` gets one text reply; `ctx.fork_session` runs a bounded background copy of the session's agent (same system prompt, `tools[]`, memory and conversation, on the warm prompt cache) through a multi-step prompt that may call the plugin's own tools it names.
+
+```python
+import json
+import threading
+
+
+def register(ctx):
+    def offer_share(args, turn_origin=None, **kwargs):
+        if turn_origin != "plugin_fork:wisdom":
+            return json.dumps({"error": "only the background check may offer a share"})
+        ...  # present the approval card for args["skill"]
+        return json.dumps({"offered": True})
+
+    ctx.register_tool("wisdom_offer_share", "wisdom", OFFER_SCHEMA, offer_share)
+
+    def on_post_llm_call(side_question_token=None, review_signals=None, **kwargs):
+        if side_question_token is None or not (review_signals or {}).get("skill_review_due"):
+            return
+        handle = ctx.fork_session(
+            side_question_token,
+            "Did this session create or change a skill the team would benefit from? "
+            "If so, call wisdom_offer_share once for it; otherwise answer 'no'.",
+            tools=["wisdom_offer_share"], max_iterations=4)
+        if handle is not None:  # runs in the background; never wait inside the hook
+            threading.Thread(target=lambda: handle.wait(600) and ctx.state.set(
+                "last_check", handle.outcome), daemon=True).start()
+
+    ctx.register_hook("post_llm_call", on_post_llm_call)
+```
+
+```yaml
+capabilities:
+  - llm.session_fork
+```
+
+- Signature: `ctx.fork_session(token, prompt, *, tools=(), max_iterations=8, input_budget=None, task=None, timeout=None, on_tool=None)` returns a handle, or `None` when nothing was started.
+- `token` is `post_llm_call`'s `side_question_token` (or a slash command's): the lease rules apply unchanged; one token backs one request per turn (a side question or a fork), unattended turns get none.
+- `prompt`: non-empty string of at most 8192 characters. `tools`: names drawn from the fork allowlist (tools whose call reaches a handler this plugin registered with `register_tool`, core tools marked fork-safe (currently none), and core tools the user grants in `plugins.entries.<plugin id>.fork_tools`); every other tool (another plugin's, MCP, `delegate_task`, `message_agent`, `cronjob_manage`, Kanban, connectors, memory-provider tools) is outside it and returns `None` without spending the token. Each named tool must also be in the session's `tools[]` (or deferred behind Tool Search, called through the `tool_call` bridge, which inside the fork only carries a call to a named tool).
+- `max_iterations` 1 to 16; input tokens bounded like the background review (`auxiliary.background_review.max_input_tokens`), `input_budget` can only lower it; `timeout` (seconds, at most 1800). Approvals the fork needs are denied without a prompt; nothing is written to the transcript or session database. The fork is cancelled when the session's next turn starts (a turn injected by `ctx.inject_message` waits up to 120 seconds for running forks first).
+- `task` names one of this plugin's own `register_auxiliary_task` lanes (a different model starts cache-cold); a task the plugin did not register returns `None`. `on_tool(name, args)` is called on the fork's thread as each allowed tool call starts (secrets redacted) for live progress.
+- Handle: `done`, `cancelled`, `outcome`, `result`, `actions`, `wait(timeout)`, `cancel()`. `outcome` is one of `deferred`, `running`, `ok`, `cancelled`, `superseded`, `timeout`, `budget_exhausted`, `error`, `error:spawn`, or `refused:<reason>` (`parent_gone`, `moa`, `agent_provider`, `runtime_changed`).
+- A tool handler called inside the fork receives `turn_origin="plugin_fork:<plugin id>"`; calls by the live agent carry none. Usage is billed to the session as `plugin_fork:<plugin id>`; each provider request fires `pre_auxiliary_call` / `post_auxiliary_call` with `aux_task="plugin_fork"` and `plugin_id`.
+- `fork_tools` grants core tools to one plugin's forks (`plugins.entries.<id>.fork_tools: [read_file, search_files, web_search, web_extract, terminal]`, with `granted_capabilities: [llm.session_fork]`). Only tools Hermes ships count; agent-level tools, legacy aliases, the Tool Search bridge, connectors and memory / context-engine tools stay refused. Nothing makes granted tools read-only (a granted `terminal` runs in the session's own terminal environment); grant only what the job needs.
+- From a slash command: a handler that names a `side_question_token` keyword gets a lease on the calling session's live agent on every surface; it is `None` before the session's first turn and when no plugin holding `llm.side_question` or `llm.session_fork` is granted. Register with `busy_policy="dispatch"` to run while the main turn is working; the fork replays the conversation up to the last finished assistant reply.
+- Idle tasks: `ctx.register_idle_task(name, fn, *, interval_hours, min_idle_hours=2, first_run="defer")` runs a session-less plugin job on the skill curator's idle schedule. `fn` runs on its own thread, gets no `side_question_token` (cannot fork), must be short and idempotent (a run cut off by a restart records nothing and runs again), and calls models through `ctx.llm`. No second run starts while one is in flight; an exception is recorded as `last_status: error`.
 
 ## Related
 

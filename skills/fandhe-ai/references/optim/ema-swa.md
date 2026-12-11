@@ -1,5 +1,5 @@
 ---
-source: https://docs.rs/fandhe-ai/0.14.0/fandhe_ai/optim/struct.ExponentialMovingAverage.html
+source: https://docs.rs/fandhe-ai/0.17.2/fandhe_ai/optim/struct.ExponentialMovingAverage.html
 ---
 
 # EMA / SWA（ExponentialMovingAverage / AveragedModel / SwaLr）
@@ -137,7 +137,7 @@ pub fn SwaLr::new(base_lr: f32, swa_lr: f32, anneal_epochs: usize, anneal: SwaAn
 - `FitConfig` に SWA 項目は無い。`fit` への結線は `compat::Callback::Swa`（`compat::SwaCallback`。`compat-callbacks.md`）が担い、epoch 末の等重み平均・`SwaLr` による学習率アニール・fit 終了時の平均化重みでの上書きを行う
 - `AveragedModel` は `Clone` を実装する（0.14.0 で追加）
 - `compat::EmaCallback::with_warmup` は本ページの `with_warmup` を `Callback::Ema` へ結線する（`compat-callbacks.md`）
-- Source: https://docs.rs/fandhe-ai/0.14.0/fandhe_ai/optim/struct.AveragedModel.html（0.14.0, 取得日 2026-11-14）
+- Source: https://docs.rs/fandhe-ai/0.17.2/fandhe_ai/optim/struct.AveragedModel.html（0.17.2, 取得日 2026-12-10）
 - `SwaLr` は PyTorch `SWALR` の再帰形ではなく固定 `base_lr` に対する閉形式。`swa_lr <= 0` を拒否する（PyTorch は検査しない）。param group ごとの `swa_lr` リストは対象外
 - 主スケジューラとの連結は `SequentialLr::new` で行い、SWA 段の `base_lr` には主スケジューラの切替時点の値（`main.lr_at(切替 step)`）を渡す
 - `SwaAnneal` は `OneCycleAnneal` とは別型（OneCycle は上昇・下降各フェーズの補間、SWA は固定 `swa_lr` への単一アニーリング）

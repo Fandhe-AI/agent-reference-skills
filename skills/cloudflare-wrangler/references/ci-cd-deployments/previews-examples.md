@@ -118,6 +118,8 @@ npx wrangler preview --name "$BRANCH_NAME" --json
 - Replace `/api/health` with a route that verifies your Worker; on failure use Workers Observability. For hosted browser checks use the Browser Run screenshot endpoint.
 - `cloudflare/wrangler-action` is an alternative wrapper that exposes Preview URLs as outputs and can create a GitHub Deployment.
 - Preview names are scoped to a Worker, so each monorepo Worker can use `pr-123`. Service bindings between these Previews resolve to the bound Worker's production deployment.
+- Caution: deploying two Workers with the same Preview name does not connect them. A service binding in the web Worker always calls a deployed API Worker, never the `pr-123` Preview of the API Worker, so a kept production service binding reads and writes production data. Point `previews.services` at a dedicated staging Worker, or pass the API Preview URL to the web Worker over HTTP.
+- Source: https://developers.cloudflare.com/workers/previews/examples/ (cloudflare-docs production `e254aca`, fetched 2026-12-10)
 
 ## Related
 

@@ -136,7 +136,6 @@ CloudFront logs are stored in the bucket and folder that you choose when you cre
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/website-hosting-cloudfront-walkthrough.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/website-hosting-cloudfront-walkthrough.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/WebsiteEndpoints.html (retrieved 2026-12-02): the source page has no code, so the website endpoint URL format that step 1 asks for as the origin is borrowed from the page "Website endpoints" of this skill.
-- Caution: the alternate domain names in step 1 need a valid SSL/TLS certificate, and enabling CloudFront logging makes CloudFront update the log bucket ACL to give the `awslogsdelivery` account `FULL_CONTROL` (see the Important callout); the origin stays the S3 website endpoint, which supports HTTP only and needs publicly readable content.
 
 ## Related
 

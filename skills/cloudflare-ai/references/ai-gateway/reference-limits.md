@@ -28,11 +28,11 @@ config:{
 |---------|-------|
 | Cacheable request size | 25 MB per request |
 | Cache TTL | 1 month |
-| Custom metadata | 5 entries per request |
+| Custom metadata | 10 entries and 12,288 bytes per request |
 | Gateways, free plan | 10 per account |
 | Gateways, paid plan | 20 per account |
 | Gateway name length | 64 characters |
-| Unified Billing request rate | 200 requests per 60 seconds per gateway (applies to Cloudflare-managed credentials only; not BYOK) |
+| Unified Billing request rate | 200 requests per 60 seconds per account, shared by all gateways in the account (applies to Cloudflare-managed credentials only; not BYOK) |
 
 ### Log limits
 

@@ -209,7 +209,11 @@ rclone copy /path/to/local/folder r2:bucket_name
 ```
 
 ```sh
-wrangler r2 object put test-bucket/image.png --file=image.png
+cf r2 objects put image.png --bucket-name test-bucket --file image.png --content-type image/png
+```
+
+```sh
+wrangler r2 object put test-bucket/image.png --file=image.png --content-type=image/png --remote
 ```
 
 ## Options / Props
@@ -224,6 +228,8 @@ wrangler r2 object put test-bucket/image.png --file=image.png
 
 ## Notes
 
+- `cf r2 objects put` uploads one object at a time through the Cloudflare REST API; for large files or bulk uploads use rclone or another S3-compatible tool. Set the MIME type with `--content-type` when the serving application relies on stored MIME metadata; override the bucket's default storage class with `--cf-r2-storage-class`. Wrangler v4 writes to local development storage unless `--remote` is passed.
+- Source: https://developers.cloudflare.com/r2/objects/upload-objects/ (cloudflare-docs production `9849621`, retrieved 2026-12-10).
 - Adapted from the official docs: added an authorization check to both Workers upload examples (secret binding `AUTH_KEY_SECRET` compared to the `X-Custom-Auth-Key` header); the official examples are unauthenticated and must not be deployed as is.
 - Adapted from the official docs: the presigned PUT adds `signableHeaders: new Set(["content-type"])` so `ContentType` is actually signed and enforced; the uploader must send the same `Content-Type`.
 - Corrected from the official docs: the official `@aws-sdk/lib-storage` example annotates `leavePartsOnError: false` with "Upload parts in parallel (default: 4)". `leavePartsOnError` controls cleanup of uploaded parts on failure; parallelism is the separate `queueSize` option, so the comment was rewritten.

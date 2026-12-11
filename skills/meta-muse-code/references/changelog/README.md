@@ -2,7 +2,8 @@
 
 | Name | Description | Path |
 | --- | --- | --- |
-| Changelog Overview | Version table of notable changes from 1.4.25 back to 0.1.0, with the page covering each | [overview.md](./overview.md) |
+| Changelog Overview | Version table of notable changes from 1.4.28 back to 0.1.0, with the page covering each | [overview.md](./overview.md) |
+| Changelog 1.4.28 | Excerpts on Ctrl+Enter send, built-in skill plugin ids replacing `muse-core`, and approval and sandbox changes in 1.4.28 | [v1-4-26-to-1-4-28.md](./v1-4-26-to-1-4-28.md) |
 | Changelog 1.4.21 to 1.4.25 | Excerpts of new features, settings keys, SDK and security fixes in 1.4.21-1.4.25 | [v1-4-21-to-1-4-25.md](./v1-4-21-to-1-4-25.md) |
 | Changelog 1.4.16 to 1.4.20 | Excerpts on `muse acp`, `prompt.surfaces` and SDK additions in 1.4.16-1.4.20 | [v1-4-16-to-1-4-20.md](./v1-4-16-to-1-4-20.md) |
 | Changelog 1.4.13 to 1.4.15 | Excerpts on `muse attach`, `muse sessions`, `muse mcp add` and more in 1.4.13-1.4.15 | [v1-4-13-to-1-4-15.md](./v1-4-13-to-1-4-15.md) |

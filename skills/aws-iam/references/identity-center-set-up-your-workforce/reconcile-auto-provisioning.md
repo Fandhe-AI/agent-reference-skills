@@ -124,9 +124,7 @@ aws identitystore delete-group-membership \
 - Source: https://docs.aws.amazon.com/singlesignon/latest/userguide/reconcile-auto-provisioning.html (Markdown twin https://docs.aws.amazon.com/singlesignon/latest/userguide/reconcile-auto-provisioning.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-13)
 - Omitted: the last sentence of the introduction (the pointer to the corresponding operations in the Identity Store API reference), because the source writes its emphasis markers with a space inside, which fails the repository markdown lint.
 - Adapted (not in the official docs): the list-group-memberships example in "Step 1: List current resources" lacks a line continuation before --group-id; GroupId is required for ListGroupMemberships (Smithy model aws/api-models-aws commit 5f67801665323ce243c208079783ed895324e99a, see references/api/identitystore/operations-1.md), so " \" was added.
-- Caution: {{...}} marks placeholders of the source; replace them with your own values before running the commands.
 - Caution: the delete-user, delete-group and delete-group-membership commands delete resources; run them only against verified IDs, and note that SCIM synchronization can override manual changes.
-- Caution: {{IDENTITY_STORE_ID }} and {{[group attributes]}} are placeholders as written in the source; replace the whole placeholder, and see references/api/identitystore/ for the optional create-group parameters such as DisplayName and Description.
 
 ## Related
 

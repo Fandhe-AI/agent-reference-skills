@@ -20,14 +20,17 @@ supabase init
 
 | フラグ | 説明 |
 |-------|------|
-| `--with-intellij-settings` | IntelliJ IDEA 用の設定を生成 |
-| `--with-vscode-settings` | VS Code 用の設定を生成 |
+| `-i, --interactive` | 対話モードで IDE 設定（VS Code / IntelliJ）を構成する（CLI 3.6.0 の `init -h` で確認） |
+| `--use-orioledb` | Postgres のストレージエンジンに OrioleDB を使う |
+| `--force` | 新しい `supabase/config.jsonc` を書き、既存の `config.jsonc` を置換して `config.json` / `config.toml` を削除する |
+| `--with-intellij-settings` | IntelliJ IDEA 用の設定を生成（v2 系のフラグ。CLI 3.6.0 の `init -h` には無い） |
+| `--with-vscode-settings` | VS Code 用の設定を生成（v2 系のフラグ。CLI 3.6.0 の `init -h` には無い） |
 
 ### 生成されるファイル
 
 ```
 supabase/
-├── config.toml          # プロジェクト設定
+├── config.jsonc         # プロジェクト設定（v3.4.0 以降。それ以前は config.toml）
 ├── migrations/          # マイグレーションファイル
 ├── functions/           # Edge Functions
 └── seed.sql             # シードデータ
@@ -40,8 +43,8 @@ supabase/
 mkdir my-project && cd my-project
 supabase init
 
-# VS Code 設定付き
-supabase init --with-vscode-settings
+# IDE 設定を対話的に構成
+supabase init --interactive
 ```
 
 ## supabase start
@@ -213,6 +216,8 @@ supabase link --project-ref abcdefghijklmnop
 
 - CLI v3.0.0 の削除・改名（公式リリースノートで確認）: `[inbucket]` / `INBUCKET_URL` / `inbucket.url` は `[local_smtp]` / `MAILPIT_URL` / `mailpit.url`（旧 `[inbucket]` が残る config.toml は v3 で読み込めず `start` / `stop` / `status` / `db` 系が失敗する。`[remotes.<name>.inbucket]` も改名、キーは不変）、`[experimental] orioledb_version` は `[db] orioledb_version`（環境変数は `SUPABASE_DB_ORIOLEDB_VERSION`）、`linkedin` / `slack` プロバイダーは `linkedin_oidc` / `slack_oidc`、関数ディレクトリ内の `import_map.json` は `deno.json` または `functions.<slug>.import_map`。`project_id` 未設定時のローカルコンテナ・ボリューム名はプロジェクトのフォルダー名基準（`supabase stop` してから upgrade するか `project_id` を設定）
 - 公式未確認: `supabase start` 出力・`supabase status -o env` の表示ラベル（`Inbucket URL` / `INBUCKET_URL` が v3 で Mailpit 表記になるか）。上の出力例は v2 系のまま
+- v3.4.0: `supabase init` は `supabase/config.jsonc`（先頭に `$schema` 行）を生成する。TOML を保つなら `supabase config convert --to toml`。v3.4.0 以降、legacy backend の `supabase start` と opt-in なしの `supabase init` は experimental なローカル stack への案内を表示する（7 日に 1 回、対話端末または coding agent 実行時のみ）。Source: https://github.com/supabase/cli/releases/tag/v3.4.0（取得日 2026-12-10）
+- v3.3.0: `stack` 系コマンドの `--stack-id` は削除され `--stack <name or id>` を使う（`db` / `migration` / `inspect` / `storage` / `gen types` / `test db` / `seed buckets` / `functions serve` も `--stack` または `SUPABASE_STACK` を受け付ける）。v3.2.0 で `supabase stack prune`（ディレクトリの無い stack を破棄、`--dry-run` / `--yes`）が追加。公式 CLI リファレンスに stack の記載は無く、npm `supabase@3.6.0` では `experimental.stack.enabled = true` か `SUPABASE_EXPERIMENTAL_STACK_ENABLED=1` が無いと `stack` は未知のサブコマンドになる。リリースノート（Source: https://github.com/supabase/cli/releases/tag/v3.3.0 / v3.2.0、取得日 2026-12-10）由来で、config のキー名は 3.6.0 の実測に従う（本ページ他所の `[experimental] stack = true` は v3.2〜3.4 の記述で未再確認）
 - Source: https://github.com/supabase/cli/releases/tag/v3.0.0（取得日 2026-11-14）。`--remote` 等のフラグ変更は https://supabase.com/llms/cli.txt
 - `supabase link --project-ref` は v3 公式で引き続き利用可。それ以外のコマンドの `--project-ref` / `--linked` / `--db-url` は deprecated（v4 で削除、`--remote` を使用）。`supabase stop --all` で全ローカルプロジェクトを停止（`--no-backup` 併用で全データ削除）
 - 実験的な `supabase stack` コマンド（v3 公式 CLI リファレンスには未掲載だがガイドは experimental として現存）: `config.toml` に `[experimental] stack = true`（または `SUPABASE_EXPERIMENTAL_STACK=1`）を設定すると、`supabase start` / `status` / `stop` が stack コマンドとして動作する。環境変数は設定ファイルより優先され、`SUPABASE_EXPERIMENTAL_STACK=0` で 1 セッションだけ従来コマンドに戻せる

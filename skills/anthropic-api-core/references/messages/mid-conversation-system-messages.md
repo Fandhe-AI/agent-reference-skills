@@ -19,7 +19,7 @@ Append a `{"role": "system"}` message to `messages` at the point the new instruc
 
 | Feature | Availability | Beta header |
 |---|---|---|
-| Mid-conversation system messages | Claude API, Bedrock, Google Cloud; Claude Fable 5.1, Mythos 5.1, Fable 5, Mythos 5, Opus 5.5, Opus 4.8, Opus 5, Sonnet 5.5, Haiku 5.5 (not Claude Sonnet 5 — use top-level `system`) | none (GA) |
+| Mid-conversation system messages | Claude API, Bedrock, Google Cloud; Claude Fable 5.2, Mythos 5.2, Fable 5.1, Mythos 5.1, Fable 5, Mythos 5, Opus 5.5, Opus 4.8, Opus 5, Sonnet 5.5, Haiku 5.5 (not Claude Sonnet 5 — use top-level `system`) | none (GA) |
 | Mid-conversation tool changes (by reference or by value) | Claude API; same model set | `inline-tools-2026-09-15` |
 | Mid-conversation tool changes (by reference only) | Claude API, Bedrock, Google Cloud; same model set | `mid-conversation-tool-changes-2026-07-01` (still works; cannot carry a full tool definition) |
 | Add an MCP server mid-conversation | Claude API only | `inline-tools-2026-09-15` + `mcp-client-2026-09-15` |

@@ -18,7 +18,7 @@ ws.socket.on("open", () => {
     type: "session.start",
     event_id: "event_start",
     session: {
-      model: "gpt-live-1",
+      model: "gpt-live-1.1",
       instructions:
         "Be concise. Delegate requests needing current information to the backend, which can search the web.",
       audio: {

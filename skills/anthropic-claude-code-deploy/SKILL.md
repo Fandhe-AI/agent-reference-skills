@@ -1,12 +1,12 @@
 ---
 name: anthropic-claude-code-deploy
 description: >
-  Claude Code (code.claude.com) デプロイ・CI/CD リファレンス (2.1.325)。
+  Claude Code (code.claude.com) デプロイ・CI/CD リファレンス (2.1.341)。
   Amazon Bedrock / Vertex AI (Agent Platform) / Microsoft Foundry / Claude Platform on AWS、
   Claude apps gateway、LLM gateway、
   GitHub Actions (claude-code-action) / GitLab CI/CD / GHES、
   Code Review (REVIEW.md・@claude review always)、/code-review、ultrareview、
-  Slack (Claude Tag)、headless mode、devcontainer、self-hosted environments。
+  Slack→Claude Tag、customHeadersHelper、headless、devcontainer、self-hosted environments。
 user-invocable: false
 ---
 
@@ -18,7 +18,7 @@ Messages API を直接クラウドプラットフォームで呼ぶ場合は `an
 
 ## 対象バージョン
 
-出典は code.claude.com の各ページの `.md` twin（取得日 2026-11-14、Claude Code 2.1.325 時点。各ページ先頭コメントに `last verified` を記載）。`scripts/gateway-setup.md` の一部出典（deploy / on-aws / on-gcp / llm-gateway-connect / rollout）は 2026-08-07 のまま（今回は references 側のみ全文照合）。
+出典は code.claude.com の各ページの `.md` twin（取得日 2026-12-10、Claude Code 2.1.341 時点。各ページ先頭コメントに `last verified` を記載）。2026-12-10 に全 40 ページの twin を再取得して突き合わせ、差分のあったページのみ更新した（`last verified` を更新したページ以外は 2026-11-14 の本文のまま。ページ全文の再転記ではなく差分の追記）。公式ページに未反映の変更（`--health-host`、orchestrator `/readyz`、self-hosted runner 2.1.339〜2.1.341 の破壊的変更）は changelog（https://code.claude.com/docs/en/changelog.md）を出典に各ページ Notes へ記載した。changelog の `managed.require_loaded_settings`、`CLAUDE_CODE_GOOGLE_CREDENTIAL_HOSTS`、`cache_write_5m` 等は公式ページ側に記載が無いため未収録。
 
 ## ディレクトリ構成
 
@@ -116,7 +116,7 @@ skills/anthropic-claude-code-deploy/
 | Code Review の概要、Owner 向けセットアップ（GitHub App・review level・Review runs）、REVIEW.md / CLAUDE.md によるカスタマイズを知りたい | cicd | [references/cicd/README.md](references/cicd/README.md) |
 | PR 上の Code Review findings の読み方・comment command（@claude review always 等）、コストと spend limit、トラブルシュートを知りたい | cicd | [references/cicd/README.md](references/cicd/README.md) |
 | ローカル /code-review、ultrareview（claude ultrareview・--post・非対話実行）を知りたい | cicd | [references/cicd/README.md](references/cicd/README.md) |
-| 旧 Slack 連携（Claude Code in Slack）と Claude Tag への案内を知りたい | cicd | [references/cicd/README.md](references/cicd/README.md) |
+| 終了した旧 Slack 連携（Claude Code in Slack）と Claude Tag への案内を知りたい | cicd | [references/cicd/README.md](references/cicd/README.md) |
 | headless mode でのプログラム実行、cloud environments のペア環境設定、devcontainer 導入を知りたい | headless-environments | [references/headless-environments/README.md](references/headless-environments/README.md) |
 | 自己ホストインフラで Claude Code cloud session を実行する runner 構成・identity 検証・本番デプロイ・end-to-end テストを知りたい | self-hosted-environments | [references/self-hosted-environments/README.md](references/self-hosted-environments/README.md) |
 | 典型的な使い方を知りたい（GitHub Actions ワークフロー、Bedrock/Vertex OIDC 連携、GitLab CI/CD、devcontainer、code review 自動化・code-review plugin ワークフロー・ultrareview の CI 実行、self-hosted runner のクイックスタート/イメージ/Kubernetes/Docker Compose） | samples | [samples/README.md](samples/README.md) |

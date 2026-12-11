@@ -27,7 +27,7 @@ $ docker buildx build --output type=registry[,parameters] .
 | `compression-level` | `0..22` | | Compression level. |
 | `force-compression` | `true`,`false` | `false` | Forcefully apply compression. |
 | `rewrite-timestamp` | `true`,`false` | `false` | Rewrite file timestamps to the `SOURCE_DATE_EPOCH` value. |
-| `oci-mediatypes` | `true`,`false` | `false` | Use OCI media types in exporter manifests. |
+| `oci-mediatypes` | `true`,`false` | `true` | Use OCI media types in exporter manifests. |
 | `oci-artifact` | `true`,`false` | `false` | Attestations are formatted as OCI artifacts. (see Notes for BuildKit v0.32.0+) |
 | `unpack` | `true`,`false` | `false` | Unpack image after creation (for use with containerd). |
 | `store` | `true`,`false` | `true` | Store the result images to the worker's (e.g. containerd) image store and ensure the image has all blobs in the content store. Ignored if the worker has no image store (e.g. OCI workers). |
@@ -52,6 +52,8 @@ Alternatively repeat the `--tag` flag.
 $ docker buildx build \
     --output "type=<type>,name=<registry>/<image>,annotation.org.opencontainers.image.title=<title>" .
 ```
+- The `oci-mediatypes` default is `true` as of the 2026-12-10 retrieval; the 2026-11-14 pin documented `false`. Set `oci-mediatypes=false` to produce Docker media types.
+- Source: https://docs.docker.com/build/exporters/image-registry/ (docker/docs @ ae91be2, retrieved 2026-12-10 JST)
 
 ## Related
 

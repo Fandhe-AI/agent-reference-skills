@@ -37,11 +37,12 @@ Automatic caching of repeated prompt prefixes to reduce latency and cost; suppor
 - Caching is automatic for prompts ≥ 1024 tokens; no code changes required. Enabled by default for supported OpenAI models. Monitor hit rates in the Prompt Caching Dashboard (platform.openai.com/usage, prompt-caching section) and diagnose misses with the Prompt Cache Diagnostics tool (see [Prompt cache diagnostics](./prompt-caching-diagnostics.md)).
 - Agents API model calls use the same prompt-caching behavior as the Responses API; keeping a session does not guarantee a cache hit (Agents API itself is covered by the openai-agents skill).
 - Cache hits require an exact prefix match — put static content (instructions, examples) first, variable/user content last.
-- On GPT-5.6+ models, cache writes cost 1.25× the uncached input token rate for the default `30m` lifetime and 2.5× for `12h` (Responses API), reported in `cache_write_tokens`; cache reads cost 0.1× (0.05× on GPT-6.1 Sol and GPT-6.1 Terra) regardless of lifetime and are reported in `cached_tokens`. Earlier models have no cache-write fee.
+- On GPT-5.6+ models, cache writes cost 1.25× the uncached input token rate for the default `30m` lifetime and 2.5× for `12h` (Responses API), reported in `cache_write_tokens`; cache reads cost 0.1× (0.05× on GPT-6.2 Astra, GPT-6.2 Sol, GPT-6.1 Sol and GPT-6.1 Terra) regardless of lifetime and are reported in `cached_tokens`. Earlier models have no cache-write fee.
 - On GPT-6 models, append a `configuration_update` input item (`{"type": "configuration_update", "reasoning": {"effort": "high"}}`) to change reasoning effort between responses while keeping request-level `reasoning.effort` unchanged, so the cached prefix is preserved. See [reasoning](./reasoning.md).
 - `prompt_cache_options.prewarm: true` prepares the cache without generating output (GPT-5.6+); written tokens are billed at the cache-write rate.
 - GPT-5.6+ does **not** fall back to the longest matching unmarked prefix — if the implicit breakpoint includes changing content, `cached_tokens` can be 0 even with a large shared prefix; add an explicit breakpoint after the stable prefix to fix this.
-- Each request can create up to 4 new cache writes; up to the latest 50 breakpoints are considered for reads.
+- Each request can create up to 4 new cache writes; for reads, the lookup boundaries are the first 2 and latest 50 explicit breakpoints (explicit-only mode), plus, in implicit mode, the implicit breakpoint, up to 20 earlier eligible message endings, and the end of the initial consecutive block of developer messages.
+- Models starting with GPT-6.2 append top-level `instructions` after `input`, beyond eligible cache breakpoints: they can change between turns without invalidating the earlier prefix, do not carry over with `previous_response_id`, and are billed at the uncached input rate on every request. Put reusable instructions in a `developer` message at the beginning of `input` (an explicit breakpoint can be set on its `input_text` block); top-level `instructions` cannot hold an explicit breakpoint.
 - Extended retention (up to 24h) is available for specific pre-GPT-5.6 models (`gpt-5.5`, `gpt-4.1`, etc.); `gpt-5.5`/`gpt-5.5-pro` only support `24h`.
 
 ### 12-hour lifetime (`ttl: "12h"`)
@@ -86,7 +87,7 @@ Mixed lifetimes (official example, retrieved 2026-11-14):
 }
 ```
 
-- Source: https://developers.openai.com/api/docs/guides/prompt-caching (Markdown twin, retrieved 2026-11-14; changelog entry Oct 20, 2026).
+- Source: https://developers.openai.com/api/docs/guides/prompt-caching (Markdown twin, retrieved 2026-11-14; changelog entry Oct 20, 2026; the 0.05× read rate and GPT-6.2 `instructions` notes re-checked 2026-12-10).
 
 ## Related
 

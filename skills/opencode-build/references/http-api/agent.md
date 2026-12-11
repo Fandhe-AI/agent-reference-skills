@@ -1,5 +1,5 @@
 ---
-source: https://opencode.ai/docs/api/#tag-agent
+source: https://opencode.ai/docs/build/api/#tag-agent
 ---
 
 # Agent
@@ -13,7 +13,7 @@ List and retrieve currently registered agents for a location.
 | GET | `/api/agent` | `agent.list` | List agents |
 | GET | `/api/agent/{agentID}` | `agent.get` | Get agent |
 
-Excerpt from openapi.json (v2.3.0)
+Excerpt from openapi.json (v2.5.1)
 
 ```json
 {
@@ -38,14 +38,16 @@ Excerpt from openapi.json (v2.3.0)
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "Absolute path of the directory."
           }
         },
         "additionalProperties": false
       },
       "required": false,
       "style": "deepObject",
-      "explode": true
+      "explode": true,
+      "description": "Location to run the request in, sent as location[directory]. Omit to use the server's default location."
     }
   ],
   "security": [],
@@ -120,7 +122,7 @@ Retrieve currently registered agents.
 
 | Parameter | In | Type | Required | Description |
 |-----------|----|------|----------|-------------|
-| location | query | object `{ directory: string \| null }` (deepObject, explode) | no | — |
+| location | query | object `{ directory: string \| null }` (deepObject, explode) | no | Location to run the request in, sent as location[directory]. Omit to use the server's default location. |
 
 | Status | Description | Schema |
 |--------|-------------|--------|
@@ -136,7 +138,7 @@ Retrieve a single currently registered agent.
 | Parameter | In | Type | Required | Description |
 |-----------|----|------|----------|-------------|
 | agentID | path | `Agent.ID` | yes | — |
-| location | query | object `{ directory: string \| null }` (deepObject, explode) | no | — |
+| location | query | object `{ directory: string \| null }` (deepObject, explode) | no | Location to run the request in, sent as location[directory]. Omit to use the server's default location. |
 
 | Status | Description | Schema |
 |--------|-------------|--------|

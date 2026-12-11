@@ -1,5 +1,5 @@
 ---
-source: https://opencode.ai/docs/api/#tag-mcp
+source: https://opencode.ai/docs/build/api/#tag-mcp
 ---
 
 # MCP
@@ -18,8 +18,10 @@ MCP server management over the HTTP API: list servers, add / remove / connect / 
 | GET | `/api/mcp/resource` | `mcp.resource.catalog` | List MCP resources |
 | POST | `/api/experimental/client-mcp/token` | `experimental.mcp.client.token` | Create client MCP WebSocket token |
 | GET | `/api/experimental/client-mcp` | `experimental.mcp.client` | Attach client MCP server |
+| POST | `/api/experimental/mcp/{server}/app/resource` | `experimental.mcp.app.resource` | Read MCP App resource |
+| POST | `/api/experimental/mcp/{server}/app/call` | `experimental.mcp.app.call` | Call MCP tool from an MCP App |
 
-Excerpt from openapi.json (v2.3.0)
+Excerpt from openapi.json (v2.5.1)
 
 ```json
 {
@@ -52,14 +54,16 @@ Excerpt from openapi.json (v2.3.0)
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "Absolute path of the directory."
           }
         },
         "additionalProperties": false
       },
       "required": false,
       "style": "deepObject",
-      "explode": true
+      "explode": true,
+      "description": "Location to run the request in, sent as location[directory]. Omit to use the server's default location."
     }
   ],
   "security": [],
@@ -192,8 +196,8 @@ Create a short-lived single-use ticket for opening a client MCP WebSocket connec
 
 | Parameter | In | Type | Required | Description |
 |-----------|----|------|----------|-------------|
-| x-opencode-ticket | header | string | no | — |
-| name | query | string | yes | — |
+| x-opencode-ticket | header | string | no | Must be 1; requests without it are refused. |
+| name | query | string | yes | Name of the MCP server the client hosts. |
 
 | Status | Description | Schema |
 |--------|-------------|--------|
@@ -207,14 +211,63 @@ Upgrade to a WebSocket over which the client hosts an MCP server named after `na
 
 | Parameter | In | Type | Required | Description |
 |-----------|----|------|----------|-------------|
-| name | query | string | yes | — |
-| ticket | query | string | no | — |
+| name | query | string | yes | Name of the MCP server the client hosts. |
+| ticket | query | string | no | Single-use ticket from experimental.mcp.client.token, which authorizes the connection without the usual credentials. |
 
 | Status | Description | Schema |
 |--------|-------------|--------|
 | 200 | Success | boolean |
 | 403 | ForbiddenError | `ForbiddenErrorEncoded` |
 | 404 | LocationNotFoundError | `LocationNotFoundErrorEncoded` |
+
+### experimental.mcp.app.resource
+
+`POST /api/experimental/mcp/{server}/app/resource` — Read a resource of an MCP server for its MCP App's view shown in a Session, such as the view's own ui:// document. Resources other than ui:// ones are asked for as the read_mcp_resource tool asks. Requires the mcp_apps flag. Experimental: may change without compatibility guarantees.
+
+| Parameter | In | Type | Required | Description |
+|-----------|----|------|----------|-------------|
+| server | path | string | yes | — |
+| location | query | object `{ directory }` | no | Location to run the request in, sent as location[directory]. Omit to use the server's default location. |
+
+Request body (`application/json`, required): inline
+
+| Name | Type | Required | Description |
+|------|------|----------|-------------|
+| sessionID | unknown | yes | — |
+| uri | string | yes | — |
+
+| Status | Description | Schema |
+|--------|-------------|--------|
+| 200 | Success | object `{ location: Location.PublicRef, data: Mcp.ResourceContent }` |
+| 400 | InvalidRequestError | InvalidRequestErrorEncoded |
+| 401 | UnauthorizedError | UnauthorizedErrorEncoded |
+| 403 | ForbiddenError | ForbiddenErrorEncoded |
+| 404 | McpServerNotFoundError \| SessionNotFoundError \| LocationNotFoundError | McpServerNotFoundErrorEncoded \| SessionNotFoundErrorEncoded \| LocationNotFoundErrorEncoded |
+
+### experimental.mcp.app.call
+
+`POST /api/experimental/mcp/{server}/app/call` — Call a tool of an MCP server for its MCP App's view shown in a Session, asking for permission as the model's call of the tool would. Only tools the server lets its app call run; a failed call returns a result with isError. Requires the mcp_apps flag. Experimental: may change without compatibility guarantees.
+
+| Parameter | In | Type | Required | Description |
+|-----------|----|------|----------|-------------|
+| server | path | string | yes | — |
+| location | query | object `{ directory }` | no | Location to run the request in, sent as location[directory]. Omit to use the server's default location. |
+
+Request body (`application/json`, required): inline
+
+| Name | Type | Required | Description |
+|------|------|----------|-------------|
+| sessionID | unknown | yes | — |
+| name | string | yes | — |
+| arguments | object \| null | no | — |
+
+| Status | Description | Schema |
+|--------|-------------|--------|
+| 200 | Success | object `{ location: Location.PublicRef, data: Mcp.AppCallResult }` |
+| 400 | InvalidRequestError | InvalidRequestErrorEncoded |
+| 401 | UnauthorizedError | UnauthorizedErrorEncoded |
+| 403 | ForbiddenError | ForbiddenErrorEncoded |
+| 404 | SessionNotFoundError \| LocationNotFoundError | SessionNotFoundErrorEncoded \| LocationNotFoundErrorEncoded |
 
 ## Notes
 

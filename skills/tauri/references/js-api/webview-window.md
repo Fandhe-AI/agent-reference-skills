@@ -48,7 +48,8 @@ All other methods come from `Window` (window methods take precedence; "Order mat
 - `setBackgroundColor` requires both `core:window:allow-set-background-color` and `core:webview:allow-set-webview-background-color` (neither in a default set). Android / iOS: unsupported for the window layer; macOS / iOS: not implemented for the webview layer; Windows: alpha ignored for the window layer, and for the webview layer alpha other than `0` is ignored on Windows 8 and newer (all alpha on Windows 7).
 - Listeners are removed automatically when the window is destroyed; call the returned function when the listener's own scope ends.
 - Tauri (Rust core + system WebView). Not Electron's API (`BrowserWindow`); see the electron skill for Electron.
-- Source: `tauri-apps/tauri@tauri-v2.12.4` `packages/api/src/webviewWindow.ts`.
+- 2.13.0: the `WebviewWindow` constructor passes the `onNewWindow` option (see `WebviewOptions` on the webview page) through to the webview creation command.
+- Source: `tauri-apps/tauri@tauri-v2.13.0` `packages/api/src/webviewWindow.ts`.
 
 ## Related
 

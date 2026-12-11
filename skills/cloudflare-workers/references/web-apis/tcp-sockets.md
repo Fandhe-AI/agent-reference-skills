@@ -55,8 +55,8 @@ export default {
 
 | Name | Type | Description |
 |------|------|-------------|
-| `remoteAddress` | string \| null | Address of the remote peer. May not always be set. |
-| `localAddress` | string \| null | Address of the local network endpoint. May not always be set. |
+| `remoteAddress` | string \| undefined | Address of the remote peer. May not always be set. |
+| `localAddress` | string \| undefined | Address of the local network endpoint. May not always be set. |
 
 ### `Socket`
 
@@ -129,8 +129,11 @@ export default {
 - Each open socket counts towards the maximum simultaneous open connections limit.
 - In a Durable Object, an open socket keeps the object in memory and incurs duration charges for up to 15 minutes per connection; after that the socket keeps operating but standard eviction rules resume.
 - Outbound connections on port `25` (SMTP) are blocked by default; use Cloudflare Email Workers.
-- A Worker can receive an inbound TCP connection forwarded from another Worker over a service binding by exporting a `connect()` handler.
+- To handle inbound TCP connections, export a `connect()` handler. Another Worker can forward a connection over a service binding, or you can create a Spectrum application with the Worker as its origin (https://developers.cloudflare.com/spectrum/how-to/route-tcp-traffic-to-a-worker/) to accept public TCP traffic. Inbound TCP is in public beta.
+- `startTls()` is not supported on inbound sockets delivered by Spectrum to a Worker's `connect()` handler; see ../handlers-context/connect.md for supported TLS options.
+- Type definitions (`@cloudflare/workers-types` 5.20261208.1): `SocketInfo.remoteAddress` and `SocketInfo.localAddress` are `string | undefined`.
 - Troubleshooting: `proxy request failed, cannot connect to the specified address` (disallowed address such as Cloudflare IPs, `localhost`, private network IPs; use `fetch` for HTTP on port 80/443); `TCP Loop detected` (Worker connecting back to itself; unsupported); `Connections to port 25 are prohibited`.
+- Source: https://developers.cloudflare.com/workers/runtime-apis/tcp-sockets/ (cloudflare-docs production 9849621, fetched 2026-12-10)
 
 ## Related
 

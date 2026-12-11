@@ -1,4 +1,4 @@
-<!-- source: https://code.claude.com/docs/en/settings-reference.md / last verified: 2026-11-14 -->
+<!-- source: https://code.claude.com/docs/en/settings-reference.md / last verified: 2026-12-10 -->
 
 # All settings
 
@@ -34,6 +34,7 @@ Sections of the official page that hold each key's entry (the Topic column below
 | `agentPushNotifEnabled` | Let Claude send a push notification to your phone when it decides to | Remote, desktop, and notifications | Any file |
 | `allowAllClaudeAiMcps` | Load the claude.ai connectors Claude Code fetches itself alongside a deployed `managed-mcp.json` | MCP | Managed |
 | `allowClaudeInChromeWithManagedMcp` | Let the built-in Claude in Chrome server run alongside a deployed `managed-mcp.json` | MCP | Managed |
+| `allowedAdminConsoleOrgUUIDs` | List the Enterprise Admin Console organizations whose settings a machine accepts | Authentication and providers | Managed |
 | `allowedChannelPlugins` | Replace the default allowlist of channel plugins that can push messages | Plugins and skills | Managed |
 | `allowedHttpHookUrls` | Limit which URLs HTTP hooks can target | Hooks and automation | Any file |
 | `allowedMcpServers` | Allowlist which MCP servers users can add | MCP | Any file |
@@ -49,6 +50,8 @@ Sections of the official page that hold each key's entry (the Topic column below
 | `attribution.commit` | Change or hide the trailer Claude Code adds to commits | Git and attribution | Any file |
 | `attribution.pr` | Change or hide the attribution line in pull request descriptions | Git and attribution | Any file |
 | `attribution.sessionUrl` | Omit the claude.ai session link from cloud and Remote Control commits | Git and attribution | Any file |
+| `attributionProject` | Name the claude.ai Project your usage is reported under | Privacy and telemetry | Any file |
+| `attributionProjectPolicy` | Set your organization's default Project for usage reports | Privacy and telemetry | Managed |
 | `autoCompactEnabled` | Turn automatic compaction off or on | Memory and context | Any file |
 | `autoCompactWindow` | Set how full the context gets before Claude Code compacts | Memory and context | Any file |
 | `autoConnectIde` | Connect to a running VS Code or JetBrains IDE automatically from an external terminal | Global config settings | Global config |
@@ -79,10 +82,12 @@ Sections of the official page that hold each key's entry (the Topic column below
 | `copyFullResponse` | Make `/copy` copy the full response without showing the picker | Global config settings | Global config |
 | `copyOnSelect` | Turn off automatic copying of text you select with the mouse in fullscreen rendering and agent view | Global config settings | Global config |
 | `crossSessionInbound` | Choose whether Claude Code delivers messages from your other sessions, shows a notice without delivering them, or refuses them | Agents, sessions, and worktrees | Any file |
+| `customHeadersHelper` | Generate rotating HTTP headers for a gateway with your own command | Authentication and providers | User or managed |
 | `defaultShell` | Choose whether Bash or PowerShell runs the shell commands you type with the `!` prefix | Interface and terminal | Any file |
 | `defaultToAgentsView` | Open agent view instead of a new conversation when you run `claude` with no arguments | Global config settings | Global config |
 | `deniedMcpServers` | Block specific MCP servers by URL, command, or name | MCP | Any file |
 | `deniedModels` | Block specific models, even ones `availableModels` permits | Model and responses | Managed |
+| `desktopMcpServersListScope` | Choose where the managed MCP lists apply to servers added in the desktop app | MCP | Managed |
 | `desktopSessionCleanupPeriodDays` | Set an age limit in days for Claude Desktop and Cowork transcripts | Privacy and telemetry | User or managed |
 | `dialogExpiry` | Set how long Claude Code waits for Remote Control or an SDK host to answer a forwarded dialog before it cancels the dialog | Interface and terminal | User or managed |
 | `diffTool` | Choose whether Claude's proposed file changes open in the VS Code or JetBrains diff viewer or stay in the terminal | Global config settings | Global config |
@@ -96,12 +101,14 @@ Sections of the official page that hold each key's entry (the Topic column below
 | `disableCommandPluginSources` | Block plugins that install by running a marketplace-declared command | Plugins and skills | Managed |
 | `disableDeepLinkRegistration` | Stop Claude Code from registering the `claude-cli://` handler | Remote, desktop, and notifications | Any file |
 | `disableDesktopLocalSessions` | Turn off Desktop Code sessions that run on the device, leaving SSH to other hosts and cloud | Remote, desktop, and notifications | Managed |
+| `disableDirectMcpSkills` | Turn skills from MCP servers other than connectors on or off for your organization | MCP | Managed |
 | `disabledMcpjsonServers` | Reject specific servers from a project's `.mcp.json` | MCP | Any file |
 | `disableMobileSimulatorTools` | Block Claude's tools in the desktop iOS Simulator pane | Tools | Managed |
 | `disableRemoteControl` | Turn off Remote Control everywhere it can start | Remote, desktop, and notifications | Any file |
 | `disableRemotePreviewScripts` | Turn off scripts in the desktop app's HTML previews in SSH and WSL sessions | Remote, desktop, and notifications | Managed |
 | `disableSideloadFlags` | Reject the CLI flags that sideload plugins, subagents, and MCP servers | Enterprise and managed settings | Managed |
 | `disableSkillShellExecution` | Stop skills and custom commands from running inline shell | Plugins and skills | Any file |
+| `disableWindowsBashCommandSplit` | On Windows, stop Claude Code from splitting a long Bash command into multiple arguments | Enterprise and managed settings | Managed |
 | `disableWorkflows` | Turn dynamic workflows off for everyone; use `enableWorkflows` for yourself | Hooks and automation | Any file |
 | `editorMode` | Use vim key bindings in the input prompt | Interface and terminal | Any file |
 | `effortLevel` | Set a default effort level for models without a saved level of their own | Model and responses | Any file |
@@ -111,6 +118,7 @@ Sections of the official page that hold each key's entry (the Topic column below
 | `enabledMcpjsonServers` | Approve specific servers from a project's `.mcp.json` | MCP | Any file |
 | `enabledPlugins` | Turn individual plugins on or off per scope | Plugins and skills | Any file |
 | `enableWorkflows` | Turn dynamic workflows on or off against your plan's default | Hooks and automation | Any file |
+| `enforceAnthropicSignIn` | Require a claude.ai login on Anthropic's API, or an Enterprise Admin Console sign-in | Authentication and providers | Managed |
 | `enforceAvailableModels` | Keep the `/model` Default choice inside your `availableModels` allowlist | Model and responses | Any file |
 | `env` | Set environment variables for every session and its subprocesses | Memory and context | Any file |
 | `externalEditorContext` | Show Claude's last response as comments when you press Ctrl+G to edit | Global config settings | Global config |
@@ -196,6 +204,7 @@ Sections of the official page that hold each key's entry (the Topic column below
 | `sandbox.credentials.awsPairs` | Link custom-named AWS key variables into one credential for re-signing | Sandbox settings | User or managed |
 | `sandbox.credentials.envVars` | Unset or mask an environment variable inside the sandbox | Sandbox settings | Any file |
 | `sandbox.credentials.files` | Block or mask reads of a credential file inside the sandbox | Sandbox settings | Any file |
+| `sandbox.credentials.preset` | Choose whether the sandbox hides common credential locations such as `~/.ssh` and `~/.aws` | Sandbox settings | User or managed |
 | `sandbox.credentials.sigv4` | Choose whether streaming, presigned, or SigV4A AWS requests fail or pass through | Sandbox settings | User or managed |
 | `sandbox.enabled` | Turn on Bash sandboxing on macOS, Linux, and WSL2 | Sandbox settings | Any file |
 | `sandbox.enableWeakerNestedSandbox` | Run the Linux sandbox inside an unprivileged container | Sandbox settings | Any file |
@@ -486,9 +495,21 @@ Type and Default per key, copied from each key's entry on the official page. `un
 | `diffTool` | string: `"auto"` or `"terminal"` | `"auto"` |
 | `permissionExplainerEnabled` | Boolean (removed in v2.1.257) | `true` |
 | `teammateDefaultModel` | string (model alias or ID) or `null` (removed in v2.1.234) | unset |
+| `allowedAdminConsoleOrgUUIDs` | string (one UUID) or array of strings | unset |
+| `attributionProject` | string: a Project UUID or ID, or a billing group on a Claude apps gateway | unset |
+| `attributionProjectPolicy` | object with `default` (string, the Project UUID or ID) | none |
+| `customHeadersHelper` | string: absolute executable path or shell command line | unset |
+| `sandbox.credentials.preset` | string: `"standard"` or `"none"` | `"standard"` |
+| `desktopMcpServersListScope` | string: `"code"`, `"all"`, or `"off"` | unset (counts as `"code"`) |
+| `disableDirectMcpSkills` | Boolean | unset |
+| `disableWindowsBashCommandSplit` | Boolean | `false` |
+| `enforceAnthropicSignIn` | Boolean | unset |
 
 ## Notes
 
+- Source: https://code.claude.com/docs/en/settings-reference.md (retrieved 2026-12-10). Rows for `allowedAdminConsoleOrgUUIDs` (v2.1.336+), `attributionProject` / `attributionProjectPolicy` (v2.1.305+), `customHeadersHelper` (v2.1.341+), `desktopMcpServersListScope`, `disableDirectMcpSkills` (v2.1.331+), `disableWindowsBashCommandSplit` (v2.1.319+), `enforceAnthropicSignIn` (v2.1.329+), and `sandbox.credentials.preset` (v2.1.341+) were added from the official index and key entries.
+- Changed in v2.1.341 (changelog): sandboxed commands no longer read saved SSH, cloud, and similar logins by default. Allow one location with `sandbox.filesystem.allowRead`, or all of them with `sandbox.credentials.preset` set to `"none"`. `customHeadersHelper` also arrives in v2.1.341; its refresh interval is `CLAUDE_CODE_CUSTOM_HEADERS_HELPER_TTL_MS` (default 300000).
+- Changed in v2.1.341 (changelog): `"defaultMode": "default"` under `permissions` (`permissions.defaultMode`, not a top-level key) in managed or user settings now starts sessions in manual mode instead of auto mode; MDM and `managed-settings.json` rules (except `cleanupPeriodDays`) are no longer ignored when server settings hold nothing valid.
 - Global config keys (`autoConnectIde`, `autoInstallIdeExtension`, `claudeInChromeDefaultEnabled`, `copyFullResponse`, `copyOnSelect`, `defaultToAgentsView`, `diffTool`, `externalEditorContext`, `leftArrowOpensAgents`, `prStatusFooterEnabled`, plus removed `permissionExplainerEnabled` and `teammateDefaultModel`) go in `~/.claude.json`, not a settings file; Claude Code ignores them in `settings.json`. Claude Code and `/config` write most of them for you.
 - Removed keys: `permissionExplainerEnabled` removed in v2.1.257 (with the `Ctrl+E` command explanation on Bash and PowerShell permission prompts); `teammateDefaultModel` removed in v2.1.234 (with its `/config` row); `taskOutputMaxChars` removed in v2.1.277 (with the `TaskOutput` tool it sized). Setting them has no effect on current versions.
 - Removed key: `subagentStatusLine` is no longer a setting as of v2.1.323: subagent rows always use the default look, and settings files that still hold the key load as before. The key is no longer listed on the official settings page.

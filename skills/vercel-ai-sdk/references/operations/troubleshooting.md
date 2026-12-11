@@ -57,6 +57,132 @@ const result = streamText({
 | `no-object-generated-content-filter`: `NoObjectGeneratedError` with finish reason `content-filter` using OpenAI structured outputs | OpenAI structured outputs require specific JSON Schema; Zod `.nullish()` and `.optional()` produce incompatible schemas (`.nullable()` is compatible) | Replace `.nullish()` / `.optional()` with `.nullable()` in the `Output.object` schema |
 | `high-memory-usage-with-images`: memory grows when processing many images with `generateText` / `streamText` (especially `experimental_download` or base64 images) | With `include`, the SDK includes full request messages and request / response bodies in step results; base64 image data can be 1 MB+ per image and accumulates when results are retained | Control `include`: `requestBody`, `requestMessages` (both `generateText` and `streamText`), `rawChunks` (`streamText` only), `responseBody` (`generateText` only); all default `false`. Store only the data you need (e.g. `result.text`) |
 
+### Prompt caching with stored messages
+
+`prompt-cache-misses-with-stored-messages`: the conversation history is loaded from a database that does not keep the key order of JSON objects, and the first request of the next turn reads fewer tokens from the cache than expected when the previous turn had tool calls (visible in `usage.inputTokenDetails.cacheReadTokens`; no error is thrown).
+
+- Cause: providers such as OpenAI and Anthropic only read from the prompt cache when the start of a request is identical to an earlier request, and tool call inputs and JSON tool results are objects. Postgres `jsonb` "does not preserve the order of object keys" ([PostgreSQL documentation](https://www.postgresql.org/docs/current/datatype-json.html)); a DynamoDB map is "an unordered collection of name-value pairs" ([DynamoDB documentation](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.NamingRulesDataTypes.html#HowItWorks.DataTypes.Document.Map)). After a round trip through such a store, a tool call or tool result can come back with its keys in another order, so the request text changes (for example `"arguments":"{\"query\":\"stackable mugs\",\"limit\":2}"` in turn 1 versus `"arguments":"{\"limit\":2,\"query\":\"stackable mugs\"}"` in turn 2 of an OpenAI Responses API request).
+- Solution 1 (preferred): store messages in a type that keeps the key order. In Postgres, use `json` or `text` instead of `jsonb`; in DynamoDB, store the serialized message as a string instead of a map. If you need `jsonb`, for example to index or query the stored messages, use solution 2.
+- Solution 2: sort the keys of tool call inputs and JSON tool results in a language model middleware so the request text is the same for every key order:
+
+```ts
+import type { LanguageModelMiddleware } from 'ai';
+
+function sortKeys<T>(value: T): T {
+  if (Array.isArray(value)) {
+    return value.map(sortKeys) as T;
+  }
+
+  if (value === null || typeof value !== 'object') {
+    return value;
+  }
+
+  return Object.fromEntries(
+    Object.keys(value)
+      .sort()
+      .map(key => [key, sortKeys((value as Record<string, unknown>)[key])]),
+  ) as T;
+}
+
+export function sortToolJsonKeysMiddleware(): LanguageModelMiddleware {
+  return {
+    specificationVersion: 'v4',
+    transformParams: async ({ params }) => ({
+      ...params,
+      prompt: params.prompt.map(message => {
+        if (message.role === 'assistant') {
+          return {
+            ...message,
+            content: message.content.map(part =>
+              part.type === 'tool-call' && typeof part.input === 'object'
+                ? { ...part, input: sortKeys(part.input) }
+                : part,
+            ),
+          };
+        }
+
+        if (message.role === 'tool') {
+          return {
+            ...message,
+            content: message.content.map(part =>
+              part.type === 'tool-result' &&
+              (part.output.type === 'json' || part.output.type === 'error-json')
+                ? {
+                    ...part,
+                    output: {
+                      ...part.output,
+                      value: sortKeys(part.output.value),
+                    },
+                  }
+                : part,
+            ),
+          };
+        }
+
+        return message;
+      }),
+    }),
+  };
+}
+```
+
+Wrap your model with the middleware:
+
+```ts
+import { openai } from '@ai-sdk/openai';
+import { wrapLanguageModel } from 'ai';
+import { sortToolJsonKeysMiddleware } from './sort-tool-json-keys-middleware';
+
+const model = wrapLanguageModel({
+  model: openai('gpt-6-luna'),
+  middleware: sortToolJsonKeysMiddleware(),
+});
+```
+
+Sorting changes the key order that the model sees in its earlier tool calls, and models can repeat that order when they write later tool calls. If the input schema of a tool depends on key order, for example a `reasoning` property that the model should write before the other properties, change the storage type instead (see the [measurements in the GitHub issue](https://github.com/vercel/ai/issues/25698#issuecomment-7360200729)). Conversations that are in progress when you add the middleware miss the cache once, because their earlier requests were sent with the unsorted keys.
+
+Finding where the prompt changes: compare the last request of one turn with the first request of the next turn. The `include` option keeps the request body of each step in the result:
+
+```ts
+import { generateText, stepCountIs } from 'ai';
+
+const result = await generateText({
+  model,
+  tools,
+  messages,
+  stopWhen: stepCountIs(5),
+  include: { requestBody: true },
+});
+
+// the first and the last request that this turn sent to the provider
+const firstRequestBody = result.steps[0]?.request.body;
+const lastRequestBody = result.steps.at(-1)?.request.body;
+```
+
+Keep `lastRequestBody` until the next turn, and compare it with the `firstRequestBody` of that turn:
+
+```ts
+// Returns the text around the first character where two request bodies differ.
+function firstDifference(previous: unknown, next: unknown) {
+  const a = JSON.stringify(previous) ?? '';
+  const b = JSON.stringify(next) ?? '';
+
+  let index = 0;
+  while (index < a.length && a[index] === b[index]) {
+    index++;
+  }
+
+  return {
+    previous: a.slice(Math.max(0, index - 40), index + 60),
+    next: b.slice(Math.max(0, index - 40), index + 60),
+  };
+}
+
+console.log(firstDifference(lastRequestBodyOfPreviousTurn, firstRequestBody));
+```
+
+When the history is intact, the two request bodies first differ where the new messages of the turn begin. When the key order has changed, they first differ inside a tool call or tool result of the previous turn. This behavior and the tradeoffs of sorting keys are discussed in [GitHub issue #25698](https://github.com/vercel/ai/issues/25698), which includes a runnable reproduction.
+
 ### TypeScript and tooling
 
 | Slug / Issue | Cause / Background | Solution |
@@ -77,7 +203,10 @@ const result = streamText({
 
 ## Notes
 
-- Several rows reference removed or older APIs (for example the stream data protocol of SDK `3.0.20`, `LanguageModelV1`, `StreamingTextResponse`, `unsupported-model-version` for AI SDK 5); they are kept because the official page remains in the 7.0.173 documentation.
+- Source: https://ai-sdk.dev/docs/troubleshooting/prompt-cache-misses-with-stored-messages (new in 7.1.4) and https://ai-sdk.dev/docs/troubleshooting/missing-tool-results-error (ai@7.1.4, retrieved 2026-12-10).
+- `prompt-cache-misses-with-stored-messages` (7.1.4): the code is copied verbatim from the official page, including `stepCountIs` (the stop-condition helper used elsewhere in this skill is `isStepCount`; `ai` 7.1.4 still exports both names). `specificationVersion: 'v4'` and the `include.requestBody` option match the `ai` 7.1.4 `.d.ts`; the model ID `gpt-6-luna` is transcribed as published.
+- `missing-tool-results-error` (7.1.4): the official examples now use `input` on the `tool-call` part and `output: { type: 'text', value: ... }` on the `tool-result` part (previously `args` / `result`); the row text above is unchanged because it carries no code.
+- Several rows reference removed or older APIs (for example the stream data protocol of SDK `3.0.20`, `LanguageModelV1`, `StreamingTextResponse`, `unsupported-model-version` for AI SDK 5); they are kept because the official page remains in the 7.1.4 documentation.
 - Code in the originals uses placeholder `__MODEL__` / `__PROVIDER_IMPORT__`; snippets here use `model` as a stand-in.
 - The `use-chat-an-error-occurred` row departs from the official example for security reasons: the official page forwards `error.message` / `JSON.stringify(error)` as is, but the default masking exists to prevent leaking sensitive information.
 - AI SDK RSC (`@ai-sdk/rsc`) rows apply to an experimental package.

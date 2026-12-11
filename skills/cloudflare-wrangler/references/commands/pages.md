@@ -196,6 +196,8 @@ Descriptions:
 - The official Pages commands page lists `--config` (alias `-c`) among its global flags. The "(not supported by Pages)" annotation appears only on the `--config` row of the reduced global flag sets of other command pages (for example `login`, `tunnel`, `deploy`), and the source does not scope it further; it is not a statement about `wrangler pages` commands.
 - Each command also accepts the global flags; see the global flags page.
 - Pages binding names in `pages dev` flags correspond to bindings documented in the cloudflare-storage / cloudflare-workers skills.
+- For new static and full-stack web projects, Cloudflare recommends Cloudflare Workers with static assets and `wrangler deploy`; for an existing Pages project, see the Pages to Workers migration guide (https://developers.cloudflare.com/workers/static-assets/migration-guides/migrate-from-pages/).
+- Source: https://developers.cloudflare.com/workers/wrangler/commands/pages/ (cloudflare-docs production `e254aca`, fetched 2026-12-10)
 
 ## Related
 

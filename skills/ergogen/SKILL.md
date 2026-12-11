@@ -1,10 +1,10 @@
 ---
 name: ergogen
 description: >
-  Ergogen v4.2.1 (エルゴノミック自作キーボード設計ツール) リファレンス。
-  YAML / JSON 設定で points, outlines (path / hull 含む), cases, pcbs を宣言し
-  SVG / DXF / JSCAD / KiCad を出力。
-  Anchors, Zones, Adjustments, Preprocessing, Footprints, Traces。
+  Ergogen v4.3.0 (エルゴノミック自作キーボード設計ツール) リファレンス。
+  YAML / JSON 設定で points, outlines (path / hull / svg), cases, pcbs を宣言し
+  SVG / DXF / JSCAD / KiCad を出力。KLE 取り込み、$concat、tags 絞り込み、
+  Anchors, Zones, Adjustments, Preprocessing, Footprints, バンドル拡張。
   キーレイアウト、ケース設計、PCB 生成。
 user-invocable: false
 ---
@@ -13,9 +13,9 @@ user-invocable: false
 
 Ergogen — エルゴノミックキーボードの設計を YAML/JSON 設定から自動生成するツール。
 Points / Outlines / Cases / PCBs を宣言的に記述し、SVG / DXF / JSCAD / KiCad 形式で出力する。
-公式ドキュメント (docs.ergogen.xyz) 全 12 ページを構造化。
+公式ドキュメント (docs.ergogen.xyz) 全 13 ページ（Extending Ergogen を含む）を構造化。
 
-対象バージョン: ergogen v4.2.1（タグ `v4.2.1`、commit `8286e18`、取得日 2026-11-14）。docs サイトの原本 `ergogen/ergogen-docs` は commit `6526cfb`（2024-05-12）以降更新が無く、v4.2.0 で追加された outline `path` / `hull`、CLI `--svg`、`--clean` の挙動変更などは公式 docs に記載が無いため、ソース（`src/*.js`、タグ `v4.2.1`）から各ページの Notes に反映している。
+対象バージョン: ergogen v4.3.0（タグ `v4.3.0`、commit `a154acd`、npm latest、2026-12-02 公開）。docs サイトの原本 `ergogen/ergogen-docs` は commit `00c7367`（取得日 2026-12-10）で v4.3.0 向けに刷新された版を反映している（outline `path` / `hull` / `svg`・ライブラリ outline・KLE 取り込み・Extending Ergogen ページ・終了コード等）。公式 docs と食い違う箇所（`extrude: 0`、pcb footprint の `asym` 既定値の旧記述など）はソース（`src/*.js`、タグ `v4.3.0`）を確認して各ページの Notes に記録している。samples の YAML は v4.2.1 時点の内容のまま（取得日 2026-11-14）で、v4.3.0 の docs と矛盾する記述のみ修正済み（`template: kicad5`、mirror 軸の説明など）。
 
 ## ディレクトリ構成
 
@@ -42,6 +42,7 @@ skills/ergogen/
       pcbs.md
     formats/
       README.md
+      extending.md
       file-formats.md
   samples/
     README.md
@@ -79,6 +80,7 @@ skills/ergogen/
 | `meta` / `units` / `points` / `outlines` / `cases` / `pcbs` セクションを知りたい | sections | [references/sections/README.md](references/sections/README.md) |
 | Anchors / Zones / Adjustments / mirror などキー配置の詳細を知りたい | sections | [references/sections/README.md](references/sections/README.md) |
 | footprints / nets / traces / KiCad 出力を知りたい | sections | [references/sections/README.md](references/sections/README.md) |
-| 出力ファイル形式（SVG / DXF / JSCAD / KiCad）を知りたい | formats | [references/formats/README.md](references/formats/README.md) |
+| 出力ファイル形式（SVG / DXF / JSCAD / KiCad）・KLE 入力・バンドルを知りたい | formats | [references/formats/README.md](references/formats/README.md) |
+| カスタム footprint / PCB テンプレート / JS outline の書き方・`ergogen.inject` を知りたい | formats | [references/formats/README.md](references/formats/README.md) |
 | 典型的なレイアウト・ケース・PCB の設定例を知りたい | samples | [samples/README.md](samples/README.md) |
 | インストール・CLI コマンドを知りたい | scripts | [scripts/README.md](scripts/README.md) |

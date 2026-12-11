@@ -43,10 +43,10 @@ Pages build settings for this site: Framework preset None, build command empty, 
 - For new projects Cloudflare recommends Workers (cloudflare-workers skill, static assets); this sample targets an existing Pages project.
 - Corrected from the official docs: the page's name input uses `pattern="[A-Za-z]+"`, which rejects spaces and so blocks a "Full Name" such as "Ada Lovelace". It also pastes a literal example form id; replace `YOUR_FORM_ID` with the id of your own Formspree form.
 - Formspree (a third-party service) stores submissions and sends notifications; the form data leaves your Cloudflare project.
-- Sign up at Formspree, create a form, and copy its Form Endpoint into `action`.
+- Sign up at Formspree, create a form, and copy its Form Endpoint into `action`. The page's Formspree links now carry `utm_source=cloudflare` tracking parameters (omitted here), and its related resources link to the HTML form tutorial and the Workers Airtable form tutorial (the React form tutorial was removed from the official docs).
+- Source: https://developers.cloudflare.com/pages/tutorials/add-an-html-form-with-formspree/ (fetched 2026-12-10, cloudflare-docs 9849621)
 
 ## Related
 
 - [html-form-functions.md](./html-form-functions.md)
-- [formspree-react-form.md](./formspree-react-form.md)
 - [../references/platform-howto/get-started-git-integration.md](../references/platform-howto/get-started-git-integration.md)

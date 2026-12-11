@@ -220,7 +220,6 @@ While an event hold is active, Amazon S3 dynamically computes the retain-until-d
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock-managing.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock-managing.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Omitted: the **Topics** list, which only links to headings of this page, and the tab separators and the empty `****` line around the single JSON tab of the first bucket policy.
-- Caution: the three bucket policies in the source use `"Effect": "Deny"` with `"Principal": "*"`; they deny the listed actions for every principal when the condition matches and are not public grants.
 - The source marks user input placeholders with `{{...}}` (and `{{{{...}}}}` where the value sits inside another placeholder); they are kept verbatim.
 - Distance: this page is about S3 Object Lock; for Cloudflare R2 see cloudflare-storage, for Google Cloud Storage see gcp-storage, and for Supabase Storage see supabase.
 

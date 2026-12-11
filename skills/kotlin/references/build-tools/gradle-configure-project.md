@@ -11,9 +11,9 @@ Add the Kotlin Gradle plugin (KGP) to `build.gradle(.kts)`, then configure depen
 ```kotlin
 plugins {
     // Replace `<...>` with the plugin name appropriate for your target environment
-    kotlin("<...>") version "2.4.21"
+    kotlin("<...>") version "2.5.0"
     // For example, if your target environment is JVM:
-    // kotlin("jvm") version "2.4.21"
+    // kotlin("jvm") version "2.5.0"
 }
 ```
 
@@ -21,7 +21,7 @@ Groovy:
 
 ```groovy
 plugins {
-    id 'org.jetbrains.kotlin.<...>' version '2.4.21'
+    id 'org.jetbrains.kotlin.<...>' version '2.5.0'
 }
 ```
 
@@ -31,7 +31,7 @@ The `version` must be a literal in this block; it cannot be applied from another
 
 ```kotlin
 plugins {
-    kotlin("jvm") version "2.4.21"
+    kotlin("jvm") version "2.5.0"
 }
 ```
 
@@ -144,13 +144,29 @@ tasks.named('jar', Jar) {
 }
 ```
 
-### Targeting multiple platforms, Android, and the web
+### Apply the Kotlin settings plugin
 
-Multiplatform projects use the `kotlin-multiplatform` plugin (Gradle 7.6.3 or later):
+The Kotlin settings plugin configures settings across the root Gradle project and its subprojects from one place. It currently supports only the experimental Node.js toolchain service (see the Kotlin/JS project setup page of the official docs; Kotlin/JS is outside this skill's scope). Add it to `settings.gradle(.kts)`:
 
 ```kotlin
 plugins {
-    kotlin("multiplatform") version "2.4.21"
+   id("org.jetbrains.kotlin.ecosystem") version "2.5.0"
+}
+```
+
+```groovy
+plugins {
+   id('org.jetbrains.kotlin.ecosystem') version '2.5.0'
+}
+```
+
+### Targeting multiple platforms, Android, and the web
+
+Multiplatform projects use the `kotlin-multiplatform` plugin (Gradle 8.14 or later for Kotlin 2.5.0):
+
+```kotlin
+plugins {
+    kotlin("multiplatform") version "2.5.0"
 }
 ```
 
@@ -206,10 +222,10 @@ kotlin {
 - `stdlib` is added automatically to each source set at the same version as KGP; the JVM variant is chosen from `compilerOptions.jvmTarget`. An explicitly declared stdlib dependency is not overridden.
 - Disable with `kotlin.stdlib.default.dependency=false` in `gradle.properties`.
 - From stdlib 1.9.20 Gradle aligns transitive `kotlin-stdlib-jdk7` / `kotlin-stdlib-jdk8` through metadata. For 1.8.0–1.9.10 KGP uses that version for them; disable with `kotlin.stdlib.jdk.variants.version.alignment=false`.
-- Other ways to align versions: the Kotlin BOM, `constraints { ... require("2.4.21") }`, updating an old KGP, or excluding transitive `kotlin-stdlib`:
+- Other ways to align versions: the Kotlin BOM, `constraints { ... require("2.5.0") }`, updating an old KGP, or excluding transitive `kotlin-stdlib`:
 
 ```kotlin
-implementation(platform("org.jetbrains.kotlin:kotlin-bom:2.4.21"))
+implementation(platform("org.jetbrains.kotlin:kotlin-bom:2.5.0"))
 ```
 
 #### Test libraries
@@ -303,6 +319,7 @@ kotlin.sourceSets.getByName("main").generatedKotlin.srcDir(generatorTask)
 
 | KGP version | Gradle min and max | AGP min and max |
 | --- | --- | --- |
+| 2.5.0 | 8.14–9.8.1 | 8.8.2–9.4.1 |
 | 2.4.20–2.4.21 | 7.6.3–9.7.0 | 8.5.2–9.3.1 |
 | 2.4.0–2.4.10 | 7.6.3–9.5.0 | 8.5.2–9.1.0 |
 | 2.3.20–2.3.21 | 7.6.3–9.3.0 | 8.2.2–9.0.0 |
@@ -343,6 +360,7 @@ Earlier KGP versions:
 
 ## Notes
 
+- Source: https://kotlinlang.org/docs/gradle-configure-project.html (`JetBrains/kotlin-web-site` commit `d37bdfc24c84752337ad01c57d18f3df7ee0e2e0`, retrieved 2026-12-10): Kotlin 2.5.0 compatibility row (Gradle 8.14–9.8.1, AGP 8.8.2–9.4.1), the Kotlin settings plugin section, and the minimum Gradle for `kotlin-multiplatform` (`%minGradleVersion%` = 8.14 in `docs/v.list`) were refreshed; other sections are unchanged in substance.
 - Do not commit the `.kotlin` directory; add it to `.gitignore`.
 - The official page (kotlin-web-site 0b10373) gives `JavaVersion.17` as the example; the Gradle constant is `JavaVersion.VERSION_17`.
 - The official page (kotlin-web-site 0b10373) writes `tasks.jar(type: Jar) { ... }`; this page uses `tasks.named('jar', Jar) { ... }`, the supported way to configure the existing `jar` task.

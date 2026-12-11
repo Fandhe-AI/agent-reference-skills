@@ -1,6 +1,6 @@
 # Update Dependencies
 
-Fetch newer versions from the npm registry and apply them across the monorepo.
+Fetch newer versions from your configured registries (npm, private or scoped) and apply them across the monorepo.
 
 ```bash
 # Check what updates are available without modifying files

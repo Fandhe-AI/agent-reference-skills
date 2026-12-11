@@ -8,6 +8,52 @@ Start a Container that mounts an R2 bucket read-only with FUSE (tigrisfs), lists
 
 ## Signature / Usage
 
+`cloudflare.config.ts` (Cloudflare CLI):
+
+Adapted (not in the official docs): `worker.env` adds `bindings.durableObject(...)` for `env.FUSE_DEMO` and `bindings.secret()` for `env.RUN_TOKEN`, which the Worker handler reads; the official config declares only `worker.exports`. `entrypoint` imports `./src/index.js`, the file this page creates (the official config says `src/index.ts`).
+
+```ts
+import { bindings, defineConfig, defineContainer, exports } from "cf/config";
+import * as entrypoint from "./src/index.js" with { type: "cf-worker" };
+
+const fuseDemo = defineContainer({
+	name: "r2-fuse-container",
+	schedulingPolicy: "durable-object",
+	images: {
+		base: {
+			dockerfile: "./Dockerfile",
+		},
+	},
+});
+
+export default defineConfig({
+	worker: {
+		name: "r2-fuse-container",
+		entrypoint,
+		compatibilityDate: "$today",
+		observability: { enabled: true },
+		env: {
+			R2_BUCKET_NAME: bindings.text("<BUCKET_NAME>"),
+			R2_ACCOUNT_ID: bindings.text("<ACCOUNT_ID>"),
+			AWS_ACCESS_KEY_ID: bindings.secret(),
+			AWS_SECRET_ACCESS_KEY: bindings.secret(),
+			RUN_TOKEN: bindings.secret(),
+			FUSE_DEMO: bindings.durableObject({
+				worker: "r2-fuse-container",
+				exportName: "FUSEDemo",
+			}),
+		},
+		exports: {
+			FUSEDemo: exports.durableObject({
+				storage: "sqlite",
+				container: fuseDemo,
+			}),
+		},
+	},
+	containers: [fuseDemo],
+});
+```
+
 `wrangler.jsonc` (replace the bucket name and account ID; use R2 API credentials with Object Read access scoped to that bucket):
 
 Adapted (not in the official docs): `main` points to `src/index.js`, the JavaScript file this page creates (the official config says `src/index.ts`). See Notes.
@@ -194,12 +240,14 @@ curl -X POST http://localhost:8787/run -H "Authorization: Bearer ${RUN_TOKEN}"
 
 ## Notes
 
+- Adapted from the official docs: the page's `cloudflare.config.ts` declared the Durable Object classes only under `worker.exports`, but the Worker handler reads them from `env`; `worker.env` now carries matching `bindings.durableObject({ worker, exportName })` entries (same shape as `samples/bidirectional-grpc.md`).
 - Corrected from the official docs: the Wrangler config sets `"main": "src/index.ts"` while the Worker code is given as `src/index.js`; `main` is aligned to `src/index.js` so the entry point exists.
-- Adapted from the official docs: the official route is unauthenticated, but it starts a container that holds R2 credentials. The token check (`RUN_TOKEN`) is added and fails closed.
+- Adapted from the official docs: the official route is unauthenticated, but it starts a container that holds R2 credentials. The token check (`RUN_TOKEN`) is added and fails closed; `RUN_TOKEN` is declared with `bindings.secret()` in `cloudflare.config.ts` and stored with `npx wrangler secret put RUN_TOKEN` (stdin prompt; `cf` 1.0.0 secret registration commands were not verified for this page).
 - FUSE gives filesystem access to object storage, not local-disk performance or full POSIX semantics. Good for reading datasets, models, and shared assets.
 - `enableInternet: true` is required so tigrisfs can reach the R2 endpoint. A mount failure makes `monitor()` reject.
 - A path inside the mount (for example `/mnt/r2/datasets`) does not restrict the credentials to that prefix. To write, remove `-o ro`, use Object Read and Write credentials, and unmount cleanly before the container exits.
 - Concurrent calls share the active task; a later call starts a new run.
+- If your container only needs to read R2 objects over HTTP, use a Worker with an R2 binding (see workers-connections.md) instead of mounting the bucket. With the Cloudflare CLI, upload `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` from an uncommitted `.env` or JSON secrets file with `cf deploy --secrets-file .dev.vars` (or `cf workers secrets update` on an already-deployed Worker).
 
 ## Related
 

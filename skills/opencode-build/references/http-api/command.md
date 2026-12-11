@@ -1,5 +1,5 @@
 ---
-source: https://opencode.ai/docs/api/#tag-command
+source: https://opencode.ai/docs/build/api/#tag-command
 ---
 
 # Command
@@ -12,7 +12,7 @@ List currently registered commands for a location.
 |--------|------|-------------|---------|
 | GET | `/api/command` | `command.list` | List commands |
 
-Excerpt from openapi.json (v2.3.0)
+Excerpt from openapi.json (v2.5.1)
 
 ```json
 {
@@ -37,14 +37,16 @@ Excerpt from openapi.json (v2.3.0)
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "Absolute path of the directory."
           }
         },
         "additionalProperties": false
       },
       "required": false,
       "style": "deepObject",
-      "explode": true
+      "explode": true,
+      "description": "Location to run the request in, sent as location[directory]. Omit to use the server's default location."
     }
   ],
   "security": [],
@@ -119,7 +121,7 @@ Retrieve currently registered commands.
 
 | Parameter | In | Type | Required | Description |
 |-----------|----|------|----------|-------------|
-| location | query | object `{ directory: string \| null }` (deepObject, explode) | no | — |
+| location | query | object `{ directory: string \| null }` (deepObject, explode) | no | Location to run the request in, sent as location[directory]. Omit to use the server's default location. |
 
 | Status | Description | Schema |
 |--------|-------------|--------|

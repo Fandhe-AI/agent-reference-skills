@@ -98,6 +98,8 @@ const details = await env.YOUR_INDEX.describe();
 - Types: run `wrangler types` after changing the Wrangler config to generate `env` types (the type of the binding is `Vectorize`).
 - Wrangler-side operations (list-vectors, create/delete/list metadata indexes, info) are CLI commands; see cloudflare-wrangler (commands/vectorize.md).
 - Vectorize V2 CLI commands require wrangler 3.71.0 or later.
+- Bindings can be declared in `cloudflare.config.ts` (`env: { PROD_SEARCH: bindings.vectorize({ name: "production-doc-search" }) }` with `defineConfig` / `bindings` from `cf/config`), the Wrangler config, or the dashboard; run `cf workers types` after changing `cloudflare.config.ts`. Vectorize has no local simulation: set `dev: { remote: true }` on `bindings.vectorize()` (or `"remote": true` in Wrangler).
+- CLI equivalents of the metadata-index and info methods: `cf vectorize metadata-indexes create|delete|list`, `cf vectorize info <index-name>` and `cf vectorize vectors list --index-name <INDEX_NAME> [--result-count <NUMBER>] [--cursor <CURSOR_STRING>]` (Wrangler: `npx wrangler vectorize list-vectors <INDEX_NAME> [--count=<NUMBER>] [--cursor=<CURSOR_STRING>]`). Source: https://developers.cloudflare.com/vectorize/reference/client-api/ (cloudflare-docs production e254aca, retrieved 2026-12-10).
 
 ## Related
 

@@ -1,6 +1,6 @@
 # Fetch Client Example
 
-OpenAPI 仕様から Fetch ベースのクライアントを `@kubb/plugin-fetch` で生成する設定例。
+Example configuration that generates a Fetch-based client from an OpenAPI spec with `@kubb/plugin-fetch`.
 
 ## kubb.config.ts
 
@@ -27,6 +27,8 @@ export default defineConfig(() => {
       pluginTs({
         output: { path: 'models', mode: 'directory', barrel: { type: 'named' } },
         group: { type: 'tag' },
+        // `src/index.ts` passes `GetPetByIdResponses` to `isResponseError`, which needs the named operation types.
+        operations: 'export',
         // deletePet's path/header params cover issue #875 (interface params reaching the
         // client's RequestConfig). Everything else keeps the default `type` alias.
         override: [{ type: 'operationId', pattern: 'deletePet', options: { syntaxType: 'interface' } }],
@@ -40,7 +42,7 @@ export default defineConfig(() => {
 })
 ```
 
-## 依存関係
+## Dependencies
 
 ```json
 {
@@ -51,6 +53,7 @@ export default defineConfig(() => {
     "kubb": "catalog:"
   },
   "devDependencies": {
+    "@kubb/build": "catalog:",
     "typescript": "catalog:"
   },
   "scripts": {
@@ -62,10 +65,11 @@ export default defineConfig(() => {
 
 ## Notes
 
-- Source: https://github.com/kubb-labs/plugins/tree/@kubb/plugin-client@6.0.1/examples/fetch — `examples/fetch` of kubb-labs/plugins at tag `@kubb/plugin-client@6.0.1` (commit 8e70d907e7bb968e612990f1c8c31347257ac9ee, fetched 2026-11-14) (`kubb.config.ts`, `package.json`). `catalog:` / `workspace:*` are monorepo specifiers; replace with real versions outside the repo
-- Versions outside the monorepo (the releases published with the pinned tags): `kubb` 5.20.0, `@kubb/adapter-oas` 5.20.0, `@kubb/plugin-ts` 5.5.1, `@kubb/plugin-fetch` 6.0.1; `typescript`: use your project's version
+- Source: https://github.com/kubb-labs/plugins/tree/@kubb/plugin-client@6.7.11/examples/fetch — `examples/fetch` of kubb-labs/plugins at tag `@kubb/plugin-client@6.7.11` (commit 6ad1803add9795c840067e4d0d995c2eaf177295, fetched 2026-12-10) (`kubb.config.ts`, `package.json`). `catalog:` / `workspace:*` are monorepo specifiers; replace with real versions outside the repo
+- Versions outside the monorepo (the releases published with the pinned tags): `kubb` 5.40.0, `@kubb/adapter-oas` 5.40.0, `@kubb/plugin-ts` 6.0.12, `@kubb/plugin-fetch` 6.8.4; `typescript`: use your project's version
 - The generated code calls the global `fetch`, so no HTTP client package is needed. The package declares `node >=22.22`. Its `typecheck` script also runs `tsc -p tsconfig.strict.json`, a strict tsconfig (`exactOptionalPropertyTypes`, `noUncheckedIndexedAccess`, `isolatedDeclarations`, ...) that includes `./src/gen/.kubb/**/*` to check the generated client runtime
 - Replaces the v3/v4 shape (`@kubb/core`, `pluginOas`, `pluginClient({ client: 'fetch' })`, `hooks.done`)
+- Migration (6.0.1 → 6.7.11 tag): the config now sets `operations: 'export'` on `pluginTs`, because `@kubb/plugin-ts` 6 defaults to `'inline'` and `src/index.ts` passes `GetPetByIdResponses` to `isResponseError` (see plugin-guides `ts-migrate-to-v6`); `package.json` gained the `@kubb/build` devDependency (`catalog:`). The example's `src/index.ts` now imports `isResponseError` and `ResponseError` from `./gen/index.ts`, which is not part of this page
 
 ## Related
 

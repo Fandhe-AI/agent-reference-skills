@@ -121,7 +121,8 @@ Columns: Name = model; Type = price in tokens; Description = price in Neurons (a
 | @cf/cloudflare/clef | $0.240 per M input tokens | — | 21818 neurons per M input tokens |
 | @cf/cloudflare/clef-omni | $0.150 per M input tokens | — | 13636 neurons per M input tokens |
 | @cf/cloudflare/clef-flash | $0.038 per M input tokens | — | 3455 neurons per M input tokens |
-| @cf/cloudflare/clairic | $0.100 per M input tokens | — | 9091 neurons per M input tokens |
+| @cf/cloudflare/clairic | $0.240 per M input tokens | — | 21818 neurons per M input tokens |
+| @cf/cloudflare/clairic-flash | $0.100 per M input tokens | — | 9091 neurons per M input tokens |
 
 ## Notes
 

@@ -77,6 +77,7 @@ C++ hipExt structs (exclusive to `gfx950`): `__hipext_ocp_fp8_e4m3`, `__hipext_o
 - FP8-OCP follows the Open Compute Project 8-bit floating point specification.
 - The official FP4 / FP6 round-trip examples check `gcnArchName` for `gfx950`; the FP8 example accepts gfx94 / gfx950 / gfx12.
 - hipExt APIs are 1:1 mappings of hardware instructions where possible; `gfx950` provides hardware acceleration.
+- HIP 7.17.0 (ROCm Core SDK 10.2.0) fixed `__hip_bfloat162` comparisons that ignored the high lane (`__hbneu2`, `__hgt2`, `__hisnan2` and the `<`, `<=`, `>`, `>=` operators); code relying on the earlier results might see different values. Source: https://rocm.docs.amd.com/en/latest/about/release-notes.html (retrieved 2026-12-10)
 - The official page lists the full `__amd_cvt_*` C API table; consult it for specific format pairs rather than inferring names.
 - Source: `rocm.docs.amd.com/projects/HIP/en/latest/reference/low_fp_types.html` (rocm-systems `projects/hip/docs`, commit `d2fcac49fed8c335ba363c1a560fd29feb71039a`). Headers live in ROCm/clr `hipamd/include/hip/amd_detail/amd_hip_{fp4,fp6,fp8,fp16,bf16}.h`.
 

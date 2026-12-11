@@ -580,7 +580,6 @@ For additional help with your AWS CLI issues, visit the [AWS CLI community](http
 - Corrected from the official docs: the source says "Possible cause: Your TLS version needs to be updated **"; the space before the closing `**` is removed so that the bold text renders (markdownlint MD037).
 - Adapted (not in the official docs): the source says "Run the following command with the `PATH` to your AWS CLI installation,to provide `[chmod](https://en.wikipedia.org/wiki/Chmod)` permissions to the AWS CLI:"; its `sudo chmod -R 755` changes every file under the installation directory, so the example checks `PATH` (`command -v aws`) and the permissions (`ls -ld`) first and runs a non-recursive `chmod 755` only on the directory or file that lacks `execute` permission. Replace the example paths with your own installation.
 - Safety: the `ntpd` / `ntpdate` commands operate the system time service as root.
-- Caution: the source keeps the typographical oddities `CERTIFICATE_ VERIFY_FAILED` and the trailing space in "Your TLS version needs to be updated ", and the deliberately malformed JSON of the Invalid JSON section; they are kept as written.
 
 ## Related
 

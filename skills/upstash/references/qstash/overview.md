@@ -42,6 +42,7 @@ const client = Client.fromEnv();
 
 - `@upstash/qstash` 2.12.1: adds `messages.runNow`, `Client.fromEnv`, dev-mode hints in missing-credential error messages, respects dev mode in the h3 / svelte / solid `verifySignature` helpers; `batchJSON` / `publishJSON` no longer mutate the caller's input
 - `@upstash/qstash` 2.12.2: sets fetch `duplex` for stream request bodies; the package bundles docs
+- `@upstash/qstash` 2.13.0: the receiver rejects an empty request url and a missing body claim; `verifySignatureH3` reads the full raw request body (GitHub release notes, checked 2026-12-10)
 - Source: https://github.com/upstash/qstash-js/releases (release notes, checked 2026-11-14)
 
 ## Related

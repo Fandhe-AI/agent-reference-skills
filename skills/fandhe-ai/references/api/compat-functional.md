@@ -1,5 +1,5 @@
 ---
-source: https://docs.rs/fandhe-ai/0.14.0/fandhe_ai/compat/struct.FunctionalBuilder.html
+source: https://docs.rs/fandhe-ai/0.17.2/fandhe_ai/compat/struct.FunctionalBuilder.html
 ---
 
 # compat: Functional API（FunctionalBuilder / FunctionalModel）
@@ -67,7 +67,7 @@ let outputs = model.predict(&[&xa, &xc])?; // Vec<Tensor<f32>>
 - `FunctionalModel::fit` / `evaluate` は `Sequential` 版にある `validation` / callbacks / metrics を持たない
 - 保存・復元は `save_functional_model` / `load_functional_model`（`compat-model-io.md`）。`max_pool{1,2,3}d_with_indices` / `max_unpool{1,2,3}d` ノードも保存・復元できる（manifest の op 6 種。`format_version` は 1 のまま）。`add_module` の利用者定義層・ブロック間でモードが食い違うモデルは `UnsupportedModel`
 - `Callback` / `FitWeights` / `compile_with_amp` 等 `Sequential` 側の学習 API は `compat-training.md` を参照
-- Source: https://docs.rs/fandhe-ai/0.14.0/fandhe_ai/compat/struct.FunctionalBuilder.html（0.14.0, 取得日 2026-11-14）
+- Source: https://docs.rs/fandhe-ai/0.17.2/fandhe_ai/compat/struct.FunctionalBuilder.html（0.17.2, 取得日 2026-12-10）
 
 ## Related
 

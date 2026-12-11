@@ -32,7 +32,7 @@ Key options for `pvesm add`:
 
 | Name | Type | Description |
 |------|------|-------------|
-| `--content` | list | Allowed content types: `images`, `rootdir`, `vztmpl`, `iso`, `backup`, `snippets` |
+| `--content` | list | Allowed content types: `images`, `rootdir`, `vztmpl`, `iso`, `backup`, `snippets`, plus the guest volume types `vm-vol`, `vm-state`, `ct-vol` (see [storage.md](../core/storage.md)) |
 | `--path` | string | Filesystem mount point (for `dir` type) |
 | `--shared` | boolean | Mark storage as accessible from all cluster nodes |
 | `--disable` | boolean | Disable this storage |
@@ -45,7 +45,7 @@ For `pvesm scan`:
 
 | Name | Type | Description |
 |------|------|-------------|
-| `<type>` | enum | Type to scan: `nfs`, `cifs`, `iscsi`, `lvm`, `zfs`, `pbs` |
+| `<type>` | enum | Type to scan: `nfs`, `cifs`, `iscsi`, `lvm`, `zfs`, `pbs`, `nvmeof` (NVMe/TCP subsystems from a discovery controller), `san-luns` (SAN LUNs and their WWIDs) |
 
 ## Notes
 
@@ -53,6 +53,9 @@ For `pvesm scan`:
 - Content type `rootdir` is for container root volumes; `images` is for VM disk images.
 - `--shared` must be set correctly in cluster environments to avoid storage conflicts.
 - Use `pvesm prune-backups` with `--dry-run` to preview what would be deleted.
+- `pvesm add` / `set` gained type `nvmeof` (`--subsysnqn`, `--portals`, `--fast-io-fail-tmo`), `--managed-multipath` for `iscsi`, and `--on-volume-remove discard=1` for `lvm`. See [storage-nvmeof.md](../core/storage-nvmeof.md), [storage-multipath.md](../core/storage-multipath.md) and [storage.md](../core/storage.md).
+- Property descriptions in the 9.3 reference are grouped as conditional options per storage type (`[type=...]`); the properties themselves are unchanged apart from the additions above.
+- Source: https://pve.proxmox.com/pve-docs/pvesm.1.html (pve-docs 9.3.1, git.proxmox.com pve-docs commit fd588bc, retrieved 2026-12-10)
 
 ## Related
 

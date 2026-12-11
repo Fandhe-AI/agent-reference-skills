@@ -1,4 +1,4 @@
-<!-- source: https://code.claude.com/docs/en/interactive-mode.md / last verified: 2026-11-14 -->
+<!-- source: https://code.claude.com/docs/en/interactive-mode.md / last verified: 2026-12-10 -->
 
 # Interactive mode
 
@@ -156,7 +156,7 @@ Vim-mode `jj` remap example (`~/.claude/settings.json`):
 - PR status: a clickable footer link such as "PR #446" with a colored underline (green approved, yellow pending, red changes requested, gray draft); disappears when merged or closed; refreshes after `git push` or a state-changing `gh pr` command. `Cmd+click` / `Ctrl+click` opens it. Rendered as a hyperlink even when support isn't detected; `FORCE_HYPERLINK=0` renders plain text. `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC` disables the status check. GitHub needs a token: github.com uses `GH_TOKEN`/`GITHUB_TOKEN` or `gh auth login` (footer hints `install gh for PR status` / `gh auth login for PR status`); a `GH_HOST` Enterprise host uses `GH_ENTERPRISE_TOKEN`/`GITHUB_ENTERPRISE_TOKEN` or `gh auth login --hostname <host>`.
 - GitLab: a `MR !N` badge (green mergeable, yellow other open state, gray draft) needs v2.1.234+, a GitLab remote, and `glab` on `PATH` authenticated with `glab auth login` (`GITLAB_TOKEN` is ignored; restart after installing or logging in).
 - `owner/repo#123` is clickable in terminals with hyperlink support (`FORCE_HYPERLINK` 1/0 overrides detection). Bare `#123`, nested GitLab paths, code spans, and replies over about 1,000 lines or 100,000 characters stay plain. The link targets the host of your git remote: `https://<host>/owner/repo/issues/123` (GitHub / unlisted hosts), `https://gitlab.com/owner/repo/-/issues/123`; bitbucket.org, codeberg.org, and gitea.com get no link.
-- Source: https://code.claude.com/docs/en/interactive-mode.md (fetched 2026-11-14)
+- Source: https://code.claude.com/docs/en/interactive-mode.md (fetched 2026-12-10)
 
 ## Related
 

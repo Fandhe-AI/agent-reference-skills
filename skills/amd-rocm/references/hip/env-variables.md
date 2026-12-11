@@ -26,7 +26,9 @@ export AMD_LOG_LEVEL=3
 ## Notes
 
 - These variables are debugging/tuning knobs, not production configuration — `HIP_LAUNCH_BLOCKING`, `AMD_SERIALIZE_KERNEL`, `AMD_SERIALIZE_COPY`, and elevated `AMD_LOG_LEVEL` all reduce performance and should not be left set in production builds.
-- Documented against HIP 7.16.0 (ROCm Core SDK 10.1.0), `rocm.docs.amd.com/projects/HIP/en/latest/` as of 2026-10.
+- Re-checked against HIP 7.17.0 (ROCm Core SDK 10.2.0): the variables, defaults and descriptions in the table above are unchanged. The official page lists many more variables (memory pool, `AMD_COMGR_*`, `GPU_MAX_HEAP_SIZE`, `ROC_GLOBAL_CU_MASK`, ...) than this page reproduces.
+- Source: https://rocm.docs.amd.com/projects/HIP/en/latest/reference/env_variables.html (retrieved 2026-12-10).
+- `HIPRTC_USE_RUNTIME_UNBUNDLER` was removed in HIP 7.17.0: the runtime unbundler path is always used and setting the variable has no effect (https://rocm.docs.amd.com/en/latest/about/release-notes.html).
 - The `CUDA_VISIBLE_DEVICES` alias was dropped from the 10.1.0 docs: the GPU isolation table now lists only `HIP_VISIBLE_DEVICES`, and the earlier advice to use `CUDA_VISIBLE_DEVICES` for cross-vendor portability is gone. Other documented isolation variables: `ROCR_VISIBLE_DEVICES` (device indices or UUIDs; recommended on Linux) and `GPU_DEVICE_ORDINAL` (indices exposed to OpenCL and HIP)
 - ROCr variable `HSA_ENABLE_DXG_DETECTION` (default 1): set to 0 to disable the ROCr runtime's automatic WSL2 detection (`/dev/dxg`) and `librocdxg` loading. See the ROCm-wide environment variables reference (`reference/environment-variables`) for ROCr and other component variables
 

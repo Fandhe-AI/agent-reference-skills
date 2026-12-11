@@ -118,19 +118,20 @@ await self.handle_message(event)
 | `emoji`, `allow_update_command`, `pii_safe` | Display and policy flags |
 | `trusted_inbound` (bool, default False) | Inbound events come from an authenticated service, not a human; skips user allowlists and DM pairing. Never set for chat platforms |
 | `display_tier` (str, default '') | `'high'`, `'medium'`, `'low'`, `'minimal'` display defaults tier |
-| `shared_env_prefixes` (tuple) | Env prefixes shared with non-channel capability; kept on profile clone when adapter not in use |
+| `shared_env_prefixes` (tuple) | Env prefixes shared with non-channel capability; kept on agent clone when adapter not in use |
+| `credential_exclusive` (bool, default `True`) | `False` when the credential is not a single-owner bot identity, so every agent may hold the same value (a push-relay install key). A multiplexed gateway then never parks a second agent's adapter over it, and `hermes profile list`, `hermes profile create --clone-channels`, `hermes gateway migrate --multiplex`, `hermes doctor` and `hermes gateway status` report no shared credential for the platform. Leave `True` for any chat bot token |
 
 `plugin.yaml` env entries accept `name` (required), `description`, `prompt`, `url`, `password` (auto-detected from `*_TOKEN` / `*_SECRET` / `*_KEY` / `*_PASSWORD` / `*_JSON` when omitted), `category` (default `"messaging"`). `provides_tools` lists outbound client tools loaded from `tools.py` (`register_tools(ctx)`) while the adapter stays deferred.
 
-Built-in path checklist (core contributors): `Platform` enum in `gateway/config.py`; adapter file; `get_connected_platforms()` / `load_gateway_config()` / `_apply_env_overrides()`; `_BUILTIN_ADAPTERS` table in `gateway/run.py`, authorization maps, `gateway/run_startup.py` `_ALLOWLIST_ENV_PLATFORMS`, `_UPDATE_ALLOWED_PLATFORMS`; webhook and `cron/scheduler_delivery.py` `_KNOWN_DELIVERY_PLATFORMS`; CLI integration (`hermes_cli/config.py`, `gateway.py`, `platforms.py`, `setup.py`, `status.py`, `dump.py`); `tools/send_message_tool.py`, `tools/cronjob_tools.py`; `toolsets.py` (`hermes-newplat` in `hermes-gateway`); tests and docs. (Platform hints: v0.23.1 declares them with `platform_hint=` on the registry entry; `agent/prompt_builder.py::PLATFORM_HINTS` now holds only core surfaces.)
+Built-in path checklist (core contributors): `Platform` enum in `gateway/config.py`; adapter file; `get_connected_platforms()` / `load_gateway_config()` / `_apply_env_overrides()`; `_BUILTIN_ADAPTERS` table in `gateway/run.py`, authorization maps, `gateway/run_startup.py` `_ALLOWLIST_ENV_PLATFORMS`, `_UPDATE_ALLOWED_PLATFORMS`; webhook and `cron/scheduler_delivery.py` `_KNOWN_DELIVERY_PLATFORMS`; CLI integration (`hermes_cli/config.py`, `gateway.py`, `platforms.py`, `setup.py`, `status.py`, `dump.py`); `gateway/outbound/send.py`, `tools/cronjob_tools.py`; `toolsets.py` (`hermes-newplat` in `hermes-gateway`); tests and docs. (Platform hints: v0.23.1 declares them with `platform_hint=` on the registry entry; `agent/prompt_builder.py::PLATFORM_HINTS` now holds only core surfaces.)
 
 Reference implementations:
 
 | Adapter | Pattern | Good reference for |
 |---------|---------|--------------------|
 | `plugins/platforms/bluebubbles/adapter.py` | REST + webhook | Simple REST API integration |
-| `plugins/platforms/weixin/adapter.py` | Long-poll + CDN | Media handling, encryption |
-| `plugins/platforms/wecom/callback_adapter.py` | Callback/webhook | HTTP server, AES crypto, multi-app |
+| `weixin/adapter.py` in hermes-official-plugins (https://github.com/NousResearch/hermes-official-plugins/tree/main/weixin) | Long-poll + CDN | Media handling, encryption |
+| `wecom/callback_adapter.py` in hermes-labs-plugins (https://github.com/NousResearch/hermes-labs-plugins/tree/main/wecom) | Callback/webhook | HTTP server, AES crypto, multi-app |
 | `plugins/platforms/irc/adapter.py` | Long-poll + IRC protocol | Full-featured plugin adapter with scoped token lock |
 
 ## Notes
@@ -146,7 +147,7 @@ Reference implementations:
 - For platforms with tight callback deadlines, acknowledge immediately and deliver the reply proactively via API.
 - Run a parity audit against an established platform (search for files mentioning the reference platform vs the new one) before completing a new platform PR.
 - Optional keywords added to the standalone sender later are forwarded only to a sender that declares them (by name or through `**kwargs`), so a sender written to the older signature keeps working: `notify=True` (cron's `cron.delivery.notify`: this delivery should ring even under a quiet notification mode) is one; Telegram's sender takes it. The bundled platforms use this same hook: Telegram's out-of-process sender is `plugins/platforms/telegram/standalone.py::standalone_send` and Signal's is `plugins/platforms/signal/standalone.py`; core reaches them only through the platform registry.
-- Source: https://hermes-agent.nousresearch.com/docs/developer-guide/adding-platform-adapters (pinned to v0.23.1)
+- Source: https://hermes-agent.nousresearch.com/docs/developer-guide/adding-platform-adapters (pinned to v1.0.0, retrieved 2026-12-09)
 
 ### Authorization fields for chat platforms
 
@@ -171,10 +172,13 @@ These names are public: `hermes plugins validate` raises no private-import warni
 |---|---|
 | Adapter base class, send results, media cache helpers | `gateway.platforms.base` (public names) |
 | SSRF-safe HTTP client: connect-time IP validation, per-redirect re-check, shared keepalive limits | `from gateway.platforms.helpers import platform_http_client` |
-| The pieces of that client, to build your own | `gateway.platforms.base.ssrf_redirect_guard` (httpx `response` hook), `tools.url_safety.create_ssrf_safe_async_client`, `tools.url_safety.is_safe_url`, `gateway.platforms._http_client_limits.platform_httpx_limits` |
+| The pieces of that client, to build your own | `gateway.platforms.base.ssrf_redirect_guard` (httpx `response` hook), `tools.url_safety.create_ssrf_safe_async_client` (sync: `create_ssrf_safe_client`), `tools.url_safety.is_safe_url`, `gateway.platforms._http_client_limits.platform_httpx_limits` |
 | Own DM/group policy (`dm_policy` / `group_policy` / allowlists) | `from gateway.platforms.access_policy_mixin import OwnAccessPolicyMixin` |
 | Resolve an approval from a native button | `from tools.approval import resolve_gateway_approval_card` (pass the card's request id; a call without one resolves nothing. Every request starts Deny-only: render through `_send_exec_approval_prompt` so the base `send_exec_approval` can lift the mark once the card shows the whole command. `resolve_gateway_approval` answers the oldest pending request) |
-| Refuse a click from someone other than the approval's requester (when `approvals.approvers` is narrowed) | `from gateway.approval_actor import approval_refusal, refusal_text`: call `approval_refusal(session_key, clicker_id, extra=self.config.extra, request_id=...)` before resolving; a non-`None` result is the requester's name, reply privately with `refusal_text(name)` and leave the approval pending. Then settle with `resolve_gateway_approval_card(session_key, choice, request_id, actor_id=clicker_id, extra=self.config.extra)`, which rechecks the clicker against the entry it settles in the same critical section |
+| Refuse a click from someone who may not answer the approval (not its requester when `approvals.approvers` is narrowed; not allowed `/approve` / `/deny` when the chat sets `allow_admin_from`) | `from gateway.approval_actor import approval_refusal, approval_is_list_only, refusal_text`: call `approval_refusal(session_key, clicker_id, extra=self.config.extra, request_id=..., choice=choice)` before resolving; a non-`None` result is the requester's name, reply privately with `refusal_text(name)` and leave the approval pending (stay silent instead when `approval_is_list_only(session_key, request_id)` is true: under `approvals.approvers_only` a visible refusal in a peer-bot room can become another bot's input). Then settle with `resolve_gateway_approval_card(session_key, choice, request_id, actor_id=clicker_id, extra=self.config.extra)`, which rechecks the clicker in the same critical section. Slash-confirm and clarify taps use `slash_confirm_refusal(session_key, confirm_id, clicker_id, extra=...)` and `clarify_refusal(clarify_id, clicker_id, extra=...)` the same way, before `approval.slash_confirm.resolve` / `resolve_gateway_clarify` / `mark_awaiting_text` |
+| Refuse a picker-card (`send_model_picker` / `send_choice_picker`) or `/update` prompt click from someone other than its opener | `from gateway.approval_actor import picker_refusal, update_prompt_refusal, refusal_text`: `picker_refusal(on_selected, clicker_id, extra=self.config.extra)` with the callback the picker was sent with, or `update_prompt_refusal(clicker_id, extra=self.config.extra)`; a non-`None` result is the opener's name: reply privately with `refusal_text(name)` and leave the card |
+| Fetch a URL with an existing `aiohttp.ClientSession`, every redirect hop SSRF-checked (credential-bearing cross-origin hops refused, one `total` timeout for the chain) | `async with gateway.platforms.helpers.ssrf_checked_aiohttp_get(session, url, **get_kwargs) as resp:` (raises `ValueError` on a blocked hop) |
+| Recognize a silence marker (`[SILENT]`, `NO_REPLY`) in reply text and strip a closing one (text checks only; whether a turn may stay silent is the gateway's decision, so do not use them to drop text the gateway hands your adapter to send) | `from gateway.response_filters import is_intentional_silence_response, strip_trailing_silence_marker, is_autonomous_silence_response`: `is_intentional_silence_response(text)` is `True` only when the whole reply is a marker; `strip_trailing_silence_marker(text)` returns the reply without a closing own-line marker; for an autonomous run with no user waiting (cron, webhook) use `is_autonomous_silence_response(text)` |
 | Native clarify buttons | `tools.clarify_gateway`: `get_pending(clarify_id)` (the pending entry or `None`; read `session_key`, `choices`, `multi_select`), `resolve_gateway_clarify(clarify_id, text)`, `mark_awaiting_text(clarify_id)`, `SKIPPED` |
 | `setup_fn` wizard steps | `hermes_cli.gateway_setup_wizard`: `print_setup_header(title)`, `confirm_reconfigure(label, *env_vars)`, `offer_home_channel(home_var, user_id, what)`, `save_env_values(**values)`, `prompt_csv(text, default)`; prompts from `hermes_cli.setup` (`prompt`, `prompt_choice`, `prompt_yes_no`); output from `hermes_cli.cli_output` (`print_info`, `print_success`, `print_warning`, `print_error`); `.env` access through `hermes_cli.config` (`save_env_value`, `get_env_value`) |
 
@@ -188,6 +192,49 @@ async def connect(self) -> bool:
 ```
 
 `get_pending()` returns `None` once the clarify was answered, timed out or cleared, so compare the result by identity with the entry your card was rendered for before acting on a click.
+
+### Resolve a slash-command confirm from a native card
+
+`send_slash_confirm(chat_id, title, message, session_key, confirm_id, metadata=None)` renders Approve Once / Always Approve / Cancel for a slash command with an expensive side effect (`/reload mcp`). A click answers it with `approval.slash_confirm.resolve(session_key, confirm_id, choice)` (`"once"`, `"always"` or `"cancel"`); it runs the command's handler at most once and returns the text to show, or `None` when the confirm was already answered, superseded, or older than five minutes. Check the clicker with `slash_confirm_refusal` first. Releases up to 0.23.5 ship the module only as `tools.slash_confirm`; both spellings are public.
+
+```python
+from approval.slash_confirm import resolve
+from gateway.approval_actor import refusal_text, slash_confirm_refusal
+
+async def on_confirm_click(self, chat_id, session_key, confirm_id, choice, clicker_id, metadata):
+    requester = slash_confirm_refusal(session_key, confirm_id, clicker_id, extra=self.config.extra)
+    if requester is not None:
+        return refusal_text(requester)  # reply privately; the confirm stays pending
+    result = await resolve(session_key, confirm_id, choice)
+    if result:
+        # Same metadata the card was sent with, so the result lands in the card's thread.
+        await self.send(chat_id, result, metadata=metadata)
+    return None
+```
+
+### Read a conversation's model settings and picker providers
+
+`BasePlatformAdapter.get_session_model_settings(source)` is a synchronous, read-only settings-display snapshot: a fresh `SessionModelSettings` dict (`from gateway.platforms.session_model import SessionModelSettings`) with exactly `session_key`, `model`, `provider`, `base_url` (all strings), or `None` for an unattached adapter or rejected agent route. It is not a credential or live-inference API; endpoint userinfo, query and fragment are omitted, and the display URL must not be used to build provider requests.
+
+```python
+# In a BasePlatformAdapter subclass, using the SessionSource built for this conversation:
+settings = self.get_session_model_settings(source)
+if settings is not None:
+    current_model = settings["model"]
+    current_provider = settings["provider"]
+    current_base_url = settings["base_url"]
+```
+
+`BasePlatformAdapter.list_session_model_picker_providers(source, *, max_models=100, include_moa=True)` is the catalog counterpart: a detached list of `SessionModelPickerProvider` dicts (`slug`, `name`, `models`, `total_models`, `is_current`; no endpoints, keys, headers). Run it off the event loop (file reads and a short local LM Studio probe remain); custom endpoint live probes are disabled. Feature-detect for older Hermes and never substitute `get_session_model_settings()["base_url"]` for the raw endpoint.
+
+```python
+import asyncio
+
+list_providers = getattr(self, "list_session_model_picker_providers", None)
+providers = None
+if callable(list_providers):
+    providers = await asyncio.to_thread(list_providers, source, max_models=100, include_moa=True)
+```
 
 ### Platform hint declaration (changed since v0.22.2)
 

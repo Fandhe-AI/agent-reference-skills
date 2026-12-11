@@ -1,5 +1,5 @@
 ---
-source: https://docs.rs/fandhe-ai/0.14.0/fandhe_ai/struct.Tape.html
+source: https://docs.rs/fandhe-ai/0.17.2/fandhe_ai/struct.Tape.html
 ---
 
 # 高階微分・関数変換・gradcheck・hooks・custom function
@@ -71,7 +71,7 @@ let grads2 = child.backward(&g.sum(None)?)?;          // 2 階 (6x = 12)
 - `backward_create_graph`（と、それに乗る `hessian` / `hvp` / `jvp` / `jvp_multi` / `jvp_create_graph` / `jacfwd`）の対象 Op の正本は `fandhe_ai_autodiff` の `Op::supports_create_graph` の網羅 match。0.14.0 の rustdoc は、選択縮約（`kthvalue` / `median` / `quantile` / `max` / `min` / `amax` / `amin`）・統計縮約（`var` / `std` / `norm_l1` / `norm_l2` / `norm_p` / `logsumexp` / `nansum` / `nanmean`）・損失（`kl_div_loss` / `poisson_nll_loss` / `gaussian_nll_loss` / `bce_loss` / `bce_with_logits_loss` / `soft_margin_loss` / `sigmoid_focal_loss` / `margin_ranking_loss` / `hinge_embedding_loss` / `cross_entropy_loss_with` / `multi_margin_loss` / `multilabel_margin_loss` / `multilabel_soft_margin_loss` / `cosine_embedding_loss` / `triplet_margin_loss`）・構造変換（`dropout` 系 / `interpolate` / `max_unpool1d` / `max_unpool2d` / `max_unpool3d`）・正規化・再パラメータ（`local_response_norm` / `weight_norm` / `spectral_norm`）・RNN / GRU / LSTM の `*_forward_seq`・`conv3d` / `conv_transpose3d`・`scatter_reduce`・`stft` / `istft`・`cumprod` / `logcumsumexp`・`cholesky` / `pinv` / `lstsq` / `qr` / `svd` / `eigh` / `det` / `matrix_norm` / `slogdet` の `sign` / `matrix_rank` が対象になったと記す（各項目の条件と拒否される入力は rustdoc の `Tape::backward_create_graph` を参照）。`Tape::custom` のユーザー定義関数は恒久的に対象外
 - `jvp_create_graph` の入口検査は 1〜4 が `jvp` と同じで、5 がテープの事前検査（同一テープ → `Backward`、デバイス不一致 → `DeviceMismatch`、空でないテープ → `Backward`）。5 までの失敗では 3 枚のテープとも無変更
 - f64 版（`TapeF64::backward_create_graph` / `jvp` / `jacfwd` / `jvp_multi` / `jvp_create_graph` と `CreateGraphResultF64` / `JvpCreateGraphResultF64`）は `dtype.md` を参照
-- Source: https://docs.rs/fandhe-ai/0.14.0/fandhe_ai/struct.Tape.html（0.14.0, 取得日 2026-11-14）
+- Source: https://docs.rs/fandhe-ai/0.17.2/fandhe_ai/struct.Tape.html（0.17.2, 取得日 2026-12-10）
 - `jvp` が `backward_create_graph` 側で拒否される条件: `supports_create_graph()` が偽の Op・rank 3 以上の `MatMul`・空でない子テープや同一の子テープ・デバイス不一致・checkpoint 登録済み（`AutodiffError::Backward` 等の既存 variant をそのまま伝播）
 
 ## Related

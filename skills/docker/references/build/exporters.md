@@ -83,12 +83,20 @@ $ docker buildx build \
 | 7-8 | Better | ~7 | Better compression, slower |
 | 9-22 | Best | ~11 | Best compression, slowest |
 
-OCI media types: `image`, `registry`, and `docker` exporters use Docker media types by default, while `oci` defaults to OCI media types (`oci-mediatypes=true`); set `oci-mediatypes` to override:
+OCI media types: the `image`, `registry`, and `oci` exporters default to OCI media types, while the `docker` exporter defaults to Docker media types. Use `oci-mediatypes=false` to request Docker media types for an image export:
+
+```console
+$ docker buildx build \
+  --output type=image,name=<registry>/<image>,push=true,oci-mediatypes=false .
+```
+
+To explicitly request OCI media types, set `oci-mediatypes=true`:
 
 ```console
 $ docker buildx build \
   --output type=image,name=<registry>/<image>,push=true,oci-mediatypes=true .
 ```
+- Source: https://docs.docker.com/build/exporters/ (docker/docs @ ae91be2, retrieved 2026-12-10 JST)
 
 ## Related
 

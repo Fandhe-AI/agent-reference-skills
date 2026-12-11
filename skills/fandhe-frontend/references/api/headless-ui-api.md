@@ -14,7 +14,7 @@ state::Disclosure       // 開閉状態機械（dispatch: "open" / "close" / "to
 state::SingleSelect      // 単一選択状態機械
 state::TextInput         // 自由入力文字列状態機械
 
-// 位置決め（positioning モジュール、クレートルートから再エクスポート。fandhe-frontend-headless-ui 0.73.0 のソースで確認）
+// 位置決め（positioning モジュール、クレートルートから再エクスポート。fandhe-frontend-headless-ui 0.73.3 のソースで確認）
 fn positioning::compute_position(anchor: Rect, floating: Size, viewport: Size, config: &PositioningConfig, has_arrow: bool) -> ResolvedPosition
 // 同モジュールの再エクスポート: css_vars_style / data_align / data_side / placement_attrs /
 // Align / ArrowPosition / Placement / PositioningConfig / Rect / ResolvedPosition / Side / Size

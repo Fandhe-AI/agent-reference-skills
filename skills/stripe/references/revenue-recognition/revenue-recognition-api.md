@@ -87,6 +87,7 @@ curl https://files.stripe.com/v1/files/file_xxx/contents \
 - `invoice_id` and `price_id` are `null` for standalone charges or invoice items not associated with an invoice or price.
 - Report Run objects: see the Stripe Reporting API (`/v1/reporting/report_runs`).
 - Source: https://docs.stripe.com/revenue-recognition/api (retrieved 2026-10).
+- Invoice Filtered All Fees report (`2026-11-18.endive`, non-breaking): the Reporting API accepts `report_type` `all_fees.vat_invoice_v2.itemized.2` (detail) and `all_fees.vat_invoice_v2.summarized.2` (aggregate), each with `parameters[tax_invoice_month]` in `YYYY-MM` format. (Source: https://docs.stripe.com/changelog/endive/2026-11-18/invoice-filtered-all-fees-report, retrieved 2026-12-10)
 
 ## Related
 

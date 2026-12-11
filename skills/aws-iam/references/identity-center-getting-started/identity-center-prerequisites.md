@@ -94,7 +94,6 @@ When signed in with administrative credentials from an AWS Organizations member 
 - Source: https://docs.aws.amazon.com/singlesignon/latest/userguide/identity-center-and-orgs.html (Markdown twin https://docs.aws.amazon.com/singlesignon/latest/userguide/identity-center-and-orgs.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-13): merged as "IAM Identity Center and AWS Organizations" (decision 2026-12-02).
 - Snippet taken from https://docs.aws.amazon.com/singlesignon/latest/userguide/control-account-instance.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed; the page lists prerequisites for enabling an instance, and the borrowed SCP shows the sso:CreateInstance permission that governs creating an instance.
 - Caution: the SCP is a Deny guardrail on "Resource": "*" for sso:CreateInstance; scope the allowed account IDs for real use.
-- Caution: {{...}} marks placeholders of the source; replace "<ALLOWED-ACCOUNT-ID>" with your account IDs (the bracketed form is not valid JSON as written).
 
 ## Related
 

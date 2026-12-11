@@ -4,7 +4,7 @@ source: https://developers.cloudflare.com/ai-gateway/features/guardrails/, https
 
 # Guardrails
 
-Intercept and evaluate prompts and model responses for harmful content across providers, flagging or blocking per hazard category. Implemented with Llama Guard 3 8B on Workers AI.
+Flag or block harmful prompts and prompt injection, and check eligible model responses for unsafe content across providers, per hazard category. Implemented with Llama Guard 3 8B on Workers AI. One policy per gateway; each supported category is set to Flag, Block, or Ignore.
 
 ## Signature / Usage
 
@@ -98,6 +98,7 @@ try {
 - Latency: roughly 500 ms per request with Llama Guard 3 8B; long content is chunked, so larger inputs take longer (not linearly). Supported languages: English, French, German, Hindi, Italian, Portuguese, Spanish, Thai.
 - Streaming (`stream: true`) is not supported: prompts are still enforced; on the REST API (`api.cloudflare.com/*`) the response is evaluated and logged but not enforced; on `gateway.ai.cloudflare.com/v1/*` the response is buffered and returned as one non-streamed payload. Non-streaming requests are fully enforced.
 - Results appear in Logs (green shield icon; each log has an `eventID`; logs are produced even for passing requests). Guardrails evaluate response payload text, including image-URL strings, but do not fetch referenced images.
+- Source: https://developers.cloudflare.com/ai-gateway/features/guardrails/ (pin e254aca / fetched 2026-12-10). Prompt and response bodies appear in AI Gateway Logs only when payloads are stored. A block returns error code `2016` (prompt) or `2017` (response); Guardrails skips responses from embedding and unknown model types.
 - Llama Guard is provided as-is without warranties; you are responsible for outcomes.
 
 ## Related

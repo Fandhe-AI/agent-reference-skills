@@ -27,6 +27,15 @@ node run-tests.js --type e2e
 - Use `IMMUTABLE_ASSET_TOKEN: undefined` if the adapter does not produce an immutable asset token.
 - A reference GitHub Actions workflow (`test-e2e-deploy.yml`) builds Next.js plus the adapter, then shards e2e tests across a matrix job.
 
+- Reporting results (`v16.5.1` docs): the reference workflow adds a "Save test results" step (`actions/upload-artifact@v4`, `**/*.results.json`) and an `upload-results` job that runs `node scripts/upload-adapter-test-results.mjs --results-root ../adapter-test-results` from a `vercel/next.js` checkout. Results feed the Adapter Support by Provider matrix on nextjs.org. The upload authenticates with a GitHub Actions OIDC token, so the job needs `id-token: write`; no secret is issued or stored, and provider name and commit SHA come from the token claims. Listing is open to adapters in the Ecosystem Working Group (your repository and workflow are registered as part of that process); until then the upload returns `403 Forbidden`.
+
+```yaml
+    permissions:
+      contents: read
+      # Minting a GitHub OIDC token to authenticate the results upload.
+      id-token: write
+```
+
 ## Related
 
 - [Adapters](./adapters.md)

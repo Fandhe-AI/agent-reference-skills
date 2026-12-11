@@ -5,7 +5,7 @@
 ## Signature / Usage
 
 ```rust
-// fandhe-frontend-wireframe-ui 0.52.0 / src/checkbox.rs
+// fandhe-frontend-wireframe-ui 0.52.3 / src/checkbox.rs
 #[must_use]
 pub fn checkbox(label: Option<&str>, size: Size, active: Active, disabled: Disabled) -> Node
 

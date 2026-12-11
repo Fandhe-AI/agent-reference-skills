@@ -1,4 +1,4 @@
-<!-- source: https://code.claude.com/docs/en/fullscreen.md / last verified: 2026-11-14 -->
+<!-- source: https://code.claude.com/docs/en/fullscreen.md / last verified: 2026-12-10 -->
 
 # Fullscreen rendering
 
@@ -85,6 +85,7 @@ If you start in classic and haven't saved a `tui` setting, a startup dialog may 
 - Claude Code declines to relaunch when a restriction can't be passed: a `--system-prompt` replacement, a `--tools` allowlist, `--setting-sources`, or deny/ask rules added for this session only by a hook or SDK permission update. It prints `Cannot switch renderers in this session` with the reasons and saves nothing. `/tui` clears `CLAUDE_CODE_NO_FLICKER` from the relaunched process so the setting it writes takes effect.
 - Mouse: click to position the cursor in the prompt, accept `/` and `@` suggestions, choose select-menu options, expand collapsed tool results, and open URLs / file paths (`Cmd`-click on macOS, `Ctrl`-click elsewhere). Drag selects; double-click selects a word, triple-click a line.
 - Auto-follow: scrolling up pauses it and a `Jump to bottom` button appears (click it, press `Ctrl+End`, or scroll down to resume). Rebind `scroll:bottom` for keyboards without `Ctrl+End` (MacBook). `/config` has an Auto-scroll toggle. `selection:clear` is an action with no default binding that clears the selection.
+- View a file beside the conversation: click an underlined file path in Claude's reply or a file link in a tool call (needs a git repository and a terminal at least 110 columns wide, other than the VS Code integrated terminal; Claude Code v2.1.335 or later). On macOS in Ghostty or Warp, hold `Cmd` and click a file path to open it beside the conversation when Claude Code can show it there.
 - Mouse extras: clicking also expands a dim `Message from @<sender>` line from a teammate or another agent; `Cmd`/`Ctrl`-click on a file path opens it in your file manager (Linux and WSL need a file manager providing the `org.freedesktop.FileManager1` D-Bus interface); in Ghostty and Warp on macOS a plain click on a link opens it; xterm.js-based terminals (VS Code) defer to the terminal's own link handler. Double-clicking a URL selects the whole URL including the scheme.
 - Copy on select: selected text copies automatically on mouse release (toggle in `/config`). With it off, press `Ctrl+Shift+c`; on kitty-protocol terminals `Cmd+c` also works. With a selection active `Ctrl+c` copies instead of cancelling, and `Shift` plus arrow keys extends it (`Shift+Home` / `Shift+End` to line start / end). `Esc` keeps the selection while doing its usual action; `PgUp` / `PgDn` / `Ctrl+Home` / `Ctrl+End` and modifier+arrow/`Home`/`End` keep it; any other key clears it, as does a key bound to `selection:clear`.
 - Scrolling: while scrolled up, a dim header row shows the most recent prompt above the view (click to jump). The `Jump to bottom` button shows a count such as `3 new messages`; while auto-follow is paused the view also stays put when a response finishes streaming. On MacBook keyboards `Fn+↑`/`Fn+↓`/`Fn+←`/`Fn+→` send `PgUp`/`PgDn`/`Home`/`End`, and `Ctrl+Fn+→` doesn't reach Claude Code. With Auto-scroll off, the view never jumps on its own (permission prompts and other dialogs that need a response still scroll into view). Closing and resuming a compacted session stops scrolling at the `Conversation compacted` row; earlier messages stay in the transcript file.
@@ -103,7 +104,7 @@ If you start in classic and haven't saved a `tui` setting, a startup dialog may 
 - Switching back with `/tui default` may first show an optional feedback prompt (type a reason and `Enter`, or `Esc` to skip). The classic renderer keeps the conversation in native scrollback so `Cmd+f` and tmux copy mode work as usual. Claude Code prints a one-time hint at startup if it detects tmux with mouse mode off; it probes for synchronized-output support and uses it when reported.
 - `/diff` in fullscreen opens the diff panel (see interactive-mode).
 - This is a research preview; report issues via `/feedback` or the `claude-code` GitHub repo, including your terminal emulator name and version.
-- Source: https://code.claude.com/docs/en/fullscreen.md (fetched 2026-11-14)
+- Source: https://code.claude.com/docs/en/fullscreen.md (fetched 2026-12-10)
 
 ## Related
 

@@ -1,7 +1,7 @@
 ---
 name: stripe
 description: >
-  Stripe 決済プラットフォームリファレンス (API 2026-10-28.endive)。
+  Stripe 決済プラットフォームリファレンス (API 2026-11-18.endive)。
   PaymentIntents, Checkout, Payment Links, Elements, Link, Managed Payments,
   Subscriptions, Invoices, Connect (Accounts v2), Radar, Terminal, Tax,
   Issuing, Treasury, Capital, Financial Connections, Climate,
@@ -10,9 +10,9 @@ description: >
 user-invocable: false
 ---
 
-対象 API バージョン 2026-10-28.endive（docs.stripe.com 取得日 2026-11-14。2026-10-28.endive の変更はすべて非 breaking）。v2 系（Accounts v2 等）の公式例は `Stripe-Version: 2026-10-28.preview` を使用。
+対象 API バージョン 2026-11-18.endive（docs.stripe.com 取得日 2026-12-10。2026-10-28.endive と 2026-11-18.endive の変更はすべて非 breaking。変更ログ由来の 2026-11-18 分は該当ページの Notes に追記、他ページの本文は 2026-11-14 取得のまま）。v2 系（Accounts v2 等）の公式例は `Stripe-Version: 2026-11-18.preview` を使用。最新の stripe-node は 23.3.0（`ApiVersion = "2026-11-18.endive"`）。
 
-未追従: 2026-10-28.preview 限定の変更（Wero・Balance Settings の精算通貨・Plaid processor token・Queries and Reports API・v2 money management の breaking 変更）は `references/api-core/api-versioning.md` の Notes に一覧のみ。samples / scripts は Stripe-Version 例を含まず変更なし。
+未追従: 2026-10-28.preview / 2026-11-18.preview 限定の変更（Wero・Balance Settings の精算通貨・Plaid processor token・Queries and Reports API・v2 money management の breaking 変更、顧客残高の請求書への手動適用・Received Debits の拡張・マイクロデポジット到着日の null 化・Activity Logs 等）は `references/api-core/api-versioning.md` の Notes に一覧のみ。samples / scripts は Stripe-Version 例を含まず変更なし。treasury の公式ガイド（`references/treasury/`）の `Stripe-Version` 例は公式どおり `2026-10-28.endive`（ガイド本文は 2026-11-14 取得のまま）。
 
 ## ディレクトリ構成
 

@@ -47,3 +47,6 @@ points:
 - A child can override inherited fields by redefining them after `$extends`
 - Use `$skip: true` on intermediate declarations that are only inheritance sources, not real zones
 - `$unset` as a value removes an inherited field entirely
+- `_templates` declares `$params` without `$args`, so Ergogen drops it as an unused template after the children have inherited from it
+- `$params` entries are regular expressions matched anywhere in the declaration (also inside keys and longer words), so pick distinctive names
+- Source: https://docs.ergogen.xyz/preprocessing (ergogen-docs commit `00c7367`, fetched 2026-12-10)

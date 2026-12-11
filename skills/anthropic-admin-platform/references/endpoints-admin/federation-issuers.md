@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/api/organization/federation/issuers, https://platform.claude.com/docs/en/api/organization/federation/issuers/create, https://platform.claude.com/docs/en/api/organization/federation/issuers/list, https://platform.claude.com/docs/en/api/organization/federation/issuers/retrieve, https://platform.claude.com/docs/en/api/organization/federation/issuers/update, https://platform.claude.com/docs/en/api/organization/federation/issuers/archive / last verified: 2026-10-16 -->
+<!-- source: https://platform.claude.com/docs/en/api/organization/federation/issuers, https://platform.claude.com/docs/en/api/organization/federation/issuers/create, https://platform.claude.com/docs/en/api/organization/federation/issuers/list, https://platform.claude.com/docs/en/api/organization/federation/issuers/retrieve, https://platform.claude.com/docs/en/api/organization/federation/issuers/update, https://platform.claude.com/docs/en/api/organization/federation/issuers/archive / last verified: 2026-12-10 -->
 
 # Federation Issuers Admin API
 
@@ -66,6 +66,8 @@ Update: same fields, all optional, `issuer_url` replaces (JWKS source repoints f
 - Create/Update/Archive require an OAuth bearer or Console session; Admin API keys are not accepted.
 - Archive is idempotent but rejected (400) if any live rule still references the issuer.
 - Well-known shared issuers (GitHub Actions, GitLab, Buildkite, Terraform Cloud, Google) require tenant-identity-constraining match rules on the federation rule side (see `federation-rules.md`).
+- Errors: `sandbox_egress_restricted` (403; the request came from a Claude sandbox with restricted network access, send it from outside or from a sandbox with unrestricted network access).
+- Source: https://platform.claude.com/docs/en/api/organization/federation/issuers (and sibling pages) (retrieved 2026-12-10)
 
 ## Related
 

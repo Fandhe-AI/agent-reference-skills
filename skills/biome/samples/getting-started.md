@@ -14,7 +14,7 @@ Generated `biome.json`:
 
 ```json
 {
-  "$schema": "https://biomejs.dev/schemas/2.5.15/schema.json",
+  "$schema": "https://biomejs.dev/schemas/2.6.10/schema.json",
   "vcs": {
     "enabled": false,
     "clientKind": "git",

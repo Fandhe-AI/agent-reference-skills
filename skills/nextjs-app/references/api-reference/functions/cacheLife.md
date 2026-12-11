@@ -52,8 +52,10 @@ export default async function BlogPage() {
 - Only one call should execute per function invocation (conditional branches are fine).
 - Custom profiles are defined via `cacheLife` in `next.config.ts` and can override the built-in preset names.
 - `stale` controls client cache via the `x-nextjs-stale-time` header; minimum 30 seconds enforced.
+- Client cache clearing from Server Actions: `revalidatePath`, `updateTag`, and `revalidateTag` with a profile that resolves to `expire: 0` (including inline `{ expire: 0 }`) clear prefetched routes and the pages kept for back/forward navigation before `stale` is reached. `refresh` clears only the pages kept for back/forward navigation and keeps other prefetched routes. `revalidateTag` with a nonzero `expire` (such as `'max'`) leaves the client cache unchanged.
 - Caches with zero `revalidate` or `expire` under 5 minutes are excluded from prerenders and become dynamic holes (wrap in `<Suspense>`).
-- With an explicit outer `cacheLife`, that lifetime takes precedence over nested cache lifetimes; without one, shorter inner lifetimes can reduce the outer default.
+- With an explicit outer `cacheLife`, that lifetime takes precedence over nested cache lifetimes; without one, shorter inner lifetimes can reduce the outer default. Next.js compares `stale`, `revalidate`, and `expire` separately, so an inner cache can shorten `expire` while `revalidate` stays at the default (e.g. inner `'minutes'` makes the outer revalidate 1 min and expire 1 hour; inner `'hours'` keeps revalidate at 15 min and sets expire to 1 day).
+- If more than one `cacheLife` call runs in the same invocation, Next.js uses the shortest `stale`, `revalidate`, and `expire` values across those calls, regardless of order.
 
 ## Related
 

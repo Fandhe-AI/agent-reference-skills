@@ -22,9 +22,12 @@
 | Dynamic routing | Route flows, JSON elements, calling `dynamic/<route>` | [features-dynamic-routing.md](./features-dynamic-routing.md) |
 | Model aliases | `custom/<name>` model pools with default-order or smart routing | [features-model-aliases.md](./features-model-aliases.md) |
 | Guardrails | Harmful-content checks with Llama Guard | [features-guardrails.md](./features-guardrails.md) |
+| Multi-provider routing | Route a model to any provider that serves it; provider order headers | [features-multi-provider-routing.md](./features-multi-provider-routing.md) |
+| Policies | Identity-based spend caps and model access (Beta, replaces spend limits) | [features-policies.md](./features-policies.md) |
+| Prompt caching | Provider prompt-prefix caching, `prompt_cache_options` | [features-prompt-caching.md](./features-prompt-caching.md) |
 | Machine Payments (x402) | Pay for inference from a stablecoin wallet | [features-machine-payments.md](./features-machine-payments.md) |
 | Rate limiting | Fixed or sliding request limits | [features-rate-limiting.md](./features-rate-limiting.md) |
-| Spend limits | Cost budgets by model, provider, or metadata | [features-spend-limits.md](./features-spend-limits.md) |
+| Spend limits (Deprecated) | Cost budgets by model, provider, or metadata | [features-spend-limits.md](./features-spend-limits.md) |
 | Unified Billing | Prepaid credits, credential precedence, ZDR | [features-unified-billing.md](./features-unified-billing.md) |
 | Analytics | Dashboard metrics and GraphQL query | [observability-analytics.md](./observability-analytics.md) |
 | Costs | Estimated token cost metrics | [observability-costs.md](./observability-costs.md) |

@@ -30,9 +30,11 @@ jobs:
 1. **Caching**: `--cache` (stored at `./node_modules/.cache/knip`)
 2. **Reporting**: Use `--reporter github-actions` for PR annotations
 3. **Dual Execution**: Run both standard and production mode
-4. **Output Config**: `--treat-config-hints-as-errors`, `--no-exit-code`
-5. **Automation**: CI applies `--no-progress` automatically
+4. **Suppressions**: With a suppressions file, run `knip --check-suppressions` to fail on new issues or stale entries
+5. **Output Config**: `--treat-config-hints-as-errors`, `--no-exit-code`
+6. **Automation**: CI applies `--no-progress` automatically
 
 ## Notes
 
 - Actions are pinned to full commit SHAs here; the upstream docs reference mutable tags (`@v7` for `actions/checkout` and `actions/setup-node` in the 6.45.1 docs; the SHAs here are the v4.4.0 releases and were not re-pinned)
+- Source: https://knip.dev/guides/using-knip-in-ci (knip@6.55.0 docs, retrieved 2026-12-10)

@@ -4,7 +4,7 @@ source: https://kotlinlang.org/docs/command-line.html
 
 # Install
 
-How to install the Kotlin command-line compiler. No standalone compiler install is needed when using an IDE (retrieved 2026-10-16, Kotlin 2.4.21).
+How to install the Kotlin command-line compiler. No standalone compiler install is needed when using an IDE (retrieved 2026-12-10, Kotlin 2.5.0).
 
 ## Using an IDE
 
@@ -19,8 +19,8 @@ Installing the command-line compiler is not an essential step to use Kotlin. IDE
 ## Manual compiler install
 
 ```sh
-# 1. Download kotlin-compiler-2.4.21.zip from GitHub Releases
-#    https://github.com/JetBrains/kotlin/releases/tag/v2.4.21
+# 1. Download kotlin-compiler-2.5.0.zip from GitHub Releases
+#    https://github.com/JetBrains/kotlin/releases/tag/v2.5.0
 # 2. Unzip it to any directory and, if needed, add kotlinc/bin to the system path
 ```
 

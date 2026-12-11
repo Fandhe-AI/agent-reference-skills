@@ -140,11 +140,12 @@ const answer = completion.choices[0]?.message.content;
 ## Notes
 
 - Adapted from the official docs: tenant identity comes from a verified token rather than a client-supplied header, and the on-request `ensureInstance()` (create + seed, with a catch that swallowed every error) was removed; provision `general-knowledge` and `tenant-<id>` instances beforehand (for example with `env.AI_SEARCH.create({ id })` from an admin script).
-- The guide's `chatCompletions` example now passes the query as a user message in `messages` (older revisions passed `query`, which the namespace-level `chatCompletions()` does not accept; only `search()` accepts a plain `query`). Source: https://developers.cloudflare.com/ai-search/how-to/search-multiple-sources/ (pin 34d908a / fetched 2026-11-14)
+- The guide's `chatCompletions` example now passes the query as a user message in `messages` (older revisions passed `query`, which the namespace-level `chatCompletions()` does not accept; only `search()` accepts a plain `query`).
 - Instance IDs must match `^[a-z0-9_]+(?:-[a-z0-9_]+)*$`. The instances binding page allows 1-64 characters while the `@cloudflare/workers-types` JSDoc says 1-32, so tenant IDs are capped at 25 characters to keep `tenant-<id>` within the stricter limit.
 - `env.AI_SEARCH.search()` is the namespace-level search; `env.AI_SEARCH.get(id).search()` searches a single instance.
 - A missing or failing instance yields a partial result and an `errors` array instead of throwing.
 - Store the secret with `npx wrangler secret put TENANT_TOKENS` for the deployed Worker; `wrangler dev` does not read deployed secrets, so for local runs put `TENANT_TOKENS='{"acme":"<random-token>"}'` in `.dev.vars` and keep it out of git.
+- `cf` CLI variant (official page updated 2026-12): the Worker config can be `cloudflare.config.ts` (`bindings.aiSearchNamespace({ namespace: "default", dev: { remote: true } })` (a namespace binding, because the code calls the namespace-level `env.AI_SEARCH.search()` / `chatCompletions()` with `instance_ids`; an instance binding `bindings.aiSearch({ name })` is bound to a single instance), `compatibilityDate` set) instead of the Wrangler file; create the project with `cf init <name>`, run `cf dev` (local URL usually `http://localhost:5173` instead of `http://localhost:8787`), `cf auth login`, and `cf deploy`; the Worker code is unchanged. Source: https://developers.cloudflare.com/ai-search/how-to/search-multiple-sources/ (cloudflare-docs production e254aca, retrieved 2026-12-10).
 
 ## Related
 

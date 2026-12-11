@@ -17,6 +17,7 @@ export function Avatar({ id, alt }) {
 ## Notes
 
 - Next.js cannot safely cache assets in `public` because they may change; the default header applied is `Cache-Control: public, max-age=0`.
+- Source: https://nextjs.org/docs/app/api-reference/file-conventions/public-folder (v16.5.1; only the code-fence language changed in this version)
 - For static metadata files such as `robots.txt` or `favicon.ico`, use the [metadata file conventions](./metadata/README.md) inside `app` instead of the `public` folder.
 
 ## Related

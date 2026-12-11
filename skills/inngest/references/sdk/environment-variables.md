@@ -23,6 +23,7 @@ INNGEST_BASE_URL=http://localhost:8288  # dev server
 | `INNGEST_ENV` | Designates which Inngest Environment receives and transmits events (Branch Environments). Some platforms auto-detect this. |
 | `INNGEST_SERVE_ORIGIN` | Origin used by Inngest Cloud to reach your app (e.g. `https://my.tunnel.com`). Helpful when auto-inference fails (e.g. AWS Lambda). |
 | `INNGEST_SERVE_PATH` | URL path for the Inngest handler endpoint (e.g. `/api/inngest`). |
+| `INNGEST_CONNECT_INSTANCE_ID` | Connect instance ID used when the `instanceId` option is omitted (SDK 4.27.0+). Outside Connect it is also sent on checkpoint requests as `x-inngest-instance-id` when set. Not listed on the official docs pages (source: inngest@4.27.0 release notes). |
 | `INNGEST_STREAMING` | Set to `true` to enable streaming responses. Defaults to `false`. |
 
 ## Notes

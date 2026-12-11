@@ -1,10 +1,10 @@
 ---
-source: https://raw.githubusercontent.com/Fandhe-AI/fandhe-ai/v0.14.0/README.md, https://raw.githubusercontent.com/Fandhe-AI/fandhe-ai/v0.14.0/Makefile, https://raw.githubusercontent.com/Fandhe-AI/fandhe-ai/v0.14.0/scripts/help.sh
+source: https://raw.githubusercontent.com/Fandhe-AI/fandhe-ai/v0.17.2/README.md, https://raw.githubusercontent.com/Fandhe-AI/fandhe-ai/v0.17.2/Makefile, https://raw.githubusercontent.com/Fandhe-AI/fandhe-ai/v0.17.2/scripts/help.sh
 ---
 
 # dev
 
-`fandhe-ai` workspace（クローン済みリポジトリ）でのビルド・実行・テストコマンド集。対象は v0.14.0。
+`fandhe-ai` workspace（クローン済みリポジトリ）でのビルド・実行・テストコマンド集。対象は v0.17.2。
 
 ## Signature / Usage
 
@@ -119,6 +119,7 @@ make check-cross-metal-tests
 make check-cross-cpu-tests
 make check-cross-rocm-tests
 make check-cross-windows-interop
+make check-cross-facade-tests
 make doc-warnings
 make deny
 make deps-forbidden
@@ -131,7 +132,7 @@ make peak-memory-bench
 make ci
 ```
 
-`make test` は `cargo test --workspace --all-features`（実機依存の `#[ignore]` テストは除く）。`make ci` は CI と同一のフルチェック（fmt-check / lint / build-cross / build-no-cuda / check-cross-metal-tests / check-cross-cpu-tests / check-cross-rocm-tests / check-cross-windows-interop / doc-warnings / test / deny / deps-forbidden / runner-policy / guardrail-regression / verification-gates）を一括実行する。
+`make test` は `cargo test --workspace --all-features`（実機依存の `#[ignore]` テストは除く）。`make ci` は CI と同一のフルチェック（fmt-check / lint / build-cross / build-no-cuda / check-cross-metal-tests / check-cross-cpu-tests / check-cross-rocm-tests / check-cross-windows-interop / check-cross-facade-tests / doc-warnings / test / deny / deps-forbidden / runner-policy / guardrail-regression / verification-gates）を一括実行する。
 
 `make startup-bench` / `make peak-memory-bench` は `scripts/bench-harness.sh` の入口で、環境変数 `BACKEND`（`cpu` / `cuda` / `metal`。既定 `cpu`）・`TRIALS`（既定 5）・`SIZE`（peak-memory のみ。既定 4096）で切り替える。
 
@@ -157,9 +158,10 @@ facade（`fandhe-ai`）の `DeviceParamStore` 契約 `#[ignore]` テストのみ
 ```sh
 make check-cross-windows-interop
 make check-cross-rocm-tests
+make check-cross-facade-tests
 ```
 
-`check-cross-windows-interop` は `onnx-interop` と facade を `x86_64-pc-windows-msvc` で `cargo clippy -D warnings` 検査する。`check-cross-rocm-tests` は `backend-rocm` の cfg 分岐（非 Linux では HIP 候補が空）を tests 込みで `aarch64-apple-darwin` に対し `cargo check` する。未導入ターゲットは `rustup target add` で自動追加される。
+`check-cross-windows-interop` は `onnx-interop` と facade を `x86_64-pc-windows-msvc` で `cargo clippy -D warnings` 検査する。`check-cross-rocm-tests` は `backend-rocm` の cfg 分岐（非 Linux では HIP 候補が空）を tests 込みで `aarch64-apple-darwin` に対し `cargo check` する。`check-cross-facade-tests`（0.17.2 で追加）は facade の lib・テスト（`save_model` / `load_model` の対応判定の一致テスト）を `aarch64-apple-darwin` で型検査する。未導入ターゲットは `rustup target add` で自動追加される。
 
 ### ROCm / CUDA 非搭載環境でのビルド・実行検証
 
@@ -195,11 +197,11 @@ cargo run -p docs-site -- --out dist/
 
 ## Notes
 
-- 対象は v0.14.0 の README・Makefile・`scripts/help.sh`。Makefile のターゲットは `scripts/*.sh` への薄い入口で、追加・変更時は `scripts/help.sh` も同じ変更で更新される運用（`scripts/help.sh` の冒頭コメント）
+- 対象は v0.17.2 の README・Makefile・`scripts/help.sh`。Makefile のターゲットは `scripts/*.sh` への薄い入口で、追加・変更時は `scripts/help.sh` も同じ変更で更新される運用（`scripts/help.sh` の冒頭コメント）
 - `make setup` 等は `docs/spec`（private サブモジュール）が取得できない環境では一部失敗しうる
 - ROCm / CUDA の実機テストは対象ハードのあるホストでのみ実行する
 - Adapted: the `BACKEND=… make startup-bench` / `make peak-memory-bench` examples are assembled from the Makefile comments and `scripts/bench-harness.sh` defaults, not quoted from the README
-- Source: https://raw.githubusercontent.com/Fandhe-AI/fandhe-ai/v0.14.0/Makefile（v0.14.0, 取得日 2026-11-14）
+- Source: https://raw.githubusercontent.com/Fandhe-AI/fandhe-ai/v0.17.2/Makefile（v0.17.2, 取得日 2026-12-10）
 
 ## Related
 

@@ -12,10 +12,10 @@ Prerequisites:
 
 - Compatibility date is `2022-10-31` or later.
 - Worker uses the ES modules format.
-- Vitest and the plugin are installed as dev dependencies (the plugin requires Vitest 4.1 or later).
+- Vitest and the plugin are installed as dev dependencies (the plugin supports Vitest 4.1+ and Vitest 5 (`^4.1.0 || ^5.0.0`); Vitest 5 requires `@cloudflare/vitest-plugin` 1.4.0 or later).
 
 ```sh
-npm i -D vitest@^4.1.0 @cloudflare/vitest-plugin
+npm i -D vitest @cloudflare/vitest-plugin
 ```
 
 Vitest configuration (`vitest.config.ts`):
@@ -135,6 +135,7 @@ The JavaScript variants are identical apart from `const IncomingRequest = Reques
 - `exports.default.fetch()` runs the Worker in the same context as the test runner, so global mocks apply to it, but it uses the subtly different module resolution behavior provided by Vite.
 - To run the Worker in a fresh environment as close to production as possible, use an auxiliary Worker (example: https://github.com/cloudflare/workers-sdk/blob/main/fixtures/vitest-plugin-examples/basics-integration-auxiliary/vitest.config.ts). Auxiliary Workers have limitations listed under `miniflare.workers` in [configuration.md](./configuration.md).
 - Docs inconsistency: the original page links the auxiliary-Worker limitations to the anchor `#workerspooloptions` on the configuration page, which does not exist there; the limitations are under the `miniflare` option of `CloudflareTestOptions`.
+- Source: https://developers.cloudflare.com/workers/testing/vitest-integration/write-your-first-test/ (cloudflare-docs production `e254aca`, fetched 2026-12-10)
 
 ## Related
 

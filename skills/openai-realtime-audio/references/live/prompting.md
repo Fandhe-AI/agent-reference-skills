@@ -1,6 +1,6 @@
 # Prompting GPT-Live
 
-How to write `session.instructions` for `gpt-live-1`: assistant role, speaking style, and when to delegate to the backend. Task procedures and tools belong in the backend.
+How to write `session.instructions` for `gpt-live-1.1`: assistant role, speaking style, and when to delegate to the backend. Task procedures and tools belong in the backend.
 
 ## Signature / Usage
 

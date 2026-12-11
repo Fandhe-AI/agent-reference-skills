@@ -43,7 +43,7 @@ Remove automatically generated `Link` headers:
 
 ## Notes
 
-- Cloudflare's Pages landing page says "Start new projects with Workers" (Workers + static assets supports most Pages use cases); see the cloudflare-workers skill (static-assets/migrate-from-pages).
+- Cloudflare's Pages landing page says "For new static sites and full-stack applications, start with Cloudflare Workers" (Workers supports static assets, framework guides and Git-connected builds); see the cloudflare-workers skill (static-assets/migrate-from-pages).
 - `<link>` elements with any other attribute (for example `fetchpriority`, `crossorigin`, `data-do-not-generate-a-link-header`) do not generate `Link` headers.
 - Early Hints cannot be disabled on Pages and the zone-level Early Hints setting does not apply to Pages domains. Workers respects the zone-level setting, so migrate to Workers for full control. The Workers migration matrix lists Early Hints as Pages-only (Workers workaround: `Link` headers).
 - Probe requests appear in logs with `ClientRequestSource: earlyHintsCache` and `ClientRequestUserAgent` `nginx-ssl early hints` or `bastion early hints`. A `504` means no hint cached yet; `200` means a cached hint was served. They do not reach your project or origin. Filter with `ClientRequestSource != "earlyHintsCache"`.

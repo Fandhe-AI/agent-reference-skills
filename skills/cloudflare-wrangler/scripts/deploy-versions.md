@@ -66,7 +66,7 @@ Prevents deployments that could override remote settings in non-interactive envi
 npx wrangler deploy --keep-vars
 ```
 
-Without it, vars changed in the dashboard are overridden by the config on the next deploy. Secrets are never deleted by a deploy.
+Without it, vars changed in the dashboard are overridden by the config on the next deploy. A deploy does not delete secrets, except that deploying a variable with the same name as an existing secret replaces and deletes that secret.
 
 ## Control Containers rollout
 

@@ -5,7 +5,7 @@
 ## Signature / Usage
 
 ```rust
-// fandhe-frontend-wireframe-ui 0.52.0 / src/textarea.rs
+// fandhe-frontend-wireframe-ui 0.52.3 / src/textarea.rs
 /// `rows` の上限。これを超える値は本値へ、`0` は `1` へ丸める（[`textarea`] 参照）。
 pub const MAX_ROWS: u32 = 20;
 

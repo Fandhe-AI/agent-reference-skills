@@ -123,5 +123,5 @@ describe("Test D1 Worker endpoint", () => {
 
 - [Remote development](./remote-development.md)
 - [Migrations](./migrations.md)
-- [Wrangler commands](./wrangler-commands.md)
+- [CLI commands](./cli-commands.md)
 - [Debug D1](./debug-d1.md)

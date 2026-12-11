@@ -2,7 +2,7 @@
 
 Plugin を npm へ publish し、Kubb registry に登録する。ユーザーは `kubb add` でインストールでき、Studio からも見つけられる。テスト付きの動く Plugin（Create a plugin で作ったもの等）から始める。Adapter と parser も同じ手順。
 
-npm に既にある package は、既存 package から始める submit-to-the-registry.md へ進んでよい。
+Even for a package already on npm, the published version needs the manifest and `docs/`. Add them, publish a new version, and then submit.
 
 ## Build the package
 
@@ -39,6 +39,7 @@ TypeScript のビルド設定:
   "version": "1.0.0",
   "type": "module",
   "files": ["dist", "kubb-extension.json", "docs"],
+  "repository": { "type": "git", "url": "https://github.com/acme/kubb-plugin-example" },
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "test": "vitest run src/plugin.test.ts",
@@ -56,7 +57,7 @@ TypeScript のビルド設定:
 }
 ```
 
-`files` は manifest と次に追加する docs フォルダーを同梱する。`exports` map は列挙しないパスを隠すため、`kubb-extension.json` と `package.json` は明示的に列挙して import 可能に保つ。`kubb` はローカルのビルド・テスト用に開発依存として残し、peer dependency でユーザーに互換バージョンを要求する。
+`files` includes the manifest and the docs folder added next. The `exports` map hides paths you do not list, so list `kubb-extension.json` and `package.json` explicitly to keep them importable. Keep `kubb` as a dev dependency for local builds and tests, and use a peer dependency to require a compatible version from users. `repository` points to a GitHub repository that you own or that an organization you belong to owns. `preinstall` / `install` / `postinstall` scripts are allowed only when the overview explains them.
 
 ## Add the manifest
 
@@ -103,22 +104,58 @@ npm pack
 
 dry run には `dist/` のファイル、`kubb-extension.json`、`docs/` のファイル、`package.json` が並び、fixture・tests・生成 client ファイルは含まれないこと。`prepack` が先にビルドとテストを実行する。
 
-## Publish to npm
+## Publish a version
 
-tarball と package 名・バージョンが正しければ、npm にサインインして publish する。
+### npm
+
+Set a version that is not yet on npm, sign in, and publish.
 
 ```shell
 npm login
 npm publish --access public
 ```
 
+### GitHub release
+
+A package that is not on npm can be installed from a GitHub release. `kubb add` installs `github:<owner>/<repo>#<commit>`, and nothing is built on the user's machine. The release must satisfy these rules.
+
+- Put the package at the repository root. A scoped name uses the GitHub owner (`@acme/` for `github.com/acme`).
+- Commit `dist/`. `main`, `module`, and `exports` point to committed files, and `files` lists them and `kubb-extension.json`.
+- Do not put `preinstall`, `install`, `postinstall`, `prepare`, `prepack`, `prepublish`, `publish`, or `build` scripts, or `workspaces`, in `package.json`. Rename `build` to something like `compile`, and remove `prepack`.
+- The tag must match the `version` in `package.json` (a leading `v` is optional, for example `v1.0.0`).
+
+Commit the manifest, docs, and build, and create the GitHub release from that commit.
+
 ## Submit to the registry
 
-`kubb add` でインストールできるよう package を registry に submit する。submission issue・レビュー・新バージョンの配信・npm の代わりに GitHub release から publish する方法は submit-to-the-registry.md を参照。
+Open a [submission issue](https://github.com/kubb-labs/registry/issues/new?template=submit-extension.yml) in kubb-labs/registry. For **Source**, enter one of the following. For **Categories**, check every one that applies; the first one you check is the main category.
+
+| You have | Enter |
+| --- | --- |
+| An npm package (pins `latest`) | `kubb-plugin-example` |
+| A specific npm version | `kubb-plugin-example@1.0.0` |
+| An npm page | `https://www.npmjs.com/package/kubb-plugin-example` |
+| A package on npm, by its folder in a GitHub monorepo | `https://github.com/acme/kubb-plugins/tree/main/packages/example` |
+| A GitHub release, package not on npm | `https://github.com/acme/kubb-plugin-example/tree/v1.0.0` |
+
+Within a few minutes, a workflow creates a review pull request with the record and links it in the issue. If it reports a problem, fix it and edit the issue to resubmit. The id is `<owner>/<slug>` (for example `acme/kubb-plugin-example`).
+
+## Wait for the review
+
+The pull request checks validate the record and docs and load the extension with install scripts disabled. A maintainer then reviews the package against `REVIEW.md` (in kubb-labs/registry). Once the pull request exists, editing the issue does not resubmit. If a check fails or changes are requested, publish a fixed version and reply on the pull request. Within a few minutes after the merge, it is listed in the registry, and users install it with the following.
+
+```shell
+kubb add acme/kubb-plugin-example
+```
+
+## Release a new version
+
+Publishing a new version does not change what `kubb add` installs. Every Monday a workflow opens a pull request that advances each pin to the latest npm version or GitHub release, and it goes through the same review. After the merge, users get it with `kubb update`.
 
 ## Notes
 
-- Source: https://kubb.dev/docs/5.x/how-to/publish-a-plugin (docs/5.x/how-to/publish-a-plugin.md of kubb@5.20.0, retrieved 2026-11-14)
+- Source: https://kubb.dev/docs/5.x/how-to/publish-a-plugin (docs/5.x/how-to/publish-a-plugin.md of kubb@5.40.0, retrieved 2026-12-10)
+- Migration (5.20 → 5.40): the page now also covers submitting to the registry, the review, and weekly version bumps; the standalone `how-to/submit-to-the-registry` page no longer exists upstream (see [submit-to-the-registry.md](./submit-to-the-registry.md)). The official `package.json` example adds `repository`; the 5.40 page adds that `exports` should list `kubb-extension.json` and `package.json`, and a "Less common cases" section "Registry checks" (the registry reads `kubb-extension.json` and `docs/` from the npm tarball or GitHub release, plus `package.json` for a GitHub release).
 - The 5.20 example manifest no longer carries `options` or an `options` entry for `prefix`, and its `docs/` text says Studio shows the manifest `description` rather than the overview (docs diff 5.11 → 5.20)
 
 ## Related

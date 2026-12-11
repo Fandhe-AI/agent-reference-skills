@@ -20,9 +20,9 @@ Ways to start a cloud agent:
 1. **Grok Build for iOS**: start and manage agents from the Grok Build iOS app (see [mobile.md](./mobile.md))
 2. **the Grok Build web app**: start and manage agents from [cursor.com/agents](https://cursor.com/agents) on any device
 3. **Grok Build Desktop**: select **Cloud** in the dropdown under the agent input
-4. **Slack**: use the `@Cursor` command to kick off an agent
-5. **GitHub or Bitbucket**: comment `@cursor` on a GitHub PR or issue, or `@build` on a Bitbucket PR, to kick off an agent. On GitHub, `@cursor` becomes `@build` on Dec 7, with no reinstall or reauthorization
-6. **Linear**: use the `@Cursor` command to kick off an agent
+4. **Slack**: use the `@Build` command to kick off an agent
+5. **GitHub or Bitbucket**: comment `@cursor` on a GitHub PR or issue, or `@build` on a Bitbucket PR, to kick off an agent
+6. **Linear**: use the `@Build` command to kick off an agent
 7. **API**: use the API to kick off an agent
 
 ## Notes
@@ -86,7 +86,7 @@ Cloud Agents use your plan's usage like other agent work, at the selected model'
 - **Do snapshots copy .env.local files?** Snapshots save your base environment configuration. If you include `.env.local` files during snapshot creation, they will be saved; using the Secrets tab is the recommended approach.
 - **A teammate can't open my agent**: the teammate must belong to the same Grok Build team, connect their own source control account under Integrations, and have access to the repository.
 - **Slack integration not working**: verify that your workspace admin has installed the Grok Build Slack app and that you have the proper permissions.
-- Source: https://docs.grok.com/build/agents-window/cloud-agent (retrieved 2026-12-07)
+- Source: https://docs.grok.com/build/agents-window/cloud-agent (retrieved 2026-12-07; product naming re-checked against the source 2026-12-10)
 
 ## Related
 

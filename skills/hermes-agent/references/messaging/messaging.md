@@ -14,19 +14,21 @@ hermes gateway start/stop/status       # Manage running service
 
 ## Supported Platforms
 
-Per the v0.23.1 Platform Comparison table: Telegram, Discord, Slack, Google Chat, WhatsApp, WhatsApp Cloud API, Signal, SMS, Email, Home Assistant (plugin), Mattermost, Matrix, DingTalk, Feishu/Lark, WeCom, WeCom Callback, Weixin, BlueBubbles, Photon (iMessage), QQ, Yuanbao (Labs plugin in v0.23; its `hermes-yuanbao` toolset adds the `yb_*` group/DM/sticker tools), Microsoft Teams, LINE, ntfy, Raft, IRC, Buzz, SimpleX; plus API Server (OpenAI-compatible), Webhooks, and your browser. Hermes Relay (experimental) is a connector system that fronts Discord, Telegram, Slack, and WhatsApp through an external connector that owns the credentials; its capabilities are negotiated per connector at handshake.
+Per the v1.0.0 Platform Comparison table: Telegram, Discord, Slack, Google Chat, WhatsApp, WhatsApp Cloud API, Signal, SMS, Email, Home Assistant (plugin), Mattermost, Matrix, DingTalk (Hermes Labs plugin), Feishu/Lark (official plugin), WeCom and WeCom Callback (Hermes Labs plugins), Weixin (official plugin, installed by default), BlueBubbles, Photon (iMessage), QQ Bot (official plugin, installed by default), Yuanbao (Labs plugin in v0.23; its `hermes-yuanbao` toolset adds the `yb_*` group/DM/sticker tools), Microsoft Teams, LINE, ntfy, Raft, IRC, Buzz, SimpleX; plus API Server (OpenAI-compatible), Webhooks, and your browser. Hermes Relay (experimental) is a connector system that fronts Discord, Telegram, Slack, and WhatsApp through an external connector that owns the credentials; its capabilities are negotiated per connector at handshake.
 
 Home Assistant moved to a catalog plugin in v0.22.0 (toolset `hermes-homeassistant` with `ha_list_entities`, `ha_get_state`, `ha_call_service`, `ha_list_services` comes from the `homeassistant` plugin). One multiplexed gateway per machine serving all profiles is the default in v0.22.0; `hermes update` folds per-profile gateways into it when nothing conflicts (the "one profile per workspace / one gateway per profile" guidance below describes the earlier model; a bot token still cannot be opened by two gateways).
 
 ### Messaging status in Desktop and the dashboard
 
-Status belongs to the selected profile on the selected machine. Credentials saved by `hermes gateway setup` can enable a credential-based platform without a `platforms` entry; an explicit `platforms.<name>.enabled: false` still disables it (and wins over credentials left in `.env`). **Saved** means credentials are stored, not that the gateway is running or the platform connected.
+Locally, Hermes Desktop starts or joins the agent's gateway (`hermes gateway ensure`), the same one your messaging channels use. A Remote gateway connection in Desktop is different: it expects the URL of a `hermes serve` backend you run yourself on the other machine, not a messaging-platform setting (v1.0 docs; see Desktop "Connecting to a remote backend").
+
+Status belongs to the selected agent on the selected machine. Credentials saved by `hermes gateway setup` can enable a credential-based platform without a `platforms` entry; an explicit `platforms.<name>.enabled: false` still disables it (and wins over credentials left in `.env`). **Saved** means credentials are stored, not that the gateway is running or the platform connected.
 
 ### Intentional Silence Tokens
 
-If the agent's final response is exactly one supported token (`[SILENT]`, `SILENT`, `NO_REPLY`, `NO REPLY`, or the Chinese renderings `[静默]` / `静默` / `[沉默]` / `沉默`; whitespace and case normalized), the gateway sends nothing. The silence turn stays in the transcript; failed turns still surface as errors. On a message from a person a bare token is replaced by a short notice. A platform adapter may report a message as not addressed to the bot so the token can stand: Slack (messages opening by @mentioning someone else, unmentioned top-level messages starting a thread in a free-response channel, and with `slack.thread_followup_silence: true` unaddressed thread replies) and, new in v0.23, Telegram (group messages not addressed to the bot); other platforms always get the notice.
+If the agent's final response is exactly one supported token (`[SILENT]`, `SILENT`, `NO_REPLY`, `NO REPLY`, or the Chinese renderings `[静默]` / `静默` / `[沉默]` / `沉默`; whitespace and case normalized, and in v1.0 whitespace inside the brackets is ignored too, so `[ SILENT ]` silences; invisible Unicode `Cf` format characters such as a zero-width space are ignored; the label `[审核]` / `审核` is also accepted), the gateway sends nothing. The silence turn stays in the transcript; failed turns still surface as errors. On a message from a person a bare token is replaced by a short notice. A platform adapter may report a message as not addressed to the bot so the token can stand: Slack (messages opening by @mentioning someone else, unmentioned top-level messages starting a thread in a free-response channel, and with `slack.thread_followup_silence: true` unaddressed thread replies) and, new in v0.23, Telegram (group messages not addressed to the bot); other platforms always get the notice.
 
-Per-room opt-in (v0.23): `platforms.<name>.channel_overrides.<chat-or-thread-id>.allow_silence: true` lets a successful marker-only turn stay silent even when Hermes was mentioned or addressed. Omitted, `null` or `false` keeps the visible warning; internal notifications, heartbeats and known-unaddressed messages keep their exemptions. Lookup is chat id, thread id, then parent id, first match wins (including an explicit `false`; an entry setting only other keys also matches first, so repeat `allow_silence` there). Restart the gateway after editing. A reply written beside a housekeeping-only tool call (memory, todo, skill management, session search) before a bare marker is delivered as the final answer even in opted-in rooms.
+Per-platform and per-room opt-in (room-level v0.23, platform-level v1.0): `platforms.<name>.allow_silence: true` (for example `platforms.slack` or `platforms.whatsapp`, relay-fronted chats use the underlying platform's block) covers every chat of that platform, DMs included, so set `allow_silence: false` on any DM or channel that must always get an answer; `platforms.<name>.channel_overrides.<chat-or-thread-id>.allow_silence: true` lets a successful marker-only turn stay silent even when Hermes was mentioned or addressed. Omitted, `null` or `false` keeps the visible warning; internal notifications, heartbeats and known-unaddressed messages keep their exemptions. Lookup is chat id, thread id, then parent id, first match wins (including an explicit `false`; an entry setting only other keys also matches first, so repeat `allow_silence` there). A room's value overrides the platform's; an entry setting only other keys takes the platform's value, not its parent's; a quoted `"false"` counts as `false` and opting in takes a real `true`. WhatsApp room IDs must match exactly (`<id>@g.us`, or `<number>@s.whatsapp.net` / `<id>@lid` for direct chats). With `display.suppress_warning_notifications` on for the platform, the notice is also hidden in group chats, channels, threads and webhook sources (never in a DM) unless `allow_silence: false` is set. Restart the gateway after editing. A reply written beside a housekeeping-only tool call (memory, todo, skill management, session search) before a bare marker is delivered as the final answer even in opted-in rooms.
 
 ```yaml
 platforms:
@@ -40,7 +42,8 @@ platforms:
 
 - `kill -USR2 <gateway pid>` (Linux/macOS) appends all thread stacks to `~/.hermes/logs/gateway_faulthandler.log`.
 - An event-loop watchdog (`gateway.loop_watchdog_probe_interval_s` default 30, `gateway.loop_watchdog_max_strikes` default 3; `gateway.loop_watchdog: false` disables) dumps stacks, marks `gateway_state.json` degraded, and exits with code 75 so the supervisor restarts it. `hermes gateway status` reports degraded and stale-heartbeat states.
-- Linux/systemd only: `gateway.systemd_watchdog_seconds: 120` makes the generated unit `Type=notify` with `WatchdogSec` (regenerate with `hermes gateway install --force`). Under `Type=notify` the gateway reports ready only after every served profile's adapters connect (one profile at a time) and sends `EXTEND_TIMEOUT_USEC` before each secondary profile's connect, so a large multi-profile boot can run past systemd's default 90 s start timeout while a stalled boot is still killed.
+- Linux/systemd only: `gateway.systemd_watchdog_seconds: 120` makes the generated unit `Type=notify` with `WatchdogSec` (regenerate with `hermes gateway install --force`). Under `Type=notify` the gateway reports ready only after every served agent's adapters have made their first connect attempt (v1.0: secondary agents are prepared one at a time, then connect together in waves that never put two agents on one bot token or listener) and sends `EXTEND_TIMEOUT_USEC` before each preparation step and connect wave, so a large multi-agent boot can run past systemd's default 90 s start timeout while a stalled boot is still killed.
+- The watchdog's stack dump and state stamp are best effort (v1.0): if writing them stalls, the watchdog still exits within about 5 seconds and the stamp may be missing or partial; `faulthandler` holds the interpreter lock while it writes, so a disk that stops answering mid-dump can still hold the process until the write returns.
 
 ## Slack Setup (Socket Mode)
 
@@ -108,11 +111,11 @@ sudo loginctl enable-linger "$USER"
 | Telegram | ✅ | ✅ | ✅ | ✅ | — | ✅ | ✅ |
 | Discord | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Slack | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Feishu/Lark | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Feishu/Lark (plugin) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Mattermost | ✅ | ✅ | ✅ | ✅ | — | ✅ | ✅ |
 | Matrix | ✅ | ✅ | ✅ | ✅ | — | ✅ | ✅ |
-| WeCom | ✅ | ✅ | ✅ | — | — | ✅ | ✅ |
-| Weixin | ✅ | ✅ | ✅ | — | — | ✅ | ✅ |
+| WeCom (Labs plugin) | ✅ | ✅ | ✅ | — | — | ✅ | ✅ |
+| Weixin (plugin) | ✅ | ✅ | ✅ | — | — | ✅ | ✅ |
 | Yuanbao | — | ✅ | ✅ | — | — | ✅ | ✅ |
 | WhatsApp | — | ✅ | ✅ | — | — | ✅ | ✅ |
 | Signal | — | ✅ | ✅ | — | — | ✅ | ✅ |
@@ -121,11 +124,11 @@ sudo loginctl enable-linger "$USER"
 | LINE | — | ✅ | ✅ | — | — | ✅ | ✅ |
 | SimpleX Chat | — | ✅ | ✅ | — | — | — | — |
 | BlueBubbles (iMessage) | — | ✅ | ✅ | — | — | — | — |
-| QQ | — | ✅ | ✅ | — | — | — | — |
+| QQ (plugin) | — | ✅ | ✅ | — | — | — | — |
 | Email | — | ✅ | ✅ | ✅ | — | — | — |
 | SMS | — | — | — | — | — | — | — |
 | Home Assistant | — | — | — | — | — | — | — |
-| DingTalk | — | — | — | — | — | ✅ | ✅ |
+| DingTalk (Labs plugin) | — | — | — | — | — | ✅ | ✅ |
 | ntfy | — | — | — | — | — | — | — |
 
 ## Chat Commands
@@ -144,7 +147,6 @@ sudo loginctl enable-linger "$USER"
 | `/sethome` | Set the primary notification channel |
 | `/compress` | Compress conversation context |
 | `/title [name]` | Set a session title |
-| `/resume [name]` | Restore a previous session |
 | `/usage` | Display token consumption |
 | `/insights [days]` | Show usage analytics |
 | `/reasoning [level\|show\|hide]` | Configure reasoning display |
@@ -153,9 +155,9 @@ sudo loginctl enable-linger "$USER"
 | `/bg <prompt>` (also `/background`) | Run an independent background task |
 | `/btw <question>` | Ask a side question without interrupting the conversation |
 | `/whoami` | Show your slash command access on this scope (admin / user / unrestricted) |
-| `/sessions [all] [search <query>]` | List previous sessions (`all` is admin-only) |
+| `/resume [all] [full] [search <query>]` | List previous named sessions (v1.0: replaces `/sessions`; `/resume <number, name or id>` resumes one; `full` adds unnamed sessions; `all` is admin-only) |
 | `/platform list\|pause <name>\|resume <name>` | Inspect and steer individual adapters without restarting the gateway |
-| `/reload-mcp` | Refresh MCP servers |
+| `/reload mcp` | Refresh MCP servers (v1.0 spelling; v0.23 `/reload-mcp`) |
 | `/update` | Upgrade to the latest version |
 | `/help` | Display the command list |
 | `/<skill-name>` | Execute an installed skill |
@@ -166,13 +168,13 @@ Sessions persist conversation context across messages until you reset explicitly
 
 **Session continuity (retired in v0.22.0: idle/daily reset policies):** gateway conversations no longer reset after inactivity or at a daily boundary (the earlier `daily` 4:00 AM / `idle` 1440-minute defaults and `reset_by_platform` overrides are gone). Use `/new` or `/reset` for a new conversation; context compression stays automatic. Core ignores legacy `session_reset` settings, reset-policy overrides, and reset-timer environment variables; gateway startup and `hermes doctor` warn if `session_reset.mode` is still `idle`, `daily`, or `both`. To keep time-based resets, install the catalog plugin: `hermes plugins install hermes-session-reset-policy`.
 
-- `/sessions` lists previous sessions for the current chat; `/sessions search <query>` filters by title or id.
+- `/resume` lists previous named sessions for the current chat, most recently active first; `/resume <number>`, `/resume <name>` or `/resume <id>` resumes one; `/resume full` adds unnamed sessions and `/resume search <query>` (alias `find`) filters by title or id. v0.23 documented this as `/sessions`.
 - A `/model` switch persists across gateway restarts (credentials are re-resolved, never written); `/model reset` clears it and keeps the conversation (new in v0.23); `/new` clears it with a fresh conversation; `/model <name> --global` writes through to `config.yaml`; `/model <name> --once` applies for one turn.
 - Delivery reliability: final responses are recorded in a durable delivery ledger (`state.db`) and redelivered after a crash (at-least-once; mid-send replies get a "Recovered reply" prefix; 3 attempts, 24-hour freshness, delivered rows pruned after 7 days). Disable with `gateway.delivery_ledger: false`.
 
-**Per-channel overrides** (`platforms.<name>.channel_overrides.<channel-or-thread-id>` with optional `model`, `provider`, `system_prompt`, and from v0.23 `allow_silence`): lookup is exact id then parent channel; model priority is session `/model` override, then `channel_overrides`, then global config.
+**Per-channel overrides** (`platforms.<name>.channel_overrides.<channel-or-thread-id>` with optional `model`, `provider`, `system_prompt`, from v0.23 `allow_silence`, and in v1.0 `idle_compact_after_seconds`, a per-channel `compression.idle_compact_after_seconds` where `0` turns idle compaction off for that channel; edits take effect after a gateway restart): lookup is exact id then parent channel; model priority is session `/model` override, then `channel_overrides`, then global config.
 
-**Admins vs regular users** (per platform and per scope via `extra`): `allow_admin_from` admins run every slash command; `user_allowed_commands` lists what non-admins may run (floor: `/help`, `/whoami`); `group_allow_admin_from` / `group_user_allowed_commands` for group scope. If `allow_admin_from` is unset the split is disabled for that scope.
+**Admins vs regular users** (per platform and per scope via `extra`): `allow_admin_from` admins run every slash command; `user_allowed_commands` lists what non-admins may run (floor: `/help`, `/whoami`); `group_allow_admin_from` / `group_user_allowed_commands` for group scope. If `allow_admin_from` is unset the split is disabled for that scope. v1.0: forms folded into another command have their own key (`goal-add` for `/goal add|remove|subgoals`, `model-runtime` for `/model --runtime`, `status-egress`, `help-pages` for `/help <page>`); a list naming an old command (`subgoal`, `codex-runtime`, `egress`, `commands`) grants its new key and `topup` grants `billing`. Answering a dangerous-command approval (`/approve` / `/deny`) or a slash-command confirmation counts as running that command, so in a gated scope a non-admin cannot answer by typing `yes` or tapping a button either.
 
 ## Security
 
@@ -230,7 +232,8 @@ display:
 
 - Messaging a busy agent redirects its active turn by default (a foreground terminal command is moved to the background, not killed); `/stop` is a hard stop. Set `display.busy_input_mode: queue | steer | interrupt`; related keys `display.busy_ack_enabled`, `display.busy_text_debounce_seconds` (0.35), `display.busy_text_hard_cap_seconds` (1.0). `queue` gives each follow-up its own turn in arrival order; `steer` injects via `/steer` after the next tool call and falls back to queue if the agent has not started.
 - `clarify` supports multi-select: reply with numbers separated by commas or spaces (e.g. `1, 3`), option text, or a free-form answer.
-- `display.tool_progress: off | new | all | verbose | log`; `log` sends no chat bubbles and appends each tool call to `~/.hermes/logs/tool_calls.log` (5 MB x 3 backups, secrets redacted). `tool_progress_grouping: accumulate | separate`.
+- `display.tool_progress: off | new | all | verbose | log`; `log` sends no chat bubbles and appends each tool call to `~/.hermes/logs/tool_calls.log` (5 MB x 3 backups, secrets redacted). `tool_progress_grouping: accumulate | separate`. An unrecognised `tool_progress` value is logged once and the platform keeps its own default (v1.0).
+- v1.0: a steer carries text only, so a message with an attachment is queued with the attachment as the next turn; with no agent running, `/queue` or `/steer` as an attachment's caption sends it as a normal message. A small text file whose caption is a slash command (`/goal summarize this`) is attached without inlining its text so the command still runs.
 - `platforms.<name>.enabled: false` is authoritative over credentials in `.env`; `gateway.trust_env: false` ignores an inherited HTTP(S) proxy.
 
 ## Service Management
@@ -274,6 +277,9 @@ The task runs `wscript.exe` on a generated `.vbs` launcher under `%USERPROFILE%\
 | Slack | `hermes-slack` | Full tools including terminal |
 | All other messaging platforms | Various | Full tools including terminal |
 | Home Assistant | `hermes-homeassistant` | Full tools + device control |
+| Feishu/Lark | `hermes-feishu` | Full tools + the `feishu_doc` / `feishu_drive` document-comment tools from the official `feishu` plugin |
+| DingTalk / WeCom / WeCom Callback | `hermes-dingtalk` / `hermes-wecom` / `hermes-wecom-callback` | Full tools including terminal, from the `dingtalk` / `wecom` Hermes Labs plugins |
+| Weixin / QQ Bot | `hermes-weixin` / `hermes-qqbot` | Full tools including terminal, from the official `weixin` / `qqbot` plugins (installed by default) |
 | API Server | `hermes` | Full tools including terminal |
 
 ## Notes
@@ -282,8 +288,10 @@ The task runs `wscript.exe` on a generated `.vbs` launcher under `%USERPROFILE%\
 - Pairing codes expire after one hour; approve them promptly.
 - Background tasks inherit the model/provider of the session that spawned them but run in fully isolated storage.
 - On macOS, `hermes gateway install` writes a launchd plist; on Linux without `--system` it installs a systemd user unit.
+- Restart notifications (v1.0): the "shutting down" and "online" home-channel notices come as a pair, whatever stopped the gateway; a `--replace` takeover sends neither; in a restart loop at most `gateway.restart_loop_guard.max_restarts` (default 3) shutdown notices are sent. Set the destination with a `home_channel` object holding both `platform` and `chat_id` (v0.23 docs showed `home_chat_id`), opt out with `gateway_restart_notification: false`. A notice that cannot go out yet is kept until the platform reconnects; a `/restart` reply still undelivered after 30 minutes is discarded.
+- `hermes gateway restart` (v1.0) asks the gateway to restart when idle: it keeps serving, exits at the first moment no work is in flight (warning every `agent.restart_after_turn_timeout` seconds, default 1800, with what it is still waiting on), and lets the supervisor relaunch it.
 - Circuit breakers automatically pause platform adapters during sustained outages and resume when the platform recovers.
-- Source: https://hermes-agent.nousresearch.com/docs/user-guide/messaging (pinned to v0.23.1)
+- Source: https://hermes-agent.nousresearch.com/docs/user-guide/messaging (pinned to v1.0.0)
 
 ## Related
 

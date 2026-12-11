@@ -88,11 +88,12 @@ Runner options:
 ## Notes
 
 - The script runner is experimental; prefer storing skills in a Computer Workspace and running scripts with `exec`.
-- The runner runs JavaScript, Python (a Python Dynamic Worker), and Bash (through `just-bash`) scripts under `scripts/`. There is no runtime bundler: a JavaScript script must be one self-contained module; compile TypeScript and multi-file scripts first (for example with esbuild).
+- The runner runs JavaScript, Python (a Python Dynamic Worker), and Bash (through `just-bash`) scripts under `scripts/`. `just-bash` is an optional peer dependency that the runner loads when a Bash script runs: install it if your skills have Bash scripts. A Worker that extends Think bundles without it. There is no runtime bundler: a JavaScript script must be one self-contained module; compile TypeScript and multi-file scripts first (for example with esbuild).
 - Scripts get no network and no tools unless granted; relative `ctx.workspace` paths resolve against `/workspace`. Grant `read-write` and `network` only when a skill needs them, since skill content can come from users or the agent itself.
 - With the JavaScript Workspace backend, a skill's instructions can tell the model to run a script by re-exporting it: `export { default } from "./scripts/format-release-notes.js";`. Activating a skill returns its folder as `location`, for example `/workspace/.agents/skills/release-notes`.
 - Distinct from Claude Code Agent Skills (SKILL.md under anthropic-claude-code-extend) and from this repository's reference skills; this is the Cloudflare Agents SDK runtime feature. Running arbitrary skill scripts happens inside a Dynamic Worker or Workspace backend, not on a host machine.
 - Related products: Sandbox (container code execution) in [sandbox.md](../tools/sandbox.md) and Think tools in [think-tools.md](../harnesses/think-tools.md).
+- Source: https://developers.cloudflare.com/agents/skills/execution/ (cloudflare-docs commit 9849621, retrieved 2026-12-09)
 
 ## Related
 

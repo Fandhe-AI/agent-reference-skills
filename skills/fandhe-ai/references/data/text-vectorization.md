@@ -1,5 +1,5 @@
 ---
-source: https://docs.rs/fandhe-ai/0.14.0/fandhe_ai/text/struct.TextVectorization.html
+source: https://docs.rs/fandhe-ai/0.17.2/fandhe_ai/text/struct.TextVectorization.html
 ---
 
 # text::TextVectorization（Keras TextVectorization 相当）
@@ -191,7 +191,7 @@ assert_eq!(weighted.host_slice().to_vec(), [0.0, 1.5, 2.0, 2.0]);
 - 出力モードの判定: count / multi_hot は完全一致、tf_idf は同じ式から作った値との bit 一致。Keras との bit 互換は契約にしない
 - Migration (v0.11 → v0.14): 0.11.0 の本ページは公開 6 名・ASCII 限定で、出力モード（`multi_hot` / `count` / `tf_idf`）と `StringLookup` 相当を範囲外としていた。0.14.0 は上記の出力モード系メソッド・`pad_to_max_tokens`・`Standardize::UnicodeLower`・`Split::UnicodeWhitespace`・`StringLookup` / `StringLookupConfig` と `TextError` の新 variant を追加し、公開は 8 名になった
 - `text` は `data` と別モジュールだが、ファイル数が少ないため本カテゴリに置いている
-- Source: https://docs.rs/fandhe-ai/0.14.0/fandhe_ai/text/struct.TextVectorization.html（0.14.0, 取得日 2026-11-14）。出力モード・Unicode variant の挙動はタグ v0.14.0 の `src/text/mod.rs`・`vectorization.rs`・`standardize.rs`・`split.rs`・`error.rs` rustdoc
+- Source: https://docs.rs/fandhe-ai/0.17.2/fandhe_ai/text/struct.TextVectorization.html（0.17.2, 取得日 2026-12-10）。出力モード・Unicode variant の挙動はタグ v0.17.2 の `src/text/mod.rs`・`vectorization.rs`・`standardize.rs`・`split.rs`・`error.rs` rustdoc
 
 ## Related
 

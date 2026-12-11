@@ -136,6 +136,8 @@ The flag also adds `getPublicKey()` and `SubtleCrypto.supports()`, and supports 
 
 ## Notes
 
+- ECDSA supports `P-256`, `P-384`, and `P-521` as `namedCurve` values. The `secp256k1` curve is not supported.
+
 - Corrected from the official docs: the official table types `importKey` `keyData` as ArrayBuffer and `exportKey` as `Promise<ArrayBuffer>`; per the Web Crypto standard `"jwk"` format uses a JsonWebKey object for both.
 - Corrected from the official docs: the official table types the second `unwrapKey` argument as a `CryptoKey` named `key`; per the Web Crypto standard it is `wrappedKey: BufferSource` (the bytes returned by `wrapKey()`), and the `CryptoKey` is the third argument `unwrappingKey`.
 - Corrected from the official docs: the official table renders the `exportKey` and `getRandomValues` parameter lists with run-together names (`formatstring`, `keyCryptoKey`, `bufferArrayBufferView`); restored to `exportKey(format, key)` and `getRandomValues(buffer)`.
@@ -144,6 +146,7 @@ The flag also adds `getPublicKey()` and `SubtleCrypto.supports()`, and supports 
 - Corrected from the official docs: the official `DigestStream` example awaits the digest of `bodyTwo` before returning the response built from `bodyOne`. `tee()` buffers chunks for the branch that is not being read, so the unconsumed `bodyOne` would buffer the whole body in memory (and a large body can stall or exhaust memory) before the response is even returned. The example now returns immediately and computes the digest in `ctx.waitUntil()`, consuming both branches concurrently. Setting the digest as a response header requires the digest before the headers are sent, which means fully buffering the body (for example `await res.arrayBuffer()` then `crypto.subtle.digest`), so it is only suitable for bodies with a bounded size.
 - Web Crypto operations are significantly faster than pure-JavaScript implementations; use them for CPU-intensive cryptography.
 - The Web Crypto API differs significantly from the Node.js Crypto API. To use Node.js Crypto code, enable the `nodejs_compat` compatibility flag.
+- Source: https://developers.cloudflare.com/workers/runtime-apis/web-crypto/ (cloudflare-docs production 9849621, fetched 2026-12-10)
 
 ## Related
 

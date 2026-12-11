@@ -38,6 +38,8 @@ hipStreamDestroy(stream);
 - This is the AMD HIP API (`hip*` prefix), not the CUDA runtime API (`cuda*` prefix). HIP and CUDA are source-portable but not source-identical; see `porting-cuda-to-hip.md` and `hipify.md`. CUDA equivalents are covered by the separate `nvidia-cuda` skill.
 - The default stream (stream `0`/`nullptr`) is legacy-synchronizing with other streams unless `hipStreamNonBlocking` is used.
 - `hipStreamAddCallback` callbacks must not call HIP runtime APIs themselves.
+- HIP 7.17.0 (ROCm Core SDK 10.2.0): stream priority is disabled to avoid known queue-priority issues; priority streams are currently not supported.
+- Source: https://rocm.docs.amd.com/en/latest/about/release-notes.html (HIP 7.17.0 changelog, retrieved 2026-12-10)
 
 ## Related
 

@@ -12,8 +12,8 @@ The `languageSettings {}` block in a source set defines certain aspects of proje
 kotlin {
     sourceSets.all {
         languageSettings.apply {
-            languageVersion = "2.4" // possible values: "2.0", "2.1", "2.2", "2.3", "2.4", "2.5" (EXPERIMENTAL)
-            apiVersion = "2.4" // possible values: "2.0", "2.1", "2.2", "2.3", "2.4", "2.5" (EXPERIMENTAL)
+            languageVersion = "2.5" // possible values: '2.2', '2.3', '2.4', '2.5', '2.6' (EXPERIMENTAL)
+            apiVersion = "2.5" // possible values: '2.2', '2.3', '2.4', '2.5', '2.6' (EXPERIMENTAL)
             enableLanguageFeature("InlineClasses") // language feature name
             optIn("kotlin.ExperimentalUnsignedTypes") // annotation FQ-name
             progressiveMode = true // false by default
@@ -35,8 +35,9 @@ kotlin {
 ## Notes
 
 - Use `languageSettings {}` only to configure settings that apply specifically to a shared source set. For all other cases, use `compilerOptions {}` at the extension or target level.
-- In the docs, `"2.5"` is marked EXPERIMENTAL as a possible value.
-- Groovy form: `languageSettings { languageVersion = '2.4' ... }`.
+- In the docs, `'2.6'` is marked EXPERIMENTAL as a possible value (the possible-values list no longer includes 2.0 and 2.1).
+- Groovy form: `languageSettings { languageVersion = '2.5' ... }`.
+- Source: https://github.com/JetBrains/kotlin-multiplatform-dev-docs/blob/0786b7cdaa9ce828bc12f6b630a1191ae05dd354/topics/tools/multiplatform-dsl-reference.md (pinned, fetched 2026-12-10)
 
 ## Related
 

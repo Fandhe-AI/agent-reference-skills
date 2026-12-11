@@ -118,7 +118,7 @@ export class MyWorkflow extends WorkflowEntrypoint {
 
 ### Keep side effects and non-determinism inside steps
 
-`createDBConnection` is a placeholder for your own function. Adapted (not in the official docs): the "good" step creates the child with a stable ID derived from the parent instance ID and recovers it with `get()` when a retry finds it already created, and returns that `id` instead of the `WorkflowInstance` stub (not serializable); see Notes.
+`createDBClient` is a placeholder for your own function. Adapted (not in the official docs): the "good" step creates the child with a stable ID derived from the parent instance ID and recovers it with `get()` when a retry finds it already created, and returns that `id` instead of the `WorkflowInstance` stub (not serializable); see Notes.
 
 ```js
 export class MyWorkflow extends WorkflowEntrypoint {
@@ -152,9 +152,10 @@ export class MyWorkflow extends WorkflowEntrypoint {
 			return Math.random();
 		});
 
-		// ✅ Good: calls that have no side effects can be done outside of steps
-		// For Hyperdrive, create the connection inside each step instead of here.
-		const db = createDBConnection(this.env.DB_URL, this.env.DB_TOKEN);
+		// ✅ Good: create a database client outside of steps only if creating it makes no network requests.
+		// Code outside of steps can run more than once. Run database queries inside a step.
+		// For Hyperdrive, create a new client inside each step instead of here.
+		const db = createDBClient(this.env.DB_URL, this.env.DB_TOKEN);
 
 		// ✅ Good: run functions with side effects inside of a step
 		// after running successfully will not run again
@@ -491,7 +492,7 @@ export class MyWorkflow extends WorkflowEntrypoint {
 - Adapted from the official docs: the instance-ID example takes the user ID from a placeholder `authenticate()` (401 when it returns `null`) instead of the request, parses the body inside `try`, rejects bodies over 1 MiB or that are not JSON objects, and leaves the bad `create` as a comment. The idempotent-charge step throws on a non-2xx response so it is retried; the KV- and R2-backed examples handle a missing key (`null`) and the large-dataset step checks the fetch status.
 - Steps may be retried, so make them idempotent: check whether an operation is still needed before a non-idempotent call.
 - Do not put the whole logic in one step; do not call separate services or make many service calls in one step (unless needed to prove idempotency); avoid heavy CPU work in one step (the engine may restart it from the beginning); avoid nested steps, especially `step.sleep()` or `step.waitForEvent()` inside `step.do()`.
-- The engine can hibernate and lose in-memory state, so state outside steps (like a local array filled inside steps) is lost; rebuild it from step returns. Code outside steps may run more than once (for example a `console.log`). Non-serializable resources such as database connections belong outside steps. With Hyperdrive, create a new connection inside each `step.do()` and query in that step; do not reuse it across steps.
+- The engine can hibernate and lose in-memory state, so state outside steps (like a local array filled inside steps) is lost; rebuild it from step returns. Code outside steps may run more than once (for example a `console.log`). You cannot return a non-serializable resource, such as a database client, from a step. Create the client outside of steps only if creating it makes no network requests; otherwise create it inside each step that uses it, and run your queries inside steps. With Hyperdrive, create a new connection inside each `step.do()` and query in that step; do not reuse it across steps.
 - Step names are cache keys: use deterministic names. Dynamic names are fine when derived from stable step output traversed in a stable order.
 - Surround `Promise.race()` / `Promise.any()` with a single `step.do()` and use plain async functions inside (no nested `step.do`); otherwise the cached step may differ from the one returned in the first pass.
 - Instance IDs are unique per Workflow; use a composite or random ID and store the mapping (for example in D1) if you need many instances per user.
@@ -501,6 +502,7 @@ export class MyWorkflow extends WorkflowEntrypoint {
 - Keep step timeouts at 30 minutes or less; use `step.waitForEvent()` for longer waits.
 - Non-stream step returns must stay under 1 MiB (2^20 bytes) or the step fails. For JavaScript Workflows a `ReadableStream<Uint8Array>` is a supported return: return a new stream from the callback, keep chunks under 16 MB, do not return a locked or already-read stream, only byte streams (no BYOB). Streamed output still counts toward the instance storage limit; otherwise store externally (for example R2) and return a reference.
 - Related official resources: Workers best practices https://developers.cloudflare.com/workers/best-practices/workers-best-practices/ and Rules of Durable Objects [rules-of-durable-objects.md](../durable-objects/rules-of-durable-objects.md) .
+- Source: https://developers.cloudflare.com/workflows/build/rules-of-workflows/index.md (cloudflare-docs production 9849621, fetched 2026-12-10)
 
 ## Related
 

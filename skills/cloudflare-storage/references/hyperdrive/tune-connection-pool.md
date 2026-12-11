@@ -9,6 +9,12 @@ Set the maximum number of origin connections for a Hyperdrive configuration via 
 ## Signature / Usage
 
 ```sh
+cf hyperdrive edit <HYPERDRIVE_ID> --origin-connection-limit <MAX_CONNECTIONS>
+```
+
+`cf hyperdrive edit` sends a partial `PATCH` update and preserves your existing origin credentials and caching settings. Wrangler:
+
+```sh
 npx wrangler hyperdrive update <HYPERDRIVE_ID> --origin-connection-limit=<MAX_CONNECTIONS>
 ```
 
@@ -29,16 +35,17 @@ curl --request PATCH \
 
 | Name | Type | Description |
 |------|------|-------------|
-| `--origin-connection-limit` | number | (Soft) maximum connections Hyperdrive may establish to the origin database; minimum 5, maximum depends on plan |
+| `--origin-connection-limit` | number | (Soft) maximum connections Hyperdrive may establish to the origin database; minimum 5; Workers Paid customers can configure up to 1,500 connections per configuration |
 | `origin_connection_limit` | number | REST API field for the same setting |
 
 ## Notes
 
+- Source: https://developers.cloudflare.com/hyperdrive/configuration/tune-connection-pool/ (cloudflare-docs production `9849621`, retrieved 2026-12-10).
 - Dashboard: Storage & databases > Hyperdrive > configuration > **Settings** > **Origin connection limit** > **Maximum connections** > Save.
 - There is no limit on concurrent client connections from Workers to Hyperdrive; the limit applies to origin connections, shared across Workers (each Worker holds one for the duration of a transaction).
 - The limit is soft: Hyperdrive may exceed it on network failure for availability. Set it lower than the origin database's limit.
 - Adapted from the official docs: the REST example uses shell variables so the URL, token and numeric JSON value are quoted; the official placeholders `<ACCOUNT_ID>` etc. cannot be pasted into a shell unquoted.
-- Limit increases: submit the Limit Increase Request form (see [limits](./limits.md)).
+- Workers Paid customers can configure up to 1,500 connections per configuration; for limit increases see [limits](./limits.md).
 - Best practices: start conservatively, monitor database metrics, stay under the database maximum, and count all Hyperdrive configurations sharing the database.
 
 ## Related

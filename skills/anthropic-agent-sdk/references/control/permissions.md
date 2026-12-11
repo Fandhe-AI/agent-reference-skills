@@ -1,4 +1,4 @@
-<!-- source: https://code.claude.com/docs/en/agent-sdk/permissions.md / last verified: 2026-11-14 -->
+<!-- source: https://code.claude.com/docs/en/agent-sdk/permissions.md / last verified: 2026-12-10 -->
 
 # Configure permissions
 
@@ -42,6 +42,8 @@ const options = {
 - Declarative rules can also be set in `.claude/settings.json`, read when the `project` setting source is enabled.
 - Change the mode mid-session with `set_permission_mode()` (Python) / `setPermissionMode()` (TypeScript); it applies to all subsequent tool requests.
 - Source: https://code.claude.com/docs/en/agent-sdk/permissions (fetched 2026-11-14)
+- Source: https://code.claude.com/docs/en/agent-sdk/permissions (re-checked 2026-12-10). `askWhenAutoModeCannotCheck` (TypeScript v0.3.339+) sends calls to `canUseTool` when auto mode's safety check doesn't run, instead of denying them; the callback's options then carry `autoModeUnchecked: true`. Set it only when a person answers. Without it, such a denial appears in `permission_denials` with `auto_mode_unchecked` and the result has `is_error: true` (v0.3.337+; opt out with `CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR=1`). See the TypeScript reference.
+- Source inconsistency: the official page (retrieved 2026-12-10) still lists `mv` under `acceptEdits`, while the TypeScript SDK changelog for 0.3.340 says `acceptEdits` no longer covers `mv`, which goes to `canUseTool` unless a rule such as `Bash(mv *)` allows it.
 
 ## Related
 

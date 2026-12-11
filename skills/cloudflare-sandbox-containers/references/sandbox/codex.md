@@ -97,6 +97,48 @@ export class AgentSandbox extends DurableObject<Env> {
 }
 ```
 
+`cloudflare.config.ts` (Cloudflare CLI):
+
+```ts
+import { bindings, defineConfig, defineContainer, exports } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+const agentSandbox = defineContainer({
+	name: "sandbox-coding-agent-agentsandbox",
+	schedulingPolicy: "durable-object",
+	images: {
+		agent: {
+			dockerfile: "./Dockerfile",
+		},
+	},
+});
+
+export default defineConfig({
+	worker: {
+		name: "sandbox-coding-agent",
+		entrypoint,
+		compatibilityDate: "$today",
+		compatibilityFlags: ["nodejs_compat"],
+		observability: {
+			enabled: true,
+		},
+		env: {
+			AI_GATEWAY_ACCOUNT_ID: bindings.text("<ACCOUNT_ID>"),
+			AI_GATEWAY_ID: bindings.text("default"),
+			MODEL: bindings.text("gpt-6-sol"),
+			AI_GATEWAY_TOKEN: bindings.secret(),
+		},
+		exports: {
+			AgentSandbox: exports.durableObject({
+				storage: "sqlite",
+				container: agentSandbox,
+			}),
+		},
+	},
+	containers: [agentSandbox],
+});
+```
+
 ## Notes
 
 - Replace `outcome()` as well (omitted for length): exit code `0` is `succeeded` with the content of `lastMessagePath`; otherwise the task fails with the message from the last `turn.failed` or `error` event (validated by `FailureEvent`), or with `codex exited with <code>: <stderr tail>`. Codex exits nonzero when its turn fails, so the exit code decides the outcome; it retries a failing model request five times and fails after about 20 seconds.

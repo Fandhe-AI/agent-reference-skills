@@ -37,6 +37,9 @@ n = ops.ScaledOperand.numel_scale(shape, mode, swizzle)
 - Discovery/compile/run workflow is identical to a plain GEMM — only operand construction differs (`ScaledOperand` vs. a plain tensor).
 - Cross-validate against PyTorch's `torch._scaled_mm` reference implementation.
 
+- v4.9.0: the notebook's `torch._scaled_mm` reference helper falls back to an emulated scaled GEMM (`cutlass.utils.gemm.tensor_utils.unpack_scale_factors`) when `torch._scaled_mm` raises `RuntimeError` / `ValueError`.
+- Source: https://github.com/NVIDIA/cutlass/blob/v4.9.0/operators/examples/006_block_scaled_gemm.ipynb (tag v4.9.0, retrieved 2026-12-10)
+
 ## Related
 
 - [Tutorial 000: GEMM](./tutorial-000-gemm.md)

@@ -1,12 +1,12 @@
 # Multi-agent
 
-Beta Responses API feature that lets a model spawn and coordinate subagents in parallel, synthesizing their work into a final response. Available with GPT-6.1 Sol and all GPT-5.6 models via raw `POST /v1/responses` requests (not the separate Agents SDK).
+Beta Responses API feature that lets a model spawn and coordinate subagents in parallel, synthesizing their work into a final response. Available with GPT-6.2 Astra, GPT-6.2 Sol, GPT-6.1 Sol and all GPT-5.6 models via raw `POST /v1/responses` requests (not the separate Agents SDK).
 
 ## Signature / Usage
 
 ```python
 response = client.beta.responses.create(
-    model="gpt-6.1-sol",
+    model="gpt-6.2-sol",
     input="Review the pull-request diff below with three agents: correctness, security, missing tests...",
     multi_agent={
         "enabled": True,

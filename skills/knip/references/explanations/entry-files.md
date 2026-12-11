@@ -36,9 +36,11 @@ These are added even when `entry` is customized. The targets of a key in the `im
 
 Files listed in `.gitignore` are excluded by default. Override with `--no-gitignore`.
 
+Knip applies the rules in `.gitignore` files and `.git/info/exclude` itself. The global excludes file is not read, and matching is case-sensitive. A tracked file that matches a rule is ignored too, and a dependency used only in ignored files is reported as unused.
+
 ## Notes
 
-- Source: https://knip.dev/explanations/entry-files (knip@6.45.1 docs, retrieved 2026-11-14)
+- Source: https://knip.dev/explanations/entry-files (knip@6.55.0 docs, retrieved 2026-12-10)
 
 ## Related
 

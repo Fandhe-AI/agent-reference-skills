@@ -36,7 +36,9 @@ export async function GET() {
 - Route Handlers live in `route.js`/`route.ts` inside `app`, and cannot coexist with `page.js` at the same route segment
 - Only `GET` can be cached; other methods are never cached even alongside a cached `GET` in the same file
 - With Cache Components enabled, `GET` handlers follow the same prerendering model as pages: they prerender when no uncached/runtime data is accessed, and can use `use cache` (in a helper function, not directly in the handler body) to include uncached data in a static response
-- Prerendering stops if the handler accesses network/database calls, request properties (`req.url`, headers, cookies, body), or runtime APIs (`cookies()`, `headers()`, `connection()`)
+- Prerendering stops if the handler accesses network/database calls, request properties (`req.url`, headers, cookies, body), or runtime APIs (`cookies()`, `headers()`, `connection()`), or random values and timestamps (see the caching page, "Random values and timestamps")
+- The `dynamic` export (e.g. `dynamic = 'force-static'`) is not supported when Cache Components is enabled; use `use cache` in a helper function instead
+- Route Handlers don't participate in layouts or client-side navigations like `page`; link to them with a plain `<a>` element instead of `<Link>`
 
 ## Related
 

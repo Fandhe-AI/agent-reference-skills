@@ -1,5 +1,5 @@
 ---
-source: https://opencode.ai/docs/api/#tag-session
+source: https://opencode.ai/docs/build/api/#tag-session
 ---
 
 # Session API: messages and execution
@@ -25,8 +25,10 @@ HTTP API operations of the `session` tag for sending prompts, running commands a
 | POST | `/api/session/{sessionID}/background` | `session.background` | Background blocking session tools |
 | GET | `/api/session/{sessionID}/message/{messageID}` | `session.message.get` | Get session message |
 | GET | `/api/session/{sessionID}/message` | `session.message.list` | Get session messages |
+| GET | `/api/experimental/session/{sessionID}/context/usage` | `experimental.session.contextUsage` | Get session context usage |
+| GET | `/api/experimental/session/{sessionID}/context/raw` | `experimental.session.contextRaw` | Get ordered raw session context index |
 
-Excerpt from openapi.json (v2.3.0), operation `session.background`:
+Excerpt from openapi.json (v2.5.1), operation `session.background`:
 
 ```json
   {
@@ -93,20 +95,20 @@ All operations take the path parameter `sessionID` (Session.ID, required) unless
 
 ### session.prompt
 
-`POST /api/session/{sessionID}/prompt` — Durably admit one session input and schedule agent-loop execution unless resume is false.
+`POST /api/session/{sessionID}/prompt` — Send a user message and start the agent unless resume is false. Returns once the message is queued, not when the agent finishes: wait with POST /api/experimental/session/:sessionID/wait or the session.execution.* events, then read the reply with GET /api/session/:sessionID/message.
 
 Request body (`application/json`, required):
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
-| id | Session.Message.ID \| `null` | no | — |
+| id | Session.Message.ID \| `null` | no | Sending the same ID again returns the original item instead of adding a second one, so retries are safe. Reusing it in another session or for another kind of item fails with 409. |
 | text | string | yes | — |
 | files | array of PromptInput.FileAttachment | no | — |
 | agents | array of Prompt.AgentAttachment | no | — |
 | skills | array of PromptInput.SkillAttachment | no | — |
-| metadata | object | no | — |
+| metadata | object | no | Stored on the message. The model doesn't see it. |
 | delivery | Session.Inbox.Delivery \| `null` | no | — |
-| resume | boolean \| `null` | no | — |
+| resume | boolean \| `null` | no | false adds the message to the inbox without starting the agent; it is delivered the next time the session runs. |
 
 | Status | Description | Schema |
 |--------|-------------|--------|
@@ -115,17 +117,18 @@ Request body (`application/json`, required):
 | 401 | UnauthorizedError | UnauthorizedErrorEncoded |
 | 404 | SessionNotFoundError \| LocationNotFoundError | SessionNotFoundErrorEncoded \| LocationNotFoundErrorEncoded |
 | 409 | ConflictError | ConflictErrorEncoded |
+| 502 | SkillLoadError | SkillLoadErrorEncoded |
 
 ### session.command
 
-`POST /api/session/{sessionID}/command` — Execute a slash command callback immediately.
+`POST /api/session/{sessionID}/command` — Run a named command in the session. Most commands send a prompt, so like session.prompt this returns before the agent finishes.
 
 Request body (`application/json`, required):
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
 | name | string | yes | — |
-| text | string | yes | — |
+| text | string | yes | The command's arguments. |
 | files | array of PromptInput.FileAttachment | no | — |
 | agents | array of Prompt.AgentAttachment | no | — |
 | skills | array of PromptInput.SkillAttachment | no | — |
@@ -156,21 +159,23 @@ Request body (`application/json`, required):
 | 400 | InvalidRequestError | InvalidRequestErrorEncoded |
 | 401 | UnauthorizedError | UnauthorizedErrorEncoded |
 | 404 | SessionNotFoundError \| SkillNotFoundError \| LocationNotFoundError | SessionNotFoundErrorEncoded \| SkillNotFoundErrorEncoded \| LocationNotFoundErrorEncoded |
+| 409 | ConflictError | ConflictErrorEncoded |
+| 502 | SkillLoadError | SkillLoadErrorEncoded |
 
 ### session.synthetic
 
-`POST /api/session/{sessionID}/synthetic` — Durably admit synthetic session input and schedule execution unless resume is false.
+`POST /api/session/{sessionID}/synthetic` — Add a message the model reads as user input but the user didn't type, such as a notification. Starts the agent unless resume is false or the session has a staged revert.
 
 Request body (`application/json`, required):
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
-| id | Session.Message.ID \| `null` | no | — |
+| id | Session.Message.ID \| `null` | no | Sending the same ID again returns the original item instead of adding a second one, so retries are safe. Reusing it in another session or for another kind of item fails with 409. |
 | text | string | yes | — |
-| description | string \| `null` | no | — |
-| metadata | object | no | — |
+| description | string \| `null` | no | Short label shown in the transcript instead of the full text. |
+| metadata | object | no | Stored on the message. The model doesn't see it. |
 | delivery | Session.Inbox.Delivery \| `null` | no | — |
-| resume | boolean \| `null` | no | — |
+| resume | boolean \| `null` | no | false adds the message to the inbox without starting the agent; it is delivered the next time the session runs. |
 
 | Status | Description | Schema |
 |--------|-------------|--------|
@@ -197,10 +202,12 @@ Request body (`application/json`, required):
 | 400 | InvalidRequestError | InvalidRequestErrorEncoded |
 | 401 | UnauthorizedError | UnauthorizedErrorEncoded |
 | 404 | SessionNotFoundError \| LocationNotFoundError | SessionNotFoundErrorEncoded \| LocationNotFoundErrorEncoded |
+| 409 | ConflictError | ConflictErrorEncoded |
+| 503 | ServiceUnavailableError | ServiceUnavailableErrorEncoded |
 
 ### session.compact
 
-`POST /api/session/{sessionID}/compact` — Durably admit a session compaction request. Steers by default: it runs at the next step boundary instead of waiting behind queued prompts.
+`POST /api/session/{sessionID}/compact` — Queue a summary of the session's history. Steers by default: it runs before the next model call, ahead of queued messages.
 
 Request body (`application/json`, required):
 
@@ -219,7 +226,7 @@ Request body (`application/json`, required):
 
 ### experimental.session.wait
 
-`POST /api/experimental/session/{sessionID}/wait` — Wait for a session agent loop to become idle.
+`POST /api/experimental/session/{sessionID}/wait` — Wait until the session's agent stops running in this server process. Returns at once when idle. Experimental: may change without compatibility guarantees.
 
 | Status | Description | Schema |
 |--------|-------------|--------|
@@ -285,8 +292,8 @@ Request body (`application/json`, required):
 | Parameter | In | Type | Required | Description |
 |-----------|----|------|----------|-------------|
 | sessionID | path | Session.ID | yes | — |
-| after | query | string | no | — |
-| follow | query | `true` \| `false` | no | — |
+| after | query | string | no | Only return events after this sequence number. |
+| follow | query | `true` \| `false` | no | Set to true to keep the stream open and send live events after the stored ones. |
 
 | Status | Description | Schema |
 |--------|-------------|--------|
@@ -297,12 +304,12 @@ Request body (`application/json`, required):
 
 ### session.interrupt
 
-`POST /api/session/{sessionID}/interrupt` — Interrupt active execution owned by this OpenCode process. Returns interrupted=true when an active execution was interrupted and false for the idle no-op. When resume=true, execution resumes pending steering input and next-in-line control items (manual compaction, moves) while queued prompts remain parked.
+`POST /api/session/{sessionID}/interrupt` — Stop the session's agent if it is running in this server process; interrupted=false means nothing was running. With resume=true it continues with pending steer items, compaction and moves, while queued messages keep waiting.
 
 | Parameter | In | Type | Required | Description |
 |-----------|----|------|----------|-------------|
 | sessionID | path | Session.ID | yes | — |
-| resume | query | `true` \| `false` | no | — |
+| resume | query | `true` \| `false` | no | Set to true to resume pending steering input and next-in-line control items after interrupting. |
 
 | Status | Description | Schema |
 |--------|-------------|--------|
@@ -324,7 +331,7 @@ Request body (`application/json`, required):
 
 ### session.message.get
 
-`GET /api/session/{sessionID}/message/{messageID}` — Retrieve one projected message owned by the Session.
+`GET /api/session/{sessionID}/message/{messageID}` — Retrieve one message of the session by ID.
 
 | Parameter | In | Type | Required | Description |
 |-----------|----|------|----------|-------------|
@@ -340,7 +347,7 @@ Request body (`application/json`, required):
 
 ### session.message.list
 
-`GET /api/session/{sessionID}/message` — Retrieve projected messages for a session, optionally filtered by type. Items keep the requested order across pages; use cursor.next or cursor.previous to move through the ordered timeline, passing the same type filter on each page.
+`GET /api/session/{sessionID}/message` — List a session's messages, optionally filtered by type. Follow cursor.next or cursor.previous with the same type filter. Items still in the inbox aren't included.
 
 | Parameter | In | Type | Required | Description |
 |-----------|----|------|----------|-------------|
@@ -358,9 +365,44 @@ Request body (`application/json`, required):
 | 404 | SessionNotFoundError | SessionNotFoundErrorEncoded |
 | 500 | UnknownError | UnknownErrorEncoded |
 
+### experimental.session.contextUsage
+
+`GET /api/experimental/session/{sessionID}/context/usage` — Experimental: may change without compatibility guarantees. Compute per-step provider-delta context occupancy and bucket breakdown for a session's active epoch.
+
+| Parameter | In | Type | Required | Description |
+|-----------|----|------|----------|-------------|
+| sessionID | path | Session.ID | yes | — |
+| topItems | query | string | no | Maximum number of top items returned per bucket (1-50). Defaults to 12. |
+| includeText | query | `"true"` \| `"false"` | no | When true, include verbatim text/JSON bodies on prompt.system[] and prompt.tools[] entries. Defaults to false. |
+
+| Status | Description | Schema |
+|--------|-------------|--------|
+| 200 | Success | object `{ data: SessionContextUsage.Info }` |
+| 400 | InvalidRequestError | InvalidRequestErrorEncoded |
+| 401 | UnauthorizedError | UnauthorizedErrorEncoded |
+| 404 | SessionNotFoundError | SessionNotFoundErrorEncoded |
+| 500 | UnknownError | UnknownErrorEncoded |
+
+### experimental.session.contextRaw
+
+`GET /api/experimental/session/{sessionID}/context/raw` — Experimental: may change without compatibility guarantees. Return a lightweight wire-ordered index of system prompt slices, tool definitions, and active epoch messages.
+
+| Parameter | In | Type | Required | Description |
+|-----------|----|------|----------|-------------|
+| sessionID | path | Session.ID | yes | — |
+| includePrompt | query | `"true"` \| `"false"` | no | When true, embed verbatim text on system and tools parts only (message bodies stay lazy). Defaults to false. |
+
+| Status | Description | Schema |
+|--------|-------------|--------|
+| 200 | Success | object `{ data: SessionContextUsage.RawInfo }` |
+| 400 | InvalidRequestError | InvalidRequestErrorEncoded |
+| 401 | UnauthorizedError | UnauthorizedErrorEncoded |
+| 404 | SessionNotFoundError | SessionNotFoundErrorEncoded |
+| 500 | UnknownError | UnknownErrorEncoded |
+
 ## Notes
 
-- `experimental.session.skill`, `experimental.session.wait` and `experimental.session.log` live under `/api/experimental/` and are described as experimental; see `experimental.md`.
+- `experimental.session.skill`, `experimental.session.wait`, `experimental.session.log`, `experimental.session.contextUsage` and `experimental.session.contextRaw` live under `/api/experimental/` and are described as experimental; see `experimental.md`.
 - `$ref` schema names are defined under `components.schemas` of the OpenAPI document and are not expanded here.
 - OpenCode skills (`experimental.session.skill`) are distinct from Claude Code Agent Skills (anthropic-claude-code-extend) and Codex skills (openai-codex). Slash commands here are OpenCode commands, distinct from Claude Code commands (anthropic-claude-code-extend).
 

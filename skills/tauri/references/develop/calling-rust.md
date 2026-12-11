@@ -92,6 +92,22 @@ extern "C" {
 }
 ```
 
+If a command can return an error, the promise returned by `invoke()` rejects and a binding without `catch` panics. Add the `catch` attribute to get the error back as a `Result` instead:
+
+```rust
+#[wasm_bindgen]
+extern "C" {
+    // invoke a command that can return an error
+    #[wasm_bindgen(catch, js_namespace = ["window", "__TAURI__", "core"], js_name = invoke)]
+    async fn try_invoke(cmd: &str, args: JsValue) -> Result<JsValue, JsValue>;
+}
+
+match try_invoke("login", args).await {
+    Ok(message) => { /* the command returned `Ok` */ }
+    Err(error) => { /* the command returned `Err` */ }
+}
+```
+
 ### Passing arguments
 
 Arguments are passed as a JSON object with camelCase keys and must implement `serde::Deserialize`.
@@ -503,6 +519,7 @@ Events emitted in the frontend also trigger listeners registered from Rust.
 - Upstream example (tauri-docs 32f68c5) uses the v1 APIs `path().app_dir()` / `GlobalShortcutManager`; rewritten for v2 using `path().app_data_dir()` (docs.rs tauri 2.12.4) and the global-shortcut registration was dropped.
 - Upstream uses `format!(value)`, which does not compile; replaced with `value.to_owned()`.
 - Upstream Channel example sends the whole 4096-byte buffer; chunk sliced to `len`.
+- Source: https://github.com/tauri-apps/tauri-docs/blob/e79774ee328580b1e273b61879334de6f15c101c/src/content/docs/develop/calling-rust.mdx — tauri-apps/tauri-docs@e79774e (fetched 2026-12-10)
 
 ## Related
 

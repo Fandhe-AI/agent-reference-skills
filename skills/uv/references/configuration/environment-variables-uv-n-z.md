@@ -53,6 +53,9 @@ $ UV_NO_CACHE=1 uv pip install ruff
 | `UV_PREVIEW_FEATURES` | 0.8.4 | Equivalent to `--preview-features`. Enables specific preview features. |
 | `UV_PROJECT` | 0.4.4 | Equivalent to `--project`. |
 | `UV_PROJECT_ENVIRONMENT` | 0.4.4 | Path to the directory to use for a project virtual environment. |
+| `UV_PROXY_INDEX` | 0.13.13 | A whitespace-separated list of named proxy indexes in the form `name=URL`. For each proxy, set `UV_PROXY_INDEX_{name}_PROXY_FOR` and `UV_PROXY_INDEX_{name}_ARTIFACT_BASE_URL`. |
+| `UV_PROXY_INDEX_{name}_ARTIFACT_BASE_URL` | 0.13.13 | The URL prefix for package downloads from a proxy declared in `UV_PROXY_INDEX`. For a proxy named `my-mirror`, set `UV_PROXY_INDEX_MY_MIRROR_ARTIFACT_BASE_URL`. |
+| `UV_PROXY_INDEX_{name}_PROXY_FOR` | 0.13.13 | The upstream index name or Simple API URL for a proxy declared in `UV_PROXY_INDEX`. For a proxy named `my-mirror`, set `UV_PROXY_INDEX_MY_MIRROR_PROXY_FOR`. |
 | `UV_PUBLISH_CHECK_URL` | 0.4.30 | Equivalent to `--check-url` in `uv publish`. Do not upload a file if it already exists on the index. The value is the URL of the index. |
 | `UV_PUBLISH_INDEX` | 0.5.8 | Equivalent to `--index` in `uv publish`. Use the index with this name in the configuration for publishing. |
 | `UV_PUBLISH_NO_ATTESTATIONS` | 0.9.12 | Equivalent to `--no-attestations` in `uv publish`. Skip uploading any collected attestations. |

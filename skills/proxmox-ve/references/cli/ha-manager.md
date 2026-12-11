@@ -25,7 +25,7 @@ ha-manager help [<COMMAND>]
 
 | Subcommand | Description |
 |------------|-------------|
-| `crm-command migrate <sid> <node>` | Online migrate resource to another node |
+| `crm-command migrate <sid> <node> [--resource-type <ct\|vm>]` | Online migrate resource to another node (resource type is determined automatically from the service ID) |
 | `crm-command relocate <sid> <node>` | Stop and restart resource on target node |
 | `crm-command stop <sid>` | Stop a managed resource |
 | `crm-command node-maintenance enable <node>` | Put node into maintenance mode |
@@ -75,6 +75,9 @@ Key options for `ha-manager status`:
 - Node maintenance mode (`node-maintenance enable`) gracefully migrates all resources off a node before maintenance.
 - `--state ignored` removes HA management without deleting the resource config entry.
 - Legacy group commands (`groupadd`, `groupset`, etc.) are deprecated; use `rules` instead.
+- `ha-manager rules add <type> <rule> --resources <string>` now requires `--resources` (for example `vm:100,ct:101`) alongside the type-specific options (`--affinity`, `--nodes`, `--strict` for `node-affinity`; `--affinity` for `resource-affinity`).
+- Node maintenance can also be toggled in the web interface (Datacenter -> HA, `lrm` entry of the node -> Node Maintenance); requests are rejected while HA is disarmed or the node is not online (API: `PUT /nodes/{node}/maintenance`). A node shut down with the `migrate` shutdown policy stays in maintenance only until it is back online; enable the manual maintenance mode to keep it there.
+- Source: https://pve.proxmox.com/pve-docs/ha-manager.1.html (pve-docs 9.3.1, git.proxmox.com pve-docs commit fd588bc, retrieved 2026-12-10)
 
 ## Related
 

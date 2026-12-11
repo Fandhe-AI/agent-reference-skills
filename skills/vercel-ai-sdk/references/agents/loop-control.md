@@ -34,6 +34,38 @@ The loop continues until:
 - A tool call needs approval, or
 - A stop condition is met
 
+### Why the Loop Stopped
+
+`stoppedBy` tells you which of these ended the loop. It is on the `generateText` and `streamText` results, the `onEnd` callback, and the final `finish` stream part:
+
+```ts
+import { ToolLoopAgent, isStepCount } from 'ai';
+__PROVIDER_IMPORT__;
+
+const agent = new ToolLoopAgent({
+  model: __MODEL__,
+  tools: {
+    // your tools here
+  },
+  stopWhen: isStepCount(5),
+});
+
+const result = await agent.generate({
+  prompt: 'Analyze this dataset and create a summary report',
+});
+
+if (result.stoppedBy === 'stop-condition') {
+  // the step limit ended the loop before the model finished
+}
+```
+
+- `model`: the model finished without tool calls that continue the loop. `finishReason` tells how its last call finished, e.g. `stop` or `length`.
+- `stop-condition`: a stop condition was met, e.g. `isStepCount(5)`.
+- `tool-without-execute`: a tool call needs a result from a tool without an `execute` function.
+- `approval`: a tool call needs an [approval](https://ai-sdk.dev/docs/agents/tool-approvals).
+
+`finishReason` only describes the last model call, so a loop that hits `isStepCount(5)` still reports `tool-calls`. `stoppedBy` tells these cases apart. `WorkflowAgent` and `HarnessAgent` do not report it yet.
+
 ### Stop Conditions
 
 The `stopWhen` parameter controls when to stop execution when there are tool results in the last step. By default, `ToolLoopAgent` stops after 20 steps using `isStepCount(20)`. When `stopWhen` is an array, execution stops when any of the conditions are met.
@@ -368,6 +400,24 @@ prepareStep: ({ initialMessages, steps, experimental_steeringMessages }) => ({
 }),
 ```
 
+#### Interrupting the Current Model Call
+
+A steering message waits for the current step by default. Pass `interrupt: true` to cut the current model call short when the model has not produced any output yet, e.g. for a correction like "stop, use the other file":
+
+```ts
+steering.steer('Stop, use the other file.', { interrupt: true });
+```
+
+- When the model call has not produced any text, reasoning, tool input, or tool call yet, it is cancelled and made again in the same step with the message. The step keeps its step number and does not count toward stop conditions.
+- `generateText` receives the output of a model call all at once, so the call can be cancelled until it returns. A response that is almost complete is discarded.
+- When output has already started, or tools are running, the message is added at the next step boundary like any other steering message. Running tools are never interrupted. Stop conditions apply to that next step: with the default of one step, the message is not delivered and `steer()` reports the reason `stop-condition`.
+- `prepareStep` runs again for the new model call and receives the message in `experimental_steeringMessages`. It gets the same `instructions`, `runtimeContext`, and `toolsContext` as its first call for the step.
+- `onStepStart` is called once per step, before the first model call, so its `messages` do not contain the interrupting message. `onLanguageModelCallStart` is called again for the new model call. `onLanguageModelCallEnd` is not called for the cancelled one.
+- `streamText` closes the text and reasoning parts of the cancelled call and streams the `steering-message` part before the new output. A part that was closed before it got any content stays in the UI message as an empty text or reasoning part.
+- A cancelled model call can still be billed by the provider. It is not included in `usage` and `totalUsage`.
+
+**Warning:** Stop conditions and usage do not limit interrupts. Each interrupt makes another model call in the same step, so a stop condition like `isStepCount` does not count it, and `totalUsage` leaves out the cancelled calls. If your users can send interrupting messages, limit how many you accept for one call and set a `timeout`. The step and total timeouts keep running when a step is redone.
+
 #### Queueing Messages
 
 `steer()` changes what the agent is doing right now. Use `queue()` for a follow-up that should wait until the agent has finished its current task:
@@ -413,14 +463,16 @@ if (outcome.type === 'delivered') {
 }
 ```
 
-A message is delivered when it is part of the messages that are sent to the model, after `prepareStep`. It is not delivered when the loop ends before the next step boundary, or when `prepareStep` removes it. The `reason` is one of:
+A message is delivered when it is part of the messages that are sent to the model, after `prepareStep`. It is not delivered when the loop ends before the next step boundary, or when `prepareStep` removes it. `prepareStep` can copy the message, turn its text into a text part, or add provider options to its parts and it still counts as delivered. A message whose text `prepareStep` changes counts as removed, so add details like timestamps before you send the message. The `reason` is one of:
 
 - `finished`: the loop ended before the message could be added.
 - `removed-by-prepare-step`: `prepareStep` returned messages without it.
 - `stop-condition`: a stop condition ended the loop.
-- `waiting-for-tool-results`: the loop ended to wait for tool results, e.g. a [tool approval](/docs/agents/tool-approvals).
+- `waiting-for-tool-results`: the loop ended to wait for tool results, e.g. a [tool approval](https://ai-sdk.dev/docs/agents/tool-approvals).
 - `aborted`: the loop was aborted.
 - `error`: the loop failed.
+
+A message sent after the loop ended is not delivered and has the reason the loop ended with, e.g. `aborted` after an abort.
 
 Pass an `id` to make retries safe. Sending a message again with the same `id` returns the outcome of the first message.
 
@@ -509,10 +561,11 @@ while (step < maxSteps) {
 - If the default `isStepCount(20)` limit stops a tool loop that could otherwise continue, the SDK logs a warning with guidance on configuring `stopWhen`. Set `stopWhen` explicitly to choose a limit, even if you want to keep `isStepCount(20)`. Explicit stop conditions do not produce this warning.
 - `WorkflowAgent.stream()` does not apply a default step limit. It continues until the model stops calling tools or another natural termination condition is met. Configure an explicit condition such as `isStepCount(20)` when you need to bound its model calls. `WorkflowAgent.generate()` stops after 20 steps by default and logs the same warning.
 - A steering message that is waiting when the model finishes its answer keeps the loop going for another step. So does a queued message, unless the answer was cut off. See Steering above.
-- Source (Steering, `WorkflowAgent.generate()` default): https://ai-sdk.dev/docs/agents/loop-control (ai@7.0.173)
+- Source (Steering, `WorkflowAgent.generate()` default): https://ai-sdk.dev/docs/agents/loop-control (ai@7.1.4, retrieved 2026-12-10)
+- `stoppedBy` (`'model' | 'stop-condition' | 'tool-without-execute' | 'approval'`) and `steer(message, { id?, interrupt? })` match the ai@7.1.4 `.d.ts`.
 - Use `isLoopFinished()` with caution. Without a step limit, the agent could potentially run indefinitely or incur significant costs if the model keeps making tool calls.
 - An experimental sandbox returned from `prepareStep` only applies to tool execution in that step. Later steps use the `experimental_sandbox` passed at call time unless they return their own override. Unlike `runtimeContext` and `toolsContext`, it is not persisted.
-- The official loop-control guide passes `experimental_sandbox` to the `ToolLoopAgent` constructor, but `ToolLoopAgentSettings` at ai@7.0.173 has no `experimental_sandbox`; it is accepted only by `generate()` / `stream()` and in the `prepareStep` return value. See [tool-loop-agent-settings.ts](https://github.com/vercel/ai/blob/ai@7.0.173/packages/ai/src/agent/tool-loop-agent-settings.ts) and the [ToolLoopAgent reference](https://ai-sdk.dev/docs/reference/ai-sdk-core/tool-loop-agent).
+- The official loop-control guide passes `experimental_sandbox` to the `ToolLoopAgent` constructor, but `ToolLoopAgentSettings` at ai@7.1.4 has no `experimental_sandbox`; it is accepted only by `generate()` / `stream()` and in the `prepareStep` return value. See [tool-loop-agent-settings.ts](https://github.com/vercel/ai/blob/ai@7.1.4/packages/ai/src/agent/tool-loop-agent-settings.ts) and the [ToolLoopAgent reference](https://ai-sdk.dev/docs/reference/ai-sdk-core/tool-loop-agent).
 - The `messages` pruning pattern works with `generateText` and `streamText` too. The token estimator shown is intentionally simple.
 
 ## Related

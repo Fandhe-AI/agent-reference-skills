@@ -13,6 +13,7 @@ platforms:
       routes:
         github-pr-review:
           secret: "your-webhook-secret-here"   # must match the GitHub webhook secret
+          signature: github                    # accept only X-Hub-Signature-256 on this route
           events:
             - pull_request
           filters:
@@ -48,4 +49,6 @@ curl http://localhost:8644/health
 - Use `deliver: log` while testing locally; valid `deliver` values: `log`, `github_comment`, `telegram`, `discord`, `slack`, `signal`, `sms`.
 - `{field}` / `{nested.field}` are the only template substitutions; `hermes webhook test <name>` works only for dynamic subscriptions, not routes in `config.yaml`.
 - Only the first found entry in `skills` is loaded.
-- Source: https://hermes-agent.nousresearch.com/docs/guides/webhook-github-pr-review (pinned to v0.22.2)
+- v1.0.0: set `signature: github` on the route so it accepts only `X-Hub-Signature-256`. For GitLab change the pin to `signature: gitlab` (`X-Gitlab-Token`, or a signing token sent as Standard Webhooks `webhook-signature`); a route left at `signature: github` rejects every GitLab delivery with `404` even with the correct secret.
+- v1.0.0: a bad signature gets the same `404 Unknown route` as an unknown route name (the gateway log says `Invalid signature`), so a 404 can mean a wrong URL path or a secret mismatch; v0.22.2 documented `401 Invalid signature`.
+- Source: https://hermes-agent.nousresearch.com/docs/guides/webhook-github-pr-review (pinned to v1.0.0, retrieved 2026-12-09)

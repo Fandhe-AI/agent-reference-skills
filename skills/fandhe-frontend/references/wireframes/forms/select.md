@@ -5,7 +5,7 @@
 ## Signature / Usage
 
 ```rust
-// fandhe-frontend-wireframe-ui 0.52.0 / src/select.rs
+// fandhe-frontend-wireframe-ui 0.52.3 / src/select.rs
 #[must_use]
 pub fn select(
     text_content: &str,

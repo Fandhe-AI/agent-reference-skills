@@ -10,8 +10,12 @@
 | HTML ルール | HTML 向け Biome ルール一覧。a11y など 6 グループにルールがある。 | [html-rules.md](./html-rules.md) |
 | HTML ルールのソース | Biome HTML rules (including Vue / Svelte / Astro templates) mapped to the rules of other tools. | [html-sources.md](./html-sources.md) |
 | Linter | 複数言語対応の静的解析リンター。`use*` / `no*` の命名規約と code fix。 | [introduction.md](./introduction.md) |
-| JavaScript/TypeScript ルール | Biome は JS/TS 向けに 469 ルールを 8 グループで提供（Biome 2.5.15 時点）。 | [javascript-rules.md](./javascript-rules.md) |
-| JavaScript/TypeScript ルールのソース | Biome ルールと外部ルールの対応関係（Biome 2.5.15 の公式 Rules sources ページ）。 | [javascript-sources.md](./javascript-sources.md) |
+| JavaScript/TypeScript rules | Biome provides 723 rules for JS/TS in 8 groups (as of Biome 2.6.10). | [javascript-rules.md](./javascript-rules.md) |
+| JavaScript/TypeScript rule sources | Mapping between Biome rules and external rules (Rule sources on the official Rules page of Biome 2.6.10). | [javascript-sources.md](./javascript-sources.md) |
+| Markdown rules | Biome rules for Markdown (5 nursery + noEmptySource). | [markdown-rules.md](./markdown-rules.md) |
+| Markdown rule sources | Mapping to external rules such as @eslint/markdown / markdownlint. | [markdown-sources.md](./markdown-sources.md) |
+| YAML rules | Biome rules for YAML (5 nursery + noEmptySource). | [yaml-rules.md](./yaml-rules.md) |
+| YAML rule sources | Mapping to eslint-plugin-yml. | [yaml-sources.md](./yaml-sources.md) |
 | JSON ルール | JSON 向け Biome ルールをカテゴリ別（nursery / suspicious）に一覧。 | [json-rules.md](./json-rules.md) |
 | JSON ルールのソース | @eslint/json・@e18e/eslint-plugin 等の外部ルールとの対応表。 | [json-sources.md](./json-sources.md) |
-| プラグイン | GritQL プラグインの作成。コードパターンにマッチするカスタム診断と修正を定義する。 | [plugins.md](./plugins.md) |
+| Plugins | Authoring GritQL / JavaScript plugins. Define custom diagnostics and fixes that match code patterns. | [plugins.md](./plugins.md) |

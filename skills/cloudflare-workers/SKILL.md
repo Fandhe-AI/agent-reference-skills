@@ -1,11 +1,11 @@
 ---
 name: cloudflare-workers
 description: >
-  Cloudflare Workers (V8 isolate サーバーレス実行環境, workerd) API リファレンス。
-  fetch/scheduled/tail handler, waitUntil, WorkerEntrypoint RPC, service bindings,
+  Cloudflare Workers (V8 isolate サーバーレス実行環境, workerd) リファレンス。
+  fetch/scheduled/tail/connect handler, waitUntil, WorkerEntrypoint RPC, service bindings,
   compatibility flags (nodejs_compat), HTMLRewriter, Cache API, static assets, cron triggers,
   framework guides (Hono/Next.js/Astro/SvelteKit/Nuxt/Remix 3/EmDash), spending limit, wrangler types。
-  Wrangler は cloudflare-wrangler、KV/D1/R2 は cloudflare-storage。
+  Wrangler=cloudflare-wrangler、KV/D1/R2=cloudflare-storage。
 user-invocable: false
 ---
 
@@ -18,8 +18,10 @@ Workers アプリの設計・実装時に参照する。
 
 ## 対象バージョン
 
-- 出典: developers.cloudflare.com（公式 Markdown twin）。docs にタグが無いため、`cloudflare/cloudflare-docs` の production SHA `34d908a`（旧 pin `d0995b91312add6db730afec4f4944cee834abc6`）と取得日 2026-11-14 で pin。`d0995b9` から `34d908a` の間に本文が変わったページのみ再取得し、変更のないページと一部の samples / scripts の取得日は 2026-11-03（`d0995b9`）のまま
-- 参考版数: `@cloudflare/workers-types` 5.20261114.1、wrangler 4.162.0（CLI の仕様は cloudflare-wrangler が担当）
+- 出典: developers.cloudflare.com（公式 Markdown twin）。docs にタグが無いため、`cloudflare/cloudflare-docs` の production SHA `9849621`（フル SHA `9849621b82009740ec8458ee720b6e94f949b787`）と取得日 2026-12-10 で pin。旧 pin は `34d908a`（2026-11-14）、初回は `d0995b9`（2026-11-03）。`34d908a` から `9849621` の間に本文が変わったページのみ再取得し、変更のないページと一部の samples / scripts の取得日は 2026-11-14（`34d908a`）または 2026-11-03（`d0995b9`）のまま（未追従）
+- 参考版数: `@cloudflare/workers-types` 5.20261208.1、wrangler 4.172.1、`@cloudflare/vite-plugin` 2.0.1、`cf` 1.0.0（CLI の仕様は cloudflare-wrangler が担当）
+- この更新での主な追加: `connect()` ハンドラー（inbound TCP、public beta）、`fetch` の `redirect: "error"`（`fetch_redirect_error`）、`udp_ingress` / `rpc_dispose_cancels_call` 等の compatibility flag、バージョン保持 30 日、Workers for Platforms の roles、Firebase / GitHub Pages からの移行ガイド、Temporal API
+- Workers サイドバーの再編（#35572）で `best-practices/workers-best-practices` は `/workers/best-practices/`、`wrangler types` は `commands/workers/#types` に移動、`framework-guides/ai-and-agents` は `agent-harnesses`（外部リンクのみ）に置換
 
 ## 他スキルとの使い分け
 
@@ -138,6 +140,8 @@ skills/cloudflare-workers/
       direct-upload.md
       get-started.md
       headers.md
+      migrate-from-firebase.md
+      migrate-from-github-pages.md
       migrate-from-netlify.md
       migrate-from-pages.md
       migrate-from-vercel.md
@@ -193,6 +197,7 @@ skills/cloudflare-workers/
       security-model.md
       spend-management.md
       storage-options.md
+      workers-for-platforms-roles-and-permissions.md
       workers-roles-and-permissions.md
     cache-databases/
       README.md

@@ -4,13 +4,13 @@ source: https://developers.cloudflare.com/workers/wrangler/api/
 
 # Wrangler programmatic API
 
-Wrangler offers APIs to programmatically interact with your Cloudflare Workers: `createTestHarness`, `experimental_generateTypes`, `unstable_startWorker`, `unstable_dev`, and `getPlatformProxy`.
+Wrangler offers APIs to programmatically interact with your Cloudflare Workers: `createTestHarness`, `experimental_generateTypes`, `unstable_startWorker`, `unstable_dev`, `getPlatformProxy`, and the remote bindings proxy API (`startRemoteProxySession` and related utilities).
 
 ## Signature / Usage
 
 ### `createTestHarness`
 
-`createTestHarness()` starts one or more Workers for integration tests from any Node.js test runner. It runs production build output from Wrangler configuration files, Vite-generated configuration files, or inline Wrangler configuration objects. The API wraps Miniflare and provides methods for dispatching requests and scheduled events. For setup guidance and examples, refer to the Integration test harness docs (https://developers.cloudflare.com/workers/testing/test-harness/).
+`createTestHarness()` starts one or more Workers for integration tests from any Node.js test runner. It runs production build output from Wrangler configuration files, Vite-generated configuration files, or inline Wrangler configuration objects. The API wraps Miniflare and provides methods for dispatching requests and scheduled events. For setup guidance and examples, refer to the Integration test server docs (https://developers.cloudflare.com/workers/testing/test-server/).
 
 ```ts
 import { createTestHarness } from "wrangler";
@@ -369,6 +369,62 @@ If you are using Workers with Assets run:
 npx wrangler dev -c path/to/workers-assets/wrangler.jsonc -c path/to/external-do-worker/wrangler.jsonc
 ```
 
+### Remote bindings proxy API
+
+Programmatic utilities for tooling authors who support remote bindings when running Workers code with Miniflare.
+
+- `startRemoteProxySession`: starts a proxy session for a given set of bindings. It accepts options including an `auth` option with your Cloudflare account ID and API token. It returns an object with `ready` (`Promise<void>`, resolves when the session is ready), `dispose` (`() => Promise<void>`, stops the session), `updateBindings` (`(bindings: StartDevWorkerInput['bindings']) => Promise<void>`), and `remoteProxyConnectionString` (the string to pass to Miniflare for remote binding access).
+- `unstable_convertConfigBindingsToStartWorkerBindings`: converts the bindings in the `Unstable_Config` object returned by `unstable_readConfig` into a structure that can be passed to `startRemoteProxySession`. This type conversion is temporary; the types are expected to be unified later.
+- `maybeStartOrUpdateRemoteProxySession`: takes an object containing either a Wrangler configuration path (plus an optional target environment) or the Worker name and its bindings, the current proxy session details (`null` or omitted if none), and optionally auth data. It returns the proxy session details if a session was started or updated, or `null` if no proxy session is needed.
+
+Adapted (not in the official docs): the official example also imports the type-only `MiniflareOptions` and annotates types; this JavaScript version imports only `Miniflare` and drops the type annotations.
+
+```js
+import { Miniflare } from "miniflare";
+import { maybeStartOrUpdateRemoteProxySession } from "wrangler";
+
+let mf;
+
+let remoteProxySessionDetails = null;
+
+async function startOrUpdateDevSession() {
+	remoteProxySessionDetails = await maybeStartOrUpdateRemoteProxySession(
+		{
+			bindings: {
+				MY_KV: {
+					type: "kv_namespace",
+					id: "kv-id",
+					remote: true,
+				},
+			},
+		},
+		remoteProxySessionDetails,
+	);
+
+	const miniflareOptions = {
+		scriptPath: "./worker.js",
+		kvNamespaces: {
+			MY_KV: {
+				id: "kv-id",
+				remoteProxyConnectionString:
+					remoteProxySessionDetails?.session.remoteProxyConnectionString,
+			},
+		},
+	};
+
+	if (!mf) {
+		mf = new Miniflare(miniflareOptions);
+	} else {
+		mf.setOptions(miniflareOptions);
+	}
+}
+
+// ... tool logic that invokes `startOrUpdateDevSession()` ...
+
+// ... once the dev session is no longer needed run
+// `remoteProxySessionDetails?.session.dispose()`
+```
+
 ## Options / Props
 
 ### `createTestHarness(options)` parameters
@@ -486,6 +542,9 @@ Return type: a `Promise` resolving to:
 - Binding API details for KV / R2 / D1 / Hyperdrive / Queue belong to the cloudflare-storage skill; Durable Object, `ctx.waitUntil`, and `caches` runtime APIs belong to the cloudflare-workers skill.
 - Adapted from the official docs: the Durable Object Worker example omits `import { DurableObject } from "cloudflare:workers";`. `DurableObject` is not a global and must be imported from `cloudflare:workers`, so the import was added.
 - Docs formatting glitch kept out of the transcription: the official page's Durable Object example caption reads `./external-do-worker/src/index.tsts`; the correct file is `src/index.ts` per the config shown.
+- `createTestHarness()` now has its integration-test guide under the test server pages (`../miniflare/test-harness-overview.md`, which also covers the `@cloudflare/test-server` package for `cloudflare.config.ts` projects). Wrangler 4.172.1 still exports `createTestHarness` and `TestHarnessOptions` / `TestHarness` (checked in the published `wrangler-dist/cli.d.ts`).
+- The remote bindings proxy API section moved here from the local development page in the 2026-12-10 revision (anchors `#startremoteproxysession`, `#unstable_convertconfigbindingstostartworkerbindings`, `#maybestartorupdateremoteproxysession`).
+- Source: https://developers.cloudflare.com/workers/wrangler/api/ (cloudflare-docs production `e254aca`, fetched 2026-12-10)
 
 ## Related
 

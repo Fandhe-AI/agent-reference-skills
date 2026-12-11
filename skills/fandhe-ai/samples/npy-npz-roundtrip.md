@@ -1,5 +1,5 @@
 ---
-source: https://docs.rs/crate/fandhe-ai/0.14.0/source/src/interop/npy.rs
+source: https://docs.rs/crate/fandhe-ai/0.17.2/source/src/interop/npy.rs
 ---
 
 # NumPy npy / npz Roundtrip

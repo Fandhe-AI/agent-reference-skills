@@ -286,6 +286,7 @@ Options:
 - All iOS commands are only available on macOS hosts.
 - The `ios` pages in the generated output already read `Usage: tauri ios ...`; other command pages are normalized from `pnpm-native run build`.
 - The `ios run` help text for `[ARGS]...` says `tauri android build -- [runnerArgs]` (verbatim from the generated output).
+- 2.13.0 (`tauri-cli` changelog): `tauri ios build` and `tauri ios dev` no longer require an iOS simulator runtime when the target is a device (the CLI checks the iPhoneOS SDK for device targets and still checks the simulator runtime for simulator targets); iOS builds no longer fail when the app version contains both a prerelease tag and build metadata; with App Store Connect API key authentication the entitlements of embedded app extensions (and other nested bundles such as watch apps and app clips) are preserved. Source: https://github.com/tauri-apps/tauri/blob/tauri-cli-v2.13.0/crates/tauri-cli/CHANGELOG.md (fetched 2026-12-10).
 - Tauri CLI only (Rust core + system WebView). Not the Electron toolchain; see the electron skill for Electron. Xcode / App Store specifics belong to apple-distribution.
 
 ## Related

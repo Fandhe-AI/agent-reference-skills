@@ -1,5 +1,5 @@
 ---
-source: https://opencode.ai/docs/api/#tag-pty
+source: https://opencode.ai/docs/build/api/#tag-pty
 ---
 
 # PTY API
@@ -18,7 +18,7 @@ HTTP API operations of the `pty` tag for creating and managing pseudo-terminal s
 | POST | `/api/pty/{ptyID}/connect-token` | `pty.connect.token` | Create PTY WebSocket token |
 | GET | `/api/pty/{ptyID}/connect` | `pty.connect` | Connect to PTY session (WebSocket) |
 
-Excerpt from openapi.json (v2.3.0), operation `pty.remove`:
+Excerpt from openapi.json (v2.5.1), operation `pty.remove`:
 
 ```json
   {
@@ -51,14 +51,16 @@ Excerpt from openapi.json (v2.3.0), operation `pty.remove`:
                 {
                   "type": "null"
                 }
-              ]
+              ],
+              "description": "Absolute path of the directory."
             }
           },
           "additionalProperties": false
         },
         "required": false,
         "style": "deepObject",
-        "explode": true
+        "explode": true,
+        "description": "Location to run the request in, sent as location[directory]. Omit to use the server's default location."
       }
     ],
     "security": [],
@@ -146,6 +148,7 @@ Request body (`application/json`, required):
 | 400 | InvalidRequestError | InvalidRequestErrorEncoded |
 | 401 | UnauthorizedError | UnauthorizedErrorEncoded |
 | 404 | LocationNotFoundError | LocationNotFoundErrorEncoded |
+| 503 | ServiceUnavailableError | ServiceUnavailableErrorEncoded |
 
 ### pty.get
 
@@ -154,7 +157,7 @@ Request body (`application/json`, required):
 | Parameter | In | Type | Required | Description |
 |-----------|----|------|----------|-------------|
 | ptyID | path | Pty.ID | yes | — |
-| location | query | object `{ directory }` | no | — |
+| location | query | object `{ directory }` | no | Location to run the request in, sent as location[directory]. Omit to use the server's default location. |
 
 | Status | Description | Schema |
 |--------|-------------|--------|
@@ -170,7 +173,7 @@ Request body (`application/json`, required):
 | Parameter | In | Type | Required | Description |
 |-----------|----|------|----------|-------------|
 | ptyID | path | Pty.ID | yes | — |
-| location | query | object `{ directory }` | no | — |
+| location | query | object `{ directory }` | no | Location to run the request in, sent as location[directory]. Omit to use the server's default location. |
 
 Request body (`application/json`, required):
 
@@ -193,7 +196,7 @@ Request body (`application/json`, required):
 | Parameter | In | Type | Required | Description |
 |-----------|----|------|----------|-------------|
 | ptyID | path | Pty.ID | yes | — |
-| location | query | object `{ directory }` | no | — |
+| location | query | object `{ directory }` | no | Location to run the request in, sent as location[directory]. Omit to use the server's default location. |
 
 | Status | Description | Schema |
 |--------|-------------|--------|
@@ -209,8 +212,8 @@ Request body (`application/json`, required):
 | Parameter | In | Type | Required | Description |
 |-----------|----|------|----------|-------------|
 | ptyID | path | Pty.ID | yes | — |
-| x-opencode-ticket | header | string | no | — |
-| location | query | object `{ directory }` | no | — |
+| x-opencode-ticket | header | string | no | Must be 1; requests without it are refused. |
+| location | query | object `{ directory }` | no | Location to run the request in, sent as location[directory]. Omit to use the server's default location. |
 
 | Status | Description | Schema |
 |--------|-------------|--------|
@@ -227,9 +230,9 @@ Request body (`application/json`, required):
 | Parameter | In | Type | Required | Description |
 |-----------|----|------|----------|-------------|
 | ptyID | path | Pty.ID | yes | — |
-| location[directory] | query | string | — | — |
-| cursor | query | string | — | — |
-| ticket | query | string | — | — |
+| location[directory] | query | string | — | Absolute path of the location directory. Omit to use the server's default location. |
+| cursor | query | string | — | Output offset to replay from. Use -1 to start at the current end; omit to replay all retained output. |
+| ticket | query | string | — | Single-use ticket from pty.connect.token, which authorizes the connection without the usual credentials. |
 
 | Status | Description | Schema |
 |--------|-------------|--------|

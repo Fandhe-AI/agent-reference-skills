@@ -77,6 +77,7 @@ try {
 | startupTimeoutMs | number | Maximum time to wait for the bridge to start. |
 | turnStartTimeoutMs | number | Maximum time from submitting a turn's start to its first bridge event, defaulting to 120 seconds. If no event arrives, the turn fails and the connection closes. This is not a timeout on the complete turn. |
 | hostDisconnectTimeoutMs | number | Aborts a running turn when the host disconnects and no host reconnects within this many milliseconds. A suspended turn is not aborted. When unset, a turn keeps running in the sandbox after its host disconnects, including when the host process is gone for good, until the turn finishes or the sandbox stops. |
+| keepAliveMs | number | WebSocket ping interval in milliseconds (default `20_000`). Keeps silent bridge connections alive. After two unanswered pings, the socket is terminated and the configured reconnect policy takes over. Set to `0` to disable. Sockets without ping support are left unchanged. |
 | reconnect | `{ maxElapsedMs, initialDelayMs, maxDelayMs }` | Reconnect timing after an established bridge WebSocket drops. Defaults: `maxElapsedMs` 30 seconds, `initialDelayMs` 50 ms, `maxDelayMs` 2 seconds; exponential backoff, separate from `startupTimeoutMs`. Pending turn starts are retried with the same identifier when the bridge supports idempotent starts, so a dropped frame does not leave the turn waiting forever or launch the agent twice. An older bridge that is still waiting for a lost start causes the turn to fail instead of retrying unsafely. A turn submitted while disconnected queues its start for first delivery on reconnection; this first delivery also works with older bridges. |
 | onDebug | callback | Callback for bridge connection lifecycle events: `reconnect-attempt`, `reconnected`, and `reconnect-failed`. `reconnect-failed` means the connection is closed for good, so a host that caches idle sessions can detach and reattach before sending the next prompt. The `cause` of a failed reconnect can contain connection details, so avoid logging it as is. |
 | mintBridgeToken | (sandboxId) => string | Deprecated and ignored. Passing it logs a warning. The adapter generates a key pair for each bridge, passes only the public key into the sandbox, and keeps the private key in host-side resume state. |
@@ -92,7 +93,7 @@ Supported credential environment variables: `VERCEL_OIDC_TOKEN`, `AI_GATEWAY_API
 - Requires a network sandbox with at least one exposed port (e.g. `@ai-sdk/sandbox-vercel`).
 - Built-ins in `agent.tools`: `read`, `write`, `edit`, `bash`, `glob`, `grep`, `webSearch`, plus other Claude Code built-ins that do not fit a common shape. Built-in tool approval requests are supported when `permissionMode` is `allow-reads` or `allow-edits`. With the default `autoMode: false`, a call waiting for approval is kept in the Claude Code session, so an approval answered after a resume runs that same call, even in a new sandbox. Claude Code waits for one approval at a time, so parallel calls that need approval run one after another.
 - With `autoMode: false`, file reads in these modes are automatically approved only within the session workdir or an active skill's directory. `allow-edits` automatically approves file changes only within the workdir. Paths outside those directories, including symlink targets, and paths that cannot be resolved require host approval. `allow-all` remains unrestricted. These approval rules are not a filesystem sandbox, and approved shell commands can access paths outside the workdir.
-- Source: https://ai-sdk.dev/providers/ai-sdk-harnesses/claude-code (ai@7.0.173)
+- Source: https://ai-sdk.dev/providers/ai-sdk-harnesses/claude-code (ai@7.1.4, retrieved 2026-12-10). `keepAliveMs?: number` is declared in the `@ai-sdk/harness-claude-code` 1.0.210 `.d.ts`.
 - Distance: this page is the AI SDK adapter that drives Claude Code, not Claude Code's own settings, CLI, or hooks (see anthropic-claude-code, anthropic-claude-code-extend, anthropic-claude-code-admin) and not the Claude Agent SDK itself (see anthropic-agent-sdk).
 
 ### Skill Overrides
@@ -115,6 +116,12 @@ const harness = createClaudeCode({
 Skills without an override keep their Claude Code defaults, so other bundled
 skills such as `code-review`, `simplify`, and `claude-api` remain available
 when provided by the installed Claude Code runtime.
+
+### Host Tool Names
+
+Host tools are registered with Claude Code as `mcp__harness-tools__<name>`. The adapter also accepts the bare tool name, such as `weather`, and reports both forms using the host tool name in stream events. These calls are host-executed and remain subject to `HarnessAgent`'s `toolApproval`.
+
+Bare-name aliases are not created for known Claude Code built-in tool names, including the pinned agent SDK's built-in catalog (such as `EnterPlanMode` and `LSP`), `StructuredOutput`, or names starting with `mcp__`, to avoid redirecting built-in or other MCP tools. Host tools with those names must be called using their full `mcp__harness-tools__<name>` name.
 
 ### Auto Permission Mode
 

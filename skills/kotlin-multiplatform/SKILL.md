@@ -1,11 +1,10 @@
 ---
 name: kotlin-multiplatform
 description: >
-  Kotlin Multiplatform (KMP) / Compose Multiplatform (JetBrains) の公式リファレンス。
-  expect/actual, source set hierarchy, Multiplatform Gradle DSL, org.jetbrains.compose, Compose Resources (Res),
-  Compose for iOS / Compose Desktop (Window, nativeDistributions) / Web, iOS 統合 (SwiftPM export, CocoaPods),
-  Navigation / ViewModel / Lifecycle, PDF 表示, 共有 (share),
-  Maven Central 公開, AGP 9 移行, 互換性表。
+  Kotlin Multiplatform (KMP) / Compose Multiplatform 1.13 の公式リファレンス。
+  expect/actual, source set hierarchy, Gradle DSL, org.jetbrains.compose, Compose Resources (Res),
+  Compose for iOS / Compose Desktop (Window, nativeDistributions, AppCDS/AOT) / Web (WebGL), iOS 統合 (SwiftPM export, CocoaPods),
+  Navigation / ViewModel / Lifecycle / background tasks, PDF 表示, 共有 (share), Maven Central 公開, AGP 9 移行, 互換性表。
 user-invocable: false
 ---
 
@@ -15,11 +14,12 @@ JetBrains の `kotlin-multiplatform-dev-docs`（`kotlinlang.org/docs/multiplatfo
 
 ## 対象バージョン
 
-- 原本: `JetBrains/kotlin-multiplatform-dev-docs` @ `54ca714a853f25f193b016207b89e09edfded5e6`（2026-11-12、コミット "update: add the Kotlin Slack channel for Toolchain (#807)"）。タグ・リリースは存在せず、`master` 直参照は禁止。公開サイトと `llms.txt` は 2026-10-16 に取得。旧 pin `3ad4b02`（2026-10-15）との差分は 11 ファイルのみで、差分の無いページは再取得せず `3ad4b02` 時点の記述のまま（pin 間で原本が不変であることを `git diff` で確認済み）
-- Kotlin 2.4.21 / Compose Multiplatform 1.12.2 / Kotlin Toolchain 0.13（Alpha）/ lifecycle 2.11.0
-- stable は pin 更新後も不変。EAP 側は Kotlin 2.5.0-RC / Compose Multiplatform 1.13.0-beta02 に進んだが、1.13 の What's new ページ（`whats-new-compose-113.md`）は未収録（stable 化後に収録予定）。iOS の content-based sizing（EAP）のみ `compose-ios/` に収録
-- navigation 2.10.0-rc01 と material3 1.12.0-alpha03 は公式ドキュメント自身が pin するプレリリース（stable ではない）
-- Gradle 7.6.3-9.7.0 / AGP 8.5.2-9.3.1 / Xcode 26.4（`v.list` 記載の対応範囲）
+- 原本: `JetBrains/kotlin-multiplatform-dev-docs` @ `0786b7cdaa9ce828bc12f6b630a1191ae05dd354`（2026-12-09、コミット "update: Shopping-By-KMP refactored with added Ktor server (#778)"）。タグ・リリースは存在せず、`master` 直参照は禁止。公開サイトと `llms.txt` は 2026-10-16 に取得。旧 pin `54ca714`（2026-11-12）との差分は 48 ファイル（`git diff --stat`）で、差分の無いページは再取得せず `54ca714` 時点の記述のまま（`v.list` の版数だけが変わったページは該当の版数を差し替え済み）。更新したページは Notes の `- Source:` に新 pin を記録
+- Kotlin 2.5.0 / Compose Multiplatform 1.13.0（stable、2026-12-01）/ Kotlin Toolchain 0.14（Alpha）/ lifecycle 2.11.0 / navigation 2.10.0 / material3 1.13.0（`v.list` の値）
+- 1.13 の What's new ページは `compatibility/whats-new-compose-1-13.md` に収録。EAP 側は Kotlin 2.5.0-RC2（`v.list` の `kotlinEapVersion`。SwiftPM import / export のページが参照する）/ Compose Multiplatform 1.13.0-rc01。公式の 1.13 ページ自身がリンクする変更一覧は `v1.13.0-beta01` のままで、stable は v1.13.0
+- material3 adaptive 1.4.0-alpha01 は公式ドキュメント自身が pin するプレリリース（stable ではない）
+- Gradle 8.14-9.8.1 / AGP 8.8.2-9.4.1 / Xcode 27.0（`v.list` 記載の対応範囲。2.4.x 以前の行は旧範囲のまま）
+- 未追従・未収録: `54ca714` から `0786b7c` の間で原本が変わっていないページは旧 pin のまま。変更のあった `journal/*`・`overview/use-cases-examples.md` は本スキルに対応ページが無く未収録（resources overview は `compose-resources/resources-setup.md` の Notes に統合）
 
 ## ディレクトリ構成
 
@@ -41,6 +41,9 @@ skills/kotlin-multiplatform/
       advanced-project-structure.md
       share-on-platforms.md
       project-configuration.md
+      module-configurations.md
+      repository-configurations.md
+      code-sharing-workflow.md
       recommended-structure.md
       expect-actual.md
       platform-specific-apis.md
@@ -89,6 +92,7 @@ skills/kotlin-multiplatform/
       sharing-content.md
       android-only-components.md
       web-css-styles.md
+      webgl-interop.md
     compose-architecture/
       README.md
       lifecycle.md
@@ -97,6 +101,7 @@ skills/kotlin-multiplatform/
       navigation-routing.md
       navigation-deep-links.md
       navigation-3.md
+      background-tasks.md
     compose-resources/
       README.md
       resources-setup.md
@@ -115,6 +120,7 @@ skills/kotlin-multiplatform/
       ios-accessibility.md
       ios-migration.md
       liquid-glass.md
+      ios-text-input.md
     compose-desktop/
       README.md
       windows-management.md
@@ -134,6 +140,7 @@ skills/kotlin-multiplatform/
     ios-integration/
       README.md
       integration-overview.md
+      umbrella-module-placement.md
       spm-export.md
       spm-import.md
       spm-local-integration.md
@@ -148,6 +155,7 @@ skills/kotlin-multiplatform/
       README.md
       version-compatibility.md
       compose-compatibility-and-versioning.md
+      whats-new-compose-1-13.md
       whats-new-compose-1-12.md
       plugin-releases.md
       agp-9-migration.md
@@ -196,19 +204,19 @@ skills/kotlin-multiplatform/
 | タスク | カテゴリ | 参照 README |
 |--------|---------|------------|
 | KMP の概要・対応プラットフォームの安定度・Jetpack Compose との関係を知りたい | getting-started | [references/getting-started/README.md](references/getting-started/README.md) |
-| source set・階層・targets・モジュール構成を決めたい | project-structure | [references/project-structure/README.md](references/project-structure/README.md) |
+| source set・階層・targets・モジュール構成・リポジトリ構成・コード共有ワークフロー（ローカル / リモート依存）を決めたい | project-structure | [references/project-structure/README.md](references/project-structure/README.md) |
 | expect/actual、プラットフォーム固有 API、依存関係（Android / iOS / 共通）を追加したい | project-structure | [references/project-structure/README.md](references/project-structure/README.md) |
 | `kotlin { }` ブロックの targets / sourceSets / compilations / compilerOptions を書きたい | gradle-dsl | [references/gradle-dsl/README.md](references/gradle-dsl/README.md) |
 | Compose compiler プラグインの更新方法を知りたい | gradle-dsl | [references/gradle-dsl/README.md](references/gradle-dsl/README.md) |
 | compilation 設定・ネイティブバイナリ・テスト実行・ライブラリ / アプリ公開 | build-test-publish | [references/build-test-publish/README.md](references/build-test-publish/README.md) |
 | ビルド・実行、Hot Reload、Kotlin Toolchain、CI（GitHub Actions / TeamCity）を設定したい | tooling | [references/tooling/README.md](references/tooling/README.md) |
 | 共通 UI の entry point・レイアウト・modifier・popup・drag-and-drop・preview・テスト・PDF 表示・コンテンツ共有（share） | compose-ui | [references/compose-ui/README.md](references/compose-ui/README.md) |
-| Web（ComposeViewport）の viewport / CSS、Android 専用コンポーネントの扱い | compose-ui | [references/compose-ui/README.md](references/compose-ui/README.md) |
-| lifecycle・ViewModel・Navigation・deep link・Navigation 3 を使いたい | compose-architecture | [references/compose-architecture/README.md](references/compose-architecture/README.md) |
+| Web（ComposeViewport）の viewport / CSS、WebGL interop、Android 専用コンポーネントの扱い | compose-ui | [references/compose-ui/README.md](references/compose-ui/README.md) |
+| lifecycle・ViewModel・Navigation・deep link・Navigation 3・バックグラウンドタスク（KMP WorkManager）を使いたい | compose-architecture | [references/compose-architecture/README.md](references/compose-architecture/README.md) |
 | 画像・文字列・フォントなどの multiplatform resources とローカライズ | compose-resources | [references/compose-resources/README.md](references/compose-resources/README.md) |
-| Compose と SwiftUI / UIKit の相互運用、iOS のタッチ・アクセシビリティ・Liquid Glass | compose-ios | [references/compose-ios/README.md](references/compose-ios/README.md) |
-| desktop のウィンドウ・メニューバー・トレイ・キーボード・マウス・パッケージング | compose-desktop | [references/compose-desktop/README.md](references/compose-desktop/README.md) |
-| 共有モジュールを iOS アプリへ統合（SwiftPM / CocoaPods / direct integration）、privacy manifest | ios-integration | [references/ios-integration/README.md](references/ios-integration/README.md) |
+| Compose と SwiftUI / UIKit の相互運用、iOS のタッチ・テキスト入力（PlatformImeOptions・パスワード自動入力）・アクセシビリティ・Liquid Glass | compose-ios | [references/compose-ios/README.md](references/compose-ios/README.md) |
+| desktop のウィンドウ・メニューバー・トレイ・キーボード・マウス・パッケージング・起動高速化（AppCDS / AOT） | compose-desktop | [references/compose-desktop/README.md](references/compose-desktop/README.md) |
+| 共有モジュールを iOS アプリへ統合（SwiftPM / CocoaPods / direct integration）、umbrella module の置き場所、privacy manifest | ios-integration | [references/ios-integration/README.md](references/ios-integration/README.md) |
 | Kotlin / Compose / Gradle / AGP の対応版、AGP 9 移行、リリース内容、非互換変更 | compatibility | [references/compatibility/README.md](references/compatibility/README.md) |
 | 典型的な使い方を知りたい | samples | [samples/README.md](samples/README.md) |
 | インストール・CLI・Gradle タスクのコマンドを知りたい | scripts | [scripts/README.md](scripts/README.md) |

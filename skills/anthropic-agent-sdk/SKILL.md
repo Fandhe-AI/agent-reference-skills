@@ -20,7 +20,7 @@ Claude Code CLI 本体は `anthropic-claude-code` / `anthropic-claude-code-exten
 `anthropic-api-core`、Claude API 側の tool use / Agent Skills / MCP は `anthropic-api-tools-mcp` を参照
 （本スキルは SDK 経由でエージェントをビルド・運用する側を担当）。
 
-Source: https://code.claude.com/docs/en/agent-sdk 、2026-11-14 取得（その時点の npm `@anthropic-ai/claude-agent-sdk` 0.3.325 / PyPI `claude-agent-sdk` 0.2.182）。
+Source: https://code.claude.com/docs/en/agent-sdk 、2026-11-14 取得（その時点の npm `@anthropic-ai/claude-agent-sdk` 0.3.325 / PyPI `claude-agent-sdk` 0.2.182）、2026-12-10 に差分追従（npm `latest` 0.3.337・`next` 0.3.341・GitHub release v0.3.341 / PyPI 0.2.190）。`api-reference/typescript.md` `api-reference/python.md` `control/permissions.md` `control/modifying-system-prompts.md` のみ再取得・更新し、他ページの `last verified` は 2026-11-14 のまま（全ページ再取得はしていない）。
 
 ## ディレクトリ構成
 

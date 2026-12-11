@@ -39,7 +39,7 @@ await ctx.websearch.reload()
 
 ### Reference
 
-Schemas: [`WebSearch.Provider`](https://opencode.ai/docs/api/#schema-WebSearch.Provider), [`WebSearch.Result`](https://opencode.ai/docs/api/#schema-WebSearch.Result)
+Schemas: [`WebSearch.Provider`](https://opencode.ai/docs/build/api/#schema-WebSearch.Provider), [`WebSearch.Result`](https://opencode.ai/docs/build/api/#schema-WebSearch.Result)
 
 ```ts
 interface WebSearchContext {

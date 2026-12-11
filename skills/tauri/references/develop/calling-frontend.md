@@ -130,7 +130,7 @@ unlisten();
 
 Pitfalls:
 
-- Do not call `unlisten()` before the `listen` Promise resolves; `await` it first.
+- Do not call `unlisten()` before the `listen` Promise resolves; `await` it first. Without `await`, `unlisten` holds the Promise instead of the function, so calling `unlisten()` throws a `TypeError` and the listener is never removed.
 - In React / Vue / Svelte setup hooks, do not depend on DOM elements that are not rendered yet; register in an effect that runs after mount and clean up with `unlisten.then((fn) => fn())`.
 - Async listeners may process rapid events out of order; use Channels for ordered, high-throughput delivery.
 
@@ -308,6 +308,7 @@ tauri::Builder::default()
 - Tauri (Rust core + system WebView). This is not Electron's `webContents.send` / `ipcMain` API; see the electron skill for Electron.
 - Upstream snippet accesses `event.data` / `event.id` fields; `tauri::Event` exposes `payload()` / `id()` methods (docs.rs tauri 2.12.4).
 - Upstream decodes the `Serialize`-only `DownloadStarted` with `serde_json::from_str`; a separate `Deserialize` type (`DownloadStartedPayload`) is used here.
+- Source: https://github.com/tauri-apps/tauri-docs/blob/e79774ee328580b1e273b61879334de6f15c101c/src/content/docs/develop/_sections/frontend-listen.mdx — tauri-apps/tauri-docs@e79774e (fetched 2026-12-10)
 
 ## Related
 

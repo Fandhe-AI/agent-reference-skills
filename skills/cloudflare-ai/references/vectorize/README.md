@@ -19,4 +19,4 @@
 | Legacy V1 transition | Moving from V1 to V2 indexes | [legacy-v1-transition.md](./legacy-v1-transition.md) |
 | Event subscriptions | index.created and index.deleted events | [event-subscriptions.md](./event-subscriptions.md) |
 | Changelog | Dated Vectorize changes | [changelog.md](./changelog.md) |
-| Wrangler commands | Vectorize CLI command overview | [wrangler-commands.md](./wrangler-commands.md) |
+| CLI commands | cf and wrangler Vectorize command overview | [cli-commands.md](./cli-commands.md) |

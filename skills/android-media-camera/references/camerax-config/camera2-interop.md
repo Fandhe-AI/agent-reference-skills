@@ -45,11 +45,17 @@ val hardwareLevel = Camera2CameraInfo.from(camera.cameraInfo)
 
 - This is Android CameraX (Kotlin, `androidx.camera`) — distinct from the same-named AVFoundation / Three.js / Blender API.
 - `Camera2CameraControl` options take priority over CameraX's own 3A control (e.g. `CameraControl.startFocusAndMetering`).
-- All interop APIs are gated behind the `@ExperimentalCamera2Interop` opt-in annotation.
+- The V1 APIs documented above (`Camera2Interop.Extender`, `Camera2CameraControl`, `Camera2CameraInfo`, `CaptureRequestOptions`) are gated behind the `@ExperimentalCamera2Interop` opt-in annotation and, since CameraX 1.7.0, are `@Deprecated`.
 - Only usable when CameraX is initialized with the Camera2 implementation (`Camera2Config`), not `CameraPipeConfig`.
 - Artifact: `androidx.camera:camera-camera2`.
-- CameraX 1.7.0-rc01: `UseCaseCamera2Interop`, `ImageCaptureCamera2Interop`, `SessionConfigCamera2Interop` and `CameraControlCamera2Interop` were converted from interfaces into abstract classes (pre-release API; the page above documents the `Camera2Interop` / `Camera2CameraControl` / `Camera2CameraInfo` APIs).
-- Source: https://developer.android.com/jetpack/androidx/releases/camera (retrieved 2026-11-14)
+
+### CameraX 1.7.0 (stable, 2026-11-18)
+
+- Camera2 Interop V2 is stable and needs no `@ExperimentalCamera2Interop` opt-in. Java factories on `Camera2Interop`: `forUseCase()`, `forImageCapture()`, `forSessionConfig()`, `forCameraControl()`, passed to `setInterop()` on `Preview.Builder` / `ImageCapture.Builder` / `ImageAnalysis.Builder` / `VideoCapture.Builder` / `SessionConfig.Builder`, or to `CameraControl.applyInteropAsync()`. Kotlin: `camera2Interop { ... }` extension blocks, `CameraControl.applyCamera2Interop { ... }` (suspend) and `applyCamera2InteropAsync { ... }`.
+- Scope classes `UseCaseCamera2Interop`, `ImageCaptureCamera2Interop`, `SessionConfigCamera2Interop` and `CameraControlCamera2Interop` expose `OutputConfiguration` / `SessionConfiguration` settings (stream use case, mirror mode, dynamic range profile, physical camera ID, surface group ID, timestamp base, session parameters, state callbacks).
+- Replacements for V1: `Camera2Interop.getCameraId(cameraInfo)` / `cameraInfo.cameraId` and `Camera2Interop.getCameraCharacteristics(cameraInfo)` / `cameraInfo.cameraCharacteristics` replace `Camera2CameraInfo.from(...)`; `Camera2Interop.getCameraSelectorFromCameraId(id)` / `String.toCameraSelector()` and `getCameraFilterFromCameraId(id)` are new.
+- The `*Camera2Interop` scope types are `abstract class`es in 1.7.0 (converted from interfaces in 1.7.0-rc01; checked in camera-camera2-1.7.0-sources.jar).
+- Source: https://developer.android.com/jetpack/androidx/releases/camera (CameraX 1.7.0 release notes, 2026-11-18; retrieved 2026-12-10)
 
 ## Related
 

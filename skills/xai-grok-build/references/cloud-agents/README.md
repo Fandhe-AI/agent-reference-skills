@@ -44,3 +44,7 @@
 | Cloud Agents API: metadata endpoints | Endpoints for API key info, available models, and GitHub repositories | [api-endpoints-metadata.md](./api-endpoints-metadata.md) |
 | Webhooks (Cloud Agents API v0) | Status-change webhooks for v0 agents and their signature verification | [api-webhooks.md](./api-webhooks.md) |
 | Cloud Agents API v0 (legacy) | The legacy v0 REST surface for launching and managing cloud agents during the migration window | [api-v0.md](./api-v0.md) |
+| Team and organization base configuration | A shared Base install script that a team or organization sets once for all its environments | [base-configuration.md](./base-configuration.md) |
+| Incremental builds | Builds that restore from an earlier successful Build and rerun only install, with the full build interval and the rules for when a full Build runs | [builds-incremental.md](./builds-incremental.md) |
+| HTTP secrets | Credentials kept off the Cloud Agent VM and injected by the egress proxy for one exact host | [http-secrets.md](./http-secrets.md) |
+| Windows Cloud Agents | Cloud Agents on Windows VMs, the platform and shell settings, scripts, builds, and feature support | [windows.md](./windows.md) |

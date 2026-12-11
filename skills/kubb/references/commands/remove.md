@@ -50,13 +50,20 @@ kubb remove plugin-zod --no-uninstall
 
 - Migration (5.11 → 5.20): `kubb remove <id>` and the Studio `--allow-remove` permission were added in 5.13.1 (@kubb/cli, #4431). The 5.13.x changelog (#4435) says `kubb remove` ignores plugins Studio switched off, while the 5.20.0 docs state that it deletes a plugin or parser from the config also when Studio switched it off; both statements are kept as published, and the 5.20.0 docs describe the current behavior
 - Studio: using it from Studio needs the `--allow-remove` permission (and `--allow-config-edit`); see [studio](./studio.md)
-- Source: https://kubb.dev/docs/5.x/reference/commands/remove (kubb@5.20.0, docs/5.x/reference/commands/remove.md, retrieved 2026-11-14)
+- Migration (5.20 → 5.40): `kubb remove` takes several ids, and without ids opens a searchable list to pick several installed extensions (5.33.1, @kubb/cli, #4909). Exit code 2 now covers an id that is not `owner/slug` or `slug`, a missing id with `--yes` or outside a terminal, and an unknown flag (5.33.0, #4905).
+- Source: https://kubb.dev/docs/5.x/reference/commands/remove (kubb@5.40.0, docs/5.x/reference/commands/remove.md, retrieved 2026-12-10)
 
 ### Arguments
 
 | Argument | Required | Description |
 | -------- | -------- | ----------- |
-| `<id>`   | `true`   | Registry id, as `<owner>/<slug>` or a bare `<slug>` for `kubb-labs/<slug>`. |
+| `[ids...]` | `false` | Registry ids, as `<owner>/<slug>` or a bare `<slug>` for `kubb-labs/<slug>`. Without ids, the CLI lists the installed extensions that the registry has (official first, then community; adapters and the extensions that ship with `kubb` are left out). Tab picks, Enter removes the picked ones in turn. Picking nothing ends with `Remove canceled`. The list needs a terminal. |
+
+With several ids, `kubb remove` removes them in turn, each before the plugins it needs. Each one gets its own preview, confirmation, and summary. Answering no keeps that plugin, and the ids it needs are skipped without an error. Ctrl+C or Esc stops the run.
+
+```shell
+kubb remove plugin-zod plugin-faker     # two plugins, one after the other
+```
 
 ### What it removes
 
@@ -78,7 +85,7 @@ It does not remove:
 
 ### Exit codes
 
-`kubb remove` exits with code 1 when the id is invalid or unknown, it cannot remove the extension, or the uninstall fails. It exits with code 0 when the extension is removed, was not in the project, or you cancel.
+`kubb remove` exits with code 1 when an id is not in the registry, no config is found, it cannot remove the extension, or the uninstall fails. It exits with code 2 when an id is not `owner/slug` or `slug` (nothing is removed), no id is passed with `--yes` or outside a terminal, or a flag is unknown. It exits with code 0 when the extensions are removed, are not in the project, or you cancel. With several ids, an id that fails sets the exit code, and the ids after it still run. A package that another config entry still imports stays installed, and only plugins that run count as dependents.
 
 ## Related
 

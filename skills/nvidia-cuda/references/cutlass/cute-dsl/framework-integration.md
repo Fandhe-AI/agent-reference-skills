@@ -29,6 +29,11 @@ t = cute.make_tensor(ptr, layout)
 | TVM FFI | Faster PyTorch interop; accepts `torch.Tensor` directly |
 | Bypass DLPack | Build tensors manually with `cute.ptr` + `cute.make_tensor` to avoid DLPack overhead entirely |
 
+## Notes
+
+- 4.9.0 docs: in the `mark_layout_dynamic` example, the tensor with shape `(1,4,1,32,1)` is now created with explicit singleton strides, `torch.empty_strided((1, 4, 1, 32, 1), (1, 1, 1, 4, 1))`, so that dimensions 0 and 2 can serve as leading dimensions (`mark_layout_dynamic(leading_dim=0)` gives `(?,?,?,?,?):(1,?,?,?,?)`, `leading_dim=2` gives `(?,?,?,?,?):(?,?,1,?,?)`). The earlier example's `print` calls referenced the wrong variables and were corrected.
+- Source: https://github.com/NVIDIA/cutlass/blob/v4.9.0/media/docs/pythonDSL/guides/framework_integration.rst (tag v4.9.0, retrieved 2026-12-10)
+
 ## Related
 
 - [DSL Dynamic Layout](./dsl-dynamic-layout.md)

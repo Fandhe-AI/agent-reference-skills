@@ -102,6 +102,12 @@ The area cutout of the view's border still captures clicks.
 
 You must set a background color with an alpha channel (e.g. `#80ffffff`) in order for the blur effect to be visible.
 
+#### `view.setLayout(layoutConfig)`
+
+* `layoutConfig` CalculatedLayoutConfig | FlexLayoutConfig - The layout configuration to use for child views.
+
+Configures the layout for this view and any child views.
+
 #### `view.setVisible(visible)`
 
 * `visible` boolean - If false, the view will be hidden from display.
@@ -116,7 +122,65 @@ Returns `boolean` - Whether the view should be drawn. Note that this is differen
 
 A `View[]` property representing the child views of this view.
 
+## Options / Props
+
+Structures used by `view.setLayout(layoutConfig)`.
+
+### CalculatedLayoutConfig Object
+
+* `calculateProposedLayout` Function\<ProposedLayout\> - A function that will be invoked whenever a new calculated view layout is needed.
+  * `maxSize` Size - The size within which the view and its children (if any) should be laid out
+
+When `View.setLayout` is passed a `calculateProposedLayout` callback, that callback is invoked any time the view manager needs to update the view's layout.
+The callback should synchronously return a `ProposedLayout` object with the size of the current view, and a list of entries for each child view, specifying that child view's proposed size and position.
+
+### FlexLayoutConfig Object
+
+FlexLayout is a native layout manager implemented in Chromium.
+
+For more documentation on Layout Managers, see the [Chromium docs](https://chromium.googlesource.com/chromium/src/+/master/docs/ui/views/overview.md#layout-layout-managers).
+
+* `orientation` string (optional) - How the layout is oriented. Defaults to `horizontal`. One of the following:
+  * `horizontal` - Lay out child views along a horizontal axis
+  * `vertical` - Lay out child views along a vertical axis
+* `mainAxisAlignment` string (optional) - The alignment of children in the main axis. Defaults to `start`. One of the following:
+  * `start`
+  * `center`
+  * `end`
+  * `stretch`
+  * `baseline`
+* `crossAxisAlignment` string (optional) - Cross-axis alignment type. Defaults to `stretch`. One of the following:
+  * `start`
+  * `center`
+  * `end`
+  * `stretch`
+  * `baseline`
+* `interiorMargin` Object (optional) - Spacing between child views and host view border. Defaults to `0` margin.
+  * `top` number
+  * `bottom` number
+  * `left` number
+  * `right` number
+* `minimumCrossAxisSize` number (optional) - The minimum cross axis size for the layout. Defaults to `0`.
+* `collapseMargins` boolean (optional) - Whether adjacent view margins should be collapsed. Defaults to `false`.
+* `includeHostInsetsInLayout` boolean (optional) - Whether to include host insets in the layout. Use when e.g. the host has an empty border and you want to treat that empty space as part of the interior margin of the host view. Most useful in conjunction with `collapseMargins` so child margins can overlap with the host's insets. Defaults to `false`.
+* `ignoreDefaultMainAxisMargins` boolean - Whether host `interiorMargin` overrides default child margins at the leading and trailing edge of the host view. Defaults to `false`.
+* `flexAllocationOrder` string (optional) - Order in which the host's child views receive their flex allocation. Setting to reverse is useful when, for example, you want views to drop out left-to-right when there's insufficient space to display them all instead of right-to-left. Defaults to `normal`. One of the following:
+  * `normal`
+  * `reverse`
+
+### ProposedLayout Object
+
+Describes the proposed layout of a `View` and any child Views.
+
+* `size` Size - The size of the View.
+* `layouts` Object[] - A list mapping child views to their respective bounds
+  * `view` View - The child view whose layout is being proposed.
+  * `bounds` Rectangle - The bounds of this child view, within the parent view.
+  * `visible` boolean - Whether this child view should be visible.
+
 ## Notes
+
+* Source: https://raw.githubusercontent.com/electron/electron/v45.7.0/docs/api/view.md and `docs/api/structures/{calculated-layout-config,flex-layout-config,proposed-layout}.md` (tag v45.7.0, retrieved 2026-12-10). `view.setLayout` is new since v45.3.2. Signature matches `electron.d.ts` of electron@45.7.0: `setLayout(layoutConfig: (CalculatedLayoutConfig) | (FlexLayoutConfig)): void`.
 
 * Distinct from UI-toolkit views: Electron's `View` is a native view laid out in the main process inside a `BaseWindow`. For SwiftUI / UIKit views see apple-swiftui / apple-uikit, for WinUI elements see windows-winui-ui.
 

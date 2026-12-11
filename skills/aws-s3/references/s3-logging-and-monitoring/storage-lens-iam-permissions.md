@@ -96,7 +96,6 @@ Adapted (not in the official docs): extra whitespace inside the `aws:SourceArn` 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage_lens_iam_permissions.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage_lens_iam_permissions.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Corrected from the official docs: extra whitespace inside the `aws:SourceArn` condition value of the borrowed KMS key policy was removed, since an ARN containing spaces never matches.
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage_lens_encrypt_permissions.html (retrieved 2026-12-02): the source page has no code, so a KMS key policy that grants S3 Storage Lens permissions for a metrics export is borrowed from the page "Using an AWS KMS key to encrypt your metrics exports" of this skill.
-- Caution: the key policy statement uses `"Resource": "*"`, which in a KMS key policy refers to the key the policy is attached to; access is limited to the `storage-lens.s3.amazonaws.com` service principal by the `aws:SourceArn` and `aws:SourceAccount` conditions, so keep both conditions and replace every placeholder with your own values.
 
 ## Related
 

@@ -1,31 +1,21 @@
 # Cloudflare Workers + Vite
 
-Build full-stack Hono applications on Cloudflare Workers using Vite for both server-side rendering (via Hono's JSX renderer) and client-side bundling.
+The `cloudflare-workers` template of create-hono uses Vite now, so this page moved into the Cloudflare Workers page. The earlier `cloudflare-workers+vite` template page (`vite-ssr-components`, `wrangler.jsonc`, `cf-typegen`) is gone from the official docs.
 
 ## Signature / Usage
 
+Snippet taken from https://hono.dev/docs/getting-started/cloudflare-workers:
+
 ```sh
 npm create hono@latest my-app
-# select the `cloudflare-workers+vite` template
-cd my-app
-npm i
-npm run deploy
 ```
 
-```tsx
-// src/index.tsx
-app.use(renderer)
-app.get('/', (c) => {
-  return c.render(<h1>Hello, Cloudflare Workers!</h1>)
-})
-```
+See [Cloudflare Workers](./cloudflare-workers.md) for the Vite-based starter, bindings in `cloudflare.config.ts`, and Wrangler usage.
 
 ## Notes
 
-- Project layout includes `src/index.tsx` (server entry), `src/renderer.tsx`, `vite.config.ts`, and `wrangler.jsonc`
-- `vite.config.ts` combines the `@cloudflare/vite-plugin` with `vite-ssr-components` for SSR support
-- `npm run deploy` builds with Vite then publishes with Wrangler
-- Bindings are configured in `wrangler.jsonc`; generate types with `cf-typegen` and access via `c.env`
+- The official page `/docs/getting-started/cloudflare-workers-vite` is now a redirect stub ("The `cloudflare-workers` template of "create-hono" uses Vite now, so this page moved.").
+- Source: https://hono.dev/docs/getting-started/cloudflare-workers-vite (honojs/website@b82c004, retrieved 2026-12-10)
 
 ## Related
 

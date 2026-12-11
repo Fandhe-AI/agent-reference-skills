@@ -132,7 +132,7 @@ jobs:
             deb: armhf
             rpm: armhfp
             appimage: armhf
-            base_image: https://dietpi.com/downloads/images/DietPi_RPi-ARMv7-Bookworm.img.xz
+            base_image: https://dietpi.com/downloads/images/DietPi_RPi2-ARMv7-Bookworm.img.xz
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -218,6 +218,7 @@ env:
 - The source suggests switching the repository-wide Workflow permissions to Read and write; this page scopes contents: write to the release job instead (least privilege).
 - The source uses `deb: armhfp` / `rpm: arm`; changed to `armhf` / `armhfp`, the architecture names tauri-bundler emits for ARMv7 (debian.rs / rpm.rs).
 - Updated from `actions/upload-artifact@v3` / `actions/checkout@v3` (deprecated) in the source; artifact names include the matrix value because v4 requires unique names.
+- Source: https://github.com/tauri-apps/tauri-docs/blob/e79774ee328580b1e273b61879334de6f15c101c/src/content/docs/distribute/Pipelines/github.mdx — tauri-apps/tauri-docs@e79774e (fetched 2026-12-10)
 
 ## Related
 

@@ -27,6 +27,7 @@ await index.fetch({ prefix: "test-" });
 ## Notes
 
 - Release facts for the SDK: `@upstash/vector` 1.2.4 only bundles source and docs in the npm package (no API change) - Source: https://github.com/upstash/vector-js/releases (release notes, checked 2026-11-14)
+- `@upstash/vector` 1.2.5 / 1.2.6: `queryMany` returns `[]` instead of `[[]]` for a single query with zero matches; disabled retries are honored after transport failures; special characters in namespace names are supported; `fetch` no longer mutates the caller's options when reading a namespace - Source: https://github.com/upstash/vector-js/releases (release notes, checked 2026-12-10)
 - Source: https://upstash.com/docs/vector/overall/changelog (fetched 2026-11-14; no version pin on the site)
 
 ## Related

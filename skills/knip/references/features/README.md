@@ -3,6 +3,7 @@
 | Name | Description | Path |
 |------|-------------|------|
 | Auto-fix | Automatically removes unused code | [auto-fix.md](./auto-fix.md) |
+| Bulk Suppressions | `--suppress-all` writes a suppressions file so only new issues are reported; prune, check in CI | [bulk-suppressions.md](./bulk-suppressions.md) |
 | Catalogs | Define dependency version ranges once and reference them across workspaces in a monorepo | [catalogs.md](./catalogs.md) |
 | Compilers | Projects may have non-JS/TS source files requiring compilation | [compilers.md](./compilers.md) |
 | Custom Elements | Automatically recognizes custom element class registrations under tag names | [custom-elements.md](./custom-elements.md) |

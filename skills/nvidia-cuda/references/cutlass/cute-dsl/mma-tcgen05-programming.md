@@ -39,6 +39,9 @@ tcgen05.Field.ACCUMULATE   # accumulation-mode field set before cute.gemm()
 - Main loop: wait for TMA loads, set `tcgen05.Field.ACCUMULATE`, issue `cute.gemm()` with SMEM descriptors for A/B and the TMEM accumulator, release SMEM buffers for the next load.
 - Block-scaled variant adds separate scale-factor tensors (SFA/SFB), an SMEM→TMEM copy (S2T) before each GEMM, and a modified main loop passing `[value, scale]` operand pairs.
 
+- 4.9.0 docs: the TMEM allocation snippets call `tmem.allocate(num_columns=512)`; earlier docs used `num_cols=512`.
+- Source: https://github.com/NVIDIA/cutlass/blob/v4.9.0/media/docs/pythonDSL/guides/mma/tcgen05_programming.rst (tag v4.9.0, retrieved 2026-12-10)
+
 ## Related
 
 - [MMA: WGMMA Programming (Hopper)](./mma-wgmma-programming.md)

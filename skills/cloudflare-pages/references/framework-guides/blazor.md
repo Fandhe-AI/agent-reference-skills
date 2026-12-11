@@ -51,8 +51,10 @@ dotnet new gitignore
 ## Notes
 
 - For new projects Cloudflare recommends Workers; see cloudflare-workers framework-guides.
-- Troubleshooting `Error: Asset "/opt/buildhome/repo/output/wwwroot/_framework/dotnet.wasm" is over the 25MiB limit`: either reduce asset size (https://docs.microsoft.com/en-us/aspnet/core/blazor/performance?view=aspnetcore-6.0#minimize-app-download-size), or remove the wasm files from the output with `rm output/wwwroot/_framework/*.wasm` and modify the app to load the Brotli compressed files (https://docs.microsoft.com/en-us/aspnet/core/blazor/host-and-deploy/webassembly?view=aspnetcore-6.0#compression).
+- Troubleshooting `Error: Asset "/opt/buildhome/repo/output/wwwroot/_framework/dotnet.wasm" is over the 25MiB limit`: either reduce asset size (https://learn.microsoft.com/en-us/aspnet/core/blazor/performance?view=aspnetcore-8.0#minimize-app-download-size), or remove the wasm files from the output with `rm output/wwwroot/_framework/*.wasm` and modify the app to load the Brotli compressed files (https://learn.microsoft.com/en-us/aspnet/core/blazor/host-and-deploy/webassembly?view=aspnetcore-8.0#compression).
+- A note on the page says new Blazor WebAssembly projects can also be deployed to Cloudflare Workers Static Assets (https://developers.cloudflare.com/workers/static-assets/) with Git-connected Workers Builds (https://developers.cloudflare.com/workers/ci-cd/builds/). The official `build.sh` now uses a `sh` fence and tells you to adjust the `-c` channel argument to your .NET SDK version.
 - Adapted from the official docs: the source downloads `dotnet-install.sh` from a mutable URL and runs it unverified (with the PowerShell-style `-InstallDir`). This page downloads a pinned SDK tarball and checks its SHA-512 (from the official .NET release metadata) before extraction. `DOTNET_SDK_VERSION` documents which release the URL and hash belong to; keep all three values from the same `releases.json` entry and update them together when changing SDK.
+- Source: https://developers.cloudflare.com/pages/framework-guides/deploy-a-blazor-site/ (fetched 2026-12-10, cloudflare-docs 9849621)
 
 ## Related
 

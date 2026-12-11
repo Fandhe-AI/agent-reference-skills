@@ -4,7 +4,7 @@ description: >
   Meta Muse Code (muse CLI、Muse Spark のターミナル / CI コーディングエージェント) の利用・拡張リファレンス。
   muse exec (headless / CI), permission profiles, approval modes, sandbox, settings.json, AGENTS.md,
   local memory, subagents, workflows, Agent Skills (muse), lifecycle hooks, MCP servers,
-  /goal /loop /rewind, 3D asset 生成, changelog 1.4.25。
+  /goal /loop /rewind, 3D asset 生成, changelog 1.4.28。
   Claude Code・Codex・OpenCode・Meta Model API 本体とは別。
 user-invocable: false
 ---
@@ -16,8 +16,8 @@ Meta Muse Code — Muse Spark モデルを使うターミナル / CI 向けコ�
 
 ## 対象バージョン
 
-- 出典: https://dev.meta.ai/docs/muse-code の Markdown twin（`.md`）。公式リポジトリは無く、タグも無いため取得日 2026-12-07 で pin する
-- changelog の最新版は 1.4.25。各ページの挙動は取得日時点の公式ドキュメントに従い、版ごとの追加・変更は `references/changelog/` で引く
+- 出典: https://dev.meta.ai/docs/muse-code の Markdown twin（`.md`）。公式リポジトリは無く、タグも無いため取得日 2026-12-07 で pin する（changelog のみ 1.4.28 追加のため 2026-12-10 取得）
+- changelog の最新版は 1.4.28（1.4.26 / 1.4.27 は公式 changelog に節なし）。各ページの挙動は取得日時点の公式ドキュメントに従い、版ごとの追加・変更は `references/changelog/` で引く
 - バージョン固有のフラグ・設定キーは changelog の該当ページと突き合わせて確認する
 
 ## 対象外
@@ -96,6 +96,7 @@ skills/meta-muse-code/
     changelog/
       README.md
       overview.md
+      v1-4-26-to-1-4-28.md
       v1-4-21-to-1-4-25.md
       v1-4-16-to-1-4-20.md
       v1-4-13-to-1-4-15.md

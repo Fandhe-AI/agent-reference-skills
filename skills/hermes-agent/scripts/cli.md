@@ -189,11 +189,33 @@ hermes gateway restart
 hermes webapp
 ```
 
+v1.0.0 では `hermes webapp` 自体が `webapp.enabled` を `true` にし（無効のとき）、Webapp のバンドルを必要ならビルドし、gateway が停止していれば起動して 60 秒・1 回限りのサインインリンクを開く。リモートのサインインは次のコマンドで設定する。
+
+```bash
+hermes webapp register --lan
+hermes webapp register --public-url https://hermes.example.com
+hermes webapp password --username admin
+```
+
+## Hermes Cloud エージェントへの移行
+
+```bash
+hermes cloud list
+hermes cloud transfer --new my-agent --yes
+hermes cloud undo --agent my-agent --archive <the undo point the transfer printed>
+```
+
+このインストールの Nous Portal サインイン（Cloud 権限が必要: `hermes auth add nous`）で、Hermes を Hermes Cloud エージェントへ `hermes import --keep-host --messaging-off --routines-paused` 相当で移す。クラウド側は変更前に自分でバックアップを取り、undo point を表示する。メッセージング bot は off、スケジュールジョブは pause の状態で届く。
+
+> **警告**: `transfer` は既存のクラウドエージェントを置き換える（`--agent <name or id>`）。`--yes` を付けると確認なしで実行される。
+
 ## 注記
+
+v1.0.0 の変更: `--max-turns` の既定は無制限（v0.23.1 の表は 500、`agent.max_turns` で変更）。`--safe-mode` はユーザー設定・ルール / メモリ注入・ユーザーおよびサードパーティのプラグイン・シェルフック・MCP サーバーを無効にするが、同梱のプロバイダープロファイルは動き続ける。`--ignore-user-config` は設定を変えないコマンドだけを実行する。`hermes dashboard` と `hermes serve`（チャットのホスト用途）は非推奨で、gateway の Webapp と Hermes Desktop が後継。`hermes import` は `--keep-host`（ホストの Nous サインインとプラットフォーム設定を保ったまま置き換え。事前に undo point を `backups/pre-transfer-<time>.zip` へ作成）・`--messaging-off`・`--routines-paused` を受け付ける。`hermes debug share` の既定はログ本文を含まない許可リスト済みのサマリーを公開ペーストへ送る（`--nous` で全ログを非公開ストレージへ、`--yes` で確認を省略）。
 
 `hermes --native` と `hermes sync` は v0.22.2 の `reference/cli-commands.md` で確認できなかったため収録していない（v0.23.1 の同ページ差分にも現れない）。
 
 v0.22 -> v0.23 の変更: `hermes import-agent` / `hermes claw` はコアからプラグインへ移動、`hermes -s ...` の例は公式の `hermes chat -s ...` に合わせた、`hermes -w` / `hermes chat --verbose` はクラシック CLI が拒否するため前者を `hermes --tui -w` に置き換え後者を削除した（worktree の `hermes --tui -w` 形式は v0.23.1 の CLI ガイドの記述に基づく）。
 
-- Source: https://hermes-agent.nousresearch.com/docs/reference/cli-commands (pinned to v0.23.1)
-- Source: https://hermes-agent.nousresearch.com/docs/user-guide/cli (pinned to v0.23.1)
+- Source: https://hermes-agent.nousresearch.com/docs/reference/cli-commands (pinned to v1.0.0, retrieved 2026-12-09)
+- Source: https://hermes-agent.nousresearch.com/docs/user-guide/cli (pinned to v1.0.0, retrieved 2026-12-09)

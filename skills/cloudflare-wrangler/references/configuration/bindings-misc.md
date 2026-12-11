@@ -91,7 +91,9 @@ certificate_id = "<CERTIFICATE_ID1>"
 | `browser` | `binding` | `string` required | Binding name for the Browser Run (headless Chromium) binding; a valid JavaScript variable name. |
 | `send_email` | `name` | `string` required | The binding name. |
 | `send_email` | `destination_address` | `string` optional | The chosen email address you send emails to. |
-| `send_email` | `allowed_destination_addresses` | `string[]` optional | Allowlist of email addresses you send emails to. |
+| `send_email` | `allowed_destination_addresses` | `string[]` optional | Allowlist of destination email addresses you send emails to. |
+| `send_email` | `allowed_sender_addresses` | `string[]` optional | Allowlist of sender email addresses your Worker can send emails from. |
+| `send_email` | `remote` | `boolean` optional | During local development, email bindings are simulated locally by default and do not send real emails. Set `remote` to `true` to send real emails through Email Service during `wrangler dev`. |
 | `flagship` | `binding` | `string` required | Binding name for the Flagship app; a valid JavaScript variable name. |
 | `flagship` | `app_id` | `string` optional | The ID of the Flagship app. |
 | `flagship` | `remote` | `boolean` optional | Local development uses a local flag store by default; `true` evaluates against the remote app. |
@@ -116,6 +118,7 @@ certificate_id = "<CERTIFICATE_ID1>"
 - Do not use `vars` to store sensitive information; use secrets (see [secrets.md](./secrets.md)).
 - Runtime APIs of each binding are covered by the respective product docs / cloudflare-workers; this page documents only config keys.
 - Flagship, AI Search, Agent Memory resources can be auto-provisioned; see [automatic-provisioning.md](./automatic-provisioning.md).
+- Source: https://developers.cloudflare.com/workers/wrangler/configuration/ (cloudflare-docs production `e254aca`, fetched 2026-12-10)
 
 ## Related
 

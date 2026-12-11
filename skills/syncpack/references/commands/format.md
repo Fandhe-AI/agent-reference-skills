@@ -2,7 +2,7 @@
 
 Source: https://syncpack.dev/command/format/
 
-Sort `package.json` fields into a consistent order and alphabetize nested fields across all packages in a monorepo. Does not alter version numbers.
+Sort `package.json` fields into a consistent order and alphabetize nested fields across all packages in a monorepo. Also gives packages the values set by `valueGroups` (since 15.5.0). Does not alter version numbers.
 
 ## Usage
 
@@ -21,6 +21,7 @@ syncpack format [options]
 | `--no-ansi` | boolean | Disable ANSI color codes and hyperlinks |
 | `--reporter <format>` | choice | Output format: `pretty` (default) or `json` (NDJSON) |
 | `--source <pattern>` | glob | Target specific `package.json` files |
+| `--source-mode <mode>` | enum | How custom `source` patterns interact with workspace discovery: `replace` (default) or `extend` |
 | `--help` / `-h` | boolean | Display command documentation |
 
 ## Examples
@@ -46,6 +47,9 @@ syncpack format --reporter json
 
 - `--check` is for CI validation; `--dry-run` is for local preview
 - JSON reporter outputs one line per issue (e.g. status `PropertyIsNotSortedAz`)
+- Statuses reported by `--check` are the 8 "Format" codes in [status](../reference/status.md), including `PropertyDiffersFromValueGroup`, `PropertyIsBannedByValueGroup` and `PropertyIsNotInValueGroup` from [valueGroups](../config/value-groups.md)
+- `PropertyIsNotInValueGroup` severity decides whether `format --check` fails; `format` removes the property regardless
+- Source: https://syncpack.dev/command/format/ (tag `15.5.0`, retrieved 2026-12-10)
 - Quote special characters in glob patterns to prevent shell interpretation
 - Source discovery order: `--source` flag → config file → workspace definitions → defaults
 
@@ -53,3 +57,4 @@ syncpack format --reporter json
 
 - [lint](./lint.md)
 - [fix](./fix.md)
+- [valueGroups](../config/value-groups.md)

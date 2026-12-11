@@ -47,6 +47,8 @@ Attributes of `AgeRatingDeclaration` (`GET /v1/appInfos/{id}/ageRatingDeclaratio
 | `socialMedia` | boolean | Whether the app includes social media features (added in 4.4.1) |
 | `socialMediaAgeRestricted` | boolean | Whether the app's social media features are age restricted (added in 4.4.1) |
 | `ageAssurance` | boolean | Whether the app uses age assurance to verify a person's age |
+| `sharedLocation` | boolean | Whether the app enables people to share their real-world location with other people or groups (added in 4.6.1) |
+| `datingAndRelationships` | boolean | Whether the app enables dating or relationship connections between people (added in 4.6.1) |
 | `developerAgeRatingInfoUrl` | uri | The URL where people can find more information about how you determine the app's age rating |
 
 ## Notes
@@ -54,6 +56,7 @@ Attributes of `AgeRatingDeclaration` (`GET /v1/appInfos/{id}/ageRatingDeclaratio
 - Each app may have multiple `AppInfo` records (one per live/editable state)
 - Modifying primary/secondary categories goes through the `relationships` in the PATCH body
 - Age rating declaration is a sub-resource accessed via its own endpoint
+- `sharedLocation` and `datingAndRelationships` (4.6.1) are set with `PATCH /v1/ageRatingDeclarations/{id}` and currently affect only the age rating in Brazil. Source: https://developer.apple.com/documentation/appstoreconnectapi/app-store-connect-api-4-6-1-release-notes (fetched 2026-12-10)
 
 ## Related
 

@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/managed-agents/migration / last verified: 2026-10-17 -->
+<!-- source: https://platform.claude.com/docs/en/managed-agents/migration / last verified: 2026-12-10 -->
 
 # Migration
 
@@ -104,9 +104,24 @@ client.beta.agents.update(agent.id, version=agent.version, model="claude-opus-5"
 
 Most model-level behavior changes documented in the Messages API migration guide do not require action: `max_tokens` defaults and `thinking` configuration are handled by the runtime and not exposed on the agent definition; assistant message prefilling doesn't exist in the event-based session model; tool argument JSON is parsed before you receive `agent.custom_tool_use` events (structured data, not raw strings).
 
+### When a model is retired
+
+Claude Managed Agents doesn't move your agents to a newer model. Make these changes before the retirement date on the Model deprecations page.
+
+| What uses the model | After the model is retired | What to do |
+|---------------------|----------------------------|------------|
+| An agent, as its model or its advisor model | Creating a session with that agent version returns a 400 error. | Update the agent, and resend the model settings you want to keep. If you pin a version when you create sessions, pin the new one. |
+| An agent that another agent lists | Creating a session with the agent that lists it returns a 400 error. | Update the listed agent, then update the agent that lists it so its list references the new version. |
+| An existing session, as its agent's model | Each new turn fails with a `session.error` event of type `model_request_failed_error`. | Create a new session with the updated agent; an existing session can't change its model. |
+| A scheduled deployment | The next scheduled run fails, and the deployment stops starting sessions. | Move the deployment to the new agent version. |
+
+A request that sets a retired model on an agent or in a session override also returns a 400 error. An override with a supported model replaces the agent's retired model for that session.
+
 ## Notes
 
 - For direct Messages API calls, see anthropic-api-core. For the self-hosted Claude Agent SDK, see anthropic-agent-sdk.
+
+- Source: https://platform.claude.com/docs/en/managed-agents/migration.md (When a model is retired; fetched 2026-12-10).
 
 ## Related
 

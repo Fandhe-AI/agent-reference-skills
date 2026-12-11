@@ -4,19 +4,17 @@ source: https://developers.cloudflare.com/d1/best-practices/retry-queries/
 
 # Retry queries
 
-Retry queries from your application on transient `D1_ERROR`s; use the Recommended action column of the error list to decide whether a query should be retried. Only retry writes that are idempotent.
+Retry a transient D1 error only if you can safely repeat the operation. For writes, use idempotency keys to avoid applying the same change twice. D1 automatically retries read-only queries up to two more times when it encounters a retryable error.
 
 ## Signature / Usage
 
-Adapted (not in the official docs): `queryD1Example` is declared `async` because it uses `await`; see Notes.
+Retry a read-only query with exponential backoff and jitter (`tryWhile()` from `@cloudflare/actors`):
 
 ```ts
 import { tryWhile } from "@cloudflare/actors";
 
-async function queryD1Example(d1: D1Database, sql: string) {
-  return await tryWhile(async () => {
-    return await d1.prepare(sql).run();
-  }, shouldRetry);
+function queryD1ReadExample(db: D1Database) {
+  return tryWhile(() => db.prepare("SELECT 1 AS result").first(), shouldRetry);
 }
 
 function shouldRetry(err: unknown, nextAttempt: number) {
@@ -34,10 +32,123 @@ function shouldRetry(err: unknown, nextAttempt: number) {
 
 ## Notes
 
-- D1 automatically retries read-only queries up to two more times on a retryable error.
-- Adapted from the official docs: the official page recommends retrying write queries without qualification. Retrying is only safe if the query is idempotent (read-only queries, `CREATE TABLE IF NOT EXISTS`), as stated on the Debug D1 page: write queries are not retried automatically, and `Network connection lost` can occur after the write was already applied, so re-running `INSERT` or `SET count = count + 1` can apply it twice. For non-idempotent writes use an idempotency key / existence check or confirm the outcome before retrying. Pass only idempotent SQL to the example above.
-- Apply an exponential backoff with jitter strategy; use `@cloudflare/actors` or copy its retry logic.
-- Corrected from the official docs: the official example declares `queryD1Example` as a non-`async` function but uses `await` inside it; `async` was added.
+- Source: https://developers.cloudflare.com/d1/best-practices/retry-queries/ (cloudflare-docs production `9849621`, retrieved 2026-12-10). The page now leads with a "Timeouts, aborts, and idempotent writes" section; the earlier `queryD1Example` with a generic `sql` string and `async` correction is replaced by the official `queryD1ReadExample`.
+- The D1 REST API does not support `Idempotency-Key` on the `/query` or `/raw` endpoints.
+- A write may commit after a timeout: D1 may commit a write even if your application times out waiting for it or you abort a D1 REST API request. A dropped connection or a `5xx` response can also leave you unsure whether D1 committed the write. Retrying an `INSERT` without a unique key or an `UPDATE` that increments a counter might apply the change twice.
+- Generate an `idempotency_key` once per logical write. On each retry, send the same key and write parameters. Keep the key in the database for as long as you accept retries. If you accept keys from users, scope each key to the authenticated user or account and reject reuse with different parameters.
+- Use exponential backoff with jitter; before applying the retry pattern to a write, make the write safe to retry.
+
+### Deduplicate inserts with an `idempotency_key`
+
+Add a `UNIQUE` `idempotency_key` column to your table and pass a stable key (for example, a UUID generated once per logical request):
+
+```sql
+CREATE TABLE orders (
+  id INTEGER PRIMARY KEY,
+  idempotency_key TEXT NOT NULL UNIQUE,
+  customer_id TEXT NOT NULL,
+  amount_cents INTEGER NOT NULL,
+  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+```
+
+Run `INSERT INTO ... ON CONFLICT(idempotency_key) DO NOTHING` followed by a `SELECT` for that key inside a single [`batch()`](./d1-database.md) call. If an earlier attempt committed before a timeout, the retry skips the duplicate insert and returns the committed row:
+
+```ts
+interface Order {
+  id: number;
+  idempotency_key: string;
+  customer_id: string;
+  amount_cents: number;
+  created_at: string;
+}
+
+export async function createOrder(
+  db: D1Database,
+  idempotencyKey: string,
+  customerId: string,
+  amountCents: number,
+): Promise<{ order: Order; created: boolean }> {
+  const [insertResult, selectResult] = await db.batch<Order>([
+    db
+      .prepare(
+        `INSERT INTO orders (idempotency_key, customer_id, amount_cents)
+         VALUES (?, ?, ?)
+         ON CONFLICT(idempotency_key) DO NOTHING`,
+      )
+      .bind(idempotencyKey, customerId, amountCents),
+    db
+      .prepare(
+        `SELECT id, idempotency_key, customer_id, amount_cents, created_at
+         FROM orders
+         WHERE idempotency_key = ?`,
+      )
+      .bind(idempotencyKey),
+  ]);
+
+  const order = selectResult.results[0];
+  if (!order) {
+    throw new Error("Order not found after idempotent insert");
+  }
+
+  return {
+    order,
+    created: (insertResult.meta.changes ?? 0) === 1,
+  };
+}
+```
+
+### Apply a balance credit once
+
+An `UPDATE` that adds to a balance can apply the same credit twice. Instead, insert a row for the credit in a table with a unique idempotency key. An `AFTER INSERT` trigger adds the credit to the balance only when D1 inserts a new row.
+
+Use a [foreign key](./foreign-keys.md) to require an existing account. Without it, the update could match no account and the insert could still save the key, preventing a later retry from applying the credit.
+
+```sql
+CREATE TABLE accounts (
+  id TEXT PRIMARY KEY NOT NULL,
+  balance_cents INTEGER NOT NULL DEFAULT 0
+);
+
+CREATE TABLE balance_credits (
+  idempotency_key TEXT PRIMARY KEY NOT NULL,
+  account_id TEXT NOT NULL REFERENCES accounts(id),
+  amount_cents INTEGER NOT NULL
+);
+
+CREATE TRIGGER apply_balance_credit
+AFTER INSERT ON balance_credits
+BEGIN
+  UPDATE accounts
+  SET balance_cents = balance_cents + NEW.amount_cents
+  WHERE id = NEW.account_id;
+END;
+```
+
+Use `ON CONFLICT(idempotency_key) DO NOTHING` to skip a duplicate credit without running the trigger. `RETURNING` yields the key only when D1 inserts the row. If D1 rejects the write, such as when the account does not exist, the query throws and D1 does not save the key.
+
+The function returns `applied: false` if a previous attempt already applied the credit.
+
+```ts
+export async function applyBalanceCredit(
+  db: D1Database,
+  idempotencyKey: string,
+  accountId: string,
+  amountCents: number,
+): Promise<{ applied: boolean }> {
+  const insertedKey = await db
+    .prepare(
+      `INSERT INTO balance_credits (idempotency_key, account_id, amount_cents)
+       VALUES (?, ?, ?)
+       ON CONFLICT(idempotency_key) DO NOTHING
+       RETURNING idempotency_key`,
+    )
+    .bind(idempotencyKey, accountId, amountCents)
+    .first<string>("idempotency_key");
+
+  return { applied: insertedKey !== null };
+}
+```
 
 ## Related
 

@@ -44,8 +44,14 @@ type Report = {
 
 type Parser = (message: string, options: ParserOptions) => Omit<Commit, "raw">;
 
+type RuleOutcome = [boolean, string?];
+type RuleImplementation = (parsed: any, when?: RuleCondition, value?: any) => RuleOutcome | Promise<RuleOutcome>;
+
 type Options = {
   parserOpts?: any;
+  plugins?: {[pluginName: string]: {rules: {[ruleName: string]: RuleImplementation}}};
+  ignores?: ((commit: string) => boolean)[];
+  defaultIgnores?: boolean;
   /** A custom parser function, used instead of the default conventional-commits-parser */
   parser?: Parser;
 };
@@ -108,6 +114,8 @@ const report = await lint(
 
 ### Using with config loading
 
+`lint` knows only the built-in rules. Pass the loaded `plugins` too, or `lint` throws `Found rules without implementation` for rules that come from plugins. Pass `ignores` and `defaultIgnores` so ignored commits (merges, reverts, your own matchers) are skipped, like the CLI does.
+
 ```javascript
 import load from "@commitlint/load";
 import lint from "@commitlint/lint";
@@ -116,12 +124,13 @@ const CONFIG = {
   extends: ["@commitlint/config-conventional"],
 };
 
-const opts = await load(CONFIG);
-const report = await lint(
-  "foo: bar",
-  opts.rules,
-  opts.parserPreset ? { parserOpts: opts.parserPreset.parserOpts } : {},
-);
+const config = await load(CONFIG);
+const report = await lint("foo: bar", config.rules, {
+  parserOpts: config.parserPreset?.parserOpts,
+  plugins: config.plugins,
+  ignores: config.ignores,
+  defaultIgnores: config.defaultIgnores,
+});
 ```
 
 ### Linting Git history
@@ -135,7 +144,7 @@ const RULES = {
 };
 
 const commits = await read({ to: "HEAD", from: "HEAD~2" });
-console.info(commits.map((commit) => lint(commit, RULES)));
+console.info(await Promise.all(commits.map((commit) => lint(commit, RULES))));
 ```
 
 ### Checking the latest commit
@@ -145,19 +154,22 @@ import load from "@commitlint/load";
 import read from "@commitlint/read";
 import lint from "@commitlint/lint";
 
-const { rules, parserPreset } = await load();
+const config = await load();
 const [commit] = await read({ from: "HEAD~1" });
 
-const report = await lint(
-  commit,
-  rules,
-  parserPreset ? { parserOpts: parserPreset.parserOpts } : {},
-);
+const report = await lint(commit, config.rules, {
+  parserOpts: config.parserPreset?.parserOpts,
+  plugins: config.plugins,
+  ignores: config.ignores,
+  defaultIgnores: config.defaultIgnores,
+});
 
 console.log(JSON.stringify(report.valid));
 ```
 
 ## Notes
 
-- The `parser` option was added in v21.1.0 (`feat(lint): allow for custom commit parser function`, #4829). It is not in docs/api/lint.md at v21.2.3; sources are `@commitlint/types/src/lint.ts` and `parse.ts` at the same tag
+- The `parser` option was added in v21.1.0 (`feat(lint): allow for custom commit parser function`, #4829). It is not in docs/api/lint.md at v21.3.0 either; sources are `@commitlint/types/src/lint.ts` and `parse.ts` at the same tag
 - `Commit` / `ParserOptions` are types from `conventional-commits-parser`
+- Source: https://commitlint.js.org/api/lint (docs of v21.3.0, retrieved 2026-12-10)
+- Source inconsistency: the docs `Options` block types `plugins` with an inline `RuleImplementation`; `@commitlint/types/src/lint.ts` at v21.3.0 declares `LintOptions.plugins?: PluginRecords` (`Record<string, { rules: Record<string, Rule | AsyncRule | SyncRule> }>`) and also `helpUrl?: string`. `RuleImplementation` is a docs-only alias (the package types are `Rule` / `SyncRule` / `AsyncRule`); `RuleOutcome` and `RuleCondition` are defined in this page's type block.

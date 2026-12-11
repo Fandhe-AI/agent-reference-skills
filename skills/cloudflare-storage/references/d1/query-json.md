@@ -23,15 +23,16 @@ WHERE user_id = 'aba0e360-1e04-41b3-91a0-1f2263e1e0fb'
 
 Expand an array for `IN` queries from a Worker:
 
-Adapted (not in the official docs): placeholders are `?1` / `?2` so each bound value has its own parameter; see Notes.
-
 ```ts
-const stmt = context.env.DB
-    .prepare("UPDATE users SET last_audited = ?1 WHERE id IN (SELECT value FROM json_each(?2))")
-const resp = await stmt.bind(
+const stmt = context.env.DB.prepare(
+    "UPDATE users SET last_audited = ?1 WHERE id IN (SELECT value FROM json_each(?2))",
+);
+const resp = await stmt
+  .bind(
     "2023-05-16T11:24:08+00:00",
-    JSON.stringify([183183, 13913, 94944])
-    ).run()
+    JSON.stringify([183183, 13913, 94944]),
+  )
+  .run();
 ```
 
 Generated column from JSON:
@@ -78,7 +79,7 @@ CREATE TABLE some_table (
 - Parsing JSON in D1 reduces round-trips (no read, parse, write back).
 - Generated columns over JSON can be indexed; index frequently filtered JSON paths for performance.
 - `json_replace` overwrites an existing key; `json_set` sets regardless of existence; `[#]` in a path appends to an array.
-- Corrected from the official docs: the official Worker example uses `SET last_audited = ?` together with `json_each(?1)`, so both placeholders refer to parameter 1 while two values are bound; it is written as `?1` / `?2`. The official generated-column `CREATE TABLE` omits the comma after `raw_data TEXT`, which is a syntax error; a comma is added. The official table says `json_quote('[1, 2, 3]')` returns `[1,2,3]`; SQLite's `json_quote` on a text value returns a quoted JSON string, and `json()` is what minifies a JSON array.
+- Source: https://developers.cloudflare.com/d1/sql-api/query-json/ (cloudflare-docs production `9849621`, retrieved 2026-12-10). The official Worker example now uses `?1` / `?2` itself (it previously used `?` with `json_each(?1)`), so no Adapted marker is needed for it. The official generated-column `CREATE TABLE` omits the comma after `raw_data TEXT`, which is a syntax error; a comma is added. The official table says `json_quote('[1, 2, 3]')` returns `[1,2,3]`; SQLite's `json_quote` on a text value returns a quoted JSON string, and `json()` is what minifies a JSON array.
 - Corrected from the official docs: the official `json_remove('[60,70,80,90]', '$[0]')` example prints the result as `70,80,90]` (missing the opening bracket); removing index 0 yields `[70,80,90]`.
 - The source's example `sensor_reading -\-> '$.measurement.o3'` is rendering-escaped `->>`; the `aqi[3]` example comment ("maximum PM2.5") does not match a 3-element array in the sample data.
 

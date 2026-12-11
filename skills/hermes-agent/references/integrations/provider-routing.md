@@ -1,6 +1,6 @@
 # Provider Routing
 
-When using OpenRouter as the LLM provider, Hermes Agent supports provider routing: fine-grained control over which underlying AI providers (e.g. Anthropic, Google, AWS Bedrock, Together AI) handle requests and how they are prioritized.
+When using OpenRouter as the LLM provider, Hermes Agent supports provider routing: fine-grained control over which underlying AI providers (e.g. Anthropic, Google, AWS Bedrock, Together AI) handle requests and how they are prioritized. For a comparison of the two gateways, see Nous Portal vs OpenRouter (https://portal.nousresearch.com/compare/openrouter).
 
 ## Signature / Usage
 
@@ -51,7 +51,7 @@ provider_routing:
 - With no `provider_routing` section the aggregator uses its own default routing.
 - Provider routing controls sub-providers behind OpenRouter; for failover to a different provider see Fallback Providers.
 - Gateway mode: the config file is the same. Messaging-platform turns use the copy loaded when the gateway starts; a local `hermes chat` / TUI session reads it from its own profile when the gateway creates the session, so an edit applies to the next new session without a gateway restart, and open sessions keep the values they were created with.
-- Source: https://hermes-agent.nousresearch.com/docs/user-guide/features/provider-routing (pinned to v0.23.1)
+- Source: https://hermes-agent.nousresearch.com/docs/user-guide/features/provider-routing (pinned to v1.0.0, retrieved 2026-12-09)
 
 ## Related
 

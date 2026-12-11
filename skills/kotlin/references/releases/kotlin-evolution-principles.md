@@ -75,6 +75,8 @@ klib binaries are Stable since Kotlin 1.9.20 and backwards compatible from 1.9.2
 
 ## Notes
 
+- Support window and deprecation warning: older language versions work with the latest compiler, but the oldest supported language version is deprecated (for example, Kotlin 2.5.0 supports language versions 2.2 through 2.5, and 2.2 produces a deprecation warning). With `-Werror` this warning fails the build; disable only it with `-Xwarning-level=DEPRECATED_LANGUAGE_VERSION:disabled`.
+- Source: https://kotlinlang.org/docs/kotlin-evolution-principles.html (`JetBrains/kotlin-web-site` commit `d37bdfc24c84752337ad01c57d18f3df7ee0e2e0`, retrieved 2026-12-10).
 - The compiler option references (`compiler-reference`, Gradle compiler options, Maven compiler options) are in the compiler and build-tools categories.
 
 ## Related

@@ -78,6 +78,8 @@ Split menu item with a default action and variations:
 ## Notes
 
 - Package: `Microsoft.UI.Xaml.Controls` (WinUI 3). Distinct from `System.Windows.Controls.MenuItem` (WPF) and the JS `@ark-ui/react` / `@chakra-ui/react` Menu APIs.
+- Windows App SDK 2.7.0 fixed `MenuFlyout` items incorrectly showing tooltips when `XamlChangeId.OptimizeApplyStyles` is enabled (GitHub issue microsoft-ui-xaml#11257, RuntimeCompatibilityChange `Xaml_OptimizeApplyStylesApplyTemplate`). Source: https://learn.microsoft.com/en-us/windows/apps/windows-app-sdk/release-notes/windows-app-sdk-2-0 (fetched 2026-12-10).
+- The 2.7.1-experimental release notes state that `MenuFlyout` no longer raises the UI Automation `MenuOpened` event when an `Opening` handler cancels the open by calling `Hide` (RuntimeCompatibilityChange `MenuFlyout_NoMenuOpenedOnCanceledOpening`). Source: https://learn.microsoft.com/en-us/windows/apps/windows-app-sdk/release-notes/windows-app-sdk-2-0 (fetched 2026-12-10).
 - Show a `MenuFlyout` as a context menu via the `ContextFlyout` attached property, or as a general flyout via `FlyoutBase.AttachedFlyout` + `FlyoutBase.ShowAttachedFlyout(element)`.
 - `MenuFlyoutItem` is the parent class of `ToggleMenuFlyoutItem`; `RadioMenuFlyoutItem` also derives from it.
 - `SplitMenuFlyoutItem` (Windows App SDK 1.8.6+) is a split-button experience in a menu: the primary part performs a default action (`Click` / `Command`, like `MenuFlyoutItem`), the secondary part opens a submenu (like `MenuFlyoutSubItem`). Use it when a command has a common default action and a few variations (e.g. save in different formats). Because it derives from `MenuFlyoutItem`, one `Click` handler can serve both.

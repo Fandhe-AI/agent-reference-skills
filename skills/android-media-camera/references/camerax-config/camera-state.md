@@ -37,6 +37,7 @@ cameraInfo.cameraState.observe(lifecycleOwner) { cameraState ->
 - This is Android CameraX (Kotlin, `androidx.camera`) — distinct from the same-named AVFoundation / Three.js / Blender API.
 - CameraX includes an internal `Quirks` compatibility layer that normalizes device-specific behavior differences (resolution/aspect-ratio compromises, retry timing, etc.) so `CameraState` transitions stay consistent across OEMs; app code does not need to special-case devices directly.
 - CameraX supports Android 5.0 (API 21) and higher. If inconsistent behavior is observed on a specific device, file an issue against the CameraX component with device details.
+- Source inconsistency: this page states API 21, while the CameraX architecture page (retrieved 2026-12-10) states Android 7.0 (API level 24) and higher; the `camera-core` 1.7.0 AAR manifest declares `minSdkVersion="24"` (measured). Check the minSdk of the version you pin.
 - Artifact: `androidx.camera:camera-core`.
 
 ## Related

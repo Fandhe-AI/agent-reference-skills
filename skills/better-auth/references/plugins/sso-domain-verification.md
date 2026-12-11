@@ -103,7 +103,7 @@ Both endpoints require access to the provider: the signed-in user must own it, o
 
 ## Notes
 
-- Source: https://www.better-auth.com/docs/plugins/sso/domain-verification (better-auth v1.7.23 docs)
+- Source: https://www.better-auth.com/docs/plugins/sso/domain-verification (better-auth v1.7.30 docs)
 - DNS record format: host `_{tokenPrefix}-{providerId}` on each provider domain (default prefix `better-auth-token`), value is the token or `{label}={token}`; tokens last one week. The old `_better-auth-token-{providerId}` host form is the default-prefix case.
 - Domain verification is required for automatic organization assignment from another sign-in method. If a provider is updated or deleted during DNS verification, the request returns `409` `SSO_PROVIDER_CHANGED`.
 

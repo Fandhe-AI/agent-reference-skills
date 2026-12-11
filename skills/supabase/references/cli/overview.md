@@ -198,7 +198,10 @@ DNS 解決に問題がある場合（VPN 環境など）に `https` を指定す
 
 | コマンド | 説明 |
 |---------|------|
-| `supabase config push` | ローカル config.toml をリモートプロジェクトに反映 |
+| `supabase config push` | ローカル config をリモートプロジェクトに反映 |
+| `supabase config validate` | config ファイルを検査（行番号付きで全件報告、ローカルのみ） |
+| `supabase config convert` | `config.toml` と `config.jsonc` を相互変換 |
+| `supabase config diff` / `config pull` | リモートとの差分表示 / リモート設定の取り込み |
 
 ### その他
 
@@ -214,24 +217,26 @@ DNS 解決に問題がある場合（VPN 環境など）に `https` を指定す
 | `supabase domains` | カスタムドメイン管理（activate / create / get / reverify / delete） |
 | `supabase postgres-config` | Postgres 設定の上書き管理（get / update / delete） |
 | `supabase snippets` | SQL スニペット |
+| `supabase skill display [topic]` | CLI 版に対応する agent 向けガイドを Markdown で出力（topic: overview / db-query / functions / local-dev / migrations / storage / test-db） |
 
 ### 実験的: supabase stack
 
-v3 公式 CLI リファレンスには未掲載（ガイドは experimental として現存）。`[experimental] stack = true`（`config.toml`）または `SUPABASE_EXPERIMENTAL_STACK=1` で `supabase stack` コマンド群（list / destroy / prepare / start / status / logs / restart / stop）が有効になり、`supabase start` / `status` / `stop` がそのエイリアスになる。不安定で CLI の互換性保証の対象外。詳細は [ローカル開発コマンド](./local-dev.md) を参照。
+v3 公式 CLI リファレンスには未掲載（ガイドは experimental として現存）。CLI 3.6.0 では `experimental.stack.enabled = true`（`config.jsonc`）または `SUPABASE_EXPERIMENTAL_STACK_ENABLED=1` が無いと `supabase stack` は未知のサブコマンドになる（実測。旧記述は以下のとおり v3.2〜3.4 の形で未再確認）。`[experimental] stack = true`（`config.toml`）または `SUPABASE_EXPERIMENTAL_STACK=1` で `supabase stack` コマンド群（list / destroy / prepare / start / status / logs / restart / stop）が有効になり、`supabase start` / `status` / `stop` がそのエイリアスになる。不安定で CLI の互換性保証の対象外。詳細は [ローカル開発コマンド](./local-dev.md) を参照。
 
 ## Notes
 
-- 本ページの対象バージョンは CLI v3.1.0（npm latest。v3.0.0 = 2026-11-02、取得日 2026-11-14）。コマンド一覧の本体は v2.121.0 時点で確認したもので、v3 では追加分のみ反映している
+- 本ページの対象バージョンは CLI v3.6.0（npm latest、2026-12-10 公開。v3.0.0 = 2026-11-02、v3.1.0 = 2026-11-09、v3.5.0 = 2026-12-01。取得日 2026-12-10）。コマンド一覧に 3.2.0〜3.6.0 で追加された `config validate` / `config convert` / `skill display` を反映。その他の差分は各コマンドのページの Notes を参照。コマンド一覧の本体は v2.121.0 時点で確認したもので、v3 では追加分のみ反映している
 - Migration (v2 → v3): データベース系コマンドはローカルが既定。リモート対象は `--remote`（`--remote=<ref>` / `--remote=<url>`）。`--local` は no-op、`--linked` / `--project-ref` / `--db-url` / `gen types --project-id` は deprecated（v4 で削除）。`link` の `--project-ref` は引き続き利用可
 - Migration (v2 → v3): ホストを変更する操作は確認が必須（既定 No）。非対話・JSON・agent 実行は `--yes` が必要。`--output` / `-o` は `pull` / `config pull` / `config diff` で非対応（`--output-format json|stream-json`）
 - Migration (v2 → v3): 削除コマンド・フラグ — `db remote commit` / `db remote changes`、`db branch *`、`gen keys`、`inspect db total-index-size` / `total-table-sizes` / `table-index-sizes`、`db diff --use-pg-schema`、`db pull --use-pg-delta` / `--experimental`、`functions download --legacy-bundle`
+- v3.2.0 / v3.5.0 で local DB の Postgres 13 / 14 は非対応（`db.major_version` は 15 以降）。v3.3.0 で `supabase stack` の `--stack-id` 削除、`gen types --lang swift` の `SUPABASE_TYPEGEN` 削除。Source: https://github.com/supabase/cli/releases （v3.2.0〜v3.6.0 のリリースノート、取得日 2026-12-10）
 - 新設: `supabase pull`（`config pull` / `db pull` / `migration fetch` / `functions download` をまとめて実行）
 - 旧記述: 本ページのコマンド一覧の対象バージョンは CLI v2.121.0（GitHub リリースタグ `v2.121.0` と公式 CLI リファレンスで確認）
 - 公式 CLI リファレンス（llms/cli.txt）にフラグ表は無いため、新規コマンドのフラグは各コマンド定義（`command.ts`）に記載があるものだけを他ページに掲載
 
 ## 設定ファイル
 
-`supabase init` で生成される `supabase/config.toml` がプロジェクトの設定ファイル。
+`supabase init` で生成される `supabase/config.jsonc`（v3.4.0 以降。それ以前、および `supabase config convert --to toml` で変換した場合は `supabase/config.toml`）がプロジェクトの設定ファイル。以下の例は TOML 表記。
 
 ```toml
 [project]

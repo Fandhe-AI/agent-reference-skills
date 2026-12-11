@@ -70,6 +70,7 @@ curl https://api.stripe.com/v1/terminal/readers \
 - Webhook events: `terminal.reader.action_failed`, `terminal.reader.action_succeeded`, `terminal.reader.action_updated`
 - Stripe Reader T600 (`2026-10-28.endive`, non-breaking): `stripe_t600` and `simulated_stripe_t600` are valid `device_type` filter values for all Terminal API integrations and can appear on a Reader. The Terminal configuration `stripe_t600.splashscreen` customizes its splash screen. (Source: https://docs.stripe.com/changelog/endive/2026-10-28/stripe-terminal-t600-reader-availability, retrieved 2026-11-14)
 - Admin menu passcode (`2026-10-28.endive`, non-breaking): Terminal Configuration `reader_security[admin_menu_passcode]` sets the passcode for a reader's admin menu (readers default to a 5-digit passcode); set it to an empty string to remove it. (Source: https://docs.stripe.com/changelog/endive/2026-10-28/terminal-configuration-admin-menu-passcode, retrieved 2026-11-14)
+- DevKit device types (`2026-11-18.endive`, non-breaking): `stripe_s700_devkit`, `stripe_s710_devkit`, `stripe_t600_devkit`, `verifone_ux700_devkit` and `verifone_v660p_devkit` are valid `device_type` values on Readers and in the list Readers filter. They are development-only readers for Apps on Devices, registered only in sandboxes, and cannot process live payments. (Source: https://docs.stripe.com/changelog/endive/2026-11-18/terminal-devkit-device-types-for-apps-on-devices, retrieved 2026-12-10)
 
 ## Related
 

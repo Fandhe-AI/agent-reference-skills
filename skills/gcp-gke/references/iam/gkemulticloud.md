@@ -6,7 +6,7 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions/gkemulticloud
 
 ## Signature / Usage
 
-Predefined roles of `gkemulticloud` (role ID, description, included permissions) and, for each permission, the roles that contain it.
+Predefined roles of `gkemulticloud` (role ID, description, included permissions) and, for each permission of this service, the roles that contain it. The permissions table covers only the permissions the official page lists for this service (the `gkemulticloud.*` namespace). Roles can also include permissions of other services (for example `resourcemanager.projects.get` in `roles/gkemulticloud.admin`); those appear only in the per-role Permissions lists, so a permission missing from the table is not evidence that no role grants it.
 
 ### Roles
 
@@ -32,33 +32,39 @@ Predefined roles of `gkemulticloud` (role ID, description, included permissions)
 
 #### Anthos Multi-Cloud Container Service Agent (`roles/gkemulticloud.containerServiceAgent`)
 
-- Grants the Anthos Multi-Cloud Container Service Account access to manage resources. > \[!WARNING\] > \*\*Warning:\*\* Do not grant service agent roles to any principals except service agents (https://docs.cloud.google.com/iam/docs/service-agents).
+- Grants the Anthos Multi-Cloud Container Service Account access to manage resources.
+- **Warning:** Do not grant service agent roles to any principals except service agents (https://docs.cloud.google.com/iam/docs/service-agents).
 - Permissions (49): `binaryauthorization.platformPolicies.evaluatePolicy`, `binaryauthorization.platformPolicies.get`, `binaryauthorization.platformPolicies.list`, `binaryauthorization.policy.evaluatePolicy`, `binaryauthorization.policy.get`, `cloudnotifications.activities.list`, `kubernetesmetadata.metadata.config`, `kubernetesmetadata.metadata.publish`, `kubernetesmetadata.metadata.snapshot`, `logging.logEntries.create`, `logging.logEntries.route`, `monitoring.alertPolicies.get`, `monitoring.alertPolicies.list`, `monitoring.alertPolicies.listEffectiveTags`, `monitoring.alertPolicies.listTagBindings`, `monitoring.alerts.get`, `monitoring.alerts.list`, `monitoring.dashboards.get`, `monitoring.dashboards.list`, `monitoring.dashboards.listEffectiveTags`, `monitoring.dashboards.listTagBindings`, `monitoring.groups.get`, `monitoring.groups.list`, `monitoring.metricDescriptors.create`, `monitoring.metricDescriptors.get`, `monitoring.metricDescriptors.list`, `monitoring.monitoredResourceDescriptors.get`, `monitoring.monitoredResourceDescriptors.list`, `monitoring.notificationChannelDescriptors.get`, `monitoring.notificationChannelDescriptors.list`, `monitoring.notificationChannels.get`, `monitoring.notificationChannels.list`, `monitoring.services.get`, `monitoring.services.list`, `monitoring.slos.get`, `monitoring.slos.list`, `monitoring.snoozes.get`, `monitoring.snoozes.list`, `monitoring.timeSeries.create`, `monitoring.timeSeries.list`, `monitoring.uptimeCheckConfigs.get`, `monitoring.uptimeCheckConfigs.list`, `opsconfigmonitoring.resourceMetadata.list`, `opsconfigmonitoring.resourceMetadata.write`, `resourcemanager.projects.get`, `resourcemanager.projects.list`, `serviceusage.services.use`, `stackdriver.projects.get`, `stackdriver.resourceMetadata.list`
 
 #### Anthos Multi-Cloud Control Plane Machine Service Agent (`roles/gkemulticloud.controlPlaneMachineServiceAgent`)
 
-- Grants the Anthos Multi-Cloud Control Plane Machine Service Account access to manage resources. > \[!WARNING\] > \*\*Warning:\*\* Do not grant service agent roles to any principals except service agents (https://docs.cloud.google.com/iam/docs/service-agents).
+- Grants the Anthos Multi-Cloud Control Plane Machine Service Account access to manage resources.
+- **Warning:** Do not grant service agent roles to any principals except service agents (https://docs.cloud.google.com/iam/docs/service-agents).
 - Permissions (4): `artifactregistry.dockerimages.get`, `artifactregistry.repositories.downloadArtifacts`, `artifactregistry.repositories.get`, `serviceusage.services.use`
 
 #### Anthos Multi-Cloud Node Pool Machine Service Agent (`roles/gkemulticloud.nodePoolMachineServiceAgent`)
 
-- Grants the Anthos Multi-Cloud Node Pool Machine Service Account access to manage resources. > \[!WARNING\] > \*\*Warning:\*\* Do not grant service agent roles to any principals except service agents (https://docs.cloud.google.com/iam/docs/service-agents).
+- Grants the Anthos Multi-Cloud Node Pool Machine Service Account access to manage resources.
+- **Warning:** Do not grant service agent roles to any principals except service agents (https://docs.cloud.google.com/iam/docs/service-agents).
 - Permissions (4): `artifactregistry.dockerimages.get`, `artifactregistry.repositories.downloadArtifacts`, `artifactregistry.repositories.get`, `serviceusage.services.use`
 
 #### Anthos Multi-Cloud Service Agent (`roles/gkemulticloud.serviceAgent`)
 
-- Grants the Anthos Multi-Cloud Service Account access to manage resources. > \[!WARNING\] > \*\*Warning:\*\* Do not grant service agent roles to any principals except service agents (https://docs.cloud.google.com/iam/docs/service-agents).
+- Grants the Anthos Multi-Cloud Service Account access to manage resources.
+- **Warning:** Do not grant service agent roles to any principals except service agents (https://docs.cloud.google.com/iam/docs/service-agents).
 - Permissions (63): `gkehub.endpoints.connect`, `gkehub.features.create`, `gkehub.features.delete`, `gkehub.features.get`, `gkehub.features.getIamPolicy`, `gkehub.features.list`, `gkehub.features.setIamPolicy`, `gkehub.features.update`, `gkehub.fleet.create`, `gkehub.fleet.createFreeTrial`, `gkehub.fleet.delete`, `gkehub.fleet.get`, `gkehub.fleet.getFreeTrial`, `gkehub.fleet.update`, `gkehub.fleet.updateFreeTrial`, `gkehub.locations.get`, `gkehub.locations.list`, `gkehub.membershipbindings.create`, `gkehub.membershipbindings.delete`, `gkehub.membershipbindings.get`, `gkehub.membershipbindings.list`, `gkehub.membershipbindings.update`, `gkehub.membershipfeatures.create`, `gkehub.membershipfeatures.delete`, `gkehub.membershipfeatures.get`, `gkehub.membershipfeatures.list`, `gkehub.membershipfeatures.update`, `gkehub.memberships.create`, `gkehub.memberships.delete`, `gkehub.memberships.generateConnectManifest`, `gkehub.memberships.get`, `gkehub.memberships.getIamPolicy`, `gkehub.memberships.list`, `gkehub.memberships.setIamPolicy`, `gkehub.memberships.update`, `gkehub.namespaces.create`, `gkehub.namespaces.delete`, `gkehub.namespaces.get`, `gkehub.namespaces.list`, `gkehub.namespaces.update`, `gkehub.operations.cancel`, `gkehub.operations.delete`, `gkehub.operations.get`, `gkehub.operations.list`, `gkehub.rbacrolebindings.create`, `gkehub.rbacrolebindings.delete`, `gkehub.rbacrolebindings.get`, `gkehub.rbacrolebindings.list`, `gkehub.rbacrolebindings.update`, `gkehub.scopes.create`, `gkehub.scopes.delete`, `gkehub.scopes.get`, `gkehub.scopes.getIamPolicy`, `gkehub.scopes.list`, `gkehub.scopes.listBoundMemberships`, `gkehub.scopes.update`, `gkemulticloud.awsClusters.delete`, `gkemulticloud.awsNodePools.delete`, `gkemulticloud.azureClients.delete`, `gkemulticloud.azureClusters.delete`, `gkemulticloud.azureNodePools.delete`, `resourcemanager.projects.get`, `resourcemanager.projects.list`
 
-### Example: grant a role
+### Example: inspect a role
 
-Generated example (not in the official docs) granting the first role on this page on a whole project (the role entry on this page does not list the lowest-level resources where it can be granted; granting it on a narrower resource, where the role supports that, limits the scope):
+Generated example (not in the official docs) describing the first role on this page; it reads the role definition and does not change any IAM policy:
 
 ```bash
-gcloud projects add-iam-policy-binding PROJECT_ID \
-  --member="user:EMAIL_ADDRESS" \
-  --role="roles/gkemulticloud.admin"
+gcloud iam roles describe roles/gkemulticloud.admin
 ```
+
+This page gives no grant command: choose the least-privileged role that covers the task, and grant it on the narrowest resource the role supports (this role entry does not list its lowest-level resources). To check whether a role can be granted on a specific resource narrower than the project, list the roles grantable on that resource with `gcloud iam list-grantable-roles RESOURCE`, where `RESOURCE` is the full resource name or URI (the command is covered by the gcp-foundation skill).
+
+## Options / Props
 
 ### Permissions and the roles that contain them
 

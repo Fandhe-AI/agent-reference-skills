@@ -40,6 +40,15 @@ const stmt2 = db
 ).bind(1, "Alfreds Futterkiste");
 ```
 
+Bind a list with one parameter. D1 allows 100 bound parameters per query; for an `IN` query, bind a JSON array as one string and expand it with `json_each()`. The JSON string counts as one bound parameter, and the maximum string size still applies:
+
+```ts
+const customerIds = [1, 2, 3];
+const result = await env.DB.prepare(
+  "SELECT * FROM Customers WHERE CustomerId IN (SELECT value FROM json_each(?1))",
+).bind(JSON.stringify(customerIds)).all();
+```
+
 Static statement (variables hard coded) versus dynamically bound value:
 
 ```js

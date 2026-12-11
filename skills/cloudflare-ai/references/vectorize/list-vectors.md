@@ -49,6 +49,7 @@ wrangler vectorize list-vectors <index-name> [--count=<number>] [--cursor=<curso
 - Leave enough gap between consecutive requests to avoid rate limits.
 - `client.vectorize.indexes.list_vectors()` was not in a published Cloudflare Python SDK as of v4.3.1; use the REST API or Wrangler.
 - Wrangler flags: see cloudflare-wrangler (commands/vectorize.md).
+- `cf` CLI pagination: `cf vectorize vectors list --index-name my-index --result-count 1000`, then repeat with `--cursor "<CURSOR_FROM_RESPONSE>"` until no more results (`--result-count` 1 to 1,000, default 100). Wrangler: `npx wrangler vectorize list-vectors my-index --count=1000 [--cursor="<CURSOR_FROM_RESPONSE>"]`. Source: https://developers.cloudflare.com/vectorize/best-practices/list-vectors/ (cloudflare-docs production e254aca, retrieved 2026-12-10).
 
 ## Related
 

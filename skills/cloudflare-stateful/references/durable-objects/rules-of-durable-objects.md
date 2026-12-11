@@ -397,18 +397,22 @@ export default defineConfig({
 
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
-| Simple pass-through throughput | req/s per object | — | About 1,000 req/s (minimal parsing). |
-| Moderate processing throughput | req/s per object | — | About 500-750 req/s (JSON parsing, validation). |
-| Complex operations throughput | req/s per object | — | About 200-500 req/s (transformation, storage writes). |
+| Per-object throughput | req/s per object | — | Documented soft limit of 1,000 requests per second per object (see the limits page). Not guaranteed: the sustained rate depends on CPU work, storage operations and payload sizes per request. |
 | In-memory state | — | — | Fastest; lost on eviction or crash. Use for caches and active connections. |
 | SQLite storage | — | — | Fast; durable across restarts. Primary data storage. |
-| External (R2, D1) | — | — | Variable speed; durable and cross-object accessible. Large files, shared data. |
+| External (R2) | — | — | Variable speed; durable and cross-object accessible. Large files, shared data. |
 
 ## Notes
 
 - Use Durable Objects for coordination, strong consistency, per-entity storage, persistent connections and per-entity scheduled work; use plain Workers for stateless handling, maximum global distribution and high fan-out. A common pattern is a Worker as stateless entry point (auth, validation, response formatting) routing to objects.
 - Model objects around an "atom" of coordination (chat room, game session, document, user, tenant). Do not use a single global object (e.g. `idFromName("global")`) for all traffic, global rate limiting or counters; it becomes a bottleneck. For global config read on every request, consider Workers KV (see cloudflare-storage).
-- Sharding arithmetic: `Required DOs = (Total requests/second) / (Requests per DO capacity)`. Example from the page: 50,000 players x 10 updates/s = 500,000 req/s, needing 500-1,000 session objects.
+- Throughput: load-test your workload and pick a target rate with headroom below both the 1,000 req/s soft limit and the rate the object sustains; apply it to one atom's traffic, not the application's total. For independently partitionable writes, estimate an initial shard count and then test the sharded design:
+
+```txt
+Required shards = ceil(Peak requests/second for one atom / Target requests/second per shard)
+```
+
+- Separate control-plane changes from resource traffic: an account object can coordinate configuration and resource creation while separate objects handle each resource's traffic. Publish configuration outward, and avoid making routine resource requests write to or synchronously depend on a shared control-plane object. Design guidance and worked examples are in the architecture-guidance / architecture-examples pages (https://developers.cloudflare.com/durable-objects/best-practices/architecture-guidance/, https://developers.cloudflare.com/durable-objects/best-practices/architecture-examples/), which this skill does not reproduce.
 - Use `getByName()` / `idFromName()` for deterministic routing; creating a stub does not instantiate the object, it is activated when a method is called. Use `newUniqueId()` only when you will store the mapping externally. Use child objects for hierarchical entities so listing only wakes the parent.
 - Location hints are suggestions, not guarantees; see the data-location page.
 - Corrected from the official docs: the alarm example saved `gameActive = false` before `calculateFinalScores()`, so a retry or re-scheduled alarm returned early and lost the scoring/notification work. Completion is now saved only after the work succeeds, as `phase: "ended"` plus a `cleanupAt` deadline; `alarm()` deletes data only when `phase === "ended"` and `Date.now() >= cleanupAt`, otherwise it re-arms the alarm for `cleanupAt`, so a duplicate or retried end-of-game alarm never cleans up early. Because alarms are at-least-once, the end-of-game work should itself be idempotent.
@@ -431,7 +435,7 @@ export default defineConfig({
 - No shutdown hooks exist (they cannot be guaranteed); write state incrementally.
 - Testing uses `@cloudflare/vitest-plugin` with `runInDurableObject` and `runDurableObjectAlarm` from `cloudflare:test` (see cloudflare-wrangler for Vitest integration). Class rename/delete is done via the `exports` field; see the migrations page.
 - Related products: Workflows best practices in [rules-of-workflows.md](../workflows/rules-of-workflows.md). The Agents SDK is covered by cloudflare-agents.
-- Source: https://developers.cloudflare.com/durable-objects/best-practices/rules-of-durable-objects/index.md (cloudflare-docs production 34d908a, fetched 2026-11-14)
+- Source: https://developers.cloudflare.com/durable-objects/best-practices/rules-of-durable-objects/index.md (cloudflare-docs production 9849621, fetched 2026-12-10)
 
 ## Related
 

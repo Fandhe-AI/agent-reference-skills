@@ -34,7 +34,6 @@ To delete an object in a versioning-enabled bucket that is MFA delete enabled, u
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingMFADelete.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingMFADelete.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Omitted: the "Using the REST API" section (the introduction and the `DELETE` request example), because the request line of the example ends with `HTTPS/1.1` instead of `HTTP/1.1`; fixing it would need a request line that the source does not show. The `x-amz-mfa` header requirement is described above and the AWS CLI example remains.
 - The source marks user input placeholders with `{{...}}` (and `{{{{...}}}}` where the value sits inside another placeholder); they are kept verbatim.
-- Caution: the AWS CLI example permanently deletes the object version named by `--version-id`; the request fails without the `--mfa` value.
 - Distance: this page is about deleting objects from an MFA delete-enabled Amazon S3 bucket; for Cloudflare R2 see cloudflare-storage, for Google Cloud Storage see gcp-storage, and for Supabase Storage see supabase.
 
 ## Related

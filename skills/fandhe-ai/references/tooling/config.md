@@ -1,5 +1,5 @@
 ---
-source: https://raw.githubusercontent.com/Fandhe-AI/fandhe-ai/v0.14.0/docs/guardrail-self-repair-cli.md, https://raw.githubusercontent.com/Fandhe-AI/fandhe-ai/v0.14.0/crates/guardrail/src/cli.rs
+source: https://raw.githubusercontent.com/Fandhe-AI/fandhe-ai/v0.17.2/docs/guardrail-self-repair-cli.md, https://raw.githubusercontent.com/Fandhe-AI/fandhe-ai/v0.17.2/crates/guardrail/src/cli.rs
 ---
 
 # guardrail / self-repair 設定ファイル
@@ -73,7 +73,7 @@ guardrail check --config guardrail.toml --preset strict
 - 出力 JSON はシェル展開や文字列連結を避け `serde_json` でエスケープする（インジェクション対策）
 
 - Corrected from the previous version of this page: `--preset` is validated (strict / default / loose only) by `PresetName::parse` in `crates/guardrail/src/config.rs`; the built-in preset values above are from `Thresholds::builtin` (v0.14.0; the crate is unchanged from v0.11.0)
-- Source: https://raw.githubusercontent.com/Fandhe-AI/fandhe-ai/v0.14.0/crates/guardrail/src/config.rs（v0.14.0, 取得日 2026-11-14）
+- Source: https://raw.githubusercontent.com/Fandhe-AI/fandhe-ai/v0.17.2/crates/guardrail/src/config.rs（v0.17.2, 取得日 2026-12-10）
 
 ## Related
 

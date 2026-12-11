@@ -54,6 +54,7 @@ await client.dlq.delete({
 - Retried DLQ messages re-enter the delivery pipeline with the same retry configuration as new messages
 - DLQ message retention is determined by your Upstash subscription tier
 - Messages are permanently removed when their retention period expires
+- Bulk actions: to act on every DLQ message matching a filter, use the dedicated Retry Async Bulk or Delete Async Bulk REST endpoint; each returns an action ID you can use to check progress (Get a Bulk Action). To act on specific entries use Retry Multiple IDs or Delete Multiple IDs (see api-dlq.md). The SDK methods above call the older sync endpoints (see the Source inconsistency note in api-dlq.md) (Source: https://upstash.com/docs/qstash/features/dlq, re-fetched 2026-12-10 from upstash/docs `cf874bcd`)
 - `failureCallback` in `publishJSON` fires when a message is moved to DLQ
 
 ## Related

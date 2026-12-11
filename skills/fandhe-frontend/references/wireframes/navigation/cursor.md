@@ -5,7 +5,7 @@
 ## Signature / Usage
 
 ```rust
-// fandhe-frontend-wireframe-ui 0.52.0 / src/cursor.rs
+// fandhe-frontend-wireframe-ui 0.52.3 / src/cursor.rs
 #[must_use]
 pub fn cursor(kind: CursorKind, label: Option<&str>, size: Size) -> Node
 

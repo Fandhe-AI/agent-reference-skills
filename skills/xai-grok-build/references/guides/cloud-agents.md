@@ -18,7 +18,7 @@ Setup takes about 15 minutes:
 Snippet taken from https://docs.grok.com/build/agents-window/integrations/slack
 
 ```bash
-@Cursor with opus, fix the login bug in backend-api
+@Build with opus, fix the login bug in backend-api
 ```
 
 ## Notes
@@ -28,7 +28,7 @@ Snippet taken from https://docs.grok.com/build/agents-window/integrations/slack
 - The source states that on the team that builds Grok Build, more than 40% of pull requests come from Cloud Agents (linking to a cursor.com blog post). The source keeps Cursor names and URLs verbatim; this page makes no claim about their relationship to Grok Build.
 - Contact for startup discussions given in the source: support@x.ai.
 - Distinct from Claude Code, OpenAI Codex, and OpenCode cloud/background agents; this page describes Grok Build Cloud Agents only.
-- Source: https://docs.grok.com/build/agents-window/guides/cloud-agents (retrieved 2026-12-07)
+- Source: https://docs.grok.com/build/agents-window/guides/cloud-agents (retrieved 2026-12-07; product naming re-checked against the source 2026-12-10)
 
 ## Related
 

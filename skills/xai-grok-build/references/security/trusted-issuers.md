@@ -4,7 +4,7 @@ source: https://docs.grok.com/build/agents-window/security/trusted-issuers
 
 # Trusted issuers
 
-A trusted issuer is your own identity provider or backend, registered with Grok Build by an admin. Use one to sign your members in to the legacy Cursor CLI (`cursor-agent`) and the SDK on machines you run, without storing an API key. For each access token, your issuer signs one JWT (valid at most 60 seconds) that Grok Build exchanges for a short-lived access token.
+A trusted issuer is your own identity provider or backend, registered with Grok Build by an admin. Use one to sign your members in to the legacy CLI (`cursor-agent`) and the SDK on machines you run, without storing an API key. For each access token, your issuer signs one JWT (valid at most 60 seconds) that Grok Build exchanges for a short-lived access token.
 
 ## Signature / Usage
 
@@ -78,7 +78,7 @@ Flow: (1) an admin creates the issuer, scopes, lifetimes, and registers a public
 - Edits: removing team-level or service token mode or a scope refuses tokens at next use; turning off refresh tokens or removing member mode refuses refreshes (re-enabling restores unexpired refresh tokens; Revoke grants ends them); removing a member scope drops it at the next refresh. Already-issued member-mode access tokens keep working up to an hour unless you Revoke grants. A disabled or revoked issuer can take up to 30 seconds to stop a running CLI session.
 - Operate safely: keep the private key in a KMS or HSM; authenticate the member first; allow only needed modes and scopes; keep tokens short; treat refresh tokens as secrets; make your backend's egress addresses part of IP allowlists (exchanges are checked); review audit logs (each exchange and refresh is recorded; changes to trusted identities are not audited yet).
 - Grok Build administration is a separate product from Claude Code administration (anthropic-claude-code-admin) and from OpenCode Console (opencode-console).
-- Source: https://docs.grok.com/build/agents-window/security/trusted-issuers (retrieved 2026-12-07)
+- Source: https://docs.grok.com/build/agents-window/security/trusted-issuers (retrieved 2026-12-07; product naming re-checked against the source 2026-12-10)
 
 ## Related
 

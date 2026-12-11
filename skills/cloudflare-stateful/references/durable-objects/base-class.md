@@ -68,6 +68,7 @@ export class MyDurableObject extends DurableObject<Env> {
 | `alarm(alarmInfo?)` | `(AlarmInvocationInfo?) => void \| Promise<void>` | — | Called when a scheduled alarm time is reached. At-least-once execution, retried on uncaught exception with exponential backoff starting at 2 s for up to 6 retries. |
 | `webSocketMessage(ws, message)` | `(WebSocket, string \| ArrayBuffer) => void \| Promise<void>` | — | Called when an accepted WebSocket receives a message. Not called for control frames; protocol pings are answered automatically without interrupting hibernation. |
 | `webSocketClose(ws, code, reason, wasClean)` | `(WebSocket, number, string, boolean) => void \| Promise<void>` | — | Called when a WebSocket connection is closed. |
+| `connect(socket)` | `(Socket) => void \| Promise<void>` | — | Public beta. Called when a Worker or another Durable Object opens a raw TCP socket through `DurableObjectStub.connect()`. Keep the returned promise pending while processing; when it settles, the inbound socket closes. |
 | `webSocketError(ws, error)` | `(WebSocket, unknown) => void \| Promise<void>` | — | Called on a non-disconnection error on a WebSocket connection. |
 
 ### Handler parameters
@@ -94,10 +95,27 @@ export class MyDurableObject extends DurableObject<Env> {
 
 ## Notes
 
+### connect handler (public beta)
+
+Raw TCP connections to Workers and Durable Objects are in public beta. `socket` is the established connection (see the Socket API in cloudflare-workers); use its readable and writable streams to process or proxy the connection.
+
+```ts
+import { DurableObject } from "cloudflare:workers";
+
+export class TcpSession extends DurableObject<Env> {
+	async connect(socket: Socket): Promise<void> {
+		await socket.readable.pipeTo(socket.writable);
+	}
+}
+```
+
+### Other notes
+
 - RPC is supported as of compatibility date 2024-04-03; RPC methods are preferred over `fetch()` when the application does not follow an HTTP request/response flow.
 - `webSocketClose` and compatibility dates: with the `web_socket_auto_reply_to_close` compatibility flag (enabled by default on compatibility dates on or after `2026-04-07`) the runtime sends the reciprocal Close frame and moves `readyState` to `CLOSED` before the handler runs; calling `ws.close()` is then safe and silently ignored. On older compatibility dates you must call `ws.close(code, reason)` inside the handler, otherwise clients see `1006` abnormal-closure errors.
 - Compatibility flags are set in the Wrangler configuration; the flags and `wrangler` options themselves are documented in the cloudflare-wrangler skill, and the Worker-side handler model in cloudflare-workers.
 - The Agents SDK is built on Durable Objects and is covered by the cloudflare-agents skill (https://developers.cloudflare.com/agents/).
+- Source: https://developers.cloudflare.com/durable-objects/api/base/index.md (cloudflare-docs production 9849621, fetched 2026-12-10)
 
 ## Related
 

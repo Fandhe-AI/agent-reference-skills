@@ -42,6 +42,7 @@ Response shape:
 - Embedded function calling is not supported over the REST API; it needs Workers.
 - Treat the API token as a secret: do not commit it; prefer an environment variable over typing it inline in shell history.
 - OpenAI-compatible paths (`/ai/v1/...`) are on a separate page.
+- `cf` CLI: after `cf auth login`, `cf ai run @cf/meta/llama-3.3-70b-instruct-fp8-fast --body '{ "prompt": "Where did the phrase Hello World come from" }'`; `cf ai models list` browses models and `cf ai run <MODEL> --help` shows a model's input flags. The API token needs `Workers AI - Read` and `Workers AI - Edit`. Source: https://developers.cloudflare.com/workers-ai/get-started/rest-api/ (cloudflare-docs production e254aca, retrieved 2026-12-10).
 
 ## Related
 

@@ -5,7 +5,7 @@
 ## Signature / Usage
 
 ```rust
-// fandhe-frontend-wireframe-ui 0.52.0 / src/breadcrumbs.rs
+// fandhe-frontend-wireframe-ui 0.52.3 / src/breadcrumbs.rs
 #[must_use]
 pub fn breadcrumbs(items: &[&str], size: Size) -> Node
 

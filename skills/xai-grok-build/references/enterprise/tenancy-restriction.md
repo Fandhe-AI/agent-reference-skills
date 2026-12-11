@@ -42,7 +42,7 @@ Steps:
 
 ## Notes
 
-- Put the header on requests to Grok Build's API (`api2.cursor.sh`, including sign-in) and to `cursor.com`. The Agents Window desktop app, the legacy Cursor CLI (`cursor-agent`), and API keys talk to `api2.cursor.sh`; the website talks to `cursor.com`. A header that reaches only the browser page does not cover the desktop app or the legacy Cursor CLI.
+- Put the header on requests to Grok Build's API (`api2.cursor.sh`, including sign-in) and to `cursor.com`. The Agents Window desktop app, the legacy CLI (`cursor-agent`), and API keys talk to `api2.cursor.sh`; the website talks to `cursor.com`. A header that reaches only the browser page does not cover the desktop app or the legacy CLI.
 - The header does not cover the Grok Build Terminal UI (`grok`), which talks to `cli-chat-proxy.grok.com`, `auth.x.ai`, `api.x.ai`, and `code.grok.com`. To pin Terminal UI sign-ins to your team, set `force_login_team_uuid` in `/etc/grok/requirements.toml`.
 - Add it on the network path, after the client has built the request. A TLS-terminating proxy is the reliable place. A managed-browser policy that makes the app itself send the header can fail the desktop sign-in check in the browser.
 - A blank value is refused. Omitting the header is not. A value that breaks the format is refused too.
@@ -55,7 +55,7 @@ Steps:
 - Sign-in and refresh: `POST /auth/poll` returns HTTP 403 with `{ "error": "tenant_restriction_violation", "message": "<the message>" }` and cancels the login; `POST /oauth/token` returns empty tokens with `shouldLogout: true` (HTTP 200); `POST /exchange_user_api_key` returns HTTP 403.
 - The desktop app does not display this error: a blocked sign-in can stay on the waiting screen, and a blocked refresh signs the user out without explanation.
 - Grok Build administration is a separate product from Claude Code administration (anthropic-claude-code-admin) and from OpenCode Console (opencode-console).
-- Source: https://docs.grok.com/build/agents-window/enterprise/tenancy-restriction (retrieved 2026-12-07)
+- Source: https://docs.grok.com/build/agents-window/enterprise/tenancy-restriction (retrieved 2026-12-07; product naming re-checked against the source 2026-12-10)
 
 ## Related
 

@@ -38,6 +38,7 @@ if (selectedText != null)
 ## Notes
 
 - Package: `Microsoft.UI.Xaml.Controls` (WinUI 3). Distinct from `System.Windows.Controls.RichTextBox` (WPF).
+- Windows App SDK 2.7.0 fixed the Text Cursor Indicator not appearing immediately when an empty `TextBox` or `RichEditBox` receives focus (RuntimeCompatibilityChange `WinUI_TextCursorIndicatorForEmptyTextControl`). Source: https://learn.microsoft.com/en-us/windows/apps/windows-app-sdk/release-notes/windows-app-sdk-2-0 (fetched 2026-12-10).
 - Content is exposed as an `ITextDocument` (`Microsoft.UI.Text` namespace) rather than the `Block`/`Paragraph` object model used by `RichTextBlock`.
 - Supports math equation input/editing via `UnicodeMath`, stored as MathML: call `TextDocument.SetMathMode(RichEditMathMode.MathOnly)` to enable, `GetMathML` / `SetMathML` to read/write.
 - Use a plain `TextBox` when the primary purpose is capturing simple user input rather than editing rich documents; use `RichTextBlock` for read-only rich text display.

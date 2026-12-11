@@ -13,3 +13,4 @@
 | Swift package export setup | Remote integration method: build an XCFramework with the Kotlin Gradle plugin and distribute it as a SwiftPM binary package. | [spm-export.md](./spm-export.md) |
 | Adding Swift packages as dependencies to KMP modules | SwiftPM import lets the Kotlin Gradle plugin import Objective-C APIs from SwiftPM dependencies declared for Apple targets. | [spm-import.md](./spm-import.md) |
 | Using Kotlin from local Swift packages | Local integration method: a scheme pre-action runs `embedAndSignAppleFrameworkForXcode` so the Kotlin framework can be imported from local SwiftPM modules. | [spm-local-integration.md](./spm-local-integration.md) |
+| Umbrella module placement for iOS apps | Where to place the umbrella module that produces the single Kotlin framework for an iOS app, and why keeping it in each iOS app repository suits multi-team setups. | [umbrella-module-placement.md](./umbrella-module-placement.md) |

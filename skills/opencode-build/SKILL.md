@@ -1,10 +1,10 @@
 ---
 name: opencode-build
 description: >
-  OpenCode v2 (opencode.ai) の拡張・組み込み開発 (@opencode/plugin / @opencode/client / @opencode/sdk / HTTP API) の
-  リファレンス。server plugin hooks, transforms, ctx API, plugin RPC, TUI plugin, GUI plugin (Desktop / Web),
+  OpenCode v2.5 (opencode.ai) の拡張・組み込み開発 (@opencode/plugin / @opencode/client / @opencode/sdk / HTTP API) の
+  リファレンス。server plugin hooks, transforms, ctx API, plugin RPC, TUI plugin, GUI plugin (Desktop / Web, icons),
   Electron main process, Ipc, Effect 版, Cloudflare workerd, openapi.json, session API, PTY, SSE event,
-  V1 プラグイン移行。
+  automation, push, V1 プラグイン移行。
 user-invocable: false
 ---
 
@@ -14,16 +14,17 @@ OpenCode v2 を拡張・組み込みする開発者向けのリファレンス�
 
 ## 対象
 
-- 出典: https://opencode.ai/docs/build/ と https://opencode.ai/docs/api/
-- 原本: `anomalyco/opencode` タグ `v2.3.0`（commit `a6b15d3`、2026-11-13）の `services/site/src/docs/content/build/**/*.mdx` と `packages/protocol/openapi.json`
+- 出典: https://opencode.ai/docs/build/ と https://opencode.ai/docs/build/api/
+- 原本: `anomalyco/opencode` タグ `v2.5.1`（commit `d98c6c183c`、2026-12-09、取得 2026-12-10）の `services/site/src/docs/content/build/**/*.mdx` と `packages/protocol/openapi.json`
 - サーバープラグイン: `@opencode/plugin`
 - TUI プラグイン: `@opencode/plugin/tui`（公式 URL は `/docs/build/plugins/cli/`）
 - GUI (Desktop / Web) プラグイン: `@opencode/plugin/gui`（experimental）
 - RPC: `@opencode/plugin/rpc`
+- npm 公開版: `@opencode/plugin` / `@opencode/client` / `@opencode/sdk` 2.5.1（2026-12-10 実測）
 - ネットワーククライアント: `@opencode/client`
 - 組み込み SDK: `@opencode/sdk`（Cloudflare は `@opencode/sdk/workerd`）
-- Effect 版: `@opencode/plugin/effect` 等（effect@4.0.1）
-- HTTP API: `openapi.json`（OpenAPI 3.1.0、info.version 0.0.1、139 paths / 170 operations / 32 tags）
+- Effect 版: `@opencode/plugin/effect` 等（docs 記載は effect@4.0.1。公開パッケージ `@opencode/plugin` 2.5.1 の dependencies は effect 4.1.0）
+- HTTP API: `openapi.json`（OpenAPI 3.1.0、info.version 0.0.1、171 paths / 212 operations / 33 tags。公式 URL は `/docs/build/api`、旧 `/docs/api` はリダイレクト）
 - V1 プラグイン（`@opencode-ai/plugin`）は移行ページ（`references/plugins-server/migrate-v1.md`、`support-v1.md`）のみ収録
 
 ## 他スキルとの使い分け
@@ -44,15 +45,15 @@ skills/opencode-build/
   references/
     client-sdk/        # overview, client, sdk, sdk-cloudflare
       README.md
-    plugins-server/    # lifecycle, transforms, ctx.* API, hooks, rpc, migrate-v1, support-v1 ほか
+    plugins-server/    # lifecycle, transforms, ctx.* API, hooks, push-hooks, rpc, migrate-v1, support-v1 ほか
       README.md
     plugins-tui/       # overview, context, client, events, sessions, slots, commands-and-keymaps, publish-and-load ほか
       README.md
-    plugins-gui/       # overview, package, build-bundle, registries, command, panel, slot, ipc, main-process ほか
+    plugins-gui/       # overview, package, build-bundle, icons, registries, command, panel, slot, ipc, main-process ほか
       README.md
     effect/            # overview, lifecycle, transforms, api, hooks, publish, rpc, client, sdk
       README.md
-    http-api/          # overview, session*, agent, model, provider, event, pty, rpc, plugin ほか
+    http-api/          # overview, session*, agent, model, provider, event, pty, rpc, plugin, automation, blob, machine, push, space ほか
       README.md
   samples/
     README.md
@@ -99,6 +100,7 @@ skills/opencode-build/
 | agent / provider / model / command / tool / MCP / skill を transform で編集したい | plugins-server | [references/plugins-server/README.md](references/plugins-server/README.md) |
 | session / tool / shell / permission の hooks を差し込みたい | plugins-server | [references/plugins-server/README.md](references/plugins-server/README.md) |
 | `ctx.session` / `ctx.storage` / `ctx.permission` などの API を使いたい | plugins-server | [references/plugins-server/README.md](references/plugins-server/README.md) |
+| `ctx.experimental.push` でスマートフォン通知を送る・`send` hook で編集したい | plugins-server | [references/plugins-server/README.md](references/plugins-server/README.md) |
 | `Rpc.define` でプラグイン RPC を定義・呼び出したい | plugins-server | [references/plugins-server/README.md](references/plugins-server/README.md) |
 | V1 プラグイン (`@opencode-ai/plugin`) を V2 へ移行したい | plugins-server | [references/plugins-server/README.md](references/plugins-server/README.md) |
 | TUI プラグインでダイアログ・ルート・スロット・キーマップを追加したい | plugins-tui | [references/plugins-tui/README.md](references/plugins-tui/README.md) |
@@ -106,12 +108,14 @@ skills/opencode-build/
 | TUI プラグインを package.json exports と cli.json で公開・読み込みたい | plugins-tui | [references/plugins-tui/README.md](references/plugins-tui/README.md) |
 | GUI (Desktop / Web) プラグインを作りたい（experimental） | plugins-gui | [references/plugins-gui/README.md](references/plugins-gui/README.md) |
 | GUI の command / panel / slot / settings page / titlebar item を登録したい | plugins-gui | [references/plugins-gui/README.md](references/plugins-gui/README.md) |
+| GUI プラグインの独自アイコン（`Plugin.define({ icons })` / `ctx.icons`）を使いたい | plugins-gui | [references/plugins-gui/README.md](references/plugins-gui/README.md) |
 | GUI プラグインの Vite ビルド・ロード・リロードを知りたい | plugins-gui | [references/plugins-gui/README.md](references/plugins-gui/README.md) |
 | Electron main process 側の `main` setup・`Ipc` を使いたい | plugins-gui | [references/plugins-gui/README.md](references/plugins-gui/README.md) |
 | Effect-native でプラグイン・クライアント・SDK を書きたい | effect | [references/effect/README.md](references/effect/README.md) |
 | Effect 版の Scope 管理・peer dependency での公開を知りたい | effect | [references/effect/README.md](references/effect/README.md) |
 | OpenCode サーバーの HTTP エンドポイント（session / agent / model / provider）を知りたい | http-api | [references/http-api/README.md](references/http-api/README.md) |
 | SSE イベント・PTY WebSocket・`rpc.call` の仕様を知りたい | http-api | [references/http-api/README.md](references/http-api/README.md) |
+| automation / blob / machine / push / space の HTTP エンドポイントを知りたい（experimental） | http-api | [references/http-api/README.md](references/http-api/README.md) |
 | `openapi.json` の構成・tag・operation を確認したい | http-api | [references/http-api/README.md](references/http-api/README.md) |
 | 典型的な使い方を知りたい | samples | [samples/README.md](samples/README.md) |
 | インストール・CLI コマンドを知りたい | scripts | [scripts/README.md](scripts/README.md) |

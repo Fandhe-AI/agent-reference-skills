@@ -3,8 +3,8 @@ name: openai-codex
 description: >
   OpenAI Codex (CLI / IDE / cloud / desktop app) リファレンス。
   codex exec, スラッシュコマンド, AGENTS.md, rules, subagents, approvals, sandbox,
-  permission profiles, config.toml, MCP 設定, GPT-6.1 Terra, git worktrees, GitHub Action, SDK,
-  App Server (JSON-RPC), Codex skills (.agents/skills), plugins, scheduled tasks, Browser, WebMCP,
+  permission profiles, config.toml, MCP 設定, GPT-6.2 Astra/Sol, GPT-6.1 Terra, git worktrees, GitHub Action, SDK,
+  App Server, Codex skills, plugins, scheduled tasks, Browser, WebMCP,
   Computer Use, administration, compliance API, Codex Security 脆弱性スキャン (SARIF)。
 user-invocable: false
 ---
@@ -12,8 +12,9 @@ user-invocable: false
 # openai-codex
 
 OpenAI Codex — `codex` CLI / IDE 拡張 / ChatGPT desktop app（公式表記は Codex in the ChatGPT desktop app）/ cloud からなる OpenAI 公式のコーディングエージェント製品。
-対象は learn.chatgpt.com/docs の取得日 2026-11-14 時点（URL に版なし。対象モデル世代は GPT-6 系: gpt-6-astra / gpt-6.1-sol / gpt-6.1-terra / gpt-6-sol / gpt-6-luna。GPT-6.1 Terra は CLI 0.159.0 以降）。
-既存ページのうち本回で再取得したのは models / model-selection / browser / computer-use / mcp-config / plugin-controls / skill-controls / agents-sdk-mcp-server のみで、他は取得日 2026-10 のまま（未追従の差分がありうる）。pricing・security-cookbook（enterprise）・dots / sites / space / ChatGPT Work 系は未収録。
+対象は learn.chatgpt.com/docs の取得日 2026-11-14 時点を基準とし、2026-12-10 に models / model-selection / speed / CLI slash commands / workspace-model-availability / subagents ほかを再取得した（URL に版なし。対象モデル世代は GPT-6 系: gpt-6.2-astra / gpt-6.2-sol（2026-11-17 公開）/ gpt-6-astra / gpt-6.1-sol / gpt-6.1-terra / gpt-6-sol / gpt-6-luna。GPT-6.1 Terra は CLI 0.159.0 以降。実測した `@openai/codex` の npm latest は 0.175.0、2026-12-09）。
+既存ページのうち 2026-12-10 に再取得したのは models / model-selection / speed / cli-slash-commands / workspace-model-availability（GPT-6.2 節）/ subagents（モデル選択）/ browser / computer-use のみで、他は取得日 2026-10〜11 のまま（未追従の差分がありうる。特に config-reference / config-sample / app-server / hooks / enterprise 系は本回未照合）。
+pricing・security-cookbook（enterprise）・dots / sites / space / ChatGPT Work 系は未収録。
 CLI・IDE・desktop app・cloud への導入、CLI / IDE / desktop app のコマンドと設定、AGENTS.md/rules/subagents/memories によるエージェント設定、
 Fast / Ultrafast mode、config.toml/MCP 設定、approvals・sandbox・GitHub Action・Codex SDK・App Server による自動化、
 plugins・Codex skills 作成・scheduled tasks・Browser・Computer Use・web search による拡張、

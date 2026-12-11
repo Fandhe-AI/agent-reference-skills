@@ -1,6 +1,6 @@
 # Public Subagent Lifecycle API
 
-Plugins can launch and supervise fresh Hermes child sessions through `ctx.subagent_lifecycle` without importing `tools.delegate_tool`, gateway internals, TUI state or `AIAgent` fields.
+Plugins can launch and supervise fresh Hermes child sessions through `ctx.subagent_lifecycle` without importing `agent.subagents.spawn`, gateway internals, TUI state or `AIAgent` fields.
 
 ## Signature / Usage
 
@@ -43,7 +43,7 @@ Routing precedence for `provider`: request > `delegation` config > parent; `mode
 - Fail-closed requests: size caps, unknown or parent-broadening toolsets rejected (plugin-registered toolsets count as known); per-tool blocks, working-directory overrides and per-launch timeouts are explicitly rejected for now. Use `allowed_toolsets` to narrow a child. An unresolvable provider raises `SubagentLifecycleError`.
 - Does not change the synchronous `delegate_task` tool; core does not expose `provider` to the model.
 - The lifecycle API does not consult `delegation.backend`: the plugin that launches a child already chooses its route. To change how `delegate_task` routes the model's subagents, write a delegation provider plugin (`delegation-provider-plugin` page; `ctx.register_delegation_provider()`).
-- Source: https://hermes-agent.nousresearch.com/docs/developer-guide/subagent-lifecycle-api (pinned to v0.23.1)
+- Source: https://hermes-agent.nousresearch.com/docs/developer-guide/subagent-lifecycle-api (pinned to v1.0.0, retrieved 2026-12-09)
 
 ## Related
 

@@ -45,6 +45,7 @@ model.load_weights("model.safetensors")
 - Modules support arbitrary nesting of Python `list`/`dict` as well as submodules, so parameter trees mirror whatever container structure the model uses.
 - `mlx.nn.value_and_grad(model, loss_fn)` only differentiates `trainable_parameters()` — frozen submodules (e.g. a pretrained embedding) never receive a gradient.
 - Parameters are ordinary MLX arrays and remain lazy until `mx.eval(model.parameters())` (or a training step's `mx.eval(...)`) is called — constructing a model does not allocate memory by itself.
+- `mlx.nn.utils.checkpoint(module, fn=None)` (listed in `nn.rst` since 0.32.5) returns a callable that does gradient checkpointing with respect to the module's trainable parameters and the call inputs: inputs and outputs are saved in the forward pass and intermediate states are recomputed in the backward pass; `fn` defaults to the module (`python/mlx/nn/utils.py`, v0.32.5). Source: https://github.com/ml-explore/mlx/blob/v0.32.5/docs/src/python/nn.rst
 - `mlx.nn.Module` defines and trains a model in-process from Python source, updating parameters via gradient steps — this is a different layer from Core ML's `MLModel`, which loads a precompiled `.mlpackage`/`.mlmodelc` for on-device inference only; `MLModel` is covered by the apple-ml skill.
 
 ## Related

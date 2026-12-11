@@ -170,6 +170,25 @@ const username = await sandbox
 return Response.json({ username });
 ```
 
+`cloudflare.config.ts` (Cloudflare CLI):
+
+```ts
+import { bindings, defineConfig } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+export default defineConfig({
+	worker: {
+		name: "sandbox-linux",
+		entrypoint,
+		compatibilityDate: "$today",
+		env: {
+			// Add to your existing env bindings
+			GITHUB_TOKEN: bindings.secret(),
+		},
+	},
+});
+```
+
 ## Notes
 
 - The gateway allows only `GET /user`, so sandbox code cannot use the token for anything else: allow each request your code needs and nothing more. Add the credential to HTTPS requests only.

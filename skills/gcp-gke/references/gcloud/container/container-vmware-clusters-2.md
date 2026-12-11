@@ -6,7 +6,7 @@ source: https://docs.cloud.google.com/sdk/gcloud/reference/container/vmware/clus
 
 ## Signature / Usage
 
-GA commands show the full `gcloud help` text; alpha and beta commands show NAME and SYNOPSIS (use `gcloud alpha|beta <command> --help` for the rest).
+GA commands show the full `gcloud help` text; alpha and beta commands show NAME and SYNOPSIS, plus the EXAMPLES of one read-only command on a split page that has no GA command (see Notes; use `gcloud alpha|beta <command> --help` for the rest).
 
 ### gcloud alpha container vmware clusters delete
 
@@ -60,6 +60,11 @@ SYNOPSIS
     gcloud alpha container vmware clusters list [--location=LOCATION]
         [--filter=EXPRESSION] [--limit=LIMIT] [--page-size=PAGE_SIZE]
         [--sort-by=[FIELD,...]] [--uri] [GCLOUD_WIDE_FLAG ...]
+
+EXAMPLES
+    To lists all clusters managed in location us-west1, run:
+
+        $ gcloud alpha container vmware clusters list --location=us-west1
 ```
 
 ### gcloud alpha container vmware clusters query-version-config
@@ -119,7 +124,9 @@ SYNOPSIS
 
 ## Notes
 
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- The alpha / beta commands on this page have GA versions; the help text and EXAMPLES of the GA commands are on [container-vmware-clusters-1.md](./container-vmware-clusters-1.md).
+- So that this split page has a code example, the EXAMPLES of `gcloud alpha container vmware clusters list` (a read-only command) are verbatim from `gcloud alpha container vmware clusters list --help` of Google Cloud CLI 593.0.0 (retrieved 2026-12-01); the other alpha / beta commands on this page show NAME and SYNOPSIS only.
+- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14): the NAME and SYNOPSIS of every command on this page; the EXAMPLES of `gcloud alpha container vmware clusters list` come from its `--help` (see the line on the split page above). Release tracks on this page: alpha.
 - Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/container/vmware/clusters (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)

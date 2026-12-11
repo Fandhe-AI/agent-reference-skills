@@ -138,12 +138,13 @@ Content options for a version module: `content_file` (preferred, local file) or 
 - When bundling with Wrangler but uploading another way, copy all `wrangler.json` config (especially `compatibility_date` and flags) into your Terraform/API request.
 - Queue consumers are configured on the queue resource, not via Worker bindings.
 - Durable Objects: migrations apply with deployments, so a Version cannot bind a Durable Object before a deployment exists. The first Terraform apply fails; comment out the binding, apply, uncomment it, comment out `migrations`, apply again. Often better to manage only `cloudflare_worker` / `cloudflare_workers_deployment` and use Wrangler for versions.
-- Versions are immutable and append-only; changes to `cloudflare_worker_version` force replacement without deleting the previous version. Deleting the parent `cloudflare_worker` deletes all versions.
+- Versions are immutable and append-only; changes to `cloudflare_worker_version` force replacement; Terraform does not delete the previous version. Previous versions are still subject to version retention (see limits.md), so Cloudflare can delete older versions that are not deployed. Deleting the parent `cloudflare_worker` deletes all versions.
 - Import: `terraform import cloudflare_worker_version.my_worker_version <account_id>/<worker_id>/<version_id>`; state always populates `content_base64`, so with `content_file` in config expect an in-place update (not replacement) if `content_sha256` matches.
 - The beta Workers API (`POST .../workers/workers`, `.../versions`, then `.../scripts/<name>/deployments`) and the `cloudflare-typescript` SDK script are described in the source but not reproduced here; the multipart upload API is the stable one. Python Workers need content type `text/x-python` and the `python_workers` compatibility flag.
 - Workers for Platforms user Workers upload to `/workers/dispatch/namespaces/$DISPATCH_NAMESPACE/scripts/$SCRIPT_NAME`.
 - Source note: the Terraform example hardcodes `compatibility_date = "2025-02-21"` with the comment "Set this to today's date".
 - For wrangler-driven deploys, see the cloudflare-wrangler skill.
+- Source: https://developers.cloudflare.com/workers/platform/infrastructure-as-code/ (cloudflare-docs production 9849621, fetched 2026-12-10)
 
 ## Related
 

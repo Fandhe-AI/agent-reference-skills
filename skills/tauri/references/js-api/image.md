@@ -53,7 +53,7 @@ tauri = { version = "2", features = ["image-png"] }
 - All commands used by this module are part of the default-enabled `core:image:default` permission set.
 - Values of type `JsImage` must go through `transformImage` before being placed in `invoke` arguments; an `Image` instance is not serializable on its own.
 - Tauri (Rust core + system WebView). Not Electron's API (`nativeImage`); see the electron skill for Electron.
-- Source: `tauri-apps/tauri@tauri-v2.12.4` `packages/api/src/image.ts`.
+- Source: `tauri-apps/tauri@tauri-v2.13.0` `packages/api/src/image.ts` (unchanged since 2.12.4).
 
 ## Related
 

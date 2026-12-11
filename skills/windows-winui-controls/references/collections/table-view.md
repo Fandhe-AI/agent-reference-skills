@@ -123,6 +123,16 @@ A template column for custom cell content (set `SortMemberPath` to keep it sorta
 - The official guide also covers custom comparers, edit events and validation, appearance, tooltips, and keyboard support; read the source page for those.
 - Source: https://learn.microsoft.com/en-us/windows/apps/develop/ui/controls/table-view (fetched 2026-11-14; page ms.date not re-checked). Index: https://learn.microsoft.com/en-us/windows/apps/develop/ui/controls/ (fetched 2026-11-14).
 
+### Later experimental releases (release notes only)
+
+The official TableView guide (ms.date not changed since the 2026-11-14 fetch) still describes 2.5.4-experimental, so the 2.5.4 limitations and the item-property-change note above are the guide's wording. The Windows App SDK release notes record these later additions; member names below are verbatim from the notes and were not checked against the experimental WinMDs.
+
+- 2.6.6-experimental: `TableViewSource.ParentBy` builds a row hierarchy from item and parent keys and `ClearParentBy` removes it; `TableViewRow.Level`, `IsExpandable`, and `IsExpanded` expose depth and expansion state; `TableView.ExpandAllRows` / `CollapseAllRows` expand or collapse the hierarchy.
+- 2.6.6-experimental: `TableViewSource.IsLiveShaping` lets apps opt in to automatically updating sorting, filtering, grouping, and hierarchy when item properties change.
+- 2.6.6-experimental: `TableViewColumn.CellContextFlyout` and `TableViewColumn.HeaderContextFlyout` provide context menus for cells and column headers; `TableViewRowAutomationPeer` exposes row expansion and collapse to UI Automation.
+- 2.7.1-experimental: `TableView.ColumnHeaderStyle`, `TableViewColumn.HeaderStyle`, and the new `TableViewColumnHeader` control let apps style column headers; double-click column auto-fit was added.
+- Source: https://learn.microsoft.com/en-us/windows/apps/windows-app-sdk/release-notes/windows-app-sdk-2-0 (fetched 2026-12-10).
+
 ## Related
 
 - [items-view.md](./items-view.md)

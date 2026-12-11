@@ -1,6 +1,8 @@
-<!-- source: https://platform.claude.com/docs/en/build-with-claude/claude-on-vertex-ai / last verified: 2026-08-07 -->
+<!-- source: https://platform.claude.com/docs/en/build-with-claude/claude-on-vertex-ai / last verified: 2026-12-10 -->
 
 # Claude on Google Cloud (Agent Platform / Vertex AI)
+
+The official page is now titled "Claude Models on Google Cloud (Google managed)". The other offering, Claude Models on Google Cloud (Anthropic managed) (Claude API operated by Anthropic, `claude.googleapis.com`), is in `claude-models-on-google-cloud-anthropic-managed.md`.
 
 Access Claude through Google Cloud's Agent Platform (formerly Vertex AI). API shape is nearly identical to the Messages API; `model` is part of the endpoint URL (not the body), and `anthropic_version: "vertex-2023-10-16"` is a body field (not a header).
 
@@ -28,7 +30,7 @@ curl https://aiplatform.googleapis.com/v1/projects/${PROJECT_ID}/locations/globa
 
 ## Options / Props
 
-Model IDs match Claude API names without prefixes (e.g. `claude-fable-5-1`, `claude-mythos-5-1` (limited availability), `claude-fable-5`, `claude-mythos-5`, `claude-opus-5-5`, `claude-opus-5`, `claude-opus-4-8`, `claude-sonnet-5-5`, `claude-sonnet-5`, `claude-haiku-5-5`), except older models which use `@version` suffixes (e.g. `claude-opus-4-5@20251101`, `claude-sonnet-4-5@20250929`, `claude-haiku-4-5@20251001`).
+Model IDs match Claude API names without prefixes (e.g. `claude-fable-5-2`, `claude-mythos-5-2` (limited availability), `claude-fable-5-1`, `claude-mythos-5-1` (limited availability), `claude-fable-5`, `claude-mythos-5`, `claude-opus-5-5`, `claude-opus-5`, `claude-opus-4-8`, `claude-sonnet-5-5`, `claude-sonnet-5`, `claude-haiku-5-5`), except older models which use `@version` suffixes (e.g. `claude-opus-4-5@20251101`, `claude-sonnet-4-5@20250929`, `claude-haiku-4-5@20251001`).
 
 Install: `pip install -U "anthropic[vertex]"` / `npm install @anthropic-ai/vertex-sdk`.
 
@@ -37,10 +39,14 @@ Install: `pip install -U "anthropic[vertex]"` / `npm install @anthropic-ai/verte
 - Endpoint types: **global** (dynamic routing, no premium, recommended), **multi-region** (`"us"`/`"eu"`, dynamic within a geography, 10% premium), **regional** (e.g. `"us-east5"`, single-region, 10% premium; specific regional endpoints support Sonnet 4.6 and earlier only — newer models use global/multi-region).
 - Supported: Messages API, prompt caching, thinking, tool use (bash/computer use/memory/text editor), web search tool, citations, structured outputs.
 - Not supported: URL image/document sources, Files API, server-side code execution/web fetch/advisor, Agent Skills, MCP connector, programmatic tool calling, Message Batches/Models/Admin/Compliance/Usage APIs, Claude Managed Agents, server-side fallback.
-- Context window: 1M tokens on Fable 5.1, Fable 5, Opus 5.5/5/4.8/4.7/4.6, Sonnet 5.5/5/4.6, Haiku 5.5; 200k on other models (e.g. Sonnet 4.5). Payload limit: 30 MB.
+- Context window: 1M tokens on Fable 5.2, Mythos 5.2, Fable 5.1, Fable 5, Opus 5.5/5/4.8/4.7/4.6, Sonnet 5.5/5/4.6, Haiku 5.5; 200k on other models (e.g. Sonnet 4.5). Payload limit: 30 MB.
 - Claude Code からの Bedrock/Vertex/Foundry 利用は anthropic-claude-code-deploy スキルを参照。
+
+- For models earlier than Claude 4.6, the Agent Platform ID replaces the hyphen before the snapshot date with `@` (e.g. `claude-haiku-4-5@20251001`); Claude 4.6 and later use Claude API IDs.
+- Source: https://platform.claude.com/docs/en/build-with-claude/claude-on-vertex-ai and https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed (retrieved 2026-12-10)
 
 ## Related
 
 - [claude-in-microsoft-foundry.md](./claude-in-microsoft-foundry.md)
+- [claude-models-on-google-cloud-anthropic-managed.md](./claude-models-on-google-cloud-anthropic-managed.md)
 - [claude-platform-on-aws.md](./claude-platform-on-aws.md)

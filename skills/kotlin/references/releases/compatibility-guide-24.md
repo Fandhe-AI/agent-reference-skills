@@ -44,7 +44,7 @@ These definitions apply to pure Kotlin only (compatibility from Java is out of s
 | Change default use-site target selection for annotations (KTLC-391) | binary | 2.2.0 warning when targets change; 2.4.0 new defaulting rule enabled |
 | Forbid implicit references to inaccessible types from indirect dependencies (KTLC-384) | source | 2.3.0 warning; 2.4.0 error |
 | Enforce Jakarta nullability annotations (`jakarta.annotation.Nullable` / `Nonnull`) (KTLC-285) | source | 2.2.0 warning; 2.4.0 error |
-| Report misplaced type arguments in callable reference qualifiers (KTLC-388) | source | 2.4.0 warning |
+| Report misplaced type arguments in callable reference qualifiers (KTLC-388) | source | 2.4.0 warning; 2.5.0 error |
 | Report errors for `::class` on reified type parameters with nullable upper bounds (KTLC-370) | source | 2.3.0 warning; 2.4.0 error |
 | Prohibit initialization before declaration in anonymous object `init` blocks (KTLC-290) | source | 2.2.20 warning; 2.4.0 error |
 | Enforce exhaustiveness for `when` with non-abstract Java sealed classes (KTLC-366) | source | 2.3.0 warning; 2.4.0 error |
@@ -75,13 +75,13 @@ Annotation defaulting detail: without an explicit use-site target the compiler n
 | Change | Type | Deprecation cycle |
 | --- | --- | --- |
 | Remove legacy Kotlin/JS compiler type selection APIs; deprecate `KotlinJsCompilerType` and `KotlinProjectExtension.js()` overloads with a compiler type (use `js {}`) (KT-64275, KT-84753) | source | 1.8.0 deprecate constants; 2.4.0 remove, warn on remaining |
-| Deprecate `sourceSets` in `KotlinAndroidProjectExtension` (use `android { sourceSets { ... } }`) (KT-74451) | source | 2.4.0 warning |
+| Deprecate `sourceSets` in `KotlinAndroidProjectExtension` (use `android { sourceSets { ... } }`) (KT-74451, KT-88380) | source | 2.4.0 warning; 2.5.0 error (also the `KotlinAndroidExtension` interface; use built-in Kotlin in AGP) |
 | Remove consumable configurations for Kotlin/Native Apple frameworks (KT-74503, KT-82230) | source | 2.4.0 removed |
 | Remove deprecated task, compilation, and DSL APIs from KGP (KT-85509) | source | 2.4.0 removed |
-| Deprecate `shrunkClasspathSnapshot` in `ClasspathSnapshotBasedIncrementalCompilationApproachParameters` (KT-75837) | source | 2.4.0 warning |
+| Deprecate `shrunkClasspathSnapshot` in `JvmSnapshotBasedIncrementalCompilationConfiguration` (KT-75837, KT-83937) | source, behavioral | 2.4.0 warning; 2.5.0 error |
 | Remove redundant ABI validation Gradle DSL elements (KT-80685) | source | 2.4.0 removed |
 | Obsolete Compose compiler Gradle plugin options now error (KT-85343) | source | 2.0.20 / 2.1.0 warnings; 2.4.0 errors |
-| Obsolete Kotlin/Native Gradle task APIs now error; `KotlinNativeLink.compilation` removed (KT-85510) | source | 2.4.0 error / removed |
+| Obsolete Kotlin/Native Gradle task APIs now error; `KotlinNativeLink.compilation` removed (KT-85510, KT-88813) | source, binary | 2.4.0 error / removed; 2.5.0 remove the deprecated Kotlin/Native Gradle task APIs |
 | Case mismatches in compiler argument values report a warning in the Build tools API (KT-86059) | source | 2.4.20 warning |
 
 KGP APIs removed in 2.4.0 (KT-85509), grouped as in the guide:
@@ -94,13 +94,14 @@ KGP APIs removed in 2.4.0 (KT-85509), grouped as in the guide:
 
 ABI validation DSL migration: configure report settings directly in `abiValidation {}` instead of `abiValidation { legacyDump { ... } }`, remove `abiValidation { klib { enabled = ... } }`, use `keepLocallyUnsupportedTargets` instead of `klib.keepUnsupportedTargets`.
 
-Compose compiler Gradle plugin options that now error: `generateFunctionKeyMetaClasses`, `enableIntrinsicRemember`, `enableNonSkippingGroupOptimization`, `enableStrongSkippingMode`, `stabilityConfigurationFile`, `ComposeFeatureFlag.StrongSkipping`, `ComposeFeatureFlag.IntrinsicRemember`. Use `featureFlags` and `stabilityConfigurationFiles` instead.
+Compose compiler Gradle plugin options that now error: `generateFunctionKeyMetaClasses`, `enableIntrinsicRemember`, `enableNonSkippingGroupOptimization`, `enableStrongSkippingMode`, `stabilityConfigurationFile`, `ComposeFeatureFlag.StrongSkipping`, `ComposeFeatureFlag.IntrinsicRemember` (the last two are removed in 2.5.0). Use `featureFlags` and `stabilityConfigurationFiles` instead. `ComposeFeatureFlag.OptimizeNonSkippingGroups` and `ComposeFeatureFlag.PausableComposition` are deprecated in 2.4.0 (features enabled by default) and raised to errors in 2.5.0.
 
 ## Notes
 
 - The guide's language items carry KTLC issue IDs; tool items carry KT IDs (YouTrack).
 - The `-language-version` / `-api-version` mechanics are described in `kotlin-evolution-principles.md`.
 - Items marked 2.4.20 (case mismatch in compiler argument values) were added after the 2.4.0 release.
+- 2.5.0 follow-up cycles (several 2.4.0 warnings become errors, Compose `StrongSkipping` / `IntrinsicRemember` options removed): the table rows above were updated on 2026-12-10 from `JetBrains/kotlin-web-site` commit `d37bdfc24c84752337ad01c57d18f3df7ee0e2e0`; see the 2.5.x guide for new items.
 
 ## Related
 

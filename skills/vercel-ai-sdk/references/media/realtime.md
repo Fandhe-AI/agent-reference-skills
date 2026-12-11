@@ -20,7 +20,7 @@ Flow:
 1. The model streams audio, text, and tool calls back to the browser.
 1. Tool calls are handled by your application with `onToolCall`.
 
-For continuous **OpenAI Live** conversations, use an application-owned WebSocket relay or optional WebRTC via `api.session`. Live uses client delegation: your application handles delegated work and submits context rather than using the turn-based tool loop below. See the `experimental_useRealtime` reference for SDP setup, server-owned permissions, capture ownership, and graceful close.
+For continuous **OpenAI Live** conversations, use an application-owned WebSocket relay or optional WebRTC via `api.session`. With AI Gateway (live models), the browser can also connect straight to the Gateway with a token from `api.token`. Live uses client delegation: your application handles delegated work and submits context rather than using the turn-based tool loop below. See the `experimental_useRealtime` reference for SDP setup, server-owned permissions, capture ownership, and graceful close.
 
 ## Signature / Usage
 
@@ -303,7 +303,7 @@ Mistral voice agents use `mistral.experimental_realtime('mistral-small-latest')`
 - Experimental: realtime (`experimental_realtime`, `experimental_useRealtime`, `experimental_getRealtimeToolDefinitions`) may change in patch releases.
 - This page covers realtime through AI SDK provider packages and AI Gateway, not the raw provider realtime APIs. For the raw OpenAI Realtime API (WebRTC / WebSocket / SIP) see openai-realtime-audio and openai-api-core; for AI Gateway platform settings see vercel.
 - Model IDs here (`gpt-realtime`, `gpt-realtime-2.1`, `openai/gpt-realtime-2`, `gemini-3.1-flash-live-preview`, `grok-voice-latest`, `mistral-small-latest`) are copied verbatim from the official page as of ai 7.0.173.
-- Source: https://ai-sdk.dev/docs/ai-sdk-core/realtime (ai@7.0.173)
+- Source: https://ai-sdk.dev/docs/ai-sdk-core/realtime (ai@7.1.4, retrieved 2026-12-10)
 
 ## Related
 

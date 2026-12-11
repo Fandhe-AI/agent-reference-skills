@@ -18,12 +18,38 @@ fn json_ld(json: impl Into<String>) -> Node
 fn attr_if(cond: bool, name: &str) -> Option<(String, String)>
 fn attr_if_value(cond: bool, name: &str, value: impl Into<String>) -> Option<(String, String)>
 
-// URL / イベントハンドラ属性の検証（イシュー #373。fandhe-frontend-core 0.4.3 で crate ルートから公開）
+// URL / イベントハンドラ属性の検証（イシュー #373。fandhe-frontend-core 0.4.3 以降で crate ルートから公開）
 const URL_ATTRS: &[&str]
 fn is_url_attr(name: &str) -> bool
 fn is_event_handler_attr(name: &str) -> bool
 fn is_safe_url(value: &str) -> bool
 fn is_safe_srcset(value: &str) -> bool
+
+// SEO 用 head ノード部品（fandhe-frontend-core 0.4.4 で追加、twitter_site / image_alt は 0.4.5、image_size は 0.4.6。イシュー #3902。既存 API は変更せず追加のみ）
+struct SeoHead
+impl SeoHead {
+    fn new(title: impl Into<String>, description: impl Into<String>, canonical: impl Into<String>) -> Result<Self, SeoError>
+    fn site_name(self, site_name: impl Into<String>) -> Self
+    fn locale(self, locale: impl Into<String>) -> Self
+    fn og_type(self, og_type: impl Into<String>) -> Self
+    fn image(self, image: impl Into<String>) -> Result<Self, SeoError>
+    fn image_alt(self, alt: impl Into<String>) -> Self
+    fn image_size(self, width: u32, height: u32) -> Self
+    fn twitter_card(self, card: TwitterCard) -> Self
+    fn twitter_site(self, site: impl Into<String>) -> Self
+    fn twitter_site_id(self, site_id: impl Into<String>) -> Self
+    fn noindex(self, noindex: bool) -> Self
+    fn nodes(&self) -> Vec<Node>
+}
+#[non_exhaustive] enum SeoError { InvalidUrl { field: &'static str, reason: &'static str } }
+#[non_exhaustive] enum TwitterCard { Auto /* 既定 */, Summary, SummaryLargeImage, Off }
+```
+
+```rust
+use fandhe_frontend_core::{render, SeoHead};
+let seo = SeoHead::new("Title", "Desc", "https://example.com/a").unwrap();
+let html: String = seo.nodes().iter().map(render).collect();
+assert!(html.contains(r#"<link rel="canonical" href="https://example.com/a">"#));
 ```
 
 ```rust
@@ -48,6 +74,9 @@ assert_eq!(render(&node), r#"<p class="greeting">hello</p>"#);
 | `URL_ATTRS` / `is_url_attr` | const / fn | URL を値に取る属性（`href` / `src` 等）の判定。該当属性の値は `is_safe_url` を通過したものだけが出力される |
 | `is_safe_url` / `is_safe_srcset` | fn | URL・`srcset` 値の許可スキーム検証。`javascript:` 等の危険スキームは不合格（属性ごと出力から省略） |
 | `is_event_handler_attr` | fn | `on` で始まるイベントハンドラ属性の判定。該当する場合は値によらず出力しない |
+| `SeoHead` | struct | description・canonical・Open Graph・Twitter カードの `<head>` 内ノード列を `nodes()` で 1 回で組むビルダー。`<title>` は出さず（title は `og:title` / `twitter:title` のみ）、出力は `el` だけで `raw_html` を使わない。`og:url` は canonical と同値。canonical・画像 URL は構築時に絶対 http/https URL として検査する（canonical はフラグメント不可、画像は可）。`image_alt` は画像があるときだけ `og:image:alt`（Twitter カード有効なら `twitter:image:alt` も）を出す。`image_size` は画像があるときだけ `og:image:width` / `og:image:height` を出し、Twitter カードの設定に関係なく `twitter:*` は出さない（値は検査しない）。`twitter_site`（`@username`）と `twitter_site_id`（数値 ID）は排他で後の呼び出しが前を上書きし、Twitter カードが有効なときだけ出す。値の構文は検証せず属性値として既定エスケープされる |
+| `SeoError` | enum | `#[non_exhaustive]`、`InvalidUrl { field, reason }`。`SeoHead::new` / `SeoHead::image` の URL 検証エラー。`field` は `"canonical"` / `"image"`、`reason` は入力値を含まない固定文言 |
+| `TwitterCard` | enum | `#[non_exhaustive]`、`Auto`（既定。画像があれば `summary_large_image`、なければ `summary`）/ `Summary` / `SummaryLargeImage`（画像未設定なら `summary` へフォールバック）/ `Off`（`twitter:*` を出さない） |
 
 ## タグショートカット
 
@@ -70,6 +99,9 @@ assert_eq!(render(&node), r#"<div class="card"><p>hello</p></div>"#);
 - ハイドレーション支援 API（`find_attr_values`/`find_nav_targets`、[ハイドレーション API](./hydration-api.md)）・状態管理（`fandhe-frontend-interactive`）・イベントハンドラ API は本設計のスコープ外
 - 本ページが記す API は「凍結」表記だが、これは初期リリース時点の API 表面の安定性を指す。`el_owned`/`json_ld`/`attr_if`/`attr_if_value` はその後の追加であり、既存シグネチャの変更は伴わない
 - `fandhe-frontend-core` は `keyed`（`keyed_list()`/`KeyedListError`/`BIND_LIST_ATTR`/`KEY_ATTR`。構造変化を伴うリストを表現する唯一の経路）と `bind`（`bind_text`/`bind_attr_token`/`bind_class_token` 等、部分再描画向けの束縛点マーカー）も提供する。詳細は [keyed_list API](./keyed-list-api.md) / [束縛 (binding) API](./binding-api.md) を参照
+
+- `SeoHead` の URL 検証は外部依存なしの自前検査。スキームは `http` / `https`、ASCII の可視文字のみ、userinfo・IPv6 リテラル・`xn--` の国際化ドメイン・先頭ゼロ付きポートは不可（受理条件の全文は `SeoHead` の rustdoc）。`image()` は http も受理するが、X Developer Policy はカードのアセットに HTTPS を求めるため、Twitter カードでは https の画像 URL を渡す。`nodes()` の出力順は description・robots・canonical・og:*・twitter:* で決定的。`nodes()` は `<head>` の子ノード列で、`<head>` に差し込んで `html` ノードを組み `(path, Node)` として `generate_pages`（`fandhe-frontend-server`）へ渡す。`fandhe-frontend-app` の `Document::head_node` / `Document::to_node` でもよい（[app API](./app-api.md)）
+- Source: https://crates.io/crates/fandhe-frontend-core/0.4.6 の `src/seo.rs` / `src/lib.rs`（0.4.3 → 0.4.6 の `src/` の `pub` 行差分は `SeoHead` / `SeoError` / `TwitterCard` の追加のみ、取得 2026-12-10）。公式設計書 https://github.com/Fandhe-AI/fandhe-frontend/blob/94b47bc782bd7a88549b8893fe3cadd9ff09afea/docs/api/component-api.md（pin SHA `94b47bc`）
 
 ## Related
 

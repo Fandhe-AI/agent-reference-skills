@@ -104,7 +104,7 @@ Exports:
 |------|------|---------|-------------|
 | `maxAlarmMemoryLimitStrikes` | `number` | `3` | Consecutive memory-limit resets before the breaker deletes recovery jobs. |
 
-`LifecycleObject` host hooks: `onStart(props?)`, `onRequest(request)`, `onAlarm()`, `onJob(context)`, `onAlarmMemoryLimit(context)`. It is the default type parameter of `getCurrentAgent()`.
+`LifecycleObject` host hooks: `onStart(props?)`, `onRequest(request)`, `onFetchError(request, error)` (`Response | void` or a promise; replaces the default `500`, or the `1011` close for an upgrade; see lifecycle.md), `onAlarm()`, `onJob(context)`, `onAlarmMemoryLimit(context)`. It is the default type parameter of `getCurrentAgent()`.
 
 `DurableObjectCapability<Props>` hooks (all optional, run outside the host context):
 
@@ -147,6 +147,7 @@ Connection types: `Connection<TState>` (a `WebSocket` with `id`, `uri`, read-onl
 - Events emitted before startup finishes are held. On a plain Durable Object, each event is published to an `agents:*` diagnostics channel chosen by the `type` prefix (unknown prefixes go to `agents:lifecycle`) with `agent`, `name`, and `timestamp` added.
 - Routing between Lifecycles needs a host-provided transport (the `Agent` class provides one for sub-agents). On a plain Durable Object `source` is `undefined`, `toRoot()` delivers to the capability's own `onRoute()`, and `to()` throws.
 - A capability owning its sockets must recognize them via the hibernation attachment and return `true` only for its own; `WebSockets` is an upgrade catch-all, so `EchoSockets` is offered each upgrade first whatever the install order. For most clients use the `WebSockets` capability.
+- Source: https://developers.cloudflare.com/agents/runtime/lifecycle/api-reference/ (cloudflare-docs production 9849621, fetched 2026-12-09)
 
 ## Related
 

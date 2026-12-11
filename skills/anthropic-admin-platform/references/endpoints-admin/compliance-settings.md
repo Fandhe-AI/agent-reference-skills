@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/api/organization/compliance_settings / last verified: 2026-10-17 -->
+<!-- source: https://platform.claude.com/docs/en/api/organization/compliance_settings / last verified: 2026-12-10 -->
 
 # Compliance Settings Admin API
 
@@ -61,6 +61,8 @@ Response (200):
 - Setting `state` to `enabled` turns on the Compliance API and begins capturing organization activity events. Setting it to `disabled` turns both off.
 - A request that sets `state` to its current value succeeds and leaves the resource unchanged.
 - A `disabled` request stays in effect until a later `enabled` request or the organization's next provisioning action that enables Access Transparency (which also enables the Compliance API); such provisioning, including re-runs, re-enables it even after a `disabled` request. Automated provisioning never disables compliance settings.
+- Errors (`error.details.error_code`): `compliance_api_in_use` (400; the Compliance API cannot be disabled because the organization has a feature that requires it, the message names it; contact Anthropic support); `sandbox_egress_restricted` (403; the request came from a Claude sandbox with restricted network access, send it from outside or from a sandbox with unrestricted network access).
+- Source: https://platform.claude.com/docs/en/api/organization/compliance_settings (retrieved 2026-12-10)
 
 ## Related
 

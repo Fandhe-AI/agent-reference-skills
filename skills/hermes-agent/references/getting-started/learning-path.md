@@ -18,7 +18,7 @@ Navigate Hermes Agent documentation by experience level or specific use case.
 | Telegram / Discord Bot | Messaging platform deployment, optional voice mode |
 | Task Automation | Cron scheduling, batch jobs, chained agent actions |
 | Custom Tools / Skills | Tool development, reusable skill packages |
-| Team of specialist Bots | Named Bots with their own model, memory, skills, routines, and chats; group chats and `@mentions` (Desktop → Profiles → Bot Mode → Cron → Multi-connection Desktop) |
+| Team of specialist agents | Named agents with their own model, memory, skills, routines, and chats; group chats and `@mentions` (Desktop → Agents → Agents view → Cron → Multi-connection Desktop) |
 | Model Training | Reinforcement learning fine-tuning pipeline (Atropos) — Quickstart → Configuration → Atropos RL Environments (external) → Provider Routing → Architecture |
 | Python Library Integration | Programmatic API usage — Installation → Quickstart → Python Library Guide → Architecture → Tools → Sessions |
 
@@ -31,7 +31,7 @@ Directory of major capability areas (each has dedicated documentation):
 | Tools | Built-in tools the agent can call (file I/O, search, shell, etc.) |
 | Skills | Installable plugin packages that add new capabilities |
 | Memory | Persistent memory across sessions |
-| Bot Mode | Named specialist Bots with persistent chats, routines, group chats, and `@mentions` |
+| Agents | Named specialist agents with persistent chats, routines, group chats, and `@mentions` |
 | Context Files | Feed files and directories into conversations |
 | MCP | Connect to external tool servers via Model Context Protocol |
 | Cron | Schedule recurring agent tasks |
@@ -55,6 +55,7 @@ Directory of major capability areas (each has dedicated documentation):
 
 - Three navigation entry points are provided on the page: by experience level, by use-case goal, and a full feature overview table.
 - The learning path page links directly to each feature's detailed documentation section.
+- Source: https://hermes-agent.nousresearch.com/docs/getting-started/learning-path (pinned to v1.0.0, retrieved 2026-12-09)
 - First-time provider setup: `hermes setup --portal` — one OAuth covers a model plus the four Tool Gateway tools (search / image / TTS / browser).
 - For custom tools, start with plugins; the Adding Tools developer page is for built-in Hermes core development.
 - Starting points by level: Beginner reads Installation, Quickstart, CLI Usage, Configuration; Intermediate reads Sessions, Messaging, Tools, Skills, Memory, Cron; Advanced reads Architecture, Adding Tools, Creating Skills, Contributing.
@@ -63,5 +64,5 @@ Directory of major capability areas (each has dedicated documentation):
 
 - [Installation](./installation.md)
 - [Quickstart](./quickstart.md)
-- [Bot Mode](../user-guide/bot-mode.md)
+- [Agents view](../user-guide/bot-mode.md)
 - [Slash Commands](../cli/slash-commands.md)

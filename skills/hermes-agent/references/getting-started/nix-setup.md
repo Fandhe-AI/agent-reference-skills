@@ -66,8 +66,8 @@ Core options of `services.hermes-agent` (NixOS module; the Home Manager module s
 | `extraArgs` | `listOf str` | `[]` | Extra args for `hermes gateway` |
 | `extraPackages` | `listOf package` | `[]` | Extra packages available to the agent |
 | `extraPlugins` | `listOf package` | `[]` | Directory plugin packages symlinked into `$HERMES_HOME/plugins/` (each needs `plugin.yaml`) |
-| `extraPythonPackages` | `listOf package` | `[]` | Python packages added to PYTHONPATH for entry-point plugin discovery |
-| `extraDependencyGroups` | `listOf str` | `[]` | pyproject.toml optional extras added to the groups `package` already ships (e.g. `["google-meet"]`) |
+| `extraPythonPackages` | `listOf package` | `[]` | Python packages added to the sealed venv for entry-point plugin discovery. Use the selected package’s `python.pkgs` |
+| `extraDependencyGroups` | `listOf str` | `[]` | pyproject.toml optional extras added to the groups `package` already ships (e.g. `["mistral"]`) |
 | `restart` / `restartSec` | `str` / `int` | `"always"` / `5` | systemd `Restart=` / `RestartSec=` (not used on macOS) |
 | `backend.mode` | `enum ["none" "serve" "dashboard"]` | `"none"` | Runs the process a remote Desktop connection and the dashboard connect to. `serve` gives `/api/ws` and `/api/pty`; `dashboard` also serves the browser panel. Not usable with `container.enable` |
 | `backend.host` / `backend.port` | `str` / `port` | `"127.0.0.1"` / `9119` | Bind address (non-loopback starts the authentication gate) / port |
@@ -98,7 +98,7 @@ Groups the `default` package already ships (naming one in `extraDependencyGroups
 |-------|-----------------|
 | `messaging` | Discord, Telegram, Slack |
 | `matrix` | Matrix/Element (Linux only) |
-| `dingtalk` / `feishu` | DingTalk / Feishu/Lark |
+| `feishu` | Feishu/Lark |
 | `voice` | Local speech-to-text (faster-whisper) |
 | `edge-tts` / `tts-premium` | Edge TTS / ElevenLabs TTS |
 | `anthropic` / `bedrock` / `azure-identity` | Native Anthropic SDK / AWS Bedrock / Azure Entra ID |
@@ -119,15 +119,65 @@ Groups the `default` package already ships (naming one in `extraDependencyGroups
 - Update with `nix flake update hermes-agent` then `sudo nixos-rebuild switch` (NixOS) or `home-manager switch` (Home Manager). In container mode only the `current-package` symlink changes.
 - Dev shell: `nix develop` provides an editable Python venv with the `dev` group on the interpreter `pm/lock.json` pins; `HERMES_PYTHON` and `VIRTUAL_ENV` point at it (no `PYTHONPATH` needed) and the shell hook uses pnpm. `nix flake check` runs the flake checks.
 - `services.hermes-agent.installPackage` was removed in favor of `programs.hermes-agent` (Home Manager).
-- Source: https://hermes-agent.nousresearch.com/docs/getting-started/nix-setup (pinned to v0.23.1)
+- Source: https://hermes-agent.nousresearch.com/docs/getting-started/nix-setup (pinned to v1.0.0, retrieved 2026-12-09)
 
 ### Changes in v0.23 (from v0.22.2)
 
 - `extraDependencyGroups` / `extraPythonPackages` (and `pkgs.hermes-agent.override { extraDependencyGroups = [ ... ]; }`) only add to the groups the selected package ships. The `default` package already ships `messaging`, `voice`, `exa` and the other listed groups, so naming those changes nothing. For a smaller build use `package = inputs.hermes-agent.packages.${system}.minimal;` (or `#messaging`), or `.override { defaultDependencyGroups = [ ]; }` to drop the shipped groups. The official troubleshooting table still suggests `extraDependencyGroups = [ "messaging" ]` for `No adapter available for discord`; with the `default` package that has no effect, so prefer the `#messaging` / `minimal` package route.
 - Dev shell: `hermes` stays your installed Hermes; `hermes-checkout` runs the checkout's code with the same arguments. Use a separate `HERMES_HOME` when a change touches stored state, because both read the same one by default.
 - A Desktop running on the same host attaches to the gateway itself via `hermes gateway ensure`; only a remote Desktop connection and the dashboard need `backend.mode`.
-- Webapp: the package ships the Webapp prebuilt. Enable it with `settings.webapp = { enabled = true; host = "127.0.0.1"; port = 9120; }` (with `gateway.enable = true`) and open it with `hermes webapp`. A non-loopback `host` or a `public_url` needs one of the dashboard's sign-in providers. The wrapper points `HERMES_WEBAPP_DIST` at the bundle, so `hermes webapp --force-build` has nothing to rebuild. `nix build .#webapp` builds it alone.
+- Webapp: the package ships the Webapp prebuilt. Enable it with `settings.webapp = { enabled = true; host = "127.0.0.1"; port = 9120; }` (with `gateway.enable = true`) and open it with `hermes webapp`. A non-loopback `host` or a `public_url` needs one of the Webapp sign-in providers (see the Webapp auth page). The wrapper points `HERMES_WEBAPP_DIST` at the bundle, so `hermes webapp --force-build` has nothing to rebuild. `nix build .#webapp` builds it alone.
 - After a `pnpm-lock.yaml` change that adds, removes or re-resolves a package, run `nix run .#update-pnpm-lockfile` from the checkout to refresh `nix/pnpm-deps-hash` (otherwise every frontend build fails with a hash mismatch).
+
+### Changes in v1.0
+
+- `extraPythonPackages`: the package and its Python dependencies join the sealed venv, so Hermes imports them however it is started, and `hermes plugins enable` admits a plugin that needs them. `importlib.metadata` discovers the entry point at session start. A package that ships a distribution the venv already has fails the build: remove it from `extraPythonPackages`.
+- The `dingtalk` group is no longer in the shipped-groups table (DingTalk is a Hermes Labs plugin in v1.0.0), and the `google-meet` extra no longer exists: drop it from `extraDependencyGroups`. Meet support is the `google-meet` catalog plugin (https://github.com/NousResearch/hermes-official-plugins/tree/main/google-meet), which brings its own Python dependencies (Playwright, `websockets`); on Nix add the plugin through `extraPlugins` and Playwright through `extraPythonPackages` (`websockets` already ships with Hermes), e.g. `extraPythonPackages = with config.services.hermes-agent.package.python.pkgs; [ playwright ];`. The official examples that used `google-meet` now use `mistral`.
+
+### Moving the backend to the gateway
+
+The `hermes-backend` unit (or launchd agent) that `backend.mode` runs is a second copy of Hermes beside the gateway: chats started in it run in its own process. The gateway's Webapp can serve the backend's address instead, so every chat runs in the gateway. `hermes gateway migrate --backends --apply` does not do this on Nix: the unit is generated by Nix and the configuration is declarative (`hermes config set` is blocked), so it exits 6 (also with `--detach`, which starts nothing) and changes nothing; an exit 3 means something blocks the move, and it prints no steps until you fix what it names. Make the change in your Nix configuration instead. Turn the backend off and give its address to the Webapp:
+
+```nix
+{
+  services.hermes-agent = {
+    enable = true;
+    backend.mode = "none";      # was "serve" or "dashboard"; removes the hermes-backend unit
+    settings.webapp = {
+      enabled = true;
+      host = "127.0.0.1";       # the old backend.host
+      port = 9119;              # the old backend.port
+      # public_url = "https://dashboard.example.com";  # only when the backend had one (below)
+    };
+  };
+}
+```
+
+On Home Manager, keep `gateway.enable = true` (the NixOS module always runs the gateway). Then rebuild, and restart the gateway: a changed `config.yaml` alone does not restart it, and it reads `webapp` when it starts.
+
+```bash
+# NixOS
+sudo nixos-rebuild switch
+sudo systemctl restart hermes-agent
+
+# Home Manager on Linux
+home-manager switch
+systemctl --user restart hermes-agent
+
+# Home Manager on macOS
+home-manager switch
+launchctl kickstart -k gui/$(id -u)/org.nix-community.home.hermes-agent
+```
+
+Check it with `hermes webapp --status` (a gateway that has just restarted takes a few seconds to serve the address: if it prints "The gateway is not running", wait 5 seconds and run it again) and `hermes gateway migrate --backends --dry-run` (no backend left), then open the old address in a browser (the public `https://` one when there is one) and sign in.
+
+- **A public address.** A backend reached through a proxy or tunnel at its own `https://` hostname has that address in `HERMES_DASHBOARD_PUBLIC_URL` or `settings.dashboard.public_url`. The Webapp reads neither: it builds its sign-in callback on `webapp.public_url`. When `settings.webapp.public_url` is unset, set it to the address the backend actually used, the first of these that is an `http://` or `https://` URL (a blank or malformed value is skipped): `HERMES_DASHBOARD_PUBLIC_URL` (from `environment` or `environmentFiles`, which the module writes into the Hermes home's `.env`), then `settings.dashboard.public_url`. `settings.dashboard.trusted_proxies` already applies to the Webapp.
+
+- **Sign-in.** Keep the sign-in the backend used, in `environmentFiles` (`HERMES_DASHBOARD_BASIC_AUTH_*`, `HERMES_DASHBOARD_OAUTH_CLIENT_ID`, `HERMES_DASHBOARD_OIDC_*`) or in `settings.dashboard`: the Webapp signs in with the same providers, and a non-loopback `host` needs one.
+- **The address.** `settings.webapp.host` takes `127.0.0.1`, `::1`, `localhost`, `0.0.0.0`, `::` or one IP address of this machine, not a hostname. A backend bound to a name (such as a Tailscale MagicDNS name) moves to that name's IP address. `settings.webapp` has no counterpart to `backend.waitFor` or `backend.interfaceName`: the gateway service waits up to 20 seconds for the address to be assigned to an interface, then keeps running without the Webapp until it restarts.
+- **Desktop.** With `backend.mode = "none"`, the `programs.hermes-agent.desktop` wrapper no longer points the app at the backend (`HERMES_DESKTOP_REMOTE_URL`), and `backend.sessionTokenFile` has no effect. The app attaches to the gateway on this machine instead.
+
+See "What clients notice after the move" on the Web Dashboard page.
 
 ## Related
 

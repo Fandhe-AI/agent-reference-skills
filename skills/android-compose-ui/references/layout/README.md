@@ -8,7 +8,7 @@
 | BoxWithConstraints | A composable that defines its own content according to the available space, based on incoming constraints or the current `LayoutDirection`. | [boxwithconstraints.md](./boxwithconstraints.md) |
 | Column | A layout composable that places its children in a vertical sequence. | [column.md](./column.md) |
 | ConstraintLayout | A layout that lets composables be placed relative to other composables using constraints, similar to the View-system `ConstraintLayout`. | [constraintlayout.md](./constraintlayout.md) |
-| FlexBox / Grid (experimental) | `FlexBox` and `Grid` are experimental, non-lazy layout composables in `androidx.compose.foundation.layout` inspired by CSS Flexbox and CSS Grid. | [flexbox-grid.md](./flexbox-grid.md) |
+| FlexBox / Grid | `FlexBox` and `Grid` are stable (1.13), non-lazy layout composables in `androidx.compose.foundation.layout` inspired by CSS Flexbox and CSS Grid. | [flexbox-grid.md](./flexbox-grid.md) |
 | FlowRow / FlowColumn | Layouts that fill items in a row/column and wrap to the next line when space runs out. | [flow-layout.md](./flow-layout.md) |
 | Intrinsic measurements (custom layout authoring) | When authoring a custom `Layout` or `LayoutModifier`, intrinsic width/height are approximated by default; override the intrinsic methods to report accurate values. | [intrinsic-measurements.md](./intrinsic-measurements.md) |
 | IntrinsicSize | An enum used with `Modifier.width` / `Modifier.height` to size content to its intrinsic minimum or maximum, letting siblings in a `Row`/`Column` match each other's size without a fixed value. | [intrinsicsize.md](./intrinsicsize.md) |

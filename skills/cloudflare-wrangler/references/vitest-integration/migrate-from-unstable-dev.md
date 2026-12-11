@@ -72,6 +72,8 @@ Types:
 - Service worker format is not supported; migrate to ES modules first (https://developers.cloudflare.com/workers/reference/migrate-to-module-workers/).
 - Adapted from the official docs: the "Before" example's callback is `async` here; the official page uses `await` inside a non-async arrow function.
 - Remove `UnstableDevWorker` imports; define types per write-your-first-test.
+- The official page now says `@cloudflare/vitest-plugin` isolates local storage per test file by default (it previously said per-test storage).
+- Source: https://developers.cloudflare.com/workers/testing/vitest-integration/migration-guides/migrate-from-unstable-dev/ (cloudflare-docs production `e254aca`, fetched 2026-12-10)
 
 ## Related
 

@@ -68,7 +68,7 @@ Glob patterns matching no files → modify or delete.
 
 ### 8. Redundant Patterns
 
-Patterns already covered by defaults or plugins → remove.
+Patterns already covered by defaults, added by an enabled plugin, or listed again with the production suffix (`pattern!`) → remove.
 
 ### 9. Missing Package Entry File
 
@@ -77,4 +77,4 @@ Patterns already covered by defaults or plugins → remove.
 ## Notes
 
 - Hint messages include the config location since 6.45.0 (for example `Remove from knip.json → ignoreDependencies`, `Refine knip.json → entry pattern (no matches)`, `Package entry file not found in packages/app/package.json`)
-- Source: https://knip.dev/reference/configuration-hints (knip@6.45.1 docs, retrieved 2026-11-14)
+- Source: https://knip.dev/reference/configuration-hints (knip@6.55.0 docs, retrieved 2026-12-10)

@@ -151,6 +151,8 @@ export const onRequest = async (context) => {
 - Cloudflare recommends Static Assets (Workers) over Pages, which lets you add Workflows directly to the same Worker; migration guide: https://developers.cloudflare.com/workers/static-assets/migration-guides/migrate-from-pages/ .
 - Service bindings are recommended for same-account calls: no public endpoint, no authentication to configure, direct method calls. The Workflow must be deployed as a standalone Workers project first.
 - Both the Pages project service binding and the HTTP approach require a deployed Worker; bind via dashboard as described in the cloudflare-pages skill (functions category, bindings-services; https://developers.cloudflare.com/pages/).
+- 2026-12 update of the official page: the `createInstance` method returns a `Response` containing the instance ID and `InstanceStatus`, the Pages Function types the service binding as `Service<WorkflowsService>`, the `fetch` approach reads the payload with `req.json()` and the Pages Function parses the response with `response.json()`. The `cf` tab of the Workflows API page recommends Workers with Static Assets instead of Pages (declare and call the Workflow from the same Worker, no service binding); see https://developers.cloudflare.com/workers/static-assets/migration-guides/migrate-from-pages/ .
+- Source: https://developers.cloudflare.com/workflows/build/call-workflows-from-pages/index.md (cloudflare-docs production 9849621, fetched 2026-12-10)
 
 ## Related
 

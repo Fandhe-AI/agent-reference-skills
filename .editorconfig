@@ -27,3 +27,26 @@ indent_size = unset
 [{Makefile,makefile,GNUmakefile,*.mk}]
 indent_style = tab
 indent_size = unset
+
+# tools/gcp/ は _/tools/gcp/ の作業ツールを保管したスナップショット（tools/azure/ と同じ扱い）。
+# TSV の空の末尾列（行末のタブ）・Python の継続行インデント・末尾改行の無いファイル（JSON 2 件とメモ 1 件）を
+# そのまま保持するため検査しない
+[tools/gcp/**]
+trim_trailing_whitespace = false
+insert_final_newline = unset
+indent_style = unset
+indent_size = unset
+
+# tools/azure/ は _/tools/azure/ の作業ツールを無加工で保管したスナップショット（イシュー #2280）。
+# TSV の空の末尾列（行末のタブ）と Python の継続行インデントをそのまま保持するため検査しない
+[tools/azure/**]
+trim_trailing_whitespace = false
+indent_style = unset
+indent_size = unset
+
+# tools/aws/ は _/tools/aws/ の作業ツールを保管したスナップショット（tools/azure/ と同じ扱い）。
+# TSV の空の末尾列（行末のタブ）と Python の継続行インデントをそのまま保持するため検査しない
+[tools/aws/**]
+trim_trailing_whitespace = false
+indent_style = unset
+indent_size = unset

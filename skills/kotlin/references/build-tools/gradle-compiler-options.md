@@ -69,7 +69,7 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
 
 plugins {
-    kotlin("jvm") version "2.4.21"
+    kotlin("jvm") version "2.5.0"
 }
 
 kotlin {
@@ -123,7 +123,7 @@ kotlin {
 kotlin {
     compilerOptions {
         optIn.add("kotlin.RequiresOptIn")
-        freeCompilerArgs.addAll(listOf("-Xcontext-receivers", "-Xinline-classes"))
+        freeCompilerArgs.addAll(listOf("-Xcontext-parameters", "-Xinline-classes"))
         progressiveMode.set(true)
         jvmDefault.set(JvmDefaultMode.NO_COMPATIBILITY)
     }
@@ -168,7 +168,7 @@ Specific to JVM:
 | Name | Description | Possible values | Default |
 | --- | --- | --- | --- |
 | `javaParameters` | Generate metadata for Java 1.8 reflection on method parameters | | false |
-| `jvmTarget` | Target version of the generated JVM bytecode | "1.8", "9", "10", ..., "25", 26" (as printed in the source) | "1.8" |
+| `jvmTarget` | Target version of the generated JVM bytecode | "1.8", "9", "10", ..., "28" | "1.8" |
 | `noJdk` | Don't automatically include the Java runtime into the classpath | | false |
 | `jvmTargetValidationMode` | Validation of JVM target compatibility between Kotlin and Java; property for tasks of `KotlinCompile` type | `WARNING`, `ERROR`, `IGNORE` | `ERROR` |
 | `jvmDefault` | How functions declared in interfaces compile to default methods on the JVM | `ENABLE`, `NO_COMPATIBILITY`, `DISABLE` | `ENABLE` |
@@ -182,8 +182,8 @@ Common to JVM and JavaScript:
 | `suppressWarnings` | Don't generate warnings | | false |
 | `verbose` | Verbose logging; works only when Gradle debug log level is enabled | | false |
 | `freeCompilerArgs` | Additional compiler arguments, including experimental `-X` ones | | [] |
-| `apiVersion` | Which Kotlin APIs your code can use (`-api-version`) | "2.0", "2.1", "2.2", "2.3", "2.4", "2.5" (EXPERIMENTAL) | |
-| `languageVersion` | Which language features and syntax are available (`-language-version`) | "2.0", "2.1", "2.2", "2.3", "2.4", "2.5" (EXPERIMENTAL) | |
+| `apiVersion` | Which Kotlin APIs your code can use (`-api-version`) | "2.2", "2.3", "2.4", "2.5", "2.6" (EXPERIMENTAL) | |
+| `languageVersion` | Which language features and syntax are available (`-language-version`) | "2.2", "2.3", "2.4", "2.5", "2.6" (EXPERIMENTAL) | |
 
 Specific to JavaScript:
 

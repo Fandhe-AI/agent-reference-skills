@@ -1,48 +1,55 @@
-# Guide: Host T3 Code in a Remote Sandbox
+# Guide: Host T3 Code in a Remote Sandbox and Connect from the Desktop App
 
-Run T3 Code inside an Upstash Box and open it from any browser or phone. The agent works in the box, which sleeps when you are away and wakes when you open the public URL.
+Run T3 Code in an Upstash Box and connect the T3 Code desktop app on your machine to it over SSH. The agent works in the box; you drive it from the desktop app.
 
 ## Signature / Usage
 
 ```bash
-ssh <box-id>@us-east-1.box.upstash.com   # Box API key as password
+ssh -i ~/.ssh/upstash_box <box-id>@us-east-1.box.upstash.com
 
-npm install -g --prefix /home/boxuser/.local t3
-export PATH="/home/boxuser/.local/bin:$PATH"
 claude auth login      # or: codex login
-
-setsid nohup t3 serve --host 0.0.0.0 --port 3773 --base-dir /workspace/home/.t3 > /tmp/t3.log 2>&1 < /dev/null &
-sleep 5 && grep "Pairing URL" /tmp/t3.log
 ```
 
-Mint a new pairing link later:
+Add the box to your SSH config (run on your machine, with your box ID in place of `<box-id>`), because T3 Code connects with a host name and has no field for a key:
 
 ```bash
-t3 pair --base-dir /workspace/home/.t3
+cat >> ~/.ssh/config <<'EOF'
+
+Host t3-box
+  HostName us-east-1.box.upstash.com
+  User <box-id>
+  IdentityFile ~/.ssh/upstash_box
+  IdentitiesOnly yes
+EOF
+```
+
+Keep T3 Code's threads and settings on persistent storage (run in the box before the first connection):
+
+```bash
+mkdir -p /workspace/home/.t3 && ln -s /workspace/home/.t3 ~/.t3
 ```
 
 ## Options / Props
 
 | Step | Action |
 |---|---|
-| 1 | Create a Node.js-runtime box with default settings |
-| 6 | Create a public URL for port `3773` in the console: `https://<box-id>-3773.preview.box.upstash.com` |
-| 7 | Open the pairing link with the address replaced by the public URL: `https://<box-id>-3773.preview.box.upstash.com/pair#token=<token>` |
-| 9 | Save the `t3 serve` command from step 5 as the Init Command in console Settings so it restarts after every wake |
+| 1 | Create a box with the default settings |
+| 2 | Set up an SSH key (see Shell) and connect from your terminal with it; the same key is used from T3 Code. The command is also under the **SSH** tab of **Connect** on the box's page in the console |
+| 3 | Sign in your agent inside the box (Claude Code and Codex are preinstalled); the login is saved in the box |
+| 4 | Add the `t3-box` alias to `~/.ssh/config` |
+| 5 | In the T3 Code desktop app: **Settings > Connections > Remote environments > Add environment**, choose **SSH**, enter `t3-box` as the host. T3 Code downloads its server into the box, starts it and forwards the port (the first connection is slower) |
+| 6 | Add a project and start a thread; keep projects under `/workspace/home` |
 
 ## Notes
 
-- The pairing link works once and expires after 5 minutes; the browser stays signed in for 30 days; treat the link as a password
-- T3 Code uses Codex to name threads: sign in to Codex too, or switch the title provider to Claude
-- Projects, threads, and browser pairing live under `/workspace/home/.t3` on persistent storage and are captured by snapshots; keep existing project folders under `/workspace` too
-- After a reset, reinstall T3 Code (step 3); a snapshot restore brings projects and pairing back
-- If a thread says "Claude could not authenticate", the step 4 sign-in is missing
-- Original docs use `sudo npm install -g t3` inside the box; this page rewrites it to a user-space install (`--prefix /home/boxuser/.local`)
-- Source: https://upstash.com/docs/box/guides/t3-code-setup (fetched 2026-11-14; no version pin on the site).
+- There is no public URL or init command to set up; everything goes through the SSH connection. When the box has been idle it pauses, and the next time you open the app T3 Code connects and starts the server again
+- If a thread says "Claude could not authenticate", the step 3 sign-in is missing: sign in and start a new thread
+- The earlier version of this guide (fetched 2026-11-14) served T3 Code from a public URL with a pairing link and an Init Command; the docs rewrote it on 2026-11-22 to the desktop-app / SSH flow above, so the pairing-URL steps no longer apply
+- Provider settings: https://github.com/pingdotgg/t3code/blob/main/docs/user/providers-claude.md and https://github.com/pingdotgg/t3code/blob/main/docs/user/providers-codex.md
+- Source: https://upstash.com/docs/box/guides/t3-code-setup (re-fetched 2026-12-10 from upstash/docs `cf874bcd`; no version pin on the site).
 
 ## Related
 
-- [Public URLs](./preview.md)
-- [Keep Alive](./keep-alive.md)
+- [Shell](./shell.md)
 - [Quickstart](./quickstart.md)
 - [Snapshots](./snapshots.md)

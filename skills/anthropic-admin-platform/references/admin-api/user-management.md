@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/manage-claude/user-management / last verified: 2026-08-07 -->
+<!-- source: https://platform.claude.com/docs/en/manage-claude/user-management / last verified: 2026-12-10 -->
 
 # User management
 
@@ -9,7 +9,7 @@ Manage the people in your Claude Enterprise organization with the Admin API: lis
 ```bash
 curl "https://api.anthropic.com/v1/organizations/users?limit=20" \
   -H "x-api-key: $ANTHROPIC_ADMIN_KEY" \
-  -H "anthropic-version: 2023-06-01"
+  -H "anthropic-version: 2026-10-21"
 ```
 
 ```json
@@ -37,17 +37,23 @@ curl "https://api.anthropic.com/v1/organizations/users?limit=20" \
 | `GET /v1/organizations/users` | endpoint | List members; filter by `email` |
 | `POST /v1/organizations/users/{user_id}` | endpoint | Change a member's role to `user` or `managed` |
 | `DELETE /v1/organizations/users/{user_id}` | endpoint | Remove a member |
+| `POST /v1/organizations/users/{user_id}/sign_out` | endpoint | Sign a member out of Claude everywhere without removing them (beta, requires `anthropic-beta: admin-user-sign-out-2026-10-08`, scope `write:members`) |
 | `POST /v1/organizations/invites` | endpoint | Create an invite (`role`: `user` or `managed`) |
 | `GET /v1/organizations/invites` | endpoint | List invites |
 | `DELETE /v1/organizations/invites/{invite_id}` | endpoint | Withdraw a `pending` invite |
-| `GET/POST/DELETE /v1/organizations/rbac_groups` | endpoint | List/create/rename/delete groups (beta, requires `anthropic-beta: ce-user-management-2026-07-13`) |
+| `GET/POST/DELETE /v1/organizations/rbac_groups` | endpoint | List/create/rename/delete groups (scopes `read:rbac_groups` / `write:rbac_groups`) |
 | `GET/POST/DELETE /v1/organizations/rbac_groups/{group_id}/members` | endpoint | List/add/remove group members |
 | `GET /v1/organizations/rbac_roles` | endpoint | List custom roles (read-only) |
 | `GET /v1/organizations/rbac_roles/{role_id}/permissions` | endpoint | List a role's permissions |
 
 ## Notes
 
-- Member/invite endpoints are in beta for Claude Enterprise; group and custom-role requests require the `anthropic-beta: ce-user-management-2026-07-13` header, member/invite requests do not
+- The `anthropic-beta: ce-user-management-2026-07-13` header for groups and custom roles is deprecated (the official `anthropic-beta` value list says it is no longer needed, retrieved 2026-12-10); the examples send only an API credential and `anthropic-version` (the SDK and CLI use the `beta` namespace, e.g. `client.beta.organization.rbac_groups`). Only the sign-out endpoint requires a beta header
+- Sign out everywhere: the request has no body and ends the person's sessions, trusted devices, and OAuth tokens across their whole Claude account (other organizations and individual plans included); the member keeps their seat and role and can sign in again at once. The primary owner cannot be signed out (400 `cannot_sign_out_primary_owner`); other 400s: `organization_not_enrolled_in_beta`, missing beta header. Retrying is safe (200). It has no separate rate limit and works under any SSO mode. To keep someone out, remove them or disable them in the identity provider
+- Scopes: member/invite `GET` need `read:members`, `POST`/`DELETE` need `write:members`; assigning `managed` additionally needs `write:rbac_groups`; a `read:org_audit` key can call every `GET`
+- Plugins and Claude Tag are Enterprise-only beta endpoints; the IP allowlist is beta for both organization types
+- Keys under Centralized Management (out of beta): admin.claude.com keys can work across all organizations of an enrolled parent organization, while a `write:members` key from claude.ai or the Console is bound to one organization (see admin-api-keys)
+- Source: https://platform.claude.com/docs/en/manage-claude/user-management (retrieved 2026-12-10)
 - Five organization roles on reads: `user`, `managed`, `owner`, `membership_admin`, `primary_owner`; the API can assign only `user` and `managed`
 - Groups are enterprise-wide (owned by the parent organization together with all sub-organizations); `source_type: "scim"` groups are read-only through the API
 - Pagination: members/invites use ID-based (`limit`, `before_id`/`after_id`, `first_id`/`last_id`, `has_more`); groups/custom-roles use an opaque cursor (`next_page`)

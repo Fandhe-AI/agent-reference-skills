@@ -80,8 +80,8 @@ LEFTHOOK_OUTPUT=false
 
 ```bash
 $ LEFTHOOK_OUTPUT=summary lefthook run pre-commit
-summary: (done in 0.52 seconds)
-✔️  lint
+✓ 1 passed · 520ms
+  ✓ lint · 520ms
 ```
 
 You can also override this list with the environment variable `LEFTHOOK_OUTPUT`.
@@ -89,6 +89,24 @@ You can also override this list with the environment variable `LEFTHOOK_OUTPUT`.
 ### 関連設定
 
 利用可能な出力値と設定オプションの詳細については、[`output`](../configuration/global-settings.md) 設定（`## output` 節）を参照。
+
+## LEFTHOOK_NO_AUTO_INSTALL
+
+Source: https://lefthook.dev/usage/envs/LEFTHOOK_NO_AUTO_INSTALL
+
+`LEFTHOOK_NO_AUTO_INSTALL=1` または `LEFTHOOK_NO_AUTO_INSTALL=true` で、git コマンド実行時に lefthook が git hooks を更新するのを止める。[`no_auto_install`](../configuration/global-settings.md) 設定（`## no_auto_install` 節）と違い、変数を付けたコマンドにだけ適用される。
+
+他者の代わりに git を実行するツール（ラッパー、dev container、CI ヘルパー）が、インストール済みのフックを変更してはならない場合に有用。
+
+### 使用例
+
+```bash
+LEFTHOOK_NO_AUTO_INSTALL=1 git commit -m "Hooks not synchronized"
+```
+
+### 注意事項
+
+- 対象は lefthook v2.3 以降の docs に記載（v2.2.2 の docs には無い）
 
 ## LEFTHOOK_CONFIG
 

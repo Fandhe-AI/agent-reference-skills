@@ -41,6 +41,7 @@ Spend, Requests, Tokens, Gateway cached requests, Errored requests, Cache hit ra
 
 ## Notes
 
+- View: gateway > **Analytics** > **User Insights**. Shows the last 30 days by default and at most 30 days.
 - Without an identity or custom metadata, all usage is grouped under a single anonymous identifier. Use custom metadata or put the gateway behind Cloudflare Access for verified identities.
 - Anomaly detection is per session: baseline is the user's rolling 30-day p95 session cost. A session is flagged only if it exceeds both 2x the user's own p95 and the organization-level p99 session cost. Flagged users appear in a filtered view; User Insights does not block requests.
 - Task and model analysis comes from log classification.

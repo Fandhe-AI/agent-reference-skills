@@ -114,6 +114,7 @@ Stable additions: `await using` scopes a durable Sandbox to a block, and duratio
 - The direct client never retries an operation automatically. Durable middleware maps retryable failures to retriable step errors and invalid or unsafe failures to non-retriable errors. Captured-command timeout and output-limit errors may also mean the command ran. Create, Destroy, Pause, Resume, snapshot Delete, and identical file upload are safe to repeat after an unconfirmed availability failure under the beta contract. Let unexpected durable step errors escape unless the function has a deliberate reconciliation path.
 - The caller owns cleanup in this beta: use `finally` for direct calls; destroy the Sandbox on a function's successful path and use an `onFailure` cleanup path when permanent failure must release it.
 - Source: https://www.inngest.com/docs-markdown/sandboxes/reference (retrieved 2026-11-14)
+- Source inconsistency: this page says the caller owns cleanup after a permanent failure; the Run-owned page (https://www.inngest.com/docs-markdown/sandboxes/features/run-owned, retrieved 2026-12-10) says a Sandbox owned by the run is destroyed when the run ends, whatever the outcome. Treat this page's cleanup guidance as applying to `owner: "persistent"` Sandboxes and direct-client Sandboxes. See [Run-owned Sandboxes](./run-owned.md).
 
 ## Related
 

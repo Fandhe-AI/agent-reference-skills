@@ -30,6 +30,7 @@ npm create hono@latest my-app -- --template cloudflare-workers --pm npm --instal
 
 ## Notes
 
+- `npm create hono@latest` creates v5 projects. The `cloudflare-workers` template uses Vite and the `cf` CLI (see getting-started/cloudflare-workers.md); the templates include an `AGENTS.md` and Hono CLI as a dev dependency (see agents/index.md).
 - With `npm create` / `npx`, flags intended for the initializer must be placed after `--`; other package managers (yarn, pnpm, bun, deno) do not require this separator.
 - The full, authoritative list of templates and flags is maintained in the `create-hono` GitHub repository (`honojs/create-hono`).
 

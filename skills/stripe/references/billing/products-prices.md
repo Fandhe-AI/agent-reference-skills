@@ -84,6 +84,7 @@ curl https://api.stripe.com/v1/prices \
 - Use `lookup_key` with `POST /v1/prices` `transfer_lookup_key=true` to atomically move a key to the new price — subscriptions can then always reference a stable key.
 - Archiving a product (`active=false`) hides it but does not delete its history.
 - `product_data` on Price creation creates a product inline; the resulting product ID is returned in the Price response.
+- Cancellation loss messages (`2026-11-18.endive`, non-breaking): each item in a Product's `marketing_features` accepts `loss_message` (up to 80 characters), which eligible customer portal cancellation flows show instead of the feature `name`. On update, a feature sent with the same `name` and no `loss_message` keeps the stored message; set it to an empty string to remove it; renaming a feature makes it new. (Source: https://docs.stripe.com/changelog/endive/2026-11-18/product-loss-messages-customer-portal-cancellation, retrieved 2026-12-10)
 
 ### Webhook Events
 

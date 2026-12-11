@@ -25,6 +25,8 @@ app.use('/auth/*', basicAuth({ username: 'hono', password: 'acoolproject' }))
 ## Notes
 
 - Multiple users: pass additional `{ username, password }` objects as extra arguments after the first config object.
+- v5: `timingSafeEqual()` in `hono/utils/buffer` only accepts strings, so `hashFunction` is typed `(input: string) => string | null | Promise<string | null>` (also for Bearer Auth).
+- Since v4.13.22 `basicAuth()` throws at setup if `username` or `password` is not a string; check that an env variable you pass is set (https://github.com/honojs/hono/releases/tag/v4.13.22).
 - When using `verifyUser`, the `username` and `password` fields are not required.
 
 ## Related

@@ -50,7 +50,7 @@ vision:
 - Images in follow-up turns (`vision.replay_recent_images`, new in v0.23): the session database stores user messages as text with one `[screenshot]` line per image, so a turn rebuilt from it (API server requests continuing a session with `X-Hermes-Session-Id`, `hermes chat --resume`, a gateway restart) used to show only the placeholder. With a native-vision model, Hermes now re-sends the most recent images in their original message. Bytes come from the copy kept under `cache/documents/native-inputs/` in the profile; nothing new is stored and the database / session messages API stay text only.
 - Replay is byte-identical to the original request, so the provider prompt cache stays valid. Older images leave the window in batches: with the default 3, the newest 3 to 5 images are re-sent, and every third new image drops the oldest batch at once; an image that left the window does not come back.
 - Replay reaches only images whose kept copy still exists. On the gateway, the kept copy of an image attached in chat is removed once older than the media-cache age (24 hours), so a follow-up more than a day later sees `[screenshot]` again (this can also happen mid-session, changing the request once). Images sent to the API server stay with the API request record and are not removed by that cleanup. Images outside the window, remote-URL images (they can expire) and missing or changed files keep the `[screenshot]` text. With `agent.image_input_mode: text` or a model without native vision, nothing is re-sent.
-- Source: https://hermes-agent.nousresearch.com/docs/user-guide/features/vision (pinned to v0.23.1)
+- Source: https://hermes-agent.nousresearch.com/docs/user-guide/features/vision (pinned to v1.0.0, retrieved 2026-12-09)
 
 ## Related
 

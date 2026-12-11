@@ -25,12 +25,13 @@ Flow: `Goal set (20-turn budget)` -> turn runs -> judge returns `done` / `contin
 | `/goal wait <pid> [reason]` | Park the loop until a live host PID exits. |
 | `/goal unwait` | Drop the wait barrier and resume. |
 | `/goal gate add <command>` | Add a quality gate (shell command that must exit 0 before done). |
+| `/goal gate add --freeze <path> <command>` | Add a gate and freeze the files it checks, so the agent cannot pass it by editing them (see Freezing what a gate checks below). |
 | `/goal gate` / `/goal gate list` | List gates and state. |
 | `/goal gate remove <N>` | Remove the Nth gate (1-based). |
 | `/goal gate clear` | Remove all gates. |
-| `/subgoal <text>` | Append an acceptance criterion to the active goal. |
-| `/subgoal` | Show subgoal list. |
-| `/subgoal remove <N>` / `/subgoal clear` | Remove one / all subgoals. |
+| `/goal add <text>` | Append an acceptance criterion to the active goal. Requires an active `/goal`. |
+| `/goal subgoals` | Show subgoal list. |
+| `/goal remove <N>` / `/goal remove all` | Remove the Nth subgoal (1-based) / drop every subgoal but keep the original goal. |
 
 Completion contract fields (all optional): `outcome`, `verification`, `constraints`, `boundaries`, `stop_when`. Inline form:
 
@@ -58,14 +59,30 @@ auxiliary:
 
 ## Notes
 
-- Source: https://hermes-agent.nousresearch.com/docs/user-guide/features/goals (pinned to v0.23.1)
+- Source: https://hermes-agent.nousresearch.com/docs/user-guide/features/goals (pinned to v1.0.0, retrieved 2026-12-09)
 - Judge sees the goal text, the agent's last final response (last ~4 KB) and live background processes; replies with one-line JSON `{"verdict": "done" | "blocked" | "continue" | "wait", "reason": "..."}` (wait verdicts add `wait_on_session` / `wait_on_pid` / `wait_for_seconds`; legacy `{"done": <bool>, "reason": "..."}` still accepted). `blocked` pauses the goal with the reason. Judge errors are treated as `continue` (fail-open); the turn budget (`goals.max_turns`, default 20) is the backstop.
 - Wait barriers: pid/session waits capped at 30 minutes; persisted with the goal; cleared by pause / resume / clear.
 - Quality gates run before the judge; a failing gate skips the judge and its exit code plus output tail (~3 KB) become the continuation prompt. Defaults: 3 retries and 5-minute timeout per gate; exhausted gate auto-pauses the goal. On messaging platforms `/goal gate add` requires an explicitly configured gateway admin.
-- Goal, contract, subgoals and gates persist in `SessionDB.state_meta` (`goal:<session_id>`), surviving `/resume` and compression. A new `/goal <text>` replaces the goal and clears subgoals.
+- v1.0.0 renamed `/subgoal` to `/goal add` (`/subgoal` with no args is now `/goal subgoals`, `/subgoal remove <N>` is `/goal remove <N>` and `/subgoal clear` is `/goal remove all`); the official page no longer mentions a `/subgoal` command. On a messaging platform, a `/goal` sent as the caption of a photo or file keeps that attachment on the kickoff turn.
+- Goal, contract, subgoals and gates persist in the session store's `state_meta` (`goal:<session_id>`), surviving `/resume` and compression. A new `/goal <text>` replaces the goal and clears subgoals.
 - Single-session only: never creates kanban cards. A kanban card created with `--goal` borrows the same continuation engine inside that card's worker session.
 - User messages always preempt continuation. Gateway mid-run: `status` / `pause` / `clear` / `wait` / `unwait` are safe; setting a new goal mid-run is rejected (use `/stop` first). ACP does not advertise `/goal`.
 - Continuation is a plain user-role message (prompt cache intact).
+
+### Freezing what a gate checks
+
+A gate proves the goal is done only if the agent can't change the check itself. Without a freeze, an agent stuck on a failing test can edit the test until it passes (an assert weakened, the expectation rewritten to match the bug, a `conftest.py` that skips the file), and the gate goes green. `--freeze <path>` hashes the named files or directories when you add the gate:
+
+```
+/goal gate add --freeze tests/test_auth.py --freeze tests/fixtures scripts/run_tests.sh tests/test_auth.py
+/goal gate add --freeze tests,conftest.py pytest tests
+```
+
+- At each turn boundary the gate first re-hashes its frozen paths. If any byte changed, or a file was added, removed or renamed under a frozen directory, the gate fails without running; the agent is told which paths changed and asked to restore them, and the attempt counts toward the gate's retries like any other failure.
+- Paths are relative to the directory the gate runs in; quote one that contains spaces (`--freeze "my tests"`). When you add the gate, these are refused: a missing path, a directory with more than 10,000 entries, a directory containing a symlink (freeze the target instead), and a directory containing a repository (freeze the test files, not the repo root).
+- Only the cache directories a check regenerates on each run (`__pycache__`, `.pytest_cache`, `.mypy_cache`, `.ruff_cache`) are left out of the snapshot; a stray `.pyc` is included. A frozen gate runs with a fresh private Python bytecode cache (`PYTHONPYCACHEPREFIX`).
+- The frozen paths are checked again after the command finishes, and a pass is discarded if one is still changed. A process that swaps a file in and restores it before the command exits is not caught: the freeze is not a sandbox against an agent racing the gate on purpose.
+- Freeze every input the check reads that must not change (a root `conftest.py`, `pytest.ini` or a runner script counts too). Freezing is opt-in per gate. To change a frozen file on purpose, `/goal gate remove` the gate and add it again (this takes a new snapshot). `/goal gate list` shows each gate's frozen paths; freezes persist across `/resume` and context compression.
 
 ## Related
 

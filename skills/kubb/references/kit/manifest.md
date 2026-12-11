@@ -36,7 +36,7 @@
 | --- | --- | --- |
 | `$schema` | `string` | `https://kubb.dev/schemas/kubb-extension.json`. Only editors read it. |
 | `kind` (required) | `'plugin' \| 'adapter' \| 'parser'` | What the package extends. `kubb add` adds a `plugin` or `parser` to the config and prints the code for an `adapter`. |
-| `name` (required) | `string` | The extension's `meta.name`. Skipped when not shaped like an npm package name (lowercase letters, digits, `.`, `_`, `~`, `-`, optional `@scope/`). |
+| `name` (required) | `string` | The extension's `meta.name`, such as `plugin-zod`, `oas`, or `typescript`. Kubb skips a manifest whose `name` is not shaped like an npm package name: at most 214 characters, with an optional `@scope/`. The name and scope use lowercase letters, digits, `.`, `_`, `~`, and `-`, and start with a letter, digit, or `~`. |
 | `export` (required) | `string` | Factory export users call in `kubb.config.ts`, such as `pluginZod`. Must be a JavaScript identifier. |
 | `displayName` (required) | `string` | Human-readable name. |
 | `description` (required) | `string` | One sentence on what the extension does. |
@@ -46,18 +46,54 @@
 | `tags` | `Array<string>` | Search keywords. |
 | `docs` | `string` | Documentation URL, using HTTPS. |
 | `maintainers` | `Array<{ name: string; github?: string }>` | People who maintain the extension, shown on its kubb.dev page. |
-| `dependencies` | `Array<string>` | Extensions that must be in the same config, such as `["plugin-ts"]`. `kubb init` checks each is chosen. Generation does not read them. |
-| `optionalDependencies` | `Array<string>` | Extensions used when present or needed only for some option values (`@kubb/plugin-msw` lists `["plugin-faker"]`). `kubb init` does not require them. |
-| `compatibility` | `{ kubb?: string; node?: string }` | Semver ranges for `@kubb/core` and Node.js. Only these two keys are allowed. |
-| `role` | `'client' \| 'consumer'` | Plugins only. `client` provides the HTTP client runtime (`@kubb/plugin-fetch`); `consumer` generates code that calls a client (`@kubb/plugin-react-query`). |
-| `options` | `Array<ExtensionManifestOption>` | Form fields Kubb Studio shows for the extension. |
+| `dependencies` | `Array<string>` | The extensions that must be in the same config, such as `["plugin-ts"]`. `kubb init` checks that each one is chosen. At runtime, Kubb checks the plugin's own `dependencies`. |
+| `optionalDependencies` | `Array<string>` | The extensions the plugin uses when present, or needs only for some option values, such as `["plugin-faker"]` for `@kubb/plugin-msw` with `parser: 'faker'`. List the runtime `dependencies` marked `optional: true` or picked from the options. `kubb init` does not require them. |
+| `runtimeDependencies` | `Record<string, string>` | The npm packages the generated code imports, each with the semver range it supports, such as `{ "zod": "^4.0.0" }` for `@kubb/plugin-zod`. `kubb add`, `kubb init`, and `kubb update` install the ones the project lacks. Each key must be an npm package name, and each value a semver range. A tag such as `latest`, a URL, or a `file:`, `npm:`, `workspace:`, or `github:` spec makes the manifest invalid, and Kubb skips the extension. List only libraries the app ships. Leave out test tooling, such as `msw`, `cypress`, or `@playwright/test`, since Kubb installs it into `dependencies`. |
+| `compatibility` | `{ kubb?: string; node?: string }` | Semver ranges for Kubb (`@kubb/core`) and Node.js. Any other key makes the manifest invalid, so a typo such as `nodejs` cannot skip a check. `kubb add` and `kubb update` check the ranges before they install. Kubb checks them at runtime through `meta.compatibility`, so import them from the manifest. |
+| `role` | `'client' \| 'consumer'` | Plugins only. `client` ships the HTTP client runtime, like `@kubb/plugin-fetch`. `consumer` calls a client but ships none, like `@kubb/plugin-react-query`. `kubb init` and Studio require a client next to a consumer. |
+| `beta` | `boolean` | `true` while the extension is in beta: it works, but its options and output can still change in a minor release. kubb.dev and Kubb Studio show a Beta badge next to its name. Remove the field or set `false` once it is stable. |
+| `options` | `Array<ExtensionManifestOption>` | The form fields Kubb Studio shows for the extension. See Option entries below. |
+
+Every URL must use HTTPS.
+
+### Option entries
+
+Each `options` entry is one Studio form field that edits the value at `path` in the factory's options.
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `key` | `string` | Yes | A stable key, unique within the manifest, such as `enumType`. |
+| `path` | `Array<string>` | Yes | Where the value lives, such as `["enum", "type"]`. No segment may be `__proto__`, `constructor`, or `prototype`. |
+| `label` | `string` | Yes | The field label. |
+| `type` | `'select' \| 'boolean' \| 'text' \| 'number' \| 'list'` | Yes | The field type. |
+| `description` | `string` | No | Help text under the field. |
+| `default` | any JSON value | No | The plugin's runtime default, shown when unset. Studio does not write a value equal to it. |
+| `choices` | `Array<{ label?: string; value: JSONValue }>` | For `select` | At least one. A `null` value leaves the option unset. A `default` must equal one of them. |
+| `trueValue` | any JSON value | No, for `boolean` | The value written for `true`. Defaults to `true`. |
+| `falseValue` | any JSON value | No, for `boolean` | The value written for `false`. Defaults to `false`. |
+| `item` | any JSON value | No, for `list` | A template for each entry, where every `"$item"` string becomes the entry. Without it, entries are strings. |
+| `itemCase` | `'upper'` | No, for `list` | Uppercases each entry before writing it. |
 
 ## Validation
 
 | Reader | Checks | On failure |
 | --- | --- | --- |
-| `kubb add`, `kubb init`, `kubb update`, `kubb list`, Studio agent | Required fields set and well formed; each `maintainers` entry has a `name`; `dependencies` entries are extension names; `role` is `client` or `consumer`; `compatibility` holds only `kubb` and `node` string ranges; each `options` entry has a `key`, a `label`, a known `type`, and a non-empty `path` without `__proto__`, `constructor`, or `prototype`; option keys are unique, every `select` has `choices`, and a `select` default equals one of them. | The manifest is skipped. |
-| The registry | JSON Schema, unique option keys, `choices` on every `select`, and a `select` default equal to one of its choices. | The review pull request lists the problem, and the weekly bump keeps the previous pin. |
+| `kubb add`, `kubb init`, `kubb update`, `kubb list`, `kubb search`, the Studio runner | The required fields and their shape, each `maintainers` and `options` entry, extension names in `dependencies` and `optionalDependencies`, the package names and ranges in `runtimeDependencies`, `role`, `beta`, `compatibility`, unique option keys, and `select` choices and defaults. | The manifest is skipped. |
+| The registry | The JSON Schema, unique option keys, `choices` on every `select`, a `select` default that equals one of its choices, and a semver range for each `runtimeDependencies` value. | The review pull request lists the problem, and the weekly bump keeps the previous pin. |
+
+To run Kubb's checks in code, call `isExtensionManifest(value)` from `kubb/kit`. `manifestProblems(manifest)` lists the option problems and invalid `runtimeDependencies` ranges of a well-formed manifest.
+
+### Manifest readers
+
+Studio, `kubb add`, `kubb init`, `kubb update`, and kubb.dev also read these fields:
+
+| Field | Who reads it |
+| --- | --- |
+| `kind` | Studio builds a form for every kind and lets users switch plugins on and off. |
+| `export` | `kubb add` imports it, and the Studio runner calls it. |
+| `icon` | Studio shows a generic icon when the manifest has none. |
+| `dependencies` | kubb.dev lists them. |
+| `runtimeDependencies` | `kubb add`, `kubb init`, and `kubb update` install the ones the project lacks. |
 
 ## Import `compatibility` into `meta`
 
@@ -79,7 +115,8 @@ export const pluginExample = defineExtension({
 
 ## Notes
 
-- Source: https://kubb.dev/docs/5.x/reference/kit/manifest (docs/5.x/reference/kit/manifest.md at kubb@5.20.0, retrieved 2026-11-14)
+- Source: https://kubb.dev/docs/5.x/reference/kit/manifest (docs/5.x/reference/kit/manifest.md of kubb@5.40.0, retrieved 2026-12-10)
+- Migration (5.20 → 5.40): `runtimeDependencies` was added in v5.33.0 (#4902); `beta` in v5.21.2 (#4671); `kubb search` (v5.34.0, #4912) also reads the manifest, and the Studio agent is now called the Studio runner (v5.34.0, #4918). `isExtensionManifest` and `manifestProblems` are exported from `kubb/kit`.
 - Readers ignore unknown top-level keys.
 - Generation does not read the manifest; at runtime Kubb reads the extension's `meta`. Import only `compatibility` so a bundler leaves the rest (including `options`) out of your build.
 - `kubb add` and `kubb update` check `compatibility` before installing.

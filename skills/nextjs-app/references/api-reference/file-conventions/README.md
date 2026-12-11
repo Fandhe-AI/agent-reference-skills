@@ -16,8 +16,10 @@
 | page.js | Route-unique UI; leaf of the route subtree | [page.md](./page.md) |
 | Parallel Routes | `@slot` convention for simultaneous rendering | [parallel-routes.md](./parallel-routes.md) |
 | proxy.js | Server-side request interception (formerly `middleware.js`) | [proxy.md](./proxy.md) |
+| proxy.go (experimental) | Go Proxy (`proxy.Next` / `proxy.Rewrite`, `Config.Matcher`) | [proxy-go.md](./proxy-go.md) |
 | public | Static asset serving from `/public` | [public-folder.md](./public-folder.md) |
 | route.js | Custom Route Handlers (`GET`/`POST`/etc) | [route.md](./route.md) |
+| route.go (experimental) | Go Route Handler (`net/http`, `experimental.goRoutes`) | [route-go.md](./route-go.md) |
 | Route Groups | `(folderName)` organizational convention | [route-groups.md](./route-groups.md) |
 | src folder | Move `app`/`pages` under `src/` | [src-folder.md](./src-folder.md) |
 | template.js | Layout-like wrapper that remounts on navigation | [template.md](./template.md) |

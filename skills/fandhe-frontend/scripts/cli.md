@@ -1,6 +1,6 @@
 # cli
 
-`fw` CLI の全サブコマンド（`fandhe-frontend-cli` 0.5.2 の `src/main.rs` / `src/new.rs` / `src/gate.rs` / `src/new_template.rs` で確認済み）。サブコマンドは `structure` / `gate` / `impact` / `new` の 4 つ。
+`fw` CLI の全サブコマンド（`fandhe-frontend-cli` 0.5.8 の `src/main.rs` / `src/new.rs` / `src/gate.rs` / `src/new_template.rs` で確認済み）。サブコマンドは `structure` / `gate` / `impact` / `new` の 4 つ。
 
 ## プロジェクトの新規作成（fw new）
 

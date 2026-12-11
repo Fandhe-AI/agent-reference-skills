@@ -1,4 +1,4 @@
-<!-- source: https://code.claude.com/docs/en/vs-code.md / last verified: 2026-11-14 -->
+<!-- source: https://code.claude.com/docs/en/vs-code.md / last verified: 2026-12-10 -->
 
 # Use Claude Code in VS Code
 
@@ -100,12 +100,13 @@ In the chat panel, with Claude Code v2.1.285+, Claude reads the Problems panel t
 - Installing the extension does not add `claude` to PATH — for the integrated-terminal CLI and features like `!` bash shortcut and tab completion, install the standalone CLI separately
 - The `ide` MCP server binds to `127.0.0.1` on a random port (10000-65535, not configurable), unencrypted `ws://`, with a fresh random auth token per activation written to `~/.claude/ide/<port>.lock` (`0600` permissions in a `0700` directory; under `$CLAUDE_CONFIG_DIR/ide/` if set); the CLI presents it as the `X-Claude-Code-Ide-Authorization` header. The server hosts a dozen tools but only `getDiagnostics` / `executeCode` are visible to the model
 - Also installs in VS Code forks (Cursor, Devin Desktop, Kiro) and via the Open VSX registry
-- Source: https://code.claude.com/docs/en/vs-code.md (fetched 2026-11-14)
+- Source: https://code.claude.com/docs/en/vs-code.md (fetched 2026-12-10)
 - A `Read` deny rule for a path (for example `.env`) also suppresses both the selected text and the open-file notice for that file
 - In the chat panel, selected text from a workspace file matching `files.exclude` / `search.exclude` (or git-ignored, with `search.useIgnoreFiles` and `respectGitIgnore` on) is withheld: Claude receives at most the path. The filter does not apply in the integrated terminal; use a `Read` deny rule there. `attachSelection` / `attachOpenFile` also apply to `claude` in the integrated terminal
 - The chat panel announces activity to screen readers without setup (v2.1.236+); keyboard focus on the permission-destination arrow keys is at v2.1.268+. This is separate from the CLI's opt-in screen reader mode
 - The extension supports plugin management (install / uninstall / share link / marketplaces / plugins that draw in the panel), session groups and filters, continuing conversations after a reload, and a `/btw` side-question panel (v2.1.227+)
 - Chrome: "Enabled by default" is shared with the CLI, and with v2.1.287+ each session connects to the browser at start (see the Chrome page); otherwise type `@browser` in the prompt box (requires Claude in Chrome 1.0.36+)
+- Sign in to a Claude apps gateway (Claude Code v2.1.316 or later; the gateway URL must already be set on the computer): type `/` in the prompt box and select **Sign in to Cloud gateway** (or **Switch account**), click the **Cloud gateway** button on the sign-in screen, compare the gateway URL and certificate fingerprint with what your administrator published (**Cancel sign-in** if either differs, otherwise **Sign in** and **Yes, trust this gateway**), then check in the browser that the code matches the one in the chat panel before signing in with your work account. A message ending `managed by your organization and must be completed in the terminal.` means update the extension, or install the CLI, click **Run `claude` in terminal**, and run `/login` there.
 
 ### Prompt box and sessions (version gates)
 

@@ -12,12 +12,12 @@ ES Module (`src/greeting.ts`) and a Function importing it:
 
 ```ts
 export function greeting(name: string): string {
-  return `Hello ${name}!`;
+	return `Hello ${name}!`;
 }
 ```
 
-```js
-import { greeting } from "../src/greeting.ts";
+```ts
+import { greeting } from "../src/greeting";
 
 export async function onRequest(context) {
 	return new Response(`${greeting("Pages Functions")}`);
@@ -27,12 +27,12 @@ export async function onRequest(context) {
 WebAssembly module:
 
 ```js
-import addModule from "add.wasm";
+import addModule from "./add.wasm";
 
 export async function onRequest() {
 	const addInstance = await WebAssembly.instantiate(addModule);
 	return new Response(
-		`The meaning of life is ${addInstance.exports.add(20, 1)}`,
+		`The meaning of life is ${addInstance.exports.add(21, 21)}`,
 	);
 }
 ```
@@ -72,8 +72,8 @@ export async function onRequest() {
 
 ## Notes
 
+- Source: https://developers.cloudflare.com/pages/functions/module-support/ (fetched 2026-12-10, cloudflare-docs 9849621)
 - Cloudflare recommends Workers (with static assets) for new projects — see the cloudflare-workers skill (static-assets, including migrate-from-pages).
-- The official page labels the first `greeting` snippet as JavaScript although it contains a TypeScript annotation; it is shown here as TypeScript.
 - Wasm intro: https://developers.cloudflare.com/workers/runtime-apis/webassembly/
 
 ## Related

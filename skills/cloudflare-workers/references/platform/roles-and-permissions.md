@@ -57,6 +57,7 @@ Common access patterns:
 | Create or delete Workers | Workers product | Admin |
 | Automated deployments from CI/CD or agents | API token with Workers product | Editor |
 | Automated deployments to one specific Worker | API token with individual Worker | Editor |
+| Automated deployments to one dispatch namespace | API token scoped to that namespace | Workers Namespace Editor (see workers-for-platforms-roles-and-permissions.md) |
 
 ## Notes
 
@@ -64,6 +65,7 @@ Common access patterns:
 - `wrangler login` OAuth does not support granular authorization; use an account-owned API token.
 - Deploying a Worker with bindings requires only `Editor` on the Worker, not on the bound resources (needed only to access those resources directly).
 - Create a User Group when several people need the same access.
+- Source: https://developers.cloudflare.com/workers/authorization/ (cloudflare-docs production 9849621, fetched 2026-12-10)
 
 ## Related
 

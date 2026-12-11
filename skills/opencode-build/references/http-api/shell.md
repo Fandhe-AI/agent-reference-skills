@@ -1,5 +1,5 @@
 ---
-source: https://opencode.ai/docs/api/#tag-shell
+source: https://opencode.ai/docs/build/api/#tag-shell
 ---
 
 # Shell
@@ -16,7 +16,7 @@ Spawn and manage non-interactive shell commands for a location and page through 
 | DELETE | `/api/shell/{id}` | `shell.remove` | Remove shell command |
 | GET | `/api/shell/{id}/output` | `shell.output` | Read shell output |
 
-Excerpt from openapi.json (v2.3.0)
+Excerpt from openapi.json (v2.5.1)
 
 ```json
 {
@@ -49,14 +49,16 @@ Excerpt from openapi.json (v2.3.0)
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "Absolute path of the directory."
           }
         },
         "additionalProperties": false
       },
       "required": false,
       "style": "deepObject",
-      "explode": true
+      "explode": true,
+      "description": "Location to run the request in, sent as location[directory]. Omit to use the server's default location."
     }
   ],
   "security": [],
@@ -130,6 +132,7 @@ Request body (required, application/json), `additionalProperties: false`:
 |--------|-------------|--------|
 | 200 | Success | object `{ location: Location.PublicRef, data: Shell.Info }` |
 | 404 | LocationNotFoundError | `LocationNotFoundErrorEncoded` |
+| 503 | ServiceUnavailableError | `ServiceUnavailableErrorEncoded` |
 
 ### shell.get
 
@@ -155,8 +158,8 @@ Page through captured combined output by absolute byte cursor.
 
 | Parameter | In | Type | Required | Description |
 |-----------|----|------|----------|-------------|
-| cursor | query | string (numeric pattern `^[+-]?(?:\d+(?:\.\d+)?\|\.\d+)(?:[Ee][+-]?\d+)?$`) | no | — |
-| limit | query | string (same numeric pattern) | no | — |
+| cursor | query | string (numeric pattern `^[+-]?(?:\d+(?:\.\d+)?\|\.\d+)(?:[Ee][+-]?\d+)?$`) | no | Byte offset to read from, such as the cursor of the previous page. Defaults to 0. |
+| limit | query | string (same numeric pattern) | no | Maximum number of bytes to return. Defaults to 65536. |
 
 200 response `data` object (all fields required): `output` string, `cursor` integer, `size` integer, `truncated` boolean.
 

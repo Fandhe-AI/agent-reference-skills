@@ -87,6 +87,8 @@ To limit the models `cloudflare/auto` selects from for a single request. For a r
 | cost_optimal_within_pool | Best balance of expected quality and cost |
 | forced_by_candidate_pool | Only one model eligible |
 | pinned_by_turn | Reused the model selected earlier in the turn |
+| replaced_by_successor | Routed to a newer successor of a retired model in the pool |
+| unranked_pool | No model in the pool could be ranked; models tried in pool order |
 | fallback_candidate_unavailable | Selected model could not serve; another eligible model used |
 | fallback_key_not_in_candidates | Routing decision invalid; model selected without it |
 | fallback_router_error | Router unavailable |
@@ -97,22 +99,22 @@ To limit the models `cloudflare/auto` selects from for a single request. For a r
 
 | Model | Provider |
 |-------|----------|
-| `@cf/deepseek-ai/deepseek-v4-flash-0731` | workers-ai |
 | `anthropic/claude-haiku-5.5` | anthropic |
 | `anthropic/claude-opus-5.5` | anthropic |
 | `anthropic/claude-sonnet-5.5` | anthropic |
-| `moonshotai/kimi-k3` | workers-ai |
+| `deepseek-ai/deepseek-v4.1-flash-1017` | workers-ai |
+| `google/gemini-4-neon` | google-vertex-ai, google-ai-studio |
 | `openai/gpt-6-luna` | openai |
-| `openai/gpt-6.1-sol` | openai |
+| `openai/gpt-6.2-sol` | openai |
 | `xai/grok-4.7` | xai |
 
 ## Notes
 
-- Source: https://developers.cloudflare.com/ai-gateway/features/routing/auto-router/ (pin 34d908a / fetched 2026-11-14). The page moved from `/ai-gateway/features/auto-router/` to the Routing section; the request-header table now lists only the three session headers, and `cf-aig-allowed-models` / `cf-aig-allowed-providers` moved into a collapsed "Restrict models with request headers" section.
+- Source: https://developers.cloudflare.com/ai-gateway/features/routing/auto-router/ (pin e254aca / fetched 2026-12-10). The page moved from `/ai-gateway/features/auto-router/` to the Routing section; the request-header table now lists only the three session headers, and `cf-aig-allowed-models` / `cf-aig-allowed-providers` moved into a collapsed "Restrict models with request headers" section.
 - To route between a set of models you choose, create a model alias and select **Smart routing** as its routing algorithm; the alias stores the models and algorithm on the gateway so they can change without updating the application. The Auto Router pool is managed by Cloudflare and may change.
 - Selection: builds a pool of eligible models (excludes models that do not support the request format or inputs such as images; accounts for credentials, billing, spend limits; unhealthy providers are excluded and restored on recovery), classifies the task, scores quality vs cost, tries the top-ranked model and falls back to the next if a provider cannot serve.
-- Supports Chat Completions and Responses API formats; the WebSockets API is not yet supported.
-- `cf-aig-allowed-models` replaces the default models; entries may match "additional models" (a larger list on the official page, e.g. Anthropic, OpenAI, xAI, Fireworks, Alibaba, MiniMax, Google and further Workers AI models). `*` does not match `/`, so use `anthropic/*`, not `*`. An entry that matches nothing returns `400`. If both allow-list headers are sent, a model must match both.
+- Supports Chat Completions, Responses, and Anthropic Messages (`/ai/v1/messages`) API formats; the WebSockets API is not yet supported.
+- `cf-aig-allowed-models` replaces the default models; entries may match any model in the page's supported models table (e.g. `anthropic/claude-fable-5.1`, `anthropic/claude-fable-5.2`, `google/gemini-3.8-flash`, `google/gemini-4-argon` / `-carbon` / `-hydrogen` / `-neon`, `openai/gpt-6-astra`, `openai/gpt-6.1-terra`, `openai/gpt-6.2-astra`, plus the default pool). Older models stay accepted for compatibility; in multi-model pools a retired model may be routed to a newer successor (`replaced_by_successor`) even if not listed, and billed at the serving model's price. `*` does not match `/`, so use `anthropic/*`, not `*`. An entry that matches nothing returns `400`. If both allow-list headers are sent, a model must match both.
 - Without a session ID each request may go to a different model, so the prompt cache cannot be reused. Auto Router switches mid-conversation only when the expected benefit outweighs losing the cache.
 - OpenCode: set `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_GATEWAY_ID`, `CLOUDFLARE_API_TOKEN` as environment variables and reference them from `opencode.json` (see [integrations-coding-agents.md](./integrations-coding-agents.md)). The plugin `@cloudflare/aig-opencode-plugin` (OpenCode 1.18.29 or later) shows the selected model, adds `/aig-show` and `/aig-capture`; install with `opencode plugin add @cloudflare/aig-opencode-plugin`.
 - Provider model semantics belong to openai-api-core, anthropic-api-core, google-gemini-api.

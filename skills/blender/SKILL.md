@@ -9,7 +9,9 @@ description: >
 user-invocable: false
 ---
 
-対象: Blender 5.2 LTS（Python API docs 5.2、PyPI bpy 5.2.2 / Python 3.13）、Blender MCP v1.0.3（add-on は Blender 5.1.0+）。5.0 の破壊的変更（legacy Action API 削除、EEVEE ID が BLENDER_EEVEE に復帰、render pass 名変更、use_nodes 非推奨）は各ページの Notes に記載。
+対象: Blender 5.2 LTS（Python API docs 5.2、PyPI bpy 5.2.5 / Python 3.13）、Blender MCP v1.0.3（add-on は Blender 5.1.0+）。5.0 の破壊的変更（legacy Action API 削除、EEVEE ID が BLENDER_EEVEE に復帰、render pass 名変更、use_nodes 非推奨）は各ページの Notes に記載。
+
+Blender 5.3（非 LTS）は未追従（LTS 基準を維持）。
 
 ## ディレクトリ構成
 

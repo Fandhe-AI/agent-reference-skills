@@ -40,10 +40,12 @@ For a single private npm registry, add `NPM_TOKEN` (Production and Preview) with
 ## Notes
 
 - Cloudflare's Pages landing page says "Start new projects with Workers" (Workers + static assets supports most Pages use cases); see the cloudflare-workers skill (static-assets/migrate-from-pages).
+- Add the variables under the Pages project's **Settings** > **Variables and Secrets**.
 - Trigger a new deployment after changing settings; changes are not reflected until the next deployment. Create a dedicated token for Pages.
 - Keep tokens in environment variables as shown; `.npmrc` references them with `${...}` and must not contain literal tokens.
-- If the Pages `.npmrc` breaks local development, rename it to `.npmrc.pages`, restore the previous `.npmrc`, and set `NPM_CONFIG_USERCONFIG`.
+- If the Pages `.npmrc` breaks local development, rename it to `.npmrc.pages`, restore the previous `.npmrc`, and set `NPM_CONFIG_USERCONFIG` (**Settings** > **Variables and Secrets**).
 - The npm registry token entry is only needed when the registry hosts private packages your app requires.
+- Source: https://developers.cloudflare.com/pages/how-to/npm-private-registry/ (fetched 2026-12-10, cloudflare-docs 9849621)
 
 ## Related
 

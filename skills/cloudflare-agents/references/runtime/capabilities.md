@@ -79,12 +79,13 @@ What a starting point already provides:
 - Capabilities share the Lifecycle's startup, event dispatch, and durable job queue, so each feature does not manage the object's single alarm independently. Lifecycle does not automatically save the progress of arbitrary JavaScript code; a harness or capability reads its saved state to decide how to continue.
 - Install before startup: call `use()` in a field initializer or the constructor. The Lifecycle starts on the first request, alarm, or WebSocket message, and `use()` throws after that.
 - Declare each capability field before the `lifecycle` field (class fields initialize in order).
-- Install each capability once: each has a stable ID (such as `"scheduler"` or `"mcp"`) that namespaces its jobs and events; `use()` throws on a duplicate.
+- Install each capability once: each has a stable ID (such as `"scheduler"` or `"mcp"`) that namespaces its jobs and events; `use()` throws on a duplicate. `Sessions`, `Streams` and Tasks take an optional, experimental `name` for a second instance, which gets its own ID.
 - Startup order: each capability's `onStart()` in install order (catch-all last), then your own `onStart()`. Request order: capabilities in install order before your `onRequest()`; `WebSockets` accepts every upgrade, so it runs after the others.
 - Callbacks you register (`Scheduler` callbacks, `WebSockets` handlers, callables) run inside your object's context, where `getCurrentAgent()` returns your object.
 - Native Durable Object RPC bypasses `fetch()` and does not start the Lifecycle. Call `await this.lifecycle.start()` at the top of an RPC method that uses a capability.
 - On the `Agent` class, `this.schedule()`, `this.setState()`, and `this.addMcpServer()` call these capabilities. To add another capability to an `Agent`, call `this.lifecycle.use()` in its constructor; do not install a duplicate.
 - Cloudflare `agents` package; Durable Object internals are in cloudflare-stateful.
+- Source: https://developers.cloudflare.com/agents/runtime/capabilities/ (cloudflare-docs production 9849621, fetched 2026-12-09)
 
 ## Related
 

@@ -21,7 +21,10 @@ supabase gen types typescript
 | フラグ | 説明 |
 |-------|------|
 | `--remote` | リモート（リンク済みプロジェクト）から型生成（CLI v3）。`--remote=<ref>` で別プロジェクト、`--remote=<url>` で DB URL を指定 |
-| `--schema <schemas>` | 対象スキーマ（カンマ区切り。デフォルト: `public`） |
+| `--schema <schemas>` | 対象スキーマ（カンマ区切り。デフォルト: `public`）。名前を指定したスキーマが出力に無いと v3.2.0 以降は stderr に警告する |
+| `--lang <lang>` | 出力言語（`typescript` / `go` / `python` / `swift` / `dart` / `json`、既定 `typescript`。CLI 3.6.0 の `gen types -h` で確認） |
+| `--swift-access-control <internal\|public>` | Swift 型のアクセス制御（既定 `internal`） |
+| `--swift-typegen-source <version\|branch\|sha\|path>` | supabase-swift のどこから typegen をビルドするか。省略時は最寄りの `Package.resolved` の pin。`SUPABASE_TYPEGEN` と `PATH` フォールバックは v3.3.0 で削除。初回は Swift ツールチェーンが要りビルドに数分かかる |
 | `--linked` | deprecated（v3、v4 で削除）。`--remote` を使用 |
 | `--local` | deprecated（v3、v4 で削除）。v3 ではローカルが既定のため no-op |
 | `--db-url <url>` | deprecated（v3、v4 で削除）。`--remote=<url>` を使用 |
@@ -253,6 +256,11 @@ jobs:
   }
 }
 ```
+
+## Notes
+
+- `supabase gen types --lang <lang>` は CLI 3.6.0 のヘルプにある形で、本ページの `gen types typescript` は v2 系の書き方。どちらも実測は 3.6.0 の `gen types -h`（`typescript` サブコマンドの有無は未確認）
+- Source: https://github.com/supabase/cli/releases/tag/v3.3.0（Swift 型生成の変更）、v3.2.0（`--schema` の警告、`RETURNS TABLE` / Postgres 14 の型の改善）、取得日 2026-12-10
 
 ## Related
 

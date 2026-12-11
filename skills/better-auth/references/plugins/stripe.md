@@ -125,7 +125,7 @@ Creates a new `subscription` table:
 - Stripe SDK: the docs now install `stripe@^23.0.0` and pin `apiVersion: "2026-09-30.endive"` (v1.7.10 docs: `stripe@^22.0.0`, `2026-06-24.dahlia`). Upgrading from Stripe v18 needs no code changes (async webhook signature verification is handled internally)
 - Upgrading to Stripe v23: API version `2026-09-30.endive` rejects `payment_method_types` when creating a Checkout Session. If you pass it through `getCheckoutSessionParams`, use `allowed_payment_method_types` or `excluded_payment_method_types` instead, or remove it to manage payment methods from the Stripe Dashboard
 - `stripeCustomerId` (on `user`, and on `organization` when the organization plugin is used) is set by the server
-- Source: https://www.better-auth.com/docs/plugins/stripe (better-auth v1.7.23 docs)
+- Source: https://www.better-auth.com/docs/plugins/stripe (better-auth v1.7.30 docs)
 
 ## Related
 

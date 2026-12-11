@@ -1,10 +1,10 @@
 ---
-source: https://docs.rs/fandhe-ai-onnx-interop/0.14.0/fandhe_ai_onnx_interop/index.html
+source: https://docs.rs/fandhe-ai-onnx-interop/0.17.2/fandhe_ai_onnx_interop/index.html
 ---
 
 # onnx-interop
 
-ONNX / safetensors 相互運用層。crates.io に公開済み（0.14.0 を確認。公開名 `fandhe-ai-onnx-interop`。0.3.0 時点では未公開クレートだった）。
+ONNX / safetensors 相互運用層。crates.io に公開済み（0.17.2 を確認。公開名 `fandhe-ai-onnx-interop`。0.3.0 時点では未公開クレートだった）。
 
 - crate 名: `fandhe-ai-onnx-interop`（リポジトリ内のパスは `crates/onnx-interop`）。facade `fandhe-ai` からは `interop::onnx` / `interop::safetensors` として再エクスポートされる
 - `safetensors` はワイヤフォーマットの読み書きのみに用い、`tensor-core::Tensor<f32>` へのマッピングは自作。ONNX protobuf デコードは `prost` を使うが `prost-build`（`protoc` へのビルド時依存）は使わず手書き derive で取り込む
@@ -35,8 +35,9 @@ pub use require_keys::{LoadError, require_keys};
 ## Notes
 
 - 公式が非サポートと明言する内部 crate。アプリケーションからは `fandhe-ai` 公開 API を使う
-- crates.io に公開済み（初出は 0.10.0、2026-10-03。0.11.0・0.14.0 でも公開）。公開は依存解決のためで、内部クレートの直接利用は引き続き非サポート。出典は docs.rs の 0.14.0
-- Source: https://docs.rs/fandhe-ai-onnx-interop/0.14.0/fandhe_ai_onnx_interop/index.html（0.14.0, 取得日 2026-11-14）
+- crates.io に公開済み（初出は 0.10.0、2026-10-03。0.11.0・0.14.0・0.17.2 でも公開）。公開は依存解決のためで、内部クレートの直接利用は引き続き非サポート。出典は docs.rs の 0.17.2（0.14.0 → 0.17.2 は公開シグネチャの追加のみ）
+- Source: https://docs.rs/fandhe-ai-onnx-interop/0.17.2/fandhe_ai_onnx_interop/index.html（0.17.2, 取得日 2026-12-10）
+- 0.14.0 → 0.17.2 の公開面の追加: `st_load::{load_safetensors_f32_from_path, load_safetensors_typed_from_path}` と `st_save::{save_safetensors_f32_to_path, save_safetensors_typed_to_path}`（`impl AsRef<Path>` を受ける入口。既存の `&Path` 版は不変。facade の `interop::safetensors` が再エクスポート）、`onnx::graph::Graph::required_inputs`（facade の `OnnxModel::input_names` の実体。initializer を除いた入力名）。import 対応 op は 0.14.0・0.17.2 とも 36（`ops/auto_pad.rs` の内部ファイルが加わった）
 - facade からの再エクスポート（`fandhe_ai::interop::onnx` の `OnnxModel` / `OnnxValue` / `OnnxError` / `OnnxExportOptions` / `OnnxExternalDataLimits`、`fandhe_ai::interop::safetensors` の `load_safetensors_f32` 等）の公開面は `guides/interop.md` を参照
 - 外部フォーマットのパースは長さ・形状の検証を先に行い不正入力を弾く方針（OWASP A03 準拠）
 - `require_keys::LoadError` と `st_load::LoadError` は独立実装として並存し、統合整理はスコープ外事項として追跡中

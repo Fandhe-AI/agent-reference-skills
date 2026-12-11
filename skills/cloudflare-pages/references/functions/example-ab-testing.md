@@ -8,7 +8,7 @@ Serve a test or control page based on a cookie, passing the request through to t
 
 ## Signature / Usage
 
-Adapted (not in the official docs): visitors already assigned `current` keep it, and the Cookie header is parsed so the cookie name and value are compared exactly instead of by substring; see Notes.
+Adapted (not in the official docs): the Cookie header is parsed so the cookie name and value are compared exactly instead of by substring; see Notes.
 
 ```js
 const cookieName = "ab-test-cookie";
@@ -28,17 +28,17 @@ const abTest = async (context) => {
 	const url = new URL(context.request.url);
 	// if homepage
 	if (url.pathname === "/") {
-		// if cookie ab-test-cookie=new then change the request to go to /test
-		// if no cookie set, pass x% of traffic and set a cookie value to "current" or "new"
+		// if cookie ab-test-cookie=new, serve /test
+		// if cookie ab-test-cookie=current, serve the default homepage
+		// if no cookie is set, split 50% of traffic and set a cookie value to "current" or "new"
 
 		const group = getCookie(context.request.headers.get("cookie") ?? "", cookieName);
-		// is cookie set?
 		if (group === "new") {
 			// pass the request to /test
 			url.pathname = newHomepagePathName;
 			return context.env.ASSETS.fetch(url);
 		} else if (group === "current") {
-			// already assigned to the current version
+			// keep returning visitors in the control group
 			return context.next();
 		} else {
 			const percentage = Math.floor(Math.random() * 100);
@@ -63,8 +63,9 @@ export const onRequest = [abTest];
 
 ## Notes
 
+- Source: https://developers.cloudflare.com/pages/functions/examples/ab-testing/ (fetched 2026-12-10, cloudflare-docs 9849621)
 - Cloudflare recommends Workers (with static assets) for new projects — see the cloudflare-workers skill (static-assets, including migrate-from-pages).
-- Corrected from the official docs: the official code re-rolled the 50/50 split on every visit for users whose cookie was `current` (only `new` was honored), so they could flip to the new page. The extra `else if` branch keeps them on the current version.
+- As of cloudflare-docs 9849621 the official code itself keeps `current` visitors in the control group (`context.next()`); an earlier revision (34d908a) re-rolled the split for them.
 - Adapted from the official docs: the source uses `cookie.includes(...)` on the whole Cookie header, which also matches `other-ab-test-cookie=new` or `ab-test-cookie=newer`. This page splits the header on `;`, splits each pair at the first `=`, and compares name and value exactly.
 - Place as `functions/_middleware.js` so it runs in front of static files.
 - The cookie holds no sensitive data; add `Secure; SameSite=Lax` if your site is HTTPS-only.

@@ -85,7 +85,9 @@ const signedStr = await generateSignedCookie('session', 'abc123', 'secret')
 - `sameSite` and `priority` options are validated against their allowed values; invalid values throw a `TypeError`
 - Cookie prefix rules: `__Secure-` requires `secure: true`; `__Host-` requires `secure: true`, `path: '/'`, and no `domain`
 - Since v4.13.17 the `__Secure-` and `__Host-` prefixes are matched case-insensitively (also in `CookieConstraint`). Source: https://github.com/honojs/hono/releases/tag/v4.13.17
-- Source: https://hono.dev/docs/helpers/cookie (honojs/website@20aab4e0, retrieved 2026-11-14)
+- v5: `setSignedCookie()`, `getSignedCookie()`, `serializeSigned()` and `parseSigned()` sign the cookie name together with the value. A value signed for one cookie name no longer verifies under another name, and signed cookies issued by v4 fail verification in v5 (treated as missing, so set them again; the same secret can be kept). See guides/migrating-to-v5.md.
+- Since v4.13.20 a lone double quote is not accepted as a cookie value (https://github.com/honojs/hono/releases/tag/v4.13.20).
+- Source: https://hono.dev/docs/helpers/cookie (honojs/website@b82c004, retrieved 2026-12-10)
 
 ## Related
 

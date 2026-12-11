@@ -2,7 +2,7 @@
 
 Source: https://syncpack.dev/config/strict/
 
-Controls whether syncpack exits with a non-zero error code when version mismatches are detected.
+Report Suspect status codes as errors instead of warnings. Suspect codes are warnings by default and do not affect the exit code; with `strict: true` they are errors and `lint` and `fix` exit `1`. An explicit entry in a group's `severity` map always wins over this default.
 
 ## Property
 
@@ -22,10 +22,12 @@ Controls whether syncpack exits with a non-zero error code when version mismatch
 
 | Value | Behavior |
 |-------|----------|
-| `false` (default) | Reports version inconsistencies but exits with code `0` |
-| `true` | Exits with a non-zero error code when mismatches are found |
+| `false` (default) | Suspect status codes are warnings; exit code unaffected |
+| `true` | Suspect status codes are errors; `lint` and `fix` exit `1` |
 
 ## Notes
 
-- Enable `strict: true` in CI/CD pipelines to enforce version consistency as a mandatory gate
-- Prevents builds or deployments when dependency versions do not align across packages
+- Source: https://syncpack.dev/config/strict/ (tag `15.5.0`)
+- Enable `strict: true` in CI/CD pipelines to fail on Suspect codes such as `InvalidLocalVersion` or `DependsOnMissingSnapTarget`
+- Source inconsistency: the 15.3.3 docs described `strict` as exiting non-zero on any version mismatch; the 15.5.0 page and `severity.md` define it only as the Suspect-to-error escalation. Fixable, Unfixable and Conflict codes already fail `lint` by default
+- Related: [severity](./severity.md)

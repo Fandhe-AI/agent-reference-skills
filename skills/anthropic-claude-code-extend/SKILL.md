@@ -3,9 +3,9 @@ name: anthropic-claude-code-extend
 description: >
   Claude Code (code.claude.com) の拡張機能リファレンス。
   Agent Skills (SKILL.md), slash commands, output styles, subagents, agent teams,
-  workflows, routines, scheduled tasks, hooks (PreToolUse / PostToolUse), plugins,
+  workflows, routines, scheduled tasks, hooks (PreToolUse/PostToolUse/PreSkillShellCommand), plugins,
   plugin marketplace (marketplace.json), MCP 設定 (.mcp.json / claude mcp add),
-  channels (--channels, webhook / telegram / discord / imessage), tools-reference, advisor, ultrareview。
+  channels (--channels, webhook/telegram/discord/imessage), tools-reference, advisor, ultrareview。
 user-invocable: false
 ---
 
@@ -16,7 +16,7 @@ slash commands・output styles、subagents / agent teams / agent view / workflow
 scheduled tasks、hooks、plugins / plugin marketplace、MCP 設定、channels（`--channels` /
 `claude/channel` push events）、built-in tools（advisor / ultrareview 含む）をカバーする。
 
-対象: Claude Code 2.1.325（2026-11-13）まで。ページ先頭の `last verified` が各ページの取得日（2026-11-14 または 2026-10-17 / 2026-08-07）。
+対象: Claude Code 2.1.341（2026-12-09）まで。ページ先頭の `last verified` が各ページの取得日（2026-12-10 または 2026-11-14 / 2026-10-17 / 2026-08-07）。2026-12-10 の更新は hooks / skills / mcp / mods reference / plugins install・cli-reference / commands / sub-agents 等の差分反映で、他ページは 2026-11-14 時点の本文のまま（changelog の追記を除く）。
 
 CLI 本体（インストール・設定・セッション）は `anthropic-claude-code`、Agent SDK の Skills / MCP /
 subagents / hooks は `anthropic-agent-sdk`、Claude API 側の Agent Skills / Skills API / MCP connector は

@@ -1,6 +1,6 @@
 # SSR 組み込みガイド
 
-既存のサーバー（fandhe-backend など、`fandhe-frontend-server` を使わないもの）のリクエストハンドラから、fandhe-frontend の描画で HTML を生成して返す方法。対象は `fandhe-frontend-app` 0.2.8 以降（`Document` は 0.2.7、CSP と `ViewTransitions` は 0.2.8 で追加）。
+既存のサーバー（fandhe-backend など、`fandhe-frontend-server` を使わないもの）のリクエストハンドラから、fandhe-frontend の描画で HTML を生成して返す方法。対象は `fandhe-frontend-app` 0.2.8 以降（`Document` は 0.2.7、CSP と `ViewTransitions` は 0.2.8、`Document::to_node` は公式ガイド表記では 0.2.9 で追加だが、crates.io に 0.2.9 は無く実利用可能なのは 0.2.10 以降）。
 
 ## Signature / Usage
 
@@ -37,6 +37,8 @@ assert!(!html.contains("<style"));
 assert!(html.contains("<script type=\"module\" src=\"/assets/app.js\"></script>"));
 ```
 
+SSG で同じ head 構成を使うときは、DOCTYPE を含まない html 要素を返す `Document::to_node()` を `(path, doc.to_node())` として `fandhe-frontend-server` の `generate_pages` へ渡す。`generate_pages` が DOCTYPE を前置するため、本文は `render()` と一致する（公式ガイドは文章のみでコード例なし）。
+
 ハンドラの処理の流れ:
 
 ```text
@@ -72,8 +74,8 @@ Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'
 
 ## Notes
 
-- 出典: https://fandhe-ai.github.io/fandhe-frontend/guides/ssr-embedding/（原本は pin SHA `7256504` の `docs/guides/ssr-embedding.md`）
-- 公式ガイドは `Document` を 0.2.7、CSP / `ViewTransitions` を 0.2.8 の導入と記すが、crates.io に `fandhe-frontend-app` 0.2.7 は存在しない（0.2.6 → 0.2.8）。実際に利用できるのは 0.2.8 以降
+- 出典: https://fandhe-ai.github.io/fandhe-frontend/guides/ssr-embedding/（原本は pin SHA `94b47bc` の `docs/guides/ssr-embedding.md`、取得 2026-12-10。`Document::to_node` の記述はこの再取得で追加）
+- 公式ガイドは `Document` を 0.2.7、CSP / `ViewTransitions` を 0.2.8 の導入と記すが、crates.io に `fandhe-frontend-app` 0.2.7 は存在しない（0.2.6 → 0.2.8）。実際に利用できるのは 0.2.8 以降。同じく `Document::to_node` を公式ガイドは 0.2.9 での追加と記すが 0.2.9 も crates.io に存在せず（0.2.8 → 0.2.10）、`src/document.rs` に `to_node` があるのは 0.2.10 以降（0.2.10 の tarball で実測）
 - `page_shell` はこの用途の入口ではない。`/static/hydrate.js` とインラインの `<style>` が固定されているため、代わりに `Document` を使う
 - `Document` は HTTP ヘッダを持たない純関数層。既定エスケープ（REQ-1）が一次防御で、CSP は二次防御
 - 検証エラーなど利用者入力由来の文字列は必ず `text` 経由で渡す。`raw_html` に入れたり、HTML を `format!` で組み立てたりしない

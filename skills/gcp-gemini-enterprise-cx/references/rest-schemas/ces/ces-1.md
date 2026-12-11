@@ -49,6 +49,7 @@ Message types referenced by the methods listed under `references/rest/ces/`.
 
 - Default agent type. The agent uses instructions and callbacks specified in the agent to perform the task using a large language model.
 - Version: v1 (same fields in v1beta)
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `AgentRegistryDeployment`
 
@@ -269,6 +270,7 @@ Message types referenced by the methods listed under `references/rest/ces/`.
 
 - The request message for Operations.CancelOperation.
 - Version: v1 (same fields in v1beta)
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `Changelog`
 
@@ -489,6 +491,7 @@ Message types referenced by the methods listed under `references/rest/ces/`.
 
 - Operation metadata for EvaluationService.DeleteEvaluationRun.
 - Version: v1beta
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `DeployChannelResponse`
 
@@ -504,6 +507,7 @@ Message types referenced by the methods listed under `references/rest/ces/`.
 
 - A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); }
 - Version: v1 (same fields in v1beta)
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `EndSession`
 
@@ -690,7 +694,7 @@ Generated from the Discovery schema (not in the official docs); values show each
 
 ### Example `Action` value
 
-Generated from the field types (not in the official docs): a JSON value that matches the table, with empty strings, `0` (`1` where the description allows only positive values), `false`, empty arrays and objects, and for an enum its first value other than `*_UNSPECIFIED` and deprecated values. int64 values are JSON strings, as in the Discovery `format`. It shows the JSON shape only; it is not a request to send as is (fill in the values the method needs, and omit output-only fields in requests). Of each set of mutually exclusive fields (proto `oneof`), only the first is shown (`entityOperation` are left out; see the table and Notes).
+Generated from the field types (not in the official docs): a JSON value that matches the table, with empty strings, `0` (`1` where the description allows only positive values), `false`, empty arrays and objects (a nested object is left empty, so its required fields are not shown), and for an enum its first value other than `*_UNSPECIFIED` and deprecated values. int64 values are JSON strings, as in the Discovery `format`. It shows the JSON shape only; it is not a request to send as is (fill in the values the method needs, and omit output-only fields in requests). Of each set of mutually exclusive fields (proto `oneof`), only the first is shown (`entityOperation` are left out; see the table and Notes).
 
 ```json
 {
@@ -921,7 +925,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `apiKeySecretVersion` | string | Required. The name of the SecretManager secret version resource storing the API key. Format: `projects/{project}/secrets/{secret}/versions/{version}` Note: You should grant `roles/secretmanager.secretAccessor` role to the CES service agent `service-<PROJECT-NUMBER>@gcp-sa-ces.iam.gserviceaccount.com`. |
+| `apiKeySecretVersion` | string | Required. The name of the SecretManager secret version resource storing the API key. Format: `projects/{project}/secrets/{secret}/versions/{version}` Note: You should grant `roles/secretmanager.secretAccessor` role to the CES service agent `service-<PROJECT-NUMBER>@gcp-sa-ces.iam.gserviceaccount.com`. Grant it on the secret that holds this version, not on the project; see Notes. |
 | `keyName` | string | Required. The parameter name or the header name of the API key. E.g., If the API request is `https://example.com/act?X-Api-Key=<API KEY>`, "X-Api-Key" would be the parameter name. |
 | `requestLocation` | string enum | Required. Key location in the request. Values: `REQUEST_LOCATION_UNSPECIFIED`, `HEADER`, `QUERY_STRING`. |
 
@@ -953,7 +957,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `predefinedVariableDeclarations` | `array<AppVariableDeclaration>` | Output only. The declarations of predefined variables for the app. |
 | `rootAgent` | string | Optional. The root agent is the entry point of the app. Format: `projects/{project}/locations/{location}/apps/{app}/agents/{agent}` |
 | `timeZoneSettings` | TimeZoneSettings | Optional. TimeZone settings of the app. |
-| `toolExecutionMode` | string enum | Optional. The tool execution mode for the app. If not provided, will default to PARALLEL. Values: `TOOL_EXECUTION_MODE_UNSPECIFIED`, `PARALLEL`, `SEQUENTIAL`. |
+| `toolExecutionMode` | string enum | Optional. The tool execution mode for the app. If not provided, will default to PARALLEL. Values: `TOOL_EXECUTION_MODE_UNSPECIFIED`, `PARALLEL`, `SEQUENTIAL`. `TOOL_EXECUTION_MODE_UNSPECIFIED` defaults to `PARALLEL`. |
 | `updateTime` | string (google-datetime) | Output only. Timestamp when the app was last updated. |
 | `validationErrors` | `array<string>` | Output only. Misconfigurations or warnings in the app. |
 | `variableDeclarations` | `array<AppVariableDeclaration>` | Optional. The declarations of the variables. |
@@ -989,7 +993,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `predefinedVariableDeclarations` | `array<AppVariableDeclaration>` | Output only. The declarations of predefined variables for the app. |
 | `rootAgent` | string | Optional. The root agent is the entry point of the app. Format: `projects/{project}/locations/{location}/apps/{app}/agents/{agent}` |
 | `timeZoneSettings` | TimeZoneSettings | Optional. TimeZone settings of the app. |
-| `toolExecutionMode` | string enum | Optional. The tool execution mode for the app. If not provided, will default to PARALLEL. Values: `TOOL_EXECUTION_MODE_UNSPECIFIED`, `PARALLEL`, `SEQUENTIAL`. |
+| `toolExecutionMode` | string enum | Optional. The tool execution mode for the app. If not provided, will default to PARALLEL. Values: `TOOL_EXECUTION_MODE_UNSPECIFIED`, `PARALLEL`, `SEQUENTIAL`. `TOOL_EXECUTION_MODE_UNSPECIFIED` defaults to `PARALLEL`. |
 | `updateTime` | string (google-datetime) | Output only. Timestamp when the app was last updated. |
 | `validationErrors` | `array<string>` | Output only. Misconfigurations or warnings in the app. |
 | `variableDeclarations` | `array<AppVariableDeclaration>` | Optional. The declarations of the variables. |
@@ -1065,9 +1069,9 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `answerText` | string | The chosen option's submit_text, or free-form user text. The paused action is cancelled and the text is handed to the agent to act on. Mutually exclusive with `confirmed` (proto `oneof response`; set at most one; see Notes). |
+| `answerText` | string | The chosen option's submit_text, or free-form user text. The paused action is cancelled and the text is handed to the agent to act on. In `v1beta`, mutually exclusive with `confirmed` (proto `oneof response`; set at most one; not confirmed for `v1`; see Notes). |
 | `confirmationId` | string | The AssistantConfirmationRequest.confirmation_id being answered. |
-| `confirmed` | boolean | Binary answer: true approves the paused action, false declines it. Mutually exclusive with `answerText` (proto `oneof response`; set at most one; see Notes). |
+| `confirmed` | boolean | Binary answer: true approves the paused action, false declines it. In `v1beta`, mutually exclusive with `answerText` (proto `oneof response`; set at most one; not confirmed for `v1`; see Notes). |
 
 ### `AssistantMessage` fields
 
@@ -1119,10 +1123,10 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `candidateType` | string | Rule-table candidate type in kebab-case (e.g. "resume-pending-review"), for metrics. |
 | `icon` | string enum | Icon hint for the chip. Values: `ICON_UNSPECIFIED`, `RESUME`, `BUILD`, `EVALUATE`, `DEPLOY`, `EXPLORE`, `FIX`. |
 | `label` | string | Chip label shown to the user (at most 60 characters). |
-| `loadSession` | AssistantSuggestionLoadSession | Open an existing assistant session. Mutually exclusive with `seedPrompt`, `sendMessage` (proto `oneof action`; set at most one; see Notes). |
+| `loadSession` | AssistantSuggestionLoadSession | Open an existing assistant session. In `v1beta`, mutually exclusive with `seedPrompt`, `sendMessage` (proto `oneof action`; set at most one; not confirmed for `v1`; see Notes). |
 | `rationale` | string | Optional short explanation of why this suggestion is shown (tooltip / rationale popover). |
-| `seedPrompt` | string | Prefill the composer with this text; the user reviews and sends. Mutually exclusive with `loadSession`, `sendMessage` (proto `oneof action`; set at most one; see Notes). |
-| `sendMessage` | string | Prefill the composer with this text and submit immediately. Only used for quick-reply chips inside an active onboarding conversation. Mutually exclusive with `seedPrompt`, `loadSession` (proto `oneof action`; set at most one; see Notes). |
+| `seedPrompt` | string | Prefill the composer with this text; the user reviews and sends. In `v1beta`, mutually exclusive with `loadSession`, `sendMessage` (proto `oneof action`; set at most one; not confirmed for `v1`; see Notes). |
+| `sendMessage` | string | Prefill the composer with this text and submit immediately. Only used for quick-reply chips inside an active onboarding conversation. In `v1beta`, mutually exclusive with `seedPrompt`, `loadSession` (proto `oneof action`; set at most one; not confirmed for `v1`; see Notes). |
 | `source` | string enum | How this suggestion was produced. Values: `SOURCE_UNSPECIFIED`, `RULE`, `LLM_RANKED`. |
 | `suggestionId` | string | Stable identifier for this suggestion, round-tripped by clients in interaction logging. |
 
@@ -1442,7 +1446,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `previewAudioContent` | string (byte) | Output only. Synthesized preview audio for custom voice, formatted as canonical WAV (LINEAR16, 24kHz, 16-bit, mono). |
 | `previewText` | string | Optional. Text for synthesizing preview audio for custom voice. |
 | `voiceInstruction` | string | Optional. Natural language instructions for voice style, tone, pacing, or pronunciation. |
-| `voiceInstructionMode` | string enum | Optional. Instruction mode for the voice sample. If unspecified, defaults to NO_INSTRUCTION. Values: `VOICE_INSTRUCTION_MODE_UNSPECIFIED`, `NO_INSTRUCTION`, `GENERATE_INSTRUCTION`, `CUSTOM_INSTRUCTION`. |
+| `voiceInstructionMode` | string enum | Optional. Instruction mode for the voice sample. If unspecified, defaults to NO_INSTRUCTION. Values: `VOICE_INSTRUCTION_MODE_UNSPECIFIED`, `NO_INSTRUCTION`, `GENERATE_INSTRUCTION`, `CUSTOM_INSTRUCTION`. `VOICE_INSTRUCTION_MODE_UNSPECIFIED` defaults to `NO_INSTRUCTION`. |
 | `voiceSampleGcsUri` | string | Optional. The Cloud Storage URI to the audio sample for voice cloning. The audio sample should be a mono-channel, 24kHz WAV file. |
 | `warnings` | `array<CustomVoiceSampleWarning>` | Output only. Warning messages encountered during voice clone processing (e.g. low audio level). |
 
@@ -1763,7 +1767,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `agentResponseHallucinationMetricsConfigOverride` | EvaluationMetricsConfigHallucinationMetricsConfig | Optional. Overrides for agent_response hallucination metrics. |
 | `agentResponseSemanticSimilarityMetricsConfigOverride` | EvaluationMetricsConfigSemanticSimilarityMetricsConfig | Optional. Overrides for agent_response semantic similarity metrics. |
 | `agentTransfer` | AgentTransfer | Optional. Check that the agent transferred the conversation to a different agent. Mutually exclusive with `toolCall`, `toolResponse`, `agentResponse`, `updatedVariables`, `mockToolResponse`, `noToolCalls` (proto `oneof condition`; set at most one; see Notes). |
-| `comparisonType` | string enum | Optional. The comparison type to use for the expectation check. Values: `COMPARISON_TYPE_UNSPECIFIED`, `EQUALS`, `CONTAINS`, `SEMANTIC_SIMILARITY`. |
+| `comparisonType` | string enum | Optional. The comparison type to use for the expectation check. Values: `COMPARISON_TYPE_UNSPECIFIED`, `EQUALS`, `CONTAINS`, `SEMANTIC_SIMILARITY`. `COMPARISON_TYPE_UNSPECIFIED` defaults to `SEMANTIC_SIMILARITY`. |
 | `expectationLevelMetricsThresholdsOverride` | EvaluationMetricsThresholdsGoldenEvaluationMetricsThresholdsExpectationLevelMetricsThresholds | Optional. Overrides metrics at the step level. |
 | `mockToolResponse` | ToolResponse | Optional. The tool response to mock, with the parameters of interest specified. Any parameters not specified will be hallucinated by the LLM. Mutually exclusive with `toolCall`, `toolResponse`, `agentResponse`, `agentTransfer`, `updatedVariables`, `noToolCalls` (proto `oneof condition`; set at most one; see Notes). |
 | `noToolCalls` | boolean | Optional. Check that no tools were called during this turn. Mutually exclusive with `toolCall`, `toolResponse`, `agentResponse`, `agentTransfer`, `updatedVariables`, `mockToolResponse` (proto `oneof condition`; set at most one; see Notes). |
@@ -1862,14 +1866,14 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `overallToolInvocationCorrectnessThreshold` | number (float) | Optional. The success threshold for overall tool invocation correctness. Must be a float between 0 and 1. Default is 1.0. |
-| `semanticSimilarityChannel` | string enum | Optional. The semantic similarity channel to use for evaluation. Values: `SEMANTIC_SIMILARITY_CHANNEL_UNSPECIFIED`, `TEXT`, `AUDIO`. |
+| `semanticSimilarityChannel` | string enum | Optional. The semantic similarity channel to use for evaluation. Values: `SEMANTIC_SIMILARITY_CHANNEL_UNSPECIFIED`, `TEXT`, `AUDIO`. `SEMANTIC_SIMILARITY_CHANNEL_UNSPECIFIED` defaults to `TEXT`. |
 | `semanticSimilaritySuccessThreshold` | integer (int32) | Optional. The success threshold for semantic similarity. Must be an integer between 0 and 4. Default is >= 3. |
 
 ### `EvaluationMetricsThresholdsToolMatchingSettings` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `extraToolCallBehavior` | string enum | Optional. Behavior for extra tool calls. Defaults to FAIL. Values: `EXTRA_TOOL_CALL_BEHAVIOR_UNSPECIFIED`, `FAIL`, `ALLOW`. |
+| `extraToolCallBehavior` | string enum | Optional. Behavior for extra tool calls. Defaults to FAIL. Values: `EXTRA_TOOL_CALL_BEHAVIOR_UNSPECIFIED`, `FAIL`, `ALLOW`. `EXTRA_TOOL_CALL_BEHAVIOR_UNSPECIFIED` defaults to `FAIL`. |
 
 ### `EvaluationPersona` fields
 
@@ -1935,6 +1939,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 - `etag` in updates: on `Agent`, `Example`, `Guardrail`, `Tool` and `Toolset` the field is not output-only, so send the value from your last read in the update body; an empty value overwrites concurrent changes. Source inconsistency: `App`, `AppVersion` and `Deployment` (and, in v1beta, `Evaluation`, `EvaluationDataset`, `EvaluationExpectation` and `ScheduledEvaluationRun`) mark `etag` as `Output only` but carry the same read-modify-write sentence, and no update method has an `etag` parameter, so the Discovery document and proto do not confirm that an update of these types checks a value; do not rely on it for conflict detection. Each `delete` method of these types has its own optional `etag` query parameter.
 - Corrected from the Discovery document: the `evaluationStatus` and `outcomeMetadata` descriptions of `EvaluationResult` say "Only populated if execution_state is COMPLETE" (the proto has the same text); the `executionState` enum has `COMPLETED` and no `COMPLETE`, so the REST JSON field name and the enum value are used here.
 - Source inconsistency: the `AppVersion` description says it "is immutable and cannot be modified once created", but the same Discovery documents (v1, v1beta) define `apps.versions.patch`, whose `updateMask` says "If empty, fields `display_name` and `description` will be updated", and mark `snapshot` as `Output only`. Read the immutability as applying to the stored `snapshot`; no retrieved source states this scope directly.
+- Added from the official Secret Manager authentication steps (https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio/tool/open-api#secret-manager-auth): the service agent gets `roles/secretmanager.secretAccessor` "on the new secret". A grant on the project would also let it read the other secrets in that project.
 - Corrected from the Discovery document: the freshness `attributeValue` description drops the bracketed parts of its pattern; google/cloud/ces/v1/data_store_tool.proto (https://github.com/googleapis/googleapis/blob/2ebce051518da5fb33003def9d21c3986b989fb4/google/cloud/ces/v1/data_store_tool.proto, commit `2ebce05`) reads `[nD][T[nH][nM][nS]]` and its `FRESHNESS` comment gives the examples `5D`, `3DT12H30M` and `T24H`. Source inconsistency: the same text calls the value an XSD `dayTimeDuration`, whose lexical form (https://www.w3.org/TR/xmlschema11-2/#dayTimeDuration) requires a leading `P`, while the pattern and the examples have none. This page follows the pattern and the examples; no source states whether a value with a leading `P` is also accepted.
 - A field typed `string (byte)` holds binary data as a base64-encoded string in REST JSON: encode the bytes before sending them, and decode a returned value. Source inconsistency on the alphabet: the Discovery format reference (https://developers.google.com/discovery/v1/type-format, retrieved 2026-11-24) says "A padded, base64-encoded string of bytes, encoded with a URL and filename safe alphabet", while the ProtoJSON format (https://protobuf.dev/programming-guides/json/, retrieved 2026-11-24) says "standard base64 encoding with paddings" and "Either standard or URL-safe base64 encoding with/without paddings are accepted". Neither page is specific to this API, so which alphabet it returns is not confirmed; a decoder should accept both.
 - Deprecated: `AmbientSoundConfig.prebuiltAmbientNoise` (v1, v1beta) (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: `prebuilt_ambient_noise` is deprecated in favor of `prebuilt_ambient_sound`." REST JSON field name of the replacement (a separate field with its own type; see its row): `prebuiltAmbientSound` (`prebuilt_ambient_sound` in the description).
@@ -1948,8 +1953,8 @@ Generated from the field types (not in the official docs): a JSON value that mat
 - Mutually exclusive fields of `AmbientSoundConfig`: `prebuiltAmbientNoise`, `gcsUri`, `prebuiltAmbientSound` are the members of `oneof source` in the proto (`google/cloud/ces/v1/app.proto`, https://github.com/googleapis/googleapis/blob/2ebce051518da5fb33003def9d21c3986b989fb4/google/cloud/ces/v1/app.proto, commit `2ebce05`), so a message contains at most one of them (for output-only fields, the response contains at most one). The Discovery document has no notation for `oneof` and lists them as independent fields.
 - Mutually exclusive fields of `ApiAuthentication`: `apiKeyConfig`, `oauthConfig`, `serviceAgentIdTokenAuthConfig`, `serviceAccountAuthConfig`, `bearerTokenConfig` are the members of `oneof auth_config` in the proto (`google/cloud/ces/v1/auth.proto`, https://github.com/googleapis/googleapis/blob/2ebce051518da5fb33003def9d21c3986b989fb4/google/cloud/ces/v1/auth.proto, commit `2ebce05`), so a message contains at most one of them (for output-only fields, the response contains at most one). The Discovery document has no notation for `oneof` and lists them as independent fields.
 - Mutually exclusive fields of `AssistantChunk`: `text`, `thought`, `payload`, `typedPayload` are the members of `oneof data` in the proto (`google/cloud/ces/v1beta/assistant_service.proto`, https://github.com/googleapis/googleapis/blob/2ebce051518da5fb33003def9d21c3986b989fb4/google/cloud/ces/v1beta/assistant_service.proto, commit `2ebce05`), so a message contains at most one of them (for output-only fields, the response contains at most one). The Discovery document has no notation for `oneof` and lists them as independent fields.
-- Mutually exclusive fields of `AssistantConfirmationResponse`: `confirmed`, `answerText` are the members of `oneof response` in the proto (`google/cloud/ces/v1beta/session_service.proto`, https://github.com/googleapis/googleapis/blob/2ebce051518da5fb33003def9d21c3986b989fb4/google/cloud/ces/v1beta/session_service.proto, commit `2ebce05`), so a message contains at most one of them (for output-only fields, the response contains at most one). The Discovery document has no notation for `oneof` and lists them as independent fields.
-- Mutually exclusive fields of `AssistantSuggestion`: `seedPrompt`, `loadSession`, `sendMessage` are the members of `oneof action` in the proto (`google/cloud/ces/v1beta/session_service.proto`, https://github.com/googleapis/googleapis/blob/2ebce051518da5fb33003def9d21c3986b989fb4/google/cloud/ces/v1beta/session_service.proto, commit `2ebce05`), so a message contains at most one of them (for output-only fields, the response contains at most one). The Discovery document has no notation for `oneof` and lists them as independent fields.
+- Mutually exclusive fields of `AssistantConfirmationResponse`: `confirmed`, `answerText` are the members of `oneof response` in the `v1beta` proto (`google/cloud/ces/v1beta/session_service.proto`, https://github.com/googleapis/googleapis/blob/2ebce051518da5fb33003def9d21c3986b989fb4/google/cloud/ces/v1beta/session_service.proto, commit `2ebce05`), so a `v1beta` message contains at most one of them (for output-only fields, the response contains at most one). For `v1`, the `v1` proto at this commit does not have this `oneof` or `confirmed`, `answerText`, although the `v1` Discovery document lists them, so the constraint on them is not confirmed for `v1`. The Discovery document has no notation for `oneof` and lists them as independent fields.
+- Mutually exclusive fields of `AssistantSuggestion`: `seedPrompt`, `loadSession`, `sendMessage` are the members of `oneof action` in the `v1beta` proto (`google/cloud/ces/v1beta/session_service.proto`, https://github.com/googleapis/googleapis/blob/2ebce051518da5fb33003def9d21c3986b989fb4/google/cloud/ces/v1beta/session_service.proto, commit `2ebce05`), so a `v1beta` message contains at most one of them (for output-only fields, the response contains at most one). For `v1`, the `v1` proto at this commit does not have this `oneof` or `seedPrompt`, `loadSession`, `sendMessage`, although the `v1` Discovery document lists them, so the constraint on them is not confirmed for `v1`. The Discovery document has no notation for `oneof` and lists them as independent fields.
 - Mutually exclusive fields of `ChatAiAssistantResponse`: `textChunk`, `statusMessage`, `sessionCheckpoint` are the members of `oneof event` in the proto (`google/cloud/ces/v1beta/assistant_service.proto`, https://github.com/googleapis/googleapis/blob/2ebce051518da5fb33003def9d21c3986b989fb4/google/cloud/ces/v1beta/assistant_service.proto, commit `2ebce05`), so a message contains at most one of them (for output-only fields, the response contains at most one). The Discovery document has no notation for `oneof` and lists them as independent fields.
 - Mutually exclusive fields of `Chunk`: `text`, `transcript`, `blob`, `payload`, `image`, `toolCall`, `toolResponse`, `agentTransfer`, `updatedVariables`, `defaultVariables` are the members of `oneof data` in the proto (`google/cloud/ces/v1/example.proto`, https://github.com/googleapis/googleapis/blob/2ebce051518da5fb33003def9d21c3986b989fb4/google/cloud/ces/v1/example.proto, commit `2ebce05`), so a message contains at most one of them (for output-only fields, the response contains at most one). The Discovery document has no notation for `oneof` and lists them as independent fields.
 - Mutually exclusive fields of `DataStoreTool`: `dataStoreSource`, `engineSource` are the members of `oneof search_source` in the proto (`google/cloud/ces/v1/data_store_tool.proto`, https://github.com/googleapis/googleapis/blob/2ebce051518da5fb33003def9d21c3986b989fb4/google/cloud/ces/v1/data_store_tool.proto, commit `2ebce05`), so a message contains at most one of them (for output-only fields, the response contains at most one). The Discovery document has no notation for `oneof` and lists them as independent fields.

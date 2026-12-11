@@ -42,7 +42,7 @@ mcp_servers:
 **Step 2 — Verify loading:**
 - Check the Hermes banner for MCP integration status
 - Query available tools: "Tell me which MCP-backed tools are available right now"
-- Use `/reload-mcp` after configuration changes
+- Use `/reload mcp` after configuration changes
 
 **Step 3 — Implement filtering:**
 
@@ -101,7 +101,7 @@ mcp_servers:
 - Prefer whitelists (`tools.include`) for financial, customer-facing, or destructive operations
 - Scope servers narrowly: restrict filesystem servers to specific directories, git servers to single repositories
 - Disable unused utilities (`resources: false`, `prompts: false`) to reduce tool surface
-- Execute `/reload-mcp` after modifying include/exclude lists, flags, or authentication
+- Execute `/reload mcp` after modifying include/exclude lists, flags, or authentication
 - Use `enabled: false` to preserve configuration without connecting
 
 ### Common Patterns
@@ -164,7 +164,7 @@ hermes mcp add chrome-devtools-win --command cmd.exe --args /c npx -y chrome-dev
 hermes mcp test chrome-devtools-win
 ```
 
-Then start a fresh session or run `/reload-mcp`.
+Then start a fresh session or run `/reload mcp`.
 
 ### Recommended First Servers
 

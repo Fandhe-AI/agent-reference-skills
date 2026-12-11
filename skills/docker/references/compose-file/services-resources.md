@@ -1,5 +1,5 @@
 ---
-source: https://docs.docker.com/reference/compose-file/services/#cpus
+source: https://docs.docker.com/reference/compose-file/container-spec/#cpus
 ---
 
 # services: cpu / memory / blkio / devices / gpus
@@ -143,6 +143,7 @@ services:
 
 - Installing the NVIDIA Container Toolkit or ROCm is out of scope here: see dgx-spark for the NVIDIA Container Toolkit and amd-rocm for the ROCm container setup.
 - Docker Compose (container orchestration), not Jetpack Compose: see android-compose-ui / android-compose-components / android-compose-graphics-animation.
+- Source: https://docs.docker.com/reference/compose-file/container-spec/ (docker/docs @ ae91be2, retrieved 2026-12-10 JST). The official `services` page was split: its attributes are now documented on the Container specification (`/reference/compose-file/container-spec/`, attributes shared by services, jobs and `pre_start` init containers), the Workload specification (`/reference/compose-file/workload-spec/`, `build` / `depends_on` / `expose` / `extends` / `healthcheck` / `ports` / `profiles` / `stdin_open` / `tty`) and `/reference/compose-file/services/` (`attach`, `container_name`, `deploy`, `develop`, `external_links`, `links`, `post_start`, `pre_start`, `pre_stop`, `provider`, `restart`, `scale`). Earlier `source:` anchors under `/services/#...` no longer resolve to these attributes.
 
 ## Related
 

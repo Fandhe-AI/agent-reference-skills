@@ -2,6 +2,7 @@
 
 | Name | Description | Path |
 |------|-------------|------|
+| Raised minimum Android build tool versions | Flutter 3.50 requires Android Gradle Plugin 9.1.1, Gradle 9.3.1, and Kotlin Gradle Plugin 2.4.10 (when applied) or later; AGP 10 isn't supported. | [android-build-tool-minimum-versions.md](./android-build-tool-minimum-versions.md) |
 | Large screen orientation and resizability restrictions ignored on Android 17 | For apps targeting Android 17 or higher, orientation, resizability, and aspect ratio restrictions no longer apply on displays 600dp wide or wider. | [android-large-screens-restrictions-ignored.md](./android-large-screens-restrictions-ignored.md) |
 | Breaking changes and migration guides | Notices and migration guides for breaking changes in Flutter, sorted by release. | [breaking-changes.md](./breaking-changes.md) |
 | Built-in Kotlin migration for app developers | Migrate Flutter apps to built-in Kotlin, for projects updating from an AGP version before 9.0.0 to AGP 9.0.0 or later. | [built-in-kotlin-app-developers.md](./built-in-kotlin-app-developers.md) |
@@ -11,6 +12,7 @@
 | Deprecate onReorder callback | The `onReorder` callback is deprecated in favor of `onReorderItem` in the reorderable list widgets. | [deprecate-onreorder-callback.md](./deprecate-onreorder-callback.md) |
 | Deprecate TextInputConnection.setStyle | `TextInputConnection.setStyle` is deprecated in favor of `TextInputConnection.updateStyle`. | [deprecate-text-input-connection-set-style.md](./deprecate-text-input-connection-set-style.md) |
 | Added enabled to DropdownButtonFormField and made onChanged optional | `DropdownButtonFormField` in `package:material_ui` now has an explicit `enabled` parameter, and its `onChanged` callback is no longer `required`. Backward compatible. | [dropdownbuttonformfield-enabled-parameter.md](./dropdownbuttonformfield-enabled-parameter.md) |
+| Flutter Gradle Plugin uses the Android Gradle Plugin Variant API | The Flutter Gradle Plugin configures Android builds through AGP's Variant API (`androidComponents.onVariants`) instead of legacy `applicationVariants`; affects custom split-per-ABI version codes, APK renaming, and Flutter Gradle task lookups. | [flutter-gradle-plugin-variant-api.md](./flutter-gradle-plugin-variant-api.md) |
 | IconData class marked as final | `IconData` is now `final`, so it can no longer be extended or implemented. | [icondata-class-marked-final.md](./icondata-class-marked-final.md) |
 | ListTile reports an error in debug when wrapped in a colored widget | When a widget with a non-transparent background color sits between a `ListTile` and its nearest `Material` ancestor, debug mode reports an assertion error. | [list-tile-color-warning.md](./list-tile-color-warning.md) |
 | Migrate to standalone material_ui and cupertino_ui packages | The Material and Cupertino design libraries are available as standalone packages, which developers can opt in to ahead of deprecation. | [material-ui-and-cupertino-ui.md](./material-ui-and-cupertino-ui.md) |

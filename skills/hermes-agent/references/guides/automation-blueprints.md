@@ -21,6 +21,7 @@ GitHub event trigger (dynamic subscription):
 ```bash
 hermes webhook subscribe github-pr-review \
   --events "pull_request" \
+  --signature github \
   --prompt "Review PR #{pull_request.number}: {pull_request.title} Diff URL: {pull_request.diff_url}" \
   --skills github-code-review \
   --deliver github_comment
@@ -56,13 +57,19 @@ GitHub setting: Settings -> Webhooks -> Add webhook, Payload URL `http://your-se
 
 API-call trigger (CI/CD POSTs to the route):
 
+Adapted (not in the official docs): the `X-GitHub-Event: deployment` header is added to the curl so the `--events "deployment"` filter matches.
+
 ```bash
 hermes webhook subscribe deploy-verify --events "deployment" --prompt "A deployment just completed: Service: {service} ..." --deliver telegram
+BODY='{"service":"api","environment":"prod","version":"2.1.0","deployer":"ci","health_url":"https://api.example.com/health"}'
+TS=$(date +%s)
+SIG=$(printf '%s.%s' "$TS" "$BODY" | openssl dgst -sha256 -hmac 'your-secret' | cut -d' ' -f2)
 curl -X POST http://your-server:8644/webhooks/deploy-verify \
   -H "Content-Type: application/json" \
   -H "X-GitHub-Event: deployment" \
-  -H "X-Hub-Signature-256: sha256=<hmac>" \
-  -d '{"service":"api","environment":"prod","version":"2.1.0"}'
+  -H "X-Webhook-Timestamp: $TS" \
+  -H "X-Webhook-Signature-V2: $SIG" \
+  -d "$BODY"
 ```
 
 Blueprints in the guide (each with a full prompt): Nightly Backlog Triage, Automatic PR Code Review, Docs Drift Detection, Dependency Security Audit, Deploy Verification, Alert Triage, Uptime Monitor (script `check-uptime.py` with `--script`), Competitive Repository Scout, AI News Digest, Paper Digest with Notes (`--skill arxiv --skill obsidian`), Issue Auto-Labeling, CI Failure Analysis (`check_run`), Auto-Port Changes Across Repos, Stripe Payment Monitoring, Daily Revenue Summary, Security Audit Pipeline, Content Pipeline.
@@ -110,7 +117,7 @@ Cron schedule syntax: `every 30m`, `every 2h`, `0 2 * * *` (daily 2:00), `0 9 * 
 - The default `hermes-webhook` toolset has no terminal; the static PR-review route relies on fetching `{pull_request.diff_url}` with web tools. To run `gh pr diff` instead, grant `toolsets: ["terminal", "web"]` on the route (see webhook-github-pr-review).
 - Adapted: the upstream curl example sends no event type, so a route subscribed with `--events "deployment"` would ignore it; the event type is read from `X-GitHub-Event`, `X-GitLab-Event`, or `event_type` in the payload (user-guide/messaging/webhooks).
 - A parameterized form-based catalog exists in the reference docs (Automation Blueprints Catalog).
-- Source: https://hermes-agent.nousresearch.com/docs/guides/automation-blueprints (pinned to v0.23.1)
+- Source: https://hermes-agent.nousresearch.com/docs/guides/automation-blueprints (v1.0.0, retrieved 2026-12-09)
 
 ## Related
 

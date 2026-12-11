@@ -31,6 +31,7 @@ upload_source_maps = true
 
 ## Notes
 
+- Source: https://developers.cloudflare.com/pages/functions/source-maps/ (fetched 2026-12-10, cloudflare-docs 9849621)
 - Cloudflare recommends Workers (with static assets) for new projects — see the cloudflare-workers skill (static-assets, including migrate-from-pages).
 - Open beta; minimum Wrangler version 3.60.0.
 - The map is fetched after the invocation completes (asynchronous, no CPU impact). Source maps are not available at runtime, so `console.log(error.stack)` is not deobfuscated.

@@ -32,7 +32,7 @@ mac_prefix: BC:24:11
 | `keyboard` | enum | — | VNC server keyboard layout (e.g., `en-us`, `de`, `fr`, `ja`) |
 | `console` | enum | — | Default console viewer: `applet`, `html5`, `vv` (Virt-Viewer), `xtermjs` |
 | `description` | string | — | Datacenter description shown in the web UI summary |
-| `consent-text` | string | — | Text displayed to users before login |
+| `consent-text` | base64 string | — | Text displayed to users before login; must be base64 encoded |
 
 ### Networking
 
@@ -119,7 +119,10 @@ Example: `bwlimit: default=10240,migration=51200`
 |------|------|---------|-------------|
 | `next-id` | complex | `lower=100,upper=1000000` | Auto-selected VMID range boundaries |
 
-`next-id` sub-options: `lower=<int>,upper=<int>`
+`next-id` sub-options: `lower=<int>,upper=<int>,unique=<1|0>,enforce=<1|0>`
+
+- `unique` (default 0): only suggest VMIDs that are neither in use nor were used before (Proxmox VE records every VMID in `/etc/pve/virtual-guest/used-guest-ids`).
+- `enforce` (default 0): make the range (and, with `unique`, never-used VMIDs) a hard limit for new guests; operations on existing guests such as restores over them are not restricted.
 
 ### Notifications & Email
 
@@ -163,6 +166,9 @@ Example: `bwlimit: default=10240,migration=51200`
 |------|------|---------|-------------|
 | `u2f` | complex | — | U2F two-factor authentication settings: `appid=<URL>,origin=<URL>` |
 | `webauthn` | complex | — | WebAuthn/FIDO2 settings: `id=<domain>,origin=<URL>,rp=<name>` |
+| `token-policy` | complex | — | Cluster-wide policy for creating and updating API tokens |
+
+`token-policy` sub-options: `max-lifetime=<seconds>` (implies `require-expiry`), `require-expiry`, `default-to-max-lifetime`, `disallow-expiry-extension`, `allow-extension-on-regenerate`, `require-privilege-separation` (booleans default 0). Example: `pvesh set /cluster/options --token-policy max-lifetime=7776000`.
 
 ### Performance
 
@@ -177,6 +183,9 @@ Example: `bwlimit: default=10240,migration=51200`
 - Several deprecated options exist (e.g., `migration_unsecure`); use `migration: type=insecure` instead.
 - Some options have prerequisites noted in the full man page (e.g., `webauthn` requires a configured realm).
 - Editing via the web UI (Datacenter > Options) is recommended to avoid syntax errors.
+- Nodes older than the version that added `token-policy` ignore it and remove it from the configuration when datacenter options are changed there; configure it only after all nodes are upgraded.
+- `next-id` previously only affected the next-id API call ("not a hard limit"); with `enforce` it is a hard limit for new guests.
+- Source: https://pve.proxmox.com/pve-docs/datacenter.cfg.5.html (pve-docs 9.3.1, git.proxmox.com pve-docs commit fd588bc, retrieved 2026-12-10)
 
 ## Related
 

@@ -29,7 +29,7 @@ Fix in three steps: (1) quit every Hermes process on that profile (Desktop app, 
 - `optimize-storage` keeps watching while it runs: whenever another process holds the database (under `--force`, or one that opens it mid-run) it pauses between chunks so that process's writes get through, which makes it much slower. The same check runs for `sessions optimize` typed in the Desktop console.
 - `hermes sessions prune` is the exception while the gateway is running: the gateway owns `state.db`, so prune shows its preview from a read-only view and the gateway itself deletes the selected sessions (skipping any with a turn still running). It refuses as above only when no gateway is running and some other process holds the database.
 - If every process is stopped, doctor lists no holder, and Hermes still refuses, the file may be damaged: `--inspect-only` never modifies the file; follow the command it prints or restore the newest snapshot from `state-snapshots/`.
-- Source: https://hermes-agent.nousresearch.com/docs/user-guide/session-storage-recovery (pinned to v0.23.1)
+- Source: https://hermes-agent.nousresearch.com/docs/user-guide/session-storage-recovery (v1.0.0, retrieved 2026-12-09)
 
 ## Related
 

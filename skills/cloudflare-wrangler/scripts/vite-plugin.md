@@ -8,8 +8,10 @@ Develop, build, preview, and deploy a Worker with the Cloudflare Vite plugin. De
 
 ## Install the dependencies
 
+Adapted (not in the official docs): pinned to `@1`; the Wrangler-config flow in this page is v1 only (v2: see `../references/vite-plugin/v2-migration.md`).
+
 ```sh
-npm i -D vite @cloudflare/vite-plugin wrangler
+npm i -D vite @cloudflare/vite-plugin@1 wrangler
 ```
 
 ## package.json scripts

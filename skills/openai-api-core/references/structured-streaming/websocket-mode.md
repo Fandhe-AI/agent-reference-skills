@@ -12,7 +12,7 @@ wss://api.openai.com/v1/responses
 {
   "type": "response.create",
   "response": {
-    "model": "gpt-6-astra",
+    "model": "gpt-6.2-astra",
     "stream_id": "main",
     "input": [{ "role": "user", "content": "Search docs and summarize." }],
     "previous_response_id": "resp_abc123"

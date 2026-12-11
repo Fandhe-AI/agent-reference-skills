@@ -1,6 +1,6 @@
 # JavaScript/TypeScript ルール
 
-Biome は JS/TS 向けに 8 グループ・469 ルールを提供する（Biome 2.5.15 時点）。
+Biome provides 723 rules in 8 groups for JS/TS (as of Biome 2.6.10; counted from the rows in the JavaScript section of the official rule list).
 
 ## Signature / Usage
 
@@ -17,20 +17,22 @@ Biome は JS/TS 向けに 8 グループ・469 ルールを提供する（Biome 
 }
 ```
 
-## カテゴリ概要
+## Options / Props
+
+### Category overview
 
 | カテゴリ | ルール数 | 説明 |
 |---------|---------|------|
 | a11y (accessibility) | 37 | アクセシビリティ問題を防止 |
-| complexity | 49 | 複雑なコードを検出・単純化 |
-| correctness | 67 | 不正確または無用なコードを検出 |
-| nursery | 107 | 開発中の実験的ルール |
-| performance | 14 | パフォーマンス最適化 |
-| security | 6 | セキュリティリスクを検出 |
-| style | 87 | 一貫したスタイルを維持 |
-| suspicious | 102 | 疑わしいパターンを検出 |
+| complexity | 55 | Detect and simplify complex code |
+| correctness | 77 | Detect incorrect or useless code |
+| nursery | 312 | Experimental rules under development |
+| performance | 15 | Performance optimization |
+| security | 7 | Detect security risks |
+| style | 104 | Keep a consistent style |
+| suspicious | 116 | Detect suspicious patterns |
 
-## a11y (accessibility) - 代表的なルール
+### a11y (accessibility) - Representative rules
 
 - `noAccessKey` - accesskey 属性を禁止
 - `noAriaHiddenOnFocusable` - フォーカス可能要素への aria-hidden を禁止
@@ -41,7 +43,7 @@ Biome は JS/TS 向けに 8 グループ・469 ルールを提供する（Biome 
 - `useHtmlLang` - html 要素に lang 属性を必須化
 - `useValidAriaRole` - 有効な ARIA ロールを強制
 
-## complexity - 代表的なルール
+### complexity - Representative rules
 
 - `noBannedTypes` - 禁止された型の使用を検出
 - `noCommaOperator` - カンマ演算子を禁止
@@ -52,7 +54,7 @@ Biome は JS/TS 向けに 8 グループ・469 ルールを提供する（Biome 
 - `useFlatMap` - map + flat より flatMap を推奨
 - `useSimplifiedLogicExpression` - 論理式を単純化
 
-## correctness - 代表的なルール
+### correctness - Representative rules
 
 - `noConstAssign` - const の再代入を禁止
 - `noConstructorReturn` - コンストラクター内の return を禁止
@@ -64,14 +66,14 @@ Biome は JS/TS 向けに 8 グループ・469 ルールを提供する（Biome 
 - `useExhaustiveDependencies` - useEffect 依存配列の網羅性
 - `useIsNan` - NaN 比較に isNaN() を強制
 
-## performance - 代表的なルール
+### performance - Representative rules
 
 - `noBarrelFile` - バレルファイルを禁止
 - `noReExportAll` - `export * from` を禁止
 - `noDelete` - delete 演算子を禁止
 - `useTopLevelRegex` - 正規表現をトップレベルで定義することを推奨
 
-## security - 代表的なルール
+### security - Representative rules
 
 - `noBlankTarget` - rel なしの `target="_blank"` を検出
 - `noDangerouslySetInnerHtml` - dangerouslySetInnerHTML を禁止
@@ -79,7 +81,7 @@ Biome は JS/TS 向けに 8 グループ・469 ルールを提供する（Biome 
 - `noScriptUrl` - `javascript:` URL を禁止
 - `noSecrets` - 秘密情報らしき文字列を検出
 
-## style - 代表的なルール
+### style - Representative rules
 
 - `noDefaultExport` - デフォルトエクスポートを禁止
 - `noEnum` - enum を禁止
@@ -90,7 +92,7 @@ Biome は JS/TS 向けに 8 グループ・469 ルールを提供する（Biome 
 - `useNamingConvention` - 命名規則を強制
 - `useTemplate` - 文字列連結よりテンプレートリテラルを推奨
 
-## suspicious - 代表的なルール
+### suspicious - Representative rules
 
 - `noArrayIndexKey` - 配列インデックスを key に使うことを禁止
 - `noConsole` - console を禁止
@@ -101,29 +103,35 @@ Biome は JS/TS 向けに 8 グループ・469 ルールを提供する（Biome 
 - `noShadowRestrictedNames` - 組み込み名のシャドーイングを禁止
 - `useAwait` - async 関数内の await を必須化
 
-## nursery - 代表的なルール
+### nursery - Representative rules
 
 - 開発中のルール。stable リリースでは明示的な opt-in が必要（`recommended` に含まれない）
-- 2.5.x 時点の代表例:
+- 312 rules in the 2.6.10 list. Representative examples (not exhaustive; for the full list see the `nursery` table in the official rule list):
   - 型認識: `noFloatingPromises` / `noMisusedPromises` / `useExhaustiveSwitchCases` / `useStrictBooleanExpressions` / `useAwaitThenable` / `useNullishCoalescing` / `noUnsafeTypeAssertion`
   - 汎用: `noReturnInFinally` / `noXorAsExponentiation` / `noImpliedEval` / `useExplicitReturnType`
-  - React: `useReactCompiler` / `useReactFunctionComponentDefinition` / `useReactAsyncServerFunction`
-  - Playwright: `noPlaywrightWaitForTimeout` / `noPlaywrightMissingAwait` など
-  - Drizzle: `noDrizzleDeleteWithoutWhere` / `noDrizzleUpdateWithoutWhere`
-  - Tailwind: `noTailwindArbitraryValue` / `noTailwindRawColors` / `useSortedClasses` / `useTailwindShorthandClasses`
-  - Svelte / Astro / Vue: `noSvelteExportLet` / `noAstroSetHtmlDirective` / `noVueRefAsOperand` / `useVueBaseImport` など
+  - React: `useReactCompiler` / `useReactFunctionComponentDefinition` / `noReactDirectStateMutation`
+  - Tailwind: `noTailwindArbitraryValue` / `noTailwindRawColors` / `useTailwindSortedClasses` / `useTailwindShorthandClasses`
+  - Svelte / Astro: `noSvelteExportLet` / `noAstroSetHtmlDirective`
+  - Vue (greatly increased in 2.6): `noVueMixin` / `useVueDefineOptions` / `useVueTypedProps`, etc. (many `noVue*` / `useVue*` rules)
+  - Convex: `noConvexCollectInQuery` / `useConvexArgsValidator`, etc.
+  - TanStack Query: `useTanstackQueryExhaustiveDependencies` / `noTanstackQueryVoidQueryFn`, etc.
+  - Testing (Jest / Vitest family): `useExpectToHaveLength` / `useSpyOn` / `noTestGlobals`, etc.
+  - General-purpose examples added in 2.6.x: `noArrayForEach` / `noSyncMethods` / `useObjectFromEntries` / `useWhileLoopCondition` / `useCatchErrorName` / `noUselessAwait` / `noConstantComparisons` / `noErasingOperation`
 
 ## Notes
 
-- 2.5.0 で nursery の 73 ルールが stable グループ（correctness / suspicious / style / complexity / performance / security / a11y）へ昇格した。上記のルール数は昇格後の値
+- Source: https://biomejs.dev/linter/rules/ (biomejs/website commit 7e55b3de, retrieved 2026-12-10)
+- The old URL (`/linter/javascript/rules/`) redirects to `/linter/rules/#javascript` on the new site. The site was reorganized in 2.6: all rules are on a single page `/linter/rules/` (language > group tables), and individual rules are at `/linter/rules/<kebab>/javascript/`
+- Basis for the rule counts: counted the rows of the JavaScript section of the list by group (a11y 37 / complexity 55 / correctness 77 / nursery 312 / performance 15 / security 7 / style 104 / suspicious 116, total 723). The individual pages `rules/*/javascript.mdx` also number 723. The 2.6.10 `configuration_schema.json` holds rule names per group as a union across all languages (excluding `preset`), so it does not match the JS-only counts, but it does match the all-language union in the list (a11y 38 / complexity 57 / correctness 112 / nursery 394 / performance 16 / security 7 / style 117 / suspicious 139)
+- In 2.5.0, 73 nursery rules were promoted to stable groups (correctness / suspicious / style / complexity / performance / security / a11y)
 - 配置の訂正: `useAnchorContent` は a11y、`noCommaOperator` は complexity に属する（security / style ではない）
 - `noInvalidNewBuiltin` は 2.0.0 で削除された（非推奨ルールの一括削除）。`noInvalidBuiltinInstantiation` は correctness に属する
-- ドキュメント HEAD では次のリリースでグループ間のさらなる移動が予定されている（2.5.15 の一覧には未反映）
-- 2.6.x 追従（CHANGELOG 由来。上記のルール数・グループ表は 2.5.15 のまま未更新）:
-  - 出典: [`@biomejs/biome` CHANGELOG（タグ 2.6.7 pin）](https://github.com/biomejs/biome/blob/%40biomejs/biome%402.6.7/packages/%40biomejs/biome/CHANGELOG.md)。以下は CHANGELOG 本文と照合済み
-  - `useWhile` は `for (;;)` ループも報告し `while (true)` へ修正するようになった（2.6.7 Patch Changes, [#12788](https://github.com/biomejs/biome/pull/12788)）
-  - nursery ルール `useWhileLoopCondition` が追加された。`while (true)` / `for (;;)` のうち先頭が単独 `break` のみの `if` で始まるループを報告し、その条件を `while` 文へ移す（2.6.4 Patch Changes, [#12472](https://github.com/biomejs/biome/pull/12472)）
-  - 2.6.5〜2.6.7 の Patch Changes で nursery に多数のルールが追加された。確認できた例: `noArrayForEach` / `noSyncMethods` / `useObjectFromEntries`（2.6.5）、`noUselessAwait`（2.6.5, [#12772](https://github.com/biomejs/biome/pull/12772)）、`noConstantComparisons`（2.6.6, [#12877](https://github.com/biomejs/biome/pull/12877)）、`noErasingOperation`（2.6.6）、`useCatchErrorName`（2.6.7）、`noVue*` / `useVue*` 多数。一覧は網羅ではなく、各ルールの group・全件は公式ルール一覧ページを参照
+- Update to 2.6.10 (differences from the old page = the official list as of 2.5.15; confirmed from the official page diff):
+  - Group moves: 49 rules moved from nursery to stable groups (complexity 6 / correctness 10 / performance 1 / security 1 / style 17 / suspicious 14). Examples: `useRegexpTest` / `useArraySome` (complexity); `noVueRefAsOperand` / `noPlaywrightMissingAwait` / `useReactAsyncServerFunction` (correctness); `noPlaywrightWaitForTimeout` / `noDrizzleDeleteWithoutWhere` / `noDrizzleUpdateWithoutWhere` (suspicious); `useDomNodeTextContent` (performance); `useIframeSandbox` (security); `useUnicodeRegex` / `useImportsFirst` (style)
+  - 255 rules were added to nursery (312 = 107 - 49 - 1 + 255), and no new rules were added to the stable groups
+  - `useSortedClasses`, which was in the old list, is not in the 2.6.10 list. Tailwind class sorting is `useTailwindSortedClasses` (nursery; the rule page's "available since" is `v1.6.0`). The history of the rename itself is not confirmed by the official docs
+  - `useWhile` now also reports `for (;;)` loops and fixes them to `while (true)` (2.6.7 Patch Changes, [#12788](https://github.com/biomejs/biome/pull/12788). Source: [`@biomejs/biome` CHANGELOG (tag 2.6.7 pinned)](https://github.com/biomejs/biome/blob/%40biomejs/biome%402.6.7/packages/%40biomejs/biome/CHANGELOG.md))
+  - nursery's `useWhileLoopCondition` reports `while (true)` / `for (;;)` loops whose body starts with an `if` containing only a bare `break`, and moves its condition into the `while` statement (2.6.4, [#12472](https://github.com/biomejs/biome/pull/12472))
 
 ## Related
 

@@ -38,9 +38,10 @@ export CREATE_CLOUDFLARE_TELEMETRY_DISABLED=1
 |------|------|---------|-------------|
 | `DIRECTORY` | string | — | Directory for the application; the app name comes from it. |
 | `NESTED ARGS..` | string[] | — | Arguments passed to third-party CLIs C3 may invoke (full-stack apps). |
-| `--category` | string | — | `hello-world`, `web-framework`, `demo` or `remote-template`. |
+| `--category` | string | — | `hello-world` (Workers only), `web-framework`, `demo` (Workers only) or `remote-template`. Use `web-framework` to create a Pages project. C3 also accepts `remote-template` with `--platform=pages`, but ignores the platform flag and treats remote templates as Workers templates. |
 | `--type` | string | — | `hello-world`, `hello-world-durable-object`, `common`, `scheduled`, `queues`, `openapi`, `pre-existing`. |
-| `--framework` | string | — | `angular`, `astro`, `docusaurus`, `gatsby`, `hono`, `next`, `nuxt`, `qwik`, `react`, `redwood`, `remix`, `solid`, `svelte`, `vue`; overrides `--type`. |
+| `--framework` | string | — | Supported values for Pages (with `--platform=pages`): `angular`, `astro`, `docusaurus`, `gatsby`, `hono`, `nuxt`, `qwik`, `react`, `vue`; overrides `--type`. For Workers frameworks, including `tanstack-start`, refer to the Workers framework guides. |
+| `--variant` | string | — | Template variant for a framework that offers multiple variants. For example, with `--platform=pages --framework=react`, pass `--variant=react-ts` to select the TypeScript variant without the variant prompt. |
 | `--template` | string | — | External template: `user/repo`, `git@github.com:user/repo`, `https://github.com/user/repo`, `user/repo/some-template`, `user/repo#canary`, `user/repo#1234abcd`, `bitbucket:user/repo`, `gitlab:user/repo`. Needs `package.json`, a Wrangler configuration file and `src/`. |
 | `--deploy` | boolean | true | Deploy after creation. |
 | `--lang` | string | ts | `ts`, `js` or `python`. |
@@ -55,11 +56,12 @@ export CREATE_CLOUDFLARE_TELEMETRY_DISABLED=1
 
 ## Notes
 
-- Cloudflare's Pages landing page says "Start new projects with Workers" (Workers + static assets supports most Pages use cases); see the cloudflare-workers skill (static-assets/migrate-from-pages). Without `--platform=pages`, C3 always creates a Workers project.
-- To connect a C3 project to Git later, answer `no` to "Do you want to deploy your application?". Deploying from the terminal makes it a Direct Upload project that cannot be connected to Git; create a new project instead.
+- Cloudflare's Pages landing page says "Start new projects with Workers" (Workers + static assets supports most Pages use cases); see the cloudflare-workers skill (static-assets/migrate-from-pages). Without `--platform=pages`, C3 creates a Workers project.
+- To connect a C3 project to Git later, run `npm create cloudflare@latest -- --platform=pages`, choose **Framework Starter**, select a framework, and answer `no` to "Do you want to deploy your application?". Deploying from the terminal makes it a Direct Upload project that cannot be connected to Git; create a new project instead.
 - Non-interactive use (such as CI) requires all needed arguments on the command line. Boolean options accept `--open`, `--open true`, `--no-open`, `--open false`.
 - Telemetry subcommands: `telemetry disable`, `telemetry status`, `telemetry enable`, for example `npm create cloudflare@latest -- telemetry disable`.
-- Supported framework starters link to per-framework guides in the Pages framework guides; Redwood links to the Workers framework guides.
+- With `--platform=pages`, the Framework Starter option shows only frameworks that support Pages; the official page now links each of them to its Workers framework guide. Next.js, Redwood, Remix, SolidStart and SvelteKit were removed from the supported list. For new Workers projects the page recommends `cf init` (Cloudflare CLI) or automatic configuration (`wrangler deploy` / `wrangler setup`).
+- Source: https://developers.cloudflare.com/pages/get-started/c3/ (fetched 2026-12-10, cloudflare-docs 9849621)
 
 ## Related
 

@@ -67,6 +67,7 @@ app.onError((err, c) => {
 
 ## Notes
 
+- v5: a non-Error value thrown from a handler or middleware (a string or a plain object) goes to `onError` wrapped in an `Error` (original value in `err.cause`; a thrown string is also `err.message`) instead of propagating out of `app.fetch()`. See guides/migrating-to-v5.md.
 - `getResponse()` is not context-aware; manually merge context-specific headers into the returned `Response` if needed
 - When `res` is provided, `getResponse()` returns that `Response` directly
 

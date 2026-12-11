@@ -83,5 +83,6 @@ npx auth migrate
 - Install `@better-auth/mcp @better-auth/cimd @modelcontextprotocol/server zod`; the `jwt()` plugin is required, with its `/token` route (`disabledPaths: ["/token"]`) and `set-auth-jwt` header (`disableSettingJwtHeader: true`) disabled so a session JWT cannot be accepted as an access token
 - `mcp()` is the OAuth provider itself; do not also register a separate `oauthProvider()` plugin
 - DCR is never enabled implicitly; opt in with `allowDynamicClientRegistration` and `allowUnauthenticatedClientRegistration` only for older clients
+- When `mcp({ resource })` uses an identifier other than the Better Auth server URL, pass the same `resource` to `requireMcpAuth`; without it the audience check expects the server URL and a token issued for your MCP resource fails with `invalid_token` (see `references/plugins/mcp.md`)
 - Pass `requiredScopes` to `requireMcpAuth` to return a `403` `insufficient_scope` challenge for tokens missing scopes
-- Source: https://better-auth.com/docs/plugins/mcp (docs: GitHub tag v1.7.23, https://github.com/better-auth/better-auth/blob/v1.7.23/docs/content/docs/plugins/mcp.mdx)
+- Source: https://better-auth.com/docs/plugins/mcp (docs: GitHub tag v1.7.30, https://github.com/better-auth/better-auth/blob/v1.7.30/docs/content/docs/plugins/mcp.mdx)

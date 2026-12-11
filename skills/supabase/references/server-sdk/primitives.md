@@ -111,6 +111,7 @@ if (error) {
 
 ## Notes
 
+- 1.10.0: clients created by `createContextClient` / `createAdminClient` append `via=supabase-server/<version>` to the `X-Client-Info` header (and `middleware=oauth-protected-resource` when `withOAuthProtectedResource()` precedes the client middleware); `supabaseOptions.global.clientInfo` overrides it. Source: https://github.com/supabase/server/releases/tag/server-v1.10.0 and the package's `docs/core-primitives.md` / `docs/mcp.md` (npm `@supabase/server@1.10.0`, retrieved 2026-12-10)
 - Source: https://supabase.com/llms/server.txt (Primitives section, fetched 2026-10). The import path `@supabase/server/core` is confirmed only for `extractCredentials` / `verifyAuth` (from the source examples); the source does not state import paths for the other primitives.
 - The source does not show function signatures, so argument and return types are not written here (the `{ data, error }` tuple is confirmed from the examples).
 - Differences from the official examples: the `extractCredentials` example in the source logs the raw `creds.token` and `creds.apikey` values; here it logs only whether they are present so that bearer tokens and API keys do not end up in logs. The `createContextClient` example in the source reads `auth.token` without checking `error`; here it uses the same `error` guard as the `verifyCredentials` example, because `auth` is not usable when credentials are missing or invalid.

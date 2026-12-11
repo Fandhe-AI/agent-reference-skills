@@ -62,7 +62,7 @@ Bypasses all dangerous command approval prompts for the session.
 
 Use only in fully trusted environments.
 
-YOLO and `approvals.mode: off` also skip the `trust: untrusted` MCP prompt (a write-capable tool on an untrusted server runs without asking). `/yolo` covers only the chat it was typed in; `--yolo` and `HERMES_YOLO_MODE` cover the sessions of the Hermes process they were given to; `approvals.mode: off` covers every chat and cron job of that profile. They do not skip: an MCP server's declared `spend_limit` (still asks; refused where nobody can answer, e.g. a cron job or `hermes chat -q`); questions from an MCP server (elicitation); payment-card fill prompts from the credential vault; and MCP event subscriptions.
+YOLO and `approvals.mode: off` also skip the `trust: untrusted` MCP prompt (any tool on an untrusted server, including a `readOnlyHint: true` one, runs without asking). `/yolo` covers only the chat it was typed in (v1.0.0: on a messaging platform it takes a gateway admin and a chat only you are in, and is refused in a shared chat or thread); `--yolo` and `HERMES_YOLO_MODE` cover the sessions of the Hermes process they were given to; `approvals.mode: off` covers every chat and cron job of that profile. They do not skip: an MCP server's declared `spend_limit` (still asks; refused where nobody can answer, e.g. a cron job or `hermes chat -q`); questions from an MCP server (elicitation); payment-card fill prompts from the credential vault; and MCP event subscriptions.
 
 **Note:** Even with YOLO mode enabled, a hardline blocklist remains always active. Catastrophic operations (e.g., `rm -rf /`, `rm -rf --no-preserve-root /`, the bash fork bomb, `mkfs.*` on a mounted root device, `dd if=/dev/zero of=/dev/sd*`, piping untrusted URLs to `sh` at the rootfs top level) are blocked unconditionally, before the approval layer sees them, regardless of `--yolo`, `approvals.mode: off`, headless cron `approve` mode, or "allow always". The floor also fails closed on a command whose shell quoting cannot be parsed (`malformed executable payload`).
 
@@ -135,7 +135,7 @@ A messaging approval never asks you to approve a command you cannot read in full
 
 #### Who can answer an approval in a shared chat (`approvals.approvers`)
 
-Default `["*"]`: any admitted member answers. With `approvers` narrowed (`[]` or a list of platform user ids), only the user whose message started the turn, the listed ids (each platform's own id form, e.g. Slack `U…`, Telegram numeric id, Matrix `@user:server`) and the platform admins of that chat (`allow_admin_from` in a DM, `group_allow_admin_from` in a group) can approve or deny. Identical commands raised by two different requesters get one prompt each; a turn merged from two members' messages goes to the listed approvers and admins only. Anyone else gets "Only <name> can answer this approval." and the command stays pending (private reply where the platform supports it: Slack ephemeral, Discord ephemeral, Telegram callback alert, Feishu toast, Teams card response; Matrix, WhatsApp and the relay post it in the chat). Read when the approval is raised, so each multiplexed profile's own `config.yaml` decides; host surfaces (CLI, TUI, Desktop, API server) are unaffected. Matrix keeps its stricter `MATRIX_APPROVAL_REQUIRE_SENDER` (default on); QQBot accepts clicks only from the session's own user.
+Default `["*"]`: any admitted member answers (v1.0.0: when slash admin gating `allow_admin_from` / `group_allow_admin_from` is set for the chat's scope, only the scope's admins and members whose `user_allowed_commands` lists `approve` / `deny` can answer; see Changes in v1.0.0). With `approvers` narrowed (`[]` or a list of platform user ids), only the user whose message started the turn, the listed ids (each platform's own id form, e.g. Slack `U…`, Telegram numeric id, Matrix `@user:server`) and the platform admins of that chat (`allow_admin_from` in a DM, `group_allow_admin_from` in a group) can approve or deny. Identical commands raised by two different requesters get one prompt each; a turn merged from two members' messages goes to the listed approvers and admins only. Anyone else gets "Only <name> can answer this approval." and the command stays pending (private reply where the platform supports it: Slack ephemeral, Discord ephemeral, Telegram callback alert, Feishu toast, Teams card response; Matrix, WhatsApp and the relay post it in the chat). Read when the approval is raised, so each multiplexed profile's own `config.yaml` decides; host surfaces (CLI, TUI, Desktop, API server) are unaffected. Matrix keeps its stricter `MATRIX_APPROVAL_REQUIRE_SENDER` (default on); QQBot accepts clicks only from the session's own user.
 
 ### Permanent Allowlist
 
@@ -235,7 +235,7 @@ hermes pairing clear-pending                 # Clear all pending requests
 
 ### Docker Security Hardening
 
-Every container is launched with the following security arguments (from `tools/environments/docker.py`):
+Every container is launched with the following security arguments (from `terminal_backends/docker.py`):
 
 ```python
 _SECURITY_ARGS = [
@@ -402,7 +402,7 @@ security:
       - "/etc/hermes/blocked-sites.txt"
 ```
 
-Enforced across `web_search`, `web_extract`, `browser_exec`, and all URL-capable tools. Blocked URLs return an error explaining the domain is blocked by policy.
+Enforced on `web_extract`, browser navigation, `vision_analyze` and `video_analyze` URLs, and skills hub downloads. A `web_extract` redirect to a blocked host is caught after the provider has fetched it, so the page is withheld from the agent but the host still saw the request. `web_search` takes a query, not a URL, so it is not gated and its result list is not filtered. Kanban URL attachments, cron URL monitors and gateway media downloads apply only the private-address SSRF guard. Blocked URLs return an error explaining the domain is blocked by policy.
 
 ---
 
@@ -479,7 +479,7 @@ Blocked files display a warning instead of their content:
 
 Before `write_file` or `patch` touches disk, Hermes checks the target against a denylist and an optional sandbox. Blocked writes return an error immediately; there is no approval prompt and no override from the chat UI.
 
-- Always blocked: OS credential stores (`~/.ssh/`, `~/.aws/`, `~/.kube/`, `/etc/sudoers`, `~/.netrc`), Hermes secret stores under `HERMES_HOME` (`.env`, `.anthropic_oauth.json`, `vault/`, `browser-profile/`, `mcp-tokens/`, `pairing/`, Bitwarden and 1Password caches (`bws_cache.json`, `bws_cache.enc.json`, `op_cache.json`), the Photon sidecar token `photon-sidecar.json`), and Windows NT/device-namespace paths (`\??\...`, `\\.\...`; rejected for reads and writes). `auth.json`, `config.yaml`, `webhook_subscriptions.json` are read-denied but writable. Project-local `.env`, `.env.local`, `.env.production`, `.envrc` are read-denied anywhere but writable.
+- Always blocked (v1.0.0 also denies `/dev/`, `/proc/`, `/sys/` and the google-workspace skill's `google_token.json`, `google_client_secret.json`, `google_oauth_pending.json`; see Changes in v1.0.0): OS credential stores (`~/.ssh/`, `~/.aws/`, `~/.kube/`, `/etc/sudoers`, `~/.netrc`), Hermes secret stores under `HERMES_HOME` (`.env`, `.anthropic_oauth.json`, `vault/`, `browser-profile/`, `mcp-tokens/`, `pairing/`, Bitwarden and 1Password caches (`bws_cache.json`, `bws_cache.enc.json`, `op_cache.json`), the Photon sidecar token `photon-sidecar.json`), and Windows NT/device-namespace paths (`\??\...`, `\\.\...`; rejected for reads and writes). `auth.json`, `config.yaml`, `webhook_subscriptions.json` are read-denied but writable. Project-local `.env`, `.env.local`, `.env.production`, `.envrc` are read-denied anywhere but writable.
 - `~/.ssh/config` is approval-gated (once/session/always), not hard-blocked; private keys and `authorized_keys` stay blocked. Non-interactive callers fail closed.
 - `HERMES_WRITE_SAFE_ROOT` (optional; set to `/opt/data` in the official Docker image; multiple roots separated by `:` on Unix, `;` on Windows) restricts writes to listed prefixes. Do not set it casually: it blocks `~/.hermes/cron/jobs.json` and other Hermes state. Use `cronjob_manage`, `hermes cron`, or `/cron` instead of patching `jobs.json`.
 - Defense-in-depth only: the `terminal` tool runs as the same OS user and can still overwrite denied paths. `display.file_mutation_verifier` (default on) appends a verifier footer; trust it over the assistant's summary.
@@ -543,7 +543,30 @@ This keeps messaging connections separate from command execution.
 
 ## Notes
 
-- Source: https://hermes-agent.nousresearch.com/docs/user-guide/security (pinned to v0.23.1)
+- Source: https://hermes-agent.nousresearch.com/docs/user-guide/security (pinned to v1.0.0, retrieved 2026-12-09)
+
+### Changes in v1.0.0
+
+- Approval contexts stack: `cron_mode`, `single_query_mode` and `unattended_mode` set to `approve` do not override another applicable `deny` (any `deny` blocks). `unattended_mode` also covers turns Hermes starts itself (a Kanban wake, a background process or a delegation result); a cron job follows `cron_mode`, not `unattended_mode`, even on unattended platforms. Config comment: `unattended_mode: deny # deny | approve — what webhook/API sessions and turns Hermes starts itself do on a dangerous command`.
+- `approvals.approvers_only` (default `false`): opt-in independent approval of dangerous commands: the requester is not automatically trusted, only explicitly listed ids or chat-scope admins may approve; deny stays available to admitted members. Use a finite `approvers` list (not `["*"]`). It does not apply to slash confirmations, clarify questions or host UI approvals. The slash command is `/reload mcp` (formerly `/reload-mcp`).
+- With slash admin gating (`allow_admin_from` / `group_allow_admin_from`) set for the chat's scope, the default `approvers: ["*"]` no longer means "any admitted member": answering an approval is `/approve` or `/deny`, so only the scope's admins plus members whose `user_allowed_commands` lists `approve` (approve or deny) / `deny` (deny only) can answer, on every path. A narrowed `approvers` takes precedence over `user_allowed_commands`. The same rule covers slash-command confirmations (`/reload mcp`) and the clarify question (which only follows `approvers`). Picker cards (`/model`, `/reasoning`, `/fast`) and the `/update` Yes/No prompt always belong to the member who opened them (and the scope's admins). Discord relay interactions are checked more tightly. For a shared Matrix room where another bot can request commands:
+
+```yaml
+approvals:
+  approvers: ["@operator:example.org"]
+  approvers_only: true
+```
+
+- Smart mode: `osascript` that can destroy work the agent did not create (closing a document with `saving no`, quitting an app, deleting files, sending keystrokes, `do shell script`) or whose script is not visible on the command line never reaches the auxiliary LLM; it always prompts, and the answer covers that one command (detection is a command-line heuristic, not a boundary).
+- On a messaging platform, turning YOLO on takes a gateway admin (`allow_admin_from` / `group_allow_admin_from`) and a chat only you are in (a DM or per-user group session); it is refused in a shared chat or thread. Turning it off has no admin or shared-chat check. `approvals.mode: off` covers every chat and cron job of that agent. An internal caller's pre-confirmed command (`terminal(force=True)`) skips the approval layer (prompt, smart approval, allowlist and the `cron_mode` / `single_query_mode` / `unattended_mode` deny) but not the floor: deny rules, the hardline blocklist and the `sudo -S` guard still apply.
+- The hardline blocklist now also covers Windows analogues (`format C:`, `Format-Volume`, `Clear-Disk`, `rd /s /q C:\`, `Remove-Item -Recurse C:\`; `Restart-Computer` / `Stop-Computer`); it is kept in sync with `approval/detection/patterns.py::HARDLINE_PATTERNS` (formerly `tools/approval.py::UNRECOVERABLE_BLOCKLIST`), and dangerous-pattern prompts are defined in `approval/gate.py`. `approvals.deny` matching also reads a quoted command or option word made only of plain characters as the shell passes it (`git push '--force'`, `git reset --'hard'`, `rm "-rf" build`).
+- New dangerous patterns: `docker`/`podman` `rm`, `container rm/remove`, `volume rm/remove/prune`, `container/system prune`, `podman system reset`, `docker compose rm` (image / network removal stays ungated); `osascript` / `osacompile` scripts that close, quit, save, delete, move, write, send keystrokes or run `do shell script`, or whose script comes from a file, pipe, expansion or carrier.
+- Remote repository writes with nobody present: a turn Hermes started by itself (cron, unattended platform session, or a turn a Kanban wake, background process or delegation result started) whose `cron_mode`/`unattended_mode` is `deny` refuses `gh pr merge`, `gh release create` / `delete` / `edit`, `gh api` writes (POST/PUT/PATCH/DELETE, field flags on a REST endpoint, GraphQL mutations) and `git push` to `main` / `master` (also `--all` / `--mirror`). A `hermes chat -q` launched by a Hermes turn and every Kanban worker count as that turn's request, not yours; pushes to other branches still run. To allow one, add its rule key (shown in the refusal) to `command_allowlist` or set the context's mode to `approve`.
+- Allowlist suggestions (`hermes approvals suggest`-style ranking): only a person's approvals at the prompt count (not smart approval, allowlist, remembered `session`/`always`, YOLO or `approvals.mode: off`), and only reviewed patterns are proposed (today container lifecycle as `docker restart *`, `docker stop *`, `docker kill *` with bare `docker` or `docker` in `/usr/bin`, `/bin`, `/usr/sbin`, `/sbin`, `/snap/bin`); a glob wider than its class, a dangerous-class key, or one embedding a credential is not proposed.
+- File write safety: `/dev/`, `/proc/`, `/sys/` are denied (judged on the path as given and on the file it resolves to; `/dev/shm` stays writable); the secret-store denylist now also covers the google-workspace skill's `google_token.json`, `google_client_secret.json` and `google_oauth_pending.json`, for the active agent, every agent under `profiles/`, and the global root.
+- Credential passthrough: the [managed scope](../configuration/managed-scope.md) can set `terminal.env_passthrough` and `terminal.credential_files` (a managed list replaces the agent's; provider credentials are refused, and Hermes's own credential stores are never mounted). Variables from an external secret source are passed to children except Hermes-managed credentials (provider keys, tool keys, bot / gateway / relay tokens). A declared variable is forwarded with the value of the agent the child runs for.
+- SSRF: `allow_private_urls` also opens cron `monitor_url` fetches and A2A push callbacks (cloud-metadata endpoints stay blocked); the managed scope can pin the key (or legacy `browser.allow_private_urls`) in either direction, and can declare the DNS-based block too.
+- Paths moved: Docker flags in `terminal_backends/docker.py`, credential files in `terminal_backends/credential_files.py`; a `SOUL.md` shipped by an agent distribution (`hermes profile install <git-url>` / `hermes profile update`) is not covered by the self-written exception.
 
 ### Migration (v0.22 -> v0.23)
 

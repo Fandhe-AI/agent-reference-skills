@@ -10,6 +10,6 @@
 | Integrations | Knip's VS Code extension, JetBrains plugin, MCP server and language server for editor diagnostics and coding agents | [integrations.md](./integrations.md) |
 | Issue Types | Every issue type Knip reports, from unused files and dependencies to unused exports, enum and namespace members, with their filter keys | [issue-types.md](./issue-types.md) |
 | JSDoc & TSDoc Tags | Use JSDoc and TSDoc tags like `@public`, `@internal`, `@alias` and custom tags to include or exclude exports from Knip's report | [jsdoc-tsdoc-tags.md](./jsdoc-tsdoc-tags.md) |
-| Known Issues | Known limitations and workarounds for caching, config file errors, path aliases in config files, and the Nx daemon | [known-issues.md](./known-issues.md) |
-| Plugins (207) | The full list of Knip plugins for frameworks, build tools, test runners and linters, each linking to its reference page | [plugins.md](./plugins.md) |
+| Known Issues | Known limitations and workarounds for caching, config file errors (exceptions, working directory, path aliases, JSON5), and the Nx daemon | [known-issues.md](./known-issues.md) |
+| Plugins (223) | The full list of Knip plugins for frameworks, build tools, test runners and linters, each linking to its reference page | [plugins.md](./plugins.md) |
 | Related Tooling | Tools that complement Knip for things it does not cover, like unused imports and variables, and unused properties of objects and types | [related-tooling.md](./related-tooling.md) |

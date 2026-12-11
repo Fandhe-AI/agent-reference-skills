@@ -155,6 +155,7 @@ Completed response (REST, wrapped in `result`; binding returns the inner object)
 - Template: https://github.com/craigsdennis/batch-please-workers-ai
 - Batch events (`batch.queued`, `batch.succeeded`, `batch.failed`) can be delivered through event subscriptions.
 - Batch input is stored while processing; see data usage for retention of stateful features.
+- The Workers binding examples are now wrapped as `src/index.ts` TypeScript examples and the page links to the Workers AI bindings page for the `AI` binding setup. Source: https://developers.cloudflare.com/workers-ai/features/batch-api/workers-binding/ (cloudflare-docs production e254aca, retrieved 2026-12-10).
 
 ## Related
 

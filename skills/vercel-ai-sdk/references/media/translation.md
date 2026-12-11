@@ -4,18 +4,18 @@ source: https://ai-sdk.dev/docs/ai-sdk-core/translation
 
 # Translation
 
-Speech translation is an experimental feature. The AI SDK provides `experimental_streamTranslate` to translate live speech into another language. Translation is a streaming-only modality: models translate live source audio into target-language audio and text.
+The AI SDK provides `streamSpeechTranslation` to translate live speech into another language. Translation is a streaming-only modality: models translate live source audio into target-language audio and text.
 
-`experimental_streamTranslate` is built on the speech translation model specification (`Experimental_SpeechTranslationModelV4`). Provider implementations of the specification ship separately. Pass any model instance that implements `Experimental_SpeechTranslationModelV4` — see your provider's documentation for available translation models.
+`streamSpeechTranslation` is built on the speech translation model specification (`Experimental_SpeechTranslationModelV4`). Provider implementations of the specification ship separately. Pass any model instance that implements `Experimental_SpeechTranslationModelV4` — see your provider's documentation for available translation models.
 
 ## Signature / Usage
 
 ```ts
 import { openai } from '@ai-sdk/openai';
-import { experimental_streamTranslate as streamTranslate } from 'ai';
+import { streamSpeechTranslation } from 'ai';
 
-const result = streamTranslate({
-  model: openai.translation('gpt-realtime-translate'),
+const result = streamSpeechTranslation({
+  model: openai.speechTranslation('gpt-realtime-translate'),
   audio: audioStream, // ReadableStream<Uint8Array | string>
   inputAudioFormat: { type: 'audio/pcm', rate: 24000 },
   targetLanguage: 'es',
@@ -86,8 +86,8 @@ Output text is append-only: providers stream `output-text-delta` parts and final
 Use `outputAudioFormat` to request a specific audio format for translated audio chunks. When absent, the provider default output format is used.
 
 ```ts
-const result = streamTranslate({
-  model: openai.translation('gpt-realtime-translate'),
+const result = streamSpeechTranslation({
+  model: openai.speechTranslation('gpt-realtime-translate'),
   audio: audioStream,
   inputAudioFormat: { type: 'audio/pcm', rate: 24000 },
   outputAudioFormat: { type: 'audio/pcm', rate: 24000 },
@@ -100,8 +100,8 @@ const result = streamTranslate({
 Set provider or model-specific settings with `providerOptions`; pass an `abortSignal` to cancel the translation:
 
 ```ts
-const result = streamTranslate({
-  model: openai.translation('gpt-realtime-translate'),
+const result = streamSpeechTranslation({
+  model: openai.speechTranslation('gpt-realtime-translate'),
   audio: audioStream,
   inputAudioFormat: { type: 'audio/pcm', rate: 24000 },
   targetLanguage: 'es',
@@ -116,17 +116,14 @@ const result = streamTranslate({
 
 ### Error Handling
 
-When `experimental_streamTranslate` cannot produce a translation (no `audio` part was emitted and the final output text is empty, or the stream ends without a finish event), it errors with `AI_NoTranslationGeneratedError`. The error preserves `response` (metadata about the speech translation model response, including timestamp, model, and headers) and `cause`.
+When `streamSpeechTranslation` cannot produce a translation (no `audio` part was emitted and the final output text is empty, or the stream ends without a finish event), it errors with `AI_NoTranslationGeneratedError`. The error preserves `response` (metadata about the speech translation model response, including timestamp, model, and headers) and `cause`.
 
 ```ts
-import {
-  experimental_streamTranslate as streamTranslate,
-  NoTranslationGeneratedError,
-} from 'ai';
+import { NoTranslationGeneratedError, streamSpeechTranslation } from 'ai';
 
 try {
-  const result = streamTranslate({
-    model: openai.translation('gpt-realtime-translate'),
+  const result = streamSpeechTranslation({
+    model: openai.speechTranslation('gpt-realtime-translate'),
     audio: audioStream,
     inputAudioFormat: { type: 'audio/pcm', rate: 24000 },
     targetLanguage: 'es',
@@ -155,11 +152,13 @@ A small subset of the translation models supported by the AI SDK providers (see 
 
 ### General notes
 
-- Experimental: `experimental_streamTranslate` and `Experimental_SpeechTranslationModelV4` may change in patch releases.
+- Experimental: `Experimental_SpeechTranslationModelV4` may change in patch releases.
+- Source: https://ai-sdk.dev/docs/ai-sdk-core/translation (ai@7.1.4, retrieved 2026-12-10)
+- Rename (7.1): `experimental_streamTranslate` was renamed `streamSpeechTranslation` and the official examples now call `openai.speechTranslation(...)` instead of `openai.translation(...)` (the provider factory was not checked against the `@ai-sdk/openai` types); `experimental_streamTranslate` remains exported as a deprecated alias (confirmed in the ai@7.1.4 `.d.ts`).
 - This page covers the AI SDK function via provider packages, not the raw provider realtime APIs. For raw OpenAI realtime audio see openai-realtime-audio.
 
 ## Related
 
-- [experimental_streamTranslate](./stream-translate.md)
+- [streamSpeechTranslation](./stream-speech-translation.md)
 - [Transcription](./transcription.md)
 - [Realtime](./realtime.md)

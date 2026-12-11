@@ -16,6 +16,8 @@ Source: https://knip.dev/reference/cli
 | `NO_COLOR` | Built-in reporters respect NO_COLOR (environment variable) |
 | `KNIP_DISABLE_RAW_TRANSFER` | Set `=1` to disable oxc-parser raw transfer and use the normal parser path (environment variable) |
 
+In both project-file modes (`project` patterns and `--use-tsconfig-files`), Knip uses the workspace tsconfig to find declaration entry files (`.d.ts`, `.d.mts` and `.d.cts`).
+
 ## Mode
 
 | Flag | Description |
@@ -82,6 +84,18 @@ knip --reporter symbols --reporter json --output-file json=knip.json
 
 Exit codes: `0` (no issues), `1` (at least one lint issue), `2` (bad input, plugin config load error or internal error)
 
+## Suppressions
+
+See Bulk Suppressions (`references/features/bulk-suppressions.md`).
+
+| Flag | Description |
+|------|-------------|
+| `--suppress-all` | Write the suppressions file for the current mode to suppress all currently reported issues; combine with scope flags like `--exports` or `--workspace` to suppress only part of what Knip reports |
+| `--prune-suppressions` | Remove entries that no longer apply from the suppressions file; a regular `knip` run reports them but never writes |
+| `--suppressions-location` | Path to the suppressions file; the default is `.knip-suppressions.json`, `.knip-suppressions.production.json` with `--production`, or `.knip-suppressions.strict.json` with `--strict` |
+| `--check-suppressions` | Report suppressions that no longer apply and exit with an error code; useful in CI to ensure the file is up-to-date; writes nothing, like every run other than `--suppress-all` and `--prune-suppressions` |
+| `--no-suppressions` | Run Knip ignoring any existing suppressions file |
+
 ## Troubleshooting
 
 | Flag | Description |
@@ -100,4 +114,4 @@ Exit codes: `0` (no issues), `1` (at least one lint issue), `2` (bad input, plug
 ## Notes
 
 - Unused subpaths (`subpaths`) are reported by default for the `imports` field; `--include-subpath-exports` adds the `exports` field
-- Source: https://knip.dev/reference/cli (knip@6.45.1 docs, retrieved 2026-11-14)
+- Source: https://knip.dev/reference/cli (knip@6.55.0 docs, retrieved 2026-12-10)

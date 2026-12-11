@@ -54,7 +54,7 @@ A preview build can succeed while the pull request or merge request comment show
 | Command | Minimum version |
 | --- | --- |
 | `npx wrangler preview` | Wrangler 4.135.0 |
-| `npx cf previews deploy` | `cf` 1.0.0-beta.18 |
+| `npx cf previews deploy` | `cf` 1.0 |
 
 Earlier versions of `cf previews deploy` print the Preview URLs in the build log but do not report them to Workers Builds; update the version in your `package.json`. To confirm the Preview was created, find its URLs in the build log or in the **Previews** section of your Worker.
 

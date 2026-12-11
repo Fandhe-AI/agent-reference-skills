@@ -3,6 +3,8 @@
 | Name | Description | Path |
 |------|-------------|------|
 | Vite plugin overview | Full-featured Vite and Workers runtime integration, features, use cases | [overview.md](./overview.md) |
+| Migrate from v1 to v2 | Vite plugin v2 differences: `cloudflare.config.ts`, `cf deploy`, `.cloudflare/output`, `ssr` environment | [v2-migration.md](./v2-migration.md) |
+| Add a Vite frontend to an existing Worker | SPA + API + WebSocket from one Worker with a sibling `frontend` directory (v2, `cf`) | [existing-worker.md](./existing-worker.md) |
 | Vite+ on Workers | Using Vite+ (`vp`) with the Cloudflare Vite plugin | [vite-plus.md](./vite-plus.md) |
 | Get started | Create a standalone Worker with Vite and the plugin | [get-started.md](./get-started.md) |
 | Tutorial | React SPA with an API Worker, build, preview, deploy | [tutorial.md](./tutorial.md) |

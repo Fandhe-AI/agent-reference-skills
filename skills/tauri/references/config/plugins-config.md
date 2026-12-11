@@ -37,7 +37,7 @@ Cross-index of `plugins.<name>` keys that appear in the pinned docs (`tauri-docs
 
 - Platform-specific configs (`tauri.linux.conf.json` etc.) are merged with the main file; the docs example sets `"plugins": { "cli": { "description": "My app", "subcommands": { "update": {} } }, "deep-link": {} }` in a platform file.
 - Plugins that need no configuration are simply omitted (or set to `{}`, as in `"deep-link": {}`).
-- Source: `tauri-apps/tauri@tauri-v2.12.4` `crates/tauri-schema-generator/schemas/config.schema.json` (`definitions.PluginConfig`); keys from `tauri-apps/tauri-docs@32f68c5` `plugin/{updater,deep-linking,cli,file-system,sql}.mdx` and `develop/configuration-files.mdx`.
+- Source: `tauri-apps/tauri@tauri-v2.13.0` `crates/tauri-schema-generator/schemas/config.schema.json` (`definitions.PluginConfig`); keys from `tauri-apps/tauri-docs@32f68c5` `plugin/{updater,deep-linking,cli,file-system,sql}.mdx` and `develop/configuration-files.mdx`.
 
 ## Related
 

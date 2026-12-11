@@ -1,5 +1,5 @@
 ---
-source: https://developers.cloudflare.com/workers/testing/test-harness/get-started/
+source: https://developers.cloudflare.com/workers/testing/test-server/get-started/
 ---
 
 # Test harness: Get started
@@ -53,6 +53,7 @@ test("responds", async ({ expect }) => {
 - Prerequisites: a Worker project with a Wrangler configuration file, a Node.js test runner such as Vitest, and `wrangler` as a dev dependency.
 - You can start a new server per test if tests do not share the same configuration.
 - Test runner APIs (describe/it/expect): see the vitest skill.
+- Source: https://developers.cloudflare.com/workers/testing/test-server/get-started/ (cloudflare-docs production `e254aca`, fetched 2026-12-10)
 
 ## Related
 

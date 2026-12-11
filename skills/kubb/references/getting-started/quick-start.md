@@ -21,9 +21,47 @@ npm install -D kubb typescript @kubb/plugin-ts @kubb/plugin-axios
 npm install axios
 ```
 
+The generated client calls `axios` at run time, so `axios` is a regular dependency.
+
 ### 2. Add the specification
 
-Create `petStore.yaml` in the project root (the official tutorial uses a single `GET /pet/{petId}` operation with `operationId: getPetById` returning a `Pet` schema with required `id` (integer) and `name` (string)).
+Create `petStore.yaml` in the project root:
+
+```yaml
+openapi: 3.0.3
+info:
+  title: Petstore
+  version: 1.0.0
+servers:
+  - url: https://petstore.swagger.io/v2
+paths:
+  /pet/{petId}:
+    get:
+      operationId: getPetById
+      parameters:
+        - name: petId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: A pet
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Pet'
+components:
+  schemas:
+    Pet:
+      type: object
+      required: [id, name]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+```
 
 ### 3. Configure generation
 
@@ -54,7 +92,14 @@ The tree contains `src/gen/clients/getPetById.ts`, `src/gen/models/GetPetById.ts
 
 ### 5. Regenerate after a change
 
-Edit `petStore.yaml` (for example add an optional `tag: { type: string }` property to `Pet`) and run `npx kubb generate` again. The regenerated `models/Pet.ts` gains an optional `tag` field.
+Add a `tag` property to `Pet` in `petStore.yaml`, next to `id` and `name`:
+
+```yaml
+tag:
+  type: string
+```
+
+Run `npx kubb generate` again. `Pet` in `src/gen/models/Pet.ts` now has an optional `tag` field, since `required` does not list it.
 
 ## Config variations
 
@@ -98,8 +143,9 @@ const { files, diagnostics } = await kubb.safeBuild()
 
 ## Notes
 
-- Source: https://kubb.dev/docs/5.x/tutorials/quickstart （kubb@5.20.0 の docs/5.x/tutorials/quickstart.md、取得日 2026-11-14）
+- Source: https://kubb.dev/docs/5.x/tutorials/quickstart (docs/5.x/tutorials/quickstart.md of kubb@5.40.0, retrieved 2026-12-10)
 - Migration (5.11 → 5.20): the Node.js requirement is 22.22+ (was 22.12+; 5.13.0 changelog, #4426). The tutorial title is now "Your first TypeScript client from an API spec".
+- Migration (5.20 → 5.40): the 5.40.0 tutorial spells out the full `petStore.yaml` and the `tag` change, and links its Node.js version to the installation page's Prerequisites. The changelog (5.21.0 to 5.34.0) records no behavior change in this tutorial's steps.
 - `input` takes the path, URL, spec string, or parsed object directly. The v4 wrapper `input: { path }` fails with `KUBB_LEGACY_INPUT`
 - `defineConfig` is imported from `kubb/config` (not `@kubb/core`)
 - `pluginOas()` is no longer needed. `defineConfig` supplies `adapterOas()`, the parsers, and a barrel plugin

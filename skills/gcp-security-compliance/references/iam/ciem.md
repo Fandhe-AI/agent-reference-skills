@@ -6,13 +6,14 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions/ciem
 
 ## Signature / Usage
 
-Predefined roles of `ciem` (role ID, description, included permissions) and, for each permission, the roles that contain it.
+Predefined roles of `ciem` (role ID, description, included permissions).
 
 ### Roles
 
 #### CIEM Service Agent (`roles/ciem.serviceAgent`)
 
-- Gives CIEM Service Account permission to access GCP resources > \[!WARNING\] > \*\*Warning:\*\* Do not grant service agent roles to any principals except service agents (https://docs.cloud.google.com/iam/docs/service-agents).
+- Gives CIEM Service Account permission to access GCP resources
+- **Warning:** Do not grant service agent roles to any principals except service agents (https://docs.cloud.google.com/iam/docs/service-agents).
 - Permissions (3): `cloudasset.assets.exportIamPolicy`, `cloudasset.assets.exportResource`, `resourcemanager.organizations.get`
 
 ### Example: inspect a role

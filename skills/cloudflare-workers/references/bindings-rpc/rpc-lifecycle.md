@@ -79,9 +79,11 @@ stub[Symbol.dispose](); // disposes the original stub
 - Explicit Resource Management is a TC39 proposal (described as Stage 3 in the source; check current status) (`using`, `Symbol.dispose`, `Symbol.asyncDispose`). Wrangler v4+ supports `using` natively; with earlier versions dispose manually.
 - Automatic disposal: (1) at the end of an event handler / execution context (for `fetch()`, when the response is sent; it ends early if the client disconnects, or can be extended by `ctx.waitUntil()`); (2) stubs received as RPC parameters are disposed when the call returns (use `dup()` to keep them longer); (3) disposing a returned object disposes the stubs inside it.
 - An RPC-invoked `WorkerEntrypoint` context ends when the RPC returns, unless stubs were passed, in which case it is extended until all such stubs are disposed and their calls have returned. If the client disconnects, the server context is canceled immediately.
+- With the `rpc_dispose_cancels_call` compatibility flag (see ../configuration/compatibility-flags-platform.md), disposing the promise returned by an RPC call before it settles cancels the call: the promise rejects with an `AbortError`, and the callee releases the stubs it received for that call. A Durable Object's method still runs to completion when its call is canceled.
 - Store RPC results that are objects in a `using` declaration (`using result = stub.foo();`), even if no stubs are returned today. Primitive results cannot have disposers.
 - An `RpcTarget` disposer runs after the last stub is disposed, asynchronously: exceptions are reported as uncaught exceptions and do not propagate to the client. It must be `Symbol.dispose`; `Symbol.asyncDispose` is not supported.
 - A disposer is invoked once per time the same `RpcTarget` instance was sent, since each send creates a new stub; duplicates only count when created with `dup()` from the same stub. When passing a stub over RPC, ownership transfers, so `dup()` for each send.
+- Source: https://developers.cloudflare.com/workers/runtime-apis/rpc/lifecycle/ (cloudflare-docs production 9849621, fetched 2026-12-10)
 
 ## Related
 

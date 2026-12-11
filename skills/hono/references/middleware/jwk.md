@@ -29,7 +29,7 @@ app.get('/auth/page', (c) => {
 | `allow_anon` | `boolean` | No | Permit unauthenticated requests (default: `false`) |
 | `cookie` | `string` | No | Cookie key to extract token from instead of header |
 | `headerName` | `string` | No | Header name for JWT (default: `Authorization`) |
-| `verification` | `VerifyOptions` | No | Claim validation config (`iss`, `aud`, `exp`, `nbf`, `iat`) |
+| `verification` | `VerifyOptions` | No | Claim validation config (`iss`, `aud`, `exp`, `nbf`, `iat`, `typ`) |
 
 *Either `keys` or `jwks_uri` is required.
 
@@ -39,7 +39,9 @@ app.get('/auth/page', (c) => {
 - Requires a `kid` header in the JWT matching one of the provided keys.
 - Time-based claims (`nbf`, `exp`, `iat`) are validated by default.
 - The `Authorization` header must include a scheme, e.g. `Bearer <token>`.
+- `verification.typ` (`string | string[]`, v4.13.19+): the expected `typ` header, for example `at+jwt` for OAuth 2.0 access tokens (RFC 9068). If set, the token must have one of these values and a token without `typ` is rejected; if unset, only `JWT` or no `typ` is accepted.
 - Pass a second `RequestInit` argument to `jwk()` to configure the JWKS fetch request (e.g. custom headers).
+- Source: https://hono.dev/docs/middleware/builtin/jwk (honojs/website@b82c004, retrieved 2026-12-10)
 
 ## Related
 

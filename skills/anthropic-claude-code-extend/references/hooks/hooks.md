@@ -1,4 +1,4 @@
-<!-- source: https://code.claude.com/docs/en/hooks / last verified: 2026-11-14 -->
+<!-- source: https://code.claude.com/docs/en/hooks / last verified: 2026-12-10 -->
 
 # Hooks reference
 
@@ -45,6 +45,7 @@ Hook events (cadence: once per session, once per turn, or on every tool call):
 | `Setup` | `--init-only`, or `--init`/`--maintenance` in `-p` mode |
 | `UserPromptSubmit` | Prompt submitted, before Claude processes it |
 | `UserPromptExpansion` | A typed command expands into a prompt |
+| `PreSkillShellCommand` | Before a skill's injected shell command (`` !`<command>` `` or a ```` ```! ```` block) runs; can block the command (v2.1.332+) |
 | `PreToolUse` / `PostToolUse` / `PostToolUseFailure` | Before / after success / after failure of a tool call |
 | `PermissionRequest` / `PermissionDenied` | Permission decision needed / auto-mode denial |
 | `PostToolBatch` | After a full batch of parallel tool calls resolves |
@@ -69,7 +70,7 @@ Hook handler types: `command` (shell), `http` (POST to a URL), `mcp_tool` (call 
 
 Common handler fields: `type` (required), `if` (permission-rule-syntax filter, tool events only), `timeout` (seconds; defaults 600 command/http/mcp_tool, 30 prompt, 60 agent; the command/http/mcp_tool default is lowered to 30 on `UserPromptSubmit`, `PreModelSwitch` and `PostModelSwitch`, and to 10 on `MessageDisplay`; `SessionEnd` hooks share a 1.5-second budget that rises to match a longer per-hook `timeout`, up to 60 seconds), `statusMessage`, `once` (skill frontmatter only).
 
-Command hook fields: `command`, `args` (exec form — no shell, no quoting needed), `async`, `asyncRewake`, `shell` (`bash`/`powershell`), `onFailure` (`"continue"` default | `"block"`: block the action when the hook fails or times out; v2.1.295+; `command` and `http` hooks). HTTP hook fields: `url`, `headers`, `allowedEnvVars`. MCP tool hook fields: `server`, `tool`, `input`. Prompt/agent hook fields: `prompt`, `model`.
+Command hook fields: `command`, `args` (exec form — no shell, no quoting needed), `async`, `asyncRewake`, `shell` (`bash`/`powershell`), `onFailure` (`"continue"` default | `"block"`: block the action when the hook fails or times out; v2.1.295+; `command` and `http` hooks). HTTP hook fields: `url` (with the Bash sandbox on, add the URL's host to `sandbox.network.allowedDomains`), `headers`, `allowedEnvVars`. MCP tool hook fields: `server`, `tool`, `input`. Prompt/agent hook fields: `prompt`, `model`.
 
 Hook locations and scope:
 
@@ -85,7 +86,7 @@ Hook locations and scope:
 
 Exit code contract: **0** = success, JSON on stdout is parsed; **2** = blocking error, stderr fed to Claude as the reason (exact effect varies per event — see the event's "can block?" behavior); any other code = non-blocking error, action proceeds, transcript shows a `<hook name> hook error` notice.
 
-JSON output universal fields: `continue` (default `true`), `stopReason`, `suppressOutput`, `systemMessage`, `terminalSequence` (allowlisted OSC escape sequences for notifications). Decision fields vary by event: top-level `decision: "block"` + `reason` for most post-hoc events; `hookSpecificOutput.permissionDecision` (`allow`/`deny`/`ask`/`defer`) for `PreToolUse`; `hookSpecificOutput.decision.behavior` for `PermissionRequest`; `hookSpecificOutput.additionalContext` injects text into Claude's context (10,000-char cap per value, overflow saved to a file).
+JSON output universal fields: `continue` (default `true`), `stopReason`, `suppressOutput`, `systemMessage`, `terminalSequence` (allowlisted OSC escape sequences for notifications). Decision fields vary by event: top-level `decision: "block"` + `reason` for most post-hoc events; `hookSpecificOutput.permissionDecision` (`allow`/`deny`/`ask`/`defer`) for `PreToolUse`; `hookSpecificOutput.decision.behavior` for `PermissionRequest`; `hookSpecificOutput.retry: true` for `PermissionDenied` (adds a message telling the model it may retry the denied call; ignored for denials with no classifier verdict); `hookSpecificOutput.additionalContext` injects text into Claude's context (10,000-char cap per value, overflow saved to a file).
 
 ## Notes
 
@@ -110,8 +111,12 @@ JSON output universal fields: `continue` (default `true`), `stopReason`, `suppre
 - Skill-frontmatter hooks (v2.1.304+): the skills of one source (project, personal folder, or each plugin) can register at most 1,024 hooks and 16,384 matcher characters per session.
 - 2.1.323: if a tool's permission check errors after a `PreToolUse` hook returned `allow`, Claude Code decides the call as if no hook had answered; if it fails on input that a `PermissionRequest` hook rewrote, Claude Code asks again, or refuses the call where nobody can answer. Also 2.1.323 and 2.1.325: with `--trust-workspace false` or an untrusted VS Code folder, the repository's settings can no longer disable your hooks; in cloud scheduled tasks a `PostToolUse` hook from your own settings can't replace the plan in `ExitPlanMode`'s result (2.1.321: nor the `AskUserQuestion` answer in Cowork cloud sessions).
 - 2.1.323: `claude -p` and SDK sessions emit a progress heartbeat every 30 seconds while hooks run long.
-- Source: https://code.claude.com/docs/en/hooks.md (retrieved 2026-11-14)
-- Source: https://code.claude.com/docs/en/changelog.md (2.1.304, 2.1.312, 2.1.314, 2.1.317, 2.1.319, 2.1.321, 2.1.323, 2.1.325, retrieved 2026-11-14)
+- `PreSkillShellCommand` (v2.1.332+): runs before an injected command (a shell command that runs while a skill or a command such as `/security-review` loads). `PreToolUse` hooks don't fire for injected commands. Matcher `Bash|PowerShell`; use a non-async `command` / `http` / `mcp_tool` hook (a `prompt` or `agent` hook cannot run and blocks each matching command); define it in a settings file (e.g. managed settings) or a plugin, because a skill's own frontmatter hooks don't apply on its first load in a session or inside a subagent; set `onFailure: "block"`. Input adds `tool_name`, `tool_input.command`, `tool_use_id`, `command_name`, `command_source`, `invoked_by`. It can only block (exit 2 or `permissionDecision: "deny"`), not approve or change. It runs after the permission check on injected commands, also in `bypassPermissions` mode. On 2.1.331 and older a settings file naming this event opens a warning dialog (`Unknown hook event "PreSkillShellCommand" was ignored`).
+- 2.1.331: for `PermissionDenied`, `retry: true` now tells Claude to make the refused call again only if you asked for that call. 2.1.326: a hook's `"decision": "block"` holds in more cases, so a hook that always prints one may start blocking calls; HTTP hooks ignore `Content-Length` and `Transfer-Encoding` in `headers`.
+- 2.1.339: behind a company proxy with the Bash sandbox on, list each HTTP hook's host in `sandbox.network.allowedDomains`. 2.1.329: Stop / SubagentStop `background_tasks` list a Monitor's script as `monitor`, not `shell`. 2.1.328: Code Mode no longer runs `UserPromptSubmit` hooks on scripts' output; redact it with a `PostToolUse` hook using `updatedToolOutput`; `CLAUDE_CODE_DISABLE_DEFERRED_TOOL_RESUME` stops `claude -p --resume` / `--continue` from running a tool call that a hook deferred.
+- 2.1.341 (changelog): on Windows, Bash refuses most commands whose backslashes a `PreToolUse` hook doubled; remove such a hook (not needed since 2.1.340). 2.1.337 (changelog): MCP server details passed to hooks include `built_in`, set by Claude Desktop on its own servers.
+- Source: https://code.claude.com/docs/en/hooks.md (retrieved 2026-12-10)
+- Source: https://code.claude.com/docs/en/changelog.md (2.1.304, 2.1.312, 2.1.314, 2.1.317, 2.1.319, 2.1.321, 2.1.323, 2.1.325 – 2.1.341, retrieved 2026-12-10)
 - This is a Claude Code CLI feature. For the Agent SDK equivalent, see anthropic-agent-sdk. For the Claude API (Messages API) Agent Skills / tool use, see anthropic-api-tools-mcp.
 
 ## Related

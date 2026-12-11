@@ -44,7 +44,7 @@ A refused request returns `403` naming the address and team; an unreadable list 
 
 | List | Applies to | Effect |
 | --- | --- | --- |
-| Sandbox allowed destinations | Commands agents run in Grok Build and the legacy Cursor CLI (`cursor-agent`) | If you add any, agents can reach only these destinations |
+| Sandbox allowed destinations | Commands agents run in Grok Build and the legacy CLI (`cursor-agent`) | If you add any, agents can reach only these destinations |
 | Blocked domains and IPs | The sandbox | Always blocked, even if allowed elsewhere; Cloud Agents don't use it |
 | Cloud agent allowed destinations | Grok Build-hosted Cloud Agents | Applied at the egress proxy; an entry can allow a public IPv4 address or range on one port |
 
@@ -63,7 +63,7 @@ Up to 50,000 domains, up to 8 MB. Each domain also blocks its subdomains (a lead
 - Organization blocklist applies to Grok Bot computers and Grok Build-hosted Cloud Agents only for new, forked, and recreated agents; with all network access allowed, Cloud Agents match blocked sites by hostname (use Team allowlist only for a strict boundary).
 - These controls are separate from firewall rules that let your network reach Grok Build (see Network configuration).
 - Grok Build administration is a separate product from Claude Code administration (anthropic-claude-code-admin) and from OpenCode Console (opencode-console).
-- Source: https://docs.grok.com/build/agents-window/security/network-controls (retrieved 2026-12-07)
+- Source: https://docs.grok.com/build/agents-window/security/network-controls (retrieved 2026-12-07; product naming re-checked against the source 2026-12-10)
 
 ## Related
 

@@ -300,7 +300,8 @@ Transports (client `transport` option):
 
 ## Notes
 
-- `WebSockets` claims every upgrade, even without handlers; it is the only catch-all capability, so the Lifecycle offers each upgrade to others first. Without it the Lifecycle declines upgrades; plain HTTP still reaches `onRequest()`. Authenticate the request in the Worker before you route it.
+- `WebSockets` claims every upgrade, even without handlers; it is the only catch-all capability, so the Lifecycle offers each upgrade to others first. Without it the Lifecycle declines upgrades; plain HTTP still reaches `onRequest()`. Authenticate the request before it reaches the object (see [routing-authentication.md](./routing-authentication.md)).
+- Once the host closes a connection with `connection.close()`, no handler or callable runs for another message from it, on either transport. This includes frames the client sent before it received the Close frame, so a client that `onConnect` rejects cannot run anything; messages the client sent before closing the connection itself still run.
 - A message wakes a hibernated object; the constructor and Lifecycle startup run again before `onMessage`. Keep anything needed after a wake in storage or on the connection.
 - Callables: use one for an action initiated by an application client; use a tool for actions the model chooses; use Durable Object RPC when another Worker calls the object. Only methods on the class prototype are callable (not instance properties or arrow-function fields, not the constructor or `Object`/`RpcTarget` methods); `WebSockets` throws if the class declares a method named `then`. Any connected client can call any of them: treat every argument as untrusted and authenticate before the request reaches the object (the official page's `stopRun()` validates its `sessionId` argument this way). The official page demonstrates `stopRun()` on a Pi harness; see the Pi harness docs for that full example.
 - Client calls: `agent.call(method, args[, { timeout, stream }])`; non-streaming calls time out after 30 seconds by default (`defaultCallTimeout` on the client; `0` disables); streaming calls have no default timeout. A thrown error rejects with its message; a missing method rejects with `Method <name> does not exist`. Each call runs in the object's invocation context with the calling connection in scope, so `getCurrentAgent()` returns it.
@@ -309,6 +310,7 @@ Transports (client `transport` option):
 - Adapted from the official docs: (1) `ChatRoom` relays within the sender's own `room:` tag instead of a fixed `room:general`, and the client-chosen `room` parameter must be authorized in your Worker; (2) the `RunCallables` server class is added (the page imports it from an unshown file) and the `countdown` client call is wrapped in a typed function; (3) `BoardAgent` derives `readonly` from a fail-closed `canEdit()` placeholder instead of `?mode=view`.
 - With `protocol: false` you drive the connect sequence with `sendConnectFrames()` / `applyStateFrame()`. Send methods send nothing to a connection without the protocol. On destroy, `WebSockets` closes every connection with code `1001`.
 - On the `Agent` class, `@callable()` methods are the client interface instead of a `callables` target. Durable Object hibernation internals: cloudflare-stateful.
+- Source: https://developers.cloudflare.com/agents/runtime/capabilities/websockets/ (cloudflare-docs production 9849621, fetched 2026-12-09)
 
 ## Related
 

@@ -1,5 +1,5 @@
 ---
-source: https://docs.rs/fandhe-ai/0.14.0/fandhe_ai/distributed/struct.DistributedConfig.html
+source: https://docs.rs/fandhe-ai/0.17.2/fandhe_ai/distributed/struct.DistributedConfig.html
 ---
 
 # DistributedConfig / DistributedConfigBuilder
@@ -69,7 +69,7 @@ impl DistributedConfigBuilder {
 - 集合点アドレスはランク 0 が bind し、他ランクが接続する先。`SocketAddr` だけを受け、ホスト名解決（DNS）は行わない
 - タイムアウトの既定値は内部の既定（接続 10 秒・確立 60 秒・io 30 秒・all-reduce 1 回 120 秒）をそのまま使い、facade は独自の既定値を持たない（`src/distributed/config.rs` のモジュール doc）
 - 通信は std のみの TCP によるホスト側 ring all-reduce（`fandhe_ai::distributed` のモジュール doc）。GPU 通信ライブラリ経由ではない（モジュール doc の「std のみの TCP」）。認証も暗号化も無い
-- Source: https://docs.rs/fandhe-ai/0.14.0/fandhe_ai/distributed/ （0.14.0, 取得日 2026-11-14。シグネチャは `src/distributed/config.rs` を一次ソースとして確認）
+- Source: https://docs.rs/fandhe-ai/0.17.2/fandhe_ai/distributed/ （0.17.2, 取得日 2026-12-10。シグネチャは `src/distributed/config.rs` を一次ソースとして確認）
 
 ## Related
 

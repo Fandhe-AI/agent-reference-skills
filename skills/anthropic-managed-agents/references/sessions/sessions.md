@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/managed-agents/sessions / last verified: 2026-10-17 -->
+<!-- source: https://platform.claude.com/docs/en/managed-agents/sessions / last verified: 2026-12-10 -->
 
 # Start a session
 
@@ -40,7 +40,7 @@ SESSION_ID=$(jq -r '.id' <<< "$session")
 
 ## Set a session budget
 
-Pass the optional `budget` object at creation to cap what a session can spend. A budget is a hard ceiling on the session's list cost: the platform prices everything the session consumes at public list rates, and the session stops issuing new model requests once the running total reaches `max_list_cost`. Set `type` to `limit` and give `max_list_cost` an `amount` and a `currency`. `amount` is a whole number of US cents written as a string (`"125"` is $1.25; a string so no floating-point rounding applies). `USD` is the only currency currently supported.
+Pass the optional `budget` object at creation to cap what a session can spend. A budget bounds new work against the session's list cost (in-flight requests and open scripts can finish past it, so the final cost can exceed `max_list_cost`): the platform prices everything the session consumes at public list rates, and the session stops issuing new model requests once the running total reaches `max_list_cost`. Set `type` to `limit` and give `max_list_cost` an `amount` and a `currency`. `amount` is a whole number of US cents written as a string (`"125"` is $1.25; a string so no floating-point rounding applies). `USD` is the only currency currently supported.
 
 ```json
 {"agent": "agent_...", "environment_id": "env_...", "budget": {"type": "limit", "max_list_cost": {"amount": "125", "currency": "USD"}}}
@@ -56,6 +56,8 @@ Pass the optional `budget` object at creation to cap what a session can spend. A
 - Overrides in `agent` (`type: "agent_with_overrides"`) never merge with the agent's stored config — a `tools` override must list every tool the session should have. `model` can never be cleared (`null` returns 400); clearing `tools` fails if effective `skills` is non-empty (skills require the `read` tool).
 - `vault_ids` supplies MCP OAuth/bearer credentials matched by `mcp_server_url`; see `vaults.md`.
 - A session's `initial_events` accept only `user.message` and `user.define_outcome`; unlike `initial_events` on a scheduled deployment, they don't accept `system.message`. Send `system.message` afterwards with the events endpoint.
+
+- Async tools (beta): set `async_tools` to `{"type": "enabled"}` when you create the session so the agent keeps working and responds to messages while its tool calls run; they change how your client answers tool calls, so read `async-tools.md` first. Defaults to disabled; creation fails if the model does not support them.
 
 ## Related
 

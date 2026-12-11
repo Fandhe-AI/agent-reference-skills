@@ -20,7 +20,6 @@ Sign requests with this pair. To add one more credential, pass the `EXTENDDB_DEV
 ## Notes
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ExtendDB.Credentials.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ExtendDB.Credentials.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
-- Caution: `AKIAIOSFODNN7EXAMPLE` and `wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY` are the AWS documentation example credential that the page says `extenddb-dev` seeds on every start; use them only against a local `extenddb-dev` (the Setting up ExtendDB section of the Starting page says the image is for local development and continuous integration only), never as real AWS credentials.
 
 ## Related
 

@@ -72,10 +72,11 @@ Naming patterns:
 ## Notes
 
 - Several agent classes: export and bind each class; one `routeAgentRequest()` call routes to all of them (`/agents/chat-room/...` reaches `ChatRoom`, `/agents/user-profile/...` reaches `UserProfile`).
-- Each name is its own object, with its own storage, alarm, and connections. Use a name clients cannot guess when the object holds private data, and check who is calling before you route.
+- Each name is its own object, with its own storage, alarm, and connections. Use a name clients cannot guess when the object holds private data, and check who is calling before the request reaches the object (see [Authentication](./routing-authentication.md)).
 - The Lifecycle requires named objects. Startup fails for an object created with `newUniqueId()` or `idFromString()`, or with a name longer than 1,024 bytes.
 - `routeAgentRequest` can be imported from `agents/routing` or `agents`. To change the `agents` segment, use the `prefix` option.
 - Durable Object stubs, ids, and bindings themselves are covered by cloudflare-stateful; Worker `fetch` handler details by cloudflare-workers.
+- Source: https://developers.cloudflare.com/agents/runtime/routing/ (cloudflare-docs production 9849621, fetched 2026-12-09)
 
 ## Related
 

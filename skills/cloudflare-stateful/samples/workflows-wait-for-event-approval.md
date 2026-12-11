@@ -160,7 +160,45 @@ Adapted (not in the official docs): the official `database_id` value is replaced
 - The official check is `approvalPayload?.approved` (truthy); this sample requires the boolean `true`.
 - The event is delivered by calling `instance.sendEvent({ type: "approval-for-ai-tagging", payload: { approved: true } })` from another Worker; protect that endpoint with authentication (see the WorkflowInstance reference for a hardened handler).
 - If no event arrives within the 5-minute timeout, `waitForEvent` throws and the instance fails unless you wrap the call in `try...catch`. Events sent before the instance reaches the wait are buffered.
+- Cloudflare CLI (`cf`) configuration (`cloudflare.config.ts`) for the same bindings:
+
+```ts
+import { bindings, defineConfig, exports } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+export default defineConfig({
+	worker: {
+		name: "workflows-waitforevent",
+		entrypoint,
+		compatibilityDate: "2026-12-10",
+		observability: {
+			enabled: true,
+			headSamplingRate: 1,
+		},
+		exports: {
+			MyWorkflow: exports.workflow({
+				name: "workflows-starter",
+			}),
+		},
+		env: {
+			MY_WORKFLOW: bindings.workflow({
+				name: "workflows-starter",
+				worker: "workflows-waitforevent",
+				exportName: "MyWorkflow",
+			}),
+			AI: bindings.ai(),
+			workflow_demo_bucket: bindings.r2({
+				name: "workflow-demo",
+			}),
+			DB: bindings.d1({
+				name: "workflows-demo-d1",
+			}),
+		},
+	},
+});
+```
 - The official example also includes a Next.js frontend and the complete code in https://github.com/cloudflare/docs-examples/tree/main/workflows/waitForEvent ; neither is reproduced here.
+- Source: https://developers.cloudflare.com/workflows/examples/wait-for-event/index.md (cloudflare-docs production 9849621, fetched 2026-12-10)
 
 ## Related
 

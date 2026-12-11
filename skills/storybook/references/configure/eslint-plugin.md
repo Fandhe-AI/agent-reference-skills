@@ -84,14 +84,14 @@ Rules (all prefixed `storybook/`):
 | `csf-component` | The component property should be set | no | csf, csf-strict |
 | `default-exports` | Story files should have a default export | yes | csf, recommended, csf-strict |
 | `hierarchy-separator` | Deprecated hierarchy separator in title property | yes | csf, recommended, csf-strict |
-| `meta-inline-properties` | Meta should only have inline properties | no | N/A |
 | `meta-satisfies-type` | Meta should use `satisfies Meta` | yes | N/A |
 | `no-redundant-story-name` | A story should not have a redundant name property | yes | csf, recommended, csf-strict |
 | `no-renderer-packages` | Do not import renderer packages directly in stories | no | recommended |
-| `no-stories-of` | storiesOf is deprecated and should not be used | no | csf-strict |
+| `no-stories-of` | storiesOf was removed in Storybook 8.0; use CSF instead | no | csf-strict |
 | `no-title-property-in-meta` | Do not define a title in meta | yes | csf-strict |
 | `no-uninstalled-addons` | Identifies addons that are invalid because they are not installed or contain a typo | no | recommended |
 | `prefer-pascal-case` | Stories should use PascalCase | yes | recommended |
+| `static-csf-properties` | CSF properties that Storybook reads statically must be analyzable | no | csf, recommended, csf-strict |
 | `story-exports` | A story file must contain at least one story export | no | recommended, csf, csf-strict |
 | `use-storybook-expect` | Use expect from `@storybook/test`, `storybook/test` or `@storybook/jest` | yes | addon-interactions, recommended |
 | `use-storybook-testing-library` | Do not use testing-library directly on stories | yes | addon-interactions, recommended |
@@ -101,9 +101,10 @@ Rules (all prefixed `storybook/`):
 - The `!.storybook` ignore entry makes the plugin lint files inside `.storybook` too (e.g. it can catch mistyped addon names in `main.js|ts`).
 - The `defineConfig` / `globalIgnores` helpers imported from `eslint/config` require ESLint v9.22.0 or later; on v8.57.x or earlier v9 releases, export the config array directly (e.g. `export default [...storybook.configs['flat/recommended'], { files: [...], rules: {...} }];` and use `{ ignores: ['!.storybook'] }` instead of `globalIgnores`).
 - The plugin does not support MDX files.
-- oxlint usage is not described in the v10.6.2 docs source for this page; nothing is stated here about it.
+- oxlint usage is not described in the v11.0.3 docs source for this page; nothing is stated here about it.
 - Plugin rule docs live in the Storybook repo under `code/lib/eslint-plugin/docs/rules/`.
-- Source: https://storybook.js.org/docs/configure/integration/eslint-plugin (Storybook v10.6.2).
+- The `meta-inline-properties` rule is no longer listed in the Storybook 11 docs.
+- Source: https://storybook.js.org/docs/configure/integration/eslint-plugin (Storybook v11.0.3, retrieved 2026-12-10).
 
 ## Related
 

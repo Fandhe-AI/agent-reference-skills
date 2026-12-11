@@ -107,10 +107,13 @@ export default defineConfig({
 
 ## Notes
 
+- `frontendDist` accepts either a URL or a path. An absolute Windows path such as `D:\dist` or `D:/dist` is parsed as a URL with the scheme `d` instead of a directory. To use an absolute path, add the extended-length prefix `\\?\`; in `tauri.conf.json` the backslashes must be escaped (`"frontendDist": "\\\\?\\D:\\path\\to\\dist"`). With this prefix Windows does not normalize `/`, so use backslashes only. Relative paths like `../dist` work as usual.
+- By default, a physical iOS device reaches the development server through your machine's local network address, so both must be on the same network. The first time the app connects, iOS asks for permission to find devices on the local network; allow it, otherwise the app cannot load the development server.
 - Every framework has its own development tooling; framework-specific values are outside the scope of this page.
 - The built-in Tauri development server (plain / vanilla `frontendDist` dev server) does not support mutual authentication or encryption. Never use it on untrusted networks (see the development server security considerations in the security lifecycle page).
 - Tauri APIs only work inside the app window, so the frontend cannot be opened in the system browser once Tauri APIs are used. To use browser DevTools, configure tauri-invoke-http (https://github.com/tauri-apps/tauri-invoke-http) to bridge Tauri API calls through an HTTP server.
 - Source control: commit `src-tauri/Cargo.lock` with `src-tauri/Cargo.toml` (deterministic builds). Do not commit `src-tauri/target`.
+- Source: https://github.com/tauri-apps/tauri-docs/blob/e79774ee328580b1e273b61879334de6f15c101c/src/content/docs/develop/index.mdx — tauri-apps/tauri-docs@e79774e (fetched 2026-12-10)
 
 ## Related
 

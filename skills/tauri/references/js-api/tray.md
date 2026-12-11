@@ -47,8 +47,12 @@ const tray = await TrayIcon.new({
 | setTitle | `setTitle(title: string \| null): Promise<void>` |
 | setVisible | `setVisible(visible: boolean): Promise<void>` |
 | setTempDirPath | `setTempDirPath(path: string \| null): Promise<void>` (Linux only) |
-| setIconAsTemplate | `setIconAsTemplate(asTemplate: boolean): Promise<void>` (macOS only) |
-| setIconWithAsTemplate | `setIconWithAsTemplate(icon: JsImage \| null, asTemplate: boolean): Promise<void>` (macOS only; atomic) |
+| setIconAsTemplate | `setIconAsTemplate(asTemplate: boolean): Promise<void>` (macOS only; deprecated since 2.13.0, use `setIconTemplated`) |
+| setIconWithAsTemplate | `setIconWithAsTemplate(icon: JsImage \| null, asTemplate: boolean): Promise<void>` (macOS only; atomic; deprecated since 2.13.0, use `setIconTemplated`) |
+| setIconTemplated | `setIconTemplated(icon: JsImage \| null): Promise<void>` (2.13.0; sets the icon and draws it as a template image, macOS only; Linux / Windows: same as `setIcon`) |
+| setNativeIcon | `setNativeIcon(icon: NativeIcon \| null): Promise<void>` (2.13.0; overrides any icon set with `setIcon`) |
+| setShowMenuOnRightClick | `setShowMenuOnRightClick(onRight: boolean): Promise<void>` (2.13.0; Linux unsupported) |
+| showMenu | `showMenu(): Promise<void>` (2.13.0; shows the tray menu at the current cursor position, for use with `showMenuOnLeftClick` and `showMenuOnRightClick` disabled; Linux unsupported) |
 | setShowMenuOnLeftClick | `setShowMenuOnLeftClick(onLeft: boolean): Promise<void>` (since 2.2.0; Linux unsupported) |
 | setMenuOnLeftClick | `setMenuOnLeftClick(onLeft: boolean): Promise<void>` (deprecated; use `setShowMenuOnLeftClick`) |
 
@@ -64,7 +68,11 @@ const tray = await TrayIcon.new({
 | tooltip | `string` | Tooltip |
 | title | `string` | Tray title. Linux: not shown unless there is an icon as well. Windows: unsupported |
 | tempDirPath | `string` | Linux only; icon is written to disk, usually `$XDG_RUNTIME_DIR/tray-icon` or `$TEMP/tray-icon` |
-| iconAsTemplate | `boolean` | Use the icon as a template. macOS only |
+| nativeIcon | `NativeIcon` | A platform-native icon, ignored when `icon` is set (2.13.0) |
+| iconAsTemplate | `boolean` | Deprecated; use `iconIsTemplate`. Use the icon as a template. macOS only |
+| iconIsTemplate | `boolean` | Draw the icon as a template (drawn using only its alpha channel, so the system recolors it to match the menu bar in light and dark mode). macOS only (2.13.0) |
+| autosaveName | `string` | A stable key for this tray icon's saved position in the menu bar. macOS only. Use one fixed string per tray icon, typically a reverse-DNS identifier such as `"com.example.app.tray"`; changing it abandons the saved position (2.13.0) |
+| showMenuOnRightClick | `boolean` | Show the tray menu on right click, default `true`; Linux unsupported (2.13.0) |
 | menuOnLeftClick | `boolean` | Deprecated; use `showMenuOnLeftClick`. Default `true`; Linux unsupported |
 | showMenuOnLeftClick | `boolean` | Show the tray menu on left click, default `true` (since 2.2.0); Linux unsupported |
 | action | `(event: TrayIconEvent) => void` | Handler for an event on the tray icon |
@@ -100,9 +108,10 @@ type TrayIconEvent =
 - JavaScript cannot run cleanup on garbage collection: the tray icon is cleaned up when the app exits; to remove it early call `TrayIcon.close()`.
 - Linux: tray icon events are not emitted (the icon still shows a context menu on right click); the icon sometimes is not visible unless a menu is set (an empty `Menu` is enough); once a menu is set it cannot be removed (`null` has no effect); `setTooltip` unsupported.
 - `TrayIcon.removeById` may make the icon disappear if it was not cloned elsewhere or referenced by JS.
-- Prefer `setIconWithAsTemplate` over `setIcon` + `setIconAsTemplate` in sequence, which can briefly show the new icon with the previous template setting.
+- Prefer `setIconTemplated` (2.13.0) for template icons; `setIconWithAsTemplate` / `setIconAsTemplate` are deprecated since 2.13.0. Before 2.13.0, `setIconWithAsTemplate` was preferred over `setIcon` + `setIconAsTemplate` in sequence, which can briefly show the new icon with the previous template setting.
+- 2.13.0: the new tray commands (`set_icon_templated`, `set_native_icon`, `set_show_menu_on_right_click`, `show_menu`) are part of `core:tray:default`. Linux: with the `linux-ksni` Cargo feature of `tauri`, `TrayIconEvent` `Click` is emitted for left and middle clicks and tooltips work.
 - Tauri (Rust core + system WebView). Not Electron's API (`Tray` of Electron); see the electron skill for Electron.
-- Source: `tauri-apps/tauri@tauri-v2.12.4` `packages/api/src/tray.ts`.
+- Source: `tauri-apps/tauri@tauri-v2.13.0` `packages/api/src/tray.ts`.
 
 ## Related
 

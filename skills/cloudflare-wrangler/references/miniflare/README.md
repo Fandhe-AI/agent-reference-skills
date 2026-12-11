@@ -28,4 +28,6 @@
 | Test harness: Prepare test state | getEnv, D1 migrations, DO storage, mocks, bindingOverrides | [test-harness-prepare-test-state.md](./test-harness-prepare-test-state.md) |
 | Test harness: Interact with Workers | fetch, getWorker, logs, Workflow introspection | [test-harness-interact-with-workers.md](./test-harness-interact-with-workers.md) |
 | Test harness: Integrations | MSW and Playwright | [test-harness-integrations.md](./test-harness-integrations.md) |
+| Test server (cf variant) | `createTestServer()` from `@cloudflare/test-server` for `cloudflare.config.ts` projects | [test-server-cf.md](./test-server-cf.md) |
+| Migrate to createTestServer | Moving tests from `createTestHarness()` to `createTestServer()` | [test-server-migrate-from-create-test-harness.md](./test-server-migrate-from-create-test-harness.md) |
 | unstable_startWorker() for testing | Deprecated test API | [unstable-startworker.md](./unstable-startworker.md) |

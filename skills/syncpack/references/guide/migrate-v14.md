@@ -1,6 +1,6 @@
 # Migrate to v14
 
-Source: https://syncpack.dev/guide/migrate-v14/
+Source: https://syncpack.dev/guide/migrate-v14/ (corrected against the 15.5.0 page: the v14 `versionGroups` example now uses `dependencyTypes` for `!prod` / `!dev` / `!peer`)
 
 ## Overview
 
@@ -72,7 +72,7 @@ Use `versionGroups` instead, or use `--dependency-types` CLI flag for one-off fi
   "versionGroups": [
     {
       "label": "Ignore everything except prod, dev, peer",
-      "dependencies": ["!prod", "!dev", "!peer"],
+      "dependencyTypes": ["!prod", "!dev", "!peer"],
       "isIgnored": true
     }
   ]

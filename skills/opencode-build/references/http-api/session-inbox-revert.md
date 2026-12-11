@@ -1,5 +1,5 @@
 ---
-source: https://opencode.ai/docs/api/#tag-session
+source: https://opencode.ai/docs/build/api/#tag-session
 ---
 
 # Session API: inbox, instruction entries and revert
@@ -20,7 +20,7 @@ HTTP API operations of the `session` tag for the durable inbox, API-managed inst
 | DELETE | `/api/session/{sessionID}/revert` | `session.revert.clear` | Clear staged revert |
 | POST | `/api/session/{sessionID}/revert/commit` | `session.revert.commit` | Commit staged revert |
 
-Excerpt from openapi.json (v2.3.0), operation `session.inbox.cancel`:
+Excerpt from openapi.json (v2.5.1), operation `session.inbox.cancel`:
 
 ```json
   {
@@ -95,7 +95,7 @@ All operations take the path parameter `sessionID` (Session.ID, required).
 
 ### session.inbox.list
 
-`GET /api/session/{sessionID}/inbox` — List durable enqueued session work not yet delivered, ordered by enqueue sequence. Includes user, synthetic, compaction, and move items.
+`GET /api/session/{sessionID}/inbox` — List user, synthetic, compaction and move items not yet delivered to the agent, oldest first. Delivered user and synthetic items move to session.message.list.
 
 | Status | Description | Schema |
 |--------|-------------|--------|

@@ -21,6 +21,7 @@
 | security | Configures security behavior of Storybook… | [security.md](./security.md) |
 | staticDirs | Configures directories containing static files… | [static-dirs.md](./static-dirs.md) |
 | stories | Required. Determines which files Storybook loads… | [stories.md](./stories.md) |
+| storySorts | Sorts the stories in the sidebar with an ordered… | [story-sorts.md](./story-sorts.md) |
 | swc | Customizes Storybook's SWC compiler configuration… | [swc.md](./swc.md) |
 | tags | Defines custom tags for stories or modifies… | [tags.md](./tags.md) |
 | typescript | Manages how Storybook processes TypeScript files… | [typescript.md](./typescript.md) |

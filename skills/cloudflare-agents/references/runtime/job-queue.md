@@ -140,7 +140,7 @@ export class MyAgent extends DurableObject<Env> {
 | `list()` | `LifecycleJob[]` | — | The owner's jobs, ordered by due time. |
 | `rearm()` | `Promise<void>` | — | Set the alarm again from the queue without changing it. |
 
-`LifecycleJob` fields (`onJob()` receives it as `context.job`; `context.attempt` starts at 1):
+`LifecycleJob` fields (`onJob()` receives it as `context.job`; `context.attempt` counts from 1 and includes earlier attempts that ended with the isolate, across alarms; see Notes):
 
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
@@ -186,18 +186,26 @@ Diagnostics events on the `agents:lifecycle` channel (best-effort):
 |------|------|---------|-------------|
 | `job:backlog_warning` | event | — | One owner has 10 or more due jobs in a single alarm. |
 | `job:slow_dispatch` | event | — | One `onJob()` runs longer than `hungTimeoutSeconds`. |
+| `job:exhausted` | event | — | A job's attempts that ended with the isolate reached the limit. |
+| `job:hold_limit` | event | — | A job kept failing with transient platform errors for 15 minutes and goes to `onJobError()`. |
+| `job:owner_missing` | event | — | A due job's owner is not installed (reported once per owner in an isolate). |
 | `alarm:memory_limit_reset` | event | — | An alarm ends in a memory-limit reset. |
 
 ## Notes
 
 - A job is durable once `push()` resolves. Give a job a stable `id` when pushing more than once so a new push replaces the pending job. Job IDs share one table; each owner can only read, replace, or cancel its own jobs, and pushing an ID another owner uses throws.
 - If code pushes or reschedules the same job ID while it runs, the newer change wins and the in-progress run's return value is discarded.
-- When `onJob()` throws, the Lifecycle retries in the same alarm with exponential backoff up to `retry.maxAttempts`. After the last attempt, a capability's `onJobError(context, error)` decides (its return works like an `onJob()` outcome; without it the job completes). A host job completes (host has no `onJobError()`), so derive host jobs from durable state and push them again. Platform failures (deploy replaces the isolate, memory limit) do not use up attempts. A job whose owner is gone or lacks `onJob()` is logged and deleted.
+- When `onJob()` throws, the Lifecycle retries in the same alarm with exponential backoff up to `retry.maxAttempts`. After the last attempt, a capability's `onJobError(context, error)` decides (its return works like an `onJob()` outcome; without it the job completes). A host job completes (host has no `onJobError()`), so derive host jobs from durable state and push them again. Platform failures do not use up attempts:
+  - Reset or memory-limit errors: when the isolate is replaced (for example by a deploy) or the object hits its memory limit and the error reaches the Lifecycle, the job is kept for a fresh invocation.
+  - Transient failures: another platform failure, such as a dropped connection to a stub the job called, keeps the job. It holds back that owner's due jobs, in order, for 30 seconds, while other owners' jobs still run. If the job keeps failing that way for 15 minutes, the owner's `onJobError()` receives the error as a terminal failure; an owner without `onJobError()`, the host included, stays held for as long as the failure lasts, because its job may be its only wake.
+  - Attempts that end with the isolate: an attempt that takes the isolate down (CPU or wall-time limit, or a reset that reports no error) reports no error to the Lifecycle, so the Lifecycle counts each attempt in the job's row before `onJob()` runs and takes the count off again when the attempt ends with an error it sees. After `maxAttempts` such attempts (and at least three), `onJobError()` receives an error named `JobAttemptsExhaustedError` (recognize it by `error.name`; it is not an exported class) instead of the job running again. An owner without `onJobError()` keeps the job, and each further attempt starts 30 seconds after the last, doubling up to one hour. A push, `{ rescheduleAt }` or `"yield"` starts the count again.
+  - Owners that are not installed: a job whose owner is not installed, or is installed without an `onJob()` hook, is kept as it is and looked at again later (from one minute up to one hour apart, longer the older the job); it runs once its owner is back. A capability you remove for good should delete its jobs when it goes, or each one keeps waking the object.
 - Alarm sequence: set a fallback alarm (next job time, at least 30 seconds out) while the queue holds jobs; run startup if cold; set a backup alarm 30 seconds out if any job is due; run every due job in due-time order, one at a time; run host `onAlarm()`; set the alarm for the next due job.
 - Jobs run one at a time; a slow `onJob()` delays every other job. Use the heartbeat pattern (`trackAlarmWork()` + `{ rescheduleAt }`) for long work; `trackAlarmWork()` returns `true` during an alarm and `false` (tracking nothing) otherwise.
 - Memory-limit protection: consecutive memory-limit resets are counted (a clean alarm resets the count). Below the limit, the running job and every pending `recoveryLoop` job are delayed 30 seconds per reset so far, up to five minutes. On the reset reaching the limit (default three), it seals: deletes the running job and every `recoveryLoop` job. Then each capability's `onMemoryLimit()` and the host's `onAlarmMemoryLimit()` run. Keep their writes small.
 - `lifecycle.rearmAlarm()` sets the alarm from the queue on demand; `lifecycle.disableAlarms()` turns it off for good.
 - On the `Agent` class, `schedule()` and `scheduleEvery()` push jobs through its `Scheduler`, and a deferred `destroy()` pushes an `exclusive` job; set `maxAlarmMemoryLimitStrikes` through its static `options`. Raw Durable Object alarms: cloudflare-stateful.
+- Source: https://developers.cloudflare.com/agents/runtime/lifecycle/job-queue/ (cloudflare-docs production 9849621, fetched 2026-12-09)
 
 ## Related
 

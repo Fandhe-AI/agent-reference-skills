@@ -53,4 +53,4 @@ fun main() {
 
 - Use `.use()` so the stream is closed automatically; invalid JSON throws `SerializationException`, I/O failures throw `IOException`.
 - Sequences from `.decodeToSequence()` can be iterated only once and fail if the underlying stream is closed before they are fully evaluated.
-- `kotlinx.io` (`encodeToSink` / `decodeFromSource`, dependency `kotlinx-serialization-json-io:1.11.0`) and Okio variants exist; the source marks kotlinx-io as Alpha and the examples need `@OptIn(ExperimentalSerializationApi::class)`.
+- `kotlinx.io` (`encodeToSink` / `decodeFromSource`, dependency `kotlinx-serialization-json-io:1.13.0`) and Okio variants exist; the source marks kotlinx-io as Alpha and the examples need `@OptIn(ExperimentalSerializationApi::class)`.

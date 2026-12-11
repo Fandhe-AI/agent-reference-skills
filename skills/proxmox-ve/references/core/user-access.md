@@ -100,6 +100,10 @@ Examples: `root@pam`, `alice@pve`, `bob@ldap`
 - By default, tokens use `privsep=1` (separated privileges) and require explicit ACL grants
 - 2FA lockout: 8 failed attempts for TOTP; 100 for WebAuthn and recovery keys
 - Permissions propagate down the path hierarchy; user-level permissions override group permissions at the same path
+- API token policy (datacenter option `token-policy`, Datacenter -> Options -> API Token Policy; needs `Sys.Modify` on `/`): can require an expiration date, cap the lifetime (`max-lifetime`, seconds; the web interface takes days), forbid extending expirations, and require privilege separation. It applies only when a token is created or updated and only to values that change; existing tokens stay valid. Tokens created by other tools (for example Proxmox Datacenter Manager) are covered too: set `default-to-max-lifetime` with `max-lifetime` so tools that send no expiry get the maximum instead of being rejected. Rotate in place: `pveum user token modify <userid> <tokenid> --expire <timestamp> --regenerate 1` (needs `allow-extension-on-regenerate`).
+- The `pve` realm hashes passwords with yescrypt; older SHA-256 hashes (`$5$` in `/etc/pve/priv/shadow.cfg`) are upgraded on password change or on login while the cluster is quorate.
+- Resource pools can contain SDN VNets (Pool -> Members -> Add -> VNet, optional VLAN tag; all nodes on pve-manager 9.2.34 or newer; needs `Pool.Allocate` on the pool and `Permissions.Modify` or `SDN.Allocate` on the VNet). `SDN.Allocate` is accepted as a substitute for `Permissions.Modify` on `/sdn/...` paths.
+- Source: https://pve.proxmox.com/pve-docs/chapter-pveum.html#pveum_token_policy (pve-docs 9.3.1, git.proxmox.com pve-docs commit fd588bc, retrieved 2026-12-10)
 
 ## Related
 

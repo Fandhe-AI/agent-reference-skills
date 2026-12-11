@@ -32,7 +32,7 @@ Get-Content install.ps1   # inspect before running
 .\install.ps1
 ```
 
-Then run `hermes setup`, select **Quick Setup**, create or sign into a Nous Portal account in the browser, choose the **Free** plan, and click **Connect**. Back in the terminal select the model from the list (or later with `/model`):
+Then run `hermes setup`, at **How do you want to power Hermes?** select **Sign in to Nous Portal**, create or sign into a Nous Portal account in the browser, choose the **Free** plan, and click **Connect**. Back in the terminal select the model from the list (or later with `/model`):
 
 ```
 /model nvidia/nemotron-3-ultra:free
@@ -45,7 +45,7 @@ Then run `hermes setup`, select **Quick Setup**, create or sign into a Nous Port
 - Selecting a variant without the `:free` suffix moves usage off the no-cost plan
 - For remote hosts, pair this guide with OAuth-over-SSH authentication steps
 - Adapted from the official docs: the install one-liners were split into download, inspect and run steps instead of piping the remote script into the shell.
-- Source: https://hermes-agent.nousresearch.com/docs/guides/run-nemotron-3-ultra-free (pinned to v0.23.1)
+- Source: https://hermes-agent.nousresearch.com/docs/guides/run-nemotron-3-ultra-free (v1.0.0, retrieved 2026-12-09)
 
 ## Related
 

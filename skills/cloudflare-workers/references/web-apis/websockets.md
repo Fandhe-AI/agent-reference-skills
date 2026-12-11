@@ -53,7 +53,19 @@ let [client, server] = Object.values(new WebSocketPair());
 - The `send()` row follows the official text; the standard `send()` accepts only `string`, `ArrayBuffer`, or an `ArrayBufferView`, so stringify other values yourself.
 - WebSocket messages received by a Worker have a size limit of 32 MiB (33,554,432 bytes). A larger message automatically closes the WebSocket with a `1009` "Message is too large" response.
 - Connection lifetime: during routine runtime updates, existing connections can remain open until the grace period for runtime updates ends, after which they are disconnected. Crashes and shutdowns can disconnect clients earlier. Design clients to reconnect and restore application state.
-- Close behavior: with the `web_socket_auto_reply_to_close` compatibility flag (enabled by default on compatibility dates on or after `2026-04-07`), the runtime automatically sends a reciprocal Close frame when it receives one; `readyState` becomes `CLOSED` before the `close` event fires. Calling `close()` inside the `close` handler is silently ignored. On earlier dates (or with `web_socket_manual_reply_to_close`), receiving a Close frame leaves the socket `CLOSING` and your code must call `close()`; otherwise the client may see `1006` abnormal closure.
+- Close behavior: with the `web_socket_auto_reply_to_close` compatibility flag (enabled by default on compatibility dates on or after `2026-04-07`), the runtime automatically sends a reciprocal Close frame when it receives one; `readyState` becomes `CLOSED` before the `close` event fires. Calling `close()` inside the `close` handler does nothing, provided its arguments are valid (see the `close()` argument rules below). On earlier dates (or with `web_socket_manual_reply_to_close`), receiving a Close frame leaves the socket `CLOSING` and your code must call `close()`; otherwise the client may see `1006` abnormal closure.
+- `close()` arguments: by default, Workers accepts close codes from `1000` through `4999`, except `1004`, `1005`, `1006`, and `1015` (reserved codes that cannot be sent in a Close frame). Do not pass every received close code back to `close()`; an invalid code throws an `InvalidAccessError`. With the `pedantic_wpt` compatibility flag, `close()` accepts only `1000` or codes from `3000` through `4999`, matching the WebSocket standard; for application-defined codes use the private-use range `4000-4999` (`3000-3999` is reserved for registered libraries, frameworks, and applications). If you provide a reason, also provide a code, otherwise `close()` throws an `InvalidAccessError`. With the `websocket_close_reason_byte_limit` compatibility flag (enabled by default on compatibility dates on or after `2026-03-03`), a reason longer than 123 UTF-8 bytes throws a `SyntaxError`. The runtime validates arguments before checking the connection state, so these errors can also occur when the WebSocket is already closing or closed.
+- `send()` after a Close frame: calling `send()` after sending a Close frame throws a `TypeError`. This includes automatic replies to received Close frames.
+- State and error behavior (accepted Worker WebSockets, including hibernatable WebSockets accepted with `DurableObjectState.acceptWebSocket()`). `readyState` alone does not determine whether `send()` throws, because `CLOSING` can mean either side has sent a Close frame:
+
+  | State or condition | `send()` | `close()` with valid arguments |
+  | --- | --- | --- |
+  | `OPEN` after acceptance | Queues the message. | Starts the closing handshake. |
+  | `CLOSING` after sending a Close frame | Throws `TypeError`. | Does nothing. |
+  | `CLOSING` after receiving a Close frame, before replying, while the connection is still writable | Queues the message. | Sends a Close frame to complete the handshake. |
+  | `CLOSED` after sending and receiving Close frames | Throws `TypeError`. | Does nothing. |
+
+  After a connection failure, `send()` may silently discard messages; a non-throwing call does not guarantee delivery. The receive-only `CLOSING` case applies to manual-reply and half-open modes, and to hibernatable WebSockets. For standard WebSockets with automatic replies enabled, the runtime closes the outgoing side before delivering the `close` event. When a hibernatable WebSocket receives a Close frame, reply with `ws.close()` in `webSocketClose()` unless you have already closed the outgoing side; this is required even when `web_socket_auto_reply_to_close` is enabled (before your reply `readyState` is `CLOSING`, afterward `CLOSED`; an abnormal disconnection reported as `1006` has no Close frame to acknowledge). Before accepting the server side of a `WebSocketPair`, `send()` throws `TypeError` and `close()` with valid arguments also throws `TypeError`; call `accept()` or `DurableObjectState.acceptWebSocket()` first.
 - WebSockets created with `new WebSocket(url)` always auto-reply to Close frames and cannot pass `allowHalfOpen` (they are automatically accepted). For half-open behavior on a client WebSocket, use `fetch()` with the `Upgrade: websocket` header, then call `resp.webSocket.accept({ allowHalfOpen: true })`.
 - Binary messages: text frames always arrive as strings. With the `websocket_standard_binary_type` compatibility flag (enabled by default on compatibility dates on or after `2026-03-17`), `binaryType` defaults to `"blob"`; without it, `"arraybuffer"`. With `"blob"`, reading bytes is asynchronous (`await event.data.arrayBuffer()` or `await event.data.bytes()`), so the handler must be `async`. Assign `binaryType` before calling `accept()` to guarantee all messages use the same type. The `no_websocket_standard_binary_type` flag opts the whole Worker out. This flag has no effect on the Durable Object hibernatable WebSocket `webSocketMessage` handler, which always receives `ArrayBuffer`.
 - For coordinating multiple WebSocket connections (chat rooms, game matches) use Durable Objects (cloudflare-stateful skill; https://developers.cloudflare.com/durable-objects/) and its extended WebSockets API (https://developers.cloudflare.com/durable-objects/best-practices/websockets/).
@@ -69,7 +81,7 @@ server.addEventListener("close", (event) => {
 });
 ```
 
-Half-open mode for proxying:
+Half-open mode for proxying (assumes the `pedantic_wpt` compatibility flag is disabled):
 
 ```js
 server.accept({ allowHalfOpen: true });
@@ -79,10 +91,17 @@ server.addEventListener("close", (event) => {
   // to coordinate the close on the other side.
   console.log(server.readyState); // WebSocket.CLOSING
 
-  // Manually close when ready.
-  server.close(event.code, "done");
+  // Preserve the peer's code and reason when they can be sent.
+  if (event.code >= 1000 && event.code < 5000 &&
+      ![1004, 1005, 1006, 1015].includes(event.code)) {
+    server.close(event.code, event.reason);
+  } else {
+    server.close();
+  }
 });
 ```
+
+Preserve a sendable peer code and its reason when replying manually; replacing every code with `1000` loses distinctions such as going away (`1001`), policy violations (`1008`), and application-defined errors. With `pedantic_wpt` enabled, you cannot manually forward protocol codes such as `1001` or `1008` unchanged through `close()`. The example omits both arguments for codes that cannot be sent; for `1005`, calling `close()` preserves the absence of a status code. Codes such as `1006` describe a local failure and cannot be forwarded as Close frames; if a backend disconnects abnormally, a proxy can close its downstream client connection with `1011` to report an unexpected server condition. Choose an error code appropriate to the connection and application instead of reporting normal closure (`1000`).
 
 `binaryType` opt-out for a single WebSocket:
 
@@ -111,6 +130,7 @@ export default {
   },
 };
 ```
+- Source: https://developers.cloudflare.com/workers/runtime-apis/websockets/ (cloudflare-docs production 9849621, fetched 2026-12-10)
 
 ## Related
 

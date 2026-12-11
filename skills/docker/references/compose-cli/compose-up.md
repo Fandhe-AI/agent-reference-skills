@@ -42,7 +42,7 @@ $ docker compose up --detach
 | `--scale` |  | Scale SERVICE to NUM instances. Overrides the `scale` setting in the Compose file if present. |
 | `-t`, `--timeout` |  | Use this timeout in seconds for container shutdown when attached or when containers are already running |
 | `--timestamps` |  | Show timestamps |
-| `--wait` |  | Wait for services to be running\|healthy. Implies detached mode. |
+| `--wait` |  | Wait for services to be running\|healthy, streaming their logs unless --detach is set |
 | `--wait-timeout` |  | Maximum duration in seconds to wait for the project to be running\|healthy |
 | `-w`, `--watch` |  | Watch source code and rebuild/refresh containers when files are updated. |
 | `-y`, `--yes` |  | Assume "yes" as answer to all prompts and run non-interactively |
@@ -51,7 +51,7 @@ $ docker compose up --detach
 
 - Unless they are already running, linked services are also started.
 - Output of each container is aggregated (like `docker compose logs --follow`). Use `--attach` to select a subset or `--no-attach` to exclude verbose services.
-- When the command exits, all containers are stopped; `--detach` starts them in the background and leaves them running.
+- When the command exits, all containers are stopped; `--detach` starts them in the background and leaves them running. With `--wait`, the command exits once the services are running or healthy, and leaves them running.
 - If a service's configuration or image changed after container creation, `up` stops and recreates the containers (preserving mounted volumes). Use `--no-recreate` to prevent this, `--force-recreate` to recreate all.
 - Exit code is `1` on error. If interrupted by `SIGINT` (ctrl + C) or `SIGTERM`, containers are stopped and the exit code is `0`.
 - Pre-start hook failures: when a `pre_start` lifecycle hook exits non-zero, Compose stops service startup and retains the hook's container for inspection. The next `up` cleans retained hook containers for the same service; `down` also removes them.
@@ -62,6 +62,7 @@ $ docker compose up --detach
   ```
 
 - Docker Compose (container orchestration) is unrelated to Jetpack Compose; see android-compose-ui, android-compose-components, and android-compose-graphics-animation for Jetpack Compose.
+- Source: https://docs.docker.com/reference/cli/docker/compose/up/ (docker/docs @ ae91be2, retrieved 2026-12-10 JST; Compose v5.8.1). The `--wait` description changed from "Implies detached mode." to streaming logs unless `--detach` is set. `compose start --wait` is unchanged in this retrieval.
 
 ## Related
 

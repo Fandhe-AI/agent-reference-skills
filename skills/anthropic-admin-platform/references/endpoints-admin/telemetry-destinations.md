@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/api/beta/organization/telemetry_destinations / last verified: 2026-10-17 -->
+<!-- source: https://platform.claude.com/docs/en/api/beta/organization/telemetry_destinations / last verified: 2026-12-10 -->
 
 # Telemetry Destinations Admin API (Beta)
 
@@ -84,6 +84,7 @@ Other objects: Test returns `{ type: "telemetry_destination_test", result: { typ
 
 ## Notes
 
+- From 2026-12-09, API keys from the Claude Console, including Admin API keys, can only view and test destinations (List, Retrieve, List Workspaces, Test). Create, Update, Delete, and Add / Remove Workspace require the Console, an admin sign-in to the `ant` CLI (`ant auth login --profile admin --admin`, then send the access token as a bearer token), or a service account `org:admin` token; leave `ANTHROPIC_API_KEY` unset when using a sign-in or token. The Create example above uses an API key, as in the API reference; with a Console key it now returns an error. Source: https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#admin-api-and-cli (retrieved 2026-12-10)
 - The API reference example uses a placeholder `endpoint_url`; replaced with an illustrative https URL that satisfies the documented constraints.
 - Create: the destination starts `enabled`; an organization can have at most 10 destinations, including disabled ones. A workspace's spans go to every enabled destination that covers it.
 - `content` mode: an organization with a data-handling restriction such as HIPAA cannot choose it; the API exports only metadata for such an organization, even to a destination already set to `content`.

@@ -43,6 +43,10 @@ C API equivalents (`WinMLEpCatalog.h`): `WinMLEpCatalogCreate`, `WinMLEpCatalogE
 - Once installed, an EP must still be registered with ONNX Runtime — see [Register execution providers](./register-execution-providers.md).
 - Python must not call `EnsureAndRegisterCertifiedAsync()`; instead call `find_all_providers()` then `ensure_ready_async()` per provider and register with `ort.register_execution_provider_library()`.
 
+- Starting with Windows ML 2.5.96, `EnsureAndRegisterCertifiedAsync()` also downloads, installs, and registers the [WebGPU EP](./webgpu-ep.md) on compatible devices. On first run it can take multiple seconds or even minutes depending on network speed and the EPs to download.
+- Installed EPs are updated automatically in the background; to update on demand or require a minimum version see [Update execution providers](./update-eps.md) (Windows ML 2.9.42-experimental or later).
+- Source: https://learn.microsoft.com/en-us/windows/ai/new-windows-ml/initialize-execution-providers (retrieved 2026-12-10; page updated 2026-12-09)
+
 ## Related
 
 - [ExecutionProviderCatalog](./execution-provider-catalog.md)

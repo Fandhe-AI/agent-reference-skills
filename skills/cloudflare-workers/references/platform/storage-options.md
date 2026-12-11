@@ -10,7 +10,7 @@ Guide to the storage and database products available with Workers and their reco
 
 Storage products are reached from a Worker through bindings.
 
-Snippet taken from https://developers.cloudflare.com/workers/best-practices/workers-best-practices/#use-bindings-for-cloudflare-services-not-rest-apis.
+Snippet taken from https://developers.cloudflare.com/workers/best-practices/#use-bindings-for-cloudflare-services-not-rest-apis.
 
 ```js
 export default {
@@ -48,7 +48,7 @@ export default {
 
 For KV, D1, R2, and Hyperdrive, see the cloudflare-storage skill. Official docs for the others:
 
-- Durable Objects (cloudflare-stateful skill): https://developers.cloudflare.com/durable-objects/
+- Durable Objects (cloudflare-stateful skill): https://developers.cloudflare.com/durable-objects/ . Durable Objects combine stateful serverless compute with storage: each object has a unique ID, the runtime routes new requests for that ID to a single current instance (which can move between locations), and only the current instance can access the object's storage. Each object has private, strongly consistent, transactional storage; SQLite-backed Durable Objects are recommended for new classes and provide both SQL and key-value APIs. Durable storage persists across restarts, in-memory state does not. Each object is single-threaded, but requests can interleave while a handler awaits non-storage I/O such as an outbound `fetch()`. Ideal for real-time collaboration (chat rooms, multiplayer games, collaborative documents), per-user / per-tenant / per-resource databases with application logic, strongly consistent coordination (bookings, per-user rate limits), and stateful AI agents built with the Agents SDK. Start with https://developers.cloudflare.com/durable-objects/concepts/what-are-durable-objects/ and https://developers.cloudflare.com/durable-objects/best-practices/rules-of-durable-objects/.
 - Queues (cloudflare-stateful skill): https://developers.cloudflare.com/queues/
 - K2: https://developers.cloudflare.com/k2/
 - Vectorize (cloudflare-ai skill): https://developers.cloudflare.com/vectorize/
@@ -65,6 +65,7 @@ For KV, D1, R2, and Hyperdrive, see the cloudflare-storage skill. Official docs 
 - Pages Functions can use the same storage options (Pages Functions bindings are covered by the cloudflare-pages skill; https://developers.cloudflare.com/pages/functions/bindings/).
 - Docs inconsistency: in the source, "Basin Pipelines" is an H2 heading while sibling product overviews are H3.
 - The source page contains no code; the snippet above is borrowed from Workers Best Practices.
+- Source: https://developers.cloudflare.com/workers/platform/storage-options/ (cloudflare-docs production 9849621, fetched 2026-12-10)
 
 ## Related
 

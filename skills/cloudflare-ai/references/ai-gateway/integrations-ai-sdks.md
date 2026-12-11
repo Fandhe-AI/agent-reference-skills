@@ -8,7 +8,7 @@ Call AI Gateway from the Vercel AI SDK or Pi AI with `createAI` from the Cloudfl
 
 ## Signature / Usage
 
-Vercel AI SDK (needs `ai@^7` and `@ai-sdk/provider@^4`):
+Vercel AI SDK (Agents SDK v0.35.1 and later needs `ai@^7` and `@ai-sdk/provider@^4.0.22`; v0.35.0 accepts `^4`):
 
 ```bash
 npm i agents ai @ai-sdk/provider
@@ -65,7 +65,7 @@ await generateText({
 });
 ```
 
-Pi AI (needs `@earendil-works/pi-ai@~1.5.0`; install with `npm i agents @earendil-works/pi-ai`):
+Pi AI (needs `@earendil-works/pi-ai@~1.8.0`; install with `npm i agents @earendil-works/pi-ai`):
 
 ```ts
 import { createAI } from "agents/models/pi-ai";

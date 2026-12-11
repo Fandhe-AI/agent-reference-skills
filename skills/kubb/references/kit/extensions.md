@@ -38,7 +38,7 @@ export const pluginExample = defineExtension({
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `name` | `string` | Unique name. Required. The plugin's or parser's own `name` is deprecated in favor of it. |
+| `name` | `string` | Required. Unique name, such as `'plugin-ts'`. |
 | `version` | `string` | Package version. Plugins that depend on this one check their `version` range against it. |
 | `displayName` | `string` | Human-readable name, such as `'TypeScript'`. |
 | `description` | `string` | One-sentence summary of what the extension generates or does. |
@@ -76,8 +76,9 @@ A function form `dependencies: (options, { config }) => ({ ... })` receives the 
 
 ## Notes
 
-- Source: https://kubb.dev/docs/5.x/reference/kit/extensions (docs/5.x/reference/kit/extensions.md at kubb@5.20.0, retrieved 2026-11-14)
-- `definePlugin`, `defineParser`, and `createAdapter` are deprecated. Each takes the same definition object as `defineExtension`, without `kind`; pass it to `defineExtension` and add `kind: 'plugin'`, `'parser'`, or `'adapter'`.
+- Source: https://kubb.dev/docs/5.x/reference/kit/extensions (docs/5.x/reference/kit/extensions.md of kubb@5.40.0, retrieved 2026-12-10)
+- Migration (5.20 → 5.40): the 5.40 page adds a table of the three kinds (config field `plugins` / `adapter` / `parsers`, definition fields, when each runs: adapter first, plugins once per build after the adapter, parsers last as Kubb writes each file) and a `meta.name` description without the earlier "plugin's own `name` is deprecated" wording. `kubb add` checks the compatibility ranges before it installs, and a canary build (`0.0.0-canary-*`) skips the `kubb` range. `dependencies` that form a cycle fail with `KUBB_INVALID_PLUGIN_OPTIONS`. A plugin object with neither `meta` nor `name` also fails with `KUBB_INVALID_PLUGIN_OPTIONS`; with only `name`, Kubb uses `{ name }` as its `meta`.
+- `definePlugin`, `defineParser`, and `createAdapter` are deprecated (removed in Kubb v6, `reference/deprecations.md`). Each takes the same definition object as `defineExtension`, without `kind`; pass it to `defineExtension` and add `kind: 'plugin'`, `'parser'`, or `'adapter'`.
 - Read `version` from `package.json` (`import { version } from '../package.json'`). A named import from JSON needs a bundler, such as tsdown, that inlines it; with plain `tsc` and `"module": "NodeNext"`, write the version in `meta` instead. A package shipping `kubb-extension.json` imports `compatibility` from it.
 - Before any plugin runs, Kubb checks the `meta.compatibility` of the adapter and of each parser and plugin against the running `@kubb/core` and Node.js versions. A mismatch fails with `KUBB_INCOMPATIBLE_EXTENSION`. Prerelease versions are compared like regular ones.
 - A missing required dependency fails with `KUBB_MISSING_DEPENDENCY`; a `meta.version` outside the range fails with `KUBB_INCOMPATIBLE_DEPENDENCY`.

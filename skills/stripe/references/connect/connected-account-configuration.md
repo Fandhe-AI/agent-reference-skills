@@ -7,7 +7,7 @@ Configure funds flows, loss liability, Dashboard access, and KYC responsibility 
 ```bash
 curl -X POST https://api.stripe.com/v2/core/accounts \
   -H "Authorization: Bearer <<YOUR_SECRET_KEY>>" \
-  -H "Stripe-Version: 2026-10-28.preview" \
+  -H "Stripe-Version: 2026-11-18.preview" \
   --json '{
     "dashboard": "express",
     "configuration": { "merchant": { "capabilities": { "card_payments": { "requested": true } } } },
@@ -50,6 +50,7 @@ Accounts v1 controller property map:
 - Application fee behavior for direct charges: if the fee collector is `stripe` (v2) or fee payer is `account` (v1), Stripe deducts its processing fee and the application fee, then pays the platform; set the application fee to include only the platform fee. If the fee collector is `application`, set the application fee to include both the platform fee and the Stripe processing fee (e.g. processing 1.00 + platform 1.50: application fee 1.50 when Stripe collects, 2.50 when the platform collects).
 - Changing the pricing model or fee collector configuration can cause connected accounts to be charged too much or too little; review application fees and pricing model before changing responsibilities.
 - Source: https://docs.stripe.com/connect/accounts-v2/connected-account-configuration (retrieved 2026-10).
+- Express accounts with Stripe-owned losses (`2026-11-18.endive`, non-breaking): `fees_collector=stripe` or `application` can now be combined with `losses_collector=stripe` when `dashboard` is `express`; `fees_collector=stripe` requires `losses_collector=stripe`. The restriction listed above (`losses_collector=application` requires `fees_collector=application`) is unchanged. (Source: https://docs.stripe.com/changelog/endive/2026-11-18/express-accounts-v2-stripe-owned-pricing-negative-balance-liability, retrieved 2026-12-10)
 
 ## Related
 

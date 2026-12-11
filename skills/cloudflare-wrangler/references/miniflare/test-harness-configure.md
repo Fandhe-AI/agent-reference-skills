@@ -1,5 +1,5 @@
 ---
-source: https://developers.cloudflare.com/workers/testing/test-harness/configure/
+source: https://developers.cloudflare.com/workers/testing/test-server/configure/
 ---
 
 # Configure the test harness
@@ -128,6 +128,8 @@ const apiWorker = server.getWorker<
 - `server.debug()` prints the server timeline and captured Workers runtime logs.
 - `server.getWorker()` takes type parameters for the Worker env and module exports; re-run `wrangler types` when the Worker configuration changes.
 - Test runner APIs (describe/it/expect): see the vitest skill.
+- The official configure page's "Specify types for Worker handles" section (Wrangler variant) is unchanged; the `cf` variant (`getWorker<typeof import("../workers/api/cloudflare.config.ts")>()`) is in `test-server-cf.md`.
+- Source: https://developers.cloudflare.com/workers/testing/test-server/configure/ (cloudflare-docs production `e254aca`, fetched 2026-12-10)
 
 ## Related
 

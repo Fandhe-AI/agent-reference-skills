@@ -1,5 +1,5 @@
 ---
-source: https://opencode.ai/docs/api/#tag-provider
+source: https://opencode.ai/docs/build/api/#tag-provider
 ---
 
 # Provider
@@ -13,7 +13,7 @@ List active AI providers and retrieve a single provider.
 | GET | `/api/provider` | `provider.list` | List providers |
 | GET | `/api/provider/{providerID}` | `provider.get` | Get provider |
 
-Excerpt from openapi.json (v2.3.0)
+Excerpt from openapi.json (v2.5.1)
 
 ```json
 {
@@ -38,14 +38,16 @@ Excerpt from openapi.json (v2.3.0)
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "Absolute path of the directory."
           }
         },
         "additionalProperties": false
       },
       "required": false,
       "style": "deepObject",
-      "explode": true
+      "explode": true,
+      "description": "Location to run the request in, sent as location[directory]. Omit to use the server's default location."
     }
   ],
   "security": [],

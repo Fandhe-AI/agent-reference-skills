@@ -10,3 +10,4 @@ Claude Managed Agents（Anthropic ホストのエージェント実行基盤）�
 | Prototype in Console | Create and test agents visually in Console without writing API calls, then promote to code. | [onboarding.md](./onboarding.md) |
 | Claude Managed Agents overview | Pre-built, configurable agent harness running in Anthropic-managed infrastructure for long-running async tasks. | [overview.md](./overview.md) |
 | Get started with Claude Managed Agents | Create your first autonomous agent: define an agent, set up environment, start session, stream responses. | [quickstart.md](./quickstart.md) |
+| Claude Managed Agents for Amazon Bedrock | Claude Managed Agents is available in beta on Amazon Bedrock, where AWS operates and bills it. | [amazon-bedrock.md](./amazon-bedrock.md) |

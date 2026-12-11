@@ -114,7 +114,22 @@ package com.example
 const val MAX_LOGIN_ATTEMPTS = 3
 ```
 
-Requirements: top-level, or a member of an object declaration or companion object; initialized with a `String` or primitive type value; no custom getter. They still have a backing field (usable via reflection) and can be used in annotations.
+Requirements: top-level, or a member of an object declaration or companion object; type is `String`, a primitive type, or an unsigned integer type; the initializer is an expression the compiler can evaluate at compile time; no custom getter. They still have a backing field (usable via reflection) and can be used in annotations.
+
+The compiler evaluates the initializer at compile time and inlines the value at each reference, without calling a getter. Supported initializers include arithmetic, comparisons, bitwise operations, string concatenation, some standard library functions (`.trim()`, `.trimIndent()`, `.lowercase()`, `.uppercase()`), the `name` property of enum constants and callable references. User-defined functions and control-flow expressions such as `if` are not allowed.
+
+```kotlin
+const val SECONDS_PER_DAY = 60u * 60u * 24u
+
+const val APP_NAME = "  Kotlin App  ".trim()
+
+fun main() {
+    println(SECONDS_PER_DAY)
+    // 86400
+    println(APP_NAME)
+    // Kotlin App
+}
+```
 
 ### Late-initialized properties
 
@@ -139,6 +154,8 @@ class WeatherStation {
 - Use a leading underscore for backing property names per Kotlin coding conventions.
 - Explicit backing fields: the compiler smart casts `items` to `MutableList<String>` inside the class; outside it uses the public type `List<String>`.
 - Overriding properties: see Inheritance. Delegating accessor logic: see Delegated properties.
+
+- Source: https://kotlinlang.org/docs/properties.html (compile-time constants section re-checked against `JetBrains/kotlin-web-site` commit `d37bdfc24c84752337ad01c57d18f3df7ee0e2e0`, retrieved 2026-12-10; improved compile-time constants are Stable since Kotlin 2.5.0, other sections unchanged in substance).
 
 ## Related
 

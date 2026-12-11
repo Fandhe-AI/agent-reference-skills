@@ -79,6 +79,38 @@ pvesh set cluster/options --console html5
 | GET | `/cluster/ha/groups` | List HA groups |
 | GET | `/cluster/ha/status/current` | Current HA manager status |
 
+### SAN & Multipath (9.3)
+
+| Method | Path | Description |
+|--------|------|-------------|
+| GET | `/cluster/san/status` | SAN status of all nodes (initiator names, multipath health per LUN and node); needs `Sys.Audit` on `/` or `Datastore.Allocate` on `/storage` |
+| GET / POST | `/cluster/multipath/wwid` | List / add explicit multipath entries (`Sys.Audit` / `Sys.Modify` on `/`) |
+| GET / PUT / DELETE | `/cluster/multipath/wwid/{wwid}` | Read / update / remove the entry of a WWID |
+| GET / PUT | `/cluster/multipath/overrides` | Read / set the verbatim `multipath.conf` override sections |
+| GET | `/nodes/{node}/san/luns` | SAN LUNs of a node with paths and usage |
+| GET | `/nodes/{node}/san/iscsi/target` | iSCSI targets with sessions and devices |
+| GET | `/nodes/{node}/san/nvmeof/controller` | Connected NVMe-oF controllers |
+| DELETE | `/nodes/{node}/san/nvmeof/controller/{controller}` | Disconnect one controller (refused if a namespace in use would lose its last usable path) |
+| GET | `/nodes/{node}/scan/nvmeof` | NVMe/TCP subsystems offered by a discovery controller |
+
+```bash
+pvesh get /cluster/san/status
+pvesh create /cluster/multipath/wwid --wwid <wwid> --paths-expected 2
+```
+
+### Other 9.3 node endpoints
+
+| Method | Path | Description |
+|--------|------|-------------|
+| PUT | `/nodes/{node}/maintenance` | Enable or disable maintenance mode (currently requests HA node maintenance mode; `Sys.Modify` on `/`) |
+| GET | `/nodes/{node}/access-log` | Page of the pveproxy / spiceproxy API access log, newest first (`Sys.Syslog`); `/access-log/stats` counts requests in a time range |
+| GET | `/nodes/{node}/apt/history` | Past APT transactions and their package changes (`Sys.Audit`) |
+| GET | `/nodes/{node}/apt/termlog` | Terminal output of a past APT transaction (`Sys.Syslog`) |
+| GET | `/nodes/{node}/apt/update-changelogs` | Changelog entries for pending updates (`Sys.Modify`) |
+| GET | `/nodes/{node}/apt/installed-changelog` | Debian changelog shipped by an installed package |
+| GET | `/nodes/{node}/apt/transaction-changelogs` | Changelogs for the package changes of a past APT transaction |
+| GET | `/plugins/storage/plugin/{type}` | Metadata of a storage plugin |
+
 ### Replication
 
 | Method | Path | Description |
@@ -101,7 +133,10 @@ pvesh set cluster/options --console html5
 
 - `GET /cluster/resources` accepts a `type` filter: `vm`, `storage`, `node`, or `pool`.
 - Quorum is required for most write operations on the cluster; nodes losing quorum become read-only.
+- `GET /cluster/status` returns the cluster ID in the `cluster-id` field of the `cluster` entry (on a node without a cluster, on the node entry); `GET /cluster/resources` includes `uid` and `rtime` of guests that have a guest identity (see [guest-identity.md](../core/guest-identity.md)).
 - The `/version` endpoint requires no authentication and is useful for connectivity checks.
+
+- Source: https://pve.proxmox.com/pve-docs/api-viewer/index.html (pve-docs 9.3.1, git.proxmox.com pve-docs commit fd588bc, retrieved 2026-12-10)
 
 ## Related
 

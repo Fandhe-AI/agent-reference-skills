@@ -1,4 +1,4 @@
-<!-- source: https://code.claude.com/docs/en/desktop-scheduled-tasks.md / last verified: 2026-11-14 -->
+<!-- source: https://code.claude.com/docs/en/desktop-scheduled-tasks.md / last verified: 2026-12-10 -->
 
 # Schedule recurring tasks in Claude Code Desktop
 
@@ -62,7 +62,7 @@ Asking Claude in any Desktop session to set the schedule isn't held to the once-
 - Task detail page: **Run now**, **Status** (Active / Paused), **Edit**, history (including skipped runs, with reasons such as computer asleep, previous run still in progress, or other tasks already running; **Show more** loads older entries), **Always allowed**, and **Delete** (sessions the task created are archived; the task folder stays on disk at `~/.claude/scheduled-tasks/<task-name>/`, or `scheduled-tasks/<task-name>/` under `CLAUDE_CONFIG_DIR`, until you delete it)
 - A task's prompt is stored at `~/.claude/scheduled-tasks/<task-name>/SKILL.md` (YAML frontmatter for `name`/`description`, prompt as body; changes apply on the next run); schedule, folder, and enabled state are not in this file. Ask Claude in any Desktop session to list, create, edit, or pause tasks (deleting needs the **Delete** button). For a task to change its own schedule or prompt with the `update_scheduled_task` MCP tool, click **Run now** and approve the call each time
 - Cloud scheduled tasks (formerly routines) run even when the computer is off and can start on API calls or GitHub events; CLI-side `/loop` and remote routines are covered by the anthropic-claude-code-extend skill, not this page
-- Source: https://code.claude.com/docs/en/desktop-scheduled-tasks.md (fetched 2026-11-14)
+- Source: https://code.claude.com/docs/en/desktop-scheduled-tasks.md (fetched 2026-12-10)
 
 ## Related
 

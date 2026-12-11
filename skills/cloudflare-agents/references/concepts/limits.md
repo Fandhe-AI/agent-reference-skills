@@ -60,7 +60,8 @@ export class ImportAgent extends DurableObject<Env> {
 |------|------|---------|-------------|
 | Max concurrent (running) Agents per account | limit | — | Tens of millions+ (each Agent is a unique Durable Object). |
 | Max definitions per account | limit | — | ~250,000+ (up to 500 scripts per account; each script can define multiple Agents; a deployed script can be up to 10 MB on the Workers Paid plan). |
-| Max state stored per unique Agent | limit | — | 1 GB. |
+| Max state stored per unique Agent | limit | — | 10 GB on Workers Paid (refer to Durable Objects limits). |
+| Max size of one SQLite row or stored value | limit | — | 8 MB. |
 | Max compute time per Agent | limit | — | 30 seconds, refreshed per HTTP request, scheduled task, or incoming WebSocket message. |
 | Wall-clock duration per step | limit | — | Unlimited (for example, waiting on a database call or an LLM response). |
 
@@ -69,6 +70,8 @@ export class ImportAgent extends DurableObject<Env> {
 - Compute (CPU) time is limited to 30 seconds per Agent but is refreshed when the Agent receives a new HTTP request, runs a scheduled task, or receives a WebSocket message.
 - To request a higher limit use the Cloudflare Limit Increase Request Form; Cloudflare contacts you if the limit can be increased.
 - Workers and Durable Object limits themselves: cloudflare-workers and cloudflare-stateful.
+- Changed since the 2026-11-14 pin: the per-Agent state limit was 1 GB and is now 10 GB on Workers Paid; the 8 MB single-row limit is new.
+- Source: https://developers.cloudflare.com/agents/platform/limits/ (cloudflare-docs commit 9849621, retrieved 2026-12-09)
 
 ## Related
 

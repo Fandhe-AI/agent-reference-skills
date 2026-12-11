@@ -31,15 +31,15 @@ origin repo edit --visibility private
 ### Codebase settings
 
 - **Permissions**: any team member can claim the codebase name and enable Origin; members who can't create repositories can select **Ask Admin for Access**. Admins can create repositories, grant access, and disable Origin at any time from the dashboard.
-- **Notifications**: choose which pull request events send a Slack DM from `@Cursor`: **Review requested**, **Pull request merged**, **Review submitted**, **Comment**, and **Mention**. **Apps and bots** includes bot activity; **Ignore drafts** skips drafts. Link Slack on the **Slack** row.
+- **Notifications**: choose which pull request events send a Slack DM from `@Build`: **Review requested**, **Pull request merged**, **Review submitted**, **Comment**, and **Mention**. **Apps and bots** includes bot activity; **Ignore drafts** skips drafts. Link Slack on the **Slack** row.
 - **Scheduled personal reminders**: Slack DM digest of open review requests; **Add reminder**, then choose **Days** (**Weekdays**, **Every day**, or **Custom**), **Times**, **Time zone**, **Repositories**. **All open pull requests**, **Ignore drafts**, **Ignore approved pull requests**, and **Labels** narrow the digest.
-- **Channel subscriptions**: post PR activity to a Slack channel; invite `@Cursor` first. Events: **Pull requests**, **Reviews**, **Comments**; add **Labels** to filter.
+- **Channel subscriptions**: post PR activity to a Slack channel; invite `@Build` first. Events: **Pull requests**, **Reviews**, **Comments**; add **Labels** to filter.
 
 ## Notes
 
 - The Access, Collaborators, and Rules and Protections UIs are being redesigned; labels and layout may change during early beta.
 - Grok Build doesn't post a private or internal repo's activity to a channel shared with another organization through Slack Connect; saving such a subscription fails with "This channel is shared with another organization, so it can't get updates from a private repository." (or "an internal repository").
-- Source: https://docs.grok.com/build/agents-window/origin/settings (retrieved 2026-12-07)
+- Source: https://docs.grok.com/build/agents-window/origin/settings (retrieved 2026-12-07; product naming re-checked against the source 2026-12-10)
 
 ## Related
 

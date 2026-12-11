@@ -8,7 +8,7 @@ Copy-pasteable `curl` calls for the main OpenAI API endpoints. All examples assu
 curl "https://api.openai.com/v1/responses" \
     -H "Content-Type: application/json" \
     -H "Authorization: Bearer $OPENAI_API_KEY" \
-    -d '{"model": "gpt-6-astra","input": "Write a one-sentence bedtime story about a unicorn."}'
+    -d '{"model": "gpt-6.2-astra","input": "Write a one-sentence bedtime story about a unicorn."}'
 ```
 
 ## Chat Completions の作成（レガシー互換 API）
@@ -18,7 +18,7 @@ curl https://api.openai.com/v1/chat/completions \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer $OPENAI_API_KEY" \
   -d '{
-    "model": "gpt-6-astra",
+    "model": "gpt-6.2-astra",
     "messages": [
       {
         "role": "developer",

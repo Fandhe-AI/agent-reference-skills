@@ -6,6 +6,7 @@
 | AnimatedVisualPlayer | A general-purpose element that hosts and controls playback of an animated `Visual` tree (e.g. a Lottie animation), controlled imperatively via methods like `PlayAsync`, `Pause`, and `Stop`. | [animated-visual-player.md](./animated-visual-player.md) |
 | CalendarDatePicker | A drop-down control optimized for picking a single date from a contextual calendar view (e.g. day-of-week or calendar fullness matters). | [calendar-date-picker.md](./calendar-date-picker.md) |
 | CalendarView | A control that presents an always-visible calendar for a user to view and interact with, navigable by month, year, or decade. | [calendar-view.md](./calendar-view.md) |
+| Chart | Experimental-only (Windows App SDK experimental channel) control that presents Cartesian data as line, area, and bar series; requires `XamlChartsResources` merged after `XamlControlsResources`. | [chart.md](./chart.md) |
 | ColorPicker | A control for browsing and selecting colors via a spectrum, sliders, or RGB/HSV/hex text input. | [color-picker.md](./color-picker.md) |
 | DatePicker | A standardized control for picking a localized date value via a drop-down picker surface (day/month/year columns). | [date-picker.md](./date-picker.md) |
 | Expander | A container with a header that is always visible and a content area that can be expanded/collapsed to show or hide secondary content. | [expander.md](./expander.md) |

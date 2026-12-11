@@ -54,8 +54,8 @@ base_url = "https://my-zola-project.pages.dev"
 | Hugo build directory | — | — | `public` (configurable with `publishDir`) |
 | Zola build command | — | — | `zola build` |
 | Zola build directory | — | — | `public` |
-| `HUGO_VERSION` | — | — | Environment variable to pin a specific or newer Hugo version, for example `0.128.0`; set under Pages project > **Settings** > **Environment variables** |
-| `ZOLA_VERSION` | — | — | Optional environment variable to pin a Zola version, for example `0.19.2`; Zola is preinstalled in the build environment |
+| `HUGO_VERSION` | — | — | Environment variable to pin a specific or newer Hugo version, for example `0.147.7`; set under Pages project > **Settings** > **Variables and Secrets** (see [build-image.md](../configuration/build-image.md) for default versions) |
+| `ZOLA_VERSION` | — | — | Optional environment variable to pin a Zola version, for example `0.22.1`; set under **Environment variables** (or **Settings** > **Variables and Secrets**); Zola is preinstalled in the build environment |
 | `CF_PAGES_URL` | — | — | Provided by Pages; the deployment URL, used for base URL flags |
 | `CF_PAGES_BRANCH` | — | — | Provided by Pages; the branch being built |
 
@@ -63,10 +63,13 @@ base_url = "https://my-zola-project.pages.dev"
 
 - For new projects Cloudflare recommends Workers; see cloudflare-workers framework-guides.
 - Hugo: `draft: true` posts are skipped by the build. Add `HUGO_VERSION` to the **Preview** environment too if you use preview deployments.
+- `zola init` asks four questions (site URL, Sass compilation, syntax highlighting, search index); the guide answers `Y`, `y`, `y` after leaving the URL blank.
+- Hugo and Zola guides each carry a note that you can also deploy to Cloudflare Workers Static Assets (https://developers.cloudflare.com/workers/static-assets/) with Git-connected Workers Builds (https://developers.cloudflare.com/workers/ci-cd/builds/).
 - Hugo theme setup in the guide uses `git submodule add https://github.com/gohugo-ananke/ananke.git themes/ananke` and `echo "theme = 'ananke'" >> hugo.toml`.
 - Zola: preview deployments use branch URLs, so a hard-coded `base_url` can break asset loading; the conditional build command above handles that.
 - Hugo and Zola themselves are out of scope for this skill.
 - Corrected from the official docs: the shell variables are quoted to avoid word splitting (including `$CF_PAGES_URL`), and the fence language is changed from `yaml` to `toml` since `base_url = ...` is TOML.
+- Source: https://developers.cloudflare.com/pages/framework-guides/deploy-a-hugo-site/, https://developers.cloudflare.com/pages/framework-guides/deploy-a-zola-site/ (fetched 2026-12-10, cloudflare-docs 9849621)
 
 ## Related
 

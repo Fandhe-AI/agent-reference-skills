@@ -14,7 +14,7 @@ pveceph help [<COMMAND>]
 | Subcommand | Description |
 |------------|-------------|
 | `init` | Initial Ceph cluster configuration |
-| `install` | Deploy Ceph packages on the node |
+| `install` | Deploy Ceph packages on the node (`--version <squid\|tentacle\|umbrella>`, default `tentacle`; defaults to the newest version running on other cluster nodes, if any) |
 | `status` | Display Ceph cluster health and status |
 | `start [<service>]` | Start Ceph services |
 | `stop [<service>]` | Stop Ceph services |
@@ -70,6 +70,8 @@ Key options for `pveceph pool create`:
 - Destroying the last monitor is prevented to protect cluster integrity.
 - OSD encryption (`--encrypted`) is configured at creation time and cannot be changed later.
 - `pveceph pool destroy` can optionally remove associated Proxmox storage entries.
+- Cephx key migration (`aes256k`): `pveceph auth status` shows current and pending key ciphers; Ceph users not managed by Proxmox VE are listed separately and need manual migration (new user with `ceph auth get-or-create ... --key-type=aes256k`, or in place with `ceph auth rotate --key-type=aes256k <USER>`). See [ceph.md](../core/ceph.md).
+- Source: https://pve.proxmox.com/pve-docs/pveceph.1.html (pve-docs 9.3.1, git.proxmox.com pve-docs commit fd588bc, retrieved 2026-12-10)
 
 ## Related
 

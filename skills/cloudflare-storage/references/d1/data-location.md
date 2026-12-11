@@ -59,5 +59,5 @@ Available location hints:
 ## Related
 
 - [Global read replication](./read-replication.md)
-- [Wrangler commands](./wrangler-commands.md)
+- [CLI commands](./cli-commands.md)
 - [Getting started](./get-started.md)

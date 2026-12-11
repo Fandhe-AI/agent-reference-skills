@@ -172,7 +172,7 @@ curl https://auth.example.com/api/auth/oauth2/userinfo \
 
 ## Notes
 
-- Source: https://www.better-auth.com/docs/plugins/oauth-provider (better-auth v1.7.23 docs)
+- Source: https://www.better-auth.com/docs/plugins/oauth-provider (better-auth v1.7.30 docs)
 - The 1.7.10 single page `plugins/oauth-provider` was split in 1.7.23 into this page and six sub-pages; the old option table, rate limits, schema, and endpoint lists are now in [oauth-provider-reference.md](./oauth-provider-reference.md).
 - `mcp()` replaces `oauthProvider()`, so do not register both. Use [mcp.md](./mcp.md) to protect an MCP server with this provider.
 - Hosts that terminate TLS in front of Better Auth: canonicalize the incoming request scheme and host to `baseURL` at the route boundary before the provider reads it (DPoP `htu`, consent / login redirects).

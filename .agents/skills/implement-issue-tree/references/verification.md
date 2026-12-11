@@ -156,6 +156,7 @@ grep -nE "rm -rf|git clean|git worktree remove" scripts/implement-issue-tree.js
 テストが固定するもの:
 
 - `g0-gates.test.mjs`・`merge-gate.test.mjs`: G0 の判定語（`server-enforcement-missing` / `classic-unsupported` / `client-only` / `issuer-unbound`）、宣言 context + App ID の組の完全一致、required checks の発行元束縛、classic 経路の無条件辞退、`externalChecksContextsConfirmed` を含む `recoveryOnly` 判定。
+- `merge-guard-git-pull.test.mjs`: subagent の `git pull` の deny（引数・引用符内に書いただけの意図した過検知を含む）と main スレッドの許可（`/bin/bash` と PATH の bash）。
 - `merge-guard-repo-settings.test.mjs`・`merge-guard-approve.test.mjs`・`merge-guard-grep-failclosed.test.mjs`: hook の deny 専用ケース（マージ系の全スペリング・`gh pr merge --auto --squash` を含むあらゆる `gh pr merge`・リポジトリ設定の書き込み・レビュー承認）と、許可すべき読み取り系。
 - `script-static-guard.test.mjs`: スクリプトにマージ・承認・設定変更・force push・`--no-verify` の綴りが無いこと。
 

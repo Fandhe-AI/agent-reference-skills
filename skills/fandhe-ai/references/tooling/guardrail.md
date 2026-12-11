@@ -1,5 +1,5 @@
 ---
-source: https://raw.githubusercontent.com/Fandhe-AI/fandhe-ai/v0.14.0/crates/guardrail/src/cli.rs, https://raw.githubusercontent.com/Fandhe-AI/fandhe-ai/v0.14.0/docs/guardrail-self-repair-cli.md
+source: https://raw.githubusercontent.com/Fandhe-AI/fandhe-ai/v0.17.2/crates/guardrail/src/cli.rs, https://raw.githubusercontent.com/Fandhe-AI/fandhe-ai/v0.17.2/docs/guardrail-self-repair-cli.md
 ---
 
 # guardrail CLI
@@ -70,7 +70,7 @@ guardrail eval --dataset crates/guardrail/tests/fixtures/labeled-changes --prese
 - 現行実装では `bench_measurements_pct` / `bench_median_pct` は空配列 / `0.0` を返す（bench workload 統合は別 issue で対応中）
 
 - Corrected from the previous version of this page: `--preset` is not unvalidated. `crates/guardrail/src/config.rs` `PresetName::parse` accepts only `strict` / `default` / `loose` and returns a usage error (exit 2) otherwise (v0.14.0; the crate is unchanged from v0.11.0)
-- Source: https://raw.githubusercontent.com/Fandhe-AI/fandhe-ai/v0.14.0/crates/guardrail/src/config.rs（v0.14.0, 取得日 2026-11-14）
+- Source: https://raw.githubusercontent.com/Fandhe-AI/fandhe-ai/v0.17.2/crates/guardrail/src/config.rs（v0.17.2, 取得日 2026-12-10）
 
 ## Related
 

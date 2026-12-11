@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/api/compliance/organizations/list, https://platform.claude.com/docs/en/api/compliance/organizations/roles/list, https://platform.claude.com/docs/en/api/compliance/organizations/roles/retrieve, https://platform.claude.com/docs/en/api/compliance/organizations/roles/permissions/list, https://platform.claude.com/docs/en/api/compliance/organizations/settings/retrieve, https://platform.claude.com/docs/en/api/compliance/organizations/users/list, https://platform.claude.com/docs/en/api/compliance/organizations/security_posture, https://platform.claude.com/docs/en/api/compliance/organizations/security_posture/retrieve, https://platform.claude.com/docs/en/api/compliance/organizations/user_preferences, https://platform.claude.com/docs/en/api/compliance/organizations/user_preferences/list / last verified: 2026-11-14 -->
+<!-- source: https://platform.claude.com/docs/en/api/compliance/organizations/list, https://platform.claude.com/docs/en/api/compliance/organizations/roles/list, https://platform.claude.com/docs/en/api/compliance/organizations/roles/retrieve, https://platform.claude.com/docs/en/api/compliance/organizations/roles/permissions/list, https://platform.claude.com/docs/en/api/compliance/organizations/settings/retrieve, https://platform.claude.com/docs/en/api/compliance/organizations/users/list, https://platform.claude.com/docs/en/api/compliance/organizations/security_posture, https://platform.claude.com/docs/en/api/compliance/organizations/security_posture/retrieve, https://platform.claude.com/docs/en/api/compliance/organizations/user_preferences, https://platform.claude.com/docs/en/api/compliance/organizations/user_preferences/list / last verified: 2026-12-10 -->
 
 # Organizations Compliance API
 
@@ -36,13 +36,13 @@ curl https://api.anthropic.com/v1/compliance/organizations \
 | `created_at` / `updated_at` | string (ISO 8601) | Timestamps |
 | **Returns (permissions)** `data[].action` / `resource_id` / `resource_type` | string | Permission grant on a role |
 | **Returns (settings)** `api_keys[]` | array\<object\> | Compliance API keys for the org hierarchy (no secrets): `id`, `created_at`, `created_by_id`, `is_active`, `name`, `scopes[]`, `expires_at` |
-| `settings[]` | array\<union\> | Enforced settings: `Boolean` (43+ named flags, e.g. `sso_enabled`, `claude_code_web_enabled`), `Integer` (`account_session_duration_seconds`), `String` (`claude_code_default_worker_environment_id`/`pool_id`), `StringList` (`allowed_invite_domains`, `ip_allowlist_ip_ranges`, `disabled_admin_request_types`), `ProvisioningMode` (`sso_provisioning_mode`), `DataRetention` (`data_retention_periods`, per-data-type `Fixed`/`Indefinite`) |
+| `settings[]` | array\<union\> | Enforced settings: `Boolean` (79 named flags, e.g. `sso_enabled`, `claude_code_web_enabled`), `Integer` (`account_session_duration_seconds`), `String` (`claude_code_default_worker_environment_id`/`pool_id`), `StringList` (`allowed_invite_domains`, `ip_allowlist_ip_ranges`, `disabled_admin_request_types`), `ProvisioningMode` (`sso_provisioning_mode`), `DataRetention` (`data_retention_periods`, per-data-type `Fixed`/`Indefinite`), `VerifiedDomains` (`verified_domains`: `domain`, `sso_claude_ai_enforced`, `sso_console_enforced`), `IdentityProviders` (`identity_providers`: `id`, `directory_sync_enabled`, `sso_enabled`; oldest first) |
 | **Returns (users)** `data[].id` / `email` / `full_name` | string | User identity |
 | `data[].organization_role` | enum | `admin` \| `billing` \| `claude_code_user` \| `developer` \| `managed` \| `membership_admin` \| `owner` \| `primary_owner` \| `user` |
 | `has_more` / `next_page` | boolean / string | Pagination |
 | `include_unset` | query, boolean (user_preferences) | Default `false`. When true, list every current member with `null` for unset values; by default only members with at least one value set |
 | `limit` (user_preferences) | query, number | Default 20, min 1, max 100 |
-| `user_ids` | query, array of string (user_preferences) | Restrict to these users, max 10 per request; an entry that is not a current member matches nothing; enumerate IDs via `GET /v1/compliance/organizations/{org_uuid}/users` |
+| `user_ids[]` | query, array of string (user_preferences) | Restrict to these users, max 10 per request; an entry that is not a current member matches nothing; enumerate IDs via `GET /v1/compliance/organizations/{org_uuid}/users` |
 | `anthropic-version` | header, string | Required on security_posture (missing or unavailable value returns 400; any query parameter also returns 400). On user_preferences an omitted header is treated as `2023-06-01`; any other unavailable value, including empty, returns 400 |
 | **Returns (security_posture)** `type` / `evaluated_at` / `organization_id` | string | `type` is always `security_posture`; `evaluated_at` (date-time) is when every control was evaluated; `organization_id` is the organization's UUID |
 | `comments_status` | enum | `available` \| `not_enabled` \| `not_permitted` \| `requires_organization_key` \| `unavailable` (read an unknown value as `unavailable`) |
@@ -57,6 +57,7 @@ curl https://api.anthropic.com/v1/compliance/organizations \
 
 - Directory endpoints (organizations/roles/users/groups) return data from every linked organization when the key covers the parent organization.
 - Settings endpoint returns the **enforced** state after all policies apply (may differ from admin console configuration); settings the org cannot change are omitted.
+- Settings details: limits from a member's role are not reflected. The HIPAA and Access Transparency settings are always included; the API zero data retention setting is reported for Claude Console organizations, and the Claude Code zero data retention and customer-managed encryption keys (CMEK) settings for Claude Enterprise organizations (organization-level only; a workspace's own retention setting is not reflected). The organization must belong to the key's hierarchy (otherwise 404). `verified_domains` and `identity_providers` describe the whole parent organization (the same for every organization under it) and are returned only to keys not restricted to a single organization. `sso_provisioning_mode` reports a JIT mode only while SSO is enabled and a SCIM mode only while directory sync is enabled; otherwise `login_only` (also `jit_advanced`, `jit_permissive`, `scim_advanced`, `scim_permissive`).
 - Enumerate `org_uuid` via `GET /v1/compliance/organizations` before calling any per-organization sub-resource (roles, settings, users) or filtering activities/chats/projects by `organization_ids`.
 
 ### security_posture
@@ -80,7 +81,7 @@ curl "https://api.anthropic.com/v1/compliance/organizations/${ORG_UUID}/user_pre
     -H "Authorization: Bearer $ANTHROPIC_COMPLIANCE_API_KEY"
 ```
 
-- Source: https://platform.claude.com/docs/en/api/compliance/organizations/security_posture/retrieve and https://platform.claude.com/docs/en/api/compliance/organizations/user_preferences/list (retrieved 2026-11-14)
+- Source: https://platform.claude.com/docs/en/api/compliance/organizations/security_posture/retrieve, https://platform.claude.com/docs/en/api/compliance/organizations/user_preferences/list and https://platform.claude.com/docs/en/api/compliance/organizations/settings/retrieve (retrieved 2026-12-10)
 
 ## Related
 

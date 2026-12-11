@@ -43,6 +43,7 @@ file.init();
 | `assetLoader` | `AssetLoadCallback` | Custom asset loading callback |
 | `enableRiveAssetCDN` | `boolean` | Allow loading assets hosted on Rive's CDN |
 | `enablePerfMarks` | `boolean` | Emit `performance.mark` / `performance.measure` entries |
+| `deferDecoding` | `boolean` | Decode artboards, animations and view model instances on first use instead of at import (default `false`; first artboard still decodes at load). Fixed at import; set it here when passing a `riveFile` to `Rive` (v2.51.0+) |
 | `enableGPUCanvas` | `boolean` | Experimental. Render mode is fixed at import and has no setter; set it here and re-import the file to change it |
 
 ### Methods
@@ -63,6 +64,8 @@ file.init();
 - Each `Rive` instance receives independent playback state even when sharing the same `RiveFile`.
 - A GPU Canvas `RiveFile` (`enableGPUCanvas: true`) cannot be shared across `Rive` instances.
 - Call `cleanup()` when the `RiveFile` is no longer needed.
+- `deferDecoding` is documented on the Rive Parameters page ("also available on `RiveFile`") and present on `RiveFileParameters` in `@rive-app/webgl2` 2.59.0 `rive.d.ts`, although the docs page's `RiveFileParameters` interface listing omits it. Listing `rive.contents` decodes every artboard.
+- Source: https://rive.app/docs/runtimes/web/rive-parameters.md (fetched 2026-12-10)
 - Useful when the same `.riv` file is used in multiple locations on the same page (e.g., a list of animated cards).
 
 ## Related

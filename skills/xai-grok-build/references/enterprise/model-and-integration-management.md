@@ -88,10 +88,10 @@ URL-based (HTTP/SSE) MCP server config; the allowlist matches the full URL `http
 - Per-server tool controls: set per server in the Tools field; leave empty to allow all tools from that server. Remote (URL) servers are restricted to the configured URL entry pattern. Grok Bot's **Apply to MCP servers** switch (Network on the Grok Bot page) is off by default and separate.
 - Git repository blocklist (Enterprise, "Repository Blocklist"): Grok Build refuses to index or work with blocked repositories; applies to the editor and CLI, not to Cloud Agents, Automations, or Bugbot.
 - Protected Git scopes: lock a Git organization, group, or namespace to your Grok Build organization so only your teams can use its repositories with Cloud Agents, automations, and Bugbot. Manage from the Integrations tab (https://grok.com/dashboard/integrations); claiming a scope requires a team admin who is also a Git provider admin. Works with cloud and self-hosted GitHub and GitLab.
-- Integrations: Slack (mention `@Cursor` for Cloud Agents; requires permissions to read messages, post responses, access channel metadata), GitHub / GHES / GitLab (read access to repositories and write access to create PRs), Linear (read access to issues and write access to update issue status). Setup pages: https://docs.grok.com/build/agents-window/integrations/slack, `/github`, `/linear`.
+- Integrations: Slack (mention `@Build` for Cloud Agents; requires permissions to read messages, post responses, access channel metadata), GitHub / GHES / GitLab (read access to repositories and write access to create PRs), Linear (read access to issues and write access to update issue status). Setup pages: https://docs.grok.com/build/agents-window/integrations/slack, `/github`, `/linear`.
 - MCP servers, hooks and allowlists here are Grok Build features, distinct from Claude Code (anthropic-claude-code-extend), OpenAI Codex (openai-codex), and OpenCode (opencode-usage). MCP protocol specification: mcp-spec.
 - Grok Build administration is a separate product from Claude Code administration (anthropic-claude-code-admin) and from OpenCode Console (opencode-console).
-- Source: https://docs.grok.com/build/agents-window/enterprise/model-and-integration-management (retrieved 2026-12-07)
+- Source: https://docs.grok.com/build/agents-window/enterprise/model-and-integration-management (retrieved 2026-12-07; product naming re-checked against the source 2026-12-10)
 
 ## Related
 

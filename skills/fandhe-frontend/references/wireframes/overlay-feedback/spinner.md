@@ -5,7 +5,7 @@
 ## Signature / Usage
 
 ```rust
-// fandhe-frontend-wireframe-ui 0.52.0 / src/spinner.rs
+// fandhe-frontend-wireframe-ui 0.52.3 / src/spinner.rs
 #[must_use]
 pub fn spinner(size: Size) -> Node
 

@@ -53,13 +53,13 @@ browser_use_full_cdp_access = false
 ## Notes
 
 - Browser is available in ChatGPT on the web and in the ChatGPT desktop app; not available in Codex CLI or the Codex IDE extension (use the desktop app).
-- GPT-6 Astra improves visual judgment (e.g. checking a page against a screenshot); describe how to verify the finished result.
+- For visual judgment the source recommends choosing GPT-6.2 Astra from the model picker (e.g. checking a page against a screenshot); describe how to verify the finished result.
 - Website permissions in Agent permissions can be removed to restore defaults; ChatGPT cannot automate file uploads in the built-in browser.
 - The built-in browser uses a profile separate from your regular browser; use the browser extension for existing Chrome, Edge, Brave, Opera, or Vivaldi tabs and profiles.
 - ChatGPT cannot automate file uploads in the built-in browser and asks confirmation before sensitive actions (submitting information, purchases, permission changes, deletion).
 - Treat page content as untrusted; a site permission does not make its content trustworthy.
 - Admins can restrict origins, uploads, downloads, and developer access via managed browser controls.
-- Source: https://learn.chatgpt.com/docs/browser (retrieved 2026-11-14).
+- Source: https://learn.chatgpt.com/docs/browser (retrieved 2026-12-10).
 
 ## Related
 

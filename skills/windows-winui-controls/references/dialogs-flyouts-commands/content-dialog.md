@@ -62,6 +62,7 @@ private async void DisplayDeleteFileDialog()
 ## Notes
 
 - Package: `Microsoft.UI.Xaml.Controls` (WinUI 3). Distinct from `System.Windows.Controls` (WPF), the JS `@ark-ui/react` / `@chakra-ui/react` APIs, and Jetpack Compose.
+- Windows App SDK 2.7.0 fixed `ContentDialog` entrance animations not playing when `XamlChangeId.OptimizeApplyStyles` is enabled (GitHub issue microsoft-ui-xaml#11257, RuntimeCompatibilityChange `Xaml_OptimizeApplyStylesApplyTemplate`). Source: https://learn.microsoft.com/en-us/windows/apps/windows-app-sdk/release-notes/windows-app-sdk-2-0 (fetched 2026-12-10).
 - **In WinUI 3, `XamlRoot` must be set manually before calling `ShowAsync()`, or the dialog throws a runtime exception.** From a `Page`, set `dialog.XamlRoot = this.XamlRoot`. From a `Window` (which has no `XamlRoot` property), set it to the root content element's `XamlRoot`, e.g. `dialog.XamlRoot = rootPanel.XamlRoot`.
 - Only one `ContentDialog` can be open per thread/window at a time; opening a second throws an exception. To chain dialogs, show the next one inside the `Closing` event handler.
 - Every dialog should include at least one safe, nondestructive `CloseButton` so users can always exit confidently.

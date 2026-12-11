@@ -44,7 +44,7 @@ console.log(result.messages);
 
 `WorkflowAgent` does not implement the `Agent` interface, and its options, callbacks, and results differ from `ToolLoopAgent`; see the WorkflowAgent guide (Differences from ToolLoopAgent).
 
-Methods: `generate()`, `stream()`. Utilities: `createModelCallToUIChunkTransform(options?)`, `toUIMessageChunk()`. Types: `ActiveTools`, `WorkflowAgentTimeoutConfiguration`, `InferWorkflowAgentUIMessage`, `InferWorkflowAgentTools`.
+Methods: `generate()`, `stream()`. Utilities: `createModelCallToUIChunkTransform(options?)`, `toUIMessageChunk(part, options?)`. Types: `ActiveTools`, `WorkflowAgentTimeoutConfiguration`, `InferWorkflowAgentUIMessage`, `InferWorkflowAgentTools`.
 
 ## Options / Props
 
@@ -59,6 +59,7 @@ Constructor parameters (all optional unless noted):
 | toolChoice | ToolChoice | `'auto' \| 'none' \| 'required' \| { type: 'tool', toolName: string }`. Default: `'auto'`. |
 | stopWhen | StopCondition \| StopCondition[] | Default stop condition. When omitted, generate defaults to 20 steps, while stream has no maximum step count. Per-call values override. |
 | toolCallConcurrency | number | Max local tool calls executing concurrently within a step, including approved calls. Positive integer; `1` = sequential in model order. Default unlimited. Can be changed by `prepareCall`; explicit call options take precedence. Provider-executed tools unaffected. |
+| includeMessagesInToolExecution | boolean | Whether tools receive the conversation as `messages` in their execution options. Defaults to `true`. When a tool's execute function is a workflow step, its arguments are stored as the step input, so the conversation is stored again for every tool call. Set to `false` when your tools do not read `messages`; they then receive an empty array. Per-call values override this default. |
 | activeTools | ActiveTools<TTools> | Default set of active tools; limits which tools the model can call without changing tool call and result types. |
 | toolOrder | ToolOrder<TTools> | Controls the order in which tools are sent to the provider. The list can be partial. Tools not listed in `toolOrder` are sent after the listed tools, sorted alphabetically. Tool names are restricted to the string keys of the tool set. |
 | output | OutputSpecification | Default structured output specification. |
@@ -113,6 +114,7 @@ Read-only properties: `id` (`string | undefined`), `tools` (`Record<string, Tool
 | stopWhen | StopCondition \| StopCondition[] | When omitted and no constructor-level condition, no maximum step count. |
 | toolChoice | ToolChoice | Override for this call. Default: `'auto'`. |
 | toolCallConcurrency | number | Override local tool concurrency; takes precedence over constructor and `prepareCall`. |
+| includeMessagesInToolExecution | boolean | Whether tools receive the conversation as `messages` in their execution options for this call. Set to `false` to pass an empty array instead. Overrides the constructor value. |
 | activeTools | ActiveTools<TTools> | Limits tools for this call. |
 | toolOrder | ToolOrder<TTools> | Controls the order in which tools are sent to the provider. The list can be partial. Tools not listed in `toolOrder` are sent after the listed tools, sorted alphabetically. Tool names are restricted to the string keys of the tool set. |
 | output | OutputSpecification | `Output.object({ schema })` or `Output.text()`. |
@@ -152,7 +154,7 @@ In addition to the options in the table, `stream()` accepts the generation setti
 
 ## Notes
 
-- `toolOrder`: the official reference page for `WorkflowAgent` (ai@7.0.173) lists it as an option, while the official WorkflowAgent guide's comparison table says it is "Not supported" for `WorkflowAgent`. The official pages disagree and both are kept as published; the `WorkflowAgent` settings type in `packages/workflow/src/workflow-agent.ts` at ai@7.0.173 declares `toolOrder`. Source: https://github.com/vercel/ai/blob/ai@7.0.173/packages/workflow/src/workflow-agent.ts
+- `toolOrder`: the official reference page for `WorkflowAgent` (ai@7.1.4) lists it as an option, while the official WorkflowAgent guide's comparison table says it is "Not supported" for `WorkflowAgent`. The official pages disagree and both are kept as published; the `WorkflowAgent` settings type in `packages/workflow/src/workflow-agent.ts` declares `toolOrder` (confirmed in the published `@ai-sdk/workflow` 2.0.126 `.d.ts`). Source: https://github.com/vercel/ai/blob/ai@7.1.4/packages/workflow/src/workflow-agent.ts
 - `experimental_refineToolInput`: the refined input is used for execution, output parts, lifecycle callbacks and telemetry, except that the `tool-call` chunk written by `stream()` for a tool without its own runtime validator and the input of provider-executed tool calls keep the unrefined value (see the WorkflowAgent guide in this directory).
 - Use the result API inside workflow code and return selected serializable fields (e.g. `text`, `usage`) through `run.returnValue`; returning the whole result class is not supported. Performance data currently measures the model response; complete tool/step timing is not yet reported.
 - `generate()` rejects on failure; the end callback runs before complete-output parsing, so a parsing failure can reject after `onEnd` has run.
@@ -161,9 +163,10 @@ In addition to the options in the table, `stream()` accepts the generation setti
 - `experimental_transform` was removed from `WorkflowAgent` (`generate()` and `stream()`) in ai@7.0.173, together with the official `experimental_transform` in a workflow section. The guide's Differences table says to transform `run.readable` with `pipeThrough()` where you create the response.
 - `WorkflowAgentTimeoutConfiguration` is `number | { totalMs?: number; stepMs?: number; firstChunkMs?: number; chunkMs?: number }`, the `timeout` option of `generate()` and `stream()`. A number is the total deadline in milliseconds. `generate()` uses `totalMs` and `stepMs`. `stream()` uses all four values.
 - Tool approval is configured on the tool definition with `needsApproval` or on the agent with `toolApproval`; `toolApproval` takes precedence over `needsApproval`.
-- Source: https://ai-sdk.dev/docs/reference/ai-sdk-workflow/workflow-agent (ai@7.0.173)
+- Source: https://ai-sdk.dev/docs/reference/ai-sdk-workflow/workflow-agent (ai@7.1.4, retrieved 2026-12-10)
 - `uiStartIndex` of `createModelCallToUIChunkTransform` must be a non-negative safe integer; raw model stream parts and UI message chunks are not one-to-one, so do not pass a UI chunk index to `getReadable`. Negative tail indexes require a durable stream that already stores `UIMessageChunk` objects.
-- `toUIMessageChunk()` converts one `ModelCallStreamPart` to a `UIMessageChunk`, returning `undefined` for parts that do not map to UI chunks.
+- `toUIMessageChunk(part, options?)` converts one `ModelCallStreamPart` to a `UIMessageChunk` using AI SDK Core's `toUIMessageChunk`, returning `undefined` for parts that do not map to UI chunks (e.g. `toUIMessageChunk(modelCallPart, { sendSources: true })`). It and `createModelCallToUIChunkTransform` also accept the per-part options `sendReasoning` (default `true`), `sendSources` (default `false`), `onError`, and `redactToolErrors`, matching AI SDK Core defaults.
+- `includeMessagesInToolExecution`, `toUIMessageChunk(part, options?)` and the options type `WorkflowToUIMessageChunkOptions = Pick<ToUIMessageChunkOptions, 'sendReasoning' | 'sendSources' | 'onError' | 'redactToolErrors'>` match the `@ai-sdk/workflow` 2.0.126 `.d.ts` (the latest published at 2026-12-10, not necessarily the build paired with ai@7.1.4).
 - Unlike `ToolLoopAgent`, do not place functions, class instances, symbols, database clients, or SDK clients in context.
 - Stability: `experimental_*` options and `onToolExecutionStart` / `onToolExecutionEnd` can break in patch releases.
 - Distance: the Vercel platform side of Workflow (deployment, dashboards) is covered by the vercel skill; durable-step engines such as `step.ai.wrap` are covered by the inngest skill.

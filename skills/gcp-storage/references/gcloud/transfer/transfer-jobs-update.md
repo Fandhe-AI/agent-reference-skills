@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud transfer jobs update
 
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud transfer jobs update - update a Transfer Service transfer job
@@ -73,17 +75,20 @@ DESCRIPTION
 EXAMPLES
     To disable transfer job 'foo', run:
 
-        $ gcloud transfer jobs update foo --status=disabled
+        $ gcloud transfer jobs update foo --status=disabled \
+            --project=PROJECT_ID
 
     To remove the schedule for transfer job 'foo' so that it will only run when
     you manually start it, run:
 
-        $ gcloud transfer jobs update foo --clear-schedule
+        $ gcloud transfer jobs update foo --clear-schedule \
+            --project=PROJECT_ID
 
     To clear the values from the include=prefixes object condition in transfer
     job 'foo', run:
 
-        $ gcloud transfer jobs update foo --clear-include-prefixes
+        $ gcloud transfer jobs update foo --clear-include-prefixes \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      NAME
@@ -625,10 +630,87 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud transfer jobs update` | `NAME` | POSITIONAL ARGUMENTS | Name of the transfer job you'd like to update. |
+| `gcloud transfer jobs update` | `--status=STATUS` | FLAGS | Specify this flag to change the status of the job. |
+| `gcloud transfer jobs update` | `--source=SOURCE` | FLAGS | The source of your data. |
+| `gcloud transfer jobs update` | `--destination=DESTINATION` | FLAGS | The destination of your transferred data. |
+| `gcloud transfer jobs update` | `--clear-description` | FLAGS | Remove the description from the transfer job. |
+| `gcloud transfer jobs update` | `--clear-source-creds-file` | FLAGS | Remove the source creds file from the transfer job. |
+| `gcloud transfer jobs update` | `--clear-source-agent-pool` | FLAGS | Remove the source agent pool from the transfer job. |
+| `gcloud transfer jobs update` | `--clear-destination-agent-pool` | FLAGS | Remove the destination agent pool from the transfer job. |
+| `gcloud transfer jobs update` | `--clear-intermediate-storage-path` | FLAGS | Remove the intermediate storage path from the transfer job. |
+| `gcloud transfer jobs update` | `--clear-manifest-file` | FLAGS | Remove the manifest file from the transfer job. |
+| `gcloud transfer jobs update` | `--description=DESCRIPTION` | FLAGS | An optional description to help identify the job using details that don't fit in its name. |
+| `gcloud transfer jobs update` | `--source-creds-file=SOURCE_CREDS_FILE` | FLAGS | Path to a local file on your machine that includes credentials for an Amazon S3 or Azure Blob Storage source (not required for Google Cloud Storage sources). |
+| `gcloud transfer jobs update` | `--source-agent-pool=SOURCE_AGENT_POOL` | FLAGS | If using a POSIX filesystem source, specify the ID of the agent pool associated with source filesystem. |
+| `gcloud transfer jobs update` | `--destination-agent-pool=DESTINATION_AGENT_POOL` | FLAGS | If using a POSIX filesystem destination, specify the ID of the agent pool associated with destination filesystem. |
+| `gcloud transfer jobs update` | `--intermediate-storage-path=INTERMEDIATE_STORAGE_PATH` | FLAGS | If transferring between filesystems, specify the path to a folder in a Google Cloud Storage bucket (gs://example-bucket/example-folder) to use as intermediary storage. |
+| `gcloud transfer jobs update` | `--manifest-file=MANIFEST_FILE` | FLAGS | Path to a .csv file containing a list of files to transfer from your source. |
+| `gcloud transfer jobs update` | `--event-stream-name=EVENT_STREAM_NAME` | FLAGS | Specify the event stream used to listen for object creations and updates. |
+| `gcloud transfer jobs update` | `--event-stream-starts=EVENT_STREAM_STARTS` | FLAGS | When to start listening for events, in UTC using the %Y-%m-%dT%H:%M:%S%z datetime format (e.g., 2020-04-12T06:42:12+04:00). |
+| `gcloud transfer jobs update` | `--event-stream-expires=EVENT_STREAM_EXPIRES` | FLAGS | When to stop listening for events, in UTC using the %Y-%m-%dT%H:%M:%S%z datetime format (e.g., 2020-04-12T06:42:12+04:00). |
+| `gcloud transfer jobs update` | `--clear-event-stream` | FLAGS | Remove the job's entire event stream configuration by clearing all event stream flags. |
+| `gcloud transfer jobs update` | `--clear-schedule` | FLAGS | Remove the job's entire schedule by clearing all scheduling flags. |
+| `gcloud transfer jobs update` | `--schedule-starts=SCHEDULE_STARTS` | FLAGS | Set when the job will start using the %Y-%m-%dT%H:%M:%S%z datetime format (e.g., 2020-04-12T06:42:12+04:00). |
+| `gcloud transfer jobs update` | `--schedule-repeats-every=SCHEDULE_REPEATS_EVERY` | FLAGS | Set the frequency of the job using the absolute duration format (e.g., 1 month is p1m; 1 hour 30 minutes is 1h30m). |
+| `gcloud transfer jobs update` | `--schedule-repeats-until=SCHEDULE_REPEATS_UNTIL` | FLAGS | Set when the job will stop recurring using the %Y-%m-%dT%H:%M:%S%z datetime format (e.g., 2020-04-12T06:42:12+04:00). |
+| `gcloud transfer jobs update` | `--clear-include-prefixes` | FLAGS | Remove the list of object prefixes to include from the object conditions. |
+| `gcloud transfer jobs update` | `--clear-exclude-prefixes` | FLAGS | Remove the list of object prefixes to exclude from the object conditions. |
+| `gcloud transfer jobs update` | `--clear-match-glob` | FLAGS | Remove the glob pattern from the object conditions. |
+| `gcloud transfer jobs update` | `--clear-include-modified-before-absolute` | FLAGS | Remove the maximum modification datetime from the object conditions. |
+| `gcloud transfer jobs update` | `--clear-include-modified-after-absolute` | FLAGS | Remove the minimum modification datetime from the object conditions. |
+| `gcloud transfer jobs update` | `--clear-include-modified-before-relative` | FLAGS | Remove the maximum duration since modification from the object conditions. |
+| `gcloud transfer jobs update` | `--clear-include-modified-after-relative` | FLAGS | Remove the minimum duration since modification from the object conditions. |
+| `gcloud transfer jobs update` | `--clear-include-storage-classes` | FLAGS | Remove the storage class filter from the object conditions. |
+| `gcloud transfer jobs update` | `--include-prefixes=[INCLUDED_PREFIXES,...]` | FLAGS | Include only objects that start with the specified prefix(es). |
+| `gcloud transfer jobs update` | `--exclude-prefixes=[EXCLUDED_PREFIXES,...]` | FLAGS | Exclude any objects that start with the prefix(es) entered. |
+| `gcloud transfer jobs update` | `--match-glob=MATCH_GLOB` | FLAGS | Include only objects that match the specified glob pattern. |
+| `gcloud transfer jobs update` | `--include-modified-before-absolute=INCLUDE_MODIFIED_BEFORE_ABSOLUTE` | FLAGS | Include objects last modified before an absolute date/time. |
+| `gcloud transfer jobs update` | `--include-modified-after-absolute=INCLUDE_MODIFIED_AFTER_ABSOLUTE` | FLAGS | Include objects last modified after an absolute date/time. |
+| `gcloud transfer jobs update` | `--include-modified-before-relative=INCLUDE_MODIFIED_BEFORE_RELATIVE` | FLAGS | Include objects that were modified before a relative date/time in the past. |
+| `gcloud transfer jobs update` | `--include-modified-after-relative=INCLUDE_MODIFIED_AFTER_RELATIVE` | FLAGS | Include objects that were modified after a relative date/time in the past. |
+| `gcloud transfer jobs update` | `--include-storage-classes=[INCLUDED_STORAGE_CLASSES,...]` | FLAGS | Include only objects belonging to the specified Amazon S3 Storage classes. |
+| `gcloud transfer jobs update` | `--clear-delete-from` | FLAGS | Remove a specified deletion option from the transfer job. |
+| `gcloud transfer jobs update` | `--clear-preserve-metadata` | FLAGS | Skips preserving optional metadata fields of objects being transferred. |
+| `gcloud transfer jobs update` | `--clear-custom-storage-class` | FLAGS | Reverts to using destination default storage class. |
+| `gcloud transfer jobs update` | `--overwrite-when=OVERWRITE_WHEN` | FLAGS | Determine when destination objects are overwritten by source objects. |
+| `gcloud transfer jobs update` | `--delete-from=DELETE_FROM` | FLAGS | By default, transfer jobs won't delete any data from your source or destination. |
+| `gcloud transfer jobs update` | `--preserve-metadata=[METADATA_FIELDS,...]` | FLAGS | Specify object metadata values that can optionally be preserved. |
+| `gcloud transfer jobs update` | `--custom-storage-class=CUSTOM_STORAGE_CLASS` | FLAGS | Specifies the storage class to set on objects being transferred to Cloud Storage buckets. |
+| `gcloud transfer jobs update` | `--clear-notification-config` | FLAGS | Remove the job's full notification configuration to no longer receive notifications via Cloud Pub/Sub. |
+| `gcloud transfer jobs update` | `--clear-notification-event-types` | FLAGS | Remove the event types from the notification config. |
+| `gcloud transfer jobs update` | `--notification-pubsub-topic=NOTIFICATION_PUBSUB_TOPIC` | FLAGS | Pub/Sub topic used for notifications. |
+| `gcloud transfer jobs update` | `--notification-event-types=[EVENT_TYPES,...]` | FLAGS | Define which change of transfer operation status will trigger Pub/Sub notifications. |
+| `gcloud transfer jobs update` | `--notification-payload-format=NOTIFICATION_PAYLOAD_FORMAT` | FLAGS | If 'none', no transfer operation details are included with notifications. |
+| `gcloud transfer jobs update` | `--clear-log-config` | FLAGS | Remove the job's full logging config. |
+| `gcloud transfer jobs update` | `--[no-]enable-posix-transfer-logs` | FLAGS | Sets whether to generate logs for transfers with a POSIX filesystem source. |
+| `gcloud transfer jobs update` | `--log-actions=[LOG_ACTIONS,...]` | FLAGS | Define the transfer operation actions to report in logs. |
+| `gcloud transfer jobs update` | `--log-action-states=[LOG_ACTION_STATES,...]` | FLAGS | The states in which the actions specified in --log-actions are logged. |
+| `gcloud transfer jobs update` | `--source-endpoint=SOURCE_ENDPOINT` | FLAGS | For transfers from S3-compatible sources, specify your storage system's endpoint. |
+| `gcloud transfer jobs update` | `--source-signing-region=SOURCE_SIGNING_REGION` | FLAGS | For transfers from S3-compatible sources, specify a region for signing requests. |
+| `gcloud transfer jobs update` | `--source-auth-method=SOURCE_AUTH_METHOD` | FLAGS | For transfers from S3-compatible sources, choose a process for adding authentication information to S3 API requests. |
+| `gcloud transfer jobs update` | `--source-list-api=SOURCE_LIST_API` | FLAGS | For transfers from S3-compatible sources, choose the version of the S3 listing API for returning objects from the bucket. |
+| `gcloud transfer jobs update` | `--source-network-protocol=SOURCE_NETWORK_PROTOCOL` | FLAGS | For transfers from S3-compatible sources, choose the network protocol agents should use for this job. |
+| `gcloud transfer jobs update` | `--source-request-model=SOURCE_REQUEST_MODEL` | FLAGS | For transfers from S3-compatible sources, choose which addressing style to use. |
+| `gcloud transfer jobs update` | `--s3-cloudfront-domain=S3_CLOUDFRONT_DOMAIN` | FLAGS | For transfers from S3, optionally route egress traffic through a CloudFront instance. |
+| `gcloud transfer jobs update` | `--clear-source-endpoint` | FLAGS | Removes source endpoint. |
+| `gcloud transfer jobs update` | `--clear-source-signing-region` | FLAGS | Removes source signing region. |
+| `gcloud transfer jobs update` | `--clear-source-auth-method` | FLAGS | Removes source auth method. |
+| `gcloud transfer jobs update` | `--clear-source-list-api` | FLAGS | Removes source list API. |
+| `gcloud transfer jobs update` | `--clear-source-network-protocol` | FLAGS | Removes source network protocol. |
+| `gcloud transfer jobs update` | `--clear-source-request-model` | FLAGS | Removes source request model. |
+| `gcloud transfer jobs update` | `--clear-s3-cloudfront-domain` | FLAGS | Removes S3 CloudFront domain. |
+
 ## Notes
 
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/transfer/jobs/update (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

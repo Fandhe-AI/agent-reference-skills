@@ -1,26 +1,35 @@
 # Session Heartbeats
 
-`/heartbeat` gives the current session one recurring instruction. Whenever the session is idle and the interval has elapsed, the prompt fires as a normal user turn in the same conversation, context and prompt cache.
+`/heartbeat` (alias `/hb`) retired into `/loop`: typing it runs nothing and answers that it is now `/loop … --later --forever`.
 
 ## Signature / Usage
 
 ```text
-/heartbeat every 10m Check the deployment and report meaningful changes
+`/heartbeat` is now `/loop … --later --forever`.
 ```
 
-| Command | What it does |
-|---------|--------------|
-| `/heartbeat every <interval> <prompt>` | Set (or replace) the session's heartbeat. Intervals: `90s`, `10m`, `2h`, `1d` (minimum 60s). |
-| `/heartbeat` or `/heartbeat status` | Show the heartbeat, interval, time to next fire. |
-| `/heartbeat pause` | Stop firing without clearing. |
-| `/heartbeat resume` | Resume (re-anchors the timer; no instant stale fire). |
-| `/heartbeat clear` | Remove the heartbeat. |
+A heartbeat is a loop whose first run waits one interval and that has no run limit:
 
-`/hb` is an alias. Works on the CLI, TUI / Desktop app and gateway platforms (on Slack use `/hermes heartbeat ...`).
+| Old | New |
+|---|---|
+| `/heartbeat every 10m Check the deployment` | `/loop 10m Check the deployment --later --forever` |
+| `/heartbeat` or `/heartbeat status` | `/loop status` |
+| `/heartbeat pause` / `/heartbeat resume` | `/loop pause` / `/loop resume` |
+| `/heartbeat clear` | `/loop stop` (or `/loop off`) |
+
+The interval spellings `/heartbeat` accepted (`90s`, `10min`, `1.5h`, `2hours`, `1d`) work in `/loop` too. A fixed-interval `/loop` tick that comes due while a reply is running waits its turn behind that reply, as a heartbeat did.
+
+A heartbeat saved before the change keeps firing, uncapped, on its old schedule. `/loop status` shows it as a loop:
+
+```text
+↻ Loop (active, every 10m, no limit, next in 4m): Check the deployment
+```
+
+`/loop pause`, `/loop resume` and `/loop stop` act on it while the session has no `/loop` of its own.
 
 ## Heartbeat vs cron
 
-| | `/heartbeat` | `hermes cron` |
+| | `/loop … --later --forever` (old `/heartbeat`) | `hermes cron` |
 |---|---|---|
 | Runs in | This conversation (full context) | A fresh isolated session per tick |
 | Survives restart | State survives (SessionDB); gateway watches resume automatically | Yes, fully durable scheduler |
@@ -29,15 +38,9 @@
 
 ## Notes
 
-- Source: https://hermes-agent.nousresearch.com/docs/user-guide/features/heartbeat (pinned to v0.23.1)
-- Idle-only: never interrupts a running turn; fires at the next idle poll. A queued user message always takes priority.
-- Missed ticks coalesce into one heartbeat turn; the timer re-anchors on every fire.
-- Owned by the surface that set it: a heartbeat set from a messaging chat fires from the gateway even if the session is open in the TUI / Desktop app.
-- Injected as an ordinary user message: no system-prompt mutation, no toolset change (cache-safe).
-- State lives in `SessionDB.state_meta` keyed by `heartbeat:<session_id>` and follows context-compression session rotations. In the gateway, reset, switch or suspension of a conversation clears its heartbeat; resuming an archived conversation does not resurrect it. Firing requires the owning process (CLI session or gateway) to be running.
-- Execution accounting: a due tick that ends before entering the agent runner is refunded; once the runner is entered, the fire counts even on failure. Not proof of a successful model response or delivery.
-- Gateway quiet mode: a heartbeat turn may end with a bare `NO_REPLY` / `[SILENT]` marker and nothing is sent; no typing indicator, tool-progress or draft bubbles are posted. Approval prompts and failures stay visible.
-- The injected prompt tells the agent to reply briefly and stop when nothing meaningful changed.
+- Source: https://hermes-agent.nousresearch.com/docs/user-guide/features/heartbeat (pinned to v1.0.0, retrieved 2026-12-09)
+- v1.0.0 change (v0.23.1 documented `/heartbeat every <interval> <prompt>`, `pause`, `resume`, `clear` and `status` as a first-class command): the command is retired into `/loop`. The comparison table above is carried over from the v0.23.1 page and is not part of the v1.0.0 page, which only points at `hermes cron` for durable schedules that run outside a conversation. Semantics of the retired heartbeat (idle-only firing, missed ticks coalescing into one turn, ordinary user-role injection, SessionDB state, gateway quiet mode) are documented on the Recurring Loops page.
+- The v1.0.0 page no longer documents the `/hb` alias or the `/hermes heartbeat ...` Slack form; treat both as retired with `/heartbeat`.
 
 ## Related
 

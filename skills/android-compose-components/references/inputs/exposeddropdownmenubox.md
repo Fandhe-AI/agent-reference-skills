@@ -54,7 +54,8 @@ ExposedDropdownMenuBox(
 
 ## Notes
 
-- Experimental API (`@ExperimentalMaterial3Api`).
+- Not experimental in material3 1.5.0: `ExposedDropdownMenuBox` carries no `@ExperimentalMaterial3Api` annotation in the 1.5.0 sources (`ExposedDropdownMenu.kt`); it was `@ExperimentalMaterial3Api` in 1.4.0.
+- Source: https://dl.google.com/android/maven2/androidx/compose/material3/material3-android/1.5.0/material3-android-1.5.0-sources.jar (retrieved 2026-12-10)
 - Anchor the text field with `Modifier.menuAnchor(MenuAnchorType.PrimaryNotEditable)` (read-only field) or `MenuAnchorType.PrimaryEditable` (editable, autocomplete-style field).
 - `ExposedDropdownMenuDefaults.TrailingIcon(expanded, modifier)` renders the standard rotating chevron; `ExposedDropdownMenuDefaults.textFieldColors(...)` / `outlinedTextFieldColors(...)` provide matching `TextFieldColors`.
 - Package: `androidx.compose.material3`.

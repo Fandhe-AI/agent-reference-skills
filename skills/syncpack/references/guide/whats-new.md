@@ -2,7 +2,32 @@
 
 Source: https://syncpack.dev/guide/whats-new/
 
-Summary of notable features added in recent Syncpack releases.
+Summary of notable features added in recent Syncpack releases. Applies to syncpack 15.5.0 (the official page is a high-level summary of API and documentation changes since v15.0.0; the 15.3.4 to 15.5.0 entries below also draw on CHANGELOG.md at tag `15.5.0`).
+
+## v15.5.0
+
+**Value groups** (`valueGroups`): keep any package.json value that is not a version (`author`, `license`, `repository`, `scripts`, ...) the same across packages. `format --check` reports `PropertyDiffersFromValueGroup`, `PropertyIsBannedByValueGroup` or `PropertyIsNotInValueGroup`; `format` writes them. Every matching group is applied in order. See [valueGroups](../config/value-groups.md).
+
+**Unloadable config is an error**: a config file which is found but cannot be read, parsed or imported, or fails validation, now exits `1` with `Could not load config from <file>:`. Before, syncpack ignored it and used the defaults. See [.syncpackrc](../config/syncpackrc.md).
+
+**`formatBugs` keeps other properties**: only a `bugs` object whose sole property is `url` is shortened; before, properties such as `email` were lost. See [formatBugs](../config/format-bugs.md).
+
+## v15.4.0
+
+**`update` uses your package manager's registries**: it looks each package up on the registry your npm, Yarn, Bun or pnpm config names, with that config's credentials (`.npmrc`, `.yarnrc.yml`, `bunfig.toml`, and for pnpm also `auth.ini`, `config.yaml` and `pnpm-workspace.yaml`). A package whose registry cannot be resolved now fails instead of falling back to the public registry. See [update](../commands/update.md).
+
+**Failed registry requests are listed**: `update` lists each package it could not look up after the update table and exits `1` when a registry answers `401` or `403` (or credentials could not be sent); `--check` also exits `1` when every lookup failed.
+
+**Missing publish times**: when a registry sends none, `update` warns that `minimumReleaseAge` is not enforced for its packages. See [minimumReleaseAge](../config/minimum-release-age.md).
+
+## v15.3.4 – v15.3.5
+
+- `formatRepository` shortens bare `github.com/foo/bar` URLs to `foo/bar`.
+- An invalid `customTypes` entry (unknown `strategy`, or `name~version` without `namePath`) exits `1` naming the entry instead of crashing.
+- Complex ranges with prerelease versions such as `>=1.0.0-rc.1 <2.0.0` parse as `range-complex` instead of `unsupported`.
+- `update` makes no registry request for local packages or fully ignored dependencies; the registry cache moves to `$XDG_CACHE_HOME/syncpack/cache.json` (else `<home>/.cache/syncpack/cache.json`).
+- Failed writes are listed and exit `1` while the other files are still written; `fix` removes banned pnpm `overrides`; files keep their line endings.
+- 15.3.5 (CHANGELOG): reports an invalid `pnpm-workspace.yaml`, does not panic on a specifier which cannot take a range, and exits `1` when the npm binary cannot be spawned or is killed.
 
 ## v15.3.1 – v15.3.3
 
@@ -28,7 +53,7 @@ Summary of notable features added in recent Syncpack releases.
 
 **Interactive Picker**: The `update` command gains a keyboard-driven interface (`--interactive`): space toggles, `a` toggles all, enter confirms.
 
-**Registry Caching**: npm registry responses cache locally for 30 minutes by default. Pass `--no-cache` to bypass.
+**Registry Caching**: registry responses cache locally for 30 minutes by default. Pass `--no-cache` to bypass.
 
 ## v15.0.0
 

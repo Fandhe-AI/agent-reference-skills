@@ -49,6 +49,7 @@ claude --remote-control "My Project"         # same, with a custom session title
 - `claude remote-control` exit status (changelog 2.1.325, 2026-11-13): it exits with status 4 when it stops by itself (single-session runs still exit 0) and 69 when it can't register, so a service manager can start it again. The official remote-control page does not list exit codes.
 - Changelog 2.1.325: `/resume` and `/teleport` disconnect first when the connected session has a share link or when that can't be checked; run `/remote-control` to connect again.
 - Source: https://code.claude.com/docs/en/remote-control.md and https://code.claude.com/docs/en/changelog.md (retrieved 2026-11-14)
+- Server-managed settings: if an administrator sets `remoteControlAtStartup` to `true` only there, developers who chose `off` keep auto-connect off; Claude Code asks developers who haven't chosen `on` or `off` before turning it on. Requires v2.1.339 or later. Changelog 2.1.339 also changed how `disableRemoteControl` is read: remove `disableRemoteControl: true` from settings files to get Remote Control back where it is off. Source: https://code.claude.com/docs/en/remote-control.md (retrieved 2026-12-10)
 
 ## Related
 

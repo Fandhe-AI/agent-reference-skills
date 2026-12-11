@@ -77,7 +77,8 @@ Secret formats the migration resolves:
 - "OpenClaw directory not found": checks `~/.openclaw/`, `~/.clawdbot/`, `~/.moltbot/`; else use `--source`.
 - If TTS voice not migrated: `hermes config set tts.elevenlabs.voice_id YOUR_VOICE_ID`.
 - `hermes setup --portal` collapses a multi-provider setup into one OAuth.
-- Source: https://hermes-agent.nousresearch.com/docs/guides/migrate-from-openclaw (pinned to v0.23.1)
+- Deciding between the two first? Hermes Agent vs OpenClaw (https://hermes-agent.nousresearch.com/compare/openclaw) compares licensing, models and hosting with sources. The archived multi-agent list (`archive/agents-list.json`) maps to Hermes agents.
+- Source: https://hermes-agent.nousresearch.com/docs/guides/migrate-from-openclaw (v1.0.0, retrieved 2026-12-09)
 
 ### Migration (v0.22 -> v0.23): `hermes claw` moved into the `agent-importers` plugin
 

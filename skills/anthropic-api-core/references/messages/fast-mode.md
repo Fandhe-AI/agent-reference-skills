@@ -1,49 +1,53 @@
-<!-- source: https://platform.claude.com/docs/en/build-with-claude/fast-mode / last verified: 2026-08-07 -->
+<!-- source: https://platform.claude.com/docs/en/build-with-claude/fast-mode / last verified: 2026-12-10 -->
 
 # Fast mode
 
-Up to 2.5x higher output tokens per second from supported Claude Opus models (Opus 5.5, Opus 5, Opus 4.8; Opus 5 and 4.8 are in research preview), at premium pricing. Same model weights/behavior — a faster inference configuration, not a different model.
+Up to 2.5x higher output tokens per second from supported Claude models (Fable 5.2, Mythos 5.2, Opus 5.5; Opus 5 is in research preview), at premium pricing. Same model weights/behavior — a faster inference configuration, not a different model.
 
 ## Signature / Usage
 
 ```python
-response = client.beta.messages.create(
+response = client.messages.create(
     model="claude-opus-5-5",
-    max_tokens=4096,
+    max_tokens=1024,
     speed="fast",
-    messages=[{"role": "user", "content": "Refactor this module to use dependency injection"}],
+    messages=[{"role": "user", "content": "Hello"}],
 )
 print(response.usage.speed)  # "fast" or "standard"
 ```
 
-Set `speed: "fast"`. Claude Opus 5.5 needs neither the `fast-mode-2026-02-01` beta header nor an access request (requests that still send the header keep working). Models in research preview (Opus 5, Opus 4.8) also need `anthropic-beta: fast-mode-2026-02-01` and access via account manager or waitlist.
+Set `speed: "fast"` on the Messages API request (Managed Agents: set `speed` on the agent's model object, e.g. `{"id": "claude-opus-5-5", "speed": "fast"}`). Only Claude Opus 5 (research preview) also needs `anthropic-beta: fast-mode-2026-02-01` and access via account manager or waitlist; the other supported models need neither the header nor an access request.
 
 ## Options / Props
 
 | Model | Fast mode support |
 |---|---|
-| Claude Opus 5.5 (`claude-opus-5-5`) | Supported; no beta header or access request needed. Claude API (incl. Managed Agents) and Claude in Microsoft Foundry for deployments hosted on Azure |
-| Claude Opus 5 / Claude Opus 4.8 | Supported (research preview; beta header required). Claude API (incl. Managed Agents) |
-| Claude Opus 4.7 | Not available — `speed: "fast"` returns an error, no fallback |
-| Claude Opus 4.6 | Not available — silently runs at standard speed, billed standard, `usage.speed: "standard"` (no error) |
+| Claude Fable 5.2 / Claude Mythos 5.2 | Available on the Claude API and Claude Models on Google Cloud (Anthropic managed / Google managed); Microsoft Foundry via `-fast` model IDs |
+| Claude Opus 5.5 (`claude-opus-5-5`) | Available on the Claude API (incl. Managed Agents) and Claude Models on Google Cloud (Anthropic managed); Microsoft Foundry (hosted on Azure) via `-fast` model IDs |
+| Claude Opus 5 | Research preview on the Claude API (incl. Managed Agents); beta header required |
+| Claude Opus 4.8 | Removed on 2026-11-30 — `speed: "fast"` now returns an error (the model itself stays available; drop `speed`) |
+| Claude Opus 4.7 | Not available — `speed: "fast"` returns an error |
+| Claude Opus 4.6 | Not supported — with the beta header the request runs at standard speed with `usage.speed: "standard"`; on Claude Models on Google Cloud (Anthropic managed) it returns `400` |
 
 | Field | Description |
 |---|---|
 | `speed` | `"fast"` or omit for standard |
 | `usage.speed` | Response field reporting which speed actually ran (`"fast"`/`"standard"`) |
 
-Pricing: Opus 5.5 fast mode = $8/MTok input, $40/MTok output; Opus 5 / Opus 4.8 fast mode = $10/MTok input, $50/MTok output (stacks with prompt-caching and data-residency multipliers).
+Pricing (per MTok input / output): Fable 5.2 and Mythos 5.2 = $16 / $80; Opus 5.5 = $8 / $40; Opus 5 = $10 / $50. Stacks with prompt-caching and data-residency multipliers. On Claude Models on Google Cloud (Google managed), Google Cloud sets fast mode prices.
 
-Rate-limit headers: `anthropic-fast-input-tokens-limit/remaining/reset`, `anthropic-fast-output-tokens-limit/remaining/reset` — separate pool from standard Opus limits; exceeding returns 429 with `retry-after`.
+Rate-limit headers: `anthropic-fast-input-tokens-limit/remaining/reset`, `anthropic-fast-output-tokens-limit/remaining/reset` — separate pool from standard limits; exceeding returns 429 with `retry-after`. Fast mode also has its own ramp limits (429 after a sharp usage increase even under the limit).
 
 ## Notes
 
 - Benefits target output tokens/sec (OTPS), not time-to-first-token (TTFT); gains are most visible with streaming.
-- Opus 5 and Opus 4.8 are in research preview — requires account manager access or waitlist signup. Opus 5.5 has a default fast mode rate limit in the Start, Build, and Scale usage tiers (Evaluation-tier organizations can use it once they move up), so no access request is needed.
-- Platforms: Claude API (including Claude Managed Agents); Opus 5.5 also on Claude in Microsoft Foundry for deployments hosted on Azure (not Foundry deployments hosted on Anthropic). Not Amazon Bedrock, Google Cloud, or Claude Platform on AWS.
-- Not available with the Batch API or with a Priority Tier commitment.
-- SDKs auto-retry 429s up to `max_retries` (default varies) waiting the server `retry-after` delay. To fall back to standard speed instead of waiting, set `max_retries: 0` on the fast request, catch the rate-limit error, and resend without `speed: "fast"`.
+- Models that do not need an access request have a default fast mode rate limit in the Start, Build, and Scale usage tiers (Evaluation-tier organizations can use it once they move up).
+- On Microsoft Foundry the deployment sets the speed (model IDs ending in `-fast`); send requests to a deployment of the fast mode model and leave out `speed`.
+- Not available with the Batch API or with a Priority Tier commitment. Eligible for zero data retention (excluding Covered Models) and HIPAA readiness; applicable endpoint is `/v1/messages` with `speed: "fast"`.
+- SDKs auto-retry fast mode 429s up to two times by default, waiting the `retry-after` delay. To fall back to standard speed instead of waiting, set `max_retries: 0` on the fast request, catch the rate-limit error, and resend without `speed: "fast"` (the official page has a full per-SDK fallback example; `max_retries: 0` also disables retries of 5xx errors, so resend those yourself).
 - Switching speed (fast ↔ standard) invalidates the prompt cache — different speeds don't share cached prefixes.
+- Opus 4.8 fast mode removal (2026-11-30): in Managed Agents, update each agent that set `speed: "fast"` on Opus 4.8 by sending a `model` object without `speed`. If fast mode requests can fall back to Opus 4.8, see "Falling back from fast mode" in the refusals-and-fallback page.
+- Source: https://platform.claude.com/docs/en/build-with-claude/fast-mode (retrieved 2026-12-10); https://platform.claude.com/docs/en/release-notes/overview (2026-10-30, 2026-11-09, 2026-11-30)
 
 ## Related
 

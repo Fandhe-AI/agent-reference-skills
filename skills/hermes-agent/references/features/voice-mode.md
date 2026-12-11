@@ -79,7 +79,8 @@ voice:
   record_key: "ctrl+b"
   silence_threshold: 200   # RMS level
   silence_duration: 3.0    # seconds
-  auto_tts: false
+  auto_tts: false                  # Enable automatic spoken replies in gateway chats
+  auto_tts_mode: "all"             # "all" (legacy default) | "voice_only"
 stt:
   language: "en"           # global hint for every provider; set "" to auto-detect
   local:
@@ -118,7 +119,7 @@ Hermes installed via the install script, an LLM provider configured (`hermes mod
 
 - Say "stop" (strict whole-utterance match; `voice.stop_phrases`, `[]` disables) to end a voice chat; typing a bare stop phrase during a voice chat does the same.
 - Barge-in: interrupt the agent at any point (`voice.barge_in`, `voice.barge_in_threshold_multiplier` default 3.0, `voice.barge_in_grace_seconds` default 0.5).
-- Desktop: client-direct voice with a remote gateway (`voice.client_direct: false` forces the relay) and a GPT-Live full-duplex mode (`voice.voice_chat_mode: gpt-live`, OpenAI `gpt-live-1`, billed by OpenAI per minute of session time).
+- Desktop: client-direct voice with a remote machine (`voice.client_direct: false` forces the relay) and a GPT-Live full-duplex mode (`voice.voice_chat_mode: gpt-live`, OpenAI `gpt-live-1`, billed by OpenAI per minute of session time).
 - `auxiliary.voice_chat` runs spoken turns on a separate (usually faster) model with reasoning off by default.
 - Wake word ("hey hermes") is documented on the Wake Word feature page; TTS providers on the TTS feature page.
 
@@ -132,7 +133,7 @@ Hermes installed via the install script, an LLM provider configured (`hermes mod
 
 - STT language hint: blank provider language settings inherit the global `stt.language` (default `"en"`) before `HERMES_LOCAL_STT_LANGUAGE`; they do not select auto-detection (set `stt.language: ""` for that). Details: https://hermes-agent.nousresearch.com/docs/user-guide/configuration (Speech-to-Text section).
 - The Webapp (the desktop UI in a browser) always uses the relay path (`/api/audio/transcribe` and the speech WebSocket): a browser tab cannot call a provider that disallows cross-origin requests (such as Nous-managed audio), and its keys stay on the host. Desktop client-direct otherwise falls back to the relay for gateway-only providers (local whisper, `edge` TTS, command providers, plugins).
-- Source: https://hermes-agent.nousresearch.com/docs/user-guide/features/voice-mode (pinned to v0.23.1)
+- Source: https://hermes-agent.nousresearch.com/docs/user-guide/features/voice-mode (pinned to v1.0.0, retrieved 2026-12-09)
 
 ## Related
 

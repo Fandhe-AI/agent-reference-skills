@@ -2,8 +2,10 @@
 
 | Name | Description | Path |
 |------|-------------|------|
+| Azure Durable Task | `ai-sdk-azure-durable-task` adds durable execution to AI SDK agents using Azure Durable Task Scheduler. Wrap an existing `ToolLoopAgent` with `attachDurability`, or construct a `DurableTaskAgent`; a worker checkpoints model steps and tool activities so completed work can be reused after a restart. | [azure-durable-task.md](./azure-durable-task.md) |
 | Claude Code Harness | The Claude Code harness adapter connects `HarnessAgent` to Claude Code through `@anthropic-ai/claude-agent-sdk`. It runs a bridge inside the sandbox and streams Claude Code events back to the host over a sandbox-exposed WebSocket. | [claude-code-harness.md](./claude-code-harness.md) |
 | Codex Harness | The Codex harness adapter connects `HarnessAgent` to the Codex app-server. It runs a bridge inside the sandbox and streams Codex thread events back to the host over a sandbox-exposed WebSocket. | [codex-harness.md](./codex-harness.md) |
+| Durability | An overview of durable execution for agent loops: resume from completed steps, survive process and request boundaries, wait for human approval, reconnect a chat interface. Compares WorkflowAgent, Azure Durable Task, and eve, with recovery design guidance. | [durability.md](./durability.md) |
 | Harness Adapters | Harness adapters connect `HarnessAgent` to a specific agent runtime. They are the harness equivalent of AI SDK model providers: each wraps one runtime and normalizes sessions, stream events, tools, usage, lifecycle state, and configuration into the harness contract. | [harness-adapters.md](./harness-adapters.md) |
 | HarnessAgent | `HarnessAgent` is an AI SDK `Agent` implementation backed by a harness adapter. `generate()` and `stream()` return AI SDK-compatible results while a preconfigured harness powers them. | [harness-agent.md](./harness-agent.md) |
 | AI SDK Harnesses (providers index) | AI SDK harness adapters connect `HarnessAgent` to established agent runtimes. They are separate from model providers, but expose AI SDK-compatible stream and response primitives. | [harness-providers.md](./harness-providers.md) |

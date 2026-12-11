@@ -70,6 +70,7 @@ TypeScript: run `npx wrangler types`, then include the generated file:
 - Photon's built-in server supports basic features such as SSR; create your own server for file uploads or API routes.
 - Autoconfig output: `main` `dist/server/index.js`, assets `dist/client`.
 - Docs example pins `compatibility_date` to `2025-08-06`; use the current date for new projects.
+- Source: https://developers.cloudflare.com/workers/framework-guides/web-apps/vike/ (cloudflare-docs production 9849621, fetched 2026-12-10)
 
 ## Related
 

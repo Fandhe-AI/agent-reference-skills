@@ -37,89 +37,19 @@ You can configure Amazon S3 Storage Lens to export your storage analytics and in
 
 > [!NOTE]
 > By default, records in your S3 tables don't expire. To help minimize storage costs for your tables, you can enable and configure record expiration for the tables. With this option, Amazon S3 automatically removes records from a table when the records expire. For more information, see [Record expiration for tables](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-record-expiration.html).
+Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage_lens_viewing.html
 
-### Enable S3 Tables export using the AWS CLI
-
-> [!NOTE]
-> Before running the following commands, make sure that you have an up to date CLI version. See [Installing or updating to the latest version of the AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html).
-
-The following example enables S3 Tables export for an S3 Storage Lens configuration "Default metrics report" using the AWS CLI. To use this example, replace the {{user input placeholders}} with your own information.
-
-```JSON
-aws s3control put-storage-lens-configuration --account-id={{555555555555}} --config-id={{your-configuration-id}} --storage-lens-configuration '{
-   "Id":"{{your-configuration-id}}",
-   "AccountLevel":{
-      "ActivityMetrics":{
-        "IsEnabled":true
-      },
-      "BucketLevel":{
-         "ActivityMetrics":{
-            "IsEnabled":true
-         }
-      }
-   },
-   "DataExport":{
-      "S3BucketDestination":{
-         "OutputSchemaVersion":"V_1",
-         "Format":"CSV",
-         "AccountId":"{{555555555555}}",
-         "Arn":"{{arn:aws:s3:::my-export-bucket}}",
-         "Prefix":"{{storage-lens-exports/}}"
-      },
-      "StorageLensTableDestination":{
-         "IsEnabled":true
-      }
-   },
-   "IsEnabled":true
-}'
 ```
-
-### Enable S3 Tables export using the AWS SDKs
-
-The following example enables S3 Tables export for an S3 Storage Lens configuration "Default metrics report" using the AWS SDK for Python (Boto3). To use this example, replace the {{user input placeholders}} with your own information.
-
-```python
-import boto3
-
-s3control = boto3.client('s3control')
-
-response = s3control.put_storage_lens_configuration( AccountId='{{555555555555}}', ConfigId='{{your-configuration-id}}', StorageLensConfiguration={
-        'Id': '{{your-configuration-id}}',
-        'AccountLevel': {
-            'ActivityMetrics': {
-              'IsEnabled': True
-            },
-            'BucketLevel': {
-                'ActivityMetrics': {
-                    'IsEnabled': True
-                }
-            }
-        },
-        'DataExport': {
-            'S3BucketDestination': {
-                'OutputSchemaVersion': 'V_1',
-                'Format': 'CSV',
-                'AccountId': '{{555555555555}}',
-                'Arn': '{{arn:aws:s3:::my-export-bucket}}',
-                'Prefix': '{{storage-lens-exports/}}'
-            },
-            'StorageLensTableDestination': {
-                'IsEnabled': True
-            }
-        },
-        'IsEnabled': True
-    }
-)
+aws s3control get-storage-lens-configuration --account-id={{222222222222}} --config-id={{your-configuration-id}} --region={{us-east-1}}
 ```
-
-For more information about using the AWS SDKs, see [AWS SDKs and tools](https://aws.amazon.com/developer/tools/).
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-lens-s3-tables-export.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-lens-s3-tables-export.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - The source marks user input placeholders with `{{...}}`; they are kept verbatim.
 - The source's "Next steps" link list is omitted.
-- Caution: `put-storage-lens-configuration` submits the whole configuration for the given `--config-id`. The S3 Tables variant page of this skill (https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens-disabling.html, retrieved 2026-12-02) states that the operation "replaces the entire configuration" and says to include the dashboard's existing settings, such as its scope, advanced tier categories, CloudWatch publishing, and export destination. Do the same before you run the example against an existing dashboard.
+- Omitted: the "Enable S3 Tables export using the AWS CLI" and "Enable S3 Tables export using the AWS SDKs" sections (the `put-storage-lens-configuration` and Boto3 `put_storage_lens_configuration` examples and their text), because `put-storage-lens-configuration` replaces the entire configuration (https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens-disabling.html, retrieved 2026-12-02: "The `put-storage-lens-configuration` operation replaces the entire configuration.") and the example does not include the existing settings of a dashboard.
+- Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage_lens_viewing.html (retrieved 2026-12-02): the AWS CLI and SDK examples of the source are omitted, so the read-only command that retrieves an S3 Storage Lens configuration is borrowed from the page "View an Amazon S3 Storage Lens dashboard configuration details" of this skill.
 
 ## Related
 

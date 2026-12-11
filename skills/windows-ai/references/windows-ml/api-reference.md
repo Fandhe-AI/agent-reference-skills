@@ -22,7 +22,8 @@ with initialize(options=InitializeOptions.ON_NO_MATCH_SHOW_UI):
 - C# uses `Microsoft.ML.OnnxRuntime` for inference; C++ uses the ONNX Runtime C API directly; Python uses the `onnxruntime-windowsml` wheel.
 - Python: registration is separate between native and Python ONNX Runtime environments — register EPs via the Python API directly, not native calls. Also remove the `msvcp140.dll` packed by `pywinrt`'s `winrt-runtime` package to avoid conflicts, and install the missing VC++ redistributable.
 
-- Experimental native Runtime, Text Generation, and Speech Recognition APIs: for native C/C++ scenarios needing explicit runtime, pipeline, stage, and tensor control, plus higher-level workflows for generating text with your own language model and recognizing speech with your own Whisper model. They ship in the `Microsoft.Windows.AI.MachineLearning` NuGet package; Python uses the `windowsml.runtime` and `windowsml.tasks` projections.
+- Experimental native Runtime, Text Generation, and Speech Recognition APIs: for native C/C++ scenarios needing explicit runtime, pipeline, stage, and tensor control, see the [Windows ML Runtime API overview](./runtime-overview.md); higher-level workflows composed over those primitives are the Windows ML Task APIs (Task APIs overview: https://learn.microsoft.com/en-us/windows/ai/new-windows-ml/tasks/overview, not distilled in this skill). They ship in the `Microsoft.Windows.AI.MachineLearning` NuGet package; Python uses the `windowsml.runtime` and `windowsml.tasks` projections.
+- Source: https://learn.microsoft.com/en-us/windows/ai/new-windows-ml/api-reference (retrieved 2026-12-10; page updated 2026-11-18)
 
 ## Related
 

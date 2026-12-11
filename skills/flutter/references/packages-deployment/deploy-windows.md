@@ -31,7 +31,7 @@ Valid package formats: **.msix**, **.msixbundle**, **.msixupload**, **.appx**, *
 ### Continuous deployment
 
 - Codemagic CI/CD uses the `msix` pub package to package, via the Codemagic Workflow Editor or `codemagic.yaml`, and publishes through the Partner Center submission API (requires associating the Azure Active Directory and Partner Center accounts).
-- GitHub Actions can use the Microsoft Dev Store CLI (`msstore`), installed by the `setup-msstore-cli` action. The project's `pubspec.yaml` must contain an appropriate `msix_config` node. Environment secrets `AZURE_AD_TENANT_ID`, `AZURE_AD_ClIENT_ID`, `AZURE_AD_CLIENT_SECRET` and `SELLER_ID` (Dev Center **Account Settings** > **Organization Profile** > **Legal Info**) are required. The application must already exist in the Dev Center with at least one complete submission, and `msstore init` must be run once within the repository.
+- GitHub Actions can use the Microsoft Dev Store CLI (`msstore`), installed by the `setup-msstore-cli` action. The project's `pubspec.yaml` must contain an appropriate `msix_config` node. Environment secrets `AZURE_AD_TENANT_ID`, `AZURE_AD_CLIENT_ID`, `AZURE_AD_CLIENT_SECRET` and `SELLER_ID` (Dev Center **Account Settings** > **Organization Profile** > **Legal Info**) are required. The application must already exist in the Dev Center with at least one complete submission, and `msstore init` must be run once within the repository.
 
 ```yaml
 - uses: microsoft/setup-msstore-cli@3b2ec9136230357ce9abc02b9d056626fb248d3f # v1
@@ -39,7 +39,7 @@ Valid package formats: **.msix**, **.msixbundle**, **.msixupload**, **.appx**, *
 - name: Configure the Microsoft Store CLI
   env:
     AZURE_AD_TENANT_ID: ${{ secrets.AZURE_AD_TENANT_ID }}
-    AZURE_AD_CLIENT_ID: ${{ secrets.AZURE_AD_ClIENT_ID }}
+    AZURE_AD_CLIENT_ID: ${{ secrets.AZURE_AD_CLIENT_ID }}
     AZURE_AD_CLIENT_SECRET: ${{ secrets.AZURE_AD_CLIENT_SECRET }}
     SELLER_ID: ${{ secrets.SELLER_ID }}
   run: msstore reconfigure --tenantId "$env:AZURE_AD_TENANT_ID" --clientId "$env:AZURE_AD_CLIENT_ID" --clientSecret "$env:AZURE_AD_CLIENT_SECRET" --sellerId "$env:SELLER_ID"

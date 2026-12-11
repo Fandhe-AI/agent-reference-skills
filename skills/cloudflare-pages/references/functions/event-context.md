@@ -8,7 +8,7 @@ The `context` object passed to every `onRequest*` handler, and the type of its `
 
 ## Signature / Usage
 
-With a dynamic route `/users/[user].js`, a visit to `/users/nevi` makes `context.params` equal `{ user: "nevi" }`:
+With a dynamic route `functions/users/[user].js`, a visit to `/users/nevi` makes `context.params` equal `{ user: "nevi" }`:
 
 ```js
 export function onRequest(context) {

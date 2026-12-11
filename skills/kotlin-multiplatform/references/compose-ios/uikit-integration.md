@@ -117,7 +117,7 @@ UIKitView(
 
 The page also contains an advanced `RealDeviceCamera` composable (photo capture with `AVCapturePhotoOutput`, GPS metadata, a native `UIView` preview) and an advanced `WebViewWithDelegate` composable (`WKNavigationDelegateProtocol` plus `update`). See the source page and the ImageViewer sample for full code.
 
-### Size Compose views to fit their content (EAP)
+### Size Compose views to fit their content (Experimental)
 
 A Compose view can report its preferred size through `sizeThatFits()`; no separate sizing configuration is needed. This sizing example uses a Kotlin function `MainComposeView()` defined in `main.ios.kt`:
 
@@ -189,8 +189,8 @@ If your Kotlin function returns a `UIViewController`, add it to a container view
 - To test the camera examples on a real device, add the `NSCameraUsageDescription` key to the app's `Info.plist` file. Without it, the app will crash at runtime.
 - In `WebViewWithDelegate`, the delegate object is `remember`ed across recompositions, and `update` reloads the page when the requested URL changes.
 - Distinct from the apple-uikit skill, which covers UIKit APIs themselves; this page covers only the Compose Multiplatform side (`UIKitView`, `ComposeUIViewController`). Common Compose UI APIs belong to the android-compose-ui skill.
-- Content-based sizing via `sizeThatFits()` is labelled EAP in the docs at this pin (Compose Multiplatform 1.13.0-beta02), not the stable 1.12.2 release. The code blocks above are verbatim from the source page.
-- Source: https://github.com/JetBrains/kotlin-multiplatform-dev-docs/blob/54ca714a853f25f193b016207b89e09edfded5e6/topics/compose/ios/compose-uikit-integration.md (pinned, fetched 2026-11-14)
+- Content-based sizing (`sizeThatFits()`) is labelled Experimental in the docs at this pin (previously EAP; Compose Multiplatform 1.13.0 is stable). The code blocks above are verbatim from the source page.
+- Source: https://github.com/JetBrains/kotlin-multiplatform-dev-docs/blob/0786b7cdaa9ce828bc12f6b630a1191ae05dd354/topics/compose/ios/compose-uikit-integration.md (pinned, fetched 2026-12-10)
 
 ## Related
 

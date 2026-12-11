@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud netapp kms-configs create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud netapp kms-configs create - create a Cloud NetApp Volumes KMS Config
@@ -32,7 +34,8 @@ EXAMPLES
         $ gcloud netapp kms-configs create KMS_CONFIG \
           --location=us-central1 --kms-location=northamerica-northeast1 \
           --kms-project=kms-project1 --kms-keyring=kms-keyring21 \
-          --kms-key=crypto-key1
+          --kms-key=crypto-key1 \
+          --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Kms config resource - The KMS Config to create The arguments in this group
@@ -142,6 +145,8 @@ NOTES
 
 ### gcloud netapp kms-configs delete
 
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder, and adds `--location=LOCATION`, which the SYNOPSIS requires; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud netapp kms-configs delete - delete a Cloud NetApp Volumes KMS Config
@@ -157,12 +162,16 @@ EXAMPLES
     The following command deletes a KMS Config instance named KMS_CONFIG in the
     default netapp/location.
 
-        $ gcloud netapp kms-configs delete KMS_CONFIG
+        $ gcloud netapp kms-configs delete KMS_CONFIG \
+            --project=PROJECT_ID \
+            --location=LOCATION
 
     To delete a KMS Config named KMS_CONFIG asynchronously, run the following
     command:
 
-        $ gcloud netapp kms-configs delete KMS_CONFIG --async
+        $ gcloud netapp kms-configs delete KMS_CONFIG --async \
+            --project=PROJECT_ID \
+            --location=LOCATION
 
 POSITIONAL ARGUMENTS
      Kms config resource - The KMS Config to delete The arguments in this group
@@ -218,6 +227,8 @@ NOTES
 
 ### gcloud netapp kms-configs describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder, and adds `--location=LOCATION`, which the SYNOPSIS requires with the short ID, for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud netapp kms-configs describe - show metadata for a Cloud NetApp
@@ -234,13 +245,16 @@ EXAMPLES
     The following command gets metadata using describe for a KMS Config
     instance named KMS_CONFIG in the default netapp/location.
 
-        $ gcloud netapp kms-configs describe KMS_CONFIG
+        $ gcloud netapp kms-configs describe KMS_CONFIG \
+            --project=PROJECT_ID \
+            --location=LOCATION
 
     To get metadata on a KMS Config named KMS_CONFIG in a specified location,
     run:
 
         $ gcloud netapp kms-configs describe KMS_CONFIG \
-          --location=us-central1s
+          --location=us-central1s \
+          --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Kms config resource - The KMS Config to describe. The arguments in this
@@ -293,10 +307,13 @@ Adapted (not in the official docs): runnable form of the example(s) above: the c
 
 ```bash
 gcloud netapp kms-configs describe KMS_CONFIG \
-    --location=us-central1
+    --location=us-central1 \
+    --project=PROJECT_ID
 ```
 
 ### gcloud netapp kms-configs encrypt
+
+Adapted (not in the official docs): in this help text, the `encrypt` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -316,7 +333,8 @@ EXAMPLES
     The following command encrypts the existing volumes with the desired KMS
     Config instance named KMS_CONFIG using specified project and location.
 
-        $ gcloud netapp kms-configs encrypt KMS_CONFIG --location=us-central1
+        $ gcloud netapp kms-configs encrypt KMS_CONFIG --location=us-central1 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Kms config resource - The KMS Config used to encrypt The arguments in this
@@ -464,7 +482,7 @@ NOTES
 
 ### gcloud netapp kms-configs update
 
-Adapted (not in the official docs): in this help text, the `--clear-labels` examples in the flag descriptions add the arguments that the SYNOPSIS requires (`KMS_CONFIG --location=LOCATION`); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `--clear-labels` examples in the flag descriptions add the arguments that the SYNOPSIS requires and the target project (`KMS_CONFIG_ID --location=LOCATION --project=PROJECT_ID`); the `update` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -488,7 +506,8 @@ EXAMPLES
         $ gcloud netapp kms-configs update KMS_CONFIG \
           --location=us-central1 --kms-location=europe-southwest1 \
           --kms-project=new-kms-project --kms-keyring=kms-keyring2 \
-          --kms-key=crypto-key2
+          --kms-key=crypto-key2 \
+          --project=PROJECT_ID
 
     To update a KMS Config named KMS_CONFIG asynchronously, run the following
     command:
@@ -496,7 +515,8 @@ EXAMPLES
         $ gcloud netapp kms-configs update KMS_CONFIG --async \
           --location=us-central1 --kms-location=europe-southwest1 \
           --kms-project=new-kms-project --kms-keyring=kms-keyring2 \
-          --kms-key=crypto-key2
+          --kms-key=crypto-key2 \
+          --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Kms config resource - The KMS Config to update The arguments in this group
@@ -556,11 +576,11 @@ FLAGS
 
           For example, to remove all labels:
 
-              $ gcloud netapp kms-configs update KMS_CONFIG --location=LOCATION --clear-labels
+              $ gcloud netapp kms-configs update KMS_CONFIG_ID --location=LOCATION --project=PROJECT_ID --clear-labels
 
           To remove all existing labels and create two new labels, foo and baz:
 
-              $ gcloud netapp kms-configs update KMS_CONFIG --location=LOCATION --clear-labels \
+              $ gcloud netapp kms-configs update KMS_CONFIG_ID --location=LOCATION --project=PROJECT_ID --clear-labels \
                 --update-labels foo=bar,baz=qux
 
        --remove-labels=[KEY,...]
@@ -624,6 +644,8 @@ NOTES
 
 ### gcloud netapp kms-configs verify
 
+Adapted (not in the official docs): in this help text, the `verify` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud netapp kms-configs verify - verify that the Cloud NetApp Volumes KMS
@@ -641,7 +663,8 @@ EXAMPLES
     The following command verifies that the KMS Config instance named
     KMS_CONFIG is reachable using specified location.
 
-        $ gcloud netapp kms-configs verify KMS_CONFIG --location=us-central1
+        $ gcloud netapp kms-configs verify KMS_CONFIG --location=us-central1 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Kms config resource - The KMS Config used to verify The arguments in this
@@ -782,12 +805,56 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud netapp kms-configs create` | `KMS_CONFIG` | POSITIONAL ARGUMENTS | ID of the kms\_config or fully qualified identifier for the kms\_config. |
+| `gcloud netapp kms-configs create` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location of the kms\_config. |
+| `gcloud netapp kms-configs create` | `--kms-key=KMS_KEY` | REQUIRED FLAGS | ID of the kms\_key or fully qualified identifier for the kms\_key. |
+| `gcloud netapp kms-configs create` | `--kms-keyring=KMS_KEYRING` | REQUIRED FLAGS | The KMS keyring of the kms\_key |
+| `gcloud netapp kms-configs create` | `--kms-location=KMS_LOCATION` | REQUIRED FLAGS | The Cloud location for the kms\_key. |
+| `gcloud netapp kms-configs create` | `--kms-project=KMS_PROJECT` | REQUIRED FLAGS | The Cloud project for the kms\_key. |
+| `gcloud netapp kms-configs create` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud netapp kms-configs create` | `--description=DESCRIPTION` | OPTIONAL FLAGS | A description of the Cloud NetApp KMS Config |
+| `gcloud netapp kms-configs create` | `--labels=[KEY=VALUE,...]` | OPTIONAL FLAGS | List of label KEY=VALUE pairs to add. |
+| `gcloud netapp kms-configs delete` | `KMS_CONFIG` | POSITIONAL ARGUMENTS | ID of the kms\_config or fully qualified identifier for the kms\_config. |
+| `gcloud netapp kms-configs delete` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location of the kms\_config. |
+| `gcloud netapp kms-configs delete` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud netapp kms-configs describe` | `KMS_CONFIG` | POSITIONAL ARGUMENTS | ID of the kms\_config or fully qualified identifier for the kms\_config. |
+| `gcloud netapp kms-configs describe` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location of the kms\_config. |
+| `gcloud netapp kms-configs encrypt` | `KMS_CONFIG` | POSITIONAL ARGUMENTS | ID of the kms\_config or fully qualified identifier for the kms\_config. |
+| `gcloud netapp kms-configs encrypt` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location of the kms\_config. |
+| `gcloud netapp kms-configs encrypt` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud netapp kms-configs list` | `--location=LOCATION` | FLAGS | ID of the location or fully qualified identifier for the location. |
+| `gcloud netapp kms-configs list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud netapp kms-configs list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud netapp kms-configs list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud netapp kms-configs list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud netapp kms-configs list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud netapp kms-configs update` | `KMS_CONFIG` | POSITIONAL ARGUMENTS | ID of the kms\_config or fully qualified identifier for the kms\_config. |
+| `gcloud netapp kms-configs update` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location of the kms\_config. |
+| `gcloud netapp kms-configs update` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud netapp kms-configs update` | `--description=DESCRIPTION` | FLAGS | A description of the Cloud NetApp KMS Config |
+| `gcloud netapp kms-configs update` | `--update-labels=[KEY=VALUE,...]` | FLAGS | List of label KEY=VALUE pairs to update. |
+| `gcloud netapp kms-configs update` | `--clear-labels` | FLAGS | Remove all labels. |
+| `gcloud netapp kms-configs update` | `--remove-labels=[KEY,...]` | FLAGS | List of label keys to remove. |
+| `gcloud netapp kms-configs update` | `--kms-key=KMS_KEY` | FLAGS | ID of the kms\_key or fully qualified identifier for the kms\_key. |
+| `gcloud netapp kms-configs update` | `--kms-keyring=KMS_KEYRING` | FLAGS | The KMS keyring of the kms\_key |
+| `gcloud netapp kms-configs update` | `--kms-location=KMS_LOCATION` | FLAGS | The Cloud location for the kms\_key. |
+| `gcloud netapp kms-configs update` | `--kms-project=KMS_PROJECT` | FLAGS | The Cloud project for the kms\_key. |
+| `gcloud netapp kms-configs verify` | `KMS_CONFIG` | POSITIONAL ARGUMENTS | ID of the kms\_config or fully qualified identifier for the kms\_config. |
+| `gcloud netapp kms-configs verify` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location of the kms\_config. |
+
 ## Notes
 
-- Corrected from the official docs (labels examples in flag descriptions): the `--clear-labels` examples in the flag descriptions of `gcloud netapp kms-configs update` (added: `KMS_CONFIG --location=LOCATION`) give only the command and the labels flags, without the resource and the arguments that the SYNOPSIS requires (they are the common labels help of gcloud); the examples here add them as the SYNOPSIS placeholders. Replace them with your values.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `encrypt` / `update` / `verify` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Examples that omit the `--location` of the resource that the SYNOPSIS requires (gcloud 593.0.0 otherwise fails with "Error parsing [...]") add `--location=LOCATION`.
+- Corrected from the official docs (labels examples in flag descriptions): the `--clear-labels` examples in the flag descriptions of `gcloud netapp kms-configs update` (added: `KMS_CONFIG_ID --location=LOCATION --project=PROJECT_ID`) give only the command and the labels flags, without the resource and the arguments that the SYNOPSIS requires (they are the common labels help of gcloud); the examples here add them as the SYNOPSIS placeholders, plus `--project=PROJECT_ID` so that the command does not act on the `core/project` property. Replace them with your values.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it. Those that omit the `--location` that the SYNOPSIS requires with the short ID (gcloud 593.0.0 otherwise fails with "Error parsing [...]") add `--location=LOCATION`.
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Corrected from the official docs (runnable form only; the help text above is verbatim): the `describe` example in a specified location passes `--location=us-central1s`, which is not a Google Cloud region (a typo of `us-central1`, the location of the `create` and `encrypt` examples on this page); the runnable form uses `--location=us-central1`.
-- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: beta, ga.
+- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the `describe` example in a specified location passes `--location=us-central1s`, which is not a Google Cloud region (a typo of `us-central1`, the location of the `create` and `encrypt` examples on this page); the runnable form uses `--location=us-central1`.
+- Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/netapp/kms-configs (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)

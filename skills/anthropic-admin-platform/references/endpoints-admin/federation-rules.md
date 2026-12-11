@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/api/organization/federation/rules, https://platform.claude.com/docs/en/api/organization/federation/rules/create, https://platform.claude.com/docs/en/api/organization/federation/rules/list, https://platform.claude.com/docs/en/api/organization/federation/rules/retrieve, https://platform.claude.com/docs/en/api/organization/federation/rules/update, https://platform.claude.com/docs/en/api/organization/federation/rules/archive, https://platform.claude.com/docs/en/api/organization/federation/rules/workspaces/add, https://platform.claude.com/docs/en/api/organization/federation/rules/workspaces/list, https://platform.claude.com/docs/en/api/organization/federation/rules/workspaces/remove / last verified: 2026-10-16 -->
+<!-- source: https://platform.claude.com/docs/en/api/organization/federation/rules, https://platform.claude.com/docs/en/api/organization/federation/rules/create, https://platform.claude.com/docs/en/api/organization/federation/rules/list, https://platform.claude.com/docs/en/api/organization/federation/rules/retrieve, https://platform.claude.com/docs/en/api/organization/federation/rules/update, https://platform.claude.com/docs/en/api/organization/federation/rules/archive, https://platform.claude.com/docs/en/api/organization/federation/rules/workspaces/add, https://platform.claude.com/docs/en/api/organization/federation/rules/workspaces/list, https://platform.claude.com/docs/en/api/organization/federation/rules/workspaces/remove / last verified: 2026-12-10 -->
 
 # Federation Rules Admin API
 
@@ -88,6 +88,8 @@ List `limit`/`page` are accepted but have no effect; only explicit per-workspace
 - Well-known shared issuers (GitHub Actions, GitLab, Buildkite, Terraform Cloud, Google) must have `match` constrain tenant identity (identity claim, tenant-pinning `subject_prefix`, or CEL `condition`); a constant-true `condition` is rejected.
 - Token exchange resolves a single enabled workspace per call; the target service account must be a member of that workspace (implicitly a member of the default workspace) except for legacy `workspace_id`-only rules.
 - Archive clears `workspace_id`/`workspace_ids`; already-minted tokens remain valid until expiry. All archive/enable/disable operations are idempotent.
+- Errors: `sandbox_egress_restricted` (403; the request came from a Claude sandbox with restricted network access, send it from outside or from a sandbox with unrestricted network access).
+- Source: https://platform.claude.com/docs/en/api/organization/federation/rules (and sibling pages) (retrieved 2026-12-10)
 
 ## Related
 

@@ -88,6 +88,15 @@ console.log({
 });
 ```
 
+Enable / disable / check via the Cloudflare CLI (`cf`):
+
+```sh
+cf d1 edit <DATABASE_ID> --read-replication-mode auto
+cf d1 create --name <DATABASE_NAME> --read-replication-mode auto
+cf d1 edit <DATABASE_ID> --read-replication-mode disabled
+cf d1 get <DATABASE_ID> --fields read_replication
+```
+
 Enable / disable / check via REST API (`D1:Edit` for PUT, `D1:Read` for GET):
 
 ```sh
@@ -110,11 +119,12 @@ Session starts: `withSession()` = `withSession("first-unconstrained")` (any inst
 
 ## Notes
 
+- Source: https://developers.cloudflare.com/d1/best-practices/read-replication/ (cloudflare-docs production `9849621`, retrieved 2026-12-10).
 - Enable in the dashboard: D1 > database > Settings > Enable Read Replication, or via REST (`read_replication.mode: auto`).
 - All write queries are still forwarded to the primary. Read replication only improves read response time.
 - Replicas are created in every supported region, including the primary's region: ENAM, WNAM, WEUR, EEUR, APAC, OC. Locations are subject to change.
 - Sessions API gives sequential consistency using bookmarks (global order of operations; the replica waits until it is at least as up-to-date as the bookmark). Properties: monotonic reads, monotonic writes, writes follow reads, read my own writes.
-- `served_by_region` and `served_by_primary` are present for all remote D1 requests (with or without replication or Sessions API); they are `undefined` under `wrangler dev`.
+- `served_by_region` and `served_by_primary` are present for all remote D1 requests (with or without replication or Sessions API); they are `undefined` during local development (`cf dev` or `wrangler dev`).
 - Disabling takes up to 24 hours for replicas to stop processing requests. Sessions API works with databases without read replication, so it is safe to keep the code.
 - Pricing: no extra storage or compute cost; billing is the same `rows_read` / `rows_written` usage.
 - Known limitation: the Sessions API is only available via the D1 Worker Binding, not the REST API.

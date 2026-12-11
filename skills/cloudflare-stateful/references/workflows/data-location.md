@@ -37,6 +37,27 @@ Set `jurisdiction` on a Workflow so its instances run and store data only within
 - Removing `jurisdiction` from configuration keeps the existing jurisdiction.
 - `jurisdiction` cannot be combined with `script_name`; set it on the Worker that defines the Workflow.
 - Local development ignores `jurisdiction`. `wrangler workflows describe` shows a Workflow's jurisdiction.
+- Cloudflare CLI (`cf`): set `jurisdiction` on `exports.workflow()` in `cloudflare.config.ts`; `cf deploy` creates the Workflow in that jurisdiction. If an existing Workflow has a different jurisdiction, `cf deploy` and `cf workers versions create` stop before uploading your Worker; to change it, rename the Workflow or delete the existing one first (`cf workflows delete <WORKFLOW_NAME>`, which also deletes its instances). `cf workflows get <WORKFLOW_NAME>` shows the jurisdiction.
+
+```ts
+import { defineConfig, exports } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+export default defineConfig({
+	worker: {
+		name: "my-worker",
+		entrypoint,
+		compatibilityDate: "2026-12-10",
+		exports: {
+			MyWorkflow: exports.workflow({
+				name: "my-workflow",
+				jurisdiction: "eu",
+			}),
+		},
+	},
+});
+```
+- Source: https://developers.cloudflare.com/workflows/reference/data-location/index.md (cloudflare-docs production 9849621, fetched 2026-12-10)
 
 ## Related
 

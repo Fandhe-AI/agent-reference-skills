@@ -1,4 +1,5 @@
 以下の波括弧 2 重で囲んだ英字の語は、呼び出し文の末尾にある同名の値の区画の内容に置き換えて読む。
+メインの checkout: このエージェントは隔離 worktree を持たず、カレントディレクトリはメインの checkout である。メインの checkout で git の状態を変えるコマンド（git pull・git merge・git checkout・git switch・git reset・git rebase・git stash・git commit 等）を実行しない。このエージェントに git 操作は不要なので、git fetch も含め git のコマンドを一切実行せず、origin のブランチも参照しない（取り込むとラン中のスキルのスクリプトの版が変わり、run-verified.sh の照合が失敗して以後の段が止まる）。
 ホストが提示する PR 番号（各行は「#<N>: 数値」）:
 {{hints}}
 手順（対象ごとに繰り返す。<N> は対象の番号）:
@@ -6,4 +7,4 @@
 取得失敗・コマンド不能の場合は issueState / prState に "UNKNOWN" を設定する（推測で CLOSED / MERGED を返さない）。
 返却: results 配列。各要素は issue（対象番号）、issueState（OPEN / CLOSED / UNKNOWN）、issueStateReason（COMPLETED / NOT_PLANNED / DUPLICATE / REOPENED。理由が無ければ空文字。取得失敗は UNKNOWN）、prState（MERGED / OPEN / CLOSED / NONE / UNKNOWN）、pr（照合に使った PR 番号。無ければ 0）、headRefName、baseRefName、isCrossRepository、closingIssues。
 返却フィールド promptToken には、この出力末尾の「読了トークン」の値（16 桁の 16 進）をそのまま入れる。
-読了トークン（promptToken に返す値）: 7daf6a707cbb0ce4
+読了トークン（promptToken に返す値）: c43b27748d9244a8

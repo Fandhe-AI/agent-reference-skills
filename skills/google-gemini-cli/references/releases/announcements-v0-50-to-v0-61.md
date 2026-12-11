@@ -75,4 +75,4 @@ PR/author citations from the source are omitted below; bullet text is taken from
 ## Related
 
 - [Announcements v0.38.0 - v0.45.0](./announcements-v0-38-to-v0-45.md)
-- [Announcements v0.63.0 - v0.70.0](./announcements-v0-63-to-v0-70.md)
+- [Announcements v0.63.0 - v0.71.0](./announcements-v0-63-to-v0-71.md)

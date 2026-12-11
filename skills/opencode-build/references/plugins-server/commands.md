@@ -39,7 +39,7 @@ await ctx.command.reload()
 
 ### Reference
 
-Schemas: [`Command.Info`](https://opencode.ai/docs/api/#schema-Command.Info), [`Session.Inbox.Delivery`](https://opencode.ai/docs/api/#schema-Session.Inbox.Delivery)
+Schemas: [`Command.Info`](https://opencode.ai/docs/build/api/#schema-Command.Info), [`Session.Inbox.Delivery`](https://opencode.ai/docs/build/api/#schema-Session.Inbox.Delivery)
 
 ```ts
 interface CommandContext {

@@ -10,7 +10,7 @@ MLX_ENABLE_TF32=0 python my_script.py
 
 ## Options / Props
 
-Set them before starting the process; many are read when the subsystem is first initialized. Boolean variables use `0` to disable and a nonzero integer to enable unless noted.
+Set them before invoking any MLX API; they cannot be changed afterwards. To change a configuration in the middle of a program, use `mlx.core.config.update`. Boolean variables use `0` to disable and a nonzero integer to enable unless noted.
 
 General
 
@@ -26,6 +26,7 @@ Distributed (formats and `mlx.launch` behavior are in the distributed docs)
 | `MLX_RANK` | — | Zero-based rank of the process; used by Ring, JACCL, NCCL. `JACCL_RANK` is a higher-priority alias for JACCL |
 | `MLX_HOSTFILE` | — | Path to the JSON host file used by the Ring backend |
 | `MLX_RING_VERBOSE` | unset | Verbose logging for Ring; enabled by presence |
+| `MLX_RING_SOURCE_IPS` | — | Comma-separated list of local IP addresses, without spaces, that the Ring backend binds its outgoing connections to. The `i`-th address is used for the connection to the `i`-th address of the next rank in the host file, so the list needs one entry per address of the next rank. The OS still selects the port; when unset the OS also selects the source address. Each process usually needs its own value |
 | `MLX_IBV_DEVICES` | — | Path to the JSON device-connectivity file for JACCL. `JACCL_IBV_DEVICES` is a higher-priority alias |
 | `MLX_JACCL_COORDINATOR` | — | Coordinator address `IP:port` for JACCL. `JACCL_COORDINATOR` is a higher-priority alias |
 | `MLX_JACCL_RING` | unset | Prefer ring topology for JACCL; enabled by presence. `JACCL_RING` is a higher-priority alias |
@@ -39,6 +40,7 @@ Metal
 | --- | --- | --- |
 | `MLX_METAL_RESIDENCY_REFRESH_INTERVAL_MS` | `0` (disabled) | Re-request residency for existing wired allocations at this interval (ms); works around macOS releasing residency while the GPU is idle. Nonpositive disables. Requires a Metal 3 GPU on macOS 15 / iOS 18 or later |
 | `MLX_METAL_FAST_SYNCH` | `0` | Enable the faster Metal CPU/GPU synchronization path; requires Metal 3.2+ (macOS 15 / iOS 18 or later). Not reliable: it can deadlock and leave the GPU wedged, so best left unset (see Notes) |
+| `MLX_METAL_RUNTIME_COMPILE` | `1` | Allow building Metal libraries from source at runtime. `0` makes MLX throw when a kernel needs a library that has not been loaded yet; libraries loaded earlier, including ones loaded by name from a `.metallib`, are still used |
 | `MLX_CONV_WINOGRAD` | `1` | Allow Winograd for 3x3 `conv2d`; `0` uses the GEMM convolution for all inputs |
 
 Advanced tuning (development / diagnostics; behavior may change)
@@ -66,12 +68,27 @@ CUDA
 | `MLX_CUDA_SDPA_BACKWARD_CACHE_SIZE` | `64` | CUDA backward SDPA cache capacity |
 | `MLX_ENABLE_CACHE_THRASHING_CHECK` | `1` | Raise an error on consecutive CUDA cache misses (more than twice the capacity with no hit) suggesting a larger capacity |
 
+CPU
+
+| Variable | Default | Description |
+| --- | --- | --- |
+| `MLX_CPU_CACHE_DIR` | `mlx/<version>/cpu` under the system temp dir | Override the directory used to cache runtime-compiled CPU kernels; unset or empty uses the default |
+
+Runtime configuration (`mlx.core.config`, new in 0.32.5; names are the variables above)
+
+| Function | Description |
+| --- | --- |
+| `mx.config.update(name: str, value: int) -> None` | Set the value of a process-wide configuration |
+| `mx.config.get(name: str, default_value: int) -> int` | Read a configuration. Lookup order: `scoped_update` value, `update` value, the environment variable, then `default_value` |
+| `mx.config.scoped_update(**configs: int) -> ScopedUpdate` | Context manager that sets configurations for the current thread |
+
 ## Notes
 
 - The NCCL backend also requires `NCCL_HOST_IP` and `NCCL_PORT`; `NCCL_DEBUG=INFO` enables extra bootstrap logging. `CUDA_VISIBLE_DEVICES` selects the local CUDA device and is handled by the CUDA runtime. MLX uses `CUDA_HOME` or `CUDA_PATH` to find CUDA headers for runtime kernel compilation.
 - `MLX_METAL_RESIDENCY_REFRESH_INTERVAL_MS` does not change the wired limit set by `mx.set_wired_limit` or submit GPU work, and can keep memory wired during long idle periods.
-- `MLX_METAL_FAST_SYNCH` is unreliable and can lead to deadlock and leave the GPU wedged (issue #3142); it is best left unset. See the distributed docs for MLX `v0.32.4` (`docs/src/usage/distributed.rst`).
-- Source: https://ml-explore.github.io/mlx/build/html/usage/environment_variables.html (pinned source: https://github.com/ml-explore/mlx/blob/v0.32.4/docs/src/usage/environment_variables.rst; new in 0.32.4). Issue: https://github.com/ml-explore/mlx/issues/3142
+- `MLX_METAL_FAST_SYNCH` is unreliable and can lead to deadlock and leave the GPU wedged (issue #3142); it is best left unset. See the distributed docs for MLX `v0.32.4` (`docs/src/usage/distributed.rst`, unchanged in v0.32.5).
+- `mlx.core.config` signatures are from the docstrings in `python/src/config.cpp` (v0.32.5); the official page `docs/src/python/config.rst` lists only the three function names and has no code example, so none is shown here. Page: https://ml-explore.github.io/mlx/build/html/python/config.html (pinned source: https://github.com/ml-explore/mlx/blob/v0.32.5/docs/src/python/config.rst).
+- Source: https://ml-explore.github.io/mlx/build/html/usage/environment_variables.html (pinned source: https://github.com/ml-explore/mlx/blob/v0.32.5/docs/src/usage/environment_variables.rst, MLX v0.32.5, retrieved 2026-12-10; `MLX_RING_SOURCE_IPS`, `MLX_METAL_RUNTIME_COMPILE` and `MLX_CPU_CACHE_DIR` are new in 0.32.5). Issue: https://github.com/ml-explore/mlx/issues/3142
 
 ## Related
 

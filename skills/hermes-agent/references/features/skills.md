@@ -2,9 +2,9 @@
 
 Skills are on-demand knowledge documents following the agentskills.io open standard. They live in `~/.hermes/skills/` and are loaded progressively to minimise token usage.
 
-## Install from the website
+## Desktop install links
 
-Each installable card on the public Skills Hub has an **Install in Hermes** button that opens Hermes Desktop with a source-qualified target (`official/...` for optional skills, `clawhub/...` for ClawHub, an explicit repository path for bundled skills). The card's CLI command uses the same target:
+Skill cards on the Hermes Marketplace (https://hermes-agent.nousresearch.com/marketplace) have an **Install in Hermes** button that opens Hermes Desktop with a source-qualified target (`official/...` for optional skills, `clawhub/...` for ClawHub, an explicit repository path for bundled skills). The card's CLI command uses the same target:
 
 ```text
 hermes://skill/install?identifier=official%2Fsecurity%2F1password
@@ -142,6 +142,8 @@ Agents autonomously create and update skills via the `skill_manage` tool when:
 
 Available actions: `create`, `patch` (preferred), `edit`, `delete`, `write_file`, `remove_file`.
 
+The write-approval gate does not cover direct edits of skill files by the generic file tools or the terminal.
+
 ## Skill Bundles
 
 Group multiple skills under a single slash command for recurring task combinations.
@@ -237,7 +239,7 @@ Skills surface as slash commands (`/skill-name`) and respond to natural language
 - Locking one skill: `hermes curator lock <skill>` (or the lock switch in Desktop) keeps it readable and auto-loadable, but `skill_manage`, `write_file`, `patch` and `terminal` all refuse to change it in every kind of session; your own edits still work. See the curator page, "Locking a skill". `skills.guard_agent_created` is a content scanner, independent of the write-approval gate.
 - Conditional activation example (v0.23.1): a curl-based search skill declaring `fallback_for_toolsets: [web]` stays hidden while the web toolset is available and appears only when it is disabled (the v0.22.2 example used the built-in `duckduckgo-search` skill).
 - Vendor skill repos listed in v0.23.1 as install sources and `trusted`: `wandb/skills`, `qdrant/skills`, `pinecone-io/skills`, `makenotion/skills`, `Airtable/skills`, `Shopify/Shopify-AI-Toolkit`. Official optional skill identifiers are now exemplified by `official/security/1password` and `official/mcp/fastmcp`.
-- Source: https://hermes-agent.nousresearch.com/docs/user-guide/features/skills (pinned to v0.23.1)
+- Source: https://hermes-agent.nousresearch.com/docs/user-guide/features/skills (pinned to v1.0.0, retrieved 2026-12-09)
 
 ## Related
 

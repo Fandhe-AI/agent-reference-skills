@@ -17,7 +17,7 @@ Route (app)
   ├ ◐ /products/[id]    # Fallback row (unlisted IDs)
   ├ ○ /products/1       # Full HTML prerender
   ├ ○ /products/2
-  └ ○ /products/3
+  └ ○ [+10 more paths]
 ```
 
 ## Options / Props
@@ -43,6 +43,7 @@ Route (app)
 - Prerender-blocking errors (`blocking-prerender-runtime`, `blocking-prerender-dynamic`) fire when `fetch()`, `cookies()`, `headers()`, `params`, `searchParams`, or `connection()` are accessed outside `<Suspense>`; fixes are `[stream]` (wrap in `<Suspense>`), `[cache]` (`use cache`), or `[block]` (`instant = false`).
 - Synchronous IO (`Math.random()`, `new Date()`, `crypto.randomUUID()`) also fails the build and cannot be deferred with `instant = false`.
 - Do not deploy builds produced with `--debug-prerender` — they skip production optimizations.
+- When there are more prerendered paths than fit in the route table, Next.js prints a short list ending with `[+N more paths]` (the official example uses `generateStaticParams` returning `products.slice(0, 12)`, so the table shows `/products/1`, `/products/2`, and `[+10 more paths]`; each indented row keeps its symbol).
 - Routes containing cached functions/components can show `Revalidate`/`Expire` columns reflecting the shortest `cacheLife` across all caches in that route (the `default` profile revalidates after 15 minutes; the route's default `expireTime` is one year, shown as `15m` / `1y`).
 
 ## Related

@@ -8,7 +8,7 @@ Minimal `build.gradle.kts` for a Kotlin/JVM console application with `kotlin.tes
 
 ```kotlin
 plugins {
-    kotlin("jvm") version "2.4.21" // Kotlin version to use
+    kotlin("jvm") version "2.5.0" // Kotlin version to use
 }
 
 group = "org.example" // A company name, for example, `org.jetbrains.kotlin`
@@ -38,7 +38,7 @@ Adapted (not in the official docs): adds `application { mainClass.set("MainKt") 
 
 ```kotlin
 plugins {
-    kotlin("jvm") version "2.4.21"
+    kotlin("jvm") version "2.5.0"
     application
 }
 

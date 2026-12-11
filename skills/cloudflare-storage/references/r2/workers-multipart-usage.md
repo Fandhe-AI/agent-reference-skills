@@ -8,7 +8,7 @@ A Worker that exposes an HTTP API (actions `mpu-create`, `mpu-uploadpart`, `mpu-
 
 ## Signature / Usage
 
-Adapted (not in the official docs): added a pre-shared-secret authorization check (403 before any bucket operation) and the `AUTH_KEY_SECRET` binding, and `await` was added to `multipartUpload.abort()` in the `mpu-abort` branch; see Notes.
+Adapted (not in the official docs): added a pre-shared-secret authorization check (403 before any bucket operation) and the `AUTH_KEY_SECRET` binding, see Notes.
 
 ```ts
 interface Env {
@@ -175,7 +175,7 @@ export default {
 } satisfies ExportedHandler<Env>;
 ```
 
-Deploy with `npx wrangler deploy`. Client script (Python) uploading parts through the Worker:
+Deploy with `npx wrangler deploy` (or `cf deploy`). Client script (Python) uploading parts through the Worker:
 
 ```python
 def upload_file(worker_endpoint, filename, partsize):
@@ -210,7 +210,7 @@ def upload_file(worker_endpoint, filename, partsize):
 - Responses carry state: `mpu-create` returns `uploadId`; `mpu-uploadpart` returns the part number and `etag`; the client sends them back when completing.
 - Using multipart through a Worker allows files larger than the Workers request body size limit; each part is still subject to that limit.
 - Minimum part size 5 MB except the last part; the example script uses 10 MB parts and a retry policy.
-- Corrected from the official docs: the `mpu-abort` branch calls `multipartUpload.abort()` without `await`, so the surrounding `try`/`catch` cannot catch a rejected promise (`abort()` returns `Promise<void>`); `await` was added.
+- Source: https://developers.cloudflare.com/r2/api/workers/workers-multipart-usage/ (cloudflare-docs production `9849621`, retrieved 2026-12-10). The official example now writes `await multipartUpload.abort()` in the `mpu-abort` branch itself, so it is no longer a correction. Deploy with `npx wrangler deploy` or `cf deploy`.
 - Adapted from the official docs: added an authorization check; the official example is unauthenticated and must not be deployed as is. Clients must then send `X-Custom-Auth-Key` on every request (add it as `headers=` in the Python `requests` calls).
 - The Python snippet is an excerpt of `upload_file`; the official page also defines the `upload_part` helper it calls.
 - Consider a framework such as Hono for routing as complexity grows.

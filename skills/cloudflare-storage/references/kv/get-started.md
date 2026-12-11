@@ -4,7 +4,7 @@ source: https://developers.cloudflare.com/kv/get-started/
 
 # Getting started
 
-Create a KV namespace, bind it to a Worker, write and read key-value pairs, and deploy, using Wrangler or the dashboard.
+Create a KV namespace, bind it to a Worker, write and read key-value pairs, and deploy, using the Cloudflare CLI (`cf`), Wrangler, or the dashboard.
 
 ## Signature / Usage
 
@@ -52,6 +52,37 @@ Write and read with Wrangler:
 ```sh
 npx wrangler kv key put --binding=USERS_NOTIFICATION_CONFIG "user_1" "enabled"
 npx wrangler kv key get --binding=USERS_NOTIFICATION_CONFIG "user_1" --text
+```
+
+Cloudflare CLI (`cf`) path (use `cf` for new projects):
+
+```sh
+cf init kv-tutorial
+cd kv-tutorial
+cf kv namespaces create --title USERS_NOTIFICATION_CONFIG
+```
+
+```ts
+import { bindings, defineConfig } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+export default defineConfig({
+	worker: {
+		name: "kv-tutorial",
+		entrypoint,
+		compatibilityDate: "<COMPATIBILITY_DATE>",
+		env: {
+			USERS_NOTIFICATION_CONFIG: bindings.kv({ id: "<BINDING_ID>" }),
+		},
+	},
+});
+```
+
+```sh
+cf workers types
+cf kv keys put "user_1" --namespace-id <BINDING_ID> --body "enabled"
+cf kv keys get "user_1" --namespace-id <BINDING_ID> --text
+cf deploy
 ```
 
 Access from a Worker:
@@ -104,6 +135,8 @@ npm run deploy
 
 ## Notes
 
+- Source: https://developers.cloudflare.com/kv/get-started/ (cloudflare-docs production `9849621`, retrieved 2026-12-10). The guide now shows the Cloudflare CLI (`cf`) first and Wrangler second; the `cf` path above is condensed from the official `cf` tabs.
+- `cf kv keys` commands act on the remote namespace by default and require `--namespace-id`; pass `--local` to write local development state (`cf kv keys put "user_1" --namespace-id <BINDING_ID> --body "enabled" --local`). `cf workers types` regenerates `.cloudflare/types/index.d.ts` (`cf dev` and `cf build` also update it). `cf dev` defaults to a local KV simulation; set `dev: { remote: true }` on `bindings.kv()` to use the remote namespace.
 - Binding names are only a reference; the `binding` value must be a valid JavaScript variable name and is available at `env.<BINDING_NAME>`.
 - By default `wrangler kv key put` writes locally; add `--remote` to write to the remote namespace:
 
@@ -119,7 +152,7 @@ npx wrangler kv key put --namespace-id=xxxxxxxxxxxxxxxx "<KEY>" "<VALUE>" --remo
 npx wrangler@latest kv namespace create APP_CONFIG --experimental-mode instant
 ```
 
-Or with the Cloudflare CLI (`cf kv namespaces create --title APP_CONFIG --namespaceMode instant`) or the API (requires the `Workers KV Storage Write` permission):
+Or with the Cloudflare CLI (`cf kv namespaces create --title APP_CONFIG --namespace-mode instant`) or the API (requires the `Workers KV Storage Write` permission):
 
 ```bash
 curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/storage/kv/namespaces" \

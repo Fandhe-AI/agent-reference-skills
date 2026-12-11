@@ -93,6 +93,8 @@ When you delete an Object Lambda Access Point, the Object Lambda Access Point al
 
 When you create an Object Lambda Access Point, Amazon S3 automatically generates an Object Lambda Access Point alias name, as shown in the following example command. To run this command, replace the `{{user input placeholders}}` with your own information. For information about how to create an Object Lambda Access Point by using the AWS CLI, see [To create an Object Lambda Access Point by using the AWS CLI](https://docs.aws.amazon.com/AmazonS3/latest/userguide/olap-create.html#olap-create-cli-specific).
 
+Adapted (not in the official docs): in the example output, `ObjectLambdaAccessPointArn` is written in the Object Lambda Access Point ARN format shown on this page.
+
 ```bash
 aws s3control create-access-point-for-object-lambda --account-id {{111122223333}} --name {{my-object-lambda-access-point}} --configuration file://{{my-olap-configuration.json}}
 {
@@ -131,7 +133,8 @@ The limitations of an Object Lambda Access Point alias are the same as those of 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/olap-use.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/olap-use.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Corrected from the official docs: the ARN prefixes `arn:aws::s3-object-lambda` / `arn:aws::s3` (extra colon) are written as `arn:aws:s3-object-lambda` / `arn:aws:s3`, and the `create-access-point-for-object-lambda` example output shows an Object Lambda Access Point ARN instead of a standard access point ARN, matching the ARN format shown elsewhere on this page.
+- Corrected from the official docs: the source says "Thus, Object Lambda Access Point ARNs begin with `arn:aws::s3-object-lambda`, instead of `arn:aws::s3`"; the same page (https://docs.aws.amazon.com/AmazonS3/latest/userguide/olap-use.html, retrieved 2026-12-02) shows the Object Lambda Access Point ARN as `arn:aws:s3-object-lambda:region:account-id:accesspoint/my-object-lambda-access-point` and an access point ARN as `arn:aws:s3:region:111122223333:accesspoint/my-access-point`, with one colon after `aws`.
+- Adapted (not in the official docs): the source shows `"ObjectLambdaAccessPointArn": "arn:aws:s3:region:111122223333:accesspoint/my-access-point"` in the `create-access-point-for-object-lambda` output; it is written as `arn:aws:s3-object-lambda:region:111122223333:accesspoint/my-object-lambda-access-point` because the same page gives the ARN of an Object Lambda Access Point as `arn:aws:s3-object-lambda:region:account-id:accesspoint/my-object-lambda-access-point` and the command creates the Object Lambda Access Point `my-object-lambda-access-point`.
 
 ## Related
 

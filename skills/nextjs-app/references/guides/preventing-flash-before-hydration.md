@@ -32,7 +32,12 @@ Use a synchronous inline `<script>` (via `dangerouslySetInnerHTML`) that runs du
 - Sync React state (e.g. an accordion's open section) with a **lazy `useState` initializer** reading the same source (`localStorage`) as the inline script so initial state matches the DOM.
 - In development, React Strict Mode's remount resets `<html>`/`<head>`/`<body>` to only JSX-managed attributes, clearing what the script set — re-apply in a `useLayoutEffect` (no-op in production).
 - Inline scripts with `dangerouslySetInnerHTML` are blocked by strict CSPs without `'unsafe-inline'`; use a nonce.
-- Use `headers()`/`cookies()` server-side instead when the date depends on request data, or `useEffect` + `suppressHydrationWarning` for live-updating clocks/timers.
+- Use `headers()`/`cookies()` server-side instead when the date depends on request data. For live-updating clocks/timers, use the same initial value on server and client, then update it in an effect (v16.5 guide; previously `useEffect` + `suppressHydrationWarning`).
+- The reusable `InlineScript` helper (sets `type="text/javascript"` on the server, `type="text/plain"` on the client) is marked `'use client'` (v16.5) so it also works when imported directly by a Server Component.
+- Use the inline-script approach only when the browser-formatted value must be visible before React loads. If the browser can reuse a server-generated value, pass it as a prop; if browser-specific content can wait until hydration, show a server-rendered fallback; for UI subscribing to a changing browser value (e.g. network status) use `useSyncExternalStore` with a server snapshot so hydration starts with the server-rendered value.
+- Rendering client-specific content (v16.5): compute the label once on the server, pass it as `serverLabel`, and render it as the `<Suspense>` fallback of a Client Component that calls `use(browser())` (`browser` from `react-dom`) before formatting the date in the browser. The date can change when React replaces the fallback. A component loaded and first rendered after a click has no server-rendered content to hydrate. The `browser()` API is taken from the official guide and was not checked against `react-dom` types.
+- Why not `useEffect`: React's two-pass rendering example uses the same placeholder on server and during hydration, then updates it in an effect, so the user can see the placeholder first; setting state synchronously in the effect adds a render and triggers the `react-hooks/set-state-in-effect` lint.
+- Source: https://nextjs.org/docs/app/guides/preventing-flash-before-hydration (v16.5.1)
 
 ## Related
 

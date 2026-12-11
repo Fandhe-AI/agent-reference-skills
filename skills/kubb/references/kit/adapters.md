@@ -17,7 +17,10 @@ export const adapterCustom = defineExtension<AdapterCustom>({
   build: () => ({
     document: null,
     async parse(_source) {
-      return ast.factory.createInput({ schemas: [], operations: [] })
+      // Fill schemas and operations from the spec.
+      const node = ast.factory.createInput({ schemas: [], operations: [] })
+
+      return { node, document: null, sources: [] }
     },
     async validate() {
       // Throw here when the spec is invalid.
@@ -49,36 +52,36 @@ export default defineConfig({
 | `name` | `string` | Yes | Unique adapter identifier, filled from `meta.name`. Use the spec identifier, such as `'oas'`. |
 | `meta` | `ExtensionMeta` | No | The `meta` object from the definition, filled by the factory. |
 | `options` | `TOptions` | Yes | The options the factory was called with, before `setup` applies defaults. |
-| `document` | `TDocument \| null` | Yes | The raw parsed source document, for plugins that need direct access. `null` before `parse()`. |
-| `parse` | `(source: AdapterSource, options?: { signal?: AbortSignal; fileRefs?: string[] }) => InputNode \| Promise<InputNode>` | Yes | Convert the spec into the universal AST. When `fileRefs` is set, a `$ref` may only read local files inside those folders, and none when the list is empty. |
-| `validate` | `(input: string, options?: { throwOnError?: boolean }) => Promise<void>` | Yes | Validate the document at a path or URL without running the full pipeline. |
-| `settle` | `() => Promise<void>` | No | Waits for work `parse` left running, such as spec validation in a worker thread. Kubb awaits it before `kubb:build:end`. It must not reject. |
-| `locate` | `(source: string, location: DiagnosticLocation) => { start: number; end: number } \| undefined` | No | Where a diagnostic sits in the source text, for CLI code frames. |
-| `sources` | `Array<string>` | No | The files and URLs the last `parse()` read, such as the files external `$ref`s point at, including any that could not be read. A watcher rebuilds when one of them changes. |
+| `document` | `TDocument \| null` | Yes | Deprecated. The parsed source document of the last `parse()`, `null` before parsing. Return it from `parse` instead. |
+| `parse` | `(source: AdapterSource, options?: { signal?: AbortSignal; harness?: Harness }) => { node, document, sources } \| Promise<{ node, document, sources }>` | Yes | Converts the spec into the AST and returns it as `node`, with the `document` and the `sources` that call read. With `harness`, read every `$ref` file with `harness.read` and every URL with `harness.fetch`, so the security rules of the run apply. Unset, a `$ref` reads any file and host. |
+| `validate` | `(input: string, options?: { throwOnError?: boolean; harness?: Harness }) => Promise<void>` | Yes | Validates the document at a path or URL. `kubb validate` passes `throwOnError: true`, so throw on invalid input. `harness` limits `$ref` reads as in `parse`. |
+| `settle` | `() => Promise<void>` | No | Waits for work `parse` left running, such as validation in a worker. Kubb awaits it before `kubb:build:end`. Must not reject. |
+| `locate` | `(source: string, location: DiagnosticLocation) => { start: number; end: number } \| undefined` | No | Finds a diagnostic in the source text for a CLI code frame, as zero-based UTF-16 offsets with `end` exclusive. |
+| `sources` | `Array<string>` | No | Deprecated. The files and URLs the last `parse()` read. Return them from `parse` instead. |
 
-`locate` receives the local input's source text and a `DiagnosticLocation`, and returns zero-based UTF-16 offsets with an exclusive `end`, or `undefined` when it cannot place that location. Kubb formats the line, column, and frame from that range. The OpenAPI adapter resolves JSON pointers in YAML and JSON. Adapters without `locate` still show diagnostic messages and locations without code frames.
+`AdapterSource` is `{ type: 'path'; path }` or `{ type: 'data'; data; root? }`, where `root` is the folder relative `$ref`s resolve from.
 
-`kubb validate` calls the configured adapter's `validate` method with `throwOnError: true`. Validation errors must throw to fail the command.
+When the input is invalid, throw from `parse()` with a clear message.
 
 ## Adapter naming convention
 
 | Surface | Pattern | Example |
 | --- | --- | --- |
 | npm package | `@<scope>/adapter-<name>` or `kubb-adapter-<name>` | `@kubb/adapter-oas` |
-| Adapter runtime name | The spec identifier (lowercase) | `'oas'` |
-| Factory export | `adapter<Name>` (camelCase) | `adapterOas` |
+| `meta.name` | The spec identifier, in lowercase | `'oas'` |
+| Factory export | `adapter<Name>` | `adapterOas` |
 | Name constant | `adapter<Name>Name` | `adapterOasName` |
-| `AdapterFactoryOptions` alias | `Adapter<Name>` (PascalCase) | `AdapterOas` |
+| `AdapterFactoryOptions` alias | `Adapter<Name>` | `AdapterOas` |
 
 ## Notes
 
-- Source: https://kubb.dev/docs/5.x/reference/kit/adapters (docs/5.x/reference/kit/adapters.md at kubb@5.20.0, retrieved 2026-11-14)
-- For OpenAPI 2.0, 3.0, 3.1, and 3.2 use the official `@kubb/adapter-oas`; `defineConfig` from the `kubb` package sets it when the config has no `adapter`. Write a custom adapter only for other specs (AsyncAPI, GraphQL, JSON Schema, gRPC).
-- `createAdapter` is deprecated. Use `defineExtension` with `kind: 'adapter'`: rename the call and add `kind: 'adapter'`.
+- Source: https://kubb.dev/docs/5.x/reference/kit/adapters (kubb@5.40.0, docs/5.x/reference/kit/adapters.md, retrieved 2026-12-10)
+- For OpenAPI 2.0, 3.0, 3.1, and 3.2 use the official `@kubb/adapter-oas`; `defineConfig` from `kubb/config` sets it when the config has no `adapter`. Write a custom adapter only for other specs (AsyncAPI, GraphQL, JSON Schema, gRPC).
+- `createAdapter` is deprecated (removed in Kubb v6). Use `defineExtension` with `kind: 'adapter'`: rename the call and add `kind: 'adapter'`.
 - Cross-references need no adapter hook: every plugin resolves `$ref` imports through `resolver.imports`, which defaults each ref to its pointer's last segment. An adapter that renames a schema stamps `targetName` on every ref node pointing at it.
-- Migration (5.11 → 5.20): `Adapter` gains optional `settle`, `locate`, and `sources`, and `parse` takes an optional second argument `{ signal, fileRefs }`. `adapter.sources` was added in 5.14.5 (changelog v5.14.5, #4478); the adapter naming convention changed from `adapter-<id>` to the bare spec identifier (docs diff 5.11 → 5.20).
 - Throw from `parse()` with a clear, user-facing message when the input is invalid.
 - Export a `satisfies`-typed name constant so consumers can reuse the runtime name.
+- Migration (5.20 → 5.40): the `security` config option was added in v5.29.0 (#4842); the changelog does not link it to `harness` or to the `parse` return shape, so those two changes are taken from the 5.40 docs and `@kubb/core` type definitions. `parse` now returns `{ node, document, sources }` for that one call; `Adapter.document` and `Adapter.sources` (which follow the last `parse()`) are deprecated and removed in v6 (see `reference/deprecations.md`). Kubb still runs an adapter that returns a bare `InputNode` and then reads the deprecated `document` and `sources`. The `fileRefs` option of `parse` is replaced by `harness` (read `$ref` files with `harness.read`, URLs with `harness.fetch`); `validate` also takes `harness`. The old docs listed `fileRefs`; the 5.40 `@kubb/core` type definitions (`AdapterParseOptions`) contain only `signal` and `harness`.
 
 ## Related
 

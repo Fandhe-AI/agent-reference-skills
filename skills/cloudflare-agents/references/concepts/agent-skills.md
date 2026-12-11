@@ -64,4 +64,6 @@ Skill sources in the Agents SDK:
 ## Related
 
 - [Tools](./tools.md)
+- [Sessions](./sessions.md)
+- [Context](./context.md)
 - [What are agents?](./what-are-agents.md)

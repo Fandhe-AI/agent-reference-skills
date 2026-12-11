@@ -105,6 +105,8 @@ Flavor-specific assets: add the `flavors` subfield to the `assets` field in `pub
 
 ## Notes
 
+- If an existing app still shows its default icon, check the icon references in the merged manifest for the selected build variant, and check `android:roundIcon` if your app specifies it. If the app uses adaptive icons, override the adaptive icon XML or its foreground and background resources in each flavor's `res` directory; replacing the PNG files alone leaves the adaptive icon in place on Android 8.0 and later.
+- Source: https://docs.flutter.dev/deployment/flavors (flutter/website `0a81940`, fetched 2026-12-10).
 - If no flavor is specified during the build, `appFlavor` returns `null`.
 - If your project sets `app_name` with `resValue()` in `build.gradle.kts`, builds with Android Gradle Plugin (AGP) 9.0 or later fail by default with an error such as `Product Flavor <flavor_name> contains custom resource values, but the feature is disabled.` Remove those `resValue()` calls and define `app_name` in `strings.xml` files.
 - While it is possible to set `abiFilters` in product flavors, it is not recommended; prefer `defaultConfig`. When setting `abiFilters` in product flavors, pass `-Pdisable-abi-filtering=true` when running `flutter build` or `flutter run`.

@@ -1,11 +1,12 @@
 ---
 name: hermes-agent
 description: >
-  Hermes Agent v0.23 (Nous Research の AI CLI エージェント)。インストール、
-  CLI コマンド (chat, model, gateway, config, cron, webhook, mcp, skills, profile)、
-  Configuration (Terminal Backends, Memory, TTS/STT, Auxiliary Models, Local Models llama.cpp)、
-  Features (Tools, Skills, Hooks, Delegation, Kanban, Voice Mode, Personality)、
-  Messaging Gateway (Platform Support, Connectors)、Security、Hermes Desktop、Nous Portal。
+  Hermes Agent v1.0 (Nous Research の AI CLI エージェント)。Hermes Desktop/Webapp/Agent
+  Screen/hermes cloud (Backup & Transfer)、インストール、CLI
+  (chat/model/gateway/config/cron/webhook/mcp/skills/profile)、Config (Terminal
+  Backends/Memory/TTS/STT/Auxiliary Models/Local Models
+  llama.cpp)、Tools/Skills/Hooks/Delegation/Kanban/Voice Mode/Personality、Messaging
+  Gateway (Platform Support/Connectors)、Security、Nous Portal。
 user-invocable: false
 ---
 
@@ -15,7 +16,9 @@ Hermes Agent — Nous Research が開発したオープンソース AI CLI エ�
 マルチ LLM プロバイダー対応、メッセージングプラットフォーム統合、MCP 連携、音声モード、スキルシステムを備える。
 CLI 操作・設定カスタマイズ・機能活用・デプロイ時に参照する。
 
-対象: Hermes Agent v0.23.1（2026-11-10、GitHub タグ v0.23.1 の website/docs/）。v0.22.2（2026-10-15）から追従済み（旧版の記述は各ページ Notes の `Migration (v0.22 -> v0.23)` と履歴言及としてのみ残す）。ただし `samples/` のうち v0.22.2 のまま pin を残す 6 件（skills-install / memory-management / docker-terminal / voice-mode / basic-chat / messaging-gateway）は差分がコマンド・設定に影響しないことのみ確認済み。v0.23.1 で改名・削除された機能は各ページ Notes の `Migration (v0.22 -> v0.23)` に記載。v0.23.1 で新設の Packaging & Releases 系 developer-guide ページ（contributing / stable-releases 等）は未収録。
+対象: Hermes Agent v1.0.0（2026-12-08、GitHub タグ v1.0.0 の website/docs/、取得 2026-12-09）。v0.23.1（2026-11-10）から追従済み。旧版（v0.23.1 / v0.22.2）の記述は各ページ Notes の `Migration (v0.22 -> v0.23)` や `v0.23.1 said ...` の履歴言及としてのみ残す。
+
+**未追従 / 据え置き**: v1.0.0 で公式差分が無かったページは再取得せず `Source:` を v0.23.1 の pin のまま据え置いている（`references/architecture/` の大半、`guides/` 一部、`messaging/` の feishu / wecom / weixin / wecom-callback / dingtalk / qqbot、`security/` の egress 系と secrets-command、`developer-guide/` 一部、`reference/` の model-catalog / optional-skills-catalog 等。`grep -rl "pinned to v0.23.1" references` で一覧できる）。`samples/` と `scripts/` は v1.0.0 の差分（コマンド・設定への影響）のみ反映済みで、`scripts/` の一部と `samples/docker-terminal.md` に v0.22.2 時点の注記が残る（コマンド・設定に影響しないことのみ確認、未再取得）。v1.0.0 の新設ページ: `user-guide/backup-and-transfer.md`（`hermes cloud` / Hermes Cloud）、`features/webapp-auth.md`、`features/execution-on-this-computer.md`、`integrations/nemo-relay.md`、`architecture/gateway-ssh-clients.md`。`features/web-dashboard.md` は非推奨で Webapp / Hermes Desktop に置き換え。Packaging & Releases 系 developer-guide ページ（contributing / stable-releases 等）は未収録。
 
 ## ディレクトリ構成
 
@@ -62,6 +65,7 @@ skills/hermes-agent/
       git-worktrees.md
       local-models.md
       import-from-other-agents.md
+      backup-and-transfer.md
       switching-to-source.md
       which-file-does-what.md
       windows-native.md
@@ -104,6 +108,8 @@ skills/hermes-agent/
       codex-app-server-runtime.md
       subscription-proxy.md
       bot-screen.md
+      execution-on-this-computer.md
+      webapp-auth.md
       web-dashboard.md
       extending-the-dashboard.md
     automation/
@@ -179,6 +185,7 @@ skills/hermes-agent/
       api-server.md
       honcho.md
       buzz.md
+      nemo-relay.md
     guides/
       README.md
       mcp-guide.md
@@ -223,6 +230,7 @@ skills/hermes-agent/
       config-backend.md
       gateway-local-sessions.md
       gateway-classic-cli.md
+      gateway-ssh-clients.md
       gateway-command-parity.md
       prompt-assembly.md
       context-compression-and-caching.md
@@ -329,15 +337,15 @@ skills/hermes-agent/
 | インストール、クイックスタート、学習パス、Nix / Termux、更新、サポート対象プラットフォーム階層、公式ドメイン・フィッシング対策 | getting-started | [references/getting-started/README.md](references/getting-started/README.md) |
 | CLI 起動オプション、TUI、スラッシュコマンド、profile コマンド、全 CLI コマンドリファレンス | cli | [references/cli/README.md](references/cli/README.md) |
 | config.yaml 設定、Terminal Backend (Docker/SSH/Modal 等)、モデル設定、managed scope、Remote Config、TTS/STT、Compression | configuration | [references/configuration/README.md](references/configuration/README.md) |
-| Hermes Desktop、Bot Mode、Profiles、Sessions、Docker、Git worktrees、Local Models、Windows、OpenClaw / Claude Code / Codex / Cursor からの移行 (agent-importers, import-agent) | user-guide | [references/user-guide/README.md](references/user-guide/README.md) |
-| Tools & Toolsets、Memory、Skills、MCP、Voice Mode、Plugin Catalog、Browser、Computer Use、Web Dashboard、Personality | features | [references/features/README.md](references/features/README.md) |
+| Hermes Desktop / Webapp、Backup & Transfer（`hermes cloud` / Hermes Cloud）、Bot Mode、Profiles、Sessions、Docker、Git worktrees、Local Models、Windows、OpenClaw / Claude Code / Codex / Cursor からの移行 (agent-importers, import-agent) | user-guide | [references/user-guide/README.md](references/user-guide/README.md) |
+| Tools & Toolsets、Memory、Skills、MCP、Voice Mode、Plugin Catalog、Browser、Computer Use、Agent Screen、Execution on This Computer、Webapp Authentication、Web Dashboard（非推奨）、Personality | features | [references/features/README.md](references/features/README.md) |
 | Cron、Delegation、Kanban、Goals、Hooks、Loops、Heartbeat、Batch、Code Execution | automation | [references/automation/README.md](references/automation/README.md) |
 | Messaging Gateway、各プラットフォーム個別ページ (Telegram / Discord / Slack / WhatsApp / Teams / IRC 等)、サービス管理 | messaging | [references/messaging/README.md](references/messaging/README.md) |
 | セキュリティモデル、Dangerous Command Approval、egress proxy、secrets (Bitwarden / 1Password)、Container Isolation | security | [references/security/README.md](references/security/README.md) |
 | MCP 実践ガイド、Voice Mode、Bedrock / Azure / Gemini / Vertex、OAuth、cron 運用、Tips | guides | [references/guides/README.md](references/guides/README.md) |
-| agent loop、prompt assembly、compression、gateway / session storage / provider runtime、Config Backend、gateway local sessions / classic CLI / command parity 内部 | architecture | [references/architecture/README.md](references/architecture/README.md) |
+| agent loop、prompt assembly、compression、gateway / session storage / provider runtime、Config Backend、gateway local sessions / classic CLI / command parity / SSH clients 内部 | architecture | [references/architecture/README.md](references/architecture/README.md) |
 | plugin 開発、provider / tool / platform adapter 追加、Desktop Plugin SDK、Subagent Lifecycle API、Public Plugin API、browser vault / delegation provider プラグイン、skill 作成 | developer-guide | [references/developer-guide/README.md](references/developer-guide/README.md) |
 | FAQ、env vars、tools / toolsets、MCP config、model catalog、skills catalog、package management | reference | [references/reference/README.md](references/reference/README.md) |
-| Nous Portal、プロバイダー、provider routing、fallback、credential pools、ACP、API server | integrations | [references/integrations/README.md](references/integrations/README.md) |
+| Nous Portal、プロバイダー、provider routing、fallback、credential pools、ACP、API server、NeMo Relay（トレース出力） | integrations | [references/integrations/README.md](references/integrations/README.md) |
 | 典型的な使い方を知りたい（チャット、MCP、音声、Docker、cron、webhook、Python library、移行等） | samples | [samples/README.md](samples/README.md) |
 | インストール・CLI コマンド・ゲートウェイ起動・認証・Cron 等を実行したい | scripts | [scripts/README.md](scripts/README.md) |

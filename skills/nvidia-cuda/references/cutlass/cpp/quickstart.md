@@ -22,7 +22,7 @@ make test_unit -j
 | Item | Value | Description |
 | --- | --- | --- |
 | CUDA Toolkit | 11.4+ (12.0 recommended) | Required for compilation |
-| CMake | 3.18+ | Build system |
+| CMake | 3.19+ | Build system |
 | Host compiler | g++ 7.5.0+ (C++17) | Minimum compiler version |
 | Python | 3.6+ | Required for build scripts / library generation |
 | `CUTLASS_NVCC_ARCHS` | e.g. `50`, `60-61`, `70`, `75`, `80`, `90a`, `100a` | Target architecture(s): Maxwell, Pascal, Volta, Turing, Ampere, Hopper, Blackwell |
@@ -37,6 +37,8 @@ Optional dependencies: cuBLAS, cuDNN v7.6+.
 - The profiler reports runtime, memory bandwidth, and math throughput (GFLOP/s) per kernel invocation.
 - CUTLASS Library (`libcutlass_lib.so`) exposes enumerated kernel types and host-side dispatch for runtime kernel selection.
 - Blackwell SM100 kernels (including FP8 and block-scaled MXFP8 variants) are instantiated through dedicated dispatch policies distinct from the Hopper (SM90) path — see [Blackwell](./blackwell.md) and [Blackwell SM100 GEMM](./blackwell-sm100-gemm.md).
+- v4.9.0 docs state CMake 3.19+ (v4.8.1 docs said 3.18+); `CMakeLists.txt` at both v4.8.1 and v4.9.0 has `cmake_minimum_required(VERSION 3.19 FATAL_ERROR)`.
+- Source: https://github.com/NVIDIA/cutlass/blob/v4.9.0/media/docs/cpp/quickstart.md (tag v4.9.0, retrieved 2026-12-10)
 
 ## Related
 

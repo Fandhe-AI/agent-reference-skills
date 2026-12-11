@@ -453,7 +453,6 @@ These APIs are callable from any network location. However, Amazon S3 does suppo
 - Corrected from the official docs: the source says "The following bucket policy restricts access to only the"; in the first policy under "Example: Restricting access to a specific bucket from a VPC endpoint" the same paragraph says "You can create an endpoint policy" and "To use this endpoint policy", and the statement has `"Principal": "*"`, so the sentence says "endpoint policy".
 - Caution: the Python examples use a `session` object (for example `boto3.Session()`) that the source does not define.
 - Adapted from the official docs: in the `Access-to-specific-VPCE-only` bucket policy, the `/*` of the object ARN is moved outside the placeholder (`{{amzn-s3-demo-bucket2}}/*`); the `Deny` statement in the account-restriction example does not grant access by itself, so it is an additional statement to combine with an `Allow` statement in the endpoint policy.
-- Caution: the placeholders `{{...}}` and `{{{{...}}}}` are kept as in the source; replace them with your own values.
 - Caution: the three example policies use `"Principal": "*"` and are intentionally broad examples; the endpoint policy and the `Deny` statements are scoped by bucket ARN, account ID (`aws:ResourceAccount`) or VPC endpoint (`aws:sourceVpce`), so narrow principals and resources before use. The `Deny` policy on `aws:sourceVpce` with `"Action": "s3:*"` can lock you out of the bucket, including console access, if the endpoint ID is wrong.
 
 ## Related

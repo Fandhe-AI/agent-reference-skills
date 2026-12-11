@@ -11,6 +11,38 @@ Configure server certificate verification (`verify-ca` / `verify-full`) and clie
 Upload a CA certificate and create a configuration:
 
 ```bash
+cf ssl mtls-certificates create \
+  --ca \
+  --certificates="$(cat '<PATH_TO_CA_PEM_FILE>.pem')" \
+  --name <CUSTOM_NAME_FOR_CA_CERT>
+```
+
+Copy the certificate `id` from the JSON response, then enable it for Hyperdrive (to disable it later, after removing it from every configuration that references it, run the same command with `--enabled=false`):
+
+```sh
+cf hyperdrive mtls bind \
+  --mtls-certificate-id <YOUR_CA_CERT_ID> \
+  --enabled
+```
+
+Create a configuration with the CA certificate and SSL mode using `cf`:
+
+```sh
+cf hyperdrive create \
+  --name <NAME_OF_HYPERDRIVE_CONFIG> \
+  --origin-scheme postgres \
+  --origin-host <HOSTNAME_OR_IP_ADDRESS> \
+  --origin-port 5432 \
+  --origin-database <DATABASE_NAME> \
+  --origin-user <USERNAME> \
+  --origin-password <PASSWORD> \
+  --mtls-ca-certificate-id <YOUR_CA_CERT_ID> \
+  --mtls-sslmode verify-full
+```
+
+Wrangler:
+
+```sh
 # requires Wrangler 4.9.0 or greater
 npx wrangler cert upload certificate-authority --ca-cert \<ROUTE_TO_CA_PEM_FILE\>.pem --name \<CUSTOM_NAME_FOR_CA_CERT\>
 ```
@@ -48,6 +80,7 @@ npx wrangler hyperdrive create <NAME_OF_HYPERDRIVE_CONFIG> --connection-string="
 
 ## Notes
 
+- Source: https://developers.cloudflare.com/hyperdrive/configuration/tls-ssl-certificates-for-hyperdrive/ (cloudflare-docs production `9849621`, retrieved 2026-12-10).
 - By default all configurations are encrypted (`require`/`REQUIRED`); the database must accept TLS.
 - Provide the root or intermediate CA certificate that signed the database certificate. Use the CA bundle for your specific region; a bundle containing more than one CA certificate (for example a global bundle) cannot be used.
 - Client certificates add an authentication factor beyond username/password; the database must be configured to verify client certificates. Files: `client-cert.pem` and its private key.
@@ -59,4 +92,4 @@ npx wrangler hyperdrive create <NAME_OF_HYPERDRIVE_CONFIG> --connection-string="
 
 - [Supported databases and features](./supported-databases-and-features.md)
 - [Troubleshoot and debug](./troubleshooting.md)
-- [Wrangler commands](./wrangler-commands.md)
+- [CLI commands](./cli-commands.md)

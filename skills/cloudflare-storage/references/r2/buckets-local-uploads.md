@@ -13,6 +13,13 @@ npx wrangler r2 bucket local-uploads enable <BUCKET_NAME>
 npx wrangler r2 bucket local-uploads disable <BUCKET_NAME>
 ```
 
+Cloudflare CLI (`cf`):
+
+```sh
+cf r2 buckets local-uploads replace <BUCKET_NAME> --enabled true
+cf r2 buckets local-uploads replace <BUCKET_NAME> --enabled false
+```
+
 ## Notes
 
 - Applies to `PutObject` and `UploadPart`. If client and bucket are in the same region, the normal upload flow is used; if in different regions, data is written near the client then asynchronously replicated, remaining durable and immediately accessible.

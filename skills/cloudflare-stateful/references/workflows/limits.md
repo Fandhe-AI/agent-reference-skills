@@ -75,7 +75,24 @@ Wall time limits by invocation type:
 - `waiting` instances (sleeping, waiting for retry, or waiting for an event) do not count toward concurrency, so very large numbers can sleep at once. If the running limit is reached, a waking instance is queued; when an instance moves from `running` to `waiting`, queued instances are scheduled (usually the oldest, best effort; a very short wait may skip this transition). The earlier (2026-11-03) page prose mentioned a 10,000 concurrent running limit while its table listed 50,000; the 2026-11-14 prose refers only to the account limit.
 - On Workers Paid, cron-`schedules` instances get a separate one-hour concurrency budget per firing; after that they yield into the normal queue and are not failed or terminated. During the budget an instance is also not held back by a per-Workflow concurrency limit.
 - When a `waiting` instance resumes, it is queued if the account or the Workflow is already at its concurrency limit.
-- Source: https://developers.cloudflare.com/workflows/reference/limits/index.md (cloudflare-docs production 34d908a, fetched 2026-11-14)
+- With the Cloudflare CLI (`cf`), the step limit is `limits: { steps: 25_000 }` on `exports.workflow()`, and the CPU and subrequest limits are `worker.limits.cpuMs` (for example `300000`) and `worker.limits.subrequests` (up to `10000000`) in `cloudflare.config.ts`.
+
+```ts
+import { defineConfig } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+export default defineConfig({
+	worker: {
+		// ...rest of your configuration...
+		entrypoint,
+		limits: {
+			cpuMs: 300000, // 300,000 milliseconds = 5 minutes
+		},
+		// ...rest of your configuration...
+	},
+});
+```
+- Source: https://developers.cloudflare.com/workflows/reference/limits/index.md (cloudflare-docs production 9849621, fetched 2026-12-10)
 - Exceeding CPU time throws `Error: Worker exceeded CPU time limit.` (`exceededCpu` in `wrangler tail`, `exceededResources` in Workers metrics). Exceeding subrequests throws `Error: Too many subrequests.` (`exception` in `wrangler tail`). Workers Free keeps 50 external subrequests and 1,000 subrequests to Cloudflare services per invocation.
 - A Workflow instance can run forever as long as each step stays within the CPU limit and the step count limit. For large binary output in JavaScript, return a `ReadableStream<Uint8Array>`; for very large or long-lived artifacts use external storage such as R2.
 - Request a higher limit with Cloudflare's Limit Increase Request Form (linked from the official page).

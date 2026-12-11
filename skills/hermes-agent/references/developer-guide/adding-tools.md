@@ -48,7 +48,7 @@ registry.register(
 )
 ```
 
-Add the tool name in `toolsets.py`:
+Add the tool name in `tools/toolsets.py`:
 
 ```python
 _HERMES_CORE_TOOLS = [
@@ -76,18 +76,18 @@ _HERMES_CORE_TOOLS = [
 | handler | callable | Receives `(args: dict, **kwargs)`; must return a JSON string |
 | check_fn | callable | Returns `False` to silently exclude the tool when building definitions |
 | requires_env | list[str] | Required environment variables |
-| is_async | bool | `True` for async handlers; the registry bridges via `_run_async()` |
+| is_async | bool | `True` for async handlers; the registry bridges via `run_async()` |
 
 ## Notes
 
 - Before writing a tool, decide whether it should be a skill: use a skill when the capability is instructions + shell commands + existing tools; use a tool when it needs API keys, custom processing, binary data or streaming.
-- Adding a tool touches 2 files: `tools/your_tool.py` and `toolsets.py`. Any `tools/*.py` with a top-level `registry.register()` call is auto-discovered by `discover_builtin_tools()` in `tools/registry.py`; no manual import list.
+- Adding a tool touches 3 files: `tools/your_tool.py`, `tools/registry.py` (add the module name to `_TOOL_MODULES`, the list of tool modules imported at startup) and `tools/toolsets.py`. `discover_builtin_tools()` imports exactly the modules in `_TOOL_MODULES`, in order; `just check` (`scripts/check_tool_discovery.py`) fails when a module that registers a tool at its top level is missing from it. A tool that is a package registers from `tools/<pkg>/tool.py` and is listed as `tools.<pkg>.tool`.
 - Handlers must return a JSON string via `json.dumps()` (never raw dicts) and return errors as `{"error": "message"}` rather than raising.
 - Tools managing per-session state receive `task_id` through `**kwargs` (`kw.get("task_id")`).
 - `todo_list`, `memory`, `session_search`, `delegate_task` are intercepted by the agent loop (`agent/tool_executor.py`, called from `agent/conversation_loop.py`) before reaching the registry; `dispatch()` returns a fallback error if the intercept is bypassed.
 - Optional setup-wizard integration: add the key to `OPTIONAL_ENV_VARS` in `hermes_cli/config.py` (`description`, `prompt`, `url`, `tools`, `password`).
 - Checklist ends with a smoke test: `hermes chat -q "Use the weather tool for London"`; optionally add to `toolset_distributions.py` for batch processing.
-- Source: https://hermes-agent.nousresearch.com/docs/developer-guide/adding-tools (pinned to v0.23.1)
+- Source: https://hermes-agent.nousresearch.com/docs/developer-guide/adding-tools (pinned to v1.0.0, retrieved 2026-12-09)
 
 ## Related
 

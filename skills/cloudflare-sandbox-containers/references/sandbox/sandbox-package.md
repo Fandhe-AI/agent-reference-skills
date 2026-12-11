@@ -23,6 +23,41 @@ CMD ["sleep", "infinity"]
 
 Worker configuration meeting every requirement:
 
+`cloudflare.config.ts` (Cloudflare CLI):
+
+```ts
+import { defineConfig, defineContainer, exports } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+const myContainer = defineContainer({
+	name: "sandbox-files-mycontainer",
+	schedulingPolicy: "durable-object",
+	images: {
+		workspace: {
+			dockerfile: "./Dockerfile",
+		},
+	},
+});
+
+export default defineConfig({
+	worker: {
+		name: "sandbox-files",
+		entrypoint,
+		compatibilityDate: "$today",
+		compatibilityFlags: ["nodejs_compat"],
+		exports: {
+			MyContainer: exports.durableObject({
+				storage: "sqlite",
+				container: myContainer,
+			}),
+		},
+	},
+	containers: [myContainer],
+});
+```
+
+`wrangler.jsonc` (Wrangler):
+
 ```jsonc
 {
 	"$schema": "node_modules/wrangler/config-schema.json",

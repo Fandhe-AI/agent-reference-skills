@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/managed-agents/self-hosted/configuration-reference / last verified: 2026-11-14 -->
+<!-- source: https://platform.claude.com/docs/en/managed-agents/self-hosted/configuration-reference / last verified: 2026-12-10 -->
 
 # Self-hosted configuration reference
 
@@ -217,6 +217,19 @@ Set the other settings only with `egress.gateway_enabled: true`; otherwise the s
 | `mcp.private_hostnames` | file only | None | Hostnames from `mcp.allowed_hostnames` that can resolve to a private address. |
 | `mcp.max_result_bytes` | `CMA_MCP__MAX_RESULT_BYTES` | `102400` (100 KiB) | Most bytes of one MCP tool result the model sees. Minimum `1024`. |
 
+### Workload authorization grant settings
+
+To set up grants, see `workload-authorization-grants.md`. They also need the agent identity settings above and entries in `mcp.allowed_hostnames` (MCP servers).
+
+The file-only setting `agent_identity.wag.authorization_servers` lists the OAuth authorization servers to ask for an agent's access token. Without it, your server accepts no new vault credential of type `wag`, and calls under a stored one fail. Each entry takes these fields:
+
+| Field | Default | Description |
+|-------|---------|-------------|
+| `issuer` | None | Required. The exact issuer URL in the authorization server's metadata. |
+| `urls` | None | Required. The URL prefixes of the MCP servers that it protects. A prefix matches whole path segments on the same scheme, host, and port. A prefix with no path covers every path. |
+| `client_id` | None | The OAuth client ID, if the authorization server needs a registered client. The agent identity signing key authenticates the client, so there's no client secret. |
+| `allowed_step_up_scopes` | None | A list of the values beyond the credential's scope that an MCP server can request with an `insufficient_scope` error. If the authorization server allows it, any MCP server under the entry can then add them to any agent's token with no person's approval. |
+
 ### Git repositories
 
 | Key | Env var | Default | Description |
@@ -291,7 +304,7 @@ Model entry fields (each `models.settings` entry changes a catalog model or adds
 - At startup the server logs set values and most defaults with their origin; secrets appear as `***`, except a server API key it generated itself.
 - Git limits: no SSH or Git LFS; redirects (e.g. a renamed repository) are refused; the host must accept the token as the HTTP Basic password under username `x-access-token`; a URL has one owner and one repository name (no GitLab subgroups); a URL on an unlisted host returns `400` whose message says the URL must be on `github.com` even if you list other hosts; pushes that delete a branch or change anything other than a branch (e.g. a tag) are always refused.
 - Distinct from `self_hosted` environments / self-hosted sandboxes (workers; see `../environments/self-hosted-sandboxes*.md`): self-hosted Claude Managed Agents means you host the whole service (this server and its settings), whereas self-hosted sandboxes means Anthropic hosts the service and you host only the tool-execution worker.
-- Source: https://platform.claude.com/docs/en/managed-agents/self-hosted/configuration-reference.md (fetched 2026-11-14).
+- Source: https://platform.claude.com/docs/en/managed-agents/self-hosted/configuration-reference.md (fetched 2026-12-10).
 
 ## Related
 

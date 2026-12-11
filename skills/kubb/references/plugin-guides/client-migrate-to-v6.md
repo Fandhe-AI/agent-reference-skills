@@ -1,47 +1,37 @@
 # plugin-client: Migrate to v6
 
-`@kubb/plugin-client` 6 calls your client with type arguments and streams through `client.stream`. Update the `client` export of your module, then regenerate. Find your code in the table, then follow its section.
+Update your client module for `@kubb/plugin-client` 6, which calls your client with type arguments and streams through `client.stream`.
 
 ## Signature / Usage
 
 ### What to change
 
-| Your code                                                                       | What to do                                                                                                                                                                   |
-| ------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Exports a `client` that takes no type arguments                                 | Make it generic. See [A generic client call](https://kubb.dev/extensions/kubb-labs/plugin-client/guides/migrate-to-v6#a-generic-client-call).                                |
-| Exports `toEventStream` or `EventStreamResult`                                  | Add a `stream` method to `client`. See [A stream method](https://kubb.dev/extensions/kubb-labs/plugin-client/guides/migrate-to-v6#a-stream-method-instead-of-toeventstream). |
-| Declares `responseType` on `RequestConfig`, or lacks `contentType` or `cookies` | Add the new fields. See [New fields on the request config](https://kubb.dev/extensions/kubb-labs/plugin-client/guides/migrate-to-v6#new-fields-on-the-request-config).       |
-| Reads `security` entries as single schemes                                      | Handle arrays and the new fields. See [Security requirements](https://kubb.dev/extensions/kubb-labs/plugin-client/guides/migrate-to-v6#security-requirements).               |
-| Imports a `…Status2XX` type, or writes a `'2XX'` key                            | Write the range in lower case. See [Status ranges](https://kubb.dev/extensions/kubb-labs/plugin-client/guides/migrate-to-v6#status-ranges).                                  |
-| Groups by tag in an OpenAPI 3.2 document whose tags set `parent`                | Update the import paths. See [Tag folders](https://kubb.dev/extensions/kubb-labs/plugin-client/guides/migrate-to-v6#tag-folders).                                            |
-| Has `servers` on a path or operation, or reads XML, YAML, CSV, or binary bodies | Check [Behavior changes](https://kubb.dev/extensions/kubb-labs/plugin-client/guides/migrate-to-v6#behavior-changes). It compiles.                                            |
-| Wants `.unwrap()` or a call that resolves to the body                           | Set `returnType`. See [Return type](https://kubb.dev/extensions/kubb-labs/plugin-client/guides/migrate-to-v6#return-type). This is optional.                                 |
+| Your code                                                                       | What to do                                                                                                                                |
+| ------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| Exports a `client` that takes no type arguments                                 | Make it [generic](#a-generic-client-call).                        |
+| Exports `toEventStream` or `EventStreamResult`                                  | Add a [stream method](#a-stream-method-instead-of-toeventstream). |
+| Declares `responseType` on `RequestConfig`, or lacks `contentType` or `cookies` | Add the [new fields](#new-fields-on-the-request-config).          |
+| Reads `security` entries as single schemes                                      | Handle [arrays and the new fields](#security-requirements).       |
+| Imports a `…Status2XX` type, or writes a `'2XX'` key                            | Write [ranges in lower case](#status-ranges).                     |
+| Groups by tag in an OpenAPI 3.2 document whose tags set `parent`                | Update the [import paths](#tag-folders).                          |
+| Has `servers` on a path or operation, or reads XML, YAML, CSV, or binary bodies | It compiles. Check the [behavior changes](#behavior-changes).     |
+| Wants `.unwrap()` or a call that resolves to the body                           | Optional. Set [`returnType`](#return-type).                       |
 
 ### Upgrade steps
 
-1. Upgrade `kubb` and `@kubb/plugin-client` together. v6 needs Kubb 5.18.4 or later:
+1. Upgrade `kubb` and `@kubb/plugin-client` together. v6 needs Kubb 5.19.0 or later:
 
    ```bash
    npm install --save-dev kubb@latest @kubb/plugin-client@6
    ```
 
-2. Update your client module with the sections below.
-
-3. Regenerate the operation files:
-
-   ```bash
-   npx kubb generate
-   ```
-
-4. Run the type checker. A missing export or field in your client module shows up as a compile error in the generated files:
-
-   ```bash
-   npx tsc --noEmit
-   ```
+2. Update your client module per the sections below.
+3. Regenerate with `npx kubb generate`.
+4. Run `npx tsc --noEmit`. `tsc` reports a missing export or field as an error in the generated files.
 
 ### A generic client call
 
-A generated function now calls `client<TResponses, ThrowOnError>(config)`. Make `client` generic:
+A generated function calls `client<TResponses, ThrowOnError>(config)`:
 
 ```typescript
 export const client = <TResponses, ThrowOnError extends boolean = true>(config: RequestConfig) =>
@@ -69,11 +59,11 @@ client.stream = async <TResponses, ThrowOnError extends boolean = true, TEvent =
 }
 ```
 
-A Server-Sent Events call also passes `eventShape: 'event'` or `'data'`. A JSON Lines call, such as `application/jsonl` or `application/x-ndjson`, passes the media type in `contentType.response` and expects one parsed item per line. See [Write your client](https://kubb.dev/extensions/kubb-labs/plugin-client/guides/write-your-client).
+[Stream Server-Sent Events and JSON Lines](./client-streaming.md) lists every stream field.
 
 ### New fields on the request config
 
-Add these fields to your `RequestConfig`, or the generated functions fail to compile:
+Add these fields to `RequestConfig`, or the generated functions fail to compile:
 
 ```typescript
 export type RequestConfig = {
@@ -81,21 +71,22 @@ export type RequestConfig = {
   contentType?: string | { request?: string; response?: string }
   // Replaces `responseType`. Binary downloads pass 'blob'.
   parseAs?: 'json' | 'text' | 'blob' | 'arrayBuffer' | 'stream'
+  // Server-Sent Events only.
   eventShape?: 'event' | 'data'
-  // Name and value pairs for `in: cookie` parameters. Join them into a `Cookie` header on the server. Browsers ignore a `Cookie` header set by script and send their own cookies.
+  rawData?: boolean | Array<string>
+  // Name and value pairs for `in: cookie` parameters. Join them into a `Cookie` header on the server.
   cookies?: object
   // `style`, `explode`, `allowReserved`, and `contentType` per parameter, grouped by location.
   styles?: object
 }
 ```
 
-A cookie parameter with the OpenAPI 3.2 `cookie` style passes `style: 'cookie'` in `styles`. Send its values without percent-encoding. See [Serialize parameters](https://kubb.dev/extensions/kubb-labs/plugin-client/guides/write-your-client#serialize-parameters).
+> [!NOTE]
+> Browsers ignore a script-set `Cookie` header and send their own cookies. See [Cookie parameters with the cookie style](https://kubb.dev/extensions/kubb-labs/plugin-client/guides/write-your-client#cookie-parameters-with-the-cookie-style) for the OpenAPI 3.2 `cookie` style.
 
 ### Security requirements
 
-A `security` entry is an array when one requirement needs several schemes together, such as an API key and a session cookie. Send all of them, or skip the entry.
-
-An `oauth2` scheme now also passes `flows` and `metadataUrl`, and an `openIdConnect` scheme passes `url`. Accept them on your auth type:
+An entry is an array when one requirement needs several schemes together, such as an API key and a session cookie. Send all of them, or skip the entry. `oauth2` now also passes `flows` and `metadataUrl`, and `openIdConnect` passes `url`:
 
 ```typescript
 export type Auth = {
@@ -112,7 +103,7 @@ export type Auth = {
 
 ### Status ranges
 
-A status range is written in lower case in generated names and keys. Rename the imports, and the range keys in a responses record or `validator.error` map you wrote by hand. An upper-case key such as `'2XX'` is no longer read:
+Generated names and keys write status ranges in lower case, and an upper-case key such as `'2XX'` is no longer read. Rename the imports and any range keys you wrote in a responses record or `validator.error` map:
 
 ```diff
 - import type { ListPetsStatus4XX } from './gen/types/ListPets'
@@ -121,7 +112,7 @@ A status range is written in lower case in generated names and keys. Rename the 
 
 ### Tag folders
 
-With `group: { type: 'tag' }`, a tag whose OpenAPI 3.2 `parent` is `store` now writes to `store/payment/` instead of `payment/`. `importPath` is written into every file as given, so one relative path cannot serve files at two depths, such as `store/` and `store/payment/`. Pass `group.name` to keep one folder per tag, or set `importPath` to a package name or alias that resolves from every folder:
+With `group: { type: 'tag' }`, a tag whose OpenAPI 3.2 `parent` is `store` now writes to `store/payment/`, not `payment/`. One relative `importPath` cannot serve both depths, so pass `group.name` to keep one folder per tag, or set `importPath` to a package name or alias:
 
 ```typescript
 pluginClient({ importPath: '../../../client', group: { type: 'tag', name: ({ group }) => group } })
@@ -129,26 +120,30 @@ pluginClient({ importPath: '../../../client', group: { type: 'tag', name: ({ gro
 
 ### Behavior changes
 
-These compile without errors, so check them by hand:
+These compile, so check them by hand:
 
-- A path or operation with its own `servers` passes that server as `baseURL` on the call. Your client must use `config.baseURL` when it is set.
-- A `2xx` response key is a success, and an exact code such as `200` wins over a range listed before it.
-- An XML, YAML, or CSV response is typed `string`. An image, audio, video, PDF, or `application/octet-stream` response is typed `Blob`. When every success content type is binary, the call passes `parseAs: 'blob'`.
-- An operation whose only success content type is JSON Lines returns a `StreamResult`, not the whole body as one string.
+| Change                                                                                                                          | What your client must do                                                                               |
+| ------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| A path or operation with its own `servers` passes that server as `baseURL`.                                                     | Use `config.baseURL` when set.                                                                         |
+| A `2xx` key is a success, and an exact code such as `200` wins over a range before it.                                          | Nothing, unless you read the responses record by hand.                                                 |
+| XML, YAML, and CSV responses are typed `string`. Image, audio, video, PDF, and `application/octet-stream` responses are `Blob`. | Read a `Blob` when the call passes `parseAs: 'blob'`, which it does when every success type is binary. |
+| An operation whose only success type is JSON Lines returns a `StreamResult`.                                                    | Parse one item per line in `client.stream`.                                                            |
 
 ### Return type
 
-`returnType` is new and defaults to `'plain'`, so existing code keeps working. With `'full'`, generated calls wrap the result in `withUnwrap`, so your module must also export `withUnwrap`, `resolveThrowOnError`, and the `Unwrappable` type. With `'data'`, calls resolve to the body when `throwOnError` is `true`, and to the full result when it is `false`. Your module must then export `unwrapResult`, `resolveThrowOnError`, and the `UnwrappedResult` type. A stream operation also imports `StreamOptions` with `StreamResult` for `'full'`, or with `UnwrappedStreamResult` for `'data'`. Both modes need a `StreamResult` with `data` and `error`, as the one in `@kubb/plugin-client/templates/core.ts` has, so the minimal type above is not enough. `@kubb/plugin-client/templates/core.ts` exports all of these. See [returnType](https://kubb.dev/extensions/kubb-labs/plugin-client/options#returntype).
+`returnType` is new and defaults to `'plain'`, so existing code keeps working. `'full'` adds `.unwrap()`, and `'data'` resolves to the body when `throwOnError` is `true`. `'full'` and `'data'` both import extra helpers from your module. See [returnType](https://kubb.dev/extensions/kubb-labs/plugin-client/options#returntype).
 
 ## Notes
 
-- Requires `kubb` 5.18.4 or later (stated in the official upgrade steps).
-- Migration (5.x → 6.0): a generated function now calls `client<TResponses, ThrowOnError>(config)` (make `client` generic) and streams through `client.stream`; `toEventStream` and `EventStreamResult` are removed; `RequestConfig` gains `contentType`, `parseAs` (replacing `responseType`), `eventShape`, `cookies`, and `styles`; a `security` entry may be an array of schemes and `oauth2` / `openIdConnect` entries carry `flows` / `metadataUrl` / `url`; status ranges are written in lower case (`ListPetsStatus4xx`); with `group: { type: 'tag' }` a tag whose `parent` is `store` writes to `store/payment/`; `returnType` is new and defaults to `'plain'` (6.0.0 CHANGELOG and migrate-to-v6)
-- Source: https://kubb.dev/extensions/kubb-labs/plugin-client/guides/migrate-to-v6 (`@kubb/plugin-client@6.0.1`, retrieved 2026-11-14)
+- Requires `kubb` 5.19.0 or later (stated in the official upgrade steps; the 6.0.1 guide said 5.18.4).
+- Migration (5.x → 6.0): a generated function now calls `client<TResponses, ThrowOnError>(config)` (make `client` generic) and streams through `client.stream`; `toEventStream` and `EventStreamResult` are removed; `RequestConfig` gains `contentType`, `parseAs` (replacing `responseType`), `eventShape`, `rawData`, `cookies`, and `styles`; a `security` entry may be an array of schemes and `oauth2` / `openIdConnect` entries carry `flows` / `metadataUrl` / `url`; status ranges are written in lower case (`ListPetsStatus4xx`); with `group: { type: 'tag' }` a tag whose `parent` is `store` writes to `store/payment/`; `returnType` is new and defaults to `'plain'` (6.0.0 CHANGELOG and migrate-to-v6)
+- The 6.7.11 guide adds `rawData` (for Server-Sent Events) to `RequestConfig` and shortens the `returnType` section and the stream details, deferring to [client-streaming](./client-streaming.md) and `@kubb/plugin-client/templates/core.ts`. For the exports that `returnType` `'full'` / `'data'` requires, see the table in [client-write-your-client](./client-write-your-client.md)
+- Source: https://kubb.dev/extensions/kubb-labs/plugin-client/guides/migrate-to-v6 (text of the `@kubb/plugin-client@6.7.11` tag, `packages/plugin-client/docs/guides/migrate-to-v6.md`; the live kubb.dev page was ahead of the tag when retrieved 2026-12-10)
 
 ## Related
 
 - [client-write-your-client](./client-write-your-client.md)
+- [client-streaming](./client-streaming.md)
 - [client-calling-operations](./client-calling-operations.md)
 - [client-authentication](./client-authentication.md)
 - [client-validate-requests-and-responses](./client-validate-requests-and-responses.md)

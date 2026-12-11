@@ -48,6 +48,8 @@ Region priority: `bedrock.region` in config.yaml, `AWS_REGION`, `AWS_DEFAULT_REG
 
 Credential order: `AWS_BEARER_TOKEN_BEDROCK`, `AWS_ACCESS_KEY_ID` + `AWS_SECRET_ACCESS_KEY`, `AWS_PROFILE`, EC2 IMDS, ECS container credentials, Lambda execution role.
 
+On the native Claude route, `AWS_BEARER_TOKEN_BEDROCK` takes precedence over IAM keys and `AWS_PROFILE`. In a multi-agent gateway, this selection uses the active agent's credentials. If that agent has no bearer, its configured IAM credentials are used even when the launch environment contains a bearer. Standalone runs retain the default AWS credential chain when no bearer is set. This applies to auxiliary Claude calls, including context compression and title generation.
+
 Models (as listed in the guide):
 
 | Model | ID |
@@ -69,6 +71,28 @@ IAM permissions: `bedrock:InvokeModel`, `bedrock:InvokeModelWithResponseStream`,
 
 ## Notes
 
+### Ultrafast on Mantle
+
+For GPT-6.1 Sol on Mantle in `us-east-1`, the CLI and messaging gateway turn builders support the existing `agent.service_tier: ultrafast` setting:
+
+```yaml
+model:
+  provider: bedrock
+  default: openai.gpt-6.1-sol
+bedrock:
+  region: us-east-1
+agent:
+  service_tier: ultrafast
+```
+
+- This sends `service_tier: "ultrafast"` through the existing Responses route at `https://bedrock-mantle.us-east-1.api.aws/openai/v1`. The CLI also accepts `/fast ultrafast` on this resolved route. Set `agent.service_tier: normal` (or omit it) for the default tier. Ultrafast is a paid opt-in, not the meaning of plain `/fast fast`.
+- Exact scope: only `openai.gpt-6.1-sol` on this Mantle endpoint is enabled. Priority, Flex, Reserved, and auto/cold fast windows are not enabled for it.
+- Runtime profiles: AWS also documents Ultrafast over Responses for `us.openai.gpt-6.1-sol` and `global.openai.gpt-6.1-sol`; Hermes still routes those IDs through Converse, so this setting does not enable their Ultrafast path or translate it to Converse `serviceTier`.
+- Other entrypoints: no Bedrock Ultrafast in speed pickers or the gateway `/fast` command. Constructors that set only `service_tier` without building `request_overrides` retain their existing limitation.
+- The requested tier is not proof of the served tier or account access; check the provider response. No live AWS inference was used to validate this integration. Mantle Responses does not apply Guardrails; do not switch a guardrail-dependent workload from Converse just to request a tier. See the AWS Sol service-tier documentation (https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-1-sol.html#model-card-openai-gpt-6-1-sol-tiers).
+
+### General
+
 - Requires `boto3` (install via the `bedrock` extra above); Python commands assume a PM-prepared source checkout.
 - On EC2 / ECS / Lambda, attach an IAM role (e.g. `AmazonBedrockFullAccess`); no keys needed.
 - Guardrails apply on Converse and Claude routes, not on the Mantle Responses endpoint (bare `openai.gpt-*` IDs); use a `us.` / `global.` OpenAI profile when a guardrail is required. `stream_processing_mode` applies to Converse only. A blocked request surfaces as a content-filter refusal.
@@ -78,7 +102,7 @@ IAM permissions: `bedrock:InvokeModel`, `bedrock:InvokeModelWithResponseStream`,
 - Error "Invocation of model ID ... with on-demand throughput isn't supported": use an inference profile ID (`us.` / `global.`) instead of the bare model ID. `ThrottlingException` is retried with backoff; request quota increases in Service Quotas.
 - Works with all gateway platforms (`hermes gateway setup`, `hermes gateway start`).
 - One-click CloudFormation sample: JiaDe-Wu/sample-hermes-agent-on-aws-with-bedrock.
-- Source: https://hermes-agent.nousresearch.com/docs/guides/aws-bedrock (pinned to v0.23.1)
+- Source: https://hermes-agent.nousresearch.com/docs/guides/aws-bedrock (v1.0.0, retrieved 2026-12-09)
 
 ## Related
 

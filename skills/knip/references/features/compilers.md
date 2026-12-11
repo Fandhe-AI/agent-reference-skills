@@ -12,10 +12,12 @@ Projects may have non-JS/TS source files requiring compilation. Knip uses compil
 |-----------|------------|
 | `.astro` | Astro |
 | `.css` | Tailwind |
+| `.gjs`, `.gts` | Ember |
+| `.html` | Bun, electron-vite, Parcel, Vite, webpack, WXT |
 | `.less` | `less` |
 | `.marko` | Marko |
 | `.md` | unplugin-vue-markdown |
-| `.mdx` | `@mdx-js/*`, `remark-mdx`, Astro, Fumadocs, Qwik, Storybook |
+| `.mdx` | `@mdx-js/*`, `remark-mdx`, Astro, Fumadocs, Qwik, Rspress, Storybook |
 | `.prisma` | Prisma |
 | `.sass`, `.scss` | `sass`, `sass-embedded`, `node-sass`, Stencil |
 | `.styl`, `.stylus` | `stylus` |
@@ -97,4 +99,5 @@ Uses `vue/compiler-sfc` to parse script blocks, script setup blocks, and style b
 
 ## Notes
 
-- Source: https://knip.dev/features/compilers (knip@6.45.1 docs, retrieved 2026-11-14)
+- The built-in `.html` compiler is the exception to the compiled-extension `project` rule above: it does not add `.html` to the `project` patterns, so HTML files are not reported as unused. It compiles HTML entries such as Vite's `index.html`, Vitest's `browser.testerHtmlPath`, Parcel's `source` and webpack's `entry`, and follows their scripts and stylesheets.
+- Source: https://knip.dev/features/compilers (knip@6.55.0 docs, retrieved 2026-12-10)

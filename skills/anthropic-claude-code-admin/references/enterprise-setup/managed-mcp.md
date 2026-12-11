@@ -1,4 +1,4 @@
-<!-- source: https://code.claude.com/docs/en/managed-mcp.md / last verified: 2026-10-16 -->
+<!-- source: https://code.claude.com/docs/en/managed-mcp.md / last verified: 2026-12-10 -->
 
 # Control MCP server access for your organization
 
@@ -90,6 +90,9 @@ Allowlist/denylist (policy-based control, in any managed settings source):
 - A `serverName` allowlist/denylist entry matches only the user-assigned label, not the underlying server — prefer `serverUrl` or `serverCommand` for actual enforcement.
 - Evaluation order: merge lists from all sources (or managed-only if `allowManagedMcpServersOnly`) → check denylist (blocks unconditionally) → check allowlist (unset = allow all, set = server type must match its corresponding key).
 - `allowManagedMcpServersOnly` is distinct from `allowManagedPermissionRulesOnly`, which locks down permission rules only.
+- Enterprise Admin Console (v2.1.335): in an organization managed in the console, local MCP servers stop when the "Allow local MCP servers" switch is off, unless an admin's allowlist names them; `claude mcp list` then shows an organization-blocks message. Keep the switch on for "No restrictions".
+- v2.1.330: `deniedMcpServers` name entries hide only the named claude.ai connector, not others at its URL; to block them all, deny its exact URL. v2.1.326: a `managed-mcp.json` added mid-session may apply at the next check; restart open sessions. v2.1.334: the Claude apps gateway warns at startup when a managed MCP server holds a `${...}` placeholder that Claude Code would send as written.
+- Source: https://code.claude.com/docs/en/managed-mcp.md (fetched 2026-12-10); https://code.claude.com/docs/en/changelog.md (2.1.326 / 2.1.330 / 2.1.334 / 2.1.335, fetched 2026-12-10)
 
 ## Related
 

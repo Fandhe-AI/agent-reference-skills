@@ -98,6 +98,48 @@ export class AgentSandbox extends DurableObject<Env> {
 }
 ```
 
+`cloudflare.config.ts` (Cloudflare CLI):
+
+```ts
+import { bindings, defineConfig, defineContainer, exports } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+const agentSandbox = defineContainer({
+	name: "sandbox-coding-agent-agentsandbox",
+	schedulingPolicy: "durable-object",
+	images: {
+		agent: {
+			dockerfile: "./Dockerfile",
+		},
+	},
+});
+
+export default defineConfig({
+	worker: {
+		name: "sandbox-coding-agent",
+		entrypoint,
+		compatibilityDate: "$today",
+		compatibilityFlags: ["nodejs_compat"],
+		observability: {
+			enabled: true,
+		},
+		env: {
+			AI_GATEWAY_ACCOUNT_ID: bindings.text("<ACCOUNT_ID>"),
+			AI_GATEWAY_ID: bindings.text("default"),
+			MODEL: bindings.text("claude-sonnet-5"),
+			AI_GATEWAY_TOKEN: bindings.secret(),
+		},
+		exports: {
+			AgentSandbox: exports.durableObject({
+				storage: "sqlite",
+				container: agentSandbox,
+			}),
+		},
+	},
+	containers: [agentSandbox],
+});
+```
+
 ## Notes
 
 - Replace `outcome()` too (omitted for length): a nonzero exit fails with `pi exited with <code>: <stderr tail>`; otherwise the task succeeds only when an `agent_settled` event was seen and the last assistant `message_end` has a `stopReason` other than `error` or `aborted` (result is its concatenated text blocks). Pi exits successfully even when a model request fails, so the outcome comes from its events.

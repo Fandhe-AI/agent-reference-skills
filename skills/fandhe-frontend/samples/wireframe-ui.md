@@ -87,8 +87,8 @@ fn main() {
 
 ```toml
 [dependencies]
-fandhe-frontend-core = "0.4.3"
-fandhe-frontend-wireframe-ui = "0.52.0"
+fandhe-frontend-core = "0.4.6"
+fandhe-frontend-wireframe-ui = "0.52.3"
 ```
 
 ## Notes

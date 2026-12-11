@@ -90,7 +90,7 @@ cloudflare: {
 - Profile: `/user` returns `id` and `email`, with optional `first_name` and `last_name`. The name is composed from the available name fields and falls back to the email. No profile picture is provided, so `image` is empty
 - `/user` does not expose an email-verification status, so `emailVerified` is `false` by default
 - Token endpoint authentication is configured with `tokenEndpointAuth: { method: "..." }` (default `client_secret_basic` when `clientSecret` is set). Replace the older `tokenEndpointAuthMethod: "..."` with `tokenEndpointAuth: { method: "..." }`. For `client_secret_post`, set `tokenEndpointAuth: { method: "client_secret_post" }`
-- Source: https://www.better-auth.com/docs/authentication/cloudflare (better-auth v1.7.23 docs)
+- Source: https://www.better-auth.com/docs/authentication/cloudflare (better-auth v1.7.30 docs)
 
 ## Related
 

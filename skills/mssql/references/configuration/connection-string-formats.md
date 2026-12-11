@@ -22,7 +22,10 @@ Driver=msnodesqlv8;Server=(local)\INSTANCE;Database=database;UID=DOMAIN\username
 
 ## Notes
 
+- The number keys `Connection Timeout`, `ConnectRetryInterval`, `Max Pool Size`, `Min Pool Size`, `Packet Size` and `Request Timeout` must have a value that starts with a number. For a value such as `abc`, the parser throws an error that names the key and the value.
+- `Encrypt` takes `true`, `yes`, `mandatory` or `1` to encrypt, and `false`, `no`, `optional` or `0` to not encrypt. It also takes `strict`, which sets `options.encrypt` to `'strict'` and turns on TDS 8.0 strict encryption with the tedious and MSNodeSQLv8 drivers. These values are not case sensitive. With the tedious driver, a connection that does not encrypt fails if the server requires encryption.
 - This section corresponds to the "Classic Connection String" format. For Azure Active Directory connection string formats, see azure-ad-connection-string.
+- Source: https://raw.githubusercontent.com/tediousjs/node-mssql/v12.8.4/README.md (tag v12.8.4, fetched 2026-12-10)
 
 ## Related
 

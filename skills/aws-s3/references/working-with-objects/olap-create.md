@@ -118,6 +118,8 @@ This example uses the AWS prebuilt function `decompress`. For more information a
 1. Create a JSON configuration file named `my-olap-configuration.json`. In this configuration, provide the supporting access point and the Amazon Resource Name (ARN) for the Lambda function that you created in the previous steps or the ARN for the prebuilt function that you're using.  
 **Example**  
 
+   Adapted (not in the official docs): the Lambda function ARN is written as `function:compress` instead of `function/compress`.
+
    ```json
    {
        "SupportingAccessPoint" : "arn:aws:s3:{{us-east-1}}:{{111122223333}}:accesspoint/{{example-ap}}",
@@ -191,6 +193,8 @@ This example uses the AWS prebuilt function `decompress`. For more information a
 
    The following Object Lambda Access Point configuration shows a payload with one parameter, and with `GetObject-Range`, `GetObject-PartNumber`, `HeadObject-Range`, and `HeadObject-PartNumber` enabled.
 
+   Adapted (not in the official docs): the key `"Action"` in `TransformationConfigurations` is written as `"Actions"`, as in the other configuration examples on this page.
+
    ```json
    {
        "SupportingAccessPoint":"{{AccessPointArn}}",
@@ -256,7 +260,7 @@ For information about configuring Object Lambda Access Points by using CloudForm
       > [!IMPORTANT]
       > When you're using Object Lambda Access Points, make sure that the payload does not contain any confidential information.
 
-   1. For **LambdaFunctionRuntime**, enter your preferred runtime for the Lambda function. The available choices are `nodejs14.x`, `python3.9`, `java11`. (See Notes: `nodejs14.x` can no longer be used to create functions.)
+   1. For **LambdaFunctionRuntime**, enter your preferred runtime for the Lambda function. The available choices are `nodejs14.x`, `python3.9`, `java11`.
 
    1. For **LambdaFunctionS3BucketName**, enter the Amazon S3 bucket name where you uploaded the deployment package.
 
@@ -288,8 +292,9 @@ For more information about configuring Object Lambda Access Points by using the 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/olap-create.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/olap-create.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Corrected from the official docs: the second payload example on the source page spells the key `"Action"` in `TransformationConfigurations`; it is changed to `"Actions"`, the property name used by the first configuration and the API. The Lambda function ARN `function/compress` is also changed to `function:compress`, and trailing spaces after line-continuation backslashes in the CloudFormation command are removed so that the command runs.
-- Corrected from the official docs: the template's runtime choices `nodejs14.x`, `python3.9`, `java11` are quoted from the source page. Per the aws-lambda skill's `runtime-support-policy.md`, `nodejs14.x` has been blocked for function creation since Jan 9, 2024, so a stack that deploys it fails; `python3.9` is deprecated (Dec 15, 2025) and creation is blocked from Jul 29, 2027; `java11` (Amazon Linux 2) is blocked from Jul 29, 2027. The old template therefore constrains new deployments: update the template's runtime to a currently supported one (see the aws-lambda skill's `lambda-runtimes.md`) before deploying.
+- Adapted (not in the official docs): the source writes `"FunctionArn" : "arn:aws:lambda:us-east-1:111122223333:function/compress"`; it is written as `function:compress` because the Lambda function ARNs in [Configuring IAM policies for Object Lambda Access Points](https://docs.aws.amazon.com/AmazonS3/latest/userguide/olap-policies.html) (retrieved 2026-12-02) use the form `arn:aws:lambda:us-east-1:111122223333:function:MyObjectLambdaFunction`.
+- Adapted (not in the official docs): the source writes `"Action": ["GetObject", "HeadObject", "ListObjects", "ListObjectsV2"]` in the second payload example; it is written as `"Actions"` because the first and the third configuration examples on the same page use `"Actions"`.
+- Deprecated: https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html (retrieved 2026-12-02) states "The following runtimes have reached end of support:" with the table rows `| Name | Identifier | Operating system | Deprecation date | Block function create | Block function update |`, `| Node.js 14 |  nodejs14.x  | Amazon Linux 2 |  Dec 4, 2023  |  Jan 9, 2024  |  Aug 31, 2027  |`, and `| Python 3.9 |  python3.9  | Amazon Linux 2 |  Dec 15, 2025  |  Jul 29, 2027  |  Aug 31, 2027  |`.
 
 ## Related
 

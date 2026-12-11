@@ -22,7 +22,7 @@ If `web.backend` is not set, the backend is auto-detected from whichever API key
 | Voice & TTS | Text-to-speech and speech-to-text across all messaging platforms |
 | IDE & Editor | ACP server for VS Code, Zed, JetBrains |
 | Programmatic Access | OpenAI-compatible API Server (Open WebUI, LobeChat, LibreChat, NextChat, ChatBox) |
-| Memory & Personalization | Built-in `MEMORY.md` / `USER.md`; external Memory Providers (RetainDB and ByteRover ship with Hermes; Honcho, Hindsight, Supermemory, Mem0, OpenViking, Holographic via `hermes plugins install <name>`) |
+| Memory & Personalization | Built-in `MEMORY.md` / `USER.md`; external Memory Providers (Honcho, Hindsight, Supermemory, Mem0, OpenViking, Holographic and the unsupported Hermes Labs ByteRover and RetainDB plugins, all via `hermes plugins install <name>`) |
 | Messaging Platforms | Gateway bot on 27+ platforms (Telegram, Discord, Slack, WhatsApp, Signal, Matrix, Buzz, ...) |
 | Collaboration Workspaces | Buzz (Block's Nostr-based human+agent workspace), three integration paths |
 | Home Automation | Home Assistant via `ha_list_entities`, `ha_get_state`, `ha_list_services`, `ha_call_service`; catalog plugin `homeassistant` (`hermes plugins install homeassistant`), activates when `HASS_TOKEN` is configured |
@@ -69,7 +69,7 @@ Speech-to-text supports eight providers: local faster-whisper (free, on-device),
 - The page recommends Nous Portal first: a single OAuth login covers 300+ models plus the four Tool Gateway tools (web search, image generation, TTS, browser automation).
 - The Web Search table lists seven backends while the prose says eight; the `config.yaml` comment enumerates `firecrawl | searxng | brave-free | ddgs | tavily | perplexity | keenable | exa | parallel | xai`. Treat the comment line as the accepted values.
 - Messaging platforms listed: Telegram, Discord, Slack, WhatsApp, Signal, Matrix, Mattermost, Email, SMS, DingTalk, Feishu/Lark, WeCom, WeCom Callback, Weixin, BlueBubbles, Buzz, QQ Bot, Yuanbao, Home Assistant (plugin), Microsoft Teams, Microsoft Teams Meetings, Microsoft Graph Webhook, Google Chat, LINE, ntfy, SimpleX, Open WebUI, Webhooks.
-- Source: https://hermes-agent.nousresearch.com/docs/integrations (pinned to v0.23.1)
+- Source: https://hermes-agent.nousresearch.com/docs/integrations (pinned to v1.0.0, retrieved 2026-12-09)
 
 ### Migration (v0.22 -> v0.23)
 

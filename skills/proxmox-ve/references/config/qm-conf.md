@@ -154,9 +154,9 @@ Common models: `virtio`, `e1000`, `e1000e`, `rtl8139`, `vmxnet3`.
 |------|------|---------|-------------|
 | `protection` | boolean | 0 | Prevent accidental VM deletion or disk modification |
 | `template` | boolean | 0 | Mark VM as a template (disables start) |
-| `lock` | enum | — | Internal lock state: `backup`, `clone`, `migrate`, `snapshot`, etc. |
+| `lock` | enum | — | Internal lock state: `backup`, `clone`, `create`, `import`, `migrate`, `rollback`, `snapshot`, `snapshot-delete`, `suspended`, `suspending` |
 | `reboot` | boolean | 1 | Allow guest-initiated reboot |
-| `watchdog` | complex | — | Watchdog device: `model=i6300esb\|ib700,action=reset\|shutdown\|poweroff\|pause\|debug\|none` |
+| `watchdog` | complex | — | Watchdog device: `model=i6300esb,action=reset\|shutdown\|poweroff\|pause\|debug\|none` |
 | `acpi` | boolean | 1 | Enable ACPI support |
 | `localtime` | boolean | — | Set guest RTC to local time (recommended for Windows) |
 | `tdf` | boolean | 0 | Time drift fix for Windows guests |
@@ -168,7 +168,7 @@ Common models: `virtio`, `e1000`, `e1000e`, `rtl8139`, `vmxnet3`.
 
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
-| `agent` | complex | enabled=0 | Enable QEMU Guest Agent: `enabled=1,type=virtio\|isa,fstrim_cloned_disks=1,freeze-fs=1` |
+| `agent` | complex | enabled=0 | Enable QEMU Guest Agent: `enabled=1,type=virtio\|isa,fstrim_cloned_disks=1,freeze-fs=1,sync-time-on-resume=1` |
 
 ### Metadata
 
@@ -176,6 +176,7 @@ Common models: `virtio`, `e1000`, `e1000e`, `rtl8139`, `vmxnet3`.
 |------|------|---------|-------------|
 | `description` | string | — | Free-text VM description shown in the web UI |
 | `tags` | string | — | Semicolon-separated metadata tags |
+| `meta` | complex | — | Read-only, managed by Proxmox VE: `creation-qemu`, `ctime`, and (since 9.3) the guest identity `uid` / `rtime`; example `meta: creation-qemu=10.1.2,ctime=1772444467,rtime=1794320571482,uid=w5qczgiem26qnwzwsoil` |
 
 ## Notes
 
@@ -185,6 +186,11 @@ Common models: `virtio`, `e1000`, `e1000e`, `rtl8139`, `vmxnet3`.
 - Snapshot state is appended inline; do not edit the `[<snapshot>]` sections manually.
 - Changes to most options require a VM restart; some (network, disk) support hotplug.
 - Use `qm set <vmid> --<option> <value>` rather than editing the file directly while the VM is running.
+- `agent` `sync-time-on-resume=1` (default 0): after resume, hibernation resume, snapshot rollback with RAM, snapshot of a running VM, live migration and suspend-mode backup, Proxmox VE sets the guest clock to the host time via the `guest-set-time` agent command. Per-operation override: `--sync-time-on-resume` of `qm resume` / `qm start` / `qm rollback`.
+- The `watchdog` model `ib700` is no longer offered (`model` accepts `i6300esb` only); `lock` additionally accepts `create` and `import`.
+- The per-device `bps`, `bps_rd` and `bps_wr` options are deprecated in favor of `mbps`, `mbps_rd` and `mbps_wr`; the `numa[n]` policy `preferred` / `bind` / `interleave` and the `intel-tdx` `attestation` sub-option (now optional) are documented in the same generated option reference.
+- The `meta` property is ignored and dropped by nodes older than 9.3 (see [guest-identity.md](../core/guest-identity.md)).
+- Source: https://pve.proxmox.com/pve-docs/qm.conf.5.html (pve-docs 9.3.1, git.proxmox.com pve-docs commit fd588bc, retrieved 2026-12-10)
 
 ## Related
 

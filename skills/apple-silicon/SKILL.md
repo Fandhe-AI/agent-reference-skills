@@ -124,7 +124,7 @@ skills/apple-silicon/
 
 - MSL: Metal Shading Language Specification 4.1（2026-06-04 版、383 ページ）。
 - Metal / MPS / MPSGraph: developer.apple.com の DocC JSON（既存ページは 2026-10-16 取得。SDK 27.0 の追加 API を 2026-11-14 に追補、beta フラグなし）。
-- MLX: 0.32.4（ドキュメントはタグ pin、PyPI latest と一致）。
+- MLX: 0.32.5（2026-11-25、PyPI latest と一致。ドキュメントはタグ pin、2026-12-10 に v0.32.4 → v0.32.5 の docs / python バインディング差分を反映）。v0.32.4 から docs が変わっていないページの出典は v0.32.4 の pin のまま（`git diff v0.32.4 v0.32.5 -- docs` で差分なしを確認）。`dev/extensions.rst` の `MetalLibrary`（`metal_libraries`）追記は未反映
 
 ## 探索手順
 

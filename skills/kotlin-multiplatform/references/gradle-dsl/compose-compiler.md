@@ -15,8 +15,8 @@ Starting with Compose Multiplatform 1.6.10, apply the `org.jetbrains.kotlin.plug
 ```toml
 [versions]
 # ...
-kotlin = "2.4.21"
-compose-plugin = "1.12.2"
+kotlin = "2.5.0"
+compose-plugin = "1.13.0"
 
 [plugins]
 # ...

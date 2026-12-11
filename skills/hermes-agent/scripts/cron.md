@@ -81,6 +81,8 @@ hermes cron tick
 
 ## 注記
 
+v1.0.0 の変更: ジョブのプロンプトに入る `[CURRENT RUN TIME: ...]` は固定した timezone で表記される。`hermes cron list` / `/cron list` は固定 timezone をスケジュールの隣に表示する。`hermes cron runs` は各 run の配信結果（`delivered` / `NOT delivered` / `delivery pending` / `not delivered: no target` / `nothing sent` / `notice withheld`）を表示し、配信失敗は `delivery_failed` incident として `hermes cron incidents` に出る。配信先に `inbox`（Desktop / Web の Inbox）が追加された。セッションストアのロックで **ツール実行前に** 失敗した turn は 1 分後・5 分後に再実行される（ツール実行後の失敗、pre-run `script` 付きジョブ、monitor ジョブ、手動の run-now は再実行しない）。
+
 v0.23 の変更: `hermes cron cancel`、`--timezone`、`--grace-minutes`、`--catch-up` の追加。ジョブの指定は ID の代わりに名前（大文字小文字を区別しない）も使える（曖昧な場合は候補 ID を示して拒否される）。`script` はコマンドラインではなくファイルで、`--script "echo hi"` は作成時に拒否される。
 
-- Source: https://hermes-agent.nousresearch.com/docs/user-guide/features/cron (pinned to v0.23.1)
+- Source: https://hermes-agent.nousresearch.com/docs/user-guide/features/cron (pinned to v1.0.0, retrieved 2026-12-09)

@@ -1,48 +1,18 @@
 # @kubb/plugin-faker
 
-OpenAPI スキーマから Faker.js モックデータのファクトリ関数を生成するプラグイン。スキーマごとに 1 つのファクトリを生成し、部分データで生成値を上書きできる（plugin-faker 5.4.1 の docs に準拠）。
+A plugin that generates Faker.js mock data factory functions from OpenAPI schemas. It generates one factory per schema, and partial data can override the generated values (based on the plugin-faker 5.6.13 docs).
 
-## インストール
+## Signature / Usage
+
+### Installation
 
 ```bash
 npm install --save-dev @kubb/plugin-faker
 ```
 
-`@kubb/plugin-ts` が必須（無いと生成失敗）。利用側アプリに `@faker-js/faker` v10 を入れる。`dateParser` / `regexGenerator` で選んだ場合は `dayjs` / `moment` / `randexp` も入れる。
+`@kubb/plugin-ts` is required (generation fails without it). Install `@faker-js/faker` v10 in the consuming app. If you choose them with `dateParser` / `regexGenerator`, also install `dayjs` / `moment` / `randexp`.
 
-## 設定オプション（v5）
-
-`dateType` / `unknownType` / `emptySchemaType` は `adapterOas` に移動した。`mapper` / `paramsCasing` / `contentType` / `generators` は削除され、`transformers.name` は `resolver` に置き換わった。
-
-| オプション | 型 | デフォルト | 説明 |
-|-----------|-----|----------|------|
-| `output` | `Output` | `{ path: 'mocks', barrel: { type: 'named' } }` | 出力先（`path` / `mode` / `barrel` / `banner` / `footer`） |
-| `group` | `Group` | None | tag / path によるフォルダー分割 |
-| `typeMode` | `'inferred' \| 'schema'` | `'inferred'` | object / intersection ファクトリの入力・戻り値型。`'inferred'` は生成値と渡した override から型を導出（リテラル型を保持。スキーマ循環内のファクトリは循環推論を避けるため宣言モデルを基底の戻り値型にし、渡した override の型は保持する）、`'schema'` は `Partial<Model>` を受け宣言モデル型を返す |
-| `dateParser` | `'faker' \| 'dayjs' \| 'moment' \| string` | `'faker'` | 文字列の `date` / `time` / `date-time` フィールドの整形ライブラリ。カスタムは default export が dayjs API を持つモジュール名（生成コードは `name(faker.date.anytime()).format('YYYY-MM-DD')` を呼び、default export は camelCase 化したモジュール名で import される。`'my-date-lib'` は `myDateLib`、`'@scope/lib'` は `scopeLib`）。`date` / `time` は `YYYY-MM-DD` / `HH:mm:ss`、`date-time` は `'faker'` で `toISOString()`、他の parser では `YYYY-MM-DDTHH:mm:ss[Z]`（ローカル date-time は `Z` 無し、スキーマが宣言する場合は数値オフセット付き）|
-| `regexGenerator` | `'faker' \| 'randexp'` | `'faker'` | 正規表現 `pattern` から文字列を生成するライブラリ。`'faker'` は `\d` / `\w` / `\+` 等のエスケープ / `{1,}` 等の開いた回数を faker が読める形に書き換えるが、グループ・alternation（`a\|b`）・`\s` は未対応なので、それらを含む場合は `'randexp'`（利用側アプリに `randexp` が必要） |
-| `locale` | `string` | `'en'` | Faker ロケールコード（`'en'` は `fakerEN`、`'de_AT'` は `fakerDE_AT` を import） |
-| `seed` | `number \| number[]` | None | 生成ファイルごとに先頭で 1 回 `faker.seed(...)` に渡す固定シード（同じファクトリを 2 回呼ぶと同じシーケンスの次の値が返る） |
-| `include` | `Array<Include>` | None | マッチする operation / schema のみ生成 |
-| `exclude` | `Array<Exclude>` | `[]` | マッチするものをスキップ |
-| `override` | `Array<Override>` | `[]` | パターン単位のオプション上書き |
-| `resolver` | `ResolverPatch<ResolverFaker>` | `resolverFaker` | 生成名・ファイルパスのカスタマイズ（旧 `transformers.name`） |
-| `macros` | `Array<Macro>` | `[]` | 出力前の AST ノード書き換え |
-| `printer` | `{ nodes?: PrinterFakerNodes }` | None | スキーマ種別（`'integer'` / `'date'` / `'string'` など）ごとのハンドラー差し替え |
-
-### typeMode の例
-
-```typescript
-// 'inferred' (default)
-// export function createOrder<TData extends Partial<Order> = object>(data?: TData)
-// 'schema'
-// export function createOrder(data?: Partial<Order>): Order
-pluginFaker({
-  override: [{ type: 'schemaName', pattern: '^Order$', options: { typeMode: 'schema' } }],
-})
-```
-
-## 設定例
+### Configuration example
 
 ```typescript
 import { defineConfig } from 'kubb/config'
@@ -56,14 +26,70 @@ export default defineConfig({
 })
 ```
 
+## Options / Props
+
+`dateType` / `unknownType` / `emptySchemaType` moved to `adapterOas`. `mapper` / `paramsCasing` / `contentType` / `generators` were removed, and `transformers.name` was replaced by `resolver`.
+
+| Option | Type | Default | Description |
+|-----------|-----|----------|------|
+| `output` | `Output` | `{ path: 'mocks', barrel: { type: 'named' } }` | Output location (`path` / `mode` / `barrel` / `banner` / `footer`) |
+| `group` | `Group` | None | Split into folders by tag / path |
+| `typeMode` | `'inferred' \| 'schema'` | `'inferred'` | Input and return types of object / intersection factories. `'inferred'` derives the types from the generated value and the overrides you pass (keeping literal types; for a factory inside a schema cycle, the declared model is the base return type to avoid circular inference, and the types of the overrides you pass are kept). `'schema'` takes `Partial<Model>` and returns the declared model type |
+| `dateParser` | `'faker' \| 'dayjs' \| 'moment' \| string` | `'faker'` | Library that formats string `date` / `time` / `date-time` fields. A custom one is a module name whose default export has the dayjs API (the generated code calls `name(faker.date.anytime()).format('YYYY-MM-DD')`, and the default export is imported under the camelCased module name: `'my-date-lib'` becomes `myDateLib` and `'@scope/lib'` becomes `scopeLib`). `date` / `time` use `YYYY-MM-DD` / `HH:mm:ss`, and `date-time` uses `toISOString()` with `'faker'` and `YYYY-MM-DDTHH:mm:ss[Z]` with other parsers (a local date-time has no `Z`, and gets a numeric offset when the schema declares one) |
+| `regexGenerator` | `'faker' \| 'randexp'` | `'faker'` | Library that generates strings from a regular expression `pattern`. `'faker'` rewrites escapes such as `\d` / `\w` / `\+` and open counts such as `{1,}` into a form faker can read, but does not support groups, alternation (`a\|b`) or `\s`, so use `'randexp'` (which needs `randexp` in the consuming app) when they appear |
+| `locale` | `string` | `'en'` | Faker locale code (`'en'` imports `fakerEN`, `'de_AT'` imports `fakerDE_AT`) |
+| `seed` | `number \| number[]` | None | Fixed seed passed once to `faker.seed(...)` at the top of each generated file (calling the same factory twice returns the next values of the same sequence) |
+| `include` | `Array<Include>` | None | Generate only matching operations / schemas |
+| `exclude` | `Array<Exclude>` | `[]` | Skip matching ones |
+| `override` | `Array<Override>` | `[]` | Override options per pattern |
+| `resolver` | `ResolverInput<ResolverFaker>` | `resolverFaker` | Customize generated names and file paths (formerly `transformers.name`). One patch or an array of patches (merged into `resolverFaker` from left to right). Adding a `Mock` suffix in a patch keeps a factory from colliding with the type it imports. For the members, see "Resolver members" below |
+| `macros` | `Array<Macro>` | `[]` | Rewrite AST nodes before output |
+| `printer` | `{ nodes?: PrinterFakerNodes }` | None | Replace the handler per schema kind (`'integer'` / `'date'` / `'string'`, etc.) |
+
+### Resolver members
+
+In addition to the common members (`name` / `file` / `imports`), `resolverFaker` has the following members.
+
+- `param`: `name` (`'createShowPetByIdPathPetId'`) / `path` (`'createShowPetByIdPath'`) / `query` (`'createListPetsQuery'`) / `headers` (`'createDeletePetHeaders'`) / `cookies` (`'createGetSessionCookies'`). The signature is `(node, param) => string`
+- `response`: `status(node, statusCode)`(`'createListPetsStatus200'`)/ `body(node)`(`'createCreatePetsBody'`)/ `response(node)`(`'createListPetsResponse'`)/ `responses(node)`(`'createListPetsResponses'`)
+
+### printer example
+
+```typescript
+import { pluginFaker } from '@kubb/plugin-faker'
+
+pluginFaker({
+  printer: {
+    nodes: {
+      integer() {
+        return 'faker.number.float()'
+      },
+    },
+  },
+})
+```
+
+### typeMode example
+
+```typescript
+// 'inferred' (default)
+// export function createOrder<TData extends Partial<Order> = object>(data?: TData)
+// 'schema'
+// export function createOrder(data?: Partial<Order>): Order
+pluginFaker({
+  override: [{ type: 'schemaName', pattern: '^Order$', options: { typeMode: 'schema' } }],
+})
+```
+
 ## Notes
 
-- `dateParser` の `dayjs` / `moment` は、adapter が日付・時刻を `Date` 型にする場合（例: `dateType: 'date'`）は生成が失敗する
-- `resolver` の `param.name` / `param.path` / `param.query` / `param.headers` / `response.status` / `response.body` / `response.response` / `response.responses` は `create` 接頭辞付きの名前（例 `createListPetsStatus200`、`createCreatePetsBody`）になり、`param.cookies` が追加された
-- Migration (v4 → v5): `createPet` は名前を保ったまま generic `TData` を受け取り、override フィールドの型を戻り値に保持する。`paramsCasing` と `mapper` は削除（macro か printer を使う）
+- `dayjs` / `moment` for `dateParser` make generation fail when the adapter types dates and times as `Date` (for example `dateType: 'date'`)
+- The `param.name` / `param.path` / `param.query` / `param.headers` / `response.status` / `response.body` / `response.response` / `response.responses` of `resolver` become names with the `create` prefix (for example `createListPetsStatus200`, `createCreatePetsBody`), and `param.cookies` was added
+- Migration (v4 → v5): `createPet` keeps its name and takes a generic `TData`, keeping the override fields' types in the return value. `paramsCasing` and `mapper` were removed (use a macro or a printer)
 - Migration (5.11 → 5.20): `dateParser` now also formats `date-time` (it used to be Faker-only); `seed: 0` is no longer ignored and `seed` is emitted once per generated file rather than at the top of each factory; a `dateParser` module name that is not an identifier (such as `'my-date-lib'` or `'@scope/lib'`) is imported and called under a camelCased name (source: `@kubb/plugin-msw` CHANGELOG 6.2.1 and the plugin-faker options docs)
-- Source: https://kubb.dev/extensions/kubb-labs/plugin-faker/options （`@kubb/plugin-faker@5.4.1`、取得日 2026-11-14）
-- `@kubb/plugin-msw` はこのファクトリで mock レスポンスを埋められる
+- Migration (5.4.1 → 5.6.13): in 5.4.4, union factories (response factories for operations with several success statuses, and factories for responses / request bodies with several content types) merge object overrides (`createGetPetResponse({ name: 'Fluffy' })` keeps the other generated fields; array and scalar overrides are returned as is). In 5.4.8, imports declared by `printer.nodes` handlers for nested schemas (such as object properties) are also added to the generated file. In 5.5.0, `resolver` accepts an array of patches. In 5.6.0, `fakerGenerator` was removed and the `fakerSchema` / `fakerOperation` templates are registered with `addTemplate` (the output is the same). In 5.6.2, a `pattern` that JavaScript cannot compile gives `KUBB_INVALID_SPEC` (with the pattern name), a `never` schema gives `undefined`, and an enum whose values are objects is listed as JSON. Kubb `^5.27.1` is required (`@kubb/plugin-faker` CHANGELOG.md)
+- Source: https://kubb.dev/extensions/kubb-labs/plugin-faker/options and https://kubb.dev/extensions/kubb-labs/plugin-faker/overview (`@kubb/plugin-faker@5.6.13`, `packages/plugin-faker/docs/{overview,options}.md` and `.d.ts` at tag `@kubb/plugin-faker@5.6.13` (commit `6ad1803`) of `kubb-labs/plugins`, retrieved 2026-12-10)
+- `@kubb/plugin-msw` can fill mock responses with these factories
 
 ## Related
 

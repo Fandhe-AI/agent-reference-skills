@@ -243,7 +243,6 @@ The following tutorials or walkthroughs present complete procedures for how to c
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/HostingWebsiteOnS3Setup.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/HostingWebsiteOnS3Setup.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/static-website-tutorials.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/static-website-tutorials.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29): merged as "Static website tutorials" (decision 2026-12-02).
-- Caution: the tutorial turns off Block Public Access and adds a bucket policy with `"Principal": "*"` that allows `s3:GetObject` on every object in the bucket, so anyone on the internet can read the bucket content. The source itself recommends keeping Block Public Access enabled and offers CloudFront origin access control (OAC) for a secure static website; the walkthroughs in "Static website tutorials" are lab-type examples that need review and adaptation before production use.
 - The Block Public Access change, the public bucket policy and the website endpoint (HTTP only) are intentionally public examples for a learning exercise; restrict or remove them before production, and delete the resources in step 8 when you are done.
 
 ## Related

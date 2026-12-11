@@ -26,7 +26,7 @@ Add a dependency:
     <dependency>
         <groupId>org.jetbrains.kotlinx</groupId>
         <artifactId>kotlinx-serialization-json</artifactId>
-        <version>1.11.0</version>
+        <version>1.13.0</version>
     </dependency>
 </dependencies>
 ```
@@ -110,7 +110,7 @@ Use the base artifact name or the name with a `-jvm` suffix (check the library R
         <dependency>
             <groupId>org.jetbrains.kotlin</groupId>
             <artifactId>kotlin-bom</artifactId>
-            <version>2.4.21</version>
+            <version>2.5.0</version>
             <type>pom</type>
             <scope>import</scope>
         </dependency>

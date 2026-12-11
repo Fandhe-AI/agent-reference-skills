@@ -15,8 +15,8 @@ user-invocable: false
 
 ## 対象バージョン
 
-- 出典: developers.cloudflare.com（公式 Markdown twin）。docs にタグが無いため、`cloudflare/cloudflare-docs` の production SHA `34d908abc615fdf22eeb386b171b9657b9abcf38`（34d908a）と取得日 2026-11-14 で pin（旧 pin d0995b9 / 2026-11-03 から Pages 配下 8 ページと 1 partial の文言差分を反映）
-- 参考: wrangler 4.156.2 系（`wrangler pages` コマンドの確認バージョン。npm latest は 4.162.0 だが `pages` コマンドの差分は未追従）
+- 出典: developers.cloudflare.com（公式 Markdown twin）。docs にタグが無いため、`cloudflare/cloudflare-docs` の production SHA `9849621b82009740ec8458ee720b6e94f949b787`（9849621）と取得日 2026-12-10（コミット日 2026-12-09）で pin（旧 pin 34d908a / 2026-11-14 から Pages 配下 108 ページの差分を反映。公式は廃止した tutorials / migrations / 一部 framework guides を Workers 側ガイドへリダイレクトしたため収録から除外）
+- 参考: wrangler 4.172.1（`wrangler pages` と `wrangler types` を `--help` で実測。npm latest と一致）
 
 ## 他スキルとの使い分け
 
@@ -25,7 +25,7 @@ user-invocable: false
 - cloudflare-storage: KV / D1 / R2 / Hyperdrive のバインディング API。Pages Functions からの利用方法（bindings の設定）は本スキル、各製品の API は cloudflare-storage
 - cloudflare-stateful: Durable Objects 等のステートフル製品。Pages Functions からの bindings 設定のみ本スキル
 - nextjs-app / react-router / hono / vite: フレームワーク・ビルドツール本体の API。本スキルは Cloudflare Pages へのデプロイ手順のみ扱う
-- vercel: 別プラットフォーム。Vercel からの移行ガイドのみ本スキルに収録
+- vercel: 別プラットフォーム。Vercel / Netlify / Firebase からの移行ガイドは公式が Workers 側へ移したため本スキルには無い（cloudflare-workers を参照）
 
 ## ディレクトリ構成
 
@@ -96,16 +96,10 @@ skills/cloudflare-pages/
       get-started-git-integration.md
       known-issues.md
       limits.md
-      migrating-from-firebase.md
-      migrating-from-netlify.md
-      migrating-from-vercel.md
-      migrating-from-workers.md
-      migrating-jekyll-from-github-pages.md
       npm-private-registry.md
       overview.md
       preview-with-cloudflare-tunnel.md
       redirect-to-custom-domain.md
-      refactor-a-worker-to-pages-functions.md
       use-direct-upload-with-continuous-integration.md
       use-worker-for-ab-testing-in-pages.md
       web-analytics.md
@@ -134,11 +128,8 @@ skills/cloudflare-pages/
     README.md
     api-with-pages-functions.md
     formspree-html-form.md
-    formspree-react-form.md
     html-form-functions.md
     localize-htmlrewriter.md
-    nuxt-sanity-blog.md
-    r2-static-assets.md
   scripts/
     README.md
     api.md
@@ -172,7 +163,6 @@ skills/cloudflare-pages/
 | GitHub / GitLab の Git integration・カスタムドメイン・Pages API を使いたい | configuration | [references/configuration/README.md](references/configuration/README.md) |
 | Pages プロジェクトを作成してデプロイしたい（C3 / Direct Upload / Git） | platform-howto | [references/platform-howto/README.md](references/platform-howto/README.md) |
 | Pages の制限・既知の問題・changelog を確認したい | platform-howto | [references/platform-howto/README.md](references/platform-howto/README.md) |
-| Netlify / Vercel / Firebase / Workers から Pages へ移行したい | platform-howto | [references/platform-howto/README.md](references/platform-howto/README.md) |
 | www リダイレクト・Web Analytics・Zaraz・CI からの Direct Upload を設定したい | platform-howto | [references/platform-howto/README.md](references/platform-howto/README.md) |
 | Next.js / Astro / Nuxt / SvelteKit / Hono などを Pages にデプロイしたい | framework-guides | [references/framework-guides/README.md](references/framework-guides/README.md) |
 | Hugo / Jekyll / 静的 HTML などの静的サイトジェネレーターをデプロイしたい | framework-guides | [references/framework-guides/README.md](references/framework-guides/README.md) |

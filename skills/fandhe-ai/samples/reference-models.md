@@ -1,5 +1,5 @@
 ---
-source: https://raw.githubusercontent.com/Fandhe-AI/fandhe-ai/v0.14.0/crates/facade/examples/reference_models.rs
+source: https://raw.githubusercontent.com/Fandhe-AI/fandhe-ai/v0.17.2/crates/facade/examples/reference_models.rs
 ---
 
 # Reference Models (MLP / LeNet)
@@ -90,4 +90,4 @@ fn run_mlp() -> Result<(), Box<dyn std::error::Error>> {
 - 重みレイアウト: fandhe の `Linear.weight` は `[in_features, out_features]`、PyTorch の `nn.Linear.weight` は `[out_features, in_features]` で転置の関係。bias は転置不要
 - `eval()` に切り替えると Dropout が無効になる。`Mlp::forward`（外部 `Tape` 上の経路）は eval モードで `predict` と同じ出力を返す契約（原本コメント）
 - 0.11.0 では `Mlp` / `LeNet` が example 同梱の利用者コード（`examples/models/mlp.rs`）で、`pytorch_param_map()` はそのメソッドだった。0.14.0 で公開型へ移り、対応表は関数 `mlp_pytorch_param_map(&mlp, input_dim, hidden_dims, output_dim)` になった
-- Source: https://raw.githubusercontent.com/Fandhe-AI/fandhe-ai/v0.14.0/crates/facade/examples/reference_models.rs（0.14.0, 取得日 2026-11-14）
+- Source: https://raw.githubusercontent.com/Fandhe-AI/fandhe-ai/v0.17.2/crates/facade/examples/reference_models.rs（0.17.2, 取得日 2026-12-10）

@@ -96,6 +96,7 @@ with open('embeddings.ndjson', 'rb') as embeddings:
 - Cardinality: high cardinality helps `$eq` selectiveness (for example one user ID), but range queries over many unique values (for example millisecond timestamps across a long period) read large parts of the reverse index and Vectorize degrades performance and query accuracy to finish. Bucket values (such as rounding to 5 minutes) and keep the original in a non-indexed field.
 - Metadata can hold object keys (R2/database IDs), small JSON payloads, or timestamps.
 - Namespace limit in the source text ("up to 1,000 namespaces per index") differs from the limits page (50,000 Workers Paid / 1000 Free); see the limits page.
+- CLI insert from NDJSON: `cf vectorize vectors insert <YOUR_INDEX_NAME> --file embeddings.ndjson` (or `npx wrangler vectorize insert <YOUR_INDEX_NAME> --file=embeddings.ndjson`); to overwrite vectors with matching IDs use `cf vectorize vectors upsert <YOUR_INDEX_NAME> --file embeddings.ndjson` (or `npx wrangler vectorize upsert <YOUR_INDEX_NAME> --file=embeddings.ndjson`). Source: https://developers.cloudflare.com/vectorize/best-practices/insert-vectors/ (cloudflare-docs production e254aca, retrieved 2026-12-10).
 
 ## Related
 

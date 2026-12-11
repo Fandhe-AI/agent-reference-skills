@@ -1,11 +1,11 @@
 ---
 name: hono
 description: >
-  Hono (軽量・マルチランタイム対応 Web フレームワーク, v4.13 / v5 RC 移行ガイド, Hono CLI) リファレンス。
-  Hono App, Context (c.req / c.json / c.text / c.html), HonoRequest, Routing, HTTPException、
-  Built-in Middleware (JWT, CORS, CSRF, Cache, Logger, Compress, Basic / Bearer Auth, Mount)、
-  Helpers (Cookie, Streaming, WebSocket, Factory, RPC)、
-  Cloudflare Workers / Deno / Bun / Node.js / AWS Lambda 対応、@hono/* アダプターパッケージ。
+  Hono (軽量・マルチランタイム Web フレームワーク, v5.0, Hono CLI) リファレンス。
+  Hono App, Context (c.req / c.json / c.text / c.html), HonoRequest, Routing, HTTPException,
+  hono/handler (defineHandler), JSX Signals, Built-in Middleware (JWT, CORS, CSRF, Cache, Logger,
+  Compress, Basic / Bearer Auth, Mount), Helpers (Cookie, Streaming, WebSocket, Factory, RPC),
+  Cloudflare Workers / Deno / Bun / Node.js / AWS Lambda、@hono/*。
 user-invocable: false
 ---
 
@@ -15,7 +15,7 @@ Hono — Web Standards ベースの軽量・高速 Web フレームワーク。
 マルチランタイム（Cloudflare Workers, Deno, Bun, Node.js 等）で動作する。
 API 設計・ミドルウェア選定・ルーティング実装時に参照する。
 
-対象 Hono v4.13.18 / ランタイムアダプター @hono/* 1.0.x（docs: honojs/website 20aab4e0, 2026-11-14）。v5 は RC（`hono@next`、v5.0.0-rc.1）のため `references/guides/migrating-to-v5.md` にのみ記載し、他ページは v4.13.x の記述（v5 での変更は各ページ Notes に `v5 (release candidate)` として明記）。`samples/` `scripts/` は v4.13.x 前提で、v5 RC の `@hono/*` 移行は未追従。
+対象 Hono v5.0.0（2026-12-08、npm `latest`。ESM only・Node.js 22.12 以上）/ ランタイムアダプター @hono/* 1.0.x（docs: honojs/website b82c004, 2026-12-10）。v5 で追加された `hono/handler`・`hono/jsx/signal`、削除された `app.mount()` / `app.fire()` / `hono/<runtime>` アダプター等は `references/guides/migrating-to-v5.md` と各ページ Notes（`v5:`）に記載し、v4.13.x（最終 4.13.24）での扱いも Notes に残す。`samples/` `scripts/` は v4 / v5 共通のコードを中心とし、`defineHandler()` 前提の sample は未追従。
 
 ## ディレクトリ構成
 
@@ -103,6 +103,7 @@ skills/hono/
       css.md
       dev.md
       factory.md
+      handler.md
       html.md
       jwt.md
       proxy.md
@@ -120,6 +121,7 @@ skills/hono/
       helpers.md
       jsx.md
       jsx-dom.md
+      jsx-signal.md
       middleware.md
       migrating-to-v5.md
       others.md
@@ -163,8 +165,8 @@ skills/hono/
 | Hono App, HonoRequest, Context, ルーティング, HTTPException, プリセット | api | [references/api/README.md](references/api/README.md) |
 | 設計思想、Web Standards、ミドルウェア概念、ルーター種類、Stacks | concepts | [references/concepts/README.md](references/concepts/README.md) |
 | 認証 (JWT / Basic / Bearer)、CORS、CSRF、Cache、Logger、Compress、ETag 等、Mount（他フレームワーク製アプリの組み込み。app.mount() は非推奨）、Third-party middleware（バリデーター・OpenAPI・認証・監視） | middleware | [references/middleware/README.md](references/middleware/README.md) |
-| Cookie、Streaming、WebSocket、Proxy、Factory、SSG、Testing、ConnInfo | helpers | [references/helpers/README.md](references/helpers/README.md) |
-| ベストプラクティス、カスタムミドルウェア、JSX、バリデーション、RPC、テスト、v4 → v5 (RC) 移行・破壊的変更 | guides | [references/guides/README.md](references/guides/README.md) |
+| Cookie、Streaming、WebSocket、Proxy、Factory、Handler (defineHandler)、SSG、Testing、ConnInfo | helpers | [references/helpers/README.md](references/helpers/README.md) |
+| ベストプラクティス、カスタムミドルウェア、JSX、バリデーション、RPC、テスト、JSX Signals、v4 → v5 移行・破壊的変更 | guides | [references/guides/README.md](references/guides/README.md) |
 | コーディングエージェント向け機能 (Hono CLI `hono routes` / `request` / `batch` / `snapshot` / `diff`、Markdown ドキュメント、llms.txt、Hono Skills) | agents | [references/agents/README.md](references/agents/README.md) |
 | 典型的な使い方を知りたい | samples | [samples/README.md](samples/README.md) |
 | インストール・CLI コマンドを知りたい | scripts | [scripts/README.md](scripts/README.md) |

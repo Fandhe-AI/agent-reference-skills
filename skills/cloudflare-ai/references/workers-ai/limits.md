@@ -51,7 +51,7 @@ const response = await env.AI.run(
 
 ## Notes
 
-- Model inferences in local mode using Wrangler also count towards these limits. Beta models may have lower rate limits.
+- Model inferences in local mode (`cf dev` or `wrangler dev`) also count towards these limits. Source: https://developers.cloudflare.com/workers-ai/platform/limits/ (cloudflare-docs production e254aca, retrieved 2026-12-10). Beta models may have lower rate limits.
 - Paid models are the only models that do not receive the default per-task limit. The limits are designed for typical agentic and coding workloads, where requests to frontier models can take longer to complete.
 - Exceeding a limit returns an error; see Errors (`429`).
 - Custom requirements (private custom models or higher limits): Custom Requirements Form https://forms.gle/axnnpGDb6xrmR31T6

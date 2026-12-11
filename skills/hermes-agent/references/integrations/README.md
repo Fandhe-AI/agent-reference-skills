@@ -8,6 +8,7 @@
 | Credential Pools | Register multiple API keys or OAuth tokens for the same provider. When one key hits a rate limit or billing quota, Hermes rotates to the next healthy key without switching providers. | [credential-pools.md](./credential-pools.md) |
 | Fallback Providers | Automatic failover to backup LLM providers when the primary model is unavailable. | [fallback-providers.md](./fallback-providers.md) |
 | Honcho Memory | AI-native memory backend (Plastic Labs) that adds dialectic reasoning and deep user modeling on top of Hermes's built-in memory. | [honcho.md](./honcho.md) |
+| NeMo Relay | Record Hermes model and tool calls, export ATOF / ATIF / OpenTelemetry traces and configure NeMo Relay plugins; Hermes supports Relay directly. | [nemo-relay.md](./nemo-relay.md) |
 | Nous Portal | Nous Research's unified subscription gateway and the recommended way to run Hermes Agent. | [nous-portal.md](./nous-portal.md) |
 | Integrations Overview | Hermes Agent connects to external systems for AI inference, tool servers, IDE workflows, programmatic access, and more. | [overview.md](./overview.md) |
 | Provider Routing | When using OpenRouter as the LLM provider, Hermes Agent supports provider routing: fine-grained control over which underlying AI providers (e.g. Anthropic, Google, AWS Bedrock, Together AI) handle requests and how they are prioritized. | [provider-routing.md](./provider-routing.md) |

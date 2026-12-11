@@ -33,7 +33,7 @@ Adapted (not in the official docs): the rewritten response gets `Vary: Accept-La
 ```js
 import parser from "accept-language-parser";
 
-// do not set to true in production!
+// Do not set to true in production!
 const DEBUG = false;
 
 const strings = {
@@ -80,14 +80,6 @@ class ElementHandler {
 export async function onRequest(context) {
 	const { request, env } = context;
 	try {
-		let options = {};
-		if (DEBUG) {
-			options = {
-				cacheControl: {
-					bypassCache: true,
-				},
-			};
-		}
 		const languageHeader = request.headers.get("Accept-Language");
 		const language = parser.pick(["de", "ja"], languageHeader);
 		const countryStrings = strings[language] || {};
@@ -102,7 +94,7 @@ export async function onRequest(context) {
 	} catch (e) {
 		if (DEBUG) {
 			return new Response(e.message || e.toString(), {
-				status: 404,
+				status: 500,
 			});
 		} else {
 			return env.ASSETS.fetch(request);
@@ -149,10 +141,11 @@ npm run deploy
 - For new projects Cloudflare recommends Workers (cloudflare-workers skill, static assets); this sample targets an existing Pages project.
 - `env.ASSETS.fetch(request)` fetches the static asset of the Pages project; `HTMLRewriter` then rewrites that response in the stream.
 - `parser.pick(["de", "ja"], header)` returns `null` when no supported language matches, so `strings[language] || {}` leaves the page untranslated.
-- `options` and `DEBUG` come from the official code and are not passed to `ASSETS.fetch`, so `DEBUG` only changes the error response. Keep `DEBUG` false in production because it returns `e.message` to clients.
+- `DEBUG` only changes the error response (status 500 with the error message). Keep `DEBUG` false in production because it returns `e.message` to clients. Earlier revisions of the page also built an unused `options` / `bypassCache` object and returned status 404 in debug mode; both were removed from the official code.
 - Adapted from the official docs: the response varies by `Accept-Language`, so the handler adds `Vary: Accept-Language` (the official code returns the rewritten response without it); a cache in front could otherwise serve one language to everyone.
 - The function at `functions/index.js` only handles `/`.
-- The tutorial scaffolds with `npm create cloudflare@latest -- i18n-example` (React framework starter, deploy: No), then replaces `public/` with the HTML5 UP template and removes `src/`.
+- Setup: the tutorial now creates the project by hand (`mkdir i18n-example`, `cd i18n-example`, `npm init -y`, `npm install -D wrangler`), copies the `public` folder of the HTML5 UP template release (https://github.com/signalnerve/i18n-example-workers/archive/v1.0.zip) into it, and creates `functions/index.js`. Earlier revisions scaffolded with `npm create cloudflare@latest -- i18n-example` (React framework starter, deploy: No). Local preview: `npx wrangler pages dev ./public`.
+- Source: https://developers.cloudflare.com/pages/tutorials/localize-a-website/ (fetched 2026-12-10, cloudflare-docs 9849621)
 
 ## Related
 

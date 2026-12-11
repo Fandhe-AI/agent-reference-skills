@@ -36,6 +36,7 @@ Account.capabilities.crypto_payments == "active"
 - This is the stablecoin payment method (Payment Intents / Checkout). The fiat-to-crypto onramp is a separate product; see the onramp pages.
 - Source: https://docs.stripe.com/payments/stablecoin-payments (retrieved 2026-10).
 - `ousd` (`2026-10-28.endive`, non-breaking): Open USD is a new value of `crypto.token_currency` on Charges, Payment Attempt Records and Payment Records. (Source: https://docs.stripe.com/changelog/endive/2026-10-28/ousd-token-currency, retrieved 2026-11-14)
+- Tron (`2026-11-18.endive`, non-breaking): `tron` is a new `network` value on the crypto payment method details for USDT stablecoin payments; update code that checks specific network values. (Source: https://docs.stripe.com/changelog/endive/2026-11-18/adds-tron-as-a-supported-network-for-stablecoin-payments, retrieved 2026-12-10)
 
 ## Related
 

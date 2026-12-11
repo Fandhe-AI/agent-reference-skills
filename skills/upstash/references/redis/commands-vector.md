@@ -56,7 +56,7 @@ curl -X POST https://YOUR_ENDPOINT.upstash.io \
 
 - Vector indexes are an Upstash extension, not part of open-source Redis. They are separate from Upstash Vector, which is a standalone vector database with its own API and SDKs.
 - An index lives at an ordinary Redis key, so `EXISTS`, `EXPIRE`, and `DEL` apply; a key already holding another type cannot be turned into one. `VECTOR.DROP` on a key holding another type returns `WRONGTYPE`.
-- `DIM` and `METRIC` are fixed at creation; to change either, drop and recreate. Use `COSINE` when only direction matters (usual for text embeddings), `DOT` when magnitude carries meaning, `EUCLIDEAN` for straight-line distance.
+- `DIM` and `METRIC` are fixed at creation; to change either, drop and recreate. Use `COSINE` when only direction matters (usual for text embeddings), `DOT` when your embeddings are already normalized to unit vectors, `EUCLIDEAN` for straight-line distance. A `DOT` index accepts only unit vectors (magnitude `1`): `VECTOR.ADD` and `VECTOR.QUERY` reject other vectors, so normalize first or use `COSINE`.
 - Vector forms are mutually exclusive: `VALUES` (decimal numbers), `FP32` (raw little-endian 32-bit float blob, length a non-zero multiple of 4), `BASE64-FP32` (base64 of that blob, required over the JSON REST API).
 - Scores are normalized to 0 through 1 for every metric; higher is closer. Search is approximate; `PROFILE` changes only the recall / latency trade-off per call, never what is stored.
 - Stored values are 32-bit floats, so `VECTOR.GET` returns float precision rather than the exact original values.
@@ -65,7 +65,7 @@ curl -X POST https://YOUR_ENDPOINT.upstash.io \
 - Other clients use the generic command interface: `redis.call("VECTOR.QUERY", ...)` (ioredis), `client.sendCommand([...])` (node-redis), `client.execute_command(...)` (redis-py), `client.Do(ctx, ...)` (go-redis), `redis::cmd(...)` (redis-rs).
 - Python: `redis.vector.create_index(name=, dimension=, metric=)`, `index.add(id, vec)`, `index.query(vector=, top_k=)`.
 - Distinct from the Redis Search `SEARCH.*` commands (full-text / structured filtering).
-- Source: https://upstash.com/docs/redis/commands/vector/overview and each `vector-*` command page (fetched 2026-10; no version pin on the site).
+- Source: https://upstash.com/docs/redis/commands/vector/overview and each `vector-*` command page (fetched 2026-10; no version pin on the site). The `DOT` unit-vector wording comes from the upstash/docs commit `73b78155` (2026-10-27, "Update search and vector documentation for the 1.19 release"), checked 2026-12-10; the earlier text said `DOT` fits when magnitude carries meaning. No other `redis/commands/vector` or `redis/commands/array` page has changed in upstash/docs since 2026-10-10 (commit history by path, checked 2026-12-10).
 
 ## Related
 

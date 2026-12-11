@@ -90,12 +90,13 @@ providers:
 - GPT-5.x, codex, and o-series models are auto-routed to the Responses API (`codex_responses`) since `/chat/completions` returns 400 for them; GPT-4, GPT-4o, Llama, Mistral stay on chat completions. `max_completion_tokens` is used automatically. Legacy `api-version` query strings are forwarded via `default_query`.
 - Anthropic-style: trailing `/v1` stripped; `api-version` (2025-04-15) sent via `default_query`; Bearer auth instead of `x-api-key`; `anthropic-beta: context-1m-2025-08-07` kept; OAuth refresh disabled for Azure endpoints.
 - Anthropic-style Entra uses an httpx event hook because the Anthropic SDK has no callable `auth_token` (documented for <= 0.86.0).
-- With `gateway.multiplex_profiles: true`, a profile without its own `AZURE_*` env is refused rather than borrowing the launch identity.
+- With `gateway.multiplex_profiles: true`, an agent without its own `AZURE_*` env is refused rather than borrowing the launch identity.
+- Hermes never sends the Claude Code OAuth token to an `azure.com` host (runtime resolver under `anthropic` / `claude` / `claude-code` with `model.base_url`, `--base-url` or `delegation.base_url`, and model discovery): with no Azure key the resolver stops with `No Azure Anthropic API key found`. Keys added with `hermes auth add anthropic` are recorded for `api.anthropic.com` and do not serve a Foundry URL; use `model.api_key`, `key_env` or `AZURE_ANTHROPIC_KEY`. Detection is by the `azure.com` host suffix only: sovereign-cloud hosts (`*.azure.us`, `*.azure.cn`) and proxies in front of Foundry are not recognised.
 - `batch_runner.py` rebuilds the Entra provider per worker process; no JWT persisted in `auth.json`.
 - Azure exposes no API-key endpoint to list deployments; v1 endpoints expose `GET /models` (the available catalog) used for the pickers. You can type any deployment name.
 - `hermes doctor` runs a 10 s `DefaultAzureCredential` probe in Entra mode; `hermes auth` shows status.
 - Troubleshooting: stale `model.entra.scope` causes 401 on Claude routes (delete the line); run `az login`; verify role with `az role assignment list --assignee <id>`; check `AZURE_CLIENT_ID` for user-assigned identities.
-- Source: https://hermes-agent.nousresearch.com/docs/guides/azure-foundry (pinned to v0.23.1)
+- Source: https://hermes-agent.nousresearch.com/docs/guides/azure-foundry (v1.0.0, retrieved 2026-12-09)
 
 ## Related
 

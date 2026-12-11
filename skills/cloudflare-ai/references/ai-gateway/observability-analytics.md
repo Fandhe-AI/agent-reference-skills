@@ -8,19 +8,35 @@ Dashboard metrics for requests, token usage, costs, errors, and cached responses
 
 ## Signature / Usage
 
-Adapted (not in the official docs): the official example has an unterminated `Authorization` quote, uses undeclared GraphQL variables (`$limit`, `$start`, `$end`), and splices the account ID into the query text; this version declares the variables and passes the account tag as a variable.
+Save a Cloudflare API token with the Account Analytics Read permission in `CLOUDFLARE_API_TOKEN`:
 
 ```bash
 curl https://api.cloudflare.com/client/v4/graphql \
   --header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
-  --header 'Content-Type: application/json' \
+  --header "Content-Type: application/json" \
   --data '{
-    "query": "query($accountTag: String!, $limit: Int!, $start: Time!, $end: Time!) { viewer { accounts(filter: { accountTag: $accountTag }) { requests: aiGatewayRequestsAdaptiveGroups(limit: $limit, filter: { datetimeHour_geq: $start, datetimeHour_leq: $end }, orderBy: [datetimeMinute_ASC]) { count, dimensions { model, provider, gateway, ts: datetimeMinute } } } } }",
+    "query": "query ($accountTag: string!, $limit: uint64!, $start: Time!, $end: Time!) { viewer { accounts(filter: { accountTag: $accountTag }) { requests: aiGatewayRequestsAdaptiveGroups(limit: $limit, filter: { datetimeHour_geq: $start, datetimeHour_leq: $end }, orderBy: [datetimeMinute_ASC]) { count dimensions { model provider gateway ts: datetimeMinute } } } } }",
     "variables": {
-      "accountTag": "<ACCOUNT_TAG>",
+      "accountTag": "<ACCOUNT_ID>",
       "limit": 1000,
-      "start": "2023-09-01T10:00:00.000Z",
-      "end": "2023-09-30T10:00:00.000Z"
+      "start": "2026-10-01T00:00:00Z",
+      "end": "2026-10-07T00:00:00Z"
+    }
+  }'
+```
+
+Group requests and cost by one custom metadata key (here `team`) with `metadataValue(key: "<key>")` in `dimensions`:
+
+```bash
+curl https://api.cloudflare.com/client/v4/graphql \
+  --header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+  --header "Content-Type: application/json" \
+  --data '{
+    "query": "query ($accountTag: string!, $start: Time!, $end: Time!) { viewer { accounts(filter: { accountTag: $accountTag }) { aiGatewayRequestsAdaptiveGroups(limit: 1000, filter: { datetime_geq: $start, datetime_leq: $end }, orderBy: [sum_cost_DESC]) { count sum { cost } dimensions { team: metadataValue(key: \"team\") } } } } }",
+    "variables": {
+      "accountTag": "<ACCOUNT_ID>",
+      "start": "2026-10-01T00:00:00Z",
+      "end": "2026-10-07T00:00:00Z"
     }
   }'
 ```
@@ -46,7 +62,8 @@ curl https://api.cloudflare.com/client/v4/graphql \
 
 ## Notes
 
-- Corrected from the official docs: GraphQL variable declarations, the quote on the `Authorization` header, and the account tag passed as a variable; the unused `orderBy` variable was dropped. Read the token from an environment variable.
+- Source: https://developers.cloudflare.com/ai-gateway/observability/analytics/ (pin e254aca / fetched 2026-12-10). The official example now declares its GraphQL variables and reads the token from `CLOUDFLARE_API_TOKEN`, so the earlier Adapted version was replaced.
+- The dashboard can filter by time, provider, model, cost, token counts, and a custom metadata key or value. For the metadata grouping query: keys are up to 128 characters of letters, digits, and `_ . $ : / -`; add `gateway: "<GATEWAY_NAME>"` or `provider: "workers-ai"` to the filter to narrow; `start` / `end` span up to 32 days within the last 62 days; requests without the key group under an empty value; counts and cost are computed from sampled data and cost is an estimate.
 - View in the dashboard: AI > AI Gateway > select a gateway. The query requires a Cloudflare API token and your account tag.
 
 ## Related

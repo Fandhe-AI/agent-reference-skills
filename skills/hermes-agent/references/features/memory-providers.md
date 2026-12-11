@@ -12,8 +12,8 @@ hermes memory off        # disable external provider
 
 ```yaml
 memory:
-  provider: retaindb  # or byterover, honcho / hindsight / supermemory / mem0 / openviking / holographic / memori
-                      # (catalog providers: run `hermes plugins install <name>` first)
+  provider: honcho  # or hindsight / supermemory / mem0 / openviking / holographic / byterover / retaindb / memori
+                    # (plugin catalog: run `hermes plugins install <name>` first)
 ```
 
 ## Provider Comparison
@@ -25,9 +25,9 @@ memory:
 | Mem0 (catalog) | Cloud / self-hosted / OSS | Free / Paid | 4 | `hermes plugins install mem0` | Server-side LLM extraction; platform / selfhosted / oss modes |
 | Hindsight (catalog) | Cloud / local | Free / Paid | 3 | `hermes plugins install hindsight` | Knowledge graph, `hindsight_reflect` synthesis |
 | Holographic (catalog) | Local SQLite | Free | 2 | `hermes plugins install holographic` | HRR algebra, trust scoring |
-| RetainDB | Cloud | $20/mo | 10 | `requests` | Delta compression, hybrid search |
-| ByteRover | Local / cloud | Free / Paid | 3 | `brv` CLI | Pre-compression extraction |
 | Supermemory (catalog) | Cloud / self-hosted | Free / Paid | 4 | `hermes plugins install supermemory` | Context fencing, multi-container |
+| ByteRover (Hermes Labs, unsupported) | Local / cloud | Free / Paid | 3 | `hermes plugins install byterover` + `brv` CLI | Pre-compression extraction |
+| RetainDB (Hermes Labs, unsupported) | Cloud | Paid | 10 | `hermes plugins install retaindb` | Delta compression, hybrid search |
 | Memori | Cloud | Free / Paid | 5 | `hermes-memori` (external) | Tool-aware memory, structured recall |
 
 ## Tools by provider
@@ -122,14 +122,17 @@ Supermemory (`$HERMES_HOME/supermemory.json`). Env: `SUPERMEMORY_API_KEY`, `SUPE
 
 - When active, Hermes injects provider context into the system prompt, prefetches memories before each turn, syncs turns after each response, extracts on session end, mirrors built-in memory writes, and adds provider tools. Everything handed to a provider passes through the secret scrub first (even with `security.redact_secrets: false`); shapeless credentials are not detected.
 - Honcho, OpenViking, Mem0, Hindsight, Holographic and Supermemory moved out of the Hermes tree to the plugin catalog. `hermes update` (and the first agent start) installs the catalog plugin for each profile naming the provider; with `security.allow_lazy_installs: false` the exact `hermes plugins install <name>` command is printed instead. `memory.provider`, config files and stored memories are untouched.
-- Deprecation: RetainDB and ByteRover leave core on October 15, 2026; their standalone repositories are unmaintained.
+- ByteRover and RetainDB (Hermes Labs): they used to ship inside Hermes and now install from the plugin catalog as Hermes Labs plugins (https://github.com/NousResearch/hermes-labs-plugins), built by Nous Research, **not supported** and likely not maintained going forward. An agent that already had `memory.provider: byterover` or `retaindb` gets the plugin installed automatically (one-time notice; when a cron job migrates first, the notice waits for the next CLI, TUI, Desktop or chat session); an agent whose `plugins.disabled` lists the provider is left alone. Needs Hermes 0.22.0 or newer. Only providers that shipped with Hermes are auto-installed for a `memory.provider` name; any other catalog plugin is never installed for you.
+- ByteRover setup: `npm install -g byterover-cli` (the `brv` CLI, installed separately), `hermes plugins install byterover`, `hermes config set memory.provider byterover`; `BRV_API_KEY` for cloud sync; knowledge tree at `$HERMES_HOME/byterover/`. RetainDB setup: `hermes plugins install retaindb`, `hermes config set memory.provider retaindb`, `RETAINDB_API_KEY` in `~/.hermes/.env` (`RETAINDB_BASE_URL` for a self-hosted instance); project names are derived per agent.
+- Credential-named URL query parameters (`?api_key=...`, `?accessToken=...`) and URL userinfo are masked too in what a provider stores; the arguments of the provider's own tools keep their URLs intact.
+- Supermemory `hermes update`: without a terminal (Desktop app, script, service) an agent with `security.allow_lazy_installs: false` gets the `hermes -p <profile> plugins install supermemory` command instead.
 - A memory provider is activated by `memory.provider`, not `plugins.enabled`; `hermes plugins enable hindsight` does not activate it. Hindsight reads `$HERMES_HOME/hindsight/config.json`, not a `memory.hindsight` section of `config.yaml`.
 - OpenViking: when the local endpoint has nothing listening the plugin starts `openviking-server`, which inherits the full Hermes environment minus `PYTHONPATH`; start it yourself to avoid that. Env: `OPENVIKING_ENDPOINT`, `OPENVIKING_API_KEY`, `OPENVIKING_ACCOUNT`, `OPENVIKING_USER`; peer scoping via `memory.openviking.agent`.
 - Mem0 setup flags: `hermes memory setup mem0 --mode <platform|selfhosted|oss> [--host ...] [--api-key ...] [--oss-llm ...] [--oss-vector ...] [--dry-run]`. The mem0ai SDK sends anonymous telemetry unless `MEM0_TELEMETRY=false`.
 - Provider data is isolated per profile (local paths under `$HERMES_HOME/`, per-profile config files, profile-scoped project names for RetainDB, per-profile `.env` for OpenViking).
 - Memori's `hermes-memori` is an external integration, not a `hermes pm install` package; do not let an external installer pip-install into Hermes's environment.
 - Honcho per-profile host blocks: `hermes profile create coder --clone` (carries `memory.provider: honcho`) lets the Honcho plugin create a `hermes_coder` host block in `honcho.json` (`aiPeer: "coder"`, shared `workspace`, inherited `peerName` / `recallMode` / `writeFrequency` / `observation`); `hermes profile rename` re-keys that block, keeping its peers. Both need a Honcho plugin version with the profile hooks. `hermes honcho sync` backfills host blocks and AI peers for profiles without one (idempotent).
-- Source: https://hermes-agent.nousresearch.com/docs/user-guide/features/memory-providers (pinned to v0.23.1)
+- Source: https://hermes-agent.nousresearch.com/docs/user-guide/features/memory-providers (pinned to v1.0.0, retrieved 2026-12-09)
 
 ### Migration (v0.22 -> v0.23)
 

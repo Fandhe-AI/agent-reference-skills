@@ -4,7 +4,7 @@ Controls what happens when a dynamic segment is visited that was not generated b
 
 ## Signature / Usage
 
-```tsx filename="layout.tsx | page.tsx"
+```tsx filename="layout.tsx | page.tsx | route.ts"
 export const dynamicParams = true // true | false
 ```
 
@@ -18,7 +18,8 @@ export const dynamicParams = true // true | false
 ## Notes
 
 - Replaces the `fallback: true | false | blocking` option of `getStaticPaths` from the `pages` directory.
-- Not available when [Cache Components](../../config/caching.md) is enabled.
+- Not available when [Cache Components](../../config/caching.md) is enabled. With Cache Components, paths not returned by `generateStaticParams` are handled at request time; call `notFound()` in the page when the requested resource does not exist to render the not-found UI (see the `loading.js` Status codes section for how streaming affects the HTTP status).
+- Source: https://nextjs.org/docs/app/api-reference/file-conventions/route-segment-config/dynamicParams (v16.5.1)
 - Removed entirely (along with `dynamic`, `revalidate`, `fetchCache`) when Cache Components is enabled, as of `v16.0.0`.
 
 ## Related

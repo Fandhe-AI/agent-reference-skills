@@ -212,7 +212,33 @@ Metrics: **Errors by invocation status**
 - Enable source maps so exception stacks point to original files and lines.
 - Service Workers syntax variants are deprecated; use Module Workers.
 - The client can be any application or service, including another Worker or a Pages Function. For example, if Worker A stops waiting for Worker B, Worker B may report Client Disconnected too. The official page points to "Find out why a request was canceled" in the service bindings HTTP docs (see cloudflare-workers) to check both sets of logs.
-- Source: https://developers.cloudflare.com/workers/observability/errors/ (cloudflare-docs production `34d908a`, fetched 2026-11-14)
+- Error 1105 (Temporarily unavailable): Cloudflare can return error `1105` with HTTP `503` when the Workers runtime reports it could not serve the request or Cloudflare gets no usable response. A request can fail before the handler starts if the runtime gives up waiting for a Worker instance to finish loading, or an uncaught exception occurs while evaluating top-level code (for example an imported dependency throws, or top-level `JSON.parse()` on invalid configuration; if Cloudflare catches it during upload validation, the upload fails). There may then be no invocation log, and `1105` alone does not say whether a CPU or memory limit was hit. Troubleshooting: confirm the response includes code `1105` (a bare `503` follows the HTTP 503 troubleshooting guide); if there is no matching invocation log, check that invocation logs were on for the deployed version, the time range, and sampling.
+- Error `1102` now reads "Worker exceeded its CPU time limit or memory limit". The runtime outcome `daemonDown` is now "The runtime could not serve the request" (see error 1105).
+- New API upload error codes: `100120` (dispatch namespace name already in use or invalid; use only lowercase letters, numbers, underscores, and dashes), `100342` (upload metadata `observability.traces.propagation_policy` requests a policy unavailable for this account; omit the field and retry), `100413` (a request tried to rename a dispatch namespace, which is not possible).
+### 504 responses from Cache API lookups
+
+- When a cache entry is missing or expired, `cache.match()` resolves to `undefined` without contacting your origin. In HTTP request logs the lookup can appear as a separate entry with `ClientRequestSource: edgeWorkerCacheAPI`; follow its `ParentRayID` back to the original request (`ClientRequestSource: eyeball`) and read that entry's `EdgeResponseStatus` to see what the visitor received. To count `504` responses sent to visitors, filter `httpRequestsAdaptiveGroups` by `requestSource: "eyeball"` and `edgeResponseStatus: 504` (the count can be an estimate when sampling applies); for a monitor over `events.httpRequests`, add `AND requestSource = 'eyeball'`.
+
+```graphql
+query Visitor504s($zoneTag: string, $start: Time, $end: Time) {
+	viewer {
+		zones(filter: { zoneTag: $zoneTag }) {
+			httpRequestsAdaptiveGroups(
+				limit: 1
+				filter: {
+					datetime_geq: $start
+					datetime_lt: $end
+					requestSource: "eyeball"
+					edgeResponseStatus: 504
+				}
+			) {
+				count
+			}
+		}
+	}
+}
+```
+- Source: https://developers.cloudflare.com/workers/observability/errors/ (cloudflare-docs production `e254aca`, fetched 2026-12-10)
 
 ## Related
 

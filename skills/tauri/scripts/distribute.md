@@ -173,27 +173,28 @@ The official example puts RPM script files in `mkdir src-tauri/scripts`.
 ## Install Flatpak build tools
 
 ```sh
-sudo apt install flatpak flatpak-builder
+sudo apt install flatpak
 ```
 
 ```sh
-sudo pacman -S --needed flatpak flatpak-builder
+sudo pacman -S --needed flatpak
 ```
 
 ```sh
-sudo dnf install flatpak flatpak-builder
+sudo dnf install flatpak
 ```
 
 ```sh
-flatpak install flathub org.gnome.Platform//47 org.gnome.Sdk//47
+flatpak install flathub org.flatpak.Builder
+flatpak install flathub org.gnome.Platform//51 org.gnome.Sdk//51
 ```
 
-> Notes: The source installs runtime 46 while its manifest uses runtime-version '47'; aligned to 47 here (check the currently supported GNOME runtime before submitting to Flathub).
+> Notes: The official page installs the Flathub-packaged `org.flatpak.Builder` instead of the distro `flatpak-builder`, and GNOME runtime 51 (check the currently supported GNOME runtime before submitting to Flathub).
 
 ## Build and run a Flatpak locally
 
 ```sh
-flatpak-builder --force-clean --user --install --disable-cache --repo flatpak-repo flatpak flatpak-builder.yaml
+flatpak run org.flatpak.Builder --force-clean --user --install --disable-cache --repo flatpak-repo flatpak flatpak-builder.yaml
 flatpak run <your flatpak id>
 flatpak -y --user update <your flatpak id>
 ```

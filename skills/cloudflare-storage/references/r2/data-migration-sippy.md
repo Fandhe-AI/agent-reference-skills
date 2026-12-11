@@ -31,6 +31,21 @@ Minimal read policy for Amazon S3 source credentials:
 }
 ```
 
+Cloudflare CLI (`cf`): enable Sippy from Amazon S3 (R2 access key ID and secret access key with read and write permissions are required for the CLI):
+
+```sh
+cf auth login
+cf r2 buckets sippy enable "<BUCKET_NAME>" \
+  --source-provider aws \
+  --source-bucket "<SOURCE_BUCKET>" \
+  --source-region "<AWS_REGION>" \
+  --source-access-key-id "<AWS_ACCESS_KEY_ID>" \
+  --source-secret-access-key "<AWS_SECRET_ACCESS_KEY>" \
+  --destination-provider r2 \
+  --destination-access-key-id "<R2_ACCESS_KEY_ID>" \
+  --destination-secret-access-key "<R2_SECRET_ACCESS_KEY>"
+```
+
 ## Options / Props
 
 Action behavior when Sippy is enabled:
@@ -51,6 +66,7 @@ Metrics:
 
 ## Notes
 
+- Source: https://developers.cloudflare.com/r2/data-migration/sippy/ (cloudflare-docs production `9849621`, retrieved 2026-12-10). For Google Cloud Storage (`gcs`), Azure Blob Storage (`azure`), or S3-compatible providers (`s3`), pass the provider-specific flags listed for `cf r2 buckets sippy enable` in `cli-commands.md`; `cf r2 buckets sippy disable` / `get` exist as well.
 - Applies across Workers, S3 API, and public buckets. Other operations behave as usual.
 - Enable via dashboard (bucket **Settings** > **On Demand Migration** > **Enable**), Wrangler, or API. For jurisdictional buckets pass `cf-r2-jurisdiction` (e.g. `eu`). Wrangler needs R2 Access Key ID and Secret Access Key with read and write permissions.
 - Supported sources: Amazon S3, Google Cloud Storage, Azure Blob Storage, S3-compatible providers.

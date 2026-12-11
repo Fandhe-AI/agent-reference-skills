@@ -14,7 +14,7 @@ Copy-paste commands and workflow files for deploying prebuilt assets to Pages fr
 CLOUDFLARE_ACCOUNT_ID=<ACCOUNT_ID> npx wrangler pages deploy <DIRECTORY> --project-name=<PROJECT_NAME>
 ```
 
-Also export `CLOUDFLARE_API_TOKEN` (from the CI secret store) in the environment. The official page states Node.js 16.17.0 or later; that is a legacy minimum, so check the current Wrangler Node.js requirement before choosing a CI image.
+Also export `CLOUDFLARE_API_TOKEN` (from the CI secret store) in the environment. The official page now says Wrangler supports Current, Active and Maintenance LTS versions of Node.js; check the Wrangler install page for current system requirements before choosing a CI image.
 
 ### GitHub Actions workflow
 
@@ -57,7 +57,7 @@ version: 2.1
 jobs:
   Publish-to-Pages:
     docker:
-      - image: cimg/node:18.7.0
+      - image: cimg/node:22.14
 
     steps:
       - checkout
@@ -72,7 +72,7 @@ workflows:
       - Publish-to-Pages
 ```
 
-Add `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` as CircleCI project environment variables. The image tag is the one in the official docs; use a currently supported Node.js image.
+Add `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` as CircleCI project environment variables. The image tag is the one in the current official docs (Node.js 22).
 
 ### Create a read-only npm token for private packages
 
@@ -92,6 +92,8 @@ Add the result as an `NPM_TOKEN` environment variable in the Pages project setti
 - `wrangler-action` has no `branch` input; the workflow deploys the current git branch unless `--branch=<BRANCH_NAME>` is appended to the `pages deploy` command in `command`. A run on a non-production branch therefore creates a preview deployment.
 - Store `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` only as CI secrets, never in the repository.
 - Adapted from the official docs: the GitHub Actions are pinned to the commit SHAs of their tags as of 2026-11-03.
+
+- Source: https://developers.cloudflare.com/pages/how-to/use-direct-upload-with-continuous-integration/ (fetched 2026-12-10, cloudflare-docs 9849621)
 
 ## Related
 

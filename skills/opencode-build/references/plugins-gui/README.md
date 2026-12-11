@@ -6,10 +6,11 @@
 | Package | `./gui-experimental` export, one file evaluated in two processes | [package.md](./package.md) |
 | Build the bundle | Vite preset `gui()`, shared modules | [build-bundle.md](./build-bundle.md) |
 | Loading and reload | Where GUI entries load, reload and updates | [loading-and-reload.md](./loading-and-reload.md) |
-| Define the GUI plugin | `os`, `stores`, `i18n`, splitting across files | [define-plugin.md](./define-plugin.md) |
+| Define the GUI plugin | `os`, `stores`, `icons`, `i18n`, splitting across files | [define-plugin.md](./define-plugin.md) |
 | Shared context | `ctx.options`, `ctx.client`, `ctx.app` | [shared-context.md](./shared-context.md) |
 | Contracts and tokens | `Contract`, `Ipc`, `Registry` tokens, `ctx.provide` / `ctx.use` | [contracts-and-tokens.md](./contracts-and-tokens.md) |
 | The window and components | Window `setup`, `usePlugin()` | [window-and-components.md](./window-and-components.md) |
+| Icons | `IconName`, declared plugin icons, `ctx.icons`, animated SVG | [icons.md](./icons.md) |
 | Registries | `ctx.add` contributions to the window shell | [registries.md](./registries.md) |
 | Command | Command palette, shortcuts, `/` menu actions | [command.md](./command.md) |
 | Panel | Side-region tabs, panel width, reopen closed tabs | [panel.md](./panel.md) |

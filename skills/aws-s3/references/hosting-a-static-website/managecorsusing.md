@@ -178,7 +178,6 @@ The `CORSRule` element in the preceding configuration includes the following opt
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/ManageCorsUsing.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/ManageCorsUsing.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Caution: the third rule of the first example uses `"AllowedOrigins": ["*"]` to allow cross-origin GET requests from all origins; the source states this on purpose, so narrow the origins before applying it to a bucket that holds non-public content.
 
 ## Related
 

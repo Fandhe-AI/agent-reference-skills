@@ -75,6 +75,8 @@ Object types: Datacenter (cluster-wide settings), Node, Guest (VMs, containers, 
 - Tags are informational only. They show in the Resource Tree and in the guest status line, where they are edited with the pencil icon. By default tag colors are derived deterministically from the text; color, shape, case-sensitivity and sorting are customizable under Datacenter -> Options -> Tag Style Override.
 - By default users with `VM.Config.Options` on `/vms/ID` can set any tags. A user with `Sys.Modify` on `/` can always set or delete any tags; the list of registered tags can only be changed by users with `Sys.Modify` on `/` (Datacenter -> Options -> Registered Tags or CLI).
 - A consent banner that must be accepted before login is configured in Datacenter -> Options -> Consent Text; it is stored as a base64 string in `/etc/pve/datacenter.cfg` and not displayed if empty.
+- 9.3 additions: Datacenter -> Storage -> Add opens a wizard (with guided shared-LVM setups); Datacenter -> SAN shows SAN LUN and NVMe namespace state on all nodes and manages multipath entries and overrides; Node -> SAN lists LUNs and namespaces of a node with paths (sub-panels iSCSI and NVMe over Fabrics); Node -> System includes the API access log.
+- Source: https://pve.proxmox.com/pve-docs/chapter-pve-gui.html (pve-docs 9.3.1, git.proxmox.com pve-docs commit fd588bc, retrieved 2026-12-10)
 
 ## Related
 

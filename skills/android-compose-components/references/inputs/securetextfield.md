@@ -22,7 +22,7 @@ public fun SecureTextField(
     supportingText: @Composable (() -> Unit)? = null,
     isError: Boolean = false,
     inputTransformation: InputTransformation? = null,
-    textObfuscationMode: TextObfuscationMode = TextObfuscationMode.RevealLastTyped,
+    textObfuscationMode: TextObfuscationMode = TextObfuscationMode.System,
     textObfuscationCharacter: Char = DefaultObfuscationCharacter,
     keyboardOptions: KeyboardOptions = SecureTextFieldKeyboardOptions,
     onKeyboardAction: KeyboardActionHandler? = null,
@@ -63,7 +63,7 @@ SecureTextField(
 | `supportingText` | `@Composable (() -> Unit)?` | `null` | Supporting text below the field. |
 | `isError` | `Boolean` | `false` | Indicates an error state. |
 | `inputTransformation` | `InputTransformation?` | `null` | Filters/transforms user input before it reaches `state`. |
-| `textObfuscationMode` | `TextObfuscationMode` | `TextObfuscationMode.RevealLastTyped` | Controls how much of the password is masked (e.g. reveal last typed character, hidden, or visible). |
+| `textObfuscationMode` | `TextObfuscationMode` | `TextObfuscationMode.System` | Controls how much of the password is masked (e.g. system default, reveal last typed character, hidden, or visible). |
 | `textObfuscationCharacter` | `Char` | `DefaultObfuscationCharacter` | Character used to mask input. |
 | `keyboardOptions` | `KeyboardOptions` | `SecureTextFieldKeyboardOptions` | Preconfigured for password entry (e.g. `KeyboardType.Password`). |
 | `onKeyboardAction` | `KeyboardActionHandler?` | `null` | Handles IME action events. |
@@ -75,7 +75,9 @@ SecureTextField(
 
 ## Notes
 
-- Experimental API (`@ExperimentalMaterial3Api`).
+- Not experimental to callers in material3 1.5.0: the 1.5.0 source declares `SecureTextField` with `@OptIn(ExperimentalMaterial3Api::class)` internally (not `@ExperimentalMaterial3Api`), so callers need no opt-in; the `@OptIn` line in the signature above is verbatim from the source.
+- Corrected from an earlier revision of this page: the `textObfuscationMode` default is `TextObfuscationMode.System` in the 1.5.0 sources (not `RevealLastTyped`).
+- Source: https://dl.google.com/android/maven2/androidx/compose/material3/material3-android/1.5.0/material3-android-1.5.0-sources.jar (`SecureTextField.kt`, retrieved 2026-12-10)
 - Does not support `outputTransformation`, `lineLimits`, or `visualTransformation`-style parameters found on `TextField`, since obfuscation is handled via `textObfuscationMode`/`textObfuscationCharacter`.
 - Package: `androidx.compose.material3`.
 

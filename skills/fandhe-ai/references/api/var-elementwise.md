@@ -1,5 +1,5 @@
 ---
-source: https://docs.rs/fandhe-ai/0.14.0/fandhe_ai/struct.Var.html
+source: https://docs.rs/fandhe-ai/0.17.2/fandhe_ai/struct.Var.html
 ---
 
 # Var: elementwise / activation / comparison
@@ -109,7 +109,7 @@ let z = Var::where_cond(&mask, &y, &other)?; // where_cond は関連関数（con
 - `add` / `mul` / `relu` / `exp` / `tanh` は連鎖長上限（fan-in 事前実体化・自己実体化）に達すると `Ok` が「バックエンド実行成功」まで意味を拡張する
 - `hardtanh` / `relu6` の forward は `clamp` と bit 一致で境界勾配は 0。`mish` の softplus 閾値は 20、`glu` は負の軸番号非対応（PyTorch との差異）
 - `rrelu_with_noise` は公開されない
-- Source: https://docs.rs/fandhe-ai/0.14.0/fandhe_ai/struct.Var.html（0.14.0, 取得日 2026-11-14。`hardshrink` / `softshrink` の追加を確認）
+- Source: https://docs.rs/fandhe-ai/0.17.2/fandhe_ai/struct.Var.html（0.17.2, 取得日 2026-12-10。`hardshrink` / `softshrink` の追加を確認）
 - 他の線形代数・FFT・損失関数は `var-linalg.md` / `var-signal.md` / `var-losses.md` を参照
 
 ## Related

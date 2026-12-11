@@ -21,6 +21,7 @@ pvecm help [<COMMAND>]
 | `addnode <node>` | Add a node to cluster config (internal use) |
 | `keygen <filename>` | Generate a new cryptographic key for Corosync |
 | `updatecerts` | Update node certificates and generate required files |
+| `ca rotate` | Replace the cluster CA with a new key and certificate (for example after the key got exposed) and issue new node certificates on all online nodes |
 | `expected <votes>` | Set expected vote count for Corosync |
 | `qdevice setup <address>` | Set up external Corosync QDevice |
 | `qdevice remove` | Remove a configured QDevice |
@@ -56,6 +57,8 @@ Key options for `pvecm add`:
 - A minimum of 3 nodes is recommended for reliable quorum in HA setups.
 - Latency between cluster nodes must be under 5 ms.
 - `pvecm delnode` requires quorum; use `pvecm expected` if quorum is lost.
+- Cluster ID (since 9.3): each cluster has a random ID in `/etc/pve/cluster-id`, shown in `/cluster/status` (`cluster-id`) and Datacenter -> Summary; see [cluster.md](../core/cluster.md).
+- Source: https://pve.proxmox.com/pve-docs/pvecm.1.html (pve-docs 9.3.1, git.proxmox.com pve-docs commit fd588bc, retrieved 2026-12-10)
 
 ## Related
 

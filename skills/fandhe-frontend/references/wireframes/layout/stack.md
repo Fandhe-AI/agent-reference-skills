@@ -5,7 +5,7 @@
 ## Signature / Usage
 
 ```rust
-// fandhe-frontend-wireframe-ui 0.52.0 / src/stack.rs
+// fandhe-frontend-wireframe-ui 0.52.3 / src/stack.rs
 #[must_use]
 pub fn stack(children: Vec<Node>, orientation: Orientation, gap: Size) -> Node
 

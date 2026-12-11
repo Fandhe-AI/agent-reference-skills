@@ -2,7 +2,7 @@
 name: openai-api-core
 description: >
   OpenAI API (developers.openai.com) の Responses API リファレンス。
-  text generation, embeddings, gpt-6-astra/gpt-6.1-sol/gpt-6.1-terra/gpt-6-luna,
+  text generation, embeddings, gpt-6.2-astra/gpt-6.2-sol/gpt-6.1-terra/gpt-6-luna,
   structured outputs, streaming, function calling,
   conversation state, prompt caching, reasoning,
   background mode, WebSocket mode,
@@ -43,6 +43,7 @@ skills/openai-api-core/
       responses-multi-agent.md
       compaction.md
       deployment-checklist.md
+      keep-prefix-unchanged.md
     structured-streaming/
       README.md
       structured-outputs.md
@@ -107,7 +108,7 @@ GPT-Live（`/v1/live/sessions`）は `openai-realtime-audio` スキル、
 Fast / Ultrafast mode と misalignment monitoring は `openai-platform-ops` スキルの担当。
 本スキルは Responses API 本体の呼び出し方・構造化出力・ストリーミング・webhooks・公式 SDK・レガシー移行を担当する。
 
-出典: developers.openai.com/api/docs（Markdown twin、取得日 2026-10-17。models / deprecations / prompt-caching / 関連ページは 2026-11-14 に更新）。サイトに版タグなし。
+出典: developers.openai.com/api/docs（Markdown twin、取得日 2026-10-17。models / deprecations / prompt-caching / 関連ページは 2026-11-14、GPT-6.2 対応（models / deprecations / background / prompt-caching / keep-prefix-unchanged / libraries ほか）は 2026-12-10 に更新。changelog は 2026-12-06 まで確認）。サイトに版タグなし。
 
 ## タスク → カテゴリ マッピング
 
@@ -118,7 +119,8 @@ Fast / Ultrafast mode と misalignment monitoring は `openai-platform-ops` ス�
 | Responses API でテキストを生成する・プロンプト設計の基本を知りたい | responses | [references/responses/README.md](references/responses/README.md) |
 | 会話状態の管理（`previous_response_id` / Conversations API）・プロンプトキャッシュを扱いたい | responses | [references/responses/README.md](references/responses/README.md) |
 | キャッシュミスの原因を診断したい（prompt cache diagnostics） | responses | [references/responses/README.md](references/responses/README.md) |
-| reasoning モデルの `effort`/`summary` 設定（`configuration_update` による会話途中の effort 変更を含む）・background mode・マルチエージェント・compaction を知りたい | responses | [references/responses/README.md](references/responses/README.md) |
+| reasoning モデルの `effort`/`summary` 設定（`configuration_update` による会話途中の effort 変更を含む）・background mode（`background_options.completion_window` の割引ウィンドウを含む）・マルチエージェント・compaction を知りたい | responses | [references/responses/README.md](references/responses/README.md) |
+| 会話履歴の prefix 変更で reasoning が破棄されるのを避けたい（append-only 設計・`input_transformations`・`prefix_mismatch`） | responses | [references/responses/README.md](references/responses/README.md) |
 | 本番投入前の設計チェックリスト（deployment checklist）を確認したい | responses | [references/responses/README.md](references/responses/README.md) |
 | 構造化出力（JSON Schema, strict mode）を得たい | structured-streaming | [references/structured-streaming/README.md](references/structured-streaming/README.md) |
 | SSE ストリーミングでレスポンスを逐次受信したい | structured-streaming | [references/structured-streaming/README.md](references/structured-streaming/README.md) |

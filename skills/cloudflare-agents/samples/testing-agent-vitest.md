@@ -12,6 +12,8 @@ Test an Agent's HTTP responses with Vitest and the Workers test plugin, and run 
 npm install vitest@^4.1.0 @cloudflare/vitest-plugin --save-dev
 ```
 
+Use `@cloudflare/vitest-plugin` 1.9.1 or later. Older local runtimes store less (about 2.2 MB per row in most releases, 4 MiB in a few) and fail larger writes with `SQLITE_TOOBIG`, while Agents write rows up to 8 MB.
+
 `vitest.config.js`:
 
 ```js
@@ -104,6 +106,7 @@ npx wrangler dev
 
 ## Notes
 
+- Source: https://developers.cloudflare.com/agents/getting-started/testing-your-agent/ (cloudflare-docs commit 9849621, retrieved 2026-12-09)
 - Corrected from the official docs: the page imports `Env` as a value (`import { Env } from "../src"`) and declares an unused `ProvidedEnv`; the global `Env` from `wrangler types` is used instead, and both lines were dropped.
 - With `routeAgentRequest` the URL is `/agents/:agent/:name`; the agent segment is the kebab-case class name (`MyAgent` -> `my-agent`).
 - `wrangler dev` runs the Agent in local Miniflare/workerd, which is not a hardened sandbox; do not run untrusted Worker code that way.

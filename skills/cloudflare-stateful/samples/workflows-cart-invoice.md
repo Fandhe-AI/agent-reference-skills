@@ -244,7 +244,9 @@ Adapted (not in the official docs): a `d1_databases` binding for `DB` was added.
 - The invoice step has no idempotency key: if `SEND_EMAIL.send()` succeeds but the step attempt still fails (for example, it times out), the retry sends a duplicate invoice. Record sent invoices (for example, in D1 keyed by cart ID) if duplicates matter.
 - Adapted from the official docs: the comment showing the expected row used a personal-looking email address; it is replaced with `customer@example.com`.
 - The `cartId` is hard-coded in the sample; take it from authenticated input in a real application. The official `package.json` (pinning Wrangler 3.x) was omitted; install `mimetext` and a current Wrangler.
+- Cloudflare CLI (`cf`): the official page's `cf` tab declares the Workflow with `exports.workflow({ name: "cart-invoices-workflow" })` and `SEND_EMAIL: bindings.sendEmail()` in `cloudflare.config.ts`, calls it through `ctx.exports.cartInvoicesWorkflow.get(id)` / `.create({ params: { cartId: "123" } })` in the `fetch` handler (no `env` binding), and runs `cf workers types` to generate `.cloudflare/types/index.d.ts`. The same bearer-token guard as above applies.
 - The invoice email requires the recipient to be verified in Email Routing.
+- Source: https://developers.cloudflare.com/workflows/examples/send-invoices/index.md (cloudflare-docs production 9849621, fetched 2026-12-10)
 
 ## Related
 

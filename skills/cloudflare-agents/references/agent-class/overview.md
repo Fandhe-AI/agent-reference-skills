@@ -92,6 +92,7 @@ https://your-worker.workers.dev/agents/:agent-name/:instance-name
 | `onConnect(connection, ctx)` | method | — | Runs when a WebSocket connection is established |
 | `onMessage(connection, message)` | method | — | Runs for each WebSocket message received |
 | `onError(connection, error)` | method | — | Runs when a WebSocket error occurs |
+| `onFetchError(request, error)` | method | — | Runs when an HTTP request or WebSocket upgrade fails. Return a response to replace the default, which does not include the error. See [internals.md](./internals.md) |
 | `onClose(connection, code, reason, wasClean)` | method | — | Runs when a WebSocket connection closes |
 | `onEmail(email)` | method | — | Runs when an email is routed to the instance |
 | `onStateChanged(state, source)` | method | — | Runs when state changes (from server or client) |
@@ -144,6 +145,7 @@ https://your-worker.workers.dev/agents/:agent-name/:instance-name
 - Module-level helper `agentTool()` from `agents/agent-tools` converts a Think or `AIChatAgent` subclass into an AI SDK tool definition.
 - For AI chat applications extend `AIChatAgent` (`@cloudflare/ai-chat`) instead of `Agent`.
 - Adapted from the official docs: the routing example in the source overview calls `routeAgentRequest(request, env) ||` without `await`; a Promise is always truthy, so the 404 fallback would never run. The snippet above awaits it, matching the other pages.
+- Source: https://developers.cloudflare.com/agents/agent-class/ (cloudflare-docs production 9849621, fetched 2026-12-09)
 
 ## Related
 

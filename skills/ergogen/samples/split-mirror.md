@@ -38,8 +38,8 @@ points:
 
 ## Notes
 
-- `mirror.ref` specifies a point on the axis; the axis passes through that point perpendicular to X
-- `mirror.distance` sets the gap (in mm) between the two halves
+- `mirror.ref` specifies a reference point; `mirror.distance` is how far that point is from its mirror image, so the vertical axis lands at the point's x plus half the `distance` (the point's y does not matter)
+- A numeric `mirror: <x>` (or a formula with units, such as `4u`) is the x coordinate of the axis itself
 - Points mirrored from source get the prefix `mirror_` added to their names (e.g., `mirror_matrix_pinky_home`)
 - `rotate: 5` at the zone anchor tilts the entire half; adjust for your desired tenting angle
 - Omit `mirror` to produce only the source (left) half

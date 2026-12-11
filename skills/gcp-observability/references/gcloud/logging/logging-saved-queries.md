@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud logging saved-queries create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder (the saved query that the example creates keeps its name `my-saved-query`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud logging saved-queries create - create a Logging saved query
@@ -33,7 +35,8 @@ EXAMPLES
 
         $ gcloud logging saved-queries create --id=my-saved-query \
            --location=global --display-name="My saved query" \
-           --visibility=private --sql-query-text="SELECT * FROM my_table"
+           --visibility=private --sql-query-text="SELECT * FROM my_table" \
+           --project=PROJECT_ID
 
 REQUIRED FLAGS
      --display-name=DISPLAY_NAME
@@ -339,6 +342,8 @@ GCLOUD WIDE FLAGS
 
 ### gcloud logging saved-queries update
 
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`SAVED_QUERY_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud logging saved-queries update - update Logging saved queries
@@ -361,8 +366,9 @@ DESCRIPTION
 EXAMPLES
     To update the display name and description of a saved query, run:
 
-        $ gcloud logging saved-queries update my-saved-query \
-            --display-name="New Name" --description="New Description"
+        $ gcloud logging saved-queries update SAVED_QUERY_ID \
+            --display-name="New Name" --description="New Description" \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      SAVED_QUERY_ID
@@ -447,10 +453,70 @@ GCLOUD WIDE FLAGS
     Run $ gcloud help for details.
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud logging saved-queries create` | `--display-name=DISPLAY_NAME` | REQUIRED FLAGS | Display name for the saved query. |
+| `gcloud logging saved-queries create` | `--location=LOCATION` | REQUIRED FLAGS | Location to create the saved query in. |
+| `gcloud logging saved-queries create` | `--visibility=VISIBILITY` | REQUIRED FLAGS | Visibility of the saved query. |
+| `gcloud logging saved-queries create` | `--sql-query-text=SQL_QUERY_TEXT` | REQUIRED FLAGS | SQL query text. |
+| `gcloud logging saved-queries create` | `--log-filter=LOG_FILTER` | REQUIRED FLAGS | Filter expression for the log-based query. |
+| `gcloud logging saved-queries create` | `--summary-fields=SUMMARY_FIELDS` | REQUIRED FLAGS | Comma-separated list of fields to include in the summary. |
+| `gcloud logging saved-queries create` | `--summary-field-end=SUMMARY_FIELD_END` | REQUIRED FLAGS | Setting for number of characters to display for each summary field: characters will be counted from the end of the string. |
+| `gcloud logging saved-queries create` | `--summary-field-start=SUMMARY_FIELD_START` | REQUIRED FLAGS | Setting for number of characters to display for each summary field: characters will be counted from the start of the string. |
+| `gcloud logging saved-queries create` | `--description=DESCRIPTION` | OPTIONAL FLAGS | A textual description for the saved query. |
+| `gcloud logging saved-queries create` | `--id=ID` | OPTIONAL FLAGS | ID of the saved query to create. |
+| `gcloud logging saved-queries create` | `--billing-account=BILLING_ACCOUNT_ID` | OPTIONAL FLAGS | Billing account of the saved query to create. |
+| `gcloud logging saved-queries create` | `--folder=FOLDER_ID` | OPTIONAL FLAGS | Folder of the saved query to create. |
+| `gcloud logging saved-queries create` | `--organization=ORGANIZATION_ID` | OPTIONAL FLAGS | Organization of the saved query to create. |
+| `gcloud logging saved-queries create` | `--project=PROJECT_ID` | OPTIONAL FLAGS | Project of the saved query to create. |
+| `gcloud logging saved-queries delete` | `ID` | POSITIONAL ARGUMENTS | ID of the saved query to delete. |
+| `gcloud logging saved-queries delete` | `--location=LOCATION` | REQUIRED FLAGS | Location of the saved query to delete. |
+| `gcloud logging saved-queries delete` | `--billing-account=BILLING_ACCOUNT_ID` | OPTIONAL FLAGS | Billing account of the saved query to delete. |
+| `gcloud logging saved-queries delete` | `--folder=FOLDER_ID` | OPTIONAL FLAGS | Folder of the saved query to delete. |
+| `gcloud logging saved-queries delete` | `--organization=ORGANIZATION_ID` | OPTIONAL FLAGS | Organization of the saved query to delete. |
+| `gcloud logging saved-queries delete` | `--project=PROJECT_ID` | OPTIONAL FLAGS | Project of the saved query to delete. |
+| `gcloud logging saved-queries describe` | `ID` | POSITIONAL ARGUMENTS | ID of the saved query to describe. |
+| `gcloud logging saved-queries describe` | `--location=LOCATION` | REQUIRED FLAGS | Location of the saved query to describe. |
+| `gcloud logging saved-queries describe` | `--billing-account=BILLING_ACCOUNT_ID` | OPTIONAL FLAGS | Billing account of the saved query to describe. |
+| `gcloud logging saved-queries describe` | `--folder=FOLDER_ID` | OPTIONAL FLAGS | Folder of the saved query to describe. |
+| `gcloud logging saved-queries describe` | `--organization=ORGANIZATION_ID` | OPTIONAL FLAGS | Organization of the saved query to describe. |
+| `gcloud logging saved-queries describe` | `--project=PROJECT_ID` | OPTIONAL FLAGS | Project of the saved query to describe. |
+| `gcloud logging saved-queries list` | `--location=LOCATION` | REQUIRED FLAGS | Location of the saved queries to list. |
+| `gcloud logging saved-queries list` | `--billing-account=BILLING_ACCOUNT_ID` | FLAGS | Billing account of the parent resource for saved queries to list. |
+| `gcloud logging saved-queries list` | `--folder=FOLDER_ID` | FLAGS | Folder of the parent resource for saved queries to list. |
+| `gcloud logging saved-queries list` | `--organization=ORGANIZATION_ID` | FLAGS | Organization of the parent resource for saved queries to list. |
+| `gcloud logging saved-queries list` | `--project=PROJECT_ID` | FLAGS | Project of the parent resource for saved queries to list. |
+| `gcloud logging saved-queries list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud logging saved-queries list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud logging saved-queries list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud logging saved-queries list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud logging saved-queries list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud logging saved-queries update` | `SAVED_QUERY_ID` | POSITIONAL ARGUMENTS | ID of the saved query to update. |
+| `gcloud logging saved-queries update` | `--description=DESCRIPTION` | FLAGS | The description of the saved query. |
+| `gcloud logging saved-queries update` | `--display-name=DISPLAY_NAME` | FLAGS | The display name of the saved query. |
+| `gcloud logging saved-queries update` | `--location=LOCATION` | FLAGS | Location of the saved query. |
+| `gcloud logging saved-queries update` | `--name=NAME` | FLAGS | The resource name of the saved query. |
+| `gcloud logging saved-queries update` | `--visibility=VISIBILITY` | FLAGS | The visibility of the saved query. |
+| `gcloud logging saved-queries update` | `--billing-account=BILLING_ACCOUNT_ID` | FLAGS | Billing account of the saved query to update. |
+| `gcloud logging saved-queries update` | `--folder=FOLDER_ID` | FLAGS | Folder of the saved query to update. |
+| `gcloud logging saved-queries update` | `--organization=ORGANIZATION_ID` | FLAGS | Organization of the saved query to update. |
+| `gcloud logging saved-queries update` | `--project=PROJECT_ID` | FLAGS | Project of the saved query to update. |
+| `gcloud logging saved-queries update` | `--sql-query-text=SQL_QUERY_TEXT` | FLAGS | The SQL query text. |
+| `gcloud logging saved-queries update` | `--add-summary-field=ADD_SUMMARY_FIELD` | FLAGS | Add a summary field. |
+| `gcloud logging saved-queries update` | `--clear-summary-fields` | FLAGS | Clear all summary fields. |
+| `gcloud logging saved-queries update` | `--log-filter=LOG_FILTER` | FLAGS | The logging filter. |
+| `gcloud logging saved-queries update` | `--remove-summary-field=REMOVE_SUMMARY_FIELD` | FLAGS | Remove a summary field. |
+| `gcloud logging saved-queries update` | `--summary-field-end=SUMMARY_FIELD_END` | FLAGS | Summary field end. |
+| `gcloud logging saved-queries update` | `--summary-field-start=SUMMARY_FIELD_START` | FLAGS | Summary field start. |
+
 ## Notes
 
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`SAVED_QUERY_ID`), also in their descriptions.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/logging/saved-queries (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

@@ -32,4 +32,4 @@ Changes and updates to Cloudflare R2 (most recent entries shown; see the officia
 ## Related
 
 - [Limits](./platform-limits.md)
-- [Wrangler commands](./wrangler-commands.md)
+- [CLI commands](./cli-commands.md)

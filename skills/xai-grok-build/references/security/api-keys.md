@@ -30,7 +30,7 @@ A missing, expired, or revoked key returns `401`. A valid key without the permis
 
 | Owner | Who creates it | Acts as | Use it for |
 | --- | --- | --- | --- |
-| Personal | Any member, for themselves | The member | Your own scripts, the legacy Cursor CLI (`cursor-agent`), and the SDK |
+| Personal | Any member, for themselves | The member | Your own scripts, the legacy CLI (`cursor-agent`), and the SDK |
 | Team | Team admins | The team | Admin API automation, reporting, and team-owned Cloud Agents |
 | Organization | Organization admins | The organization | Automation that spans every team in the organization |
 | Service account | Team admins, on Enterprise | A service account | CI pipelines and shared automation that shouldn't depend on one person |
@@ -39,7 +39,7 @@ A missing, expired, or revoked key returns `401`. A valid key without the permis
 
 | Owner | Permission areas |
 | --- | --- |
-| Personal | Run agents. Sign in to the Cursor CLI and SDK. |
+| Personal | Run agents. Sign in to the legacy CLI and the SDK. |
 | Team | Members, member sign-ins, usage and spend, groups, analytics, audit logs, settings, repositories, Bugbot, security findings, automations, Cloud Agents, and Grok Bot. |
 | Organization | Members, member sign-ins, groups, usage, audit logs, and models. |
 | Service account | Team permission areas, except automations. Run Cloud Agents is selected by default; repositories can be limited. |
@@ -67,7 +67,7 @@ A missing, expired, or revoked key returns `401`. A valid key without the permis
 ## Notes
 
 - Most permission areas split into a view and a manage permission; a manage permission doesn't include view.
-- Special permissions: Run Cloud Agents (launch and manage as the team; usage billed to the team); Sign in to the Cursor CLI and SDK (for the legacy `cursor-agent` and SDK only; it does not authenticate the Grok Build Terminal UI `grok`, which uses `grok login` or `XAI_API_KEY`); Sign members out (ends a member's session).
+- Special permissions: Run Cloud Agents (launch and manage as the team; usage billed to the team); Sign in to the Grok Build CLI and SDK (for the legacy `cursor-agent` and SDK only; it does not authenticate the Grok Build Terminal UI `grok`, which uses `grok login` or `XAI_API_KEY`); Sign members out (ends a member's session).
 - Keys are created in the dashboard API Keys page (https://grok.com/dashboard/api-keys); there is no API for creating a team or personal key. The secret is shown once. Grok Build asks you to sign in again if your sign-in is too old.
 - Rotating replaces the secret and keeps name and permissions; the old secret stops working immediately. To run old and new side by side, create a second key and revoke the first. Service account keys rotate from the service account's row (Rotate API key).
 - Revoking: Delete key on the key's menu. Admins can revoke keys they didn't create: Enterprise admins can list and revoke personal keys of members on verified domains; the page also lists keys and service accounts created by former members. Turning off Allow personal API key creation blocks creating or rotating personal keys; existing keys keep working until revoked.
@@ -75,7 +75,7 @@ A missing, expired, or revoked key returns `401`. A valid key without the permis
 - Service tokens follow the same permission rules as keys and are covered by an enforced IP allowlist. While Allow personal API key creation is off, OAuth applications and trusted issuers can't get tokens for that team. Tokens aren't listed on the API Keys page, so they have no Last used date; revoke what issued them (disable or delete the OAuth application; Disable issuer, Revoke grants, Revoke key, or Revoke issuer for trusted issuers). A delegated token stops working when its service account key is deleted or expires, the service account is archived, or the member leaves. Signing out everywhere doesn't revoke service tokens.
 - Least privilege: one key per job; only needed permissions (start with view); set an expiry; use a service account for shared automation; store secrets in a secret manager; review Last used on a schedule; watch the audit log.
 - Grok Build administration is a separate product from Claude Code administration (anthropic-claude-code-admin) and from OpenCode Console (opencode-console).
-- Source: https://docs.grok.com/build/agents-window/security/api-keys (retrieved 2026-12-07)
+- Source: https://docs.grok.com/build/agents-window/security/api-keys (retrieved 2026-12-07; product naming re-checked against the source 2026-12-10)
 
 ## Related
 

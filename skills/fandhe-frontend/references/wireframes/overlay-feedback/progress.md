@@ -5,7 +5,7 @@
 ## Signature / Usage
 
 ```rust
-// fandhe-frontend-wireframe-ui 0.52.0 / src/progress.rs
+// fandhe-frontend-wireframe-ui 0.52.3 / src/progress.rs
 #[must_use]
 pub fn progress(value: u8, shape: ProgressShape, size: Size) -> Node
 

@@ -67,7 +67,7 @@ Also exported: `Window`, `CloseRequestedEvent`, `LogicalSize`, `PhysicalSize`, `
 | onCloseRequested | `onCloseRequested(handler: (event: CloseRequestedEvent) => void \| Promise<void>): Promise<UnlistenFn>` |
 | onDragDropEvent | `onDragDropEvent(handler: EventCallback<DragDropEvent>): Promise<UnlistenFn>` |
 | onFocusChanged | `onFocusChanged(handler: EventCallback<boolean>): Promise<UnlistenFn>` |
-| onScaleChanged | `onScaleChanged(handler: EventCallback<ScaleFactorChanged>): Promise<UnlistenFn>` |
+| onScaleChanged | `onScaleChanged(handler: EventCallback<ScaleFactorChanged>): Promise<UnlistenFn>` (2.13.0: the handler receives `payload.size` as a `PhysicalSize` instance) |
 | onThemeChanged | `onThemeChanged(handler: EventCallback<Theme>): Promise<UnlistenFn>` |
 
 ```typescript
@@ -140,7 +140,7 @@ Each requires `core:window:allow-<kebab-name>` (not in `core:window:default`), e
 | setBackgroundColor | `setBackgroundColor(color: Color)` (2.1.0) |
 | startDragging | `startDragging()` |
 | startResizeDragging | `startResizeDragging(direction: ResizeDirection)` |
-| setBadgeCount | `setBadgeCount(count?: number)` (app-wide) |
+| setBadgeCount | `setBadgeCount(count?: number)` (app-wide; iOS (2.13.0): sets the app icon badge, `0` or `undefined` clears it; Windows: use `setOverlayIcon`; Android: unsupported) |
 | setBadgeLabel | `setBadgeLabel(label?: string)` (macOS only) |
 | setOverlayIcon | `setOverlayIcon(icon?: JsImage)` (Windows only) |
 | setProgressBar | `setProgressBar(state: ProgressBarState)` |
@@ -156,7 +156,7 @@ Each requires `core:window:allow-<kebab-name>` (not in `core:window:default`), e
 - `Monitor.position` and window creation options use different units: convert with `monitor.position.toLogical(monitor.scaleFactor)` before passing to `x` / `y`.
 - Listeners are removed automatically when the window is destroyed; call the returned function when the listener's own scope ends.
 - Tauri (Rust core + system WebView). Not Electron's API (`BrowserWindow`); see the electron skill for Electron.
-- Source: `tauri-apps/tauri@tauri-v2.12.4` `packages/api/src/window.ts`.
+- Source: `tauri-apps/tauri@tauri-v2.13.0` `packages/api/src/window.ts`.
 
 ## Related
 

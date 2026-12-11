@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud run worker-pools deploy
 
+Adapted (not in the official docs): in this help text, the `deploy` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud run worker-pools deploy - create or update a Cloud Run worker-pool
@@ -58,13 +60,15 @@ EXAMPLES
     To deploy a container to the worker-pool my-backend on Cloud Run:
 
         $ gcloud run worker-pools deploy my-backend \
-          --image=us-docker.pkg.dev/project/image
+          --image=us-docker.pkg.dev/project/image \
+          --project=PROJECT_ID
 
     You may also omit the worker-pool name. Then a prompt will be displayed
     with a suggested default value:
 
         $ gcloud run worker-pools deploy \
-          --image=us-docker.pkg.dev/project/image
+          --image=us-docker.pkg.dev/project/image \
+          --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      WorkerPool resource - WorkerPool to deploy to. The arguments in this group
@@ -627,11 +631,79 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud run worker-pools deploy` | `[WORKER_POOL]` | POSITIONAL ARGUMENTS | ID of the WorkerPool or fully qualified identifier for the WorkerPool. |
+| `gcloud run worker-pools deploy` | `--region=REGION` | POSITIONAL ARGUMENTS | The Cloud region for the WorkerPool. |
+| `gcloud run worker-pools deploy` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud run worker-pools deploy` | `--breakglass=JUSTIFICATION` | FLAGS | Justification to bypass Binary Authorization policy constraints and allow the operation. |
+| `gcloud run worker-pools deploy` | `--clear-vpc-connector` | FLAGS | Remove the VPC connector for this resource. |
+| `gcloud run worker-pools deploy` | `--container=CONTAINER` | FLAGS | Specifies a container by name. |
+| `gcloud run worker-pools deploy` | `--description=DESCRIPTION` | FLAGS | Provides an optional, human-readable description of the service. |
+| `gcloud run worker-pools deploy` | `--gpu-type=GPU_TYPE` | FLAGS | The GPU type to use. |
+| `gcloud run worker-pools deploy` | `--[no-]gpu-zonal-redundancy` | FLAGS | Set GPU zonal redundancy. |
+| `gcloud run worker-pools deploy` | `--instances=INSTANCES` | FLAGS | The number of instances to run for this WorkerPool. |
+| `gcloud run worker-pools deploy` | `--no-promote` | FLAGS | True to avoid assign instances to the worker revision being deployed. |
+| `gcloud run worker-pools deploy` | `--remove-containers=[CONTAINER,...]` | FLAGS | List of containers to remove. |
+| `gcloud run worker-pools deploy` | `--revision-suffix=REVISION_SUFFIX` | FLAGS | Specify the suffix of the revision name. |
+| `gcloud run worker-pools deploy` | `--service-account=SERVICE_ACCOUNT` | FLAGS | the email address of an IAM service account associated with the revision of the service. |
+| `gcloud run worker-pools deploy` | `--vpc-connector=VPC_CONNECTOR` | FLAGS | Set a VPC connector for this resource. |
+| `gcloud run worker-pools deploy` | `--vpc-egress=VPC_EGRESS` | FLAGS | Specify which of the outbound traffic to send through Direct VPC egress or the VPC connector for this resource. |
+| `gcloud run worker-pools deploy` | `--add-cloudsql-instances=[CLOUDSQL-INSTANCES,...]` | FLAGS | Append the given values to the current Cloud SQL instances. |
+| `gcloud run worker-pools deploy` | `--clear-cloudsql-instances` | FLAGS | Empty the current Cloud SQL instances. |
+| `gcloud run worker-pools deploy` | `--remove-cloudsql-instances=[CLOUDSQL-INSTANCES,...]` | FLAGS | Remove the given values from the current Cloud SQL instances. |
+| `gcloud run worker-pools deploy` | `--set-cloudsql-instances=[CLOUDSQL-INSTANCES,...]` | FLAGS | Completely replace the current Cloud SQL instances with the given values. |
+| `gcloud run worker-pools deploy` | `--add-volume=[KEY=VALUE,...]` | FLAGS | Adds a volume to the Cloud Run resource. |
+| `gcloud run worker-pools deploy` | `--clear-volumes` | FLAGS | Remove all existing volumes from the Cloud Run resource, including volumes mounted as secrets |
+| `gcloud run worker-pools deploy` | `--remove-volume=[VOLUME,...]` | FLAGS | Removes volumes from the Cloud Run resource. |
+| `gcloud run worker-pools deploy` | `--add-volume-mount=[volume=NAME,mount-path=MOUNT_PATH,...]` | FLAGS | Adds a mount to the current container. |
+| `gcloud run worker-pools deploy` | `--args=[ARG,...]` | FLAGS | Comma-separated arguments passed to the command run by the container image. |
+| `gcloud run worker-pools deploy` | `--clear-volume-mounts` | FLAGS | Remove all existing mounts from the current container. |
+| `gcloud run worker-pools deploy` | `--command=[COMMAND,...]` | FLAGS | Entrypoint for the container image. |
+| `gcloud run worker-pools deploy` | `--cpu=CPU` | FLAGS | Set a CPU limit in Kubernetes cpu units. |
+| `gcloud run worker-pools deploy` | `--depends-on=[CONTAINER,...]` | FLAGS | List of container dependencies to add to the current container. |
+| `gcloud run worker-pools deploy` | `--gpu=GPU` | FLAGS | Cloud Run supports values 0 or 1. 1 gpu also requires a minimum 4 --cpu value and a minimum 16Gi --memory value. |
+| `gcloud run worker-pools deploy` | `--memory=MEMORY` | FLAGS | Set a memory limit. |
+| `gcloud run worker-pools deploy` | `--remove-volume-mount=[MOUNT_PATH,...]` | FLAGS | Removes the volume mounted at the specified path from the current container. |
+| `gcloud run worker-pools deploy` | `--workdir=WORKDIR` | FLAGS | Working directory of the container process. |
+| `gcloud run worker-pools deploy` | `--clear-env-vars` | FLAGS | Remove all environment variables. |
+| `gcloud run worker-pools deploy` | `--env-vars-file=FILE_PATH` | FLAGS | Path to a local YAML or ENV file with definitions for all environment variables. |
+| `gcloud run worker-pools deploy` | `--set-env-vars=[KEY=VALUE,...]` | FLAGS | List of key-value pairs to set as environment variables. |
+| `gcloud run worker-pools deploy` | `--remove-env-vars=[KEY,...]` | FLAGS | List of environment variables to be removed. |
+| `gcloud run worker-pools deploy` | `--update-env-vars=[KEY=VALUE,...]` | FLAGS | List of key-value pairs to set as environment variables. |
+| `gcloud run worker-pools deploy` | `--clear-secrets` | FLAGS | Remove all secrets. |
+| `gcloud run worker-pools deploy` | `--set-secrets=[KEY=VALUE,...]` | FLAGS | List of key-value pairs to set as secrets. |
+| `gcloud run worker-pools deploy` | `--remove-secrets=[KEY,...]` | FLAGS | List of secrets to be removed. |
+| `gcloud run worker-pools deploy` | `--update-secrets=[KEY=VALUE,...]` | FLAGS | List of key-value pairs to set as secrets. |
+| `gcloud run worker-pools deploy` | `--image=IMAGE` | FLAGS | Name of the container image to deploy (e.g. us-docker.pkg.dev/cloudrun/container/hello:latest). |
+| `gcloud run worker-pools deploy` | `--source=SOURCE` | FLAGS | The location of the source to build. |
+| `gcloud run worker-pools deploy` | `--binary-authorization=POLICY` | FLAGS | Binary Authorization policy to check against. |
+| `gcloud run worker-pools deploy` | `--clear-binary-authorization` | FLAGS | Remove any previously set Binary Authorization policy. |
+| `gcloud run worker-pools deploy` | `--clear-encryption-key-shutdown-hours` | FLAGS | Remove any previously set CMEK key shutdown hours setting. |
+| `gcloud run worker-pools deploy` | `--encryption-key-shutdown-hours=ENCRYPTION_KEY_SHUTDOWN_HOURS` | FLAGS | The number of hours to wait before an automatic shutdown server after CMEK key revocation is detected. |
+| `gcloud run worker-pools deploy` | `--clear-key` | FLAGS | Remove any previously set CMEK key reference. |
+| `gcloud run worker-pools deploy` | `--key=KEY` | FLAGS | CMEK key reference to encrypt the container with. |
+| `gcloud run worker-pools deploy` | `--clear-labels` | FLAGS | Remove all labels. |
+| `gcloud run worker-pools deploy` | `--remove-labels=[KEY,...]` | FLAGS | List of label keys to remove. |
+| `gcloud run worker-pools deploy` | `--labels=[KEY=VALUE,...]` | FLAGS | List of label KEY=VALUE pairs to add. |
+| `gcloud run worker-pools deploy` | `--update-labels=[KEY=VALUE,...]` | FLAGS | List of label KEY=VALUE pairs to update. |
+| `gcloud run worker-pools deploy` | `--clear-network` | FLAGS | Disconnect this Cloud Run worker from the VPC network it is connected to. |
+| `gcloud run worker-pools deploy` | `--network=NETWORK` | FLAGS | The VPC network that the Cloud Run worker will be able to send traffic to. |
+| `gcloud run worker-pools deploy` | `--subnet=SUBNET` | FLAGS | The VPC subnetwork that the Cloud Run worker will get IPs from. |
+| `gcloud run worker-pools deploy` | `--clear-network-tags` | FLAGS | Clears all existing network tags from the Cloud Run worker. |
+| `gcloud run worker-pools deploy` | `--network-tags=[TAG,...]` | FLAGS | Applies the given network tags (comma separated) to the Cloud Run worker. |
+| `gcloud run worker-pools deploy` | `--clear-post-key-revocation-action-type` | FLAGS | Remove any previously set post CMEK key revocation action type. |
+| `gcloud run worker-pools deploy` | `--post-key-revocation-action-type=POST_KEY_REVOCATION_ACTION_TYPE` | FLAGS | Action type after CMEK key revocation. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `deploy` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
 - Deprecated (quoted from the 593.0.0 help; the migration target is the one the help names): `gcloud run worker-pools deploy --vpc-egress all`: "(DEPRECATED) Sends all outbound traffic through Direct VPC egress or the VPC connector. Provides the same functionality as 'all-traffic'. Prefer to use 'all-traffic' instead.".
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/run/worker-pools/deploy (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

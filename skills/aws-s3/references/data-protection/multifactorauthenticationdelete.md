@@ -71,7 +71,6 @@ For more information about specifying MFA delete using the Amazon S3 REST API, s
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/MultiFactorAuthenticationDelete.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/MultiFactorAuthenticationDelete.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Omitted: the diagram images, because this skill does not keep images.
 - The source marks user input placeholders with `{{...}}` (and `{{{{...}}}}` where the value sits inside another placeholder); they are kept verbatim.
-- Caution: the `put-bucket-versioning` examples change the versioning configuration of the bucket named in `--bucket`; MFA delete then applies to changing the versioning state and to permanently deleting an object version.
 - Distance: this page is about MFA delete for Amazon S3 versioning; for Cloudflare R2 see cloudflare-storage, for Google Cloud Storage see gcp-storage, and for Supabase Storage see supabase.
 - Corrected from the official docs: the source says "storage_lens?icmpid=docs_s3_user_guide_MultiFactorAuthenticationDelete.html"; https://docs.aws.amazon.com/AmazonS3/latest/userguide/intelligent-tiering-managing.html (retrieved 2026-12-02) links the S3 Storage Lens guide as `https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage_lens.html`.
 

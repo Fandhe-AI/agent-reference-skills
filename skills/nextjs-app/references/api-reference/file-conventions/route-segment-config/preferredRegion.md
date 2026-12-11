@@ -21,7 +21,8 @@ On Vercel, regions were previously only honored when `runtime = 'edge'` was set 
 
 ## Notes
 
-- If unspecified, inherits from the nearest parent layout; the root layout defaults to `'auto'`.
+- If unspecified, inherits from the nearest parent layout; the root layout defaults to `'auto'`. Route Handlers use only their own export.
+- Source: https://nextjs.org/docs/app/api-reference/file-conventions/route-segment-config/preferredRegion (v16.5.1)
 - A child segment's value overrides the parent — values are not merged.
 - Exact behavior and available region codes are platform-specific; consult your deployment platform's documentation.
 

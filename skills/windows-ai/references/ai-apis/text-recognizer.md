@@ -57,6 +57,7 @@ public async Task<TextRecognizer> EnsureModelIsReady()
 - Input is an `ImageBuffer` (`Microsoft.Graphics.Imaging`), obtained from a `SoftwareBitmap` via `ImageBuffer.CreateForSoftwareBitmap`.
 - Characters that are illegible or very small can produce inaccurate results.
 - Apps must be packaged as MSIX with the `systemAIModels` capability declared in `Package.appxmanifest`.
+- Source: https://learn.microsoft.com/en-us/windows/ai/apis/text-recognition (retrieved 2026-12-10; page updated 2026-12-07)
 
 ## Related
 

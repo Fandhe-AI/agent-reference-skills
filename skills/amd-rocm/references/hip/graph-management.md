@@ -35,7 +35,9 @@ hipGraphLaunch(exec, stream);
 
 - This is the AMD HIP API (`hip*` prefix), not the CUDA runtime API (`cuda*` prefix). HIP and CUDA are source-portable but not source-identical; see `porting-cuda-to-hip.md` and `hipify.md`. CUDA equivalents are covered by the separate `nvidia-cuda` skill.
 - The `dependencyData` parameter of `hipStreamBeginCaptureToGraph` currently must be `nullptr`.
-- Documented against HIP 7.16.0 (ROCm Core SDK 10.1.0), `rocm.docs.amd.com/projects/HIP/en/latest/` as of 2026-10.
+- Documented against HIP 7.16.0 (ROCm Core SDK 10.1.0), `rocm.docs.amd.com/projects/HIP/en/latest/` as of 2026-10; this page was not re-compared against the HIP 7.17.0 guide pages.
+- HIP 7.17.0 (ROCm Core SDK 10.2.0) release notes: graph execution update overhead reduced (no quadratic scaling in some update scenarios); a `hipStreamEndCapture` segfault in multi-stream capture fixed; legacy-stream sync operations (`hipMemset`, `hipMemcpy`) no longer invalidate ThreadLocal and Relaxed captures on `hipStreamNonBlocking` streams (Global-mode captures and captures with blocking participants are still invalidated).
+- Source: https://rocm.docs.amd.com/en/latest/about/release-notes.html (HIP 7.17.0 changelog, retrieved 2026-12-10)
 
 ## Related
 

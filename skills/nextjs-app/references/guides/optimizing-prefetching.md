@@ -54,6 +54,7 @@ async function rank(session?: string) {
 | Name | Type | Description |
 |------|------|-------------|
 | `<Link prefetch={true}>` | prop | Per-link prefetch that resolves URL data (`searchParams`, `params`) before the click |
+| `router.prefetch(href, { kind: 'full' })` | method | Same per-link stage for a custom link; `router.prefetch(href)` without `kind` requests only the App Shell |
 | `prefetch={'auto'}` | prop | Equivalent to omitting `prefetch` or passing `undefined`; keeps the default App Shell prefetch |
 | `prefetch={false}` | prop | Disables prefetching for the link |
 | `prefetch()` | function (`next/cache`) | Defers the code below it until a per-link prefetch or navigation |
@@ -70,16 +71,16 @@ Navigation stages:
 
 ## Notes
 
-- Source: https://nextjs.org/docs/app/guides/optimizing-prefetching (v16.4.6)
+- Source: https://nextjs.org/docs/app/guides/optimizing-prefetching (v16.5.1)
 
 - Each per-link prefetch costs a server invocation per prefetchable link, so it is opt-in. Fully static pages serve the prefetch from the static cache. A cold cache can still show a loading spinner on the first navigation.
 - `params` needs a `<Suspense>` boundary just like `searchParams`, even with `generateStaticParams`.
 - Session data: a route that reads `cookies()` / `headers()` (including through `"use cache: private"`) gets an App Shell with its session data, cached per session on the client, without a per-link prefetch. `"use cache"` cannot call `cookies()` inside the cached function; either extract the cookie outside and pass it as an argument (shared across sessions), or use `"use cache: private"` (tied to one session).
-- `prefetch()` and `navigation()` apply only during runtime rendering and cannot be awaited inside a cached scope; put the directive on a function called below them. Unlike `connection()`, neither makes the subtree request-dependent.
+- `prefetch()` and `navigation()` apply only during runtime rendering and cannot be awaited inside a cached scope; put the directive on a function called below them. Unlike `connection()`, neither excludes the subtree from static prerenders.
 - When every `cookies()` / `headers()` / `params` / `searchParams` read sits below `navigation()`, the per-link prefetch can be served from static output (CDN-cacheable). Use `ensureStatic` to require this across a route.
-- Skip `prefetch={true}` when the route has little URL-data dependency, content must be fresh every request, or the route is rarely navigated to. For grids of many links, prefer a hover-triggered prefetch.
+- Skip `prefetch={true}` when the route has little URL-data dependency, content must be fresh every request, or the route is rarely navigated to. For grids of many links, prefer a hover-triggered prefetch. To also load deferred (`navigation()`) cacheable content for a link the user is about to open, upgrade it on hover with `prefetch={active ? 'navigation' : true}` (see the Prefetching guide's hover-triggered prefetch); for request-dependent routes each upgraded prefetch is a server render for one user and one link.
 - For `use cache` content, a `stale` time of five minutes or more lets the client router reuse it after the first navigation.
-- Test with `instant()` from `@next/playwright`. In development, `prefetch()` / `navigation()` outside `<Suspense>` surface an Instant Insight.
+- Test with `instant()` from `@next/playwright` (see the Playwright testing guide for installation, configuration and navigation caveats). In development, `prefetch()` / `navigation()` outside `<Suspense>` surface an Instant Insight.
 - Optimizer skill: `npx skills add vercel/next.js --skill next-partial-prefetching-optimizer`.
 
 ## Related

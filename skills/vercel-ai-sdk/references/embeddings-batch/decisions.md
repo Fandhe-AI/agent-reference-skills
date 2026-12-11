@@ -89,6 +89,8 @@ Use a provider's `decisionModel` factory:
 | Anthropic | `anthropic.decisionModel('claude-haiku-4-5-20251001')` |
 | Google | `google.decisionModel('gemini-decision-1')` |
 | HeyGen | `heygen.decisionModel('heygen-decision-1')` |
+| Liquid | `liquid.decisionModel('d1.2')` |
+| SubQ | `subquadratic.decisionModel('subq-snap-1.2')` |
 
 - TypeSafe AI's Jev, OpenAI's Decisions API, Perplexity's decision models, and Google's Decisions API supply native Choice, Score, and Boolean decisions. Answers are keyed by question ID, and Choice and Score answers include native probability distributions.
 - Anthropic adapts structured language-model output for all three types, evaluating all questions in one prompt. Its Boolean answers contain prompted estimates of P(true), and Choice and Score answers omit probability distributions. Select a model that supports the provider's structured-output API and judge quality against your own labeled examples.
@@ -201,7 +203,7 @@ Distributions must sum to one, and weighted scores must agree with their distrib
 
 ### Probabilities and confidence
 
-Choice and Score distributions are optional. Boolean probability is required: `0.98` means a strong yes and `0.02` means a strong no. It is not confidence in either outcome. The SDK does not promise calibration across providers. Provider-specific confidence statistics belong in `providerMetadata`. TypeSafe exposes its separate Choice/Score/Box confidence statistic at `result.providerMetadata?.typesafe?.confidence`, keyed by question ID. TypeSafe Score legends are available at `result.providerMetadata?.typesafe?.legend`, also keyed by question ID, with structured descriptions preserved. Perplexity exposes Choice/Score confidence at `result.providerMetadata?.perplexity?.confidence` and Score legends at `result.providerMetadata?.perplexity?.legend`, also keyed by question ID. Google exposes confidence for all three question types at `result.providerMetadata?.google?.confidence` and Score legends at `result.providerMetadata?.google?.legend`, also keyed by question ID. HeyGen exposes Choice/Score confidence at `result.providerMetadata?.heygen?.confidence` and Score legends at `result.providerMetadata?.heygen?.legend`, also keyed by question ID.
+Choice and Score distributions are optional. Boolean probability is required: `0.98` means a strong yes and `0.02` means a strong no. It is not confidence in either outcome. The SDK does not promise calibration across providers. Provider-specific confidence statistics belong in `providerMetadata`. TypeSafe exposes its separate Choice/Score/Box confidence statistic at `result.providerMetadata?.typesafe?.confidence`, keyed by question ID. TypeSafe Score legends are available at `result.providerMetadata?.typesafe?.legend`, also keyed by question ID, with structured descriptions preserved. Perplexity exposes Choice/Score confidence at `result.providerMetadata?.perplexity?.confidence` and Score legends at `result.providerMetadata?.perplexity?.legend`, also keyed by question ID. Google exposes confidence for all three question types at `result.providerMetadata?.google?.confidence` and Score legends at `result.providerMetadata?.google?.legend`, also keyed by question ID. HeyGen exposes Choice/Score confidence at `result.providerMetadata?.heygen?.confidence` and Score legends at `result.providerMetadata?.heygen?.legend`, also keyed by question ID. Liquid exposes Choice/Score/Box confidence at `result.providerMetadata?.liquid?.confidence` and Score legends at `result.providerMetadata?.liquid?.legend`, also keyed by question ID. SubQ exposes Choice/Score confidence at `result.providerMetadata?.subquadratic?.confidence` and Score legends at `result.providerMetadata?.subquadratic?.legend`, also keyed by question ID.
 
 ```ts
 const answer = result.answers.department;
@@ -235,7 +237,7 @@ if (result.answers.requestsRefund.probability >= 0.8) {
 - Core does not choose another model, but a provider can implement routing through its provider options. For example, AI Gateway supports conditional decision fallbacks under `providerOptions.gateway.models`.
 - Runnable examples: `examples/ai-functions/src/decide` in the `vercel/ai` repository.
 
-- Source: https://ai-sdk.dev/docs/ai-sdk-core/decisions (ai@7.0.173)
+- Source: https://ai-sdk.dev/docs/ai-sdk-core/decisions (ai@7.1.4, retrieved 2026-12-10)
 - Official example change: the multimodal image now uses `await readFile('package.png')` because remote URLs need `experimental_download` (without it `DownloadError` is thrown).
 
 ## Related

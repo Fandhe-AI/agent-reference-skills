@@ -89,6 +89,48 @@ export class AgentSandbox extends DurableObject<Env> {
 }
 ```
 
+`cloudflare.config.ts` (Cloudflare CLI):
+
+```ts
+import { bindings, defineConfig, defineContainer, exports } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+const agentSandbox = defineContainer({
+	name: "sandbox-coding-agent-agentsandbox",
+	schedulingPolicy: "durable-object",
+	images: {
+		agent: {
+			dockerfile: "./Dockerfile",
+		},
+	},
+});
+
+export default defineConfig({
+	worker: {
+		name: "sandbox-coding-agent",
+		entrypoint,
+		compatibilityDate: "$today",
+		compatibilityFlags: ["nodejs_compat"],
+		observability: {
+			enabled: true,
+		},
+		env: {
+			AI_GATEWAY_ACCOUNT_ID: bindings.text("<ACCOUNT_ID>"),
+			AI_GATEWAY_ID: bindings.text("default"),
+			MODEL: bindings.text("cloudflare-ai-gateway/anthropic/claude-sonnet-5"),
+			AI_GATEWAY_TOKEN: bindings.secret(),
+		},
+		exports: {
+			AgentSandbox: exports.durableObject({
+				storage: "sqlite",
+				container: agentSandbox,
+			}),
+		},
+	},
+	containers: [agentSandbox],
+});
+```
+
 ## Notes
 
 - Replace `outcome()` too (omitted for length): exit code `0` returns the last `text` event as `succeeded`; otherwise the message from the last `error` event (or `opencode exited with <code>: <stderr tail>`). OpenCode exits nonzero on any model or session error.

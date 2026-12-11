@@ -108,7 +108,7 @@ Secondary storage for session data, verification records, and rate limit data. S
 
 | Option | Type | Default | Description |
 |--------|------|---------|-------------|
-| `disableCleanup` | `boolean` | `false` | Disable automatic cleanup of expired records |
+| `disableCleanup` | `boolean` | `false` | Disable deleting expired verification rows in the database. Without it, a verification lookup that finds an expired row deletes that row; once a minute per server instance, a lookup also deletes every expired row |
 | `storeIdentifier` | `"plain" \| "hashed" \| function` | `"hashed"` | How to store the identifier |
 | `storeInDatabase` | `boolean` | `false` | Store verification records in database even when `secondaryStorage` is configured |
 
@@ -126,6 +126,7 @@ Object with provider names as keys. Per-provider options:
 | `redirectURI` | `string` | Override redirect URI |
 | `scope` | `string[]` | OAuth scopes to request |
 | `mapProfileToUser` | `function` | Map provider profile to user fields |
+| `getAccountFields` | `function` | Returns values for fields declared in `account.additionalFields`; stored on the provider account when it is created or linked, and updated on sign-in while `account.updateAccountOnSignIn` is not `false` |
 | `disableSignUp` | `boolean` | Disable new account creation via this provider |
 | `disableImplicitSignUp` | `boolean` | Disable implicit sign up |
 | `overrideUserInfoOnSignIn` | `boolean` | Update user info from provider on each sign in |
@@ -279,7 +280,7 @@ plugins: [myPlugin(), anotherPlugin()]
 - The official example uses `*.vercel.app`; this page substitutes a self-owned domain pattern because shared-suffix wildcards also trust third-party deployments.
 - Background tasks enable optimistic responses in serverless environments
 - `trustedOrigins` as a function: `request` is `undefined` at initialization (the function is called once when Better Auth starts), on a direct `auth.api` call with a static `baseURL` (string or unset; these calls use the origins resolved at initialization), and on a direct `auth.api` call with a dynamic `baseURL` that passes neither `request` nor `headers` with `Host` / `X-Forwarded-Host` (the call then uses `fallback`, and throws without it). Return your default trusted origins when `request` is `undefined`. The function receives a `Request` for requests to the auth handler, for direct `auth.api` calls with a dynamic `baseURL` (the `request` you pass, or one built from `headers`, which must include `Host`, or `X-Forwarded-Host` when `advanced.trustedProxyHeaders` is enabled), and for endpoints with their own CSRF check on a static `baseURL` (such as email sign-in and sign-up), where that check can call the function again with the `request` you pass
-- Source: https://www.better-auth.com/docs/reference/options (better-auth v1.7.23 docs)
+- Source: https://www.better-auth.com/docs/reference/options (better-auth v1.7.30 docs)
 - `database.validateSchema` defaults to `true` in every environment, including production (the official options table says "true outside production", which contradicts the database docs and the v1.7.10 source, where validation runs unless the option is `false`) (Adapted from the official docs).
 
 ## Related

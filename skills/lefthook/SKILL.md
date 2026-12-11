@@ -14,7 +14,7 @@ user-invocable: false
 Lefthook（lefthook.dev）の全ドキュメントを網羅したスキル。
 ユーザーのタスクに応じて適切な README.md を読み、そこから個別ファイルへ辿ること。
 
-対象 Lefthook v2.2.2（2026-10 時点、GitHub タグ v2.2.2 の docs/ が原本）。
+対象 Lefthook v2.3.2（2026-12 時点、GitHub タグ v2.3.2 の docs/ が原本）。
 
 ## ディレクトリ構成
 

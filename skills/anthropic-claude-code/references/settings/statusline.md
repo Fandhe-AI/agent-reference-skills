@@ -106,6 +106,7 @@ Runs through Git Bash if installed, else PowerShell. Use forward slashes in `com
 - Test with mock input: `echo '{"model":{"display_name":"Opus"},...}' | ./statusline.sh`.
 - Community projects `ccstatusline` and `starship-claude` provide pre-built configurations.
 - `subagentStatusLine` was removed in Claude Code v2.1.323 (changelog: "Removed the `subagentStatusLine` setting: subagent rows always use the default look, and settings files that still hold the key load as before"). The "Subagent status lines" section above describes the behavior up to v2.1.322 and is no longer on the official statusline page. Source: https://code.claude.com/docs/en/changelog.md (retrieved 2026-11-14).
+- In a local session, `context_window.used_percentage` is `total_input_tokens` as a percentage of your auto-compact window, or of `context_window_size` when auto-compact is off; to track usage against the full window use `total_input_tokens * 100 / context_window_size`. Before v2.1.336 it was a percentage of `context_window_size`. Source: https://code.claude.com/docs/en/statusline.md (retrieved 2026-12-10)
 
 ## Related
 

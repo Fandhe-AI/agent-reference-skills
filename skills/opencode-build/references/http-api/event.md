@@ -1,5 +1,5 @@
 ---
-source: https://opencode.ai/docs/api/#tag-event
+source: https://opencode.ai/docs/build/api/#tag-event
 ---
 
 # Event
@@ -12,7 +12,7 @@ Server-sent event stream of native events and plugin RPC events across all serve
 |--------|------|-------------|---------|
 | GET | `/api/event` | `event.subscribe` | Subscribe to events |
 
-Excerpt from openapi.json (v2.3.0), `security` through `summary` (contiguous range)
+Excerpt from openapi.json (v2.5.1), `security` through `summary` (contiguous range)
 
 ```json
     "security": [],
@@ -213,6 +213,7 @@ Accepted `types` enum values (verbatim from the openapi.json `enum`):
 "session.tool.input.delta",
 "session.tool.input.ended",
 "session.tool.called",
+"session.tool.durable",
 "session.tool.progress",
 "session.tool.success",
 "session.tool.failed",
@@ -245,11 +246,14 @@ Accepted `types` enum values (verbatim from the openapi.json `enum`):
 "shell.created",
 "shell.exited",
 "shell.deleted",
+"experimental.job.updated",
 "form.created",
 "form.replied",
 "form.cancelled",
 "websearch.updated",
+"experimental.push.updated",
 "artifact.updated",
+"env_secret.updated",
 "session.status",
 "session.idle",
 "tui.prompt.append",

@@ -61,6 +61,7 @@ const data = await authClient.signIn.social({
 | `redirectURI` | string | Override the callback URL |
 | `disableDefaultScope` | boolean | Disable the default scope |
 | `mapProfileToUser` | function | Map the provider profile to the user object |
+| `getAccountFields` | function | Returns values for fields declared in `account.additionalFields`, stored on the provider account (see `concepts/oauth.md`) |
 | `getUserInfo` | function | Custom user information retrieval |
 | `verifyIdToken` | function | Custom ID token verification |
 

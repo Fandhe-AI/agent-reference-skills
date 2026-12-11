@@ -101,7 +101,7 @@ pub trait DirtyTracked: Component {
 
 ## Notes
 
-- パッケージ名は `fandhe-frontend-interactive`（`crates/interactive/`、crate 0.2.7 で確認）。`#![forbid(unsafe_code)]` + `#![warn(missing_docs)]`、外部クレート依存はゼロ（`fandhe-frontend-core` のみ）
+- パッケージ名は `fandhe-frontend-interactive`（`crates/interactive/`、crate 0.2.10 で確認）。`#![forbid(unsafe_code)]` + `#![warn(missing_docs)]`、外部クレート依存はゼロ（`fandhe-frontend-core` のみ）
 - `AppState` は `Component` / `Hydrate` / `DirtyTracked` を実装する参照実装（カウンター・下書き・動的リスト）。`PartialEq` は `counter` / `draft` / `items` のみを比較する。`decode_action` の対応: `"increment"` → `Increment`、`"decrement"` → `Decrement`、`"reset"` → `Reset`、`"set_draft"` → `SetDraft(payload)`、`"add_item"` → `AddItem`、`"remove_item"` → `RemoveItem(payload を u64 にパース、失敗時は None)`、その他は `None`。`counter` は `saturating_add` / `saturating_sub` で更新され、極端値から復元されても panic しない
 - `render_for_hydration` は `view()` のルートが `Node::Element` でない場合（`Text` / `RawHtml`）、属性を付与せず `view()` の戻り値をそのまま返す（panic しない）
 - `view()` は `Node` のみ返却し、既定エスケープを必ず経由する

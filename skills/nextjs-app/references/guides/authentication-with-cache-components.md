@@ -60,19 +60,20 @@ updateTag(`notes:${userId}`)
 |------|---------|
 | 1. Read the current user | Wrap the session read in `"use cache: private"` (reads `cookies()` / `headers()` directly, result stays in the browser only) |
 | 2. Show the user without blocking | Put the session-reading component behind `<Suspense>`; anything outside prerenders into the static shell |
-| 3. Share the user | Create the promise once inside the boundary, pass it through context, unwrap with `use()` in Client Components |
+| 3. Share the user | Create the promise once, pass it through context, unwrap with `use()` in Client Components behind a `<Suspense>` boundary; the promise can be created at the top of a layout even when `getCurrentUser()` uses `use cache: private` |
 | 4. Cache session-derived data | Resolve the user in an exported getter, pass only `userId` to an unexported `"use cache"` function with `cacheTag` / `cacheLife` |
 | 5. Update session-derived data | In a Server Action, re-read the session and call `updateTag` with the same tag |
 | 6. Instant authenticated navigations | `"use cache: private"` uses the `default` cacheLife profile (5-minute `stale`); keep `stale` >= 30 seconds; use `<Link prefetch={true}>` for routes that also depend on `params` / `searchParams` |
 
 ## Notes
 
-- Source: https://nextjs.org/docs/app/guides/authentication-with-cache-components (v16.4.6)
+- Source: https://nextjs.org/docs/app/guides/authentication-with-cache-components (v16.5.1)
 
 - Requires `cacheComponents: true` in `next.config.ts`. Examples use iron-session, but the patterns apply to any session library.
 - Neither plain `use cache` nor `use cache: remote` can call `cookies()`. `use cache: private` accepts `cookies()`, `headers()`, and `searchParams`, but not `connection()`.
 - `redirect()` calls throw to interrupt rendering, so they are not cached; only a resolved user is.
-- Reading `cookies()` outside a `<Suspense>` boundary with Cache Components is a build error. Do not `await` the session at the top level of a layout; push it into a component inside a boundary.
+- Reading `cookies()` outside a `<Suspense>` boundary with Cache Components is a build error. A top-level `await` on the session in a layout holds the whole segment, including `{children}`, behind that request, so push it into a component inside a boundary.
+- Sharing the user (v16.5.1 docs): create the promise without awaiting it and hand it to the provider; each consumer then reads it behind a `<Suspense>` boundary, so the rest of the layout can render without waiting on the session. The earlier guidance to create the promise inside the Suspense boundary, not at the top of a layout, was replaced by the statement above.
 - Keep `getNotesByUserId` unexported so callers cannot request another user's data; resolving the user inside the exported getter is what makes it safe.
 - Cache keys (function arguments, captured variables) and `cacheTag` values are stored in plain text. Use a stable identifier such as the user id; keep tokens, passwords, and raw emails out of arguments and tags.
 - Plain `use cache` on the server is best-effort in memory (evicted under pressure; not persisted across serverless instances). Use `use cache: remote` for durable shared storage.

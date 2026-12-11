@@ -45,6 +45,14 @@ knip --production
 
 デフォルトモードと本番モードを別々に実行することを推奨する。
 
+## suppressions ファイルの陳腐化を検査
+
+```sh
+knip --check-suppressions
+```
+
+新しい issue または不要になったエントリがあるとエラーコードで終了する（何も書き込まない）。base ブランチのファイルで新規抑制を拒否する手順は `references/guides/reject-new-suppressions.md`。
+
 ## 設定ヒントをエラーとして扱う
 
 ```sh

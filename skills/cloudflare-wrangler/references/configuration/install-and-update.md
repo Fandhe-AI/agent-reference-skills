@@ -26,6 +26,26 @@ npx wrangler -v
 - Updating uses the same install command (`wrangler@latest`).
 - If Wrangler is not installed, `npx wrangler` uses the latest version.
 - The docs suggest Vite+ (`vp env`) to manage Node.js versions.
+### Certificate errors
+
+If your network uses TLS inspection (for example, a corporate proxy or VPN), Wrangler does not trust the certificate the network presents and commands fail with `Wrangler detected that a corporate proxy or VPN might be enabled on your machine, resulting in API calls failing due to a certificate mismatch`, `fetch failed`, or (when a login has expired) `Your auth token has expired and could not be refreshed because the Cloudflare auth server could not be reached`. Other Node.js tools report `SELF_SIGNED_CERT_IN_CHAIN` or `UNABLE_TO_VERIFY_LEAF_SIGNATURE`.
+
+Obtain your organization's CA certificate in PEM format (if your organization uses Cloudflare Gateway, download the Cloudflare root certificate) and set `NODE_EXTRA_CA_CERTS` to its path before you run Wrangler. Node.js reads the variable only at startup. It applies to every Wrangler command in that session, including `wrangler dev`, where it also lets `fetch()` requests from your Worker trust the certificate.
+
+```sh
+export NODE_EXTRA_CA_CERTS="/path/to/company-ca.pem"
+```
+
+```powershell
+$env:NODE_EXTRA_CA_CERTS="C:\path\to\company-ca.pem"
+```
+
+```txt
+set NODE_EXTRA_CA_CERTS=C:\path\to\company-ca.pem
+```
+
+To keep the setting for new sessions, add the line to your shell profile (`~/.zshrc`, `~/.bashrc`, or the PowerShell profile shown by `echo $PROFILE`); in Command Prompt, run `setx NODE_EXTRA_CA_CERTS C:\path\to\company-ca.pem` (`setx` does not change the current window). Verify with `npx wrangler whoami`. Do not set `NODE_TLS_REJECT_UNAUTHORIZED=0`: it disables certificate verification entirely.
+- Source: https://developers.cloudflare.com/workers/wrangler/install-and-update/ (cloudflare-docs production `e254aca`, fetched 2026-12-10)
 
 ## Related
 

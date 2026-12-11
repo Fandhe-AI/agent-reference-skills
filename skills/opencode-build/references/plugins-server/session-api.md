@@ -69,9 +69,24 @@ const entries = await ctx.session.instructions.entry.list({ sessionID })
 await ctx.session.instructions.entry.remove({ sessionID, key: "deploy-target" })
 ```
 
+Ask the user for structured input with `form`. A form belongs to the session you create it in: `list` returns its pending forms, `get` includes the current state, and `reply` or `cancel` settles it once. Answers are checked against the form's fields, and `get`, `reply` and `cancel` only find forms that belong to `sessionID`.
+
+```ts
+const form = await ctx.session.form.create({
+  sessionID,
+  title: "Deploy target",
+  fields: [{ key: "region", type: "string", required: true }],
+})
+const pending = await ctx.session.form.list({ sessionID })
+const detail = await ctx.session.form.get({ sessionID, formID: form.id })
+await ctx.session.form.reply({ sessionID, formID: form.id, answer: { region: "us-east-1" } })
+// Or settle it without an answer:
+// await ctx.session.form.cancel({ sessionID, formID: form.id, message: "No longer needed" })
+```
+
 ### Reference
 
-Schemas: [`Session.Info`](https://opencode.ai/docs/api/#schema-Session.Info), [`Model.Ref`](https://opencode.ai/docs/api/#schema-Model.Ref), [`Session.Inbox.User`](https://opencode.ai/docs/api/#schema-Session.Inbox.User), [`Session.Inbox.Synthetic`](https://opencode.ai/docs/api/#schema-Session.Inbox.Synthetic), [`InstructionEntry.Info`](https://opencode.ai/docs/api/#schema-InstructionEntry.Info)
+Schemas: [`Session.Info`](https://opencode.ai/docs/build/api/#schema-Session.Info), [`Model.Ref`](https://opencode.ai/docs/build/api/#schema-Model.Ref), [`Session.Inbox.User`](https://opencode.ai/docs/build/api/#schema-Session.Inbox.User), [`Session.Inbox.Synthetic`](https://opencode.ai/docs/build/api/#schema-Session.Inbox.Synthetic), [`InstructionEntry.Info`](https://opencode.ai/docs/build/api/#schema-InstructionEntry.Info), [`Form.Info`](https://opencode.ai/docs/build/api/#schema-Form.Info), [`Form.Detail`](https://opencode.ai/docs/build/api/#schema-Form.Detail)
 
 ```ts
 interface SessionContext {
@@ -79,6 +94,13 @@ interface SessionContext {
   get(input: SessionGetInput, requestOptions?: RequestOptions): Promise<SessionInfo>
   remove(input: SessionRemoveInput, requestOptions?: RequestOptions): Promise<void>
   context(input: SessionContextInput, requestOptions?: RequestOptions): Promise<readonly SessionMessageInfo[]>
+  form: {
+    list(input: SessionFormListInput, requestOptions?: RequestOptions): Promise<readonly FormInfo[]>
+    create(input: SessionFormCreateInput, requestOptions?: RequestOptions): Promise<FormInfo>
+    get(input: SessionFormGetInput, requestOptions?: RequestOptions): Promise<FormDetail>
+    reply(input: SessionFormReplyInput, requestOptions?: RequestOptions): Promise<void>
+    cancel(input: SessionFormCancelInput, requestOptions?: RequestOptions): Promise<void>
+  }
   instructions: {
     entry: {
       list(

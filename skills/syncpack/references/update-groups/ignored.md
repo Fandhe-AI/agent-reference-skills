@@ -2,7 +2,7 @@
 
 Source: https://syncpack.dev/update-groups/ignored/
 
-Exclude specific dependencies from registry update checks. Dependencies matching this group are marked as valid and won't be offered as update candidates, even when newer versions exist on npm.
+Exclude specific dependencies from registry update checks. Dependencies matching this group are marked as valid and won't be offered as update candidates, even when newer versions exist on the registry. When every instance of a dependency is matched, no registry request is made for it; if only some instances are matched, the dependency is still looked up for the rest.
 
 ## Usage
 
@@ -32,6 +32,7 @@ Exclude specific dependencies from registry update checks. Dependencies matching
 
 - Particularly useful for peer dependencies, where the consuming project controls the version range rather than the publisher
 - Added in v15.1.1
+- Source: https://syncpack.dev/update-groups/ignored/ (tag `15.5.0`, retrieved 2026-12-10)
 
 ## Related
 

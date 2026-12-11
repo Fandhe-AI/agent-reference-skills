@@ -75,12 +75,12 @@ browser:
 
 ## Notes
 
-- Discovery: bundled `plugins/browser/<name>/` (auto-loaded, `kind: backend`), user `~/.hermes/plugins/browser/<name>/` (opt-in via `plugins.enabled` or `hermes plugins enable <name>`), pip entry point `hermes_agent.plugins`. The registry is `agent/browser_registry.py`; the resolver in `tools/browser_session_cloud.py` (formerly the dispatcher in `tools/browser_tool.py`) is a pure registry lookup.
+- Discovery: bundled `plugins/browser/<name>/` (auto-loaded, `kind: backend`), user `~/.hermes/plugins/browser/<name>/` (opt-in via `plugins.enabled` or `hermes plugins enable <name>`), pip entry point `hermes_agent.plugins`. The registry is `agent/browser_registry.py`; the resolver in `browser/session_cloud.py` (formerly the dispatcher in `tools/browser_tool.py`) is a pure registry lookup.
 - `create_session()` may raise (`ValueError` for missing credentials, `RuntimeError` for network/API failures); `close_session()` and `emergency_cleanup()` must never raise.
 - `name` must be lowercase and stable (it is a user-written config value). `is_available()` runs at tool registration and on every `hermes tools` paint.
 - A backend that cannot be selected and configured through `hermes tools` is not done.
 - Reference implementations under `plugins/browser/`: `firecrawl` (simplest), `browser_use`, `browserbase` (stealth/proxy/keep-alive flags).
-- Source: https://hermes-agent.nousresearch.com/docs/developer-guide/browser-provider-plugin (pinned to v0.23.1)
+- Source: https://hermes-agent.nousresearch.com/docs/developer-guide/browser-provider-plugin (pinned to v1.0.0, retrieved 2026-12-09)
 
 ## Related
 

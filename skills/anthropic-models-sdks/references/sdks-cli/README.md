@@ -21,3 +21,4 @@ Claude API の公式 SDK（Python / TypeScript / Java / Go / Ruby / C# / PHP）�
 | Python SDK | Install and configure the Anthropic Python SDK with sync and async client support. | [sdk-python.md](./sdk-python.md) |
 | Ruby SDK | Install and configure the Anthropic Ruby SDK with Sorbet types, streaming helpers, and connection pooling. | [sdk-ruby.md](./sdk-ruby.md) |
 | TypeScript SDK | Install and configure the Anthropic TypeScript SDK for Node.js, Deno, Bun, and browser environments. | [sdk-typescript.md](./sdk-typescript.md) |
+| Terraform provider | Install the Anthropic Terraform provider (beta), sign in, and apply a first configuration that manages Claude Platform resources as code. | [terraform-provider.md](./terraform-provider.md) |

@@ -15,11 +15,11 @@ repositories {
 }
 
 dependencies {
-    implementation("org.jetbrains.kotlin:kotlin-metadata-jvm:2.4.21")
+    implementation("org.jetbrains.kotlin:kotlin-metadata-jvm:2.5.0")
 }
 ```
 
-Maven: `org.jetbrains.kotlin:kotlin-metadata-jvm:2.4.21` as a `<dependency>`.
+Maven: `org.jetbrains.kotlin:kotlin-metadata-jvm:2.5.0` as a `<dependency>`.
 
 ### Read and parse
 

@@ -79,6 +79,7 @@ If a dependency is not present in `primary-app`, its version is taken from `seco
 | `IsIdenticalToSnapTarget` | Valid | Version is identical to the snap target's version |
 | `SatisfiesSnapTarget` | Valid | Version range satisfies the snap target's version |
 | `DiffersToSnapTarget` | Fixable | Version differs from the snap target; can be auto-corrected |
+| `SemverRangeMismatch` | Fixable | Correct semver number but incorrect range for its semver group (listed since 15.5.0) |
 | `RefuseToSnapLocal` | Suspect | Attempted to snap a local (workspace) package |
 | `DependsOnMissingSnapTarget` | Suspect | The snap target package was not found |
 | `MatchConflictsWithSnapTarget` | Conflict | Incompatible match with the snap target |
@@ -87,5 +88,6 @@ If a dependency is not present in `primary-app`, its version is taken from `seco
 ## Notes
 
 - The packages listed in `snapTo` are referenced by their `name` field in `package.json`, not by their directory path.
+- Source: https://syncpack.dev/version-groups/snapped-to/ (tag `15.5.0`, retrieved 2026-12-10)
 - Local packages cannot be snapped; syncpack will flag `RefuseToSnapLocal`.
 - If the snap target package does not exist in the monorepo, `DependsOnMissingSnapTarget` is reported.

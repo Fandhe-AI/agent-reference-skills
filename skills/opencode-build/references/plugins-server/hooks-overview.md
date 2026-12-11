@@ -25,5 +25,6 @@ Multiple plugins can register the same hook. OpenCode runs them in plugin order,
 - [Session hooks: prompt admission and forks](./session-hooks-prompt.md)
 - [Session hooks: model requests](./session-hooks-model-request.md)
 - [Permission hooks](./permission-hooks.md)
+- [Push hooks](./push-hooks.md)
 - [Shell hooks](./shell-hooks.md)
 - [Tool hooks](./tool-hooks.md)

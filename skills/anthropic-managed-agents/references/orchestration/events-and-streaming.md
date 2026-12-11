@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/managed-agents/events-and-streaming / last verified: 2026-10-17 -->
+<!-- source: https://platform.claude.com/docs/en/managed-agents/events-and-streaming / last verified: 2026-12-10 -->
 
 # Session Event Stream
 
@@ -208,6 +208,8 @@ client.beta.sessions.events.send(
 
 - The API reference for POST /v1/sessions/{id}/events states that `system.message` is allowed at most once per request, must be the final event, and must immediately follow the `user.message`, `user.tool_result`, or `user.custom_tool_result` it accompanies; the guide's standalone sample above conflicts with this, so when sending it with a turn, place it after that event.
 - Managed Agents API requests require the `managed-agents-2026-04-01` beta header, except memory store endpoints (`agent-memory-2026-07-22`).
+
+- Async tools: the agent can continue while a call waits for your answer, so `session.status_idle` can come much later or never, several idle events can list the same call (run each call once), and the idle event's list can be incomplete; answer each `agent.custom_tool_use` as it arrives and reconnect as in `../sessions/async-tools-manage.md`. An interrupt also ends the unfinished scripts on the threads it reaches and closes their calls. Without async tools you may also send the result as soon as the event arrives; a second result for the same call is accepted but has no effect.
 
 ## Related
 

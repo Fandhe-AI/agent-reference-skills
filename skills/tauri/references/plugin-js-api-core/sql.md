@@ -77,7 +77,7 @@ interface LoadOptions {   // @since 2.6.0
 - The guest-js JSDoc says `BaseDirectory::App` (a Tauri v1 name); the plugin guide and README state `AppConfig`, which is the existing v2 variant.
 - Tauri plugin wrapping sqlx for SQLite / MySQL / PostgreSQL; not a database client library (see the drizzle / mssql skills for those).
 - Tauri plugin guest-js binding (Rust core + system WebView). Not Electron's API; see the electron skill for Electron.
-- Source: `plugins-workspace@sql-v2.6.0` `plugins/sql/guest-js/index.ts`
+- Source: `plugins-workspace@sql-v2.7.0` `plugins/sql/guest-js/index.ts`
 
 ## Related
 

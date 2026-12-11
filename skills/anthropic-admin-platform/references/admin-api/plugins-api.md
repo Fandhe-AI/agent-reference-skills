@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/manage-claude/plugins-api / last verified: 2026-10-17 -->
+<!-- source: https://platform.claude.com/docs/en/manage-claude/plugins-api / last verified: 2026-12-10 -->
 
 # Plugins API (Claude Enterprise plugin inventory, beta)
 
@@ -9,7 +9,7 @@ Inventory and manage the plugins in your Claude Enterprise organization: upload 
 ```bash
 curl "https://api.anthropic.com/v1/organizations/plugins?owner_type=organization&limit=20" \
   -H "x-api-key: $ANTHROPIC_API_KEY" \
-  -H "anthropic-version: 2023-06-01" \
+  -H "anthropic-version: 2026-10-21" \
   -H "anthropic-beta: ce-plugins-2026-09-01"
 ```
 
@@ -17,7 +17,7 @@ CLI equivalent: `ant beta:organization:plugins list --owner-type organization --
 
 ## Options / Props
 
-Endpoints (18, five resources). Every request needs `x-api-key`, `anthropic-version: 2023-06-01`, `anthropic-beta: ce-plugins-2026-09-01`.
+Endpoints (18, five resources). Every request needs `x-api-key`, `anthropic-version: 2026-10-21`, `anthropic-beta: ce-plugins-2026-09-01`.
 
 | Resource | Method / Path | Purpose |
 |----------|---------------|---------|
@@ -60,11 +60,11 @@ Installation setting values (`installation_preference`, `organization_installati
 
 Plugin object fields: `id` (`plugin_`), `name`, `display_name`, `description`, `served_version_id` / `latest_version_id` (`pluginver_`), `served_version_pinned`, `manifest_version`, `owner` (`{"type": "organization"}` or `{"type": "user", "user_id"}`), `marketplace_id` (`marketplace_`), `created_by`, `organization_installation_preference`, `organization_installation_preference_inherited`, `content_scan` (`status`: `processing` / `completed` / `errored`; `assessment`: `pass` / `warn` / `fail` / `unknown`; `reason`), `components` (`type`: `skill` / `mcp_server` / `command` / `agent` / `hook` / `cli`), `reach`, `created_at`, `updated_at`. `display_name`, `description`, `manifest_version`, `content_scan`, `components`, `reach` describe the served version.
 
-`reach` values: `remote` (declares an MCP server or CLI), `privileged` (no MCP server / CLI, but hook, monitor, LSP server, app settings, or `allowed-tools` frontmatter), `contained` (none of those). `null` means unclassified.
+`reach` values: `remote` (declares an MCP server or CLI), `privileged` (not `remote`, but declares a hook, monitor, LSP server, workflow (any file in a root `workflows/` folder), app settings, or `allowed-tools` frontmatter; `components` does not list monitors / LSP servers / workflows / settings, so an empty `components` can still be `privileged`), `contained` (none of those). `null` means unclassified.
 
 Marketplace object fields: `id`, `name`, `owner`, `source` (`manual` / `github` / `gitlab` / `public_git`), `sync_status` (`success` / `in_progress` / `failed_content` / `failed_transient` / `failed_auth` / `failed_limits`), `last_sync_ended_at`, `last_sync_read_sha`, `default_installation_preference`, `created_at`.
 
-Upload requirements (same as claude.ai): one `.zip` / `.plugin` archive or individual files; exactly one `.claude-plugin/plugin.json` declaring `name` (lowercase letters / digits / hyphens, up to 64 chars); `displayName` up to 64, `description` up to 500; request body and uncompressed archive each at most 200 MB; at most 5,000 files, path depth 12; no top-level `bin/`; no nested `.zip`; ZIP must be DEFLATE or STORE, not encrypted, no symlinks; marketplace holds at most 500 items.
+Upload requirements (same as claude.ai): one `.zip` / `.plugin` archive or individual files; exactly one `.claude-plugin/plugin.json` declaring `name` (lowercase letters / digits / hyphens, up to 64 chars); `displayName` up to 64, `description` up to 500; request body and uncompressed archive each at most 200 MB; at most 5,000 files, path depth 12; no top-level `bin/`; no nested `.zip`; ZIP must be DEFLATE or STORE, not encrypted, no symlinks; paths at most 472 characters and file / folder names 255; creating a plugin returns 400 once the marketplace holds 1,000 plugins (plugins this API does not list count too); a 413 `request_too_large` is returned for an over-size body; `description` taken from a top-level `SKILL.md` is cut to 500 characters.
 
 Limits: reads 300 req/min per organization; writes 60 req/min; marketplace validation counts as a read and is additionally limited to 10/min across both validate endpoints (may take up to 120 seconds). `limit` defaults to 20; maximum 100 for plugins / installation settings / shares, 1,000 for versions / marketplaces.
 
@@ -72,6 +72,7 @@ Limits: reads 300 req/min per organization; writes 60 req/min; marketplace valid
 
 - Beta, Claude Enterprise organizations only; not available to Claude Platform (Claude Console) organizations or organizations with HIPAA readiness enabled. Requests without `anthropic-beta: ce-plugins-2026-09-01` return `404`.
 - Requires a scoped Admin API key (see the admin-api-keys page); `read:plugins` / `write:plugins` keys act only on the organization they were created in. `read:org_audit` / `read:compliance_org_data` keys created for all linked organizations can pass `organization_id` on `GET` endpoints to read another organization under the same parent; writes do not accept it.
+- `reach` is normally worked out when a version is stored, under the rules of that time, so an older version can be `null` or `contained` where the same files stored today would be `privileged` or `remote`. A skill, command, or Markdown file whose frontmatter could not be read, or was past a size limit, makes the version `null` or `privileged` (or `remote`), not `contained`. `allowed-tools` counts for `privileged` unless it is empty or names only `AskUserQuestion`, `TodoWrite`, and `ToolSearch` (Source: https://platform.claude.com/docs/en/api/admin/plugins/create, retrieved 2026-12-10).
 - Standalone skills and Anthropic-published plugins are not inventoried. Marketplaces are created, connected, and deleted in claude.ai only. Plugin usage reporting belongs to the Analytics APIs, not this API.
 - This is the Claude Enterprise plugin inventory (Admin API). It is distinct from Claude Code plugins authored and installed on the Claude Code side (`anthropic-claude-code-extend`) and from Agent Skills via the Skills API (`anthropic-api-tools-mcp`).
 - Versions are immutable. By default the served version follows the newest one; `POST /v1/organizations/plugins/{plugin_id}` pins it (`served_version_pinned: true`), and a pinned plugin cannot currently be unpinned, here or in claude.ai. To roll back, set `served_version_id` to an earlier version.
@@ -83,6 +84,7 @@ Limits: reads 300 req/min per organization; writes 60 req/min; marketplace valid
 - With customer-managed encryption keys unavailable, reads succeed with `description` / `release_notes` / `components` as `null`; archive downloads, creates, version creates, and served-version changes return `400`.
 - Writes are recorded on the Compliance API Activity Feed as `api_actor` events (`claude_plugin_created`, `claude_plugin_version_created`, `claude_plugin_updated`, `claude_plugin_served_version_updated`, `claude_plugin_deleted`, `plugin_installation_preference_updated`, `marketplace_updated`, ...). Downloading a member-owned plugin's archive emits `claude_plugin_archive_accessed`; org-owned downloads are not recorded. Deletions emit no list-visible event, so re-list periodically.
 - All string enums (component types, `reach`, scan fields, marketplace `source`, error codes) may gain values; treat unknown values as unknown strings.
+- Source: https://platform.claude.com/docs/en/manage-claude/plugins-api (retrieved 2026-12-10)
 
 ## Related
 

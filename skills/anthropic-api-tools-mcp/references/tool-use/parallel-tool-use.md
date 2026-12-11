@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use / last verified: 2026-11-14 -->
+<!-- source: https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use / last verified: 2026-12-10 -->
 
 # Parallel tool use
 
@@ -28,7 +28,8 @@ By default, Claude may return several `tool_use` blocks in one assistant turn; t
 - Troubleshooting: the most common cause of Claude avoiding parallel calls is sending each `tool_result` in a separate user message instead of all together in one — this "teaches" Claude away from parallelism. Measure success via average tool_use blocks per tool-calling message (should be > 1.0).
 - To reduce accidental batching of dependent calls, add: `"Only batch tool calls that are independent of each other."`
 - Availability: on by default in the Messages API on all supported platforms (Claude API, Bedrock incl. bedrock-runtime, Claude Platform on AWS, Claude Models on Google Cloud (Google managed), Microsoft Foundry); in Managed Agents it is always on (beta).
-- Source: https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use (fetched 2026-11-14)
+- Async tools (optional, for slow custom tools): a call's `tool_result` block in the next user message can have `status: "running"`; send the tool's output in later messages. With async tools the rule that every `tool_result` follows its `tool_use` immediately applies to each call's first result only.
+- Source: https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use (fetched 2026-11-14; async-tools note added 2026-12-10)
 - The SDK Tool Runner handles multi-call responses and result formatting automatically — use the manual pattern on this page only when you need custom batching, ordering, or error handling.
 
 ## Related
@@ -36,3 +37,4 @@ By default, Claude may return several `tool_use` blocks in one assistant turn; t
 - [handle-tool-calls](./handle-tool-calls.md)
 - [tool-runner](./tool-runner.md)
 - [define-tools](./define-tools.md)
+- [async-tools](./async-tools.md)

@@ -8,6 +8,8 @@
 | Think overview | @cloudflare/think quick start, runTurn modes, addMessages, Think vs AIChatAgent | [think-overview.md](./think-overview.md) |
 | Think getting started | Step-by-step tutorial: React chat UI, persistent memory, custom tools, hooks | [think-getting-started.md](./think-getting-started.md) |
 | Think configuration | Overridable methods and properties, dynamic configuration, package exports and dependencies | [think-configuration.md](./think-configuration.md) |
+| Think context | configureContext() blocks, providers, memory, search, reminders, frozen system prompt | [think-context.md](./think-context.md) |
+| Think sessions | Compaction, message storage, media eviction, prompt caching, truncationStep | [think-sessions.md](./think-sessions.md) |
 | Think tools | Tool merge order, workspace tools, exec, approvals, MCP, code execution, browser tools, extensions | [think-tools.md](./think-tools.md) |
 | Think actions | action(): idempotency ledger, approvals, authorization, reply attachments (experimental) | [think-actions.md](./think-actions.md) |
 | Think channels and messengers | Per-channel policy, out-of-band notices, and Chat SDK messenger webhooks (Telegram) | [think-channels-messengers.md](./think-channels-messengers.md) |

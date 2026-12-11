@@ -8,6 +8,51 @@ Serve a static frontend with Workers Static Assets and route `/api` requests to 
 
 ## Signature / Usage
 
+`cloudflare.config.ts` (Cloudflare CLI):
+
+Adapted (not in the official docs): `worker.env` adds `bindings.durableObject(...)` for `env.BACKEND`, which the Worker handler reads; the official config declares only `worker.exports`. `entrypoint` imports `./src/index.js`, the file this page creates (the official config says `src/index.ts`).
+
+```ts
+import { bindings, defineConfig, defineContainer, exports } from "cf/config";
+import * as entrypoint from "./src/index.js" with { type: "cf-worker" };
+
+const backend = defineContainer({
+	name: "frontend-backend",
+	schedulingPolicy: "durable-object",
+	images: {
+		base: {
+			dockerfile: "./Dockerfile",
+		},
+	},
+});
+
+export default defineConfig({
+	worker: {
+		name: "static-frontend-container-backend",
+		entrypoint,
+		compatibilityDate: "$today",
+		observability: { enabled: true },
+		assets: {
+			runWorkerFirst: ["/api", "/api/*"],
+		},
+		env: {
+			ASSETS: bindings.assets(),
+			BACKEND: bindings.durableObject({
+				worker: "static-frontend-container-backend",
+				exportName: "Backend",
+			}),
+		},
+		exports: {
+			Backend: exports.durableObject({
+				storage: "sqlite",
+				container: backend,
+			}),
+		},
+	},
+	containers: [backend],
+});
+```
+
 `wrangler.jsonc` (assets are served first except for `/api` paths, which run the Worker):
 
 Adapted (not in the official docs): `main` points to `src/index.js`, the JavaScript file this page creates (the official config says `src/index.ts`). See Notes.
@@ -198,12 +243,14 @@ npx wrangler dev
 
 ## Notes
 
+- Adapted from the official docs: the page's `cloudflare.config.ts` declared the Durable Object classes only under `worker.exports`, but the Worker handler reads them from `env`; `worker.env` now carries matching `bindings.durableObject({ worker, exportName })` entries (same shape as `samples/bidirectional-grpc.md`).
 - Corrected from the official docs: the Wrangler config sets `"main": "src/index.ts"` while the Worker code is given as `src/index.js`; `main` is aligned to `src/index.js` so the entry point exists.
 - The official page also ships a small `index.html` (Alpine.js) in `./dist` that fetches `/api/widgets`; it is omitted here. Any static page that calls `/api/widgets` works.
 - The Worker picks one of `instance-0` to `instance-2` at random: a fixed pool, not autoscaling. Keep shared data outside the container filesystem.
 - The instance names come from the Worker, never from the request. Keep it that way if you adapt the routing.
 - The Go handler sends `Access-Control-Allow-Origin: *` as in the official example; the frontend here is same-origin, so you can drop the header.
 - `enableInternet: false` keeps the container from reaching the Internet; the container only answers requests forwarded by its Durable Object.
+- `cf` projects: in Vite-based `cf` projects, files in `public/` are served as static assets without setting an `assets.directory` field in `cloudflare.config.ts`. Local development: `cf dev`.
 
 ## Related
 

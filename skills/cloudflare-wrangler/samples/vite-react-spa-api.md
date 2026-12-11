@@ -14,11 +14,11 @@ npm create vite@latest -- cloudflare-vite-tutorial --template react-ts
 
 Install (from inside the new project directory):
 
-Adapted (not in the official docs): added `cd` so the install runs in the scaffolded project; see Notes.
+Adapted (not in the official docs): added `cd` so the install runs in the scaffolded project, and pinned the plugin to `@1` (this sample's Wrangler-config flow is v1 only); see Notes.
 
 ```sh
 cd cloudflare-vite-tutorial
-npm i -D @cloudflare/vite-plugin wrangler
+npm i -D @cloudflare/vite-plugin@1 wrangler
 ```
 
 `vite.config.ts`:
@@ -103,6 +103,7 @@ npx wrangler deploy
 
 ## Notes
 
+- v1 only: this sample uses `@cloudflare/vite-plugin@1` with a Wrangler configuration file and `wrangler deploy`; the unpinned install now resolves to v2 (`cloudflare.config.ts`, `cf deploy`). See `../references/vite-plugin/v2-migration.md`.
 - Place `cloudflare()` after the framework plugin. The plugin reads `wrangler.jsonc`, `wrangler.json`, or `wrangler.toml` from the project root; `assets.directory` is not used with Vite.
 - `vite build` writes an output `wrangler.json` into `dist`; `wrangler deploy` uses it automatically.
 - To control which routes invoke the Worker explicitly, add `"run_worker_first": ["/api/*"]` under `assets` (opts out of the `Sec-Fetch-Mode: navigate` implicit routing).

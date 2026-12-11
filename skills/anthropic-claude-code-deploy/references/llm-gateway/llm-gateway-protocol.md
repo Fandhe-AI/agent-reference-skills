@@ -1,4 +1,4 @@
-<!-- source: https://code.claude.com/docs/en/llm-gateway-protocol.md / last verified: 2026-11-14 -->
+<!-- source: https://code.claude.com/docs/en/llm-gateway-protocol.md / last verified: 2026-12-10 -->
 
 # Gateway protocol reference
 
@@ -31,7 +31,10 @@ A running Claude apps gateway serves a machine-readable version of this contract
 - `CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS=1` stops Claude Code sending pre-release capabilities on every provider; doesn't affect adaptive reasoning or the OAuth capability.
 - Model discovery: `GET /v1/models?limit=1000` with a 3-second timeout; any redirect is treated as failure. Enabled via `CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY=1` (v2.1.129+). Entries are kept when `id` contains `claude` or `anthropic` (case-insensitive); results cached to `~/.claude/cache/gateway-models.json`.
 
-- Source: https://code.claude.com/docs/en/llm-gateway-protocol.md, fetched 2026-11-14
+- Replayed-thinking retries: when the error body of a `400` / `422` isn't recognized and the request carried earlier `thinking` / `redacted_thinking` blocks, Claude Code retries the same body once, then (only if that is also refused with an unrecognized `400` / `422`) once more without those blocks; a gateway that rewrites a rejected thinking signature should put `capability_rejected: thinking_signature` in the rewritten message. `CLAUDE_CODE_DISABLE_REPLAYED_THINKING_PROBE=1` (v2.1.334+) disables both retries; a conversation the second retry would have recovered then keeps failing until a new session.
+- Auto mode server-side classifier review: the `anthropic-beta` value asking for the review (currently `dangerous-tool-use-2026-09-03`) pairs with the `safeguards` body field, and the verdict returns in `safeguard_results`; forward the header, the field, responses and streaming events unchanged. If dropped, Claude Code can fall back to its own classifier requests, which carry `"fallback_check":1` in `metadata.user_id` (don't reject it). A `400` with `error.details.error_code` `auto_mode_gateway_check_retired` means the API stopped accepting those requests for the organization (keep the status and code when rewriting errors). With `CLAUDE_CODE_PROVIDER_MANAGED_BY_HOST` set, `CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS` doesn't stop that review on Bedrock, Agent Platform, Foundry or a Claude apps gateway.
+- Effort per turn (Opus 5.5, Sonnet 5.5, Haiku 5.5, Fable 5.2, Fable 5.1): a beta header pairs with `output_config.effort` on `role: "system"` entries; stripping the field from an empty entry gives `400 messages.N: system content must contain at least one block`.
+- Source: https://code.claude.com/docs/en/llm-gateway-protocol.md, fetched 2026-12-10
 
 ### Additions (2026-11-14)
 

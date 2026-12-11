@@ -42,6 +42,20 @@ async function getComments(slug: string, sort: string) {
 function navigation(): Promise<void>
 ```
 
+To load deferred content before the click for a link the user is likely to follow, set `prefetch="navigation"` on the `<Link>`:
+
+```tsx
+import Link from 'next/link'
+
+export function NextPost({ slug }: { slug: string }) {
+  return (
+    <Link href={`/post/${slug}`} prefetch="navigation">
+      Next post
+    </Link>
+  )
+}
+```
+
 Required configuration (Cache Components plus Partial Prefetching):
 
 ```ts
@@ -57,7 +71,7 @@ export default nextConfig
 
 ## Notes
 
-- Source: https://nextjs.org/docs/app/api-reference/functions/navigation (v16.4.6)
+- Source: https://nextjs.org/docs/app/api-reference/functions/navigation (v16.5.1)
 
 - Parameters: none. Returns a `Promise<void>` that is not meant to be consumed.
 - Requires Cache Components (`cacheComponents: true`); throws without it. Meant for routes using Partial Prefetching (`partialPrefetching`), enabled globally or per route.
@@ -66,11 +80,13 @@ export default nextConfig
 - To keep content out of the App Shell while still including it in a per-link prefetch, use `prefetch()`.
 - Deferral is scoped to the component that awaits it and the tree below; sibling branches keep their existing behavior. Place it above the code to defer and wrap the component in `<Suspense>`.
 - Put the `"use cache"` directive on a function called below `navigation()`. Awaiting `navigation()` inside a cached scope (`use cache`, `use cache: private`) is not allowed.
-- Differs from `connection()`: `connection()` waits for a real request and makes the following work request-dependent; `navigation()` excludes the following code from route prefetches and resolves when the user navigates, without making the work request-dependent. Code after `await navigation()` can use `"use cache"` and keep its cache lifetime.
+- Differs from `connection()`: `connection()` waits for a real request, and the code that follows is excluded from prerendering and from every prefetch, so it never appears in static output. `navigation()` changes only when the code that follows loads: static prerenders still include it, and a `prefetch="navigation"` link can load it before the click.
 - Give cached deferred content a `stale` time of five minutes or more and the client-side router reuses it after the first navigation into the route; below that, a short lifetime keeps it out of the App Shell, so each navigation fetches it again.
 - When every read of `cookies()`, `headers()`, `params`, and `searchParams` sits below `navigation()`, a prefetch can be served from the static output the build already generated (optional optimization; CDN-cacheable). To require a static App Shell and static per-link prefetches across the route, use `ensureStatic = 'prefetch'`.
+- Prefetching deferred content for a likely navigation: `<Link prefetch="navigation">` (or `router.prefetch(href, { kind: 'navigation' })`) loads content deferred with `navigation()` before the click. It reaches past `navigation()` but not past uncached data (an uncached read still renders on navigation). When the deferred content reads request data (cookies, or a param that was not prerendered), each such prefetch is a server render for one user and one link, so weigh it against how often users follow the link. Deferred content that reads no request data is already in the build's static output, so any link loads it without the opt-in; to require that for the whole route use `ensureStatic = 'navigation'`. Without Partial Prefetching, `prefetch="navigation"` behaves like `prefetch={true}`.
+- Use `navigation()` when the content below it is expensive to produce and neither the App Shell nor per-link prefetches should generate it.
 - No effect on the initial load of a page.
-- Reading `cookies()` or `headers()` below `navigation()` does not make the route's prefetches render per request.
+- Reading `cookies()` or `headers()` below `navigation()` does not make the App Shell or per-link prefetches render per request.
 - A call outside a `<Suspense>` boundary surfaces an Instant Insight in development.
 - Calling it inside `use cache`, `use cache: private`, `unstable_cache()`, `after()`, `generateStaticParams`, or a Client Component throws.
 - Version history: `v16.4.0` introduced `navigation`, replacing the `unstable_navigation` name used in earlier canary releases.

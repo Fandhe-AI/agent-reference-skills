@@ -42,7 +42,8 @@ Snippet taken from https://developers.cloudflare.com/workflows/build/workers-api
 - Storage is billed like Durable Objects SQL storage, calculated across all instances (running, errored, sleeping, completed). Default retention is 3 days on Free and 7 days on Paid (Paid Workflows created before the default changed keep 30 days; Paid retention is configurable up to 30 days); change it with `default_retention` or per-instance `retention`. Deleting instances (Workers API, Wrangler, REST API, dashboard) frees storage, which may take a few minutes to update.
 - On Workers Free, an instance that tries to store state after reaching the storage limit throws an error.
 - See [limits.md](./limits.md) for non-billing limits.
-- Source: https://developers.cloudflare.com/workflows/reference/pricing/index.md (cloudflare-docs production 34d908a, fetched 2026-11-14)
+- With the Cloudflare CLI (`cf`), the equivalents of `limits.cpu_ms` and `default_retention` are `worker.limits.cpuMs` and `defaultRetention` in `cloudflare.config.ts`. Deleting instances through the Workers API, Wrangler or `cf`, the REST API or the dashboard frees storage (it may take a few minutes for storage limits to update). A Workflow invocation is a new instance triggered via the Workers API, Wrangler, `cf` or the REST API; steps are not invocations.
+- Source: https://developers.cloudflare.com/workflows/reference/pricing/index.md (cloudflare-docs production 9849621, fetched 2026-12-10)
 
 ## Related
 

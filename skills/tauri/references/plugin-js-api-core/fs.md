@@ -153,7 +153,7 @@ type WatchEventKind =
 - `size` on a directory iterates recursively over every file and directory and can be very time consuming on large directories.
 - `watch` and `watchImmediate` require the `watch` Cargo feature of the Rust plugin; both are marked `TODO: Return Watcher instead in v3` in the source.
 - Tauri plugin guest-js binding (Rust core + system WebView). Not Electron's API; see the electron skill for Electron.
-- Source: `plugins-workspace@fs-v2.7.1` `plugins/fs/guest-js/index.ts`
+- Source: `plugins-workspace@fs-v2.8.0` `plugins/fs/guest-js/index.ts`
 
 ## Related
 

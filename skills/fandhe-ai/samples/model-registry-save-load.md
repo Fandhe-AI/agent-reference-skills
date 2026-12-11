@@ -1,5 +1,5 @@
 ---
-source: https://docs.rs/crate/fandhe-ai/0.14.0/source/src/model.rs
+source: https://docs.rs/crate/fandhe-ai/0.17.2/source/src/model.rs
 ---
 
 # ModelRegistry save / load / download

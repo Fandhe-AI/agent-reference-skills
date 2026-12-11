@@ -52,6 +52,8 @@ Key options for `pvesr delete`:
 - The default schedule (`*/15`) replicates every 15 minutes; use standard systemd `OnCalendar` syntax for custom schedules.
 - Replicated data can serve as a warm standby for HA failover, but `pvesr` itself is not an HA mechanism.
 - Job IDs are in the format `<vmid>-<jobnum>`; multiple jobs per VM are allowed with different targets.
+- `--skip-freeze-fs <boolean>` (default 0): skip freezing and thawing the guest filesystems for consistency during replication (available on `pvesr create-local-job`, `update` and the replication job options).
+- Source: https://pve.proxmox.com/pve-docs/pvesr.1.html (pve-docs 9.3.1, git.proxmox.com pve-docs commit fd588bc, retrieved 2026-12-10)
 
 ## Related
 

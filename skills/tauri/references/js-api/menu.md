@@ -104,7 +104,8 @@ await previous?.close();
 - `popup` resolves as soon as the menu is shown, not when an item is picked; use each item's `action` handler.
 - `Submenu.setAsWindowsMenuForNSApp` / `setAsHelpMenuForNSApp`: Windows / Linux unsupported. If no menu is the Help menu, macOS uses any menu titled with the localized word "Help".
 - Tauri (Rust core + system WebView). Not Electron's API (`Menu` / `MenuItem` of Electron); see the electron skill for Electron.
-- Source: `tauri-apps/tauri@tauri-v2.12.4` `packages/api/src/menu.ts`, `menu/menu.ts`, `menu/submenu.ts`, `menu/base.ts`.
+- 2.13.0: `NativeIcon` and the `PredefinedMenuItemOptions.item` values changed; see the menu items page.
+- Source: `tauri-apps/tauri@tauri-v2.13.0` `packages/api/src/menu.ts`, `menu/menu.ts`, `menu/submenu.ts`, `menu/base.ts`.
 
 ## Related
 

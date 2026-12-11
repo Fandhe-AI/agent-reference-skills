@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud privateca pools add-iam-policy-binding
 
-Adapted (not in the official docs): in this help text, the IAM policy examples use placeholders for principals on real email domains; the other email addresses and domains on real email domains use the reserved `example.com` domain; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the IAM policy examples name the target project (`--project=PROJECT_ID`), use placeholders for principals on real email domains and name the existing resources with placeholders (`POOL_ID`), also in their descriptions; the other email addresses and domains on real email domains use the reserved `example.com` domain; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -33,11 +33,12 @@ DESCRIPTION
 EXAMPLES
     To add an IAM policy binding for the role of
     'roles/privateca.certificateManager' for the user 'PRINCIPAL_EMAIL' on
-    the CA pool 'my-pool' with the location 'us-west1', run:
+    the CA pool 'POOL_ID' with the location 'us-west1', run:
 
-        $ gcloud privateca pools add-iam-policy-binding my-pool \
+        $ gcloud privateca pools add-iam-policy-binding POOL_ID \
             --location='us-west1' --member='user:PRINCIPAL_EMAIL' \
-            --role='roles/privateca.certificateManager'
+            --role='roles/privateca.certificateManager' \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      CA Pool resource - The CA pool for which to add the IAM policy binding.
@@ -146,6 +147,8 @@ API REFERENCE
 
 ### gcloud privateca pools create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CA_POOL_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud privateca pools create - create a new CA Pool
@@ -161,19 +164,22 @@ SYNOPSIS
 EXAMPLES
     To create a CA pool in the dev ops tier:
 
-        $ gcloud privateca pools create my-pool --location=us-west1 \
-          --tier=devops
+        $ gcloud privateca pools create CA_POOL_ID --location=us-west1 \
+          --tier=devops \
+          --project=PROJECT_ID
 
     To create a CA pool and restrict what it can issue:
 
-        $ gcloud privateca pools create my-pool --location=us-west1 \
-          --issuance-policy=policy.yaml
+        $ gcloud privateca pools create CA_POOL_ID --location=us-west1 \
+          --issuance-policy=policy.yaml \
+          --project=PROJECT_ID
 
     To create a CA pool that doesn't publicly publish CA certificates and CRLs:
 
-        $ gcloud privateca pools create my-pool --location=us-west1 \
+        $ gcloud privateca pools create CA_POOL_ID --location=us-west1 \
           --issuance-policy=policy.yaml --no-publish-ca-cert \
-          --no-publish-crl
+          --no-publish-crl \
+          --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      CA POOL resource - The ca pool to create. The arguments in this group can
@@ -266,6 +272,8 @@ GCLOUD WIDE FLAGS
 
 ### gcloud privateca pools delete
 
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CA_POOL_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud privateca pools delete - delete a CA pool
@@ -281,11 +289,13 @@ DESCRIPTION
 EXAMPLES
     To delete a CA pool:
 
-        $ gcloud privateca pools delete my-pool --location=us-west1
+        $ gcloud privateca pools delete CA_POOL_ID --location=us-west1 \
+            --project=PROJECT_ID
 
     To delete a CA pool while skipping the confirmation input:
 
-        $ gcloud privateca pools delete my-pool --location=us-west1 --quiet
+        $ gcloud privateca pools delete CA_POOL_ID --location=us-west1 --quiet \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      CA POOL resource - The ca pool to delete. The arguments in this group can
@@ -338,6 +348,8 @@ GCLOUD WIDE FLAGS
 
 ### gcloud privateca pools describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`POOL_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud privateca pools describe - get metadata for a CA pool
@@ -350,9 +362,10 @@ DESCRIPTION
     Returns metadata for the given CA pool.
 
 EXAMPLES
-    To get metadata for the CA pool 'my-pool' in location 'us-west1':
+    To get metadata for the CA pool 'POOL_ID' in location 'us-west1':
 
-        $ gcloud privateca pools describe my-pool --location=us-west1
+        $ gcloud privateca pools describe POOL_ID --location=us-west1 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      CA Pool resource - The CA pool for which to obtain metadata. The arguments
@@ -464,6 +477,8 @@ GCLOUD WIDE FLAGS
 
 ### gcloud privateca pools get-iam-policy
 
+Adapted (not in the official docs): in this help text, the IAM policy examples name the target project (`--project=PROJECT_ID`); the `get-iam-policy` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`POOL_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud privateca pools get-iam-policy - get the IAM policy for a CA pool
@@ -480,10 +495,11 @@ DESCRIPTION
         set.
 
 EXAMPLES
-    To get the IAM policy for the CA pool 'my-pool' with the location
+    To get the IAM policy for the CA pool 'POOL_ID' with the location
     'us-west1', run:
 
-        $ gcloud privateca pools get-iam-policy my-pool --location=us-west1
+        $ gcloud privateca pools get-iam-policy POOL_ID --location=us-west1 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      CA Pool resource - The CA pool for which to display the IAM policy. The
@@ -623,7 +639,7 @@ GCLOUD WIDE FLAGS
 
 ### gcloud privateca pools remove-iam-policy-binding
 
-Adapted (not in the official docs): in this help text, the IAM policy examples use placeholders for principals on real email domains; the other email addresses and domains on real email domains use the reserved `example.com` domain; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the IAM policy examples name the target project (`--project=PROJECT_ID`), use placeholders for principals on real email domains and name the existing resources with placeholders (`POOL_ID`), also in their descriptions; the other email addresses and domains on real email domains use the reserved `example.com` domain; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -646,11 +662,12 @@ DESCRIPTION
 EXAMPLES
     To remove an IAM policy binding for the role of
     'roles/privateca.certificateManager' for the user 'PRINCIPAL_EMAIL' on
-    the CA pool 'my-pool' with the location 'us-west1', run:
+    the CA pool 'POOL_ID' with the location 'us-west1', run:
 
-        $ gcloud privateca pools remove-iam-policy-binding my-pool \
+        $ gcloud privateca pools remove-iam-policy-binding POOL_ID \
             --location=us-west1 --member='user:PRINCIPAL_EMAIL' \
-            --role='roles/privateca.certificateManager'
+            --role='roles/privateca.certificateManager' \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      CA Pool resource - The CA pool for which to remove the IAM policy binding.
@@ -833,9 +850,17 @@ API REFERENCE
     can be found at: https://cloud.google.com/
 ```
 
+Adapted (not in the official docs): read-only example in place of the removed `set-iam-policy` example; it shows the current IAM policy of the same resource and changes nothing (see Notes).
+
+```bash
+gcloud privateca pools get-iam-policy POOL_ID \
+    --location=us-west1 \
+    --project=PROJECT_ID
+```
+
 ### gcloud privateca pools update
 
-Adapted (not in the official docs): in this help text, the `--clear-labels` examples in the flag descriptions add the arguments that the SYNOPSIS requires (`CA_POOL --location=LOCATION`); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `--clear-labels` examples in the flag descriptions add the arguments that the SYNOPSIS requires and the target project (`CA_POOL_ID --location=LOCATION --project=PROJECT_ID`); the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CA_POOL_ID`); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -852,13 +877,15 @@ SYNOPSIS
 EXAMPLES
     To update labels on a CA pool:
 
-        $ gcloud privateca pools update my-pool --location=us-west1 \
-            --update-labels=foo=bar
+        $ gcloud privateca pools update CA_POOL_ID --location=us-west1 \
+            --update-labels=foo=bar \
+            --project=PROJECT_ID
 
     To disable publishing CRLs on a CA pool:
 
-        $ gcloud privateca pools update my-pool --location=us-west1 \
-            --no-publish-crl
+        $ gcloud privateca pools update CA_POOL_ID --location=us-west1 \
+            --no-publish-crl \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      CA POOL resource - The ca pool to update. The arguments in this group can
@@ -956,11 +983,11 @@ FLAGS
 
           For example, to remove all labels:
 
-              $ gcloud privateca pools update CA_POOL --location=LOCATION --clear-labels
+              $ gcloud privateca pools update CA_POOL_ID --location=LOCATION --project=PROJECT_ID --clear-labels
 
           To remove all existing labels and create two new labels, foo and baz:
 
-              $ gcloud privateca pools update CA_POOL --location=LOCATION --clear-labels \
+              $ gcloud privateca pools update CA_POOL_ID --location=LOCATION --project=PROJECT_ID --clear-labels \
                 --update-labels foo=bar,baz=qux
 
        --remove-labels=[KEY,...]
@@ -977,13 +1004,78 @@ GCLOUD WIDE FLAGS
     Run $ gcloud help for details.
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud privateca pools add-iam-policy-binding` | `POOL` | POSITIONAL ARGUMENTS | ID of the CA Pool or fully qualified identifier for the CA Pool. |
+| `gcloud privateca pools add-iam-policy-binding` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location of the CA Pool. |
+| `gcloud privateca pools add-iam-policy-binding` | `--member=PRINCIPAL` | REQUIRED FLAGS | The principal to add the binding for. |
+| `gcloud privateca pools add-iam-policy-binding` | `--role=ROLE` | REQUIRED FLAGS | Role name to assign to the principal. |
+| `gcloud privateca pools add-iam-policy-binding` | `--condition=[KEY=VALUE,...]` | OPTIONAL FLAGS | A condition to include in the binding. |
+| `gcloud privateca pools add-iam-policy-binding` | `--condition-from-file=PATH_TO_FILE` | OPTIONAL FLAGS | Path to a local JSON or YAML file that defines the condition. |
+| `gcloud privateca pools create` | `CA_POOL` | POSITIONAL ARGUMENTS | ID of the CA\_POOL or fully qualified identifier for the CA\_POOL. |
+| `gcloud privateca pools create` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location of the CA\_POOL. |
+| `gcloud privateca pools create` | `--encryption-key=ENCRYPTION_KEY` | FLAGS | The full resource name of the Cloud KMS key to use for encrypting certificate data at rest. |
+| `gcloud privateca pools create` | `--issuance-policy=ISSUANCE_POLICY` | FLAGS | A YAML file describing this CA Pool's issuance policy. |
+| `gcloud privateca pools create` | `--labels=[KEY=VALUE,...]` | FLAGS | List of label KEY=VALUE pairs to add. |
+| `gcloud privateca pools create` | `--publish-ca-cert` | FLAGS | If this is enabled, the following will happen: 1) The CA certificates will be written to a known location within the CA distribution point. 2) The AIA extension in all issued certificates will point to the CA cert URL in that distribition point. |
+| `gcloud privateca pools create` | `--publish-crl` | FLAGS | If this gets enabled, the following will happen: 1) CRLs will be written to a known location within the CA distribution point. 2) The CDP extension in all future issued certificates will point to the CRL URL in that distribution point. |
+| `gcloud privateca pools create` | `--publishing-encoding-format=PUBLISHING_ENCODING_FORMAT` | FLAGS | The encoding format of the content published to storage buckets. Default: "pem". |
+| `gcloud privateca pools create` | `--tier=TIER` | FLAGS | The tier for the Certificate Authority. Default: "enterprise". |
+| `gcloud privateca pools delete` | `CA_POOL` | POSITIONAL ARGUMENTS | ID of the CA\_POOL or fully qualified identifier for the CA\_POOL. |
+| `gcloud privateca pools delete` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location of the CA\_POOL. |
+| `gcloud privateca pools delete` | `--ignore-dependent-resources` | FLAGS | This field skips the integrity check that would normally prevent breaking a CA Pool if it is used by another cloud resource and allows the CA Pool to be in a state where it is not able to issue certificates. |
+| `gcloud privateca pools describe` | `POOL` | POSITIONAL ARGUMENTS | ID of the CA Pool or fully qualified identifier for the CA Pool. |
+| `gcloud privateca pools describe` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location of the CA Pool. |
+| `gcloud privateca pools get-ca-certs` | `CA_POOL` | POSITIONAL ARGUMENTS | ID of the CA\_POOL or fully qualified identifier for the CA\_POOL. |
+| `gcloud privateca pools get-ca-certs` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location of the CA\_POOL. |
+| `gcloud privateca pools get-ca-certs` | `--output-file=OUTPUT_FILE` | REQUIRED FLAGS | The path where the concatenated PEM certificates will be written. |
+| `gcloud privateca pools get-iam-policy` | `POOL` | POSITIONAL ARGUMENTS | ID of the CA Pool or fully qualified identifier for the CA Pool. |
+| `gcloud privateca pools get-iam-policy` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location of the CA Pool. |
+| `gcloud privateca pools get-iam-policy` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud privateca pools get-iam-policy` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud privateca pools get-iam-policy` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud privateca pools get-iam-policy` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud privateca pools list` | `--location=LOCATION` | FLAGS | Location of the CA pools. |
+| `gcloud privateca pools list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud privateca pools list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud privateca pools list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. Default: 100. |
+| `gcloud privateca pools list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud privateca pools list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud privateca pools remove-iam-policy-binding` | `POOL` | POSITIONAL ARGUMENTS | ID of the CA Pool or fully qualified identifier for the CA Pool. |
+| `gcloud privateca pools remove-iam-policy-binding` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location of the CA Pool. |
+| `gcloud privateca pools remove-iam-policy-binding` | `--member=PRINCIPAL` | REQUIRED FLAGS | The principal to remove the binding for. |
+| `gcloud privateca pools remove-iam-policy-binding` | `--role=ROLE` | REQUIRED FLAGS | The role to remove the principal from. |
+| `gcloud privateca pools remove-iam-policy-binding` | `--all` | OPTIONAL FLAGS | Remove all bindings with this role and principal, irrespective of any conditions. |
+| `gcloud privateca pools remove-iam-policy-binding` | `--condition=[KEY=VALUE,...]` | OPTIONAL FLAGS | The condition of the binding that you want to remove. |
+| `gcloud privateca pools remove-iam-policy-binding` | `--condition-from-file=PATH_TO_FILE` | OPTIONAL FLAGS | Path to a local JSON or YAML file that defines the condition. |
+| `gcloud privateca pools set-iam-policy` | `POOL` | POSITIONAL ARGUMENTS | ID of the CA Pool or fully qualified identifier for the CA Pool. |
+| `gcloud privateca pools set-iam-policy` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location of the CA Pool. |
+| `gcloud privateca pools set-iam-policy` | `POLICY_FILE` | POSITIONAL ARGUMENTS | Path to a local JSON or YAML formatted file containing a valid policy. |
+| `gcloud privateca pools update` | `CA_POOL` | POSITIONAL ARGUMENTS | ID of the CA\_POOL or fully qualified identifier for the CA\_POOL. |
+| `gcloud privateca pools update` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location of the CA\_POOL. |
+| `gcloud privateca pools update` | `--encryption-key=ENCRYPTION_KEY` | FLAGS | The full resource name of the Cloud KMS key to use for encrypting certificate data at rest. |
+| `gcloud privateca pools update` | `--issuance-policy=ISSUANCE_POLICY` | FLAGS | A YAML file describing this CA Pool's issuance policy. |
+| `gcloud privateca pools update` | `--publish-ca-cert` | FLAGS | If this is enabled, the following will happen: 1) The CA certificates will be written to a known location within the CA distribution point. 2) The AIA extension in all issued certificates will point to the CA cert URL in that distribution point. |
+| `gcloud privateca pools update` | `--publish-crl` | FLAGS | If this gets enabled, the following will happen: 1) CRLs will be written to a known location within the CA distribution point. 2) The CDP extension in all future issued certificates will point to the CRL URL in that distribution point. |
+| `gcloud privateca pools update` | `--publishing-encoding-format=PUBLISHING_ENCODING_FORMAT` | FLAGS | The encoding format of the content published to storage buckets. Default: "pem". |
+| `gcloud privateca pools update` | `--update-labels=[KEY=VALUE,...]` | FLAGS | List of label KEY=VALUE pairs to update. |
+| `gcloud privateca pools update` | `--clear-labels` | FLAGS | Remove all labels. |
+| `gcloud privateca pools update` | `--remove-labels=[KEY,...]` | FLAGS | List of label keys to remove. |
+
 ## Notes
 
-- Removed from the official examples: the `set-iam-policy` example in `gcloud help` replaces the whole IAM policy of the resource with a local file, so running it with a file that lacks the existing bindings revokes them. To see the current policy, use the `get-iam-policy` command of the same group where it exists. To grant or revoke one role, use the `add-iam-policy-binding` / `remove-iam-policy-binding` commands of the same group where they exist; to replace a whole policy, follow the official IAM guide (https://cloud.google.com/iam/docs/managing-policies), which covers policy versions, conditions and the `etag`.
-- Corrected from the official docs (labels examples in flag descriptions): the `--clear-labels` examples in the flag descriptions of `gcloud privateca pools update` (added: `CA_POOL --location=LOCATION`) give only the command and the labels flags, without the resource and the arguments that the SYNOPSIS requires (they are the common labels help of gcloud); the examples here add them as the SYNOPSIS placeholders. Replace them with your values.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (IAM policy examples): the `add-iam-policy-binding` / `remove-iam-policy-binding` examples in `gcloud help` pass a short resource ID without `--project`, so gcloud takes the project from the `core/project` property and a same-named resource in another project could get the binding changed; the examples here add `--project=PROJECT_ID` (replace it with the target project, or use the fully qualified resource name). Existing resources that these examples name with fixed names (such as `my-auth-provider`) are written as placeholders (`POOL_ID`), also in their descriptions.
+- Removed from the official examples: the `set-iam-policy` example in `gcloud help` replaces the whole IAM policy of the resource with a local file, so running it with a file that lacks the existing bindings revokes them. To grant or revoke one role, use the `add-iam-policy-binding` / `remove-iam-policy-binding` commands of the same group where they exist; to replace a whole policy, follow the official IAM guide (https://cloud.google.com/iam/docs/managing-policies), which covers policy versions, conditions and the `etag`. The read-only `get-iam-policy` example after the help text shows the current policy of the same resource.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`CA_POOL_ID`), also in their descriptions.
+- Corrected from the official docs (IAM policy examples): the `get-iam-policy` examples in `gcloud help` pass a short resource ID without `--project`, so gcloud takes the project from the `core/project` property and could show the policy or permissions of a same-named resource in another project; the examples here add `--project=PROJECT_ID` (replace it with the target project, or use the fully qualified resource name).
+- Corrected from the official docs (labels examples in flag descriptions): the `--clear-labels` examples in the flag descriptions of `gcloud privateca pools update` (added: `CA_POOL_ID --location=LOCATION --project=PROJECT_ID`) give only the command and the labels flags, without the resource and the arguments that the SYNOPSIS requires (they are the common labels help of gcloud); the examples here add them as the SYNOPSIS placeholders, plus `--project=PROJECT_ID` so that the command does not act on the `core/project` property. Replace them with your values.
 - Corrected from the official docs (email addresses in examples and flag descriptions): the help text uses `test-user@gmail.com`, `test123@example.domain.com`, `domain:example.domain.com` (in flag descriptions or examples), on real email domains rather than a reserved example domain; copying one into a command could change access for, or send mail to, a real account, so this page writes `test-user@example.com` for `test-user@gmail.com`, `SERVICE_ACCOUNT_NAME@PROJECT_ID.iam.gserviceaccount.com` for `test123@example.domain.com`, `domain:example.com` for `domain:example.domain.com`.
 - Corrected from the official docs (IAM policy examples): the IAM examples in `gcloud help` use `test-user@gmail.com`, an address on a real email domain rather than a reserved example domain, so running them unchanged `add-iam-policy-binding` would grant the role to the account if it exists and `remove-iam-policy-binding` would remove a matching existing binding, revoking the account's access; the examples here use `PRINCIPAL_EMAIL` for `test-user@gmail.com` (replace it with the principal you have approval to change).
-- Text taken verbatim (except the examples marked Adapted (see the Corrected and Removed lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: ga.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` / `get-iam-policy` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
+- Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected and Removed lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected and Removed lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/privateca/pools (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)

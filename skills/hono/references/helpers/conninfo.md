@@ -43,7 +43,7 @@ Returns: `ConnInfo`
 ## Notes
 
 - The import path is platform-specific; the adapter for each runtime is a separate package, so install the one for your runtime
-- `hono/<adapter>` import paths are deprecated since v4.13.10 and will be removed in v5
+- `hono/<adapter>` import paths were deprecated in v4.13.10 and are removed in v5
 - Node.js requires `@hono/node-server/conninfo` (separate package)
 
 ## Related

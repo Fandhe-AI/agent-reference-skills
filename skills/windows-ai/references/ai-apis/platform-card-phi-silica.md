@@ -19,7 +19,7 @@ No API surface — this is a Responsible AI transparency document; see `Language
 
 - This is a **Platform Card** (an AI platform service), distinct from **Application Cards** for features that consume Phi Silica (e.g. Click to Do, Paint).
 - Context window is small (~3.5K tokens) — long documents, multi-turn chat, or large RAG context can be truncated.
-- Requires the Limited Access Feature (LAF) unlock token; runs only on Windows Copilot+ PCs with an NPU (GPU fallback also available per `LanguageModel` device requirements).
+- Requires the Limited Access Feature (LAF) unlock token on Windows App SDK versions before 2.6.4 (no token from 2.6.4; see `language-model.md`); runs only on Windows Copilot+ PCs with an NPU (GPU fallback also available per `LanguageModel` device requirements).
 - Content moderation severity is configurable via `ContentFilterOptions`; both input and output are evaluated.
 - Not available in China.
 

@@ -16,15 +16,12 @@ Schedule of retired/retiring OpenAI API models, endpoints, and products, with re
 
 | Shutdown date | Item | Recommended replacement |
 |----------------|------|---------------------------|
-| Dec 1, 2026 | `gpt-image-1-mini` | `gpt-image-2.6-sunburst` or `gpt-image-2.6-flare` |
-| Dec 1, 2026 | `gpt-image-1.5`, `gpt-image-1.5-2025-12-16` | `gpt-image-2.6-sunburst` or `gpt-image-2.6-flare` |
-| Dec 1, 2026 | `chatgpt-image-latest` | `gpt-image-2.6-sunburst` or `gpt-image-2.6-flare` |
-| Dec 11, 2026 | `gpt-5`, `gpt-5-2025-08-07` | `gpt-6.1-sol` |
+| Dec 11, 2026 | `gpt-5`, `gpt-5-2025-08-07` | `gpt-6.2-sol` |
 | Dec 11, 2026 | `gpt-5-mini`, `gpt-5-mini-2025-08-07` | `gpt-6.1-terra` |
 | Dec 11, 2026 | `gpt-5-nano`, `gpt-5-nano-2025-08-07` | `gpt-6-luna` |
-| Dec 11, 2026 | `gpt-5-pro`, `gpt-5-pro-2025-10-06` | `gpt-6.1-sol` (`reasoning.mode: pro`) in the Responses API |
-| Dec 11, 2026 | `o3`, `o3-2025-04-16` | `gpt-6.1-sol` |
-| Dec 11, 2026 | `o3-pro`, `o3-pro-2025-06-10` | `gpt-6.1-sol` (`reasoning.mode: pro`) in the Responses API |
+| Dec 11, 2026 | `gpt-5-pro`, `gpt-5-pro-2025-10-06` | `gpt-6.2-sol` (`reasoning.mode: pro`) in the Responses API |
+| Dec 11, 2026 | `o3`, `o3-2025-04-16` | `gpt-6.2-sol` |
+| Dec 11, 2026 | `o3-pro`, `o3-pro-2025-06-10` | `gpt-6.2-sol` (`reasoning.mode: pro`) in the Responses API |
 | Jan 6, 2027 | `tts-1` | `gpt-realtime-2.1-mini` |
 | Jan 6, 2027 | `tts-1-hd` | `gpt-realtime-2.1-mini` |
 | Jan 6, 2027 | `gpt-4o-mini-tts`, `gpt-4o-mini-tts-2025-03-20`, `gpt-4o-mini-tts-2025-12-15` | `gpt-realtime-2.1-mini` |
@@ -47,26 +44,30 @@ Schedule of retired/retiring OpenAI API models, endpoints, and products, with re
 | Feb 26, 2027 | `gpt-4o-transcribe` | `gpt-live-transcribe` or `gpt-transcribe` |
 | Feb 26, 2027 | `gpt-4o-mini-transcribe`, `gpt-4o-mini-transcribe-2025-12-15` | `gpt-live-transcribe` or `gpt-transcribe` |
 | Feb 26, 2027 | `gpt-4o-transcribe-diarize` | `gpt-live-transcribe` or `gpt-transcribe` |
-| Apr 1, 2027 | `gpt-5.3-codex` | `gpt-6-sol` |
+| Apr 1, 2027 | `gpt-5.3-codex` | `gpt-6.2-sol` |
 | Apr 1, 2027 | `gpt-5.4-nano`, `gpt-5.4-nano-2026-03-17` | `gpt-6-luna` |
-| Apr 1, 2027 | `gpt-5.1`, `gpt-5.1-2025-11-13` | `gpt-6-sol` |
+| Apr 1, 2027 | `gpt-5.1`, `gpt-5.1-2025-11-13` | `gpt-6.2-sol` |
+| Jun 1, 2027 | `gpt-realtime-2` | `gpt-realtime-2.1` |
+| Jun 1, 2027 | `gpt-live-1` | `gpt-live-1.1` |
 
 Feature and endpoint deprecations:
 
 | Shutdown date | Item | Status | Recommended replacement |
 |---|---|---|---|
-| Nov 30, 2026 | `/v1/prompts` and reusable prompt objects | Deprecated | Move prompt content into your application code. [Migration guide](https://developers.openai.com/api/docs/guides/prompting/migrate-from-prompt-object) |
-| Nov 30, 2026 | Evals dashboard, API, and graders for eval workflows | Read-only | [Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo). For fine-tuning graders, see the [fine-tuning timeline](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning). |
-| Nov 30, 2026 | Agent Builder | Deprecated | Agents SDK or ChatGPT Workspace Agents. [Migration guide](https://developers.openai.com/api/docs/guides/agent-builder/migrate-from-agent-builder). ChatKit remains available. |
-| Jan 6, 2027 | Self-serve fine-tuning job creation | Restricted access | See the [fine-tuning timeline](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning). |
+| Dec 15, 2026 | Self-serve fine-tuning job creation | Restricted access | See the [fine-tuning timeline](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning). |
+| Jan 11, 2027 | GPT-5.2, GPT-5.4, and GPT-5.4 mini with EU data residency and `service_tier: fast` or `priority` | Deprecated | The same models with EU data residency and Standard processing (`service_tier: default`), or the [GPT-6.2 model family](https://developers.openai.com/api/docs/guides/latest-model). |
 | Feb 26, 2027 | `/v1/audio/translations` | Deprecated | [`/v1/realtime/translations`](https://developers.openai.com/api/docs/guides/realtime-translation) |
 
-Fine-tuned versions of the models listed above follow the same shutdown schedule as their underlying base models. Self-serve fine-tuning: from Jan 6, 2027 active existing customers can no longer create new fine-tuning jobs (inference on fine-tuned models is disabled only when the underlying base model is deprecated).
+Fine-tuned versions of the models listed above follow the same shutdown schedule as their underlying base models. Self-serve fine-tuning: the cutoff for creating new jobs moved up from Jan 6, 2027 to Dec 15, 2026, after which no organization can create new self-serve fine-tuning jobs (organizations that never ran a fine-tuning job lost that ability May 7, 2026; those with no fine-tuned inference in the past 60 days lost it Jul 2, 2026) (inference on fine-tuned models is disabled only when the underlying base model is deprecated).
 
-### Past (as of 2026-11-14)
+### Past (as of 2026-12-10)
 
 | Shutdown date | Item | Recommended replacement |
 |----------------|------|---------------------------|
+| December 1, 2026 | `gpt-image-1-mini`, `gpt-image-1.5`, `gpt-image-1.5-2025-12-16`, `chatgpt-image-latest` | `gpt-image-2.6-sunburst` or `gpt-image-2.6-flare` |
+| November 30, 2026 | `/v1/prompts` and reusable prompt objects | Move prompts into code ([migration guide](https://developers.openai.com/api/docs/guides/prompting/migrate-from-prompt-object)) |
+| November 30, 2026 | Evals API and dashboard, Datasets, prompt optimizer, and graders for eval workflows | [Promptfoo](https://developers.openai.com/api/docs/guides/evals); for fine-tuning graders see the [fine-tuning timeline](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning) |
+| November 30, 2026 | Agent Builder | Agents SDK or ChatGPT Workspace Agents ([migration guide](https://developers.openai.com/api/docs/guides/agent-builder/migrate-from-agent-builder)) |
 | August 10, 2026 | `gpt-5.2-chat-latest`, `gpt-5.3-chat-latest` | `gpt-5.6-sol` |
 | August 26, 2026 | Assistants API (shut down; no longer available) | Responses API and Conversations API |
 | September 24, 2026 | Videos API, `sora-2`, `sora-2-pro`, `sora-2-2025-10-06`, `sora-2-2025-12-08`, `sora-2-pro-2025-10-06` | — |
@@ -82,7 +83,8 @@ Earlier shutdowns: Codex models (`code-davinci-002`, `code-cushman-002`) retired
 
 ## Notes
 
-- Dates and the model list above reflect the official deprecations page as retrieved on 2026-11-14; always re-check the live page before relying on a specific shutdown date.
+- Source: https://developers.openai.com/api/docs/deprecations (Markdown twin, retrieved 2026-12-10). The page lists these items as past: the Dec 1, 2026 image-model shutdowns, and the Nov 30, 2026 `/v1/prompts`, Evals, and Agent Builder shutdowns (a previous version of this page listed them as upcoming feature deprecations).
+- Dates and the model list above reflect the official deprecations page as retrieved on 2026-12-10 (the Dec 11, 2026 shutdowns are still listed as upcoming); always re-check the live page before relying on a specific shutdown date.
 - To monitor shutdowns programmatically, call `GET /v1/models` (List models) or Retrieve model and read each model's optional `shutdown_date` field: a `YYYY-MM-DD` string, or `null` if no shutdown date has been announced.
 - In some cases developers may be able to provision dedicated capacity for continued access after a model's shutdown date (contact sales).
 - Sora 2 / Videos API ended 2026-09-24, and the Assistants API ended 2026-08-26 — see the dedicated migration path for the latter.

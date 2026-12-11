@@ -1,5 +1,5 @@
 ---
-source: https://developers.cloudflare.com/workers/testing/test-harness/interact-with-workers/
+source: https://developers.cloudflare.com/workers/testing/test-server/interact-with-workers/
 ---
 
 # Test harness: Interact with Workers
@@ -114,6 +114,7 @@ await instance.waitForStatus("complete");
 ## Notes
 
 - Test runner APIs (describe/it/expect): see the vitest skill.
+- Source: https://developers.cloudflare.com/workers/testing/test-server/interact-with-workers/ (cloudflare-docs production `e254aca`, fetched 2026-12-10)
 
 ## Related
 

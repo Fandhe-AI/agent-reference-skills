@@ -144,7 +144,7 @@ These limits apply after your app has read the request body. To reject oversized
 
 ## Notes
 
-- Source: https://www.better-auth.com/docs/plugins/sso/saml-security (better-auth v1.7.23 docs)
+- Source: https://www.better-auth.com/docs/plugins/sso/saml-security (better-auth v1.7.30 docs)
 - SAML assertion replay protection is always enabled.
 - Supported algorithms: RSA and ECDSA with SHA-256/384/512; deprecated ones (SHA-1, RSA 1.5, 3DES) are controlled via `algorithms.onDeprecated`.
 - Changed in 1.7: IdP-initiated SAML is off by default; responses are validated for `InResponseTo`. SAML signature enforcement verifies the assertion element itself when `wantAssertionsSigned` is on.

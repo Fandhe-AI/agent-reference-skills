@@ -1,4 +1,4 @@
-<!-- source: https://code.claude.com/docs/en/plugins/mods/reference / last verified: 2026-11-14 -->
+<!-- source: https://code.claude.com/docs/en/plugins/mods/reference / last verified: 2026-12-10 -->
 
 # Mods reference
 
@@ -170,8 +170,9 @@ Version-gated fields: `tool.check` `e.agentId` / `e.ceiling` (v2.1.290+) and `e.
 
 | Limit | Value |
 |-------|-------|
-| A hook's own execution time per event (excluding time in `next` or mods API calls other than `$.clock.sleep`) | 10 s; 50 ms for `prompt.edit` |
-| `.catch` handler | 1 s |
+| A hook's own execution time per event (excluding time in `next` or mods API calls other than `$.clock.sleep`) | 40 s on v2.1.339+ (10 s earlier); 50 ms for `prompt.edit` |
+| Combined execution time of all `ui.key` hooks for one key press (mods API calls included) | 50 ms; the `ui.key` event requires v2.1.333+ |
+| `.catch` handler | 15 s on v2.1.339+ (1 s earlier) |
 | All `session.end` hooks together | SessionEnd hook budget (1.5 s default) |
 | `$.process.run` timeout | 30 s default, 10 min max |
 | `$.model.complete` `maxTokens` | 1024 default, up to 64,000 or model output limit |
@@ -227,18 +228,22 @@ Version-gated fields: `tool.check` `e.agentId` / `e.ceiling` (v2.1.290+) and `e.
 - `engine.create`: a mod outside the `user` tier can also withhold a namespace. When another mod's hook calls a method on a namespace you added, your method's `$` calls run in that hook's context until every hook on that event returns (relative paths resolve against that hook's working directory; `$.prompt.submit` rejects while the turn waits on that hook).
 - On `http.fetch` events, `next.origin` of `{ plugin: 'engine', tier: 'core' }` marks Claude Code's own request (such as a model request). `e.init.compress` is set when Claude Code compresses the body after your hook (`e.init.body` holds the uncompressed body; send uncompressed with `next({ ...e, init: { ...e.init, compress: undefined } })`). `value.isStreaming` is `true` when Claude Code reads the response body itself, so `value.text` is empty. These need v2.1.321+. Where the built-in guard loads, such hooks don't get these events unless the mod counts as the organization's.
 - A `Button` with children other than a single string needs v2.1.295+; `Box` / `Text` spacing step names (`xs`, `sm`, `md`, `lg`, `xl`) and `Text` `size` / `weight` / `mono` / `tabular` need v2.1.299+ (earlier, such a tree doesn't draw); `bold` on `Text` is deprecated in favor of `weight` (`bold: true` is `weight: 'semibold'`).
-- Extra limits: `.catch` handler 1 s; `$.process.run` `stdout` / `stderr` 4 MiB each (`isStdoutTruncated` / `isStderrTruncated`); at most 500 rows from `$.ui.place` per mod per conversation; elements and text children per tree 20,000; tree nesting depth 32; `Raster` cells per tree 262,144; PNG / RGBA bytes of all `Image`s in one tree 2 MiB; nesting depth of API-call arguments, of a changed event passed to `next`, and of a hook's return value 28,000 (v2.1.299+).
+- Extra limits: `.catch` handler 15 s on v2.1.339+ (1 s earlier); `$.process.run` `stdout` / `stderr` 4 MiB each (`isStdoutTruncated` / `isStderrTruncated`); at most 500 rows from `$.ui.place` per mod per conversation; elements and text children per tree 20,000; tree nesting depth 32; `Raster` cells per tree 262,144; PNG / RGBA bytes of all `Image`s in one tree 2 MiB; nesting depth of API-call arguments, of a changed event passed to `next`, and of a hook's return value 28,000 (v2.1.299+).
 - A pane beside the transcript is at most 45% of the terminal's width, including a width the user set earlier (2.1.305).
 
 ### Changes from the changelog
 
+- 2.1.339: `$.model.complete` and `$.model.stream` accept `messages`, `tools` and a `from` option; `from` continues a conversation from its cached prefix. 2.1.333: `$.model.complete` accepts `schema` (JSON replies) and `thinking` (extended thinking); results name the model that answered. 2.1.327: a `$.model.complete` / `$.model.classify` call that meets a usage limit now gets the API's error at once; handle it.
+- 2.1.337: a pane accepts `overflowY="scroll"`; `ui.key` accepts unbound chords; `Progress` shows a spinner while running; file paths in a mod's Markdown are clickable; a terminal `Button` can hold `Box` and `Image` elements as one control. 2.1.336: `$.process.open` holds a long-lived child process; `view.isScrolledBack` tells when the fullscreen transcript is scrolled away from the bottom. 2.1.326: `overflowX="scroll"` on `Box`; `maxLines` and `wrap="clip"` on `Text`.
+- 2.1.333: `lasts: "transcript"` on `$.state.set` keeps a value across resume and fork, follows a rewind and survives compaction; the `ui.key` event lets a hook pass on or take a key pressed at the prompt, in a pane or above the prompt, or swap it for an editing or moving action; an `Ask` render site lets a mod explain a tool's permission prompt (`tool_use_id` in the `AskUserQuestion` render props); mod noun methods can stream as `async function*` (a second parameter with no default gets `{ signal }`); `next.origin` on a mod noun's events carries `agentId` and `tool_use_id`.
+- 2.1.339: a mod's own code runs without a JIT, so heavy computation takes longer.
 - 2.1.325: `/cost`, `$.session.usage()`, `--max-budget-usd` and cost and token metrics count a mod's `$.model.complete` and `$.model.classify` calls.
 - 2.1.323: `isPromptCovered` is added to the props a mod's pane is drawn with, telling it when a dialog or a field above the prompt covers the prompt. A `*`, namespace, or negated hook on `engine.create` only observes; to add or withhold a `$` noun hook `engine.create` by name. `claude plugin validate` reports the `$` nouns a mod's `engine.create` hook adds, withholds, or replaces and fails a mod whose `engine.create` hook isn't written in the one accepted form (installed mods keep loading).
 - 2.1.318: `$.model.fork` takes an `effort` option; the result reports the effort sent.
 - 2.1.305: a mod's docked pane stays within 45% of the terminal's width, including a width kept from a wider terminal.
 - 2.1.304: `tool.check` accepts `decider: "person"` and carries `e.isReadOnly`; `settings.read` hooks receive each settings layer and can rewrite the merged settings. `claude plugin validate` no longer prints notes predicting where a mod's hooks would run.
-- Source: https://code.claude.com/docs/en/plugins/mods/reference.md (retrieved 2026-11-14)
-- Source: https://code.claude.com/docs/en/changelog.md (2.1.304, 2.1.305, 2.1.318, 2.1.321, 2.1.323, 2.1.325, retrieved 2026-11-14)
+- Source: https://code.claude.com/docs/en/plugins/mods/reference.md (retrieved 2026-12-10)
+- Source: https://code.claude.com/docs/en/changelog.md (2.1.304, 2.1.305, 2.1.318, 2.1.321, 2.1.323, 2.1.325 – 2.1.339, retrieved 2026-12-10)
 
 ## Related
 

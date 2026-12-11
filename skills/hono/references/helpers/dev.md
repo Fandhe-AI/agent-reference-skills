@@ -46,7 +46,7 @@ Returns: `string` — name of the active router (e.g., `'SmartRouter'`, `'RegExp
 
 - These helpers are intended for development/debugging only; avoid using in production handlers
 - The official output now prints a `[handler]` line under each route.
-- Source: https://hono.dev/docs/helpers/dev (honojs/website@20aab4e0, retrieved 2026-11-14)
+- Source: https://hono.dev/docs/helpers/dev (honojs/website@b82c004, retrieved 2026-12-10)
 
 ## Related
 

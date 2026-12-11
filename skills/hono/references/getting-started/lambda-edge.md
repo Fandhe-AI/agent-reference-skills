@@ -27,7 +27,7 @@ app.get('/', async (c, next) => {
 ## Notes
 
 - Import `handle` (and the `Callback` / `CloudFrontRequest` types) from `@hono/lambda-edge` (not `@hono/aws-lambda`)
-- Install with `npm i hono @hono/lambda-edge`; `hono/lambda-edge` is deprecated since v4.13.10 and will be removed in v5
+- Install with `npm i hono @hono/lambda-edge`; `hono/lambda-edge` was deprecated in v4.13.10 and is removed in v5
 - Attach the Lambda function to a CloudFront distribution's `VIEWER_REQUEST` event
 - Recommended CDK runtime: `NODEJS_20_X`
 - Use CDK to manage CloudFront distributions, IAM roles, and API Gateway automatically

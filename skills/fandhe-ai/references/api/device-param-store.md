@@ -1,5 +1,5 @@
 ---
-source: https://docs.rs/fandhe-ai/0.14.0/fandhe_ai/struct.DeviceParamStore.html
+source: https://docs.rs/fandhe-ai/0.17.2/fandhe_ai/struct.DeviceParamStore.html
 ---
 
 # DeviceParamStore（デバイス常駐パラメータ更新）
@@ -100,7 +100,7 @@ assert!(loss.read(&mut store)?.is_finite()); // 唯一の D2H・同期点（P6�
 - `resident_grads_to_host` / `param_grads_to_host` の呼び出し窓は `backward_device_param_store` の後、`step` の前に限る（`step` 消費後は `BackendError::InvalidArgument`）
 - 常駐入力の例（`Tape::upload_resident` → `train_step_resident` → `ResidentLoss::read`）は `ResidentLoss` の rustdoc にあり、既定の CPU `tape()` で動く（0.14.0 の追加 API）
 - `ResidentTensor` は `!Send`（`ResidentTensor` が `Send` を要求するとコンパイルが通らないことを `compile_fail` doctest が固定している）。`ResidentLoss` も `!Send`
-- Source: https://docs.rs/fandhe-ai/0.14.0/fandhe_ai/struct.ResidentLoss.html（0.14.0, 取得日 2026-11-14）
+- Source: https://docs.rs/fandhe-ai/0.17.2/fandhe_ai/struct.ResidentLoss.html（0.17.2, 取得日 2026-12-10）
 - optimizer 設定型（`SgdConfig` / `AdamConfig` / `AdamWConfig` 等）と `GradScaler` は `optim` カテゴリを参照
 
 ## Related

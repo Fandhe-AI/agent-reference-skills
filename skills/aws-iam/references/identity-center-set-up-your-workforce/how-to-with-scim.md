@@ -109,8 +109,6 @@ Authorization: Bearer <bearer_token>
 
 - Source: https://docs.aws.amazon.com/singlesignon/latest/userguide/how-to-with-scim.html (Markdown twin https://docs.aws.amazon.com/singlesignon/latest/userguide/how-to-with-scim.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-13)
 - Snippet taken from https://docs.aws.amazon.com/singlesignon/latest/developerguide/createuser.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed; the page enables automatic provisioning, and the borrowed snippet shows a SCIM request that is authenticated with the access token as a Bearer token.
-- Caution: in the borrowed snippet, {tenant_id} and <bearer_token> are placeholders; use the SCIM endpoint and access token shown by IAM Identity Center, and keep the access token secret.
-- Caution: {{...}} in the SCIM endpoint example of the source marks placeholders; replace them with the values shown in the console.
 
 ## Related
 

@@ -215,7 +215,7 @@ annotations:
 
 ### `profiles`
 
-Defines a list of named profiles for the service to be enabled under. If unassigned, the service is always started; if assigned, it is only started if the profile is activated. Follows the regex format `[a-zA-Z0-9][a-zA-Z0-9_.-]+`.
+Defines a list of named profiles for the service or job to be enabled under. A service or job with `profiles` is enabled only when at least one of its profiles is active, unless you name it in a command such as `docker compose run`. In that case, Compose activates its profiles. Follows the regex format `[a-zA-Z0-9][a-zA-Z0-9_.-]+`. For more information, see the Profiles page.
 
 ```yaml
 services:
@@ -278,7 +278,7 @@ When a service is linked to a model, Compose injects environment variables to pa
 
 ### `extends`
 
-Shares common configurations among different files or projects. The value must be a mapping with a required `service` and an optional `file` key.
+Shares a common configuration among different files or projects. Define a set of options once, then reference it from a service or job and override the attributes you need. A service can only extend another service, and a job can only extend another job. The value must be a mapping with a required `service` and an optional `file` key.
 
 ```yaml
 extends:
@@ -286,10 +286,10 @@ extends:
   service: webapp
 ```
 
-- `service`: the name of the service being referenced as a base.
-- `file`: the location of a Compose configuration file defining that service. If not present, another service in the same Compose file is referenced. A relative path is relative to the main Compose file.
+- `service`: the name of the service or job being referenced as a base.
+- `file`: the location of a Compose configuration file defining that service or job. A job's file must declare it under the `jobs` top-level element. If not present (omitted), another service or job in the same Compose file is referenced. A relative path is relative to the main Compose file.
 - Compose returns an error if the service or the file is not found, or on circular references. `extends` is not supported when deploying with `docker stack deploy`.
-- Referenced resources (`volumes`, `networks`, `configs`, `secrets`, `links`, `volumes_from`, `depends_on`, or `service:{name}` in `ipc` / `pid` / `network_mode`) are not automatically imported; declare them explicitly in the model that relies on `extends`.
+- Referenced resources (`volumes`, `networks`, `configs`, `secrets`, `links`, `volumes_from`, `depends_on`, or `service:{name}` in `ipc` / `pid` / `network_mode`) are not automatically imported; declare them explicitly in the Compose file that relies on `extends`. The restrictions, lookup rules, and circular reference handling apply to both services and jobs.
 
 Merge rules between the main and referenced definitions:
 
@@ -320,6 +320,28 @@ environment:
 image: busybox
 ```
 
+The same works for jobs (`extends` of a job references another job):
+
+Adapted (not in the official docs): `triggers: !override` is added to `nightly-report` so it doesn't inherit `manual: true` from `base-task` (the Jobs reference rejects `manual: true` together with `schedule`).
+
+```yaml
+jobs:
+  base-task:
+    image: myapp:latest
+    environment:
+      LOG_LEVEL: info
+    triggers:
+      manual: true
+
+  nightly-report:
+    extends:
+      service: base-task
+    command: ./generate-report.sh
+    triggers: !override
+      schedule:
+        - "0 3 * * *"
+```
+
 ### `deploy`
 
 Specifies the configuration for the deployment and lifecycle of services (see [deploy.md](./deploy.md)).
@@ -332,7 +354,9 @@ Specifies the development configuration for maintaining a container in sync with
 
 - Each service may include a `build` section; if not used, it is ignored and the Compose file is still valid. Build support is an optional aspect of the Compose Specification.
 - The `deploy` section is also optional; if not implemented it is ignored and the Compose file is still valid.
+- Adapted from the official docs: the job `extends` example is verbatim from the Workload specification except for `triggers: !override` on `nightly-report`. The Jobs reference (https://docs.docker.com/reference/compose-file/jobs/, docker/docs @ ae91be2) says Compose rejects `manual: true` together with `schedule`, and `extends` merges mappings, so without `!override` the job would inherit `manual: true` from `base-task`. `!override` replacing a mapping under `extends` was confirmed with Docker Compose v5.1.2 for services; the jobs form was not run (jobs need a newer Compose) and isn't verified against Compose 5.8.
 - Docker Compose (container orchestration), not Jetpack Compose: see android-compose-ui / android-compose-components / android-compose-graphics-animation.
+- Source: https://docs.docker.com/reference/compose-file/container-spec/ (docker/docs @ ae91be2, retrieved 2026-12-10 JST). The official `services` page was split: its attributes are now documented on the Container specification (`/reference/compose-file/container-spec/`, attributes shared by services, jobs and `pre_start` init containers), the Workload specification (`/reference/compose-file/workload-spec/`, `build` / `depends_on` / `expose` / `extends` / `healthcheck` / `ports` / `profiles` / `stdin_open` / `tty`) and `/reference/compose-file/services/` (`attach`, `container_name`, `deploy`, `develop`, `external_links`, `links`, `post_start`, `pre_start`, `pre_stop`, `provider`, `restart`, `scale`). Earlier `source:` anchors under `/services/#...` no longer resolve to these attributes.
 
 ## Related
 

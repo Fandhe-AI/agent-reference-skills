@@ -101,6 +101,7 @@ curl -X POST "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_
 | cf-aig-cache-ttl | number (seconds) | — | Cache TTL |
 | cf-aig-cache-key | string | — | Custom cache key |
 | cf-aig-collect-log | boolean | — | Turn logging on/off for the request |
+| cf-aig-collect-log-payload | boolean | — | Store or skip request and response bodies in the log for this request |
 | cf-aig-request-timeout | number (ms) | — | Request timeout |
 | cf-aig-max-attempts | number | — | Retry attempts (max 5) |
 | cf-aig-retry-delay | number (ms) | — | Retry delay (max 60000) |

@@ -327,4 +327,4 @@ twoFactorClient({
 - Trusted devices are remembered for exactly 30 days, and the window resets on each successful login within it
 - Using the `twoFactorPage` setting triggers a full browser reload. `onTwoFactorRedirect` is recommended for programmatic handling
 - `viewBackupCodes` (server only): `userId` is a required string (the ID of the user whose backup codes to return); v1.7.10 docs typed it optional/nullable
-- Source: https://www.better-auth.com/docs/plugins/2fa (better-auth v1.7.23 docs)
+- Source: https://www.better-auth.com/docs/plugins/2fa (better-auth v1.7.30 docs)

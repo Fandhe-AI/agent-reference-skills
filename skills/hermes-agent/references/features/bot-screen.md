@@ -1,16 +1,16 @@
-# Bot Screen
+# Agent Screen
 
-On a headless Linux gateway host each bot gets its own Xfce desktop that its `computer_use` and headed browser act on, streamed live into Hermes Desktop. You can take over (login, 2FA, CAPTCHA, payment) and hand control back.
+On a headless Linux machine each agent gets its own Xfce desktop that its `computer_use` and headed browser act on, streamed live into Hermes Desktop. You can take over (login, 2FA, CAPTCHA, payment) and hand control back.
 
 ## Signature / Usage
 
 ```bash
 hermes computer-use screen status          # installed? running? who holds control?
-hermes computer-use screen start           # start this profile's screen
+hermes computer-use screen start           # start this agent's screen
 hermes computer-use screen stop            # stop it; refuses while a human holds control
 hermes computer-use screen stop --force    # ...unless you say so (also frees a stuck lease)
 hermes computer-use screen install [-y]    # apt/dnf/pacman the packages
-hermes -p research computer-use screen start   # another bot's screen
+hermes -p research computer-use screen start   # another agent's screen
 ```
 
 ```yaml
@@ -49,8 +49,8 @@ bot_desktop:
 | Fedora | `tigervnc-x11-server xfce4-panel xfwm4 xfdesktop xfce4-settings xfce4-terminal dbus-daemon xsetroot xset xdpyinfo xprop xorg-x11-xauth setxkbmap dejavu-sans-fonts` |
 | Arch | `tigervnc xfce4-panel xfwm4 xfdesktop xfce4-settings xfce4-terminal xorg-xsetroot xorg-xset xorg-xdpyinfo xorg-xprop xorg-xauth xorg-setxkbmap ttf-dejavu` |
 
-- Gateway host runs Linux (macOS and Windows hosts already have a real display; the pane is not offered).
-- Computer Use enabled for the bot (cua-driver installed).
+- The machine runs Linux (macOS and Windows hosts already have a real display; the pane is not offered).
+- Computer Use enabled for the agent (cua-driver installed).
 - Plan on about 1.1-1.5 GB per open screen with a browser (gateway idle ~300 MB, Xvnc + Xfce ~220 MB, headed Chromium 0.5-1 GB).
 - Container image: CI publishes `:latest` / `:v*` without the packages and `-desktop` tags (`:latest-desktop`, `:v*-desktop`) with them. Custom build: `docker build --build-arg HERMES_BOT_DESKTOP=1 -t hermes-agent:screen .`
 - Sandbox default image: `nousresearch/hermes-sandbox:desktop`.
@@ -64,18 +64,19 @@ terminal:
 ## Notes
 
 - The screen is off by default. Start it from the pane (**Start screen**), `hermes computer-use screen start`, or `bot_desktop.auto_start: true`.
-- While a human holds control, the bot's `computer_use` and browser tools are refused with `human_has_control`. This is a tool-level fence, not an OS boundary; screens are work surfaces, not security boundaries (bots share the host user account, files and network).
+- While a human holds control, the agent's `computer_use` and browser tools are refused with `human_has_control`. This is a tool-level fence, not an OS boundary; screens are work surfaces, not security boundaries (agents share the host user account, files and network).
 - A dropped connection keeps control with you until you reconnect and hand back; **Hand back (force)** clears a stale hold. Two viewers: the most recent **Take over** wins.
-- Control lease is a file under `<HERMES_HOME>/bot-desktop/`; no file means the bot holds control; an unreadable file fails closed. Xvnc listens only on a `0600` Unix socket (no TCP port, no VNC password).
-- Browser: the dock's Browser icon and the bot's `browser_exec` share one Chromium with one persistent user-data-dir per bot at `<HERMES_HOME>/bot-desktop/browser-profile` (override with `browser.user_data_dir`; `~` expands and a relative path resolves against that bot's `HERMES_HOME`); `browser.executable_path` picks the Chromium (otherwise the PM-managed Chromium, falling back to a system `chromium` / `google-chrome`; reversed on Ubuntu 23.10+ non-root hosts with `kernel.apparmor_restrict_unprivileged_userns=1`). The official Docker image records PM's pinned Chromium in `/etc/hermes/chromium-executable-path`; set `browser.executable_path: /usr/bin/chromium` in the bot's `config.yaml` on hosts that refuse its sandbox (`-desktop` tags carry the distro `chromium`). Set `browser.headed: true` to show the bot's browsing on the screen. The dock is seeded once, guarded by `xfce4-panel.xml`; changing `browser.executable_path` / `browser.user_data_dir` does not re-pin the icon unless that file is deleted.
+- Control lease is a file under `<HERMES_HOME>/bot-desktop/`; no file means the agent holds control; an unreadable file fails closed. Xvnc listens only on a `0600` Unix socket (no TCP port, no VNC password).
+- Browser: the dock's Browser icon and the agent's `browser_exec` share one Chromium with one persistent user-data-dir per agent at `<HERMES_HOME>/bot-desktop/browser-profile` (override with `browser.user_data_dir`; `~` expands and a relative path resolves against that bot's `HERMES_HOME`); `browser.executable_path` picks the Chromium (otherwise the PM-managed Chromium, falling back to a system `chromium` / `google-chrome`; reversed on Ubuntu 23.10+ non-root hosts with `kernel.apparmor_restrict_unprivileged_userns=1`). The official Docker image records PM's pinned Chromium in `/etc/hermes/chromium-executable-path`; set `browser.executable_path: /usr/bin/chromium` in the agent's `config.yaml` on hosts that refuse its sandbox (`-desktop` tags carry the distro `chromium`). Set `browser.headed: true` to show the bot's browsing on the screen. The dock is seeded once, guarded by `xfce4-panel.xml`; changing `browser.executable_path` / `browser.user_data_dir` does not re-pin the icon unless that file is deleted.
 - Idle stop: the screen applies `bot_desktop.idle_stop_minutes` itself, so it also stops when the gateway that started it is gone and never restarts. A screen a human has taken over is kept while their viewer keeps it in use; once nothing has used it for four windows and at least 10 minutes (a viewer whose link dropped), it stops and control returns to the agent.
 - Troubleshooting: read `<HERMES_HOME>/bot-desktop/launcher.log` when the screen starts then stops. The screen runs a US keymap, so layout-dependent keys on non-US keyboards land as US counterparts during takeover.
 - WSL2 is a supported host, but WSLg mounts `/tmp/.X11-unix` read-only; replace the mount with a writable directory before the first start (`sudo umount /tmp/.X11-unix`, then `sudo mkdir -p /tmp/.X11-unix && sudo chmod 1777 /tmp/.X11-unix`).
-- Source: https://hermes-agent.nousresearch.com/docs/user-guide/features/bot-screen (pinned to v0.23.1)
+- The v1.0.0 docs rename "Bot Screen" to "Agent Screen" ("bot" -> "agent", "gateway host" -> "machine"); the config key `bot_desktop`, the `bot-desktop/` directory and `HERMES_BOT_DESKTOP` keep their names. Desktop entries are now **Agents -> an agent -> Scheduled Jobs**, **Agents -> right-click an agent -> Open Screen** (the checkbox is now **Auto-open Screen**), and the control chip reads **Agent is in control**. The page anchor `#bot-screen` is kept.
+- Source: https://hermes-agent.nousresearch.com/docs/user-guide/features/bot-screen (pinned to v1.0.0, retrieved 2026-12-09)
 
 ### Migration (v0.22 -> v0.23)
 
-- `AGENT_BROWSER_PROFILE` -> `browser.user_data_dir`; `AGENT_BROWSER_EXECUTABLE_PATH` -> `browser.executable_path` (set in the bot's `config.yaml` rather than the gateway environment). `agent-browser` is no longer part of the sandbox image or the SSH host requirements (they need TigerVNC, Xfce, `cua-driver` and a headed Chromium); `nousresearch/hermes-sandbox:desktop` still ships a headed Chromium and `cua-driver`.
+- `AGENT_BROWSER_PROFILE` -> `browser.user_data_dir`; `AGENT_BROWSER_EXECUTABLE_PATH` -> `browser.executable_path` (set in the agent's `config.yaml` rather than the gateway environment). `agent-browser` is no longer part of the sandbox image or the SSH host requirements (they need TigerVNC, Xfce, `cua-driver` and a headed Chromium); `nousresearch/hermes-sandbox:desktop` still ships a headed Chromium and `cua-driver`.
 - The Chrome DevTools port is advertised by every Chromium Hermes launches (previously "every agent-browser launch"); it remains reachable by any local user on the host.
 
 ## Related

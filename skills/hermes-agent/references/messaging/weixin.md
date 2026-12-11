@@ -1,8 +1,14 @@
 # Weixin (WeChat)
 
-Hermes connects to personal WeChat (微信) accounts through Tencent's iLink Bot API using HTTP long-polling (no public endpoint, webhook or WebSocket). Distinct from WeCom (Enterprise WeChat).
+The Weixin gateway platform is no longer part of Hermes core (v1.0.0). It ships as the official `weixin` plugin in NousResearch/hermes-official-plugins (https://github.com/NousResearch/hermes-official-plugins/tree/main/weixin), installed automatically on every Hermes home; the plugin repository has the full guide (access policies, media, context tokens, troubleshooting).
 
 ## Signature / Usage
+
+```bash
+hermes plugins install weixin
+```
+
+Plugins are installed per agent: use `hermes -p <profile> plugins install weixin` for another agent. This official plugin is installed automatically on every Hermes home; run the install command only to reinstall it (for example after `hermes plugins remove`). The rest of this page (variables, config, behaviour) is the pre-plugin core documentation from v0.23.1; the plugin repository now carries the current setup guide. Names stay the same.
 
 ```bash
 cd ~/.hermes/hermes-agent && python -c "import pm; pm.sync_venv(['messaging'], explicit=True)"
@@ -48,7 +54,9 @@ hermes gateway
 - `context_token` per peer is persisted in `<account_id>.context-tokens.json`. Proactive sends with a stale token are retried once without it; fresh pairs need the user to message first.
 - Long-poll `getupdates` with a 35 s timeout; session expired `errcode=-14` pauses 10 minutes (re-run setup). Only one gateway can use a token at a time. Dedup window 5 minutes. Outbound media URLs are SSRF-checked.
 - Adapted: prefixed `cd ~/.hermes/hermes-agent &&` (as in the upstream ACP / DingTalk / SMS pages) because `pm` lives in the Hermes install checkout.
-- Source: https://hermes-agent.nousresearch.com/docs/user-guide/messaging/weixin (pinned to v0.23.1)
+- v1.0.0: weixin left Hermes core. Every name stays the same: `WEIXIN_*` environment variables, the `platforms.weixin` block, the saved accounts under `weixin/accounts/` and the `hermes-weixin` toolset. Plugins are installed per agent; restart the gateway after installing so it serves the platform.
+- Upgrading: `hermes update`, or the first start of each agent, installs the plugin from the catalog (honours `security.allow_lazy_installs`; once per agent: a later `hermes plugins remove weixin` stays removed); existing credentials, access policies and home channels keep working.
+- Source: https://hermes-agent.nousresearch.com/docs/user-guide/messaging/weixin (pinned to v1.0.0; page body from v0.23.1 core docs, 2026-12-09)
 
 ## Related
 

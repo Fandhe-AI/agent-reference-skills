@@ -1,5 +1,5 @@
 ---
-source: https://developers.cloudflare.com/vectorize/get-started/intro/, https://developers.cloudflare.com/vectorize/reference/wrangler-commands/
+source: https://developers.cloudflare.com/vectorize/get-started/intro/, https://developers.cloudflare.com/vectorize/reference/cli-commands/
 ---
 
 # Vectorize
@@ -177,10 +177,11 @@ Legacy V1 indexes need `--deprecated-v1` on `create`, `get`, `list`, `delete` an
 
 - Adapted from the official docs: the guide snippets for `delete-metadata-index` and `insert` (written as bare `wrangler`) are prefixed with `npx`, and the required `--file` / `--ids` flags are appended to the `upsert`, `get-vectors` and `delete-vectors` syntax lines from the commands reference so each command runs as shown.
 - `delete` and `delete-vectors` cannot be undone; double-check the index name before running them against a production index.
+- Cloudflare CLI (`cf`) equivalents (official pages updated 2026-12; retrieved 2026-12-10 from https://developers.cloudflare.com/vectorize/reference/cli-commands/): `cf init vectorize-tutorial`; `cf auth login`; `cf vectorize create --name tutorial-index --index-config-dimensions 32 --index-config-metric euclidean`; `cf vectorize metadata-indexes create tutorial-index --property-name url --index-type string`; `cf vectorize metadata-indexes list --index-name tutorial-index`; `cf vectorize vectors insert|upsert <INDEX_NAME> --file embeddings.ndjson`; `cf vectorize vectors list --index-name my-index --result-count 1000 [--cursor "<CURSOR_FROM_RESPONSE>"]`; `cf vectorize info tutorial-index`; `cf vectorize delete <index-name>`. `cf` commands operate on remote indexes; add `--dry-run` to validate without executing.
 
 ## Related
 
-- [Wrangler commands](../references/vectorize/wrangler-commands.md)
+- [CLI commands](../references/vectorize/cli-commands.md)
 - [Getting started](../references/vectorize/getting-started.md)
 - [Metadata filtering](../references/vectorize/metadata-filtering.md)
 - [Insert vectors](../references/vectorize/insert-vectors.md)

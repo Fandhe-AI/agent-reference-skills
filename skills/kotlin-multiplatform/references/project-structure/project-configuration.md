@@ -4,7 +4,7 @@ source: https://kotlinlang.org/docs/multiplatform/multiplatform-project-configur
 
 # Choosing a configuration for your Kotlin Multiplatform project
 
-Guidance on structuring a Kotlin Multiplatform setup: how the iOS app consumes the generated framework, single vs several shared modules, repository layout, and local vs remote code-sharing workflow. The source page has no code blocks.
+Overview of structuring a Kotlin Multiplatform setup: how the iOS app consumes the generated framework, module configurations, repository layout, code-sharing workflow, and umbrella module placement. The source page has no code blocks.
 
 ## Signature / Usage
 
@@ -25,21 +25,21 @@ kotlin {
 | Module configuration | Single shared module, or several shared modules plus an umbrella module and umbrella framework |
 | Repository configuration | Monorepo; two repositories (Android + shared / iOS); three repositories (Android / iOS / shared); many repositories (Android / iOS / multiple libraries) |
 | Code-sharing workflow | Local source distribution, or remote artifact distribution (SwiftPM or CocoaPod) |
+| Umbrella module placement | Monorepo, a repository outside the iOS app (prebuilt XCFramework), or the iOS app repository (built locally from published libraries) |
 
 ## Notes
 
 - Snippet taken from https://kotlinlang.org/docs/multiplatform/multiplatform-discover-project.html; the source page itself has no code.
-- Single shared module: simple, good starting point, but compilation time grows and apps cannot depend only on features they need.
-- Several shared modules: separation of concerns and scalability, but more complex setup (umbrella module and framework) and dependency management. The iOS app cannot use only some feature modules of an umbrella framework (see KT-42247 and KT-42250). Only some modules may be exported to the umbrella framework, typically for remote consumption, to keep artifact size down.
-- Umbrella framework rationale: multiple Kotlin frameworks in one iOS app make the Kotlin/Native compiler duplicate shared dependencies, inflating app size and breaking state shared through the same dependency; an umbrella framework avoids this. The source recommends against including several separate Kotlin frameworks.
-- Monorepo: easy to set up with wizards and easy for iOS developers to reach Kotlin code, but iOS developers must configure unfamiliar tools and it often does not suit apps already in separate repositories; apps and shared module share a version.
-- Two repositories: shared module is versioned along with the Android app. Three repositories: Kotlin Multiplatform modules must be versioned and published for Android or JVM; Android and iOS teams consuming the same versioned artifacts operate in version parity. Many repositories: each library versioned and published separately; an additional repository can hold an umbrella module per iOS app.
-- Local (source) distribution: iOS build triggers framework generation; no publishing, quicker workflow, but everyone needs a full environment and iOS developers must learn IntelliJ IDEA / Android Studio and Gradle.
-- Remote (artifact) distribution: framework published using SwiftPM or as a CocoaPod; iOS team need not touch Kotlin tooling, but the workflow is slower, debugging shared code on iOS is difficult, and iOS contribution to shared code drops. The source mentions KMMBridge (Touchlab) as tooling that simplifies this workflow.
-- Recommended hybrid: remote distribution plus an additional local-development workflow with a local dependency on the framework. Use SwiftPM for remote and direct integration for local; with CocoaPods, switch via an environment variable.
+- The page is now an overview that points to detail pages: [module-configurations](./module-configurations.md) (single shared module vs several shared modules with an umbrella module and framework, and why an umbrella framework is needed), [repository-configurations](./repository-configurations.md) (monorepo, two, three, many repositories), [code-sharing-workflow](./code-sharing-workflow.md) (local vs remote dependency, switching for local development, version tracking), and [umbrella-module-placement](../ios-integration/umbrella-module-placement.md) (where the umbrella module lives when several teams publish independent libraries).
+- Connecting a module to an iOS app: generate an iOS framework from the shared module and add it as a dependency to the iOS project; either a local dependency (the Kotlin build interacts directly with the iOS build) or a remote dependency (the Kotlin build produces a framework that you connect through a package manager). See [integration-overview](../ios-integration/integration-overview.md).
+- Recommended for multi-team setups: place the umbrella module in each iOS app repository, so library updates reach each app separately and each app chooses its own libraries and versions.
 - Distance line: SwiftPM / Xcode specifics belong to apple-swift and apple-distribution.
+- Source: https://github.com/JetBrains/kotlin-multiplatform-dev-docs/blob/0786b7cdaa9ce828bc12f6b630a1191ae05dd354/topics/development/multiplatform-project-configuration.md (pinned, fetched 2026-12-10)
 
 ## Related
 
+- [module-configurations.md](./module-configurations.md)
+- [repository-configurations.md](./repository-configurations.md)
+- [code-sharing-workflow.md](./code-sharing-workflow.md)
 - [recommended-structure.md](./recommended-structure.md)
 - [share-on-platforms.md](./share-on-platforms.md)

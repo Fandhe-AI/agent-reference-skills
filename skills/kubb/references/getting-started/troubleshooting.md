@@ -41,7 +41,7 @@ bun pm cache rm && bun install
 
 **症状:** `kubb generate` 実行時に設定ファイルが見つからないエラー
 
-**解決策:** Kubbが受け付ける設定ファイル名は以下のいずれか:
+**Solution:** Kubb loads the `--config` file, or otherwise the first `kubb.config.ts` or a variant of it (such as `.kubbrc.ts`) in the working folder or a parent folder (`.config/` and `configs/` are also searched; see the Config loading section of the official configuration page). Examples of accepted extensions:
 
 - `kubb.config.ts`
 - `kubb.config.js`
@@ -52,7 +52,7 @@ bun pm cache rm && bun install
 
 **症状:** OpenAPIファイルのパースエラー
 
-**解決策:** [Swagger Editor](https://editor.swagger.io/) でOpenAPI仕様を事前にバリデーションする。
+**Solution:** Validate with `kubb validate <input>`. It prints the line and column of the problem (`at: openapi.yaml:8:9`), the cause, a suggested fix, and a docs link ([validate](../commands/validate.md)). The [Swagger Editor](https://editor.swagger.io/) can also be used.
 
 ### モジュールエラー（ESM）
 
@@ -136,13 +136,13 @@ NODE_OPTIONS="--max-old-space-size=4096" npx kubb generate
 
 ## デバッグモード
 
-詳細なログを `.kubb` ディレクトリに出力する:
+Writes detailed logs to `.kubb/kubb[-<name>]-<timestamp>.log` (`--debug` was removed in v5 and replaced by `--reporter file`):
 
 ```bash
-kubb generate --debug
+kubb generate --reporter file
 ```
 
-このログファイルを使って問題を特定できる。
+Use this log file to identify the problem. `--reporter html` writes a report for viewing to `.kubb/`. For failures in AI agents or CI, the plain output prints `at:` / `why:` / `fix:` / `docs:` for each problem ([generate](../commands/generate.md)). Exit code 1 is a failure, and 2 is an unknown flag or a wrong argument.
 
 ## サポート
 
@@ -155,7 +155,9 @@ kubb generate --debug
 
 - The official troubleshooting page was removed in the 5.x docs. Diagnostics now carry `KUBB_*` codes with fixes; see [diagnostics.md](../reference/diagnostics.md)
 - Node.js requirement updated to 22.22+ (docs 5.x how-to/installation; 5.13.0 changelog #4426)
-- Source: https://kubb.dev/docs/5.x/how-to/installation （kubb@5.20.0 の docs/5.x/how-to/installation.md、取得日 2026-11-14）
+- Source: https://kubb.dev/docs/5.x/introduction/installation (docs/5.x/introduction/installation.md of kubb@5.40.0, retrieved 2026-12-10)
+- Migration (5.20 → 5.40): The 5.40.0 docs also have no dedicated troubleshooting page. The `kubb generate --debug` section was changed to `--reporter file`, and config file discovery was aligned with the official configuration page (variants such as `.kubbrc.ts`, and `.config/` / `configs/`). `kubb validate` prints the line and column of the problem (5.32.0, #4896). Invalid flags and arguments give exit code 2 (5.33.0, #4905).
+- Not confirmed in the official docs: `@kubb/plugin-oas` in the "plugin not found" section above does not exist in 5.x (see the v5 changes above), so the corresponding `npm install --save-dev @kubb/plugin-oas` is not used in 5.x. The "performance problems" section (narrowing with `include`, `NODE_OPTIONS`) comes from the old version of the page and is not in the official 5.40.0 page.
 - v5 changes that affect items above: `@kubb/plugin-oas` no longer exists (`defineConfig` supplies `adapterOas()`); `output.barrelType` is replaced by `barrel: { type, nested }`; `--debug` is replaced by `--reporter file` (see [migration-guide.md](../guides/migration-guide.md)). The `.kubb` debug-log guidance below is kept from the previous version
 
 ## Related

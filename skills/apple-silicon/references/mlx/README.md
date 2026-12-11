@@ -7,7 +7,7 @@
 | Data Types | `Dtype` values, `DtypeCategory` hierarchy, `issubdtype`, `finfo`, `iinfo` | [data-types.md](./data-types.md) |
 | Devices and Streams | `stream=` argument selecting the device and stream for each operation | [devices-streams.md](./devices-streams.md) |
 | Distributed | `mlx.core.distributed` multi-process execution with `Group` over `mpi`, `ring`, `jaccl`, `nccl` | [distributed.md](./distributed.md) |
-| Environment Variables | `MLX_ENABLE_TF32`, `MLX_CONV_WINOGRAD`, `MLX_DISABLE_COMPILE` and other compile, precision, backend, distributed settings | [environment-variables.md](./environment-variables.md) |
+| Environment Variables | `MLX_ENABLE_TF32`, `MLX_CONV_WINOGRAD`, `MLX_DISABLE_COMPILE` and other compile, precision, backend, distributed settings; `mlx.core.config` runtime update | [environment-variables.md](./environment-variables.md) |
 | Exporting Functions | `mx.export_function`, `mx.import_function`, `mx.exporter`, `mx.export_to_dot` for `.mlxfn` files | [export.md](./export.md) |
 | Fast and Custom Kernels | `mlx.core.fast` fused ops (`scaled_dot_product_attention`, `rope`), `metal_kernel`, `cuda_kernel` | [fast-custom-kernels.md](./fast-custom-kernels.md) |
 | FFT | `mlx.core.fft` 1-D, 2-D, N-D transforms, frequency helpers, shifts, `stft` / `istft` | [fft.md](./fft.md) |

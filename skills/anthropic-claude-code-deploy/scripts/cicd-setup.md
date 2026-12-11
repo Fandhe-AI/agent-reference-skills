@@ -6,7 +6,7 @@
 <!-- source: https://code.claude.com/docs/en/code-review-local.md / last verified: 2026-11-14 -->
 <!-- source: https://code.claude.com/docs/en/code-review-pull-requests.md / last verified: 2026-11-14 -->
 <!-- source: https://code.claude.com/docs/en/ultrareview.md / last verified: 2026-11-14 -->
-<!-- source: https://code.claude.com/docs/en/slack.md / last verified: 2026-11-14 -->
+<!-- source: https://code.claude.com/docs/en/slack.md / last verified: 2026-12-10 -->
 
 # cicd-setup
 
@@ -157,25 +157,15 @@ Exit codes: `0` review completed (with or without findings); `1` failed to launc
 
 > **警告**: Running the subcommand yourself counts as consent to the usage-credits billing prompt and to the whole-repository fallback when no merge base exists. After the free runs, a review typically bills about $5 to $25 in usage credits. `claude -p '/code-review ultra'` launches the cloud review and exits without the findings, so use `claude ultrareview` in scripts.
 
-## Slack: Claude Tag の接続とチャンネルメンション
+## Slack: 旧 Claude Code in Slack の終了
 
-```text
-@Claude connect
-```
-
-`@Claude connect` is the command named in the retirement notice that the earlier Claude Code in Slack shows when the workspace is connected to Claude Tag; it is the starting point for connecting the workspace (Claude Tag is available on Team and Enterprise plans), followed by "Set up Claude Tag".
-
-The earlier Claude Code in Slack (documented in `slack.md`) answers channel mentions only from Pro, Max, and Ultra accounts, in workspaces not connected to Claude Tag:
-
-```text
-/invite @Claude
-```
+The earlier Claude Code in Slack is retired. In a workspace that isn't connected to Claude Tag, a mention gets a reply that the workspace isn't set up for Claude Tag:
 
 ```text
 @Claude fix the TypeError in the user dashboard component
 ```
 
-Works only in channels (public or private) via explicit `@Claude` mentions after `/invite @Claude`; does not work in direct messages.
+Team and Enterprise plans use Claude Tag (https://claude.com/docs/claude-tag/overview); Pro, Max, and Ultra plans use Projects or cloud sessions. No setup command remains in the official page (`@Claude connect` and `/invite @Claude` are no longer documented there).
 
 ## GitLab CI/CD: ジョブ定義
 

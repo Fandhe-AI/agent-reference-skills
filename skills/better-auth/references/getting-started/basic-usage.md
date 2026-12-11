@@ -185,7 +185,7 @@ await authClient.twoFactor.verifyTotp({ code: "123456", trustDevice: true });
 - Secure cookies are applied to session management
 - Email verification can be required before sign-in
 - The client method is `twoFactor.verifyTotp` (the v1.7.10 official sample used `verifyTOTP`; corrected upstream in v1.7.23)
-- Source: https://www.better-auth.com/docs/basic-usage (better-auth v1.7.23 docs)
+- Source: https://www.better-auth.com/docs/basic-usage (better-auth v1.7.30 docs)
 
 ## Related
 

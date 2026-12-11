@@ -98,6 +98,37 @@ export class MyAgent extends DurableObject<Env> {
 }
 ```
 
+Failed requests: `onFetchError()` runs after the error is logged, with the request and the thrown value (return nothing to send the default response):
+
+```ts
+import { DurableObject } from "cloudflare:workers";
+import { Lifecycle } from "agents/lifecycle";
+
+export class MyObject extends DurableObject<Env> {
+	readonly lifecycle = Lifecycle.install(this);
+
+	onFetchError(request: Request, error: unknown): Response | undefined {
+		// Show details only in local development.
+		if (this.env.ENVIRONMENT !== "development") return;
+		const detail = error instanceof Error ? error.stack : String(error);
+		return new Response(detail, { status: 500 });
+	}
+}
+```
+
+For a WebSocket upgrade, return either an HTTP error response or a `101` response with your own socket:
+
+```ts
+onFetchError(request: Request, error: unknown): Response | undefined {
+	if (request.headers.get("Upgrade")?.toLowerCase() !== "websocket") return;
+	const pair = new WebSocketPair();
+	pair[1].accept();
+	pair[1].send(JSON.stringify({ error: "unavailable" }));
+	pair[1].close(1011, "Startup failed");
+	return new Response(null, { status: 101, webSocket: pair[0] });
+}
+```
+
 ## Options / Props
 
 Host hooks (optional methods on your class; called inside the host context so `getCurrentAgent()` works):
@@ -106,6 +137,7 @@ Host hooks (optional methods on your class; called inside the host context so `g
 |------|------|---------|-------------|
 | `onStart(props?)` | hook | — | Once per in-memory lifetime, after every capability has started. |
 | `onRequest(request)` | hook | — | For each HTTP request that no capability handled. |
+| `onFetchError(request, error)` | hook | — | When startup, a capability's request or upgrade hook, or `onRequest()` throws. Returns the response to send. See Notes. |
 | `onAlarm()` | hook | — | Once per alarm, after the Lifecycle has run the due jobs. |
 | `onJob(context)` | hook | — | When a job the host pushed through `lifecycle.jobs` comes due. |
 | `onAlarmMemoryLimit(context)` | hook | — | After an alarm ends in a memory-limit reset, after every capability's policy has run. |
@@ -128,6 +160,7 @@ Event handling:
 
 ## Notes
 
+- Failed requests: when startup, a capability's `onRequest()` or `onWebSocketUpgrade()` hook, or the host's `onRequest()` throws, the Lifecycle logs the error with `console.error` and sends a response that does not include it (`500 Internal Server Error` for an HTTP request, a socket that closes at once with code `1011` for an upgrade), because an error's message and stack can reveal internals such as secret names or file paths to unauthenticated callers. Implement `onFetchError()` to send something else; return nothing to send the default. If `onFetchError()` throws, the Lifecycle logs that error and also sends the default; in both cases, if the original thrown value is not an `Error`, the Lifecycle rethrows it to the runtime instead. `error` is whatever was thrown, so narrow it before you read it, and `request` may already have had its body read. `onFetchError()` runs in the object's context, so `getCurrentAgent()` returns the object and the request; after a failed startup `onStart()` has not finished, so do not rely on state it sets up.
 - `Lifecycle.install(this)` installs the `fetch`, `alarm`, `webSocketMessage`, `webSocketClose`, and `webSocketError` handlers. Do not define those methods yourself; if your class already defines one, the Lifecycle leaves it in place and that handler does not run through the Lifecycle. `installHandlers()` throws if called twice. Both forms accept `LifecycleOptions` (one option, `maxAlarmMemoryLimitStrikes`).
 - Startup runs on the first request, alarm, or WebSocket event: resolve the name; each capability `onStart()` in registration order (catch-all last); host `onStart(props)`; then handle the event. It runs inside `blockConcurrencyWhile()`. A warm object skips it. If startup throws, the event fails and the next event retries; while the job queue holds jobs, a fallback alarm also retries startup.
 - After an eviction, deploy, or crash, Lifecycle starts the capabilities again and pending jobs remain in SQLite. It does not checkpoint arbitrary JavaScript or resume a function where it stopped.
@@ -139,6 +172,7 @@ Event handling:
 - Do not call `ctx.storage.setAlarm()` on an object that uses the Lifecycle; push a job instead.
 - Teardown: `disableAlarms()` deletes the alarm and cannot be undone for this instance; `dispose()` runs each capability's `dispose()` in reverse registration order and releases live resources but does not delete stored data. Eviction calls neither.
 - The `Agent` class installs this Lifecycle as its `lifecycle` field and starts it before its public `async` RPC methods run. Durable Object storage/alarm internals: cloudflare-stateful.
+- Source: https://developers.cloudflare.com/agents/runtime/lifecycle/ (cloudflare-docs production 9849621, fetched 2026-12-09)
 
 ## Related
 

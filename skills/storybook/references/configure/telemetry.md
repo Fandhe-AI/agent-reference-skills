@@ -66,6 +66,8 @@ storybook dev --enable-crash-reports
 ## Notes
 
 - Telemetry applies to all CLI commands unless opted out
+- The command you run never contacts the telemetry endpoint itself. Storybook starts one background process (at the first event) and passes each event to it; that process sends the event to `https://storybook.js.org/event-log` and stops by itself once the command has ended and its requests are done (about 30 seconds at most). A command that sends no event starts no background process, which is the case with `--disable-telemetry` or `STORYBOOK_DISABLE_TELEMETRY=1`
+- Source: https://storybook.js.org/docs/configure/telemetry (Storybook v11.0.3, retrieved 2026-12-10)
 - Crash reports send sanitized error data alongside telemetry events
 - Data is anonymized and cannot be traced back to individual users or projects
 

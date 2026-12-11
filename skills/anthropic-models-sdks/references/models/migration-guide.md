@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/about-claude/models/migration-guide / last verified: 2026-10-17 -->
+<!-- source: https://platform.claude.com/docs/en/about-claude/models/migration-guide / last verified: 2026-12-10 -->
 
 # Migration guides
 
@@ -8,7 +8,8 @@ Guides for migrating to the latest Claude models from previous Claude versions. 
 
 | Guide | Page |
 | --- | --- |
-| Claude Fable 5.1 and Claude Mythos 5.1 migration guide | [migration-fable-5-1.md](./migration-fable-5-1.md) |
+| Claude Fable 5.2 and Claude Mythos 5.2 migration guide | [migration-fable-5-2.md](./migration-fable-5-2.md) |
+| Claude Fable 5.1 and Claude Mythos 5.1 migration guide (superseded on the official site by the 5.2 guide) | [migration-fable-5-1.md](./migration-fable-5-1.md) |
 | Claude Opus 5.5 migration guide | [migration-opus-5-5.md](./migration-opus-5-5.md) |
 | Claude Sonnet 5.5 migration guide | [migration-sonnet-5-5.md](./migration-sonnet-5-5.md) |
 | Claude Haiku 5.5 migration guide | [migration-haiku-5-5.md](./migration-haiku-5-5.md) |
@@ -27,7 +28,7 @@ response = client.messages.create(
 
 ## Notes
 
-- Claude Fable 5 is legacy (successor: Claude Fable 5.1). For migrating from Fable 5, see `migration-fable-5-1.md`. Claude Opus 5 and Claude Sonnet 5 are likewise legacy; see `migration-opus-5-5.md` and `migration-sonnet-5-5.md`.
+- Claude Fable 5 and Claude Fable 5.1 are legacy (successor: Claude Fable 5.2). For migrating from Fable 5 or Fable 5.1, see `migration-fable-5-2.md` (the earlier 5.1-specific guide is `migration-fable-5-1.md`). Claude Opus 5 and Claude Sonnet 5 are likewise legacy; see `migration-opus-5-5.md` and `migration-sonnet-5-5.md`.
 - The `/claude-api migrate` command in Claude Code can automate model migrations, applying model ID swaps, parameter changes, prefill replacements, and effort calibration across codebases, then producing verification checklists.
 - Migration checklist summary: update model name; remove/update thinking configuration as needed; audit and remove sampling parameters; review and re-tune prompts for behavioral changes; handle new safety features (refusals, classifiers); re-baseline costs and latency; update `max_tokens` for token counting changes; consider new features (task budgets, fallbacks, mid-conversation tools).
 - Previous-generation guidance (content of this page before the hub restructure, kept for reference):
@@ -36,10 +37,12 @@ response = client.messages.create(
   - Claude Opus 5, from Opus 4.8: requests without `thinking` run with adaptive thinking; `thinking: {type: "disabled"}` with effort `xhigh`/`max` returns 400; prompt cache minimum 512 tokens (down from 1,024).
   - Claude Opus 5, from Opus 4.6 and earlier: `thinking: {type: "enabled", budget_tokens: N}` returns 400; thinking on by default; disabling thinking capped at `high` effort; `temperature`, `top_p`, `top_k` return 400; thinking content omitted by default (set `thinking.display: "summarized"`); new tokenizer uses 1x-1.35x more tokens (up to ~35% more); prefill returns 400; high-resolution images up to 2,576px on the long edge.
   - Effort levels: `max`, `xhigh`, `high` (default), `medium`, `low`.
+- Source: https://platform.claude.com/docs/en/about-claude/models/migration-guide (retrieved 2026-12-10).
 
 ## Related
 
 - [Models overview](./overview.md)
+- [Migrating to Claude Fable 5.2 / Mythos 5.2](./migration-fable-5-2.md)
 - [Migrating to Claude Fable 5.1 / Mythos 5.1](./migration-fable-5-1.md)
 - [Migrating to Claude Opus 5.5](./migration-opus-5-5.md)
 - [Migrating to Claude Sonnet 5.5](./migration-sonnet-5-5.md)

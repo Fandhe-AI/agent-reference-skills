@@ -2,7 +2,7 @@
 source: https://developers.cloudflare.com/pages/how-to/www-redirect/
 ---
 
-# Redirecting www to domain apex
+# Redirect www to domain apex
 
 Redirect `www.example.com` to the apex domain with a Bulk Redirect and a proxied DNS record.
 
@@ -22,7 +22,7 @@ DNS record: Type A, Name www, IPv4 address 192.0.2.1, Proxy status Proxied
 Verify after propagation:
 
 ```sh
-curl --head -i https://www.example.com/
+curl -I https://www.example.com/
 ```
 
 ## Options / Props
@@ -40,6 +40,7 @@ curl --head -i https://www.example.com/
 - Assumes a custom domain is already attached to the Pages project.
 - Steps: **Bulk Redirects** page > create list > create rule; then **DNS** > create the `www` record. Inspect the `location` header and status code of the curl output.
 - `192.0.2.1` is a placeholder address; the record must be proxied so the redirect runs at Cloudflare.
+- Source: https://developers.cloudflare.com/pages/how-to/www-redirect/ (fetched 2026-12-10, cloudflare-docs 9849621)
 
 ## Related
 

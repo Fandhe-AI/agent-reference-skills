@@ -18,7 +18,7 @@ JSONC (comments/trailing commas):
 
 ### `entry`
 
-Array of glob patterns for entry files. Prefix `!` for negation.
+Array of glob patterns for entry files. Prefix `!` for negation. Suffix `!` to also use a pattern in production mode.
 
 ```json
 { "entry": ["src/index.ts", "scripts/*.ts", "!scripts/except.ts"] }
@@ -26,7 +26,7 @@ Array of glob patterns for entry files. Prefix `!` for negation.
 
 ### `project`
 
-Array of glob patterns for project files.
+Array of glob patterns for project files. Suffix `!` to also use a pattern in production mode.
 
 ```json
 { "project": ["src/**/*.ts", "scripts/**/*.ts"] }
@@ -219,7 +219,7 @@ Fine-grained:
 { "includeEntryExports": true }
 ```
 
-Reports unused exports in entry source files (not config files). Entry files configured by plugins and entry files discovered only through `package.json` scripts are excluded; add the latter to `entry` to include their exports.
+Reports unused exports in entry source files (not config files). Entry files configured by plugins and entry files discovered only through `package.json` scripts are excluded; add the latter to `entry` to include their exports, with `!` for production files.
 
 ### `includeSubpathExports`
 
@@ -246,4 +246,4 @@ Suffix `!` on ignore patterns enables production-only mode.
 ## Notes
 
 - Configuration validation was changed from Zod to handwritten validation in 6.45.0 (GitHub release `knip@6.45.0`); the documented options are unchanged
-- Source: https://knip.dev/reference/configuration (knip@6.45.1 docs, retrieved 2026-11-14)
+- Source: https://knip.dev/reference/configuration (knip@6.55.0 docs, retrieved 2026-12-10)

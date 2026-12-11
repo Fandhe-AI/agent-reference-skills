@@ -128,6 +128,13 @@ Ways to pass parameters:
 - Adapted from the official docs: the first `fetch` example now requires a bearer token (`TRIGGER_TOKEN`, rejected when unset) because the official handler creates an instance for any caller.
 - Treat `event.payload` and `waitForEvent` payloads as untrusted input: validate their shape at run time (inside a step) before acting on them.
 - The typing snippet above is verbatim from the official page; `WorkflowEntrypoint` is shown without type arguments there, so add `<Env>` if you read bindings.
+- Parameters can be passed in three ways: as the optional argument to `create` on a Workflow binding or on `ctx.exports.<ClassName>`, via the command line (`wrangler` or `cf`), and through `step.waitForEvent`. With the Cloudflare CLI, set `params` in the JSON request body of `cf workflows instances create`; `--params` passes a string, and the CLI passes any leading `@` in the string through literally.
+
+```sh
+cf workflows instances create workflows-starter --body '{"params":{"some":"data"}}'
+```
+- When an instance is created by a cron schedule configured on a Workflow, `event.schedule` includes the cron expression and the scheduled trigger time.
+- Source: https://developers.cloudflare.com/workflows/build/events-and-parameters/index.md (cloudflare-docs production 9849621, fetched 2026-12-10)
 
 ## Related
 

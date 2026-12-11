@@ -1,5 +1,5 @@
 ---
-source: https://docs.rs/fandhe-ai/0.14.0/fandhe_ai/compat/enum.Callback.html
+source: https://docs.rs/fandhe-ai/0.17.2/fandhe_ai/compat/enum.Callback.html
 ---
 
 # compat: Callback / EarlyStopping / ModelCheckpoint / ロガー
@@ -81,7 +81,7 @@ model.load_state_dict(swa.raw_state_dict().unwrap()).unwrap();
 - `Callback::Swa` は epoch 末（validation・epoch 末 callbacks より前。それらは生の重みで実行する）に、`epochs_seen >= swa_start`（0 始まり。PyTorch の `epoch > swa_start` とは 1 ずれる。`epochs_seen` は fit をまたいで通算）の epoch の生の重みで等重み平均を更新し、fit が `Ok` で終わったとき（学習打ち切りを含む）モデルの重みを平均化重みで上書きする（`Err` 終了では上書きしない）。`epochs_seen >= swa_start` の epoch は epoch 開始時（`LrSchedule` の同期後）に `SwaLr` の学習率を optimizer へ書き `history.lr` に記録する（基準 lr は区間に入った最初の epoch 開始時の `optimizer.lr()`。`LrSchedule` と併用した場合は SWA 区間で SWA が優先し、`LrSchedule` の内部カウンタは進む。fit 終了後の optimizer の lr は最後にアニールした値のまま）。基準 lr が非有限・0 以下になった場合は fit 中に `InvalidArgument`
 - `Callback::Swa` の併用拒否（fit 開始前に `InvalidArgument`。モデル・compile 状態・callback は不変）: `Callback::Swa` の複数指定・`Optimizer::Lbfgs`・カスタム train_step フック・`compile_with_amp`・`Callback::Ema` との併用・`EarlyStopping::restore_best_weights(true)` との併用・`set_lr` 非対応 optimizer（`RmsProp` / `Adagrad` / `Lamb`）・param groups 設定時。`ModelCheckpoint` と restore 無効の `EarlyStopping` は併用できる。`BatchNorm` の running 統計は平均化されない
 - 継続 fit: 次の fit の開始時、モデルの重みが前回の平均化重みと bit 一致なら退避から生の重みを書き戻して継続し、利用者が重みを変えていれば退避を破棄して現在の重みから継続する
-- Source: https://docs.rs/fandhe-ai/0.14.0/fandhe_ai/compat/struct.SwaCallback.html（0.14.0, 取得日 2026-11-14）
+- Source: https://docs.rs/fandhe-ai/0.17.2/fandhe_ai/compat/struct.SwaCallback.html（0.17.2, 取得日 2026-12-10）
 - 対象外: ユーザー定義 callback、`TerminateOnNaN` 相当（非有限は `ReduceLrOnPlateau::step` の拒否で fail-closed に停止）、バッチ単位のスケジューリング（epoch 単位のみ）
 
 ## Related

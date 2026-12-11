@@ -16,7 +16,7 @@ class CalendarEvent(BaseModel):
 
 
 response = client.responses.parse(
-    model="gpt-6-astra",
+    model="gpt-6.2-astra",
     input=[
         {"role": "system", "content": "Extract the event information."},
         {

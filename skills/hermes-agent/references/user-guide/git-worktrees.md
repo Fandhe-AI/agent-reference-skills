@@ -54,7 +54,7 @@ worktrees:
 - Each worktree writes checkpoints under a different shadow hash derived from its path, so `/rollback` is independent per worktree.
 - Cleanup: `git worktree remove ../repo-feature` refuses with uncommitted changes unless forced; it does not delete the branch. `~/.hermes/checkpoints/` data is not pruned automatically on removal.
 - Avoid running Hermes from the bare repo root when using worktrees.
-- Source: https://hermes-agent.nousresearch.com/docs/user-guide/git-worktrees (pinned to v0.23.1)
+- Source: https://hermes-agent.nousresearch.com/docs/user-guide/git-worktrees (v1.0.0, retrieved 2026-12-09)
 
 ### Migration (v0.22 -> v0.23)
 

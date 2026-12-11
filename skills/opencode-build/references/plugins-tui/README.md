@@ -12,7 +12,7 @@
 | Attention | System notifications and sounds | [attention.md](./attention.md) |
 | Theme and renderer | Theme tokens, OpenTUI renderer, 0.5 migration | [theme-and-renderer.md](./theme-and-renderer.md) |
 | Solid components | `usePlugin` inside JSX | [solid-components.md](./solid-components.md) |
-| Markdown | Fenced-code renderer registration | [markdown.md](./markdown.md) |
+| Markdown | Fenced-code and inline math renderer registration | [markdown.md](./markdown.md) |
 | Commands and keymaps | Keymap layers, palette and slash commands | [commands-and-keymaps.md](./commands-and-keymaps.md) |
 | Storage | Durable and memory storage | [storage.md](./storage.md) |
 | Dialogs and toasts | alert / confirm / prompt / select dialogs, toasts | [dialogs-and-toasts.md](./dialogs-and-toasts.md) |

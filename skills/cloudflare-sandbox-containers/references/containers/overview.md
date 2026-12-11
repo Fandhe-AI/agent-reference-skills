@@ -79,6 +79,42 @@ export async function startAndWaitForPort(container, options) {
 }
 ```
 
+`cloudflare.config.ts` (Cloudflare CLI; deploy with `cf deploy`):
+
+Adapted (not in the official docs): `worker.env` adds `bindings.durableObject(...)` for `env.MY_CONTAINER`, which the Worker handler reads; the official config declares only `worker.exports`.
+
+```ts
+import { bindings, defineConfig, defineContainer, exports } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+const myContainer = defineContainer({
+	name: "my-container",
+	image: { dockerfile: "./Dockerfile" },
+	maxInstances: 5,
+});
+
+export default defineConfig({
+	worker: {
+		name: "container-starter",
+		entrypoint,
+		compatibilityDate: "$today",
+		exports: {
+			MyContainer: exports.durableObject({
+				storage: "sqlite",
+				container: myContainer,
+			}),
+		},
+		env: {
+			MY_CONTAINER: bindings.durableObject({
+				worker: "container-starter",
+				exportName: "MyContainer",
+			}),
+		},
+	},
+	containers: [myContainer],
+});
+```
+
 Wrangler configuration (`wrangler.jsonc`; `compatibility_date` is the date the docs were written, set it to today):
 
 ```jsonc
@@ -114,16 +150,17 @@ Wrangler configuration (`wrangler.jsonc`; `compatibility_date` is the date the d
 
 ## Notes
 
+- Adapted from the official docs: the page's `cloudflare.config.ts` declared the Durable Object classes only under `worker.exports`, but the Worker handler reads them from `env`; `worker.env` now carries matching `bindings.durableObject({ worker, exportName })` entries (same shape as `samples/bidirectional-grpc.md`).
 - Use cases: resource-intensive applications (many CPU cores, large memory or disk), software needing a full filesystem, specific runtime or Linux-like environment, and existing tools distributed as container images.
-- Runtime model: each instance runs in its own VM. A Worker receives inbound HTTP and routes it to the container, so the container is not exposed directly to end users. See architecture.md.
+- Runtime model: each instance runs in its own VM. A Worker receives inbound HTTP (and, in public beta, raw TCP connections through a Spectrum application and the Worker's `connect()` handler, which supports protocols such as bidirectional gRPC; see samples/bidirectional-grpc.md) and routes it to the container, so the container is not exposed directly to end users. See architecture.md.
 - A container can start on its first request, so that request may take longer. Treat the local disk as temporary; persist data in Durable Object storage or KV, R2, D1 bindings (see workers-connections.md).
-- Sizing and placement: pick a predefined or custom instance size (see limits.md, pricing.md); constrain placement by region or jurisdiction (see placement.md).
+- Sizing and placement: pick a predefined or custom instance size (see limits.md, pricing.md); when a Durable Object starts a Container, Cloudflare selects a suitable location from request routing, available capacity, and image availability, and the Container and its Durable Object may run in different locations. With the `durable_object` policy, the Durable Object's jurisdiction determines eligible locations; application-level region and jurisdiction constraints apply to the `default` policy (see placement.md).
 - The Worker snippet is `Adapted from the official docs`: the original did `const { "session-id": sessionId } = await request.json()` and used it as the instance name, which trusts an unverified identity. If you need per-session instances, authenticate the caller first and validate or sign the session ID.
 - `startAndWaitForPort` calls `container.start()` without options, which is valid only with the `default` scheduling policy; with `durable_object` pass `image` and `enableInternet` (see durable-object-container.md).
-- Wrangler `containers` config keys are summarized in wrangler-configuration.md; the cloudflare-wrangler skill owns the full key table.
+- `cloudflare.config.ts` (`defineContainer()`) and Wrangler `containers` config keys are summarized in wrangler-configuration.md; the cloudflare-wrangler skill owns the full key table.
 - Control containers from a Durable Object with `ctx.container` (the Durable Object Container API).
 - Migration: the `@cloudflare/containers` package and its `Container` class are deprecated; see api-comparison.md.
-- Source: https://developers.cloudflare.com/containers/ and https://developers.cloudflare.com/containers/concepts/ (cloudflare-docs production 34d908a, fetched 2026-11-14).
+- Source: https://developers.cloudflare.com/containers/ and https://developers.cloudflare.com/containers/concepts/ (cloudflare-docs production `9849621`, fetched 2026-12-10).
 
 ## Related
 

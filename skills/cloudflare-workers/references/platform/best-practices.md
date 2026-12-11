@@ -1,5 +1,5 @@
 ---
-source: https://developers.cloudflare.com/workers/best-practices/workers-best-practices/
+source: https://developers.cloudflare.com/workers/best-practices/
 ---
 
 # Workers Best Practices
@@ -559,6 +559,7 @@ describe("KV operations", () => {
 - The Vitest plugin injects `nodejs_compat` automatically; confirm your Wrangler config includes it if code relies on Node.js built-ins.
 - Hyperdrive requires `nodejs_compat` for driver support; create a new client per request.
 - Source snippet dates (`compatibility_date`) are generated on the fetch date (2026-11-03).
+- Source: https://developers.cloudflare.com/workers/best-practices/ (cloudflare-docs production 9849621, fetched 2026-12-10)
 
 ## Related
 

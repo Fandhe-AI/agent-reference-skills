@@ -10,7 +10,7 @@ Using uv in GitLab CI/CD: the uv Docker image, cache persistence, and the `uv pi
 
 ```yaml
 variables:
-  UV_VERSION: "0.13.8"
+  UV_VERSION: "0.13.13"
   PYTHON_VERSION: "3.12"
   BASE_LAYER: trixie-slim
   # GitLab CI creates a separate mountpoint for the build directory,

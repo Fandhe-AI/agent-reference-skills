@@ -83,7 +83,7 @@ Key options for `pveum user token add`:
 | Name | Type | Description |
 |------|------|-------------|
 | `--privsep` | boolean | Separate token privileges from user (default: 1) |
-| `--expire` | integer | Token expiry timestamp |
+| `--expire` | integer | Token expiry timestamp (0 = no expiry, or the maximum lifetime if the datacenter token policy sets `default-to-max-lifetime`) |
 
 ## Notes
 
@@ -92,6 +92,9 @@ Key options for `pveum user token add`:
 - API tokens with `--privsep 1` (default) are limited to the permissions explicitly granted via ACL, independent of the owning user's rights.
 - `pveum realm sync` is available for LDAP, AD, and OpenID realms.
 - Roles are sets of privileges; built-in roles include `Administrator`, `PVEVMAdmin`, `PVEDatastoreAdmin`, etc.
+- `pveum user token modify <userid> <tokenid> --expire <timestamp> --regenerate 1` rotates a token in place when the datacenter `token-policy` sets `allow-extension-on-regenerate`; the new secret is shown once.
+- Pools can also contain SDN VNets: `pveum pool modify <poolid> --type network ...` (`--type <lxc|network|qemu|storage>`), with `--network vnet/<zone>/<vnet>[/<tag>|/*]`; all nodes must run pve-manager 9.2.34 or newer.
+- Source: https://pve.proxmox.com/pve-docs/pveum.1.html (pve-docs 9.3.1, git.proxmox.com pve-docs commit fd588bc, retrieved 2026-12-10)
 
 ## Related
 

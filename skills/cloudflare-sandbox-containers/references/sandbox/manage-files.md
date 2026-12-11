@@ -164,8 +164,53 @@ export class MyContainer extends DurableObject<Env> {
 }
 ```
 
+`cloudflare.config.ts` (Cloudflare CLI):
+
+Adapted (not in the official docs): `worker.env` adds `bindings.durableObject(...)` for `env.MY_CONTAINER`, which the Worker handler reads; the official config declares only `worker.exports`.
+
+```ts
+import { bindings, defineConfig, defineContainer, exports } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+const myContainer = defineContainer({
+	name: "sandbox-linux-mycontainer",
+	schedulingPolicy: "durable-object",
+	images: {
+		workspace: {
+			dockerfile: "./Dockerfile",
+		},
+	},
+});
+
+export default defineConfig({
+	worker: {
+		name: "sandbox-linux",
+		entrypoint,
+		compatibilityDate: "$today",
+		compatibilityFlags: ["nodejs_compat"],
+		observability: {
+			enabled: true,
+		},
+		exports: {
+			MyContainer: exports.durableObject({
+				storage: "sqlite",
+				container: myContainer,
+			}),
+		},
+		env: {
+			MY_CONTAINER: bindings.durableObject({
+				worker: "sandbox-linux",
+				exportName: "MyContainer",
+			}),
+		},
+	},
+	containers: [myContainer],
+});
+```
+
 ## Notes
 
+- Adapted from the official docs: the page's `cloudflare.config.ts` declared the Durable Object classes only under `worker.exports`, but the Worker handler reads them from `env`; `worker.env` now carries matching `bindings.durableObject({ worker, exportName })` entries (same shape as `samples/bidirectional-grpc.md`).
 - `writeFile()` streams the upload and `readFile()` streams the output file; neither holds a whole file in Durable Object memory. `output()` holds only what `gzip` prints. A Linux failure such as a full disk throws `SandboxFileError` with `code` such as `ENOSPC`.
 - Other `Files` methods take the same `cwd` option: `readDirectory()`, `stat()`, `mkdir()`, `rename()`, `remove()` (a directory needs `recursive: true`). Compressed files stay in `/workspace` until the instance stops; call `remove()` after the caller has read the response to delete sooner.
 - The path check applies only to the request path and does not isolate files inside the sandbox: code there can create a symbolic link in `/workspace` that points elsewhere. The `user` option (`"1000:1000"`) sets ownership of files `Files` creates and does not narrow access.

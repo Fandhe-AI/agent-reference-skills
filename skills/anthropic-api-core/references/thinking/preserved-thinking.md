@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/build-with-claude/preserved-thinking / last verified: 2026-10-17 -->
+<!-- source: https://platform.claude.com/docs/en/build-with-claude/preserved-thinking / last verified: 2026-12-10 -->
 
 # Preserved thinking
 
@@ -142,6 +142,10 @@ Per-message effort (requires `mid-conversation-output-config-2026-07-01`):
 - With `inline-tools-2026-09-15`, `tool_addition` can carry `{"type": "tool_definition", "definition": {...}}`; keep at least one non-deferred tool in `tools` or the first inline tool costs one full prompt cache miss. Token counting runs the same prefix check and returns the same 400.
 - Libraries/proxies: pass through `anthropic-beta` and `thinking.block_binding`, return `input_transformations`, leave `role: "system"` messages in place, use `tool_choice: {"type": "none"}` instead of removing `tools`, and log any retry that strips thinking.
 - Nothing changes if Claude Code, claude.ai, Claude Managed Agents, or the Claude Agent SDK builds the requests. To audit an integration, log `input_transformations` each turn and run sessions with `"error"` set in CI; the bundled Claude API skill command `/claude-api preserved-thinking-migration` automates the check.
+- Claude Fable 5.2 and Claude Mythos 5.2 (2026-11-09): with `prefix_mismatch_behavior` unset, a request that fails the prefix check gets a 400 error on every account (so does Claude Mythos 5.1). On Fable 5.1, Opus 5.5, Sonnet 5.5, and Haiku 5.5 an unset request may get a 400 error or no error (failing blocks then reach the model and are billed). On Amazon Bedrock and Claude Models on Google Cloud (Google managed) the 400 applies to accounts / projects that first used Claude there on or after August 31, 2026. Message Batches items that leave it unset get no error and the API can drop the failing blocks.
+- Thinking blocks from Fable 5.2, Mythos 5.2, Sonnet 5.5, and Haiku 5.5 are account-bound: another account's request drops them silently. Fable 5.2 and Mythos 5.2 require 30-day data retention. No other model reads Fable 5.2 / Mythos 5.2 blocks; switching models drops them with no error and the history is unchanged, so switching back reads them again. With preserved thinking, `thinking: {"type": "enabled"}` is a 400 error.
+- To find unnoticed failures in production, send the `thinking-binding-controls-2026-08-01` header with `prefix_mismatch_behavior` unset and log `input_transformations` (`thinking_mismatch_allowed` entries). Sub-pages (not separately collected): prefix-checks, change-tools-or-instructions, and fix-bound-to-a-different-conversation under https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/.
+- Source: https://platform.claude.com/docs/en/build-with-claude/preserved-thinking, https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks (retrieved 2026-12-10)
 
 ## Related
 

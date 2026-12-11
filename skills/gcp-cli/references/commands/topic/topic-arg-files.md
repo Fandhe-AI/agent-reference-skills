@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud topic arg-files
 
+Adapted (not in the official docs): in this help text, the `arg-files` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud topic arg-files - supplementary help for arg-files to be used with
@@ -86,7 +88,8 @@ EXAMPLES
     To invoke this test, run:
 
         $ gcloud firebase test android run \
-            excelsior_args.yaml:quick-robo-test
+            excelsior_args.yaml:quick-robo-test \
+            --project=PROJECT_ID
 
     To select which device(s) you wish to test against in an argument file, use
     device: to specify one or more devices, with each device having one or more
@@ -139,7 +142,8 @@ EXAMPLES
     excelsior_args.yaml, you may invoke the test by running:
 
         $ gcloud firebase test android run \
-            excelsior_args.yaml:robo-test-with-login
+            excelsior_args.yaml:robo-test-with-login \
+            --project=PROJECT_ID
 
     Here is a slightly more complicated example which demonstrates composition
     of argument groups using the legacy device dimension arguments (device: is
@@ -165,14 +169,16 @@ EXAMPLES
 
     To invoke this test matrix, run:
 
-        $ gcloud firebase test android run excelsior_args.yaml:unit-tests
+        $ gcloud firebase test android run excelsior_args.yaml:unit-tests \
+            --project=PROJECT_ID
 
     To run these unit tests with the same locales and os-version-ids, but
     substituting a sampling of three physical Android devices instead of the
     single virtual NexusLowRes device, run:
 
         $ gcloud firebase test android run excelsior_args.yaml:unit-tests \
-            --device-ids shamu,htc_m8,g3
+            --device-ids shamu,htc_m8,g3 \
+            --project=PROJECT_ID
 
     In the last example, the --device-ids argument on the command line
     overrides the device-ids: specification inside the arg-file because
@@ -204,8 +210,9 @@ NAME
 
 ## Notes
 
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `arg-files` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/topic/arg-files (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

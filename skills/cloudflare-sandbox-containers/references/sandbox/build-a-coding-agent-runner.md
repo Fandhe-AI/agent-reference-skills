@@ -128,6 +128,48 @@ export class AgentSandbox extends DurableObject<Env> {
 }
 ```
 
+`cloudflare.config.ts` (Cloudflare CLI):
+
+```ts
+import { bindings, defineConfig, defineContainer, exports } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+const agentSandbox = defineContainer({
+	name: "sandbox-coding-agent-agentsandbox",
+	schedulingPolicy: "durable-object",
+	images: {
+		agent: {
+			dockerfile: "./Dockerfile",
+		},
+	},
+});
+
+export default defineConfig({
+	worker: {
+		name: "sandbox-coding-agent",
+		entrypoint,
+		compatibilityDate: "$today",
+		compatibilityFlags: ["nodejs_compat"],
+		observability: {
+			enabled: true,
+		},
+		env: {
+			AI_GATEWAY_ACCOUNT_ID: bindings.text("<ACCOUNT_ID>"),
+			AI_GATEWAY_ID: bindings.text("default"),
+			MODEL: bindings.text("claude-sonnet-5"),
+			AI_GATEWAY_TOKEN: bindings.secret(),
+		},
+		exports: {
+			AgentSandbox: exports.durableObject({
+				storage: "sqlite",
+				container: agentSandbox,
+			}),
+		},
+	},
+	containers: [agentSandbox],
+});
+```
+
 ## Notes
 
 - Project layout: `Dockerfile` (see the claude-code page), `wrangler.jsonc` (`nodejs_compat`, vars `AI_GATEWAY_ACCOUNT_ID` / `AI_GATEWAY_ID` / `MODEL`, `secrets.required: ["AI_GATEWAY_TOKEN"]`, container class `AgentSandbox` with image `agent`, Durable Object binding `SANDBOX`), `src/outbound.ts`, `src/sandbox.ts`, `src/index.ts`. Prerequisites: an authenticated AI Gateway with a token that has the **Run** permission, Anthropic credentials in the gateway, your account ID, and Docker running for `wrangler deploy`. Install `@cloudflare/sandbox` and `zod`; the `cloudflare/sandbox` image tag must match the package version.

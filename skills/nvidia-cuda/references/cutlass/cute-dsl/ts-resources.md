@@ -10,14 +10,11 @@ class InputGmemResource(MemoryResource):
     source_tensor: cute.Tensor
     num_entries: cutlass.Int32
     num_warps: int
-    item: cutlass.Constexpr[TaskLocalVariable] = TaskLocalVariable.uninitialized()
-
-    def __post_init__(self) -> None:
-        self.item = TaskLocalVariable(
-            dtype=cutlass.Int16,
-            default=cutlass.Int16(0),
-            docs="Input element loaded for the current grid-stride iteration.",
-        )
+    item: cutlass.Constexpr[TaskLocalVariable] = TaskLocalVariable.declare(
+        dtype=cutlass.Int16,
+        default=cutlass.Int16(0),
+        docs="Input element loaded for the current grid-stride iteration.",
+    )
 
     @consumer_work(returns=item)
     @cute.jit
@@ -58,7 +55,7 @@ def schedule_fn(input_gmem: InputGmemResource,
 | `@consumer_work` | Method that reads data out of the resource. |
 | `pipeline_config=` | Optional; attaches a pipeline that guards storage. A non-pipelined resource (e.g. coordinate-only GMEM input) has no barriers. |
 | `get_smem_requirements()` / `get_tmem_requirements()` | Return the `SmemAllocation` / `TmemAllocation` objects the resource allocates. |
-| `TaskLocalVariable` | Token carrying a value from a consumer work method to a producer work method through the schedule. |
+| `TaskLocalVariable` | Token carrying a value from a consumer work method to a producer work method through the schedule. Declare with `TaskLocalVariable.declare(dtype=..., default=..., docs=...)` (4.9; creates independent metadata per resource instance). |
 | `WorkAttr.AUXILIARY` | Marks helper work that does not touch the data payload; the verifier ignores it for ordering and pipeline checks. |
 | `StageInfo.loop_offset` | Current `domain_loop` iteration. |
 | `StageInfo.stage_idx` | Active pipeline stage, or `None` for unpipelined work. |
@@ -121,7 +118,8 @@ def schedule_fn(input_gmem: InputGmemResource,
           gmem_d.store(t2r_rmem=t2r_rmem, subtile_idx=subtile_idx)
       tmem_c.release()
   ```
-- Document version: CUTLASS v4.8.0 — [Resources](https://docs.nvidia.com/cutlass/latest/media/docs/pythonDSL/ts_general/ts_resources.html) (source: [ts_resources.rst](https://github.com/NVIDIA/cutlass/blob/v4.8.0/media/docs/pythonDSL/ts_general/ts_resources.rst))
+- Task-local variable declaration (4.9): a class attribute declared with `TaskLocalVariable.declare(...)` replaces the 4.8 pattern of `TaskLocalVariable.uninitialized()` plus binding in `__post_init__`. Use `TaskLocalVariable.uninitialized()` followed by assignment in `__post_init__` only when the dtype or default depends on constructor arguments. Declaration steps: declare the attribute, mark the consumer `@consumer_work(returns=item)` and return the value, pass the returned token through the schedule body, give the producer a matching parameter (e.g. `data`).
+- Source: https://github.com/NVIDIA/cutlass/blob/v4.9.0/media/docs/pythonDSL/ts_general/ts_resources.rst (tag v4.9.0, retrieved 2026-12-10; official page https://docs.nvidia.com/cutlass/latest/media/docs/pythonDSL/ts_general/ts_resources.html)
 
 ## Related
 

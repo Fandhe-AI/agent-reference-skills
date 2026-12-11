@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/cli-sdks-libraries/overview / last verified: 2026-11-14 -->
+<!-- source: https://platform.claude.com/docs/en/cli-sdks-libraries/overview / last verified: 2026-12-10 -->
 
 # CLI, SDKs, and libraries
 
@@ -21,20 +21,21 @@ For the full API specification, see the API reference (`/docs/en/api/overview`).
 
 - The CLI, client SDKs, and libraries are for calling the Claude API yourself: you send each request and handle each response. Claude Code, the Claude Agent SDK, and Claude Managed Agents work at a higher level, providing the agent loop, tool execution, and runtime.
 - Client SDKs: Python, TypeScript, C#, Go, Java, PHP, Ruby.
+- Terraform provider (beta): `anthropics/anthropic` manages Claude Platform resources, such as workspaces and agents, as code (see `terraform-provider.md`).
 - Libraries and integrations: Apple Foundation Models (Swift package for `LanguageModelSession`), OpenAI SDK compatibility.
 
 ### Latest versions
 
 | Tool | Latest version | Package |
 | --- | --- | --- |
-| ant CLI | `2.9.0` | `github.com/anthropics/anthropic-cli` |
-| Python | `2.8.0` | `anthropic` on PyPI |
-| TypeScript | `1.8.0` | `@anthropic-ai/sdk` |
-| C# | `13.8.0` | `Anthropic` |
-| Go | `2.9.0` | `github.com/anthropics/anthropic-sdk-go/v2` |
-| Java | `3.8.0` | `com.anthropic:anthropic-java` |
-| PHP | `1.8.0` | `anthropic-ai/sdk` |
-| Ruby | `2.8.0` | `anthropic` on RubyGems |
+| ant CLI | `2.18.0` | `github.com/anthropics/anthropic-cli` |
+| Python | `2.19.0` | `anthropic` on PyPI |
+| TypeScript | `1.19.0` | `@anthropic-ai/sdk` |
+| C# | `13.19.0` | `Anthropic` |
+| Go | `2.20.0` | `github.com/anthropics/anthropic-sdk-go/v2` |
+| Java | `3.19.0` | `com.anthropic:anthropic-java` |
+| PHP | `1.19.0` | `anthropic-ai/sdk` |
+| Ruby | `2.19.0` | `anthropic` on RubyGems |
 
 The same versions are available as JSON at `https://platform.claude.com/docs/sdk-versions.json`.
 
@@ -46,3 +47,4 @@ The same versions are available as JSON at `https://platform.claude.com/docs/sdk
 - [SDK middleware](./middleware.md)
 - [OpenAI SDK compatibility](./openai-sdk-compat.md)
 - [Apple Foundation Models](./apple-foundation-models.md)
+- [Terraform provider](./terraform-provider.md)

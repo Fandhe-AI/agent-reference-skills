@@ -143,7 +143,7 @@ export const auth = betterAuth({
 - Private key JWT: enable `private_key_jwt` on the Vercel App and configure its **JWKS URL**. `getClientAssertion` is called for each token exchange with the client ID, token endpoint, and grant type. Omit `clientSecret`
 - Vercel KMS signing: create a KMS issuer in the team's **Key Management** settings, add a project grant for the intended project and environments, set the JWKS URL to `https://kms.vercel.com/<issuerId>/jwks.json`, install `@vercel/kms`, and sign a fresh assertion inside `getClientAssertion` (a request context is required). KMS sets `kid`, `iat`, `nbf`, and `exp`; `iss` and `sub` must be the OAuth client ID rather than the KMS issuer URL; use a lifetime of at most 60 seconds
 - `createPrivateKeyJwtClientAssertionGetter` (`better-auth/oauth2`) accepts local key material and does not call KMS. `expiresIn` defaults to 120 seconds (set `60` to override); set `kid` to the matching public key's ID in your JWKS (Vercel requires it when the JWKS has more than one key). Keep private keys on the server and publish only public keys
-- Source: https://www.better-auth.com/docs/authentication/vercel (better-auth v1.7.23 docs)
+- Source: https://www.better-auth.com/docs/authentication/vercel (better-auth v1.7.30 docs)
 
 ## Related
 

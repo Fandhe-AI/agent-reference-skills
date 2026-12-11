@@ -48,10 +48,10 @@ secrets:
 | enabled | false | Master switch |
 | access_token_env | BWS_ACCESS_TOKEN | Env var holding the bootstrap token |
 | project_id | "" | Project UUID to sync from |
-| server_url | "" | Empty = US Cloud; `https://vault.bitwarden.eu` for EU; own URL for self-hosted (passed as `BWS_SERVER_URL`) |
+| server_url | "" | Empty = US Cloud; `https://vault.bitwarden.eu` for EU; own URL for self-hosted (passed as `BWS_SERVER_URL`). Must be `https://` (plaintext `http://` only for `localhost`); a non-conforming inherited `BWS_SERVER_URL` is dropped with a warning |
 | cache_ttl_seconds | 300 | Fetch result reuse; 0 disables fresh-cache reuse |
 | encrypted_cache.enabled | false | AES-GCM cache at `~/.hermes/bws_cache.enc.json` |
-| encrypted_cache.max_stale_seconds | 0 | Max age of encrypted cache usable after network/timeout failures; auth failures never use stale secrets |
+| encrypted_cache.max_stale_seconds | 0 | Max age of encrypted cache usable after network/timeout/rate-limit/server-error failures; auth failures never use stale secrets |
 | override_existing | true | Bitwarden values overwrite env |
 | auto_install | true | Request the PM-pinned `bws` package when absent |
 
@@ -63,7 +63,8 @@ secrets:
 - Binary: a `bws` on `PATH` is honored before PM selection; PM verifies SHA-256 from `pm/lock.json` and a mismatch aborts installation.
 - Not recommended for single-machine setups, air-gapped environments, or CI/CD with existing secret injection.
 - Also usable as the egress proxy credential source (`hermes egress setup --from-bitwarden`).
-- Source: https://hermes-agent.nousresearch.com/docs/user-guide/secrets/bitwarden (pinned to v0.23.1)
+- `BWS_ACCESS_TOKEN` is stripped from the processes the agent and its tools spawn (terminal, `execute_code`, background processes, cron scripts, CLI helpers). `terminal.env_passthrough` and skill `required_environment_variables` cannot re-allow it, so `bws` run by the agent never sees the token. Hermes's own processes for the same agent still get it (its `bws` child, a gateway it starts or restarts, `key_cmd` helpers). Run `bws` yourself from your own shell.
+- Source: https://hermes-agent.nousresearch.com/docs/user-guide/secrets/bitwarden (pinned to v1.0.0, retrieved 2026-12-09)
 
 ### Migration (v0.22 -> v0.23)
 

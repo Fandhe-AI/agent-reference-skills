@@ -1,5 +1,5 @@
 ---
-source: https://opencode.ai/docs/api/#tag-session
+source: https://opencode.ai/docs/build/api/#tag-session
 ---
 
 # Session API: lifecycle
@@ -26,7 +26,7 @@ HTTP API operations of the `session` tag for creating, listing, reading, updatin
 | PUT | `/api/session/{sessionID}/environment` | `session.environment` | Set session environment |
 | POST | `/api/session/{sessionID}/view` | `session.view` | View session |
 
-Excerpt from openapi.json (v2.3.0), operation `session.switchAgent`:
+Excerpt from openapi.json (v2.5.1), operation `session.switchAgent`:
 
 ```json
   {
@@ -82,7 +82,7 @@ Excerpt from openapi.json (v2.3.0), operation `session.switchAgent`:
         }
       }
     },
-    "description": "Switch the agent used by subsequent provider turns.",
+    "description": "Change the agent the session uses from its next model call on.",
     "summary": "Switch session agent",
     "requestBody": {
       "content": {
@@ -116,13 +116,13 @@ Excerpt from openapi.json (v2.3.0), operation `session.switchAgent`:
 |-----------|----|------|----------|-------------|
 | limit | query | string | no | Maximum number of sessions to return. Defaults to the newest 50 sessions. |
 | order | query | `asc` \| `desc` | no | Session order for the first page. Use desc for newest first or asc for oldest first. |
-| search | query | string | no | — |
+| search | query | string | no | Only sessions whose title contains this text, ignoring case. % and _ act as wildcards. |
 | parentID | query | Session.ID \| `null` | no | Filter by parent session. Use null to return only root sessions. |
-| archived | query | `true` \| `false` | no | — |
-| directory | query | AbsolutePath | no | — |
+| archived | query | `true` \| `false` | no | Filter by archive state. Use true to return only archived sessions or false to exclude them. Omit to include both. |
+| directory | query | AbsolutePath | no | Only sessions whose directory is exactly this absolute path. |
 | project | query | Project.ID | no | — |
-| subpath | query | RelativePath | no | — |
-| cursor | query | SessionsCursor | no | — |
+| subpath | query | RelativePath | no | With project, only sessions at this path relative to the project directory. |
+| cursor | query | SessionsCursor | no | Opaque cursor from a previous page's cursor.next or cursor.previous. It carries that page's filters and order, so other filters are ignored. |
 
 | Status | Description | Schema |
 |--------|-------------|--------|
@@ -138,14 +138,14 @@ Request body (`application/json`, required):
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
-| id | Session.ID \| `null` | no | — |
-| parentID | Session.ID \| `null` | no | Set parentID to create a subagent session at the parent's location; set agent to choose its agent (otherwise it uses the default) and start it with session.prompt. After each completed round, the child sends a `<subagent>` report to the parent's inbox and wakes the parent unless it has a staged revert. |
+| id | Session.ID \| `null` | no | If a session with this ID already exists, it is returned unchanged, so retries are safe. |
+| parentID | Session.ID \| `null` | no | Creates a child session at the parent's location. Each time the child finishes running, it sends its last reply to the parent as a `<background-result kind="subagent">` message and wakes the parent, unless the parent has a staged revert. |
 | title | string \| `null` | no | — |
 | agent | Agent.ID \| `null` | no | — |
 | model | Model.Ref \| `null` | no | — |
-| location | Location.PublicRef \| `null` | no | — |
-| metadata | Session.Metadata \| `null` | no | — |
-| permissions | Permission.Ruleset \| `null` | no | — |
+| location | Location.PublicRef \| `null` | no | Defaults to the server's working directory. Ignored when parentID is set. |
+| metadata | Session.Metadata \| `null` | no | Opaque to OpenCode. Child sessions inherit the parent's metadata unless you pass your own. |
+| permissions | Permission.Ruleset \| `null` | no | Applied on top of the agent's rules. Child sessions inherit the parent's rules unless you pass your own. |
 
 | Status | Description | Schema |
 |--------|-------------|--------|
@@ -160,11 +160,11 @@ Request body (`application/json`, required):
 
 | Parameter | In | Type | Required | Description |
 |-----------|----|------|----------|-------------|
-| from | query | string | no | — |
-| to | query | string | no | — |
+| from | query | string | no | Start of the range in Unix milliseconds, inclusive. Defaults to the earliest recorded message. |
+| to | query | string | no | End of the range in Unix milliseconds, exclusive. Defaults to now. |
 | project | query | Project.ID | no | — |
-| timezone | query | string | no | — |
-| tools | query | `none` \| `summary` \| `detail` | no | — |
+| timezone | query | string | no | IANA time zone used to group activity by day. Defaults to UTC. |
+| tools | query | `none` \| `summary` \| `detail` | no | How much tool usage to report: none, summary totals, or per-tool detail. Defaults to summary. |
 
 | Status | Description | Schema |
 |--------|-------------|--------|
@@ -199,7 +199,7 @@ Request body (`application/json`, required):
 | Parameter | In | Type | Required | Description |
 |-----------|----|------|----------|-------------|
 | sessionID | path | Session.ID | yes | — |
-| sanitize | query | `true` \| `false` | no | — |
+| sanitize | query | `true` \| `false` | no | Set to true to redact titles, message text, file data, paths and metadata from the export. |
 
 | Status | Description | Schema |
 |--------|-------------|--------|
@@ -211,7 +211,7 @@ Request body (`application/json`, required):
 
 ### session.active
 
-`GET /api/session/active` — Retrieve foreground Session drains currently owned by this OpenCode process. Sessions absent from the result are inactive.
+`GET /api/session/active` — List the sessions whose agent is running right now in this server process. Sessions missing from the result are idle.
 
 No parameters.
 
@@ -277,7 +277,7 @@ Request body (`application/json`, required):
 
 ### session.fork
 
-`POST /api/session/{sessionID}/fork` — Create a child session by copying projected history before a message. Omit before to copy the full history.
+`POST /api/session/{sessionID}/fork` — Create a child session with this session's history before a message. Omit before to copy the full history.
 
 | Parameter | In | Type | Required | Description |
 |-----------|----|------|----------|-------------|
@@ -298,7 +298,7 @@ Request body (`application/json`, required):
 
 ### session.switchAgent
 
-`POST /api/session/{sessionID}/agent` — Switch the agent used by subsequent provider turns.
+`POST /api/session/{sessionID}/agent` — Change the agent the session uses from its next model call on.
 
 | Parameter | In | Type | Required | Description |
 |-----------|----|------|----------|-------------|
@@ -319,7 +319,7 @@ Request body (`application/json`, required):
 
 ### session.switchModel
 
-`POST /api/session/{sessionID}/model` — Switch the model used by subsequent provider turns.
+`POST /api/session/{sessionID}/model` — Change the model the session uses from its next model call on.
 
 | Parameter | In | Type | Required | Description |
 |-----------|----|------|----------|-------------|

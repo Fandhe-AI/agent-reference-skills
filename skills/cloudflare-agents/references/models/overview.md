@@ -11,7 +11,7 @@ The Agents SDK ships model providers for Workers AI and AI Gateway: one `createA
 Model naming:
 
 ```ts
-ai("@cf/zai-org/glm-5.3-flash"); // Workers AI
+ai("@cf/deepseek-ai/deepseek-v4.1-flash-1017"); // Workers AI
 ai("anthropic/claude-opus-5.5"); // AI Gateway catalog
 ai("dynamic/support"); // AI Gateway dynamic route
 ai(anthropic("claude-opus-5-5")); // the vendor's own model object
@@ -146,7 +146,7 @@ export class MyAgent extends DurableObject<Env> {
 	readonly lifecycle = Lifecycle.install(this);
 
 	async onRequest(request: Request): Promise<Response> {
-		const stream = await this.env.AI.run("@cf/zai-org/glm-5.3-flash", {
+		const stream = await this.env.AI.run("@cf/deepseek-ai/deepseek-v4.1-flash-1017", {
 			messages: [
 				{
 					role: "user",
@@ -167,7 +167,7 @@ Through AI Gateway from the binding:
 
 ```ts
 const response = await this.env.AI.run(
-	"@cf/zai-org/glm-5.3-flash",
+	"@cf/deepseek-ai/deepseek-v4.1-flash-1017",
 	{
 		messages: [
 			{
@@ -207,6 +207,7 @@ Model kinds: `@cf/` ids (Workers AI via `env.AI.run()` with a compatibility laye
 - WebSocket example has no authentication or rate limiting: authenticate the upgrade request and limit prompt size/rate before exposing it, since each message triggers a billed model call. To survive a dropped connection, persist responses with the SQLite storage API on `this.ctx.storage` and replay history on reconnect. Official sample also shows an OpenAI-SDK-to-Gemini streaming example via `baseURL`, which goes straight to the vendor.
 - Binding setup for the Durable Object: cloudflare-stateful skill (durable-objects; https://developers.cloudflare.com/durable-objects/); AI Gateway docs: cloudflare-ai skill (ai-gateway; https://developers.cloudflare.com/ai-gateway/); model catalog: cloudflare-ai skill (workers-ai-models; https://developers.cloudflare.com/workers-ai/).
 - AI SDK concepts (`generateText`, `streamText`) are in the vercel-ai-sdk skill.
+- Source: https://developers.cloudflare.com/agents/models/ (cloudflare-docs commit 9849621, retrieved 2026-12-09)
 
 ## Related
 

@@ -34,6 +34,28 @@ bun add -D -E @biomejs/biome
 deno add -D npm:@biomejs/biome
 ```
 
+## インストールスクリプトでのインストール（Node.js 不要）
+
+公式 docs はインストーラーをシェルへ直接パイプする形（macOS / Linux と Windows PowerShell）で案内しているが、パイプ形は載せない。ダウンロード、内容確認、実行の 3 段で行う。最新の stable バイナリを入れて `PATH` に追加する（インストール先: `${XDG_BIN_HOME:-$HOME/.local/bin}` / `%LOCALAPPDATA%\Biome\bin`）。
+
+Adapted (not in the official docs): パイプ実行を、スクリプトを保存・内容確認してから実行する 3 段に分けた。
+
+```sh
+curl -fsSL https://biomejs.dev/install -o biome-install.sh
+less biome-install.sh
+bash biome-install.sh
+```
+
+Adapted (not in the official docs): PowerShell 版も保存・内容確認してから実行する 3 段に分けた。
+
+```powershell
+irm https://biomejs.dev/install.ps1 -OutFile biome-install.ps1
+Get-Content biome-install.ps1
+./biome-install.ps1
+```
+
+版の指定は `bash biome-install.sh --version 2.6.10`（`-v`）、PowerShell は `$env:BIOME_VERSION = "2.6.10"` を設定してから実行する。ほかのオプション: `BIOME_INSTALL_DIR`（インストール先）、`--no-modify-path` / `-NoModifyPath`（`PATH` を変更しない）、`--force` / `-Force`（再インストール）。実行後はシェルの再起動が必要な場合がある。
+
 ## Homebrew でのインストール（macOS / Linux）
 
 ```sh
@@ -62,7 +84,7 @@ ghcr.io/biomejs/biome:{major}.{minor}.{patch}
 
 `amd64` / `arm64` 対応。メジャー・マイナー・パッチ各バージョンのタグが存在する。実行例は docker.md を参照。
 
-## パッケージマネージャーでのアップグレード
+## パッケージマネージャーでのアップグレード（詳細は `references/guides/upgrade-biome.md`）
 
 ```sh
 npm i -D -E @biomejs/biome@latest
@@ -81,21 +103,21 @@ Homebrew 経由かスタンドアロンかを自動判定する。誤判定時�
 ## バイナリを直接ダウンロード（macOS ARM64）
 
 ```sh
-curl -L https://github.com/biomejs/biome/releases/download/@biomejs/biome@2.5.15/biome-darwin-arm64 -o biome
+curl -L https://github.com/biomejs/biome/releases/download/@biomejs/biome@2.6.10/biome-darwin-arm64 -o biome
 chmod +x biome
 ```
 
 ## バイナリを直接ダウンロード（Linux x86_64）
 
 ```sh
-curl -L https://github.com/biomejs/biome/releases/download/@biomejs/biome@2.5.15/biome-linux-x64 -o biome
+curl -L https://github.com/biomejs/biome/releases/download/@biomejs/biome@2.6.10/biome-linux-x64 -o biome
 chmod +x biome
 ```
 
 ## バイナリを直接ダウンロード（Windows x86_64、PowerShell）
 
 ```powershell
-Invoke-WebRequest -Uri "https://github.com/biomejs/biome/releases/download/@biomejs/biome@2.5.15/biome-win32-x64.exe" -OutFile "biome.exe"
+Invoke-WebRequest -Uri "https://github.com/biomejs/biome/releases/download/@biomejs/biome@2.6.10/biome-win32-x64.exe" -OutFile "biome.exe"
 ```
 
-URL 中のバージョン（`2.5.15`）は取得時点の最新 stable。他プラットフォームは `darwin-x64` / `linux-arm64` / `linux-x64-musl` / `linux-arm64-musl` / `win32-arm64` が存在する。
+URL 中のバージョン（`2.6.10`）は取得日（2026-12-10）時点の最新 stable（macOS ARM64 の URL は HTTP 200 を確認済み）。他プラットフォームは `darwin-x64` / `linux-arm64` / `linux-x64-musl` / `linux-arm64-musl` / `win32-arm64`（Android / Termux は `android-arm64` / `android-x64`）が存在する。

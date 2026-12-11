@@ -61,9 +61,9 @@ const api = new Hono().basePath('/api')
 api.get('/book', (c) => c.text('List'))  // → GET /api/book
 ```
 
-### mount()
+### mount() (removed in v5)
 
-Mount an application built with another framework.
+Mount an application built with another framework. Removed in v5 (deprecated since v4.13.13): use `mount()` from `hono/mount`, see [mount.md](../middleware/mount.md).
 
 ```ts
 app.mount(path, anotherApp, [options])
@@ -133,9 +133,9 @@ Read-only property returning the name of the active router.
 console.log(app.routerName)  // e.g. "SmartRouter"
 ```
 
-### fire() (deprecated)
+### fire() (removed in v5)
 
-Automatically adds a global `fetch` event listener for Service Worker environments. Use `fire()` from `@hono/service-worker` instead.
+Automatically added a global `fetch` event listener for Service Worker environments (v4, deprecated). Removed in v5: use `fire()` from `@hono/service-worker` instead.
 
 ## Options / Props
 
@@ -149,8 +149,9 @@ Automatically adds a global `fetch` event listener for Service Worker environmen
 - `strict: false` makes `/hello` and `/hello/` equivalent
 - Generic type parameters `Bindings` and `Variables` enable type-safe `c.env` and `c.var` access
 - `notFound()` and `onError()` are only effective when registered on the top-level app
-- `app.mount()` is deprecated since v4.13.13 (use `mount()` from `hono/mount`, see [mount.md](../middleware/mount.md)); it will be removed in v5
-- v5 (release candidate): `onError()` takes middleware with the `(c, next)` signature (read the error from `c.error`) and `notFound()` accepts an optional path and multiple middleware; `app.fire()` is removed (use `fire()` from `@hono/service-worker`). See guides/migrating-to-v5.md.
+- `app.mount()` is deprecated since v4.13.13 (use `mount()` from `hono/mount`, see [mount.md](../middleware/mount.md)); it is removed in v5 (the official API page at honojs/website@b82c004 still lists it as deprecated, but the v5 migration guide removes it and `hono@5.0.0` has no `mount` in `hono-base.js`)
+- v5: `app.mount()` and `app.fire()` are removed (use `fire()` from `@hono/service-worker`); a non-Error value thrown from a handler or middleware now reaches `onError()` wrapped in an `Error` (original in `err.cause`). `onError((err, c) => ...)` and `notFound((c) => ...)` keep their v4 signatures in 5.0.0 (the release-candidate guide briefly described routable `(c, next)` middleware; that was removed before GA). See guides/migrating-to-v5.md.
+- Source: https://hono.dev/docs/api/hono (honojs/website@b82c004, retrieved 2026-12-10)
 
 ## Related
 

@@ -1,45 +1,41 @@
 # Using Storybook with AI
 
-Storybook's AI capabilities help with agentic development: setting up Storybook with an agent, then giving the agent ongoing access to component docs, story generation, and tests via an MCP server.
+Storybook gives your coding agent skills (instruction files in your repository), an `AGENTS.md` section, and an optional MCP server, so it reuses your components, writes and tests stories, and shows a review of its work.
 
 ## Signature / Usage
 
-Run this prompt in your agent to set up Storybook (React renderer + Vite builder only):
-
-```text
-Set up Storybook for me with npm create storybook@latest and follow its instructions precisely
-```
-
-Connect the agent to Storybook (dev server exposes `http://localhost:6006/mcp`; port may differ):
+Install the skills at any time from the root of your project (`storybook init` also offers them; the `skills` automigration offers them when upgrading from Storybook 10):
 
 ```shell
-npx storybook add @storybook/addon-mcp
-npx mcp-add --type http --url "http://localhost:6006/mcp" --scope project
+npx storybook automigrate skills
 ```
 
-Enable the components manifest in `.storybook/main.ts` (React example):
+Set up Storybook with an agent (copy this prompt into the agent's chat):
 
-```ts
-features: {
-  componentsManifest: true,
-},
+```text
+Set up Storybook for me with npm create storybook@latest (or pnpm --allow-build=esbuild create storybook@latest if this project uses pnpm, or yarn create storybook@latest if it uses yarn) and follow its instructions precisely
 ```
 
 ## Notes
 
-- AI capabilities are in preview; the API may change in future releases.
-- Key concepts: Agentic setup (project-specific setup instructions, React + Vite only), Manifests (JSON maps of components and docs), MCP server (tools an agent calls to read component info, generate stories, run tests).
-- After adding the MCP server, update `AGENTS.md` (or `CLAUDE.md`) so the agent uses the `docs-list`, `docs-show`, `get-storybook-story-instructions`, and `test-run` tools instead of guessing component props.
-- Verify with a prompt like "List all documented components"; the agent should call `docs-list`.
-- The MCP server addon (`@storybook/addon-mcp`) is Storybook's own; it is distinct from any other tool's MCP configuration.
-- Source: https://storybook.js.org/docs/ai (Storybook v10.6.2).
+- Supported renderers: React, Vue, Angular, Svelte, Web Components, SolidJS (some skills are narrower; see [Connect your agent](./connect.md)). Other frameworks get no AI features yet.
+- What the agent can do: set up Storybook ([skill-setup](./skill-setup.md)), change UI following the [AGENTS.md section](./agents-md.md), answer component questions ([skill-component-docs](./skill-component-docs.md)), show its work as a review ([skill-ui-review](./skill-ui-review.md)).
+- Skills are short instruction files in your repository; each gets its full instructions from your installed Storybook (`storybook skills <id>`), so they match your framework, renderer, and Storybook version.
+- The skill list (as described on the official Skills page):
+  - `/storybook-init`: add Storybook to a project that doesn't have it. Not installed with the project skills; it comes with the Claude Code and Codex plugins.
+  - `/storybook-setup` ([skill-setup](./skill-setup.md)), `/storybook-upgrade` (follows the upgrade guide).
+  - `/component-docs`, `/write-stories`, `/test-stories`, `/ui-review`: see their pages.
+- `/component-docs` and `/write-stories` are steps of the AGENTS.md section; its test step is the test command itself, and it ends with a line that offers `/ui-review`.
+- Projects that prefer MCP tools instead of skills use the [MCP server](./mcp-server.md).
+- Migration (v10 → v11): the v10 "preview" pages `ai/setup`, `ai/agentic-review`, `ai/mcp/*`, and `ai/manifests` were reorganized. `ai/setup` → [skill-setup](./skill-setup.md); `ai/agentic-review` → [skill-ui-review](./skill-ui-review.md); `ai/mcp/overview` → [mcp-server](./mcp-server.md); `ai/mcp/sharing` → [published-storybook](./published-storybook.md); `ai/mcp/api` has no v11 counterpart (see [mcp-server-api](./mcp-server-api.md)); `ai/manifests` → `ai/reference/manifests` ([manifests](./manifests.md)). The v10 "AI capabilities are in preview" callouts are gone from the v11 AI pages.
+- The `storybook skills` and `storybook tools` CLI commands are experimental; see the CLI options reference (`api/cli-options`).
+- Source: https://storybook.js.org/docs/ai and https://storybook.js.org/docs/ai/skills (Storybook v11.0.3, retrieved 2026-12-10).
 
 ## Related
 
-- [Agentic setup](./agentic-setup.md)
+- [Connect your agent](./connect.md)
+- [The AGENTS.md section](./agents-md.md)
 - [Manifests](./manifests.md)
 - [MCP server](./mcp-server.md)
-- [MCP server API](./mcp-server-api.md)
-- [Sharing your MCP server](./mcp-sharing.md)
-- [Agentic review](./agentic-review.md)
+- [Use a published Storybook](./published-storybook.md)
 - [Best practices](./best-practices.md)

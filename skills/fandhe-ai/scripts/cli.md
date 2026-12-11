@@ -1,5 +1,5 @@
 ---
-source: https://raw.githubusercontent.com/Fandhe-AI/fandhe-ai/v0.14.0/crates/guardrail/src/cli.rs, https://raw.githubusercontent.com/Fandhe-AI/fandhe-ai/v0.14.0/crates/self-repair/src/cli.rs, https://fandhe-ai.github.io/fandhe-ai/api/cli/
+source: https://raw.githubusercontent.com/Fandhe-AI/fandhe-ai/v0.17.2/crates/guardrail/src/cli.rs, https://raw.githubusercontent.com/Fandhe-AI/fandhe-ai/v0.17.2/crates/self-repair/src/cli.rs, https://fandhe-ai.github.io/fandhe-ai/api/cli/
 ---
 
 # cli
@@ -125,8 +125,8 @@ exit code: `0`（チェーン整合、改竄なし）/ `1`（検証不合格・�
 
 ## Notes
 
-- guardrail / self-repair の crate ソース（`crates/guardrail`・`crates/self-repair`）と `docs/guardrail-self-repair-cli.md` は v0.11.0 → v0.14.0 で差分がない。`--preset` は `strict` / `default` / `loose` のみ受理する（`PresetName::parse`）
-- Source: https://raw.githubusercontent.com/Fandhe-AI/fandhe-ai/v0.14.0/crates/guardrail/src/main.rs（v0.14.0, 取得日 2026-11-14）
+- guardrail / self-repair の crate ソース（`crates/guardrail`・`crates/self-repair`）と `docs/guardrail-self-repair-cli.md` は v0.14.0 → v0.17.2 でコード（コメント・空行を除く行）の差分がなく、`docs/guardrail-self-repair-cli.md` は spec 参照パスの書き換え（`docs/spec/archive/04-requirements.pre-behavior.md`）のみ。`--preset` は `strict` / `default` / `loose` のみ受理する（`PresetName::parse`）
+- Source: https://raw.githubusercontent.com/Fandhe-AI/fandhe-ai/v0.17.2/crates/guardrail/src/main.rs（v0.17.2, 取得日 2026-12-10）
 
 ## Related
 

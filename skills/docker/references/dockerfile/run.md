@@ -44,6 +44,7 @@ RUN --device=name,[required]
 
 Requests CDI devices to be available to the build step. Needs BuildKit 0.20.0 or later.
 
+- The CDI guide (https://docs.docker.com/build/building/cdi/, retrieved 2026-12-10 JST) now uses stable syntax (`# syntax=docker/dockerfile:1`) for `RUN --device` examples; it no longer requires `docker/dockerfile:1-labs`.
 - The use of `--device` is protected by the `device` entitlement: enable it when starting buildkitd with `--allow-insecure-entitlement device` (or in buildkitd config), and for the build request with the `--allow device` flag.
 - The device `name` is provided by the CDI specification registered in BuildKit. Annotations are supported by the CDI specification since 0.6.0. Setting the `org.mobyproject.buildkit.device.autoallow` annotation (on the spec or on a specific device) automatically allows registered devices.
 

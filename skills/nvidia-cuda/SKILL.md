@@ -20,9 +20,10 @@ CUTLASS/CuTe による高性能 GEMM 実装をカバーする。
 
 ## 対象バージョン
 
-- CUDA Programming Guide / Blackwell Tuning Guide: v13.5（取得日 2026-11-14、CPG 最終更新 2026-10-31）
+- CUDA Programming Guide / Blackwell Tuning Guide: v13.5（取得日 2026-11-14、CPG 最終更新 2026-10-31、2026-12-10 に最終更新日を再確認）
 - PTX ISA: 9.5
-- CUTLASS / CuTe: v4.8.1（`media/docs` は v4.8.0 と同一のため、ページ本文の一部は v4.8.0 docs 基準。差分は CHANGELOG 4.8.1 を各ページ Notes に記載）
+- CUTLASS / CuTe: v4.9.0（docs は tag v4.9.0 の `media/docs` から更新したページのみ v4.9.0、他ページは v4.8.0 docs 基準で未変更（4.8.1 / 4.9.0 の docs 差分に無いため）。API リファレンス（`api-*.md`）は Python ソースの 4.8.1→4.9.0 差分を網羅的に再照合しておらず未追従の可能性あり）
+- CUDA Toolkit 13.5 Update 1（リリースノート 2026-12-09、CPG は 2026-10-31 のまま）。PTX ISA 9.5 / Blackwell Tuning は 2026-12-03 更新。Blackwell Tuning は全文、PTX はリリースノート章（9.5 / 9.4）のみ突き合わせて差異なし（PTX 本文全体は旧取得物が無く未比較）
 - scripts/install.md: cuda-installation-guide-linux 13.5、samples: NVIDIA/cuda-samples タグ v13.5（採用ファイルは v13.4 と同一）
 
 ## ディレクトリ構成
@@ -164,6 +165,10 @@ skills/nvidia-cuda/
         dsl-ahead-of-time-compilation.md
         naming-conventions.md
         deprecation-policy.md
+        dsl-threading.md
+        epilogue-fusion-configuration.md
+        known-issues.md
+        rubin-support.md
         mma-intro.md
         mma-wmma-programming.md
         mma-wgmma-programming.md
@@ -196,6 +201,10 @@ skills/nvidia-cuda/
         tutorial-005-grouped-gemm-contiguous-offset.md
         tutorial-006-block-scaled-gemm.md
         tutorial-007-heuristics.md
+        tutorial-008-performance-controls.md
+        tutorial-009-programmatic-dependent-launch.md
+        tutorial-010-moe-grouped-gemm.md
+        tutorial-011-data-driven-sync.md
         api-reference.md
         api-operator.md
         api-arguments.md
@@ -218,6 +227,7 @@ skills/nvidia-cuda/
         programming-guidelines.md
         gemm-heuristics.md
         efficient-gemm.md
+        efficient-blackwell-attention-decode.md
         pipeline.md
         profiler.md
         gemm-performance-measurement.md

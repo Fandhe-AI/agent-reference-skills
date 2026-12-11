@@ -1,12 +1,12 @@
 ---
-source: https://docs.rs/fandhe-ai-tensor-core/0.14.0/fandhe_ai_tensor_core/
+source: https://docs.rs/fandhe-ai-tensor-core/0.17.2/fandhe_ai_tensor_core/
 ---
 
 # tensor-core
 
 `fandhe-ai` の全バックエンド共通のテンソル表現・デバイス抽象・メモリ管理を提供する基盤クレート。
 
-- crate 名: `fandhe-ai-tensor-core`（docs.rs `fandhe-ai-tensor-core/0.14.0`）
+- crate 名: `fandhe-ai-tensor-core`（docs.rs `fandhe-ai-tensor-core/0.17.2`）
 - `Tensor` 型（ストライドレイアウト・共有ストレージ）と、CPU/CUDA/Metal 各バックエンドが実装する `BackendOps` トレイトの定義元
 
 ## Signature / Usage
@@ -20,7 +20,7 @@ let ops = fandhe_ai_tensor_core::device::ops_for(Device::Cpu);
 
 ## Options / Props
 
-公開モジュール構成（0.3.0 の 6 モジュール、0.11.0 の 27 モジュールから、0.14.0 で 31 モジュールへ増えた。`lib.rs` の `pub mod`）:
+公開モジュール構成（0.3.0 の 6 モジュール、0.11.0 の 27 モジュールから、0.14.0 で 31 モジュール、0.17.2 で 35 モジュールへ増えた。`lib.rs` の `pub mod`）:
 
 | Module | Description |
 | --- | --- |
@@ -41,6 +41,8 @@ let ops = fandhe_ai_tensor_core::device::ops_for(Device::Cpu);
 | `adaptive_pool3d` / `fractional_max_pool` | 0.11.0 → 0.14.0 で追加。3D Adaptive プーリング（`adaptive_avg_pool3d` / `adaptive_max_pool3d`）と FractionalMaxPool2d / 3d の窓表・ホスト参照カーネル（`autodiff` と `backend-cpu` が共通に呼ぶ単一情報源。窓は乱数標本からホストで 1 回だけ整数配列へ確定し `BackendOps` へ渡す） |
 | `paged_kv` | 0.11.0 → 0.14.0 で追加。デバイス常駐 KV の引数型（`PagedKvLayout` / `PagedAttentionArgs` / `PagedAttentionPlan`）と、3 バックエンド共通の検証関数（`validate_paged_kv_append` / `validate_paged_attention`）・上限定数 |
 | `tolerance` | 0.11.0 → 0.14.0 で追加。統一複合判定の許容誤差定数（`RELATIVE_TOLERANCE` = 1e-3、`ABSOLUTE_RESCUE_THRESHOLD` = 1e-5）と判定関数 `composite_close_f32`。`backend-cpu::parity` と `autodiff::create_graph` が共有し、`backend-cpu::parity` は再エクスポートする |
+| `attention_grad_ref` / `grad_reduce_ref` / `row_norm_ref` | 0.14.0 → 0.17.2 で追加。autodiff から純移設したホスト参照核（`softmax_vjp_rows`、bias 勾配・Conv2d の長軸縮約の `f64` アキュムレータ、LayerNorm の統計と逆伝播）。`autodiff` と `backend-cpu` の常駐学習チェーン部品が同じ核を共有して CPU の bit 一致を構造で保つ |
+| `diag_timer` | 0.14.0 → 0.17.2 で追加。逆伝播の内訳計測用の self-time 計（診断専用・既定 OFF・`#[doc(hidden)]`。有効化はスコープガードのみで facade からは再公開しない） |
 
 主要トレイト・型:
 
@@ -58,7 +60,7 @@ let ops = fandhe_ai_tensor_core::device::ops_for(Device::Cpu);
 - 公式が非サポートと明言する内部 crate。アプリケーションからは `fandhe-ai` 公開 API を使う
 - 0.3.0 時点の型・トレイト・モジュールは 28 items だったが 0.14.0 では大幅に増えている。本ページはアーキテクチャ粒度（モジュール/主要型単位）で構成しており、公式の「per-item 展開禁止」方針に従い個別メソッドの逐一列挙はしていない
 - 0.11.0 から 0.14.0 にかけて `BackendOps` にデバイス常駐系（`paged_kv_append` / `paged_attention_forward`、`gemm_fp32_strict_into_device` / `gemm_resident_lhs_device`、`mse_loss_device` / `relu_backward_mask_device`、`*_tracked` 版）、グループ別 optimizer step（`sgd_step_device_grouped` など）、3D Adaptive プーリング・FractionalMaxPool の窓（`adaptive_pool3d_avg` / `adaptive_pool3d_max` / `fractional_max_pool{2,3}d_windows`）のメソッドが追加された。既定実装を持つものは `Unsupported` 系で、バックエンドが実装したものだけが有効になる
-- Source: https://docs.rs/fandhe-ai-tensor-core/0.14.0/fandhe_ai_tensor_core/（0.14.0, 取得日 2026-11-14）
+- Source: https://docs.rs/fandhe-ai-tensor-core/0.17.2/fandhe_ai_tensor_core/（0.17.2, 取得日 2026-12-10）
 - kernel fusion 関連（`FusionPlan` / `FusedOpKind` / `Activation` / `MAX_FUSED_CHAIN_LEN`）は [tensor-core-fusion](./tensor-core-fusion.md) を参照
 
 ## Related

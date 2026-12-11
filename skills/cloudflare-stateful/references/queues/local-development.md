@@ -35,9 +35,11 @@ npx wrangler dev -c wrangler.jsonc -c consumer-worker/wrangler.jsonc --persist-t
 - Requires Wrangler v3.1.0 or later and a Node.js version supported by Wrangler.
 - Running several Workers with one Wrangler command is experimental and subject to change; when the producer sends, the consumer Worker is invoked automatically.
 - Consumer concurrency is not supported locally.
+- Known issue: queue producer bindings send to the local queue even if you set `remote: true`.
 - Known issue: Queues does not support Wrangler remote mode (`wrangler dev --remote`).
 - Expected directory layout: `producer-worker/wrangler.jsonc`, `index.ts`, and `consumer-worker/wrangler.jsonc`, `index.ts`.
 - Delivery and retry delays in local development require wrangler 3.38.0 or greater.
+- Source: https://developers.cloudflare.com/queues/configuration/local-development/index.md (cloudflare-docs production 9849621, fetched 2026-12-10)
 
 ## Related
 

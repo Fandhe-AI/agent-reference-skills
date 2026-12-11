@@ -5,7 +5,7 @@
 ## Signature / Usage
 
 ```rust
-// fandhe-frontend-wireframe-ui 0.52.0 / src/divider.rs
+// fandhe-frontend-wireframe-ui 0.52.3 / src/divider.rs
 #[must_use]
 pub fn divider(label: Option<&str>, size: Size, orientation: Orientation) -> Node
 

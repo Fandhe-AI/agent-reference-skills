@@ -32,7 +32,7 @@ await ctx.reference.reload()
 
 ### Reference
 
-Schemas: [`Reference.Info`](https://opencode.ai/docs/api/#schema-Reference.Info), [`Reference.LocalSource`](https://opencode.ai/docs/api/#schema-Reference.LocalSource), [`Reference.GitSource`](https://opencode.ai/docs/api/#schema-Reference.GitSource)
+Schemas: [`Reference.Info`](https://opencode.ai/docs/build/api/#schema-Reference.Info), [`Reference.LocalSource`](https://opencode.ai/docs/build/api/#schema-Reference.LocalSource), [`Reference.GitSource`](https://opencode.ai/docs/build/api/#schema-Reference.GitSource)
 
 ```ts
 interface ReferenceContext {

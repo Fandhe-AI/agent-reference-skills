@@ -20,6 +20,7 @@ public fun HorizontalPager(
     key: ((index: Int) -> Any)? = null,
     snapPosition: SnapPosition = SnapPosition.Start,
     overscrollEffect: OverscrollEffect? = rememberOverscrollEffect(),
+    bringIntoViewSpec: BringIntoViewSpec = PagerDefaults.bringIntoViewSpec(state),
     pageContent: @Composable PagerScope.(page: Int) -> Unit,
 )
 
@@ -55,6 +56,7 @@ HorizontalPager(state = pagerState) { page ->
 | `reverseLayout` | `Boolean` | `false` | Reverses layout direction. |
 | `key` | `((index: Int) -> Any)?` | `null` | Stable key per page. |
 | `snapPosition` | `SnapPosition` | `SnapPosition.Start` | Where a settled page snaps within the viewport. |
+| `bringIntoViewSpec` | `BringIntoViewSpec` | `PagerDefaults.bringIntoViewSpec(state)` | Overrides how pages are scrolled into view. Added in Compose Foundation 1.13.0-alpha01; not in 1.12.1. |
 | `pageContent` | `@Composable PagerScope.(page: Int) -> Unit` | — | Content for each page. |
 
 `rememberPagerState`:
@@ -71,6 +73,7 @@ HorizontalPager(state = pagerState) { page ->
 - `PagerState` key members: `currentPage: Int` (closest page to snapped position), `currentPageOffsetFraction: Float` (-0.5..0.5), `pageCount: Int`, `suspend fun animateScrollToPage(page, pageOffsetFraction, animationSpec)`, `suspend fun scrollToPage(page, pageOffsetFraction)`.
 - `VerticalPager` mirrors `HorizontalPager` with `horizontalAlignment` in place of `verticalAlignment`.
 - Package: `androidx.compose.foundation.pager`.
+- Source: https://developer.android.com/jetpack/androidx/releases/compose-foundation (1.13.0-alpha01, retrieved 2026-12-10); the `bringIntoViewSpec` parameter is verified in the 1.13.1 sources jar (https://dl.google.com/android/maven2/androidx/compose/foundation/foundation-android/1.13.1/foundation-android-1.13.1-sources.jar) and absent from 1.12.1.
 
 ## Related
 

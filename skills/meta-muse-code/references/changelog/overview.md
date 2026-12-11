@@ -4,11 +4,11 @@ source: https://dev.meta.ai/docs/muse-code/changelog
 
 # Changelog Overview
 
-Version index of the Muse Code release notes (1.4.25 down to 0.1.0), mapping each release to the page that excerpts it.
+Version index of the Muse Code release notes (1.4.28 down to 0.1.0), mapping each release to the page that excerpts it.
 
 ## Signature / Usage
 
-The official changelog lists releases newest first. Each release section uses New, Improvements, Fixes and Performance headings; the older 1.0.x and 0.1.x entries are single paragraphs. Release notes carry no dates. Snippet taken from https://dev.meta.ai/docs/muse-code/changelog (inline code spans from the entries, listed verbatim).
+The official changelog lists releases newest first. Each release section uses New, Improvements, Fixes and Performance headings; the older 1.0.x and 0.1.x entries are single paragraphs. Only the 1.4.28 section carries a date (December 8, 2026); the others carry none. Snippet taken from https://dev.meta.ai/docs/muse-code/changelog (inline code spans from the entries, listed verbatim).
 
 Adapted (not in the official docs): `exec --list-models` is prefixed with `muse` so the line runs Muse Code rather than the shell's built-in `exec`.
 
@@ -22,6 +22,7 @@ muse mcp login <server>
 
 | Version | Main changes | Page |
 | --- | --- | --- |
+| 1.4.28 | Ctrl+Enter sends at once; built-in skills are individual plugins and the `muse-core` switch no longer works; `/settings` Theme row; session logs in a custom folder | [v1-4-26-to-1-4-28.md](./v1-4-26-to-1-4-28.md) |
 | 1.4.25 | `session/fork` takes `modelId` and `config`; skills toggled by `bundled:<id>` / `plugin:<plugin>:<skill>` name; built-in plugins `python-env` and `guidance-match-requested-length` | [v1-4-21-to-1-4-25.md](./v1-4-21-to-1-4-25.md) |
 | 1.4.24 | `exec --list-models`; skill and verify reminders off by default; writes to `~/.npmrc`, `~/.pypirc`, `~/.docker/config.json`, `~/.kube/config` ask for approval | [v1-4-21-to-1-4-25.md](./v1-4-21-to-1-4-25.md) |
 | 1.4.23 | Context compaction summary reuses the prompt cache; TypeScript SDK `refuseDeclaredBreakingSchema` | [v1-4-21-to-1-4-25.md](./v1-4-21-to-1-4-25.md) |
@@ -58,13 +59,14 @@ muse mcp login <server>
 ## Notes
 
 - Muse Code (`muse`, Meta) is a separate product from Claude Code (anthropic-claude-code* skills), OpenAI Codex (openai-codex) and OpenCode (opencode-usage).
-- The version list is taken from the section headings of the source page. There are no sections for 1.3.x, 1.2.0, 1.1.0, 1.0.0 (only the 1.0.x roll-up), 0.2.0 or other versions not in the table.
+- The version list is taken from the section headings of the source page. There are no sections for 1.4.26, 1.4.27, 1.3.x, 1.2.0, 1.1.0, 1.0.0 (only the 1.0.x roll-up), 0.2.0 or other versions not in the table.
 - The "Main changes" column is a short pick of headline entries, not a complete list. Install and upgrade steps are on the overview page of the Muse Code docs.
 - Adapted from the official docs: the 1.4.24 entry spells the command `exec --list-models`; the snippet adds the `muse` prefix so the shell does not run its built-in `exec`.
-- Source: https://dev.meta.ai/docs/muse-code/changelog (retrieved 2026-12-07)
+- Source: https://dev.meta.ai/docs/muse-code/changelog (retrieved 2026-12-10)
 
 ## Related
 
+- [Changelog 1.4.28](./v1-4-26-to-1-4-28.md)
 - [Changelog 1.4.21 to 1.4.25](./v1-4-21-to-1-4-25.md)
 - [Changelog 0.1.0 to 1.2.1](./v0-1-to-1-2.md)
 - [Muse Code Overview](../getting-started/overview.md)

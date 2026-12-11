@@ -42,7 +42,7 @@ await ctx.skill.reload()
 
 ### Reference
 
-Schema: [`Skill.Info`](https://opencode.ai/docs/api/#schema-Skill.Info)
+Schema: [`Skill.Info`](https://opencode.ai/docs/build/api/#schema-Skill.Info)
 
 ```ts
 interface SkillContext {

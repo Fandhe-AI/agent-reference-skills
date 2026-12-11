@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/manage-claude/wif-providers/spiffe / last verified: 2026-08-07 -->
+<!-- source: https://platform.claude.com/docs/en/manage-claude/wif-providers/spiffe / last verified: 2026-12-10 -->
 
 # Use WIF with SPIFFE
 
@@ -43,6 +43,9 @@ jwt_svids = [{
 - SPIRE's default JWT-SVID TTL is 5 minutes, requiring continuous rotation; the accepted token lifetime must stay at or below Anthropic's issuer-level max (1 hour by default).
 - If the discovery provider is not publicly reachable, register `inline` JWKS instead and update it on every SPIRE key rotation (default rotation cadence = `ca_ttl`, 24 hours) — add new keys before use and remove superseded keys once tokens signed with them expire.
 - Scoping warning: `subject_prefix` of `spiffe://<trust-domain>/*` matches every workload in the trust domain; without an `audience` matcher the rule also accepts SVIDs minted for other relying parties. Pin the full SPIFFE ID and always set `audience`.
+- When the federation rule covers all workspaces or more than one, the token exchange must carry `workspace_id` (`ANTHROPIC_WORKSPACE_ID`; for the `ant` CLI, set `ANTHROPIC_PROFILE` to a federation profile that sets `workspace_id`)
+- Register entries against a node alias (not a single node's auto-generated `parentID`) for cluster-wide matching; workloads outside Kubernetes use host selectors such as `unix:uid:1000` (`unix:path` needs `discover_workload_path = true`); clusters running spire-controller-manager can declare entries with the `ClusterSPIFFEID` resource. The discovery provider can use a `workload_api` block (`socket_path`, `trust_domain`) instead of `server_api` when it should not reach the SPIRE Server API
+- Source: https://platform.claude.com/docs/en/manage-claude/wif-providers/spiffe (retrieved 2026-12-10)
 
 ## Related
 

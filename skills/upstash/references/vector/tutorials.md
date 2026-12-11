@@ -71,6 +71,7 @@ for result in results:
 
 ## Notes
 
+- The official pages for Vector get-started, what-is-Vector, the AI SDK integration and this tutorial now carry the tip "Already using Upstash Redis? Redis Search adds full-text and semantic search to the same database" (see the redis category, search-*.md) (Source: https://upstash.com/docs/vector/tutorials/semantic_search, re-fetched 2026-12-10 from upstash/docs `cf874bcd`)
 - Adapted from the official docs: the official "Simple Semantic Search" calls `index.reset()` before upserting, which irreversibly deletes the default namespace of the index configured in `.env`; the adapted example uses a dedicated `NAMESPACE` for `upsert` and `query` and never resets
 - Adapted from the official docs: the "Simple Semantic Search" upsert uses `upstash_vector.types.Data` instead of a `(id, text, metadata)` tuple, because the vector slot of a tuple takes numeric vectors (`Data` signature checked against the `upstash/vector-py` source on 2026-11-14)
 - Each tutorial reads `UPSTASH_VECTOR_REST_URL` and `UPSTASH_VECTOR_REST_TOKEN` from a `.env` file

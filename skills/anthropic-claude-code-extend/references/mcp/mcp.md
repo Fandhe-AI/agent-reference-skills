@@ -1,4 +1,4 @@
-<!-- source: https://code.claude.com/docs/en/mcp.md / last verified: 2026-11-14 -->
+<!-- source: https://code.claude.com/docs/en/mcp.md / last verified: 2026-12-10 -->
 
 # Connect Claude Code to tools via MCP
 
@@ -41,6 +41,7 @@ claude mcp remove <name>
 | `--env KEY=value` | Environment variable for the server process (`-e`) |
 | `--scope local\|project\|user` | Installation scope (`-s`) |
 | `--callback-port <n>` | Fixed OAuth callback port |
+| `--web <name> <https url>` | Add a remote server as a claude.ai connector (`claude mcp add --web notion https://mcp.notion.com/mcp`); needs a claude.ai login and v2.1.330+ on Pro / Max / Ultra (v2.1.332+ on Team / Enterprise); Claude Code configuration is unchanged |
 | `--client-id` / `--client-secret` | Pre-configured OAuth credentials |
 
 Scope/duplicate precedence when the same server name/endpoint appears in multiple sources: local > project > user > plugin-provided servers > claude.ai connectors. The three scopes are matched by name; plugins and connectors are matched by endpoint (URL spellings count as the same endpoint when they differ only in scheme/host letter case, the scheme's default port such as `:443`, or a trailing slash; a different path, query, userinfo or non-default port makes two servers). A server your organization provides through the `managedMcpServers` managed setting ranks above all of these (v2.1.259+). The whole entry from the winning source is used; fields are not merged.
@@ -68,8 +69,11 @@ Scope/duplicate precedence when the same server name/endpoint appears in multipl
 - Per-call limits: per-server `timeout` (ms, hard wall-clock, values below 1000 ignored) or `MCP_TOOL_TIMEOUT` (default about 28 hours); idle timeout 5 minutes for HTTP / SSE / WebSocket / claude.ai connector servers and 30 minutes for stdio (`CLAUDE_CODE_MCP_TOOL_IDLE_TIMEOUT`, `0` disables). Calls from subagents, IDE servers and non-interactive runs (unless `CLAUDE_AUTO_BACKGROUND_TASKS=1`) never auto-background.
 - Server authors: `_meta["anthropic/requiresUserInteraction"]: true` on a `tools/list` entry forces a permission prompt on every call (denied in `dontAsk`); `annotations.idempotentHint` / `readOnlyHint` let Claude Code repeat a call that was pending when a connection closed. Tools whose input schema breaks the API rules (top-level property names must be 1 to 64 chars of ASCII letters, digits, `_`, `.`, `-`; draft 2020-12 validity) are excluded (v2.1.216+; `/mcp` shows the count, 2.1.323), root-level `anyOf` / `oneOf` / `allOf` schemas are flattened, and tools with full names over 128 characters are left out.
 - `/mcp reconnect all` retries every failed or unauthenticated server (v2.1.284+). An SSE-only server added with `--transport http` is switched to SSE automatically (v2.1.265+).
-- Source: https://code.claude.com/docs/en/mcp.md (retrieved 2026-11-14)
-- Source: https://code.claude.com/docs/en/changelog.md (2.1.304, 2.1.317, 2.1.319, 2.1.323, 2.1.325, retrieved 2026-11-14)
+- `claude mcp add --web`: the connector lives on your claude.ai account. On a Team or Enterprise plan the address is checked against the organization's connectors and the connector directory; for an address that is not listed, add it at claude.ai/customize/connectors (or ask an Owner), then run `/reload-plugins` or start a new session. Use `--transport http` instead for a server that claude.ai's servers cannot reach (an `http://` address, for example).
+- `claude mcp add-json <name> -` reads the server JSON from stdin (`cat server.json | claude mcp add-json <name> -`), keeping tokens off the command line; run it outside a Claude Code session; requires v2.1.327+.
+- 2.1.341 (changelog): if your OAuth provider accepts only one port, set it with `--callback-port`. 2.1.335 (changelog): `/mcp enable` and `/mcp disable` with no server name open the MCP screen; type `all` to change every server.
+- Source: https://code.claude.com/docs/en/mcp.md (retrieved 2026-12-10)
+- Source: https://code.claude.com/docs/en/changelog.md (2.1.304, 2.1.317, 2.1.319, 2.1.323, 2.1.325, 2.1.335, 2.1.341, retrieved 2026-12-10)
 - Servers from claude.ai (connectors, added at claude.ai/customize/connectors) are auto-available when logged in with a claude.ai subscription account; not loaded when API-key or third-party-provider auth is active.
 - Organizations can set per-tool `ask`/`blocked` controls on claude.ai connector tools, enforced locally by Claude Code.
 

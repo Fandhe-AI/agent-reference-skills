@@ -50,3 +50,5 @@ pmxcfs (/etc/pve) ←→ Corosync ←→ other nodes
 - `pve-ha-crm` and `pve-ha-lrm` work together: CRM holds the cluster view, LRM executes on each node. Both rely on pmxcfs locks for coordination.
 - `pmxcfs` must be running before most other PVE services start; it provides `/etc/pve` which holds all cluster config.
 - Worker counts for `pvedaemon` and `pveproxy` are both controlled by `MAX_WORKERS` in their respective `/etc/default/` files.
+- `pvestatd` also applies the cluster-wide multipath configuration on nodes with `multipath-tools` (writes `/etc/multipath/conf.d/pve-*.conf`, adds managed WWIDs to `/etc/multipath/wwids`, reloads `multipathd`) and reports the node's multipath state; queued notifications are sent by the `pve-notify-worker` service.
+- Source: https://pve.proxmox.com/pve-docs/pvestatd.8.html (pve-docs 9.3.1, git.proxmox.com pve-docs commit fd588bc, retrieved 2026-12-10)

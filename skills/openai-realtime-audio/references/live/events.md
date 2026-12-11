@@ -109,6 +109,7 @@ Server events:
 | `transport.ringing` / `transport.answered` / `transport.failed` | SIP call progress |
 | `transport.dtmf.received` / `transport.dtmf.send` | SIP keypad notifications |
 | `session.started` / `session.updated` | Resolved session configuration |
+| `session.resumed` / `session.paused` | WebRTC standby: inference ready (including first wake) / idle timeout paused inference |
 | `session.input_audio.muted` / `session.input_audio.unmuted` | Mute acknowledgments |
 | `session.output_audio.fixture.playing` / `session.output_audio.fixture.played` | Fixture playback |
 | `session.instructions.appended` / `session.thinking.appended` / `session.commentary.appended` | Append acknowledgments |
@@ -130,6 +131,8 @@ Server events:
 - `error.client_event_id` identifies the client command that caused the error, when supplied.
 - The sideband page for a WebRTC frontend: attach from your backend to handle events and control the session.
 - This index lists only event names and the examples quoted above; consult the official API reference for the full field schemas of each event.
+- `session.resumed` / `session.paused` (standby) come from the live-conversations guide (fetched 2026-12-10); not cross-checked against the API reference schema pages.
+- Source: https://developers.openai.com/api/docs/guides/live-conversations#configure-standby
 - Source: https://developers.openai.com/api/reference/resources/live/primary-websocket (also https://developers.openai.com/api/reference/resources/live/sideband-websocket and https://developers.openai.com/api/reference/resources/live/fork-websocket)
 
 ## Related

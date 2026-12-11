@@ -5,7 +5,7 @@
 ## Signature / Usage
 
 ```rust
-// fandhe-frontend-wireframe-ui 0.52.0 / src/pagination.rs
+// fandhe-frontend-wireframe-ui 0.52.3 / src/pagination.rs
 #[must_use]
 pub fn pagination(
     pages: &[Option<&str>],

@@ -80,6 +80,7 @@ Options:
 ## Notes
 
 - Usage line normalized from `pnpm-native run build dev`; see overview for details.
+- 2.12.6 / 2.13.0: the built-in dev server for static files serves its root URL `/` as HTML (so the HTML auto-reload script is injected; fixed in `tauri-cli` 2.12.6) and decodes percent-encoded request paths so files with spaces or non-ASCII characters in their names are found (`crates/tauri-cli/src/dev/builtin_dev_server.rs` @ `tauri-cli-v2.13.0`).
 - Platform-specific config files (`tauri.macos.conf.json`, `tauri.linux.conf.json`, `tauri.windows.conf.json`, `tauri.android.conf.json`, `tauri.ios.conf.json`) are looked up and merged automatically.
 
 ## Related

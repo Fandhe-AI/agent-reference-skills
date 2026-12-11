@@ -72,12 +72,12 @@ pip install editorconfig-checker
 
 ## Notes
 
-- Based on the READMEs of editorconfig-checker v4.0.2 (`0adfdb0`, latest release) and editorconfig-core-js v4.0.0 (`63b38ab`), fetched 2026-11-14.
+- Based on the READMEs of editorconfig-checker v4.0.2 (`0adfdb0`, latest release) and editorconfig-core-js v4.0.3 (`15088c2`; README unchanged since v4.0.0), fetched 2026-12-10 for core-js and 2026-11-14 for checker.
 - Migration (v3 → v4): the editorconfig-checker Go module path changed from `/v3/` to `/v4/`; the old path `.../v3/cmd/editorconfig-checker@latest` refers to the v3 module line.
 - The README gives Docker images with a version tag (`ghcr.io/editorconfig-checker/editorconfig-checker:4.0.2` or `mstruebing/editorconfig-checker:4.0.2`).
 - npm / Yarn / PHP Composer / pip are the README's language-specific wrappers (npm package / PyPI package / Composer package); see each package's documentation.
 - Source: https://github.com/editorconfig-checker/editorconfig-checker/blob/v4.0.2/README.md (fetched 2026-11-14)
-- Source: https://github.com/editorconfig/editorconfig-core-js/blob/v4.0.0/README.md (fetched 2026-11-14)
+- Source: https://github.com/editorconfig/editorconfig-core-js/blob/v4.0.3/README.md (fetched 2026-12-10)
 
 ## Related
 

@@ -139,6 +139,60 @@ for await (const item of getBatchResults({
 
 Provider-defined tools, such as web search or code execution, can execute on the provider when supported by that provider's batch API; their calls and results are returned as normalized `content` parts.
 
+### Structured output
+
+`startBatch` accepts an `output` option for structured output. It is used by every
+text request in the batch. Other batch formats, like image requests, ignore it.
+
+```ts
+import {
+  experimental_getBatchResults as getBatchResults,
+  experimental_startBatch as startBatch,
+  Output,
+} from 'ai';
+import { z } from 'zod';
+
+const output = Output.object({
+  schema: z.object({ translation: z.string() }),
+});
+
+const batch = await startBatch({
+  output,
+  requests: [
+    {
+      id: 'translate-1',
+      type: 'text',
+      model: 'openai/gpt-5-mini',
+      prompt: 'Translate to English: Directeur commercial',
+    },
+  ],
+});
+```
+
+Results are retrieved separately, so the AI SDK cannot carry the output type
+across the two calls. Pass the same `output` to `getBatchResults` to parse and
+validate each successful item:
+
+```ts
+for await (const item of getBatchResults({ batch, output })) {
+  if (item.type === 'text' && item.status === 'succeeded') {
+    if (item.outputError == null) {
+      console.log(item.id, item.output); // typed from the schema
+    } else {
+      console.error(item.id, item.outputError.message, item.text);
+    }
+  }
+}
+```
+
+Parsing or validation failures don't fail the entire item. Instead, items get
+an `outputError` instead of `output`. This lets you resubmit only the
+requests whose response was not valid. Without `output`, the raw JSON is
+available in `text`.
+
+Because `output` applies to the whole batch, all text items are parsed with the
+same specification. To use different schemas, start separate batches.
+
 ### Checking batch status
 
 ```ts
@@ -238,6 +292,7 @@ All lifecycle functions accept `providerOptions`, `headers`, `timeout`, and `abo
 ## Notes
 
 - Stability: batch support is experimental and the API may change in patch releases.
+- Source: https://ai-sdk.dev/docs/ai-sdk-core/batch (ai@7.1.4, retrieved 2026-12-10)
 - Cancellation and listing are optional provider capabilities; calling either with a provider that does not implement it throws an `UnsupportedFunctionalityError`.
 - Batch retrieval does not run an AI SDK tool loop or invoke client-defined `execute` functions. Treat result content and provider metadata as untrusted model output, and avoid logging it indiscriminately because it can contain sensitive data.
 - Request controls affect communication with the provider only; they do not change the provider's processing deadline or cancel a batch that has already been submitted.

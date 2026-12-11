@@ -80,7 +80,7 @@ Auth types:
 |-------------|---------|
 | `api_key` | Static API key in env var (most providers) |
 | `oauth_device_code` | Device-code OAuth flow |
-| `oauth_external` | User signs in elsewhere, tokens land in `auth.json` |
+| `oauth_external` | User signs in elsewhere, tokens land in `auth.json` (Qwen Portal is legacy: reads `~/.qwen/oauth_creds.json` from older Qwen CLI versions) |
 | *plugin-defined* | Any other value: login and refresh are provider-owned (`auth_handler`, `refresh_credential`, the credential hooks); `registry_auth_type` names the auth-registry row when it differs. E.g. `copilot` in the `github-copilot` labs plugin (https://github.com/NousResearch/hermes-labs-plugins/tree/main/github-copilot) |
 | `aws_sdk` | AWS SDK credential chain (`bedrock` plugin only) |
 | `external_process` | Auth handled by a subprocess the agent spawns (ACP); out-of-tree ACP plugins (e.g. `copilot-acp` in the `github-copilot` labs plugin) |
@@ -97,12 +97,15 @@ Declarative PKCE: `OAuthPKCEConfig(client_id, authorize_url, token_url, scopes, 
 - `fetch_account_usage` runs under a 10 s deadline (`PLUGIN_USAGE_HOOK_DEADLINE_S`); built-in usage fetchers always take precedence. Return `agent.account_usage.AccountUsageSnapshot`.
 - `auth_handler(action, args)` with actions `add` / `status` / `logout` / `refresh`: truthy = handled, falsy = built-in path; a non-api-key profile without `auth_handler` makes `hermes auth add <name>` fail with "ships no auth_handler". `refresh_credential(entry)` returns rotated values or `None`; raise `AuthError(..., relogin_required=True)` for a dead grant (row marked DEAD); other exceptions are transient. It runs under the shared `auth.json` lock and a peer's rotation is adopted first.
 - `classify_api_error(error, *, status_code, error_code, message, body, model)` returns `{"reason": ..., "retryable", "should_compress", "should_rotate_credential", "should_fallback", "error_context"}` or `None`.
+- `model-providers` is the folder from step 2, so `hermes plugins install` refuses a plugin whose own name is `model-providers` (any letter case), except a re-install of an existing install of that name from its recorded source.
+- Updates reach a running process: `hermes plugins update`, the dashboard and Desktop update, and the gateway's auto-apply tick end in a forced plugin sweep that re-scans the agent's provider plugins. A plugin whose tree changed (its catalog pin in `.hermes-catalog.json`, else mtimes of its Python files and manifest) is dropped whole (package and submodules) and imported again; new requests use it, a client already built keeps its objects.
+- Keep the test `HERMES_HOME` (e.g. `$HOME/hermes-plugin-test`) out of `~/.hermes/cache/scratch` and other age-cleaned temp directories: a running Hermes imports your plugin from a copy under the Hermes root's `runtime/provider-plugins/`, and a cleaner that deletes it makes later imports fail until restart.
 - Multiplexed processes: steps 2 and 3 of discovery are per profile home; one process serving several profiles (the multiplex gateway a local Desktop attaches to, a `hermes serve` backend) resolves the plugins of whichever profile's `$HERMES_HOME` is bound at lookup time, so install the plugin in every profile that should use it (`hermes -p <profile> plugins install ...`).
 - External-process (ACP) providers: the `copilot-acp` provider in the `github-copilot` labs plugin (https://github.com/NousResearch/hermes-labs-plugins/tree/main/github-copilot) is an out-of-tree worked example (v0.23.1; it was in-tree at `plugins/model-providers/copilot-acp/` in v0.22.2). Optional hooks `setup_status(**kwargs)`, `discover_models(**kwargs)`, `cancel(self)`, `model_aliases`, `get_model_context_length(model)`, `get_usage_cost(model, usage)`; `HERMES_SKIP_TRANSPORT_WRAP` / `HERMES_SKIP_ASYNC_WRAP` class attributes for complete async-safe clients.
 - Pip distribution: entry point group `hermes_agent.plugins`; opt-in via `plugins.enabled`; lowest precedence (bundled and `$HERMES_HOME` profiles of the same name win).
 - Testing: point `HERMES_HOME` at a scratch directory, then `hermes -z "hello" --provider my-provider -m some-model`; verify via `hermes doctor`.
 - Reference plugins: `openrouter`, `gemini`, `kimi-coding`, `qwen-oauth`, `nous`, `custom`, `bedrock`.
-- Source: https://hermes-agent.nousresearch.com/docs/developer-guide/model-provider-plugin (pinned to v0.23.1)
+- Source: https://hermes-agent.nousresearch.com/docs/developer-guide/model-provider-plugin (pinned to v1.0.0, retrieved 2026-12-09)
 
 ### Migration (v0.22 -> v0.23)
 
@@ -139,6 +142,20 @@ class MyAgentProfile(ProviderProfile):
 ```
 
 Keep the class attributes in step with the profile's `process_*` fields. Override `_handle_server_message(msg, *, process, cwd, text_parts, reasoning_parts, allow_file_requests=True)` to render extra `session/update` kinds (call `super()` for the rest). `hermes_cli.auth.resolve_external_process_provider_credentials(name)` returns the resolved `command`/`args`/`base_url` for a `fetch_models()` probe. The `process_command_env_vars` and `process_args_env_var` names are executable authority: Hermes' generic env writers (dashboard, MCP and connector installs, `save_env_value`) refuse them, so set them in `.env` or the shell.
+
+### Public helpers for native Gemini reasoning
+
+A provider on the native Gemini wire (`generateContent`) maps the reasoning config with these, so its efforts follow the same per-model rules as the built-in `gemini` provider.
+
+| Helper | What it does |
+|---|---|
+| `agent.reasoning_effort.gemini_thinking_config(model, reasoning_config)` | Native camelCase `thinkingConfig` for a Hermes reasoning config, or `None` for a non-Gemini model or no reasoning config |
+| `agent.reasoning_effort.clamp_effort(effort, supported, overrides=None)` | Clamps an effort onto a declared level tuple: unchanged when supported, else the nearest weaker level |
+| `agent.reasoning_effort.bare_gemini_model_id(model)` | The model id the native Gemini client sends (`gemini/` and `google/` prefixes stripped) |
+
+### Several logins in one agent (credential pool)
+
+An agent CLI keeps its login outside Hermes, so by default one agent means one login. To let a user put several logins in one agent, ship an `auth_handler` whose `add` step stores one credential-pool row per login (`agent.credential_pool.load_pool(name).add_entry(PooledCredential(...))`); the row's `access_token` names that login to your CLI. Core then calls `create_client(api_key=<row>, command=..., args=...)` with a pooled row (selection follows `credential_pool_strategies`); an error with `status_code = 429` benches the row and the next request rotates (`402` rotates at once); `status_code = 401` with `body = {"type": "invalid_token"}` takes the row out of rotation until `hermes auth reset <name> <row>`. Rows are per agent; rotation happens between requests, so a client keeps one login for its whole life. See the official page for the full table.
 
 ### Public helpers for a `model_setup_flow`
 
@@ -224,7 +241,7 @@ Every field and hook `providers/base.py` declares, in declaration order. Names e
 | `normalize_model_id()` | Provider-native id for a model (aliases, catalog repair) | `None` (generic normalization) |
 | `ambient_credentials` | Credentials are ambient: never auto-detected; aux fallback skips unless configured | `False` |
 | `resolve_api_key_secret()` | Provider-owned `(runtime_api_key, source)` | `None` (env/pool ladder) |
-| `runtime_base_url()` | Base URL derived from the credential | `None` (env or default) |
+| `runtime_base_url(*, api_key, default, env_url)` | Credential-derived endpoint, or `None` to defer to the bundled profile, then env/default routing. Credential-pool env seeding and turn-boundary refresh use it for selected bundled providers; re-registering a bundled provider without overriding it retains its bundled routing | `None` (bundled profile, then env or default) |
 | `prepare_pool_entry()` | Turns the selected pool row's secret into the runtime key | the secret as-is |
 | `seed_pool_credentials(suppressed_sources, explicitly_configured)` | Pool rows `{source, access_token, base_url, label}` the provider seeds itself, skipping sources in `suppressed_sources` (plain values, so it works under `plugins.isolation: host`); overriding it replaces generic env seeding (return `[]` for none) | not overridden = generic env seeding |
 | `remove_credential_source()` | `hermes auth remove`: `(sources_to_suppress, hints)` | `None` (generic removal) |
@@ -247,6 +264,9 @@ Every field and hook `providers/base.py` declares, in declaration order. Names e
 | `replay_message_carriers()` | Captured `message_carrier_*` values to put back on a replayed assistant message | `{}` |
 | `replays_function_thought_signature()` | Replayed tool calls keep `function.thought_signature` | `False` |
 | `picker_catalog` | `(force_refresh) -> list`: the provider's own model-picker catalog, tried before the generic fetch | `None` |
+| `prompt_cache_max_ttl` | Longest prompt-cache tier the route really keeps (`"5m"`/`"1h"`); Hermes never asks for, or believes, more (`None` leaves a `1h` ask on an Anthropic-wire gateway unproven, so it is never warmed or compacted on). Config `prompt_caching.route_ttl_ceilings` overrides it | `None` |
+| `login_args` | External-process CLI's own sign-in, as an argv tail after the resolved binary; sign-in hints show it | `()` |
+| `relay_aware_catalog` | `True`: the catalog source runs when `model.base_url` differs from `base_url` (a first-party plan or regional host) instead of core's relay probe; it lists what that endpoint serves, and for a host the provider does not run returns its curated list or `None` without sending the credential to its own host | `False` (core probes the configured URL and otherwise serves the curated list) |
 | `static_models` | Curated ids answered as this provider's row of the static catalog (looked up per profile home, never copied into the shared table) | `()` |
 | `catalog_credential_files` | Credential files whose mtime joins every cached catalog's fingerprint | `()` |
 | `probe_models()` | `(ids or None, probed_url, resolved_base_url)` for a `/models` probe this provider answers | `None` (generic HTTP probe) |

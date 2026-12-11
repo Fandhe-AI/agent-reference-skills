@@ -74,6 +74,27 @@ bun commit
 
 対話的なプロンプトが起動し、commitlint のルールに準拠したコミットメッセージを作成できる。
 
+### カスタムパスの設定ファイルを使う
+
+プロンプトは既定で `commitlint` と同様にカレントディレクトリから設定を探す。`--config`（または `-g`）で特定のファイルを指定できる（`@commitlint/cli` と同じ）。相対パスはカレントディレクトリ基準。
+
+```json
+{
+  "scripts": {
+    "commit": "commit --config ./config/commitlint.config.js"
+  }
+}
+```
+
+スクリプト実行時にフラグを渡すこともできる。npm では `--` の後ろに置く必要がある（置かないと npm が `--config` / `-g` を自身のオプションとして取り、プロンプトは既定の設定を黙って使う）。
+
+```bash
+npm run commit -- --config ./config/commitlint.config.js
+yarn commit --config ./config/commitlint.config.js
+pnpm commit --config ./config/commitlint.config.js
+bun commit --config ./config/commitlint.config.js
+```
+
 ## 代替手段: commitizen
 
 [commitizen](https://github.com/commitizen/cz-cli) 用の commitlint アダプタが 2 つ提供されている:
@@ -85,3 +106,7 @@ bun commit
 ### @commitlint/cz-commitlint
 
 [cz-conventional-changelog](https://github.com/commitizen/cz-conventional-changelog) にインスパイアされた、より現代的なインターフェースを提供する。commitizen との組み合わせで使用する。
+
+## Notes
+
+- Source: https://commitlint.js.org/guides/use-prompt (docs of v21.3.0, retrieved 2026-12-10). `--config` / `-g` for `@commitlint/prompt-cli` was added in v21.3.0 (`feat(prompt-cli): add --config to load a custom config file`, #5125); confirmed in `@commitlint/prompt-cli/cli.js` (`config: { type: "string", short: "g" }`).

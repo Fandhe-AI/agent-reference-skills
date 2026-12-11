@@ -49,6 +49,7 @@ Line to add to the downloaded `adapter_config.json`:
 - An out-of-memory kill (`SIGKILL`) means a bigger GPU runtime is needed.
 - Pushing to the Hugging Face Hub is optional.
 - The tutorial belongs to the Hugging Face tooling; only the Workers AI upload and inference are Workers AI features.
+- The page now points to the CLI or REST API for uploading the adapter (previously REST API or Wrangler). Source: https://developers.cloudflare.com/workers-ai/guides/tutorials/fine-tune-models-with-autotrain/ (cloudflare-docs production e254aca, retrieved 2026-12-10).
 
 ## Related
 

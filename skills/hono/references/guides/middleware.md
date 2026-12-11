@@ -59,6 +59,8 @@ app.get('/echo', echoMiddleware, (c) => {
 })
 ```
 
+> v5: `createMiddleware()` is deprecated in favour of `defineMiddleware()` from `hono/handler` (same function, new name; see helpers/handler.md). The examples on this page keep `createMiddleware()`, which works in v4.13.x and v5.
+
 ## Execution Order
 
 Middleware executes in a nested stack. Code before `next()` runs on the way in; code after `next()` runs on the way out.

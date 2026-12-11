@@ -136,3 +136,15 @@ supabase storage rm -r ss:///<bucket-name>/path/
 ```
 
 > **警告**: 指定ディレクトリ以下の全オブジェクトが削除される。この操作は元に戻せない。
+
+## config ファイルの検査（CLI 3.2.0 以降）
+
+```sh
+supabase config validate --output-format json
+```
+
+## config.toml を config.jsonc に変換（プレビュー）
+
+```sh
+supabase config convert --dry-run
+```

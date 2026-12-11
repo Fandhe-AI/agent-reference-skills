@@ -27,5 +27,9 @@ When importing from `@org/shared` with `"main": "dist/index.js"`:
 
 ### Limitations
 
-- Currently only works based on `tsconfig.json`
+- Mapping is based on `tsconfig.json`. Some build tools write to an output directory that `tsconfig.json` does not describe: the `@sveltejs/package` and Ember plugins implement `resolveOutDirs` to add the directories of `svelte-package` and `@embroider/addon-dev`, respectively
 - Projects may require compiling artifacts to `outDir` before Knip can apply source mapping
+
+## Notes
+
+- Source: https://knip.dev/features/source-mapping (knip@6.55.0 docs, retrieved 2026-12-10)

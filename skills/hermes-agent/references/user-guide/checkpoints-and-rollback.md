@@ -48,7 +48,7 @@ Store management from the shell:
 | `checkpoints.max_snapshots` | int | `20` | Max checkpoints per project |
 | `checkpoints.max_total_size_mb` | int | `500` | Hard cap on total store size; oldest commits dropped |
 | `checkpoints.max_file_size_mb` | int | `10` | Skip any single file larger than this |
-| `checkpoints.auto_prune` | bool | `true` | Background sweep deleting projects whose `last_touch` is older than `retention_days` |
+| `checkpoints.auto_prune` | bool | `true` | Background sweep on the gateway's housekeeping tick (the CLI never runs it) deleting projects whose `last_touch` is older than `retention_days` |
 | `checkpoints.retention_days` | int | `7` | Retention for auto-prune |
 | `checkpoints.min_interval_hours` | int | `24` | Minimum interval between auto-prune runs (`.last_prune` marker) |
 
@@ -73,7 +73,7 @@ checkpoints:
 - Container terminal backends (`docker`, `modal`, `daytona`, `vercel_sandbox`, container plugins such as `singularity`): no checkpoints are taken and diff/restore are refused (list still works). Local and SSH backends are unaffected.
 - Guards: git missing from `PATH` disables checkpoints; root `/`, `$HOME` and every directory that contains your home (such as `/home` or `/Users`) skipped, and the checkpoint store itself is never snapshotted (even when the project is `~/.hermes`); directories over 50,000 files skipped, with excluded directories (`node_modules/`, `.venv/`, `build/`, Hermes' browser profiles and the rest of the exclude list) not counted; no-change snapshots skipped; snapshot failures never block tools.
 - `.checkpoints.lock` coordinates processes; do not remove it while Hermes runs.
-- Source: https://hermes-agent.nousresearch.com/docs/user-guide/checkpoints-and-rollback (pinned to v0.23.1)
+- Source: https://hermes-agent.nousresearch.com/docs/user-guide/checkpoints-and-rollback (v1.0.0, retrieved 2026-12-09)
 
 ## Related
 

@@ -21,7 +21,7 @@ On a stacked PR on GitHub and Origin, apply the fix delivered on a new branch by
 | Mode | Behavior |
 | :--- | :------- |
 | **Use Installation Default** (individual only) | Follow your organization's settings. |
-| **Off** | Autofix is disabled; use manual "Fix in Cursor" or "Fix in Web" links (individual), or disabled by default (team). |
+| **Off** | Autofix is disabled; use manual "Fix in Grok Build" or "Fix in Web" links (individual), or disabled by default (team). |
 | **Create New Branch** (Recommended) | Push fixes to a new branch. |
 | **Commit to Existing Branch** | Push fixes to your branch (max 3 attempts per PR to prevent loops). |
 
@@ -43,7 +43,7 @@ On a stacked PR on GitHub and Origin, apply the fix delivered on a new branch by
 - Requirements: additional usage available (prepaid credit on The X Subscription, or on-demand usage enabled on a legacy Grok Build plan); storage enabled (not in Legacy Privacy Mode).
 - Billing: Autofix uses Cloud Agent credits and is billed at your plan rates. Cloud Agent billing follows your existing pricing plan.
 - Snippet for the `@cursor push <sha>` line is taken from https://docs.grok.com/build/agents-window/bugbot (inline code in the source). Grok Build Autofix is distinct from Claude Code and OpenAI Codex fix features.
-- Source: https://docs.grok.com/build/agents-window/bugbot (retrieved 2026-12-07)
+- Source: https://docs.grok.com/build/agents-window/bugbot (retrieved 2026-12-07; product naming re-checked against the source 2026-12-10)
 
 ## Related
 

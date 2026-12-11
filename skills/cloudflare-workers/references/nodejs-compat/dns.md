@@ -8,21 +8,21 @@ source: https://developers.cloudflare.com/workers/runtime-apis/nodejs/dns/
 
 ## Signature / Usage
 
-Adapted (not in the official docs): the extra `"NS"` argument of the official example is removed; see Notes.
-
 ```js
 import dns from "node:dns";
 
-let response = await dns.promises.resolve4("cloudflare.com");
+const addresses = await dns.promises.resolve4("cloudflare.com");
+console.log(addresses);
 ```
 
 ## Notes
 
-- All `node:dns` functions are available, except `lookup`, `lookupService`, and `resolve`, which throw "Not implemented" errors when called.
+- All `node:dns` functions are available, except `lookupService`, which throws a "Not implemented" error when called. (Earlier versions of the official page also listed `lookup` and `resolve` as not implemented.)
 - DNS requests execute a subrequest and count toward the Worker's subrequest limit.
 - Status: partially supported.
-- Corrected from the official docs: the official example calls `dns.promises.resolve4("cloudflare.com", "NS")`, but `resolve4` takes `(hostname[, options])` and resolves A records only; a record-type argument such as `"NS"` belongs to the unsupported `resolve`. The extra argument was removed.
+- The official example previously called `dns.promises.resolve4("cloudflare.com", "NS")`, which this page had corrected; the official page now shows `resolve4("cloudflare.com")` without the extra argument.
 - Node.js docs: https://nodejs.org/api/dns.html
+- Source: https://developers.cloudflare.com/workers/runtime-apis/nodejs/dns/ (cloudflare-docs production 9849621, fetched 2026-12-10)
 
 ## Related
 

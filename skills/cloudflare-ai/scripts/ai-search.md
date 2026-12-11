@@ -1,5 +1,5 @@
 ---
-source: https://developers.cloudflare.com/ai-search/get-started/wrangler/, https://developers.cloudflare.com/ai-search/wrangler-commands/, https://developers.cloudflare.com/ai-search/get-started/api/, https://developers.cloudflare.com/ai-search/api/namespaces/rest-api/, https://developers.cloudflare.com/ai-search/configuration/data-source/d1/
+source: https://developers.cloudflare.com/ai-search/get-started/cli/, https://developers.cloudflare.com/ai-search/cli-commands/, https://developers.cloudflare.com/ai-search/get-started/api/, https://developers.cloudflare.com/ai-search/api/namespaces/rest-api/, https://developers.cloudflare.com/ai-search/configuration/data-source/d1/
 ---
 
 # AI Search
@@ -311,13 +311,14 @@ curl -X POST "https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT
 
 ## Notes
 
-- Source: https://developers.cloudflare.com/ai-search/get-started/wrangler/, https://developers.cloudflare.com/ai-search/api/namespaces/rest-api/, and https://developers.cloudflare.com/ai-search/configuration/data-source/d1/ (pin 34d908a / fetched 2026-11-14)
+- Source: https://developers.cloudflare.com/ai-search/get-started/cli/, https://developers.cloudflare.com/ai-search/api/namespaces/rest-api/, and https://developers.cloudflare.com/ai-search/configuration/data-source/d1/ (cloudflare-docs production e254aca, retrieved 2026-12-10)
 - Corrected from the official docs: Wrangler is installed locally with `npm install wrangler`, so bare `wrangler` is not on `PATH` unless also installed globally; every command uses `npx wrangler`.
 - Corrected from the official docs: the Wrangler web-crawler example uses `--source developers.cloudflare.com`, but the website data source page states that only domains onboarded onto the same Cloudflare account can be crawled; `example.com` (as in the REST example) stands in for your own domain.
 - Adapted from the official docs: REST examples read `CLOUDFLARE_ACCOUNT_ID` / `CLOUDFLARE_API_TOKEN` from the environment. The token needs the Account permissions `AI Search:Edit` and `AI Search:Run`.
 - Do not commit these values; keep them out of git.
+- Cloudflare CLI (`cf`) equivalents (https://developers.cloudflare.com/ai-search/get-started/cli/, retrieved 2026-12-10): `cf auth login`; `cf ai-search create my-instance [--type web-crawler --source example.com (replace with a domain onboarded onto your own account) | --type r2 --source my-bucket] [--namespace my-namespace]`; `cf ai-search stats my-instance`; `cf ai-search search my-instance "What is Cloudflare?"`; `cf ai-search items upload my-instance --file <PATH>`; `cf ai-search jobs create <INSTANCE_ID>` (sync, 30 second cooldown, `429` / `7020` when called sooner); `cf ai-search tokens create <name> --api-token-id <ID> --api-token <KEY>` to register the service API token needed for R2-backed instances. See references/ai-search/cli-commands.md.
 
 ## Related
 
-- [Wrangler commands](../references/ai-search/wrangler-commands.md)
+- [CLI commands](../references/ai-search/cli-commands.md)
 - [REST API instances and items](../references/ai-search/rest-api-instances-items.md)

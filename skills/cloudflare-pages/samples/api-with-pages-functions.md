@@ -80,11 +80,30 @@ export function onRequestGet(context) {
 }
 ```
 
-Adapted (not in the official docs): front-end files use `.jsx` because Vite does not parse JSX in `.js`; see Notes.
+Front end. Install React Router and wrap `<App />` in `<BrowserRouter>` in `src/main.jsx`:
 
-Front end, `src/App.jsx`:
+```sh
+npm i react-router-dom@6
+```
 
-```js
+```jsx
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import { BrowserRouter } from "react-router-dom";
+import App from "./App.jsx";
+
+createRoot(document.getElementById("root")).render(
+	<StrictMode>
+		<BrowserRouter>
+			<App />
+		</BrowserRouter>
+	</StrictMode>,
+);
+```
+
+`src/App.jsx`:
+
+```jsx
 import { Routes, Route } from "react-router-dom";
 
 import Posts from "./components/posts";
@@ -106,8 +125,8 @@ export default App;
 
 Adapted (not in the official docs): skips `resp.json()` when the response is not OK.
 
-```js
-import React, { useEffect, useState } from "react";
+```jsx
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
 const Posts = () => {
@@ -145,8 +164,8 @@ export default Posts;
 
 Adapted (not in the official docs): checks `resp.ok` before `resp.json()` and renders a not-found / error state, because the API returns plain-text `Not found` with a 404 for unknown IDs.
 
-```js
-import React, { useEffect, useState } from "react";
+```jsx
+import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 
 const Post = () => {
@@ -199,9 +218,7 @@ const Post = () => {
 export default Post;
 ```
 
-Adapted (not in the official docs): deploys the Vite output directory `dist`, not the project directory; see Notes.
-
-Create the project and deploy:
+Create the project and deploy (Vite output directory `dist`):
 
 ```sh
 npx create-vite -t react blog-frontend
@@ -215,11 +232,13 @@ npx wrangler pages deploy dist
 ## Notes
 
 - For new projects Cloudflare recommends Workers (cloudflare-workers skill, static assets); this sample targets an existing Pages project.
-- Corrected from the official docs: the page names the dynamic route `[[id]].js`, which is a catch-all whose `context.params.id` is an array; `[id].js` matches one segment and gives a string. Files are `.jsx` because Vite does not parse JSX in `.js`, and the deploy directory is `dist` (the page says `wrangler pages deploy blog-frontend` and build directory `build`, which does not match the Vite output).
-- Wrap `<App />` in a `BrowserRouter` in `src/main.jsx`; the official page does not show that file.
+- Corrected from the official docs: the page names the dynamic route `[[id]].js`, which is a catch-all whose `context.params.id` is an array; `[id].js` matches one segment and gives a string.
+- Updated 2026-12: the page now uses `.jsx` front-end files, shows the `src/main.jsx` `BrowserRouter` wrapper, deploys `dist` (`npm run build` then `npx wrangler pages deploy dist`) and lists build output directory `dist` for Git integration. Earlier revisions used `.js` files, `wrangler pages deploy blog-frontend` and build directory `build`.
+- The page now opens with a note that new full-stack React projects can be built and deployed directly on Cloudflare Workers with the Cloudflare Vite plugin (https://developers.cloudflare.com/workers/framework-guides/web-apps/react/), and no longer links the Nuxt and Sanity headless CMS tutorial (removed from the official docs).
 - Adapted from the official docs: the client components check `resp.ok` before calling `resp.json()`; `post.jsx` shows a not-found state on 404 (the API returns plain-text `Not found`, which `resp.json()` would reject on) and an error state otherwise.
 - `Response.json(posts)` serializes the `Date` values as ISO strings, so `new Date(post.published_at)` works in the client.
-- In Git-integration builds set the build command to `npm run build` and the output directory to `dist`.
+- In Git-integration builds set the build command to `npm run build` and the build output directory to `dist`.
+- Source: https://developers.cloudflare.com/pages/tutorials/build-an-api-with-pages-functions/ (fetched 2026-12-10, cloudflare-docs 9849621)
 
 ## Related
 

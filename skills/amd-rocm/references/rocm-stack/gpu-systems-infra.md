@@ -20,9 +20,9 @@ lsmod | grep amdgpu
 
 ## Notes
 
-- ROCm Core SDK 10.1.0. SR-IOV virtualization requires the AMD GPU Virtualization Driver (GIM) 9.3.0.K. Linux driver install docs are pinned at amdgpu-docs 31.60.0 (AMD Instinct Data Center GPU Documentation). GPU partitioning support is unchanged in 10.1.0
+- ROCm Core SDK 10.2.0. SR-IOV virtualization requires the AMD GPU Virtualization Driver (GIM) 9.4.0.K (9.3.0.K in 10.1.0); 10.2.0 adds KVM SR-IOV on Instinct MI350P. The Linux amdgpu driver paired with 10.2.0 is 31.70.0 (31.60.0 with 10.1.0); known issues with it include a possible GPU Mode2 reset timeout on MI300A (release notes). Driver install steps are in the AMD Instinct Data Center GPU Documentation. GPU partitioning support is unchanged in 10.2.0
 - This page summarizes the landing-section scope (driver, cluster management, partitioning, monitoring, virtualization, cloud, containers); detailed per-topic steps live on the linked pages within this scope or in the official docs' GPU Systems section
-- The `amdgpu` kernel driver is the same component (`amdgpu-dkms`) for infrastructure-scale deployment; in the 10.1.0 package-manager install flow the driver is installed from the AMD GPU Driver docs rather than from the ROCm install page itself
+- The `amdgpu` kernel driver is the same component (`amdgpu-dkms`) for infrastructure-scale deployment; in the 10.1.0 / 10.2.0 package-manager install flow the driver is installed from the AMD GPU Driver docs rather than from the ROCm install page itself
 
 ## Related
 

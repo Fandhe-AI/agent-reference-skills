@@ -12,7 +12,7 @@ Applying a plugin (All-open, via Gradle):
 
 ```kotlin
 plugins {
-    kotlin("plugin.allopen") version "2.4.21"
+    kotlin("plugin.allopen") version "2.5.0"
 }
 ```
 

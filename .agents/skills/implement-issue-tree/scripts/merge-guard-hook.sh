@@ -11,6 +11,7 @@
 #     reviews API の承認（pulls/<n>/reviews・pulls/<n>/reviews/<id>/events への event=APPROVE と、本文を判定できない --input・@file・変数・COMMENT / REQUEST_CHANGES 以外の event。--jq 等の値は対象外。明示の GET でも event を検査する）/
 #     GraphQL の承認（addPullRequestReview / submitPullRequestReview は event が COMMENT / REQUEST_CHANGES のリテラルのときだけ許可。APPROVE・変数・@file・event なしは deny。addPullRequestReviewThreadReply は対象外）/ gh alias / gh extension
 #   - リポジトリ設定変更も無条件 deny（読み取りは許可）: gh api による rulesets・branches/<b>/protection への書き込み（明示の PUT/PATCH/POST/DELETE、またはフィールド指定による暗黙の POST）/ repos/<o>/<r> 本体への明示の書き込み / GraphQL の ruleset・branch protection・updateRepository・deleteRepository・(un)archiveRepository mutation / gh repo edit・rename・archive・unarchive・delete。
+#   - subagent の `git pull` も deny する: 小文字へ寄せ、引用符・バックスラッシュを空白にした形と削除した形の両方で、コマンド区切りをまたがずに `git`（`-` 始まりのオプションの後は任意の語を挟む）`pull` の並び、または `git-pull` の語があれば止める。cwd は見ないので worktree 内の pull も止める（メインの checkout の HEAD を動かし、実行中のスキルのスクリプトの版を変える事故の防止）
 #     機械的に deny するのはここまで。variables・secrets・actions permissions・collaborators・hooks・environments 等の設定変更はプロンプト（REPO_SETTINGS_POLICY）上の禁止のみ
 #   - jq 不在・stdin パース失敗等の異常時は deny（fail-closed）。ただし stdin に文字列 "agent_id" が現れない入力（main スレッド）は jq 不在でも許可する（jq 不在環境で main スレッドをロックアウトしないための入口判定）
 #   - 上記以外（gh pr comment <番号> --body "<定型の報告>"・読み取り系等）は許可（出力なし exit 0）
@@ -23,6 +24,7 @@
 #   basename 化は部分削除をしない（同一トークン内の `query={mergePullRequest(...)};/x/gh` のような glued トークンで deny 証拠が消えるのを防ぐ。`gh-helper`・`ghcr.io/foo` は対象外）。deny 証拠の部分文字列照合（pulls/<n>/merge・mergePullRequest 等）は、メタ文字を保持した norm とメタ文字分割済みの tokenized の両方に対して行い、どちらかで成立すれば deny する（片方の正規化で証拠が変形しても他方で検出する over-deny 合成）
 # この設計が安全な理由: tokenized は norm に対して (a) トークン区切りを増やす置換、(b) トークン全体一致時のみの "gh" への置換、しか行わず、(a) は判定のトークン列を細分化する方向、(b) は検知語への一致を増やす方向にしか働かない。証拠照合は変換を受けない norm にも常に並行して行うので、deny 判定が減る方向には働かない。GraphQL クエリの文字列引数中のリテラルや `echo 'gh pr merge のことです'` のような説明文が偶然語順を構成して deny されるのは意図した over-deny（実害は subagent が言い換えて再実行する手間だけ）
 # 受容する残存ギャップ（best-effort の範囲内。実強制はサーバー側 ruleset と、人間が承認・マージする運用）:
+#   - git pull の判定の過検知と見逃し: 引数・引用符内・コミット本文に書いただけでも deny する（`grep "git pull"`・`git commit -m "... git pull ..."`・`git -c a=b log --grep pull` 等。言い換えるか本文をファイルで渡す）。変数・alias・コマンド置換などの間接実行と、引用符内に区切り文字を含む値（`git -C "/tmp/a;b" pull`）は見逃す
 #   - 難読化: ブレース展開（`m{erge,}` 等）・glob 展開（`[m]erge`・`me?ge` 等）は実行時にしか語が復元されず追えない。raw 段階の構文検知は、この Workflow の正当な読み取りコマンド（`gh api graphql -f query='...{...,...}...'` の GraphQL 引数リストや `--jq '{a, b}'`）と構文上区別できず、クォート状態を追わない検知は正当なコマンドを大量に誤 deny してスキルを機能不全にする。クォート追跡によるセグメント分割は P0 回帰を出したため採らない。eval・base64 復元・変数間接呼び出し・コマンド置換と同じ残存リスククラスとして受容する
 #   - レビュー承認の判定の過検知: パイプ後段の jq 式（`... | jq '.[] | select(.event=="APPROVE")'`）・本文に書いた `event=APPROVE`・ヒアドキュメント本文の `-la` のような語・引用符内のコマンドを全体走査で見直す際の別コマンドの `-a`・`GET ... -f event=APPROVE`（GET の免除は置かない）は deny になりうる。言い換えて再実行すれば足りる
 #   - 見逃し: curl 等での API 直接呼び出し、変数・コマンド置換・eval・base64 復元による間接実行（`$GH pr review 5 -a` 等）。引用符を追う走査（shell_tokens）は、引用符が閉じないまま終わる（コメント中のアポストロフィ等）場合と、gh pr review が引用符の外で見えた回数よりコマンド全体に多く現れる場合に、全体走査へ倒す
@@ -455,6 +457,22 @@ for sub in edit rename archive unarchive delete; do
     deny "subagent からの gh repo edit / rename / archive / unarchive / delete は禁止（設定変更は人間が行う。要対応事項として報告すること）"
   fi
 done
+
+# git pull の判定。小文字へ寄せたコマンドを 2 通りに正規化し、どちらかに `git`（`-` 始まりのオプションの後は任意の語を挟む）
+# `pull` の並び、または `git-pull` の語があれば deny する。pull_sp は引用符・バックスラッシュを空白に、pull_del は削除する
+# （行継続も削除。`g''it pull`・`git pu\<改行>ll` の分割を戻す）。; & | ( ) 改行は区切りの ; として残し、区切りをまたいで照合しない。
+# トークン化・実行位置・bash -c の解析はしないので、引数・引用符内・コミット本文に書いただけでも止まる（意図した過検知。
+# `git -c a=b log --grep pull` も止まる。言い換えるか本文をファイルで渡す）。変数・alias・コマンド置換による間接実行は見逃す。
+# `pull.rebase` のような設定キーは止めない。cwd は見ない。パイプのどの段の失敗も deny する（コマンド置換の中だけ pipefail）。
+PULL_RE='(^|[^a-z0-9_.-])(git-pull|git([[:space:]]+-[^[:space:];]*([[:space:]]+[^[:space:];]+)*)?[[:space:]]+pull)([^a-z0-9_.=-]|$)'
+pull_bsnl=$'\\\n'
+pull_sp=$(set -o pipefail; printf '%s' "$cmd" | LC_ALL=C tr "'\"\`<>{}\$"$'\t\r\\\\' ' ' | LC_ALL=C tr '&|()\n' ';' | LC_ALL=C tr 'A-Z' 'a-z') \
+  || deny "判定の正規化（tr）に失敗したため deny（fail-closed）"
+pull_del=$(set -o pipefail; printf '%s' "${cmd//"$pull_bsnl"/}" | LC_ALL=C tr -d "'\"\`"'\\' | LC_ALL=C tr "<>{}\$"$'\t\r' ' ' | LC_ALL=C tr '&|()\n' ';' | LC_ALL=C tr 'A-Z' 'a-z') \
+  || deny "判定の正規化（tr）に失敗したため deny（fail-closed）"
+if match_ere "$pull_sp" "$PULL_RE" || match_ere "$pull_del" "$PULL_RE"; then
+  deny "subagent からの git pull は禁止（メインの checkout の HEAD を動かし得る。最新の base は git fetch と origin/<branch> の参照で読むこと）"
+fi
 
 # レビュー承認（外部レビューゲートの自作自演を防ぐ）。--approve はフラグなので
 # strip_flags 後には残らない。tokenized（フラグ除去前・メタ文字区切り済み）に対して判定する

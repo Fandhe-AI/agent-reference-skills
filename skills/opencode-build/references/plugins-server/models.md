@@ -43,7 +43,7 @@ await ctx.model.reload()
 
 ### Reference
 
-Schema: [`Model.Info`](https://opencode.ai/docs/api/#schema-Model.Info)
+Schema: [`Model.Info`](https://opencode.ai/docs/build/api/#schema-Model.Info)
 
 ```ts
 interface ModelDomain extends ModelApi {

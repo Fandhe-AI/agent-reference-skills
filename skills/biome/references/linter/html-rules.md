@@ -1,121 +1,221 @@
 # HTML ルール
 
-対象 Biome 2.5.15。8 グループのうち a11y / correctness / nursery / performance / security / style の 6 グループにルールがある。
+## Signature / Usage
 
-## a11y（アクセシビリティ）— 37 ルール（`noNoninteractiveElementInteractions` 以外は推奨）
+Enable rules via `linter.rules.<group>.<rule>` in `biome.json` (Vue / Svelte / Astro templates are also covered in the HTML section). The following is from "How to configure" on the official rule page:
 
-2.5.0 で JSX の a11y ルールの多くが HTML へ移植された。
+```json title="biome.json"
+{
+	"linter": {
+		"rules": {
+			"nursery": {
+				"useVueVModel": "error"
+			}
+		}
+	}
+}
+```
 
-| ルール | 説明 |
-|-------|------|
-| noAccessKey | accesskey 属性の使用禁止 |
-| noAmbiguousAnchorText | 曖昧なアンカーテキストの禁止 |
-| noAriaHiddenOnFocusable | フォーカス可能要素への aria-hidden="true" 禁止 |
-| noAriaUnsupportedElements | ARIA 非対応要素への ARIA 属性禁止 |
-| noAutofocus | autofocus 属性の使用禁止 |
-| noDistractingElements | 気を散らす要素（marquee, blink）の使用禁止 |
-| noHeaderScope | scope は `<th>` のみ |
-| noInteractiveElementToNoninteractiveRole | インタラクティブ要素への非インタラクティブ role 禁止 |
-| noLabelWithoutControl | label にテキストと関連 input を必須 |
-| noNoninteractiveElementInteractions | 非インタラクティブ要素へのイベントハンドラ禁止（推奨外） |
-| noNoninteractiveElementToInteractiveRole | 非インタラクティブ要素へのインタラクティブ role 禁止 |
-| noNoninteractiveTabindex | 非インタラクティブ要素への tabindex 禁止 |
-| noPositiveTabindex | 正の tabindex の使用禁止 |
-| noRedundantAlt | alt に "image" / "picture" / "photo" を含めない |
-| noRedundantRoles | 暗黙の role と同じ明示 role の禁止 |
-| noStaticElementInteractions | クリックハンドラ付き静的要素に有効な role を必須 |
-| noSvgWithoutTitle | svg に title 要素を必須 |
-| useAltText | 代替テキストを必須 |
-| useAnchorContent | アンカー要素にコンテンツを必須 |
-| useAriaActivedescendantWithTabindex | aria-activedescendant を持つ要素に tabindex を必須 |
-| useAriaPropsForRole | role に必要な ARIA 属性を必須 |
-| useAriaPropsSupportedByRole | role が対応する ARIA プロパティのみ許可 |
-| useButtonType | button に有効な type 属性必須 |
-| useFocusableInteractive | インタラクティブ role の要素はフォーカス可能に |
-| useHeadingContent | 見出し要素にコンテンツを必須 |
-| useHtmlLang | html 要素に lang 属性必須 |
-| useIframeTitle | iframe に title 必須 |
-| useKeyWithClickEvents | click イベントにキーボードイベントを併設 |
-| useKeyWithMouseEvents | onmouseover / onmouseout に onfocus / onblur を併設 |
-| useMediaCaption | audio / video に字幕 track を必須 |
-| useSemanticElements | ARIA role よりセマンティック要素を推奨 |
-| useValidAnchor | 有効なアンカーを強制 |
-| useValidAriaProps | 有効な ARIA プロパティを強制 |
-| useValidAriaRole | 有効な ARIA ロールを強制 |
-| useValidAriaValues | 有効な ARIA 値を強制 |
-| useValidAutocomplete | input の autocomplete に有効な値を強制 |
-| useValidLang | lang に有効な ISO 言語 / 国コードを強制 |
+## Options / Props
 
-## correctness — 14 ルール（全て推奨。大半が Vue テンプレート向け）
+### Rule counts by category
 
-| ルール | 説明 |
-|-------|------|
-| noDuplicateAttributes | 重複属性禁止 |
-| noVueVIfWithVFor | 同一要素での v-if と v-for 併用禁止 |
-| useVueVForKey | v-for に一意の key を必須 |
-| useVueValidTemplateRoot | `<template>` ルートの正しい使用 |
-| useVueValidVBind | 値の欠落・不正な modifier のある v-bind を禁止 |
-| useVueValidVCloak | 有効な v-cloak |
-| useVueValidVElse | 有効な v-else |
-| useVueValidVElseIf | 有効な v-else-if |
-| useVueValidVHtml | 有効な v-html |
-| useVueValidVIf | 有効な v-if |
-| useVueValidVOn | 有効な v-on（引数・modifier・ハンドラ） |
-| useVueValidVOnce | 有効な v-once |
-| useVueValidVPre | 有効な v-pre |
-| useVueValidVText | 有効な v-text |
+| Group | Rules |
+|---------|---------|
+| a11y | 37 |
+| correctness | 17 |
+| nursery | 77 |
+| performance | 2 |
+| security | 2 |
+| style | 5 |
+| suspicious | 1 |
+| Total | 141 |
 
-## nursery — 24 ルール（推奨なし）
+### a11y
 
-| ルール | 説明 |
-|-------|------|
-| noAstroConflictingSetDirectives | Astro 要素の競合するコンテンツ源を禁止 |
-| noAstroSetHtmlDirective | Astro の `set:html` 禁止 |
-| noInlineStyles | インラインスタイル禁止 |
-| noInvalidFileInputAccept | file input の不正な accept 値を禁止 |
-| noMisplacedListElements | `<li>` は ul / ol / menu の子に |
-| noNonScalableViewport | `user-scalable=no` によるズーム無効化禁止 |
-| noObsoleteTags | 廃止された HTML 要素の禁止 |
-| noSvelteAtDebugTags | Svelte の `{@debug}` 禁止 |
-| noSvelteAtHtmlTags | Svelte の `{@html}` 禁止 |
-| noSvelteLegacyConst | レガシー Svelte `{@const}` 禁止 |
-| noTailwindArbitraryValue | Tailwind ユーティリティの任意値禁止 |
-| noTailwindRawColors | Tailwind の raw パレット色禁止 |
-| noUndeclaredClasses | class 属性の未定義 CSS クラスを検出 |
-| noUndeclaredCustomProperties | 宣言のない var() カスタムプロパティを検出 |
-| noUnsafeIframeSandbox | sandbox 属性の危険な組み合わせ禁止 |
-| noVueUndeclaredDirectives | 未宣言のカスタム Vue ディレクティブ禁止 |
-| noVueVOnNumberValues | v-on の非推奨 number modifier 禁止 |
-| useAstroClientOnlyDirectiveValue | Astro `client:only` に値を必須 |
-| useControlLabel | インタラクティブ要素にアクセシブルな label を必須 |
-| useIframeSandbox | iframe に sandbox 属性を必須 |
-| useScopedStyles | Vue SFC の `<style>` に scoped、Astro で `is:global` 禁止 |
-| useSvelteRequireEachKey | Svelte `{#each}` に key を必須 |
-| useTailwindShorthandClasses | 同等の複数 Tailwind ユーティリティを短縮 |
-| useVueValidVFor | 有効な v-for |
+| Rule | Recommended | Description |
+|-------|------|------|
+| noAccessKey | ○ | Disallow the accesskey attribute |
+| noAmbiguousAnchorText | ○ | Disallow ambiguous anchor text |
+| noAriaHiddenOnFocusable | ○ | Disallow aria-hidden="true" on focusable elements |
+| noAriaUnsupportedElements | ○ | Disallow ARIA attributes on elements that do not support ARIA |
+| noAutofocus | ○ | Disallow the autofocus attribute |
+| noDistractingElements | ○ | Disallow distracting elements (marquee, blink) |
+| noHeaderScope | ○ | scope is allowed only on `<th>` |
+| noInteractiveElementToNoninteractiveRole | ○ | Disallow non-interactive roles on interactive elements |
+| noLabelWithoutControl | ○ | Require label to have text and an associated input |
+| noNoninteractiveElementInteractions | — | Disallow event handlers on non-interactive elements (not recommended) |
+| noNoninteractiveElementToInteractiveRole | ○ | Disallow interactive roles on non-interactive elements |
+| noNoninteractiveTabindex | ○ | Disallow tabindex on non-interactive elements |
+| noPositiveTabindex | ○ | Disallow positive tabindex values |
+| noRedundantAlt | ○ | Disallow "image" / "picture" / "photo" in alt |
+| noRedundantRoles | ○ | Disallow explicit roles identical to the implicit role |
+| noStaticElementInteractions | ○ | Require a valid role on static elements with click handlers |
+| noSvgWithoutTitle | ○ | Require a title element in svg |
+| useAltText | ○ | Require alternative text |
+| useAnchorContent | ○ | Require content in anchor elements |
+| useAriaActivedescendantWithTabindex | ○ | Require tabindex on elements with aria-activedescendant |
+| useAriaPropsForRole | ○ | Require the ARIA attributes a role needs |
+| useAriaPropsSupportedByRole | ○ | Allow only ARIA properties supported by the role |
+| useButtonType | ○ | Require a valid type attribute on button |
+| useFocusableInteractive | ○ | Make elements with interactive roles focusable |
+| useHeadingContent | ○ | Require content in heading elements |
+| useHtmlLang | ○ | Require the lang attribute on the html element |
+| useIframeTitle | ○ | Require title on iframe |
+| useKeyWithClickEvents | ○ | Require keyboard events alongside click events |
+| useKeyWithMouseEvents | ○ | Require onfocus / onblur alongside onmouseover / onmouseout |
+| useMediaCaption | ○ | Require a captions track on audio / video |
+| useSemanticElements | ○ | Prefer semantic elements over ARIA roles |
+| useValidAnchor | ○ | Enforce valid anchors |
+| useValidAriaProps | ○ | Enforce valid ARIA properties |
+| useValidAriaRole | ○ | Enforce valid ARIA roles |
+| useValidAriaValues | ○ | Enforce valid ARIA values |
+| useValidAutocomplete | ○ | Enforce valid values for input autocomplete |
+| useValidLang | ○ | Enforce valid ISO language / country codes in lang |
 
-## performance — 2 ルール
+### correctness
 
-| ルール | 説明 |
-|-------|------|
-| noSyncScripts | 同期スクリプトの使用禁止 |
-| useVueVapor | `<script setup>` で Vue Vapor モードを opt-in |
+| Rule | Recommended | Description |
+|-------|------|------|
+| noDuplicateAttributes | ○ | Disallow duplicate attributes |
+| noRestrictedElements | — | Disallow the configured elements |
+| noVueVIfWithVFor | ○ | Disallow v-if and v-for on the same element |
+| noVueVOnNumberValues | ○ | Disallow the deprecated number modifier on v-on |
+| useVueVForKey | ○ | Require a unique key on v-for |
+| useVueValidTemplateRoot | ○ | Enforce correct use of the `<template>` root |
+| useVueValidVBind | ○ | Disallow v-bind with a missing value or an invalid modifier |
+| useVueValidVCloak | ○ | Enforce valid v-cloak |
+| useVueValidVElse | ○ | Enforce valid v-else |
+| useVueValidVElseIf | ○ | Enforce valid v-else-if |
+| useVueValidVFor | ○ | Enforce valid v-for |
+| useVueValidVHtml | ○ | Enforce valid v-html |
+| useVueValidVIf | ○ | Enforce valid v-if |
+| useVueValidVOn | ○ | Enforce valid v-on (argument, modifiers, handler) |
+| useVueValidVOnce | ○ | Enforce valid v-once |
+| useVueValidVPre | ○ | Enforce valid v-pre |
+| useVueValidVText | ○ | Enforce valid v-text |
 
-## security — 1 ルール
+### nursery
 
-| ルール | 説明 |
-|-------|------|
-| noScriptUrl | `javascript:` URL 禁止（推奨） |
+| Rule | Recommended | Description |
+|-------|------|------|
+| noAstroConflictingSetDirectives | — | Disallow conflicting content sources on Astro elements |
+| noAstroSetHtmlDirective | — | Disallow Astro `set:html` |
+| noDisabledAttribute | — | Deprecate the `disabled` attribute on form controls and elements that behave as buttons |
+| noInvalidFileInputAccept | — | Disallow invalid accept values on file inputs |
+| noMisplacedListElements | — | `<li>` must be a child of ul / ol / menu |
+| noNonScalableViewport | — | Disallow disabling zoom with `user-scalable=no` |
+| noObsoleteAttributes | — | Disallow obsolete attributes on HTML elements |
+| noObsoleteTags | — | Disallow obsolete HTML elements |
+| noSvelteAtDebugTags | — | Disallow Svelte `{@debug}` |
+| noSvelteAtHtmlTags | — | Disallow Svelte `{@html}` |
+| noSvelteBindValueOnCheckableInputs | — | Disallow `bind:value` on checkbox / radio |
+| noSvelteClassDirective | — | Disallow the Svelte `class:` directive |
+| noSvelteLegacyConst | — | Disallow legacy Svelte `{@const}` |
+| noTailwindArbitraryValue | — | Disallow arbitrary values in Tailwind utilities |
+| noTailwindConflictingClasses | — | Disallow combining Tailwind classes that set the same CSS property |
+| noTailwindLegacyImportant | — | Disallow the leading `!` important modifier on Tailwind classes |
+| noTailwindLegacyUtilities | — | Disallow Tailwind utilities kept only for backward compatibility |
+| noTailwindRawColors | — | Disallow raw palette colors in Tailwind |
+| noTailwindRestrictedClasses | — | Disallow Tailwind classes and variants the project does not allow |
+| noTailwindRestyledComponents | — | Disallow Tailwind utilities that override a component's appearance |
+| noUndeclaredClasses | — | Detect undefined CSS classes in the class attribute |
+| noUndeclaredCustomProperties | — | Detect var() custom properties that are not declared |
+| noUnsafeIframeSandbox | — | Disallow unsafe combinations in the sandbox attribute |
+| noVueChildContent | — | Disallow content inside elements whose content is replaced by `v-html` / `v-text` |
+| noVueContentOutsideBlock | — | Disallow content outside the top-level blocks of a Vue component |
+| noVueDeprecatedFunctionalTemplate | — | Disallow the deprecated `functional` attribute on `<template>` |
+| noVueDeprecatedHtmlElementIs | — | Disallow the `is` attribute on HTML elements in Vue templates |
+| noVueDeprecatedInlineTemplate | — | Disallow the `inline-template` attribute on Vue components |
+| noVueDeprecatedRouterLinkTagProp | — | Disallow the `tag` prop on `RouterLink` |
+| noVueDeprecatedScopeAttribute | — | Disallow the `scope` attribute on `<template>` |
+| noVueDeprecatedSlotAttribute | — | Disallow the deprecated `slot` attribute |
+| noVueDeprecatedSlotScope | — | Disallow the deprecated `slot-scope` attribute |
+| noVueDeprecatedVBindSync | — | Disallow the `.sync` modifier on `v-bind` |
+| noVueDeprecatedVIs | — | Disallow the deprecated `v-is` directive |
+| noVueDeprecatedVOnNativeModifier | — | Disallow the `.native` modifier on `v-on` |
+| noVueLoneTemplate | — | Disallow a `<template>` that uses none of `v-if` / `v-else-if` / `v-else` / `v-for` / `v-slot` |
+| noVueNegationElse | — | Disallow negated conditions in a `v-if` / `v-else-if` followed by `v-else` |
+| noVueRestrictedVOn | — | Disallow `v-on` for the configured event listeners |
+| noVueRootVIf | — | Disallow `v-if` on the root element of a component template |
+| noVueTemplateKey | — | Disallow the `key` attribute on `<template>` |
+| noVueTemplateShadow | — | Disallow template variables that reuse a name from an outer scope |
+| noVueTextareaMustache | — | Disallow `{{ }}` interpolation inside `<textarea>` |
+| noVueUndeclaredDirectives | — | Disallow undeclared custom Vue directives |
+| noVueUndeclaredSlots | — | Disallow `<slot>` for slots not declared in the component type |
+| noVueUnusedRefs | — | Disallow unused template refs |
+| noVueUselessTemplateAttributes | — | Disallow attributes and directives with no effect on `<template>` |
+| noVueUselessVBind | — | Disallow `v-bind` with a fixed string value |
+| noVueVForTemplateKeyOnChild | — | Disallow placing the `key` of `<template v-for>` on a child element |
+| noVueVHtml | — | Disallow the Vue `v-html` directive |
+| noVueVText | — | Disallow the Vue `v-text` directive |
+| noVueVTextVHtmlOnComponent | — | Disallow `v-text` / `v-html` on components |
+| useAstroClientOnlyDirectiveValue | — | Require a value for Astro `client:only` |
+| useConsistentBlockLang | — | Use one language across the top-level blocks of Vue / Svelte components |
+| useConsistentUnicodeBom | — | Require or disallow a Unicode BOM at the start of the file |
+| useControlLabel | — | Require an accessible label on interactive elements |
+| useSvelteKitResolve | — | Require paths built with `resolve()` for SvelteKit internal navigation |
+| useSvelteShorthandDirective | — | Enforce the shorthand for Svelte `bind:` / `class:` / `style:` |
+| useTailwindShorthandClasses | — | Shorten multiple equivalent Tailwind utilities |
+| useTailwindSortedClasses | — | Enforce the order of Tailwind classes |
+| useTailwindStaticClassStrings | — | Require fully static class name strings |
+| useTailwindVariablesShorthand | — | Enforce the shorthand for CSS variables in Tailwind classes |
+| useVueBlockOrder | — | Enforce the order of top-level blocks in Vue components |
+| useVueComponentIs | — | Require a bound `is` attribute on `<component>` |
+| useVueConsistentBooleanPropStyle | — | Unify how component props are written when passing `true` |
+| useVueConsistentEventHyphenation | — | Unify hyphenation of `v-on` event names on custom components |
+| useVueConsistentVForDelimiter | — | Unify the delimiter (`in` / `of`) between element and list in `v-for` |
+| useVueConsistentVSlotStyle | — | Unify the `v-slot` syntax |
+| useVueSlotNameCasing | — | Unify the casing of slot names |
+| useVueToggleInsideTransition | — | Require toggling elements inside `<Transition>` with `v-if` / `v-show` |
+| useVueVModel | — | Enforce `v-model` instead of a prop binding with an `update:` listener that writes the value back |
+| useVueVOnExact | — | Enforce `.exact` when another listener for the same event requires more modifier keys |
+| useVueValidAttributeName | — | Require valid attribute names in Vue templates |
+| useVueValidVIs | — | Enforce valid `v-is` |
+| useVueValidVMemo | — | Enforce valid `v-memo` |
+| useVueValidVModel | — | Enforce valid `v-model` |
+| useVueValidVShow | — | Enforce valid `v-show` |
+| useVueValidVSlot | — | Enforce valid `v-slot` |
 
-## style — 4 ルール
+### performance
+
+| Rule | Recommended | Description |
+|-------|------|------|
+| noSyncScripts | — | Disallow synchronous scripts |
+| useVueVapor | — | Opt in to Vue Vapor mode in `<script setup>` |
+
+### security
+
+| Rule | Recommended | Description |
+|-------|------|------|
+| noScriptUrl | ○ | Disallow `javascript:` URLs (recommended) |
+| useIframeSandbox | — | Require the sandbox attribute on iframe |
+
+### style
 
 | ルール | 推奨 | 説明 |
 |-------|------|------|
 | noExcessiveLinesPerFile | — | ファイルの行数上限 |
-| useVueConsistentVBindStyle | ○ | v-bind の記法を統一 |
-| useVueConsistentVOnStyle | ○ | v-on の記法を統一 |
-| useVueHyphenatedAttributes | ○ | テンプレート属性名の大文字を禁止 |
+| noInlineStyles | — | Disallow inline styles |
+| useVueConsistentVBindStyle | ○ (info) | Unify the `v-bind` syntax |
+| useVueConsistentVOnStyle | ○ (info) | Unify the `v-on` syntax |
+| useVueHyphenatedAttributes | ○ (info) | Disallow uppercase in template attribute names |
+
+### suspicious
+
+| Rule | Recommended | Description |
+|-------|------|------|
+| useScopedStyles | ○ (warn) | Require `scoped` on `<style>` in Vue SFCs; disallow `is:global` in Astro |
+
+## Notes
+
+- Source: https://biomejs.dev/linter/rules/ (biomejs/website commit 7e55b3de, retrieved 2026-12-10). The old URL (`/linter/html/rules/`) redirects to `/linter/rules/#html` on the new site.
+- Targets Biome 2.6.10. Rows in the HTML section were counted per group (a11y 37 / correctness 17 / nursery 77 / performance 2 / security 2 / style 5 / suspicious 1, total 141; the individual pages `rules/*/html.mdx` also number 141). Rules for Vue / Svelte / Astro templates are included in this section.
+- In a11y, all rules except `noNoninteractiveElementInteractions` are recommended. In 2.5.0, many of the JSX a11y rules were ported to HTML. In correctness, all rules except `noRestrictedElements` are recommended. The recommended flags follow the official rule list. `(info)` / `(warn)` mark recommended rules whose default severity is information / warning (unmarked means error).
+- Differences from the 2.5.15 list: `noVueVOnNumberValues` and `useVueValidVFor` moved from nursery to correctness, `useIframeSandbox` from nursery to security, `noInlineStyles` from nursery to style, and `useScopedStyles` from nursery to suspicious. `noRestrictedElements` (correctness) and 59 rules in nursery (Vue / Tailwind / Svelte and others) were added. `useSvelteRequireEachKey` dropped out of the HTML section list (it remains in nursery in the JavaScript section).
+- `noTailwindArbitraryValue` / `noTailwindRawColors` / `useTailwindShorthandClasses` / `noUndeclaredClasses` and others also remain in the HTML section (nursery). The counterpart of `useSortedClasses` on the old page is `useTailwindSortedClasses` (the official rename history is unconfirmed).
 
 ## Related
 
-- ルールの由来となる ESLint プラグイン対応は [html-sources.md](./html-sources.md) を参照
+- [html-sources.md](./html-sources.md)
+- [javascript-rules.md](./javascript-rules.md)

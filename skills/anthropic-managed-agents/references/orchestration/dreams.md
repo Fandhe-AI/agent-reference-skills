@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/managed-agents/dreams / last verified: 2026-10-17 -->
+<!-- source: https://platform.claude.com/docs/en/managed-agents/dreams / last verified: 2026-12-10 -->
 
 # Dreams
 
@@ -27,7 +27,7 @@ Requires both `managed-agents-2026-04-01` and `dreaming-2026-04-21` beta headers
 | Field | Description |
 |-------|-------------|
 | `inputs` | Array combining exactly one `memory_store` input and one `sessions` input (1-100 session IDs). |
-| `model` | One of `claude-opus-5-5`, `claude-fable-5-1`, `claude-opus-5`, `claude-fable-5`, `claude-opus-4-8`, `claude-opus-4-7`, `claude-sonnet-5-5`, `claude-sonnet-5`, `claude-sonnet-4-6`. |
+| `model` | One of `claude-opus-5-5`, `claude-fable-5-2`, `claude-fable-5-1`, `claude-opus-5`, `claude-fable-5`, `claude-opus-4-8`, `claude-opus-4-7`, `claude-sonnet-5-5`, `claude-sonnet-5`, `claude-sonnet-4-6`. |
 | `instructions` | Optional, max 4,096 chars. High-level synthesis guidance (focus areas, what to preserve, output conventions) — not an imperative line-editor; targeted edits use the Memory Stores API directly on the output store. |
 
 Dream `status` lifecycle:

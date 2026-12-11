@@ -18,19 +18,16 @@ type FrameworkConfig = FrameworkName | {
 
 ```typescript
 // .storybook/main.ts
-import type { StorybookConfig } from '@storybook/your-framework';
+// Replace your-framework with the framework you are using (e.g., react-vite, nextjs, nextjs-vite)
+import { defineMain } from '@storybook/your-framework/node';
 
-const config: StorybookConfig = {
+export default defineMain({
   framework: {
     name: '@storybook/your-framework',
-    options: {
-      legacyRootApi: true,
-    },
+    options: {},
   },
   stories: ['../src/**/*.mdx', '../src/**/*.stories.@(js|jsx|mjs|ts|tsx)'],
-};
-
-export default config;
+});
 ```
 
 ## Options
@@ -45,6 +42,8 @@ export default config;
 
 - This field is **required** in every `.storybook/main.ts`
 - Available options vary significantly by framework; consult framework-specific docs
+- The Storybook 10.x example used `options: { legacyRootApi: true }`; that React option is removed in Storybook 11 (the upgrade stops until you delete `framework.options.legacyRootApi`, per the migration guide)
+- Source: https://storybook.js.org/docs/api/main-config/main-config-framework (Storybook v11.0.3, retrieved 2026-12-10)
 - `framework.options.builder` is preferred over the legacy `core.builder.options`
 
 ## Related

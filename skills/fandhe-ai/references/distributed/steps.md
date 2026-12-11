@@ -1,5 +1,5 @@
 ---
-source: https://docs.rs/fandhe-ai/0.14.0/fandhe_ai/distributed/fn.step_sgd.html
+source: https://docs.rs/fandhe-ai/0.17.2/fandhe_ai/distributed/fn.step_sgd.html
 ---
 
 # step_sgd / step_adam / step_adamw
@@ -50,7 +50,7 @@ let _ = &mut comm; // `step_sgd(&tape, &mut store, &grads, &cfg, &mut comm)` に
 - 認証も暗号化も無い。信頼できるネットワーク内でだけ使う
 - 失敗時のエラーは all-reduce の失敗・バックエンドエラー・勾配長の不一致（`GradientLengthMismatch`）を `DistributedError` で返す
 - Adapted (not in the official docs): the rustdoc of these three functions has no runnable example, so the call line is the last comment line of the module-level `no_run` example
-- Source: https://docs.rs/fandhe-ai/0.14.0/fandhe_ai/distributed/fn.step_sgd.html （0.14.0, 取得日 2026-11-14。シグネチャは `src/distributed/step.rs` を一次ソースとして確認）
+- Source: https://docs.rs/fandhe-ai/0.17.2/fandhe_ai/distributed/fn.step_sgd.html （0.17.2, 取得日 2026-12-10。シグネチャは `src/distributed/step.rs` を一次ソースとして確認）
 
 ## Related
 

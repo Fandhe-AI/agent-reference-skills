@@ -238,7 +238,7 @@ export async function POST(request: Request) {
 
 ## Notes
 
-- Source: https://www.better-auth.com/docs/plugins/sso/saml (better-auth v1.7.23 docs)
+- Source: https://www.better-auth.com/docs/plugins/sso/saml (better-auth v1.7.30 docs)
 - The example route above is `app/sign-out/saml/route.ts` in the official docs.
 - Changed in 1.7: SAML configuration is simplified. The callback URL is derived automatically, SP metadata is generated, and several fields are removed. The ACS path changed from `/sso/saml2/callback/:providerId` to `/sso/saml2/sp/acs/:providerId`. Set the post-login redirect for SP-initiated logins with `callbackURL` in `signIn.sso()`.
 - Changed in 1.7: manual SAML configs without `idpMetadata.metadata` must set `idpMetadata.entityID`; `samlConfig.issuer` identifies the service provider and is no longer an IdP fallback. The account subject is the signed `NameID`; `samlConfig.mapping.id` is removed.

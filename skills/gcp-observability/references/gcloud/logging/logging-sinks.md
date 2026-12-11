@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud logging sinks create
 
+Adapted (not in the official docs): in this help text, the `create` example names the source project with the `PROJECT_ID` placeholder, the destination project of the log bucket with `DESTINATION_PROJECT_ID`, and the existing resources with placeholders (`BUCKET_ID`); example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud logging sinks create - create a log sink
@@ -55,32 +57,33 @@ EXAMPLES
     To route all Google Compute Engine logs to BigQuery, run:
 
         $ gcloud logging sinks create my-bq-sink \
-            bigquery.googleapis.com/projects/my-project/datasets/\
-        my_dataset --log-filter='resource.type="gce_instance"'
+            bigquery.googleapis.com/projects/PROJECT_ID/datasets/my_dataset --log-filter='resource.type="gce_instance"' \
+            --project=PROJECT_ID
 
     To route "syslog" from App Engine Flexible to a Cloud Storage bucket, run:
 
         $ gcloud logging sinks create my-gcs-sink \
             storage.googleapis.com/my-bucket \
-            --log-filter='logName="projects/my-project/appengine.googleapis.\
-        com%2Fsyslog"'
+            --log-filter='logName="projects/PROJECT_ID/appengine.googleapis.com%2Fsyslog"' \
+            --project=PROJECT_ID
 
     To route Google App Engine logs with ERROR severity, run:
 
         $ gcloud logging sinks create my-error-logs \
-            bigquery.googleapis.com/projects/my-project/datasets/\
-        my_dataset --log-filter='resource.type="gae_app" AND severity=ERROR'
+            bigquery.googleapis.com/projects/PROJECT_ID/datasets/my_dataset --log-filter='resource.type="gae_app" AND severity=ERROR' \
+            --project=PROJECT_ID
 
     To route all logs to a log bucket in a different project, run:
 
         $ gcloud logging sinks create my-sink \
-            logging.googleapis.com/projects/my-central-project/locations/\
-        global/buckets/my-central-bucket
+            logging.googleapis.com/projects/DESTINATION_PROJECT_ID/locations/global/buckets/BUCKET_ID \
+            --project=PROJECT_ID
 
     To route all logs to another project, run:
 
         $ gcloud logging sinks create my-sink \
-            logging.googleapis.com/projects/my-destination-project
+            logging.googleapis.com/projects/my-destination-project \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      SINK_NAME
@@ -186,22 +189,9 @@ NOTES
         $ gcloud beta logging sinks create
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
-
-```bash
-gcloud logging sinks create my-bq-sink bigquery.googleapis.com/projects/my-project/datasets/my_dataset \
-    --log-filter='resource.type="gce_instance"'
-
-gcloud logging sinks create my-gcs-sink storage.googleapis.com/my-bucket \
-    --log-filter='logName="projects/my-project/appengine.googleapis.com%2Fsyslog"'
-
-gcloud logging sinks create my-error-logs bigquery.googleapis.com/projects/my-project/datasets/my_dataset \
-    --log-filter='resource.type="gae_app" AND severity=ERROR'
-
-gcloud logging sinks create my-sink logging.googleapis.com/projects/my-central-project/locations/global/buckets/my-central-bucket
-```
-
 ### gcloud logging sinks delete
+
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`SINK_NAME_ID`); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -222,7 +212,8 @@ DESCRIPTION
 EXAMPLES
     To delete a sync 'my-bq-sync':
 
-        $ gcloud logging sinks delete my-bq-sink
+        $ gcloud logging sinks delete SINK_NAME_ID \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      SINK_NAME
@@ -272,6 +263,8 @@ NOTES
 
 ### gcloud logging sinks describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`SINK_NAME_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud logging sinks describe - display information about a sink
@@ -288,7 +281,8 @@ DESCRIPTION
 EXAMPLES
     To describe a sync 'my-bq-sync':
 
-        $ gcloud logging sinks describe my-bq-sink
+        $ gcloud logging sinks describe SINK_NAME_ID \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      SINK_NAME
@@ -425,6 +419,8 @@ NOTES
 
 ### gcloud logging sinks update
 
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`SINK_NAME_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud logging sinks update - update a sink
@@ -454,7 +450,8 @@ DESCRIPTION
 EXAMPLES
     To only update a sink filter, run:
 
-        $ gcloud logging sinks update my-sink --log-filter='severity>=ERROR'
+        $ gcloud logging sinks update SINK_NAME_ID --log-filter='severity>=ERROR' \
+            --project=PROJECT_ID
 
     Detailed information about filters can be found at:
     https://cloud.google.com/logging/docs/view/logging-query-language
@@ -759,11 +756,68 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud logging sinks create` | `SINK_NAME` | POSITIONAL ARGUMENTS | The name for the sink. |
+| `gcloud logging sinks create` | `DESTINATION` | POSITIONAL ARGUMENTS | The destination for the sink. |
+| `gcloud logging sinks create` | `--custom-writer-identity=SERVICE_ACCOUNT_EMAIL` | FLAGS | Writer identity for the sink. |
+| `gcloud logging sinks create` | `--description=DESCRIPTION` | FLAGS | Description of the sink. |
+| `gcloud logging sinks create` | `--disabled` | FLAGS | Sink will be disabled. |
+| `gcloud logging sinks create` | `--exclusion=[description=DESCRIPTION],[disabled=DISABLED],[filter=FILTER],[name=NAME]` | FLAGS | Specify an exclusion filter for a log entry that is not to be exported. |
+| `gcloud logging sinks create` | `--include-children` | FLAGS | Whether to export logs from all child projects and folders. |
+| `gcloud logging sinks create` | `--intercept-children` | FLAGS | Whether to intercept logs from all child projects and folders. |
+| `gcloud logging sinks create` | `--log-filter=LOG_FILTER` | FLAGS | A filter expression for the sink. |
+| `gcloud logging sinks create` | `--use-partitioned-tables` | FLAGS | If specified, use BigQuery's partitioned tables. |
+| `gcloud logging sinks create` | `--billing-account=BILLING_ACCOUNT_ID` | FLAGS | Billing account of the sink to create. |
+| `gcloud logging sinks create` | `--folder=FOLDER_ID` | FLAGS | Folder of the sink to create. |
+| `gcloud logging sinks create` | `--organization=ORGANIZATION_ID` | FLAGS | Organization of the sink to create. |
+| `gcloud logging sinks create` | `--project=PROJECT_ID` | FLAGS | Project of the sink to create. |
+| `gcloud logging sinks delete` | `SINK_NAME` | POSITIONAL ARGUMENTS | The name of the sink to delete. |
+| `gcloud logging sinks delete` | `--billing-account=BILLING_ACCOUNT_ID` | FLAGS | Billing account of the sink to delete. |
+| `gcloud logging sinks delete` | `--folder=FOLDER_ID` | FLAGS | Folder of the sink to delete. |
+| `gcloud logging sinks delete` | `--organization=ORGANIZATION_ID` | FLAGS | Organization of the sink to delete. |
+| `gcloud logging sinks delete` | `--project=PROJECT_ID` | FLAGS | Project of the sink to delete. |
+| `gcloud logging sinks describe` | `SINK_NAME` | POSITIONAL ARGUMENTS | The name of the sink to describe. |
+| `gcloud logging sinks describe` | `--billing-account=BILLING_ACCOUNT_ID` | FLAGS | Billing account of the sink to describe. |
+| `gcloud logging sinks describe` | `--folder=FOLDER_ID` | FLAGS | Folder of the sink to describe. |
+| `gcloud logging sinks describe` | `--organization=ORGANIZATION_ID` | FLAGS | Organization of the sink to describe. |
+| `gcloud logging sinks describe` | `--project=PROJECT_ID` | FLAGS | Project of the sink to describe. |
+| `gcloud logging sinks list` | `--sink-filter=SINK_FILTER` | FLAGS | A filter expression passed to the Logging API to constrain the sinks returned. |
+| `gcloud logging sinks list` | `--billing-account=BILLING_ACCOUNT_ID` | FLAGS | Billing account of the sinks to list. |
+| `gcloud logging sinks list` | `--folder=FOLDER_ID` | FLAGS | Folder of the sinks to list. |
+| `gcloud logging sinks list` | `--organization=ORGANIZATION_ID` | FLAGS | Organization of the sinks to list. |
+| `gcloud logging sinks list` | `--project=PROJECT_ID` | FLAGS | Project of the sinks to list. |
+| `gcloud logging sinks list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud logging sinks list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud logging sinks list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud logging sinks update` | `SINK_NAME` | POSITIONAL ARGUMENTS | The name of the sink to update. |
+| `gcloud logging sinks update` | `[DESTINATION]` | POSITIONAL ARGUMENTS | A new destination for the sink. (When it is omitted, the help says: "If omitted, the sink's existing destination is unchanged.") |
+| `gcloud logging sinks update` | `--add-exclusion=[description=DESCRIPTION],[disabled=DISABLED],[filter=FILTER],[name=NAME]` | FLAGS | Add an exclusion filter for log entries that are not to be routed to the sink' destination. |
+| `gcloud logging sinks update` | `--clear-exclusions` | FLAGS | Remove all logging exclusions from the sink. |
+| `gcloud logging sinks update` | `--custom-writer-identity=SERVICE_ACCOUNT_EMAIL` | FLAGS | Writer identity for the sink. |
+| `gcloud logging sinks update` | `--description=DESCRIPTION` | FLAGS | Description of the sink. |
+| `gcloud logging sinks update` | `--disabled` | FLAGS | Disable the sink. |
+| `gcloud logging sinks update` | `--include-children` | FLAGS | Whether to export logs from all child projects and folders. |
+| `gcloud logging sinks update` | `--intercept-children` | FLAGS | Whether to intercept logs from all child projects and folders. |
+| `gcloud logging sinks update` | `--log-filter=LOG_FILTER` | FLAGS | A new filter expression for the sink. |
+| `gcloud logging sinks update` | `--remove-exclusions=[EXCLUSION ID,...]` | FLAGS | Specify the name of the Logging exclusion(s) to delete. |
+| `gcloud logging sinks update` | `--update-exclusion=[description=DESCRIPTION],[disabled=DISABLED],[filter=FILTER],[name=NAME]` | FLAGS | Update an exclusion filter for a log entry that is not to be exported. |
+| `gcloud logging sinks update` | `--use-partitioned-tables` | FLAGS | If specified, use BigQuery's partitioned tables. |
+| `gcloud logging sinks update` | `--billing-account=BILLING_ACCOUNT_ID` | FLAGS | Billing account of the sink to update. |
+| `gcloud logging sinks update` | `--folder=FOLDER_ID` | FLAGS | Folder of the sink to update. |
+| `gcloud logging sinks update` | `--organization=ORGANIZATION_ID` | FLAGS | Organization of the sink to update. |
+| `gcloud logging sinks update` | `--project=PROJECT_ID` | FLAGS | Project of the sink to update. |
+
 ## Notes
 
-- Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`BUCKET_ID`, `SINK_NAME_ID`), also in their descriptions.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
+- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/logging/sinks (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

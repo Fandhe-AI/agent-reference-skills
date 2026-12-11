@@ -84,7 +84,7 @@ export class Assistant extends DurableObject<Env> {
 				context,
 			);
 		},
-		defaults: { model: this.ai("@cf/zai-org/glm-5.3-flash") },
+		defaults: { model: this.ai("@cf/deepseek-ai/deepseek-v4.1-flash-1017") },
 	});
 
 	// Capability: clients send prompts and get replies over WebSockets
@@ -383,12 +383,14 @@ Capabilities and imports:
 - The quick start uses the Workers AI `AI` binding, which always runs remotely, so `wrangler dev` asks you to log in the first time. `status` is `done` when the model answered, `unanswered` when the run failed or was stopped. Different names (`/agents/assistant/another-name`) reach different agents with separate transcripts.
 - `WebSockets` accepts every upgrade; HTTP still reaches `onRequest()`. The first WebSocket frame is the identity frame (`cf_agent_identity`), which `useAgent` and `AgentClient` read for you.
 - Anyone who knows the agent URL can talk to it (and, in the quick start, spend model quota). Check the caller in your Worker before sharing; see Routing authentication.
+- Prerequisites when adding the Lifecycle to an existing project: Node.js 22 or later (which Wrangler 4.145.0 requires). For local development and tests use Wrangler 4.145.0 or later and, with Vitest, `@cloudflare/vitest-plugin` 1.9.1 or later: Agents store up to 8 MB in one SQLite row, as production allows, while older local runtimes (every `@cloudflare/vitest-pool-workers` release; about 2.2 MB per row in most releases, 4 MiB in a few) fail larger writes with `SQLITE_TOOBIG`.
 - `agents` requires `nodejs_compat`. The Lifecycle keeps its job queue in SQLite, so it does not run on a KV-backed Durable Object; objects must be addressed by name (`getByName()` / `idFromName()`). Use `exports` OR the legacy `migrations` array (`{ "tag": "v2", "new_sqlite_classes": ["Notes"] }`), not both.
 - If the class keeps its own `fetch()`, `alarm()`, `webSocketMessage()`, `webSocketClose()`, or `webSocketError()`, the Lifecycle never installs its handler; remove them. Do not call `ctx.storage.setAlarm()` or `deleteAlarm()`.
 - Serving `/agents/*` next to static assets: add `"assets": { "directory": "./public", "run_worker_first": ["/agents/*"] }`. With Hono, `agentsMiddleware()` from `hono-agents` calls `routeAgentRequest()`. A binding `NOTES` is served at `/agents/notes/{name}`; without the `onlyAgents` hooks `routeAgentRequest()` would forward to every Durable Object binding in `env`.
 - The SDK adds tables with the `cf_agents_` prefix and storage keys with `cf_agents:`; the Pi harness uses `pi_`. Existing data is untouched.
 - Counter notes: each name is a separate agent; `State` writes survive restarts; clients may also call `agent.setState()` — guard with `validateStateChange` or readonly connections. In React, `useAgent<CounterState>({ agent: "Counter", name: "demo" })` gives `agent.state` and `agent.stub.increment()`.
 - Testing: new Workers projects already include `vitest` and `@cloudflare/vitest-plugin`; otherwise `npm install vitest@^4.1.0 @cloudflare/vitest-plugin --save-dev`. `npx wrangler dev` runs the same runtime locally (Miniflare). Details of the Vitest integration and Wrangler: cloudflare-wrangler.
+- Source: https://developers.cloudflare.com/agents/getting-started/quick-start/, https://developers.cloudflare.com/agents/getting-started/add-to-existing-project/, https://developers.cloudflare.com/agents/getting-started/testing-your-agent/ (cloudflare-docs commit 9849621, retrieved 2026-12-09)
 - Pi harness and Cloudflare Computer (workspace) are documented in [pi.md](../harnesses/pi.md) and [filesystem.md](../tools/filesystem.md).
 
 ## Related

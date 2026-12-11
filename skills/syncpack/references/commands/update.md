@@ -2,7 +2,7 @@
 
 Source: https://syncpack.dev/command/update/
 
-Update dependencies in your monorepo to newer versions from the npm registry. Fetches latest published versions and modifies `package.json` files (and `pnpm-workspace.yaml` catalog entries when present). Differs from `fix`, which synchronizes versions across packages without consulting npm.
+Update dependencies in your monorepo to newer versions from the registries your package manager is configured to use (since 15.4.0; see [Registries](#registries)). Fetches latest published versions and modifies `package.json` files (and `pnpm-workspace.yaml` catalog entries when present). Differs from `fix`, which synchronizes versions across packages without consulting a registry.
 
 ## Usage
 
@@ -22,7 +22,7 @@ syncpack update [options]
 | `--interactive` | boolean | Pick which updates to apply through an interactive prompt (↑↓ navigate, space toggle, `a` toggle all, enter confirm and write, `esc` cancel without writing); cannot be combined with `--check` |
 | `--log-levels <levels>` | comma-separated | Control verbosity: `off`, `error`, `warn`, `info`, `debug` |
 | `--no-ansi` | boolean | Disable colored output and hyperlinks |
-| `--no-cache` | boolean | Bypass npm registry response caching (responses are cached locally for 30 minutes by default) |
+| `--no-cache` | boolean | Bypass registry response caching (responses are cached locally for 30 minutes by default) |
 | `--source <pattern>` | glob | Target specific `package.json` files |
 | `--source-mode <mode>` | enum | How custom `source` patterns interact with workspace discovery: `replace` (default) or `extend` |
 | `--specifier-types <types>` | comma-separated | Filter by version specifier format (`exact`, `range`, `latest`, etc.); prefix with `!` to exclude (e.g. `latest,workspace-protocol` to include only those) |
@@ -88,12 +88,110 @@ syncpack update --dependencies '@aws-sdk/**'
 
 ## Notes
 
-- Requires network access to the npm registry
+- Requires network access to the registries your package manager uses (npm, Yarn, Bun and pnpm config; see [Registries](#registries))
 - Versions newer than `minimumReleaseAge` (default: 1440 minutes) are excluded to reduce supply chain attack risk
-- Registry responses are cached locally for 30 minutes; use `--no-cache` to bypass
+- Registry responses are cached locally for 30 minutes; use `--no-cache` to bypass. Since 15.3.4 the cache file is `$XDG_CACHE_HOME/syncpack/cache.json`, else `<home>/.cache/syncpack/cache.json` (home is `$HOME`, else `$USERPROFILE`; with neither, nothing is cached on disk); only `update` reads or writes it, and it writes the file only when it fetched a response
 - Per-dependency update control is available via `updateGroups` in the config file; the stricter of CLI `--target` and group `target` wins
+- Source: https://syncpack.dev/command/update/ (tag `15.5.0`, retrieved 2026-12-10). The Registries section condenses the official page, which documents each package manager in much greater detail (Yarn Berry `npmRegistries`, pnpm `_auth`, Bun scope entries, TLS and differences from the package managers); read the official page for the full rules
 - Quote special characters in glob patterns to prevent shell interpretation
+- `update` makes no registry request for a dependency named like a package in your monorepo (even a third-party package sharing that name; packages excluded by `--source` are not loaded so are not known to be local; the root package.json is always loaded; a dependency group alias is skipped when any package it groups is local), nor for a dependency every instance of which is matched by an `isIgnored` update group (since 15.3.4)
+- When `fix`, `format` or `update` cannot write a file, the other files are still written, every failed path is listed and the exit code is `1`
 - Config discovery order: `--config` flag → config file → workspace definitions → defaults
+
+### Registries
+
+Since 15.4.0 `update` asks the registry your package manager would ask, with the credentials it would send. It reads your package manager's own config files and environment variables and has no registry settings of its own; no other command reads them. Before 15.4.0 every package came from `registry.npmjs.org` (`npm.jsr.io` for `@jsr`) with no credentials.
+
+Syncpack follows the rules of the first package manager it finds in the project root (the directory `update` runs in); a lockfile left over from a tool you stopped using decides which config is read:
+
+| Order | Found in the project root | Rules followed |
+|-------|---------------------------|----------------|
+| 1 | `pnpm-lock.yaml` or `pnpm-workspace.yaml` | pnpm |
+| 2 | `yarn.lock` | Yarn Berry when the project shows it is Berry (a `.yarnrc.yml` in the project root, `packageManager` naming `yarn@2` or later, or `__metadata` as the first key of `yarn.lock`), otherwise Yarn classic, which follows npm |
+| 3 | `package-lock.json` | npm |
+| 4 | `bun.lock` or `bun.lockb` | Bun |
+| 5 | none of these | npm |
+
+#### Config sources per package manager
+
+For each key, the later source wins unless noted.
+
+| Package manager | Sources (earliest to latest) |
+|-----------------|------------------------------|
+| npm, Yarn classic, no lockfile | `~/.npmrc` (or the file named by `NPM_CONFIG_USERCONFIG`); `.npmrc` in the project root (parent directories and packages are not searched); `NPM_CONFIG_REGISTRY` (default registry) |
+| Yarn Berry | `~/.yarnrc.yml`; `.yarnrc.yml` in every directory from the filesystem root down to the project root (nearer wins); `YARN_NPM_REGISTRY_SERVER`, `YARN_NPM_AUTH_TOKEN`, `YARN_NPM_AUTH_IDENT`, `YARN_NPM_ALWAYS_AUTH`. `.npmrc` and `NPM_CONFIG_*` are not read |
+| Bun | user `.npmrc`; project `.npmrc`; global bunfig (`$XDG_CONFIG_HOME/.bunfig.toml` or `~/.bunfig.toml`); project `bunfig.toml`; `BUN_CONFIG_REGISTRY` / `NPM_CONFIG_REGISTRY` / `npm_config_registry` and `BUN_CONFIG_TOKEN` / `NPM_CONFIG_TOKEN` / `npm_config_token` |
+| pnpm | user `.npmrc` (`pnpm_config_npmrc_auth_file` / `PNPM_CONFIG_NPMRC_AUTH_FILE` / `PNPM_CONFIG_USERCONFIG`, else `npmrcAuthFile` in `config.yaml`, else `NPM_CONFIG_USERCONFIG`, else `~/.npmrc`); `auth.ini` in the pnpm config directory; project `.npmrc`; credential variables such as `pnpm_config_//npm.example.com/:_authToken`; `registries` / `registry` in `config.yaml`; the same in `pnpm-workspace.yaml`; `_auth` in `config.yaml` then `pnpm_config__auth`; `PNPM_CONFIG_REGISTRY`. `NPM_CONFIG_REGISTRY` is ignored |
+
+`registry=` sets the default registry and `@scope:registry=` the registry for one scope. In `.npmrc` files a credential is set per registry with a key starting `//host[:port]/path/:` (`_authToken` sends `Bearer`; `_auth` sends `Basic` with the value as written; `username` plus `_password` (base64) sends `Basic`). A key applies to every URL below its path, the longest match wins, and the host must match exactly. Examples:
+
+```ini
+@my-org:registry=https://npm.pkg.github.com/
+//npm.pkg.github.com/:_authToken=${GITHUB_TOKEN}
+```
+
+```yaml
+# ~/.yarnrc.yml (Yarn Berry)
+npmRegistryServer: "https://npm.example.com"
+npmAuthToken: "${NPM_TOKEN}"
+npmAlwaysAuth: true
+npmScopes:
+  acme:
+    npmRegistryServer: "https://npm.pkg.github.com"
+    npmAuthToken: "${GITHUB_TOKEN}"
+```
+
+```toml
+# bunfig.toml
+[install]
+registry = { url = "https://npm.example.com/", token = "$NPM_TOKEN" }
+
+[install.scopes]
+acme = { url = "https://npm.pkg.github.com/", token = "$GITHUB_TOKEN" }
+```
+
+```yaml
+# pnpm-workspace.yaml
+registries:
+  default: https://npm.example.com/
+  "@acme": https://npm.pkg.github.com/
+```
+
+#### Project files
+
+A project file cannot make `update` send a token from your environment to a host the file names. Not trusted with your environment: the project `.npmrc` (npm, Yarn classic, Bun, pnpm), the project `bunfig.toml` (Bun), and under Yarn Berry every `.yarnrc.yml` except `~/.yarnrc.yml` (including parent directories). In them `${VAR}` (and a whole-value `$NAME` in `bunfig.toml`) is not expanded; a credential holding one is not sent, with a warning, and a registry URL holding one is an invalid route. A token written out in the file is still sent.
+
+To keep `${VAR}` in a project `.npmrc`, set `NPM_CONFIG_USERCONFIG` to its path (pnpm: `PNPM_CONFIG_NPMRC_AUTH_FILE`) or run `update` from your home directory. Under Yarn Berry, put the token under `npmRegistries` in `~/.yarnrc.yml`, or set `YARN_NPM_REGISTRY_SERVER` together with `YARN_NPM_AUTH_TOKEN`. A committed `npmAuthToken: "${NPM_TOKEN}"` in the project `.yarnrc.yml`, or CI which sets only `YARN_NPM_AUTH_TOKEN` against a committed `npmRegistryServer`, gets a `401` from `update`.
+
+#### Rules for every package manager
+
+- Credentials are sent only to the registry URLs their key, scope or route names. Over `http` they are sent only to `localhost`, `127.0.0.0/8` and `[::1]`; for any other `http` registry which has credentials the request is not sent, the package fails and `update` exits `1`. A token which cannot be an HTTP header value (e.g. a trailing newline) is not sent either
+- A bad registry (not a valid `http` / `https` URL, no host, an unset `${VAR}`) is an invalid route: only the packages which need it fail, and they are never looked up on `registry.npmjs.org`
+- `@jsr` packages come from `https://npm.jsr.io/` unless you configure a registry for `@jsr`; default registry credentials are never sent there
+- The package name is appended to the registry's path; the `/` in a scoped name is sent as `%2f`
+- A `.npmrc`, `.yarnrc.yml`, `bunfig.toml` or pnpm file which exists but cannot be read or parsed stops `update`, naming the file; a missing file is fine
+- `HTTPS_PROXY`, `HTTP_PROXY`, `ALL_PROXY` and `NO_PROXY` are honoured (proxy keys in config files are not); up to 10 redirects are followed and credentials are dropped when a redirect changes host or port; the operating system's certificate store is trusted as well as the bundled roots (`SSL_CERT_FILE` / `SSL_CERT_DIR` replace the store)
+- Not supported: `tokenHelper` (never run), `always-auth` in `.npmrc`, `cafile` / `strict-ssl` / `proxy` / `https-proxy` in config files, `NODE_EXTRA_CA_CERTS`, per-package `.npmrc`, Yarn classic `.yarnrc`, global and built-in npmrc, `.env` files, pnpm `include:`
+- Never put a secret in a registry URL path or query or in an auth key: debug output, cache keys and the `Referer` header on a redirect can expose it. Credentials are shown as `[redacted]` in debug output
+
+See what was resolved (registry config with credentials redacted, where each came from, and every request URL):
+
+```bash
+syncpack update --dry-run --log-levels error,warn,debug
+```
+
+#### Failed requests
+
+When a package cannot be looked up, `update` still applies the other updates, then lists each failure after the update table, one line per package sorted by name:
+
+```text
+✗ @a/ui: 401 from registry.example.com (auth from /repo/.npmrc)
+✗ @b/ui: 500 from registry.example.com (no auth sent)
+✗ @c/ui: could not connect to localhost:4873 (no auth sent)
+✗ @d/ui: not requested, @d:registry in /repo/.npmrc is not a valid registry url
+```
+
+The lines are errors, so `--log-levels` without `error` hides them. `update` exits `1` when a registry answers `401` or `403`; when credentials were not sent (over `http` to a non-local registry, or not a valid header value); or, with `--check`, when every lookup failed (so a registry which is down cannot pass a CI gate). With `--check` the first two apply even when nothing is outdated. Any other failure (`404`, `5xx`, network error, invalid registry URL) is listed without changing the exit code. Before 15.4.0 `update` printed `Failed to fetch <name>` and did not change the exit code.
 
 ## Related
 

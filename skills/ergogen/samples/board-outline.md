@@ -46,4 +46,5 @@ outlines:
 - `expand` grows the shape outward (in mm) for clearance; negative values shrink it
 - `fillet` rounds corners; applied after `expand`
 - Prefixing a name with `_` marks it private: usable in other outlines but not written to output files
+- `fillet` rounds corners, but a corner stays sharp if an edge has too little length left; `expand` rounds outer corners by default (`joints: round`)
 - The `where: true` filter selects all defined points; use a point name or tag to filter a subset

@@ -99,6 +99,10 @@ Uses the project's Wrangler configuration file for the deployed settings.
 - Pages does not support branch-based configuration, so a preview deployment sets the configuration for all preview deployments.
 - A Wrangler file with `pages_build_output_dir` becomes the source of truth for the project; fields it sets can no longer be edited in the dashboard.
 
+- Measured with wrangler 4.172.1 (`--help`): `wrangler pages dev` accepts `--local-protocol`, `--kv`, `--r2`, `--d1`, `--do`, `--ai`, `--binding`, `--service`; `wrangler pages deploy` accepts `--project-name`, `--branch`, `--commit-hash`, `--commit-message`, `--commit-dirty`, `--skip-caching`, `--no-bundle`, `--upload-source-maps`; `wrangler pages download config [projectName]` is marked experimental and has `--force`. The commands above match.
+- The Direct Upload page now links `wrangler pages deploy` for manual deployments of Git-integrated projects.
+- Source: https://developers.cloudflare.com/pages/get-started/direct-upload/ (fetched 2026-12-10, cloudflare-docs 9849621)
+
 ## Related
 
 - [Wrangler configuration](../references/functions/wrangler-configuration.md)

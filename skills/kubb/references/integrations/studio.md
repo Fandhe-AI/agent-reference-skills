@@ -1,16 +1,16 @@
 # Kubb Studio
 
-Kubb Studio（https://kubb.studio）に `kubb.config.ts` のあるローカルプロジェクトを接続し、クライアント・型・スキーマ・フック・モックの生成とレビューをブラウザーから行う。
+Connects a local project that has a `kubb.config.ts` to Kubb Studio (https://kubb.studio) so generated code can be reviewed from the browser. `kubb studio start` connects the project as a runner and pairs it if needed. Studio sends jobs, and Kubb runs on your own machine.
 
 ## Signature / Usage
 
-プロジェクトディレクトリで実行する:
+Run in the project folder:
 
 ```shell
-kubb studio
+kubb studio start
 ```
 
-ペアリングコードを Studio のウィンドウで承認し、権限プロンプトに答える。プロジェクトディレクトリごとに別 Agent としてペアリングされる。コマンドは実行したままにし、Studio で接続済み Agent を選択して生成する。
+Approve the pairing code in Studio and answer the permission prompts. The connection runs in the background, so select the runner in Studio and generate. Each project folder is paired as a separate runner. `kubb studio stop` ends the connection, and `kubb studio run` keeps the connection in the terminal.
 
 生成ファイルの内容・差分の表示とディスクへの書き込み:
 
@@ -21,59 +21,45 @@ kubb studio --allow-read --allow-write
 バックグラウンド接続:
 
 ```shell
-kubb studio start --allow-read
-kubb studio status
-kubb studio stop
+kubb studio start --allow-read   # pair if needed, then connect in the background
+kubb studio list                 # check that the worker is connected
+kubb studio stop                 # end the background connection
 ```
 
 ## Options / Props
 
-| Flag | Description |
+`kubb studio` requires Kubb 5.30.1 or later, and Studio rejects older runners. Choosing a runner:
+
+| Runner | Runs on | Use it for |
+|--------|---------|------------|
+| `kubb studio start` | Your own machine | Your own project |
+| Docker runner (https://hub.docker.com/r/kubblabs/kubb-runner) | Your own infrastructure | Permanent team connection. An organization admin approves the pairing code |
+| Browser sandbox | Browser | Quick trial without an account. The spec stays on your device |
+| `kubb studio build` | CI | Package per pull request ([ci.md](./ci.md)) |
+
+The Docker image starts with an empty plugin list, so install the extensions the project needs before generating (Docker runner setup: https://github.com/kubb-labs/kubb/tree/main/docker/runner). To drive Kubb from an MCP client such as Claude with a paired runner, see [studio (ai)](../ai/studio.md).
+
+All permissions are off by default. Without permissions, Studio sees only file paths, progress, and per-file hashes of generated files, and the runner does not upload the local spec. The CLI remembers the answers per project.
+
+| Flag | Lets Studio |
 |------|-------------|
-| `--allow-read` | Studio が生成ファイルの内容を読める |
-| `--allow-read-ast` | Studio が Kubb の解析済み仕様（AST）を読める（`--allow-read` とは別の権限） |
-| `--allow-write` | Studio からファイルを書き込める |
-| `--allow-config-edit` | Studio から `kubb.config.ts` を編集できる |
-| `--allow-install` / `--allow-update` / `--allow-remove` | Studio からの extension のインストール・更新・削除（`kubb add` / `kubb update` / `kubb remove`） |
-| `--allow-save-input` | Studio が送る spec の保存 |
-| `--allow-exec` | 原文は Options ページ（reference/commands/studio#options）を参照 |
+| `--allow-read` | Read the contents and diffs of generated files |
+| `--allow-read-input` | Read the input spec parsed by Kubb |
+| `--allow-write` | Write generated files to the output folder |
+| `--allow-exec` | Run the formatter, linter, and `output.postGenerate`. `--allow-write` is also required |
 
-## AI プラグインの公開（Pro プラン）
-
-Studio が Agent の OpenAPI 仕様を Claude Code / Cursor / Codex 向けプラグインに変換する。プラグインは API のサーバー・認証・操作・スキーマを列挙する skills を保持し、組織ごとに 1 つのプラグインマーケットプレイス（公開 Agent ごとに 1 プラグイン）になる。
-
-1. `--allow-read` と `--allow-read-ast` で Agent を接続し生成を実行する。Studio は直近の成功した生成の解析済み仕様を読む
-2. Studio の **Settings › your organization › AI** で **Publish an agent** を選び Agent を指定する
-3. AI キーを作成する。**Settings › Developers › Tokens** で type **AI (read-only)** のトークンを作るか、AI ページの **Create an AI key** リンクを使う。registry キーはここでは使えない。Git が初回にパスワードとして AI キーを要求する（ユーザー名は任意）
-4. マーケットプレイスを一度追加し、API ごとにプラグインをインストールする
-
-```shell
-claude plugin marketplace add https://kubb.studio/plugins/<organization-slug>.git
-claude plugin install <plugin>@<marketplace>
-```
-
-```shell
-agent plugin marketplace add https://kubb.studio/plugins/<organization-slug>.git
-# Then start the Cursor CLI, run /plugin, and install the plugin from the Marketplace tab.
-```
-
-```shell
-codex plugin marketplace add https://kubb.studio/plugins/<organization-slug>.git
-# Then start codex, run /plugins, and select Install plugin.
-```
+See [permissions](../reference/permissions.md) for all flags, including `--allow-config-edit`.
 
 ## Notes
 
-- Source: https://kubb.dev/docs/5.x/integrations/studio （kubb@5.20.0 の docs/5.x/integrations/studio.md、取得日 2026-11-14）
-- Migration (5.11 → 5.20): `--allow-read-ast` is a separate permission and `--allow-read` covers only generated files (5.10.0 changelog, @kubb/studio, #4320); the 5.20.0 page now lists `--allow-read-ast` accordingly, and every permission is off by default. See [commands/studio.md](../commands/studio.md)
-- `kubb studio` は Kubb 5.11.6 以降が必要（Studio は古い Agent を拒否）。`kubb studio snapshot` は Kubb 5.6.2 以降
-- 手元の設定なしの試用には Studio の共有サンドボックスを使える（仕様を環境外へ渡してよい場合のみ）。チーム常設接続にはインフラ上の Docker agent（https://hub.docker.com/r/kubblabs/kubb-agent）を使い、ペアリングコードは組織管理者が承認する
-- CLI / Docker Agent では生成は自環境で実行される。Studio が受け取るのはプラグイン設定・プロジェクトパス・進捗・生成ファイルのパス・各ファイルのハッシュ。ローカル仕様はアップロードされない。`--allow-read` を付けると生成ファイルの内容を、`--allow-read-ast` を付けると解析済み仕様を Studio が読める。書き込みは `--allow-write`、`kubb.config.ts` の編集は `--allow-config-edit` が必要
-- `--allow-read` を付けると、Studio は生成前に出力ディレクトリを開く。保持コピーはコンテンツハッシュを持つため、行コメントと HTML プレビューがすぐ使える。以降の生成は前回の出力セットと比較される。再接続しても変更の無い初回出力は再利用され、初回出力と生成実行は別の保持予算を持つため、再接続で生成実行が追い出されない。`--allow-write` 無しでは、生成は一時ディスクディレクトリにファイルをステージしプロジェクトの出力を変更しない。フォーマッター・リンター・生成後コマンドは `--allow-write` と `--allow-exec` の両方が必要
-- 権限を付与しない場合、出力フォルダーには触れず Studio にはファイルパスと進捗のみ見える。直近の生成のコピーは `node_modules/.cache/kubb` に保持される。CLI は権限の回答をプロジェクト単位で記憶する
-- TTY がない環境では権限プロンプトが省略されるため、必要な権限フラグを渡す。CI ではペアリングも行わないので、CI API キーとともに `kubb studio snapshot` を使う
-- AI プラグイン非対応のプランでは AI ページがロックされる。URL に registry キーを埋め込む形（`https://kubb:<key>@kubb.studio/...`）は CI で動くがシェル履歴とログに残る
-- マーケットプレイスの追加後、Cursor と Codex はコマンドではなくプラグインブラウザーからインストールする。仕様が変わったら Agent を再公開し、ツール側でマーケットプレイスを更新する
+- Source: https://kubb.dev/docs/5.x/integrations/studio (kubb@5.40.0 docs/5.x/integrations/studio.md, retrieved 2026-12-10)
+- Migration (5.20 → 5.40): Studio terminology changed from agent to runner and from `snapshot` to `build` (`kubb studio build`) (5.34.0, #4918). `kubb studio login` / `logout` became `pair` / `unpair`, `connect` became `run` / `start`, and `status` became `list` (official pages from 5.34.0; the handling of the old names is not confirmed officially). `--allow-read-ast` was renamed to `--allow-read-input`, `--allow-install` to `--allow-add`, and `--allow-save-input` to `--allow-input-edit` (confirmed in `renamedStudioPermissions` of `@kubb/cli` 5.40.0; the old flags still work, are hidden from help, and print a deprecation warning). `--allow-file-refs` was removed in 5.29.0 and replaced by `security` (#4842). The minimum version for `kubb studio` rose from 5.11.6 to 5.30.1 (docs diff). The Docker image changed from `kubblabs/kubb-agent` to `kubblabs/kubb-runner`
+- `--allow-add` / `--allow-update` / `--allow-remove` (extension `kubb add` / `kubb update` / `kubb remove`) and `--allow-config-edit` / `--allow-input-edit` are not in this page's table; they are in the table of [permissions](../reference/permissions.md)
+- Removed upstream (5.20 → 5.40): the "Publishing an AI plugin (Pro plan)" section in the 5.20 page (steps to turn an Agent's OpenAPI spec into a plugin for Claude Code / Cursor / Codex and distribute it through Studio's plugin marketplace) is absent from `integrations/studio.md` in 5.40.0, and the word `marketplace` does not appear anywhere in the 5.40.0 docs. The changelog has no record either, and it is not confirmed officially in which version it was removed or whether the feature still exists on the Studio side. The section is not kept in this page (see the 5.20.0 docs for the old content). The changelog's removal of `kubb mcp` / the Claude Code plugin (#4895) is a separate matter
+- Generation runs in your own environment. What Studio receives is the plugin configuration, project paths, progress, paths of generated files, and the hash of each file. The local spec is not uploaded
+- Without `--allow-write`, Kubb stages generated files in a temporary folder and does not change the output folder. With `--allow-read`, Studio opens the existing output before generation, so line comments and the HTML preview are usable right away. Later generations are compared against the previous one. The runner keeps the most recent generations in `node_modules/.cache/kubb`; for the limits see [Environment variables](https://kubb.dev/docs/5.x/reference/commands#environment-variables)
+- In environments without a TTY, permission prompts are skipped, so pass the needed flags. CI does not pair either, so use `kubb studio build` with a CI API key
+- Build from Studio: you can have a connected runner build a package. The runner builds the same way as `kubb studio build` in CI. `--allow-write` and `@kubb/build` are required, and the formatter, linter, and `output.postGenerate` run only with `--allow-exec`. `kubb studio` loads `@kubb/build` from the project, so add it with `npm i -D @kubb/build` as a devDependency of the same version as `kubb` (without it, it fails with `Missing dependency: @kubb/build`). A Docker runner builds only if the image contains `@kubb/build`; otherwise it refuses with the same message. The runner holds no long-lived key; as with OIDC in GitHub Actions, Studio sends a short-lived per-run ID token, the runner exchanges it for a CI key valid only for that run, and Studio revokes it when the run ends
 - 本ページは Studio へ接続する CLI 連携。Claude Code 側の Kubb プラグイン（`/kubb:*` コマンド）は [claude.md](../ai/claude.md)
 
 ## Related
@@ -81,3 +67,4 @@ codex plugin marketplace add https://kubb.studio/plugins/<organization-slug>.git
 - [overview.md](./overview.md)
 - [ci.md](./ci.md)
 - [claude.md](../ai/claude.md)
+- [permissions](../reference/permissions.md)

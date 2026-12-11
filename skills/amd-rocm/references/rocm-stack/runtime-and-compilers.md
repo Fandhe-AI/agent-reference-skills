@@ -24,10 +24,12 @@ hipcc mykernel.hip.cpp -o mykernel
 
 ## Notes
 
-- ROCm Core SDK 10.1.0 (HIP 7.16.0, LLVM 24.0.0, HIPIFY 10.1.0, ROCr Runtime 1.21.0, SPIRV-LLVM-Translator 24.0.0)
+- ROCm Core SDK 10.2.0 (HIP 7.17.0, HIPIFY 10.2.0; LLVM 24.0.0, ROCr Runtime 1.21.0, SPIRV-LLVM-Translator 24.0.0 unchanged). 10.1.0 shipped HIP 7.16.0 / HIPIFY 10.1.0
+- 10.2.0: HIPIFY adds cuSparseLt 0.4.0 support and Cooperative Groups `reduce` / `scan` translation. The compiler moves LLVM runtime libraries to `lib/llvm/lib/x86_64-unknown-linux-gnu` (`-DLLVM_ENABLE_PER_TARGET_RUNTIME_DIR=On`); compatibility symbolic links are installed for older 10.x layouts and will be removed in the next major ROCm version
+- Source: https://rocm.docs.amd.com/en/latest/about/release-notes.html (ROCm Core SDK 10.2.0 release notes, retrieved 2026-12-10)
 - Package mapping: `amdrocm-llvm` (amdclang++, hipcc, flang) and `amdrocm-runtime` (HIP, ROCR, runtime compilation / comgr); `amdrocm-hipify` (HIPIFY)
 - ROCr Runtime virtual memory management APIs (`hsa_amd_vmem_handle_create`, `hsa_amd_vmem_map`, `hsa_amd_vmem_set_access`) now support CPU memory pools in addition to GPU agents, including inter-process sharing of host-pool and device-pool handles
-- WSL2 support (Technical preview): TheRock artifacts now ship `librocdxg`; the ROCr runtime auto-detects WSL2 via `/dev/dxg`, and `HSA_ENABLE_DXG_DETECTION=0` disables auto-detection (default 1). Targets Ubuntu `.deb` packages and Python wheels; profiling, debugging, and KFD-dependent tooling are not supported
+- WSL2 support (Technical preview): TheRock artifacts now ship `librocdxg`; the ROCr runtime auto-detects WSL2 via `/dev/dxg`, and `HSA_ENABLE_DXG_DETECTION=0` disables auto-detection (default 1). Targets Ubuntu `.deb` packages and Python wheels; in 10.1.0 profiling, debugging, and KFD-dependent tooling are not supported. 10.2.0 ROCprofiler-SDK adds a technical preview of profiling on WSL2 for RDNA 3.5 gfx1150 only (rocprofv3 counter collection and `--att`); debugging (`rocgdb`, ROCr Debug Agent) and KFD-dependent tooling remain unsupported (see `profiling-debugging-tools.md`)
 - HIP is the layer application/library code is written against; ROCr Runtime and LLVM sit underneath it and are not typically called directly by application authors
 - HIPIFY is the standard entry point for porting existing CUDA codebases; the CUDA-side language it translates from belongs to the `nvidia-cuda` skill, not this one
 

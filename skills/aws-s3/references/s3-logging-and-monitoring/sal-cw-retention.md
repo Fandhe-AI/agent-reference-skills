@@ -35,7 +35,6 @@ For more information, see [Change log data retention in CloudWatch Logs](https:/
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/sal-cw-retention.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/sal-cw-retention.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Caution: `aws logs put-retention-policy` changes the retention of the log group, and the source states that log data is automatically deleted when it reaches the end of its retention period; the same retention applies to the mirrored S3 table, so choose the period with that deletion in mind.
 
 ## Related
 

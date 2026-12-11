@@ -82,6 +82,8 @@ The `dynamic_axes.json` maps each input to its dynamic dimensions, e.g. `{"pixel
 | `--quant/--no-quant` |  | flag | `true` | Include quantization in the generated config (use `--no-quant` to omit it and set `quant` to `null`). |
 | `--no-compile` / `--compile` |  | flag | `--no-compile` (compile excluded by default) | Controls whether compilation is included in the generated config. By default compilation is **excluded** (`compile: null`). Pass `--compile` to include a compile section. |
 | `--trust-remote-code/--no-trust-remote-code` |  | flag | `false` | Allow execution of custom model code from the HuggingFace repository. Required for some community models. Only enable for repositories you trust. |
+| `--backend` |  | ort\|cgc | (none) | cgc enables default FP16 conversion, no compilation, and a CGIR convert stage. Can't combine cgc with --ep. Omission or ort preserves existing behavior. |
+| `--cgc-options` |  | KEY=VALUE | (none) | CGIR conversion options (repeatable). Overrides config values per key. See CGC options. |
 
 ## Notes
 
@@ -98,7 +100,8 @@ The `dynamic_axes.json` maps each input to its dynamic dimensions, e.g. `{"pixel
 - **`--trust-remote-code` has security implications** — only use this flag with model repositories you own or explicitly trust; it allows arbitrary Python execution from the remote model card.
 - **Shape overrides in `--shape-config` are modality-specific** — passing a `sequence_length` key for a vision model has no effect. Check the `--help` description for valid keys per modality.
 - **Export controls require a single HuggingFace export graph** — `--input-specs`, `--export-config`, and `--dynamic-axes` are rejected for pre-exported `.onnx` inputs (which set `export` to `null`); use them only when config generates the export section. They are also rejected for composite (multi-component) models and for `--module` (which fan out one config per sub-component / submodule, each with their own export inputs) — generate those per-config outputs first, then edit their export sections individually.
-- Source: https://learn.microsoft.com/en-us/windows/ai/new-windows-ml/command-line/commands/config (retrieved 2026-11-14)
+- `--backend cgc` enables default FP16 conversion, no compilation, and a CGIR convert stage, and can't be combined with `--ep`; omitting it or passing `ort` preserves existing behavior. CGC (Windows ML CGC backend) is experimental in Windows ML 2.9 and isn't supported for production use; it needs the official CGC setup (https://learn.microsoft.com/en-us/windows/ai/new-windows-ml/command-line/getting-started/cgc-setup, not distilled in this skill).
+- Source: https://learn.microsoft.com/en-us/windows/ai/new-windows-ml/command-line/commands/config (retrieved 2026-12-10; page updated 2026-11-20)
 
 ## Related
 

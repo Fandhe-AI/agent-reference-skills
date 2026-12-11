@@ -5,7 +5,7 @@
 ## Signature / Usage
 
 ```rust
-// fandhe-frontend-wireframe-ui 0.52.0 / src/nav_item.rs
+// fandhe-frontend-wireframe-ui 0.52.3 / src/nav_item.rs
 #[must_use]
 pub fn nav_item(
     label: &str,

@@ -5,7 +5,7 @@
 ## Signature / Usage
 
 ```rust
-// fandhe-frontend-wireframe-ui 0.52.0 / src/switch.rs
+// fandhe-frontend-wireframe-ui 0.52.3 / src/switch.rs
 #[must_use]
 pub fn switch(label: Option<&str>, size: Size, active: Active, disabled: Disabled) -> Node
 

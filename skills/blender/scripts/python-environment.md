@@ -15,11 +15,9 @@ blender --background --python-expr "import sys; print(sys.version)"
 ## bpy をスタンドアローン Python モジュールとしてインストール
 
 ```sh
-# PyPI から最新版をインストール（Python バージョンの一致が必要）
-pip install bpy
-
-# バージョンを指定してインストール（5.2.2 は requires_python ==3.13.*、cp313 wheel のみ）
-pip install bpy==5.2.2
+# 本スキルの対象 5.2 LTS に固定してインストール（5.2.5 は requires_python ==3.13.*、cp313 wheel のみ）
+# バージョン未指定の `pip install bpy` は非 LTS の最新を導入するため使わない（PyPI 最新は 5.3.1、https://pypi.org/project/bpy/ 取得 2026-12-10）
+pip install bpy==5.2.5
 
 # Blender 公式 PyPI インデックスからアーカイブ版をインストール（レガシー例）
 pip install bpy==3.6.0 --extra-index-url https://download.blender.org/pypi/

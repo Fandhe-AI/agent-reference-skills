@@ -5,7 +5,7 @@
 ## Signature / Usage
 
 ```rust
-// fandhe-frontend-wireframe-ui 0.52.0 / src/alert.rs
+// fandhe-frontend-wireframe-ui 0.52.3 / src/alert.rs
 #[must_use]
 pub fn alert(
     severity: Severity,

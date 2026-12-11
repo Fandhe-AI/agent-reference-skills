@@ -63,7 +63,7 @@ To run non-critical work after the response is sent, pass `waitUntil` from `clou
 - Requests to a Worker don't carry the client address in `X-Forwarded-For`, which Better Auth reads by default. Without it, rate limiting falls back to one shared bucket per path
 - Workers don't allow I/O across requests, so an auth instance at module scope cannot hold a client that keeps connections open, such as a `pg` or `mysql2` pool, even through Hyperdrive. Use a driver that queries over HTTP instead (see Cloudflare's Hyperdrive connection-lifecycle guidance)
 - Cloudflare Workers KV is eventually consistent, cannot expire a key sooner than 60 seconds, and has no atomic operations, so it cannot meet the `secondaryStorage` contract (see concepts/database.md). Use a store that can, such as Redis
-- Source: https://www.better-auth.com/docs/guides/cloudflare (better-auth v1.7.23 docs)
+- Source: https://www.better-auth.com/docs/guides/cloudflare (better-auth v1.7.30 docs)
 
 ## Related
 

@@ -16,9 +16,9 @@ xAI の AI コーディングエージェント Grok Build のリファレンス
 
 ## 対象バージョン
 
-- 出典: `docs.grok.com/build` の `.md` twin。URL に版が無いため取得日 2026-12-07 で pin。`source:` は `https://docs.grok.com/build/<path>` 形式
+- 出典: `docs.grok.com/build` の `.md` twin。URL に版が無いため取得日 2026-12-07 で pin（2026-12-10 に changelog 2 件と Cloud Agents・Enterprise の 6 ページを追補）。`source:` は `https://docs.grok.com/build/<path>` 形式
 - `grok` CLI の版数は `references/terminal-ui/whats-new.md` に記載が無い。版数は推測せず、各ページの原文に従う
-- Grok Build SDK（`@cursor/sdk` / `cursor-sdk`）は `references/sdk-api/sdk-changelog.md` に 1.0.20 から 1.4.1（Nov 17, 2026）の記載がある
+- Grok Build SDK（`@cursor/sdk` / `cursor-sdk`）は `references/sdk-api/sdk-changelog.md` に 1.0.20 から 1.5.4（Dec 3, 2026）の記載がある
 - Agent SDK（`@grok/agent-sdk`）の変更履歴は `references/agent-sdk/changelog.md`
 
 ## 収録範囲と対象外
@@ -51,11 +51,11 @@ skills/xai-grok-build/
       README.md
     agents-window/        # 37 ページ: Agents Window のモード・projects・worktrees・hooks・MCP・skills・plugins・モデル
       README.md
-    cloud-agents/         # 42 ページ: Cloud Agents の setup・API endpoints・webhooks・automations・self-hosted worker・network
+    cloud-agents/         # 46 ページ: Cloud Agents の setup・API endpoints・webhooks・automations・self-hosted worker・network
       README.md
     code-review/          # 20 ページ: Bugbot・security review・vulnerability remediation・rollouts・evals
       README.md
-    enterprise/           # 18 ページ: 管理・IAM・compliance・network・OpenTelemetry・MDM 配布
+    enterprise/           # 20 ページ: 管理・IAM・compliance・network・OpenTelemetry・MDM 配布
       README.md
     guides/               # 19 ページ: 言語別・職種別・タスク別のユースケースガイド
       README.md

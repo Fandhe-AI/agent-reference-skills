@@ -61,11 +61,12 @@ export default nextConfig
 
 ## Notes
 
-- Source: https://nextjs.org/docs/app/api-reference/functions/prefetch (v16.4.6)
+- Source: https://nextjs.org/docs/app/api-reference/functions/prefetch (v16.5.1)
 
 - Parameters: none. Returns a `Promise<void>` that is not meant to be consumed.
 - Requires Cache Components (`cacheComponents: true`) and throws if not enabled. Without Partial Prefetching a route has no App Shell, so the function has no effect.
 - Everything above `prefetch()` renders in the App Shell; everything below renders on a per-link prefetch or on the navigation. Deferral is scoped to the component that awaits it and the tree below; sibling branches render in the shell as usual. Wrap the component in `<Suspense>`.
+- With Partial Prefetching, a per-link stage is loaded by `<Link prefetch={true}>` or `router.prefetch(href, { kind: 'full' })`. `router.prefetch(href)` with no `kind`, or with `'auto'` or `'shell'`, requests only the App Shell and does not render content below `await prefetch()`.
 - To keep content out of per-link prefetches as well, so it renders only on the navigation, use `navigation()`.
 - Put the cache directive on a function called below `prefetch()`. Awaiting `prefetch()` inside a cached scope (`use cache`, `use cache: private`) is not allowed.
 - Differs from `connection()`: `connection()` waits for a real request and makes the following work request-dependent; `prefetch()` excludes the following code from the App Shell without marking it request-dependent, so content below it stays fully cacheable with `"use cache"`.

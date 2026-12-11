@@ -1,5 +1,5 @@
 ---
-source: https://docs.rs/tauri/2.12.4/tauri/struct.AppHandle.html
+source: https://docs.rs/tauri/2.13.0/tauri/struct.AppHandle.html
 ---
 
 # AppHandle
@@ -50,6 +50,8 @@ tauri::Builder::default()
 | on_tray_icon_event | `pub fn on_tray_icon_event<F: Fn(&AppHandle<R>, TrayIconEvent) + Send + Sync + 'static>(&self, handler: F)` | `desktop` and feature `tray-icon` only. Registers a global tray icon menu event listener. |
 | tray_by_id | `pub fn tray_by_id<'a, I>(&self, id: &'a I) -> Option<TrayIcon<R>> where I: ?Sized, TrayIconId: PartialEq<&'a I>` | `desktop` and feature `tray-icon` only. Gets a tray icon by id. |
 | remove_tray_by_id | `pub fn remove_tray_by_id<'a, I>(&self, id: &'a I) -> Option<TrayIcon<R>> where I: ?Sized, TrayIconId: PartialEq<&'a I>` | `desktop` and feature `tray-icon` only. Removes a tray icon from tauri's internal state and returns it. |
+| fetch_profile_identifiers | `pub async fn fetch_profile_identifiers(&self) -> Result<Vec<[u8; 16]>>` | macOS / iOS (>= 14 / 17) and Windows only. Lists the identifiers of the browsing data profiles created with `profile_identifier`. Windows: lists the WebView2 profiles stored in the app local data directory (the default data directory) and in the data directories of the webviews created since the app started. Added in 2.13.0 (replaces the deprecated `fetch_data_store_identifiers`). |
+| remove_profile | `pub async fn remove_profile(&self, profile_identifier: [u8; 16]) -> Result<()>` | macOS / iOS (>= 14 / 17) and Windows only. Deletes the browsing data profile with the given identifier; every webview using this profile must be closed before calling it. Windows: returns an error if a webview still uses the profile; closing a webview is asynchronous and WebView2 releases the profile files shortly after, so the removal can fail right after closing the last webview using it, in which case the profile is left untouched and the removal can be retried later. Added in 2.13.0 (replaces the deprecated `remove_data_store`). |
 | config | `pub fn config(&self) -> &Config` | Gets the app's configuration, defined on the `tauri.conf.json` file. |
 | package_info | `pub fn package_info(&self) -> &PackageInfo` | Gets the app's package information. |
 | asset_resolver | `pub fn asset_resolver(&self) -> AssetResolver<R>` | The application's asset resolver. |
@@ -76,6 +78,8 @@ Trait implementations: `Clone`, `CommandArg` (usable as a command argument; "thi
 - `restart`: when called on the main thread, delivery of `ExitRequested` / `Exit` cannot be guaranteed, so they are skipped and the process is restarted directly. Use `request_restart` to trigger them reliably.
 - `cleanup_before_exit`: exit the app immediately after it returns and do not use any tauri-related APIs.
 - `invoke_key`: DO NOT expose this key to third party scripts as it might grant access to the backend from external URLs and iframes.
+- `fetch_data_store_identifiers` and `remove_data_store` (macOS / iOS only) are deprecated since 2.13.0 in favor of `fetch_profile_identifiers` and `remove_profile`; on non-Apple, non-Windows platforms `fetch_profile_identifiers` returns an empty list when called through the JavaScript API.
+- Source: https://github.com/tauri-apps/tauri/blob/tauri-v2.13.0/crates/tauri/src/app.rs (fetched 2026-12-10)
 - `remove_tray_by_id`: dropping the returned icon may make the tray icon disappear if it is not cloned elsewhere or referenced by JS.
 - `Manager::unmanage` is deprecated since 2.3.0 (unsafe, can cause dangling references).
 - Tauri `AppHandle` (Rust core), not Electron's `app`; see the electron skill for Electron.

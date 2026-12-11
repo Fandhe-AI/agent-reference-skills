@@ -18,4 +18,8 @@
 | Tutorial 005: Grouped GEMM with Contiguous Offset | IndexPtrGroupedGemmArguments, offsets vector, offsets_along | [tutorial-005-grouped-gemm-contiguous-offset.md](./tutorial-005-grouped-gemm-contiguous-offset.md) |
 | Tutorial 006: Block-Scaled GEMM (MXFP8) | ScaledOperand, ScaleMode, ScaleSwizzleMode | [tutorial-006-block-scaled-gemm.md](./tutorial-006-block-scaled-gemm.md) |
 | Tutorial 007: Heuristics to Rank Operators | get_heuristic, NvMatmulHeuristics, heuristic= ranking | [tutorial-007-heuristics.md](./tutorial-007-heuristics.md) |
+| Tutorial 008: Performance Controls | TileSchedulerControls / GemmPerformanceControls, wildcard and None, split-K workspace | [tutorial-008-performance-controls.md](./tutorial-008-performance-controls.md) |
+| Tutorial 009: Programmatic Dependent Launch | EarlyLaunchDependent / EarlyStart / PDLProgrammaticEvent, stream serialization vs programmatic event | [tutorial-009-programmatic-dependent-launch.md](./tutorial-009-programmatic-dependent-launch.md) |
+| Tutorial 010: MoE Grouped GEMM | Block-scaled grouped GEMM for MoE, scale tensor assembly, offsets_value_divisibility, NVFP4 per-group global scale | [tutorial-010-moe-grouped-gemm.md](./tutorial-010-moe-grouped-gemm.md) |
+| Tutorial 011: Data-Driven Synchronization | Rubin data-driven sync, sentinel, assert_user_will_prefill, single and multi stream | [tutorial-011-data-driven-sync.md](./tutorial-011-data-driven-sync.md) |
 | Tutorials | Index of Operator API tutorials | [tutorials.md](./tutorials.md) |

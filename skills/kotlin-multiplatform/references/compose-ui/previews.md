@@ -68,7 +68,7 @@ Available annotations:
 ## Notes
 
 - Previews in common code require an Android target, since previews rely on Android libraries.
-- The dependency versions in the source snippets are written as `1.10.0` (verbatim); the current Compose Multiplatform version in the docs is 1.12.2.
+- The dependency versions in the source snippets are written as `1.10.0` (verbatim); the current Compose Multiplatform version in the docs is 1.13.0.
 - Supported configurations: CMP 1.9 with the old annotation and `androidTarget {}`; CMP 1.10 with the old annotation and `androidTarget {}`; CMP 1.10 with the new annotation and `androidTarget {}`; CMP 1.10 with the new annotation and `androidLibrary {}` with AGP 9.0.
 - AGP 8.x: use `com.android.application` or `com.android.library` with the `androidTarget {}` block. AGP 9.0: the new KMP Android library plugin (`com.android.kotlin.multiplatform.library`) introduces the `androidLibrary {}` block; using it with AGP 8.x has known issues and is not recommended.
 - The source says AGP 9.0 support in IntelliJ IDEA was expected in Q1 2026 (as of the pinned docs commit; not re-verified).

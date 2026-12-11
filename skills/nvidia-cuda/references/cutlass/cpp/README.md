@@ -15,6 +15,7 @@
 | Programming Guidelines | C++ style, East const, Params/SharedStorage patterns | [programming-guidelines.md](./programming-guidelines.md) |
 | GEMM Heuristics | nvidia-matmul-heuristics search-space reduction | [gemm-heuristics.md](./gemm-heuristics.md) |
 | Efficient GEMM | Threadblock/warp/instruction/thread hierarchy, pipelining | [efficient-gemm.md](./efficient-gemm.md) |
+| Efficient Blackwell Attention: Decode Phase | tcgen05.mma / TMEM decode attention kernel design (1-K peeling, Pack GQA, swap-AB, warpgroup softmax reduction) | [efficient-blackwell-attention-decode.md](./efficient-blackwell-attention-decode.md) |
 | Pipeline | cutlass::Pipeline* producer/consumer synchronization | [pipeline.md](./pipeline.md) |
 | Profiler | cutlass_profiler CLI, kernel search, CSV output | [profiler.md](./profiler.md) |
 | GEMM Performance Measurement | Warmup/profiling loop methodology | [gemm-performance-measurement.md](./gemm-performance-measurement.md) |

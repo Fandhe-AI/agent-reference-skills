@@ -5,7 +5,7 @@
 ## Signature / Usage
 
 ```rust
-// fandhe-frontend-wireframe-ui 0.52.0 / src/calendar.rs
+// fandhe-frontend-wireframe-ui 0.52.3 / src/calendar.rs
 pub const MAX_WEEKS: usize = 6;
 
 /// 週 1 個分の日付マス（`Some(d)` は日付あり、`None` は空きマス）。

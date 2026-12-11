@@ -132,7 +132,6 @@ aws s3api put-object-legal-hold --bucket {{{{amzn-s3-demo-bucket1}}}} --key {{my
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Omitted: the **Topics** list under "How S3 Object Lock works", which only links to headings of this page, and the four timeline images of the variable retention examples, because this skill does not keep images.
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock-configure.html (retrieved 2026-12-02): the source page has no code, so the `put-object-legal-hold` command is borrowed from the page "Configuring S3 Object Lock" of this skill, because the page describes legal holds.
-- Caution: Object Lock (compliance mode in particular) prevents an object version from being overwritten or deleted, including by the root user, until the retention period ends or a legal hold is removed; the borrowed command places a legal hold on the named object version.
 - Distance: this page is about S3 Object Lock; for Cloudflare R2 see cloudflare-storage, for Google Cloud Storage see gcp-storage, and for Supabase Storage see supabase.
 
 ## Related

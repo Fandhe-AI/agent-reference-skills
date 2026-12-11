@@ -83,6 +83,15 @@ Fandhe-AI/actions の reusable workflow を `@latest` で呼び出す wrapper）
   利用者の値や本文は入れない）を `Generated example (not in the official docs): ...` 行付きで fence にしてよい。
   `references/rbac/` と `azure-services-index` のページは、公式例が無ければ fence を省いてよい。どちらも免除するのは
   fence の有無だけで、無関係なページからの借用は P1、範囲を超える生成と捏造は P0 のまま
+  `gcp-*` にも 1 つの例外がある（2026-12-11 のユーザー判断）。機械生成ページのうち `references/rest-schemas/**` は、
+  公式にコード例が無いスキーマ型について、Discovery document のフィールド型から生成した JSON を fence にしてよい。
+  範囲は `### Shape of <Type>`（フィールドの型を値に見立てた形）と `### Example <Type> value`（型から機械的に決めた
+  ダミー値入りの例）の 2 節だけで、各 fence の直前に `Generated from the Discovery schema (not in the official docs): ...` または
+  `Generated from the field types (not in the official docs): ...` の行を置く。値は型から決める（空文字列・`0`・`false`・
+  空の配列とオブジェクト・enum の先頭値・必須の文字列にはフィールド名由来の大文字のプレースホルダー）もので、
+  実在する値・資格情報・秘密は入れない。JSON の形を示すだけで、そのまま送る要求ではない（行の文言にも書く）。
+  表の型の定義に無いフィールド・値は作らない。この範囲を超える生成（`rest-schemas`
+  以外のページ、メソッドの要求本文・応答の作り込み等）は P0、無関係なページからの借用は P1 のまま
 - **言語規約（P1）**: description・エージェント定義は日本語、リファレンス本文は
   出典公式ドキュメントの言語（通常は英語。fandhe-frontend / fandhe-backend は日本語）
 - **キーワード衝突の棲み分け（P1）**: 同名 API を持つスキル間（ark-ui / chakra-ui /

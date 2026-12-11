@@ -449,6 +449,24 @@ If sampling persists after using options to filter messages, consider using inst
 - Corrected from the official docs: the `deploy` `--define` example is unquoted (`--define GIT_HASH:$(git rev-parse HEAD)`), which would substitute an unquoted identifier rather than a string literal; it is written here with the quoting used by the `dev` example (`--define "GIT_HASH:'$(git rev-parse HEAD)'"`). The `deploy` `--var` example is kept verbatim (unquoted, `--var git_hash:$(git rev-parse HEAD) test:123`) while the `dev` example is quoted.
 - Docs inconsistency: the `dev` `--log-level` type list in the official page has an unbalanced quote (`'error|'none'`), kept verbatim.
 - Worker runtime APIs (`fetch`, `scheduled`, `env`) belong to the cloudflare-workers skill; configuration keys (`vars`, `define`, `main`) belong to the configuration references.
+- `tail`: the official page now documents `cf observability tail` alongside `wrangler tail`. `cf observability tail` requires Workers Logs (`observability.enabled = true`, then deploy); `wrangler tail` does not require Workers Logs and streams console and exception logs for requests to your Worker. Sampling mode applies to `wrangler tail`: Wrangler drops some messages and shows a warning; use the Wrangler filters above to reduce volume.
+- `versions upload` in CI: use structured output to read the Worker name and version ID. Use a new output file for each command and read it only if the upload succeeds. The `version-upload` record includes `type`, `worker_name`, and `version_id` (other fields omitted here).
+
+```sh
+export WRANGLER_OUTPUT_FILE_PATH="$(mktemp)"
+npx wrangler versions upload && cat "$WRANGLER_OUTPUT_FILE_PATH"
+```
+
+```json
+{
+  "type": "version-upload",
+  "worker_name": "my-worker",
+  "version_id": "<VERSION_ID>"
+}
+```
+
+- Workers Sites flags (`--site`, `--site-include`, `--site-exclude`) are deprecated; use Workers Static Assets instead.
+- Source: https://developers.cloudflare.com/workers/wrangler/commands/workers/ (cloudflare-docs production `e254aca`, fetched 2026-12-10)
 
 ## Related
 

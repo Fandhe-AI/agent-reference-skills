@@ -54,7 +54,6 @@ For objects stored in directory buckets, S3 Lifecycle generates AWS CloudTrail m
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-buckets-objects-lifecycle.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-buckets-objects-lifecycle.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Caution: the example bucket policy uses the account ID `412345678921`, the Region `us-east-2`, a sample bucket name and `"Version":"2008-10-17"` as written in the source; replace the account, Region and bucket name with your own.
 
 ## Related
 

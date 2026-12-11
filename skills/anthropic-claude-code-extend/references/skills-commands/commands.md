@@ -1,4 +1,4 @@
-<!-- source: https://code.claude.com/docs/en/commands / last verified: 2026-11-14 -->
+<!-- source: https://code.claude.com/docs/en/commands / last verified: 2026-12-10 -->
 
 # Commands
 
@@ -18,6 +18,7 @@ Selected commands (not exhaustive — see the official page for the full alphabe
 
 | Name | Description |
 | --- | --- |
+| `/access` | Open a read-only list of the verification programs your account is in, such as the Cyber Verification Program. Requires a Claude subscription and v2.1.334+ |
 | `/advisor [model\|off]` | Enable/disable the advisor tool; accepts `fable`, `opus`, `sonnet`, a full model ID (`fable` requires Fable access). No argument opens a picker; without an interactive terminal (`-p`, Remote Control) pass the model or `off`, and no argument prints the current advisor (v2.1.260+) |
 | `/agents` | Reminder to ask Claude to create/manage subagents (v2.1.198+); interactive UI on older versions |
 | `/autocompact [auto\|<tokens>]` | Set the auto-compact window (e.g. `500k`, or `auto`); saved to user settings. No argument opens a dialog. v2.1.221+ |
@@ -73,12 +74,13 @@ Two annotations appear in the full table:
 - Not every command appears for every user; availability depends on platform, plan, and environment.
 - Most bundled skills are available in every session; a few depend on a feature (e.g. `/workflow-authoring` requires dynamic workflows). The `disableBundledSkills` setting turns bundled skills off; see `skills.md`.
 - Observation as of 2026-10-16: `/web-search` and `/worktree` no longer appear in the commands table of the current official page (previously documented as `/web-search <query>` **Skill** and `/worktree [create|list|remove]`). They may have been removed or renamed; this skill does not confirm either. Worktrees are covered by the `EnterWorktree` / `ExitWorktree` tools and the worktrees docs.
-- Observation as of 2026-11-14: `/web-search` and `/worktree` are still absent from the official commands table.
+- Observation as of 2026-11-14: `/web-search` and `/worktree` are still absent from the official commands table. Observation as of 2026-12-10: still absent.
+- 2.1.339 (changelog): `/plugin install <name>@<marketplace>` typed in full installs at user scope right away. 2.1.335 (changelog): Tab completion for `/model`, `/effort`, `/mcp`, `/advisor`, `/tui` and `/color` arguments; `/mcp enable` / `/mcp disable` with no server name open the MCP screen (`all` changes every server). 2.1.337 (changelog): `/loop` and other session-only scheduled tasks no longer run twice after forking an open session.
 - A command sent while Claude is responding is queued until the turn ends, except `/status`, `/tasks`, `/usage` (and, in fullscreen, dialog commands such as `/theme` and `/help` since v2.1.234), which run immediately. Hidden commands such as `/heapdump` run only when typed in full.
 - Bundled-skill subcommand versions: `/claude-api upgrade` v2.1.236+, `prompt-audit` v2.1.221+, `cost-optimize` v2.1.247+, `build-eval` / `hillclimb` v2.1.259+, `preserved-thinking-migration` v2.1.282+, `managed-agents-onboard <url|quickstart-name>` v2.1.290+. With a skill named `verify` or `simplify` in a user, project or added-directory location, commit instructions tell Claude to run it before each commit (v2.1.286+).
 - 2.1.323: `/security-review` is now confirmed with you before Claude runs it, and skills' inline git commands stop in bare-repository worktrees and similar folders until you allow them (outside auto mode and bypass). 2.1.325: `/security-review` and skills' inline git commands no longer fail with an error in worktrees of bare repositories, `--separate-git-dir` checkouts and Android `repo` checkouts.
-- Source: https://code.claude.com/docs/en/commands.md (retrieved 2026-11-14)
-- Source: https://code.claude.com/docs/en/changelog.md (2.1.307, 2.1.319, 2.1.323, 2.1.325, retrieved 2026-11-14)
+- Source: https://code.claude.com/docs/en/commands.md (retrieved 2026-12-10)
+- Source: https://code.claude.com/docs/en/changelog.md (2.1.307, 2.1.319, 2.1.323, 2.1.325, 2.1.335, 2.1.337, 2.1.339, retrieved 2026-12-10)
 - To add custom commands, write a skill (see `skills.md`).
 - This is a Claude Code CLI feature. For the Agent SDK equivalent, see anthropic-agent-sdk. For the Claude API (Messages API) Agent Skills / tool use, see anthropic-api-tools-mcp.
 

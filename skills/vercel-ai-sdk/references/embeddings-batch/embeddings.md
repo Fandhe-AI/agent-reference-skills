@@ -118,14 +118,12 @@ const embeddingModelWithDefaults = wrapEmbeddingModel({
 | Cohere | `embed-multilingual-v3.0` | 1024 | No |
 | Cohere | `embed-english-light-v3.0` | 384 | No |
 | Cohere | `embed-multilingual-light-v3.0` | 384 | No |
-| Cohere | `embed-english-v2.0` | 4096 | No |
-| Cohere | `embed-english-light-v2.0` | 1024 | No |
-| Cohere | `embed-multilingual-v2.0` | 768 | No |
 | Amazon Bedrock | `amazon.titan-embed-text-v1` | 1536 | No |
 | Amazon Bedrock | `amazon.titan-embed-text-v2:0` | 1024 | No |
 
 ### General notes
 
+- Source: https://ai-sdk.dev/docs/ai-sdk-core/embeddings (ai@7.1.4, retrieved 2026-12-10)
 - Providers map `dimensions` to their native output dimension setting. An explicit dimension setting in `providerOptions` takes precedence over `dimensions`; other provider options can be combined with the top-level setting.
 - Support and allowed dimension values depend on the model. The SDK forwards the requested size to the provider API without truncating or resizing the returned embeddings. AI Gateway forwards `dimensions` and `providerOptions` for resolution by the selected provider.
 - Google's `gemini-embedding-2` model (also `gemini-embedding-2-preview`) supports multimodal embedding content through `providerOptions.google.content`. Each entry corresponds to the value at the same index and can contain `{ text: string }`, `{ inlineData: { mimeType: string; data: string } }`, or `{ fileData: { fileUri: string; mimeType: string } }` parts. `fileUri` can reference remote content such as HTTP URLs or Google Cloud Storage URIs (`gs://...`).

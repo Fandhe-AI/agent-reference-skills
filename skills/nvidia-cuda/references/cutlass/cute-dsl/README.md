@@ -21,6 +21,10 @@
 | CuTe DSL (Index) | Navigation page for the CuTe DSL documentation tree | [cute-dsl.md](./cute-dsl.md) |
 | Debugging | Environment variables and attributes for troubleshooting | [debugging.md](./debugging.md) |
 | Deprecation Policy | Soft and hard deprecation timelines for DSL features | [deprecation-policy.md](./deprecation-policy.md) |
+| DSL Threading | Experimental multithreading and free-threaded Python (python3.14t): supported operations, locking rules, limitations | [dsl-threading.md](./dsl-threading.md) |
+| Epilogue Fusion Configuration | EFC for dense GEMM: epilogue functions, remap_modes, reduce, accum_split gated activations, per-tensor transport | [epilogue-fusion-configuration.md](./epilogue-fusion-configuration.md) |
+| Known Issues | tile_to_shape dynamic extents and tcgen05.Cp4x256bOp known issues, DisableCuteExtCompile workaround | [known-issues.md](./known-issues.md) |
+| Rubin Support | Rubin feature availability by programming model (C++ / Primitives / CuTe DSL / extensions) | [rubin-support.md](./rubin-support.md) |
 | Ahead-of-Time (AOT) Compilation | Kernel export to C/C++ headers and object files | [dsl-ahead-of-time-compilation.md](./dsl-ahead-of-time-compilation.md) |
 | DSL Code Generation | Meta-stage vs. object-stage execution and preprocessor modes | [dsl-code-generation.md](./dsl-code-generation.md) |
 | DSL Control Flow | Loop and conditional constructs for static/dynamic control | [dsl-control-flow.md](./dsl-control-flow.md) |

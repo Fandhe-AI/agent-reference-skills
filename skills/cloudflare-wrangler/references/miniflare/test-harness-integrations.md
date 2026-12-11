@@ -1,5 +1,5 @@
 ---
-source: https://developers.cloudflare.com/workers/testing/test-harness/integrations/
+source: https://developers.cloudflare.com/workers/testing/test-server/integrations/
 ---
 
 # Test harness: Integrations
@@ -129,6 +129,7 @@ test("renders a user profile", async ({ page, network }) => {
 
 - MSW intercepts the Worker's outbound `fetch()` requests (the harness proxies them through Node's `fetch`); Playwright verifies end-to-end browser flows.
 - Test runner APIs (describe/it/expect): see the vitest skill.
+- Source: https://developers.cloudflare.com/workers/testing/test-server/integrations/ (cloudflare-docs production `e254aca`, fetched 2026-12-10)
 
 ## Related
 

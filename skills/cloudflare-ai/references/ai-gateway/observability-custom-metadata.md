@@ -85,17 +85,17 @@ export default {
 
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
-| cf-aig-metadata | JSON object header | — | Up to 5 entries; values may be string, number, or boolean (no objects) |
+| cf-aig-metadata | JSON object header | — | Up to 10 entries and 12,288 bytes (UTF-8 JSON); values may be string, number, or boolean (no objects) |
 | gateway.metadata | object (binding option) | — | Same entries via `env.AI.run()` |
 | cf.user_id | reserved key | — | Added by Cloudflare for Access-authenticated requests (Access JWT `sub`) |
 
 ## Notes
 
 - Corrected from the official docs: returned `Response.json(...)` rather than passing an object/error to `new Response`.
-- Only the first five entries are saved; extras are ignored.
-- Keys starting with `cf.` are reserved; AI Gateway removes customer-supplied `cf.*` keys. `cf.user_id` is guaranteed to be saved when a valid Access user ID exists, and may displace the last custom entry when five are already present. Service-token requests get no `cf.user_id`.
+- Up to 10 custom entries per request with a combined size of up to 12,288 bytes (12 KB, measured as UTF-8 encoded JSON) are saved; with more than 10 entries the first 10 are saved and the rest ignored. Metadata AI Gateway adds (such as `cf.user_id`) counts toward neither limit.
+- Keys starting with `cf.` are reserved; AI Gateway removes customer-supplied `cf.*` keys. `cf.user_id` is saved whenever a valid Access user ID exists, on top of your custom entries and without replacing any. Service-token requests get no `cf.user_id`.
 - Treat metadata sent from clients as untrusted when using it for authorization or budgets; set identifiers server-side.
-- Metadata shows in logs, can drive spend limits, dynamic route conditions, and OpenTelemetry span attributes.
+- Metadata shows in logs, can drive policies (see features-policies.md), spend limits, dynamic route conditions, and OpenTelemetry span attributes.
 
 ## Related
 

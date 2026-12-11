@@ -1,6 +1,6 @@
 # TypeScript Example
 
-OpenAPI 仕様から TypeScript 型を生成する設定例。複数の enum スタイル・optional の表記・出力形式（単一ファイル / ディレクトリ / tag グループ）を、配列形式の config で 1 エントリずつ示す。
+Example configuration that generates TypeScript types from an OpenAPI spec. An array config shows, one entry each, several enum styles, optional notations, and output layouts (single file / directory / tag group).
 
 ## kubb.config.ts
 
@@ -213,14 +213,14 @@ export default defineConfig([
 ])
 ```
 
-## 依存関係
+## Dependencies
 
 ```json
 {
   "dependencies": {
     "@kubb/adapter-oas": "catalog:",
     "@kubb/plugin-ts": "workspace:*",
-    "axios": "^1.21.1",
+    "axios": "^1.22.0",
     "kubb": "catalog:"
   },
   "devDependencies": {
@@ -229,21 +229,21 @@ export default defineConfig([
 }
 ```
 
-## enum.type の比較
+## Comparison of enum.type
 
-| 設定 | 出力 |
+| Setting | Output |
 |------|------|
-| `{ type: 'enum' }` | TypeScript `enum`（ランタイムコードあり） |
-| `{ type: 'asConst' }`（既定） | `as const` オブジェクト + 値のユニオン型（`*Key`） |
-| `{ type: 'asConst', constCasing: 'pascalCase' }` | const 名が PascalCase |
-| `{ type: 'constEnum' }` | `const enum`（`--isolatedModules` とは非互換） |
-| `{ type: 'literal' }` | 名前付きユニオン型（ランタイム値なし） |
-| `{ type: 'inlineLiteral' }` | `literal` と同じユニオンを各使用箇所へ inline |
+| `{ type: 'enum' }` | TypeScript `enum` (emits runtime code) |
+| `{ type: 'asConst' }` (default) | `as const` object plus a union of its values (`*Key`) |
+| `{ type: 'asConst', constCasing: 'pascalCase' }` | const name in PascalCase |
+| `{ type: 'constEnum' }` | `const enum` (incompatible with `--isolatedModules`) |
+| `{ type: 'literal' }` | named union type (no runtime value) |
+| `{ type: 'inlineLiteral' }` | the same union as `literal`, inlined at each use site |
 
 ## Notes
 
-- Source: https://github.com/kubb-labs/plugins/tree/@kubb/plugin-client@6.0.1/examples/typescript — `examples/typescript` of kubb-labs/plugins at tag `@kubb/plugin-client@6.0.1` (commit 8e70d907e7bb968e612990f1c8c31347257ac9ee, fetched 2026-11-14) (`kubb.config.ts`, `package.json`). `catalog:` / `workspace:*` are monorepo specifiers; replace with real versions outside the repo
-- Versions outside the monorepo (the releases published with the pinned tags): `kubb` 5.20.0, `@kubb/adapter-oas` 5.20.0, `@kubb/plugin-ts` 5.5.1; `typescript`: use your project's version
+- Source: https://github.com/kubb-labs/plugins/tree/@kubb/plugin-client@6.7.11/examples/typescript — `examples/typescript` of kubb-labs/plugins at tag `@kubb/plugin-client@6.7.11` (commit 6ad1803add9795c840067e4d0d995c2eaf177295, fetched 2026-12-10) (`kubb.config.ts`, `package.json`). `catalog:` / `workspace:*` are monorepo specifiers; replace with real versions outside the repo
+- Versions outside the monorepo (the releases published with the pinned tags): `kubb` 5.40.0, `@kubb/adapter-oas` 5.40.0, `@kubb/plugin-ts` 6.0.12; `typescript`: use your project's version
 - Replaces the v3/v4 shape (`enumType: 'asPascalConst'` etc., `barrelType`, `pluginOas`). `'asPascalConst'` is now `{ type: 'asConst', constCasing: 'pascalCase' }` (see [../plugins/plugin-ts.md](../plugins/plugin-ts.md))
 - The package declares `node >=22.22`; its scripts also include `studio` (`KUBB_DISABLE_TELEMETRY=1 kubb studio`)
 

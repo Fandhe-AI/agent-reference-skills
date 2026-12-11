@@ -7,7 +7,7 @@
 | formatBugs | When using the `format` command, enables formatting of the… | [format-bugs.md](./format-bugs.md) |
 | formatRepository | When using the `format` command, enables formatting of the… | [format-repository.md](./format-repository.md) |
 | indent | When syncpack writes to package.json files, determines which… | [indent.md](./indent.md) |
-| maxConcurrentRequests | The maximum number of HTTP requests to the npm registry to… | [max-concurrent-requests.md](./max-concurrent-requests.md) |
+| maxConcurrentRequests | The maximum number of HTTP requests to your registries to… | [max-concurrent-requests.md](./max-concurrent-requests.md) |
 | minimumReleaseAge | Minimum age in minutes a published package version must reach… | [minimum-release-age.md](./minimum-release-age.md) |
 | semverGroups | Allow some dependencies to have different semver range rules… | [semver-groups.md](./semver-groups.md) |
 | severity | Override the default treatment for status codes syncpack… | [severity.md](./severity.md) |
@@ -17,6 +17,7 @@
 | sortPackages | When using the `format` command, enables sorting of… | [sort-packages.md](./sort-packages.md) |
 | source | Glob patterns to discover which package.json files syncpack… | [source.md](./source.md) |
 | sourceMode | Determines how custom `source` patterns interact with… | [source-mode.md](./source-mode.md) |
-| strict | Controls whether syncpack exits with a non-zero error code… | [strict.md](./strict.md) |
+| strict | Report Suspect status codes as errors instead of warnings… | [strict.md](./strict.md) |
 | .syncpackrc | Configuration file for syncpack. Only properties you want to… | [syncpackrc.md](./syncpackrc.md) |
+| valueGroups | Keep any package.json value (author, license, scripts, …) the same across packages… | [value-groups.md](./value-groups.md) |
 | updateGroups | Provide granular control over which registry updates qualify… | [update-groups.md](./update-groups.md) |

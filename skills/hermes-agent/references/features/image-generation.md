@@ -55,6 +55,7 @@ Tool inputs: `image_url` (primary source image to edit), `reference_image_urls` 
 - Nous Subscription is the only managed row; its picker spans the FAL catalog, native Krea 3 (`krea-3`), native Krea 2 (`krea-2-medium`, `krea-2-large`, `krea-2-medium-turbo`) and Nous Portal image models. Free tool-pool accounts see FAL models only; Krea and Portal models are paid-subscription.
 - Krea 3 selected: `image_url` is a picture to edit (up to 4 reference images in total; an edit keeps the picture's own framing) and `image_generate` offers `thinking` (`fast` or `high`) and `resolution` (`1K` or `2K`). Krea 2 selected: it offers `creativity` plus `intensity`, `complexity` and `movement` sliders (-100 to 100) instead.
 - `gpt-image-1.5` and `gpt-image-2` quality is pinned to `medium`. GPT Image 2 maps to 4:3 presets because its minimum pixel count is 655,360.
+- GPT Image 2.6 on FAL (November 2026): `openai/gpt-image-2.6/flare/text-to-image` and `openai/gpt-image-2.6/sunburst/text-to-image` (listed under `hermes tools` -> Image Generation -> FAL.ai as GPT Image 2.6 Flare / Sunburst). Same as 2.5 in Hermes: reference images route to the matching `openai/gpt-image-2.6/<variant>/edit` endpoint (up to 16), quality is pinned to `medium`, token pricing matches 2.5; the 2.6 GIF/SVG output formats are not exposed (raster PNG only).
 - GPT Image 2.5 on FAL: `openai/gpt-image-2.5/flare/text-to-image` and `openai/gpt-image-2.5/sunburst/text-to-image` (edit endpoints chosen automatically, up to 16 source images). The OpenAI (Codex auth) provider does not offer 2.5; use the direct OpenAI API provider or FAL.
 - Meta Model API: `image_gen.provider: meta-ai`, model `muse-image-1.0` (~10s, $0.01/image), key `MODEL_API_KEY` (aliases `META_API_KEY`, `META_MODEL_API_KEY`), base URL override `META_BASE_URL`; text-to-image only.
 - OpenRouter lists its live Image API catalog (40+ ids) fetched from `GET /images/models` and `GET /models`.
@@ -63,7 +64,7 @@ Tool inputs: `image_url` (primary source image to edit), `reference_image_urls` 
 - Resolution of the FAL model: `image_gen.model`, then `FAL_IMAGE_MODEL`, then `fal-ai/flux-2/klein/9b`. Returned URLs are temporary; Hermes materializes them to the local cache and delivers via `MEDIA:<url>`.
 - Token-billed image models (OpenRouter, OpenAI `gpt-image`) are recorded in `session_model_usage` as task `image_generation`; per-image backends are not.
 - Delivery: CLI prints markdown `![](url)`; Telegram photo with caption; Discord embed; Slack unfurl; WhatsApp media; others plain URL.
-- Source: https://hermes-agent.nousresearch.com/docs/user-guide/features/image-generation (pinned to v0.23.1)
+- Source: https://hermes-agent.nousresearch.com/docs/user-guide/features/image-generation (pinned to v1.0.0, retrieved 2026-12-09)
 
 ## Related
 

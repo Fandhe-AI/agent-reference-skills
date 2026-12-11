@@ -43,7 +43,8 @@ See the cloudflare-wrangler skill for the full `limits` configuration.
 | Worker size | 64 MiB | 64 MiB |
 | Worker startup time | 1 second | 1 second |
 | Number of Workers | 100 | 500 (higher: use Workers for Platforms) |
-| Number of Cron Triggers per account | 5 | 250 |
+| Version retention | 30 days | 30 days |
+| Number of Cron Triggers per account | 5 | 1,000 |
 | Number of Static Asset files per Worker version | 20,000 | 100,000 |
 | Individual Static Asset file size | 25 MiB | 25 MiB |
 
@@ -76,7 +77,7 @@ CPU time measures CPU spent executing Worker code; waiting on network (`fetch()`
 | Limit | Workers Free | Workers Paid |
 | --- | --- | --- |
 | CPU time per HTTP request | 10 ms | 5 min (default: 30 seconds) |
-| CPU time per Cron Trigger | 10 ms | 30 seconds (< 1 hour interval); 15 min (>= 1 hour interval) |
+| CPU time per Cron Trigger | 10 ms | 5 min (default: 30 seconds) for intervals under 1 hour; 15 min for intervals of 1 hour or more |
 
 Exceeding it returns Error 1102 (`Worker exceeded resource limits`); outcome `exceededCpu`. Fixes: raise `cpu_ms`, profile with DevTools, offload to Durable Objects or smaller chunks. The average Worker uses about 2.2 ms per request.
 
@@ -197,14 +198,24 @@ Wrangler 4.34.0 or higher is required for the increased file count limits.
 
 Unbound matches Workers Paid. Bundled matches Workers Paid except: subrequests 50/request, CPU time (HTTP and Cron) 50 ms, Cache API calls 50/request.
 
+### Versions
+
+| Limit | Value |
+| --- | --- |
+| Version retention | 30 days |
+| Versions always kept | 100 most recent, plus any deployed version |
+| Versions available to deploy or roll back to | 100 most recent |
+
+Versions older than 30 days are deleted, unless they are one of the Worker's 100 most recent versions or are currently deployed. You can only deploy, create a gradual deployment with, or roll back to the 100 most recent versions of a Worker.
+
 ## Notes
 
 - `Memory per isolate` is 128 MB for every plan; a single isolate handles many concurrent requests.
-- Docs inconsistency: the pricing page says Cron Trigger / Queue Consumer CPU is "Max of 15 minutes", while this page distinguishes 30 seconds (< 1 hour interval) from 15 min (>= 1 hour interval).
-- Image Resizing limits are documented in the Images product docs: https://developers.cloudflare.com/images/optimization/transformations/overview/.
+- Cron Trigger CPU time: the pricing page now says "Max of 15 minutes of CPU time per Cron Trigger invocation for intervals of 1 hour or more", consistent with this page (5 min, default 30 seconds, for intervals under 1 hour).
+- Image Resizing limits are documented in the Images product docs: https://developers.cloudflare.com/images/optimization/transformations/url/.
 - Related product limits: KV https://developers.cloudflare.com/kv/platform/limits/, Durable Objects https://developers.cloudflare.com/durable-objects/platform/limits/, Queues https://developers.cloudflare.com/queues/platform/limits/ (Durable Objects and Queues are covered by the cloudflare-stateful skill).
 
-- Spending limits: to limit usage charges across your account, configure a Workers spending limit ([spend-management.md](./spend-management.md)). A limit can reject new invocations once its threshold is reached. It is separate from the request, CPU time, and resource limits on this page. Source: https://developers.cloudflare.com/workers/platform/limits/ (cloudflare-docs production 34d908a, fetched 2026-11-14)
+- Spending limits: to limit usage charges across your account, configure a Workers spending limit ([spend-management.md](./spend-management.md)). A limit can reject new invocations once its threshold is reached. It is separate from the request, CPU time, and resource limits on this page. Source: https://developers.cloudflare.com/workers/platform/limits/ (cloudflare-docs production 9849621, fetched 2026-12-10)
 
 ## Related
 

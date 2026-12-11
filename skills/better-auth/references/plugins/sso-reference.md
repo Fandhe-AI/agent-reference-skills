@@ -266,7 +266,7 @@ On `defaultSSO` entries, `samlConfig.issuer` is also required.
 
 ## Notes
 
-- Source: https://www.better-auth.com/docs/plugins/sso/reference (better-auth v1.7.23 docs)
+- Source: https://www.better-auth.com/docs/plugins/sso/reference (better-auth v1.7.30 docs)
 - The `ssoProvider` `oidcConfig` and `samlConfig` columns store the client secret and private keys unencrypted; use `defaultSSO` / `resolvePrivateKey` to keep keys out of the database.
 - Changed in 1.7: `oidcConfig.mapping.id` and `samlConfig.mapping.id` are removed (the account subject is the verified `sub` / signed `NameID`). `samlConfig.callbackUrl` is the post-login redirect, not an ACS URL.
 - Changed in 1.7: IdP-initiated SAML is off by default (`saml.allowIdpInitiated`); for OIDC set `allowIdpInitiated: true` on `oidcConfig` of a `defaultSSO` entry.

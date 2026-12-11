@@ -9,11 +9,11 @@
 | Generate dynamic responses from key-value pairs | Store a JSON translations file in Workers KV and return a localized HTML page based on the Accept-Language header. | [kv-translated-responses.md](./kv-translated-responses.md) |
 | Query D1 from Hono | Query a D1 binding through c.env.DB in a Hono app, as a Worker and as a Pages Function. | [d1-hono-worker.md](./d1-hono-worker.md) |
 | Query D1 from Python Workers | Bind a D1 database to a Python Worker and run a query via self.env.DB. | [d1-python-worker.md](./d1-python-worker.md) |
-| Query D1 from Remix | Query D1 in a Remix loader through context.cloudflare.env.DB and render it with useLoaderData. | [d1-remix-loader.md](./d1-remix-loader.md) |
-| Query D1 from SvelteKit | Query D1 from a SvelteKit server endpoint via platform.env.DB, with app types and the Cloudflare adapter configured. | [d1-sveltekit-endpoint.md](./d1-sveltekit-endpoint.md) |
+| Query D1 from vinext | Query D1 from a vinext (Next.js on Workers) Server Component and Route Handler via env from cloudflare:workers. | [d1-vinext.md](./d1-vinext.md) |
+| Query D1 from SvelteKit | Query D1 from a SvelteKit server endpoint on Cloudflare Workers via env from cloudflare:workers, with the Cloudflare adapter in vite.config.ts. | [d1-sveltekit-endpoint.md](./d1-sveltekit-endpoint.md) |
 | Build a Comments API | JSON API on Workers with Hono and D1: create the schema, then GET and POST comments per post slug. | [d1-comments-api.md](./d1-comments-api.md) |
 | Build an API to access D1 using a proxy Worker | A bearer-authenticated Hono Worker that exposes D1 run, exec and batch over HTTP for clients outside Workers. | [d1-http-proxy-api.md](./d1-http-proxy-api.md) |
-| Bulk import to D1 using REST API | Import SQL into D1 through the REST API import flow: init, upload to the returned URL, ingest, then poll. | [d1-rest-api-import.md](./d1-rest-api-import.md) |
+| Bulk import to D1 using REST API | Import a `.sql` file into D1 through the REST API import flow (official `import-rest.mjs`): init, upload to the returned URL, ingest, then poll. | [d1-rest-api-import.md](./d1-rest-api-import.md) |
 | Use D1 read replication with sessions and bookmarks | Use db.withSession() and bookmarks stored in a cookie so reads from replicas stay consistent with earlier writes, with a retry helper. | [d1-read-replication-sessions.md](./d1-read-replication-sessions.md) |
 | Query D1 using Prisma ORM | Query a D1 binding from a Worker with Prisma Client and the @prisma/adapter-d1 driver adapter. | [d1-prisma-orm.md](./d1-prisma-orm.md) |
 | Use R2 with the AWS SDK for JavaScript v3 | Point @aws-sdk/client-s3 at the R2 endpoint, list buckets, and generate presigned GET and PUT URLs. | [r2-s3-aws-sdk-js-v3.md](./r2-s3-aws-sdk-js-v3.md) |

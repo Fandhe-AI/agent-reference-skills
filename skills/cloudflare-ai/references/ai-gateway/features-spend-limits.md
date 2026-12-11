@@ -4,7 +4,7 @@ source: https://developers.cloudflare.com/ai-gateway/features/spend-limits/
 
 # Spend limits
 
-Cost-based budgets per gateway over a time window, scoped by provider, model, or custom metadata. When a budget is reached, requests get `429` until the window resets.
+Deprecated: policies replace spend limits (see features-policies.md); existing rules keep working until migrated. Cost-based budgets per gateway over a time window, scoped by provider, model, or custom metadata. When a budget is reached, requests get `429` until the window resets.
 
 ## Signature / Usage
 
@@ -48,10 +48,12 @@ Each dimension is either **Split by value** (independent bucket per distinct val
 - All applicable rules are evaluated before the request goes to the provider; any rule over budget blocks it (`429`). Eventually consistent: cost is recorded after completion, so concurrent bursts can briefly exceed the limit. Maximum 20 rules per gateway.
 - Per-user budgets: behind Cloudflare Access the reserved `cf.user_id` metadata key (Access JWT `sub`) is added automatically (only on Access-protected custom domains, not service tokens); add a metadata dimension `cf.user_id` set to Split by value. Without Access, pass your own `user_id` metadata and split by it. Only trust metadata identifiers you set server-side.
 - When exceeded: block (default), or fall back to a cheaper model by creating a Dynamic Route with a primary model and fallback and setting the spend limit on the primary model.
-- Track spend in the Analytics dashboard.
+- Track spend in the Analytics dashboard, filtered by provider, model, or a custom metadata key or value; for spend per value of one metadata key use the GraphQL example in observability-analytics.md.
+- Source: https://developers.cloudflare.com/ai-gateway/features/spend-limits/ (pin e254aca / fetched 2026-12-10); the page badge changed from Beta to Deprecated.
 
 ## Related
 
+- [features-policies.md](./features-policies.md)
 - [features-rate-limiting.md](./features-rate-limiting.md)
 - [observability-custom-metadata.md](./observability-custom-metadata.md)
 - [features-dynamic-routing.md](./features-dynamic-routing.md)

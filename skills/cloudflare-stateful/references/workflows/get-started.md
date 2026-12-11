@@ -146,6 +146,15 @@ C3 prompts selected by the guide:
 - Bindings such as KV, R2, or D1 are reachable through `this.env` inside a Workflow.
 - Adapted from the official docs: the tutorial `fetch` handler created an instance for any caller and exposed instance status by ID. It now requires `Authorization: Bearer <TRIGGER_TOKEN>` (rejected when the secret is unset), compared in constant time as in [trigger-workflows.md](./trigger-workflows.md), and the `curl` examples send that header.
 - Guide for deciding step boundaries: "Do I want all of this code to run again if just one part fails?"
+- Cloudflare CLI (`cf`) path: `cf init my-workflow` creates `cloudflare.config.ts`, `src/index.ts`, `vite.config.ts`, `vitest.config.ts`, `package.json`, `tsconfig.json` and `.cloudflare/types/index.d.ts`. Declare the Workflow in `worker.exports` with `exports.workflow({ name })` (the key, `MyWorkflow`, must match the exported class); the Worker then calls it through `ctx.exports.MyWorkflow` without an `env` binding. Generate types with `cf workers types`, run locally with `cf dev` (default `http://localhost:5173` in Vite projects), sign in with `cf auth login` and deploy with `cf deploy`, then inspect a run with `cf workflows instances get <INSTANCE_ID> --workflow-name my-workflow`.
+
+```sh
+cf init my-workflow
+cf dev
+cf deploy
+cf workflows instances get <INSTANCE_ID> --workflow-name my-workflow
+```
+- Source: https://developers.cloudflare.com/workflows/get-started/guide/index.md (cloudflare-docs production 9849621, fetched 2026-12-10)
 
 ## Related
 

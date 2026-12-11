@@ -105,7 +105,7 @@ Focus the prompt queue with `Ctrl+;`, or with `↑` on an empty prompt, then act
 
 ### Terminal differences
 
-- VS Code-family terminals (VS Code, Cursor, Windsurf, Zed):
+- VS Code-family terminals (VS Code, the Grok Build editor, Windsurf, Zed):
   - Quit is `Ctrl+D` only.
   - Send now is `Ctrl+L`.
   - `Ctrl+L` does not open extensions; use `/plugins`.
@@ -116,7 +116,7 @@ Focus the prompt queue with `Ctrl+;`, or with `↑` on an empty prompt, then act
   - Send now is `Ctrl+O` in the prompt and the prompt queue, since the terminal cannot send `Ctrl+Enter` or `Ctrl+I` as distinct keys.
   - `Ctrl+O` toggles always-approve in other panes, and in the prompt when there is nothing to send now: no turn is running, or the prompt and the prompt queue are both empty. In the prompt queue with no turn running, it does nothing.
 - WezTerm needs `enable_kitty_keyboard = true` for `Ctrl+Enter` and `Shift+Enter`.
-- Source: https://docs.grok.com/build/keyboard-shortcuts (retrieved 2026-12-07)
+- Source: https://docs.grok.com/build/keyboard-shortcuts (retrieved 2026-12-07; product naming re-checked against the source 2026-12-10)
 
 ## Related
 

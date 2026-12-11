@@ -8,7 +8,7 @@
 biome migrate eslint --write
 ```
 
-> **警告**: `biome.json` を上書きする。実行前にバックアップまたは VCS でコミットしておくこと。
+> **警告**: 移行結果を既存の `biome.json` にマージして書き込む（`--write`）。実行前にバックアップまたは VCS でコミットしておくこと。
 
 ESLint の設定を読み取り、対応する Biome ルールへ変換する。
 
@@ -24,9 +24,17 @@ biome migrate eslint --write --include-inspired
 biome migrate prettier --write
 ```
 
-> **警告**: `biome.json` を上書きする。実行前にバックアップまたは VCS でコミットしておくこと。
+> **警告**: 移行結果を既存の `biome.json` にマージして書き込む（`--write`）。実行前にバックアップまたは VCS でコミットしておくこと。
 
 Prettier の設定を読み取り、Biome のフォーマッター設定へ変換する。
+
+## Stylelint から移行
+
+```sh
+biome migrate stylelint --write
+```
+
+Stylelint 設定（JSON または JavaScript のみ。YAML は非対応）のルール・overrides・ignore パターンを移行する。`--include-inspired` / `--include-nursery` も受け付ける（2.6.10 の `--help` で確認）。既存の `biome.json` にマージされるため、先に `migrate eslint` で移行したルールは保持される。
 
 ## ESLint + Prettier を一括移行
 

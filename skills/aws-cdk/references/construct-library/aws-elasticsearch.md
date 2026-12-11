@@ -457,7 +457,6 @@ Follow these steps to migrate your application without data loss:
 - Corrected from the official docs: the source says "to use `'aws-cdk-lib/aws-opensearchservice` to `'aws-cdk-lib/aws-elasticsearch`."; the before / after example of the same step in the README (aws-cdk-lib 2.278.0) changes `import * as es from 'aws-cdk-lib/aws-elasticsearch';` into `import * as opensearch from 'aws-cdk-lib/aws-opensearchservice';`, so the step reads from `'aws-cdk-lib/aws-elasticsearch'` to `'aws-cdk-lib/aws-opensearchservice'`.
 - Caution: `removalPolicy: RemovalPolicy.DESTROY` in the examples deletes the domain when the stack is deleted or the resource is replaced; keep the default retain policy for data you need.
 - Caution: the access policy examples use `resources: ['*']` for an account principal, which is deliberately broad; scope the resources to the domain ARN and the principals to what you need for real use. The `aws iam create-service-linked-role --aws-service-name es.amazonaws.com` command runs against your AWS account; run it only in the intended account and profile.
-- Caution: the account IDs, ARNs and secret names in the examples (for example `123456789012`) are placeholders.
 - Distance: Elasticsearch / OpenSearch on Google Cloud or on other platforms is not covered here. CDK is the AWS tool that synthesizes CloudFormation templates; Google Cloud IaC (Terraform / Infrastructure Manager) is the gcp-iac skill and CloudFormation template syntax is the aws-cloudformation skill.
 
 ## Related

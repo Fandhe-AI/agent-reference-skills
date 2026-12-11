@@ -130,6 +130,22 @@ async function produce(streams: Streams, id: string, total: number) {
 }
 ```
 
+Second `Streams` with its own streams (experimental `name`):
+
+```ts
+import { DurableObject } from "cloudflare:workers";
+import { Lifecycle } from "agents/lifecycle";
+import { Streams } from "agents/streams";
+
+export class ReportAgent extends DurableObject<Env> {
+	readonly streams = new Streams();
+	readonly audit = new Streams({ name: "audit" });
+	readonly lifecycle = Lifecycle.install(this)
+		.use(this.streams)
+		.use(this.audit);
+}
+```
+
 ## Options / Props
 
 `StreamWriter` from `open(id)` (also accepts `metadata` JSON object and `tag`):
@@ -142,7 +158,7 @@ async function produce(streams: Streams, id: string, total: number) {
 | `cursor` | number | — | Chunks stored so far, also the next chunk's sequence number. |
 | `streamId` | string | — | The stream's ID. |
 
-`new Streams(options)`:
+`new Streams(options)` (an experimental `name` option installs a second instance, see Notes):
 
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
@@ -183,7 +199,9 @@ Read and manage:
 - Storage: chunks are stored in blocks (one row up to 256 KB, then a new row). Nothing deletes old streams automatically; use `delete()` or `discard`. The `commit` + `discard` pattern makes it atomic: either the reply is stored and the stream is gone, or `commit` threw and the stream is still live.
 - Adapted from the official docs: the `onRequest()` example originally let any caller start model generation; it now calls a fail-closed `isAuthorizedCaller()` placeholder. Also authenticate in the Worker first. The `id` query parameter selects which stream is read, so scope it to what the caller may see.
 - Adapted from the official docs: the example no longer uses a fixed `report` stream ID. With a fixed ID, a POST after completion would get 202 but `open()` would throw `StreamClosedError` (GET would keep returning the old result), and a second POST during generation would share one stream between two generators. `open()` now runs before the 202 so a failure is reported (409), and GET requires and checks the `id` via `status(id)`.
+- A second `Streams` takes an experimental `name` (`new Streams({ name: "audit" })`) to keep its streams apart: each instance has its own streams, stream IDs and tags, and `open()`, `read()`, `status()`, `list()` and `delete()` see only their own. A name must start with a lowercase letter followed by up to 31 lowercase letters, digits or hyphens; two instances with the same name in one object throw at install. The unnamed `Streams` keeps its tables.
 - `AIChatAgent` and Think store each in-progress reply in `Streams`. To add it to an `Agent`, construct it as a field and `this.lifecycle.use()` it in the constructor.
+- Source: https://developers.cloudflare.com/agents/runtime/capabilities/streams/ (cloudflare-docs production 9849621, fetched 2026-12-09)
 
 ## Related
 

@@ -11,11 +11,12 @@ user-invocable: false
 
 # Cloudflare ステートフル基盤 リファレンス
 
-Cloudflare Workers 上のステートフル 3 製品 — Durable Objects（強い一貫性を持つ単一インスタンス + 永続ストレージ）、Queues（メッセージキュー）、Workflows（耐久実行ワークフロー）— を扱う。各製品の Workers バインディング API、設定、運用、制限、料金、実例、`wrangler` コマンドを参照する。
+Cloudflare Workers 上のステートフル 3 製品 — Durable Objects（強い一貫性を持つ単一インスタンス + 永続ストレージ）、Queues（メッセージキュー）、Workflows（耐久実行ワークフロー）— を扱う。各製品の Workers バインディング API、設定、運用、制限、料金、実例、`wrangler` / `cf` コマンドを参照する。
 
 ## 対象バージョン
 
-- 出典: developers.cloudflare.com（公式 Markdown twin）。docs にタグが無いため、`cloudflare/cloudflare-docs` の production SHA `34d908a`（2026-11-14 取得、旧 pin `d0995b9` は 2026-11-03 取得）と取得日 2026-11-14 で pin。Queues は d0995b9 → 34d908a 間で差分なし
+- 出典: developers.cloudflare.com（公式 Markdown twin）。docs にタグが無いため、`cloudflare/cloudflare-docs` の production SHA `9849621`（2026-12-10 取得）と取得日 2026-12-10 で pin。34d908a（2026-11-14）→ 9849621 で変更のあった durable-objects / queues / workflows の `src/content/{docs,partials}` 36 ファイルのうち、本スキルが収録するページ（`trigger-from-webhook` 例と `build-a-seat-booking-app` チュートリアルは元々未収録）のみを再取得して反映し、変更の無いページは 34d908a の内容のまま（各ページ Notes の `Source:` 行の SHA が実際の取得元）。`workflows/reference/wrangler-commands` は `cli-commands`（Wrangler と Cloudflare CLI `cf` の 2 タブ）に改名され、本スキルも `references/workflows/cli-commands.md` に改名した
+- 未追従（意図的な非収録）: Durable Objects の `architecture-guidance` / `architecture-examples`（新規ページを含む設計ガイド、本スキルは元々未収録。共有 isolate の要点のみ `what-are-durable-objects.md` の Notes に反映）。Workflows の `cf` タブの全例（`cloudflare.config.ts`）は主要ページの Notes に集約し、各ページ本文の Wrangler 例は据え置き。`cf` コマンドは beta のため実機の `--help` では未確認（公式ページの表記どおり）
 - binding 型製品のため npm パッケージの版数は無い
 
 ## 他スキルとの使い分け
@@ -99,6 +100,7 @@ skills/cloudflare-stateful/
       README.md
       call-workflows-from-pages.md
       changelog.md
+      cli-commands.md
       concurrency-limits.md
       data-location.md
       durable-agents.md
@@ -126,7 +128,6 @@ skills/cloudflare-stateful/
       workflow-entrypoint.md
       workflow-instance.md
       workflow-step.md
-      wrangler-commands.md
   samples/
     README.md
     durable-object-alarm-batching.md

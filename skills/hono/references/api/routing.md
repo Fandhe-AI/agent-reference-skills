@@ -82,6 +82,8 @@ const app = new Hono()
 app.route('/book', book)
 ```
 
+The first argument of `route()` is a path. A `*` in it matches one segment, so `app.route('/book/*', book)` puts the routes under `/book/<any segment>/`, not under `/book`.
+
 ## Base Path
 
 Prefix all routes in an instance with a common path.
@@ -109,6 +111,8 @@ app.get('/www2.example.com/hello', (c) => c.text('hello www2'))
 - First matching route wins; later handlers for the same path are skipped
 - Middleware should be registered before route handlers
 - Fallback / catch-all handlers should be registered last
+- v5: a `*` at the end of a segment is a wildcard in every router (it may match nothing); a `*` in the middle of a segment (`/x*y`) is not; a segment that is only `*` matches one non-empty segment; an optional parameter right after a wildcard (`/files/*/:name?`) is no longer supported. See guides/migrating-to-v5.md.
+- Source: https://hono.dev/docs/api/routing (honojs/website@b82c004, retrieved 2026-12-10)
 
 ## Related
 

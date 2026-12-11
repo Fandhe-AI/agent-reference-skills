@@ -201,3 +201,29 @@ knip --reporter json --output-file knip-report.json
 ```
 
 `--output-file [reporter=]path` はレポーターの出力をファイルへ書き出す（6.44.0 以降）。複数レポーター併用時は `--output-file json=knip.json` のようにレポーター名を前置する。
+
+## 既存の issue を一括で抑制（suppressions ファイルの生成）
+
+```sh
+knip --suppress-all
+```
+
+プロジェクトルートに `.knip-suppressions.json` を書き出す（`--production` は `.knip-suppressions.production.json`、`--strict` は `.knip-suppressions.strict.json`）。`rules` が `error` の issue タイプのみ対象。`--exports` や `--workspace` と組み合わせると一部だけ抑制できる。
+
+## 不要になった suppressions を削除
+
+```sh
+knip --prune-suppressions
+```
+
+## suppressions ファイルの場所を指定
+
+```sh
+knip --suppressions-location <path>
+```
+
+## suppressions を無視して実行
+
+```sh
+knip --no-suppressions --exports
+```

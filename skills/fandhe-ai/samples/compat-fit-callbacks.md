@@ -1,5 +1,5 @@
 ---
-source: https://docs.rs/crate/fandhe-ai/0.14.0/source/src/compat/callbacks.rs
+source: https://docs.rs/crate/fandhe-ai/0.17.2/source/src/compat/callbacks.rs
 ---
 
 # Fit with Callbacks
@@ -97,4 +97,4 @@ fn main() {
 - `CsvLogger` は末尾が改行で終わっていないファイルに追記する際、改行を補ってから書く。I/O 失敗は `AutodiffError::InvalidArgument` として fit を打ち切る
 - `EmaCallback::with_warmup(true)` は実効 decay を `min(decay, (1 + n) / (10 + n))`（n はそれまでに適用した step 数）にする。AMP（`compile_with_amp`）併用時は skip した step で shadow と `num_updates` を更新しない
 - `Callback::Swa` は epoch 末（validation・epoch 末 callbacks より前）に `epochs_seen >= swa_start` の epoch の生の重みで平均を更新し、`SwaLr` の学習率を書く。`Callback::Ema` の併用・`compile_with_amp`・`Optimizer::Lbfgs`・param groups 設定時・`EarlyStopping::restore_best_weights(true)` などとの併用は fit 開始前に `InvalidArgument` で拒否される
-- Source: https://docs.rs/crate/fandhe-ai/0.14.0/source/src/compat/callbacks.rs（0.14.0, 取得日 2026-11-14）
+- Source: https://docs.rs/crate/fandhe-ai/0.17.2/source/src/compat/callbacks.rs（0.17.2, 取得日 2026-12-10）

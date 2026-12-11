@@ -33,7 +33,7 @@ Python (event loop excerpt):
 initial_response_id = None
 async with client.responses.connect() as connection:
     await connection.response.create(
-        model="gpt-6-astra",
+        model="gpt-6.2-astra",
         reasoning={"effort": "medium"},
         input="Draft a project plan for building a task-tracking app.",
     )

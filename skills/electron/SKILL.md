@@ -11,7 +11,7 @@ user-invocable: false
 
 # Electron
 
-対象バージョン Electron v45.3.2: GitHub tag v45.3.2 (electron/electron)。npm latest = 45.3.2。原本は `raw.githubusercontent.com/electron/electron/v45.3.2/docs/` から取得。`main` および `45-x-y` ブランチは使用しない。公式サイトに `llms.txt` / `.md` twin は無い。
+対象バージョン Electron v45.7.0 (2026-12-09): GitHub tag v45.7.0 (electron/electron)。npm latest = 45.7.0。原本は `raw.githubusercontent.com/electron/electron/v45.7.0/docs/` から取得。v45.3.2 から差分のあったページ（`View.setLayout` と layout 構造体・`app` の single instance lock・`Extension.dynamicId`・`getAnimationSettings`・`CustomScheme` 等）のみ更新済みで、差分のないページは v45.3.2 のテキストのまま（v45.7.0 と同一）。v46 は beta のため対象外。`main` および `45-x-y` ブランチは使用しない。公式サイトに `llms.txt` / `.md` twin は無い。
 
 ## ディレクトリ構成
 

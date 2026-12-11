@@ -4,6 +4,7 @@
 |------|-------------|------|
 | after | `after` schedules work to be executed after a response… | [after.md](./after.md) |
 | ImageResponse | `ImageResponse` generates dynamic images using JSX… | [ImageResponse.md](./ImageResponse.md) |
+| image-optimizer-transform | `next/experimental/image-optimizer-transform` exposes the transformation step of Next.js Image Optimization | [image-optimizer-transform.md](./image-optimizer-transform.md) |
 | NextRequest | `NextRequest` extends the Web Request API with additional… | [NextRequest.md](./NextRequest.md) |
 | NextResponse | `NextResponse` extends the Web Response API with additional… | [NextResponse.md](./NextResponse.md) |
 | cacheLife | `cacheLife` sets the cache lifetime (stale, revalidate, expire)… | [cacheLife.md](./cacheLife.md) |

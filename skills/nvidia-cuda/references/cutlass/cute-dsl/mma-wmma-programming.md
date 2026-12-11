@@ -27,6 +27,9 @@ tiled_mma = cute.make_tiled_mma(mma_op, ...)
 - Workflow: create MMA op + `TiledMMA` → SMEM layout with swizzling (bank-conflict-free) → per-thread tensor partitioning → register fragments → main loop with synchronized loads + MMA calls → epilogue.
 - Block-scaled MMA multiplies narrow-type (FP4) matrices while applying per-block scale factors along the GEMM-K dimension.
 
+- 4.9.0 docs: only a link target changed (the SM70 mma-atom illustration now points to the rendered `0t_mma_atom.html`); no change in content.
+- Source: https://github.com/NVIDIA/cutlass/blob/v4.9.0/media/docs/pythonDSL/guides/mma/wmma_programming.rst (tag v4.9.0, retrieved 2026-12-10)
+
 ## Related
 
 - [MMA Intro](./mma-intro.md)

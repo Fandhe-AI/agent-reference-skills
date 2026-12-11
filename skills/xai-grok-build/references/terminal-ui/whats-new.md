@@ -4,7 +4,7 @@ source: https://docs.grok.com/build/whats-new
 
 # The new Grok Build CLI
 
-The new Grok Build CLI combines the best of the two CLIs, the Grok CLI and the Cursor CLI. It keeps the Grok terminal interface and runs a new, improved version of Cursor's agent harness underneath, with features like third-party models, agent messaging, dynamic workflows, Remote Control, and cloud send.
+The new Grok Build CLI combines the best of the two CLIs, the Grok CLI and the `agent` CLI. It keeps the Grok terminal interface and runs a new, improved version of Grok Build's agent harness underneath, with features like third-party models, agent messaging, dynamic workflows, Remote Control, and cloud send.
 
 ## Signature / Usage
 
@@ -29,7 +29,7 @@ If you already use one of the two CLIs, update it instead:
 | You use | Run |
 | --- | --- |
 | The legacy Grok CLI | `grok update --channel unified` |
-| The legacy Cursor CLI (`agent`) | `cursor-agent update --channel grok` |
+| The legacy `agent` CLI | `cursor-agent update --channel grok` |
 
 ### Going back to an earlier version
 
@@ -39,7 +39,7 @@ For organization-managed teams, ask your admin instead.
 | --- | --- |
 | Updating the legacy Grok CLI | `grok update --legacy-stable` |
 | Installing with the install script on macOS or Linux | Download the legacy script from `https://x.ai/cli/install.sh`, inspect it, run it, then run `grok update --legacy-stable` |
-| Updating the legacy Cursor CLI (`agent`) | `cursor-agent update --channel cursor` |
+| Updating the legacy `agent` CLI | `cursor-agent update --channel cursor` |
 
 If `grok update --legacy-stable` fails with `unexpected argument`, run `grok update --stable`.
 
@@ -54,7 +54,7 @@ If `grok update --legacy-stable` fails with `unexpected argument`, run `grok upd
 - Cloud send: hands the session you're in to a cloud agent, so the work carries on after you close the terminal. Type `&` on an empty prompt, add a message if you want one, and press `Enter`. From a shell, `grok cloud send -m "<task>"` starts a cloud agent with a new prompt. Both need a git repository with an `origin` remote. Grok pushes your local changes there on a new branch, including unpushed commits and uncommitted files, so check that none of them hold secrets.
 - Third-party models: `/model` now lists third-party and open models next to Grok, depending on your plan. `/model example-large` moves the current session to Example Large (a placeholder name in the source), and the conversation carries over.
 - Grok Build's subagents, workflows and plugins are its own; they are not the same as those of Claude Code, OpenAI Codex or OpenCode (see anthropic-claude-code-extend, openai-codex, opencode-usage).
-- Source: https://docs.grok.com/build/whats-new (retrieved 2026-12-07)
+- Source: https://docs.grok.com/build/whats-new (retrieved 2026-12-07; product naming re-checked against the source 2026-12-10)
 
 ## Related
 

@@ -4,7 +4,7 @@ Configure formatter, linter, and per-language options in `biome.json`.
 
 ```json
 {
-  "$schema": "https://biomejs.dev/schemas/2.5.15/schema.json",
+  "$schema": "https://biomejs.dev/schemas/2.6.10/schema.json",
   "formatter": {
     "enabled": true,
     "indentStyle": "space",
@@ -14,7 +14,7 @@ Configure formatter, linter, and per-language options in `biome.json`.
   "linter": {
     "enabled": true,
     "rules": {
-      "recommended": true,
+      "preset": "recommended",
       "suspicious": {
         "noDebugger": "off"
       }
@@ -46,4 +46,5 @@ Configure formatter, linter, and per-language options in `biome.json`.
 - Default `indentStyle` is `tab`; switch to `space` when the project requires it
 - Rule severity levels: `"error"`, `"warn"`, `"info"`, `"on"`, `"off"`
 - `files.includes` with `!` prefix excludes paths; `!!` completely excludes (scanner ignores them too)
-- `overrides` patterns are evaluated in order; the first match wins
+- When several `overrides` entries match a file and set the same option, the last one takes precedence (2.6 official "Use different settings for some files"; the earlier note that the first match wins was incorrect)
+- `linter.rules.preset` replaces the deprecated `linter.rules.recommended` boolean (the 2.6.10 schema marks `recommended` as deprecated; `biome migrate` updates it)

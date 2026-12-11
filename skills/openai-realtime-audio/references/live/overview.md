@@ -9,7 +9,7 @@ Session creation (server side, WebRTC transport; from the quickstart):
 ```javascript
 const result = await client.live.create({
   session: {
-    model: "gpt-live-1",
+    model: "gpt-live-1.1",
     instructions:
       "Be concise. Delegate requests needing current information to the backend, which can search the web.",
     delegation: {
@@ -29,20 +29,19 @@ const result = await client.live.create({
 
 ## Options / Props
 
-Model (`gpt-live-1`):
+Model (`gpt-live-1.1`; `gpt-live-1` is deprecated and shuts down Jun 1, 2027):
 
 | Item | Value |
 |------|-------|
-| Model ID / default snapshot | `gpt-live-1` |
+| Model ID / default snapshot | `gpt-live-1.1` (Nov 19, 2026; better pronunciation, accent consistency, and transcription in multilingual conversations) |
 | Input modalities | audio, text (image, video unsupported) |
 | Output modalities | audio, text |
-| Knowledge cutoff | Jul 31, 2025 |
 | Supported features | streaming, function_calling |
 | Unsupported features | structured_outputs, fine_tuning, predicted_outputs |
 | Endpoint | `v1/live/sessions` (Chat Completions, Responses, Realtime, Realtime translation / transcription, Assistants, Batch, Embeddings, Images, Videos, Speech, Transcription, Moderation, Completions are not supported) |
-| Pricing | $0.05 per minute, billed per second (not rounded up to a whole minute); backend model and tool usage billed separately |
+| Pricing (`gpt-live-1.1`) | Active $0.05 per minute; Standby $0.02 per minute (WebRTC sessions while inference is paused); backend model and tool usage billed separately |
 
-Rate limits are measured in concurrent sessions (Free tier unsupported):
+`gpt-live-1.1` and `gpt-live-1` have separate concurrent-session limits, each applied across inference regions; the `gpt-live-1.1` model page lists no per-tier table (see the organization limits page). The `gpt-live-1` model page lists (Free tier unsupported):
 
 | Tier | Concurrent sessions |
 |------|---------------------|
@@ -68,7 +67,8 @@ Connection choices:
 - First-session steps: write a short conversation prompt; connect microphone, playback, and event channel; wait for `session.started`; end the conversation and close the session to collect final usage.
 - Sample apps: OpenAI Live Console (`openai/openai-live-console`, local sample); Switchboard OpenAI Live Toolkit (third-party React Native SDK for iOS).
 - Partner integrations: LiveKit, Twilio, Telnyx, Bandwidth, Daily/Pipecat.
-- Distinct from the Realtime API (`/v1/realtime`); `gpt-live-1` does not support that endpoint.
+- Distinct from the Realtime API (`/v1/realtime`); `gpt-live-1.1` and `gpt-live-1` do not support that endpoint.
+- Source: https://developers.openai.com/api/docs/models/gpt-live-1.1 and https://developers.openai.com/api/docs/models/gpt-live-1 (fetched 2026-12-10)
 - Source: https://developers.openai.com/api/docs/guides/live
 
 ## Related

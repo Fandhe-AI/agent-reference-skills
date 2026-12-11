@@ -50,9 +50,9 @@ requires:
 | `version.kind` | `pe_resource` \| `plist` \| `uninstall_registry` \| `none` | Default `none`; `pe_resource` / `uninstall_registry` only under `win32`, `plist` only under `darwin` |
 | `version.display_name_prefix` | str | Required when `uninstall_registry` |
 | `liveness.kind` | `server_json` \| `none` | Default `none` |
-| `liveness.path` | str | Required when `server_json` |
-| `liveness.pid_key` / `url_key` / `token_key` | str | Defaults `pid` / `http` / `token` |
-| `liveness.endpoint_path` | str | Default `/mcp`; path used for `initialize` |
+| `liveness.path` | str | Required when `server_json`; same rule as `location` (rooted or `~` / `%VAR%` / `$VAR` prefix; no `..` segment or URL scheme) |
+| `liveness.pid_key` / `url_key` / `token_key` | str | Defaults `pid` / `http` / `token`; simple key names only (`[A-Za-z0-9_.-]+`) |
+| `liveness.endpoint_path` | str | Default `/mcp`; a plain path starting with `/`, charset `[A-Za-z0-9._~/-]`; no `@`, `?`, `#`, whitespace or scheme. Appended to the loopback URL from the runtime file; used for `initialize` |
 
 Location kinds:
 
@@ -77,13 +77,13 @@ Availability states (`hermes_platform/resolver/availability.py::availability(dec
 
 ## Notes
 
-- `register(server_name, decl)` stores one declaration in a process-local registry; core does not read plugin YAML automatically. Registrations are process-wide, not profile-scoped; `clear()` removes all.
+- `register(server_name, decl)` stores one declaration in a process-local registry; core does not read plugin YAML automatically. Registrations are process-wide, not agent-scoped; `clear()` removes all.
 - An unregistered MCP server keeps its connection-only check. A skill that names an unregistered server is hidden (fail closed).
 - `requires.app: true` with no `app:` block is a `DeclarationError`; an OS missing from `app:` gives `unsupported_os`.
 - `gpu_class()` reads the registry on Windows, sysfs on Linux, CPU architecture on macOS; when it cannot read the GPU (`unknown`) the requirement passes.
 - Evaluation never probes a server, launches an application or connects.
-- Two gates: MCP `check_fn` (`tools/mcp_tool_handlers.py::_make_check_fn`, connection alive AND `availability(decl).offerable`) and skill `requires_apps:` frontmatter (`agent/skill_utils.py::skill_matches_apps`).
-- Source: https://hermes-agent.nousresearch.com/docs/developer-guide/plugins/application-declarations (pinned to v0.23.1)
+- Two gates: MCP `check_fn` (`tools/mcp/handlers.py::_make_check_fn`, connection alive AND `availability(decl).offerable`) and skill `requires_apps:` frontmatter (`agent/skill_utils.py::skill_matches_apps`).
+- Source: https://hermes-agent.nousresearch.com/docs/developer-guide/plugins/application-declarations (pinned to v1.0.0, retrieved 2026-12-09)
 
 ## Related
 

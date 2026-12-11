@@ -87,12 +87,12 @@ Session methods: `session.destroy()` (stops runtime, discards resumability), `se
 - Treat resume state as a secret. For sandbox bridge adapters, it contains the private key that authorizes reconnecting to the running bridge. Store it on the server like a credential, and never send it to the browser or another client.
 - Resuming: persist the opaque resume state; `HarnessAgent` validates it came from the same adapter. A `sandboxId` on creation names a new sandbox and never looks one up (creating with an existing ID fails); only the resume function reattaches (works for a running sandbox after `detach()` or a stopped one with a restorable snapshot; not after `destroy()`).
 - `toolsContext` and `runtimeContext` are not stored in continuation state; rebind them in `createSession` when continuing after a process boundary, otherwise the constructor-level values are used.
-- `stopWhen` runs after real harness tool steps; when matched the result finishes while the underlying turn remains unfinished. A terminal text-only step finishes naturally.
+- `stopWhen` runs after real harness tool steps; when matched the result finishes while the underlying turn remains unfinished. A terminal text-only step finishes naturally. Resume a stopped turn with `createSession({ continueFrom, sandboxSession })` and `continueStream()` or `continueGenerate()`.
 - `sandboxConfig.onBootstrap` requires `bootstrapHash`; `workDir` must be relative to the sandbox's default working directory (`'.'` = the default itself). For multiple harnesses, the last adapter wins for duplicate `harnessId` values; pin mutable Git revisions, image tags, and source URLs when relying on cached templates.
 - Basic (restricted) sandbox sessions expose only filesystem and process APIs; for bridge-backed harnesses configure `port` and `portEndpoint` on the adapter factory. A full network sandbox session is strongly recommended.
 - Adapter-specific settings belong on the adapter factory, e.g. `createCodex({ reasoningEffort: 'high' })`.
 - When the harness declares a sandbox bootstrap recipe, as Claude Code and Codex do, `createSession()` runs the session's sandbox setup before the harness starts: it runs `onBootstrap` when its marker is missing, creates the session working directory, and calls `onSession`. For any other harness, such as Pi, the setup runs on the first file, exec, or spawn operation that the harness or a host tool performs on the sandbox. A session whose turns never touch the sandbox then makes no setup calls. If the setup fails, the operation that triggered it rejects, and the next operation runs the setup again. A sandbox session without `defaultWorkingDirectory` still answers one `pwd` in `createSession()`, because the session working directory is derived from it. When the sandbox comes from the `sandbox` provider setting instead of `sandboxSession`, the provider runs `onBootstrap` when it creates a new sandbox, which happens in `createSession()`.
-- Source: https://ai-sdk.dev/docs/ai-sdk-harnesses/harness-agent (ai@7.0.173)
+- Source: https://ai-sdk.dev/docs/ai-sdk-harnesses/harness-agent (ai@7.1.4, retrieved 2026-12-10). `templateName?: string` on `createVercelNetworkSandboxSession` is declared in the `@ai-sdk/sandbox-vercel` 1.0.206 `.d.ts`.
 - Distance: for Claude Code / Codex CLIs themselves see anthropic-claude-code* / anthropic-agent-sdk / openai-codex; for the in-memory loop agent see openai-agents or `ToolLoopAgent` in this skill.
 
 ### Image Inputs
@@ -154,6 +154,23 @@ const session = await agent.createSession({
 ```
 
 The harness needs the working directory before the sandbox exists, so `defaultWorkingDirectory` must match the one the sandbox reports. Because the sandbox is looked up by name, the same call works for the first turn and for every later one. A failed `createSandboxSession` or setup is retried on the next operation. You own the sandbox lifecycle, as with any session you pass to `createSession()`.
+
+### Name the Sandbox Template
+
+Set `templateName` to choose the name of the reusable template, for example to keep production and preview deployments on separate templates, or to list your templates by name prefix:
+
+```ts
+const template = await agent.getSandboxTemplate();
+
+const sandboxSession = await createVercelNetworkSandboxSession({
+  runtime: 'node24',
+  ports: [4000],
+  template,
+  templateName: `my-app-${process.env.VERCEL_ENV}-${template?.identity}`,
+});
+```
+
+`templateName` replaces the derived name, which changes with the template's identity, the sandbox source, and SDK upgrades that invalidate templates. A template that already exists under your name is reused as is, so change the name when any of those change. The example above covers identity changes. If the source can change, add whatever identifies it to the name. Without a template, `templateName` has no effect. `sandboxId` names the live sandbox, not its reusable template.
 
 ## Related
 

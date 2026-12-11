@@ -53,8 +53,8 @@ export default { fetch: app.fetch }
 
 ## Notes
 
-- The framework adapters `@supabase/server/adapters/*` are deprecated and will be removed on December 1, 2026 (2026-12-01); use the bridge shown above. `withSupabase(config, handler)` itself is not deprecated
+- The framework adapters `@supabase/server/adapters/*` are deprecated (the official docs state removal on December 1, 2026; as of 2026-12-10 `@supabase/server` 1.10.0 still ships them, see `adapters.md`); use the bridge shown above. `withSupabase(config, handler)` itself is not deprecated
 - Migrating an adapter `auth: 'user'` endpoint to `withClaims()` instead of `withRequiredClaims()` turns a 401 into a silent 200; use `withRequiredClaims()` to keep rejecting unauthenticated requests
 - `withSupabase` answers `OPTIONS` with `204` and adds CORS headers; set `cors: 'disabled'` when the framework handles CORS
 - In Hono, register the middleware with a chained `.use()` before the routes it gates so `c.var` is typed. For Edge Function auth see `edge-function.md`
-- Source: https://supabase.com/docs/reference/server/introduction (original: https://supabase.com/llms/server.txt, `@supabase/server` 1.9.2, fetched 2026-10)
+- Source: https://supabase.com/docs/reference/server/introduction (original: https://supabase.com/llms/server.txt, `@supabase/server` 1.9.2, fetched 2026-10; the example is unchanged in 1.10.0, whose diff vs 1.9.2 is the `X-Client-Info` telemetry tag only, checked 2026-12-10)

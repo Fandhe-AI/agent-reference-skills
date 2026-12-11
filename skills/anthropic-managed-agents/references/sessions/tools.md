@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/managed-agents/tools / last verified: 2026-10-17 -->
+<!-- source: https://platform.claude.com/docs/en/managed-agents/tools / last verified: 2026-12-10 -->
 
 # Tools
 
@@ -26,7 +26,7 @@ agent = client.beta.agents.create(
 | `bash` / `read` / `write` / `edit` / `glob` / `grep` / `web_fetch` / `web_search` | tool name | Built-in `agent_toolset_20260401` tools, all enabled by default |
 | `default_config.enabled` | boolean | Set `false` to disable every tool by default, then opt in individual tools via `configs` |
 | `configs[].{name, enabled, permission_policy}` | array | Per-tool overrides |
-| `type: "custom"` tool | object | `name`, `description`, `input_schema` (JSON Schema) — model emits a structured call, your app executes it, and returns a `user.custom_tool_result` |
+| `type: "custom"` tool | object | `name`, `description`, `input_schema` (JSON Schema), optional `permission_policy` (`always_allow` default, `always_ask`, `auto`; see `permission-policies.md`) — model emits a structured call, your app executes it, and returns a `user.custom_tool_result` |
 
 ### Restricting web search and web fetch
 
@@ -52,6 +52,8 @@ The Python, TypeScript, Go, Java, C#, Ruby, and PHP SDKs type each `configs` ent
 - Custom tool best practices: write 3-4 sentence descriptions explaining what/when/when-not; consolidate related operations into one tool with an `action` parameter; namespace tool names by resource (`db_query`); return only high-signal, stable identifiers in responses.
 - Scope: the Managed Agents agent toolset and custom tool definitions. For Messages API tool use definitions, see the anthropic-api-tools-mcp skill.
 - On self-hosted sandbox sessions, the self-hosted worker can serve custom tools or wrap an MCP server reachable only from your network (see `self-hosted-sandboxes.md`).
+
+- In a session with async tools, the agent calls its tools from scripts, and several scripts can use the shell; see `async-tools-rules.md` (Shell commands).
 
 ## Related
 

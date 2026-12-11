@@ -35,7 +35,7 @@ UIKitViewController(
 
 ## Notes
 
-- Experimental: the `UIKitView` / `UIKitViewController` constructors that accept `UIKitInteropProperties` (the page says "With Compose Multiplatform 1.12.2 you can also try out the experimental API").
+- Experimental: the `UIKitView` / `UIKitViewController` constructors that accept `UIKitInteropProperties` (the page says "With Compose Multiplatform 1.13.0 you can also try out the experimental API").
 - Inspired by `UIScrollView`: with scrollable content, if the user holds the touch, it is interpreted as an intention to interact with the native element; a rapid touch sequence is interpreted as an intention to interact with the parent element.
 - For more complex gesture scenarios inside interop views, use the `UIGestureRecognizer` class or its subclasses; it allows detecting gestures in the native view and cancelling touch sequences in Compose.
 - Snippet quoted from the What's new in Compose Multiplatform 1.10.0 page (`placedAsOverlay` is an experimental `UIKitInteropProperties` parameter requiring `@OptIn(ExperimentalComposeUiApi::class)`); the source page itself has no code.

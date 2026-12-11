@@ -1,15 +1,15 @@
 ---
-source: https://raw.githubusercontent.com/Fandhe-AI/fandhe-ai/v0.14.0/crates/facade/examples/training_loop.rs
+source: https://raw.githubusercontent.com/Fandhe-AI/fandhe-ai/v0.17.2/crates/facade/examples/training_loop.rs
 ---
 
 # Training Loop
 
-`compat::Sequential` と手動 SGD で最小の学習ループを回し、loss が減少することを確認する。
+`compat::Sequential` と `fandhe_ai::optim::Sgd` で最小の学習ループを手書きし、loss が減少することを確認する。
 
 ```rust
-use bench_harness::rng::Xorshift64Star;
 use fandhe_ai::Tensor;
 use fandhe_ai::compat::Sequential;
+use fandhe_ai::optim::{Sgd, SgdConfig};
 
 const BATCH: usize = 4;
 const D_IN: usize = 8;
@@ -23,16 +23,15 @@ const SEED_L2: u64 = 0x2222_2222;
 const STEPS: usize = 100;
 const LR: f32 = 0.05;
 
+/// `x`（`[BATCH, D_IN]`）・`y`（`[BATCH, D_OUT]`）を `[0, 1)` の一様乱数で
+/// 生成する（`manual_seed` で系列を固定してから `rand` を呼ぶ）。
 fn gen_regression_data(
     seed: u64,
 ) -> Result<(Tensor<f32>, Tensor<f32>), Box<dyn std::error::Error>> {
-    let mut rng = Xorshift64Star::new(seed);
-    let x = rng.fill_vec(BATCH * D_IN);
-    let y = rng.fill_vec(BATCH * D_OUT);
-    Ok((
-        Tensor::new(x, &[BATCH, D_IN])?,
-        Tensor::new(y, &[BATCH, D_OUT])?,
-    ))
+    fandhe_ai::manual_seed(seed);
+    let x = fandhe_ai::rand(&[BATCH, D_IN])?;
+    let y = fandhe_ai::rand(&[BATCH, D_OUT])?;
+    Ok((x, y))
 }
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
@@ -42,16 +41,16 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         .add_linear(D_HIDDEN, D_OUT, SEED_L2)?;
 
     let (x_data, y_data) = gen_regression_data(SEED_DATA)?;
+    let mut optimizer = Sgd::new(SgdConfig::new(LR))?;
 
     let mut initial_loss = None;
     let mut final_loss = 0.0_f32;
 
     for step in 0..STEPS {
-        // 1 ステップ分の Tape 上で forward → backward → 手動 SGD 更新値の
-        // 計算までを行い、更新後テンソル列をブロック外へ持ち出す。
-        // ブロックを抜けると `bound`（`&model` を借用）と `tape` が drop
-        // され、直後の `apply_parameters`（`&mut model`）呼び出しと
-        // 借用が競合しない。
+        // 1 ステップ分の Tape 上で forward → backward → optimizer.step までを
+        // 行い、更新後テンソル列（所有 `Vec<Tensor<f32>>`）をブロック外へ
+        // 持ち出す。ブロックを抜けると `bound`（`&model` を借用）と `tape` が
+        // drop され、直後の `apply_parameters`（`&mut model`）と借用が競合しない。
         let updated: Vec<Tensor<f32>> = {
             let tape = fandhe_ai::tape();
             let bound = model.bind(&tape);
@@ -69,28 +68,13 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             }
             final_loss = loss_value;
 
+            // PyTorch の `loss.backward()` に相当。
             let grads = tape.backward(&loss)?;
             let grad_refs = bound.trainable_grads(&grads)?;
             let param_refs = model.trainable_parameters();
 
-            let mut next_params = Vec::with_capacity(param_refs.len());
-            for (param, grad) in param_refs.iter().zip(grad_refs.iter()) {
-                let param_data = param.contiguous().as_slice().ok_or(
-                    "trainable_parameters() の要素は contiguous() 直後は必ず as_slice() が Some",
-                )?.to_vec();
-                let grad_data = grad
-                    .contiguous()
-                    .as_slice()
-                    .ok_or("trainable_grads() の要素は contiguous() 直後は必ず as_slice() が Some")?
-                    .to_vec();
-                let sgd_data: Vec<f32> = param_data
-                    .iter()
-                    .zip(grad_data.iter())
-                    .map(|(p, g)| p - LR * g)
-                    .collect();
-                next_params.push(Tensor::from_slice(&sgd_data, param.shape())?);
-            }
-            next_params
+            // PyTorch の `optimizer.step()` に相当（更新後パラメータを返す）。
+            optimizer.step(&param_refs, &grad_refs)?
         };
         model.apply_parameters(updated)?;
     }
@@ -101,6 +85,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let loss_decreased = final_loss < initial_loss;
     println!("loss decreased: {loss_decreased}");
 
+    // 学習退行（勾配計算・パラメータ更新の不具合で loss が非有限化
+    // する、または減少しなくなる）を表示するだけで見逃さないよう、
+    // 満たさない場合は Err を返して `cargo run` を失敗終了させる。
     if !final_loss.is_finite() {
         return Err(format!("final loss が有限値ではない: {final_loss}").into());
     }
@@ -140,8 +127,9 @@ for _ in 0..STEPS {
 
 ## Notes
 
-- **workspace 内部専用の例**: 乱数生成に内部クレート `bench_harness::rng::Xorshift64Star` を直接 import している（`crates/facade/examples/training_loop.rs` の verbatim。`bench-harness` は未公開 crate で facade の dev-dependency）。`fandhe-ai` だけを依存に追加した外部プロジェクトではこの行はコンパイルできないため、`rand` 等の任意の固定シード RNG に置き換える。学習ループ本体（モデル構築・forward・backward・パラメータ更新）は公開 API のみで構成されている
-- この例は `compat::Sequential` と `Tape` / `Var` / `Tensor` の公開 API で `param - lr * grad` を自前計算する手動 SGD。0.14.0 の facade は `fandhe_ai::optim::Sgd` / `AdamW` を公開面として再エクスポートしているため、実運用ではそちらを使う
+- 0.14.0 の例は `bench_harness::rng::Xorshift64Star`（未公開 crate の内部 RNG）を import し、`param - lr * grad` を自前計算する手動 SGD だった。0.17.2 の例は公開面だけで完結する: データ生成は `fandhe_ai::manual_seed` + `fandhe_ai::rand`、パラメータ更新は `fandhe_ai::optim::Sgd`（`Sgd::new(SgdConfig::new(LR))` と `optimizer.step(&param_refs, &grad_refs)`）で、`fandhe-ai` だけに依存するプロジェクトへそのまま写して動く
+- Migration (v0.14 → v0.17): 上の理由でコードを差し替えた。出力例は 0.17.2 のサイト原稿で `initial loss: 0.15434094` / `final loss: 0.06244343` / `loss decreased: true`（決定的シードだが下 1〜2 桁は CPU・コンパイラ・並列実行順序に依存しうる。`loss decreased: true` は環境非依存）
+- Source inconsistency: 0.17.2 のサイト原稿（`site/examples/training-loop.md`）のコードブロックは 1 行だけ example と異なり（`// 満たさない場合は Err を返して `cargo run` を失敗終了させる` の次に `// （イシュー #875 レビュー指摘）。` が続く）、example ファイルにはその行がない。本ページは example ファイル（tarball の `examples/training_loop.rs`）に合わせた
 - `Sequential::bind` が返す `SequentialVars` は `&model` / `&tape` を借用するため、`apply_parameters`（`&mut model`）を呼ぶ前に必ずスコープを抜けて借用を解放する
-- 重み初期化・データ生成はいずれも固定シードで駆動し再現可能にする
-- Source: https://raw.githubusercontent.com/Fandhe-AI/fandhe-ai/v0.14.0/crates/facade/examples/training_loop.rs（v0.14.0, 取得日 2026-11-14。0.11.0 から example の差分なし）
+- 重み初期化は `add_linear` の `seed` 引数、データ生成は `manual_seed` で固定し再現可能にする
+- Source: https://raw.githubusercontent.com/Fandhe-AI/fandhe-ai/v0.17.2/crates/facade/examples/training_loop.rs（v0.17.2, 取得日 2026-12-10）

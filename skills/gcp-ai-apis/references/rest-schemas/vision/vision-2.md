@@ -1885,7 +1885,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `nextPageToken` | string | The next_page_token returned from a previous List request, if any. |
+| `nextPageToken` | string | The next_page_token returned from a previous List request, if any. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`next_page_token` in the description is the proto name of this response field, not a request parameter). |
 | `pageSize` | integer (int32) | The maximum number of items to return. Default 10, maximum 100. |
 | `referenceImages` | `array<ReferenceImage>` | The list of reference images. |
 

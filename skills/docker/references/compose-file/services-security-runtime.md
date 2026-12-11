@@ -1,5 +1,5 @@
 ---
-source: https://docs.docker.com/reference/compose-file/services/#security_opt
+source: https://docs.docker.com/reference/compose-file/container-spec/#security_opt
 ---
 
 # services: capabilities / security_opt / namespaces / runtime
@@ -191,6 +191,7 @@ When set, the container can interact with the underlying container engine throug
 ### Other notes
 
 - Docker Compose (container orchestration), not Jetpack Compose: see android-compose-ui / android-compose-components / android-compose-graphics-animation.
+- Source: https://docs.docker.com/reference/compose-file/container-spec/ (docker/docs @ ae91be2, retrieved 2026-12-10 JST). The official `services` page was split: its attributes are now documented on the Container specification (`/reference/compose-file/container-spec/`, attributes shared by services, jobs and `pre_start` init containers), the Workload specification (`/reference/compose-file/workload-spec/`, `build` / `depends_on` / `expose` / `extends` / `healthcheck` / `ports` / `profiles` / `stdin_open` / `tty`) and `/reference/compose-file/services/` (`attach`, `container_name`, `deploy`, `develop`, `external_links`, `links`, `post_start`, `pre_start`, `pre_stop`, `provider`, `restart`, `scale`). Earlier `source:` anchors under `/services/#...` no longer resolve to these attributes.
 
 ## Related
 

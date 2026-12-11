@@ -24,11 +24,13 @@ curl -I https://my-worker.example.workers.dev/api/users/42
 - Hit rate drops after deploy: expected, the Worker version is part of the key. Enable `cache.cross_version_cache` to keep the cache across deploys.
 - Old content after deploy: `cross_version_cache` is on. Purge everything after deploy or purge a version tag.
 - Content never updates: TTL not yet elapsed, or responses lack `Cache-Tag` so tag purge is impossible; add tags and wait for new entries.
+- Old body kept after a revalidation `200`: if your Worker answers a revalidation with a `200` that carries the same `ETag` as the cached response, the lower cache tier and visitors' browsers keep the old body. Change the `ETag` when the content changes (see workers-cache-purge.md, conditional requests).
 - Callers receive each other's responses: authorization input is not in the key. Move it into `ctx.props`; also ensure per-caller query strings differ.
 - `UPDATING` constantly: `max-age` shorter than request interval, or `max-age=0, stale-while-revalidate=<large>`. `UPDATING` never appears when no stale entry exists, no `stale-while-revalidate`, `s-maxage` / `must-revalidate` / `proxy-revalidate` present, or the SWR window elapsed.
 - `STALE` unexpectedly: the Worker is erroring during refresh (`stale-if-error` behavior, default indefinite without `s-maxage` / `must-revalidate` / `proxy-revalidate`). Set `stale-if-error=0` to surface errors, check observability, and purge entries written by a broken version.
 - Too-large responses are not stored (`MISS` every time). At launch, all Workers Cache responses are subject to the Free plan size limit.
-- Debug surfaces at launch: `Cf-Cache-Status` and per-invocation cache-hit data in Workers observability. Zone dashboards do not apply to this cache.
+- Debug surfaces: `Cf-Cache-Status`, per-invocation cache-hit data in Workers observability, and aggregate cache analytics for your Worker in the Cloudflare dashboard (Workers & Pages > select your Worker > Metrics > cache analytics), which show how cached traffic behaves over time across all requests rather than one request at a time. Zone dashboards do not apply to this cache.
+- Source: https://developers.cloudflare.com/workers/cache/debugging/ (cloudflare-docs production 9849621, fetched 2026-12-10)
 
 ## Related
 

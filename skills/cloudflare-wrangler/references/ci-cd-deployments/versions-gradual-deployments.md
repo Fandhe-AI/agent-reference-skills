@@ -77,7 +77,8 @@ Durable Object version assignment example (Version A currently deployed, gradual
 - Durable Objects: only one version of each object runs at a time; each object is assigned a version per the percentages and keeps it until a new deployment. Guarantees: per deployment, requests to an object use the same version; if you list versions in the same order and increase a version's percentage, objects previously assigned that version are not reassigned; an object resets only when assigned a different version.
 - DO and its Worker are usually bundled together so they cannot be deployed independently; keep API changes forwards and backwards compatible.
 - Durable Object class lifecycle changes (via `exports` or legacy `migrations`) cannot be uploaded as versions because they are atomic; rollbacks cannot go to versions prior to the change. Wrangler before `4.131.0` may return error code `10211` on `wrangler versions upload` with a pending migration; apply with `npx wrangler deploy`. Deploy lifecycle changes independently of other code changes.
-- Source: https://developers.cloudflare.com/workers/versions-and-deployments/gradual-deployments/ (cloudflare-docs production `34d908a`, fetched 2026-11-14)
+- Cloudflare always keeps the 100 most recent versions; versions older than 30 days can be deleted under version retention (see `versions-overview.md`), and you cannot roll back to a deleted version. To deploy a request-serving Worker and Durable Object class families independently, see the Durable Objects architecture guidance "Split Workers by class family" (https://developers.cloudflare.com/durable-objects/best-practices/architecture-guidance/#split-workers-by-class-family).
+- Source: https://developers.cloudflare.com/workers/versions-and-deployments/gradual-deployments/ (cloudflare-docs production `e254aca`, fetched 2026-12-10)
 
 ## Related
 

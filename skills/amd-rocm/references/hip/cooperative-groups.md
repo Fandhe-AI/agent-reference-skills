@@ -43,6 +43,8 @@ __global__ void kernel() {
 
 - This is the AMD HIP API (`hip*` prefix), not the CUDA runtime API (`cuda*` prefix). HIP and CUDA are source-portable but not source-identical; see `porting-cuda-to-hip.md` and `hipify.md`. CUDA equivalents are covered by the separate `nvidia-cuda` skill.
 - The official docs phrase the scan participation requirement as "each thread contributing the same per-thread value"; `val` is the calling thread's own input.
+- HIP 7.17.0 (ROCm Core SDK 10.2.0) fixed `cooperative_groups::exclusive_scan` with element type `bool` (identity value for the first active lane; no unintended `bool` to `int` conversion).
+- Source: https://rocm.docs.amd.com/en/latest/about/release-notes.html (HIP 7.17.0 changelog, retrieved 2026-12-10)
 - Grid- and multi-grid-level groups require launching via the cooperative-launch functions, not the `<<<>>>` syntax.
 
 ## Related

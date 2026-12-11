@@ -9,7 +9,7 @@ source:
 
 ## Signature / Usage
 
-Base URL: `https://metastore.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v1). The URL and parameters shown for a method come from the first version on its `Versions` line; a request or response type marked with a version, such as `Type` (v1), applies to that version and links to the definition of that version, a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and parameters of another version, see the pinned Discovery document of that version linked on the `Generated from` line in Notes.
+Base URL: `https://metastore.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v1). The URL and parameters shown for a method come from the first version on its `Versions` line; a request or response type marked with a version, such as `Type` (v1), applies to that version and links to the definition of that version, a type marked with several versions, such as `Type` (v1, v1beta1), has one definition for those versions, a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and parameters of another version, see the pinned Discovery document of that version linked on the `Generated from` line in Notes.
 
 ### `metastore.projects.locations.federations.create`
 
@@ -217,7 +217,7 @@ Base URL: `https://metastore.googleapis.com`. Methods are listed by `id`; the `V
 - `POST https://metastore.googleapis.com/v1/{+parent}/services`
 - Creates a metastore service in a project and location.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`Service` (v1)](../../rest-schemas/metastore/metastore.md#service), [`Service` (v1beta)](../../rest-schemas/metastore/metastore.md#service-v1beta), [`Service` (v1alpha)](../../rest-schemas/metastore/metastore.md#service-v1beta); Response: `Operation`
+- Request: [`Service` (v1)](../../rest-schemas/metastore/metastore.md#service), [`Service` (v1beta, v1alpha)](../../rest-schemas/metastore/metastore.md#service-v1beta); Response: `Operation`
 - Request body fields that not every version has (Discovery documents): `multiRegionConfig` (v1beta, v1alpha only). Send only the fields of the version you call.
 
 ### `metastore.projects.locations.services.databases.getIamPolicy`
@@ -290,7 +290,7 @@ Base URL: `https://metastore.googleapis.com`. Methods are listed by `id`; the `V
 - `GET https://metastore.googleapis.com/v1/{+name}`
 - Gets the details of a single service.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: [`Service` (v1)](../../rest-schemas/metastore/metastore.md#service), [`Service` (v1beta)](../../rest-schemas/metastore/metastore.md#service-v1beta), [`Service` (v1alpha)](../../rest-schemas/metastore/metastore.md#service-v1beta)
+- Request: —; Response: [`Service` (v1)](../../rest-schemas/metastore/metastore.md#service), [`Service` (v1beta, v1alpha)](../../rest-schemas/metastore/metastore.md#service-v1beta)
 
 ### `metastore.projects.locations.services.getIamPolicy`
 
@@ -378,7 +378,7 @@ Base URL: `https://metastore.googleapis.com`. Methods are listed by `id`; the `V
 - `PATCH https://metastore.googleapis.com/v1/{+name}`
 - Updates the parameters of a single service.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`Service` (v1)](../../rest-schemas/metastore/metastore.md#service), [`Service` (v1beta)](../../rest-schemas/metastore/metastore.md#service-v1beta), [`Service` (v1alpha)](../../rest-schemas/metastore/metastore.md#service-v1beta); Response: `Operation`
+- Request: [`Service` (v1)](../../rest-schemas/metastore/metastore.md#service), [`Service` (v1beta, v1alpha)](../../rest-schemas/metastore/metastore.md#service-v1beta); Response: `Operation`
 - Request body fields that not every version has (Discovery documents): `multiRegionConfig` (v1beta, v1alpha only). Send only the fields of the version you call.
 
 ### `metastore.projects.locations.services.queryMetadata`

@@ -56,9 +56,11 @@ response = client.messages.create(
 - **From Opus 4.8 or earlier:** also read content blocks by `type` (responses can start with `thinking` blocks); minimum cacheable prompt 512 tokens (1,024 on Opus 4.8); integrations that truncate old turns or refresh `system` each request invalidate later thinking blocks. Opus 4.7 or earlier: start with the Claude Opus 5.5 migration guide sections.
 - **Mythos 5.1 from Mythos 5:** same API-level delta, except Mythos 5.1 does not run the conversation check (edits do not invalidate its thinking blocks, though the prompt cache still restarts). Mythos 5.1 reads Mythos 5 blocks, not the reverse. Cache reads cost a quarter of the Mythos 5 rate.
 - Claude Code: `/claude-api migrate this project to claude-fable-5-1` applies model ID swaps and parameter changes and produces a verification checklist.
+- Superseded: since 2026-12 the official URL above serves the Claude Fable 5.2 and Claude Mythos 5.2 migration guide (see `migration-fable-5-2.md`); this page keeps the 5.1-specific content captured 2026-10-17 and is not re-verified against the current site.
 
 ## Related
 
 - [What's new in Claude Fable 5.1](./whats-new-fable-5-1.md)
 - [Migration Guide](./migration-guide.md)
+- [Claude Fable 5.2 and Claude Mythos 5.2 migration guide](./migration-fable-5-2.md)
 - [Models overview](./overview.md)

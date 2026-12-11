@@ -8,7 +8,7 @@ The Workers Vitest integration adds configuration on top of Vitest's usual optio
 
 ## Signature / Usage
 
-For a project with a `cloudflare.config.ts` file (the new `cf` CLI, beta), set the `config` option:
+For a project with a `cloudflare.config.ts` file (the new `cf` CLI), set the `config` option:
 
 ```ts
 import { cloudflareTest } from "@cloudflare/vitest-plugin";
@@ -171,16 +171,37 @@ Auxiliary Workers (`miniflare.workers`), unlike the `main` Worker:
 ## Notes
 
 - Custom Vitest `environment`s or `runner`s are not supported when using the Workers Vitest integration.
-- `buildPagesASSETSBinding` and `readD1Migrations` are described as "Exported from `@cloudflare/vitest-plugin/config`", yet the docs' own examples import them from `@cloudflare/vitest-plugin`. The migration page states the rename also applies to the `@cloudflare/vitest-plugin/config` subpath. Docs inconsistency; the import path in the examples is reproduced verbatim.
+- `buildPagesASSETSBinding` and `readD1Migrations` are now described as "Exported from `@cloudflare/vitest-plugin`" (the earlier `/config` subpath wording is gone). The published `@cloudflare/vitest-plugin` 1.11.1 `package.json` `exports` map has only `.` and `./types`, so import both helpers from the package root.
 - `createPagesEventContext()` is mentioned but not defined on this page. The `additionalExports` option appears in [known-issues.md](./known-issues.md) but is not listed in the `CloudflareTestOptions` section of this page.
 - Vitest itself (test API, config, mocking): see the vitest skill. This package only provides the Workers runtime pool/plugin.
 - Miniflare `WorkerOptions` interface: https://github.com/cloudflare/workers-sdk/tree/main/packages/miniflare#interface-workeroptions. D1 recipe: https://github.com/cloudflare/workers-sdk/tree/main/fixtures/vitest-plugin-examples/d1. Hyperdrive recipe: https://github.com/cloudflare/workers-sdk/tree/main/fixtures/vitest-plugin-examples/hyperdrive.
-- `cloudflare.config.ts` and the `cf` CLI are outside this skill (new `cf` CLI beta is not covered); see https://developers.cloudflare.com/cf/projects/cloudflare-config/ .
-- Source: https://developers.cloudflare.com/workers/testing/vitest-integration/configuration/ (cloudflare-docs production `34d908a`, fetched 2026-11-14)
+- `cloudflare.config.ts` and the `cf` CLI are outside this skill (the new `cf` CLI is not covered beyond this page); see https://developers.cloudflare.com/cf/projects/cloudflare-config/ .
 
-### Release notes (@cloudflare/vitest-plugin 1.6.0 to 1.8.2)
+### Release notes (@cloudflare/vitest-plugin 1.6.0 to 1.8.2; latest on npm is 1.11.1, later notes not transcribed)
 
 - 1.7.0 runs the Containers that the Wrangler configuration attaches to Durable Objects; 1.8.0 does the same for `cloudflare.config.ts`; 1.6.0 adds local Artifacts support. Source: https://github.com/cloudflare/workers-sdk/releases/tag/%40cloudflare%2Fvitest-plugin%401.6.0 , https://github.com/cloudflare/workers-sdk/releases/tag/%40cloudflare%2Fvitest-plugin%401.7.0 and https://github.com/cloudflare/workers-sdk/releases/tag/%40cloudflare%2Fvitest-plugin%401.8.0
+### Use explicit test bindings
+
+Use explicit bindings when tests need fixed values across developer machines and CI (for example, a local `.dev.vars` supplies an API token that is absent in CI). Tests using `wrangler` load `.dev.vars` entries, or `.env` values if no `.dev.vars` file exists; secrets declared in `secrets.required` can also come from shell environment variables. Tests using `config: true` can resolve declared secrets from local `.dev.vars` / `.env` files or from shell environment variables. Values in `miniflare.bindings` override matching names but leave other loaded bindings in place. Omit both `config` and `wrangler` to skip Worker configuration files and local secret loading, and declare the compatibility settings and any storage, service, or Durable Object bindings the suite needs in the same configuration (for example `compatibilityFlags: ["nodejs_compat"]` under `miniflare`):
+
+```ts
+import { cloudflareTest } from "@cloudflare/vitest-plugin";
+import { defineConfig } from "vitest/config";
+
+export default defineConfig({
+	plugins: [
+		cloudflareTest({
+			main: "./src/index.ts",
+			miniflare: {
+				compatibilityDate: "$today",
+				bindings: { API_TOKEN: "synthetic-test-value" },
+			},
+		}),
+	],
+});
+```
+
+- Source: https://developers.cloudflare.com/workers/testing/vitest-integration/configuration/ (cloudflare-docs production `e254aca`, fetched 2026-12-10)
 
 ## Related
 

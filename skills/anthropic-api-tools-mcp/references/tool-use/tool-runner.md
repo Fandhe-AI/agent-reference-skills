@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-runner / last verified: 2026-11-14 -->
+<!-- source: https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-runner / last verified: 2026-12-10 -->
 
 # Tool runner (SDK)
 
@@ -48,7 +48,8 @@ final_message = runner.until_done()
 - Tool exceptions are caught and returned to Claude as `is_error: true` results (message only; in Python, exception type and message; never the full stack trace). Only the Python SDK also logs the full exception through `logging`. `ANTHROPIC_LOG=info|debug` enables SDK request/response logging in Python, TypeScript, and Java only; Go, Ruby, C#, PHP do not read it, so outside Python catch and log inside the tool function.
 - Python/TypeScript expose a hook to intercept tool results before they reach Claude (`generate_tool_call_response()` / `generateToolResponse()`), useful for raising on error or adding `cache_control` to large tool results before caching. Other SDKs lack this hook; use the manual take-over pattern or throw a typed error (`BetaToolError` in C#) instead.
 - Availability: beta on every model and on all supported platforms (Claude API, Bedrock incl. bedrock-runtime, Claude Platform on AWS, Claude Models on Google Cloud, Microsoft Foundry). Managed Agents: the Python, TypeScript and Go SDKs have a separate session tool runner that runs your tools for a session's custom tool calls (the session itself runs the agent loop; beta on Claude API and Claude Platform on AWS).
-- Source: https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-runner (fetched 2026-11-14)
+- The tool runner does not support async tools (a Messages API feature, unrelated to async functions in your code). The runner answers a call to the wait tool with its unknown-tool error, such as `Error: Tool 'wait' not found`, and a tool function cannot return a result saying the tool is still running. To use async tools, write the loop yourself (see async-tool-loop.md).
+- Source: https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-runner (fetched 2026-11-14; async-tools note added 2026-12-10)
 - Messages API general streaming/caching mechanics: see anthropic-api-core skill.
 
 ## Related
@@ -56,3 +57,4 @@ final_message = runner.until_done()
 - [handle-tool-calls](./handle-tool-calls.md)
 - [strict-tool-use](./strict-tool-use.md)
 - [parallel-tool-use](./parallel-tool-use.md)
+- [async-tool-loop](./async-tool-loop.md)

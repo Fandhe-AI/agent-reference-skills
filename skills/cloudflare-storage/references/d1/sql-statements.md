@@ -47,6 +47,10 @@ ALTER TABLE users ...;
 -- Outstanding foreign key violations are checked when the transaction ends.
 ```
 
+### Transactions
+
+D1 manages transactions for you. It rejects SQL transaction control statements such as `BEGIN`, `COMMIT`, `END`, `ROLLBACK`, `SAVEPOINT`, `RELEASE`, and `ROLLBACK TO` when you execute them through a Worker binding or the D1 REST API (calling `prepare()` alone does not execute or reject the statement). To commit multiple statements together, pass prepared statements to `env.DB.batch([...])`; D1 runs them in order and commits them in one SQLite transaction. For conditional state transitions (such as debiting a balance or claiming a job), use a single guarded `UPDATE ... WHERE ... RETURNING ...` statement instead of separate read and write queries (see `query-d1.md`).
+
 ## Options / Props
 
 Compatible PRAGMA statements:
@@ -80,7 +84,8 @@ Compatible PRAGMA statements:
 - PRAGMA statements cannot query the contents of a table.
 - D1 does not support `PRAGMA optimize(-1)`.
 - D1 is SQLite-based; for SQL Server see the mssql skill, for Postgres-based Supabase see the supabase skill.
-- Source: https://developers.cloudflare.com/d1/sql-api/sql-statements/ (production `34d908a`, fetched 2026-11-14)
+- Source: https://developers.cloudflare.com/d1/sql-api/sql-statements/ (cloudflare-docs production `9849621`, retrieved 2026-12-10; previously `34d908a`, 2026-11-14)
+- Statements can be executed via the D1 console in the dashboard, D1 CLI commands (`cf d1 query` or `wrangler d1 execute`), or the Workers Binding API. Use `cf dev` or `wrangler dev` to run your Worker and D1 locally before deploying.
 
 ## Related
 

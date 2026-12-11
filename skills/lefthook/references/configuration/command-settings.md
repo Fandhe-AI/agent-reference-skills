@@ -129,13 +129,24 @@ commit-msg:
 
 ### クォート付きファイル
 
+lefthook は必要に応じてファイル名をシングルクォートでシェル用にクォートするため、ショートハンドを自分で囲む必要はない。ショートハンドが `"` または `'` で囲まれている場合、lefthook はそのクォートを取り除いて、囲まない場合と同じ置換を行う。
+
 ```yaml
+# lefthook.yml
+
 pre-commit:
   commands:
     lint:
       glob: "*.js"
-      run: yarn eslint "{staged_files}"
+      # Will quote where needed with single quotes
+      run: yarn eslint {staged_files} # will run `yarn eslint file1.js file2.js '[strange name].js'`
+    test:
+      glob: "*.{spec.js}"
+      # Surrounding quotes are dropped, the result is the same as without them
+      run: yarn test "{staged_files}" # will run `yarn test file1.spec.js file2.spec.js '[strange name].spec.js'`
 ```
+
+- Source: https://lefthook.dev/configuration/run (lefthook v2.3.2 `docs/configuration/run.md`、取得 2026-12-10)。v2.2.2 までは `"{staged_files}"` が各ファイルを個別にダブルクォートする挙動として記載されていた (Migration (v2.2 → v2.3): 引用符付きショートハンドの扱いが変更)
 
 ### マルチラインスクリプト
 
@@ -516,14 +527,14 @@ pre-commit:
 ```
 $ git commit -m 'fix: Some bug'
 
-Lefthook v1.1.3
-RUNNING HOOK: pre-commit
-
-  EXECUTE > lint
-
-SUMMARY: (done in 0.01 seconds)
-  lint: Add node executable to $PATH env
+› lefthook v2.2.4 · pre-commit
+│ lint ❯ exit status 1
+────────────────────────────────────
+✗ 1 failed · 10ms
+  ✗ lint · 10ms · Add node executable to $PATH
 ```
+
+- Source: https://lefthook.dev/configuration/fail_text (lefthook v2.3.2 `docs/configuration/fail_text.md`、取得 2026-12-10)。v2.2.2 の docs は旧形式の出力例 (`RUNNING HOOK` / `SUMMARY`) だった
 
 ---
 
@@ -590,7 +601,9 @@ Source: https://lefthook.dev/configuration/use_stdin
 
 OS からの stdin をコマンド/スクリプトに渡す。`pre-push` フックなど、stdin からデータを行ごとに読み取るフックに有用。
 
-> 複数のコマンド/スクリプトで `use_stdin: true` を設定した場合、入力データを受け取るのは 1 つだけで、他は何も受け取らない。
+> 複数のコマンド/スクリプトで `use_stdin: true` を設定した場合、それぞれが stdin の全データを受け取る。
+
+- Source: https://lefthook.dev/configuration/use_stdin (lefthook v2.3.2 `docs/configuration/use_stdin.md`、取得 2026-12-10)。Migration (v2.2 → v2.3): v2.2.2 の docs は「受け取るのは 1 つだけ」と記載していた
 
 ```yaml
 pre-push:

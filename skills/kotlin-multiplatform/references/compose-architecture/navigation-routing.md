@@ -15,7 +15,7 @@ kotlin {
         // ...
         commonMain.dependencies {
             // ...
-            implementation("org.jetbrains.androidx.navigation:navigation-compose:2.10.0-rc01")
+            implementation("org.jetbrains.androidx.navigation:navigation-compose:2.10.0")
         }
         // ...
     }
@@ -94,7 +94,7 @@ navController.bindToBrowserNavigation() { entry ->
 ## Notes
 
 - Experimental: browser navigation support in web apps (`NavController.bindToBrowserNavigation()`, requires `@ExperimentalBrowserHistoryApi`).
-- The docs pin `navigation-compose` to `2.10.0-rc01`, a pre-release version; it is not a stable release.
+- The docs pin `navigation-compose` to `2.10.0` (stable; previously the pre-release `2.10.0-rc01`).
 - Steps: list routes (the page's sample project nav_cupcake), create a `NavHostController`, add a `NavHost` (choose a start destination; build the graph inline or with `NavController.createGraph()`).
 - Each back stack entry implements `LifecycleOwner`; switching screens changes state from `RESUMED` to `STARTED` and back. `RESUMED` is also described as "settled".
 - In Kotlin/JS, wrap `bindToBrowserNavigation()` in `onWasmReady {}` so the Wasm application is initialized and Skia is ready.

@@ -159,7 +159,9 @@ hermes webhook test <name>
 
 ## 注記
 
+v1.0.0 の変更: `hermes gateway tickets (--probe | --serve) [--json]` が追加された（SSH 越しに gateway の HTTP API を転送ポートで呼ぶクライアント向け。`--probe` は JSON 1 行を出力し gateway には触れない。`--serve` は起動中 gateway の endpoint を示す hello 行を出力し、stdin の各行 `{"id": ..., "purpose": "native-http"}` に対して使い捨てチケットを 1 行で返す。gateway は起動しない）。`hermes webhook subscribe` は `--signature generic|github|gitlab|linear` を受け付け（新規ルートの既定は `generic`、更新時は省略すると既存の固定を保持）、HMAC シークレットはマスク表示でフル値は `webhook_subscriptions.json` に保存される。`hermes gateway restart` は idle になった時点で再起動する（待機中の処理を `agent.restart_after_turn_timeout` 秒ごとに警告）。
+
 v0.23 で追加・変更されたコマンド: `hermes gateway ensure` / `attach`、`stop` / `restart` の `-y` / `--yes` と `restart --detach`（いずれも `reference/cli-commands` の `hermes gateway` 節）。TUI と古典 CLI は同じ attach 経路でプロファイルの共有 gateway に接続する。
 
-- Source: https://hermes-agent.nousresearch.com/docs/reference/cli-commands (pinned to v0.23.1)
-- Source: https://hermes-agent.nousresearch.com/docs/user-guide/tui (pinned to v0.23.1)
+- Source: https://hermes-agent.nousresearch.com/docs/reference/cli-commands (pinned to v1.0.0, retrieved 2026-12-09)
+- Source: https://hermes-agent.nousresearch.com/docs/user-guide/tui (pinned to v1.0.0, retrieved 2026-12-09)

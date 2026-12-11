@@ -1,5 +1,5 @@
 ---
-source: https://docs.docker.com/reference/compose-file/services/#volumes
+source: https://docs.docker.com/reference/compose-file/container-spec/#volumes
 ---
 
 # services: volumes / tmpfs / configs / secrets
@@ -201,6 +201,7 @@ Creates the service container with a read-only filesystem.
 
 - Compose can create file shares for bind mounts using Synchronized file shares in Docker Desktop (paid subscription; requires enabling **Access experimental features** and **Manage Synchronized file shares with Compose**).
 - Docker Compose (container orchestration), not Jetpack Compose: see android-compose-ui / android-compose-components / android-compose-graphics-animation.
+- Source: https://docs.docker.com/reference/compose-file/container-spec/ (docker/docs @ ae91be2, retrieved 2026-12-10 JST). The official `services` page was split: its attributes are now documented on the Container specification (`/reference/compose-file/container-spec/`, attributes shared by services, jobs and `pre_start` init containers), the Workload specification (`/reference/compose-file/workload-spec/`, `build` / `depends_on` / `expose` / `extends` / `healthcheck` / `ports` / `profiles` / `stdin_open` / `tty`) and `/reference/compose-file/services/` (`attach`, `container_name`, `deploy`, `develop`, `external_links`, `links`, `post_start`, `pre_start`, `pre_stop`, `provider`, `restart`, `scale`). Earlier `source:` anchors under `/services/#...` no longer resolve to these attributes.
 
 ## Related
 

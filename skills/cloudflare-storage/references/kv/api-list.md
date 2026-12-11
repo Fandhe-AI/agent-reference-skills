@@ -107,7 +107,7 @@ await NAMESPACE.put(key, "", {
 });
 ```
 
-- Other access methods: Wrangler (`kv key list`) and the REST API.
+- Other access methods: the Cloudflare CLI (`cf kv keys list`), Wrangler (`kv key list`), and the REST API.
 - Corrected from the official docs: the official page types `limit` as `string`; it is a `number` (for example `list({ limit: 100 })`; maximum and default 1,000). The prefix example passes the `keys` array to `new Response(...)`, which does not serialize it as JSON; it is written as `Response.json(value.keys)`.
 
 ## Related

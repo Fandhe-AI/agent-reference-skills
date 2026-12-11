@@ -201,6 +201,7 @@ curl -X DELETE http://localhost:8787/offboard -H "Authorization: Bearer <ACME_TO
 - Creating an `r2`-backed instance from a binding requires a registered service API token, which Cloudflare registers the first time you create an R2-backed instance via the dashboard or Wrangler (if you omit `token_id`, AI Search uses the most recently registered service API token for your account). R2 object keys do not start with `/`, so the path filter is `customers/<tenant>/**`. Deleting an instance removes its index but leaves R2 objects.
 - AI Search limits instances per account; the page points to a limit increase request form for more tenants.
 - Store the secret with `npx wrangler secret put TENANT_TOKENS`; `.dev.vars` stays out of git.
+- `cf` CLI variant (official page updated 2026-12): the Worker config can be `cloudflare.config.ts` (`bindings.aiSearchNamespace({ namespace: "default", dev: { remote: true } })` (a namespace binding, because the code calls `env.TENANTS.get(...)`; an instance binding `bindings.aiSearch({ name })` does not provide `get()`), `compatibilityDate` set) instead of the Wrangler file; create the project with `cf init <name>`, run `cf dev` (local URL usually `http://localhost:5173` instead of `http://localhost:8787`), `cf auth login`, and `cf deploy`; the Worker code is unchanged. Source: https://developers.cloudflare.com/ai-search/how-to/per-tenant-search/ (cloudflare-docs production e254aca, retrieved 2026-12-10).
 
 ## Related
 

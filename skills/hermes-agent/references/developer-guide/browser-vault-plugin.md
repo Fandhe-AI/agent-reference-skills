@@ -78,12 +78,12 @@ Isolation rules (Hermes wraps every plugin backend in a core-owned adapter):
 
 - Who can register: `ctx.register_login_backend` is accepted only from a plugin bundled with Hermes, or installed from the Hermes plugin catalog at `tier: verified` (published by the manager's vendor) or `tier: official` (maintained by Nous) at the reviewed pin. Hand-dropped plugins in `~/.hermes/plugins/`, Git URL installs, community-tier entries, installs moved off the pin with `--ref` or installed with `--allow-removed`, project plugins and pip entry-point plugins are refused with a log line. Provenance comes from `plugins/.install-metadata.json`, never from a file inside the plugin; no config key relaxes the rule. To get listed, submit to the catalog and ask for `verified` tier (catalog admission rule 18).
 - Browser login backends are separate from secret sources: a `SecretSource` registration does not make a manager available to `browser_vault`.
-- Construct the backend without fetching credentials or reading profile state; read the active profile's config lazily. Registration is profile-scoped and removed when the plugin unloads.
+- Construct the backend without fetching credentials or reading agent state; read the active agent's config lazily. Registration is agent-scoped and removed when the plugin unloads.
 - `fill_context()` defaults to a no-op; a backend may return a context manager that locks fills and freezes credential-reference/origin config for the operation. Hermes enters it only for fills of your own handles, after the page origin matched `get_meta()`, calls `get_meta()` again inside it, and exits with `(None, None, None)`. Release on exit even when the fill failed.
 - Raise exceptions with fixed diagnostics; never put credential values or response bodies in them. Never expose a model-facing tool that returns a password.
 - Page backends: when `has_page(task_id)` is true, the vault reads the origin, inspects the form and writes the password through `evaluate` instead of CDP. A `secret=True` script arrives wrapped; send it only over loopback or HTTPS, never follow a redirect with it, never log it. The same provenance rule applies and registration is refused under `plugins.isolation: host`.
 - These rules are an API contract, not a sandbox: an in-process plugin is ordinary Python.
-- Source: https://hermes-agent.nousresearch.com/docs/developer-guide/browser-vault-plugin (pinned to v0.23.1)
+- Source: https://hermes-agent.nousresearch.com/docs/developer-guide/browser-vault-plugin (pinned to v1.0.0, retrieved 2026-12-09)
 
 ## Related
 

@@ -66,6 +66,37 @@ const mcpClient = await createMCPClient({
 });
 ```
 
+WebMCP transport: `Experimental_WebMCPTransport` (aliased below as `WebMCPTransport`) adapts tools registered with the browser's [`document.modelContext`](https://webmachinelearning.github.io/webmcp/) to the existing MCP client.
+
+```ts
+import {
+  createMCPClient,
+  Experimental_WebMCPTransport as WebMCPTransport,
+} from '@ai-sdk/mcp';
+
+// Run in a browser with WebMCP enabled, after checking API availability.
+const client = await createMCPClient({
+  transport: new WebMCPTransport({ modelContext: document.modelContext }),
+});
+
+const tools = await client.tools();
+```
+
+The required `modelContext` provides WebMCP's `getTools` and `executeTool` methods. The optional `fromOrigins: string[]` constructor option discovers tools exposed by additional frame origins, subject to browser permissions. The package exports structural `Experimental_WebMCPModelContext` and `Experimental_WebMCPTool` types; use browser API typings such as `webmcp-types` to declare `document.modelContext`.
+
+Use the tool names returned by `listTools` or `tools`: duplicate names across frames receive stable aliases such as `getCart_2`. Results include text `content` and parsed `structuredContent`. WebMCP `OperationError` failures become tool results with `isError: true`; other failures reject the request.
+
+WebMCP is an experimental browser API, not an HTTP MCP endpoint. Tool discovery and execution happen in the page. To keep model inference on your backend, send tool definitions to your API route, then execute the returned calls in `useChat.onToolCall` (https://ai-sdk.dev/docs/ai-sdk-ui/chatbot-tool-usage) and return results with `addToolOutput`. On the backend, `createMCPTools` (see createMCPTools) validates and converts those definitions into model-facing tools without `execute` functions.
+
+```ts
+import { createMCPTools } from '@ai-sdk/mcp';
+
+const { messages, tools: definitions } = await request.json();
+const tools = createMCPTools(definitions);
+```
+
+Pass `tools` to `streamText` and to `convertToModelMessages(messages, { tools })` so returned MCP results are converted to model content. The [shopping cart example](https://github.com/vercel/ai/tree/main/examples/ai-e2e-next/app/chat/webmcp) demonstrates this flow with live page state. Tool lists are snapshots. List tools again when the page's available tools change, and close the client when the consuming component or browser connection is disposed. Cancellation is forwarded to tool execution. Closing the client aborts pending calls without unregistering the page's tools.
+
 Using tools and closing the client:
 
 ```typescript
@@ -155,7 +186,7 @@ if (drift.changed.length || drift.added.length) {
 ## Notes
 
 - Distinct from other skills: this is the AI SDK MCP **client** (consuming side, converting MCP tools to AI SDK tools). MCP connector in the Claude API is covered by anthropic-api-tools-mcp, MCP in Claude Code by anthropic-claude-code-extend, MCP consumption from the Agents SDK by openai-agents, and publishing an MCP server as a ChatGPT app by openai-apps-sdk.
-- Source: https://ai-sdk.dev/docs/ai-sdk-core/mcp-tools (ai@7.0.173)
+- Source: https://ai-sdk.dev/docs/ai-sdk-core/mcp-tools (ai@7.1.4, retrieved 2026-12-10)
 - Use HTTP transport in production; stdio is for local servers only. The built-in stdio transport probes with `server/discover` and falls back to the legacy `initialize` handshake; the client supports both legacy initialization-based versions and stateless MCP `2026-07-28` (custom transports opt in with `supportsProtocolVersionDiscovery: true`). Session reattach options (`initialSessionId`, `initialProtocolVersion`, `terminateSessionOnClose`, `onSessionIdChange`, `onSessionExpired`, `initialInitializeResult`) apply to legacy sessions only.
 - The client is lightweight, intended for tool conversion: no automatic session persistence, resumable streams, or receiving notifications. OAuth is supported on HTTP / SSE via `authProvider`.
 - OAuth hardening: optional `OAuthClientProvider.invalidateCredentials(scope, context?)` (delete tokens only if they still match `context.tokens`, atomically), `validateAuthorizationServerURL` (allowlist authorization server origins), `auth(provider, { serverUrl, authorizationCode, callbackState, callbackIssuer })` (an `iss` that mismatches the discovered issuer aborts the code exchange), and `isClientInformationDynamicallyRegistered` for recovery of dynamically registered clients.
@@ -164,6 +195,11 @@ if (drift.changed.length || drift.added.length) {
 - MCP prompts: `listPrompts` / `getPrompt` replace `experimental_listPrompts` / `experimental_getPrompt` and are no longer marked experimental. Elicitation handling is the application's responsibility.
 - Drift detection covers description / input schema / title mutation only; it cannot detect a behavior or endpoint swap. Baseline storage and the response are the app's job.
 - With OpenAI's Responses API the built-in `openai.tools.mcp` tool is an alternative that needs no tool conversion.
+
+### 7.1.4 additions
+
+- `tools()` follows tool-list pagination automatically for up to 100 pages and rejects a repeated pagination cursor. If a server offers more pages, paginate manually with `listTools({ params: { cursor } })` and pass the collected definitions to `toolsFromDefinitions()`.
+- WebMCP transport and `createMCPTools`: see the WebMCP transport paragraph in Signature / Usage. Verified in `@ai-sdk/mcp` 2.0.113 `.d.ts`: `Experimental_WebMCPTransport` constructor `{ modelContext: WebMCPModelContext; fromOrigins?: string[] }`, `createMCPTools(definitions: unknown): Record<string, DynamicTool & { _meta?: ToolMeta }>`.
 
 ### 7.0.173 additions
 
@@ -178,6 +214,7 @@ if (drift.changed.length || drift.added.length) {
 ## Related
 
 - [createMCPClient](./create-mcp-client.md)
+- [createMCPTools](./create-mcp-tools.md)
 - [Experimental_StdioMCPTransport](./mcp-stdio-transport.md)
 - [MCP Apps (guide)](./mcp-apps-guide.md)
 - [MCP Events (guide)](./mcp-events-guide.md)

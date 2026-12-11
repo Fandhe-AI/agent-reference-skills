@@ -7,10 +7,30 @@ Managed SMS for OTP codes (phone verification, two-factor, sign-in OTP), via `se
 ```ts
 import { sendSMS } from "@better-auth/infra";
 
-await sendSMS({
+const result = await sendSMS({
   to: "+1234567890",
   code: "123456",
   template: "phone-verification",
+});
+
+if (!result.success) {
+  console.error("Failed to send SMS:", result.error);
+}
+```
+
+These helpers return a result instead of throwing when delivery fails. Reusable sender:
+
+```ts
+import { createSMSSender } from "@better-auth/infra";
+
+const smsSender = createSMSSender({
+  apiKey: process.env.BETTER_AUTH_API_KEY,
+});
+
+await smsSender.send({
+  to: "+1234567890",
+  code: "123456",
+  template: "two-factor",
 });
 ```
 
@@ -20,19 +40,44 @@ async function sendSMS(
   config?: SMSConfig
 ): Promise<SendSMSResult>
 
-const sender = createSMSSender(config?: SMSConfig);
-await sender.send(options: SendSMSOptions);
-
-interface SMSConfig {
-  apiKey?: string;   // Your Better Auth Infrastructure API key
-  apiUrl?: string;   // Custom API URL (optional)
-}
+const smsSender = createSMSSender(config?: SMSConfig);
+await smsSender.send(options);
 
 interface SendSMSResult {
   success: boolean;
-  messageId?: string;  // SMS provider message ID
-  error?: string;      // Error message if failed
+  messageId?: string;
+  error?: string;
 }
+```
+
+Use with Better Auth (`dash()` does not send SMS for you; pass `sendSMS` into the plugin callback that already receives the OTP, such as `phoneNumber.sendOTP`, keep it `async`, and `await` the send):
+
+Adapted (not in the official docs): added `advanced.backgroundTasks.handler` (`waitUntil` from your platform) so the awaited send runs off the response path and the response time does not reveal whether the phone number exists.
+
+```ts
+import { betterAuth } from "better-auth";
+import { phoneNumber } from "better-auth/plugins";
+import { sendSMS } from "@better-auth/infra";
+
+export const auth = betterAuth({
+  advanced: {
+    backgroundTasks: { handler: waitUntil },
+  },
+  plugins: [
+    phoneNumber({
+      sendOTP: async ({ phoneNumber, code }) => {
+        const result = await sendSMS({
+          to: phoneNumber,
+          code,
+          template: "phone-verification",
+        });
+        if (!result.success) {
+          console.error("Failed to send SMS:", result.error);
+        }
+      },
+    }),
+  ],
+});
 ```
 
 ## Options / Props
@@ -43,7 +88,8 @@ interface SendSMSResult {
 | --- | --- | --- | --- |
 | to | string | Yes | Phone number in E.164 format |
 | code | string | Yes | The OTP code to send |
-| template | SMSTemplateId | No | Template to use (defaults to generic) |
+| template | SMSTemplateId | No | `phone-verification`, `two-factor`, or `sign-in-otp`. Omit for a generic verification message |
+| clientIp | string | No | End-user IP for abuse limits. Omit in Better Auth callbacks. If you send outside a request, pass only an IP your server determined, never a client-supplied value |
 
 Templates:
 
@@ -54,43 +100,25 @@ Templates:
 | sign-in-otp | Your sign-in code is 123456. It expires in 10 minutes. |
 | (none) | Your verification code is 123456. |
 
+`SMSConfig` (second argument to `sendSMS`, or the argument to `createSMSSender`):
+
+| Option | Type | Description |
+| --- | --- | --- |
+| `apiKey` | `string` | Your API key. Falls back to `BETTER_AUTH_API_KEY`. |
+| `apiUrl` | `string` | Better Auth Infrastructure API URL. Default: `https://dash.better-auth.com` |
+| `apiOptions` | `object` | HTTP client options. Accepts `timeout?: number` (ms, default `3000`) and `headers?: Record<string, string>`. |
+| `apiTimeout` | `number` | Deprecated alias for `apiOptions.timeout`. |
+
 Plan requirements: Transactional SMS is not available on Starter; available on Pro, Business, Enterprise.
 
 ## Notes
 
-- SMS delivery is intended to only be used for authentication flows.
-- Phone numbers must be E.164 (`+[country code][number]`), e.g. `+14155551234`. No missing `+`, spaces, dashes, or parentheses.
-- `BETTER_AUTH_API_KEY` and optional `BETTER_AUTH_API_URL=https://api.betterauth.com` are read from the environment.
-- With `dash()` or `sentinel()` and Better Auth phone authentication, SMS is sent automatically for phone verification, phone-based 2FA, and phone OTP sign-in; no manual `sendSMS()` call is needed.
-- Documented error strings: `"API key not configured"` (missing `BETTER_AUTH_API_KEY`), `"Invalid phone number"` (not E.164).
-
-```ts
-import { betterAuth } from "better-auth";
-import { phoneNumber } from "better-auth/plugins";
-import { dash, sendSMS } from "@better-auth/infra";
-
-export const auth = betterAuth({
-  plugins: [
-    phoneNumber({
-      sendOTP: async ({ phoneNumber, code }) => {
-        // Do not await: awaiting the SMS request makes response time reveal whether
-        // the number exists (timing attack). Same policy as the email examples.
-        // Handle rejection so a failed send is not an unhandled promise rejection;
-        // never log the phone number or the OTP code.
-        const task = sendSMS({ to: phoneNumber, code, template: "phone-verification" }).catch(
-          () => console.error("SMS delivery failed"),
-        );
-        // On serverless platforms, also pass `task` to the platform's `waitUntil`
-        // (e.g. `waitUntil(task)`) so the function is not frozen before delivery finishes.
-        void task;
-      },
-    }),
-    dash({ apiKey: process.env.BETTER_AUTH_API_KEY }),
-  ],
-});
-```
-- Source: https://www.better-auth.com/docs/infrastructure/services/sms (better-auth v1.7.10 docs)
-- `sendOTP` does not `await` `sendSMS` (timing attack on number existence, same policy as the email examples) and attaches a `.catch()` that logs no phone number or OTP; the official sample awaits it (Adapted from the official docs)
+- Call `sendSMS` and `createSMSSender` from server code only; they authenticate with your Infrastructure API key. SMS delivery is intended only for authentication flows. Install `@better-auth/infra` and set `BETTER_AUTH_API_KEY` as described in `getting-started.md`; if you omit `apiKey` or `apiUrl`, the client reads `BETTER_AUTH_API_KEY` and `BETTER_AUTH_API_URL`.
+- Adapted: the `Use with Better Auth` sample adds `advanced.backgroundTasks.handler`, which the official sample omits (the official page only mentions it in a callout), so Better Auth passes the `sendOTP` promise to the handler and the response does not wait for delivery. `waitUntil` is your platform's function (for example from `cloudflare:workers`). Without a handler, `sendOTP` is awaited. Do not `void` the send in the callback.
+- Phone numbers must be E.164 (`+[country code][number]`), e.g. `+14155551234` (UK `+447911123456`, Germany `+4915112345678`, Japan `+819012345678`). No missing `+`, spaces, dashes, or parentheses.
+- On serverless, set `advanced.backgroundTasks.handler` to your platform's `waitUntil`; Better Auth then passes the `sendOTP` promise to the handler, so the HTTP response does not wait for delivery (v1.7.30 docs). The v1.7.10 docs said not to await the send (timing attack on number existence); the v1.7.30 official sample awaits it, and the earlier version of this page showed a non-awaited form, which no longer matches the official guidance.
+- Treat `error` as an opaque string. The v1.7.10 docs listed the error strings `"API key not configured"` and `"Invalid phone number"`; the v1.7.30 docs no longer list error strings.
+- Source: https://www.better-auth.com/docs/infrastructure/services/sms (better-auth v1.7.30 docs)
 
 ## Related
 

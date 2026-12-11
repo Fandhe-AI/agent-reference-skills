@@ -5,7 +5,7 @@
 ## Signature / Usage
 
 ```rust
-// fandhe-frontend-wireframe-ui 0.52.0 / src/ratings.rs
+// fandhe-frontend-wireframe-ui 0.52.3 / src/ratings.rs
 /// 星の総数（固定）。[`ratings`] はこの個数の星を常に描く。
 pub const STAR_COUNT: u8 = 5;
 

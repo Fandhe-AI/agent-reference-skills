@@ -234,10 +234,9 @@ void draw(String label) { }
 
 `@JvmOverloads` also works for constructors and static methods; it can't be used on abstract methods, including interface methods. If all constructor parameters have defaults, a public no-argument constructor is generated even without `@JvmOverloads`.
 
-`@IntroducedAt` generates hidden overloads reflecting the version in which each optional parameter was introduced (helps preserve binary compatibility for callers compiled against older versions). Experimental; opt in with `@OptIn(ExperimentalVersionOverloading::class)`:
+`@IntroducedAt` generates hidden overloads reflecting the version in which each optional parameter was introduced (helps preserve binary compatibility for callers compiled against older versions). Stable since Kotlin 2.5.0 (no opt-in needed):
 
 ```kotlin
-@OptIn(ExperimentalVersionOverloading::class)
 fun Button(
     label: String = "",
     color: Color = DefaultColor,
@@ -317,7 +316,7 @@ MyInt output = ExampleKt.timesTwoBoxed(input);
 ## Notes
 
 - The official docs say each overload removes the parameter and all parameters to its right; in fact only default-valued parameters are dropped (from the right) and required parameters stay, e.g. `@JvmOverloads fun f(a: Int = 0, b: String)` yields `f(String)`.
-- `@IntroducedAt` is Experimental (opt in with `ExperimentalVersionOverloading`).
+- `@IntroducedAt` is Stable since Kotlin 2.5.0; in 2.4.x it was Experimental and needed `@OptIn(ExperimentalVersionOverloading::class)`. Source: https://kotlinlang.org/docs/java-to-kotlin-interop.html (`JetBrains/kotlin-web-site` commit `d37bdfc24c84752337ad01c57d18f3df7ee0e2e0`, retrieved 2026-12-10).
 - Java-side usage of `@JvmStatic` on interface companion functions: they compile to static methods in interfaces.
 
 ## Related

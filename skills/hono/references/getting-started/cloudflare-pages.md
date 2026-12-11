@@ -1,6 +1,6 @@
 # Cloudflare Pages
 
-Deploy Hono to Cloudflare Pages with Vite and JSX support. Supports bindings (KV, R2, etc.) via `wrangler.toml`.
+Deploy Hono (v4) to Cloudflare Pages with Vite and JSX support. Supports bindings (KV, R2, etc.) via `wrangler.toml`. Removed in Hono v5.
 
 ## Signature / Usage
 
@@ -38,12 +38,14 @@ export const onRequest = handleMiddleware(basicAuth({ username: 'hono', password
 
 ## Notes
 
-- The `hono/cloudflare-pages` adapter is deprecated and will be removed in Hono v5 (deprecated in v4.13.10 with no replacement package); Cloudflare recommends Workers with static assets for new projects, see [Cloudflare Workers + Vite](./cloudflare-workers-vite.md)
+- The `hono/cloudflare-pages` adapter is removed in Hono v5, without a replacement (deprecated in v4.13.10); the official page now says it is "for Hono v4". Cloudflare recommends Workers with static assets for new projects, see [Cloudflare Workers](./cloudflare-workers.md)
 - Dev server runs on `http://localhost:5173` (Vite)
 - Build command for dashboard deployment: `npm run build`; build directory: `dist`
 - Use `handleMiddleware` to apply Hono middleware to Cloudflare Pages Functions
 - Multiple middleware: `export const onRequest = [handleMiddleware(m1), handleMiddleware(m2)]`
 - Client-side scripts: toggle between `src/client.ts` (dev) and `/static/client.js` (prod) using `import.meta.env.PROD`
+
+- Source: https://hono.dev/docs/getting-started/cloudflare-pages (honojs/website@b82c004, retrieved 2026-12-10)
 
 ## Related
 

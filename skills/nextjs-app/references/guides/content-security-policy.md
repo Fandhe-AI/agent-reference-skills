@@ -39,6 +39,7 @@ export function proxy(request: NextRequest) {
 ## Notes
 
 - In development, `script-src` needs `'unsafe-eval'` because React uses `eval` for enhanced debugging; not required in production.
+- Version history: `v16.2.0` experimental SRI support added for Turbopack; `v14.0.0` experimental SRI support added for hash-based CSP; `v13.4.20` recommended for proper nonce handling and CSP header parsing.
 - SRI is experimental, App Router only, and only covers build-time (not dynamically generated) scripts.
 
 ## Related

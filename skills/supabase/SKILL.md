@@ -15,7 +15,7 @@ user-invocable: false
 Supabase 公式ドキュメントの全 API を網羅したスキル。
 ユーザーのタスクに応じて適切な README.md を読み、そこから個別ファイルへ辿ること。
 
-対象バージョン: ドキュメントは supabase.com の Markdown twin (`<page>.md`) と llms/*.txt（取得日 2026-10-16）。Supabase CLI は v3.1.0 基準（取得日 2026-11-14。`references/cli/` と一部 `scripts/` のみ反映、周辺ページ（data-api/generating-types・deployment・functions/deploy・client-js/initialization・platform/branching・local-dev 等）と `scripts/{local-dev,project,test}.md` は旧フラグ記述が残り一部未追従）、`@supabase/server` 1.9.2（npm latest）。prerelease（supabase 3.0.0-next.x、2.122.0-beta.x、`@supabase/server` の rc / beta / alpha）は対象外。
+対象バージョン: ドキュメントは supabase.com の Markdown twin (`<page>.md`) と llms/*.txt（取得日 2026-10-16。`llms/cli.txt` と `llms/server.txt` は 2026-12-10 に再取得）。Supabase CLI は v3.6.0 基準（npm latest、2026-12-10 公開。`references/cli/` と一部 `scripts/` を v3.2〜3.6 の追加分まで反映：config validate / convert、db lint `--ignore`、declarative sync `--exit-code`、test db `--jobs`、init の config.jsonc 化、gen types `--lang` / Swift、Postgres 13 / 14 非対応、skill display。experimental な `supabase stack` の詳細は v3.2〜3.4 の記述のまま未再確認。周辺ページ（data-api/generating-types・deployment・functions/deploy・client-js/initialization・platform/branching・local-dev 等）と `scripts/{local-dev,project,test}.md` の他の箇所は旧フラグ記述が残り一部未追従）、`@supabase/server` 1.10.0（npm latest、2026-12-01。差分は X-Client-Info の telemetry タグのみ）。prerelease（supabase 4.0.0-next.x、3.6.0-beta.x、2.122.0-beta.x、`@supabase/server` の rc / beta / alpha）は対象外。supabase.com の CLI 以外のガイド本文は 2026-12 時点で本文比較していない（未追従の可能性）。
 
 ## ディレクトリ構成
 

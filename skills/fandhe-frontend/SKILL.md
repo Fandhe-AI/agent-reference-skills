@@ -2,7 +2,7 @@
 name: fandhe-frontend
 description: >
   Rust 製フロントエンドフレームワーク fandhe-frontend のリファレンス。
-  SSR/SPA/SSG/View Transitions、hydration、Document builder(SSR 組み込み、CSP meta)、単一実行ファイル配布。
+  SSR/SPA/SSG/View Transitions、hydration、Document builder(SSR 組み込み、CSP meta)、SeoHead(OGP)、単一実行ファイル配布。
   クレート core/app/interactive/server(generate_pages) /
   headless-ui(Primitives, AutocompleteToken, passkey) / pre-styled-ui(Themes, motion) /
   wireframe-ui(Wireframes) / animation(data-* 属性) / wasm-full。
@@ -24,18 +24,18 @@ Wireframes（`fandhe-frontend-wireframe-ui`）は低忠実度ワイヤーフレ�
 
 | クレート | バージョン |
 | --- | --- |
-| core | 0.4.3 |
-| app | 0.2.8 |
-| interactive | 0.2.7 |
-| server | 0.2.8 |
-| headless-ui | 0.73.0 |
-| pre-styled-ui | 0.245.0 |
-| wireframe-ui | 0.52.0 |
-| cli (`fw`) | 0.5.2 |
-| wasm-full | 0.48.1 |
-| animation | 0.17.1 |
+| core | 0.4.6 |
+| app | 0.2.12 |
+| interactive | 0.2.10 |
+| server | 0.2.12 |
+| headless-ui | 0.73.3 |
+| pre-styled-ui | 0.245.3 |
+| wireframe-ui | 0.52.3 |
+| cli (`fw`) | 0.5.8 |
+| wasm-full | 0.48.5 |
+| animation | 0.17.4 |
 
-公式 docs サイトは commit 7256504 時点（2026-10-16）。`api/keyed-list-api.md` と `api/binding-api.md` は公式 docs 索引外で、crate ソース由来。
+公式 docs サイトは commit 94b47bc 時点（2026-12-10 に再確認。再取得して本文を直したのは `api/component-api.md`・`api/app-api.md`・`guides/ssr-embedding.md` のみで、他ページの `source` pin は 7256504 のまま。差分は spec パスの付け替えと内部コメントの文言のみ）。クレートの版は 2026-12-10 時点の crates.io 最新（core 0.4.6 の公開時 git SHA は `864cf7f`）で、2026-10-16 の版との差分は core の `SeoHead` / `SeoError` / `TwitterCard` と app の `Document::to_node` の追加のみ。`api/keyed-list-api.md` と `api/binding-api.md` は公式 docs 索引外で、crate ソース由来。
 
 ## ディレクトリ構成
 
@@ -285,7 +285,7 @@ skills/fandhe-frontend/
 | --- | --- | --- |
 | fandhe-frontend とは何か、特徴・設計思想を知りたい / `fw new` での最短経路 | getting-started | [references/getting-started/README.md](references/getting-started/README.md) |
 | マクロ非依存のコンポーネント記述 / 既存 HTML への埋め込み / 既存サーバー（fandhe-backend 等）のハンドラからの SSR 組み込み（`Document` ビルダー・CSP メタタグ・`ViewTransitions`） / View Transitions 有効化 / NPM 静的アセット取り込み | guides | [references/guides/README.md](references/guides/README.md) |
-| `el`/`text`/`render`/`raw_html` などコア API、App/Loader/Router API、`Document` ビルダー、Hydration API・状態フォーマット、headless-ui/pre-styled-ui の公開 API・slot recipe、keyed list diff（`keyed`/`keyed_diff`）、属性・テキスト・class バインディング（`bind`/`binding`） | api | [references/api/README.md](references/api/README.md) |
+| `el`/`text`/`render`/`raw_html` などコア API、App/Loader/Router API、`Document` ビルダー（`to_node`）、`SeoHead`（OGP / Twitter カード / canonical の head ノード）、Hydration API・状態フォーマット、headless-ui/pre-styled-ui の公開 API・slot recipe、keyed list diff（`keyed`/`keyed_diff`）、属性・テキスト・class バインディング（`bind`/`binding`） | api | [references/api/README.md](references/api/README.md) |
 | クライアント JS ゼロの SSG 構成での制約・代替パターン、`fandhe-frontend-server` の SSG API（`generate`/`generate_with`/`generate_pages`/`generate_assets`） | guides / api | [references/guides/README.md](references/guides/README.md) / [references/api/README.md](references/api/README.md) |
 | Checkbox, Slider, Color Picker などフォーム系 Primitives（unstyled）API、型付き autocomplete（`AutocompleteToken`・passkey の `webauthn`）を知りたい | primitives/form | [references/primitives/form/README.md](references/primitives/form/README.md) |
 | Combobox, Select, Tree View などコレクション系 Primitives（unstyled）API を知りたい | primitives/collections | [references/primitives/collections/README.md](references/primitives/collections/README.md) |

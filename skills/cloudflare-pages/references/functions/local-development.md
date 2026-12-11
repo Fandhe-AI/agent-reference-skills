@@ -27,7 +27,7 @@ npx wrangler pages dev --local-protocol=https <DIRECTORY-OF-ASSETS>
 ## Notes
 
 - Cloudflare recommends Workers (with static assets) for new projects — see the cloudflare-workers skill (static-assets, including migrate-from-pages). Full `wrangler pages dev` flags are in the cloudflare-wrangler skill (commands/pages.md).
-- The dev server is by default at http://localhost:8788; press `b` to open the browser.
+- The dev server is by default at `http://localhost:8788`; press `b` to open the browser.
 - With a Wrangler configuration file, `wrangler pages dev` can run without specifying a directory.
 - Dev server values such as port, local protocol and ip can be set in the Wrangler file's local development settings.
 - Attach bindings locally by following the Bindings page.

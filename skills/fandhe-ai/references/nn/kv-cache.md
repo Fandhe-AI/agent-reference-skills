@@ -1,5 +1,5 @@
 ---
-source: https://docs.rs/fandhe-ai/0.14.0/fandhe_ai/nn/kv_cache/index.html
+source: https://docs.rs/fandhe-ai/0.17.2/fandhe_ai/nn/kv_cache/index.html
 ---
 
 # nn::kv_cache（KvCache / StatefulAttention / MultiheadAttentionConfig / PagedKvCache / PagedKvCacheConfig）
@@ -153,7 +153,7 @@ assert_eq!(sa.seq_len(), 0);
 - Migration (v0.11 → v0.14): 0.11.0 の本ページは `KvCache` / `StatefulAttention` / `MultiheadAttentionConfig` の 3 名で、デバイス常駐キャッシュは対象外としていた。0.14.0 は `PagedKvCache` / `PagedKvCacheConfig`・`Tape::stateful_attention_forward_with_cache` / `new_paged_kv_cache` / `paged_attention_forward`・`KvCache::valid_len` を追加
 - 過去ステップへ勾配は流れない（キャッシュは勾配なしの葉。現ステップの射影パラメータへは流れる）。decode ループでは `Tape` の再作成か reset を推奨する（ステップごとに `Op::Concat` ノードが積まれるため）
 - `clone()` は `Arc` 共有のため実データをコピーしない
-- Source: https://docs.rs/fandhe-ai/0.14.0/fandhe_ai/nn/kv_cache/index.html（0.14.0, 取得日 2026-11-14）。Tape 入口と PagedKvCache の挙動はタグ v0.14.0 の `src/lib.rs`・`src/nn/kv_cache.rs` rustdoc と `fandhe-ai-autodiff` 0.14.0 の `nn/paged_kv*.rs`
+- Source: https://docs.rs/fandhe-ai/0.17.2/fandhe_ai/nn/kv_cache/index.html（0.17.2, 取得日 2026-12-10）。Tape 入口と PagedKvCache の挙動はタグ v0.17.2 の `src/lib.rs`・`src/nn/kv_cache.rs` rustdoc と `fandhe-ai-autodiff` 0.17.2 の `nn/paged_kv*.rs`
 
 ## Related
 

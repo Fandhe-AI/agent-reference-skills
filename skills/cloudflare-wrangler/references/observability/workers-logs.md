@@ -120,27 +120,41 @@ Limits:
 | Maximum logs per account per day | 5 Billion |
 | Maximum log size | 256 KB |
 
-Pricing (included in both Free and Paid Workers plans):
-
-|  | Log Events Written | Retention |
-| --- | --- | --- |
-| **Workers Free** | 200,000 per day | 3 Days |
-| **Workers Paid** | 20 million included per month <br> +$0.60 per additional million | 7 Days |
+Pricing: beginning December 1, 2026, Workers Logs uses Cloudflare Observability pricing (https://developers.cloudflare.com/observability/pricing/). Costs depend on the volume of data ingested and stored, rather than the number of log events; sampling can reduce billable usage. See the Observability pricing example (https://developers.cloudflare.com/observability/pricing/#pricing-example).
 
 ## Notes
 
 - Logs include invocation logs, custom logs, errors, and uncaught exceptions. View them in the dashboard: **Workers & Pages** > your Worker > **Observability**.
 - Log in JSON: `console.log({user_id: 123})` indexes the key `user_id` (filterable), whereas `console.log("user_id: " + 123)` yields only `{message: "user_id: 123"}` requiring text match. `console.log({user_id: 123, user_email: "a@example.com"})` indexes both keys.
 - Daily limit of 5 billion logs per account: after exceeding it, a 1% head-based sample applies for the rest of the day. Logs over 256 KB are truncated and `$cloudflare.truncated` is set to true.
-- Beginning December 1, 2026, Workers Logs will use Cloudflare Observability pricing (https://developers.cloudflare.com/observability/pricing/); until then the pricing above applies.
-- Pricing example: 15 million requests/month with 1 invocation log + 1 `console.log` each at `head_sampling_rate` 1 costs $6.00 (((15,000,000 * 2 * 100%) - 20,000,000 included) / 1,000,000 * $0.60). 1 billion requests/month at 0.1 costs $108.00.
 - To send logs to a third party, use OpenTelemetry export (recommended), Workers Logpush, or Tail Workers. To group exceptions and failed invocations, use Workers Issues.
 - Service Workers syntax is deprecated; use Module Workers.
 
 ### Data location
 
 Cloudflare-stored Workers logs, including invocation logs, follow your account's Customer Metadata Boundary setting when one is configured. If no boundary is configured, they may be stored in Cloudflare's core data centers globally. Viewing availability is subject to the Customer Metadata Boundary limitations in Data Localization compatibility.
-- Source: https://developers.cloudflare.com/workers/observability/logs/workers-logs/ (cloudflare-docs production `34d908a`, fetched 2026-11-14)
+- The per-log-event pricing table (Free 200,000 per day / Paid 20 million per month + $0.60 per additional million) and the two worked examples were removed from the official page in the 2026-12-10 revision; the Free (3 days) and Paid (7 days) retention periods are no longer tabulated there.
+- Stream logs with `cf observability tail --worker <WORKER_NAME>` after `observability.enabled = true` is deployed (see `real-time-logs.md`). Use the Query Builder (`query-builder.md`) for structured queries.
+### Alert on application events
+
+- Use Workers Issues (`issues.md`) for failure notifications: Issues detects uncaught exceptions, failed invocations, HTTP `5xx` responses, and error-level console logs or logs containing an `Error` object or stack trace; pass the caught error to `console.error()` to report a handled failure. An Issues automation (webhook, chat, incident tool) with occurrence threshold `1` notifies on first occurrence. Occurrence thresholds run once when crossed and do not count matching logs in a rolling window; a plain `console.warn()` message does not meet the Issues detection criteria.
+- Use Monitors (threshold monitor over a SQL API query on `logs.workersLogs`, when the dataset is available to your account) for log-query alerts, for example `COUNT` greater than `0` over a `15m` window filtered on your Worker, warning level, and a structured `event` value. Head-based sampling can omit individual warnings, so choose a sampling rate appropriate for what you monitor.
+
+```ts
+console.warn({
+	event: "budget_exhausted",
+	budget: "vector_search",
+	message: "Daily vector search budget exhausted",
+});
+```
+
+### Invocation log fields
+
+- Fields under `$workers` describe the invocation; fields under `$metadata` describe the log event. `$workers`: `scriptName`, `scriptVersion.id`, `eventType` (`fetch`, `scheduled`, `queue`, `alarm`), `entrypoint`, `executionModel` (`stateless` or `durableObject`), `outcome` (`ok`, `exception`, `exceededCpu`, `canceled`), `cpuTimeMs`, `wallTimeMs`, `event`. `$metadata`: `requestId` (shared by the invocation log and its console logs and exceptions), `traceId`, `rayId` (for `fetch`), `id`.
+- Durations are rounded down to whole milliseconds (an invocation under 1 ms of CPU shows `cpuTimeMs` `0`); CPU time excludes I/O waits. To find all stored logs of one invocation, filter on `$metadata.requestId`.
+- For `fetch` invocations, `$workers.event` holds `request.url` (after redaction), `request.method`, `request.headers`, `request.cf`, `path` and `search` (after redaction), and `response.status`. Request bodies, response headers, and response bodies are not recorded.
+- Redaction: values are replaced with a placeholder such as `REDACTED` for header values when the name is `cookie` or `set-cookie` or contains `auth`, `jwt`, `key`, `secret`, or `token`; ID-like and card-number-like URL parts; query parameter values when the name contains `auth`, `jwt`, `key`, `pass`, `pwd`, `secret`, or `token`; and URL usernames and passwords. Caution: redaction is heuristic, client IPs can remain in headers such as `cf-connecting-ip`, and unmatched query values are retained, so do not put secrets in URLs.
+- Source: https://developers.cloudflare.com/workers/observability/logs/workers-logs/ (cloudflare-docs production `e254aca`, fetched 2026-12-10)
 
 ## Related
 

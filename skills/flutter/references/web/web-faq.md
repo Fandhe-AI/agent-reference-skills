@@ -32,7 +32,15 @@ import 'fallback.dart'
 
 ### Stale app after deployment
 
-Browser and CDN cache per `Cache-Control` (for example 3600 caches for 1 hour). To defeat caching, append a build ID to links or rename files:
+Browser and CDN cache per `Cache-Control` (for example 3600 caches for 1 hour). In Flutter 3.50 and later, pass `--web-content-hash` when building your web app:
+
+```console
+$ flutter build web --web-content-hash
+```
+
+The flag inserts an eight-character SHA-256 content hash (`HASH`) into the filenames of compiled entrypoints, such as `main.dart.HASH.wasm`, and all files under `build/web/assets/**`. Flutter also automatically records the hashed entrypoint and asset manifest filenames in `flutter_bootstrap.js`. You still need to serve `index.html` and `flutter_bootstrap.js` with revalidation so browsers pick up each new deployment. For the full list of hashed files and overlay rollout guidance, see "Web content hashing" in the Build and release a web app page.
+
+If you are not using `--web-content-hash`, append a build ID query parameter or versioned filename to your bootstrap script tag manually:
 
 ```html
 <!-- Option 1, append build ID as a query parameter in your links -->
@@ -84,7 +92,8 @@ The rewrite exclusion ensures requests for missing assets or compiled entry poin
 
 ## Notes
 
-- Flutter does not currently support appending build IDs to resources automatically.
+- Flutter 3.50 and later can add content hashes to filenames automatically with `--web-content-hash`; without it, append build IDs manually. When building with `--web-content-hash`, Flutter generates `build/web/precache_manifest.json` (entries `{url, hash, size, urlHashed}`) that you can feed into a custom service worker build pipeline.
+- Source: https://docs.flutter.dev/platform-integration/web/faq (flutter/website `0a81940`, fetched 2026-12-10).
 - Flutter no longer generates or manages a caching service worker by default (newer versions write a self-cleaning stub to remove legacy service workers). For offline support or advanced caching, configure a service worker yourself using standard web tooling or third-party solutions such as Workbox.
 - Flutter web (Dart) differs from React / Next.js on SEO and rendering model (react, nextjs-app skills); Firebase Hosting config here is not the Vercel deployment config (vercel skill).
 

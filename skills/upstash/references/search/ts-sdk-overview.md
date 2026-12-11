@@ -34,6 +34,7 @@ const index = client.index<Content, Metadata>("movies")
 
 - Install: `npm install @upstash/search` (also available via yarn, pnpm, bun)
 - Telemetry can also be disabled via the `UPSTASH_DISABLE_TELEMETRY=1` env var
+- `@upstash/search` 0.1.9: special characters in index names are supported; disabled retries are honored after transport failures (Source: https://github.com/upstash/search-js/releases, release notes checked 2026-12-10)
 - This is the Upstash **Search** SDK (`@upstash/search`), distinct from `vector/ts-sdk-overview.md` (`@upstash/vector`) in this skill
 
 ## Related

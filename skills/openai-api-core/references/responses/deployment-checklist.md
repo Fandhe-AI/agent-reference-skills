@@ -6,7 +6,7 @@ Checklist of high-value, commonly underused Responses API design choices that im
 
 ```javascript
 const response = await openai.responses.create({
-  model: "gpt-6-astra",
+  model: "gpt-6.2-astra",
   reasoning: { effort: "medium" },
   text: { verbosity: "low" },
   prompt_cache_key: "tenant-acme-support-agent",
@@ -20,7 +20,8 @@ const response = await openai.responses.create({
 | Item | Expected impact | Description |
 | --- | --- | --- |
 | Use the Responses API | Quality, cost, latency, reliability | Start here instead of Chat Completions for newest model behavior, built-in tools, stateful workflows |
-| Choose a model for the workload (GPT-6) | Quality, cost, latency | `gpt-6-astra` (highest capability), `gpt-6.1-sol` (complex coding/professional work at lower cost), `gpt-6.1-terra` (visual reasoning, computer use, and writing), `gpt-6-luna` (efficient, repeatable work) instead of routing everything to the top tier; preserve effective reasoning effort and use Responses for tools (GPT-6 Astra / GPT-6.1 Sol / GPT-6.1 Terra) |
+| Keep the conversation prefix unchanged | Quality, cost, latency | Append new messages and tool results; shorten a tool result before first sending it. With GPT-6.2 Astra and Sol the Responses API can drop saved reasoning that follows an edit to earlier history. Log `input_transformations` on multi-turn runs and track the share of GPT-6.2 responses with a `prefix_mismatch` (see [keep-prefix-unchanged](./keep-prefix-unchanged.md)) |
+| Choose a model for the workload (GPT-6) | Quality, cost, latency | `gpt-6.2-sol` (start here at medium effort for most API workflows), `gpt-6.2-astra` (demanding engineering or analysis), `gpt-6.1-terra` (visual reasoning, computer use, and writing), `gpt-6-luna` (efficient, repeatable work) instead of routing everything to the top tier; preserve effective reasoning effort and use Responses for tools (GPT-6.2 Astra / GPT-6.2 Sol / GPT-6.1 Terra) |
 | `reasoning.effort` | Quality, cost, latency | `none`/`low`/`medium`(default)/`high`/`xhigh`/`max` (model-dependent); low for extraction/routing, higher for diagnosis/planning |
 | Change reasoning effort mid-conversation | Quality, cost, latency | Append a `configuration_update` input item instead of changing request-level `reasoning.effort`, preserving the prompt-cache prefix (GPT-6 family) |
 | `text.verbosity` | Quality, cost, latency | Controls output length independent of prompt instructions |

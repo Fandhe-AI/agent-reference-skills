@@ -5,7 +5,7 @@
 ## Signature / Usage
 
 ```rust
-// fandhe-frontend-wireframe-ui 0.52.0 / src/input.rs
+// fandhe-frontend-wireframe-ui 0.52.3 / src/input.rs
 #[must_use]
 pub fn input(
     text_content: &str,

@@ -57,6 +57,7 @@ impl Document {
     pub fn script_module(self, src: impl Into<String>) -> Self;
     pub fn script(self, src: impl Into<String>) -> Self;
     pub fn head_node(self, node: Node) -> Self;
+    pub fn to_node(&self) -> Node;                                       // DOCTYPE 無しの html 要素ノード木（0.2.10 で追加）
     pub fn render(&self) -> String;                                      // DOCTYPE 付き完全な HTML
 }
 ```
@@ -83,7 +84,8 @@ let html = Document::new("Sign in", el("p", vec![], vec![text("hi")]))
 | `Document::script_module(src)` | fn | `script type="module"` を body 末尾へ追加（複数可・指定順）。安全でない URL は要素ごと省略 |
 | `Document::script(src)` | fn | classic な `script` を body 末尾へ追加（複数可・指定順）。安全でない URL は要素ごと省略 |
 | `Document::head_node(node)` | fn | head へ任意の `Node`（`meta` / `style` 等）を追加（複数可・指定順）。信頼できない入力を `raw_html` で包んで渡してはならない（利用者責任） |
-| `Document::render()` | fn | DOCTYPE 付きの完全な HTML 文字列を返す |
+| `Document::to_node()` | fn | DOCTYPE を含まない `html` 要素のノード木を返す（0.2.10 で追加）。`fandhe-frontend-server` の `generate_pages` は DOCTYPE を自分で前置するため、`(path, doc.to_node())` を渡せば SSG でも `render()` と同じ head 構成（CSP meta・View Transitions・`head_node`）を使える。`render()` も本メソッドへ委譲する |
+| `Document::render()` | fn | DOCTYPE 付きの完全な HTML 文字列を返す。本体は `to_node()` の描画に `<!DOCTYPE html>\n` を前置したもの |
 | `ViewTransitions` | enum | `#[non_exhaustive]`。`Disabled`（既定。何も出さない）/ `InlineStyle`（`<style>` に `VIEW_TRANSITION_CSS`、`page_shell` 互換）/ `Stylesheet(String)`（外部 CSS への `link rel="stylesheet"`。URL が安全でなければ要素ごと省略 = fail-closed） |
 | `VIEW_TRANSITION_CSS` | const | `"@view-transition { navigation: auto; }"`。`InlineStyle` が出す内容であり、`Stylesheet` を使う呼び出し側が自前の CSS へ書き写すための定数でもある |
 | `Item` | struct | リスト項目の最小データモデル（`id`, `title`, `body`。全フィールド所有型 `String`） |
@@ -105,16 +107,19 @@ let html = Document::new("Sign in", el("p", vec![], vec![text("hi")]))
 
 ## Notes
 
-- パッケージ名は `fandhe-frontend-app`（`crates/app/`、crate 0.2.8 で確認）。`#![forbid(unsafe_code)]` + `#![warn(missing_docs)]`、`fandhe-frontend-core` のみに依存
+- パッケージ名は `fandhe-frontend-app`（`crates/app/`、crate 0.2.12 で確認）。`#![forbid(unsafe_code)]` + `#![warn(missing_docs)]`、`fandhe-frontend-core` のみに依存
 - 公式の SSR 組み込みガイドは `Document` を 0.2.7、CSP / `ViewTransitions` を 0.2.8 の導入と記すが、crates.io に 0.2.7 は存在しない（0.2.6 → 0.2.8）
 - `Document` の head 出力順: `meta charset` → `meta viewport` → CSP meta（指定時）→ View Transitions スロット → `title` → stylesheet（指定順）→ `head_node`（指定順）。script は body 末尾（利用者 body の後）に指定順で出す。CSP meta は meta 以降の要素にしか効かないため title・style・link・script より前に固定配置される
 - meta の CSP では `frame-ancestors` / `report-uri` / `report-to` / `sandbox` が無効で clickjacking 対策にならないため、可能なら HTTP ヘッダでの送出を推奨。CSP は二次防御で、一次防御は既定エスケープ
 - `Document` は inline の `<script>` 本文を渡す経路を持たず（`src` 参照のみ）、既定で inline `<style>` も出さない。`head_node` や body に inline style / script を入れないのは利用者の責任（本型はノードを走査・除外しない）
-- 公式設計書（`docs/api/app-api.md`）のモジュール構成案（`data` / `pages` / `shell`）と異なり、crate 0.2.8 では `Item` / `demo_items` / `Loader` / `layout` / `list_page` / `detail_page` / `page_shell` / `LIKE_BUTTON_ID` は `lib.rs` 直下で、公開サブモジュールは `document` / `router` / `routes` の 3 つ。設計書の凍結表の `Item.id: &'static str`、`list_page()` / `detail_page(id: &str)` の引数なし・id 受け取り形も、実装は `Item.id: String`、`list_page(items: &[Item])`、`detail_page(item: Option<&Item>)` に変わっている（呼び出し側が項目解決を済ませて渡す）
+- 公式設計書（`docs/api/app-api.md`）のモジュール構成案（`data` / `pages` / `shell`）と異なり、crate 0.2.12 では `Item` / `demo_items` / `Loader` / `layout` / `list_page` / `detail_page` / `page_shell` / `LIKE_BUTTON_ID` は `lib.rs` 直下で、公開サブモジュールは `document` / `router` / `routes` の 3 つ。設計書の凍結表の `Item.id: &'static str`、`list_page()` / `detail_page(id: &str)` の引数なし・id 受け取り形も、実装は `Item.id: String`、`list_page(items: &[Item])`、`detail_page(item: Option<&Item>)` に変わっている（呼び出し側が項目解決を済ませて渡す）
 - SSR のソケット層は本クレートに無い。`fandhe-frontend-server` の `ssr::respond(path)` が HTTP レスポンス文字列化の純関数で、axum は不採用（依存グラフ上限 REQ-3 違反のため）。SSG は SSR ボディの単純書き出し
 - エスケープは `fandhe-frontend-core` の `render()` 内で必ず実施し、エスケープ迂回経路は `raw_html()` のみに限定される
 - ユーザー入力の直接 HTML 組み立ては禁止（`page_shell` は固定文書骨格のみ例外）
-- `routes` は `fandhe_frontend_app::router::Router`（[ルーター パスマッチング](./router-path-matching.md)）の共通 `Router` 構造体をマッチングエンジンとして利用し、SSR (`server` crate の `ssr.rs`) と CSR (`wasm-full` crate の `nav.rs`) 双方から呼ばれる単一の真実源として機能する（イシュー #407。crate 0.2.8 で確認）
+- `routes` は `fandhe_frontend_app::router::Router`（[ルーター パスマッチング](./router-path-matching.md)）の共通 `Router` 構造体をマッチングエンジンとして利用し、SSR (`server` crate の `ssr.rs`) と CSR (`wasm-full` crate の `nav.rs`) 双方から呼ばれる単一の真実源として機能する（イシュー #407。crate 0.2.12 で確認）
+
+- `Document::to_node()` / `render()` の既定エスケープは title・属性値などのテキストと属性値に適用される。body と `head_node` に渡された `Node::RawHtml`（`raw_html()`）はエスケープされずそのまま出力されるため、信頼できない入力を body・head のどちらでも `raw_html` に渡してはならない（`fandhe-frontend-app` 0.2.12 の rustdoc）
+- Source: https://crates.io/crates/fandhe-frontend-app/0.2.12 の `src/document.rs`（0.2.8 → 0.2.12 の `src/` を `diff` して追加を確認、取得 2026-12-10）。公式ガイド https://fandhe-ai.github.io/fandhe-frontend/guides/ssr-embedding/（pin SHA `94b47bc`）は `to_node` を 0.2.9 で追加と記すが、crates.io に 0.2.9 は存在せず、実際に利用できるのは 0.2.10 以降
 
 ## Related
 

@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud dataplex entries create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`ENTRY_GROUP_ID`, `ENTRY_ID`, `ENTRY_TYPE_ID`), and uses `--entry-group` (the flag in the SYNOPSIS) in place of the `--entry_group` that `gcloud help` writes in its examples; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud dataplex entries create - create a Dataplex Entry resource
@@ -37,54 +39,53 @@ DESCRIPTION
 EXAMPLES
     To create a Dataplex entry with name my-dataplex-entry in location
     us-central1 in entry group my-entry-group and with entry type
-    projects/my-project/locations/us-central1/entryTypes/my-type, run:
+    projects/PROJECT_ID/locations/us-central1/entryTypes/ENTRY_TYPE_ID, run:
 
         $ gcloud dataplex entries create my-dataplex-entry \
-            --location=us-central1 --entry_group=my-entry-group \
+            --location=us-central1 --entry-group=my-entry-group \
             --entry-type \
-            projects/my-project/locations/us-central1/entryTypes/my-type
+            projects/PROJECT_ID/locations/us-central1/entryTypes/ENTRY_TYPE_ID \
+            --project=PROJECT_ID
 
     To create a Dataplex Entry with name my-child-entry and set its parent to
-    an existing entry my-parent-entry, run:
+    an existing entry ENTRY_ID, run:
 
         $ gcloud dataplex entries create my-child-entry \
-            --location=us-central1 --entry_group=my-entry-group \
+            --location=us-central1 --entry-group=my-entry-group \
             --entry-type \
-            projects/my-project/locations/us-central1/entryTypes/my-type \
+            projects/PROJECT_ID/locations/us-central1/entryTypes/ENTRY_TYPE_ID \
             --parent-entry \
-            projects/my-project/locations/us-central1/entryGroups/\
-        my-entry-group/entries/my-parent-entry
+            projects/PROJECT_ID/locations/us-central1/entryGroups/ENTRY_GROUP_ID/entries/ENTRY_ID \
+            --project=PROJECT_ID
 
     To create a Dataplex Entry with its description, display name, ancestors,
     labels and timestamps populated in its EntrySource, run:
 
         $ gcloud dataplex entries create my-entry --location=us-central1 \
-            --entry_group=my-entry-group \
+            --entry-group=my-entry-group \
             --entry-type \
-            projects/my-project/locations/us-central1/entryTypes/my-type \
+            projects/PROJECT_ID/locations/us-central1/entryTypes/ENTRY_TYPE_ID \
             --entry-source-description \
             'This is a description of the Entry.' \
             --entry-source-display-name 'display name' \
             --entry-source-ancestors \
-            '{"type":"projects/my-project/locations/us-central1/entryTypes/s\
-        ome-type",
-         "name":"projects/my-project/locations/us-central1/entryGroups/my-en\
-        try-group/entries/ancestor-entry"},
-         {"type":"projects/my-project/locations/us-central1/entryTypes/anoth\
-        er-type",
-         "name":"projects/my-project/locations/us-central1/entryGroups/my-en\
-        try-group/entries/another-ancestor-entry"}' \
+            '{"type":"projects/PROJECT_ID/locations/us-central1/entryTypes/some-type",
+         "name":"projects/PROJECT_ID/locations/us-central1/entryGroups/ENTRY_GROUP_ID/entries/ancestor-entry"},
+         {"type":"projects/PROJECT_ID/locations/us-central1/entryTypes/another-type",
+         "name":"projects/PROJECT_ID/locations/us-central1/entryGroups/ENTRY_GROUP_ID/entries/another-ancestor-entry"}' \
             --entry-source-labels key1=value1,key2=value2 \
             --entry-source-create-time 2024-01-01T09:39:25.160173Z \
-            --entry-source-update-time 2024-01-01T09:39:25.160173Z
+            --entry-source-update-time 2024-01-01T09:39:25.160173Z \
+            --project=PROJECT_ID
 
     To create a Dataplex Entry reading its aspects from a YAML file, run:
 
         $ gcloud dataplex entries create my-entry --location=us-central1 \
-            --entry_group=my-entry-group \
+            --entry-group=my-entry-group \
             --entry-type \
-            projects/my-project/locations/us-central1/entryTypes/my-type \
-            --aspects aspects.yaml
+            projects/PROJECT_ID/locations/us-central1/entryTypes/ENTRY_TYPE_ID \
+            --aspects aspects.yaml \
+            --project=PROJECT_ID
 
     The file containing the aspects has the following format:
 
@@ -308,33 +309,39 @@ Adapted (not in the official docs): runnable form of the example(s) above: lines
 gcloud dataplex entries create my-dataplex-entry \
     --location=us-central1 \
     --entry-group=my-entry-group \
-    --entry-type projects/my-project/locations/us-central1/entryTypes/my-type
+    --entry-type projects/PROJECT_ID/locations/us-central1/entryTypes/ENTRY_TYPE_ID \
+    --project=PROJECT_ID
 
 gcloud dataplex entries create my-child-entry \
     --location=us-central1 \
     --entry-group=my-entry-group \
-    --entry-type projects/my-project/locations/us-central1/entryTypes/my-type \
-    --parent-entry projects/my-project/locations/us-central1/entryGroups/my-entry-group/entries/my-parent-entry
+    --entry-type projects/PROJECT_ID/locations/us-central1/entryTypes/ENTRY_TYPE_ID \
+    --parent-entry projects/PROJECT_ID/locations/us-central1/entryGroups/ENTRY_GROUP_ID/entries/ENTRY_ID \
+    --project=PROJECT_ID
 
 gcloud dataplex entries create my-entry \
     --location=us-central1 \
     --entry-group=my-entry-group \
-    --entry-type projects/my-project/locations/us-central1/entryTypes/my-type \
+    --entry-type projects/PROJECT_ID/locations/us-central1/entryTypes/ENTRY_TYPE_ID \
     --entry-source-description 'This is a description of the Entry.' \
     --entry-source-display-name 'display name' \
-    --entry-source-ancestors '{"type":"projects/my-project/locations/us-central1/entryTypes/some-type", "name":"projects/my-project/locations/us-central1/entryGroups/my-entry-group/entries/ancestor-entry"}, {"type":"projects/my-project/locations/us-central1/entryTypes/another-type", "name":"projects/my-project/locations/us-central1/entryGroups/my-entry-group/entries/another-ancestor-entry"}' \
+    --entry-source-ancestors '{"type":"projects/PROJECT_ID/locations/us-central1/entryTypes/some-type", "name":"projects/PROJECT_ID/locations/us-central1/entryGroups/ENTRY_GROUP_ID/entries/ancestor-entry"}, {"type":"projects/PROJECT_ID/locations/us-central1/entryTypes/another-type", "name":"projects/PROJECT_ID/locations/us-central1/entryGroups/ENTRY_GROUP_ID/entries/another-ancestor-entry"}' \
     --entry-source-labels key1=value1,key2=value2 \
     --entry-source-create-time 2024-01-01T09:39:25.160173Z \
-    --entry-source-update-time 2024-01-01T09:39:25.160173Z
+    --entry-source-update-time 2024-01-01T09:39:25.160173Z \
+    --project=PROJECT_ID
 
 gcloud dataplex entries create my-entry \
     --location=us-central1 \
     --entry-group=my-entry-group \
-    --entry-type projects/my-project/locations/us-central1/entryTypes/my-type \
-    --aspects aspects.yaml
+    --entry-type projects/PROJECT_ID/locations/us-central1/entryTypes/ENTRY_TYPE_ID \
+    --aspects aspects.yaml \
+    --project=PROJECT_ID
 ```
 
 ### gcloud dataplex entries delete
+
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -352,7 +359,7 @@ EXAMPLES
     To delete the entry 'entry1', run:
 
         $ gcloud dataplex entries delete entry1 --entry-group=entry-group1 \
-            --location=us-central1 --project=test-project
+            --location=us-central1 --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Entry resource - Entry to delete. The arguments in this group can be used
@@ -413,6 +420,8 @@ NOTES
 
 ### gcloud dataplex entries describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder, for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud dataplex entries describe - describe a Dataplex entry
@@ -434,7 +443,7 @@ EXAMPLES
 
         $ gcloud dataplex entries describe entry1 \
             --entry-group=entry-group1 --location=us-central1 \
-            --project=test-project
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Entry resource - Arguments and flags that define the Dataplex Entry you
@@ -776,6 +785,8 @@ NOTES
 
 ### gcloud dataplex entries modify
 
+Adapted (not in the official docs): in this help text, the `modify` example names the target project with the `PROJECT_ID` placeholder; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud dataplex entries modify - modify a Dataplex Entry
@@ -806,40 +817,40 @@ DESCRIPTION
 EXAMPLES
     To modify fully qualified name (FQN) of an entry, run:
 
-        $ gcloud dataplex entries modify entry1 --project=test-project \
+        $ gcloud dataplex entries modify entry1 --project=PROJECT_ID \
             --location=us-central1 --entry-group entry-group1 \
             --fully-qualified-name='custom:a.b.c'
 
     To modify description of an entry, run:
 
-        $ gcloud dataplex entries modify entry1 --project=test-project \
+        $ gcloud dataplex entries modify entry1 --project=PROJECT_ID \
             --location=us-central1 --entry-group entry-group1 \
             --entry-source-description='Updated description' \
             --entry-source-update-time='1998-09-04T12:00:00-0700'
 
     To clear the description of an entry, run:
 
-        $ gcloud dataplex entries modify entry1 --project=test-project \
+        $ gcloud dataplex entries modify entry1 --project=PROJECT_ID \
             --location=us-central1 --entry-group entry-group1 \
             --clear-entry-source-description \
             --entry-source-update-time='1998-09-04T12:00:00-0700'
 
     To add or update aspects from the YAML/JSON file, run:
 
-        $ gcloud dataplex entries modify entry1 --project=test-project \
+        $ gcloud dataplex entries modify entry1 --project=PROJECT_ID \
             --location=us-central1 --entry-group entry-group1 \
             --update-aspects=path-to-a-file-with-aspects.json
 
     To remove all aspects of type test-project.us-central1.some-aspect-type
     from the entry, run:
 
-        $ gcloud dataplex entries modify entry1 --project=test-project \
+        $ gcloud dataplex entries modify entry1 --project=PROJECT_ID \
             --location=us-central1 --entry-group entry-group1 \
             --remove-aspects='test-project.us-central1.some-aspect-type@*'
 
     To remove all aspects on path Schema.column1 from the entry, run:
 
-        $ gcloud dataplex entries modify entry1 --project=test-project \
+        $ gcloud dataplex entries modify entry1 --project=PROJECT_ID \
             --location=us-central1 --entry-group entry-group1 \
             --remove-aspects='*@Schema.column1'
 
@@ -848,10 +859,9 @@ EXAMPLES
     test-project.us-central1.some-aspect-type2@Schema.column2 from the entry,
     run:
 
-        $ gcloud dataplex entries modify entry1 --project=test-project \
+        $ gcloud dataplex entries modify entry1 --project=PROJECT_ID \
             --location=us-central1 --entry-group entry-group1 \
-            --remove-aspects=test-project.us-central1.some-aspect-type@Schem\
-        a.column1,test-project.us-central2.some-aspect-type@Schema.column2
+            --remove-aspects=test-project.us-central1.some-aspect-type@Schema.column1,test-project.us-central2.some-aspect-type@Schema.column2
 
 POSITIONAL ARGUMENTS
      Entry resource - Arguments and flags that define the Dataplex Entry you
@@ -1066,17 +1076,9 @@ NOTES
         $ gcloud alpha dataplex entries modify
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
-
-```bash
-gcloud dataplex entries modify entry1 \
-    --project=test-project \
-    --location=us-central1 \
-    --entry-group entry-group1 \
-    --remove-aspects=test-project.us-central1.some-aspect-type@Schema.column1,test-project.us-central2.some-aspect-type@Schema.column2
-```
-
 ### gcloud dataplex entries remove-aspects
+
+Adapted (not in the official docs): in this help text, the `remove-aspects` example names the target project with the `PROJECT_ID` placeholder; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -1096,14 +1098,14 @@ EXAMPLES
     from the entry, run:
 
         $ gcloud dataplex entries remove-aspects entry1 \
-            --project=test-project --location=us-central1 \
+            --project=PROJECT_ID --location=us-central1 \
             --entry-group entry-group1 \
             --keys='test-project.us-central1.some-aspect-type@*'
 
     To remove all aspects on path Schema.column1 from the entry, run:
 
         $ gcloud dataplex entries remove-aspects entry1 \
-            --project=test-project --location=us-central1 \
+            --project=PROJECT_ID --location=us-central1 \
             --entry-group entry-group1 --keys='*@Schema.column1'
 
     To remove exact aspects
@@ -1112,10 +1114,9 @@ EXAMPLES
     run:
 
         $ gcloud dataplex entries remove-aspects entry1 \
-            --project=test-project --location=us-central1 \
+            --project=PROJECT_ID --location=us-central1 \
             --entry-group entry-group1 \
-            --keys=test-project.us-central1.some-aspect-type@Schema.column1,\
-        test-project.us-central2.some-aspect-type@Schema.column2
+            --keys=test-project.us-central1.some-aspect-type@Schema.column1,test-project.us-central2.some-aspect-type@Schema.column2
 
 POSITIONAL ARGUMENTS
      Entry resource - Arguments and flags that define the Dataplex Entry you
@@ -1190,16 +1191,6 @@ NOTES
         $ gcloud alpha dataplex entries remove-aspects
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
-
-```bash
-gcloud dataplex entries remove-aspects entry1 \
-    --project=test-project \
-    --location=us-central1 \
-    --entry-group entry-group1 \
-    --keys=test-project.us-central1.some-aspect-type@Schema.column1,test-project.us-central2.some-aspect-type@Schema.column2
-```
-
 ### gcloud dataplex entries search
 
 ```text
@@ -1270,6 +1261,8 @@ NOTES
 
 ### gcloud dataplex entries update
 
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud dataplex entries update - update a Dataplex Entry
@@ -1300,40 +1293,40 @@ DESCRIPTION
 EXAMPLES
     To update fully qualified name (FQN) of an entry, run:
 
-        $ gcloud dataplex entries update entry1 --project=test-project \
+        $ gcloud dataplex entries update entry1 --project=PROJECT_ID \
             --location=us-central1 --entry-group entry-group1 \
             --fully-qualified-name='custom:a.b.c'
 
     To update description of an entry, run:
 
-        $ gcloud dataplex entries update entry1 --project=test-project \
+        $ gcloud dataplex entries update entry1 --project=PROJECT_ID \
             --location=us-central1 --entry-group entry-group1 \
             --entry-source-description='Updated description' \
             --entry-source-update-time='1998-09-04T12:00:00-0700'
 
     To clear the description of an entry, run:
 
-        $ gcloud dataplex entries update entry1 --project=test-project \
+        $ gcloud dataplex entries update entry1 --project=PROJECT_ID \
             --location=us-central1 --entry-group entry-group1 \
             --clear-entry-source-description \
             --entry-source-update-time='1998-09-04T12:00:00-0700'
 
     To add or update aspects from the YAML/JSON file, run:
 
-        $ gcloud dataplex entries update entry1 --project=test-project \
+        $ gcloud dataplex entries update entry1 --project=PROJECT_ID \
             --location=us-central1 --entry-group entry-group1 \
             --update-aspects=path-to-a-file-with-aspects.json
 
     To remove all aspects of type test-project.us-central1.some-aspect-type
     from the entry, run:
 
-        $ gcloud dataplex entries update entry1 --project=test-project \
+        $ gcloud dataplex entries update entry1 --project=PROJECT_ID \
             --location=us-central1 --entry-group entry-group1 \
             --remove-aspects='test-project.us-central1.some-aspect-type@*'
 
     To remove all aspects on path Schema.column1 from the entry, run:
 
-        $ gcloud dataplex entries update entry1 --project=test-project \
+        $ gcloud dataplex entries update entry1 --project=PROJECT_ID \
             --location=us-central1 --entry-group entry-group1 \
             --remove-aspects='*@Schema.column1'
 
@@ -1342,10 +1335,9 @@ EXAMPLES
     test-project.us-central1.some-aspect-type2@Schema.column2 from the entry,
     run:
 
-        $ gcloud dataplex entries update entry1 --project=test-project \
+        $ gcloud dataplex entries update entry1 --project=PROJECT_ID \
             --location=us-central1 --entry-group entry-group1 \
-            --remove-aspects=test-project.us-central1.some-aspect-type@Schem\
-        a.column1,test-project.us-central2.some-aspect-type@Schema.column2
+            --remove-aspects=test-project.us-central1.some-aspect-type@Schema.column1,test-project.us-central2.some-aspect-type@Schema.column2
 
 POSITIONAL ARGUMENTS
      Entry resource - Arguments and flags that define the Dataplex Entry you
@@ -1560,22 +1552,116 @@ NOTES
         $ gcloud alpha dataplex entries update
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
+## Options / Props
 
-```bash
-gcloud dataplex entries update entry1 \
-    --project=test-project \
-    --location=us-central1 \
-    --entry-group entry-group1 \
-    --remove-aspects=test-project.us-central1.some-aspect-type@Schema.column1,test-project.us-central2.some-aspect-type@Schema.column2
-```
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud dataplex entries create` | `ENTRY` | POSITIONAL ARGUMENTS | ID of the entry or fully qualified identifier for the entry. |
+| `gcloud dataplex entries create` | `--entry-group=ENTRY_GROUP` | POSITIONAL ARGUMENTS | Entry group containing Dataplex Entries. |
+| `gcloud dataplex entries create` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Location of the Dataplex resource. |
+| `gcloud dataplex entries create` | `--entry-type=ENTRY_TYPE` | REQUIRED FLAGS | ID of the entry type or fully qualified identifier for the entry type. |
+| `gcloud dataplex entries create` | `--entry-type-location=ENTRY_TYPE_LOCATION` | REQUIRED FLAGS | The location of the EntryType resource. |
+| `gcloud dataplex entries create` | `--entry-type-project=ENTRY_TYPE_PROJECT` | REQUIRED FLAGS | The project of the EntryType resource. |
+| `gcloud dataplex entries create` | `--aspects=YAML_OR_JSON_FILE` | OPTIONAL FLAGS | Path to a YAML or JSON file containing Aspects to add or update. |
+| `gcloud dataplex entries create` | `--fully-qualified-name=FULLY_QUALIFIED_NAME` | OPTIONAL FLAGS | A name for the entry that can reference it in an external system. |
+| `gcloud dataplex entries create` | `--parent-entry=PARENT_ENTRY` | OPTIONAL FLAGS | ID of the entry or fully qualified identifier for the entry. |
+| `gcloud dataplex entries create` | `--entry-source-ancestors=[ANCESTORS,...]` | OPTIONAL FLAGS | Information about individual items in the hierarchy of an Entry. |
+| `gcloud dataplex entries create` | `--entry-source-create-time=DATE_TIME` | OPTIONAL FLAGS | The creation date and time of the resource in the source system. |
+| `gcloud dataplex entries create` | `--entry-source-description=DESCRIPTION` | OPTIONAL FLAGS | Description of the Entry. |
+| `gcloud dataplex entries create` | `--entry-source-display-name=DISPLAY_NAME` | OPTIONAL FLAGS | User friendly display name. |
+| `gcloud dataplex entries create` | `--entry-source-labels=[KEY=VALUE,...]` | OPTIONAL FLAGS | List of label KEY=VALUE pairs to add. |
+| `gcloud dataplex entries create` | `--entry-source-platform=PLATFORM_NAME` | OPTIONAL FLAGS | The platform containing the source system. |
+| `gcloud dataplex entries create` | `--entry-source-resource=RESOURCE` | OPTIONAL FLAGS | The name of the resource in the source system. |
+| `gcloud dataplex entries create` | `--entry-source-system=SYSTEM_NAME` | OPTIONAL FLAGS | The name of the source system. |
+| `gcloud dataplex entries create` | `--entry-source-update-time=DATE_TIME` | OPTIONAL FLAGS | The update date and time of the resource in the source system. |
+| `gcloud dataplex entries delete` | `ENTRY` | POSITIONAL ARGUMENTS | ID of the entry or fully qualified identifier for the entry. |
+| `gcloud dataplex entries delete` | `--entry-group=ENTRY_GROUP` | POSITIONAL ARGUMENTS | Entry group containing Dataplex Entries. |
+| `gcloud dataplex entries delete` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Location of the Dataplex resource. |
+| `gcloud dataplex entries describe` | `ENTRY` | POSITIONAL ARGUMENTS | ID of the entry or fully qualified identifier for the entry. |
+| `gcloud dataplex entries describe` | `--entry-group=ENTRY_GROUP` | POSITIONAL ARGUMENTS | Entry group containing Dataplex Entries. |
+| `gcloud dataplex entries describe` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Location of the Dataplex resource. |
+| `gcloud dataplex entries describe` | `--aspect-types=[ASPECT_TYPES,...]` | FLAGS | Limits the aspects returned to the provided aspect types. |
+| `gcloud dataplex entries describe` | `--paths=[PATHS,...]` | FLAGS | Limits the aspects returned to those associated with the provided paths within the Entry. |
+| `gcloud dataplex entries describe` | `--view=VIEW` | FLAGS | Controls which parts of an entry are to be returned. |
+| `gcloud dataplex entries list` | `--entry-group=ENTRY_GROUP` | REQUIRED FLAGS | ID of the entry group or fully qualified identifier for the entry group. |
+| `gcloud dataplex entries list` | `--location=LOCATION` | REQUIRED FLAGS | Location of the Dataplex resource. |
+| `gcloud dataplex entries list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud dataplex entries list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud dataplex entries list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud dataplex entries list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud dataplex entries list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud dataplex entries lookup` | `ENTRY` | POSITIONAL ARGUMENTS | ID of the entry or fully qualified identifier for the entry. |
+| `gcloud dataplex entries lookup` | `--entry-group=ENTRY_GROUP` | POSITIONAL ARGUMENTS | Entry group containing Dataplex Entries. |
+| `gcloud dataplex entries lookup` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Location of the Dataplex resource. |
+| `gcloud dataplex entries lookup` | `--aspect-types=[ASPECT_TYPES,...]` | FLAGS | Limits the aspects returned to the provided aspect types. |
+| `gcloud dataplex entries lookup` | `--paths=[PATHS,...]` | FLAGS | Limits the aspects returned to those associated with the provided paths within the Entry. |
+| `gcloud dataplex entries lookup` | `--view=VIEW` | FLAGS | Controls which parts of an entry are to be returned. |
+| `gcloud dataplex entries modify` | `ENTRY` | POSITIONAL ARGUMENTS | ID of the entry or fully qualified identifier for the entry. |
+| `gcloud dataplex entries modify` | `--entry-group=ENTRY_GROUP` | POSITIONAL ARGUMENTS | Entry group containing Dataplex Entries. |
+| `gcloud dataplex entries modify` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Location of the Dataplex resource. |
+| `gcloud dataplex entries modify` | `--remove-aspects=[ASPECT_TYPE@PATH,...]` | FLAGS | List of Aspect keys, identifying Aspects to remove from the entry. |
+| `gcloud dataplex entries modify` | `--update-aspects=YAML_OR_JSON_FILE` | FLAGS | Path to a YAML or JSON file containing Aspects to add or update. |
+| `gcloud dataplex entries modify` | `--clear-fully-qualified-name` | FLAGS | Clear the FQN for the Entry. |
+| `gcloud dataplex entries modify` | `--fully-qualified-name=FULLY_QUALIFIED_NAME` | FLAGS | FQN, a name for the entry that can reference it in an external system. |
+| `gcloud dataplex entries modify` | `--entry-source-update-time=DATE_TIME` | FLAGS | The update date and time of the resource in the source system. |
+| `gcloud dataplex entries modify` | `--clear-entry-source-create-time` | FLAGS | Clear the value for the create\_time field in the Entry Source. |
+| `gcloud dataplex entries modify` | `--entry-source-create-time=DATE_TIME` | FLAGS | The creation date and time of the resource in the source system. |
+| `gcloud dataplex entries modify` | `--clear-entry-source-description` | FLAGS | Clear the value for the description field in the Entry Source. |
+| `gcloud dataplex entries modify` | `--entry-source-description=DESCRIPTION` | FLAGS | Description of the Entry. |
+| `gcloud dataplex entries modify` | `--clear-entry-source-display-name` | FLAGS | Clear the value for the display\_name field in the Entry Source. |
+| `gcloud dataplex entries modify` | `--entry-source-display-name=DISPLAY_NAME` | FLAGS | User friendly display name. |
+| `gcloud dataplex entries modify` | `--clear-entry-source-labels` | FLAGS | Clear the labels for the Entry Source. |
+| `gcloud dataplex entries modify` | `--entry-source-labels=[KEY=VALUE,...]` | FLAGS | List of label KEY=VALUE pairs to add. |
+| `gcloud dataplex entries modify` | `--clear-entry-source-platform` | FLAGS | Clear the value for the platform field in the Entry Source. |
+| `gcloud dataplex entries modify` | `--entry-source-platform=PLATFORM_NAME` | FLAGS | The platform containing the source system. |
+| `gcloud dataplex entries modify` | `--clear-entry-source-resource` | FLAGS | Clear the value for the resource field in the Entry Source. |
+| `gcloud dataplex entries modify` | `--entry-source-resource=RESOURCE` | FLAGS | The name of the resource in the source system. |
+| `gcloud dataplex entries modify` | `--clear-entry-source-system` | FLAGS | Clear the value for the system field in the Entry Source. |
+| `gcloud dataplex entries modify` | `--entry-source-system=SYSTEM_NAME` | FLAGS | The name of the source system. |
+| `gcloud dataplex entries remove-aspects` | `ENTRY` | POSITIONAL ARGUMENTS | ID of the entry or fully qualified identifier for the entry. |
+| `gcloud dataplex entries remove-aspects` | `--entry-group=ENTRY_GROUP` | POSITIONAL ARGUMENTS | Entry group containing Dataplex Entries. |
+| `gcloud dataplex entries remove-aspects` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Location of the Dataplex resource. |
+| `gcloud dataplex entries remove-aspects` | `--keys=[ASPECT_TYPE@PATH,...]` | REQUIRED FLAGS | List of Aspect keys, identifying Aspects to remove from the entry. |
+| `gcloud dataplex entries search` | `QUERY` | POSITIONAL ARGUMENTS | The query against which entries in scope should be matched. |
+| `gcloud dataplex entries search` | `--project=PROJECT` | REQUIRED FLAGS | The project to which the request should be attributed. |
+| `gcloud dataplex entries search` | `--limit=LIMIT` | OPTIONAL FLAGS | Maximum number of resources. |
+| `gcloud dataplex entries search` | `--order-by=ORDER_BY` | OPTIONAL FLAGS | Specifies the ordering of results, currently supported case-sensitive choices are: |
+| `gcloud dataplex entries search` | `--page-size=PAGE_SIZE` | OPTIONAL FLAGS | Maximum number of resources per page. |
+| `gcloud dataplex entries search` | `--scope=SCOPE` | OPTIONAL FLAGS | The scope under which the search should be operating. |
+| `gcloud dataplex entries search` | `--semantic-search` | OPTIONAL FLAGS | Specifies whether the search should understand the meaning and intent behind the query, rather than just matching keywords. |
+| `gcloud dataplex entries update` | `ENTRY` | POSITIONAL ARGUMENTS | ID of the entry or fully qualified identifier for the entry. |
+| `gcloud dataplex entries update` | `--entry-group=ENTRY_GROUP` | POSITIONAL ARGUMENTS | Entry group containing Dataplex Entries. |
+| `gcloud dataplex entries update` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Location of the Dataplex resource. |
+| `gcloud dataplex entries update` | `--remove-aspects=[ASPECT_TYPE@PATH,...]` | FLAGS | List of Aspect keys, identifying Aspects to remove from the entry. |
+| `gcloud dataplex entries update` | `--update-aspects=YAML_OR_JSON_FILE` | FLAGS | Path to a YAML or JSON file containing Aspects to add or update. |
+| `gcloud dataplex entries update` | `--clear-fully-qualified-name` | FLAGS | Clear the FQN for the Entry. |
+| `gcloud dataplex entries update` | `--fully-qualified-name=FULLY_QUALIFIED_NAME` | FLAGS | FQN, a name for the entry that can reference it in an external system. |
+| `gcloud dataplex entries update` | `--entry-source-update-time=DATE_TIME` | FLAGS | The update date and time of the resource in the source system. |
+| `gcloud dataplex entries update` | `--clear-entry-source-create-time` | FLAGS | Clear the value for the create\_time field in the Entry Source. |
+| `gcloud dataplex entries update` | `--entry-source-create-time=DATE_TIME` | FLAGS | The creation date and time of the resource in the source system. |
+| `gcloud dataplex entries update` | `--clear-entry-source-description` | FLAGS | Clear the value for the description field in the Entry Source. |
+| `gcloud dataplex entries update` | `--entry-source-description=DESCRIPTION` | FLAGS | Description of the Entry. |
+| `gcloud dataplex entries update` | `--clear-entry-source-display-name` | FLAGS | Clear the value for the display\_name field in the Entry Source. |
+| `gcloud dataplex entries update` | `--entry-source-display-name=DISPLAY_NAME` | FLAGS | User friendly display name. |
+| `gcloud dataplex entries update` | `--clear-entry-source-labels` | FLAGS | Clear the labels for the Entry Source. |
+| `gcloud dataplex entries update` | `--entry-source-labels=[KEY=VALUE,...]` | FLAGS | List of label KEY=VALUE pairs to add. |
+| `gcloud dataplex entries update` | `--clear-entry-source-platform` | FLAGS | Clear the value for the platform field in the Entry Source. |
+| `gcloud dataplex entries update` | `--entry-source-platform=PLATFORM_NAME` | FLAGS | The platform containing the source system. |
+| `gcloud dataplex entries update` | `--clear-entry-source-resource` | FLAGS | Clear the value for the resource field in the Entry Source. |
+| `gcloud dataplex entries update` | `--entry-source-resource=RESOURCE` | FLAGS | The name of the resource in the source system. |
+| `gcloud dataplex entries update` | `--clear-entry-source-system` | FLAGS | Clear the value for the system field in the Entry Source. |
+| `gcloud dataplex entries update` | `--entry-source-system=SYSTEM_NAME` | FLAGS | The name of the source system. |
 
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `modify` / `remove-aspects` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`ENTRY_GROUP_ID`, `ENTRY_ID`, `ENTRY_TYPE_ID`), also in their descriptions.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
+- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Corrected from the official docs (runnable form only; the help text above is verbatim): the `create` examples use `--entry_group=my-entry-group`; the flag is `--entry-group` (SYNOPSIS: `(ENTRY : --entry-group=ENTRY_GROUP --location=LOCATION)`) and gcloud 593.0.0 rejects the underscore form with "unrecognized arguments: --entry_group=my-entry-group (did you mean '--entry-group'?)".
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Corrected from the official docs: the `create` examples in `gcloud help` use `--entry_group=my-entry-group`; the flag is `--entry-group` (SYNOPSIS: `(ENTRY : --entry-group=ENTRY_GROUP --location=LOCATION)`) and gcloud 593.0.0 rejects the underscore form with "unrecognized arguments: --entry_group=my-entry-group (did you mean '--entry-group'?)". Both the help text above and the runnable form below use `--entry-group`. The attribute description ("provide the argument --entry_group") is left as `gcloud help` gives it.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/dataplex/entries (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

@@ -33,8 +33,6 @@ plugins:
 |---|---|---|
 | `disk-cleanup` | hooks + slash command | Auto-track ephemeral files and clean them on session end |
 | `security-guidance` | hooks | Pattern-match dangerous code on `write_file`/`patch` and append a warning (or block); 25 rules |
-| `teams_pipeline` | standalone | Microsoft Teams meeting pipeline, Graph-backed, transcript-first summaries |
-| `google_meet` | standalone | Join Meet calls, live-caption transcription, optional realtime duplex audio |
 | `image_gen/openai` | image backend | OpenAI GPT Image 2 and 2.5 Flare/Sunburst generation and editing (API key) |
 | `image_gen/openai-codex` | image backend | OpenAI image generation via Codex OAuth |
 | `image_gen/xai` | image backend | xAI `grok-2-image` backend |
@@ -79,15 +77,14 @@ Appends a security warning block to `write_file` / `patch` / `skill_manage` resu
 | `SECURITY_GUIDANCE_BLOCK=1` | block mode; write refused |
 | `SECURITY_GUIDANCE_DISABLE=1` | kill switch |
 
-## google_meet
+## Google Meet and Teams meeting pipeline (moved to the plugin catalog)
+
+The Google Meet participant and the Microsoft Teams meeting pipeline are no longer bundled with Hermes. They ship as the official `google-meet` and `teams-pipeline` catalog plugins (https://github.com/NousResearch/hermes-official-plugins). Both stay opt-in; install only the one you want:
 
 ```bash
-hermes plugins enable google_meet
-hermes meet setup   # preflight: playwright, chromium, auth file
-hermes meet auth    # sign into Google and save session state
+hermes plugins install google-meet --enable      # meet_join / meet_status / meet_transcript / meet_leave / meet_say
+hermes plugins install teams-pipeline --enable   # Graph-backed Teams meeting summaries
 ```
-
-Toolset: `meet_join` / `meet_status` / `meet_transcript` / `meet_leave` / `meet_say`. Transcript comes from Meet live captions; artifacts saved under `~/.hermes/workspace/meetings/<meeting_id>/`. `mode='realtime'` is speak-only; `meet_status` reports `micState`.
 
 ## hermes-achievements
 
@@ -97,7 +94,8 @@ Dashboard-only plugin (no hooks or model-visible tools) that auto-registers as a
 
 - Bundled plugins are never auto-enabled, including on upgrade.
 - Langfuse tracing is no longer bundled; install the catalog plugin with `hermes plugins install langfuse`. Profiles that had `observability/langfuse` enabled are migrated by `hermes update`.
-- NeMo Relay is no longer a bundled plugin; do not run `hermes plugins enable observability/nemo_relay`. Configure through a Relay `plugins.toml` (`~/.config/nemo-relay/plugins.toml`, then `/etc/nemo-relay/plugins.toml`); `HERMES_NEMO_RELAY_PLUGINS_TOML` replaces the user file. `hermes migrate relay` (or `--all-profiles`) converts legacy `HERMES_NEMO_RELAY_ATOF_*` / `ATIF_*` variables.
+- Google Meet and Teams pipeline: agents that had `google_meet` or `teams_pipeline` enabled get the matching catalog plugin installed and enabled automatically by `hermes update` (or on the next agent or gateway start); the old names keep working as aliases in `plugins.enabled` / `plugins.disabled`. Tool names, the `google_meet` toolset, the `hermes meet` and `hermes teams-pipeline` commands, the `HERMES_MEET_*` and `MSGRAPH_*` variables, `platforms.teams.extra.meeting_pipeline` and the stored data (`workspace/meetings/`, `teams_pipeline_store.json`) are unchanged. The `google-meet` plugin opens the Meet URL in Playwright's Chromium (Meet sees the guest name and Chromium's fake camera and microphone in transcribe mode), scrapes captions into a local `transcript.txt` that reaches your model provider only as `meet_transcript` tool output; realtime mode sends the `meet_say` text (plus the session instructions and voice) to the OpenAI Realtime API and never meeting audio; a remote node is reached over a plain WebSocket with a shared token and runs transcribe mode only. Known limitation: Hermes runs `on_session_end` after every agent turn and the plugin's hook stops a running bot, so a meeting joined with `meet_join` is left when that turn ends (hermes-official-plugins#518). The `hermes-agent[google-meet]` extra is gone: `hermes plugins install google-meet` installs Playwright and `websockets` itself and `hermes meet install` still installs Chromium and the audio tools. The Microsoft Graph webhook adapter and the Teams chat platform stay in core.
+- NeMo Relay no longer uses a bundled Hermes plugin; Hermes supports it directly (see the NeMo Relay integration page). Do not run `hermes plugins enable observability/nemo_relay`. Configure through a Relay `plugins.toml` (`~/.config/nemo-relay/plugins.toml`, then `/etc/nemo-relay/plugins.toml`); `HERMES_NEMO_RELAY_PLUGINS_TOML` replaces the user file. `hermes migrate relay` (or `--all-profiles`) converts legacy `HERMES_NEMO_RELAY_ATOF_*` / `ATIF_*` variables.
 - Optional session-span segmentation for continuous gateway sessions:
 
 ```yaml
@@ -107,7 +105,7 @@ gateway:
       on_compaction: false  # rotate after context compaction
       max_turns: 0          # 0 = unlimited; N = turns per segment
 ```
-- Source: https://hermes-agent.nousresearch.com/docs/user-guide/features/built-in-plugins (pinned to v0.23.1)
+- Source: https://hermes-agent.nousresearch.com/docs/user-guide/features/built-in-plugins (pinned to v1.0.0, retrieved 2026-12-09)
 
 ## Related
 

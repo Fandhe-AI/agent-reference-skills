@@ -33,7 +33,7 @@ Recommended and community samples listed on the same page:
 | D-KMP-sample | https://github.com/dbaroncelli/D-KMP-sample |
 | Notflix | https://github.com/VictorKabata/Notflix |
 | Twine - RSS Reader | https://github.com/msasikanth/twine |
-| Shopping By KMP | https://github.com/razaghimahdi/Shopping-By-KMP |
+| Shopping By KMP (full-stack: Compose Multiplatform UI on Android, iOS, web, desktop, Android Automotive, and Android TV, with a Ktor server backend and MySQL database through Exposed) | https://github.com/razaghimahdi/Shopping-By-KMP |
 | Music App KMP | https://github.com/SEAbdulbasit/MusicApp-KMP |
 | Rijksmuseum | https://github.com/fethij/Rijksmuseum |
 
@@ -41,3 +41,5 @@ Recommended and community samples listed on the same page:
 
 - The page states it is not accepting contributions; the GitHub topics `kotlin-multiplatform-sample` and `kotlin-multiplatform` list more projects. For a brand new project, the page recommends the web wizard at `https://kmp.jetbrains.com`.
 - Some Recommended / community samples need API keys (NYTimes, The Movie Database) or a Firebase account to run.
+- Shopping By KMP: at pin 0786b7c the page describes it as a full-stack application with an integrated Ktor backend server (`ktor-server`, `exposed`, `coil3`); the previous pin described a client-only application.
+- Source: https://github.com/JetBrains/kotlin-multiplatform-dev-docs/blob/0786b7cdaa9ce828bc12f6b630a1191ae05dd354/topics/multiplatform-samples.md (pinned, fetched 2026-12-10)

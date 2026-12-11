@@ -16,6 +16,7 @@ platforms:
       routes:
         github-pr-review:
           secret: "your-webhook-secret-here"
+          signature: github                    # accept only X-Hub-Signature-256 on this route
           toolsets: ["terminal", "web"]   # required for gh pr diff (default hermes-webhook toolset has no terminal)
           events:
             - pull_request
@@ -62,6 +63,7 @@ curl -s -X POST http://localhost:8644/webhooks/github-pr-review \
 | `rate_limit` | int (30) | Requests per minute per route |
 | `max_body_bytes` | int (1048576) | Payload size limit |
 | `routes.<name>.secret` | string | HMAC secret for this route |
+| `routes.<name>.signature` | string | Pins the accepted signature scheme (`github`, `gitlab`) |
 | `routes.<name>.events` | list | `X-GitHub-Event` values to accept; empty = all |
 | `routes.<name>.prompt` | string | Template; `{field}` / `{nested.field}` resolve from payload |
 | `routes.<name>.skills` | list | Only the first found skill is loaded |
@@ -82,10 +84,10 @@ filters:
 - `{field}` / `{nested.field}` are the only substitutions; no Jinja2 or conditionals.
 - Prefer `filters` over prompt-level "stop" instructions: the agent still runs and consumes tokens for every `pull_request` event.
 - Use `deliver: log` when testing; `hermes webhook test <name>` works only for dynamic subscriptions, not `config.yaml` routes.
-- GitLab: uses `X-Gitlab-Token` (plain match); filter with `X-GitLab-Event` values like `Merge Request Hook`; payload fields differ (`{object_attributes.title}`, `{object_attributes.iid}`).
+- GitLab: authenticates with `X-Gitlab-Token` (plain match) or, when a signing token is configured, a Standard Webhooks `webhook-signature`; set the route's pin to `signature: gitlab` (a route left at `signature: github` rejects every GitLab delivery with `404`, even with the correct secret); filter with `X-GitLab-Event` values like `Merge Request Hook`; payload fields differ (`{object_attributes.title}`, `{object_attributes.iid}`).
 - Never use `INSECURE_NO_AUTH` in production. Duplicate deliveries are deduplicated by a 1-hour idempotency cache keyed on `X-GitHub-Delivery`, then `X-Request-ID`.
-- Troubleshooting: `401 Invalid signature` (secret mismatch), `404 Unknown route` (route key vs URL), `429` (rate limit), no comment (`gh` missing or unauthenticated). GitHub's Recent Deliveries tab shows exact requests and responses. Ignored events (e.g. `ping`) log only at DEBUG.
-- Source: https://hermes-agent.nousresearch.com/docs/guides/webhook-github-pr-review (pinned to v0.23.1)
+- Troubleshooting: `404 Unknown route` (route key vs URL, or a secret mismatch: a bad signature gets the same 404 so route names can't be probed; the gateway log says `Invalid signature`), `429` (rate limit), no comment (`gh` missing or unauthenticated). GitHub's Recent Deliveries tab shows exact requests and responses. Ignored events (e.g. `ping`) log only at DEBUG.
+- Source: https://hermes-agent.nousresearch.com/docs/guides/webhook-github-pr-review (v1.0.0, retrieved 2026-12-09)
 
 ## Related
 

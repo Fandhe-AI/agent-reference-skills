@@ -101,7 +101,7 @@ await emitTo('main', 'frontend-loaded', { loggedIn: true, token: 'authToken' });
 - `once` removes the listener after the first event.
 - `EventTarget` `App` means listeners registered with `app.listen` on the Rust side.
 - Tauri (Rust core + system WebView). Not Electron's IPC events; see the electron skill for Electron.
-- Source: `tauri-apps/tauri@tauri-v2.12.4` `packages/api/src/event.ts`.
+- Source: `tauri-apps/tauri@tauri-v2.13.0` `packages/api/src/event.ts` (unchanged since 2.12.4).
 
 ## Related
 

@@ -12,7 +12,17 @@ The OpenID configuration returns 404 when you set `scopes` without `openid`. To 
 
 The issuer keeps the scheme of your `baseURL`, or of `jwt.issuer` when you set it, so discovery, the authorization response `iss` parameter, and issued tokens report the same value. If a proxy terminates TLS in front of Better Auth, set `baseURL` to the public `https` URL.
 
-To publish fewer scopes, or more claims, than the server supports, set `advertisedMetadata`:
+To serve only OpenID Connect, set `requireOpenId`. A request to `/oauth2/authorize` that leaves out `openid`, or sends no `scope`, is then redirected to the client with `invalid_scope` instead of being served as plain OAuth. The redirect happens once the client and `redirect_uri` have passed validation; earlier failures use the server's error page. The option does not apply to device authorization requests. `openid` must also be in `scopes`, or the plugin fails at startup:
+
+```ts
+oauthProvider({
+  scopes: ["openid", "profile", "email"],
+  requireOpenId: true,
+  // ...
+});
+```
+
+To publish fewer scopes, more claims, or a different list of token endpoint authentication methods than discovery derives, set `advertisedMetadata`:
 
 ```ts
 oauthProvider({
@@ -23,6 +33,9 @@ oauthProvider({
       "sub", "iss", "aud", "exp", "iat", "sid", "scope", "azp",
       "name", "picture", "given_name", "family_name",
       "locale", "https://example.com/org",
+    ],
+    token_endpoint_auth_methods_supported: [
+      "none", "client_secret_basic", "client_secret_post", "private_key_jwt",
     ],
   },
 })
@@ -173,7 +186,8 @@ Delivery runs through `advanced.backgroundTasks.handler` when one is set, so a s
 | Name | Type | Description |
 | --- | --- | --- |
 | `scopes` | `string[]` | Must include `openid` for the OpenID configuration to be served. |
-| `advertisedMetadata` | `{ scopes_supported?, claims_supported? }` | Overrides what discovery advertises. Every `scopes_supported` value must be in `scopes`. |
+| `requireOpenId` | `boolean` | Requires `openid` on every `/oauth2/authorize` request; otherwise redirects with `invalid_scope`. Default `false`. |
+| `advertisedMetadata` | `{ scopes_supported?, claims_supported?, token_endpoint_auth_methods_supported? }` | Overrides what discovery advertises. Every `scopes_supported` value must be in `scopes`. |
 | `customIdTokenClaims` | `({ user, scopes, metadata })` | Additive ID token claims; protocol-reserved names are stripped. |
 | `customUserInfoClaims` | `({ user, scopes, requestedClaims, jwt })` | UserInfo claims; replace same-named standard claims except `sub`. |
 | `pairwiseSecret` | `string` | At least 32 characters. Enables pairwise `sub` for clients with `subject_type: "pairwise"`. Treat as permanent. |
@@ -182,7 +196,13 @@ Delivery runs through `advanced.backgroundTasks.handler` when one is set, so a s
 
 ## Notes
 
-- Source: https://www.better-auth.com/docs/plugins/oauth-provider/openid-connect (better-auth v1.7.23 docs)
+- `token_endpoint_auth_methods_supported` (v1.7.30 docs) replaces the derived list in both discovery documents, so list every method you want clients to see. Unset, `none` appears only when `allowUnauthenticatedClientRegistration` is `true` or an extension contributes client discovery; a provider that keeps registration protected but accepts public clients you create yourself would otherwise omit `none`, and clients that follow RFC 8414 §2 would conclude that public clients are unsupported, so include `none` to say otherwise. Every listed method must be one the server supports, including methods a companion plugin adds through `extendOAuthProvider`; the list cannot be empty or repeat a method, or the plugin fails at startup, and an unsupported method throws when discovery metadata is built. The option changes only what discovery advertises: it does not change which clients the token endpoint accepts, does not open `/oauth2/register`, and leaves the introspection and revocation lists unchanged.
+- A request with `acr_values` that cannot be satisfied (an essential `claims.id_token.acr` request that does not allow `"0"`) ends with an `access_denied` error on the redirect to the client; the Unmet Authentication Requirements specification says the provider SHALL return `unmet_authentication_requirements`, and Better Auth returns `access_denied`. With `disableJwtPlugin: true` the OpenID configuration omits `jwks_uri` (there are no keys to publish) and lists `["HS256"]` in `id_token_signing_alg_values_supported`, although OIDC Discovery §3 marks `jwks_uri` as required.
+- UserInfo: a `null` or unset value is omitted, not returned as `null`, but an empty string is returned as is (a user whose `name` is `""` gets `name: ""`), although OIDC Core §5.3.2 says a claim that is not returned should be omitted and not be present with a null or empty string value. Better Auth reads only the claim names under `claims.userinfo`: it ignores `essential`, `value`, and `values` there, and ignores `claims.id_token` requests except `acr`, including a `value` on `sub` (OIDC Core §5.5.1 and §3.1.2.2 say a mismatch on `sub` must cause the authentication to fail), so a client that requests a specific `sub` must check the `sub` it receives.
+- Pairwise subjects: the calculation assumes that user IDs contain no dot (OIDC Core §8.1 requires different sector identifiers to produce different subject values, and a dot in a user ID can break that). The built-in ID generators (the default, `uuid`, and `serial`) never produce a dot; if a custom `advanced.database.generateId` or your database assigns user IDs, make sure they contain none when you use pairwise subjects. OIDC Core §8.1 and Registration §2 say a provider that uses pairwise subjects should use `sector_identifier_uri`; Better Auth does not read it and rejects a registration that would need it instead of deriving a `sub` from the wrong sector.
+- RP-initiated logout: an `id_token_hint` that fails validation gets one of these answers. On a browser navigation with a current session, the user sees the confirmation page as when no hint is sent, and if the request carries a `client_id` and a registered `post_logout_redirect_uri` the redirect happens after the user confirms. In any other case the endpoint returns 401 `invalid_token`, as JSON or, for a browser navigation, as an error page, without redirecting. When no client is found, the second answer is 400 `invalid_client` and the confirmation ends without a redirect. A disabled client gets 400 `invalid_client`, and a client without `enable_end_session` gets 401 `invalid_client`, before the hint is checked. RP-Initiated Logout §4 says the provider must not redirect to the client when it detects an error in the request; Better Auth redirects after the user confirms.
+- Back-channel logout / refresh tokens: introspection and UserInfo reject the revoked access tokens, but a resource server that verifies JWT access tokens locally keeps accepting them until they expire, and an opaque access token issued by a refresh that runs while sign-out is in progress can also stay active until it expires on databases that enforce the session foreign key. Device authorization grant tokens are not tied to a session, so sign-out does not end them. A new grant gets a refresh token only when it includes `offline_access`, and that token survives the end of the session; RFC 10017 §6.3.2.3 says authorization servers should link a browser-based app's refresh token lifetime to the user's authenticated session, and the provider has no option that binds every refresh token to the session. A browser-based app whose tokens must end with the session can omit `offline_access` (no refresh token; it must authorize again when its access token expires) or keep its tokens on a server that handles back-channel logout.
+- Source: https://www.better-auth.com/docs/plugins/oauth-provider/openid-connect (better-auth v1.7.30 docs)
 - Changed in 1.7: custom ID-token claims cannot override protocol claims (issuer, subject, audience, expiry, nonce, session binding, `auth_time`, `acr`, `amr`, `azp`); ID tokens report `acr: "0"`; ID tokens no longer carry profile / email scope claims (read them from UserInfo); a custom `jwt.sign` callback must match `keyPairConfig.alg`.
 - Changed in 1.7: `/oauth2/end-session` also accepts form-encoded `POST` and may require browser confirmation; userinfo accepts form-encoded requests and the token in a form body but not in both header and body; sign-out revokes session-bound tokens.
 - UserInfo: `profile` -> `name`, `picture`, `given_name`, `family_name`; `email` -> `email`, `email_verified`. Expired / revoked / ended-session tokens return `401 invalid_token`.

@@ -1,7 +1,7 @@
 ---
 name: apple-distribution
 description: >
-  App Store Connect API 4.6 (REST) アプリ配布リファレンス。JWT 認証, Retention Messaging, Apps, Builds, Bundle IDs,
+  App Store Connect API 4.6.1 (REST) アプリ配布リファレンス。JWT 認証, Retention Messaging, Apps, Builds, Bundle IDs,
   Certificates, Devices, Provisioning Profiles, TestFlight (Beta Groups / Testers), Sandbox Testers,
   App Review, In-App Purchases, Subscriptions, Promotional Offers, Sales Reports, Webhooks,
   Xcode Cloud, Alternative Distribution, Game Center, Custom Product Pages, Phased Release, Analytics。
@@ -10,7 +10,7 @@ user-invocable: false
 
 本スキルは **App Store Connect API (REST)** を中心としたアプリ配布・収益化のリファレンスです。JWT 認証から TestFlight ベータ配布、In-App Purchases・Subscriptions の管理、売上レポートの取得まで網羅しています。
 
-対象バージョン: App Store Connect API 4.6（2026-11-14 取得。4.5.1 以前のページは 2026-10-16 取得のまま、Apple DocC JSON 出典: https://developer.apple.com/documentation/appstoreconnectapi ）。
+対象バージョン: App Store Connect API 4.6.1（2026-11-18 公開、2026-12-10 取得。変更は multiseat の招待ホスト・ボリューム価格帯・価格変更プレビュー・年齢レーティング属性で、`release-notes.md` / `apps.md` / `app-infos.md` / `subscriptions.md` に反映。4.6 は 2026-11-14 取得、4.5.1 以前のページは 2026-10-16 取得のまま、Apple DocC JSON 出典: https://developer.apple.com/documentation/appstoreconnectapi ）。
 
 ## ディレクトリ構成
 

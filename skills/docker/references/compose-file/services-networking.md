@@ -1,5 +1,5 @@
 ---
-source: https://docs.docker.com/reference/compose-file/services/#networks
+source: https://docs.docker.com/reference/compose-file/container-spec/#networks
 ---
 
 # services: networks / ports / dns / hosts
@@ -127,7 +127,7 @@ are not affected.
 > `use_service_name_alias` only affects name resolution. It does not isolate the network. Containers attached
 > to it can still reach the service by IP address or by any of its aliases.
 
-- Source: https://docs.docker.com/reference/compose-file/services/#use_service_name_alias (docker/docs @ 553482c, retrieved 2026-11-14 JST)
+- Source: https://docs.docker.com/reference/compose-file/container-spec/#use_service_name_alias (docker/docs @ ae91be2, retrieved 2026-12-10 JST)
 
 ### `network_mode`
 
@@ -309,6 +309,7 @@ Sets a MAC address for the service container. Available with Docker Compose 2.24
 
 - Services without explicit `networks` join the implicit `default` network and reach each other by service name; `links` is not required for communication.
 - Docker Compose (container orchestration), not Jetpack Compose: see android-compose-ui / android-compose-components / android-compose-graphics-animation.
+- Source: https://docs.docker.com/reference/compose-file/container-spec/ (docker/docs @ ae91be2, retrieved 2026-12-10 JST). The official `services` page was split: its attributes are now documented on the Container specification (`/reference/compose-file/container-spec/`, attributes shared by services, jobs and `pre_start` init containers), the Workload specification (`/reference/compose-file/workload-spec/`, `build` / `depends_on` / `expose` / `extends` / `healthcheck` / `ports` / `profiles` / `stdin_open` / `tty`) and `/reference/compose-file/services/` (`attach`, `container_name`, `deploy`, `develop`, `external_links`, `links`, `post_start`, `pre_start`, `pre_stop`, `provider`, `restart`, `scale`). Earlier `source:` anchors under `/services/#...` no longer resolve to these attributes.
 
 ## Related
 

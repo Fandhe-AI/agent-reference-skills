@@ -75,7 +75,6 @@ Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/Hosting
 - Corrected from the official docs: the source says "Redirects and rewrites ** -"; the space inside the closing emphasis marker was moved outside it (MD037).
 - Corrected from the official docs: the source says "Deploy with S3 ** page"; the space inside the closing emphasis marker was moved outside it (MD037).
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/HostingWebsiteOnS3Setup.html (retrieved 2026-12-02): the source page has no code, so the sample `index.html` that a bucket deployed to Amplify Hosting can hold is borrowed from the page "Tutorial: Configuring a static website on Amazon S3" of this skill.
-- Caution: deployment to Amplify Hosting is charged by Amplify's pricing model and creates a public HTTPS URL for the website; Amplify Hosting is not available in every Region where Amazon S3 is available, and changes to the bucket are not detected automatically (see the callouts).
 
 ## Related
 

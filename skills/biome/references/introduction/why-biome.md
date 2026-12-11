@@ -22,21 +22,21 @@ biome migrate prettier
 
 | Principle | Summary |
 | --- | --- |
-| One package | Only `@biomejs/biome` is needed, with shared configuration and no separate ignore file. Biome parses each file once and hands the same context to the formatter, linter, and assist actions, so a lint fix never produces code that the formatter rewrites, nor vice versa |
+| One package | Only `@biomejs/biome` is needed, with shared configuration and no separate ignore file. Biome parses each file once and hands the same context to the formatter, linter, and assist actions, so a lint fix never produces code that the formatter then rewrites, and the formatter never produces code that a lint fix rewrites |
 | Fast by default | Written in Rust (no dependency on Node.js). On the official benchmark, Biome formats about 25 times faster than Prettier and lints about 15 times faster than ESLint |
 | Zero configuration to start | Works right after installing. Run `biome init` to create `biome.json` for finer control. The formatter follows the same option philosophy as Prettier; the linter rules can be enabled or disabled individually, by group, or by domain |
-| Informative and actionable | Every lint rule rests on three pillars: explain the error, explain why it is a problem, and tell you what to do about it |
+| Informative and actionable | Every lint rule rests on three pillars: explain the error, explain why it is a problem, and tell you what to do about it. If a rule does not live up to this, open an issue |
 | Built for the editor | First-party language server, with official extensions for VS Code, IntelliJ, and Zed. Works while you type, even on malformed code |
-| Compatible with what you already use | The formatter matches Prettier's output in 97% of cases. `biome migrate eslint` / `biome migrate prettier` write the equivalent `biome.json` from your existing configuration |
+| Compatible with what you already use | The formatter matches Prettier's output in 97% of cases. `biome migrate eslint` / `biome migrate prettier` read the existing configuration and, with `--write`, write the equivalent settings to your `biome.json` |
 
 ## Notes
 
 - The rule count is rendered by a generated component on the official page; no number is recorded here.
 - Benchmark figures come from the official benchmark repository (biomejs/benchmark).
-- Source: https://biomejs.dev/introduction/why-biome/
+- Source: https://biomejs.dev/introduction/why-biome/ (website commit 7e55b3de, 2.6.10, fetched 2026-12-10)
 
 ## Related
 
 - [comparison-with-other-tools](./comparison-with-other-tools.md)
-- [option-philosophy](../formatter/option-philosophy.md)
+- [option-philosophy](../formatter/option-philosophy.md) (official: `/guides/formatter#why-biome-has-few-options`)
 - [migrate-eslint-prettier](../guides/migrate-eslint-prettier.md)

@@ -56,6 +56,8 @@ class Builder {
 - Query device-supported qualities with `QualitySelector.getSupportedQualities(cameraInfo)` before building a `qualitySelector` for a specific position.
 - Requires `RECORD_AUDIO` permission if audio is enabled on the resulting `PendingRecording` — see `PendingRecording`/`Recording`.
 - Artifact: `androidx.camera:camera-video`.
+- CameraX 1.7.0: `Quality.QHD` (2560x1440) and `GroupableFeatures.QHD_RECORDING` were added; `Recorder.Builder.setVideoMimeType(String)` / `setAudioMimeType(String)`, `setTargetAudioChannelCount(int)` and `setTargetAudioEncodingBitRate(int)` were added (checked in camera-video-1.7.0-sources.jar); `Recorder.getSupportedVideoMimeTypes()` is experimental (`@ExperimentalMimeTypeApi`). `VideoCapture.setMirrorMode(int)` can update the mirror mode dynamically.
+- Source: https://developer.android.com/jetpack/androidx/releases/camera (CameraX 1.7.0 release notes, 2026-11-18; retrieved 2026-12-10)
 
 ## Related
 

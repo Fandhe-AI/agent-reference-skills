@@ -38,6 +38,7 @@ Rules set a severity per issue type. Start by setting all types to `"warn"`, the
 | `--workspace` | CLI option | Scope a pass to a workspace; accepts multiple workspaces and glob patterns. |
 | `--production` | CLI flag | Limits analysis to shipped code, deferring tests and tooling. |
 | `--max-issues` | CLI option | Budget: CI fails only when the count exceeds the number (e.g. `knip --max-issues 50`). |
+| `--suppress-all` | CLI flag | Write the suppressions file so CI fails only on new issues (see Bulk Suppressions). |
 | `--no-exit-code` | CLI flag | Run report-only while still triaging. |
 | `@lintignore` / `@internal` | JSDoc tags | Tag an export with `/** @lintignore */` and exclude the tag via `knip --tags=-lintignore` (or `tags` in knip.json); `@internal` exports are only exempted in production mode (`--production`). See JSDoc & TSDoc Tags. |
 | `ignoreExportsUsedInFile` | config option | For internal-only exports. |
@@ -50,9 +51,9 @@ Rules set a severity per issue type. Start by setting all types to `"warn"`, the
 - Focus on one issue type at a time: clear one type, commit, then move to the next.
 - As each `"warn"` type reaches zero, set it to `"error"`.
 - Add Knip to CI as soon as you have a baseline, so new clutter is caught in review. Marking cleaned types `"error"` and the rest `"warn"` makes CI fail only on finished types.
-- Other ways to stage CI: workspace by workspace in a monorepo (`--workspace`), production first (`--production`), a budget (`--max-issues`), or report-only (`--no-exit-code`).
+- Other ways to stage CI: workspace by workspace in a monorepo (`--workspace`), production first (`--production`), a budget (`--max-issues`), suppressing existing issues (`--suppress-all`), or report-only (`--no-exit-code`).
 - Prefer a specific, documented signal over a blanket `ignore`.
-- Source: https://knip.dev/guides/adopt-gradually (page unchanged between knip@6.41.0 and knip@6.45.1 docs; `packages/docs/src/content/docs/guides/adopt-gradually.md`).
+- Source: https://knip.dev/guides/adopt-gradually (knip@6.55.0 docs, retrieved 2026-12-10)
 
 ## Related
 

@@ -31,7 +31,7 @@ export async function getProfileDTO(slug: string) {
 | Component-level data access | data fetching approach | Direct database queries in Server Components; fastest to prototype, easiest to leak data |
 | `experimental_taintObjectReference` / `experimental_taintUniqueValue` | React Taint APIs | Prevent tainted objects/values from being passed to the client; enabled via `experimental.taint` in `next.config.js` |
 | `server-only` package | import marker | Causes a build error if a server-only module is imported into a Client Component |
-| `serverActions.allowedOrigins` | `next.config.js` option | List of safe origins allowed to invoke Server Actions behind reverse proxies |
+| `experimental.serverActions.allowedOrigins` | `next.config.js` option | Array of additional trusted hosts allowed to invoke Server Actions behind reverse proxies or multi-layered backends (v16.5.1 docs write the option as `experimental.serverActions.allowedOrigins`) |
 
 ## Notes
 

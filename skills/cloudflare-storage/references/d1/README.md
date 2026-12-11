@@ -12,7 +12,7 @@
 | Define foreign keys | Foreign key constraints, actions, deferring | [foreign-keys.md](./foreign-keys.md) |
 | Query JSON | SQLite JSON functions and operators | [query-json.md](./query-json.md) |
 | Generated columns | VIRTUAL and STORED generated columns | [generated-columns.md](./generated-columns.md) |
-| Wrangler commands | `wrangler d1` commands and flags | [wrangler-commands.md](./wrangler-commands.md) |
+| D1 CLI commands | `cf d1` and `wrangler d1` commands and flags | [cli-commands.md](./cli-commands.md) |
 | Query a database | Binding API, REST API and Wrangler ways to query | [query-d1.md](./query-d1.md) |
 | Import and export data | Import SQL files, convert SQLite dumps, export | [import-export-data.md](./import-export-data.md) |
 | Local development | `wrangler dev`, Miniflare, `unstable_dev` testing | [local-development.md](./local-development.md) |
@@ -27,6 +27,7 @@
 | Backups (Legacy) | Snapshot backups for alpha databases | [backups-legacy.md](./backups-legacy.md) |
 | Debug D1 | Error list, automatic retries, binding timeouts | [debug-d1.md](./debug-d1.md) |
 | Metrics and analytics | Dashboard metrics, GraphQL API, `d1 insights` | [metrics-analytics.md](./metrics-analytics.md) |
+| Index recommendations | D1 Insights index recommendations (`cf d1 insights recommendations`, REST API, setting) | [index-recommendations.md](./index-recommendations.md) |
 | Find slow and expensive queries | Locate costly queries and fix with index, cache, batch | [find-expensive-queries.md](./find-expensive-queries.md) |
 | Billing | Billable usage metrics and notifications | [billing.md](./billing.md) |
 | Audit Logs | Logged D1 configuration operations | [audit-logs.md](./audit-logs.md) |
@@ -37,4 +38,3 @@
 | Data security | Encryption at rest and in transit | [data-security.md](./data-security.md) |
 | FAQs | Condensed pricing and limits questions | [faq.md](./faq.md) |
 | Glossary | D1 terminology | [glossary.md](./glossary.md) |
-| Community projects | Community ORMs, query builders and tools | [community-projects.md](./community-projects.md) |

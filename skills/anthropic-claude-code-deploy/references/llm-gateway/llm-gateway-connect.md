@@ -1,4 +1,4 @@
-<!-- source: https://code.claude.com/docs/en/llm-gateway-connect.md / last verified: 2026-11-14 -->
+<!-- source: https://code.claude.com/docs/en/llm-gateway-connect.md / last verified: 2026-12-10 -->
 
 # Connect Claude Code to an LLM gateway
 
@@ -29,6 +29,7 @@ Or persist in a settings file (`~/.claude/settings.json` or `.claude/settings.lo
 | `ANTHROPIC_AUTH_TOKEN` | env var | Set when gateway team says "bearer token" or "Authorization header"; sent as `Authorization: Bearer` |
 | `ANTHROPIC_API_KEY` | env var | Set when gateway team says "API key" or "x-api-key"; sent as `x-api-key` |
 | `apiKeyHelper` | settings | Command that prints the current credential to stdout; use when the credential rotates or comes from a vault. Cached 5 minutes by default (`CLAUDE_CODE_API_KEY_HELPER_TTL_MS`), re-run on HTTP 401 |
+| `customHeadersHelper` | settings | Command that prints a JSON object of HTTP headers, for a short-lived token in an extra header (v2.1.341+). For a credential in `Authorization` or `x-api-key`, use `apiKeyHelper` instead |
 | `ANTHROPIC_CUSTOM_HEADERS` | env var | One `Name: Value` pair per line, for a gateway that needs a tenant/routing header in addition to the credential |
 | `CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY` | env var | Queries gateway `/v1/models` at startup and adds returned names to the `/model` picker (requires v2.1.129+) |
 | `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC` | env var | Turns off background traffic (version checks, telemetry, model discovery) outside the gateway path; also disables auto-updates |
@@ -41,7 +42,7 @@ Or persist in a settings file (`~/.claude/settings.json` or `.claude/settings.lo
 - A gateway credential variable takes precedence over a saved claude.ai login; run `/logout` to clear a saved login so only the gateway credential remains.
 - Each surface needs separate configuration: VS Code extension uses `claudeCode.environmentVariables`; the desktop app uses its own third-party inference configuration (not `ANTHROPIC_BASE_URL`); GitHub Actions reads `ANTHROPIC_BASE_URL`/`ANTHROPIC_CUSTOM_HEADERS` from workflow `env`; the Agent SDK passes environment variables to the spawned Claude Code process; Slack, web, and Remote Control are Anthropic-hosted and always use Anthropic's API (not part of a gateway deployment).
 - Includes a troubleshooting table for common errors: auth-conflict warnings, `401`s, `apiKeyHelper` failures, connection-refused errors, malformed `HTTP 200` responses, `400`s naming `context_management`/`thinking`/`adaptive`, gateway-enforced context-limit errors, missing models in the picker, fast-mode unavailability behind gateways, and TLS/WAF-related `403`s.
-- Source: https://code.claude.com/docs/en/llm-gateway-connect.md, fetched 2026-11-14
+- Source: https://code.claude.com/docs/en/llm-gateway-connect.md, fetched 2026-12-10
 
 ### Additional details (2026-11-14)
 

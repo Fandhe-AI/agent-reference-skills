@@ -156,7 +156,7 @@ class MyAgent extends Agent {
 | `baseDelayMs` | `number` | `100` | Base backoff delay; > 0 and <= `maxDelayMs` |
 | `maxDelayMs` | `number` | `3000` | Delay cap; > 0 |
 | `shouldRetry` | `(err, nextAttempt) => boolean` | retry all errors | Only on `this.retry()`; return `false` to stop |
-| MCP `retry` | `RetryOptions` | 3 attempts, 500ms base, 5s max | Applies to MCP connection/reconnection, persisted across hibernation and OAuth completion |
+| MCP `retry` | `RetryOptions` | 3 attempts, 500ms base, 5s max | Quick attempts per connection; persisted and used for adding the server, restoring it after hibernation, establishing it after OAuth completes, and `reconnectMcpServer()` |
 
 Backoff: `delay = random(0, min(2^attempt * baseDelayMs, maxDelayMs))`. With defaults: attempt 1 upper bound 200ms, attempt 2 400ms.
 
@@ -168,7 +168,9 @@ Backoff: `delay = random(0, min(2^attempt * baseDelayMs, maxDelayMs))`. With def
 - Options are validated eagerly (`retry.maxAttempts must be >= 1`, `retry.baseDelayMs must be > 0`, integer check, `baseDelayMs <= maxDelayMs` after resolving class defaults). E.g. `{ baseDelayMs: 5000 }` throws because the default `maxDelayMs` is 3000.
 - Schedules: after all attempts fail the error is logged and routed through `onError()`; one-time schedules are still removed and cron/interval rescheduled. Queues: the task is dequeued after exhaustion.
 - Limitations: no dead-letter queue, delays block the agent (awake but idle), queue retries are head-of-line blocking, no circuit breaker, `shouldRetry` unavailable for `schedule()`/`queue()` (functions cannot be serialized).
+- If the MCP connection attempts all fail, the server is `failed` until you call `reconnectMcpServer()` (see the Failures and reconnecting section of https://developers.cloudflare.com/agents/model-context-protocol/apis/client-api/).
 - For long outages combine `this.retry()` with `this.schedule()` re-scheduling.
+- Source: https://developers.cloudflare.com/agents/agent-class/retries/ (cloudflare-docs production 9849621, fetched 2026-12-09)
 
 ## Related
 

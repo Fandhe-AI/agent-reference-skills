@@ -1,6 +1,6 @@
 # Adapters API Reference
 
-Reference for the two `NextAdapter` interface methods: `modifyConfig` and `onBuildComplete`.
+Reference for the `NextAdapter` interface methods: `modifyConfig`, `getCapabilities`, and `onBuildComplete`.
 
 ## Signature / Usage
 
@@ -9,6 +9,8 @@ async modifyConfig(
   config: NextConfigComplete,
   context: { phase: string; nextVersion: string; projectDir: string }
 ): Promise<NextConfigComplete>
+
+getCapabilities(context: { config: NextConfigComplete }): NextAdapterCapabilities
 
 async onBuildComplete(context: {
   routing: RoutingInfo
@@ -30,6 +32,7 @@ async onBuildComplete(context: {
 | context.phase | string | Current build phase (`modifyConfig`). |
 | context.nextVersion | string | Version of Next.js being used. |
 | context.projectDir | string | Absolute path to the Next.js project directory (`modifyConfig`). |
+| context.config (`getCapabilities`) | NextConfigComplete | The final Next.js configuration, with `modifyConfig` applied. |
 | context.routing | object | Routing phases/metadata: `beforeMiddleware`, `middlewareMatchers` (middleware matcher definitions for this build, used to decide whether middleware is invoked for a request), `beforeFiles`, `afterFiles`, `dynamicRoutes`, `onMatch`, `fallback`, `shouldNormalizeNextData`, `rsc`. |
 | context.outputs | AdapterOutputs | Build outputs organized by type. |
 | context.projectDir | string | Absolute path to the Next.js project directory. |
@@ -41,6 +44,9 @@ async onBuildComplete(context: {
 ## Notes
 
 - `modifyConfig` runs for any CLI command that loads `next.config.js`.
+- `getCapabilities` is optional and synchronous; it is called before Next.js creates the adapter outputs. It returns an object of optional capabilities; an omitted or `false` capability keeps the default output behavior.
+  - `supportsHtmlLimitedBotPrerenders`: the target honors the configured `htmlLimitedBots` pattern when serving prerendered pages, so matching user agents receive complete metadata in the initial HTML `<head>`. Next.js then omits the user agent condition from `config.bypassFor` on prerender outputs.
+  - `supportsPrerenderMethodBypass`: the target supports HTTP method conditions in prerender cache bypass rules. Next.js then replaces the Server Action header and multipart conditions in `config.bypassFor` with one `{ type: 'method', value: 'POST' }` condition.
 - `onBuildComplete` runs once after the build process completes.
 
 ## Related

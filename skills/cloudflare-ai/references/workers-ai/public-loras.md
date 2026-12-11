@@ -63,6 +63,7 @@ const answer = await env.AI.run("@cf/mistral/mistral-7b-instruct-v0.1", {
 - Use the prompt template the LoRA was trained on (see the linked Hugging Face repos: predibase/magicoder, predibase/jigsaw, predibase/cnn).
 - Compatible model IDs are copied from the source; confirm they are still listed in the model catalog before relying on them.
 - Adapted from the official docs: a `Content-Type: application/json` header is added so the body is parsed as JSON, and the long article text in the Binding example's prompt is replaced by a placeholder.
+- `cf` CLI: `cf ai finetunes public list` lists public LoRAs; `cf ai run @cf/mistral/mistral-7b-instruct-v0.1 --body '{"messages": [{"role": "user", "content": "..."}], "lora": "cf-public-magicoder"}'` runs one. Source: https://developers.cloudflare.com/workers-ai/features/fine-tunes/public-loras/ (cloudflare-docs production e254aca, retrieved 2026-12-10).
 
 ## Related
 

@@ -105,7 +105,7 @@ app.whenReady().then(() => {
 | `privileges.bypassCSP` | boolean (optional) | Default false. |
 | `privileges.allowServiceWorkers` | boolean (optional) | Default false. |
 | `privileges.supportFetchAPI` | boolean (optional) | Default false. |
-| `privileges.corsEnabled` | boolean (optional) | Default false. |
+| `privileges.corsEnabled` | boolean (optional) | Whether the scheme can be loaded across origins. When true, contents served over the scheme are readable from any origin, so only enable it for schemes whose contents are safe to expose. When false, the scheme can not be loaded across origins. Default false. |
 | `privileges.stream` | boolean (optional) | Default false. |
 | `privileges.codeCache` | boolean (optional) | Enable V8 code cache for the scheme, only works when `standard` is also set to true. Default false. |
 | `privileges.allowExtensions` | boolean (optional) | Allow Chrome extensions to be used on pages served over this protocol. Default false. |
@@ -160,6 +160,7 @@ app.whenReady().then(() => {
 
 ## Notes
 
+* Source: https://raw.githubusercontent.com/electron/electron/v45.7.0/docs/api/structures/custom-scheme.md (tag v45.7.0, retrieved 2026-12-10). `corsEnabled` description was expanded since v45.3.2.
 * Source pages (https://www.electronjs.org/docs/latest/api/structures/<name>): protocol-request, protocol-response, protocol-response-upload-data, protocol-route, protocol-source, custom-scheme, upload-data, upload-file, upload-raw-data, post-body, mime-typed-buffer, file-path-with-headers.
 * `ProtocolSource` and `ProtocolRoute` are used by the _Experimental_ `protocol.registerSource`.
 * `ProtocolRequest` / `ProtocolResponse` are used by the deprecated `protocol.register*Protocol` / `protocol.intercept*Protocol` methods; `UploadData` is also exposed by `webRequest.onBeforeRequest` / `onBeforeSendHeaders`.

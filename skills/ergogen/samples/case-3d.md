@@ -45,4 +45,4 @@ cases:
 - `shift: [x, y, z]` translates a part in 3D space after extrusion
 - `operation: subtract` performs a boolean difference, carving one solid out of another
 - Prefix a case name with `_` to make it a private helper (not written to output)
-- Output is a `.jscad` file; open in OpenJSCAD to preview and export STL
+- Output is a `.jscad` file (OpenJSCAD v1 script, not a mesh); open it in OpenJSCAD v1 to preview and export STL, or load the config in the web UI (https://ergogen.xyz), which lists `<name>.stl` for download while its STL Preview setting is on

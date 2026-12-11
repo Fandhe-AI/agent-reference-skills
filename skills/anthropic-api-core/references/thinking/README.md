@@ -10,3 +10,4 @@
 | Thinking in tool and multi-turn workflows | tool use の 2 ターン往復で thinking ブロックを正しく保持する worked example | [thinking-tool-workflows.md](./thinking-tool-workflows.md) |
 | Troubleshooting thinking | thinking の設定 400 エラー・空の thinking ブロック・max_tokens 停止・キャッシュミスの対処 | [thinking-troubleshooting.md](./thinking-troubleshooting.md) |
 | Thinking | thinking（推論）機能の概要。adaptive thinking と legacy extended-thinking の位置づけ | [thinking.md](./thinking.md) |
+| Per-message effort (beta) | mid-conversation system message の `output_config.effort` でキャッシュを保ったままターン途中で effort を変更 | [effort-per-message.md](./effort-per-message.md) |

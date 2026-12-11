@@ -733,7 +733,6 @@ cannot be remedied by CDK at this point. They are reproduced here for completene
 - Caution: the `--cloudformation-execution-policies arn:aws:iam::aws:policy/AdministratorAccess` and `--trust` options in the bootstrap examples are intentionally broad. Narrow the execution policies for real use, and trust only a pipeline account that deploys code you trust, as the page's own warning says.
 - Corrected from the official docs: `kms.Key.fromKeyArn` for `UsWest1BucketKeyArn` uses `sharedXRegionUsWest1KeyArn` (the source passes the bucket ARN), and the recovery workflow bootstraps with `--qualifier randchars1` (the source uses `random1234`, which does not match the synthesizer qualifier).
 - Corrected from the official docs: the `--trust` and `--trust-for-lookup` examples use the 12-digit account ID `111111111111` (the source shows an 11-digit value, which is not a valid account ID), and the feature flag key is `@aws-cdk/aws-iam:minimizePolicies` (the source shows a different key, which does not enable policy minimization).
-- Caution: account IDs such as `111111111111` in the examples are placeholders.
 - Distance: Docker-compatible replacements and container images are the docker skill. CDK is the AWS tool that synthesizes CloudFormation templates; Google Cloud IaC (Terraform / Infrastructure Manager) is the gcp-iac skill and CloudFormation template syntax is the aws-cloudformation skill.
 
 ## Related

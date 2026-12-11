@@ -51,7 +51,31 @@ class_name = "MyWorkflow"
 - `concurrency` cannot be combined with `script_name`; set it on the Worker that defines the Workflow. Limits are not applied in local development.
 - Each deploy sets the limit from the configuration: deploying without `concurrency.limit` removes it. To remove the limit, delete `concurrency` and run `wrangler deploy`.
 - Track `WORKFLOW_QUEUED` events in the metrics page to see instances waiting for capacity.
-- Source: https://developers.cloudflare.com/workflows/build/concurrency-limits/index.md (cloudflare-docs production 34d908a, fetched 2026-11-14)
+- Cloudflare CLI (`cf`): set it with `exports.workflow()` in `cloudflare.config.ts` and deploy with `cf deploy`; to remove the limit, delete `concurrency` from `exports.workflow()` and run `cf deploy`. Fields: https://developers.cloudflare.com/cf/projects/cloudflare-config/#declare-exports.
+
+```ts
+import { defineConfig, exports } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+export default defineConfig({
+  worker: {
+  	name: "my-worker",
+  	entrypoint,
+  	// Set this to today's date
+  	compatibilityDate: "2026-12-10",
+  	exports: {
+  		MyWorkflow: exports.workflow({
+  			name: "my-workflow",
+  			concurrency: {
+  				limit: 10,
+  			},
+  		}),
+  	},
+  },
+});
+```
+- In Wrangler, `concurrency` cannot be combined with `script_name`, and the limit requires Wrangler 4.127.0 or above.
+- Source: https://developers.cloudflare.com/workflows/build/concurrency-limits/index.md (cloudflare-docs production 9849621, fetched 2026-12-10)
 
 ## Related
 

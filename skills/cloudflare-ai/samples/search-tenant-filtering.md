@@ -118,6 +118,7 @@ curl "http://localhost:8787/?q=when+did+I+sign" -H "Authorization: Bearer <CUSTO
 - The range `$gte "<tenant>/"` and `$lt "<tenant>0"` is the "starts with" folder filter (`0` is the character after `/`), matching subfolders too.
 - This is the simpler option; the page recommends one instance per tenant when you need strong isolation or create and delete tenants at runtime.
 - Works with R2 and built-in storage.
+- `cf` CLI variant (official page updated 2026-12): the Worker config can be `cloudflare.config.ts` (`bindings.aiSearch({ name: "<instance>", dev: { remote: true } })` (an instance binding, because the code calls `search()` directly on the binding; a namespace binding `bindings.aiSearchNamespace(...)` requires `get(name)` first), `compatibilityDate` set) instead of the Wrangler file; create the project with `cf init <name>`, run `cf dev` (local URL usually `http://localhost:5173` instead of `http://localhost:8787`), `cf auth login`, and `cf deploy`; the Worker code is unchanged. Source: https://developers.cloudflare.com/ai-search/how-to/per-tenant-search/ (cloudflare-docs production e254aca, retrieved 2026-12-10).
 
 ## Related
 

@@ -11,6 +11,7 @@
 | Run Docker Compose services with GPU access | Reserve GPU devices for a Compose service via `deploy.resources.reservations.devices`. | [compose-gpu-support.md](./compose-gpu-support.md) |
 | Include | Incorporate another Compose file (local, OCI artifact, or Git) with `include`. | [compose-include.md](./compose-include.md) |
 | Use init containers in Compose | Run setup steps to completion before a service starts, using `pre_start`. | [compose-init-containers.md](./compose-init-containers.md) |
+| Run jobs in Compose (experimental) | Declare one-shot and cron-scheduled `jobs`, run them with `docker compose run`, and check each run. | [compose-jobs.md](./compose-jobs.md) |
 | Using lifecycle hooks with Compose | Run commands right after a container starts (`post_start`) or before it stops (`pre_stop`). | [compose-lifecycle-hooks.md](./compose-lifecycle-hooks.md) |
 | Merge Compose files | Layer a base `compose.yaml` with override files. | [compose-merge.md](./compose-merge.md) |
 | Networking in Compose | Isolate services with custom networks and join an external network. | [compose-networking.md](./compose-networking.md) |

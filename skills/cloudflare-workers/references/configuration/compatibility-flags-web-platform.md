@@ -20,6 +20,7 @@ Fetch, cache, and HTTP.
 
 | Flag to enable | Flag to disable | Default as of | Behavior |
 | --- | --- | --- | --- |
+| `fetch_redirect_error` | `no_fetch_redirect_error` | 2026-12-22 | `fetch()` and `Request` support `redirect: "error"` (all three WHATWG redirect modes: `follow`, `manual`, `error`). On a redirect status (`301`, `302`, `303`, `307`, `308`) `fetch()` rejects with a `TypeError` instead of following, even without a `Location` header; non-redirect `3xx` such as `300` and `304` resolve normally. Before `2026-12-22` add `fetch_redirect_error` to opt in; on or after it, add `no_fetch_redirect_error` to opt out. When disabled, `new Request(url, { redirect: "error" })` throws a `TypeError` immediately and `fetch(url, { redirect: "error" })` rejects before sending a request; a `Request` with `redirect: "error"` passed over RPC to a Worker without the flag throws a `TypeError` during deserialization. |
 | `cache_option_preserves_cache_control` | `cache_option_overrides_cache_control` | 2026-11-17 | `cache: "no-cache"` / `"no-store"` on a Request no longer overrides the origin response's `Cache-Control` when Cloudflare caches it. Per the Fetch standard `no-cache` forces revalidation and `no-store` bypasses the cache. To override origin `Cache-Control`, omit `cache` and set `cf.cacheControl`. |
 | `fetch_iterable_type_support` | `no_fetch_iterable_type_support` | 2026-02-19 | Sync and async iterables can be the body of a `fetch()` `Request` or `Response` and are iterated (streamed). Arrays are now iterated instead of stringified (breaking). |
 | `fetch_iterable_type_support_override_adjustment` | `no_fetch_iterable_type_support_override_adjustment` | 2026-01-15 | Sync iterables with a custom `toString` or `Symbol.toPrimitive` are not treated as iterables (handled as stringified objects). Refines `fetch_iterable_type_support`; auto-enabled when that flag is enabled after 2026-01-15. |
@@ -74,6 +75,7 @@ WebSocket.
 
 | Flag to enable | Flag to disable | Default as of | Behavior |
 | --- | --- | --- | --- |
+| `websocket_standard_url_and_extensions` | `websocket_legacy_url_and_extensions` | none | `WebSocket` follows the WebSockets standard in three places: `new WebSocket(url)` accepts `http:` and `https:` URLs and connects as `ws:` / `wss:` (previously a `SyntaxError` for any scheme other than `ws:` / `wss:`); `url` returns the URL as parsed by the URL standard (`new WebSocket("https://EXAMPLE.com").url` is `"wss://example.com/"`); once open, `protocol` and `extensions` are the empty string when the server selected none (previously `null`). A relative URL still throws a `SyntaxError`. |
 | `web_socket_auto_reply_to_close` | `web_socket_manual_reply_to_close` | 2026-04-07 | On a server Close frame the runtime replies with a Close frame and sets `readyState` to `CLOSED` before firing `close`; calling `close()` in the handler is ignored. `ws.accept({ allowHalfOpen: true })` restores half-open behavior (useful for proxying). `new WebSocket(...)` always auto-replies. |
 | `websocket_standard_binary_type` | `no_websocket_standard_binary_type` | 2026-03-17 | `WebSocket.binaryType` defaults to `"blob"` (binary frames arrive as `Blob`) instead of `"arraybuffer"`. Does not affect Durable Object hibernatable `webSocketMessage` (always `ArrayBuffer`). |
 | `websocket_close_reason_byte_limit` | `no_websocket_close_reason_byte_limit` | 2026-03-03 | `WebSocket.close()` throws a `SyntaxError` `DOMException` if `reason` exceeds 123 UTF-8 bytes. |
@@ -83,6 +85,7 @@ Web Crypto and compression.
 
 | Flag to enable | Flag to disable | Default as of | Behavior |
 | --- | --- | --- | --- |
+| `webcrypto_ed25519_spec_verify` | `no_webcrypto_ed25519_spec_verify` | 2027-01-12 | `crypto.subtle.verify()` with an Ed25519 key (including keys imported as the legacy `NODE-ED25519`) follows the Web Cryptography spec: it returns `false` if the public key or the first half of the signature (R) encodes a small-order point (previously accepted), and `false` if the signature is not 64 bytes (previously rejected with an `OperationError`). `node:crypto` is not affected. |
 | `webcrypto_modern_algorithms` | none | none | Enables the Workers subset of the Modern Algorithms in the Web Cryptography API draft: ML-KEM and ML-DSA, key encapsulation/decapsulation, `getPublicKey()`, `SubtleCrypto.supports()`, JWKs with the `AKP` key type. API may change. |
 | `crypto_preserve_public_exponent` | `no_crypto_preserve_public_exponent` | 2023-12-01 | RSA `publicExponent` is a `Uint8Array` (previously `ArrayBuffer`). |
 | `strict_crypto_checks` | `no_strict_crypto_checks` | 2023-08-01 | Extra Web Crypto checks: RSA key sizes multiples of 128 bits; imported RSA keys 256 to 16384 bits; public exponent limited to `[3, 17, 37, 65537]`; importing a public ECDH key with non-empty usages throws. |
@@ -101,7 +104,7 @@ Events, errors, language, and misc.
 | `expose_global_message_channel` | `no_expose_global_message_channel` | 2025-08-15 | Exposes `MessageChannel` and `MessagePort` globally. |
 | `set_event_target_this` | `no_set_event_target_this` | 2025-08-01 | Event handler `this` is the `EventTarget` the event is dispatched on (otherwise `undefined`). |
 | `pedantic_wpt` | `non_pedantic_wpt` | none | Strict Web Platform Tests compliance (initially `Event` and `EventTarget` only). No default date. |
-| `bind_asynclocalstorage_snapshot_to_request` | `do_not_bind_asynclocalstorage_snapshot_to` | 2025-06-16 | AsyncLocalStorage snapshots / bound functions are bound to the current request context and throw if called outside that request. |
+| `bind_asynclocalstorage_snapshot_to_request` | `do_not_bind_asynclocalstorage_snapshot_to-request` | 2025-06-16 | AsyncLocalStorage snapshots / bound functions are bound to the current request context and throw if called outside that request. |
 | `allow_eval_during_startup` | `disallow_eval_during_startup` | 2025-06-01 | `eval()` and `new Function(text)` are allowed during the Worker startup phase. |
 | `enable_navigator_language` | `disable_navigator_language` | 2025-05-19 | `navigator.language` is available (always `en` for now). |
 | `enable_weak_ref` | `disable_weak_ref` | 2025-05-05 | Enables `FinalizationRegistry` and `WeakRef`. Cleanup callbacks may run any time (even after the handler completes), cannot do I/O, are non-deterministic and may never run. |
@@ -131,6 +134,7 @@ Module system.
 - `html_rewriter_treats_esi_include_as_void_tag` is listed on the source page under both flag history and "Experimental flags" and has no default date.
 - Corrected from the official docs: for `blob_standard_mime_type` the official page says "When calling `response.blob.type()`", but `type` is a property of the `Blob` returned by `response.blob()`, not a method; the row now reads `(await response.blob()).type`.
 - Corrected from the official docs: for `urlsearchparams_delete_has_value_arg` the official page suggests `(key) => usp.delete(key)` as the `forEach` callback. `URLSearchParams.forEach` callbacks receive `(value, key)`, so the first parameter is the value; use a keys loop (`for (const key of [...new Set(usp.keys())]) usp.delete(key)`) to delete every key.
+- Source inconsistency: at the previous pin (docs commit `34d908a`) the source page named the disable flag of `bind_asynclocalstorage_snapshot_to_request` `do_not_bind_asynclocalstorage_snapshot_to`; the current source (docs commit `9849621`) names it `do_not_bind_asynclocalstorage_snapshot_to-request`. The table follows the current source; this was not checked against the workerd flag definition.
 - Node.js module flags are on the Node.js flags page; Durable Object, RPC, Python, and other product flags are on the platform page.
 
 ## Related

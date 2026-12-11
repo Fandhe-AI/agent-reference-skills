@@ -68,6 +68,9 @@ qmrestore <backup-file> <vmid> --bwlimit 51200
 - **Single-file restore** (PBS only): browse and download individual files from a backup without restoring the entire disk
 - Backup jobs can be scheduled in the web UI under Datacenter → Backup; retention policies are set per job
 - `--bwlimit` prevents backup/restore from saturating storage and impacting running guests
+- Guest identity (since 9.3): backups carry the guest `uid` in `meta`; restoring over an existing guest with a different `uid` is refused unless `allow-identity-mismatch` is set (web interface: "Allow restoring a backup of another guest"). Details, lifecycle table and mixed-version rules: [guest-identity.md](./guest-identity.md). The backup notes template accepts `{{uid}}`.
+- Failed restores can leave a locked guest, a locked container or a locked placeholder behind: remove the lock with `qm unlock` / `pct unlock`, remove a placeholder with `qm destroy` / `pct destroy` (check `pvesm list <storage> --vmid <vmid>` before using `--destroy-unreferenced-disks 1`), then restore again.
+- Source: https://pve.proxmox.com/pve-docs/chapter-vzdump.html#vzdump_restore_failed (pve-docs 9.3.1, git.proxmox.com pve-docs commit fd588bc, retrieved 2026-12-10)
 
 ## Related
 

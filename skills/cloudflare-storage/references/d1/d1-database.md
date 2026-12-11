@@ -25,7 +25,7 @@ class Default(WorkerEntrypoint):
 
 ### `prepare()`
 
-Prepares a query statement to be later executed.
+Creates a prepared statement without executing it. D1 rejects SQL transaction control statements when you execute the statement, not when you call `prepare()`.
 
 ```js
 const someVariable = `Bs Beverages`;
@@ -56,9 +56,9 @@ const stmt2 = db
 
 ### `batch()`
 
-Sends multiple SQL statements inside a single call to the database. This can have a huge performance impact as it reduces latency from network round trips to D1. D1 operates in auto-commit. Our implementation guarantees that each statement in the list will execute and commit, sequentially, non-concurrently.
+Sends multiple SQL statements in one call to D1, reducing network round trips. D1 runs the statements in order in one SQLite transaction and commits them together. If a statement fails or D1 cannot commit the transaction, none of the changes in the batch take effect.
 
-Batched statements are SQL transactions. If a statement in the sequence fails, then an error is returned for that specific statement, and it aborts or rolls back the entire sequence.
+D1 manages the transaction for you. Do not include SQL transaction control statements in a batch (see `sql-statements.md`).
 
 ```js
 const companyName1 = `Bs Beverages`;
@@ -98,6 +98,46 @@ console.log(batchResult[1].results);
   }
 ]
 ```
+
+#### Multi-write atomic `batch()`
+
+Use `env.DB.batch([...])` when multiple dependent writes must commit or roll back together. This example inserts an order, writes a ledger entry, and debits an account in one `batch()` call. It uses whole credits and assumes `orders.account_id` references `accounts(id)` and `accounts.balance` uses `INTEGER NOT NULL CHECK (balance >= 0)`. If the account does not exist or the debit would make its balance negative, a constraint fails and D1 rolls back the batch.
+
+```ts
+export interface Env {
+	DB: D1Database;
+}
+
+async function placeOrder(
+	env: Env,
+	orderId: string,
+	accountId: string,
+	amount: number,
+): Promise<Response> {
+	if (!Number.isSafeInteger(amount) || amount <= 0) {
+		return Response.json(
+			{ error: "Amount must be a positive safe integer" },
+			{ status: 400 },
+		);
+	}
+
+	const results = await env.DB.batch([
+		env.DB.prepare(
+			"INSERT INTO orders (id, account_id, amount) VALUES (?, ?, ?)",
+		).bind(orderId, accountId, amount),
+		env.DB.prepare(
+			"INSERT INTO ledger (order_id, account_id, delta) VALUES (?, ?, ?)",
+		).bind(orderId, accountId, -amount),
+		env.DB.prepare(
+			"UPDATE accounts SET balance = balance - ? WHERE id = ?",
+		).bind(amount, accountId),
+	]);
+
+	return Response.json({ ok: true, results });
+}
+```
+
+An `UPDATE` whose `WHERE` clause matches no rows still succeeds and does not cause D1 to roll back the batch. To check a condition and update a row in one statement, use a guarded `UPDATE ... WHERE ... RETURNING ...` (see `query-d1.md`).
 
 ### `exec()`
 
@@ -179,11 +219,14 @@ Returns `D1DatabaseSession`: an object with `prepare()` and `batch()` similar to
 
 ## Notes
 
-- `dump` only works on databases created during D1's alpha period. Check which version your database uses with `wrangler d1 info <DATABASE_NAME>`.
+- `dump` only works on databases created during D1's alpha period. Check which version your database uses with `cf d1 get <DATABASE_ID> --fields version` or `wrangler d1 info <DATABASE_NAME>`.
 - To use read replication, you have to use the D1 Sessions API (`withSession`), otherwise all queries continue to be executed only by the primary database.
 - Corrected from the official docs: the official `batch()` example prints `stmt[1].results`, but `stmt` is a `D1PreparedStatement`; `batch()` resolves with an array of `D1Result`, so the result of the second statement is `batchResult[1].results`.
 - Corrected from the official docs: the official `getBookmark` example destructures `{ bookmark }`, but `getBookmark()` returns `String | null` directly (not an object), so it is written as `const bookmark = session.getBookmark();`. It returns `null` until a query has run in the Session.
 - Corrected from the official docs: the official `prepare()` example declares `const stmt` twice in one block (a redeclaration error); the ordered statement is named `stmt2`. The official `getBookmark` example also ends with `return bookmark;`, which a `fetch` handler cannot return; it is wrapped in `new Response(...)` (`bookmark` is `string | null`, and a `null` body yields an empty response).
+- Source: https://developers.cloudflare.com/d1/worker-api/d1-database/ (cloudflare-docs production `9849621`, retrieved 2026-12-10).
+- The D1 binding does not accept a per-query timeout or `AbortSignal`. A write may commit after a timeout; see `retry-queries.md` (Timeouts, aborts, and idempotent writes).
+- Do not include SQL transaction control statements in `exec()`; D1 rejects them.
 - Python Workers use `self.env.DB` instead of `env.DB`.
 - `env` and bindings are covered by the cloudflare-workers skill.
 

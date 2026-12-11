@@ -1,66 +1,42 @@
-# MCP server (@storybook/addon-mcp) overview and toolsets
+# MCP server (@storybook/addon-mcp)
 
-Storybook's MCP server connects your Storybook to AI agents so they can read component docs, generate stories, and run tests, creating a self-healing loop.
+The Storybook MCP server gives an agent the same capabilities as the skills through the Model Context Protocol. It runs as part of the dev server, so Storybook must be running. For most setups Storybook recommends skills.
 
 ## Signature / Usage
+
+Install and register the addon, then add the server to your agent (replace the port in the URL if different; give the server a unique name such as `my-project-storybook` when prompted):
 
 ```shell
 npx storybook add @storybook/addon-mcp
 npx mcp-add --type http --url "http://localhost:6006/mcp" --scope project
 ```
 
-Suggested `AGENTS.md` (or `CLAUDE.md`) instructions; replace `your-project-sb-mcp` with the name chosen in `mcp-add`:
+Check the connection: start Storybook and ask the agent to "List all documented components"; it should call `docs-list`.
 
-```md
-When working on UI components, always use the `your-project-sb-mcp` MCP tools to access Storybook's component and documentation knowledge before answering or taking any action.
+## Tools
 
-- **CRITICAL: Never hallucinate component properties!** Before using ANY property on a component from a design system (including common-sounding ones like `shadow`, etc.), you MUST use the MCP tools to check if the property is actually documented for that component.
-- Query `docs-list` to get a list of documented components
-- Query `docs-show` for that component to see all available properties and examples
-- Only use properties that are explicitly documented or shown in example stories
-- If a property isn't documented, do not assume properties based on naming conventions or common patterns from other libraries. Check back with the user in these cases.
-- Use the `get-storybook-story-instructions` tool to fetch the latest instructions for creating or updating stories. This will ensure you follow current conventions and recommendations.
-- Check your work by running `test-run`.
-```
-
-## Toolsets
-
-| Toolset | Tool | Description |
+| Tool | What it does | Requires |
 | --- | --- | --- |
-| Development | `stories-changed` | Stories changed or possibly affected by local file changes (requires change detection enabled). |
-| Development | `get-storybook-story-instructions` | Instructions on writing useful stories, including props to capture and interaction tests. |
-| Development | `stories-preview` | Story previews rendered in the agent chat if it supports MCP Apps; otherwise links to stories. |
-| Development | `stories-find-by-component` | Maps component source files to stories rendering them via the live reverse dependency graph. |
-| Development | `review-create` | Pushes a curated review of current changes and returns the review-page URL (requires the review feature enabled). |
-| Docs | `docs-show` | Detailed docs for a component: props, first three stories, index of remaining stories, additional docs. |
-| Docs | `docs-show-story` | Full story and associated docs for a specific story. |
-| Docs | `docs-list` | Index of components and unattached docs entries. |
-| Testing | `test-run` | Runs tests for specific stories and returns results including accessibility issues (if configured). |
-
-## Framework support
-
-| Framework | Features to enable | Component API in `docs-show` |
-| --- | --- | --- |
-| Every React framework (`react-vite`, `react-webpack5`, `nextjs`, `nextjs-vite`, `tanstack-react`, `react-native-web-vite`) | `componentsManifest` | Yes |
-| `@storybook/angular-vite` | `componentsManifest` | Yes |
-| `@storybook/vue3-vite` | `componentsManifest` and `experimentalDocgenServer` | Yes |
-| `@storybook/angular` (Webpack) | No manifest support | No |
-| Every other framework | No manifest support | No |
+| `stories-preview` | Gives direct links to stories | |
+| `stories-changed` | Lists the stories that your uncommitted changes affect | A builder that supports the module graph, such as Vite |
+| `stories-find-by-component` | Finds the stories that use a component | A builder that supports the module graph, such as Vite |
+| `review-create` | Publishes an agentic review | |
+| `docs-list`, `docs-show`, `docs-show-story` | Look up components and their documentation, including those of composed Storybooks that have manifests | A components manifest |
+| `test-run` | Runs story tests, with accessibility checks if they're set up | The Vitest addon |
 
 ## Notes
 
-- Preview feature; API may change.
-- The MCP server works in every Storybook project; development and testing toolsets have no framework requirements. The docs toolset requires the components manifest.
-- `@storybook/angular-vite` enables `experimentalDocgenServer` itself; setting `experimentalDocgenServer: false` disables the manifest and docs toolset. Vue setups other than `@storybook/vue3-vite` (including `@nuxtjs/storybook`) generate no manifest.
-- The MCP server is part of the dev server, so host validation applies: if the agent reaches Storybook through another hostname (e.g. a reverse proxy), list it in `core.allowedHosts`.
-- The testing toolset needs Storybook Test (`@storybook/addon-vitest`) set up.
-- If a composed Storybook has manifests, the MCP server includes their content automatically.
-- Any MCP-capable agent works (Claude Code, OpenAI Codex, Cursor, Google Gemini CLI, VS Code Copilot, etc.).
-- Source: https://storybook.js.org/docs/ai/mcp/overview (Storybook v10.6.2).
+- The server tells the agent when to use its tools, so no `AGENTS.md` instructions are needed. The agent still needs shell access: the server tells it to read each step of the workflow with `npx storybook skills <id> --mcp`.
+- With the dev server running, the server is at `http://localhost:6006/mcp` (port may differ). Opening that URL in a browser lists the available tools (those your project supports) and links to the manifest debugger.
+- The docs tools read the components manifest; without one they are unavailable and the other tools still work. Most frameworks that generate a manifest turn it on by default; see [manifests](./manifests.md). Installing `@storybook/addon-mcp` turns `componentsManifest` on.
+- Host validation applies: if the agent reaches Storybook through another hostname (for example a reverse proxy), add it to `core.allowedHosts`.
+- `mcp-add` adds MCP servers to many agents; you can also follow your agent's documentation (Claude Code, Gemini CLI, Codex, VS Code Copilot).
+- Migration (v10 → v11): v10 `ai/mcp/overview` grouped tools into Development / Docs / Testing toolsets with suggested `AGENTS.md` instructions (use `docs-list` / `docs-show`, `get-storybook-story-instructions`, `test-run`). The v11 reference page lists the tools above in one table and no longer lists `get-storybook-story-instructions`, and `stories-changed` no longer mentions the change detection requirement. The v10 "Framework support" table moved to [manifests](./manifests.md). The v10 hand-written `AGENTS.md` block is obsolete in v11; to move to skills, see [connect](./connect.md).
+- Source: https://storybook.js.org/docs/ai/reference/mcp-server (Storybook v11.0.3, retrieved 2026-12-10).
 
 ## Related
 
-- [MCP server API](./mcp-server-api.md)
-- [Sharing your MCP server](./mcp-sharing.md)
+- [Connect your agent](./connect.md)
+- [MCP server addon options (v10)](./mcp-server-api.md)
+- [Use a published Storybook](./published-storybook.md)
 - [Manifests](./manifests.md)
-- [Agentic review](./agentic-review.md)

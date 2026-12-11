@@ -65,6 +65,8 @@ The following S3 bucket policy example delegates access control for a bucket to 
 **Example – IAM policy that grants a user the necessary permissions to use an Object Lambda Access Point**  
 The following IAM policy grants a user permissions to the Lambda function, the standard access point, and the Object Lambda Access Point.    
 
+Adapted (not in the official docs): in `AllowStandardAccessPointAccess`, the access point ARN is added to `Resource` next to the object ARN (`.../accesspoint/my-access-point/*`).
+
 ```json
 {
   "Version":"2012-10-17",
@@ -158,8 +160,8 @@ S3 Object Lambda will evaluate context keys such as `s3-object-lambda:TlsVersion
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/olap-policies.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/olap-policies.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Adapted (not in the official docs): the source sets `"Resource": "arn:aws:s3:us-east-1:111122223333:accesspoint/my-access-point/*"` for `s3:Get*` and `s3:List*` in `AllowStandardAccessPointAccess`; the access point ARN `arn:aws:s3:us-east-1:111122223333:accesspoint/my-access-point` is added because the Service Authorization Reference for Amazon S3 (https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3.html, retrieved 2026-12-01) lists the resource types of `s3:ListBucket` as `accesspoint` and `bucket`, with the `accesspoint` ARN `arn:${Partition}:s3:${Region}:${Account}:accesspoint/${AccessPointName}`.
 - Caution: an Allow statement (including one with a condition) does not by itself block direct access to the bucket. Other policies, such as identity policies or other bucket policy statements, can still grant it. To force access through access points or Object Lambda Access Points, add an explicit `Deny` for requests that do not meet the condition.
-- Corrected from the official docs: in `AllowStandardAccessPointAccess`, `s3:List*` (for example, `s3:ListBucket`) applies to the access point ARN itself, so the `Resource` lists the access point ARN and the object ARN (`.../accesspoint/<name>/*`) separately.
 - Caution: the first policy in the source (the bucket policy that delegates access control to access points) has `"Action": "*"` on the bucket and its objects for the principal `account-ARN`. The grant is limited by the `s3:DataAccessPointAccount` condition so that only requests through access points of the bucket owner's account are allowed, and it is intentionally broad; replace `account-ARN` and `Bucket owner's account ID` with your own values, and do not apply it to a bucket that is also accessed without access points unless that delegation is what you want.
 
 ## Related

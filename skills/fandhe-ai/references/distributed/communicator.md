@@ -1,5 +1,5 @@
 ---
-source: https://docs.rs/fandhe-ai/0.14.0/fandhe_ai/distributed/struct.Communicator.html
+source: https://docs.rs/fandhe-ai/0.17.2/fandhe_ai/distributed/struct.Communicator.html
 ---
 
 # Rendezvous / Communicator
@@ -66,7 +66,7 @@ impl Communicator { // Debug
 - `Communicator::init` は、world_size 2 以上でランク 0 の集合点ポートが 0 の構成を `InvalidConfig` で拒否する（ピアが実ポートを知る手段が無く必ずタイムアウトするため）。ポート 0 を使うなら `Rendezvous` で `bind` → `local_addr` を先に取得する
 - all-reduce が失敗すると `Communicator` は poisoned になり、以後の集合通信は拒否される（`DistributedError::Poisoned`。復旧は範囲外）
 - 汎用の `all_reduce` 等は公開されない。公開される集合通信の入口は `step_sgd` / `step_adam` / `step_adamw` だけ
-- Source: https://docs.rs/fandhe-ai/0.14.0/fandhe_ai/distributed/struct.Rendezvous.html （0.14.0, 取得日 2026-11-14。シグネチャは `src/distributed/communicator.rs` を一次ソースとして確認）
+- Source: https://docs.rs/fandhe-ai/0.17.2/fandhe_ai/distributed/struct.Rendezvous.html （0.17.2, 取得日 2026-12-10。シグネチャは `src/distributed/communicator.rs` を一次ソースとして確認）
 
 ## Related
 

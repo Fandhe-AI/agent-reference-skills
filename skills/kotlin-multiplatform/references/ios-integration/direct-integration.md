@@ -43,6 +43,8 @@ pod deintegrate
 - Xcode setup steps: disable **Based on dependency analysis**; move the Run Script phase before **Compile Sources**; on Build Settings disable **User Script Sandboxing** under Build Options (stop a possibly sandboxed Gradle daemon with `./gradlew --stop`).
 - When launching an iOS run configuration in a project without the guard, the IDE suggests a fix to set up the build guard.
 - The Kotlin Multiplatform IDE plugin applies direct integration by default.
+- If the shared code is published as libraries from other repositories, the shared module can be an umbrella module stored in the iOS app repository; see [umbrella-module-placement](./umbrella-module-placement.md).
+- Source: https://github.com/JetBrains/kotlin-multiplatform-dev-docs/blob/0786b7cdaa9ce828bc12f6b630a1191ae05dd354/topics/development/multiplatform-direct-integration.md (pinned, fetched 2026-12-10)
 - Distinct from apple-swift / apple-distribution: this is the Xcode build-phase wiring for a Kotlin framework, not Swift or App Store guidance.
 
 ## Related

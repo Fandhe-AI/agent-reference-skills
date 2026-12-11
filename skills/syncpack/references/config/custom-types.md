@@ -12,6 +12,7 @@ Define custom package.json properties to manage beyond standard dependency types
 | `customTypes[name]` | `object` | — | Custom type definition identified by name |
 | `customTypes[name].path` | `string` | Yes | Location within package.json where versions are stored |
 | `customTypes[name].strategy` | `string` | Yes | How syncpack reads/writes dependency names and versions |
+| `customTypes[name].source` | `string` | No | `"PackageJson"` (default) or `"PnpmWorkspace"`: which file the custom type reads from |
 | `customTypes[name].namePath` | `string` | Only for `name~version` | Location of the dependency name. Absolute from the package.json root; must point to a string |
 
 Required keys per strategy: `name@version`, `version` and `versionsByName` need `path` + `strategy`; `name~version` needs `path` + `namePath` + `strategy`.
@@ -142,3 +143,26 @@ Here the dependency is reported as `node` because that is the custom type's key.
 - Custom types can be referenced by name in the `--dependency-types` CLI option
 - Custom types work with `dependencyTypes` in Version Groups, Semver Groups, and Dependency Groups
 - Nested paths use dot notation (e.g., `"some.nested.property"`)
+- Source: https://syncpack.dev/config/custom-types/ (tag `15.5.0`)
+- A `strategy` which is not one of the four above, or a `name~version` type without a `namePath`, is a configuration error and exits `1`, naming the entry (since 15.3.4; earlier versions crashed)
+- Source inconsistency: the `schema.json` shipped in `syncpack@15.5.0` defines custom types with `additionalProperties: false` and no `source` property, while the 15.5.0 docs document `source`; `syncpack@15.5.0 format --check` accepts a config containing `source: "PnpmWorkspace"` without error (checked 2026-12-10), but IDE validation against `schema.json` may flag it
+- `source: "PnpmWorkspace"` reads the custom type from `pnpm-workspace.yaml` instead of each `package.json`; this is how the built-in `pnpmOverrides` type is defined
+
+### Reading from pnpm-workspace.yaml
+
+```yaml
+trustedDependencies:
+  lodash: 4.17.21
+```
+
+```json
+{
+  "customTypes": {
+    "trusted": {
+      "strategy": "versionsByName",
+      "path": "trustedDependencies",
+      "source": "PnpmWorkspace"
+    }
+  }
+}
+```

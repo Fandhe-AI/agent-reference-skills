@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/manage-claude/cmek-claude-platform-on-aws / last verified: 2026-11-14 -->
+<!-- source: https://platform.claude.com/docs/en/manage-claude/cmek-claude-platform-on-aws / last verified: 2026-12-10 -->
 
 # Set up CMEK on Claude Platform on AWS
 
@@ -76,7 +76,8 @@ aws kms create-key \
 - To narrow access use the key policy, not IP-based restrictions: add an `aws:SourceArn` condition to both service principal statements. All workspaces in your account: `"ArnLike": {"aws:SourceArn": "arn:aws:aws-external-anthropic:*:<AWS_ACCOUNT_ID>:workspace/*"}`; specific workspaces: `arn:aws:aws-external-anthropic:<REGION>:<AWS_ACCOUNT_ID>:workspace/<WORKSPACE_ID>`.
 - Console wizard: select Symmetric, Encrypt and decrypt, Advanced options > Key material origin KMS, Regionality Single-Region key; alias such as `anthropic-cmek`; select no key administrators or key users and nothing under Other AWS accounts; Edit and replace the whole policy; Finish; copy the key ARN.
 - In Claude (sign in to the Claude Console through AWS): Encryption keys on the Data retention page (select Organization from the top dropdown if missing) > Add key, enter Display name > in KMS key ARN select the key or Enter ARN manually > Add. Then select the workspace, under Encryption key select the key, Save, tick the confirmation checkbox and Confirm; you see Workspace settings updated. Attaching can't be undone (can't remove or replace; deleted key means unrecoverable data) and checks the key with one encrypt and one decrypt call, so key policy problems show up here; see the troubleshooting page. Once the key takes effect CloudTrail records calls to your key.
-- Source: https://platform.claude.com/docs/en/manage-claude/cmek-claude-platform-on-aws (retrieved 2026-11-14)
+- If you got access through Enterprise Frontier Safeguards (EFS, beta), you also need the Compliance API turned on and a workspace other than the Default Workspace; otherwise Anthropic can refuse to attach the key. Attaching a key also turns on Access Transparency for the workspace unless it is already on, and you can't turn it off.
+- Source: https://platform.claude.com/docs/en/manage-claude/cmek-claude-platform-on-aws (retrieved 2026-12-10)
 
 ## Related
 

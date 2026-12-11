@@ -78,17 +78,17 @@ export XAI_API_KEY="xai-..."
 | `GROK_CRASH_HANDLER` | `0` | On panic, write a report under `$GROK_HOME/crash/` (`1`/`0`). |
 | `HTTPS_PROXY` / `HTTP_PROXY` / `NO_PROXY` | system | Standard HTTP(S) proxy variables for outbound traffic. |
 
-### Cursor / Claude compatibility scanners
+### `.cursor/` and Claude compatibility scanners
 
 All default **on** (`true` / `1` or `false` / `0`):
 
 | Variable | Description |
 | --- | --- |
-| `GROK_CURSOR_SKILLS_ENABLED` | Scan Cursor skills directories. |
+| `GROK_CURSOR_SKILLS_ENABLED` | Scan `.cursor/` skills directories. |
 | `GROK_CURSOR_RULES_ENABLED` | Scan `.cursor/rules/`. |
-| `GROK_CURSOR_AGENTS_ENABLED` | Scan Cursor agent definitions. |
-| `GROK_CURSOR_MCPS_ENABLED` | Scan Cursor `mcp.json`. |
-| `GROK_CURSOR_HOOKS_ENABLED` | Scan Cursor hooks. |
+| `GROK_CURSOR_AGENTS_ENABLED` | Scan `.cursor/` agent definitions. |
+| `GROK_CURSOR_MCPS_ENABLED` | Scan `.cursor/mcp.json`. |
+| `GROK_CURSOR_HOOKS_ENABLED` | Scan `.cursor/` hooks. |
 | `GROK_CLAUDE_SKILLS_ENABLED` | Scan Claude skills. |
 | `GROK_CLAUDE_RULES_ENABLED` | Scan Claude rules. |
 | `GROK_CLAUDE_AGENTS_ENABLED` | Scan `CLAUDE.md` / `CLAUDE.local.md`. |
@@ -98,7 +98,7 @@ All default **on** (`true` / `1` or `false` / `0`):
 ## Notes
 
 - The `GROK_CLAUDE_*` variables make Grok Build scan Claude Code's files; Grok Build remains a separate product from Claude Code (see anthropic-claude-code-*).
-- Source: https://docs.grok.com/build/settings/reference (retrieved 2026-12-07)
+- Source: https://docs.grok.com/build/settings/reference (retrieved 2026-12-07; product naming re-checked against the source 2026-12-10)
 
 ## Related
 

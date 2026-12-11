@@ -65,7 +65,14 @@ hermes mcp rm <name>
 ## セッション中に MCP サーバーをリロード（スラッシュコマンド）
 
 ```
-/reload-mcp
+/reload mcp
+```
+
+## OAuth サーバーの再認証
+
+```bash
+hermes mcp reauth <name>
+hermes mcp reauth --all
 ```
 
 ## ローカルプロジェクト向け MCP 設定例
@@ -114,7 +121,9 @@ python -m acp_adapter
 
 ## 注記
 
+v1.0.0 の変更: MCP カタログは廃止された。`hermes mcp install` / `catalog` / `picker` は `hermes mcp add` の使い方を表示するだけで、`install` は終了コード 1 になる。カタログ経由で導入済みのサーバーは通常の `mcp_servers` エントリとして変更なく動く。引数なしの `hermes mcp` は設定済みサーバーの一覧を表示する。`/reload-mcp` は `/reload mcp` に変わった。`hermes mcp add` は接続後に全ツールを列挙して `Enable all N tools? [Y/n/select]` を尋ね、`select` で選んだツールは `tools.include` に保存される（`Y` なら未設定、巨大なサーバーは `tools.exclude` を編集）。HTTP サーバーで `--auth oauth` を付けない場合は認証要否を尋ね、Bearer トークンは `~/.hermes/.env` の `MCP_<NAME>_API_KEY` に保存され `config.yaml` には `${VAR}` 参照のみ残る。
+
 v0.23 の変更: `hermes mcp serve` は `mcp-serve` プラグインへ移動。`hermes mcp` の残りのサブコマンド（`add` / `list` / `test` / `configure` / `remove` 等）は変更なし。`hermes acp` は gateway デーモンのビューアになり、`config.yaml` の MCP サーバーを自分では起動しない（`HERMES_ACP_SKIP_CONFIGURED_MCP` は廃止）。サーバーエントリには `events` / `tool_costs` / `spend_limit` / `cost_unit` が追加された（`reference/mcp-config-reference` 参照）。
 
-- Source: https://hermes-agent.nousresearch.com/docs/user-guide/features/mcp (pinned to v0.23.1)
-- Source: https://hermes-agent.nousresearch.com/docs/reference/cli-commands (pinned to v0.23.1)
+- Source: https://hermes-agent.nousresearch.com/docs/user-guide/features/mcp (pinned to v1.0.0, retrieved 2026-12-09)
+- Source: https://hermes-agent.nousresearch.com/docs/reference/cli-commands (pinned to v1.0.0, retrieved 2026-12-09)

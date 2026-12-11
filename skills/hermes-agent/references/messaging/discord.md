@@ -34,7 +34,7 @@ Setup: create an application in the Developer Portal, create the bot, enable **S
 | `DISCORD_NO_THREAD_CHANNELS` | env | Respond inline instead of threading |
 | `DISCORD_IGNORE_NO_MENTION` | env (default `true`) | Stay silent when a message mentions others but not the bot |
 | `DISCORD_IGNORED_CHANNELS` / `DISCORD_ALLOWED_CHANNELS` | env | Deny list (highest priority) / allow list |
-| `DISCORD_ALLOW_BOTS` | `none` (default) / `mentions` / `all` | Handling of other bots' messages |
+| `DISCORD_ALLOW_BOTS` | `none` (default) / `mentions` / `all` | Handling of other bots' messages and webhooks (v1.0: any post carrying a `webhook_id`, such as CI or deploy alerts, counts as a bot even when Discord omits the bot flag) |
 | `DISCORD_BOTS_REQUIRE_INLINE_MENTION` | env (default `true`) | Require a literal `<@BOT_ID>` to start a bot handoff |
 | `DISCORD_REACTIONS` | env (default `true`) | 👀 start / ✅ success / ❌ error |
 | `DISCORD_HISTORY_BACKFILL` / `DISCORD_HISTORY_BACKFILL_LIMIT` | env (default `true` / `50`) | Prepend recent scrollback on mention |
@@ -63,7 +63,11 @@ Setup: create an application in the Developer Portal, create the bot, enable **S
 - Bot loop guard: 20 bot messages in 5 minutes per channel drops further bot messages for 10 minutes.
 - Mention control: `@everyone` / `@here` / role pings blocked by default.
 - `agent.clarify_timeout` default is `90` seconds in v0.23.1 (`0` or less = unlimited; v0.22.2 said `3600`). `approvals.timeout` (how long a command waits for approval) is separate from `approvals.discord_prompt_timeout` (button views); to allow one hour for both, set both to `3600` under `approvals:`. Each command-approval card answers its own request and its controls retire when that request is answered, cancelled or expires; a shorter Discord timeout retires the buttons without extending or ending the underlying wait.
-- Source: https://hermes-agent.nousresearch.com/docs/user-guide/messaging/discord (pinned to v0.23.1)
+- Long replies (v1.0): a reply needing more than 8 Discord messages (about 16,000 characters) is sent as one `reply-<id>.md` attachment with a short caption; while a long reply streams, Hermes stops opening new messages at the limit, uploads the finished reply, then deletes the partial messages it had posted.
+- Documents over the attachment cap are not downloaded, but the agent gets a notice naming the skipped file and its size next to the user's message (v1.0).
+- Editing `discord.allowed_roles`, `discord.allow_from` and the channel lists in `config.yaml` takes effect on the next message without a gateway restart (v1.0), including for every agent a multiplexed gateway serves.
+- v1.0 slash-command keys: forms folded into another command keep their own key, so allowing the parent alone does not allow them: `goal-add` (`/goal add`, `/goal remove`, `/goal subgoals`), `model-runtime` (`/model --runtime`), `status-egress` and `help-pages` (`/help <page>`). A list naming an old command (`subgoal`, `codex-runtime`, `egress`, `commands`) grants its new key, and `topup` grants `billing`.
+- Source: https://hermes-agent.nousresearch.com/docs/user-guide/messaging/discord (pinned to v1.0.0)
 
 ## Related
 

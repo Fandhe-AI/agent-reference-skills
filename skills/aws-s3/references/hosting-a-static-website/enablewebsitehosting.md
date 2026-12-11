@@ -81,7 +81,6 @@ You can also optionally configure an [error document](https://docs.aws.amazon.co
 - Dropped languages: .NET, PHP (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - Omitted: the AWS SDK for .NET and PHP examples under "Using the AWS SDKs"; the general paragraph that introduces them is kept.
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/WebsiteEndpoints.html (retrieved 2026-12-02): the only code on the source page is in the dropped languages, so the website endpoint URL format that the enabled bucket serves is borrowed from the page "Website endpoints" of this skill.
-- Caution: enabling static website hosting exposes the bucket at its website endpoint, which supports HTTP only; the source says to set permissions next, and granting public read access is covered in `websiteaccesspermissionsreqd.md`.
 
 ## Related
 

@@ -1,4 +1,4 @@
-<!-- source: https://code.claude.com/docs/en/jetbrains.md / last verified: 2026-11-14 -->
+<!-- source: https://code.claude.com/docs/en/jetbrains.md / last verified: 2026-12-10 -->
 
 # JetBrains IDEs
 
@@ -42,7 +42,7 @@ The plugin does not expose a code-execution tool to the model.
 
 ## Notes
 
-- Source: https://code.claude.com/docs/en/jetbrains.md (fetched 2026-11-14)
+- Source: https://code.claude.com/docs/en/jetbrains.md (fetched 2026-12-10)
 - Works with any paid Claude subscription (Pro, Max, Ultra, Team, Enterprise) or a Claude Console account; no API key required. The plugin comes from the JetBrains Marketplace (third-party; Anthropic submits the plugin) and shows a "Cannot launch Claude Code" notification when `claude` isn't on PATH
 - Diff viewing: changes open in the IDE diff viewer; set **Diff tool** to `auto` (IDE) or `terminal` in `/config`. The entry appears only while connected to the IDE (run `claude` from the JetBrains terminal, or `/ide` from an external one). Underlying setting: `diffTool`
 - Selection context is shared automatically; `Read` deny rules block sharing for matching files. Claude Code doesn't request diagnostics from the plugin on its own after edits. Start `claude` from the IDE project root to give Claude the same files; a successful `/ide` prints `Connected to IntelliJ IDEA.` (or the IDE name)

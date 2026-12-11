@@ -1,5 +1,5 @@
 ---
-source: https://opencode.ai/docs/api/#tag-config
+source: https://opencode.ai/docs/build/api/#tag-config
 ---
 
 # Config
@@ -14,7 +14,7 @@ Read configuration documents, list available shells, and patch the global config
 | GET | `/api/config/shell` | `config.shells` | List available shells |
 | PATCH | `/api/experimental/config` | `experimental.config.update` | Update global configuration |
 
-Excerpt from openapi.json (v2.3.0)
+Excerpt from openapi.json (v2.5.1)
 
 ```json
 {
@@ -84,7 +84,7 @@ Return configuration documents and discovery sources for the requested location,
 
 | Parameter | In | Type | Required | Description |
 |-----------|----|------|----------|-------------|
-| location | query | object `{ directory: string \| null }` (deepObject, explode) | no | — |
+| location | query | object `{ directory: string \| null }` (deepObject, explode) | no | Location to run the request in, sent as location[directory]. Omit to use the server's default location. |
 
 | Status | Description | Schema |
 |--------|-------------|--------|

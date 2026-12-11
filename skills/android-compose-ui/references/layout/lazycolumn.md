@@ -17,6 +17,7 @@ public fun LazyColumn(
     flingBehavior: FlingBehavior = ScrollableDefaults.flingBehavior(),
     userScrollEnabled: Boolean = true,
     overscrollEffect: OverscrollEffect? = rememberOverscrollEffect(),
+    cacheWindow: LazyLayoutCacheWindow = LazyListDefaults.cacheWindow(state),
     content: LazyListScope.() -> Unit,
 )
 ```
@@ -42,6 +43,7 @@ LazyColumn {
 | `flingBehavior` | `FlingBehavior` | `ScrollableDefaults.flingBehavior()` | Logic describing fling behavior. |
 | `userScrollEnabled` | `Boolean` | `true` | Whether user gestures can scroll the list (programmatic scroll still works). |
 | `overscrollEffect` | `OverscrollEffect?` | `rememberOverscrollEffect()` | Overscroll effect shown when scrolling past bounds. |
+| `cacheWindow` | `LazyLayoutCacheWindow` | `LazyListDefaults.cacheWindow(state)` | Area ahead of / behind the viewport where items are prefetched and retained (stable since Compose Foundation 1.13; not in 1.12.x). The default does not cache items while the user is not scrolling. |
 | `content` | `LazyListScope.() -> Unit` | — | DSL block using `item`/`items`/`itemsIndexed`/`stickyHeader`. |
 
 ## Notes
@@ -50,6 +52,7 @@ LazyColumn {
 - Provide stable `key` values (Bundle-compatible: primitives, enums, `Parcelable`) so state and `Modifier.animateItem()` survive reordering.
 - Use `contentType` to maximize composition reuse across heterogeneous item shapes.
 - Package: `androidx.compose.foundation.lazy`.
+- Since 1.13 the cache window is passed through the `cacheWindow` parameter; see [LazyLayoutCacheWindow](./lazy-layout-cache-window.md). Verified in the Compose Foundation 1.13.1 sources jar (https://dl.google.com/android/maven2/androidx/compose/foundation/foundation-android/1.13.1/foundation-android-1.13.1-sources.jar, retrieved 2026-12-10).
 
 ## Related
 

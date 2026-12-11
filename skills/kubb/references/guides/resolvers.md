@@ -24,7 +24,9 @@ Kubb はこれらすべてにデフォルトを用意しているため、Plugin
 
 ## Notes
 
-- The concept page was removed in the 5.x docs and moved to the Kit reference (`reference/kit/resolvers`; see [resolvers.md](../kit/resolvers.md))
+- Source: https://kubb.dev/docs/5.x/introduction/architecture#resolvers (docs/5.x/introduction/architecture.md of kubb@5.40.0, retrieved 2026-12-10)
+- Removed upstream (5.40): the concept page was removed in the 5.x docs and moved to the Kit reference (`reference/kit/resolvers`; see [resolvers.md](../kit/resolvers.md)). The 5.40 architecture page now describes it in one paragraph: a resolver decides identifiers, file names, and paths. A plugin that builds on another reads its resolver, so the Axios client imports the right names after you rename the types.
+- "Generator" was replaced by "template" (`defineTemplate`) in 5.40. See [kit/templates](../kit/templates.md)
 - 実際に Resolver をカスタマイズする方法（`resolver` オプション、`name`・`file.baseName`・`file.path`・namespaced メソッド）は [resolver-customization.md](./resolver-customization.md) を参照
 - Resolver の実装（`createResolver`）は [creating-plugins.md](./creating-plugins.md) の「Resolvers」セクションを参照
 

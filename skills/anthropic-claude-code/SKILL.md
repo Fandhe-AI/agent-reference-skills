@@ -23,7 +23,7 @@ Agent SDK（ライブラリとして組み込む場合）は `anthropic-agent-sd
 
 ## 対象バージョン
 
-Claude Code 2.1.325（changelog 2026-11-13 時点）。`settings-reference` / `env-vars` / `model-config` / `fast-mode` / `cli-reference` / `remote-control` / `auto-mode-config` / `feature-availability` / `statusline` は 2026-11-14 に公式 `.md` twin と changelog で再取得（Fable 5.2・`permissions.denyInsteadOfPrompting` 等を反映）。それ以外のページの `last verified` は据え置き（2026-10-16〜17 時点、再照合は未実施）。公式ページと changelog が食い違う箇所（`sandbox.autoAllowBashIfSandboxed` の既定値変更版、未認識モデル ID の context window）は各ページの `## Notes` に併記。
+Claude Code 2.1.341（changelog 2026-12-09 時点。npm `latest` は 2.1.337、`stable` は 2.1.332）。2026-12-10 に `settings-reference` / `env-vars` / `cli-reference` / `settings` を公式 `.md` twin と再照合し、2.1.326〜2.1.341 の追加キー・環境変数・フラグを反映（`customHeadersHelper`、`sandbox.credentials.preset`、`CLAUDE_CODE_SUBAGENT_EFFORT` 等）。`model-config` / `keybindings` / `statusline` / `terminal-config` / `debug-your-config` / `remote-control` / `sessions` / `checkpointing` / `worktrees` は 2.1.326 以降の変更点のみ `## Notes` に追記（ページ全体の再照合は未実施で `last verified` は据え置き）。`settings-reference` / `env-vars` / `model-config` / `fast-mode` / `cli-reference` / `remote-control` / `auto-mode-config` / `feature-availability` / `statusline` は 2026-11-14 に再取得。それ以外のページの `last verified` は据え置き（2026-10-16〜17 時点、再照合は未実施）。公式ページと changelog が食い違う箇所（`sandbox.autoAllowBashIfSandboxed` の既定値変更版、未認識モデル ID の context window）は各ページの `## Notes` に併記。
 
 ## ディレクトリ構成
 

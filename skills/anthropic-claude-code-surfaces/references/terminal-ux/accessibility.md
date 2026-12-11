@@ -1,4 +1,4 @@
-<!-- source: https://code.claude.com/docs/en/accessibility.md / last verified: 2026-11-14 -->
+<!-- source: https://code.claude.com/docs/en/accessibility.md / last verified: 2026-12-10 -->
 
 # Use Claude Code with a screen reader
 
@@ -56,7 +56,7 @@ Precedence: `--ax-screen-reader` flag > `CLAUDE_AX_SCREEN_READER` env var > `axS
 - Known limitations: the mode doesn't turn on automatically when a screen reader runs; a permission mode change made with a command such as `/plan` isn't announced; attaching to a background session (`claude attach` or agent view) enters the alternate screen with no native scrollback (press Left Arrow on an empty prompt, or Ctrl+Z if a dialog has focus, to leave); costs are announced at exit, not per turn; it doesn't change non-interactive `-p` mode (already plain text).
 - Screen reader mode ignores the `tui` (fullscreen) setting except for attached background sessions, which still render fullscreen.
 - Report issues on the claude-code GitHub issue tracker, naming your assistive technology, OS, and terminal.
-- Source: https://code.claude.com/docs/en/accessibility.md (fetched 2026-11-14). The earlier "requires v2.1.181+" statement does not appear in the current source and was removed.
+- Source: https://code.claude.com/docs/en/accessibility.md (fetched 2026-12-10). The earlier "requires v2.1.181+" statement does not appear in the current source and was removed.
 
 ## Related
 

@@ -135,9 +135,12 @@ export class WebSocketHibernationServer extends DurableObject {
 	}
 
 	async webSocketClose(ws, code, reason, wasClean) {
-		// With web_socket_auto_reply_to_close (compat date >= 2026-04-07), the runtime
-		// auto-replies to Close frames. Calling close() is safe but no longer required.
-		ws.close(code, reason);
+		// Reply to complete the closing handshake.
+		if (code >= 1000 && code < 5000 && ![1004, 1005, 1006, 1015].includes(code)) {
+			ws.close(code, reason);
+		} else {
+			ws.close();
+		}
 		this.sessions.delete(ws);
 	}
 }

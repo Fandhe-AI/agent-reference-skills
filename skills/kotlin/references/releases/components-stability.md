@@ -34,7 +34,7 @@ GitHub projects in the Kotlin organization carry two badges: a stability badge (
 | Kotlin/JVM | Stable | 1.0.0 |
 | Kotlin/Native | Stable | 1.9.0 |
 | Kotlin/JS | Stable | 1.3.0 |
-| Kotlin/Wasm | Beta | 2.2.20 |
+| Kotlin/Wasm | Stable | 2.5.0 |
 | Analysis API | Stable | |
 
 ### Core compiler plugins
@@ -72,6 +72,7 @@ GitHub projects in the Kotlin organization carry two badges: a stability badge (
 | klib binaries (not cinterop klibs) | Stable | 1.9.20 |
 | cinterop klib binaries | Beta | 1.3.0 |
 | CocoaPods integration | Stable | 1.9.20 |
+| Swift export | Beta | 2.5.0 |
 
 ### Build tools
 
@@ -98,6 +99,8 @@ The Build tools API currently does not support Kotlin/Native.
 
 - This is the authoritative status table for the kotlin skill; per-feature Experimental / Beta marks on other pages should be read against it.
 - Language feature statuses (including Experimental ones such as collection literals) are on the language features and proposals page.
+
+- Source: https://kotlinlang.org/docs/components-stability.html (`JetBrains/kotlin-web-site` commit `d37bdfc24c84752337ad01c57d18f3df7ee0e2e0`, retrieved 2026-12-10). 2.5.0 changes: Kotlin/Wasm Beta to Stable, Swift export row added (Beta).
 
 ## Related
 

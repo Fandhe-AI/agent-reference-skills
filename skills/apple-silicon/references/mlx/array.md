@@ -33,6 +33,7 @@ d.tolist()    # forces evaluation, returns a nested Python list
 | `astype(dtype, stream=None)` | Cast to a different `Dtype` |
 | `reshape(*shape, stream=None)` | Reshape; shape as a tuple or separate args |
 | `transpose(*axes, stream=None)` | Permute dimensions |
+| `mT` | Property: equivalent to `self.transpose()` with the last two axes swapped (`mx.matrix_transpose`); listed since 0.32.5 |
 | `flatten(start_axis=0, end_axis=-1, stream=None)` | Collapse a dimension range |
 | `item()` | Read a scalar (1-element) array as a Python value — forces evaluation |
 | `tolist()` | Convert to a nested Python list — forces evaluation |
@@ -43,7 +44,8 @@ d.tolist()    # forces evaluation, returns a nested Python list
 - Binary ops between mixed dtypes follow standard promotion rules (e.g. `int32 + float32 → float32`).
 - Because operations are lazy, `shape`/`dtype` are known without triggering computation, but `item()`, `tolist()`, printing, and NumPy conversion all force evaluation of the array's compute graph (see lazy evaluation page).
 - `mlx.core.array` is MLX's own array type, entirely distinct from Core ML's `MLMultiArray` (compiled-model tensor container), which is covered by the apple-ml skill. The two are not interchangeable and belong to different frameworks.
-- MLX's official documentation lives at `https://ml-explore.github.io/mlx/` (an open-source project site), not on `developer.apple.com` like the rest of this skill's Metal/MPS references. Content on this page reflects MLX 0.32.4.
+- MLX's official documentation lives at `https://ml-explore.github.io/mlx/` (an open-source project site), not on `developer.apple.com` like the rest of this skill's Metal/MPS references. Content on this page reflects MLX 0.32.5.
+- Source (for `mT`): https://ml-explore.github.io/mlx/build/html/python/array.html (pinned source: https://github.com/ml-explore/mlx/blob/v0.32.5/docs/src/python/array.rst, retrieved 2026-12-10)
 - `float64` arrays only work with CPU operations; using `float64` arrays on the GPU raises an exception (data_types.rst, v0.32.4). See [Data Types](./data-types.md).
 
 ## Related

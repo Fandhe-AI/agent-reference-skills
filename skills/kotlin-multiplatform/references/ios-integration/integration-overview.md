@@ -39,12 +39,18 @@ kotlin {
 
 - Choose local integration for full control over the entire codebase and instant updates to final applications when common code changes.
 - Choose remote integration to explicitly separate the code base of the final application from the common code base; the shared code is then integrated like a regular third-party dependency.
+- For iOS developers, local integration means the iOS app build triggers generation of the iOS framework, so changes to Kotlin Multiplatform code are visible right away; iOS developers need IntelliJ IDEA or Android Studio and basic knowledge of Kotlin and Gradle.
+- Remote integration does not significantly change the workflow and build processes for iOS developers. Pros: non-participating iOS team members do not have to code in Kotlin or learn IntelliJ IDEA / Android Studio or Gradle. Cons: debugging shared Kotlin code is difficult on iOS; iOS team members are much less likely to contribute to shared code; when several modules are published as one prebuilt umbrella framework, every change to any module requires a new umbrella release, and batched releases force iOS developers to adopt changes from several modules at once. KMMBridge (a third-party tool from TouchLab, https://touchlab.co/trykmmbridge) simplifies the remote distribution workflow.
+- Direct dependency for local development, remote for publishing: many teams adopt remote workflows to keep the iOS workflow unchanged, which makes developing the Kotlin Multiplatform code cumbersome. One solution is an additional local workflow with a direct iOS dependency on the framework generated from the Kotlin Multiplatform module; when a feature is ready, switch back to the remote workflow and publish the shared modules first, then the apps with the updated dependency. Use Swift Package Manager for remote integration and direct integration for local.
+- Umbrella frameworks for several shared modules (for example contributed by separate teams): publish the libraries remotely as regular Kotlin artifacts and build the umbrella iOS framework in the iOS app repository; iOS developers do not edit Kotlin code, but the iOS build runs the Gradle task that produces the umbrella framework. See [umbrella-module-placement](./umbrella-module-placement.md); the team-level trade-offs are in [project-configuration](../project-structure/project-configuration.md).
 - Snippet quoted from the Swift package import page (framework declaration with `baseName` and `isStatic`); the source overview page itself has no code.
 - Distinct from apple-swift (Swift Package Manager itself) and apple-distribution (App Store delivery): this page covers only how a Kotlin framework is wired into an Xcode project.
+- Source: https://github.com/JetBrains/kotlin-multiplatform-dev-docs/blob/0786b7cdaa9ce828bc12f6b630a1191ae05dd354/topics/development/multiplatform-ios-integration-overview.md (pinned, fetched 2026-12-10)
 
 ## Related
 
 - [Direct integration](./direct-integration.md)
+- [Umbrella module placement for iOS apps](./umbrella-module-placement.md)
 - [Swift package export setup](./spm-export.md)
 - [Adding Swift packages as dependencies to KMP modules](./spm-import.md)
 - [Using Kotlin from local Swift packages](./spm-local-integration.md)

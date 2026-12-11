@@ -48,4 +48,5 @@ docker-compose version
 
 Adapted: commands that need `sudo` (package install, system-wide plugin/standalone placement, symlink) are described in prose with links to the official pages; the per-user manual install keeps the original commands with `DOCKER_CONFIG` quoted as `"${DOCKER_CONFIG}"`.
 
-- The official install pages (checked docker/docs @ 553482c, 2026-11-14) still show `v5.6.0` in the download URLs, while the docs vendor Compose v5.7.1. The URLs above are kept as published; use the latest release tag from https://github.com/docker/compose/releases if a newer version is wanted.
+- As of docker/docs @ ae91be2 the repository instructions also link AlmaLinux, Oracle Linux, and Rocky Linux alongside the existing distributions (see `install-engine.md`); the steps and commands above are unchanged and were not re-fetched.
+- The official install pages (checked docker/docs @ ae91be2, 2026-12-10) still show `v5.6.0` in the download URLs (`compose_version` in `hugo.yaml`), while the docs vendor Compose v5.8.1. The URLs above are kept as published; use the latest release tag from https://github.com/docker/compose/releases if a newer version is wanted.

@@ -14,7 +14,7 @@ Snippet taken from https://developers.cloudflare.com/pages/configuration/build-c
 hugo --minify --cacheDir=$PWD/.cache
 ```
 
-Pages marks a build failed on any non-zero exit code of the build command. An exit code of 0 marks it successful and assets are uploaded even if errors were written to standard error. Leave **Build command** blank when working without a framework; if you are not using a preset, the page says to use `exit 0` as the build command.
+Pages marks a build failed on any non-zero exit code of the build command. An exit code of 0 marks it successful and assets are uploaded even if errors were written to standard error. Leave **Build command** blank when working without a framework and without a build step; if you are not using a preset and do not need a build step, leave **Build command** blank (or use `exit 0` if your workflow requires a non-empty command). Example build command for a Vite project: `npm run build`. The build output directory often defaults to `dist` or `public`.
 
 ## Options / Props
 
@@ -63,9 +63,12 @@ System environment variables injected by default (can be overridden):
 
 ## Notes
 
-- Cloudflare's Pages landing page says "Start new projects with Workers" (Workers + static assets supports most Pages use cases); see the cloudflare-workers skill (static-assets/migrate-from-pages).
+- Cloudflare's Pages landing page says "For new static sites and full-stack applications, start with Cloudflare Workers" (Workers supports static assets, framework guides and Git-connected builds); see the cloudflare-workers skill (static-assets/migrate-from-pages).
 - The root directory defaults to the repository root; set it for monorepos.
-- Custom environment variables: Pages project > **Settings** > **Environment variables**.
+- Custom environment variables: Pages project > **Settings** > **Variables and Secrets**. They are available at build time and at runtime for Pages Functions; changes take effect on the next deployment.
+- For build configuration on Cloudflare Workers, see Workers Builds configuration (https://developers.cloudflare.com/workers/ci-cd/builds/configuration/).
+- The presets table is generated from the docs site's framework preset data (unchanged between the previous and current pin).
+- Source: https://developers.cloudflare.com/pages/configuration/build-configuration/ (fetched 2026-12-10, cloudflare-docs 9849621)
 
 ## Related
 

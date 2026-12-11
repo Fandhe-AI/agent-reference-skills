@@ -9,6 +9,7 @@ External data sources (website, R2, D1) are synced by scheduled jobs; built-in s
 ## Signature / Usage
 
 ```sh
+cf ai-search jobs create <INSTANCE_ID>
 npx wrangler ai-search jobs create <INSTANCE_NAME>
 ```
 
@@ -29,7 +30,8 @@ npx wrangler ai-search jobs create <INSTANCE_NAME>
 - An instance with no search request for 31 days has its scheduled syncs paused (external sources only: website, R2, or D1). It stays searchable and resumes when traffic returns or via **Resume indexing**.
 - Indexing time depends on file count, sizes, formats (images are slower), and Workers AI latency.
 - Keep files within size limits and supported formats, keep the service API token valid for R2 and D1, and clean up stale content.
-- Source: https://developers.cloudflare.com/ai-search/configuration/indexing/syncing/ (pin 34d908a / fetched 2026-11-14)
+- Source: https://developers.cloudflare.com/ai-search/configuration/indexing/syncing/ (cloudflare-docs production e254aca, retrieved 2026-12-10)
+- The Create job REST API returns HTTP `429` (sync in cooldown, error `7020` `sync_in_cooldown`) when called too soon; wait at least 30 seconds between sync requests. Website syncs fetch pages according to the recrawl rules (see website-parse-types.md).
 
 ## Related
 

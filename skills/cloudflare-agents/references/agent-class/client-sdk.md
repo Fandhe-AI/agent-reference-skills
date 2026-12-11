@@ -4,7 +4,7 @@ source: https://developers.cloudflare.com/agents/agent-class/communication-chann
 
 # Client SDK (useAgent / AgentClient / agentFetch)
 
-Connect to Agents from browsers, Node.js, Deno, Bun or edge functions over WebSocket or HTTP, with bidirectional state sync, typed RPC calls, streaming and automatic reconnection (exponential backoff).
+Connect to Agents from browsers, Node.js, Deno, Bun or edge functions over WebSocket or HTTP, with bidirectional state sync, typed RPC calls, streaming and automatic reconnection (a per-client first delay, then exponential backoff).
 
 ## Signature / Usage
 
@@ -178,12 +178,14 @@ Shared members of `useAgent` and `AgentClient`:
 
 - Corrected from the official docs: the page passes `onChunk` / `onDone` / `onError` directly as the third argument of `call()`; the call options take them under `stream: { onChunk, onDone, onError }` (see callable-methods.md and websockets.md), so they are nested here.
 - The async `query` cache is re-run when `queryDeps` change, `cacheTtl` expires, the WebSocket closes (automatic invalidation, so tokens refresh on reconnect), or the component remounts.
+- For both `useAgent` and `AgentClient`, the connection opens once the Agent has started and its `onConnect()` has returned, and the client waits up to 15 seconds for that (`connectionTimeout`, compared to PartySocket's 4-second default). The first retry after a dropped connection waits a delay picked per client between 1 and 5 seconds (`minReconnectionDelay`), so the clients of a restarted Agent do not all reconnect at the same moment. With an async `query`, the hook waits that delay before it opens the socket with the refreshed parameters. Both are PartySocket options, and a value you pass wins.
 - `state` starts `undefined`; `useAgent` re-renders on updates. `setState()` flows: client sends over WebSocket, agent's `onStateChanged()` runs, agent broadcasts, `onStateUpdate` fires with `source: "client"`.
 - `@callable()` is only needed for external runtimes; inside a Worker use Durable Object RPC. Errors thrown by the method reject `call()`; streaming errors go to `onError`.
 - Use `agentFetch` for one-off or server-to-server requests and `useAgent`/`AgentClient` for real-time, state sync and multiple RPC calls.
 - `WebSocketChatTransport` (`agents/chat/transport`) needs no React peer dependency; see [chat-agents.md](./chat-agents.md) for what it does not cover. `useAgentToolEvents({ agent })` renders agent-tool timelines ([agent-tools.md](./agent-tools.md)).
 - Authentication across domains: [routing-authentication.md](../runtime/routing-authentication.md). Do not put long-lived secrets in query parameters; prefer short-lived tokens.
 - `getAuthToken`, `userId`, `prompt`, `appendToOutput` in snippets are placeholders.
+- Source: https://developers.cloudflare.com/agents/agent-class/communication-channels/chat/client-sdk/ (cloudflare-docs production 9849621, fetched 2026-12-09)
 
 ## Related
 

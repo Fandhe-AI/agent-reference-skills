@@ -51,4 +51,4 @@
 | Durability | Eleven nines annual durability | [reference-durability.md](./reference-durability.md) |
 | Snowflake regions | Recommended R2 locations per Snowflake region | [reference-snowflake-regions.md](./reference-snowflake-regions.md) |
 | Unicode interoperability | NFC normalization of key names | [reference-unicode-interoperability.md](./reference-unicode-interoperability.md) |
-| Wrangler commands (R2) | `r2 bucket`, `r2 object`, and `basin catalog` commands | [wrangler-commands.md](./wrangler-commands.md) |
+| R2 CLI commands | `cf r2` and `wrangler r2` (`r2 bucket`, `r2 object`, `basin catalog`) commands | [cli-commands.md](./cli-commands.md) |

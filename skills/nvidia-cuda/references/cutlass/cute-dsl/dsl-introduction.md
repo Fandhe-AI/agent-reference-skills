@@ -22,6 +22,7 @@ host_fn(..., no_cache=True)  # force fresh compilation for this call
     cooperative=False,
     smem_merge_branch_allocs=False,
     preferred_smem_carveout=None,
+    oversized_smem="allow",
 )
 def device_kernel(...):
     ...
@@ -42,7 +43,8 @@ def device_kernel(...):
 | `@kernel` | `use_pdl` | `False` | Enables Programmatic Dependent Launch |
 | `@kernel` | `cooperative` | `False` | Enables cooperative kernel launch |
 | `@kernel` | `smem_merge_branch_allocs` | `False` | Allows branches to reuse shared memory |
-| `@kernel` | `preferred_smem_carveout` | `None` | Percentage hint: shared memory vs. L1 cache |
+| `@kernel` | `preferred_smem_carveout` | `None` | Percentage hint: shared memory vs. L1 cache. `None` auto-calculates `min(100, ceil_div(min_blocks_per_mp * (dynamic_smem + static_smem + 1024) * 100, max_smem_per_mp))` (bytes; 1024 is CUDA's per-block reservation) and requires `min_blocks_per_mp > 1`, nonzero dynamic SMEM and a CUDA device with the target's compute capability, otherwise the driver default is kept (with a warning if the device is unavailable or mismatched). An `int` sets an explicit hint without querying a device: `-1` requests the driver default, 0-100 is a percentage (0 favors L1, 100 favors shared memory) |
+| `@kernel` | `oversized_smem` | `"allow"` | Permission to use oversized shared memory for the launch; effective only on supporting targets (`sm_107/a/f`). `"allow"` permits it (CUDA validates the request and picks the partition, potentially reducing L1 capacity); `"auto"` allows it automatically when static + dynamic shared memory exceeds the device's normal opt-in limit; `"disable"` skips the opt-in and automatic size queries |
 
 | Caller | Callee | Allowed? | Behavior |
 | --- | --- | --- | --- |
@@ -58,6 +60,9 @@ def device_kernel(...):
 ## Notes
 
 - CuTe DSL's design goals: zero-cost abstraction, consistency with C++ CUTLASS, JIT compilation, DLPack integration (PyTorch/JAX), JIT caching, native type inference, and optional lower-level control.
+
+- 4.9.0 docs add `oversized_smem` and rewrite the `preferred_smem_carveout` description (the previous auto formula `ceil_div(min_blocks_per_mp * smem * 100, max_smem_per_mp)` was replaced by the formula in the table). The `oversized_smem` entry is added to the decorator signature in Signature / Usage with its default `"allow"`; whether the keyword is also accepted by `@cute.jit` launch paths is not covered by the page.
+- Source: https://github.com/NVIDIA/cutlass/blob/v4.9.0/media/docs/pythonDSL/cute_dsl_general/dsl_introduction.rst (tag v4.9.0, retrieved 2026-12-10)
 
 ## Related
 

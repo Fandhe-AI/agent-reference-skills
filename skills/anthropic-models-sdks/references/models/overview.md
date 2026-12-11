@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/models/overview / last verified: 2026-11-14 -->
+<!-- source: https://platform.claude.com/docs/en/models/overview / last verified: 2026-12-10 -->
 
 # Models overview
 
@@ -70,6 +70,7 @@ Query model capabilities and token limits programmatically with the Models API. 
 - **`capabilities.thinking.types.disabled`:** Reports whether the model accepts `thinking: {type: "disabled"}`, the setting that turns thinking off. `supported` is `false` when the model rejects `"disabled"` with a 400 error, and `true` on a model that doesn't support thinking. Even when `supported` is `true`, the API can still reject a `"disabled"` request for another reason, such as an effort level that the model doesn't allow with thinking off.
 - **`capabilities.thinking.types.between_tools`:** Reports whether the model accepts `thinking: {type: "between_tools"}`, the setting that turns off up-front thinking. `supported` is `false` when the model rejects `"between_tools"` with a 400 error. Even when `supported` is `true`, the API can still reject a `"between_tools"` request for another reason, such as an effort level that the model doesn't allow with `"between_tools"`. For Claude Sonnet 5.5, for example, the Models API reports `thinking.types.between_tools.supported` as `true` and `thinking.types.disabled.supported` as `false`.
 - **`capabilities.server_tools`:** Reports whether the model accepts the web search and code execution tools. It doesn't cover other server tools, such as web fetch. `server_tools.web_search.supported` and `server_tools.code_execution.supported` are `true` when the model accepts at least one version of that tool, not necessarily every version. `server_tools.supported` is `true` when the model accepts at least one of the two tools. Even when a tool is supported, your organization's settings can still cause a request that uses it to fail (for example, an administrator can disable web search).
+- **`capabilities.async_tools`:** Reports whether the model supports async tools (answer a slow tool call right away and send its result later). When `async_tools.supported` is `false`, a request returns a 400 error if it has the `wait_20261101` tool or a `tool_result` block with `status: "running"`. Even when `supported` is `true`, the API can still reject such a request for another reason, such as a call that can't be async or an organization with HIPAA readiness enabled.
 - **Top-level `code_execution` capability:** A different check. It reports whether code that Claude runs in the code execution tool can call the request's other tools, as in programmatic tool calling. For Claude Haiku 4.5, for example, the Models API reports `server_tools.code_execution.supported` as `true` and `code_execution.supported` as `false`.
 
 ## Options / Props
@@ -91,7 +92,7 @@ Legacy model specs (from each model's page at `/docs/en/models/<model>/overview`
 | Reliable knowledge cutoff | Jun 2026 | Jan 2026 | May 2026 | Jan 2026 | Feb 2025 |
 | Training data cutoff | Jun 2026 | Jan 2026 | May 2026 | Jan 2026 | Jul 2025 |
 
-| Feature | Claude Opus 4.8 | Claude Opus 4.7 | Claude Opus 4.6 | Claude Sonnet 4.6 | Claude Sonnet 4.5 (deprecated, retires November 30, 2026) | Claude Opus 4.5 |
+| Feature | Claude Opus 4.8 | Claude Opus 4.7 | Claude Opus 4.6 | Claude Sonnet 4.6 | Claude Sonnet 4.5 (retired November 30, 2026, except on Amazon Bedrock `bedrock-runtime`) | Claude Opus 4.5 (deprecated, retires January 22, 2027) |
 | --- | --- | --- | --- | --- | --- | --- |
 | Claude API ID | claude-opus-4-8 | claude-opus-4-7 | claude-opus-4-6 | claude-sonnet-4-6 | claude-sonnet-4-5-20250929 | claude-opus-4-5-20251101 |
 | Claude API alias | claude-opus-4-8 | claude-opus-4-7 | claude-opus-4-6 | claude-sonnet-4-6 | claude-sonnet-4-5 | claude-opus-4-5 |
@@ -116,10 +117,15 @@ Legacy model specs (from each model's page at `/docs/en/models/<model>/overview`
 - Claude Mythos 5, 5.1, and 5.2 are offered separately for defensive cybersecurity workflows and are available only to organizations verified through Anthropic's verification programs (for example the Cyber Verification Program). Claude Mythos Preview is Deprecated (see `../pricing-lifecycle/model-deprecations.md`).
 - The model cards show Claude Fable 5, Claude Opus 5, and Claude Sonnet 5 as "Active (legacy)"; see `../pricing-lifecycle/model-deprecations.md` for lifecycle terms.
 
+- Claude Opus 4.1 and Claude Opus 4 are retired (except on Claude Models on Google Cloud (Google managed) and, for Opus 4.1, Bedrock); Claude Sonnet 4 is retired except on Claude Models on Google Cloud (Google managed). Claude Sonnet 4.5 retired on Anthropic-operated platforms on November 30, 2026; Claude Opus 4.5 is deprecated (retirement January 22, 2027).
+- Source: https://platform.claude.com/docs/en/models/overview (retrieved 2026-12-10).
+
 ## Related
 
 - [Choosing a model](./choosing-a-model.md)
 - [Model IDs and versioning](./model-ids-and-versions.md)
 - [Migration guide](./migration-guide.md)
+- [What's new in Claude Fable 5.2](./whats-new-fable-5-2.md)
+- [Claude Fable 5.2 migration guide](./migration-fable-5-2.md)
 - [Introducing Claude Fable 5 and Claude Mythos 5](./introducing-claude-fable-5-and-claude-mythos-5.md)
 - [Pricing](../pricing-lifecycle/pricing.md)

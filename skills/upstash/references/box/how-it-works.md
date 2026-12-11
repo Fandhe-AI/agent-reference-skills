@@ -44,7 +44,7 @@ ssh <box-id>@us-east-1.box.upstash.com   # password = Box API key
 
 ## Options / Props
 
-Modules per box: Agent (Claude Code, Codex, OpenCode, Cursor, or a custom agent), Git, Shell, Filesystem, Snapshots.
+Modules per box: Agent (Claude Code, Codex, OpenCode, Cursor, Antigravity, or a custom agent), Git, Shell, Filesystem, Snapshots.
 
 | Runtime | Default (Debian) | Alpine variant |
 |---------|------------------|----------------|
@@ -74,9 +74,11 @@ Modules per box: Agent (Claude Code, Codex, OpenCode, Cursor, or a custom agent)
 - Pause/resume is not available when `keepAlive` is enabled
 - Full outbound network access by default (HTTP, HTTPS, DNS, WebSockets, raw TCP); 22.5 Gbps bandwidth per host on AWS. Restrict with a network policy
 - Each box is its own Docker container with independent filesystem, process tree, and network stack; boxes cannot reach or observe each other
-- Billing is on active usage by default; `keepAlive` switches to always-on billing. Pricing: https://upstash.com/pricing/box
+- Billing is on active usage by default (active CPU time, plus storage for the disk a box keeps, a paused box's disk included); `keepAlive` switches to always-on billing. On a free plan storage is not charged; on pay-as-you-go plans it is $0.10 per GB-month for the workspace and root disk, measured hourly; a keep-alive box's monthly price covers its disk. Pricing: https://upstash.com/pricing/box
+- Native agents inside a box: Claude Code, Codex, OpenCode, Cursor, and Antigravity; bring your own with a custom agent
+- For an interactive shell, open the box's **Terminal** tab in the [Upstash Console](https://console.upstash.com/box); to use your own terminal, connect over SSH
 - Deletion is irreversible; snapshot first if you may need the environment again
-- Source: https://upstash.com/docs/box/overall/how-it-works (fetched 2026-11-14; no version pin on the site).
+- Source: https://upstash.com/docs/box/overall/how-it-works (fetched 2026-11-14; re-fetched 2026-12-10 from upstash/docs `cf874bcd` for billing, the Antigravity agent and the Terminal tab; no version pin on the site).
 
 ### Notes (2026-11-14 re-check)
 

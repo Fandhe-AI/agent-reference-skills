@@ -48,6 +48,7 @@ Install: `pip install -U "anthropic[bedrock]"` / `npm install @anthropic-ai/bedr
 
 ## Notes
 
+- Claude Fable 5.2 and Claude Mythos 5.2 are not available in Claude in Amazon Bedrock (bedrock-mantle); Amazon Bedrock serves them on the `bedrock-runtime` endpoint only (see claude-on-amazon-bedrock-legacy.md).
 - Access is set per model by Amazon Bedrock: Fable 5.1, Fable 5, Opus 4.8, Sonnet 5, Opus 4.7, and Haiku 4.5 are open to all customers; for any other model check the Bedrock model access console. Mythos Preview requires an invitation through Project Glasswing.
 - Three auth paths: Bedrock service role (recommended), IAM assumed roles (12h max session), bearer tokens (12h max, least preferred).
 - Supported: Messages API, prompt caching, thinking, tool use (bash/computer use/memory/text editor), citations, structured outputs.

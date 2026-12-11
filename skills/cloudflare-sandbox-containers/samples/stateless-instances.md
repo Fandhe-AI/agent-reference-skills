@@ -8,6 +8,47 @@ Distribute HTTP requests across three named Container instances, each started by
 
 ## Signature / Usage
 
+`cloudflare.config.ts` (Cloudflare CLI):
+
+Adapted (not in the official docs): `worker.env` adds `bindings.durableObject(...)` for `env.BACKEND`, which the Worker handler reads; the official config declares only `worker.exports`. `entrypoint` imports `./src/index.js`, the file this page creates (the official config says `src/index.ts`).
+
+```ts
+import { bindings, defineConfig, defineContainer, exports } from "cf/config";
+import * as entrypoint from "./src/index.js" with { type: "cf-worker" };
+
+const backend = defineContainer({
+	name: "stateless-backend",
+	schedulingPolicy: "durable-object",
+	images: {
+		base: {
+			dockerfile: "./Dockerfile",
+		},
+	},
+});
+
+export default defineConfig({
+	worker: {
+		name: "stateless-containers",
+		entrypoint,
+		compatibilityDate: "$today",
+		observability: { enabled: true },
+		exports: {
+			Backend: exports.durableObject({
+				storage: "sqlite",
+				container: backend,
+			}),
+		},
+		env: {
+			BACKEND: bindings.durableObject({
+				worker: "stateless-containers",
+				exportName: "Backend",
+			}),
+		},
+	},
+	containers: [backend],
+});
+```
+
 `wrangler.jsonc`:
 
 Adapted (not in the official docs): `main` points to `src/index.js`, the JavaScript file this page creates (the official config says `src/index.ts`). See Notes.
@@ -170,6 +211,7 @@ npx wrangler dev
 
 ## Notes
 
+- Adapted from the official docs: the page's `cloudflare.config.ts` declared the Durable Object classes only under `worker.exports`, but the Worker handler reads them from `env`; `worker.env` now carries matching `bindings.durableObject({ worker, exportName })` entries (same shape as `samples/bidirectional-grpc.md`).
 - Corrected from the official docs: the Wrangler config sets `"main": "src/index.ts"` while the Worker code is given as `src/index.js`; `main` is aligned to `src/index.js` so the entry point exists.
 - This is a fixed pool of three instances, not automatic scaling. Requests can reach different instances, so keep shared state outside the container filesystem.
 - Instances stop after their Durable Objects stay inactive for two hours (`INACTIVITY_TIMEOUT_MS`).

@@ -8,6 +8,48 @@ Run a short container task every two minutes from a Cron Trigger; the task print
 
 ## Signature / Usage
 
+`cloudflare.config.ts` (Cloudflare CLI):
+
+Adapted (not in the official docs): `worker.env` adds `bindings.durableObject(...)` for `env.CRON_CONTAINER`, which the Worker handler reads; the official config declares only `worker.exports`. `entrypoint` imports `./src/index.js`, the file this page creates (the official config says `src/index.ts`).
+
+```ts
+import { bindings, defineConfig, defineContainer, exports, triggers } from "cf/config";
+import * as entrypoint from "./src/index.js" with { type: "cf-worker" };
+
+const cronContainer = defineContainer({
+	name: "cron-container",
+	schedulingPolicy: "durable-object",
+	images: {
+		base: {
+			dockerfile: "./Dockerfile",
+		},
+	},
+});
+
+export default defineConfig({
+	worker: {
+		name: "cron-container",
+		entrypoint,
+		compatibilityDate: "$today",
+		observability: { enabled: true },
+		triggers: [triggers.scheduled({ schedule: "*/2 * * * *" })],
+		exports: {
+			CronContainer: exports.durableObject({
+				storage: "sqlite",
+				container: cronContainer,
+			}),
+		},
+		env: {
+			CRON_CONTAINER: bindings.durableObject({
+				worker: "cron-container",
+				exportName: "CronContainer",
+			}),
+		},
+	},
+	containers: [cronContainer],
+});
+```
+
 `wrangler.jsonc`:
 
 Adapted (not in the official docs): `main` points to `src/index.js`, the JavaScript file this page creates (the official config says `src/index.ts`). See Notes.
@@ -118,10 +160,12 @@ curl 'http://localhost:8787/__scheduled?cron=*/2+*+*+*+*'
 
 ## Notes
 
+- Adapted from the official docs: the page's `cloudflare.config.ts` declared the Durable Object classes only under `worker.exports`, but the Worker handler reads them from `env`; `worker.env` now carries matching `bindings.durableObject({ worker, exportName })` entries (same shape as `samples/bidirectional-grpc.md`).
 - Corrected from the official docs: the Wrangler config sets `"main": "src/index.ts"` while the Worker code is given as `src/index.js`; `main` is aligned to `src/index.js` so the entry point exists.
 - All triggers use the same Durable Object. If a run is still active, another trigger waits for it instead of starting a second task. Overlapping runs are not queued and exactly-once execution is not guaranteed; make tasks idempotent when they modify external data.
 - `monitor()` reports completion or failure, not HTTP readiness. Keep the task short enough to finish within the Cron Trigger execution limits.
 - Check the container logs for the scheduled time. After deployment, Cron Triggers invoke the handler automatically.
+- Local test with the Cloudflare CLI: start a Docker-compatible engine, create a project with `cf init`, replace `cloudflare.config.ts`, replace the generated `src/index.ts` with `src/index.js` (delete `src/index.ts`; `cloudflare.config.ts` imports `./src/index.js`), add the `Dockerfile`, run `cf dev`, and in another terminal trigger the scheduled handler: `curl 'http://localhost:5173/cdn-cgi/local/scheduled?cron=*/2+*+*+*+*'`.
 
 ## Related
 
