@@ -2,4 +2,4 @@
 
 | Name | Description | Path |
 |---|---|---|
-| Workflow Executions API (workflowexecutions) | 24 schemas | [workflowexecutions.md](./workflowexecutions.md) |
+| Workflow Executions API (workflowexecutions) | 24 schema definitions (23 types; a type that differs by version has one definition per version) | [workflowexecutions.md](./workflowexecutions.md) |
