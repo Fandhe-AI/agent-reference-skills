@@ -6,7 +6,7 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions/compute
 
 ## Signature / Usage
 
-Predefined roles of `compute` (role ID, description, included permissions) and, for each permission, the roles that contain it.
+Predefined roles of `compute` (role ID, description, included permissions). The index of permissions and the roles that contain them is on [compute-6.md](./compute-6.md), [compute-7.md](./compute-7.md), [compute-8.md](./compute-8.md), [compute-9.md](./compute-9.md), [compute-10.md](./compute-10.md), [compute-11.md](./compute-11.md), [compute-12.md](./compute-12.md), [compute-13.md](./compute-13.md), [compute-14.md](./compute-14.md), [compute-15.md](./compute-15.md). The permissions table covers only the permissions the official page lists for this service (the `compute.*` namespace). Roles can also include permissions of other services (for example `backupdr.backupPlanAssociations.createForComputeDisk` in `roles/compute.admin`); those appear only in the per-role Permissions lists, so a permission missing from the table is not evidence that no role grants it.
 
 ### Roles
 
@@ -105,15 +105,15 @@ Predefined roles of `compute` (role ID, description, included permissions) and, 
 - Full control of Compute Engine Organization Security Policies.
 - Permissions (51): `compute.firewallPolicies.cloneRules`, `compute.firewallPolicies.copyRules`, `compute.firewallPolicies.create`, `compute.firewallPolicies.createTagBinding`, `compute.firewallPolicies.delete`, `compute.firewallPolicies.deleteTagBinding`, `compute.firewallPolicies.get`, `compute.firewallPolicies.getIamPolicy`, `compute.firewallPolicies.list`, `compute.firewallPolicies.listEffectiveTags`, `compute.firewallPolicies.listTagBindings`, `compute.firewallPolicies.move`, `compute.firewallPolicies.setIamPolicy`, `compute.firewallPolicies.update`, `compute.firewallPolicies.use`, `compute.globalOperations.get`, `compute.globalOperations.getIamPolicy`, `compute.globalOperations.list`, `compute.globalOperations.setIamPolicy`, `compute.managedRulesets.get`, `compute.managedRulesets.list`, `compute.projects.get`, `compute.securityPolicies.addAssociation`, `compute.securityPolicies.copyRules`, `compute.securityPolicies.create`, `compute.securityPolicies.createTagBinding`, `compute.securityPolicies.delete`, `compute.securityPolicies.deleteTagBinding`, `compute.securityPolicies.get`, `compute.securityPolicies.list`, `compute.securityPolicies.listEffectiveTags`, `compute.securityPolicies.listTagBindings`, `compute.securityPolicies.move`, `compute.securityPolicies.removeAssociation`, `compute.securityPolicies.update`, `compute.securityPolicies.use`, `resourcemanager.projects.get`, `resourcemanager.projects.list`, `serviceusage.catalogs.listMembers`, `serviceusage.consumerpolicy.analyze`, `serviceusage.consumerpolicy.get`, `serviceusage.effectivepolicy.get`, `serviceusage.groups.list`, `serviceusage.groups.listExpandedMembers`, `serviceusage.groups.listMembers`, `serviceusage.quotas.get`, `serviceusage.services.get`, `serviceusage.services.list`, `serviceusage.services.listApis`, `serviceusage.services.listDependentServices`, `serviceusage.values.test`
 
-### Example: grant a role
+### Example: inspect a role
 
-Generated example (not in the official docs) granting the first role on this page on a whole project (the role's lowest-level resource is Instance; granting it there instead limits the scope, but this example does not show that command):
+Generated example (not in the official docs) describing the first role on this page; it reads the role definition and does not change any IAM policy:
 
 ```bash
-gcloud projects add-iam-policy-binding PROJECT_ID \
-  --member="user:EMAIL_ADDRESS" \
-  --role="roles/compute.networkViewer"
+gcloud iam roles describe roles/compute.networkViewer
 ```
+
+This page gives no grant command: choose the least-privileged role that covers the task, and grant it on one of the lowest-level resources listed in that role's description above (the lowest-level resources differ per role). To check whether a role can be granted on a specific resource narrower than the project, list the roles grantable on that resource with `gcloud iam list-grantable-roles RESOURCE`, where `RESOURCE` is the full resource name or URI (the command is covered by the gcp-foundation skill).
 
 ## Notes
 

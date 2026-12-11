@@ -924,8 +924,71 @@ API REFERENCE
     this API can be found at: https://cloud.google.com/oracle/database/docs
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud oracle-database cloud-exadata-infrastructures configure-exascale` | `CLOUD_EXADATA_INFRASTRUCTURE` | POSITIONAL ARGUMENTS | ID of the cloudExadataInfrastructure or fully qualified identifier for the cloudExadataInfrastructure. |
+| `gcloud oracle-database cloud-exadata-infrastructures configure-exascale` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location id of the cloudExadataInfrastructure resource. |
+| `gcloud oracle-database cloud-exadata-infrastructures configure-exascale` | `--total-storage-size-gb=TOTAL_STORAGE_SIZE_GB` | REQUIRED FLAGS | The total storage to be allocated to Exascale in GBs. |
+| `gcloud oracle-database cloud-exadata-infrastructures configure-exascale` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud oracle-database cloud-exadata-infrastructures configure-exascale` | `--request-id=REQUEST_ID` | OPTIONAL FLAGS | An optional ID to identify the request. |
+| `gcloud oracle-database cloud-exadata-infrastructures configure-exascale` | `--total-vm-storage-size-gb=TOTAL_VM_STORAGE_SIZE_GB` | OPTIONAL FLAGS | Storage size needed for VM storage on Exascale in GBs. |
+| `gcloud oracle-database cloud-exadata-infrastructures create` | `CLOUD_EXADATA_INFRASTRUCTURE` | POSITIONAL ARGUMENTS | ID of the cloudExadataInfrastructure or fully qualified identifier for the cloudExadataInfrastructure. |
+| `gcloud oracle-database cloud-exadata-infrastructures create` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location id of the cloudExadataInfrastructure resource. |
+| `gcloud oracle-database cloud-exadata-infrastructures create` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud oracle-database cloud-exadata-infrastructures create` | `--display-name=DISPLAY_NAME` | FLAGS | User friendly name for this resource. |
+| `gcloud oracle-database cloud-exadata-infrastructures create` | `--gcp-oracle-zone=GCP_ORACLE_ZONE` | FLAGS | The GCP Oracle zone where Oracle Exadata Infrastructure is hosted. |
+| `gcloud oracle-database cloud-exadata-infrastructures create` | `--labels=[LABELS,...]` | FLAGS | Labels or tags associated with the resource. |
+| `gcloud oracle-database cloud-exadata-infrastructures create` | `--request-id=REQUEST_ID` | FLAGS | An optional ID to identify the request. |
+| `gcloud oracle-database cloud-exadata-infrastructures create` | `--properties-shape=PROPERTIES_SHAPE` | FLAGS | The shape of the Exadata Infrastructure. |
+| `gcloud oracle-database cloud-exadata-infrastructures create` | `--properties-compute-count=PROPERTIES_COMPUTE_COUNT` | FLAGS | The number of compute servers for the Exadata Infrastructure. |
+| `gcloud oracle-database cloud-exadata-infrastructures create` | `--properties-customer-contacts=[email=EMAIL]` | FLAGS | The list of customer contacts. |
+| `gcloud oracle-database cloud-exadata-infrastructures create` | `--properties-database-server-type=PROPERTIES_DATABASE_SERVER_TYPE` | FLAGS | The database server type of the Exadata Infrastructure. |
+| `gcloud oracle-database cloud-exadata-infrastructures create` | `--properties-storage-count=PROPERTIES_STORAGE_COUNT` | FLAGS | The number of Cloud Exadata storage servers for the Exadata Infrastructure. |
+| `gcloud oracle-database cloud-exadata-infrastructures create` | `--properties-storage-server-type=PROPERTIES_STORAGE_SERVER_TYPE` | FLAGS | The storage server type of the Exadata Infrastructure. |
+| `gcloud oracle-database cloud-exadata-infrastructures create` | `--properties-total-storage-size-gb=PROPERTIES_TOTAL_STORAGE_SIZE_GB` | FLAGS | The total storage allocated to the Exadata Infrastructure resource, in gigabytes (GB). |
+| `gcloud oracle-database cloud-exadata-infrastructures create` | `--maintenance-window-custom-action-timeout-mins=MAINTENANCE_WINDOW_CUSTOM_ACTION_TIMEOUT_MINS` | FLAGS | Determines the amount of time the system will wait before the start of each database server patching operation. |
+| `gcloud oracle-database cloud-exadata-infrastructures create` | `--maintenance-window-days-of-week=[MAINTENANCE_WINDOW_DAYS_OF_WEEK,...]` | FLAGS | Days during the week when maintenance should be performed. |
+| `gcloud oracle-database cloud-exadata-infrastructures create` | `--maintenance-window-hours-of-day=[MAINTENANCE_WINDOW_HOURS_OF_DAY,...]` | FLAGS | The window of hours during the day when maintenance should be performed. |
+| `gcloud oracle-database cloud-exadata-infrastructures create` | `--maintenance-window-is-custom-action-timeout-enabled` | FLAGS | If true, enables the configuration of a custom action timeout (waiting period) between database server patching operations. |
+| `gcloud oracle-database cloud-exadata-infrastructures create` | `--maintenance-window-lead-time-week=MAINTENANCE_WINDOW_LEAD_TIME_WEEK` | FLAGS | Lead time window allows user to set a lead time to prepare for a down time. |
+| `gcloud oracle-database cloud-exadata-infrastructures create` | `--maintenance-window-months=[MAINTENANCE_WINDOW_MONTHS,...]` | FLAGS | Months during the year when maintenance should be performed. |
+| `gcloud oracle-database cloud-exadata-infrastructures create` | `--maintenance-window-patching-mode=MAINTENANCE_WINDOW_PATCHING_MODE` | FLAGS | Cloud CloudExadataInfrastructure node patching method, either "ROLLING" or "NONROLLING". |
+| `gcloud oracle-database cloud-exadata-infrastructures create` | `--maintenance-window-preference=MAINTENANCE_WINDOW_PREFERENCE` | FLAGS | The maintenance window scheduling preference. |
+| `gcloud oracle-database cloud-exadata-infrastructures create` | `--maintenance-window-weeks-of-month=[MAINTENANCE_WINDOW_WEEKS_OF_MONTH,...]` | FLAGS | Weeks during the month when maintenance should be performed. |
+| `gcloud oracle-database cloud-exadata-infrastructures db-servers list` | `--cloud-exadata-infrastructure=CLOUD_EXADATA_INFRASTRUCTURE` | REQUIRED FLAGS | ID of the cloudExadataInfrastructure or fully qualified identifier for the cloudExadataInfrastructure. |
+| `gcloud oracle-database cloud-exadata-infrastructures db-servers list` | `--location=LOCATION` | REQUIRED FLAGS | The location id of the cloudExadataInfrastructure resource. |
+| `gcloud oracle-database cloud-exadata-infrastructures db-servers list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud oracle-database cloud-exadata-infrastructures db-servers list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud oracle-database cloud-exadata-infrastructures db-servers list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud oracle-database cloud-exadata-infrastructures db-servers list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud oracle-database cloud-exadata-infrastructures db-servers list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud oracle-database cloud-exadata-infrastructures delete` | `CLOUD_EXADATA_INFRASTRUCTURE` | POSITIONAL ARGUMENTS | ID of the cloudExadataInfrastructure or fully qualified identifier for the cloudExadataInfrastructure. |
+| `gcloud oracle-database cloud-exadata-infrastructures delete` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location id of the cloudExadataInfrastructure resource. |
+| `gcloud oracle-database cloud-exadata-infrastructures delete` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud oracle-database cloud-exadata-infrastructures delete` | `--force` | FLAGS | If set to true, all VM clusters for this Exadata Infrastructure will be deleted. |
+| `gcloud oracle-database cloud-exadata-infrastructures delete` | `--request-id=REQUEST_ID` | FLAGS | An optional ID to identify the request. |
+| `gcloud oracle-database cloud-exadata-infrastructures describe` | `CLOUD_EXADATA_INFRASTRUCTURE` | POSITIONAL ARGUMENTS | ID of the cloudExadataInfrastructure or fully qualified identifier for the cloudExadataInfrastructure. |
+| `gcloud oracle-database cloud-exadata-infrastructures describe` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location id of the cloudExadataInfrastructure resource. |
+| `gcloud oracle-database cloud-exadata-infrastructures list` | `--location=LOCATION` | REQUIRED FLAGS | ID of the location or fully qualified identifier for the location. |
+| `gcloud oracle-database cloud-exadata-infrastructures list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud oracle-database cloud-exadata-infrastructures list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud oracle-database cloud-exadata-infrastructures list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud oracle-database cloud-exadata-infrastructures list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud oracle-database cloud-exadata-infrastructures list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud oracle-database cloud-exadata-infrastructures update` | `CLOUD_EXADATA_INFRASTRUCTURE` | POSITIONAL ARGUMENTS | ID of the cloudExadataInfrastructure or fully qualified identifier for the cloudExadataInfrastructure. |
+| `gcloud oracle-database cloud-exadata-infrastructures update` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location id of the cloudExadataInfrastructure resource. |
+| `gcloud oracle-database cloud-exadata-infrastructures update` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud oracle-database cloud-exadata-infrastructures update` | `--request-id=REQUEST_ID` | FLAGS | An optional ID to identify the request. |
+| `gcloud oracle-database cloud-exadata-infrastructures update` | `--labels=[LABELS,...]` | FLAGS | Set labels to new value. |
+| `gcloud oracle-database cloud-exadata-infrastructures update` | `--update-labels=[UPDATE_LABELS,...]` | FLAGS | Update labels value or add key value pair. |
+| `gcloud oracle-database cloud-exadata-infrastructures update` | `--clear-labels` | FLAGS | Clear labels value and set to empty map. |
+| `gcloud oracle-database cloud-exadata-infrastructures update` | `--remove-labels=REMOVE_LABELS` | FLAGS | Remove existing value from map labels. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `configure-exascale` / `create` / `delete` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`CLOUD_EXADATA_INFRASTRUCTURE_ID`), also in their descriptions.
 - Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
 - Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: ga.

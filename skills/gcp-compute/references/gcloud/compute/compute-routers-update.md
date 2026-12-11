@@ -209,8 +209,27 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud compute routers update` | `NAME` | POSITIONAL ARGUMENTS | Name of the router to update. |
+| `gcloud compute routers update` | `--advertisement-mode=MODE` | FLAGS | The new advertisement mode for this router. |
+| `gcloud compute routers update` | `--asn=ASN` | FLAGS | The optional BGP autonomous system number (ASN) for this router. |
+| `gcloud compute routers update` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud compute routers update` | `--bgp-identifier-range=BGP_IDENTIFIER_RANGE` | FLAGS | The range of valid BGP Identifiers for this Router. |
+| `gcloud compute routers update` | `--keepalive-interval=KEEPALIVE_INTERVAL` | FLAGS | The interval between BGP keepalive messages that are sent to the peer. |
+| `gcloud compute routers update` | `--region=REGION` | FLAGS | Region of the router to update. |
+| `gcloud compute routers update` | `--set-advertisement-groups=[GROUP,...]` | FLAGS | The list of pre-defined groups of IP ranges to dynamically advertise on this router. |
+| `gcloud compute routers update` | `--set-advertisement-ranges=[CIDR_RANGE=DESC,...]` | FLAGS | The list of individual IP ranges, in CIDR format, to dynamically advertise on this router. |
+| `gcloud compute routers update` | `--add-advertisement-groups=[GROUP,...]` | FLAGS | A list of pre-defined groups of IP ranges to dynamically advertise on this router. |
+| `gcloud compute routers update` | `--add-advertisement-ranges=[CIDR_RANGE=DESC,...]` | FLAGS | A list of individual IP ranges, in CIDR format, to dynamically advertise on this router. |
+| `gcloud compute routers update` | `--remove-advertisement-groups=[GROUP,...]` | FLAGS | A list of pre-defined groups of IP ranges to remove from dynamic advertisement on this router. |
+| `gcloud compute routers update` | `--remove-advertisement-ranges=[CIDR_RANGE,...]` | FLAGS | A list of individual IP ranges, in CIDR format, to remove from dynamic advertisement on this router. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Corrected from the official docs (the help text above is verbatim): the `--add-advertisement-ranges` description gives its examples as "--advertisement-ranges=192.168.10.0/24" and "--advertisement-ranges=192.168.10.0/24=my-networks", but the SYNOPSIS has no `--advertisement-ranges` flag (only `--set-advertisement-ranges`, `--add-advertisement-ranges` and `--remove-advertisement-ranges`); to append ranges, use `--add-advertisement-ranges=192.168.10.0/24` (or `--add-advertisement-ranges=192.168.10.0/24=my-networks`).
 - Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.

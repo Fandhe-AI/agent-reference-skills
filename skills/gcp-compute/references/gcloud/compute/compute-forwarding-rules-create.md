@@ -656,8 +656,63 @@ SYNOPSIS
           | START_PORT-END_PORT],[...]] [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud compute forwarding-rules create` | `NAME` | POSITIONAL ARGUMENTS | Name of the forwarding rule to create. |
+| `gcloud compute forwarding-rules create` | `--backend-service=BACKEND_SERVICE` | REQUIRED FLAGS | Target backend service that receives the traffic. |
+| `gcloud compute forwarding-rules create` | `--target-google-apis-bundle=TARGET_GOOGLE_APIS_BUNDLE` | REQUIRED FLAGS | Target bundle of Google APIs that will receive forwarded traffic via Private Service Connect. |
+| `gcloud compute forwarding-rules create` | `--target-grpc-proxy=TARGET_GRPC_PROXY` | REQUIRED FLAGS | Target gRPC proxy that receives the traffic. |
+| `gcloud compute forwarding-rules create` | `--target-http-proxy=TARGET_HTTP_PROXY` | REQUIRED FLAGS | Target HTTP proxy that receives the traffic. |
+| `gcloud compute forwarding-rules create` | `--target-https-proxy=TARGET_HTTPS_PROXY` | REQUIRED FLAGS | Target HTTPS proxy that receives the traffic. |
+| `gcloud compute forwarding-rules create` | `--target-instance=TARGET_INSTANCE` | REQUIRED FLAGS | Name of the target instance that receives the traffic. |
+| `gcloud compute forwarding-rules create` | `--target-pool=TARGET_POOL` | REQUIRED FLAGS | Target pool that receives the traffic. |
+| `gcloud compute forwarding-rules create` | `--target-service-attachment=TARGET_SERVICE_ATTACHMENT` | REQUIRED FLAGS | Target service attachment that receives the traffic. |
+| `gcloud compute forwarding-rules create` | `--target-ssl-proxy=TARGET_SSL_PROXY` | REQUIRED FLAGS | Target SSL proxy that receives the traffic. |
+| `gcloud compute forwarding-rules create` | `--target-tcp-proxy=TARGET_TCP_PROXY` | REQUIRED FLAGS | Target TCP proxy that receives the traffic. |
+| `gcloud compute forwarding-rules create` | `--target-vpn-gateway=TARGET_VPN_GATEWAY` | REQUIRED FLAGS | Target VPN gateway (Cloud VPN Classic gateway) that receives forwarded traffic. |
+| `gcloud compute forwarding-rules create` | `--address=ADDRESS` | OPTIONAL FLAGS | The IP address that the forwarding rule serves. |
+| `gcloud compute forwarding-rules create` | `--allow-global-access` | OPTIONAL FLAGS | If True, then clients from all regions can access this internal forwarding rule. |
+| `gcloud compute forwarding-rules create` | `--allow-psc-global-access` | OPTIONAL FLAGS | If specified, clients from all regions can access this Private Service Connect forwarding rule. |
+| `gcloud compute forwarding-rules create` | `--description=DESCRIPTION` | OPTIONAL FLAGS | Optional textual description for the forwarding rule. |
+| `gcloud compute forwarding-rules create` | `--disable-automate-dns-zone` | OPTIONAL FLAGS | If specified, then a DNS zone will not be auto-generated for this Private Service Connect forwarding rule. |
+| `gcloud compute forwarding-rules create` | `--ip-collection=IP_COLLECTION` | OPTIONAL FLAGS | Resource reference to a public delegated prefix. |
+| `gcloud compute forwarding-rules create` | `--ip-collection-region=IP_COLLECTION_REGION` | OPTIONAL FLAGS | Region of the public delegated prefix to operate on. |
+| `gcloud compute forwarding-rules create` | `--ip-protocol=IP_PROTOCOL` | OPTIONAL FLAGS | IP protocol that the rule will serve. |
+| `gcloud compute forwarding-rules create` | `--ip-version=IP_VERSION` | OPTIONAL FLAGS | Version of the IP address to be allocated or assigned. |
+| `gcloud compute forwarding-rules create` | `--is-mirroring-collector` | OPTIONAL FLAGS | If set, this forwarding rule can be used as a collector for packet mirroring. |
+| `gcloud compute forwarding-rules create` | `--load-balancing-scheme=LOAD_BALANCING_SCHEME` | OPTIONAL FLAGS | This defines the forwarding rule's load balancing scheme. |
+| `gcloud compute forwarding-rules create` | `--metadata-filter=[filter-labels=FILTER-LABELS],[filter-match-criteria=FILTER-MATCH-CRITERIA]` | OPTIONAL FLAGS | Opaque filter criteria used by load balancer to restrict routing configuration to a limited set of xDS compliant clients. |
+| `gcloud compute forwarding-rules create` | `--network=NETWORK` | OPTIONAL FLAGS | (Only for --load-balancing-scheme=INTERNAL or --load-balancing-scheme=INTERNAL\_SELF\_MANAGED or --load-balancing-scheme=EXTERNAL\_MANAGED (regional) or --load-balancing-scheme=INTERNAL\_MANAGED) Network that this forwarding rule applies to. |
+| `gcloud compute forwarding-rules create` | `--network-tier=NETWORK_TIER` | OPTIONAL FLAGS | Network tier to assign to the forwarding rules. |
+| `gcloud compute forwarding-rules create` | `--service-directory-registration=SERVICE_DIRECTORY_REGISTRATION` | OPTIONAL FLAGS | The Service Directory service in which to register this forwarding rule as an endpoint. |
+| `gcloud compute forwarding-rules create` | `--service-label=SERVICE_LABEL` | OPTIONAL FLAGS | (Only for Internal Load Balancing): https://cloud.google.com/load-balancing/docs/dns-names/ The DNS label to use as the prefix of the fully qualified domain name for this forwarding rule. |
+| `gcloud compute forwarding-rules create` | `--source-ip-ranges=SOURCE_IP_RANGE,[...]` | OPTIONAL FLAGS | List of comma-separated IP addresses or IP ranges. |
+| `gcloud compute forwarding-rules create` | `--subnet=SUBNET` | OPTIONAL FLAGS | (Only for --load-balancing-scheme=INTERNAL and --load-balancing-scheme=INTERNAL\_MANAGED) Subnetwork that this forwarding rule applies to. |
+| `gcloud compute forwarding-rules create` | `--subnet-region=SUBNET_REGION` | OPTIONAL FLAGS | Region of the subnetwork to operate on. |
+| `gcloud compute forwarding-rules create` | `--target-instance-zone=TARGET_INSTANCE_ZONE` | OPTIONAL FLAGS | Zone of the target instance to operate on. |
+| `gcloud compute forwarding-rules create` | `--target-pool-region=TARGET_POOL_REGION` | OPTIONAL FLAGS | Region of the target pool to operate on. |
+| `gcloud compute forwarding-rules create` | `--target-service-attachment-region=TARGET_SERVICE_ATTACHMENT_REGION` | OPTIONAL FLAGS | Region of the target service attachment to operate on. |
+| `gcloud compute forwarding-rules create` | `--target-vpn-gateway-region=TARGET_VPN_GATEWAY_REGION` | OPTIONAL FLAGS | Region of the VPN gateway to operate on. |
+| `gcloud compute forwarding-rules create` | `--address-region=ADDRESS_REGION` | OPTIONAL FLAGS | Region of the address to operate on. |
+| `gcloud compute forwarding-rules create` | `--global-address` | OPTIONAL FLAGS | If set, the address is global. |
+| `gcloud compute forwarding-rules create` | `--backend-service-region=BACKEND_SERVICE_REGION` | OPTIONAL FLAGS | Region of the backend service to operate on. |
+| `gcloud compute forwarding-rules create` | `--global-backend-service` | OPTIONAL FLAGS | If set, the backend service is global. |
+| `gcloud compute forwarding-rules create` | `--global` | OPTIONAL FLAGS | If set, the forwarding rule is global. |
+| `gcloud compute forwarding-rules create` | `--region=REGION` | OPTIONAL FLAGS | Region of the forwarding rule to create. |
+| `gcloud compute forwarding-rules create` | `--global-target-http-proxy` | OPTIONAL FLAGS | If set, the http proxy is global. |
+| `gcloud compute forwarding-rules create` | `--target-http-proxy-region=TARGET_HTTP_PROXY_REGION` | OPTIONAL FLAGS | Region of the http proxy to operate on. |
+| `gcloud compute forwarding-rules create` | `--global-target-https-proxy` | OPTIONAL FLAGS | If set, the https proxy is global. |
+| `gcloud compute forwarding-rules create` | `--target-https-proxy-region=TARGET_HTTPS_PROXY_REGION` | OPTIONAL FLAGS | Region of the https proxy to operate on. |
+| `gcloud compute forwarding-rules create` | `--global-target-tcp-proxy` | OPTIONAL FLAGS | If set, the tcp proxy is global. |
+| `gcloud compute forwarding-rules create` | `--target-tcp-proxy-region=TARGET_TCP_PROXY_REGION` | OPTIONAL FLAGS | Region of the tcp proxy to operate on. |
+| `gcloud compute forwarding-rules create` | `--port-range=[PORT \| START_PORT-END_PORT]` | OPTIONAL FLAGS | DEPRECATED, use --ports. |
+| `gcloud compute forwarding-rules create` | `--ports=ALL \| [PORT \| START_PORT-END_PORT],[...]` | OPTIONAL FLAGS | List of comma-separated ports. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
 - Deprecated (quoted from the 593.0.0 help; the migration target is the one the help names): `gcloud compute forwarding-rules create --port-range`: "DEPRECATED, use --ports.".
 - Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.

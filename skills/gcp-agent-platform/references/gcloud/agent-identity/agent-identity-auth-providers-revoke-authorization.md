@@ -27,7 +27,7 @@ DESCRIPTION
 
 EXAMPLES
     To revoke authorization for user 'my-user' on auth provider
-    'my-auth-provider' in location 'global' and project 'PROJECT_ID', run:
+    'AUTH_PROVIDER_ID' in location 'global' and project 'PROJECT_ID', run:
 
         $ gcloud agent-identity auth-providers revoke-authorization \
             AUTH_PROVIDER_ID --user-id=my-user --location=global \

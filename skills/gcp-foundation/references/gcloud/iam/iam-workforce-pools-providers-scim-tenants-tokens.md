@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud iam workforce-pools providers scim-tenants tokens create
 
+Adapted (not in the official docs): in this help text, the `create` example names the existing resources with placeholders (`PROVIDER_ID`, `SCIM_TENANT_ID`, `WORKFORCE_POOL_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud iam workforce-pools providers scim-tenants tokens create - create an
@@ -29,12 +31,12 @@ DESCRIPTION
     resource.
 
 EXAMPLES
-    To create a SCIM token with ID my-token under tenant my-tenant provider
-    my-provider in pool my-pool located in global:
+    To create a SCIM token with ID my-token under tenant SCIM_TENANT_ID provider
+    PROVIDER_ID in pool WORKFORCE_POOL_ID located in global:
 
         $ gcloud iam workforce-pools providers scim-tenants tokens create \
-            my-token --location=global --workforce-pool=my-pool \
-            --provider=my-provider --scim-tenant=my-tenant
+            my-token --location=global --workforce-pool=WORKFORCE_POOL_ID \
+            --provider=PROVIDER_ID --scim-tenant=SCIM_TENANT_ID
 
 POSITIONAL ARGUMENTS
      Workforce pool provider scim token resource - The ID of the SCIM token to
@@ -125,6 +127,8 @@ NOTES
 
 ### gcloud iam workforce-pools providers scim-tenants tokens delete
 
+Adapted (not in the official docs): in this help text, the `delete` example names the existing resources with placeholders (`PROVIDER_ID`, `SCIM_TENANT_ID`, `TOKEN_ID`, `WORKFORCE_POOL_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud iam workforce-pools providers scim-tenants tokens delete - delete an
@@ -141,12 +145,12 @@ DESCRIPTION
     provider SCIM tenant.
 
 EXAMPLES
-    To delete a SCIM token with ID my-token under tenant my-tenant provider
-    my-provider in pool my-pool located in global:
+    To delete a SCIM token with ID TOKEN_ID under tenant SCIM_TENANT_ID provider
+    PROVIDER_ID in pool WORKFORCE_POOL_ID located in global:
 
         $ gcloud iam workforce-pools providers scim-tenants tokens delete \
-            my-token --location=global --workforce-pool=my-pool \
-            --provider=my-provider --scim-tenant=my-tenant
+            TOKEN_ID --location=global --workforce-pool=WORKFORCE_POOL_ID \
+            --provider=PROVIDER_ID --scim-tenant=SCIM_TENANT_ID
 
 POSITIONAL ARGUMENTS
      Workforce pool provider scim token resource - The SCIM token to delete.
@@ -231,6 +235,8 @@ NOTES
 
 ### gcloud iam workforce-pools providers scim-tenants tokens describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the existing resources with placeholders (`PROVIDER_ID`, `SCIM_TENANT_ID`, `TOKEN_ID`, `WORKFORCE_POOL_ID`), for checking a resource before a change (give it the same location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud iam workforce-pools providers scim-tenants tokens describe -
@@ -247,12 +253,12 @@ DESCRIPTION
     provider SCIM tenant.
 
 EXAMPLES
-    To describe a SCIM token with ID my-token under tenant my-tenant provider
-    my-provider in pool my-pool located in global:
+    To describe a SCIM token with ID TOKEN_ID under tenant SCIM_TENANT_ID provider
+    PROVIDER_ID in pool WORKFORCE_POOL_ID located in global:
 
         $ gcloud iam workforce-pools providers scim-tenants tokens \
-            describe my-token --location=global --workforce-pool=my-pool \
-            --provider=my-provider --scim-tenant=my-tenant
+            describe TOKEN_ID --location=global --workforce-pool=WORKFORCE_POOL_ID \
+            --provider=PROVIDER_ID --scim-tenant=SCIM_TENANT_ID
 
 POSITIONAL ARGUMENTS
      Workforce pool provider scim token resource - The SCIM token to describe.
@@ -468,6 +474,8 @@ NOTES
 
 ### gcloud iam workforce-pools providers scim-tenants tokens update
 
+Adapted (not in the official docs): in this help text, the `update` example names the existing resources with placeholders (`PROVIDER_ID`, `SCIM_TENANT_ID`, `TOKEN_ID`, `WORKFORCE_POOL_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud iam workforce-pools providers scim-tenants tokens update - update an
@@ -484,12 +492,12 @@ DESCRIPTION
     pool provider SCIM tenant.
 
 EXAMPLES
-    To update the display name of a SCIM token with ID my-token under tenant
-    my-tenant provider my-provider in pool my-pool located in global:
+    To update the display name of a SCIM token with ID TOKEN_ID under tenant
+    SCIM_TENANT_ID provider PROVIDER_ID in pool WORKFORCE_POOL_ID located in global:
 
         $ gcloud iam workforce-pools providers scim-tenants tokens update \
-            my-token --location=global --workforce-pool=my-pool \
-            --provider=my-provider --scim-tenant=my-tenant \
+            TOKEN_ID --location=global --workforce-pool=WORKFORCE_POOL_ID \
+            --provider=PROVIDER_ID --scim-tenant=SCIM_TENANT_ID \
             --display-name="New display name"
 
 POSITIONAL ARGUMENTS
@@ -720,10 +728,49 @@ SYNOPSIS
         --display-name=DISPLAY_NAME [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud iam workforce-pools providers scim-tenants tokens create` | `TOKEN` | POSITIONAL ARGUMENTS | ID of the workforce pool provider scim token or fully qualified identifier for the workforce pool provider scim token. |
+| `gcloud iam workforce-pools providers scim-tenants tokens create` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location for the workforce pool. |
+| `gcloud iam workforce-pools providers scim-tenants tokens create` | `--provider=PROVIDER` | POSITIONAL ARGUMENTS | The ID to use for the workforce pool provider, which becomes the final component of the resource name. |
+| `gcloud iam workforce-pools providers scim-tenants tokens create` | `--scim-tenant=SCIM_TENANT` | POSITIONAL ARGUMENTS | The ID for the SCIM tenant, which becomes the final component of the resource name. |
+| `gcloud iam workforce-pools providers scim-tenants tokens create` | `--workforce-pool=WORKFORCE_POOL` | POSITIONAL ARGUMENTS | The ID to use for the workforce pool, which becomes the final component of the resource name. |
+| `gcloud iam workforce-pools providers scim-tenants tokens create` | `--display-name=DISPLAY_NAME` | FLAGS | Optional, user-specified display name for the SCIM token (max 32 characters). |
+| `gcloud iam workforce-pools providers scim-tenants tokens delete` | `TOKEN` | POSITIONAL ARGUMENTS | ID of the workforce pool provider scim token or fully qualified identifier for the workforce pool provider scim token. |
+| `gcloud iam workforce-pools providers scim-tenants tokens delete` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location for the workforce pool. |
+| `gcloud iam workforce-pools providers scim-tenants tokens delete` | `--provider=PROVIDER` | POSITIONAL ARGUMENTS | The ID to use for the workforce pool provider, which becomes the final component of the resource name. |
+| `gcloud iam workforce-pools providers scim-tenants tokens delete` | `--scim-tenant=SCIM_TENANT` | POSITIONAL ARGUMENTS | The ID for the SCIM tenant, which becomes the final component of the resource name. |
+| `gcloud iam workforce-pools providers scim-tenants tokens delete` | `--workforce-pool=WORKFORCE_POOL` | POSITIONAL ARGUMENTS | The ID to use for the workforce pool, which becomes the final component of the resource name. |
+| `gcloud iam workforce-pools providers scim-tenants tokens describe` | `TOKEN` | POSITIONAL ARGUMENTS | ID of the workforce pool provider scim token or fully qualified identifier for the workforce pool provider scim token. |
+| `gcloud iam workforce-pools providers scim-tenants tokens describe` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location for the workforce pool. |
+| `gcloud iam workforce-pools providers scim-tenants tokens describe` | `--provider=PROVIDER` | POSITIONAL ARGUMENTS | The ID to use for the workforce pool provider, which becomes the final component of the resource name. |
+| `gcloud iam workforce-pools providers scim-tenants tokens describe` | `--scim-tenant=SCIM_TENANT` | POSITIONAL ARGUMENTS | The ID for the SCIM tenant, which becomes the final component of the resource name. |
+| `gcloud iam workforce-pools providers scim-tenants tokens describe` | `--workforce-pool=WORKFORCE_POOL` | POSITIONAL ARGUMENTS | The ID to use for the workforce pool, which becomes the final component of the resource name. |
+| `gcloud iam workforce-pools providers scim-tenants tokens list` | `--scim-tenant=SCIM_TENANT` | REQUIRED FLAGS | ID of the workforce pool provider scim tenant or fully qualified identifier for the workforce pool provider scim tenant. |
+| `gcloud iam workforce-pools providers scim-tenants tokens list` | `--location=LOCATION` | REQUIRED FLAGS | The location for the workforce pool. |
+| `gcloud iam workforce-pools providers scim-tenants tokens list` | `--provider=PROVIDER` | REQUIRED FLAGS | The ID to use for the workforce pool provider, which becomes the final component of the resource name. |
+| `gcloud iam workforce-pools providers scim-tenants tokens list` | `--workforce-pool=WORKFORCE_POOL` | REQUIRED FLAGS | The ID to use for the workforce pool, which becomes the final component of the resource name. |
+| `gcloud iam workforce-pools providers scim-tenants tokens list` | `--show-deleted` | FLAGS | Include soft-deleted tokens in the results. |
+| `gcloud iam workforce-pools providers scim-tenants tokens list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud iam workforce-pools providers scim-tenants tokens list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud iam workforce-pools providers scim-tenants tokens list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud iam workforce-pools providers scim-tenants tokens list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud iam workforce-pools providers scim-tenants tokens update` | `TOKEN` | POSITIONAL ARGUMENTS | ID of the workforce pool provider scim token or fully qualified identifier for the workforce pool provider scim token. |
+| `gcloud iam workforce-pools providers scim-tenants tokens update` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location for the workforce pool. |
+| `gcloud iam workforce-pools providers scim-tenants tokens update` | `--provider=PROVIDER` | POSITIONAL ARGUMENTS | The ID to use for the workforce pool provider, which becomes the final component of the resource name. |
+| `gcloud iam workforce-pools providers scim-tenants tokens update` | `--scim-tenant=SCIM_TENANT` | POSITIONAL ARGUMENTS | The ID for the SCIM tenant, which becomes the final component of the resource name. |
+| `gcloud iam workforce-pools providers scim-tenants tokens update` | `--workforce-pool=WORKFORCE_POOL` | POSITIONAL ARGUMENTS | The ID to use for the workforce pool, which becomes the final component of the resource name. |
+| `gcloud iam workforce-pools providers scim-tenants tokens update` | `--display-name=DISPLAY_NAME` | REQUIRED FLAGS | Optional, user-specified display name for the SCIM token (max 32 characters). |
+
 ## Notes
 
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `update` examples in `gcloud help` name resources with fixed IDs, so a copied command could act on a same-named resource; workforce pools are organization-level resources (their resource names, `locations/LOCATION/workforcePools/WORKFORCE_POOL_ID/...`, have no project), so the examples here have no `--project`. Replace the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`PROVIDER_ID`, `SCIM_TENANT_ID`, `TOKEN_ID`, `WORKFORCE_POOL_ID`), also in their descriptions.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use placeholders for resource IDs, for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same location and ID as the change. Other read-only examples are as the help gives them.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/iam/workforce-pools/providers/scim-tenants/tokens (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

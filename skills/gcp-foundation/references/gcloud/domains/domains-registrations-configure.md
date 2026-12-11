@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud domains registrations configure contacts
 
+Adapted (not in the official docs): in this help text, the `contacts` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud domains registrations configure contacts - configure contact
@@ -44,18 +46,21 @@ EXAMPLES
     To start an interactive flow to configure contact settings for example.com,
     run:
 
-        $ gcloud domains registrations configure contacts example.com
+        $ gcloud domains registrations configure contacts example.com \
+            --project=PROJECT_ID
 
     To enable contact privacy for example.com, run:
 
         $ gcloud domains registrations configure contacts example.com \
-            --contact-privacy=private-contact-data
+            --contact-privacy=private-contact-data \
+            --project=PROJECT_ID
 
     To change contact data for example.com according to information from a YAML
     file contacts.yaml, run:
 
         $ gcloud domains registrations configure contacts example.com \
-            --contact-data-from-file=contacts.yaml
+            --contact-data-from-file=contacts.yaml \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Registration resource - The domain registration to configure contact
@@ -212,6 +217,8 @@ NOTES
 
 ### gcloud domains registrations configure dns
 
+Adapted (not in the official docs): in this help text, the `dns` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud domains registrations configure dns - configure DNS settings of a
@@ -236,12 +243,14 @@ EXAMPLES
     To start an interactive flow to configure DNS settings for example.com,
     run:
 
-        $ gcloud domains registrations configure dns example.com
+        $ gcloud domains registrations configure dns example.com \
+            --project=PROJECT_ID
 
     To use Cloud DNS managed-zone example-zone for example.com, run:
 
         $ gcloud domains registrations configure dns example.com \
-            --cloud-dns-zone=example-zone
+            --cloud-dns-zone=example-zone \
+            --project=PROJECT_ID
 
     DNSSEC will not be enabled as it may not be safe to enable it (e.g. when
     the Cloud DNS managed-zone was signed less than 24h ago).
@@ -250,18 +259,21 @@ EXAMPLES
     enable DNSSEC, run:
 
         $ gcloud domains registrations configure dns example.com \
-            --cloud-dns-zone=example-zone --no-disable-dnssec
+            --cloud-dns-zone=example-zone --no-disable-dnssec \
+            --project=PROJECT_ID
 
     To change DNS settings for example.com according to information from a YAML
     file dns_settings.yaml, run:
 
         $ gcloud domains registrations configure dns example.com \
-            --dns-settings-from-file=dns_settings.yaml
+            --dns-settings-from-file=dns_settings.yaml \
+            --project=PROJECT_ID
 
     To disable DNSSEC, run:
 
         $ gcloud domains registrations configure dns example.com \
-            --disable-dnssec
+            --disable-dnssec \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Registration resource - The domain registration to configure DNS settings
@@ -384,6 +396,8 @@ NOTES
 
 ### gcloud domains registrations configure management
 
+Adapted (not in the official docs): in this help text, the `management` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud domains registrations configure management - configure management
@@ -402,17 +416,20 @@ EXAMPLES
     To start an interactive flow to configure management settings for
     example.com, run:
 
-        $ gcloud domains registrations configure management example.com
+        $ gcloud domains registrations configure management example.com \
+            --project=PROJECT_ID
 
     To unlock a transfer lock of a registration for example.com, run:
 
         $ gcloud domains registrations configure management example.com \
-            --transfer-lock-state=unlocked
+            --transfer-lock-state=unlocked \
+            --project=PROJECT_ID
 
     To disable automatic renewals for example.com, run:
 
         $ gcloud domains registrations configure management example.com \
-            --preferred-renewal-method=renewal-disabled
+            --preferred-renewal-method=renewal-disabled \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Registration resource - The domain registration to configure management
@@ -569,11 +586,37 @@ SYNOPSIS
         [--transfer-lock-state=TRANSFER_LOCK_STATE] [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud domains registrations configure contacts` | `REGISTRATION` | POSITIONAL ARGUMENTS | ID of the registration or fully qualified identifier for the registration. |
+| `gcloud domains registrations configure contacts` | `--contact-data-from-file=CONTACT_DATA_FILE_NAME` | COMMONLY USED FLAGS | A YAML file containing the contact data for the domain's three contacts: registrant, admin, and technical. |
+| `gcloud domains registrations configure contacts` | `--contact-privacy=CONTACT_PRIVACY` | COMMONLY USED FLAGS | The contact privacy mode to use. |
+| `gcloud domains registrations configure contacts` | `--validate-only` | COMMONLY USED FLAGS | Don't actually configure contact settings of the registration. |
+| `gcloud domains registrations configure contacts` | `--async` | OTHER FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud domains registrations configure contacts` | `--notices=[NOTICE,...]` | OTHER FLAGS | Notices about special properties of contacts. |
+| `gcloud domains registrations configure dns` | `REGISTRATION` | POSITIONAL ARGUMENTS | ID of the registration or fully qualified identifier for the registration. |
+| `gcloud domains registrations configure dns` | `--validate-only` | COMMONLY USED FLAGS | Don't actually configure DNS settings of the registration. |
+| `gcloud domains registrations configure dns` | `--cloud-dns-zone=CLOUD_DNS_ZONE` | COMMONLY USED FLAGS | The name of the Cloud DNS managed-zone to set as the name server for the domain. |
+| `gcloud domains registrations configure dns` | `--dns-settings-from-file=DNS_SETTINGS_FILE_NAME` | COMMONLY USED FLAGS | A YAML file containing the required DNS settings. |
+| `gcloud domains registrations configure dns` | `--name-servers=NAME_SERVER,...,[...]` | COMMONLY USED FLAGS | List of DNS name servers for the domain. |
+| `gcloud domains registrations configure dns` | `--use-google-domains-dns` | COMMONLY USED FLAGS | (DEPRECATED) Use free name servers provided by Google Domains. |
+| `gcloud domains registrations configure dns` | `--async` | OTHER FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud domains registrations configure dns` | `--disable-dnssec` | OTHER FLAGS | Use this flag to disable DNSSEC, or to skip enabling it when switching to a Cloud DNS Zone or Google Domains nameservers. |
+| `gcloud domains registrations configure dns` | `--unsafe-dns-update` | OTHER FLAGS | (DEPRECATED) Use this flag to allow DNS changes that may make your domain stop serving. |
+| `gcloud domains registrations configure management` | `REGISTRATION` | POSITIONAL ARGUMENTS | ID of the registration or fully qualified identifier for the registration. |
+| `gcloud domains registrations configure management` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud domains registrations configure management` | `--preferred-renewal-method=PREFERRED_RENEWAL_METHOD` | FLAGS | Preferred Renewal Method of a registration. |
+| `gcloud domains registrations configure management` | `--transfer-lock-state=TRANSFER_LOCK_STATE` | FLAGS | Transfer Lock of a registration. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `contacts` / `dns` / `management` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
 - Deprecated (quoted from the 593.0.0 help; the migration target is the one the help names): `gcloud domains registrations configure contacts --contact-privacy private-contact-data`: "(DEPRECATED) Your contact info won't be available to the public. To help protect your info and prevent spam, a third party provides alternate (proxy) contact info for your domain in the public directory at no extra cost. They will forward received messages to you. The private-contact-data option is deprecated; See https://cloud.google.com/domains/docs/deprecations/feature-deprecations."; `gcloud domains registrations configure dns --use-google-domains-dns`: "The --use-google-domains-dns option is deprecated; See https://cloud.google.com/domains/docs/deprecations/feature-deprecations."; `gcloud domains registrations configure dns --unsafe-dns-update`: "The --unsafe-dns-update option is deprecated. To complete an unsafe DNS operation first disable DNSSEC, then change name servers, then (optionally) enable DNSSEC.".
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/domains/registrations/configure (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
