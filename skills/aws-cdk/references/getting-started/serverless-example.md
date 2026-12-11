@@ -162,7 +162,7 @@ In this step, you create a new CDK project using the AWS CDK CLI `cdk init` comm
    └── tests
    ```
 
-The CDK CLI automatically creates a CDK app that contains a single stack. The CDK app instance is created from the ` [App](https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.App.html) ` class. The following is a portion of your CDK application file:
+The CDK CLI automatically creates a CDK app that contains a single stack. The CDK app instance is created from the [`App`](https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.App.html) class. The following is a portion of your CDK application file:
 
 **Example**  
 Located in `bin/cdk-hello-world.ts`:  
@@ -290,12 +290,12 @@ class CdkHelloWorldStack(Stack):
 ```
 
 In this file, the AWS CDK is doing the following:
-- Your CDK stack instance is instantiated from the ` [Stack](https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.Stack.html) ` class.
-- The ` [Constructs](https://docs.aws.amazon.com/cdk/api/v2/docs/constructs-readme.html) ` base class is imported and provided as the scope or parent of your stack instance.
+- Your CDK stack instance is instantiated from the [`Stack`](https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.Stack.html) class.
+- The [`Constructs`](https://docs.aws.amazon.com/cdk/api/v2/docs/constructs-readme.html) base class is imported and provided as the scope or parent of your stack instance.
 
 #### Define your Lambda function resource
 
-To define your Lambda function resource, you import and use the ` [aws-lambda](https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_lambda-readme.html) ` L2 construct from the AWS Construct Library.
+To define your Lambda function resource, you import and use the [`aws-lambda`](https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_lambda-readme.html) L2 construct from the AWS Construct Library.
 
 Modify your stack file as follows:
 
@@ -374,7 +374,7 @@ Here, you create a Lambda function resource and define the following properties:
 
 #### Define your API Gateway REST API resource
 
-To define your API Gateway REST API resource, you import and use the ` [aws-apigateway](https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_apigateway-readme.html) ` L2 construct from the AWS Construct Library.
+To define your API Gateway REST API resource, you import and use the [`aws-apigateway`](https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_apigateway-readme.html) L2 construct from the AWS Construct Library.
 
 Modify your stack file as follows:
 
@@ -921,6 +921,7 @@ For more examples of AWS CDK stacks and apps in your favorite supported programm
 - Distance: AWS Lambda here is the AWS service; for Cloudflare Workers, Vercel Functions and Google Cloud Run functions see the `cloudflare-workers`, `vercel` and `gcp-run` skills.
 - Corrected from the official docs: the Windows virtual environment path is `.venv\Scripts\...` (the source writes `.\venv\Scripts\activate`; `cdk init` creates `.venv`), with the cmd and PowerShell scripts shown separately.
 - Adapted from the official docs: the troubleshooting step tells the reader to add `CfnOutput` to the `require('aws-cdk-lib')` destructuring, because the generated stack file does not import it.
+- Mechanical change: links that the Markdown twin wraps whole in a code span (a backtick before the opening bracket and after the closing parenthesis, so the link is not rendered) are written as links whose text is code-formatted, as on the rendered page; the text is unchanged.
 
 ## Related
 
