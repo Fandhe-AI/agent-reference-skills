@@ -12,7 +12,7 @@ Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/security-iam
 
 ```json
 {
-  "Version":"2012-10-17",		 	 	 
+  "Version":"2012-10-17",
   "Statement": [
     {
       "Sid": "IAMAccessAnalyzerReadOnlyAccess",
