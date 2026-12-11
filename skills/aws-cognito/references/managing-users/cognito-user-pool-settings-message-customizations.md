@@ -99,7 +99,7 @@ The maximum length for the message, including the verification code (if present)
 You can customize the user invitation message that Amazon Cognito sends to new users by SMS or email message by editing the **Invitation messages** template in the **Message templates** menu.
 
 > [!IMPORTANT]
-> Your custom message must contain the `{username}` and `{####}` placeholders. When Amazon Cognito sends the invitation message, it replaces these placeholders with your user's username and password.
+> Your custom message must contain the `{username}` placeholder. When you create users with passwords, it must also contain the `{####}` placeholder. When Amazon Cognito sends the invitation message, it replaces these placeholders with your user's username and password.
 
 The maximum length of an SMS message, including the verification code, is 140 UTF-8 characters. The maximum length of an email message, including the verification code, is 20,000 UTF-8 characters. You may use HTML tags in your email messages to format the contents.
 
@@ -178,6 +178,7 @@ The Amazon Cognito console adds a similar policy for you when you select an Amaz
 - The source marks user input placeholders with `{{...}}`; they are kept verbatim.
 - Mechanical change: heading levels are shifted under the template sections; tabs are written as sub-headings; the **Topics** link lists at the start of pages and sections are omitted; callouts are written as GitHub alerts; list markers `+` are written as `-`; the wording is unchanged.
 - Corrected from the official docs: the source lists "Forgot-password" under the temporary password placeholder; the ForgotPassword API (https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_ForgotPassword.html, retrieved 2026-12-12) sends a confirmation code that the app passes to ConfirmForgotPassword, not a temporary password, so the row is moved to the verification code placeholder.
+- Corrected from the official docs: the source says the invitation message must always contain `{####}`; the AdminCreateUser API (https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_AdminCreateUser.html) requires it only for users who have a password, and https://docs.aws.amazon.com/cognito/latest/developerguide/how-to-create-user-accounts.html says to omit `{####}` for passwordless users (retrieved 2026-12-12).
 
 ## Related
 

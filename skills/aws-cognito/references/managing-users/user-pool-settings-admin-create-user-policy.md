@@ -20,7 +20,7 @@ The **Sign-up** menu of your user pool contains some of the settings for sign-up
 
 1. **Verifying attribute changes** isn't significant when you're creating users, but relates to attribute verification. You can permit users who have changed but not yet verified their [sign-in attributes](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-attributes.html#user-pool-settings-aliases.title) to continue to sign in either with their new attribute value or with their original. For more information, see [Verifying when users change their email or phone number](https://docs.aws.amazon.com/cognito/latest/developerguide/signing-up-users-in-your-app.html#verifying-when-users-change-their-email-or-phone-number).
 
-1. **Required attributes** displays the attributes that must be provided a value before a user can sign up or you can create a user. You can only set required attributes when you create a user pool.
+1. **Required attributes** displays the attributes that must be provided a value before a user can sign up or you can create a user, except that you can omit values when you create a user with a temporary password and collect them at first sign-in. You can only set required attributes when you create a user pool.
 
 1. **Custom attributes** are important to the user creation and sign-up process because you can only set a value for *immutable* custom attributes when you first create a user. For more information about custom attributes, see [Custom attributes](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-attributes.html#user-pool-settings-custom-attributes).
 
@@ -79,6 +79,7 @@ This parameter also sets the required attributes for your user pool. The followi
 - Source: https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-admin-create-user-policy.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-admin-create-user-policy.md; retrieved 2026-12-11; guide Document history latest entry 2026-11-10)
 - Mechanical change: heading levels are shifted under the template sections; tabs are written as sub-headings; the wording is unchanged.
 - Corrected from the official docs: the source presents `Schema` as a parameter of `CreateUserPool` or `UpdateUserPool`; the UpdateUserPool request syntax (https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_UpdateUserPool.html, retrieved 2026-12-12) has no `Schema` parameter, and AddCustomAttributes adds custom attributes to an existing pool.
+- Corrected from the official docs: the source says required attributes must have a value before you can create a user; https://docs.aws.amazon.com/cognito/latest/developerguide/how-to-create-user-accounts.html (retrieved 2026-12-12) states that administrators can omit required-attribute values when they create users with temporary passwords, but not for passwordless users.
 
 ## Related
 
