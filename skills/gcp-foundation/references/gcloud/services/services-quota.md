@@ -112,13 +112,13 @@ EXAMPLES
     'projects/12321', run:
 
         $ gcloud alpha services quota list \
-            --service=example.googleapis.com --consumer=projects/PROJECT_NUMBER
+            --service=example.googleapis.com --consumer=projects/12321
 
     To list the quota metrics for service 'example.googleapis.com' and consumer
     'projects/hello-world', run:
 
         $ gcloud alpha services quota list \
-            --service=example.googleapis.com --consumer=projects/PROJECT_IDworld
+            --service=example.googleapis.com --consumer=projects/hello-world
 
     To list the quota metrics for service 'example.googleapis.com' and consumer
     'folders/12345', run:

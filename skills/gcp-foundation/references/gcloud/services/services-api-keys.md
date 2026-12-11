@@ -617,7 +617,7 @@ NOTES
 
 ### gcloud services api-keys update
 
-Adapted (not in the official docs): in this help text, the `update` example adds `--project=PROJECT_ID` as the request project and the existing resources with placeholders (`KEY_ID`); example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `update` example names the existing resources with placeholders (`PROJECT_ID`, `KEY_ID`) in the full resource name, with no `--project`; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
