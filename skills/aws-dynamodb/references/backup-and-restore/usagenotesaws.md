@@ -20,9 +20,11 @@ AWS Backup has some different workflows and behaviors than DynamoDB. These inclu
 
 **IAM roles** - If you're managing access through IAM roles, you will also need to configure a new IAM role with these new permissions:
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```
-1. "dynamodb:StartAwsBackupJob", 
-2. "dynamodb:RestoreTableFromAwsBackup"
+"dynamodb:StartAwsBackupJob", 
+"dynamodb:RestoreTableFromAwsBackup"
 ```
 
 `dynamodb:StartAwsBackupJob` is needed for a successful backup with AWS Backup features, and `dynamodb:RestoreTableFromAwsBackup` is needed to restore from a backup made with AWS Backup features.
@@ -32,6 +34,7 @@ To see these permissions in a complete IAM policy, see Example 8 in [Using IAM](
 ## Notes
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/UsageNotesAWS.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/UsageNotesAWS.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Adapted (not in the official docs): the Markdown twin of the source puts display line numbers (`1.`, `2.`, ...) at the start of every line of 1 code block; they are removed so the code can be copied as it is (the rendered page shows the same code without them). The code is otherwise unchanged unless another Adapted line says so.
 - Images and the "Topics" link lists of the source are not reproduced.
 - Omitted: the source's sentence that backups made with AWS Backup, "Unlike DynamoDB backups", are "not instantaneous", because the CreateBackup API reference (https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_CreateBackup.html, retrieved 2026-12-08) states that DynamoDB on-demand backups are created asynchronously and "become available for restore within minutes".
 
