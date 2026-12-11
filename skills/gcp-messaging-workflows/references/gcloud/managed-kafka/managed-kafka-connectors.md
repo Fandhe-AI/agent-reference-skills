@@ -1223,7 +1223,7 @@ SYNOPSIS
 | `gcloud managed-kafka connectors create` | `CONNECTOR` | POSITIONAL ARGUMENTS | ID of the connector or fully qualified identifier for the connector. |
 | `gcloud managed-kafka connectors create` | `--connect-cluster=CONNECT_CLUSTER` | POSITIONAL ARGUMENTS | The connect cluster name. |
 | `gcloud managed-kafka connectors create` | `--location=LOCATION` | POSITIONAL ARGUMENTS | ID of the location of the Managed Service for Apache Kafka resource. |
-| `gcloud managed-kafka connectors create` | `--config-file=JSON|YAML|FILE` | REQUIRED FLAGS | The path to the JSON or YAML file containing the configuration that are overridden from the connector defaults. |
+| `gcloud managed-kafka connectors create` | `--config-file=JSON\|YAML\|FILE` | REQUIRED FLAGS | The path to the JSON or YAML file containing the configuration that are overridden from the connector defaults. |
 | `gcloud managed-kafka connectors create` | `--configs=[KEY=VALUE,...]` | REQUIRED FLAGS | Configuration for the connector that are overridden from the connector defaults. |
 | `gcloud managed-kafka connectors create` | `--task-retry-disabled` | OPTIONAL FLAGS | Disable default task retry policy. |
 | `gcloud managed-kafka connectors create` | `--task-restart-max-backoff=TASK_RESTART_MAX_BACKOFF` | OPTIONAL FLAGS | The maximum amount of time to wait before retrying a failed task in seconds. |
@@ -1256,7 +1256,7 @@ SYNOPSIS
 | `gcloud managed-kafka connectors update` | `--connect-cluster=CONNECT_CLUSTER` | POSITIONAL ARGUMENTS | The connect cluster name. |
 | `gcloud managed-kafka connectors update` | `--location=LOCATION` | POSITIONAL ARGUMENTS | ID of the location of the Managed Service for Apache Kafka resource. |
 | `gcloud managed-kafka connectors update` | `--task-retry-disabled` | FLAGS | Disable default task retry policy. |
-| `gcloud managed-kafka connectors update` | `--config-file=JSON|YAML|FILE` | FLAGS | The path to the JSON or YAML file containing the configuration that are overridden from the connector defaults. |
+| `gcloud managed-kafka connectors update` | `--config-file=JSON\|YAML\|FILE` | FLAGS | The path to the JSON or YAML file containing the configuration that are overridden from the connector defaults. |
 | `gcloud managed-kafka connectors update` | `--configs=[KEY=VALUE,...]` | FLAGS | Configuration for the connector that are overridden from the connector defaults. |
 | `gcloud managed-kafka connectors update` | `--task-restart-max-backoff=TASK_RESTART_MAX_BACKOFF` | FLAGS | The maximum amount of time to wait before retrying a failed task in seconds. |
 | `gcloud managed-kafka connectors update` | `--task-restart-min-backoff=TASK_RESTART_MIN_BACKOFF` | FLAGS | The minimum amount of time to wait before retrying a failed task in seconds. |

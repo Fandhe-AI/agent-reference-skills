@@ -552,7 +552,7 @@ SYNOPSIS
 | `gcloud managed-kafka consumer-groups update` | `CONSUMER_GROUP` | POSITIONAL ARGUMENTS | ID of the consumer\_group or fully qualified identifier for the consumer\_group. |
 | `gcloud managed-kafka consumer-groups update` | `--cluster=CLUSTER` | POSITIONAL ARGUMENTS | The cluster name. |
 | `gcloud managed-kafka consumer-groups update` | `--location=LOCATION` | POSITIONAL ARGUMENTS | ID of the location of the Managed Service for Apache Kafka resource. |
-| `gcloud managed-kafka consumer-groups update` | `--topics-file=JSON|YAML|FILE` | REQUIRED FLAGS | The path to the JSON or YAML file containing the configuration of the topics to be updated for the consumer group. |
+| `gcloud managed-kafka consumer-groups update` | `--topics-file=JSON\|YAML\|FILE` | REQUIRED FLAGS | The path to the JSON or YAML file containing the configuration of the topics to be updated for the consumer group. |
 
 ## Notes
 

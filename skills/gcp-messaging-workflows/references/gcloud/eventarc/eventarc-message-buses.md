@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud eventarc message-buses create
 
-Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`MESSAGE_BUS_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder (the message bus that it creates keeps a fixed name); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -25,9 +25,9 @@ DESCRIPTION
     Create an Eventarc message bus.
 
 EXAMPLES
-    To create a new message bus MESSAGE_BUS_ID in location us-central1, run:
+    To create a new message bus my-message-bus in location us-central1, run:
 
-        $ gcloud eventarc message-buses create MESSAGE_BUS_ID \
+        $ gcloud eventarc message-buses create my-message-bus \
              --location=us-central1 \
              --project=PROJECT_ID
 
