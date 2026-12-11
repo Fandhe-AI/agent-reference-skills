@@ -1,0 +1,291 @@
+group	n_commands	source	skill	skill_status	reason
+acat	18	extension	OUT	out	no Azure docs set identified in this measurement / preview extension; confirm
+account	42	core+extension	azure-cli-azd	plan	az CLI cross-cutting / tooling; confirm per group
+acr	163	core+extension	azure-container-apps-acr	plan	
+ad	58	core+extension	azure-rbac-identity	plan	
+advisor	6	core	azure-governance-cost	plan	
+afd	92	extension	azure-networking	plan	
+agentfabric	23	extension	azure-foundry-agents	plan	confirm
+ai-examples	1	extension	azure-cli-azd	plan	az CLI cross-cutting / tooling; confirm per group
+aiinfraoptimization	1	extension	OUT	out	no Azure docs set identified in this measurement / preview extension; confirm
+aimanager	31	extension	OUT	out	no Azure docs set identified in this measurement / preview extension; confirm
+aks	257	core+extension	azure-aks	plan	
+aksarc	27	extension	OUT	out	plan: Arc excluded
+aldo	4	extension	OUT	out	plan: Azure Stack / Azure Local excluded
+alerts-management	5	extension	azure-monitor-insights	plan	
+alias	6	extension	OUT	out	no Azure docs set identified in this measurement / preview extension; confirm
+amlfs	34	extension	azure-storage-solutions	proposed-new	
+ams	100	core	OUT	out	retired: Azure Media Services (June 30, 2024)
+aosm	25	extension	OUT	out	plan: Operator Nexus excluded (AOSM: operator family; confirm)
+apic	51	extension	azure-apim-integration	plan	
+apim	74	core	azure-apim-integration	plan	
+appconfig	57	core	azure-app-dev-services	proposed-new	
+appnet	13	extension	azure-networking	plan	
+appservice	46	core	azure-app-service-swa	plan	
+apr	47	extension	OUT	out	no Azure docs set identified in this measurement / preview extension; confirm
+arc-multicloud	17	extension	OUT	out	plan: Arc excluded
+arcappliance	42	extension	OUT	out	plan: Arc excluded
+arcdata	26	extension	OUT	out	plan: Arc excluded
+arcgateway	6	extension	OUT	out	plan: Arc excluded
+aro	33	core+extension	azure-aks	plan	
+artifact-signing	12	extension	azure-key-vault-security	plan	
+artifacts	2	extension	OUT	out	plan: Azure DevOps excluded (azure-devops extension; mdp = Managed DevOps Pools)
+attestation	13	extension	azure-key-vault-security	plan	
+automanage	35	extension	OUT	out	retiring: Azure Automanage Best Practices (September 30, 2027) -> index only
+automation	77	extension	azure-virtual-machines	plan	
+backup	66	core	azure-backup-recovery	proposed-new	
+baremetalinstance	8	extension	azure-enterprise-workloads	proposed-new	
+baremetalstorageinstance	5	extension	azure-enterprise-workloads	proposed-new	
+batch	96	core	azure-virtual-machines	plan	
+bicep	16	core	azure-bicep-arm	plan	ARM / Bicep / template specs / deployment stacks
+billing	63	core	azure-governance-cost	plan	
+billing-benefits	15	extension	azure-governance-cost	plan	
+blueprint	34	extension	OUT	out	retiring: Azure Blueprints (January 31, 2027) -> index only
+boards	31	extension	OUT	out	plan: Azure DevOps excluded (azure-devops extension; mdp = Managed DevOps Pools)
+bot	42	core	azure-ai-search-services	plan	
+cache	4	core	azure-cli-azd	plan	az CLI cross-cutting / tooling; confirm per group
+capacity	11	core	azure-governance-cost	plan	
+carbon	2	extension	azure-governance-cost	plan	
+cdn	58	extension	azure-networking	plan	
+change-analysis	2	extension	azure-governance-cost	plan	
+changesafety	15	extension	azure-governance-cost	plan	
+chaos	38	extension	azure-backup-recovery	proposed-new	
+cli-translator	1	extension	azure-cli-azd	plan	az CLI cross-cutting / tooling; confirm per group
+cloud	7	core	azure-cli-azd	plan	az CLI cross-cutting / tooling; confirm per group
+cloud-service	31	extension	OUT	out	retiring: Cloud Services (extended support) (March 31, 2027) -> index only
+cloudhsm	9	extension	azure-key-vault-security	plan	
+cognitiveservices	93	core	azure-foundry-models	plan	Foundry resources / deployments (shared with Foundry Tools)
+command-change	2	extension	azure-cli-azd	plan	az CLI cross-cutting / tooling; confirm per group
+communication	74	extension	azure-communication-services	proposed-new	
+compute-fleet	12	core	azure-virtual-machines	plan	
+compute-recommender	1	core	azure-virtual-machines	plan	
+computelimit	8	extension	azure-governance-cost	plan	
+computeschedule	9	extension	azure-virtual-machines	plan	
+confcom	9	extension	azure-key-vault-security	plan	
+confidentialledger	13	extension	azure-key-vault-security	plan	
+config	7	core	azure-cli-azd	plan	az CLI cross-cutting / tooling; confirm per group
+configure	1	core	azure-cli-azd	plan	az CLI cross-cutting / tooling; confirm per group
+confluent	47	extension	azure-native-isv	proposed-new	Azure Native ISV Services
+connectedk8s	10	extension	OUT	out	plan: Arc excluded
+connectedmachine	64	extension	OUT	out	plan: Arc excluded
+connectedvmware	55	extension	OUT	out	plan: Arc excluded
+connection	79	core+extension	azure-app-dev-services	proposed-new	
+consumption	14	core	azure-governance-cost	plan	
+container	18	core+extension	azure-container-apps-acr	plan	
+containerapp	313	core+extension	azure-container-apps-acr	plan	
+cosmosdb	306	core+extension	azure-cosmos-db-nosql	plan	
+costmanagement	6	extension	azure-governance-cost	plan	
+cu	27	extension	OUT	out	no Azure docs set identified in this measurement / preview extension; confirm
+custom-providers	5	extension	azure-bicep-arm	plan	ARM / Bicep / template specs / deployment stacks
+customlocation	7	extension	OUT	out	plan: Arc excluded
+data-boundary	3	core	azure-governance-cost	plan	
+data-transfer	22	extension	azure-migrate-transfer	proposed-new	
+databox	10	extension	azure-migrate-transfer	proposed-new	
+databoxedge	53	core	OUT	out	plan: Azure Stack / Azure Local excluded
+databricks	27	extension	azure-databricks	proposed-new	
+datadog	37	extension	azure-native-isv	proposed-new	Azure Native ISV Services
+datafactory	79	extension	azure-analytics	plan	
+datamigration	36	extension	azure-sql-relational	plan	
+dataprotection	69	extension	azure-backup-recovery	proposed-new	
+datashare	58	extension	OUT	out	retiring: Azure Data Share (November 12, 2029) -> index only
+dedicated-hsm	7	extension	OUT	out	retiring: Azure Dedicated HSM (existing customers supported until July 31, 2028) -> index only
+dell	5	extension	azure-native-isv	proposed-new	Azure Native ISV Services
+dependency-map	12	extension	azure-migrate-transfer	proposed-new	
+deployment	44	core	azure-bicep-arm	plan	ARM / Bicep / template specs / deployment stacks
+deployment-scripts	4	core	azure-bicep-arm	plan	ARM / Bicep / template specs / deployment stacks
+desktopvirtualization	16	extension	OUT	out	plan: Azure Virtual Desktop excluded
+devcenter	188	extension	OUT	out	retiring: Dev Box (18 September 2028) / Deployment Environments (February 22, 2027) -> index only
+devops	78	extension	OUT	out	plan: Azure DevOps excluded (azure-devops extension; mdp = Managed DevOps Pools)
+discovery	70	extension	azure-specialized-services	proposed-new	
+disk	9	core	azure-virtual-machines	plan	
+disk-access	6	core	azure-virtual-machines	plan	
+disk-encryption-set	10	core	azure-virtual-machines	plan	
+disk-pool	18	extension	azure-storage-solutions	proposed-new	
+dls	36	core	OUT	out	retired: Data Lake Storage Gen1 / Data Lake Analytics
+dms	24	core+extension	azure-sql-relational	plan	
+dnc	12	extension	azure-networking	plan	
+dns-resolver	63	extension	azure-networking	plan	
+documentdb	29	extension	azure-cosmos-db-nosql	plan	
+dt	63	extension	OUT	out	plan: IoT excluded
+durabletask	39	extension	azure-functions-host	plan	
+dynatrace	34	extension	azure-native-isv	proposed-new	Azure Native ISV Services
+edge-action	22	extension	azure-networking	plan	
+edge-zones	4	extension	azure-networking	plan	
+edgeorder	19	extension	OUT	out	plan: Azure Stack / Azure Local excluded
+elastic	49	extension	azure-native-isv	proposed-new	Azure Native ISV Services
+elastic-san	27	extension	azure-storage-solutions	proposed-new	
+eventgrid	148	core+extension	azure-service-bus-events	plan	
+eventhubs	101	core	azure-service-bus-events	plan	
+extension	7	core	azure-cli-azd	plan	az CLI cross-cutting / tooling; confirm per group
+fabric	11	extension	OUT	out	plan: Sentinel / Purview / Fabric excluded
+feature	8	core	azure-bicep-arm	plan	ARM / Bicep / template specs / deployment stacks
+feedback	1	core	azure-cli-azd	plan	az CLI cross-cutting / tooling; confirm per group
+fileshare	31	extension	azure-storage-account	plan	
+find	1	core	azure-cli-azd	plan	az CLI cross-cutting / tooling; confirm per group
+firmwareanalysis	21	extension	OUT	out	plan: IoT excluded
+fleet	66	extension	azure-aks	plan	
+fluid-relay	10	extension	azure-app-dev-services	proposed-new	
+footprint	20	extension	azure-governance-cost	plan	
+functionapp	164	core+extension	azure-functions-host	plan	
+fzf	4	extension	azure-cli-azd	plan	az CLI cross-cutting / tooling; confirm per group
+gallery	5	extension	azure-virtual-machines	plan	
+grafana	53	extension	azure-monitor-insights	plan	
+graph	5	extension	OUT	out	plan: Microsoft 365 / partner center excluded; confirm
+graph-services	6	extension	OUT	out	plan: Microsoft 365 / partner center excluded; confirm
+group	13	core	azure-bicep-arm	plan	ARM / Bicep / template specs / deployment stacks
+guestconfig	16	extension	azure-governance-cost	plan	
+hack	2	extension	azure-cli-azd	plan	az CLI cross-cutting / tooling; confirm per group
+hdinsight	45	core	azure-analytics	plan	
+healthbot	6	extension	azure-health-data-services	proposed-new	
+healthcareapis	67	extension	azure-health-data-services	proposed-new	
+horizondb	41	extension	azure-sql-relational	plan	
+hpc-cache	19	extension	OUT	out	retired: Azure HPC Cache (docs moved to /previous-versions/)
+identity	12	core	azure-rbac-identity	plan	
+image	43	core+extension	azure-virtual-machines	plan	
+import-export	8	extension	azure-migrate-transfer	proposed-new	
+informatica	5	extension	azure-native-isv	proposed-new	Azure Native ISV Services
+init	1	extension	azure-cli-azd	plan	az CLI cross-cutting / tooling; confirm per group
+interactive	1	core	azure-cli-azd	plan	az CLI cross-cutting / tooling; confirm per group
+interconnect-block	6	extension	azure-networking	plan	
+interconnect-group	8	extension	azure-networking	plan	
+internet-analyzer	13	extension	OUT	out	retired: Internet Analyzer (March 15, 2024)
+iot	830	core+extension	OUT	out	plan: IoT excluded
+k8s-configuration	15	extension	azure-aks	plan	
+k8s-extension	14	extension	azure-aks	plan	
+k8s-runtime	20	extension	OUT	out	plan: Arc excluded
+keyvault	120	core+extension	azure-key-vault-security	plan	
+koreai	17	extension	azure-native-isv	proposed-new	Azure Native ISV Services
+kusto	78	extension	azure-analytics	plan	
+lab	40	core	azure-developer-tools	proposed-new	DevTest Labs (az lab) / Load Testing
+large-instance	8	extension	azure-enterprise-workloads	proposed-new	
+large-storage-instance	5	extension	azure-enterprise-workloads	proposed-new	
+load	55	extension	azure-developer-tools	proposed-new	DevTest Labs (az lab) / Load Testing
+lock	5	core	azure-bicep-arm	plan	ARM / Bicep / template specs / deployment stacks
+logic	40	extension	azure-apim-integration	plan	
+logicapp	72	core+extension	azure-apim-integration	plan	
+login	1	core	azure-cli-azd	plan	az CLI cross-cutting / tooling; confirm per group
+logout	1	core	azure-cli-azd	plan	az CLI cross-cutting / tooling; confirm per group
+maintenance	37	extension	azure-virtual-machines	plan	
+managed-cassandra	16	core+extension	azure-cosmos-db-nosql	plan	
+managedapp	9	core	azure-bicep-arm	plan	ARM / Bicep / template specs / deployment stacks
+managedcleanroom	62	extension	OUT	out	no Azure docs set identified in this measurement / preview extension; confirm
+managedservices	10	core	azure-governance-cost	plan	
+managementpartner	4	extension	azure-governance-cost	plan	
+maps	8	core	azure-app-dev-services	proposed-new	
+mariadb	40	core	OUT	out	retired: Azure Database for MariaDB
+mcc	11	extension	OUT	out	no Azure docs set identified in this measurement / preview extension; confirm
+mdp	9	extension	OUT	out	plan: Azure DevOps excluded (azure-devops extension; mdp = Managed DevOps Pools)
+mesh	26	extension	OUT	out	retired: Service Fabric Mesh
+migrate	39	extension	azure-migrate-transfer	proposed-new	
+mission	64	extension	azure-specialized-services	proposed-new	
+ml	279	extension	azure-machine-learning	proposed-new	
+mongo-db	19	extension	azure-cosmos-db-nosql	plan	
+monitor	361	core+extension	azure-monitor-insights	plan	
+mysql	111	core+extension	azure-sql-relational	plan	
+napster	9	extension	azure-native-isv	proposed-new	Azure Native ISV Services
+netappfiles	152	core+extension	azure-storage-solutions	proposed-new	
+network	1447	core+extension	azure-networking	plan	
+network-analytics	8	extension	azure-networking	plan	
+network-function	12	extension	azure-networking	plan	
+networkcloud	144	extension	OUT	out	plan: Operator Nexus excluded (AOSM: operator family; confirm)
+networkfabric	158	extension	OUT	out	plan: Operator Nexus excluded (AOSM: operator family; confirm)
+neuroshield	24	extension	azure-native-isv	proposed-new	Azure Native ISV Services
+new-relic	34	extension	azure-native-isv	proposed-new	Azure Native ISV Services
+next	1	extension	azure-cli-azd	plan	az CLI cross-cutting / tooling; confirm per group
+nexusidentity	1	extension	OUT	out	plan: Operator Nexus excluded (AOSM: operator family; confirm)
+nginx	32	extension	azure-native-isv	proposed-new	Azure Native ISV Services
+notification-hub	32	extension	azure-app-dev-services	proposed-new	
+offazure	20	extension	azure-migrate-transfer	proposed-new	
+oracle-database	129	extension	azure-enterprise-workloads	proposed-new	
+orbital	21	extension	azure-specialized-services	proposed-new	
+palo-alto	59	extension	azure-native-isv	proposed-new	Azure Native ISV Services
+partnercenter	32	extension	OUT	out	plan: Microsoft 365 / partner center excluded; confirm
+peering	35	extension	azure-networking	plan	
+pipelines	51	extension	OUT	out	plan: Azure DevOps excluded (azure-devops extension; mdp = Managed DevOps Pools)
+planetarycomputer	10	extension	azure-specialized-services	proposed-new	
+policy	60	core	azure-governance-cost	plan	
+portal	6	extension	azure-cli-azd	plan	az CLI cross-cutting / tooling; confirm per group
+postgres	84	core+extension	azure-sql-relational	plan	
+powerbi	8	extension	OUT	out	plan: Sentinel / Purview / Fabric excluded
+ppg	5	core	azure-virtual-machines	plan	
+private-link	4	core	azure-networking	plan	
+prototype	25	extension	OUT	out	no Azure docs set identified in this measurement / preview extension; confirm
+provider	7	core	azure-bicep-arm	plan	ARM / Bicep / template specs / deployment stacks
+providerhub	65	extension	OUT	out	no Azure docs set identified in this measurement / preview extension; confirm
+pscloud	9	extension	azure-native-isv	proposed-new	Azure Native ISV Services
+purview	11	extension	OUT	out	plan: Sentinel / Purview / Fabric excluded
+quantum	35	extension	azure-specialized-services	proposed-new	
+qumulo	10	extension	azure-native-isv	proposed-new	Azure Native ISV Services
+quota	11	extension	azure-governance-cost	plan	
+redis	37	core	OUT	out	retiring: Azure Cache for Redis -> index only (Managed Redis = az redisenterprise)
+redisenterprise	37	extension	azure-redis	proposed-new	
+relationship	19	extension	azure-governance-cost	plan	
+relay	60	core	azure-service-bus-events	plan	
+remote-rendering-account	7	extension	OUT	out	Mixed reality (Remote Rendering) - not in plan; confirm
+repos	46	extension	OUT	out	plan: Azure DevOps excluded (azure-devops extension; mdp = Managed DevOps Pools)
+reservations	23	extension	azure-governance-cost	plan	
+resiliency	78	extension	azure-backup-recovery	proposed-new	
+resource	20	core	azure-bicep-arm	plan	ARM / Bicep / template specs / deployment stacks
+resource-mover	19	extension	azure-migrate-transfer	proposed-new	
+resourcemanagement	4	core	azure-bicep-arm	plan	ARM / Bicep / template specs / deployment stacks
+rest	1	core	azure-cli-azd	plan	az CLI cross-cutting / tooling; confirm per group
+restore-point	11	core	azure-virtual-machines	plan	
+role	14	core	azure-rbac-identity	plan	
+scenario	1	extension	azure-cli-azd	plan	az CLI cross-cutting / tooling; confirm per group
+scvmm	63	extension	OUT	out	plan: Arc excluded
+search	46	core	azure-ai-search-services	plan	
+security	155	core	azure-key-vault-security	plan	
+self-help	21	extension	azure-cli-azd	plan	az CLI cross-cutting / tooling; confirm per group
+sentinel	107	extension	OUT	out	plan: Sentinel / Purview / Fabric excluded
+serial-console	6	extension	azure-virtual-machines	plan	
+service-group	5	extension	azure-governance-cost	plan	
+servicebus	90	core	azure-service-bus-events	plan	
+sf	80	core	azure-service-fabric	proposed-new	
+sftp	2	extension	azure-storage-account	plan	
+sig	65	core+extension	azure-virtual-machines	plan	
+signalr	42	core	azure-service-bus-events	plan	
+site	10	extension	OUT	out	no Azure docs set identified in this measurement / preview extension; confirm
+site-recovery	80	extension	azure-backup-recovery	proposed-new	
+snapshot	8	core	azure-virtual-machines	plan	
+sphere	90	extension	OUT	out	plan: IoT excluded
+spring	260	core+extension	OUT	out	retiring: Azure Spring Apps (March 31, 2028) -> index only
+sql	300	core+extension	azure-sql-relational	plan	
+ssh	4	extension	azure-cli-azd	plan	az CLI cross-cutting / tooling; confirm per group
+sshkey	5	core	azure-virtual-machines	plan	
+stack	18	core	azure-bicep-arm	plan	ARM / Bicep / template specs / deployment stacks
+stack-hci	25	extension	OUT	out	plan: Azure Stack / Azure Local excluded
+stack-hci-vm	112	extension	OUT	out	plan: Azure Stack / Azure Local excluded
+stack-whatif	12	core	azure-bicep-arm	plan	ARM / Bicep / template specs / deployment stacks
+standby-container-group-pool	7	extension	azure-virtual-machines	plan	
+standby-vm-pool	7	extension	azure-virtual-machines	plan	
+staticwebapp	39	core+extension	azure-app-service-swa	plan	
+storage	328	core+extension	azure-storage-account	plan	
+storage-actions	9	extension	azure-storage-account	plan	
+storage-discovery	5	extension	azure-storage-account	plan	
+storage-mover	56	extension	azure-migrate-transfer	proposed-new	
+storagesync	26	extension	azure-storage-account	plan	
+stream-analytics	47	extension	azure-analytics	plan	
+support	32	extension	azure-governance-cost	plan	
+survey	1	core	azure-cli-azd	plan	az CLI cross-cutting / tooling; confirm per group
+synapse	246	core	azure-analytics	plan	
+tag	6	core	azure-bicep-arm	plan	ARM / Bicep / template specs / deployment stacks
+term	2	core	azure-cli-azd	plan	az CLI cross-cutting / tooling; confirm per group
+terraform	1	extension	azure-terraform	plan	
+trustedsigning	12	extension	azure-key-vault-security	plan	
+ts	6	core	azure-bicep-arm	plan	ARM / Bicep / template specs / deployment stacks
+tsi	24	extension	OUT	out	plan: IoT excluded
+upgrade	1	core	azure-cli-azd	plan	az CLI cross-cutting / tooling; confirm per group
+validate	1	extension	OUT	out	no Azure docs set identified in this measurement / preview extension; confirm
+version	1	core	azure-cli-azd	plan	az CLI cross-cutting / tooling; confirm per group
+vi	4	extension	azure-ai-search-services	plan	
+vm	127	core+extension	azure-virtual-machines	plan	
+vme	4	extension	azure-virtual-machines	plan	
+vmss	69	core	azure-virtual-machines	plan	
+vmware	170	extension	OUT	out	plan: AVS excluded
+webapp	234	core+extension	azure-app-service-swa	plan	
+webpubsub	55	extension	azure-service-bus-events	plan	
+workload-manager	25	extension	azure-enterprise-workloads	proposed-new	
+workload-orchestration	80	extension	OUT	out	plan: Arc excluded
+workload-orchestration-preview	68	extension	OUT	out	plan: Arc excluded
+workloads	43	extension	azure-enterprise-workloads	proposed-new	
+zones	1	extension	OUT	out	no Azure docs set identified in this measurement / preview extension; confirm
