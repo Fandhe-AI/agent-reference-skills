@@ -430,7 +430,7 @@ You can change attribute permissions and scopes after you have created your user
 - Corrected from the official docs: the source says "in the `SchemaAttributes` parameter of a"; https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_CreateUserPool.html (retrieved 2026-12-12) names the CreateUserPool request parameter `Schema`.
 - Corrected from the official docs: the source says "in the `SchemaAttributes` property of"; https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_CreateUserPool.html (retrieved 2026-12-12) names the CreateUserPool request parameter `Schema`.
 - Omitted: the callout saying boolean and `DateTime` custom attribute types are only available in the `SchemaAttributes` property of CreateUserPool and UpdateUserPool requests, because UpdateUserPool has no schema parameter; custom attributes are added to an existing pool with AddCustomAttributes (https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_AddCustomAttributes.html, retrieved 2026-12-12).
-- Corrected from the official docs: the source reads as if `preferred_username` should be required while also being configured as an alias; the same page states that it can be selected as required or as an alias, but not both, so the two configurations are presented as alternatives.
+- Corrected from the official docs: the source says "To support the creation of preferred username attributes at sign-up, set `preferred_username` as a required attribute."; this reads as if `preferred_username` should be required while also being configured as an alias, but the same page states that it can be selected as required or as an alias, but not both, so the two configurations are presented as alternatives.
 
 ## Related
 

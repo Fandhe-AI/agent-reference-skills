@@ -70,36 +70,8 @@ The [AWS Cloud Development Kit (AWS CDK)](https://aws.amazon.com/cdk), [Amazon C
 
 1. Send the modified configuration in an operation that updates your resource.
 
-The following procedure updates your configuration with the [ UpdateUserPool](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_UpdateUserPool.html) API operation. The same approach, with different input fields, applies to [ UpdateUserPoolClient](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_UpdateUserPoolClient.html).
-
 > [!IMPORTANT]
 > If you don't provide values for existing parameters, Amazon Cognito sets them to default values. For example, when you have existing `LambdaConfig` and you submit an `UpdateUserPool` with an empty `LambdaConfig`, you delete the assignment of all Lambda functions to user pool triggers. Plan accordingly when you want to automate changes to your user pool configuration.
-
-1. Capture the existing state of your user pool with [ DescribeUserPool](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_DescribeUserPool.html).
-
-1. Format the output of `DescribeUserPool` to match the [ request parameters](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_UpdateUserPool.html#API_UpdateUserPool_RequestSyntax) of `UpdateUserPool`. Remove the `UserPool` wrapper object so that its fields are at the top level, then remove the following top-level fields and their child objects from the output JSON.
-   - `Arn`
-   - `CreationDate`
-   - `CustomDomain`
-     - Update this field with the [UpdateUserPoolDomain](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_UpdateUserPoolDomain.html) API operation.
-   - `Domain`
-     - Update this field with the [UpdateUserPoolDomain](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_UpdateUserPoolDomain.html) API operation.
-   - `EmailConfigurationFailure`
-   - `EstimatedNumberOfUsers`
-   - `Id` (copy its value to the top-level `UserPoolId` field before you remove it)
-   - `LastModifiedDate`
-   - `Name`
-   - `SchemaAttributes`
-   - `SmsConfigurationFailure`
-   - `Status`
-
-1. Confirm that the resulting JSON matches the [ request parameters](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_UpdateUserPool.html#API_UpdateUserPool_RequestSyntax) of `UpdateUserPool`.
-
-1. Modify any parameters that you want to change in the resulting JSON.
-
-1. Submit an `UpdateUserPool` API request with your modified JSON as the request input.
-
-You can also use this modified `DescribeUserPool` output in the `--cli-input-json` parameter of `update-user-pool` in the AWS CLI.
 
 Alternately, run the following AWS CLI command to generate JSON with blank values for the accepted input fields for `update-user-pool`. You can then populate these fields with the existing values from your user pool.
 
@@ -120,7 +92,7 @@ aws cognito-idp update-user-pool-client --generate-cli-skeleton --output json
 - Distinction: this page describes user accounts in an Amazon Cognito user pool as an AWS service. For a TypeScript authentication library see the `better-auth` skill, for Supabase Auth the `supabase` skill, and for Google Cloud Identity Platform the `gcp-security` skill.
 - Omitted: the sentence saying that changing a client secret requires a new app client, because a confidential app client can hold up to two secrets for rotation (AddUserPoolClientSecret).
 - Omitted: the sentence "This can reset configurations including your attribute schema, your Lambda triggers, and your email and SMS message configuration." at the end of the first paragraph, because `UpdateUserPool` takes no `Schema` parameter (https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_UpdateUserPool.html).
-- Corrected from the official docs: the source removes `Id` without adding `UserPoolId`, and does not mention the `UserPool` wrapper of the DescribeUserPool output; the UpdateUserPool request syntax (https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_UpdateUserPool.html, retrieved 2026-12-12) requires a top-level `UserPoolId`.
+- Omitted: the procedure that formats the `DescribeUserPool` output as `UpdateUserPool` input (the sentence introducing it, its five steps, and the sentence about passing the modified output to `--cli-input-json`), because the resulting JSON keeps `AliasAttributes`, `UsernameAttributes`, and `UsernameConfiguration`, which are not members of `UpdateUserPoolRequest` in the pinned API model (api-models-aws `cognito-identity-provider` 2016-04-18), and lacks the required `UserPoolId`.
 
 ## Related
 

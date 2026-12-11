@@ -207,7 +207,7 @@ Snippet taken from https://docs.aws.amazon.com/cognito/latest/developerguide/use
 
 ## Notes
 
-- Corrected from the official docs: the source says that to sign in with an email address or phone number, a user must verify the attribute (as if always required); https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-attributes.html#user-pool-settings-aliases (retrieved 2026-12-12) states that verification is required only for alias attributes and not for username attributes.
+- Corrected from the official docs: the source says "To sign in with an email address, a user must verify the `email` attribute. To sign in with a phone number, the user must verify the `phone_number` attribute."; that is, verification is always required, but https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-attributes.html#user-pool-settings-aliases (retrieved 2026-12-12) states that verification is required only for alias attributes and not for username attributes.
 
 - Source: https://docs.aws.amazon.com/cognito/latest/developerguide/how-to-create-user-accounts.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/how-to-create-user-accounts.md; retrieved 2026-12-11; guide Document history latest entry 2026-11-10)
 - Snippet taken from https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-admin-create-user-policy.html (retrieved 2026-12-11): the source page has no code, so the `AdminCreateUserConfig` request element that sets `AllowAdminCreateUserOnly` and the invitation message for users that an administrator creates, which this page describes, is borrowed.
