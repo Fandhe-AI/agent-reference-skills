@@ -174,7 +174,7 @@ NOTES
 
 ### gcloud identity groups memberships describe
 
-Adapted (not in the official docs): in this help text, Notes); the email addresses and domains on real email domains use the reserved `example.com` domain; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the email addresses and domains on real email domains use the reserved `example.com` domain; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
