@@ -6,7 +6,7 @@ source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/addresses
 
 ## Signature / Usage
 
-GA commands show the full `gcloud help` text; alpha and beta commands show NAME and SYNOPSIS (use `gcloud alpha|beta <command> --help` for the rest).
+GA commands show the full `gcloud help` text; alpha and beta commands show NAME and SYNOPSIS, plus EXAMPLES for commands that have no GA version, shown under one track only (the beta command when it exists, otherwise the alpha command; use `gcloud alpha|beta <command> --help` for the rest).
 
 ### gcloud compute addresses create
 
@@ -664,6 +664,8 @@ SYNOPSIS
 
 ### gcloud alpha compute addresses config export
 
+Adapted (not in the official docs): in this help text, the `export` example names the target project with the `PROJECT_ID` placeholder, and adds `--region=REGION`, which the SYNOPSIS requires; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud alpha compute addresses config export - export the configuration for
@@ -673,6 +675,32 @@ SYNOPSIS
     gcloud alpha compute addresses config export
         ([ADDRESS : --region=REGION] --all) [--path=PATH; default="-"]
         [--resource-format=RESOURCE_FORMAT] [GCLOUD_WIDE_FLAG ...]
+
+EXAMPLES
+    To export the configuration for an address, run:
+
+        $ gcloud alpha compute addresses config export my-address \
+            --project=PROJECT_ID \
+            --region=REGION
+
+    To export the configuration for an address to a file, run:
+
+        $ gcloud alpha compute addresses config export my-address \
+            --path=/path/to/dir/ \
+            --project=PROJECT_ID \
+            --region=REGION
+
+    To export the configuration for an address in Terraform HCL format, run:
+
+        $ gcloud alpha compute addresses config export my-address \
+            --resource-format=terraform \
+            --project=PROJECT_ID \
+            --region=REGION
+
+    To export the configurations for all addresses within a project, run:
+
+        $ gcloud alpha compute addresses config export --all \
+            --project=PROJECT_ID
 ```
 
 ### gcloud alpha compute addresses create
@@ -726,6 +754,11 @@ NAME
 SYNOPSIS
     gcloud alpha compute addresses get-owner-instance IP_ADDRESS
         [GCLOUD_WIDE_FLAG ...]
+
+EXAMPLES
+    To get the owner instance of IP address 1.2.3.4, run:
+
+        $ gcloud alpha compute addresses get-owner-instance 1.2.3.4
 ```
 
 ### gcloud alpha compute addresses list
@@ -755,6 +788,8 @@ SYNOPSIS
 
 ### gcloud alpha compute addresses test-iam-permissions
 
+Adapted (not in the official docs): in this help text, the IAM policy examples name the target project (`--project=PROJECT_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud alpha compute addresses test-iam-permissions - test IAM permissions
@@ -764,6 +799,21 @@ SYNOPSIS
     gcloud alpha compute addresses test-iam-permissions NAME
         --permissions=[PERMISSION,...] [--global | --region=REGION]
         [GCLOUD_WIDE_FLAG ...]
+
+EXAMPLES
+    To test if the caller has the compute.addresses.get permission on the
+    regional address my-address in region us-central1, run:
+
+        $ gcloud alpha compute addresses test-iam-permissions my-address \
+            --region=us-central1 --permissions=compute.addresses.get \
+            --project=PROJECT_ID
+
+    To test if the caller has the compute.globalAddresses.get permission on the
+    global address my-address, run:
+
+        $ gcloud alpha compute addresses test-iam-permissions my-address \
+            --global --permissions=compute.globalAddresses.get \
+            --project=PROJECT_ID
 ```
 
 ### gcloud alpha compute addresses update
@@ -779,13 +829,72 @@ SYNOPSIS
         [--global | --region=REGION] [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud compute addresses create` | `[NAME ...]` | POSITIONAL ARGUMENTS | Names of the addresses to create. |
+| `gcloud compute addresses create` | `--description=DESCRIPTION` | FLAGS | An optional textual description for the addresses. |
+| `gcloud compute addresses create` | `--endpoint-type=ENDPOINT_TYPE` | FLAGS | The endpoint type of the external IPv6 address to be reserved. |
+| `gcloud compute addresses create` | `--network=NETWORK` | FLAGS | If specified, the network resource in which the address(es) should be reserved. |
+| `gcloud compute addresses create` | `--network-tier=NETWORK_TIER` | FLAGS | The network tier to assign to the reserved IP addresses. |
+| `gcloud compute addresses create` | `--prefix-length=PREFIX_LENGTH` | FLAGS | The prefix length of the IP range. |
+| `gcloud compute addresses create` | `--purpose=PURPOSE` | FLAGS | The purpose of the address resource. |
+| `gcloud compute addresses create` | `--subnet=SUBNET` | FLAGS | If specified, the subnet name in which the address(es) should be reserved. |
+| `gcloud compute addresses create` | `--addresses=ADDRESS,[ADDRESS,...]` | FLAGS | Ephemeral IP addresses to promote to reserved status. |
+| `gcloud compute addresses create` | `--ip-version=IP_VERSION` | FLAGS | Version of the IP address to be allocated and reserved. |
+| `gcloud compute addresses create` | `--global` | FLAGS | If set, the addresses are global. |
+| `gcloud compute addresses create` | `--region=REGION` | FLAGS | Region of the addresses to create. |
+| `gcloud compute addresses create` | `--internal-range=INTERNAL_RANGE` | FLAGS | If specified, the internal range from which to allocate the global internal IP address. |
+| `gcloud compute addresses create` | `--ip-collection=IP_COLLECTION` | FLAGS | If specified, the public delegated prefix (PDP) from which to allocate the BYOIP IP address. |
+| `gcloud compute addresses delete` | `NAME [NAME ...]` | POSITIONAL ARGUMENTS | Names of the addresses to delete. |
+| `gcloud compute addresses delete` | `--global` | FLAGS | If set, the addresses are global. |
+| `gcloud compute addresses delete` | `--region=REGION` | FLAGS | Region of the addresses to delete. |
+| `gcloud compute addresses describe` | `NAME` | POSITIONAL ARGUMENTS | Name of the address to describe. |
+| `gcloud compute addresses describe` | `--global` | FLAGS | If set, the address is global. |
+| `gcloud compute addresses describe` | `--region=REGION` | FLAGS | Region of the address to describe. |
+| `gcloud compute addresses list` | `[NAME ...]` | POSITIONAL ARGUMENTS | (DEPRECATED) If provided, show details for the specified names and/or URIs of resources. |
+| `gcloud compute addresses list` | `--regexp=REGEXP, -r REGEXP` | FLAGS | (DEPRECATED) Regular expression to filter the names of the results on. |
+| `gcloud compute addresses list` | `--global` | FLAGS | If provided, only global resources are shown. |
+| `gcloud compute addresses list` | `--regions=[REGION,...]` | FLAGS | If provided, only regional resources are shown. |
+| `gcloud compute addresses list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud compute addresses list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud compute addresses list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud compute addresses list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud compute addresses list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud compute addresses move` | `NAME` | POSITIONAL ARGUMENTS | Name of the address to operate on. |
+| `gcloud compute addresses move` | `--target-project=TARGET_PROJECT` | REQUIRED FLAGS | The target project to move address to. |
+| `gcloud compute addresses move` | `--description=DESCRIPTION` | OPTIONAL FLAGS | Description of moved new address. |
+| `gcloud compute addresses move` | `--new-name=NEW_NAME` | OPTIONAL FLAGS | Name of moved new address. |
+| `gcloud compute addresses move` | `--global` | OPTIONAL FLAGS | If set, the address is global. |
+| `gcloud compute addresses move` | `--region=REGION` | OPTIONAL FLAGS | Region of the address to operate on. |
+| `gcloud compute addresses update` | `NAME` | POSITIONAL ARGUMENTS | Name of the address to operate on. |
+| `gcloud compute addresses update` | `--update-labels=[KEY=VALUE,...]` | FLAGS | List of label KEY=VALUE pairs to update. |
+| `gcloud compute addresses update` | `--clear-labels` | FLAGS | Remove all labels. |
+| `gcloud compute addresses update` | `--remove-labels=[KEY,...]` | FLAGS | List of label keys to remove. |
+| `gcloud compute addresses update` | `--global` | FLAGS | If set, the address is global. |
+| `gcloud compute addresses update` | `--region=REGION` | FLAGS | Region of the address to operate on. |
+| `gcloud alpha compute addresses config export` | `ADDRESS` | POSITIONAL ARGUMENTS | ID of the address or fully qualified identifier for the address. |
+| `gcloud alpha compute addresses config export` | `--region=REGION` | POSITIONAL ARGUMENTS | The name of the Google Compute Engine region. |
+| `gcloud alpha compute addresses config export` | `--all` | POSITIONAL ARGUMENTS | Retrieve all resources within the project. |
+| `gcloud alpha compute addresses config export` | `--path=PATH` | FLAGS | Path of the directory or file to output configuration(s). Default: "-". |
+| `gcloud alpha compute addresses config export` | `--resource-format=RESOURCE_FORMAT` | FLAGS | Format of the configuration to export. |
+| `gcloud alpha compute addresses get-owner-instance` | `IP_ADDRESS` | POSITIONAL ARGUMENTS | IP address to get the owner instance for. |
+| `gcloud alpha compute addresses test-iam-permissions` | `NAME` | POSITIONAL ARGUMENTS | Name of the address to test-iam-permissions. |
+| `gcloud alpha compute addresses test-iam-permissions` | `--permissions=[PERMISSION,...]` | REQUIRED FLAGS | The set of permissions to check for the resource. |
+| `gcloud alpha compute addresses test-iam-permissions` | `--global` | OPTIONAL FLAGS | If set, the address is global. |
+| `gcloud alpha compute addresses test-iam-permissions` | `--region=REGION` | OPTIONAL FLAGS | Region of the address to test-iam-permissions. |
+
 ## Notes
 
-- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `move` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Apart from the `--clear-labels` examples (see the labels line below), the `$ gcloud` examples inside the flag descriptions and the command descriptions of the help text do not name the project (this page does not add `--project` to them); add `--project` with the ID of the target project (and your resource IDs) when you run one.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `export` / `move` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Examples that omit the `--region` of the resource that the SYNOPSIS requires (gcloud 593.0.0 otherwise fails with "Error parsing [...]") add `--region=REGION`.
+- Corrected from the official docs (IAM policy examples): the `test-iam-permissions` examples in `gcloud help` pass a short resource ID without `--project`, so gcloud takes the project from the `core/project` property and could show the policy or permissions of a same-named resource in another project; the examples here add `--project=PROJECT_ID` (replace it with the target project, or use the fully qualified resource name).
 - Corrected from the official docs (labels examples in flag descriptions): the `--clear-labels` examples in the flag descriptions of `gcloud compute addresses update` (added: `NAME --project=PROJECT_ID`) give only the command and the labels flags, without the resource and the arguments that the SYNOPSIS requires (they are the common labels help of gcloud); the examples here add them as the SYNOPSIS placeholders, plus `--project=PROJECT_ID` so that the command does not act on the `core/project` property. Replace them with your values.
 - Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
 - Deprecated (quoted from the 593.0.0 help; the migration target is the one the help names): `gcloud compute addresses list NAME`: "Argument NAME is deprecated. Use --filter="name=( 'NAME' ... )" instead."; `gcloud compute addresses list --regexp`: "Flag --regexp is deprecated. Use --filter="name~'REGEXP'" instead.".
-- Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- The EXAMPLES of alpha / beta commands that have no GA version (under the beta command when it exists, otherwise under the alpha command) are verbatim from `gcloud alpha|beta <command> --help` of Google Cloud CLI 593.0.0 (retrieved 2026-12-01), except the examples and flag descriptions marked Adapted (see the Corrected lines above).
+- Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14): the NAME and SYNOPSIS of every command and the full help text of GA commands; the EXAMPLES of alpha / beta commands that have no GA version come from their `--help` (see the EXAMPLES line). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/addresses (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)

@@ -1303,16 +1303,137 @@ NOTES
         $ gcloud beta compute backend-services update
 ```
 
-Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders, and `--project=PROJECT_ID`; check the target first with the `describe` command of the same group where it exists (see Notes).
+Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders; it also passes `--affinity-cookie-name=AFFINITY_COOKIE_NAME`, the first update flag in the SYNOPSIS that takes a single value, as the field to change; check the target first with the `describe` command of the same group where it exists (see Notes).
 
 ```bash
 gcloud compute backend-services update BACKEND_SERVICE_NAME_ID \
-    --project=PROJECT_ID
+    --affinity-cookie-name=AFFINITY_COOKIE_NAME
 ```
+
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud compute backend-services update` | `BACKEND_SERVICE_NAME` | POSITIONAL ARGUMENTS | Name of the backend service to update. |
+| `gcloud compute backend-services update` | `--affinity-cookie-name=AFFINITY_COOKIE_NAME` | FLAGS | If --session-affinity is set to HTTP\_COOKIE or STRONG\_COOKIE\_AFFINITY, this flag sets the name of the cookie. |
+| `gcloud compute backend-services update` | `--affinity-cookie-path=AFFINITY_COOKIE_PATH` | FLAGS | If --session-affinity is set to HTTP\_COOKIE or STRONG\_COOKIE\_AFFINITY, this flag sets the path of the cookie. |
+| `gcloud compute backend-services update` | `--affinity-cookie-ttl=AFFINITY_COOKIE_TTL` | FLAGS | If --session-affinity is set to GENERATED\_COOKIE, HTTP\_COOKIE, or STRONG\_COOKIE\_AFFINITY, this flag sets the TTL, in seconds, of the resulting cookie. |
+| `gcloud compute backend-services update` | `--cache-key-include-host` | FLAGS | Enable including host in cache key. |
+| `gcloud compute backend-services update` | `--cache-key-include-http-header=[HEADER_FIELD_NAME,...]` | FLAGS | Specifies a comma-separated list of HTTP headers, by field name, to include in cache keys. |
+| `gcloud compute backend-services update` | `--cache-key-include-named-cookie=[NAMED_COOKIE,...]` | FLAGS | Specifies a comma-separated list of HTTP cookie names to include in cache keys. |
+| `gcloud compute backend-services update` | `--cache-key-include-protocol` | FLAGS | Enable including protocol in cache key. |
+| `gcloud compute backend-services update` | `--cache-key-include-query-string` | FLAGS | Enable including query string in cache key. |
+| `gcloud compute backend-services update` | `--cache-mode=CACHE_MODE` | FLAGS | Specifies the cache setting for all responses from this backend. |
+| `gcloud compute backend-services update` | `--no-circuit-breakers` | FLAGS | Clears currently set backend service circuit breakers. |
+| `gcloud compute backend-services update` | `--compression-mode=COMPRESSION_MODE` | FLAGS | Compress text responses using Brotli or gzip compression, based on the client's Accept-Encoding header. |
+| `gcloud compute backend-services update` | `--connection-drain-on-failover` | FLAGS | Applicable only for backend service-based external and internal passthrough Network Load Balancers as part of a connection tracking policy. |
+| `gcloud compute backend-services update` | `--connection-draining-timeout=CONNECTION_DRAINING_TIMEOUT` | FLAGS | Connection draining timeout to be used during removal of VMs from instance groups. |
+| `gcloud compute backend-services update` | `--connection-persistence-on-unhealthy-backends=CONNECTION_PERSISTENCE_ON_UNHEALTHY_BACKENDS` | FLAGS | Specifies connection persistence when backends are unhealthy. |
+| `gcloud compute backend-services update` | `--consistent-hash-http-header-name=CONSISTENT_HASH_HTTP_HEADER_NAME` | FLAGS | The HTTP header name to use for the hash key when session affinity is set to HEADER\_FIELD. |
+| `gcloud compute backend-services update` | `--consistent-hash-minimum-ring-size=CONSISTENT_HASH_MINIMUM_RING_SIZE` | FLAGS | The minimum number of virtual nodes to use for the hash ring when a consistent hash load balancing policy or subsetting policy is in use. |
+| `gcloud compute backend-services update` | `--description=DESCRIPTION` | FLAGS | An optional, textual description for the backend service. |
+| `gcloud compute backend-services update` | `--drop-traffic-if-unhealthy` | FLAGS | Applicable only for backend service-based external and internal passthrough Network Load Balancers as part of a connection tracking policy. |
+| `gcloud compute backend-services update` | `--edge-security-policy=EDGE_SECURITY_POLICY` | FLAGS | The resource name or URI of the Cloud Armor edge security policy to assign to this backend service. |
+| `gcloud compute backend-services update` | `--[no-]enable-cdn` | FLAGS | Enable or disable Cloud CDN for the backend service. |
+| `gcloud compute backend-services update` | `--[no-]enable-logging` | FLAGS | The logging options for the load balancer traffic served by this backend service. |
+| `gcloud compute backend-services update` | `--[no-]enable-strong-affinity` | FLAGS | Enable or disable strong session affinity. |
+| `gcloud compute backend-services update` | `--external-managed-migration-testing-percentage=EXTERNAL_MANAGED_MIGRATION_TESTING_PERCENTAGE` | FLAGS | Determines the fraction of requests that should be processed by the Global external Application Load Balancer. |
+| `gcloud compute backend-services update` | `--failover-ratio=FAILOVER_RATIO` | FLAGS | Applicable only to backend service-based external passthrough Network load balancers and internal passthrough Network load balancers as part of a failover policy. |
+| `gcloud compute backend-services update` | `--ha-policy-leader-backend-group=HA_POLICY_LEADER_BACKEND_GROUP` | FLAGS | A fully-qualified URL of the zonal Network Endpoint Group (NEG) with GCE\_VM\_IP endpoints that the leader is attached to. |
+| `gcloud compute backend-services update` | `--ha-policy-leader-instance=HA_POLICY_LEADER_INSTANCE` | FLAGS | The name of the VM instance of the leader network endpoint. |
+| `gcloud compute backend-services update` | `--health-checks=HEALTH_CHECK,[...]` | FLAGS | Specifies a list of health check objects for checking the health of the backend service. |
+| `gcloud compute backend-services update` | `--no-health-checks` | FLAGS | Removes all health checks for the backend service if the backend service has no backends attached. |
+| `gcloud compute backend-services update` | `--http-health-checks=HTTP_HEALTH_CHECK,[...]` | FLAGS | Specifies a list of legacy HTTP health check objects for checking the health of the backend service. |
+| `gcloud compute backend-services update` | `--https-health-checks=HTTPS_HEALTH_CHECK,[...]` | FLAGS | Specifies a list of legacy HTTPS health check objects for checking the health of the backend service. |
+| `gcloud compute backend-services update` | `--iap=disabled\|enabled,[oauth2-client-id=OAUTH2-CLIENT-ID,oauth2-client-secret=OAUTH2-CLIENT-SECRET]` | FLAGS | Change the Identity Aware Proxy (IAP) service configuration for the backend service. |
+| `gcloud compute backend-services update` | `--idle-timeout-sec=IDLE_TIMEOUT_SEC` | FLAGS | Specifies how long to keep a connection tracking table entry while there is no matching traffic (in seconds). |
+| `gcloud compute backend-services update` | `--ip-address-selection-policy=IP_ADDRESS_SELECTION_POLICY` | FLAGS | Specifies a preference for traffic sent from the proxy to the backend (or from the client to the backend for proxyless gRPC). |
+| `gcloud compute backend-services update` | `--load-balancing-scheme=LOAD_BALANCING_SCHEME` | FLAGS | Specifies the load balancer type. |
+| `gcloud compute backend-services update` | `--logging-optional=LOGGING_OPTIONAL` | FLAGS | This field can only be specified if logging is enabled for the backend service. |
+| `gcloud compute backend-services update` | `--logging-optional-fields=[LOGGING_OPTIONAL_FIELDS,...]` | FLAGS | This field can only be specified if logging is enabled for the backend service and "--logging-optional" was set to CUSTOM. |
+| `gcloud compute backend-services update` | `--logging-sample-rate=LOGGING_SAMPLE_RATE` | FLAGS | This field can only be specified if logging is enabled for the backend service. |
+| `gcloud compute backend-services update` | `--no-outlier-detection` | FLAGS | Clears currently set backend service outlier detection settings. |
+| `gcloud compute backend-services update` | `--port-name=PORT_NAME` | FLAGS | Backend services for Application Load Balancers and proxy Network Load Balancers must reference exactly one named port if using instance group backends. |
+| `gcloud compute backend-services update` | `--protocol=PROTOCOL` | FLAGS | Protocol for incoming requests. |
+| `gcloud compute backend-services update` | `--[no-]request-coalescing` | FLAGS | Enables request coalescing to the backend (recommended). |
+| `gcloud compute backend-services update` | `--security-policy=SECURITY_POLICY` | FLAGS | The name or URI of the Google Cloud Armor security policy to attach to this backend service. |
+| `gcloud compute backend-services update` | `--no-security-settings` | FLAGS | Clears the current set of backend service security settings. |
+| `gcloud compute backend-services update` | `--session-affinity=SESSION_AFFINITY` | FLAGS | The type of session affinity to use. |
+| `gcloud compute backend-services update` | `--signed-url-cache-max-age=SIGNED_URL_CACHE_MAX_AGE` | FLAGS | The amount of time up to which the response to a signed URL request will be cached in the CDN. |
+| `gcloud compute backend-services update` | `--subsetting-policy=SUBSETTING_POLICY` | FLAGS | The algorithm used for subsetting, provided as a single string keyword rather than a complex object. Default: "NONE". |
+| `gcloud compute backend-services update` | `--timeout=TIMEOUT` | FLAGS | Applicable to all load balancing products except passthrough Network Load Balancers. |
+| `gcloud compute backend-services update` | `--tracking-mode=TRACKING_MODE` | FLAGS | Specifies the connection key used for connection tracking. |
+| `gcloud compute backend-services update` | `--zonal-affinity-spillover=ZONAL_AFFINITY_SPILLOVER` | FLAGS | Specifies whether zonal affinity is enabled or not. |
+| `gcloud compute backend-services update` | `--zonal-affinity-spillover-ratio=ZONAL_AFFINITY_SPILLOVER_RATIO` | FLAGS | The value of the field can range from 0.0 to 1.0, inclusive. |
+| `gcloud compute backend-services update` | `--bypass-cache-on-request-headers=BYPASS_CACHE_ON_REQUEST_HEADERS` | FLAGS | Bypass the cache when the specified request headers are matched - e.g. Pragma or Authorization headers. |
+| `gcloud compute backend-services update` | `--no-bypass-cache-on-request-headers` | FLAGS | Remove all bypass cache on request headers for the backend service. |
+| `gcloud compute backend-services update` | `--cache-key-query-string-blacklist=[QUERY_STRING,...]` | FLAGS | A comma-separated list of query string parameters to exclude from cache keys (for example, session\_id,utm\_campaign). |
+| `gcloud compute backend-services update` | `--cache-key-query-string-whitelist=QUERY_STRING,[...]` | FLAGS | A comma-separated list of query string parameters (for example, campaign,source) to include in cache keys. |
+| `gcloud compute backend-services update` | `--circuit-breakers-max-connections=CIRCUIT_BREAKERS_MAX_CONNECTIONS` | FLAGS | The maximum number of connections to the backend service. |
+| `gcloud compute backend-services update` | `--circuit-breakers-max-pending-requests=CIRCUIT_BREAKERS_MAX_PENDING_REQUESTS` | FLAGS | The maximum number of pending requests allowed to the backend service. |
+| `gcloud compute backend-services update` | `--circuit-breakers-max-requests=CIRCUIT_BREAKERS_MAX_REQUESTS` | FLAGS | The maximum number of parallel requests that are allowed to the backend service. |
+| `gcloud compute backend-services update` | `--circuit-breakers-max-requests-per-connection=CIRCUIT_BREAKERS_MAX_REQUESTS_PER_CONNECTION` | FLAGS | Maximum requests for a single connection to the backend service. |
+| `gcloud compute backend-services update` | `--circuit-breakers-max-retries=CIRCUIT_BREAKERS_MAX_RETRIES` | FLAGS | The maximum number of parallel retries allowed to the backend cluster. |
+| `gcloud compute backend-services update` | `--clear-custom-metrics` | FLAGS | A boolean flag that permanently clears the current list of custom metrics configured for the backend service. |
+| `gcloud compute backend-services update` | `--custom-metrics=[CUSTOM_METRICS,...]` | FLAGS | List of custom metrics that are used for WEIGHTED\_ROUND\_ROBIN locality load balancing policy. |
+| `gcloud compute backend-services update` | `--custom-metrics-file=[CUSTOM_METRICS,...]` | FLAGS | The path to a JSON or YAML file, an inline JSON array, or a shorthand key-value list defining the custom metrics used for the WEIGHTED\_ROUND\_ROBIN locality load balancing policy. |
+| `gcloud compute backend-services update` | `--clear-external-managed-migration-state` | FLAGS | The administrative trigger that clears the current state of an external managed migration for the backend service. |
+| `gcloud compute backend-services update` | `--external-managed-migration-state=EXTERNAL_MANAGED_MIGRATION_STATE` | FLAGS | Specifies the migration state. |
+| `gcloud compute backend-services update` | `--client-ttl=CLIENT_TTL` | FLAGS | Specifies a separate client (for example, browser client) TTL, separate from the TTL for Cloud CDN's edge caches. |
+| `gcloud compute backend-services update` | `--no-client-ttl` | FLAGS | (DEPRECATED) Clears client TTL value. |
+| `gcloud compute backend-services update` | `--custom-request-header=CUSTOM_REQUEST_HEADER` | FLAGS | Specifies a HTTP Header to be added by your load balancer. |
+| `gcloud compute backend-services update` | `--no-custom-request-headers` | FLAGS | A boolean flag that permanently removes all previously configured user-defined HTTP request headers from the backend service. |
+| `gcloud compute backend-services update` | `--custom-response-header=CUSTOM_RESPONSE_HEADER` | FLAGS | Custom headers that the external Application Load Balancer adds to proxied responses. |
+| `gcloud compute backend-services update` | `--no-custom-response-headers` | FLAGS | Remove all custom response headers for the backend service. |
+| `gcloud compute backend-services update` | `--default-ttl=DEFAULT_TTL` | FLAGS | Specifies the default TTL for cached content served by this origin for responses that do not have an existing valid TTL (max-age or s-maxage). |
+| `gcloud compute backend-services update` | `--no-default-ttl` | FLAGS | Clears default TTL value. |
+| `gcloud compute backend-services update` | `--global` | FLAGS | If set, the backend service is global. |
+| `gcloud compute backend-services update` | `--region=REGION` | FLAGS | Region of the backend service to update. |
+| `gcloud compute backend-services update` | `--global-health-checks` | FLAGS | The geographic scope designation for the associated health checks. |
+| `gcloud compute backend-services update` | `--health-checks-region=HEALTH_CHECKS_REGION` | FLAGS | Region of the health checks to operate on. |
+| `gcloud compute backend-services update` | `--locality-lb-policy=LOCALITY_LB_POLICY` | FLAGS | The load balancing algorithm used within the scope of the locality, specified as a single string enum value. |
+| `gcloud compute backend-services update` | `--no-locality-lb-policy` | FLAGS | A boolean flag that removes the locality load-balancing policy from the backend service. |
+| `gcloud compute backend-services update` | `--logging-http-request-headers=[LOGGING_HTTP_REQUEST_HEADERS,...]` | FLAGS | This field can only be specified if logging is enabled for the backend service. |
+| `gcloud compute backend-services update` | `--no-logging-http-request-headers` | FLAGS | Remove all logging HTTP request headers for the backend service. |
+| `gcloud compute backend-services update` | `--logging-http-response-headers=[LOGGING_HTTP_RESPONSE_HEADERS,...]` | FLAGS | This field can only be specified if logging is enabled for the backend service. |
+| `gcloud compute backend-services update` | `--no-logging-http-response-headers` | FLAGS | Remove all logging HTTP response headers for the backend service. |
+| `gcloud compute backend-services update` | `--max-stream-duration=MAX_STREAM_DURATION` | FLAGS | Specifies the default maximum duration (timeout) for streams on this service. |
+| `gcloud compute backend-services update` | `--no-max-stream-duration` | FLAGS | Clears the maximum stream duration timeout on the backend service. |
+| `gcloud compute backend-services update` | `--max-ttl=MAX_TTL` | FLAGS | Specifies the maximum allowed TTL for cached content served by this origin. |
+| `gcloud compute backend-services update` | `--no-max-ttl` | FLAGS | (DEPRECATED) Clears max TTL value. |
+| `gcloud compute backend-services update` | `--[no-]negative-caching` | FLAGS | Negative caching allows per-status code cache TTLs to be set, in order to apply fine-grained caching for common errors or redirects. |
+| `gcloud compute backend-services update` | `--no-negative-caching-policies` | FLAGS | Remove all negative caching policies for the backend service. |
+| `gcloud compute backend-services update` | `--negative-caching-policy=[[CODE=TTL],...]` | FLAGS | Sets a cache TTL for the specified HTTP status code. |
+| `gcloud compute backend-services update` | `--outlier-detection-base-ejection-time=OUTLIER_DETECTION_BASE_EJECTION_TIME` | FLAGS | The base time during which a backend endpoint is ejected. |
+| `gcloud compute backend-services update` | `--outlier-detection-consecutive-errors=OUTLIER_DETECTION_CONSECUTIVE_ERRORS` | FLAGS | Number of consecutive errors before a backend endpoint is ejected from the load balancing pool. |
+| `gcloud compute backend-services update` | `--outlier-detection-consecutive-gateway-failure=OUTLIER_DETECTION_CONSECUTIVE_GATEWAY_FAILURE` | FLAGS | The number of consecutive gateway failures (502, 503, 504) before a consecutive gateway failure ejection occurs. |
+| `gcloud compute backend-services update` | `--outlier-detection-enforcing-consecutive-errors=OUTLIER_DETECTION_ENFORCING_CONSECUTIVE_ERRORS` | FLAGS | The percentage chance that a backend endpoint will be ejected when an outlier status is detected through consecutive 5xx. |
+| `gcloud compute backend-services update` | `--outlier-detection-enforcing-consecutive-gateway-failure=OUTLIER_DETECTION_ENFORCING_CONSECUTIVE_GATEWAY_FAILURE` | FLAGS | The percentage chance that a backend endpoint will be ejected when an outlier status is detected through consecutive gateway failures. |
+| `gcloud compute backend-services update` | `--outlier-detection-enforcing-success-rate=OUTLIER_DETECTION_ENFORCING_SUCCESS_RATE` | FLAGS | The percentage chance that a backend endpoint will be ejected when an outlier status is detected through success rate statistics. |
+| `gcloud compute backend-services update` | `--outlier-detection-interval=OUTLIER_DETECTION_INTERVAL` | FLAGS | Time interval between ejection analysis sweeps. |
+| `gcloud compute backend-services update` | `--outlier-detection-max-ejection-percent=OUTLIER_DETECTION_MAX_EJECTION_PERCENT` | FLAGS | Maximum percentage of backend endpoints in the load balancing pool that can be ejected if the ejection conditions are met. |
+| `gcloud compute backend-services update` | `--outlier-detection-success-rate-minimum-hosts=OUTLIER_DETECTION_SUCCESS_RATE_MINIMUM_HOSTS` | FLAGS | The number of backend endpoints in the load balancing pool that must have enough request volume to detect success rate outliers. |
+| `gcloud compute backend-services update` | `--outlier-detection-success-rate-request-volume=OUTLIER_DETECTION_SUCCESS_RATE_REQUEST_VOLUME` | FLAGS | The minimum number of total requests that must be collected in one interval to include this backend endpoint in success rate based outlier detection. |
+| `gcloud compute backend-services update` | `--outlier-detection-success-rate-stdev-factor=OUTLIER_DETECTION_SUCCESS_RATE_STDEV_FACTOR` | FLAGS | This factor is used to determine the ejection threshold for success rate outlier ejection. |
+| `gcloud compute backend-services update` | `--security-settings-aws-v4-access-key=SECURITY_SETTINGS_AWS_V4_ACCESS_KEY` | FLAGS | The access key used for AWS Signature Version 4 S3 bucket authentication. |
+| `gcloud compute backend-services update` | `--security-settings-aws-v4-access-key-id=SECURITY_SETTINGS_AWS_V4_ACCESS_KEY_ID` | FLAGS | The identifier of an access key used for AWS Signature Version 4 s3 bucket authentication. |
+| `gcloud compute backend-services update` | `--security-settings-aws-v4-access-key-version=SECURITY_SETTINGS_AWS_V4_ACCESS_KEY_VERSION` | FLAGS | The optional version identifier for the AWS Signature Version 4 access key. |
+| `gcloud compute backend-services update` | `--security-settings-aws-v4-origin-region=SECURITY_SETTINGS_AWS_V4_ORIGIN_REGION` | FLAGS | The name of the cloud region of your origin for AWS Signature Version 4 authentication (e.g., 'us-east-1'). |
+| `gcloud compute backend-services update` | `--security-settings-client-tls-policy=SECURITY_SETTINGS_CLIENT_TLS_POLICY` | FLAGS | This URL refers to a network security.ClientTlsPolicy resource describing how clients should authenticate on backends for this service. |
+| `gcloud compute backend-services update` | `--security-settings-subject-alt-names=[SUBJECT_ALT_NAME,...]` | FLAGS | Comma-separated list of Subject Alternative Names (SANs) verified by the client during mutual TLS handshake with a server/endpoint for this backend service. |
+| `gcloud compute backend-services update` | `--serve-while-stale=SERVE_WHILE_STALE` | FLAGS | Serve existing content from the cache (if available) when revalidating content with the origin; this allows content to be served more quickly, and also allows content to continue to be served if the backend is down or reporting errors. |
+| `gcloud compute backend-services update` | `--no-serve-while-stale` | FLAGS | (DEPRECATED) Clears serve while stale value. |
+| `gcloud compute backend-services update` | `--service-bindings=SERVICE_BINDING,[...]` | FLAGS | List of service bindings to be attached to this backend service. |
+| `gcloud compute backend-services update` | `--no-service-bindings` | FLAGS | No service bindings should be attached to the backend service. |
+| `gcloud compute backend-services update` | `--service-lb-policy=SERVICE_LOAD_BALANCING_POLICY` | FLAGS | The name or URI of the service load balancing policy to apply to this backend service, specified as a single string identifier rather than a complex configuration object or list. |
+| `gcloud compute backend-services update` | `--no-service-lb-policy` | FLAGS | A configuration option that detaches all existing service load balancing policies from the backend service. |
+| `gcloud compute backend-services update` | `--tls-settings=[authenticationConfig=AUTHENTICATIONCONFIG],[sni=SNI]` | FLAGS | Configuration for Backend Authenticated TLS and mTLS. |
+| `gcloud compute backend-services update` | `--no-tls-settings` | FLAGS | A boolean flag that permanently removes all currently configured Transport Layer Security (TLS) settings from the backend service. |
 
 ## Notes
 
-- Adapted from the official docs: the help of `gcloud compute backend-services update` has no EXAMPLES in any release track on this page; this page adds a minimal example after its help text, built from the SYNOPSIS: the required positional arguments and flags only, with placeholders (`*_ID` for resource arguments, the metavar for flags, and the first value for flags that take one of a list of values), and `--project=PROJECT_ID`; optional arguments are left out. Before running `gcloud compute backend-services update`, which change resources or send a request, check the target with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Adapted from the official docs: the help of `gcloud compute backend-services update` has no EXAMPLES in any release track on this page; this page adds a minimal example after its help text, built from the SYNOPSIS: the required positional arguments and flags only, with placeholders (`*_ID` for resource arguments, the metavar for flags, and the first value for flags that take one of a list of values); optional arguments are left out. Before running `gcloud compute backend-services update`, which change resources or send a request, check the target with the `describe` command of the same group where it exists, with the same project, location and ID as the change. The minimal example of `gcloud compute backend-services update` also passes `--affinity-cookie-name=AFFINITY_COOKIE_NAME`, the first update flag in the SYNOPSIS that takes a single value, as the field to change; use the update flags on this page for other fields.
 - Deprecated (quoted from the 593.0.0 help; the migration target is the one the help names): `gcloud compute backend-services update --no-client-ttl`: "The --no-client-ttl option is deprecated and will be removed in an upcoming release. If you're currently using this argument, you should remove it from your workflows."; `gcloud compute backend-services update --no-max-ttl`: "The --no-max-ttl option is deprecated and will be removed in an upcoming release. If you're currently using this argument, you should remove it from your workflows."; `gcloud compute backend-services update --no-serve-while-stale`: "The --no-serve-while-stale option is deprecated and will be removed in an upcoming release. If you're currently using this argument, you should remove it from your workflows.".
 - Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: ga.
 - Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS. The minimal examples after the help text of commands without EXAMPLES are not from `gcloud help` (see the Adapted from line above).

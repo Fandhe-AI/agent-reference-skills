@@ -485,9 +485,15 @@ NOTES
         $ gcloud beta compute backend-services add-backend
 ```
 
+Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders; for each required choice it uses the first alternative (``); check the target first with the `describe` command of the same group where it exists (see Notes).
+
+```bash
+gcloud compute backend-services add-backend BACKEND_SERVICE_NAME_ID
+```
+
 ### gcloud compute backend-services add-iam-policy-binding
 
-Adapted (not in the official docs): in this help text, the IAM policy examples use placeholders for principals on real email domains; the other email addresses and domains on real email domains use the reserved `example.com` domain; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the IAM policy examples name the target project (`--project=PROJECT_ID`), use placeholders for principals on real email domains and name the existing resources with placeholders (`BACKEND_SERVICE_NAME_ID`), also in their descriptions; the other email addresses and domains on real email domains use the reserved `example.com` domain; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -505,17 +511,19 @@ DESCRIPTION
 EXAMPLES
     To add an IAM policy binding for the role of
     'compute.loadBalancerServiceUser' for the user 'PRINCIPAL_EMAIL' with
-    backend service 'my-backend-service' and region 'REGION', run:
+    backend service 'BACKEND_SERVICE_NAME_ID' and region 'REGION', run:
 
         $ gcloud compute backend-services add-iam-policy-binding \
-          my-backend-service --region=REGION \
+          BACKEND_SERVICE_NAME_ID --region=REGION \
           --member='user:PRINCIPAL_EMAIL' \
-          --role='roles/compute.loadBalancerServiceUser'
+          --role='roles/compute.loadBalancerServiceUser' \
+          --project=PROJECT_ID
 
         $ gcloud compute backend-services add-iam-policy-binding \
-          my-backend-service --global \
+          BACKEND_SERVICE_NAME_ID --global \
           --member='user:PRINCIPAL_EMAIL' \
-          --role='roles/compute.loadBalancerServiceUser'
+          --role='roles/compute.loadBalancerServiceUser' \
+          --project=PROJECT_ID
 
     See https://cloud.google.com/iam/docs/managing-policies for details of
     policy role and member types.
@@ -573,6 +581,8 @@ NOTES
 
 ### gcloud compute backend-services add-service-bindings
 
+Adapted (not in the official docs): in this help text, the `add-service-bindings` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute backend-services add-service-bindings - add service bindings
@@ -590,7 +600,8 @@ EXAMPLES
     To add a service binding to a backend service, run:
 
         $ gcloud compute backend-services add-service-bindings NAME \
-            --service-bindings=SERVICE_BINDING1 --global
+            --service-bindings=SERVICE_BINDING1 --global \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      BACKEND_SERVICE_NAME
@@ -690,12 +701,69 @@ NOTES
         $ gcloud beta compute backend-services add-signed-url-key
 ```
 
+Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders; check the target first with the `describe` command of the same group where it exists (see Notes).
+
+```bash
+gcloud compute backend-services add-signed-url-key BACKEND_SERVICE_NAME_ID \
+    --key-file=LOCAL_FILE_PATH \
+    --key-name=KEY_NAME
+```
+
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud compute backend-services add-backend` | `BACKEND_SERVICE_NAME` | POSITIONAL ARGUMENTS | Name of the backend service to operate on. |
+| `gcloud compute backend-services add-backend` | `--instance-group=INSTANCE_GROUP` | REQUIRED FLAGS | Name of the instance group to add to the backend service. |
+| `gcloud compute backend-services add-backend` | `--instance-group-region=INSTANCE_GROUP_REGION` | REQUIRED FLAGS | Region of the instance group to add to the backend service. |
+| `gcloud compute backend-services add-backend` | `--instance-group-zone=INSTANCE_GROUP_ZONE` | REQUIRED FLAGS | Zone of the instance group to add to the backend service. |
+| `gcloud compute backend-services add-backend` | `--network-endpoint-group=NETWORK_ENDPOINT_GROUP` | REQUIRED FLAGS | Name of the network endpoint group to add to the backend service. |
+| `gcloud compute backend-services add-backend` | `--global-network-endpoint-group` | REQUIRED FLAGS | If set, the network endpoint group is global. |
+| `gcloud compute backend-services add-backend` | `--network-endpoint-group-region=NETWORK_ENDPOINT_GROUP_REGION` | REQUIRED FLAGS | Region of the network endpoint group to add to the backend service. |
+| `gcloud compute backend-services add-backend` | `--network-endpoint-group-zone=NETWORK_ENDPOINT_GROUP_ZONE` | REQUIRED FLAGS | Zone of the network endpoint group to add to the backend service. |
+| `gcloud compute backend-services add-backend` | `--balancing-mode=BALANCING_MODE` | OPTIONAL FLAGS | Defines how to measure whether a backend can handle additional traffic or is fully loaded. |
+| `gcloud compute backend-services add-backend` | `--capacity-scaler=CAPACITY_SCALER` | OPTIONAL FLAGS | Scales down the target capacity (max utilization, max rate, or max connections) without changing the target capacity. |
+| `gcloud compute backend-services add-backend` | `--description=DESCRIPTION` | OPTIONAL FLAGS | An optional, textual description for the backend. |
+| `gcloud compute backend-services add-backend` | `--failover` | OPTIONAL FLAGS | Designates whether this is a failover backend. |
+| `gcloud compute backend-services add-backend` | `--max-utilization=MAX_UTILIZATION` | OPTIONAL FLAGS | Defines the maximum target for average utilization of the backend instance group. |
+| `gcloud compute backend-services add-backend` | `--preference=PREFERENCE` | OPTIONAL FLAGS | This parameter specifies whether a backend should be fully utilized before sending traffic to backends with the default preference. |
+| `gcloud compute backend-services add-backend` | `--traffic-duration=TRAFFIC_DURATION` | OPTIONAL FLAGS | The expected traffic duration for this service. |
+| `gcloud compute backend-services add-backend` | `--custom-metrics=[CUSTOM_METRICS,...]` | OPTIONAL FLAGS | List of custom metrics that are used for CUSTOM\_METRICS balancing mode and WEIGHTED\_ROUND\_ROBIN locality load balancing policy. |
+| `gcloud compute backend-services add-backend` | `--custom-metrics-file=[CUSTOM_METRICS,...]` | OPTIONAL FLAGS | File path to json file with custom metrics that are used for CUSTOM\_METRICS balancing mode and WEIGHTED\_ROUND\_ROBIN locality load balancing policy. |
+| `gcloud compute backend-services add-backend` | `--global` | OPTIONAL FLAGS | If set, the backend service is global. |
+| `gcloud compute backend-services add-backend` | `--region=REGION` | OPTIONAL FLAGS | Region of the backend service to operate on. |
+| `gcloud compute backend-services add-backend` | `--max-connections=MAX_CONNECTIONS` | OPTIONAL FLAGS | Maximum concurrent connections that the backend can handle. |
+| `gcloud compute backend-services add-backend` | `--max-connections-per-endpoint=MAX_CONNECTIONS_PER_ENDPOINT` | OPTIONAL FLAGS | Only valid for network endpoint group backends. |
+| `gcloud compute backend-services add-backend` | `--max-connections-per-instance=MAX_CONNECTIONS_PER_INSTANCE` | OPTIONAL FLAGS | Only valid for instance group backends. |
+| `gcloud compute backend-services add-backend` | `--max-in-flight-requests=MAX_IN_FLIGHT_REQUESTS` | OPTIONAL FLAGS | Maximum number of in-flight requests that the backend can handle. |
+| `gcloud compute backend-services add-backend` | `--max-in-flight-requests-per-endpoint=MAX_IN_FLIGHT_REQUESTS_PER_ENDPOINT` | OPTIONAL FLAGS | Only valid for network endpoint group backends. |
+| `gcloud compute backend-services add-backend` | `--max-in-flight-requests-per-instance=MAX_IN_FLIGHT_REQUESTS_PER_INSTANCE` | OPTIONAL FLAGS | Only valid for instance group backends. |
+| `gcloud compute backend-services add-backend` | `--max-rate=MAX_RATE` | OPTIONAL FLAGS | Maximum number of HTTP requests per second (RPS) that the backend can handle. |
+| `gcloud compute backend-services add-backend` | `--max-rate-per-endpoint=MAX_RATE_PER_ENDPOINT` | OPTIONAL FLAGS | Only valid for network endpoint group backends. |
+| `gcloud compute backend-services add-backend` | `--max-rate-per-instance=MAX_RATE_PER_INSTANCE` | OPTIONAL FLAGS | Only valid for instance group backends. |
+| `gcloud compute backend-services add-iam-policy-binding` | `BACKEND_SERVICE_NAME` | POSITIONAL ARGUMENTS | Name of the backend service to operate on. |
+| `gcloud compute backend-services add-iam-policy-binding` | `--member=PRINCIPAL` | REQUIRED FLAGS | The principal to add the binding for. |
+| `gcloud compute backend-services add-iam-policy-binding` | `--role=ROLE` | REQUIRED FLAGS | Role name to assign to the principal. |
+| `gcloud compute backend-services add-iam-policy-binding` | `--global` | OPTIONAL FLAGS | If set, the backend service is global. |
+| `gcloud compute backend-services add-iam-policy-binding` | `--region=REGION` | OPTIONAL FLAGS | Region of the backend service to operate on. |
+| `gcloud compute backend-services add-service-bindings` | `BACKEND_SERVICE_NAME` | POSITIONAL ARGUMENTS | Name of the backend service to operate on. |
+| `gcloud compute backend-services add-service-bindings` | `--service-bindings=SERVICE_BINDING,[...]` | REQUIRED FLAGS | List of service binding names to be added to the backend service. |
+| `gcloud compute backend-services add-service-bindings` | `--global` | OPTIONAL FLAGS | If set, the backend service is global. |
+| `gcloud compute backend-services add-service-bindings` | `--region=REGION` | OPTIONAL FLAGS | Region of the backend service to operate on. |
+| `gcloud compute backend-services add-signed-url-key` | `BACKEND_SERVICE_NAME` | POSITIONAL ARGUMENTS | Name of the backend service to operate on. |
+| `gcloud compute backend-services add-signed-url-key` | `--key-file=LOCAL_FILE_PATH` | REQUIRED FLAGS | The file containing the RFC 4648 Section 5 base64url encoded 128-bit secret key for Cloud CDN Signed URL. |
+| `gcloud compute backend-services add-signed-url-key` | `--key-name=KEY_NAME` | REQUIRED FLAGS | Name of the Cloud CDN Signed URL key. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Adapted from the official docs: the help of `gcloud compute backend-services add-backend` / `gcloud compute backend-services add-signed-url-key` have no EXAMPLES in any release track on this page; this page adds a minimal example after each help text, built from the SYNOPSIS: the required positional arguments and flags only, with placeholders (`*_ID` for resource arguments, the metavar for flags, and the first value for flags that take one of a list of values); optional arguments are left out. Before running `gcloud compute backend-services add-backend` / `gcloud compute backend-services add-signed-url-key`, which change resources or send a request, check the target with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
+- Corrected from the official docs (IAM policy examples): the `add-iam-policy-binding` examples in `gcloud help` pass a short resource ID without `--project`, so gcloud takes the project from the `core/project` property and a same-named resource in another project could get the binding changed; the examples here add `--project=PROJECT_ID` (replace it with the target project, or use the fully qualified resource name). Existing resources that these examples name with fixed names (such as `my-auth-provider`) are written as placeholders (`BACKEND_SERVICE_NAME_ID`), also in their descriptions.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `add-service-bindings` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
 - Corrected from the official docs (email addresses in examples and flag descriptions): the help text uses `test-user@gmail.com`, `test123@example.domain.com`, `domain:example.domain.com` (in flag descriptions or examples), on real email domains rather than a reserved example domain; copying one into a command could change access for, or send mail to, a real account, so this page writes `test-user@example.com` for `test-user@gmail.com`, `SERVICE_ACCOUNT_NAME@PROJECT_ID.iam.gserviceaccount.com` for `test123@example.domain.com`, `domain:example.com` for `domain:example.domain.com`.
 - Corrected from the official docs (IAM policy examples): the IAM examples in `gcloud help` use `test-user@gmail.com`, an address on a real email domain rather than a reserved example domain, so running them unchanged `add-iam-policy-binding` would grant the role to the account if it exists; the examples here use `PRINCIPAL_EMAIL` for `test-user@gmail.com` (replace it with the principal you have approval to change).
-- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS. The minimal examples after the help text of commands without EXAMPLES are not from `gcloud help` (see the Adapted from line above).
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/backend-services (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

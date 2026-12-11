@@ -100,7 +100,15 @@ NOTES
         $ gcloud beta compute backend-services get-health
 ```
 
+Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders.
+
+```bash
+gcloud compute backend-services get-health BACKEND_SERVICE_NAME_ID
+```
+
 ### gcloud compute backend-services get-iam-policy
+
+Adapted (not in the official docs): in this help text, the IAM policy examples name the target project (`--project=PROJECT_ID`); the `get-iam-policy` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`BACKEND_SERVICE_NAME_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -125,10 +133,12 @@ EXAMPLES
     To print the IAM policy for a given backend service, run:
 
         $ gcloud compute backend-services get-iam-policy \
-            my-backend-service --region=REGION
+            BACKEND_SERVICE_NAME_ID --region=REGION \
+            --project=PROJECT_ID
 
         $ gcloud compute backend-services get-iam-policy \
-            my-backend-service --global
+            BACKEND_SERVICE_NAME_ID --global \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      BACKEND_SERVICE_NAME
@@ -194,6 +204,8 @@ NOTES
 
 ### gcloud compute backend-services import
 
+Adapted (not in the official docs): in this help text, the `import` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute backend-services import - import a backend service
@@ -209,7 +221,8 @@ EXAMPLES
     A backend service can be imported by running:
 
         $ gcloud compute backend-services import NAME \
-            --source=<path-to-file> --global
+            --source=<path-to-file> --global \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      BACKEND_SERVICE_NAME
@@ -254,7 +267,8 @@ Adapted (not in the official docs): runnable form of the example(s) above: the c
 ```bash
 gcloud compute backend-services import NAME \
     --source=PATH_TO_FILE \
-    --global
+    --global \
+    --project=PROJECT_ID
 ```
 
 ### gcloud compute backend-services list
@@ -633,9 +647,15 @@ NOTES
         $ gcloud beta compute backend-services remove-backend
 ```
 
+Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders; for each required choice it uses the first alternative (``); check the target first with the `describe` command of the same group where it exists (see Notes).
+
+```bash
+gcloud compute backend-services remove-backend BACKEND_SERVICE_NAME_ID
+```
+
 ### gcloud compute backend-services remove-iam-policy-binding
 
-Adapted (not in the official docs): in this help text, the IAM policy examples use placeholders for principals on real email domains; the other email addresses and domains on real email domains use the reserved `example.com` domain; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the IAM policy examples name the target project (`--project=PROJECT_ID`), use placeholders for principals on real email domains and name the existing resources with placeholders (`BACKEND_SERVICE_NAME_ID`), also in their descriptions; the other email addresses and domains on real email domains use the reserved `example.com` domain; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -653,17 +673,19 @@ DESCRIPTION
 EXAMPLES
     To remove an IAM policy binding for the role of
     'roles/compute.loadBalancerServiceUser' for the user 'PRINCIPAL_EMAIL'
-    with backend service 'my-backend-service' and region 'REGION', run:
+    with backend service 'BACKEND_SERVICE_NAME_ID' and region 'REGION', run:
 
         $ gcloud compute backend-services remove-iam-policy-binding \
-          my-backend-service --region=REGION \
+          BACKEND_SERVICE_NAME_ID --region=REGION \
           --member='user:PRINCIPAL_EMAIL' \
-          --role='roles/compute.loadBalancerServiceUser'
+          --role='roles/compute.loadBalancerServiceUser' \
+          --project=PROJECT_ID
 
         $ gcloud compute backend-services remove-iam-policy-binding \
-          my-backend-service --global \
+          BACKEND_SERVICE_NAME_ID --global \
           --member='user:PRINCIPAL_EMAIL' \
-          --role='roles/compute.loadBalancerServiceUser'
+          --role='roles/compute.loadBalancerServiceUser' \
+          --project=PROJECT_ID
 
     See https://cloud.google.com/iam/docs/managing-policies for details of
     policy role and member types.
@@ -722,6 +744,8 @@ NOTES
 
 ### gcloud compute backend-services remove-service-bindings
 
+Adapted (not in the official docs): in this help text, the `remove-service-bindings` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute backend-services remove-service-bindings - remove service
@@ -739,7 +763,8 @@ EXAMPLES
     To remove a service binding from a backend service, run:
 
         $ gcloud compute backend-services remove-service-bindings NAME \
-            --service-bindings=SERVICE_BINDING1 --global
+            --service-bindings=SERVICE_BINDING1 --global \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      BACKEND_SERVICE_NAME
@@ -777,7 +802,7 @@ NOTES
 
 ### gcloud compute backend-services set-iam-policy
 
-Adapted (not in the official docs): in this help text, the `set-iam-policy` example is removed because it replaces the whole IAM policy; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `set-iam-policy` examples are removed because they replace the whole IAM policy; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -833,7 +858,21 @@ NOTES
         $ gcloud beta compute backend-services set-iam-policy
 ```
 
+Adapted (not in the official docs): read-only examples in place of the removed `set-iam-policy` examples; they show the current IAM policy of the same resource and change nothing (see Notes).
+
+```bash
+gcloud compute backend-services get-iam-policy BACKEND_SERVICE_NAME_ID \
+    --region=REGION \
+    --project=PROJECT_ID
+
+gcloud compute backend-services get-iam-policy BACKEND_SERVICE_NAME_ID \
+    --global \
+    --project=PROJECT_ID
+```
+
 ### gcloud compute backend-services test-iam-permissions
+
+Adapted (not in the official docs): in this help text, the IAM policy examples name the target project (`--project=PROJECT_ID`); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -855,7 +894,8 @@ EXAMPLES
 
         $ gcloud compute backend-services test-iam-permissions \
             my-backend-service --global \
-            --permissions=compute.backendServices.get
+            --permissions=compute.backendServices.get \
+            --project=PROJECT_ID
 
     To test if the caller has the compute.regionBackendServices.get permission
     on the regional backend service my-backend-service in region us-central1,
@@ -863,7 +903,8 @@ EXAMPLES
 
         $ gcloud compute backend-services test-iam-permissions \
             my-backend-service --region=us-central1 \
-            --permissions=compute.regionBackendServices.get
+            --permissions=compute.regionBackendServices.get \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      BACKEND_SERVICE_NAME
@@ -899,16 +940,91 @@ NOTES
         $ gcloud beta compute backend-services test-iam-permissions
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud compute backend-services get-health` | `BACKEND_SERVICE_NAME` | POSITIONAL ARGUMENTS | Name of the backend service to operate on. |
+| `gcloud compute backend-services get-health` | `--global` | FLAGS | If set, the backend service is global. |
+| `gcloud compute backend-services get-health` | `--region=REGION` | FLAGS | Region of the backend service to operate on. |
+| `gcloud compute backend-services get-health` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud compute backend-services get-health` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud compute backend-services get-health` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud compute backend-services get-health` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud compute backend-services get-health` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud compute backend-services get-iam-policy` | `BACKEND_SERVICE_NAME` | POSITIONAL ARGUMENTS | Name of the backend service to operate on. |
+| `gcloud compute backend-services get-iam-policy` | `--global` | FLAGS | If set, the backend service is global. |
+| `gcloud compute backend-services get-iam-policy` | `--region=REGION` | FLAGS | Region of the backend service to operate on. |
+| `gcloud compute backend-services get-iam-policy` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud compute backend-services get-iam-policy` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud compute backend-services get-iam-policy` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud compute backend-services get-iam-policy` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud compute backend-services get-iam-policy` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud compute backend-services import` | `BACKEND_SERVICE_NAME` | POSITIONAL ARGUMENTS | Name of the backend service to import. |
+| `gcloud compute backend-services import` | `--source=SOURCE` | FLAGS | Path to a YAML file containing configuration export data. |
+| `gcloud compute backend-services import` | `--global` | FLAGS | If set, the backend service is global. |
+| `gcloud compute backend-services import` | `--region=REGION` | FLAGS | Region of the backend service to import. |
+| `gcloud compute backend-services list` | `[NAME ...]` | POSITIONAL ARGUMENTS | (DEPRECATED) If provided, show details for the specified names and/or URIs of resources. |
+| `gcloud compute backend-services list` | `--regexp=REGEXP, -r REGEXP` | FLAGS | (DEPRECATED) Regular expression to filter the names of the results on. |
+| `gcloud compute backend-services list` | `--global` | FLAGS | If provided, only global resources are shown. |
+| `gcloud compute backend-services list` | `--regions=[REGION,...]` | FLAGS | If provided, only regional resources are shown. |
+| `gcloud compute backend-services list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud compute backend-services list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud compute backend-services list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud compute backend-services list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud compute backend-services list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud compute backend-services list-usable` | `[BACKEND_SERVICE_NAME]` | POSITIONAL ARGUMENTS | Name of the backend service to operate on. |
+| `gcloud compute backend-services list-usable` | `--global` | FLAGS | If set, the backend service is global. |
+| `gcloud compute backend-services list-usable` | `--region=REGION` | FLAGS | Region of the backend service to operate on. |
+| `gcloud compute backend-services list-usable` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud compute backend-services list-usable` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud compute backend-services list-usable` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud compute backend-services list-usable` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud compute backend-services list-usable` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud compute backend-services remove-backend` | `BACKEND_SERVICE_NAME` | POSITIONAL ARGUMENTS | Name of the backend service to operate on. |
+| `gcloud compute backend-services remove-backend` | `--instance-group=INSTANCE_GROUP` | REQUIRED FLAGS | Name of the instance group to remove from the backend service. |
+| `gcloud compute backend-services remove-backend` | `--instance-group-region=INSTANCE_GROUP_REGION` | REQUIRED FLAGS | Region of the instance group to remove from the backend service. |
+| `gcloud compute backend-services remove-backend` | `--instance-group-zone=INSTANCE_GROUP_ZONE` | REQUIRED FLAGS | Zone of the instance group to remove from the backend service. |
+| `gcloud compute backend-services remove-backend` | `--network-endpoint-group=NETWORK_ENDPOINT_GROUP` | REQUIRED FLAGS | Name of the network endpoint group to remove from the backend service. |
+| `gcloud compute backend-services remove-backend` | `--global-network-endpoint-group` | REQUIRED FLAGS | If set, the network endpoint group is global. |
+| `gcloud compute backend-services remove-backend` | `--network-endpoint-group-region=NETWORK_ENDPOINT_GROUP_REGION` | REQUIRED FLAGS | Region of the network endpoint group to remove from the backend service. |
+| `gcloud compute backend-services remove-backend` | `--network-endpoint-group-zone=NETWORK_ENDPOINT_GROUP_ZONE` | REQUIRED FLAGS | Zone of the network endpoint group to remove from the backend service. |
+| `gcloud compute backend-services remove-backend` | `--global` | OPTIONAL FLAGS | If set, the backend service is global. |
+| `gcloud compute backend-services remove-backend` | `--region=REGION` | OPTIONAL FLAGS | Region of the backend service to operate on. |
+| `gcloud compute backend-services remove-iam-policy-binding` | `BACKEND_SERVICE_NAME` | POSITIONAL ARGUMENTS | Name of the backend service to operate on. |
+| `gcloud compute backend-services remove-iam-policy-binding` | `--member=PRINCIPAL` | REQUIRED FLAGS | The principal to remove the binding for. |
+| `gcloud compute backend-services remove-iam-policy-binding` | `--role=ROLE` | REQUIRED FLAGS | The role to remove the principal from. |
+| `gcloud compute backend-services remove-iam-policy-binding` | `--global` | OPTIONAL FLAGS | If set, the backend service is global. |
+| `gcloud compute backend-services remove-iam-policy-binding` | `--region=REGION` | OPTIONAL FLAGS | Region of the backend service to operate on. |
+| `gcloud compute backend-services remove-service-bindings` | `BACKEND_SERVICE_NAME` | POSITIONAL ARGUMENTS | Name of the backend service to operate on. |
+| `gcloud compute backend-services remove-service-bindings` | `--service-bindings=SERVICE_BINDING,[...]` | REQUIRED FLAGS | List of service binding names to be removed from the backend service. |
+| `gcloud compute backend-services remove-service-bindings` | `--global` | OPTIONAL FLAGS | If set, the backend service is global. |
+| `gcloud compute backend-services remove-service-bindings` | `--region=REGION` | OPTIONAL FLAGS | Region of the backend service to operate on. |
+| `gcloud compute backend-services set-iam-policy` | `BACKEND_SERVICE_NAME` | POSITIONAL ARGUMENTS | Name of the backend service to operate on. |
+| `gcloud compute backend-services set-iam-policy` | `POLICY_FILE` | POSITIONAL ARGUMENTS | Path to a local JSON or YAML formatted file containing a valid policy. |
+| `gcloud compute backend-services set-iam-policy` | `--global` | FLAGS | If set, the backend service is global. |
+| `gcloud compute backend-services set-iam-policy` | `--region=REGION` | FLAGS | Region of the backend service to operate on. |
+| `gcloud compute backend-services test-iam-permissions` | `BACKEND_SERVICE_NAME` | POSITIONAL ARGUMENTS | Name of the backend service to operate on. |
+| `gcloud compute backend-services test-iam-permissions` | `--permissions=[PERMISSION,...]` | REQUIRED FLAGS | The set of permissions to check for the resource. |
+| `gcloud compute backend-services test-iam-permissions` | `--global` | OPTIONAL FLAGS | If set, the backend service is global. |
+| `gcloud compute backend-services test-iam-permissions` | `--region=REGION` | OPTIONAL FLAGS | Region of the backend service to operate on. |
+
 ## Notes
 
-- Removed from the official examples: the `set-iam-policy` example in `gcloud help` replaces the whole IAM policy of the resource with a local file, so running it with a file that lacks the existing bindings revokes them. To see the current policy, use the `get-iam-policy` command of the same group where it exists. To grant or revoke one role, use the `add-iam-policy-binding` / `remove-iam-policy-binding` commands of the same group where they exist; to replace a whole policy, follow the official IAM guide (https://cloud.google.com/iam/docs/managing-policies), which covers policy versions, conditions and the `etag`.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Adapted from the official docs: the help of `gcloud compute backend-services get-health` / `gcloud compute backend-services remove-backend` have no EXAMPLES in any release track on this page; this page adds a minimal example after each help text, built from the SYNOPSIS: the required positional arguments and flags only, with placeholders (`*_ID` for resource arguments, the metavar for flags, and the first value for flags that take one of a list of values); optional arguments are left out. Before running `gcloud compute backend-services remove-backend`, which change resources or send a request, check the target with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
+- Corrected from the official docs (IAM policy examples): the `remove-iam-policy-binding` examples in `gcloud help` pass a short resource ID without `--project`, so gcloud takes the project from the `core/project` property and a same-named resource in another project could get the binding changed; the examples here add `--project=PROJECT_ID` (replace it with the target project, or use the fully qualified resource name). Existing resources that these examples name with fixed names (such as `my-auth-provider`) are written as placeholders (`BACKEND_SERVICE_NAME_ID`), also in their descriptions.
+- Removed from the official examples: the `set-iam-policy` example in `gcloud help` replaces the whole IAM policy of the resource with a local file, so running it with a file that lacks the existing bindings revokes them. To grant or revoke one role, use the `add-iam-policy-binding` / `remove-iam-policy-binding` commands of the same group where they exist; to replace a whole policy, follow the official IAM guide (https://cloud.google.com/iam/docs/managing-policies), which covers policy versions, conditions and the `etag`. The read-only `get-iam-policy` example after the help text shows the current policy of the same resource.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `import` / `remove-service-bindings` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
+- Corrected from the official docs (IAM policy examples): the `get-iam-policy` / `test-iam-permissions` examples in `gcloud help` pass a short resource ID without `--project`, so gcloud takes the project from the `core/project` property and could show the policy or permissions of a same-named resource in another project; the examples here add `--project=PROJECT_ID` (replace it with the target project, or use the fully qualified resource name).
 - Corrected from the official docs (email addresses in examples and flag descriptions): the help text uses `test-user@gmail.com`, `test123@example.domain.com`, `domain:example.domain.com` (in flag descriptions or examples), on real email domains rather than a reserved example domain; copying one into a command could change access for, or send mail to, a real account, so this page writes `test-user@example.com` for `test-user@gmail.com`, `SERVICE_ACCOUNT_NAME@PROJECT_ID.iam.gserviceaccount.com` for `test123@example.domain.com`, `domain:example.com` for `domain:example.domain.com`.
 - Corrected from the official docs (IAM policy examples): the IAM examples in `gcloud help` use `test-user@gmail.com`, an address on a real email domain rather than a reserved example domain, so running them unchanged `remove-iam-policy-binding` would remove a matching existing binding, revoking the account's access; the examples here use `PRINCIPAL_EMAIL` for `test-user@gmail.com` (replace it with the principal you have approval to change).
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `get-iam-policy` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
 - Deprecated (quoted from the 593.0.0 help; the migration target is the one the help names): `gcloud compute backend-services list NAME`: "Argument NAME is deprecated. Use --filter="name=( 'NAME' ... )" instead."; `gcloud compute backend-services list --regexp`: "Flag --regexp is deprecated. Use --filter="name~'REGEXP'" instead.".
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Corrected from the official docs (runnable form only; the help text above is verbatim): angle-bracket placeholders such as `<service-name>` are shell redirections when pasted into bash; the runnable form writes them as upper-case placeholders (`SERVICE_NAME`).
-- Text taken verbatim (except the examples marked Adapted (see the Corrected and Removed lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected and Removed lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): angle-bracket placeholders such as `<service-name>` are shell redirections when pasted into bash; the runnable form writes them as upper-case placeholders (`SERVICE_NAME`).
+- Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected and Removed lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected and Removed lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS. The minimal examples after the help text of commands without EXAMPLES are not from `gcloud help` (see the Adapted from line above).
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/backend-services (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
