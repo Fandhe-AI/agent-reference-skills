@@ -109,8 +109,6 @@ verifyJWT(MyToken);
 
 The JWT signature is a hashed combination of the header and the payload. Amazon Cognito generates two pairs of RSA cryptographic keys for each user pool. One private key signs access tokens, and the other signs ID tokens.
 
-Adapted (not in the official docs): before you rely on any claim, verify the signature with RS256 against the public key in the user pool's JWKS (matched by `kid`), or delegate verification to a library such as `aws-jwt-verify` (example above). Claims in a token whose signature has not been verified must not be trusted.
-
 #### Verify the claims
 
 **To verify JWT claims**
@@ -144,7 +142,7 @@ Adapted (not in the official docs): before you rely on any claim, verify the sig
 - The source marks user input placeholders with `{{...}}`; they are kept verbatim.
 - Mechanical change: heading levels are shifted under the template sections; tabs are written as sub-headings; callouts are written as GitHub alerts; list markers `+` are written as `-`; links to anchors within the page are written with the page URL; the wording is unchanged.
 - Omitted: the manual procedure "To verify the signature of a JWT token" (decode the token, download the JWKS, and search it for a `kid` that matches), including its sample `jwks.json` and key-parameter definitions, because the steps end at matching the `kid` and never verify the signature cryptographically with the public key, so a token that follows only these steps could be forged and still accepted. Use the `aws-jwt-verify` example above or another reputable JWT library, which verifies the signature.
-- Scope of the manual steps: the retained "Verify the claims" procedure checks claims only (`exp`, `aud` / `client_id`, `iss`, `token_use`, revocation). The source's closing sentence "You can now trust the claims inside the token." is removed from the body because it is valid only after the signature has been verified, which the omitted manual procedure does not cover. Verify the signature with RS256 against the public key in the user pool's JWKS (matched by `kid`), or delegate it to a library such as `aws-jwt-verify` (example above). Source: https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-using-tokens-verifying-a-jwt.html (retrieved 2026-12-11).
+- Omitted: the source's closing sentence "You can now trust the claims inside the token.", because it is valid only after the signature has been verified, which the omitted manual procedure does not cover. Source: https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-using-tokens-verifying-a-jwt.html (retrieved 2026-12-11).
 - Distinction: this page describes Amazon Cognito user pool tokens as an AWS service. For a TypeScript authentication library see the `better-auth` skill, for Supabase Auth the `supabase` skill, and for Google Cloud Identity Platform the `gcp-security` skill.
 
 ## Related
