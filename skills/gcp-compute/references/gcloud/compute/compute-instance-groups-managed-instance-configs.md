@@ -51,9 +51,9 @@ EXAMPLES
             --stateful-metadata="my-key=VALUE" \
             --project=PROJECT_ID
 
-    If my-disk did not exist previously in the per-instance config, and if it
+    If DEVICE_NAME did not exist previously in the per-instance config, and if it
     does not exist in the group's instance template, then the command adds
-    my-disk to my-instance.
+    DEVICE_NAME to my-instance.
 
     To create a per-instance config with a stateful internal IP 192.168.0.10
     and a stateful external IP reserved in address ADDRESS_ID, on instance
@@ -570,7 +570,7 @@ DESCRIPTION
     by providing the --no-update-instance flag.
 
 EXAMPLES
-    To updates the stateful disk my-disk-3 to the image provided by source, and
+    To updates the stateful disk DEVICE_NAME to the image provided by source, and
     clear my-disk1 and my-disk2 as stateful disks, and to add stateful metadata
     my-key: VALUE, on instance my-instance, run:
 
@@ -581,9 +581,9 @@ EXAMPLES
             --stateful-metadata='my-key=VALUE' \
             --project=PROJECT_ID
 
-    If my-disk-3 did not exist previously in the per-instance config, and if it
+    If DEVICE_NAME did not exist previously in the per-instance config, and if it
     does not exist in the group's instance template, then the command adds
-    my-disk-3 to my-instance. The command also removes stateful configuration
+    DEVICE_NAME to my-instance. The command also removes stateful configuration
     for my-disk-1 and my-disk-2; if these disk are not defined in the group's
     instance template, then they are detached.
 
