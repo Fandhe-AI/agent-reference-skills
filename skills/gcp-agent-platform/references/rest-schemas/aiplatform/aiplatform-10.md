@@ -8,6 +8,46 @@ source: https://aiplatform.googleapis.com/$discovery/rest?version=v1
 
 Message types referenced by the methods listed under `references/rest/aiplatform/`.
 
+### `GoogleCloudAiplatformV1QueryDeployedModelsResponse`
+
+- Response message for QueryDeployedModels method.
+- Version: v1
+
+### `GoogleCloudAiplatformV1QueryReasoningEngineRequest`
+
+- Request message for ReasoningEngineExecutionService.QueryReasoningEngine.
+- Version: v1
+
+### `GoogleCloudAiplatformV1QueryReasoningEngineResponse`
+
+- Response message for ReasoningEngineExecutionService.QueryReasoningEngine.
+- Version: v1
+
+### `GoogleCloudAiplatformV1QuestionAnsweringCorrectnessInput`
+
+- Input for question answering correctness metric.
+- Version: v1
+
+### `GoogleCloudAiplatformV1QuestionAnsweringCorrectnessInstance`
+
+- Spec for question answering correctness instance.
+- Version: v1
+
+### `GoogleCloudAiplatformV1QuestionAnsweringCorrectnessResult`
+
+- Spec for question answering correctness result.
+- Version: v1
+
+### `GoogleCloudAiplatformV1QuestionAnsweringCorrectnessSpec`
+
+- Spec for question answering correctness metric.
+- Version: v1
+
+### `GoogleCloudAiplatformV1QuestionAnsweringHelpfulnessInput`
+
+- Input for question answering helpfulness metric.
+- Version: v1
+
 ### `GoogleCloudAiplatformV1QuestionAnsweringHelpfulnessInstance`
 
 - Spec for question answering helpfulness instance.
@@ -147,16 +187,19 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 
 - Basic tier is a cost-effective and low compute tier suitable for the following cases: \* Experimenting with RagManagedDb. \* Small data size. \* Latency insensitive workload. \* Only using RAG Engine with external vector DBs. NOTE: This is the default tier under Spanner mode if not explicitly chosen.
 - Version: v1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudAiplatformV1RagManagedDbConfigScaled`
 
 - Scaled tier offers production grade performance along with autoscaling functionality. It is suitable for customers with large amounts of data or performance sensitive workloads.
 - Version: v1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudAiplatformV1RagManagedDbConfigServerless`
 
 - Message to configure the serverless mode offered by RAG Engine.
 - Version: v1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudAiplatformV1RagManagedDbConfigSpanner`
 
@@ -167,6 +210,7 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 
 - Disables the RAG Engine service and deletes all your data held within this service. This will halt the billing of the service. NOTE: Once deleted the data cannot be recovered. To start using RAG Engine again, you will need to update the tier by calling the UpdateRagEngineConfig API.
 - Version: v1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudAiplatformV1RagQuery`
 
@@ -222,6 +266,7 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 
 - Config for KNN search.
 - Version: v1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudAiplatformV1RagVectorDbConfigVertexVectorSearch`
 
@@ -462,6 +507,7 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 
 - Request message for PersistentResourceService.RebootPersistentResource.
 - Version: v1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudAiplatformV1RemoveContextChildrenRequest`
 
@@ -472,6 +518,7 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 
 - Response message for MetadataService.RemoveContextChildren.
 - Version: v1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudAiplatformV1RemoveDatapointsRequest`
 
@@ -482,6 +529,7 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 
 - Response message for IndexService.RemoveDatapoints
 - Version: v1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudAiplatformV1ReplicatedVoiceConfig`
 
@@ -532,11 +580,13 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 
 - Request message for JobService.ResumeModelDeploymentMonitoringJob.
 - Version: v1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudAiplatformV1ResumeSandboxEnvironmentRequest`
 
 - Request message for SandboxEnvironmentService.ResumeSandboxEnvironment.
 - Version: v1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudAiplatformV1ResumeScheduleRequest`
 
@@ -657,6 +707,7 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 
 - Spec for RubricBasedInstructionFollowing metric - returns rubrics and verdicts corresponding to rubrics along with overall score.
 - Version: v1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudAiplatformV1RubricContent`
 
@@ -767,74 +818,97 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 
 - The shell environment.
 - Version: v1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
-### `GoogleCloudAiplatformV1SandboxEnvironmentTemplate`
+### Shape of `GoogleCloudAiplatformV1QueryDeployedModelsResponse`
 
-- The specification of a SandboxEnvironmentTemplate. A SandboxEnvironmentTemplate defines a template for creating SandboxEnvironments.
-- Version: v1
-
-### `GoogleCloudAiplatformV1SandboxEnvironmentTemplateCustomContainerEnvironment`
-
-- The customized sandbox runtime environment for BYOC.
-- Version: v1
-
-### `GoogleCloudAiplatformV1SandboxEnvironmentTemplateCustomContainerSpec`
-
-- Specification for deploying from a custom container image.
-- Version: v1
-
-### `GoogleCloudAiplatformV1SandboxEnvironmentTemplateDefaultContainerEnvironment`
-
-- The default sandbox runtime environment for default container workloads.
-- Version: v1
-
-### `GoogleCloudAiplatformV1SandboxEnvironmentTemplateEgressControlConfig`
-
-- Configuration for egress control of sandbox instances.
-- Version: v1
-
-### `GoogleCloudAiplatformV1SandboxEnvironmentTemplateEgressControlConfigDnsPeeringConfig`
-
-- Configuration for peering a customer's private DNS zone so that sandbox egress can resolve customer-internal domains via the customer VPC.
-- Version: v1
-
-### `GoogleCloudAiplatformV1SandboxEnvironmentTemplateNetworkPort`
-
-- Represents a network port in a container.
-- Version: v1
-
-### `GoogleCloudAiplatformV1SandboxEnvironmentTemplateResourceRequirements`
-
-- Message to define resource requests and limits (mirroring Kubernetes) for each sandbox instance created from this template.
-- Version: v1
-
-### Shape of `GoogleCloudAiplatformV1QuestionAnsweringHelpfulnessInstance`
-
-Generated from the Discovery schema (not in the official docs); values show each field type:
+Generated from the Discovery schema (not in the official docs); values show each field type, and the JSON shows the shape only (not a request to send as is):
 
 ```json
 {
-  "context": "string",
-  "instruction": "string",
-  "prediction": "string",
-  "reference": "string"
+  "deployedModelRefs": "array<GoogleCloudAiplatformV1DeployedModelRef>",
+  "deployedModels": "array<GoogleCloudAiplatformV1DeployedModel>",
+  "nextPageToken": "string",
+  "totalDeployedModelCount": "integer (int32)",
+  "totalEndpointCount": "integer (int32)"
 }
 ```
 
-### Example `GoogleCloudAiplatformV1QuestionAnsweringHelpfulnessInstance` value
+### Example `GoogleCloudAiplatformV1QueryDeployedModelsResponse` value
 
-Generated from the field types (not in the official docs): a JSON value that matches the table, with empty strings, `0` (`1` where the description allows only positive values), `false`, empty arrays and objects, and for an enum its first value other than `*_UNSPECIFIED`. int64 values are JSON strings, as in the Discovery `format`. It shows the JSON shape only; it is not a request to send as is (fill in the values the method needs, and omit output-only fields in requests).
+Generated from the field types (not in the official docs): a JSON value that matches the table, with empty strings, `0` (`1` where the description allows only positive values), `false`, empty arrays and objects (a nested object is left empty, so its required fields are not shown), and for an enum its first value. int64 values are JSON strings, as in the Discovery `format`. It shows the JSON shape only; it is not a request to send as is (fill in the values the method needs, and omit output-only fields in requests). Deprecated fields are left out (`deployedModels`; see the table and Notes).
 
 ```json
 {
-  "context": "",
-  "instruction": "",
-  "prediction": "",
-  "reference": ""
+  "deployedModelRefs": [],
+  "nextPageToken": "",
+  "totalDeployedModelCount": 0,
+  "totalEndpointCount": 0
 }
 ```
 
 ## Options / Props
+
+### `GoogleCloudAiplatformV1QueryDeployedModelsResponse` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `deployedModelRefs` | `array<GoogleCloudAiplatformV1DeployedModelRef>` | References to the DeployedModels that share the specified deploymentResourcePool. |
+| `deployedModels` | `array<GoogleCloudAiplatformV1DeployedModel>` | DEPRECATED Use deployed_model_refs instead. REST JSON field name of the replacement (a separate field with its own type; see its row): `deployedModelRefs` (`deployed_model_refs` in the description). |
+| `nextPageToken` | string | A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
+| `totalDeployedModelCount` | integer (int32) | The total number of DeployedModels on this DeploymentResourcePool. |
+| `totalEndpointCount` | integer (int32) | The total number of Endpoints that have DeployedModels on this DeploymentResourcePool. |
+
+### `GoogleCloudAiplatformV1QueryReasoningEngineRequest` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `classMethod` | string | Optional. Class method to be used for the query. It is optional and defaults to "query" if unspecified. |
+| `input` | `map<string, any>` | Optional. Input content provided by users in JSON object format. Examples include text query, function calling parameters, media bytes, etc. |
+
+### `GoogleCloudAiplatformV1QueryReasoningEngineResponse` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `output` | any | Response provided by users in JSON object format. |
+
+### `GoogleCloudAiplatformV1QuestionAnsweringCorrectnessInput` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `instance` | GoogleCloudAiplatformV1QuestionAnsweringCorrectnessInstance | Required. Question answering correctness instance. |
+| `metricSpec` | GoogleCloudAiplatformV1QuestionAnsweringCorrectnessSpec | Required. Spec for question answering correctness score metric. |
+
+### `GoogleCloudAiplatformV1QuestionAnsweringCorrectnessInstance` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `context` | string | Optional. Text provided as context to answer the question. |
+| `instruction` | string | Required. The question asked and other instruction in the inference prompt. |
+| `prediction` | string | Required. Output of the evaluated model. |
+| `reference` | string | Optional. Ground truth used to compare against the prediction. |
+
+### `GoogleCloudAiplatformV1QuestionAnsweringCorrectnessResult` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `confidence` | number (float) | Output only. Confidence for question answering correctness score. |
+| `explanation` | string | Output only. Explanation for question answering correctness score. |
+| `score` | number (float) | Output only. Question Answering Correctness score. |
+
+### `GoogleCloudAiplatformV1QuestionAnsweringCorrectnessSpec` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `useReference` | boolean | Optional. Whether to use instance.reference to compute question answering correctness. |
+| `version` | integer (int32) | Optional. Which version to use for evaluation. |
+
+### `GoogleCloudAiplatformV1QuestionAnsweringHelpfulnessInput` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `instance` | GoogleCloudAiplatformV1QuestionAnsweringHelpfulnessInstance | Required. Question answering helpfulness instance. |
+| `metricSpec` | GoogleCloudAiplatformV1QuestionAnsweringHelpfulnessSpec | Required. Spec for question answering helpfulness score metric. |
 
 ### `GoogleCloudAiplatformV1QuestionAnsweringHelpfulnessInstance` fields
 
@@ -1799,7 +1873,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `blocked` | boolean | Output only. Indicates whether the content was blocked because of this rating. |
-| `category` | string enum | Output only. The harm category of this rating. Values: `HARM_CATEGORY_UNSPECIFIED`, `HARM_CATEGORY_HATE_SPEECH`, `HARM_CATEGORY_DANGEROUS_CONTENT`, `HARM_CATEGORY_HARASSMENT`, `HARM_CATEGORY_SEXUALLY_EXPLICIT`, `HARM_CATEGORY_CIVIC_INTEGRITY`, `HARM_CATEGORY_IMAGE_HATE`, `HARM_CATEGORY_IMAGE_DANGEROUS_CONTENT`, `HARM_CATEGORY_IMAGE_HARASSMENT`, `HARM_CATEGORY_IMAGE_SEXUALLY_EXPLICIT`, `HARM_CATEGORY_JAILBREAK`. |
+| `category` | string enum | Output only. The harm category of this rating. Values: `HARM_CATEGORY_UNSPECIFIED`, `HARM_CATEGORY_HATE_SPEECH`, `HARM_CATEGORY_DANGEROUS_CONTENT`, `HARM_CATEGORY_HARASSMENT`, `HARM_CATEGORY_SEXUALLY_EXPLICIT`, `HARM_CATEGORY_CIVIC_INTEGRITY` (deprecated, see Notes), `HARM_CATEGORY_IMAGE_HATE`, `HARM_CATEGORY_IMAGE_DANGEROUS_CONTENT`, `HARM_CATEGORY_IMAGE_HARASSMENT`, `HARM_CATEGORY_IMAGE_SEXUALLY_EXPLICIT`, `HARM_CATEGORY_JAILBREAK`. |
 | `overwrittenThreshold` | string enum | Output only. The overwritten threshold for the safety category of Gemini 2.0 image out. If minors are detected in the output image, the threshold of each safety category will be overwritten if user sets a lower threshold. Values: `HARM_BLOCK_THRESHOLD_UNSPECIFIED`, `BLOCK_LOW_AND_ABOVE`, `BLOCK_MEDIUM_AND_ABOVE`, `BLOCK_ONLY_HIGH`, `BLOCK_NONE`, `OFF`. |
 | `probability` | string enum | Output only. The probability of harm for this category. Values: `HARM_PROBABILITY_UNSPECIFIED`, `NEGLIGIBLE`, `LOW`, `MEDIUM`, `HIGH`. |
 | `probabilityScore` | number (float) | Output only. The probability score of harm for this category. |
@@ -1818,7 +1892,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `category` | string enum | Required. The harm category to be blocked. Values: `HARM_CATEGORY_UNSPECIFIED`, `HARM_CATEGORY_HATE_SPEECH`, `HARM_CATEGORY_DANGEROUS_CONTENT`, `HARM_CATEGORY_HARASSMENT`, `HARM_CATEGORY_SEXUALLY_EXPLICIT`, `HARM_CATEGORY_CIVIC_INTEGRITY`, `HARM_CATEGORY_IMAGE_HATE`, `HARM_CATEGORY_IMAGE_DANGEROUS_CONTENT`, `HARM_CATEGORY_IMAGE_HARASSMENT`, `HARM_CATEGORY_IMAGE_SEXUALLY_EXPLICIT`, `HARM_CATEGORY_JAILBREAK`. |
+| `category` | string enum | Required. The harm category to be blocked. Values: `HARM_CATEGORY_UNSPECIFIED`, `HARM_CATEGORY_HATE_SPEECH`, `HARM_CATEGORY_DANGEROUS_CONTENT`, `HARM_CATEGORY_HARASSMENT`, `HARM_CATEGORY_SEXUALLY_EXPLICIT`, `HARM_CATEGORY_CIVIC_INTEGRITY` (deprecated, see Notes), `HARM_CATEGORY_IMAGE_HATE`, `HARM_CATEGORY_IMAGE_DANGEROUS_CONTENT`, `HARM_CATEGORY_IMAGE_HARASSMENT`, `HARM_CATEGORY_IMAGE_SEXUALLY_EXPLICIT`, `HARM_CATEGORY_JAILBREAK`. |
 | `method` | string enum | Optional. The method for blocking content. If not specified, the default behavior is to use the probability score. Values: `HARM_BLOCK_METHOD_UNSPECIFIED`, `SEVERITY`, `PROBABILITY`. |
 | `threshold` | string enum | Required. The threshold for blocking content. If the harm probability exceeds this threshold, the content will be blocked. Values: `HARM_BLOCK_THRESHOLD_UNSPECIFIED`, `BLOCK_LOW_AND_ABOVE`, `BLOCK_MEDIUM_AND_ABOVE`, `BLOCK_ONLY_HIGH`, `BLOCK_NONE`, `OFF`. |
 
@@ -1912,74 +1986,12 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `codeLanguage` | string enum | The coding language supported in this environment. Values: `LANGUAGE_UNSPECIFIED`, `LANGUAGE_PYTHON`, `LANGUAGE_JAVASCRIPT`. |
 | `machineConfig` | string enum | The machine config of the code execution environment. Values: `MACHINE_CONFIG_UNSPECIFIED`, `MACHINE_CONFIG_VCPU4_RAM4GIB`. |
 
-### `GoogleCloudAiplatformV1SandboxEnvironmentTemplate` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `createTime` | string (google-datetime) | Output only. The timestamp when this SandboxEnvironmentTemplate was created. |
-| `customContainerEnvironment` | GoogleCloudAiplatformV1SandboxEnvironmentTemplateCustomContainerEnvironment | The sandbox environment for custom container workloads. |
-| `defaultContainerEnvironment` | GoogleCloudAiplatformV1SandboxEnvironmentTemplateDefaultContainerEnvironment | The sandbox environment for default container workloads. |
-| `displayName` | string | Required. The display name of the SandboxEnvironmentTemplate. |
-| `egressControlConfig` | GoogleCloudAiplatformV1SandboxEnvironmentTemplateEgressControlConfig | Optional. The configuration for egress control of this template. |
-| `ingressControlConfig` | GoogleCloudAiplatformV1PrivateServiceConnectConfig | Optional. The configuration for private ingress (PSC-E) of this template. When set, the sandbox router is exposed privately via a PSC service attachment so VPC-SC customers can connect from their VPC over a private endpoint instead of the public internet. The resulting service attachment is surfaced on `SandboxEnvironment.connection_info.service_attachment`. Only the PSC-E (service-attachment/ingress) portion of `PrivateServiceConnectConfig` applies here: `enable_private_service_connect` and `project_allowlist` (the consumer projects allowed to connect). The nested `psc_interface_config` (PSC-I / egress) is not used for sandbox ingress; sandbox egress is configured via `egress_control_config` instead. |
-| `name` | string | Identifier. The resource name of the SandboxEnvironmentTemplate. Format: `projects/{project}/locations/{location}/reasoningEngines/{reasoning_engine}/sandboxEnvironmentTemplates/{sandbox_environment_template}` |
-| `state` | string enum | Output only. The state of the sandbox environment template. Values: `UNSPECIFIED`, `PROVISIONING`, `ACTIVE`, `DEPROVISIONING`, `DELETED`, `FAILED`. |
-| `updateTime` | string (google-datetime) | Output only. The timestamp when this SandboxEnvironmentTemplate was most recently updated. |
-
-### `GoogleCloudAiplatformV1SandboxEnvironmentTemplateCustomContainerEnvironment` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `customContainerSpec` | GoogleCloudAiplatformV1SandboxEnvironmentTemplateCustomContainerSpec | The specification of the custom container environment. |
-| `ports` | `array<GoogleCloudAiplatformV1SandboxEnvironmentTemplateNetworkPort>` | Ports to expose from the container. |
-| `resources` | GoogleCloudAiplatformV1SandboxEnvironmentTemplateResourceRequirements | Resource requests and limits for the container. |
-
-### `GoogleCloudAiplatformV1SandboxEnvironmentTemplateCustomContainerSpec` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `imageUri` | string | Required. The Artifact Registry Docker image URI (e.g., us-central1-docker.pkg.dev/my-project/my-repo/my-image:tag) of the container image that is to be run on each worker replica. |
-
-### `GoogleCloudAiplatformV1SandboxEnvironmentTemplateDefaultContainerEnvironment` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `defaultContainerCategory` | string enum | Required. The category of the default container image. Values: `DEFAULT_CONTAINER_CATEGORY_UNSPECIFIED`, `DEFAULT_CONTAINER_CATEGORY_COMPUTER_USE`, `DEFAULT_CONTAINER_CATEGORY_SHELL_SANDBOX`. |
-| `resources` | GoogleCloudAiplatformV1SandboxEnvironmentTemplateResourceRequirements | Optional. Resource requests and limits for the default container. |
-
-### `GoogleCloudAiplatformV1SandboxEnvironmentTemplateEgressControlConfig` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `dnsPeeringConfigs` | `array<GoogleCloudAiplatformV1SandboxEnvironmentTemplateEgressControlConfigDnsPeeringConfig>` | Optional. DNS peering configurations that allow sandbox egress to resolve customer-internal domains via the customer VPC. |
-| `internetAccess` | boolean | Optional. Whether to allow internet access. |
-| `networkAttachment` | string | Optional. The name of the customer VPC `NetworkAttachment` used to draw a PSC interface IP into the customer VPC for sandbox egress. |
-
-### `GoogleCloudAiplatformV1SandboxEnvironmentTemplateEgressControlConfigDnsPeeringConfig` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `domain` | string | Required. The DNS name suffix of the zone being peered to, e.g., "my-internal-domain.corp.". Must end with a dot. |
-| `targetNetwork` | string | Required. The VPC network name in the target_project where the DNS zone specified by `domain` is visible. |
-| `targetProject` | string | Required. The project ID hosting the Cloud DNS managed zone that contains the `domain`. The Vertex AI Service Agent requires the dns.peer role on this project. |
-
-### `GoogleCloudAiplatformV1SandboxEnvironmentTemplateNetworkPort` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `port` | integer (int32) | Optional. Port number to expose. This must be a valid port number, between 1 and 65535. |
-| `protocol` | string enum | Optional. Protocol for port. Defaults to TCP if not specified. Values: `PROTOCOL_UNSPECIFIED`, `TCP`, `UDP`. |
-
-### `GoogleCloudAiplatformV1SandboxEnvironmentTemplateResourceRequirements` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `limits` | `map<string, string>` | Optional. The maximum amounts of compute resources allowed. Keys are resource names (e.g., "cpu", "memory"). Values are quantities (e.g., "500m", "1Gi"). |
-| `requests` | `map<string, string>` | Optional. The requested amounts of compute resources. Keys are resource names (e.g., "cpu", "memory"). Values are quantities (e.g., "250m", "512Mi"). |
-
 ## Notes
 
-- Generated from the Discovery document(s) v1 of `aiplatform` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/aiplatform.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/aiplatform.v1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (heading suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Generated from the Discovery document(s) v1 of `aiplatform` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/aiplatform.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/aiplatform.v1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Deprecated enum values: a value marked "(deprecated)" in a Values list is marked deprecated in the Discovery document (its `enumDeprecated` entry, or an `enumDescriptions` entry that begins with "Deprecated"); where that entry reads "Deprecated: Use `X` instead.", the mark names `X`. Use the named replacement, or a value that is not deprecated, in new requests.
+- A field typed `string (byte)` holds binary data as a base64-encoded string in REST JSON: encode the bytes before sending them, and decode a returned value. Source inconsistency on the alphabet: the Discovery format reference (https://developers.google.com/discovery/v1/type-format, retrieved 2026-11-24) says "A padded, base64-encoded string of bytes, encoded with a URL and filename safe alphabet", while the ProtoJSON format (https://protobuf.dev/programming-guides/json/, retrieved 2026-11-24) says "standard base64 encoding with paddings" and "Either standard or URL-safe base64 encoding with/without paddings are accepted". Neither page is specific to this API, so which alphabet it returns is not confirmed; a decoder should accept both.
+- Deprecated: `GoogleCloudAiplatformV1QueryDeployedModelsResponse.deployedModels` (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "DEPRECATED Use deployed_model_refs instead." REST JSON field name of the replacement (a separate field with its own type; see its row): `deployedModelRefs` (`deployed_model_refs` in the description).
 - Deprecated: `GoogleCloudAiplatformV1RagManagedDbConfig.basic` (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: Use `mode` instead to set the tier under Spanner."
 - Deprecated: `GoogleCloudAiplatformV1RagManagedDbConfig.scaled` (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: Use `mode` instead to set the tier under Spanner."
 - Deprecated: `GoogleCloudAiplatformV1RagManagedDbConfig.unprovisioned` (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: Use `mode` instead to set the tier under Spanner."

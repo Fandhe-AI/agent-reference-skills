@@ -8,6 +8,56 @@ source: https://aiplatform.googleapis.com/$discovery/rest?version=v1beta1
 
 Message types referenced by the methods listed under `references/rest/aiplatform/`.
 
+### `GoogleCloudAiplatformV1beta1A2aPart`
+
+- A single part of a message or artifact. A part carries exactly one kind of content.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1A2aTask`
+
+- An A2aTask represents a unit of work.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1A2aTaskArtifact`
+
+- Represents a single artifact produced by a task.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1A2aTaskArtifactChange`
+
+- An event payload describing a change to one of the task's artifacts.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1A2aTaskEvent`
+
+- An event that records a single change applied to a task's state.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1A2aTaskEventData`
+
+- The data describing the change carried by an A2aTaskEvent. Exactly one of the following changes is set per event.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1A2aTaskHistoryAppend`
+
+- An event payload that appends a new message to the task history.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1A2aTaskMessage`
+
+- Represents a single message in a conversation, compliant with the A2A specification.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1A2aTaskMetadataChange`
+
+- An event payload describing a change to the task-level metadata.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1A2aTaskStatus`
+
+- Represents the status of an A2aTask.
+- Version: v1beta1
+
 ### `GoogleCloudAiplatformV1beta1A2aTaskStatusUpdate`
 
 - An event payload that updates the task's state and optional status message.
@@ -27,6 +77,7 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 
 - Request message for ActivateOnlineEvaluator.
 - Version: v1beta1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudAiplatformV1beta1ActiveLearningConfig`
 
@@ -52,6 +103,7 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 
 - Response message for MetadataService.AddContextArtifactsAndExecutions.
 - Version: v1beta1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudAiplatformV1beta1AddContextChildrenRequest`
 
@@ -62,6 +114,7 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 
 - Response message for MetadataService.AddContextChildren.
 - Version: v1beta1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudAiplatformV1beta1AddExecutionEventsRequest`
 
@@ -72,6 +125,7 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 
 - Response message for MetadataService.AddExecutionEvents.
 - Version: v1beta1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudAiplatformV1beta1AddTrialMeasurementRequest`
 
@@ -227,6 +281,7 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 
 - Response message for SessionService.AppendEvent.
 - Version: v1beta1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudAiplatformV1beta1Artifact`
 
@@ -332,6 +387,7 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 
 - Deprecated: Use top-level `language_codes` instead. Indicates the language of the audio should be automatically detected.
 - Version: v1beta1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudAiplatformV1beta1AudioTranscriptionConfigLanguageHints`
 
@@ -392,16 +448,19 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 
 - Request message for SandboxEnvironmentExecutionService.AuthorizeSandboxEnvironmentAccess.
 - Version: v1beta1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudAiplatformV1beta1AuthorizeSandboxEnvironmentAccessResponse`
 
 - Response message for SandboxEnvironmentExecutionService.AuthorizeSandboxEnvironmentAccess. Intentionally empty: a successful response is the authorization result.
 - Version: v1beta1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudAiplatformV1beta1AutoVerification`
 
 - Judges the goal against its own `spec`, with no separate criterion to write. List it more than once to run that many independent judgements of the same objective; as with any verifier, every `required` one must pass for the goal to succeed.
 - Version: v1beta1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudAiplatformV1beta1AutomaticResources`
 
@@ -607,6 +666,7 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 
 - Response message for FeaturestoreService.BatchReadFeatureValues.
 - Version: v1beta1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudAiplatformV1beta1BatchReadTensorboardTimeSeriesDataResponse`
 
@@ -702,6 +762,7 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 
 - The root (owning) Task's own spend.
 - Version: v1beta1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudAiplatformV1beta1BudgetConsumptionDetailAttributionSpend`
 
@@ -723,116 +784,142 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 - Config of GenAI caching features. This is a singleton resource.
 - Version: v1beta1
 
-### `GoogleCloudAiplatformV1beta1CacheConfigRetentionConfig`
+### Shape of `GoogleCloudAiplatformV1beta1A2aPart`
 
-- Configures the retention behavior of GenAI implicit (automatic) context caching for this project.
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1CachedContent`
-
-- A resource used in LLM queries for users to explicitly specify what to cache and how to cache.
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1CachedContentUsageMetadata`
-
-- Metadata on the usage of the cached content.
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1CancelAsyncQueryReasoningEngineRequest`
-
-- Request message for ReasoningEngineExecutionService.CancelAsyncQueryReasoningEngine.
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1CancelAsyncQueryReasoningEngineResponse`
-
-- Response message for ReasoningEngineExecutionService.CancelAsyncQueryReasoningEngine.
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1CancelBatchPredictionJobRequest`
-
-- Request message for JobService.CancelBatchPredictionJob.
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1CancelCustomJobRequest`
-
-- Request message for JobService.CancelCustomJob.
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1CancelDataLabelingJobRequest`
-
-- Request message for JobService.CancelDataLabelingJob.
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1CancelEvaluationRunRequest`
-
-- Request message for EvaluationManagementService.CancelEvaluationRun.
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1CancelHyperparameterTuningJobRequest`
-
-- Request message for JobService.CancelHyperparameterTuningJob.
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1CancelNasJobRequest`
-
-- Request message for JobService.CancelNasJob.
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1CancelPipelineJobRequest`
-
-- Request message for PipelineService.CancelPipelineJob.
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1CancelTaskRequest`
-
-- Request for TaskService.CancelTask.
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1CancelTrainingPipelineRequest`
-
-- Request message for PipelineService.CancelTrainingPipeline.
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1CancelTuningJobRequest`
-
-- Request message for GenAiTuningService.CancelTuningJob.
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1Candidate`
-
-- A response candidate generated from the model.
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1CandidateResponse`
-
-- Responses from model or agent.
-- Version: v1beta1
-
-### Shape of `GoogleCloudAiplatformV1beta1A2aTaskStatusUpdate`
-
-Generated from the Discovery schema (not in the official docs); values show each field type:
+Generated from the Discovery schema (not in the official docs); values show each field type, and the JSON shows the shape only (not a request to send as is):
 
 ```json
 {
-  "message": "GoogleCloudAiplatformV1beta1A2aTaskMessage",
-  "state": "string enum",
-  "timestamp": "string (google-datetime)"
+  "data": "map<string, any>",
+  "filename": "string",
+  "mediaType": "string",
+  "metadata": "map<string, any>",
+  "raw": "string (byte)",
+  "text": "string",
+  "url": "string"
 }
 ```
 
-### Example `GoogleCloudAiplatformV1beta1A2aTaskStatusUpdate` value
+### Example `GoogleCloudAiplatformV1beta1A2aPart` value
 
-Generated from the field types (not in the official docs): a JSON value that matches the table, with empty strings, `0` (`1` where the description allows only positive values), `false`, empty arrays and objects, and for an enum its first value other than `*_UNSPECIFIED`. int64 values are JSON strings, as in the Discovery `format`. It shows the JSON shape only; it is not a request to send as is (fill in the values the method needs, and omit output-only fields in requests).
+Generated from the field types (not in the official docs): a JSON value that matches the table, with empty strings, `0` (`1` where the description allows only positive values), `false`, empty arrays and objects (a nested object is left empty, so its required fields are not shown), and for an enum its first value. int64 values are JSON strings, as in the Discovery `format`. It shows the JSON shape only; it is not a request to send as is (fill in the values the method needs, and omit output-only fields in requests).
 
 ```json
 {
-  "message": {},
-  "state": "TASK_STATE_SUBMITTED",
-  "timestamp": "2026-01-01T00:00:00Z"
+  "data": {},
+  "filename": "",
+  "mediaType": "",
+  "metadata": {},
+  "raw": "",
+  "text": "",
+  "url": ""
 }
 ```
 
 ## Options / Props
+
+### `GoogleCloudAiplatformV1beta1A2aPart` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `data` | `map<string, any>` | Optional. Structured data content. |
+| `filename` | string | Optional. The name of the file, when the part represents a file. |
+| `mediaType` | string | Optional. The IANA media type of the content, e.g. "text/plain" or "image/png". |
+| `metadata` | `map<string, any>` | Optional. Additional context or parameters related to the part. Extensions can be used to strongly type metadata values for specific use cases. |
+| `raw` | string (byte) | Optional. Raw binary content. |
+| `text` | string | Optional. Textual content. |
+| `url` | string | Optional. A URL pointing to the content. |
+
+### `GoogleCloudAiplatformV1beta1A2aTask` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `appId` | string | Optional. Agent application which created the task. |
+| `artifacts` | `array<GoogleCloudAiplatformV1beta1A2aTaskArtifact>` | Output only. The artifacts produced by the task. |
+| `contextId` | string | Optional. A generic identifier for grouping related tasks (e.g., session_id, workflow_id). |
+| `createTime` | string (google-datetime) | Output only. The creation timestamp of the task. |
+| `expireTime` | string (google-datetime) | Optional. Timestamp of when this task is considered expired. This is \*always\* provided on output, and is calculated based on the `ttl` if set on the request |
+| `generation` | string (int64) | Output only. The task generation number. |
+| `history` | `array<GoogleCloudAiplatformV1beta1A2aTaskMessage>` | Output only. The history of the task messages. |
+| `metadata` | `map<string, any>` | Optional. Arbitrary, user-defined metadata. |
+| `name` | string | Identifier. The resource name of the task. Format: `projects/{project}/locations/{location}/reasoningEngines/{reasoning_engine}/a2aTasks/{a2a_task}` or `projects/{project}/locations/{location}/taskStores/{task_store}/a2aTasks/{a2a_task}` |
+| `nextEventSequenceNumber` | string (int64) | Output only. The next event sequence number to be appended to the task. This value starts at 1 and is guaranteed to be monotonically increasing. |
+| `output` | GoogleCloudAiplatformV1beta1TaskOutput | Optional. The final output of the task. |
+| `state` | string enum | Output only. The state of the task. The state of a new task is SUBMITTED by default. The state of a task can only be updated via AppendA2aTaskEvents API. Values: `STATE_UNSPECIFIED`, `SUBMITTED`, `WORKING`, `COMPLETED`, `CANCELLED`, `FAILED`, `REJECTED`, `INPUT_REQUIRED`, `AUTH_REQUIRED`, `PAUSED`. |
+| `status` | GoogleCloudAiplatformV1beta1A2aTaskStatus | Output only. The status of the task, including the state, status message, and timestamp. |
+| `statusDetails` | GoogleCloudAiplatformV1beta1TaskStatusDetails | Optional. The status details of the task. |
+| `ttl` | string (google-duration) | Optional. Input only. The TTL (Time To Live) for the task. If not set, the task will expire in 24 hours by default. Valid range: (0 seconds, 1000 days\] |
+| `updateTime` | string (google-datetime) | Output only. The last update timestamp of the task. |
+| `userId` | string | Optional. Task owner user ID. |
+
+### `GoogleCloudAiplatformV1beta1A2aTaskArtifact` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `artifactId` | string | Required. The unique identifier of the artifact within the task. |
+| `description` | string | Optional. A human-readable description of the artifact. |
+| `displayName` | string | Optional. The human-readable name of the artifact. |
+| `extensions` | `array<string>` | Optional. A2A protocol extensions associated with the artifact. |
+| `metadata` | `map<string, any>` | Optional. Additional context or parameters related to the artifact. Extensions can be used to strongly type metadata values for specific use cases. |
+| `parts` | `array<GoogleCloudAiplatformV1beta1A2aPart>` | Required. The content parts that make up the artifact. |
+
+### `GoogleCloudAiplatformV1beta1A2aTaskArtifactChange` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `append` | boolean | Optional. Whether the artifact parts should be appended to an existing artifact rather than replacing it. |
+| `artifact` | GoogleCloudAiplatformV1beta1A2aTaskArtifact | Required. The artifact that was added or updated. |
+| `lastChunk` | boolean | Optional. Whether this is the last chunk of a streamed artifact. |
+
+### `GoogleCloudAiplatformV1beta1A2aTaskEvent` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `createTime` | string (google-datetime) | Output only. The time at which the event was created. |
+| `eventData` | GoogleCloudAiplatformV1beta1A2aTaskEventData | Required. The data describing the change carried by this event. |
+| `generation` | string (int64) | Output only. The generation number of the task after this event is applied. |
+| `metadata` | `map<string, any>` | Optional. Additional context or parameters related to the event. Extensions can be used to strongly type metadata values for specific use cases. |
+
+### `GoogleCloudAiplatformV1beta1A2aTaskEventData` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `artifactChange` | GoogleCloudAiplatformV1beta1A2aTaskArtifactChange | Optional. A change to one of the task's artifacts. |
+| `historyAppend` | GoogleCloudAiplatformV1beta1A2aTaskHistoryAppend | Optional. A new message appended to the task history. |
+| `metadataChange` | GoogleCloudAiplatformV1beta1A2aTaskMetadataChange | Optional. A change to the task-level metadata. |
+| `statusUpdate` | GoogleCloudAiplatformV1beta1A2aTaskStatusUpdate | Optional. An update to the task's state and status message. |
+
+### `GoogleCloudAiplatformV1beta1A2aTaskHistoryAppend` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `message` | GoogleCloudAiplatformV1beta1A2aTaskMessage | Required. The message to append to the task history. |
+
+### `GoogleCloudAiplatformV1beta1A2aTaskMessage` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `extensions` | `array<string>` | Optional. A2A protocol extensions associated with the message. |
+| `messageId` | string | Required. The unique identifier of the message. |
+| `metadata` | `map<string, any>` | Optional. Additional context or parameters related to the message. Extensions can be used to strongly type metadata values for specific use cases. |
+| `parts` | `array<GoogleCloudAiplatformV1beta1A2aPart>` | Required. The content parts that make up the message. |
+| `referenceTaskIds` | `array<string>` | Optional. The IDs of other tasks referenced by this message. |
+| `role` | string enum | Required. The role of the sender of the message. Values: `ROLE_UNSPECIFIED`, `ROLE_USER`, `ROLE_AGENT`. |
+
+### `GoogleCloudAiplatformV1beta1A2aTaskMetadataChange` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `metadata` | `map<string, any>` | Required. The complete task metadata after the change. |
+| `updateMask` | string (google-fieldmask) | Optional. A field mask indicating which metadata paths changed. If unset, all fields are updated. |
+
+### `GoogleCloudAiplatformV1beta1A2aTaskStatus` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `message` | GoogleCloudAiplatformV1beta1A2aTaskMessage | Output only. The status message associated with the state. |
+| `state` | string enum | Output only. The current state of the task. Values: `STATE_UNSPECIFIED`, `TASK_STATE_SUBMITTED`, `TASK_STATE_WORKING`, `TASK_STATE_COMPLETED`, `TASK_STATE_FAILED`, `TASK_STATE_CANCELED`, `TASK_STATE_INPUT_REQUIRED`, `TASK_STATE_REJECTED`, `TASK_STATE_AUTH_REQUIRED`. |
+| `timestamp` | string (google-datetime) | Output only. The time at which the state was set. |
 
 ### `GoogleCloudAiplatformV1beta1A2aTaskStatusUpdate` fields
 
@@ -1199,7 +1286,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `instanceSchema` | string | Contains a raw YAML string, describing the format of the properties of the type. |
 | `schemaTitle` | string | The name of the type. The format of the title must be: `.`. Examples: - `aiplatform.Model` - `acme.CustomModel` When this field is set, the type must be pre-registered in the MLMD store. |
-| `schemaUri` | string | Points to a YAML file stored on Cloud Storage describing the format. Deprecated. Use PipelineArtifactTypeSchema.schema_title or PipelineArtifactTypeSchema.instance_schema instead. REST JSON field name: `schemaTitle` (`schema_title` in the description), `instanceSchema` (`instance_schema` in the description). |
+| `schemaUri` | string | Points to a YAML file stored on Cloud Storage describing the format. Deprecated. Use PipelineArtifactTypeSchema.schema_title or PipelineArtifactTypeSchema.instance_schema instead. REST JSON field name of the replacement (a separate field with its own type; see its row): `schemaTitle` (`schema_title` in the description), `instanceSchema` (`instance_schema` in the description). |
 | `schemaVersion` | string | The schema version of the artifact. If the value is not set, it defaults to the latest version in the system. |
 
 ### `GoogleCloudAiplatformV1beta1AskContextsRequest` fields
@@ -1336,12 +1423,12 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `adaptationPhrases` | `array<string>` | Optional. Deprecated: Use `custom_vocabulary` instead. A list of phrases to bias the speech recognition model towards. REST JSON field name: `customVocabulary` (`custom_vocabulary` in the description). |
+| `adaptationPhrases` | `array<string>` | Optional. Deprecated: Use `custom_vocabulary` instead. A list of phrases to bias the speech recognition model towards. REST JSON field name of the replacement (a separate field with its own type; see its row): `customVocabulary` (`custom_vocabulary` in the description). |
 | `customVocabulary` | `array<string>` | Optional. A list of custom vocabulary phrases to bias the speech recognition model toward recognizing specific terms. |
 | `diarization` | boolean | Optional. Configures speaker diarization. |
-| `languageAuto` | GoogleCloudAiplatformV1beta1AudioTranscriptionConfigLanguageAuto | Optional. Deprecated: Use top-level `language_codes` instead. The model will detect the language automatically. REST JSON field name: `languageCodes` (`language_codes` in the description). |
+| `languageAuto` | GoogleCloudAiplatformV1beta1AudioTranscriptionConfigLanguageAuto | Optional. Deprecated: Use top-level `language_codes` instead. The model will detect the language automatically. REST JSON field name of the replacement (a separate field with its own type; see its row): `languageCodes` (`language_codes` in the description). |
 | `languageCodes` | `array<string>` | Optional. BCP-47 language codes providing hints about the languages present in the audio. If omitted or empty, defaults to automatic language detection. |
-| `languageHints` | GoogleCloudAiplatformV1beta1AudioTranscriptionConfigLanguageHints | Optional. Deprecated: Use top-level `language_codes` instead. Specifies one or more languages in the audio. REST JSON field name: `languageCodes` (`language_codes` in the description). |
+| `languageHints` | GoogleCloudAiplatformV1beta1AudioTranscriptionConfigLanguageHints | Optional. Deprecated: Use top-level `language_codes` instead. Specifies one or more languages in the audio. REST JSON field name of the replacement (a separate field with its own type; see its row): `languageCodes` (`language_codes` in the description). |
 | `mode` | string enum | Optional. Configures transcription mode. Supported values: `VERBATIM`, `SMART`. If unspecified, defaults to `VERBATIM` transcription. In `SMART` mode, the model performs disfluency removal (eliminating filler words, repetitions, and false starts), light grammatical cleanup, automatic formatting (paragraphs, bullet points, numbered lists), and minor user edits (inline self-corrections). Timestamps and diarization are incompatible with mode `SMART`. Values: `MODE_UNSPECIFIED`, `VERBATIM`, `SMART`. |
 | `sourceText` | string | Optional. The source text to be edited or rewritten via voice instructions. When provided in `SMART` mode, the model evaluates the audio input against this text and emits the complete replacement text in the candidate response rather than appending to it. |
 | `wordTimestamp` | boolean | Optional. Configures word-level timestamp generation. |
@@ -1350,7 +1437,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `languageCodes` | `array<string>` | Required. Deprecated: Use top-level `language_codes` instead. BCP-47 language codes. At least one must be specified. REST JSON field name: `languageCodes` (`language_codes` in the description). |
+| `languageCodes` | `array<string>` | Required. Deprecated: Use top-level `language_codes` instead. BCP-47 language codes. At least one must be specified. |
 
 ### `GoogleCloudAiplatformV1beta1AudioTranscriptionWordInfo` fields
 
@@ -1886,91 +1973,19 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `name` | string | Identifier. Name of the cache config. Format: - `projects/{project}/cacheConfig`. |
 | `retentionConfig` | GoogleCloudAiplatformV1beta1CacheConfigRetentionConfig | Optional. Project-level retention type for implicit caching. On `GetCacheConfig` this is populated with the retention the project gets: a project that has stated no preference reports `DURABLE`. On `UpdateCacheConfig`, leaving it unset means the project states no preference. Whether that clears an existing preference depends on `update_mask`; see that field. |
 
-### `GoogleCloudAiplatformV1beta1CacheConfigRetentionConfig` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `retentionType` | string enum | Optional. Retention type applied to implicit cache traffic for this project. Values: `RETENTION_TYPE_UNSPECIFIED`, `EPHEMERAL`, `DURABLE`. |
-
-### `GoogleCloudAiplatformV1beta1CachedContent` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `contents` | `array<GoogleCloudAiplatformV1beta1Content>` | Optional. Input only. Immutable. The content to cache |
-| `createTime` | string (google-datetime) | Output only. Creation time of the cache entry. |
-| `displayName` | string | Optional. Immutable. The user-generated meaningful display name of the cached content. |
-| `encryptionSpec` | GoogleCloudAiplatformV1beta1EncryptionSpec | Input only. Immutable. Customer-managed encryption key spec for a `CachedContent`. If set, this `CachedContent` and all its sub-resources will be secured by this key. |
-| `expireTime` | string (google-datetime) | Timestamp of when this resource is considered expired. This is \*always\* provided on output, regardless of what was sent on input. |
-| `model` | string | Immutable. The name of the `Model` to use for cached content. Currently, only the published Gemini base models are supported, in form of projects/{PROJECT}/locations/{LOCATION}/publishers/google/models/{MODEL} |
-| `name` | string | Immutable. Identifier. The server-generated resource name of the cached content Format: projects/{project}/locations/{location}/cachedContents/{cached_content} |
-| `systemInstruction` | GoogleCloudAiplatformV1beta1Content | Optional. Input only. Immutable. Developer set system instruction. Currently, text only |
-| `toolConfig` | GoogleCloudAiplatformV1beta1ToolConfig | Optional. Input only. Immutable. Tool config. This config is shared for all tools |
-| `tools` | `array<GoogleCloudAiplatformV1beta1Tool>` | Optional. Input only. Immutable. A list of `Tools` the model may use to generate the next response |
-| `ttl` | string (google-duration) | Input only. The TTL for this resource. The expiration time is computed: now + TTL. |
-| `updateTime` | string (google-datetime) | Output only. When the cache entry was last updated in UTC time. |
-| `usageMetadata` | GoogleCloudAiplatformV1beta1CachedContentUsageMetadata | Output only. Metadata on the usage of the cached content. |
-
-### `GoogleCloudAiplatformV1beta1CachedContentUsageMetadata` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `audioDurationSeconds` | integer (int32) | Duration of audio in seconds. |
-| `imageCount` | integer (int32) | Number of images. |
-| `textCount` | integer (int32) | Number of text characters. |
-| `totalTokenCount` | integer (int32) | Total number of tokens that the cached content consumes. |
-| `videoDurationSeconds` | integer (int32) | Duration of video in seconds. |
-
-### `GoogleCloudAiplatformV1beta1CancelAsyncQueryReasoningEngineRequest` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `operationName` | string | Required. The name of the longrunning operation returned from AsyncQueryReasoningEngine. Format: `projects/{project}/locations/{location}/operations/{operation}` |
-
-### `GoogleCloudAiplatformV1beta1CancelTaskRequest` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `operateOnSelf` | boolean | Optional. Whether to skip cascading cancellation to all descendant subtasks. Defaults to false (cascades to all descendants by default). Matches google.cloud.aiplatform.master.SuspendTaskRequest.operate_on_self. Behavior for CancelTaskLro (cascade semantics do not apply to the deprecated sync CancelTask method, which is always self-only): UNSET or false ⇒ cascade to non-terminal descendants (gated by Mendel flag sobi_enable_cascading_cancel_task; returns FAILED_PRECONDITION when the flag is OFF and the task has non-terminal children). true ⇒ cancel this task only. |
-
-### `GoogleCloudAiplatformV1beta1Candidate` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `avgLogprobs` | number (double) | Output only. The average log probability of the tokens in this candidate. This is a length-normalized score that can be used to compare the quality of candidates of different lengths. A higher average log probability suggests a more confident and coherent response. |
-| `citationMetadata` | GoogleCloudAiplatformV1beta1CitationMetadata | Output only. A collection of citations that apply to the generated content. |
-| `content` | GoogleCloudAiplatformV1beta1Content | Output only. The content of the candidate. |
-| `continuationToken` | string (byte) | Output only. An optional opaque continuation token returned when `finish_reason` is `CONTINUATION`. Clients can pass this token in a subsequent `GenerateContentRequest` to continue generation. |
-| `finishMessage` | string | Output only. Describes the reason the model stopped generating tokens in more detail. This field is returned only when `finish_reason` is set. |
-| `finishReason` | string enum | Output only. The reason why the model stopped generating tokens. If empty, the model has not stopped generating. Values: `FINISH_REASON_UNSPECIFIED`, `STOP`, `MAX_TOKENS`, `SAFETY`, `RECITATION`, `OTHER`, `BLOCKLIST`, `PROHIBITED_CONTENT`, `SPII`, `MALFORMED_FUNCTION_CALL`, `MODEL_ARMOR`, `IMAGE_SAFETY`, `IMAGE_PROHIBITED_CONTENT`, `IMAGE_RECITATION`, `IMAGE_OTHER`, `UNEXPECTED_TOOL_CALL`, `NO_IMAGE`, `MALFORMED_RESPONSE`, `CONTINUATION`, `TOO_MANY_TOOL_CALLS`. |
-| `groundingMetadata` | GoogleCloudAiplatformV1beta1GroundingMetadata | Output only. Metadata returned when grounding is enabled. It contains the sources used to ground the generated content. |
-| `index` | integer (int32) | Output only. The 0-based index of this candidate in the list of generated responses. This is useful for distinguishing between multiple candidates when `candidate_count` > 1. |
-| `logprobsResult` | GoogleCloudAiplatformV1beta1LogprobsResult | Output only. The detailed log probability information for the tokens in this candidate. This is useful for debugging, understanding model uncertainty, and identifying potential "hallucinations". |
-| `safetyRatings` | `array<GoogleCloudAiplatformV1beta1SafetyRating>` | Output only. A list of ratings for the safety of a response candidate. There is at most one rating per category. |
-| `urlContextMetadata` | GoogleCloudAiplatformV1beta1UrlContextMetadata | Output only. Metadata returned when the model uses the `url_context` tool to get information from a user-provided URL. |
-
-### `GoogleCloudAiplatformV1beta1CandidateResponse` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `agentData` | GoogleCloudAiplatformV1beta1AgentData | Optional. Represents the complete execution trace of a multi-turn conversation, which can involve single or multiple agents. This field is used to provide the full output of an agent's run, including all turns and events, for direct evaluation. |
-| `candidate` | string | Required. The name of the candidate that produced the response. |
-| `error` | GoogleRpcStatus | Output only. Error while scraping model or agent. |
-| `events` | `array<GoogleCloudAiplatformV1beta1Content>` | Optional. Intermediate events (such as tool calls and responses) that led to the final response. |
-| `text` | string | Text response. |
-| `value` | any | Fields and values that can be used to populate the response template. |
-
 ## Notes
 
-- Generated from the Discovery document(s) v1beta1 of `aiplatform` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/aiplatform.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1beta1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/aiplatform.v1beta1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (heading suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Generated from the Discovery document(s) v1beta1 of `aiplatform` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/aiplatform.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1beta1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/aiplatform.v1beta1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
 - Descriptions not marked as corrected are verbatim from Discovery, which drops angle-bracket placeholders of the source comments (on this page: `GoogleCloudAiplatformV1beta1BatchPredictionJobInstanceConfig.instanceType`, `GoogleCloudAiplatformV1beta1BatchPredictionJobOutputConfig.gcsDestination`): a format such as `projects//locations/global` stands for `projects/{project}/locations/global` (likewise `"@.iam.gserviceaccount.com"` lost the account ID before `@`, and a name format ending in a collection such as `projects/*/locations/*/registrations/` lost its last ID), and an expression such as `... && in labels` lost its left operand (for example `'label_value' in labels`). Check the method or field in the product's REST reference before relying on such a format.
-- Deprecated: `GoogleCloudAiplatformV1beta1ArtifactTypeSchema.schemaUri` (`deprecated: true` in the Discovery document). Replacement or status stated in the description: "Use PipelineArtifactTypeSchema.schema_title or PipelineArtifactTypeSchema.instance_schema instead." REST JSON field name: `schemaTitle` (`schema_title` in the description), `instanceSchema` (`instance_schema` in the description).
-- Deprecated: `GoogleCloudAiplatformV1beta1AudioTranscriptionConfig.adaptationPhrases` (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: Use `custom_vocabulary` instead." REST JSON field name: `customVocabulary` (`custom_vocabulary` in the description).
-- Deprecated: `GoogleCloudAiplatformV1beta1AudioTranscriptionConfig.languageAuto` (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: Use top-level `language_codes` instead." REST JSON field name: `languageCodes` (`language_codes` in the description).
-- Deprecated: `GoogleCloudAiplatformV1beta1AudioTranscriptionConfig.languageHints` (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: Use top-level `language_codes` instead." REST JSON field name: `languageCodes` (`language_codes` in the description).
-- Deprecated: `GoogleCloudAiplatformV1beta1AudioTranscriptionConfigLanguageHints.languageCodes` (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: Use top-level `language_codes` instead." REST JSON field name: `languageCodes` (`language_codes` in the description).
+- A field typed `string (byte)` holds binary data as a base64-encoded string in REST JSON: encode the bytes before sending them, and decode a returned value. Source inconsistency on the alphabet: the Discovery format reference (https://developers.google.com/discovery/v1/type-format, retrieved 2026-11-24) says "A padded, base64-encoded string of bytes, encoded with a URL and filename safe alphabet", while the ProtoJSON format (https://protobuf.dev/programming-guides/json/, retrieved 2026-11-24) says "standard base64 encoding with paddings" and "Either standard or URL-safe base64 encoding with/without paddings are accepted". Neither page is specific to this API, so which alphabet it returns is not confirmed; a decoder should accept both.
+- Deprecated: `GoogleCloudAiplatformV1beta1ApiAuth` (the schema; its Discovery description). Replacement or status stated in the description: "Please use AuthConfig (google/cloud/aiplatform/master/auth.proto) instead." REST schema name: `GoogleCloudAiplatformV1beta1AuthConfig`.
+- Deprecated: `GoogleCloudAiplatformV1beta1ArtifactTypeSchema.schemaUri` (`deprecated: true` in the Discovery document). Replacement or status stated in the description: "Use PipelineArtifactTypeSchema.schema_title or PipelineArtifactTypeSchema.instance_schema instead." REST JSON field name of the replacement (a separate field with its own type; see its row): `schemaTitle` (`schema_title` in the description), `instanceSchema` (`instance_schema` in the description).
+- Deprecated: `GoogleCloudAiplatformV1beta1AudioTranscriptionConfig.adaptationPhrases` (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: Use `custom_vocabulary` instead." REST JSON field name of the replacement (a separate field with its own type; see its row): `customVocabulary` (`custom_vocabulary` in the description).
+- Deprecated: `GoogleCloudAiplatformV1beta1AudioTranscriptionConfig.languageAuto` (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: Use top-level `language_codes` instead." REST JSON field name of the replacement (a separate field with its own type; see its row): `languageCodes` (`language_codes` in the description).
+- Deprecated: `GoogleCloudAiplatformV1beta1AudioTranscriptionConfig.languageHints` (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: Use top-level `language_codes` instead." REST JSON field name of the replacement (a separate field with its own type; see its row): `languageCodes` (`language_codes` in the description).
 - Deprecated: `GoogleCloudAiplatformV1beta1AudioTranscriptionConfigLanguageAuto` (the schema; its Discovery description). Replacement or status stated in the description: "Deprecated: Use top-level `language_codes` instead."
 - Deprecated: `GoogleCloudAiplatformV1beta1AudioTranscriptionConfigLanguageHints` (the schema; its Discovery description). Replacement or status stated in the description: "Deprecated: Use top-level `language_codes` instead."
-- Deprecated: `GoogleCloudAiplatformV1beta1ApiAuth` (the schema; its Discovery description). Replacement or status stated in the description: "Please use AuthConfig (google/cloud/aiplatform/master/auth.proto) instead." REST schema name: `GoogleCloudAiplatformV1beta1AuthConfig`.
+- Deprecated: `GoogleCloudAiplatformV1beta1AudioTranscriptionConfigLanguageHints.languageCodes` (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: Use top-level `language_codes` instead."
 - Source: https://aiplatform.googleapis.com/$discovery/rest?version=v1beta1 (https://developers.google.com/discovery)
 
 ## Related

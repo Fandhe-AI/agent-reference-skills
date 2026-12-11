@@ -13,186 +13,186 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 ### `CloudAiLargeModelsVisionExperimentsResponse`
 
 - Experimental response metadata for video generation.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `CloudAiLargeModelsVisionExperimentsResponseProEditResult`
 
 - Result metadata from a Pro Edit operation.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `CloudAiLargeModelsVisionGenerateVideoExperiments`
 
 - Experimental parameters for video generation.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `CloudAiLargeModelsVisionGenerateVideoExperimentsAudioControlConfig`
 
 - Configuration for audio control.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `CloudAiLargeModelsVisionGenerateVideoExperimentsBoundingBox`
 
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `CloudAiLargeModelsVisionGenerateVideoExperimentsColorAlignmentConfig`
 
 - Configuration for color alignment.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `CloudAiLargeModelsVisionGenerateVideoExperimentsConditioningFrame`
 
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `CloudAiLargeModelsVisionGenerateVideoExperimentsLoraConfig`
 
 - Configuration for Multi-LoRA adaptation.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `CloudAiLargeModelsVisionGenerateVideoExperimentsLoraConfigAdapter`
 
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `CloudAiLargeModelsVisionGenerateVideoExperimentsOmniRewriterConfig`
 
 - Configuration for Omni Rewriter.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `CloudAiLargeModelsVisionGenerateVideoExperimentsOutpaintConfig`
 
 - Config for Outpainting task.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `CloudAiLargeModelsVisionGenerateVideoExperimentsOutpaintConfigFrameSource`
 
 - The input frame(s). It can be a full path or a glob pattern to images. The proto can be extended in the future for alternative ways to specify source of frames.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `CloudAiLargeModelsVisionGenerateVideoExperimentsPerfEstimationConfig`
 
 - Configuration for Omni Perf 3D estimation.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `CloudAiLargeModelsVisionGenerateVideoExperimentsPerfEstimationConfigCharacterReference`
 
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `CloudAiLargeModelsVisionGenerateVideoExperimentsProEditConfig`
 
 - Configuration for Pro Edit.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `CloudAiLargeModelsVisionGenerateVideoExperimentsSpatialAlignmentConfig`
 
 - Configuration for spatial alignment.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `CloudAiLargeModelsVisionGenerateVideoExperimentsSuperResConfig`
 
 - Config for the Pro Super Res upsampling task.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `CloudAiLargeModelsVisionGenerateVideoExperimentsVESchedulingConfig`
 
 - Scheduling configuration for Veo Experimental.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `CloudAiLargeModelsVisionGenerateVideoExperimentsVideoTransform`
 
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `CloudAiLargeModelsVisionGenerateVideoRequestAudio`
 
 - The raw bytes or Cloud Storage URI for an audio input.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `CloudAiLargeModelsVisionGenerateVideoRequestImage`
 
 - The image bytes or Cloud Storage URI to make the prediction on.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `CloudAiLargeModelsVisionGenerateVideoRequestVideo`
 
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `CloudAiLargeModelsVisionGenerateVideoResponse`
 
 - Generate video response.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `CloudAiLargeModelsVisionGenerateVideoResponseVideo`
 
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `CloudAiLargeModelsVisionHumanPose`
 
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `CloudAiLargeModelsVisionImage`
 
 - Image.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `CloudAiLargeModelsVisionImageImageSize`
 
 - Image size.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `CloudAiLargeModelsVisionImageRAIScores`
 
 - RAI scores for generated image returned.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `CloudAiLargeModelsVisionMedia`
 
 - Media.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `CloudAiLargeModelsVisionNamedBoundingBox`
 
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `CloudAiLargeModelsVisionPromptInputs`
 
 - "Direct" prompting for Experimental Video Generation. These will be sent directly to the LDM without being rewritten.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `CloudAiLargeModelsVisionRaiInfo`
 
 - Next ID: 6
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `CloudAiLargeModelsVisionRaiInfoDetectedLabels`
 
 - Filters returning list of deteceted labels, scores, and bounding boxes.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `CloudAiLargeModelsVisionRaiInfoDetectedLabelsBoundingBox`
 
 - An integer bounding box of original pixels of the image for the detected labels.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `CloudAiLargeModelsVisionRaiInfoDetectedLabelsEntity`
 
 - The properties for a detected entity from the rai signal.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `CloudAiLargeModelsVisionSeamless`
 
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `CloudAiLargeModelsVisionSemanticFilterResponse`
 
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `CloudAiLargeModelsVisionVideo`
 
 - Video
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `CloudAiPlatformCommonCreatePipelineJobApiErrorDetail`
 
 - Create API error message for Vertex Pipeline.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `GdataBlobstore2Info`
 
@@ -357,16 +357,19 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 ### `GenaiFileSearchCallDelta`
 
 - Version: v1beta1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GenaiFileSearchCallStep`
 
 - File Search call step.
 - Version: v1beta1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GenaiFileSearchResultContentFileSearchResult`
 
 - The result of the File Search.
 - Version: v1beta1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GenaiFileSearchResultDelta`
 
@@ -376,6 +379,7 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 
 - File Search result step.
 - Version: v1beta1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GenaiFunctionCallStep`
 
@@ -533,6 +537,7 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 
 - Configuration for an environment that lives on the client connection rather than in a server-managed sandbox. When set (via Interaction.local_environment), the agent's filesystem and shell are treated as living on the client: the agent's built-in environment operations (e.g. reading/listing/editing files and running commands) are suspended on the server and yielded back to the client to execute, with their results returned on a subsequent turn. This is mutually exclusive with a server-managed `EnvironmentConfig` (remote_environment), since the environment is either on the client or in a server sandbox, never both. This governs only the agent's built-in environment. Client-declared function tools are always executed on the client regardless of this field.
 - Version: v1beta1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GenaiMcpServerToolCallDelta`
 
@@ -566,21 +571,25 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 
 - Streaming delta for a server-initiated media processing step.
 - Version: v1beta1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GenaiProcessingCallStep`
 
 - A server-initiated processing step for media analysis (e.g. video understanding).
 - Version: v1beta1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GenaiProcessingResultDelta`
 
 - Streaming delta for the result of a server-initiated media processing step.
 - Version: v1beta1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GenaiProcessingResultStep`
 
 - The result of a server-initiated media processing step.
 - Version: v1beta1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GenaiResponseFormat`
 
@@ -720,14 +729,9 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 - URL context call step.
 - Version: v1beta1
 
-### `GenaiUrlContextCallStepUrlContextCallStepArguments`
-
-- The arguments to pass to the URL context.
-- Version: v1beta1
-
 ### Shape of `CloudAiLargeModelsVisionExperimentsResponse`
 
-Generated from the Discovery schema (not in the official docs); values show each field type:
+Generated from the Discovery schema (not in the official docs); values show each field type, and the JSON shows the shape only (not a request to send as is):
 
 ```json
 {
@@ -737,7 +741,7 @@ Generated from the Discovery schema (not in the official docs); values show each
 
 ### Example `CloudAiLargeModelsVisionExperimentsResponse` value
 
-Generated from the field types (not in the official docs): a JSON value that matches the table, with empty strings, `0` (`1` where the description allows only positive values), `false`, empty arrays and objects, and for an enum its first value other than `*_UNSPECIFIED`. int64 values are JSON strings, as in the Discovery `format`. It shows the JSON shape only; it is not a request to send as is (fill in the values the method needs, and omit output-only fields in requests).
+Generated from the field types (not in the official docs): a JSON value that matches the table, with empty strings, `0` (`1` where the description allows only positive values), `false`, empty arrays and objects (a nested object is left empty, so its required fields are not shown), and for an enum its first value. int64 values are JSON strings, as in the Discovery `format`. It shows the JSON shape only; it is not a request to send as is (fill in the values the method needs, and omit output-only fields in requests).
 
 ```json
 {
@@ -1108,7 +1112,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `blobRef` | string (byte) | Blobstore v1 reference, set if reference_type is BLOBSTORE_REF This should be the byte representation of a blobstore.BlobRef. Since Blobstore is deprecating v1, use blobstore2_info instead. For now, any v2 blob will also be represented in this field as v1 BlobRef. REST JSON field name: `referenceType` (`reference_type` in the description), `blobstore2Info` (`blobstore2_info` in the description). |
+| `blobRef` | string (byte) | Blobstore v1 reference, set if reference_type is BLOBSTORE_REF This should be the byte representation of a blobstore.BlobRef. Since Blobstore is deprecating v1, use blobstore2_info instead. For now, any v2 blob will also be represented in this field as v1 BlobRef. REST JSON field name of the replacement (a separate field with its own type; see its row): `blobstore2Info` (`blobstore2_info` in the description). |
 | `blobstore2Info` | GdataBlobstore2Info | Blobstore v2 info, set if reference_type is BLOBSTORE_REF and it refers to a v2 blob. |
 | `cosmoBinaryReference` | string (byte) | A binary data reference for a media download. Serves as a technology-agnostic binary reference in some Google infrastructure. This value is a serialized storage_cosmo.BinaryReference proto. Storing it as bytes is a hack to get around the fact that the cosmo proto (as well as others it includes) doesn't support JavaScript. This prevents us from including the actual type of this field. |
 | `crc32cHash` | integer (uint32) | crc32.c hash for the payload. |
@@ -1182,8 +1186,8 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `algorithm` | string | Deprecated, use one of explicit hash type fields instead. Algorithm used for calculating the hash. As of 2011/01/21, "MD5" is the only possible value for this field. New values may be added at any time. |
-| `bigstoreObjectRef` | string (byte) | Use object_id instead. Deprecated (`deprecated: true` in the Discovery document; see Notes). REST JSON field name: `objectId` (`object_id` in the description). |
-| `blobRef` | string (byte) | Blobstore v1 reference, set if reference_type is BLOBSTORE_REF This should be the byte representation of a blobstore.BlobRef. Since Blobstore is deprecating v1, use blobstore2_info instead. For now, any v2 blob will also be represented in this field as v1 BlobRef. REST JSON field name: `referenceType` (`reference_type` in the description), `blobstore2Info` (`blobstore2_info` in the description). |
+| `bigstoreObjectRef` | string (byte) | Use object_id instead. Deprecated (`deprecated: true` in the Discovery document; see Notes). REST JSON field name of the replacement (a separate field with its own type; see its row): `objectId` (`object_id` in the description). |
+| `blobRef` | string (byte) | Blobstore v1 reference, set if reference_type is BLOBSTORE_REF This should be the byte representation of a blobstore.BlobRef. Since Blobstore is deprecating v1, use blobstore2_info instead. For now, any v2 blob will also be represented in this field as v1 BlobRef. REST JSON field name of the replacement (a separate field with its own type; see its row): `blobstore2Info` (`blobstore2_info` in the description). |
 | `blobstore2Info` | GdataBlobstore2Info | Blobstore v2 info, set if reference_type is BLOBSTORE_REF and it refers to a v2 blob. |
 | `compositeMedia` | `array<GdataCompositeMedia>` | A composite media composed of one or more media objects, set if reference_type is COMPOSITE_MEDIA. The media length field must be set to the sum of the lengths of all composite media objects. Note: All composite media must have length specified. |
 | `contentType` | string | MIME type of the data |
@@ -1244,7 +1248,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `channels` | integer (int32) | The number of audio channels. |
 | `data` | string (byte) | — |
 | `mimeType` | string enum | — Values: `TYPE_UNSPECIFIED`, `TYPE_WAV`, `TYPE_MP3`, `TYPE_AIFF`, `TYPE_AAC`, `TYPE_OGG`, `TYPE_FLAC`, `TYPE_MPEG`, `TYPE_M4A`, `TYPE_L16`, `TYPE_OPUS`, `TYPE_ALAW`, `TYPE_MULAW`, `TYPE_WEBM`. |
-| `rate` | integer (int32) | Deprecated. Use sample_rate instead. The value is ignored. REST JSON field name: `sampleRate` (`sample_rate` in the description). |
+| `rate` | integer (int32) | Deprecated. Use sample_rate instead. The value is ignored. REST JSON field name of the replacement (a separate field with its own type; see its row): `sampleRate` (`sample_rate` in the description). |
 | `sampleRate` | integer (int32) | The sample rate of the audio. |
 | `uri` | string | — |
 
@@ -1959,27 +1963,22 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `arguments` | GenaiUrlContextCallStepUrlContextCallStepArguments | Required. The arguments to pass to the URL context. |
 
-### `GenaiUrlContextCallStepUrlContextCallStepArguments` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `urls` | `array<string>` | The URLs to fetch. |
-
 ## Notes
 
-- Generated from the Discovery document(s) v1, v1beta1 of `aiplatform` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/aiplatform.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/aiplatform.v1.json, v1beta1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/aiplatform.v1beta1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (heading suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Generated from the Discovery document(s) v1, v1beta1 of `aiplatform` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/aiplatform.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/aiplatform.v1.json, v1beta1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/aiplatform.v1beta1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
 - Google-internal links in the Discovery descriptions (short links `go/`, `b/`, `cs/`, `google3/` and `yaqs/`, their `http://` forms such as `http://go/...`, and links to Google-internal hosts such as `*.corp.google.com` and `*.googleplex.com`, with or without a scheme) are replaced with `(internal link)`; they are not reachable outside Google.
+- A field typed `string (byte)` holds binary data as a base64-encoded string in REST JSON: encode the bytes before sending them, and decode a returned value. Source inconsistency on the alphabet: the Discovery format reference (https://developers.google.com/discovery/v1/type-format, retrieved 2026-11-24) says "A padded, base64-encoded string of bytes, encoded with a URL and filename safe alphabet", while the ProtoJSON format (https://protobuf.dev/programming-guides/json/, retrieved 2026-11-24) says "standard base64 encoding with paddings" and "Either standard or URL-safe base64 encoding with/without paddings are accepted". Neither page is specific to this API, so which alphabet it returns is not confirmed; a decoder should accept both.
 - Deprecated: `CloudAiLargeModelsVisionGenerateVideoExperiments.videoTransformMaskGcsUri` (v1, v1beta1) (`deprecated: true` in the Discovery document). The Discovery document states no replacement.
 - Deprecated: `CloudAiLargeModelsVisionGenerateVideoExperiments.videoTransformStrength` (v1, v1beta1) (`deprecated: true` in the Discovery document). The Discovery document states no replacement.
 - Deprecated: `CloudAiLargeModelsVisionGenerateVideoResponseVideo.experimentsMetadata` (v1, v1beta1) (`deprecated: true` in the Discovery document). The Discovery document states no replacement.
 - Deprecated: `CloudAiLargeModelsVisionHumanPose.bodyLandmarksGcsUri` (v1, v1beta1) (`deprecated: true` in the Discovery document). The Discovery document states no replacement.
 - Deprecated: `CloudAiLargeModelsVisionHumanPose.faceLandmarksGcsUri` (v1, v1beta1) (`deprecated: true` in the Discovery document). The Discovery document states no replacement.
-- Deprecated: `GdataCompositeMedia.blobRef` (v1beta1) (`deprecated: true` in the Discovery document). Replacement or status stated in the description: "Since Blobstore is deprecating v1, use blobstore2_info instead." REST JSON field name: `referenceType` (`reference_type` in the description), `blobstore2Info` (`blobstore2_info` in the description).
+- Deprecated: `GdataCompositeMedia.blobRef` (v1beta1) (`deprecated: true` in the Discovery document). Replacement or status stated in the description: "Since Blobstore is deprecating v1, use blobstore2_info instead." REST JSON field name of the replacement (a separate field with its own type; see its row): `blobstore2Info` (`blobstore2_info` in the description).
 - Deprecated: `GdataMedia.algorithm` (v1beta1) (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated, use one of explicit hash type fields instead."
-- Deprecated: `GdataMedia.bigstoreObjectRef` (v1beta1) (`deprecated: true` in the Discovery document). Replacement or status stated in the description: "Use object_id instead." REST JSON field name: `objectId` (`object_id` in the description).
-- Deprecated: `GdataMedia.blobRef` (v1beta1) (`deprecated: true` in the Discovery document). Replacement or status stated in the description: "Since Blobstore is deprecating v1, use blobstore2_info instead." REST JSON field name: `referenceType` (`reference_type` in the description), `blobstore2Info` (`blobstore2_info` in the description).
+- Deprecated: `GdataMedia.bigstoreObjectRef` (v1beta1) (`deprecated: true` in the Discovery document). Replacement or status stated in the description: "Use object_id instead." REST JSON field name of the replacement (a separate field with its own type; see its row): `objectId` (`object_id` in the description).
+- Deprecated: `GdataMedia.blobRef` (v1beta1) (`deprecated: true` in the Discovery document). Replacement or status stated in the description: "Since Blobstore is deprecating v1, use blobstore2_info instead." REST JSON field name of the replacement (a separate field with its own type; see its row): `blobstore2Info` (`blobstore2_info` in the description).
 - Deprecated: `GdataMedia.hash` (v1beta1) (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated, use one of explicit hash type fields instead."
-- Deprecated: `GenaiAudioDelta.rate` (v1beta1) (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Use sample_rate instead." REST JSON field name: `sampleRate` (`sample_rate` in the description).
+- Deprecated: `GenaiAudioDelta.rate` (v1beta1) (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Use sample_rate instead." REST JSON field name of the replacement (a separate field with its own type; see its row): `sampleRate` (`sample_rate` in the description).
 - Deprecated: `GenaiModelOutputStep.error` (v1beta1) (`deprecated: true` in the Discovery document). The Discovery document states no replacement.
 - Source: https://aiplatform.googleapis.com/$discovery/rest?version=v1, https://aiplatform.googleapis.com/$discovery/rest?version=v1beta1 (https://developers.google.com/discovery)
 
