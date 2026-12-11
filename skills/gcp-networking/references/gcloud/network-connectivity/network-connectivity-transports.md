@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud network-connectivity transports create
 
+Adapted (not in the official docs): in this help text, the `create` example names the existing resources with placeholders (`HUB_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud network-connectivity transports create - create a transport
@@ -46,7 +48,7 @@ EXAMPLES
         $ gcloud network-connectivity transports create my-cci-aws \
             --bandwidth 1G --profile aws-us-east-1 \
             --remote-account-id 12345 \
-            --hub projects/12345/locations/us-central1/hubs/my-hub \
+            --hub projects/12345/locations/us-central1/hubs/HUB_ID \
             --auto-accept
 
 POSITIONAL ARGUMENTS
@@ -237,7 +239,7 @@ gcloud network-connectivity transports create my-cci-aws \
     --bandwidth 1G \
     --remote-profile aws-us-east-1 \
     --remote-account-id 12345 \
-    --hub projects/12345/locations/global/hubs/my-hub \
+    --hub projects/12345/locations/global/hubs/HUB_ID \
     --auto-accept \
     --region=us-east4
 ```
@@ -624,7 +626,7 @@ NOTES
 
 ### gcloud network-connectivity transports update
 
-Adapted (not in the official docs): in this help text, the `--clear-labels` examples in the flag descriptions add the arguments that the SYNOPSIS requires (`TRANSPORT --region=REGION`); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `--clear-labels` examples in the flag descriptions add the arguments that the SYNOPSIS requires (`TRANSPORT_ID --region=REGION`); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -715,11 +717,11 @@ FLAGS
 
           For example, to remove all labels:
 
-              $ gcloud network-connectivity transports update TRANSPORT --region=REGION --clear-labels
+              $ gcloud network-connectivity transports update TRANSPORT_ID --region=REGION --clear-labels
 
           To remove all existing labels and create two new labels, foo and baz:
 
-              $ gcloud network-connectivity transports update TRANSPORT --region=REGION --clear-labels \
+              $ gcloud network-connectivity transports update TRANSPORT_ID --region=REGION --clear-labels \
                 --update-labels foo=bar,baz=qux
 
        --remove-labels=[KEY,...]
@@ -840,14 +842,65 @@ SYNOPSIS
         [--clear-labels | --remove-labels=[KEY,...]] [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud network-connectivity transports create` | `TRANSPORT` | POSITIONAL ARGUMENTS | ID of the transport or fully qualified identifier for the transport. |
+| `gcloud network-connectivity transports create` | `--activation-key=ACTIVATION_KEY` | REQUIRED FLAGS | Key from the remote provider to establish a connection over the Transport. |
+| `gcloud network-connectivity transports create` | `--bandwidth=BANDWIDTH` | REQUIRED FLAGS | Bandwidth of the transport to create. |
+| `gcloud network-connectivity transports create` | `--remote-account-id=REMOTE_ACCOUNT_ID` | REQUIRED FLAGS | Account ID in the remote provider to associate with the generated key. |
+| `gcloud network-connectivity transports create` | `--remote-profile=REMOTE_PROFILE` | REQUIRED FLAGS | ID of the remoteTransportProfile or fully qualified identifier for the remoteTransportProfile. |
+| `gcloud network-connectivity transports create` | `--network=NETWORK` | REQUIRED FLAGS | ID of the network or fully qualified identifier for the network. |
+| `gcloud network-connectivity transports create` | `--hub=HUB` | REQUIRED FLAGS | ID of the hub or fully qualified identifier for the hub. |
+| `gcloud network-connectivity transports create` | `--auto-accept` | REQUIRED FLAGS | Whether to auto-accept spoke proposals for this transport. |
+| `gcloud network-connectivity transports create` | `--psc-routing-enabled` | REQUIRED FLAGS | Whether a VPC spoke is created for PSC routing over the transport. |
+| `gcloud network-connectivity transports create` | `--advertised-routes=[CIDR_RANGE,...]` | OPTIONAL FLAGS | List of routes to advertise from the VPC network toward the provider. |
+| `gcloud network-connectivity transports create` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud network-connectivity transports create` | `--description=DESCRIPTION` | OPTIONAL FLAGS | Description of the transport. |
+| `gcloud network-connectivity transports create` | `--labels=[KEY=VALUE,...]` | OPTIONAL FLAGS | List of label KEY=VALUE pairs to add. |
+| `gcloud network-connectivity transports create` | `--region=REGION` | OPTIONAL FLAGS | Google Cloud region for the transport. |
+| `gcloud network-connectivity transports create` | `--stack-type=STACK_TYPE` | OPTIONAL FLAGS | IP version of the routes to be exchanged. Default: "ipv4-only". |
+| `gcloud network-connectivity transports delete` | `TRANSPORT` | POSITIONAL ARGUMENTS | ID of the transport or fully qualified identifier for the transport. |
+| `gcloud network-connectivity transports delete` | `--region=REGION` | POSITIONAL ARGUMENTS | The location Id. |
+| `gcloud network-connectivity transports delete` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud network-connectivity transports describe` | `TRANSPORT` | POSITIONAL ARGUMENTS | ID of the transport or fully qualified identifier for the transport. |
+| `gcloud network-connectivity transports describe` | `--region=REGION` | POSITIONAL ARGUMENTS | The location Id. |
+| `gcloud network-connectivity transports list` | `--region=REGION` | FLAGS | The region of the transports to list. Default: "-". |
+| `gcloud network-connectivity transports list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud network-connectivity transports list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud network-connectivity transports list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud network-connectivity transports list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud network-connectivity transports list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud network-connectivity transports remote-profiles describe` | `REMOTE_TRANSPORT_PROFILE` | POSITIONAL ARGUMENTS | ID of the remoteTransportProfile or fully qualified identifier for the remoteTransportProfile. |
+| `gcloud network-connectivity transports remote-profiles describe` | `--region=REGION` | POSITIONAL ARGUMENTS | The location Id. |
+| `gcloud network-connectivity transports remote-profiles list` | `--region=REGION` | FLAGS | The region of the remote transport profiles to list. Default: "-". |
+| `gcloud network-connectivity transports remote-profiles list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud network-connectivity transports remote-profiles list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud network-connectivity transports remote-profiles list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud network-connectivity transports remote-profiles list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud network-connectivity transports remote-profiles list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud network-connectivity transports update` | `TRANSPORT` | POSITIONAL ARGUMENTS | ID of the transport or fully qualified identifier for the transport. |
+| `gcloud network-connectivity transports update` | `--region=REGION` | POSITIONAL ARGUMENTS | The location Id. |
+| `gcloud network-connectivity transports update` | `--advertised-routes=[CIDR_RANGE,...]` | FLAGS | List of routes to advertise from the VPC network toward the provider. |
+| `gcloud network-connectivity transports update` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud network-connectivity transports update` | `--bandwidth=BANDWIDTH` | FLAGS | Bandwidth of the transport to create. |
+| `gcloud network-connectivity transports update` | `--description=DESCRIPTION` | FLAGS | Description of the transport. |
+| `gcloud network-connectivity transports update` | `--stack-type=STACK_TYPE` | FLAGS | IP version of the routes to be exchanged. |
+| `gcloud network-connectivity transports update` | `--update-labels=[KEY=VALUE,...]` | FLAGS | List of label KEY=VALUE pairs to update. |
+| `gcloud network-connectivity transports update` | `--clear-labels` | FLAGS | Remove all labels. |
+| `gcloud network-connectivity transports update` | `--remove-labels=[KEY,...]` | FLAGS | List of label keys to remove. |
+
 ## Notes
 
-- Corrected from the official docs (labels examples in flag descriptions): the `--clear-labels` examples in the flag descriptions of `gcloud network-connectivity transports update` (added: `TRANSPORT --region=REGION`) give only the command and the labels flags, without the resource and the arguments that the SYNOPSIS requires (they are the common labels help of gcloud); the examples here add them as the SYNOPSIS placeholders. Replace them with your values.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs: existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`HUB_ID`), also in their descriptions; replace them with your values.
+- Corrected from the official docs (labels examples in flag descriptions): the `--clear-labels` examples in the flag descriptions of `gcloud network-connectivity transports update` (added: `TRANSPORT_ID --region=REGION`) give only the command and the labels flags, without the resource and the arguments that the SYNOPSIS requires (they are the common labels help of gcloud); the examples here add them as the SYNOPSIS placeholders. Replace them with your values.
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
 - Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the `create` examples do not pass `--region`; gcloud 593.0.0 fails with "Failed to find attribute [region]" (the region is set only by a fully specified name or `--region`, and no property sets it), so the runnable form adds `--region=us-east4`, the region of the `delete` example on this page (use the region of your transport).
 - Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the `create` examples pass `--profile aws-us-east-1`, but the SYNOPSIS flag for the remote transport profile is `--remote-profile` (gcloud 593.0.0: "unrecognized arguments: --profile (did you mean '--remote-profile'?) aws-us-east-1"); the runnable form uses `--remote-profile`.
 - Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the hub example passes `--hub projects/12345/locations/us-central1/hubs/my-hub`; NCC hubs are global resources, and gcloud 593.0.0 rejects the regional path ("Error parsing [hub]. Invalid value: projects/12345/locations/us-central1/hubs/my-hub"), so the runnable form uses `projects/12345/locations/global/hubs/my-hub`.
-- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: beta, ga.
+- Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/network-connectivity/transports (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
