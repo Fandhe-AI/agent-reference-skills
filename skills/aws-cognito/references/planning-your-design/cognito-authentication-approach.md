@@ -66,9 +66,9 @@ For more information about user pool authentication, see [An example authenticat
 
 You can enable your users to access your API through API Gateway. API Gateway validates the tokens from a successful user pool authentication, and uses them to grant your users access to resources including Lambda functions, or your own API.
 
-You can use groups in a user pool to control permissions with API Gateway by mapping group membership to IAM roles. The groups that a user is a member of are included in the ID token provided by a user pool when your app user signs in. For more information on user pool groups, see [Adding groups to a user pool](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-user-groups.html).
+You can use groups in a user pool to represent permission levels for API Gateway. The groups that a user is a member of are included in the ID token provided by a user pool when your app user signs in. For more information on user pool groups, see [Adding groups to a user pool](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-user-groups.html).
 
-You can submit your user pool tokens with a request to API Gateway for verification by an Amazon Cognito authorizer Lambda function. For more information on API Gateway, see [Using API Gateway with Amazon Cognito user pools](https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-integrate-with-cognito.html).
+You can submit your user pool tokens with a request to API Gateway for verification by an Amazon Cognito user pool authorizer, which is built into API Gateway and isn't a Lambda function. For more information on API Gateway, see [Using API Gateway with Amazon Cognito user pools](https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-integrate-with-cognito.html).
 
 #### Access AWS services with a user pool and an identity pool
 
@@ -121,6 +121,7 @@ For more information about ACR levels, AMR values, and other step-up authenticat
 - Distinction: this page describes Amazon Cognito user pools as an AWS service. For a TypeScript authentication library see the `better-auth` skill, for Supabase Auth the `supabase` skill, and for Google Cloud Identity Platform the `gcp-security` skill.
 - Distinction: IAM, IAM Identity Center and AWS STS are covered by the `aws-iam` skill; this page covers only the Amazon Cognito side.
 - Distinction: AWS Lambda itself is covered by the `aws-lambda` skill; this page covers only how Amazon Cognito uses it.
+- Corrected from the official docs: the source says that group membership can be mapped to IAM roles to control API Gateway permissions, and that tokens are verified by an "Amazon Cognito authorizer Lambda function". The `RoleArn` of a group is an IAM role that the group is associated with (https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_CreateGroup.html, retrieved 2026-12-11) and is used to choose the role of identity pool credentials, so it isn't applied by the API Gateway user pool authorizer; to authorize with IAM roles, use an identity pool with `AWS_IAM` authorization. The user pool authorizer is a built-in API Gateway authorizer type, separate from a Lambda authorizer (https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-integrate-with-cognito.html, retrieved 2026-12-11); it can check token scopes, and the `cognito:groups` claim of the ID token can be checked by your backend.
 - Corrected from the official docs: the branding version is a user pool domain setting (`ManagedLoginVersion`, https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_UpdateUserPoolDomain.html, retrieved 2026-12-11), not an app client setting.
 
 ## Related
