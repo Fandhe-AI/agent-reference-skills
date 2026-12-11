@@ -6,7 +6,7 @@ source: https://docs.cloud.google.com/sdk/gcloud/reference/recommender/insights
 
 ## Signature / Usage
 
-GA commands show the full `gcloud help` text; alpha and beta commands show NAME and SYNOPSIS (use `gcloud alpha|beta <command> --help` for the rest).
+GA commands show the full `gcloud help` text; alpha and beta commands show NAME and SYNOPSIS, plus EXAMPLES for commands that have no GA version, shown under one track only (the beta command when it exists, otherwise the alpha command; use `gcloud alpha|beta <command> --help` for the rest).
 
 ### gcloud recommender insights describe
 
@@ -184,6 +184,8 @@ NOTES
 
 ### gcloud recommender insights mark-accepted
 
+Adapted (not in the official docs): in this help text, the `mark-accepted` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud recommender insights mark-accepted - mark an insight's state as
@@ -205,7 +207,7 @@ EXAMPLES
     To mark an insight as ACCEPTED:
 
         $ gcloud recommender insights mark-accepted abcd-1234 \
-            --project=project-id --location=global \
+            --project=PROJECT_ID --location=global \
             --insight-type=google.compute.firewall.Insight --etag=abc123
 
 POSITIONAL ARGUMENTS
@@ -355,6 +357,8 @@ SYNOPSIS
 
 ### gcloud alpha recommender insights mark-active
 
+Adapted (not in the official docs): in this help text, the `mark-active` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud alpha recommender insights mark-active - mark an insight's state as
@@ -366,9 +370,18 @@ SYNOPSIS
         (--billing-account=BILLING_ACCOUNT | --folder=FOLDER_ID
           | --organization=ORGANIZATION_ID | --project=PROJECT_ID)
         [GCLOUD_WIDE_FLAG ...]
+
+EXAMPLES
+    To mark an insight as ACTIVE:
+
+        $ gcloud alpha recommender insights mark-active abcd-1234 \
+            --project=PROJECT_ID --location=global \
+            --insight-type=google.compute.firewall.Insight --etag=abc123
 ```
 
 ### gcloud alpha recommender insights mark-dismissed
+
+Adapted (not in the official docs): in this help text, the `mark-dismissed` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -382,12 +395,71 @@ SYNOPSIS
           | --organization=ORGANIZATION_ID | --project=PROJECT_ID)
         [--recommendation-change-type=Recommendation change type]
         [GCLOUD_WIDE_FLAG ...]
+
+EXAMPLES
+    To mark an insight as DISMISSED:
+
+        $ gcloud alpha recommender insights mark-dismissed abcd-1234 \
+            --project=PROJECT_ID --location=global \
+            --insight-type=google.compute.firewall.Insight --etag=abc123
 ```
+
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud recommender insights describe` | `INSIGHT` | POSITIONAL ARGUMENTS | insight to describe |
+| `gcloud recommender insights describe` | `--insight-type=INSIGHT_TYPE` | REQUIRED FLAGS | Insight type to describe insights |
+| `gcloud recommender insights describe` | `--location=LOCATION` | REQUIRED FLAGS | Location |
+| `gcloud recommender insights describe` | `--billing-account=BILLING_ACCOUNT` | REQUIRED FLAGS | The Google Cloud Platform billing account ID to use for this invocation. |
+| `gcloud recommender insights describe` | `--folder=FOLDER_ID` | REQUIRED FLAGS | The Google Cloud Platform folder ID to use for this invocation. |
+| `gcloud recommender insights describe` | `--organization=ORGANIZATION_ID` | REQUIRED FLAGS | The Google Cloud Platform organization ID to use for this invocation. |
+| `gcloud recommender insights describe` | `--project=PROJECT_ID` | REQUIRED FLAGS | The Google Cloud Platform project ID. |
+| `gcloud recommender insights list` | `--insight-type=INSIGHT_TYPE` | REQUIRED FLAGS | Insight type to list insights for. |
+| `gcloud recommender insights list` | `--location=LOCATION` | REQUIRED FLAGS | Location to list insights for. |
+| `gcloud recommender insights list` | `--billing-account=BILLING_ACCOUNT` | REQUIRED FLAGS | The Google Cloud Platform billing account ID to use for this invocation. |
+| `gcloud recommender insights list` | `--folder=FOLDER_ID` | REQUIRED FLAGS | The Google Cloud Platform folder ID to use for this invocation. |
+| `gcloud recommender insights list` | `--organization=ORGANIZATION_ID` | REQUIRED FLAGS | The Google Cloud Platform organization ID to use for this invocation. |
+| `gcloud recommender insights list` | `--project=PROJECT_ID` | REQUIRED FLAGS | The Google Cloud Platform project ID. |
+| `gcloud recommender insights list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud recommender insights list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud recommender insights list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud recommender insights list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud recommender insights list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud recommender insights mark-accepted` | `INSIGHT` | POSITIONAL ARGUMENTS | Insight id which will be marked as accepted |
+| `gcloud recommender insights mark-accepted` | `--etag=etag` | REQUIRED FLAGS | Etag of a insight |
+| `gcloud recommender insights mark-accepted` | `--insight-type=INSIGHT_TYPE` | REQUIRED FLAGS | Insight Type of the insights |
+| `gcloud recommender insights mark-accepted` | `--location=LOCATION` | REQUIRED FLAGS | Location |
+| `gcloud recommender insights mark-accepted` | `--billing-account=BILLING_ACCOUNT` | REQUIRED FLAGS | The Google Cloud Platform billing account ID to use for this invocation. |
+| `gcloud recommender insights mark-accepted` | `--folder=FOLDER_ID` | REQUIRED FLAGS | The Google Cloud Platform folder ID to use for this invocation. |
+| `gcloud recommender insights mark-accepted` | `--organization=ORGANIZATION_ID` | REQUIRED FLAGS | The Google Cloud Platform organization ID to use for this invocation. |
+| `gcloud recommender insights mark-accepted` | `--project=PROJECT_ID` | REQUIRED FLAGS | The Google Cloud Platform project ID. |
+| `gcloud recommender insights mark-accepted` | `--state-metadata=KEY=VALUE,[KEY=VALUE,...]` | OPTIONAL FLAGS | State metadata for recommendation, in format of --state-metadata=key1=value1,key2=value2 |
+| `gcloud alpha recommender insights mark-active` | `INSIGHT` | POSITIONAL ARGUMENTS | Insight id which will be marked as active |
+| `gcloud alpha recommender insights mark-active` | `--etag=etag` | REQUIRED FLAGS | Etag of a insight |
+| `gcloud alpha recommender insights mark-active` | `--insight-type=INSIGHT_TYPE` | REQUIRED FLAGS | Insight Type of the insights |
+| `gcloud alpha recommender insights mark-active` | `--location=LOCATION` | REQUIRED FLAGS | Location |
+| `gcloud alpha recommender insights mark-active` | `--billing-account=BILLING_ACCOUNT` | REQUIRED FLAGS | The Google Cloud Platform billing account ID to use for this invocation. |
+| `gcloud alpha recommender insights mark-active` | `--folder=FOLDER_ID` | REQUIRED FLAGS | The Google Cloud Platform folder ID to use for this invocation. |
+| `gcloud alpha recommender insights mark-active` | `--organization=ORGANIZATION_ID` | REQUIRED FLAGS | The Google Cloud Platform organization ID to use for this invocation. |
+| `gcloud alpha recommender insights mark-active` | `--project=PROJECT_ID` | REQUIRED FLAGS | The Google Cloud Platform project ID. |
+| `gcloud alpha recommender insights mark-dismissed` | `INSIGHT` | POSITIONAL ARGUMENTS | Insight id which will be marked as dismissed |
+| `gcloud alpha recommender insights mark-dismissed` | `--etag=etag` | REQUIRED FLAGS | Etag of a insight |
+| `gcloud alpha recommender insights mark-dismissed` | `--insight-type=INSIGHT_TYPE` | REQUIRED FLAGS | Insight Type of the insights |
+| `gcloud alpha recommender insights mark-dismissed` | `--location=LOCATION` | REQUIRED FLAGS | Location |
+| `gcloud alpha recommender insights mark-dismissed` | `--billing-account=BILLING_ACCOUNT` | REQUIRED FLAGS | The Google Cloud Platform billing account ID to use for this invocation. |
+| `gcloud alpha recommender insights mark-dismissed` | `--folder=FOLDER_ID` | REQUIRED FLAGS | The Google Cloud Platform folder ID to use for this invocation. |
+| `gcloud alpha recommender insights mark-dismissed` | `--organization=ORGANIZATION_ID` | REQUIRED FLAGS | The Google Cloud Platform organization ID to use for this invocation. |
+| `gcloud alpha recommender insights mark-dismissed` | `--project=PROJECT_ID` | REQUIRED FLAGS | The Google Cloud Platform project ID. |
+| `gcloud alpha recommender insights mark-dismissed` | `--recommendation-change-type=Recommendation change type` | OPTIONAL FLAGS | Recommendation change type must be one of: dismiss, leave\_unchanged. |
 
 ## Notes
 
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `mark-accepted` / `mark-active` / `mark-dismissed` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
+- The EXAMPLES of alpha / beta commands that have no GA version (under the beta command when it exists, otherwise under the alpha command) are verbatim from `gcloud alpha|beta <command> --help` of Google Cloud CLI 593.0.0 (retrieved 2026-12-01), except the examples marked Adapted (see the Corrected lines above).
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14): the NAME and SYNOPSIS of every command and the full help text of GA commands; the EXAMPLES of alpha / beta commands that have no GA version come from their `--help` (see the EXAMPLES line). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/recommender/insights (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

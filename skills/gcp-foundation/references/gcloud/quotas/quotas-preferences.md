@@ -112,6 +112,8 @@ NOTES
 
 ### gcloud quotas preferences describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`PREFERENCE_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud quotas preferences describe - get details about a single
@@ -123,17 +125,17 @@ SYNOPSIS
           | --project=PROJECT_ID_OR_NUMBER) [GCLOUD_WIDE_FLAG ...]
 
 EXAMPLES
-    To get the details about quota preference my-preference for projects/12321,
+    To get the details about quota preference PREFERENCE_ID for projects/12321,
     run:
 
-        $ gcloud quotas preferences describe my-preference --project=12321
-        $ gcloud quotas preferences describe my-preference \
-            --project=my-project-id
+        $ gcloud quotas preferences describe PREFERENCE_ID --project=12321
+        $ gcloud quotas preferences describe PREFERENCE_ID \
+            --project=PROJECT_ID
 
-    To get the details about quota preference my-preference for folders/123,
+    To get the details about quota preference PREFERENCE_ID for folders/123,
     run:
 
-        $ gcloud quotas preferences describe my-preference --folder=123
+        $ gcloud quotas preferences describe PREFERENCE_ID --folder=123
 
 POSITIONAL ARGUMENTS
      PREFERENCE_ID
@@ -266,6 +268,8 @@ NOTES
 
 ### gcloud quotas preferences update
 
+Adapted (not in the official docs): in this help text, the `update` example names the existing resources with placeholders (`PREFERENCE_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud quotas preferences update - update the parameters of a single
@@ -286,17 +290,17 @@ DESCRIPTION
     updates the config in any states, not just the ones pending approval.
 
 EXAMPLES
-    To update a quota preference with id my-preference in region us-central1
+    To update a quota preference with id PREFERENCE_ID in region us-central1
     that applies to the default_limit quota for projects/12321, run:
 
-        $ gcloud quotas preferences update my-preference \
+        $ gcloud quotas preferences update PREFERENCE_ID \
             --service=example.googleapis.com --project=12321 \
             --quota-id=default_limit --preferred-value=100 \
             --dimensions=region=us-central1
 
     To create a new quota preference for organizations/789, run:
 
-        $ gcloud quotas preferences update my-preference \
+        $ gcloud quotas preferences update PREFERENCE_ID \
             --service=example.googleapis.com --organization=789 \
             --quota-id=default_limit --preferred-value=200 --allow-missing
 
@@ -505,10 +509,56 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud quotas preferences create` | `--preferred-value=PREFERRED_VALUE` | REQUIRED FLAGS | Preferred value. |
+| `gcloud quotas preferences create` | `--quota-id=QUOTA_ID` | REQUIRED FLAGS | ID of the quota, which is unique within the service. |
+| `gcloud quotas preferences create` | `--service=SERVICE` | REQUIRED FLAGS | Name of the service in which the quota is defined. |
+| `gcloud quotas preferences create` | `--folder=FOLDER_ID` | REQUIRED FLAGS | Folder of the quota preference to create. |
+| `gcloud quotas preferences create` | `--organization=ORGANIZATION_ID` | REQUIRED FLAGS | Organization of the quota preference to create. |
+| `gcloud quotas preferences create` | `--project=PROJECT_ID_OR_NUMBER` | REQUIRED FLAGS | Project of the quota preference to create. |
+| `gcloud quotas preferences create` | `--allow-high-percentage-quota-decrease` | OPTIONAL FLAGS | If specified, allows you to reduce your effective limit by more than 10 percent. |
+| `gcloud quotas preferences create` | `--allow-quota-decrease-below-usage` | OPTIONAL FLAGS | If specified, allows you to reduce your effective limit below your quota usage. |
+| `gcloud quotas preferences create` | `--dimensions=[KEY=VALUE,...]` | OPTIONAL FLAGS | Dimensions of the quota. |
+| `gcloud quotas preferences create` | `--email=EMAIL` | OPTIONAL FLAGS | An optional email address that can be used for quota related communication between the Google Cloud and the user in case the Google Cloud needs further information to make a decision on whether the user preferred quota can be granted. |
+| `gcloud quotas preferences create` | `--justification=JUSTIFICATION` | OPTIONAL FLAGS | A short statement to justify quota increase requests. |
+| `gcloud quotas preferences create` | `--preference-id=PREFERENCE_ID` | OPTIONAL FLAGS | ID of the Quota Preference object, must be unique under its parent. |
+| `gcloud quotas preferences describe` | `PREFERENCE_ID` | POSITIONAL ARGUMENTS | ID of the Quota Preference object, must be unique under its parent. |
+| `gcloud quotas preferences describe` | `--folder=FOLDER_ID` | REQUIRED FLAGS | Folder of the quota preference to describe. |
+| `gcloud quotas preferences describe` | `--organization=ORGANIZATION_ID` | REQUIRED FLAGS | Organization of the quota preference to describe. |
+| `gcloud quotas preferences describe` | `--project=PROJECT_ID_OR_NUMBER` | REQUIRED FLAGS | Project of the quota preference to describe. |
+| `gcloud quotas preferences list` | `--folder=FOLDER_ID` | REQUIRED FLAGS | Folder of the quota preferences to list. |
+| `gcloud quotas preferences list` | `--organization=ORGANIZATION_ID` | REQUIRED FLAGS | Organization of the quota preferences to list. |
+| `gcloud quotas preferences list` | `--project=PROJECT_ID_OR_NUMBER` | REQUIRED FLAGS | Project of the quota preferences to list. |
+| `gcloud quotas preferences list` | `--reconciling-only` | FLAGS | If specified, only displays quota preferences in unresolved states. |
+| `gcloud quotas preferences list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud quotas preferences list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud quotas preferences list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud quotas preferences list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud quotas preferences list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud quotas preferences update` | `PREFERENCE_ID` | POSITIONAL ARGUMENTS | ID of the Quota Preference object, must be unique under its parent. |
+| `gcloud quotas preferences update` | `--preferred-value=PREFERRED_VALUE` | REQUIRED FLAGS | Preferred value. |
+| `gcloud quotas preferences update` | `--quota-id=QUOTA_ID` | REQUIRED FLAGS | ID of the quota, which is unique within the service. |
+| `gcloud quotas preferences update` | `--service=SERVICE` | REQUIRED FLAGS | Name of the service in which the quota is defined. |
+| `gcloud quotas preferences update` | `--folder=FOLDER_ID` | REQUIRED FLAGS | Folder of the quota preference to update. |
+| `gcloud quotas preferences update` | `--organization=ORGANIZATION_ID` | REQUIRED FLAGS | Organization of the quota preference to update. |
+| `gcloud quotas preferences update` | `--project=PROJECT_ID_OR_NUMBER` | REQUIRED FLAGS | Project of the quota preference to update. |
+| `gcloud quotas preferences update` | `--allow-high-percentage-quota-decrease` | OPTIONAL FLAGS | If specified, allows you to reduce your effective limit by more than 10 percent. |
+| `gcloud quotas preferences update` | `--allow-missing` | OPTIONAL FLAGS | If specified and the quota preference is not found, a new one will be created. |
+| `gcloud quotas preferences update` | `--allow-quota-decrease-below-usage` | OPTIONAL FLAGS | If specified, allows you to reduce your effective limit below your quota usage. |
+| `gcloud quotas preferences update` | `--dimensions=[KEY=VALUE,...]` | OPTIONAL FLAGS | Dimensions of the quota. |
+| `gcloud quotas preferences update` | `--email=EMAIL` | OPTIONAL FLAGS | An optional email address that can be used for quota related communication between the Google Cloud and the user in case the Google Cloud needs further information to make a decision on whether the user preferred quota can be granted. |
+| `gcloud quotas preferences update` | `--justification=JUSTIFICATION` | OPTIONAL FLAGS | A short statement to justify quota increase requests. |
+| `gcloud quotas preferences update` | `--validate-only` | OPTIONAL FLAGS | If specified, only validates the request, but does not actually update. |
+
 ## Notes
 
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/quotas/preferences (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
