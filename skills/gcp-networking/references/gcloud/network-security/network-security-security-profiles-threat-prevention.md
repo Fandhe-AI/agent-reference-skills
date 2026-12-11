@@ -556,13 +556,15 @@ EXAMPLES
     To show details of a Threat Prevention security profile named
     my-security-profile in an organization, run:
 
-    $ gcloud network-security security-profiles threat-prevention \        describe my-security-profile --organization=1234 \
+    $ gcloud network-security security-profiles threat-prevention \
+        describe my-security-profile --organization=1234 \
         --location=global
 
     To show details of a Threat Prevention security profile named
     my-security-profile in a project, run:
 
-    $ gcloud network-security security-profiles threat-prevention \        describe my-security-profile --project=my-project \
+    $ gcloud network-security security-profiles threat-prevention \
+        describe my-security-profile --project=my-project \
         --location=global
 
 POSITIONAL ARGUMENTS

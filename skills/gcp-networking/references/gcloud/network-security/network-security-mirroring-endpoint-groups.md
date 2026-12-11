@@ -368,7 +368,7 @@ DESCRIPTION
     For more examples, refer to the EXAMPLES section below.
 
 EXAMPLES
-    To list mirroring endpoint groups in project ID PROJECT_ID, run:
+    To list mirroring endpoint groups in project ID my-project, run:
 
         $ gcloud network-security mirroring-endpoint-groups list \
             --project=my-project --location=global

@@ -36,21 +36,24 @@ DESCRIPTION
 
 EXAMPLES
     To create a mirroring endpoint group association called my-association, in
-    project ID my-project, run:
+    project ID PROJECT_ID, run:
 
-    $ gcloud network-security mirroring-endpoint-group-associations \        create my-association --project=PROJECT_ID --location=global \
+    $ gcloud network-security mirroring-endpoint-group-associations \
+        create my-association --project=PROJECT_ID --location=global \
         --mirroring-endpoint-group=my-endpoint-group \
         --network=my-network
 
     OR
 
-    $ gcloud network-security mirroring-endpoint-group-associations \        create my-association --project=PROJECT_ID --location=global \
+    $ gcloud network-security mirroring-endpoint-group-associations \
+        create my-association --project=PROJECT_ID --location=global \
         --mirroring-endpoint-group=my-endpoint-group \
         --network=projects/PROJECT_ID/global/networks/my-network
 
     OR
 
-    $ gcloud network-security mirroring-endpoint-group-associations \        create \
+    $ gcloud network-security mirroring-endpoint-group-associations \
+        create \
         projects/PROJECT_ID/locations/global/mirroringEndpointGroupAssociations/my-association \
             --mirroring-endpoint-group=projects/PROJECT_ID/locations/global/mirroringEndpointGroups/my-endpoint-group \
             --network=projects/PROJECT_ID/global/networks/my-network
@@ -227,11 +230,13 @@ EXAMPLES
     To delete a mirroring endpoint group association called MIRRORING_ENDPOINT_GROUP_ASSOCIATION_ID, in
     project ID PROJECT_ID, run:
 
-    $ gcloud network-security mirroring-endpoint-group-associations \        delete MIRRORING_ENDPOINT_GROUP_ASSOCIATION_ID --project=PROJECT_ID --location=global
+    $ gcloud network-security mirroring-endpoint-group-associations \
+        delete MIRRORING_ENDPOINT_GROUP_ASSOCIATION_ID --project=PROJECT_ID --location=global
 
     OR
 
-    $ gcloud network-security mirroring-endpoint-group-associations \        delete \
+    $ gcloud network-security mirroring-endpoint-group-associations \
+        delete \
         projects/PROJECT_ID/locations/global/mirroringEndpointGroupAssociations/MIRRORING_ENDPOINT_GROUP_ASSOCIATION_ID
 
 POSITIONAL ARGUMENTS
@@ -330,11 +335,13 @@ EXAMPLES
     To get a description of a mirroring endpoint group association called
     MIRRORING_ENDPOINT_GROUP_ASSOCIATION_ID in project PROJECT_ID and location global, run:
 
-    $ gcloud network-security mirroring-endpoint-group-associations \        describe MIRRORING_ENDPOINT_GROUP_ASSOCIATION_ID --project=PROJECT_ID --location=global
+    $ gcloud network-security mirroring-endpoint-group-associations \
+        describe MIRRORING_ENDPOINT_GROUP_ASSOCIATION_ID --project=PROJECT_ID --location=global
 
     OR
 
-    $ gcloud network-security mirroring-endpoint-group-associations \        describe \
+    $ gcloud network-security mirroring-endpoint-group-associations \
+        describe \
         projects/PROJECT_ID/locations/global/mirroringEndpointGroupAssociations/MIRRORING_ENDPOINT_GROUP_ASSOCIATION_ID
 
 POSITIONAL ARGUMENTS
@@ -420,15 +427,18 @@ EXAMPLES
     To list mirroring endpoint group associations in project my-project and
     location global, run:
 
-    $ gcloud network-security mirroring-endpoint-group-associations \        list --project=my-project --location=global
+    $ gcloud network-security mirroring-endpoint-group-associations \
+        list --project=my-project --location=global
 
     OR
 
-    $ gcloud network-security mirroring-endpoint-group-associations \        list --location=global
+    $ gcloud network-security mirroring-endpoint-group-associations \
+        list --location=global
 
     OR
 
-    $ gcloud network-security mirroring-endpoint-group-associations \        list --location=projects/my-project/locations/global
+    $ gcloud network-security mirroring-endpoint-group-associations \
+        list --location=projects/my-project/locations/global
 
 FLAGS
      Location resource - The location for a list operation This represents a
@@ -540,17 +550,20 @@ DESCRIPTION
 EXAMPLES
     To update labels k1 and k2, run:
 
-    $ gcloud network-security mirroring-endpoint-group-associations \        update MIRRORING_ENDPOINT_GROUP_ASSOCIATION_ID --project=PROJECT_ID --location=global \
+    $ gcloud network-security mirroring-endpoint-group-associations \
+        update MIRRORING_ENDPOINT_GROUP_ASSOCIATION_ID --project=PROJECT_ID --location=global \
         --update-labels=k1=v1,k2=v2
 
     To remove labels k3 and k4, run:
 
-    $ gcloud network-security mirroring-endpoint-group-associations \        update MIRRORING_ENDPOINT_GROUP_ASSOCIATION_ID --project=PROJECT_ID --location=global \
+    $ gcloud network-security mirroring-endpoint-group-associations \
+        update MIRRORING_ENDPOINT_GROUP_ASSOCIATION_ID --project=PROJECT_ID --location=global \
         --remove-labels=k3,k4
 
     To clear all labels from the mirroring endpoint group association, run:
 
-    $ gcloud network-security mirroring-endpoint-group-associations \        update MIRRORING_ENDPOINT_GROUP_ASSOCIATION_ID --project=PROJECT_ID --location=global \
+    $ gcloud network-security mirroring-endpoint-group-associations \
+        update MIRRORING_ENDPOINT_GROUP_ASSOCIATION_ID --project=PROJECT_ID --location=global \
         --clear-labels
 
 POSITIONAL ARGUMENTS

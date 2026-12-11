@@ -33,7 +33,7 @@ DESCRIPTION
 
 EXAMPLES
     To create a mirroring deployment group called my-deployment-group, in
-    project ID my-project, run:
+    project ID PROJECT_ID, run:
 
         $ gcloud network-security mirroring-deployment-groups create \
             my-deployment-group --project=PROJECT_ID --location=global \

@@ -35,7 +35,7 @@ DESCRIPTION
 
 EXAMPLES
     To create a intercept endpoint group called my-endpoint-group, in project
-    ID my-project, run:
+    ID PROJECT_ID, run:
 
         $ gcloud network-security intercept-endpoint-groups create \
             my-endpoint-group --project=PROJECT_ID --location=global \
