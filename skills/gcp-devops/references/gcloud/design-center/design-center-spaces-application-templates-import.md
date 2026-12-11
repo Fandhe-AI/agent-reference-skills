@@ -31,20 +31,20 @@ DESCRIPTION
 
 EXAMPLES
     To import from a shared template revision to the application template
-    my-app-template in space SPACE_ID, project PROJECT_ID and location
+    APPLICATION_TEMPLATE_ID in space SPACE_ID, project PROJECT_ID and location
     us-central1, run:
 
         $ gcloud design-center spaces application-templates import \
-            --application-template=my-app-template --space=my-space \
+            --application-template=APPLICATION_TEMPLATE_ID --space=SPACE_ID \
             --project=PROJECT_ID --location=us-central1 \
             --shared-template-revision-uri=projects/PROJECT_ID/locations/us-central1/spaces/SPACE_ID/sharedTemplates/SHARED_TEMPLATE_ID/revisions/rev1
 
     To import from an application template revision to the application template
-    my-app-template in space SPACE_ID, project PROJECT_ID and location
+    APPLICATION_TEMPLATE_ID in space SPACE_ID, project PROJECT_ID and location
     us-central1, run:
 
         $ gcloud design-center spaces application-templates import \
-            --application-template=my-app-template --space=my-space \
+            --application-template=APPLICATION_TEMPLATE_ID --space=SPACE_ID \
             --project=PROJECT_ID --location=us-central1 \
             --application-template-revision-uri=projects/PROJECT_ID/locations/us-central1/spaces/SPACE_ID/applicationTemplates/another-app-template/revisions/rev2
 

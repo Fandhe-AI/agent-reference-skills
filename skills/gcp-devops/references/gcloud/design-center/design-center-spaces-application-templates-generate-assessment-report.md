@@ -38,7 +38,7 @@ EXAMPLES
         $ gcloud alpha design-center spaces application-templates \
           generate-assessment-report APPLICATION_TEMPLATE_ID --space=SPACE_ID \
           --location=us-central1 \
-          --service-account=my-svc-account@my-project.iam.gserviceaccount.com \
+          --service-account=SERVICE_ACCOUNT_NAME@PROJECT_ID.iam.gserviceaccount.com \
           --project=PROJECT_ID
 ```
 

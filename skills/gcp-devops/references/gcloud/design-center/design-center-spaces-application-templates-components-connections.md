@@ -32,12 +32,12 @@ DESCRIPTION
 
 EXAMPLES
     To create the connection my-connection in component COMPONENT_ID of
-    application template my-app-template, space my-space, project PROJECT_ID
+    application template APPLICATION_TEMPLATE_ID, space SPACE_ID, project PROJECT_ID
     and location us-central1 with a destination component other-component, run:
 
         $ gcloud design-center spaces application-templates components \
             connections create my-connection --component=COMPONENT_ID \
-            --application-template=my-app-template --space=my-space \
+            --application-template=APPLICATION_TEMPLATE_ID --space=SPACE_ID \
             --project=PROJECT_ID --location=us-central1 \
             --destination-component-uri=other-component
 
@@ -45,7 +45,7 @@ EXAMPLES
 
         $ gcloud design-center spaces application-templates components \
             connections create my-connection --component=COMPONENT_ID \
-            --application-template=my-app-template --space=my-space \
+            --application-template=APPLICATION_TEMPLATE_ID --space=SPACE_ID \
             --project=PROJECT_ID --location=us-central1 \
             --destination-component-uri=projects/PROJECT_ID/locations/us-central1/spaces/SPACE_ID/applicationTemplates/APPLICATION_TEMPLATE_ID/components/other-component
 
@@ -58,13 +58,13 @@ EXAMPLES
 
     To create the connection my-connection with a parameter key-value pair of
     type:connection-type in component COMPONENT_ID of application template
-    my-app-template, space my-space, project PROJECT_ID and location
+    APPLICATION_TEMPLATE_ID, space SPACE_ID, project PROJECT_ID and location
     us-central1 with a destination component other-component, run the following
     shorthand example:
 
         $ gcloud design-center spaces application-templates components \
             connections create my-connection --component=COMPONENT_ID \
-            --application-template=my-app-template --space=my-space \
+            --application-template=APPLICATION_TEMPLATE_ID --space=SPACE_ID \
             --project=PROJECT_ID --location=us-central1 \
             --destination-component-uri=other-component \
             --parameters=key=type,value=connection-type
@@ -73,7 +73,7 @@ EXAMPLES
 
         $ gcloud design-center spaces application-templates components \
             connections create my-connection --component=COMPONENT_ID \
-            --application-template=my-app-template --space=my-space \
+            --application-template=APPLICATION_TEMPLATE_ID --space=SPACE_ID \
             --project=PROJECT_ID --location=us-central1 \
             --destination-component-uri=other-component \
             --parameters='[{"key": "type", "value": "connection-type"}]'
@@ -83,7 +83,7 @@ EXAMPLES
 
         $ gcloud design-center spaces application-templates components \
             connections create my-connection --component=COMPONENT_ID \
-            --application-template=my-app-template --space=my-space \
+            --application-template=APPLICATION_TEMPLATE_ID --space=SPACE_ID \
             --project=PROJECT_ID --location=us-central1 \
             --destination-component-uri=other-component \
             --parameters=my-parameters.yaml
@@ -257,8 +257,8 @@ Adapted (not in the official docs): runnable form of the example(s) above: lines
 ```bash
 gcloud design-center spaces application-templates components connections create my-connection \
     --component=COMPONENT_ID \
-    --application-template=my-app-template \
-    --space=my-space \
+    --application-template=APPLICATION_TEMPLATE_ID \
+    --space=SPACE_ID \
     --project=PROJECT_ID \
     --location=us-central1 \
     --destination-component-uri=projects/PROJECT_ID/locations/us-central1/spaces/SPACE_ID/applicationTemplates/APPLICATION_TEMPLATE_ID/components/other-component
@@ -268,8 +268,8 @@ gcloud design-center spaces application-templates components connections create 
 
 gcloud design-center spaces application-templates components connections create my-connection \
     --component=COMPONENT_ID \
-    --application-template=my-app-template \
-    --space=my-space \
+    --application-template=APPLICATION_TEMPLATE_ID \
+    --space=SPACE_ID \
     --project=PROJECT_ID \
     --location=us-central1 \
     --destination-component-uri=other-component \
@@ -277,8 +277,8 @@ gcloud design-center spaces application-templates components connections create 
 
 gcloud design-center spaces application-templates components connections create my-connection \
     --component=COMPONENT_ID \
-    --application-template=my-app-template \
-    --space=my-space \
+    --application-template=APPLICATION_TEMPLATE_ID \
+    --space=SPACE_ID \
     --project=PROJECT_ID \
     --location=us-central1 \
     --destination-component-uri=other-component \
@@ -286,8 +286,8 @@ gcloud design-center spaces application-templates components connections create 
 
 gcloud design-center spaces application-templates components connections create my-connection \
     --component=COMPONENT_ID \
-    --application-template=my-app-template \
-    --space=my-space \
+    --application-template=APPLICATION_TEMPLATE_ID \
+    --space=SPACE_ID \
     --project=PROJECT_ID \
     --location=us-central1 \
     --destination-component-uri=other-component \
@@ -534,19 +534,19 @@ DESCRIPTION
 
 EXAMPLES
     To list all connections in component my-component of application template
-    my-app-template, space my-space, project my-project and location
+    APPLICATION_TEMPLATE_ID, space SPACE_ID, project my-project and location
     us-central1, run:
 
         $ gcloud design-center spaces application-templates components \
             connections list --component=my-component \
-            --application-template=my-app-template --space=my-space \
+            --application-template=APPLICATION_TEMPLATE_ID --space=SPACE_ID \
             --project=my-project --location=us-central1
 
     Or run:
 
         $ gcloud design-center spaces application-templates components \
             connections list \
-            --component=projects/my-project/locations/us-central1/spaces/my-space/applicationTemplates/my-app-template/components/my-component
+            --component=projects/my-project/locations/us-central1/spaces/SPACE_ID/applicationTemplates/APPLICATION_TEMPLATE_ID/components/my-component
 
 REQUIRED FLAGS
      Component resource - The parent resource from which to request a list of
@@ -676,14 +676,14 @@ DESCRIPTION
 
 EXAMPLES
     To update the destination component URI to
-    projects/PROJECT_ID/locations/us-central1/spaces/my-space/applicationTemplates/my-app-template/components/other-new-component
+    projects/PROJECT_ID/locations/us-central1/spaces/SPACE_ID/applicationTemplates/APPLICATION_TEMPLATE_ID/components/other-new-component
     in the connection CONNECTION_ID in component COMPONENT_ID of application
-    template my-app-template, space my-space, project PROJECT_ID and location
+    template APPLICATION_TEMPLATE_ID, space SPACE_ID, project PROJECT_ID and location
     us-central1, run:
 
         $ gcloud design-center spaces application-templates components \
             connections update CONNECTION_ID --component=COMPONENT_ID \
-            --application-template=my-app-template --space=my-space \
+            --application-template=APPLICATION_TEMPLATE_ID --space=SPACE_ID \
             --project=PROJECT_ID --location=us-central1 \
             --destination-component-uri=other-new-component
 
@@ -691,7 +691,7 @@ EXAMPLES
 
         $ gcloud design-center spaces application-templates components \
             connections update CONNECTION_ID --component=COMPONENT_ID \
-            --application-template=my-app-template --space=my-space \
+            --application-template=APPLICATION_TEMPLATE_ID --space=SPACE_ID \
             --project=PROJECT_ID --location=us-central1 \
             --destination-component-uri=projects/PROJECT_ID/locations/us-central1/spaces/SPACE_ID/applicationTemplates/APPLICATION_TEMPLATE_ID/components/other-new-component
 
@@ -704,13 +704,13 @@ EXAMPLES
 
     To add a new parameter key-value pair of new_parameter_key:new-parameter to
     the connection CONNECTION_ID in component COMPONENT_ID of application
-    template my-app-template, space my-space, project PROJECT_ID and location
+    template APPLICATION_TEMPLATE_ID, space SPACE_ID, project PROJECT_ID and location
     us-central1, run the following shorthand example:
 
         $ gcloud design-center spaces application-templates components \
             connections update CONNECTION_ID \
-            --application-template=my-app-template \
-            --component=COMPONENT_ID --space=my-space --project=PROJECT_ID \
+            --application-template=APPLICATION_TEMPLATE_ID \
+            --component=COMPONENT_ID --space=SPACE_ID --project=PROJECT_ID \
             --location=us-central1 \
             --add-parameters=key=project_id,value=new-project \
             --add-parameters=key=new_parameter_key,value=new-parameter
@@ -719,8 +719,8 @@ EXAMPLES
 
         $ gcloud design-center spaces application-templates components \
             connections update CONNECTION_ID \
-            --application-template=my-app-template \
-            --component=COMPONENT_ID --space=my-space --project=PROJECT_ID \
+            --application-template=APPLICATION_TEMPLATE_ID \
+            --component=COMPONENT_ID --space=SPACE_ID --project=PROJECT_ID \
             --location=us-central1 \
             --add-parameters='[{"key": "project_id", "value":
          "new-project"}, {"key": "new_parameter_key", "value":
@@ -731,27 +731,27 @@ EXAMPLES
 
         $ gcloud design-center spaces application-templates components \
             connections update CONNECTION_ID \
-            --application-template=my-app-template \
-            --component=COMPONENT_ID --space=my-space --project=PROJECT_ID \
+            --application-template=APPLICATION_TEMPLATE_ID \
+            --component=COMPONENT_ID --space=SPACE_ID --project=PROJECT_ID \
             --location=us-central1 --add-parameters=my-parameters.yaml
 
     To clear all parameters from the connection CONNECTION_ID in component
-    COMPONENT_ID of application template my-app-template, space my-space,
+    COMPONENT_ID of application template APPLICATION_TEMPLATE_ID, space SPACE_ID,
     project PROJECT_ID and location us-central1, run:
 
         $ gcloud design-center spaces application-templates components \
             connections update CONNECTION_ID --component=COMPONENT_ID \
-            --application-template=my-app-template --space=my-space \
+            --application-template=APPLICATION_TEMPLATE_ID --space=SPACE_ID \
             --project=PROJECT_ID --location=us-central1 --clear-parameters
 
     To remove an existing parameter key-value pair of type:connection-type from
     the connection CONNECTION_ID in component COMPONENT_ID of application
-    template my-app-template, space my-space, project PROJECT_ID and location
+    template APPLICATION_TEMPLATE_ID, space SPACE_ID, project PROJECT_ID and location
     us-central1, run:
 
         $ gcloud design-center spaces application-templates components \
             connections update CONNECTION_ID --component=COMPONENT_ID \
-            --application-template=my-app-template --space=my-space \
+            --application-template=APPLICATION_TEMPLATE_ID --space=SPACE_ID \
             --project=PROJECT_ID --location=us-central1 \
             --remove-parameters=key=type,value=connection-type
 
@@ -1036,8 +1036,8 @@ Adapted (not in the official docs): runnable form of the example(s) above: lines
 ```bash
 gcloud design-center spaces application-templates components connections update CONNECTION_ID \
     --component=COMPONENT_ID \
-    --application-template=my-app-template \
-    --space=my-space \
+    --application-template=APPLICATION_TEMPLATE_ID \
+    --space=SPACE_ID \
     --project=PROJECT_ID \
     --location=us-central1 \
     --destination-component-uri=projects/PROJECT_ID/locations/us-central1/spaces/SPACE_ID/applicationTemplates/APPLICATION_TEMPLATE_ID/components/other-new-component
@@ -1046,42 +1046,42 @@ gcloud design-center spaces application-templates components connections update 
     --destination-component-uri=projects/PROJECT_ID/locations/us-central1/spaces/SPACE_ID/applicationTemplates/APPLICATION_TEMPLATE_ID/components/other-new-component
 
 gcloud design-center spaces application-templates components connections update CONNECTION_ID \
-    --application-template=my-app-template \
+    --application-template=APPLICATION_TEMPLATE_ID \
     --component=COMPONENT_ID \
-    --space=my-space \
+    --space=SPACE_ID \
     --project=PROJECT_ID \
     --location=us-central1 \
     --add-source-component-parameters=key=project_id,value=new-project \
     --add-source-component-parameters=key=new_parameter_key,value=new-parameter
 
 gcloud design-center spaces application-templates components connections update CONNECTION_ID \
-    --application-template=my-app-template \
+    --application-template=APPLICATION_TEMPLATE_ID \
     --component=COMPONENT_ID \
-    --space=my-space \
+    --space=SPACE_ID \
     --project=PROJECT_ID \
     --location=us-central1 \
     --add-source-component-parameters='[{"key": "project_id", "value": "new-project"}, {"key": "new_parameter_key", "value": "new-parameter"}]'
 
 gcloud design-center spaces application-templates components connections update CONNECTION_ID \
-    --application-template=my-app-template \
+    --application-template=APPLICATION_TEMPLATE_ID \
     --component=COMPONENT_ID \
-    --space=my-space \
+    --space=SPACE_ID \
     --project=PROJECT_ID \
     --location=us-central1 \
     --add-source-component-parameters=my-parameters.yaml
 
 gcloud design-center spaces application-templates components connections update CONNECTION_ID \
     --component=COMPONENT_ID \
-    --application-template=my-app-template \
-    --space=my-space \
+    --application-template=APPLICATION_TEMPLATE_ID \
+    --space=SPACE_ID \
     --project=PROJECT_ID \
     --location=us-central1 \
     --clear-source-component-parameters
 
 gcloud design-center spaces application-templates components connections update CONNECTION_ID \
     --component=COMPONENT_ID \
-    --application-template=my-app-template \
-    --space=my-space \
+    --application-template=APPLICATION_TEMPLATE_ID \
+    --space=SPACE_ID \
     --project=PROJECT_ID \
     --location=us-central1 \
     --remove-source-component-parameters=key=type,value=connection-type

@@ -55,7 +55,7 @@ EXAMPLES
             --description="My app template description"
 
     To create the application template my-app-template with application
-    parameters key-value pair of project_id:my-project and region:us-central1,
+    parameters key-value pair of project_id:VALUE and region:us-central1,
     run the following shorthand example:
 
         $ gcloud design-center spaces application-templates create \
@@ -70,7 +70,7 @@ EXAMPLES
             my-app-template --space=SPACE_ID --project=PROJECT_ID \
             --location=us-central1 \
             --application-parameters='[{"key": "project_id", "value":
-         "my-project"}, {"key": "region", "value": "us-central1"}]'
+         "VALUE"}, {"key": "region", "value": "us-central1"}]'
 
     Or create a YAML or JSON file with the parameters and run the following
     file example:
@@ -238,7 +238,7 @@ gcloud design-center spaces application-templates create my-app-template \
     --space=SPACE_ID \
     --project=PROJECT_ID \
     --location=us-central1 \
-    --application-parameters='[{"key": "project_id", "value": "my-project"}, {"key": "region", "value": "us-central1"}]'
+    --application-parameters='[{"key": "project_id", "value": "VALUE"}, {"key": "region", "value": "us-central1"}]'
 ```
 
 ### gcloud alpha design-center spaces application-templates create
