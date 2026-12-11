@@ -477,7 +477,7 @@ SYNOPSIS
 ## Notes
 
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Corrected from the official docs (runnable form only; the help text above is verbatim): the `list` example repeats the description and argument of the `describe` example ("To display details about a policy-based route named my-pbr"), but the `list` SYNOPSIS takes no positional arguments (gcloud 593.0.0: "unrecognized arguments: my-pbr"); the runnable form drops `my-pbr` (to show one route, run `gcloud network-connectivity policy-based-routes describe my-pbr`).
+- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the `list` example repeats the description and argument of the `describe` example ("To display details about a policy-based route named my-pbr"), but the `list` SYNOPSIS takes no positional arguments (gcloud 593.0.0: "unrecognized arguments: my-pbr"); the runnable form drops `my-pbr` (to show one route, run `gcloud network-connectivity policy-based-routes describe my-pbr`).
 - Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
