@@ -258,8 +258,34 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud spanner instances create` | `INSTANCE` | POSITIONAL ARGUMENTS | Cloud Spanner instance ID. |
+| `gcloud spanner instances create` | `--config=CONFIG` | REQUIRED FLAGS | Instance configuration defines the geographic placement and replication of the databases in that instance. |
+| `gcloud spanner instances create` | `--description=DESCRIPTION` | REQUIRED FLAGS | Description of the instance. |
+| `gcloud spanner instances create` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud spanner instances create` | `--default-backup-schedule-type=DEFAULT_BACKUP_SCHEDULE_TYPE` | OPTIONAL FLAGS | The default backup schedule type that is used in the instance. |
+| `gcloud spanner instances create` | `--edition=EDITION` | OPTIONAL FLAGS | Spanner edition. |
+| `gcloud spanner instances create` | `--expire-behavior=EXPIRE_BEHAVIOR` | OPTIONAL FLAGS | The expire behavior of a free trial instance. |
+| `gcloud spanner instances create` | `--instance-type=INSTANCE_TYPE` | OPTIONAL FLAGS | Specifies the type for this instance. |
+| `gcloud spanner instances create` | `--labels=[KEY=VALUE,...]` | OPTIONAL FLAGS | List of label KEY=VALUE pairs to add. |
+| `gcloud spanner instances create` | `--nodes=NODES` | OPTIONAL FLAGS | Number of nodes for the instance. |
+| `gcloud spanner instances create` | `--processing-units=PROCESSING_UNITS` | OPTIONAL FLAGS | Number of processing units for the instance. |
+| `gcloud spanner instances create` | `--autoscaling-storage-target=AUTOSCALING_STORAGE_TARGET` | OPTIONAL FLAGS | Specifies the target percentage of storage the autoscaled instance can utilize. |
+| `gcloud spanner instances create` | `--asymmetric-autoscaling-option=[disable_high_priority_cpu_autoscaling=DISABLE_HIGH_PRIORITY_CPU_AUTOSCALING],[disable_total_cpu_autoscaling=DISABLE_TOTAL_CPU_AUTOSCALING],[high_priority_cpu_target=HIGH_PRIORITY_CPU_TARGET],[location=LOCATION],[max_nodes=MAX_NODES],[max_processing_units=MAX_PROCESSING_UNITS],[min_nodes=MIN_NODES],[min_processing_units=MIN_PROCESSING_UNITS],[total_cpu_target=TOTAL_CPU_TARGET]` | OPTIONAL FLAGS | Specifies the asymmetric autoscaling option for the instance. |
+| `gcloud spanner instances create` | `--[no-]disable-downscaling` | OPTIONAL FLAGS | Set the flag to disable downscaling for the autoscaled instance. |
+| `gcloud spanner instances create` | `--autoscaling-high-priority-cpu-target=AUTOSCALING_HIGH_PRIORITY_CPU_TARGET` | OPTIONAL FLAGS | Specifies the target percentage of high-priority CPU the autoscaled instance can utilize. |
+| `gcloud spanner instances create` | `--autoscaling-total-cpu-target=AUTOSCALING_TOTAL_CPU_TARGET` | OPTIONAL FLAGS | Specifies the target percentage of total CPU the autoscaled instance can utilize. |
+| `gcloud spanner instances create` | `--autoscaling-max-nodes=AUTOSCALING_MAX_NODES` | OPTIONAL FLAGS | Maximum number of nodes for the autoscaled instance. |
+| `gcloud spanner instances create` | `--autoscaling-min-nodes=AUTOSCALING_MIN_NODES` | OPTIONAL FLAGS | Minimum number of nodes for the autoscaled instance. |
+| `gcloud spanner instances create` | `--autoscaling-max-processing-units=AUTOSCALING_MAX_PROCESSING_UNITS` | OPTIONAL FLAGS | Maximum number of processing units for the autoscaled instance. |
+| `gcloud spanner instances create` | `--autoscaling-min-processing-units=AUTOSCALING_MIN_PROCESSING_UNITS` | OPTIONAL FLAGS | Minimum number of processing units for the autoscaled instance. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
 - Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.

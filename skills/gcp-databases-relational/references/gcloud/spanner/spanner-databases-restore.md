@@ -240,8 +240,25 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud spanner databases restore` | `--destination-database=DESTINATION_DATABASE` | REQUIRED FLAGS | ID of the database or fully qualified identifier for the database. |
+| `gcloud spanner databases restore` | `--destination-instance=DESTINATION_INSTANCE` | REQUIRED FLAGS | The Cloud Spanner instance for the database. |
+| `gcloud spanner databases restore` | `--source-backup=SOURCE_BACKUP` | REQUIRED FLAGS | ID of the backup or fully qualified identifier for the backup. |
+| `gcloud spanner databases restore` | `--source-instance=SOURCE_INSTANCE` | REQUIRED FLAGS | The Cloud Spanner instance for the backup. |
+| `gcloud spanner databases restore` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud spanner databases restore` | `--encryption-type=ENCRYPTION_TYPE` | OPTIONAL FLAGS | The encryption type of the restored database. |
+| `gcloud spanner databases restore` | `--kms-keys=[KMS_KEYS,...]` | OPTIONAL FLAGS | IDs of the keys or fully qualified identifiers for the keys. |
+| `gcloud spanner databases restore` | `--kms-key=KMS_KEY` | OPTIONAL FLAGS | ID of the key or fully qualified identifier for the key. |
+| `gcloud spanner databases restore` | `--kms-keyring=KMS_KEYRING` | OPTIONAL FLAGS | KMS keyring id of the key. |
+| `gcloud spanner databases restore` | `--kms-location=KMS_LOCATION` | OPTIONAL FLAGS | Cloud location for the key. |
+| `gcloud spanner databases restore` | `--kms-project=KMS_PROJECT` | OPTIONAL FLAGS | Cloud project id for the key. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `restore` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
 - Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
 - Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
