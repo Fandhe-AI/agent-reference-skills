@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud iam policy-bindings create
 
+Adapted (not in the official docs): in this help text, the `create` example names the existing resources with placeholders (`ORGANIZATION_ID`, `PRINCIPAL_ACCESS_BOUNDARY_POLICY_ID`); example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud iam policy-bindings create - create PolicyBinding instance
@@ -35,12 +37,10 @@ EXAMPLES
     To create a policy binding instance called my-binding that references a
     principal access boundary policy run:
 
-        $ gcloud iam policy-bindings create my-binding --organization=123 \
+        $ gcloud iam policy-bindings create my-binding --organization=ORGANIZATION_ID \
             --location=global \
-            --policy=organizations/123/locations/global/\
-        principalAccessBoundaryPolicies/my-policy \
-            --target-principal-set=//cloudresourcemanager.googleapis.com/\
-        organizations/123
+            --policy=organizations/123/locations/global/principalAccessBoundaryPolicies/PRINCIPAL_ACCESS_BOUNDARY_POLICY_ID \
+            --target-principal-set=//cloudresourcemanager.googleapis.com/organizations/123
 
 POSITIONAL ARGUMENTS
      PolicyBinding resource - Identifier. The name of the policy binding, in
@@ -275,17 +275,9 @@ NOTES
         $ gcloud beta iam policy-bindings create
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
-
-```bash
-gcloud iam policy-bindings create my-binding \
-    --organization=123 \
-    --location=global \
-    --policy=organizations/123/locations/global/principalAccessBoundaryPolicies/my-policy \
-    --target-principal-set=//cloudresourcemanager.googleapis.com/organizations/123
-```
-
 ### gcloud iam policy-bindings delete
+
+Adapted (not in the official docs): in this help text, the `delete` example names the existing resources with placeholders (`ORGANIZATION_ID`, `POLICY_BINDING_ID`), also in its description; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -301,9 +293,9 @@ DESCRIPTION
     Delete PolicyBinding instance.
 
 EXAMPLES
-    To delete my-binding instance in organization 123 run:
+    To delete POLICY_BINDING_ID instance in organization ORGANIZATION_ID run:
 
-        $ gcloud iam policy-bindings delete my-binding --organization=123 \
+        $ gcloud iam policy-bindings delete POLICY_BINDING_ID --organization=ORGANIZATION_ID \
             --location=global
 
 POSITIONAL ARGUMENTS
@@ -397,6 +389,8 @@ NOTES
 
 ### gcloud iam policy-bindings describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`ORGANIZATION_ID`, `POLICY_BINDING_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud iam policy-bindings describe - get PolicyBinding instance
@@ -411,11 +405,11 @@ DESCRIPTION
     Get PolicyBinding instance.
 
 EXAMPLES
-    To get the details of a single policy binding my-binding in organization
-    123 run:
+    To get the details of a single policy binding POLICY_BINDING_ID in organization
+    ORGANIZATION_ID run:
 
-        $ gcloud iam policy-bindings describe my-binding \
-            --organization=123 --location=global
+        $ gcloud iam policy-bindings describe POLICY_BINDING_ID \
+            --organization=ORGANIZATION_ID --location=global
 
 POSITIONAL ARGUMENTS
      PolicyBinding resource - The name of the policy binding to retrieve.
@@ -752,6 +746,8 @@ NOTES
 
 ### gcloud iam policy-bindings update
 
+Adapted (not in the official docs): in this help text, the `update` example names the existing resources with placeholders (`ORGANIZATION_ID`, `POLICY_BINDING_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud iam policy-bindings update - update PolicyBinding instance
@@ -773,9 +769,9 @@ DESCRIPTION
     Update PolicyBinding instance.
 
 EXAMPLES
-    To update display name of my-binding in organization 123 run:
+    To update display name of POLICY_BINDING_ID in organization ORGANIZATION_ID run:
 
-        $ gcloud iam policy-bindings update my-binding --organization=123 \
+        $ gcloud iam policy-bindings update POLICY_BINDING_ID --organization=ORGANIZATION_ID \
             --location=global --display-name=new-display-name
 
 POSITIONAL ARGUMENTS
@@ -1094,11 +1090,76 @@ SYNOPSIS
           --condition-title=CONDITION_TITLE] [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud iam policy-bindings create` | `POLICY_BINDING` | POSITIONAL ARGUMENTS | ID of the policyBinding or fully qualified identifier for the policyBinding. |
+| `gcloud iam policy-bindings create` | `--folder=FOLDER` | POSITIONAL ARGUMENTS | The folder id of the policyBinding resource. |
+| `gcloud iam policy-bindings create` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location id of the policyBinding resource. |
+| `gcloud iam policy-bindings create` | `--organization=ORGANIZATION` | POSITIONAL ARGUMENTS | The organization id of the policyBinding resource. |
+| `gcloud iam policy-bindings create` | `--policy=POLICY` | REQUIRED FLAGS | The resource name of the policy to be bound. |
+| `gcloud iam policy-bindings create` | `--target-principal-set=TARGET_PRINCIPAL_SET` | REQUIRED FLAGS | The full resource name that's used for principal access boundary policy bindings. |
+| `gcloud iam policy-bindings create` | `--target-resource=TARGET_RESOURCE` | REQUIRED FLAGS | The full resource name that's used for access policy bindings. |
+| `gcloud iam policy-bindings create` | `--annotations=[ANNOTATIONS,...]` | OPTIONAL FLAGS | User-defined annotations. |
+| `gcloud iam policy-bindings create` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud iam policy-bindings create` | `--display-name=DISPLAY_NAME` | OPTIONAL FLAGS | The description of the policy binding. |
+| `gcloud iam policy-bindings create` | `--etag=ETAG` | OPTIONAL FLAGS | The etag for the policy binding. |
+| `gcloud iam policy-bindings create` | `--policy-kind=POLICY_KIND` | OPTIONAL FLAGS | The kind of the policy to attach in this binding. |
+| `gcloud iam policy-bindings create` | `--condition-description=CONDITION_DESCRIPTION` | OPTIONAL FLAGS | Description of the expression. |
+| `gcloud iam policy-bindings create` | `--condition-expression=CONDITION_EXPRESSION` | OPTIONAL FLAGS | Textual representation of an expression in Common Expression Language syntax. |
+| `gcloud iam policy-bindings create` | `--condition-location=CONDITION_LOCATION` | OPTIONAL FLAGS | String indicating the location of the expression for error reporting, e.g. a file name and a position in the file. |
+| `gcloud iam policy-bindings create` | `--condition-title=CONDITION_TITLE` | OPTIONAL FLAGS | Title for the expression, i.e. a short string describing its purpose. |
+| `gcloud iam policy-bindings delete` | `POLICY_BINDING` | POSITIONAL ARGUMENTS | ID of the policyBinding or fully qualified identifier for the policyBinding. |
+| `gcloud iam policy-bindings delete` | `--folder=FOLDER` | POSITIONAL ARGUMENTS | The folder id of the policyBinding resource. |
+| `gcloud iam policy-bindings delete` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location id of the policyBinding resource. |
+| `gcloud iam policy-bindings delete` | `--organization=ORGANIZATION` | POSITIONAL ARGUMENTS | The organization id of the policyBinding resource. |
+| `gcloud iam policy-bindings delete` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud iam policy-bindings delete` | `--etag=ETAG` | FLAGS | The etag of the policy binding. |
+| `gcloud iam policy-bindings describe` | `POLICY_BINDING` | POSITIONAL ARGUMENTS | ID of the policyBinding or fully qualified identifier for the policyBinding. |
+| `gcloud iam policy-bindings describe` | `--folder=FOLDER` | POSITIONAL ARGUMENTS | The folder id of the policyBinding resource. |
+| `gcloud iam policy-bindings describe` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location id of the policyBinding resource. |
+| `gcloud iam policy-bindings describe` | `--organization=ORGANIZATION` | POSITIONAL ARGUMENTS | The organization id of the policyBinding resource. |
+| `gcloud iam policy-bindings list` | `--location=LOCATION` | REQUIRED FLAGS | ID of the location or fully qualified identifier for the location. |
+| `gcloud iam policy-bindings list` | `--folder=FOLDER` | REQUIRED FLAGS | The folder id of the location resource. |
+| `gcloud iam policy-bindings list` | `--organization=ORGANIZATION` | REQUIRED FLAGS | The organization id of the location resource. |
+| `gcloud iam policy-bindings list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud iam policy-bindings list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud iam policy-bindings list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud iam policy-bindings list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud iam policy-bindings list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud iam policy-bindings search-target-policy-bindings` | `--target=TARGET` | REQUIRED FLAGS | The target resource, which is bound to the policy in the binding. |
+| `gcloud iam policy-bindings search-target-policy-bindings` | `--location=LOCATION` | REQUIRED FLAGS | ID of the location or fully qualified identifier for the location. |
+| `gcloud iam policy-bindings search-target-policy-bindings` | `--folder=FOLDER` | REQUIRED FLAGS | The folder id of the location resource. |
+| `gcloud iam policy-bindings search-target-policy-bindings` | `--organization=ORGANIZATION` | REQUIRED FLAGS | The organization id of the location resource. |
+| `gcloud iam policy-bindings search-target-policy-bindings` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud iam policy-bindings search-target-policy-bindings` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud iam policy-bindings search-target-policy-bindings` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud iam policy-bindings search-target-policy-bindings` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud iam policy-bindings update` | `POLICY_BINDING` | POSITIONAL ARGUMENTS | ID of the policyBinding or fully qualified identifier for the policyBinding. |
+| `gcloud iam policy-bindings update` | `--folder=FOLDER` | POSITIONAL ARGUMENTS | The folder id of the policyBinding resource. |
+| `gcloud iam policy-bindings update` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location id of the policyBinding resource. |
+| `gcloud iam policy-bindings update` | `--organization=ORGANIZATION` | POSITIONAL ARGUMENTS | The organization id of the policyBinding resource. |
+| `gcloud iam policy-bindings update` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud iam policy-bindings update` | `--display-name=DISPLAY_NAME` | FLAGS | The description of the policy binding. |
+| `gcloud iam policy-bindings update` | `--etag=ETAG` | FLAGS | The etag for the policy binding. |
+| `gcloud iam policy-bindings update` | `--annotations=[ANNOTATIONS,...]` | FLAGS | Set annotations to new value. |
+| `gcloud iam policy-bindings update` | `--update-annotations=[UPDATE_ANNOTATIONS,...]` | FLAGS | Update annotations value or add key value pair. |
+| `gcloud iam policy-bindings update` | `--clear-annotations` | FLAGS | Clear annotations value and set to empty map. |
+| `gcloud iam policy-bindings update` | `--remove-annotations=REMOVE_ANNOTATIONS` | FLAGS | Remove existing value from map annotations. |
+| `gcloud iam policy-bindings update` | `--clear-condition` | FLAGS | Set googleIamV3PolicyBinding.condition back to default value. |
+| `gcloud iam policy-bindings update` | `--condition-description=CONDITION_DESCRIPTION` | FLAGS | Description of the expression. |
+| `gcloud iam policy-bindings update` | `--condition-expression=CONDITION_EXPRESSION` | FLAGS | Textual representation of an expression in Common Expression Language syntax. |
+| `gcloud iam policy-bindings update` | `--condition-location=CONDITION_LOCATION` | FLAGS | String indicating the location of the expression for error reporting, e.g. a file name and a position in the file. |
+| `gcloud iam policy-bindings update` | `--condition-title=CONDITION_TITLE` | FLAGS | Title for the expression, i.e. a short string describing its purpose. |
+
 ## Notes
 
-- Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
+- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/iam/policy-bindings (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

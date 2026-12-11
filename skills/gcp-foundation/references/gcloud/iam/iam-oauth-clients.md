@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud iam oauth-clients create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud iam oauth-clients create - create an OAuth client
@@ -33,10 +35,9 @@ EXAMPLES
             --location="global" --client-type="confidential-client" \
             --display-name="My oauth client" \
             --description="My oauth client description" --disabled \
-            --allowed-grant-types="authorization-code-grant,refresh-token-gr\
-        ant" \
-            --allowed-scopes="https://www.googleapis.com/auth/cloud-platform\
-        ,openid" --allowed-redirect-uris="https://example.com"
+            --allowed-grant-types="authorization-code-grant,refresh-token-grant" \
+            --allowed-scopes="https://www.googleapis.com/auth/cloud-platform,openid" --allowed-redirect-uris="https://example.com" \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Oauth client resource - The OAuth client to create. The arguments in this
@@ -134,21 +135,9 @@ NOTES
         $ gcloud alpha iam oauth-clients create
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
-
-```bash
-gcloud iam oauth-clients create my-oauth-client \
-    --location="global" \
-    --client-type="confidential-client" \
-    --display-name="My oauth client" \
-    --description="My oauth client description" \
-    --disabled \
-    --allowed-grant-types="authorization-code-grant,refresh-token-grant" \
-    --allowed-scopes="https://www.googleapis.com/auth/cloud-platform,openid" \
-    --allowed-redirect-uris="https://example.com"
-```
-
 ### gcloud iam oauth-clients credentials create
+
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -170,7 +159,8 @@ EXAMPLES
         $ gcloud iam oauth-clients credentials create \
             my-oauth-client-credential --location="global" \
             --oauth-client="my-oauth-client" \
-            --display-name="My OAuth client credential" --disabled
+            --display-name="My OAuth client credential" --disabled \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Oauth client credential resource - The OAuth client credential to create.
@@ -245,6 +235,8 @@ NOTES
 
 ### gcloud iam oauth-clients credentials delete
 
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CREDENTIAL_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud iam oauth-clients credentials delete - delete an OAuth client
@@ -259,12 +251,13 @@ DESCRIPTION
     Delete an OAuth client credential.
 
 EXAMPLES
-    To delete the OAuth client credential with ID my-oauth-client-credential in
+    To delete the OAuth client credential with ID CREDENTIAL_ID in
     the default project, run:
 
         $ gcloud iam oauth-clients credentials delete \
-            my-oauth-client-credential --location="global" \
-            --oauth-client="my-oauth-client"
+            CREDENTIAL_ID --location="global" \
+            --oauth-client="my-oauth-client" \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Oauth client credential resource - The OAuth client credential to delete.
@@ -329,6 +322,8 @@ NOTES
 
 ### gcloud iam oauth-clients credentials describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CREDENTIAL_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud iam oauth-clients credentials describe - describe an OAuth client
@@ -343,12 +338,13 @@ DESCRIPTION
     Describe an OAuth client credential.
 
 EXAMPLES
-    To describe the OAuth client credential with ID my-oauth-client-credential
+    To describe the OAuth client credential with ID CREDENTIAL_ID
     in the default project, run:
 
         $ gcloud iam oauth-clients credentials describe \
-            my-oauth-client-credential --location="global" \
-            --oauth-client="my-oauth-client"
+            CREDENTIAL_ID --location="global" \
+            --oauth-client="my-oauth-client" \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Oauth client credential resource - The OAuth client credential you want to
@@ -503,6 +499,8 @@ NOTES
 
 ### gcloud iam oauth-clients credentials update
 
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CREDENTIAL_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud iam oauth-clients credentials update - update an OAuth client
@@ -517,13 +515,14 @@ DESCRIPTION
     Update an OAuth client credential.
 
 EXAMPLES
-    To update the OAuth client credential with ID my-oauth-client-credential in
+    To update the OAuth client credential with ID CREDENTIAL_ID in
     the default project, run:
 
         $ gcloud iam oauth-clients credentials update \
-            my-oauth-client-credential --location="global" \
+            CREDENTIAL_ID --location="global" \
             --oauth-client="my-oauth-client" \
-            --display-name="My OAuth client credential" --disabled
+            --display-name="My OAuth client credential" --disabled \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Oauth client credential resource - The OAuth client credential to update.
@@ -598,6 +597,8 @@ NOTES
 
 ### gcloud iam oauth-clients delete
 
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`OAUTH_CLIENT_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud iam oauth-clients delete - delete an OAuth client
@@ -610,10 +611,11 @@ DESCRIPTION
     Delete an OAuth client.
 
 EXAMPLES
-    The following command deletes the OAuth client with the ID my-oauth-client
+    The following command deletes the OAuth client with the ID OAUTH_CLIENT_ID
     in the default project:
 
-        $ gcloud iam oauth-clients delete my-oauth-client --location="global"
+        $ gcloud iam oauth-clients delete OAUTH_CLIENT_ID --location="global" \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Oauth client resource - The OAuth client to delete. The arguments in this
@@ -667,6 +669,8 @@ NOTES
 
 ### gcloud iam oauth-clients describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`OAUTH_CLIENT_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud iam oauth-clients describe - describe an OAuth client
@@ -680,10 +684,11 @@ DESCRIPTION
 
 EXAMPLES
     The following command describes the OAuth client with the ID
-    my-oauth-client in the default project:
+    OAUTH_CLIENT_ID in the default project:
 
-        $ gcloud iam oauth-clients describe my-oauth-client \
-            --location="global"
+        $ gcloud iam oauth-clients describe OAUTH_CLIENT_ID \
+            --location="global" \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Oauth client resource - The OAuth client you want to describe. The
@@ -824,6 +829,8 @@ NOTES
 
 ### gcloud iam oauth-clients undelete
 
+Adapted (not in the official docs): in this help text, the `undelete` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`OAUTH_CLIENT_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud iam oauth-clients undelete - undelete an OAuth client
@@ -837,10 +844,11 @@ DESCRIPTION
 
 EXAMPLES
     The following command undeletes the OAuth client with the ID
-    my-oauth-client in the default project:
+    OAUTH_CLIENT_ID in the default project:
 
-        $ gcloud iam oauth-clients undelete my-oauth-client \
-            --location="global"
+        $ gcloud iam oauth-clients undelete OAUTH_CLIENT_ID \
+            --location="global" \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Oauth client resource - The OAuth client to undelete. The arguments in
@@ -894,6 +902,8 @@ NOTES
 
 ### gcloud iam oauth-clients update
 
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`OAUTH_CLIENT_ID`), also in its description; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud iam oauth-clients update - update an OAuth client
@@ -909,16 +919,15 @@ DESCRIPTION
     Update an OAuth Client.
 
 EXAMPLES
-    The following command updates the OAuth client with ID my-oauth-client in
+    The following command updates the OAuth client with ID OAUTH_CLIENT_ID in
     the default project:
 
-        $ gcloud iam oauth-clients update my-oauth-client \
+        $ gcloud iam oauth-clients update OAUTH_CLIENT_ID \
             --location="global" --display-name="My oauth client" \
             --description="My oauth client description" --disabled \
-            --allowed-grant-types="authorization-code-grant,refresh-token-gr\
-        ant" \
-            --allowed-scopes="https://www.googleapis.com/auth/cloud-platform\
-        ,openid" --allowed-redirect-uris="http://localhost/"
+            --allowed-grant-types="authorization-code-grant,refresh-token-grant" \
+            --allowed-scopes="https://www.googleapis.com/auth/cloud-platform,openid" --allowed-redirect-uris="http://localhost/" \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Oauth client resource - The OAuth client to update. The arguments in this
@@ -1009,19 +1018,6 @@ NOTES
     This variant is also available:
 
         $ gcloud alpha iam oauth-clients update
-```
-
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
-
-```bash
-gcloud iam oauth-clients update my-oauth-client \
-    --location="global" \
-    --display-name="My oauth client" \
-    --description="My oauth client description" \
-    --disabled \
-    --allowed-grant-types="authorization-code-grant,refresh-token-grant" \
-    --allowed-scopes="https://www.googleapis.com/auth/cloud-platform,openid" \
-    --allowed-redirect-uris="http://localhost/"
 ```
 
 ### gcloud alpha iam oauth-clients create
@@ -1164,11 +1160,69 @@ SYNOPSIS
         [--disabled] [--display-name=DISPLAY_NAME] [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud iam oauth-clients create` | `OAUTH_CLIENT` | POSITIONAL ARGUMENTS | ID of the oauth client or fully qualified identifier for the oauth client. |
+| `gcloud iam oauth-clients create` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location name. |
+| `gcloud iam oauth-clients create` | `--allowed-grant-types=[ALLOWED_GRANT_TYPES,...]` | REQUIRED FLAGS | A list of OAuth grant types that are allowed for the OAuth client. |
+| `gcloud iam oauth-clients create` | `--allowed-redirect-uris=[ALLOWED_REDIRECT_URIS,...]` | REQUIRED FLAGS | A list of redirect uris that is allowed for redirecting when the authorization is completed. |
+| `gcloud iam oauth-clients create` | `--allowed-scopes=[ALLOWED_SCOPES,...]` | REQUIRED FLAGS | A list of scopes that the OAuth client is allowed to request during OAuth flows. |
+| `gcloud iam oauth-clients create` | `--client-type=CLIENT_TYPE` | REQUIRED FLAGS | The type of OAuth client. |
+| `gcloud iam oauth-clients create` | `--description=DESCRIPTION` | OPTIONAL FLAGS | A description of the OAuth client. |
+| `gcloud iam oauth-clients create` | `--disabled` | OPTIONAL FLAGS | Disables the OAuth client. |
+| `gcloud iam oauth-clients create` | `--display-name=DISPLAY_NAME` | OPTIONAL FLAGS | A display name for the OAuth client. |
+| `gcloud iam oauth-clients credentials create` | `CREDENTIAL` | POSITIONAL ARGUMENTS | ID of the oauth client credential or fully qualified identifier for the oauth client credential. |
+| `gcloud iam oauth-clients credentials create` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location name. |
+| `gcloud iam oauth-clients credentials create` | `--oauth-client=OAUTH_CLIENT` | POSITIONAL ARGUMENTS | ID to use for the OAuth client, which becomes the final component of the resource name. |
+| `gcloud iam oauth-clients credentials create` | `--disabled` | FLAGS | Disables the OAuth client credential. |
+| `gcloud iam oauth-clients credentials create` | `--display-name=DISPLAY_NAME` | FLAGS | A display name for the OAuth client credential. |
+| `gcloud iam oauth-clients credentials delete` | `CREDENTIAL` | POSITIONAL ARGUMENTS | ID of the oauth client credential or fully qualified identifier for the oauth client credential. |
+| `gcloud iam oauth-clients credentials delete` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location name. |
+| `gcloud iam oauth-clients credentials delete` | `--oauth-client=OAUTH_CLIENT` | POSITIONAL ARGUMENTS | ID to use for the OAuth client, which becomes the final component of the resource name. |
+| `gcloud iam oauth-clients credentials describe` | `CREDENTIAL` | POSITIONAL ARGUMENTS | ID of the oauth client credential or fully qualified identifier for the oauth client credential. |
+| `gcloud iam oauth-clients credentials describe` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location name. |
+| `gcloud iam oauth-clients credentials describe` | `--oauth-client=OAUTH_CLIENT` | POSITIONAL ARGUMENTS | ID to use for the OAuth client, which becomes the final component of the resource name. |
+| `gcloud iam oauth-clients credentials list` | `--oauth-client=OAUTH_CLIENT` | REQUIRED FLAGS | ID of the oauth client or fully qualified identifier for the oauth client. |
+| `gcloud iam oauth-clients credentials list` | `--location=LOCATION` | REQUIRED FLAGS | The location name. |
+| `gcloud iam oauth-clients credentials list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud iam oauth-clients credentials list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud iam oauth-clients credentials list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud iam oauth-clients credentials update` | `CREDENTIAL` | POSITIONAL ARGUMENTS | ID of the oauth client credential or fully qualified identifier for the oauth client credential. |
+| `gcloud iam oauth-clients credentials update` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location name. |
+| `gcloud iam oauth-clients credentials update` | `--oauth-client=OAUTH_CLIENT` | POSITIONAL ARGUMENTS | ID to use for the OAuth client, which becomes the final component of the resource name. |
+| `gcloud iam oauth-clients credentials update` | `--disabled` | FLAGS | Disables the OAuth client credential. |
+| `gcloud iam oauth-clients credentials update` | `--display-name=DISPLAY_NAME` | FLAGS | A display name for the OAuth client credential. |
+| `gcloud iam oauth-clients delete` | `OAUTH_CLIENT` | POSITIONAL ARGUMENTS | ID of the oauth client or fully qualified identifier for the oauth client. |
+| `gcloud iam oauth-clients delete` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location name. |
+| `gcloud iam oauth-clients describe` | `OAUTH_CLIENT` | POSITIONAL ARGUMENTS | ID of the oauth client or fully qualified identifier for the oauth client. |
+| `gcloud iam oauth-clients describe` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location name. |
+| `gcloud iam oauth-clients list` | `--location=LOCATION` | REQUIRED FLAGS | ID of the location or fully qualified identifier for the location. |
+| `gcloud iam oauth-clients list` | `--show-deleted` | FLAGS | Whether to return soft-deleted OAuth clients. |
+| `gcloud iam oauth-clients list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud iam oauth-clients list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud iam oauth-clients list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud iam oauth-clients list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud iam oauth-clients undelete` | `OAUTH_CLIENT` | POSITIONAL ARGUMENTS | ID of the oauth client or fully qualified identifier for the oauth client. |
+| `gcloud iam oauth-clients undelete` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location name. |
+| `gcloud iam oauth-clients update` | `OAUTH_CLIENT` | POSITIONAL ARGUMENTS | ID of the oauth client or fully qualified identifier for the oauth client. |
+| `gcloud iam oauth-clients update` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location name. |
+| `gcloud iam oauth-clients update` | `--allowed-grant-types=[ALLOWED_GRANT_TYPES,...]` | FLAGS | A list of OAuth grant types that are allowed for the OAuth client. |
+| `gcloud iam oauth-clients update` | `--allowed-redirect-uris=[ALLOWED_REDIRECT_URIS,...]` | FLAGS | A list of redirect uris that is allowed for redirecting when the authorization is completed. |
+| `gcloud iam oauth-clients update` | `--allowed-scopes=[ALLOWED_SCOPES,...]` | FLAGS | A list of scopes that the OAuth client is allowed to request during OAuth flows. |
+| `gcloud iam oauth-clients update` | `--description=DESCRIPTION` | FLAGS | A description of the OAuth client. |
+| `gcloud iam oauth-clients update` | `--disabled` | FLAGS | Disables the OAuth client. |
+| `gcloud iam oauth-clients update` | `--display-name=DISPLAY_NAME` | FLAGS | A display name for the OAuth client. |
+
 ## Notes
 
-- Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `undelete` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`CREDENTIAL_ID`, `OAUTH_CLIENT_ID`), also in their descriptions.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
+- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/iam/oauth-clients (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

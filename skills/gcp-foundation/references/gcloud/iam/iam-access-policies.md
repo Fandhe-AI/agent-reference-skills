@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud iam access-policies create
 
+Adapted (not in the official docs): in this help text, the `create` example names the existing resources with placeholders (`ORGANIZATION_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud iam access-policies create - create AccessPolicy instance
@@ -31,7 +33,7 @@ DESCRIPTION
 EXAMPLES
     To create a policy instance called my-policy, run:
 
-        $ gcloud iam access-policies create my-policy --organization=123 \
+        $ gcloud iam access-policies create my-policy --organization=ORGANIZATION_ID \
             --location=global --details-rules=rule1.json
 
 POSITIONAL ARGUMENTS
@@ -283,6 +285,8 @@ NOTES
 
 ### gcloud iam access-policies delete
 
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`ACCESS_POLICY_ID`), and adds `--location=LOCATION`, which the SYNOPSIS requires, also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud iam access-policies delete - delete AccessPolicy instance
@@ -298,9 +302,11 @@ DESCRIPTION
     Delete AccessPolicy instance.
 
 EXAMPLES
-    To delete my-policy instance, run:
+    To delete ACCESS_POLICY_ID instance, run:
 
-        $ gcloud iam access-policies delete my-policy
+        $ gcloud iam access-policies delete ACCESS_POLICY_ID \
+            --project=PROJECT_ID \
+            --location=LOCATION
 
 POSITIONAL ARGUMENTS
      AccessPolicy resource - The name of the access policy to delete.
@@ -400,6 +406,8 @@ NOTES
 
 ### gcloud iam access-policies describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`ACCESS_POLICY_ID`, `ORGANIZATION_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud iam access-policies describe - get AccessPolicy instance
@@ -414,9 +422,9 @@ DESCRIPTION
     Get AccessPolicy instance.
 
 EXAMPLES
-    To get the details of a single policy my-policy in organization 123, run:
+    To get the details of a single policy ACCESS_POLICY_ID in organization ORGANIZATION_ID, run:
 
-        $ gcloud iam access-policies describe my-policy --organization=123 \
+        $ gcloud iam access-policies describe ACCESS_POLICY_ID --organization=ORGANIZATION_ID \
             --location=global
 
 POSITIONAL ARGUMENTS
@@ -620,6 +628,8 @@ NOTES
 
 ### gcloud iam access-policies search-policy-bindings
 
+Adapted (not in the official docs): in this help text, the `gcloud iam access-policies search-policy-bindings` example adds the arguments that the SYNOPSIS requires (`ACCESS_POLICY --folder=FOLDER --location=LOCATION --organization=ORGANIZATION`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud iam access-policies search-policy-bindings - search accessPolicies
@@ -637,7 +647,7 @@ DESCRIPTION
 EXAMPLES
     To search all accessPolicies, run:
 
-        $ gcloud iam access-policies search-policy-bindings
+        $ gcloud iam access-policies search-policy-bindings ACCESS_POLICY --folder=FOLDER --location=LOCATION --organization=ORGANIZATION
 
 POSITIONAL ARGUMENTS
      AccessPolicy resource - The name of the access policy. Format:
@@ -744,6 +754,8 @@ NOTES
 
 ### gcloud iam access-policies update
 
+Adapted (not in the official docs): in this help text, the `update` example names the existing resources with placeholders (`ACCESS_POLICY_ID`, `ORGANIZATION_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud iam access-policies update - update AccessPolicy instance
@@ -774,9 +786,9 @@ DESCRIPTION
     Update AccessPolicy instance.
 
 EXAMPLES
-    To update display name of my-policy in organization 123, run:
+    To update display name of ACCESS_POLICY_ID in organization ORGANIZATION_ID, run:
 
-        $ gcloud iam access-policies update my-policy --organization=123 \
+        $ gcloud iam access-policies update ACCESS_POLICY_ID --organization=ORGANIZATION_ID \
             --location=global --display-name=new-display-name
 
 POSITIONAL ARGUMENTS
@@ -1455,10 +1467,74 @@ SYNOPSIS
           [operation=OPERATION],[principals=PRINCIPALS]] [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud iam access-policies create` | `ACCESS_POLICY` | POSITIONAL ARGUMENTS | ID of the accessPolicy or fully qualified identifier for the accessPolicy. |
+| `gcloud iam access-policies create` | `--folder=FOLDER` | POSITIONAL ARGUMENTS | The folder id of the accessPolicy resource. |
+| `gcloud iam access-policies create` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location id of the accessPolicy resource. |
+| `gcloud iam access-policies create` | `--organization=ORGANIZATION` | POSITIONAL ARGUMENTS | The organization id of the accessPolicy resource. |
+| `gcloud iam access-policies create` | `--annotations=[ANNOTATIONS,...]` | FLAGS | User defined annotations. |
+| `gcloud iam access-policies create` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud iam access-policies create` | `--details-rules=[conditions=CONDITIONS],[description=DESCRIPTION],[effect=EFFECT],[excludedPrincipals=EXCLUDEDPRINCIPALS],[operation=OPERATION],[principals=PRINCIPALS]` | FLAGS | Required, A list of access policy rules. |
+| `gcloud iam access-policies create` | `--display-name=DISPLAY_NAME` | FLAGS | The description of the access policy. |
+| `gcloud iam access-policies create` | `--etag=ETAG` | FLAGS | The etag for the access policy. |
+| `gcloud iam access-policies create` | `--validate-only` | FLAGS | If set, validate the request and preview the creation, but do not actually post it. |
+| `gcloud iam access-policies delete` | `ACCESS_POLICY` | POSITIONAL ARGUMENTS | ID of the accessPolicy or fully qualified identifier for the accessPolicy. |
+| `gcloud iam access-policies delete` | `--folder=FOLDER` | POSITIONAL ARGUMENTS | The folder id of the accessPolicy resource. |
+| `gcloud iam access-policies delete` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location id of the accessPolicy resource. |
+| `gcloud iam access-policies delete` | `--organization=ORGANIZATION` | POSITIONAL ARGUMENTS | The organization id of the accessPolicy resource. |
+| `gcloud iam access-policies delete` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud iam access-policies delete` | `--etag=ETAG` | FLAGS | The etag of the access policy. |
+| `gcloud iam access-policies delete` | `--force` | FLAGS | If set to true, the request will force the deletion of the Policy even if the Policy references PolicyBindings. |
+| `gcloud iam access-policies delete` | `--validate-only` | FLAGS | If set, validate the request and preview the deletion, but do not actually post it. |
+| `gcloud iam access-policies describe` | `ACCESS_POLICY` | POSITIONAL ARGUMENTS | ID of the accessPolicy or fully qualified identifier for the accessPolicy. |
+| `gcloud iam access-policies describe` | `--folder=FOLDER` | POSITIONAL ARGUMENTS | The folder id of the accessPolicy resource. |
+| `gcloud iam access-policies describe` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location id of the accessPolicy resource. |
+| `gcloud iam access-policies describe` | `--organization=ORGANIZATION` | POSITIONAL ARGUMENTS | The organization id of the accessPolicy resource. |
+| `gcloud iam access-policies list` | `--location=LOCATION` | REQUIRED FLAGS | ID of the location or fully qualified identifier for the location. |
+| `gcloud iam access-policies list` | `--folder=FOLDER` | REQUIRED FLAGS | The folder id of the location resource. |
+| `gcloud iam access-policies list` | `--organization=ORGANIZATION` | REQUIRED FLAGS | The organization id of the location resource. |
+| `gcloud iam access-policies list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud iam access-policies list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud iam access-policies list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud iam access-policies list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud iam access-policies list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud iam access-policies search-policy-bindings` | `ACCESS_POLICY` | POSITIONAL ARGUMENTS | ID of the accessPolicy or fully qualified identifier for the accessPolicy. |
+| `gcloud iam access-policies search-policy-bindings` | `--folder=FOLDER` | POSITIONAL ARGUMENTS | The folder id of the accessPolicy resource. |
+| `gcloud iam access-policies search-policy-bindings` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location id of the accessPolicy resource. |
+| `gcloud iam access-policies search-policy-bindings` | `--organization=ORGANIZATION` | POSITIONAL ARGUMENTS | The organization id of the accessPolicy resource. |
+| `gcloud iam access-policies search-policy-bindings` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud iam access-policies search-policy-bindings` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud iam access-policies search-policy-bindings` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud iam access-policies search-policy-bindings` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud iam access-policies update` | `ACCESS_POLICY` | POSITIONAL ARGUMENTS | ID of the accessPolicy or fully qualified identifier for the accessPolicy. |
+| `gcloud iam access-policies update` | `--folder=FOLDER` | POSITIONAL ARGUMENTS | The folder id of the accessPolicy resource. |
+| `gcloud iam access-policies update` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location id of the accessPolicy resource. |
+| `gcloud iam access-policies update` | `--organization=ORGANIZATION` | POSITIONAL ARGUMENTS | The organization id of the accessPolicy resource. |
+| `gcloud iam access-policies update` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud iam access-policies update` | `--display-name=DISPLAY_NAME` | FLAGS | The description of the access policy. |
+| `gcloud iam access-policies update` | `--etag=ETAG` | FLAGS | The etag for the access policy. |
+| `gcloud iam access-policies update` | `--[no-]validate-only` | FLAGS | If set, validate the request and preview the update, but do not actually post it. |
+| `gcloud iam access-policies update` | `--annotations=[ANNOTATIONS,...]` | FLAGS | Set annotations to new value. |
+| `gcloud iam access-policies update` | `--update-annotations=[UPDATE_ANNOTATIONS,...]` | FLAGS | Update annotations value or add key value pair. |
+| `gcloud iam access-policies update` | `--clear-annotations` | FLAGS | Clear annotations value and set to empty map. |
+| `gcloud iam access-policies update` | `--remove-annotations=REMOVE_ANNOTATIONS` | FLAGS | Remove existing value from map annotations. |
+| `gcloud iam access-policies update` | `--clear-details` | FLAGS | Set googleIamV3AccessPolicy.details back to default value. |
+| `gcloud iam access-policies update` | `--details-rules=[conditions=CONDITIONS],[description=DESCRIPTION],[effect=EFFECT],[excludedPrincipals=EXCLUDEDPRINCIPALS],[operation=OPERATION],[principals=PRINCIPALS]` | FLAGS | Set details\_rules to new value. |
+| `gcloud iam access-policies update` | `--add-details-rules=[conditions=CONDITIONS],[description=DESCRIPTION],[effect=EFFECT],[excludedPrincipals=EXCLUDEDPRINCIPALS],[operation=OPERATION],[principals=PRINCIPALS]` | FLAGS | Add new value to details\_rules list. |
+| `gcloud iam access-policies update` | `--clear-details-rules` | FLAGS | Clear details\_rules value and set to empty list. |
+| `gcloud iam access-policies update` | `--remove-details-rules=[conditions=CONDITIONS],[description=DESCRIPTION],[effect=EFFECT],[excludedPrincipals=EXCLUDEDPRINCIPALS],[operation=OPERATION],[principals=PRINCIPALS]` | FLAGS | Remove existing value from details\_rules list. |
+
 ## Notes
 
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `delete` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`ACCESS_POLICY_ID`, `ORGANIZATION_ID`), also in their descriptions. Examples that omit the `--location` of the resource that the SYNOPSIS requires (gcloud 593.0.0 otherwise fails with "Error parsing [...]") add `--location=LOCATION`.
+- Corrected from the official docs (examples that give only the command): the example of `gcloud iam access-policies search-policy-bindings` (added: `ACCESS_POLICY --folder=FOLDER --location=LOCATION --organization=ORGANIZATION`) in `gcloud help` gives only the command, without the arguments that the SYNOPSIS requires; the example here adds them as the SYNOPSIS placeholders. Replace them with your values.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them); the examples that gave only the command add the SYNOPSIS placeholders (see the Corrected line above).
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/iam/access-policies (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

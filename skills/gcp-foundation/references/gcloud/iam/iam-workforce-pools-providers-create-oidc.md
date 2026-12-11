@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud iam workforce-pools providers create-oidc
 
-Adapted (not in the official docs): in this help text, example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `create-oidc` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CLIENT_ID`, `PROVIDER_ID`), also in its description; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -41,22 +41,23 @@ DESCRIPTION
 
 EXAMPLES
     The following command creates a disabled OIDC workforce pool provider with
-    the ID my-workforce-pool-provider. Explicit values for all required and
+    the ID PROVIDER_ID. Explicit values for all required and
     optional parameters are provided.
 
         $ gcloud iam workforce-pools providers create-oidc \
-            my-workforce-pool-provider \
+            PROVIDER_ID \
             --workforce-pool="my-workforce-pool" --location="global" \
             --display-name="My Workforce Pool Provider" \
             --description="My workforce pool provider description." \
             --disabled --detailed-audit-logging \
             --attribute-mapping="google.subject=assertion.sub" \
-            --attribute-condition="true" --client-id="client-id" \
+            --attribute-condition="true" --client-id=CLIENT_ID \
             --client-secret-value="client-secret" \
             --issuer-uri="https://test-idp.com" \
             --web-sso-response-type="code" \
             --web-sso-assertion-claims-behavior="merge-user-info-over-id-token-claims" --web-sso-additional-scopes="groups,photos" \
-            --jwk-json-path="path/to/jwk.json"
+            --jwk-json-path="path/to/jwk.json" \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Workforce pool provider resource - The workforce pool provider to create.
@@ -494,10 +495,46 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud iam workforce-pools providers create-oidc` | `PROVIDER` | POSITIONAL ARGUMENTS | ID of the workforce pool provider or fully qualified identifier for the workforce pool provider. |
+| `gcloud iam workforce-pools providers create-oidc` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location for the workforce pool. |
+| `gcloud iam workforce-pools providers create-oidc` | `--workforce-pool=WORKFORCE_POOL` | POSITIONAL ARGUMENTS | The ID to use for the workforce pool, which becomes the final component of the resource name. |
+| `gcloud iam workforce-pools providers create-oidc` | `--attribute-mapping=[KEY=VALUE,...]` | REQUIRED FLAGS | Maps claims from the authentication credentials issued by the Identity Provider into Google Cloud IAM attributes, e.g. subject, segment. |
+| `gcloud iam workforce-pools providers create-oidc` | `--client-id=CLIENT_ID` | REQUIRED FLAGS | The OIDC client ID. |
+| `gcloud iam workforce-pools providers create-oidc` | `--issuer-uri=ISSUER_URI` | REQUIRED FLAGS | The OIDC issuer URI. |
+| `gcloud iam workforce-pools providers create-oidc` | `--web-sso-assertion-claims-behavior=WEB_SSO_ASSERTION_CLAIMS_BEHAVIOR` | REQUIRED FLAGS | The behavior for how OIDC Claims are included in the assertion object used for attribute mapping and attribute condition. |
+| `gcloud iam workforce-pools providers create-oidc` | `--web-sso-response-type=WEB_SSO_RESPONSE_TYPE` | REQUIRED FLAGS | Response Type to request for in the OIDC Authorization Request for web sign-in. |
+| `gcloud iam workforce-pools providers create-oidc` | `--web-sso-additional-scopes=[WEB_SSO_ADDITIONAL_SCOPES,...]` | REQUIRED FLAGS | Additional scopes to request for the OIDC authentication on top of scopes requested by default. |
+| `gcloud iam workforce-pools providers create-oidc` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud iam workforce-pools providers create-oidc` | `--attribute-condition=ATTRIBUTE_CONDITION` | OPTIONAL FLAGS | A Common Expression Language (https://opensource.google/projects/cel) expression, in plain text, to restrict which otherwise valid authentication credentials issued by the provider should be accepted. |
+| `gcloud iam workforce-pools providers create-oidc` | `--client-secret-value=CLIENT_SECRET_VALUE` | OPTIONAL FLAGS | The OIDC client secret. |
+| `gcloud iam workforce-pools providers create-oidc` | `--description=DESCRIPTION` | OPTIONAL FLAGS | A description for the workforce pool provider. |
+| `gcloud iam workforce-pools providers create-oidc` | `--detailed-audit-logging` | OPTIONAL FLAGS | Enables detailed audit logging for this provider, which populates additional debug information in STS Cloud Audit Logs. |
+| `gcloud iam workforce-pools providers create-oidc` | `--disabled` | OPTIONAL FLAGS | Disables the workforce pool provider. |
+| `gcloud iam workforce-pools providers create-oidc` | `--display-name=DISPLAY_NAME` | OPTIONAL FLAGS | A display name for the workforce pool provider. |
+| `gcloud iam workforce-pools providers create-oidc` | `--jwk-json-path=PATH_TO_FILE` | OPTIONAL FLAGS | Optional file containing JSON Web Key (JWK) public keys. |
+| `gcloud iam workforce-pools providers create-oidc` | `--scim-usage=SCIM_USAGE` | OPTIONAL FLAGS | Specifies whether the workforce identity pool provider uses SCIM-managed groups instead of the google.groups attribute mapping for authorization checks. |
+| `gcloud iam workforce-pools providers create-oidc` | `--vendor-type=VENDOR_TYPE` | OPTIONAL FLAGS | The vendor type of the third-party identity provider. |
+| `gcloud iam workforce-pools providers create-oidc` | `--extended-attributes-client-id=EXTENDED_ATTRIBUTES_CLIENT_ID` | OPTIONAL FLAGS | The OAuth 2.0 client ID for retrieving extended attributes from the identity provider. |
+| `gcloud iam workforce-pools providers create-oidc` | `--extended-attributes-client-secret-value=EXTENDED_ATTRIBUTES_CLIENT_SECRET_VALUE` | OPTIONAL FLAGS | The OAuth 2.0 client secret for retrieving extended attributes from the identity provider. |
+| `gcloud iam workforce-pools providers create-oidc` | `--extended-attributes-issuer-uri=EXTENDED_ATTRIBUTES_ISSUER_URI` | OPTIONAL FLAGS | OIDC identity provider's issuer URI. |
+| `gcloud iam workforce-pools providers create-oidc` | `--extended-attributes-type=EXTENDED_ATTRIBUTES_TYPE` | OPTIONAL FLAGS | Represents the identity provider and type of claims that should be fetched. |
+| `gcloud iam workforce-pools providers create-oidc` | `--extended-attributes-filter=EXTENDED_ATTRIBUTES_FILTER` | OPTIONAL FLAGS | The filter used to request specific records from the IdP. |
+| `gcloud iam workforce-pools providers create-oidc` | `--extra-attributes-client-id=EXTRA_ATTRIBUTES_CLIENT_ID` | OPTIONAL FLAGS | The OAuth 2.0 client ID for retrieving extra attributes from the identity provider. |
+| `gcloud iam workforce-pools providers create-oidc` | `--extra-attributes-client-secret-value=EXTRA_ATTRIBUTES_CLIENT_SECRET_VALUE` | OPTIONAL FLAGS | The OAuth 2.0 client secret for retrieving extra attributes from the identity provider. |
+| `gcloud iam workforce-pools providers create-oidc` | `--extra-attributes-issuer-uri=EXTRA_ATTRIBUTES_ISSUER_URI` | OPTIONAL FLAGS | OIDC identity provider's issuer URI. |
+| `gcloud iam workforce-pools providers create-oidc` | `--extra-attributes-type=EXTRA_ATTRIBUTES_TYPE` | OPTIONAL FLAGS | Represents the identity provider and type of claims that should be fetched. |
+| `gcloud iam workforce-pools providers create-oidc` | `--extra-attributes-filter=EXTRA_ATTRIBUTES_FILTER` | OPTIONAL FLAGS | The filter used to request specific records from the IdP. |
+
 ## Notes
 
-- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create-oidc` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`), fixed names (such as `my-policy`; a name that the example creates is left as it is) or generic names (`client-id`) are written as placeholders (`CLIENT_ID`, `PROVIDER_ID`), also in their descriptions.
 - Corrected from the official docs: the example wraps the `--web-sso-assertion-claims-behavior` value inside its double quotes (`"merge-user-info-over-id-tok\` and, indented on the next line, `en-claims"`). Inside double quotes a shell removes the backslash and the line break but keeps the indentation in the value, so gcloud 593.0.0 gets `merge-user-info-over-id-tok        en-claims` and rejects it ("Invalid choice"; `WEB_SSO_ASSERTION_CLAIMS_BEHAVIOR must be one of: assertion-claims-behavior-unspecified, merge-user-info-over-id-token-claims, only-id-token-claims`); this page writes the value as `merge-user-info-over-id-token-claims` on one line (Adapted).
+- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
 - Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.

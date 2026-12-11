@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud iam roles copy
 
+Adapted (not in the official docs): in this help text, the `copy` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud iam roles copy - create a role from an existing role
@@ -28,13 +30,15 @@ EXAMPLES
     organization with 1234567, run:
 
         $ gcloud iam roles copy --source="roles/spanner.databaseAdmin" \
-            --destination=CustomViewer --dest-organization=1234567
+            --destination=CustomViewer --dest-organization=1234567 \
+            --project=PROJECT_ID
 
     To create a copy of an existing role spanner.databaseAdmin into a project
     with PROJECT_ID, run:
 
         $ gcloud iam roles copy --source="roles/spanner.databaseAdmin" \
-            --destination=CustomSpannerDbAdmin --dest-project=PROJECT_ID
+            --destination=CustomSpannerDbAdmin --dest-project=PROJECT_ID \
+            --project=PROJECT_ID
 
     To modify the newly created role see the roles update command.
 
@@ -76,6 +80,8 @@ NOTES
 
 ### gcloud iam roles create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud iam roles create - create a custom role for a project or an
@@ -99,11 +105,10 @@ EXAMPLES
 
     To create a custom role ProjectUpdater with flags, run:
 
-        $ gcloud iam roles create ProjectUpdater --project=myproject \
+        $ gcloud iam roles create ProjectUpdater --project=PROJECT_ID \
             --title=ProjectUpdater \
             --description="Have access to get and update the project" \
-            --permissions=resourcemanager.projects.get,\
-        resourcemanager.projects.update
+            --permissions=resourcemanager.projects.get,resourcemanager.projects.update
 
 POSITIONAL ARGUMENTS
      ROLE_ID
@@ -171,17 +176,9 @@ NOTES
         $ gcloud beta iam roles create
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
-
-```bash
-gcloud iam roles create ProjectUpdater \
-    --project=myproject \
-    --title=ProjectUpdater \
-    --description="Have access to get and update the project" \
-    --permissions=resourcemanager.projects.get,resourcemanager.projects.update
-```
-
 ### gcloud iam roles delete
+
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder, also in its description; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -205,9 +202,9 @@ EXAMPLES
 
         $ gcloud iam roles delete ProjectUpdater --organization=1234567
 
-    To delete the role ProjectUpdater of the project myproject, run:
+    To delete the role ProjectUpdater of the project PROJECT_ID, run:
 
-        $ gcloud iam roles delete ProjectUpdater --project=myproject
+        $ gcloud iam roles delete ProjectUpdater --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      ROLE_ID
@@ -252,6 +249,8 @@ NOTES
 
 ### gcloud iam roles describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder, for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud iam roles describe - show metadata for a role
@@ -276,14 +275,15 @@ EXAMPLES
             --organization=1234567
 
     To print metadata for the role spanner.databaseAdmin of the project
-    myproject, run:
+    PROJECT_ID, run:
 
         $ gcloud iam roles describe roles/spanner.databaseAdmin \
-            --project=myproject
+            --project=PROJECT_ID
 
     To print metadata for a predefined role, spanner.databaseAdmin, run:
 
-        $ gcloud iam roles describe roles/spanner.databaseAdmin
+        $ gcloud iam roles describe roles/spanner.databaseAdmin \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      ROLE_ID
@@ -419,6 +419,8 @@ NOTES
 
 ### gcloud iam roles undelete
 
+Adapted (not in the official docs): in this help text, the `undelete` example names the target project with the `PROJECT_ID` placeholder, also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud iam roles undelete - undelete a custom role from an organization or
@@ -442,9 +444,9 @@ EXAMPLES
 
         $ gcloud iam roles undelete ProjectUpdater --organization=1234567
 
-    To undelete the role ProjectUpdater of the project myproject, run:
+    To undelete the role ProjectUpdater of the project PROJECT_ID, run:
 
-        $ gcloud iam roles undelete ProjectUpdater --project=myproject
+        $ gcloud iam roles undelete ProjectUpdater --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      ROLE_ID
@@ -489,6 +491,8 @@ NOTES
 
 ### gcloud iam roles update
 
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud iam roles update - update an IAM custom role
@@ -512,7 +516,7 @@ EXAMPLES
 
     To update the role ProjectUpdater with flags, run:
 
-        $ gcloud iam roles update ProjectUpdater --project=myproject \
+        $ gcloud iam roles update ProjectUpdater --project=PROJECT_ID \
             --permissions=permission1,permission2
 
 POSITIONAL ARGUMENTS
@@ -776,11 +780,58 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud iam roles copy` | `--dest-organization=DEST_ORGANIZATION` | FLAGS | The organization of the destination role. |
+| `gcloud iam roles copy` | `--dest-project=DEST_PROJECT` | FLAGS | The project of the destination role. |
+| `gcloud iam roles copy` | `--destination=DESTINATION` | FLAGS | The destination role ID for the new custom role. |
+| `gcloud iam roles copy` | `--source=SOURCE` | FLAGS | The source role ID. |
+| `gcloud iam roles copy` | `--source-organization=SOURCE_ORGANIZATION` | FLAGS | The organization of the source role if it is an custom role. |
+| `gcloud iam roles copy` | `--source-project=SOURCE_PROJECT` | FLAGS | The project of the source role if it is an custom role. |
+| `gcloud iam roles create` | `ROLE_ID` | POSITIONAL ARGUMENTS | ID of the custom role to create. |
+| `gcloud iam roles create` | `--organization=ORGANIZATION` | REQUIRED FLAGS | Organization of the role you want to create. |
+| `gcloud iam roles create` | `--project=PROJECT_ID` | REQUIRED FLAGS | Project of the role you want to create. |
+| `gcloud iam roles create` | `--file=FILE` | OPTIONAL FLAGS | The JSON or YAML file with the IAM Role to create. |
+| `gcloud iam roles create` | `--description=DESCRIPTION` | OPTIONAL FLAGS | The description of the role you want to create. |
+| `gcloud iam roles create` | `--permissions=PERMISSIONS` | OPTIONAL FLAGS | The permissions of the role you want to create. |
+| `gcloud iam roles create` | `--stage=STAGE` | OPTIONAL FLAGS | The state of the role you want to create. |
+| `gcloud iam roles create` | `--title=TITLE` | OPTIONAL FLAGS | The title of the role you want to create. |
+| `gcloud iam roles delete` | `ROLE_ID` | POSITIONAL ARGUMENTS | ID of the custom role to delete. |
+| `gcloud iam roles delete` | `--organization=ORGANIZATION` | REQUIRED FLAGS | Organization of the role you want to delete. |
+| `gcloud iam roles delete` | `--project=PROJECT_ID` | REQUIRED FLAGS | Project of the role you want to delete. |
+| `gcloud iam roles describe` | `ROLE_ID` | POSITIONAL ARGUMENTS | ID of the role to describe. |
+| `gcloud iam roles describe` | `--organization=ORGANIZATION` | FLAGS | Organization of the role you want to describe. |
+| `gcloud iam roles describe` | `--project=PROJECT_ID` | FLAGS | Project of the role you want to describe. |
+| `gcloud iam roles list` | `--show-deleted` | FLAGS | Show deleted roles by specifying this flag. |
+| `gcloud iam roles list` | `--organization=ORGANIZATION` | FLAGS | Organization of the role you want to list. |
+| `gcloud iam roles list` | `--project=PROJECT_ID` | FLAGS | Project of the role you want to list. |
+| `gcloud iam roles list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud iam roles list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud iam roles list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud iam roles undelete` | `ROLE_ID` | POSITIONAL ARGUMENTS | ID of the custom role to undelete. |
+| `gcloud iam roles undelete` | `--organization=ORGANIZATION` | REQUIRED FLAGS | Organization of the role you want to undelete. |
+| `gcloud iam roles undelete` | `--project=PROJECT_ID` | REQUIRED FLAGS | Project of the role you want to undelete. |
+| `gcloud iam roles update` | `ROLE_ID` | POSITIONAL ARGUMENTS | ID of the custom role to update. |
+| `gcloud iam roles update` | `--organization=ORGANIZATION` | REQUIRED FLAGS | Organization of the role you want to update. |
+| `gcloud iam roles update` | `--project=PROJECT_ID` | REQUIRED FLAGS | Project of the role you want to update. |
+| `gcloud iam roles update` | `--file=FILE` | OPTIONAL FLAGS | The YAML file you want to use to update a role. |
+| `gcloud iam roles update` | `--add-permissions=ADD_PERMISSIONS` | OPTIONAL FLAGS | The permissions you want to add to the role. |
+| `gcloud iam roles update` | `--description=DESCRIPTION` | OPTIONAL FLAGS | The description of the role you want to update. |
+| `gcloud iam roles update` | `--permissions=PERMISSIONS` | OPTIONAL FLAGS | The permissions of the role you want to set. |
+| `gcloud iam roles update` | `--remove-permissions=REMOVE_PERMISSIONS` | OPTIONAL FLAGS | The permissions you want to remove from the role. |
+| `gcloud iam roles update` | `--stage=STAGE` | OPTIONAL FLAGS | The state of the role you want to update. |
+| `gcloud iam roles update` | `--title=TITLE` | OPTIONAL FLAGS | The title of the role you want to update. |
+
 ## Notes
 
-- Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `copy` / `create` / `delete` / `undelete` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
+- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/iam/roles (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

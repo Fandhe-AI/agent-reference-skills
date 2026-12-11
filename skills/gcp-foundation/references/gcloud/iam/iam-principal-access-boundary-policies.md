@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud iam principal-access-boundary-policies create
 
+Adapted (not in the official docs): in this help text, the `create` example names the existing resources with placeholders (`ORGANIZATION_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud iam principal-access-boundary-policies create - create
@@ -33,7 +35,7 @@ EXAMPLES
     To create a policy instance called my-policy, run:
 
         $ gcloud iam principal-access-boundary-policies create my-policy \
-            --organization=123 --location=global
+            --organization=ORGANIZATION_ID --location=global
 
 POSITIONAL ARGUMENTS
      PrincipalAccessBoundaryPolicy resource - Identifier. The resource name of
@@ -179,6 +181,8 @@ NOTES
 
 ### gcloud iam principal-access-boundary-policies delete
 
+Adapted (not in the official docs): in this help text, the `delete` example names the existing resources with placeholders (`ORGANIZATION_ID`, `PRINCIPAL_ACCESS_BOUNDARY_POLICY_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud iam principal-access-boundary-policies delete - delete
@@ -194,10 +198,10 @@ DESCRIPTION
     Delete PrincipalAccessBoundaryPolicy instance.
 
 EXAMPLES
-    To delete my-policy instance in organization 123, run:
+    To delete PRINCIPAL_ACCESS_BOUNDARY_POLICY_ID instance in organization ORGANIZATION_ID, run:
 
-        $ gcloud iam principal-access-boundary-policies delete my-policy \
-            --organization=123 --location=global
+        $ gcloud iam principal-access-boundary-policies delete PRINCIPAL_ACCESS_BOUNDARY_POLICY_ID \
+            --organization=ORGANIZATION_ID --location=global
 
 POSITIONAL ARGUMENTS
      PrincipalAccessBoundaryPolicy resource - The name of the principal access
@@ -270,6 +274,8 @@ NOTES
 
 ### gcloud iam principal-access-boundary-policies describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`ORGANIZATION_ID`, `PRINCIPAL_ACCESS_BOUNDARY_POLICY_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud iam principal-access-boundary-policies describe - get
@@ -285,10 +291,10 @@ DESCRIPTION
     Get PrincipalAccessBoundaryPolicy instance.
 
 EXAMPLES
-    To get the details of a single policy my-policy in organization 123, run:
+    To get the details of a single policy PRINCIPAL_ACCESS_BOUNDARY_POLICY_ID in organization ORGANIZATION_ID, run:
 
-        $ gcloud iam principal-access-boundary-policies describe my-policy \
-            --organization=123 --location=global
+        $ gcloud iam principal-access-boundary-policies describe PRINCIPAL_ACCESS_BOUNDARY_POLICY_ID \
+            --organization=ORGANIZATION_ID --location=global
 
 POSITIONAL ARGUMENTS
      PrincipalAccessBoundaryPolicy resource - The name of the principal access
@@ -560,6 +566,8 @@ gcloud iam principal-access-boundary-policies search-policy-bindings my-policy \
 
 ### gcloud iam principal-access-boundary-policies update
 
+Adapted (not in the official docs): in this help text, the `update` example names the existing resources with placeholders (`ORGANIZATION_ID`, `PRINCIPAL_ACCESS_BOUNDARY_POLICY_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud iam principal-access-boundary-policies update - update
@@ -586,10 +594,10 @@ DESCRIPTION
     Update PrincipalAccessBoundaryPolicy instance.
 
 EXAMPLES
-    To update display name of my-policy in organization 123, run:
+    To update display name of PRINCIPAL_ACCESS_BOUNDARY_POLICY_ID in organization ORGANIZATION_ID, run:
 
-        $ gcloud iam principal-access-boundary-policies update my-policy \
-            --organization=123 --location=global \
+        $ gcloud iam principal-access-boundary-policies update PRINCIPAL_ACCESS_BOUNDARY_POLICY_ID \
+            --organization=ORGANIZATION_ID --location=global \
             --display-name=new-display-name
 
 POSITIONAL ARGUMENTS
@@ -980,11 +988,66 @@ SYNOPSIS
           [effect=EFFECT],[resources=RESOURCES]] [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud iam principal-access-boundary-policies create` | `PRINCIPAL_ACCESS_BOUNDARY_POLICY` | POSITIONAL ARGUMENTS | ID of the principalAccessBoundaryPolicy or fully qualified identifier for the principalAccessBoundaryPolicy. |
+| `gcloud iam principal-access-boundary-policies create` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location id of the principalAccessBoundaryPolicy resource. |
+| `gcloud iam principal-access-boundary-policies create` | `--organization=ORGANIZATION` | POSITIONAL ARGUMENTS | The organization id of the principalAccessBoundaryPolicy resource. |
+| `gcloud iam principal-access-boundary-policies create` | `--annotations=[ANNOTATIONS,...]` | FLAGS | User defined annotations. |
+| `gcloud iam principal-access-boundary-policies create` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud iam principal-access-boundary-policies create` | `--display-name=DISPLAY_NAME` | FLAGS | The description of the principal access boundary policy. |
+| `gcloud iam principal-access-boundary-policies create` | `--etag=ETAG` | FLAGS | The etag for the principal access boundary. |
+| `gcloud iam principal-access-boundary-policies create` | `--details-rules=[description=DESCRIPTION],[effect=EFFECT],[resources=RESOURCES]` | FLAGS | Required, A list of principal access boundary policy rules. |
+| `gcloud iam principal-access-boundary-policies create` | `--details-enforcement-version=DETAILS_ENFORCEMENT_VERSION` | FLAGS | The version number (for example, 1 or latest) that indicates which permissions are able to be blocked by the policy. |
+| `gcloud iam principal-access-boundary-policies delete` | `PRINCIPAL_ACCESS_BOUNDARY_POLICY` | POSITIONAL ARGUMENTS | ID of the principalAccessBoundaryPolicy or fully qualified identifier for the principalAccessBoundaryPolicy. |
+| `gcloud iam principal-access-boundary-policies delete` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location id of the principalAccessBoundaryPolicy resource. |
+| `gcloud iam principal-access-boundary-policies delete` | `--organization=ORGANIZATION` | POSITIONAL ARGUMENTS | The organization id of the principalAccessBoundaryPolicy resource. |
+| `gcloud iam principal-access-boundary-policies delete` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud iam principal-access-boundary-policies delete` | `--etag=ETAG` | FLAGS | The etag of the principal access boundary policy. |
+| `gcloud iam principal-access-boundary-policies delete` | `--force` | FLAGS | If set to true, the request will force the deletion of the policy even if the policy is referenced in policy bindings. |
+| `gcloud iam principal-access-boundary-policies describe` | `PRINCIPAL_ACCESS_BOUNDARY_POLICY` | POSITIONAL ARGUMENTS | ID of the principalAccessBoundaryPolicy or fully qualified identifier for the principalAccessBoundaryPolicy. |
+| `gcloud iam principal-access-boundary-policies describe` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location id of the principalAccessBoundaryPolicy resource. |
+| `gcloud iam principal-access-boundary-policies describe` | `--organization=ORGANIZATION` | POSITIONAL ARGUMENTS | The organization id of the principalAccessBoundaryPolicy resource. |
+| `gcloud iam principal-access-boundary-policies list` | `--location=LOCATION` | REQUIRED FLAGS | ID of the location or fully qualified identifier for the location. |
+| `gcloud iam principal-access-boundary-policies list` | `--organization=ORGANIZATION` | REQUIRED FLAGS | The organization id of the location resource. |
+| `gcloud iam principal-access-boundary-policies list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud iam principal-access-boundary-policies list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud iam principal-access-boundary-policies list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud iam principal-access-boundary-policies list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud iam principal-access-boundary-policies list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud iam principal-access-boundary-policies search-policy-bindings` | `PRINCIPAL_ACCESS_BOUNDARY_POLICY` | POSITIONAL ARGUMENTS | ID of the principalAccessBoundaryPolicy or fully qualified identifier for the principalAccessBoundaryPolicy. |
+| `gcloud iam principal-access-boundary-policies search-policy-bindings` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location id of the principalAccessBoundaryPolicy resource. |
+| `gcloud iam principal-access-boundary-policies search-policy-bindings` | `--organization=ORGANIZATION` | POSITIONAL ARGUMENTS | The organization id of the principalAccessBoundaryPolicy resource. |
+| `gcloud iam principal-access-boundary-policies search-policy-bindings` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud iam principal-access-boundary-policies search-policy-bindings` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud iam principal-access-boundary-policies search-policy-bindings` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud iam principal-access-boundary-policies search-policy-bindings` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud iam principal-access-boundary-policies update` | `PRINCIPAL_ACCESS_BOUNDARY_POLICY` | POSITIONAL ARGUMENTS | ID of the principalAccessBoundaryPolicy or fully qualified identifier for the principalAccessBoundaryPolicy. |
+| `gcloud iam principal-access-boundary-policies update` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location id of the principalAccessBoundaryPolicy resource. |
+| `gcloud iam principal-access-boundary-policies update` | `--organization=ORGANIZATION` | POSITIONAL ARGUMENTS | The organization id of the principalAccessBoundaryPolicy resource. |
+| `gcloud iam principal-access-boundary-policies update` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud iam principal-access-boundary-policies update` | `--display-name=DISPLAY_NAME` | FLAGS | The description of the principal access boundary policy. |
+| `gcloud iam principal-access-boundary-policies update` | `--etag=ETAG` | FLAGS | The etag for the principal access boundary. |
+| `gcloud iam principal-access-boundary-policies update` | `--annotations=[ANNOTATIONS,...]` | FLAGS | Set annotations to new value. |
+| `gcloud iam principal-access-boundary-policies update` | `--update-annotations=[UPDATE_ANNOTATIONS,...]` | FLAGS | Update annotations value or add key value pair. |
+| `gcloud iam principal-access-boundary-policies update` | `--clear-annotations` | FLAGS | Clear annotations value and set to empty map. |
+| `gcloud iam principal-access-boundary-policies update` | `--remove-annotations=REMOVE_ANNOTATIONS` | FLAGS | Remove existing value from map annotations. |
+| `gcloud iam principal-access-boundary-policies update` | `--clear-details` | FLAGS | Set googleIamV3PrincipalAccessBoundaryPolicy.details back to default value. |
+| `gcloud iam principal-access-boundary-policies update` | `--details-enforcement-version=DETAILS_ENFORCEMENT_VERSION` | FLAGS | The version number (for example, 1 or latest) that indicates which permissions are able to be blocked by the policy. |
+| `gcloud iam principal-access-boundary-policies update` | `--details-rules=[description=DESCRIPTION],[effect=EFFECT],[resources=RESOURCES]` | FLAGS | Set details\_rules to new value. |
+| `gcloud iam principal-access-boundary-policies update` | `--add-details-rules=[description=DESCRIPTION],[effect=EFFECT],[resources=RESOURCES]` | FLAGS | Add new value to details\_rules list. |
+| `gcloud iam principal-access-boundary-policies update` | `--clear-details-rules` | FLAGS | Clear details\_rules value and set to empty list. |
+| `gcloud iam principal-access-boundary-policies update` | `--remove-details-rules=[description=DESCRIPTION],[effect=EFFECT],[resources=RESOURCES]` | FLAGS | Remove existing value from details\_rules list. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/iam/principal-access-boundary-policies (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
