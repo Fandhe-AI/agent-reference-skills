@@ -1,0 +1,38 @@
+"""Usage: python3 -I write_lifecycle.py <out.json> -> agent-platform-lifecycle.json（repo の _/tools/gcp/data/lifecycle.json と同じ形の候補エントリ。1 svc 1 エントリ）。
+quote は depr-out/ の twin の原文（表の行）。日付は原文どおり。recommendationengine・deepreview・automlrecommendations は告知を確認できず（未確認）、エントリを作らない。"""
+import json, sys
+R = "2026-11-21"; V = "https://docs.cloud.google.com/vertex-ai/docs/deprecations.md.txt"
+E = [
+ {"svc": "ml", "status": "shut-down", "dates": "Legacy AI Platform Training: deprecated January 23, 2023, shutdown April 7, 2025; Legacy AI Platform Prediction: deprecated January 23, 2023, shutdown April 7, 2025",
+  "successor": "Agent Platform (formerly Vertex AI) custom training and inference", "url": V,
+  "quote": "| Legacy AI Platform Training | January 23, 2023 | April 7, 2025 |", "notes": "Second row: \"| Legacy AI Platform Prediction | January 23, 2023 | April 7, 2025 | ... All models, associated metadata, and deployments were deleted after the shutdown date.\" ml.googleapis.com v1 is \"AI Platform Training & Prediction API\" (Discovery title). gcloud `ml` (language / speech / translate / video / vision) is a different surface (Cloud ML APIs) and is not covered by this entry.", "retrieved": R},
+ {"svc": "aiplatform", "status": "deprecated", "scope": "Some features only (the service is active): Vertex Explainable AI (deprecated March 16, 2026, sunset March 16, 2027); Vertex AI Feature Store (Legacy) and Feature Store Optimized online serving (deprecated February 17, 2026, sunset February 17, 2027); Generative AI module in the Vertex AI SDK (deprecated June 24, 2025, removed June 24, 2026); Legacy AI Platform Pipelines (shutdown January 31, 2025); retired model IDs text-bison, chat-bison, code-gecko (retired April 21, 2025, model-versions page)",
+  "dates": "see scope", "successor": "Agent Platform features named on the deprecations page; gemini-2.5-flash-lite / gemini-embedding-001 for the retired model IDs (model-versions page)", "url": V,
+  "quote": "| Vertex AI Feature Store (Legacy) | February 17, 2026 | February 17, 2027 | Vertex AI Feature Store (Legacy) is deprecated.",
+  "notes": "CAUTION: gen_index keys LIFE by svc, so a deprecated entry on aiplatform would label the whole product as deprecated. Use only if the index can show `scope`; otherwise keep this as Notes text. Other quotes: \"| Vertex Explainable AI | March 16, 2026 | March 16, 2027 |\"; \"| Generative AI module in the Vertex AI SDK | June 24, 2025 | June 24, 2026 |\" (https://docs.cloud.google.com/vertex-ai/generative-ai/docs/deprecations.md.txt); \"| `text-bison` | May 2023 | April 21, 2025 |\" (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions.md.txt). The model-versions table does not use the words PaLM or Codey.", "retrieved": R},
+ {"svc": "notebooks", "status": "shut-down", "scope": "Vertex AI Workbench managed notebooks and user-managed notebooks only (Workbench instances continue)",
+  "dates": "managed notebooks: deprecated January 16, 2024, shutdown April 14, 2025; user-managed notebooks: deprecated January 16, 2024, shutdown April 14, 2025",
+  "successor": "Workbench instances", "url": V,
+  "quote": "| Vertex AI Workbench managed notebooks | January 16, 2024 | April 14, 2025 | On April 14, 2025, support for managed notebooks ended, and the ability to create managed notebooks instances was removed.",
+  "notes": "svc notebooks belongs to gcp-agent-platform-ml in product_map. The same rows say existing instances continue until March 30, 2026 (managed: then deleted; user-managed: converted to Compute Engine VMs). Scoped: as with aiplatform, a per-svc label would mark all of notebooks.googleapis.com.", "retrieved": R},
+ {"svc": "cloudaicompanion", "status": "deprecated", "scope": "Gemini Code Assist Standard and Enterprise subscriptions only (new purchases and renewals); Gemini for Google Cloud / Cloud Assist continue",
+  "dates": "new subscriptions: October 9, 2026; annual renewals and additional licenses: January 31, 2027; monthly renewals: December 31, 2027 (no shutdown date in the table)",
+  "successor": None, "url": "https://docs.cloud.google.com/gemini/docs/deprecations/features.md.txt",
+  "quote": "| Gemini Code Assist new Standard and Enterprise subscriptions | October 9, 2026 |   | After October 9, 2026, you can no longer purchase new Gemini Code Assist Standard or Enterprise subscriptions.",
+  "notes": "Sunset page https://docs.cloud.google.com/gemini/docs/codeassist/sunset.md.txt: \"Starting October 9, 2026, you can no longer purchase new Gemini Code Assist Standard or Enterprise subscriptions.\" Also on the features table: \"| Deprecated IAM permissions | September 1, 2024 | February 1, 2026 |\" and \"| Gemini Code Assist tools | October 2, 2025 | October 14, 2025 |\". Whether cloudaicompanion or geminicodeassistmanagement is the better svc for the Code Assist rows is a main decision.", "retrieved": R},
+ {"svc": "geminicloudassist", "status": "deprecated", "scope": "Gemini Cloud Assist investigations only (creating, running and editing restricted to Premium Support or account-team access; results stay readable)",
+  "dates": "deprecated April 10, 2026; shutdown April 10, 2026 (restriction, not removal)", "successor": None,
+  "url": "https://docs.cloud.google.com/cloud-assist/deprecations/features.md.txt",
+  "quote": "| Deprecated feature: [Gemini Cloud Assist investigations](https://docs.cloud.google.com/cloud-assist/investigations) | April 10, 2026 | April 10, 2026 | As of the deprecation date, creating, running, and editing investigations are only available to users with a Premium Support contract or who have requested access through their account team.",
+  "notes": "The VPC Service Controls row is marked OBSOLETE (\"it is now supported\"). Permission row: \"| Deprecated permission: `cloudaicompanion.instances.completeTask` | April 8, 2026 | April 8, 2026 |\". status deprecated is a scoped feature restriction; consider a Notes-only treatment if the index cannot show scope.", "retrieved": R},
+]
+REPO = "<REPO_ROOT>/_/tools/gcp/data/lifecycle.json"
+old = {e["svc"]: e for e in json.load(open(REPO, encoding="utf-8"))}
+for k in ("datalabeling", "automl"):
+    e = dict(old[k]); e["notes"] = e.get("notes", "") + " [Copied verbatim from the existing repo entry; the Vertex AI deprecations rows were re-checked on 2026-11-21 and match.]"; e["retrieved"] = R; E.insert(1, e)
+E.append({"svc": "discoveryengine", "status": "deprecated", "scope": "Grounded Generation API and Agent Search for healthcare only (Agent Search / Gemini Enterprise continue)",
+  "dates": "Agent Search for healthcare: won't be available after May 15, 2027; Grounded Generation API: no date in the notice (not accepting new requests)",
+  "successor": "Gemini Enterprise Agent Platform grounding (for the Grounded Generation API)", "url": "https://docs.cloud.google.com/generative-ai-app-builder/docs/grounded-gen.md.txt",
+  "quote": "> **Deprecated:** The Grounded Generation API is deprecated. Google isn't accepting new requests for the Grounded Generation API. Use Gemini Enterprise Agent Platform for grounding instead, which is publicly available.",
+  "notes": "Healthcare banner on https://docs.cloud.google.com/generative-ai-app-builder/docs/prepare-data.md.txt: \"> **Deprecated:** Agent Search for healthcare is deprecated and won't be available after May 15, 2027.\" No deprecations page was found for Agent Search; dates are from the page banners only. svc discoveryengine is proposed for gcp-agent-search.", "retrieved": R})
+json.dump(E, open(sys.argv[1], "w", encoding="utf-8"), ensure_ascii=False, indent=1); print(len(E))

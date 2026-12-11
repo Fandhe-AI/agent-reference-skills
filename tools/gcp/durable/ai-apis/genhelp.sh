@@ -1,0 +1,4 @@
+#!/bin/bash
+export HOME=<SCRATCH>/aiapis/home CLOUDSDK_CONFIG=<SCRATCH>/aiapis/cfg CLOUDSDK_CORE_DISABLE_PROMPTS=1 CLOUDSDK_COMPONENT_MANAGER_DISABLE_UPDATE_CHECK=1 CLOUDSDK_CORE_DISABLE_USAGE_REPORTING=true CLOUDSDK_SURVEY_DISABLE_PROMPTS=1 CLOUDSDK_PYTHON=<SCRATCH>/gcp/sdk/venv2/bin/python CLOUDSDK_PYTHON_SITEPACKAGES=1
+/opt/homebrew/bin/timeout 3000 <SCRATCH>/gcp/sdk593r7/google-cloud-sdk/bin/gcloud meta generate-help-docs --help-text-dir=<SCRATCH>/aiapis/help  gcloud.ml gcloud.alpha.ml gcloud.beta.ml gcloud.dialogflow gcloud.alpha.dialogflow gcloud.beta.dialogflow gcloud.recaptcha gcloud.alpha.recaptcha gcloud.beta.recaptcha gcloud.transcoder gcloud.alpha.transcoder gcloud.beta.transcoder gcloud.media gcloud.alpha.media gcloud.beta.media gcloud.dlp gcloud.alpha.dlp gcloud.beta.dlp < /dev/null
+echo "rc=$?"
